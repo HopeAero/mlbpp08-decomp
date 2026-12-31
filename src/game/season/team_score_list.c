@@ -43,13 +43,11 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-
 extern void Pane_Create(void *);
 extern void Math_ClearVec4(void *);
 extern u32 League_GetTeamCount(void);
 extern void *Memory_NewArray(u32);
 extern void *memset(void *, int, u32);
-
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -68,10 +66,8 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-
 extern void *Memory_New(u32);
 extern void Memory_Delete(void *);
-
 
 extern void *Season_GetShownTeam(void *, s32, s32);
 #pragma cplusplus on
@@ -90,7 +86,6 @@ extern s32 Season_GetArrangeRecord(void *);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -105,9 +100,6 @@ extern s32 Season_GetArrangeRecord(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-extern void Memory_Delete(void *);
 
 void Team_IsArrange(void *);
 #pragma dont_inline on
@@ -116,13 +108,9 @@ void Team_IsArrange(void *);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void *Season_GetShownTeam(void *, s32, s32);
-extern void Team_IsArrange(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -132,16 +120,13 @@ extern void Team_IsArrange(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -187,7 +172,6 @@ extern "C" void *TeamName_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 class VObj5BBB7C {
@@ -329,7 +313,6 @@ extern "C" void TeamName_Show(void *self_, void *id, s32 w, s32 x_) {
 }
 #pragma cplusplus reset
 
-
 void TeamName_SetAlign(u8 *arg0, s32 arg1) {
     f32 v = 0.0f;
     f32 one = 1.0f;
@@ -414,9 +397,7 @@ void TeamScoreList_SortByKey(u8 *arg0, s32 arg1, s32 arg2) {
     *(void **)(arg0 + 0x1C) = TeamScoreList_SortNodes(*(void **)(arg0 + 0x1C), *(s32 *)(arg0 + 4), -1, 0);
 }
 
-void *TeamScoreList_MergeSort(void *, s32, s32, s32);
 void TeamScoreList_CalcScores(void *, s32, s32);
-s32 PlayerRanking_IsKeyLowerBetter(s32);
 void TeamScoreList_SetScope(void *, s32, s32, s32, s32);
 void TeamScoreList_Build(void *);
 void *TeamScoreList_SortNodes(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -439,7 +420,6 @@ u8 TeamScoreList_GetCount(u32 *arg0) {
     return arg0[8];
 }
 
-extern void Memory_DeleteArray(void *);
 void TeamScoreList_Clear(void *arg0) {
     if (M2C_FIELD(arg0, void **, 0x18) != 0) {
         Memory_DeleteArray(M2C_FIELD(arg0, void **, 0x18));
@@ -533,7 +513,6 @@ extern "C" void TeamScoreList_CalcScores(void *self, s32 mode, s32 arg2) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 unsigned char PlayerTable_GetBattingSide(void *arg0);
 int PlayerTable_CanBatRight(void *arg0) {
     return PlayerTable_GetBattingSide(arg0) != 1;
@@ -577,7 +556,6 @@ public:
     virtual void vf08();
     virtual int vf0C();
 };
-extern "C" Obj5BD798Base *PlayerFilter_Get(void);
 extern "C" void TeamScoreList_FillSeasonTeams(void *);
 extern "C" void TeamScoreList_FillLeagueModeTeams(void *);
 extern "C" int Match_IsLeagueMode(void);
@@ -648,7 +626,6 @@ void TeamScoreList_FillSeasonTeams(void * self_) {
 }
 #pragma dont_inline reset
 
-
 void TeamScoreList_FillLeagueModeTeams(void *self) {
     u32 *arg0 = (u32 *)self;
     char *p;
@@ -690,8 +667,6 @@ extern void TeamRanking_Fill(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void *lbl_1_data_14FAA0[];
-extern u8 Season_CountLeagueTeams(int);
 extern void TeamRanking_Fill(void *);
 #pragma cplusplus on
 extern "C" void *TeamRanking_Init(void *arg0) {
@@ -1068,7 +1043,6 @@ extern "C" s32 TeamRanking_CompareSummaries(void *self, u8 *a, u8 *b, s32 *out) 
     return ret;
 }
 #pragma cplusplus reset
-
 
 extern void * const gTeamNeedKeys[];
 void *TeamRanking_GetCategoryKey(void *arg0, s32 arg1) {
@@ -1523,15 +1497,12 @@ void * const gTeamNeedKeys[14] = {
     (void *)0x12, (void *)0x19, (void *)0x1a, (void *)0x1b, (void *)0x1c, (void *)0x1d
 };
 
-
 extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
 extern s32 StatKind_GetSeasonValue(s32, u16);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -1550,20 +1521,14 @@ extern s32 StatKind_GetSeasonValue(s32, u16);
 #pragma dont_inline on
 #pragma dont_inline reset
 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-#pragma cplusplus  on
-#pragma cplusplus reset
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 void *lbl_1_data_14F990[34] = {
     0, 0, (void *)TeamName_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,

@@ -57,7 +57,6 @@ struct O4AEFF8 {
 #pragma cplusplus reset
 extern void Memory_Delete(void *);
 
-
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
 #pragma force_active reset
@@ -71,13 +70,13 @@ extern s32 LifeSeason_GetStartKind(void);
 void *Life_GetPlayerRecord(void);
 u8 Life_GetPlayerAge(void);
 
-
-extern void Memory_Delete(void *);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma dont_inline reset
 
@@ -85,31 +84,19 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
 
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus reset
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -121,23 +108,19 @@ extern void Memory_Delete(void *);
 
 #pragma ppc_iro_level reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -147,19 +130,15 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -169,21 +148,17 @@ extern void Memory_Delete(void *);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 extern s32 Life_IsPitcher(void);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -199,21 +174,13 @@ extern s32 Life_IsPitcher(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma function_align 4
 
 #pragma function_align reset
 
-
 extern void PackedPlayer_SetPitchType(void *, u32, u32);
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -222,11 +189,13 @@ extern void PackedPlayer_SetPitchType(void *, u32, u32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 u8 PackedPlayer_GetPitchType(void *, u8);
 u8 PackedPlayer_GetPitchLevel(void *, u8);
@@ -237,7 +206,6 @@ void PackedPlayer_SetPitchLevel(void *, u8, u8);
 #pragma function_align reset
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline off
 #pragma always_inline on
 #pragma dont_inline off
@@ -257,10 +225,8 @@ void PackedPlayer_SetPitchLevel(void *, u8, u8);
 #pragma dont_inline off
 
 #pragma dont_inline reset
-
 
 u32 Life_GetFanCount(void);
-
 
 void **fn_1_4AB914(void **arg0) {
     extern void *lbl_1_data_13DA70[];
@@ -933,7 +899,6 @@ extern "C" void LifeCreation_SetPitcherLimits(void *arg0) {
 }
 #pragma pop
 
-
 extern "C" u8 LifeGrowth_GetTypeChance(s32, s32);
 extern "C" u8 Life_GetDraftRound(void);
 extern "C" u8 Life_GetPitcherType(void);
@@ -1278,7 +1243,6 @@ extern "C" void LifeCreation_SetPitcherAbilities(void *arg0, Fn4A2A60Obj *player
     if (stats[9]) LifeCreation_GiveBreakingBalls(arg0, player, stats[9]);
 }
 #pragma pop
-
 
 extern "C" u8 Life_GetBatterType(void);
 extern "C" u8 Life_GetGrowthType(void);
@@ -1817,7 +1781,6 @@ extern "C" void LifeCreation_GiveBreakingBalls(void *arg0, Fn4A2A60Obj *player, 
 }
 #pragma pop
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" O4AEFF8 *fn_1_4AEFF8(O4AEFF8 *arg0, s32 arg1) {

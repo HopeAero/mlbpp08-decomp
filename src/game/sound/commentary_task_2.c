@@ -24,7 +24,6 @@ typedef struct { s32 a, b, c; } Unk12_25E;
 typedef struct { Unk12_25E e[19]; } Tbl26EB54;
 extern const s32 gCommentaryIdleTalk[];
 extern u8 *gAtBat;
-extern void Memory_Delete(void*);
 extern u8 *gGameState;
 extern void *ModeMatch_Get(void);
 s32 fn_1_268A50(void *arg0);
@@ -80,7 +79,6 @@ extern void *LeagueTeam_GetWins(u8);
 extern void *Memory_New(u32);
 #pragma cplusplus on
 
-
 struct P25E {
     char pad0[0x38];
     void (P25E::*m38)(int);
@@ -101,12 +99,10 @@ extern "C" u32 __cvt_fp2unsigned(f32);
 
 void* SeasonMatch_GetChampionClincher(void);
 
-
 extern void Season_GetClubId(void*);
 void* Player_GetSeasonStatsById(void);
 extern u32 SeasonPitching_GetGames(void*);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -122,7 +118,6 @@ extern u32 SeasonPitching_GetGames(void*);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma fp_contract off
@@ -136,7 +131,6 @@ extern u32 SeasonPitching_GetGames(void*);
 #pragma fp_contract on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -150,12 +144,10 @@ extern u32 SeasonPitching_GetGames(void*);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 extern void Memory_Delete(void*);
 
@@ -164,7 +156,6 @@ extern void Memory_Delete(void*);
 #pragma use_lmw_stmw reset
 #pragma function_align 4
 #pragma function_align reset
-
 
 #pragma peephole off
 
@@ -185,7 +176,6 @@ extern s32 Player_GetPitchSpeed(void *);
 /* speed, control and pitch levels of the pitcher for this batter: his ratings, lowered by runs, pitches and fatigue */
 #pragma fp_contract off
 #pragma fp_contract reset
-
 
 f32 CommentaryFacts_GetRightFieldMetres(void *arg0, void *arg1) {
     u16 v = Stadium_GetRightFieldDistance(arg1, 0);
@@ -398,9 +388,7 @@ s32 CommentaryFacts_IsTexasRivalry(void *arg0) {
     return ret;
 }
 
-
 #pragma inline_depth (smart)
-
 
 s32 CommentaryFacts_IsMissouriRivalry(void *arg0) {
     u8 b;
@@ -698,7 +686,6 @@ s32 CommentaryFacts_GetFirstRoundWins(void *arg0, u8 *arg1) {
     return v;
 }
 
-
 s32 CommentaryFacts_IsOpeningGame(void *arg0) {
     s32 ret = 0;
     s32 i;
@@ -807,7 +794,6 @@ extern const u8 lbl_1_rodata_21DC8[36];
 extern const u8 lbl_1_rodata_21DEC[52];
 extern const u8 lbl_1_rodata_21E20[88];
 extern const u8 lbl_1_rodata_21E78[64];
-
 
 s32 CommentaryFacts_IsPitchInInnerThird(void *self, f32 x, s32 mode)
 {
@@ -963,16 +949,9 @@ s32 CommentaryFacts_WonAward(void *arg0, void *arg1, s32 arg2) {
 }
 
 s32 CommentaryFacts_WonAward(void *, void *, s32);
-s32 Awards_IsWinner(s32, s32, void *);
-s32 Schedule_CountSeriesWins(u8);
-s32 Season_GetSeriesGamesPlayed(void);
-s32 League_GetMatchIndex(void);
-s32 League_GetDay(void);
-s32 League_GetSeriesGameNumber(s32, s32);
 s32 CommentaryFacts_IsSeasonMode(void *);
 s32 CommentaryFacts_IsLifeMode(void *);
 s32 fn_1_60B3EC(s32, void *);
-s32 Leaders_IsPlayerIn(s32, s32, void *);
 #pragma dont_inline on
 s32 CommentaryFacts_WonTitle(void *arg0, void *arg1, s32 arg2) {
     s32 ret = 0;
@@ -1254,7 +1233,6 @@ s32 CommentaryFacts_WonPitcherOfMonth(void *arg0, u16 arg1, s32 arg2, u32 arg3) 
     return result;
 }
 
-s32 MonthlyAward_IsWinner(s32, s32, s32, u16);
 #pragma use_lmw_stmw on
 s32 CommentaryFacts_WonPlayerOfMonth(void *arg0, u16 arg1, s32 arg2, u32 arg3) {
     s32 ret = 0;
@@ -1922,7 +1900,6 @@ s32 CommentaryFacts_GetRankedHomeRuns(void *arg0, s32 arg1, s32 arg2) {
     return ret;
 }
 
-extern s32 Player_GetPitchSpeed(void *);
 extern u16 MatchMember_GetId();
 extern s32 StatKind_GetCurrentValue(s32, s32);
 s32 CommentaryFacts_GetPitchSpeed(void *arg0, void *arg1) {
@@ -1932,7 +1909,6 @@ s32 CommentaryFacts_GetPitchSpeed(void *arg0, void *arg1) {
     }
     return ret;
 }
-
 
 s32 CommentaryFacts_GetPitcherHitBatters(void *arg0, void *arg1) {
     s32 ret = 0xFFFF;
@@ -2423,7 +2399,6 @@ void *CommentaryTask_Destroy(void *arg0, s32 arg1) {
 }
 
 void* CommentaryTask_Get(void);
-extern void* gCommentaryTask[];
 void* CommentaryTask_Get(void) { return gCommentaryTask[0]; }
 
 extern void *CommentaryTask_Create(void *);
@@ -2513,7 +2488,6 @@ void CommentaryTask_AddEvent(void * arg0, int arg1_) {
         }
     }
 }
-
 
 void CommentaryTask_Reset(void *arg0) {
     s32 i;
@@ -3159,7 +3133,6 @@ void CommentaryTask_RunEvents(u8 *self) {
     CommentaryTask_ClearEvents(self);
 }
 
-
 extern void *gFirstCommentator;
 extern void *gSecondCommentator;
 extern void Commentary_CountBallPastOutfielder(void *);
@@ -3392,7 +3365,6 @@ void CommentaryTask_CallOverthrow(void *arg0, u32 arg1) {
     case 4: CommentaryTask_AddEvent(arg0, 7); break;
     }
 }
-
 
 void CommentaryTask_CallWallOnFly(void* arg0) {
     extern void CommentaryTask_AddEvent(void*, int);

@@ -1,13 +1,6 @@
 /* Functions from 0x00251F60 to 0x002579D0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-typedef struct Obj256B2C {
-    u8 pad0[0x31BC];
-    u8 unk31BC[4];
-} Obj256B2C;
-typedef struct VObj255F8C {
-    void **vtbl;
-} VObj255F8C;
 #pragma cplusplus on
 class VObj255F8Cv {
 public:
@@ -26,13 +19,7 @@ s32 LineupPick_GetIndex(void *);
 void LineupPick_Set(void *, s32, s32);
 void LineupPick_Clear(void *);
 s32 PitchingSubMenu_CountScrolledRelievers(void *);
-void *DefenseSubMenu_Create(void *);
-void *PitchingSubGroupHeader_Create(void *);
-void *PitchingSubWarmupSlot_Create(void *);
-void *PitchingSubWarmupSlot_Destroy(void *, int);
-void *PitchingSubGroupHeader_Destroy(register void *, register int);
 extern void *lbl_1_data_64D48[];
-u32 *Match_GetRules(void);
 u8 *Match_GetChangeState(void);
 void DefenseSubMenu_SetResetEnabled(void *, int);
 
@@ -69,20 +56,6 @@ class VObj2543C8 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(s32);
 };
-class VObj2527D4 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(s32);
-};
-class VObj252274 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(f32, f32);
-};
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -107,7 +80,6 @@ struct Obj256F9C {
     s32 unk3B84;
 };
 #pragma cplusplus reset
-extern u8 lbl_1_data_64A78[296];
 #pragma cplusplus on
 extern "C" s16 PlayerPlate_GetHeight(void);
 extern "C" void Math_SetRect(void *, f32, f32, f32, f32);
@@ -124,34 +96,10 @@ s32 ScrollBar_GetCount(void *);
 #ifdef __cplusplus
 extern "C" {
 #endif
-u8 fn_1_7DAA8(void *);
-u8 MatchSub_GetBenchCount(void);
-u8 MatchSub_GetBenchRow(u8);
-void OffenseSubMenu_FillRow(void *, s32, u8);
 s32 ScrollBar_SetCount(void *, s32);
 #ifdef __cplusplus
 }
 #endif
-
-typedef struct SlotRow252E54 {
-    void *face;
-    u8 pad4[0xC];
-    u8 icon[0x100];
-    u8 mark[0x100];
-    f32 pos[4];
-    u8 visible;
-    u8 pad221[0xF];
-} SlotRow252E54;
-typedef struct SlotMenu252E54 {
-    u8 pad0[0x3550];
-    SlotRow252E54 rows[3];
-} SlotMenu252E54;
-
-typedef struct Obj254354 {
-    void *unk0;
-    u8 pad4[0x10C];
-    u8 unk110[0x100];
-} Obj254354;
 
 void Picture_SetAutoPos(void *, s32);
 void Picture_SetData(void *, s32);
@@ -160,43 +108,18 @@ static inline void fn_1_254354_set(void *arg0, s32 arg1) {
     Picture_SetData(arg0, arg1);
 }
 
-extern void OffenseSubMenu_Destroy(void*, int);
-extern void Memory_Delete(void*);
-void OffenseSubMenu_Create(void *);
-void *OffenseSubMenu_Init(void);
-void *Match_GetBattingTeam(void *);
-void MatchSub_BuildBenchList(void *, s32);
-void OffenseSubMenu_Release(void *);
-s32 OffenseSubMenu_CanScrollDown(void *);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
-void *Memory_New(u32);
-void *PinchHitterMenu_Create(void *);
-void Task_Start(void *, void *, s32);
 
 #pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-extern "C" s32 OffenseSubMenu_CanScrollUp(void *);
-
-extern "C" s32 OffenseSubMenu_SelectOption(VObj251F60 *);
 
 extern "C" {
-extern u32 lbl_1_data_64A68[4];
-extern const f32 lbl_1_rodata_20560;
-extern const f32 lbl_1_rodata_20564;
-extern void OffenseSubMenu_BuildParts(void *);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
 extern void *Screen_GetLayer(void *, s32);
 extern void *Screen_CreatePanel(void *, s32);
 extern void Pane_SetRoot(void *, s32);
 extern void Pane_SetPosXY(void *, f32, f32);
-extern void *OffenseRow_New(void *, void *);
-extern void Screen_AddPicture(void *, s32, u32, s32);
 }
 #pragma cplusplus on
 
@@ -206,8 +129,6 @@ extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" void fn_1_82174(void *, s32);
 extern "C" void ListCursor_DisableEntry(void *, s32);
-extern "C" void OffenseSubMenu_SetResetEnabled(void *, int);
-extern "C" s32 MatchSub_HasPinchHitter();
 
 #pragma cplusplus reset
 
@@ -215,32 +136,8 @@ extern "C" s32 MatchSub_HasPinchHitter();
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-struct Fn2537CCS {
-    u8 pad0[0x32D4];
-    s32 count;
-    u8 pad1[0x3520 - 0x32D8];
-    void *m_3520;
-    u8 pad2[0x352C - 0x3524];
-    VObj252698 m_list;
-};
-#pragma cplusplus reset
-s32 MatchSub_HasPinchHitter();
-s32 MatchSub_HasRunnerOnBase(s32);
-u8 MatchSub_GetRunnerRow(s32);
-void PinchRunnerMenu_FillBaseSlot(void *, void *, void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern const f32 lbl_1_rodata_20568[6];
-void MatchSub_UndoPinchHitter(void *);
 void Pane_SetY(void *, f32);
-void OffenseSubMenu_SetResetEnabled(void *, int);
 void ListCursor_SetIndex(void *, s32);
-void PinchRunnerPick_Set(void *, s32);
-void PinchRunnerPick_Clear(void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -257,77 +154,24 @@ extern "C" void Math_ClearVec4(void *p);
 
 #pragma cplusplus reset
 
-extern void OffenseSubMenu_ScrollUp(void *);
-#pragma cplusplus on
-
-extern "C" void OffenseSubMenu_ScrollDown(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-extern "C" u8 MatchSub_GetBenchRow(u8);
-extern "C" u8 fn_1_7DAA8(void *);
-extern "C" void MatchSub_ApplyPinchHitter(u8);
-
-#pragma cplusplus reset
-
-s32 MatchSub_CanPinchHit(void *);
-s32 MatchSub_CanBenchPlayerEnter(s32);
-
-u8 MatchSub_GetBenchRow(u8);
 void *Match_GetRowPlayer(void *, u8);
-s32 Match_GetGameMode(void);
-s32 Contract_GetYearsWithTeam(u16);
-void OffenseSubMenu_ShowSheetForPlayer(void *, void *, int);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-void *PinchRunnerMenu_Create(void *arg0);
-
-extern u8 lbl_1_data_64BF8[304];
-extern void __construct_array(void *, void *, void *, s32, s32);
-void *PinchRunnerBaseSlot_Create(void *);
-void PinchRunnerPick_Init(void *);
-void *PinchRunnerBaseSlot_Destroy(void *, int);
-
-void *Picture_Create(void *);
 void Math_ClearVec4(void *);
 
-void *Picture_Destroy(void *, int);
-
-extern void __destroy_arr(void *, void *, s32, s32);
-
 #pragma cplusplus on
 
-#pragma cplusplus reset
-
-s32 PinchRunnerBaseSlot_IsOccupied(void *);
-#pragma cplusplus on
-
-extern "C" s32 OffenseSubMenu_SelectOption(VObj251F60 *);
-extern "C" s32 MatchSub_HasPinchRunners();
-extern "C" void PinchRunnerBaseSlot_SetVisible(void *, s32);
-extern "C" void PinchRunnerBaseSlot_SetPlayer(void *, void *);
 extern "C" void *Match_MakeRowDisplayPlayer(void *, void *);
 
-extern "C" u32 lbl_1_data_64BA0[22];
 extern "C" void Screen_AddPictureGroup(void *, s32, u32, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void *Picture_ResolveData(s32, u32);
 
 #pragma cplusplus on
 
 #pragma cplusplus reset
-
-extern const f32 lbl_1_rodata_2058C[6];
-void MatchSub_UndoPinchRunners(void *);
 
 #pragma cplusplus reset
 #pragma dont_inline off
@@ -341,7 +185,6 @@ static inline void O2_2539B8(void *o, s32 n) { ((O2539B8 *)o)->v2(n); }
 static inline void Oe_2539B8(void *o, s32 n) { ((O2539B8 *)o)->ve(n); }
 #pragma cplusplus off
 typedef struct V2539B8 { f32 x, y, z, w; } V2539B8 __attribute__((aligned(16)));
-u8 PinchRunnerPick_IsActive(u8 *arg0);
 
 #pragma dont_inline reset
 #pragma inline_depth(smart)
@@ -351,10 +194,6 @@ u8 PinchRunnerPick_IsActive(u8 *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -370,86 +209,32 @@ u8 PinchRunnerPick_IsActive(u8 *arg0);
 
 #pragma cplusplus on
 
-extern "C" u8 MatchSub_GetRunnerRow(s32);
-extern "C" void MatchSub_ApplyPinchRunner(s32, u8);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void MatchSub_CanRunnerBeReplaced(s32);
-s32 MatchSub_CanPinchRun(s32);
-void *GradeIcon_GetPlayerPicture(void *, s32);
-s32 GradeIcon_GetPicture(void *);
 void Picture_SetAutoPos(void *, s32);
 void Picture_SetData(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-void *PitchingSubMenu_Create(void *);
 
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 
-void *Pane_Create(void *);
-
-void PitchingSubWarmupSlot_Release(void *);
-void *Pane_Destroy(void *, s32);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-void *Picture_Destroy(void *, int);
-
-void *PitchingSubWarmupSlot_Destroy(void *, int);
-void DefenseSubMenu_Destroy(void *, s32);
-void DefenseSubMenu_Init(void *);
-
-void DefenseSubMenu_SetupFlags(void *);
 void *Match_GetFieldingTeam();
-void *fn_1_1B450(void *);
-void fn_1_1B460(void *, s32);
-
-#pragma cplusplus on
-extern "C" void DefenseSubMenu_Release(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void LineupMenu_Build(void *);
-extern "C" void Screen_AddHelpItem(void *, s32);
-extern "C" void Screen_AddHelpButton(void *, s32, s32);
-extern "C" u32 *Match_GetRules(void);
-extern "C" void Screen_SetState(void *, s32);
-
-#pragma cplusplus reset
-
-void DefenseSubMenu_Update(void *);
 
 #pragma cplusplus on
 extern "C" s32 PitchingSubMenu_CountVisibleRelievers(void *);
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" s32 DefenseSubMenu_SelectOption(VObj251F60 *);
-
-#pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 Match_IsDhUsed(void);
 #pragma cplusplus reset
@@ -459,7 +244,6 @@ extern "C" s16 PlayerPlate_GetHeight(void);
 #pragma cplusplus on
 extern "C" void PitchingSubMenu_ApplyGaugeMode(void *, s32);
 #pragma cplusplus reset
-struct Pr254D1C { s32 a[2]; };
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma dont_inline on
@@ -648,13 +432,10 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-extern "C" void fn_1_14348(void *);
 extern "C" s32 PitchingSubMenu_IsForcedChange(void *);
 
 #pragma cplusplus on
-extern "C" void MatchSub_FadeIfLeaving(void);
 
 /* Builds the top navigation tabs for the pitching change screen, enabling bullpen tab when rules allow. */
 extern "C" void PitchingSubMenu_BuildTopButtons(void *arg0) {
@@ -736,7 +517,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V25580C;
 typedef struct { void *p0, *p1, *p2; u8 c, d; u8 pad[0xf0 - 14]; } S25580C;
 extern "C" {
 
-void Layout_LoadPoint(void *, s32, u32);
 s32 MatchSub_GetRelieverGroupBRow(u8);
 s32 MatchSub_GetRelieverGroupARow(u8);
 void PitchingSubMenu_PlaceGroupHeaders(u8 *arg0);
@@ -917,7 +697,6 @@ extern "C" void PitchingSubMenu_FillLists(u8 *self_) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma legacy_struct_alignment reset
-
 
 extern "C" void *Pane_GetPos(void *);
 extern "C" void Pane_SetPos(void *, f32 *);
@@ -1265,8 +1044,6 @@ s32 MatchSub_IsPitcherLocked(void);
 s32 MatchSub_HasPitchingChange(void);
 s32 Match_IsDhUsed(void);
 u8 Match_GetRowPosition(void *, u8);
-s32 LineupPick_GetIndex(void *);
-s32 LineupPick_GetColumn(void *);
 s32 PitchingSubMenu_GetRelieverRow(void *, s32);
 void MatchSub_ApplyPitchingChange(u8, u8);
 u8 Match_GetRowPlayerIndex(void *, u8);
@@ -1458,7 +1235,6 @@ s32 PitchingSubMenu_CountVisibleRelievers(void *arg0) {
 
 extern void PitchingSubMenu_BuildRowMap(void *arg0, u8 *buf);
 extern s32 PitchingSubMenu_CountVisibleRelievers(void *arg0);
-extern u8 *Match_GetChangeState(void);
 /* Counts total visible lines (both headers and reliever rows) inside the visible scroll window. */
 s32 PitchingSubMenu_CountVisibleLines(void *arg0) {
     u8 buf[42] = {0};
@@ -1595,7 +1371,6 @@ extern "C" void PitchingSubMenu_ApplyGaugeMode(void *arg0, s32 arg1) {
 #pragma opt_loop_invariants reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 extern void DefenseSubMenu_GoBack(void);
 extern void DefenseSubMenu_LoadFiles(void);

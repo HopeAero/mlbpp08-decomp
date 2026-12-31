@@ -6,7 +6,6 @@
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 struct Virt6912E8 {
     virtual void vf0();
@@ -299,7 +298,6 @@ s32 OfficeHeader_Build(void *self_) {
     return 1;
 }
 
-
 /* Refreshes only the office header fields that have changed. */
 void OfficeHeader_RefreshChangedFields(void *arg0) {
     u8 *p = arg0;
@@ -424,7 +422,6 @@ void OfficeHeader_DrawRosterCount(void *arg0, void *arg1, s32 arg2) {
         NumberText_SetValue(p, arg2, 1, 0);
     }
 }
-
 
 #pragma dont_inline on
 /* Sets the club to display in the office header. */
@@ -616,20 +613,15 @@ void *OfficeActions_Create(void *arg0);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma fp_contract off
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -643,18 +635,15 @@ void *OfficeActions_Create(void *arg0);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
-
 
 extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
@@ -675,81 +664,52 @@ void *lbl_1_data_15F17C[33] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0
 };
 
-
 void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
-
-void Pane_SetRoot(void *, s32);
-
-
-void Math_ClearVec4(f32 *);
-void Layout_LoadPoint(void *, s32, s32);
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline off
 #pragma inline_depth(8)
 typedef struct { f32 v[4]; } V6952B0 __attribute__((aligned(16)));
-void Math_ClearVec4(f32 *);
 void NumberText_SetAlign(void *, s32);
 void *NumberText_Create(void *, s32, s32);
-void NumberText_SetColor(void *, s32);
-s32 Pane_SetPos(void *);
-void Pane_SetRoot(void *, s32);
-void *Pane_Create(void *);
-void *Memory_New(u32);
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw reset
-s32 Season_GetUserTeam();
-void NumberText_SetValue(void *, s32, s32, s32);
-s32 Pane_SetPos(void *);
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 #define RET628 void *
 #define RETURN628 return arg0;
-
 
 #pragma cplusplus on

@@ -1,5 +1,6 @@
 /* Functions from 0x001AC50C to 0x001AD6EC of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Obj2 {
     virtual void vf08();
@@ -8,7 +9,6 @@ struct Obj2 {
 };
 #pragma cplusplus reset
 extern void *lbl_1_data_40690[];
-
 
 extern unsigned char lbl_1_data_3F988[24];
 void *TableRowList_CreateEnd(void *);
@@ -30,7 +30,6 @@ void BoxScore_Release(void *);
 void BoxScore_Update(void *);
 void BoxScore_PlaceTable(void *);
 void Node_SetAlphaTree(void *, f32);
-extern const f32 lbl_1_rodata_144B0;
 #pragma cplusplus on
 class V1AC7DC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 class Obj1AC92C {
@@ -118,7 +117,6 @@ void *TableRowList_CreateEnd(void *arg0) {
     return arg0;
 }
 
-extern void *lbl_1_data_40690[];
 void TableRowList_ClearLinks(void *);
 void *TableRowList_DestroyItems(void *, int);
 int Memory_Delete(void *);
@@ -333,7 +331,6 @@ extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void *ScrollBar_Add(void *, s32, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void *fn_1_10D1C(void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void ScrollBar_SetPos(void *, f32, f32);
 extern "C" void BoxScoreTable_BuildFrame(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
@@ -450,12 +447,8 @@ s32 BoxScoreTable_GetColumn(void) { return 0; }
 
 s32 BoxScoreTable_GetVisibleColumns(void) { return 0; }
 
-extern const f32 lbl_1_rodata_144C0[6];
-void TableSlide_ScrollAcross(void *, f32, f32);
 void ScrollBar_SetPosition(void *, s32, s32);
 void *NumberText_Create(void *, s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
-void Pane_SetRoot(void *, s32);
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetSpacing(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
@@ -488,7 +481,6 @@ extern "C" s32 TableRowList_GetCount(u8 *arg0) {
 extern "C" s32 TableRowList_CountLinks(u8 *arg0) {
     return *(s32 *)(arg0 + 0x14);
 }
-
 
 #pragma cplusplus reset
 
@@ -531,7 +523,6 @@ extern "C" void TableRowList_ShowAll(s32 arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
-
 
 extern void BoxScore_Accept(void);
 extern void BoxScore_Build(void);

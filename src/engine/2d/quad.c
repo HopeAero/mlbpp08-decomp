@@ -12,7 +12,6 @@ struct VRef8001C894 {
 static inline void CallVf08_8001C224(void *o) { ((VObj8001C360 *)o)->vf08(); }
 #pragma cplusplus reset
 
-typedef struct { f32 x, y, z, w; } Vec4_8001C200;
 typedef struct { u8 r, g, b, a; } Color8001C414;
 
 static inline Color8001C414 Color8001C414_FromU32(u32 v) {
@@ -67,8 +66,6 @@ void Quad_GetLocalRect(f32 *__restrict arg0, u8 *__restrict arg1) {
 }
 
 extern void Pane_Create(void *);
-extern const f32 lbl_8031BB50;
-extern const f32 lbl_8031BB54;
 struct Quad8001C224 { u8 pad[0xEC]; Color8001C414 color[4]; };
 static inline void SetCorner_8001C224(void *self, int index, void *rgba) {
     struct Quad8001C224 *q = (struct Quad8001C224 *)self;
@@ -153,8 +150,6 @@ void Quad_SetRect(f32 *__restrict arg0, f32 *__restrict arg1) {
     arg0[0xE8 / 4] = arg1[3];
 }
 
-u32 Color_GetBytes(void *c);
-void Color_SetFromBytes(f32 *, u8, u8, u8, u8);
 struct Quad8001C414 { u8 pad[0xEC]; Color8001C414 color[4]; };
 static inline void Put_8001C414(Color8001C414 *d, const Color8001C414 *s) { d->r = s->r; d->g = s->g; d->b = s->b; d->a = s->a; }
 #pragma push
@@ -310,7 +305,6 @@ void Quad_Draw(void *arg0) {
     Gfx_SetViewport(gGraphics, &viewport);
     Gfx_SetVertexColor(gGraphics, 0);
 }
-
 
 #pragma cplusplus on
 /* Swaps the render state for the shared default one (RenderState_GetOverlay), keeping a reference. */

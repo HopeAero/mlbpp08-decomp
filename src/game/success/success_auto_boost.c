@@ -59,9 +59,7 @@ struct Obj20ABB0 {
 #pragma cplusplus reset
 extern s32 SuccessItem_Remove(void *, s32, s32);
 
-
 extern s16 SuccessWindow_FadeShade(s32, void *, s32, s16, f32);
-
 
 extern u8 lbl_1_bss_E850[];
 extern u32 SuccessItem_IsOwned(void *, int);
@@ -78,7 +76,6 @@ extern void Player_SetTrajectory(u8 *, u8);
 extern s32 SuccessBoost_CalcMissing(void *);
 extern s8 lbl_1_bss_B978[];
 extern void SuccessAutoBoost_RaisePitch(void *arg0, s32 slot, u32 id);
-extern s8 lbl_1_bss_B978[];
 extern u8 SuccessParam_GetTopSpeedMph(void *arg0, u8 *arg1);
 extern u8 Player_GetSubPositionGrade(void *);
 extern void SuccessBoostMenu_MoveCursor(void *, s32);
@@ -93,7 +90,6 @@ extern s32 SuccessGamble_Open(void *, s32);
 extern void *Memory_New(s32);
 extern void Task_Start(void *, void *, s32);
 extern int FileList_IsLoaded(void *);
-
 
 #pragma cplusplus on
 struct Unk21E318 {
@@ -123,7 +119,6 @@ extern void SuccessBoostMenu_ResetTrial(void *);
 extern void SuccessBoostMenu_ScrollToAbility(void *, s32);
 extern void SuccessBoostMenu_Refresh(void *, s32);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -134,7 +129,6 @@ extern void SuccessBoostMenu_Refresh(void *, s32);
 
 #pragma fp_contract off
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -152,7 +146,6 @@ extern void SuccessBoostMenu_Refresh(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma fp_contract reset
 
@@ -160,7 +153,6 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -171,34 +163,23 @@ extern void Memory_Delete(void*);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-void *Memory_New(s32);
-void Task_Start(void *, void *, s32);
-
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 extern void fn_800224D4(void*, int);
-
 
 #pragma cplusplus on
 extern "C" int Input_IsDownPressed(int);
@@ -210,56 +191,42 @@ extern "C" int Input_IsNextTabPressed(int);
 
 #pragma dont_inline reset
 
-
 void* SuccessStatusPanel_Get(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 extern "C" s32 SuccessState_Create(s32 arg0);
 
 #pragma cplusplus reset
 
-extern u8 Player_GetMainPosition(void *);
-
 #pragma cplusplus on
 extern "C" void SuccessStatusPanel_Refresh(void *);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
 
-
 void Player_HasPullHitterTrait(void *arg0, void *arg1);
-
 
 extern s8 Player_HasOppositeFieldTrait(void *arg0);
 extern s8 Player_HasHotHitterTrait(void *arg0);
@@ -274,12 +241,9 @@ extern s8 Player_HasRallyHitterTrait(void *arg0);
 extern s8 Player_HasRefinedTrait(void *arg0);
 extern s32 SuccessState_Create(s32 arg0);
 
-
 void Player_HasBarehandTrait(void *arg0, void *arg1);
 
-
 void Player_HasPivotManTrait(void *arg0, void *arg1);
-
 
 extern void SuccessParam_SetTopSpeed(f32, void *, u8 *);
 extern s8 Player_HasPinchRunnerTrait(void *arg0);
@@ -451,7 +415,6 @@ extern void Player_SetTackleTrait(void *, s8);
 extern void Player_SetBreakupTrait(void *, s8);
 extern void Player_SetTrashTalkTrait(void *, s8);
 extern void Player_SetBlockerTrait(void *, s8);
-extern s8 Player_GetCatcherTrait(void *);
 extern void Player_SetCatcherTrait(void *, s8);
 extern void Player_SetLowPitchTrait(void *, s8);
 extern void Player_SetHeavyBallTrait(void *, s8);
@@ -500,7 +463,6 @@ extern void Player_SetPinchRunnerTrait(void *, s8);
 extern void Player_SetDefensiveSubTrait(void *, s8);
 extern void Player_SetDefensiveLiabilityTrait(void *, s8);
 extern void Player_SetReachTrait(void *, s8);
-extern u8 Player_GetSubPositionGrade(void *);
 extern s8 fn_1_203828(void *);
 extern void Player_SetPullHitterTrait(void *, s32);
 extern void Player_GetDayGameTrait(void *, void *);
@@ -2468,7 +2430,6 @@ void SuccessParam_ApplyGear(void *arg0, u8 *a) {
     Player_SetStamina(a, v);
 }
 
-
 u8 SuccessEvent_IsFlagSet(s32);
 /* At the start of each week moves the counters: affection fades, days pass and the shop's goods are cleared. */
 void SuccessParam_StartWeek(void) {
@@ -2869,7 +2830,6 @@ extern "C" void SuccessBoostMenu_MoveCursor(void *arg0, s32 dir) {
 }
 #pragma cplusplus reset
 
-
 /* Buys the ability pointed at with experience points, or starts the gamble when the points fall short. */
 s32 SuccessBoostMenu_Buy(u8 *arg0) {
     s8 val = *(s8 *)(arg0 + 0x83B);
@@ -3242,7 +3202,6 @@ void SuccessAutoBoost_PickBattingBasic(void *arg0) {
     }
 }
 
-
 /* Finds the batting ability furthest below its ideal share and crosses it off. */
 s32 SuccessAutoBoost_FindBattingGap(s16 *p) {
     s32 k = 0;
@@ -3424,7 +3383,6 @@ extern u8 lbl_1_data_553BC[];
 extern u8 lbl_1_data_553DC[];
 extern u8 SuccessAutoBoost_GetPitch(void *arg0, int arg1);
 extern s32 SuccessAutoBoost_PickNewPitch(void *arg0);
-extern s32 Rand_Range(s32);
 extern s32 SuccessBoost_GetPitchSlot(u32 arg0);
 extern u8 Player_GetThrowingHand(u8 *);
 extern u8 Player_GetPitchType(void *, int);
@@ -3546,7 +3504,6 @@ s32 SuccessAutoBoost_PickBreakingBall(u8 *self_) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 /* Draws a new breaking ball that suits the pitching motion. */
 s32 SuccessAutoBoost_PickNewPitch(void *arg0) {
     u8 *row = lbl_1_data_553F8[SuccessParam_GetPitchingForm(lbl_1_bss_E854)];
@@ -3645,7 +3602,6 @@ s32 SuccessAutoBoost_Pay(s16 * arg0_, s32 mode, s32 k) {
     ((G *)lbl_1_bss_BA58)->x2D44 -= gSuccessBoostCosts[4];
     return 1;
 }
-
 
 int SuccessAutoBoost_RateTrajectory(void *arg0, int arg1);
 s32 SuccessAutoBoost_RateContact(void *arg0, s32 arg1);
@@ -4706,7 +4662,6 @@ s32 SuccessAutoBoost_Apply(void *arg0) {
     return r;
 }
 
-
 /* Teaches a breaking ball or raises its level by one. */
 void SuccessAutoBoost_RaisePitch(void *arg0, s32 slot, u32 id) {
     s32 limit;
@@ -4732,7 +4687,6 @@ void SuccessBoostMenu_Init(void *arg0);
 /* Deletes the windows, plates and texts of the boost screen. */
 extern "C" void SuccessBoostMenu_DestroyParts(void *arg0);
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 const s32 lbl_1_rodata_18B18[2] = { 2368, 0 };

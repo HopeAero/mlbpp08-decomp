@@ -1,32 +1,9 @@
 /* Functions from 0x0068546C to 0x006895DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern s32 PlayerTable_IsFielder(void);
-extern void PlayerSearch_RemoveCandidate(void *, u32);
-extern u8 *gDreamDraftPool;
-extern u32 DreamDraftPool_PickBestNeeded(void);
-extern u32 DreamDraftPool_PickFielder(u32);
-extern u32 DreamDraftPool_PickPitcher(u32);
-extern void DreamDraftPool_RemovePlayer(u32);
-extern int DreamDraftPool_IsFielderNeed(int);
-extern u32 gDreamDraftNeeds[];
 extern void Pane_Create(void *);
 extern void *lbl_1_data_15E320[];
 extern void *Season_GetUserTeam(void);
-extern void PlayerSearch_DestroyFiltered(void *, s32);
-extern void *TabbedRowList_Create(void *);
-extern void *Task_Start(void *, void *, s32);
-extern u8 lbl_1_data_15E0F4[];
-extern void *fn_1_6854F8(void *);
-extern void PlayerRanking_Create(void *);
-extern void PlayerSearch_SetPositionFilter(void *, u32);
-extern void *PlayerSearch_GetResultList(void *);
-extern void PlayerRanking_CopyPlayers(void *, void *);
-extern void PlayerList_SortByKey(void *, u32, s32);
-extern u32 PlayerRanking_GetPlayer(void *, s32);
-extern void PlayerRanking_Destroy(void *, s32);
-extern u32 Position_GetNextSubstitute(u32);
 #pragma cplusplus on
-struct V6863C0 { virtual s32 vf08(); virtual void vf0C(); };
 class Unk68546C {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -43,25 +20,6 @@ public:
     virtual void vf0C();
     virtual void vf10(s32 a, s32 b, s32 c);
 };
-class Unk686654 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual Unk686654 *vf20(void *, int);
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(void *, void *);
-};
-extern "C" void PlayerSearch_SetPitcherType(void *, s32);
-extern "C" void PlayerSearch_SetThrowingHandFilter(void *, s32);
 extern "C" void *SeasonSaveCard_Create(void *);
 #pragma cplusplus reset
 typedef struct Unk8003E330 {
@@ -155,74 +113,23 @@ extern void *OldPlayerTree_Insert();
 extern s32 SeasonOptions_IsImprovementOn(void);
 extern void PitchResults_AddMatch(void *, void *);
 extern void PracticeGrowth_AddDay(void *);
-extern s32 ScrollListBase_GetIndex(void);
-extern void *PlayerSearch_CreateFiltered(void *);
-extern void *RosterPlan_GetShared(void);
-extern void RosterPlan_DestroyShared(void);
-extern void *DreamDraftPool_Destroy(void *, s32);
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void TabbedRowList_DrawVisibleRows(void *);
-extern void *ScrollList_BuildVisibleRange(void *);
-extern void ScrollRangeList_Begin(void *, void *);
-extern void ScrollRangeList_End(void *, void *);
-extern s32 ScrollRangeListIter_NotEqual(void *, void *);
-extern s32 *ScrollRangeListIter_Deref(void *);
-extern void ScrollRangeListIter_Next(void *);
-extern s32 Player_GetTeam(u16);
-extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
-extern void TeamName_ShowTeam(void *, s32);
-extern void SeasonRosterNameRow_ShowEmptyRow(void *);
-#pragma cplusplus on
-struct V685AD4 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(void *);
-};
-struct Obj685AD4 {
-    u8 pad0[0xE14];
-    s32 count;
-    u16 ids[0x220];
-    s32 values[0x220];
-    s32 unk1AD8;
-    V685AD4 *rows[11];
-    V685AD4 *names[11];
-    void *unk1B34[11];
-    void *numbers[11][2];
-    void *signs[11][2];
-};
-#pragma cplusplus reset
 
 #pragma opt_common_subs off
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-class D685590 { public: virtual ~D685590(); };
-extern "C" void TabbedRowList_Destroy(void *, s32);
 extern "C" void Memory_Delete(void *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma opt_common_subs reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *DreamDraftPool_Create(u8 *);
-extern void PlayerSearch_FillFromAllTeamsAndFreeAgents(void *, s32);
-extern u8 Season_CountTeams(void);
-extern u8 Random_GetRange(s32, s32);
-extern void *memcpy(void *, const void *, u32);
 #pragma use_lmw_stmw on
-typedef struct { u32 v[24]; } R685D00;
-typedef struct { u8 pad[0x3580]; R685D00 r[1]; } S685D00;
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -232,21 +139,6 @@ typedef struct { u8 pad[0x3580]; R685D00 r[1]; } S685D00;
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma inline_depth(8)
-void *RosterPlan_GetShared(void);
-void PlayerSearch_SetPositionFilter(void *, u32);
-void *PlayerSearch_GetResultList(void *);
-void PlayerSearch_ExcludePitcherType(void *, s32);
-void PlayerRanking_Create(void *);
-void PlayerRanking_Destroy(void *, s32);
-void PlayerRanking_CopyPlayers(void *, void *);
-void PlayerList_SortByKey(void *, u32, s32);
-u32 PlayerRanking_GetPlayer(void *, s32);
-s32 RosterPlan_CountStarterPitchers(void *);
-s32 Draft_NeedsBatter(void);
-void RosterPlan_FilterNeededFielders(void *, void *);
-void RosterPlan_AddCoveredKinds(void *, void *);
-void RosterPlan_FilterNeededPitchers(void *, void *);
-extern u8 *gDreamDraftPool;
 #pragma cplusplus on
 class V686090 { public: virtual s32 m0(); virtual void m1(); };
 static inline s32 m0_686090(void *o) { return ((V686090 *)o)->m0(); }
@@ -258,12 +150,9 @@ static inline void m1_686090(void *o) { ((V686090 *)o)->m1(); }
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
 
-extern u32 DreamDraftPool_GetNeedPosition(u32);
-extern s32 DreamDraftPool_GetFielderSortKey(void);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" s32 DreamDraftPool_FilterPitchers(Unk686654 *arg0, s32 arg1);
 
 #pragma cplusplus reset
 
@@ -579,18 +468,12 @@ extern int Window_AddPictureAtXY();
 extern int Window_Clear();
 extern int TeamName_Show();
 extern int SeasonTeamCell_ShowTeamWithNumber();
-extern int Window_FlushBatch();
-extern int Window_AddText();
 extern int Window_AddPicture();
-extern int Window_SetImmediateDraw();
 extern int Window_ClearDrawLists();
-extern int NumberText_SetColor();
 extern int WeekdayPicture_ShowDay();
 extern int Season_CalcWeekday();
 void *Season_GetCalendar(void);
-extern int Pane_SetPos();
 s32 SeasonSaveCard_HasTwoDigits(s32 arg0, s32 arg1);
-extern int SeasonLayout_GetPicturePosition();
 extern int NumberText_SetValue();
 #pragma cplusplus off
 #pragma cplusplus on
@@ -690,9 +573,6 @@ extern "C" void SeasonSaveCard_Show(void *arg0, E687 *arg1, s32 arg2) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 
-
-
-
 extern s32 MatchStat_GetExtended(void *, s32);
 extern void *SeasonMatchRoster_Create(void *);
 extern void MatchRoster_SetSeasonMode(void *, s32);
@@ -738,12 +618,7 @@ void *MatchGrowth_New(void) {
     return p;
 }
 
-extern void *Memory_New(s32);
-extern void *GrowthSource_Create(void *);
-extern void *GrowthValues_Clear(void *);
-extern void *lbl_1_data_15E3A8[];
 extern void *Season_GetUserTeam(void);
-extern s32 Roster_GetTeamSize(void *, s32);
 extern void GrowthValues_Reset(void *);
 extern s32 MatchTeam_GetPlayerId(void *, s32);
 extern s32 MatchTeam_GetPlayer(void *, s32);
@@ -1059,7 +934,6 @@ typedef struct Points6817E4 {
     s32 row2[27];
 } Points6817E4;
 
-extern s32 fn_1_107A00(void *, s32, s32);
 extern Points6817E4 *GrowthSource_FindPlayer(void *, u16);
 extern s32 PlayerTable_IsPitcher(u16);
 extern u32 PlayerTable_GetPitcherStars(u16);
@@ -1156,7 +1030,6 @@ extern "C" void TeamGrowth_RollStarBonus(u8 *self, s32 lvl, u16 id, Points6817E4
     }
 }
 #pragma cplusplus reset
-
 
 extern void *lbl_1_data_15E408[];
 void *GrowthIndexList_Init(void *);
@@ -1547,8 +1420,6 @@ void OldPlayerTree_Rebalance(void *arg0, void *arg1)
     }
 }
 
-
-
 #pragma dont_inline on
 void OldPlayerTree_FreeNodes(void *arg0, N68900C *arg1) {
     if (arg1->unkBC != 0) {
@@ -1594,8 +1465,6 @@ S689144 *OldPlayerTree_SetPair(S689144 *arg0, S689144 *arg1, S689144Body *arg2) 
     return arg0;
 }
 
-
-
 extern void *lbl_1_data_15E450[];
 extern void GrowthPolicy_Create(void*);
 void* SeasonGrowthPolicy_Create(void* arg0) {
@@ -1615,7 +1484,6 @@ s32 SeasonGrowthPolicy_Destroy(s32 arg0, int arg1) {
 }
 
 extern s32 *gSeasonSettings;
-extern void *Season_GetCalendar(void);
 extern s32 Season_GetMonth(void *);
 extern s32 TeamMonth_GetWins(void *, s32);
 extern s32 TeamMonth_GetLosses(void *, s32);
@@ -1763,7 +1631,6 @@ s32 Growth_GetLevelCost(void *arg0, s32 arg1) {
     e = &gGrowthCosts[idx];
     return e->base + (e->scale * ((arg1 * 1000) / (hi - lo))) / 1000;
 }
-
 
 extern void MatchRoster_FillAllStars(void);
 extern void MatchRoster_FillTeam(void);

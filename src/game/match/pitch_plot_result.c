@@ -1,11 +1,9 @@
 /* Functions from 0x001A679C to 0x001AC444 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #pragma cplusplus on
-struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 class Item1AC33C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
 #pragma cplusplus reset
 
-extern void BoxScoreTable_Update(void);
 extern void *lbl_1_data_40014[];
 void *PitchReplayPanel_Create(void *, void *);
 extern void PitchMark_SetType();
@@ -18,7 +16,6 @@ extern u32 Match_GetAwayTeam(void);
 extern void LineupMenu_BuildParts(void *);
 extern void ResultScreen_BuildTeamCell(void *);
 extern u8 gPitchBreakSteps[];
-extern void BoxScoreTable_Release(void);
 extern void Node_SetAlpha(void *, f32);
 extern u32 gPitchMarkBlinkCount;
 extern s32 gPitchMarkDirections[];
@@ -28,10 +25,8 @@ extern void PitchPlotResult_ShowMarks(void *, f32);
 extern void PitchResult_ShowTeam(void *);
 extern void PitchPlotResult_FillTeamTypes(void *);
 extern s32 PitchPlotResult_ShowPreviousPitch(void *);
-struct B14 { u8 b[14]; };
 #pragma cplusplus on
 struct VObj1AAB3C { virtual ~VObj1AAB3C(); };
-struct VObj1A7BD8 { virtual void v00(); virtual void v04(); virtual void v08(s32); virtual void v10(s32); };
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus reset
 typedef struct { u16 v[7]; } U16x7;
@@ -81,19 +76,11 @@ struct ObjVtE4 {
     virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
     virtual void vfD8(); virtual void *vfDC(); virtual void vfE0(); virtual void vfE4();
 };
-struct ObjVt14 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 struct ObjVt40 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(); virtual void vf40(s32);
-};
-struct ObjVt14P {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14(void *);
 };
 struct ObjVtD0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -117,7 +104,6 @@ extern void Math_ClearVec4(void *);
 extern void Picture_SetAutoPos(void *, s32);
 extern void Picture_Load(void *, s32, s32);
 extern s32 PitchResult_GetTypePicture(s32);
-extern void PitchTypeCounter_ShowCount(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *lbl_1_data_40050[];
 extern void *lbl_1_data_400C8[];
@@ -135,7 +121,6 @@ static inline void SetPosFC(void *p, f32 x, f32 y) {
 extern void PitchResult_Init(void *);
 extern void PitchResult_SwitchTeam(void);
 extern void Match_SwitchMenuSide(void);
-extern void PitchTypeCounter_Release(void *);
 extern void PitchResult_Release(void *);
 extern void PitchPlotResult_SetReplay(void *, int);
 extern s32 PitchPlotResult_ShowNextPitch(void *);
@@ -144,14 +129,11 @@ extern void PitchPlotResult_HideMarks(void *);
 extern void Pane_Create(void *);
 extern void Pane_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, int, int);
-extern void NumberPaneList_Destroy(void *, int);
 extern void PitchResult_Destroy(void *, int);
 extern void Picture_Destroy(void *, int);
 extern void Memory_Delete(void *);
 void PitchResult_Update(void *);
 extern void PitchResult_Create(void *);
-extern void NumberPaneList_Create(void *);
-extern u8 lbl_1_data_3FE08[];
 extern void *lbl_1_data_40108[];
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Scene_GetManager(void);
@@ -159,33 +141,18 @@ extern s32 Scene_GetPrevious(void);
 extern void *Memory_New(s32);
 extern void Task_Start(void *, void *, s32);
 extern void *Picture_Create(void *);
-void *PitchZoneResult_Create(void *);
-void *PitchTypeCounter_Create(void *);
-void *PitchTypeCounter_Destroy(void *, s32);
-void PitchTypeLabel_Init(void *);
-void *PitchTypeCounter_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void PitchResult_Init(void *);
-extern void PitchResult_SwitchTeam(void);
-extern void Match_SwitchMenuSide(void);
-extern void PitchTypeCounter_Release(void *);
-extern void PitchResult_Release(void *);
 
 #pragma cplusplus on
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void *PitchResult_GetPartsPane(void *arg0);
-extern u8 lbl_1_data_3FDF8[];
-extern u8 lbl_1_data_3FDF0[];
 #pragma ppc_iro_level 1
-struct V1A6BBC { virtual void vf08(); virtual void vf0C(); virtual void vf10(void *); };
 struct Vec1A6BBC { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void PitchResult_BuildParts(void *);
-extern "C" void PitchZoneResult_BuildCounters(void *);
 extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void Screen_AddPicture(void *, s32, s32, s32);
 extern "C" void *SurfBuilder_Create(s32);
@@ -197,41 +164,24 @@ extern "C" void Picture_SetData(void *, void *);
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma cplusplus on
 extern "C" s32 PitchResult_GetPitcherCount(void *);
-extern "C" int PitchTypeLabel_GetPicture(int* arg0);
-extern "C" void PitchTypeCounter_SetVisible(void *arg0);
-extern "C" void *PitchZoneResult_GetCounter(void *arg0, int arg1);
-extern "C" void PitchZoneResult_SetZoneCount(void *arg0, u8 arg1, u8 arg2, s32 arg3);
 extern "C" u8 *Match_GetPitchTypeStats(s32, s32, s32, s32, s32, s32);
-extern "C" s32 PitchResult_SumCounts(...);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 void PitchResult_ShowTeam(void *);
-class V1A { public: virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7(); virtual void m8(); virtual void m9(); virtual void m10(); virtual void m11(); virtual void m12(); virtual void m13(); virtual void m14(); virtual void m15(); virtual void m16(); virtual void m17(); virtual void m18(); virtual void m19(); virtual void m20(); virtual void m21(); virtual void m22(); virtual void m23(); virtual void m24(); virtual void m25(); virtual void m26(); virtual void m27(); virtual void m28(); virtual void m29(); virtual void m30(); virtual void m31(); virtual void m32(); virtual void m33(); virtual void m34(); virtual void m35(); virtual void m36(); virtual void m37(); virtual void m38(); virtual void m39(); virtual void m40(); virtual void m41(); virtual void m42(); virtual void m43(); virtual void m44(); virtual void m45(); virtual void m46(); virtual void m47(); virtual void m48(); virtual void m49(); virtual void m50(); virtual void m51(); virtual void m52(); virtual s32 m53(); };
-extern "C" void *memset(void *, int, unsigned long);
-class W1A6E3C { public: virtual void m0(); virtual void m1(); virtual void m2(s32); };
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -257,8 +207,6 @@ void *PitchMark_Create(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma dont_inline reset
 
-extern void Picture_Destroy(void*, int);
-extern void Memory_Delete(void*);
 void* PitchMark_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { Picture_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
@@ -273,9 +221,7 @@ void *PitchMark_New(void *arg0, s32 arg1, s32 arg2) {
 }
 
 extern s32 gPitchMarkPictures[][6];
-extern void Picture_SetAutoPos(void *, s32);
 extern void Picture_Load(void *, s32, s32);
-extern void *Memory_New(s32);
 extern void Screen_AttachNode(void *, void *);
 extern void PitchTypeRow_Build(void *);
 extern void *PitchTypeRow_Create(void *);
@@ -311,10 +257,8 @@ void PitchMark_SetDirection(void *arg0, s32 arg1) {
 #pragma dont_inline reset
 
 extern void Node_SetAlpha(void *, f32);
-extern void *Picture_Create(void *);
 extern void PitchMark_LoadPicture(void *);
 extern void PitchMark_SetDirection(void *, s32);
-extern u32 gPitchMarkBlinkCount;
 extern void *lbl_1_data_4008C[];
 #pragma cplusplus on
 /* Sets a point to zero. */
@@ -372,7 +316,6 @@ void *PitchTypeRow_Destroy(void *arg0, s32 arg1) {
 }
 
 extern void *PitchPlotResult_Create(void *);
-extern void Task_Start(void *, void *, s32);
 #pragma dont_inline on
 void *PitchTypeRow_New(void *arg0) {
     void *obj = Memory_New(0x100);
@@ -583,8 +526,6 @@ extern "C" void *PitchReplayPanel_Destroy(void *self, s32 flag) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
-extern void *lbl_1_data_40014[];
 void *PitchReplayPanel_Create(void *, void *);
 extern void PitchReplayPanel_Build(void *);
 extern void PitchMark_SetType();
@@ -686,7 +627,6 @@ extern "C" void PitchReplayPanel_Build(void *self) {
     Pane_SetPosXY(((S1A88E8 *)self)->m108, pos.x, pos.y);
 }
 #pragma cplusplus reset
-
 
 extern s32 PitchResult_GetTypePicture(s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -813,7 +753,6 @@ extern "C" void PitchPlotResult_Release(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-void PitchResult_Update(void *);
 void PitchPlotResult_UpdateReplay(void *);
 void PitchMark_TickBlink(void);
 #pragma dont_inline on
@@ -985,7 +924,6 @@ extern "C" void PitchPlotResult_HideMarks(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 struct VS1A965C { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17(); virtual void p18(); virtual void p19(); virtual void p20(); virtual void p21(); virtual void p22(); virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26(); virtual void p27(); virtual void p28(); virtual void p29(); virtual void p30(); virtual void p31(); virtual void p32(); virtual void p33(); virtual void p34(); virtual void p35(); virtual void p36(); virtual void p37(); virtual void p38(); virtual void p39(); virtual void p40(); virtual void p41(); virtual void p42(); virtual void p43(); virtual void p44(); virtual void p45(); virtual void p46(); virtual void p47(); virtual void p48(); virtual void p49(); virtual void p50(); virtual void p51(); virtual void p52(); virtual s32 vDC(); };
-struct VW1A965C { virtual void p0(); virtual void p1(); virtual void v10(s32); };
 struct VM1A965C { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void v44(void *); };
 extern "C" void PitchReplayPanel_SetType(void *arg0, s32 arg1);
 extern "C" void PitchReplayPanel_SetMark(void *arg0);
@@ -1046,7 +984,6 @@ void PitchPlotResult_StartPitch(void *__restrict self, u8 *__restrict d, s32 idx
 #pragma dont_inline reset
 #pragma opt_common_subs reset
 
-
 s32 PitchReplayPanel_GetPitcherPlate(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xF8);
 }
@@ -1100,7 +1037,6 @@ void PitchMark_ReturnToPlace(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void PitchMark_ReturnToPlace(void *);
-extern "C" void *Match_GetPitchLogEntry(void *, s32);
 extern "C" s32 PitchPlotResult_IsPitcherChosen(void *, u8 *);
 extern "C" s32 PitchPlotResult_IsResultChosen(void *, u8 *);
 extern "C" void PitchPlotResult_StartPitch(void *, u8 *, s32, s32);
@@ -1141,13 +1077,6 @@ extern "C" s32 PitchPlotResult_ShowPreviousPitch(void *arg0) {
     return 0;
 }
 #pragma cplusplus reset
-
-typedef struct {
-    s32 index;
-    u32 resource;
-} Resource1A88E8;
-
-
 
 __declspec(section ".rodata") f32 lbl_1_rodata_14368 = 0.5f;
 __declspec(section ".rodata") U16x7 lbl_1_rodata_1436C = {
@@ -1227,17 +1156,8 @@ int PitchPlotResult_SwitchTeam(void *arg0) {
 struct O1A9D58 { virtual void v08(); virtual void v0C(); virtual void v10(int); u8 pad[0xFC]; };
 struct S1A9D58 { u8 pad0[0x3240]; O1A9D58 obj[2]; u8 gfx[0x100]; void *h; };
 struct D1A9D58 { u32 v[2]; };
-extern u32 lbl_1_data_3FF80[];
-extern "C" void PitchResult_BuildParts(void *);
-extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern "C" void Screen_AddHelpLabel(void *, s32, s32, s32);
-extern "C" void Screen_AddPicture(void *, s32, s32, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Screen_AttachNode(void *, void *);
@@ -1278,7 +1198,6 @@ extern "C" void PitchPlotResult_BuildParts(S1A9D58 *self) {
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-
 void PitchPlotResult_ShowTeam(void *arg0) {
     PitchResult_ShowTeam(arg0);
     PitchPlotResult_ShowMarks(arg0, lbl_1_rodata_141FC);
@@ -1297,15 +1216,12 @@ void PitchPlotResult_ShowPitcher(void *arg0, s32 arg1) {
 #pragma cplusplus on
 struct VS1A9F98 { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17(); virtual void p18(); virtual void p19(); virtual void p20(); virtual void p21(); virtual void p22(); virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26(); virtual void p27(); virtual void p28(); virtual void p29(); virtual void p30(); virtual void p31(); virtual void p32(); virtual void p33(); virtual void p34(); virtual void p35(); virtual void p36(); virtual void p37(); virtual void p38(); virtual void p39(); virtual void p40(); virtual void p41(); virtual void p42(); virtual void p43(); virtual void p44(); virtual void p45(); virtual void p46(); virtual void p47(); virtual void p48(); virtual void p49(); virtual void p50(); virtual void p51(); virtual void p52(); virtual s32 vDC(); };
 struct VW1A9F98 { virtual void p0(); virtual void p1(); virtual void v10(s32); };
-struct VM1A9F98 { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void v44(void *); };
-extern "C" s32 PitchResult_GetPitcherCount(void *);
 extern "C" u8 PitchResult_GetPitcherRow(void *arg0, s32 arg1);
 extern "C" s32 PitchResult_GetChosenResult(void *arg0);
 extern "C" void PitchTypeRow_SetCount(void *arg0, s32 arg1);
 extern "C" void *PitchTypeTable_GetRow(void *arg0, s32 arg1);
 extern "C" void PitchTypeRow_ShowType(void *arg0, int arg1);
 extern "C" void PitchTypeRow_SetDirection(void *arg0);
-extern "C" u8 *Match_GetPitchTypeStats(s32, s32, s32, s32, s32, s32);
 struct B1A9F98 { u8 b[14]; };
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -1339,7 +1255,6 @@ void PitchPlotResult_FillTeamTypes(void * arg0_) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 extern void Layout_LoadPoint(void *, s32, void *);
 extern void *PitchResult_GetPartsPane(void *);
 extern void *PitchTypeTable_New();
@@ -1358,7 +1273,6 @@ void PitchTypeRow_SetDirection(void *arg0) {
 #pragma cplusplus on
 struct VS1AA1C8 { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17(); virtual void p18(); virtual void p19(); virtual void p20(); virtual void p21(); virtual void p22(); virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26(); virtual void p27(); virtual void p28(); virtual void p29(); virtual void p30(); virtual void p31(); virtual void p32(); virtual void p33(); virtual void p34(); virtual void p35(); virtual void p36(); virtual void p37(); virtual void p38(); virtual void p39(); virtual void p40(); virtual void p41(); virtual void p42(); virtual void p43(); virtual void p44(); virtual void p45(); virtual void p46(); virtual void p47(); virtual void p48(); virtual void p49(); virtual void p50(); virtual void p51(); virtual void p52(); virtual s32 vDC(); };
 struct VW1AA1C8 { virtual void p0(); virtual void p1(); virtual void v10(s32); };
-struct VM1AA1C8 { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void v44(void *); };
 extern "C" u8 PitchResult_GetPitcherRow(void *arg0, s32 arg1);
 extern "C" void PitchResult_MirrorCounts(void *, void *);
 extern "C" s32 PitchResult_GetChosenResult(void *arg0);
@@ -1369,10 +1283,7 @@ extern "C" void PitchTypeRow_ShowType(void *arg0, int arg1);
 extern "C" void PitchTypeRow_SetMark(void *arg0);
 struct Abilities1AA370 { u8 rank[14]; };
 extern "C" struct Abilities1AA370 PitchCounts_Copy(const struct Abilities1AA370 *src);
-extern "C" s32 Player_GetThrowingHand(void *);
-extern "C" s32 Player_GetPitchType(void *, s32);
 extern "C" s32 Match_GetSide(s32);
-extern "C" u8 *Match_GetPitchTypeStats(s32, s32, s32, s32, s32, s32);
 struct E1AA1C8 { u8 h[0x104]; struct { void *p; u8 b[0x28]; } e[4]; };
 struct B1AA1C8 { u8 b[14]; };
 static inline void call368(void *w, s32 k, s32 r) {
@@ -1415,7 +1326,6 @@ extern "C" void PitchPlotResult_FillPitcherTypes(u8 *arg0) {
 #pragma dont_inline reset
 #pragma inline_depth(smart)
 
-
 void PitchTypeRow_SetMark(void *arg0) {
     void PitchMark_SetType();
     PitchMark_SetType(M2C_FIELD(arg0, void **, 0xF8));
@@ -1448,15 +1358,10 @@ extern void PitchPlotResult_CalcMarkPlace(void *arg0, f32 *outX, f32 *outY, f32 
 #pragma cplusplus on
 struct VS1AA4AC { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17(); virtual void p18(); virtual void p19(); virtual void p20(); virtual void p21(); virtual void p22(); virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26(); virtual void p27(); virtual void p28(); virtual void p29(); virtual void p30(); virtual void p31(); virtual void p32(); virtual void p33(); virtual void p34(); virtual void p35(); virtual void p36(); virtual void p37(); virtual void p38(); virtual void p39(); virtual void p40(); virtual void p41(); virtual void p42(); virtual void p43(); virtual void p44(); virtual void p45(); virtual void p46(); virtual void p47(); virtual void p48(); virtual void p49(); virtual void p50(); virtual void p51(); virtual void p52(); virtual s32 vDC(); };
 struct VW1AA4AC { virtual void p0(); virtual void p1(); virtual void v10(s32); };
-struct VM1AA4AC { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void v44(void *); };
 extern "C" void *PitchResult_GetPartsPane(void *arg0);
 extern "C" void *PitchMark_New(void *arg0, s32 arg1, s32 arg2);
 extern "C" void PitchMark_KeepPlace(void *arg0, f32 arg1, f32 arg2);
-extern "C" s32 Player_GetThrowingHand(void *);
-extern "C" s32 Player_GetPitchType(void *, s32);
 extern "C" s32 Match_GetSide(s32);
-extern "C" void *Match_GetPitchLogEntry(void *, s32);
-extern "C" u16 Match_CountPitchLog(void *);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline off
@@ -1493,9 +1398,6 @@ extern "C" void PitchPlotResult_BuildMarks(u8 *self) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
-extern f32 lbl_1_rodata_14368;
-extern void PitchResult_ShowTeam(void *);
 extern void PitchPlotResult_FillTeamTypes(void *);
 void PitchMark_KeepPlace(void *arg0, f32 arg1, f32 arg2) {
     M2C_FIELD(arg0, f32 *, 0xFC) = arg1;
@@ -1555,11 +1457,7 @@ void PitchPlotResult_CalcMarkPlace(void *arg0, f32 *outX, f32 *outY, f32 x, f32 
 }
 #pragma fp_contract reset
 extern s32 Match_GetSide(s32);
-extern u32 Match_GetHomeTeam(void);
-extern u32 Match_GetAwayTeam(void);
-extern void LineupMenu_BuildParts(void *);
 extern void ResultScreen_BuildTeamCell(void *);
-extern u8 gPitchBreakSteps[];
 void PitchPlotResult_GetBreakStep(void *arg0, u8 arg1, s32 arg2, u8 *arg3, u8 *arg4) {
     s32 i = arg1 * 2;
     *arg3 = gPitchBreakSteps[i];
@@ -1718,14 +1616,6 @@ extern "C" void ResultScreen_BuildTeamCell(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern u8 lbl_1_data_403A8[];
-extern void *BoxScoreTable_Create(void *);
-extern void PictureList_Create(void *);
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Scene_GetManager(void);
-extern s32 Scene_GetPrevious(void);
-extern void Task_Start(void *, void *, s32);
-void *InningFractionList_Create(void *);
 void *PitchingBoxScore_Create(void *);
 void *PitchingBoxScore_New(void *arg0) {
     void *obj = Memory_New(0x43C0);

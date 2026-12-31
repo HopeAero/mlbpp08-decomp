@@ -1,154 +1,21 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-#pragma cplusplus on
-class V46924 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(f32, f32);
-};
-#pragma cplusplus reset
-typedef struct { s32 a[2]; } Pair2DD8;
-typedef struct { u16 a[10]; } Tbl2DD8;
-typedef struct { u8 pad[0xA8]; s32 tbl[2]; f32 a; f32 b; } Rodata2DD8;
-extern const Rodata2DD8 lbl_1_rodata_2DD8;
 void LogoTextMenu_SetOnKeyboard(void *, s32);
 void Pane_Destroy(void *, s32);
-void Camera_Destroy(void *, s32);
-void Scene_Destroy(void *, s32);
-void UniformPainter_Destroy(void *, s32);
-void MenuScreen_Init(void *);
-void fn_1_16070(void *, s32);
-void OriginalTeamMenu_SetMode(int *, int);
-void *OriginalTeamMenu_GetModeData(void *);
-void *OriginalTeamBackground_Destroy(void *, s32);
 
-
-void KeyboardScreen_Build(void *);
-typedef struct { s32 a[3]; } Tbl2C94;
-extern const Tbl2C94 lbl_1_rodata_2C94;
-typedef struct { s32 a[4]; } Tbl2D50;
-s32 Screen_GetLayer(void *, s32);
 void Pane_SetRoot(void *, s32);
 void Screen_AttachNode(void *, void *);
-void *Picture_AddFromFile(s32, s32, s32, s32);
-void ListCursor_InitLine(void *, s32, s32, s32);
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
-class V41E48 { public: virtual void v0(); virtual void v1(); virtual void vf10(void *); virtual void v3(); };
-class VObj41298 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
-    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
-    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
-    virtual s32 vB8(s32); virtual s32 vBC(); virtual void vC0(); virtual void vC4();
-    virtual void vC8(); virtual void vCC(); virtual void *vD0(); virtual void vD4();
-    virtual void vD8(); virtual s32 vDC(s32);
-    virtual void vE0(); virtual void vE4(); virtual void vE8(); virtual void vEC();
-    virtual void vF0();
-};
 class VObjDel41418 { public: virtual void v08(s32); };
-extern "C" s32 OriginalTeamMenu_HasClub(void *arg0);
-extern "C" void OriginalTeamMenu_AskAccept(u8 *arg0);
-extern "C" s32 Scene_GetCurrent(void *);
-extern "C" void Scene_SaveCursor(void *, s32, s32);
-struct VObjC0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32);
-};
 #pragma cplusplus reset
-void Screen_SetState(void *, s32);
-void KeyboardScreen_Init(void *);
-void MenuScreen_Refresh(void *);
-void *fn_1_CA6F4(void *);
-void KeyboardScreen_Update(void *);
-void InitialMenu_UpdateButtons(void *);
-s32 Keyboard_IsShowingVariants(void);
-void InitialMenu_SetOnKeyboard(void *, s32);
-void Screen_AddHelpItem(void *, s32);
-void Screen_AddHelpButton(void *, s32, s32);
-void ListCursor_SetIndex(void *, s32);
-void TeamPanel_SetName(void *, void *);
-void TeamPanel_SetInitial(void *, s32);
-void TeamPanel_SetInitialColor(void *, s32);
-void TeamPanel_SetCity(void *, s32);
-extern u8 *Arrange_GetEditedSlot(void);
-void *fn_1_CA6FC(void *);
-s32 TextField_GetChars(void *);
-s32 TextField_GetCursor(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
-void TextField_EraseAt(void *, s32);
-void TextField_CursorLeft(void *);
-void fn_1_E4000(void *, void *);
-void fn_1_CC690(void *, s32);
-void Keyboard_SetLetterSet(void *, s32);
 
-extern u8 lbl_1_rodata_2C50[68];
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 void *Memory_New(u32);
 void Task_Start(void *, void *, s32);
-void KeyboardScreen_Create(void *);
-void ListCursor_Create(void *);
-void PictureList_Create(void *);
-void Picture_Create(void *);
-void Text_Copy(void *, u16 *);
-void Picture_Destroy(void *, s32);
-void __construct_array(void *, void *, void *, s32, s32);
-void PictureList_Destroy(void *, s32);
-void ListCursor_Destroy(void *, s32);
-void KeyboardScreen_Destroy(void *, s32);
 void Memory_Delete(void *);
-extern u8 lbl_1_data_3BF8[248];
-extern u8 lbl_1_data_3E48[248];
-void PageCounter_SetPage(void *, s32);
 extern void *memcpy(void *, const void *, u32);
-extern u16 lbl_1_rodata_2C70[2];
-void *InitialMenu_Create(void *arg0);
-
-extern void KeyboardScreen_Release(void *);
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 
 #pragma cplusplus reset
 #pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void TeamPanel_ShowInitial(void *, u16);
-extern "C" s32 KeyboardScreen_CompareText(u16 *a, u16 *b, s32 n);
-extern "C" s32 Keyboard_GoToLastColumn(...);
-extern "C" s32 Keyboard_GoToFirstColumn(...);
 class S41698 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
@@ -182,26 +49,13 @@ static inline void FF4_41698(void *o) { ((S41698 *)o)->fF4(); }
 static inline void M10_41698(void *o, s32 a) { ((M41698 *)o)->f10(a); }
 static inline s32 N3C_41698(void *o) { return ((N41698 *)o)->f3C(); }
 #pragma cplusplus reset
-s32 Input_IsAcceptPressed(s32);
-s32 Input_IsCancelPressed(s32);
-s32 Input_IsLeftPressed(s32);
-s32 Input_IsRightPressed(s32);
-s32 Input_IsUpPressed(s32);
-s32 Input_IsDownPressed(s32);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
 
 #pragma dont_inline reset
 
 #pragma function_align 4
 
 #pragma function_align reset
-#pragma cplusplus on
 
-#pragma cplusplus reset
-
-s32 TextField_TypeChar(void *, s32);
-void TeamPanel_ShowInitial(void *, u16);
 #pragma cplusplus on
 #pragma inline_depth(0)
 
@@ -209,66 +63,25 @@ void TeamPanel_ShowInitial(void *, u16);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class C41BB8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
 void Layout_LoadPoint(void *, s32, s32);
-s32 Screen_GetLayer(void *, s32);
-void *Screen_CreatePanel(s32, s32);
 void Pane_SetRoot(void *, s32);
 void Pane_SetPosXY(void *, f32, f32);
-void Panel_SetPalette(void *, s32);
-void Screen_AddPictureGroup(void *, s32, s32, s32);
 s32 TeamPanel_CreateIn(...);
-void KeyboardScreen_BuildParts(void *, s32, s32, s32, s32);
-void InitialMenu_BuildButtons(u8 *arg0);
-void *CursorFrame_New(s32, s32);
-void CursorFrame_SetSize(void *, f32, f32);
-extern u8 lbl_1_rodata_2C50[68];
 #define F(o) (*(f32 *)(tbl + (o)))
 
 }
 #undef F
 #pragma cplusplus reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern s32 ListCursor_GetIndex(void *);
-extern void Pane_GetWorldPos(void *, void *);
 extern void Pane_SetPosXY(void *, f32, f32);
-void Keyboard_ShowCursors(void *, s32);
-#pragma cplusplus on
-struct VObj41F54 {
-    virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void *v14(s32);
-};
 
-#pragma cplusplus reset
-
-void Keyboard_ShowFrame(void *, s32);
-void CursorFrame_SetStill(void *, s32);
 void Sprite_LoadImage(void *, s32, void *);
-extern s32 *lbl_1_rodata_2CA0[2];
-void TeamInitial_SetLetter(void *arg0, s32 arg1);
 
 extern void Sprite_Destroy(void*, int);
-extern void Memory_Delete(void*);
 
 void *Memory_NewInHeap(u32, s32);
-void *TeamInitial_Create(void *, s32);
-#pragma cplusplus on
-class VObj42410 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(void *, s32);
-};
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -276,323 +89,52 @@ public:
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
-void *LogoTextMenu_Create(void *);
-void Task_Start(void *, void *, s32);
-void Picture_Destroy(void *, s32);
-void __destroy_arr(void *, void *, s32, s32);
-void PictureList_Destroy(void *, s32);
-void ListCursor_Destroy(void *, s32);
-void KeyboardScreen_Destroy(void *, s32);
-void Memory_Delete(void *);
-
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(void *);
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void KeyboardScreen_Release(void *);
-
-#pragma cplusplus reset
-
-extern u8 screenFiles42[68];
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct VObjDC {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual s32 vfDC(s32);
-};
-extern "C" void LogoTextMenu_UpdateButtons(void *);
-extern "C" void LogoTextMenu_ChangeUnderline(void *, u32);
 extern "C" void LogoTextMenu_DeleteLetter(void *);
-extern "C" s32 Input_IsPreviousTabPressed(s32);
-extern "C" s32 Input_IsNextTabPressed(s32);
-extern "C" s32 Input_IsDeletePressed(s32);
-extern "C" s32 Input_IsMinusPressed(s32);
-extern "C" void TextField_CursorRight(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
 
 #pragma opt_optimizecontrolflow off
-class V42AC4 {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10(s32);
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual s32 v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50();
-    virtual void v54();
-    virtual void v58();
-    virtual void v5C();
-    virtual void v60();
-    virtual void v64();
-    virtual void v68();
-    virtual void v6C();
-    virtual void v70();
-    virtual void v74();
-    virtual void v78();
-    virtual void v7C();
-    virtual void v80();
-    virtual void v84();
-    virtual void v88();
-    virtual void v8C();
-    virtual void v90();
-    virtual void v94();
-    virtual void v98();
-    virtual void v9C();
-    virtual void vA0();
-    virtual void vA4();
-    virtual void vA8();
-    virtual void vAC();
-    virtual void vB0();
-    virtual void vB4();
-    virtual s32 vB8(s32);
-    virtual s32 vBC();
-    virtual void vC0();
-    virtual void vC4();
-    virtual void vC8();
-    virtual void vCC();
-    virtual void vD0();
-    virtual void vD4();
-    virtual void vD8();
-    virtual void vDC();
-    virtual void vE0();
-    virtual void vE4();
-    virtual void vE8();
-    virtual void vEC();
-    virtual void vF0();
-    virtual void vF4();
-};
 extern "C" {
-extern "C" void Screen_SetState(void *, s32);
-extern "C" s32 KeyboardScreen_CompareText(u16 *a, u16 *b, s32 n);
 void (LogoTextMenu_DeleteLetter)(void *arg0);
 void (LogoTextMenu_SetOnKeyboard)(void *arg0, s32 arg1);
-extern "C" s32 Input_IsUpPressed(s32);
-extern "C" s32 Input_IsDownPressed(s32);
-extern "C" s32 Input_IsRightPressed(s32);
-extern "C" s32 Input_IsLeftPressed(s32);
-extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void ListCursor_MoveUp(void *);
-extern "C" void ListCursor_MoveDown(void *);
-extern "C" void *fn_1_CA6F4(void *);
-extern "C" void *fn_1_CA6FC(void *);
-extern "C" void fn_1_E4000(void *, void *);
-extern "C" s32 TextField_GetChars(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void LogoLetters_SetText(void *, const u16 *);
 
 }
 #pragma opt_optimizecontrolflow reset
 
-extern s32 TextField_TypeChar(void *, s32);
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma cplusplus on
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
-extern u8 *Arrange_GetEditedSlot(void);
-void *fn_1_CA6FC(void *);
-void *fn_1_CA6F4(void *);
-s32 TextField_GetChars(void *);
-s32 TextField_GetCursor(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
-void TextField_EraseAt(void *, s32);
-void TextField_CursorLeft(void *);
-void fn_1_E4000(void *, void *);
-void LogoText_FromChars(void *, s32);
 void LogoLetters_ShowRecord(void *, const u8 *);
 void LogoLetters_SetLetters(void *, const u8 *);
 void LogoLetters_SetColor(void *, s32);
-void LogoTextMenu_SetOnKeyboard(void *, s32);
-void fn_1_CC690(void *, s32);
-void Keyboard_SetLetterSet(void *, s32);
-void *memset(void *, int, unsigned long);
 
 #pragma cplusplus on
 class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
-s32 Screen_GetLayer(void *, s32);
-void *Screen_CreatePanel(s32, s32);
-void Pane_SetRoot(void *, s32);
 void Pane_SetPosXY(void *, f32, f32);
-void Panel_SetPalette(void *, s32);
-void Screen_AddPictureGroup(void *, s32, s32, s32);
 void *LogoLetters_Create(void *arg0);
 void LogoLetters_SetMode(void *arg0, s32 arg1);
-void KeyboardScreen_BuildParts(void *, s32, s32, s32, s32);
-void LogoTextMenu_BuildButtons(u8 *arg0);
-void *CursorFrame_New(s32, s32);
-void CursorFrame_SetSize(void *, f32, f32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
 void Screen_AttachNode(void *, void *);
-void Picture_SetData(void *, void *);
-u8 *Arrange_GetEditedSlot(void);
-void Picture_Load(void *, s32, s32);
-void *PageCounter_New(void *, s32);
-void PageCounter_SetColor(void *, s32);
-void PageCounter_SetPartPos(void *, s32, f32, f32);
-void PageCounter_SetPage(void *, s32);
-void PageCounter_SetTotal(void *, s32);
-void LogoTextMenu_ChangeUnderline(void *arg0, u32 arg1);
 #define OB(o) (*(C431E4 **)(p + (o)))
 
 }
 #undef OB
 #pragma cplusplus reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-void *LogoColorMenu_Create(void *arg0);
-
-extern u8 lbl_1_data_3F40[224];
-void MenuScreen_Create(void *);
-void ListCursor_Create(void *);
-void Picture_Create(void *);
-void __construct_array(void *, void *, void *, s32, s32);
-
-void MenuScreen_Destroy(void *, s32);
-
-extern u8 lbl_1_rodata_2D60[68];
-#pragma cplusplus on
-
-#pragma cplusplus reset
-#pragma cplusplus on
-class O43B64 { public: virtual ~O43B64(); };
-struct S43B64 { u8 a[0x35D0]; O43B64 *many[0xC]; };
-extern "C" void fn_1_E4D1C(void *);
-
-#pragma cplusplus reset
-
-void MenuScreen_Build(void *);
-void LogoColorMenu_Build(void *);
-void LogoColorMenu_DrawPreview(void *arg0);
-
-void LogoColorMenu_DrawCursor(void *);
-void MenuScreen_Refresh(void *);
-s32 Input_IsUpPressed(s32);
-s32 Input_IsDownPressed(s32);
-s32 Input_IsRightPressed(s32);
-s32 Input_IsLeftPressed(s32);
-s32 Input_IsAcceptPressed(s32);
-s32 Input_IsCancelPressed(s32);
-s32 ListCursor_MoveLeft(void *);
-s32 ListCursor_MoveRight(void *);
-void ListCursor_MoveUp(void *);
-void ListCursor_MoveDown(void *);
-void Screen_Update(void *);
-#pragma cplusplus on
-class Obj43E68 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual s32 vfB8(s32); virtual s32 vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC();
-};
-#pragma cplusplus reset
-
-s32 ListCursor_GetIndex(void *);
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u8 *Arrange_GetEditedRecord(void);
-s32 LogoColorMenu_GetColor(void *arg0);
-
-extern s32 ListCursor_GetIndex(void *);
-extern void Pane_GetWorldPos(void *, void *);
 extern void Pane_SetPosXY(void *, f32, f32);
-s32 LogoColorMenu_GetColor(void *arg0);
-void LogoColorMenu_DrawPreview(void *arg0);
 #pragma cplusplus on
-extern "C" void Pane_GetWorldPos(void *, void *);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" s32 LogoColorMenu_GetColor(void *);
-extern "C" void LogoColorMenu_DrawPreview(void *);
 
 #pragma cplusplus reset
-void ColorNumberLabel_SetNumber(void *, s32);
 
-void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
-s32 Screen_GetLayer(void *, s32);
-void *HelpBox_New(s32, s32, s32);
-void Pane_SetRoot(void *, s32);
-void HelpBox_SetLines(void *, s32);
-void HelpBox_SetText(void *, void *);
-void *Arrange_GetHelpText(s32);
-#pragma cplusplus on
-extern "C" void *Screen_CreatePanel(s32, s32);
-
-#pragma cplusplus reset
 
 extern void *lbl_1_data_42F8[];
 #pragma cplusplus on
@@ -632,10 +174,7 @@ struct Rec44970 { s32 a, b, c, d; u16 e, f, g, h, i, j;
     inline void Set(const Rec44970 &o) { a = o.a; b = o.b; c = o.c; d = o.d; e = o.e; f = o.f; g = o.g; h = o.h; i = o.i; j = o.j; } };
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec44970;
 extern "C" {
-void Screen_AttachNode(void *, void *);
-void Layout_LoadPoint(void *, s32, s32);
 void Pane_SetPosXY(void *, f32, f32);
-void Pane_SetRoot(void *, s32);
 void Sprite_LoadImage(void *, s32, void *);
 void *LogoText_CreateIn(void *, s32, u16);
 void Text_SetLetterSpacing(void *, s32);
@@ -695,8 +234,6 @@ extern "C" void LogoLetters_SetText(void *self, const u16 *s) {
     LogoLetters_Arrange(self);
 }
 #pragma cplusplus reset
-
-
 
 void LogoText_SetLetters(void *, void *);
 void LogoLetters_Arrange(void *);
@@ -773,7 +310,6 @@ void LogoLetters_Arrange(void *arg0) {
 #pragma ppc_iro_level reset
 #pragma opt_propagation reset
 
-
 /* Places the word of the team logo for the plain or the framed view. */
 void LogoLetters_SetMode(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x20C) = arg1;
@@ -786,10 +322,8 @@ void LogoLetters_SetMode(void *arg0, s32 arg1) {
 
 void Pane_Create(void *);
 void Sprite_Create(void *);
-void Screen_AttachNode(void *, void *);
 void LogoLetters_Build(void *);
 void *OriginalTeamMenu_Create(void *);
-extern void *lbl_1_data_42F8[];
 
 /* Creates the drawing of the letters of a team logo, with its underline. */
 void *LogoLetters_Create(void *arg0) {
@@ -822,15 +356,8 @@ void *OriginalTeamMenu_New(void *arg0) {
     return p;
 }
 
-extern u8 lbl_1_data_4338[232];
 #pragma cplusplus on
 #pragma cplusplus on
-extern "C" void ModelFiles_CreateMemory(void *, s32, s32);
-extern "C" void *ModelFiles_Get(void);
-extern "C" void Arrange_MarkIfChanged(void);
-extern "C" void UniformPainter_Create(void *);
-extern "C" void OriginalTeamMenu_ClearMode(void *arg0);
-extern "C" void *OriginalTeamBackground_Create(void *arg0);
 #pragma legacy_struct_alignment on
 
 extern "C" void Screen_AttachNodeAt(void);

@@ -1,8 +1,8 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* a picture and the place where it is drawn */
-
 
 #include "item_data.h"
 extern void SuccessItem_ShowIcon(void *, s32, s32, s32);
@@ -38,7 +38,6 @@ extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(void *, s32);
 
-
 extern void *Picture_AddEmpty(void *);
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern s32 SuccessStage_Get(void);
@@ -48,7 +47,6 @@ extern s32 lbl_1_data_50370[];
 extern s32 lbl_1_data_50394[];
 extern u8 lbl_1_data_50478[];
 extern s32 lbl_1_data_503B8[];
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 struct VObj_1EB024 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -90,7 +88,6 @@ struct Menu1EB25C {
 };
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -101,15 +98,12 @@ struct Menu1EB25C {
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
-
 
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma dont_inline off
 
@@ -127,14 +121,12 @@ struct Menu1EB25C {
 #pragma cplusplus on
 #pragma dont_inline on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -149,7 +141,6 @@ struct Menu1EB25C {
 #pragma cplusplus on
 extern "C" void SuccessEquipList_DrawCursor(u8 *arg0);
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
@@ -166,7 +157,6 @@ extern "C" void SuccessEquipList_DrawCursor(u8 *arg0);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
@@ -175,7 +165,6 @@ extern "C" void SuccessEquipList_DrawCursor(u8 *arg0);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -195,7 +184,6 @@ extern "C" int Input_IsAcceptPressed(int);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void SuccessWindow_SetHelpBox(s32, void *, void *, s32, s32, s32);
 #pragma fp_contract off
@@ -203,13 +191,11 @@ extern "C" void SuccessWindow_SetHelpBox(s32, void *, void *, s32, s32, s32);
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern u8 lbl_1_bss_E850[];
 extern "C" f32 SuccessParam_GetTopSpeed(void *, u8 *);
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -223,10 +209,8 @@ extern "C" f32 SuccessParam_GetTopSpeed(void *, u8 *);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -234,15 +218,12 @@ extern "C" f32 SuccessParam_GetTopSpeed(void *, u8 *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -255,7 +236,17 @@ void* SuccessItemMenu_Open(void*, void*, s32);
 
 #pragma dont_inline reset
 
-void* Memory_New(s32);
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -269,43 +260,23 @@ void* Memory_New(s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 extern int Input_IsAcceptPressed(int);
 extern int Input_IsCancelPressed(int);
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
 
-
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct Card1E6D1C { u8 id; u8 a[8]; };
@@ -347,14 +318,11 @@ namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
 extern "C" void SuccessItem_Equip(void *, s32, s32);
 #pragma cplusplus reset
 
-
 /* Tells whether the player has an item. */
 s32 SuccessItem_IsOwned(void *arg0, s32 id);
 
-
 /* Finds in which place a bat, glove or pair of spikes is kept. */
 s32 SuccessItem_FindGearSlot(void *arg0, s32 id, s32 which);
-
 
 #pragma dont_inline on
 #pragma dont_inline off
@@ -365,15 +333,12 @@ s32 SuccessItem_Remove(void *arg0, s32 id, s32 which);
 
 #pragma function_align 4
 
-
 #pragma function_align reset
-
 
 #pragma dont_inline on
 
 /* Adds up how much the gear in use raises or lowers one ability. */
 s32 SuccessItem_GetEquippedBonus(void *arg0, s32 arg1);
-
 
 #pragma opt_lifetimes off
 /* Puts on a bat, glove, spikes or wristband and changes the player's look to match. */
@@ -385,18 +350,15 @@ void SuccessItem_Equip(void *arg0, s32 id, s32 c);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 extern int Input_IsAcceptPressed(int);
 extern int Input_IsCancelPressed(int);
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
 
-
 #pragma cplusplus on
 #pragma opt_lifetimes off
 #pragma opt_lifetimes reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma explicit_zero_data on
@@ -404,19 +366,14 @@ extern int Input_IsLeftPressed(int);
 
 #pragma use_lmw_stmw reset
 
-
 extern s32 SuccessEquipList_FadeBackground(void*);
 extern void SuccessEquipList_UpdateDiscard(void *);
-extern void Sound_Post(s32);
 extern void SuccessEquipList_DrawSelected(void *);
-
 
 extern u32 SuccessEquipList_Slide(void*, int);
 
-
 #pragma cplusplus on
 extern "C" void SuccessEquipList_AskDiscard(u8 *);
-
 
 #ifdef __cplusplus
 extern "C" {
@@ -429,7 +386,6 @@ void SuccessEquipList_DrawFramePicture(u8 *, s32, s32, s16, s16);
 }
 #endif
 
-
 #pragma cplusplus reset
 /* Refreshes the equipment screen and the ability panel after a change of gear. */
 void SuccessEquipList_RefreshOthers(void);
@@ -440,7 +396,6 @@ extern "C" void SuccessEquipList_Fill(u8 *);
 /* Collects the bats, gloves or spikes the player owns and points at the one in use. */
 void SuccessEquipList_Fill(u8 * arg0_);
 #pragma function_align reset
-
 
 extern "C" void SuccessEquipList_BuildDiscardWindow(u8 *arg0);
 extern "C" void SuccessEquipList_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
@@ -649,7 +604,6 @@ extern "C" void SuccessEquipList_DrawDetails(void *arg0, s32 page) {
 #pragma opt_lifetimes reset
 #pragma cplusplus reset
 
-
 /* Draws one picture of the common set on a layer of the list of gear. */
 void SuccessEquipList_DrawFramePicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     SurfBuilder_AddGroupAt(*(s32 *)(arg0 + 0x70 + arg1 * 4), 0xEF5, lbl_1_data_50394[arg2], arg3, arg4);
@@ -763,7 +717,6 @@ void SuccessEquipList_DrawBonus(void *arg0, s32 page, s32 side, u32 kind, s32 n,
 }
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 /* Draws the cursor of the list of gear. */
 extern "C" void SuccessEquipList_DrawCursor(u8 *arg0) {
@@ -780,7 +733,6 @@ extern "C" void SuccessEquipList_DrawCursor(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void SuccessWindow_SetHelpBox(s32, void *, void *, s32, s32, s32);
 extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
 /* Builds the hidden window that asks whether to discard. */
 extern "C" void SuccessEquipList_BuildDiscardWindow(u8 *arg0) {
@@ -991,7 +943,6 @@ void* SuccessItemMenu_Get(void) { return gSuccessItemMenu[0]; }
 extern "C" void *SuccessItemMenu_Create(Obj1EA *obj, void *arg1, s32 arg2);
 #pragma cplusplus reset
 
-
 u8 lbl_1_data_50478[128] = {
     0, 223, 1, 4, 1, 14, 0, 254, 0, 252, 1, 13, 0, 255, 0, 0, 1, 15, 1, 3, 1, 4, 1, 14, 0, 0, 1, 4, 1, 15, 1, 0, 1,
     8, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -999,31 +950,24 @@ u8 lbl_1_data_50478[128] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 233, 1, 10, 255, 255, 0, 0
 };
 
-
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
-
 
 #pragma fp_contract off
 #pragma fp_contract reset
 
 #pragma cplusplus on
 
-
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma pool_data off
 extern void * gSuccessItemMenu[2];
 #pragma pool_data reset
-
 

@@ -4,7 +4,6 @@
 /* Texts loaded before the page opens, 0 ends the list. */
 /* Pictures of the two plates, 0 ends each list. */
 
-
 extern int ShopWallet_Destroy(int arg0, int arg1);
 void *lbl_1_data_164600[4] = { 0, 0, (void *)ShopWallet_Destroy, 0 };
 #pragma explicit_zero_data on
@@ -16,7 +15,6 @@ void *lbl_1_data_164600[4] = { 0, 0, (void *)ShopWallet_Destroy, 0 };
 #pragma cplusplus on
 struct VDel5557D4 { virtual void vf08(int); };
 #pragma cplusplus reset
-
 
 extern void Memory_Delete(void *);
 #pragma cplusplus on
@@ -80,7 +78,6 @@ extern "C" void ShopWallet_Load(void) {
 }
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void ShopWallet_Free(void) {
     VDel5557D4 *p = (VDel5557D4 *)gShopWallet;
@@ -112,7 +109,6 @@ extern "C" u32 *ShopWallet_Get(void) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern u8 lbl_1_bss_232A0[];
-extern u8 gUnlockedExtras[];
 extern "C" void ShopWallet_Save(void) {
     s32 a = ((s32 *)Get_6E1038())[1];
     if (a != *(s32 *)(gUnlockedExtras + 0x170)) {
@@ -126,7 +122,6 @@ extern "C" void ShopWallet_Save(void) {
     *(s32 *)(gUnlockedExtras + 0x174) = Min_6E1038(b, 9999);
 }
 #pragma cplusplus reset
-
 
 #pragma push
 #pragma optimization_level 1
@@ -169,30 +164,24 @@ void ShopWallet_AddDoubles(u8 *arg0, s32 arg1) {
     }
 }
 
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+#pragma dont_inline on
+#pragma dont_inline reset
 
 void *Memory_NewInHeap(s32, s32);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma use_lmw_stmw on
@@ -200,12 +189,10 @@ void *Memory_NewInHeap(s32, s32);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
-
 
 #pragma scheduling off
 #pragma scheduling reset
@@ -220,20 +207,15 @@ void *Memory_NewInHeap(s32, s32);
 #pragma auto_inline reset
 #pragma cplusplus reset
 
-
 #pragma scheduling off
 #pragma scheduling reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma opt_propagation off
 #pragma optimization_level 1
@@ -245,9 +227,7 @@ void *Memory_NewInHeap(s32, s32);
 #pragma legacy_struct_alignment reset
 #pragma ppc_iro_level reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -255,7 +235,6 @@ void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -265,7 +244,6 @@ void *Memory_NewInHeap(s32, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma opt_loop_invariants reset
-
 
 #pragma dont_inline off
 #pragma cplusplus on
@@ -285,7 +263,6 @@ void *Memory_NewInHeap(s32, s32);
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma dont_inline reset
-
 
 u32 * gShopWallet;
 

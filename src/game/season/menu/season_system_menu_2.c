@@ -1,9 +1,8 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-
+#include "engine/2d/pane.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
-
 
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
 void Math_ClearVec4(void *);
@@ -32,7 +31,6 @@ extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern void Pane_SetRoot(void *, int);
 extern void Pane_SetPos(void *, void *);
 void *PictureHolder_Access(void *);
 extern void *Text_GetSeasonText(s32, s32);
@@ -111,13 +109,11 @@ typedef struct Unk55CDA8 {
 #define N_L(n) (*(u8 **)((n) + 0x150))
 #define N_R(n) (*(u8 **)((n) + 0x154))
 
-
 extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 extern void *SeasonOptionsTabHolder_Get(void *);
 extern void *Season_GetCalendar(void);
 extern void Screen_Update(void *);
 void *Screen_GetLayer(void *, int);
-
 
 int SeasonScreen_AreFilesReady(void);
 
@@ -127,21 +123,15 @@ int SeasonScreen_AreFilesReady(void);
 extern "C" void SeasonScreen_Build(void *);
 extern "C" void Screen_AddTitle(void *, s32, u32);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
-extern void fn_1_17308(void *);
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 extern "C" void *Picture_AddEmpty(void *);
@@ -152,7 +142,6 @@ extern "C" s32 Rect_GetHeight(void *);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 struct Obj64A8B8 {
     char pad0[0x2BE8]; s32 m2BE8;
@@ -161,18 +150,11 @@ typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 
 #pragma cplusplus reset
 
-
-void fn_1_14348(void *);
-void fn_1_17308(void *);
-
-
 s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -185,14 +167,11 @@ extern void ScrollList_SetCount(void *, s32, s32);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 extern void YesNoWindow_Open(void *, s32, s32);
 
@@ -202,20 +181,15 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -228,27 +202,19 @@ void Screen_AddTitle(void *, s32, u32);
 
 #pragma dont_inline reset
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma function_align 4
 
 #pragma function_align reset
-
 
 #pragma push
 #pragma dont_inline on
 
 void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-void Pane_SetRoot(void *, int);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 void SeasonOptionsTabHolder_Replace(struct VObjDel649A74 **, struct VObjDel649A74 *);
@@ -271,25 +237,19 @@ void ScrollListBase_AddRowNode(void *, s32, s32);
 
 #pragma pop
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
 extern void *Scene_GetManager(void);
 
-
 #pragma cplusplus reset
-
 
 extern s32 Screen_IsLeaveOver(void *);
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void SeasonScreen_Init(void *);
@@ -297,19 +257,14 @@ extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma cplusplus reset
 
-
-void SeasonScreen_Refresh(void *);
-
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void Screen_AddTitle(void *, s32, u32);
 extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -322,24 +277,20 @@ extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 extern unsigned int Node_IsVisible(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 
-
 #pragma push
 #pragma use_lmw_stmw on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -347,26 +298,21 @@ extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma dont_inline on
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
 
 void *Screen_GetLayer(void *, int);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
@@ -375,20 +321,16 @@ void SeasonScreen_Build(void *);
 void Math_ClearVec4(void *);
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -396,19 +338,12 @@ struct V656008 { s32 a[4]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-
 void Screen_GoToNextScene(void *);
-
-extern void TalkLog_SetEnabled(void *, s32);
-void* TalkLog_Get(void);
 
 extern void SeasonScreen_BuildSceneHelp(void *);
 
-
 #pragma dont_inline on
 
-extern s32 Input_IsUpPressed(s32);
-extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
@@ -417,9 +352,7 @@ extern s32 Input_IsDeletePressed(s32);
 extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void *TalkLog_Get(void);
 extern void Screen_SetState(void *, int);
-extern unsigned int Node_IsVisible(void *);
 extern void Sound_PlayEffect(void *, s32);
 extern void *Engine_GetSound(void);
 extern void OfficeMenu_UpdateHelp(u8 *);
@@ -480,20 +413,15 @@ void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     OfficeMenu_UpdateHelp(p);
 }
 
-
 #pragma dont_inline reset
 
 extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-extern void YesNoWindow_Open(void *, s32, s32);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 extern void *Screen_GetLayer(void *, int);
-
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -501,16 +429,13 @@ struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void *Season_GetCalendar(void);
 extern "C" void Math_ClearVec4(void *);
-extern "C" void Pane_SetRoot(void *, int);
 
 #pragma cplusplus reset
-
 
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -518,10 +443,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
-
-void* fn_1_E4D1C();
-
 
 #pragma cplusplus on
 extern "C" s32 Input_IsLeftPressed(s32);
@@ -538,17 +459,14 @@ extern "C" void Screen_SetState(void *, int);
 #undef B658
 #undef C658
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
-
 
 extern void fn_1_14340(void *);
 
@@ -560,31 +478,23 @@ extern void fn_1_14330(void *);
 
 #pragma use_lmw_stmw on
 
-
 #pragma function_align 4
 
 #pragma function_align reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void fn_1_230268(void *);
-extern void Scene_SetFiles(void *, void *, s32);
-
 
 void Screen_Update(void *);
 
@@ -596,16 +506,13 @@ void Screen_Update(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -621,23 +528,19 @@ extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 #undef p
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma optimize_for_size on
@@ -653,9 +556,7 @@ struct V65D0CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma pop
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 
@@ -663,29 +564,11 @@ struct V65D0CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -693,16 +576,21 @@ struct V65D0CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 #pragma dont_inline reset
 
-
-void fn_1_14340(void *);
-void fn_1_14330(void *);
-
+#pragma dont_inline on
 
 #pragma dont_inline on
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 extern void Screen_WaitFiles(void *);
-
 
 #pragma cplusplus on
 struct Obj65FC00 {
@@ -712,7 +600,6 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 #pragma cplusplus reset
 
-
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma dont_inline off
@@ -721,13 +608,11 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 #pragma opt_optimizecontrolflow reset
 #pragma inline_depth(smart)
 
-
 #pragma inline_depth(8)
 #pragma dont_inline off
 
 #pragma dont_inline reset
 #pragma inline_depth(smart)
-
 
 #pragma cplusplus on
 
@@ -737,9 +622,7 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -747,7 +630,6 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
-
 
 extern void Screen_SetState(void *, int);
 
@@ -759,12 +641,9 @@ static inline void v08661980(void *p, s32 a) { ((V661980 *)p)->v08(a, 0); }
 
 #undef G
 
-
 #pragma dont_inline on
 
-
 extern void *lbl_1_data_15A9B0[];
-
 
 const s32 files661F38[2] = { 0xEE0, 0 };
 const s32 teamPage661F38[36] = { 0xF2, 0xF3, 0x1A3, 0xF4, 0xF5, 0x1A3, 0xF7, 0xF6, 0xF8, 0xF9, 0xFA, 0x1A3, 0xFB, 0x1A3, 0x1A3, 0xFC, 0xFD, 0x1A3, 0xFE, 0xFF, 0x1A3, 0x1A3, 0x1A3, 0x1A3, 0x100, 0x101, 0x1A3, 0x106, 0x105, 0x1A3, 0x107, 0x1A3, 0x1A3, 0x102, 0x103, 0x1A3 };
@@ -855,13 +734,9 @@ extern "C" void TeamReportsMenu_OpenSelectedReport(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern s32 Season_GetLastSeasonYear(void);
 extern void *NumberTextHolder_Access(void *);
-extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void TeamReportsMenu_FillDirectoryTab(void *);
 extern void ScrollList_SetIndex(void *, int, int, int);
-extern int lbl_1_bss_228B0;
-extern int lbl_1_bss_228B4;
 #pragma cplusplus on
 struct VObj662840 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -951,7 +826,6 @@ extern "C" void TeamReportsMenu_BuildReportDirectory(void *self_) {
     s32 j;
     for (j = 0; j < 2; j++) {
 
-
         NumberTextHolder_Set((VObjDel44E4D4 **)(&self->m2BE0[j]), ((void *(*)(void *, void *, s32))NumberText_CreateWithStyle)(ScrollListBase_GetLayerNode(self->m2BA8, 1), j != 0 ? (s32 *)&d : (s32 *)&c, 0x10));
         Pane_SetRoot(NumberTextHolder_Access(&self->m2BE0[j]), 0);
         SeasonLayout_GetPicturePosition(&w, 0xEE0, k[0]);
@@ -979,7 +853,6 @@ extern "C" void TeamReportsMenu_BuildReportDirectory(void *self_) {
 #pragma pop
 #pragma cplusplus reset
 
-
 /* Prepares the report selection for the current season year. */
 extern "C" void TeamReportsMenu_InitReportSelection(void *arg0) {
     s32 year;
@@ -996,10 +869,8 @@ extern "C" void TeamReportsMenu_InitReportSelection(void *arg0) {
 
 const f32 lbl_1_rodata_40678[2] = { 0.0f, 1.0f };
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset

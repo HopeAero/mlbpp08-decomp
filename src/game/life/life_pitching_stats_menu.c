@@ -5,7 +5,6 @@ extern void Pane_Create(void *);
 void SeasonScreen_Create(void *);
 void ListCursor_Create(void *);
 
-
 void *Task_Start(void *, void *, int);
 void *Memory_New(u32);
 
@@ -17,10 +16,7 @@ extern void fn_1_17308(void *);
 extern void SeasonScreen_Init(void *);
 void Pane_SetPosXY(void *, f32, f32);
 
-
-extern void SeasonScreen_Create(void *);
 extern void SeasonScreen_Destroy(void*, int);
-extern void ListCursor_Create(void *);
 extern void ListCursor_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Math_ClearVec4(void *);
@@ -50,7 +46,6 @@ void Sound_PlayEffect(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void fn_1_E4D1C(void *);
 
@@ -71,11 +66,9 @@ extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus reset
 
-
 void Math_CopyVec4_F118(void *, void *);
 
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -97,16 +90,13 @@ extern "C" void Pane_SetRoot(void *, s32);
 extern void *CursorFrame_New(void *, s32);
 extern void Pane_SetRoot(void *, s32);
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -126,14 +116,11 @@ void *Memory_New(u32);
 
 extern void fn_1_E4D1C(void *);
 
-
 extern void Screen_Update(void *);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -150,7 +137,6 @@ extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma fp_contract off
 
@@ -160,14 +146,12 @@ extern "C" void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 #pragma optimization_level 3
 
-
 #pragma optimization_level reset
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma fp_contract off
@@ -190,18 +174,11 @@ extern "C" void Screen_AddTitle(void *, s32, s32);
 
 #pragma dont_inline reset
 
-
 extern void fn_1_E4D1C(void *);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern s32 Input_IsRightPressed(s32);
-extern s32 Input_IsLeftPressed(s32);
-extern s32 Input_IsAcceptPressed(s32);
-extern s32 Input_IsCancelPressed(s32);
-
 
 void *Task_Start(void *, void *, int);
 void *Memory_New(u32);
@@ -282,7 +259,6 @@ void LifePitcherStatsMenu_RequestFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-extern void SeasonScreen_Build(void *);
 extern void Screen_AddTitle(void *, s32, s32);
 extern void LifePitcherStatsMenu_Build(u8 *self);
 /* Builds the second page of a pitcher's statistics when its files are in. */
@@ -532,7 +508,6 @@ extern "C" void LifePitcherStatsMenu_Build(u8 *self)
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
 extern s32 ListCursor_GetIndex(void *);
 void Pane_SetPosXY(void *, f32, f32);
 /* Puts the cursor of the second page of a pitcher's statistics on the chosen option. */
@@ -556,17 +531,12 @@ void *LifePitchingStatsMenu_Create(void *arg0);
 
 extern void *LifePitchingStatsMenu_Create(void *);
 
-
 #pragma dont_inline on
-void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
 #define F43DB54 (*(bool *)(self + 0x30B0))
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
-extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
-extern "C" void Vec_Subtract(void *, void *, void *);
 #pragma fp_contract off
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
@@ -575,14 +545,11 @@ extern "C" void Vec_Subtract(void *, void *, void *);
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
 void* LifePitchingStatsMenu_GetReturnScene(void);
 /* Tells which screen the pitching statistics were opened from. */
 void* LifePitchingStatsMenu_GetReturnScene(void);
 
-
 void* Scene_GetManager(void);
-
 
 s32 lbl_1_data_136D68[4] = { 0x40021d78, 0x40021dc0, 0x40021e08, 0 };
 void *lbl_1_data_136D78[60] = {

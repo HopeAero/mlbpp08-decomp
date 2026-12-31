@@ -43,9 +43,7 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-
 extern void Pane_Create(void *);
-
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -64,10 +62,8 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-
 extern void *Memory_New(u32);
 extern void Memory_Delete(void *);
-
 
 extern void PictureHolder_Destroy(void *, s32);
 
@@ -82,11 +78,9 @@ void __construct_array(void *, void *, void *, int, int);
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 extern "C" {
@@ -106,13 +100,9 @@ void *Window_New(void);
 
 #pragma dont_inline reset
 
-
-extern void Memory_Delete(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -122,16 +112,13 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -141,9 +128,7 @@ extern "C" void Pane_Destroy(void *, int);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_propagation off
@@ -161,13 +146,9 @@ public:
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-#pragma cplusplus  on
 
-#pragma cplusplus reset
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -181,7 +162,6 @@ public:
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -205,7 +185,6 @@ public:
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma function_align 4
@@ -234,12 +213,9 @@ public:
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -261,25 +237,19 @@ public:
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma cplusplus  on
-
-#pragma cplusplus reset
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 extern void Pane_Destroy(void *, int);
-
 
 #pragma cplusplus on
 extern "C" void Pane_Draw(void *);
@@ -294,7 +264,6 @@ extern "C" void Pane_Draw(void *);
 #pragma fp_contract on
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -305,14 +274,10 @@ extern "C" void Pane_Draw(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
-extern void PictureHolder_Destroy(void *, s32);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -320,9 +285,7 @@ extern void PictureHolder_Destroy(void *, s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
@@ -331,7 +294,6 @@ extern void PictureHolder_Destroy(void *, s32);
 #pragma optimization_level reset
 
 #pragma cplusplus reset
-
 
 #pragma optimization_level 1
 
@@ -367,9 +329,7 @@ extern void PictureHolder_Destroy(void *, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline on
 #pragma optimize_for_size on
@@ -382,11 +342,9 @@ extern void PictureHolder_Destroy(void *, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -394,44 +352,30 @@ extern void PictureHolder_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
-#pragma use_lmw_stmw on
-
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-extern void __destroy_arr(void *, void *, int, int);
-extern void Pane_Create(void *);
-
-
-#pragma cplusplus  on
-#pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } V5C47E8 __attribute__((aligned(16)));
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma inline_depth(8)
-void Window_Clear(void *);
 void Window_AddPicture(void *, s32, s32, s32, s32);
 void Window_FlushBatch(void *);
 
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-
-extern void Pane_Create(void *);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VClsE0 {
 public:
@@ -459,8 +403,6 @@ struct VObjE4 {
     VClsE0 *obj;
 };
 #pragma cplusplus reset
-extern void __construct_array(void *, void *, void *, int, int);
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -483,11 +425,8 @@ extern void __construct_array(void *, void *, void *, int, int);
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 extern void *AllStarHeading_New(void *);
-extern void Pane_SetRoot(void *, s32);
 extern void AllStarHeading_SetPosition(void *, s32);
-
 
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
@@ -500,7 +439,6 @@ struct Vec5C56C8 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma opt_strength_reduction reset
 #pragma opt_propagation reset
 #pragma opt_loop_invariants reset
-
 
 extern void *lbl_1_data_150260[34];
 extern void *Window_New(void);
@@ -585,7 +523,6 @@ s32 menuBodyId8 = 0x40082A3C;
 s32 menuBodyId9 = 0x40082B8C;
 s32 menuChoiceIds[3] = { 0x40081ED0, 0x40081F18, 0x40081F60 };
 
-
 extern "C" void AllStarHeading_SetPosition(void *arg0, s32 arg1) {
     u8 *menu = (u8 *)arg0;
     Window_Clear(*(void **)(menu + 0xDC));
@@ -626,7 +563,6 @@ void *lbl_1_data_150260[34] = {
     (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)AllStarHeading_Build, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0
 };
-
 
 extern "C" void *AllStarHeader_New(void *arg0) {
     void *p = Memory_New(0xF0);

@@ -50,10 +50,8 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-
 extern void Pane_Create(void *);
 extern void Math_ClearVec4(void *);
-
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -72,10 +70,7 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-
-extern void *Memory_New(u32);
 extern void Memory_Delete(void *);
-
 
 extern void *Memory_NewInHeap(int, int);
 void __construct_array(void *, void *, void *, int, int);
@@ -89,11 +84,9 @@ void __construct_array(void *, void *, void *, int, int);
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
@@ -111,13 +104,9 @@ extern "C" void ScrollListBase_AddRowNode(void *, int, int);
 
 #pragma dont_inline reset
 
-
-extern void Memory_Delete(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -127,16 +116,13 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -146,9 +132,7 @@ extern "C" void Pane_Destroy(void *, int);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_propagation off
@@ -156,13 +140,9 @@ extern "C" void Pane_Destroy(void *, int);
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-#pragma cplusplus  on
 
-#pragma cplusplus reset
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -176,7 +156,6 @@ extern "C" void Pane_Destroy(void *, int);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -200,7 +179,6 @@ extern "C" void Pane_Destroy(void *, int);
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma function_align 4
@@ -229,12 +207,9 @@ extern "C" void Pane_Destroy(void *, int);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -256,25 +231,19 @@ extern "C" void Pane_Destroy(void *, int);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma cplusplus  on
-
-#pragma cplusplus reset
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 extern void Pane_Destroy(void *, int);
-
 
 #pragma cplusplus on
 extern "C" void Pane_Draw(void *);
@@ -290,7 +259,6 @@ extern "C" s32 Layout_GetWidth(void);
 #pragma fp_contract on
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -301,13 +269,10 @@ extern "C" s32 Layout_GetWidth(void);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -315,9 +280,7 @@ extern "C" s32 Layout_GetWidth(void);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
@@ -326,7 +289,6 @@ extern "C" s32 Layout_GetWidth(void);
 #pragma optimization_level reset
 
 #pragma cplusplus reset
-
 
 #pragma optimization_level 1
 
@@ -363,9 +325,7 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline on
 #pragma optimize_for_size on
@@ -378,13 +338,11 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
 extern void *AllStarPanel_Destroy(void *, s32);
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -392,9 +350,7 @@ extern void *AllStarPanel_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 extern void *AllStarPanel_Create(void *);
-
 
 void AllStarPanel_AddHeading(void *arg0, s32 arg1);
 
@@ -402,25 +358,16 @@ void AllStarPanel_AddHeading(void *arg0, s32 arg1);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
-
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-extern void __destroy_arr(void *, void *, int, int);
-extern void Pane_Create(void *);
+#pragma use_lmw_stmw on
 
+#pragma use_lmw_stmw reset
 
-#pragma cplusplus  on
-#pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } V5C47E8 __attribute__((aligned(16)));
 #pragma use_lmw_stmw on
 #pragma dont_inline off
@@ -430,12 +377,8 @@ void AllStarRow_HasCandidate(void);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-
 extern void *lbl_1_data_150148[18];
 extern void *lbl_1_data_150190[15];
-extern void Pane_Create(void *);
-extern void Math_ClearVec4(void *);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VCls40 {
 public:
@@ -500,7 +443,6 @@ public:
 };
 #pragma cplusplus reset
 s32 *AllStarRowList_FindEntry(void *, u32);
-extern void __construct_array(void *, void *, void *, int, int);
 void AllStarHeadingHolder_InitNull(void *);
 void *AllStarRowList_Create(void *);
 void *AllStarRowList_Destroy(void *, int);
@@ -519,7 +461,6 @@ struct VDelObj5C5 { virtual void vf08(int); };
 #pragma cplusplus reset
 const s32 lbl_1_rodata_3D040[8] = { 3, 3, 3, 3, 3, 5, 3, 5 };
 const s32 lbl_1_rodata_3D060[8] = { 1, 1, 1, 1, 1, 3, 1, 1 };
-
 
 void *AllStarPanel_Create(void *arg0) {
     Pane_Create(arg0);
@@ -676,11 +617,9 @@ void AllStarPanel_Init(u8 *arg0, void *arg1) {
 
 int AllStarRowList_ReadCount(int *);
 void AllStarRowList_Add(void *, void *);
-extern void *ScrollListBase_GetContentNode(void *);
 extern void *AllStarHeading_New(void *);
 extern void AllStarHeadingHolder_Set(void *, void *);
 extern void *AllStarHeadingHolder_Access(void *);
-extern void Pane_SetRoot(void *, s32);
 extern void AllStarHeading_SetPosition(void *, s32);
 extern void Pane_SetY(void *, f32);
 void AllStarPanel_AddHeading(void *arg0, s32 arg1) {
@@ -756,11 +695,9 @@ extern "C" void PageScrollList_SetClipRect(void *, void *);
 extern "C" void PageScrollList_UpdateVisibleRows(void *, f32);
 extern "C" void ScrollListBase_SetExtraRows(void *, s32);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
-extern "C" void ScrollListBase_AddRowNode(void *, int, int);
 extern "C" int AllStarRowList_IsEmpty(void);
 extern "C" int AllStarRowListIter_NotEqual(void);
 extern "C" int AllStarHeadingHolder_Get(int *);
-extern "C" s32 Layout_GetWidth(void);
 extern "C" s32 lbl_1_data_150140[2];
 extern "C" void AllStarPanel_Fill(S5C56C8 *self, s32 a, s32 b) {
     u8 *walk;
@@ -814,7 +751,6 @@ extern "C" void AllStarPanel_Fill(S5C56C8 *self, s32 a, s32 b) {
 #pragma opt_strength_reduction reset
 #pragma opt_propagation reset
 #pragma opt_loop_invariants reset
-
 
 int AllStarRowList_IsEmpty(void) {
     return !((int (*)())AllStarRowList_GetCount)();
@@ -972,7 +908,6 @@ void *AllStarRowList_InitBlock(void *arg0) {
     return arg0;
 }
 
-
 extern int AllStarHeadingHolder_Get(int *);
 #pragma cplusplus on
 
@@ -1004,7 +939,6 @@ void *lbl_1_data_1501D8[4] = { 0, 0, (void *)AllStarRowList_DestroyBlock, 0 };
 extern "C" void *AllStarHeading_New(void *arg0);
 #pragma cplusplus reset
 
-
 extern "C" void AllStarHeading_SetPosition(void *arg0, s32 arg1);
 
 extern "C" void Pane_Draw(void *);
@@ -1024,11 +958,9 @@ extern "C" void fn_1_5C5928(void *arg0) {
     Pane_Draw(arg0);
 }
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus reset

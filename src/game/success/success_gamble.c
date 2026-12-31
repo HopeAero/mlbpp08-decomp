@@ -1,7 +1,6 @@
 /* Functions from 0x0020D50C to 0x0020F2C4 of ovl_main. */
 #include "common.h"
 
-
 extern void Picture_SetAlpha(void *, s32);
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -49,7 +48,6 @@ extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(s32, s32);
 
-
 #include "item_data.h"
 
 extern void SuccessBoostMenu_DrawLetter(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
@@ -70,12 +68,10 @@ extern u8 lbl_1_bss_BA58[];
 extern void *Memory_New(s32);
 extern u8 *gMatch;
 
-
 extern void SuccessBoostMenu_ResetTrial(void *);
 static u8 s_217968_0[0x1C];
 static u8 s_217968_1[0x1C];
 static u8 s_217968_2[0x14];
-
 
 #pragma dont_inline on
 
@@ -87,7 +83,6 @@ static u8 s_217968_2[0x14];
 
 #pragma fp_contract off
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -105,13 +100,10 @@ static u8 s_217968_2[0x14];
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 
@@ -128,35 +120,25 @@ extern void Pane_Create(void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-void *Memory_New(s32);
-
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -173,20 +155,15 @@ extern "C" void SuccessWindow_SetHelpBox(void *, void *, void *, s32, s32, s32);
 
 #pragma dont_inline on
 
-
 #pragma cplusplus on
 
 extern "C" void Picture_SetClipSides(void *, s32, s32, s32, s32);
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
-
 
 extern "C" void Pane_SetRoot(void *, int);
 extern "C" void *AbilityPlate_New(void *);
@@ -196,14 +173,7 @@ extern "C" void AbilityPlate_Show(s32, s32, s32, s32, s32);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -213,30 +183,27 @@ extern "C" void AbilityPlate_Show(s32, s32, s32, s32, s32);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma fp_contract off
 
 #pragma fp_contract reset
 
-
 void* SuccessBoostMenu_Get(void);
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 extern void SuccessBoostMenu_SaveTrial();
 
-
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern s32 Rand_Range(s32);
 extern u8 Player_GetThrowingHand(u8 *);
 
 #pragma inline_depth(smart)
@@ -250,7 +217,6 @@ extern u8 Player_GetThrowingHand(u8 *);
 
 #pragma dont_inline on
 
-
 #pragma cplusplus on
 extern "C" void SuccessBoostMenu_DrawValue(int, int, int, int, int, int);
 #pragma opt_propagation on
@@ -261,7 +227,6 @@ extern "C" void SuccessBoostMenu_DrawValue(int, int, int, int, int, int);
 #pragma cplusplus reset
 
 s32 SuccessBoost_IsSecondPitch(void *, s32);
-
 
 #pragma cplusplus on
 
@@ -278,9 +243,6 @@ s32 SuccessBoost_IsSecondPitch(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-
-
-extern "C" void SuccessWindow_SetHelpBox(void *, void *, void *, s32, s32, s32);
 
 #pragma optimization_level reset
 
@@ -299,19 +261,14 @@ extern "C" u8 Player_GetThrowingHand(u8 *);
 
 #pragma function_align reset
 
-
 #define D318 ((void (*)(void *, s32, s32, s32, s32, s32))SuccessBoostMenu_DrawLetter)
 #define D4A8 ((void (*)(void *, s32, s32, s32, s32, s32))SuccessBoostMenu_DrawValue)
 
-
 void SuccessGamble_DrawAnswers(void *);
-
-extern void *Memory_New(s32);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern u32 SuccessGamble_Slide(void*, int);
 
@@ -326,7 +283,6 @@ u32 SuccessGamble_Slide(void *, int);
 extern s32 SuccessGamble_FadeMessage(void *);
 extern void SuccessGamble_DrawAnswers(void *);
 extern void Sound_Post(int);
-
 
 #pragma cplusplus on
 
@@ -528,8 +484,6 @@ extern "C" void SuccessGamble_Build(Self20D748 *self) {
 }
 #pragma cplusplus reset
 
-
-extern void *SuccessBoostMenu_Get(void);
 extern u8 gSuccessBoostTable[];
 /* Tells what kind of ability is at stake, to choose the board's picture. */
 s32 SuccessGamble_GetKind(void) {
@@ -1092,7 +1046,6 @@ void SuccessGamble_UpdateLights(void * p_) {
 }
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" const s16 textLefts[];
 
@@ -1192,7 +1145,6 @@ void SuccessBoostMenu_SaveTrial(u8 *arg0) {
     }
 }
 
-
 extern u8 Player_GetThrowingHand(u8 *);
 extern u32 SuccessBoostMenu_IsOffered(u8 *, s32);
 extern void SuccessBoostMenu_SortPages(u8 *);
@@ -1241,7 +1193,6 @@ u32 SuccessBoostMenu_IsOffered(u8 * p, s32 id);
 /* Sorts the six pages. */
 void SuccessBoostMenu_SortPages(u8 *p);
 
-
 #pragma opt_propagation off
 #pragma opt_propagation reset
 #pragma dont_inline on
@@ -1272,14 +1223,11 @@ const u8 lbl_1_rodata_18C50[616] = {
 
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size off
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline reset
-
 

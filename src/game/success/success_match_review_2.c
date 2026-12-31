@@ -1,7 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
 typedef void (*VF214AF8_0)(void *);
@@ -11,7 +10,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 extern int Input_IsAcceptPressed(int);
 extern void Memory_Delete(void *);
 extern void Sound_Post(int);
-
 
 s32 SuccessVersus_LoadFiles(void *);
 s32 SuccessVersus_WaitFiles(void *);
@@ -27,7 +25,6 @@ public:
 #pragma cplusplus reset
 
 extern void SuccessBlinkWindow_Create(void *);
-
 
 #include "item_data.h"
 extern u8 lbl_1_bss_BA58[];
@@ -57,9 +54,7 @@ typedef struct S21B8F4 {
     void *unk1D4[2];
 } S21B8F4;
 
-
 extern void *Engine_GetFiles(void);
-
 
 #pragma dont_inline on
 
@@ -71,7 +66,6 @@ extern void *Engine_GetFiles(void);
 
 #pragma fp_contract off
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -89,7 +83,6 @@ extern void *Engine_GetFiles(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma fp_contract reset
 
@@ -97,7 +90,6 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -108,45 +100,33 @@ extern void Memory_Delete(void*);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 extern void Fade_CoverWith(s32, s32, s32, s32);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 extern void SuccessBlinkWindow_Destroy(void*, int);
 
-
 extern void fn_800224D4(void*, int);
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -154,32 +134,19 @@ extern void fn_800224D4(void*, int);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -189,12 +156,13 @@ extern void fn_800224D4(void*, int);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 extern void FileList_Release(void *);
 
@@ -202,7 +170,6 @@ extern void FileList_Release(void *);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -211,11 +178,9 @@ extern void FileList_Release(void *);
 
 #pragma dont_inline on
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
-
 
 #pragma optimization_level reset
 
@@ -229,46 +194,32 @@ extern void FileList_Release(void *);
 
 #pragma function_align reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 extern void Sound_Post(int);
-
 
 #pragma opt_loop_invariants off
 
 #pragma opt_loop_invariants reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 extern void FileList_Load(void*);
 
 extern int Input_IsAcceptPressed(int);
 extern s32 Fade_IsRunning(void);
-extern void Sound_Post(int);
-extern void FileList_Release(void *);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-extern void SuccessBlinkWindow_Create(void *);
-
 
 #pragma optimization_level 0
 #pragma peephole off
@@ -276,26 +227,18 @@ extern void SuccessBlinkWindow_Create(void *);
 #pragma peephole reset
 #pragma optimization_level reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma function_align 4
 
-
 #pragma function_align reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-
-extern void *Engine_GetFiles(void);
-
 
 extern void SuccessBlinkWindow_BlinkCursor(void);
 extern void SuccessBlinkWindow_CreateCursor(void);
@@ -318,12 +261,8 @@ extern void fn_1_21B754(void *arg0, void *arg1);
 extern void UpdateTask_TryCast(void);
 void * gSuccessVersus[2];
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
-
-extern void* gSuccessVersus[];
 
 #pragma cplusplus on
 extern "C" void SuccessVersus_Init(u8 *arg0);
@@ -526,7 +465,6 @@ void SuccessVersus_Release(void *arg0) {
     FileList_Release(((u8 *)lbl_1_rodata_1A448));
     gSuccessVersus[0] = NULL;
 }
-
 
 /* Shows the moment of the match: inning, half, outs and bases. */
 void SuccessVersus_SetSituation(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -911,7 +849,6 @@ extern "C" void SuccessVersus_DestroyParts(void *arg0) {
     }
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 

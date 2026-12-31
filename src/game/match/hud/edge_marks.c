@@ -22,7 +22,6 @@ extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 
-
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
@@ -46,7 +45,6 @@ extern void Scene_AddFile(void *, s32);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma inline_depth(0)
@@ -55,11 +53,9 @@ extern void Scene_AddFile(void *, s32);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -75,13 +71,10 @@ extern void Scene_AddFile(void *, s32);
 
 extern s32 Match_IsHomeRunMode(void);
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
-
 #pragma cplusplus reset
-
 
 extern void *Engine_GetFiles(void);
 extern void FileLoader_Release(void *, s32);
@@ -92,7 +85,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
 #pragma cplusplus reset
 
@@ -129,7 +121,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 extern int FileLoader_IsLoaded(void *, int);
 
@@ -146,7 +137,6 @@ extern int FileLoader_IsLoaded(void *, int);
 #pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
 
-
 #pragma cplusplus on
 #pragma function_align 4
 
@@ -159,7 +149,6 @@ extern int FileLoader_IsLoaded(void *, int);
 #pragma cplusplus reset
 #pragma function_align reset
 
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 
@@ -176,21 +165,17 @@ extern int FileLoader_IsLoaded(void *, int);
 
 #pragma opt_common_subs reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 
-
 #pragma function_align 4
 #pragma legacy_struct_alignment on
-extern u8 *gGameState;
 #pragma opt_optimizecontrolflow off
 #pragma use_lmw_stmw on
 
@@ -199,23 +184,19 @@ extern u8 *gGameState;
 #pragma legacy_struct_alignment reset
 #pragma function_align reset
 
-
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma always_inline on
 #pragma cplusplus reset
 
-
 #pragma always_inline reset
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V9B0A4;
 #define C9B0A4(r, g, b, a) ((V9B0A4 *(*)(V9B0A4 *, f32, f32, f32, f32))Math_SetFourFloats)
@@ -232,14 +213,12 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V9B0A4;
 
 #pragma inline_depth(0)
 
-
 #pragma legacy_struct_alignment on
 #pragma use_lmw_stmw on
 /* draws the seven models from the farthest to the nearest */
 
 #pragma use_lmw_stmw reset
 #pragma legacy_struct_alignment reset
-
 
 const s32 lbl_1_rodata_9510[82] = {
     0, 131, 133, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154,
@@ -314,7 +293,6 @@ void Match_RequestHudFiles(void) {
         }
     }
 }
-
 
 /* Frees every file but the common ones of the panels of a match. */
 void Match_KeepOnlyHudFiles(void) {
@@ -406,8 +384,6 @@ int fn_1_9CFF0(u8 *arg0) {
 }
 #pragma dont_inline reset
 
-extern u8 *gMatch;
-extern u8 *gGameState;
 /* Asks for the files with the written names of both teams. */
 void Match_RequestTeamNameFiles(void) {
     s32 i;
@@ -710,13 +686,10 @@ void QuickPlay_ListTeamFiles(void) {
     }
 }
 
-
 extern void *Text_GetLanguage(void);
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
-
 
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -730,17 +703,10 @@ struct EdgeSpot { EdgePoint at; } __attribute__((aligned(16)));
 #pragma inline_depth(smart)
 #pragma opt_propagation reset
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
-void *Scene_GetManager(void);
-extern u8 *gMatch;
-extern u8 *gGameState;
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on

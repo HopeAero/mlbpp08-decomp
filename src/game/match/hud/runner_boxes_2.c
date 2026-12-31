@@ -7,7 +7,6 @@ static f32 s_v2[4];
 static f32 s_v3[4];
 
 extern const f32 lbl_1_rodata_9B18[];
-extern f32 lbl_1_bss_7960[];
 extern void Math_SetVec4(f32 *, f32, f32, f32);
 /* Prepares, when the program starts, the places where the cameras of the little windows stand and look. */
 void RunnerBoxes_InitTables(void) {

@@ -1,5 +1,6 @@
 /* Functions from 0x80054350 to 0x80055614, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 void Gfx_SetTextured(void *, s32);
 void Gfx_SetVertexFormat(void *, s32);
 void fn_80053C98(void *);
@@ -15,7 +16,6 @@ typedef struct Flags80054B20 {
     u8 b2 : 6;
 } Flags80054B20;
 
-
 #pragma cplusplus on
 static inline int IsActive80054B20(u8 *obj) {
     return ((Flags80054B20 *)(obj + 0x24))->b1;
@@ -29,7 +29,6 @@ struct VObj800546E4 {
     virtual void vf28(s32);
 };
 #pragma cplusplus reset
-
 
 typedef struct Unk80054350 {
     void *vtbl;
@@ -150,7 +149,6 @@ extern "C" void PolygonList_DrawPolygon(void *self, void *arg1) {
 }
 #pragma pop
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -404,7 +402,6 @@ typedef struct Unk80054BEC {
 } Unk80054BEC;
 
 extern s32 gGraphics;
-f64 tan(f64);
 #pragma scheduling on
 void Camera_SetFov(Unk80054BEC *arg0, f32 arg1) {
     f32 t = tan(0.5f * arg1);
@@ -439,8 +436,6 @@ s32 Camera_GetScissor(s32 arg0) {
     return arg0 + 0x1B4;
 }
 
-s32 Layout_GetWidth(void);
-s32 Layout_GetHeight(void);
 #pragma scheduling on
 
 extern const f32 lbl_8031BF48, lbl_8031BF4C, lbl_8031BF50, lbl_8031BF54;
@@ -630,7 +625,6 @@ void Camera_SetLookAt(Camera_80054810 *camera, const Vec4_80054810 *eye, const V
     camera->up.w = up->w;
 }
 
-
 int Camera_TryCast(int arg0, void *arg1, int *arg2) {
     if (arg1 == gCameraTypeTag) {
         *arg2 = arg0;
@@ -787,7 +781,6 @@ void Camera_Copy(Camera_80055300 *__restrict camera, const Camera_80055300 *__re
     camera->wideAspect = source->wideAspect;
 }
 #pragma pop
-
 
 void Camera_SetClearsColor(Unk80055244 *arg0, s32 arg1) {
     arg0->clearsColor = arg1;

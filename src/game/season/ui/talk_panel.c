@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
@@ -23,16 +24,7 @@ public:
 };
 #pragma cplusplus reset
 extern void *Memory_New(u32);
-#pragma cplusplus on
-class Obj5EF97C { public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-};
-class Owner5EF97C { public:
-    u8 pad[0x184];
-    Obj5EF97C *unk184;
-};
 
-#pragma cplusplus reset
 #pragma cplusplus on
 struct Obj5EF520 {
     u8 pad0[0x170];
@@ -42,7 +34,6 @@ struct Obj5EF520 {
 };
 #pragma cplusplus reset
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
-extern void Pane_SetRoot(void *, s32);
 extern void *lbl_1_data_1539C0[];
 extern void PlayerRowHolder_InitNull(void);
 extern void PlayerRowHolder_Destroy(void);
@@ -79,11 +70,9 @@ struct VObj5EF468 {
 #pragma cplusplus reset
 #define VCALL(o, off) (*(void (**)(void *, int))((u8 *)*(void **)(o) + (off)))
 
-
 extern void PlayerRowHolder_InitNull();
 extern void PlayerRowHolder_Destroy();
 extern void EventPanel_LoadFiles(void *, void *);
-
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Math_ClearVec4(void *);
@@ -99,19 +88,10 @@ typedef void (C5ED744::*PM5ED744)();
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Memory_Delete(void *);
-extern void Math_ClearVec4(void *);
-extern void InsertPanel_Create(void *);
 extern void *RetiredPlayersPanel_Create(void *, int, int);
-extern void *Memory_New(u32);
 extern void Task_Start(void *, void *, s32);
-extern void *TalkPanel_Create();
-extern void *lbl_1_data_153AC8[];
-extern void *lbl_1_data_153A34[];
-extern void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -124,20 +104,16 @@ extern "C" void Window_AddText(void *, u32, s32, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma scheduling on
 
 #pragma scheduling reset
 
-
 #pragma cplusplus on
-
 
 #pragma scheduling on
 
 #pragma scheduling reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -180,13 +156,11 @@ void *PlayerNameCard_New(void *);
 void *PlayerNameCard_GetWindow(void *);
 void PlayerNameCard_PlaceParts(void *, s32, void *);
 void PlayerRowHolder_Set(void *, void *);
-void Pane_AddPosXY(void *, f32, f32);
 void *PlayerRowHolder_Get(void *);
 u8 *MessageQueue_GetDetails(void *);
 u32 SeasonMessageExtraList_GetCount(void *);
 void *SeasonMessage_GetQueue();
 void Math_ClearVec4(void *);
-void Pane_SetRoot(void *, s32);
 void Window_AddText(void *, u32, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
@@ -232,7 +206,6 @@ extern "C" void RetiredPlayersPanel_Build(void *arg0) {
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-
 const f32 lbl_1_rodata_3DD88[2] = { 0.0f, 1.0f };
 struct SceneFiles2 { s32 a, b; };
 __declspec(section ".rodata") static struct SceneFiles2 lbl_1_rodata_3DD90 = { 0xDAA, 0 };
@@ -258,9 +231,6 @@ void RetiredPlayersPanel_ShowPage(u8 *arg0);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 
-
-void TalkPanel_Build(void *arg0);
-
 #pragma cplusplus on
 extern "C" void TalkPanel_StepEnter(Obj5EF520 *arg0);
 #pragma cplusplus reset
@@ -270,7 +240,6 @@ void TalkPanel_UpdateOpen(void *arg0);
 extern "C" void TalkPanel_StepLeave(u8 *arg0);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 extern "C" void TalkPanel_StartEnter(u8 *arg0);
@@ -279,7 +248,6 @@ extern "C" void TalkPanel_StartLeave(u8 *arg0);
 
 extern "C" void TalkPanel_TurnPage(VObj5EF468 *arg0);
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -287,59 +255,37 @@ extern "C" void TalkPanel_TurnPage(VObj5EF468 *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern s32 lbl_1_data_153A20[];
-extern s32 InsertPanel_GetPlace(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 
 void *TalkPanel_GetContent(void *arg0);
 
 #pragma dont_inline on
-void *TalkPanel_GetOuterNode(void *arg0);
 #pragma dont_inline reset
 
-
 void TalkPanel_SetPageCount(void *arg0, s32 arg1);
-
 
 int TalkPanel_HasMorePages(u8 *arg0);
 
 #pragma cplusplus on
 #pragma inline_depth reset
-extern "C" void TalkPanel_ShowBack(Owner5EF97C *arg0);
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-
 void TalkPanel_NeedsAccept(void);
 
-extern void *lbl_1_data_153A68[];
-extern void *Memory_New(u32);
 void EventPanel_LoadFiles(void *arg0, void *arg1);
-
-
-extern void Memory_Delete(void*);
-
-extern void TalkPanel_Build(void *);
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
-extern void *Memory_New(u32);
 extern void Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 
@@ -354,16 +300,12 @@ extern void Task_Start(void *, void *, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 extern void fn_1_457928(void);
 extern void UpdateTask_End_4B1C(void);
@@ -379,11 +321,6 @@ void *lbl_1_data_1539C0[24] = {
     (void *)fn_1_457928, (void *)InsertPanel_StepNone, (void *)TalkPanel_StepEnter, (void *)TalkPanel_UpdateOpen, (void *)InsertPanel_StepDone,
     (void *)TalkPanel_StepLeave, (void *)EventPanel_LoadFiles
 };
-extern s32 lbl_1_data_153A20[5];
-extern void *lbl_1_data_153A34[3];
 
-
-extern void *lbl_1_data_153A68[24];
-extern void *lbl_1_data_153AC8[24];
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset

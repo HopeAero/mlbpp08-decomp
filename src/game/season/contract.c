@@ -105,13 +105,11 @@ void TodayParksPanel_ShowCurrent(void *);
 class VObj5C9930 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void vf14(); virtual void vf18(); virtual int vf1C(); };
 #pragma cplusplus reset
 
-
 extern void Memory_Delete(void *);
 extern void UpdateTask_Create(void *);
 extern void TeamIdList_Create(void *);
 extern void TeamIdListIter_Init(void *);
 
-extern void Memory_Delete(void *);
 extern void *Season_GetUserTeam(void);
 extern void *Season_GetClubId(s32);
 extern s32 fn_1_5BEDF0(void *);
@@ -148,7 +146,6 @@ public:
 };
 #pragma cplusplus reset
 
-
 extern void *Memory_New(s32);
 #pragma cplusplus on
 class Obj5C7278 {
@@ -158,7 +155,6 @@ public:
 };
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 class Obj5C96F8 {
 public:
@@ -167,9 +163,7 @@ public:
 };
 #pragma cplusplus reset
 
-
 extern void AskingSalaryBase_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern void AskingSalaryBase_Init(void *);
 extern void *lbl_1_data_1504B0[];
 extern void TeamIdList_Empty(void *);
@@ -183,11 +177,8 @@ extern void ContractRenewal_Reset();
 extern void *lbl_1_data_1503F8[];
 extern void *lbl_1_bss_20688[];
 void *AskingSalary_Create(void *);
-extern void UpdateTask_Create(void *);
 extern void UpdateTask_Destroy(void *, s32);
 extern void Task_Start(void *, s32, s32);
-extern void TeamIdList_Create(void *);
-extern void TeamIdListIter_Init(void *);
 extern void *TeamIdList_Destroy(void *, int);
 extern void *lbl_1_data_150398[];
 extern void *lbl_1_data_150404[];
@@ -257,13 +248,6 @@ void *Contract_CreateRenewalTask(void *arg0) {
 void fn_1_5C6E4C(void *arg0) {
 }
 
-extern void fn_1_32EB0(void *);
-extern void *TeamIdListIter_GetItem(void *);
-extern void *RosterPlan_GetShared(void);
-extern void RosterPlan_LoadTeam(void *, s32, s32);
-extern void ContractRenewal_PrepareTeam(void *, s32);
-extern void *lbl_1_data_1503A4[];
-extern void *lbl_1_data_1503B0[];
 #pragma cplusplus on
 extern "C" void ContractRenewalTask_Update(Obj5C6E50 *arg0) {
     fn_1_32EB0(arg0);
@@ -388,7 +372,6 @@ extern "C" Obj5C7278 *AskingSalary_Open(void) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 void* AskingSalary_Get(void);
-extern void* lbl_1_bss_20688[];
 void* AskingSalary_Get(void) { return lbl_1_bss_20688[0]; }
 
 #pragma cplusplus on
@@ -545,7 +528,6 @@ s32 Contract_HasBigRaiseAt3Years(void *arg0) {
 }
 
 extern u32 lbl_1_data_150428[];
-extern s32 PlayerWorth_Interpolate(s32 *, s32 *, s32 *, s32 *, s32 *, int);
 extern s32 Math_LimitTop(s32, s32);
 /* Keeps down the salary of a player who has not yet been three years in the majors. */
 void Contract_LimitYoungSalary(void *arg0, u32 arg1, u32 *arg2) {
@@ -769,12 +751,6 @@ u8 fn_1_5C7F74(void *arg0) {
     return Contract_LimitGrade((u8) (v > 20 ? (v - 20) / 3 : 0), 0, 30);
 }
 
-extern s32 lbl_1_data_150420;
-extern s32 lbl_1_data_150424;
-s32 LastSeason_GetHomeRuns(void *);
-s32 LastSeason_GetRunsBattedIn(void *);
-u32 Player_GetSeasonHomeRuns(void *);
-u32 Player_GetSeasonRunsBattedIn(void *);
 u32 Player_GetSeasonSacrificeBunts(void *);
 u32 Player_GetSeasonSacrificeFlies(void *);
 s32 Contract_GradeIncrease(u32 arg0, u32 arg1, s32 arg2, s32 arg3);
@@ -894,7 +870,6 @@ s32 Player_CalcSeasonWalksPerNine(void *);
 s32 Player_CalcSeasonAverageAgainst(void *);
 s32 Player_CalcSeasonHomeRunsPerNine(void *);
 s32 Player_GetSeasonStrikeoutsPerNine(void *);
-s32 Player_IsSeasonPitchingQualified(void *);
 s16 Contract_ScaleByInnings(void *arg0, s32 arg1);
 s32 Contract_CalcTeamRate(void *arg0, s16 arg1);
 s32 Contract_GradeDecrease(u32 arg0, u32 arg1, s32 arg2, s32 arg3);
@@ -926,11 +901,6 @@ u8 fn_1_5C8E3C(void);
 s32 fn_1_5C8DE4(void);
 extern u32 LastSeason_GetSaves(s32 arg0);
 u32 Player_GetSeasonSaves(u16);
-s32 Player_CalcSeasonWalksPerNine(void *);
-s32 Player_CalcSeasonAverageAgainst(void *);
-s32 Player_CalcSeasonHomeRunsPerNine(void *);
-s32 Player_GetSeasonStrikeoutsPerNine(void *);
-s32 Player_IsSeasonPitchingQualified(void *);
 s16 Contract_ScaleByInnings(void *arg0, s32 arg1);
 s32 Contract_CalcTeamRate(void *arg0, s16 arg1);
 s32 Contract_GradeDecrease(u32 arg0, u32 arg1, s32 arg2, s32 arg3);
@@ -942,11 +912,6 @@ u8 Contract_GradeStrikeouts(u32 arg0, u32 arg1);
 #define A(f) ((s32 (*)(void *))(f))
 #define D0 ((s16)lbl_1_data_150420)
 #define D1 ((s16)lbl_1_data_150424)
-s32 Player_CalcSeasonWalksPerNine(void *);
-s32 Player_CalcSeasonAverageAgainst(void *);
-s32 Player_CalcSeasonHomeRunsPerNine(void *);
-s32 Player_GetSeasonStrikeoutsPerNine(void *);
-s32 Player_IsSeasonPitchingQualified(void *);
 s16 Contract_ScaleByInnings(void *arg0, s32 arg1);
 s32 Contract_CalcTeamRate(void *arg0, s16 arg1);
 s32 Contract_GradeDecrease(u32 arg0, u32 arg1, s32 arg2, s32 arg3);
@@ -1026,11 +991,6 @@ s32 Contract_CalcStarterScore(void *self) {
 #undef A
 #undef D0
 #undef D1
-s32 Player_CalcSeasonWalksPerNine(void *);
-s32 Player_CalcSeasonAverageAgainst(void *);
-s32 Player_CalcSeasonHomeRunsPerNine(void *);
-s32 Player_GetSeasonStrikeoutsPerNine(void *);
-s32 Player_IsSeasonPitchingQualified(void *);
 s32 Contract_CalcTeamRate(void *arg0, s16 arg1);
 s32 Contract_GradeDecrease(u32 arg0, u32 arg1, s32 arg2, s32 arg3);
 s32 Contract_GradeIncrease(u32 arg0, u32 arg1, s32 arg2, s32 arg3);
@@ -1043,11 +1003,6 @@ s16 Contract_ScaleByGames(u16 arg0, s32 arg1);
 #define D0 ((s16)lbl_1_data_150420)
 #define D1 ((s16)lbl_1_data_150424)
 #pragma use_lmw_stmw on
-s32 Player_CalcSeasonWalksPerNine(void *);
-s32 Player_CalcSeasonAverageAgainst(void *);
-s32 Player_CalcSeasonHomeRunsPerNine(void *);
-s32 Player_GetSeasonStrikeoutsPerNine(void *);
-s32 Player_IsSeasonPitchingQualified(void *);
 s32 Contract_CalcTeamRate(void *arg0, s16 arg1);
 s32 Contract_GradeDecrease(u32 arg0, u32 arg1, s32 arg2, s32 arg3);
 s32 Contract_GradeIncrease(u32 arg0, u32 arg1, s32 arg2, s32 arg3);
@@ -1129,7 +1084,6 @@ s32 Contract_CalcRelieverScore(void *self) {
 #undef D0
 #undef D1
 
-
 s32 Contract_GradeTenfoldChange(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return Contract_LimitSignedGrade((s16)((arg1 - arg0) * 10), arg2, arg3);
 }
@@ -1148,8 +1102,6 @@ s32 Contract_GradeDecrease(u32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     return Contract_LimitSignedGrade(r, arg2, arg3);
 }
 
-unsigned int Player_GetSeasonOuts(void* arg0);
-unsigned int Player_GetTeamGamesPlayed(void* arg0);
 s16 Contract_ScaleByInnings(void *arg0, s32 arg1) {
     u8 r = 100;
     if (arg1 > 0 && Player_IsSeasonPitchingQualified(arg0) == 0) {
@@ -1358,7 +1310,6 @@ extern "C" s32 Contract_CalcTeamRate(void *arg0, s16 arg1) {
     return result;
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" s32 Postseason_IsMvp(s32);
@@ -1697,7 +1648,6 @@ extern "C" void *TodayParkChunk_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-
 s32 *TodayParkChunk_GetAt(void *arg0, u32 arg1) {
     u32 n = arg1 >> 6;
     u32 off = arg1 & 0x3F;
@@ -1709,7 +1659,6 @@ s32 *TodayParkChunk_GetAt(void *arg0, u32 arg1) {
     return (s32 *)(node + off * 8 + 0xc);
 }
 
-extern void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -1734,31 +1683,23 @@ extern void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 const f32 lbl_1_rodata_3D16C = 0.0f;
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma scheduling off
-
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
-
 
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -1777,7 +1718,6 @@ extern int PlayerTable_IsFielder(void *);
 #pragma dont_inline reset
 #pragma dont_inline reset
 
-
 /* Free-agent market: every player of every team who becomes a free agent
    this winter (Contract_WillBeFreeAgent with 0 years) gets a market row with his
    requested salary and a CPU contract length (Contract_PickYears). */
@@ -1793,12 +1733,8 @@ void *RosterPlan_GetShared(void);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
-extern s32 RosterPlan_GetRole(void *, void *);
-extern void *RosterPlan_GetShared(void);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
@@ -1810,17 +1746,13 @@ extern void *RosterPlan_GetShared(void);
 
 #pragma use_lmw_stmw on
 
-
 void * lbl_1_bss_20688[2];
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
-
 
 extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);

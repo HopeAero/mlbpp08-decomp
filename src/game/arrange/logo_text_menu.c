@@ -2,7 +2,6 @@
 #include "common.h"
 void LogoTextMenu_SetOnKeyboard(void *, s32);
 
-
 void KeyboardScreen_Build(void *);
 typedef struct { s32 a[4]; } Tbl2D50;
 s32 Screen_GetLayer(void *, s32);
@@ -89,7 +88,6 @@ extern void *memcpy(void *, const void *, u32);
 
 extern void KeyboardScreen_Release(void *);
 
-
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 ListCursor_GetIndex(void *);
@@ -120,7 +118,6 @@ s32 TextField_TypeChar(void *, s32);
 #pragma inline_depth reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
@@ -140,7 +137,6 @@ void CursorFrame_SetSize(void *, f32, f32);
 #undef F
 #pragma cplusplus reset
 
-
 extern s32 ListCursor_GetIndex(void *);
 extern void Pane_GetWorldPos(void *, void *);
 extern void Pane_SetPosXY(void *, f32, f32);
@@ -155,24 +151,14 @@ struct VObj41F54 {
 void Keyboard_ShowFrame(void *, s32);
 void CursorFrame_SetStill(void *, s32);
 
-extern void Memory_Delete(void*);
-
-
 #pragma dont_inline on
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
 void *LogoTextMenu_Create(void *);
-void Task_Start(void *, void *, s32);
-void Picture_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
-void PictureList_Destroy(void *, s32);
-void ListCursor_Destroy(void *, s32);
-void KeyboardScreen_Destroy(void *, s32);
-void Memory_Delete(void *);
 
 const s32 screenFiles42[9] = { 0x1F, 0x687, 0xBDD, 0x203, 0x93B, 0x21A, 0x219, 0x94A, 0 };
 extern s32 leftTex42[3] ;
@@ -286,8 +272,6 @@ extern "C" void LogoTextMenu_Release(void *arg0) {
 }
 #pragma cplusplus reset
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 /* Asks for the files of the Logo Text screen. */
 void LogoTextMenu_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)screenFiles42, 1);
@@ -528,7 +512,6 @@ void LogoTextMenu_UpdateButtons(void * self_) {
 }
 #pragma opt_optimizecontrolflow reset
 
-
 /* Leaves the Logo Text screen. */
 extern "C" int LogoTextMenu_SelectOption(void *arg0) {
     ((struct VObjC0 *)arg0)->vfC0(0x1A1, 0);
@@ -584,23 +567,18 @@ extern "C" void LogoTextMenu_DeleteLetter(void *arg0) {
 
 #pragma cplusplus reset
 
-extern u8 *Arrange_GetEditedSlot(void);
 void *fn_1_CA6FC(void *);
 void *fn_1_CA6F4(void *);
 s32 TextField_GetChars(void *);
 s32 TextField_GetCursor(void *);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
-void TextField_EraseAt(void *, s32);
-void TextField_CursorLeft(void *);
 void fn_1_E4000(void *, void *);
 void LogoText_FromChars(void *, s32);
 void LogoLetters_ShowRecord(void *, void *);
 void LogoLetters_SetLetters(u8 *, u8 *);
 void LogoLetters_SetColor(void *, s32);
 void LogoTextMenu_SetOnKeyboard(void *, s32);
-void fn_1_CC690(void *, s32);
-void Keyboard_SetLetterSet(void *, s32);
 void *memset(void *, int, unsigned long);
 /* Tells which letter of the text being written the cursor is on. */
 s32 TextField_GetCursor(void *arg0) {
@@ -633,19 +611,11 @@ class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32
 typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
 void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
-s32 Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(s32, s32);
-void Pane_SetRoot(void *, s32);
 void Pane_SetPosXY(void *, f32, f32);
-void Panel_SetPalette(void *, s32);
-void Screen_AddPictureGroup(void *, s32, s32, s32);
 void *LogoLetters_Create(void *arg0);
 void LogoLetters_SetMode(void *arg0, s32 arg1);
-void KeyboardScreen_BuildParts(void *, s32, s32, s32, s32);
 void LogoTextMenu_BuildButtons(u8 *arg0);
-void *CursorFrame_New(s32, s32);
-void CursorFrame_SetSize(void *, f32, f32);
 void *SurfBuilder_Create(s32);
 void SurfBuilder_AddGroup(void *, s32, s32);
 void *SurfBuilder_Build(void *, s32);
@@ -742,7 +712,6 @@ void LogoTextMenu_Build(u8 *p) {
 #undef OB
 #pragma cplusplus reset
 
-
 /* Puts the logo the team has now in the Logo Text screen. */
 void LogoTextMenu_Start(void *arg0) {
     u8 *p = Arrange_GetEditedSlot();
@@ -819,14 +788,9 @@ void *LogoColorMenu_New(void *arg0) {
     return p;
 }
 
-void ListCursor_Create(void *);
-void Picture_Create(void *);
-void __construct_array(void *, void *, void *, s32, s32);
 /* Prepares the logo colour screen, with twelve colours. */
 void *LogoColorMenu_Create(void *arg0);
 
-
-void MenuScreen_Refresh(void *);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsRightPressed(s32);
@@ -837,7 +801,6 @@ void ListCursor_MoveUp(void *);
 void ListCursor_MoveDown(void *);
 
 s32 ListCursor_GetIndex(void *);
-
 
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
@@ -895,7 +858,6 @@ extern "C" void UpdateTask_TryCast(void);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 extern s32 ListCursor_GetIndex(void *);
 extern void Pane_GetWorldPos(void *, void *);
 extern void Pane_SetPosXY(void *, f32, f32);
@@ -904,9 +866,6 @@ extern "C" void Pane_GetWorldPos(void *, void *);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus reset
 
-
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
 s32 Screen_GetLayer(void *, s32);
 void Pane_SetRoot(void *, s32);
 #pragma cplusplus on

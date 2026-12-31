@@ -1,7 +1,6 @@
 /* Functions from 0x80060EF8 to 0x8006161C. */
 #include "common.h"
 
-
 extern f32 lbl_8031C088;
 extern void *Engine_GetGraphics(void);
 extern void Gfx_SetTextureWrap(void *, s32, s32);
@@ -147,7 +146,6 @@ void ModelRender_SetVertexFormat(void *self, u32 flags) {
     }
 }
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void ModelRender_DrawMesh(Obj80061150 *arg0, Mesh80061150 *mesh) {
@@ -205,7 +203,6 @@ void ModelRender_SetSurface(void *arg0, void *arg1) {
 }
 #pragma pop
 
-
 void ModelRender_SetTexture(void *arg0, const s16 *arg1) {
     s16 slot;
     s32 a;
@@ -231,7 +228,6 @@ void ModelRender_LoadMatrixList(s32 arg0, s32 arg1) {
     Gfx_LoadMatrixList(Engine_GetGraphics(), arg1);
 }
 
-void *Engine_GetGraphics(void);
 void Gfx_SetVertexColor(void *, s32);
 void ModelRender_EndModel(void) {
     Gfx_SetVertexColor(Engine_GetGraphics(), 0);
@@ -283,10 +279,8 @@ extern "C" void ModelRender_DrawModel(Obj80061150 *arg0, const Model80061150 *mo
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma fp_contract off
 #pragma fp_contract reset
-
 
 #pragma opt_propagation off
 #pragma opt_lifetimes off
@@ -303,12 +297,10 @@ extern "C" void ModelRender_DrawModel(Obj80061150 *arg0, const Model80061150 *mo
 
 #pragma optimize_for_size reset
 
-
 #pragma function_align 4
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma function_align reset
-
 
 #pragma function_align 4
 #pragma use_lmw_stmw on

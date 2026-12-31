@@ -1,40 +1,17 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 int Engine_GetSound();
 int Sound_PlayEffect();
 void ProfileMemorialMenu_UpdateScroll(void *);
-extern unsigned int lbl_1_data_145128[4];
-void ProfileStepList_ClearLinks(void *);
-s32 ProfileStepList_DestroyEnd(s32, int);
 extern int Memory_Delete(void *);
-void Screen_ClearHelpBar(void *);
 void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
-void Screen_FinishHelpBar(void *);
-s32 ProfileTable_GetRecord(s32);
-s32 ProfileRecord_IsUsed(void);
-#pragma cplusplus on
-class Fn51F124Del { public: virtual ~Fn51F124Del(); };
-#pragma cplusplus reset
-void ListCursor_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void MenuScreen_Destroy(void *, s32);
 #pragma cplusplus on
-struct V523694 { virtual void vf08(); virtual void vf0C(); virtual s32 vf10(); };
-struct V5236F8 { virtual void vf08(); virtual s32 vf0C(); };
 struct V52373C { virtual void vf08(int); };
-struct V522EF0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); u8 pad[0xFC]; };
 #pragma cplusplus reset
-typedef struct VObj522EF0 {
-    struct VTab522EF0 {
-        void *pad0;
-        void *pad4;
-        void (*f08)(struct VObj522EF0 *, s32);
-        void *padC;
-        void (*f10)(struct VObj522EF0 *, s32);
-    } *vt;
-    u8 pad[0xFC];
-} VObj522EF0;
 #pragma cplusplus on
 struct V518CCC {
     virtual void vf08(); virtual void vf0C();
@@ -55,80 +32,19 @@ struct V518CCC {
     u8 pad2[4];
     s32 m4370;
 };
-struct V51F334 {
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
-    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C();
-    virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C();
-    virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C();
-    virtual void vf60(); virtual void vf64(); virtual void vf68(); virtual void vf6C();
-    virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C();
-    virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C();
-    virtual void vf90(); virtual void vf94(); virtual void vf98(); virtual void vf9C();
-    virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC();
-    virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(s32, s32);
-    u8 pad4[0x2934];
-    u8 m2938[0x378];
-    void *m2CB0;
-    void *m2CB4;
-    f32 m2CB8;
-    f32 m2CBC;
-    f32 m2CC0;
-    f32 m2CC4;
-};
 #pragma cplusplus reset
-s32 ListCursor_GetColumn(void *);
-s32 ListCursor_GetRow(void *);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
-void *Profile_GetText(s32);
-extern s32 gProfileRecordScenes[7];
-extern s32 gProfileRecordHelp[7];
-typedef struct VObj518CCC {
-    struct VTab518CCC {
-        u8 pad[0xC0];
-        void (*fC0)(struct VObj518CCC *, s32, s32);
-    } *vt;
-    u8 pad[0x4364];
-    s32 m4368;
-    u8 pad2[4];
-    s32 m4370;
-} VObj518CCC;
-extern u8 gProfilePitchingFiles[68];
-void *ProfileFielderRecordMenu_Create(void *);
-extern u32 lbl_1_data_144B80[];
-extern void StretchBar_SetAxis(void *, s32);
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
-extern void StretchBar_SetWidth(void *, f32);
 void *Memory_NewInHeap(s32, s32);
-void *ProfileBattingMenu_Create(void *);
 extern void Task_Start(void *, void *, s32);
 extern void NumberText_SetValue(void *, u32, s32, s32);
 void MenuScreen_Init(void *);
 void fn_1_E4D1C(void *);
 void MenuScreen_Refresh(void *);
-void *ProfilePitcherRecordMenu_Create(void *);
 void MenuScreen_Create(void *);
-extern void Pane_Create(void *, void *);
 extern void *ProfileTable_GetSelectedRecord(void);
-extern u8 lbl_1_data_144AA0[224];
-extern const f32 lbl_1_rodata_36220;
-void ListCursor_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void Picture_Create(void *);
 void Picture_Destroy(void *, s32);
-s32 Scene_LoadCursor(void *, s32, s32);
-void ListCursor_InitGrid(void *, s32, s32, s32, s32);
-extern u8 lbl_1_data_145030[248];
-void ProfileRecord_Create(void *);
-void *ProfileStepList_CreateItems(void *);
-void Player_Create(void *);
-void Player_Destroy(void *, s32);
-extern u8 lbl_1_data_144D18[224];
 extern void *lbl_1_data_1445B0[];
-extern const f32 lbl_1_rodata_36298;
 
 /* packs the page needs (0 ends the list) */
 const u32 packs518C28[2] = { 0xD03, 0 };
@@ -136,10 +52,7 @@ void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 void *ProfileMemorialMenu_Create(void *);
 void *ProfilePitchingMenu_Create(void *);
-extern u8 lbl_1_data_1447FC[220];
-extern void *lbl_1_data_144690[];
 s16 *Layout_GetPlace(s32, void *);
-void Pane_SetPosXY(void *, f32, f32);
 void *ProfileMemorialMenu_New(void *arg0) {
     void *p = Memory_NewInHeap(0x4380, 1);
     if (p != 0) {
@@ -295,7 +208,6 @@ extern "C" void ScrollBar_Show(void *, s32);
 extern "C" void ScrollBar_SetPos(void *, f32, f32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void ProfileMemorialMenu_BuildRows(void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
@@ -368,17 +280,13 @@ extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 extern "C" void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern "C" void *NumberText_CreateWithStyle(void *, void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" s32 Layout_GetWidth(void);
 extern "C" void Math_CopyVec4(void *, void *);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Picture_SetData(void *, void *);
-extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void Pane_SetClipping(void *, s32);
 const T518 lbl_1_rodata_36040 = {{0x400C282C, 0x400C2874, 0x400C28BC, 0x400C2904, 0x400C294C, 0x400C2994, 0x400C29DC, 0x400C2A24, 0x400C2A6C, 0x400C2AB4, 0x400C2AFC, 0x400C2B44, 0x400C2B8C, 0x400C2BD4, 0x400C2C1C, 0x400C2C64, 0x400C2CF4, 0x400C2D84, 0x400C2DCC, 0x400C2E14, 0x400C2EA4, 0x400C2F34, 0x400C2FC4, 0x400C3054, 0x400C2CAC, 0x400C2D3C, 0x400C2E5C, 0x400C2EEC, 0x400C2F7C, 0x400C300C, 0x400C309C, 0x400C30E4}};
 const U518 lbl_1_rodata_360C0 = {{{0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}}};
 const P518 lbl_1_rodata_36180 = {0x40000964, 0xD03};
@@ -517,8 +425,6 @@ extern "C" void ProfileMemorialMenu_BuildRows(void *arg0) {
 }
 #pragma cplusplus reset
 
-
-extern "C" void Pane_AddY(void *, f32);
 extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 #define LINE_STEPS 11
 /* Moves the list one step, shows only the lines that are in sight and updates the number. */
@@ -570,7 +476,6 @@ extern "C" void ProfileMemorialMenu_UpdateScroll(void *self) {
     ScrollBar_SetPosition(list->counter, moved + 10, 0);
 }
 #pragma cplusplus reset
-
 
 void *ProfilePitchingMenu_New(void *arg0) {
     void *p = Memory_NewInHeap(0x6d10, 1);

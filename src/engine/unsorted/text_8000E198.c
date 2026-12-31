@@ -47,8 +47,6 @@ extern void DefaultRender_Init(void *);
 extern f32 *Vec_NegateSelf(f32 *);
 extern void *lbl_801462C8[];
 extern f32 lbl_802B59B0[4];
-extern const f32 lbl_8031B9C8;
-extern const f32 lbl_8031B9CC;
 void *fn_8000E198(void) {
     u8 *obj = Memory_New(0x60);
     if (obj != 0) {
@@ -295,7 +293,6 @@ void fn_8000E650(void **arg0) {
 void fn_8000EA78(void) {
 
 }
-
 
 extern void RefObject_Release(void);
 extern void fn_8000E184(void);

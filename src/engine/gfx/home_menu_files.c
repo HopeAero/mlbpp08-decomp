@@ -44,12 +44,9 @@ struct PtmfHolder {
 typedef void (PtmfHolder::*StepMethod)();
 typedef void (PtmfHolder::*FadeMethod)(s32);
 
-
 #pragma cplusplus reset
 
-
 s32 Memory_Free(s32);
-
 
 typedef struct Unk8004E52C {
     s32 unk0;
@@ -58,7 +55,6 @@ typedef struct Unk8004E52C {
 } Unk8004E52C;
 
 void *memset(void *, int, unsigned long);
-
 
 typedef struct Unk8004E52CObject {
     u8 unk0[0x38];
@@ -79,15 +75,11 @@ extern Unk8004E5D8Languages lbl_80155EB0;
 extern Unk8004E52C lbl_80155F28;
 extern Unk8004E5D8Files lbl_80155F34;
 
-
 extern struct { u8 unk0[32]; } gMem2Heap;
-
 
 extern void* memset(void*, int, u32);
 
-
 extern void Memory_Delete(void*);
-
 
 #pragma cplusplus on
 #pragma push
@@ -106,10 +98,8 @@ extern "C" void HomeMenuFiles_UpdateDone(void);
 #pragma pop
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 s32 FileLoader_RequestList(s32 arg0, s32 *arg1);
 
@@ -119,31 +109,24 @@ s32 FileLoader_AreLoaded(void *arg0, s32 *arg1);
 void FileLoader_ReleaseList(s32 arg0, s32 *arg1);
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma schedule twice
 #pragma scheduling reset
-
 
 #define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
 #define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
 
-
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
-
 
 #define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
 #define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
-
 
 #pragma scheduling 603
 #pragma scheduling 750
@@ -151,20 +134,16 @@ void FileLoader_ReleaseList(s32 arg0, s32 *arg1);
 #pragma scheduling reset
 #pragma scheduling reset
 
-
 #pragma push
 #pragma fp_contract off
 #define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
-
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
 #define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
 
-
 #pragma pop
-
 
 #pragma pop
 #pragma push
@@ -172,24 +151,19 @@ void FileLoader_ReleaseList(s32 arg0, s32 *arg1);
 #pragma ppc_iro_level 1
 #define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
 
-
 #pragma pop
-
 
 #define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
 #define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" s32 HomeMenuFiles_Get(void);
@@ -212,25 +186,20 @@ extern u8 gMem1Heap[]; }
 #pragma cplusplus reset
 #pragma pop
 
-
 #pragma pop
-
 
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" { u8 SCGetLanguage(void); Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *, s32); s32 HomeMenuFiles_GetFileSize(Unk8004E52CObject *, s32); }
 
 #pragma cplusplus reset
 
-
 #define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
 /* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
-
 
 #pragma opt_propagation off
 s32 HomeMenuFiles_Create(s32 arg0) {
@@ -425,9 +394,7 @@ void *MtxStack_Pop(void *arg0) { extern void *MTXPop(void *); return MTXPop((cha
 void *MTXGetStackPtr(void *);
 void *MtxStack_GetTop(void *arg0) { extern void *MTXGetStackPtr(void *); return MTXGetStackPtr((char *)arg0 + 4); }
 
-
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -440,14 +407,12 @@ void *MtxStack_GetTop(void *arg0) { extern void *MTXGetStackPtr(void *); return 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus reset
 /* End request setup. */
@@ -471,7 +436,6 @@ void *lbl_80155F70[8] = {
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback)(s32)) {
     (arg0->*arg0->pmf1A0)(2);
@@ -482,10 +446,8 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 }
 #pragma cplusplus reset
 
-
 #pragma scheduling on
 #pragma scheduling reset
-
 
 #pragma dont_inline on
 #pragma scheduling 603
@@ -494,13 +456,10 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 #pragma scheduling reset
 #pragma dont_inline reset
 
-
-extern void Memory_Delete(void *);
 #pragma peephole on
 #pragma peephole reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 

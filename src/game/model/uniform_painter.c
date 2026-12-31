@@ -176,7 +176,6 @@ void UniformPaintNode_Draw(void *arg0) {
     }
 }
 
-
 /* Creates the painter of shirts and caps with its two pictures: shirt of 128 x 128 and cap of 64 x 32. */
 void *UniformCanvas_Create(void *arg0) {
     u32 *fields = (u32 *)arg0;
@@ -361,8 +360,6 @@ extern "C" s32 UniformCanvas_Init(void) {
 }
 #pragma cplusplus reset
 
-#pragma cplusplus on
-#pragma cplusplus reset
 /* Forgets the shirt, cap, number and patch chosen, before painting the next one. */
 void UniformCanvas_Begin(void *arg0) {
     UniformCanvas_Reset(arg0);
@@ -882,7 +879,6 @@ void UniformCanvas_Reset(void *arg0)
     M2C_FIELD(arg0, s32 *, 0x1F8) = 0;
     M2C_FIELD(arg0, s32 *, 0x1FC) = -1;
 }
-
 
 extern void Screen_AttachNodeAt(void);
 extern void fn_1_114578(void);

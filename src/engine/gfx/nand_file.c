@@ -62,23 +62,17 @@ extern "C" MethodData lbl_80155F9C;
 
 #pragma cplusplus reset
 
-
 s32 Memory_Free(s32);
-
 
 extern s32 Heap_AllocFromTail(void *, u32, s32);
 void *memcpy(void *, const void *, unsigned long);
 void *memset(void *, int, unsigned long);
 
-
 extern struct { u8 unk0[32]; } gMem2Heap;
-
 
 extern void* memset(void*, int, u32);
 
-
 extern void Memory_Delete(void*);
-
 
 #pragma cplusplus on
 #pragma push
@@ -90,39 +84,30 @@ extern "C" void *NandFile_Destroy(void *arg0, int arg1);
 #pragma pop
 #pragma cplusplus reset
 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma schedule twice
 #pragma scheduling reset
-
 
 #define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
 #define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
 
-
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
-
 
 #define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
 #define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
-
 
 #pragma scheduling 603
 #pragma scheduling 750
@@ -130,20 +115,16 @@ extern "C" void *NandFile_Destroy(void *arg0, int arg1);
 #pragma scheduling reset
 #pragma scheduling reset
 
-
 #pragma push
 #pragma fp_contract off
 #define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
-
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
 #define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
 
-
 #pragma pop
-
 
 #pragma pop
 #pragma push
@@ -151,24 +132,19 @@ extern "C" void *NandFile_Destroy(void *arg0, int arg1);
 #pragma ppc_iro_level 1
 #define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
 
-
 #pragma pop
-
 
 #define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
 #define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -176,21 +152,17 @@ extern "C" void *NandFile_Destroy(void *arg0, int arg1);
 
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset
 
-
 #define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
 /* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
 
-
 #pragma opt_propagation off
 #pragma opt_propagation reset
-
 
 void Exit_SetBlocked(s8);
 
@@ -200,10 +172,6 @@ void Exit_SetBlocked(s8);
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
-
-
-s32 Memory_Free(s32);
-
 
 #pragma cplusplus on
 extern "C" PtmfHolder *NandFile_Create(PtmfHolder *arg0) {
@@ -783,11 +751,7 @@ struct SaveIo_8004F964 {
 };
 extern "C" MethodData lbl_80156014;
 extern "C" void NandFile_OnIoDone(s32);
-extern "C" void DCFlushRange(void *, u32);
 extern "C" s32 NandFile_CheckResult(PtmfHolder *, s32);
-extern "C" s32 NANDSimpleSafeOpenAsync(s32, void *, s32, s32, s32, void (*)(s32), void *);
-extern "C" s32 NANDSeekAsync(void *, s32, s32, void (*)(s32), void *);
-extern "C" s32 NANDReadAsync(void *, void *, s32, void (*)(s32), void *);
 extern "C" s32 NANDWriteAsync(void *, void *, s32, void (*)(s32), void *);
 extern "C" s32 NANDGetHomeDir(void *);
 extern "C" s32 NANDChangeDirAsync(void *, void (*)(s32), void *);
@@ -989,14 +953,10 @@ extern "C" void NandFile_UpdateWrite(PtmfHolder *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" MethodData lbl_80156050;
 extern "C" void NandFile_OnIoDone(s32);
 extern "C" s32 NandFile_CheckResult(PtmfHolder *, s32);
-extern "C" s32 NANDGetHomeDir(void *);
-extern "C" s32 NANDChangeDirAsync(void *, void (*)(s32), void *);
-extern "C" s32 NANDSimpleSafeOpenAsync(s32, void *, s32, s32, s32, void (*)(s32), void *);
 extern "C" void NandFile_UpdateOpenCheck(PtmfHolder *arg0, s32 arg1) {
     void (PtmfHolder::*callback)(s32);
     s32 busy;
@@ -1069,8 +1029,6 @@ extern "C" void NandFile_UpdateOpenCheck(PtmfHolder *arg0, s32 arg1) {
 extern "C" MethodData lbl_8015605C;
 extern "C" void NandFile_OnIoDone(s32);
 extern "C" s32 NandFile_CheckResult(PtmfHolder *, s32);
-extern "C" s32 NANDGetHomeDir(void *);
-extern "C" s32 NANDChangeDirAsync(void *, void (*)(s32), void *);
 extern "C" void NandFile_OnCreateDone(s32);
 extern "C" s32 NANDCreateAsync(s32, u8, s32, void (*)(s32), void *);
 extern "C" void NandFile_UpdateCreate(PtmfHolder *arg0, s32 arg1) {
@@ -1138,7 +1096,6 @@ extern "C" void NandFile_UpdateCreate(PtmfHolder *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" MethodData lbl_80156068;
 extern "C" void NandFile_OnIoDone(s32);
@@ -1191,8 +1148,6 @@ extern "C" void NandFile_UpdateClose(PtmfHolder *arg0, s32 arg1) {
 }
 #pragma cplusplus on
 extern "C" MethodData lbl_80156074;
-extern "C" s32 NANDGetHomeDir(void *);
-extern "C" s32 NANDChangeDirAsync(void *, void (*)(s32), void *);
 extern "C" s32 NANDCreateDirAsync(s32, u8, s32, void (*)(s32), void *);
 extern "C" void NandFile_UpdateCreateDir(PtmfHolder *arg0, s32 arg1) {
     void (PtmfHolder::*callback)(s32);
@@ -1262,7 +1217,6 @@ extern "C" void NandFile_UpdateCreateDir(PtmfHolder *arg0, s32 arg1) {
     }
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" MethodData lbl_80156080;
@@ -1444,7 +1398,6 @@ extern "C" s32 NandFile_CheckResult(PtmfHolder *arg0, s32 result) {
 }
 #pragma cplusplus reset
 
-
 void NandFile_OnCreateDone(s32 arg0) {
     extern void *gNandFile;
 
@@ -1485,7 +1438,6 @@ void NandFile_OnIoDone(s32 arg0) {
 #pragma scheduling on
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 #pragma scheduling 603
 #pragma scheduling on
@@ -1493,14 +1445,11 @@ void NandFile_OnIoDone(s32 arg0) {
 #pragma scheduling reset
 #pragma dont_inline reset
 
-
-extern void Memory_Delete(void *);
 #pragma peephole on
 #pragma peephole reset
 
 #pragma dont_inline on
 void *lbl_801560F0[4] = { 0, 0, (void *)NandFile_Destroy, 0 };
-
 
 #pragma dont_inline on
 

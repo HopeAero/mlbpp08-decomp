@@ -7,15 +7,12 @@ extern void Memory_Delete(void *);
 extern void Pane_SetPosXY(void *, f32, f32);
 extern void Screen_AttachNode(void *, void *);
 extern void Pane_SetRoot(void *, s32);
-extern void Memory_Delete(void*);
 extern void Math_ClearVec4(void *);
 
 extern void *lbl_1_data_65398[18];
 extern void *Memory_New(u32);
 extern void Pane_Create(void *);
 extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern s32 Font_GetLetterWidth();
 #pragma cplusplus on
 struct Obj25E1B4 {
@@ -228,9 +225,7 @@ extern "C" void BatterStatsPanel_Fill(u8 *self, s32 a1, u8 *rec, s32 a3) {
 #pragma legacy_struct_alignment reset
 #pragma function_align reset
 
-
 typedef void (P25E::*P25EFn)(int);
-
 
 s32 lbl_1_data_65370[10] = {
     0x40000b68, 0x400007e4, 0x400005cc, 0x400000d8, 0x400000e0, 0x40000118, 0x4000011c, 0x40000120, 0x40000124, 0
@@ -269,7 +264,6 @@ typedef void (X25E8D4::*F25E8D4)(int);
 
 #pragma cplusplus reset
 
-
 /* Measures the pixel width of a game-encoded text string in font zero. */
 s32 Text_MeasureWidth(u16 *arg0) {
     u16 *p = arg0;
@@ -281,31 +275,16 @@ s32 Text_MeasureWidth(u16 *arg0) {
     return n;
 }
 
-
 #pragma cplusplus on
 
-
-extern "C" void *Label_Add(void *, void *, void *);
-
-
-extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_EndClip(void);
 const u16 lbl_1_rodata_20804[2] = { 0, 0xFFFF };
 const Buf25E6F0 lbl_1_rodata_20808 = {
     { 65535, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
 };
 
-
 #pragma cplusplus reset
 #pragma opt_lifetimes off
 #pragma opt_lifetimes reset
-
 
 #pragma dont_inline on
 

@@ -6,34 +6,11 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
-extern void TextWindow_SetSpeed(void *, s32);
-extern void SeasonHelpWindow_ShowPage(void *, s32);
-int ListCursorHolder_Access(int *);
-unsigned int SeasonHelpWindow_IsVisible(char *arg0);
-extern u32 lbl_1_data_150338[2];
-extern u32 lbl_1_data_150340[2];
-extern void *Picture_AddFromFile(void *, s32, u32, u32);
-extern void TraitRule_CompareValue(void *, void *, s32, s32);
 extern void TeamPicker_Add(void *, s32, s32, s32, s32, s32, void *);
 extern s32 TeamPicker_GetLeagueGroup(s32);
-extern void *PageScrollList_New(void *, void *, s32);
-extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
-extern u8 lbl_1_data_150120[32];
-extern u8 lbl_1_data_14FA60[16];
-extern u8 lbl_1_data_14F990[136];
-extern void TeamScoreList_Clear(void *);
 extern void *ScrollListBase_GetContentNode(void *);
 extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, s32);
-extern void *TradeReportList_Create(void *);
-extern void *TabbedRowList_Create(void *);
-extern void *Player_FindConditionEntry(void *);
-extern void *Condition_GetEnergy(void *);
-extern s32 menuTexts_14FCB0[13];
-extern s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
-extern u8 lbl_1_data_14FB28[128];
-extern void* gWeekdayPictures[68];
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16S;
 extern void TeamPicker_StepBack(void *, void *, int);
 extern s32 Input_IsTeamRightPressed(s32);
@@ -47,40 +24,8 @@ extern void TeamPicker_StartNextGroup(void *);
 extern void TeamPicker_StartPreviousGroup(void *);
 typedef struct { u8 pad0[0x38]; s32 f38[2]; u8 pad40[0x658 - 0x40]; s32 f658[2]; void *f660[7]; } Unk5BB3D0;
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
-extern s32 TraitRule_GetArgCount(s32);
 /* list screen refreshed by TradeReportList_DrawVisibleRows: eleven visible rows over up to 30 entries */
 extern void *ScrollListBase_GetLayerNode(void *, s32);
-extern unsigned int Node_IsVisible(void *);
-extern void TabbedRowList_DrawVisibleRows(void *);
-extern void *ScrollList_BuildVisibleRange(void *);
-extern void ScrollRangeList_Begin(void *, void *);
-extern void ScrollRangeList_End(void *, void *);
-extern s32 ScrollRangeListIter_NotEqual(void *, void *);
-extern s32 *ScrollRangeListIter_Deref(void *);
-extern void ScrollRangeListIter_Next(void *);
-extern void RecordPlayerFace_ShowPlayer(void *, void *);
-extern void MonthIcon_SetMonth(void *, s32);
-extern void SeasonRosterNameRow_ShowEmptyRow(void *);
-extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
-#pragma cplusplus on
-struct Row5C04B8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct Info5C04B8 { u8 pad0[0x21]; u8 kind; u8 number; u8 pad23; s32 score; };
-struct Entry5C04B8 { Info5C04B8 *info; s32 value; };
-struct Obj5C04B8 {
-    u8 pad0[0xE14];
-    Entry5C04B8 entries[30];
-    s32 count;
-    void *unkF08;
-    Row5C04B8 *rows[11];
-    void *names[11];
-    void *unkF64[11];
-    Row5C04B8 *numbers[11][2];
-    void *scores[11][2];
-    u8 *signs[11];
-    void *icons[11];
-};
-#pragma cplusplus reset
 #pragma cplusplus on
 struct Unk5C2F8C;
 typedef int (Unk5C2F8C::*Unk5C2F8CFn)();
@@ -90,32 +35,7 @@ struct Unk5C2F8C {
     s32 unk8;
     s16 unkC;
 };
-extern Unk5C2F8CFn lbl_1_data_14FFB0[3];
 #pragma cplusplus reset
-#pragma cplusplus on
-class VCls40_5BFBC4 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40(void *);
-};
-#pragma cplusplus reset
-extern u8 *TeamRanking_GetRow(u8 *, s32, s32);
-extern u8 TeamRanking_GetLeagueIndex(void *, void *);
-extern u8 TeamRanking_GetLastPlace();
-extern u8 TeamRanking_GetPlace(u8 *, s32, s32);
 extern void Pane_SetPos();
 void *SeasonTeamPicker_GetLogoPane(void *);
 extern void Pane_SetRoot(void *, s32);
@@ -128,12 +48,6 @@ extern void TeamPicker_InitPlace(void *, void *);
 extern void TeamPicker_StepForward(void *, void *, int);
 extern void TeamPicker_GetFirstPlace(void *, void *);
 extern void TeamPicker_CopyPlace(void *, void *);
-extern u8 lbl_1_data_14FAE8[64];
-extern const f32 lbl_1_rodata_3CAB0;
-typedef struct Words3_5BF { s32 a, b, c; } Words3_5BF;
-extern Words3_5BF lbl_1_data_14FAC4;
-extern Words3_5BF lbl_1_data_14FAB8;
-extern Words3_5BF lbl_1_data_14FADC;
 #pragma cplusplus on
 struct V5BB068 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -149,11 +63,6 @@ extern "C" void TeamPicker_GoNextPlace(void *);
 extern "C" void TeamPicker_DrawStrips(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Obj5BFB3C_Inner {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 struct V3474C_5BB85C {
     virtual void vf08();
     virtual void vf0C();
@@ -167,38 +76,15 @@ struct V3474C_5BB85C {
 };
 extern "C" V3474C_5BB85C *Season_GetMode(void);
 #pragma cplusplus reset
-extern void Pane_SetX(void *, f32);
 extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
 extern void Memory_DeleteArray(void *);
-extern void *Picture_AddEmpty(void);
-extern void *TeamNameText_CreateIn(void *, int, int);
-extern void fn_1_25CF0(void *, int);
-extern s32 NameText_GetWidth(void *);
-void TeamName_SetTextX(void *, f32);
-extern u32 lbl_1_rodata_14CE8;
-extern f32 lbl_1_rodata_3C8D0[6];
-extern f32 lbl_1_rodata_3CB58;
-extern s32 Pane_SetPosXY();
-void *AllStarGroupPlayers_InsertTreeEntry();
 extern int Match_IsLeagueMode(void);
 extern void Screen_AttachNode(void *, void *);
 void *SeasonTeamWordmark_Create(void *, void *, void *, void *);
-void TeamScoreList_Build(void *);
-void *TeamScoreList_MergeSort(void *, s32, s32, s32);
-void TeamScoreList_CalcScores(void *, s32, s32);
-s32 PlayerRanking_IsKeyLowerBetter(s32);
-void TeamScoreList_SetScope(void *, s32, s32, s32, s32);
 extern void fn_1_23EFAC(void *, int);
 extern void *lbl_1_data_14F740[];
-extern void NumberTextHolder_Init(void *, s32);
-extern void NumberTextHolder_Destroy(void *, s32);
-extern void *PlaceNumberHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, int, int);
-extern u8 lbl_1_data_150098[136];
-extern void NumberTextHolder_InitNull(void *);
-void PlaceNumberHolder_Init(int *, int);
-void *AllStarRow_Create(void *);
 extern void PlayerNameCard_PlaceParts(void *, void *, void *);
 extern void *WindowHolder_Access(void *);
 extern void Window_Clear(void *);
@@ -242,101 +128,13 @@ inline s32 Call5BABvf1C(void *o, void *a, s32 b) {
 }
 #pragma cplusplus reset
 extern void Task_Kill(void *);
-extern void AllStarPanel_Init();
-extern u8 lbl_1_rodata_3CFF0[80];
-extern u8 lbl_1_data_150034[12];
-void AllStarGroupPlayers_SetPosition(int *arg0, int arg1);
-s32 AllStarGroupPlayers_Clear(void *arg0);
-s32 AllStarGroupPlayers_DestroyTree(s32 arg0, int arg1);
-void AllStarGroupMap_Insert(int *arg0, void *arg1, void *arg2, void *arg3);
-typedef struct Blob80 { u8 b[80]; } Blob80;
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-typedef struct Unk4D8724 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 4;
-    u32 unk8_4 : 4;
-    u32 unk8_8 : 24;
-} Unk4D8724;
-
-typedef struct Unk5C15B0 {
-    u32 unk0;
-    s32 fatigue : 8;
-    s32 form : 6;
-    u32 energy : 10;
-    u32 unk4_24 : 4;
-    u32 unk4_28 : 4;
-    u32 absence : 4;
-    u32 unk8_4 : 28;
-} Unk5C15B0;
-extern void Condition_AddEnergy(Unk5C15B0 *, s32);
-extern void *DeclineTraitCheck_GetRules(s32);
-extern void *AllStarGroupMap_Destroy(void *, int);
-extern void *AllStarGroupPlayers_Destroy(void *, int);
-typedef struct Unk5C16D0 {
-    u32 unk0;
-    u32 fatigue : 8;
-    s32 form : 6;
-    u32 unk4_14 : 18;
-} Unk5C16D0;
-typedef struct Obj5C1738 {
-    void *vtbl;
-    u8 pad4[0xDC - 4];
-    s32 mDC;
-    s32 mE0;
-    s32 mE4;
-    s32 mE8;
-    s32 mEC;
-    s32 mF0;
-    s32 mF4;
-    s32 mF8;
-    s32 mFC;
-    s32 m100;
-    s32 m104;
-    s32 m108;
-    u8 pad10C[4];
-    u8 m110[0x10];
-} Obj5C1738;
-extern void Pane_Create(void *);
-extern void Math_ClearVec4(void *);
-extern u8 lbl_1_data_14FD00[136];
-extern s32 SeasonTuning_GetValue(s32, s32);
-extern s32 Random_GetRange(s32, s32);
-extern u32 League_GetTeamCount(void);
 extern void *Memory_NewArray(u32);
 extern void *memset(void *, int, u32);
-extern s32 Random_GetSecondBelow(s32);
 
-typedef struct Unk5C27C8 {
-    s32 key;
-    s32 min;
-    s32 max;
-    s32 unkC;
-} Unk5C27C8;
-extern const Unk5C27C8 gDeclineLosses[10];
-
-typedef struct Unk5C2318 {
-    s32 unk0;
-    s32 val;
-    struct Unk5C2318 *next;
-} Unk5C2318;
-extern s32 (*lbl_1_data_14FE48[2])(s32, s32);
-
-typedef struct Unk5C2E14 {
-    s32 unk0;
-    s32 unk4;
-    s32 base;
-    s32 unkC;
-    s32 step;
-    s32 unk14;
-    s32 min;
-    u8 flag;
-} Unk5C2E14;
-
-int AllStarGroupMap_IsLess(void *, void *, void *);
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
 
@@ -354,38 +152,7 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-typedef struct D8008_Node {
-    u8 pad0[0x8];
-    s32 unk8;
-    struct D8008_Node *unkC;
-    struct D8008_Node *unk10;
-    struct D8008_Node *unk14;
-} D8008_Node;
-typedef struct {
-    D8008_Node *root;
-    s32 unk4;
-    s32 cmp;
-} D8008_Tree;
-
-
-extern s32 gSubstitutePositions[];
-extern u8 lbl_1_data_14FE90[16];
-extern void *Memory_New(u32);
-extern void **LifeHelpTextWindow_Create(void **);
-extern void *ListCursorHolder_Access_5C1204(void *);
-extern s32 ListCursor_GetIndex(void *);
-extern void HelpText_GetTitle(void *, s32);
-extern void *Task_Start(void *, void *, s32);
-extern void SeasonHelpWindow_Build(void *, void *);
-s32 SeasonHelpWindow_GetPage(char *arg0);
-Unk8003E330* HelpTextWindow_Create(Unk8003E330* arg0);
 extern void Memory_Delete(void *);
-extern void *PlayerRanking_Create(void);
-extern void PlayerSearch_ExcludeLifePlayer(void);
-typedef struct {
-    void **vtable;
-    void **unk4;
-} Obj5C25EC;
 
 #pragma cplusplus on
 class Obj5C2604Base {
@@ -394,32 +161,10 @@ public:
     virtual void vf0C();
     virtual void vf10(s32);
 };
-class Obj5C2604 {
-public:
-    void *vtable;
-    Obj5C2604Base *unk4;
-};
 #pragma cplusplus reset
-void DeclineBase_Create(void *);
-void *DeclineBase_Destroy(void *, s32);
 
-extern u8 lbl_1_data_14FC08[48];
-extern void *SeasonHelpWindow_Create(void*);
-extern u8 lbl_1_data_14FC38[];
-void ButtonBarHolder_Init(int *, int);
-void ListCursorHolder_Init(int *, int);
-extern void *ButtonBarHolder_Destroy(void *, s32);
-extern void *ListCursorHolder_Destroy(void *, s32);
 s32 ScrollListBase_GetIndex(u8 *);
-extern void *UpdateTask_Create(void *);
-extern void NodeHolder_Init(void *, s32);
-extern void fn_1_D87DC(void *, s32);
-extern void PictureHolder_Init(void *, s32);
-extern void PictureHolder_Destroy(void *, s32);
-extern void fn_1_D881C(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
-extern void Memory_DestroyHolder(void *, s32);
-extern void UpdateTask_Destroy(void *, s32);
 
 extern void *lbl_1_data_14F7F0[];
 void *RosterIdList_Init(void *);
@@ -427,14 +172,6 @@ void *RosterIdList_InitBlock(void *);
 extern void *Memory_NewInHeap(int, int);
 extern void *RosterIdList_Get();
 int RosterIdList_AddBlock(void *);
-typedef struct Buf5BA {
-    int pad0;
-    int count;
-    int pad8;
-    int idx;
-    int pad10[2];
-    struct { int a; int b; u16 d[1]; } *tail;
-} Buf5BA;
 extern void *lbl_1_data_14F780[];
 extern void *lbl_1_data_14F7E4[];
 void PlayerRowHolder_Init(int *, int);
@@ -952,7 +689,6 @@ void** SeasonTeamPicker_Create(void** arg0) {
 }
 
 extern void TeamPicker_Destroy(void *, int);
-extern void Memory_Delete(void *);
 s32 SeasonTeamPicker_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         TeamPicker_Destroy((void *)arg0, 0);
@@ -1018,7 +754,6 @@ void SeasonTeamPicker_AddTeam(void *self, int mode, s32 kind, u32 id) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 void SeasonTeamPicker_AddToLeague(void *arg0, s32 arg1, s32 arg2) {
     switch (arg1) {
@@ -1035,11 +770,8 @@ void SeasonTeamPicker_AddToLeague(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma dont_inline reset
 
-extern void *Season_GetShownTeam(void *, s32, s32);
 extern s32 Team_IsMlb(void *);
 extern s32 Team_GetMlbLeague(void *);
-extern void Team_IsArrange(void *);
-extern void TeamPicker_Add(void *, s32, s32, s32, s32, s32, void *);
 void SeasonTeamPicker_AddSeasonTeam(void *arg0, void *arg1) {
     void *p = Season_GetShownTeam(arg1, 1, 0);
     s32 v;
@@ -1362,7 +1094,6 @@ s32 TeamPicker_HandleInputNoGcGroupJump(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" V3474C_5BB85C *Season_GetMode(void);
 extern "C" void SeasonTeamPicker_SetTeam(void *, s32);
 extern "C" void SeasonTeamPicker_AddLeagueTeams(void *, s32);
 #pragma dont_inline on
@@ -1403,14 +1134,6 @@ void SeasonTeamPicker_AddLeagueTeams(void *arg0, s32 arg1) {
         }
     }
 }
-
-#pragma cplusplus on
-class VObj5BBA30 {
-public:
-    virtual void vf08(int);
-};
-extern "C" void Pane_Destroy(void *, int);
-#pragma cplusplus reset
 
 #pragma dont_inline on
 

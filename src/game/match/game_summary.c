@@ -71,9 +71,6 @@ extern void Layout_LoadPoint(void *, s32, s32);
 extern s32 Screen_GetLayer(void *, s32);
 extern s32 TeamLogo_CreateForMatch(s32, s32, s32, s32, f32, f32);
 void Pane_SetRoot(void *, s32);
-extern f32 lbl_1_rodata_14500[];
-extern f32 lbl_1_rodata_1457C[];
-extern f32 lbl_1_rodata_1458C[];
 void ScrollBar_SetPosition(void *, s32, s32);
 extern void Pane_Create(void *);
 extern void *lbl_1_data_407A0[];
@@ -108,7 +105,6 @@ extern void *PictureList_Create(void *);
 extern void Slide_Create(void *);
 void DecisionPitcherRow_Create(s32 *);
 extern void Pane_Destroy(void *, int);
-extern void *lbl_1_data_407A0[];
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void *HomeRunRow_New(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -511,13 +507,10 @@ void LineupMenu_Build(void *);
 void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
 s32 Match_GetStadium(void);
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
 void Screen_AddPictureAt(void *, s32, void *, s32, f32, f32);
 
 void Screen_StartBuild(void);
 s32 LoadingSign_IsMade(void);
-void LoadingSign_Show(s32);
 void GameSummary_StartBuild(void) {
     Screen_StartBuild();
     if (LoadingSign_IsMade() != 0) {
@@ -1007,7 +1000,6 @@ extern "C" void GameSummary_BuildDecisionPitchers(void *self_) {
 #pragma cplusplus reset
 #pragma fp_contract reset
 
-
 #pragma cplusplus on
 extern "C" void *MatchHomeRunList_Destroy(register void *arg0, register int arg1);
 extern "C" u8 *Match_GetSide(void);
@@ -1019,13 +1011,7 @@ extern "C" void *MatchHomeRunList_Create(void *arg0);
 struct L1AF204 { virtual void v0(); virtual void v1(); virtual void add(void *p); };
 struct E1AF204 { s32 id; s32 b; s32 c; };
 extern "C" {
-void *Picture_AddFromFile(void *, s32, s32, s32);
-extern const f32 lbl_1_rodata_14588;
-extern f32 lbl_1_rodata_1457C[];
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
 void Pane_SetPosXY(void *, f32, f32);
-void Pane_SetRoot(void *, s32);
 void GameSummary_BuildHomeRuns(void *arg0) {
     u8 *self = (u8 *)arg0;
     f32 pos[2] __attribute__((aligned(16)));
@@ -1074,7 +1060,6 @@ void *MatchHomeRunList_Create(void *arg0) {
 }
 
 void *MatchHomeRunList_DestroyBase(void *, int);
-int Memory_Delete(void *);
 void *MatchHomeRunList_Destroy(register void *arg0, register int arg1) {
     if (arg0 != 0) {
         MatchHomeRunList_DestroyBase(arg0, -1);
@@ -1087,7 +1072,6 @@ void *MatchHomeRunList_Destroy(register void *arg0, register int arg1) {
 
 int MatchHomeRunList_ReadCount(int *arg0);
 void MatchHomeRun_Init(void *);
-extern s32 ResultScreen_GetTeamSide(void *, s32);
 extern u8 *Match_GetSide(void);
 extern s32 ResultScreen_ShowsSeasonStats(void *);
 void *MatchHomeRunList_FindEntry();
@@ -1096,8 +1080,6 @@ void NumberText_SetAlign(void *, s32);
 void NumberText_SetColor(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void Pane_SetPosXY(void *, f32, f32);
-void Pane_SetRoot(void *, s32);
-extern void *lbl_1_data_40790[];
 int MatchHomeRunList_GetCount(int *arg0) {
     return MatchHomeRunList_ReadCount(arg0);
 }
@@ -1197,10 +1179,6 @@ void MatchHomeRun_Init(void *arg0) {
 }
 
 int MatchHomeRunList_Append(void *arg0, int arg1);
-s32 Match_GetStadium(void);
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
-void Screen_AddPictureAt(void *, s32, void *, s32, f32, f32);
 int MatchHomeRunList_Add(void *arg0, int arg1) {
     return MatchHomeRunList_Append(arg0, arg1);
 }

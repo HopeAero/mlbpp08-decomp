@@ -2,24 +2,13 @@
 #include "common.h"
 extern const f32 lbl_8031BCD8[1], lbl_8031BCDC[1], lbl_8031BCE0[1];
 struct VoiceBankDesc;
-typedef struct Arr8 { s32 v[8]; } Arr8;
 extern char gSoundDir[];
 extern char *strcpy(char *, const char *);
-extern struct VoiceBankDesc *gVoiceFiles;
-extern struct VoiceBankDesc *gStreamFiles;
 extern void *gDefaultVoiceFiles[];
 extern void *gDefaultStreamFiles[];
-extern char *lbl_8031A1C0;
-extern char *lbl_8031A1C4;
 extern void *memset(void *, int, u32);
-extern void SoundHeap_Init(void);
-extern volatile s32 gSoundLoadBusy;
-extern s32 gSoundModeRequests[8];
-extern s32 gSoundModeRequestArgs[8];
 
-void PhraseStream_StartFadeOut(u32, s32, s32);
 extern void SoundChannel_ResetVoice(s32);
-typedef struct Ent1C { s16 kind; s16 idx; u32 val; f32 t; u8 pad[12]; } Ent1C;
 extern s32 gSoundFxCurrent;
 extern s32 gSoundFxUsed;
 extern s32 gSoundVoiceOrderCount;
@@ -29,11 +18,9 @@ extern void SoundLevels_Reset(void);
 extern s32 SoundEngine_GetMusic(s32);
 extern s32 KssStream_IsAnyActive(void);
 extern s32 KssStream_GetMostQueued(void);
-extern f32 lbl_8031BCB8;
 extern s32 gSoundFxChangeCount;
 typedef struct Pair16 { s16 a; s16 b; } Pair16;
 typedef struct Rec1C { u16 kind; s16 id; u32 val; f32 f; u8 pad[0x10]; } Rec1C;
-typedef struct Ent1CB { s16 kind; s16 idx; u32 pad : 23; u32 flag : 1; u32 val : 8; f32 t; u8 pad2[12]; } Ent1CB;
 extern Pair16 gSoundAuxRequests[2];
 /* Addresses of a wave as the voice wants them: in nibbles, high half first. */
 typedef struct Addr { u16 loopFlag; u16 format; u16 loopHi; u16 loopLo; u16 endHi; u16 endLo; u16 curHi; u16 curLo; } Addr;
@@ -139,117 +126,16 @@ typedef struct WaveBank {
     s32 unk8;
     s32 unkC;
 } WaveBank;
-extern WaveBank lbl_8023EC20[180];
-extern WaveBank lbl_8023EC10[1];
-extern volatile s32 lbl_8023E940[180];
-extern void *lbl_8031AD5C;
-extern void *lbl_8031AD60;
 /* Voice bank pieces: start pointer and byte size. */
 typedef struct VoicePiece {
     u8 *ptr;
     s32 size;
 } VoicePiece;
-extern VoicePiece lbl_802418B8[16];
-typedef struct VSub88 { s32 (**vt)(void*, s32); u8 pad4[0x84]; } VSub88;
-typedef struct VHolder4 { u8 pad0[0x10]; VSub88 s[4]; } VHolder4;
-extern s32 HomeMenu_IsOpen(void);
-extern void KPADDisableDPD(u32);
-extern void WPADDisconnect(u32);
-extern s32 WPADControlSpeaker(u32, s32, void*);
-extern void RemoteSpeaker_StartPlay(u32, s32);
-extern void RemoteSpeaker_ResetStream(u32, s32);
-extern void RemoteSpeaker_ClearActive(u32, s32);
-extern void RemoteSpeaker_Pause(void);
-extern void VIWaitForRetrace(void);
-extern void OSCancelAlarm(void*);
 extern u8 gRemoteSpeakerAlarm[];
-extern s32 gRemoteSpeakerOn;
-extern void __construct_array(void*, void*, void*, s32, s32);
-extern void __destroy_arr(void*, void*, s32, s32);
-extern void fn_80010C78(void*, s32);
-extern void Remote_Create(void);
-extern void Remote_Destroy(void);
-extern void Memory_Free(void);
-extern u8 lbl_80155C88[104];
-extern u8 gRemoteSpeakerSamples[];
-typedef struct Unk8029BBE0Slot {
-    u8 pad0[0x5C];
-    s32 active;
-    u8 encodeState[0x20];
-    s32 firstPacket;
-    s32 unk84;
-} Unk8029BBE0Slot;
-extern Unk8029BBE0Slot gRemoteSpeakers[4];
-typedef struct Unk800309B4 {
-    u8 pad0[4];
-    u16 index;
-    u8 pad6[2];
-    s32 id;
-    u8 padc[8];
-    u16 changed;
-    u8 pad16[6];
-    u16 release;
-    u8 pad1e[38];
-    s16 wait;
-    u8 pad46[2];
-    s16 gatePart;
-    s16 gate;
-    u8 pad4c[116];
-    s32 transposeWave;
-    s32 tuneWave;
-    u8 padc8[16];
-    s16 vibratoWait;
-    u8 padda[2];
-    s16 vibratoIn;
-    u8 padde[2];
-    s32 vibrato;
-    s32 vibratoDepth;
-    u32 vibratoPhase;
-    s32 vibratoSpeed;
-    s32 vibratoStep;
-    s16 bendWait;
-    u8 padf6[4];
-    s16 bendTime;
-    s32 pitchNow;
-    u8 pad100[4];
-    s32 bendAt;
-    s32 bendStep;
-    s32 bendStart;
-    s32 bendEnd;
-    s32 glide;
-    s32 noiseAt;
-    s32 noiseIndex;
-    s32 noiseSpeed;
-    s32 noiseMask;
-    u8 pad128[8];
-    s32 unk130;
-    u8 pad134[76];
-    s32 unk180;
-    u8 pad184[140];
-    s32 pitchShift;
-} Unk800309B4;
 
-
-extern u16 lbl_80154830[74];
-extern s16 lbl_80154948[256];
-extern u16 lbl_80154B48[258];
-extern u16 lbl_80154D4C[258];
-extern u8 lbl_80154F50[132];
-s32 SoundSeq_IsCodeValid(void *);
 /* code is where the channel reads its sequence; it moves while the sound plays. */
 typedef struct Obj80030470 { u8 pad0[8]; s32 id; u8 padC[0x18]; u8 *volatile code; } Obj80030470;
-extern u8 gSoundHeapBuffer[];
-extern s32 SoundEngine_GetSoundType(s32);
 extern u8 lbl_80154600[44];
-s32 Sound_CalcLerp();
-void SoundDirector_AdjustPhraseVolume(s32, s32 *, s32 *);
-extern void DCInvalidateRange(void *, u32);
-typedef struct Unk8003C4D8Buffer {
-    u8 *start;
-    u8 *current;
-    u32 count;
-} Unk8003C4D8Buffer;
-extern u8 lbl_802A3400[];
 extern s16 gSoundVolumeDb[];
 s32 SoundChannel_HandleVoice(s32, s32);
 void MIXSetAuxA(s32, s32);
@@ -257,9 +143,7 @@ void MIXUpdateSettings(void);
 void MIXSetSPan(s32, s32);
 void MIXSetPan(s32, s32);
 
-
 extern s32 gSoundPaused, gSoundTempoBoost, gSoundTempoStep;
-extern u32 lbl_8031ACB4;
 extern s32 lbl_8031ACB8, gSoundPhraseLevel, gSoundPhraseLevelStep;
 /* Order for other sounds that a sequence gives; the sound thread carries it out on its next turn. */
 typedef struct SndChange {
@@ -270,7 +154,6 @@ typedef struct SndChange {
     s16 c;
     s32 owner;
 } SndChange;
-extern SndChange lbl_80240B68[48];
 /* Lowers the sounds of a range of numbers while another one plays. */
 typedef struct SndDuck {
     s32 first;
@@ -281,8 +164,6 @@ typedef struct SndDuck {
     s32 volume;
     u8 unk1C[8];
 } SndDuck;
-extern SndDuck lbl_80242748[8];
-extern u16 lbl_80154FD4[258];
 
 static inline s32 Abs8002FFF8(s32 value) {
     return value < 0 ? -value : value;
@@ -344,55 +225,8 @@ static inline s32 fn_800352B4_busy(s32 id) {
     return 0;
 }
 
-
-extern u16 lbl_8031BD20;
-extern u16 lbl_8031BD22;
-extern u16 lbl_8031BD24;
-extern u16 lbl_8031BD26;
-extern u8 lbl_8031BD28;
-extern u8 lbl_8031BD29;
-extern u8 lbl_8031BD2A;
-extern u8 lbl_8031BD2B;
-extern u8 lbl_8031BD2C;
-extern u8 lbl_8031BD2D;
-extern u8 lbl_8031BD2E;
-extern u8 lbl_8031BD2F;
-extern u8 lbl_8031BD30;
-extern u8 lbl_8031BD31;
-extern u8 lbl_8031BD32;
-extern u8 lbl_8031BD33;
-extern f32 lbl_8031BD34;
-extern f32 lbl_8031BD38;
-extern f32 lbl_8031BD3C;
-
 extern s32 gSoundPadSpeakers;
 
-typedef struct Unk8003E330 {
- void* unk0;
- s32 unk4;
- u8 unk8[12];
- s32 unk14;
- u8 unk18[92];
- void* unk74;
-} Unk8003E330;
-extern u8 lbl_80155B08[104];
-extern void* Pad_Create(void*);
-#pragma cplusplus on
-struct VBase5C {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v5C(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V14V18 {
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual s32 v14(s32); virtual s32 v18(s32);
-};
-#pragma cplusplus reset
 void *SoundWork_Alloc(s32);
 void DCFlushRange(void *, u32);
 s32 AICheckInit(void);
@@ -443,18 +277,7 @@ void Sound_InitLibrary(void) {
     gSoundStopFlags = 0;
 }
 
-extern void Memory_DeleteArray(s32);
-extern u8* gPadManager;
-extern void* fn_80010CC0(int);
-extern void fn_80010C5C(void);
-extern u8 lbl_80155BBC[100];
-extern f32 lbl_8031A070;
-extern f32 lbl_8031BD60;
-extern f32 lbl_8031BD64;
-extern f32 lbl_8031BD70;
-extern void* Memory_NewArray(u32);
 extern void* memset(void*, int, u32);
-extern u8* Pad_GetManager(void*);
 
 void SoundChannel_ResetAllVoices(void) {
     u8 *p = ((u8 *)lbl_80236930);
@@ -637,7 +460,6 @@ void SoundFx_Init(void) {
         break;
     }
 }
-
 
 #pragma dont_inline on
 void SoundChannel_ResetVoice(s32 index) {
@@ -1095,7 +917,6 @@ u32 SoundChannel_GetPosition(s32 arg0) {
     return addr;
 }
 
-extern f32 lbl_8031BCC8;
 M2C_UNK SoundChannel_SetPitch(s32 arg0, u32 arg1) {
     if (arg0 < 0x37) {
         u8 *p = *(u8 **)(((u8 *)lbl_80236930) + arg0 * 0x254 + 0x248);
@@ -1458,8 +1279,6 @@ void SoundChannel_ApplyWave(s32 index, s32 code) {
         AXSetVoiceAdpcmLoop((s32)p->voice, wave->loop);
     }
 }
-void AXSetVoiceAddr(s32, Addr *);
-void AXSetVoiceAdpcm(s32, void *);
 /* Points the voice of a channel at a piece of a stream, stepping over the header of each ADPCM frame. */
 void SoundChannel_ApplyStreamPiece(s32 index, s32 address, u32 *piece) {
     SndChannel *p;
@@ -1503,8 +1322,6 @@ void SoundChannel_ApplyStreamPiece(s32 index, s32 address, u32 *piece) {
         AXSetVoiceAdpcm((s32)p->voice, (Addr *)address + 1);
     }
 }
-
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -1700,7 +1517,6 @@ const f32 lbl_8031BCD8[1] = { 255.0f };
 const f32 lbl_8031BCDC[1] = { 10.0f };
 const f32 lbl_8031BCE0[1] = { 0.01f };
 
-
 /* Begins the envelope of a channel; with the shortest attack the voice is mixed at once. */
 void SoundEnvelope_StartAttack(s32 index) {
     SndChannel *p;
@@ -1823,7 +1639,6 @@ void SoundEnvelope_StartHold(s32 index) {
         setState8002E648(index, 3);
     }
 }
-void MIXSetInput(s32, s32);
 void SoundChannel_UpdatePadVolume(s32);
 /* Sends the level of the envelope, in tenths of a decibel and with the general volume, to the voice. */
 static inline void apply8002E744(s32 index) {
@@ -1868,7 +1683,6 @@ void SoundEnvelope_UpdateHold(s32 index) {
         MIXUpdateSettings();
     }
 }
-void MIXSetInput(s32, s32);
 void SoundChannel_UpdatePadVolume(s32);
 /* Sends the level of the envelope, in tenths of a decibel and with the general volume, to the voice. */
 static inline void apply8002E908(s32 index) {
@@ -1906,7 +1720,6 @@ void SoundEnvelope_StartRelease(s32 index) {
         MIXUpdateSettings();
     }
 }
-void MIXSetInput(s32, s32);
 void SoundChannel_UpdatePadVolume(s32);
 /* Sends the level of the envelope, in tenths of a decibel and with the general volume, to the voice. */
 static inline void apply8002EA70(s32 index) {
@@ -1944,12 +1757,6 @@ void SoundEnvelope_UpdateRelease(s32 index) {
         MIXUpdateSettings();
     }
 }
-
-
-
-
-
-
 
 void MIXRmtSetFader(s32, s32, s32);
 /* Sends the volume of a channel to the speakers of the pads that it uses. */
@@ -2050,19 +1857,6 @@ void fn_8002EE34(s32 index, u32 *prio) {
 
 }
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    u8 unk14[0x34];
-} Unk8002F15CEntry;
-typedef struct {
-    u8 alarm[0x30];
-    u8 buffer[0x140];
-    Unk8002F15CEntry entries[8];
-} Unk8002F15CWork;
 #pragma push
 #pragma use_lmw_stmw on
 #pragma function_align 4
@@ -2084,64 +1878,24 @@ void Sound_SwapByteOrder(u8 *data, s32 width, s32 height) {
 }
 #pragma pop
 
-
 /* defined here so fn_8002F15C reaches the three from one base */
 extern u8 gRemoteSpeakerAlarm[0x30] ;
-extern u8 gRemoteSpeakerSamples[0x140] ;
-extern Unk8002F15CEntry lbl_8029B9A0[8] ;
-
-extern void OSCreateAlarm(void *);
-extern s64 OSGetTime(void);
-extern void OSSetPeriodicAlarm(void *, s64, s64, void (*)(void));
-void RemoteSpeaker_SendSamples(void);
-void RemoteSpeaker_Resume(void);
-
-
-void RemoteSpeaker_Pause(void);
-
-
-void fn_8002F15C(void);
-
-
-void RemoteSpeaker_Open(void);
-
 
 #pragma dont_inline on
-void RemoteSpeaker_Close(void);
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 RemoteSpeaker_IsOpen(void);
 
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
-void RemoteSpeaker_SendSamples(void);
-
-
-void RemoteSpeaker_StartPlay(u32 arg0, s32 arg1);
-
-
-void RemoteSpeaker_ResetStream(u32 arg0, s32 arg1);
-
 
 extern void Sound_SetMasterVolume(s32);
-void RemoteSpeaker_ClearActive(u32 arg0, s32 arg1);
-
 
 void RemoteSpeaker_SetActive(s32 arg0, s32 arg1);
 
-
-void Sound_SetHomeMenuFade(s32 arg0);
-
-
 #pragma use_lmw_stmw reset
-
-void fn_8002F65C(void);
-
-
-void Sound_UpdateTick(void);
 
 /* Changes one parameter of the effects; the value goes from 0 to 255. */
 void SoundFx_SetParameter(s32 parameter, s32 value) {
@@ -2325,15 +2079,6 @@ void SoundChannel_SetVolume(s32 index, s32 value) {
     MIXUpdateSettings();
 }
 
-
-
-
-extern s32 lbl_8031ACA8;
-extern f32 lbl_8031BD00;
-extern f32 lbl_8031BD04;
-void SoundDirector_AdjustEffectVolume(void *, s32 *, s32 *);
-s32 Sound_IsSurroundMode(void);
-
 void SoundChannel_SetVolume(s32, s32);
 #pragma dont_inline on
 void SoundChannel_SetPan(s32 index, s32 value) {
@@ -2360,213 +2105,62 @@ void SoundChannel_SetSurroundPan(s32 index, s32 value) {
     }
 }
 #pragma dont_inline reset
-int abs(int);
 #pragma peephole on
-void SoundSeq_SetVoiceMix(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4, s32 arg5);
-
-
-extern s32 SoundFile_GetDataSize(s32 arg0);
-s32 SoundSeq_IsCodeValid(void *arg0);
-
 
 #pragma inline_depth(0)
-void SoundSeq_UpdatePitch(Unk800309B4 *arg0);
-
 
 #pragma use_lmw_stmw on
-void SoundSeq_StopAllExcept(s32 arg0);
 
 #pragma use_lmw_stmw reset
 
 #pragma inline_depth(smart)
 s32 Sound_GetChannelOwner(void *arg0);
 
-
-void Sound_SetChannelOwner(s32 arg0, s32 arg1);
-
-
 #pragma dont_inline on
-s32 Sound_CalcLerp(s32 arg0, s32 arg1, s32 arg2);
 
 #pragma dont_inline reset
-
-extern s32 (*gSoundSeqCommands[])(void*, void*);
-s32 SoundSeq_RunCommand(u32 arg0, u8* arg1, void* arg2);
-
-
-s32 SoundSeq_CmdRest(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdSetLengthAndGate(u8* arg0, u8** arg1);
-
 
 #pragma push
 #pragma optimization_level 1
 #pragma peephole off
-s32 SoundSeq_CmdSkipThree(u8** arg0, u8** arg1);
 
 #pragma pop
-extern void SoundSeq_SetWave(void *, u8, s32);
-extern void fn_80027198(void *, s32 *);
-s32 SoundSeq_CmdSetTempo(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdSlideTempo(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdSetWave(void *arg0, u8 **arg1);
-
-extern void fn_8002719C(void *, s32 *);
-s32 SoundSeq_CmdSetVolume(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdSetPan(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdSlidePan(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdSlideVolume(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdSetEnvelope(void *arg0, u8 **arg1);
 
 extern void SoundEnvelope_SetHold(s32, s32);
-s32 SoundSeq_CmdSetHold(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdSetRelease(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdSlideSurround(void *arg0, u8 **arg1);
-
 
 #pragma push
 #pragma optimization_level 1
 #pragma peephole off
 #pragma scheduling off
-s32 fn_80031A40(void* arg0, u8** arg1);
 
 #pragma pop
-extern void fn_80027180(void *, u8, u8, u8, u8);
-s32 fn_80031A68(void *arg0, u8 **arg1);
-
-extern void fn_8002717C(void *, u8, u8, u8, u8);
-s32 fn_80031AB8(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdSetTranspose(void* arg0, u8** arg1);
-
-
-s32 SoundSeq_CmdSetTune(void* arg0, u8** arg1);
-
-
-s32 SoundSeq_CmdSetVibrato(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdSetVibratoRamp(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdSetNoise(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdSetBend(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdSetGlide(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdStartLoop(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdStartLoop2(void *arg0, s32 *arg1);
-
-
-s32 SoundSeq_CmdSetRepeatPoint(void *arg0, s32 *arg1);
-
-
-s32 SoundSeq_CmdRepeat(void *arg0, s32 *arg1);
-
-
-s32 SoundSeq_CmdSetReplayPoint(void *arg0, s32 *arg1);
-
-
-s32 SoundSeq_CmdReplay(void *arg0, s32 *arg1);
-
-
-s32 fn_80031F7C(void *arg0, u8 **arg1);
-
 
 extern void SoundFx_RequestChange(u16, u8, u8, u8, u8);
 
-s32 SoundSeq_CmdRequestFxChange(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdRequestAuxEffect(void *arg0, u8 **arg1);
-
-
 #pragma dont_inline on
-s32 SoundSeq_CmdSetAux(void *arg0, u8 **arg1);
 
 #pragma dont_inline reset
-s32 SoundSeq_CmdIgnore(void);
-
-
-extern void fn_80027184(void *, s32 *);
-extern void SoundSeq_PlayFromGroup(void *, s32, s32);
-s32 SoundSeq_CmdPlayRandom(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdAddPriority(void *arg0, u8 **arg1);
-
-
-s32 SoundSeq_CmdRequestFxChange_8003285C(void *arg0, u8 **arg1);
-
-
-s32 fn_800328B0(void *arg0, u8 **arg1);
-
 
 extern char gSoundDir[0xC0];
 extern char gSoundDirAlt[0xC0];
-extern u8 lbl_8029CFA8[0x134];
-extern u8 lbl_8029F628[0x120];
 extern s32 lbl_8029BFA0[4][0x20];
-extern u8 lbl_8029C2D8[0x200];
-extern s32 gSoundModeRequests[8];
-extern s32 gSoundModeRequestArgs[8];
-
-void SoundLoad_Init(void);
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-void SoundLoad_Update(void);
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-void SoundLoad_RequestMode(s32 arg0, s32 arg1);
-
-
 extern char gSoundDir[];
 extern char gSoundDirAlt[];
 extern char *strcpy(char *, const char *);
 extern u32 strlen(const char *);
-extern s32 gSoundModeRequests[8];
-extern s32 gSoundModeRequestArgs[8];
-extern volatile s32 gSoundLoadBusy;
 
 s32 SoundLoad_IsBusy(void);
 
-
 extern char gSoundDir[];
 extern char gSoundDirAlt[];
-extern char *strcpy(char *, const char *);
-extern u32 strlen(const char *);
-extern s32 gSoundModeRequests[8];
-extern s32 gSoundModeRequestArgs[8];
 #pragma auto_inline off
-void SoundFile_MakePath(char *arg0, char *arg1, s32 arg2);
 
 #pragma auto_inline reset
 
@@ -2585,7 +2179,6 @@ extern struct VoiceSlot {
     void *ptr;
     s32 count;
 } lbl_8029BF80[4];
-extern s32 lbl_8029BFA0[4][0x20];
 
 static inline void VoicePath(char *buf, char *name, s32 alt) {
     s32 len;
@@ -2601,48 +2194,19 @@ static inline void VoicePath(char *buf, char *name, s32 alt) {
     strcpy(buf + len, name);
 }
 
-extern s32 gSoundDirIndex;
-extern s32 DVDConvertPathToEntrynum(const char *);
-extern s32 DVDFastOpen(s32, void *);
-s32 DVDClose();
-
 #pragma auto_inline off
-s32 SoundFile_GetDir(void);
 
 #pragma auto_inline reset
 
 #pragma push
 #pragma use_lmw_stmw on
-void SoundFile_FindEntries(VoiceBankDesc *table, s32 count);
 
 #pragma pop
 extern VoiceBankDesc gSoundDataFiles[3];
-extern s32 gVoiceFileCount;
-extern VoiceBankDesc* gVoiceFiles;
-extern s32 gStreamFileCount;
-extern VoiceBankDesc* gStreamFiles;
-extern s32 gSoundFilesFound;
-extern void SoundFile_FindEntries(VoiceBankDesc *, s32);
-
-void SoundFile_FindAll(void);
-
-
-s32 SoundFile_GetDataSize(s32 arg0);
-
-
-char* SoundFile_GetVoiceName(s32 arg0);
-
 
 #pragma auto_inline off
-s32 SoundFile_GetVoiceOffset(s32 arg0);
 
 #pragma auto_inline reset
-
-s32 SoundFile_GetVoiceFlags(s32 arg0);
-
-
-void SoundFile_SetVoiceTable(VoiceBankDesc* arg0, s32 arg1);
-
 
 static inline s32 VoiceBankOffset(VoiceBankDesc *table, s32 i) {
     return table != NULL ? table[i].offset : 0;
@@ -2672,108 +2236,29 @@ static inline void VoiceWorkPath(VoiceWork *w, char *buf, char *name, s32 alt) {
 }
 
 #pragma auto_inline off
-char* SoundFile_GetStreamName(s32 arg0);
-
-
-s32 SoundFile_GetStreamOffset(s32 arg0);
-
-
-s32 SoundFile_GetStreamFlags(s32 arg0);
 
 #pragma auto_inline reset
 
-void SoundFile_SetStreamTable(VoiceBankDesc* arg0, s32 arg1);
-
-
-s32 SoundFile_GetVoiceEntry(s32 arg0);
-
-
 #pragma auto_inline off
-s32 SoundFile_GetStreamEntry(s32 arg0);
 
 #pragma auto_inline reset
 
 #pragma push
 #pragma use_lmw_stmw on
-void SoundLoad_LoadResident(s32 mode);
 
 #pragma pop
-s32 SoundBank_GetWaveBankSize(s32 arg0);
-
-
-s32 SoundBank_GetWaveBankData(s32 arg0);
-
 
 s32 SoundBank_GetWaveAddress(s32 arg0, s32 arg1);
 
-
 #pragma optimize_for_size on
-void SoundBank_ForgetWaveBanks(void);
 
 #pragma optimize_for_size reset
-extern void SoundHeap_Free(s32);
-extern u8 lbl_80241938[];
 #pragma push
-void SoundBank_FreeAllSamples(void);
-
-
-void SoundBank_ReadWaveTable(void *arg0);
-
-
-void SoundBank_ReadEffectTable(void *arg0);
-
 
 #pragma pop
-void PhraseStream_StartFadeOutAll(s32 arg0, s32 arg1);
-
-
-void PhraseStream_StartFadeOutPhrase(s32 arg0, s32 arg1);
-
-
-void fn_80034DFC(s32 arg0);
-
-
-s32 fn_8003511C(u32 arg0);
-
-
-extern s32 SoundEngine_FindOrder(s32);
-s32 PhraseStream_FindCurrentPhrase(void);
-
-
-s32 PhraseStream_GetPhraseAt(u32 arg0);
-
-
-s32 PhraseStream_GetPhraseState(s32 arg0);
-
-
-void fn_80035460(u32 arg0, s32 arg1);
-
-
-void fn_80035488(u32 arg0, u32 arg1);
-
-
-void fn_800354B8(u32 arg0, s32 arg1);
-
-
-s32 PhraseStream_IsPhraseFadingOut(s32 arg0);
-
-
-void PhraseStream_SetAllStereo(void);
-
-
-void PhraseStream_SetAllMono(void);
-
-
-void PhraseStream_StartFadeOut(u32, s32, s32);
-s32 PhraseStream_RequestPhrase(u32 arg0, void *arg1);
-
-
-void PhraseStream_StartFadeOut(u32 arg0, s32 arg1, s32 arg2);
-
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
-void *PhraseStream_Create(u32 index, s32 voice, s32 arg2, void *work);
 
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
@@ -2868,122 +2353,45 @@ static inline void PhraseSplitR(s32 id, s32 *local, s32 *cat) {
 }
 
 extern s32 gSoundPaused;
-M2C_UNK fn_80026A20(s32, s32 *);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
-void fn_80026780(s32, void *, s32);
-void PhraseStream_LoadTableHeader(void *);
 s32 *DiscQueue_Get(void);
-s32 DiscQueue_CreateRequest(s32 *);
-s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
-extern void PhraseStream_Update(void *);
-extern s32 gPhraseStreamTick;
-void PhraseStream_UpdateAll(void);
-
 
 #pragma push
 #pragma use_lmw_stmw on
-s32 PhraseStream_StartLoad(PhraseStream *s);
-
 
 void DCFlushRange(void *, u32);
 #pragma push
 #pragma use_lmw_stmw on
-s32 PhraseStream_FillVoiceBuffers(PhraseStream *s, s32 arg1);
 
 #pragma pop
 
 #pragma pop
-void PhraseStream_SetVolume(void *arg0, s32 arg1, s32 arg2);
 
-
-M2C_UNK fn_80026A20(s32, s32 *);
 void SoundChannel_Start(s32);
 M2C_UNK SoundEnvelope_SetHoldRelease(s32, M2C_UNK, M2C_UNK);
 void SoundChannel_SetStreamPiece(s32, s32, u8 *, s32);
 void SoundChannel_SetType(s32, s32);
 void SoundChannel_SetAdpcmLoop(s32, s32);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
-void PhraseStream_StartVoices(void *arg0);
-
 
 s32 KssStream_GetMostQueued(void);
 
-
-void fn_800379E4(u32 arg0, s32 arg1);
-
-
-s32 KssStream_GetPlayingPhrase(u32 arg0);
-
-
-s32 KssStream_IsActive(u32 arg0);
-
-
-void KssStream_StartFadeOutAll(s32 arg0, s32 arg1, s32 arg2);
-
-
-void KssStream_EmptyAllSecondRings(void);
-
-
 s32 Ring_GetDistance(s32 *, s32 *, s32);
-s32 KssStream_GetQueuedCount(u32 arg0);
-
-
-void KssStream_ClearQueues(u32 arg0, s32 arg1);
-
-
-void KssStream_SetMixOnAt(u32 arg0, s16 arg1);
-
-
-void KssStream_SetMixIndexAt(u32 arg0, s16 arg1);
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-s32 KssStream_CalcTimeLeft(u32 arg0);
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-s32 KssStream_CalcPhraseTimeLeft(u32 arg0);
-
-
 #pragma push
 #pragma function_align 4
-s32 KssStream_GetPhraseDuration(s32 id);
 
 #pragma pop
 /* Statics of the original audio-thread file (thread, its stack, two queues and their messages),
    still merged into this one. */
-#pragma cplusplus on
-extern u8 lbl_802A1A88[0x318];
-extern u8 lbl_802A1DA0[0x1000];
-extern u8 lbl_802A2DA0[0x20];
-extern u8 lbl_802A2DC0[0x20];
-extern u8 lbl_802A2DE0[0x18];
-extern u8 lbl_802A2DF8[0x18];
-#pragma cplusplus reset
-extern s32 gTHPAudioThreadCreated;
-s32 OSCreateThread(void *thread, void *(*func)(void *), void *param, void *stack, u32 stackSize, s32 prio, u16 attr);
-void OSInitMessageQueue(void *queue, void *msgs, s32 count);
-extern u8 gTHPPlayer[512];
-extern u8 gTHPPrepareQueue[];
-extern u8 gTHPPrepareMessage[4];
-void THPPlayer_PushFreeAudioBuffer(s32 arg0);
-void THPPlayer_PushFreeReadBuffer(s32 arg0);
-void THPPlayer_PushFreeTextureSet(s32 arg0);
-void OSSendMessage(void *, s32, s32);
-s32 OSReceiveMessage(void *, s32 *, s32);
-void THPPlayer_DecodeAudio(void *);
-void OSSuspendThread(void *);
-s32 THPPlayer_PopReadBuffer(void);
-void THPPlayer_PushReadBuffer2(s32);
 
 M2C_UNK KssStream_QueuePhraseWithEntry(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-void KssStream_QueuePhrase(M2C_UNK arg0, M2C_UNK arg1);
-
-
-void KssStream_UpdateAll(void);
-
 
 typedef struct KssStreamBlk { u8 data[0x800]; s32 a; s32 b; } KssStreamBlk;
 typedef struct KssStream {
@@ -3024,34 +2432,22 @@ static inline s32 KssStream_IndexReadBusy(KssStream *s) {
     return 0;
 }
 
-void KssStream_Update(void *arg0);
-
-
 #pragma auto_inline off
-u32 KssStream_StartPhrase(void *arg0);
-
 
 #pragma dont_inline on
-u32 KssStream_UpdateLoad(void *arg0);
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
-u32 KssStream_StartVoice(void *arg0);
 
 #pragma dont_inline reset
 
 #pragma auto_inline reset
-u32 KssStream_UpdatePlay(void *arg0);
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-s32 KssStream_StartPhraseRead(KssStream *s, s32 second);
-
 
 #pragma use_lmw_stmw on
-s32 KssStream_StartBlockRead(void *arg0, s32 id, s32 second, s32 size, s32 sectors);
 
 #pragma use_lmw_stmw reset
 
@@ -3059,31 +2455,15 @@ s32 KssStream_StartBlockRead(void *arg0, s32 id, s32 second, s32 size, s32 secto
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-s32 KssStream_StepFade(void *arg0);
-
 
 /* Per voice bank (voiceN.bin): its phrase sector table once loaded (u16 per phrase) and how many phrases. */
 typedef struct KssSecTable { u16 *sectors; s32 count; s32 pad; } KssSecTable;
-extern KssSecTable gKssSectorTables[];
-
-s32 KssStream_GetPhraseSector(s32 id);
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-void KssStream_StartIndexRead(KssStream *s, s32 id);
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
-s32 KssPhrase_GetBank(s32 phraseId);
-
-
-s32 KssPhrase_GetLocalIndex(s32 phraseId);
-
-
-void THPPlayer_RunAudioDecoder(void);
-void THPPlayer_RunAudioDecoderOnMemory(u8 *arg0);
 
 __declspec(align(8)) char lbl_80154200[12] = "./SOUND/";
 char lbl_8015420C[12] = "./SOUND/";

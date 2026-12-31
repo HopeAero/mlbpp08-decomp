@@ -111,7 +111,6 @@ extern u16 gPlayerSeasonDataFirstId;
 extern u32 gPlayerSeasonData;
 extern u32 gPlayerSeasonDataSize;
 
-
 typedef struct Obj5C1738 {
     void *vtbl;
     u8 pad4[0xDC - 4];
@@ -150,12 +149,8 @@ typedef struct Unk5C2318 {
 } Unk5C2318;
 extern s32 (*lbl_1_data_14FE48[2])(s32, s32);
 
-
 extern u32 gTeamNews;
 extern u32 gTeamNewsSize[];
-
-extern u32 gTeamRecords;
-extern u32 gTeamRecordSize[];
 
 extern u32 gTeamRecords;
 extern u32 gTeamRecordSize[];
@@ -168,10 +163,8 @@ extern u32 gTeamHistorySize[];
 
 extern u32 gSeasonSettings;
 
-
 extern s32 gSubstitutePositions[];
 extern void *lbl_1_data_14FE90[];
-extern void *Memory_New(u32);
 extern void Memory_Delete(void *);
 extern void *PlayerRanking_Create(void);
 extern void PlayerSearch_ExcludeLifePlayer(void);
@@ -196,7 +189,6 @@ public:
 void DeclineBase_Create(void *);
 void *DeclineBase_Destroy(void *, s32);
 
-
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma dont_inline on
@@ -207,11 +199,9 @@ void *DeclineBase_Destroy(void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 extern "C" {
@@ -231,13 +221,9 @@ void *Window_New(void);
 
 #pragma dont_inline reset
 
-
-extern void Memory_Delete(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -247,16 +233,13 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -266,9 +249,7 @@ extern "C" void Pane_Destroy(void *, int);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_propagation off
@@ -288,7 +269,6 @@ public:
 
 void *TeamScoreList_MergeSort(void *, s32, s32, s32);
 
-
 #pragma dont_inline on
 #pragma cplusplus  on
 extern "C" s32 Player_GetValueByKey(s32, s32);
@@ -296,7 +276,6 @@ extern "C" s32 Player_GetValueByKey(s32, s32);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -309,7 +288,6 @@ extern "C" s32 Player_GetValueByKey(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -333,7 +311,6 @@ extern "C" s32 Player_GetValueByKey(s32, s32);
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma function_align 4
@@ -362,12 +339,9 @@ extern "C" s32 Player_GetValueByKey(s32, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -389,25 +363,19 @@ extern "C" s32 Player_GetValueByKey(s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma cplusplus  on
-
-#pragma cplusplus reset
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 extern void Pane_Destroy(void *, int);
-
 
 #pragma cplusplus on
 extern "C" void Pane_Draw(void *);
@@ -422,7 +390,6 @@ extern "C" void Pane_Draw(void *);
 #pragma fp_contract on
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -433,13 +400,10 @@ extern "C" void Pane_Draw(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -447,9 +411,7 @@ extern "C" void Pane_Draw(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
@@ -458,7 +420,6 @@ extern "C" void Pane_Draw(void *);
 #pragma optimization_level reset
 
 #pragma cplusplus reset
-
 
 #pragma optimization_level 1
 
@@ -601,7 +562,6 @@ struct Self5C19B8 {
 };
 extern "C" {
 void NumberText_SetAlign(void *, s32);
-void *Window_New(void);
 void Window_AddTextArray(void *, s32, s32 *, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void *MonthIcon_New(void *, s32);
@@ -729,7 +689,6 @@ extern "C" void WeeklyAwardRow_ShowWeek(u8 *self, s32 arg1) {
 #pragma opt_strength_reduction reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 void WeekRange_Clear(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
@@ -1033,7 +992,6 @@ void * TeamScoreList_MergeQualifiedFirst(void * a__, void * b__, s32 k, s32 c__)
     return head.next;
 }
 
-
 extern void *TeamScoreList_MergeQualifiedFirst(void *, void *, s32, s32);
 #pragma dont_inline on
 #pragma optimize_for_size on
@@ -1161,7 +1119,6 @@ s32 Decline_RollHalfLoss(void *arg0, void *arg1) {
     }
     return 1;
 }
-
 
 extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);

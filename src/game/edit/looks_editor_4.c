@@ -107,9 +107,7 @@ void PlayerList_SortByOrder(void *, int);
 s32 fn_1_17634(void *);
 void Screen_AttachNode(void *, s32);
 
-
 s32 Screen_CreatePanel(s32, s32);
-
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
@@ -123,12 +121,10 @@ extern "C" int Memory_Delete(void *ptr);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 void *fn_1_10CA0(void *arg0);
 
 /* Gives one of the drawing layers of a screen. */
 s32 Screen_GetLayer(void *arg0, s32 arg1);
-
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -140,12 +136,9 @@ s32 Screen_GetLayer(void *arg0, s32 arg1);
 /* Changes the step a screen is in: loading, building, entering, in use, leaving. */
 void Screen_SetState(void *arg0, s32 arg1);
 
-
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -164,7 +157,6 @@ void Screen_SetState(void *arg0, s32 arg1);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -173,7 +165,6 @@ void Screen_SetState(void *arg0, s32 arg1);
 
 void Screen_UpdateEnter(void *);
 void Screen_UpdateLeave(void *);
-
 
 void fn_1_1431C(void);
 
@@ -195,52 +186,37 @@ void fn_1_14344(void);
 
 void fn_1_14348(void);
 
-
 #pragma cplusplus on
 extern "C" int Memory_Delete(void *);
 #pragma cplusplus reset
 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-void ScreenBase_UpdateDone(void *);
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 int Memory_Delete(void *);
 
-
- 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
 
 extern void Pane_Create(void *);
 int Memory_NewInHeap();
-
 
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);
@@ -286,7 +262,6 @@ extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void UpdateTask_TryCast(void);
 
-
 #pragma dont_inline off
 #pragma dont_inline reset
 /* Starts the base of the Arrange screens that show a team with the names of its players in two lists. */
@@ -318,23 +293,16 @@ void *TeamListTab_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void *lbl_1_data_2088[];
-void MenuScreen_Create(void *);
-void ListCursor_Create(void *);
 void *TeamListTab_Create(void *);
-void __construct_array(void *, void *, void *, s32, s32);
 void *NodeGroup_Destroy(void *, int);
 void *NodeList_Destroy(void *, int);
 void NodeList_Clear(void *);
 void *NodeList_DestroyEnd(void *, int);
-void Screen_Update(void);
 s32 Input_IsPreviousTabPressed(s32);
 s32 Input_IsNextTabPressed(s32);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
 void TeamListsMenu_DrawTabs(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 /* Frees a group of parts of a screen, with the parts in it. */
 extern "C" void *NodeGroup_Destroy(void *arg0, int arg1) {
@@ -470,12 +438,10 @@ extern "C" void NodeList_GoNext(void *arg0, void *arg1, int arg2) {
 #pragma dont_inline reset
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Destroy(void *, s32);
 extern void *TeamListTab_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void Pane_Destroy(void *, s32);
 extern void MenuScreen_Destroy(void *, s32);
-int MenuScreen_Init(void *);
 void fn_1_16070(void *, s32);
 /* Keeps the present place of a group of parts before going on. */
 void NodeList_KeepPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
@@ -659,7 +625,6 @@ extern "C" void TeamListsMenu_Build(u8 *self) {
 const f32 lbl_1_rodata_3EC = 0.0f;
 const f32 lbl_1_rodata_3F0 = 1.0f;
 
-
 #pragma cplusplus on
 /* Draws the screen with the two lists of names again after a button. */
 extern "C" void TeamListsMenu_Refresh(Obj1F318 *arg0) {
@@ -801,7 +766,6 @@ extern "C" void TeamListsMenu_BuildLists(u8 *self)
 #pragma cplusplus reset
 #pragma opt_strength_reduction reset
 #pragma fp_contract reset
-
 
 /* Prepares an empty list of players. */
 void *PlayerList_Create(void *arg0) {
@@ -1157,7 +1121,6 @@ void *NodeList_DestroyLink(void *arg0, int arg1) {
     }
     return arg0;
 }
-
 
 s32 Traits_Assign(s32 arg0, void *arg1);
 #pragma push

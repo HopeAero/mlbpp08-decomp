@@ -64,16 +64,6 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class Cls25AF94 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40();
-    virtual void vf44(f32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
 class VDel25BB70 {
 public:
     virtual void vf08(s32);
@@ -107,18 +97,6 @@ static inline void SafeDelete25BB70(VDel25BB70 *&p) {
 extern "C" void LineupMenu_Release(void *);
 #pragma cplusplus reset
 
-extern u8 lbl_1_data_650F0[];
-extern const f32 lbl_1_rodata_20710;
-extern void MenuBatterModel_Create(void *);
-extern void Model_CreateBall(void *);
-extern void MenuPitcherAnim_Create(void *);
-extern void MenuBatterModel_Init(void *, s32);
-extern void Model_SetLoadsOwnFiles(void *, s32);
-extern void Model_SetFieldRole(void *, s32);
-extern void MenuPitcherAnim_SetModel(void *, void *);
-extern void Anim_SetMoverMirrored(void *, s32);
-extern void MenuBall_Init(void *, s32, s32);
-extern void MenuBall_SetShadowHeight(void *, f32);
 extern u8 *gGameState;
 s32 Match_IsExhibitionMode(void);
 s32 Match_IsLeagueMode(void);
@@ -127,66 +105,12 @@ s32 Match_IsLifeMode(void);
 s32 fn_1_1CBA60(void);
 s32 fn_1_1CBA58(void);
 #pragma cplusplus on
-struct Unk25B084Src { u8 pad[0x5E]; u16 unk5E; };
-class Unk25B084 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-    u8 pad4[0x25A0];
-    u8 unk25A4[0x6C];
-    s32 unk2610;
-    u8 pad2614[4];
-    s32 unk2618;
-    u8 pad261C[4];
-    s32 unk2620;
-    s32 unk2624;
-    Unk25B084Src *unk2628;
-};
-extern "C" void fn_1_25B158(void *, s32);
-extern "C" void MenuPitcherAnim_SetForm(void *, s32, s32);
-extern "C" void MenuPitcherAnim_StartThrowing(void *);
 
 #pragma cplusplus on
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-
 #pragma cplusplus reset
-extern f32 lbl_1_rodata_20714;
-extern "C" void Model_GetBoneTransform(void *, void *, s32);
-extern "C" void Mtx_ScaleColumnsXYZ(void *, f32, f32, f32);
-extern "C" void MenuBall_SetTransform(void *, void *);
-extern "C" void MenuBall_SetVisible(void *, s32);
-extern "C" void MenuBall_SetShadowOn(void *, s32);
-extern "C" void Mtx_GetTranslation(void *, void *);
-extern "C" void MenuBall_SetPosition(void *, void *);
-
-#pragma cplusplus reset
-extern void MenuPitcherAnim_Update();
-extern void MenuPitcherAnim_IsThrowingOver();
-extern void MenuPitcherAnim_IsReleaseFrame();
-extern void MenuPitcherAnim_IsFormReady();
-extern void Look_GetTeamUniform();
-extern void Look_GetFaceModel();
-extern void Look_DressForMatch();
-extern void Look_GetGloveModel();
-extern void MenuBall_Move();
-extern void MenuBall_SetRotation();
-extern void MenuBall_Rotate();
-extern void Model_SetGloveColor();
-extern void Model_SetAccessory1();
-extern void Model_SetAccessory2();
-extern void Model_DressPlayer();
-extern void MenuBatterModel_SetSide();
-extern void Anim_SetFrame();
-extern void ModelFiles_Get();
-extern void ModelFiles_LoadCrewFace();
-extern void ModelFiles_IsCrewFaceReady();
-extern void ModelFiles_LoadCrewUniform();
-extern void ModelFiles_IsCrewUniformReady();
-extern void PitchingForm_GetKind();
-extern void fn_1_25B288();
-extern void Random_GetFloat();
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus  on
@@ -206,16 +130,8 @@ typedef T025B288 T25B288 __attribute__((aligned(16)));
 #define P0(n, a) ((u8 *(*)(void *))n)(a)
 #define W(o) (*(s32 *)(self + (o)))
 #define O25 (self + 0x25A4)
-void Anim_SetMoverMirrored(void *, s32);
-void MenuPitcherAnim_StartThrowing(void *);
-void fn_1_25B158(void *arg0, s32 arg1);
 void Sound_PlayEffect(void *, s32);
 void *Engine_GetSound(void);
-void MenuBall_SetShadowOn(void *, s32);
-void MenuBall_SetShadowHeight(void *, f32);
-void Model_GetBoneTransform(void *, void *, s32);
-void Mtx_ScaleColumnsXYZ(void *, f32, f32, f32);
-void MenuBall_SetTransform(void *, void *);
 
 #pragma dont_inline reset
 #pragma inline_depth(smart)
@@ -612,11 +528,8 @@ void MatchLineupMenu_UpdateCenterButtons(void * self__) {
     }
 }
 
-
 extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" s32 MatchLineupMenu_GetActiveSide(Unk25C8AC *arg0);
-extern "C" u32 *Match_GetRules(void);
 extern "C" void Pane_SetY(void *, f32);
 
 /* Resets one team's lineup list scroll offset back to the top. */
@@ -625,12 +538,6 @@ extern "C" void MatchLineupSide_ResetScroll(void *arg0) {
     Pane_SetY((u8 *)arg0 + 0x1C0, 0.0f);
 }
 
-extern "C" void *Input_GetSidePort(void);
-extern "C" s32 Input_IsCancelPressed(void *);
-extern "C" s32 Input_IsLeftPressed(void *);
-extern "C" s32 Input_IsRightPressed(void *);
-extern "C" s32 Input_IsUpPressed(void *);
-extern "C" s32 Input_IsDownPressed(void *);
 extern "C" s32 Input_IsDataPressed(void *);
 extern "C" void MatchLineupMenu_MoveUp(Unk25C8AC *arg0);
 extern "C" void MatchLineupMenu_MoveDown(Unk25C8AC *arg0);
@@ -667,7 +574,6 @@ extern "C" void ScrollBar_SetPosition(void *obj, s32 n, s32 flag);
 extern "C" s16 PlayerPlate_GetHeight(void);
 extern "C" void *Engine_GetSound(void);
 extern "C" void Sound_PlayEffect(void *, s32);
-extern const f32 lbl_1_rodata_20774;
 }
 class Sub25C3B0 {
 public:
@@ -743,7 +649,6 @@ public:
     virtual void fEC();
     virtual void fF0();
 };
-struct At25C3B0 { u8 p0[0x3660]; u32 m; };
 struct Arr25C3B0 { u8 p0[0x3660]; struct { u8 b[0x370]; } sides[2]; };
 struct S25C3B0 { u8 p0[0x35E0]; Sub25C3B0 sub; };
 #pragma opt_common_subs off
@@ -787,7 +692,6 @@ void MatchLineupMenu_MoveUp(Unk25C8AC * self_) {
     Sound_PlayEffect(Engine_GetSound(), 0x1000);
 }
 #pragma opt_common_subs reset
-
 
 /* Checks whether a team's lineup list is scrolled below the top row. */
 extern "C" s32 MatchLineupSide_CanScrollUp(void *arg0) {
@@ -887,8 +791,6 @@ public:
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(); virtual void vf40(void *, void *, u8);
 };
-extern u8 lbl_1_rodata_20784[];
-extern u8 lbl_1_rodata_20780[];
 #pragma opt_strength_reduction off
 class Unk25DB90Sub;
 extern "C" Unk25DB90Sub *PlayerRow_GetPlate(void *);
@@ -961,7 +863,6 @@ extern "C" void MatchLineupMenu_DrawCursor(Self25C908 *self_) {
     }
 }
 #pragma opt_strength_reduction reset
-
 
 struct Unk25CB44Rec { u16 unk0; u8 pad2[4]; u8 unk6; };
 
@@ -1123,7 +1024,6 @@ extern "C" s32 CursorFrame_New(...);
 extern "C" void MatchLineupMenu_BuildSideLists(u8 *);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-extern "C" void Math_ClearVec4(void *);
 /* a point at the origin: the weak copy of the header's constructor */
 #pragma dont_inline on
 extern "C" __declspec(weak) void Math_ClearVec4(void *arg0) {
@@ -1134,11 +1034,9 @@ extern "C" __declspec(weak) void Math_ClearVec4(void *arg0) {
 #pragma dont_inline reset
 extern "C" u8 gMatch[];
 struct Vec25CE88 { f32 x, y, z, w; } __attribute__((aligned(16)));
-struct Pair25CE88 { u32 v[2]; };
 class V25CE88 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 extern "C" void Layout_LoadPoint(void *, s32, u32);
 extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 /* Builds center tabs, both team lineup lists, batter stats panel, inning scoreboard, and BSO count panel. */
 extern "C" void MatchLineupMenu_BuildParts(Unk25C8AC *arg0) {
     u8 *self = (u8 *)arg0;
@@ -1206,7 +1104,6 @@ extern "C" void Math_ClearVec4(void *);
 extern u8 *gGameState;
 struct Vec25D1B8 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Pr25D1B8 { u32 v[2]; };
-struct Tbl25D1B8 { u32 ids[10]; Pr25D1B8 pairs[5]; };
 static inline u32 Get25D1B8(Pr25D1B8 *p, s32 m) { return p->v[m]; }
 class V25D1B8 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); u8 pad[0xFC]; };
 struct Self25D1B8 { u8 p0[0x2B40]; V25D1B8 a[5]; V25D1B8 b[5]; };
@@ -1301,12 +1198,8 @@ extern "C" void MatchLineupMenu_BuildCenterButtons(Unk25C8AC *arg0) {
 #pragma cplusplus reset
 #pragma opt_strength_reduction off
 #pragma cplusplus on
-extern "C" void Math_ClearVec4(void *);
 extern "C" u8 lbl_1_bss_EA28[];
 extern "C" s16 PlayerPlate_GetHeight(void);
-extern "C" void Layout_LoadPoint(void *, s32, u32);
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void Pane_SetRectTransformed(void *, s32);
 extern "C" void Pane_SetClipping(void *, s32);
@@ -1406,8 +1299,6 @@ extern "C" void MatchLineupMenu_BuildSideLists(u8 *self) {
 #pragma cplusplus reset
 #pragma opt_strength_reduction reset
 
-
-
 struct Side25DA14 { u8 p0[0x2A4]; void *list; u8 p1[4]; s32 count; u8 p2[4]; Sub25DA14 sub; };
 struct Pair25DA14 { Obj25DA14 *a; Obj25DA14 *b; };
 #pragma opt_common_subs off
@@ -1454,7 +1345,6 @@ extern "C" void MatchLineupMenu_FillLists(u8 *self) {
 #pragma use_lmw_stmw reset
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 #include "FCE6CWidget.h"
 
@@ -1563,7 +1453,6 @@ void MatchLineupMenu_CollectSidePlayers(void *__restrict arg0_, s32 arg1) {
 #pragma dont_inline reset
 #pragma opt_lifetimes reset
 
-
 /* Copies a two-byte lineup list entry into a temporary variable during sorting. */
 extern "C" void MatchLineupEntry_Read(u8 *arg0, u8 *__restrict arg1) {
     arg0[0] = arg1[0];
@@ -1617,7 +1506,6 @@ extern "C" void MatchLineupMenu_UpdateScroll(void *arg0) {
     self->unk35E0.vf2C();
 }
 
-
 #pragma cplusplus reset
 
 /* Validates all match substitutions and commits the active pitcher before leaving the lineup overview. */
@@ -1639,7 +1527,6 @@ s32 MatchLineupMenu_CanLeave(void) {
     }
     return 0;
 }
-
 
 extern void LineupMenu_BuildParts(void);
 extern void LineupMenu_GetSide(void);

@@ -63,7 +63,6 @@ extern f64 sqrt(f64);
 extern void *Memory_NewInHeap(s32, s32);
 extern void *Task_Start(void *, void *, s32);
 
-
 typedef struct Unk28FA58Elem {
     u8 unk0;
     u8 unk1;
@@ -89,13 +88,11 @@ extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern u8 *gMiniMatch;
 extern u8 *gMatch;
 
-
 void *memset(void *, int, unsigned long);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -112,11 +109,9 @@ void *memset(void *, int, unsigned long);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -149,7 +144,6 @@ s32 Match_IsLifeMode();
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -159,19 +153,16 @@ s32 Match_IsLifeMode();
 
 #pragma function_align reset
 
-
 #pragma function_align 4
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma function_align reset
 
-
 #pragma use_lmw_stmw on
 #pragma opt_optimizecontrolflow off
 
 #pragma opt_optimizecontrolflow reset
-
 
 #pragma ppc_iro_level 0
 #define ABS282C0C(x) ((x) >= 0 ? (x) : -(x))
@@ -179,12 +170,6 @@ s32 Match_IsLifeMode();
 
 #pragma ppc_iro_level reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -193,11 +178,9 @@ s32 Match_IsLifeMode();
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -211,6 +194,9 @@ s32 Match_IsLifeMode();
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 
@@ -224,55 +210,42 @@ extern s32 Rand_Percent(s32);
 
 #pragma opt_lifetimes reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline off
 
 #pragma dont_inline on
 
+#pragma dont_inline on
 
-extern f32 Math_GetDistance(f32, f32, f32, f32);
-
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
 #pragma dont_inline reset
-
-
-#pragma dont_inline reset
-
 
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -283,7 +256,6 @@ extern f32 Math_GetDistance(f32, f32, f32, f32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -291,33 +263,25 @@ extern f32 Math_GetDistance(f32, f32, f32, f32);
 
 s32 MiniMatch_IsMachineSide();
 
-
 #pragma optimize_for_size off
-
 
 #pragma opt_strength_reduction off
 
 #pragma opt_strength_reduction reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline off
 
-
 #pragma dont_inline reset
 
-
 s32 QuickPlay_IsActive(void);
-
 
 #pragma function_align 4
 
 #pragma function_align reset
 
-
 #pragma opt_unroll_loops off
-
 
 void fn_1_294F2C(void) {
 }
@@ -586,7 +550,6 @@ void fn_1_295304(S295304 *self, u8 *data, Q295304 *q) {
 #pragma opt_common_subs reset
 #pragma pop
 
-
 /* 38 words of up to 9 letter codes */
 const u8 lbl_1_rodata_235B0[38][9] = {
     { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
@@ -643,7 +606,6 @@ s32 fn_1_295A40(s8 *a, s32 idx) {
     }
     return r;
 }
-
 
 /* Gives the distance between two points. */
 f32 Math_GetPointDistance(f32 x1, f32 y1, f32 x2, f32 y2) {
@@ -1136,7 +1098,6 @@ void Replay_WriteInningText(u16 *out, s32 max, s32 num, s32 flag, u16 *count) {
         }
     }
 }
-
 
 #pragma function_align 4
 /* Packs values of different sizes one after another in a save. */

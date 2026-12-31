@@ -1,6 +1,6 @@
 /* Functions from 0x002181C0 to 0x002188C0 of ovl_main. */
 #include "common.h"
-
+#include "engine/2d/pane.h"
 
 extern int Input_IsCancelPressed(int);
 typedef void (*VF214AF8)(void *, int);
@@ -10,13 +10,10 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern int Input_IsAcceptPressed(int);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void Sound_Post(int);
 
-
 extern void SuccessBlinkWindow_Create(void *);
-
 
 #include "item_data.h"
 extern void *Memory_New(s32);
@@ -32,7 +29,6 @@ extern const s32 lbl_1_rodata_1A3E8[];
 extern void *lbl_1_data_5A950[];
 extern void *SuccessOrderBoard_Create(void *, void *);
 
-
 #pragma cplusplus on
 struct Unk21E318 {
     virtual void vf08();
@@ -44,7 +40,6 @@ struct Unk21E318 {
 };
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -55,7 +50,6 @@ struct Unk21E318 {
 
 #pragma fp_contract off
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -73,7 +67,6 @@ struct Unk21E318 {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma fp_contract reset
 
@@ -81,7 +74,6 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -92,31 +84,24 @@ extern void Memory_Delete(void*);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 void *Memory_New(s32);
 void Task_Start(void *, void *, s32);
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 extern void SuccessBlinkWindow_Destroy(void*, int);
 
@@ -128,17 +113,13 @@ public:
 
 #pragma cplusplus reset
 
-
 extern void fn_800224D4(void*, int);
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -146,32 +127,19 @@ extern void fn_800224D4(void*, int);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -181,12 +149,13 @@ extern void fn_800224D4(void*, int);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 extern void FileList_Release(void *);
 
@@ -194,7 +163,6 @@ extern void FileList_Release(void *);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -203,11 +171,9 @@ extern void FileList_Release(void *);
 
 #pragma dont_inline on
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
-
 
 #pragma optimization_level reset
 
@@ -221,60 +187,40 @@ extern void FileList_Release(void *);
 
 #pragma function_align reset
 
-
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 extern void Sound_Post(int);
-
 
 extern int Input_IsCancelPressed(int);
 
-
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-
 
 #pragma cplusplus reset
-
 
 #pragma opt_loop_invariants off
 
 #pragma opt_loop_invariants reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 extern void FileList_Load(void*);
 
 extern int Input_IsAcceptPressed(int);
-extern void Sound_Post(int);
-extern void FileList_Release(void *);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void Pane_SetPosXY(void *, f32, f32);
-
 
 extern void SuccessBlinkWindow_Create(void *);
-
 
 #pragma optimization_level 0
 #pragma peephole off
@@ -282,16 +228,12 @@ extern void SuccessBlinkWindow_Create(void *);
 #pragma peephole reset
 #pragma optimization_level reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma function_align 4
 
-
 #pragma function_align reset
-
 
 #pragma cplusplus on
 #pragma opt_propagation off
@@ -323,7 +265,6 @@ extern void UpdateTask_TryCast(void);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 /* Notes that the name screen has finished. */
 void NameScreen_Finish(u8 *arg0) {

@@ -1,10 +1,8 @@
 /* Functions from 0x800631F8 to 0x80063ADC. */
 #include "common.h"
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 extern void PSVECScale(void *, f32 *, f32 *, f32, f32);
 extern f64 sqrt(f64);
@@ -67,7 +65,6 @@ void *Vec_SubtractSelf(void *arg0, void *arg1) {
     return arg0;
 }
 const s32 lbl_8031C0D8[1] = { 0 };
-
 
 void *Vec_NegateSelf(void *arg0, void *arg1, f32 *arg2, f32 arg3, f32 arg4) {
     PSVECScale(arg0, arg0, arg2, -1.0f, arg4);
@@ -187,7 +184,6 @@ f32 Vec_SetLength(f32 *arg0, f32 arg1) {
     return len;
 }
 #pragma fp_contract reset
-extern f64 sqrt(f64);
 extern void PSVECCrossProduct(f32 (*)[4], f32 *, f32 *);
 extern s32 gColorWhite[];
 typedef struct {
@@ -214,7 +210,6 @@ f32 Vec_GetDistance(void *arg0, void *arg1) {
 }
 
 #pragma fp_contract off
-extern f64 sqrt(f64);
 static inline f32 len80063778(const f32 *v) { return sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2]); }
 /* Angle in radians between two vectors (0 if one is zero). */
 f32 Vec_GetAngle(f32 *arg0, f32 *arg1) {

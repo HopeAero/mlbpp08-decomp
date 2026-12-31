@@ -16,16 +16,6 @@ extern void Screen_DetachNode(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Pane_Destroy(void *, s32);
 extern void Memory_Delete(void *);
-typedef struct Data13B1E8 {
-    s32 base;
-    u8 pad[0x64];
-    s32 pos0[2];
-    s32 pos1[2];
-} Data13B1E8;
-typedef struct Pair13B1E8 {
-    s32 x;
-    s32 y;
-} Pair13B1E8;
 extern void *Screen_CreatePanel(void *, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
@@ -120,7 +110,6 @@ extern "C" void *LifeChildrenBox_Destroy(u8 *arg0, s32 arg1) {
 }
 extern "C" s32 Picture_Load(...);
 extern "C" s32 Math_CopyVec4_F118(...);
-typedef struct { s32 base; u8 pad[0x14]; s32 name[24]; s32 pos[3]; } D47E5F8;
 typedef f32 V47E5F8[4] __attribute__((aligned(16)));
 s32 sBase47E5F8 = 0xFAE;
 s32 lbl_1_data_13B1EC[5] = { 0x0, 0x1F, 0x647, 0x0, 0x0 };
@@ -175,7 +164,6 @@ void LifeChildrenBox_BuildChoices(void * self, s32 first, s32 count_) {
     }
 }
 
-
 #pragma cplusplus on
 #pragma cplusplus on
 typedef f32 V47E7F4[4] __attribute__((aligned(16)));
@@ -211,7 +199,6 @@ extern "C" void LifeChildrenBox_BuildPanels(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);

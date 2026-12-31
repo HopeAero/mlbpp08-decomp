@@ -65,7 +65,6 @@ struct MenuStateObj {
 };
 #pragma cplusplus reset
 
-
 extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 
@@ -104,15 +103,9 @@ extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 
-
-void Screen_AttachNode(void *, s32);
-
-
 #pragma dont_inline on
 
-
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -122,25 +115,18 @@ void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-extern void Pane_SetRoot();
-extern void Task_Kill(s32);
-
 
 extern void Memory_Delete(void*);
-
 
 #pragma cplusplus on
 extern "C" void UpdateTask_OnMessage(void *, void *);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -188,11 +174,9 @@ extern "C" void UpdateTask_OnMessage(void *, void *);
 
 #pragma ppc_iro_level reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma cplusplus reset
 
@@ -207,7 +191,6 @@ extern "C" void UpdateTask_OnMessage(void *, void *);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma dont_inline off
 
@@ -230,13 +213,11 @@ extern "C" void UpdateTask_OnMessage(void *, void *);
 
 #pragma peephole reset
 
-
 #pragma peephole reset
 
 #pragma dont_inline reset
 
 #pragma cplusplus on
-
 
 struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
@@ -255,17 +236,13 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma dont_inline off
 #pragma dont_inline reset
 
-
 #pragma optimize_for_size reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -281,11 +258,9 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -308,7 +283,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -325,7 +299,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
@@ -334,32 +307,21 @@ extern "C" void Memory_Delete(void *);
 
 /* pieces of the scroll bar image: [vertical, horizontal][first end, middle, last end] */
 
-
 #pragma use_lmw_stmw reset
 
-
 extern s16 *Layout_GetPlace(s32, s32);
-
 
 f32 Pane_SetX(void *);
 
 f32 Pane_SetY(void *);
 
-
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
 
-
 void Memory_Delete(void *);
 
-
-extern void* Memory_New(u32);
-extern void* Task_Start(void*, void*, s32);
-
-
 extern void Memory_Delete(void *);
-
 
 extern void Sound_Post(s32);
 
@@ -379,21 +341,12 @@ extern void Sound_Post(s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 extern "C" void Player_SetMainPosition(u8 *, s32);
 extern "C" void SuccessCharMake_Init(void *);
 
 #pragma cplusplus reset
-
-
-extern s32 Input_IsAcceptPressed(s32);
-extern s32 Input_IsCancelPressed(s32);
-extern s32 Input_IsUpPressed(s32);
-extern s32 Input_IsDownPressed(s32);
-extern s32 Input_IsRightPressed(s32);
-extern s32 Input_IsLeftPressed(s32);
 
 #pragma cplusplus on
 extern "C" void SuccessCharMake_DrawScrollBar(void *);
@@ -408,7 +361,6 @@ extern "C" void SuccessCharMake_DrawLeagueMark(u8 *arg0, s32 arg1);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 /* Cursor position of each option, per screen kind (.rodata+0x14E48). */
 const s16 cursorPos14E48[24][9][2] = {
@@ -1125,7 +1077,6 @@ extern "C" void SuccessCharMake_Build(void *arg0) {
 
 #pragma cplusplus reset
 
-
 extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 #pragma dont_inline on
 /* Adds a picture with its own place to one of the parts of the screen. */
@@ -1135,9 +1086,6 @@ void SuccessCharMake_AddPlacedPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s1
     *flags = *flags | (1 << arg1);
 }
 
-
-extern u16 lbl_1_data_45728[];
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern void SuccessCharMake_DrawArrows(void *);
 extern void SuccessCharMake_DrawScrollBar(void *);
 /* Adds a picture at a given place to one of the parts of the screen. */
@@ -1152,7 +1100,6 @@ void SuccessCharMake_AddPicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
 extern void SuccessCharMake_AddPlacedPicture(u8 *, s32, s32, s16, s16);
 extern void *SurfBuilder_Create(s32);
 extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void *Picture_AddEmpty(void *);
 extern void SuccessCharMake_DrawAnswerTitles(void *, s32);
 extern void SuccessCharMake_RefreshAnswers(void *);
@@ -1473,7 +1420,6 @@ extern "C" void SuccessCharMake_RefreshAnswers(void *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 /* Gives the number to show next to the kind of form chosen. */
 s32 SuccessCharMake_GetFormNumber(s8 *arg0) {
@@ -1556,7 +1502,6 @@ extern "C" void SuccessCharMake_MoveAnswers(void *arg0) {
 }
 #pragma cplusplus reset
 
-
 /* Creates the scroll bar of the answers. */
 void SuccessCharMake_BuildScrollBar(u8 *arg0) {
     arg0[0x1B9] = 1;
@@ -1577,7 +1522,6 @@ void SuccessCharMake_BlinkArrows(void *self) {
         SuccessCharMake_DrawArrows(arg0);
     }
 }
-
 
 /* Draws the arrows of the scroll bar. */
 void SuccessCharMake_DrawArrows(void *self) {
@@ -1851,8 +1795,6 @@ extern "C" void SuccessCharMake_DrawOptions(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
-extern void Picture_SetAlpha(void *, s32);
 /* Shows the league of the club under the cursor. */
 void SuccessCharMake_DrawLeagueMark(u8 *arg0, s32 arg1) {
     s32 n = arg0[(s8)arg0[0x1B4] + (s8)arg0[0x40] + 0x24B];
@@ -2154,7 +2096,6 @@ void *SuccessDataMenu_Open(void *arg0, void *arg1) {
 }
 
 void* SuccessDataMenu_Get(void);
-extern void* gSuccessDataMenu[];
 /* Gives the View data screen, if it is open. */
 void* SuccessDataMenu_Get(void) { return gSuccessDataMenu[0]; }
 
@@ -2260,7 +2201,6 @@ extern int SuccessDataMenu_ReadButtons(void*);
 extern void SuccessDataMenu_ClosePage(void*);
 extern void SuccessDataMenu_SlideMates(void*);
 extern int SuccessAbilityList_IsReady(void*);
-extern void FileList_Load(void*);
 
 /* First step of the View data screen, with nothing to load. */
 int SuccessDataMenu_StartFiles(void *arg0) { return 1; }
@@ -2652,10 +2592,6 @@ extern "C" void SuccessDataMenu_PlaceMark(void *arg0, s32 arg1);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
-void *SuccessStage_Get(void);
-
-
 #pragma cplusplus on
 struct Bits1C19D0 { u8 a : 1, b : 4, c : 1, d : 2; };
 struct G1C19D0 {
@@ -2693,23 +2629,15 @@ extern void SuccessStatusPanel_Show(void);
 extern u8 lbl_1_bss_BA58[232];
 extern void Sound_Post(s32);
 
-
-extern s32 SuccessStatusPanel_Get();
-
-
 #pragma function_align 4
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" void Sound_Post(s32);
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct G1C306C {
@@ -2720,7 +2648,6 @@ struct G1C306C {
 };
 namespace q1C306C { extern "C" struct G1C306C lbl_1_bss_BA58; }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on

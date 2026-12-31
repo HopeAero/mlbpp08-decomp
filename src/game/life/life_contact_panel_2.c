@@ -43,7 +43,6 @@ extern void Memory_Delete(void *);
 #include "unk8003E330.h"
 #include "pair.h"
 
-
 extern void Task_Start(void *, void *, s32);
 typedef struct Date489 {
     u32 year : 8;
@@ -72,16 +71,13 @@ typedef struct Pool4827C4 {
 extern void *lbl_1_data_13B760[3];
 extern void *lbl_1_data_13B76C[3];
 
-
 extern void *lbl_1_data_13B784[3];
 extern void *lbl_1_data_13B778[3];
 extern void Memory_Delete(void*);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual s32 v1C(); virtual void v20(); virtual s32 v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); virtual void v48(); virtual void v4C(s32); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); };
@@ -91,7 +87,6 @@ class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 extern void **PanelPictureList_At(void *, u32);
 
@@ -112,18 +107,15 @@ extern "C" void LifeFormGroupList_GetCount(void);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 class VObj4824A8 {
@@ -132,7 +124,6 @@ public:
 };
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -300,7 +291,6 @@ void *LifeContactBook_Create(void) {
     return lbl_1_bss_1D818;
 }
 
-
 #pragma cplusplus on
 /* Deletes the list of all the people the player knows. */
 extern "C" void LifeContactBook_Close(void) {
@@ -319,7 +309,6 @@ s32 LifeContactBook_GetCount(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 8);
 }
 
-extern void *lbl_1_bss_1D818;
 #pragma cplusplus on
 /* One event of the calendar, and the list that keeps them in pages of 200. */
 struct Event482EE8 { s32 kind; s32 value; u16 id; u32 date; u16 days; u8 count; u8 mark; };
@@ -681,7 +670,6 @@ extern "C" void LifeContactBook_RemovePlayer(void *self, u32 id) {
 }
 #pragma cplusplus reset
 
-
 /* Finds an agent, a girl, a manager or a relative among the contacts. */
 extern "C" void *LifeContactBook_FindPerson(void *arg0, s32 arg1) {
     L483B58 *self = (L483B58 *)arg0;
@@ -801,16 +789,13 @@ void *LifeContactPanel_Create(void *arg0);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma opt_propagation reset
-
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
@@ -822,7 +807,6 @@ void *lbl_1_data_13B76C[3] = { 0, 0, (void *)LifeContactStore_Destroy };
 void *lbl_1_data_13B778[3] = { 0, 0, (void *)LifeContactStore_DestroyBase };
 void *lbl_1_data_13B784[3] = { 0, 0, (void *)LifeContactStore_DestroyBlock };
 
-
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma opt_common_subs off
@@ -830,10 +814,8 @@ void *lbl_1_data_13B784[3] = { 0, 0, (void *)LifeContactStore_DestroyBlock };
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
@@ -841,7 +823,6 @@ void *lbl_1_data_13B784[3] = { 0, 0, (void *)LifeContactStore_DestroyBlock };
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -849,7 +830,6 @@ void *lbl_1_data_13B784[3] = { 0, 0, (void *)LifeContactStore_DestroyBlock };
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 /* Chooses if the cursor goes over each of the four rows or the list moves whole. */
 void LifeContactPanel_SetFullRows(void *arg0, void *arg1);
@@ -858,7 +838,6 @@ void LifeContactPanel_SetFullRows(void *arg0, void *arg1);
 
 #pragma optimization_level 1
 #pragma optimization_level reset
-
 
 #pragma cplusplus off
 #pragma c99 on
@@ -869,7 +848,6 @@ void LifeContactPanel_SetFullRows(void *arg0, void *arg1);
 #pragma c99 reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma explicit_zero_data on
@@ -877,9 +855,7 @@ void LifeContactPanel_SetFullRows(void *arg0, void *arg1);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -893,7 +869,6 @@ void LifeContactPanel_SetFullRows(void *arg0, void *arg1);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 

@@ -2,11 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
-typedef struct {
-    u8 reg[0x10];
-    u8 obj[0xA0];
-} GlobalObj_1DCC8;
-
 extern void IdList_Create(void *);
 extern void IdList_Destroy(void *, s32);
 extern void __register_global_object(void *, void *, void *);

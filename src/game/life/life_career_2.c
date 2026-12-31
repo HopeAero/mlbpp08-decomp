@@ -11,7 +11,6 @@ s32 Life_GetSpouse(void);
 extern u16 Life_GetPlayerId(void);
 extern s32 Player_GetAbsence(u16);
 
-
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
 #pragma force_active reset
@@ -66,7 +65,6 @@ typedef struct UnkBits_1_460 {
     u32 unk4_6 : 26;
 } UnkBits_1_460;
 
-
 typedef struct UnkBits_1_4A7300 {
     u32 unk0;
     u32 unk4_0 : 4;
@@ -76,7 +74,6 @@ typedef struct UnkBits_1_4A7300 {
     u32 unk4_7 : 1;
     u32 unk4_8 : 24;
 } UnkBits_1_4A7300;
-
 
 extern void *memset(void *, int, u32);
 void fn_1_4A56C4(u8* arg0);
@@ -135,6 +132,9 @@ extern s32 Season_GetYear(void *);
 
 #pragma use_lmw_stmw reset
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma dont_inline reset
 
@@ -142,31 +142,19 @@ extern s32 Season_GetYear(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
 
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus reset
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -178,24 +166,20 @@ extern s32 Season_GetYear(void *);
 
 #pragma ppc_iro_level reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 extern s32 Life_IsPlayerInMinors(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -205,19 +189,15 @@ extern s32 Life_IsPlayerInMinors(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -228,10 +208,8 @@ extern void *LifeStats_GetSeasonAwards(s32);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -239,19 +217,15 @@ extern void *LifeStats_GetSeasonAwards(s32);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-
 extern s32 Life_IsPitcher(void);
-
 
 void Life_StartDayCondition(void);
 
 /* Works out the form of the MLB Life player for the new day, or shows that he is hurt or resting. */
 void Life_UpdateCondition(void);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 u8 *Life_GetDayBatting(void);
 s32 Life_GetSeasonStat(s32, s16);
@@ -271,7 +245,6 @@ void Life_AddEnergy(s8 arg0);
 /* Sets the energy (vitality) of the MLB Life player. */
 void Life_SetEnergy(s8 arg0);
 
-
 /* Adds or takes fatigue from the MLB Life player, 0 to 100. */
 void Life_AddFatigue(s8 arg0);
 
@@ -286,10 +259,8 @@ void Life_SetNickname(s32 arg0);
 /* Tells what kind of player the MLB Life player is. */
 int Life_GetNickname(void);
 
-
 /* Adds or takes points of the player rank (D, C, B, A) in MLB Life. */
 void Life_AddRankPoints(s8 arg0);
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -299,7 +270,6 @@ void Life_SetDayRankPoints(s8 arg0);
 
 /* Tells the rank points waiting for the end of the day. */
 u8 Life_GetDayRankPoints(void);
-
 
 /* Adds days in which the MLB Life player recovers 5 more energy. */
 void Life_AddRecoveryDays(s8 arg0);
@@ -325,23 +295,17 @@ void Life_AddInjuryGuardDays(s32 arg0, s8 arg1);
 /* Tells the days left of one of the three protections against injuries. */
 u8 Life_GetInjuryGuardDays(s32 arg0);
 
-
 /* Sets how many medicines the MLB Life player took today. */
 void Life_SetMedicineCount(s32 arg0);
 
-
 void Life_SetMinorsMatches(s32 arg0);
-
 
 void Life_SetSponsorGearCount(u8 arg0);
 
-
 void Life_SetRenewalOffers(u8 arg0);
-
 
 /* Adds or takes money from the MLB Life player and keeps the total earned and spent this month. */
 void Life_AddMoney(s32 arg0);
-
 
 /* Sets the yearly salary of the MLB Life player. */
 void Life_SetSalary(u32 arg0);
@@ -370,21 +334,17 @@ void Life_AddCareerEarnings(u32 arg0);
 /* Sets the tax the MLB Life player pays over the year. */
 void Life_SetYearTax(s32 arg0);
 
-
 /* Sets what the MLB Life player donated this year. */
 void Life_SetYearDonations(u32 arg0);
 
 /* Tells what the MLB Life player donated this year. */
 u32 Life_GetYearDonations(void);
 
-
 /* Sets what the MLB Life player promised to donate for: hits, homers, RBIs, wins, holds or saves. */
 void Life_SetPledgeKind(u8 arg0);
 
-
 /* Sets how much the MLB Life player promised to donate each time. */
 void Life_SetPledgeAmount(s16 arg0);
-
 
 /* Tells what the MLB Life player pays each month for his house. */
 u16 Life_GetHousePayment(void);
@@ -395,21 +355,15 @@ void Life_SetHouseMonthsLeft(u16 arg0);
 /* Tells how many payments of the house are left. */
 u16 Life_GetHouseMonthsLeft(void);
 
-
 /* Sets what the MLB Life player earned this month. */
 void Life_SetMonthIncome(u32 arg0);
-
 
 /* Sets what the MLB Life player spent this month. */
 void Life_SetMonthExpenses(u32 arg0);
 
-
 void Life_SetBabyDueDay(u32 arg0);
 
-s32 Life_GetBabyDueDay(void);
-
 void Life_SetLastPitchDay(s16 arg0);
-
 
 /* Tells the special day of the September debut, 0 if there is none. */
 u16 Life_GetDebutDay(void);
@@ -417,22 +371,17 @@ u16 Life_GetDebutDay(void);
 /* Counts one more day of marriage of the MLB Life player. */
 void Life_AddMarriedDays(u16 arg0);
 
-
 /* Tells how the MLB Life player grows with age. */
 u8 Life_GetGrowthType(void);
-
 
 /* Tells the house where the MLB Life player lives. */
 s32 Life_GetHouse(void);
 
-
 /* Tells who the wife of the MLB Life player is, 0 if he is single. */
 s32 Life_GetSpouse(void);
 
-
 /* Tells who the MLB Life player is going to marry, 0 if nobody. */
 s32 Life_GetFiancee(void);
-
 
 /* Tells the level of a hobby skill: golf, fishing, culture, video games, darts, chess, style or drinking. */
 u8 Life_GetSkillLevel(s32 arg0);
@@ -449,16 +398,13 @@ void *Life_GetDayExp(void);
 /* Gives how far each ability of the MLB Life player can grow or fall. */
 void *Life_GetGrowthLimits(void);
 
-
 /* Gives the notes about one of the six girls of MLB Life. */
 void *Life_GetGirlRecord(s32 arg0);
 
 /* Gives the marks of the feats that already gave rank points. */
 u32 *Life_GetFeatFlags(void);
 
-
 extern void *memset(void *, int, unsigned long);
-
 
 void Life_KeepYearRecord(s32 n, void *src);
 #pragma cplusplus on
@@ -583,7 +529,6 @@ inline Work4A3F::Work4A3F() {}
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 /* Gives what was noted down when the MLB Life player retired: years, age and season. */
 u8 *Life_GetRetirementData(void);
 
@@ -593,76 +538,47 @@ u32 Life_HasMovedThisMonth(void);
 
 void Life_SetEverCalledUp(u32 arg0);
 
-
 s32 Life_IsDebutPlanned(void);
 
 void fn_1_4A3948(u32 arg0);
 
-
 void fn_1_4A3974(u32 arg0);
-
 
 u32 fn_1_4A39E4(void);
 
-
 void fn_1_4A3A7C(u32 arg0);
-
 
 u32 Life_IsCar9BuyTold(void);
 
-
 u32 Life_IsCar10BuyTold(void);
-
 
 u32 Life_IsCar5BuyTold(void);
 
-
 u32 Life_IsHouse4BuyTold(void);
-
 
 u32 Life_IsHouse5BuyTold(void);
 
-
 u32 Life_IsTvBuyTold(void);
-
 
 u32 Life_IsPlaneBuyTold(void);
 
-
 u32 Life_IsCar9SaleTold(void);
-
 
 u32 Life_IsCar10SaleTold(void);
 
-
 u32 Life_IsCar5SaleTold(void);
 
-
 u32 Life_IsHouse4SaleTold(void);
-
 
 u32 Life_IsHouse5SaleTold(void);
 
 void fn_1_4A3D10(u8 arg0);
 
-
-s32 fn_1_4A3D54(void);
-
-
-s32 fn_1_4A3D94(void);
-
-
-s32 fn_1_4A3DD4(void);
-
-
 void Life_SetWasInMinors(u32 arg0);
-
 
 void fn_1_4A3E98(u32 arg0);
 
-
 void fn_1_4A3F1C(u32 arg0);
-
 
 u32 LifeStats_GetPastCareerStat(s32 arg0);
 
@@ -676,7 +592,6 @@ extern void LifeDayFlags_StartDay(void *);
 extern u8 *Life_GetDayStats(void);
 extern u32 *LifeStats_GetStreaks(void);
 extern void Life_SetMedicineCount(s32);
-extern void Life_StartDayCondition(void);
 extern s32 LifeDayFlags_IsFormHeld(void);
 extern void LifeDayFlags_SetFormHeld(void *, s32);
 void LifeDayFlags_Clear(void *arg0);
@@ -829,7 +744,6 @@ s32 Life_UpdateMoveRules(void);
     ((void (*)(void))LifeTalk_TellTrip)();
 }
 
-
 #pragma dont_inline on
 /* On January 1st puts the new salary in force and clears the yearly counters of the MLB Life player. */
 void Life_StartNewYear(void) {
@@ -971,7 +885,6 @@ u8 PackedPlayer_GetRunSpeed(void *);
 u8 PackedPlayer_GetFielding(void *);
 s32 PackedPlayer_GetPitchSpeed(void *);
 s32 Ability_GetLetter(s32, u8);
-void LifeRumor_AddOnce(s32, s32);
 s32 LifeGrowth_GetPhase(u8, s32);
 s32 Life_HasHistoryEvent(s32, u16);
 s32 Life_IsAbilityAtLimit(s32);
@@ -1177,7 +1090,6 @@ void Life_CheckAwards(void) {
 }
 #pragma dont_inline reset
 
-
 void LifeStats_SetAwardBit(u32 *arg0, s32 arg1) {
     *arg0 |= 1 << arg1;
 }
@@ -1223,7 +1135,6 @@ typedef struct {
 typedef struct { u8 n; } N4A6540;
 typedef struct { s32 a; s32 b; } P4A6540;
 extern N4A6540 *gMatch;
-extern int Season_IsRegularSeason();
 extern int Life_GetDayPitching();
 extern int Season_IsPeriodStart();
 extern void Life_SetNicknameOnce();
@@ -1290,10 +1201,6 @@ void Life_CheckMatchFeats(void) {
 }
 #pragma dont_inline reset
 
-extern s32 LifeStats_GetTotalUpTo(s32, s32);
-extern s32 Life_HasTitle(s32, s32);
-extern void Life_AddTitleToday(s32, s32);
-extern void Life_AddTitleToHistory(s32);
 void fn_1_4A692C(void) {
 }
 
@@ -1357,7 +1264,6 @@ s32 Life_UpdateMoveRules(void) {
         }
     }
 }
-
 
 void fn_1_4A6BB8(Unk4A6BB8* arg0, s32 arg1) {
     arg0->unk0_0 = arg1;
@@ -1939,7 +1845,6 @@ extern "C" void LifeGrowth_ApplyDayExp(void) {
     LifeGrowth_HasDayExp();
 }
 #pragma cplusplus reset
-
 
 /* Tells if the MLB Life player won or lost any experience today. */
 int LifeGrowth_HasDayExp(void) {
@@ -2720,7 +2625,6 @@ s32 LifeGrowth_AddSpecialExp(s32 idx, s32 delta) {
 #pragma dont_inline reset
 #pragma opt_propagation reset
 
-
 u8 PackedPlayer_GetPitchType(void *, u8);
 u8 PackedPlayer_GetPitchLevel(void *, u8);
 u8 Life_SumPitchLevels(void);
@@ -2920,7 +2824,6 @@ s32 LifeGrowth_AddPositionExp(s32 idx, s32 delta) {
 #pragma dont_inline reset
 #pragma opt_propagation reset
 #pragma function_align reset
-
 
 const P4A6540 lbl_1_rodata_2DF78[6] = { { 102, 3 }, { 103, 6 }, { 104, 7 }, { 105, 11 }, { 106, 33 }, { 107, 40 } };
 u32 gLifeRecordBeforeDay[9];

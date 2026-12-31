@@ -133,7 +133,6 @@ extern void *Memory_New(u32);
 extern void Pane_Create(void *);
 extern void *Task_Start(void *, void *, s32);
 
-
 typedef struct Unk8003E330 {
  void* unk0;
  s32 unk4;
@@ -142,7 +141,6 @@ typedef struct Unk8003E330 {
  u8 unk18[92];
  void* unk74;
 } Unk8003E330;
-
 
 extern void UpdateTask_Create(void*);
 #pragma dont_inline on
@@ -154,12 +152,10 @@ void LifeText_Get(s32 arg0, s32 arg1);
 extern void UpdateTask_Destroy(void *, int);
 extern void Memory_Delete(void *);
 
-
 #pragma use_lmw_stmw on
 #pragma legacy_struct_alignment on
 #pragma legacy_struct_alignment reset
 #pragma use_lmw_stmw reset
-
 
 extern void *lbl_1_data_13DF70[];
 extern void MenuScreen_Create(void *);
@@ -643,7 +639,6 @@ extern "C" void LifeInputPanel_RunState(Obj4C056C *self) {
 }
 #pragma cplusplus reset
 
-
 /* Opens a panel with nothing accepted yet. */
 void LifeInputPanel_Open(void *arg0) {
     u8 *p = arg0;
@@ -925,7 +920,6 @@ virtual void vf3c(f32, f32);
 };
 class VB4C0B5C { public: virtual void vf08(); virtual void vf0c(); virtual void vf10(s32); };
 struct Obj4C0B5C { u8 pad0[0x134]; VA4C0B5C *p134; u8 pad138[8]; u8 sub[0x100]; u8 s[9][0x100]; VB4C0B5C *pb40; u8 sub_b44[0x6C]; f32 x[2]; f32 y0[2]; u32 w; u32 h; };
-extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" u32 __cvt_fp2unsigned(f32);

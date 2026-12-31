@@ -43,7 +43,6 @@ extern MSortState I296;
 #define MS_A (I296.a)
 #define MS_B (I296.b)
 extern void *memcpy(void *, const void *, unsigned long);
-struct T2C4598 { u32 w[13]; };
 typedef struct { s32 a; s32 b; } Fn2C39ACE;
 typedef struct {
     u8 pad0[0x200];
@@ -60,122 +59,19 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
         s->tbl[k].b = -1;
     }
 }
-extern s32 Player_IsUsed(void *);
-extern void ListCursor_SetCount(void *, s32);
-extern s32 ListCursor_GetCount(void *);
-#pragma cplusplus on
-struct VObj2B485C { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct VObj296FE0 { virtual void vf08(s32 flag); };
-#pragma cplusplus reset
-extern u8 lbl_1_data_6E610[];
-extern u8 lbl_1_data_6E970[224];
-extern void *Player_Destroy(void *, s32);
-extern void Slide_Destroy(void *, s32);
-extern struct T2C4598 lbl_1_rodata_24310;
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
-extern FQuat2AB260 SceneMan_GetPosition(void *);
-#pragma cplusplus on
-struct VObjA8F60 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual int vf28(); virtual int vf2C();
-};
-struct ObjA8F60 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(int, int); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC();
-    u8 pad[0x2A20 - 4];
-    VObjA8F60 *obj;
-};
-extern "C" int Screen_SetState(void *, s32);
-class VObj2A50DC {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
-extern "C" void MenuScreen_Init(void *);
-extern "C" void fn_1_10C98(void *, s32);
-#pragma cplusplus reset
-typedef struct {
-    u32 pad0 : 16;
-    u32 mode : 2;
-    u32 pad1 : 14;
-    u32 pad2 : 12;
-    u32 flag12 : 1;
-    u32 flag13 : 1;
-    u32 flag14 : 1;
-    u32 flag15 : 1;
-    u32 val16 : 6;
-    u32 pad3 : 10;
-} Bits2B60C8;
-extern s32 ListCursor_GetColumn(void *);
-extern void ListCursor_SetIndex(void *, s32);
-extern void SavedPlayerBrowser_CollectUsed(void *, s32, s32);
-extern void SavedPlayerBrowser_SortPlayers(void *);
-extern void SavedPlayerBrowser_RefreshPlates(void *);
-extern void PlayerSheet_SetFilled(void *, s32);
-extern void PlayerSheet_ShowPlayer(void *, void *);
-void SavedPlayerBrowser_ShowSelected(u8 *, s32);
-void SavedPlayerBrowser_Reload(u8 *, s32, s32);
-extern const f32 lbl_1_rodata_23EC8[];
 extern void TextWindow_ShowWaitMark(void *, s32);
 extern void PawaCode_GetText(const void *, s32);
 typedef struct NameObj2817A0 { u8 pad0[0x1F4]; u16 name[11]; } NameObj2817A0;
-extern u8 lbl_1_data_6EB50[];
-void SideChangeScene_CheckEnd(u8 *);
-void SideChangeScene_UpdateCamera(u8 *);
-void MatchOptionsMenu_Init(void *);
-void *Match_GetPracticeOptions(int);
-void MatchOptionsMenu_Create(void *);
-void MatchOptions_CopyBlock(void *, void *);
-void Match_SetOptions(int, void *);
 void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
-typedef struct V2A0248 { void **vt; } V2A0248;
-typedef struct Fn2B8574Dst { u32 pad0 : 16; u32 a : 2; u32 pad1 : 14; u32 pad2 : 12; u32 b : 1; u32 c : 1; u32 d : 1; u32 e : 1; u32 f : 6; u32 pad3 : 10; } Fn2B8574Dst;
 extern s32 Text_GetEndLength(u16 *);
 extern s32 Text_GetEnglishWord(s32, s32);
 extern const u16 lbl_1_rodata_14CF2;
-typedef struct Pair8 { s32 a, b; } Pair8;
-typedef struct E294 { u8 a; u8 b; u8 pad[2]; s32 c; s32 d; s32 e; } E294;
 extern f32 Pane_GetY(void *);
-extern s32 ListCursor_GetFirstRow(void *);
-extern s32 PlayerPlate_GetHeight(void);
-typedef struct S2A7F10 { u8 pad0[0x3A6C]; u8 flag[4]; f32 x[2]; f32 y[2]; } S2A7F10;
-typedef struct S2A4444 { u8 pad0[0x3B58]; u8 flag[4]; f32 x[2]; f32 y[2]; } S2A4444;
-typedef struct S291 { u8 a; u8 pad1; u8 b; u8 c; void *d; void *e; } S291;
-void MiniMatch_CopyNotice(E294 *dst, E294 *src);
 extern u8 *gMiniMatch;
-extern f32 lbl_1_rodata_23488;
-extern f32 lbl_1_rodata_2348C;
-extern f32 lbl_1_rodata_23244[];
-extern s32 Math_GetDirTo(f32, f32, f32, f32);
-extern void MiniMatch_SetManRunSpeed(u8 *);
-extern void *FileData_GetAddress();
 extern void Memory_Free(void *);
 extern void *Heap_Alloc(void *, s32, s32);
 extern u8 gMem1Heap[];
@@ -207,94 +103,7 @@ static inline void ClearWork_29509C(void) {
     memset(gMiniMatch + 0xCA0, 0, 2);
 }
 #pragma pop
-extern void *Picture_ResolveData(s32, s32);
-typedef struct S288274Sub { u8 pad[1]; u8 b1; } S288274Sub;
-typedef struct S288274 { u8 pad0[2]; u8 b2; u8 pad1[9]; u8 timer; u8 pad2[0x19F]; S288274Sub *p1ac; s32 v1b0; } S288274;
-typedef struct S2B71 { u8 pad[0x4c]; u32 hi : 25; u32 lo : 7; u32 a : 4; u32 b : 1; u32 c : 8; u32 d : 12; u32 rest : 7; } S2B71;
-extern u8 lbl_1_rodata_235B0[];
-typedef struct B5F44 { u8 pad[0xAA]; u8 a; u8 pad1[2]; u8 b; u8 c; } B5F44;
-typedef struct B5F80 { u8 pad[0x64]; s32 pad0 : 27; s32 a : 2; s32 rest : 3; } B5F80;
-typedef struct Bits50 { u8 pad[0x50]; u32 pad0 : 4; u32 a : 1; u32 pad1 : 8; u32 b : 12; u32 rest : 7; u32 w54_pad : 12; u32 c : 4; u32 d : 4; u32 rest54 : 12; } Bits50;
-typedef struct W54Lo { u8 pad[0x54]; u32 pad0 : 31; u32 a : 1; } W54Lo;
-typedef struct W5CA { u8 pad[0x5C]; u32 pad0 : 4; u32 a : 9; u32 rest : 19; } W5CA;
-typedef struct W5CB { u8 pad[0x5C]; u32 pad0 : 13; u32 b : 9; u32 rest : 10; } W5CB;
-typedef struct B5F90 { u8 pad[0x64]; s32 pad0 : 29; s32 a : 2; s32 rest : 1; s32 b : 2; s32 c : 2; s32 d : 2; s32 rest68 : 26; } B5F90;
-typedef struct W68 { u8 pad[0x68]; s32 pad0 : 18; s32 c : 2; s32 rest : 12; } W68;
-typedef struct Flag8C { u8 pad[0x8C]; u32 a : 19; u32 b : 1; u32 c : 12; } Flag8C;
-typedef struct Bits70a { u8 pad[0x70]; u32 pad0 : 21; u32 a : 2; u32 rest : 9; } Bits70a;
-typedef struct Bits70e { u8 pad[0x70]; u32 pad0 : 29; u32 a : 2; u32 rest : 1; } Bits70e;
-typedef struct Bits70f { u8 pad[0x70]; u32 pad0 : 27; s32 a : 2; u32 rest : 3; } Bits70f;
-typedef struct Bits6c { u8 pad[0x6c]; u32 pad0 : 26; s32 a : 3; s32 b : 3; } Bits6c;
-typedef struct Bits70h { u8 pad[0x70]; u32 a : 1; u32 rest : 31; } Bits70h;
-typedef struct Bits70i { u8 pad[0x70]; u32 pad0 : 1; s32 a : 2; u32 rest : 29; } Bits70i;
-typedef struct Bits70r { u8 pad[0x70]; u32 pad0 : 4; u32 a : 1; u32 rest : 27; } Bits70r;
-typedef struct Bits70s { u8 pad[0x70]; u32 pad0 : 9; u32 a : 1; u32 rest : 22; } Bits70s;
-typedef struct Bits70t { u8 pad[0x70]; u32 pad0 : 10; u32 a : 2; u32 rest : 20; } Bits70t;
-typedef struct Bits70u { u8 pad[0x70]; u32 pad0 : 12; u32 a : 1; u32 rest : 19; } Bits70u;
-typedef struct Bits70g { u8 pad[0x70]; u32 pad0 : 31; u32 a : 1; } Bits70g;
-typedef struct Bits70j { u8 pad[0x70]; u32 pad0 : 5; u32 a : 1; u32 rest : 26; } Bits70j;
-typedef struct Bits70n { u8 pad[0x70]; u32 pad0 : 3; u32 a : 1; u32 rest : 28; } Bits70n;
-typedef struct Bits70o { u8 pad[0x70]; u32 pad0 : 6; u32 a : 1; u32 rest : 25; } Bits70o;
-typedef struct Bits70p { u8 pad[0x70]; u32 pad0 : 7; u32 a : 1; u32 rest : 24; } Bits70p;
-typedef struct Bits70q { u8 pad[0x70]; u32 pad0 : 8; u32 a : 1; u32 rest : 23; } Bits70q;
-typedef struct Bits70k { u8 pad[0x70]; u32 pad0 : 13; u32 a : 1; u32 rest : 19; } Bits70k;
-typedef struct Bits70l { u8 pad[0x70]; u32 pad0 : 14; u32 a : 1; u32 rest : 18; } Bits70l;
-typedef struct Bits70m { u8 pad[0x70]; u32 pad0 : 15; u32 a : 1; u32 rest : 17; } Bits70m;
-typedef struct Bits74b { u8 pad[0x74]; u32 pad0 : 3; u32 a : 1; u32 rest : 28; } Bits74b;
-typedef struct Bits74c { u8 pad[0x74]; u32 pad0 : 5; u32 a : 1; u32 rest : 26; } Bits74c;
-typedef struct Bits74d { u8 pad[0x74]; u32 pad0 : 6; u32 a : 1; u32 rest : 25; } Bits74d;
-typedef struct Bits74a { u8 pad[0x74]; u32 a : 1; u32 rest : 31; } Bits74a;
-typedef struct Bits74g { u8 pad[0x74]; u32 pad0 : 7; u32 a : 3; u32 rest : 22; } Bits74g;
-typedef struct Bits74h { u8 pad[0x74]; u32 pad0 : 10; u32 a : 1; u32 rest : 21; } Bits74h;
-typedef struct Bits74i { u8 pad[0x74]; u32 pad0 : 11; u32 a : 1; u32 rest : 20; } Bits74i;
-typedef struct Bits74j { u8 pad[0x74]; u32 pad0 : 12; u32 a : 2; u32 rest : 18; } Bits74j;
-typedef struct Bits74e { u8 pad[0x74]; u32 pad0 : 26; u32 a : 2; u32 rest : 4; } Bits74e;
-typedef struct Bits74f { u8 pad[0x74]; u32 pad0 : 14; u32 a : 1; u32 rest : 17; } Bits74f;
-typedef struct Bits78a { u8 pad[0x78]; u32 pad0 : 30; s32 a : 2; } Bits78a;
-typedef struct Bits7Ca { u8 pad[0x7C]; s32 a : 2; u32 rest : 30; } Bits7Ca;
-typedef struct Bits7Cb { u8 pad[0x7C]; u32 pad0 : 8; s32 a : 2; u32 b : 1; u32 c : 1; s32 d : 2; u32 rest : 18; } Bits7Cb;
-typedef struct Bits7Cc { u8 pad[0x7C]; u32 pad0 : 20; s32 a : 2; u32 b : 1; u32 c : 1; u32 d : 1; u32 rest : 7; } Bits7Cc;
-typedef struct Bits7Cd { u8 pad[0x7C]; u32 pad0 : 25; u32 a : 1; u32 b : 1; u32 c : 1; u32 d : 1; u32 rest : 3; } Bits7Cd;
-typedef struct Bits7Ce { u8 pad[0x7C]; u32 pad0 : 14; s32 s0 : 2; s32 s1 : 2; s32 s2 : 2; u32 pad1 : 11; u32 e : 1; } Bits7Ce;
-typedef struct Bits70b { u8 pad[0x70]; u32 pad0 : 24; u32 a : 1; u32 rest : 7; } Bits70b;
-typedef struct Bits70c { u8 pad[0x70]; u32 pad0 : 25; s32 a : 2; u32 rest : 5; } Bits70c;
-typedef struct Bits70d { u8 pad[0x70]; u32 pad0 : 15; u32 a : 1; u32 rest : 16; } Bits70d;
-typedef struct Bits70 { u8 pad[0x70]; u32 pad0 : 16; u32 a : 1; u32 b : 2; u32 c : 2; u32 pad1 : 2; u32 d : 1; u32 rest : 8; } Bits70;
-typedef struct W58a { u8 pad[0x58]; u32 a : 5; u32 rest : 27; } W58a;
-typedef struct W58b { u8 pad[0x58]; u32 pad0 : 5; u32 a : 4; u32 rest : 23; } W58b;
-typedef struct W58c { u8 pad[0x58]; u32 pad0 : 9; u32 a : 5; u32 rest : 18; } W58c;
-typedef struct W58d { u8 pad[0x58]; u32 pad0 : 14; u32 a : 4; u32 rest : 14; } W58d;
-typedef struct W58e { u8 pad[0x58]; u32 pad0 : 18; u32 a : 4; u32 rest : 10; } W58e;
-typedef struct W58f { u8 pad[0x58]; u32 pad0 : 22; u32 a : 4; u32 rest : 6; } W58f;
-typedef struct W58g { u8 pad[0x58]; u32 pad0 : 26; u32 a : 4; u32 rest : 2; } W58g;
-typedef struct W5c { u8 pad[0x5c]; u32 a : 4; u32 rest : 28; } W5c;
-typedef struct W80b6 { u8 pad[0x80]; u32 pad0 : 6; u32 a : 1; u32 rest : 25; } W80b6;
-typedef struct W74d { u8 pad[0x74]; u32 pad0 : 30; u32 a : 1; u32 rest : 1; } W74d;
-typedef struct W64a { u8 pad[0x64]; s32 pad0 : 29; s32 a : 2; s32 rest : 1; } W64a;
-typedef struct W68a { u8 pad[0x68]; s32 pad0 : 8; s32 a : 2; s32 rest : 22; } W68a;
-typedef struct W74 { u8 pad[0x74]; u32 pad0 : 29; u32 a : 1; u32 rest : 2; } W74;
-typedef struct W7Cb30 { u8 pad[0x7C]; u32 pad0 : 30; u32 a : 1; u32 rest : 1; } W7Cb30;
-typedef struct W80b3 { u8 pad[0x80]; u32 pad0 : 3; u32 a : 1; u32 rest : 28; } W80b3;
-typedef struct W80b4 { u8 pad[0x80]; u32 pad0 : 4; u32 a : 1; u32 rest : 27; } W80b4;
-typedef struct Bits74k { u8 pad[0x74]; u32 pad0 : 16; s32 a : 2; u32 rest : 14; } Bits74k;
-typedef struct Bits74l { u8 pad[0x74]; u32 pad0 : 18; s32 a : 2; u32 rest : 12; } Bits74l;
-typedef struct Bits7Cf { u8 pad[0x7C]; u32 pad0 : 2; s32 a : 2; u32 rest : 28; } Bits7Cf;
-typedef struct Bits7Cg { u8 pad[0x7C]; u32 pad0 : 4; s32 a : 2; u32 rest : 26; } Bits7Cg;
-extern void *CreditsScreen_Create(void *);
-extern u8 fn_1_2B8F7C(void *);
-extern u8 Lineup_GetFirstReliever(u8);
-typedef struct W7Cs6 { u8 pad[0x7c]; u32 pad0 : 6; s32 a : 2; u32 rest : 24; } W7Cs6;
-typedef struct W80s7 { u8 pad[0x80]; u32 pad0 : 7; s32 a : 2; u32 rest : 23; } W80s7;
-extern void *AtBatScene_Get(void);
-extern void AtBatScene_ShowCall(void *, s32);
-extern void MatchSub_SaveBackup(void);
-extern void CommentaryTask_NoteMenBeforeChange(void *);
-typedef struct W78 { u8 pad[0x78]; s32 pad0 : 2; s32 a : 2; s32 rest : 28; } W78;
-typedef struct W74c { u8 pad[0x74]; u32 pad0 : 28; u32 a : 1; u32 rest : 3; } W74c;
-typedef struct W68b { u8 pad[0x68]; s32 pad0 : 12; s32 a : 2; s32 rest : 18; } W68b;
-typedef struct W68c { u8 pad[0x68]; s32 pad0 : 6; s32 a : 2; s32 rest : 24; } W68c;
 extern const u8 lbl_1_rodata_230F8[4];
-extern const f32 lbl_1_rodata_23110[1];
 extern const f32 lbl_1_rodata_230B0[4];
 #pragma cplusplus on
 class V280C88 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
@@ -304,312 +113,32 @@ class V280C88 { public: virtual void vf08(); virtual void vf0C(); virtual void v
 extern "C" void TextWindowLine_Clear(u8 *);
 extern "C" void TextWindow_ResetPlace(u8 *);
 #pragma cplusplus reset
-typedef struct W74b { u8 pad[0x74]; u32 pad0 : 31; u32 a : 1; } W74b;
-typedef struct W78a { u8 pad[0x78]; s32 a : 2; s32 rest : 30; } W78a;
-typedef struct W78b { u8 pad[0x78]; s32 pad0 : 4; s32 a : 2; s32 rest : 26; } W78b;
-typedef struct W68u { u8 pad[0x68]; u32 pad0 : 14; u32 a : 2; u32 b : 2; u32 rest : 14; } W68u;
-typedef struct W68s { u8 pad[0x68]; s32 pad0 : 18; s32 c : 2; s32 rest : 12; } W68s;
-typedef struct W6C { u8 pad[0x6C]; s32 pad0 : 24; s32 a : 2; s32 rest : 6; } W6C;
 extern f32 lbl_1_rodata_230FC[1];
-extern void MessageWindow_Create(void *);
 extern void Pane_Create(void *);
-extern s32 lbl_1_data_6DCE0[];
 #pragma cplusplus on
-class Del28276C {
-public:
-    virtual ~Del28276C();
-};
 class Del27FBFC {
 public:
     virtual ~Del27FBFC();
 };
 extern "C" void UpdateTask_End_4B1C(void *);
-class Unk28276C {
-public:
-    void *vtbl;
-    char pad[0x54C];
-    Del28276C *m_550;
-    Del28276C *m_554;
-    Del28276C *m_558;
-    Del28276C *m_55C;
-    Del28276C *m_560;
-};
-extern "C" void Pane_Destroy(void *, s32);
-extern "C" void MessageWindow_Destroy(void *, s32);
 #pragma cplusplus reset
-extern const f32 lbl_1_rodata_23118;
-extern const f32 lbl_1_rodata_2311C;
 extern void Pane_SetY(void *, f32);
-extern s32 lbl_1_data_724E0[2];
-extern s32 lbl_1_data_724E8[][4];
-extern s32 Picture_Load(void *, s32, s32);
-extern s32 CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
-void MiniMatch_CalcBounceSpeed(void);
-extern void MiniMatch_ResetFielder(void);
-extern void MiniMatch_ThrowBall(void);
-void MiniMatch_SetManPushedSpeed(u8 *p);
-extern void MiniMatch_MoveMan(u8 *);
-extern u8 Bases_IsPointOnBase(u8, f32, f32);
-extern void MiniMatch_ReachNextBase(void);
-int Bases_HasRunner(void);
-extern void MiniMatch_AnimateFielder(s32);
-extern void MiniMatch_ThrowPitch(void);
-extern void MiniMatch_InitPitchFlight(void);
-extern void MiniMatch_NextManState(u8 *);
-void MiniMatch_SetBatterBuntPose(void);
-void MiniMatch_SetBatterSwingPose(void);
-extern void MiniMatch_DecideSwing(void);
 extern void AcceptPrompt_SetVisible(void *, s32);
 extern void TextWindow_ClearLines(void *);
-extern s32 PlayerTable_GetSubPositionGrade(void *arg0);
 extern void *PlayerTable_GetSavedName(void *);
 extern const u8 lbl_1_rodata_230DC[];
 extern s32 colorBits281768[];
-extern u8 MiniMatch_IsRunnerSent(void);
-extern void MiniMatch_AdvanceRunner(void);
-extern void MiniMatch_AddRunnerProgress(u8 *);
-extern void MiniMatch_TakeRunnerProgress(u8 *);
-extern void fn_1_2909D4(void);
-extern void MiniMatch_AimAtNextBase(void);
-extern u8 MiniMatch_IsRunnerCalledBack(void);
-extern void MiniMatch_SendRunnerBack(void);
-extern const f32 lbl_1_rodata_23EE8;
-extern void Math_ScaleVec4(void *, f32, void *);
-extern void Math_AddVec4(void *, void *, void *);
-extern s32 lbl_1_data_729A0[];
-extern void Vec_Scale(void *, f32, void *);
-extern void Vec_Add(void *, void *, void *);
-extern u8 fn_1_AB514(u8 *);
-extern const f32 lbl_1_rodata_23C50[];
-extern const f32 lbl_1_rodata_240E0[];
-extern const f32 lbl_1_rodata_240E4;
-extern void *Vec_AddSelf(void *, void *);
-extern void *Vec_SubtractSelf(void *, void *);
-extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
-extern void Node3D_SetPosition(void *, f32 *);
-extern void Node3D_SetRotation(void *, void *);
-extern u8 Match_GetBattingPlayer(void);
-extern u8 fn_1_18A72C(void);
-extern u8 **lbl_1_bss_12068;
-extern f32 lbl_1_rodata_23D5C;
-extern u8 *gAtBat;
 #pragma cplusplus on
-class Obj2B9E48 {
-public:
-    virtual ~Obj2B9E48();
-    virtual void vf0(int);
-};
-class Obj2B9E48Owner {
-public:
-    virtual ~Obj2B9E48Owner();
-    virtual void vf0(int);
-    virtual void vf1(int);
-    char pad[0xF0 - 4];
-    Obj2B9E48 *m_F0;
-    char pad2[0xD70 - 0xF4];
-    Obj2B9E48 *m_D70;
-    char pad3[0xF60 - 0xD74];
-    u8 m_F60;
-};
-#pragma cplusplus reset
-extern void CreditsScreen_RemoveItem(void *, void *);
-extern const f32 lbl_1_rodata_233A0[];
-extern const f32 lbl_1_rodata_23490[];
-extern const f32 lbl_1_rodata_2334C[];
-extern f32 lbl_1_data_6E438[];
-extern void Math_GetDirVector(u16, f32 *, f32 *);
-extern u8 MiniMatch_GetFacingPicture(u16, u8);
-extern void MiniMatch_StepMovement(void *, void *, void *, void *, void *, void *, s32, u8);
-extern const f32 lbl_1_rodata_24238[];
-extern void Arrange_UnpackTeams(void);
-extern void SavedPlayers_UnpackAllToMatch(void);
-extern void MenuScreen_Build(void *);
-extern void fn_1_16070(void *, int);
-extern void fn_1_CC7C8(void *, int);
-extern void *fn_1_CC724(void *);
-extern void ControlMenu_BuildPanels(void *);
-extern void ControlMenu_UpdateConnected(void *, int);
-extern void ControlMenu_ShowOptions(void *, int);
-extern s32 SuccessMatch_GetOccasion(void);
-extern s32 MatchLoad_Get();
-extern void *PracticePitchingMenu_Create(void *);
-extern void *Scene_GetManager(void);
-extern s32 fn_1_DA32C(void *);
-extern void Scene_ShowBackground(void *);
-extern void PracticePitchingMenu_Build(void *);
-extern void LoadingSign_Show(s32);
-typedef struct VObjE { struct { u8 pad[0x40]; s32 (*f40)(void *, s32); s32 (*f44)(void); s32 (*f48)(void *, s32); } *vt; } VObjE;
-extern u8 *gGameState;
-extern s16 lbl_1_rodata_23500[];
-extern u8 lbl_1_data_6E3E8[];
-extern s32 Engine_GetPad(void);
-#pragma cplusplus on
-struct VObjF {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C();
-    virtual s32 vf40(s32 arg);
-    virtual void vf44();
-    virtual s32 vf48(s32 arg);
-};
-struct VObjG : VObjF { s32 pad[13]; s32 f38; };
 extern "C" {
-VObjF *PadManager_GetMergedPad(s32, s32);
 }
-#pragma cplusplus reset
-extern u8 fn_1_291B40();
-s32 Player_GetNightGameTrait();
-extern void PlayerTable_HasCarelessTrait(void);
-extern void PlayerTable_HasNaturalCutTrait(void);
-extern void PlayerTable_HasGyroballTrait(void);
-typedef struct Unk6F388 { s32 a, b, c; } Unk6F388;
-typedef struct Unk2AD54C {
-    u8 f0; u8 pad1[3];
-    s32 w0[2][5];
-    u8 b0[2][5];
-    u8 b1[2][5];
-    s32 w1[2][5];
-    u8 b2[2][5];
-    u8 b3[2][5];
-    s32 w2[2][5];
-} Unk2AD54C;
-#pragma cplusplus on
-struct VDelObj {
-    virtual void vf08(s32 arg);
-    virtual void vf0C();
-    virtual void vf10(s32 arg);
-};
 #pragma cplusplus reset
 #pragma cplusplus on
 struct VObj2809DC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 struct Hold2809DC { u8 pad[0xb4]; VObj2809DC *obj; };
 #pragma cplusplus reset
-typedef struct VObj2A8 { struct { u8 pad[8]; void (*f08)(struct VObj2A8 *, s32); void (*f0C)(void); void (*f10)(struct VObj2A8 *, s32); } *vt; } VObj2A8;
-typedef struct S2C23C8 { s32 a, b, c; f32 d, e; } S2C23C8;
-extern void *Engine_GetSound(void);
-extern s32 Random_GetRange(s32, s32);
-extern f64 sqrt(f64);
-extern void Sound_PlayMusic(void *, s32, s32);
-extern void fn_1_E4D1C(void *);
 extern void *Memory_NewInHeap(s32, s32);
 extern void *Task_Start(void *, void *, s32);
-typedef struct Bits297E7C {
-    u32 a : 3;
-    u32 pad1 : 6;
-    u32 b : 2;
-    u32 c : 2;
-    u32 pad2 : 12;
-    u32 d : 1;
-    u32 pad3 : 1;
-    u32 e : 2;
-    u32 pad4 : 3;
-} Bits297E7C;
-extern void *PracticeCourseMenu_Create(void *);
-typedef struct VObj2AB81C { struct { u8 pad[0x10]; void (*f10)(struct VObj2AB81C *); void (*f10v)(void); } *vt; } VObj2AB81C;
-extern void *CommentaryTask_Get(void);
-extern void CommentaryTask_UpdateBigMoment(void *);
-extern void CommentaryTask_ResetBatter(void *);
-extern void CommentaryTask_CallNewBatter(void *);
-extern void Announcer_CallNewBatter(void *);
-extern s32 CommentaryTask_GetFramesLeft(void *);
-extern void Fade_CoverWith(s32, s32, s32, s32);
-extern void SideChangeScene_StopSounds(void *);
-extern void *Scene_GetCamera(void *, s32);
-extern void SideChangeCamera_Apply(void *, void *);
-extern void *Stadium_Get(void);
-extern void CameraDirector_UseCamera(void *, void *);
-extern void FieldScene_RequestFiles(void *);
-extern void FileList_AddFile(void *, s32);
-extern void FileList_SetLoading(void *, s32);
-extern void ModelSet_Destroy(void *, s32);
-extern void UpdateTask_Destroy(void *, s32);
 extern void Memory_Delete(void *);
-extern void MenuScreen_Destroy(void *, int);
-extern s32 ListCursor_GetIndex(void *);
-extern void PracticePitcherMenu_RefreshPitchIcons(void *, s32);
-extern s32 ListCursor_GetCount(void *);
-extern s32 ListCursor_GetVisibleRows(void *);
-extern void ScrollBar_SetPosition(void *, s32, s32);
-extern void PlayerCard_SetPlayer(void *, s32);
-extern void Screen_ClearHelpBar(void *);
-extern void Screen_AddHelpItem(void *, s32);
-extern void Screen_AddHelpButtonPicture(void *, s32, s32);
-extern void Screen_AddHelpButton(void *, s32, s32);
-extern void Screen_FinishHelpBar(void *);
-extern void (*lbl_1_data_6E324[3])(void);
-
-extern void (*lbl_1_data_6E298[])(void);
-
-extern void (*lbl_1_data_6E28C[])(void);
-
-typedef struct Bits4C { u32 pad0 : 16; u32 lo3 : 3; u32 mid6 : 6; u32 rest : 7; } Bits4C;
-typedef struct Bits54 { u32 hi12 : 12; u32 rest : 20; } Bits54;
-typedef struct Bits80 { u32 pad0 : 5; u32 b5 : 1; u32 pad6 : 3; u32 f9 : 4; u32 b13 : 1; u32 pad14 : 6; u32 year : 11; u32 b31 : 1; } Bits80;
-typedef struct Bits50x { u8 pad[0x50]; u32 pad0 : 5; u32 f8 : 8; u32 rest : 19; } Bits50x;
-typedef struct Bits54x { u8 pad[0x54]; u32 pad0 : 20; u32 f3 : 3; u32 rest : 9; } Bits54x;
-typedef struct Bits54y { u8 pad[0x54]; u32 pad0 : 23; u32 f4 : 4; u32 rest : 5; } Bits54y;
-typedef struct Bits54z { u8 pad[0x54]; u32 pad0 : 27; u32 f4 : 4; u32 rest : 1; } Bits54z;
-#pragma cplusplus on
-class Unk2C2D7C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50();
-    virtual void vf54();
-    char pad4[0x2F0 - 4];
-    s32 unk2F0;
-    char pad2F4[0xF60 - 0x2F4];
-    u8 unkF60;
-};
-struct VObj2A903C {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual s32 vf1C(u8);
-};
-#pragma cplusplus reset
-extern u8 lbl_1_data_6F168[224];
-extern void MenuScreen_Create(void *);
-extern void *PracticeTeamMenu_Create(void *);
-extern s32 (*gAbilityGradeTestsById[17])(void *, s32);
-extern int (*gAbilityTestsById[114])(void *);
-
-extern s32 (*gAbilityGradesById[17])(void *);
-
-extern void (*lbl_1_data_6E3D0[4])(void);
-
-extern void (*lbl_1_data_6E318[3])(void);
-
-extern void (*lbl_1_data_6E3C0[4])(void);
-
-extern void (*lbl_1_data_6E3B0[4])(void);
-
-extern void (*lbl_1_data_6E3A0[4])(void);
-
-
-typedef struct Unk2C3F2C {
-    s32 unk0;
-    s32 unk4;
-} Unk2C3F2C;
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -628,43 +157,8 @@ typedef struct Unk28FA58 {
 } Unk28FA58;
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
-typedef struct S28C4E4 { u8 pad[0x208]; f32 f[9]; u8 pad2[0x97]; s8 c; s8 d; } S28C4E4;
 
-s32 Injury_AreChecksOff(void);
-u8 Injury_FindFielderByMark(int);
-u8 Injury_FindRunnerByMark(int);
-u8 Injury_BatterHasMark(int);
 int Match_IsSeasonMode(void);
-int Match_IsLeagueMode(void);
-int QuickPlay_IsShown(void);
-void MiniMatch_ShowCall(int, int);
-void Math_SinFloat(void);
-extern f32 Math_CosFloat(f32);
-void *fn_1_B9BD0(void *);
-void Anim_SetMotion(void *, int, void *, int, int);
-void Anim_SetMirrored(void *, int);
-void Anim_UpdateBlend(void *, int);
-void MenuBatterModel_PlaceBat(void *);
-int CreditsDaylight_GetHour(void *);
-void MiniMatch_AddFielderMark(int, int);
-void MiniMatch_SetBatterHurtPose(void);
-void MiniMatch_AnimateRunner(int);
-int Bases_CountOccupied(void);
-void Match_LogResult(int, int);
-void PitchLog_SetResult(int);
-void Bases_AdvanceForced(void);
-void Match_FinishPlay(void);
-extern f32 Math_GetAbsolute(f32);
-extern f32 Math_GetDistance(f32, f32, f32, f32);
-extern f32 MiniMatch_GetPitchSideBreak(void);
-extern u8 Player_GetThrowingHand(void *);
-extern s8 Player_GetOwnPitchSideBreak(void *);
-extern f32 Math_ClampFloat(f32, f32, f32);
-extern const f32 lbl_1_rodata_231A8_t[];
-extern void Math_GetDirVector(u16, f32 *, f32 *);
-typedef struct { u8 b0; u8 pad[0x17]; } Slot18_290D50;
-typedef struct { u8 x; u8 y; u8 pad1[0x6E]; } Slot70_290D50;
-extern u8 *gMiniMatch;
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
@@ -672,53 +166,13 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
 }
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
-extern void *Season_GetCalendar(void);
-extern int Season_IsRegularSeason(void *);
-extern int fn_1_C4044(void);
-extern int fn_1_3F1650(int, int);
-extern void (*lbl_1_data_6E280[])(void);
-
-extern void (*lbl_1_data_6E368[10])(void);
-extern void (*lbl_1_data_6E390[4])(void);
-void MiniMatch_OrderRunner(Unk28FA58Elem *);
-void MiniMatch_UpdateBatter(void);
-void MiniMatch_UpdateRunner(void);
-void MiniMatch_SetManMovement(Unk28FA58Elem *, u32);
-
-typedef struct Unk29DADCVTable {
-    u8 pad0[0x10];
-    void (*unk10)(void *, s32);
-} Unk29DADCVTable;
-
-typedef struct Unk29DADCObj {
-    Unk29DADCVTable *vtable;
-} Unk29DADCObj;
-
-typedef struct Unk29DF5C {
-    u8 pad0[0x2CC0];
-    u8 unk2CC0[0xE0];
-    u8 unk2DA0[0x2E8];
-    u8 unk3088[0x24];
-    Unk29DADCObj *unk30AC;
-    u8 pad30B0[0x56AC - 0x30B0];
-    s32 unk56AC;
-} Unk29DF5C;
 
 typedef struct Vec12 { s32 x, y, z; } Vec12;
 void TextWindow_RunStep(void *);
 float Engine_GetFrameTime(void);
 
 void* Engine_GetGraphics(void);
-void Player_HasPullHitterTrait(void *arg0, void *arg1);
-void Player_HasBarehandTrait(void *arg0, void *arg1);
-void Player_HasPivotManTrait(void *arg0, void *arg1);
-u32 PlayerTable_HasPoorSetPositionTrait(void *arg0);
 extern f32 Graphics_GetFrameTime(void*);
-void *memset(void *, int, unsigned long);
-extern s32 __ptmf_test(void *);
-extern void __ptmf_scall();
 #pragma cplusplus on
 struct Ptmf27FB88 {
     u8 pad[0xA8];
@@ -1008,8 +462,6 @@ extern "C" void TextWindow_Build(void *self_) {
 #undef U32
 #pragma cplusplus reset
 
-
-
 u8 *TextWindowLine_Create(u8 *arg0) {
     *(s32 *)arg0 = 0;
     arg0[4] = 0;
@@ -1205,7 +657,6 @@ extern "C" void TextWindow_StepType(void *self_) {
 #undef ITEM
 #pragma cplusplus reset
 
-
 f32 TextWindow_GetSpeed(u8 *arg0, s32 arg1) {
     if (arg1 == 4) {
         return 60.0f * (f32)(*(u8 *)(arg0 + 0x20000 - 0x57C4) * 0x31 - 1);
@@ -1383,7 +834,6 @@ void TextWindow_SetText(S280318 *self, u16 *src, s32 cur, u8 mode, s32 force) {
     ((void (*)(void *, s32))TextWindow_SetState)(self, 1);
 }
 #pragma dont_inline reset
-
 
 s32 TextWindow_IsInState(void *arg0, s32 arg1) { return *(s32 *)((u8 *)arg0 + 0xEC) == arg1; }
 
@@ -1846,7 +1296,6 @@ void TextWindow_ShowWaitMark(void *p_, s32 unused1) {
 }
 #pragma opt_propagation reset
 
-
 s32 TextWindow_DrawCode(void) { return 0; }
 
 s32 TextWindow_ReadCode(void) { return 0; }
@@ -1912,10 +1361,8 @@ void *TextWindow_GetPlayerName(void *arg0, void *arg1) {
     return PlayerTable_GetSavedName(arg1);
 }
 
-
 extern u32 *Player_GetConditionData(u32);
 extern u8 Condition_GetInjuryType(u32 *);
-extern void PawaCode_GetText(const void *, s32);
 void *TextWindow_GetInjuryName(void *arg0, u32 arg1) {
     s32 n;
     if (arg1 == 0) {
@@ -2049,7 +1496,6 @@ void TextWindow_WriteOrdinal(u8 *p, u32 n, s32 *c) {
 }
 #pragma function_align reset
 
-
 void TextWindow_WriteMonth(u8 *arg0, s32 arg1, s32 *arg2) {
     TextWindow_SetColor(arg0, 0xD02D);
     if ((u32)(arg1 - 1) > 0xB) {
@@ -2158,7 +1604,6 @@ u16 * Text_FormatNumber(u32 n_) {
 #pragma use_lmw_stmw reset
 #pragma function_align reset
 
-
 u16 *Text_AppendLetters(u16 *dst, u16 *src, s32 cnt) {
     s32 n = Text_GetEndLength(dst);
     while (*src != 0xFFFF) {
@@ -2223,7 +1668,6 @@ void TextWindow_WriteAverage(void *arg0, u32 pos, s32 width, u32 value, s32 *idx
 #undef self
 #undef S
 #pragma opt_loop_invariants reset
-
 
 void TextWindow_WriteEarnedRunAverage(u8 *arg0, u32 arg1, s32 *arg2) {
     extern void TextWindow_WriteHundredths(u8 *, s32, u32, s32 *);
@@ -2299,7 +1743,6 @@ void TextWindow_WriteHundredths(u8 *p, s32 n, u32 num, s32 *idx) {
 #pragma opt_dead_assignments reset
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
-
 
 void TextWindow_SetWaiting(void *arg0, u8 arg1) {
     TextWindow_ShowWaitMark(arg0, arg1);

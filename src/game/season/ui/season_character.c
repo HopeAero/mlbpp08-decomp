@@ -120,8 +120,6 @@ void *memset(void *, int, unsigned long);
 
 extern void Pane_SetPosXY(void *, f32, f32);
 extern void Picture_Create(void *);
-extern void Memory_Delete(void *);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 struct ObjVtC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -145,7 +143,6 @@ void *Picture_Destroy(void *, int);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -155,10 +152,6 @@ void *Picture_Destroy(void *, int);
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-
-extern void *memset(void *, int, unsigned long);
-
 
 #pragma cplusplus on
 
@@ -170,9 +163,7 @@ extern void *memset(void *, int, unsigned long);
 #pragma function_align reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 
@@ -187,11 +178,9 @@ extern void *memset(void *, int, unsigned long);
 #pragma inline_depth reset
 #pragma use_lmw_stmw on
 
-
 #pragma inline_depth(0)
 
 #pragma inline_depth(1000)
-
 
 #pragma use_lmw_stmw on
 
@@ -203,22 +192,17 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma scheduling reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -227,7 +211,6 @@ extern void *memset(void *, int, unsigned long);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -235,27 +218,22 @@ extern void *memset(void *, int, unsigned long);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma inline_depth(8)
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 extern void *SurfBuilder_Create(s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 
-
 extern void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -263,7 +241,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 
 extern void *BattedBallTab_Create(void *, s32);
 extern void *lbl_1_data_1459A0[];
-extern void *Pane_Create(void *);
 #pragma cplusplus on
 struct V53B21C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); };
 static inline void V53B21C_call3C(void *p) { ((V53B21C *)p)->vf3C(); }
@@ -283,7 +260,6 @@ void BattedBallTab_SetCount(u8 *, s32);
 #pragma cplusplus on
 
 extern "C" void Pane_SetPos(void *, void *);
-
 
 #pragma use_lmw_stmw off
 #pragma ppc_iro_level 1
@@ -313,8 +289,6 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 struct R53AB10 { u8 pad[0xC]; s16 x; s16 y; };
-extern "C" R53AB10 *Picture_ResolveData(s32, s32);
-
 
 #pragma cplusplus reset
 
@@ -366,7 +340,6 @@ void *BattedBallTab_New(void *arg0, s32 arg1) {
 }
 
 extern void *BattedBallTab_Create(void *, s32);
-extern void *lbl_1_data_1459A0[];
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
@@ -385,7 +358,6 @@ extern void Pane_SetRoot(void *, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void NumberText_SetSpacing(void *, s32);
 extern void *BattedBallTab_Create(void *, s32);
-extern void *lbl_1_data_1459A0[];
 void BattedBallTab_SetCount(u8 *arg0, s32 arg1) {
     NumberText_SetValue(*(void **)(arg0 + 0x1E4), arg1, 1, 0);
 }
@@ -412,7 +384,6 @@ void BattedBallTab_BuildPicture(void *self_) {
     Picture_SetData(self + 0xE0, SurfBuilder_Build(*(void **)(self + 0x1E0), 1));
 }
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 extern void PackedPlayer_GetArmStrength(void);
@@ -640,7 +611,6 @@ void* SeasonGradeIcon_Create(void* arg0) {
 #pragma dont_inline reset
 
 extern void GradeIcon_Destroy(void *, int);
-extern void Memory_Delete(void *);
 s32 SeasonGradeIcon_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         GradeIcon_Destroy((void *)arg0, 0);
@@ -674,7 +644,6 @@ u8 *fn_1_53BA24(u8 *arg0) {
 #pragma cplusplus on
 extern "C" s32 SeasonGradeIcon_IsLoweredByInjury(void *, void *, s32);
 extern "C" void GradeIcon_ShowPlayerValue(void *, void *, s32);
-extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma use_lmw_stmw on
 extern "C" s32 SeasonGradeIcon_ShowPlayerValue(void *arg0, void *arg1, Tgt53BA2C *arg2, s32 arg3, void *arg4) {
@@ -821,7 +790,6 @@ void *AbilityChoiceList_Create(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void *lbl_1_data_145A5C[];
 int ListCursor_Destroy(void *, s32);
 void ScrollList_Destroy(void *, s32);
 #pragma cplusplus on
@@ -1034,7 +1002,6 @@ extern "C" void AbilityChoiceList_BuildRows(void *self_) {
 #pragma ppc_iro_level reset
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 Unk53C6Obj *SeasonMovingCharacter_Create(Unk53C6Obj *arg0) {
     SeasonCharacter_Create(arg0);
@@ -1174,19 +1141,13 @@ extern "C" void SeasonMovingCharacter_SlideToPlaceFast(void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 
-
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
@@ -1200,23 +1161,15 @@ extern void Screen_AttachNode(void *, void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
-
-extern void *Roster_GetSlot(void *, s32);
-
 
 #pragma cplusplus on
 extern "C" u16 PlayerScoreEntry_GetPlayerId(void *p);
@@ -1226,13 +1179,10 @@ extern "C" void *PlayerScoreList_GetEntry(u8 *arg0, u32 arg1);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 u16 PlayerScoreEntry_GetPlayerId(void *p);
 u16 PlayerScoreEntry_GetPlayerId(void *p);
-
 
 void *PlayerScoreList_GetEntry(u8 *arg0, u32 arg1);
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -1258,7 +1208,6 @@ s32 lbl_1_data_145A50[3] = { 0x400001dc, 0x400001e0, 0x400001e4 };
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 #pragma ppc_iro_level 1
 #pragma cplusplus on
@@ -1269,7 +1218,6 @@ s32 lbl_1_data_145A50[3] = { 0x400001dc, 0x400001e0, 0x400001e4 };
 #pragma ppc_iro_level reset
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 #pragma cplusplus on
 
@@ -1285,35 +1233,26 @@ s32 lbl_1_data_145A50[3] = { 0x400001dc, 0x400001e0, 0x400001e4 };
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
-
-extern void *Pane_Create(void *);
-
 
 #pragma cplusplus on
 
 extern "C" {
 
-
 #pragma cplusplus reset
 #pragma cplusplus on
 
-
 }
 #pragma cplusplus reset
-
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -1332,7 +1271,6 @@ extern "C" void *SeasonCharacter_Destroy(void *arg0, s32 arg1);
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline off
 
 extern "C" void SeasonCharacter_Build(void *arg0);
@@ -1341,15 +1279,12 @@ extern "C" void SeasonCharacter_Build(void *arg0);
 #pragma cplusplus reset
 s32 SeasonCharacter_GetBody(void *arg0);
 
-
 #pragma cplusplus on
 extern void Pane_Draw(void *);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline off
-
 
 #pragma cplusplus reset
 

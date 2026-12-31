@@ -1,10 +1,6 @@
 /* Functions from 0x8001D980 to 0x8001F670, found by decomp-toolkit. */
 #include "common.h"
 
-typedef struct DE2C_Rect { s32 x; s32 y; s32 w; s32 h; } DE2C_Rect;
-typedef struct DE2C_Entry { u8 unk0[4]; s16 x; s16 y; s16 w; s16 h; u8 unkC[0x10]; } DE2C_Entry;
-typedef struct DE2C_Owner { u8 unk0[0x10]; s16 w; s16 h; u8 unk14[2]; u16 count; DE2C_Entry *entries; } DE2C_Owner;
-
 #pragma cplusplus on
 class Unk8001CA24Ref {
 public:
@@ -14,7 +10,6 @@ public:
 };
 struct Unk8001CA24Owner { char pad[0xE8]; Unk8001CA24Ref *slot; };
 extern "C" Unk8001CA24Ref *RenderState_GetOverlay(void);
-extern "C" const f32 lbl_8031BB90;
 typedef struct Unk8001E254Flags {
     u8 bit7 : 1;
     u8 bit6 : 1;
@@ -151,14 +146,10 @@ static inline void *LoadPalList(s32 heap, s32 data)
 extern u8 gPictureTypeId[4];
 extern void *lbl_80146A88[];
 extern s32 gPictureCount;
-extern f32 lbl_8031BBA0;
 void Pane_Create(void *);
 void Pane_Destroy(void *, int);
 void Memory_Delete(void *);
 int Pane_TryCast(int, void *, int *);
-void *FileData_GetAddress(s32, s32);
-void *FileData_LoadPalette(s32, s32);
-void *FileData_LoadTexture(s32, s32);
 #pragma use_lmw_stmw on
 void *Picture_ResolveData(s32 arg0, s32 arg1) {
     u8 *obj = FileData_GetAddress(arg0, arg1);
@@ -284,7 +275,6 @@ extern "C" Rect_8001DC04 Picture_FindPartRect(s32 heap, s32 data, u32 index) {
 }
 #pragma cplusplus reset
 #pragma pop
-
 
 #pragma push
 typedef struct { u8 pad[4]; s16 x, y, w, h; u8 pad2[0x10]; } Part_8001DE2C;
@@ -670,7 +660,6 @@ extern "C" Rect_8001E6BC Picture_GetLocalRect(const Sprite_8001E6BC *self) {
 }
 #pragma pop
 
-
 #pragma cplusplus on
 extern "C" void Picture_SetRenderState(Unk8001CA24Owner *arg0, Unk8001CA24Ref *arg1) {
     if (arg1 != 0) {
@@ -748,7 +737,6 @@ void Pane_SetScissor(void *);
 void Mtx_GetRotationOnly(void *, void *);
 s32 memcmp(void *, void *, u32);
 void *Gfx_GetTextures(void *);
-s32 Texture_IsBadPalette(void *);
 void TexSet_Reset(void *);
 void TexSet_InvalidateAll_80053918(void *, void *);
 void TexSet_LoadPalette(void *, void *, s32);

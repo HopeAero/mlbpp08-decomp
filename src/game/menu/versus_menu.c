@@ -46,7 +46,6 @@ extern void SlideGroup_AddFullScreen(void *, void *);
 extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 extern void fn_1_DA8C8(void);
 
-
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -59,31 +58,23 @@ extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 extern u8 *gGameState;
 
-
 void* Scene_GetManager(void);
 extern void Memory_Delete(void *);
 void Scene_SetFiles(void *, void *, s32);
 extern void StepState_Create(void *);
 extern void StepState_Set(void *, s32);
 
-
 extern void *Picture_Create(void);
 extern void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, void *);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-extern u8 *gGameState;
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -93,49 +84,47 @@ extern u8 *gGameState;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma inline_depth(reset)
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
 
 #pragma optimize_for_size off
 
 #pragma optimize_for_size reset
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma dont_inline reset
 
@@ -147,40 +136,21 @@ extern void Sound_PlayEffect(void *, s32);
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-void* Engine_GetSound(void);
-void Sound_PlayEffect(void*, s32);
 
 #pragma inline_depth(0)
 
 #pragma inline_depth(smart)
 
-
 #pragma opt_strength_reduction off
 
 #pragma opt_strength_reduction reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma function_align 4
 
@@ -189,7 +159,6 @@ void Sound_PlayEffect(void*, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern int Screen_SetState();
 
@@ -202,9 +171,7 @@ s32 ProfileRecord_GetSlot(void *);
 
 #pragma dont_inline reset
 
-
 extern void __construct_array(void *, void *, void *, s32, s32);
-
 
 #pragma cplusplus on
 struct PtmfHolder714A14;
@@ -223,7 +190,6 @@ struct PtmfHolder714A14 {
 extern s32 Engine_GetPad(void);
 extern void **PadManager_GetGcPad(s32, s32);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -232,12 +198,6 @@ extern void **PadManager_GetGcPad(s32, s32);
 
 #pragma use_lmw_stmw reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -245,33 +205,6 @@ extern void **PadManager_GetGcPad(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-extern s32 Pane_SetPosXY(void*);
-
 
 #pragma dont_inline on
 
@@ -281,16 +214,33 @@ extern s32 Pane_SetPosXY(void*);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -306,21 +256,14 @@ extern s32 Pane_SetPosXY(void*);
 
 #pragma inline_depth(reset)
 
-
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus reset
 
-
-extern void __construct_array(void *, void *, void *, s32, s32);
-
-
 #pragma opt_unroll_loops off
 
 #pragma opt_unroll_loops reset
-extern void Memory_Delete(void *);
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -328,9 +271,7 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 extern void MenuScreen_Build(void *);
-
 
 typedef struct Slot758954 { u8 b[0x6C]; } Slot758954;
 typedef struct Txt758954 { u8 b[0x100]; } Txt758954;
@@ -496,10 +437,7 @@ public:
 #define OBJ758954_AT(self, off) ((Obj758954 *)((u32)(self) + (off)))
 #define SLOT758954_AT(self, off) ((Slot758954 *)((u32)(self)->slot + (off)))
 
-
-extern void Memory_Delete(void*);
 #pragma scheduling on
-
 
 #pragma scheduling reset
 extern const s32 lbl_1_rodata_4D3E8[3];
@@ -658,7 +596,6 @@ extern "C" void Quad_Destroy(void *, s32);
 extern "C" void SlideGroup_Destroy(void *, s32);
 extern "C" void StepState_Destroy(void *, s32);
 extern "C" void MenuScreen_Destroy(void *, s32);
-extern "C" void __destroy_arr(void *, void *, s32, s32);
 /* Destructor: frees every part, then the members from the last to the first. */
 extern "C" void *VersusMenu_Destroy(S758EAC *self, s32 arg1) {
     O758 *none;
@@ -1362,7 +1299,6 @@ public:
     virtual void vf38(); virtual void vf3C(); virtual void vf40(void *); virtual void vf44(s32);
 };
 #pragma cplusplus reset
-extern s16 *Layout_GetPlace(s32 id, s32 key);
 extern void Screen_AddTitle(void *obj, s32, s32);
 extern void *HelpBox_New(void *obj, s32, s32);
 extern void HelpBox_SetLines(void *obj, s32);
@@ -1377,17 +1313,12 @@ extern void Screen_AddHelpItem(void *obj, s32);
 extern void Screen_AddHelpButton(void *obj, s32, s32);
 extern s32 lbl_1_rodata_14CE8;
 extern void *Label_Add(void *, s32, u16);
-extern void *ProfileTable_GetSideRecord(s32);
-extern void *ProfileTable_GetRecord(s32);
-extern void *ProfileRecord_GetName(void *);
 extern void *CursorFrame_New(void *, s32);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern void *ControllerPrompt_New(void *);
 extern s16 *Layout_GetArea(s32, s32);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
 extern void *Engine_GetRootNode(void);
-extern void Pane_SetY(void *, f32);
-extern void Pane_SetX(void *, f32);
 extern void Pane_SetZ(void *, f32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern void ScrollBar_SetPos(void *, f32, f32);

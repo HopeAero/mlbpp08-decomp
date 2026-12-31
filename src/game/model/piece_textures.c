@@ -1,25 +1,6 @@
 /* Functions from 0x00158E04 to 0x00166398 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-typedef struct { char pad[0x194]; int arr[3]; int idx; } Fn15B400S;
-typedef struct { char pad[0x180]; short s; char pad2[0x12]; int arr[3]; int idx; } Fn15B81CS;
-
-typedef struct { char pad[0x18c]; u16 s; char pad2[6]; int arr[3]; int idx; } Fn15C04CS;
-extern s32 MiiSlot_IsReady(void);
-extern s32 MiiSlot_IsEmpty(s32);
-extern void MiiTeams_AddMii(void *, s32);
-extern void *Mii_GetManager(void);
-extern s32 Mii_IsInConsole(void *, u16);
-extern u16 fn_1_DBBC0(void *);
-extern s32 Mii_GetSlot(void *, s32);
-
-typedef struct { s32 a, b, c; } V3_159DC8;
-typedef struct { V3_159DC8 v; s32 pad; V3_159DC8 w; s32 pad2[7]; } Pair_159DC8;
-extern s8 lbl_1_bss_8A84;
-extern V3_159DC8 lbl_1_data_25938;
-extern V3_159DC8 lbl_1_data_25944;
-extern Pair_159DC8 lbl_1_data_25958;
-typedef struct { u8 pad0[0x190]; s32 unk190; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk159DC8;
 #pragma cplusplus on
 class SeqOwner159 { public: u8 pad0; };
 typedef void (SeqOwner159::*SeqOwnerFn159)();
@@ -327,7 +308,6 @@ void PieceTextures_AfterDraw(s32 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-
 void fn_1_1595C8(void) {
 }
 
@@ -434,9 +414,6 @@ void TextureSwap_Apply(u8 *arg0, u32 *arg1, u32 *arg2) {
 }
 #pragma function_align reset
 void fn_1_159874(void) {}
-
-void* MiiTeams_GetBuilder(void);
-extern void* gMiiTeamsBuilder[];
 
 void *lbl_1_data_258E0[6] = {
     0, 0, (void *)PieceTextures_Destroy, (void *)PieceTextures_Apply, (void *)PieceTextures_AfterDraw,

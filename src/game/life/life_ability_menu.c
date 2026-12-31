@@ -1,136 +1,26 @@
 /* Functions from 0x0040D888 to 0x00417960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-typedef struct { u8 a; u8 b; } Pair29E20;
-extern void *lbl_1_data_134328[];
-void Player_Create(void *);
 #pragma cplusplus on
-struct D6A40_Del {
-    virtual ~D6A40_Del();
-};
-struct D890C_Holder {
-    D6A40_Del *object;
-};
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-struct VObj415024 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void fn_1_14348(void *);
 extern "C" void SeasonScreen_Refresh(void *);
-extern "C" void *LifePastFile_Get(void);
-extern "C" void LifePastFile_StartLoad(void *, s32);
-extern "C" void LifePastFile_Forget(void);
 extern "C" void fn_1_E4D1C(void *);
-struct VObj4129D4 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(f32, f32);
-};
-class Obj2C44 {
-public:
-    virtual ~Obj2C44();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-struct VObjC0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(s32, s32);
-};
-struct VObj3474C {
-    virtual void vf08(); virtual void vf0C();
-    virtual s32 vf10(s32);
-};
-extern "C" VObj3474C *Season_GetMode(void);
-struct VObj412AB8 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(void *);
-};
-extern "C" VObj412AB8 *PlayerPlate_New(void *, s32);
-extern "C" Obj2C44 *Picture_AddEmpty(void *);
-extern "C" void Picture_Load(void *, s32, u32);
 #pragma cplusplus reset
-extern s32 lbl_1_data_134650[2];
-extern u8 ranges412324[];
-extern f32 lbl_1_rodata_29F5C;
-extern f32 lbl_1_rodata_29F60;
-extern void CursorFrame_SetSize(void *, f32, f32);
-extern void CursorFrame_SetStill(void *, s32);
-typedef struct { u32 w[0x1A35]; } Cp68D4;
-typedef struct { u32 w[0xD57]; } Cp355C;
-typedef struct { u32 w[0x2C]; } Cp2C;
-typedef struct { u32 a; u8 b, c; } CpTail;
-typedef struct { u32 w[4]; } Bits4;
-void PlayerCard_SetInputLocked(void *, s32);
-void *Life_GetNewPlayer(void);
-void Player_Pack(void *, void *);
-u16 Player_GetId(void *);
-void Life_SetPlayerId(u16);
 u16 Life_GetPlayerId(void);
-void Player_GetTeam(u16);
-void Season_SetUserTeam(void);
-void LifeRealPlayerMenu_BuildParts(void *);
-void LifeRealPlayerMenu_ShowTeam(void *);
-s32 fn_1_DA32C(void *);
-void Scene_ShowBackground(void *);
 void SeasonScreen_Build(void *);
 void SeasonScreen_Create(void *);
 void SeasonScreen_Init(void);
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
-void Pane_Create(void *);
-void Pane_Destroy(void *, s32);
-void __construct_array(void *, void *, void *, s32, s32);
-void __destroy_arr(void *, void *, s32, s32);
-extern u8 lbl_1_data_134238[240];
 void *LifeAbilityMenu_Create(void *);
 extern void* Memory_New(u32);
 extern void Task_Start(void*, void*, s32);
-void LifePastFile_Open(void *, s32);
-void LifeAlbumMenu_SetState(void *, s32);
-M2C_UNK LifeAlbumMenu_BuildParts(void *);
-void *LifeSceneQueue_Get(void);
-s32 Life_PopNextScene(void *);
-s32 *Life_GetFamilyMember(s32 id);
-void Screen_AddHelpItem(void *, s32);
-void Screen_AddHelpButton(void *, s32, s32);
-void LifeFamilyNameMenu_Release(void);
 void *Screen_GetLayer(void *, s32);
-void *SeasonTeamPicker_New(void *, void *, s32);
-void SeasonTeamPicker_AddAllTeams(void);
-extern u8 lbl_1_data_134428[256];
-extern void LifeFamilyNameMenu_Create(void*);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 extern void SeasonScreen_Destroy(void *, int);
 extern void Memory_Delete(void *);
-extern void *Player_Destroy(void *, s32);
 void *Engine_GetSound(void);
-struct Rod29D90Ent { s32 unk0; s32 unk4; s32 unk8; };
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
-struct Rod29C10Ent { u32 unk0; u32 unk4; };
-extern const u32 abilityLabels412324;
-void LifeSkillGrid_NextPlace(f32 *arg0, u8 arg1, f32 *arg2, u8 *arg3, u8 *arg4, f32 arg5, f32 arg6);
-void Math_ClearVec4(void *);
 void Sound_PlayEffect(void *, s32);
-void Layout_LoadPoint(void *, s32, s32);
-void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 void *CursorFrame_New(void *, s32);
 void Pane_SetRoot(void *, s32);
 void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
@@ -143,23 +33,10 @@ extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-void LifeSkillMenu_MoveCursor(u8 *);
-void LifeSkillMenu_Accept(void *);
-void *LifeSkillMenu_Create(void *);
-void Screen_AttachNode(void *, void *);
 void Pane_SetPosXY(void *, f32, f32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-u8 Life_GetRankPoints(void);
-u8 *LifeSkillMenu_GetRankRow(u32 arg0);
-void LifeSkillMenu_DrawRankLetter(u8 *arg0, s32 *arg1);
-void LifeSkillMenu_DrawRankMark(void *arg0, s32 arg1);
-void LifeSkillMenu_DrawSkillNames(void *);
-void LifeSkillMenu_DrawSkillLevels(void *);
 void *PositionBadge_New(void *);
 s32 PackedPlayer_GetMainPosition(void *);
 void PositionBadge_SetPosition(void *, u8);
-struct Rod16_29DB8 { s32 a, b, c, d; };
-extern struct Rod16_29DB8 lbl_1_rodata_29DB8;
 /* Creates the screen with all the abilities of the MLB Life player. */
 void *LifeAbilityMenu_New(void *arg0) {
     void *p = Memory_New(0x3020);
@@ -644,9 +521,7 @@ extern "C" void LifeAbilityMenu_Release(Scene_40D8E8 *self) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 void SeasonScreen_Refresh(void *);
-void fn_1_17308(void *);
 void Screen_AddTitle(void *, s32, u32);
 void *Life_GetPlayerRecord(void);
 void *LifeAbilityMenu_Create(void *);
@@ -1269,14 +1144,6 @@ extern "C" void LifeAbilityMenu_ShowPlateProgress(Scene_40D8E8 *self) {
 #pragma function_align reset
 #pragma cplusplus reset
 
-
-
-
-
-
-
-
-
 /* Gives the experience gained in a special ability. */
 u16 AbilityExp_GetSpecial(u8* arg0, s32 arg1) {
     return ((u16*)(arg0 + 0x14))[arg1];
@@ -1551,7 +1418,6 @@ extern "C" s32 Player_GetAbilityPlate(void *player, s32 skill) {
 }
 #pragma cplusplus reset
 
-
 /* Keeps a number between a lowest and a highest value. */
 int AbilityPlate_ClampLevel(int lo, int hi, int v) {
     return AbilityPlate_MaxLevel(AbilityPlate_MinLevel(v, hi), lo);
@@ -1566,9 +1432,6 @@ int AbilityPlate_MinLevel(int a, int b) {
     return b;
 }
 
-extern void* Memory_New(u32);
-extern void* LifeAbilityHistoryMenu_Create(void*);
-extern void Task_Start(void*, void*, s32);
 int AbilityPlate_MaxLevel(int a, int b);
 /* Gives the larger of two numbers. */
 int AbilityPlate_MaxLevel(int a, int b) {
@@ -1586,7 +1449,6 @@ int AbilityPlate_MaxLevel(int a, int b) {
 #pragma optimization_level 3
 #pragma dont_inline on
 #pragma opt_optimizecontrolflow off
-extern "C" s32 LifeAbilityPlate_SetGauge(...);
 #pragma legacy_struct_alignment on
 extern "C" {
 void LifeAbilityPlate_ShowPitch(void *, u8, u8, s32, s32);
@@ -1661,7 +1523,6 @@ extern "C" void LifeAbilityMenu_BuildPitchBars(Scene_40D8E8 * self) {
 #pragma opt_strength_reduction reset
 #pragma opt_loop_invariants reset
 #pragma dont_inline reset
-
 
 void *lbl_1_data_133E58[78] = {
     0, 0, (void *)LifeAbilityMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

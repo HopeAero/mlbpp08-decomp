@@ -111,7 +111,6 @@ extern void fn_1_CD830(void *, s32);
 class Obj3A09 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 #pragma cplusplus reset
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void *SeasonTeamCell_New(void *, s32, u8);
 extern void *LeagueTeamNamePlate_New(void *, s32, s32, s32);
 extern __declspec(section ".data") u32 gSavedTeams;
 extern __declspec(section ".data") u32 gSavedTeamSize[2];
@@ -138,7 +137,6 @@ void *CursorFrame_New(void *, s32);
 void Pane_SetRoot(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 
-
 extern __declspec(section ".data") u32 gSeasonFeats;
 
 extern __declspec(section ".data") u32 gModeFormations;
@@ -150,29 +148,17 @@ void Scene_SetFiles(void *, void *, s32);
 extern void LeagueTeamNamePlate_SetBackByIndex(void *, s32);
 extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 
-
 extern void fn_1_CD87C(void *, int);
-extern void Memory_Delete(void *);
 void *Task_Start(void *, void *, int);
 void *Memory_New(u32);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void *Scene_GetManager(void);
-
 
 #pragma dont_inline on
 
@@ -182,6 +168,9 @@ extern void *Scene_GetManager(void);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -191,14 +180,11 @@ extern void *Scene_GetManager(void);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -208,10 +194,8 @@ extern void *Scene_GetManager(void);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -220,11 +204,9 @@ extern void *Scene_GetManager(void);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -244,14 +226,9 @@ extern void *Scene_GetManager(void);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-extern void fn_1_14348(void *);
-
 
 #pragma dont_inline on
 
@@ -274,16 +251,9 @@ extern "C" void Screen_SetState(void *, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void *Memory_New(u32);
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -291,29 +261,22 @@ void *Memory_New(u32);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-extern s32 Input_IsRightPressed(s32);
-extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline on
 
@@ -321,16 +284,9 @@ extern s32 Input_IsCancelPressed(s32);
 
 void LeagueTeamCards_SetCursorStill(u8 *arg0, s32 arg1);
 
-
-void fn_1_CD8D4(void *);
-
-
 void fn_1_E4D1C(void *);
 
-void fn_1_230268(void *);
-
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 
@@ -349,17 +305,11 @@ extern "C" s32 Input_IsDownPressed(s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
-
-void fn_1_230268(void *);
 
 #pragma dont_inline on
 
@@ -375,7 +325,6 @@ void fn_1_230268(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -384,20 +333,16 @@ void fn_1_230268(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" void Screen_SetState(void *, s32);
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline reset
 
@@ -411,26 +356,20 @@ extern s32 LeagueSetup_CountTeams(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" void Screen_SetState(void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 #pragma cplusplus reset
 
-
-    
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -439,7 +378,6 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -451,9 +389,7 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 #pragma peephole off
@@ -461,23 +397,15 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 #pragma peephole reset
 #pragma optimize_for_size reset
 
-
-extern void fn_1_14348(void *);
-extern void fn_1_CD8D4(void *);
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -485,12 +413,9 @@ extern void fn_1_CD8D4(void *);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #define DEL3957E8(p) if (p) { delete p; p = 0; }
@@ -502,18 +427,11 @@ extern "C" { void *Scene_GetManager(void); }
 
 #pragma cplusplus reset
 
-
-void  fn_1_CD8D4(void *);
-
-
 extern void Screen_GoToNextScene(void *);
-
 
 /* NONMATCHING: the two-word rodata copy differs by one addi. */
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus on
 
@@ -523,12 +441,6 @@ extern "C" void *Engine_GetSound(void);
 
 #pragma use_lmw_stmw reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -537,18 +449,16 @@ extern "C" void *Engine_GetSound(void);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
 
-void* Scene_GetManager(void);
-
+#pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 
-
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 class D397EEC { public: virtual ~D397EEC(); };
@@ -562,11 +472,9 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 
@@ -575,7 +483,6 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -585,15 +492,12 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma push
 #pragma dont_inline on
-
 
 #pragma fp_contract off
 
@@ -604,13 +508,10 @@ extern "C" { void fn_1_CD830(void *, s32); }
 
 #pragma cplusplus reset
 
-
 extern void *LeagueSetup_Get(void);
 extern s32 LeagueSetup_CountTeams(void *);
 
 extern s32 LeagueTeam_GetTeamId(void);
-extern s32 LeagueSetup_GetTeamId(void);
-
 
 #pragma opt_optimizecontrolflow off
 
@@ -620,15 +521,9 @@ extern s32 LeagueSetup_GetTeamId(void);
 #undef self
 #pragma opt_strength_reduction reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
-
-void fn_1_14348(void *);
-void Memory_Delete(void *);
-
 
 #define Q ((void *)((u8 *)self + 0x2bb4))
 #define SE() Sound_PlayEffect(Engine_GetSound(), 0x1000)
@@ -639,35 +534,26 @@ void Memory_Delete(void *);
 #undef SE
 #pragma opt_common_subs reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
-
 s32 Team_IsArrange(void *);
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 
-
 #pragma cplusplus on
 extern "C" s32 LeagueTeam_GetTeamId(void);
 
 #pragma cplusplus reset
-
 
 extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
@@ -677,12 +563,9 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma peephole reset
 
-
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline reset
-
 
 #pragma opt_unroll_loops off
 #pragma function_align 4
@@ -692,13 +575,10 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 #pragma function_align reset
 #pragma opt_unroll_loops reset
 
-void SeasonScreen_Init(void *);
-
 #pragma cplusplus on
 #define DEL39E9D8(p) if (p) { delete p; p = 0; }
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" {
@@ -709,9 +589,7 @@ extern void Screen_SetState(void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma opt_strength_reduction_strict on
-
 
 #pragma cplusplus on
 extern "C" {
@@ -729,16 +607,13 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -750,24 +625,19 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void LeagueTeamNamePlate_SetBackByIndex(void *, s32);
-
 
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
@@ -775,7 +645,6 @@ extern s32 Input_IsCancelPressed(s32);
 #pragma use_lmw_stmw reset
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -785,16 +654,11 @@ extern s32 Input_IsCancelPressed(s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
-extern void *Memory_New(u32);
-extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -808,9 +672,7 @@ extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -824,7 +686,6 @@ extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
 #pragma cplusplus  on
 extern "C" void *Screen_GetLayer(s32, s32);
@@ -834,54 +695,41 @@ extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma opt_strength_reduction reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" void Sound_PlayEffect(void *, s32);
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 
 #pragma cplusplus off
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
-
 
 #pragma cplusplus on
 
@@ -893,15 +741,11 @@ extern "C" void Sound_PlayEffect(void *, s32);
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void fn_1_E4D1C(void *);
@@ -910,23 +754,18 @@ extern "C" void fn_1_E4D1C(void *);
 #undef DEL
 #pragma cplusplus reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 extern "C" s32 Input_IsCancelPressed(s32);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus on
 class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(s32 f); };
@@ -938,20 +777,17 @@ class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline reset
-
 
 #pragma optimize_for_size on
 
@@ -961,11 +797,9 @@ class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(
 
 #pragma optimize_for_size reset
 
-
 #pragma scheduling off
 
 #pragma scheduling reset
-
 
 #pragma scheduling off
 #pragma opt_propagation off
@@ -973,12 +807,10 @@ class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(
 #pragma opt_propagation reset
 #pragma scheduling reset
 
-
 #pragma cplusplus on
 #define DEL3AC4E8(p) if (p) { delete p; p = 0; }
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -986,37 +818,29 @@ extern s32 LeagueSetup_CountTeams(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 s32 LeagueTeam_GetTeamId(void);
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma opt_propagation off
 #pragma function_align 4
 #pragma function_align reset
 #pragma opt_propagation reset
-
 
 extern void *lbl_1_data_12CEA0[];
 extern void LeagueSetup_SetTeamId(void *, s32, s32);
@@ -1193,8 +1017,6 @@ void LeagueTeamEntryMenu_SetFocus(void *arg0, s32 arg1) {
 extern s32 TeamGrid_IsScrolling(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern s32 Input_IsRightPressed(s32);
-extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern void LeagueTeamEntryMenu_MoveUp(void *);
@@ -1328,7 +1150,6 @@ extern "C" void LeagueTeamEntryMenu_PressAccept(void *arg0) {
 
 typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 void LeagueTeamEntryMenu_RefreshCursor(void *);
-unsigned int Node_IsVisible(void *);
 s32 LeagueTeamEntryMenu_CanGoOn(void *__restrict arg0) {
     return !Node_IsVisible(*(void **)((u8 *)arg0 + 0x2BC8));
 }
@@ -1420,7 +1241,6 @@ extern void Picture_GetLocalRect(void);
 extern void Picture_Draw(void);
 extern void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_28730[7] = { 31, 1671, 3037, 2373, 2381, 537, 0 };
-
 
 void LeagueTeamEntryMenu_BuildCursor(void *arg0) {
     void *p = CursorFrame_New(Screen_GetLayer((s32)arg0, 0xC), 0);
@@ -1536,8 +1356,6 @@ s32 LeagueTeamEntryMenu_AddTeam(void *arg0, s32 arg1) {
     return 1;
 }
 
-extern void LeagueTeamCards_SetShaded(u8 *arg0, s32 arg1, s32 arg2);
-extern void LeagueTeamCards_ShowTeam(u8 *arg0, s32 arg1, s32 arg2);
 extern void fn_1_244AE8(void *, s32);
 extern void *lbl_1_data_12CFE4[];
 s32 LeagueTeamEntryMenu_RemoveLastTeam(u8 *arg0) {
@@ -1731,7 +1549,6 @@ extern "C" void LeagueTeamCard_Build(void *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 
-extern void *SeasonTeamCell_New(void *, s32, u8);
 extern u32 lbl_1_data_12CFC4;
 extern u32 lbl_1_data_12CFAC[3];
 void LeagueTeamCard_BuildNumber(u8 *arg0, s32 arg1) {
@@ -1852,43 +1669,28 @@ s32 LeagueTeamCard_IsShaded(void *arg0) {
     return Node_IsVisible(*(void **)((u8 *)arg0 + 0x110));
 }
 
-
 #pragma cplusplus on
 extern "C" void *LeagueSetup_Get(void);
 extern "C" s32 LeagueSetup_CountTeams(void *);
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus off
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
-
-
-void LeagueTeamNamePlate_SetBack(void *arg0, s32 arg1);
-
 
 #pragma cplusplus on
 extern "C" void *LeagueTeamNamePlate_New(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 
-
-void LeagueTeamNamePlate_SetBack(void *arg0, s32 arg1);
-
-
 void LeagueTeamNamePlate_SetBackByIndex(void *arg0, s32 arg1);
-
-void LeagueTeamNamePlate_SetBack(void *arg0, s32 arg1);
 
 #pragma cplusplus on
 
 extern "C" void LeagueTeamNamePlate_SetText(void *arg0, s32 arg1);
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -1898,35 +1700,25 @@ extern "C" void LeagueTeamNamePlate_SetText(void *arg0, s32 arg1);
 #pragma cplusplus on
 extern "C" void *LeagueTeamCards_New(void *arg0, s32 arg1);
 
-
 #pragma cplusplus reset
 
 void LeagueTeamCard_ShowTeam(void *, s32);
-void LeagueTeamCards_ShowTeam(u8 *arg0, s32 arg1, s32 arg2);
 
 void LeagueTeamCard_ShowLeagueTeam(void *, s32);
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 void LeagueTeamCard_SetShaded(void *, s32);
-void LeagueTeamCards_SetShaded(u8 *arg0, s32 arg1, s32 arg2);
-
 
 void LeagueTeamCards_SetIndex(void *arg0, s32 arg1);
-
 
 #pragma cplusplus on
 extern "C" void LeagueTeamCards_ShowCursor(void *arg0, s32 arg1);
 #pragma cplusplus reset
 
-void LeagueTeamCards_SetCursorStill(u8 *arg0, s32 arg1);
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma optimize_for_size on
 #pragma optimize_for_size on
@@ -1939,7 +1731,6 @@ void LeagueTeamCards_SetCursorStill(u8 *arg0, s32 arg1);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma function_align 4
 
@@ -1963,13 +1754,11 @@ void LeagueTeamCards_SetCursorStill(u8 *arg0, s32 arg1);
 #pragma function_align reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma function_align 4
 #pragma function_align reset
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 
@@ -1982,11 +1771,9 @@ extern "C" void Pane_SetRoot(void *obj, s32 flag);
 
 #pragma optimize_for_size reset
 
-
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
-
 
 u32 lbl_1_data_12CE88 = 0x40000044;
 s32 lbl_1_data_12CE8C = 0x40000048;
@@ -2024,5 +1811,4 @@ void *lbl_1_data_12CFE4[15] = {
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,
     (void *)Picture_Draw, (void *)Pane_EndClip, (void *)Picture_GetLocalRect
 };
-
 

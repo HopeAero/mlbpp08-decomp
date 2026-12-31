@@ -164,7 +164,6 @@ s32 fn_1_83588(void *);
 s32 fn_1_83590(void *);
 extern s8 *gGameState;
 
-
 typedef struct {
     u32 f0_0 : 1;
     u32 f0_1 : 1;
@@ -255,18 +254,15 @@ typedef struct {
     u32 : 8;
 } Bits74960;
 
-
 /* Gathers all the special abilities of a player in one block of bits. */
 void Player_PackTraits(void *self, Bits74960 *b);
 void Player_ClearAbilities(void *);
 void Traits_Destroy(void *, s32);
 
-
 #pragma dont_inline on
 /* Tells whether a player's data has something impossible, such as a month 13 or no position. */
 s32 Player_HasInvalidData(void *p);
 #pragma dont_inline reset
-
 
 u8 fn_1_762D8(u8 *arg0);
 
@@ -505,7 +501,6 @@ void (Player_WriteCode)(u8 *self, u8 *d)
 
 #pragma pop
 
-
 /* Gives one letter of a player's last name. */
 u16 Player_GetLastNameLetter(u8 *arg0, s32 arg1);
 
@@ -580,9 +575,7 @@ s32 Player_GetZoneDownAway(s8 *arg0);
 
 extern void Player_WriteCode(u8 *, u8 *);
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -597,38 +590,27 @@ extern void Player_WriteCode(u8 *, u8 *);
 #pragma function_align 4
 #pragma function_align reset
 
-
 extern void Memory_Delete(void*);
-
 
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
 #pragma opt_lifetimes reset
 
-
 #pragma use_lmw_stmw reset
 extern u8 Player_GetStamina(u8 *);
-extern s8 *gGameState;
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
-
-extern s8 *gGameState;
-
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -785,19 +767,16 @@ extern const u8 lbl_1_rodata_4F40[24];
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
 void Match_RefreshForms(s32);
-
 
 typedef struct { u8 pad0[0x7D8]; u8 list[0xC4]; } Team7D8B0;
 typedef struct { u8 pad0[0x29]; u8 x29; u8 pad2A[0x6D8 - 0x2A]; Team7D8B0 team[2]; } Game7D8B0;
@@ -861,7 +840,6 @@ s32 Match_EstimateLength(void) {
 #pragma opt_strength_reduction reset
 #pragma function_align reset
 #pragma fp_contract reset
-
 
 /* Tells how long the match has really lasted, in frames. */
 s32 Match_GetFramesPlayed(void) {
@@ -1052,7 +1030,6 @@ extern "C" void *Match_MakeDisplayPlayer(u8 *team, u8 id)
 #pragma use_lmw_stmw reset
 #pragma legacy_struct_alignment reset
 
-
 /* Gives one of the players kept outside the two teams, such as the free ones of a list. */
 u8 *Match_GetLoadedPlayer(s32 arg0) {
     return gMatch + 0xECD0 + arg0 * 0xE4;
@@ -1201,7 +1178,6 @@ u8 *Match_GetPitchTypeStats(s32 team, u32 id, s32 type, s32 kind, s32 row, s32 c
         return 0;
     }
 }
-
 
 /* Gives one pitch from the log of the match. */
 u8 *Match_GetPitchLogEntry(s32 arg0, s32 arg1) {
@@ -1363,7 +1339,6 @@ u32 Match_CountPitches(void) {
 #pragma dont_inline reset
 #pragma function_align reset
 
-
 /* Tells what kind of controller a player is using. */
 u32 Input_GetControllerType(s32 arg0) {
     return (u8)gGameState[arg0 + 0x2B8];
@@ -1461,7 +1436,6 @@ extern "C" s32 RosterSort_IsPitcherAfter(u16 a, u16 b) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 /* Tells the second or third position a stored player can play. */
 void PackedPlayer_GetOtherPosition(Unk7F144Obj *p, u32 arg1) {
     u8 id;
@@ -1514,7 +1488,6 @@ extern "C" s32 RosterSort_IsFielderAfter(u16 a, u16 b) {
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 /* Tells the uniform number of the player in a place of a team. */
 u32 Roster_GetSlotUniformNumber(u32 *p) { return p[1] >> 20; }
@@ -1747,7 +1720,6 @@ extern "C" void RosterSort_SortPitcherRows(void *list, s32 n, s32 kind) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 /* Finds in which place of a team's roster a player is. */
 s16 Roster_FindPlayer(s32 a, s32 b) { return Roster_FindSlotById(Roster_GetTablePlace(), b); }
 
@@ -1883,7 +1855,6 @@ void RosterRow_Copy(void *d, void *__restrict s) {
 }
 #pragma pop
 
-
 /* Tells in what order a list shows a pitcher by his job in the team. */
 s32 RosterSort_GetSlotRoleOrder(void *p) {
     switch ((u8)Roster_GetSlotPitcherRole(p)) {
@@ -1951,7 +1922,6 @@ extern "C" void RosterSort_SortPitchers(E80514 *arr, s32 *ids, s32 n, s32 kind) 
 #pragma use_lmw_stmw reset
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
 
 /* Swaps two players. */
 void Player_Swap(void *a, void *b) {
@@ -2038,7 +2008,6 @@ extern "C" void RosterSort_SortFielderRows(void *list, s32 n, s32 kind) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 Player_GetOtherPosition(...);
 typedef struct E80B44 { u8 pad[0xE4]; } E80B44;
 typedef struct I80B44 { u8 a[3]; u8 b[3]; s32 ca; s32 cb; s32 x10[4]; bool f[4]; s32 x24; } I80B44;
 #pragma use_lmw_stmw on
@@ -2207,7 +2176,6 @@ void RosterSort_SortTeam(s32 n, R80D58 *players, s32 *ids)
 #pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 /* Sorts a list of player numbers: pitchers and fielders of the majors first, then those of the minors. */
 void RosterSort_SortIdsByLevel(u16 *arr, s32 n) {
@@ -2239,7 +2207,6 @@ void RosterSort_SortIdsByLevel(u16 *arr, s32 n) {
     a = (u8)a; RosterSort_SortIds(arr + a, (u8)c, RosterSort_IsFielderAfter); { s32 t = a + (u8)c; RosterSort_SortIds(arr + t, (u8)b, RosterSort_IsFielderAfter); t += (u8)b; RosterSort_SortIds(arr + t, d, RosterSort_IsFielderAfter); }
 }
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 /* Sorts a list of player numbers with the comparison it is given. */
@@ -2386,7 +2353,6 @@ void RosterSort_SortRows(void *list, s32 n) {
     RosterRowList_Destroy(buf, -1);
 }
 #pragma use_lmw_stmw reset
-
 
 /* Creates an empty list for up to 544 rows of players. */
 void *RosterRowList_Create(void *arg0) {
@@ -2671,7 +2637,6 @@ void ListCursor_SetIndex(void * s_, s32 idx) {
         if (s->scrC < 0) s->scrC = 0;
     }
 }
-
 
 /* Sets how many rows of a list are seen at once. */
 void ListCursor_SetVisibleRows(void *arg0, s32 arg1) {
@@ -3162,7 +3127,6 @@ s32 ListCursor_CountColumns(void *arg0, s32 arg1);
 s32 ListCursor_CountRows(void *arg0, s32 arg1);
 s32 ListCursor_GetCurrentRowEnd(void *arg0);
 s32 ListCursor_GetColumn(void *arg0);
-int ListCursor_DidWrap();
 /* Moves the cursor of a list to the right. */
 s32 ListCursor_MoveRight(L8303C *s) {
     s32 next = ListCursor_FindRight(s);
@@ -3222,7 +3186,6 @@ s32 ListCursor_MoveRight(L8303C *s) {
     }
     return 0;
 }
-
 
 extern s32 ListCursor_FindUp(void *);
 extern s32 ListCursor_GetPageSize(void *);
@@ -3936,7 +3899,6 @@ s32 ListCursor_FindNextLine(void *self, s32 mode, s32 idx, s32 flag) {
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
 
-
 #pragma dont_inline on
 /* Tells whether a list is so long that it is divided in pages. */
 s32 ListCursor_HasPages(void *p) {
@@ -4412,7 +4374,6 @@ extern "C" void PlayerListMark_SetPage(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-
 /* Tells whether a team number stands for a list of players and not for a team. */
 s32 Team_IsPlayerList(s32 arg0) {
     if (0x9C <= arg0 && arg0 <= 0x9F) return 1;
@@ -4558,7 +4519,6 @@ void Fade_CoverWith(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         FadeScreen_StartCover(gFade);
     }
 }
-
 
 /* Tells whether the picture is seen: the curtain is still and more than half open. */
 s32 Fade_IsPictureVisible(void) {

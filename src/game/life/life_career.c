@@ -46,7 +46,6 @@ extern void Life_SetConditionTrend(s8);
 extern void Life_SetConditionSteps(s8);
 extern u8 Life_GetCareerClubCount(void);
 
-
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
 #pragma force_active reset
@@ -64,7 +63,6 @@ u8 Life_GetPlayerAge(void);
 extern s32 fn_1_4A3D54(void);
 extern s32 fn_1_4A3DD4(void);
 extern s32 fn_1_4A3D94(void);
-
 
 extern s8 *gLifePlayer;
 typedef struct Rec4A2D2C {
@@ -98,9 +96,7 @@ typedef struct { u8 pad[0x68BC]; u32 hi : 21; u32 fa : 1; u32 fb : 1; u32 lo : 9
 typedef struct { u8 pad[0x68BC]; u32 p0 : 6; u32 f6 : 1; u32 pad7 : 1; u32 f8 : 1; u32 f9 : 1; u32 rest : 22; } Fn4A39Bits;
 typedef struct { u8 pad[0x68BC]; u32 a : 17; u32 b : 1; u32 c : 1; u32 d : 1; u32 e : 1; u32 f : 11; } Fn4A3Flags;
 
-
 extern void *memset(void *, int, u32);
-
 
 extern u16 Life_GetDebutDay(void);
 extern s32 Life_GetBabyDueDay(void);
@@ -139,6 +135,9 @@ typedef struct RecLog4A2CB4 {
 
 #pragma use_lmw_stmw reset
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma dont_inline reset
 
@@ -146,31 +145,19 @@ typedef struct RecLog4A2CB4 {
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
 
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus reset
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -182,23 +169,19 @@ typedef struct RecLog4A2CB4 {
 
 #pragma ppc_iro_level reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -208,19 +191,15 @@ typedef struct RecLog4A2CB4 {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -230,17 +209,14 @@ typedef struct RecLog4A2CB4 {
 
 #pragma use_lmw_stmw reset
 
-
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 extern s32 Life_IsPitcher(void);
 
@@ -520,7 +496,6 @@ s32 Life_JudgePitching(void) {
     return 0;
 }
 
-
 u8 *Life_GetDayBatting(void);
 extern u16 Stats_CalcAverage(u32, u32);
 s32 Life_GetSeasonStat(s32, s16);
@@ -797,7 +772,6 @@ void Life_AddConditionDaysPassed(u8 arg0) {
     ((u8 *)gLifePlayer)[0xD] += arg0;
 }
 
-extern s8 *gLifePlayer;
 void Life_SetConditionDaysPassed(s8 arg0) {
     gLifePlayer[0xD] = arg0;
 }
@@ -1537,7 +1511,6 @@ void Life_RemoveHomeItem(s32 place) {
     work->entry[79].b = 0;
 }
 
-
 typedef struct Pair4A30 { u16 a, b; } Pair4A30;
 typedef struct Work4A30 { u8 pad[0x5784]; Pair4A30 entry[80]; } Work4A30;
 /* How many of the 80 places are taken. */
@@ -1613,7 +1586,6 @@ void Life_RemoveCar(s32 place) {
     work->item[5].b = 0;
     work->item[5].c = 0;
 }
-
 
 /* Tells how many cars the MLB Life player has. */
 s32 Life_CountCars(void) {
@@ -2014,7 +1986,6 @@ extern "C" void *Life_ClearCareer(void *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 /* Gives the copy of the MLB Life player as he was one year. */
 void *Life_GetYearRecord(s32 arg0) { return (u8 *)gLifePlayer + arg0 * 0xB0 + 0x58F4; }
 
@@ -2201,25 +2172,19 @@ extern void Life_SetMedicineCount(s32);
 extern void Life_StartDayCondition(void);
 extern void LifeDayFlags_SetFormHeld(void *, s32);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 extern void *memset(void *, int, u32);
 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -2227,13 +2192,11 @@ extern void *memset(void *, int, u32);
 extern int Life_GetDayPitching();
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 #pragma inline_max_size(2000)
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus reset
-
 
 #pragma opt_propagation off
 #pragma dont_inline off
@@ -2249,7 +2212,6 @@ extern int Life_GetDayPitching();
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 #pragma opt_propagation reset
-
 
 #pragma use_lmw_stmw on
 #pragma function_align 4
@@ -2281,6 +2243,5 @@ extern int Life_GetDayPitching();
 #pragma dont_inline reset
 #pragma opt_propagation reset
 #pragma function_align reset
-
 
 Fn4A2A60Obj gLifeNewPlayer;

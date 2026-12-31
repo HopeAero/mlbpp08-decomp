@@ -1,6 +1,6 @@
 /* Functions from 0x000E39AC to 0x000E4C78 of ovl_main. */
 #include "common.h"
-
+#include "engine/2d/pane.h"
 
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
@@ -44,13 +44,10 @@ struct E78E4_Obj {
 };
 #pragma cplusplus reset
 extern void *TextField_GetSizeKind(void *, s32);
-extern void Pane_SetX(void *, f32);
 extern void *Memory_New(u32);
-
 
 extern void NumberText_SetFloat(void *, s32, f32, s32, s32);
 extern void Memory_Delete(void *);
-
 
 extern void *lbl_1_data_161F0[];
 extern void Screen_Create(void *);
@@ -66,7 +63,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma scheduling reset
 #pragma dont_inline on
@@ -91,16 +87,9 @@ extern void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -110,17 +99,17 @@ extern void Screen_AttachNode(void *, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -136,23 +125,17 @@ extern void Screen_AttachNode(void *, s32);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma opt_dead_assignments off
 
 #pragma opt_dead_assignments reset
 
-
 #pragma function_align 4
 
 #pragma function_align reset
-
-
-extern void Screen_AttachNode(void *, s32);
 
 extern void Memory_Delete(void*);
 #pragma scheduling 750
@@ -161,7 +144,6 @@ extern void Memory_Delete(void*);
 
 #pragma scheduling off
 
-
 #pragma scheduling reset
 
 #pragma scheduling off
@@ -169,11 +151,9 @@ extern void Memory_Delete(void*);
 
 #pragma scheduling reset
 
-
 #pragma scheduling 750
 
 #pragma scheduling reset
-
 
 #pragma function_align 4
 
@@ -201,7 +181,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw reset
@@ -218,20 +197,15 @@ extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
-
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
 extern "C" void fn_1_E3D58(void *arg0, s32 arg1);
 extern "C" void fn_1_E3D68(void *arg0, s32 arg1);
@@ -304,7 +278,6 @@ extern "C" void TextField_Build(S_E39AC *self) {
     }
 }
 #pragma cplusplus reset
-
 
 void fn_1_E3D60(void *arg0, s32 arg1);
 
@@ -402,7 +375,6 @@ extern void *fn_1_E73C4(void *arg0);
     return flag;
 }
 #pragma legacy_struct_alignment reset
-
 
 void *fn_1_E3F60(void *arg0) {
     return M2C_FIELD(arg0, void **, 0x108);
@@ -618,9 +590,7 @@ void *TextField_GetSizeKind(void *arg0, s32 arg1) {
     return lbl_1_data_16168 + arg1 * 16;
 }
 
-extern void *Memory_New(u32);
 extern void *TextField_Create(void *, s32, s32);
-extern void Screen_AttachNode(void *, s32);
 #pragma cplusplus on
 /* Makes the text box of a keyboard screen. */
 extern "C" void *TextField_New(s32 arg0, s32 arg1, s32 arg2) {
@@ -747,7 +717,6 @@ u32 Voice_GetColorName(u32 x) {
 #pragma dont_inline reset
 #pragma ppc_iro_level reset
 
-
 /* Tells whether a recorded name belongs to the second list of names. */
 int Voice_IsListB(u32 x) {
     int r = 0;
@@ -803,9 +772,6 @@ void MenuScreen_InitMarks(u8 *arg0) {
 #pragma cplusplus on
 class VObjE4BE0 { public: virtual void vf08(int); };
 #pragma cplusplus reset
-extern void *lbl_1_data_161F0[];
-extern void Screen_Create(void *);
-extern void Screen_Destroy(void *, int);
 #pragma optimize_for_size reset
 #pragma cplusplus on
 /* Destroys the base of a menu screen and its help bar. */
@@ -826,9 +792,7 @@ extern "C" void *MenuScreen_Destroy(void *arg0, int arg1) {
 }
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -846,34 +810,27 @@ const u32 lbl_1_rodata_E4B8[172] = {
     35019, 36400, 0, 34886, 36402, 0, 34885, 36401, 0, 34890, 36403, 0, 0, 0, 0, 0
 };
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" {
-void Pane_SetRoot(void *, s32);
 }
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma scheduling 750
 /* Frees the end mark of a list of digits. */
@@ -887,23 +844,17 @@ void* DigitList_DestroyEnd(void* arg0, int arg1);
 void *DigitList_Destroy(void *arg0, int arg1);
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 __declspec(noinline) void NumberText_SetFloat(void *arg0, s32 n, f32 x, s32 a, s32 b);
-
 
 #pragma use_lmw_stmw on
 #pragma function_align 4
@@ -916,7 +867,6 @@ __declspec(noinline) void NumberText_SetFloat(void *arg0, s32 n, f32 x, s32 a, s
 #pragma function_align reset
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -924,7 +874,6 @@ __declspec(noinline) void NumberText_SetFloat(void *arg0, s32 n, f32 x, s32 a, s
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -935,40 +884,31 @@ __declspec(noinline) void NumberText_SetFloat(void *arg0, s32 n, f32 x, s32 a, s
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma explicit_zero_data on
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma explicit_zero_data reset
-
 
 #pragma dont_inline on
 #pragma opt_lifetimes off
 #pragma dont_inline reset
 #pragma opt_lifetimes reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 int fn_1_E73B4(int* arg0);
 
 s32 fn_1_E73BC(void *arg0);
 
 void *fn_1_E73C4(void *arg0);
-
-
 
 extern void MenuScreen_Build(void);
 extern void MenuScreen_BuildBackground(void);

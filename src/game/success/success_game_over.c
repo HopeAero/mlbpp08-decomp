@@ -42,7 +42,6 @@ extern void Pane_Create(void *);
 extern void *lbl_1_data_45578[];
 extern void LooksEditor_Create(void*);
 
-
 extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, s32);
 extern s32 gSuccessGameOver[2];
@@ -68,7 +67,6 @@ struct fn_1_1BB2E8_cls {
 
 void fn_1_14348(void *);
 void Screen_AttachNode(void *, s32);
-extern void Screen_SetState(void *, int);
 extern void *TableSlide_Destroy(void *, s32);
 extern void *TableSlide_Create(void *);
 extern void *lbl_1_data_45568[];
@@ -77,19 +75,12 @@ extern void Slide_SetForgetsAtEnd(void *, u8);
 extern void TableSlide_SetFixedAcross(u8 *, int, u8);
 extern void TableSlide_SetFixedDown(u8 *, int, u8);
 
-
-void Screen_AttachNode(void *, s32);
-
-
 extern void Picture_Create(void *);
 extern void TableSlide_SetPart(void *, s32, s32);
 
-
 #pragma dont_inline on
 
-
 #pragma cplusplus on
-
 
 extern "C" void *Memory_NewInHeap(s32, s32);
 
@@ -101,25 +92,19 @@ extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-extern void Pane_SetRoot();
-
 
 extern void UpdateTask_Destroy(void*, int);
 extern void Memory_Delete(void*);
-
 
 #pragma cplusplus on
 extern "C" void UpdateTask_OnMessage(void *, void *);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -167,13 +152,11 @@ extern "C" void UpdateTask_OnMessage(void *, void *);
 
 #pragma ppc_iro_level reset
 
-
 extern "C" s32 FileData_LoadTexture();
 
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma cplusplus reset
 
@@ -188,7 +171,6 @@ extern "C" s32 FileData_LoadTexture();
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma dont_inline off
 
@@ -211,13 +193,11 @@ extern "C" s32 FileData_LoadTexture();
 
 #pragma peephole reset
 
-
 #pragma peephole reset
 
 #pragma dont_inline reset
 
 #pragma cplusplus on
-
 
 struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
@@ -236,17 +216,13 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma dont_inline off
 #pragma dont_inline reset
 
-
 #pragma optimize_for_size reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -264,11 +240,9 @@ extern void *ScrollBar_Create(void *, f32, void *, void *, void *, void *, void 
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -291,7 +265,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -307,7 +280,6 @@ extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -387,7 +359,6 @@ void *ScrollBar_Create(void *arg0, f32 k, void *font, void *n, void *page, void 
 }
 #pragma use_lmw_stmw reset
 
-extern void *lbl_1_data_45548[];
 #pragma cplusplus on
 /* Frees a scroll bar. */
 extern "C" void *ScrollBar_Destroy(void *arg0, s32 arg1) {
@@ -492,7 +463,6 @@ s32 ScrollBar_SetCount(void *arg0, s32 arg1) {
     }
 }
 
-
 /* Sets how many rows are seen at the same time. */
 s32 ScrollBar_SetPageRows(void *arg0, s32 arg1) {
     if (arg1 > 0) {
@@ -577,7 +547,6 @@ extern void Player_CreateCopy(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
 extern void Surf_SetQuadUv(void *, s32, s16, s16, s16, s16);
 extern void Surf_SetQuadRect(void *, s32, s16, s16, s16, s16);
-
 
 f32 Pane_SetX(void *);
 /* Puts the bar at a place across the screen. */
@@ -828,7 +797,6 @@ void *TableSlide_Create(void *a) {
     return arg0;
 }
 
-
 /* Leaves one part of the table empty. */
 void TableSlide_InitPart(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
@@ -910,9 +878,7 @@ void TableSlide_SetFixedDown(u8 *arg0, int idx, u8 val) {
     *(u8 *)(arg0 + (idx << 3) + 9) = val;
 }
 
-extern void* Memory_New(u32);
 void *SuccessLooksEditor_Create(void *);
-extern void* Task_Start(void*, void*, s32);
 int fn_1_1310C(void *);
 /* Opens the appearance screen for the player of Success. */
 void *SuccessLooksEditor_Open(void *arg0) {
@@ -954,9 +920,7 @@ void SuccessLooksEditor_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-extern void *Engine_GetFiles(void);
 extern void FileLoader_AreLoaded(void *, void *);
-extern const s32 lbl_1_rodata_14DD8[];
 /* Tells whether the files of the appearance screen are ready. */
 void SuccessLooksEditor_AreFilesLoaded(void) {
     FileLoader_AreLoaded(Engine_GetFiles(), ((u8 *)lbl_1_rodata_14DD8));
@@ -968,10 +932,6 @@ void SuccessLooksEditor_Build(void *arg0) {
     Screen_SetState(arg0, 5);
 }
 
-extern void FileLoader_RequestList(void *, void *);
-extern void FileLoader_ReleaseList(void *, void *);
-extern void LooksEditor_Destroy(void *, int);
-extern void LooksEditor_Build(void *);
 extern void LooksEditor_Update(void);
 extern void Memory_Delete(void *);
 /* Runs one frame of the appearance screen. */
@@ -1068,18 +1028,13 @@ extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_14DD0[2] = { 0.0f, 0.0f };
 const s32 lbl_1_rodata_14DD8[8] = { 31, 1607, 671, 1983, 1673, 3024, 0, 0 };
 
-
 /* Sets up the Game Over scene, with the uniform of the team he plays in. */
 void *SuccessGameOver_Create(void *arg0, void *arg1);
 
-
 void *SuccessGameOver_Create(void *arg0, void *arg1);
-
-extern s32 gSuccessGameOver[2];
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -1091,7 +1046,6 @@ extern "C" void Pane_AddX(void *, f32);
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -1120,12 +1074,10 @@ void *lbl_1_data_45578[56] = {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 s32 gSuccessGameOver[2];
 

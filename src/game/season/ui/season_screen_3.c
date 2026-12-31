@@ -1,5 +1,6 @@
 /* Functions from 0x005762D4 to 0x00576F60 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #define L57B958_DEFINED
 
 
@@ -117,7 +118,6 @@ extern void RenderState_SetAlphaTest(void *, s32);
 extern void RenderState_SetAlphaCompare(void *, s32);
 extern void RenderState_SetAlphaReference(void *, f32);
 extern void Picture_SetRenderState(void *, void *);
-extern void Pane_SetZ(void *, f32);
 
 
 #pragma cplusplus on

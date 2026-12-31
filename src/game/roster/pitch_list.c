@@ -24,7 +24,6 @@ extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 
-
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
@@ -47,12 +46,9 @@ extern void Pane_SetPosXY(void *, f32, f32);
 void Pane_Create(void *);
 void Picture_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Destroy(void *, s32);
 extern void UpdateTask_Destroy(void*, int);
-extern void Memory_Delete(void*);
 void PitchChart_AttachTo(void *, void *);
 extern void *UpdateTask_Create(void *);
-extern u8 *gAtBat;
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -64,7 +60,6 @@ extern u8 *gAtBat;
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma inline_depth(0)
@@ -72,7 +67,6 @@ extern u8 *gAtBat;
 #pragma inline_depth(reset)
 
 #pragma use_lmw_stmw reset
-
 
 typedef struct Obj884D0 {
     void *vtable;
@@ -92,7 +86,6 @@ void PitchList_Build(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 /* Creates the board with the pitches a pitcher can throw. */
 void *PitchList_New(void *arg0, void *arg1) {
@@ -296,7 +289,6 @@ extern "C" void PitchList_SetPitcher(void *arg0, void *player, bool mirrored) {
 }
 #pragma cplusplus reset
 
-
 /* Gets which pitch is kept in one of the pitcher's places. */
 u8 PitchSlot_GetType(u8 *arg0) {
     return (*arg0 >> 3) & 0x1F;
@@ -320,7 +312,6 @@ void PitchList_Refresh(void *arg0) {
 extern "C" void NumberText_SetColor(void *, s32);
 /* follows the pitch the player has chosen: big icon, flash and level */
 #pragma cplusplus on
-extern "C" void NumberText_SetColor(void *, s32);
 /* follows the pitch the player has chosen: big icon, flash and level */
 extern "C" void PitchList_UpdateChosen(void *arg0) {
     PitchChart_887A0 *self = (PitchChart_887A0 *)arg0;
@@ -416,7 +407,6 @@ extern "C" void PitchList_Build(void *arg0, void *parent) {
 }
 #pragma cplusplus reset
 
-
 /* Writes which pitch is kept in one of the pitcher's places. */
 void PitchSlot_SetType(u8 *arg0, int arg1) {
     struct { u8 a : 5; u8 b : 3; } *p = (void *)arg0;
@@ -429,7 +419,6 @@ void PitchSlot_SetLevel(u8 *arg0, int arg1) {
     p->b = arg1;
 }
 
-
 #pragma inline_depth(smart)
 
 #pragma ppc_iro_level 1
@@ -438,21 +427,15 @@ extern void UpdateTask_End_4B1C(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 
-
 #pragma opt_lifetimes reset
 #pragma ppc_iro_level reset
-
-
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma optimization_level 1
-
 
 #pragma optimization_level reset
 
@@ -461,21 +444,16 @@ extern void *UpdateTask_Create(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *NumberText_Create(void *, s32, s32);
 extern void Pane_SetRoot(void *, s32);
-
 
 #pragma cplusplus on
 extern "C" void *FileData_LoadPalette(s32, u32);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
-
 
 u32 s_colors_887A0[4] = { 0x400ce8e0, 0x400ceb00, 0x400ced20, 0x400cef40 };
 void *lbl_1_data_92A0[8] = {

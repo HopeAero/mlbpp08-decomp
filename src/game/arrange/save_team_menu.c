@@ -1,190 +1,20 @@
 /* Functions from 0x00032908 to 0x000362B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-s32 TeamCounts_GetAll(void *);
-s32 TeamCounts_GetMinors(void *);
-s32 TeamCounts_GetAllPitchers(s32 *);
-s32 TeamCounts_GetMinorFielders(void *);
-void *PlayerPickMenu_GetEmptyPlayer(void *);
-void PlayerPickMenu_SetPlaceNumber(void *, void *, s32);
-void PickSide_AddPlayer(void *, void *, s32);
-extern void Player_CreateCopy(void *, void *);
-extern u8 fn_1_16EA4(void *);
-extern void Player_SetLevel(void *, u8);
-extern s32 TeamCounts_GetMajors(void *);
-extern s32 TeamCounts_GetFielders(void *);
-extern void *fn_1_16CE8(void *, s32);
-extern void Player_Copy(void *, void *);
-extern void *PickSide_GetPlayer(void *, s32);
-extern u32 fn_1_16DF4(void *);
-extern void Traits_CopyFromPlayer(void *, void *);
-extern void *Traits_GetPitcherRole(void *);
-extern void Traits_SetPitcherRole(void *, void *);
-extern void Traits_Destroy(void *, s32);
-extern void Traits_Copy(void *, void *);
-extern void Player_SetTraits(void *, void *);
-extern void EditTeam_SetPlayer(void *, s32, void *);
-void *PlayerPickMenu_GetCursorSide(u8 *arg0);
-s32 PickHold_GetSide(void *arg0);
-int PickHold_GetIndex(int *arg0);
-int PlayerPickMenu_IsPlaceFree(void *, void *);
-s32 PlayerPickMenu_GetCursorIndex(u8 *arg0);
-void *EditTeam_CountGroups(void *arg0);
-int TeamCounts_GetPitchers(int *arg0);
-#pragma cplusplus on
-struct VObjC0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(void *, int);
-};
-#pragma cplusplus reset
-
-extern void Pane_Destroy(void *, s32);
-extern void Picture_Destroy(void *, s32);
+#include "engine/2d/pane.h"
 
 #pragma pack(push, 2)
-typedef struct Rod2888 { u16 v[2]; u16 w[126]; } Rod2888;
 #pragma pack(pop)
-extern Rod2888 lbl_1_rodata_2888;
-extern void Text_Copy(void *, void *);
-extern void Text_SetColor(void *, s32);
-extern void MessageWindow_SetText(void *, void *, s32);
-extern void MessageWindow_Open(void *, s32, s32);
-extern void Window_SetFixed(void *, s32);
-extern void AbilitySearchMenu_Build(void *);
-extern void AbilitySearchMenu_RequestFiles(void);
-extern u8 lbl_1_data_3848[64];
-extern void Picture_Create(void *);
-extern void *Memory_New(u32);
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void UpdateTask_Create(void *);
-extern void Scene_Init(void *);
-extern void Camera_Create(void *);
-extern void AmbientLight_Init(void *);
-extern void DirectionalLight_Init(void *);
-extern void DirectionalLight_Destroy(void *);
-extern void Node_Init(void *);
-extern void ModelSet_Create(void *);
-extern void UniformDoll_Create(void *);
-extern s32 UniformView_Init(void *, void *);
-extern u8 lbl_1_data_33B8[32];
-
-typedef struct Unk8003E330 {
-    void* unk0;
-    s32 unk4;
-    u8 unk8[12];
-    s32 unk14;
-    u8 unk18[92];
-    void* unk74;
-} Unk8003E330;
 
 extern void Screen_AddHelpItem(void *, s32);
-extern void Pane_Create(void *);
-extern void PlayerPickMenu_StartRemoving(void *);
-extern s32 ListCursor_GetIndex(void *);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 void Screen_SetState(void *, s32);
-s32 TeamCounts_GetMinorPitchers(void *arg0);
-void *EditTeam_CountGroups(void *arg0);
-#pragma cplusplus on
-class VObj33BC4 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual s32 vfB8(s32); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104();
-    virtual void vf108(); virtual void vf10C(); virtual void vf110(); virtual void vf114();
-    virtual void vf118(); virtual void vf11C(); virtual void vf120(); virtual void vf124();
-    virtual void vf128(); virtual void vf12C(); virtual void vf130(); virtual void vf134();
-    virtual void vf138(); virtual void vf13C(); virtual void vf140(); virtual void vf144();
-    virtual void vf148(); virtual void vf14C(); virtual void vf150(); virtual void vf154();
-    virtual void vf158(); virtual s32 vf15C(); virtual void vf160(); virtual void vf164();
-    virtual void vf168(); virtual void vf16C(); virtual void vf170(); virtual void vf174();
-    virtual void vf178(); virtual void vf17C();
-};
-#pragma cplusplus reset
-extern void fn_1_10C98(void *, s32);
-extern void SeasonScreen_Init(void *);
-extern void NameKeyboard_Init(void *);
-Unk8003E330 *ArrangeSearchNameMenu_Create(Unk8003E330 *);
 
-void* ArrangeRosterMenu_KeepTeam(void);
-extern void* lbl_1_data_32A8[68];
-extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
-extern void Player_Destroy(void *, s32);
-extern void UniformDoll_Destroy(void *, s32);
-extern void ModelSet_Destroy(void *, s32);
-extern void Node_Destroy(void *, s32);
-extern void DirectionalLight_Destroy(void *);
-extern void AmbientLight_Destroy(void *, s32);
-extern void Camera_Destroy(void *, s32);
-extern void Scene_Destroy(void *, s32);
-extern void UpdateTask_Destroy(void *, s32);
-extern void Arrange_FixRotation(void*);
-extern u8 lbl_1_data_33D8[400];
-extern void ArrangeRosterMenu_Create(void*);
-s32 PlayerSearch_GetResultCount(u8 *);
-u16 PlayerSearch_GetResult(u8 *, s32);
-extern void SeasonPlayerSearchMenu_OpenAbilityFilters(void *);
-extern void SearchedPlayers_Add(u16);
-extern void SeasonPlayerSearchMenu_Build(void *);
-extern void Screen_AddHelpLabel(void *, s32, s32, s32);
-extern s32 SeasonPlayerSearchMenu_OpenSearchResults(void *, s32);
-extern void SearchSession_Close(void);
-extern void SeasonPlayerSearchMenu_OpenNameFilter(void *);
-extern void SeasonPlayerSearchMenu_GoBack(void *);
-void ArrangeSearchMenu_KeepResults(void);
-void Season_DestroyMode(void);
-#pragma cplusplus on
-struct Obj34640 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct Obj33D9C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
-#pragma cplusplus reset
 #pragma cplusplus on
 class VObj {
 public:
     virtual ~VObj();
 };
-struct Obj34BB8V { virtual void v08(s32); };
 struct Obj36170Sub {
     virtual void vf08();
     virtual void vf0C();
@@ -208,9 +38,6 @@ struct Obj36170 {
     char pad2B9C[4];
     Obj36170Sub sub;
 };
-struct VCallObj32CC0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
 #pragma cplusplus reset
 extern f32 lbl_1_rodata_29C0[];
 extern void ScrollBar_SetPosition(void *, s32, s32);
@@ -221,113 +48,42 @@ extern void ScrollBar_SetPosition(void *, s32, s32);
 
 #pragma ppc_iro_level 1
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V32A40;
-typedef struct { f32 v[3]; } W32A40;
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline V32A40 *set32A40(V32A40 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; return v; }
 #define SET(v, a, b, c, d) set32A40(&v, a, b, c, d);
-typedef struct { u8 pad[0x40]; u8 r[0x20]; } E32A40;
-typedef struct { u8 pad[0x440]; E32A40 e[2]; } S32A40;
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 #pragma ppc_iro_level reset
-
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma push
 #pragma use_lmw_stmw on
 
 #pragma pop
 
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
-Unk8003E330 *PitcherSelectMenu_Create(Unk8003E330 *);
-
-extern void ArrangeRosterMenu_Destroy(void *, int);
-extern void Memory_Delete(void *);
 #pragma scheduling 750
 
 #pragma scheduling reset
 
-void PlayerPickMenu_Init(void *);
-void *fn_1_1B450(void *);
-void fn_1_1B460(void *, s32);
-void PlayerPickMenu_Release(void *);
-void PlayerPickMenu_Update(void *);
-
 #pragma cplusplus on
 
-#pragma cplusplus reset
-Unk8003E330* PitcherSelectMenu_Create(Unk8003E330* arg0);
-extern void PlayerPickMenu_BuildOptions(void *);
-extern void Picture_Load(void *, s32, s32);
-void ArrangeRosterMenu_OpenSearch(void);
-void SearchedPlayers_SetPosition(u32 arg0);
-void *EditTeam_CountGroups(void *arg0);
-int TeamCounts_GetPitchers(int *arg0);
-#pragma cplusplus on
-struct Obj33064 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14(s32);
-};
-
-extern "C" void PickPage_SetShade(void *, s32);
-extern "C" s32 PitcherSelectMenu_AddMinorsPlace(void *arg0, void *arg1);
-extern "C" s32 PitcherSelectMenu_AddMajorsPlace(void *arg0, u8 *arg1);
-extern "C" void PlayerList_SortByOrder(void *, s32);
-extern "C" u8 Player_GetMainPosition(s32);
-extern "C" void PickPage_Clear(void *);
-extern "C" void PlayerList_Empty(void *);
-extern "C" u8 *PlayerPickMenu_GetSide(void *);
-class V330B8 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void *v14(int); };
-class W330B8 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(void *); virtual void v48(); virtual void v4C(int, int, int); };
 extern "C" {
-extern "C" int PlayerPickMenu_GetPlaceNumber(void *, void *); s32 EditTeam_GetPlayerCount(void *); void *EditTeam_GetPlayerAt(void *, s32); void PlayerPlate_SetNumberVisible(void *, s32); void PlayerPlate_SetNumber(void *, u16);
 }
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-struct ItemA; struct ListA;
-struct Item33760 { virtual void p0(); virtual void p1(); virtual void v10(s32); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void v44(void *); };
-struct List33760 { virtual void p0(); virtual void p1(); virtual void p2(); virtual Item33760 *v14(s32); };
-struct Obj33760 { u8 b[0xE4]; };
-extern "C" u8 *PlayerPickMenu_GetSide(void *);
-extern "C" void PlayerList_Empty(void *);
-extern "C" void PickPage_Clear(void *);
-extern "C" s32 Roster_CountTeamPlayers(u8);
-extern "C" void Player_Create(void *);
-extern "C" void Player_Destroy(void *, s32);
-extern "C" void *memset(void *, int, unsigned long);
-extern "C" s32 Roster_GetTeamPlayerIdAt(u8, s16);
-extern "C" void *PlayerTable_GetById(u16);
-extern "C" void Player_Unpack(void *, void *);
-extern "C" void *Roster_GetTeamSlot(u8, s16);
-extern "C" void Player_ReadRosterEntry(void *, void *);
-extern "C" u8 Player_GetMainPosition(s32);
-extern "C" void fn_1_16EAC(void *, s32);
-extern "C" u8 fn_1_16EA4(void *);
-extern "C" void PlayerList_SortByOrder(void *, s32);
-extern "C" void *PickSide_GetPlayer(void *, s32);
-extern "C" s32 EditTeam_HasPlayer(void *, void *);
-extern "C" void PlayerPlate_SetMarkVisible(void *, s32);
-extern "C" void PickPage_SetShade(void *, s32);
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus off
 
 #pragma cplusplus reset
 
 #pragma opt_common_subs off
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma opt_common_subs reset
 
 #pragma cplusplus reset
@@ -336,8 +92,6 @@ extern "C" void PickPage_SetShade(void *, s32);
 
 #pragma cplusplus on
 #pragma cplusplus on
-typedef struct Table33D9C { u16 v[128]; } Table33D9C;
-extern Table33D9C table33D9C;
 #pragma legacy_struct_alignment on
 #pragma function_align 4
 
@@ -355,12 +109,6 @@ extern Table33D9C table33D9C;
 
 #pragma cplusplus reset
 
-extern s32 SearchedPlayers_GetCount(void);
-extern s32 SearchedPlayers_GetPlayer(s32);
-extern u8 Player_GetMainPosition(s32);
-extern void fn_1_16EAC(void *, s32);
-extern u32 fn_1_16DF4(void *);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -369,102 +117,14 @@ extern u32 fn_1_16DF4(void *);
 
 #pragma use_lmw_stmw reset
 
-extern void *Memory_New(u32);
 #pragma cplusplus on
-class Unk34E8C {
-public:
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-};
 // vtable slot at +0x3C is virtual #13 (header is 8 bytes)
 #pragma cplusplus reset
-Unk8003E330* SaveTeamMenu_Create(Unk8003E330* arg0);
-extern void Task_Start(void *, void *, s32);
-extern void SeasonPlayerSearchMenu_Create(void *);
-extern u8 lbl_1_data_3568[];
-extern s32 Scene_GetPrevious(void *);
-extern void *SearchSession_Get(void);
-extern void SearchSession_SetMode(void *, s32);
-void *Season_GetMode(void);
-void *ArrangeSearchMenu_StartSeasonData(void *arg0);
-void *ArrangeSearchMenu_Create(void *arg0);
-extern void *ArrangeSearchMode_Create(void *);
-extern void CleanupList_Add(void *, void (*)(void));
-void Season_DestroyMode(void);
-extern void SeasonPlayerSearchMenu_RequestFiles(void *);
-extern void Scene_AddFile(void *, s32);
 
-extern void SeasonPlayerSearchMenu_Destroy(void *, int);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-void* Season_GetMode(void);
-extern void* gSeasonMode[];
-
-typedef void (*DtorFunc)(void*, s32);
-extern void SeasonPlayerSearchMenu_OpenAbilityFilters(void *);
-extern void SearchedPlayers_Add(u16);
-Unk8003E330 *ArrangeSearchFilterMenu_Create(Unk8003E330 *);
-s32 PlayerSearch_GetResultCount(u8 *);
-u16 PlayerSearch_GetResult(u8 *, s32);
 #pragma dont_inline on
-#pragma cplusplus on
-struct Deletable34758 { virtual void vf08(int); };
-
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_3660[240];
-extern void AbilitySearchMenu_Create(void*);
-
-extern void AbilitySearchMenu_Destroy(void *, int);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_3750[248];
-extern void SeasonNameSearchMenu_Create(void*);
-
-extern void SeasonNameSearchMenu_Destroy(void *, int);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void NameKeyboard_LoadFiles(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void Picture_Destroy(void *, s32);
-class Obj3979C4_34BB8 { public: virtual void v08(s32); };
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 
@@ -484,50 +144,21 @@ static inline void v3C_34CA0(void *p, f32 a, f32 b) { ((V34CA0 *)p)->v3C(a, b); 
 #pragma cplusplus reset
 extern void *Screen_CreatePanel();
 extern void *NumberText_Create();
-extern void *NumberText_SetAlign();
-extern void Pane_SetRoot(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Screen_AttachNode(void *, void *);
 extern void Math_ClearVec4(void *);
 extern void NumberText_SetValue();
-extern void NumberText_SetColor();
 
 #pragma dont_inline reset
 #pragma opt_strength_reduction reset
 #pragma fp_contract reset
 #pragma opt_common_subs reset
 
-
 extern void NumberText_SetValue(s32, s32, s32, s32);
-extern void Screen_AttachNode(void *, void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 extern void *lbl_1_data_3890[];
 extern f32 lbl_1_rodata_29C0[18];
-extern void MenuScreen_Create(void *);
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Pane_Create(void *);
-extern void Slide_Create(void *);
-extern void NodeGroup_Create(void *);
 extern void SaveTeamRow_Release(void *);
-extern void NodeGroup_Destroy(void *, s32);
-extern void Slide_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
-extern void MenuScreen_Destroy(void *, s32);
-extern void MenuScreen_Init(void *);
-void SaveTeamRow_Create(void *arg0);
-Unk8003E330* SaveTeamMenu_Create(Unk8003E330* arg0);
-s32 SaveTeamRow_Destroy(s32 arg0, int arg1);
-
-#pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
-
-#pragma cplusplus reset
 
 const s32 lbl_1_rodata_2998[11] = { 0x1F, 0x687, 0xBDD, 0xA68, 0x219, 0, 0x20EB20E4, 0x20EF20DE, 0x20E320E0, 0x20EDFFFF, 0 };
 void *Scene_GetManager(void);
@@ -540,7 +171,6 @@ void SaveTeamMenu_LoadFiles(void *arg0) {
 }
 
 extern void MenuScreen_Build(void *);
-extern void Screen_AddHelpItem(void *, s32);
 extern void SaveTeamMenu_BuildParts(void *);
 extern void SaveTeamMenu_FillTeam(void *);
 /* Builds that screen and fills it with the team. */
@@ -609,7 +239,6 @@ extern s32 SaveTeamMenu_IsScrolling(struct Obj36170 *o);
 extern void SaveTeamMenu_ScrollUp(struct Obj36170 *o);
 extern void SaveTeamMenu_ScrollDown(struct Obj36170 *o);
 extern void SaveTeamMenu_DrawCursor(void *);
-extern void *ArrangeSave_Get(void);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
@@ -658,10 +287,6 @@ void SaveTeamMenu_UpdateChoice(u8 *self) {
 #pragma dont_inline reset
 #pragma inline_depth(smart)
 
-
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 /* Waits until the team is saved and leaves. */
 extern "C" void SaveTeamMenu_WaitSave(void *arg0) {
@@ -692,8 +317,6 @@ extern "C" {
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
-void Pane_SetRoot(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void Screen_AddPictureGroup(void *, s32, s32, s32);
 s32 SaveTeamMenu_IsDhLeague(void);
 s16 PlayerPlate_GetHeight(void);
@@ -702,8 +325,6 @@ void *PlayerPlate_New(void *, s32);
 void *PositionBadge_New(void *);
 void Screen_AttachNode(void *, void *);
 void Pane_SetRect(void *, void *);
-void Pane_SetRectTransformed(void *, s32);
-void Pane_SetClipping(void *, s32);
 void *Screen_CreateButtonIcon(void *, s32);
 void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);
 void *fn_1_10D1C(void *);
@@ -829,7 +450,6 @@ extern "C" void SaveTeamMenu_BuildParts(void *self_) {
 #pragma cplusplus reset
 #pragma ppc_iro_level reset
 
-
 u8 *Arrange_GetEditedSlot(void);
 s32 Team_GetMlbLeague(s32);
 /* Tells whether the team comes from the American League, which plays with a designated hitter. */
@@ -897,7 +517,6 @@ void SaveTeamMenu_FillTeam(void * self_) {
 #pragma opt_lifetimes reset
 #pragma cplusplus reset
 
-
 /* Puts the cursor on YES or on NO. */
 void SaveTeamMenu_DrawCursor(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
@@ -952,7 +571,6 @@ extern "C" void SaveTeamRow_Release(void *arg0) {
         *(VObj **)((char *)arg0 + 8) = 0;
     }
 }
-
 
 extern "C" void MenuScreen_BuildBackground(void);
 extern "C" void MenuScreen_BuildParts(void);

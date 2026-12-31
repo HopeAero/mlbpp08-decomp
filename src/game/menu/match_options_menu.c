@@ -41,7 +41,6 @@ extern "C" void fn_1_E4D1C(void *);
 extern void *OptionList_Find(void *, void *);
 extern int MatchOptionsMenu_GetItemValue(void *, int);
 
-
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
@@ -85,7 +84,6 @@ extern void *PictureOption_Create(void *, s32);
 extern void Screen_SetState(void *, int);
 extern void Memory_Delete(void *);
 
-
 extern void Memory_Delete(void *);
 void* Scene_GetManager(void);
 
@@ -98,7 +96,6 @@ void* Scene_GetManager(void);
 
 #pragma dont_inline reset
 
-
 #pragma scheduling reset
 #pragma dont_inline on
 
@@ -115,7 +112,6 @@ void* Scene_GetManager(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void Screen_AttachNode(void *, s32);
 #pragma cplusplus on
@@ -125,22 +121,14 @@ class D9AE8Obj { public: virtual void vf08(); virtual void vf0C(); virtual void 
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 class DA1B4_Cls { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); };
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -150,17 +138,17 @@ class DA1B4_Cls { public: virtual void vf08(); virtual void vf0C(); virtual void
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -176,27 +164,20 @@ class DA1B4_Cls { public: virtual void vf08(); virtual void vf0C(); virtual void
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 extern s32 Engine_GetPad(void);
-
 
 #pragma opt_dead_assignments off
 
 #pragma opt_dead_assignments reset
 extern void __destroy_arr(void *, void *, int, int);
 
-
 #pragma function_align 4
 
 #pragma function_align reset
-
-
-extern void Screen_AttachNode(void *, s32);
 
 extern void Memory_Delete(void*);
 #pragma scheduling 750
@@ -205,7 +186,6 @@ extern void Memory_Delete(void*);
 
 #pragma scheduling off
 
-
 #pragma scheduling reset
 
 #pragma scheduling off
@@ -213,11 +193,9 @@ extern void Memory_Delete(void*);
 
 #pragma scheduling reset
 
-
 #pragma scheduling 750
 
 #pragma scheduling reset
-
 
 #pragma function_align 4
 
@@ -247,7 +225,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw reset
@@ -256,7 +233,6 @@ extern "C" void Memory_Delete(void *);
 #pragma opt_lifetimes reset
 
 #pragma scheduling reset
-extern void Screen_SetState(void *, int);
 #pragma cplusplus on
 struct fn_1_E14A0_Obj {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -279,21 +255,17 @@ struct fn_1_E14A0_Obj {
 
 #pragma cplusplus reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
-
 #pragma legacy_struct_alignment on
 
 #pragma legacy_struct_alignment reset
-
 
 #pragma legacy_struct_alignment on
 #pragma auto_inline off
@@ -301,19 +273,14 @@ struct fn_1_E14A0_Obj {
 #pragma auto_inline reset
 #pragma legacy_struct_alignment reset
 
-
 #pragma dont_inline on
 
 extern void Pane_Draw(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, s32);
 #pragma optimize_for_size on
 
 #pragma ppc_iro_level 0
@@ -345,12 +312,9 @@ extern "C" void fn_1_16070(void *, s32);
 
 #pragma dont_inline reset
 
-extern void Screen_SetState(void *, int);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -381,7 +345,6 @@ void Screen_AddPictureGroup(void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma scheduling 750
 
 #pragma scheduling reset
@@ -391,7 +354,6 @@ void Screen_AddPictureGroup(void *, s32, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -407,7 +369,6 @@ extern void Picture_SetData(void *, void *);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma function_align 4
 #pragma opt_common_subs off
@@ -419,7 +380,6 @@ extern void Picture_SetData(void *, void *);
 #pragma opt_common_subs reset
 #pragma function_align reset
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
@@ -441,14 +401,11 @@ extern void Picture_SetData(void *, void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma explicit_zero_data on
-
 
 #pragma dont_inline on
 
@@ -462,7 +419,6 @@ extern void Picture_SetData(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void *lbl_1_data_165C8[];
 /* Gets the help graphic for a match option description. */
@@ -569,14 +525,10 @@ const T_E7460 *MatchOptionsMenu_GetItemPictures(s32 id) {
     return &optionPicturesE74[i];
 }
 
-
 extern void *lbl_1_data_16A38[];
 
 extern void *MatchOptionsPane_Create(void *);
 extern void *MatchOptionsPane_Destroy(void *, s32);
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 void *MatchOptionsMenu_Create(void *arg0);
 /* Copies an option row graphic descriptor before adjusting it for the controller. */
 void MatchOptionsMenu_CopyItemPictures(s32 *arg0, const s32 *arg1) {
@@ -650,7 +602,6 @@ void *MatchOptionsMenu_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void MenuScreen_Init(void *);
-extern "C" void fn_1_16070(void *, s32);
 /* Prepares the match options screen layout mode and single- or two-player state. */
 extern "C" void MatchOptionsMenu_Init(E78E4_Obj *arg0) {
     MenuScreen_Init(arg0);
@@ -756,7 +707,6 @@ void MatchOptionsMenu_LoadFiles(void *arg0) {
 s32 Match_GetGameMode(void);
 void Screen_StartBuild(void);
 s32 LoadingSign_IsMade(void);
-void LoadingSign_Show(s32);
 void MenuScreen_Refresh(void *);
 void fn_1_17308(void *);
 void *MatchOptionsMenu_GetSidePane(void *, s32);
@@ -1009,7 +959,6 @@ extern "C" void MatchOptionsMenu_UpdateInput(SelfE7F6C *self)
 }
 #pragma pop
 
-
 /* Gets the identifier of an option item widget. */
 s32 OptionWidget_GetId(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xE8);
@@ -1255,8 +1204,6 @@ struct VOE8604 {
 };
 extern "C" void MatchOptionsMenu_ApplyPreset(void *, s32);
 extern "C" void StretchFrame_SetStill(void *, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma inline_depth(0)
 s32 lbl_1_data_16580 = 0x4002480c;
 s32 lbl_1_data_16584[17] = {
@@ -1360,10 +1307,8 @@ extern "C" void MatchOptionsMenu_PressAccept(VE8604 *arg0, s32 arg1) {
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-
 void Math_ClearVec4(f32 *);
 void Layout_LoadPoint(f32 *, s32, s32);
-void Pane_SetX(void *, f32);
 /* Gets the widget kind of an option item. */
 s32 OptionWidget_GetKind(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xEC);
@@ -1437,8 +1382,6 @@ s32 MatchOptionItem_GetValue(void *arg0) {
 #pragma inline_depth(0)
 extern "C" void StretchFrame_SetStill(void *, s32);
 extern "C" void OptionList_Select(void *, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 /* Jumps back to OK or cancels the side's option editing when pressing B. */
 extern "C" void MatchOptionsMenu_PressCancel(E7D44_Cls *arg0, s32 arg1) {
     u8 *p = (u8 *)MatchOptionsMenu_GetSidePane(arg0, arg1);
@@ -1467,7 +1410,6 @@ extern "C" void MatchOptionsMenu_PressCancel(E7D44_Cls *arg0, s32 arg1) {
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-extern s32 lbl_1_data_1672C[];
 extern s32 lbl_1_data_16718[];
 #pragma cplusplus on
 struct fn_1_E9058_Obj {
@@ -1679,7 +1621,6 @@ extern void Pane_SetPosXY(void *, f32, f32);
 extern void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern void MatchOptionsMenu_BuildSidePanes(void *);
 extern void MatchOptionsMenu_BuildItems(void *);
-extern s32 lbl_1_data_16580;
 #pragma cplusplus on
 struct fn_1_E94B0_Obj {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -1817,9 +1758,7 @@ public:
 extern "C" {
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, s32);
-extern void *Screen_GetLayer(void *, s32);
 extern void *Screen_CreatePanel(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 extern void Pane_SetPosXY(void *, f32, f32);
 extern void Screen_AttachNode(void *, s32);
 extern void *MatchOptionsMenu_GetHelpPicture(s32);
@@ -1847,31 +1786,10 @@ extern s32 lbl_1_data_16584[17] ;
 #pragma cplusplus on
 #pragma function_align 4
 extern "C" {
-extern void Math_ClearVec4(f32 *);
-extern void Layout_LoadPoint(f32 *, s32, s32);
-extern void *Screen_GetLayer(void *, s32);
-extern void *Screen_CreatePanel(void *, s32);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void Screen_AttachNode(void *, s32);
 extern void *MatchOptionsMenu_GetHelpPicture(s32);
-extern void Picture_Load(void *, int, void *);
-extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern void *fn_1_10D1C(void *);
-extern void ScrollBar_SetPos(void *, f32, f32);
 extern s32 Match_GetGameMode(void);
 extern s32 Match_GetControlMode(void);
-extern u8 *Match_GetSide(s32);
-extern void *TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
-extern void Screen_AddPictureAt(void *, s32, s32, s32, f32, f32);
-extern s32 ControlTag_PickOwner(s32, s32, s32);
-extern s32 ControlTag_GetPicture(s32, s32);
-extern s32 Screen_AddLoadedPictureAt(s32, s32, s32, f32, f32);
-extern void *StretchFrame_New(void *, s32);
 extern void Pane_SetRect(void *, void *);
-extern void Pane_SetRectTransformed(void *, s32);
-extern void Pane_SetClipping(void *, s32);
-extern void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
 extern s32 lbl_1_bss_81D8[];
 }
 struct SideE95B0 {
@@ -2044,21 +1962,10 @@ class ObE9B1C { public:
 class Ob2E9B1C { public: virtual void m0(); virtual void m1(); virtual void m2(s32); };
 #pragma opt_lifetimes off
 #pragma cplusplus on
-extern "C" void *MatchOptionsMenu_GetItemRule(int, int);
 extern "C" void *MatchOptionItem_New(void *arg0, void *arg1, void *arg2, void *arg3);
 
 #pragma dont_inline on
 extern "C" {
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Node_SetAlpha(void *, f32);
-void *Picture_AddFromImage(void *, void *, s32);
-void *EmptyOption_New(void *, s32);
-void *PictureOption_New(void *, void *);
-void OptionList_Add(void *, void *);
-void *fn_1_CC724(void *);
-void *MatchOptionsMenu_GetWidgetDesc(void *, s32);
 }
 #define self ((u8 *)self_)
 struct SideE9B1C {
@@ -2160,7 +2067,6 @@ extern "C" void MatchOptionsMenu_BuildItems(void *self_) {
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
 
-
 /* Creates and attaches a split-row option item widget. */
 void *MatchOptionItem_New(void *arg0, void *arg1, void *arg2, void *arg3) {
     void *p = Memory_New(0x230);
@@ -2182,8 +2088,6 @@ void *MatchOptionItem_Create(void *arg0, void *arg1, void *arg2, void *arg3) {
     return arg0;
 }
 
-extern void *PictureOption_Create(void *, s32);
-extern void *lbl_1_data_169AC[];
 /* Sets the base help graphic index for an option item. */
 void MatchOptionItem_SetHelpBase(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x20C) = arg1;
@@ -2374,7 +2278,6 @@ extern "C" void MatchOptionsMenu_RefreshSide(u8 *self, s32 side) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 /* Gets the base help graphic index of an option item. */
 s32 MatchOptionItem_GetHelpBase(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x20C);
@@ -2457,7 +2360,6 @@ struct SEA614 {
     void *tex0;
     void *tex1;
 };
-extern "C" void *MatchOptionsMenu_GetItemRule(int, int);
 extern "C" void Picture_SetData(void *, void *);
 #pragma dont_inline on
 /* Enables or dims option rows depending on whether the Custom preset is selected. */
@@ -2501,10 +2403,8 @@ extern "C" void MatchOptionsMenu_UpdateRowLocks(SEA614 *self, s32 side) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void *MatchOptionsMenu_GetItemRule(int, int);
 extern "C" long Engine_GetPad(void);
 extern "C" int PadManager_IsMotorEnabled(long);
 extern "C" s32 Input_GetControllerType(s32);
@@ -2562,8 +2462,6 @@ struct Obj_EA9AC {
 extern "C" u8 lbl_1_bss_81E8[];
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void ScrollBar_SetPosition(void *, s32, s32);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 #pragma opt_lifetimes off
 /* Scrolls a side's option list up one row or jumps back to the top. */
 extern "C" void MatchOptionsMenu_ScrollUp(void *self_, s32 idx, s32 flag) {
@@ -2615,11 +2513,7 @@ struct Obj_EAB28 {
     V300_EAB28 v;
     u8 cnt;
 };
-extern "C" u8 lbl_1_bss_81E8[];
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 #pragma opt_lifetimes off
 /* Scrolls a side's option list down one row or jumps to the bottom. */
 extern "C" void MatchOptionsMenu_ScrollDown(void *self_, s32 idx, s32 flag) {
@@ -2653,7 +2547,6 @@ extern "C" void MatchOptionsMenu_ScrollDown(void *self_, s32 idx, s32 flag) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma opt_lifetimes reset
-
 
 #pragma inline_depth(0)
 /* Finds an option item widget by its identifier across both sides. */
@@ -2855,7 +2748,6 @@ extern "C" void MatchOptionsMenu_WriteSideOptions(void *self, s32 side, u8 *d)
     MatchOptionsMenu_SetItemValue(self, base + 0x16, (void *)0);
 }
 #pragma pop
-
 
 extern void Match_SetOptions(s32, u8 *);
 extern void Match_SetOptionPreset(s32, s32);

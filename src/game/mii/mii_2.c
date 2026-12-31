@@ -1,7 +1,6 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
@@ -46,7 +45,6 @@ typedef struct {
     s32 cmp;
 } D8008_Tree;
 
-
 extern void *SceneList_DestroyLink(void*, int);
 extern void fn_1_DAAE8(int *, int);
 extern s32 *CursorMap_CopyPlace(s32 *, s32 *);
@@ -58,10 +56,8 @@ int CursorMap_AreDifferent(void *arg0, void *arg1);
 int fn_1_DA468(int *arg0);
 void CursorMap_Remove(void *arg0, void *arg1);
 extern void CursorMap_RemoveAt(u8 *, int *);
-extern void Memory_Delete(void *);
 extern void fn_1_D98BC(void*);
 void* Scene_GetManager(void);
-extern void* gSceneManager[];
 /* Creates the manager that decides which scene of the game runs. */
 void *Scene_CreateManager(void *arg0) {
     void *p = Memory_New(0x450);
@@ -140,8 +136,6 @@ void* SceneList_DestroyEnd(register void* arg0, register int arg1) {
     return arg0;
 }
 
-extern u8 lbl_1_data_15B50[24];
-extern u8 lbl_1_data_15B28[16];
 void SceneList_Clear(void *);
 void fn_1_D98BC(void *arg0) {
     Memory_Delete(arg0);
@@ -651,7 +645,6 @@ void SceneList_Add(void *arg0, void *arg1) {
     *(unsigned int *)((char *)arg0 + 0x14) += 1;
 }
 
-extern u8 lbl_1_data_15B38[24];
 void SceneList_InitLink(void *);
 /* Prepares a link of a list of scenes with its scene. */
 void *SceneList_CreateLink(void *arg0, void *arg1) {
@@ -796,7 +789,6 @@ void Scene_AreFilesLoaded(void *arg0) {
     FileSet_AreLoaded(M2C_FIELD(arg0, s32 *, 0x440));
 }
 
-extern void* Engine_GetFiles(void);
 extern s32 FileLoader_IsLoaded(void*, s32);
 /* Tells if a file is already in memory. */
 void Scene_IsFileLoaded(s32 arg0, s32 arg1) {
@@ -1217,12 +1209,9 @@ D8008_Node *CursorTree_GetPrevious(D8008_Node *node)
     return p;
 }
 
-
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
-
 
 #pragma opt_dead_assignments off
 #pragma opt_dead_assignments reset
@@ -1294,25 +1283,17 @@ struct DemoDC44C {
 #pragma pop
 #pragma cplusplus reset
 
-
 #pragma function_align 4
 #pragma function_align reset
 
-
-extern void Screen_AttachNode(void *, s32);
-
-
-extern void Memory_Delete(void*);
 #pragma scheduling 750
 #pragma scheduling reset
 #pragma scheduling off
-
 
 #pragma scheduling reset
 #pragma scheduling off
 #pragma scheduling 750
 #pragma scheduling reset
-
 
 #pragma scheduling 750
 #pragma scheduling reset
@@ -1320,11 +1301,9 @@ extern void Memory_Delete(void*);
 #pragma scheduling on
 #pragma scheduling reset
 
-
 const f32 lbl_1_rodata_CF50 = 0.0f;
 const f32 lbl_1_rodata_CF54 = 1.0f;
 
 void *gSceneManager[1];
 u8 lbl_1_bss_81AC[4];
-
 

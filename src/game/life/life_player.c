@@ -89,7 +89,6 @@ void LifeTeamState_Clear(u8 *arg0) {
     }
 }
 #pragma dont_inline reset
-extern u8 *gLifeStats;
 /* Gives the numbers of the MLB Life player in one season. */
 u8 *LifeStats_GetSeason(s32 arg0) {
     return gLifeStats + arg0 * 0x1ac;
@@ -185,7 +184,6 @@ u8 *LifeStats_FindVersusPlayer(u32 arg0) {
     return (u8 *)ret;
 }
 
-
 #pragma function_align reset
 
 #pragma use_lmw_stmw on
@@ -245,7 +243,6 @@ extern "C" void LifeStats_AddRecentMatch(E4B9ED4 *__restrict src) {
 #undef G
 
 #pragma pop
-
 
 /* Gives the totals the player already had before MLB Life started. */
 void *LifeStats_GetPastCareer(void) { return gLifeStats + 0x34F8; }
@@ -423,7 +420,6 @@ s32 Season_GetToday(void);
 u16 Life_GetDebutDay(void);
 s32 Season_GetTeamStadium(s32);
 s32 Travel_GetPlace();
-u16 *Life_GetEquippedItem(s32);
 u8 LifeRetirement_GetYearsWithTeam(u8 *arg0) {
     return *arg0;
 }
@@ -566,11 +562,6 @@ u8 *Life_GetDayBatting(void) {
     return gLifeDayStats;
 }
 
-s32 Season_GetToday(void);
-u16 Life_GetDebutDay(void);
-s32 Season_GetTeamStadium(s32);
-s32 Travel_GetPlace();
-u16 *Life_GetEquippedItem(s32);
 /* Gives what the MLB Life player did on the mound today. */
 u8 *Life_GetDayPitching(void) {
     return gLifeDayStats + 0x5c;
@@ -614,7 +605,6 @@ void LifeEquipment_WearBat(void) {
 void *Season_GetCalendar(void);
 s32 Season_GetMonth(void);
 void Life_CalcJanuaryPay(void);
-u32 Life_CalcMonthPay(void);
 s32 Life_GetSpouse(void);
 u16 LifeGirl_GetLivingCost(s32);
 u8 Life_CountChildren(void);
@@ -818,7 +808,6 @@ s32 Life_ChooseNickname(void) {
 }
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 extern u32 LifeStatLine_GetAtBatsOrWins(void*);
 u32 LifeStatLine_GetAtBatsOrWins(void *arg0) { return *(u32 *)arg0 >> 22; }
@@ -1072,7 +1061,6 @@ void LifeGrowth_SlowNewSpecials(void) {
 
 // 49
 
-
 u8 PackedPlayer_GetPitchType(void *arg0, u8 arg1);
 u8 PackedPlayer_GetPitchLevel(void *arg0, u8 arg1);
 void LifeDayExp_SetSpecial(u8 *arg0, s32 arg1, s16 arg2) {
@@ -1241,7 +1229,6 @@ goto done;
 #pragma use_lmw_stmw reset
 #pragma opt_optimizecontrolflow reset
 
-
 s32 Life_ArePitchesAtLimit(void);
 s32 Life_IsPitcher(void);
 #pragma dont_inline on
@@ -1288,10 +1275,8 @@ void LifeGrowth_RaisePitchLimit(void) {
     LifeGrowthLimits_SetPitchTotal(Life_GetGrowthLimits(), 0xFF);
 }
 
-u16 *Life_GetEquippedItem(s32);
 void Life_ClearEquippedItem(s32);
 s32 Life_CountHomeItems(void);
-u16 *Life_GetHomeItem(s32);
 void Life_RemoveHomeItem(s32);
 void fn_1_4A212C(void);
 void fn_1_4A213C(s32);
@@ -1548,7 +1533,6 @@ void Life_UpdateLookGear(void) {
     if (*d != 0) PackedPlayer_SetAccessory1(p, ((u8 *)d)[2] + 1);
 }
 #pragma use_lmw_stmw reset
-
 
 const SlotTable4BBFA4 lbl_1_rodata_2E1F0 = { { { 0, 16 }, { 1, 32 }, { 2, 64 }, { 3, 128 }, { 4, 128 } } };
 const BonusTable4BC4FC lbl_1_rodata_2E218 = {

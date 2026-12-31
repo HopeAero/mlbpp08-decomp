@@ -18,7 +18,6 @@ extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Pane_SetRoot(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void *SurfBuilder_Build(void *, s32);
 void Screen_AttachNode(void *, s32);
 #pragma cplusplus on
 class VObj_6D9F8C {
@@ -56,7 +55,6 @@ void Pane_Draw(void);
 void *Memory_NewInHeap(s32, s32);
 void Screen_AttachNode(void *, s32);
 
-
 extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Pane_Create(void *);
@@ -81,30 +79,23 @@ extern void Picture_Create(void *);
 
 extern void Picture_Destroy(void *, int);
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma opt_common_subs off
 
-
 #pragma opt_common_subs reset
-
 
 #pragma scheduling off
 
 #pragma scheduling reset
-
 
 #pragma dont_inline on
 
@@ -118,50 +109,38 @@ extern void *ShopWallet_Get(void *);
 #pragma opt_lifetimes reset
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
-extern void *ShopWallet_Get(void *);
 extern s32 ShopCardPool_CountFielders(void *);
 extern void *ShopCardPool_Get(void);
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
 
-extern void *ShopWallet_Get(void *);
 #pragma dont_inline on
 
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
+#pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus on
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma cplusplus reset
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 extern "C" void Screen_AttachNodeAt(void);
@@ -188,11 +167,8 @@ extern "C" void Pane_EndClip(void);
 
 #pragma cplusplus reset
 
-
 #pragma function_align 4
 
-
-void *Memory_NewInHeap(s32, s32);
 void *ShopItemRow_Create(void *);
 void Screen_AttachNode(void *, s32);
 #pragma function_align reset
@@ -226,7 +202,6 @@ extern "C" void *ShopItemRow_Create(void *arg0) {
 
 #pragma cplusplus reset
 
-extern void Pane_Create(void*);
 extern void *lbl_1_data_164140[];
 void* ShopRowBase_Create(void* arg0) {
     Pane_Create(arg0);
@@ -282,7 +257,6 @@ extern "C" void *ShopItemRow_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void *NumberText_Create(void *, s32, s32);
@@ -402,7 +376,6 @@ void ShopItemRow_SetItem(u8 *self, s32 arg1) {
 #pragma dont_inline reset
 #pragma function_align reset
 
-
 s32 fn_1_6D9D00(s8 *arg0) { return arg0[0x15]; }
 
 int ShopItem_GetGroup(int* arg0) { return arg0[1]; }
@@ -470,7 +443,6 @@ void ShopItemRow_Refresh(void *self) {
     }
 }
 #pragma opt_lifetimes reset
-
 
 void* ShopCart_FindEntry(void);
 extern void ShopCartEntry_IsOwned(void*);
@@ -714,7 +686,6 @@ void ShopSubitemRow_SetItem(u8 *self, s32 arg1) {
 #pragma dont_inline reset
 #pragma function_align reset
 #pragma use_lmw_stmw reset
-
 
 int ShopItem_GetId(int* arg0) { return *arg0; }
 

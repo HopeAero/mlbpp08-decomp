@@ -191,8 +191,6 @@ public:
 extern "C" void SkinModel_Destroy(void **, s32);
 extern "C" void Memory_Delete(void **);
 #pragma cplusplus reset
-extern void *lbl_80146308[];
-extern s32 gShadowCount;
 extern void **gShadowRenderState;
 extern void **gProjectedShadowRenderState;
 extern void **gProjectedShadowShader;
@@ -310,7 +308,6 @@ void Shadow_CalcMatrix(void *arg0) {
 }
 #pragma pop
 
-
 void Shadow_ClearChanged(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x70) = (u8) (M2C_FIELD(arg0, u8 *, 0x70) & 0xFFFFFFBF);
 }
@@ -408,10 +405,6 @@ extern "C" void Shadow_LoadModel(VObj_8000F6C0 *arg0, s32 arg1, s32 arg2) {
 }
 #pragma cplusplus reset
 
-
-void *LoadingSign_Init(void *p, s32 arg1);
-
-
 #pragma cplusplus on
 struct Color_8000FA94 {
     f32 r, g, b, a;
@@ -424,7 +417,6 @@ struct Sprite_8000FA94 {
     f32 x, y, z, w;
 };
 extern "C" {
-void Node_Attach(void *, void *);
 void Node_SetAlpha(void *, f32);
 }
 namespace Pictures_8000FA94 { /* the four corners are white unless the caller says otherwise */
@@ -443,8 +435,6 @@ extern "C" void Node_DrawChildren(void);
 extern "C" void Node3D_Update(void);
 extern "C" void Node3D_Draw(void);
 
-
-extern "C" void LoadingSign_Build(void *arg0);
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -459,7 +449,6 @@ struct Sprite_8000FD3C {
     f32 x, y, z, w;
 };
 extern "C" {
-void Node_SetAlpha(void *, f32);
 void RenderState_SetBlend(s32, s32);
 void RenderState_SetBlendMode(s32, s32);
 }
@@ -467,11 +456,6 @@ namespace Pictures_8000FD3C { /* the four corners are white unless the caller sa
 extern "C" Sprite_8000FD3C *TexQuad_New(void *, void *, void *, s32, Color_8000FD3C = Color_8000FD3C(1.0f, 1.0f, 1.0f, 1.0f), Color_8000FD3C = Color_8000FD3C(1.0f, 1.0f, 1.0f, 1.0f), Color_8000FD3C = Color_8000FD3C(1.0f, 1.0f, 1.0f, 1.0f), Color_8000FD3C = Color_8000FD3C(1.0f, 1.0f, 1.0f, 1.0f));
 }
 #pragma cplusplus reset
-
-
-void Node_Attach_80010A64(void *arg0, void *arg1);
-
-
 
 M2C_UNK lbl_8031AAA8;
 void ** gProjectedShadowShader;

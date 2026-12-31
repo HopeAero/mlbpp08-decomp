@@ -1,25 +1,9 @@
 /* Functions from 0x0040D888 to 0x00417960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-typedef struct { u8 a; u8 b; } Pair29E20;
-extern void *lbl_1_data_134328[];
-void Player_Create(void *);
 #pragma cplusplus on
-struct D6A40_Del {
-    virtual ~D6A40_Del();
-};
-struct D890C_Holder {
-    D6A40_Del *object;
-};
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-struct VObj415024 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void fn_1_14348(void *);
 extern "C" void SeasonScreen_Refresh(void *);
-extern "C" void *LifePastFile_Get(void);
-extern "C" void LifePastFile_StartLoad(void *, s32);
-extern "C" void LifePastFile_Forget(void);
 extern "C" void fn_1_E4D1C(void *);
 struct VObj4129D4 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -49,11 +33,6 @@ struct VObjC0 {
     virtual void vfB8(); virtual void vfBC();
     virtual void vfC0(s32, s32);
 };
-struct VObj3474C {
-    virtual void vf08(); virtual void vf0C();
-    virtual s32 vf10(s32);
-};
-extern "C" VObj3474C *Season_GetMode(void);
 struct VObj412AB8 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -62,31 +41,8 @@ struct VObj412AB8 {
     virtual void vf48(void *);
 };
 extern "C" VObj412AB8 *PlayerPlate_New(void *, s32);
-extern "C" Obj2C44 *Picture_AddEmpty(void *);
 extern "C" void Picture_Load(void *, s32, u32);
 #pragma cplusplus reset
-extern s32 lbl_1_data_134650[2];
-extern f32 lbl_1_rodata_29F5C;
-extern f32 lbl_1_rodata_29F60;
-extern void CursorFrame_SetSize(void *, f32, f32);
-extern void CursorFrame_SetStill(void *, s32);
-typedef struct { u32 w[0x1A35]; } Cp68D4;
-typedef struct { u32 w[0xD57]; } Cp355C;
-typedef struct { u32 w[0x2C]; } Cp2C;
-typedef struct { u32 a; u8 b, c; } CpTail;
-typedef struct { u32 w[4]; } Bits4;
-void PlayerCard_SetInputLocked(void *, s32);
-void *Life_GetNewPlayer(void);
-void Player_Pack(void *, void *);
-u16 Player_GetId(void *);
-void Life_SetPlayerId(u16);
-u16 Life_GetPlayerId(void);
-void Player_GetTeam(u16);
-void Season_SetUserTeam(void);
-void LifeRealPlayerMenu_BuildParts(void *);
-void LifeRealPlayerMenu_ShowTeam(void *);
-s32 fn_1_DA32C(void *);
-void Scene_ShowBackground(void *);
 void SeasonScreen_Build(void *);
 void SeasonScreen_Create(void *);
 void SeasonScreen_Init(void);
@@ -97,34 +53,17 @@ void Pane_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_134238[];
-void *LifeAbilityMenu_Create(void *);
 extern void* Memory_New(u32);
 extern void Task_Start(void*, void*, s32);
-void LifePastFile_Open(void *, s32);
-void LifeAlbumMenu_SetState(void *, s32);
-M2C_UNK LifeAlbumMenu_BuildParts(void *);
-void *LifeSceneQueue_Get(void);
-s32 Life_PopNextScene(void *);
-s32 *Life_GetFamilyMember(s32 id);
-void Screen_AddHelpItem(void *, s32);
-void Screen_AddHelpButton(void *, s32, s32);
-void LifeFamilyNameMenu_Release(void);
 void *Screen_GetLayer(void *, s32);
-void *SeasonTeamPicker_New(void *, void *, s32);
-void SeasonTeamPicker_AddAllTeams(void);
-extern u8 lbl_1_data_134428[256];
-extern void LifeFamilyNameMenu_Create(void*);
 
-extern u8 layouts_40D8E8[68];
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 extern void SeasonScreen_Destroy(void *, int);
 extern void Memory_Delete(void *);
-extern void *Player_Destroy(void *, s32);
 void *Engine_GetSound(void);
 struct Rod29D90Ent { s32 unk0; s32 unk4; s32 unk8; };
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
-struct Rod29C10Ent { u32 unk0; u32 unk4; };
 void LifeSkillGrid_NextPlace(f32 *arg0, u8 arg1, f32 *arg2, u8 *arg3, u8 *arg4, f32 arg5, f32 arg6);
 void Math_ClearVec4(void *);
 void Sound_PlayEffect(void *, s32);
@@ -157,45 +96,15 @@ void LifeSkillMenu_DrawSkillLevels(void *);
 void *PositionBadge_New(void *);
 s32 PackedPlayer_GetMainPosition(void *);
 void PositionBadge_SetPosition(void *, u8);
-struct Rod16_29DB8 { s32 a, b, c, d; };
-extern struct Rod16_29DB8 lbl_1_rodata_29DB8;
-
-extern u8 lbl_1_data_133E58[];
 
 void SeasonScreen_Refresh(void *);
-void fn_1_17308(void *);
 void Screen_AddTitle(void *, s32, u32);
 void *Life_GetPlayerRecord(void);
-void LifeAbilityMenu_Build(void *);
-void *LifeAbilityMenu_Create(void *);
-extern u32 background_40D8E8;
-
-int AbilityPlate_MinLevel(int a, int b);
-
-extern void* Memory_New(u32);
-extern void* LifeAbilityHistoryMenu_Create(void*);
-extern void Task_Start(void*, void*, s32);
-int AbilityPlate_MaxLevel(int a, int b);
-
-extern u8 lbl_1_data_1340D0[];
 
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 #pragma cplusplus on
-struct V410FD0 { virtual ~V410FD0(); };
-struct S410FD0 {
-    u8 pad0[0x2BF8];
-    V410FD0 *a[3];
-    V410FD0 *b;
-    V410FD0 *c;
-    u8 pad1[4];
-    V410FD0 *d0[22], *d1[22], *d2[22], *d3[22], *d4[22], *d5[22], *d6[22];
-    V410FD0 *e[22][3];
-    V410FD0 *f[22][3][2];
-    V410FD0 *g[22][7][2];
-};
-extern "C" void fn_1_E4D1C(void *);
 #define DEL410FD0(x) if (x) { delete x; x = 0; }
 
 #pragma cplusplus reset
@@ -204,78 +113,16 @@ extern "C" void fn_1_E4D1C(void *);
 
 #pragma opt_lifetimes reset
 
-extern u8 lbl_1_rodata_29B98[68];
-
-extern u32 titleText_133F90;
 s32 Scene_GetCurrent(void *);
-u8 *Life_GetRetirementData(void);
-s32 Season_GetYearIndex(void);
-s32 Life_GetYearRecord(u32);
-void LifeAbilityHistoryMenu_Build(void *);
-u8 LifeRetirement_GetYearIndex(u8 *);
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
-class V41142C { public:
-    virtual void v08(int, int);
-    virtual void v0C(int, int);
-    virtual void v10(int, int);
-    virtual void v14(int, int);
-    virtual void v18(int, int);
-    virtual void v1C(int, int);
-    virtual void v20(int, int);
-    virtual void v24(int, int);
-    virtual void v28(int, int);
-    virtual void v2C(int, int);
-    virtual void v30(int, int);
-    virtual void v34(int, int);
-    virtual void v38(int, int);
-    virtual void v3C(int, int);
-    virtual void v40(int, int);
-    virtual void v44(int, int);
-    virtual void v48(int, int);
-    virtual void v4C(int, int);
-    virtual void v50(int, int);
-    virtual void v54(int, int);
-    virtual void v58(int, int);
-    virtual void v5C(int, int);
-    virtual void v60(int, int);
-    virtual void v64(int, int);
-    virtual void v68(int, int);
-    virtual void v6C(int, int);
-    virtual void v70(int, int);
-    virtual void v74(int, int);
-    virtual void v78(int, int);
-    virtual void v7C(int, int);
-    virtual void v80(int, int);
-    virtual void v84(int, int);
-    virtual void v88(int, int);
-    virtual void v8C(int, int);
-    virtual void v90(int, int);
-    virtual void v94(int, int);
-    virtual void v98(int, int);
-    virtual void v9C(int, int);
-    virtual void vA0(int, int);
-    virtual void vA4(int, int);
-    virtual void vA8(int, int);
-    virtual void vAC(int, int);
-    virtual void vB0(int, int);
-    virtual void vB4(int, int);
-    virtual void vB8(int, int);
-    virtual void vBC(int, int);
-    virtual void vC0(int, int);
-};
 struct Vec41142C { f32 v[4]; } __attribute__((aligned(16)));
 extern "C" {
 s32 Input_IsCancelPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); void *Engine_GetSound(void); void Sound_PlayEffect(void *, s32);
-void Screen_SetState(void *, s32); void SeasonLayout_GetPicturePosition(void *, s32, s32); void Pane_SetPos(void *, void *);
-extern s32 tabPlace[];
+void Screen_SetState(void *, s32); void Pane_SetPos(void *, void *);
 }
 
 #pragma cplusplus reset
-
 
 typedef struct { u8 id; u32 text; } Entry412324;
 typedef struct { u8 first; u32 unk4; u32 unk8; s32 type; } Range412324;
@@ -462,10 +309,6 @@ void LifeSkillMenu_BuildRoot(u8 *arg0) {
 }
 
 extern void *Screen_CreatePanel(void *, void *);
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, s32);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 /* Adds a frame between two marks of the screen of hobbies. */
 extern "C" void *LifeSkillMenu_AddFrame(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -562,7 +405,6 @@ void LifeSkillMenu_BuildSkillBars(u8 *self, void *arg1) {
 }
 #pragma opt_common_subs reset
 
-
 #pragma dont_inline on
 /* Empties the three marks that place a table of the screen of hobbies. */
 void *LifeSkillGrid_Init(void *arg0) {
@@ -612,7 +454,6 @@ void LifeSkillMenu_BuildHobbies(u8 *arg0, void *arg1) {
     }
 }
 #pragma opt_common_subs reset
-
 
 extern u32 Life_GetNickname(void);
 void *LifeSkillMenu_FindPicture(u8 *, u32, u32);
@@ -827,7 +668,6 @@ void LifeSkillMenu_DrawSkillNames(void *arg0) {
 #pragma ppc_iro_level reset
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
-typedef struct E4139D8 { u8 type; s32 id; } E4139D8;
 /* Draws the letter of the level of each skill. */
 void LifeSkillMenu_DrawSkillLevels(void *arg0) {
     void *LifeSkillGrid_Init(void *arg0);
@@ -929,7 +769,6 @@ void LifeSkillMenu_CalcRankMark(void *out, s32 level) {
 #pragma opt_optimizecontrolflow reset
 #pragma opt_propagation reset
 #pragma fp_contract reset
-
 
 /* Finds the picture of a number in a table. */
 void *LifeSkillMenu_FindPicture(u8 *arg0, u32 arg1, u32 arg2) {

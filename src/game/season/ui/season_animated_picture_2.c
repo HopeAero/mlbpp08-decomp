@@ -19,7 +19,6 @@ extern void Pane_SetScaleX(void *, f32);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
 
-
 extern void Memory_Delete(void *);
 void *Task_Start(void *, void *, int);
 void *Memory_New(u32);
@@ -71,7 +70,6 @@ extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
-
 #pragma cplusplus on
 
 #pragma dont_inline on
@@ -79,15 +77,12 @@ void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8]; s32 rest[8]; } lbl_1_data_148238;
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -99,7 +94,6 @@ extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -113,15 +107,11 @@ extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8
 
 #pragma cplusplus reset
 
-
-void *Task_Start(void *, void *, int);
 void *Memory_New(u32);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -130,7 +120,6 @@ void *Memory_New(u32);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 
@@ -138,20 +127,17 @@ void *Memory_New(u32);
 
 #pragma cplusplus reset
 
-
-#pragma cplusplus on
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+#pragma cplusplus on
+#pragma dont_inline on
+
+#pragma dont_inline reset
+#pragma cplusplus reset
 
 #pragma function_align 4
 
@@ -165,13 +151,11 @@ void *Memory_New(u32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -183,27 +167,23 @@ void *Memory_New(u32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
 
 #pragma cplusplus on
-
 
 #pragma opt_common_subs off
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma opt_common_subs reset
-
 
 #pragma dont_inline on
 
@@ -228,7 +208,6 @@ void *Memory_New(u32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -257,7 +236,6 @@ struct S56D9CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma auto_inline off
@@ -269,7 +247,6 @@ struct S56D9CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -310,9 +287,7 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -320,10 +295,7 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 void Pane_SetRoot(void *, s32);
-void Pane_SetPos(void *, void *);
-
 
 #pragma dont_inline on
 
@@ -338,13 +310,10 @@ void Pane_SetPos(void *, void *);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 void Pane_SetRoot(void *, s32);
-void Pane_SetPos(void *, void *);
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -352,17 +321,14 @@ void Pane_SetPos(void *, void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-
 
 #pragma optimize_for_size on
-
 
 #pragma cplusplus on
 #pragma optimize_for_size off
@@ -370,13 +336,11 @@ void Pane_SetPos(void *, void *);
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma fp_contract off
@@ -387,7 +351,6 @@ void Pane_SetPos(void *, void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma cplusplus on
@@ -408,10 +371,8 @@ void Pane_SetPos(void *, void *);
 
 #pragma cplusplus on
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
@@ -422,7 +383,6 @@ extern void *lbl_1_data_14A620[16];
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 

@@ -1,7 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #include "pair.h"
-extern void Pane_SetRoot(void *, s32);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsUpPressed(s32);
@@ -187,9 +187,7 @@ void LeagueInput_SetWait(s32, s32);
 void Sound_PlayEffect(void *, s32);
 void *Screen_GetLayer(s32, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void CursorFrame_SetKind(void *, s32);
-
 
 extern __declspec(section ".data") u32 gSeasonFeats;
 
@@ -200,26 +198,20 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void *Scene_GetManager(void);
 extern s32 Scene_GetCurrent(void *);
 extern void Scene_SaveCursor(void *, s32, s32);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -228,7 +220,6 @@ extern void Scene_SaveCursor(void *, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -237,14 +228,11 @@ extern void Scene_SaveCursor(void *, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -254,10 +242,8 @@ extern void Scene_SaveCursor(void *, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -266,11 +252,9 @@ extern void Scene_SaveCursor(void *, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -290,14 +274,9 @@ extern void Scene_SaveCursor(void *, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-extern void fn_1_14348(void *);
-
 
 #pragma dont_inline on
 
@@ -321,24 +300,17 @@ extern "C" void Screen_SetState(void *, s32);
 
 #pragma dont_inline reset
 
-
 extern s32 League_GetTeamCount();
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -360,30 +332,19 @@ extern s32 Input_IsCancelPressed(s32);
 
 extern void Math_CopyVec4_F118(void *, void *);
 
-
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 extern u8 gLeagueUnsaved[8];
-
-
-void fn_1_CD8D4(void *);
 
 void Screen_Update(void *);
 
-
-void fn_1_230268(void *);
-
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 
@@ -402,17 +363,11 @@ extern "C" s32 Input_IsDownPressed(s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
-
-void fn_1_230268(void *);
 
 #pragma dont_inline on
 
@@ -427,7 +382,6 @@ void fn_1_230268(void *);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -443,7 +397,6 @@ extern "C" void League_SetMatchIndex(void *arg0);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -451,7 +404,6 @@ extern "C" void* LeagueMode_Get(void);
 extern "C" s32 LeagueMode_IsBusy(void *);
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline reset
 
@@ -464,9 +416,7 @@ extern "C" void Screen_SetState(void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -474,24 +424,18 @@ extern "C" void Screen_SetState(void *, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" void Screen_SetState(void *, s32);
 
 #pragma cplusplus reset
 
-
-    
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
-
 s32 LeagueAutoPress_IsOn(u8 *);
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -501,7 +445,6 @@ s32 LeagueAutoPress_IsOn(u8 *);
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma opt_strength_reduction on
@@ -509,14 +452,12 @@ s32 LeagueAutoPress_IsOn(u8 *);
 extern "C" {
 void *Screen_GetLayer(s32, s32); void *Picture_AddFromFile(void *, s32, u32, s32); void NumberText_SetAlign(void *, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32); void *NumberText_Create(void *, s32, s32); void NumberText_SetColor(void *, s32); void NumberText_SetValue(s32, s32, s32, s32);
-void Pane_SetRoot(void *, s32);
 }
 #define P(o) (*(void **)(self + (o)))
 
 #undef P
 #pragma dont_inline reset
 #pragma opt_strength_reduction reset
-
 
 #pragma opt_loop_invariants off
 
@@ -528,9 +469,7 @@ void *Text_GetSeasonText(s32, s32); }
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 #pragma peephole off
@@ -538,18 +477,13 @@ void *Text_GetSeasonText(s32, s32); }
 #pragma peephole reset
 #pragma optimize_for_size reset
 
-
-extern void fn_1_14348(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_17308(void *);
-extern void fn_1_CD8D4(void *);
-
 
 #pragma cplusplus on
 extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -562,13 +496,10 @@ extern "C" void fn_1_17308(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -579,7 +510,6 @@ extern "C" void fn_1_17308(void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
-
 
 extern "C" void NumberText_SetSpacing(void *obj, s32 value);
 
@@ -591,9 +521,7 @@ extern "C" void *Math_SetPoint(void *, f32, f32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 extern void *lbl_1_data_129FE4[];
 
@@ -664,7 +592,6 @@ extern "C" s32 LeagueMainMenu_SelectOption(O395A84 *self, u32 n) {
 }
 #pragma cplusplus reset
 
-
 s32 LeagueMainMenu_GoBack(void) {
     void LeagueMainMenu_AskQuit();
     LeagueMainMenu_AskQuit();
@@ -677,21 +604,17 @@ void LeagueMainMenu_RequestFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)lbl_1_rodata_28018, 1);
 }
 
-void  fn_1_CD8D4(void *);
 void LeagueMainMenu_BuildButtons(void *);
 void LeagueMainMenu_BuildDayNumber(u8 *);
 void LeagueMainMenu_BuildMatchList(u8 *);
 void  LeagueMainMenu_BuildMatchCards(void *);
 void  LeagueMainMenu_BuildRanking(void *);
-void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 void LeagueMainMenu_BuildCursors(void *);
 void LeagueMainMenu_BuildStartWindow(void *);
 void LeagueMainMenu_InitCursor(void *);
 u8 League_GetSkipDay();
-s32  League_GetDay(void);
 int LeagueAutoPress_GetPort(int *);
 void LeagueMainMenu_SetFocus(u8 *, s32);
-s32  League_GetMatchesPerDay(void);
 int  League_IsMatchPlayed(s32 arg0);
 void  LeagueMainMenu_SetSelected(u8 *, s32);
 void LeagueMainMenu_Build(u8 *arg0) {
@@ -785,7 +708,6 @@ void LeagueMainMenu_StartEnter(void *arg0) {
 }
 
 void LeagueMainMenu_PlaceCursor(void *);
-void SeasonScreen_Refresh(void *);
 void LeagueMainMenu_Refresh(void *arg0) {
     SeasonScreen_Refresh(arg0);
     LeagueMainMenu_PlaceCursor(arg0);
@@ -1105,7 +1027,6 @@ void LeagueMainMenu_RefreshCursor(void *arg0) {
     LeagueMainMenu_PlaceCursor(arg0);
 }
 
-s32 League_GetMatchesPerDay(void);
 s32 LeagueMainMenu_GetFirstItem(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0:
@@ -1301,7 +1222,6 @@ extern "C" void LeagueMainMenu_BuildRanking(void *arg0x) {
     }
 }
 
-
 extern "C" int YesNoWindow_IsWaiting(void *);
 extern "C" int YesNoWindow_ReadAnswer(void *);
 extern "C" void *Engine_GetSound(void);
@@ -1476,21 +1396,14 @@ void LeagueMainMenu_DestroyThunk(u8 *arg0, int arg1) {
 void* LeagueMode_Get(void);
 void* LeagueMode_Get(void);
 
-
-void* Scene_GetManager(void);
-
-
 void LeagueMode_StartSave(void *arg0);
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 
-
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);
@@ -1540,7 +1453,6 @@ extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void UpdateTask_TryCast(void);
 
-
 #pragma cplusplus on
 class D397EEC { public: virtual ~D397EEC(); };
 #define DEL397EEC(p) if (p) { delete p; p = 0; }
@@ -1552,11 +1464,9 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" VCls39890C *LeagueMainMatchCard_New(VCls39890C *owner);
 #pragma cplusplus reset
-
 
 void *lbl_1_data_129FE4[83] = {
     0, 0, (void *)LeagueMainMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
@@ -1576,4 +1486,3 @@ void *lbl_1_data_129FE4[83] = {
     (void *)SeasonScreen_HasSceneHelpMode, (void *)SeasonScreen_GetSceneHelpMode, 0, 0, (void *)LeagueMainMenu_DestroyThunk, (void *)LeagueMainMenu_AutoPressThunk,
     (void *)LeagueMainMenu_AutoPress, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
-extern u8 gLeagueUnsaved[8];

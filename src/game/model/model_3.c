@@ -1,7 +1,6 @@
 /* Functions from 0x0016FAE0 to 0x00170878 of ovl_main. */
 #include "common.h"
 
-
 extern void *lbl_1_data_26920[];
 extern void *PlateModel_Create(void*);
 extern void *BatModel_Create(void*);
@@ -72,19 +71,14 @@ extern "C" void Node_SetAlpha(void *, f32);
 extern "C" void Shadow_SetProjected(void *, s32);
 extern "C" void Shadow_SetFlatten(void *, s32);
 extern "C" void RenderState_SetBlend(void *, int);
-extern "C" const f32 lbl_1_rodata_12E38;
 #pragma cplusplus reset
 extern const f32 lbl_1_rodata_12E48[];
 
-
 extern void *lbl_1_data_268C8[];
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 extern void *BatModel_Destroy(void *, s32);
@@ -128,15 +122,11 @@ void Model_SetRoleAndGear(void *self, int role);
 /* Chooses the hand a character uses: right-handed or left-handed. */
 void Model_SetSide(void *arg0, s32 arg1);
 
-
 /* Chooses how the catcher's mitt is: none, normal or closed. */
 void Model_SetMittShape(void *arg0, int arg1);
 
-
 #pragma dont_inline reset
 
-
-extern int Model_IsVisible(void *);
 #pragma cplusplus on
 #pragma dont_inline on
 /* Shows or hides a character with its shadow. */
@@ -175,13 +165,10 @@ static inline void setCatcherGear(u8 *p, s32 value) {
     }
 }
 
-
 /* Applies what changed since the last frame: gear, then head, then uniform. */
 void Model_Refresh(u8 *p);
 
-
 extern void *FileData_LoadModel(s32, s32);
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -192,25 +179,16 @@ extern void *FileData_LoadModel(s32, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
-extern "C" VObj16683C *RenderState_Create(void);
-extern "C" void RenderState_SetLighting(void *, int);
-extern "C" void RenderState_SetCulling(void *, int);
-extern "C" void ModelNode_SetShaderMode(void *, int);
 extern "C" void *FileData_LoadModel(s32, s32);
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 extern void *BatModel_Destroy(void *, s32);
 extern int Model_Init(void *);
@@ -219,10 +197,8 @@ extern s32 BatModel_Attach(void *, s32, s32, s32);
 extern void Model_SetDetail(void *, s32);
 extern void Model_SetShadowMode(void *, s32);
 
-
 extern void BatModel_SetSide(void *, s32);
 extern void BatModel_SetShadow(void *, s32);
-
 
 #pragma cplusplus on
 extern "C" void DressedModel_SetVisible(void *, int);
@@ -234,34 +210,26 @@ void BatModel_SetType();
 void BatModel_SetShadow(void *arg0, s32 arg1);
 void Model_SetShadowVisible(void *arg0, s32 arg1);
 void BatModel_SetShadowHeight(void *, f32);
-void Model_SetShadowHeight(void *arg0, f32 arg1);
 void BatModel_SetSide(void *arg0, s32 arg1);
 void Model_SetSide(void *arg0, s32 arg1);
 
-
 void BatModel_SetShadowDirection(void *arg0);
-void Model_SetShadowDirection(void *arg0, s32 arg1);
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma opt_propagation off
 #pragma opt_propagation reset
 
-
 #pragma opt_propagation off
 #pragma opt_propagation reset
-
 
 #pragma dont_inline on
 /* Creates a character of the at-bat, with room for eight motions. */
@@ -273,7 +241,6 @@ void *PlateModel_Create(void *arg0);
 
 /* Destroys a character of the at-bat. */
 void* PlateModel_Destroy(void* arg0, int arg1);
-
 
 /* Makes the model of a bat. */
 void *BatModel_Create(void *arg0);
@@ -288,12 +255,10 @@ extern "C" void *BatModel_Destroy(void *self, s32 arg1);
 s32 BatModel_Attach(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 /* Chooses the hand the bat is made for: right-handed or left-handed. */
 void BatModel_SetSide(void *arg0, s32 arg1);
 #pragma dont_inline reset
-
 
 extern u32 lbl_1_data_267F8[14];
 extern void *FileData_LoadTexture(s32, u32);
@@ -347,7 +312,6 @@ void BatModel_SetShadowDirection(void *arg0);
 /* Chooses whether a bat casts its shadow. */
 extern "C" void BatModel_SetShadow(void *arg0, s32 arg1);
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 /* Makes the bat more or less see-through. */
@@ -418,7 +382,6 @@ extern "C" {
 void ModelNode_SetShader(void *, void *);
 void *ModelNode_GetModel(void *);
 }
-extern const f32 lbl_1_rodata_12E38;
 
 /* Readies the bat: the right-handed and left-handed models, a shadow for each, and, if asked, the reflection. */
 extern "C" void BatModel_Init(u8 *self, s32 light, s32 shines) {

@@ -2,7 +2,6 @@
 #include "common.h"
 #include "unk8003E330.h"
 
-
 #pragma cplusplus on
 class VDel4FB554 { public: virtual void vf08(s32); };
 class VChild4E23E0 {
@@ -31,7 +30,6 @@ extern void Pane_Destroy(void *, s32);
 typedef struct VObj2F0 { u8 pad[0x2F0]; void *obj; } VObj2F0;
 extern void *Memory_New(u32);
 
-
 extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern s16 *Layout_GetPlace(s32, s32);
@@ -45,7 +43,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 
-
 extern __declspec(section ".data") u32 lbl_1_bss_204F0;
 
 extern __declspec(section ".data") u32 gSeasonUserInfo;
@@ -56,9 +53,7 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-
 extern void CpuTrade_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_1410F0[];
 extern void CpuTrade_Create(void *);
 extern void CpuTrade_Set(void *, void *);
@@ -231,7 +226,6 @@ extern s32 Season_IsOffSeason(void);
 extern s32 CpuTrade_IsNeededToday(void *);
 extern s32 Trade_FindStar(void *, s32, s32, void *);
 extern void LifeNews_AddHeading(void);
-extern void *SeasonMessage_GetQueue(void);
 extern void TradeNotice_SetPlayers(void *, void *, s32);
 extern void *Season_GetCalendar(void);
 #pragma cplusplus on
@@ -328,7 +322,6 @@ extern "C" void *LifeTextFrame_New(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *lbl_1_data_141138[];
 extern void Panel_Destroy(void *, s32);
 #pragma cplusplus on
 /* Deletes the frame that explains things at the foot of a screen. */
@@ -368,7 +361,6 @@ extern s32 lbl_1_data_141120[];
 extern s32 lbl_1_data_14112C[];
 static inline void Alpha4DC9B4(void *p, f32 v) { ((void (*)(void *, s32))Text_SetLineSpacing)(p, (s32)v); }
 
-
 const f32 lbl_1_rodata_2FA68[1] = { 486.0f }; static const f32 w4DC9B4[1] = { 92.0f }; static const f32 b4DC9B4[1] = { 66.0f }; static const f32 lineSteps4DC9B4[3] = { 26.0f, 25.0f, 17.0f }; static const f32 c4DC9B4[2] = { 0.0f, 0.0f };
 #pragma cplusplus on
 /* Gives the frame its size and prepares its two lines. */
@@ -401,7 +393,6 @@ extern "C" void LifeTextFrame_Build(void * self_, s32 mode, s32 a, s32 b) {
 #undef self
 #pragma inline_depth(smart)
 #pragma dont_inline reset
-
 
 extern void Panel_SetOuterWidth(void);
 extern void Pane_SetY(void *, f32);
@@ -440,7 +431,6 @@ static inline f32 Pos4DCC6C(s32 i, f32 base, f32 step) { return base + step * (f
 #pragma cplusplus reset
 
 typedef struct { u8 p0[0x15c]; void *x15c; s32 x160; s16 x164; } S4DCC6C;
-extern s32 lbl_1_data_14112C[];
 
 #define PLACE4DCC6C(i) { s16 *pos = Layout_GetPlace(0x10b7, lbl_1_data_14112C[i]); s32 y = pos[1]; \
     ((void (*)(void *, f32))Pane_SetX)(self->x15c, pos[0] + self->x164); Pane_SetY(self->x15c, y); }
@@ -490,7 +480,6 @@ void LifeTextFrame_SetLineSpacing(u8 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-
 #pragma cplusplus on
 /* Shows or hides one of the lines of the frame. */
 extern "C" void LifeTextFrame_ShowLine(C4DCEDC *arg0, s32 arg1, s32 arg2) {
@@ -506,7 +495,6 @@ extern "C" void LifeTextFrame_ShowLine(C4DCEDC *arg0, s32 arg1, s32 arg2) {
     }
 }
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 /* Tells if a player is on the MLB Life player's team, without counting himself. */
@@ -793,16 +781,12 @@ extern "C" void LifeGauge_Build(u8 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void Pane_Destroy(void *, s32);
-
-
 #pragma cplusplus on
 extern "C" {
 void (LifeTraitPanel_PlaceCursor)(u8 *arg0);
 void (LifeTraitPanel_StartScroll)(u8 *arg0);
 }
 #pragma cplusplus reset
-
 
 #pragma opt_common_subs off
 #pragma cplusplus on
@@ -814,7 +798,6 @@ const f32 lbl_1_rodata_2FA90[2] = { 176.0f, 0.0f };
 
 #pragma opt_common_subs reset
 
-
 /* Puts the frame over the chosen trait. */
 void LifeTraitPanel_PlaceCursor(u8 *arg0);
 #pragma cplusplus on
@@ -823,18 +806,15 @@ struct EmptyPos4DE6C8 { f32 v[4]; EmptyPos4DE6C8() {} } __attribute__((aligned(1
 #pragma dont_inline off
 extern "C" void Pane_SetY(void *, f32);
 
-
 /* Starts moving the list of traits towards the cursor. */
 extern "C" void LifeTraitPanel_StartScroll(u8 *arg0);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus reset
-
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -846,13 +826,10 @@ extern "C" void LifeTraitPanel_StartScroll(u8 *arg0);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -863,34 +840,26 @@ extern "C" void LifeTraitPanel_StartScroll(u8 *arg0);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma opt_propagation off
 #pragma opt_propagation reset
-
 
 #pragma legacy_struct_alignment on
 #pragma function_align 4
 #pragma legacy_struct_alignment reset
 #pragma function_align reset
 
-
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 extern "C" {
@@ -901,20 +870,14 @@ void Picture_Load(void *, s32, s32);
 }
 #pragma cplusplus reset
 
-
-extern void *Pane_Create(void *);
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -931,7 +894,6 @@ extern void *Pane_Create(void *);
 #pragma use_lmw_stmw reset
 #pragma opt_optimizecontrolflow reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw on
@@ -944,7 +906,6 @@ extern void *Pane_Create(void *);
 
 #pragma cplusplus on
 extern "C" void Pane_SetRoot(void *, s32);
-
 
 extern "C" void CpuTrade_RunTeam(void);
 extern "C" void Panel_SetSize(void);

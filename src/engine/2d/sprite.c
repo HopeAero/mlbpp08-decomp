@@ -43,21 +43,13 @@ typedef struct RectOwner {
     ScrRect *rect;
 } RectOwner;
 
-extern ViewRect gPaneOrigin;
 extern u8 gSpriteTypeId[4];
 extern s32 gSpriteCount;
 extern void *lbl_80146A48[];
 
-extern void Node_Destroy(void *, int);
 extern void Memory_Delete(void *);
-void Node_Init(void *);
-void Node_SetDrawPass(void *, s32);
 void Pane_Destroy(void *, s32);
-extern u8 lbl_80146A10[];
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
 int Pane_TryCast(int, void *, int *);
 void *Pane_Create(void *);
 void *memset(void *, int, u32);
@@ -70,7 +62,6 @@ int Sprite_TryCast(int arg0, void *arg1, int *arg2) {
     return Pane_TryCast(arg0, arg1, arg2);
 }
 
-typedef struct { f32 x, y, w, h; } Box8001CFE4;
 void Sprite_GetLocalRect(f32 *out, const RectOwner *owner) {
     ScrRect *r = owner->rect;
     
@@ -362,7 +353,6 @@ void Sprite_Draw(void *arg0) {
     Gfx_SetViewport(gGraphics, &viewport);
 }
 #pragma pop
-
 
 extern void Node_Insert(void);
 extern void Node_SetVisible(void);

@@ -20,7 +20,6 @@ extern void *lbl_1_data_6E50[];
 extern void *SaveLayout_Create(void *);
 extern void *memset(void *, int, unsigned long);
 void* MainSaveBlock_Get(void);
-extern void* lbl_1_bss_7338[];
 extern void SaveBlock_Create(void *);
 extern void RemoteSaveLayout_Create(void *);
 extern s32 SaveBlock_IsChecksumGood(void *, s32, s32, s32);
@@ -425,7 +424,6 @@ extern void SaveBlock_Clear(void *);
 extern void *RemoteSaveLayout_GetVersion(void *, s32);
 extern void RemoteSaveLayout_Destroy(void *, s32);
 extern void SaveBlock_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 s32 SlotSaveBlock_GetFile(char *arg0) { return *(s32 *)(arg0 + 0x11C); }
 
 s32 SlotSaveBlock_GetOwnLayout(char *arg0) { return *(s32 *)(arg0 + 0x110); }
@@ -600,12 +598,10 @@ int RemoteAddress_IsSet(u8 *arg0) {
     return 0;
 }
 
-extern s32 SaveBlock_GetSizeOfSection(void *, s32);
 void RemoteSaveBlock_IsChecksumGood(void *arg0) {
     SaveBlock_IsChecksumGood(arg0, M2C_FIELD(arg0, s32 *, 8), SaveBlock_GetSizeOfSection(arg0, M2C_FIELD(arg0, s32 *, 0xB4)), M2C_FIELD(arg0, s32 *, 0xB8));
 }
 
-extern void SaveBlock_CalcChecksum(void *, s32, s32, void *);
 void RemoteSaveBlock_CalcChecksum(char *arg0) {
     SaveBlock_CalcChecksum(arg0, *(s32 *)(arg0 + 8), SaveBlock_GetSizeOfSection(arg0, *(s32 *)(arg0 + 0xB4)), arg0 + 0xB8);
 }
@@ -631,7 +627,6 @@ void *FileSaveLayout_Create(void *arg0) {
 #pragma dont_inline reset
 
 extern void SaveLayout_Destroy(void *, int);
-extern void Memory_Delete(void *);
 s32 FileSaveLayout_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         SaveLayout_Destroy((void *)arg0, 0);
@@ -682,7 +677,6 @@ void *MainSaveLayout_Create(void *arg0) {
     return arg0;
 }
 
-extern void Memory_Delete(void*);
 #pragma dont_inline on
 s32 MainSaveLayout_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -765,7 +759,6 @@ u8 *MainSaveLayout_GetTitle(void) {
     extern u8 lbl_1_data_6F18[36];
     return lbl_1_data_6F18;
 }
-
 
 extern void SaveBlock_IsPartEmpty(void);
 extern void fn_1_5FEFC(void);

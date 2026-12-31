@@ -44,7 +44,6 @@ typedef struct Rgba8 { u8 r, g, b, a; } Rgba8;
 typedef struct UnkPal { u8 pad0[4]; Rgba8 *colors; } UnkPal;
 typedef struct Unk145BA0 { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void *motions; s32 motion; s32 nextMotion; u8 pad1C[8]; s32 count[3]; s32 index; } Unk145BA0;
 
-
 extern void Memory_Delete(void*);
 extern void Anim_UpdateBlend(void *, s32);
 #pragma cplusplus on
@@ -53,22 +52,17 @@ typedef void (SeqOwner::*SeqOwnerFn)();
 typedef struct SeqStep { SeqOwnerFn fn; s32 unkC; } SeqStep;
 static inline void SeqStep_call(void *owner, SeqStep *step) { (((SeqOwner *)owner)->*(step->fn))(); }
 #pragma cplusplus reset
-extern void __destroy_arr(void *, void *, s32, s32);
 extern void *FileData_LoadTexture(s32, s32);
 extern void *FileData_LoadPalette(s32, s32);
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
 
-
 #pragma scheduling on
-
 
 #pragma scheduling on
 
@@ -86,7 +80,6 @@ extern void *FileData_LoadPalette(s32, s32);
 #pragma scheduling on
 #pragma scheduling on
 
-
 #pragma scheduling off
 
 #pragma scheduling on
@@ -122,7 +115,6 @@ extern void *FileData_LoadPalette(s32, s32);
 #pragma use_lmw_stmw reset
 
 #pragma scheduling off
-
 
 #pragma scheduling on
 #pragma dont_inline on
@@ -154,7 +146,6 @@ extern void *FileData_LoadPalette(s32, s32);
 #pragma scheduling reset
 
 #pragma scheduling on
-
 
 #pragma scheduling on
 #pragma scheduling reset
@@ -186,11 +177,9 @@ extern void *FileData_LoadPalette(s32, s32);
 
 #pragma scheduling on
 
-
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
-
 
 #pragma cplusplus on
 #pragma scheduling on
@@ -206,7 +195,6 @@ extern void *FileData_LoadPalette(s32, s32);
 #pragma scheduling reset
 #pragma cplusplus reset
 
-
 #pragma scheduling reset
 #pragma scheduling on
 #pragma cplusplus on
@@ -214,7 +202,6 @@ extern void *FileData_LoadPalette(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
@@ -231,7 +218,6 @@ extern void *FileData_LoadPalette(s32, s32);
 
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
@@ -244,12 +230,10 @@ extern void *FileData_LoadPalette(s32, s32);
 #pragma scheduling on
 #pragma scheduling reset
 
-
 #pragma scheduling reset
 
 #pragma scheduling reset
 
-extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma scheduling on
 #pragma peephole on
 
@@ -258,7 +242,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma scheduling reset
 #pragma peephole reset
@@ -274,7 +257,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -282,28 +264,22 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus reset
 
 #pragma scheduling reset
-
 
 #pragma cplusplus on
 extern "C" void Memory_Delete(void *);
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
-
 
 #pragma scheduling on
 
-
 #pragma scheduling reset
 
 #pragma optimize_for_size on
@@ -317,12 +293,10 @@ extern "C" void Memory_Delete(void *);
 #pragma scheduling reset
 #pragma optimize_for_size reset
 
-
 #pragma optimize_for_size off
 #pragma optimize_for_size reset
 
 #pragma optimize_for_size reset
-
 
 #pragma dont_inline on
 
@@ -332,7 +306,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -341,13 +314,11 @@ extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
@@ -386,21 +357,13 @@ extern "C" void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -410,16 +373,17 @@ extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma scheduling on
-
 
 #pragma scheduling reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -472,11 +436,9 @@ extern "C" void Memory_Delete(void *);
 #pragma scheduling reset
 #pragma cplusplus reset
 
-
 #pragma scheduling reset
 
 #pragma scheduling on
-
 
 #pragma dont_inline on
 #pragma scheduling on
@@ -496,14 +458,11 @@ extern "C" void Memory_Delete(void *);
 
 #pragma scheduling reset
 
-
 #pragma scheduling on
 
 #pragma scheduling reset
 
-
 #pragma scheduling on
-
 
 #pragma cplusplus on
 #pragma scheduling on
@@ -531,13 +490,11 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
 #pragma scheduling on
 #pragma fp_contract off
 
 #pragma fp_contract reset
 #pragma scheduling reset
-
 
 /* BatterAnim_RunSwing: retail pools these through jumptable_1_data_1AF48 (+0x5D8 table, +0x778 sources);
    placeholder values until that TU and its .data are split out. */
@@ -556,7 +513,6 @@ extern void Memory_Delete(void *);
 
 #pragma fp_contract off
 
-
 #pragma fp_contract reset
 
 #pragma opt_common_subs off
@@ -569,23 +525,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma scheduling off
-#pragma scheduling 750
-
-#pragma scheduling reset
-#pragma scheduling reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -600,13 +539,25 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma scheduling off
+#pragma scheduling 750
+
+#pragma scheduling reset
+#pragma scheduling reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma scheduling on
 
 #pragma scheduling reset
 
 #pragma scheduling reset
-
 
 extern void *lbl_1_data_1D820[];
 #pragma dont_inline on
@@ -758,7 +709,6 @@ extern "C" void UmpireAnim_StepRunGesture(StepRun *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 /* Action 0, before any motion is asked: nothing to run. */
 void UmpireAnim_RunNone(void) {
 }
@@ -803,7 +753,6 @@ extern "C" void UmpireAnim_RunReady(StepRun *arg0) {
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 /* Starts the umpire's resting pose. */
 void UmpireAnim_StartReady(s32 *arg0) {
@@ -877,9 +826,6 @@ extern "C" void UmpireAnim_RunStrike(StepRun *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
-extern s32 UmpireMotions_GetMotion(void *, s32);
-extern s32 UmpireMotions_GetFile(void *);
 /* Starts the umpire's strike gesture. */
 void UmpireAnim_StartStrike(s32 *arg0) {
     s32 r;
@@ -985,12 +931,9 @@ extern "C" void UmpireAnim_RunBall(StepRun *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 /* Step after the last one of the strike steps: does nothing, the last clip stays as it ended. */
 void UmpireAnim_EndStrike(void) {}
 
-s32 UmpireMotions_GetMotion(void *, s32);
-s32 UmpireMotions_GetFile(void *);
 /* Starts the umpire's gesture for a ball. */
 void UmpireAnim_StartBall(Unk145BA0 *arg0) {
     s32 i;
@@ -1093,7 +1036,6 @@ extern "C" void UmpireAnim_RunHitByPitch(StepRun *arg0) {
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 /* Step after the last one of the ball steps: does nothing, the last clip stays as it ended. */
 void UmpireAnim_EndBall(void) {}
@@ -1198,7 +1140,6 @@ extern "C" void UmpireAnim_RunCloseBall(StepRun *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 /* Step after the last one of the hit by pitch steps: does nothing, the last clip stays as it ended. */
 void UmpireAnim_EndHitByPitch(void) {}
 
@@ -1214,8 +1155,6 @@ void UmpireAnim_HoldCloseBall(Fn1476D4S *p) {
     }
 }
 
-extern s32 UmpireMotions_GetMotion(void *, s32);
-extern s32 UmpireMotions_GetFile(void *);
 /* Starts the umpire's gesture for a close ball once the wait is over. */
 void UmpireAnim_StartCloseBall(s32 *arg0) {
     s32 r;
@@ -1288,7 +1227,6 @@ extern "C" void UmpireAnim_RunLastStrike(StepRun *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 /* Step after the last one of the close ball steps: does nothing, the last clip stays as it ended. */
 void UmpireAnim_EndCloseBall(void) {}
 
@@ -1304,8 +1242,6 @@ void UmpireAnim_HoldLastStrike(Fn1476D4S *p) {
     }
 }
 
-extern s32 UmpireMotions_GetMotion(void *, s32);
-extern s32 UmpireMotions_GetFile(void *);
 /* Starts the gesture of the strikeout that ends the half inning once the wait is over. */
 void UmpireAnim_StartLastStrike(s32 *arg0) {
     s32 r;
@@ -1383,7 +1319,6 @@ extern "C" void UmpireAnim_RunFoul(StepRun *arg0) {
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 /* Goes straight to the foul gesture: this one has no wait. */
 void UmpireAnim_HoldFoul(Fn1476D4S *p) {
@@ -1474,7 +1409,6 @@ extern "C" void UmpireAnim_RunHomeRun(StepRun *arg0) {
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 /* Goes straight to the home run gesture: this one has no wait. */
 void UmpireAnim_HoldHomeRun(Fn1476D4S *p) {
@@ -1600,7 +1534,6 @@ s32 UniformPainter_Load(u8 *obj, s32 kind) {
     return 1;
 }
 #pragma use_lmw_stmw reset
-
 
 typedef struct { u8 r, g, b, a; } Col149DA4;
 void UniformPainter_PaintBody();
@@ -1875,11 +1808,8 @@ void UniformPainter_PaintBody(u8 *self, s32 idx) {
 #pragma dont_inline reset
 #pragma legacy_struct_alignment reset
 
-
 /* Copies a colour. */
 void Math_CopyColor(Rgba8 *__restrict dst, const Rgba8 *__restrict src);
-extern int PaletteCopy_Upload();
-extern int PaletteCopy_SetColor();
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma fp_contract off
@@ -1897,7 +1827,6 @@ void UniformPainter_MakeNumberColors(u8 *self, s32 idx);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 /* Gets the light tone of one of the 32 colours of made-up uniforms. */
 Rgba8 UniformPainter_GetLightTone(UnkPal *p, s32 i);
 
@@ -1911,12 +1840,10 @@ Rgba8 UniformPainter_GetDarkTone(UnkPal *p, s32 i);
 Col149DA4 Math_BlendColor(void *self, u8 *c1, s32 start, u8 *c2, s32 cur, s32 end);
 #pragma fp_contract reset
 
-
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -1927,9 +1854,7 @@ extern void *UniformPainter_GetUniform(void *, s32);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -1938,14 +1863,12 @@ extern void *UniformPainter_GetUniform(void *, s32);
 extern void UniformPainter_Paint(void *, s32);
 #pragma dont_inline on
 
-
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
-
 
 extern void UmpireAnim_Destroy(void);
 void *lbl_1_data_1D820[4] = { 0, 0, (void *)UmpireAnim_Destroy, 0 };
@@ -1960,24 +1883,11 @@ s32 lbl_1_data_1D898[26] = {
     0x4001cba0, 0x4001d5e0, 0x4001e020, 0x4001ea60, 0x4001f4a0, 0x4001fee0, 0x40020920, 0x40021360
 };
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
 void * gUniformPainter[2];
-extern s8 lbl_1_bss_8371;
-extern s8 lbl_1_bss_8370;
-extern s8 lbl_1_bss_836F;
-extern s8 lbl_1_bss_836E;
-extern s8 lbl_1_bss_836D;
-extern s8 lbl_1_bss_836C;
-extern s8 lbl_1_bss_836B;
-extern s8 lbl_1_bss_836A;
-extern s8 lbl_1_bss_8369;
-extern s8 lbl_1_bss_8368;
-
 extern s8 lbl_1_bss_8371;
 extern s8 lbl_1_bss_8370;
 extern s8 lbl_1_bss_836F;

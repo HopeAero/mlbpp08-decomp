@@ -1,45 +1,19 @@
 /* Functions from 0x001A1B84 to 0x001A3DA4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void *NumberPaneList_DestroyLink(void*, int);
-extern void NumberPaneList_FreeLink(void*);
 void *BoxScoreTable_CreateNumber(s32 arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5);
 void NumberText_SetAverage(void *arg0, u16 arg1, s32 arg2);
 extern void *lbl_1_data_3F958[];
-void NumberPaneList_ClearLinks(void *);
 void *NumberPaneList_DestroyEnd(void *, int);
-void NumberPaneList_InitPlace(int *, int);
-void *NumberPaneList_CreateEnd(void *);
 void NumberPaneList_InitLink(void *);
 extern void *lbl_1_data_3F928[];
-void *NumberPaneList_Create(void *);
-void *NumberPaneList_CreateItems(void *);
 extern void Memory_Delete(void*);
-extern void* gRemoteShake[];
 extern s32 lbl_1_data_3F970[];
 extern void *lbl_1_data_3F808[];
-extern const f32 lbl_1_rodata_13F80[];
-extern void *BoxScoreTable_Create(void *);
-extern void *PictureList_Create(void *);
-extern void *Scene_GetManager(void);
-extern s32 Scene_GetPrevious(void *);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
-void *BattingBoxScore_Create(void *);
 void *NumberPaneList_Destroy(void *, s32);
-void *PictureList_Destroy(void *, s32);
-void *BoxScoreTable_Destroy(void *, int);
-s32 BoxScoreTable_SwitchTeam(void);
-void Match_SwitchMenuSide(void);
-extern void Picture_Load(void *, s32, u32);
-extern s16 *Layout_GetPlace(s32, u32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *Memory_NewInHeap(u32, s32);
-extern void Pane_Create(void *);
-extern void Picture_Create(void *);
-extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
-extern u8 lbl_1_data_3F744[60];
 #pragma cplusplus on
 class VObj1A1D54 {
 public:
@@ -47,31 +21,14 @@ public:
     virtual void vf0C();
     virtual void vf10(s32);
 };
-class VObj {
-public:
-    virtual ~VObj();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V1A2508 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
 #pragma cplusplus reset
 
 extern void *lbl_1_data_3F948[];
 
 #pragma dont_inline on
 
-void NumberPaneList_ClearLinks(void *);
-void NumberPaneList_RemoveFirst(void *);
 void NumberPaneList_GetEnd(void *, void *);
 void NumberPaneList_GetFirst(void *, void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma dont_inline reset
 
@@ -82,9 +39,7 @@ void NumberPaneList_GetFirst(void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class Node1A257C { public: virtual ~Node1A257C(); };
 class Item1A3B1C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
-extern "C" void Screen_DetachNode(void *);
 extern "C" void NumberPaneList_ClearPlace(s32 *);
 extern "C" void NumberPaneList_SetPlace(s32 *, s32 *);
 extern "C" void *NumberPaneList_GetEntry(void *);
@@ -94,44 +49,13 @@ extern "C" void NumberPaneList_MoveNext(void *, void *, int);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-class Obj1A2658 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct Obj1A266C { virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
-class Obj1A273C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(int, int);
-};
-
-#pragma cplusplus on
-extern "C" s32 Match_GetGameMode(void);
 
 #pragma cplusplus reset
 
@@ -221,8 +145,6 @@ extern u8 PlayerRowList_GetCount(u8 *);
 extern u8 PlayerRowList_GetAt(u8 *, s32);
 extern s32 BoxScore_GetScrollBar(u8 *, s32);
 extern void Pane_SetRect(void *, void *);
-extern void Pane_SetRectTransformed(void *, s32);
-extern void Pane_SetClipping(void *, s32);
 inline void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void *TableRow_New(void *);

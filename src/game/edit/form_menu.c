@@ -1,79 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-void fn_1_A4334(void *arg0, s16 arg1);
-void fn_1_A433C(u8 *arg0, u16 arg1);
-void *fn_1_ABE4C(void *arg0, int arg1);
-#pragma cplusplus on
-struct VTitleA9D48 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28();
-    virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(f32, f32);
-};
-struct V9183CObj {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44(void *);
-};
-#pragma cplusplus reset
-typedef struct { u8 pad0[0xC]; void *unkC; u16 *unk10; u8 pad14[0x2C - 0x14]; } S9183CEnt;
-typedef struct { u8 pad0[0xF8]; S9183CEnt ents[1]; u8 pad124[0x801 - 0x124]; u8 idx[2]; } S9183CTeam;
-typedef struct { void **vtbl; u8 pad[0xFC]; } S994D8Slot;
-typedef struct ADDA0S { s32 pad0; s32 a[5]; s32 n; } ADDA0S;
-extern const f32 lbl_1_rodata_5238[];
-extern void ScoreCard_SetOldScore(void *, u16, u16);
-extern void ScoreCard_SetNewScore(void *, u16, u16);
-extern void Node_SetAlphaTree(void *, f32);
-extern void Node3D_SetUniformScale(void *, f32);
-extern f32 Angle_WrapOnce(f32);
-extern void Node3D_SetRotationZ(void *, f32);
-extern void Node_SetAlpha(void *, f32);
-extern void Node3D_SetChanged(void *, s32);
-typedef struct { u8 pad[0xF0]; } S8DF28Part;
-typedef struct S8DF28 {
-    u8 pad0[0x404];
-    s32 unk404;
-    s32 state;
-    f32 time;
-    u8 pad410[0x418 - 0x410];
-    u8 *unk418;
-    u8 *unk41C;
-    S8DF28Part unk420[2];
-    u8 pad600[0x610 - 0x600];
-    S8DF28Part unk610[2];
-    u8 pad7F0[0x800 - 0x7F0];
-    void *unk800;
-    void *unk804;
-    u8 pad808[0x810 - 0x808];
-    S8DF28Part unk810[2];
-    u8 pad9F0[0xA10 - 0x9F0];
-    S8DF28Part unkA10[2];
-    u8 padBF0[0xC10 - 0xBF0];
-    S8DF28Part unkC10[2];
-    u8 padDF0[0xE48 - 0xDF0];
-    u16 unkE48;
-    u16 unkE4A;
-    u8 unkE4C;
-    u8 padE4D[3];
-    s32 unkE50;
-    s32 unkE54;
-    u8 unkE58[2];
-    u8 unkE5A[2];
-} S8DF28;
+#include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -104,134 +31,12 @@ extern int fn_1_86644(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
-typedef struct {
-    u8 pad0[0x2960];
-    s32 unk2960;
-    u8 pad2964[0x2BC0 - 0x2964];
-    S994D8Slot unk2BC0[48];
-    u8 pad5BC0[0x5C44 - 0x5BC0];
-    u8 unk5C44[4];
-} S994D8;
-extern u8 statePlay_A1BA4[48];
-extern s32 CutIn_Build(void *);
-extern const float lbl_1_rodata_9480[];
-extern const f32 lbl_1_rodata_9A38;
-extern u8 lbl_1_data_95C8[];
-extern void BullpenPanel_Build(void *);
-extern const f32 lbl_1_rodata_9A64;
-extern u8 lbl_1_data_9D54[];
-extern const f32 lbl_1_rodata_94A8;
-extern void ShiftPanel_Build(void *);
-extern const f32 lbl_1_rodata_51C0;
-extern void *FileData_LoadTexture(s32, u32);
-extern void *FileData_LoadPalette(s32, u32);
-extern void *Surf_Create(s32, void *, s32, void *, s32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
-#pragma cplusplus on
-struct VObjB8094Cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
-extern u32 lbl_1_data_9548[];
-extern u8 lbl_1_data_9538[16];
-extern void Pane_Destroy(void *, s32);
-extern s32 Match_IsHomeRunMode(void);
-#pragma cplusplus on
-struct V8B250Obj {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
-extern s32 Match_IsPracticeMode(void);
-extern s32 MatchLoad_IsInQuickPlay(void);
-extern u32 MatchLoad_Get(void);
-extern int fn_1_8B374(int *);
-extern void BatterPanel_UpdateHidden(void *);
-extern void BatterPanel_UpdateSlideIn(void *);
-extern void BatterPanel_UpdateShown(void *);
-extern void BatterPanel_UpdateSlideOut(void *);
-extern void BatterPanel_UpdatePaused(void *);
-extern void Button_SetPicture(void *, s32, u32);
-#pragma cplusplus on
-struct V8D56CObj {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
-typedef struct { u8 pad0[4]; void *unk4; } S8D56C;
-extern s32 CheerPanel_UpdateMotion(float *);
-extern s32 CheerPanel_MoveStill(u8 *);
-extern s32 CheerPanel_MoveHop(void *);
-extern s32 CheerPanel_MoveNudge(void *);
-extern s32 CheerPanel_MoveIn(u8 *);
-extern s32 CheerPanel_MoveOut(void *);
-extern u8 lbl_1_data_C31C[];
-extern u8 lbl_1_data_952C[];
 extern void Screen_Update(void *);
-extern void FormationMenu_UpdateMain(void *);
-extern void FormationMenu_UpdateInfield(void *);
-extern void FormationMenu_UpdateOutfield(void *);
-extern void FormationMenu_UpdateMove(void *);
-extern void FormationMenu_UpdateSlide(void *);
-extern void DemoOverlay_Build(void *);
-extern s32 FormationMenu_GetFormation(u8 *);
-extern u8 *area974AC[];
-extern void ListCursor_EnableAllEntries(void *);
-extern void ListCursor_DisableEntry(void *, u16);
-extern void ListCursor_SetVisiblePlace(void *, u8, u8);
-extern void *Match_GetMenuSide(void);
-extern u8 *Match_GetSide(void *);
-extern s32 ListCursor_GetIndex(void *);
-extern void Defense_ResetCustomFormations(void *);
-extern u8 *gGameState;
-void Surf_SetQuadUv(void*, s32, s16, s16, s16, s16);
-extern void* lbl_1_bss_78D0[];
-extern void* lbl_1_data_B600[];
-extern void GameRoot_New();
-extern void *GameRoot_Create(void *);
-extern u8 *MatchPlayer_GetPitchingStats(void *);
-extern void* Task_Start(void*, void*, s32);
-extern void RemoteShake_Free(void);
-extern void GameData_DisconnectTables(void);
-extern void ProfileTable_Free(void);
-extern void ExtrasSave_Stop(void);
-extern void HomeRunMode_FreeMemory(void);
-extern void Match_FreeSeasonTotals(void);
-extern void Play_Destroy(void);
-extern void QuickPlay_FreeMemory(void);
-extern void AtBat_Free(void);
-extern void GameState_Free(void);
-extern void Match_Free(void);
-extern void Task_Kill(void *);
-extern void *Popup_New(void);
-extern s32 lbl_1_bss_1205C;
-extern s32 lbl_1_bss_12060;
-extern s32 lbl_1_bss_12064;
-extern s32 lbl_1_bss_12068;
-extern s32 lbl_1_bss_2311C;
-extern u8 *gGameRoot[4];
-typedef struct { s32 a, b; void *c; } PmfB81F4;
-void GameRoot_RunStart(u8 *arg0, s32 arg1);
 
-
-
-extern char lbl_1_data_F6A8[];
-extern void *RemotePanel_Create(void *);
-extern void RemotePanel_Build(void *, void *);
-extern void *ReplayWipe_Create(void *);
-extern void ReplayWipe_Build(void *, void *);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 
-
-typedef struct { s32 x, y, z; } Vec3i;
-typedef struct { s32 pad0; s32 a[5]; s32 n; } SADEB0;
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
@@ -240,39 +45,9 @@ class VDel86648 {
 public:
     virtual ~VDel86648();
 };
-class VCallObj96324 {
-public:
-    virtual void vf08(int); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(int);
-};
-class VCallObjA9020 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-extern "C" int Match_IsSuccessMode();
-extern "C" s32 SuccessMatch_IsChallenge(void);
-extern "C" s32 SuccessMatch_IsTraining(void);
-extern "C" s32 SuccessMatch_IsBattingPractice(void);
-extern "C" s32 SuccessMatch_GetPracticeCount(void);
-extern "C" void BattingPracticePanel_Refresh(u8 *arg0);
-extern "C" void BattingPracticePanel_RefreshPoints(u8 *arg0);
-extern "C" void fn_1_92CA0(u8 *arg0);
-extern "C" void BattingPracticePanel_RefreshTiming(u8 *arg0);
-extern "C" void BattingPracticePanel_RefreshSeconds(u8 *arg0);
-extern "C" void BattingPracticePanel_RefreshContact(u8 *arg0);
-extern "C" void BattingPracticePanel_RefreshDistance(u8 *arg0);
 class VCallObjA3C48 {
 public:
     virtual void vf08(int); virtual void vf0C(); virtual void vf10(int);
-};
-class VCallObj9EB98 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
 };
 class VCallObj89274 {
 public:
@@ -287,48 +62,9 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     }
     *slot = 0;
 }
-class VCallObjB0660 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-};
-class VCallObjB05B8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-class VCallObjA73FC {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(void *, int);
-};
-class VCallObjA53CC {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(s32);
-};
-extern "C" s32 Match_GetPlayerForm(void *, s32);
-extern "C" void FormIcon_SetPicture(void *, u8);
 #pragma cplusplus reset
-typedef struct { s32 unk0, unk4, unk8, unkC; } T96260Entry;
-extern T96260Entry lbl_1_data_9C50[][6];
-extern u8 lbl_1_data_AA14[];
 extern void Picture_Load(void *, s32, s32);
-extern u8 lbl_1_data_9464[];
-extern u8 lbl_1_data_92A0[];
-extern u8 lbl_1_data_95E8[64];
 extern void Screen_AttachNode(void *, s32);
-extern void PracticeHelp_Build(void *);
-extern f32 lbl_1_rodata_51D8;
-extern u8 *gAtBat;
-extern s32 Pitch_GetInsideOutside(void);
-extern void NumberText_SetValue(void *, s32, s32, s32);
-extern const f32 lbl_1_rodata_93EC;
-extern const f32 lbl_1_rodata_93F0;
-extern const f32 lbl_1_rodata_93F4;
-extern const f32 lbl_1_rodata_93F8;
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
 void ScreenBase_UpdateDone(void *);
 void *fn_1_8830C(void *, u32);
 void *fn_1_87FE8(void *, u32);
@@ -336,139 +72,18 @@ extern u32 ShopItem_GetPitchingForm(void *);
 extern u32 ShopItem_GetBattingForm(void *);
 extern void LookPreview_ShowPitchingForm(void *, u32);
 extern void LookPreview_ShowBattingForm(void *, u32);
-extern u8 lbl_1_data_B620[32];
-extern u8 lbl_1_data_9420[];
-extern void Picture_Destroy(void *, s32);
 extern void Memory_Delete(void *);
-extern void PositionBadge_SetPosition(void *, void *);
-extern void *Memory_NewInHeap(s32, s32);
-extern void *PitchHistory_Create(void *, s32);
-extern void PitchHistory_Build(void *);
-extern void *ReplayOverlay_Create(void *, s32, s32);
-extern void ReplayOverlay_UpdateTitle(void *);
-extern void *HomeRunPanel_Create(void *);
-extern void HomeRunPanel_Build(void *);
-extern s32 Input_GetControllerType(s32);
-extern u8 *gHomeRunMode;
-extern u8 lbl_1_data_AA44[];
-extern u8 *HomeRunMode_GetRankingEntry(s32);
-extern u8 *HomeRunMode_GetRanking(void);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
-extern void MatchSub_SaveBackup(void);
-extern u8 *MatchPlayer_GetBattingStats(void *);
-#pragma cplusplus on
-struct PmfB857 {
-    u8 pad[0x4D0];
-    void (PmfB857::*m4D0)(int);
-};
-struct PmfAE0C {
-    void (PmfAE0C::*m)();
-    s32 pad;
-};
-struct StackAE0C {
-    PmfAE0C *obj;
-    s32 a[5];
-    s32 idx;
-    s32 b[5];
-    s32 c[5];
-    s32 d[5];
-};
-#pragma cplusplus reset
-extern void *lbl_1_data_D940[];
-extern void *lbl_1_data_A700[];
-extern u8 *gMatch;
-extern u8 *gGameState;
-extern s32 Team_GetNameFile(u8 *);
-extern void Scene_AddFile(void *, s32);
 extern void *lbl_1_data_91B4[];
-extern u8 lbl_1_data_EBE8[60];
-extern u8 lbl_1_data_B5C0[64];
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
-extern u8 lbl_1_data_EC48[];
-extern void RemoteRunSign_Build(void *, s32);
-extern void *InningBreakBoard_Create(void *, void *);
-extern void InningBreakBoard_Build(void *);
-extern void InningBreakBoard_SetVisible(void *, s32);
-extern void InningBreakBoard_RefreshTeam(void *);
-extern void InningBreakBoard_RefreshBatters(void *);
-extern void InningBreakBoard_UpdateSlideIn(void *);
-extern void InningBreakBoard_UpdateDelay(u8 *);
-extern void fn_1_A4BE8(void);
-extern void InningBreakBoard_UpdateSlideOut(void *);
-extern s32 lbl_1_bss_1E138;
-extern void *Button_Create(void *, void *);
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void *ScoreCard_Create(void *);
-extern u8 lbl_1_data_9570[16];
-extern void *gScoreCard[2];
-extern u8 lbl_1_data_9538[16];
-void *SkillStrip_Create(void *);
-void SkillStrip_Build(void *, void *);
-void Pane_Create(void *);
-void Picture_Create(void *);
 void *IdList_Init(void *);
 void *IdList_Get(void *, u32);
 void IdList_InitBlock(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *Engine_GetRootNode(void);
-void Screen_DetachNode(void *);
-void Screen_InsertNode(void *, void *, s32);
-void ScorePanel_Build(void *, void *);
-void *ScorePanel_Create(void *);
-extern void *lbl_1_bss_78D8[];
-extern u8 lbl_1_data_B650[16];
-extern void Picture_Destroy(void *, s32);
-extern void UpdateTask_Destroy(void*, int);
-extern void Memory_Delete(void*);
-extern void *FileData_LoadModel(void *, void *);
-extern void *ModelNode_SetModel(void *, void *);
-extern void ModelNode_Destroy(void *, s32);
-extern u8 lbl_1_data_9B0C[];
-extern void PitchingPracticePanel_FreeParts(void *);
-extern void *PitchingPracticePanel_Create(void *, void *, void *);
-extern void PitchingPracticePanel_Update(void);
-extern u32 lbl_1_data_9C34[7];
-extern char lbl_1_data_99E8[];
-extern char lbl_1_data_DE30[];
-void *MilestonePanel_Create(void *arg0, void *arg1);
-void *MilestonePanel_Build(void *arg0);
-void BattingPracticePanel_FreeParts(void *);
-void BattingPracticePanel_Build(void *);
-void *BattingPracticePanel_Create(void *, s32, s32);
-extern f32 lbl_1_rodata_51E4;
-extern u8 lbl_1_data_94F0[32];
-typedef struct { u8 b[0xA4]; } A92A4Arg;
-void PitchChart_AttachTo(void *, void *);
-void PitchCount_Build(void *, void *);
-void PitchCount_Show(void *, s32);
-void *PitchCount_Create(void *);
-extern void *UpdateTask_Create(void *);
-extern u8 lbl_1_data_9430[32];
-extern f32 lbl_1_rodata_51C4;
 extern void *lbl_1_data_91A8[];
 void *IdList_Free(void *, int);
 int IdList_Clear(void *);
 int fn_1_88310(int *);
-extern void StepState_Set(void *, s32);
-extern void SlideGroup_Reset(void *);
-extern void SlideGroup_Add(void *, void *);
-extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
-extern void SlideGroup_Update(void *);
-extern s32 SlideGroup_IsOver(void *);
-extern void MilestonePanel_UpdatePlace(void *);
-extern void *RecordWatch_Get(void);
-extern s32 MilestonePanel_FindMilestone(void *, void *, void *, void *);
-extern void MilestonePanel_SetVisible(void *, u8);
-extern void *Match_GetRules(void);
-extern u8 *gAtBat;
-extern s32 __ptmf_cmpr(void *, void *);
-extern u8 stateIdle_A1BA4[12];
-extern void DistancePanel_Build(void *);
-extern void *DistancePanel_Create(void *);
-extern const f32 lbl_1_rodata_5204;
-extern const f32 lbl_1_rodata_5208;
 
 /* Prepares the list where a batting stance or a pitching form is chosen, with a player who shows it. */
 void *FormMenu_Create(void *arg0) {
@@ -659,7 +274,6 @@ u32 s_digits_86874[10] = {
     0x400C8700, 0x400C8748, 0x400C8790, 0x400C87D8, 0x400C8820, 0x400C8868, 0x400C88B0, 0x400C88F8, 0x400C8940, 0x400C8988
 };
 u32 s_kinds_86874[3] = { 0x400C85FC, 0x400C8644, 0x400C868C };
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *Scene_GetManager(void);
 extern "C" s32 fn_1_DA32C(void *);
@@ -671,11 +285,6 @@ extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
-extern "C" f32 Pane_GetX(void *);
-extern "C" f32 Pane_GetY(void *);
-extern "C" void Pane_AddPosXY(void *, f32, f32);
-extern "C" f32 Pane_GetWorldX(void *);
-extern "C" f32 Pane_GetWorldY(void *);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void *Picture_ResolveData(s32, u32);
@@ -827,7 +436,6 @@ extern "C" void FormMenu_Build(void *arg0) {
     CursorFrame_SetSize(self->cursor, 65.0f, 45.0f);
 }
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 int fn_1_873A4(int *arg0) {
@@ -1028,7 +636,6 @@ extern "C" void FormMenu_Update(Screen_86874 *self) {
 }
 #pragma cplusplus reset
 
-
 void *fn_1_87ED4(void *arg0, u32 arg1) { return IdList_Get(arg0, arg1); }
 
 extern void LookPreview_Update(void *);
@@ -1164,21 +771,6 @@ void *IdList_Free(void *arg0, int arg1) {
     return arg0;
 }
 
-typedef struct Obj884D0 {
-    void *vtable;
-    u8 pad4[0x102C];
-    void *unk1030;
-    s32 unk1034[4];
-    u8 pad1044[0x20];
-    u8 unk1064[12];
-    u8 unk1070;
-    f32 unk1074;
-    s32 unk1078;
-    u8 unk107C;
-} Obj884D0;
-void *PitchList_Create(Obj884D0 *arg0);
-extern void __construct_array(void *, void *, void *, s32, s32);
-void PitchList_Build(void *, void *);
 #pragma dont_inline on
 /* Gives one of the numbers of a list. */
 void *IdList_Get(void *arg0, u32 arg1) {

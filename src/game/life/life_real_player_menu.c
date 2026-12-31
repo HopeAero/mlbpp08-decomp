@@ -103,15 +103,9 @@ void Screen_SetState(void *, s32);
 void Screen_AttachNode(void *, void *);
 void Pane_SetPosXY(void *, f32, f32);
 
-
 void SeasonScreen_Refresh(void *);
 void fn_1_17308(void *);
 void Screen_AddTitle(void *, s32, u32);
-
-
-extern void* Memory_New(u32);
-extern void Task_Start(void*, void*, s32);
-
 
 #pragma dont_inline on
 
@@ -121,7 +115,6 @@ extern void *Screen_CreatePanel(void *, void *);
 extern void Math_ClearVec4(void *);
 extern void Pane_SetRoot(void *, s32);
 extern void Pane_SetPosXY(void *, f32, f32);
-
 
 #pragma dont_inline on
 
@@ -134,7 +127,6 @@ extern void Pane_SetPosXY(void *, f32, f32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 /* Creates the screen where a real player is chosen to start MLB Life with him. */
 void *LifeRealPlayerMenu_New(void *arg0) {
@@ -172,7 +164,6 @@ const u8 lbl_1_rodata_29E70[10][5] = {
     {30, 31, 32, 33, 34},
     {35, 36, 37, 38, 39}
 };
-
 
 /* Starts the screen where a real player is chosen. */
 void *LifeRealPlayerMenu_Create(void *arg0) {
@@ -284,7 +275,6 @@ void fn_1_10C98(void *, s32);
 void Player_Create(void *);
 void Memory_Clear(void *, u32);
 void Player_Copy();
-void *Player_Destroy(void *, s32);
 void PackedPlayer_SetId(void *, u16);
 #pragma cplusplus on
 typedef struct { u8 b[0xE4]; } Ret4141E0;
@@ -425,7 +415,6 @@ extern "C" void LifeRealPlayerMenu_Update(void *selfv) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
 /* Takes the chosen player and his team for MLB Life. */
 void LifeRealPlayerMenu_KeepChoice(void *arg0) {
     void *p = Life_GetNewPlayer();
@@ -520,7 +509,6 @@ extern "C" void LifeRealPlayerMenu_UpdateTeamSlide(Scene414710 *self) {
     }
 }
 #pragma cplusplus reset
-
 
 void *memset(void *, int, u32);
 extern const u16 lbl_1_rodata_14CF4;
@@ -765,7 +753,6 @@ extern "C" void LifeRealPlayerMenu_ShowTeam(void *selfv) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma fp_contract off
 /* Shows the cursor when the screen is in. */
@@ -792,8 +779,6 @@ static const f32 kZero414710[1] = { 0.0f };
 extern "C" void *PlayerCard_GetNode(void *);
 extern "C" VObj4129D4 *TeamCell_Create(void *, s32, s32);
 extern "C" void TeamPicker_SetPos(void *, void *);
-extern "C" u8 Lineup_GetFirstMinorFielder(s32);
-extern "C" void Match_LoadClubPlayers(s32, s32);
 extern "C" void PlayerCard_SetPos(void *, f32, f32);
 extern "C" void SeasonTeamPicker_SetTeam(void *, s32);
 extern "C" VObj415024 *StretchFrame_New(void *, s32);
@@ -910,7 +895,6 @@ void LifeRealPlayerMenu_BuildParts(void * self_) {
 #pragma fp_contract on
 #pragma cplusplus reset
 
-
 /* Builds the list of teams at the top. */
 void LifeRealPlayerMenu_BuildTeamPicker(void *arg0) {
     *(void **)((char *)arg0 + 0x2E60) = SeasonTeamPicker_New(arg0, Screen_GetLayer(arg0, 3), 7);
@@ -920,7 +904,6 @@ void LifeRealPlayerMenu_BuildTeamPicker(void *arg0) {
 extern "C" void *DividerLine_New(void *);
 extern "C" void DividerLine_DrawHorizontal(void *, s32);
 extern "C" void DividerLine_DrawHorizontalStep(void *, s32, s32, s32);
-extern "C" void Pane_SetX(void *, f32);
 extern "C" void Pane_SetY(void *, f32);
 extern "C" void Pane_SetRoot(void *, s32);
 struct Cursor415650 {
@@ -1007,8 +990,6 @@ void LifeRealPlayerMenu_DrawMinorsLine(void * self_, s32 cell) {
 #pragma pop
 #pragma cplusplus reset
 
-
-void Player_Create(void *);
 s32 Roster_GetPlayerIdAt(s32, s32, s32);
 s32 PlayerTable_GetById(s32);
 void Player_Unpack(void *, s32);
@@ -1017,8 +998,6 @@ void Player_ReadRosterEntry(void *, s32);
 void *Lineup_GetPlayerInRow(s32, s32);
 void Player_Copy(void *, s32);
 void *LifeBabyNameMenu_Create(void *);
-s32 fn_1_DA32C(void *);
-void Scene_ShowBackground(void *);
 void LifeFamilyNameMenu_BuildStep(void *);
 /* Gives the player of a team and a place of the list. */
 void LifeRealPlayerMenu_GetPlayer(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
@@ -1113,7 +1092,6 @@ void LifeBabyNameMenu_AddHelp(void *arg0) {
 s32 fn_1_415DC0(void) { return 0; }
 
 extern void *lbl_1_data_134528[];
-void SeasonScreen_Create(void *);
 void LifePracticePanelHolder_Init(int *, int);
 void LifePlayerBoxHolder_Init(int *, int);
 void LifePracticeListHolder_Init(int *, int);
@@ -1169,25 +1147,14 @@ extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void LifePracticeMenu_BuildStep(u8 *self);
 #pragma cplusplus reset
 
-
 void PlayerCard_SetInputLocked(void *, s32);
-void *Life_GetNewPlayer(void);
-void Player_Pack(void *, void *);
-u16 Player_GetId(void *);
-void Life_SetPlayerId(u16);
-u16 Life_GetPlayerId(void);
-void Player_GetTeam(u16);
-void Season_SetUserTeam(void);
 void LifeRealPlayerMenu_BuildParts(void *);
 void LifeRealPlayerMenu_ShowTeam(void *);
 s32 PlayerTable_GetById();
 #pragma cplusplus on
-extern "C" void Screen_Update(void *);
-extern "C" s32 Input_IsAcceptPressed(s32);
 /* Moves through the drills of MLB Life and starts the chosen one. */
 extern "C" void LifePracticeMenu_Update(u8 *self);
 #pragma cplusplus reset
-
 
 /* Frees what the screen of the team's practice built. */
 void LifePracticeMenu_Release(void *arg0);
@@ -1199,9 +1166,7 @@ void LifePracticePanelHolder_Init(int* arg0, int arg1);
 /* Deletes the practice card that the screen keeps. */
 extern "C" void *LifePracticePanelHolder_Destroy(void *arg0, s32 arg1);
 
-
 #pragma cplusplus reset
-
 
 /* Keeps the status bar of MLB Life in an empty place. */
 void LifePlayerBoxHolder_Init(int* arg0, int arg1);
@@ -1210,9 +1175,7 @@ void LifePlayerBoxHolder_Init(int* arg0, int arg1);
 /* Deletes the status bar of MLB Life that a screen keeps. */
 extern "C" void *LifePlayerBoxHolder_Destroy(void *arg0, s32 arg1);
 
-
 #pragma cplusplus reset
-
 
 /* Keeps the list of drills in an empty place. */
 void LifePracticeListHolder_Init(int* arg0, int arg1);
@@ -1221,14 +1184,9 @@ void LifePracticeListHolder_Init(int* arg0, int arg1);
 /* Deletes the list of drills that the screen keeps. */
 extern "C" void *LifePracticeListHolder_Destroy(void *arg0, s32 arg1);
 
-
 #pragma cplusplus reset
 
-
-void SeasonScreen_Create(void *);
 void Math_ClearVec4(void *);
-void SeasonScreen_Init(void);
-
 
 #pragma cplusplus on
 
@@ -1240,24 +1198,13 @@ extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus reset
 
-
-#pragma cplusplus on
-extern "C" void Screen_Update(void *);
-#pragma cplusplus reset
-
-
 #pragma cplusplus on
 class Obj2C44;
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-extern "C" s32 Input_IsUpPressed(s32);
-extern "C" s32 Input_IsDownPressed(s32);
-extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" s32 Input_IsCancelPressed(s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -1332,15 +1279,12 @@ const s32 lbl_1_rodata_29EF8[16] = {
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
-
 
 void * lbl_1_data_134328[64] = {
     0, 0, (void *)LifeRealPlayerMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,

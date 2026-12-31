@@ -1,5 +1,6 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #define L57B958_DEFINED
 typedef struct L57B958_Ptmf { int this_delta; int vtbl_offset; void (*func)(void *); } L57B958_Ptmf;
 typedef struct L57B958_Tbl { L57B958_Ptmf e[2]; } L57B958_Tbl;
@@ -22,12 +23,10 @@ extern void Pane_SetPos(void *, void *);
 class V578B { public: virtual void v0(); virtual void v1(); virtual void vf10(int); };
 #pragma cplusplus reset
 
-
 extern void Memory_Delete(void *);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 
-void Pane_SetRoot(void *, s32);
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 
@@ -37,7 +36,6 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -61,13 +59,11 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -79,16 +75,9 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
-
-
-extern void *memset(void *, int, unsigned long);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -104,13 +93,11 @@ extern void *memset(void *, int, unsigned long);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus reset
 
@@ -125,19 +112,15 @@ extern "C" void *Math_SetFourFloats(void *out, f32 r, f32 g, f32 b, f32 a);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -145,20 +128,16 @@ extern "C" void *Math_SetFourFloats(void *out, f32 r, f32 g, f32 b, f32 a);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma scheduling on
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus on
 #pragma inline_depth(0)
 
 #pragma inline_depth(smart)
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -166,29 +145,22 @@ extern "C" void *Math_SetFourFloats(void *out, f32 r, f32 g, f32 b, f32 a);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma inline_depth(0)
 
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-extern void Pane_SetRoot(void *, s32);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void Pane_SetPos(void *, void *);
-
 extern void UpdateTask_Destroy(void *, int);
-
 
 #pragma scheduling on
 #pragma opt_strength_reduction off
@@ -216,16 +188,11 @@ extern void UpdateTask_Destroy(void *, int);
 #pragma opt_strength_reduction reset
 #pragma scheduling reset
 
-extern void Pane_SetRoot(void *, s32);
-void Pane_SetRoot(void *, s32);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 extern void *Node_AddChild(void *);
-void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -244,16 +211,11 @@ void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-extern void *memset(void *, int, unsigned long);
 
 #pragma dont_inline on
 
@@ -263,16 +225,13 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -346,7 +305,6 @@ extern "C" void *SeasonNumberSpinner_Destroy(u8 *arg0, s32 arg1) {
 extern "C" void SeasonNumberSpinner_Update(Obj6928D8 *self) { (self->*self->m38)(); }
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
@@ -448,8 +406,6 @@ void SeasonNumberSpinner_UpdateDigits(void *arg0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     }
 }
-extern void Pane_AddX(void *, f32);
-extern void Pane_AddY(void *, f32);
 extern void Math_CopyPoint(void *, void *);
 typedef struct Vec57BBAC { f32 x, y, z, w; } __attribute__((aligned(16))) Vec57BBAC;
 typedef struct { u8 p0[0x48]; u8 x48[0x6C]; s32 xb4; u8 p1[0x1C]; s32 xd4; u8 p2[4]; s32 xdc; u8 p3[0xC]; void *xec; u8 p4[8]; void *spr[2]; } Self57BBAC;
@@ -506,7 +462,6 @@ void SeasonNumberSpinner_PlaceDigitCursor(void *self_) {
 #pragma opt_strength_reduction reset
 #pragma auto_inline reset
 #pragma dont_inline reset
-
 
 extern s32 Math_IntPower(s32, s32);
 /* Changes the selected digit and wraps at the configured limits. */
@@ -619,7 +574,6 @@ extern "C" void SeasonNumberSpinner_SetValueRange(void *arg0, int arg1, int arg2
 
 #pragma cplusplus reset
 
-
 void SeasonNumberSpinner_SetDigitSpacing(u8 *arg0, s32 arg1) {
     s32 mode = *(s32 *)(arg0 + 0xD8);
     *(s32 *)(arg0 + 0xD4) = arg1;
@@ -661,7 +615,6 @@ s32 Math_IntPower(s32, s32);
 void *NumberText_Create(void *, s32, s32);
 void Math_ClearVec4(void *);
 void Pane_SetPos(void *, void *);
-void Pane_SetRoot(void *, s32);
 }
 static s32 d14B628_57C14C = 0x40034894;
 #pragma dont_inline on
@@ -669,19 +622,8 @@ static s32 d14B628_57C14C = 0x40034894;
 #pragma cplusplus on
 struct Obj57C14Cs { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" {
-void *Node_AddChild(void *);
-void *Picture_AddFromFile(void *, s32, s32, s32);
-void NumberText_SetAlign(void *, s32);
-void Math_CopyPoint(void *, void *);
 void SeasonNumberSpinner_SetValueRange(void *, int, int);
 void SeasonNumberSpinner_SetDigitSpacing(u8 *, s32);
-void *Screen_CreateButtonIcon(void *, s32);
-void *GradeIcon_CreateIn(void *);
-s32 Math_IntPower(s32, s32);
-void *NumberText_Create(void *, s32, s32);
-void Math_ClearVec4(void *);
-void Pane_SetPos(void *, void *);
-void Pane_SetRoot(void *, s32);
 }
 extern s32 lbl_1_data_14B628;
 /* Creates the number, digit highlight and optional grade icon. */
@@ -746,7 +688,6 @@ void fn_1_57C3AC(void) {
     ((void (*)(void *, f32, f32))Math_SetPoint)(&lbl_1_bss_1EA80, 0.0f, 27.0f);
 }
 __declspec(section ".ctors") static void (*const fn_1_57C3AC_ctor)(void) = fn_1_57C3AC;
-
 
 extern void UpdateTask_End_4B1C(void);
 extern void UpdateTask_TryCast(void);

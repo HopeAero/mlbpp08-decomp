@@ -7,7 +7,6 @@ struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
-
 extern void *Node_AddChild(void *);
 extern void Pane_SetRoot(void *, s32);
 extern void Pane_AddPos(void *, void *);
@@ -32,8 +31,6 @@ extern void Pane_Create(void *);
 extern void Pane_Destroy(void *, s32);
 typedef struct { s32 unk_0x0; s32 unk_0x4; } Entry3B550;
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
-
-void Memory_Delete(void *);
 
 #pragma cplusplus on
 class VCls40 {
@@ -62,17 +59,13 @@ public:
 };
 extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 extern void *Memory_New(int);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -91,7 +84,6 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -99,7 +91,6 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw reset
 
@@ -109,32 +100,22 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma inline_depth (0)
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-
 
 extern "C" void Window_AddText(void *, s32, void *, s32, void *);
 extern "C" void Window_FlushBatch(void *);
 
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus reset
 #pragma inline_depth(smart)
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
 
-
-extern void NumberTextHolder_Destroy(void *, s32);
-extern void WindowHolder_Destroy(void *, s32);
-extern void Memory_DestroyHolder(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern void *lbl_1_data_1627D0[];
-extern void Pane_Create(void *);
 extern void NodeHolder_Init(void *, s32);
 extern void WindowHolder_Init(void *, s32);
 extern void NumberTextHolder_Init(void *, s32);

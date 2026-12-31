@@ -30,7 +30,6 @@ extern "C" {
     Ref8001F6C0 *RenderState_GetOverlay(void);
 }
 #pragma cplusplus reset
-typedef struct { f32 x, y, z, w; } Vec4_8001F69C;
 
 extern s32 gBuiltinTextTypeId;
 extern void *lbl_8014EAE0[];
@@ -347,8 +346,6 @@ extern "C" void BuiltinText_DrawGlyph(void *arg0, f32 x, f32 y, f32 s, f32 t) {
     Gfx_DrawTexturedRect(gGraphics, &rect, &uv, self->tint, 1, z);
 }
 #pragma pop
-
-
 
 extern void Node_Insert(void);
 extern void Node_SetVisible(void);

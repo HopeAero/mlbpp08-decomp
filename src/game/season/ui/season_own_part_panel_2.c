@@ -20,7 +20,6 @@ struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
-
 extern s32 Finance_CalcLuxuryTax(void);
 extern void Finance_AddExpense(s32, s32);
 extern void Finance_AddTaxCount(void);
@@ -44,21 +43,16 @@ extern u32 Standings_GetRowPlace(void *);
 extern void Finance_AddIncome(s32, u32);
 extern s32 Finance_GetMoney(void *);
 
-
 extern int memset();
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 
-
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -76,7 +70,6 @@ extern void Sound_PlayEffect(void *, s32);
 
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -84,7 +77,6 @@ extern void Sound_PlayEffect(void *, s32);
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw reset
 
@@ -93,26 +85,18 @@ extern void Sound_PlayEffect(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma inline_depth (0)
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus reset
 #pragma inline_depth(smart)
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
-
-
-extern s32 Season_GetUserTeam(void);
-
 
 #pragma dont_inline on
 
@@ -127,7 +111,6 @@ extern s32 Season_GetUserTeam(void);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -154,23 +137,14 @@ extern s32 Season_GetUserTeam(void);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -179,6 +153,9 @@ extern s32 Season_GetUserTeam(void);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -196,7 +173,6 @@ extern s32 Season_GetUserTeam(void);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -208,32 +184,26 @@ extern s32 Season_GetUserTeam(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma inline_depth(0)
 
 #pragma inline_depth(reset)
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma inline_depth(0)
 
@@ -247,14 +217,12 @@ extern s32 Season_GetUserTeam(void);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
@@ -267,17 +235,13 @@ extern s32 Season_GetUserTeam(void);
 
 #pragma opt_optimizecontrolflow reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #define PL(n) (self + (n) * 0xe4 + 0xbc)
 
@@ -286,34 +250,25 @@ extern s32 Season_GetUserTeam(void);
 #pragma opt_lifetimes reset
 #undef PL
 
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-
-#pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
-
-extern int memset();
-
 
 #pragma cplusplus on
 #pragma ppc_iro_level 1
@@ -323,9 +278,7 @@ struct F6CF798 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 #pragma ppc_iro_level reset
 
-
 #pragma cplusplus on
-
 
 #define Q (self + 0x48)
 #define SE(n) Sound_PlayEffect(Engine_GetSound(), n)
@@ -338,16 +291,13 @@ const f32 lbl_1_rodata_44B10[4] = { 0.225f, 0.3f, 0.4f, 0.0f };
 #undef Q
 #undef SE
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 struct V6D0950 { s32 a[4]; } __attribute__((aligned(16)));
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 struct V2_6D123C { f32 x, y; } __attribute__((aligned(16)));
@@ -360,42 +310,21 @@ struct V2_6D123C { f32 x, y; } __attribute__((aligned(16)));
 #pragma opt_common_subs reset
 #pragma optimization_level reset
 
-
-void SeasonTrophies_AddMonthlyBatter(void);
-
-
-void SeasonTrophies_AddMonthlyPitcher(void);
-
-
-void SeasonTrophies_AddMonthlyReliever(void);
-
-
-void SeasonTrophies_AddMonthlyRookie(void);
-
-
 void SeasonTrophies_AddPostseasonMvp(void);
-
 
 void SeasonTrophies_AddLeagueMvp(void);
 
-
 void SeasonTrophies_AddPitcherAward(void);
-
 
 void SeasonTrophies_AddRookieAward(void);
 
-
 void SeasonTrophies_AddFieldingAwards(s32 arg0);
-
 
 void SeasonTrophies_AddPositionBatterAwards(s32 arg0);
 
-
 void SeasonTrophies_AddBatterAward(void);
 
-
 void SeasonTrophies_AddRelieverAward(void);
-
 
 /* Adds up the salaries of the user's team. */
 s32 Finance_CalcPayroll(void);
@@ -516,7 +445,6 @@ void SeasonTrophies_AddYearAwards(void) {
     if (x == id) SeasonTrophies_AddPostseasonMvp();
 }
 
-
 void fn_1_6D2440(void) {
 }
 
@@ -547,7 +475,6 @@ void SeasonTrophies_AddLeaderTitles(void) {
 #pragma inline_depth(0)
 
 #pragma cplusplus on
-
 
 extern "C" void SeasonTrophies_AddBattingTitle(void);
 extern "C" void SeasonTrophies_AddHomeRunTitle(void);

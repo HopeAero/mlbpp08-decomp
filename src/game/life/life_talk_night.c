@@ -7,19 +7,8 @@ const u16 lbl_1_rodata_2BA7C[] = { 416, 450, 0xFFFF };
 const u16 lbl_1_rodata_2BA84[] = { 3, 0xFFFF };
 const u16 lbl_1_rodata_2BA88[] = { 0, 0xFFFF };
 const u16 lbl_1_rodata_2BA8C[] = { 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 0xFFFF };
-extern const u8 lbl_1_rodata_2B928[];
 extern u8 lbl_1_bss_1D770;
-typedef struct { u8 pad0; u8 a : 7; u8 b : 1; } Flag465058;
 #pragma cplusplus on
-struct VObjDel462A08 { virtual ~VObjDel462A08(); };
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-class VObj46065C {
-public:
-    virtual ~VObj46065C() {}
-};
-struct VObj46CF4C {
-    virtual void vf08(int a);
-};
 struct VObj4615B0 {
     virtual void vf00();
     virtual void vf04();
@@ -31,13 +20,6 @@ inline void fn_1_4615B0_call(void *p) {
 inline void VObj4615B0_vf10(void *p, int a) {
     ((VObj4615B0 *)p)->vf10(a);
 }
-struct VObj4647F4 {
-    virtual void vf08();
-    virtual void *vf0C(int a, int b);
-    virtual void *vf10(int a, int b);
-    virtual void *vf14(int a, int b);
-    virtual void *vf18(int a, int b);
-};
 class Obj462108 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10();
@@ -54,11 +36,6 @@ public:
 inline void *Obj464214_vf14(Obj464214 **p) {
     return (*p)->vf14();
 }
-class Obj4620C4 {
-public:
-    virtual void vf08(); virtual void vf0C();
-    virtual void *vf10();
-};
 class Obj46CD30 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10();
@@ -67,98 +44,16 @@ public:
 static inline void *Obj46CD30_vf14(void *p) {
     return (*(Obj46CD30 **)p)->vf14();
 }
-class Obj462128 {
-public:
-    virtual void vf08(); virtual void *vf0C();
-};
 #pragma cplusplus reset
-typedef struct { u32 v[4]; } Blk10;
 #pragma pack(push, 1)
-typedef struct { u16 v[10]; } Blk14;
-typedef struct { u16 v[49]; } Blk62;
-typedef struct { u16 v[22]; } Blk2C;
 #pragma pack(pop)
-extern void TalkPanel_UpdateOpen(void *);
-extern void InsertPanel_SetStepDone(void *, s32);
-extern void InsertPanel_SetNeedsAccept(void *, int);
-extern void LifeGrowthChart_StartBasics(void *);
-extern void LifeGrowthChart_StartList(void *);
-extern s32 LifeGrowthChart_AreBasicsDone(u8 *);
-extern s32 LifeGrowthChart_IsDone(u8 *);
-extern u32 lbl_1_data_13A9F8[4];
-extern u32 lbl_1_data_13A9E0[3];
-extern void *IdList_DestroyMember(void *, int);
-extern void *SeasonMessageExtraList_Destroy(void *, int);
-extern void *SeasonMessage_CreateDetails(void *);
-extern void *SeasonMessage_GetQueue(void);
-extern void InsertPanel_Update(void);
 extern void LifeTalk_QueueLine(s32, s32);
-extern u8 lbl_1_bss_1D774[4];
-extern void *lbl_1_bss_1D778;
-extern u32 noticeText_2B5E8[4];
-extern s32 MessageQueue_GetCount(void);
-extern u8 lbl_1_bss_1D787[];
-extern void LifeNews_TellOwnTeam(void);
-extern void LifeTalk_GoOut(void);
-extern void fn_1_479AA0(void);
-extern void fn_1_47B350(void);
 extern void LifeTalk_ChangeAgent(void);
-extern void LifeTalk_PlayGolfAlone(void);
-extern void LifeTalk_PlayDartsAlone(void);
-extern void LifeTalk_GoFishingAlone(void);
-extern void LifeTalk_DriveAlone(void);
-extern void LifeTalk_ListenMusicAlone(void);
-extern void LifeTalk_PlayGameAlone(void);
-extern void LifeTalk_ReadBookAlone(void);
-void LifeTalk_StartHobbyAlone(void);
 extern void LifeTalk_QueueNews(s32, s32);
 extern s32 Random_GetRange(s32, s32);
-extern s32 LifeHobby_WatchMovie(s32, s32);
 extern s32 LifeText_GetName(s32, s32);
 extern s32 Random_GetBelow(s32);
-extern f32 lbl_1_rodata_2B920;
 extern void LifeItemEntry_Create(void *);
-extern void __destroy_arr(void *, void *, s32, s32);
-extern f32 lbl_1_rodata_2B548;
-int LifeTalk_IsDouble(int);
-u8 *Life_GetDayStats(void);
-void *LifeTeammateListNode_Create(void *, void *);
-void Player_CreateCopy(void *, void *);
-extern f64 lbl_1_rodata_2B550;
-extern f32 Pane_GetY(void *);
-extern void Pane_AddY(void *, f32);
-extern void Pane_SetY(void *, f32);
-extern const f32 lbl_1_rodata_2B538;
-extern void LifeStorePanel_ShowCells(void *);
-extern void LifeStorePanel_ShowName(void *);
-extern void *ListCursor_GetLastVisibleRow(void *);
-extern void ScrollBar_SetPosition(void *, void *, s32);
-extern s32 ListCursor_GetFirstRow(void *);
-extern u8 lbl_1_data_13ADFC[12];
-extern u8 lbl_1_data_13ADF0[12];
-extern void *fn_1_46CD94(void *);
-extern void *fn_1_46D058(void *);
-extern s32 *fn_1_46D184(void *, u32);
-extern int fn_1_46D128();
-extern unsigned int lbl_1_data_13ADB0[4];
-s32 *fn_1_46CEC0(void *, u32);
-void *fn_1_46C924(void *);
-extern unsigned int lbl_1_data_13AC88[6];
-extern unsigned int lbl_1_data_13AC70[6];
-int LifeTeammateListNode_DestroyBase(int, int);
-void LifeTeammateListNode_InitBase(void *);
-int LifeTeammateListNode_Destroy(int, int);
-void LifeTeammateListNode_Free(void *);
-void *Player_Create(void *);
-extern unsigned int lbl_1_data_13AE08[3];
-void *fn_1_46D314(void *);
-int fn_1_46D3E4();
-int fn_1_46D440(void *);
-s32 *fn_1_46D79C(void *, u32);
-void *Player_Destroy(void *, int);
-void *LifeDivisionWinnerBlock_Create(void *);
-void TeamIdStore_GetAt(void);
-int LifeDivisionWinnerBlocks_Clear(void *);
 typedef struct UnkBits_1_790 {
     u32 unk0;
     u32 unk4_0 : 6;
@@ -210,13 +105,6 @@ typedef struct UnkBits_1_210 {
     u32 unk8_8 : 24;
 } UnkBits_1_210;
 
-typedef struct UnkBits_1_1E8 {
-    u32 unk0_0 : 14;
-    u32 unk0_14 : 1;
-    u32 unk0_15 : 17;
-} UnkBits_1_1E8;
-
-extern const u8 lbl_1_rodata_2B5B8[];
 typedef struct UnkBits_1_120 {
     u32 unk0_0 : 13;
     u32 unk0_13 : 1;
@@ -226,34 +114,12 @@ typedef struct UnkBits_1_120 {
     u32 unk4_16 : 16;
 } UnkBits_1_120;
 
-typedef struct UnkFlags40A9 {
-    u32 unk0_0 : 4;
-    u32 unk0_4 : 1;
-    u32 unk0_5 : 1;
-    u32 unk0_6 : 26;
-} UnkFlags40A9;
-
-typedef struct UnkBits_1_740 {
-    u32 unk0_0 : 1;
-    u32 unk0_1 : 31;
-    u32 unk4_0 : 29;
-    u32 unk4_29 : 1;
-    u32 unk4_30 : 2;
-} UnkBits_1_740;
-
-
 typedef struct UnkBits4726D0 {
     u32 unk0_0 : 16;
     u32 unk0_16 : 1;
     u32 unk0_17 : 15;
 } UnkBits4726D0;
 
-typedef struct UnkBits46A404 {
-    u32 unk0;
-    u32 unk4_0 : 2;
-    u32 unk4_2 : 1;
-    u32 unk4_3 : 29;
-} UnkBits46A404;
 extern void LifeTalk_QueueGirlTalk(int, int);
 
 typedef struct UnkBits472710 {
@@ -265,315 +131,48 @@ typedef struct UnkBits472710 {
 } UnkBits472710;
 
 extern s32 LifeChoiceList_GetChoice(s32);
-extern void LifeTalk_SeeMovieAlone(void);
-extern void LifeTalk_PlayChessAlone(void);
-extern s32 Life_GetSkillLevel(s32);
-extern s32 LifeHobby_PlayChess(s32);
 extern void LifeTalk_QueueStory(s32, s32);
 
-typedef struct Unk460228 {
-    void* unk0;
-} Unk460228;
-
-extern u8 lbl_1_data_13AB40[96];
-extern void TalkPanel_Create(void*);
-extern void TalkPanel_Build(void*);
-extern u8 lbl_1_data_13AA38[104];
-extern void TalkPanel_Destroy(void *, int);
-extern void Task_Start(void *, void *, s32);
-extern void *Memory_New(u32);
-typedef struct Obj460878 { u8 pad[0x19C]; u8 sub; } Obj460878;
-extern void LifeChoiceListHolder_Init(void *, int);
-extern void LifeChoiceListHolder_Destroy(void *, int);
-extern void *TalkPanel_GetKind(void *);
-extern void *TalkPanel_GetContent(void *);
-extern void *LifeChoiceList_New(void *, void *, void *);
-extern void LifeChoiceListHolder_Set(void *, void *);
-extern void *LifeChoiceListHolder_Get(void *);
-extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
-#pragma cplusplus on
-extern "C" void LifeItemEntry_Copy(void *, s32);
-#pragma cplusplus reset
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern u8 *MessageQueue_GetDetails();
-extern void *LifeItemIcon_New(void *);
-extern void *LifeItemIconHolder_Access(void *);
-extern void LifeItemIcon_SetOwnItem(void *, void *);
-extern void LifeItemIconHolder_Set(struct VObjDel44E4D4 **, struct VObjDel44E4D4 *);
-typedef struct Vt462618 { u8 pad[0x3C]; void (*vf3C)(void *, f32, f32); } Vt462618;
-typedef struct Obj462618 { Vt462618 *vt; } Obj462618;
-#pragma cplusplus on
-class VCls462618 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(f32, f32);
-};
-#pragma cplusplus reset
-extern void *Screen_CreatePanel(void *);
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, void *, s32);
-extern void *LifeChoicePanel_Create(void *, int, int);
-extern void InsertPanel_LoadFiles(void*, void*);
-extern void SeasonTeamCellHolder_Init(void*, int);
-extern void ComposedPictureHolder_Init(void*, int);
-extern void Picture_Create(void*);
-extern u8 lbl_1_data_13ABA0[96];
-extern s32 LifeStoreItemList_FindEntry(void *arg0, u32 arg1);
-extern void PanelHolder_Init(void *, int);
-extern void CursorFrameHolder_Init(void *, int);
-extern void NodeGroup_Create(void *);
-extern void ListCursor_Create(void *);
-extern void *LifeTeammateList_Create(void *);
-extern unsigned int lbl_1_data_13AC60[4];
-void *LifeTeammateListNode_InitSentinel(void *arg0);
 void *Season_GetCalendar(void);
-s32 Season_GetYear(void);
 s32 Life_GetSeasonStat(s32, s16);
-void LifeTalk_QueueUnderTitle(s32, s32, s32);
 void LifeTalk_SetNumber(s32, u32);
-s32 Season_GetMonth(void);
-s32 Season_GetDayOfMonth(void);
-s32 LifeStats_GetBestSeason(s32, s16);
-extern const f32 lbl_1_rodata_2B598;
-extern u8 lbl_1_data_13AC00[96];
-typedef struct Unk20_463398 { s32 a; s32 b; s32 c; s32 d; s32 e; } Unk20_463398;
-extern Unk20_463398 lbl_1_rodata_2B580;
-void LifeTeammateListIter_Set(int* arg0, int arg1);
-
-typedef struct Unk463678Node Unk463678Node;
-struct Unk463678Node {
-    void **vtbl;
-    Unk463678Node *unk4;
-    Unk463678Node *unk8;
-};
-typedef struct Unk463678 {
-    u8 pad0[4];
-    Unk463678Node unk4;
-    u8 padC[0xF4 - 0x10];
-    s32 unkF4;
-} Unk463678;
-
-#pragma cplusplus on
-class Unk463678VNode {
-public:
-    virtual void vf08(s32 flag);
-    Unk463678VNode *unk4;
-    Unk463678VNode *unk8;
-};
-struct Unk463678V {
-    u8 pad0[4];
-    Unk463678VNode unk4;
-    u8 padC[0xF4 - 0x10];
-    s32 unkF4;
-};
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_13A9A8[56];
-extern void MessageQueue_Create(void*);
-extern u8 lbl_1_data_13A948[];
-extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, int);
-extern void Memory_Delete(void *);
-s32 LifeAbilityExp_Create(s32 arg0);
-void LifeAbilityExp_Clear();
 
 #pragma dont_inline on
 
-extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, int);
-extern void *Life_GetAbilityExp(void);
-extern void *LifeGrowthChart_New(void *);
 extern void *Life_GetPlayerRecord(void);
-extern void LifeGrowthChart_SetPlayer(void *, void *, void *);
-void LifeAbilityExp_Copy(u16 *dst, u16 *src);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
-extern void MessageQueue_Destroy(void *, int);
-extern void Memory_Delete(void *);
-
-void *SeasonMessageList_GetFront(void *);
-s32 SeasonMessageList_IsEmpty(void *);
-s32 MessageQueue_Add(void *, void *, s32, void *);
-
-s32 SeasonMessageList_GetCount(void *);
-
-extern u8 lbl_1_bss_1D760[16];
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-void *SeasonMessageExtraList_DestroyBase(void *, int);
 
 void *IdList_Destroy(void *, int);
 
-extern u8 lbl_1_data_13A9EC[12];
-int SeasonMessageExtraList_Clear(void *);
-void *SeasonMessageExtraList_DestroyBlock(void *, s32);
+#pragma dont_inline on
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void *SeasonMessage_DestroyDetails(void *, s32);
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void *TalkLog_Get(void);
-extern s32 TalkLog_IsVisible(void *);
-extern s32 LifeChoiceList_UpdateScroll(void *);
-extern s32 Input_IsUpPressed(s32);
-extern s32 Input_IsDownPressed(s32);
-extern s32 Input_IsAcceptPressed(s32);
-extern void LifeChoiceList_MoveUp(void *);
-extern void LifeChoiceList_MoveDown(void *);
-extern void LifeChoiceList_Accept(void *);
-#pragma cplusplus on
-class Obj460934 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60();
-};
-extern void *EventPanel_Create(void *);
-extern void __construct_array(void *, void *, void *, int, int);
-extern void YesNoWindowHolder_Init(void *, int);
-extern u8 lbl_1_data_13AAA0[96];
-extern void *EventPanel_Create(void *);
-extern void __construct_array(void *, void *, void *, int, int);
-extern void YesNoWindowHolder_Init(void *, int);
-extern u8 lbl_1_data_13AAA0[96];
-extern void PanelHolder_InitNull();
-extern void NumberTextHolder_InitNull();
-extern void NumberTextHolder_Destroy();
-extern void PanelHolder_Destroy(void *, int);
-extern "C" void *LifeItemIconHolder_Destroy(VObjDel44E4D4 **, int);
-extern "C" void LifeItemIconHolder_Init(int *, int);
-extern "C" void LabelHolder_Init(int *, int);
-extern "C" void LifeItemIconHolder_InitNull(int *);
-extern "C" void *LifeStoreItemList_Create(void *);
-
-#pragma cplusplus reset
-
-extern s32 LifeChoiceList_GetPictureFile(void);
-
-void LifeItemIconHolder_Init(int *, int);
-extern void *EventPanel_Create(void *);
-extern void __construct_array(void *, void *, void *, int, int);
-extern void YesNoWindowHolder_Init(void *, int);
-extern u8 lbl_1_data_13AAA0[96];
-
-extern void TalkPanel_Destroy(void *, int);
-
-extern u8 lbl_1_data_13AB00[16];
-extern u8 lbl_1_data_13AB28[24];
-void LifeStoreItemList_Clear(void *);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
-extern void *LifeStorePanel_Create();
-extern void *EventPanel_Create(void *);
-extern void __construct_array(void *, void *, void *, int, int);
-extern void YesNoWindowHolder_Init(void *, int);
-extern u8 lbl_1_data_13AAA0[96];
-void *LifeStoreItemListNode_InitSentinel(void *);
-
-extern unsigned char lbl_1_data_13AB10[24];
-void LifeStoreItemListNode_InitBase(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void *LifeStoreItemListNode_DestroyBase(void *, int);
-extern void LifeStoreItemListNode_Free(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-void LifeStoreItemList_Clear(void *);
-void LifeStoreItemList_PopBack(void *);
-void LifeStoreItemList_GetEnd(void *, void *);
-void LifeStoreItemList_GetBegin(void *, void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-void LifeStoreItemListIter_Set(int *, int);
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-extern void EventPanel_Build(void *);
-extern void TalkPanel_ShowBack(void *, int);
-extern void LifeStorePanel_BuildLayers(void *);
-extern void *LifeStorePanel_AddWindow(void *, int, int, int, int);
-extern void *LifeStorePanel_StoreItem(void *);
-extern void TalkPanel_SetPageCount(void *, int);
-extern void InsertPanel_SetNeedsAccept(void *, int);
-
-extern void Window_SetFixed(void *);
-extern s32 TalkPanel_GetPage(void *);
-extern void LifeStorePanel_BuildStorage(void *);
-extern s32 ListCursor_GetCount(void *);
-extern s32 ListCursor_GetIndex(void *);
-extern void *LifeStoreItemList_GetAt(void *, s32);
-extern void Life_RemoveThisItem(void *);
-extern void *Life_StoreItem(void *);
-
-void LifeStoreItemList_PushBack(void *, void *);
-void *LifeStoreItemListNode_Create(void *, void *);
 
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 
 #pragma opt_common_subs reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class VCls4624B8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(void *, s32);
-};
-#pragma cplusplus reset
-extern void *LifeItem_GetName(s32);
-extern void *LabelHolder_Access(void *);
-extern s32 ListCursor_GetVisibleRow(void *);
-extern s32 ListCursor_GetVisibleColumn(void *);
-extern void *CursorFrameHolder_Access(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -583,28 +182,15 @@ extern void *CursorFrameHolder_Access(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void EventPanel_LoadFiles(void*, void*);
+#pragma dont_inline on
 
-#pragma cplusplus on
+#pragma dont_inline reset
 
-#pragma cplusplus reset
+#pragma dont_inline on
 
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
+#pragma dont_inline reset
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
+#pragma dont_inline on
 
 #pragma dont_inline on
 
@@ -614,268 +200,55 @@ extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-extern void Picture_Destroy(void *, int);
-extern void ComposedPictureHolder_Destroy(void *, int);
-extern void SeasonTeamCellHolder_Destroy(void *, int);
-
 #pragma dont_inline on
 
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-extern unsigned int lbl_1_data_13AC60[4];
-void LifeTeammateList_Clear(void *);
-void *LifeTeammateList_Destroy(void *, int);
-
-void LifeTeammateList_PopBack(void *);
-void LifeTeammateList_GetEnd(void *, void *);
-void LifeTeammateList_GetBegin(void *, void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-extern void NodeGroup_Destroy(void *, s32);
-extern void CursorFrameHolder_Destroy(void *, int);
-extern void PanelHolder_Destroy(void *, int);
-extern void ListCursor_Destroy(void *, s32);
-#pragma dont_inline on
-
-extern void *LifeNewTeammatesPanel_Create(void *, void *, void *);
-
-void *AwardEntry_CopyExtendedEntry(u8 *dst, u8 *src);
-
-extern unsigned int lbl_1_data_13AC70[6];
-void *LifeTeammateListNode_Create(void *, void *);
-void Player_CreateCopy(void *, void *);
-
-extern void *LifeTeammateList_FindEntry(void *, unsigned int);
-extern void *LifeTeammateListIter_Next(void *);
-extern void *LifeTeammateListIter_GetValue(void *);
-extern void *LifeTeammateListIter_Previous(void *);
-extern const f32 lbl_1_rodata_2B59C;
-
-void LifeTeammateListIter_Copy(s32 *, s32 *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void Pane_AddY(void *, f32);
-extern void Pane_SetY(void *, f32);
-
-extern s32 fn_1_83590(void *);
-extern void *CursorFrameHolder_Access(void *);
-extern void PlayerCard_SetPlayer(void *, void *);
-extern void PlayerCard_SetSideByPosition(void *);
-
-#pragma cplusplus on
-
-extern "C" void LifeItemEntry_Copy(void *, s32);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" int LifeTalk_CountWinStreak(int a);
-#pragma cplusplus reset
-
-int LifeTalk_CountLossStreak(int a);
-
-int fn_1_46A640(int *arg0);
-extern s32 LifeStats_IsStatKnown(s32, s32);
-extern u32 LifeStats_GetTotalUpTo(s32, s16);
-extern void LifeTalk_QueueUnderTitle(s32, s32, s32);
-extern void LifeTalk_SetNumber(s32, u32);
-#pragma cplusplus on
-
-#pragma cplusplus reset
-s32 Life_GetSeasonStat(s32, s16);
 s32 Season_GetToday(void);
-void *Season_GetMode(void);
 void *Schedule_FindTeamGame();
-s32 Schedule_GetGameKind(void);
-void *Match_GetGoAheadTeam(void);
-void fn_1_46A438(void);
 s32 Schedule_HasTeamGame(s32, void *);
 s32 Schedule_GetWinnerTeam(void *);
 
-#pragma cplusplus on
-class VObj_464E64 {
-public:
-    virtual void vf00(); virtual void vf04(); virtual void vf08(); virtual void vf0C();
-    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void *vf28();
-};
-
-extern "C" s32 Schedule_GetLoserTeam(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class VObj_465894 {
-public:
-    virtual void vf00(); virtual void vf04(); virtual void vf08(); virtual void vf0C();
-    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void *vf28();
-};
-
-void *Match_GetOvertakenTeam(void);
-
-#pragma cplusplus reset
-
-void fn_1_469C08(s32);
 u8 *Life_GetDayBatting(void);
 u8 *Life_GetDayPitching(void);
-u32 *LifeStats_GetStreaks(void);
-void *Season_GetMode(void);
 void *PlayerTable_GetById(u16);
-void *Season_GetCalendar(void);
-s32 Season_GetYear(void);
-u32 PackedPlayer_GetBirthDay(void *);
-u32 PackedPlayer_GetBirthMonth(void *);
-s32 LifeTalk_IsDateToday(s32, s32, s32);
 s32 Life_IsPitcher(void);
 s32 Season_GetYearIndex(void);
-s32 Season_GetToday(void);
 s32 Life_IsPlayerInMajors(void);
-s32 LifeTalk_CountDoubles(void *);
-s32 LifeTalk_CountTriples(void *);
-s32 Life_GetSeasonStat(s32, s16);
-s32 Life_WasEverCalledUp(void);
 s32 Life_GetPlayerId(void);
-s32 Player_GetAbsence(u16);
-s32 Season_IsTiebreakerTime(void *);
 s32 Season_IsAllStarDay(void *);
-void LifeTalk_QueueStory(s32, s32);
-void LifeTalk_QueueUnderTitle(s32, s32, s32);
-void LifeTalk_SetNumber(s32, u32);
-s32 fn_1_46583C(void);
-u32 LifeStats_GetTotalUpTo(s32, s16);
-u32 Player_GetSeasonHittingStreak(u16);
-s32 Team_IsFirstGame(void *, s32);
 s32 Season_IsInPeriod(void *, s32, s32);
-u32 LifeTalk_GetTeamRuns(void);
 s32 LifeText_FormatDollars(s32);
-s32 fn_1_46A440(f32);
 void Life_AddMoney(s32);
-typedef struct { u8 b7:1; u8 b6:1; u8 b5:1; u8 b4:1; u8 b3:1; u8 b2:1; u8 b1:1; u8 b0:1; } Flags465938;
 typedef struct { u32 v[6]; } Record465938;
 extern const Record465938 lbl_1_rodata_2BAF8;
 extern const Record465938 lbl_1_rodata_2BB10;
-typedef struct { Record465938 v[11]; } Records11_465938;
-typedef struct { Record465938 v[14]; } Records14_465938;
-typedef struct { Record465938 v[6]; } Records6_465938;
-typedef struct { u8 pad[0x58]; Records11_465938 t11; Records14_465938 t14; Records6_465938 t6; f32 f340; } Pool465938;
 
-u8 *Record_GetSeasonPitching(s32, s32);
-u8 *Record_GetSeasonBatting(s32, s32);
-s32 Season_GetShortYear(void);
 s32 LifeSeason_GetStartKind(void);
-void LifeTalk_TellYearsInRow(s32, u32 *);
 s32 Life_GetPlayerLeague(void);
-s32 LifeTalk_IsHomeRunLeader(u32, s32);
-s32 LifeTalk_IsWinsLeader(s32, s32);
-void *ModeMatch_Get(void);
-s32 Match_IsWalkOff(void *);
-u32 TeamRecord_GetWalkOffWins(void *);
-u32 TeamRecord_GetComebackWins(void *);
-u32 TeamRecord_GetWinStreak(void *);
-u32 TeamRecord_GetWalkOffLosses(void *);
-u32 TeamRecord_GetComebackLosses(void *);
-u32 TeamRecord_GetLossStreak(void *);
 u8 *LifeDay_GetFlags(void);
-u32 LifeDayFlags_IsTrustRaised(UnkBits_1_740 *);
-u32 LifeDayFlags_IsTrustLowered(u32 *);
-u32 fn_1_469C34(u32 *);
-u32 fn_1_469C40(u32 *);
-u32 LifeDayFlags_IsSendDownAsked(UnkBits_1_1E8 *);
-u32 LifeDayFlags_IsFirstStarter(u32 *);
-u32 LifeDayFlags_IsDifficultyUp(UnkFlags40A9 *);
-u8 LifeDifficulty_GetLevel(u8 *);
-u32 LifeDayFlags_IsDifficultyDown(UnkFlags40A9 *);
-u32 LifeDayFlags_IsCallUpAsked(UnkBits_1_120 *);
-u32 LifeDayFlags_IsTeamMoodRaised(u32 *);
-u32 LifeDayFlags_IsTeamMoodLowered(u32 *);
 u32 Season_GetStopDate(void *, s32);
-s32 Life_IsPlayerImportant(void);
-s32 LifeEquipment_RollBatBreak(void);
-s32 LifeEquipment_RollGloveBreak(void);
-void *Life_GetPlayerRecord(void);
 u8 PackedPlayer_GetMainPosition(void *);
-s32 LifeEquipment_RollSpikesBreak(void);
-u8 *LifeSeason_GetDifficultyRecord(void);
-s32 fn_1_4A3EDC(void);
 s32 LifeSeason_HasNoOakley(void);
-void fn_1_4A3EC4(s32);
 s32 LifeSeason_GetOakley(void);
 s32 Roster_IsPlayerInMajors(u16);
 
 #pragma dont_inline on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma dont_inline reset
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
-
-void *LifeItemList_Create(void *);
-void *LifeItemList_Destroy(void *, int);
-s32 Life_IsAtHome(void);
-void LifeTalk_QueueLine(s32, s32);
-s32 fn_1_469FD0(void *);
-void LifePractice_ListItems(void *, s32);
-void LifePractice_TrainAlone(void *, s32);
-
-void *LifeItemList_Create(void *);
-void *LifeItemList_Destroy(void *, int);
-s32 Life_IsAtHome(void);
-void LifeRest_ListItems(void *, s32);
-void LifeTalk_QueueLine(s32, s32);
-s32 fn_1_469FD0(void *);
-void LifeRest_Apply(void *);
-u8 *LifeDay_GetFlags(void);
-void Life_AddEnergy(s32);
-
-u32 LifeDayFlags_IsSickFromMedicine(UnkBits46A404 *arg0);
-void LifeDayFlags_SetSickFromMedicine(UnkBits46A404 *arg0, u32 arg1);
-
-extern s32 Roster_CountPlayers(void);
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
-extern void *fn_1_46A9A8(register void *arg0, register int arg1);
-extern void *fn_1_46A96C(void *arg0);
-extern int fn_1_46AA08(void *arg0);
-extern int fn_1_46AA00(void *arg0);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-void *fn_1_46D368(void *, int);
-
 #pragma use_lmw_stmw on
 u32 Season_GetEventDate(void *, s32);
-void *Schedule_FindTeamGame();
-extern void *Season_GetCalendar(void);
-extern s32 Schedule_GetWinnerTeam(void *);
 
 #pragma use_lmw_stmw reset
 
@@ -883,25 +256,14 @@ u32 PackedPlayer_GetProYears(void *);
 void *LifeContactBook_Get(void);
 void *fn_1_483C3C(void *, u16);
 void LifeContact_AddPlayer(u16, u8);
-void *fn_1_46C7A0(void *);
-void *fn_1_46C7DC(void *, int);
-void fn_1_46C834(void);
-s32 *fn_1_46C838(void *, u32);
 int Schedule_IsGameTeam(void *, int, int);
 int fn_1_46EAD8(void *, int);
 s32 LifeContactBook_GetCount(void *);
 s32 Life_GetPlayerTeam(void);
 s32 Life_GetFanCount(void);
 s32 LifeDayFlags_IsDebut(void *);
-void PackedPlayer_CalcAgeOnDate(u16, u8, u8, void *);
 s32 Life_GetSpouse(void);
-s32 LifeContact_GetPersonName(s32);
-u32 *Life_GetFamilyMember(u8);
-s32 LifeDayFlags_IsWeddingDay(void *);
 s32 Life_GetFiancee(void);
-void Life_Retire(void);
-void LifeTalk_GreetTeam(void);
-s32 LifeTalk_PickVeteran(s32, u16, s32, u16 *);
 s32 fn_1_4A3A68(void);
 s32 Schedule_GetGameTeam(void *, s32);
 void fn_1_4A3A50(s32);
@@ -911,61 +273,25 @@ s32 fn_1_4A3AC0(void);
 s32 Life_GetMatchGuest(void);
 void *LifeContactBook_FindPerson(void *, s32);
 s32 fn_1_4A3AEC(void);
-void Life_StartDating(s32);
 s32 Life_IsDating(s32);
 int Life_HasItem(int, int, int);
 void LifeContact_AddTrust(void *, s32);
-void fn_1_4A3AD4(s32);
-void fn_1_4A3AA8(s32);
 void *LifeContactBook_GetAt(void *, s32);
-void LifeContact_SetDaysSinceTalk(char *, s16);
 u32 Life_CountChildren(void);
 s32 LifeContact_GetKind(void *);
-u32 LifeContact_GetPersonId(void *);
-u32 *LifePerson_GetBirthDate(u16);
-s32 LifePerson_GetAge(u16);
 u32 Season_CalcEventDate(void *, s32, s32);
-s32 AllStar_IsPlayerSelected(u16);
 void LifeContact_AddPerson(s32, s32, s32, s32);
 u32 fn_1_107A00(s32, s32, s32);
-u32 PackedPlayer_GetId(void *);
-u32 Season_GetEventDate(void *, s32);
 u32 LifeContact_GetId(void *);
-s32 Player_GetTeam(u16);
-s32 fn_1_4A39B8(void);
-void fn_1_4A39A0(s32);
-s32 fn_1_4A3E84(void);
-u32 Season_CalcDayOfYear(void *, s32, s32);
 s32 LifeTalk_PickTeammateLike(s32, u16, u32, s32, s32, u16 *);
-void fn_1_4A3E6C(s32);
-s32 fn_1_4A3D68(void);
-s32 fn_1_4A3D54(void);
-void fn_1_4A3D3C(s32);
 void *Life_GetGirlRecord(s32);
-s32 fn_1_4A3A3C(void);
 u32 Life_GetCareerDonations(void);
-void fn_1_4A3A24(s32);
-u32 Life_GetShopSpending(void);
 u32 LifeContact_GetTrust(void *);
-s32 LifeTalk_PickSpeaker(u16 *, u8 *, s32);
 u32 fn_1_46C788(UnkBits_1_120 *);
 u32 fn_1_46C794(UnkBits_1_210 *);
-void *fn_1_46C83C(void *);
-void *fn_1_46C878(void *, int);
-void fn_1_46C8D0(void *);
-int fn_1_46C8D4(int *);
-void fn_1_46C8D8(void *, u32);
-void *fn_1_46C8DC(void *);
-void *fn_1_46C9D4(void *, int);
-s32 fn_1_46CC30(void *);
-s32 fn_1_46CC38(void *, u32);
-void fn_1_46CB64(void *list, void *item);
 extern void LifeTalk_SetText(s32 a, s32 arg1);
 extern void LifeTalk_SetPlayer(s32 a, u16 b);
-extern void fn_1_4649B0(s32 a, u16 b);
 extern void fn_1_46499C(s32 a);
-typedef struct { s32 v[7]; } TextIds7;
-typedef struct { s32 v[5]; } TextIds5;
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 #pragma cplusplus on
@@ -978,127 +304,19 @@ typedef struct { s32 v[5]; } TextIds5;
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-void *fn_1_46D0AC(void *, int);
-
-void *fn_1_46CDE8(void *, int);
-
-extern u8 lbl_1_data_13ADF0[12];
-
-extern unsigned char lbl_1_data_13ADD8[24];
-int fn_1_46CF44(int *);
-
-extern unsigned char lbl_1_data_13ADC0[24];
-void *fn_1_46C924(void *);
-void fn_1_46C968(void *);
-
-extern void *fn_1_46D570(void *, int);
-extern void fn_1_46C9D0(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern unsigned int lbl_1_data_13ADB0[4];
-
-void fn_1_46CA4C(void *);
-
-void fn_1_46CA4C(void *);
-void fn_1_46CAAC(void *);
-void fn_1_46CB40(void *, void *);
-void fn_1_46CB30(void *, void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
-void fn_1_46CB38(int *, int);
 
 #pragma dont_inline reset
-
-void fn_1_46CB64(void *, void *);
-void *fn_1_46CBDC(void *, void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_13AE14[12];
-void *fn_1_46CD94(void *);
-void fn_1_46D6F8(void *);
-
-int fn_1_46CF4C(void *);
-void *fn_1_46D710(void *, s32);
-
-int fn_1_46CFCC(void *arg0);
-
-s32 *fn_1_46CEC0(void *, u32);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_13AE2C[12];
-void *fn_1_46D058(void *);
-void fn_1_46D654(void *);
-
-int fn_1_46D208(void *);
-void *fn_1_46D66C(void *, s32);
-
-s32 *fn_1_46D184(void *, u32);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_13AE44[12];
-void *fn_1_46D314(void *);
-void fn_1_46D5B0(void *);
-
-int fn_1_46D44C(void *);
-void *fn_1_46D5C8(void *, s32);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u32 lbl_1_data_13AE50[3];
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u32 lbl_1_data_13AE38[3];
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u32 lbl_1_data_13AE20[3];
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-s32 *fn_1_46D79C(void *, u32);
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
-extern s32 Life_GetPlayerLeague(void);
-extern u16 *Lineup_GetSavedWithDh(void *);
-extern u16 *Lineup_GetSavedWithoutDh(void *);
 typedef struct Entry46DA54 { u16 id; u16 flags; } Entry46DA54;
-typedef struct Bits46DA54 { u16 id; u16 kind : 4; u16 rest : 12; } Bits46DA54;
 #pragma use_lmw_stmw on
 #pragma function_align 4
 
@@ -1111,11 +329,6 @@ typedef struct Bits46DA54 { u16 id; u16 kind : 4; u16 rest : 12; } Bits46DA54;
 #pragma opt_strength_reduction reset
 
 extern s32 Season_GetTeamOfPlayer(u16);
-extern u32 PackedPlayer_GetProYears(void *);
-extern void *LifeContactBook_Get(void);
-extern void *fn_1_483C3C(void *, u16);
-extern void LifeContact_AddPlayer(u16, u8);
-extern void fn_1_4649B0(s32, u16);
 
 #pragma use_lmw_stmw reset
 #pragma legacy_struct_alignment on
@@ -1124,25 +337,7 @@ extern void fn_1_4649B0(s32, u16);
 #pragma cplusplus on
 #pragma opt_propagation off
 extern "C" int Season_GetLastSeasonYear();
-extern "C" u32 fn_1_46E34C(void *);
-extern "C" int fn_1_46E358(int *);
-extern "C" s32 LifeSeason_GetDayPart(void);
-extern "C" s32 LifeGirl_WouldDate(s32);
-extern "C" u16 Life_GetDebutDay(void);
-extern "C" void Life_SetDebutPlanned(s32);
-extern "C" void Life_FindDebutDay(void);
-extern "C" s32 Season_GetMonthAt(void *, u16);
-extern "C" s32 Season_GetDayOfMonthAt(void *, u16);
-extern "C" void Schedule_FindRival(u16, s32, s32 *, s32 *);
-extern "C" s32 Life_GetPlayerAge(void);
 extern "C" s32 Random_GetRange(s32, s32);
-extern "C" s32 fn_1_4A3F34(void);
-extern "C" void fn_1_4A3F1C(s32);
-extern "C" void LeaderBoard_New(void);
-extern "C" void LeaderBoard_Fill(s32, s32);
-extern "C" void *LeaderBoard_Get(void);
-extern "C" s32 LeaderBoard_HasPlayer(void *, u16, s32, u8);
-extern "C" void LeaderBoard_Free(void);
 extern "C" void LifeTalk_SetTeam(s32, u32);
 /* what is said on the days of the draft, on the all-star vote and about the player's fame */
 
@@ -1153,20 +348,10 @@ extern "C" void LifeTalk_SetTeam(s32, u32);
 #pragma legacy_struct_alignment reset
 
 int Life_HasItem(int a, int b, int c);
-void *Schedule_FindTeamGame();
 int Schedule_HasGame(void *a);
 int Schedule_IsGameTeam(void *a, int b, int c);
 
 u16 *fn_1_87FE8(void *, u32);
-int TradeRecord_Init(); int TradeMove_Copy(); int fn_1_4A3D10(); int fn_1_4A3D28(); int TeamNews_GetTrade(); int TeamNews_GetTradeCount();
-typedef struct {
-    u8 p0[0x1E];
-    u16 id;
-    u8 x20;
-    u8 p21[3];
-    s32 x24;
-} T46E360;
-typedef struct { u8 b[0xA0]; } L46E360;
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1297,7 +482,6 @@ u16 LifeTalk_PickTeammateNear(s32 team, s32 farm, s32 sameType, s32 checkLevel) 
     return n;
 }
 #pragma use_lmw_stmw reset
-
 
 int fn_1_46EAD8(void *a, int b) {
     void *x = Schedule_FindTeamGame(a);
@@ -1945,8 +1129,6 @@ extern "C" void LifeTalk_ReviewPregame(void) {
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-
-
 void fn_1_47013C(UnkBits472710 *arg0, u32 arg1) {
     arg0->unk4_0 = arg1;
 }
@@ -2067,16 +1249,8 @@ extern "C" u32 Contract_GetYears(u16);
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma opt_propagation off
-extern "C" void Contract_MakeLifeRenewalOffer(void);
-extern "C" u32 Life_GetSalary(void);
-extern "C" s32 Life_GetAgent(void);
-extern "C" void Life_KeepSalary(void);
-extern "C" s32 Contract_WillBeFreeAgent(u16, s32);
-extern "C" s32 Season_IsPeriodStart(void *, s32, s32);
 extern "C" s32 Season_IsPeriodEnd(void *, s32, s32);
 extern "C" void LifeTalkCall_SetContact(void *);
-extern "C" u16 Contract_GetNextSalary(u16);
-extern "C" u32 Contract_GetYears(u16);
 /* chooses what is said about the relation of the week, according to its kind and to how far it has come */
 extern "C" void LifeTalk_TellContractWeek(void) {
     u32 needed;
@@ -2370,8 +1544,6 @@ extern "C" void LifeTalk_TellContractWeek(void) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
-
-
 
 /* Hires the agent chosen in the list. */
 void LifeTalk_ChangeAgent(void) {
@@ -3050,35 +2222,13 @@ u32 fn_1_472710(UnkBits472710 *arg0) {
     return arg0->unk4_9;
 }
 
-extern void *LifePhoneMenu_GetCalled(void);
-extern const u8 lbl_1_rodata_2BB28[];
-extern u16 *LifeHobby_FindBestItem(s32);
-extern u32 LifeHobby_GetGolfOptions(void);
-extern u8 *LifeHobby_PlayGolfTogether(void *, s32);
-extern u8 *LifeHobby_PlayDartsTogether(void *, s32);
-extern s32 Life_CountCars(void);
-extern u8 *Life_GetCar(s32);
-extern s32 LifeHobby_DriveCar(void *, s32);
-extern u32 LifeCar_GetTripCost(s32);
-extern s32 LifeHobby_GoFishing(void *, s32);
-extern u32 LifeHobby_PlayVideoGame(void *, s32);
-extern s32 LifeHobby_PlayGolf(void *, s32);
-extern void LifeTalk_SetOutcome(s32);
-extern s32 LifeSeason_GetDayPart(void);
-extern s32 Schedule_IsNightGame(void *);
 extern s32 Life_HasNextStart(void);
 extern s32 Life_GetDaysToStart(s32);
-extern s32 LifeGirl_AnswerProposal(s32, s32);
-extern s32 LifeGirl_WouldDate(s32);
-extern void Life_SetMatchGuest(s32);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 extern s32 Roster_GetTeamSize(void);
-extern void LifeTalk_SetPlayer(s32 a, u16 b);
-extern void LifeTalk_SetText(s32 a, s32 arg1);
 #pragma push
 #pragma opt_propagation off
-typedef struct RivalBits { u32 pad : 8; u32 day : 4; u32 month : 5; u32 rest : 15; } RivalBits;
 
 const Record465938 lbl_1_rodata_2BAF8 = { { 780, 778, 782, 784, 786, 788 } };
 const Record465938 lbl_1_rodata_2BB10 = { { 781, 779, 783, 785, 787, 789 } };

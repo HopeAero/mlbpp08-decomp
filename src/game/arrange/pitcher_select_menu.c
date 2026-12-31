@@ -52,7 +52,6 @@ extern void Pane_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);
 
 #pragma pack(push, 2)
-typedef struct Rod2888 { u16 v[2]; u16 w[126]; } Rod2888;
 #pragma pack(pop)
 extern void Text_Copy(void *, void *);
 extern void Text_SetColor(void *, s32);
@@ -137,7 +136,6 @@ extern void Player_Destroy(void *, s32);
 extern void UniformDoll_Destroy(void *, s32);
 extern void ModelSet_Destroy(void *, s32);
 extern void Node_Destroy(void *, s32);
-extern void DirectionalLight_Destroy(void *);
 extern void AmbientLight_Destroy(void *, s32);
 extern void Camera_Destroy(void *, s32);
 extern void Scene_Destroy(void *, s32);
@@ -183,36 +181,10 @@ class VObj {
 public:
     virtual ~VObj();
 };
-struct Obj34BB8V { virtual void v08(s32); };
-struct Obj36170Sub {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int a, float b, float c);
-    virtual void vf14();
-    virtual void vf18(void *p);
-    virtual s32 vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual s32 vf2C();
-};
-struct Obj36170 {
-    char pad0[0x29CC];
-    s32 scrollBar;
-    char pad29D0[0xE0];
-    char buf[0xE0];
-    s32 topRow;
-    char pad2B94[4];
-    f32 rowHeight;
-    char pad2B9C[4];
-    Obj36170Sub sub;
-};
 struct VCallObj32CC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern f32 lbl_1_rodata_29C0[];
-extern void ScrollBar_SetPosition(void *, s32, s32);
 /* Frees the place where a team is kept while the search is open. */
 s32 KeptTeam_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -246,7 +218,6 @@ s32 UniformView_Destroy(s32 arg0, int arg1) {
 }
 #pragma ppc_iro_level 1
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V32A40;
-typedef struct { f32 v[3]; } W32A40;
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline V32A40 *set32A40(V32A40 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; return v; }
@@ -314,7 +285,6 @@ s32 UniformView_Init(void * self_, void * arg1) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 #pragma ppc_iro_level reset
-
 
 #pragma cplusplus on
 /* Shows or hides the window with the figure in uniform. */
@@ -448,7 +418,6 @@ extern void PlayerPickMenu_BuildOptions(void *);
 extern void Picture_Load(void *, s32, s32);
 void ArrangeRosterMenu_OpenSearch(void);
 void SearchedPlayers_SetPosition(u32 arg0);
-void *EditTeam_CountGroups(void *arg0);
 int TeamCounts_GetPitchers(int *arg0);
 #pragma cplusplus on
 struct Obj33064 {
@@ -649,9 +618,7 @@ extern "C" void PitcherSelectMenu_FillFreePlayers(S3330C *owner, s32 arg1, u8 *p
 #pragma opt_lifetimes reset
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
-struct ItemA; struct ListA;
 struct Item33760 { virtual void p0(); virtual void p1(); virtual void v10(s32); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void v44(void *); };
 struct List33760 { virtual void p0(); virtual void p1(); virtual void p2(); virtual Item33760 *v14(s32); };
 struct Obj33760 { u8 b[0xE4]; };
@@ -718,7 +685,6 @@ extern "C" void PitcherSelectMenu_FillClub(u8 *self, s32 unused, u8 *list, s32 t
     PickPage_SetShade(list, count);
 }
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus off
 /* Tells whether the pitcher held and the one under the cursor can be exchanged: one must stay in the majors. */
@@ -894,8 +860,7 @@ void PitcherSelectMenu_FillFreePage(void *arg0, s32 arg1, void *arg2) {
     extern void Player_Create(void *);
     extern void Player_Unpack(void *, void *);
     extern void Player_ReadRosterEntry(void *, void *);
-    
-    
+
     s32 n = Roster_CountTeamPlayers(0);
     s32 start = (arg1 - 0x9C) * 18;
     s32 count = 0;
@@ -968,7 +933,6 @@ void PitcherSelectMenu_AddFreePages(void *arg0) {
     }
     }
 }
-extern void *Memory_New(u32);
 #pragma cplusplus on
 class Unk34E8C {
 public:
@@ -1143,9 +1107,6 @@ extern void* gSeasonMode[];
    belongs. */
 void* Season_GetMode(void) { return gSeasonMode[0]; }
 
-typedef void (*DtorFunc)(void*, s32);
-extern void SeasonPlayerSearchMenu_OpenAbilityFilters(void *);
-extern void SearchedPlayers_Add(u16);
 Unk8003E330 *ArrangeSearchFilterMenu_Create(Unk8003E330 *);
 s32 PlayerSearch_GetResultCount(u8 *);
 u16 PlayerSearch_GetResult(u8 *, s32);
@@ -1349,7 +1310,6 @@ extern void *Screen_CreatePanel();
 extern void *NumberText_Create();
 extern void *NumberText_SetAlign();
 extern void Pane_SetRoot(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void Pane_SetPosXY(void *, f32, f32);
 extern void Screen_AttachNode(void *, void *);
@@ -1386,9 +1346,7 @@ void PositionBoard_Build(u8 *self) {
 #pragma fp_contract reset
 #pragma opt_common_subs reset
 
-
 extern void NumberText_SetValue(s32, s32, s32, s32);
-extern void Screen_AttachNode(void *, void *);
 /* Writes one of the nine numbers of the board. */
 void PositionBoard_SetNumber(u8 *arg0, s32 arg1, s32 arg2) {
     NumberText_SetValue(*(s32 *)(arg0 + arg1 * 4 + 0xE0), arg2, 1, 0);
@@ -1424,16 +1382,12 @@ void *SaveTeamMenu_New(void *arg0) {
 }
 
 extern u8 lbl_1_data_3890[224];
-extern f32 lbl_1_rodata_29C0[18];
 extern void MenuScreen_Create(void *);
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Pane_Create(void *);
 extern void Slide_Create(void *);
 extern void NodeGroup_Create(void *);
 extern void SaveTeamRow_Release(void *);
 extern void NodeGroup_Destroy(void *, s32);
 extern void Slide_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern void MenuScreen_Destroy(void *, s32);
 extern void MenuScreen_Init(void *);
 void SaveTeamRow_Create(void *arg0);
@@ -1535,9 +1489,7 @@ extern "C" void SaveTeamMenu_Release(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern u8 lbl_1_rodata_2998[68];
 void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 
 extern void AbilitySearchMenu_Refresh(void);
 extern void AbilitySearchMenu_Release(void);

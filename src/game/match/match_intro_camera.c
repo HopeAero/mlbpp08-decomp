@@ -79,10 +79,8 @@ extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 extern void Memory_Delete(void *);
 
-
 extern void Memory_Delete(void *);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -90,12 +88,10 @@ extern void Memory_Delete(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma pool_data on
 
 #pragma pool_data reset
-
 
 #pragma cplusplus on
 #pragma optimize_for_size on
@@ -107,16 +103,13 @@ extern void Memory_Delete(void *);
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
@@ -124,16 +117,13 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma opt_common_subs off
-
 
 #pragma opt_common_subs reset
 
@@ -143,11 +133,9 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma peephole off
 
@@ -161,6 +149,17 @@ extern void Memory_Delete(void *);
 
 #pragma opt_propagation reset
 
+#pragma use_lmw_stmw on
+#pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -168,12 +167,7 @@ extern void Memory_Delete(void *);
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-
-#pragma dont_inline on
-
 #pragma dont_inline reset
-
-#pragma dont_inline on
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -181,19 +175,11 @@ extern void Memory_Delete(void *);
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline reset
 
-
-#pragma use_lmw_stmw on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-
+#pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -203,22 +189,13 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -232,7 +209,6 @@ extern void Memory_Delete(void *);
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -240,7 +216,6 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -262,17 +237,13 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -281,7 +252,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -295,11 +265,9 @@ extern void Memory_Delete(void *);
 #pragma optimization_level reset
 #pragma use_lmw_stmw reset
 
-
 #pragma pool_data on
 
 #pragma pool_data reset
-
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -307,27 +275,22 @@ extern void Memory_Delete(void *);
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 #pragma scheduling on
-
 
 #pragma dont_inline reset
 #pragma scheduling reset
 
-
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -343,7 +306,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -353,7 +315,6 @@ extern void Memory_Delete(void *);
 
 #pragma pool_data reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -365,14 +326,12 @@ extern void Memory_Delete(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
 #pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 
@@ -382,10 +341,8 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma scheduling on
-
 
 #pragma dont_inline reset
 #pragma scheduling reset
@@ -406,12 +363,6 @@ extern void Memory_Delete(void *);
 
 #pragma optimization_level reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -420,13 +371,15 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
 
 #pragma dont_inline on
 
@@ -450,7 +403,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
 #pragma pool_data on
 
 #pragma pool_data reset
@@ -459,11 +411,9 @@ extern void Memory_Delete(void *);
 
 #pragma pool_data reset
 
-
 #pragma pool_data on
 
 #pragma pool_data reset
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
@@ -471,7 +421,6 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
@@ -483,7 +432,6 @@ extern void Memory_Delete(void *);
 
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 struct Obj3032BC { void m0(); void m1(); void m2(); void m3(); void m4(); };
@@ -499,12 +447,10 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -513,11 +459,9 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma pool_data on
 
@@ -527,11 +471,9 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -541,18 +483,15 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
 
 #pragma use_lmw_stmw on
 
@@ -566,11 +505,9 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma pool_data on
 
 #pragma pool_data reset
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
@@ -588,7 +525,6 @@ extern "C" {
 }
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
@@ -602,11 +538,9 @@ extern "C" {
 
 #pragma use_lmw_stmw reset
 
-
 #pragma pool_data on
 
 #pragma pool_data reset
-
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -614,20 +548,17 @@ extern "C" {
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 struct Base30C208 {};
 typedef void (Base30C208::*BaseFn30C208)();
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -636,7 +567,6 @@ typedef void (Base30C208::*BaseFn30C208)();
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma pool_data on
 
 #pragma pool_data reset
@@ -647,19 +577,15 @@ typedef void (Base30C208::*BaseFn30C208)();
 #pragma pool_data reset
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-
 #pragma optimization_level reset
 
-
 #pragma function_align 4
-
 
 #pragma function_align reset
 
@@ -675,7 +601,6 @@ typedef void (Base30C208::*BaseFn30C208)();
 
 #pragma use_lmw_stmw reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract on
@@ -686,7 +611,6 @@ extern void Camera_SetChanged(void *, int);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -696,9 +620,7 @@ extern void Camera_SetChanged(void *, int);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -707,9 +629,7 @@ extern void Camera_SetChanged(void *, int);
 #pragma dont_inline on
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -719,14 +639,11 @@ extern "C" void *gStadium;
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 extern s32 RecordedCamera_Advance(void *);
 
-
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 
@@ -734,27 +651,21 @@ extern s32 RecordedCamera_Advance(void *);
 
 #pragma optimize_for_size on
 
-
 #pragma optimize_for_size reset
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
-
 void *MatchIntroCamera_Create(u8 *arg0);
 
-
 extern s32 MatchIntroCamera_Update(void *, void *);
-
 
 extern void MatchIntroCamera_StartSecondView(void *);
 
 extern void MatchIntroCamera_StartLineupView(void *);
 
-
 void *MatchIntroCamera_StartMoundView(void *);
-
 
 extern void *Vec_AddSelf(void *, void *);
 #pragma dont_inline on
@@ -983,8 +894,6 @@ void MatchIntroCamera_UpdateOpening(u8 *arg0) {
     Vec_AddSelf(arg0 + 0x90, arg0 + 0xB0);
 }
 
-extern void *Vec_AddSelf(void *, void *);
-extern void Vec_Subtract(f32 *, void *, void *);
 extern void *Mtx_SetIdentity(void *);
 extern f32 *Mtx_RotateY(void *, f32);
 extern void Mtx_MultVec4(f32 *, void *, void *);

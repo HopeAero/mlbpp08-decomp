@@ -1,28 +1,10 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "pair.h"
-typedef struct Unk57E45CEntry { int unk0, unk4; } Unk57E45CEntry;
-typedef struct VT586B94 { u8 pad[0x10]; void (*f10)(void *); } VT586B94;
-typedef struct VO586B94 { VT586B94 *vt; } VO586B94;
 #pragma cplusplus on
-struct D6A40_Del { virtual ~D6A40_Del(); };
-class VC586B94 { public: virtual void v08(s32); virtual void v0c(s32); virtual void v10(s32); };
 extern "C" {
-extern void Pane_SetRoot(void *, s32);
-extern void *Window_New(void *);
-extern void *SeasonRosterNameRow_New(void *, s32);
-extern void *SeasonTeamCell_New(void *, s32, s32);
-extern void *PositionBadge_New(void *);
-extern void NumberTextList_Begin(void *, void *);
-extern void *NumberTextIter_Get(void *);
-extern void NumberTextIter_Next(void *);
-extern void NumberTextList_End(void *, void *);
-extern int NumberTextIter_NotEqual(void *, void *);
-extern void NumberTextList_Destroy(void *, s32);
-extern void StatsRowList_Destroy(void *, s32);
 }
 #pragma cplusplus reset
-extern void Pane_Destroy(void *, s32);
 typedef struct Q57C96C_Node { u32 pad0; struct Q57C96C_Node *next; u32 pad8; void *items[1]; } Q57C96C_Node;
 typedef struct Q57C96C_It { u32 idx; u8 *cont; } Q57C96C_It;
 static inline void *Q57C96C_At(const Q57C96C_It *it) {
@@ -39,16 +21,8 @@ static inline void *Q57C96C_At(const Q57C96C_It *it) {
 static inline int Q57C96C_EqVal(const Q57C96C_It *a, u8 *cont, u32 idx) {
     return a->cont == cont && a->idx == idx;
 }
-extern s32 FileData_LoadPalette(s32, s32);
-extern void *Window_GetPictureList(void *);
-extern void Picture_LoadPalettes(void *, s32, void *);
 void Condition_ClearInjury(u32 *arg0);
-void **ModeMatch_InitBase(void **arg0);
-extern void NumberMap_Create(void *);
-extern u8 *gMatch;
 extern u8 *gGameState;
-extern s32 lbl_1_bss_12060;
-extern s32 lbl_1_bss_12064;
 static inline int Q57CC68_IsSpecial(u8 *arg0, void *p) {
     int flag = 0;
     if (p == 0 && ((*(u32 *)(gGameState + 0x14C) >> 13) & 7) && arg0[0x16] != 0) {
@@ -56,200 +30,14 @@ static inline int Q57CC68_IsSpecial(u8 *arg0, void *p) {
     }
     return flag;
 }
-extern u32 lbl_1_bss_1EAD8;
-extern u32 lbl_1_bss_1EADC;
-extern u32 lbl_1_bss_1EAE0;
-extern u32 lbl_1_bss_1EAE4;
-void AbilityScore_Copy(s32 *arg0, const s32 *arg1);
-extern u32 lbl_1_data_14C514[];
-extern void PlayerPool_AddLeagueModeTeams(s32 *, s32);
-extern s32 Rotation_GetCount(void *);
-extern u16 Rotation_GetPitcher(void *, s32);
-extern u8 Rotation_GetTurn(void *);
-extern u16 Rotation_PickFillInStarter(void *);
-u16 Rotation_GetStarterAt(void *arg0, s32 arg1);
-extern s32 League_GetTeamCount(void);
-extern void IdList_Create(void *);
-extern void fn_1_86644(void *);
-extern void TeamIdList_Begin(void *, void *);
-extern void *TeamIdListIter_GetItem(void *);
-extern void TeamIdListIter_Next(void *);
-extern void TeamIdList_End(void *, void *);
-extern s32 TeamIdListIter_AreDifferent(void *, void *);
-extern u32 Roster_GetTeamSize(void *, s32);
-extern s16 fn_1_107A00(void *, u32, s32);
-extern void List_AddPlayerId(void *, void *);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
-extern "C" void *PlayerNameCard_New(void *arg0);
-class VObj586D98 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
-#pragma cplusplus reset
-void Pane_SetPos(void *, void *);
-extern u8 lbl_1_data_14C608[];
-extern u8 lbl_1_data_14B900[];
-extern u8 *gRankingColumns[11];
-#pragma cplusplus on
-class VObj57D1D8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6(void *, void *);
-    virtual void vf7();
-    virtual void vf8(void *, void *);
-};
-extern "C" void MatchTeam_LoadFatigue(u8 *arg0);
 extern "C" void MatchPlayerRecordCache_ClearForMatch(void);
-extern "C" void Match_LoadRunStreaks(void);
-class VObj58707C {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14(void *);
-};
-class VObj586B1C {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-};
-class Obj57C878 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6(void *, s32);
-    virtual void vf7();
-    virtual void vf8(void *, s32);
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-};
-extern "C" void Window_Create(void *);
-extern "C" void *lbl_1_data_14B660;
-class Obj586F9C {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(int);
-};
 #pragma cplusplus reset
-extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
-extern void *TeamPitchList_Create(void *);
 /* list refreshed by TeamPlayerInfoList_DrawVisibleRows: eleven visible rows, picture ids in pack 0xC1E */
 extern void *GridScrollList_GetNode(void *);
-extern unsigned int Node_IsVisible(void *);
-extern void StatsRowList_DrawVisibleRows(void *);
-extern void *ScrollList_BuildVisibleRange(void *);
-extern void ScrollRangeList_Begin(void *, void *);
-extern void ScrollRangeList_End(void *, void *);
-extern s32 ScrollRangeListIter_NotEqual(void *, void *);
-extern s32 *ScrollRangeListIter_Deref(void *);
-extern void ScrollRangeListIter_Next(void *);
-extern void FormIcon_SetForm(void *, s32);
-extern void SeasonEnergyBar_SetEnergy(void *, s32);
-extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Picture_Load(void *, s32, s32);
-extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-#pragma cplusplus on
-struct Row58631C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(void *);
-};
-struct Rec58631C { u8 kind; s32 unk4; void *name; s32 unkC; s32 values[5]; u8 mark; };
-struct Obj58631C {
-    u8 pad0[0xF58];
-    s32 count;
-    Rec58631C *recs[45];
-    s32 unk1010;
-    Row58631C *names[11];
-    void *unk1040[11];
-    void *unk106C[11];
-    void *numbers[11][5];
-    void *icons[11][2];
-    void *unk11CC[11];
-};
-#pragma cplusplus reset
-typedef struct Unk57DA70 {
-    s32 unk0;
-    s32 unk4;
-} Unk57DA70;
-extern Unk57DA70 energyBonus[];
-extern u8 lbl_1_data_14B8C8[16];
-extern u8 lbl_1_data_14B9CC[12];
-typedef struct {
-    u8 (*fn)(u16);
-    s32 lo;
-    s32 hi;
-} Range14B9D8;
-extern Range14B9D8 gAbilityRankRanges[];
-extern s32 Player_GetCondition(u16);
-extern u8 PlayerTable_GetAptitude(u16, s32);
 extern u8 PlayerTable_GetStamina(u16);
-void StarterScore_Init(void *);
-void *AbilitySet_Destroy(void *, int);
-void ConditionMap_Clear(void *);
-s32 ConditionMap_DestroyTree(s32, int);
-extern s32 Math_LimitTop(s32, s32);
-void ConditionList_PushBack(int, const Unk57E45CEntry *);
-void *ConditionListNode_Create(void *, const Unk57E45CEntry);
 extern void Memory_Delete(void *);
-extern s32 Season_CountTeams();
-extern void Rotation_SetTurn();
-extern void Rotation_Clear();
-extern u8 Roster_GetSlotLevel(void *);
-extern u8 lbl_1_data_14B9B4[12];
-void PlayerSlotMap_InitTree(void *);
-void PlayerSlotMap_Clear(void *);
-s32 PlayerSlotMap_DestroyTree(s32 arg0, int arg1);
-extern s32 fn_1_873A4();
 extern void *Season_GetMode(void);
-void IdListIter_Set(s32 *arg0, s32 arg1, s32 arg2);
-void *StarterScoreList_Init(void *);
-extern u8 lbl_1_data_14B99C[12];
 extern u8 lbl_1_data_14BB30[16];
 typedef struct Unk4D8540 {
     u32 unk0_0 : 4;
@@ -268,10 +56,6 @@ typedef struct Unk14BB40 {
     s32 unk10;
     s32 unk14;
 } Unk14BB40;
-s32 PlayerValue_GetGradeScale(s32 arg0);
-extern s32 Ability_GetLetter(s32, u32);
-s32 PlayerValue_IsGraded(s32 arg0);
-s32 fn_1_583ABC(s32 arg0);
 extern Unk14BB40 gPlayerValueKeys[];
 static inline Unk14BB40 *Unk14BB40_at(s32 i) {
     return &gPlayerValueKeys[i];
@@ -279,34 +63,8 @@ static inline Unk14BB40 *Unk14BB40_at(s32 i) {
 static inline void Unk14BB40_call(Unk14BB40 *e, s32 a, u8 b) {
     e->unk4(a, b);
 }
-void *PlayerSlotMap_CopyKeyedValue(void *arg0, const u16 *arg1, const s32 *arg2);
-void *AbilityScoreList_Init(void *);
-typedef struct Unk581AB0 {
-    void *vt;
-    s32 unk4;
-    s32 unk8;
-    s16 unkC;
-    s16 padE;
-    u32 unk10[4];
-    u32 unk20[1];
-} Unk581AB0;
 s32 PlayerValue_GetMin(s32 arg0);
 s32 PlayerValue_GetMax(s32 arg0);
-
-typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
-
-typedef struct D8008_Node {
-    u8 pad0[0x8];
-    s32 unk8;
-    struct D8008_Node *unkC;
-    struct D8008_Node *unk10;
-    struct D8008_Node *unk14;
-} D8008_Node;
-typedef struct {
-    D8008_Node *root;
-    s32 unk4;
-    s32 cmp;
-} D8008_Tree;
 
 typedef struct Unk584D80 {
     u32 unk0_0 : 8;
@@ -359,31 +117,8 @@ public:
     virtual void vf20(u32);
     virtual void vf24(u32);
 };
-class VObj_58393C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40(void *);
-    virtual void vf44();
-    virtual void vf48(void *);
-};
 struct fn_1_58119C_cls {
     virtual void vf08(int a);
-};
-struct fn_1_581338_cls {
-    virtual ~fn_1_581338_cls();
 };
 struct VCls18_58565C {
     virtual void vf08();
@@ -403,44 +138,14 @@ struct VCls24_585A28 {
     virtual void vf20();
     virtual void *vf24(void *);
 };
-struct VCls40_585B30 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40(void *);
-};
 #pragma cplusplus reset
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern void InjuryRecord_Init(void *);
 extern void AwardEntry_LoadPlayerClubDetails(void *, void *);
 extern void TeamNews_AddInjury(void *, void *);
-extern void *StatsRowList_Create(void *);
-extern void *TeamPlayerInfoList_Create(void *);
-extern u8 lbl_1_data_14C3B8[];
-extern void *memset(void *, int, unsigned long);
 extern void *memcpy(void *, const void *, unsigned long);
 
-extern unsigned char lbl_1_data_14B8E4[];
 extern void *Player_FindConditionEntry();
-extern int ConditionEntry_IsPlayer(void *, void *);
 extern s32 MatchTeam_GetSeasonTeam(void *);
-extern int Condition_GetFatigue_5C15BC(void *);
-extern int Condition_GetFatigue(void *);
-extern int Player_GetFatigue(u16, int);
-extern s32 Condition_GetAbsence(void *);
-extern s32 Condition_GetForm(void *);
 #pragma cplusplus on
 class Unk53EA30_57D920 {
 public:
@@ -454,104 +159,33 @@ extern "C" Unk53EA30_57D920 *PlayerFilter_Get(void);
 void *ConditionMap_Destroy(void *, int);
 void ConditionMap_GetFirst(void *, void *);
 void ConditionMap_GetEnd(void *, void *);
-extern void Condition_Reset(void *);
-extern void Condition_SetForm(void *, s32);
 void ConditionMap_CreateSnapshot(void *);
 int ConditionMap_ArePositionsDifferent(void *, void *);
 int ConditionMap_GetEntryAtPosition(int *);
 int *ConditionMap_AdvancePosition(int *);
 extern s32 Random_GetBelow(s32);
-extern s32 Random_GetRange(s32, s32);
-void AbilitySet_SetPosition(int *, int);
-extern void AbilitySet_ClearTree(void *);
-D8008_Node *AbilitySet_FindFirstTreeEntry(D8008_Tree *);
-s32 AbilitySet_DestroyTree(s32 arg0, int arg1);
-void AbilitySet_Clear(void *);
-
-typedef struct Unk8003E330 {
- void* unk0;
- s32 unk4;
- u8 unk8[12];
- s32 unk14;
- u8 unk18[92];
- void* unk74;
-} Unk8003E330;
-
-typedef struct Unk57E64C {
-    u16 unk0;
-    s32 unk4;
-} Unk57E64C;
-
-extern void Window_Destroy(void *, int);
-extern void Memory_Delete(void *);
-void ConditionListIter_Set(int *, int);
-void ConditionList_Clear(void *);
-s32 ConditionListNode_Destroy(s32, int);
-void* LineupFiller_Get(void);
-extern void* gLineupFiller[];
-extern u8 lbl_1_data_14B650[32];
-void *LineupFiller_Create(void *);
-void *PlayerRanking_Create(void *);
-
-void PlayerRanking_Destroy(void *, s32);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma cplusplus on
-class VObj57C51C {
-public:
-    virtual void vf08(s32);
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void PlayerSearch_FillFromTeam(void *, void *, s32, u8, u8, u8);
-extern "C" void PlayerSearch_SetPositionFilter(void *, s32);
-extern "C" void LineupFiller_ExcludeSavedLineup(u8 *arg0, s32 arg1, s32 arg2);
-extern "C" u16 LineupFiller_PickSubstitute(u8 *arg0, void *arg1, u32 arg2);
-extern "C" s32 Player_GetCondition(u16);
-
-#pragma cplusplus on
-extern "C" s32 LineupFiller_GetPositionFilter(void *arg0, u32 arg1);
-extern "C" s32 LineupFiller_GetWiderFilter(void *arg0, u32 arg1);
-extern "C" u16 PlayerSearch_GetResultId(void *, u32);
-extern "C" void PlayerSearch_RemoveCandidate(void *, u16);
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void NumberMap_Clear(void *);
-extern void NumberMap_Find(void *, void *, void *);
-extern void NumberMap_End(void *, void *);
-extern s32 NumberMap_AreDifferent(void *, void *);
-extern void *FileData_GetAddress(s32, void *);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void NumberMap_Destroy(void *, s32);
-extern void NumberMap_Create(void *);
-extern u8 lbl_1_data_14B6A0[];
-
-void fn_1_57CC4C(void *);
-void fn_1_57CC40(void *);
-void ModeMatch_ClearPlayerFlags(void *);
 
 extern void *ModeMatch_Get(void);
-void ModeMatch_GetTeamsBySide(void *arg0, s32 *arg1, s32 *arg2);
-void ModeMatch_StoreResult(void *, void *, void *, s32);
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
@@ -560,83 +194,29 @@ void ModeMatch_StoreResult(void *, void *, void *, s32);
 
 #pragma inline_depth(reset)
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 extern void *PlayerTable_GetById();
-extern u16 Player_GetSeasonRunsBattedIn();
-extern s32 Player_GetSeasonHomeRuns();
-extern u16 Player_GetSeasonAverage();
-extern u16 Player_GetSeasonEra();
-extern void PackedPlayer_SetRunsBattedIn();
-extern void PackedPlayer_SetHomeRuns(void *, u16);
-extern void PackedPlayer_SetBattingAverage();
-extern void PackedPlayer_SetEarnedRunAverage();
-extern u8 PackedPlayer_GetMainPosition();
-extern s32 fn_1_57D4D8(u16);
 extern s32 Roster_CountPlayers();
 extern void Roster_GetSlot(s32, s32);
-extern u16 Roster_GetSlotPlayerId();
-extern void* Season_WriteRegularSeasonCards(void*);
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-void* Player_GetSeasonStatsById();
-u32 fn_1_57D4FC(void *arg0);
-
-extern s32 Roster_CountPlayers();
-extern void Roster_GetSlot(s32, s32);
-extern u16 Roster_GetSlotPlayerId();
-extern s32 Player_GetSeasonHits();
-extern s32 SeasonTuning_GetValue(s32, s32);
-
-extern s32 Player_GetSeasonAtBats();
-
-extern u8 lbl_1_data_14B860[104];
-extern void ConditionRules_InitBase(void*);
-
-extern unsigned char lbl_1_data_14B880[];
-
-void *ConditionRules_DestroyBase(void *, int);
 #pragma dont_inline on
 
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
-void *ConditionMap_CreateCopy(void *, void *);
-void ConditionMap_InitTree(void *);
-void ConditionList_NewFromMap(int *, void *);
-int ConditionListPtr_Deref(int *);
-void ConditionList_GetBegin(void *, void *);
-void ConditionList_GetEnd(void *, void *);
-int ConditionListIter_NotEqual(void *, void *);
-void *ConditionListIter_GetValuePtr(void *);
-void *ConditionListIter_Next(void *);
-void *ConditionListPtr_Destroy(int *, int);
-extern u8 gPlayerConditions[12];
-
-int ConditionMap_FindSuccessor(int);
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
-int Math_GetLargerInt_57DCEC(int a, int b);
-
-int Math_GetSmallerInt_57DCD8(int a, int b);
 
 #pragma cplusplus on
 extern "C" void *Season_GetMode(void);
 extern "C" void fn_1_57DFAC(void *arg0, int arg1);
-extern "C" void Condition_SetForm(void *, s32);
 extern "C" s32 Random_GetBelow(s32);
 class C57DE20 { public: virtual void v08(); virtual void v0C(); virtual s32 v10(void *); };
-class D57DE20 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual s32 v24(s32); virtual s32 v28(); };
-struct E57DE20 { s32 limit; s32 w[5]; };
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -644,87 +224,20 @@ struct E57DE20 { s32 limit; s32 w[5]; };
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void *ConditionMap_InsertTreeEntry(D8008_Tree *tree, void *key, void *value);
+#pragma dont_inline on
 
-void ConditionMap_SetPosition(int *, int);
-void ConditionMap_ClearTree(void *);
-D8008_Node *ConditionMap_FindFirstTreeEntry(D8008_Tree *);
-void *ConditionList_Create(void *);
-void ConditionListPtr_Set(int *, int);
-int ConditionListPtr_Get(int *);
-void ConditionList_AddBranch(int, void *);
-extern void *Memory_NewInHeap(u32, int);
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern unsigned int lbl_1_data_14B88C[4];
-void *ConditionList_Create(void *);
-void *ConditionListNode_InitSentinel(void *);
-
-void *ConditionListNode_Create(void *arg0, const Unk57E45CEntry arg1);
-
 #pragma dont_inline on
 
-#pragma dont_inline reset
-
-#pragma cplusplus on
-class Obj57E344 { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class EC8BCObj {
-public:
-    virtual void m0(); virtual void m1(); virtual void m2(); virtual void *vf14();
-};
-
-#pragma cplusplus reset
-
-void ConditionList_Clear(void *);
-void ConditionList_PopBack(void *);
-void ConditionList_GetEnd(void *, void *);
-void ConditionList_GetBegin(void *, void *);
-
-#pragma dont_inline on
-
-void ConditionListIter_Set(int *, int);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern unsigned int lbl_1_data_14B898[6];
-extern u8 lbl_1_data_14B8B0[];
-void ConditionListNode_InitBase(void *);
-void *ConditionListNode_Create(void *, const Unk57E45CEntry);
-void ConditionPair_Copy(void *, void *);
-
-void ConditionPair_Clear(void *);
-
-extern void *ConditionListNode_DestroyBase(void *, int);
-extern void ConditionListNode_Free(void *);
-
-extern void ConditionMap_ClearTree(void *);
-s32 ConditionMap_DestroyTree(s32 arg0, int arg1);
-
-void ConditionMap_MarkNewTreeEntry(D8008_Tree *tree, D8008_Node *node);
-void ConditionMap_RebalanceAfterInsert(D8008_Tree *tree, D8008_Node *node);
-void *ConditionMap_InitTreeEntry(void *arg0, u16 *arg1, s32 *arg2, s32 arg3, void *arg4, void *arg5, void *arg6);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-void ConditionMap_FreeTreeBranch(D8008_Tree *tree, D8008_Node *node);
-
-D8008_Node *ConditionMap_FindFirstTreeEntry(D8008_Tree *);
-
-void *ConditionMap_CopyKeyedValue(void *arg0, const u16 *arg1, const s32 *arg2);
 #pragma dont_inline on
 
 #pragma use_lmw_stmw on
@@ -733,32 +246,15 @@ void *ConditionMap_CopyKeyedValue(void *arg0, const u16 *arg1, const s32 *arg2);
 
 #pragma dont_inline reset
 
-extern u8 lbl_1_data_14B8D8[12];
-extern Unk8003E330* FatigueRules_InitBase(Unk8003E330*);
-
-extern void *FatigueRules_DestroyBase(void *, int);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 void ConditionMap_GetFirst(void *, void *);
 void ConditionMap_GetEnd(void *, void *);
-void Condition_SetFatigue(void *, int, int);
-void fn_1_5C1668(void *, int);
-void Player_SetFatigueAfterMatch(u16, u8, int);
-typedef struct Unk57F0AC_Info {
-    u8 unk0;
-    u8 unk1_7 : 1;
-    u8 unk1_6 : 1;
-    u8 unk1_rest : 6;
-} Unk57F0AC_Info;
 #pragma dont_inline on
 
-extern s32 fn_1_5C1688(void *);
-extern void Condition_LowerFatigue(void *, s32);
 extern s32 PlayerTable_IsFielder(u16);
-extern u8 PlayerTable_GetPitcherRole(u16);
-extern void fn_1_5C1694(void *, int);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -766,76 +262,16 @@ extern void fn_1_5C1694(void *, int);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" s32 SeasonGradeIcon_ShowPackedValue(...);
-extern "C" s32 PackedPlayer_GetPitchSpeed(...);
-extern "C" s32 Pitch_KmhToMph(...);
-extern "C" s32 NumberText_SetSymbol(...);
-extern "C" s32 PackedPlayer_GetThrowingHand(...);
 // x
 #pragma use_lmw_stmw on
 struct Vec57FD00 { f32 x, y, z, w; } __attribute__((aligned(16)));
-class V57FD00 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(s32);
-};
-struct It57FD00 { s32 a, b; };
-struct D57FD00 { u8 id; u8 pad; u16 x2; s32 x4; s32 x8; s32 xC[12]; };
-struct Pr57FD00 { void *a, *b; };
-struct Self57FD00 {
-    u8 p0[0xF58];
-    s32 xF58;
-    D57FD00 *recs[(0x1014 - 0xF5C) / 4];
-    V57FD00 *x1014[11];
-    void *x1040[11];
-    void *x106C[11 * 15];
-    void *x1300[11][4];
-    Pr57FD00 x13B0[11];
-};
-extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Picture_Load(void *, s32, s32);
-extern "C" s32 lbl_1_data_14B8F0;
-extern "C" s32 lbl_1_data_14B8F8[];
-extern "C" const u8 pitcherColumns[];
-extern "C" const u8 batterColumns[];
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern u8 lbl_1_data_14B980[104];
-extern void Rotation_InitRoot(void*);
-
-extern unsigned char lbl_1_data_14B9A8[];
-
-extern void *Rotation_DestroyRoot(void *, int);
-
-extern u8 Roster_GetSlotPitcherRole(void *);
-extern void Rotation_SetPitcher(void *, u16, s32);
-extern void Rotation_SetCount(void *, s32);
 #pragma use_lmw_stmw on
 
-typedef struct It580398 { s32 idx; void *list; } It580398;
-typedef struct Ent580398 { u16 id; u16 pad; s32 score; } Ent580398;
-typedef struct List580398 { u8 b[0x220]; } List580398;
 extern s32 Random_GetBelow(s32);
-s32 *StarterScoreIter_Get(void *arg0);
-
-extern u8 lbl_1_data_14B99C[12];
-int StarterScoreList_GetSize(int *);
-int StarterScoreList_GetEntry();
-
-void *StarterScoreList_DestroyBase(void *, int);
-void StarterScoreIter_Set(void *, s32, s32);
-
-int StarterScoreList_Append(void *arg0, void *arg1);
-s32 *StarterScoreList_FindInBlocks(void *arg0, u32 arg1);
-
-extern s32 StarterScoreList_GetCount();
-void StarterScoreList_End(void *, void *);
 
 #pragma scheduling off
 
@@ -846,20 +282,6 @@ void StarterScoreList_End(void *, void *);
 #pragma scheduling reset
 
 #pragma cplusplus on
-extern "C" void *IdList_Destroy(void *, int);
-extern "C" void PlayerSlotMap_Find(void *arg0, void *arg1, void *arg2);
-extern "C" void PlayerSlotMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
-extern "C" void *PlayerSlotMap_Destroy(void *arg0, int arg1);
-extern "C" void *PlayerSlotMap_Create(void *arg0);
-extern "C" void Roster_ClearNonPitcherRoles(void *arg0);
-extern "C" void IdList_End(void *arg0, void *arg1);
-extern "C" void IdListIter_Next(s32 *arg0);
-extern "C" void *IdListIter_Get(void *arg0);
-extern "C" void IdList_Begin(void *arg0, u32 arg1);
-extern "C" int IdListIter_NotEqual(void);
-extern "C" int IdList_IsEmpty(void);
-extern "C" int PlayerSlotMap_ArePositionsDifferent(void);
-extern "C" void PlayerSlotMap_GetEnd(void *arg0);
 #pragma dont_inline off
 #pragma inline_depth(8)
 class Obj5809C0 {
@@ -874,10 +296,6 @@ static inline void Call14_5809C0(Obj5809C0 *o, u16 a, u8 *b, u8 *c) { o->f14(a, 
 static inline void Call18_5809C0(Obj5809C0 *o, void *a, u8 b, u8 c) { o->f18(a, b, c); }
 #pragma cplusplus reset
 typedef struct Obj5809C0 Obj5809C0;
-typedef struct It5809C0 { s32 a; s32 b; } It5809C0;
-typedef struct It4_5809C0 { s32 a; } It4_5809C0;
-typedef struct List5809C0 { u8 b[0xA4]; } List5809C0;
-typedef struct Map5809C0 { u8 b[0x10]; } Map5809C0;
 
 #pragma always_inline on
 #pragma dont_inline off
@@ -889,151 +307,32 @@ typedef struct Map5809C0 { u8 b[0x10]; } Map5809C0;
 
 #pragma scheduling reset
 
-extern void *IdList_Get(void *, void *);
-void *IdListIter_Get();
-
-void IdList_End(void *, void *);
-
-void PlayerSlotMap_SetPosition(int *, int);
-void *PlayerSlotMap_InsertTreeEntry(void *, void *, void *);
-
-extern void PlayerSlotMap_ClearTree(void *);
-
-D8008_Node *PlayerSlotMap_FindTreeEntry(D8008_Tree *tree, void *key);
-
-extern u8 lbl_1_data_14B9C0[12];
-void *StarterScoreList_Init(void *);
-void *StarterScoreList_InitBlock(void *);
-
-int StarterScoreList_Clear(void *);
-void *StarterScoreList_DestroyBlock(void *, s32);
-
-void StarterScore_Copy(void *arg0, void *arg1);
-int StarterScoreList_AddBlock(void *arg0);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-void StarterScore_Init(void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void PlayerSlotMap_ClearTree(void *);
-s32 PlayerSlotMap_DestroyTree(s32 arg0, int arg1);
-
-extern void PlayerSlotMap_MarkNewTreeEntry(D8008_Tree *, D8008_Node *);
-extern void PlayerSlotMap_RebalanceAfterInsert(D8008_Tree *, D8008_Node *);
-extern void *PlayerSlotMap_InitTreeEntry(void *, const u16 *, const s32 *, void *, void *, void *, void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-void PlayerSlotMap_FreeTreeBranch(D8008_Tree *tree, D8008_Node *node);
-
-int NumberTree_IsLess(void *, void *, void *);
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-void *PlayerSlotMap_CopyKeyedValue(void *arg0, const u16 *arg1, const s32 *arg2);
 
-void *AbilitySet_Create(void *);
-void *AbilityScoreList_Create(void *);
-void *AbilityScoreList_Empty(void *);
-extern u8 lbl_1_data_14BB00[12];
-extern u8 lbl_1_data_14BB0C[12];
-
-void *AbilityScoreList_DestroyBase(void *, int);
-
-extern s32 gStarterFatigueScores[];
-
-extern s32 gAbilityRankGroups[][2];
-int AbilitySet_GetEntryAtPosition(int *);
-int *AbilitySet_AdvancePosition(int *);
-void AbilityRank_AddScore(void *, s32);
-void AbilitySet_GetFirst(int *, void *);
-void AbilitySet_GetEnd();
 #pragma ppc_iro_level 0
 
 #pragma ppc_iro_level reset
 
-int AbilitySet_FindSuccessor(int);
-
-void AbilityScore_Set(void *arg0, s32 arg1, s32 arg2);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-extern void *Memory_NewArray(u32 size);
-extern void *__construct_new_array(void *block, void *ctor, void *dtor, u32 size, u32 count);
-extern void Memory_DeleteArray(void *block);
-s32 AbilityScoreList_GetCount(s32 *list);
-void AbilityScoreList_Begin(void *it, u32 list);
-void *AbilityScoreIter_Get(void *it);
-void AbilityScoreIter_Next(s32 *it);
-void AbilityScoreList_End(void *it, void *list);
-int AbilityScoreIter_NotEqual(void *a, void *b);
-void AbilityScore_Init(void *item);
-s32 AbilityScore_CompareUp(s32 *a, s32 *b);
-s32 AbilityScore_CompareDown(s32 *a, s32 *b);
-s32 AbilityScore_SortArray(s32 *items, u32 count, s32 (*cmp)(s32 *, s32 *));
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-extern void *Memory_NewArrayInHeap(s32, s32);
-extern void *__construct_new_array(void *, void *, void *, u32, u32);
-extern void Memory_DeleteArray(void *);
-void AbilityScore_MergeSort(s32 *a, s32 *b, u32 lo, u32 hi, s32 (*cmp)(s32 *, s32 *));
-
 #pragma use_lmw_stmw on
-
-int AbilityScoreIter_Equal(void *, void *);
-
-void AbilityScoreIter_Set(s32 *, s32, s32);
-s32 AbilityScoreList_GetCount(s32 *);
-int AbilityScoreList_GetSize(int *);
-void AbilityScoreList_GetEntry(void *);
-
-extern void *AbilityScoreList_FindInBlocks(void *, void *);
-extern u32 lbl_1_bss_1EAD8;
-extern u32 lbl_1_bss_1EADC;
-extern u32 lbl_1_bss_1EAE0;
-extern u32 lbl_1_bss_1EAE4;
-void AbilityScore_Copy(s32 *arg0, const s32 *arg1);
-void *AbilityScoreIter_Get();
-
-void AbilityScoreList_End(void *, void *);
-
-extern u8 lbl_1_data_14BB18[12];
-void AbilitySet_InitTree(void *);
-void AbilitySet_Clear(void *);
-int AbilityScoreList_AddBlock(void *);
-void AbilityScore_Copy(s32 *arg0, const s32 *arg1);
-
-extern void AbilitySet_Insert(void *, void *, void *, void *);
-void *AbilitySet_InsertTreeEntry(D8008_Tree *, s32 *, s32 *);
-
-extern u8 lbl_1_data_14BB24[12];
-void *AbilityScoreList_Init(void *);
-void *AbilityScoreList_InitBlock(void *);
 
 #pragma cplusplus on
 struct Fn5826F4Cls {
     virtual void vf08(int);
 };
-#pragma cplusplus reset
-int AbilityScoreList_Clear(void *);
-void *AbilityScoreList_DestroyBlock(void *, s32);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -1051,34 +350,13 @@ extern "C" void fn_1_58286C_tmp(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void AbilitySet_ClearTree(void *);
-s32 AbilitySet_DestroyTree(s32 arg0, int arg1);
-
-void AbilitySet_MarkNewTreeEntry(D8008_Tree *tree, D8008_Node *node);
-void AbilitySet_RebalanceAfterInsert(D8008_Tree *tree, D8008_Node *node);
-void *AbilitySet_InitTreeEntry(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-int AbilitySet_IsLess(void *arg0, void *arg1, void *arg2);
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-D8008_Node *AbilitySet_FindFirstTreeEntry(D8008_Tree *);
-
-extern void AbilityScore_Init(void *);
-void AbilitySet_FreeTreeBranch(D8008_Tree *tree, D8008_Node *node);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-#pragma cplusplus on
+#pragma use_lmw_stmw on
 
-#pragma cplusplus reset
-
-extern void *PerformanceScore_Get(void);
-extern void PerformanceScore_CalcPitcher(void *, int);
-
-void* PerformanceScore_Get(void);
-extern void PerformanceScore_CalcBatter(void*, int);
+#pragma use_lmw_stmw reset
 
 extern s32 PlayerWorth_SumGeneralAbilities(void *);
 extern s32 PlayerWorth_CalcPitching(void *, s32, s32);
@@ -1095,12 +373,9 @@ extern s32 PlayerWorth_CalcFielder(void *, s32, s32);
 
 extern s32 PlayerWorth_Calc(void *, s32, s32);
 
-extern void Player_GetEnergy(void);
 extern s32 PlayerTable_HasStarterAptitude(void *);
 extern s32 PlayerTable_HasRelieverAptitude(void *);
 extern s32 PlayerTable_HasCloserAptitude(void *);
-extern s32 PlayerTable_HasStarterAndRelieverAptitude(void *);
-extern void PackedPlayer_SetRookie(void *, s32);
 
 #pragma cplusplus on
 
@@ -1109,7 +384,6 @@ extern void PackedPlayer_SetRookie(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-void* PlayerTable_GetById();
 
 static s32 Unk14BB40_GetUnk9(Unk14BB40 *entry, s32 key);
 static s32 Unk14BB40_GetUnk8(Unk14BB40 *entry, s32 key);
@@ -1348,7 +622,6 @@ s32 PlayerWorth_CalcPitching(void *p, s32 a, s32 flag) {
 }
 #pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
-
 
 s32 PlayerWorth_SumBattingAbilities(void *arg0) {
     s32 sum = PlayerWorth_SumAbilities(arg0, (s32 *)(((u8 *)lbl_1_data_14BFA8) + 0x40), 0x1e);
@@ -1595,7 +868,6 @@ extern "C" void Injury_PassDay(S584B1C *self) {
 #undef E
 #pragma cplusplus reset
 
-
 void Condition_LowerInjuryDays(Unk584D80 *arg0) {
     if (arg0->unk0_8 != 0) {
         arg0->unk0_8 -= 1;
@@ -1612,10 +884,8 @@ void Condition_LowerListDays(Unk584D9C *arg0) {
     }
 }
 #pragma cplusplus on
-extern "C" s32 Condition_GetInjuryDays(void *);
 extern "C" u32 Player_IsConditionLocked(u32 arg0);
 extern "C" s32 Roster_RefreshTeam(...);
-extern "C" void Player_SetAbsence(void *, void *);
 typedef struct Obj585154 Obj585154;
 extern "C" s32 Injury_RollPlayed(Obj585154 *self, u32 id, u8 *arg2);
 extern "C" s32 Injury_RollUnused(void *self, u32 id, u8 *info);
@@ -1641,7 +911,6 @@ static inline void F14_584DB8(void *o, void *a, u16 b, void *c) { ((A584DB8 *)o)
 static inline void F38_584DB8(void *o, u16 a, s32 b, s32 c) { ((B584DB8 *)o)->f38(a, b, c); }
 #pragma cplusplus reset
 extern s32 lbl_1_data_14C34C[];
-typedef struct S584DB8 { u8 b[0x2C]; } S584DB8;
 
 void Injury_RollAfterMatch(u8 *self, u8 *arg1) {
     void *team;
@@ -1749,7 +1018,6 @@ void Injury_RollAfterMatch(u8 *self, u8 *arg1) {
 }
 #pragma dont_inline reset
 #pragma inline_depth reset
-
 
 void Injury_LowerNewsDays(void) {
     TeamNews_LowerInjuryDays();
@@ -1892,7 +1160,6 @@ s32 Injury_RollPlayed(Obj585154 *self, u32 id, u8 *arg2) {
 }
 #pragma dont_inline reset
 
-
 u32 Condition_GetLayoffDays(void *arg0) {
     struct { u32 a : 24; u32 b : 8; } *p = arg0;
     return p->b;
@@ -1979,7 +1246,6 @@ extern "C" s32 Injury_Start(void *self_, u32 id, u32 part, u8 cause) {
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 int Math_LimitRange(int lo, int hi, int v);
 void fn_1_57DFAC(void *arg0, int arg1);
@@ -2126,7 +1392,6 @@ extern "C" s32 Injury_RollUnused(void *self, u32 id, u8 *info) {
 }
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void Injury_AddNews(void *arg0, void *arg1) {

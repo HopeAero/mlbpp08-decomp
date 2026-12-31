@@ -19,7 +19,6 @@ typedef struct {
     s32 cmp;
 } D8008_Tree;
 
-
 extern void fn_1_60456C(void);
 extern int SeasonOptions_IsImprovementOn(void);
 extern void Season_GetCalendar(void);
@@ -124,7 +123,6 @@ void* PostMatchIncome_GetBreakdown(void);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
@@ -133,7 +131,6 @@ s32 PostMatchIncome_GetCategoryEntry(void *arg0, s32 arg1);
 
 /* Finds a supplemental reward in the earnings breakdown. */
 s32 PostMatchIncome_GetBonusEntry(void *arg0, s32 arg1);
-
 
 extern void *Finance_GetEventBonusRule(void *);
 #pragma dont_inline on
@@ -146,9 +143,7 @@ extern void *Finance_GetEventBonusRule(void *);
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 
-
 #pragma cplusplus reset
-
 
 extern void* PostMatchIncome_GetBreakdown(void);
 extern s32 PostMatchIncome_GetCategoryEntry(void*, s32);
@@ -156,12 +151,9 @@ extern s32 PostMatchIncome_GetCategoryEntry(void*, s32);
 
 extern s32 PostMatchIncome_GetBonusEntry(void*, s32);
 
-
 extern __declspec(section ".rodata") s32 gBalanceTierThresholds[];
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -172,7 +164,6 @@ void *SeasonMatchBonusMap_Init(void *);
 void *fn_1_69CD20(void *arg0);
 void *SeasonMatchBonusMap_Destroy(void *arg0, int arg1);
 typedef struct L69B17C_Obj { void *vtbl; int list[8]; } L69B17C_Obj;
-
 
 /* Initializes the match bonus object and its value map. */
 void *SeasonMatchBonus_Init(void *arg0) {
@@ -242,7 +233,6 @@ void *PostMatchIncome_SummarizeMatchEvents(void *self_, const Team_69B1EC *ours,
     }
 }
 #pragma use_lmw_stmw reset
-
 
 int SeasonMatchBonus_CursorEqual(void *, void *);
 /* Compares two cursors into the match bonus value map. */
@@ -409,7 +399,6 @@ extern void UpdateTask_OnMessage(void);
 extern s32 lbl_1_rodata_421E8[4];
 extern s32 gBalanceTierThresholds[4];
 
-
 f32 SeasonMatchBonus_CalcMarginBelow(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
     f32 rate = 0.0f;
     if (*(arg2 + (s32)Finance_GetBonusLevelRule(arg1) + 0xA) == 0) {
@@ -452,7 +441,6 @@ void SeasonMatchBonus_CalcLevelAmount(void *arg0, s32 arg1, s32 arg2, s32 arg3) 
 }
 
 f32 SeasonMatchBonus_CalcMarginBelow(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
-void *Finance_GetBonusLevelRule(s32);
 void SeasonMatchBonus_CalcAmountBelow(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void SeasonMatchBonus_CalcAmountAtMost(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void SeasonMatchBonus_CalcAmountAtLeast(void *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -704,7 +692,6 @@ void SeasonMatchBonus_CollectMatchEvents(void *self, const Team_69B1EC *ours, co
     }
     SeasonMatchBonus_RemoveOverlappingEvents(self);
 }
-
 
 /* Clears the three grouped masks of match bonus events. */
 void SeasonMatchBonus_ClearEventFlags(void *arg0) {
@@ -965,7 +952,6 @@ void SeasonMatchBonusMap_RecolorAfterInsert(D8008_Tree *tree, D8008_Node *node)
     }
 }
 
-
 /* Rotates and recolors the bonus tree after insertion. */
 void SeasonMatchBonusMap_RebalanceAfterInsert(D8008_Tree *tree, D8008_Node *node)
 {
@@ -1098,7 +1084,6 @@ void *SeasonTravelDayAdvance_Init(void *arg0) {
 }
 
 extern void DayAdvance_DestroyLong(void *, int);
-extern void Memory_Delete(void *);
 /* Destroys the long day advance used during travel. */
 s32 SeasonTravelDayAdvance_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -2129,7 +2114,6 @@ void *SeasonTeamSetupList_CopyRows(void *arg0, void *arg1) {
 int fn_1_69F324(int* arg0) { return arg0[1]; }
 
 extern void *lbl_1_data_15F980[];
-void SeasonTeamEntry_Init(void *);
 void *OptionsRow_Init(void *);
 void OptionsRow_Build(void *);
 #pragma cplusplus on
@@ -2247,13 +2231,11 @@ extern "C" void *OptionRow_New(void *arg0) {
 /* Initializes an options row and clears its display fields. */
 void *OptionsRow_Init(void *arg0);
 
-
 #pragma pool_data on
 /* Builds the labels and value graphics for an options row. */
 extern "C" void OptionsRow_Build(void *p);
 #pragma pool_data reset
 int SeasonTeamSetupList_PopRow(void *);
-
 
 void *lbl_1_data_15F8C8[3] = { 0, 0, (void *)SeasonMatchBonus_Destroy };
 void *lbl_1_data_15F8D4[3] = { 0, 0, (void *)SeasonMatchBonusMap_Destroy };
@@ -2275,7 +2257,6 @@ void *lbl_1_data_15F95C[3] = { 0, 0, (void *)SeasonSetup_Destroy };
 void *lbl_1_data_15F968[3] = { 0, 0, (void *)SeasonTeamSetupList_DestroyStorage };
 void *lbl_1_data_15F974[3] = { 0, 0, (void *)SeasonTeamSetupList_Destroy };
 void *lbl_1_data_15F980[4] = { 0, 0, (void *)SeasonTeamSetupList_DestroyBlockChain, 0 };
-
 
 #pragma cplusplus reset
 

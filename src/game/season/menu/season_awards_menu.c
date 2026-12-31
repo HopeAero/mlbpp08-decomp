@@ -14,7 +14,6 @@ extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
-
 extern void *Scene_GetManager(void);
 extern void *SeasonScreen_Create(void *);
 extern void SeasonScreen_Init(void *);
@@ -39,7 +38,6 @@ void fn_1_55D20C(void *);
 void PlayerSearchResultsMenu_SetStep(void *, s32);
 void PlayerSearchResultsMenu_InstallStepMethod(void *, Unk55CDA8);
 void SeasonScreen_RequestCommonFiles(void *);
-void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 void fn_1_230268(void *);
 extern void Screen_Update(void *);
@@ -132,9 +130,7 @@ extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 extern void Screen_SetState(void *, s32);
 extern void PlayerSearchResultsMenu_FillResults(void *);
-void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void *PlayerSearchResultList_New(void *, void *);
-extern void *SearchSession_Get(void);
 
 /* Prepares the player search results. */
 void *PlayerSearchResultsMenu_Create(void *arg0) {
@@ -291,7 +287,6 @@ extern "C" s32 PlayerSearchResultsMenu_SelectOption(Unk55D030 *arg0) {
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void *GridScrollList_GetColumnList(void *);
 extern "C" s32 ScrollListBase_GetIndex(void);
 extern "C" s32 PlayerSearch_GetResultCount(void *);
 extern "C" s32 PlayerSearch_GetResult(void *, s32);
@@ -336,7 +331,6 @@ extern "C" void PlayerSearchResultsMenu_BuildResultList(void *arg0) {
 void fn_1_55D20C(void *arg0) {
     PlayerSearchResultsMenu_FillResults(arg0);
 }
-
 
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);
@@ -407,19 +401,12 @@ void *lbl_1_data_147EE8[62] = {
     (void *)SeasonScreen_HasSceneHelpMode, (void *)SeasonScreen_GetSceneHelpMode, (void *)PlayerSearchResultsMenu_IsPlayerBlocked, (void *)PlayerSearchResultsMenu_ChooseSelectedPlayer
 };
 
-
-extern void SeasonScreen_Destroy(void *, int);
-
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 /* a point that starts at the origin */
@@ -430,5 +417,4 @@ struct Point55D {
 #pragma legacy_struct_alignment on
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
-
 

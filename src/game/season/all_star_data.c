@@ -229,7 +229,6 @@ s32 AllStar_IsPlayerSelected(u16 arg0) {
 extern void *AllStar_GetMvp(void);
 extern void PerformanceScore_Open(void);
 extern void PerformanceScore_Close(void);
-extern s32 PlayerTable_IsPitcher(void *);
 extern void *PerformanceScore_Get(void);
 extern u32 PerformanceScore_CalcPitcher(void *, void *);
 extern u32 PerformanceScore_CalcBatter(void *, void *);
@@ -286,7 +285,6 @@ s32 AskingSalary_CalcPerformanceRate(void *arg0, void *arg1) {
     }
     return (val * 100) / Contract_GetSalary(arg1);
 }
-
 
 const s32 gAllStarHostTeams[20] = {
     3, 25, 146, 146, 146, 146, 146, 146, 146, 146, 146, 146, 146, 146, 146, 146, 146, 146, 146, 146

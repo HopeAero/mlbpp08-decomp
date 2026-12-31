@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* a picture and the place where it is drawn */
 
@@ -93,18 +94,15 @@ extern u8 Player_GetMainPosition(void *);
 extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 
-
 extern void *Picture_AddEmpty(void *);
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern s32 SuccessStage_Get(void);
-extern void Pane_SetRoot(void *, s32);
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern void Memory_Delete(void *);
 extern s32 Rand_Range(s32);
 typedef struct { u8 hi : 2; u8 f26 : 1; u8 lo : 5; } Flags2C2D;
 typedef struct { u8 hi : 1; u8 f25 : 1; u8 lo : 6; } Flags13A_1ED358;
 extern void *SurfBuilder_Create(s32);
-
 
 #pragma cplusplus on
 
@@ -116,15 +114,12 @@ extern void *SurfBuilder_Create(s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
-
 
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma dont_inline off
 
@@ -142,14 +137,12 @@ extern void *SurfBuilder_Create(s32);
 #pragma cplusplus on
 #pragma dont_inline on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -170,7 +163,6 @@ extern "C" void SuccessWindow_StartSlide(void);
 extern "C" void SuccessWindow_UpdateSlides(void);
 extern "C" void UpdateTask_TryCast(void);
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
@@ -187,7 +179,6 @@ extern "C" void UpdateTask_TryCast(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
@@ -196,7 +187,6 @@ extern "C" void UpdateTask_TryCast(void);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -218,19 +208,16 @@ extern "C" int Input_IsAcceptPressed(int);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma fp_contract off
 
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern u8 lbl_1_bss_E850[];
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -244,10 +231,8 @@ extern u8 lbl_1_bss_E850[];
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -255,15 +240,12 @@ extern u8 lbl_1_bss_E850[];
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -275,7 +257,6 @@ s32 SuccessItem_CountInBag(void*, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -291,7 +272,6 @@ s32 SuccessItem_CountInBag(void*, s32);
 
 extern s32 SuccessItem_CanAdd(void *, s32);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -300,7 +280,6 @@ extern s32 SuccessItem_CanAdd(void *, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -308,7 +287,6 @@ extern s32 SuccessItem_CanAdd(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void fn_800224D4(void*, int);
 
@@ -319,26 +297,17 @@ extern int Input_IsDownPressed(int);
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
 
-
 #pragma cplusplus reset
-
 
 extern void *Picture_AddFromImage(void *, void *, s16 *);
 extern s32 SuccessStatusPanel_Get();
 
-
-extern void Memory_Delete(void*);
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct Card1E6D1C { u8 id; u8 a[8]; };
@@ -380,7 +349,6 @@ namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
 extern "C" s32 SuccessItem_Add(void *, s32);
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 /* Gives the player an item of any kind. */
 s32 SuccessItem_Add(void *arg0, s32 id);
@@ -396,7 +364,6 @@ void SuccessItem_RemoveBagPlace(void *arg0, s32 n);
 
 #pragma function_align reset
 
-
 /* Takes one item out of the bag. */
 s32 SuccessItem_RemoveFromBag(void *arg0, s32 arg1);
 
@@ -409,9 +376,7 @@ s32 SuccessItem_CountInBag(void *arg0, s32 x);
 /* Tells whether one more of an item fits: there is room and it is not over its limit. */
 s32 SuccessItem_CanAdd(void *arg0, s32 id);
 
-
 #pragma dont_inline on
-
 
 #pragma opt_lifetimes off
 #pragma opt_lifetimes reset
@@ -421,9 +386,7 @@ s32 SuccessItem_CanAdd(void *arg0, s32 id);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 extern void *SuccessWindow_Destroy(void*, int);
-
 
 extern int Input_IsAcceptPressed(int);
 extern int Input_IsCancelPressed(int);
@@ -435,9 +398,7 @@ extern int Input_IsLeftPressed(int);
 
 extern "C" void SuccessItemMenu_DrawDescription(void *);
 
-
 #pragma cplusplus reset
-
 
 s32 SuccessStatusPanel_Get(void);
 M2C_UNK SuccessStatusPanel_Refresh(s32 manager);
@@ -455,21 +416,14 @@ extern "C" void SuccessWindow_AddTitleBar(s32, void *);
 #pragma opt_lifetimes reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
 
 #pragma use_lmw_stmw reset
 
-
-extern void Sound_Post(s32);
-extern u8 Player_GetMainPosition(void *);
-
-
 extern int Input_IsDeletePressed(int);
 #pragma cplusplus on
-
 
 #ifdef __cplusplus
 extern "C" {
@@ -478,13 +432,11 @@ extern "C" {
 }
 #endif
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma function_align 4
 #pragma function_align reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -492,7 +444,6 @@ extern "C" {
 #pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma opt_propagation on
 #pragma opt_common_subs on
@@ -503,18 +454,14 @@ extern "C" {
 #pragma opt_lifetimes reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
-
 
 extern void* gSuccessItemMenu[];
 extern "C" void *SuccessItemMenu_Create(Obj1EA *obj, void *arg1, s32 arg2);
-
 
 #pragma cplusplus reset
 
@@ -811,7 +758,6 @@ extern "C" s32 SuccessItemMenu_UseSelected(u8 *arg0) {
 
 extern void SuccessItemMenu_AskDiscard(u8 *);
 extern void SuccessItem_RemoveBagPlace(void *, s32);
-extern s32 SuccessParam_AddMotivation(void *, s32);
 /* Takes the item being pointed at out of the bag, asking first when it is thrown away. */
 s32 SuccessItemMenu_DiscardSelected(u8 *arg0, s32 arg1) {
     if (*(f32 *)(arg0 + 0xD0) || (arg0 + (s8)arg0[0x40])[0xD8] == 0) {
@@ -827,7 +773,6 @@ s32 SuccessItemMenu_DiscardSelected(u8 *arg0, s32 arg1) {
     }
     return 1;
 }
-
 
 /* Uses an item, or only checks whether it can be used now. */
 s32 SuccessItem_Use(void *arg0, s32 id, s32 fl) {
@@ -1745,7 +1690,6 @@ extern "C" u32 SuccessItemMenu_Slide(void *arg0, int arg1);
 extern "C" void SuccessItemMenu_Refresh(void *p);
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 extern int Input_IsRightPressed(int);
@@ -1778,7 +1722,6 @@ extern "C" void SuccessItemMenu_BuildDiscardWindow(u8 *arg0);
 
 #pragma cplusplus reset
 
-
 /* Asks whether to throw away the item. */
 extern "C" void SuccessItemMenu_AskDiscard(u8 *arg0);
 
@@ -1786,7 +1729,6 @@ extern "C" void SuccessItemMenu_AskDiscard(u8 *arg0);
 /* Moves the discard question in and out and waits for the answer. */
 extern "C" void SuccessItemMenu_UpdateDiscard(void *p);
 #pragma cplusplus reset
-
 
 #pragma cplusplus reset
 
@@ -1807,23 +1749,13 @@ extern "C" void SuccessItemMenu_ShowMessage(void *p, s32 result);
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-
 /* Slides the message in, waits for a button or a second and a half, and slides it out. */
 void SuccessItemMenu_UpdateMessage(void * p_);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
-
-extern "C" void SuccessWindow_BlinkCursor(void);
-extern "C" void SuccessWindow_CreateCursor(void);
-extern "C" void SuccessWindow_DestroyCursor(void);
-extern "C" void SuccessWindow_SetState(void);
-extern "C" void SuccessWindow_StartSlide(void);
-extern "C" void SuccessWindow_UpdateSlides(void);
-extern "C" void UpdateTask_TryCast(void);
 extern "C" void UpdateTask_OnMessage(void *, void *);
 MenuCallback lbl_1_data_50598[14] = {
     0, 0, (MenuCallback)SuccessItemMenu_Destroy, (MenuCallback)UpdateTask_TryCast,
@@ -1836,5 +1768,4 @@ MenuCallback lbl_1_data_50598[14] = {
 #pragma pool_data off
 void * gSuccessItemMenu[2];
 #pragma pool_data reset
-
 

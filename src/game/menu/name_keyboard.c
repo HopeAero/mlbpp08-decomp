@@ -211,7 +211,6 @@ public:
 extern const u16 *lbl_1_data_600D0[37];
 extern void Screen_SetState(void *, s32);
 
-
 void* Scene_GetManager(void);
 extern void KeyboardScreen_Build(void *);
 extern void Screen_AddHelpItem(void *, s32);
@@ -238,11 +237,9 @@ extern "C" void *Picture_AddFromFile(void *, s32, u32, s32);
 
 extern void Memory_Delete(void*);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -261,14 +258,11 @@ extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 #pragma opt_propagation off
 
-
 #pragma opt_propagation reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -288,7 +282,6 @@ s32 Text_IsAllIcons(u16 *p) {
     return (*p == 0xFFFF) ? 0 : Text_HasOnlyIconCodes(p);
 }
 #pragma dont_inline reset
-
 
 #pragma optimize_for_size on
 /* Tells whether all the letters of a text are codes F00 to FFF. */
@@ -892,7 +885,6 @@ void NameKeyboard_LeaveLetters(void *arg0) {
     }
 }
 
-extern s32 TextField_GetCursor(s32);
 extern void TextField_EraseAt(s32, s32);
 extern void TextField_CursorLeft(s32);
 extern void NameKeyboard_ShowText(void *);
@@ -1016,7 +1008,6 @@ extern "C" void NameKeyboard_BuildPanel(void *self) {
 #pragma pool_data on
 #pragma cplusplus reset
 
-extern void *Screen_GetLayer(void *, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern void ListCursor_InitLine(void *, s32, s32, s32);
 #pragma cplusplus on
@@ -1548,7 +1539,6 @@ class V22FB8C { public: virtual void vf08(int); };
 extern void Picture_Destroy(void *, s32);
 extern void Pane_Destroy(void *, s32);
 extern void NodeGroup_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 void fn_1_22FB2C(void *arg0) {
 }
 void Pane_Create(void *);
@@ -1718,7 +1708,6 @@ void CallText_AddOpacity(void *arg0, f32 arg1) {
 }
 
 extern f32 Node_GetAlpha(void *);
-extern void Node_SetAlphaTree(void *, f32);
 void fn_1_22FF00(void *arg0) {
     Node_GetAlpha(M2C_FIELD(arg0, void **, 0xC));
 }
@@ -1990,16 +1979,13 @@ void *Shop_GetText(s32 arg0) {
     return (void *)lbl_1_data_60378[arg0];
 }
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 /* Tells whether the files of the present screen are in memory. */
 void Screen_AreFilesReady(void);
-
 
 /* One frame of a screen coming in; when it is in, it can be used. */
 void Screen_UpdateEnter(void *arg0);
@@ -2017,7 +2003,6 @@ extern "C" void Screen_StartSlideIn(u8 *arg0);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 /* Starts to slide or fade out the layers of a screen. */
@@ -2025,11 +2010,9 @@ extern "C" void Screen_StartSlideOut(void *self);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 /* Tells whether the layers of a screen have finished coming in. */
 extern "C" s32 Screen_IsEnterOver(u8 *arg0);
-
 
 /* Tells whether the layers of a screen have finished going out. */
 extern "C" s32 Screen_IsLeaveOver(u8 *arg0);
@@ -2047,13 +2030,9 @@ void Screen_SetNextScene(void *arg0, s32 arg1, s32 arg2);
 extern "C" void Screen_GoToNextScene(VObj230B18 *arg0);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" s32 Input_IsCancelPressed(s32);
 /* While a player's sheet is open, closes it with A or B. */
 extern "C" void Screen_UpdateSheet(VObj230B18 *arg0);
-
 
 /* Shows again the layers of a screen that the player's sheet had covered. */
 extern "C" void Screen_ShowMainLayers(u8 *arg0);
@@ -2071,62 +2050,42 @@ extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 /* One frame of a screen going out of view without being closed. */
 void Screen_UpdateHide(void *arg0);
 
-void fn_1_230DD0(void *arg0);
-
 /* Adds a group of fixed pictures to a layer of the screen. */
 void Screen_AddPictureGroup(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-
 
 /* Adds one fixed picture to a layer of the screen. */
 void Screen_AddPicture(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-
 extern void *SurfBuilder_Create(s32);
-
 
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void Pane_SetRoot(void *, s32);
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
 
 extern void Math_CopyVec4_F118(void *, void *);
 
-
-extern void Memory_Delete(void *);
-
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 /* Starts sliding an element in (mode 1) or out (mode 2) from one of the screen's edges. */
 
@@ -2145,7 +2104,6 @@ extern void Memory_Delete(void *);
 #pragma opt_strength_reduction on
 #pragma optimize_for_size off
 #pragma dont_inline on
-
 
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset

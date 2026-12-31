@@ -52,7 +52,6 @@ extern void *ListCursor_GetLastVisibleRow(void *);
 extern void ScrollBar_SetPosition(void *, void *, s32);
 extern s32 ListCursor_GetFirstRow(void *);
 
-
 extern void TalkPanel_Destroy(void *, int);
 extern void Task_Start(void *, void *, s32);
 extern void *Memory_New(u32);
@@ -89,7 +88,6 @@ extern s32 LifeStoreItemList_FindEntry(void *arg0, u32 arg1);
 extern void CursorFrameHolder_Init(void *, int);
 extern void ListCursor_Create(void *);
 
-
 extern void Pane_Create(void *);
 extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
@@ -102,16 +100,13 @@ extern void Pane_SetRoot(void *, int);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
 
 extern void Memory_Delete(void *);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -127,10 +122,6 @@ extern void *EventPanel_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void YesNoWindowHolder_Init(void *, int);
 extern void *lbl_1_data_13AAA0[];
-extern void *EventPanel_Create(void *);
-extern void __construct_array(void *, void *, void *, int, int);
-extern void YesNoWindowHolder_Init(void *, int);
-extern void *lbl_1_data_13AAA0[];
 extern void PanelHolder_InitNull();
 extern void NumberTextHolder_InitNull();
 extern void NumberTextHolder_Destroy();
@@ -142,7 +133,6 @@ extern "C" void LifeItemIconHolder_InitNull(int *);
 extern "C" void *LifeStoreItemList_Create(void *);
 
 #pragma cplusplus reset
-
 
 /* Gives the panel that shows an article received and the storage of the house its starting values. */
 void *LifeStorePanel_Create(void *arg0) {
@@ -183,7 +173,6 @@ void LifeItemIconHolder_InitNull(int *arg0) {
     LifeItemIconHolder_Init(arg0, 0);
 }
 
-extern void TalkPanel_Destroy(void *, int);
 /* Deletes one of the panels of the talks that open in the middle of the screen. */
 s32 EventPanel_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -196,13 +185,7 @@ s32 EventPanel_Destroy(s32 arg0, int arg1) {
 extern void *lbl_1_data_13AB00[];
 extern s32 lbl_1_data_13AB28[];
 void LifeStoreItemList_Clear(void *);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 extern void *LifeStorePanel_Create();
-extern void *EventPanel_Create(void *);
-extern void __construct_array(void *, void *, void *, int, int);
-extern void YesNoWindowHolder_Init(void *, int);
-extern void *lbl_1_data_13AAA0[];
 void *LifeStoreItemListNode_InitSentinel(void *);
 /* Prepares the list of articles stored at home, still empty. */
 void *LifeStoreItemList_Create(void *arg0) {
@@ -370,7 +353,6 @@ extern "C" void *LifeStorePanel_Destroy(u8 *self, s32 flag) {
 #pragma use_lmw_stmw reset
 #pragma opt_common_subs reset
 
-
 /* Tells if two places of the list of articles stored at home are different. */
 int LifeStoreItemListIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
@@ -392,7 +374,6 @@ extern void LifeStorePanel_BuildLayers(void *);
 extern void *LifeStorePanel_AddWindow(void *, int, int, int, int);
 extern void *LifeStorePanel_StoreItem(void *);
 extern void TalkPanel_SetPageCount(void *, int);
-extern void InsertPanel_SetNeedsAccept(void *, int);
 /* Shows the article received and tells if there is room for it at home. */
 void LifeStorePanel_Build(u8 *arg0) {
     EventPanel_Build(arg0);
@@ -503,7 +484,6 @@ s2:
     }
 }
 #pragma opt_optimizecontrolflow reset
-
 
 extern void Window_SetFixed(void *);
 extern s32 TalkPanel_GetPage(void *);
@@ -732,7 +712,6 @@ extern "C" void LifeStorePanel_BuildStorage(void *self_) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 void LifeStoreItemList_PushBack(void *, void *);
 void *LifeStoreItemListNode_Create(void *, void *);
 /* Adds one entry at the end of the list of articles stored at home. */
@@ -831,9 +810,6 @@ extern "C" void *LifeStoreItemListIter_Previous(void **arg0) {
 void *LifeItemIconHolder_Access(void *arg0);
 s32 LifeStoreItemList_GetCount(void *arg0);
 void *LifeStoreItemList_GetAt(void *arg0, s32 arg1);
-void LifeItemIcon_SetOwnItem(void *, void *);
-void Pane_SetPosXY(void *, f32, f32);
-f32 Pane_GetY(void *);
 void LifeStorePanel_ShowCells(void *p);
 typedef struct { u8 pad[0x628]; s32 cells[21]; } Cells46216C;
 #pragma dont_inline on
@@ -877,7 +853,6 @@ void LifeStorePanel_ShowCells(void *p) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma opt_loop_invariants reset
-
 
 /* Starts moving the storage towards the row of the cursor. */
 void LifeStorePanel_StartScroll(u8 *arg0) {
@@ -1096,10 +1071,8 @@ extern "C" void * LifeItemIconHolder_Access(void *arg0);
 extern "C" void LifeItemIconHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -1109,8 +1082,7 @@ extern void ComposedPictureHolder_Destroy(void *, int);
 
 #pragma cplusplus on
 extern "C" {
-void *ComposedPictureHolder_Get(void *); void ComposedPictureHolder_Set(void *, void *);
-void fn_1_71920(void *, void *); u8 (LifeSeason_GetTeamMood)(void *arg0);
+u8 (LifeSeason_GetTeamMood)(void *arg0);
 void *SurfBuilder_Create(s32); void Screen_AttachNode(void *, void *); void *TalkPanel_GetContent(void *);
 void Pane_SetRoot(void *, int); void Picture_SetData(void *, void *); void *SurfBuilder_Build(void *, s32); s16 *Layout_GetPlace(s32, s32); void Pane_SetPosXY(void *, f32, f32);
 #pragma fp_contract off
@@ -1130,28 +1102,22 @@ extern void TalkPanel_NeedsAccept(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 
-
 }
 #pragma cplusplus reset
 #pragma fp_contract reset
 
-
 /* Tells the mood of the MLB Life player's team, 0 to 100. */
 u8 LifeSeason_GetTeamMood(void *arg0);
 
-void InsertPanel_SetStepDone(void *, s32);
-void TalkPanel_UpdateOpen(void *);
 #pragma opt_optimizecontrolflow off
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma opt_optimizecontrolflow reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -1164,19 +1130,12 @@ extern void ListCursor_Destroy(void *, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" {
-void ListCursor_SetOrientation(void *, s32); void ListCursor_SetCount(void *, s32); void ListCursor_SetColumns(void *, s32);
-void ListCursor_SetVisibleRows(void *, s32); void ListCursor_SetScrollByLine(void *, s32); void PanelHolder_Set(void *, void *); void *PanelHolder_Access(void *);
-void Math_ClearRect(void *); void fn_1_71920(void *, void *);
-void Pane_SetRectTransformed(void *, s32); void Pane_SetRect(void *, void *); void Pane_SetClipping(void *, s32);
-void *ScrollBar_Add(void *, void *, void *, f32, s32, s32, s32, s32, s32); void *fn_1_10D1C(void);
-void ScrollBar_SetPos(void *, f32, f32); s32 ListCursor_GetVisibleRows(void *); void *CursorFrame_New(void *, s32); void CursorFrameHolder_Set(void *, void *);
 }
 #pragma dont_inline off
 #pragma auto_inline off
 #pragma inline_depth(1)
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 extern void ListCursor_MoveUp(void *);
 extern s32 ListCursor_DidMove(void *);
@@ -1185,11 +1144,7 @@ extern void ListCursor_MoveDown(void *);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 
-extern void Pane_AddY(void *, f32);
-extern void Pane_SetY(void *, f32);
-
 extern void *CursorFrameHolder_Access(void *);
-
 
 void *lbl_1_data_13AAA0[24] = {
     0, 0, (void *)LifeStorePanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update,

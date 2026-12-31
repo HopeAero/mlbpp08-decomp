@@ -6,7 +6,6 @@ void UniformPainter_InitPlaces(void);
 __declspec(section ".ctors") static void (*const fn_1_158540_ctor)(void) = UniformPainter_InitPlaces;
 
 const f32 lbl_1_rodata_12CF8 = 1.0f;
-extern const f32 lbl_1_rodata_12CFC;
 static f32 sQuad83A8[1][4];
 static f32 sQuad83B8[1][4];
 static f32 sQuad83C8[1][4];

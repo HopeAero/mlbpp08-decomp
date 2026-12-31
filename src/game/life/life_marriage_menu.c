@@ -1,5 +1,6 @@
 /* Functions from 0x00421164 to 0x004231D8 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern s32 lbl_1_data_134FD0[6];
 void *Scene_GetManager(void);
@@ -52,7 +53,6 @@ extern void *Picture_AddEmpty(s32);
 extern void Picture_Load(void *, s32, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
-extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 struct V421C1C {
     virtual void v08(); virtual void v0C(); virtual void v10(s32);
@@ -213,7 +213,6 @@ extern "C" void LifeMarriageMenu_Release(S42142C *self) {
 }
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 /* Hides the cursor while the screen that asks if the real player is married and how many children he has comes in. */
 extern "C" void LifeMarriageMenu_OnEnter(char *arg0) {
@@ -345,7 +344,6 @@ void LifeMarriageMenu_CalcPlaces(void *self) {
     }
 }
 
-
 /* Prepares the three choices of the screen of the marriage. */
 void LifeMarriageMenu_InitCursors(void *arg0) {
     u8 *p = arg0;
@@ -401,7 +399,6 @@ extern "C" void LifeMarriageMenu_BuildLabels(void *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma pool_data on
 /* Adds the two frames of the screen of the marriage. */
@@ -432,7 +429,6 @@ extern "C" void LifeMarriageMenu_BuildFrames(void *arg0) {
 #pragma cplusplus reset
 
 extern s32 ListCursor_GetIndex(void *);
-extern void Pane_SetPos(void *, void *);
 typedef struct D421E20 { s32 a0; u8 pad4[0x2C]; s32 a30[6]; s32 a48[2]; } D421E20;
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -473,7 +469,6 @@ extern "C" void LifeMarriageMenu_BuildOptions(void *arg0) {
 #pragma cplusplus reset
 
 extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, s32);
 extern void *LifeChildrenBox_New(s32, u32);
 extern void LifeChildrenBoxHolder_Set(void *, void *);
 #pragma cplusplus on
@@ -493,7 +488,6 @@ extern "C" void LifeMarriageMenu_BuildChildrenBoxes(void *arg0) {
 }
 
 extern "C" void *CursorFrame_New(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 /* Sets a point to zero. */
 extern "C" inline void Math_ClearVec4(void *arg0) {
@@ -913,8 +907,6 @@ void LifeMarriageMenu_UpdateChildKinds(void *self_) {
     }
 }
 
-
-
 /* Keeps the box with the kinds of children in an empty place. */
 void LifeChildrenBoxHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
 
@@ -951,7 +943,6 @@ extern "C" void LifeChildrenBoxHolder_Set(void *a0, void *a1) {
     arg0->object = arg1;
 }
 #pragma cplusplus reset
-
 
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);

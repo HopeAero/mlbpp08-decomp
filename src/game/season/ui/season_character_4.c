@@ -64,7 +64,6 @@ public:
 typedef struct { s32 a, b, c; } Tri53FAD0;
 #pragma force_active on
 
-
 #pragma force_active reset
 void SeasonCharacter_ShowShopGirl(void *);
 extern void * const gSeasonCharacterFiles[];
@@ -150,19 +149,13 @@ extern void *lbl_1_data_145BFC[];
 extern void PlayerRanking_Create(void *);
 extern void PlayerSearch_ExcludeLifePlayer(void *);
 extern void PlayerRanking_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
 typedef struct { void *vt; s32 a; u8 sub[0x1ADC]; s32 f1AE4, f1AE8, f1AEC; } Obj53CFB4;
-extern void Screen_AttachNode(void *, void *);
 void __construct_array(void *, void *, void *, s32, s32);
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
-
-extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -174,7 +167,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 extern void *Picture_AddFromFile();
 extern void ListCursor_InitLine(void *, s32, s32, s32);
 extern void ListCursor_SetIndex(void *, s32);
@@ -182,15 +174,12 @@ extern void ListCursor_SetIndex(void *, s32);
 #pragma cplusplus on
 extern "C" s32 ListCursor_GetIndex(void *);
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" s32 ListCursor_GetIndex(void *);
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -202,9 +191,7 @@ extern "C" s32 ListCursor_GetIndex(void *);
 #pragma function_align reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 
@@ -219,11 +206,9 @@ extern "C" s32 ListCursor_GetIndex(void *);
 #pragma inline_depth reset
 #pragma use_lmw_stmw on
 
-
 #pragma inline_depth(0)
 
 #pragma inline_depth(1000)
-
 
 #pragma use_lmw_stmw on
 
@@ -235,22 +220,17 @@ extern "C" s32 ListCursor_GetIndex(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma scheduling reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -259,7 +239,6 @@ extern "C" s32 ListCursor_GetIndex(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -267,27 +246,20 @@ extern "C" s32 ListCursor_GetIndex(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma inline_depth(8)
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void *Pane_Create(void *);
+#pragma dont_inline on
 
+#pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
@@ -300,7 +272,6 @@ extern void *Pane_Create(void *);
 #pragma cplusplus on
 
 extern "C" void Pane_SetPos(void *, void *);
-
 
 #pragma use_lmw_stmw off
 #pragma ppc_iro_level 1
@@ -317,38 +288,17 @@ extern "C" void Pane_AddPos(void *, void *);
 #pragma dont_inline reset
 #pragma legacy_struct_alignment reset
 
-
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline reset
 
-
 extern void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
-extern void PackedPlayer_GetArmStrength(void);
-extern void PackedPlayer_GetContact(void);
-extern void PackedPlayer_GetControl(void);
-extern void PackedPlayer_GetErrorResistance(void);
-extern void PackedPlayer_GetFielding(void);
-extern void PackedPlayer_GetPower(void);
-extern void PackedPlayer_GetRunSpeed(void);
-extern void PackedPlayer_GetStamina(void);
-extern void PackedPlayer_GetTrajectory(void);
-extern void Player_GetArmStrength(void);
-extern void Player_GetContact(void);
-extern void Player_GetControl(void);
-extern void Player_GetErrorResistance(void);
-extern void Player_GetFielding(void);
-extern void Player_GetPower(void);
-extern void Player_GetRunSpeed(void);
-extern void Player_GetStamina(void);
-extern void Player_GetTrajectory(void);
 extern void Screen_AttachNodeAt(void);
 extern void SeasonAnimatedBanner_New(void);
 extern void *SeasonPulseEffect_New(void *arg0);
@@ -381,10 +331,8 @@ extern void Pane_EndClip(void);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -395,26 +343,19 @@ extern void Pane_EndClip(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
-
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 int ListCursor_Destroy(void *, s32);
 #pragma cplusplus on
@@ -422,13 +363,10 @@ int ListCursor_Destroy(void *, s32);
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
-
 
 extern "C" {
 extern void *SeasonCharacter_Create(void *);
@@ -448,16 +386,12 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma ppc_iro_level reset
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" {
@@ -467,7 +401,6 @@ extern "C" {
 
 }
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -480,7 +413,6 @@ public:
     virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
     virtual void vf48(); virtual void vf4C();
 };
-
 
 #pragma cplusplus reset
 
@@ -505,9 +437,7 @@ s32 SeasonPulseEffect_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern void *Memory_New(u32);
 extern void *SeasonPulseEffect_Create(void *);
-extern void Screen_AttachNode(void *, void *);
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void *SeasonPulseEffect_New(void *arg0) {
@@ -691,7 +621,6 @@ Obj53CFB4 *TeamRoles_Open(s32 arg0, s32 arg1) {
 }
 
 void* TeamRoles_Get(void);
-extern void* gTeamRoles[];
 void* TeamRoles_Get(void) { return gTeamRoles[0]; }
 
 int TeamRoles_IsOpen(void) {
@@ -784,9 +713,6 @@ void TeamRoles_CountStartersAndClosers(u8 *arg0) {
     }
 }
 
-extern s32 Roster_CountPlayers(void *);
-extern void *Roster_GetSlot(void *, s32);
-extern u8 Roster_GetSlotPitcherRole(void *);
 extern void TeamRoles_FixLineup(void *, s32);
 extern void TeamRoles_Close(void);
 #pragma cplusplus on
@@ -986,7 +912,6 @@ extern "C" void TeamRoles_AssignSpareStarters(void *self_) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 u16 PlayerScoreEntry_GetPlayerId(void *p);
 u16 PlayerScoreEntry_GetPlayerId(void *p) {
     return *(u16 *)((u8 *)p + 8);
@@ -1047,7 +972,6 @@ void TeamRoles_AssignRelievers(void * self_) {
     PlayerScoreList_Destroy(buf, -1);
 }
 #pragma cplusplus reset
-
 
 void *PlayerScoreList_GetEntry(u8 *arg0, u32 arg1) { return PlayerScoreList_AccessEntry(arg0, arg1); }
 
@@ -1225,7 +1149,6 @@ void TeamRoles_AssignFielderRoles(void * self_) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 u8 RosterPlan_HasBenchInfielder(u8 *arg0, u32 arg1) { return arg0[arg1 + 0x61]; }
 
 u8 RosterPlan_HasBenchOutfielder(u8 *arg0, u32 arg1) { return arg0[arg1 + 0x63]; }
@@ -1361,7 +1284,6 @@ void TeamRoles_FixLineup(void *self_, s32 arg) {
 #pragma ppc_iro_level reset
 #pragma use_lmw_stmw reset
 
-
 s32 TeamRoles_IsEntryValid(void *arg0, void *arg1) {
     return (u32)TeamRoles_CheckEntry(arg0, arg1) <= 1;
 }
@@ -1483,8 +1405,6 @@ void* PlayerFilter_Get(void);
 extern void* gPlayerFilter[];
 void* PlayerFilter_Get(void) { return gPlayerFilter[0]; }
 
-extern void *Pane_Create(void *);
-void __construct_array(void *, void *, void *, s32, s32);
 void ButtonIconHolder_Clear(void *);
 void *ButtonIconHolder_Destroy(void *, s32);
 extern void *lbl_1_data_145C08[22];
@@ -1663,11 +1583,9 @@ public:
 };
 #pragma cplusplus reset
 extern void SeasonAnimatedPicture_Stop(void *);
-extern void ListCursor_SetIndex(void *, s32);
 extern s32 ListCursor_GetCount(void *);
 extern s32 ListCursor_GetIndex(void *);
 extern s32 ListCursor_GetPreviousIndex(void *);
-
 
 #pragma cplusplus on
 struct V53EF60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -1707,7 +1625,6 @@ void PageArrows_GetPreviousIndex(void *arg0, s32 arg1) {
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_AddPos(void *, void *);
-extern void Pane_SetX(void *, f32);
 extern const s32 gSeasonButtonPictures[];
 
 #pragma dont_inline on
@@ -2103,7 +2020,6 @@ u8 *SeasonCharacter_GetFileList(void) {
     return gSeasonCharacterFileList;
 }
 
-extern void * const gSeasonCharacterFiles[];
 void *SeasonCharacter_GetFile(s32 arg0) {
     return gSeasonCharacterFiles[arg0];
 }
@@ -2167,7 +2083,6 @@ void SeasonCharacter_SetKindAndFace(void *arg0_, void *arg1_, s32 arg2) {
         break;
     }
 }
-
 
 #pragma cplusplus on
 #pragma dont_inline off

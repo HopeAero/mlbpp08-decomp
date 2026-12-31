@@ -1,82 +1,9 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern void *ButtonBar_New(void *, s32);
-typedef struct E33D8Trip { u32 x[3]; } E33D8Trip;
-typedef struct E33D8Obj {
-    u8 a;
-    u8 pad[3];
-    u32 w[4];
-    E33D8Trip arr[32];
-    u32 b[32];
-} E33D8Obj;
-extern const u16 lastCodeE4010[1];
-extern const u16 blankCodesE4010[2];
-void MatchOptions_CopyBlock();
-s32 MiiSlot_MakeHead();
-s32 MiiSlot_MakeIcon();
-s32 MiiSlot_ReadInfo();
-extern s32 RFLGetAdditionalInfo();
-extern s32 RFLMakeIcon();
-extern s32 RFLInitCharModel();
-#pragma cplusplus on
-struct VEAD8C {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
-    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual int vf68();
-};
-extern "C" void *MatchOptionsMenu_FindItem(void *, void *);
-extern "C" int MatchOptionsMenu_GetItemValue(void *, int);
-struct fn_1_EADBC_Obj {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void vf64(void *);
-};
-class VObjDelE7AB4 { public: virtual void v08(s32); };
-struct VEA834Btn {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-struct VEA834Obj {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(int);
-};
-extern "C" void MatchOptionsPane_Release(void *);
-extern "C" void fn_1_E4D1C(void *);
-#pragma cplusplus reset
-extern void *OptionList_Find(void *, void *);
-extern int MatchOptionsMenu_GetItemValue(void *, int);
-extern u16 lbl_1_rodata_D598[100][8];
-extern u16 lbl_1_rodata_CF58[100][8];
-typedef struct DBD8Pair {
-    u16 key;
-    u16 value;
-} DBD8Pair;
-extern DBD8Pair lbl_1_rodata_DBD8[];
-extern void *lbl_1_data_15B78[4];
 extern void *MiiTeams_GetBuilder(void);
 extern void *MiiTeams_GetMiiSource(void *, s32, s32);
 extern void *MiiTeams_GetMii(void *, s32, s32);
 extern u16 MiiTeams_GetMiiIndex(void *, s32, s32);
-void PaletteCopy_SetColor(void *, s32, const u8 *);
-void MiiSlot_MakeColors(void *);
-void PaletteCopy_Init(void *);
-void RFLInitMiddleDB(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void RFLSetMiddleDBRandomMask(void *arg0, s8 arg1, s8 arg2, s8 arg3);
-void RFLUpdateMiddleDBAsync(void *arg0);
-s32 RFLWaitAsync(void);
-u16 RFLGetMiddleDBStoredSize(void *arg0);
 
 typedef struct DD6A8Slot {
     u8 flags : 5;
@@ -97,238 +24,36 @@ static inline u8 DD6A8_LimitByte(u8 value, u8 max)
 }
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
-typedef struct E64_Obj {
-    void (**vtbl)(struct E64_Obj *, int);
-    struct E64_Obj *unk4;
-    struct E64_Obj *unk8;
-} E64_Obj;
 #endif
-typedef struct E58C8Rec {
-    s32 a;
-    s16 b, c, d, e, f, g;
-    s32 h, i, j;
-} E58C8Rec;
-extern void NumberText_CopyStyle(E58C8Rec *, E58C8Rec *);
 extern void Memory_DeleteArray(void *);
-extern void *Memory_NewArrayInHeap(s32, s32);
 extern void *memset(void *, int, u32);
-extern void *Memory_NewInHeap(s32, s32);
-extern void Picture_Create(void *);
-typedef struct { u8 hi : 2; u8 lo : 6; } E51C4Bits;
-extern void *DigitList_Create(void *);
-extern void DigitList_Clear(void *);
 static inline void E592C_Free(void **slot) {
     if (*slot != 0) {
         Memory_DeleteArray(*slot);
     }
     *slot = 0;
 }
-#pragma cplusplus on
-struct E5BA8Obj {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14();
-};
-struct fn_1_EB824_Sub {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-struct VItemE4408 {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10(s32);
-};
-struct VListE4408 {
-    virtual void v08();
-    virtual s32 v0C();
-    virtual void v10();
-    virtual VItemE4408 *v14(s32);
-};
-struct VObjD9998 {
-    virtual ~VObjD9998();
-};
-class L5D0D0_Obj {
-public:
-    virtual void vf08(int);
-    L5D0D0_Obj *unk4;
-    L5D0D0_Obj *unk8;
-};
-struct E78E4_Obj {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC(); virtual void vf100();
-    u8 pad4[0x3090];
-    u8 unk3094;
-    u8 pad3095[3];
-    s32 unk3098;
-};
-#pragma cplusplus reset
-extern void *TextField_GetSizeKind(void *, s32);
-extern void Pane_SetX(void *, f32);
-typedef struct L5D0D0_Node L5D0D0_Node;
-L5D0D0_Node *fn_1_E6480(void *arg0, L5D0D0_Node **arg1);
-extern void FileLoader_ReleaseList(void *, s32);
-extern void *Engine_GetFiles(void);
-void MiiSlot_FreeMemory(u8 *arg0);
-extern void *NumberText_Init(void *);
-extern void *NumberText_GetKind();
-extern void *NumberText_GetStyle(void *, void *);
-extern u8 *NumberText_GetColorTable(void);
-extern void NumberText_SetStyle(void *, s32);
-extern void NumberText_SetKind(void *, s32);
-extern void NumberText_SetPlaces(void *, s32);
-extern u8 lbl_1_data_161A8[72];
-extern void Quad_Create(void *);
-extern void PictureList_Destroy(void *, s32);
-extern void Quad_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
-extern void fn_1_A433C(void *, s16);
-extern void *FileData_LoadTexture(void *, s32);
-typedef struct E5798Bits {
-    u32 pad0 : 2;
-    u32 field : 8;
-    u32 rest : 22;
-} E5798Bits;
-typedef struct E5854Bits {
-    s32 pad0 : 2;
-    s32 field : 8;
-    s32 rest : 22;
-} E5854Bits;
-extern u8 lbl_1_data_15B08[32];
-extern u8 lbl_1_data_15B28[16];
-extern void UpdateTask_Create(void *);
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern u8 lbl_1_data_15C90[32];
-extern void Scene_Init(void *);
-extern void Camera_Create(void *);
-extern void *CursorMap_Create(void *);
-extern void Scene_CutHistory(void *, int);
-extern void *FileSet_New(void);
 extern void *Memory_New(u32);
 extern void Task_Start(void *, void *, s32);
-extern void SceneList_RemoveLast(void *);
-extern void fn_1_D9A2C(void *, void *);
-extern void fn_1_D9A1C(void *, void *);
-extern int SceneList_AreDifferent(void *, void *);
-extern void *SceneList_CreateEnd(void *);
-extern void *SceneList_Create(void *);
-extern void *Scene_InitManager(void *);
-extern void *gSceneManager[];
-extern void fn_1_D9A2C(void *, void *);
-extern void DigitList_ClearPlace(s32 *);
-extern s32 fn_1_E5B94(void *);
-extern void DigitList_SetPlace(s32 *, s32 *);
-extern void fn_1_E5514(void *, void *);
-extern void fn_1_E5524(void *, void *);
-extern int DigitList_AreDifferent(void *, void *);
-extern void *DigitList_MoveNext(void *);
-extern void NumberText_SetPiece(void *, s32, s32);
-extern void NumberText_PlaceDigits(void *);
-extern void NumberText_SplitDigits(void *, void *, u32, u32, s32);
-extern f32 lbl_1_rodata_E770;
-extern const u32 lbl_1_rodata_E3D0[4];
 extern const f32 lbl_1_rodata_E384;
-extern const f32 lbl_1_rodata_E3E4[1];
 static const f32 lbl_1_rodata_E3E8 = 12000.0f;
 static const f32 lbl_1_rodata_E3EC = 0.9f;
 void *PointsScreen_Create(void *);
-void LoadingSign_Show(s32);
-extern u8 lbl_1_data_169AC[];
-extern void *PictureOption_Create(void *, s32);
-s32 Match_IsExhibitionMode(void);
-extern void Screen_SetState(void *, int);
-extern void NumberText_SetFloat(void *, s32, f32, s32, s32);
-extern void NumberText_SetDecimal(void *, s16, s16, s32, s32, s32);
-s32 fn_1_DA118(void *arg0);
-extern void PaletteCopy_Destroy(void *, s32);
-extern void Memory_Delete(void *);
-s32 Picture_ResolveData(s32, s32);
-extern u8 lbl_1_data_163D8[15][0x1C];
-void *NumberText_GetPresetStyle(u32 arg0);
-typedef struct E3564_Entry {
-    void *unk0;
-    void *unk4;
-    s32 unk8;
-} E3564_Entry;
-typedef struct E3564_Pool {
-    u8 unk0;
-    s32 unk4;
-    s32 unk8;
-    u8 *unkC;
-    s32 unk10;
-    E3564_Entry unk14[0x20];
-    void *unk194[0x20];
-} E3564_Pool;
-extern u8 gMem2Heap[32];
-extern void *Heap_Alloc(void *, s32, s32);
-extern void Memory_Free(void *);
-extern void FileLoader_Release(void *, void *);
 static inline int fn_1_E740C_valid(u32 idx) {
     if (idx > 14) {
         return 0;
     }
     return 1;
 }
-typedef struct D8008_Node {
-    u8 pad0[0x8];
-    s32 unk8;
-    struct D8008_Node *unkC;
-    struct D8008_Node *unk10;
-    struct D8008_Node *unk14;
-} D8008_Node;
-typedef struct {
-    D8008_Node *root;
-    s32 unk4;
-    s32 cmp;
-} D8008_Tree;
-
-
-extern u8 lbl_1_data_161F0[];
-extern void Screen_Create(void *);
-extern void Screen_Destroy(void *, int);
-void MenuScreen_InitMarks(u8 *arg0);
-extern void *SceneList_DestroyLink(void*, int);
-extern void fn_1_DAAE8(int *, int);
-extern s32 *CursorMap_CopyPlace(s32 *, s32 *);
-extern D8008_Node *CursorTree_Find(D8008_Tree *, void *);
-extern void fn_1_DAA40();
-extern void CursorMap_Find(int *, void *, void *);
-void SceneList_Add(void *, void *);
-int CursorMap_AreDifferent(void *arg0, void *arg1);
-int fn_1_DA468(int *arg0);
-void CursorMap_Remove(void *arg0, void *arg1);
-extern void CursorMap_RemoveAt(u8 *, int *);
-extern void Memory_Delete(void *);
-extern u8 lbl_1_data_15CB0[];
-extern void fn_1_D98BC(void*);
-void* Scene_GetManager(void);
-extern void* gSceneManager[];
 
 #pragma scheduling off
 
 #pragma scheduling reset
 
-extern u8 lbl_1_data_15B38[24];
-extern u8 lbl_1_data_15B50[24];
-void SceneList_InitLink(void *);
 #pragma scheduling reset
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern u8 lbl_1_data_15B50[24];
-extern u8 lbl_1_data_15B28[16];
-void SceneList_Clear(void *);
 
 #pragma scheduling reset
 #pragma dont_inline on
@@ -344,63 +69,12 @@ void SceneList_Clear(void *);
 #pragma scheduling reset
 
 #pragma dont_inline on
-void fn_1_D9A24(int* arg0, int arg1);
 
 #pragma dont_inline reset
 
-extern void *SceneList_Destroy(void *, int);
-extern void *CursorMap_Destroy(void *, int);
-extern void Camera_Destroy(void *, int);
-extern void Scene_Destroy(void *, int);
-extern void UpdateTask_Destroy(void *, int);
-extern s32 GameRoot_GetScreenLayer(void);
-extern void Camera_SetClearsColor(void *, int);
-extern void Camera_SetClearColor(void *, void *);
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
-extern const f32 lbl_1_rodata_CF50;
-extern const f32 lbl_1_rodata_CF54;
-
-extern void Screen_AttachNode(void *, s32);
-#pragma cplusplus on
-class D9AE8Obj { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-
-#pragma cplusplus reset
 typedef struct { void (*f)(void *, s32); s32 a; } P_D9B8C;
 typedef struct { void *(*f)(void *, s32); s32 a; } Q_D9B8C;
 P_D9B8C Scene_GetFactory();
-s32 ModeLoader_Get();
-s32 ModeLoader_IsReady();
-s32 Scene_GetPrevious();
-f32 Fade_GetOpacity();
-void Fade_SetFrames();
-void Fade_StartTo();
-void Fade_StartUncover();
-s32 SeasonModeTask_Get();
-s32 LifeMode_Get();
-s32 LeagueMode_Get();
-s32 ArrangeSave_Get();
-s32 EditSession_Get();
-s32 MyDataSession_Get();
-void EditSession_Create();
-void MyDataSession_Create();
-void ArrangeSave_Start();
-void LeagueMode_ApplySceneAudio();
-void LeagueMode_Open();
-void LifeMode_Open();
-void SeasonModeTask_Open();
-s32 MatchLoad_Get();
-void DemoTask_New();
-s32 Match_GetGameMode();
-void MatchTask_NewExhibition();
-void MatchTask_NewSeason();
-void MatchTask_NewLife();
-void MatchTask_NewLeague();
-s32 SuccessMatchTask_Get();
-s32 SuccessMatchTask_IsInPreMatchMenu();
-void SuccessMatchTask_StartMatch();
-void PracticeTask_New();
-void HomeRunTask_New();
-void FileList_FreeAll();
 #define I(o) (*(s32 *)(self + (o)))
 static inline void *Call_D9B8C(u8 *self, s32 id) {
     Q_D9B8C q = ((Q_D9B8C (*)(s32))Scene_GetFactory)(id);
@@ -414,68 +88,6 @@ static inline void *Call_D9B8C(u8 *self, s32 id) {
 #pragma dont_inline reset
 
 #pragma cplusplus reset
-int CursorMap_AreSame(void *arg0, void *arg1);
-
-void FileSet_Delete(void *);
-void LifeMode_Close(void);
-void SeasonModeTask_Close(void);
-void LeagueMode_Close(void);
-void ArrangeSave_Stop(void);
-void EditSession_Destroy(void);
-void MyDataSession_Destroy(void);
-void Scene_CutHistory(void *, int);
-int fn_1_B84E0(void *);
-void UpdateTask_OnMessage(void *, void *);
-
-#pragma cplusplus on
-class DA1B4_Cls { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); };
-
-#pragma cplusplus reset
-
-extern void *MenuBackground_New(void *, void *);
-extern void MenuBackground_GetColor(f32 *);
-extern void MenuBackground_Finish(void *);
-void CursorMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-typedef struct DA334Obj {
-    u8 pad0[0x418];
-    u8 map[0x10];
-} DA334Obj;
-
-extern u8 lbl_1_bss_81AC[];
-#pragma cplusplus on
-class DA120_Cls { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14(); };
-
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-void SceneList_Add(void *, void *);
-#pragma dont_inline reset
-void *SceneList_CreateLink(void *, void *);
-
-extern u8 lbl_1_data_15B38[24];
-void SceneList_InitLink(void *);
-
-void *SceneList_GetEntry(void *);
-void SceneList_RemoveLast(void *);
-void *SceneList_MoveNext(void *);
-typedef struct { u8 pad[0x428]; u8 list[0x18]; } DA618_Obj;
-void SceneList_ClearPlace(s32 *);
-void SceneList_SetPlace(s32 *, s32 *);
-void *SceneList_Copy(void *, void *);
-void *CursorTree_Insert(D8008_Tree *, s32 *, s32 *);
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma cplusplus on
-class DA71CObj { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); virtual void *vf14(); };
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -485,42 +97,17 @@ class DA71CObj { public: virtual void vf08(); virtual void vf0C(); virtual void 
 
 #pragma dont_inline reset
 
-extern u8 lbl_1_data_15B68[32];
-extern void fn_1_D9A1C(void *, void *);
-extern void fn_1_D9A2C(void *, void *);
-extern void Scene_UpdateFileSet(s32, void *, s32);
-
-extern void FileSet_AddList(s32);
-
-extern void FileSet_Add(s32, s32);
-
-extern void FileSet_FreeAll(s32);
-
-extern void FileSet_Free(s32);
-
-extern void FileSet_FreeOthers(s32);
-
-extern void FileSet_AreLoaded(s32);
-
-extern void* Engine_GetFiles(void);
-extern s32 FileLoader_IsLoaded(void*, s32);
-
-void *fn_1_DAA38(void *);
-s32 CursorTree_Destroy(s32, int);
-
 #pragma dont_inline on
-
-void *CursorTree_Clear(void *);
-void CursorTree_FreeNodes(D8008_Tree *tree, D8008_Node *node);
 
 #pragma dont_inline reset
 
-s32 CursorTree_Destroy(s32 arg0, int arg1);
+#pragma dont_inline on
 
-extern int CursorTree_IsLess(void *, void *, void *);
-extern void CursorTree_SplitNode(D8008_Tree *tree, D8008_Node *node);
-extern void CursorTree_Rebalance(D8008_Tree *tree, D8008_Node *node);
-D8008_Node *CursorTree_InitNode(D8008_Node *arg0, s32 *arg1, u8 *arg2, s32 arg3, D8008_Node *arg4, D8008_Node *arg5, D8008_Node *arg6);
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 
@@ -542,8 +129,6 @@ extern void MiiTeam_BuildPlayer(void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-void CursorTree_Remove(D8008_Tree *, void *);
-void *CursorTree_SetPair(void *arg0, s32 *arg1, u8 *arg2);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -552,67 +137,17 @@ void *CursorTree_SetPair(void *arg0, s32 *arg1, u8 *arg2);
 
 #pragma use_lmw_stmw reset
 
-extern D8008_Node *CursorTree_GetPrevious(D8008_Node *node);
-
-extern u8 *gGameState;
-extern u8 *gMatch;
-extern void Match_ClearTeamPlayers(s32);
-extern void Lineup_RollConditions();
-extern void Lineup_BuildAuto();
-extern void Lineup_Sort();
-extern void Lineup_SetTeam();
-void MiiTeam_FillLineup(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-extern void RFLSetExpression(void*);
-
 int fn_1_DB798(int *arg0);
 
-extern s32 PaletteCopy_GetPalette(s32 arg0);
-
-void* Mii_GetManager(void);
-extern void* gMiiManager[];
-
-extern void *Mii_InitManager(void *);
-extern void DCFlushRange(void *, u32);
-s32 MiiSlot_CreateMemory(void *arg0, s32 arg1, s32 arg2);
-
-int RFLIsAvailableOfficialData(void *a);
-
-s32 RFLGetAdditionalInfo(void *, s32, s32, s32);
-
-extern s32 Engine_GetPad(void);
-extern s32 PadManager_GetRemote(s32, s32);
-extern s32 Remote_GetDeviceKind(s32);
-extern s32 RFLLoadControllerAsync(s32);
-
-s32 RFLIsAvailableControllerData(void *, u8);
-
 extern s32 gGraphics;
-extern void GXFlush(void);
-extern void Gfx_WaitDrawDone(s32);
-extern void GXDisableBreakPt(void);
-typedef struct ClearColorDC19C { u8 r, g, b, a; } ClearColorDC19C;
-extern u8 Gfx_GetCopyVertFilter(s32);
-extern void GXSetCopyClear(ClearColorDC19C, u32);
-extern void GXSetCopyClamp(s32);
-extern void GXSetCopyFilter(u8, void *, u8, void *);
-extern void GXSetPixelFmt(void *, s32);
-extern void Gfx_ClearBuffers(s32, s32, s32, f32 *, s32, f32);
-extern void GXSetDrawSync(u16);
-extern u16 GXReadDrawSync(void);
-extern void Thread_Yield(void);
-extern const f32 lbl_1_rodata_E370;
-extern const f32 lbl_1_rodata_E374;
 
 #pragma opt_dead_assignments off
 
 #pragma opt_dead_assignments reset
-extern void __destroy_arr(void *, void *, int, int);
-extern void *MiiSlot_Destroy(void *, int);
 
 #pragma cplusplus on
 #pragma push
@@ -675,16 +210,9 @@ struct DemoDC44C {
         }
     }
 };
-struct DCF50Obj;
-extern "C" void Mii_UpdateStart(DemoDC44C *self);
-extern "C" void Mii_UpdateReady(struct DCF50Obj *self);
-extern "C" void fn_1_DD130(void);
-extern StepDC44C mainStepsDC44C[3];
-extern "C" s8 lbl_1_bss_81D4;
 #pragma dont_inline off
 #pragma inline_depth(8)
 
-extern StepDC44C mainStepsDC44C[3];
 /* The original has the three methods twice; nothing reads the second copy. */
 #pragma pop
 #pragma cplusplus reset
@@ -693,49 +221,16 @@ extern StepDC44C mainStepsDC44C[3];
 #pragma push
 #pragma dont_reuse_strings on
 #pragma pool_data on
-extern "C" void Mii_StartLoadResources(u8 *arg0);
-extern "C" void Mii_WaitResources(u8 *arg0);
-extern "C" void Mii_StartLibrary(u8 *arg0);
-extern "C" void fn_1_DCF4C(void);
-extern "C" s8 lbl_1_bss_81D5;
 #pragma dont_inline off
 #pragma inline_depth(8)
 
 #pragma pop
 #pragma cplusplus reset
 
-extern s32 ARCInitHandle(void *, void *);
-extern s32 ARCOpen(void *, void *, void *);
-extern s32 RFLInitRes(void *, s32, s32, s32);
-extern void *FileLoader_GetBuffer(void *, s32);
-extern void *fn_80087DF0(void);
-extern s32 ARCGetStartAddrInMem(void *);
-extern s32 ARCGetLength(void *);
-extern s32 ARCClose(void *);
-extern s32 RFLGetWorkSize(s32);
-extern s32 RFLGetMiddleDBBufferSize(s32);
-
 #pragma function_align 4
-s32 RFLGetAsyncStatus(void);
-typedef struct DCF50Slot {
-    u8 pad0[0x5c];
-    s32 s;
-    u8 pad[0x114 - 0x60];
-} DCF50Slot;
-typedef struct DCF50Obj {
-    DCF50Slot m[4][10];
-    u8 pad[0x2b78 - 40 * 0x114];
-    s32 state[4];
-} DCF50Obj;
 
 #pragma function_align reset
 
-
-extern void Node3D_Init(void *);
-extern void Screen_AttachNode(void *, s32);
-
-extern void* Node3D_Destroy(void*, s32);
-extern void Memory_Delete(void*);
 #pragma scheduling 750
 
 #pragma scheduling reset
@@ -751,15 +246,9 @@ extern u16 Font_CountFittingLetters(s32, u16 *, s32, s32);
 extern u32 fn_1_DB7F4(void *);
 extern s32 fn_1_DB800(void *);
 
-extern s32 RFLGetModelBufferSize(s32, s32);
-extern void *FileData_LoadPalette(s32, s32);
-extern void PaletteCopy_Load(void *, void *);
 #pragma scheduling reset
 
 #pragma scheduling off
-extern s32 RFLGetAdditionalInfo(void *, s32, s32, s32);
-extern s32 RFLInitCharModel(void *, s32, s32, s32, s32, s32, s32);
-extern void PaletteCopy_Free(void *);
 #pragma scheduling 750
 
 #pragma scheduling reset
@@ -788,7 +277,6 @@ static inline void DB954ArgsInit(DB954Args *args, s32 width, s32 height) {
 #pragma scheduling reset
 
 #pragma scheduling on
-typedef struct { u8 r, g, b, a; } Color_DB9F8;
 
 #pragma scheduling reset
 #pragma scheduling on
@@ -911,13 +399,10 @@ extern "C" void fn_1_DD218(u8 *self) {
 }
 #pragma cplusplus reset
 #pragma legacy_struct_alignment reset
-extern const u32 lbl_1_rodata_E3D0[4] ;
 const f32 lbl_1_rodata_E384 = 0.0f;
-extern const f32 lbl_1_rodata_E3E4[1] ;
 #pragma scheduling reset
 
 #pragma opt_propagation reset
-
 
 extern void Traits_SetPopularBatter(void *, s32);
 extern u32 fn_1_DB7DC(void *);

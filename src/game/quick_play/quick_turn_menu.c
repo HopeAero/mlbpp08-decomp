@@ -7,28 +7,9 @@ struct Obj2 {
     virtual void vf0C();
     virtual void vf10(s32);
 };
-struct V516A38 {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-};
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 ProfileTable_GetSideRecord(s32);
-extern "C" s32 ProfileRecord_GetSlot(void);
-extern "C" void ProfileMainMenu_RefreshPrompts(void *);
-extern "C" void *Scene_GetManager(void);
-extern "C" s32 Scene_GetCurrent(void);
-extern "C" s32 Scene_HasCursor(void *, s32);
-extern "C" s32 Scene_LoadCursor(void *, s32, s32);
 extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" void ProfileTable_GetRecord(s32);
-extern "C" s32 ProfileRecord_IsUsed(void);
-extern "C" s32 ProfileTable_GetSelectedRecord(void);
 extern "C" s32 fn_1_5097C4(void *);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
@@ -48,52 +29,15 @@ void Sound_PlayEffect(void *, s32);
 
 s32 Text_GetSeasonText(s32);
 void HelpBox_SetText(void *, s32);
-void __ptmf_scall(void *);
-extern void *ProfileCardList_DestroyLink(void *, int);
-extern s32 ProfileCardList_CountLinks(void *);
-extern void ScrollBar_SetPosition(void *, int, int);
-extern void ProfileMainMenu_PlaceCursor(void *);
-extern int ProfileMainMenu_GetTab(void *);
-extern void *Picture_Create(void *);
-extern const f32 lbl_1_rodata_35FBC;
-extern f32 lbl_1_rodata_35FE0;
-extern f32 lbl_1_rodata_35F4C;
-typedef struct { s32 v[4]; } Rod16_517CC0;
-extern Rod16_517CC0 tabs517CC0;
 #pragma cplusplus on
 struct fn_1_515DA8_obj {
     u8 pad[0x38];
     void (fn_1_515DA8_obj::*pm)();
 };
-struct fn_1_516980_cls {
-    virtual void vf08(s32 a);
-};
 struct fn_1_516448_cls {
     virtual void vf08();
     virtual void vf0C();
     virtual void vf10(s32 a);
-};
-struct fn_1_5185DC_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32 a, f32 b, f32 c);
-    virtual void vf14();
-    virtual void vf18(void *a);
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-};
-struct fn_1_5185DC_obj {
-    u8 pad0[0x2944];
-    void *f2944;
-    u8 pad1[0x2A30 - 0x2948];
-    u8 f2A30[0x2B10 - 0x2A30];
-    s32 f2B10;
-    u8 pad2[0x2B80 - 0x2B14];
-    fn_1_5185DC_cls sub;
-    u8 pad3[0x2C00 - 0x2B84];
-    s32 f2C00;
 };
 struct fn_1_515A6C_cls {
     virtual void vf08();
@@ -102,30 +46,6 @@ struct fn_1_515A6C_cls {
     virtual void vf14();
     virtual void vf18();
     virtual void vf1C(void *a);
-};
-struct fn_1_518790_obj {
-    fn_1_516448_cls base;
-    u8 pad0[0x100 - 4];
-    fn_1_516448_cls sub100;
-    u8 pad1[0x200 - 0x104];
-    fn_1_516448_cls sub200;
-};
-struct fn_1_5184C0_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual s32 vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-};
-struct fn_1_5184C0_obj {
-    u8 pad0[0x2B10];
-    s32 f2B10;
-    u8 pad1[0x2B80 - 0x2B14];
-    fn_1_5184C0_cls sub;
 };
 #pragma cplusplus reset
 extern void UpdateTask_Destroy(void *, int);
@@ -140,16 +60,7 @@ typedef struct { s32 a, b, c; } Unk1443E8;
 extern void *lbl_1_data_1443E8[];
 extern void *lbl_1_data_144400[];
 extern void QuickTurnMenu_CopyStep(void *, Unk1443E8 *);
-extern void ProfileCardList_FreeLink(void *);
-extern unsigned char lbl_1_data_144580[24];
-void *ProfileCardList_CreateEnd(void *);
-void ProfileCardList_InitLink(void *);
-extern u8 lbl_1_data_144550[32];
-void *ProfileCardList_Create(void *);
-void *ProfileCardList_CreateItems(void *);
-extern void Picture_Destroy(void *, int);
 extern void Memory_Delete(void *);
-extern void* gMatchSeasonTotals[];
 s32 CursorFrame_IsBlinking(void *);
 s32 SeasonOwnPartPanel_IsReleased(void *);
 s32 SeasonOwnPartPanel_HasMoved(void *);
@@ -447,14 +358,6 @@ extern "C" void QuickTurnMenu_Build(void *self, void **arg1) {
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
-void ListCursor_InitLine(void *, s32, s32, s32);
-void Match_Start(void);
-void Match_RefreshFielders(void);
-extern u8 *gMatch;
-s32 Text_GetSeasonText(s32);
-void HelpBox_SetText(void *, s32);
-void __ptmf_scall(void *);
 #pragma dont_inline on
 #pragma cplusplus on
 

@@ -13,18 +13,15 @@ extern void *lbl_1_data_65408[];
 extern u8 lbl_1_data_65414[];
 extern void *lbl_1_data_65440[];
 extern s32 Pitch_GetSlotStrength(s32);
-extern void Memory_Delete(void*);
 extern void Panel_SetOuterWidth(void *, f32);
 extern s32 Panel_Init(void *);
 extern void Panel_Destroy(void *, int);
 extern void Pane_SetY(void *, f32);
-extern void *lbl_1_data_65440[];
 extern u8 *gMatch;
 
 extern void *Memory_New(u32);
 #pragma cplusplus on
 extern "C" void Screen_AttachNode(void *, void *);
-
 
 struct P25E {
     char pad0[0x38];
@@ -41,7 +38,6 @@ extern "C" void *Label_Add(void *, void *, void *);
 #pragma use_lmw_stmw reset
 #pragma legacy_struct_alignment reset
 #pragma function_align reset
-
 
 typedef void (P25E::*P25EFn)(int);
 
@@ -108,11 +104,9 @@ extern "C" void MainFlowTask_SetStep(P25E *self, const P25EFn &fn, s32 arg2) {
 
 #pragma cplusplus reset
 
-
 extern s32 lbl_1_bss_EA38[2];
 extern void UpdateTask_Destroy(void *, int);
 extern void UpdateTask_OnMessage(void *, void *);
-
 
 /* Destroys the root game flow task and clears its global singleton pointer. */
 void* MainFlowTask_Destroy(void* arg0, int arg1) {
@@ -172,7 +166,6 @@ extern "C" void fn_1_25EB08(void) {
 }
 
 extern "C" s32 Memory_NewInHeap(s32, s32);
-extern "C" void *Label_Add(void *, void *, void *);
 /* size of the help box, height of a line, and place of its text */
 extern "C" const f32 lbl_1_rodata_20A08[1];
 extern "C" const f32 lbl_1_rodata_20A0C[1];
@@ -243,25 +236,16 @@ extern "C" void *HelpBox_Destroy(void *arg0, int arg1) {
 extern "C" s32 HelpBox_Init(Cls25ED *self);
 extern "C" void HelpBox_ResetWidth(Cls25ED *self);
 extern "C" void Panel_SetSize(void);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Panel_SetInnerSize(void);
 extern "C" void Panel_Draw(void);
 extern "C" void Panel_SetInnerWidth(void);
 extern "C" void Panel_SetOuterHeight(void);
 extern "C" void Panel_SetInnerHeight(void);
 extern "C" void Panel_GetInnerPos(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
-extern "C" void Pane_Update(void);
-extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Pane_ClearChanged(void);
-extern "C" void Pane_EndClip(void);
 extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 extern "C" void Picture_Draw(void);
 extern "C" void UpdateTask_TryCast(void);
-
 
 /* Initializes the nine-slice frame graphics and default size of a help-text box. */
 extern "C" s32 HelpBox_Init(Cls25ED *self) {
@@ -281,7 +265,6 @@ extern "C" void HelpBox_ResetWidth(Cls25ED *self) {
 extern "C" void HelpBox_SetText(Hdr25ED *self, void *arg1) {
     self->o158->vf40();
 }
-
 
 const f32 lbl_1_rodata_20A08[1] = { 486.0f };
 const f32 lbl_1_rodata_20A0C[1] = { 62.0f };
@@ -333,7 +316,6 @@ s32 Pitch_GetSlotStrength(s32 pos) {
     u8 *p = *(u8 **)(gMatch + 0x20000 - 0x6060);
     u32 v;
 
-
     v = (u8)((s32 (*)(void *, u8))Player_GetPitchType)(p, pos);
     if (v == 0x1c) {
         v = p[0xbe];
@@ -363,7 +345,6 @@ s32 Pitch_GetSlotStrength(s32 pos) {
     return v;
 }
 #pragma opt_lifetimes reset
-
 
 #pragma dont_inline on
 

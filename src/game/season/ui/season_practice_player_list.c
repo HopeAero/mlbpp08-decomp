@@ -5,78 +5,11 @@
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
-extern void *SeasonPracticeIconHolder_Access();
 extern void Pane_SetPos(void *, void *);
-extern void Vec_Subtract(f32 *, void *, void *);
-extern void Vec_Divide(f32 *, void *, f32);
-extern void Math_CopyVec4_F118(void *, f32 *);
-extern void Vec_ScaleSelf(f32 *, f32);
-extern s32 lbl_1_data_161C70;
-extern const f32 lbl_1_rodata_443B0;
-extern void *SeasonPracticePitchesPageHolder_Destroy(void *, int);
-extern void *SeasonPracticePitcherPageHolder_Destroy(void *, int);
-extern void *SeasonPracticeFielderPageHolder_Destroy(void *, int);
-extern void SeasonPracticePitcherPage_BuildPitchRows(void *, s32, s32);
-extern void *SeasonPracticePlayerCard_Create(void *);
-extern void SeasonPracticePlayerCard_Init(u8 *, void *);
-extern u8 lbl_1_data_1619B0[];
 extern void *lbl_1_data_161BE8[];
-extern void *lbl_1_data_161BF8[];
-extern void *SeasonPracticeView_GetCamera(void *);
-extern void Camera_SetEye(void *, void *);
-extern void Camera_SetTarget(void *, void *);
-extern void Camera_SetFov(void *, f32);
-extern void *Stadium_Get(void);
-extern void CameraDirector_UseCamera(void *, void *);
-extern void *ScrollList_Create(void *);
-extern void CardEntryList_Create(void *);
-extern void *SeasonAutoPractice_Get(void);
-extern void SeasonAutoPractice_Open(void);
-extern void SeasonAutoPractice_Close(void);
-extern s32 SeasonAutoPractice_Choose(void *, s32, s32);
-extern void *Growth_GetValueKey(s32);
-extern s32 Growth_MirrorPitchForLefty(void *, s32);
-extern void *Player_GetValueByKey(void *, s32);
-extern s32 Growth_GetLevelCost(void *, void *);
-extern void Growth_SetValue(void *, s32, s32);
-extern void *SeasonPracticeManager_GetRecord(void *, u32);
-extern void *gStadium;
-extern const f32 lbl_1_rodata_443A0[];
-extern void Ballpark_IsReady(void *, void *);
-extern void *Scene_GetCamera(void *, s32);
-typedef struct { s32 id; s32 val; } Pair6BE8C0;
-typedef struct { Pair6BE8C0 e[3]; } Tbl6BE8C0;
-int GrowthIndexList_Clear(void *arg0);
-extern u32 Math_LimitTop(s32, s32);
-extern unsigned int lbl_1_data_161E30[3];
-extern void SeasonPracticeKindGrid_Create(void *);
-extern void NodeHolder_InitNull();
-extern void ListCursor_Create(void *);
-extern u8 lbl_1_data_161C98[];
-extern const f32 lbl_1_rodata_44450;
-extern s32 ListCursor_GetIndex(void *);
-extern u32 SeasonPracticeKind_GetPlaces(s32);
 void SeasonPracticeRoster_PickBattingForm(void *arg0, u8 *arg1);
 void SeasonPracticeRoster_PickPitchingForm(void *arg0, u8 *arg1);
 void SeasonPracticeRoster_PickTrait();
-typedef struct { u8 pad[0x10]; u8 a; u8 b; s16 c; } Obj6B7C10;
-extern int GrowthIndexList_FreeBlocks(void *);
-extern int SeasonShopItem_IsOwned(void *);
-extern s32 SeasonPractice_GetGrowthSetId(void *);
-extern void *SeasonPractice_GetGrowthSet(s32);
-extern void GrowthIndexList_Add(void *, void *);
-extern Tbl6BE8C0 lbl_1_rodata_444C0;
-typedef struct { u32 a, b, c; } Pmf6BE45C;
-void SeasonPracticeArrow_StepIdle(void);
-void SeasonPracticeArrow_StepShrink(u8 *);
-void SeasonPracticeArrow_StepWait(u8 *);
-void SeasonPracticeArrow_StepJump(u8 *);
-extern s32 lbl_1_data_161D48[1] ;
-extern f32 lbl_1_data_161D4C;
-extern f32 lbl_1_data_161D50;
-extern f32 lbl_1_data_161D54;
-extern f32 lbl_1_data_161D58;
-extern s32 lbl_1_data_161D5C;
 
 extern void Screen_AttachNodeAt(void);
 extern void ScrollListBase_ClearCustomSteps(void);
@@ -112,14 +45,6 @@ extern void SeasonPracticePlayerList_DestroyFromRoster(u8 *arg0, int arg1);
 extern void *SeasonPracticePlayerRow_Destroy(u8 *arg0, int arg1);
 extern void SeasonPracticePlayerRow_Build(u8 *self);
 extern int SeasonPracticeCamera_Destroy(int arg0, int arg1);
-extern void *SeasonPracticeScrollList_Destroy(void *arg0, s32 arg1);
-extern void SeasonPracticeScrollList_Build(void *arg0);
-extern void SeasonPracticeScrollList_Update(void *arg0);
-extern void SeasonPracticeScrollList_Release(void *arg0);
-extern s32 SeasonPracticeScrollList_GetSelected(u8 *arg0);
-extern s32 *SeasonPracticeBallpark_Destroy(s32 *arg0, s32 arg1);
-extern void SeasonPracticeBallpark_Init(void *arg0);
-extern int SeasonPracticeIconSlide_Destroy(int arg0, int arg1);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
@@ -155,30 +80,8 @@ void *lbl_1_data_161BA8[16] = {
     (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)SeasonPracticePlayerRow_Build
 };
 void *lbl_1_data_161BE8[4] = { 0, 0, (void *)SeasonPracticeCamera_Destroy, 0 };
-extern void *lbl_1_data_161BF8[26];
-extern void *lbl_1_data_161C60[4];
 
-extern s32 lbl_1_data_161C70;
-extern Pmf6BE45C lbl_1_data_161D64;
-extern Pmf6BE45C lbl_1_data_161D70;
-extern Pmf6BE45C lbl_1_data_161D7C;
-extern Pmf6BE45C lbl_1_data_161D88;
-extern Pmf6BE45C lbl_1_data_161D94;
-extern Pmf6BE45C lbl_1_data_161DA0;
-extern Pmf6BE45C lbl_1_data_161DAC;
-extern const f32 lbl_1_rodata_444AC;
-extern const f32 lbl_1_rodata_444A8;
-extern u8 lbl_1_data_161DB8[];
-extern void Pane_SetY(void *, f32);
-extern void Pane_SetScaleY(void *, f32);
-extern void Pane_AddScaleY(void *, f32);
-extern f32 Pane_GetScaleY(void *);
-void SeasonPracticeIconHolder_Init(int *arg0, int arg1);
-void SeasonPracticeMenu_SetMoved(void *arg0, u8 arg1);
-extern s32 SeasonPracticeKind_GetFirstPractice(s32);
-extern s32 SeasonPracticeKind_GetPracticeCount(s32);
 extern void *NodeHolder_Get(void *);
-extern void *SeasonPracticeIcon_New(void *);
 
 #pragma cplusplus on
 extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
@@ -200,27 +103,9 @@ extern void *SeasonPracticeBoard_Create(void *);
 extern void SeasonPracticeBoard_Init(void *);
 void *SeasonPracticePlayerList_Create(void *arg0);
 extern void *lbl_1_data_161B20[];
-extern void *lbl_1_data_161C74[];
-extern void *SeasonPracticeIconSlide_Create(void *arg0);
-extern void fn_1_6BC870(void *arg0);
 extern void Task_Start(void *, void *, s32);
-extern void fn_1_17308(void *);
-typedef struct Node6BA9F0 { void **vtbl;
-struct Node6BA9F0 *next;
-struct Node6BA9F0 *prev; } Node6BA9F0;
-extern u8 lbl_1_data_161880[];
 extern void *Memory_New(u32);
-extern void Pane_Create(void *);
 extern void Screen_AttachNode(void *, void *);
-#pragma cplusplus on
-class VObj6C2B00 {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10(s32);
-};
-#pragma cplusplus reset
-typedef struct Unk6BB504 { struct { u8 pad[0x74]; void (*f74)(void *, void *, void *); } *vt; } Unk6BB504;
 #pragma cplusplus on
 class VObj6BB504 {
 public:
@@ -237,31 +122,13 @@ public:
 class Obj6BD6D0 {
 };
 typedef void (Obj6BD6D0::*Obj6BD6D0Fn)();
-typedef struct Tbl6BD6D0 { Obj6BD6D0Fn e[4]; } Tbl6BD6D0;
-extern Tbl6BD6D0 modes6BD6D0;
 class Obj6B67B0 {
 };
 typedef void (Obj6B67B0::*Obj6B67B0Fn)();
-extern Obj6B67B0Fn lbl_1_data_161A48[2];
 #pragma cplusplus reset
 extern void *lbl_1_data_161AF0[];
-extern unsigned int lbl_1_data_161AB4[4];
-typedef struct { u32 w[8]; } S6B8CF0;
-typedef struct { u16 a; s32 b; s32 c; s32 d; u8 e; u8 f; u16 g; u8 h; u8 i; s32 j; s32 k; } S6B8E04;
 extern void *Memory_NewInHeap(s32, s32);
-void *SeasonPracticeSavedList_CreateLink();
-extern void *SeasonPracticeManager_Get(void);
-extern void SeasonPracticeManager_SetPractice(void *, u16, s32, u8, u8, s32);
-extern void SeasonPracticeRoster_SaveGroups(void *);
-#pragma cplusplus on
-class Obj6B896C {
-public:
-    virtual void v08(); virtual void v0C(); virtual void *vf10();
-    virtual void *vf14();
-};
-#pragma cplusplus reset
 void *SeasonPracticePickList_Init(void *);
-void *SeasonPracticeSavedList_CreateEnd(void *arg0);
 void SeasonPracticeEntryTree_Init(void *arg0);
 void SeasonPracticeEntryMap_Find(int *arg0, void *arg1, void *arg2);
 void SeasonPracticeEntryMap_GetEnd(int *arg0, void *arg1);
@@ -272,9 +139,6 @@ s32 SeasonPracticeEntryTree_Destroy(s32 arg0, int arg1);
 void SeasonPracticeEntryTree_Remove(void *, int);
 void *SeasonPracticeEntryTree_Insert(void *, void *, void *);
 void SeasonPracticeEntryMap_SetPosition(int *, int);
-int SeasonFriendshipChartHolder_Get(int *);
-typedef struct { u8 flag : 1; u8 rest : 7; } Flag6B7614;
-extern unsigned int lbl_1_data_161AA8[3];
 extern void SeasonPracticeEntryList_Clear(void *);
 typedef struct D8008_Node {
     u8 pad0[0x8];
@@ -288,14 +152,6 @@ typedef struct {
     s32 unk4;
     s32 cmp;
 } D8008_Tree;
-typedef struct VObjA { struct { u8 pad[0x10]; void (*f10)(struct VObjA *, s32); } *vt; } VObjA;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
-extern s32 SeasonPracticeMenu_IsKindOpen(void *);
-s32 SeasonPracticeMenu_GetKindCells(u8 *arg0, s32 arg1);
-extern s32 SeasonPracticeMenu_SlideKind(void *, s32);
-extern void SeasonPracticeKindGrid_SetKindOpen(void *, s32);
-extern void SeasonPracticeKindGrid_ReleaseCursor(void *);
 #pragma cplusplus on
 class VObjB {
 public:
@@ -313,25 +169,7 @@ public:
 };
 extern "C" VObjB *CursorFrameHolder_Access(void *);
 extern "C" VObjB *NodeHolder_Access(void *);
-extern "C" VObjB *SeasonFriendshipChartHolder_Access(void *);
 #pragma cplusplus reset
-extern s32 SeasonOptionsTabHolder_Get(void *);
-extern s32 PageArrows_GetIndex(s32);
-extern s32 Input_IsPreviousRepeating(s32);
-extern s32 Input_IsNextRepeating(s32);
-extern void SeasonPracticePlayerCard_ShowTab(void *, s32);
-extern void *PlayerTable_GetById(u16);
-extern void PackedPlayer_GetPlateBack(void);
-extern void PlayerTable_GetSavedName(u16);
-extern void *Player_Create(void *);
-extern void *Player_Destroy(void *, int);
-extern void Player_Unpack(void *, void *);
-extern void SeasonPracticeFielderPage_ShowPlayer(int, void *);
-extern int SeasonPracticeFielderPageHolder_Access(int *);
-extern int SeasonPracticePitcherPageHolder_Access(int *);
-extern int SeasonPracticePitchesPageHolder_Access(int *);
-extern void *memset(void *, int, unsigned long);
-extern u8 lbl_1_data_161E88[];
 #pragma cplusplus on
 class VObjD {
 public:
@@ -344,20 +182,8 @@ public:
 static inline void fn_vcall44(s32 o) { ((VObjD *)o)->f44(); }
 static inline void fn_vcall48(s32 o) { ((VObjD *)o)->f48(); }
 #pragma cplusplus reset
-extern void Pane_SetPosXY(void *, f32, f32);
-extern s32 ListCursor_GetRow(void *);
-extern s32 ListCursor_GetColumn(void *);
-extern void Math_SetPoint(f32 *, f32, f32);
-extern const f32 lbl_1_rodata_44318[];
-extern void SeasonPracticePickList_GetLast(void *, void *);
 extern void *SeasonPracticePickIter_Get(void *);
-extern void GrowthIndexIter_Set(void *, s32, s32);
-extern s32 GrowthIndexList_GetSize(void *);
-extern void NodeHolder_Access_5C1280(void *);
 extern s32 Node_IsVisible();
-extern s32 SeasonPracticeKindGrid_GetKind(void *);
-extern void ListCursor_SetIndex(void *, s32);
-extern void SeasonPracticeKindGrid_Cancel(void *);
 extern void SeasonPracticeGroupRow_Create(void *);
 extern void NodeHolder_Init(void *, int);
 extern void PlayerPlateHolder_Init(void *, int);
@@ -374,22 +200,13 @@ extern void SeasonPracticeGaugeHolder_Init(int *, int);
 extern void SeasonPracticeScrollList_ClearHeaders(void *);
 extern void SeasonPracticeEntryList_GetFirst(void *, void *);
 extern s32 *SeasonPracticeEntryList_GetEntry(void *);
-extern void SeasonPracticeRoster_LeaveGroup(void *, s32);
-extern s32 SeasonPracticeEntryList_IsEmpty(void *);
 extern s32 SeasonPracticeEntry_IsGroupLeader(s32);
 extern void SeasonPracticeScrollList_AddHeader(void *, int);
 extern u32 SeasonPracticeEntryList_GetCount(void *);
-extern s32 *SeasonPracticeEntryList_GetAt(void *, u32);
-extern s32 SeasonPracticeRoster_Unpick(void *, s32);
-extern s32 SeasonPracticeRoster_IsPicked(void *, s32, s32);
-void *SeasonPracticePickIter_Copy(void *arg0, void *arg1);
-void SeasonPracticePickList_RemoveAt(void *, void *, void *);
 void SeasonPracticePickList_Begin(void *arg0, u32 arg1);
 void SeasonPracticePickIter_Next(s32 *arg0);
 int SeasonPracticePickIter_NotEqual(void *arg0, void *arg1);
 void SeasonPracticePickList_End(void *, void *);
-void *SeasonPracticePickIter_Get(void *);
-extern void SeasonPracticeManager_JoinGroup(void *, u8, s32, u32);
 extern void SeasonPracticeEntryList_MoveNext(void *);
 extern void SeasonPracticeEntryList_GetEnd(void *, void *);
 extern s32 SeasonPracticeEntryList_AreDifferent(void *, void *);
@@ -399,16 +216,8 @@ extern void *PlayerPlate_New(void *, s32);
 extern void PlayerPlateHolder_Set(void *, void *);
 extern void *PlayerPlateHolder_Access(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void Pane_SetPos(void *, void *);
-extern void *Window_New(void *);
-extern void WindowHolder_Set(void *, void *);
-extern void *WindowHolder_Access(void *);
-extern void Window_SetImmediateDraw(void *, s32);
-
 
 extern void Picture_Load(void *, s32, s32);
-extern s32 lbl_1_data_161870[12];
-extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Node6BA9F0v {
@@ -417,127 +226,29 @@ public:
     Node6BA9F0v *next;
     Node6BA9F0v *prev;
 };
-class VObj6B53C8 {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-};
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-void *SeasonPracticePage_Create(void *);
-extern void WindowHolder_Init(void *, int);
-extern u8 lbl_1_data_161920[];
-extern void __construct_array();
-
-extern void NumberTextHolder_InitNull();
-extern void NumberTextHolder_Destroy();
-extern void SeasonPracticeGradeHolder_InitNull();
-extern void SeasonPracticeGradeHolder_Destroy();
-extern void SeasonPracticePitchRowHolder_InitNull();
-extern void *SeasonPracticePitchRowHolder_Destroy(void *, int);
-extern void SeasonPracticeArrowHolder_InitNull();
-extern void SeasonPracticeArrowHolder_Destroy();
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void *Picture_AddEmpty(void *);
-extern void *PlayerPlate_New(void *, s32);
-extern void PlayerPlateHolder_Set(void *, void *);
-extern void *PlayerPlateHolder_Access(void *);
-extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void Pane_SetPos(void *, void *);
-extern void *Window_New(void *);
-extern void WindowHolder_Set(void *, void *);
-extern void *WindowHolder_Access(void *);
-extern void Window_SetImmediateDraw(void *, s32);
-#pragma cplusplus on
-extern "C" VObjB *SeasonPracticeArrowHolder_Access(void *);
-#pragma cplusplus reset
-extern void *SeasonPracticePitchRowHolder_Access(void *);
-extern void SeasonPracticePitchRow_HideArrow(void *);
-extern s32 namePlace6B5984[];
-void SeasonPracticePitchRowHolder_Init(int *, int);
-extern s32 SeasonPracticePage_Destroy(s32, int);
-extern void __destroy_arr(void *, void *, s32, s32);
-
-extern void WindowHolder_Destroy(void *, s32);
-extern void SeasonPracticeArrowHolder_Destroy(void);
-extern void SeasonPracticeGradeHolder_Destroy(void);
-extern void NumberTextHolder_Destroy(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
-void *SeasonPracticePitcherPage_Create(void *);
 #pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void SeasonPracticePitchRow_GetFirstPlace(void *);
-extern void SeasonPracticePitchRow_GetSpacing(void *);
-extern void *SeasonPracticePitchRow_New(void *);
-extern void Pane_AddX(void *, f32);
-extern void Pane_AddY(void *, f32);
-#pragma cplusplus on
-extern "C" void SeasonPracticePitchRowHolder_Set(VObjDel44E4D4 **, VObjDel44E4D4 *);
 #pragma opt_lifetimes off
 
 #pragma opt_lifetimes reset
 #pragma cplusplus reset
 
-extern u8 frameTex6B5724[];
-extern void Window_ClearDrawLists(void);
-extern u8 Player_GetThrowingHand(void *);
-extern u16 Player_GetPitchingForm(void *);
 extern int PitchingForm_GetKind(u16);
-extern void Window_AddPicture(void *, s32, s32, s32, s32);
-extern void Window_FlushBatch();
-#pragma cplusplus on
-class V6B5B60 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(void *);
-};
-#pragma cplusplus reset
-typedef struct D1618C0 {
-    u8 pad0[0x18];
-    s32 a[2];
-    s32 b[14];
-    s32 x58;
-    s32 x5C;
-} D1618C0;
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-struct V6B5C2C { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
-struct S6B5C2C { u8 unk_0x0[0xFC]; u32 objs[6]; };
-extern "C" s32 PitchSlot_HasPitch(u8, void *);
-extern "C" void SeasonPracticePitchRow_ShowPitch(void *, u8, void *);
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 #pragma use_lmw_stmw on
@@ -546,52 +257,9 @@ extern "C" void SeasonPracticePitchRow_ShowPitch(void *, u8, void *);
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
 
-extern "C" int fn_1_605788(void);
-extern "C" int Player_GetPitchSpeed(void *);
-extern "C" int Player_GetStamina(void *);
-extern "C" int Player_GetControl(void *);
-extern "C" int Pitch_ClampSpeedKmh(int);
-extern "C" int Pitch_KmhToMph(int);
-extern "C" void *NumberTextHolder_Access(void *);
-extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-extern "C" void *SeasonPracticeGradeHolder_Access(void *);
-extern "C" void GradeIcon_ShowPlayerValue(void *, void *, s32);
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-
-extern "C" void SeasonPracticeArrow_Start(VObjB *);
-
-#pragma cplusplus reset
-
-extern u8 SeasonPracticePitchRow_GetPitchType(void *);
-extern void SeasonPracticePitchRow_StartArrow(void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void *SeasonPracticePitcherPage_Destroy(void *, int);
-extern s32 SeasonPracticePage_Destroy(s32, int);
-extern void Memory_Delete(void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-extern void *SeasonPractice_GetRealPractice(void *, void *);
-extern void SeasonPracticeEntry_SetGroup(void *, s32, s32);
 
 #pragma dont_inline on
 
@@ -605,106 +273,35 @@ extern void SeasonPracticeEntry_SetGroup(void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern void Pane_Create(void*);
-extern u8 lbl_1_data_1619F8[64];
+#pragma dont_inline on
 
-extern void Pane_Destroy(void *, int);
-
-extern void Pane_SetRoot(void *, int);
-
-extern u8 lbl_1_data_161A88[32];
-extern void SeasonOptionsTabHolder_Init(int *, int);
-extern void fn_1_D8974(int *, int);
-extern void SeasonPracticePitchesPageHolder_Init(int *, int);
-extern void SeasonPracticePitcherPageHolder_Init(int *, int);
-extern void SeasonPracticeFielderPageHolder_Init(int *, int);
-extern void SeasonFriendshipChartHolder_Init(int *, int);
-
-extern void *SeasonFriendshipChartHolder_Destroy(void *, s32);
+#pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma dont_inline on
-class V6B65DC { public: virtual void v0(); virtual void v1(); virtual void f10(s32); };
 extern "C" {
-void *TabPanel_New(void *, s32, s32);
-void SeasonOptionsTabHolder_Replace(void *, void *);
-void SeasonHelpArrows_SetButtonPositions(void *, s32, void *);
-void PageArrows_MoveIconsToLayout(void *, s32, void *);
-void TabPanel_SetAllTabTexts(void *, s32, const void *, s32);
-void SeasonHelpArrows_SetButtonPair(void *, s32);
-void *SeasonPracticeFielderPage_New(void *);
-void *SeasonFriendshipChart_New(void *);
-void *Slide_Create(void *);
-void fn_1_D8AA4(void *, void *);
 }
 extern "C" void *Node_AddChild(void *);
 extern "C" void NodeHolder_Set(void *, void *);
-extern "C" void SeasonPracticeFielderPageHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
-extern "C" VObjC *SeasonPracticePitcherPage_New(void *arg0);
-extern "C" void SeasonPracticePitcherPageHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
-extern "C" VObjC *SeasonPracticePitchesPage_New(void *arg0);
-extern "C" void SeasonPracticePitchesPageHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
-extern "C" void SeasonFriendshipChartHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
-extern "C" int SeasonPracticeFielderPageHolder_Get(int* arg0);
-extern "C" int SeasonPracticePitcherPageHolder_Get(int* arg0);
-extern "C" int SeasonPracticePitchesPageHolder_Get(int* arg0);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void SeasonPracticeKindGrid_FreezeCursor(void *);
-#pragma cplusplus on
-class VObj6B68E0 {
-public:
-    virtual s32 v08(); virtual s32 v0C(); virtual s32 v10(); virtual s32 v14();
-    virtual s32 v18(); virtual s32 v1C(); virtual s32 v20(); virtual s32 v24();
-    virtual s32 v28(); virtual s32 v2C();
-};
-extern "C" VObj6B68E0 *fn_1_D8A78(void *);
-class VObj6B69B0 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void v14(s32, f32, f32);
-    virtual void v18(void *);
-    virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28();
-};
 typedef struct Vec6B69B0 { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6B69B0;
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void *NodeHolder_Get(void *);
-extern "C" void Vec_Scale(void *, void *, f32);
-extern "C" void SeasonPracticePlayerCard_RefreshPages(u8 *, s32);
-extern f32 lbl_1_rodata_44324;
 
 #pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void SeasonPracticePitcherPage_BuildPitchRows(void *, s32, s32);
-extern void *SeasonPracticePlayerCard_Create(void *);
-extern void SeasonPracticePlayerCard_Init(u8 *, void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-enum { M0_6B6D78 = 0, M2_6B6D78 = 2 };
-typedef struct { u8 b[0x128]; } V6B6D78;
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -713,63 +310,8 @@ typedef struct { u8 b[0x128]; } V6B6D78;
 
 #pragma dont_inline reset
 
-extern void *GrowthIndexList_GetAt(void *, void *);
-void *GrowthIndexIter_Get();
-
-#pragma cplusplus on
-
 #pragma cplusplus reset
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-int SeasonPracticePitchesPageHolder_Get(int *);
-int SeasonPracticePitcherPageHolder_Get(int *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern int SeasonFriendshipChartHolder_Get(int *);
-extern void *lbl_1_data_161AF0[];
-
-void *SeasonPracticePickList_Create(void *arg0);
-void SeasonPracticeEntry_Create(void *p);
-void *SeasonPracticeSavedList_Create(void *arg0);
-void *SeasonPracticeSavedList_Destroy(void *arg0, int arg1);
-extern void *SeasonPracticeEntryList_Create(void *);
-void SeasonPracticeEntryList_Destroy();
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -777,59 +319,23 @@ void SeasonPracticeEntryList_Destroy();
 void *SeasonPracticePickList_Free(void *, int);
 
 extern void *SeasonPracticeSavedLink_DestroyBase(void *, int);
-extern void SeasonPracticeSavedList_DeleteLink(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern unsigned int lbl_1_data_161AD8[6];
-extern unsigned int lbl_1_data_161AB4[4];
-extern unsigned int lbl_1_data_161AC0[6];
-void SeasonPracticeEntry_Create(void *);
-void *SeasonPracticeSavedList_CreateEnd(void *arg0);
-void SeasonPracticeSavedList_CreateLinkBase(void *arg0);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-void SeasonPracticeSavedList_Clear(void *);
-
-void SeasonPracticeSavedList_Clear(void *);
-void SeasonPracticeSavedList_RemoveLast(void *);
-void SeasonPracticeSavedList_End(void *, void *);
-void SeasonPracticeSavedList_Begin(void *, void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-void SeasonPracticeSavedIter_Set(int* arg0, int arg1);
-
-extern void __destroy_arr(void *, void *, s32, s32);
-extern void *SeasonPracticeSavedList_Destroy(void *, int);
-extern void SeasonPracticeEntryList_Destroy(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma opt_propagation off
-typedef struct { void *node; } It6B7D10;
-typedef struct { u16 x0; u8 p2[2]; s32 x4; u8 p8[8]; u8 x10; u8 x11; u16 x12; } N6B7D10;
-void SeasonPracticeEntryList_MoveNext(); void SeasonPracticeEntryList_SetPlace();
-typedef struct L5D0D0_Node L5D0D0_Node;
+void SeasonPracticeEntryList_MoveNext(); 
 #pragma dont_inline on
-typedef struct { u8 b[0x18]; } L6B7D10;
-typedef struct { u8 p0[8]; L6B7D10 a[12]; L6B7D10 b[12]; } S6B7D10;
 
 #pragma dont_inline reset
 #pragma opt_propagation reset
-
-extern void *SeasonPracticeEntryList_CreateLink(void *, void *);
-extern void SeasonPracticeEntryList_InitPlace(int *, void *);
-typedef struct L5D0D0_Node L5D0D0_Node;
-L5D0D0_Node *SeasonPracticeEntryList_GetNode(void *arg0, L5D0D0_Node **arg1);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -837,13 +343,7 @@ L5D0D0_Node *SeasonPracticeEntryList_GetNode(void *arg0, L5D0D0_Node **arg1);
 #pragma opt_lifetimes off
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-typedef struct { s32 p; } It6B8148;
-void SeasonPracticeEntryList_GetFirst(void *, void *);
 void SeasonPracticeEntryList_MoveNext();
-s32 *SeasonPracticeEntryList_GetEntry(void *);
-int SeasonPracticeEntryList_AreSame();
-void SeasonPracticeEntryList_GetEnd(void *, void *);
-void SeasonPracticeEntryList_Add(void *, void *);
 int SeasonPracticeEntry_GetGroup(void *);
 int SeasonPracticeRoster_CopyPartnerForm();
 typedef struct { u8 pad[8]; u8 l1[12][0x18]; u8 l2[0x2c][0x18]; } S6B8148;
@@ -855,17 +355,11 @@ s32 SeasonPracticeEntry_IsInGroup(void *arg0);
 #pragma dont_inline reset
 #pragma opt_lifetimes reset
 
-extern u32 SeasonPracticeKind_GetPlaces(s32);
-extern void SeasonPracticeEntryList_InitPlace(int *, void *);
-int SeasonPracticeRoster_IsOverLimit(void *arg0, s32 arg1, u32 arg2);
 #pragma dont_inline on
 
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-extern s32 SeasonPracticeSavedList_GetCount(void *);
-extern void *SeasonPracticeSavedIter_Get(void *);
-extern void *SeasonPracticeSavedIter_Next(void *);
 #pragma opt_loop_invariants off
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -874,26 +368,10 @@ extern void *SeasonPracticeSavedIter_Next(void *);
 #pragma use_lmw_stmw reset
 #pragma opt_loop_invariants reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-typedef struct { void *node; } It6B89C4;
-typedef struct { u16 x0; u8 p2[2]; s32 x4; u8 p8[8]; u8 x10; u8 x11; u16 x12; u8 p14[0xC]; } N6B89C4;
-typedef struct { u8 b[0x18]; } L6B89C4;
-typedef struct { u8 b[0x34]; } T6B89C4;
-typedef struct {
-    u8 p0[8]; L6B89C4 a[12]; L6B89C4 b[22]; u8 p338[0x674 - 0x338]; u8 count; u8 p675[3];
-    N6B89C4 e[44]; T6B89C4 t[12];
-} S6B89C4;
 void SeasonPracticeEntryList_MoveNext();
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern unsigned int lbl_1_data_161AC0[6];
-void SeasonPracticeSavedList_CreateLinkBase();
-void *SeasonPracticeSavedList_CreateLink(void *, S6B8CF0);
-void SeasonPracticeEntry_Copy(void *, void *);
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -903,29 +381,21 @@ void SeasonPracticeEntry_Copy(void *, void *);
 
 #pragma pop
 
-void *SeasonPracticeEntryList_CreateLink(void *, void *);
-void SeasonPracticeEntryList_AddFirst(void *arg0, void *arg1);
-
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
-int SeasonPracticePickIter_Equal(void *arg0, void *arg1);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void *SeasonPracticePickIter_Set(void *, int, u32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma scheduling off
 
-int SeasonPracticePickIter_GetIndex(int *);
-s32 *SeasonPracticePickList_At(void *, u32);
-void SeasonPracticePickList_RemoveLast(void *);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 #pragma inline_depth(0)
@@ -936,47 +406,19 @@ void SeasonPracticePickList_RemoveLast(void *);
 
 #pragma scheduling reset
 
-s32 *SeasonPracticePickList_GetAt(void *, u32);
 int Friendship_GetLevel(u16, u16);
 
-s32 SeasonPracticeRoster_Pick(void *arg0, void *arg1);
-
-extern int SeasonPracticePickList_IsEmpty(void *);
-extern void SeasonPracticePickList_GetLast(void *, void *);
-extern int SeasonPracticeFielderPageHolder_Get(int *);
 extern int SeasonPracticePickList_DropLast(void *);
-extern void SeasonPracticePickList_Add(void *, void *);
-typedef struct {
-    int unk0[3];
-    int vals[1];
-} Buf6BAElem;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    int unk14;
-    Buf6BAElem *unk18;
-} Buf6BA;
 
 extern int SeasonPracticePickList_Append();
 extern s32 SeasonPracticeEntry_GetRealPractice(void *);
-extern void SeasonPracticeRoster_LeaveGroup(void *, s32);
-extern s32 SeasonPracticeEntryList_IsEmpty(void *);
 extern s32 SeasonPracticeEntry_IsInGroup(void *);
 s32* SeasonPracticeRoster_GetLastPicked();
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-typedef struct { s32 p; } It6B981C;
-typedef struct { s32 v[5]; } Q6B981C;
-typedef struct { s32 v[2]; } R6B981C;
-typedef struct { s32 v[0x1a]; } B6B981C;
 s32 *SeasonPracticeRoster_GetLastPicked();
 u32 SeasonPracticePickList_GetSize(void *);
-int SeasonPracticeRoster_IsOverLimit(void *arg0, s32 arg1, u32 arg2);
 void *SeasonPracticePickIter_Get(void *);
 void *SeasonPracticeEntryMap_Create(void *arg0);
 void SeasonPracticeEntryMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
@@ -985,49 +427,24 @@ void SeasonPracticePickIter_Next(s32 *arg0);
 void SeasonPracticePickList_End(void *, void *);
 int SeasonPracticePickIter_NotEqual(void *arg0, void *arg1);
 void SeasonPracticePickList_Clear(void *arg0);
-int IdList_Create();
 void SeasonPracticeEntryMap_GetFirst(int *arg0, void *arg1);
 int SeasonPracticeEntryMap_GetNode(int* arg0);
 s32 SeasonPracticeEntry_IsInGroup(void *arg0);
-void SeasonPracticePickList_Add(void *arg0, void *arg1);
 s32 *SeasonPracticeEntryMap_CopyPosition(s32 *arg0, s32 *arg1);
 void SeasonPracticeEntryMap_RemoveAt(u8 *arg0, int *arg1);
 int SeasonPracticeEntry_GetGroup(void *arg0);
-int fn_1_86644();
-int SeasonPracticeEntry_GetGroupPlace(void *p);
-int List_AddPlayerId();
-int *SeasonPracticeEntryMap_MoveNext(int *arg0);
 void SeasonPracticeEntryMap_GetEnd(int *arg0, void *arg1);
 int SeasonPracticeEntryMap_ArePositionsDifferent(void *arg0, void *arg1);
-int IdList_Begin();
-int IdListIter_Get();
 void SeasonPracticeEntryMap_Remove(void *arg0, void *arg1);
-int IdListIter_Next();
-int IdList_End();
-int IdListIter_NotEqual();
 int SeasonPracticeEntryMap_IsEmpty();
-void SeasonPracticePickIter_Assign(void *arg0, void *arg1);
-void SeasonPracticeEntryList_Add();
-extern void SeasonPracticeEntryList_Add();
-void SeasonPracticeRoster_LeaveGroup(void * arg0_, s32 arg1_);
 void SeasonPracticeEntryList_GetFirst(void *, void *);
 s32 *SeasonPracticeEntryList_GetEntry(void *);
-s32 SeasonPracticeRoster_IsPicked(void *arg0, s32 arg1, s32 arg2);
 void SeasonPracticeEntryList_GetEnd(void *, void *);
 s32 SeasonPracticeEntryList_AreDifferent(void *, void *);
-void SeasonPracticeEntryList_CopyPlace(s32 *arg0, s32 *arg1);
-int SeasonPracticeRoster_RefreshFull(void *arg0, s32 arg1, u32 arg2);
-void *SeasonAutoPractice_Get(void);
-s32 SeasonAutoPractice_Choose(void *, s32, s32);
-int SeasonPracticeEntry_SetAutoPractice();
-s32 SeasonPractice_GetKind(s32);
 void SeasonPracticeRoster_PickTrait(void *arg0);
-void SeasonPracticeEntry_ClearAutoPractice(u8 *arg0);
 void SeasonPracticeRoster_PickBattingForm(void *arg0, u8 *arg1);
 void SeasonPracticeRoster_PickPitchingForm(void *arg0, u8 *arg1);
-int IdList_Destroy();
 void *SeasonPracticeEntryMap_Destroy(void *arg0, int arg1);
-typedef struct { u8 pad[8]; u8 l1[12][0x18]; u8 l2[0x2c][0x18]; u8 q[0x18]; } S6B981C;
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
@@ -1040,8 +457,6 @@ const s32 types44328[9] = { 65, 66, 67, 114, 68, 114, 114, 114, 114 };
 int PlayerTable_GetBattingForm(u16);
 int BattingForm_GetKind(u16);
 u8 SeasonPractice_PickBattingForm(void);
-void *SeasonPracticePickIter_Get(void *);
-void SeasonPracticePickList_End(void *, void *);
 void SeasonPracticeEntryList_Clear(void *);
 #pragma dont_inline on
 
@@ -1115,7 +530,6 @@ void SeasonPracticeRoster_Clear(u8 *arg0) {
 }
 
 #pragma scheduling off
-extern u32 SeasonPracticePickList_GetSize(void *);
 void SeasonPracticeRoster_CountPicked(char *arg0) {
     SeasonPracticePickList_GetSize(arg0 + 0x548);
 }
@@ -1137,7 +551,6 @@ int SeasonPracticeRoster_GetFriendshipLevel(void *arg0, u16 *arg1, u16 *arg2) {
     }
     return Friendship_GetLevel(*arg1, *arg2);
 }
-
 
 #pragma dont_inline on
 void SeasonPracticeEntry_StoreTrait(void *arg0, u8 *arg1) { arg1[0x10] = SeasonPracticeEntry_GetRealPractice(arg1) - 0x20; }
@@ -1164,12 +577,6 @@ void SeasonPracticeRoster_SortPartners(void *unused, u16 **arg1) {
         }
     }
 }
-int BattingForm_GetKind(u16);
-int PitchingForm_GetKind(u16);
-int PlayerTable_GetBattingForm(u16);
-int PlayerTable_GetPitchingForm(u16);
-void SeasonPracticeEntryList_GetFirst(void *, void *);
-s32 *SeasonPracticeEntryList_GetEntry(void *);
 u32 SeasonPracticeEntryList_GetCount(void *);
 void SeasonPracticeEntryList_MoveNext();
 s32 SeasonPractice_IsOwnBattingForm();
@@ -1250,7 +657,6 @@ int SeasonPracticeRoster_CopyPartnerForm(u8 *self, u8 *p) {
     }
 }
 #pragma use_lmw_stmw reset
-
 
 #pragma fp_contract off
 /* the chance of the special play: 5 % at 200 points of the skill, 50 % at 250 */
@@ -1784,8 +1190,6 @@ void SeasonPracticeEntryTree_Rebalance(D8008_Tree *tree, D8008_Node *node)
 }
 
 extern s32 SeasonPracticeEntry_GetRealPractice(void *);
-extern void SeasonPracticeRoster_LeaveGroup(void *, s32);
-extern s32 SeasonPracticeEntryList_IsEmpty(void *);
 
 #pragma dont_inline on
 void SeasonPracticeEntryTree_FreeNodes(D8008_Tree *tree, D8008_Node *node)
@@ -2061,7 +1465,6 @@ extern "C" void SeasonPracticePlayerRow_ShowInfo(u8 *arg0, s32 arg1, s32 arg2) {
 extern void PlayerPlate_SetNumberVisible(void *, void *);
 extern void SeasonPracticeGroupRow_SetGroupVisible(void *, s32);
 #pragma cplusplus on
-extern "C" VObjB *PictureHolder_Access(void *);
 extern "C" void SeasonPracticePlayerRow_SetCursorVisible(u8 *, s32);
 extern "C" void SeasonPracticePlayerRow_SetNumberVisible(u8 *arg0, void *arg1) {
     PlayerPlate_SetNumberVisible(PlayerPlateHolder_Access(arg0 + 0xF0), arg1);
@@ -2148,124 +1551,16 @@ void SeasonPracticeCamera_SetCamera(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = arg1;
 }
 
-extern s32 SeasonPractice_GetView(s32);
-extern s32 SeasonPractice_GetKind(s32);
-extern s32 Random_GetBelow(s32);
-void SeasonPracticeCamera_UseView(u8 *arg0, void *arg1);
-extern u8 PackedPlayer_GetBattingSide(void *);
-extern u8 PackedPlayer_GetThrowingHand(void *);
-extern u8 PackedPlayer_GetMainPosition(void *);
-extern const s32 lbl_1_rodata_44378[];
-s32 SeasonPracticeCamera_ShowPractice(u8 *arg0, s32 arg1, void *arg2);
-
-void SeasonPracticeCamera_UseView(u8 *arg0, void *arg1);
-
-void *SeasonPracticeScrollList_Create(void *arg0);
-
-extern void CardEntryList_Destroy(void *, s32);
-extern void ScrollList_Destroy(void *, s32);
-extern void CardEntryList_Add(void *, void *);
-void *SeasonPracticeScrollList_Destroy(void *arg0, s32 arg1);
-
-extern void ScrollList_Build(void *);
-extern void ScrollList_Update(void *);
-extern void fn_1_547984(void *);
-extern void CardEntryList_Clear(void *);
-void SeasonPracticeScrollList_Build(void *arg0);
-
-void SeasonPracticeScrollList_Update(void *arg0);
-
-void SeasonPracticeScrollList_Release(void *arg0);
-
 void SeasonPracticeScrollList_ClearHeaders(void *arg0);
 
-extern s32 ScrollListBase_GetIndex(void *);
-void SeasonPracticeHeaderList_Begin(void *, s32);
-void *SeasonPracticeHeaderIter_Get();
-void SeasonPracticeHeaderIter_Next(s32 *);
-void SeasonPracticeHeaderList_End(void *, void *);
-int SeasonPracticeHeaderIter_NotEqual();
 void SeasonPracticeScrollList_AddHeader(void *arg0, int arg1);
-
-void SeasonPracticeScrollList_LocateCursor(void *self);
-
-int SeasonPracticeHeaderIter_NotEqual(void);
-
-int SeasonPracticeHeaderIter_Equal(void *arg0, void *arg1);
-
-void SeasonPracticeHeaderIter_Set(void *arg0, s32 arg1, s32 arg2);
-void SeasonPracticeHeaderList_Begin(void *arg0, s32 arg1);
-
-void SeasonPracticeHeaderIter_Set(void *arg0, s32 arg1, s32 arg2);
-
-extern void *CardEntryList_FindEntry(void *, void *);
-void *SeasonPracticeHeaderIter_Get();
-void *SeasonPracticeHeaderIter_Get(void *arg0);
-
-void SeasonPracticeHeaderIter_Next(s32 *arg0);
-
-extern s32 CardEntryList_GetCount();
-void SeasonPracticeHeaderList_End(void *, void *);
-void SeasonPracticeHeaderList_End(void *arg0, void *arg1);
-
-extern void SeasonPracticeScrollList_LocateCursor(void *);
-extern s32 ScrollListBase_GetIndex(void *);
-s32 SeasonPracticeScrollList_GetOnHeader(void *arg0);
-int SeasonPracticeScrollList_IsOnHeader(void *arg0, s32 arg1);
-
-s32 SeasonPracticeScrollList_GetPlayerIndex(u8 *arg0);
-
-s32 SeasonPracticeScrollList_GetSelected(u8 *arg0);
-
-s32 *SeasonPracticeBallpark_Destroy(s32 *arg0, s32 arg1);
 
 #pragma dont_inline reset
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-extern void *lbl_1_data_161C60[];
-#pragma cplusplus on
-class VObj6BC5E8 {
-public:
-    virtual void v08();
-    virtual void v0C();
-};
-extern "C" void *SeasonPracticeBallpark_New(void *arg0);
-#pragma cplusplus reset
 #pragma dont_inline on
 
-
-void SeasonPracticeBallpark_Init(void *arg0);
-
-void *SeasonPracticeIconSlide_New(void);
-
-void *SeasonPracticeIconSlide_Create(void *arg0);
-
-int SeasonPracticeIconSlide_Destroy(int arg0, int arg1);
-
-void fn_1_6BC870(void *arg0);
-
-extern void Vec_Subtract(f32 *, void *, void *);
-extern void Vec_Divide(f32 *, void *, f32);
-extern void Math_CopyVec4_F118(void *, f32 *);
-extern void Vec_ScaleSelf(f32 *, f32);
-extern s32 lbl_1_data_161C70;
-extern const f32 lbl_1_rodata_443B0;
-typedef struct Item6BC874 { u8 a[0x10]; f32 b[4]; } Item6BC874;
 typedef struct V6BC874 { f32 v[4]; } __attribute__((aligned(16))) V6BC874;
-typedef struct S6BC874 { s32 x0; s32 x4; u8 pad8[8]; f32 m[33][4]; void *x220; Item6BC874 *x224; u8 x228; u8 x229; u8 x22A; u8 pad22B; s32 x22C; s32 x230; } S6BC874;
-extern const s32 lbl_1_rodata_44378[10];
-extern const f32 lbl_1_rodata_443A0[4];
 
-void SeasonPracticeIconSlide_Start(u8 *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4, s32 arg5);
-u8 SeasonPracticeIconSlide_IsMoving(void *arg0);
-void *SeasonPracticeIconHolder_Access();
-void Pane_SetPos(void *, void *);
-void Pane_AddPos();
-extern s32 lbl_1_data_161C70;
-typedef struct { u8 pad[0x228]; u8 a; u8 c; u8 b; } R6BC9AC;
-void SeasonPracticeIconSlide_Update(void * self_);
-
-extern void * lbl_1_data_161C74[3];
-extern f32 lbl_1_bss_23050[4];

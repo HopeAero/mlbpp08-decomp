@@ -1,7 +1,6 @@
 /* Functions from 0x80055620 to 0x8005B210, found by decomp-toolkit. */
 #include "common.h"
 
-
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
@@ -80,7 +79,6 @@ static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x
 #pragma cplusplus off
 #pragma pop
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -92,13 +90,10 @@ static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x
 #pragma push
 #pragma cplusplus on
 
-
 extern "C" {
-extern u8 *gGraphics;
 }
 
 #pragma pop
-
 
 #pragma fp_contract off
 
@@ -108,11 +103,9 @@ extern u8 *gGraphics;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma push
 #pragma function_align 4
@@ -120,7 +113,6 @@ extern u8 *gGraphics;
 /* numbers i and j (i < j) of a packed list of 16 bit values: runs that share the high byte, repeated values or plain ones */
 
 #pragma pop
-
 
 #pragma push
 #pragma fp_contract off
@@ -130,7 +122,6 @@ extern u8 *gGraphics;
 
 #pragma pop
 
-
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
@@ -139,7 +130,6 @@ extern u8 *gGraphics;
 
 #pragma pop
 
-
 #pragma push
 #pragma inline_depth(1)
 #pragma use_lmw_stmw on
@@ -147,31 +137,25 @@ extern u8 *gGraphics;
 
 #pragma pop
 
-
 #pragma cplusplus on
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma function_align 4
 #pragma function_align reset
 
-
 #pragma use_lmw_stmw on
 #pragma function_align 4
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 struct Sub8005A588 {
@@ -181,7 +165,6 @@ struct Sub8005A588 {
 #pragma cplusplus reset
 typedef struct VT8005A588 { void *pad[5]; void (*f14)(void *); } VT8005A588;
 typedef struct Sub8005A588b { VT8005A588 *vt; } Sub8005A588;
-
 
 extern void *Engine_GetGraphics(void);
 extern void DrawList_Clear(void);
@@ -253,7 +236,6 @@ s32 Display_DrawFrame(char *arg0) {
     Gfx_EndFrame();
     return 1;
 }
-
 
 u8 lbl_80166F20[6336] = {
 #include "assets/lbl_80166F20.inc"

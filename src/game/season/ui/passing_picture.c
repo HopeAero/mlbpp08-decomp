@@ -18,9 +18,7 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-
 extern s32 SeasonTuning_GetValue(s32, s32);
-
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -39,7 +37,6 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma dont_inline on
@@ -50,11 +47,9 @@ extern __declspec(section ".data") u32 gSeasonSettings;
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
@@ -71,18 +66,15 @@ extern __declspec(section ".data") u32 gSeasonSettings;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -92,25 +84,19 @@ extern __declspec(section ".data") u32 gSeasonSettings;
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_propagation off
@@ -122,13 +108,9 @@ extern __declspec(section ".data") u32 gSeasonSettings;
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-#pragma cplusplus  on
 
-#pragma cplusplus reset
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -142,7 +124,6 @@ extern __declspec(section ".data") u32 gSeasonSettings;
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -166,7 +147,6 @@ extern __declspec(section ".data") u32 gSeasonSettings;
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma function_align 4
@@ -195,12 +175,9 @@ extern __declspec(section ".data") u32 gSeasonSettings;
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -225,11 +202,9 @@ extern __declspec(section ".data") u32 gSeasonSettings;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma cplusplus  on
@@ -322,7 +297,6 @@ extern "C" s32 TirednessRules_CalcMatchFatigue(void *self_, void *info_, s32 fla
 
 extern s32 TirednessRules_CalcMatchFatigue(void *, void *, s32);
 
-
 int Math_LimitBottom_5BF798(int a, int b);
 
 int Math_ClampIntInRange_5BF74C(int lo, int hi, int v) {
@@ -346,14 +320,12 @@ int Math_LimitBottom_5BF798(int a, int b) {
 
 const s32 lbl_1_rodata_3CA98[1] = { 100 };
 
-
 #pragma cplusplus on
 #pragma cplusplus on
 
 #pragma fp_contract off
 #pragma fp_contract on
 #pragma cplusplus reset
-
 
 #pragma cplusplus reset
 #pragma cplusplus on

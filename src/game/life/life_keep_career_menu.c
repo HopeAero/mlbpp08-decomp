@@ -1,5 +1,6 @@
 /* Functions from 0x0041893C to 0x00419B04 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern u8 lbl_1_data_134918[68];
 extern u8 lbl_1_data_134958[240];
@@ -33,7 +34,6 @@ extern "C" void Picture_Load(void *, void *, void *);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, void *, void *);
 extern "C" void *CursorFrame_New(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern void *lbl_1_data_134914;
@@ -53,9 +53,6 @@ typedef struct Ptmf {
     s32 unk4;
     void *unk8;
 } Ptmf;
-typedef struct PtmfWords {
-    s32 v[3];
-} PtmfWords;
 typedef struct PtmfTable {
     Ptmf entries[4];
 } PtmfTable;
@@ -91,10 +88,6 @@ typedef struct Obj41893C {
     void **m2C58;
 } Obj41893C;
 #pragma cplusplus on
-class VObj4195DC {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C(); virtual void v10(s32);
-};
 class VObj419544 {
 public:
     virtual void v08(); virtual void v0C();
@@ -256,7 +249,6 @@ void LifeKeepCareerMenu_BuildStep(void *arg0) {
     LifeKeepCareerMenu_SetState(arg0, 0);
 }
 
-void __ptmf_scall(void *, void *);
 #pragma cplusplus on
 /* Runs one frame of the screen to keep a career. */
 extern "C" void LifeKeepCareerMenu_Update(void *arg0) {
@@ -424,8 +416,6 @@ void LifeKeepCareerMenu_UpdateChoice(void * self_) {
 }
 #pragma dont_inline reset
 
-
-
 void *LifePastFile_IsOpen(void);
 s32 LifeAlbumLoader_IsDone(void *);
 u8 fn_1_416E00(void *);
@@ -474,15 +464,6 @@ s32 fn_1_419530(void *arg0) {
 
 extern void *lbl_1_data_134950[2];
 extern const f32 lbl_1_rodata_29FA8[];
-void ListCursor_SetOrientation(void *, s32);
-void fn_1_C7D24(void *, s32);
-void fn_1_C7D2C(void *, s32);
-void ListCursor_SetCount(void *, s32);
-void ListCursor_SetColumns(void *, s32);
-void ListCursor_SetIndex(void *, s32);
-s32 ListCursor_GetIndex(void *);
-s32 YesNoWindow_IsWaiting(void *);
-s32 YesNoWindow_ReadAnswer(void *);
 void CursorFrame_SetStill(void *, s32);
 #pragma dont_inline on
 #pragma cplusplus on
@@ -626,7 +607,6 @@ extern "C" void LifeKeepCareerMenu_BuildCursors(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 const f32 lbl_1_rodata_29F70[2] = { 0.0f, 1.0f };
 

@@ -1,5 +1,6 @@
 /* Functions from 0x00462A08 to 0x004633E8 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObjDel462A08 { virtual ~VObjDel462A08(); };
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -10,7 +11,6 @@ extern void TalkPanel_UpdateOpen(void *);
 extern void InsertPanel_SetStepDone(void *, s32);
 extern void InsertPanel_Update(void);
 
-
 extern void *lbl_1_data_13AB40[];
 extern void TalkPanel_Create(void*);
 extern void TalkPanel_Build(void*);
@@ -19,7 +19,6 @@ extern void Task_Start(void *, void *, s32);
 extern void *Memory_New(u32);
 extern void *TalkPanel_GetContent(void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *SurfBuilder_Create(s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
@@ -33,27 +32,22 @@ extern void *lbl_1_data_13ABA0[];
 typedef struct Unk20_463398 { s32 a; s32 b; s32 c; s32 d; s32 e; } Unk20_463398;
 extern Unk20_463398 lbl_1_rodata_2B580;
 
-
 extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
 extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, int);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline reset
 
 extern void Memory_Delete(void *);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -65,24 +59,15 @@ extern "C" void LifeItemIconHolder_Init(int *, int);
 
 #pragma cplusplus reset
 
-
 void LifeItemIconHolder_Init(int *, int);
 
-extern void TalkPanel_Destroy(void *, int);
-
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 #pragma cplusplus on
@@ -99,10 +84,8 @@ void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma opt_common_subs reset
 
-
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
-
 
 #pragma cplusplus on
 extern "C" void LabelHolder_Set(VObjDel462A08 **arg0, VObjDel462A08 *arg1);
@@ -121,20 +104,16 @@ void ComposedPictureHolder_Set(void *, void *); void *ComposedPictureHolder_Get(
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
 
 #pragma opt_common_subs reset
 
-
 void *LifeItemIconHolder_Access(void *arg0);
-void Pane_SetPosXY(void *, f32, f32);
 #pragma dont_inline on
 #pragma opt_loop_invariants off
 #pragma dont_inline reset
 #pragma opt_loop_invariants reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -143,10 +122,8 @@ void Pane_SetPosXY(void *, f32, f32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void Memory_Delete(void *);
-
 
 #pragma cplusplus reset
 
@@ -288,13 +265,13 @@ public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual s32 v28();
 };
 extern "C" {
-void *Season_GetMode(void); void *SeasonTeamCellHolder_Access(void *); void SeasonTeamCellHolder_Set(void *, void *); void *ComposedPictureHolder_Get(void *); void ComposedPictureHolder_Set(void *, void *);
+void *Season_GetMode(void); void *SeasonTeamCellHolder_Access(void *); void SeasonTeamCellHolder_Set(void *, void *); 
 void *LifeSeason_GetTeamState(void); s32 Life_GetPlayerId(void); s32 Life_GetOldTeamMood(void); s32 Roster_IsPlayerInMajors(u16); void *SeasonTeamCell_New(void *, s32, s32);
-void SeasonTeamCell_SetTeam(void *, void *, s32, s32); void fn_1_71920(void *, void *); void SurfBuilder_AddFromFile(void *, s32, s32);
+void SeasonTeamCell_SetTeam(void *, void *, s32, s32); void SurfBuilder_AddFromFile(void *, s32, s32);
 void LifeMoodPanel_PlaceMark(void *p);
 u8 (LifeSeason_GetTeamMood)(void *arg0);
 void TalkPanel_Build(void *); void *SurfBuilder_Create(s32); void Screen_AttachNode(void *, void *); void *TalkPanel_GetContent(void *);
-void Pane_SetRoot(void *, int); void Picture_SetData(void *, void *); void *SurfBuilder_Build(void *, s32); s16 *Layout_GetPlace(s32, s32); void Pane_SetPosXY(void *, f32, f32);
+ void Picture_SetData(void *, void *); void *SurfBuilder_Build(void *, s32); s16 *Layout_GetPlace(s32, s32); 
 #pragma fp_contract off
 extern void LifeMoodPanel_Build(u8 *self);
 extern void LifeMoodPanel_RequestFiles(void *arg0);
@@ -315,7 +292,6 @@ extern void TalkPanel_HasMorePages(void);
 extern void TalkPanel_NeedsAccept(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
-
 
 /* Builds the panel with the mood of the team: logo, line from 0 to 100 and the mark that moves. */
 void LifeMoodPanel_Build(u8 *self) {
@@ -374,7 +350,6 @@ void LifeMoodPanel_Build(u8 *self) {
 #pragma cplusplus reset
 #pragma fp_contract reset
 
-
 /* Tells the mood of the MLB Life player's team, 0 to 100. */
 u8 LifeSeason_GetTeamMood(void *arg0) {
     return *((u8 *)arg0 + 0x14);
@@ -387,8 +362,6 @@ void LifeMoodPanel_PlaceMark(void *p) {
     Pane_SetPosXY(arg0 + 0x2B0, (f32)*(s16 *)(arg0 + 0x3B8), (f32)*(s16 *)(arg0 + 0x3BA));
 }
 void LifeMoodPanel_PlaceMark(void *p);
-void InsertPanel_SetStepDone(void *, s32);
-void TalkPanel_UpdateOpen(void *);
 #pragma opt_optimizecontrolflow off
 #pragma dont_inline on
 /* Moves the mark from the old mood of the team to the new one. */
@@ -419,19 +392,16 @@ c2:
 #pragma dont_inline reset
 #pragma opt_optimizecontrolflow reset
 
-
 /* Asks for the files the panel with the mood of the team needs. */
 void LifeMoodPanel_RequestFiles(void *arg0) {
     Unk20_463398 s = lbl_1_rodata_2B580;
     InsertPanel_LoadFiles(arg0, &s);
 }
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -441,14 +411,12 @@ void LifeMoodPanel_RequestFiles(void *arg0) {
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" {
-void fn_1_71920(void *, void *);
 }
 #pragma dont_inline off
 #pragma auto_inline off
 #pragma inline_depth(1)
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 void *lbl_1_data_13AB40[24] = {
     0, 0, (void *)LifeEmptyPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update,

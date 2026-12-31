@@ -31,7 +31,6 @@ extern void Model_SetNumber(void *, s32, s32, s32);
 typedef struct Rgba8 { u8 r, g, b, a; } Rgba8;
 typedef struct UnkPal { u8 pad0[4]; Rgba8 *colors; } UnkPal;
 
-
 extern void Memory_Delete(void*);
 typedef struct Link1565BC { void* vt; int pad; struct Link1565BC* prev; struct Link1565BC* next; } Link1565BC;
 typedef struct Obj14A1A8 { u8 pad[0x38]; Link1565BC a; Link1565BC b; } Obj14A1A8;
@@ -46,7 +45,6 @@ extern "C" s32 Look_GetFaceModel(void *);
 extern void* Memory_New(u32);
 extern void* Task_Start(void*, void*, s32);
 
-
 typedef struct Unk1_bss_23118 {
     u8 pad0[0x13A];
     s8 unk13A;
@@ -59,18 +57,14 @@ extern s32 Match_IsLifeMode(void);
 extern void *lbl_1_data_1D95C[];
 extern void *lbl_1_data_1D940[];
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
 
-
 #pragma scheduling on
-
 
 #pragma scheduling on
 
@@ -93,7 +87,6 @@ extern s32 Season_IsAllStarDay(void *);
 #pragma scheduling on
 #pragma scheduling on
 
-
 #pragma scheduling off
 
 #pragma scheduling on
@@ -130,8 +123,6 @@ extern s32 Season_IsAllStarDay(void *);
 
 #pragma scheduling off
 
-extern void UpdateTask_Create(void *);
-
 #pragma scheduling on
 #pragma dont_inline on
 
@@ -162,7 +153,6 @@ extern void UpdateTask_Create(void *);
 #pragma scheduling reset
 
 #pragma scheduling on
-
 
 #pragma scheduling on
 #pragma scheduling reset
@@ -194,11 +184,9 @@ extern void UpdateTask_Create(void *);
 
 #pragma scheduling on
 
-
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
-
 
 #pragma cplusplus on
 #pragma scheduling on
@@ -214,7 +202,6 @@ extern void UpdateTask_Create(void *);
 #pragma scheduling reset
 #pragma cplusplus reset
 
-
 #pragma scheduling reset
 #pragma scheduling on
 #pragma cplusplus on
@@ -222,7 +209,6 @@ extern void UpdateTask_Create(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
@@ -239,7 +225,6 @@ extern void UpdateTask_Create(void *);
 
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
@@ -251,7 +236,6 @@ extern void UpdateTask_Create(void *);
 
 #pragma scheduling on
 #pragma scheduling reset
-
 
 #pragma scheduling reset
 
@@ -265,7 +249,6 @@ extern void UpdateTask_Create(void *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma scheduling reset
 #pragma peephole reset
@@ -281,7 +264,6 @@ extern void UpdateTask_Create(void *);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -290,26 +272,20 @@ extern void UpdateTask_Create(void *);
 
 #pragma scheduling reset
 
-
 #pragma cplusplus on
 extern "C" void Memory_Delete(void *);
-
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
 
-
 #pragma scheduling on
-
 
 #pragma scheduling reset
 
@@ -323,8 +299,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma scheduling reset
 #pragma optimize_for_size reset
-
-extern u8 *gMatch;
 
 #pragma optimize_for_size off
 #pragma optimize_for_size reset
@@ -332,7 +306,6 @@ extern void UpdateTask_Destroy(void *, int);
 
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -341,7 +314,6 @@ extern void UpdateTask_Destroy(void *, int);
 
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -350,13 +322,11 @@ extern void UpdateTask_Destroy(void *, int);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
@@ -395,21 +365,13 @@ extern void UpdateTask_Destroy(void *, int);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -419,16 +381,17 @@ extern void UpdateTask_Destroy(void *, int);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma scheduling on
-
 
 #pragma scheduling reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -481,11 +444,9 @@ extern void UpdateTask_Destroy(void *, int);
 #pragma scheduling reset
 #pragma cplusplus reset
 
-
 #pragma scheduling reset
 
 #pragma scheduling on
-
 
 #pragma dont_inline on
 #pragma scheduling on
@@ -505,14 +466,11 @@ extern void UpdateTask_Destroy(void *, int);
 
 #pragma scheduling reset
 
-
 #pragma scheduling on
 
 #pragma scheduling reset
 
-
 #pragma scheduling on
-
 
 #pragma cplusplus on
 #pragma scheduling on
@@ -540,13 +498,11 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
 #pragma scheduling on
 #pragma fp_contract off
 
 #pragma fp_contract reset
 #pragma scheduling reset
-
 
 /* BatterAnim_RunSwing: retail pools these through jumptable_1_data_1AF48 (+0x5D8 table, +0x778 sources);
    placeholder values until that TU and its .data are split out. */
@@ -565,7 +521,6 @@ extern void Memory_Delete(void *);
 
 #pragma fp_contract off
 
-
 #pragma fp_contract reset
 
 #pragma opt_common_subs off
@@ -578,23 +533,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma scheduling off
-#pragma scheduling 750
-
-#pragma scheduling reset
-#pragma scheduling reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -609,6 +547,19 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma scheduling off
+#pragma scheduling 750
+
+#pragma scheduling reset
+#pragma scheduling reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma scheduling on
 
@@ -616,7 +567,6 @@ extern void Memory_Delete(void *);
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -631,10 +581,8 @@ extern void Memory_Delete(void *);
 
 #pragma scheduling reset
 
-
 #pragma cplusplus on
 #pragma explicit_zero_data on
-
 
 #pragma explicit_zero_data reset
 #pragma cplusplus reset
@@ -653,7 +601,6 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
@@ -663,7 +610,6 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
@@ -672,10 +618,17 @@ extern void Memory_Delete(void *);
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma scheduling on
 
+#pragma cplusplus on
+#pragma explicit_zero_data on
+#pragma explicit_zero_data reset
+#pragma use_lmw_stmw on
+#pragma pool_data on
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma explicit_zero_data on
@@ -686,6 +639,14 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
+#pragma cplusplus on
+#pragma explicit_zero_data on
+#pragma explicit_zero_data reset
+#pragma use_lmw_stmw on
+#pragma pool_data on
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma explicit_zero_data on
@@ -696,7 +657,6 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
@@ -706,7 +666,6 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
@@ -715,27 +674,6 @@ extern void Memory_Delete(void *);
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-
-#pragma cplusplus on
-#pragma explicit_zero_data on
-#pragma explicit_zero_data reset
-#pragma use_lmw_stmw on
-#pragma pool_data on
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-
-#pragma cplusplus on
-#pragma explicit_zero_data on
-#pragma explicit_zero_data reset
-#pragma use_lmw_stmw on
-#pragma pool_data on
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
 
 #pragma scheduling reset
 void* UniformPainter_Get(void);
@@ -743,10 +681,8 @@ extern void* gUniformPainter[];
 /* Gives the painter of the uniforms made in Arrange. */
 void* UniformPainter_Get(void);
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 typedef struct { u8 r, g, b, a; } Col149DA4;
 void UniformPainter_MakeLetterColors(u8 *arg0, s32 arg1);
@@ -814,7 +750,6 @@ typedef struct { s32 v; } C4;
 #pragma dont_inline reset
 #pragma legacy_struct_alignment reset
 
-
 /* Copies a colour. */
 void Math_CopyColor(Rgba8 *__restrict dst, const Rgba8 *__restrict src) {
     dst->r = src->r;
@@ -822,8 +757,6 @@ void Math_CopyColor(Rgba8 *__restrict dst, const Rgba8 *__restrict src) {
     dst->b = src->b;
     dst->a = src->a;
 }
-extern int PaletteCopy_Upload();
-extern int PaletteCopy_SetColor();
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma fp_contract off
@@ -953,7 +886,6 @@ void UniformPainter_MakeNumberColors(u8 *self, s32 idx) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 /* Gets the light tone of one of the 32 colours of made-up uniforms. */
 Rgba8 UniformPainter_GetLightTone(UnkPal *p, s32 i) {
     Rgba8 c;
@@ -998,7 +930,6 @@ Col149DA4 Math_BlendColor(void *self, u8 *c1, s32 start, u8 *c2, s32 cur, s32 en
     return out;
 }
 #pragma fp_contract reset
-
 
 void* PieceLoader_Get(void);
 extern void* gPieceLoader[];
@@ -1116,7 +1047,6 @@ void PieceLoader_AddFace(u8 *arg0, u8 *arg1) {
 #pragma optimize_for_size reset
 extern s32 ModelFiles_FindFreeUniformPair(void *);
 extern void ModelFiles_LoadMenuUniform(void *, s32 *, s16 *);
-extern void Model_LoadUniform(u8 *);
 #pragma optimize_for_size on
 /* Puts a character in the queue to receive his uniform, or dresses him at once if it is ready. */
 void PieceLoader_AddUniform(u8 *arg0, u8 *arg1) {
@@ -1219,8 +1149,6 @@ extern void Model_SetDetail(void*, s32);
 void PieceLoader_StepNone(void) {
 }
 
-extern s32 ModelFiles_IsMenuFaceReady(void *, s16 *);
-extern s32 ModelFiles_IsMenuUniformReady(void *, s16 *);
 #pragma use_lmw_stmw on
 /* Finishes dressing the characters whose files have just arrived. */
 void PieceLoader_Update(u8 *arg0) {
@@ -1236,7 +1164,6 @@ void PieceLoader_Update(u8 *arg0) {
 #pragma use_lmw_stmw reset
 
 extern u8 *Season_GetArrangeRecord(void);
-extern void *Season_GetUserTeam(void);
 extern void *UniformPainter_Get(void);
 extern void *UniformPainter_GetUniform(void *, s32);
 extern void Model_SetUniform(void *, void *);
@@ -1371,7 +1298,6 @@ s32 Look_GetFaceModel(void *arg0) {
     return -1;
 }
 typedef struct { u8 pad0[0xc]; u32 id; u8 pad1[0x18]; u16 x28; u16 pad2; } E14A928;
-extern u8 *gMatch;
 /* Dresses a person of the match: umpires with their suit, players with their team's uniform, and Miis with their
    Mii. */
 void Look_DressForMatch(void *self, u32 id, u8 *data) {
@@ -1438,7 +1364,6 @@ void Look_DressForMatch(void *self, u32 id, u8 *data) {
     }
 }
 
-
 #pragma dont_inline on
 /* Dresses a player with the home uniform of the team the user runs, also if it is a made-up one. */
 void Look_DressForUserTeam(void *arg0, void *arg1) {
@@ -1490,28 +1415,17 @@ void Look_DressForClub(void *arg0, void *arg1, s32 arg2) {
 
 #pragma dont_inline reset
 
-extern void *Season_GetUserTeam(void);
-extern u8 *Season_GetArrangeRecord(void);
 extern void *UniformPainter_Get(void);
 extern void *UniformPainter_GetUniform(void *, s32);
-extern void Model_SetUniform(void *, void *);
-extern u8 Player_GetRecordTeam(void *);
-extern s32 Uniform_FindHomeVariant(s32);
-extern void *Uniform_GetClubUniform(s32, s32);
 extern void Look_ApplyPlayer(void *, void *);
-extern s32 lbl_1_data_1D968[];
 extern u8 Player_GetBatType(void *);
 extern u32 lbl_1_data_1DA08[];
 extern u32 lbl_1_data_1DA70[];
 extern u32 lbl_1_data_1DA90[];
 extern u8 Player_GetGloveColor();
 extern u8 fn_1_76CB4();
-extern void *Season_GetUserTeam(void);
-extern u8 *Season_GetArrangeRecord(void);
 extern void UniformPainter_SetPieces(s32, void *, u8);
 extern void *Arrange_GetSlot(s32);
-extern void *League_GetFirstTeam(void);
-extern void *League_GetSecondTeam(void);
 extern u8 *League_GetTeamSlot(void *);
 extern void UniformPainter_Paint(void *, s32);
 extern u8 Player_GetBatType();
@@ -1538,7 +1452,6 @@ u32 Look_GetCatcherGear(void) {
     return lbl_1_data_1DA90[fn_1_76CB4()];
 }
 
-extern void *lbl_1_data_1DAC8[];
 /* Gets the skin and eyes palette for a skin colour of the player's record. */
 void *Look_GetSkinPalette(s32 arg0) {
     return lbl_1_data_1DAC8[arg0];
@@ -1583,7 +1496,6 @@ void Uniform_BuildForMatch(void) {
         }
     }
 }
-
 
 /* Paints the home uniform of the player's own team in Season. */
 void Uniform_BuildForUserTeam(void) {
@@ -1648,9 +1560,7 @@ extern void Model_SetHairStyle(void *, s32);
 extern void Model_SetBeard(void *, s32);
 extern void Model_SetGlasses(void *, s32);
 extern void Model_SetSkinColor(void *, s32);
-extern void Model_SetFace(void *, s32);
 extern void Model_SetSpecialCharacter(void *, s32);
-extern void Model_SetNumber(void *, s32, s32, s32);
 extern int Model_AreFacesOn(void);
 #pragma use_lmw_stmw on
 typedef struct { s32 pad[0x4C]; s32 t130[12]; s32 t160[16]; s32 t1a0[16]; s32 t1e0[4]; s32 t1f0[16]; s32 t230[64]; } T14B2E4;
@@ -1751,13 +1661,9 @@ void Look_ApplyPlayer(void *self, void *id) {
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
 
-
 extern u8 Player_GetGloveColor(void *);
-extern u32 lbl_1_data_1DA70[];
 extern u8 fn_1_76CB4(void *);
-extern u32 lbl_1_data_1DA90[];
 extern u8 *Look_GetSpecialUniform(s32, s32);
-extern int Model_AreFacesOn(void);
 /* Gets the clothes of the cameraman who films the scenes on the field. */
 u8 *Look_GetCameramanUniform(void) {
     return Look_GetSpecialUniform(6, 0);
@@ -1773,18 +1679,6 @@ s32 Look_GetCameramanFace(void) {
     return 0xF6;
 }
 
-extern void Model_SetAccessory1(void *, s32);
-extern void Model_SetAccessory2(void *, s32);
-extern void Model_SetSkinColor(void *, s32);
-extern void Model_SetHairStyle(void *, s32);
-extern void Model_SetHairColor(void *, s32);
-extern void Model_SetBeard(void *, s32);
-extern void Model_SetBeardColor(void *, s32);
-extern void Model_SetGlasses(void *, s32);
-extern void Model_SetGlassesColor(void *, s32);
-extern void Model_SetEarringSide(void *, s32);
-extern void Model_SetEarringColor(void *, s32);
-extern void Model_SetSpecialCharacter(void *, s32);
 /* Dresses the cameraman who films the scenes on the field: his clothes, his face and no number. */
 void Look_DressCameraman(void *arg0) {
     Model_SetUniform(arg0, Look_GetCameramanUniform());
@@ -1869,7 +1763,6 @@ void Look_ApplyUniform(void *self, u32 id, u8 *data) {
     }
 }
 
-
 /* Takes the shirt, lines, colours and initial chosen for one uniform of an arrange team. */
 void UniformPainter_SetPieces(s32 arg0, void *arg1, u8 arg2) {
     u8 *p = arg1;
@@ -1897,8 +1790,6 @@ s32 lbl_1_data_1D918[1] = { 0 };
 #pragma explicit_zero_data on
 s32 lbl_1_data_1D91C[1] = { 0 };
 #pragma explicit_zero_data reset
-extern s32 lbl_1_data_1D918[1] ;
-extern s32 lbl_1_data_1D91C[1] ;
 void *lbl_1_data_1D920[8] = { 0, 0, 0, (void *)&lbl_1_data_1D918, 0, 0, 0, (void *)&lbl_1_data_1D91C };
 void *lbl_1_data_1D940[7] = {
     0, 0, (void *)PieceLoader_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PieceLoader_RunStep,
@@ -1921,7 +1812,6 @@ s32 lbl_1_data_1DB08[46] = {
     -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 0, 0, 1, 2, 3, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,
     14, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
 };
-
 
 /* Tells which special character a player is, such as those of Success mode. */
 u32 Player_GetSpecialIndex() {
@@ -1993,7 +1883,6 @@ s32 Look_GetGuestTeam(u32 arg0, u8 *arg1) {
     }
     return Player_GetTeam(e->id);
 }
-
 
 /* Creates the scene that shows a single character in a menu. */
 void* CharacterView_Create(void* arg0, s32 arg1, s32 arg2) {

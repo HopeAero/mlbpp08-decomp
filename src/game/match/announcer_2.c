@@ -61,7 +61,6 @@ public:
 };
 #pragma cplusplus reset
 
-
 extern void *Picture_ResolveData(s32, u32);
 
 void Pane_Draw(void *);
@@ -70,17 +69,10 @@ extern "C" void Pane_Draw(void *);
 extern "C" int Memory_NewInHeap(s32, s32);
 extern "C" void Screen_AttachNode(void *, void *);
 
-
 #pragma cplusplus reset
 
 extern void Memory_Delete(void*);
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -89,14 +81,15 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma cplusplus reset
 
 #pragma opt_propagation off
 
-
 #pragma opt_propagation reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -112,7 +105,6 @@ int Memory_NewInHeap(s32, s32);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 
@@ -136,7 +128,6 @@ int Memory_NewInHeap(s32, s32);
 
 #pragma optimize_for_size reset
 
-
 #pragma cplusplus on
 
 #pragma use_lmw_stmw on
@@ -158,9 +149,7 @@ extern "C" void Picture_SetData(void *, void *);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -190,7 +179,6 @@ extern "C" void Picture_SetData(void *, void *);
 #pragma dont_inline reset
 
 extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -202,14 +190,12 @@ extern void Memory_Delete(void *);
 
 void Picture_Create(void *);
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -226,9 +212,7 @@ void Picture_Create(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 extern void Picture_SetData(void *, void *);
 
@@ -236,34 +220,9 @@ extern void Picture_SetData(void *, void *);
 
 #pragma peephole reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-extern void Memory_Delete(void *);
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -271,9 +230,23 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 /* Starts sliding an element in (mode 1) or out (mode 2) from one of the screen's edges. */
 
@@ -295,22 +268,14 @@ extern void Memory_Delete(void *);
 #pragma optimize_for_size off
 #pragma dont_inline on
 
-
-extern void Picture_Destroy(void *, s32);
-
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-extern void *Picture_ResolveData(s32, u32);
-
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -320,40 +285,31 @@ extern void *Picture_ResolveData(s32, u32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 
-
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 #pragma function_align 4
 #pragma function_align reset
 #pragma use_lmw_stmw reset
 
-
 void Screen_AttachNode(void *, void *);
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma opt_strength_reduction off
 
@@ -373,11 +329,9 @@ extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 extern "C" void Picture_Draw(void);
 
-
 #pragma opt_strength_reduction reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
-
 
 extern void *lbl_1_data_61320[];
 extern void Memory_DeleteArray();

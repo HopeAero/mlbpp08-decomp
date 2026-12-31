@@ -1,7 +1,6 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-
 #pragma cplusplus on
 class VObj231524 {
 public:
@@ -9,21 +8,13 @@ public:
 };
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" int Memory_NewInHeap(s32, s32);
-
 
 #pragma cplusplus reset
 
 extern void Memory_Delete(void*);
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -32,14 +23,15 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma cplusplus reset
 
 #pragma opt_propagation off
 
-
 #pragma opt_propagation reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -69,7 +61,6 @@ public:
 
 #pragma optimize_for_size reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -92,7 +83,6 @@ public:
 
 #pragma optimize_for_size reset
 
-
 #pragma cplusplus on
 
 #pragma use_lmw_stmw on
@@ -113,9 +103,7 @@ public:
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -144,8 +132,6 @@ public:
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -154,14 +140,12 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -178,14 +162,11 @@ extern void Memory_Delete(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma peephole off
 
 #pragma peephole reset
-
 
 #pragma dont_inline on
 
@@ -197,26 +178,19 @@ extern void *SlidePieces_DestroyLink(void*, int);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void *ClippedParts_DestroyLink(void*, int);
 
-extern void Memory_Delete(void *);
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -224,9 +198,7 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 /* Starts sliding an element in (mode 1) or out (mode 2) from one of the screen's edges. */
 
@@ -247,7 +219,6 @@ extern void Memory_Delete(void *);
 #pragma opt_strength_reduction on
 #pragma optimize_for_size off
 #pragma dont_inline on
-
 
 extern void ClippedParts_ClearPlace(s32 *);
 extern void ClippedParts_SetPlace(s32 *, s32 *);
@@ -409,7 +380,6 @@ void *AbilityPlate_Create(void *);
 #pragma use_lmw_stmw reset
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 const u8 lbl_1_rodata_1BB78[48] = {
@@ -1147,7 +1117,6 @@ const u8 lbl_1_rodata_1E4D0[88] = {
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -1161,11 +1130,7 @@ extern void *gAnnouncer[];
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
-
-extern void* gAnnouncer[];
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off

@@ -4,34 +4,12 @@
 #include "pair.h"
 typedef struct V68BCEC { s32 x, y, z; } V68BCEC;
 extern void Memory_Delete(void *);
-extern u8 lbl_1_data_15E9B4[12];
-extern u8 lbl_1_data_15E9C0[16];
-typedef struct Link68D8A4 { s32 unk0; s32 unk4; } Link68D8A4;
 #pragma cplusplus on
 class VObj68D8A4 {
 public:
     virtual void vf08(s32);
 };
-struct Holder68D8A4 {
-    void *vtbl;
-    VObj68D8A4 *obj;
-};
-struct Obj68D8A4 {
-    void *vtbl;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    Holder68D8A4 holder;
-    Link68D8A4 *link;
-};
 #pragma cplusplus reset
-extern void Season_AddArrangeTeam(void *, u32, void *);
-extern void ArrangeImport_KeepClub(void *, u32);
-extern void *Season_GetLeagueData(void);
-extern void Season_SetTeamInfo(void *, void *, int, int, int);
-extern void Season_SetArrangeRecord(void *, s32);
-extern int SpringCamp_GetSite_631194(int);
-extern void Season_SetCampSite(int, int);
 void *PitchResultMap_Create(void *);
 void GrowthDetailRowList_Reset(void *);
 void *GrowthDetailRowIter_Get(void *);
@@ -42,31 +20,20 @@ void PlayerRatingDisplay_SetComparisonMarkerVisible(void *, int);
 void PlayerRatingDisplay_StartChange(char *);
 extern void *lbl_1_data_15E660[];
 extern void *lbl_1_data_15E66C[];
-typedef struct Tbl13BF88 { s32 unk0; s32 *unk4; s32 *unk8; s32 unkC; } Tbl13BF88;
 extern void *lbl_1_data_15E760[];
 extern void *lbl_1_data_15E754[];
 extern void *lbl_1_data_15E740[5];
 void *GrowthResultList_Create(void *);
-extern void *gExpansionTeams[];
-typedef struct S69051C { char pad[0x108]; void *u108; f32 u10C; f32 u110; } S69051C;
-typedef struct O68A280Vt { u8 pad[0x10]; void (*vf10)(void *); } O68A280Vt;
-typedef struct O68A280 { O68A280Vt *vt; } O68A280;
 extern void TeamGrowth_Free(void);
 extern void* gTeamGrowth[];
 extern void TeamGrowthBase_Init(void);
 extern u8 Roster_CountMajorsPitchers(s32);
 extern s32 Roster_CountFitFielders(s32);
 s32 Season_GetUserTeam(void);
-void *SeasonHelpTopicList_Free(void *, int);
-void *SeasonHelpTopicList_Create(void *);
-void *SeasonHelpTopicList_Destroy(void *, int);
-void *SeasonHelpRowList_Create(void *);
-void *SeasonHelpRowList_Destroy(void *, int);
 int GrowthDetailRowList_AddBlock(void *);
 void *TeamGrowthBase_Create(void *);
 void *Memory_NewInHeap(s32, s32);
 extern void *lbl_1_data_15E644[3];
-typedef struct S68B46C { s32 v[10]; } S68B46C;
 void GrowthResult_Copy(s32 *arg0, s32 *__restrict arg1);
 extern void PackedPlayer_SetPitchType(void *);
 extern void PackedPlayer_SetPitchLevel(void *, void *, int);
@@ -80,8 +47,6 @@ extern void *lbl_1_data_15E7A0[];
 void *GrowthRowGroupList_Free(void *, int);
 void *Memory_New(s32);
 void Task_Start(void *, void *, int);
-extern u8 lbl_1_data_15E9B4[12];
-extern u8 lbl_1_data_15E9C0[16];
 extern void Memory_Delete(void *);
 #pragma cplusplus on
 class V68E870 {
@@ -103,22 +68,9 @@ struct O68E870 {
 };
 #pragma cplusplus reset
 void *PageScrollList_Create(void *, int);
-int SeasonHelpTopicList_GetCount(int *);
-typedef struct Slot68F { int v; } Slot68F;
-int SeasonHelpRowList_Push();
-int SeasonHelpRowList_Clear(void *);
-void SeasonHelpPanel_Build(void *, void *);
 void *PageScrollList_Destroy(void *, int);
 void *GrowthRowGroupList_Create(void *);
 void *GrowthReviewPage_Create(void *);
-typedef struct O68Vt { u8 pad[0x40]; void (*vf40)(void *, void *); } O68Vt;
-typedef struct O68Obj { O68Vt *vt; } O68Obj;
-extern u32 lbl_1_data_15EF38[];
-void Pane_Destroy(void *, int);
-extern f32 lbl_1_rodata_41970;
-extern f32 lbl_1_rodata_41974[];
-extern void Pane_SetScaleY(void *, f32);
-extern void Pane_Create(void *);
 extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VCls40 {
@@ -141,12 +93,6 @@ public:
     virtual void vf44();
     virtual int vf48(int);
     virtual void vf4C();
-};
-struct O68E848 {
-    char pad0[0xDC];
-    VCls40 *unkDC;
-    char pad1[0x220 - 0xE0];
-    int unk220;
 };
 struct VObj08 {
     virtual void vf08(int);
@@ -174,12 +120,6 @@ void *GrowthResultMap_Destroy(void *, int);
 void *GrowthResultList_Destroy(void *, int);
 void __destroy_arr(void *, void *, int, int);
 void TeamGrowthBase_Destroy(void *, int);
-
-void* SeasonTeamFilter_Init(void*);
-extern void PlayerFilter_Free(void);
-extern void* gPlayerFilter[];
-extern void CleanupList_Add(void *, void (*)(void));
-typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
 
 typedef struct D8008_Node {
     u8 pad0[0x8];
@@ -231,47 +171,13 @@ struct VObj6905E4 {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern void *lbl_1_data_15EF10[10];
-typedef struct Res69032C {
-    void *unk0[3];
-    void *unkC[3];
-    u32 unk18;
-    u32 unk1C;
-    u32 unk20;
-} Res69032C;
-typedef struct Slot69032C {
-    s32 unk0;
-    void **unk4;
-} Slot69032C;
-typedef struct Obj69032C {
-    u8 pad0[0xDC];
-    void *unkDC[3];
-    Slot69032C unkE8[3];
-    void *unk100;
-    void *unk104;
-    void *unk108;
-} Obj69032C;
-extern u8 lbl_1_data_15EF78[16];
-void Picture_Load(void *, s32, void *);
-void Picture_SetPalettes(void *, void *);
-void ClubSetup_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void *memset(void *, int, u32);
-void ArrangeTeam_CreatePlayers(void);
-void fn_1_2CF18(void);
-typedef struct O6905F8 {
-    void *vt;
-    u8 pad4[4];
-    u8 unk8[0x4890];
-} O6905F8;
-
 
 void *PitchResultMap_Clear(void *arg0);
 void PitchResultMap_GetEnd(void *arg0, void *arg1);
 void PitchResultMap_Find(void *arg0, void *arg1, void *arg2);
 void PitchResultTree_Init(void *arg0);
 s32 PitchResultTree_Destroy(s32 arg0, int arg1);
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_15E474[];
 void *PitchResultMap_Destroy(void *arg0, int arg1);
 extern void *lbl_1_data_15E468[];
@@ -304,7 +210,6 @@ int PitchResultMap_ArePositionsDifferent(void);
 extern u8 *gAtBat;
 typedef struct { u8 type; u8 p1; u8 kind; u8 p3[3]; u16 id; u8 p8[8]; } Rec68971C;
 typedef struct { u8 pad[0x34FE0]; Rec68971C rec[300]; } Save68971C;
-typedef struct { u32 pad; struct { u32 v[4]; } m[13]; } Maps68971C;
 #pragma use_lmw_stmw on
 void PitchResults_AddMatch(u8 *self, u8 *data) {
     u32 i;
@@ -345,7 +250,6 @@ void PitchResults_AddMatch(u8 *self, u8 *data) {
     }
 }
 #pragma use_lmw_stmw reset
-
 
 int PitchResultMap_ArePositionsDifferent(void) {
     return !PitchResultMap_ArePositionsEqual();
@@ -419,7 +323,6 @@ void PitchResultTree_Init(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-extern void Memory_Delete(void *);
 s32 PitchResultTree_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         PitchResultTree_Clear((void *)arg0);
@@ -477,7 +380,6 @@ void *PitchResultTree_Insert(void *arg0, void *arg1, void *arg2)
     tree->unk4++;
     return node;
 }
-int NumberTree_IsLess(void *, void *, void *);
 void PitchResultTree_FreeNodes(D8008_Tree *tree, D8008_Node *node);
 void *PitchResultTree_Clear(void *arg0) {
     s32 *p = (s32 *)arg0;
@@ -684,7 +586,6 @@ extern "C" void *TeamGrowth_New(void) {
 #pragma cplusplus reset
 
 void* TeamGrowth_Get(void);
-extern void* gTeamGrowth[];
 #pragma dont_inline on
 void* TeamGrowth_Get(void) { return gTeamGrowth[0]; }
 
@@ -953,7 +854,6 @@ void TeamGrowth_ApplyAbility(u8 *self) {
 }
 #pragma pop
 
-
 void GrowthResult_Init(s32 *, s32, s32, s32);
 int Growth_GetChosenPitchingForm(void *);
 int PackedPlayer_GetPitchingForm(void *);
@@ -1027,14 +927,11 @@ void TeamGrowth_ApplyPitchingForm(void *arg0) {
     ((int (*)(void *, int))GrowthResult_Destroy)(s, -1);
 }
 #pragma opt_common_subs reset
-int List_AddPlayerId(void *, void *);
 s32 PackedPlayer_GetPitchType();
 s32 PlayerTable_IsPitcher();
 s32 PitchSlot_GetForType();
 s32 PitchSlot_GetSecondForType();
-void GrowthResult_Init(s32 *, s32, s32, s32);
 void GrowthResult_Destroy(void);
-s32 GrowthResult_HasSucceeded(void *);
 void GrowthResultList_Add(void *arg0);
 int TeamGrowth_RollChance(void *arg0, int arg1);
 void TeamGrowth_LearnPitch(void *arg0, void *arg1, s32 arg2);
@@ -1124,7 +1021,6 @@ extern void PackedPlayer_SetAptitude(void *, void *, int);
 extern void PackedPlayer_SetPitchType(void *);
 extern void PackedPlayer_SetPitchLevel(void *, void *, int);
 extern void GrowthPanel_Destroy(void *, int);
-extern u8 PackedPlayer_GetMainPosition(void *);
 #pragma opt_common_subs off
 int TeamGrowth_ConvertToPitcher(void *arg0, void *arg1, void *arg2) {
     if (*(s32 *)((char *)arg0 + 0x1EA2C) <= 9) {
@@ -1333,7 +1229,6 @@ extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 void * gTeamGrowth[1];
 
-
 void GrowthResultTree_Rebalance(D8008_Tree *tree, D8008_Node *node)
 {
     typedef struct Link {
@@ -1429,7 +1324,6 @@ void *GrowthResultTree_InitNode(void *arg0, const u16 *arg1, const s32 *arg2, s3
 #pragma use_lmw_stmw reset
 
 extern void *lbl_1_data_15E644[3];
-void GrowthResult_Destroy(void);
 #pragma cplusplus on
 extern "C" void *GrowthResultList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -1521,7 +1415,6 @@ extern "C" void *GrowthDetailPanel_New(void *arg0) {
 }
 
 extern "C" void GrowthPanel_Build(void);
-extern "C" void __ptmf_scall(void *);
 extern "C" void GrowthPanel_Update(void *);
 extern "C" void GrowthDetailPanel_Build(void) {
     GrowthPanel_Build();
@@ -1665,28 +1558,12 @@ void GrowthDetailPanel_ShowRow(u8 *self, void *obj, s32 type, s32 unused, u16 id
 }
 #pragma use_lmw_stmw reset
 
-typedef struct {
-    int unk0[3];
-    int vals[1];
-} Buf68CElem;
-
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkC;
-    int unk10;
-    int unk14;
-    int *unk18;
-} Buf68C;
-
 int GrowthDetailRowList_Append();
 void GrowthDetailRowList_Begin(void *arg0, void *arg1);
 void GrowthDetailRowIter_Copy(void *arg0, void *arg1);
 int GrowthDetailRowList_IsEmpty(void *arg0);
 int GrowthDetailRowIter_NotEqual(void *arg0, void *arg1);
 void GrowthDetailRowList_End(void *, void *);
-void PlayerRatingDisplay_SetComparisonMarkerVisible(void *, int);
 void PlayerRatingDisplay_FinishChange(void *);
 
 #pragma dont_inline on
@@ -1995,11 +1872,7 @@ void *GrowthResultTree_Clear(void *arg0) {
     }
 }
 
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 extern void *GrowthRowGroup_New(void *);
-extern void Layout_LoadPoint(void *, s32, u32);
-extern u32 corners_68D748[6];
-extern u8 lbl_1_data_15E99C[12];
 extern void Pane_SetRoot(void *, s32);
 extern int GrowthRowGroupList_Append();
 void GrowthRowGroupList_Add(void *arg0, void *arg1);
@@ -2352,20 +2225,6 @@ extern "C" void *GrowthRowGroupList_DestroyBlock(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class Item68D994 {
-public:
-    u8 pad[0x24];
-    virtual void vf08(s32);
-};
-struct Obj68D994 {
-    void *vtbl;
-    u8 pad4[0xD8];
-    V68E870 *unkDC;
-    O68E870 list;
-};
-#pragma cplusplus reset
-extern u8 lbl_1_data_15E960[60];
-#pragma cplusplus on
 struct Node68D994 {
     void *vtbl;
     Node68D994 *next;
@@ -2397,12 +2256,7 @@ s32 *GrowthRowGroupList_FindEntry(void *arg0, u32 arg1) {
 #pragma cplusplus on
 extern "C" {
 void Memory_Delete(void *);
-extern u8 lbl_1_data_15E9A8[];
 }
-class Obj68D55C {
-public:
-    virtual ~Obj68D55C();
-};
 
 void *lbl_1_data_15E468[3] = { 0, 0, (void *)PitchResults_Destroy };
 void *lbl_1_data_15E474[3] = { 0, 0, (void *)PitchResultMap_Destroy };

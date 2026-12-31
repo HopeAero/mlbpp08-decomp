@@ -1,7 +1,6 @@
 /* Functions from 0x0020F2C4 to 0x00211CCC of ovl_main. */
 #include "common.h"
 
-
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
 typedef void (*VF214AF8_0)(void *);
@@ -29,12 +28,10 @@ extern s8 lbl_1_bss_B983;
 extern s16 gSuccessBoostCosts[];
 extern void SuccessBoostMenu_ApplyAbility(void *);
 
-
 extern int SurfBuilder_Create(int);
 
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(s32, s32);
-
 
 extern u8 lbl_1_bss_E850[];
 extern u32 SuccessItem_IsOwned(void *, int);
@@ -53,16 +50,13 @@ extern void Player_SetTrajectory(u8 *, u8);
 extern s32 SuccessBoost_CalcMissing(void *);
 extern void SuccessBoostMenu_DrawLetter(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern s8 lbl_1_bss_B978[];
-extern s8 lbl_1_bss_B978[];
 extern void SuccessBoostMenu_DrawGrid(void *arg0);
 extern s8 Player_GetCatcherTrait(void *);
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
 
-
 extern s32 SuccessBoostMenu_GetAbility(void *, s32);
 extern void SuccessBoostMenu_ScrollToAbility(void *, s32);
-
 
 #pragma dont_inline on
 
@@ -74,7 +68,6 @@ extern void SuccessBoostMenu_ScrollToAbility(void *, s32);
 
 #pragma fp_contract off
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -92,13 +85,10 @@ extern void SuccessBoostMenu_ScrollToAbility(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 
@@ -110,72 +100,53 @@ extern void SuccessBoostMenu_ScrollToAbility(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 extern u8 Player_GetMainPosition(void *);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
-
 
 extern "C" u8 Player_GetAptitude(u8 *, s32);
 
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline reset
 
-
 void Player_HasPullHitterTrait(void *arg0, void *arg1);
-
 
 extern s8 Player_HasOppositeFieldTrait(void *arg0);
 extern s8 Player_HasToughOutTrait(void *arg0);
@@ -183,12 +154,9 @@ extern s8 Player_GetInfieldHitTrait(void *arg0);
 extern s8 Player_HasFirstPitchTrait(void *arg0);
 extern s8 Player_HasTableSetterTrait(void *arg0);
 
-
 void Player_HasBarehandTrait(void *arg0, void *arg1);
 
-
 void Player_HasPivotManTrait(void *arg0, void *arg1);
-
 
 extern s8 Player_HasPinchRunnerTrait(void *arg0);
 extern s8 Player_HasDefensiveSubTrait(void *arg0);
@@ -227,7 +195,6 @@ extern s8 Player_HasLaserBeamTrait(void *arg0);
 extern u8 Player_HasHeadfirstSlideTrait(void *arg0);
 extern s8 Player_HasTackleTrait(void *arg0);
 extern s8 Player_HasBlockerTrait(void *arg0);
-
 
 extern s8 Player_GetClutchTrait(void *);
 extern void Player_SetClutchTrait(void *, s8);
@@ -269,11 +236,9 @@ extern void Player_GetRainTrait(void *, void *);
 
 #pragma dont_inline reset
 
-
 void Player_GetDayGameTrait(void *arg0, void *arg1);
 
 void Player_GetRainTrait(void *arg0, void *arg1);
-
 
 #pragma dont_inline on
 
@@ -289,20 +254,15 @@ extern s32 SuccessItem_GetEquippedBonus(void *, s32);
 
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 extern u8 lbl_1_bss_E854[4];
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -322,16 +282,12 @@ extern u8 Player_GetPitchLevel(void *, int);
 extern u8 SuccessBoost_GetPitchType(u32);
 #pragma dont_inline on
 
-
 extern void Player_SetPitchType(void *, s32, s32);
 extern void Player_SetPitchLevel(void *, u32, u32);
 
-
 #pragma cplusplus on
 
-
 extern "C" s32 SuccessBoostMenu_CalcChance(u8 *, s32);
-
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -344,7 +300,6 @@ extern "C" void SuccessBoostMenu_DrawValue(int, int, int, int, int, int);
 #pragma cplusplus reset
 
 s32 SuccessBoost_IsSecondPitch(void *, s32);
-
 
 #pragma cplusplus on
 
@@ -364,7 +319,6 @@ s32 SuccessBoost_IsSecondPitch(void *, s32);
 
 extern "C" s32 SuccessBoost_GetPitchSlot(u32 arg0);
 
-
 #pragma optimization_level reset
 
 #pragma cplusplus reset
@@ -373,23 +327,18 @@ extern "C" s32 SuccessBoost_GetPitchSlot(u32 arg0);
 
 #pragma cplusplus reset
 
-
 #pragma function_align 4
 
 #pragma function_align reset
 
-
 #define D318 ((void (*)(void *, s32, s32, s32, s32, s32))SuccessBoostMenu_DrawLetter)
 #define D4A8 ((void (*)(void *, s32, s32, s32, s32, s32))SuccessBoostMenu_DrawValue)
 
-
 extern s8 lbl_1_bss_B978[];
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 extern "C" {
@@ -398,9 +347,7 @@ s32 SurfBuilder_Build(s32, s32);
 }
 #pragma cplusplus reset
 
-
 extern u8 gSuccessBoostTable[];
-
 
 extern u32 SuccessBoostMenu_IsOffered(u8 *, s32);
 extern void SuccessBoostMenu_SortPages(u8 *);
@@ -722,7 +669,6 @@ extern "C" s32 SuccessBoost_CalcMissing(void *arg0) {
     return r;
 }
 #pragma cplusplus reset
-
 
 extern void SuccessBoostMenu_LoadPitching(u8 *);
 extern void SuccessBoostMenu_LoadBatting(u8 *);
@@ -1544,7 +1490,6 @@ void SuccessBoost_CalcTableCost(void *a, s32 b) {
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-
 #pragma cplusplus on
 extern "C" void SuccessBoost_CalcTableCost(void *, s32);
 /* Works out the cost of learning another position. */
@@ -2010,7 +1955,6 @@ void SuccessBoostMenu_ApplyAbility(void *arg0) {
         break;
     }
 }
-
 
 extern void Player_SetAptitude(void *, u32, u32);
 /* Teaches the trial player another position a little. */

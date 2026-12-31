@@ -43,7 +43,6 @@ typedef void (Obj5DAE4C::*Obj5DAE4CFn)();
 
 extern void Memory_Delete(void *);
 
-extern void Memory_Delete(void *);
 extern const f32 lbl_1_rodata_3D370[];
 extern u32 Engine_GetTick(void);
 extern u8 *gGraphics;
@@ -64,21 +63,16 @@ public:
 };
 #pragma cplusplus reset
 
-
-extern void Memory_Delete(void *);
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma function_align 4
 
 #pragma function_align reset
-
 
 /* New salary from the raise percent: service boosts (Contract_ScaleRaise), rounding
    of the percent, pre-arbitration ceiling, then clamp to 390..30000 and give
@@ -87,11 +81,9 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern s32 lbl_1_data_150420;
 extern s32 lbl_1_data_150424;
@@ -99,7 +91,6 @@ extern s32 lbl_1_data_150424;
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #define A(f) ((s32 (*)(void *))(f))
 #define D0 ((s16)lbl_1_data_150420)
@@ -125,11 +116,9 @@ extern s32 lbl_1_data_150424;
 #undef D0
 #undef D1
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -148,7 +137,6 @@ extern s32 lbl_1_data_150424;
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -174,19 +162,15 @@ extern s32 lbl_1_data_150424;
 #pragma cplusplus reset
 #pragma opt_propagation reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma scheduling off
-
 
 #pragma scheduling reset
 
 #pragma dont_inline on
-
 
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
@@ -204,7 +188,6 @@ extern s32 lbl_1_data_150424;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -214,7 +197,6 @@ extern s32 lbl_1_data_150424;
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma dont_inline reset
-
 
 /* Free-agent market: every player of every team who becomes a free agent
    this winter (Contract_WillBeFreeAgent with 0 years) gets a market row with his
@@ -238,7 +220,6 @@ extern s32 lbl_1_data_150424;
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -247,25 +228,21 @@ extern s32 lbl_1_data_150424;
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma opt_strength_reduction off
 
 #undef self
 #pragma opt_strength_reduction reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -277,23 +254,19 @@ extern s32 lbl_1_data_150424;
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 #define W(i) ((s32 (*)(void *, s32))LeagueBests_GetValue)(self, i)
 #define A ((u32 (*)(s32, s32, u32, s32))PerformanceScore_CalcPoints)
 #define B ((u32 (*)(s32, s32, u32, s32))PerformanceScore_CalcPointsLowerBetter)
-
 
 #pragma opt_propagation off
 #pragma dont_inline on
@@ -301,18 +274,13 @@ u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 #pragma dont_inline reset
 #pragma opt_propagation reset
 
-
 #pragma dont_inline on
-
-
-#pragma dont_inline reset
-extern u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
-
-#pragma dont_inline on
-
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -321,18 +289,13 @@ extern u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 extern s32 LeagueBests_GetValue(s32, s32);
 extern s32 PerformanceScore_CalcPoints(s32, s32, s32, s32);
 
-extern u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
-
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -341,17 +304,14 @@ extern u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 
 #pragma dont_inline reset
 
-
 #pragma inline_depth(0)
 
 #pragma inline_depth(1000)
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -375,7 +335,6 @@ extern u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
@@ -390,7 +349,6 @@ extern u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -400,10 +358,8 @@ extern u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 #pragma use_lmw_stmw reset
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -412,7 +368,6 @@ extern u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -430,7 +385,6 @@ extern u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -442,19 +396,15 @@ extern u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 void FrameBudget_Create(u32 *);
 
-
 extern int FrameBudget_Destroy(int, int);
 
 extern int FrameBudget_Destroy(int, int);
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -463,13 +413,10 @@ extern "C" s32 Season_IsDayInRange(u32 *, u32);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -478,7 +425,6 @@ extern "C" s32 Season_IsDayInRange(u32 *, u32);
 #pragma opt_propagation off
 #pragma opt_propagation reset
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset

@@ -1,12 +1,6 @@
 /* Functions from 0x001795E8 to 0x00181CE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 u8 *Look_GetSpecialUniform(s32 arg0, s32 arg1);
-typedef struct Vec4f {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Vec4f;
 
 static const s32 sFileList0[] = { 0x6A1, 0x685, 0x686, 0x681, 0x684, 0xBF8, 0xBFF, 0xBFD, 0xBFE, 0xC19, 0xF7B, 0 };
 static const s32 sFileList1[] = { 0x6A1, 0x685, 0x686, 0x681, 0x684, 0xBFF, 0xBFD, 0xBFE, 0 };
@@ -18,13 +12,6 @@ static const s32 sFileList6[] = { 0x6A1, 0x685, 0x686, 0x681, 0xBF8, 0xBFD, 0xBF
 static const s32 sFileList7[] = { 0x6A1, 0x685, 0x686, 0x681, 0xBFF, 0xBFD, 0xBFE, 0 };
 static const s32 sFileList8[] = { 0x6A1, 0x685, 0x686, 0x681, 0 };
 
-
-extern s32 PitcherAnim_Start(void *, s32);
-extern void PitcherAnim_Update(void *);
-extern f32 kHalf_12FDC;
-extern f64 sin(f64);
-extern f64 cos(f64);
-extern f32 Vec_GetLength(void *);
 extern void Memory_Delete();
 extern void File_InitRequest(void *);
 extern void File_DestroyRequest();
@@ -34,24 +21,7 @@ void ModelFiles_ReleaseAll(u8 *arg0);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_26DB0[];
-extern f32 kTwo_12FE4[];
-extern f32 kOne_12FD0;
-extern f32 kZero_12FD4;
 extern void *lbl_1_bss_90E0[];
-extern f32 lbl_1_rodata_13140;
-extern u8 *gMatch;
-extern void *MotionFiles_Get(void);
-extern void *MotionFiles_GetPitchingForm(void *, s32);
-extern void PitcherAnim_SetModel(void *, void *, void *);
-extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
-extern void Model_SetPosition(void *, void *);
-extern void Model_SetRotation(void *, void *);
-extern void Anim_SetMoverMirrored(void *, s32);
-extern void Look_DressForMatch(void *, void *, void *);
-extern s32 Look_GetGloveModel(void *);
-extern void Model_SetGloveColor(void *, s32);
-extern void *fn_1_B9BD0(void *);
-extern void Anim_SetHeadTurn(void *, void *);
 static inline void wrap19(f32 *p, f32 *c) {
     if (*p > c[3]) {
         *p = *p - c[0x4A];
@@ -59,73 +29,8 @@ static inline void wrap19(f32 *p, f32 *c) {
         *p = *p + c[0x4A];
     }
 }
-typedef struct Unk78FC {
-    s32 a;
-    s32 b;
-    u8 c;
-    s32 d;
-    s32 e;
-    u8 f;
-    s32 g;
-    f32 h;
-    s32 i;
-} Unk78FC;
-extern void UmpireAnim_Destroy(void *, s32);
-extern void CatcherAnim_Destroy(void *, s32);
-extern void PitcherAnim_Destroy(void *, s32);
-extern void BatterAnim_Destroy(void *, s32);
-extern void PlateUmpireModel_Destroy(void *, s32);
-extern void PlateCatcherModel_Destroy(void *, s32);
-extern void PlatePitcherModel_Destroy(void *, s32);
-extern void PlateBatterModel_Destroy(void *, s32);
-extern void PlateBatterModel_Create(void *);
-extern void PlatePitcherModel_Create(void *);
-extern void PlateCatcherModel_Create(void *);
-extern void PlateUmpireModel_Create(void *);
-extern void BatterAnim_Create(void *);
-extern void PitcherAnim_Create(void *);
-extern void CatcherAnim_Create(void *);
-extern void UmpireAnim_Create(void *);
-extern u8 *gAtBat;
-extern s32 BatterAnim_GetMotion(void *);
-extern s32 PlateGroup_GetDeliveryStage();
-extern f32 Anim_GetControllerFrame(void *);
-extern s32 PitcherAnim_GetMotion(void *);
-extern f32 PitcherAnim_GetReleaseFrame(void *);
-extern s32 PitcherAnim_IsFromStretch(void *);
-extern void PitcherAnim_GetForm(void *);
-extern f32 PitchingForm_GetSetReleaseFrame(void);
-extern f32 PitchingForm_GetReleaseFrame(void);
-extern void BatterAnim_GetForm(void *);
-extern u32 BattingForm_GetFlags(void);
-extern void BatterAnim_SetSeeThrough(void *, s32, s32);
-u8 Match_GetBattingPlayer(void);
-extern u32 lbl_1_bss_9030[32];
-extern u32 lbl_1_bss_90B0[4];
-extern f32 kMinusOne;
-extern f32 lbl_1_rodata_13244;
-extern f32 lbl_1_rodata_1324C;
-extern f32 lbl_1_rodata_13228;
-extern u8 *gAtBat;
-typedef struct Unk7730Owner {
-    u8 pad[0x7730];
-    u8 batterAnim[4];
-} Unk7730Owner;
-void BatterAnim_Start(void *arg0, s32 arg1);
-void BatterAnim_Update(void *arg0);
-f32 PlateGroup_GetSwingHeight(void *arg0);
-f32 PlateGroup_GetSwingSpeed(void *arg0);
-f32 PlateGroup_GetSwingDelay(void *arg0);
-void PlateGroup_StartBunt(Unk7730Owner *arg0);
 
 #pragma fp_contract off
-
-extern f32 kZero_12FD4;
-extern s8 lbl_1_bss_90C0;
-extern Vec4f lbl_1_bss_90D0;
-extern f64 sqrt(f64);
-
-extern void Quat_Slerp(void *, void *, void *, f32);
 
 #pragma peephole reset
 
@@ -133,7 +38,6 @@ extern void Quat_Slerp(void *, void *, void *, f32);
 
 #pragma fp_contract reset
 void* ModelFiles_Get(void);
-extern void* lbl_1_bss_90E0[];
 
 /* Gives the keeper of the files of the characters: pieces, faces and uniforms. */
 void* ModelFiles_Get(void) { return lbl_1_bss_90E0[0]; }
@@ -328,7 +232,6 @@ s32 ModelFiles_CreateMemory(u8 *arg0, s32 arg1, s32 arg2)
 }
 #pragma function_align reset
 
-
 /* Whether the memory of faces and uniforms is taken. */
 u8 ModelFiles_HasMemory(void *arg0) {
     return *(u8 *)((u8 *)arg0 + 5);
@@ -403,13 +306,7 @@ void ModelFiles_LoadPlayerFace(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     (*(s32 ***)((u8 *)arg0 + 0x460))[idx] = arg1;
 }
 
-extern void File_InitRequest(void *);
-extern void FilePool_Create(void *);
-extern void __construct_array(void *, void *, void *, s32, s32);
 extern void File_DestroyRequest(void *);
-extern void *lbl_1_data_26DB0[];
-extern f32 kTwo_12FE4[];
-extern f32 kOne_12FD0;
 /* Whether the face of a player's place is loaded. */
 void *ModelFiles_IsPlayerFaceReady(void *arg0, s32 arg1, s32 arg2) {
     return FilePool_IsReady((u8 *)arg0 + 0x38, arg2 + arg1 * 10);

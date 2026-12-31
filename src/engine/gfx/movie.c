@@ -119,28 +119,21 @@ extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
 
-
 s32 Memory_Free(s32);
 void Gfx_WaitDrawDone(s32);
-
 
 s32 THPPlayer_Play(void);
 s32 THPPlayer_Stop();
 
-
 extern u32 OSGetTick(void);
 
-
 extern s32 Engine_GetGraphics(void);
-
 
 extern struct { u8 unk0[32]; } gMem2Heap;
 
 extern s32 gGraphics;
 
-
 extern void Memory_Delete(void*);
-
 
 #pragma cplusplus on
 #pragma push
@@ -163,14 +156,11 @@ extern "C" void MovieView_Draw(void *arg0);
 #pragma pop
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma push
@@ -181,15 +171,12 @@ void Gfx_SetLighting(void *arg0, s32 arg1);
 s32 Gfx_IsLightingOn(void *arg0);
 #pragma dont_inline reset
 
-
 #pragma schedule twice
 #pragma scheduling reset
-
 
 GfxMtx34 Mtx_Concat3(GfxCamera *, GfxCamera *);
 void GXLoadPosMtxImm(GfxMtx34 *, s32);
 void GXLoadNrmMtxImm3x3(f32 (*)[3], s32);
-
 
 static inline void GfxUpdateView(GfxState *__restrict p) {
     f32 nrm[3][3];
@@ -207,29 +194,22 @@ static inline void GfxUpdateView(GfxState *__restrict p) {
     GXLoadNrmMtxImm3x3(nrm, 0);
 }
 
-
 #define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
 #define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
 
-
 #pragma use_lmw_stmw on
 void Gfx_InitDisplayCopy(void *arg0);
 
-
 #pragma use_lmw_stmw reset
-
 
 void Gfx_WaitDrawDone(s32 arg0);
 
-
 u32 Color_GetBytes(void *);
-
 
 #define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
 #define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
-
 
 #pragma scheduling 603
 #pragma scheduling 750
@@ -241,24 +221,19 @@ u32 Color_GetBytes(void *);
 #pragma ppc_iro_level 1
 #pragma fp_contract off
 
-
 void Gfx_ResetState(GfxState *p);
 #pragma pop
-
 
 #pragma push
 #pragma fp_contract off
 #define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
-
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
 #define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
 
-
 #pragma pop
-
 
 #pragma pop
 #pragma push
@@ -266,24 +241,19 @@ void Gfx_ResetState(GfxState *p);
 #pragma ppc_iro_level 1
 #define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
 
-
 #pragma pop
-
 
 #define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
 #define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*gHomeMenuStates[])();
@@ -304,26 +274,20 @@ extern "C" { s32 Engine_GetGraphics(void); }
 #pragma cplusplus reset
 #pragma pop
 
-
 #pragma pop
-
 
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset
 
-
 s32 Movie_IsAnyPlaying(void);
-
 
 #define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
 /* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
 
-
 #pragma opt_propagation off
 #pragma opt_propagation reset
-
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -332,12 +296,7 @@ s32 Movie_IsAnyPlaying(void);
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
-
-s32 Memory_Free(s32);
-
-
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -350,14 +309,12 @@ s32 Memory_Free(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus reset
 /* End request setup. */
@@ -372,7 +329,6 @@ extern "C" void (PtmfHolder::*lbl_80156014)(s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156050)(s32);
 #pragma cplusplus reset
@@ -380,13 +336,11 @@ extern "C" void (PtmfHolder::*lbl_80156050)(s32);
 extern "C" void (PtmfHolder::*lbl_8015605C)(s32);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156068)(s32);
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156074)(s32);
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156080)(s32);
@@ -409,7 +363,6 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
     (arg0->*arg0->pmf1A0)(1);
 }
 #pragma cplusplus reset
-
 
 void Movie_Create(void *arg0) {
     extern void *gMovie;
@@ -498,7 +451,6 @@ void *Movie_Destroy(void *arg0, s32 arg1) {
 #pragma pop
 #pragma scheduling on
 #pragma scheduling reset
-
 
 BOOL Movie_InitPlayer(void *arg0) {
     s32 THPPlayer_Init(s32);

@@ -55,7 +55,6 @@ struct VObj606088 {
 #pragma cplusplus reset
 #define VCALL(o, off) (*(void (**)(void *, int))((u8 *)*(void **)(o) + (off)))
 
-
 extern void Math_ClearVec4(void *);
 
 #pragma cplusplus on
@@ -68,30 +67,22 @@ typedef void (C5ED744::*PM5ED744)();
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-
 extern void Memory_Delete(void *);
-extern void Math_ClearVec4(void *);
 extern void *Memory_New(u32);
-extern void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma scheduling on
 
 #pragma scheduling reset
 
-
 #pragma cplusplus on
-
 
 #pragma scheduling on
 
 #pragma scheduling reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -106,13 +97,11 @@ extern void Pane_SetRoot(void *, s32);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -128,11 +117,9 @@ extern void *Memory_New(u32);
 
 extern void Memory_Delete(void*);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void *Memory_New(u32);
 
@@ -168,20 +155,17 @@ extern void *Memory_New(u32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 extern void Memory_Delete();
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 #pragma dont_inline off
@@ -191,22 +175,18 @@ extern void Memory_Delete();
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 #pragma inline_depth (smart)
 
 #pragma cplusplus reset
 #pragma inline_depth (0)
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #ifndef OBJ62B680_DEFINED
@@ -214,22 +194,17 @@ extern void Memory_Delete();
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw on
-
 
 extern void Memory_Delete(void *);
 
-
 void Memory_Delete(void *);
-
 
 /* Texture and position ids of StandingsHeading_SetDivision's two pictures: they start their original file's .data. */
 #pragma cplusplus on
@@ -254,7 +229,6 @@ u32 lbl_1_data_154C90[2] = { 0x40028A48, 0x40028A4C };
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void *Memory_New(u32);
 extern "C" void Screen_AttachNode(void *, void *);
@@ -272,19 +246,15 @@ extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline off
 #pragma inline_depth(8)
 
-
 #pragma dont_inline reset
 #pragma inline_depth reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -292,46 +262,36 @@ extern "C" void Picture_Load(void *, s32, s32);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw reset
-
 
 #pragma scheduling off
 
 #pragma scheduling reset
 
-
 #pragma scheduling once
 
 #pragma scheduling reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 /* Raises one ability of a CPU team's player picked by Growth_ImproveCpuTeam. */
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma inline_depth (smart)
@@ -339,14 +299,11 @@ extern "C" void Picture_Load(void *, s32, s32);
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-
 extern void *Memory_New(u32);
-
 
 #pragma dont_inline off
 
 #pragma dont_inline reset
-
 
 /* Weather rolled for a scheduled game at `stadium` (Season_RollDayWeather keeps it in the top 6 flag bits
  * of the schedule entry): 0 none, else 1 (one roll in five) or 2. The chance, out of 15, is
@@ -369,21 +326,17 @@ extern void *Memory_New(u32);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma opt_lifetimes off
 
 #pragma opt_lifetimes reset
-
 
 #pragma dont_inline off
 
@@ -407,13 +360,11 @@ extern void *Memory_New(u32);
 #pragma function_align 4
 #pragma function_align reset
 
-
 #pragma opt_propagation off
 #pragma legacy_struct_alignment on
 
 #pragma legacy_struct_alignment reset
 #pragma opt_propagation reset
-
 
 #pragma opt_propagation off
 #pragma dont_inline off
@@ -422,7 +373,6 @@ extern void *Memory_New(u32);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 #pragma opt_propagation reset
-
 
 #pragma cplusplus on
 
@@ -441,12 +391,10 @@ extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, u32, u32);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
-extern void *lbl_1_data_154C98[];
 extern void *StandingsHelpPrompt_Create(void *);
 void *StandingsHeading_Create(void *arg0);
 #pragma cplusplus on
@@ -513,8 +461,6 @@ extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, void *);
 extern "C" void StandingsHelpPrompt_SetPromptVisible(void *, s32);
 extern "C" void *Picture_Create(void *);
 extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, u32, u32);
-extern "C" s32 Rect_GetWidth(void *);
 extern "C" void StandingsHelpPrompt_UpdatePrompt(void *, f32);
 /* Builds the heading of the standings with its two pictures and its frame. */
 extern "C" void StandingsHeading_Build(u8 *arg0) {
@@ -600,10 +546,8 @@ void *ScheduleMaker_Create(void *arg0);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
@@ -617,14 +561,11 @@ void ScheduleMaker_Init(void *__restrict arg0);
 #pragma opt_common_subs reset
 #pragma opt_lifetimes reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma pool_data on
 #pragma pool_data reset
-
 
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
@@ -632,13 +573,11 @@ void ScheduleMaker_Init(void *__restrict arg0);
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
 
-
 #pragma cplusplus on
 #pragma peephole off
 
 #pragma peephole reset
 #pragma cplusplus reset
-
 
 extern void Screen_AttachNodeAt(void);
 extern void SeasonHelpArrows_PlayTabSound(void);
@@ -659,15 +598,12 @@ extern void Pane_ClearChanged(void);
 extern void Pane_StartClip(void);
 extern void Pane_EndClip(void);
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
-
 
 #pragma opt_optimizecontrolflow off
 void *lbl_1_data_154C98[22] = {
@@ -680,9 +616,7 @@ void *lbl_1_data_154C98[22] = {
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
 
-
 #pragma opt_optimizecontrolflow reset
-
 
 #pragma cplusplus on
 
@@ -690,14 +624,12 @@ void *lbl_1_data_154C98[22] = {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw on
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset

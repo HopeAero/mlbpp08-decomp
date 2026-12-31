@@ -1,5 +1,6 @@
 /* Functions from 0x00573DD0 to 0x0057511C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct E575020 { s16 a; s16 b; };
 #pragma cplusplus reset
@@ -31,7 +32,6 @@ struct O574D20 {
 };
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, s32);
 extern void *Memory_New(u32);
 void *InjuryReportList_Create(void *arg0);
 u8 MatchInjury_RollPlayerFlags(u8);
@@ -81,7 +81,6 @@ struct Obj57477C {
     Row57477C *numbers[11][2];
 };
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_14AA8C[];
 extern void TabbedRowList_Create(void *);
 extern void *memset(void *, int, unsigned long);
@@ -91,9 +90,7 @@ public:
     virtual ~VObj5740D8();
 };
 
-
 #pragma cplusplus reset
-
 
 /* Prepares the injury report list. */
 void *InjuryReportList_Create(void *arg0) {
@@ -214,7 +211,6 @@ extern void *TabbedRowList_GetRow(void *, s32);
 extern void *TabbedRowList_GetPanel(void *);
 extern void TabbedRowList_SetDisplay(void *, void *);
 extern void TabbedRowList_BuildRows(void *, void *);
-extern void Pane_AddY(void *, f32);
 __declspec(section ".rodata") static Starts574280 startIds574280 = { { 0x40020E40, 0x40020E44, 0x40020E48, 0x40020E4C, 0x40020E50 } };
 __declspec(section ".rodata") static Three574280 stepIds574280 = { 0x40020E40, 0x40020E54, 0x40020E58 };
 __declspec(section ".rodata") static Titles574280 titleIds574280 = { { 0x40020F70, 0x40020FB8, 0x40021000, 0x40021048 } };
@@ -315,7 +311,6 @@ void InjuryReportList_BuildRows(S574280 *self, void *arg1) {
 }
 #pragma legacy_struct_alignment reset
 
-
 /* Adds a player’s injury report to the list. */
 void InjuryReportList_AppendReportEntry(void *arg0, void *arg1, s32 arg2) {
     *(void **)((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0xF04) * 8 + 0xE14) = arg1;
@@ -324,9 +319,6 @@ void InjuryReportList_AppendReportEntry(void *arg0, void *arg1, s32 arg2) {
 }
 
 extern int ScrollListBase_GetIndex(void *);
-extern void TabbedRowList_Create(void *);
-extern void *memset(void *, int, unsigned long);
-extern void *lbl_1_data_14AA8C[];
 /* Empties the injury report list. */
 void InjuryReportList_ClearReportEntries(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xF04) = 0;
@@ -458,8 +450,6 @@ extern "C" O574D20 *MatchPlayerRecordCache_DestroyRecordList_5749F0(O574D20 *arg
 }
 #pragma cplusplus reset
 
-extern u8 lbl_1_data_12AD54[12];
-extern void *lbl_1_data_14ABF8[];
 #pragma cplusplus on
 struct Obj574AE0 {
     virtual void vf08(s32);
@@ -625,7 +615,6 @@ u8 MatchInjury_RollPlayerFlags(u8 a_) {
     return 1;
 }
 
-
 static inline void A574(u16 *arg1, void *arg0) { u8 flags = ((u8 *)arg0)[6]; s32 i;
  for (i = 0; i < 4; i++) {
  if (flags & lbl_1_rodata_3A560[i].mask) *arg1 += lbl_1_rodata_3A560[i].add;
@@ -668,7 +657,6 @@ extern "C" s32 MatchInjury_RollCause(const S575020 *const arg0) {
     return 1;
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma legacy_struct_alignment on

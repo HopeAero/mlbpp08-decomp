@@ -14,14 +14,6 @@ extern "C" void LifeFamilyNameMenu_InitStatics(void);
 __declspec(section ".ctors") static void (*const fn_1_425B6C_ctor)(void) = LifeFamilyNameMenu_InitStatics;
 #pragma cplusplus reset
 
-typedef struct {
-    s32 x;
-    s32 y;
-    s32 z;
-} Unk425B6CVec;
-
-extern Unk425B6CVec lbl_1_data_135138[];
-
 #pragma cplusplus on
 extern "C" void LifeFamilyNameMenu_InitStatics(void) {
     g135144.a = s1_135138;

@@ -1,25 +1,5 @@
 /* Functions from 0x005A6190 to 0x005A8B7C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern u8 lbl_1_data_14E00C[12];
-#pragma cplusplus on
-class V5A8A04 {
-public:
-    virtual void vf08(s32);
-};
-struct L5A8A04 { s32 unk0; s32 unk4; };
-struct H5A8A04 {
-    void *vtbl;
-    V5A8A04 *obj;
-};
-struct O5A8A04 {
-    void *vtbl;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    H5A8A04 holder;
-    L5A8A04 *link;
-};
-#pragma cplusplus reset
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -57,9 +37,6 @@ extern void *Pane_Create(void *);
 extern void Screen_AttachNode(void *, void *);
 extern unsigned char lbl_1_data_14DEE0[72];
 extern f32 lbl_1_data_14DEB8[4];
-extern f32 lbl_1_data_14DEB4;
-extern void Pane_SetScaleXY(void *, f32, f32);
-extern int TextWindow_IsInState(void *, int);
 void *SpeechBalloon_Create(void *);
 void *CleanupList_CreateLink(void *, void *);
 #pragma cplusplus on
@@ -81,12 +58,7 @@ struct VObj5A6F90 {
     virtual void vf40();
     virtual int vf44();
 };
-struct fn_1_4072EC_cls {
-    virtual ~fn_1_4072EC_cls();
-};
 #pragma cplusplus reset
-extern void OfficeBalloon_ResetPictures(void *);
-extern u8 lbl_1_data_14E018[12];
 extern void CleanupList_FreeLink(void *);
 void* ModeFormations_GetFirst(void);
 extern void* gModeFormations[];
@@ -515,7 +487,6 @@ void *SpeechBalloon_Create(void *arg0) {
 #pragma cplusplus on
 extern "C" void Pane_Destroy(void *, s32);
 class Obj5A6EB4 { public: virtual void v08(s32); };
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma use_lmw_stmw on
 extern "C" void *SpeechBalloon_Destroy(void *arg0, s32 arg1) {
     long off;

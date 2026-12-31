@@ -249,7 +249,6 @@ void * PitcherRoleMenu_Create(void * self_) {
     return self;
 }
 
-
 /* Sets the four numbers of a rectangle to zero. */
 void Math_ClearRect(f32 *arg0) {
     f32 v = 0.0f;
@@ -626,7 +625,6 @@ extern "C" void PitcherRoleMenu_Build(u8 *self) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 s32 fn_1_205E4(void) { return 0; }
 
 void NumberList_AddLink(void *, void *);
@@ -886,7 +884,6 @@ extern "C" void PitcherRoleMenu_Update(u8 *self)
 #pragma cplusplus  reset
 
 #pragma pop
-
 
 /* Tells whether a window is still opening or closing. */
 s32 Window_IsMoving(void *arg0) {
@@ -1429,7 +1426,6 @@ void PitcherRoleMenu_DrawCard(S223C8 *self) {
     }
 }
 
-
 /* Changes the help line of the pitcher role screen. */
 void PitcherRoleMenu_SetHelp(void *arg0, s32 arg1) {
     Picture_Load((char *)arg0 + 0x2CE0, 0x9D4, sortPictures2110C[arg1]);
@@ -1438,7 +1434,6 @@ void PitcherRoleMenu_SetHelp(void *arg0, s32 arg1) {
     }
 }
 
-extern void Picture_Load(void *, s32, u32);
 extern void *ListCursor_GetIndex(void *);
 #pragma cplusplus on
 /* Chooses the help line for the option or the group under the cursor. */
@@ -1567,7 +1562,6 @@ extern "C" void PitcherRoleMenu_StartScroll(u8 *self) {
 }
 #pragma cplusplus reset
 
-
 /* Draws the group of the cursor over the others. */
 extern "C" void PitcherRoleMenu_SortNodes(Obj22B1C *arg0) {
     s32 i;
@@ -1621,7 +1615,6 @@ void PitcherRoleMenu_CalcGroupPlaces(S22BF4 *self) {
 }
 #pragma use_lmw_stmw reset
 #pragma fp_contract reset
-
 
 /* Takes a pitcher out of the order of the starters. */
 void PitcherRoleMenu_RemoveStarter(void *arg0, s32 arg1) {
@@ -1677,8 +1670,6 @@ typedef struct {
       Str22F44 names[40];
     u16 last[40]; L22F44 l[8];
 } S22F44;
-extern "C" void Traits_CopyFromPlayer(void *, void *);
-extern "C" void Traits_Assign(void *, void *);
 extern "C" void NumberList_ClearLinks(void *);
 extern "C" void NumberList_AddLink(void *, void *);
 extern "C" s32 NumberList_GetCount(void *);
@@ -1885,7 +1876,6 @@ extern "C" void PitcherRoleMenu_KeepRoles(u8 *me) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 int Traits_GetPitcherRole(void *);
 /* Tells the usual job of a pitcher: starter, reliever, closer and so on. */
 u8 Player_GetPitcherRole(void *arg0) {
@@ -1988,7 +1978,6 @@ extern "C" void PitcherRoleMenu_DropPitcher(S23420 *self) {
 #pragma use_lmw_stmw reset
 #pragma pop
 
-
 /* Gives the forty players of the edited team. */
 u8 *PitcherRoleMenu_GetPlayers(void) {
     return (u8 *)Arrange_GetEditedSlot() + 0x7C;
@@ -1999,9 +1988,6 @@ s32 PitcherRoleMenu_GetPlayerCount(void) { return 0x28; }
 
 #pragma cplusplus on
 extern "C" void Roster_ListStarters(void *, u8, void *);
-extern "C" void Traits_CopyFromPlayer(void *, void *);
-extern "C" void Traits_Copy(void *, void *);
-extern "C" void Player_SetTraits(void *, void *);
 extern "C" void *PlayerNumberList_Create(void *);
 extern "C" void *PlayerNumberList_Destroy(void *, int);
 extern "C" int PlayerNumberList_GetCount(int *);
@@ -2052,7 +2038,6 @@ void *PlayerNumberList_Create(void *arg0) {
 }
 
 void *PlayerNumberList_DestroyBase(void *, int);
-extern void Memory_Delete(void*);
 /* Frees a list of player numbers. */
 void *PlayerNumberList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {

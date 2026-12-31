@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
@@ -17,7 +18,6 @@ extern "C" void Screen_Update(void *);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
 extern void Node_SetAlpha(void *, f32);
-
 
 extern void *Scene_GetManager(void);
 extern void *SeasonScreen_Create(void *);
@@ -59,7 +59,6 @@ typedef struct Unk55CDA8 {
 } Unk55CDA8;
 void SeasonScreen_Build(void *);
 void SeasonScreen_RequestCommonFiles(void *);
-void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 void fn_1_230268(void *);
 extern void Screen_Update(void *);
@@ -74,11 +73,8 @@ extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
-void SeasonLayout_GetPicturePosition(void *, void *, s32);
-
 
 extern void SeasonScreen_Destroy(void *, int);
-
 
 #pragma cplusplus on
 
@@ -86,7 +82,6 @@ extern void SeasonScreen_Destroy(void *, int);
 #pragma dont_inline reset
 
 #pragma cplusplus reset
-
 
 void *SeasonAwardsMenu_Create(void *);
 #pragma cplusplus on
@@ -237,7 +232,6 @@ void *SeasonAwardsMenu_Create(void *arg0) {
     return p;
 }
 
-extern void SeasonScreen_Destroy(void *, int);
 /* Cleans up the Season awards screen when it closes. */
 s32 SeasonAwardsMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -268,7 +262,6 @@ extern "C" void SeasonAwardsMenu_Release(u8 *self) {
 #undef D
 }
 #pragma cplusplus reset
-
 
 /* Starts the entrance to the Season awards display. */
 void SeasonAwardsMenu_StartEnter(void *arg0) {
@@ -560,7 +553,6 @@ extern "C" void SeasonAwardsMenu_DrawAwardPage(Screen55D *self, s32 page, f32 al
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 void *AwardEntry_CopyTeamEntry(void *, void *);
 void *SeasonAwardsMenu_CopyAwardDisplayRecord(u8 *dst, u8 *src);
 /* Copies the award winner’s display details. */
@@ -599,7 +591,6 @@ void *SeasonPlayerRecord_Copy(void *__restrict arg0, void *__restrict arg1) {
 }
 #pragma cplusplus on
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *SeasonHelpArrows_New(void *);
 extern "C" void PageArrows_MoveIconsToLayout(void *, s32, s32 *);
 extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);
@@ -728,7 +719,6 @@ extern "C" void SeasonAwardsMenu_BuildAwardPages(Screen55D *self) {
 }
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
-
 
 void *lbl_1_data_148100[78] = {
     0, 0, (void *)SeasonAwardsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,

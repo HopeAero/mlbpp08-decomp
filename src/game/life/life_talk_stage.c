@@ -5,14 +5,7 @@ typedef void (*MenuCallback)(void);
 
 struct Rod2B128 { s32 a; s32 b; s32 c; s32 d; };
 typedef struct { u32 v[3]; } Blk12x;
-#pragma cplusplus on
-class VObj454994 {
-public:
-    virtual void v08(s32);
-};
-#pragma cplusplus reset
 extern void Picture_Destroy(void *, int);
-extern void SeasonScreen_Destroy(void *, int);
 extern void Memory_Delete(void *);
 typedef struct Obj457798 { u8 pad[0x170]; s32 idx; u8 sub[1]; } Obj457798;
 extern MenuCallback lbl_1_data_13A020[];
@@ -55,7 +48,6 @@ typedef struct Unk2B200 {
  u32 unk0;
  u32 unk4;
 } Unk2B200;
-extern const Unk2B200 lbl_1_rodata_2B200;
 
 typedef struct Unk13A2D0 {
  u32 v[3];
@@ -65,7 +57,6 @@ extern MenuCallback lbl_1_data_13A2E8[];
 
 extern MenuCallback lbl_1_data_138DC8[];
 extern void PreMatchMenu_Create(void*);
-extern u8 gLifePhoneFiles[68];
 extern void *lbl_1_data_13A080[];
 extern const u8 lbl_1_rodata_2B160[];
 void *ScriptValue_Read(void *);
@@ -78,9 +69,6 @@ extern void LifeStoryPictureHolder_Init(void *, s32);
 extern MenuCallback lbl_1_data_139F48[];
 void SpeechWindow_Build(void);
 void *Scene_GetManager(void);
-Unk8003E330* SeasonScreen_Create(Unk8003E330*);
-extern void* gLifeCalledContact[];
-extern u8 lbl_1_data_138BE8[240];
 extern void Picture_Create(void *);
 void Scene_SetFiles(void *, void *, s32);
 extern void Screen_SetState(void *, s32);
@@ -96,9 +84,7 @@ extern void VoiceMenu_Open(void *, void *);
 extern void Match_SetMenuSide(s32);
 extern void *LifePreMatchMenu_Create(Unk8003E330 *);
 extern void *Memory_New(u32);
-extern void Picture_Destroy(void *, int);
 extern void InsertPanel_Destroy(void *, int);
-extern void fn_1_E4D1C(void);
 extern void fn_1_5E6E10(void *);
 extern void *Draft_Get(void);
 extern s32 Draft_IsBusy(void *);
@@ -174,117 +160,18 @@ Unk8003E330* LifeMatchResult_Create(Unk8003E330* arg0);
 s32 Life_GetPlayerLeague(void);
 s32 Life_GetPlayerDivision(void);
 extern void fn_1_17308(void *);
-extern void LifeContactPanel_ShowCursor(void *, s32);
-extern void SeasonScreen_Refresh(void *);
 extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void Screen_AddTitleAt(void *, f32, f32, s32, s32);
-extern void LifePhoneMenu_Build(void *);
 extern void SeasonScreen_Build(void *);
-Unk8003E330* LifeTeamSelectMenu_Create(Unk8003E330* arg0);
-extern u8 lbl_1_data_138A98[240];
-extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, int);
-extern void *LifePhoneMenu_Create(void *);
-extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 
-#pragma cplusplus on
-class VObj454778 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(s32);
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28(f32, f32);
-};
-#pragma cplusplus reset
-
-void Screen_Update();
-void LifeTalk_ShowFreeDayCall();
-void LifeContactPanel_SetFaceVisible();
-void LifeContactPanel_SetFollowsCursor();
-s32 LifeContactPanel_AreFacesReady();
-void *LifeContactPanel_GetChosen();
-void *LifeSceneQueue_Get();
-void LifeSceneQueue_Add();
-s32 Season_IsPostseason();
-void *fn_1_62B6A4();
 s32 Season_GetCalendar(void);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
-void Screen_SetState(void *, s32);
-extern void* gLifeCalledContact[];
-void LifePhoneMenu_Update(void *p);
-#pragma cplusplus on
-class Obj45457C {
-public:
-    virtual void f8();
-    virtual void fC();
-    virtual void f10();
-    virtual void f14();
-    virtual void f18();
-    virtual void f1C();
-    virtual void f20();
-    virtual void f24();
-    virtual void f28();
-    virtual void f2C();
-    virtual void f30();
-    virtual void f34();
-    virtual void f38();
-    virtual void f3C();
-    virtual void f40();
-    virtual void f44();
-    virtual void f48();
-    virtual void f4C();
-    virtual void f50();
-    virtual void f54();
-    virtual void f58();
-    virtual void f5C();
-    virtual void f60();
-    virtual void f64();
-    virtual void f68();
-    virtual void f6C();
-    virtual void f70();
-    virtual void f74();
-    virtual void f78();
-    virtual void f7C();
-    virtual void f80();
-    virtual void f84();
-    virtual void f88();
-    virtual void f8C();
-    virtual void f90();
-    virtual void f94();
-    virtual void f98();
-    virtual void f9C();
-    virtual void fA0();
-    virtual void fA4();
-    virtual void fA8();
-    virtual void fAC();
-    virtual void fB0();
-    virtual void fB4();
-    virtual void fB8();
-    virtual void fBC();
-    virtual void fC0(s32 a, s32 b);
-};
-class Sub45457C {
-public:
-    virtual s32 f8(s32 a);
-};
-
-#pragma cplusplus reset
-
 
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" VObj454778 *LifeContactPanel_New(void *, void *, s32);
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Picture_Load(void *, s32, s32);
@@ -298,94 +185,11 @@ extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void* gLifeCalledContact[];
-extern u8 lbl_1_data_138BE8[240];
-extern void Picture_Create(void *);
-extern void SeasonScreen_Init(void *);
-extern s32 Scene_GetPrevious(void *);
-extern void fn_1_E4D1C(void);
-
-extern u8 kIds454B68[68];
-
-extern void SeasonScreen_Build(void *);
-extern void LifeTeamSelectMenu_Build(void *);
-Unk8003E330* LifeVoiceMenu_Create(Unk8003E330*);
-
-void Screen_Update();
-void TeamGrid_MoveUp();
-void TeamGrid_MoveDown();
-void TeamGrid_MoveLeft();
-void TeamGrid_MoveRight();
-s32 TeamGrid_GetTeam(void *, s32);
-void PackedPlayer_SetRecordTeam();
-void LifeTeamSelectMenu_ShowTeam();
-void LifeTeamSelectMenu_ShowDivision(u8 *arg0);
-void *Life_GetNewPlayer(void);
-void Screen_SetState(void *, s32);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
-s32 Input_IsCancelPressed(s32);
-void Input_IsNextTabPressed();
-s32 Input_IsPreviousTabPressed();
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
-void LifeTeamSelectMenu_Update(void *p);
-#pragma cplusplus on
-class Obj454BF0 {
-public:
-    virtual void f8();
-    virtual void fC();
-    virtual void f10();
-    virtual void f14();
-    virtual void f18();
-    virtual void f1C();
-    virtual void f20();
-    virtual void f24();
-    virtual void f28();
-    virtual void f2C();
-    virtual void f30();
-    virtual void f34();
-    virtual void f38();
-    virtual void f3C();
-    virtual void f40();
-    virtual void f44();
-    virtual void f48();
-    virtual void f4C();
-    virtual void f50();
-    virtual void f54();
-    virtual void f58();
-    virtual void f5C();
-    virtual void f60();
-    virtual void f64();
-    virtual void f68();
-    virtual void f6C();
-    virtual void f70();
-    virtual void f74();
-    virtual void f78();
-    virtual void f7C();
-    virtual void f80();
-    virtual void f84();
-    virtual void f88();
-    virtual void f8C();
-    virtual void f90();
-    virtual void f94();
-    virtual void f98();
-    virtual void f9C();
-    virtual void fA0();
-    virtual void fA4();
-    virtual void fA8();
-    virtual void fAC();
-    virtual void fB0();
-    virtual void fB4();
-    virtual s32 fB8(s32);
-    virtual s32 fBC();
-};
-
-#pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -401,19 +205,10 @@ static inline void v444552C8(void *p, s32 a) { ((V4552C8 *)p)->v44(a); }
 
 #pragma pop
 
-
-extern s32 TeamGrid_GetTeam(void *, s32);
-extern s32 gLifeTeamSelectDivisionPictures[];
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
-extern u8 lbl_1_data_138CD8[240];
-extern Unk8003E330* SeasonScreen_Create(Unk8003E330*);
-
-extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 #pragma scheduling off
 #pragma scheduling 750
 
@@ -567,7 +362,6 @@ void* LifeOrderMenu_Create(void* arg0) {
 }
 
 extern void OrderMenu_Destroy(void*, int);
-extern void Memory_Delete(void*);
 #pragma scheduling on
 /* Deletes the line-up screen of MLB Life and what it holds. */
 void *LifeOrderMenu_Destroy(void *arg0, int arg1) {
@@ -674,7 +468,6 @@ s32 LifeMatchEnd_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern s32 Season_GetCalendar(void);
 extern void *Season_GetToday(void);
 extern void GameSummary_Init(void);
 extern s32 Season_GetUserTeam(void);
@@ -1546,7 +1339,6 @@ void LifeTalkStage_ShowCharacter(void *self_) {
     ((s32 (*)())InsertPanel_SetStepDone)(self, 1);
 }
 
-
 extern s32 LifePlacePicture_GetFile(s32);
 extern s32 LifeStoryPicture_GetFile(s32);
 /* Asks for the pictures of the place and the face of a talk. */
@@ -1726,7 +1518,6 @@ extern void *LifeCutIn_New(void);
 extern void LifeCutInHolder_Set(void *, void *);
 extern void LifeCutIn_Start(void *);
 extern void LifeCutIn_SetSpeed(void *, s32);
-extern void *Layout_GetPlace(s32, void *);
 extern void *lbl_1_data_139FA8[];
 /* Puts the short animated picture of a talk in its place and starts it. */
 void LifeCutInPanel_Build(Obj457798 *arg0) {
@@ -1981,14 +1772,9 @@ int LifeOffer_GetSalary(int* arg0) { return arg0[1]; }
 int LifeOffer_GetBaseSalary(int* arg0) { return *arg0; }
 
 u32 LifeSeason_GetOakley(void);
-void *LifeContactBook_Get(void);
 void *fn_1_483C3C(void *, u16);
 u8 LifeContact_GetTrust(void *);
-void *LifePhoneMenu_GetCalled(void);
-u32 LifeContact_GetPersonId(void *);
-u32 Life_IsDating(u32);
 u32 *LifePerson_GetBirthDate(u16);
-s32 Season_GetCalendar(void);
 u32 Season_GetMonth(s32);
 u32 Season_GetDayOfMonth(s32);
 /* Tells how close Oakley is to the MLB Life player. */
@@ -2031,8 +1817,6 @@ u8 LifeTalkChoice_CanPropose(void) {
 }
 
 #pragma dont_inline reset
-void* LifePhoneMenu_GetCalled(void);
-u32 LifeContact_GetPersonId(void *);
 s32 Random_GetRange(s32, s32);
 void LifeTalk_SetOutcome(u32 arg0);
 #pragma dont_inline on
@@ -2081,7 +1865,6 @@ end:
 #pragma opt_optimizecontrolflow reset
 #pragma dont_inline reset
 
-
 int fn_1_4580C0(void) { return 1; }
 
 /* Tells a talk of MLB Life if the player is in the majors. */
@@ -2110,10 +1893,7 @@ u8 LifeTalkChoice_GetAllStarWinner(void) {
     return r;
 }
 
-extern s32 Life_GetSpouse(void);
 extern s32 Life_GetFiancee(void);
-extern s32 Random_GetRange(s32, s32);
-extern void InsertPanel_Create(void *);
 /* Tells if the MLB Life player has neither wife nor fiancee. */
 BOOL Life_IsSingle(void) {
     if (Life_GetSpouse() == 0 && Life_GetFiancee() == 0) {
@@ -2233,8 +2013,6 @@ void *LifeOfferPanel_Destroy(u8 *arg0, int arg1) {
 }
 
 extern void *LifeOfferPanel_Create(void *, void *, void *);
-extern void Picture_Destroy(void *, int);
-extern void InsertPanel_Destroy(void *, int);
 /* Creates the panel with a contract offer of MLB Life. */
 void *LifeOfferPanel_New(void *arg0, void *arg1, void *arg2) {
     void *p = Memory_New(0x6C0);
@@ -2275,7 +2053,6 @@ extern "C" u8 LifeOffer_GetYears(u8 *arg0);
 extern "C" u16 Life_GetPlayerId(void);
 extern "C" int Pane_GetX(...);
 #pragma cplusplus reset
-extern const f32 lbl_1_rodata_2B1F0;
 #pragma dont_inline on
 extern s32 lbl_1_data_13A298[];
 extern s32 lbl_1_data_13A2A8[];
@@ -2421,7 +2198,6 @@ void LifeOfferPanel_Build(S45880C *self) {
 }
 #pragma dont_inline reset
 
-
 /* Gives the years of a contract offer of MLB Life. */
 u8 LifeOffer_GetYears(u8 *arg0) {
     return arg0[8];
@@ -2429,7 +2205,6 @@ u8 LifeOffer_GetYears(u8 *arg0) {
 
 void InsertPanel_LoadFiles(void *, Unk2B200 *);
 s32 Input_IsAcceptPressed(s32);
-void InsertPanel_SetStepDone(void *, s32);
 void InsertPanel_Update(void *);
 const f64 lbl_1_rodata_2B1F8[1] = { 4503601774854144.0 };
 
@@ -2559,12 +2334,9 @@ extern "C" void fn_1_459228(void *arg0, void *__restrict arg1) {
 #pragma cplusplus reset
 extern void* Memory_New(u32);
 extern void Task_Start(void*, void*, s32);
-extern void* Draft_Get(void);
-extern s32 Draft_IsBusy(void*);
 extern s32 DayTasks_IsBusy(void*);
 extern void Season_RunDayEvents(void*);
 extern void Season_RunNightEvents(void);
-extern void* Season_GetToday(void);
 extern s32 Season_IsInPeriod(s32, s32, void*);
 extern s32 Season_IsRuleDay(s32, s32, void*);
 extern void WinterFreeAgents_New(void);
@@ -2625,22 +2397,6 @@ extern "C" void LifeSeason_RunDayEvents(Unk459260 *arg0) {
 
 extern void* Memory_New(u32);
 extern void Task_Start(void*, void*, s32);
-extern void* Draft_Get(void);
-extern s32 Draft_IsBusy(void*);
-extern s32 DayTasks_IsBusy(void*);
-extern void Season_RunDayEvents(void*);
-extern void Season_RunNightEvents(void);
-extern void* Season_GetToday(void);
-extern s32 Season_IsInPeriod(s32, s32, void*);
-extern s32 Season_IsRuleDay(s32, s32, void*);
-extern void WinterFreeAgents_New(void);
-extern void *WinterFreeAgents_Get(void);
-extern void fn_1_5F14D4(void);
-extern void WinterFreeAgents_AnswerOffers(void);
-extern void WinterFreeAgents_EndDay(void);
-extern void WinterFreeAgents_Free(void);
-extern void Draft_New(void*);
-extern void Draft_Begin(void*, s32);
 void* LifeTalkContractCall_Create(void* arg0);
 s32 LifeTalkCall_GetNumber(s32 *arg0, s32 arg1);
 void LifeTalkContractCall_SetNumber(void *arg0, s32 arg1);
@@ -2876,7 +2632,6 @@ struct Row4594F4 {
 extern "C" void fn_1_5E7784(void *);
 extern "C" void TalkCall_SetDone(void *, u8);
 extern "C" u32 Life_GetNextSalary(void);
-extern "C" u32 Life_GetSalary(void);
 extern "C" void Life_SetNextSalary(u32);
 extern "C" void Life_AddMoney(s32);
 extern "C" void fn_1_4A3974(u32);

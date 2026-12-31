@@ -15,15 +15,6 @@ struct T250AA0Obj { virtual void vf08(); virtual void vf0C(); virtual void *vf10
 struct V25093C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 #pragma cplusplus reset
 
-typedef struct Unk8003E330 {
-    void* unk0;
-    s32 unk4;
-    u8 unk8[12];
-    s32 unk14;
-    u8 unk18[92];
-    void* unk74;
-} Unk8003E330;
-
 #pragma cplusplus on
 struct Obj25190C_Sub {
     virtual void vf08();
@@ -70,24 +61,6 @@ struct Obj251B30 : Obj251BA4 {
     u8 pad[0x32E0 - 4];
     Obj251B30_Sub sub;
 };
-struct Obj251BF4 {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf10(int);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44(void *, int, int);
-};
 #pragma cplusplus reset
 #pragma cplusplus on
 struct Obj251A58_Sub {
@@ -112,64 +85,20 @@ struct Obj251A58 {
 #pragma cplusplus reset
 extern s16 PlayerPlate_GetHeight(void);
 extern void ScrollBar_SetPosition(s32, s32, s32);
-extern u8 lbl_1_data_64738[216];
 extern void *lbl_1_data_649C8[];
 void OffenseRowChain_Clear(void *);
-extern void PlainScreen_Create(void*);
 
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
-void** MatchSubReturn_Create(void** arg0);
-
-extern void PlainScreen_Destroy(void*, int);
 extern void Memory_Delete(void*);
 
 #pragma cplusplus on
-struct Obj250090 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(int);
-};
-extern "C" void MatchSub_MarkPinchHitter(void);
-extern "C" void MatchSub_MarkPinchRunners(void);
-extern "C" void MatchSub_ClearUnchangedDefenseFlag(void);
-extern "C" void Match_ApplyPlaySettings(void);
-extern "C" void MatchSub_PlayConfirmChime(void);
 extern "C" void *Scene_GetManager(void);
 extern "C" s32 Match_GetGameMode(void);
 extern "C" s32 SuccessMatch_GetOccasion(void);
 extern "C" void *Engine_GetSound(void);
-extern "C" void Scene_ForgetAfter(void *, int);
-extern "C" void Sound_FadeOutMusic(void *, int);
 
 #pragma cplusplus reset
 
-extern u8 lbl_1_data_64818[80];
 #pragma cplusplus on
-struct Obj250168 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(void *); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(int, int);
-};
-extern "C" void *OffenseRow_Create(void *);
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Pane_Create(void *);
 extern "C" void Picture_Create(void *);
@@ -177,61 +106,13 @@ extern "C" void Picture_Destroy(void *, int);
 extern "C" void Pane_Destroy(void *, s32);
 
 extern "C" {
-extern s32 lbl_1_data_64810;
-s32 Picture_ResolveData(s32, s32);
-void Picture_SetData(void *, s32);
 void Pane_SetRoot(void *, s32);
 void Pane_SetPosXY(void *, f32, f32);
-void Pane_SetX(void *, f32);
-u32 *Match_GetRules(void);
-void *PlayerRow_New(void *, s32, s32, s32);
-void *BatterGradeRow_New(void *, s32);
 }
-struct Obj2502F0_Sub {
-    virtual ~Obj2502F0_Sub();
-};
-struct Obj2502F0 {
-    u8 pad[0x1E0];
-    Obj2502F0_Sub *p1E0;
-    Obj2502F0_Sub *p1E4;
-};
 
 #pragma cplusplus on
 
 #pragma cplusplus reset
-
-#pragma cplusplus reset
-
-extern s32 lbl_1_data_64810;
-extern s32 lbl_1_data_64814;
-extern s32 Picture_IsAutoPos(void *);
-extern void Picture_SetAutoPos(void *, s32);
-extern s32 Picture_ResolveData(s32, s32);
-extern void Picture_SetData(void *, s32);
-
-#pragma cplusplus on
-struct Obj250538 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44(int);
-};
-extern "C" Obj250538 *PlayerRow_GetPlate(void *);
-extern "C" void *PlayerRow_GetFormIcon(void *);
-extern "C" void FormIcon_SetPicture(void *, int);
-extern "C" void BatterGradeRow_SetPlayer(void *, int, int);
 
 #pragma cplusplus reset
 
@@ -512,10 +393,7 @@ extern "C" void OffenseSubMenu_Init(Obj250BB8 *arg0) {
 }
 
 extern "C" void LineupMenu_Release(void *);
-extern "C" s32 Match_GetGameMode(void);
-extern "C" void *Engine_GetSound(void);
 extern "C" s32 fn_80020318(void *);
-extern "C" void *Scene_GetManager(void);
 extern "C" void Scene_SetFiles(void *, void *, s32);
 extern "C" void Screen_SetState(void *, s32);
 /* packs the page needs (0 ends the list) */
@@ -557,7 +435,6 @@ void OffenseSubMenu_StartBuild(void) {
 extern "C" void LineupMenu_Build(void *);
 extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void Screen_AddHelpButton(void *, s32, s32);
-extern "C" void Screen_SetState(void *, s32);
 /* Finishes building a batting substitution screen, adds help items, and fills the player lists. */
 extern "C" void OffenseSubMenu_Build(Obj250BB8 *arg0) {
     LineupMenu_Build(arg0);
@@ -721,19 +598,10 @@ virtual s32 vf110();
 virtual s32 vf114();
 virtual s32 vf118();
 u8 pad[0x325C - 4]; u8 sub[4]; };
-extern "C" void *Input_GetSidePort(void);
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" s32 Input_IsAcceptPressed(void *);
-extern "C" s32 Input_IsCancelPressed(void *);
-extern "C" s32 Input_IsLeftPressed(void *);
-extern "C" s32 Input_IsRightPressed(void *);
-extern "C" s32 Input_IsUpPressed(void *);
-extern "C" s32 Input_IsDownPressed(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" void Screen_SetState(void *, s32);
-extern "C" void *Engine_GetSound(void);
 extern "C" void Sound_PlayEffect(void *, s32);
 /* Handles controller input while the cursor is on the top tabs of a batting substitution screen. */
 extern "C" void OffenseSubMenu_UpdateTopButtons(void *self_) {
@@ -803,7 +671,6 @@ extern "C" void OffenseSubMenu_UpdateTopButtons(void *self_) {
 }
 #pragma cplusplus reset
 
-
 void fn_1_2512F8(void) {
 }
 
@@ -868,9 +735,6 @@ extern "C" s32 OffenseSubMenu_GoBack(Obj251400 *arg0) {
 
 #pragma cplusplus on
 extern "C" void MenuScreen_Refresh(void *);
-extern "C" s32 Match_GetGameMode(void);
-extern "C" s32 SuccessMatch_GetOccasion(void);
-extern "C" void *Engine_GetSound(void);
 extern "C" void Sound_PlayMusic(void *, int, int);
 /* Refreshes a batting substitution screen and plays Success mode music if applicable. */
 extern "C" void OffenseSubMenu_Refresh(Obj251BA4 *arg0) {
@@ -939,8 +803,6 @@ void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(void *, s32);
-void Pane_SetRoot(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void Screen_AddPicture(void *, s32, s32, s32);
 void Screen_AttachNode(void *, void *);
 void Pane_SetRect(void *, void *);
@@ -1004,7 +866,6 @@ extern "C" void OffenseSubMenu_BuildParts(O2514F4 *self) {
 #pragma ppc_iro_level reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 void fn_1_251810(void) {
 }
@@ -1108,13 +969,6 @@ extern "C" void OffenseSubMenu_ScrollDown(Obj251A58 *self) {
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void MenuScreen_Refresh(void *);
-extern "C" s32 Match_GetGameMode(void);
-extern "C" s32 SuccessMatch_GetOccasion(void);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayMusic(void *, int, int);
-#pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void OffenseSubMenu_FinishScroll(Obj251BA4 *arg0);
 #pragma cplusplus on

@@ -1,5 +1,6 @@
 /* Functions from 0x00415F60 to 0x00417960 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -82,30 +83,18 @@ void Math_ClearVec4(void *);
 void Sound_PlayEffect(void *, s32);
 void Layout_LoadPoint(void *, s32, s32);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void Pane_SetPos(void *, void *);
 void fn_1_17308(void *);
 void Screen_SetState(void *, s32);
-void Pane_SetPosXY(void *, f32, f32);
-
 
 void SeasonScreen_Refresh(void *);
 void fn_1_17308(void *);
-
-
-extern void* Memory_New(u32);
-extern void Task_Start(void*, void*, s32);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, s32);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
-
 
 #pragma dont_inline on
 
@@ -118,7 +107,6 @@ extern void Pane_SetPosXY(void *, f32, f32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -128,7 +116,6 @@ extern void Pane_SetPosXY(void *, f32, f32);
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
@@ -141,11 +128,9 @@ s16 *Layout_GetPlace(s32, s32);
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void Screen_SetState(void *, s32);
 #pragma cplusplus reset
-
 
 void *memset(void *, int, u32);
 #pragma cplusplus on
@@ -165,7 +150,6 @@ s16 *Layout_GetPlace(s32, s32);
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma fp_contract on
@@ -173,42 +157,31 @@ s16 *Layout_GetPlace(s32, s32);
 
 /* constant of LifeRealPlayerMenu_UpdateTeamSlide, which uses the same pool before this function */
 
-
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void Math_ClearVec4(void *);
 #pragma fp_contract off
 #pragma fp_contract on
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, s32);
 #pragma push
 #pragma fp_contract off
 #pragma opt_optimizecontrolflow off
 #pragma pop
 #pragma cplusplus reset
 
-
 s32 PlayerTable_GetById(s32);
-s32 fn_1_DA32C(void *);
-void Scene_ShowBackground(void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
-void SeasonScreen_Create(void *);
 void LifePracticePanelHolder_Init(int *, int);
 void LifePlayerBoxHolder_Init(int *, int);
 void LifePracticeListHolder_Init(int *, int);
 void *LifePracticePanelHolder_Destroy(void *, s32);
 void *LifePlayerBoxHolder_Destroy(void *, s32);
 void *LifePracticeListHolder_Destroy(void *, s32);
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -241,7 +214,6 @@ extern "C" s32 Season_GetDayOfMonth(void *);
 extern "C" s32 Season_GetMonth(void *);
 extern "C" s32 Season_GetWeekday(void *);
 extern "C" s16 *Layout_GetPlace(s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 /* Builds the screen of the practice: status bar, list of drills and the player's card. */
 extern "C" void LifePracticeMenu_BuildStep(u8 *self) {
     s16 *pos;
@@ -276,8 +248,6 @@ extern "C" void LifePracticeMenu_BuildStep(u8 *self) {
 }
 #pragma cplusplus reset
 
-
-u16 Life_GetPlayerId(void);
 s32 PlayerTable_GetById();
 /* Tells the team of a player by his number, or none. */
 s32 Season_GetTeamOfPlayer(void) {
@@ -290,7 +260,6 @@ s32 Season_GetTeamOfPlayer(void) {
 #pragma cplusplus on
 extern "C" void *LifePracticeMenu_GetPlayerPanel(void *arg0);
 extern "C" void *LifePracticeListHolder_Get(void *arg0);
-extern "C" void Screen_Update(void *);
 extern "C" s32 LifePracticeList_Update(void *);
 extern "C" void LifePracticeList_MoveUp(void *);
 extern "C" void LifePracticeList_MoveDown(void *);
@@ -298,7 +267,6 @@ extern "C" void LifePracticeList_PlaceCursor(void *);
 extern "C" s32 LifePracticeList_GetDrill(void *);
 extern "C" void LifePracticePanel_ShowAbilities(void *, s32);
 extern "C" void LifePracticePanel_SetConditionTravel(void *, s32);
-extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" void *LifeTalk_PracticeWithTeam(s32);
 extern "C" void LifeTalk_ReviewSpringDay(void *);
 extern "C" void LifePractice_RunDrill(s32, s32, s32);
@@ -306,7 +274,6 @@ extern "C" s32 LifePlan_IsSplit(void *);
 extern "C" void Life_PlanToday(void *);
 extern "C" s32 PlayerTable_IsPitcher(u16);
 extern "C" s32 Season_IsCampTime(void *);
-extern "C" void *Season_GetCalendar(void);
 /* Moves through the drills of MLB Life and starts the chosen one. */
 extern "C" void LifePracticeMenu_Update(u8 *self) {
     Screen_Update(self);
@@ -353,7 +320,6 @@ extern "C" void LifePracticeMenu_Update(u8 *self) {
     }
 }
 #pragma cplusplus reset
-
 
 /* Frees what the screen of the team's practice built. */
 void LifePracticeMenu_Release(void *arg0) {
@@ -484,16 +450,12 @@ void *LifeAlbumMenu_New(void *arg0) {
 }
 
 extern u8 lbl_1_data_134660[];
-void SeasonScreen_Create(void *);
 void Math_ClearVec4(void *);
 void ListCursor_Create(void *);
-void __construct_array(void *, void *, void *, s32, s32);
 void LifeCareerCardHolder_InitNull(void *arg0);
 void *LifeCareerCardHolder_Destroy(void *, s32);
 void LifeCareerCardHolder_Init(int *, int);
-void __destroy_arr(void *, void *, s32, s32);
 void ListCursor_Destroy(void *, s32);
-void SeasonScreen_Init(void);
 void *LifeData_Get(void);
 void *LifeData_GetPastPlayer(void *, u8);
 void LifeData_UseCurrentPlayer(void);
@@ -608,7 +570,6 @@ struct Obj2C4C {
     char pad0[0x2C4C];
     void (Obj2C4C::*m2C4C)();
 };
-extern "C" void Screen_Update(void *);
 /* Runs one frame of the screen of finished careers. */
 extern "C" void LifeAlbumMenu_Update(Obj2C4C *self) {
     Screen_Update(self);
@@ -684,7 +645,6 @@ extern "C" void LifeAlbumMenu_WaitLoad(u8 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 /* Tells whether the reading of the finished careers is over. */
 u8 LifeAlbumLoader_IsDone(u8 *p) {
     return p[0x1DB0C];
@@ -713,10 +673,6 @@ extern "C" void LifeCareers_ClearAll(void);
 extern "C" Obj2C44 *LifeCareerCardHolder_Get(void *slot);
 extern "C" void LifeCareerCard_ShowCareer(void *, s32, s32, s32);
 extern "C" void LifeAlbumMenu_SetState(void *, s32);
-extern "C" s32 Input_IsUpPressed(s32);
-extern "C" s32 Input_IsDownPressed(s32);
-extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void ListCursor_MoveUp(void *);
 extern "C" void ListCursor_MoveDown(void *);
 extern "C" s32 ListCursor_GetIndex(void *);
@@ -788,7 +744,6 @@ void LifeAlbumMenu_CalcPlaces(void *self) {
 }
 #pragma dont_inline reset
 
-
 /* Builds the parts of the screen of finished careers. */
 M2C_UNK LifeAlbumMenu_BuildParts(void *arg0) {
     extern void LifeAlbumMenu_InitCursor(void *);
@@ -856,10 +811,6 @@ extern void fn_1_C7D2C(void *, s32);
 extern void ListCursor_SetCount(void *, s32);
 extern void ListCursor_SetColumns(void *, s32);
 extern void ListCursor_SetIndex(void *, s32);
-extern void CursorFrame_SetSize(void *, f32, f32);
-extern void CursorFrame_SetStill(void *, s32);
-extern const f32 lbl_1_rodata_29F60[];
-void *LifeData_GetPastPlayer(void *, u8);
 void *LifeCareer_Create(u8 *arg0);
 void *LifeCareer_Copy(u8 *arg0, u8 *arg1);
 /* Puts the cursor on the chosen career. */
@@ -1059,6 +1010,5 @@ extern "C" void LifeCareerCardHolder_Set(void *arg0, void *arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 const f32 lbl_1_rodata_29F60[2] = { 108.0f, 0.0f };

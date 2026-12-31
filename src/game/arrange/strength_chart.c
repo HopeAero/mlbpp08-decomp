@@ -37,55 +37,12 @@ static inline Rank3D0B0 *ChunkList_70_Find(u8 *list, s32 id) {
 }
 #pragma cplusplus reset
 
-#pragma cplusplus on
-struct VObjC0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(void *, int);
-};
-#pragma cplusplus reset
-
-typedef struct Table3C640 {
-    f32 values[20][3];
-} Table3C640;
-typedef struct Row3C640 {
-    f32 low, high, middle;
-} Row3C640;
-typedef struct Data3C640 {
-    f32 zero;
-    u8 pad4[0xC];
-    Table3C640 table;
-    f32 scale;
-} Data3C640;
-extern double sqrt(double);
-
-extern u8 sounds3E650[68];
 extern void fn_1_14344(void *);
-extern void Pane_SetClipping(void *, s32);
-extern void Pane_SetRect(void *, void *);
-extern u8 lbl_1_bss_7150[16];
-extern s32 CityMenu_IsScrolling(void *);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 extern void Memory_Delete(void *);
 extern void *StrengthTable_Destroy(void *, s32);
 void MenuScreen_Destroy(void *, s32);
 f32 Math_GetAbsoluteFloat(f32);
 extern u8 lbl_1_data_39A8[12];
-extern const f32 lbl_1_rodata_2A08;
-extern u8 lbl_1_data_3990[12];
-extern u8 lbl_1_data_399C[12];
-extern u8 lbl_1_data_39B4[12];
 extern u8 lbl_1_data_39C0[16];
 void *TeamStrength_Create(void *);
 int TeamStrength_Destroy(int, int);
@@ -102,37 +59,12 @@ public:
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C();
 };
-struct L3C7DC { s32 vtable; s32 next; };
-struct H3C7DC {
-    void *vtbl;
-    VCls3D3DC *obj;
-};
-struct O3C7DC {
-    void *vtbl;
-    s32 count;
-    s32 blocks;
-    s32 lastCount;
-    H3C7DC holder;
-    L3C7DC *link;
-};
 #pragma cplusplus reset
 
 extern u8 lbl_1_data_39A8[12];
-extern const f32 lbl_1_rodata_2A08;
-extern u8 lbl_1_data_3990[12];
-extern u8 lbl_1_data_399C[12];
-extern u8 lbl_1_data_39B4[12];
 extern u8 lbl_1_data_39C0[16];
 void *TeamStrength_Create(void *arg0);
 void *StrengthChart_Create(void *);
-void Screen_AttachNode(void *, s32);
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -141,14 +73,8 @@ void Screen_AttachNode(void *, s32);
 #pragma cplusplus on
 
 #pragma dont_inline off
-extern "C" s32 TeamStrength_CalcArrange(...);
-extern "C" s32 TeamStrength_CalcClub(...);
 #pragma dont_inline off
 extern "C" {
-extern "C" void *Team_GetByListPlace(s32);
-extern "C" int Team_IsClub(void *);
-extern "C" int Team_IsArrange(void *);
-extern "C" u8 *Arrange_GetTeam(void *);
 extern "C" void *Memory_NewInHeap(u32, s32);
 extern u8 lbl_1_data_39A8[];
 extern u8 lbl_1_data_39C0[];
@@ -165,7 +91,6 @@ struct Item3CA60 {
     inline void operator=(const Item3CA60 &o) { id = o.id; x8 = o.x8; p0 = o.p0; p1 = o.p1; x1C = o.x1C; m = o.m; }
 };
 struct Node3CA60 { void *vt; Node3CA60 *prev; Node3CA60 *next; u8 items[0x1c00]; };
-class Del3CA60 { public: virtual ~Del3CA60(); };
 struct List3CA60 { u8 pad[8]; s32 total, count, idx; u8 head[4]; Node3CA60 *first; Node3CA60 *last; };
 static inline void Add3CA60(List3CA60 *self, Item3CA60 &e) {
     ((Item3CA60 *)self->last->items)[self->idx] = e;
@@ -549,7 +474,6 @@ extern "C" void StrengthChart_Build(Panel3D8C8 *self) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
 /* Tells how wide a rectangle is. */
 f32 Math_GetRectWidth(f32 *arg0) {
     return Math_GetAbsoluteFloat(arg0[2] - arg0[0]);
@@ -557,58 +481,17 @@ f32 Math_GetRectWidth(f32 *arg0) {
 
 extern f64 Math_AbsDouble(f64);
 extern const f32 lbl_1_rodata_2B2C;
-extern const f32 lbl_1_rodata_2B38;
 void Pane_SetScaleX(void *, f32);
 extern const f32 lbl_1_rodata_2B3C[];
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetFloat(void *, f32, s32, s32, s32);
 f32 fn_1_CC854(f32);
-void *Memory_New(u32);
 void Task_Start(void *, s32, s32);
 void *TeamStrengthMenu_Create(void *);
-#pragma cplusplus on
-class VCls3E698 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual s32 vfB8(s32); virtual s32 vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(s32);
-};
-extern "C" s32 TeamGrid_IsScrolling(void *);
-#pragma cplusplus reset
-extern void Screen_Update(void *);
-extern s32 Input_IsAcceptPressed(s32);
-extern s32 Input_IsCancelPressed(s32);
-extern s32 Input_IsLeftPressed(s32);
-extern s32 Input_IsRightPressed(s32);
-extern s32 Input_IsUpPressed(s32);
-extern s32 Input_IsDownPressed(s32);
-extern void *TeamGrid_MoveLeft(void *);
-extern void *TeamGrid_MoveRight(void *);
-extern void *TeamGrid_MoveUp(void *);
-extern void *TeamGrid_MoveDown(void *);
-extern s32 TeamGrid_GetTeam(void *, s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void *lbl_1_data_3A30[];
 void *StrengthTable_Create(void *);
 void MenuScreen_Create(void *);
 void fn_1_E4D1C(void *);
-void CityList_Release(void *);
-void MenuScreen_Build(void *);
-void Screen_AddHelpItem(void *, s32);
-void MenuScreen_Refresh(void *);
-void Screen_SetState(void *, s32);
 /* Gives a number without its sign. */
 f32 Math_GetAbsoluteFloat(f32 arg0) {
     return Math_AbsDouble(arg0);
@@ -675,7 +558,6 @@ void StrengthChart_SetCount(void *arg0, s32 arg1, u32 arg2) {
         NumberText_SetValue(*(void **)((u8 *)arg0 + 0x300 + arg2 * 4), arg1, 1, 0);
     }
 }
-
 
 #pragma cplusplus on
 class VObj3E470 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -752,7 +634,6 @@ extern "C" void TeamStrengthMenu_Init(VCls3E604 *arg0) {
     MenuScreen_Init(arg0);
     fn_1_16070(arg0->vfD0(), 0);
 }
-extern "C" void CityMenu_Init(VCls3E604 *arg0);
 #pragma cplusplus reset
 
 /* Frees that screen's parts when it closes. */

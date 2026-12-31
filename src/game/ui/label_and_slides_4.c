@@ -24,10 +24,7 @@ extern void *lbl_1_data_45518[];
 extern void Memory_Delete(void *);
 extern void *Memory_NewInHeap(s32, s32);
 
-
 extern void *Task_Start(void *, void *, s32);
-extern const f32 lbl_1_rodata_14D1C;
-extern const f32 lbl_1_rodata_14D18;
 extern void *Math_SetPoint(void *, f32, f32);
 #pragma cplusplus on
 struct fn_1_1B9E18_cls {
@@ -53,9 +50,7 @@ struct fn_1_1B9E18_cls {
 };
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 
@@ -63,7 +58,6 @@ struct fn_1_1B9E18_cls {
 extern "C" void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus reset
-
 
 extern "C" void *Memory_NewInHeap(s32, s32);
 
@@ -75,14 +69,11 @@ extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
 
-
 extern void Memory_Delete(void*);
-
 
 #pragma cplusplus reset
 
@@ -91,7 +82,6 @@ extern void* SlideList_DestroyNode(void* arg0, int arg1);
 extern s32 SlideList_GetNextNode(void *arg0);
 extern s32 SlideList_GetNodeEntry(s32 arg0);
 extern int SlideList_GetPreviousNode(int* arg0);
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -139,13 +129,10 @@ extern int SlideList_GetPreviousNode(int* arg0);
 
 #pragma ppc_iro_level reset
 
-
 #pragma fp_contract off
 #pragma fp_contract reset
 
-
 #pragma cplusplus reset
-
 
 #pragma auto_inline off
 #pragma auto_inline reset
@@ -156,10 +143,8 @@ extern int SlideList_GetPreviousNode(int* arg0);
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline off
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -176,14 +161,11 @@ extern int SlideList_GetPreviousNode(int* arg0);
 
 #pragma peephole reset
 
-
 #pragma peephole reset
-
 
 #pragma dont_inline reset
 
 #pragma cplusplus on
-
 
 struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
@@ -193,29 +175,22 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma scheduling reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline off
 #pragma dont_inline reset
 
-
 extern void **SlideList_CreateNodeBase(void **);
 extern void *SlideList_InitEntry(u8 *);
 
-
 #pragma optimize_for_size reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -223,7 +198,6 @@ extern void *SlideList_InitEntry(u8 *);
 extern "C" void *Slide_Create(void *arg0);
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 /* Starts the plain part of an entry of the list. */
 void **SlideList_CreateNodeBase(void **arg0) {
@@ -314,7 +288,6 @@ void SlideList_GetFirst(void *arg0, void *arg1) { SlideList_SetPlace((int *)arg0
 void SlideList_SetPlace(int* arg0, int arg1) { *arg0 = arg1; }
 #pragma dont_inline reset
 
-
 /* Gives the place after the last drawing of the list. */
 void SlideList_GetEnd(void *arg0, void *arg1) { SlideList_SetPlace((int *)arg0, (int)((char *)arg1 + 0x10)); }
 #pragma dont_inline reset
@@ -362,7 +335,6 @@ struct V1B99DC { virtual void vf08(); virtual void vf0C(); virtual void *vf10();
 extern "C" void Slide_StartTo(V1B9804 *arg0, f32 *arg1, void *arg2) {
     arg0->vf10(arg1[0], arg1[1], arg2);
 }
-
 
 /* Starts moving the drawings a distance in some frames, if they are not moving already. */
 extern "C" void Slide_Start(fn_1_1B9E18_cls *arg0, u32 arg1, f32 arg2, f32 arg3) {
@@ -498,7 +470,6 @@ extern "C" s32 Slide_Update(P1B9BFC *p) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 /* Tells whether the drawings go back to the start when the slide ends. */
 s32 Slide_ReturnsAtEnd(u8 *arg0) {
     return arg0[0x2D];
@@ -579,8 +550,6 @@ void *SlideList_DestroyNodeBase(void *arg0, int arg1) {
 }
 
 extern void *Memory_NewInHeap(s32, s32);
-extern void *ScrollBar_Create(void *, f32, void *, void *, void *, void *, void *, void *, void *);
-extern void Math_CopyPoint(void *, void *);
 extern void *lbl_1_data_45518[];
 #pragma use_lmw_stmw on
 /* Makes a scroll bar and puts it on a screen. */

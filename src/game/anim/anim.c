@@ -35,208 +35,18 @@ static s32 earringPalettes[] = {
     0x4008EEC0, 0x4008EF00, 0x4008EF40, 0x4008EF80, 0x4008EFC0, 0x4008F000, 0x4008F040,
     0x4008F080, 0x4008F0C0, 0x4008F100
 };
-extern s32 lbl_1_data_25FC8[][7];
-extern void PieceSlot_SetPalette(void *, void *, s32);
-extern void Model_ShowSpecialMask(u8 *, s32);
-extern void Model_SetSpecialHead(u8 *, s32);
-extern void Model_ShowMiiFace(u8 *, s32);
-extern void Model_ShowHairAndBeard(u8 *);
-extern void Model_ShowGlassesAndEarrings(u8 *);
-extern void Model_SetNumberVisible(u8 *, s32);
-extern void Model_SetChestLetterVisible(u8 *, s32);
-extern void Model_SetCapLetterVisible(u8 *, s32);
-extern void Model_ShowBody(u8 *, s32);
-extern void Model_ShowRightHand(u8 *, s32);
-extern void Model_ShowLeftHand(u8 *, s32);
-extern void Model_ShowChestPiece(u8 *, s32);
-extern void Model_ShowFielderHands(u8 *);
-extern void Model_ShowCatcherHands(u8 *);
 void Anim_SetHeadTiltOn(char *, char);
-void Model_ShowEarGuard(u8 *);
-void Model_ShowCatcherHeadgear(u8 *);
-extern void Model_ShowRightEarGuard(void *, s32);
-extern void Model_ShowLeftEarGuard(void *, s32);
-extern void Model_ShowHeadgear(u8 *, s32);
 
 extern void __destroy_arr(void *, void *, int, int);
-int Piece_Destroy(int arg0, int arg1);
 
-typedef struct Obj16693C {
-    u8 pad0[0x2f0];
-    f32 v2f0[4];
-    f32 v300[4];
-} Obj16693C;
-
-typedef struct Unk8003E330 {
-    void* unk0;
-    s32 unk4;
-    u8 unk8[12];
-    s32 unk14;
-    u8 unk18[92];
-    void* unk74;
-} Unk8003E330;
-
-typedef struct Obj16F228 {
-    u8 pad0[0x1c1c];
-    u16 a[8];
-} Obj16F228;
-
-extern u8 lbl_1_data_1D95C[12];
-extern u8 lbl_1_data_26330[104];
-extern void Model_Create(void *);
-extern u8 lbl_1_data_265E8[64];
-extern void MiiHeadModel_Create(void*);
-extern u8 lbl_1_data_26748[88];
-extern void *DressedModel_Create(void*);
-void Look_SetMii();
-extern u8 lbl_1_data_26920[88];
-extern void *PlateModel_Create(void*);
-extern u8 lbl_1_data_267A0[88];
-extern void *BatModel_Create(void*);
-extern u8 lbl_1_data_266E8[96];
-extern u8 lbl_1_data_26868[96];
-extern void BatModel_RefreshModel(u8 *);
-extern void Node_Draw(void *);
 extern void Quat_Create(void *);
-extern u8 lbl_1_data_26830[56];
-extern void Node_Init(void*);
-extern void TextureSwap_Create(void*);
-extern void BatModel_Init(u8 *, s32, s32);
 
-extern void *DressedModel_Destroy(void*, int);
 extern void Memory_Delete(void*);
-extern void Node_Destroy(void *, int);
-extern u8 lbl_1_data_26178[8];
-int Model_AreFacesOn(void);
-extern void Shadow_SetGroundHeight(void *, f32);
-extern void Shadow_Init(void *);
-extern void Node3D_SetLocalMatrix(void *, int);
-extern void Node3D_SetChanged(void *, int);
-extern void ModelNode_Init(void *);
-extern u32 lbl_1_data_26410[14];
-extern void *FileData_LoadPalette(s32, u32);
-extern void TextureSwap_SetPalettes(void *, s32, s32);
-extern void Model_SetSide(void *, s32);
-extern void Model_SetDetail(void *, s32);
-extern void Model_SetShadowMode(void *, s32);
-extern int FieldModel_Init(void *);
-extern void SkinModel_Init(void *);
-extern void PieceTextures_Create(void *);
-extern u8 lbl_1_data_265A8[64];
-extern void Model_SetDrawStyle(void *, s32);
 extern void *Anim_CreateBone(u8 *);
 extern void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus on
-extern "C" void Model_SetRoleAndGear(void *, int);
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObj16683C {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObj16FA1C {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObj16D498 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual int vf38();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObj1703A4 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-};
-struct VObj1705D8 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44(f32);
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50(int);
-};
-struct Obj16D83C {
-    void *vtable;
-    VObj16683C *items[6];
-    u8 unk1C;
-};
-extern "C" void Node3D_SetChanged(void *, int);
 extern "C" void Memory_Delete(void *);
-extern "C" void ModelNode_SetModel(void *, s32);
-extern "C" VObj16683C *TextureSet_Create(void);
-extern "C" void ModelNode_SetTextureSet(void *, void *);
-extern "C" void TextureSet_AddHook(void *, void *);
-extern "C" void ModelNode_SetRenderState(void *, void *);
-extern "C" void Screen_AttachNode(void *, s32);
-extern "C" int PieceTextures_Init(u8 *, int, int, int);
-struct VObj166C44 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40(int, int);
-};
-struct Obj166C44 : VObj16683C {
-    u8 pad[0x110 - 4];
-    VObj166C44 m;
-};
-extern "C" VObj16683C *RenderState_Create(void);
-extern "C" void RenderState_SetLighting(void *, int);
-extern "C" void RenderState_SetCulling(void *, int);
-extern "C" void ModelNode_SetShaderMode(void *, int);
-extern "C" void *FileData_LoadModel(s32, s32);
-extern "C" void Node_SetAlpha(void *, f32);
-extern "C" void Shadow_SetProjected(void *, s32);
-extern "C" void Shadow_SetFlatten(void *, s32);
-extern "C" void RenderState_SetBlend(void *, int);
-extern "C" f32 lbl_1_rodata_12E38;
-extern "C" f32 lbl_1_rodata_12E18;
-extern "C" f32 lbl_1_rodata_12E10;
 #pragma cplusplus reset
-extern u8 lbl_1_data_266C8[16];
-extern f32 lbl_1_rodata_12E48;
 extern void Vec4_Set(void *);
 typedef struct Track172678 {
     u32 unk0, flags, frames;
@@ -279,77 +89,22 @@ typedef struct Vec174218 {
     f32 x, y, z, w;
 } Vec174218;
 
-#pragma cplusplus on
-#pragma cplusplus reset
-
-
-
-
-extern const f32 lbl_1_rodata_12E28;
-
-
 extern s32 Anim_FindLastKey(void *, s32, s32, u32 *);
 extern void Vec_Lerp(void *, void *, void *, f32);
-
 
 typedef struct Flags170878 { u8 lo : 4; u8 hi : 4; } Flags170878;
 typedef struct Flags172678 { u8 first : 1; u8 unk : 1; u8 second : 1; u8 rest : 5; } Flags172678;
 
-extern u8 lbl_1_data_268C8[88];
-typedef struct Vec16FA40 { f32 x, y, z; u8 pad[32]; } Vec16FA40;
-extern int Node3D_IsChanged(void *);
-extern int Node3D_GetScale(void *);
-extern int Node3D_GetRotation(void *);
-extern int Node3D_GetPosition(void *);
-extern Vec16FA40 Mtx_MakeTRS(int, int, int);
-extern int MotionClips_GetFile(void);
-extern int MotionClips_GetEntry(int);
 extern u32 *FileData_GetAddress(int, int);
 extern void Anim_Clear(void *);
 extern void Anim_StartMotion(u8 *arg0, int arg1, int arg2, int arg3, int arg4);
 extern void Anim_SetMotion(void *, int, int, int, int);
-extern u8 lbl_1_data_263B8[88];
-typedef struct Obj16C89C {
-    void *vtbl;
-    u8 pad[0x1C18];
-    u16 ids[8];
-} Obj16C89C;
-extern f32 lbl_1_rodata_12E10;
-extern f32 lbl_1_rodata_12E14;
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void Shadow_SetLightDir(void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void Shadow_Destroy(void *, int);
-extern void ModelNode_Destroy(void *, int);
-extern void Model_AttachPieces(void *);
 extern void Anim_SetHeadTilt(u8 *, f32);
-extern f32 lbl_1_rodata_12E20;
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-typedef struct Link166EB0 { void *vt; int pad; struct Link166EB0 *prev; struct Link166EB0 *next; } Link166EB0;
-typedef struct Obj166EB0 {
-    u8 pad0[0x1BD8];
-    Link166EB0 a;
-    Link166EB0 b;
-    u8 pad1[0x1C0C - 0x1BF8];
-    Link166EB0 c;
-} Obj166EB0;
-extern u8 lbl_1_data_1D95C[12];
-extern void Model_Destroy(void *, int);
 
 #pragma dont_inline on
 
@@ -359,44 +114,14 @@ extern void Model_Destroy(void *, int);
 
 /* What the character is on the field (batter, pitcher, fielder, catcher, runner...) picks the default gear. */
 
-extern u8 *Look_GetSpecialCharacter(u32 arg0);
-extern void Model_SetSpecialCharacter(u8 *arg0, u32 arg1);
-
-void Look_SetNumber();
-
 #pragma dont_inline reset
 
-extern void Model_SetPiecesVisible(void *, int);
-extern int Model_IsVisible(void *);
 #pragma cplusplus on
-struct VObj16745C {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(int);
-};
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-#pragma cplusplus on
-struct VObj16F60CChild {
-    virtual void vf08();
-};
-#pragma cplusplus reset
 
-extern void Look_SetChestNumberPlace(char *p, int v);
-extern void Look_SetChestLetterPlace(char *p, int v);
 /* The same setters as above, expanded in place. */
 #define GEAR_SETTER(name, at) \
     static inline void name(u8 *p, s32 value) { \
@@ -457,9 +182,6 @@ GEAR_SETTER(setGlasses, 0x1BB0)
 #pragma dont_inline reset
 
 extern u32 lbl_1_data_267F8[14];
-extern void *FileData_LoadTexture(s32, u32);
-extern void AdditiveShader_SetTexture(void *, void *);
-extern void AdditiveShader_SetPalette(void *, void *);
 
 #pragma auto_inline off
 #pragma dont_inline on
@@ -467,16 +189,6 @@ extern void AdditiveShader_SetPalette(void *, void *);
 #pragma dont_inline reset
 #pragma auto_inline reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void *AdditiveShader_Create(void);
-extern void AdditiveShader_SetModel(void *, void *);
 #pragma cplusplus on
 class BatPart {
 public:
@@ -496,26 +208,14 @@ public:
     virtual void v3C();
     virtual void setModel(s32, s32);
 };
-class Dropped16FC48 {
-public:
-    virtual void drop();
-};
 
 #define BAT(at) ((BatPart *)(self + (at)))
 extern "C" {
-void ModelNode_SetShader(void *, void *);
-void *ModelNode_GetModel(void *);
 }
 /* Readies the bat: the right-handed and left-handed models, a shadow for each, and, if asked, the reflection. */
 
 #pragma cplusplus reset
 #pragma cplusplus on
-class BatHolder {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void show(s32);
-};
 /* Puts the model of the bat for its state: whole, broken in two or cracked, for a right-handed or a left-handed batter. */
 
 #pragma cplusplus reset
@@ -526,27 +226,10 @@ public:
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-extern "C" s32 ModelSet_GetBatLayer(void *);
-extern "C" void Model_SetShiny(void *, void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline on
 
-extern void Model_SetMittShape(void *, int);
-
-extern void Model_SetSide();
 extern void __destroy_new_array(void *, void *);
 extern void Memory_Delete(void *);
 extern void *Anim_DestroyPose(u8 *, int);
@@ -559,8 +242,6 @@ extern void __destroy_arr(void *, void *, int, int);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern u8 lbl_1_data_26978[88];
 
 #pragma push
 #pragma inline_depth(0)
@@ -721,7 +402,6 @@ s32 Anim_InitController(Skeleton *sk, s32 owner, s32 count) {
     return 1;
 }
 #pragma pop
-
 
 /* Creates one pose: the 19 bones of a skeleton. */
 void *Anim_CreatePose(void *arg0) {
@@ -1003,11 +683,9 @@ void Anim_CopyBones(Mtx1717F8 **to, Mtx1717F8 **from) {
         *d++ = *s++;
     }
 }
-typedef union PlayingFlags171AB8 { u8 all; } PlayingFlags171AB8;
 extern void Anim_ReadPose(void *, void *, void *, void *);
 extern void Anim_MirrorPose(void *, void *, void *, void *);
 extern void Anim_MixPoses(void *, void *, void *, void *, void *, void *, void *, f32);
-typedef struct Pair171AB8 { u32 a, b; } Pair171AB8;
 typedef struct Bone171AB8 { u32 words[13]; u32 pad34[3]; f32 q[6][4]; struct { u32 a, b, c, d; } v[4]; } Bone171AB8;
 #define COPY_PLAYING(to, from) \
     (to)->pack = (from)->pack; \
@@ -2565,7 +2243,6 @@ void Anim_UnpackTurn(void *ctx, void *arg1, u32 *__restrict key) {
     }
 }
 
-extern void Quat_Slerp(void *, void *, void *, f32);
 /* Works out a turn between two keys. */
 void Anim_MixTurns(void *out, void *arg1, f32 t, void *a, void *b, int start, int end, int len) {
     Quat_Create(out);

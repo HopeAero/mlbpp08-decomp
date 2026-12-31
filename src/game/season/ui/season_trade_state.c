@@ -8,24 +8,17 @@ struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
-
 extern void Memory_Delete(void *);
 
 s32 Season_GetUserTeam(void);
-void Memory_Delete(void *);
-
-extern void Memory_Delete(void *);
 
 extern int memset();
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -43,7 +36,6 @@ extern int memset();
 
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -52,7 +44,6 @@ extern int memset();
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
@@ -60,26 +51,21 @@ extern int memset();
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma inline_depth (0)
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus reset
 #pragma inline_depth(smart)
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
 
 extern void *SeasonTradeState_Create(void *);
 extern s32 SearchSession_Get(void);
-
 
 extern void *lbl_1_data_162798[];
 extern void RosterRow_Create(void *);
@@ -159,7 +145,6 @@ s32 SeasonTradeState_GetSelectedTeam(u8 *arg0) {
     return (*(s32 *)(p + 0x34b8) / 4 != 0) ? *(s32 *)(p + 0x34b4) : Season_GetUserTeam();
 }
 
-
 void SeasonTradeState_TakeSearchResult(u8 *arg0, u16 arg1) {
     extern void SearchSession_SetChosenPlayer(s32, u16);
     extern s32 PlayerSearch_GetMode(void);
@@ -225,9 +210,7 @@ s32 SeasonTradeState_SearchPlayers(u8 *arg0) {
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
-
 
 /* 0x1627A8: layout ids of the message window (SeasonShopRow_ShowItem). */
 

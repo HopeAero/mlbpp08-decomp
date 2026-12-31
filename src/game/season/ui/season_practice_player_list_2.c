@@ -82,21 +82,15 @@ extern void SeasonPracticeScrollList_ClearHeaders(void *);
 extern void SeasonPracticeScrollList_AddHeader(void *, int);
 extern void Pane_SetPos(void *, void *);
 
-
 extern void Memory_Delete(void *);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void Pane_SetPos(void *, void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void *Memory_New(u32);
 
 #pragma cplusplus on
 #pragma opt_lifetimes off
@@ -116,20 +110,10 @@ extern void *Memory_New(u32);
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
 
-
-extern void Memory_Delete(void *);
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -142,13 +126,15 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -163,15 +149,8 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -180,6 +159,9 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -189,7 +171,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 #pragma opt_propagation reset
-
 
 #pragma dont_inline on
 
@@ -222,7 +203,6 @@ typedef struct { u8 pad[8]; u8 l1[12][0x18]; u8 l2[0x2c][0x18]; } S6B8148;
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
@@ -248,7 +228,6 @@ typedef struct { u8 pad[8]; u8 l1[12][0x18]; u8 l2[0x2c][0x18]; } S6B8148;
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 s32 SeasonPractice_GetKind(s32);
@@ -272,46 +251,35 @@ s32 SeasonPractice_GetKind(s32);
 
 #pragma dont_inline reset
 
+#pragma scheduling off
+
+#pragma scheduling reset
+
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma scheduling off
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
-
-#pragma scheduling off
-
-#pragma scheduling reset
-
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma fp_contract off
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
@@ -324,12 +292,9 @@ s32 SeasonPractice_GetKind(s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 extern s32 SeasonPractice_GetView(s32);
-extern s32 SeasonPractice_GetKind(s32);
 extern s32 Random_GetBelow(s32);
 void SeasonPracticeCamera_UseView(u8 *arg0, void *arg1);
 extern u8 PackedPlayer_GetBattingSide(void *);
@@ -486,7 +451,6 @@ void SeasonPracticeHeaderList_End(void *arg0, void *arg1) {
 }
 
 extern void SeasonPracticeScrollList_LocateCursor(void *);
-extern s32 ScrollListBase_GetIndex(void *);
 s32 SeasonPracticeScrollList_GetOnHeader(void *arg0) {
     SeasonPracticeScrollList_LocateCursor(arg0);
     return *(s32 *)((u8 *)arg0 + 0x9D8);
@@ -538,7 +502,6 @@ extern "C" void *SeasonPracticeBallpark_New(void *arg0) {
 }
 #pragma cplusplus reset
 #pragma dont_inline on
-
 
 void SeasonPracticeBallpark_Init(void *arg0) {
     s32 c[3];
@@ -645,9 +608,7 @@ void SeasonPracticeIconSlide_Start(u8 *arg0, s32 arg1, s32 arg2, void *arg3, s32
 }
 u8 SeasonPracticeIconSlide_IsMoving(void *arg0);
 void *SeasonPracticeIconHolder_Access();
-void Pane_SetPos(void *, void *);
 void Pane_AddPos();
-extern s32 lbl_1_data_161C70;
 typedef struct { u8 pad[0x228]; u8 a; u8 c; u8 b; } R6BC9AC;
 void SeasonPracticeIconSlide_Update(void * self_) {
     u8 * self = (u8 *)self_;

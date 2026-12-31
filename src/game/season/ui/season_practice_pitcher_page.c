@@ -25,7 +25,6 @@ public:
 extern void Pane_SetRoot(void *, int);
 extern void *Picture_AddEmpty(void *);
 
-
 extern void Picture_Load(void *, s32, s32);
 extern s32 lbl_1_data_161870[];
 extern void Pane_Destroy(void *, int);
@@ -115,8 +114,6 @@ void *lbl_1_data_161880[16] = {
 
 #pragma dont_inline reset
 
-extern void *Picture_AddEmpty(void *);
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -130,7 +127,6 @@ extern void *Memory_New(u32);
 #pragma opt_lifetimes off
 #pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma opt_lifetimes off
@@ -154,41 +150,21 @@ extern void *Memory_New(u32);
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
 
-
-extern void Memory_Delete(void *);
-
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
  #pragma dont_inline reset
 
-
 extern void Pane_Create(void*);
 
-extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);

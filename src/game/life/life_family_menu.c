@@ -1,10 +1,6 @@
 /* Functions from 0x00419B5C to 0x00421114 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-void LifeTalkScreen_ChangeFigure(u8 *self, s32 idx);
-typedef struct S41CDF4 { u32 a; u32 b; u8 c; u32 d; u8 e; u8 f; u32 g, h, i, j, k, l, m; } S41CDF4;
-typedef struct S41CF84 { u8 a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, aA, aB, aC, aD, aE, aF; u32 a10; u8 a14; } S41CF84;
-typedef struct VT41DCBC { u8 pad[8]; void (*f08)(void *, s32); } VT41DCBC;
-typedef struct VO41DCBC { VT41DCBC *vt; } VO41DCBC;
+#include "engine/2d/pane.h"
 extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
 class VObjDel41DCBC { public: virtual void v08(s32); };
@@ -12,145 +8,30 @@ struct D6A40_Del { virtual ~D6A40_Del(); };
 struct D890C_Holder { D6A40_Del *object; };
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
-typedef struct SeqStep41D334 { SeqFn41D334 fn; s32 unkC; } SeqStep41D334;
-typedef struct SeqSm41D334 {
-    SeqOwner41D334 *owner;
-    s32 count[3];
-    s32 index;
-    s32 cur[3];
-    SeqStep41D334 *steps[3];
-    s32 mode[3];
-} SeqSm41D334;
-#pragma cplusplus reset
-typedef struct S371C { int pad; int a[3]; int n; } S371C;
-typedef struct VObj41C { struct VT41C *vt; u8 pad[0x2DC0 - 4]; s32 i2DC0; s32 i2DC4; } VObj41C;
-struct VT41C { u8 pad[0xF0]; void (*f0)(VObj41C *, s32); };
-#pragma cplusplus on
-class Cls41C348 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C();
-    virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C();
-    virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC();
-    virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4(); virtual void vfD8(); virtual void vfDC();
-    virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC(); virtual void vfF0(s32, s32); virtual void vfF4();
-    virtual void vfF8(s32, s32);
-};
-class Cls41AD74 : public Cls41C348 { public:
-    virtual void vfFC(); virtual void vf100(); virtual void vf104(); virtual void vf108(); virtual void vf10C(); virtual void vf110();
-    virtual void vf114(); virtual void vf118(); virtual void vf11C(); virtual void vf120(); virtual void vf124(); virtual void vf128();
-    virtual void vf12C(); virtual void vf130(); virtual void vf134(); virtual void vf138(); virtual void vf13C(); virtual void vf140();
-    virtual void vf144(); virtual void vf148(); virtual void vf14C(); virtual void vf150(); virtual void vf154(); virtual void vf158();
-    virtual void vf15C(); virtual void vf160(); virtual void vf164(); virtual void vf168(); virtual void vf16C(); virtual void vf170();
-    virtual void vf174(); virtual void vf178(); virtual void vf17C(); virtual void vf180(); virtual void vf184(); virtual void vf188();
-    virtual void vf18C(); virtual void vf190(); virtual void vf194(); virtual void vf198(); virtual void vf19C(); virtual void vf1A0();
-    virtual void vf1A4(); virtual void vf1A8();
-};
-class Cls41C35C { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
 #pragma cplusplus reset
 
-
-typedef struct Unk41AD74 {
-    u8 unk0[0x50];
-    s32 unk50;
-    u8 unk54[4];
-} Unk41AD74;
-extern s32 optionSounds41AD[5];
-extern s32 lbl_1_data_134A78[];
 void *SeasonScreen_Create(void *);
-typedef struct S41C600 { s32 a[3]; s32 b; } S41C600;
-typedef struct V41C600 { s32 x, y, z; } V41C600;
-typedef struct E41C600 { V41C600 v; s32 w; } E41C600;
-extern const S41C600 lbl_1_rodata_2A0C0[3];
-extern const s32 pageFiles41C470[2];
-extern s32 fileList41C470;
-void LifeStepStack_Run(void *, void *, s32);
-void *CharacterViews_Create(void *, s32);
-void LifeMenu_GetBackdrop(void);
-s32 LifeBackdrop_GetFile(void);
-void LifeStepStack_GoNext(void *);
-typedef struct S41C3 { s32 a, b, c; } S41C3;
-typedef struct S41C4 { S41C3 v; s32 w; } S41C4;
 typedef struct S41C2 { s32 a, b; } S41C2;
 static inline void S41C2_pick(s32 *dst, S41C2 *t, s32 i) { *dst = ((s32 *)t)[i]; }
-extern const Unk41AD74 lbl_1_rodata_29FF8;
-typedef struct VT41AD74 { u8 pad[0x1A8]; void (*f1A8)(void *); } VT41AD74;
-typedef struct VO41AD74 { VT41AD74 *vt; } VO41AD74;
 void *Memory_New(u32);
-void *LifeTalkScreen_Create(void *);
-void LifeTalkScreen_LoadFigure(u8 *);
-typedef struct S41C5 { S41C600 e[5]; } S41C5;
-extern const S41C5 lbl_1_rodata_2A070;
-typedef struct S41C6 { S41C3 v[5]; } S41C6;
-void LifeTalkScreen_CreateFigure(u8 *);
-void LifeTalkScreen_LoadFigureFiles(u8 *);
-void LifeTalkScreen_BuildFigure(u8 *);
-void fn_1_41CCE4(void);
-void fn_1_41CCE8(void);
 
 /* The switch in LifeTalkScreen_ShowSpeaker supplies the 33 case addresses when recovered. */
 
 void Task_Start(void *, void *, s32);
-void TalkScreen_Release(void *);
 void Screen_StartBuild(void *);
-s32 Life_GetAgent(void *);
-s32 LifeStoryPicture_GetFile(s32);
-void fn_1_230268(void *);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
-typedef struct Unk41DDA0Vt { u8 pad[0x10]; void (*fn10)(void *, s32); } Unk41DDA0Vt;
-typedef struct Unk41DDA0Obj { Unk41DDA0Vt *vt; } Unk41DDA0Obj;
 
 void SeasonScreen_Refresh(void *);
 void fn_1_17308(void *);
 void Screen_SetState(void *, int);
 void SeasonScreen_Build(void);
-extern u8 pageFiles419F5C[32];
-void *Life_GetPlayerTeam(void);
-void *Season_GetTeamStadium(void);
-void TodayParkPicture_AddFile(void);
-u16 Life_GetHistoryCount(void);
-void LifeCareerRoll_Build(void *);
-void Scene_HideBackground(void);
-extern void LifeStepStack_GoNext(void *);
-extern void LifeStepStack_GoNextOuter(void *);
-extern void CharacterViews_LoadFiles(void *);
-extern int CharacterViews_WaitFiles(void *);
 extern void SeasonScreen_Destroy(void *, int);
 void *LifeFamilyMenu_Create(void *);
-void *LifeTalkCalls_New(void *);
-void Pane_AddY(void *, f32);
-typedef struct VT41A { u8 pad[0x10]; void (*f10)(void *, s32); } VT41A;
-#pragma cplusplus on
-struct C41Show { virtual void v0(); virtual void v1(); virtual void show(s32); };
-#pragma cplusplus reset
-typedef struct VO41A { VT41A *vt; } VO41A;
 extern void Memory_Delete(void *);
-void *LifeCareerRoll_Create(void *);
-f32 Pane_GetY(void *);
-void Pane_SetY(void *, f32);
-void fn_1_41AAB8(void *, u8 *);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-struct Del419D48 { virtual ~Del419D48(); };
-struct S419D48 {
-    u8 pad0[0x2C14];
-    Del419D48 *p2c14, *p2c18, *p2c1c;
-    u8 pad1[0x3260 - 0x2C20];
-    Del419D48 *a[16][5];
-    Del419D48 *b[16][5];
-    Del419D48 *c[16];
-    Del419D48 *d[16];
-    Del419D48 *p3560, *p3564;
-    u8 pad2[4];
-    Del419D48 *p356c;
-};
 #define DEL419D48(x) if (x) { delete x; x = 0; }
 
 #undef DEL419D48
@@ -160,79 +41,10 @@ struct S419D48 {
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Picture_AddEmpty(void *);
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetY(void *, f32);
-extern "C" void *TodayParkPicture_New(void *);
-extern "C" void TodayParkPicture_Show(void *, s32, s32);
-extern "C" void *ScreenShade_Add(void *);
-extern "C" void *Life_GetHistoryEntry(s32);
-extern "C" u16 LifeCareerRoll_BuildLines(void *, u16, s32);
-extern "C" void LifeCareerRoll_BuildStats(u8 *);
-extern "C" void LifeCareerRoll_ShowStats(u8 *);
-extern "C" void LifeCareerRoll_BuildEndSign(u8 *);
-extern "C" void LifeCareerRoll_ShowEndSign(u8 *);
 
 #pragma cplusplus reset
-extern u32 lbl_1_data_134A70;
 void *Screen_GetLayer(void *, s32);
 void *Picture_AddEmpty(void *);
-void Pane_SetRoot(void *, s32);
-void *LifeProfileSheet_New(void *, s32);
-void SeasonLayout_GetPicturePosition(f32 *, s32, u32);
-void Pane_SetPosXY(void *, f32, f32);
-void Math_CopyPoint(void *, void *);
-
-#pragma cplusplus on
-struct C41B { virtual void p0(); virtual void p1(); virtual void s2(s32); virtual void p3(); virtual void p4(); virtual void s5(s32); virtual void p6(); virtual void p7(); virtual void s8(f32, f32); virtual void v0(s32); virtual void v1(s32); virtual void v2(f32, f32); };
-extern "C" void LifeStatsKind_Clear(void *);
-extern "C" void *LifeStatsTable_New(void *, void *, void *);
-
-extern "C" u32 rowStep41A3A8;
-extern "C" s32 LifeStatsTable_GetHeight(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct C41A { virtual void v0(); virtual void v1(); virtual void v2(s32); };
-extern "C" void LifeCareerRoll_BuildEndSign(u8 *arg0);
-
-extern "C" void LifeCareerRoll_ShowEndSign(u8 *arg0);
-
-#pragma cplusplus reset
-
-extern void *TalkScreen_Create(void *);
-extern void PanelHolder_Init(void *, int);
-extern void HelpBoxHolder_Init(void *, int);
-extern void LifePlayerBoxHolder_Init(void *, int);
-extern void Picture_Create(void *);
-extern void Pane_Create(void *);
-extern void LifeStepStack_Create(s32 *);
-extern void LifeStepStack_SetOwner(int *, int);
-extern void LifeStoryPictureHolder_Init(int *, int);
-extern void LifeBackdropHolder_Init(int *, int);
-extern void LifeTalkFaceHolder_Init(int *, int);
-extern void LifeNamePlateHolder_Init(int *, int);
-extern void LifePortraitFrameHolder_Init(int *, int);
-extern void BigTextHolder_Init(int *, int);
-extern u8 lbl_1_data_134C80[];
-
-extern void LifeStatus_ReleaseTeam(void);
-extern int LifeStepStack_Destroy(int, int);
-extern void Pane_Destroy(void *, int);
-extern void Picture_Destroy(void *, int);
-extern void *LifeStoryPictureHolder_Destroy(void *, int);
-extern void *LifeBackdropHolder_Destroy(void *, int);
-extern void *LifeTalkFaceHolder_Destroy(void *, int);
-extern void *LifeNamePlateHolder_Destroy(void *, int);
-extern void LifePlayerBoxHolder_Destroy(void *, int);
-extern void *LifePortraitFrameHolder_Destroy(void *, int);
-extern void HelpBoxHolder_Destroy(void *, int);
-extern void *BigTextHolder_Destroy(void *, int);
-extern void PanelHolder_Destroy(void *, int);
-extern void TalkScreen_Destroy(void *, int);
-
-extern u8 lbl_1_bss_1D580[8];
-void LifeStatus_ReleaseTeam(void);
 
 #pragma cplusplus on
 #pragma function_align 4
@@ -240,54 +52,13 @@ void LifeStatus_ReleaseTeam(void);
 #pragma function_align reset
 #pragma cplusplus reset
 
-void LifeTalkInserts_New(void *, s32, s32);
-void *LifeTalkCalls_New(void *);
-void *SpeechWindows_New(void *);
-void SpeechWindows_SetScreen(void *, void *, s32);
-void Pane_AddY(void *, f32);
-
-extern void *SeasonMessage_Add(void *, s32, s32, s32, s32);
-extern void TextWindow_SetCursorEnabled(void *, s32);
-extern void TextWindow_SetPosXY(void *, f32, f32);
-extern void TextWindow_SetLineHeight(void *, s32, void *);
-extern s16 *Layout_GetPlace(s32, s32);
-void *SeasonMessage_Add(void *, s32, s32, s32, s32);
-void TextWindow_SetCursorEnabled(void *, s32);
-void TextWindow_SetPosXY(void *, f32, f32);
-void TextWindow_SetLineHeight(void *, s32, void *);
-s16 *Layout_GetPlace(s32, s32);
-
 /* A screen position packed as x in the high half and y in the low half. */
 typedef struct PackedPos {
     s16 x;
     s16 y;
 } PackedPos;
 
-extern void *CharacterViews_GetView(void *, s32);
-extern void *LifePortraitFrameHolder_Get(void *);
-extern u8 Player_GetRecordTeam(void *);
-extern void Player_SetRecordTeam(void *, s32);
-
 void PackedDate_Clear(u32 *arg0);
-void LifeContactInfo_Clear(u8 *self);
-
-typedef void (*Fn41C31C)(VObj41C *, s32, s32);
-#pragma cplusplus on
-
-#pragma cplusplus reset
-extern void fn_1_41C318(void);
-
-#pragma cplusplus on
-
-extern "C" s32 LifeSeason_GetDayPart(void);
-extern "C" void *Life_GetHouse(void);
-extern "C" s32 LifeBackdrop_FindHouse(void *, s32);
-extern "C" void LifeBackdrop_SetPicture(void *, s32);
-extern "C" void LifeStoryPicture_SetPicture(void *, s32);
-extern "C" void *LifeStoryPictureHolder_Get(void *);
-extern "C" void *LifeBackdropHolder_Get(void *);
-
-#pragma cplusplus reset
 
 #pragma c99 on
 #pragma use_lmw_stmw on
@@ -295,181 +66,19 @@ extern "C" void *LifeBackdropHolder_Get(void *);
 #pragma use_lmw_stmw reset
 #pragma c99 reset
 
-extern void LifeStepStack_Run(void *, void *, s32);
-extern void *CharacterViews_Create(void *, s32);
-extern void LifeMenu_GetBackdrop(void);
-extern s32 LifeBackdrop_GetFile(void);
-extern const S41C600 lbl_1_rodata_2A0C0[3];
-extern const s32 pageFiles41C470[2];
-extern s32 fileList41C470;
 #pragma dont_inline on
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
-typedef struct { u8 b[0xE4]; } R41C88C;
-int CharacterView_SetVisible();
 #pragma cplusplus on
-class V41C88C { public:
-    virtual void p08();
-    virtual void p0C();
-    virtual void p10();
-    virtual void p14();
-    virtual void p18();
-    virtual void p1C();
-    virtual void p20();
-    virtual void p24();
-    virtual void p28();
-    virtual void p2C();
-    virtual void p30();
-    virtual void p34();
-    virtual void p38();
-    virtual void p3C();
-    virtual void p40();
-    virtual void p44();
-    virtual void p48();
-    virtual void p4C();
-    virtual void p50();
-    virtual void p54();
-    virtual void p58();
-    virtual void p5C();
-    virtual void p60();
-    virtual void p64();
-    virtual void p68();
-    virtual void p6C();
-    virtual void p70();
-    virtual void p74();
-    virtual void p78();
-    virtual void p7C();
-    virtual void p80();
-    virtual void p84();
-    virtual void p88();
-    virtual void p8C();
-    virtual void p90();
-    virtual void p94();
-    virtual void p98();
-    virtual void p9C();
-    virtual void pA0();
-    virtual void pA4();
-    virtual void pA8();
-    virtual void pAC();
-    virtual void pB0();
-    virtual void pB4();
-    virtual void pB8();
-    virtual void pBC();
-    virtual void pC0();
-    virtual void pC4();
-    virtual void pC8();
-    virtual void pCC();
-    virtual void pD0();
-    virtual void pD4();
-    virtual void pD8();
-    virtual void pDC();
-    virtual void pE0();
-    virtual void pE4();
-    virtual void pE8();
-    virtual void pEC();
-    virtual void pF0();
-    virtual void pF4();
-    virtual void pF8();
-    virtual void pFC();
-    virtual void p100();
-    virtual void p104();
-    virtual void p108();
-    virtual void p10C();
-    virtual void p110();
-    virtual void p114();
-    virtual void p118();
-    virtual void p11C();
-    virtual void p120();
-    virtual void p124();
-    virtual void p128();
-    virtual void p12C();
-    virtual void p130();
-    virtual void p134();
-    virtual void p138();
-    virtual void p13C();
-    virtual void p140();
-    virtual void p144();
-    virtual void p148();
-    virtual void p14C();
-    virtual void p150();
-    virtual void p154();
-    virtual void p158();
-    virtual void p15C();
-    virtual void p160();
-    virtual void p164();
-    virtual void p168();
-    virtual void p16C();
-    virtual void p170();
-    virtual void p174();
-    virtual void p178();
-    virtual void p17C();
-    virtual void p180();
-    virtual void p184();
-    virtual void p188();
-    virtual void p18C();
-    virtual void p190();
-    virtual void p194();
-    virtual void p198();
-    virtual void p19C();
-    virtual void p1A0();
-    virtual void v1A4(void *, void *);
-};
 extern "C" {
-void *CharacterViews_GetView(void *, s32);
-void Player_Create(void *);
-void Player_Destroy(void *, s32);
-void *PlayerTable_GetById(u16);
-void Player_Unpack(void *, void *);
-s32 Life_GetPlayerId(void);
-u8 *LifeSeason_GetTeamState(void);
-s32 LifeSeason_GetOakley(void);
-s32 Roster_IsPlayerInMajors(u16);
-u8 Player_GetRecordTeam(void *);
-void Player_SetLevel(void *, u32);
-void Player_SetRecordTeam(void *, s32);
-void CharacterView_SetPose(void *, s32, void *);
-s32 fn_1_16EA4(void *);
-void Player_SetSkinColor(void *, s32);
-void Player_SetUniformNumber(void *, s32);
-void *MessageQueue_GetDetails(void *);
-void *SeasonMessage_GetQueue(void);
 }
 
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern s32 Life_GetPlayerId(void);
-extern void *PlayerTable_GetById(u16);
-extern void *Season_GetMode(void);
-extern u8 Season_GetTeamOfPlayer(u16);
-extern s32 Life_GetShownCondition(void);
-extern u8 Life_GetConditionTrend(void);
-extern s32 Roster_IsPlayerInMajors(u16);
-extern u8 Life_GetEnergy(void);
-extern u8 Life_GetFatigue(void);
-extern s32 Life_GetMoney(void);
 extern void *Season_GetCalendar(void);
-extern s32 Season_GetYear(void *);
-extern s32 Season_GetMonth(void *);
-extern s32 Season_GetDayOfMonth(void *);
-extern s32 Season_GetWeekday(void *);
-extern struct S1D550 lbl_1_bss_1D550;
-extern void LifeStatus_Copy(S41CDF4 *dst, const S41CDF4 *src);
-#pragma cplusplus on
-class V41CCEC { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual s32 v8(); };
-
-#pragma cplusplus reset
-
-typedef struct S1D550 { u8 pad0[4]; u32 unk4; u8 pad8[9]; u8 unk11; u8 pad12[0x1E]; } S1D550;
-extern S1D550 lbl_1_bss_1D550;
-s32 Season_GetClubId(u32);
-u8 Player_GetRecordTeam(void *);
-u8 *Life_GetOldTeamState(void);
-void TeamStaffLook_Copy(S41CF84 *dst, const S41CF84 *src);
-void Player_SetLevel(void *, u32);
-void Player_SetRecordTeam(void *, s32);
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
@@ -478,12 +87,6 @@ void Player_SetRecordTeam(void *, s32);
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline reset
-
-extern void LifeStepStack_GoNext(void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -495,51 +98,9 @@ extern void LifeStepStack_GoNext(void *);
 
 #pragma cplusplus on
 
-#pragma cplusplus reset
-
 #pragma cplusplus on
 
 #pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-extern "C" void *LifePortraitFrameHolder_Get(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 
 #pragma cplusplus reset
 
@@ -720,8 +281,6 @@ void fn_1_14348(void *);
 s32 Scene_GetPrevious(void);
 void LifeFamilyMenu_FillDefaults(void *);
 void LifeFamilyMenu_BuildParts(void *);
-void Screen_SetState(void *, int);
-void SeasonScreen_Build(void);
 void Screen_Update(void *);
 void LifeFamilyMenu_UpdateOk(void *);
 void LifeFamilyMenu_UpdateDate(void *);
@@ -788,8 +347,6 @@ extern "C" void LifeFamilyMenu_OnLeave(u8 *arg0) {
 
 #pragma cplusplus reset
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 /* Asks for the files of the screen where the family of a real player is set. */
 void LifeFamilyMenu_RequestFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), screenFiles41D, 1);
@@ -947,7 +504,6 @@ void LifeFamilyMenu_FillDefaults(void *self_) {
 
 #pragma function_align reset
 
-
 /* Tells whether the names to choose from are loaded. */
 s32 NamePool_IsReady(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x38) - 2) == 0;
@@ -1062,7 +618,6 @@ extern "C" void LifeFamilyMenu_CalcPlaces(u8 *self)
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 
-
 /* Copies a date kept in a few bits. */
 void PackedDate_Copy(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
@@ -1071,7 +626,6 @@ extern void fn_1_C7D34(void *, s32);
 extern void fn_1_C7D3C(void *, s32);
 extern void ListCursor_SetCount(void *, s32);
 extern void ListCursor_SetColumns(void *, s32);
-extern void ListCursor_SetIndex(void *, s32);
 extern void fn_1_C7D24(void *, s32);
 extern void fn_1_C7D2C(void *, s32);
 #pragma scheduling on
@@ -1227,7 +781,6 @@ extern "C" void LifeFamilyMenu_BuildDateNumbers(void *self_) {
     ((void (*)(s32, s32))fn_1_404828)(*(s32 *)(self + 0x3120), 1);
 }
 
-
 #pragma cplusplus on
 extern "C" void *LifeFacePicker_New(void);
 extern "C" void LifeFacePickerHolder_Set(void *, void *);
@@ -1243,8 +796,6 @@ extern "C" void LifeFamilyMenu_BuildFacePicker(void *arg0) {
 
 extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
-extern const f32 lbl_1_rodata_2A0F8;
-extern const f32 lbl_1_rodata_2A0FC;
 /* Adds the cursor of the rows and the one of the faces. */
 extern "C" void LifeFamilyMenu_BuildCursors(void *arg0) {
     Unk41DDA0Cls *obj = (Unk41DDA0Cls *)CursorFrame_New(Screen_GetLayer(arg0, 0xC), 0);
@@ -1336,7 +887,6 @@ void LifeFamilyMenu_ShowDateNumbers(void * self_, s32 idx_) {
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
-
 
 /* Copies a date kept in a few bits, for the screens that only read it. */
 void PackedDate_CopyFrom(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
@@ -1774,7 +1324,6 @@ void LifeFamilyMenu_UpdateTwoChildRows(void * self_) {
 #pragma inline_depth(smart)
 #pragma pop
 
-
 #pragma dont_inline on
 void LifeFamilyMenu_KeepDate(u8 *self);
 void LifeFamilyMenu_UpdateDateDigit(void *arg0);
@@ -1831,7 +1380,6 @@ CursorFrame_SetStill(*(void **)(self + 0x3124), 0);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 /* Gives the buttons to the number of the chosen digit and works out the year from the age. */
 void LifeFamilyMenu_UpdateDateDigit(void *arg0) {
     u16 m;
@@ -1859,7 +1407,6 @@ void LifeFamilyMenu_UpdateDateDigit(void *arg0) {
 #pragma opt_strength_reduction off
 #pragma ppc_iro_level 0
 typedef struct { u32 year : 8, month : 4, day : 5, rest : 15; } D420644;
-extern void PackedDate_Clear(u32 *arg0);
 extern void PackedDate_Copy(s32 *arg0, s32 *arg1);
 extern s32 LifeFamilyDate_CalcAge(D420644);
 extern void *Life_GetNewPlayer(void);
@@ -1897,15 +1444,12 @@ void LifeFamilyMenu_CalcChildAgeLimit(u8 *self) {
 #pragma dont_inline on
 typedef struct { u32 year : 8, month : 4, day : 5, rest : 15; } D420784;
 typedef struct { u8 pad[0x18]; D420784 date; } P420784;
-extern void PackedDate_Clear(u32 *arg0);
 extern void PackedDate_Copy(s32 *arg0, s32 *arg1);
 extern s32 LifeFamilyDate_CalcAge();
-extern int NumberSpinner_GetValue();
 extern int SeasonNumberSpinner_SetValueRange();
 extern void LifeFamilyMenu_CalcChildAgeLimit(u8 *self);
 extern void LifeFamilyMenu_SortChildren(void *);
 extern void LifeFamilyMenu_RefreshCards(u8 *arg0);
-extern u16 lbl_1_bss_1D588;
 /* Keeps the birth date just written and corrects the children who would be too old. */
 void LifeFamilyMenu_KeepDate(u8 *self) {
     D420784 d;
@@ -2082,10 +1626,6 @@ void LifeFamilyMenu_SortChildren(void *self) {
 
 #pragma function_align reset
 
-
-
-
-extern void *Life_GetNewPlayer(void);
 extern u8 PackedPlayer_GetSkinColor(void *);
 #pragma use_lmw_stmw on
 /* Gives each child a skin colour halfway between the wife's and the player's. */
@@ -2227,7 +1767,6 @@ extern "C" void LifeDateFrameHolder_Set(void *a0, void *a1) {
     arg0->object = arg1;
 }
 #pragma cplusplus reset
-
 
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);

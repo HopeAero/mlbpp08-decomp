@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 class V2412A8 {
 public:
@@ -22,54 +23,16 @@ struct Obj2412A8 {
 };
 #pragma cplusplus reset
 
-extern u32 Traits_HasPinchHitterRole(u32 *);
-extern u32 Traits_HasToughOut(void *);
-extern u32 Traits_HasOppositeField(void *);
-extern u32 Traits_HasSprayHitter(void *);
-extern u32 Traits_GetInfieldHit(void *);
-extern u32 Traits_HasHitForAvg(void *);
-extern u32 Traits_HasPowerHitter(void *);
-extern u32 Traits_HasPinchHitter(void *);
-extern u32 Traits_HasTwoStrikeWeakness(void *);
-extern u32 Traits_HasFirstPitch(void *);
-extern s32 Traits_GetSwing(void *);
-extern u32 Traits_HasDefensiveSubRole(u32 *);
-extern u32 Traits_HasPinchRunnerRole(u32 *);
-extern u32 Bases_GetMask(void);
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
-extern u8 *gGameState;
 extern u32 Traits_GetPitcherRole(void *);
-extern s32 CpuSub_IsPitcherOverworked(void *);
-extern s32 CpuSub_HasRelieversLeft(void);
-extern s32 CpuSub_HasStrongerTeammate(void);
-extern u32 CpuSub_GetBestReserveContact(void);
-extern u32 CpuSub_GetBestReservePower(void);
-extern s32 CpuSub_HasBackupForPosition(u32, u32);
-extern u8 *CpuSub_GetBatterEntry(void);
-s32 CpuSub_HasPitchersLeft(void);
 extern void Memory_Delete(void *);
 extern void Slide_Create(void *);
 extern void Slide_SetForgetsAtEnd(void *, s32);
 extern void *TeamPicker_CreateList(void *);
 extern void TeamPicker_ClearPlace(void *);
 extern int fn_1_240050(void *);
-extern void Pane_Destroy(void *, s32);
-extern void *lbl_1_data_63FD8[];
-#pragma cplusplus on
-class V24A0B4 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14();
-    virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28();
-};
-struct S24A0B4 { u8 pad0[0x32AC]; u8 at32AC[0x3670 - 0x32AC]; u8 at3670[0x4130 - 0x3670]; void *at4130; u8 pad[0x4140 - 0x4134]; V24A0B4 at4140; };
-extern "C" f32 Pane_GetY(void *);
-extern "C" s16 PlayerPlate_GetHeight(void);
-extern "C" s32 ListCursor_GetLastVisibleRow(void *);
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 #pragma cplusplus on
 class Fn24036CSub { public: virtual void vf08(s32); };
 class Fn24036CDel { public: virtual ~Fn24036CDel(); };
@@ -105,31 +68,10 @@ public:
 };
 class V2443C0 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 class V2423Del { public: virtual ~V2423Del(); };
-class V244B94 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
-};
 #pragma cplusplus reset
 struct Rod28_242E { s32 v[7]; };
 extern u8 *gMatch;
-extern u8 *Match_GetChangeState(void);
-extern u8 fn_1_7DAA8(void *);
-extern void Match_RefreshFielders(void);
-extern void *PlayerListMark_New(void *);
-extern void fn_1_85874(void *, s32);
-extern void PlayerListMark_Show(void *, s32);
-extern u8 lbl_1_data_63850[72];
-extern void Player_Create(void *);
-extern void Player_Destroy(void *, s32);
-extern void MatchSub_BuildBenchList(void *, s32);
-extern void TeamGrid_PlaceCursor(void *, s32);
-extern void TeamGrid_SetCursorInUse(void *, s32);
 extern void Picture_Load(void *, s32, s32);
-extern s32 lbl_1_data_64288[];
-extern f32 lbl_1_data_64298[][3][2];
 extern struct Rod28_242E lbl_1_rodata_202E4;
 extern void Math_ClearVec4(void *);
 extern void TeamPicker_GetLogoPos(void *, int);
@@ -138,75 +80,16 @@ extern void TeamPicker_GetLeftGroupPos(void *);
 extern void TeamPicker_GetRightGroupPos(void *);
 extern s32 Input_IsWiiRemote(s32);
 extern void Layout_LoadPoint(void *, s32, s32);
-extern void FielderMenu_Destroy(void *, s32);
 extern void TeamPicker_MovePlace(void *, void *, s32);
 extern void TeamPicker_DrawStrips(void *);
 extern void TeamPicker_GoPreviousPlace(s32 *);
 extern void SurfBuilder_AddFromFile(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void __destroy_arr(void *, void *, s32, s32);
-extern u8 *Match_GetChangeState(void);
 extern void UpdateTask_Create(void *);
-extern void ModelSet_Create(void *);
-extern void Node_Init(void *);
-extern void AmbientLight_Init(void *);
-extern void DirectionalLight_Init(void *);
-extern void DirectionalLight_Destroy(void *);
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern u8 lbl_1_data_64468[];
-extern const f32 lbl_1_rodata_1FF80;
-extern const f32 lbl_1_rodata_1FF84;
 extern void *Picture_Create(void *);
-extern void Picture_Destroy();
 extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
-extern void *TextBase_Create(void *);
-#pragma cplusplus on
-struct VObj24657C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void *vfDC();
-};
-struct T24657C {
-    u8 pad0[0x3384];
-    s32 unk3384;
-    s32 unk3388;
-    s32 unk338C;
-    u8 unk3390;
-    u8 pad3391[0x49C0 - 0x3391];
-    u8 unk49C0;
-    u8 unk49C1;
-    u8 pad49C2[0x4B04 - 0x49C2];
-    s32 unk4B04[40];
-    u8 unk4BA4[40];
-    s32 unk4BCC;
-    void *unk4BD0;
-};
-struct VObj23C5E0 {
-    virtual void v08(s32);
-    virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual s32 v44(void *, void *);
-};
-#pragma cplusplus reset
-extern void Pane_SetRoot(void *, s32);
 extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetInset(void *, f32);
-extern void TeamLogo_SetPicture(void *, s32, s32);
-extern u32 Node_IsVisible(void *);
 extern void *lbl_1_bss_E970[12];
 
 static inline u32 FindOrAdd23CAFC(void *arg0, s32 key) {
@@ -225,20 +108,10 @@ static inline u32 FindOrAdd23CAFC(void *arg0, s32 key) {
     M2C_FIELD(arg0, u32 *, 0x128)++;
     return i;
 }
-extern void TeamLogo_LoadPicture(void *);
 extern void *StretchFrame_New(void *, s32);
 extern void StretchFrame_SetSize(void *, f32, f32);
 extern void fn_1_CC7C0(void *, s32);
 extern void fn_1_243070(void *);
-extern s32 ListCursor_GetVisibleRows(void *);
-extern s32 ListCursor_GetFirstRow(void *);
-extern void ScrollBar_SetPosition(void *, s32, s32);
-extern u8 *Arrange_GetTeam(s32);
-extern void *Screen_GetTransitions(void *);
-extern void SlideGroup_Add(void *, void *);
-extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
-extern u8 Match_GetBattingSide(void);
-extern void TeamGrid_HideUnseenRows(void *);
 extern void StretchFrame_SetPosVector(void *, void *);
 extern void StretchFrame_SetColorStep(void *, s32);
 void fn_1_242BF4(u8 *arg0, u8 arg1);
@@ -246,23 +119,6 @@ void TeamPicker_SetFrameColor(u8 *arg0, s32 arg1);
 #pragma cplusplus on
 class V242C08 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
-typedef struct Fn23D1B4VT {
-    u8 pad0[0x10];
-    void (*unk10)(void *, s32);
-} Fn23D1B4VT;
-typedef struct Fn23D1B4Obj2 {
-    u8 pad0[0xF0];
-    Fn23D1B4VT *vt;
-} Fn23D1B4Obj2;
-typedef struct Fn23D1B4Obj {
-    u8 pad0[0xF0];
-    void (**vt)(void *, s32);
-} Fn23D1B4Obj;
-extern s32 Text_GetLength();
-extern void LogoText_PlaceLetters();
-extern void *Memory_NewArray(u32);
-extern void *memset(void *, int, u32);
-extern const u16 lbl_1_rodata_14CF4;
 /* One letter of a text sprite: corners, texture coordinates and color. */
 typedef struct TextGlyph {
     u8 pad0[0x4];
@@ -343,7 +199,6 @@ static inline u32 findOrAddPalette(LabelSprite *self, u32 key) {
     return i;
 }
 /* Blank columns to skip after each letter, by character code, in the two fonts (-1: no such letter). */
-extern void Pane_SetScaleX(void *, f32);
 /* Text sprite with its own copy of the string (NameText_SetText, NameText_SetBytes). */
 typedef struct TextSprite {
     u8 pad0[0x10A];
@@ -368,20 +223,7 @@ typedef struct TextSprite {
     s32 height;
     u8 fixedLength;
 } TextSprite;
-extern void TextBase_Destroy(void *, s32);
-extern u8 lbl_1_data_61848[72];
-extern u8 lbl_1_data_617E0[104];
-extern void *Pane_Create(void *);
 extern void *Memory_NewInHeap(int, int);
-extern void Memory_DeleteArray(void *);
-typedef struct {
-    u32 unk0;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u8 unkA[6];
-} Data60AB0;
-
 
 typedef struct Unk2375Inner {
     u8 unk0;
@@ -407,38 +249,15 @@ typedef struct Unk236EEntry {
 
 /* Tests of the substitution rules, and the helpers that read the two teams' lists. */
 typedef int (*ReliefCondition)(void);
-typedef s32 (*SubstituteCondition)(void);
 void *CpuSub_GetTeam(void);
-u32 CpuSub_GetPlayerIndex(s32 arg0);
-s32 CpuSub_FindIndexAtPosition(u32 arg0);
 u8 *CpuSub_GetEntry(s32 arg0);
-u8 *CpuSub_GetEntryAtPosition(s32 arg0);
 void *CpuSub_GetPlayerAtPosition(int arg0);
 void *CpuSub_GetPlayer(s32 arg0);
-void *CpuSub_GetEntryPlayer(Unk236EEntry *arg0);
-s32 CpuSub_FindBatterIndex(void);
-u8 *CpuSub_GetBatterEntry(void);
-void *CpuSub_GetBatter(void);
 s32 CpuSub_FindRunnerIndex(s32 arg0);
-Unk236EEntry *CpuSub_GetRunnerEntry(s32 arg0);
-void *CpuSub_GetRunner(s32 arg0);
 u32 CpuSub_GetWarmingPitcher(s32 arg0);
 void CpuSub_SetWarmingPitcher(s32 arg0, u32 arg1);
-void CpuSub_ReplacePlayer(s32 arg0, s32 arg1, s32 arg2);
-void CpuSub_SwapPositions(s32 arg0, s32 arg1);
-void *CpuSub_GetOpponentAtPosition(u32 arg0);
-void *CpuSub_GetOpposingBatter(void);
 s32 CpuSub_CountFieldersLeft(void);
 s32 CpuSub_CountPitchersLeft(void);
-u32 CpuSub_GetStarterCount(void);
-u32 CpuSub_GetStarterStart(void);
-u32 CpuSub_GetBenchCount(void);
-u32 CpuSub_GetBenchStart(void);
-u32 CpuSub_GetBullpenCount(void);
-u32 CpuSub_GetBullpenStart(void);
-s32 CpuSub_GetReserveCount(void);
-u32 CpuSub_GetReserveStart(void);
-s32 CpuSub_CountWarmingPitchers(void);
 
 typedef struct Unk2375Outer {
     u8 pad0[0x3864C];
@@ -466,18 +285,6 @@ typedef struct Unk23B248Side {
 
 extern Unk2375Outer *gAtBat;
 extern u8 *CpuSub_GetEntry(s32);
-extern void CpuSub_SetUpTeam(s32);
-extern void CpuSub_ConsiderPinchHitter(void);
-extern s32 CpuSub_OrderPinchHitter(void);
-extern void CpuSub_PickPinchRunners(void);
-extern s32 CpuSub_OrderPinchRunner(void);
-typedef struct Unk23BF58 {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-} Unk23BF58;
-extern Unk23BF58 gClubRanks[];
 
 typedef struct Unk24356C {
     u32 unk0;
@@ -489,56 +296,10 @@ typedef struct Unk24356C {
     u32 unk14;
 } Unk24356C;
 
-typedef struct Unk24E004 {
-    void* unk0;
-} Unk24E004;
-
-typedef struct Unk24DE80VTable {
-    u8 pad0[0xC4];
-    void *(*unkC4)(void *);
-} Unk24DE80VTable;
-
-typedef struct Unk24DE80 {
-    Unk24DE80VTable *vtable;
-} Unk24DE80;
-
-typedef struct Unk24DEB0SubVTable {
-    u8 pad0[0x10];
-    void (*unk10)(void *, s32);
-} Unk24DEB0SubVTable;
-
-typedef struct Unk24DEB0Sub {
-    Unk24DEB0SubVTable *vtable;
-} Unk24DEB0Sub;
-
-typedef struct Unk24DEB0 {
-    u8 pad0[0x3860];
-    Unk24DEB0Sub unk3860;
-} Unk24DEB0;
-
 typedef struct Unk24006C {
     s32 unk0;
     s32 unk4;
 } Unk24006C;
-
-extern void MenuScreen_ShowSheet(void *);
-extern void MenuScreen_HideSheet(void *);
-extern void fn_1_E4E10(void *, s32);
-extern s32 BullpenMenu_GetSelectedPlayer(void *);
-extern s32 BullpenMenu_CanLeave(void *);
-extern void BullpenMenu_CollectRelievers(void *);
-extern void BullpenMenu_BuildRelieverList(void *);
-extern void BullpenMenu_FillRelieverList(void *);
-extern void BullpenMenu_BuildWarmupPanel(void *);
-extern void BullpenMenu_FillWarmupSlots(void *);
-extern void BullpenMenu_UpdateDirtyFlag(void *);
-extern void *GameRoot_GetFrontLayer(void);
-extern Unk24DEB0Sub *CursorFrame_New(void *, s32);
-extern void CursorFrame_SetStill(void *, s32);
-
-extern u8 lbl_1_data_645E4[340];
-extern void *DefenseSubMenu_Create(void*);
-extern u8 lbl_1_data_64488[];
 
 extern void *lbl_1_data_64040[];
 extern void *lbl_1_data_640A4[];
@@ -546,9 +307,7 @@ extern int PickerTeamList_Empty();
 extern int fn_1_243458(int *);
 extern void Slide_Destroy(void *, s32);
 extern void *TeamPicker_DestroyList(void *, s32);
-extern void Picture_SetLinearFilter(void *, s32);
 extern void *UpdateTask_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void *PickerTeamList_Create(void *);
 extern void *PickerTeamList_FindEntry(void *, void *);
 extern s32 fn_1_240AE0();
@@ -572,7 +331,6 @@ typedef struct Unk240458 {
     u8 f;
     void *g;
 } Unk240458;
-typedef struct Unk240458Obj { u8 pad[0x38]; s32 f38[2]; u8 pad2[0x658 - 0x40]; s32 f658[2]; } Unk240458Obj;
 
 #pragma auto_inline off
 
@@ -725,17 +483,6 @@ typedef struct ReliefRule {
     u8 force;
     u8 rating;
 } ReliefRule;
-extern const ReliefRule lbl_1_rodata_1EFE0[];
-s32 CpuSub_PickWarmUp(u32, s32);
-s32 Match_GetBattingLead(void);
-s32 CpuSub_CountWarmingPitchers(void);
-int CpuSub_AcceptAlways(void);
-int CpuSub_IsHalfInningStart(void);
-int CpuSub_AcceptAlways_237C38(void);
-int CpuSub_IsFielderPitching_237C40(void);
-int CpuSub_IsPitcherTiring(void);
-int CpuSub_IsPitcherNearlyTired(void);
-s32 fn_1_237CFC(void);
 
 /* Either of the two pitchers waiting to come in has been chosen. */
 u32 CpuSub_GetWarmingPitcher(s32 arg0);
@@ -784,8 +531,6 @@ static inline s32 canChooseReliever(void) {
 #pragma use_lmw_stmw on
 
 #pragma pop
-
-extern s32 CpuSub_RateWarmUp(void *, u32, s32);
 
 /* How good a pitcher is for a pitching job: the start of CpuSub_RateWarmUp and CpuSub_RateReliever. */
 #pragma push
@@ -838,13 +583,6 @@ static inline s32 pitcherRating(u8 *info, u32 job) {
 
 extern u8 *gMatch;
 void *CpuSub_GetPlayerAtPosition(int arg0);
-extern s8 Traits_HasDefensiveLiability(void *);
-extern s32 CpuSub_FindIndexAtPosition(u32);
-extern s32 CpuSub_WillBatAgain(s32);
-extern s32 Lineup_CalcPositionRating(u8 *, s32);
-extern const u8 lbl_1_rodata_1F578[8];
-extern const u8 lbl_1_rodata_1F580[9];
-
 
 /* When the computer changes a fielder. The limits work as in PinchHitRule. */
 typedef struct FielderChangeRule {
@@ -858,18 +596,6 @@ typedef struct FielderChangeRule {
     u8 force;
     u8 rating;
 } FielderChangeRule;
-typedef s32 (*FielderCondition)(u32 position, s32 misplaced);
-extern const FielderChangeRule lbl_1_rodata_1F58C[];
-extern s32 Match_GetBattingLead(void);
-s32 CpuSub_AcceptAlways_2386DC(void);
-s32 CpuSub_IsHalfInningStart_2386E4(void);
-s32 CpuSub_AcceptAlways_2386FC(void);
-s32 CpuSub_IsMovedFielderUnfit(u32, s32);
-s32 CpuSub_LacksGoodAptitude(u32);
-s32 CpuSub_LacksFairAptitude(u32);
-s32 CpuSub_LacksPoorAptitude(u32);
-s32 CpuSub_IsWeakFielderBattingAgain(void *);
-s32 CpuSub_IsFielderSubstitute(s32);
 
 /* When the computer sends in a pinch hitter: a row applies to the batting positions in its mask, between two
    innings and two score differences (0 = no limit), with the bases as in its mask. */
@@ -885,26 +611,6 @@ typedef struct PinchHitRule {
     u8 force;
     u8 rating;
 } PinchHitRule;
-extern const PinchHitRule lbl_1_rodata_1F5D8[];
-extern const PinchHitRule lbl_1_rodata_1F680[];
-s32 CpuSub_AcceptAlways_2394BC(void);
-s32 CpuSub_IsHalfInningStart_2394C4(void);
-s32 CpuSub_AcceptAlways_2394DC(void);
-s32 CpuSub_HasBetterContactBat(void);
-s32 CpuSub_HasContactBatGoodBackup(void);
-s32 CpuSub_HasContactBatFairBackup(void);
-s32 CpuSub_HasContactBatPoorBackup(void);
-s32 CpuSub_HasBetterPowerBat(void);
-s32 CpuSub_HasPowerBatGoodBackup(void);
-s32 CpuSub_HasPowerBatFairBackup(void);
-s32 CpuSub_HasPowerBatPoorBackup(void);
-s32 CpuSub_CanHitForPitcher(void);
-s32 CpuSub_IsPitcherBattingInLastInning(void);
-s32 CpuSub_IsTiredPitcherBatting(void);
-s32 CpuSub_IsExhaustedPitcherBatting(void);
-s32 fn_1_2399E4(void);
-s32 CpuSub_IsBatterSubstitute(void);
-s32 CpuSub_HasOverduePinchHitter(void);
 /* By the computer's level, three steps each. */
 extern s32 Match_GetFieldingLead(void);
 
@@ -928,20 +634,6 @@ typedef struct PitcherChangeRule {
     u8 force;
     u8 rating;
 } PitcherChangeRule;
-extern const PitcherChangeRule pitcherChangeRules[];
-extern s32 Match_GetBattingLead(void);
-s32 CpuSub_AcceptAlways_23A328(void);
-s32 CpuSub_IsHalfInningStart_23A330(void);
-s32 CpuSub_AcceptAlways_23A348(void);
-s32 CpuSub_NeedsLeftySpecialist(void);
-s32 CpuSub_HasFacedTwoBatters(void);
-s32 CpuSub_IsFielderPitching(void);
-s32 CpuSub_IsPitcherTired(void);
-s32 CpuSub_IsPitcherExhausted(void);
-s32 fn_1_23A590(void);
-s32 fn_1_23A5C8(void);
-s32 CpuSub_IsPitcherSubstitute(void);
-s32 fn_1_23A64C(void);
 
 /* Somebody who isn't a pitcher is on the mound, and the pitcher may be changed. */
 static inline s32 needsRealPitcher(void) {
@@ -950,7 +642,6 @@ static inline s32 needsRealPitcher(void) {
     }
     return (*(u8 **)((u8 *)CpuSub_GetPlayerAtPosition(1) + 0xC))[0x62] != 1;
 }
-
 
 /* CpuSub_HasPitchersLeft. */
 s32 CpuSub_CountPitchersLeft(void);
@@ -983,9 +674,6 @@ static inline s32 ratingSwapGain(s32 aa, s32 ab, s32 ba, s32 bb) {
     return (ab - aa) + (ba - bb);
 }
 
-extern s32 CpuSub_HasMovedFielder(void);
-extern s32 CpuSub_RearrangeFielders(void);
-extern s32 CpuSub_PickFielder(u32, u32, s32);
 #pragma push
 #pragma auto_inline off
 #pragma dont_inline off
@@ -997,7 +685,6 @@ extern s32 CpuSub_PickFielder(u32, u32, s32);
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-extern s32 CpuSub_RateFielder(void *, u32, s32);
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -1028,9 +715,7 @@ extern s32 CpuSub_RateFielder(void *, u32, s32);
 
 #pragma push
 #pragma inline_depth(0)
-extern u8 *CpuSub_GetEntryAtPosition(s32);
 
-extern s32 CpuSub_PickPinchHitter(u32, u32, s32);
 #pragma push
 #pragma auto_inline off
 #pragma dont_inline off
@@ -1046,22 +731,10 @@ typedef struct MatchPlayerInfo {
     u8 unk10[0x14];
     u32 state; /* bits 10-12: kind, bits 5-9: turn */
 } MatchPlayerInfo;
-#pragma cplusplus on
-extern "C" s32 CpuSub_RatePowerHitter(const MatchPlayerInfo &info, s32 current);
-extern "C" s32 CpuSub_RateContactHitter(const MatchPlayerInfo &info, s32 current);
-extern "C" s32 CpuSub_RatePinchHitter(const MatchPlayerInfo &info, u32 position, u32 kind, s32 current);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma push
 #pragma dont_inline on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma pop
 
 #pragma pop
@@ -1092,7 +765,6 @@ extern "C" s32 CpuSub_RatePinchHitter(const MatchPlayerInfo &info, u32 position,
 
 #pragma pop
 
-extern u32 CpuSub_GetBestReserveContact(void);
 #pragma push
 #pragma inline_depth(0)
 
@@ -1132,8 +804,6 @@ extern u32 CpuSub_GetBestReserveContact(void);
 
 #pragma dont_inline on
 
-extern s32 CpuSub_PickReliever(u32, s32);
-extern s32 CpuSub_RearrangeDefence(void);
 #pragma push
 #pragma auto_inline off
 #pragma dont_inline off
@@ -1142,7 +812,6 @@ extern s32 CpuSub_RearrangeDefence(void);
 
 #pragma pop
 
-s32 CpuSub_RateReliever(void *info, u32 arg1, s32 arg2);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma inline_depth(0)
@@ -1159,7 +828,6 @@ s32 CpuSub_RateReliever(void *info, u32 arg1, s32 arg2);
 #pragma pop
 
 #pragma dont_inline reset
-s32 CpuSub_HasPitchersLeft(void);
 #pragma dont_inline on
 
 extern u32 Traits_GetPitcherRole(void *);
@@ -1179,7 +847,6 @@ extern u32 Traits_GetPitcherRole(void *);
 #pragma dont_inline on
 
 #pragma push
-s32 CpuSub_PickPinchRunner(u32 arg0, u32 arg1, s32 arg2);
 /* When the computer sends in a pinch runner: a row applies to the bases and batting order places in its
    masks, between two innings and two score differences (0 = no limit). */
 typedef struct PinchRunRule {
@@ -1194,9 +861,6 @@ typedef struct PinchRunRule {
     u8 force;
     u8 rating;
 } PinchRunRule;
-extern const PinchRunRule *lbl_1_data_614E8[4];
-extern s32 (*lbl_1_data_614F8[8])(u32);
-extern const u8 lbl_1_rodata_1FE88[3];
 
 /* The runner on a base (slots 1-3; 0xFF when it is empty). */
 static inline u8 runnerIn(s32 base) {
@@ -1219,18 +883,10 @@ static inline u32 isSubstitute(u32 position) {
 
 #pragma pop
 
-s32 CpuSub_RatePinchRunner(void *arg0, u32 arg1, s32 arg2);
-
 #pragma dont_inline reset
 
 #pragma push
 #pragma dont_inline on
-#pragma cplusplus on
-extern "C" u32 Traits_GetStealing(void *);
-extern "C" u32 Traits_GetBaseRunning(void *);
-extern "C" u32 Traits_GetHeadfirstSlide(void *);
-extern "C" u32 Traits_HasTackle(void *);
-#pragma cplusplus reset
 
 #pragma pop
 
@@ -1242,10 +898,6 @@ extern "C" u32 Traits_HasTackle(void *);
 
 #pragma dont_inline on
 
-extern void CpuSub_PickPitcher(void);
-extern s32 CpuSub_OrderPitcher(void);
-extern void CpuSub_PickFielders(void);
-extern s32 CpuSub_OrderFielders(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1258,7 +910,6 @@ extern s32 CpuSub_OrderFielders(void);
 
 #pragma dont_inline reset
 
-extern void CpuSub_PickWarmUps(void);
 #pragma opt_propagation off
 
 #pragma ppc_iro_level 1
@@ -1266,33 +917,10 @@ extern void CpuSub_PickWarmUps(void);
 #pragma ppc_iro_level reset
 
 #pragma cplusplus on
-struct Fn23C1CCObj {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(void *, s32); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(s32, s32); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C();
-    u8 pad[0xE4];
-    s32 unkE8;
-    s32 unkEC;
-    u8 unkF0;
-};
-#pragma cplusplus reset
-
-#pragma cplusplus on
 
 #pragma cplusplus on
 
 #pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 
 #pragma cplusplus reset
 
@@ -1300,123 +928,35 @@ struct Fn23C1CCObj {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void *TeamLogo_CreateFor(void *, s32, s32);
-extern "C" void *TeamLogo_CreateOtherFor(void *, s32, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" s32 *lbl_1_rodata_1FF30[3];
-extern "C" s32 lbl_1_data_617D0[4];
 
 #pragma cplusplus reset
 #pragma pop
 
-extern s32 TeamLogo_ShowArrangeTeam(void *, void *);
 extern void TeamLogo_SetTeam(void *, s32);
-extern void *ArrangeTeam_CreatePlayers(void *);
-extern void *fn_1_2CF18(void *, s32);
-extern void *fn_1_23ED6C(void *, s32, u8);
 
-extern s32 Match_IsSeasonMode(void);
-
-#pragma cplusplus on
-
-struct VObj23C4F0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64(s32);
-};
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct Fn23C5BCInner {
-    virtual void vf08(); virtual void vf0C(); virtual s32 vf10();
-};
-struct Fn23C5BCObj {
-    u8 pad[0xDC];
-    Fn23C5BCInner *unkDC;
-};
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void *FileData_LoadTexture(s32, s32);
 extern void *FileData_LoadPalette(s32, s32);
-extern const s32 lbl_1_rodata_1FF50[12];
 #pragma dont_inline off
 
 #pragma dont_inline reset
-extern s32 Text_GetLength(void *, u16 *);
-extern void LogoText_PlaceLetters(void *, u16 *, s32);
-extern void TextBase_Destroy(void *, s32);
-extern u8 lbl_1_data_61848[72];
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
 
 #pragma dont_inline off
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma push
 #pragma dont_inline off
 #pragma use_lmw_stmw on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma pop
 
-extern void *TeamLogo_Create(void *, void *, s32);
-extern s32 TeamLogo_Init(void *);
-extern void TeamLogo_SetTeamAndKind(void *, s32, s32);
-#pragma cplusplus on
-struct Fn23CDBCObj {
-    virtual void vf08(s32); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(void *, s32);
-};
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-extern u8 lbl_1_data_63810[64];
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct Fn23D1B4Sub {
-    virtual void vf08(s32); virtual void vf0C(s32); virtual void vf10(s32);
-};
-struct Fn23D1B4Cls {
-    u8 pad0[0xF0];
-    Fn23D1B4Sub sub;
-};
-
-#pragma cplusplus reset
-
-extern void TeamWordmark_Show(u8 *, s32, s32, s32, u8 *);
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -1424,13 +964,8 @@ extern void TeamWordmark_Show(u8 *, s32, s32, s32, u8 *);
 #pragma cplusplus on
 extern "C" s32 Team_IsMlb(s32);
 extern "C" s32 Team_IsArrange(s32);
-extern "C" s32 Team_IsExpansion(s32);
 extern "C" s32 Team_IsNone(s32);
 extern "C" s32 Team_IsLeagueLogo(s32);
-extern "C" s32 Team_IsSuccess(s32);
-extern "C" s32 Team_IsMii(s32);
-extern "C" s32 Team_IsMinorLeague(s32);
-extern "C" s32 Team_IsPlayerList(s32);
 
 #pragma cplusplus reset
 
@@ -1440,39 +975,13 @@ extern "C" s32 Team_IsPlayerList(s32);
 /* Pictures of the id sprite (lbl_1_data_61890): six rows, one per display mode, for each kind of id;
  * the second set is the one used when the sprite's 0xE0 flag is on. */
 typedef struct PictureRef { s32 resource; s32 archive; } PictureRef;
-typedef struct PictureTables {
-    PictureRef extra[6][10];
-    PictureRef teams[6][33];
-    PictureRef unk810[6][30];
-    PictureRef unkDB0[6][11];
-    PictureRef unkFC0[6][5];
-    PictureRef teamsAlt[6][33];
-    PictureRef unk16E0[6][30];
-    PictureRef unk1C80[6][11];
-    PictureRef unk1E90[6][5];
-} PictureTables;
-extern PictureTables lbl_1_data_61890;
-extern s32 TeamLogo_ShowRecord(void *, u8 *);
-extern void TeamLogo_CreateListDrawing(u8 *);
-extern void *Arrange_BuildWorkTeam(u8, u8, u8, u8, void *);
 
 #pragma opt_propagation off
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma opt_propagation reset
-
-extern PictureTables lbl_1_data_61890;
 
 /* The same tables as rows of {file, message id}, one row per language. */
 typedef struct NameRef61890 { s32 file; void *name; } NameRef61890;
-typedef struct NameTables61890 {
-    u8 pad0[0x1E0];
-    NameRef61890 players[3][66];
-    NameRef61890 tbl810[3][60];
-    NameRef61890 tblDB0[3][22];
-    NameRef61890 tblFC0[3][10];
-} NameTables61890;
 
 #pragma dont_inline on
 
@@ -1480,58 +989,13 @@ typedef struct NameTables61890 {
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-extern s32 TeamLogo_CreateArrangeDrawing(void *, s32);
-extern void fn_1_23E2F0(void *, s32);
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void *TeamFlag_CreateOtherIn(void *);
-extern "C" void *TeamFlag_CreateIn(void *);
-extern "C" void TeamFlag_SetCapColor(void *, u32);
-extern "C" void TeamFlag_SetLetter(void *, s32, u32);
-extern "C" void *TeamMark_CreateOtherIn(void *, s32);
-extern "C" void *TeamMark_CreateIn(void *, s32);
-extern "C" void *TeamMarkPicture_Create(void *, s32);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void *TextBase_Create(void *);
-extern void Text_SetLetterSpacing(void *, s32);
-extern void Text_SetLineSpacing(void *, s32);
-
-typedef struct Hdr23E4EC { u32 magic; u32 size; u8 p8[4]; u16 w; u16 h; u16 sx; u16 sy; u8 p14[4]; void *verts; void *a; void *b; u8 p24[8]; } Hdr23E4EC;
-typedef struct Pair23E4EC { s32 n; void *p; } Pair23E4EC;
-typedef struct S23E4EC {
-    u8 p0[0x40]; f32 w; f32 h; u8 p48[0xF4 - 0x48];
-    Hdr23E4EC hdr;
-    Pair23E4EC a;
-    Pair23E4EC b;
-    void *verts; void **tex0; void **tex1; s32 n; u8 p140[8]; u16 m; u8 p14A[0x178 - 0x14A];
-    s32 kind; s32 n0; s32 n1;
-} S23E4EC;
-void *FileData_LoadTexture(s32, s32);
-void *FileData_LoadPalette(s32, s32);
-void Picture_SetData(void *, void *);
-void *Memory_NewArray(u32);
-void Memory_DeleteArray(void *);
-
-extern void NameText_PlaceLetters(TextSprite *, u16 *, u32);
 
 #pragma push
 #pragma opt_propagation off
 
 #pragma pop
-extern void *fn_1_2CF18(void *, s32);
-extern s32 TeamLogo_ShowArrangeTeam(void *, void *);
 extern void TeamLogo_SetTeam(void *, s32);
 
 #pragma cplusplus on
@@ -1548,41 +1012,12 @@ extern void TeamLogo_SetTeam(void *, s32);
 
 #pragma cplusplus reset
 
-extern Data60AB0 lbl_1_data_63898[40];
-
 extern void TeamPicker_SetPlace(void *, s32, s32);
 extern void *PickerTeamList_Destroy(void *, int);
-extern void *Memory_NewInHeap(int, int);
 extern void *TeamPicker_Create(void *);
 extern void Task_Kill(void *);
 extern void *Task_Start(void *, void *, int);
-extern void *BullpenStage_Create(void *);
-typedef struct S24A4C0 { u8 pad[0x1B60]; u8 f60; u8 f61; u8 f62; u8 pad2[9]; s32 f6C; } S24A4C0;
-extern void *ModelFiles_Get(void);
-extern void *MotionFiles_Get(void);
-extern s32 ModelFiles_HasBasics(void *);
-extern void ModelFiles_ReserveBasics(void *);
-extern s32 ModelFiles_HasMemory(void *);
-extern void ModelFiles_CreateMemory(void *, s32, s32);
-extern s32 MotionFiles_HasMemory(void *);
-extern void MotionFiles_CreateMemory(void *, s32, s32, s32);
-extern void Model_LoadFiles(void *, s32);
-extern void ModelFiles_ReleaseMemory(void *);
-extern void ModelFiles_ReleaseList(void *, s32);
-extern void MotionFiles_ReleaseMemory(void *);
-extern void ModelFiles_ReleaseAll(void *);
 #pragma cplusplus on
-struct S24A65C {
-    u8 pad0[0x38];
-    V2423Del *f38;
-    V2423Del *f3C;
-    u8 pad40[0x1B60 - 0x40];
-    u8 f60;
-    u8 f61;
-    u8 f62;
-    u8 pad63;
-    V2423Del *objs[2];
-};
 struct Fn23FDBCObj {
     virtual void vf08();
     virtual void vf0C();
@@ -1986,7 +1421,6 @@ done:;
 }
 #pragma opt_optimizecontrolflow reset
 
-
 #pragma cplusplus on
 /* Shows or hides a bar of teams. */
 extern "C" void *TeamPicker_Show(void *arg0) {
@@ -1998,7 +1432,6 @@ extern "C" void *TeamPicker_Show(void *arg0) {
 }
 #pragma cplusplus reset
 
-
 /* Puts a bar of teams at a place of the screen. */
 void TeamPicker_SetPos(void *arg0) {
     void *p = *(void **)((u8 *)arg0 + 0x67C);
@@ -2007,7 +1440,6 @@ void TeamPicker_SetPos(void *arg0) {
     }
     Pane_SetPos(p);
 }
-
 
 void TeamPicker_GoNextPlace(s32 *);
 int TeamPicker_IsOtherPlace(void);
@@ -2207,7 +1639,6 @@ void TeamPicker_StartBack(void *arg0) {
 }
 extern s32 TeamPicker_CountToNextGroup(void *arg0);
 extern f32 TeamPicker_GetLogoGap(void);
-extern void Sound_Post(s32);
 typedef struct { f32 v; s32 n; } E24102C;
 typedef struct { u8 pad0[0x68C]; s32 state; u8 pad690[0x791 - 0x690]; u8 flag; u8 pad792[0x79C - 0x792]; E24102C e[8]; } O24102C;
 #pragma fp_contract off
@@ -2233,7 +1664,6 @@ void TeamPicker_StartNextGroup(O24102C *obj) {
 #pragma fp_contract reset
 extern u32 TeamPicker_CountToPreviousGroup(void *arg0);
 extern f32 TeamPicker_GetLogoGap(void);
-extern void Sound_Post(s32);
 typedef struct { f32 v; s32 n; } E24116C;
 typedef struct { u8 pad0[0x68C]; s32 state; u8 pad690[0x791 - 0x690]; u8 flag; u8 pad792[0x79C - 0x792]; E24116C e[8]; } O24116C;
 #pragma fp_contract off
@@ -2256,8 +1686,6 @@ void TeamPicker_StartPreviousGroup(O24116C *obj) {
     obj->state = 4;
 }
 #pragma fp_contract reset
-
-
 
 #pragma cplusplus on
 /* Slides the logos and strips of a bar one place to the right in eight frames. */
@@ -2449,7 +1877,6 @@ extern "C" s32 TeamPicker_UpdateJump(void *arg) {
 }
 #pragma cplusplus reset
 
-
 float TeamPicker_GetSmaller(float a, float b);
 float TeamPicker_GetLarger(float a, float b);
 /* Keeps a number between two limits. */
@@ -2477,13 +1904,6 @@ void fn_1_2419CC(void *arg0) {
 void fn_1_2419D8(void *arg0, u8 arg1) {
     *((u8 *)arg0 + 0x2D) = arg1;
 }
-
-typedef struct Unk2419E0VTable {
-    u8 pad0[0x1C];
-    s32 (*unk1C)(void *);
-    u8 pad20[8];
-    void (*unk28)(void *);
-} Unk2419E0VTable;
 
 #pragma cplusplus on
 class Unk2419E0Sub {
@@ -2547,7 +1967,6 @@ extern s32 lbl_1_data_64018[];
 typedef struct { s32 v[2]; } It241B34;
 typedef struct { s32 x0; s32 x4; s32 x8; u8 padC[5]; u8 b11; u8 pad12[2]; void *x14; } P241B34;
 typedef struct { u8 pad0[0x660]; s32 a; u8 pad[0x690 - 0x664]; s32 b; u8 pad2[0x69C - 0x694]; } Q241B34;
-typedef struct { u8 pad0[0x66C]; s32 a; u8 pad[0x69C - 0x670]; s32 b; } R241B34;
 #define C241B34(p) ((P241B34 *)TeamPicker_GetEntry(p))
 #pragma opt_common_subs off
 /* Puts the logos of the seven teams that are seen in a bar, with the colour of their leagues. */
@@ -2623,13 +2042,10 @@ void TeamPicker_DrawStrips(void * s_) {
     }
 }
 
-
-
 extern "C" void TeamPicker_DrawStrips(void *);
 /* Goes back to the previous place of the list of a bar. */
 extern "C" void TeamPicker_GoPreviousPlace(s32 *arg0) { *arg0 = *arg0 - 1; }
 
-extern "C" void TeamWordmark_Show(u8 *, s32, s32, s32, u8 *);
 extern "C" void StretchFrame_SetStill(void *, s32);
 extern "C" void ButtonIcon_SetPressed(void *, s32);
 /* Turns off the frame and the buttons of a bar of teams while something else is used, or on again. */
@@ -2652,8 +2068,6 @@ extern "C" void TeamPicker_SetInactive(u8 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void Pane_SetClipping(void *, s32);
-extern "C" void Pane_SetRectTransformed(void *, s32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void Math_SetPoint(void *, f32, f32);
 extern "C" void TeamPicker_GetWindow(f32 *);
@@ -2852,7 +2266,6 @@ extern "C" void TeamPicker_FreeStrips(u8 *arg0) {
 }
 
 extern s32 lbl_1_data_64018[];
-extern void Picture_Load(void *, s32, s32);
 /* Creates the coloured backgrounds of the logos of a bar. */
 extern "C" void TeamPicker_BuildLogoBacks(u8 *arg0) {
     u8 local10[16] __attribute__((aligned(16)));
@@ -3108,7 +2521,6 @@ extern "C" void TeamPicker_PlaceParts(struct Obj2412A8 *obj, f32 scale) {
     }
 }
 
-
 /* Tells where the picture of the button of the previous team goes, by the controller. */
 extern "C" void TeamPicker_GetLeftButtonPos(void *arg0) {
     Math_ClearVec4(arg0);
@@ -3196,8 +2608,6 @@ void TeamPicker_GetLeftStripOffset(void *arg0) {
 }
 
 extern void Math_ClearRect(void *);
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, s32);
 /* Tells which part of the screen the logos of a bar can be seen in. */
 void TeamPicker_GetWindow(f32 *arg0) {
     f32 a[4] __attribute__((aligned(16)));
@@ -3339,8 +2749,6 @@ int PickerTeamList_AddBlock(void *arg0) {
     return 1;
 }
 
-extern void *TeamGrid_Create(void *, f32, void *, void *, void *, void *, void *, void *);
-extern void TeamGrid_Build(void *, void *);
 /* Copies the record of a team of a bar. */
 void PickerTeamList_CopyEntry(void *__restrict arg0, void *__restrict arg1) {
     ((Unk24356C *)arg0)->unk0 = ((Unk24356C *)arg1)->unk0;
@@ -3380,7 +2788,6 @@ void *PickerTeamList_DestroyBlock(void *arg0, s32 arg1) {
     return arg0;
 }
 #pragma pop
-
 
 #pragma optimize_for_size off
 

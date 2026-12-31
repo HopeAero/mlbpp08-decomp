@@ -11,7 +11,6 @@ extern void BlinkList_ClearPlace(s32 *);
 extern void BlinkEntry_Init(void *);
 extern void BlinkList_SetPlace(s32 *, s32 *);
 
-
 extern void *Memory_NewInHeap(s32, s32);
 extern void *lbl_1_data_6360[];
 extern u8 lbl_1_data_141648[];
@@ -89,7 +88,6 @@ public:
 extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void TeamGrid_Show(u8 *arg0);
 class V589F8 {
@@ -113,7 +111,6 @@ extern "C" {
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
@@ -131,16 +128,12 @@ void TeamGrid_Show(u8 *arg0);
 
 #pragma use_lmw_stmw reset
 
-
-extern void Memory_Delete(void *);
 #pragma scheduling on
 
 #pragma scheduling reset
 
-
 #pragma scheduling reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -151,13 +144,11 @@ extern void Memory_Delete(void *);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -166,7 +157,6 @@ extern void* gFrameCount[];
 #pragma cplusplus reset
 
 #pragma scheduling on
-
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -307,7 +297,6 @@ extern "C" void MenuBackground_Build(Self5AFEC *self) {
 #pragma cplusplus reset
 #pragma ppc_iro_level reset
 
-
 void MenuBackground_End(void) {
 }
 
@@ -406,7 +395,6 @@ extern "C" void MenuBackground_SetFrame(Self5AFEC *self, s32 idx) {
 }
 #pragma cplusplus reset
 #pragma ppc_iro_level reset
-
 
 void **BlinkList_InitLink(void **arg0);
 void *BlinkList_CreateLink();
@@ -559,7 +547,6 @@ extern "C" u32 *BlinkList_GetEntry(s32 *arg0) {
 #pragma inline_depth (smart)
 #pragma scheduling reset
 
-
 #pragma cplusplus on
 struct T5B9C4Obj { virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
 extern "C" void BlinkList_CopyPlace(s32 *, s32 *);
@@ -683,7 +670,6 @@ s32 BlinkList_GetNextLink(void *arg0);
 void *BlinkList_GetLinkValue(void *arg0);
 
 void *BlinkList_DestroyLink(void *arg0, int arg1);
-
 
 u32 lbl_1_data_6340[8] = { 0x400864b4, 0x400864b4, 0x40086604, 0x40086604, 0x40086604, 0x40086604, 0x40086604, 0 };
 void *lbl_1_data_6360[8] = {

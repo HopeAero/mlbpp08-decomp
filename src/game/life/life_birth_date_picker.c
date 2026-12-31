@@ -5,47 +5,14 @@
 struct D6A40_Del {
     virtual ~D6A40_Del();
 };
-struct D890C_Holder {
-    D6A40_Del *object;
-};
 #pragma cplusplus reset
-extern const f32 lbl_1_rodata_291E0;
-extern u8 lbl_1_data_1330B8[12];
-extern u8 lbl_1_data_1331F8[64];
-extern void PanelHolder_InitNull();
-extern void PanelHolder_Destroy();
-void PitchBarHolder_InitNull(int *);
-void *AbilityRow_Create(void *);
-void *AbilityRow_Destroy(void *, int);
-extern void *PitchBarHolder_Destroy(void *, int);
 u8 *Life_GetNewPlayer(void);
-extern u8 PackedPlayer_GetMainPosition(void);
 void LifeInputPanel_Update(void *);
 void LifeInputPanel_KeepChoice(void *);
 void fn_1_4C05E8(void);
 extern s32 Pane_SetPosXY();
-extern s32 ListCursor_GetRow(void *);
-extern s32 ListCursor_GetColumn(void *);
-extern void PackedPlayer_SetThrowingHand(void *, u8);
-extern void PackedPlayer_SetBattingSide(void *, u8);
-s32 *DrillList_GetAt(void *, u32);
-void ComposedPictureHolder_Init(int *arg0, int arg1);
-void Pane_SetPos(void *);
-void *DrillList_Init(void *);
 void *Memory_New(u32);
-void *LifePracticeList_Create(void *);
-extern u8 lbl_1_data_133078[64];
-void *DrillList_Create(void *);
-void ComposedPictureHolder_InitNull(int *);
-extern void PanelHolder_Init(int *, int);
-extern void CursorFrameHolder_Init(void *, int);
-extern void Blinker_Create(void *);
-void *LifePracticePanel_Create(void *);
 void Screen_AttachNode(void *, void *);
-void *LifePitchChart_Create(void *);
-void PitchChart_AttachTo(void *, void *);
-void LifePitchChart_Build(void *, void *);
-s32 *DrillList_GetSlot(void *, u32);
 extern void Pane_SetRoot(void *, s32);
 extern void Picture_Load(void *, s32, s32);
 extern void SurfBuilder_Clear(void *);
@@ -65,8 +32,6 @@ extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 ListCursor_MoveLeft(void *);
 extern s32 ListCursor_MoveRight(void *);
-extern void Life_SetPitcherType(u8);
-extern void Life_SetBatterType(u8);
 #pragma cplusplus on
 class Obj40352C {
 public:
@@ -123,23 +88,8 @@ struct fn_1_401774_cls {
     virtual void vf60();
     virtual void vf64();
 };
-struct fn_1_403864_cls {
-    virtual void vf08(int a);
-};
-struct fn_1_403864_obj {
-    char pad0[0xE8];
-    fn_1_403864_cls *obj;
-};
 struct fn_1_4071D8_cls {
     virtual void vf08(int a);
-};
-struct fn_1_4072EC_cls {
-    virtual ~fn_1_4072EC_cls();
-};
-struct fn_1_4029B0_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int a);
 };
 struct fn_1_4040EC_obj {
     char pad0[0xE0];
@@ -148,127 +98,37 @@ struct fn_1_4040EC_obj {
 #pragma cplusplus reset
 
 void LifeInputPanel_Release(void *);
-void *LifeAdvantagePanel_Create(void *);
 void Task_Start(void *, void *, s32);
-void *PanelPictureList_Init(void *);
-extern u8 lbl_1_data_132738[16];
 void ListCursor_Destroy(void *, s32);
-void Slide_Destroy(void *, s32);
-void __destroy_arr(void *, void *, s32, s32);
-void fn_1_D8B7C(void *, s32);
 void Pane_Destroy(void *, s32);
 void Picture_Destroy(void *, s32);
 void LifeInputPanel_Destroy(void *, s32);
-void Blinker_Destroy(void *, s32);
-void CursorFrameHolder_Destroy(void *, s32);
 int Memory_Delete(void *);
 void *Memory_NewInHeap(u32, s32);
-void *LifeHandPanel_Create(void *);
 void *LifeInputPanel_Create(void *);
 void Picture_Create(void *);
 void *Pane_Create(void *);
-void __construct_array(void *, void *, void *, s32, s32);
 void *ListCursor_Create(void *);
-void *Math_ClearVec4(void *);
-extern u8 lbl_1_data_132760[112];
-extern u8 lbl_1_data_1326C8[112];
-void *Slide_Create(void *);
-void *PanelPictureList_Create(void *);
 extern void *lbl_1_data_132A28[];
-extern u8 lbl_1_data_132EC8[32];
-void PitchChart_Destroy(void *, s32);
-#pragma cplusplus on
-class Obj404FB8 { public: virtual void v08(s32); };
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
-#pragma cplusplus on
-extern "C" void PanelPictureIter_Clear(void *);
-extern "C" void PanelPictureList_Begin(void *, u32);
-extern "C" void PanelPictureIter_Copy(void *, void *);
-extern "C" void *PanelPictureIter_Get(void *);
-extern "C" void PanelPictureIter_Next(s32 *);
-extern "C" void PanelPictureList_End(void *, void *);
-extern "C" int PanelPictureIter_NotEqual(void);
 
-#pragma cplusplus reset
 #pragma dont_inline reset
-
-void PanelPictureIter_Init(void *arg0, s32 arg1, s32 arg2);
 
 #pragma scheduling off
 
 #pragma scheduling reset
-extern void *PanelPictureList_GetAt(void *, void *);
-void *PanelPictureIter_Get();
 
-int PanelPictureList_GetSize(int *arg0);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 void LifeInputPanel_Open(void *);
-void LifeAdvantagePanel_FillOptions(void *);
-int Life_GetTrait(s32);
-void LifeInputPanel_SetStep(void *, s32);
-void LifeAdvantagePanel_MarkTaken(void *);
-void LifeAdvantagePanel_GoToChosen(void *);
 void LifeInputPanel_SetState(void *, s32);
 #pragma cplusplus on
 
-extern "C" void fn_1_8240C_dummy_never(void);
 extern "C" int ListCursor_GetIndex(void *);
-extern "C" int LifeAdvantagePanel_GetTraitAt(void *, int);
-extern "C" void Life_SetTrait(void *, u8);
-extern "C" int PanelPictureList_Push(s32 *, s32 *);
-extern "C" s32 ListCursor_GetVisibleRow(void *);
-struct fn_1_402570_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-};
-struct fn_1_402570_obj {
-    char pad0[0x7AC];
-    fn_1_402570_cls *obj;
-};
-class V401C78 {
-public:
-    virtual void m0();
-    virtual void m1();
-    virtual void m2(s32);
-    virtual void m3(); virtual void m4();
-    virtual s32 m5();
-    virtual void m6();
-    virtual s32 m7();
-    virtual void m8();
-    virtual void m9();
-    virtual void m10();
-    virtual void m11();
-    virtual void m12();
-    virtual void m13();
-    virtual void m14();
-    virtual void m15(s32);
-    virtual void m16();
-    virtual void m17(s32);
-    virtual void m18();
-    virtual void m19();
-    virtual void m20();
-    virtual void m21();
-    virtual void m22();
-    virtual void m23(); virtual void m24(); virtual void m25();
-};
 extern "C" {
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
-extern "C" void LifeAdvantagePanel_PlaceCursor(u8 *arg0);
-extern "C" void LifeAdvantagePanel_GoToChosen(void *self_);
-extern "C" void LifeAdvantagePanel_StartScroll(u8 *arg0);
-extern "C" void LifeAdvantagePanel_MarkTaken(void *);
-extern "C" void Life_SetTrait(void *, u8);
-extern "C" void LifeInputPanel_SetChanged(void *, s32);
 extern "C" void LifeInputPanel_SetState(void *, s32);
 extern "C" void fn_1_4C05E4(void);
 extern "C" s32 Input_IsUpPressed(s32);
@@ -278,60 +138,27 @@ extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" int ListCursor_GetIndex(void *);
-extern "C" s32 ListCursor_GetLastVisibleRow(void *);
-extern "C" void *ListCursor_MoveUp(void *);
-extern "C" void *ListCursor_MoveDown(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
 }
 
-extern "C" s32 Math_SetPoint(...);
 extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *Engine_GetSound(void);
-extern "C" f32 Pane_GetY(void *);
 struct ScrollPos4027A0 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4027A0 { f32 v[4]; EmptyPos4027A0() {} } __attribute__((aligned(16)));
-struct ScrollMove4027A0 {
-    virtual void vf08(); virtual void vf0C(ScrollPos4027A0, s32); virtual void vf10(); virtual void vf14();
-    virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28();
-};
 #pragma dont_inline off
-extern "C" int Life_GetTrait(s32);
-extern "C" u8 LifeAdvantagePanel_FindTrait(void *arg0, u8 arg1);
 extern "C" void ListCursor_SetIndex(void *, u8);
-extern "C" s32 ListCursor_GetCount(void *);
-extern "C" s32 ListCursor_GetRow(void *);
 extern "C" void Pane_SetY(void *, f32);
 
 #pragma dont_inline reset
 
-extern s32 lbl_1_data_1324D8[34];
-extern s32 lbl_1_data_132560[33];
-extern "C" void ListCursor_SetCount(void *, s32);
-extern "C" void ScrollBar_SetCount(void *, s32);
-extern "C" void *PanelPictureList_At(void *, void *);
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-extern u8 PackedPlayer_GetMainPosition();
-
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_15A90[12];
-void *PanelPictureList_Init(void *);
-void *PanelPictureChunk_Create(void *);
-
-int PanelPictureList_AddChunk(void *arg0);
-
-extern u32 lbl_1_data_15A9C[3];
-
-#pragma cplusplus on
 
 #pragma cplusplus reset
 
@@ -345,12 +172,9 @@ extern "C" void LifeInputPanel_Release(void *);
 
 #pragma cplusplus reset
 
-extern s32 PackedPlayer_GetBattingSide(void);
-extern s32 PackedPlayer_GetThrowingHand(s32);
 extern void ListCursor_SetIndex(void *, u8);
 
 #pragma cplusplus on
-extern "C" void LifeHandPanel_PlaceCursor(u8 *arg0);
 class V4031EC_134 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -358,53 +182,19 @@ public:
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(f32, f32);
 };
-class V4031EC_840 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
-struct Obj4031EC {
-    u8 pad0[0x134];
-    V4031EC_134 *unk134;
-    u8 pad138[0x8];
-    u8 unk140[0x100];
-    u8 unk240[6][0x100];
-    V4031EC_840 *unk840;
-    u8 unk844[0x6C];
-    f32 unk8B0[2];
-    u8 pad8B8[8];
-    u32 unk8C0;
-    u32 unk8C4;
-};
 extern "C" {
-    extern s32 lbl_1_data_132748[6];
     void LifeInputPanel_Build(void *);
     void *LifeInputPanel_GetGroup(void *);
     V4031EC_134 *Screen_CreatePanel(void *, s32);
     void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
     void Pane_SetRoot(void *, s32);
     void Picture_Load(void *, s32, s32);
-    void Math_CopyVec4_F118(f32 *, f32 *);
-    u32 __cvt_fp2unsigned(f32);
-    void ListCursor_InitGrid(void *, s32, s32, s32, s32);
-    V4031EC_840 *CursorFrame_New(void *, s32);
-    void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 }
 
 #pragma cplusplus reset
 
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void *ListCursor_MoveUp(void *);
-extern void *ListCursor_MoveDown(void *);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
-extern void LifeHandPanel_PlaceCursor(u8 *);
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma opt_common_subs off
 
@@ -444,8 +234,6 @@ public:
 };
 typedef void (V4039CC::*State4039CC)();
 extern void *lbl_1_data_132848[];
-extern const f32 lbl_1_rodata_29180;
-extern const f32 lbl_1_rodata_29184;
 
 /* Creates the arrow that shows that something went up or down. */
 extern "C" void *ChangeArrow_New(void *arg0, void *arg1) {
@@ -577,8 +365,6 @@ extern "C" void *LifeBackdrop_New(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-extern void Picture_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 /* Deletes the big picture behind the screens of MLB Life. */
 void *LifeBackdrop_Destroy(void *arg0, s32 arg1) {
     void Pane_Destroy(void *, s32);
@@ -613,7 +399,6 @@ void LifeBackdrop_SetPicture(u8 *arg0, s32 arg1) {
         Picture_Load(arg0 + 0xE0, lbl_1_data_132888[arg1], lbl_1_data_1328A8[arg1]);
     }
 }
-
 
 extern void *lbl_1_data_1329D8[];
 /* Tells which background picture goes with a house, by day or by night. */
@@ -697,7 +482,6 @@ extern "C" void LifeStoryPicture_SetPicture(u8 *arg0, s32 arg1) {
     }
 }
 
-extern "C" s32 ListCursor_GetVisibleRow(void *);
 extern "C" void *LifeBirthDatePicker_Create(void *arg0);
 /* Tells which file has a drawing of the talks. */
 extern "C" s32 LifeStoryPicture_GetFile(s32 arg0) {
@@ -782,7 +566,6 @@ extern "C" void LifeBirthDatePicker_RunStep(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 class V4031EC_134;
-class V4031EC_840;
 struct V4045A4 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -859,7 +642,6 @@ extern "C" void LifeBirthDatePicker_Build(void *self_) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 /* Gives the picture group of a number that can be changed, to place it or show it. */
 s32 NumberSpinner_GetNode(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xE8);
@@ -921,14 +703,11 @@ void LifeBirthDatePicker_Open(u8 *self) {
 }
 #pragma use_lmw_stmw reset
 
-
 /* Gives the value of a number that can be changed. */
 s32 NumberSpinner_GetValue(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xB8);
 }
 
-void LifeInputPanel_KeepChoice(void *);
-u8 *Life_GetNewPlayer(void);
 void PackedPlayer_SetBirthYear(u8 *, u16);
 void PackedPlayer_SetBirthMonth(u8 *, u16);
 void PackedPlayer_SetBirthDay(u8 *, u16);
@@ -983,7 +762,6 @@ extern "C" void LifeBirthDatePicker_Update(Obj40352C *self) {
 
 #pragma dont_inline reset
 
-void fn_1_4C05E8(void);
 void fn_1_404B8C(void) {
     fn_1_4C05E8();
 }

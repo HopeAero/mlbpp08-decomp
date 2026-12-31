@@ -117,13 +117,10 @@ extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
 
-
 extern struct { u8 unk0[32]; } gMem2Heap;
-
 
 extern void Memory_Delete(void*);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -131,11 +128,9 @@ extern void Memory_Delete(void*);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma push
 #pragma ppc_iro_level 1
-
 
 /* Starts the renderer: video mode, frame buffer, command buffer, copy buffer, default lights and a first clear. */
 
@@ -145,15 +140,12 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline reset
 
-
 #pragma schedule twice
 #pragma scheduling reset
-
 
 GfxMtx34 Mtx_Concat3(GfxCamera *, GfxCamera *);
 void GXLoadPosMtxImm(GfxMtx34 *, s32);
 void GXLoadNrmMtxImm3x3(f32 (*)[3], s32);
-
 
 static inline void GfxUpdateView(GfxState *__restrict p) {
     f32 nrm[3][3];
@@ -171,7 +163,6 @@ static inline void GfxUpdateView(GfxState *__restrict p) {
     GXLoadNrmMtxImm3x3(nrm, 0);
 }
 
-
 /* Loads the bone matrices of a model (or only the view when there are none) and their rotation part. */
 
 #define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
@@ -180,14 +171,11 @@ static inline void GfxUpdateView(GfxState *__restrict p) {
 
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
-
 
 #define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
 #define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
-
 
 /* 2D camera for a picture of Layout_GetWidth x Layout_GetHeight units, centred vertically on the screen. */
 
@@ -200,22 +188,18 @@ static inline void GfxUpdateView(GfxState *__restrict p) {
 #pragma scheduling reset
 #pragma scheduling reset
 
-
 #pragma push
 #pragma fp_contract off
 #define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
-
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
 #define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
 
-
 /* Textured rectangle in one colour. rect and uv are {x0, y0, x1, y1}; snap rounds the corners to whole pixels. */
 
 #pragma pop
-
 
 /* Textured quadrilateral in one colour, as a strip of 4 free corners; uv is {u0, v0, u1, v1}. snap rounds the corners to whole pixels. */
 
@@ -225,11 +209,9 @@ static inline void GfxUpdateView(GfxState *__restrict p) {
 #pragma ppc_iro_level 1
 #define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
 
-
 /* Rectangle of the loaded texture in one colour; uv is given in texels and divided by the size of the texture. */
 
 #pragma pop
-
 
 #define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
@@ -256,11 +238,9 @@ extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 #pragma cplusplus on
 #pragma function_align 4
 
-
 /* Runs the HOME button menu for one frame: opens it, waits for the choice, fades the sound. */
 
 #pragma pop
-
 
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
@@ -276,7 +256,6 @@ extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 
 #pragma pop
 
-
 #define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
 /* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
 
@@ -287,7 +266,6 @@ extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 s32 Memory_New(M2C_UNK);
 M2C_UNK Task_Start(s32, s32, M2C_UNK);
 
-
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 #pragma opt_common_subs off
@@ -296,7 +274,6 @@ M2C_UNK Task_Start(s32, s32, M2C_UNK);
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -312,7 +289,6 @@ M2C_UNK Task_Start(s32, s32, M2C_UNK);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -321,7 +297,6 @@ M2C_UNK Task_Start(s32, s32, M2C_UNK);
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus reset
 /* End request setup. */
@@ -336,7 +311,6 @@ extern "C" void (PtmfHolder::*lbl_8015605C)(s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156068)(s32);
 
@@ -344,7 +318,6 @@ extern "C" void (PtmfHolder::*lbl_80156068)(s32);
 extern "C" void (PtmfHolder::*lbl_80156074)(s32);
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156080)(s32);
@@ -380,12 +353,9 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 #pragma scheduling reset
 #pragma dont_inline reset
 
-
-extern void Memory_Delete(void *);
 #pragma peephole on
 
 #pragma peephole reset
-
 
 #pragma dont_inline on
 
@@ -393,20 +363,15 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
 
-
 #pragma optimize_for_size on
-
 
 #pragma optimize_for_size reset
 
-
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
-
 
 #pragma scheduling off
 
@@ -414,10 +379,8 @@ extern void Memory_Delete(void *);
 
 #pragma scheduling off
 #pragma scheduling reset
-
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -487,8 +450,6 @@ void *lbl_80156378[8] = {
     0, 0, (void *)BootScreenTask_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)BootScreenTask_Update, (void *)BootScreenTask_End, 0
 };
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset

@@ -6,70 +6,12 @@
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
 
-#pragma cplusplus on
-struct VDel5557D4 { virtual void vf08(int); };
-struct VObj6EBDFC { virtual ~VObj6EBDFC(); };
-#pragma cplusplus reset
-
-typedef struct {
-    void *vt;                       /* 0x000 */
-    u8 unk4[0x290];
-    struct VObj6EBDFC *layers[3];   /* 0x294 */
-    struct VObj6EBDFC *cameras[3];  /* 0x2A0 */
-    struct VObj6EBDFC *ambients[3]; /* 0x2AC */
-    struct VObj6EBDFC *colours[3];  /* 0x2B8 */
-    u8 ownLayers;                   /* 0x2C4 */
-    u8 ownCameras;                  /* 0x2C5 */
-    s32 colour;                     /* 0x2C8 */
-    u8 front[17][6];                /* 0x2CC */
-    u8 back[17][6];                 /* 0x332 */
-    u8 unk398[8];
-    u8 view[4];                     /* 0x3A0 */
-} Obj6EBDFC;
 extern void *lbl_1_data_165020[];
-extern u8 gStadiumBackLightColours[17][6];
-extern u8 gStadiumFrontLightColours[17][6];
-extern void *PlayCamera_Create(void *);
-extern void *fn_1_7556B4(u8 *);
 
-typedef struct { s32 v[5]; } Unk6E4C74;
 extern s32 lbl_1_data_1646C0[][6];
 extern void Picture_Load(void *, s32, s32);
 extern s32 Memory_New(s32);
-extern u32 gShopCart;
-extern u8 lbl_1_data_164BA8[24];
-extern void Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
-extern void Stadium_Create(void *, s32);
-extern void *Stadium_Destroy(void *, s32);
-extern void Stadium_Build(void);
-extern void Ball_SetBounceScale(f32, f32);
-extern f32 lbl_1_rodata_44F30;
-extern f32 lbl_1_rodata_44F34;
-extern void *StadiumTree_Destroy(void *, s32);
-extern void *StadiumMesh_Destroy(void *, s32);
-extern void *CaptureTexture_Destroy(void *, s32);
 extern void *StadiumView_Destroy(void *, s32);
-extern void *UpdateTask_Destroy(void *, s32);
-extern void *ChaseField_Destroy(void *, s32);
-extern u8 lbl_1_data_1649A8[176];
-extern u8 lbl_1_data_164DC0[176];
-extern u8 *gReplay;
-extern u8 *gMatch;
-extern s32 Replay_IsBottomHalf(void);
-extern void Stadium_SetDistantDrawing(void *, s32);
-extern u8 lbl_1_data_164E70[176];
-extern u8 *gGameState;
-extern void SoundOptions_ApplyLevels(u8 *);
-extern u8 lbl_1_data_164818[224];
-extern u8 lbl_1_data_1648F8[176];
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *__construct_new_array(void *, void *, void *, s32, s32);
-extern void *Memory_NewArray(u32);
-extern s32 Crowd_Update(void *);
-extern s32 CrowdPicture_Create(s32);
-extern void *CrowdPiece_Create(void *);
-typedef struct { s32 x, y, z; } Tri32F;
 #pragma cplusplus on
 class C6EDA7C;
 typedef void (C6EDA7C::*Pm6EDA7C)();
@@ -82,52 +24,6 @@ public:
     s32 index;
 };
 #pragma cplusplus reset
-extern void Runner_StartHomeRunTrot(void *);
-extern void Runner_StartHomeRunThirdBase(void *);
-extern void PlayCamera_SetPathFrame(void *, s32, s32);
-extern u8 Play_IsGameEndingHomeRun(void);
-extern void fn_1_3EF0B8(void);
-extern void Screen_StartFadeOut(s32);
-extern u8 lbl_1_data_1652EC[12];
-extern u8 lbl_1_data_16531C[12];
-extern u8 lbl_1_data_1652F8[36];
-extern u8 __ptmf_null[16];
-extern const f32 lbl_1_rodata_45100;
-extern u8 *gField;
-extern void *Ballpark_GetStadium();
-extern void Stadium_SetCrowdLevel(void *, s32);
-extern void *SoundMenu_Create(void *, s32);
-extern void *MainSavePort_New();
-extern void *Scene_GetManager(void);
-extern s32 fn_1_DA32C(void *);
-extern void Scene_ShowBackground(void *);
-extern void MenuScreen_Build(void *);
-extern void SoundMenu_BuildParts(void *);
-extern void SoundMenu_RefreshRows(void *, s32);
-extern s32 __ptmf_test(void *);
-extern s32 __ptmf_cmpr(void *, void *);
-extern void __ptmf_scall(void *, void *);
-extern void *Play_GetScene(void);
-extern u8 PlayScene_IsRunnerMotionDone(void *, u8);
-extern u8 lbl_1_data_1650D0[12];
-typedef struct DLNode6E { void *vt; struct DLNode6E *next; struct DLNode6E *prev; } DLNode6E;
-extern u32 lbl_1_data_164600[4];
-extern u32 *gShopWallet;
-extern void Sky_Show(void *, s32);
-extern void *ModelNode_GetTextureSet(void *);
-extern void fn_8005F444(void *, s32);
-extern void fn_8005F454(void *, f32);
-void *Memory_NewInHeap(s32, s32);
-#pragma cplusplus on
-struct V6E7600 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-struct VObj6E1778 {
-    virtual void vf08(int);
-};
-#pragma cplusplus reset
 #pragma cplusplus on
 struct PtmfOwner;
 typedef void (PtmfOwner::*PtmfFn)(void);
@@ -136,128 +32,20 @@ struct PtmfOwner {
     PtmfFn fn;
 };
 #pragma cplusplus reset
-#pragma cplusplus on
-class VObjAC {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
-    virtual void vA0(); virtual void vAC(s32 a);
-};
-extern "C" void Stadium_Update(void *);
-#pragma cplusplus reset
-#pragma cplusplus on
-class Obj6E8AC4 {
-public:
-    virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
-    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC(s32 a);
-};
-#pragma cplusplus reset
-extern void LampGlare_Show(void *, s32);
-extern void *FileData_GetAddress(s32, s32);
 extern struct { u8 pad[0x44]; s32 idx; } *gStadium;
-extern void Stadium_ShowLampPieces(void *);
-extern void Stadium_SetHighView(void *, s32);
-extern void Sky_SetHighView(void *, s32);
-extern void Rain_Set();
-extern void StadiumBoard_ShowFinal(void *, u8 *, u8 *);
-#pragma cplusplus on
-class VObj6E898C {
-public:
-    virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(s32, s32, u8); virtual void v84(s32, s32, u8); virtual void v88(s32, s32, u8); virtual void v8C();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
-    virtual void vA0(); virtual void vA4(s32, s32, u8 *);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj6E8250 {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
-    virtual void v90(); virtual void v94(); virtual void v98(s32 a); virtual void v9C();
-    virtual void vA0(); virtual void vA4(s32 a); virtual void vA8(); virtual void vAC(s32 a);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class fn_1_6EBC38_Cls {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-class VObj6E18F4 { public: virtual ~VObj6E18F4(); };
-#pragma cplusplus reset
-
-extern void *ShopCardPlaceList_DestroyLink(void *, int);
-extern void CardList_FindEntry(void);
-void *ShopCartEntry_Init(u8 *);
-extern void ShopCart_Allocate(void);
-extern s32 Save_IsUnlocked(s32);
-extern void *ShopCart_GetEntry(void *, s32);
-extern void ShopCartEntry_SetOwned(void *, s32);
-extern void ShopCardPlaceList_FreeLink(void *);
-extern unsigned char lbl_1_data_164628[24];
-void *ShopCardPlaceList_CreateEnd(void *);
-void ShopCardPlaceList_InitLink(void *);
-void ShopCardPlaceList_Clear(void *);
-extern u8 lbl_1_data_16461C[16];
-extern unsigned char lbl_1_data_164640[];
-extern u16 CardCollection_GetPlayerId(void *, void *);
-extern void CardCollection_LoadPlayer(void *, u16);
-void *ShopCardPlaceList_Create(void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma push
 #pragma optimization_level 1
 
 #pragma pop
 
-extern u8 lbl_1_data_164610[12];
-extern void CardList_Create(void *);
-extern void ShopCardPool_Clear();
-extern void *Player_Create(void *);
-extern void *Player_Destroy(void *, int);
-extern u8 Player_GetMainPosition(void *);
-extern s32 CardCollection_GetCardCount(s32);
-void ShopCardPool_LoadPlayer(void *, void *, void *);
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -267,20 +55,6 @@ void ShopCardPool_LoadPlayer(void *, void *, void *);
 
 #pragma dont_inline reset
 
-void ShopCardPlaceList_Clear(void *);
-void ShopCardPlaceList_RemoveLast(void *);
-void ShopCardPlaceList_GetEnd(void *, void *);
-void ShopCardPlaceList_GetFirst(void *, void *);
-#pragma dont_inline on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma dont_inline reset
-
-void ShopCardPlaceList_InitPlace(int *, int);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -288,149 +62,48 @@ void ShopCardPlaceList_InitPlace(int *, int);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void *ShopCardPlaceList_Destroy(void *, int);
-extern void CardList_Destroy(void *, int);
-
-extern u32 gShopCardPool;
-void *Memory_NewInHeap(s32, s32);
-void *ShopCardPool_Create(void *);
-extern void ShopCardPool_Free(void);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void ShopCardPool_Allocate(void);
-void *ShopCardPool_Get(void);
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-void *ShopCardPool_Create(void *);
-
-#pragma cplusplus on
-class Obj6E1CB0 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-};
-
-#pragma cplusplus reset
-
-int CardList_Append(void *arg0, void *arg1);
-void CardList_ReadAt(void);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-void ShopCardPlaceList_Add(void *, void *);
-void *ShopCardPlaceList_CreateLink(void *, void *);
-
-int ShopCardPlaceList_AreSame(void *, void *);
 
 #pragma scheduling off
 
 #pragma scheduling reset
 
 #pragma cplusplus on
-extern "C" void ShopCardPlaceList_CopyPlace(s32 *arg0, s32 *arg1);
-class Obj6E2064 { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-typedef struct L5D0D0_Node L5D0D0_Node;
-L5D0D0_Node *ShopCardPlaceList_GetLink(void *arg0, L5D0D0_Node **arg1);
 #pragma cplusplus on
 #pragma auto_inline off
 
 #pragma auto_inline reset
 #pragma cplusplus reset
 
-typedef struct L5D0D0_Node L5D0D0_Node;
-L5D0D0_Node *ShopCardPlaceList_GetLink(void *arg0, L5D0D0_Node **arg1);
-
-extern void CardList_Clear(void *);
-extern void Task_Kill(void *);
-
-void CardEntry_Copy(void *arg0, void *arg1);
-
-void *CardList_InitBlock(void *);
-
-extern void CardList_FindEntry(void);
-extern s32 Save_IsUnlocked(s32);
-extern void *ShopCart_Get(void);
-extern u8 lbl_1_data_164658[16];
-
 #pragma scheduling off
 
 #pragma scheduling reset
 
-void ShopCart_Free(void);
-
 #pragma dont_inline on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma dont_inline reset
 
-extern u32 gShopCart;
-extern void ShopCart_Allocate(void);
-void *ShopCart_Get(void);
-
-extern void *ShopCardPool_Get(void);
-extern void ShopCardPool_ClearOrders(void *);
-extern void *ShopItem_Get(u32);
-extern u8 ShopCartEntry_GetAmount(void *);
-extern void ShopCardPool_AddMixedCards(void *, s32);
-extern void ShopCardPool_AddFielderCards(void *, s32);
-extern void ShopCardPool_AddPitcherCards(void *, s32);
-extern s32 ShopItem_GetKind(void *);
-extern s32 ShopItem_GetSubgroup(u32);
-extern s32 ShopCart_IsGroupOwned(void *, s32);
-extern s32 ShopCartEntry_IsOwned(void *);
-extern void Save_SetUnlocked(s32, u8);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-void ShopCardPool_ClearFielderCards(void *);
-void ShopCardPool_ClearMixedCards(void *);
-void ShopCardPool_ClearPitcherCards(void *);
 
 #pragma opt_propagation off
-extern s32 Sound_GetOutputMode(void *);
 
 #pragma opt_propagation reset
 
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void __destroy_arr(void *arr, void *dtor, s32 size, s32 count);
-extern "C" void *Picture_Destroy(void *, s32);
-extern "C" void *Pane_Destroy(void *, s32);
-extern "C" void *Blinker_Destroy(void *, s32);
-extern "C" void *MenuScreen_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-extern u8 pageTexts_44EA0[68];
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 static inline void fn_1_6E4C74_Set(u8 *arg0) {
     *(s32 *)(arg0 + 0x2954) = *(s32 *)(arg0 + 0x2940);
@@ -458,12 +131,8 @@ static inline void fn_1_6E4C74_Show(u8 *arg0) {
 
 #pragma opt_propagation reset
 #pragma dont_inline reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
-
-extern "C" void Stadium_SetAtBatView(void *);
 
 /* one of the six panels that slide in: `offset` is where it is on its way */
 class SlidePanel6E558C {
@@ -473,10 +142,6 @@ public:
     /* 0x04 */ u8 pad4[0x3C];
     /* 0x40 */ f32 offset;
 };
-extern const f32 slideTable[][2];
-extern "C" void Node3D_SetChanged(void *, s32);
-
-extern "C" void Stadium_SetFieldView(void *);
 
 #pragma cplusplus reset
 
@@ -484,22 +149,12 @@ extern "C" void Stadium_SetFieldView(void *);
 
 #pragma dont_inline reset
 
-extern u32 Random_GetBelow_8005F600(s32);
-extern void Stadium_SetWind(void *, s32, s32);
-
 #pragma dont_inline on
-
-extern void Task_Init(void *);
-extern s32 Match_IsHomeRunMode(void);
 
 #pragma dont_inline reset
 
-extern u8 lbl_1_data_164BA8[24];
 extern void __destroy_new_array(s32, void *);
-extern void Task_Destroy(void *, s32);
-extern void __destroy_arr(void *, void *, s32, s32);
 void *CrowdPiece_Destroy(void *arg0, s32 arg1);
-void *CrowdPicture_Destroy(register void *arg0, register int arg1);
 
 /* delete[] of an array of CrowdPiece_Destroy-destructed objects */
 static inline void fn_1_6E5E30_delete_array(void *array) {
@@ -508,77 +163,28 @@ static inline void fn_1_6E5E30_delete_array(void *array) {
     }
 }
 
-void *TextureReplace_Destroy(void *, int);
-
-s32 Crowd_Create(s32, s32, s32);
-void Crowd_SetMood(s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-extern u8 lbl_1_data_164BC0[176];
-
 #pragma dont_inline on
 
 #pragma cplusplus on
-class fn_1_6E6A5C_Cls {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual s32 vf14();
-    virtual s32 vf18();
-};
-
-extern "C" void FileList_SetLoading(void *, s32);
-extern "C" s32 FileList_IsLoading(void *);
-extern "C" void Task_Update(void *);
-struct fn_1_6E704C_Cls {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78();
-};
 
 #pragma cplusplus on
 
 #pragma cplusplus reset
-
-extern float lbl_1_rodata_44F38;
-extern "C" float lbl_1_rodata_44F38;
-
-extern "C" void fn_8001A004(s32, s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-extern void Sky_Show(void *, s32);
-
 #pragma cplusplus on
-class fn_1_6E82F8_Cls {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60();
-    virtual void vf64(s32, s32);
-};
-
-extern "C" void StadiumBoard_Refresh(void *, u8 *, u8 *, s32);
 
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-extern "C" void Sky_SetTimeOfDay(void *, s32, s32, s32, s32);
-extern "C" void Sky_GetOutsideTint(void *, f32 *);
 extern "C" void Node_SetColor(void *, f32 *);
 
 #pragma optimize_for_size reset
@@ -588,7 +194,6 @@ extern "C" void Node_SetColor(void *, f32 *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern void Sky_SetAtBatView(void *, s32);
 
 #pragma scheduling off
 
@@ -598,10 +203,6 @@ extern void Sky_SetAtBatView(void *, s32);
 
 #pragma dont_inline on
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -609,8 +210,6 @@ extern void Sky_SetAtBatView(void *, s32);
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
-extern void fn_1_755788(void *, s32);
-int PlayCamera_Destroy(int, int);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -1020,13 +619,6 @@ extern "C" void StadiumView_SetTimeOfDay(Stage_6EBFAC *self, s32 kind, s32 table
     }
 }
 #pragma cplusplus reset
-
-
-
-
-
-
-
 
 extern void PlayCamera_LimitBehindHome(void);
 extern void PlayCamera_StartBaserunningView(void);

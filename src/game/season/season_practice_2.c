@@ -39,14 +39,11 @@ extern void *Player_Create(void *);
 extern void *Player_Destroy(void *, int);
 extern void *memset(void *, int, unsigned long);
 
-
 extern void Memory_Delete(void *);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -73,20 +70,10 @@ extern void *Memory_New(u32);
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
 
-
-extern void Memory_Delete(void *);
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -99,14 +86,15 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -121,15 +109,8 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -138,6 +119,9 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -150,7 +134,6 @@ typedef struct L5D0D0_Node L5D0D0_Node;
 #pragma opt_propagation reset
 
 typedef struct L5D0D0_Node L5D0D0_Node;
-
 
 #pragma dont_inline on
 
@@ -183,7 +166,6 @@ typedef struct { u8 pad[8]; u8 l1[12][0x18]; u8 l2[0x2c][0x18]; } S6B8148;
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
@@ -211,7 +193,6 @@ typedef struct { u8 pad[8]; u8 l1[12][0x18]; u8 l2[0x2c][0x18]; } S6B8148;
 
 int Friendship_GetLevel(u16, u16);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -223,16 +204,6 @@ int Friendship_GetLevel(u16, u16);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma scheduling off
-
-#pragma scheduling reset
-
 
 #pragma dont_inline on
 
@@ -242,25 +213,28 @@ int Friendship_GetLevel(u16, u16);
 
 #pragma scheduling reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma scheduling off
+
+#pragma scheduling reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
@@ -274,21 +248,17 @@ int Friendship_GetLevel(u16, u16);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 extern s32 SeasonPractice_GetKind(s32);
 extern u8 PackedPlayer_GetMainPosition(void *);
 
-
 #pragma dont_inline reset
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
-
 
 int SeasonRegisterListIter_NotEqual(void *, void *);
 s32 SeasonRegisterList_GetCount(void *);
@@ -317,19 +287,16 @@ extern "C" void ListCursor_Destroy(void *, int);
 #pragma fp_contract reset
 extern s32 ListCursor_GetIndex(void *);
 
-
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma opt_lifetimes off
 
@@ -338,13 +305,6 @@ extern s32 ListCursor_GetIndex(void *);
 #pragma opt_lifetimes reset
 #pragma dont_inline reset
 
-
-#pragma cplusplus on
-
-
-
-
-#pragma cplusplus reset
 extern void *Season_GetUserTeam(void);
 extern s32 Roster_CountPlayers();
 extern s32 SeasonPractice_IsInGroupAt(s32);
@@ -664,7 +624,6 @@ void Season_SaveTeamLevel(void *self) {
 #pragma function_align reset
 #pragma dont_inline reset
 
-
 void TeamHistoryEntry_SetLeaguePlace(void *arg0, s32 arg1) {
     struct { u32 a : 5; u32 b : 27; } *p = arg0;
     p->a = Math_LimitTop(arg1, 0x1f);
@@ -693,8 +652,6 @@ void TeamHistoryEntry_SetRunSpeed(unsigned int *arg0, int arg1) { struct { unsig
 
 extern void *fn_1_61FB30(void);
 extern void fn_1_61FB24(void *);
-extern void *Season_GetUserTeam(void);
-extern s32 Roster_CountPlayers();
 extern s32 fn_1_107A00(void *, s32, s32);
 extern s32 Season_CountTeams(void);
 /* A list of s32: constructor, destructor, append, begin, end, compare, value and next. */
@@ -759,7 +716,6 @@ void SeasonRosterManager_CheckPracticeRecords(void *arg0, s32 arg1) {
     }
 }
 
-extern void* SeasonPracticeManager_Get(void);
 extern void SeasonPracticeManager_AddPlayer(void*, s32);
 void SeasonRosterManager_AddPracticeRecord(s32 arg0, s32 arg1) {
     SeasonPracticeManager_AddPlayer(SeasonPracticeManager_Get(), arg1);
@@ -819,7 +775,6 @@ extern s32 lbl_1_data_161E60[];
 extern void *lbl_1_data_161E48[];
 void SeasonRegisterList_CreateLinkBase(void *);
 void *SeasonRegisterEntry_Create(void *);
-void *Player_Create(void *);
 
 void **fn_1_6BF854(void **arg0) {
     extern void *lbl_1_data_161E20[];
@@ -883,7 +838,6 @@ void SeasonRegisterList_CreateLinkBase(void *arg0) {
     *(void **)arg0 = ((unsigned char *)lbl_1_data_161E60);
 }
 
-void *Player_Destroy(void *, int);
 void *SeasonRegisterEntry_Destroy(register void *arg0, register int arg1) {
     if (arg0 != 0) {
         Player_Destroy(arg0, -1);
@@ -910,7 +864,6 @@ void SeasonRegisterList_DeleteLink(void *arg0) {
     Memory_Delete(arg0);
 }
 
-extern void *lbl_1_data_161E3C[];
 void SeasonRegisterList_Clear(void *);
 void *SeasonRegisterList_Destroy(void *, int);
 void *SeasonRegisterList_Destroy(void *arg0, int arg1) {
@@ -1074,7 +1027,6 @@ void *SeasonRegisterEntry_CreateCopy(void *arg0, void *arg1) {
     return dst;
 }
 
-extern void *lbl_1_data_161E48[];
 void SeasonRegisterList_CreateLinkBase(void *);
 void *SeasonRegisterList_CreateLink(void *, void *);
 void *SeasonRegisterEntry_CreateCopy(void *, void *);

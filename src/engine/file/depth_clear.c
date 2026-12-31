@@ -1,18 +1,13 @@
 /* Functions from 0x8000B4E0 to 0x8000BBFC. */
 #include "common.h"
 
-
 extern void Memory_Delete(void*);
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
-
-struct Sprite_800083DC; struct Sprite_800083DC *SurfBuilder_Init(struct Sprite_800083DC *, s32);
-
+struct Sprite_800083DC; 
 
 void Node_InsertAt(void *arg0, void *arg1, s32 arg2);
 
@@ -43,16 +38,10 @@ typedef struct Sprite_800083DC {
 #pragma always_inline on
 #pragma optimize_for_size off
 #pragma function_align 4
-extern "C" Sprite_800083DC *SurfBuilder_Init(Sprite_800083DC *self, s32 capacity);
 #pragma cplusplus reset
 #pragma pop
 
-
 extern void Memory_Delete(void *);
-
-
-extern void Memory_Delete(void*);
-
 
 #pragma cplusplus on
 class VObj8000B0FC {
@@ -64,7 +53,6 @@ public:
     virtual void vf18();
 };
 #pragma cplusplus reset
-
 
 void *DepthClear_Init(void *arg0) {
     void Node_Init(void *);
@@ -321,7 +309,6 @@ void *Node_Insert(void *arg0, void *arg1, s32 arg2) {
     return arg0;
 }
 
-
 /* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */
 extern void Node_QueryType(void);
 extern void Node_SetVisible(void);
@@ -332,43 +319,16 @@ extern void Node_DrawChildren(void);
 void *lbl_80145F28[14] = { 0, 0, (void *)DepthClear_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Node_Draw, (void *)Node_Update, (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged, (void *)DepthClear_Draw, (void *)Node_EndDraw };
 /* fixes the file offsets and coded constants of a material block just after loading it */
 
-
 extern s32 gGraphics;
 #pragma cplusplus on
 extern "C" {
-extern s32 gGraphics;
-f32 *Gfx_GetTevColor(s32);
-u8 Gfx_GetZUpdate(s32);
-void Gfx_SetZCompLoc(s32, u8);
-void Gfx_SetBlendMode(s32, s32, s32, s32, s32);
-s32 Gfx_GetBlendType(s32);
-s32 Gfx_GetBlendSrc(s32);
-s32 Gfx_GetBlendDst(s32);
-s32 Gfx_GetBlendOp(s32);
-void Gfx_SetAlphaCompare(s32, s32, u8, s32, s32, u8);
-s32 Gfx_GetAlphaComp0(s32);
-u8 Gfx_GetAlphaRef0(s32);
-s32 Gfx_GetAlphaOp(s32);
-s32 Gfx_GetAlphaComp1(s32);
-u8 Gfx_GetAlphaRef1(s32);
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" {
-extern s32 gGraphics;
-void fn_800451D8(s32);
-f32 *Gfx_GetTevColor(s32);
-void GXSetTevColorIn(s32, s32, s32, s32, s32);
-void GXSetTevAlphaIn(s32, s32, s32, s32, s32);
-void GXSetTevColorOp(s32, s32, s32, s32, s32, s32);
-void GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);
-void GXSetTevOrder(s32, s32, s32, s32);
 }
 #pragma cplusplus reset
-
 
 /* reads the display list of a mesh and notes, for every vertex number, which bone matrix it uses */
-
 

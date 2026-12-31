@@ -1,5 +1,6 @@
 /* Functions from 0x00417998 to 0x004188EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 #pragma cplusplus on
 class VObj417998 {
@@ -334,14 +335,9 @@ void LifePastPlayerMenu_BuildParts(void *arg0) {
     LifePastPlayerMenu_BuildHelpText(arg0);
 }
 
-extern const f32 lbl_1_rodata_29F68;
-extern const f32 lbl_1_rodata_29F6C;
-void Math_ClearVec4(void *);
-void Layout_LoadPoint(void *, u32, u32);
 void *Screen_GetLayer(void *, s32);
 void *LifePastPlayerOptions_New(void *);
 void *CursorFrame_New(void *, s32);
-void Pane_SetRoot(void *, s32);
 void Pane_SetPos(void *, void *);
 void CursorFrame_SetSize(void *, f32, f32);
 s32 ListCursor_GetIndex(void *);
@@ -362,7 +358,6 @@ private:
 };
 extern u32 lbl_1_data_13479C;
 extern u32 lbl_1_data_1347A0;
-extern "C" void *LifeData_Get(void);
 extern "C" void *LifeData_GetPastPlayer(void *, u8);
 extern "C" void *LifeCareerCard_New(void *, u16);
 extern "C" void LifeCareerCardHolder_Set(void *, void *);
@@ -543,7 +538,6 @@ extern "C" void LifeCareerFrameHolder_Set(void *a0, void *a1) {
     arg0->object = arg1;
 }
 #pragma cplusplus reset
-
 
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);

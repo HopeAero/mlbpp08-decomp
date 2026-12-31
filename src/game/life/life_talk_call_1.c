@@ -44,29 +44,13 @@ extern void LifeContact_AddPlayer(u16, s32);
 extern void LifeItemEntry_Create(void *);
 extern void LifeItemEntry_Copy(void *, void *);
 extern s32 LifeItem_GetPrice(s32);
-typedef struct Unk2B200 { u32 unk0; u32 unk4; } Unk2B200;
-extern const Unk2B200 lbl_1_rodata_2B4D8;
-extern int LifeClubOfferRowList_ReadCount(int *);
-struct Q45FA60Node { int pad[3]; int data[1]; };
-struct Q45FA60 { int pad0; int total; int pad8; int idx; int pad10[2]; struct Q45FA60Node *tail; };
-extern int LifeClubOfferRowList_Append();
-extern void InsertPanel_LoadFiles(void *, Unk2B200 *);
-extern void *LifeClubOfferRowList_FindEntry(void *, void *);
 extern __declspec(section ".data") u32 gLifeTalkCallContact;
-void *LifeItemList_Init(void *);
 extern void *Memory_New(u32);
 extern void Task_Start(void *, void *, s32);
-extern void *Memory_NewInHeap(s32, s32);
 extern s32 LifeTalkCall_GetNumber(s32 *, s32);
-void LifeTalkOtherCall_SetNumber(void *, s32);
 void LifeTalkFriendCall_SetNumber(void *, s32);
-void LifeTalkGirlCall_SetNumber(void *, s32);
-void *LifeClubOfferRowList_Init(void *);
-extern u8 lbl_1_data_13A810[12];
-void *LifeTalk_GetOutcome(void);
 void Life_AddEnergy(s32);
 s32 Life_IsPitcher(void);
-s32 Random_GetRange(s32, s32);
 void TalkCall_SetDone(void *, u8);
 int LifeContact_GetKind(int *);
 u16 LifeContact_GetId(void *);
@@ -141,11 +125,6 @@ Unk8003E330* LifeTalkFriendCall_Create(Unk8003E330* arg0) {
 
 extern void TalkCall_Destroy(void *, int);
 extern void Memory_Delete(void *);
-extern void ListCursor_Destroy(void *, s32);
-extern void Slide_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
-extern void Picture_Destroy(void *, s32);
-extern void TalkPanel_Destroy(void *, s32);
 s32 LifeTalkFriendCall_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         TalkCall_Destroy((void *)arg0, 0);

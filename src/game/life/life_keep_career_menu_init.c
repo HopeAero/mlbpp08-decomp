@@ -1,21 +1,10 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
-typedef struct { u32 v[8]; } Ids8;
 extern u8 lbl_1_bss_13708[];
 extern void LifeCareer_Create(void *);
 #pragma cplusplus on
 #pragma pool_data on
-struct IdsObj {
-    u32 unk0[2];
-    Ids8 ids;
-    void SetIds(const Ids8 &src) { ids = src; }
-};
-struct IdsPool {
-    Ids8 src;
-    IdsObj obj;
-};
-
 
 u32 lbl_1_data_1348F8 = 0xF97;
 static u32 idB419B04 = 0xF94;

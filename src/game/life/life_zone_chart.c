@@ -19,8 +19,6 @@ extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void Picture_SetPalettes(void *, void *);
 extern void Pane_Destroy(void *, int);
-extern void Pane_Destroy(void *, int);
-
 
 extern s32 Pane_SetPos();
 #pragma cplusplus on
@@ -68,32 +66,21 @@ extern void UpdateTask_Destroy(void *, int);
 extern void Memory_Delete(void *);
 void Pane_SetRoot(void *, s32);
 
-
 extern __declspec(section ".data") u32 gSeasonFeats;
 
 extern __declspec(section ".data") u32 gModeFormations;
 
 extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
-
 extern void Memory_Delete(void *);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -103,6 +90,9 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -112,14 +102,11 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -129,20 +116,16 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -162,12 +145,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -180,16 +157,17 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -197,35 +175,27 @@ extern void Memory_Delete(void *);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 
@@ -233,12 +203,9 @@ extern void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -254,6 +221,13 @@ extern void Memory_Delete(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -263,29 +237,13 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-
-    
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -295,26 +253,21 @@ extern void Memory_Delete(void *);
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size on
 #pragma peephole off
 
 #pragma peephole reset
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -322,23 +275,17 @@ extern void Memory_Delete(void *);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -350,15 +297,12 @@ extern void Memory_Delete(void *);
 
 extern void UpdateTask_Create(void*);
 
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 
-
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 extern void *Window_New();
 extern void Window_SetImmediateDraw(void *, s32);
@@ -369,7 +313,6 @@ extern void Window_AddText(void *, s32, u32, s32, u32);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -378,62 +321,46 @@ extern void Window_AddText(void *, s32, u32, s32, u32);
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma push
 #pragma dont_inline on
-
 
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
-
 void Memory_Delete(void *);
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 
-
 extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma dont_inline on
 
-
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline reset
-
 
 #pragma opt_unroll_loops off
 
 #pragma opt_unroll_loops reset
 
-
 #pragma cplusplus on
-
 
 extern "C" s32 FileData_LoadPalette(s32, s32);
 #pragma use_lmw_stmw on
@@ -442,16 +369,13 @@ extern "C" s32 FileData_LoadPalette(s32, s32);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -461,7 +385,6 @@ extern "C" s32 FileData_LoadPalette(s32, s32);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
@@ -470,15 +393,11 @@ extern "C" s32 FileData_LoadPalette(s32, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
-extern void Pane_Create(void *);
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -488,9 +407,7 @@ extern void Pane_Create(void *);
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -500,39 +417,27 @@ extern void Pane_Create(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
-
-
-#pragma dont_inline on
-
 
 #pragma cplusplus on
 
 #pragma cplusplus off
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern void Pane_Create(void *);
-
 
 #pragma cplusplus on
 
@@ -544,18 +449,13 @@ extern void Pane_Create(void *);
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -563,7 +463,6 @@ extern void Pane_Create(void *);
 
 #pragma dont_inline reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size on
@@ -572,28 +471,18 @@ extern void Pane_Create(void *);
 
 #pragma optimize_for_size reset
 
-
 #pragma scheduling off
 
 #pragma scheduling reset
 
-
 #pragma scheduling off
 
 #pragma scheduling reset
-
-
-extern void *Window_New();
-extern void Window_SetImmediateDraw(void *, s32);
-extern void Window_FlushBatch(void *);
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -601,21 +490,16 @@ extern void Window_FlushBatch(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 
-
 s32 Pane_SetPos(void *);
-
 
 #pragma cplusplus off
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -623,16 +507,13 @@ s32 Pane_SetPos(void *);
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma optimize_for_size on
 
@@ -645,27 +526,22 @@ s32 Pane_SetPos(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 
+#pragma opt_common_subs off
+
+#pragma opt_common_subs reset
 
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 
-
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-
-
 #pragma dont_inline off
 
 #pragma dont_inline off
@@ -686,10 +562,8 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma dont_inline on
 
 #pragma dont_inline off
-
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -698,7 +572,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 extern "C" int UpdateTask_OnMessage(void *, void *);
@@ -707,21 +580,17 @@ extern "C" int UpdateTask_OnMessage(void *, void *);
 
 extern int UpdateTask_OnMessage(void *, void *);
 
-
 #pragma optimization_level 3
 
 #pragma optimization_level reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma fp_contract off
 
@@ -734,7 +603,6 @@ extern int UpdateTask_OnMessage(void *, void *);
 
 #pragma fp_contract off
 
-
 #pragma fp_contract reset
 
 #pragma fp_contract off
@@ -742,7 +610,6 @@ extern int UpdateTask_OnMessage(void *, void *);
 #pragma fp_contract reset
 
 #pragma fp_contract off
-
 
 #pragma fp_contract off
 
@@ -754,15 +621,11 @@ extern int UpdateTask_OnMessage(void *, void *);
 
 #pragma fp_contract reset
 
-
 #pragma fp_contract reset
-
 
 #pragma fp_contract off
 
-
 #pragma fp_contract reset
-
 
 #pragma optimize_for_size on
 
@@ -770,8 +633,6 @@ extern int UpdateTask_OnMessage(void *, void *);
 #pragma fp_contract off
 
 #pragma fp_contract on
-
-extern void Pane_Destroy(void *, int);
 
 #pragma cplusplus on
 
@@ -783,7 +644,6 @@ extern void Pane_Destroy(void *, int);
 #pragma dont_inline reset
 #pragma function_align reset
 
-
 #pragma cplusplus on
 #pragma optimize_for_size on
 
@@ -798,7 +658,6 @@ extern void Pane_Destroy(void *, int);
 
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
@@ -806,7 +665,6 @@ extern void Pane_Destroy(void *, int);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 extern "C" void Memory_Delete(void *);
@@ -826,7 +684,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
-
 #pragma optimization_level 1
 #pragma scheduling off
 #pragma peephole off
@@ -834,7 +691,6 @@ extern "C" void Memory_Delete(void *);
 #pragma peephole reset
 #pragma scheduling reset
 #pragma optimization_level reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -848,20 +704,14 @@ extern "C" void Memory_Delete(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
-
-extern void UpdateTask_Destroy(void *, int);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 void UpdateTask_End_4B1C(void *);
-
 
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -869,7 +719,6 @@ void UpdateTask_End_4B1C(void *);
 #pragma optimization_level reset
 #pragma dont_inline reset
 #pragma inline_depth(smart)
-
 
 void *LifeZoneChart_New(void *arg0, void *arg1, void *arg2) {
     void *p;
@@ -1072,7 +921,6 @@ extern "C" void LifeZoneChart_ShowSide(void *arg0, s32 side) {
 #pragma cplusplus reset
 #pragma opt_propagation reset
 
-
 void LifeZoneChart_SetPos(void *arg0) {
     Pane_SetPos((u8 *)arg0 + 0x50);
 }
@@ -1106,7 +954,6 @@ u8 LifeAgent_GetOfferRate(int arg0, int arg1) {
     return entry->b[arg1];
 }
 
-
 #pragma scheduling reset
 
 #pragma dont_inline off
@@ -1122,7 +969,6 @@ const u8 gLifeAgents[48] = {
 #pragma auto_inline reset
 #pragma dont_inline reset
 #pragma opt_propagation reset
-
 
 extern void UpdateTask_TryCast(void);
 void *lbl_1_data_132470[26] = {

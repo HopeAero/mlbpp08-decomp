@@ -2,7 +2,6 @@
 #include "common.h"
 #include "unk8003E330.h"
 
-
 extern void *TeamNews_Init(u8 *);
 extern void *SeasonFeats_Init(u8 *);
 extern s32 TeamRecord_Init(s32);
@@ -91,7 +90,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 extern s32 PlayerPlate_SetPlayer(u8 *, s32);
 extern void *Memory_New(u32);
 
-
 extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern s16 *Layout_GetPlace(s32, s32);
@@ -115,7 +113,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 
-
 u8 Player_GetMainPosition();
 extern __declspec(section ".data") u32 lbl_1_bss_204F0;
 
@@ -127,22 +124,16 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-
-extern void Memory_Delete(void *);
-
-
 #pragma dont_inline on
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 extern void *Season_GetCalendar(void);
 
@@ -151,12 +142,10 @@ extern void *Season_GetCalendar(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void Pane_SetRoot(void *, s32);
@@ -166,11 +155,9 @@ extern "C" void Pane_SetRoot(void *, s32);
 
 extern s32 lbl_1_data_14112C[];
 
-
 #undef self
 #pragma inline_depth(smart)
 #pragma dont_inline reset
-
 
 extern void Pane_SetY(void *, f32);
 
@@ -180,8 +167,6 @@ extern "C" s32 Pane_SetX(...);
 #pragma inline_depth(8)
 #pragma cplusplus reset
 
-extern s32 lbl_1_data_14112C[];
-
 #define PLACE4DCC6C(i) { s16 *pos = Layout_GetPlace(0x10b7, lbl_1_data_14112C[i]); s32 y = pos[1]; \
     ((void (*)(void *, f32))Pane_SetX)(self->x15c, pos[0] + self->x164); Pane_SetY(self->x15c, y); }
 
@@ -190,10 +175,8 @@ extern s32 lbl_1_data_14112C[];
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 extern void SeasonDataBase_Create(void *);
 extern void *LifeData_ClearCareer(void *);
@@ -224,13 +207,9 @@ extern void LifeCareerStats_Create(void *);
 extern void LifeCareer_Create(void *);
 extern void *lbl_1_data_14141C[];
 
-
 #pragma cplusplus on
 extern "C" void Pane_SetRoot(void *, s32);
 #pragma cplusplus reset
-
-extern void Pane_Destroy(void *, s32);
-
 
 #pragma cplusplus on
 extern "C" {
@@ -238,7 +217,6 @@ void (LifeTraitPanel_PlaceCursor)(u8 *arg0);
 void (LifeTraitPanel_StartScroll)(u8 *arg0);
 }
 #pragma cplusplus reset
-
 
 #pragma opt_common_subs off
 #pragma cplusplus on
@@ -291,7 +269,6 @@ extern "C" void UpdateTask_OnMessage(void);
 
 #pragma opt_common_subs reset
 
-
 extern u8 PackedPlayer_GetMainPosition(void *);
 
 /* Puts the frame over the chosen trait. */
@@ -302,18 +279,15 @@ struct EmptyPos4DE6C8 { f32 v[4]; EmptyPos4DE6C8() {} } __attribute__((aligned(1
 #pragma dont_inline off
 extern "C" void Pane_SetY(void *, f32);
 
-
 /* Starts moving the list of traits towards the cursor. */
 extern "C" void LifeTraitPanel_StartScroll(u8 *arg0);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus reset
-
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -324,7 +298,6 @@ extern "C" void LifeTraitPanel_StartScroll(u8 *arg0);
 #pragma opt_propagation reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 extern void *fn_1_4DF200(void *);
 extern void fn_1_4DF294(u32 *);
@@ -709,7 +682,6 @@ void *AllStarData_Clear(u8 *arg0) {
 }
 
 extern void AwardEntry_Clear(void *);
-extern void __destroy_arr(void *, void *, s32, s32);
 extern void *PostseasonData_Destroy(void *, int);
 extern void SeasonState_Clear(void *);
 extern void LifeSettings_Create(void *);
@@ -986,7 +958,6 @@ void LifeData_DescribeParts(void) {
 extern void *LifeSeason_DestroyState(void *, s32);
 extern void *SeasonData_DestroyLeague(void *, s32);
 extern void *LifeData_DestroyCareer(void *, s32);
-extern void *SeasonDataBase_Destroy(void *, s32);
 extern void SeasonDataBase_Update(void *);
 void fn_1_4DFF84(void *arg0) {
     SeasonDataBase_Update(arg0);
@@ -1563,7 +1534,6 @@ void LifeData_CopyPlayerLife(void * a_, void * src_) {
 #pragma legacy_struct_alignment reset
 #pragma function_align reset
 
-
 #pragma optimize_for_size on
 /* Copies all the statistics of the player who retires. */
 void LifeData_CopyPlayerStats(void *dst, void *src) {
@@ -1782,7 +1752,6 @@ extern "C" void PlayerPlate_Build(u8 *self, s32 arg1) {
 }
 #pragma cplusplus reset
 
-
 extern void *Pane_Create(void *);
 extern s32 Picture_IsAutoPos(void *);
 extern void Picture_SetAutoPos(void *, s32);
@@ -1824,7 +1793,6 @@ void PlayerPlate_SetName(u8 *self, s32 name) {
     }
     PlayerPlateName_SetText(*(void **)(self + 0x3E0), buf);
 }
-
 
 void PlayerPlate_SetName(u8 *, s32);
 void PlayerPlate_SetForm(u8 *, s32);
@@ -2100,11 +2068,9 @@ s32 PlayerPlate_ChooseBack(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5,
 #pragma use_lmw_stmw reset
 #pragma opt_optimizecontrolflow reset
 
-
 #pragma use_lmw_stmw on
 typedef u8 Ret4E5B0C;
 extern Ret4E5B0C PackedPlayer_GetAptitude(void *, s32);
-extern u8 PackedPlayer_GetMainPosition(void *);
 extern s32 PlayerPlate_ChooseBack(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 /* Tells the colours of the plate of a stored player. */
 s32 PackedPlayer_GetPlateBack(void *arg0) {

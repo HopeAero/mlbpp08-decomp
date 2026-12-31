@@ -1,39 +1,9 @@
 /* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
-extern void **ScrollNodeListIter_Deref(void *);
-extern void ScrollNodeListIter_Next(void *);
-extern void ScrollNodeList_End(void *, void *);
-extern int ScrollNodeListIter_NotEqual(void *, void *);
-extern void *Vec_AddSelf(void *, void *);
-int ScrollStepList_IsEmpty(int *);
-void ScrollStepList_Begin(void *, s32);
-void ScrollStepList_End(void *, int *);
-int ScrollStepListIter_NotEqual();
-void *ScrollStepListIter_Deref();
-void ScrollStepListIter_Next(s32 *);
-typedef struct { void *pad[2]; void (*vf08)(void *, s32); } ObjVt08;
-typedef struct { ObjVt08 *vt; } ObjH;
-typedef struct { void *pad[5]; s32 (*vf14)(void *, s32); } PadVt14;
-typedef struct { PadVt14 *vt; } PadH;
-extern void fn_1_D8C84(void *, s32);
-extern void fn_1_D89B4(void *, s32);
-extern void fn_1_D881C(void *, s32);
-extern void LifeStatsCells_DestroyRowList(void *, s32);
-extern void ListCursor_Destroy(void *, s32);
-extern void UpdateTask_Destroy(void *, s32);
 extern void Memory_Delete(void *);
-extern u8 lbl_1_data_14D1A8[];
-extern void StatsRowList_DrawVisibleRows(void *);
-extern void *ScrollList_BuildVisibleRange(void *);
-extern void ScrollRangeList_Begin(void *, void *);
-extern u32 *ScrollRangeListIter_Deref(void *);
-extern void ScrollRangeListIter_Next(void *);
-extern s32 ScrollRangeListIter_NotEqual(void *, void *);
-extern void PlayerNameCard_ShowPlayer(void *, s32);
-extern void PlayerNameCard_SetMarkVisible(void *, u8);
-extern void SearchResultRow_ShowPlayer(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
@@ -42,69 +12,18 @@ extern void *NumberSpinner_GetValue(void *);
 extern void NumberSpinner_SetValue(void *, s32);
 s32 SeasonNumberSpinner_GetEditResult(void *arg0);
 
-extern void fn_1_3349F4(void *, f32);
-extern const f32 lbl_1_rodata_3C170;
-extern const f32 lbl_1_rodata_3C174;
-extern void *SeasonLayout_GetMarkerHeightByPair(void *, void *);
-extern void *SeasonLayout_GetMarkerWidthByPair(void *, void *);
-extern void ScrollListBase_AddScrollBar(void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
-void *ScrollListBase_GetScrollBarNode(void *);
-extern int ScrollNodeList_Append();
-extern int ScrollNodeList_AddChunk(void *);
 static inline void push59B9D4(int *s, int v) {
     *(int *)((char *)s[6] + s[3] * 4 + 0xc) = v;
     s[1]++;
     s[3]++;
 }
-extern void *Pane_GetRect();
 
 void *ScrollListBase_GetIndex(void *arg0);
-extern void *ScrollStepList_Add(void *);
-extern s32 ListCursor_GetCount(void *);
-extern s32 ScrollListBase_GetVisibleItems(u8 *);
 extern void Math_ClearVec4(void *);
-extern void ScrollListBase_CalcOffset(void *, s32, void *);
-extern void ScrollBar_SetPosition(void *, s32, s32);
-extern void ScrollListBase_CreateScrollBarNode(void *);
-extern void *ScrollListBase_GetPerLine(void *);
-extern s32 ScrollListBase_GetCount(u8 *);
-extern s32 ScrollListBase_GetVisibleLines(u8 *);
-extern s32 ScrollListBase_GetTotalLines(u8 *);
-extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern void *fn_1_10D1C(void *);
-extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
-class Unk5960E4Obj {
-public:
-    virtual u32 vf08();
-    virtual void vf0C();
-};
-class Unk59A094 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50(void *, int);
-};
-extern "C" void ScrollListBase_SetActive(void *, s32);
 class Unk59DE14Obj {
 public:
     virtual void vf08();
@@ -123,281 +42,67 @@ public:
     virtual void vf3C();
     virtual void vf40(void *);
 };
-struct Unk59DC40Cls {
-    virtual ~Unk59DC40Cls();
-};
 struct Ptmf59E04C {
     u8 pad[0x8B0];
     void (Ptmf59E04C::*pmf)();
 };
 extern "C" void ScrollList_Update(void *);
-class Unk596670Obj {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void *vf24(s32);
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38(s32, u8, s32);
-};
-class Unk5975BCObj {
-public:
-    virtual void vf08();
-    virtual s32 vf0C();
-    virtual void vf10();
-    virtual s32 vf14(u16 arg0);
-};
-class Unk59B7C0Obj {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual s32 vf4C();
-    void CountDown() { count--; }
-    u8 pad4[0x1E4];
-    s32 interval;
-    s32 count;
-};
-extern "C" Unk596670Obj *Season_GetMode(void);
-extern "C" Unk5975BCObj *PlayerFilter_Get(void);
-struct VObj59A548 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
 
-extern void SeasonLayout_GetPictureSpanByPair(void *, s32, s32);
 extern void ScrollListBase_InitClip(u8 *, s32);
-extern int SearchFilterNumberList_AddBlock(void *);
-extern int SearchFilterGradeList_AddBlock(void *);
-extern void *PlayerSearchResultList_Create(u8 *);
-extern s32 Match_IsLeagueMode(void);
-extern s32 Season_GetCalendar(void);
-extern s32 Season_IsPostseason(s32);
-extern s32 Season_IsMonth(s32, s32);
-extern s32 Season_GetDayOfMonth(s32);
-extern s32 Postseason_IsQualified(void *);
-extern void Math_CopyRect(void *, void *);
-extern void ScrollListBase_Build(u8 *, void *);
-extern void Slide_SetForgetsAtEnd(int, s32);
-extern void ListCursor_SetIndex(void *, s32);
-extern void ListCursor_SetHorizontalMode(void *, s32);
-extern void ListCursor_SetVerticalMode(void *, s32);
 
-void PageScrollList_SetEdgeFade(void *, s32);
-void PageScrollList_SetInputEnabled(void *, s32);
-extern void *ScrollListBase_GetLayerNode(void *, int);
-extern void fn_1_32EB0(void *);
 extern s32 Node_AddChild(void *);
 extern void Pane_SetPos(void *, void *);
 void *ScrollListBase_GetContentNode(void *);
-void *Pane_GetPos(void *);
 void Math_CopyVec4_F118(void *, void *);
-void ScrollListBase_SetStep(void *, void *);
-void ListCursor_SetOrientation(void *, s32);
-void SearchFilterPictureListIter_Init(void *, s32, s32);
-void SearchFilterNumberListIter_Init(void *, s32, s32);
-void fn_1_8216C(void *, s32);
-void Pane_AddRect(void *, void *);
-void Pane_MoveRect(void *, f32, f32);
-void *SearchFilterPictureList_Init(void *);
-void *SearchFilterNumberList_Init(void *);
-void *SearchFilterPictureList_Create(void *);
-void *SearchFilterView_Create(void *);
-void *SearchFilterNumberList_Create(void *);
-void *SearchFilterGradeList_Create(void *);
-void *SearchFilterGradeList_Init(void *);
-void *Pane_Create(void *);
 void *Memory_New(int);
 void *Task_Start(void *, void *, s32);
 void *ScrollList_Create(void *, s32);
 void *PlayerSearchRangeList_Create(void *, s32);
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_1_data_14D630[];
-extern u8 lbl_1_data_14D0B0[128];
-extern void StatsRowList_Create(void *);
 typedef struct Unk59E088Ent { s32 v[3]; } Unk59E088Ent;
 typedef struct Unk59E088Tbl { Unk59E088Ent e[3]; } Unk59E088Tbl;
 void PlayerSearchRangeList_InstallStepMethod(void *, Unk59E088Ent);
-extern u8 lbl_1_data_14D498[12];
-extern u8 lbl_1_data_14D4A4[12];
-extern u8 lbl_1_data_14D458[64];
-extern u8 lbl_1_data_140864[12];
-void *ScrollNodeList_Create(void *);
 
 #pragma cplusplus on
-class Unk59BC14 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual Unk59BC14 *vf20(void *, int);
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(void *);
-};
 
-class Unk59AF9C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(void *);
-};
-
-class Unk599498 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24(s32);
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48(s32, s32);
-    virtual void vf4C();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58(s32);
-
-    u8 pad04[0x34];
-    u8 unk38[0x1AC];
-    s32 unk1E4;
-};
-
-extern "C" int ScrollListBase_GetSlideConst(u8 *);
-
-class Unk5994ECObj {
-public:
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(s32, f32, f32); virtual void vf14();
-    virtual void vf18(void *); virtual void vf1C();
-};
-extern "C" int ScrollListBase_GetSlide(u8 *);
 extern "C" void *ScrollListBase_GetContentNode(void *);
-extern const f32 lbl_1_rodata_3C150;
 
 #pragma cplusplus on
 
 #pragma cplusplus reset
 
-extern "C" void PageScrollList_Init(Unk599498 *, s32, s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class Unk599DE0Obj {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual int vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual int vf2C();
-};
 class Unk59D594Obj {
 public:
     virtual void vf08(int);
 };
 #pragma cplusplus reset
 
-extern void *ScrollListBase_GetClipNode(void *);
-extern void ScrollListBase_GetStepAt(u8 *, void *, void *);
-extern void PageScrollList_SetClipRect(s32, s32);
-extern int ScrollListBase_GetSlide(u8 *);
-extern void ScrollListBase_SetExtraRows(char *, int);
-extern void ListCursor_SetColumns(void *, s32);
-extern void ListCursor_SetCount(void *, s32);
-
-extern const f32 lbl_1_rodata_3C154;
-extern s32 Node_IsVisible(void *);
 void Node_SetAlphaTree(void *);
-extern void *ListCursor_GetIndex(void *);
 static inline void fn_1_599AA0_inl(u8 *arg0, void *arg1) {
     if ((arg0[0x668] >> 4) & 1) {
         Node_SetAlphaTree(arg1);
     }
 }
 
-void ScrollRangeList_End(void *, void *);
-void ScrollRangeListIter_Init(void *, s32, s32);
-extern void PlayerRanking_Create(void *);
-extern void IdList_Create(void *);
-extern u32 Roster_GetMajorsLimit(void);
-extern void *RosterPlan_GetTeam(void);
-extern u32 RosterPlan_CountPlayers(void *);
-extern void PlayerSearch_ExcludeLifePlayer(void *);
-extern void *RosterPlan_GetShared(void);
-extern s32 RosterPlan_GetImportance(void *, s32);
-extern void MajorsPicker_ChooseMajors(void *);
-extern u32 fn_1_591BB0(void *, u32);
-extern void MajorsPicker_CallUpMissing(void *, s32, s32);
-extern void MajorsPicker_TrySendDown(void *, s32);
-extern int Input_IsHeld(void *, int);
-extern int Roster_IsIndexInMajors(void *, u32);
-extern void MajorsPicker_SendDownUntilLimit(void *, void *, void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void MajorsPicker_TryCallUp(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 PlayerSearch_DestroyFiltered(...);
-extern "C" s32 Player_SetConditionCounter(...);
-extern "C" s32 PlayerSearch_GetResultId(...);
-extern "C" s32 PlayerSearch_ApplyFiltered(...);
-extern "C" void PlayerSearch_SetPositionFilter(void *list, s32 kind);
-extern "C" s32 PlayerSearch_ClearFilters(...);
-extern "C" void PlayerSearch_FillFromTeam(void *, void *, void *, void *, s32, s32);
-extern "C" s32 Roster_CountMajorsPitchers(...);
-extern "C" s32 Roster_CountFitFielders(...);
-extern "C" s32 PlayerSearch_CreateFiltered(...);
 #pragma use_lmw_stmw on
-class V595E70 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(s32, s32, s32);
-};
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -405,194 +110,51 @@ public:
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void PlayerList_SortByKey(void *list, s32 sort, s32 dir);
-extern "C" void PlayerSearch_SetPositionFilter(void *list, s32 kind);
-extern "C" void MajorsPicker_FillFromTeam(void *list, void *kind, void *arg);
-extern "C" s32 MajorsPicker_ListCallUps(struct Obj596278 *list, s32 mode, u32 count, s32 arg3);
-extern "C" s32 MajorsPicker_MoveListed(u8 *list, s32 mode, s32 count, s32 max, s32 arg4);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void fn_1_86644(void *);
-extern s32 fn_1_873A4(void *);
-extern s32 List_AddPlayerId(void *, u16 *);
-extern s32 PlayerRanking_GetPlayer(void *, s32);
-extern s32 fn_1_591B18(s32);
-s32 fn_1_59161C(s32);
-s32 MajorsPicker_DeservesCallUp(void *, s32);
-typedef struct Obj596278 { u8 pad0[0x1ADC]; u8 list[0x10]; } Obj596278;
-extern s32 MajorsPicker_HasStayedEnough(void *, u32);
-extern s32 MajorsPicker_DeservesSendDown(void *, s32);
-extern s32 Roster_IsPlayerInMajors(u16);
-extern u32 PlayerRanking_GetCount(void *);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-typedef struct It580 { void *node; void *list; } It580;
-extern void IdList_Begin(It580 *, void *);
-extern u16 *IdListIter_Get(It580 *);
-extern void IdListIter_Next(It580 *);
-extern void IdList_End(It580 *, void *);
-extern s32 IdListIter_NotEqual(It580 *, It580 *);
-extern s32 MajorsPicker_HasStayedEnough(void *, u32);
-extern s32 MajorsPicker_DeservesSendDown(void *, s32);
-extern s32 MajorsPicker_CallUpSubstitute(void *, s32);
-s32 MajorsPicker_IsMajorsFull();
-extern void PlayerSearch_FillFromTeam(void *, void *, void *, void *, s32, s32);
-extern void PlayerSearch_FillFromLeagueModeTeam(void *, void *, void *, void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-extern "C" s32 fn_1_59161C(s32);
-extern "C" s32 MajorsPicker_DeservesCallUp(void *, s32);
-extern "C" s32 MajorsPicker_MakeRoomFor(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern "C" void MajorsPicker_SendDown(void *, s32, s32, void *);
-extern "C" s32 MajorsPicker_FindPitcherToSendDown(void *self, s32 x, s32 flag);
-extern "C" s32 MajorsPicker_FindFielderToSendDown(void *self, s32 x, s32 flag);
-extern "C" s32 PlayerTable_IsPitcher(...);
-extern "C" s32 PlayerTable_IsFielder(...);
-extern "C" s32 RosterPlan_HasTooManyMajorsPitchers(...);
-extern "C" s32 RosterPlan_HasTooManyMajorsFielders(...);
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
-class V596804 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(s32, s32, s32);
-};
 
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
-extern "C" s32 PlayerScoreList_Destroy(...);
-extern "C" s32 PlayerScoreList_GetEntry(...);
-extern "C" s32 PlayerScoreEntry_GetPlayerId(...);
-extern "C" s32 PlayerRanking_SetPlayers(...);
-extern "C" s32 PlayerScoreList_GetCount(...);
-extern "C" s32 PlayerScoreList_IsEmpty(...);
-extern "C" void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2);
-extern "C" s32 PlayerScoreList_Add(...);
-extern "C" s32 PlayerSearch_GetResultId(...);
-extern "C" s32 Position_GetNextSubstitute(...);
-extern "C" s32 MajorsPicker_GetSearchPosition(void *arg0, s16 arg1, s32 arg2);
-extern "C" s32 PlayerScoreList_Create(...);
 #pragma use_lmw_stmw on
-class V596990 {
-public:
-    virtual s32 v08();
-    virtual void v0C();
-};
 
 #pragma use_lmw_stmw reset
-extern "C" s32 PlayerScoreList_Destroy(...);
-extern "C" s32 PlayerRanking_SetPlayers(...);
-extern "C" s32 PlayerScoreList_IsEmpty(...);
-extern "C" void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2);
-extern "C" s32 PlayerScoreList_Add(...);
-extern "C" s32 PlayerSearch_GetResultId(...);
-extern "C" void MajorsPicker_FilterByPitcherRoleLoosely(Unk5975BCObj *arg0, s16 arg1, s32 arg2);
-extern "C" void MajorsPicker_FilterByPitcherRole(Unk5975BCObj *arg0, s16 arg1, s32 arg2);
-extern "C" s32 PlayerScoreList_Create(...);
 #pragma use_lmw_stmw on
-class V596B54 {
-public:
-    virtual s32 v08();
-    virtual void v0C();
-};
 
 #pragma use_lmw_stmw reset
 
-extern "C" s32 MajorsPicker_FindPitcherToCallUp(void *self, s32 x, s32 flag);
-extern "C" s32 MajorsPicker_FindFielderToCallUp(void *self, s32 x, s32 flag);
-extern "C" s32 PlayerTable_IsPitcher(...);
-extern "C" s32 PlayerTable_IsFielder(...);
-extern "C" s32 RosterPlan_HasTooManyMajorsPitchers(...);
-extern "C" s32 RosterPlan_HasTooManyMajorsFielders(...);
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
-class V596DB0 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(s32, s32, s32);
-};
 
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
-extern "C" s32 PlayerScoreList_GetEntry(...);
-extern "C" s32 PlayerScoreEntry_GetPlayerId(...);
-extern "C" s32 PlayerRanking_SetPlayers(...);
-extern "C" s32 PlayerScoreList_GetCount(...);
-extern "C" s32 PlayerScoreList_Destroy(...);
-extern "C" s32 PlayerScoreList_IsEmpty(...);
-extern "C" void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2);
-extern "C" s32 PlayerScoreList_Add(...);
-extern "C" s32 PlayerSearch_GetResultId(...);
-extern "C" s32 Position_GetNextSubstitute(...);
-extern "C" s32 MajorsPicker_GetSearchPosition(void *arg0, s16 arg1, s32 arg2);
-extern "C" s32 PlayerScoreList_Create(...);
 #pragma use_lmw_stmw on
-class V596F4C {
-public:
-    virtual s32 v08();
-    virtual void v0C();
-};
 
 #pragma use_lmw_stmw reset
-extern "C" s32 PlayerScoreList_GetEntry(...);
-extern "C" s32 PlayerScoreEntry_GetPlayerId(...);
-extern "C" s32 PlayerRanking_SetPlayers(...);
-extern "C" s32 PlayerScoreList_GetCount(...);
-extern "C" s32 PlayerScoreList_Destroy(...);
-extern "C" s32 PlayerScoreList_IsEmpty(...);
-extern "C" void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2);
-extern "C" s32 PlayerScoreList_Add(...);
-extern "C" s32 PlayerSearch_GetResultId(...);
-extern "C" void MajorsPicker_FilterByPitcherRoleLoosely(Unk5975BCObj *arg0, s16 arg1, s32 arg2);
-extern "C" void MajorsPicker_FilterByPitcherRole(Unk5975BCObj *arg0, s16 arg1, s32 arg2);
-extern "C" s32 PlayerScoreList_Create(...);
 #pragma use_lmw_stmw on
-class V59711C {
-public:
-    virtual s32 v08();
-    virtual void v0C();
-};
 
 #pragma use_lmw_stmw reset
-
-
-
-
-extern "C" int RosterPlan_GetRole(void *, s16);
-extern "C" int RosterPlan_GetWholeTeamRole(void *, s16);
-
-extern "C" void PlayerSearch_ExcludePitcherType(void *, s32);
-extern "C" void PlayerSearch_SetPositionFilter(void *, s32);
-extern "C" void PlayerSearch_SetThrowingHandFilter(void *, s32);
-extern "C" void PlayerSearch_SetPitcherType(void *, s32);
 
 #pragma cplusplus reset
 
-extern s32 MajorsPicker_IsDecisiveTime(void);
-extern s32 Player_GetCondition(s32);
-extern s32 Player_IsFitToPlay(s32);
-extern s32 fn_1_571A68(s32);
-extern s32 Player_GetEnergyBonus(s32);
-extern s32 gCallUpConditionBonus[6];
-extern s32 gCallUpNeed[18];
-
 #pragma use_lmw_stmw on
-extern s32 RosterPlan_IsOnlyChoice(void *, s32);
-extern u32 *Player_GetConditionData(s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -601,54 +163,22 @@ extern u32 *Player_GetConditionData(s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" s32 TeamNews_GetLevelMoveCount(s32);
-extern "C" u8 *TeamNews_GetLevelMove(s32, s32);
-extern "C" s32 Season_GetDateOf(s32, s32, s32);
-extern "C" s32 Season_GetToday(void);
-extern "C" s32 League_GetDay(void);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern u32 RosterPlan_CountMajors(void *);
-extern s32 RosterPlan_HasEnoughMajorsFielders(void *);
-extern s32 RosterPlan_HasEnoughMajorsPitchers(void *);
-extern s32 RosterPlan_CountExtraMajorsFielders(void *);
-extern s32 RosterPlan_CountExtraMajorsPitchers(void *);
-extern void MajorsPicker_SendDown(void *, s32, s32, void *);
-extern void PlayerSearch_ClearExcludedPlayers(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-#pragma cplusplus on
-extern "C" s32 RosterPlan_CountMajorsPitchers(...);
-extern "C" s32 RosterPlan_CountMajorsFielders(...);
-class V597A30 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(s32, s32, void *);
-};
-
-#pragma cplusplus reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern s32 RosterPlan_CountMissingMajorsFielders(void *);
-extern s32 RosterPlan_CountMissingMajorsPitchers(void *);
-extern s32 MajorsPicker_CallUp(void *, s32, s32, s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void StatsRowList_Destroy(void *, s32);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -659,28 +189,6 @@ extern void StatsRowList_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-int StatsListAttachment_Append();
-
-extern void *StatsRowList_GetCursor(void *, s32);
-extern void StatsRowList_Update(void *);
-extern void *GridScrollList_GetColumnList(void *);
-extern void SearchResultRow_ShowColumns(void *, u32, u32);
-void ScrollRangeList_Last(void *arg0, void *arg1);
-
-s32 Memory_NewInHeap(s32, s32);
-void *StatsListAttachment_InitLinkHead(void *);
-int StatsListAttachment_AddBlock(void *arg0);
-
-u8 Roster_GetSlotLevel(void *arg0);
-
-extern s32 Match_IsLeagueMode(void);
-extern s32 Season_GetCalendar(void);
-extern s32 Season_HasLargeRosters(s32);
-extern void *ScrollListBase_Create(void *, void *);
-extern u8 lbl_1_data_14D130[104];
-void *PageScrollList_Create(void *arg0, void *arg1);
-
-extern void *ScrollListBase_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 
 #pragma cplusplus on
@@ -689,26 +197,7 @@ extern void Memory_Delete(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void ListCursor_SetColumns(void *, s32);
-extern "C" void ListCursor_SetCount(void *, s32);
-extern "C" s32 ScrollListBase_CountLines(void *, s32);
-
-#pragma cplusplus reset
-
-extern void* ScrollListBase_GetClipNode(void *);
-extern void Pane_SetRect(void*, s32);
-
 extern void ScrollListBase_ClearCustomSteps(void *);
-extern void PageScrollList_SetEdgeFade(void *, s32);
-
-extern void PageScrollList_SetTopIndex(void *, s32);
-extern void PageScrollList_UpdateScrollBar(u8 *);
-extern void ScrollBar_SetCount(void *, s32);
-#pragma cplusplus on
-extern "C" void PageScrollList_ResetToTop(Unk599498 *, s32);
-
-#pragma cplusplus reset
 
 #pragma push
 #pragma opt_optimizecontrolflow off
@@ -716,48 +205,21 @@ extern "C" void PageScrollList_ResetToTop(Unk599498 *, s32);
 #pragma pop
 
 #pragma cplusplus on
-extern "C" void PageScrollList_SetTopIndex(void *, s32);
 
 #pragma opt_propagation off
-extern "C" s32 PageScrollList_CalcScrollDistance(u8 *arg0, s32 arg1);
-typedef struct { u8 pad[0x38]; u8 sub[0x6C]; s32 kind; u8 pad2[0x1D0 - 0xA8]; f32 x1; f32 x2; u8 pad3[8]; s32 cur; } Obj599B30;
 
 #pragma opt_propagation reset
 
 #pragma cplusplus on
-extern "C" void PageScrollList_CullRowsByClip(u8 *);
-extern "C" void PageScrollList_UpdateEdgeFade(u8 *);
-extern "C" void PageScrollList_UpdateVisibleRows(u8 *, f32);
-extern "C" s32 ScrollBar_IsAnimating(void *);
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" int Input_IsHeld(void *, int);
-extern "C" s32 ScrollListBase_MapDirection(u8 *, s32);
-extern "C" s32 ScrollListBase_IsInputBlocked(u8 *);
-
-#pragma cplusplus reset
-
-void PageScrollList_UpdateInput(void *);
-void ScrollListBase_UpdateBase(void *);
-void ScrollListBase_UpdateHoldSpeed(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void UpdateTask_Create(void *);
-extern void ListCursor_Create(void *);
-extern void fn_1_D87DC(int *, int);
-extern void fn_1_D8974(int *, int);
-extern void ScrollStepList_Create(void *);
-void *ScrollNodeList_Init(void *arg0);
-
-#pragma cplusplus on
-struct VDel595 { virtual void vf08(int); };
-#pragma cplusplus reset
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -765,134 +227,29 @@ struct VDel595 { virtual void vf08(int); };
 
 #pragma dont_inline on
 
-extern void *ScrollListBase_GetLayerNodeConst(void *, int);
-
-extern void *Slide_New(void);
-extern void fn_1_D8AA4(void *, void *);
-extern void *ScrollPageCounter_New(void *);
-extern void fn_1_D890C(void *, void *);
-extern void *fn_1_D88E0(void *);
-#pragma cplusplus on
-extern "C" void *Slide_New(void);
-extern "C" void fn_1_D8AA4(void *, void *);
-extern "C" void *ScrollPageCounter_New(void *);
-extern "C" void fn_1_D890C(void *, void *);
-
-#pragma cplusplus reset
-extern f32 Pane_GetX(void *);
-extern f32 Pane_GetY(void *);
-
 #pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma dont_inline on
 
-extern void fn_1_3349F4(void *, f32);
-extern const f32 lbl_1_rodata_3C170;
-extern const f32 lbl_1_rodata_3C174;
-extern void *SeasonLayout_GetMarkerHeightByPair(void *, void *);
-extern void *SeasonLayout_GetMarkerWidthByPair(void *, void *);
-extern void ScrollListBase_AddScrollBar(void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-extern int fn_1_54592C();
-extern int ScrollNodeList_IsEmpty(void *);
-extern void Vec_Scale(void *, void *, f32);
-extern void ScrollNodeList_Push(void);
-#pragma cplusplus on
-class Unk59A9C8Obj {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24(int);
-};
-
-#pragma cplusplus reset
-
 #pragma fp_contract off
-typedef struct { f32 x0, y0, x1, y1; } R59AAA0;
-void Math_SetRect(void *, f32, f32, f32, f32);
-void *ScrollNodeList_GetAt(void *, s32);
-int ScrollNodeList_IsEmpty(void *);
-void *ScrollListBase_GetClipNode(void *arg0);
 void *ScrollListBase_GetContentNode(void *arg0);
-s32 ScrollListBase_GetVisibleLines(u8 *arg0);
-s32 Layout_GetWidth(void);
-s32 Layout_GetHeight(void);
-f32 Pane_GetX(void *);
-f32 Pane_GetY(void *);
-void Pane_SetClipping(void *, s32);
-void Pane_SetRectTransformed(void *, s32);
-void *Pane_GetRect();
 
 #pragma fp_contract reset
 
-#pragma cplusplus on
-struct Unk59AE7CCls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-extern "C" void *fn_1_D88E0(void *);
-extern "C" void ScrollPageCounter_SetPositions(void *, void *, void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-extern int fn_1_D8A80(void *);
-extern void Pane_SetPos(void *, void *);
-
-extern int fn_1_D8A88(void *);
-
-extern void *ScrollListBase_GetLayerNode(void *, int);
-extern void ListCursor_SetColumns(void *, s32);
-extern s32 ScrollListBase_CountLines(void *, s32);
-extern void fn_1_D88E8(void *);
-
-extern void ListCursor_GetColumn(void *);
-extern void ListCursor_GetRow(void *);
-
-extern s32 ListCursor_CountRows(void *, s32);
-extern s32 ListCursor_CountColumns(void *, s32);
-extern void fn_1_32EB0(void *);
-extern s32 Node_AddChild(void *);
-
-extern void *ListCursor_GetPerLine(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void ListCursor_MoveUp(void *);
-extern void ListCursor_MoveLeft(void *);
-
-extern void ListCursor_MoveRight(void *);
-extern void ListCursor_MoveDown(void *);
-
-extern void ListCursor_MoveDown(void *);
-extern void ListCursor_MoveRight(void *);
-
-extern s32 ListCursor_GetCount(void *);
-extern u32 lbl_1_data_14D198[];
 
 #pragma dont_inline on
 #pragma optimization_level 2
 
 #pragma optimization_level reset
 #pragma dont_inline reset
-
-
-extern void *ListCursor_GetIndex(void *);
-
-extern void *ListCursor_GetPreviousIndex(void *);
 
 #pragma dont_inline on
 #pragma optimization_level 2
@@ -902,48 +259,11 @@ extern void *ListCursor_GetPreviousIndex(void *);
 
 #pragma dont_inline reset
 
-int ScrollStepList_GetSize(int *);
-
-void ScrollStepListIter_Init(void *arg0, s32 arg1, s32 arg2);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void *ScrollStepList_FindEntry(void *, void *);
-void *ScrollStepListIter_Deref();
-
-void *ScrollStepList_At(void *a, void *b);
-void *ScrollStepList_GetAt(void *arg0, void *arg1);
-
-extern const f32 lbl_1_rodata_3C168;
-extern const f32 lbl_1_rodata_3C16C;
-extern void Vec4_Set(void *, f32, f32, f32, f32);
-extern void *Vec_AddSelf(void *, void *);
-
 #pragma dont_inline on
-
-extern s32 Input_IsTeamRightPressed(s32);
-extern s32 Input_IsTeamLeftPressed(s32);
-extern s32 Input_IsGroupRightPressed(s32);
-extern s32 Input_IsGroupLeftPressed(s32);
-extern s32 Input_GetControllerType(s32);
-extern s32 Engine_GetPad(void);
-#pragma cplusplus on
-class Unk59B6C4Pad {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual s32 vf14(s32 arg0);
-};
-extern "C" Unk59B6C4Pad *PadManager_GetRemote(s32, s32);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma dont_inline reset
 
@@ -951,170 +271,24 @@ extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_140888[12];
-void *ScrollNodeList_Create(void *);
-void *ScrollNodeChunk_Create(void *);
-
-#pragma cplusplus on
-class Unk59BA30 {
-public:
-    virtual void vf08(int);
-};
-
-#pragma cplusplus reset
-
-extern u32 lbl_1_data_140894[3];
-
-extern u8 lbl_1_data_14D4B0[12];
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-void *SearchFilterPictureList_DestroyBase(void *, int);
-
-void *SearchFilterNumberList_DestroyBase(void *, int);
-
-void *SearchFilterGradeList_DestroyBase(void *, int);
-
-#pragma cplusplus on
-struct Pair8_59BEC4 { s32 a, b; };
-struct VObj59BEC4 {
-    virtual ~VObj59BEC4();
-};
-struct Obj59BEC4 {
-    void *vtbl;
-    u8 pad4[0xE0];
-    u8 mE4[0x38];
-    u8 m11C[0x28];
-    u8 m144[0x28];
-    VObj59BEC4 *m16C;
-};
 extern "C" {
-    int SearchFilterPictureListIter_NotEqual(void *, void *);
-    int SearchFilterNumberListIter_NotEqual(void *, void *);
-    int SearchFilterGradeListIter_NotEqual(void *, void *);
-    void SearchFilterPictureList_Begin(void *, s32);
-    void *SearchFilterPictureListIter_Get(void *);
-    void SearchFilterPictureListIter_Next(s32 *);
-    void SearchFilterPictureList_End(void *, int *);
-    void SearchFilterNumberList_Begin(void *, s32);
-    void *SearchFilterNumberListIter_Get(void *);
-    void SearchFilterNumberListIter_Next(s32 *);
-    void SearchFilterNumberList_End(void *, int *);
-    void SearchFilterGradeList_Begin(void *, s32);
-    void *SearchFilterGradeListIter_Get(void *);
-    void SearchFilterGradeListIter_Next(s32 *);
-    void SearchFilterGradeList_End(void *, int *);
-    void *Pane_Destroy(void *, s32);
 }
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-int SearchFilterGradeListIter_Equal(void *, void *);
+#pragma dont_inline on
 
-int SearchFilterNumberListIter_Equal(void *, void *);
-
-int SearchFilterPictureListIter_Equal(void *, void *);
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void *SearchFilterPictureList_GetAt(void *, void *);
-void *SearchFilterPictureListIter_Get();
-
-int SearchFilterPictureList_GetCount(int *arg0);
-int SearchFilterPictureList_GetSize(int *arg0);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void *SearchFilterNumberList_GetAt(void *, void *);
-void *SearchFilterNumberListIter_Get();
-
-int SearchFilterNumberList_GetSize(int *arg0);
-int SearchFilterGradeList_GetSize(int *arg0);
-
-void SearchFilterGradeListIter_Init(void *, s32, s32);
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-extern void *SearchFilterGradeList_GetAt(void *, void *);
-void *SearchFilterGradeListIter_Get();
-
-extern int SearchFilterGradeList_GetCount(int *);
-
-extern int SearchFilterPictureList_Append(void *, const s32 *);
-
-extern int SearchFilterNumberList_Append(void *, const s32 *);
-
-extern int SearchFilterGradeList_Append(void *, const s32 *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_14D504[12];
-void *SearchFilterPictureList_Init(void *);
-void *SearchFilterPictureList_InitBlock(void *);
-
-int SearchFilterPictureList_Clear(void *);
-void *SearchFilterPictureList_DestroyBlock(void *, s32);
-
-extern int SearchFilterPictureList_AddBlock(void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_14D51C[12];
-void *SearchFilterNumberList_Init(void *);
-void *SearchFilterNumberList_InitBlock(void *);
-
-int SearchFilterNumberList_Clear(void *);
-void *SearchFilterNumberList_DestroyBlock(void *, s32);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_14D534[12];
-void *SearchFilterGradeList_Init(void *);
-void *SearchFilterGradeList_InitBlock(void *);
-
-int SearchFilterGradeList_Clear(void *);
-void *SearchFilterGradeList_DestroyBlock(void *, s32);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u32 lbl_1_data_14D540[3];
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u32 lbl_1_data_14D528[3];
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u32 lbl_1_data_14D510[3];
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -1317,9 +491,6 @@ void PlayerSearchRangeList_Build(void *arg0) {
     PlayerSearchMenu_BuildFilterRow(arg0);
     PlayerSearchRangeList_SetStep(arg0, 0);
 }
-extern s32 ListCursor_GetCount(void *);
-s32 ScrollListBase_GetCount(u8 *arg0);
-s32 ScrollListBase_GetVisibleItems(u8 *arg0);
 
 #pragma dont_inline on
 
@@ -1520,8 +691,6 @@ extern "C" void PlayerSearchMenu_BuildFilterRow(void *arg0) {
 #pragma cplusplus reset
 #pragma ppc_iro_level reset
 #pragma optimization_level reset
-
-
 
 void *lbl_1_data_14D630[62] = {
     0, 0, (void *)PlayerSearchRangeList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PlayerSearchRangeList_Update, (void *)fn_1_547984,

@@ -23,7 +23,6 @@ extern void (S6F7C8::*const __ptmf_null)();
 #define RETV_6B374 return arg0;
 extern void *Memory_NewInHeap(s32, s32);
 
-
 extern void Memory_Delete(void *);
 #pragma scheduling off
 #pragma scheduling on
@@ -32,15 +31,9 @@ extern void Memory_Delete(void *);
 
 #pragma scheduling reset
 
-
-extern void Memory_Delete(void*);
-
-
 #pragma dont_inline on
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma optimize_for_size off
@@ -52,13 +45,11 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline reset
 
-
 #pragma scheduling 750
 
 #pragma scheduling reset
 
 #pragma scheduling reset
-
 
 #pragma dont_inline on
 
@@ -98,11 +89,9 @@ extern void Memory_Delete(void*);
 #pragma dont_inline reset
 #pragma scheduling reset
 
-
 #pragma scheduling on
 
 #pragma scheduling reset
-
 
 #pragma scheduling on
 #pragma dont_inline on
@@ -132,7 +121,6 @@ extern void Memory_Delete(void*);
 #pragma scheduling reset
 
 #pragma scheduling on
-
 
 #pragma scheduling reset
 
@@ -188,7 +176,6 @@ extern void Memory_Delete(void*);
 
 #pragma scheduling on
 
-
 #pragma scheduling on
 
 #pragma scheduling on
@@ -197,15 +184,12 @@ extern void Memory_Delete(void*);
 
 #pragma scheduling on
 
-
-    
 #pragma scheduling reset
 
 #pragma scheduling 750
 
 #pragma scheduling reset
 
-
 #pragma scheduling on
 
 #pragma scheduling 750
@@ -214,7 +198,6 @@ extern void Memory_Delete(void*);
 
 #pragma scheduling on
 #pragma scheduling reset
-
 
 #pragma scheduling on
 
@@ -259,7 +242,6 @@ extern void Memory_Delete(void*);
 #pragma scheduling reset
 
 #pragma cplusplus on
-
 
 #pragma dont_inline off
 #pragma scheduling on
@@ -363,7 +345,6 @@ extern void Memory_Delete(void*);
 
 #pragma scheduling reset
 
-
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -394,7 +375,6 @@ extern void Memory_Delete(void*);
 #pragma scheduling reset
 
 #pragma scheduling on
-
 
 #pragma scheduling off
 #pragma dont_inline on
@@ -415,7 +395,6 @@ extern void Memory_Delete(void*);
 #pragma dont_inline reset
 #pragma scheduling reset
 #pragma scheduling on
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -423,7 +402,6 @@ extern void Memory_Delete(void*);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma scheduling off
 #pragma scheduling 750
 
@@ -441,7 +419,6 @@ extern void Memory_Delete(void*);
 
 #pragma scheduling reset
 
-
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -471,11 +448,9 @@ extern void Memory_Delete(void*);
 
 #pragma scheduling on
 
-
 #pragma scheduling reset
 #pragma scheduling off
 #pragma scheduling on
-
 
 #pragma scheduling reset
 
@@ -553,11 +528,9 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -568,11 +541,9 @@ extern void *Memory_NewInHeap(s32, s32);
 #pragma scheduling on
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -581,52 +552,40 @@ extern void *Memory_NewInHeap(s32, s32);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma push
 #pragma dont_inline on
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 #pragma scheduling on
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 #pragma scheduling reset
 
-
 #pragma cplusplus on
 #pragma optimization_level 2
 
 #pragma optimization_level reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -636,7 +595,6 @@ extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -648,9 +606,7 @@ extern void *Memory_NewInHeap(s32, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -687,13 +643,11 @@ extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma function_align 4
 
@@ -708,14 +662,12 @@ extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" s32 Picture_ResolveData(s32, s32);
 struct C71EAC;
 extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
@@ -735,7 +687,6 @@ extern "C" void StretchFrame_SetPos(void *, f32, f32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 struct C71EAC {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -745,7 +696,6 @@ struct C71EAC {
     char pad[0xb1c];
     u8 flags[9];
 };
-
 
 struct VObj73E20 {
     virtual void vf08(s32);
@@ -758,13 +708,11 @@ extern "C" void Pane_Create(void *);
 extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 
-
 /* Makes a frame of nine pieces of one of the ready made kinds. */
 extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
 
 #pragma cplusplus reset
 
-void Pane_Draw(void *);
 void StretchFrame_SetInnerSize(void *, f32, f32);
 void StretchFrame_SetColorStep(void *, s32);
 void Pane_Destroy(void *, s32);
@@ -781,7 +729,6 @@ typedef struct Vec2f {
     f32 x;
     f32 y;
 } Vec2f;
-
 
 #pragma cplusplus on
 extern "C" s32 Picture_ResolveData(s32, s32);
@@ -849,7 +796,6 @@ extern "C" void StretchFrame_SetInnerSize(void *self_, f32 x, f32 y);
 #pragma fp_contract reset
 #pragma opt_dead_assignments reset
 
-
 #pragma cplusplus on
 #pragma optimization_level 3
 #pragma optimization_level reset
@@ -861,7 +807,6 @@ extern "C" void StretchFrame_SetInnerSize(void *self_, f32 x, f32 y);
 #pragma function_align reset
 #pragma opt_strength_reduction reset
 
-
 /* Puts one of the colours of the animation of a frame. */
 void StretchFrame_SetColorStep(void *arg0, s32 arg1);
 #pragma cplusplus on
@@ -872,7 +817,6 @@ void StretchFrame_SetColorStep(void *arg0, s32 arg1);
 #pragma dont_inline off
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -894,7 +838,6 @@ extern void Pane_StartClip(void);
 extern void Pane_EndClip(void);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
-
 
 #pragma global_optimizer off
 #pragma global_optimizer reset
@@ -971,7 +914,6 @@ extern "C" void *CursorFrame_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 #pragma cplusplus reset
-
 
 #pragma push
 #pragma dont_inline off
@@ -1130,7 +1072,6 @@ extern "C" void CursorFrame_FitPicture(void *o_, D742A0 *d_, s32 move) {
 #pragma cplusplus reset
 #pragma pop
 
-
 /* Makes the cursor wider. */
 void CursorFrame_AddWidth(u8 *arg0, f32 arg1) {
     *(f32 *)(arg0 + 0xE4) += arg1;
@@ -1158,7 +1099,6 @@ void CursorFrame_SetStill(u8 *arg0, s32 arg1) {
 u8 CursorFrame_IsBlinking(u8 *arg0) {
     return (*(u8 **)(arg0 + 0xE0))[0x10C];
 }
-
 
 extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);

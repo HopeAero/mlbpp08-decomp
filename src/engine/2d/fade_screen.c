@@ -1,20 +1,6 @@
 /* Functions from 0x80013324 to 0x800155DC, found by decomp-toolkit. */
 #include "common.h"
-
-
-typedef struct Unk800144B0 {
-    u8 unk_0x0[0x50];
-    f32 rotX;
-    f32 rotY;
-    f32 rotZ;
-    u8 unk_0x5C[4];
-    f32 scaleX;
-    f32 scaleY;
-    f32 scaleZ;
-    u8 unk_0x6C[4];
-    u8 flags;
-} Unk800144B0;
-
+#include "engine/2d/pane.h"
 
 extern void Node_Destroy(void*, s32);
 extern void Memory_Delete(void*);
@@ -56,8 +42,6 @@ SprdHeader gFadeScreenSprd;
 extern void *memset(void *, int, unsigned long);
 void *Memory_New(u32);
 void *FadeScreen_Init(void *);
-s32 Layout_GetWidth(void);
-s32 Layout_GetHeight(void);
 void Sprite_SetImage(void *, void *);
 void Node_SetColor(void *, void *);
 void *Task_Start(void *, void *, s32);
@@ -299,11 +283,8 @@ extern "C" void FadeScreen_Update(u8 *self) {
 #pragma cplusplus reset
 #pragma pop
 
-
-extern s32 gNode3DCount;
 extern void Node_Destroy(void*, s32);
 extern void Memory_Delete(void*);
-
 
 extern void Node_EndDraw(void);
 extern void Node_ClearChanged(void);

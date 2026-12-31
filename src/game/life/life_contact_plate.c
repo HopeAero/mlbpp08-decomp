@@ -1,82 +1,7 @@
 /* Functions from 0x004BD37C to 0x004BF770 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-extern void *LifeRosterWork_New(void);
-extern void *LifeDraftNews_New(void *);
-extern void DayAdvanceLong_Setup(void *);
-extern void DayAdvanceLong_Update(void *);
-extern void DayAdvanceLong_Release(void *);
-
-void LifeAmountInput_StepWait(void *);
-void LifeAmountInput_StepChange(void *);
-typedef struct L4BD37C_Ptmf { int this_delta; int vtbl_offset; void (*func)(void *); } L4BD37C_Ptmf;
-
-typedef struct L4BF290_Obj {
-    u8 pad0[0x48];
-    u8 unk48[0x6C];
-    int unkB4;
-    int unkB8;
-    int unkBC;
-    int unkC0;
-    u8 padC4[0x10];
-    int unkD4;
-    int unkD8;
-    u8 padDC[0x390 - 0xDC];
-    void* unk390[3];
-} L4BF290_Obj;
-
-#pragma cplusplus on
-struct L4BDE78_Del { virtual ~L4BDE78_Del(); };
-#pragma cplusplus reset
-typedef struct { s32 x, y, z; } L4BE9A0_Tri;
-typedef struct { L4BE9A0_Tri e[2]; } L4BE9A0_Tbl;
-typedef struct L4BE7D8_Obj {
-    u8 pad0[0xE8];
-    struct L4BDE78_Del *unkE8;
-    struct L4BDE78_Del *unkEC;
-    u8 padF0[0x390 - 0xF0];
-    struct L4BDE78_Del *unk390[3];
-    struct L4BDE78_Del *unk39C;
-    struct L4BDE78_Del *unk3A0[2];
-} L4BE7D8_Obj;
-typedef struct V3_4BEA20 { s32 x, y, z; } V3_4BEA20;
-extern void LifeAmountInput_CopyStep(void *, s32 *);
-extern u8 lbl_1_data_13DCC0[120];
-extern u8 lbl_1_data_13DD50[12];
-extern u8 lbl_1_data_13DD5C[12];
-extern u8 lbl_1_data_13DD68[12];
-extern s32 Schedule_CountGamesByTime(s32, s32);
-extern void DayAdvance_StartRecordsOnly(void *);
-extern void *DayWork_GetManager(void);
-typedef struct L4BDAC8_Tri { int x, y, z; } L4BDAC8_Tri;
-extern void LifeSeason_SetSkipping(void *);
-extern void DayAdvance_StepFinish(void *);
-extern void DayAdvance_Start(void);
-extern void LifeStatus_Keep(void);
-extern void SeasonMessage_GetQueue(void);
-extern void MessageQueue_Clear(void);
-extern void fn_1_4A3A50(int);
-extern void DayAdvance_MoveDate(void);
-extern void LifeSeason_SetDayPart(int);
 extern void *Memory_New(int);
-extern void UpdateTask_Create(void *);
-extern void *Task_Start(void *, void *, int);
-extern void *LifeAmountInput_Create(void *, void *, void *, void *);
-extern f64 sin(f64);
-extern void *LifeDayAdvance_New(void *);
-extern unsigned char lbl_1_data_13DD74[28];
-extern int lbl_1_data_13DD38[3];
-extern u8 lbl_1_data_13DD44[12];
-extern int DayAdvance_IsActive(void *);
-#pragma cplusplus on
-struct V4BD7A0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V4BE668 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void vf1c(void *); };
-struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
-#pragma cplusplus reset
-typedef struct L4BD99C_Vec { int x, y, z; } L4BD99C_Vec;
-extern void DayAdvance_CreateLong(void*);
 extern void PlayerPlate_Destroy(void*, int);
 extern void Memory_Delete(void*);
 typedef struct L4BD37C_Ent { s32 unk0; s32 unk4; u8 unk8; s32 unkC; u32 unk10; } L4BD37C_Ent;
@@ -225,7 +150,6 @@ extern "C" void LifeContactPlate_ShowContact(void *self, s32 *item) {
 }
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
-
 
 extern "C" void PlayerPlate_Build(void);
 extern "C" void PlayerPlate_ShowInfo(void);

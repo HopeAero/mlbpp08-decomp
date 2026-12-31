@@ -26,7 +26,6 @@ struct V1B2C8C { virtual void vf08(); virtual void vf0C(); virtual void vf10(int
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 extern void Node_SetAlpha(void *, f32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Picture_SetData(void *, void *);
 extern void Pane_SetRoot();
 
@@ -37,7 +36,6 @@ struct fn_1_1BE5A8_obj {
     virtual void vf08(s32 arg);
 };
 #pragma cplusplus reset
-
 
 extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 
@@ -67,9 +65,7 @@ struct fn_1_1B9E18_cls {
 };
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 
@@ -78,9 +74,7 @@ extern "C" void CursorFrame_SetSize(void *, f32, f32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 extern "C" void *CursorFrame_New(s32, s32);
@@ -88,7 +82,6 @@ extern "C" void *CursorFrame_New(s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 extern "C" void *Memory_NewInHeap(s32, s32);
 
@@ -100,15 +93,11 @@ extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-extern void Pane_SetRoot();
-
 
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -156,11 +145,9 @@ extern void Pane_SetRoot();
 
 #pragma ppc_iro_level reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma cplusplus reset
 
@@ -176,9 +163,7 @@ extern void Pane_SetRoot();
 
 #pragma optimize_for_size reset
 
-
 void *Picture_AddFromImage(void *arg0, void *arg1, s16 *arg2);
-
 
 #pragma dont_inline off
 
@@ -201,13 +186,11 @@ void *Picture_AddFromImage(void *arg0, void *arg1, s16 *arg2);
 
 #pragma peephole reset
 
-
 #pragma peephole reset
 
 #pragma dont_inline reset
 
 #pragma cplusplus on
-
 
 struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
@@ -226,17 +209,13 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma dont_inline off
 #pragma dont_inline reset
 
-
 #pragma optimize_for_size reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -253,11 +232,9 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -279,7 +256,6 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -295,7 +271,6 @@ extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -306,21 +281,14 @@ extern void *Memory_NewInHeap(s32, s32);
 
 /* pieces of the scroll bar image: [vertical, horizontal][first end, middle, last end] */
 
-
 #pragma use_lmw_stmw reset
 
-
 extern s16 *Layout_GetPlace(s32, s32);
-
 
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
 
-
-extern void* Task_Start(void*, void*, s32);
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -337,7 +305,6 @@ extern void* Task_Start(void*, void*, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -349,11 +316,9 @@ extern void* Task_Start(void*, void*, s32);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" s16 *Layout_GetPlace(s32, s32);
-
 
 #pragma cplusplus on
 extern "C" void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
@@ -363,24 +328,15 @@ extern "C" void *Picture_AddEmpty(void *arg0);
 
 #pragma cplusplus reset
 
-
 extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 #pragma dont_inline on
 
-
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-
 #pragma dont_inline reset
 
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void *Picture_AddEmpty(void *);
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -389,10 +345,8 @@ extern void *Picture_AddEmpty(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -407,10 +361,8 @@ extern void *Picture_AddEmpty(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma opt_propagation off
 
@@ -422,17 +374,13 @@ extern void *Picture_AddEmpty(void *);
 #pragma cplusplus reset
 
 #pragma opt_propagation reset
-
 
 extern void SuccessDataMenu_PlaceMark(void *, s32);
-
 
 extern s16 *Layout_GetPlace(s32, s32);
 void *SuccessMain_Create(void *);
 
-
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 
@@ -558,7 +506,6 @@ extern "C" void SuccessDataMenu_RefreshCursor(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 /* Puts the cursor on the page name marked. */
 extern "C" void SuccessDataMenu_DrawCursor(u8 *arg0) {
@@ -599,7 +546,6 @@ void* SuccessMain_Get(void);
 /* Gives the main screen of Success, if it is open. */
 void* SuccessMain_Get(void) { return gSuccessMain[0]; }
 
-void *SuccessStage_Get(void);
 /* Forgets the last command chosen. */
 void SuccessMain_ResetCommand(void) {
     gSuccessCommand = 0;
@@ -607,7 +553,6 @@ void SuccessMain_ResetCommand(void) {
 
 /* Sets up the main screen of Success. */
 void *SuccessMain_Create(void *p);
-
 
 #pragma cplusplus on
 struct Bits1C19D0 { u8 a : 1, b : 4, c : 1, d : 2; };
@@ -643,15 +588,11 @@ namespace q1C19D0 { extern "C" struct G1C19D0 lbl_1_bss_BA58; }
 
 extern u8 lbl_1_bss_BA58[232];
 
-
 #pragma function_align 4
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct G1C306C {
@@ -662,7 +603,6 @@ struct G1C306C {
 };
 namespace q1C306C { extern "C" struct G1C306C lbl_1_bss_BA58; }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on

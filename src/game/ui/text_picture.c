@@ -3,7 +3,6 @@
 static const f32 slideGoal[2] = { 1104.885f, 513.9f };
 static const f32 slideStep = 0.368295f;
 
-
 extern void Stadium_HideUnseenParts(void *);
 extern s32 Memory_New(s32);
 extern s32 Task_Start(s32, s32, s32);
@@ -41,7 +40,6 @@ extern void *memset(void *, int, u32);
 extern void Memory_Free(void *);
 typedef struct { u32 unk0; void *unk4; u8 unk8_0 : 1; u8 unk8_1 : 1; u8 unk8_rest : 6; } Unk713184;
 
-
 #pragma function_align 4
 
 extern void Stadium_SetFieldView(void *);
@@ -55,7 +53,6 @@ extern void Stadium_StartSideChange(void *);
 
 #pragma dont_inline reset
 
-
 extern void *lbl_1_data_1674E8[];
 #pragma dont_inline on
 
@@ -63,23 +60,17 @@ extern void *lbl_1_data_1674E8[];
 
 #pragma dont_inline reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
 
 extern void Stadium_RequestFiles(void *);
-extern void Stadium_Build();
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline off
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -90,7 +81,6 @@ extern void Stadium_Build();
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 extern void DeferredFree_Add(void *);
 #pragma use_lmw_stmw on
@@ -101,7 +91,6 @@ extern void DeferredFree_Add(void *);
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 
 #pragma use_lmw_stmw on
@@ -109,7 +98,6 @@ extern void DeferredFree_Add(void *);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 
@@ -130,11 +118,9 @@ extern "C" s32 Camera_TestPlane(void *, void *);
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline off
 
@@ -142,11 +128,9 @@ extern "C" s32 Camera_TestPlane(void *, void *);
 
 #pragma optimize_for_size reset
 
-
 #pragma cplusplus on
 
 #pragma dont_inline off
-
 
 #pragma dont_inline reset
 
@@ -160,7 +144,6 @@ extern "C" s32 Camera_TestPlane(void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #ifndef VOBJ_CLASSES
@@ -198,24 +181,19 @@ extern void LampGlare_Show(void *, s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void Stadium_HideUnseenParts(void *);
 #pragma dont_inline on
@@ -248,23 +226,18 @@ public:
 #endif
 extern "C" void Stadium_HideUnseenParts(void *);
 
-
 #pragma dont_inline on
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline on
-
 
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -277,7 +250,6 @@ extern "C" void Stadium_HideUnseenParts(void *);
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -285,10 +257,8 @@ extern "C" void Stadium_HideUnseenParts(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
-
 
 extern void Memory_DeleteArray(void *);
 extern void Stadium_Release(void *);
@@ -308,14 +278,11 @@ extern "C" void Stadium_Update(void *);
 
 #pragma dont_inline reset
 
-
 extern void StadiumTree_Load(void *, s32, s32);
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
@@ -454,7 +421,6 @@ extern "C" void RogersCentre_SetTimeOfDay(C_710204 *self, s32 a, s32 b, u8 *d) {
 }
 #pragma pop
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 /* Shows only what the camera sees of Rogers Centre (Toronto); the roof has its own rule. */
@@ -670,7 +636,6 @@ extern "C" void RogersCentre_SetRoofFrame(u8 *arg0, s32 frame) {
 }
 #pragma cplusplus reset
 
-
 /* Tells how far the roof of Rogers Centre (Toronto) has closed. */
 s32 RogersCentre_GetRoofFrame(void *arg0) {
     s32 state = *(s32 *)((u8 *)arg0 + 0x83C);
@@ -836,7 +801,6 @@ void StadiumMesh_MarkInView(void *self, s32 index) {
 #pragma function_align reset
 #pragma inline_depth(smart)
 #pragma dont_inline reset
-
 
 /* Creates RFK Stadium (Washington) when that stadium is chosen. */
 s32 RfkStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
@@ -1032,7 +996,6 @@ void *TextPicture_Destroy(TextImage711110 *self, s32 arg1) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 /* Tells the size of the letters a text picture is made from. */
 void TextPicture_SetGlyphSize(u32 *arg0, s32 arg1, s32 arg2) {
     arg0[1] = arg1;
@@ -1146,7 +1109,6 @@ s32 TextPicture_DrawTextIn256Tones(TextImage711110 *self, s32 x, s32 y, s32 righ
 s32 TextPicture_DrawTextIn16Tones(TextImage711110 *self, s32 x, s32 y, s32 right, u16 bottom, u16 *text);
 #pragma pop
 
-
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
 #pragma dont_inline off
@@ -1160,13 +1122,7 @@ s32 TextPicture_AllocBuffers(TextImage711110 *self, u32 size);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 void fn_1_713200(Unk713184 *arg0);
-
-#pragma cplusplus on
-extern "C" void *fn_1_71327C(void *arg0, s32 arg1);
-#pragma cplusplus reset
-
 
 void *lbl_1_data_167438[44] = {
     0, 0, (void *)RogersCentre_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,

@@ -635,7 +635,6 @@ void Player_ReadCodeBattingTraits(void * self, u8 * p_) {
     Traits_Destroy(&t, -1);
 }
 
-
 /* Sets whether a player who does not pitch is a favourite of the fans. */
 void Player_SetPopularBatterTrait(void *arg0, s8 arg1) {
     Traits_SetPopularBatter((u8 *)arg0 + 0x7C, arg1 != 0);
@@ -1162,7 +1161,6 @@ void Player_ReadCodePitchingTraits(void * self, u8 * d_) {
     Player_SetGoodEyeTrait(self, d->b27);
 }
 
-
 extern void Traits_SetPopularPitcher(void *, s32);
 /* Sets whether the pitcher is a favourite of the fans. */
 void Player_SetPopularPitcherTrait(void *arg0, s8 arg1) {
@@ -1391,7 +1389,6 @@ s32 Player_HasInvalidData(void *p) {
     return ((u8 (*)(void *))fn_1_762E0)(p) != 0;
 }
 #pragma dont_inline reset
-
 
 u8 fn_1_762D8(u8 *arg0) {
     return arg0[0x4F];
@@ -1648,7 +1645,6 @@ void (Player_WriteCode)(u8 *self, u8 *d)
 #pragma dont_inline reset
 
 #pragma pop
-
 
 /* Gives one letter of a player's last name. */
 u16 Player_GetLastNameLetter(u8 *arg0, s32 arg1)
@@ -2592,7 +2588,6 @@ void Password_ExpandAll(u8 *src, u8 *dst) {
 }
 #pragma function_align reset
 
-
 s32 fn_1_786CC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x170);
 }
@@ -2906,7 +2901,6 @@ extern u16 Life_GetPlayerId(void);
 extern u8 Life_GetEnergy(void);
 extern void ModeMatch_Get(void);
 extern u32 Injury_GetLoweredPitcherAbilities(u8);
-extern s8 *gGameState;
 typedef struct E78BC8 { u8 p0; u8 idx; u8 flag; u8 p3[3]; } E78BC8;
 typedef struct R78BC8 { u16 id; u8 p2; u8 form; u8 p4[2]; u8 fe; u8 p7[5]; u8 *player; Unk78838Inner *condition; u8 p14[0x18]; } R78BC8;
 typedef struct T78BC8 { u8 p0[7]; E78BC8 e[40]; u8 p1[0xF8 - 7 - 240]; R78BC8 rec[1]; } T78BC8;
@@ -3072,7 +3066,6 @@ void Match_ApplyResultToPitcher(s32 kind, s32 n) {
     }
 }
 #pragma pop
-
 
 /* Tells how the player pitches after giving up a hit. */
 s8 Player_GetAfterHitTrait(void *arg0) {
@@ -3423,10 +3416,6 @@ void Input_IsAcceptPressed(void *arg0) {
     Input_IsPressed(arg0, 4);
 }
 
-void **PadManager_GetMergedPad(s32, s32);
-void **PadManager_GetRemote(s32, s32);
-void **PadManager_GetGcPad(s32, s32);
-extern s8 *gGameState;
 /* Tells if the back button (B) was pressed. */
 void Input_IsCancelPressed(void *arg0) {
     Input_IsPressed(arg0, 5);
@@ -3991,130 +3980,6 @@ extern "C" void UpdateTask_TryCast(void);
 extern u8 lbl_1_rodata_4560[];
 extern u8 lbl_1_rodata_464C[];
 extern u8 lbl_1_rodata_4728[];
-extern const u16 lbl_1_rodata_4828[1];
-extern const u8 lbl_1_rodata_482C[4];
-extern const u8 lbl_1_rodata_4830[4];
-extern const u8 lbl_1_rodata_4834[4];
-extern const u8 lbl_1_rodata_4838[4];
-extern const u8 lbl_1_rodata_483C[4];
-extern const u8 lbl_1_rodata_4840[4];
-extern const u8 lbl_1_rodata_4844[4];
-extern const u8 lbl_1_rodata_4848[4];
-extern const u8 lbl_1_rodata_484C[4];
-extern const u8 lbl_1_rodata_4850[4];
-extern const u8 lbl_1_rodata_4854[4];
-extern const u8 lbl_1_rodata_4858[4];
-extern const u8 lbl_1_rodata_485C[4];
-extern const u8 lbl_1_rodata_4860[4];
-extern const u8 lbl_1_rodata_4864[4];
-extern const u8 lbl_1_rodata_4868[4];
-extern const u8 lbl_1_rodata_486C[4];
-extern const u8 lbl_1_rodata_4870[4];
-extern const u8 lbl_1_rodata_4874[4];
-extern const u8 lbl_1_rodata_4878[4];
-extern const u8 lbl_1_rodata_487C[4];
-extern const u8 lbl_1_rodata_4880[4];
-extern const u8 lbl_1_rodata_4884[4];
-extern const u8 lbl_1_rodata_4888[4];
-extern const u8 lbl_1_rodata_488C[4];
-extern const u8 lbl_1_rodata_4890[4];
-extern const u8 lbl_1_rodata_4894[4];
-extern const u8 lbl_1_rodata_4898[4];
-extern const u8 lbl_1_rodata_489C[4];
-extern const u8 lbl_1_rodata_48A0[4];
-extern const u8 lbl_1_rodata_48A4[4];
-extern const u8 lbl_1_rodata_48A8[4];
-extern const u8 lbl_1_rodata_48AC[4];
-extern const u8 lbl_1_rodata_48B0[4];
-extern const u8 lbl_1_rodata_48B4[4];
-extern const u8 lbl_1_rodata_48B8[4];
-extern const u8 lbl_1_rodata_48BC[4];
-extern const u8 lbl_1_rodata_48C0[4];
-extern const u8 lbl_1_rodata_48C4[4];
-extern const u8 lbl_1_rodata_48C8[4];
-extern const u8 lbl_1_rodata_48CC[4];
-extern const u8 lbl_1_rodata_48D0[4];
-extern const u8 lbl_1_rodata_48D4[4];
-extern const u8 lbl_1_rodata_48D8[4];
-extern const u8 lbl_1_rodata_48DC[4];
-extern const u8 lbl_1_rodata_48E0[4];
-extern const u8 lbl_1_rodata_48E4[4];
-extern const u8 lbl_1_rodata_48E8[4];
-extern const u8 lbl_1_rodata_48EC[4];
-extern const u8 lbl_1_rodata_48F0[4];
-extern const u8 lbl_1_rodata_48F4[4];
-extern const u8 lbl_1_rodata_48F8[4];
-extern const u8 lbl_1_rodata_48FC[4];
-extern const u8 lbl_1_rodata_4900[4];
-extern const u8 lbl_1_rodata_4904[4];
-extern const u8 lbl_1_rodata_4908[4];
-extern const u8 lbl_1_rodata_490C[4];
-extern const u8 lbl_1_rodata_4910[4];
-extern const u8 lbl_1_rodata_4914[4];
-extern const u8 lbl_1_rodata_4918[4];
-extern const u8 lbl_1_rodata_491C[4];
-extern const u8 lbl_1_rodata_4920[24];
-extern const u8 lbl_1_rodata_4938[32];
-extern const u8 lbl_1_rodata_4958[24];
-extern const u8 lbl_1_rodata_4970[24];
-extern const u8 lbl_1_rodata_4988[32];
-extern const u8 lbl_1_rodata_49A8[24];
-extern const u8 lbl_1_rodata_49C0[24];
-extern const u8 lbl_1_rodata_49D8[32];
-extern const u8 lbl_1_rodata_49F8[24];
-extern const u8 lbl_1_rodata_4A10[24];
-extern const u8 lbl_1_rodata_4A28[24];
-extern const u8 lbl_1_rodata_4A40[32];
-extern const u8 lbl_1_rodata_4A60[24];
-extern const u8 lbl_1_rodata_4A78[32];
-extern const u8 lbl_1_rodata_4A98[24];
-extern const u8 lbl_1_rodata_4AB0[24];
-extern const u8 lbl_1_rodata_4AC8[24];
-extern const u8 lbl_1_rodata_4AE0[32];
-extern const u8 lbl_1_rodata_4B00[24];
-extern const u8 lbl_1_rodata_4B18[24];
-extern const u8 lbl_1_rodata_4B30[24];
-extern const u8 lbl_1_rodata_4B48[24];
-extern const u8 lbl_1_rodata_4B60[24];
-extern const u8 lbl_1_rodata_4B78[24];
-extern const u8 lbl_1_rodata_4B90[24];
-extern const u8 lbl_1_rodata_4BA8[32];
-extern const u8 lbl_1_rodata_4BC8[24];
-extern const u8 lbl_1_rodata_4BE0[28];
-extern const u8 lbl_1_rodata_4BFC[28];
-extern const u8 lbl_1_rodata_4C18[24];
-extern const u8 lbl_1_rodata_4C30[24];
-extern const u8 lbl_1_rodata_4C48[24];
-extern const u8 lbl_1_rodata_4C60[24];
-extern const u8 lbl_1_rodata_4C78[24];
-extern const u8 lbl_1_rodata_4C90[24];
-extern const u8 lbl_1_rodata_4CA8[24];
-extern const u8 lbl_1_rodata_4CC0[24];
-extern const u8 lbl_1_rodata_4CD8[32];
-extern const u8 lbl_1_rodata_4CF8[24];
-extern const u8 lbl_1_rodata_4D10[24];
-extern const u8 lbl_1_rodata_4D28[24];
-extern const u8 lbl_1_rodata_4D40[24];
-extern const u8 lbl_1_rodata_4D58[24];
-extern const u8 lbl_1_rodata_4D70[24];
-extern const u8 lbl_1_rodata_4D88[24];
-extern const u8 lbl_1_rodata_4DA0[32];
-extern const u8 lbl_1_rodata_4DC0[24];
-extern const u8 lbl_1_rodata_4DD8[32];
-extern const u8 lbl_1_rodata_4DF8[24];
-extern const u8 lbl_1_rodata_4E10[24];
-extern const u8 lbl_1_rodata_4E28[24];
-extern const u8 lbl_1_rodata_4E40[24];
-extern const u8 lbl_1_rodata_4E58[32];
-extern const u8 lbl_1_rodata_4E78[24];
-extern const u8 lbl_1_rodata_4E90[24];
-extern const u8 lbl_1_rodata_4EA8[24];
-extern const u8 lbl_1_rodata_4EC0[32];
-extern const u8 lbl_1_rodata_4EE0[24];
-extern const u8 lbl_1_rodata_4EF8[24];
-extern const u8 lbl_1_rodata_4F10[24];
-extern const u8 lbl_1_rodata_4F28[24];
-extern const u8 lbl_1_rodata_4F40[24];
 extern u32 lbl_1_data_8D08[4];
 extern u32 lbl_1_data_8D18[26];
 extern u32 lbl_1_data_8D80[26];
@@ -4209,7 +4074,6 @@ end:
     return r;
 }
 #pragma pop
-
 
 /* Sets the mode being played: Exhibition, Success, Arrange, Season and so on. */
 void Match_SetGameMode(s8 arg0) {
@@ -4423,7 +4287,6 @@ void Match_SetOptions(s32 side, const u8 * __restrict s) {
     }
 }
 
-
 /* Gives the play options a player made for himself. */
 s8 *Match_GetCustomOptions(s32 arg0) {
     if (arg0 == 0) {
@@ -4509,7 +4372,6 @@ void Match_SetOptionsAtStart(s32 side, const u8 * __restrict s) {
         d[258] = s[24];
     }
 }
-
 
 /* Sets if the match uses the designated hitter. */
 void Match_SetDhUsed(s8 arg0) {
@@ -5420,7 +5282,6 @@ s32 Input_GetSidePort(s32 arg0) {
 #pragma function_align reset
 #pragma fp_contract reset
 
-
 #pragma opt_propagation off
 #pragma opt_propagation reset
 
@@ -5445,17 +5306,13 @@ typedef struct Rec7DDD8 {
 #pragma use_lmw_stmw reset
 #pragma legacy_struct_alignment reset
 
-
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
-
 
 #pragma function_align 4
 #pragma function_align reset
 
-
 extern u8 *gAtBat;
-
 
 /* Copies the form of the batter or the pitcher to where the at-bat reads it. */
 void Match_RefreshForms(s32 side);
@@ -5466,22 +5323,18 @@ void Match_RefreshForms(s32 side);
 #pragma dont_inline reset
 #pragma function_align reset
 
-
 /* Tells what kind of controller a player is using. */
 u32 Input_GetControllerType(s32 arg0);
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
@@ -5506,9 +5359,7 @@ extern void Player_Copy(void *, void *);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 void *lbl_1_data_8BB0[16] = {
     (void *)&lbl_1_rodata_464C, 0, (void *)&lbl_1_rodata_464C, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
@@ -5556,7 +5407,6 @@ u32 * lbl_1_data_8E24[5] = {
 };
 s32 gMenuButtonMap[18] = { 0, 1, 3, 2, 6, 7, 13, 12, 4, 5, 4, 8, 9, 4, 5, 11, 10, 0 };
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -5567,7 +5417,6 @@ s32 gMenuButtonMap[18] = { 0, 1, 3, 2, 6, 7, 13, 12, 4, 5, 4, 8, 9, 4, 5, 11, 10
 #pragma use_lmw_stmw reset
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -5611,46 +5460,34 @@ s32 gMenuButtonMap[18] = { 0, 1, 3, 2, 6, 7, 13, 12, 4, 5, 4, 8, 9, 4, 5, 11, 10
 #pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
-
-#pragma use_lmw_stmw on
-#pragma use_lmw_stmw reset
-
-
-#pragma use_lmw_stmw on
-#pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 /* Tells whether an entry of a list cannot be chosen. */
 int ListCursor_IsEntryDisabled(s32 arg0, s16 arg1);
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #define CHK(n) ((int (*)(void *, u16))ListCursor_IsEntryDisabled)(self, n)
 
@@ -5681,169 +5518,32 @@ int ListCursor_IsEntryDisabled(s32 arg0, s16 arg1);
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
 
-
 #pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
 #pragma scheduling on
 
-
 #pragma dont_inline on
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma scheduling reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 
 #pragma scheduling 750
 #pragma scheduling reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
-
-extern void *const lbl_1_rodata_4F58[];
 
 #pragma function_align 4
 #pragma function_align reset
 
 #pragma scheduling reset
 
-extern const u16 lbl_1_rodata_4828[1];
-extern const u8 lbl_1_rodata_482C[4];
-extern const u8 lbl_1_rodata_4830[4];
-extern const u8 lbl_1_rodata_4834[4];
-extern const u8 lbl_1_rodata_4838[4];
-extern const u8 lbl_1_rodata_483C[4];
-extern const u8 lbl_1_rodata_4840[4];
-extern const u8 lbl_1_rodata_4844[4];
-extern const u8 lbl_1_rodata_4848[4];
-extern const u8 lbl_1_rodata_484C[4];
-extern const u8 lbl_1_rodata_4850[4];
-extern const u8 lbl_1_rodata_4854[4];
-extern const u8 lbl_1_rodata_4858[4];
-extern const u8 lbl_1_rodata_485C[4];
-extern const u8 lbl_1_rodata_4860[4];
-extern const u8 lbl_1_rodata_4864[4];
-extern const u8 lbl_1_rodata_4868[4];
-extern const u8 lbl_1_rodata_486C[4];
-extern const u8 lbl_1_rodata_4870[4];
-extern const u8 lbl_1_rodata_4874[4];
-extern const u8 lbl_1_rodata_4878[4];
-extern const u8 lbl_1_rodata_487C[4];
-extern const u8 lbl_1_rodata_4880[4];
-extern const u8 lbl_1_rodata_4884[4];
-extern const u8 lbl_1_rodata_4888[4];
-extern const u8 lbl_1_rodata_488C[4];
-extern const u8 lbl_1_rodata_4890[4];
-extern const u8 lbl_1_rodata_4894[4];
-extern const u8 lbl_1_rodata_4898[4];
-extern const u8 lbl_1_rodata_489C[4];
-extern const u8 lbl_1_rodata_48A0[4];
-extern const u8 lbl_1_rodata_48A4[4];
-extern const u8 lbl_1_rodata_48A8[4];
-extern const u8 lbl_1_rodata_48AC[4];
-extern const u8 lbl_1_rodata_48B0[4];
-extern const u8 lbl_1_rodata_48B4[4];
-extern const u8 lbl_1_rodata_48B8[4];
-extern const u8 lbl_1_rodata_48BC[4];
-extern const u8 lbl_1_rodata_48C0[4];
-extern const u8 lbl_1_rodata_48C4[4];
-extern const u8 lbl_1_rodata_48C8[4];
-extern const u8 lbl_1_rodata_48CC[4];
-extern const u8 lbl_1_rodata_48D0[4];
-extern const u8 lbl_1_rodata_48D4[4];
-extern const u8 lbl_1_rodata_48D8[4];
-extern const u8 lbl_1_rodata_48DC[4];
-extern const u8 lbl_1_rodata_48E0[4];
-extern const u8 lbl_1_rodata_48E4[4];
-extern const u8 lbl_1_rodata_48E8[4];
-extern const u8 lbl_1_rodata_48EC[4];
-extern const u8 lbl_1_rodata_48F0[4];
-extern const u8 lbl_1_rodata_48F4[4];
-extern const u8 lbl_1_rodata_48F8[4];
-extern const u8 lbl_1_rodata_48FC[4];
-extern const u8 lbl_1_rodata_4900[4];
-extern const u8 lbl_1_rodata_4904[4];
-extern const u8 lbl_1_rodata_4908[4];
-extern const u8 lbl_1_rodata_490C[4];
-extern const u8 lbl_1_rodata_4910[4];
-extern const u8 lbl_1_rodata_4914[4];
-extern const u8 lbl_1_rodata_4918[4];
-extern const u8 lbl_1_rodata_491C[4];
-extern const u8 lbl_1_rodata_4920[24];
-extern const u8 lbl_1_rodata_4938[32];
-extern const u8 lbl_1_rodata_4958[24];
-extern const u8 lbl_1_rodata_4970[24];
-extern const u8 lbl_1_rodata_4988[32];
-extern const u8 lbl_1_rodata_49A8[24];
-extern const u8 lbl_1_rodata_49C0[24];
-extern const u8 lbl_1_rodata_49D8[32];
-extern const u8 lbl_1_rodata_49F8[24];
-extern const u8 lbl_1_rodata_4A10[24];
-extern const u8 lbl_1_rodata_4A28[24];
-extern const u8 lbl_1_rodata_4A40[32];
-extern const u8 lbl_1_rodata_4A60[24];
-extern const u8 lbl_1_rodata_4A78[32];
-extern const u8 lbl_1_rodata_4A98[24];
-extern const u8 lbl_1_rodata_4AB0[24];
-extern const u8 lbl_1_rodata_4AC8[24];
-extern const u8 lbl_1_rodata_4AE0[32];
-extern const u8 lbl_1_rodata_4B00[24];
-extern const u8 lbl_1_rodata_4B18[24];
-extern const u8 lbl_1_rodata_4B30[24];
-extern const u8 lbl_1_rodata_4B48[24];
-extern const u8 lbl_1_rodata_4B60[24];
-extern const u8 lbl_1_rodata_4B78[24];
-extern const u8 lbl_1_rodata_4B90[24];
-extern const u8 lbl_1_rodata_4BA8[32];
-extern const u8 lbl_1_rodata_4BC8[24];
-extern const u8 lbl_1_rodata_4BE0[28];
-extern const u8 lbl_1_rodata_4BFC[28];
-extern const u8 lbl_1_rodata_4C18[24];
-extern const u8 lbl_1_rodata_4C30[24];
-extern const u8 lbl_1_rodata_4C48[24];
-extern const u8 lbl_1_rodata_4C60[24];
-extern const u8 lbl_1_rodata_4C78[24];
-extern const u8 lbl_1_rodata_4C90[24];
-extern const u8 lbl_1_rodata_4CA8[24];
-extern const u8 lbl_1_rodata_4CC0[24];
-extern const u8 lbl_1_rodata_4CD8[32];
-extern const u8 lbl_1_rodata_4CF8[24];
-extern const u8 lbl_1_rodata_4D10[24];
-extern const u8 lbl_1_rodata_4D28[24];
-extern const u8 lbl_1_rodata_4D40[24];
-extern const u8 lbl_1_rodata_4D58[24];
-extern const u8 lbl_1_rodata_4D70[24];
-extern const u8 lbl_1_rodata_4D88[24];
-extern const u8 lbl_1_rodata_4DA0[32];
-extern const u8 lbl_1_rodata_4DC0[24];
-extern const u8 lbl_1_rodata_4DD8[32];
-extern const u8 lbl_1_rodata_4DF8[24];
-extern const u8 lbl_1_rodata_4E10[24];
-extern const u8 lbl_1_rodata_4E28[24];
-extern const u8 lbl_1_rodata_4E40[24];
-extern const u8 lbl_1_rodata_4E58[32];
-extern const u8 lbl_1_rodata_4E78[24];
-extern const u8 lbl_1_rodata_4E90[24];
-extern const u8 lbl_1_rodata_4EA8[24];
-extern const u8 lbl_1_rodata_4EC0[32];
-extern const u8 lbl_1_rodata_4EE0[24];
-extern const u8 lbl_1_rodata_4EF8[24];
-extern const u8 lbl_1_rodata_4F10[24];
-extern const u8 lbl_1_rodata_4F28[24];
-extern const u8 lbl_1_rodata_4F40[24];

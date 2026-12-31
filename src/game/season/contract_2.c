@@ -91,7 +91,6 @@ typedef struct { void *vt; u8 a; u8 b; u8 pad[2]; Obj5CB9E0Body body; } Obj5CB9E
 s32 Season_GetYearIndex(void);
 extern s32 lbl_1_bss_2096C;
 
-
 extern void Memory_Delete(void *);
 typedef struct Node5CBE84 Node5CBE84;
 struct Node5CBE84 {
@@ -113,7 +112,6 @@ void FreeAgentTree_Init(void *);
 void FreeAgentMap_Clear(void *);
 s32 FreeAgentTree_Destroy(s32, int);
 
-extern void Memory_Delete(void *);
 extern s32 Player_GetTeam(s32);
 #pragma cplusplus on
 class Obj5D3D7C;
@@ -127,28 +125,18 @@ public:
 };
 #pragma cplusplus reset
 
-
 extern void *Memory_New(s32);
 
-
-extern void Memory_Delete(void *);
 extern s32 Season_CountTeams(void);
 extern int Random_GetRange(s32, s32);
 extern void *RosterPlan_GetShared(void);
 extern void RosterPlan_LoadTeam(void *, s32, s32);
 #pragma dont_inline on
 
-
-extern void *RosterPlan_GetShared(void);
-extern void RosterPlan_LoadTeam(void *, s32, s32);
-
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 extern u16 Contract_GetNextSalary(void *);
 
@@ -156,10 +144,8 @@ int Contract_GetSeasonsTo3Years(void *arg0);
 
 int Contract_GetSeasonsTo6Years(void *arg0);
 
-
 #pragma function_align 4
 #pragma function_align reset
-
 
 extern s32 Math_LimitTop(s32, s32);
 
@@ -169,21 +155,13 @@ extern s32 Math_LimitTop(s32, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 extern s32 RosterPlan_GetRole(void *, void *);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
-extern s32 lbl_1_data_150420;
-extern s32 lbl_1_data_150424;
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #define A(f) ((s32 (*)(void *))(f))
 #define D0 ((s16)lbl_1_data_150420)
@@ -220,17 +198,14 @@ extern s32 lbl_1_data_150424;
 #undef A
 #undef D0
 #undef D1
-
 
 #pragma cplusplus reset
 #pragma dont_inline reset
-
 
 extern void *Pane_Create(void *);
 extern void Screen_AttachNode(void *, void *);
 extern void Pane_SetRoot(void *, s32);
 extern void Pane_Destroy(void *, s32);
-
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -279,7 +254,6 @@ extern "C" void Pane_EndClip(void);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 extern void Pane_AddScaleX(void *, f32);
 extern void Pane_AddScaleY(void *, f32);
 extern f32 Pane_GetScaleX(void *);
@@ -307,9 +281,7 @@ public:
 };
 #pragma cplusplus reset
 
-
 extern void *lbl_1_data_1505F0[];
-extern void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -340,8 +312,6 @@ extern "C" void *BracketSegment_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma optimize_for_size on
 extern void *lbl_1_data_1505B4[];
-extern const f32 lbl_1_rodata_3D170;
-extern const f32 lbl_1_rodata_3D174;
 #pragma optimize_for_size reset
 #pragma opt_propagation off
 #pragma cplusplus on
@@ -384,8 +354,6 @@ extern void *BracketPiece_New(void *);
 extern void BracketPiece_GetPictureData(void *);
 extern s32 SeasonLayout_MeasurePictureStripWidth();
 #pragma cplusplus on
-extern const f32 lbl_1_rodata_3D170;
-extern const f32 lbl_1_rodata_3D174;
 
 extern "C" void BracketSegment_Build(void *arg0) {
     u32 i;
@@ -604,7 +572,6 @@ void *FreeAgentMap_Destroy(void *, int);
 void *FreeAgentNeeds_Destroy(void *, s32);
 void *PlayerOffers_Destroy(void *, s32);
 void *RosterIdList_Destroy(void *, int);
-void *PlayerRanking_Destroy(void *, int);
 void NumberMap_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -771,7 +738,6 @@ void *FreeAgentMarket_GetPlayerOffers(u8 *self, u32 id) {
 }
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
-
 
 void FreeAgentMarket_ListRows(u8 *arg0, void *arg1) {
     int it;
@@ -1129,7 +1095,6 @@ void FreeAgentMarket_AddOffer(u8 *arg0, u16 id, void *arg2) {
     }
 }
 
-
 void FreeAgentMarket_PickReplacement(void *arg0, void *arg1) {
     if (PlayerTable_IsFielder(arg1)) {
         FreeAgentMarket_PickFielder(arg0, arg1);
@@ -1139,8 +1104,6 @@ void FreeAgentMarket_PickReplacement(void *arg0, void *arg1) {
 }
 extern void *RosterPlan_GetTeam(void);
 extern void *FreeAgentMarket_FindBatter(u8 *, s32, s32, s32);
-extern s32 RosterPlan_GetRole(void *, void *);
-extern void *RosterPlan_GetShared(void);
 extern void *fn_1_5CB9D8(u8 *);
 extern void *fn_1_5CB9E0(Obj5CB9E0 *, Obj5CB9E0 *);
 extern int RosterPlan_IsLineupRole(int, int);
@@ -1180,7 +1143,6 @@ s32 FreeAgentMarket_PickFielder(u8 *arg0, void *arg1) {
     return r;
 }
 #pragma use_lmw_stmw reset
-
 
 void *fn_1_5CB9D8(u8 *arg0) {
     return arg0 + 0x36A4;
@@ -1415,7 +1377,6 @@ void *FreeAgentTree_Insert(void *arg0, void *key, void *value)
     return node;
 }
 
-extern int NumberTree_IsLess(void *, void *, void *);
 void FreeAgentTree_Rebalance(void *, Node5CBE84 *);
 void FreeAgentTree_DeleteNodes(void *, u8 *);
 void FreeAgentTree_Clear(void *arg0) {
@@ -1540,7 +1501,6 @@ void FreeAgentTree_Rebalance(void *arg0, Node5CBE84 *arg1)
     }
 }
 
-
 #pragma dont_inline on
 void FreeAgentTree_DeleteNodes(void *arg0, u8 *arg1) {
     if (*(void **)(arg1 + 0x58) != 0) {
@@ -1569,7 +1529,6 @@ void *FreeAgentNode_SetPair(u16 *arg0, const u16 *arg1, s32 arg2) {
     RosterRow_CreateCopy(arg0 + 2, arg2);
     return arg0;
 }
-
 
 const f32 lbl_1_rodata_3D180[2] = { 0.3f, 0.0f };
 void *lbl_1_data_1505A8[3] = { 0, (void *)0xffffffff, (void *)fn_1_5CA404 };

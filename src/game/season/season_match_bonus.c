@@ -16,7 +16,6 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern __declspec(section ".rodata") s32 lbl_1_rodata_421E8[];
 void Pane_SetPos(void *, void *);
 
-
 void PostMatchIncome_DestroyCalculationContext(void);
 void* SeasonMatchBonusManager_Get(void);
 #pragma cplusplus on
@@ -218,17 +217,8 @@ void SeasonMatchBonusManager_FormatLevelBonusText(void *arg0, s32 arg1, s32 dst,
     GlyphText_Destroy(str, -1);
 }
 
-extern void GlyphText_Create(void *);
 extern s32 Finance_IsEventBonusEarned(void *);
 extern void *Finance_GetEventBonusRule(void *);
-extern s32 Finance_GetNoBonusTextId(void);
-extern void GlyphText_AppendNumber(void *, s32, s32);
-extern void *Text_GetSeasonText(s32, s32);
-extern void GlyphText_AppendString(void *, void *);
-extern u32 fn_1_677B5C(void *);
-extern void *fn_1_55BD60(void *);
-extern void GlyphText_Destroy(void *, s32);
-extern void *memcpy(void *, const void *, u32);
 #pragma dont_inline on
 /* Formats an event bonus description or its unavailable text. */
 void SeasonMatchBonusManager_FormatEventBonusText(void *arg0, void *dst, s32 count) {
@@ -334,9 +324,6 @@ extern "C" void FinanceReportPage_Build(void *arg0) {
 
 #pragma cplusplus reset
 
-extern void FinanceDisplay_FillMonthlyLedger(s32, s32, s32);
-extern void Screen_AttachNode(void *, void *);
-extern void *lbl_1_data_15F740[];
 s32 FinanceReportPage_GetSectionNode(s32 *arg0, s32 arg1) {
     return arg0[arg1 + 0x3A];
 }
@@ -688,7 +675,6 @@ void *SeasonMatchBonus_Init(void *arg0);
 void *PostMatchIncome_SummarizeMatchEvents(void *self_, const Team_69B1EC *ours, const Team_69B1EC *theirs);
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma opt_loop_invariants off
@@ -700,9 +686,6 @@ void PostMatchIncome_CalcMatchRewards(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
-void *Finance_GetBonusLevelRule(s32);
-
 
 extern void Screen_AttachNodeAt(void);
 extern void SeasonHelpArrows_PlayTabSound(void);
@@ -725,35 +708,15 @@ extern void Pane_EndClip(void);
 __declspec(section ".rodata") s32 lbl_1_rodata_421E8[4] = { 0x40000128, 0x4000012c, 0x40000130, 0 };
 __declspec(section ".rodata") s32 gBalanceTierThresholds[4] = { 0, 0, 0x30d40, 0 };
 
-
-void *Finance_GetBonusLevelRule(s32);
 #pragma fp_contract off
 
-
 #pragma dont_inline off
-
 
 #pragma optimize_for_size reset
 #pragma optimization_level reset
 
-
-void Memory_Delete(void *);
-
 #pragma use_lmw_stmw on
 
-
-extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void * gPostMatchIncomeBreakdown[2];
 extern void * gSeasonMatchBonusManager[2];
 extern void * gPostMatchIncomeContext[1];
@@ -762,43 +725,32 @@ extern void * gPostMatchIncomeContext[1];
 void * gSeasonMatchBonusManager[2];
 void * gPostMatchIncomeContext[1];
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
 
-
-extern void Memory_Delete(void *);
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
 #pragma dont_inline reset
-
-
-#pragma dont_inline reset
-
 
 #pragma ppc_iro_level 0
 #pragma ppc_iro_level reset
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -815,23 +767,18 @@ extern void Memory_Delete(void *);
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma scheduling off
 
@@ -840,7 +787,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma scheduling on
 #pragma scheduling off
@@ -854,10 +800,8 @@ extern void Memory_Delete(void *);
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -866,10 +810,8 @@ extern void Memory_Delete(void *);
 void *Pane_Create(void *);
 extern "C" void Pane_SetPos(void *, void *);
 
-
 #pragma pool_data on
 #pragma pool_data reset
-
 
 void *lbl_1_data_15F730[4] = { 0, 0, (void *)PostMatchIncome_DestroyBreakdown, 0 };
 void *lbl_1_data_15F740[16] = {
@@ -897,7 +839,6 @@ void *lbl_1_data_15F828[40] = {
     (void *)PageArrows_MoveLeft, (void *)PageArrows_MoveRight, (void *)FinanceReportTitle_Build, (void *)SeasonHelpArrows_SyncIconVisibility,
     (void *)SeasonHelpArrows_PlayTabSound, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
-
 
 #pragma cplusplus reset
 

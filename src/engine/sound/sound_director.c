@@ -6,15 +6,10 @@ extern const f32 lbl_8031BCB0[1], lbl_8031BCB4[1];
 extern const f32 lbl_8031BC64[1];
 const f32 lbl_8031BC50[1] = { 0.5f };
 
-
-
 typedef struct UnkListNode {
     struct UnkListNode *next;
     void *unk4;
 } UnkListNode;
-extern u16 lbl_801540F0[12];
-extern u8 lbl_80240F28[2432];
-extern s32 lbl_8031AC9C;
 extern void *lbl_80153950[];
 extern void *lbl_80153AC4[];
 static const u8 lbl_80129F88[20] = { 0, 0, 64, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1 };
@@ -25,7 +20,6 @@ void SoundFile_SetStreamTable(void *, s32);
 void KssStream_Create(s32, s32, s32, const void *);
 void PhraseStream_Create(s32, s32, s32, s32);
 M2C_UNK fn_800379E4(M2C_UNK, M2C_UNK);
-extern s32 lbl_8031A1B8;
 extern s32 lbl_8031AC98;
 extern s32 lbl_8031ACA0;
 typedef struct Unk802407E8 {
@@ -38,12 +32,6 @@ typedef struct Unk802407E8 {
     u8 unk10[0x28];
 } Unk802407E8;
 extern Unk802407E8 lbl_802407E8[16];
-extern u32 lbl_8031ACF0[2];
-extern u32 lbl_8031ACE8[2];
-s32 *DiscQueue_Get(void);
-void DiscQueue_Update(void);
-void OSSleepThread(void *);
-void fn_8002809C(void);
 /* Header of a heap block; the user's memory starts 0x40 bytes after it. */
 typedef struct MemBlock {
     struct MemBlock *next;
@@ -53,21 +41,9 @@ typedef struct MemBlock {
     u32 magic;
     u8 pad14[0x2C];
 } MemBlock;
-void SoundHeap_InsertFree(MemBlock *);
-void Sound_InitLibrary(void);
 void SoundEngine_CreateStreams(void);
 void SoundLevels_Reset(void);
-void SoundLoad_Update(s32);
-void SoundEngine_RunOrders(void);
-void SoundEngine_RunChanges(void);
-void fn_80027F60(void);
-void SoundEngine_RunEvents(void);
-void Sound_UpdateTick(void);
-void KssStream_UpdateAll(void);
-void PhraseStream_UpdateAll(void);
-void SoundVoice_UpdateFrame(void);
 s32 PhraseStream_IsAnyPlaying(void);
-
 
 extern s32 lbl_8023FD00[26];
 
@@ -86,80 +62,19 @@ s32 SoundDirector_PlayCheer(s32);
 s32 PhraseStream_IsPhraseFadingOut(s32);
 M2C_UNK SoundEngine_QueueEvent(s32, s32, s32, s32);
 
-typedef struct Unk80240B68 {
-    s16 unk0;
-    s16 unk2;
-    s32 unk4;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s32 unk10;
-} Unk80240B68;
-typedef struct Unk800283FCPacket {
-    s32 unk0;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s32 unkC;
-    u8 unk10[0x24];
-    s32 unk34;
-    u8 unk38[0x14];
-    s32 unk4C;
-    u8 unk50[0x14];
-} Unk800283FCPacket;
-extern Unk80240B68 lbl_80240B68[48];
 extern s32 lbl_8031AC94;
 void *memset(void *, int, unsigned long);
-void SoundEngine_RunRequest(s32, Unk800283FCPacket *);
-void KssStream_StartFadeOut(s32, s32, s32, s32);
-s32 SoundEngine_GetSoundType(s32);
-void SoundEngine_FadeOutSound(u16, s16, s32);
-void SoundEngine_RampChannelParam(s32, s32, s32, s32);
 void PhraseStream_StartFadeOut(s32, s16, s32);
 
 s32 SoundLevels_ApplyVolume(s32, s32 *);
 extern s32 gSoundVoicePanMode;
 extern s32 lbl_8031ACA8;
-extern const f32 lbl_8031BC90;
-extern const f32 lbl_8031BC94;
 s32 PhraseStream_FindCurrentPhrase(void);
-
-typedef struct Unk802418A8 {
-    s32 unk0;
-    u16 unk4;
-    s16 unk6;
-    s16 unk8;
-    u16 unkA;
-} Unk802418A8;
-extern u8 lbl_802418A8[];
-extern s32 lbl_8031ACD8;
-extern s32 lbl_8031ACDC;
 
 extern s32 lbl_8031AC0C;
 extern s32 lbl_8031AC4C;
 s32 PhraseStream_GetPhraseAt(s32);
 
-typedef struct Rec8002A3B0 {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5[3];
-    u32 unk8;
-    s32 *unkC;
-} Rec8002A3B0;
-typedef struct Set8002A3B0 {
-    Rec8002A3B0 *records;
-    u8 unk4[4];
-    s32 count;
-    u8 unkC[4];
-    u16 first;
-    u16 last;
-} Set8002A3B0;
-extern Set8002A3B0 lbl_80241938[180];
 typedef struct Unk8023FD68 {
     s32 unk0;
     s16 unk4;
@@ -210,11 +125,8 @@ typedef struct Unk80236930 {
     u8 unk204[0x50];
 } Unk80236930;
 
-
-
 extern Unk80236930 lbl_80236930[];
 extern s32 lbl_8031ACB4;
-extern s32 lbl_8031ACB8;
 
 u8 gSoundLevels[28];
 u8 gSoundMatchSetup[36];
@@ -245,7 +157,6 @@ extern s32 lbl_8031AC30;
 typedef struct Vec4A8002 {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec4A8002;
-
 
 extern UnkListNode *gDrawListBuckets;
 extern UnkListNode *lbl_8031ABE0;
@@ -313,7 +224,6 @@ void DrawList_Init(s32 lists, s32 nodes) {
 }
 #pragma function_align reset
 #pragma pop
-
 
 extern UnkListNode *lbl_8031ABDC;
 extern s32 lbl_8031ABE8;
@@ -436,7 +346,6 @@ void DrawList_AddNode(void *obj) {
 }
 #pragma pop
 
-
 void DrawList_SetDepthRange(f32 farg0, f32 farg1) {
     f32 diff;
     f32 t;
@@ -456,8 +365,6 @@ void DrawList_SetDepthRange(f32 farg0, f32 farg1) {
 }
 const f32 lbl_8031BC60[1] = { 2.0f };
 const f32 lbl_8031BC64[1] = { 0.001f };
-
-
 
 void DrawList_SetAddFunc(s32 arg0) {
     extern void (*gDrawListAddFunc)(void *, void *);
@@ -669,8 +576,6 @@ const f32 lbl_8031BC74 = 1.0f;
 
 #pragma pop
 
-
-
 #pragma function_align 4
 /* Chains every bucket that has nodes, in order, into bucket arg0. */
 void DrawList_Merge(s32 arg0) {
@@ -859,7 +764,6 @@ extern "C" void *TexQuad_Create(void *self, s32 arg1, s32 tex, s32 arg3, s32 fla
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void *TexQuad_Destroy(void *arg0, s32 arg1) {
     extern void *(*lbl_8014EC70[4])(void *, s32);
@@ -994,10 +898,8 @@ extern "C" void TexQuad_Build(void *obj) {
 #pragma cplusplus reset
 #pragma pop
 
-
 extern const f32 lbl_8031BC70;
 extern const f32 lbl_8031BC74;
-extern const f32 lbl_8031BC80;
 /* Flags: 1 left edge at 0, 4 right edge at 0, else centred; 8 and 0x20 do the same for height. */
 extern "C" void TexQuad_CalcCorners(u8 *arg0, s32 flags, f32 w, f32 h) {
     f32 a[4] __attribute__((aligned(16)));
@@ -1150,11 +1052,6 @@ extern "C" void TexQuad_SetSize(u8 *arg0, f32 w, f32 h) {
 }
 #pragma cplusplus reset
 
-extern void MeshVertex_SetUV(u8 *, f32, f32);
-extern void *PieceMesh_GetPiece(u8 *, s32);
-extern void MeshPiece_Reset(void);
-extern void MeshPiece_Build(void *);
-extern void MeshPiece_AddVertex(void *, u8 *);
 void TexQuad_SetUV(u8 *arg0, f32 a, f32 b, f32 c, f32 d) {
     u8 *p;
     void *r;
@@ -1422,7 +1319,6 @@ s32 SoundLevels_ApplyVolume(s32 kind, s32 *volume) {
 #pragma pop
 #pragma auto_inline reset
 
-
 #pragma dont_inline on
 s32 fn_80024544(void) {
     if (!(M2C_FIELD(&gSoundSituation, s32 *, 0x20) & 1) && ((s32) M2C_FIELD(&gSoundMatchSetup, s32 *, 8) != 0x1F) && ((s32) M2C_FIELD(&gSoundMatchSetup, s32 *, 8) != 0x20)) {
@@ -1527,7 +1423,6 @@ s32 SoundDirector_PlayCheer(s32 kind) {
     return id;
 }
 #pragma pop
-
 
 extern s32 lbl_8031A190;
 extern s32 lbl_8031A194;
@@ -3373,7 +3268,6 @@ void SoundDirector_AdjustPhraseVolume(s32 id, s32 *a, s32 *b) {
     *b = (*b << 8) >> 8;
 }
 
-
 int fn_800267FC(void) { return 1; }
 
 void fn_80026A20(void) {
@@ -3808,10 +3702,6 @@ void SoundLoad_LoadModeSet(s32 mode, s32 file) {
 }
 #pragma pop
 
-
-void SoundEngine_Setup(void);
-
-
 #pragma use_lmw_stmw on
 static inline s32 findChannel80027A54(void) {
     s32 i;
@@ -3840,42 +3730,13 @@ static inline void push80027A54(s32 id, s32 a, s32 b, s32 c) {
 #pragma inline_depth(4)
 #pragma auto_inline off
 #pragma use_lmw_stmw on
-s32 SoundEngine_WorkerMain(void);
 
 #pragma use_lmw_stmw reset
 #pragma pop
 #pragma use_lmw_stmw reset
 
-void SoundEngine_AxCallback(void);
-
-
-s32 SoundEngine_TimerMain(void);
-
-
-extern u32 lbl_8031ACF0[2];
-extern u32 lbl_8031ACE8[2];
-extern s32 *DiscQueue_Get(void);
-extern void DiscQueue_Update(void);
-extern void OSSleepThread(void *);
-void SoundEngine_WaitTick(void);
-
-
-void SoundEngine_RunOrders(void);
-
-
-void SoundEngine_RunEvents(void);
-
-
-void fn_80027F60(void);
-
-
 #pragma use_lmw_stmw on
 #pragma inline_depth(0)
-void fn_8002809C(void);
-
-
-void SoundEngine_RunChanges(void);
-
 
 #pragma inline_depth reset
 #pragma use_lmw_stmw reset
@@ -3883,35 +3744,14 @@ void SoundEngine_RunChanges(void);
 #pragma inline_depth(4)
 #pragma use_lmw_stmw on
 #pragma auto_inline off
-typedef struct Snd8002873C {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5[3];
-    u32 flags;
-    s32 unkC;
-} Snd8002873C;
-typedef struct Bank8002873C {
-    Snd8002873C *sounds;
-    s32 count;
-} Bank8002873C;
 typedef struct Req8002873C {
     s32 id;
     u8 unk4[0x58];
     s32 voice;
     u32 flags;
 } Req8002873C;
-extern Bank8002873C lbl_802418B8[];
 M2C_UNK memcpy(u8 *, s32, M2C_UNK);
 s32 SoundEngine_RunCommand(s32, u16, s32);
-#pragma cplusplus on
-struct SndRequest80028DAC;
-struct SndRecord80028DAC;
-extern "C" void SoundEngine_FillChannels(SndRequest80028DAC *, SndRecord80028DAC *, s32);
-#pragma cplusplus reset
-s32 SoundEngine_PickChannels(s32, s32, s32, u32, s32, s32);
 static inline s32 findChannel8002873C(void) {
     s32 i;
 
@@ -3941,51 +3781,26 @@ static inline s32 stream8002873C(Req8002873C *req, u32 flags) {
     ((void (*)(u16, s32, u16))SoundEngine_RunCommand)((flags & 3) + 0x406, 0, 0x8000);
     return 0;
 }
-s32 SoundEngine_StartBankSound(Req8002873C *req);
 
 #pragma pop
-
 
 #pragma push
 #pragma use_lmw_stmw off
 #pragma inline_depth(4)
 #pragma cplusplus on
 class F800290C8 { public: f32 v; F800290C8() {} F800290C8 &operator=(const F800290C8 &o) { v = o.v; return *this; } };
-class P800290C8 { public: s32 a; s32 b; s32 c; s32 d; s32 e; F800290C8 f; F800290C8 g; u32 id; };
-class R800290C8 { public: s32 u0; s16 time; s16 u6; s32 u8; u32 flags; s32 u10; s32 u14; P800290C8 p; };
-extern "C" s32 SoundEngine_ChangeSound(void *arg0);
-extern "C" s32 SoundEngine_ChangeSound(void *arg0);
 
 #pragma cplusplus reset
 #pragma pop
 
-void SoundEngine_PostChange(s32 arg0, u32 arg1, s32 arg2, s32 arg3);
-
-
-s32 SoundEngine_GetGroupSoundType(s32);
-extern s32 lbl_8031ACD0;
-extern s32 lbl_8031ACD4;
 M2C_UNK SoundEngine_QueueEvent(s32 id, s32 a, s32 b, s32 c);
 
 #pragma push
 #pragma inline_depth(4)
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
-typedef struct Snd80029868 {
-    u16 id;
-    u8 unk2[4];
-} Snd80029868;
-typedef struct Group80029868 {
-    Snd80029868 *list;
-    u8 count;
-    u8 last;
-    u8 unk6[2];
-} Group80029868;
-extern Group80029868 lbl_80153F38[];
 extern const u8 lbl_801548C4[128];
 extern s32 lbl_8031AC90;
-extern u16 lbl_8031A1AE;
-u16 SoundSeq_QueueGroupSound(void *, s16, void *, u32);
 static inline s32 random80029868(void) {
     s32 seed = lbl_8031AC90;
     s32 i = seed & 0x7F;
@@ -3993,25 +3808,17 @@ static inline s32 random80029868(void) {
     lbl_8031AC90 = ++seed;
     return ((u32)getFrameCounter() >> 1) + ((lbl_801548C4[i] << 8) + lbl_801548C4[(i + 1) & 0x7F] + (seed >> 7));
 }
-u16 SoundSeq_PlayFromGroup(void *obj, s32 sound, s32 chance);
 
 #pragma pop
 
-
 #pragma optimize_for_size on
 #pragma optimize_for_size on
-u16 SoundSeq_QueueGroupSound(void *arg0, s16 arg1, void *arg2, u32 arg3);
 
 #pragma optimize_for_size reset
 
-s32 SoundEngine_GetSoundType(s32 id);
-
-
 #pragma optimize_for_size reset
 
-s32 PhraseStream_GetPhraseState(s32);
 s32 SoundEngine_GetPlayState(s32 id);
-
 
 static inline s32 findActiveChannelId(void) {
     s32 i;
@@ -4027,157 +3834,40 @@ static inline s32 findActiveChannelId(void) {
 
 #pragma push
 #pragma inline_depth(4)
-s32 SoundEngine_GetMusic(s32 arg0);
 
 #pragma pop
 #pragma push
 #pragma function_align 4
-s32 SoundEngine_GetGroupSoundType(s32 id);
 
 #pragma pop
 
-s32 SoundEngine_GetMusicPiece(void);
-
-
-s32 SoundEngine_FindOrder(s32 type);
-
-
 #pragma optimization_level 1
 #pragma scheduling off
-s32 Ring_GetDistance(s32 *a, s32 *b, s32 size);
 
 #pragma scheduling reset
 #pragma optimization_level reset
 
 #pragma push
 #pragma use_lmw_stmw on
-void SoundEngine_FadeOutSound(u16 arg0, s16 arg1, s32 arg2);
-
 
 #pragma pop
-
-void SoundEngine_FadeOutMusic(s32 arg0);
-
-
-void SoundEngine_StopMusic(void);
-
 
 void SoundEngine_StopGroupSounds(void);
 
-
-void SoundEngine_FadeOutAll(s32 arg0, s32 arg1);
-
-
 #pragma push
 #pragma use_lmw_stmw on
-void SoundEngine_RampChannelParam(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 #pragma pop
-s32 Sound_IsSurroundMode(void);
-
-
-void Sound_SetSurroundMode(s32 arg0);
-
 
 s32 SoundEngine_RunCommand(s32 id, u16 a, s32 b);
 
-
-void SoundCmd_StopAll(void);
-
-
-void SoundEngine_StopMusic(void);
-void SoundCmd_Stop(s32 arg0);
-
-
-void SoundCmd_Pause(void);
-
-
-void SoundCmd_Resume(void);
-
+#pragma dont_inline on
 
 #pragma dont_inline on
-void SoundCmd_SetStereo(void);
-
-
-#pragma dont_inline on
-void SoundCmd_SetMono(void);
-
-
-void SoundCmd_SetSurround(void);
-
-
-void SoundCmd_FadeOutFast(s32 arg0, s32 arg1);
-
-
-void SoundCmd_FadeOut(s32 arg0, s32 arg1);
-
-
-void SoundCmd_FadeOutSlow(s32 arg0, s32 arg1);
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
-void SoundCmd_SpeedUp(void);
-
-
-void SoundCmd_EndSpeedUp(void);
-
-
-void SoundCmd_LowerPhrases(void);
-
-
-void SoundCmd_RestorePhrases(void);
-
-
-void SoundCmd_FadeOutAll(s32 arg0);
-
-
-void SoundCmd_FadeOutKss(s32 arg0, s32 arg1);
-
-
-void SoundCmd_FadeOutKssSecondRing(s32 arg0, s32 arg1);
-
-
-void SoundCmd_FadeOutKssFast(s32 arg0);
-
-
-void SoundCmd_ClearKss(s32 arg0, s32 arg1);
-
-
-void fn_8002B074(s32 arg0);
-
-
-void fn_8002B090(s32 arg0);
-
-
-void SoundCmd_SetKssMixOn(s32 arg0);
-
-
-void SoundCmd_SetKssMixOff(s32 arg0);
-
-
-void SoundCmd_SetKssMixIndex(s32 arg0, s32 arg1);
-
-
-void fn_8002B0FC(s32 arg0);
-
-
-void fn_8002B118(s32 arg0);
-
-
-void fn_8002B134(s32 arg0);
-
-
-void fn_8002B150(s32 arg0);
-
-
-void fn_8002B16C(s32 arg0, s32 arg1);
-
-
-s32 SoundWork_GetBase(void);
-
 
 static inline s32 WorkAlloc(s32 size) {
     extern u32 gSoundWorkUsed;
@@ -4200,11 +3890,8 @@ static inline s32 WorkAlloc(s32 size) {
 
 #pragma push
 #pragma inline_depth(4)
-void SoundWork_Init(void);
 
 #pragma pop
-s32 SoundWork_Alloc(s32 size);
-
 
 static inline u32 WorkRest(void) {
     extern u32 gSoundWorkUsed;
@@ -4213,49 +3900,15 @@ static inline u32 WorkRest(void) {
 }
 
 #pragma global_optimizer off
-void *SoundWork_GetTail(u32 size);
 
 #pragma global_optimizer reset
-s32 SoundWork_GetReadBuffer(void);
-
 
 s32 Sound_GetWaveMemory(void);
-
-
-void SoundHeap_Destroy(s32 arg0);
 
 #pragma push
 #pragma cplusplus on
 #pragma inline_depth(4)
-extern u8 gSoundHeapBuffer[];
-extern s32 gSoundHeapMemory;
-extern s32 gSoundHeapFirst;
 inline void *operator new(unsigned long, void *p) { return p; }
-struct Blk8002B2C8 {
-    Blk8002B2C8 *next;
-    Blk8002B2C8 *prev;
-    s32 used;
-    u32 size;
-    u32 magic;
-    Blk8002B2C8(Blk8002B2C8 *n, Blk8002B2C8 *p, s32 u, u32 s) {
-        next = n;
-        prev = p;
-        used = u;
-        size = s;
-        magic = 0x50414548;
-    }
-    void insert(Blk8002B2C8 *b) {
-        next->prev = b;
-        next = b;
-    }
-    void unlink() {
-        prev->next = next;
-        next->prev = prev;
-        prev = this;
-        next = this;
-    }
-};
-extern "C" void SoundHeap_Init(void);
 
 #pragma cplusplus reset
 #pragma pop
@@ -4263,20 +3916,10 @@ extern "C" void SoundHeap_Init(void);
 #pragma cplusplus on
 #pragma inline_depth(4)
 #pragma function_align 4
-extern u8 gSoundHeapBuffer[];
-extern s32 gSoundHeapMemory;
-extern s32 gSoundHeapFirst;
-extern "C" void *SoundHeap_Alloc(u32 size);
 
 #pragma cplusplus reset
 #pragma function_align reset
 #pragma pop
-
-
-
-void SoundHeap_Free(void *arg0);
-
-
 
 __declspec(align(8)) u8 lbl_80153B70[20] = { 32, 71, 5, 0, 0, 0, 32, 72, 5, 0, 0, 0, 32, 73, 5, 0, 0, 0, 0, 0 };
 u8 lbl_80153B84[20] = { 32, 74, 5, 0, 0, 0, 32, 75, 5, 0, 0, 0, 32, 76, 5, 0, 0, 0, 0, 0 };

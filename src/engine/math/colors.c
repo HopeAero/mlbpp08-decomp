@@ -3,8 +3,6 @@
 #include "common.h"
 void Color_InitConstants(void);
 __declspec(section ".ctors") static void (*const fn_80063ADC_ctor)(void) = Color_InitConstants;
-extern f32 lbl_8031C0D8;
-extern f32 lbl_8031C0DC;
 
 static f32 *Vec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w) {
     v[0] = x;
@@ -13,12 +11,6 @@ static f32 *Vec4Set(f32 *v, f32 x, f32 y, f32 z, f32 w) {
     v[3] = w;
     return v;
 }
-
-typedef struct Vec4f {
-    f32 x, y, z, w;
-} Vec4f;
-
-
 
 /* The five basic colours of the engine and the static initialiser that fills them (in the original: five global C++ objects). */
 #pragma push

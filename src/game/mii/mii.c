@@ -11,7 +11,6 @@ void RFLUpdateMiddleDBAsync(void *arg0);
 s32 RFLWaitAsync(void);
 u16 RFLGetMiddleDBStoredSize(void *arg0);
 
-
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
@@ -29,22 +28,17 @@ extern void *Heap_Alloc(void *, s32, s32);
 extern void Memory_Free(void *);
 extern void FileLoader_Release(void *, void *);
 
-
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_15CB0[];
 
 #pragma scheduling off
 #pragma scheduling reset
 
-
 #pragma scheduling reset
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma scheduling reset
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -58,7 +52,6 @@ extern void *lbl_1_data_15CB0[];
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 extern void UpdateTask_Destroy(void *, int);
 
 extern void Screen_AttachNode(void *, s32);
@@ -69,47 +62,34 @@ extern void Screen_AttachNode(void *, s32);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
-
 
 void UpdateTask_OnMessage(void *, void *);
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 extern void* Engine_GetFiles(void);
 extern s32 FileLoader_IsLoaded(void*, s32);
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -122,9 +102,7 @@ extern s32 FileLoader_IsLoaded(void*, s32);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
-
 
 /* Prepares an empty place for a Mii. */
 u8 *MiiSlot_Create(u8 *arg0);
@@ -132,9 +110,7 @@ u8 *MiiSlot_Create(u8 *arg0);
 /* Puts away a place for a Mii. */
 void *MiiSlot_Destroy(void *arg0, int arg1);
 
-
 #pragma use_lmw_stmw reset
-
 
 void* Mii_GetManager(void);
 extern void* gMiiManager[];
@@ -596,7 +572,6 @@ static MethodDC44C mainStepsCopy[3] = {
 #pragma pop
 #pragma cplusplus reset
 
-
 /* Closes the library of Miis and frees all its memory. */
 void Mii_ReleaseManager(u8 *arg0) {
     void *p;
@@ -680,7 +655,6 @@ extern "C" void Mii_UpdateStart(DemoDC44C *self) {
 }
 #pragma pop
 #pragma cplusplus reset
-
 
 /* Asks for the file with the parts of the Miis' faces. */
 void Mii_StartLoadResources(u8 *arg0) {
@@ -815,9 +789,7 @@ void Mii_UpdateReady(DCF50Obj *self) {
 }
 #pragma function_align reset
 
-
 extern void Node3D_Init(void *);
-extern void Screen_AttachNode(void *, s32);
 void fn_1_DD130(void) {}
 
 /* Prepares the drawing of a Mii's head. */
@@ -851,7 +823,6 @@ void fn_1_DD210(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xF0) = arg1;
 }
 
-
 #pragma scheduling reset
 /* Gets the memory for the head and the picture of a Mii. */
 s32 MiiSlot_CreateMemory(void *arg0, s32 arg1, s32 arg2);
@@ -865,7 +836,6 @@ void MiiSlot_FreeMemory(u8 *arg0);
 /* Makes the head of a Mii with the console's library. */
 s32 MiiSlot_MakeHead(u8 *arg0);
 
-
 #pragma scheduling 750
 /* Makes the picture of a Mii's face, 128 by 128. */
 s32 MiiSlot_MakeIcon(u8 *arg0);
@@ -877,7 +847,6 @@ s32 MiiSlot_ReadInfo(u8 *arg0);
 /* Makes the skin colours of a Mii for his body. */
 void MiiSlot_MakeColors(void *p);
 #pragma scheduling reset
-
 
 const f32 lbl_1_rodata_E370 = 0.0f;
 const f32 lbl_1_rodata_E374 = 1.0f;

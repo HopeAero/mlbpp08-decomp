@@ -1,14 +1,5 @@
 /* Functions from 0x00408BE8 to 0x0040D870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-#pragma cplusplus on
-struct D6A40_Del {
-    virtual ~D6A40_Del();
-};
-struct D890C_Holder {
-    D6A40_Del *object;
-};
-#pragma cplusplus reset
-typedef struct { s16 x; s16 y; } Vec2s_4096B0;
 extern s32 Season_GetEventDate(void *, s32);
 extern void RosterWork_End(void);
 extern void Season_SetDate(void);
@@ -16,8 +7,6 @@ extern void Season_SetToday(void);
 extern s32 Season_GetUserTeam(void);
 extern void Season_GetTeamStadium(void);
 extern void Travel_SetPlace(void);
-extern void SurfBuilder_Clear(void *);
-extern s32 lbl_1_data_133318[14];
 extern void SurfBuilder_AddFromFile(void *, void *, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
@@ -26,98 +15,15 @@ extern void *lbl_1_data_1333E0[];
 extern void UpdateTask_Create(void *);
 extern void *lbl_1_data_13355C[];
 void LifeStatsKind_Clear(void *arg0);
-extern u8 lbl_1_data_1336B0[64];
 extern void *Memory_New(u32);
 extern void *Pane_Create(void *);
 extern void *Picture_Create(void *);
-extern void __construct_array(void *, void *, void *, int, int);
-extern void *TeamCellHolder_Destroy(void *, int);
 extern void Screen_AttachNode(void *, s32);
 extern void LifeCareerCard_InitValues(void *, void *);
 extern void LifeCareerCard_BuildParts(void *);
-void TeamCellHolder_InitNull(void *arg0);
 void *LifeCareerCard_Create(void *arg0);
-extern void *cardFile40B[10];
-typedef struct { s16 x, y; } Pos2s;
-extern const f32 lbl_1_rodata_29398[3];
-extern s16 *Layout_GetPlace(s32, s32);
-extern f32 Pane_GetWorldX(void *);
-extern f32 Pane_GetWorldY(void *);
-extern void *facePos40B[2];
-#pragma cplusplus on
-class VObj40C098 {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10(int);
-};
-class VObj408E18 {
-public:
-    virtual void v08(int);
-};
-class VObj4094E4 {
-public:
-    virtual void v08(int);
-    virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
-    virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28();
-    virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38();
-    virtual void v3C(s32, s32);
-};
-struct Sub40999C {
-    char pad[0x100];
-};
-class Obj40999C {
-public:
-    char pad[0xF0];
-    Sub40999C unkF0;
-    VObj408E18 *unk1F0;
-};
-class VObj4094E4Hold {
-public:
-    char pad[0x1E0];
-    VObj4094E4 *obj;
-};
-#pragma cplusplus reset
-extern u8 lbl_1_data_1332D8[64];
-extern void fn_1_4C05E8(void *);
-extern void LifeInputPanel_KeepChoice(void *);
-extern s32 ListCursor_GetIndex(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
-extern f64 lbl_1_rodata_29388;
-extern void LifeInputPanel_Build(void *);
-extern void *LifeInputPanel_GetGroup(void *);
-extern void *Screen_CreatePanel(void *, s32);
-extern void ListCursor_InitLine(void *, s32, s32, s32);
-extern void *CursorFrame_New(void *, s32);
-extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
-extern void Picture_Load(void *, s32, void *);
-extern void LifeSchoolPanel_PlaceCursor(void *);
-extern u32 lbl_1_data_133238[4];
-typedef struct { u8 pad[0x100]; } Elem408EA8;
-#pragma cplusplus on
-class VObj408EA8_134 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(f32, f32);
-};
-class VObj408EA8_540 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(int);
-};
-struct Obj408EA8 {
-    u8 pad0[0x134];
-    VObj408EA8_134 *unk134;
-    u8 pad138[0x8];
-    u8 unk140[0x100];
-    u8 unk240[3][0x100];
-    VObj408EA8_540 *unk540;
-    u8 unk544[0x4];
-};
-#pragma cplusplus reset
 extern void Vec_Subtract(f32 *, void *, void *);
-extern void Life_SetSchool(void);
 extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void UpdateTask_Destroy(void *, int);
@@ -132,23 +38,8 @@ public:
     virtual void vf18(); virtual void vf1C(); virtual void vf20();
 };
 #pragma cplusplus reset
-extern void LifeInputPanel_Update(void *);
-extern void LifeInputPanel_Release(void *);
-extern void LifeInputPanel_Destroy(void *, int);
-extern void LifeInputPanel_Create(void *);
-extern void ListCursor_Destroy(void *, int);
-extern void ListCursor_Create(void *);
-extern void __destroy_arr(void *, void *, int, int);
 extern void Picture_Destroy(void *, int);
-extern u8 lbl_1_data_133248[112];
 #include "pair.h"
-typedef struct {
-    u32 unk0;
-    s32 unk4;
-    u8 unk8;
-    u8 unk9;
-    u8 unkA[6];
-} Data60AB0;
 
 extern void ModeData_Create(void*);
 extern void *lbl_1_data_1334D0[];
@@ -169,48 +60,12 @@ typedef struct UnkFlags40A9 {
     u32 unk0_6 : 26;
 } UnkFlags40A9;
 
-extern Data60AB0 lbl_1_rodata_292C0[40];
-void *LifeText_GetName(s32, s32);
 extern void Pane_SetRoot(void *, s32);
 void *SurfBuilder_Create(s32);
-void *FileData_GetAddress(s32, s32);
 extern void Task_Start(void *, void *, s32);
-extern u8 lbl_1_data_133350[64];
-extern void *Memory_NewInHeap(u32, int);
-extern void PitchChart_AttachTo(void *, void *);
 void LifeConditionGauge_Build(void *, void *);
 void *LifeConditionGauge_Create(void *arg0);
-extern s32 fn_1_5FEEF0(u16);
 extern void Math_ClearVec4(void *);
-extern u8 lbl_1_data_133744[60];
-extern void Screen_DetachNode(void *);
-#pragma cplusplus on
-struct V40D3C4Obj { virtual void vf08(int); };
-#pragma cplusplus reset
-void *LifePastPlayerOptions_Create(u8 *arg0);
-void LifePastPlayerOptions_Build(void *arg0);
-#pragma cplusplus on
-class VObj408C88 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(void *);
-};
-#pragma cplusplus reset
-
-void *LifeSchoolPanel_Create(void *arg0);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void Memory_Delete(void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma push
@@ -224,37 +79,13 @@ extern void Memory_Delete(void *);
 #pragma pop
 #pragma cplusplus reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void LifeInputPanel_Open(void *);
-extern u8 Life_GetSchool(void);
-extern void ListCursor_SetIndex(void *, u8);
-extern void LifeInputPanel_SetState(void *, int);
-
-extern void fn_1_4C05E4(void *);
-extern s32 Input_IsLeftPressed(s32);
-extern s32 Input_IsRightPressed(s32);
-extern s32 Input_IsAcceptPressed(s32);
-extern s32 Input_IsCancelPressed(s32);
-extern s32 ListCursor_MoveLeft(void *);
-extern s32 ListCursor_MoveRight(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #pragma dont_inline on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma dont_inline reset
 
 #pragma cplusplus on
 
-extern s32 lbl_1_data_1332B8[2];
-extern s32 lbl_1_data_1332C0[6];
 #pragma cplusplus on
-extern "C" void *FileData_LoadPalette(s32, s32);
-extern "C" void Picture_SetPalettes(void *, s32 *);
 
 #pragma cplusplus reset
 
@@ -346,7 +177,6 @@ extern "C" void Vec_Scale2();
 extern "C" void Vec_Divide();
 extern "C" void Vec_Scale();
 extern "C" void Vec_Add();
-extern f32 lbl_1_rodata_293A4;
 /* Moves the face of the gauge towards the next form and changes it near the middle. */
 extern "C" void LifeConditionGauge_Update(S409E38 *self) {
     if (self->b35 == 1) {
@@ -565,8 +395,6 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
 #undef FormIcon_SetForm
 #undef Pane_SetPos
 
-
-
 /* Puts the gauge of the player's form in its place. */
 s32 LifeConditionGauge_SetPos(void* arg0) {
     return Pane_SetPosXY((u8*)arg0 + 0x70);
@@ -581,7 +409,6 @@ void* LifePlayerFilter_Create(void* arg0) {
 }
 
 extern void fn_1_5443BC(void *, int);
-extern void Memory_Delete(void *);
 s32 LifePlayerFilter_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         fn_1_5443BC((void *)arg0, 0);
@@ -603,7 +430,6 @@ int LifePlayerFilter_IsNotPlayerOrOakley(void* arg0, u32 arg1) {
 
 int fn_1_40A704(void) { return 1; }
 
-extern void Task_Start(void *, void *, s32);
 void fn_1_40A818(void *arg0);
 
 /* Starts the daily work on the rosters in MLB Life. */
@@ -957,7 +783,6 @@ void Life_ProcessDay(void) {
     }
 }
 
-
 void* fn_1_5D8FBC(void);
 extern void Life_ClearDay(void*);
 /* Forgets the experience of the last day and throws away the worn out articles. */
@@ -971,7 +796,6 @@ void Life_StartMonth(void);
 void DayWork_ProcessDay(void);
 void Life_EndDay(void);
 void LifeContact_ForgetOldFriends(void);
-s32 Season_GetEventDate(void *, s32);
 s32 Season_GetToday(void);
 void fn_1_4A5B08(void);
 void DayWork_FinishDay(void);
@@ -1053,14 +877,12 @@ s32 LifeModeData_Destroy(s32 arg0, int arg1) {
 }
 
 extern u8 *fn_1_5D98F4(s32);
-extern void Task_Start(void *, void *, s32);
 u8 *fn_1_40B1F8(s32 arg0, s32 arg1) {
     return fn_1_5D98F4(arg0) + arg1 * 0x44;
 }
 
 void fn_1_40B22C(void) {}
 
-extern void Task_Start(void *, void *, s32);
 void *LifeStatsTable_Create(void *);
 void LifeStatsTable_SetKind(void *arg0, void *arg1);
 #pragma cplusplus on
@@ -1106,8 +928,6 @@ void LifeStatsKind_Clear(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-extern void UpdateTask_Destroy(void*, int);
-extern void Pane_Destroy(void *, int);
 /* Deletes one table of the player's stats. */
 void *LifeStatsTable_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -1142,8 +962,6 @@ public:
 #pragma cplusplus reset
 
 extern void fn_1_32EB0(void *);
-extern void UpdateTask_End_4B1C(void *);
-extern void *lbl_1_data_1333E0[];
 void LifeStatsTable_Update(void *arg0) {
     fn_1_32EB0(arg0);
 }
@@ -1161,7 +979,6 @@ void LifeStatsTable_SetLevel(void* arg0, s32 arg1) {
     Pane_SetRoot((u8*)arg0 + 0x40, arg1);
 }
 
-extern s32 Pane_SetPosXY(void*);
 /* Puts a table of stats in its place. */
 s32 LifeStatsTable_SetPos(void* arg0) {
     return Pane_SetPosXY((u8*)arg0 + 0x40);
@@ -1198,15 +1015,6 @@ void *LifeStatsTable_GetLineCount(u8 *arg0) {
 }
 
 extern void *LifeStatsGrid_GetLine(void *, s32, u32);
-extern void LifeCareerCard_BuildFrame(void *);
-extern void LifeCareerCard_BuildBusySign(void *);
-extern void LifeCareerCard_BuildEmptySign(void *);
-extern void LifeCareerCard_BuildLabels(void *);
-extern void LifeCareerCard_BuildName(void *);
-extern void LifeCareerCard_BuildProfile(void *);
-extern void LifeCareerCard_BuildNumbers(void *);
-extern void LifeCareerCard_BuildTeams(void *);
-extern void LifeCareerCard_Refresh(void *);
 /* Gives one line of a table of stats. */
 void *LifeStatsTable_GetLine(u8 *arg0, s32 arg1, u32 arg2) {
     if (arg2 == 0) {
@@ -1244,7 +1052,6 @@ void *LifeStatsTitle_New();
 void *LifeStatsGrid_New();
 s32 LifeStatsGrid_GetLineCount();
 void SeasonLayout_GetPicturePosition(void *, s32, void *);
-void Math_ClearVec4(void *);
 void Math_CopyVec4_F118();
 void Pane_SetRoot(void *, s32);
 extern void *lbl_1_data_1334F8;
@@ -1299,8 +1106,6 @@ void LifeStatsTable_Build(u8 *self, s32 arg1) {
 }
 #pragma function_align reset
 #pragma ppc_iro_level reset
-
-
 
 extern void Math_ClearRect(void *);
 extern s32 Layout_GetWidth(void);

@@ -92,7 +92,6 @@ typedef struct SeqSm6D37BC {
 } SeqSm6D37BC;
 #pragma cplusplus reset
 
-
 extern void Memory_Delete(void *);
 
 typedef struct Unk435214 {
@@ -112,10 +111,7 @@ typedef struct Unk43545C {
     void *unkC;
 } Unk43545C;
 
-extern u8 lbl_1_rodata_2A830[48];
-
 void LifeMenu_Choose(u8 *);
-
 
 void LifeMenu_CreateFigure(u8 *);
 void LifeMenu_LoadFigureFiles(u8 *);
@@ -807,10 +803,7 @@ extern "C" void LifeMenu_UpdateCommands(u8 *arg0) {
 
 void *LifeSceneQueue_Get(void);
 void LifeSceneQueue_Add(void *, s32);
-void *Season_GetCalendar(void);
 s32 Season_IsPostseason(void *);
-#pragma cplusplus on
-#pragma cplusplus reset
 void fn_1_17308(void *);
 
 #pragma cplusplus on
@@ -825,7 +818,6 @@ void *YesNoWindowHolder_Get(void *arg0);
 void *LifeText_Get();
 void YesNoWindow_SetText();
 void YesNoWindow_Open();
-void *TalkLog_Get(void);
 void TalkLog_SetEnabled();
 s32 YesNoWindow_IsWaiting();
 s32 YesNoWindow_ReadAnswer();
@@ -1162,7 +1154,6 @@ void LifeMenu_UpdateExit(void *p) {
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset
 
-
 /* Hides the figure of the player when the home menu leaves. */
 void LifeMenu_OnLeave(u8 *arg0) {
     fn_1_17308(arg0);
@@ -1221,7 +1212,6 @@ void LifeMenu_GoBack(u8 *arg0) {
     }
 }
 #pragma dont_inline reset
-void Screen_SetState(void *, s32);
 void SlideGroup_Update();
 void SlideGroup_StartAll();
 s32 SlideGroup_IsOver();
@@ -1232,10 +1222,6 @@ void LifeChoiceList_MoveUp();
 void LifeChoiceList_MoveDown();
 s32 LifeChoiceList_Accept();
 s32 LifeChoiceList_UpdateScroll();
-s32 Input_IsUpPressed(s32);
-s32 Input_IsDownPressed(s32);
-s32 Input_IsAcceptPressed(s32);
-s32 Input_IsCancelPressed(s32);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
 void LifeMenu_UpdateHobbyList(u8 *self);
@@ -1373,11 +1359,7 @@ void LifeMenu_UpdateHobbyList(u8 *self) {
 
 void LifeMenu_SetHandler(void *arg0, Unk435214 arg1);
 s32 Life_IsAtHome(void);
-void *Season_GetCalendar(void);
 s32 Season_IsCampTime(void);
-s32 Life_GetPlayerId(void);
-s32 Roster_IsPlayerInMajors(u16);
-s32 LifeSeason_GetDayPart(void);
 void *Life_GetHouse(void);
 s32 LifeBackdrop_FindHouse(void *, s32);
 s32 CharacterViews_Create(void *, s32);
@@ -1489,7 +1471,6 @@ void LifeMenu_RequestFigureFiles(u8 *arg0) {
 void *LifeCommandBarHolder_Get(void *);
 s32 LifeCommandBar_GetLevel(void *);
 void *LifeCommandBar_Draw(void *);
-void Sound_PlayEffect(void *, s32);
 s32 CharacterViews_WaitFiles(void *);
 void CharacterViews_LoadFiles(void *);
 /* Waits for the files of the figure of the home menu. */
@@ -1626,21 +1607,10 @@ extern "C" void LifeMenuSteps_Run(void *p, void *arg1, s32 arg2) {
 #pragma cplusplus reset
 
 extern u8 lbl_1_data_135E30[240];
-extern s32 lbl_1_data_135E08[10];
-extern s32 lbl_1_data_135DF8[4];
 void SeasonScreen_Create(void *);
-void fn_1_17308(void *);
-void SeasonScreen_Build(void *);
-void LifeCareerSheetMenu_BuildButtons(void *);
-void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
-void Screen_AddTitleAt(void *, s32, s32, f32, f32);
-void Screen_SetState(void *, s32);
 void *Memory_New(u32);
 void Task_Start(void *, void *, s32);
 void *LifeCareerSheetMenu_Create(void *);
-void *LifeRumorsMenu_Create(void *);
-u16 Life_GetRumorCount(void);
-void LifeRumorsMenu_Build(void *);
 
 /* Keeps the list of choices in an empty place. */
 void LifeChoiceListHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
@@ -1695,7 +1665,6 @@ extern "C" void *LifeNoticeListHolder_Destroy(void *a0, int arg1) {
     return a0;
 }
 
-extern "C" void *fn_1_435BE0_target(void *);
 extern "C" void * LifeNoticeListHolder_Access(void *arg0);
 /* Gives the kept list of notices of the home menu. */
 extern "C" void * LifeNoticeListHolder_Get(void *arg0) { return LifeNoticeListHolder_Access(arg0); }
@@ -1941,8 +1910,6 @@ extern "C" void LifeCareerSheetMenu_Release(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-
-extern u8 gLifeCareerSheetFiles[68];
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 

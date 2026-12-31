@@ -40,7 +40,6 @@ void LifeTeammateListNode_Free(void *);
 void *Player_Create(void *);
 void *Player_Destroy(void *, int);
 
-
 extern void TalkPanel_Create(void*);
 extern void TalkPanel_Build(void*);
 extern void TalkPanel_Destroy(void *, int);
@@ -60,10 +59,8 @@ extern void ListCursor_Create(void *);
 extern void *LifeTeammateList_Create(void *);
 extern void *lbl_1_data_13AC60[];
 void *LifeTeammateListNode_InitSentinel(void *arg0);
-extern const f32 lbl_1_rodata_2B598;
 extern void *lbl_1_data_13AC00[];
 void LifeTeammateListIter_Set(int* arg0, int arg1);
-
 
 #pragma cplusplus on
 class Unk463678VNode {
@@ -92,16 +89,13 @@ extern void Pane_SetRoot(void *, int);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
 
 extern void Memory_Delete(void *);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -117,22 +111,13 @@ extern void PanelHolder_Destroy(void *, int);
 
 #pragma cplusplus reset
 
-
-extern void TalkPanel_Destroy(void *, int);
-
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 #pragma cplusplus on
@@ -151,11 +136,8 @@ void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma opt_common_subs reset
 
-
-extern void InsertPanel_SetNeedsAccept(void *, int);
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
-
 
 extern s32 ListCursor_GetIndex(void *);
 
@@ -179,23 +161,17 @@ void *CursorFrame_New(void *, s32); void CursorFrameHolder_Set(void *, void *); 
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
 
 #pragma opt_common_subs reset
 
-
-void Pane_SetPosXY(void *, f32, f32);
-f32 Pane_GetY(void *);
 #pragma dont_inline on
 #pragma opt_loop_invariants off
 #pragma dont_inline reset
 #pragma opt_loop_invariants reset
 
-
 extern void *CursorFrameHolder_Access(void *);
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -204,17 +180,13 @@ extern void *CursorFrameHolder_Access(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void Memory_Delete(void *);
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -223,7 +195,7 @@ extern void Picture_Destroy(void *, int);
 
 #pragma cplusplus on
 extern "C" {
-void fn_1_71920(void *, void *); u8 (LifeSeason_GetTeamMood)(void *arg0);
+u8 (LifeSeason_GetTeamMood)(void *arg0);
 void TalkPanel_Build(void *); void Screen_AttachNode(void *, void *); void *TalkPanel_GetContent(void *);
 void Pane_SetRoot(void *, int); s16 *Layout_GetPlace(s32, s32); void Pane_SetPosXY(void *, f32, f32);
 #pragma fp_contract off
@@ -253,22 +225,17 @@ extern void TalkPanel_NeedsAccept(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 
-
 }
 #pragma cplusplus reset
 #pragma fp_contract reset
 
-
 /* Tells the mood of the MLB Life player's team, 0 to 100. */
 u8 LifeSeason_GetTeamMood(void *arg0);
 
-void InsertPanel_SetStepDone(void *, s32);
-void TalkPanel_UpdateOpen(void *);
 #pragma opt_optimizecontrolflow off
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma opt_optimizecontrolflow reset
-
 
 /* Gives the panel with the players who came to the team this year its starting values. */
 void *LifeNewTeammatesPanel_Create(void *p, void *arg1, void *arg2) {
@@ -331,7 +298,6 @@ int LifeTeammateListNode_Destroy(int arg0, int arg1) {
 /* Gives back the memory of one entry of the list of new teammates. */
 void LifeTeammateListNode_Free(void *arg0) { Memory_Delete(arg0); }
 
-extern void *lbl_1_data_13AC60[];
 void LifeTeammateList_Clear(void *);
 void *LifeTeammateList_Destroy(void *, int);
 /* Deletes the list of new teammates with all its entries. */
@@ -460,14 +426,12 @@ struct Str463880 { u8 pad[0xE8]; };
 extern "C" {
 void TradeRecord_Init(void *); s32 Life_GetPlayerTeam(void); s32 TeamNews_GetTradeCount(s32); void *TeamNews_GetTrade(s32, s32);
 s32 Season_GetShortYear(void); s32 Player_GetTeam(u16); void *PlayerTable_GetById(u16); void Player_Unpack(void *, void *); s32 Roster_GetPlayerSlot(u16);
-void Player_ReadRosterEntry(void *, s32); void ListCursor_SetOrientation(void *, s32); void ListCursor_SetCount(void *, s32); void ListCursor_SetColumns(void *, s32);
-void ListCursor_SetVisibleRows(void *, s32); void ListCursor_SetScrollByLine(void *, s32); void PanelHolder_Set(void *, void *); void *PanelHolder_Access(void *);
-void *PanelHolder_Get(void *); void Picture_Load(void *, s32, s32); void Math_ClearRect(void *); void fn_1_71920(void *, void *);
-s16 PlayerPlate_GetWidth(void); void Pane_SetRectTransformed(void *, s32); void Pane_SetRect(void *, void *); void Pane_SetClipping(void *, s32);
-void *PlayerPlate_New(void *, s32); void *ScrollBar_Add(void *, void *, void *, f32, s32, s32, s32, s32, s32); void *fn_1_10D1C(void);
-void ScrollBar_SetPos(void *, f32, f32); s32 ListCursor_GetVisibleRows(void *); void *PlayerCard_CreateIn(void *, void *, s32, s32, s32); void *PlayerCard_GetNode(void);
-void PlayerCard_SetPos(void *, f32, f32); void *CursorFrame_New(void *, s32); void CursorFrameHolder_Set(void *, void *);
-extern const f32 lbl_1_rodata_2B59C;
+void Player_ReadRosterEntry(void *, s32); 
+void *PanelHolder_Get(void *); void Picture_Load(void *, s32, s32); 
+s16 PlayerPlate_GetWidth(void); 
+void *PlayerPlate_New(void *, s32); 
+void *PlayerCard_CreateIn(void *, void *, s32, s32, s32); void *PlayerCard_GetNode(void);
+void PlayerCard_SetPos(void *, f32, f32); 
 }
 #pragma dont_inline off
 #pragma auto_inline off
@@ -590,7 +554,6 @@ extern "C" void LifeNewTeammatesPanel_Build(u8 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 void *AwardEntry_CopyExtendedEntry(u8 *dst, u8 *src);
 /* Copies the note of one trade. */
 void *TradeMove_Copy(u8 *dst, u8 *src) {
@@ -619,9 +582,7 @@ void LifeTeammateList_PushBack(void *list, void *arg) {
     *(s32 *)((char *)list + 0xF4) += 1;
 }
 
-extern void *lbl_1_data_13AC70[];
 void *LifeTeammateListNode_Create(void *, void *);
-void Player_CreateCopy(void *, void *);
 /* Makes one entry of the list of new teammates with its value. */
 void *LifeTeammateListNode_Create(void *arg0, void *arg1) { LifeTeammateListNode_InitBase(arg0); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_13AC70); Player_CreateCopy((char *)arg0 + 0xc, arg1); *(void **)((char *)arg0 + 8) = arg0; *(void **)((char *)arg0 + 4) = arg0; return arg0; }
 
@@ -634,7 +595,6 @@ extern void *LifeTeammateList_FindEntry(void *, unsigned int);
 extern void *LifeTeammateListIter_Next(void *);
 extern void *LifeTeammateListIter_GetValue(void *);
 extern void *LifeTeammateListIter_Previous(void *);
-extern const f32 lbl_1_rodata_2B59C;
 /* Gives one entry of the list of new teammates by its place. */
 void *LifeTeammateList_GetAt(void *arg0, unsigned int arg1) {
     return LifeTeammateList_FindEntry(arg0, arg1);
@@ -751,8 +711,6 @@ void LifeNewTeammatesPanel_UpdateOpen(u8 *arg0) {
     LifeNewTeammatesPanel_ShowChosen((char *)arg0);
 }
 
-extern void Pane_AddY(void *, f32);
-extern void Pane_SetY(void *, f32);
 /* Moves the list of new teammates until it reaches its place. */
 void LifeNewTeammatesPanel_UpdateScroll(u8 *arg0) {
     f32 speed;

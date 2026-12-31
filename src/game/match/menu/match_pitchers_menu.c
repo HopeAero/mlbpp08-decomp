@@ -248,7 +248,6 @@ extern "C" void MatchPitchersMenu_Release(u8 *self) {
 }
 #pragma cplusplus reset
 
-
 void *Engine_GetSound(void);
 s32 fn_80020318(void *);
 void *Scene_GetManager(void);
@@ -525,7 +524,6 @@ extern "C" void MatchPitchersMenu_MoveDown(Unk2593B8 *self_) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 /* Checks whether more relievers exist below the visible rows in a team's pitcher column. */
@@ -535,7 +533,6 @@ s32 MatchPitchersSide_CanScrollDown(u8* arg0, s32 arg1) {
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma cplusplus on
-struct Unk64F00 { u32 a; u32 b; };
 
 extern "C" void *Match_GetSide(s32);
 extern "C" void *Match_GetRowPitchingRecord(void *, u8);
@@ -841,7 +838,6 @@ extern "C" void MatchPitchersMenu_DrawCursor(void *arg0) {
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 /* Updates the in-game pitching statistics panel for the currently highlighted pitcher. */
 extern "C" void MatchPitchersMenu_UpdateStatsPanel(Unk2593B8 *arg0) {
@@ -1446,11 +1442,6 @@ extern "C" void MatchPitchersMenu_FillLists(void *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
-
-
-
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void *Match_MakeRowDisplayPlayer(void *, u8);
@@ -1589,7 +1580,6 @@ void MatchPitchersMenu_CollectSideRelievers(u8 *self, s32 idx) {
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
-
 
 /* Copies a two-byte pitcher list entry into a temporary variable during sorting. */
 void MatchPitchersEntry_Read(u8 *arg0, u8 *__restrict arg1) {
@@ -1785,13 +1775,11 @@ extern "C" void PitcherStatsPanel_Fill(Panel_25ACA0 *self, const Pitcher_25ACA0 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 /* Sets one numeric stat value in the pitching statistics panel. */
 void PitcherStatsPanel_SetValue(u8* arg0, s32 arg1, s32 arg2) {
     extern void NumberText_SetValue(s32, s32, s32, s32);
     NumberText_SetValue(*(s32*)(arg0 + arg1 * 4 + 0x2D0), arg2, 1, 0);
 }
-
 
 const f32 lbl_1_rodata_206F8[6] = { 14.0f, 171.0f, 488.0f, 395.0f, 260.0f, 400.0f };
 void *lbl_1_data_64F98[86] = {

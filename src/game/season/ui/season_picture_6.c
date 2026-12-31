@@ -64,7 +64,6 @@ extern void Pane_SetPos(void *, void *);
 extern void *Memory_New(u32);
 extern void Memory_Delete(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, void *);
 extern void PictureHolder_Destroy();
 extern void PictureHolder_InitNull();
@@ -85,21 +84,14 @@ extern void PictureHolder_InitNull();
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-
 
 extern void Memory_Delete(void *);
 
-
-extern void PictureHolder_Destroy();
-extern void PictureHolder_InitNull();
-
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -110,16 +102,9 @@ extern void PictureHolder_InitNull();
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -129,6 +114,9 @@ extern void PictureHolder_InitNull();
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -140,22 +128,9 @@ extern void PictureHolder_InitNull();
 #pragma optimize_for_size reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -165,6 +140,15 @@ extern void PictureHolder_InitNull();
 
 #pragma dont_inline reset
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline reset
 
@@ -183,7 +167,6 @@ extern void PictureHolder_InitNull();
 
 #pragma inline_depth(smart)
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 struct V5E9BF4 { s32 a[4]; } __attribute__((aligned(16)));
@@ -192,7 +175,6 @@ extern "C" void Pane_SetPos(void *, void *);
 extern "C" void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 extern void Memory_Delete();
 
@@ -208,10 +190,6 @@ extern s32 lbl_1_data_152CD0[];
 #undef DRAW_5EA834
 #pragma use_lmw_stmw reset
 
-
-extern void Screen_AttachNode(void *, void *);
-
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -221,20 +199,13 @@ extern "C" void SeasonPictureLights_SetPlace(void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
 
-
 extern "C" void NodeHolder_InitNull();
 extern "C" void Memory_DestroyHolder();
-
-
-extern "C" void Memory_DestroyHolder();
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -242,7 +213,6 @@ extern "C" void Memory_DestroyHolder();
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma ppc_iro_level 1
 #pragma ppc_iro_level reset
@@ -273,8 +243,6 @@ static inline void ResetAnimSlot(Obj5ED3 *&slot, Obj5ED3 *n) {
     slot = n;
 }
 extern void *lbl_1_data_1537E8[];
-extern const f32 lbl_1_rodata_3DCC8;
-extern const f32 lbl_1_rodata_3DCCC;
 #pragma cplusplus on
 extern "C" void *SeasonPictureLights_New(void *arg0) {
     void *p = Memory_New(0x150);
@@ -334,8 +302,6 @@ extern "C" void Pane_UpdateMatrix(void);
 extern "C" void Pane_ClearChanged(void);
 extern "C" void Pane_StartClip(void);
 extern "C" void Pane_EndClip(void);
-extern const f32 lbl_1_rodata_3DCC8;
-extern const f32 lbl_1_rodata_3DCCC;
 
 extern "C" void SeasonPictureLights_SetPlace(void *p, s32 arg1) {
     u8 *arg0 = (u8 *)p;
@@ -374,7 +340,6 @@ extern "C" void *SeasonPictureLogo_Destroy(Obj5ED0F4 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus reset
-
 
 extern s32 lbl_1_data_152CD0[12];
 u32 lbl_1_data_1537D8[2] = { 0x4000108c, 0 };

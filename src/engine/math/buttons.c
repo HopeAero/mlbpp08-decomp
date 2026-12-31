@@ -1,7 +1,6 @@
 /* Functions from 0x80056074 to 0x80056D6C. */
 #include "common.h"
 
-
 #pragma cplusplus on
 
 struct Obj80040E14 {
@@ -16,7 +15,6 @@ extern "C" s32 Engine_GetPad(void);
 extern "C" void **PadManager_GetMergedPad(s32, s32);
 extern "C" s32 Buttons_GetPadButton(u32);
 #pragma cplusplus reset
-
 
 #pragma push
 #pragma cplusplus on
@@ -91,32 +89,24 @@ extern u8 *gGraphics;
 static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x1E40) != 1 && *(s32 *)(r + 0x1E2C) != 2) full = 0; return full; }
 #define IsFullHeight_80055928() Full_80055928(gGraphics)
 
-
 #pragma cplusplus off
 #pragma pop
 
-
 #pragma fp_contract off
 #pragma fp_contract reset
-
 
 #pragma fp_contract off
 #pragma fp_contract reset
 #pragma push
 #pragma cplusplus on
 
-
 extern "C" {
-extern u8 *gGraphics;
 }
 
 #pragma pop
 
-
 extern s32 Buttons_DestroyBase(s32 arg0, s32 arg1);
 extern s32 Buttons_Destroy(s32, int);
-extern u8 gSoundHeapBuffer[];
-
 
 #pragma fp_contract off
 
@@ -125,8 +115,6 @@ extern u8 gSoundHeapBuffer[];
 #pragma dont_inline on
 void Buttons_CreateBase(void **arg0);
 #pragma dont_inline reset
-
-s32 Buttons_DestroyBase(s32 arg0, s32 arg1);
 
 /* Pad button that bit arg0 of the masks of Buttons_GetHeld and Buttons_GetPressed stands for. */
 s32 Buttons_GetPadButton(u32 arg0) {
@@ -299,7 +287,6 @@ void Blowfish_SetKey(void *self, const u8 *key, s32 keyLength) {
 }
 #pragma pop
 
-
 void fn_80056B14(void *arg0, s32 arg1) {
     s32 var_r4;
 
@@ -390,7 +377,6 @@ void AnimKeys_ReadPacked(s32 data, s32 i, s32 j, s16 *first, s16 *second) {
 }
 #pragma pop
 
-
 #pragma push
 #pragma opt_propagation off
 void AnimKeys_ReadShorts(s32 arg0, s32 arg1, s32 arg2, s16 *arg3, s16 *arg4) {
@@ -401,7 +387,6 @@ void AnimKeys_ReadShorts(s32 arg0, s32 arg1, s32 arg2, s16 *arg3, s16 *arg4) {
     *arg4 = (p[j] << 8) | ((u8 *)(j + arg0))[1];
 }
 #pragma pop
-
 
 #pragma push
 #pragma inline_depth(1)

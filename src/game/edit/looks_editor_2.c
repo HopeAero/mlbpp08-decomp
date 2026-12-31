@@ -56,7 +56,6 @@ void *FaderNotes_DestroyLink(void *, int);
 void FaderNotes_InitLink();
 void FaderNotes_ClearEntry(void *);
 
-
 #pragma cplusplus on
 extern "C" int Memory_Delete(void *ptr);
 #pragma use_lmw_stmw on
@@ -67,7 +66,6 @@ extern "C" int Memory_Delete(void *ptr);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma dont_inline on
@@ -76,12 +74,9 @@ extern "C" int Memory_Delete(void *ptr);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -101,12 +96,10 @@ extern "C" int Memory_Delete(void *ptr);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" int Memory_Delete(void *);
@@ -161,7 +154,6 @@ s32 FaderList_DestroyEnd(s32 arg0, int arg1) {
 
 void fn_1_1453C(void *arg0) { Memory_Delete(arg0); }
 
-extern void *lbl_1_data_1FF8[];
 void FaderList_Clear(void *);
 #pragma dont_inline on
 /* Frees the list of pieces that fade. */
@@ -188,7 +180,6 @@ void FaderList_Clear(void *arg0) {
         FaderList_RemoveLast(arg0);
 }
 
-extern s32 lbl_1_data_2020[];
 extern s32 lbl_1_data_1FE0[];
 #pragma cplusplus on
 /* Takes the last piece off the list of pieces that fade. */
@@ -306,7 +297,6 @@ void fn_1_14954(s32 *arg0, void *arg1) { fn_1_1494C((int *)arg0, (int)((char *)a
 /* Tells whether there are entries left when going through the noted opacities. */
 int FaderNotes_HasMore(s32 *arg0, s32 *arg1) { return *arg0 != *arg1; }
 
-extern void *lbl_1_data_1F90[];
 void *FaderNotes_Destroy(void *, int);
 void *FaderList_Destroy(void *, int);
 int Memory_Delete(void *);
@@ -436,7 +426,6 @@ void FaderNotes_Add(void *arg0, const Pair14D58 *arg1) {
     *(unsigned int *)((char *)arg0 + 0x18) += 1;
 }
 
-extern void *lbl_1_data_1FC8[];
 /* Creates one entry of the list of noted opacities. */
 void *FaderNotes_CreateEntry(void *arg0, const Pair14D58 arg1) {
     FaderNotes_InitLink();
@@ -490,7 +479,6 @@ void FaderList_AddEntry(void *arg0, const Pair14D58 *arg1) {
     *(unsigned int *)((char *)arg0 + 0x18) += 1;
 }
 
-extern void *lbl_1_data_2008[];
 /* Creates one entry of the list of pieces that fade. */
 void *FaderList_CreateEntry(void *arg0, const Pair14D58 arg1) {
     FaderList_InitLink(arg0);
@@ -791,7 +779,6 @@ void *FaderList_DestroyLink(void *arg0, int arg1) {
     return arg0;
 }
 
-
 extern void Pane_Create(void *);
 extern void *lbl_1_data_2038[];
 int Memory_NewInHeap();
@@ -870,33 +857,25 @@ extern void Pane_ClearChanged(void);
 extern void Pane_StartClip(void);
 extern void Pane_EndClip(void);
 
-
 /* Gets a number in between two others. */
 f32 Math_Mix(f32 *arg0, f32 *arg1, f32 *arg2);
 
 #pragma dont_inline off
 #pragma dont_inline reset
 
-
 #pragma scheduling 750
 #pragma scheduling reset
 
-
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-extern void Picture_Destroy(void *, s32);
 extern void Pane_Destroy(void *, s32);
-
 
 #pragma cplusplus on
 
@@ -909,7 +888,6 @@ typedef struct { f32 x, y; } V162E8 __attribute__((aligned(16)));
 #define F(o) (*(f32 *)(tbl + (o)))
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma opt_strength_reduction off
@@ -917,10 +895,8 @@ typedef struct { f32 x, y; } V162E8 __attribute__((aligned(16)));
 #pragma opt_strength_reduction reset
 #pragma fp_contract reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -929,12 +905,10 @@ typedef struct { f32 x, y; } V162E8 __attribute__((aligned(16)));
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 void *lbl_1_data_1F90[11] = {
     0, 0, (void *)Fader_Destroy, (void *)Fader_StartTo, (void *)Fader_StartBetween, (void *)Fader_SetOpacity,

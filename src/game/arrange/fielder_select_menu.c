@@ -476,10 +476,8 @@ extern s32 SearchSession_Get(void);
 extern void SearchSession_Close(void);
 extern void Memory_DeleteArray(void *);
 extern void SaveJob_Destroy(void *, s32);
-extern void *lbl_1_data_2E18[];
 extern void Memory_Delete(void *);
 void* ArrangeSave_Get(void);
-extern void* lbl_1_bss_4B38[];
 /* Sets the memory a save job works with. */
 void SaveJob_SetBuffer(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x40) = arg1;
@@ -517,7 +515,6 @@ void ArrangeSave_Release(void) {
 }
 
 void* ArrangeSave_Get(void);
-extern void* lbl_1_bss_4B38[];
 /* Gives the job that saves the Arrange teams. */
 void* ArrangeSave_Get(void) { return lbl_1_bss_4B38[0]; }
 
@@ -651,8 +648,6 @@ void fn_1_2EA5C(void *arg0) {
     }
 }
 
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 void *FielderSelectMenu_Create(void *arg0);
 
 /* Creates the Fielder Select screen of Arrange. */
@@ -672,7 +667,6 @@ void* FielderSelectMenu_Create(void* arg0) {
 }
 
 extern void *ArrangeRosterMenu_Destroy(void *, int);
-extern void Memory_Delete(void *);
 #pragma scheduling 750
 /* Frees the Fielder Select screen. */
 s32 FielderSelectMenu_Destroy(s32 arg0, int arg1) {
@@ -1131,7 +1125,6 @@ extern "C" void FielderSelectMenu_FillFreePlayers(u8 *self, s32 side, u8 *table,
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 extern "C" int EditTeam_HasPlayer(u8 *, void *);
 extern "C" u8 Player_GetMainPosition(void *);
@@ -1151,7 +1144,6 @@ extern "C" void *Player_Destroy(void *, int);
 extern "C" void Player_Unpack(void *, void *);
 extern "C" void Player_ReadRosterEntry(void *, void *);
 extern "C" void *fn_1_16EAC(void *);
-extern "C" void PlayerList_SortByOrder(void *, s32);
 extern "C" void PlayerPlate_SetMarkVisible(void *, s32);
 extern "C" void PickPage_SetShade(void *, s32);
 /* Fills the table with the fielders of a club, greying the ones already in the team. */
@@ -1201,7 +1193,6 @@ extern "C" void FielderSelectMenu_FillClub(u8 *self, s32 arg1, A2F84C *a, s32 te
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 /* Tells whether the player held and the one under the cursor can be exchanged: nine fielders must stay in the
    majors. */
 s32 FielderSelectMenu_CanExchange(u8 *arg0) {
@@ -1224,7 +1215,6 @@ s32 FielderSelectMenu_CanExchange(u8 *arg0) {
 
 void ArrangeRosterMenu_OpenSearch(void *);
 void SearchedPlayers_SetPosition(u32 arg0);
-void* EditTeam_CountGroups(void* arg0);
 #pragma cplusplus on
 class VObj2FBE4 {
 public:
@@ -1321,7 +1311,6 @@ int FielderSelectMenu_CanRemove(u8 *arg0) { int x = TeamCounts_GetFielders(EditT
 void FielderSelectMenu_KeepTeam(u8 *arg0) { ArrangeRosterMenu_KeepTeam(arg0); }
 
 #pragma pack(push, 2)
-typedef struct RodA00 { u16 v[128]; } RodA00;
 #pragma pack(pop)
 extern void *Arrange_GetHelpText(s32);
 void Text_Copy(void *, void *);
@@ -1381,7 +1370,6 @@ void Window_SetFixed(void *arg0, s32 arg1) {
 s32 TeamCounts_GetMajors(void *arg0);
 int TeamCounts_GetPitchers(int *arg0);
 void PlayerPickMenu_SetPlaceNumber(void *arg0, void *arg1, s32 arg2);
-extern void *PickSide_GetPlayer(void *, s32);
 extern void *Player_Copy();
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -1712,8 +1700,6 @@ public:
 #pragma cplusplus reset
 extern void TeamListsMenu_Refresh(void *);
 extern void fn_1_16660(void *);
-extern void *Scene_GetManager(void);
-extern s32 Scene_GetCurrent(void *);
 extern s32 Scene_HasCursor(void *, s32);
 extern s32 Scene_LoadCursor(void *, s32, s32);
 extern void ListCursor_SetIndex(void *, s32);
@@ -2029,7 +2015,6 @@ void ArrangeMenu_BuildOptions(void *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 /* Tells whether an option of the Arrange menu can be chosen. */
 int ArrangeMenu_IsOptionActive(void *arg0, s32 arg1) {
     extern unsigned int Node_IsVisible(void *);
@@ -2043,15 +2028,11 @@ extern "C" int StrengthTable_GetTeamCount(int *arg0);
 #pragma dont_inline on
 typedef struct { f32 x, y; } __attribute__((aligned(16))) V31170;
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void *StrengthChart_CreateIn(void *);
-extern "C" void *Screen_GetTransitions(void *);
-extern "C" void SlideGroup_Clear(void *);
-extern "C" void SlideGroup_Update(void *);
 extern "C" void SlideGroup_Add(void *, void *);
 extern "C" void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 extern "C" void StrengthTable_Fill(void *);
@@ -2105,7 +2086,6 @@ void ArrangeMenu_BuildStrength(void *self) {
 #pragma dont_inline reset
 #pragma ppc_iro_level reset
 
-
 int StrengthTable_GetCountField(int *);
 extern int StrengthTable_GetCountField(int *);
 #pragma peephole off
@@ -2131,9 +2111,6 @@ f32 TeamStrength_GetValue(f32 *arg0, s32 arg1) {
     return arg0[arg1 + 8];
 }
 #pragma cplusplus on
-extern "C" void *Screen_GetTransitions(void *);
-extern "C" void SlideGroup_Add(void *, void *);
-extern "C" void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern const f32 lbl_1_rodata_B10[];
 /* Changes between seeing the players and the strength figure of the team. */
@@ -2161,7 +2138,6 @@ void ArrangeMenu_SwapView(void * self_) {
     *(s32 *)(self + 0x3308) = 1;
 }
 #pragma cplusplus reset
-
 
 /* Gives the count kept in the table of strengths. */
 int StrengthTable_GetCountField(int* arg0) { return arg0[1]; }
@@ -2251,7 +2227,6 @@ extern "C" void ArrangeRosterMenu_FillTeamBar(u8 *self) {
     ((Scene315F0 *)self)->setRow(1, PickSide_GetPage(PlayerPickMenu_GetSide(self, 1)), v);
 }
 #pragma cplusplus reset
-
 
 void fn_1_31854(void) {
 }
@@ -2470,7 +2445,6 @@ extern "C" s32 ArrangeRosterMenu_Exchange(u8 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 void *fn_1_16EAC(void *);
 /* Adds a player to the working copy. */
 void *EditTeam_AddPlayer(void *arg0) { extern void *fn_1_16EAC(void *); return fn_1_16EAC((char *)arg0 + 4); }
@@ -2537,7 +2511,6 @@ extern void *PickSide_GetPage(void*);
 void *PlayerPickMenu_GetSidePage(u8 *arg0, s32 arg1);
 int EditTeam_CountPosition(u8 *, u32);
 int EditTeam_HasPlayer(u8 *, void *);
-int PlayerPickMenu_IsPlaceFree(void *, void *);
 void PositionBoard_SetCount(void *, s32, s32);
 void PlayerPlate_SetMarkVisible(void *, s32);
 #pragma dont_inline on
@@ -2602,7 +2575,6 @@ typedef struct {
     u8 order[40]; u8 flag;
 } D320EC;
 typedef struct { T320EC a[9]; T320EC b[9]; u8 order[40]; u8 flag; } S320EC;
-extern void *Player_Copy();
 extern void Player_SetRecordTeam(void *, u8);
 extern void OrderEntry_Copy(void *, void *);
 extern s32 Team_IsAllStar(u8);
@@ -2645,7 +2617,6 @@ void ArrangeRosterMenu_KeepTeam(u8 *self) {
     }
 }
 #pragma use_lmw_stmw reset
-
 
 /* Gives the table in use of one of the two sides. */
 void *PlayerPickMenu_GetSidePage(u8 *arg0, s32 arg1) { return PickSide_GetPage(PlayerPickMenu_GetSide(arg0, arg1)); }
@@ -2692,7 +2663,6 @@ extern "C" void ArrangeRosterMenu_OpenSearch(void *arg0) {
 typedef struct { u8 b[0x36]; } Settings32388;
 typedef struct { u8 b[0x29]; } Extra32388;
 typedef struct { Settings32388 s; Extra32388 e; } All32388;
-typedef struct { u8 pad[0x10]; All32388 a; } Big32388;
 #pragma push
 #pragma use_lmw_stmw on
 #pragma legacy_struct_alignment on
@@ -2704,7 +2674,6 @@ void EditTeam_CopyOrderBlock(void *__restrict arg0, void * src_) {
     dst->e = src->e;
 }
 #pragma pop
-
 
 extern void SearchedPlayers_ClearOnLeave();
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -2748,7 +2717,6 @@ int fn_1_328B4(void) { return 1; }
 
 void fn_1_328BC(void) {
 }
-
 
 const u8 lbl_1_rodata_B40[128] = {
     0, 222, 0, 252, 1, 9, 0, 254, 1, 0, 1, 7, 0, 0, 0, 234, 1, 13, 1, 4, 1, 2, 1, 4, 1, 9, 0, 252, 1, 7, 0, 0, 0,

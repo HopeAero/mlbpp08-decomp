@@ -14,7 +14,6 @@ extern u16 fn_1_DBBC0(void *);
 extern s32 Mii_GetSlot(void *, s32);
 
 typedef struct { s32 a, b, c; } V3_159DC8;
-typedef struct { V3_159DC8 v; s32 pad; V3_159DC8 w; s32 pad2[7]; } Pair_159DC8;
 extern s8 lbl_1_bss_8A84;
 typedef struct { u8 pad0[0x190]; s32 unk190; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk159DC8;
 #pragma cplusplus on
@@ -23,9 +22,6 @@ typedef void (SeqOwner159::*SeqOwnerFn159)();
 typedef struct SeqStep159 { SeqOwnerFn159 fn; s32 unkC; } SeqStep159;
 static inline void SeqStep159_call(void *owner, SeqStep159 *step) { (((SeqOwner159 *)owner)->*(step->fn))(); }
 #pragma cplusplus reset
-extern u8 lbl_1_data_25910[16];
-extern u8 lbl_1_data_258F8[24];
-extern void* PieceTextures_Destroy(void*, s32);
 extern void Memory_Delete(void*);
 
 /* One texture slot of the tables PieceTextures_Apply fills in. */
@@ -49,39 +45,6 @@ typedef struct TexSource158FB4 {
     s32 unk1E8; s32 pad1EC[3];
     s32 unk1F8;
 } TexSource158FB4;
-typedef struct TexBinder158FB4 {
-    u8 pad0[0x10];
-    s32 kind;
-    void *painter;
-    TexSource158FB4 *source;
-} TexBinder158FB4;
-extern s32 Look_GetBodyLifePlace(TexSource158FB4 *);
-extern s32 Look_GetWristband1Place(TexSource158FB4 *);
-extern s32 Look_GetWristband2Place(TexSource158FB4 *);
-extern s32 Look_GetRightGlovePlace(TexSource158FB4 *);
-extern s32 Look_GetLeftGlovePlace(TexSource158FB4 *);
-extern s32 Look_GetHeadGearPlace(TexSource158FB4 *);
-extern s32 Look_GetMaskGearPlace(TexSource158FB4 *);
-extern s32 Look_GetChestGearPlace(TexSource158FB4 *);
-extern s32 Look_GetFacePlace(TexSource158FB4 *);
-extern s32 Look_GetSpecialFacePlace(TexSource158FB4 *);
-extern s32 Look_GetRightSkinPlace(TexSource158FB4 *);
-extern s32 Look_GetLeftSkinPlace(TexSource158FB4 *);
-extern s32 Look_GetHairPlace(TexSource158FB4 *);
-extern s32 Look_GetBeardPlace(TexSource158FB4 *);
-extern s32 Look_GetGlassesPlace(TexSource158FB4 *);
-extern s32 Look_GetRightEarringPlace(TexSource158FB4 *);
-extern s32 Look_GetLeftEarringPlace(TexSource158FB4 *);
-extern void UniformPainter_PaintShirt(void *, TexSlot158FB4 *, TexSlot158FB4 *, TexSource158FB4 *);
-extern void UniformPainter_PaintCap(void *, TexSlot158FB4 *, TexSlot158FB4 *, TexSource158FB4 *);
-extern void UniformPainter_UseShirtPicture(void *, TexSlot158FB4 *, TexSlot158FB4 *, TexSource158FB4 *);
-extern void fn_1_157384(void *, s32, s32, s32);
-extern void fn_1_157A58(void *, s32, s32, s32);
-extern void UniformCanvas_SetTarget(void *, s32, s32, s32);
-
-extern void TextureSwap_Create(void *);
-
-extern void* TextureSwap_Destroy(void*, s32);
 
 #pragma function_align 4
 
@@ -741,7 +704,6 @@ void fn_1_15AB94(void) {
 extern u16 fn_1_DBDCC(void *);
 extern s32 Mii_GetRemoteState(void *, s32);
 extern s32 Mii_IsInRemote(void *, s32, u16);
-extern u16 fn_1_DBDCC(void *);
 static inline s32 any15AB98(s32 group) {
     void *h = Mii_GetManager();
     u16 i;
@@ -925,7 +887,6 @@ void MiiTeams_BeginFavorites(Fn15B81CS *p) {
 }
 
 extern s32 Mii_TakeFromConsole(void *, u16, u16);
-extern s32 Random_GetBelow(s32);
 /* Gives the next favourite Mii of the console to the team that has fewer. */
 void MiiTeams_TakeFavorite(u8 *arg0) {
     s32 i;
@@ -1305,8 +1266,6 @@ void MiiTeams_BeginFirstFromRemote1(u8 *arg0) {
         }
     }
 }
-extern s32 Mii_IsInRemote(void *, s32, u16);
-extern u16 fn_1_DBDCC(void *);
 extern s32 Mii_TakeFromRemote(void *, s32, u16, u16);
 /* Fills the first Mii team, up to 12, with the Miis kept in the Wii Remote of player 1; one each time it is called. */
 void MiiTeams_FillFirstFromRemote1(u8 *arg0) {
@@ -1660,9 +1619,6 @@ void MiiTeams_BeginRandom(Fn15B400S *p) {
 extern u16 Mii_MakeRandomFirstKind(void *);
 extern u16 Mii_MakeRandomSecondKind(void *);
 extern u16 Mii_MakeRandomThirdKind(void *);
-extern u16 fn_1_DBF0C(void *);
-extern u16 fn_1_DBFBC(void *);
-extern u16 fn_1_DC06C(void *);
 extern s32 Mii_TakeRandomFirstKind(void *, u16, s32);
 extern s32 Mii_TakeRandomSecondKind(void *, u16, s32);
 extern s32 Mii_TakeRandomThirdKind(void *, u16, s32);
@@ -1785,9 +1741,6 @@ void MiiTeams_BeginSecondFromRandom(Fn15B400S *p) {
     }
 }
 
-extern s32 Mii_TakeRandomFirstKind(void *, u16, s32);
-extern s32 Mii_TakeRandomSecondKind(void *, u16, s32);
-extern s32 Mii_TakeRandomThirdKind(void *, u16, s32);
 /* Completes the second team, up to 12, with random Miis. */
 void MiiTeams_FillSecondFromRandom(u8 *arg0) {
     s32 i;
@@ -2136,14 +2089,9 @@ extern "C" void Look_SetSpecialMask(void *, s32);
 extern "C" u8 *Look_GetSpecialMaskPiece(void *);
 extern "C" void Look_SetRightEarGuard(void *, s32);
 extern "C" u8 *Look_GetRightEarGuardPiece(void *);
-extern "C" void ModelNode_SetModel(void *, s32);
-extern "C" void ModelStates_Apply(void *, void *, s32);
-extern "C" void fn_1_16EBD8(void *);
 extern "C" void Look_SetHairStyle(void *, s32);
 extern "C" void Look_SetHairShape(void *, s32);
 extern "C" u8 *Look_GetHairPiece(void *);
-extern "C" void Look_SetBody(void *, s32);
-extern "C" u8 *Look_GetBodyPiece(void *);
 
 /* Shows the face of a Mii on the character, or takes it away. */
 extern "C" void Model_ShowMiiFace(u8 *arg0, s32 arg1) {
@@ -2716,25 +2664,6 @@ void Model_SetShadowDirection(f32 *__restrict arg0, f32 *__restrict arg1) {
     arg0[0xF3] = arg1[3];
 }
 
-typedef struct Fn165880S Fn165880S;
-typedef struct {
-    u8 pad0[0x18];
-    void (*v18)(Fn165880S *);
-    u8 pad1[8];
-    void (*v24)(Fn165880S *);
-    u8 pad2[4];
-    void (*v2C)(Fn165880S *);
-    u8 pad3[8];
-    s32 (*v38)(Fn165880S *);
-} Fn165880VT;
-struct Fn165880S {
-    Fn165880VT *vt;
-    u8 pad[0x20];
-    u8 f24_7 : 1;
-    u8 f24_6 : 1;
-    u8 f24_5 : 1;
-    u8 f24_rest : 5;
-};
 s32 Model_RefreshShine(void *);
 void Look_SetNumberVisible(void *);
 /* Turns on or off the shine of the helmet and ear guards of a character. */
@@ -2744,7 +2673,6 @@ void Model_SetShiny(void *arg0, s32 arg1) {
         Model_RefreshShine(arg0);
     }
 }
-
 
 /* Whether the helmet of a character shines. */
 u8 Model_IsShiny(void *arg0) {
@@ -3084,7 +3012,6 @@ void Model_PlacePieces(void *self) {
     }
 }
 
-void Mtx_SetIdentity(void *);
 void Mtx_ScaleRows(void *, void *);
 void Mtx_RotateXYZVec(void *, void *);
 void Mtx_Translate(void *, void *);

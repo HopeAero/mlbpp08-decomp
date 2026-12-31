@@ -1,10 +1,6 @@
 /* Functions from 0x8001FFD4 to 0x80020654. */
 #include "common.h"
 
-
-struct Unk80022380 *UpdateTask_Create(struct Unk80022380 *);
-
-
 extern void *lbl_8014EB20[];
 
 extern void SoundLoad_RequestMode(int, int);
@@ -90,7 +86,6 @@ void Sound_FadeOutAll(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
 }
 
-extern void *lbl_8014EB20[];
 /* Plays a sound effect by its number. */
 void Sound_PlayEffect(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, u8 *, 8) == 0) {
@@ -220,13 +215,10 @@ void *PictureAnim_ResolveData(s32 arg0, s32 arg1) {
     return p;
 }
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 extern void Memory_Delete(void*);
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -240,7 +232,6 @@ extern void Memory_Delete(void*);
 #pragma use_lmw_stmw on
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-
 
 #pragma push
 #pragma cplusplus on
@@ -259,31 +250,15 @@ struct Color_8002183C {
 #pragma cplusplus reset
 #pragma pop
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 extern void Memory_Delete(void *);
-
 
 #pragma function_align 4
 #pragma function_align reset
 
-typedef struct Unk80022380 {
-    void **vtbl;
-    u8 unk4[0x30];
-    u8 unk34_7 : 1;
-    u8 unk34_6 : 1;
-    u8 unk34_0 : 6;
-} Unk80022380;
-
-
-Unk80022380 *UpdateTask_Create(Unk80022380 *arg0);
-
-
 #pragma scheduling on
 #pragma scheduling reset
-
 
 void * lbl_8014EB20[4] = { 0, 0, (void *)Sound_Destroy, 0 };

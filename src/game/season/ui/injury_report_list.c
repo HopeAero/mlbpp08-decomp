@@ -14,15 +14,9 @@ void *InjuryReportList_Create(void *arg0);
 extern void *Task_Start(void *, void *, s32);
 extern void *lbl_1_data_14A9C0[];
 extern s32 lbl_1_data_14A9B0[];
-typedef struct {
-    u8 mask;
-    u16 add;
-} Bonus574F9C;
-extern const Bonus574F9C lbl_1_rodata_3A560[4];
 
 void* fn_1_573FA8(void);
 extern void* lbl_1_bss_1EC2C[];
-extern void Memory_Delete(void *);
 void StandingsHelpPrompt_UpdatePrompt(void *);
 #pragma cplusplus on
 class Obj573F3C {
@@ -157,7 +151,6 @@ void *InjuryReportList_Create(void *arg0);
 #pragma legacy_struct_alignment on
 #pragma legacy_struct_alignment reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void Screen_AttachNodeAt(void);
@@ -189,7 +182,6 @@ void *lbl_1_data_14A9C0[22] = {
 void *lbl_1_data_14AA18[14] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (void *)ModeTools_DestroyBase, 0 };
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma legacy_struct_alignment on

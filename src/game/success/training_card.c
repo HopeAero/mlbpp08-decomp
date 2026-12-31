@@ -1,105 +1,22 @@
 /* Functions from 0x00224BD0 to 0x0022B43C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, void *, void *);
 extern void Pane_SetPos(void *, f32 *);
-extern void Pane_SetScaleX(void *, f32);
-extern void Pane_AddX(void *, f32);
-void* TrainingCards_Get(void);
-extern void *memset(void *, int, unsigned long);
-extern u8 lbl_1_bss_BA48[];
-extern s32 lbl_1_bss_BA40[];
-void SuccessBackground_ReleaseSlot(void *, u8);
-extern const f32 lbl_1_rodata_1AC00;
-extern const f32 lbl_1_rodata_1AC68;
-extern const f32 lbl_1_rodata_1AC6C;
-extern void *ballJoints_227468_5FC78[];
-extern const f32 lbl_1_rodata_1AC44;
-extern const f32 lbl_1_rodata_1AC48;
-extern const f32 lbl_1_rodata_1AC4C;
-extern const f32 lbl_1_rodata_1AC50;
-extern const f32 lbl_1_rodata_1ABFC;
-extern const f32 lbl_1_rodata_1AC08;
-extern const f32 lbl_1_rodata_1AC54;
-extern const f32 lbl_1_rodata_1AC18;
-extern void Pane_SetScaleXY(void *, f32, f32);
-typedef void (*VFn)(void *, s32);
 #pragma cplusplus on
 class V228A_A { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 class V228A_D { public: virtual void vf08(s32); };
 class V228A_B { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 class V226668 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(void *, s32); };
 #pragma cplusplus reset
-struct BA58Flags13A { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; };
 extern u8 lbl_1_bss_BA58[232];
-extern void* lbl_1_bss_BA30[];
 extern void *lbl_1_data_5FAF0[];
-extern u8 sceneFiles_227468_5FB30[];
-extern const f32 lbl_1_rodata_1ABF0;
-extern const f32 lbl_1_rodata_1ABF4;
-extern u8 lbl_1_data_5FEE0[];
-extern s32 lbl_1_data_5FD58[];
-extern s32 lbl_1_bss_BA38[];
-extern void UpdateTask_Destroy(void*, int);
 extern void Memory_Delete(void*);
 extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
-void *TrainingCards_Create(void *, void *, void *);
-extern u8 *gMatch;
-extern u16 lbl_1_bss_9534;
-extern u8 lbl_1_bss_E854[4];
-extern u8 lbl_1_bss_E850[4];
-extern void *memcpy(void *, const void *, unsigned long);
-extern s32 Success_FindFreeCreatedSlot(void *);
-extern void Player_SetRecordTeam(void *, s32);
-extern void SuccessMates_CreateSecondTeam(void);
-extern void SuccessMates_RollConditions(void);
-extern void SuccessParam_StartWeek(void *);
-extern void SuccessItem_CountDownEffects(void *);
-extern void Sound_Post(s32);
-extern void fn_800224D4(void *, s32);
-extern void TrainingCards_SetFailureSignVisible(u8 *, s32);
-extern void TrainingCards_PulseFailureSign(u8 *);
-extern s32 Engine_GetPad(void);
-extern s32 PadManager_IsMotorEnabled(void);
-extern void Input_StartRumbleWithStrength(s32, s32, f32);
-extern s32 Input_IsAcceptPressed(s32);
-extern u8 lbl_1_bss_E7B0[16];
-extern const f32 lbl_1_rodata_1AC14;
-extern s32 TrainingCards_LowerGauge(void *, s32);
-extern void TrainingCards_SetRowsVisible(void *, s32);
-extern void TrainingCards_SetNumbersVisible(void *, s32);
-extern s32 TrainingCards_FillGauge(void *, s32);
-extern void TrainingCards_RefreshStatus();
-#pragma cplusplus on
-class Obj226210 { public: virtual ~Obj226210(); };
-#pragma cplusplus reset
 #pragma dont_inline on
 extern s32 Rand_Range(s32);
-extern void SuccessMate_Grow(void *);
-s32 Math_IntPower_224CE4(s32 base, s32 exp);
 
 #pragma opt_propagation off
-u8 Player_GetMainPosition(void *);
-u8 Player_GetArmStrength(void *);
-u8 Player_GetPower(void *);
-u8 Player_GetContact(void *);
-u8 Player_GetRunSpeed(void *);
-u8 Player_GetFielding(void *);
-u8 Player_GetPitchSpeed(void *);
-u8 Player_GetControl(void *);
-u8 Player_GetStamina(void *);
-void Player_SetArmStrength(void *, u8);
-void Player_SetPower(void *, u8);
-void Player_SetContact(void *, u8);
-void Player_SetRunSpeed(void *, u8);
-void Player_SetFielding(void *, u8);
-void Player_SetPitchSpeed(void *, u8);
-void Player_SetControl(void *, u8);
-void Player_SetStamina(void *, u8);
-u8 Player_GetPitchLevel(void *, u8);
-void Player_SetPitchLevel(void *, u8, u8);
 
 #pragma opt_propagation reset
 
@@ -113,50 +30,15 @@ static inline s32 fn_1_225154_RandRange(s32 lo, s32 hi) {
 }
 
 #pragma dont_inline reset
-extern u8 lbl_1_data_473A8[];
-extern u8 lbl_1_data_473B4[];
-extern u8 lbl_1_data_473E8[][9][28];
-void Player_SetMainPosition(void *, s32);
-void Player_SetTrajectory(void *, u8);
-void Player_SetUniformNumber(void *, s32);
-void Player_SetThrowingHand(void *, s32);
-void Player_SetBattingSide(void *, s32);
-void Player_SetPitchingForm(void *, s32);
-void Player_SetBattingForm(void *, s32);
-void Player_SetAptitude(void *, s32, s32);
-void Player_SetSkinColor(void *, s32);
-void Player_SetLevel(void *, s32);
-void Player_SetPitchType(void *, s32, s32);
-void Player_SetSavedName(void *, void *);
-void Player_SetLastName(void *, void *);
-u8 Player_GetAptitude(void *, u8);
-void Player_SetErrorResistance(void *, s32);
-void Player_SetBatType(void *, u8);
-void Player_SetGloveColor(void *, u8);
-void Player_SetVersusLeftyTrait(void *, s32);
-void Player_SetClutchTrait(void *, s32);
-void Player_SetCatcherTrait(void *, s32);
-void Player_SetOwnPitchType(void *, s32);
-void Player_SetVoiceKey(void *, s32);
-s32 NamePool_GetName(s32, s32, s32, void *, void *, void *);
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-typedef struct Slots225D74 { u8 pad[0x17C]; struct { u8 d[0x104]; } s[1]; } Slots225D74;
 #pragma use_lmw_stmw on
-typedef struct It225D74 { u8 d[0x18]; } It225D74;
-typedef struct Small225D74 { u8 d[8]; } Small225D74;
-extern void ShortBag_CreateCopy(void *, void *);
-extern u16 ShortBag_PickRandom(void *);
-extern void ShortBag_Destroy(void *, s32);
 
 #pragma use_lmw_stmw reset
 
-
-extern u8 Player_GetMainPosition(void *);
-extern s32 Player_IsUsed(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -187,31 +69,7 @@ namespace qBA58 { extern "C" StateBA58 lbl_1_bss_BA58; }
 
 #pragma dont_inline off
 
-#pragma cplusplus on
-extern "C" BOOL fn_1_226284(void);
-
-#pragma cplusplus reset
-
 #pragma dont_inline reset
-
-extern s32 SuccessMatch_IsAtHome(void);
-extern u8 SuccessMatch_GetOwnTeam(void);
-extern u8 SuccessMatch_GetRival(void);
-extern u8 SuccessMatch_GetRivalScore(void);
-extern u8 SuccessMatch_GetOwnScore(void);
-#pragma cplusplus on
-
-#pragma cplusplus reset
-extern const u16 lbl_1_rodata_14CF0;
-
-extern u8 lbl_1_data_5F898[];
-void ShortBag_Create(void *);
-void ShortBag_Add(void *, void *);
-s32 SuccessMate_IsUsed(u8 *);
-void ShortBag_CreateCopy(void *, void *);
-u16 ShortBag_PickRandom(void *);
-void SuccessMate_SetCondition(void *, u8);
-void ShortBag_Destroy(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Pane_Create(void *);
@@ -254,7 +112,6 @@ extern void Screen_DetachNode(void *);
 extern void Picture_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Pane_Destroy(void *, s32);
-extern void *lbl_1_data_5FAF0[];
 #pragma cplusplus on
 extern "C" void *TrainingCard_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -381,7 +238,6 @@ extern "C" void TrainingCard_Build(void *arg0) {
     *(s32 *)(self + 0x4f0) = 1;
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -615,10 +471,6 @@ extern "C" void TrainingCard_ShowResult(void *arg0) {
 }
 #pragma cplusplus reset
 
-
-extern s32 FileList_IsLoaded(void *);
-extern void TrainingCards_Build(u8 *);
-void TrainingCards_SetWaitStep(u8 *arg0, s32 arg1);
 s32 TrainingCard_IsFaceDown(u8 *arg0) {
     return *(s32 *)(arg0 + 0x4F0) == 1;
 }

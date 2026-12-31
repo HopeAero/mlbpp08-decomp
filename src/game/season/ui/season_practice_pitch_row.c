@@ -35,11 +35,9 @@ public:
 typedef void (Obj6A1254::*Obj6A1254Fn)();
 extern "C" void Pane_Draw(void *);
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 
 extern void *WindowHolder_Access(void *);
 extern void Window_AddPicture(void *, void *, void *, s32, s32);
-
 
 #pragma cplusplus on
 class Obj6A597C {
@@ -52,13 +50,9 @@ typedef s32 (Obj6A597C::*Obj6A597CFn)();
 #pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
 
-
-extern void Memory_Delete(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -73,14 +67,11 @@ extern void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -92,11 +83,9 @@ extern void Memory_Delete(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma opt_loop_invariants off
 
 #pragma opt_loop_invariants reset
-
 
 #pragma cplusplus on
 
@@ -104,7 +93,6 @@ extern void Memory_Delete(void *);
 
 #pragma optimize_for_size reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -114,50 +102,39 @@ struct V6A34A4 { s32 a[4]; } __attribute__((aligned(16)));
 struct D6A34A4 { s32 n; s32 ids[11]; u16 a, b; } __attribute__((aligned(16)));
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
 
-
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
-
 #pragma opt_common_subs reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 
-
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -174,20 +151,16 @@ struct Vec6A5D78 { f32 v[4]; } __attribute__((aligned(16)));
 #pragma opt_lifetimes reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" s32 SeasonPracticeRoster_HasPicked(u8 *);
 
 #pragma cplusplus reset
-
 
 void SeasonPracticeMen_SetCount();
 int SeasonPracticeScene_GetMen(char *);
@@ -208,7 +181,6 @@ static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -216,10 +188,6 @@ static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-void SeasonPracticeEntryList_GetEnd(void *, void *);
-
 
 #pragma cplusplus on
 
@@ -228,7 +196,6 @@ void SeasonPracticeEntryList_GetEnd(void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 extern void *lbl_1_data_1605C0[];
 

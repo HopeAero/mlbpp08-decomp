@@ -59,9 +59,7 @@ public:
 };
 #pragma cplusplus reset
 
-
 void Picture_Load(void *, s32, s32);
-
 
 extern void SeasonScreen_Init(void *);
 void *Scene_GetManager(void);
@@ -81,7 +79,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" void Screen_Update(void *);
 extern "C" void Screen_SetState(void *, s32);
 extern "C" void *Engine_GetSound(void);
 extern "C" void Sound_PlayEffect(void *, s32);
@@ -144,16 +141,7 @@ extern void UpdateTask_TryCast(void);
 
 #pragma pop
 
-
 #pragma cplusplus on
-extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" s32 Input_IsRightPressed(s32);
-extern "C" s32 ListCursor_MoveLeft(void *);
-extern "C" s32 Input_IsLeftPressed(s32);
-extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" s32 Input_IsAcceptPressed(s32);
 class O426898 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(s32); };
 class V426898 { public:
     virtual void u0();
@@ -210,19 +198,13 @@ static inline void on426898(void *p, s32 v) { ((O426898 *)p)->v10(v); }
 #define PICK(m) on426898(*(void **)(self + 0x3084), 0); msg426898(self, (void *)m, 0); Screen_SetState(self, 7)
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
-
-
 #pragma dont_inline on
-
 
 extern void *lbl_1_data_1357F8[];
 void *LifeContactMenu_Create(void *arg0);
-
 
 /* Starts the screen of friends and acquaintances. */
 void *LifeContactMenu_Create(void *arg0) {
@@ -306,15 +288,7 @@ void LifeContactMenu_BuildStep(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 Input_IsLeftPressed(s32);
-extern "C" s32 Input_IsRightPressed(s32);
-extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" s32 ListCursor_MoveLeft(void *);
-extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void Screen_SetState(void *, s32);
 extern "C" s32 LifeContactPanel_AreFacesReady(void *);
 extern "C" void LifeContactPanel_SetFaceVisible(void *, s32, u8);

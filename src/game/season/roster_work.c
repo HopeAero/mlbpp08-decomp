@@ -61,7 +61,6 @@ extern void UpdateTask_Create(void *);
 extern void TeamIdList_Create(void *);
 extern void TeamIdListIter_Init(void *);
 
-extern void Memory_Delete(void *);
 extern u32 *TeamIdStore_GetAt(void *, int);
 extern u32 TeamIdList_GetCount(void *);
 static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
@@ -125,8 +124,6 @@ typedef struct Obj5C7114 {
     u8 running;
 } Obj5C7114;
 
-
-extern void Memory_Delete(void *);
 extern void TeamIdList_Empty(void *);
 extern s32 Season_CountTeams(void);
 extern void TeamIdList_Add(void *, s32 *);
@@ -139,10 +136,7 @@ extern void Season_CollectTeams(void *, s32);
 extern int Random_GetRange(s32, s32);
 extern void TeamIdList_Swap(void *, int, int);
 extern void TeamIdList_SwapEntries(void *, int, int);
-extern void UpdateTask_Create(void *);
 extern void UpdateTask_Destroy(void *, s32);
-extern void TeamIdList_Create(void *);
-extern void TeamIdListIter_Init(void *);
 extern void *TeamIdList_Destroy(void *, int);
 extern void fn_1_32EB0(void *);
 void UpdateTask_End_4B1C(void *);
@@ -161,22 +155,14 @@ extern void MajorsPicker_Run(void *);
 extern void *MajorsPicker_Destroy(void *, s32);
 #pragma dont_inline on
 
-extern void fn_1_32EB0(void *);
-extern void *TeamIdListIter_GetItem(void *);
-extern void *RosterPlan_GetShared(void);
-extern void RosterPlan_LoadTeam(void *, s32, s32);
-
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma function_align 4
 
 #pragma function_align reset
-
 
 /* New salary from the raise percent: service boosts (Contract_ScaleRaise), rounding
    of the percent, pre-arbitration ceiling, then clamp to 390..30000 and give
@@ -185,19 +171,13 @@ extern void RosterPlan_LoadTeam(void *, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-extern s32 lbl_1_data_150420;
-extern s32 lbl_1_data_150424;
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #define A(f) ((s32 (*)(void *))(f))
 #define D0 ((s16)lbl_1_data_150420)
@@ -223,11 +203,9 @@ extern s32 lbl_1_data_150424;
 #undef D0
 #undef D1
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -246,7 +224,6 @@ extern s32 lbl_1_data_150424;
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -272,19 +249,15 @@ extern s32 lbl_1_data_150424;
 #pragma cplusplus reset
 #pragma opt_propagation reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma scheduling off
-
 
 #pragma scheduling reset
 
 #pragma dont_inline on
-
 
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
@@ -305,7 +278,6 @@ extern "C" void *PlayerFilter_Get(void);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -315,7 +287,6 @@ extern "C" void *PlayerFilter_Get(void);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma dont_inline reset
-
 
 /* Free-agent market: every player of every team who becomes a free agent
    this winter (Contract_WillBeFreeAgent with 0 years) gets a market row with his
@@ -324,7 +295,6 @@ extern "C" void *PlayerFilter_Get(void);
 
 #pragma use_lmw_stmw reset
 
-extern void *RosterPlan_GetShared(void);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -340,7 +310,6 @@ extern void *RosterPlan_GetShared(void);
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -349,25 +318,21 @@ extern void *RosterPlan_GetShared(void);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma opt_strength_reduction off
 
 #undef self
 #pragma opt_strength_reduction reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -379,23 +344,19 @@ extern void *RosterPlan_GetShared(void);
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 #define W(i) ((s32 (*)(void *, s32))LeagueBests_GetValue)(self, i)
 #define A ((u32 (*)(s32, s32, u32, s32))PerformanceScore_CalcPoints)
 #define B ((u32 (*)(s32, s32, u32, s32))PerformanceScore_CalcPointsLowerBetter)
-
 
 #pragma opt_propagation off
 #pragma dont_inline on
@@ -403,19 +364,14 @@ u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 #pragma dont_inline reset
 #pragma opt_propagation reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
-extern u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 int Random_GetBelow();
-
 
 #pragma dont_inline on
 
@@ -424,18 +380,13 @@ int Random_GetBelow();
 extern s32 LeagueBests_GetValue(s32, s32);
 extern s32 PerformanceScore_CalcPoints(s32, s32, s32, s32);
 
-extern u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
-
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -444,17 +395,14 @@ extern u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 
 #pragma dont_inline reset
 
-
 #pragma inline_depth(0)
 
 #pragma inline_depth(1000)
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 extern void *PlayerFilter_Get(void);
 #pragma dont_inline on
@@ -479,7 +427,6 @@ extern void *PlayerFilter_Get(void);
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
@@ -494,7 +441,6 @@ extern void *PlayerFilter_Get(void);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -504,10 +450,8 @@ extern void *PlayerFilter_Get(void);
 #pragma use_lmw_stmw reset
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -516,10 +460,8 @@ extern void *PlayerFilter_Get(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 u32 Season_GetToday(void);
-int Random_GetBelow();
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma opt_common_subs off
@@ -536,7 +478,6 @@ int Random_GetBelow();
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -548,13 +489,11 @@ int Random_GetBelow();
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 void FrameBudget_Create(u32 *);
 void *fn_1_5D98F8(void *);
 typedef struct { s32 a, b, c; } V5D3C20;
 typedef struct { s32 a, b; f32 c; u8 d, e, f; } T5D3C20;
-extern void *lbl_1_data_1509F0[];
 
 typedef struct { s32 delta; s32 index; void (*run)(); } Step5D3C;
 extern void fn_1_5D3E34(void);
@@ -586,7 +525,6 @@ static Step5D3C next5D454C_2 = { 0, -1, (void (*)())RosterWork_StepCheckRoster }
 static Step5D3C next5D454C_3 = { 0, -1, (void (*)())RosterWork_StepTeam };
 extern Step5D3C next5D462C_1;
 extern Step5D3C next5D462C_2;
-
 
 extern Step5D3C next5D487C_1;
 extern Step5D3C next5D48C4_1;
@@ -655,7 +593,6 @@ extern "C" void RosterWork_Update(Obj5D3D7C *arg0) {
 
 #pragma cplusplus reset
 
-void UpdateTask_End_4B1C(void *);
 void CpuTrade_Free(void *);
 void RosterWork_End(void *arg0) {
     CpuTrade_Free(arg0);
@@ -1042,7 +979,6 @@ s32 Season_IsDayInRange(u32 *arg0, u32 arg1) {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);

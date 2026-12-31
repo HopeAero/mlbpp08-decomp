@@ -1,5 +1,6 @@
 /* Functions from 0x005762D4 to 0x00576F60 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #define L57B958_DEFINED
 extern void Math_ClearVec4(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -46,7 +47,6 @@ struct Obj576AA4 {
 };
 #pragma cplusplus reset
 
-
 extern void Memory_Delete(void *);
 extern void *Memory_New(u32);
 extern void *Task_Start(void *, s32, s32);
@@ -55,7 +55,6 @@ extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-void Pane_SetRoot(void *, s32);
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 
@@ -65,7 +64,6 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -89,13 +87,11 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -107,18 +103,12 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, s32, s32);
 extern void *RosterEventList_Create(void *, void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void fn_1_5779A8();
-
 
 #pragma cplusplus on
 class VObjC {
@@ -146,7 +136,6 @@ extern "C" void *RosterEventList_New(s32 arg0, s32 arg1, void *arg2) {
 #pragma cplusplus reset
 
 extern void TabbedRowList_Create(void *);
-extern void *memset(void *, int, unsigned long);
 extern s32 ScrollListBase_GetIndex(void *);
 extern void *lbl_1_data_14AE68[];
 /* Prepares empty rows for a roster event list. */
@@ -365,7 +354,6 @@ void RosterEventList_Build(S5765E8 *self, void *arg1) {
 }
 #pragma legacy_struct_alignment reset
 
-
 #pragma cplusplus on
 /* the copy of the inline function that this file carries; the linker keeps only one */
 extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(void *arg0) {
@@ -387,7 +375,6 @@ void RosterEventList_AppendEvent(void *arg0, void *arg1, s32 arg2) {
 void RosterEventList_ClearEvents(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xF08) = 0;
 }
-
 
 /* Finds the player associated with the highlighted event. */
 u16 RosterEventList_GetSelectedPlayer(void *arg0) {
@@ -474,31 +461,24 @@ extern "C" void UpdateTask_OnMessage(void);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -514,33 +494,27 @@ s32 arg2;
     }
 }
 
-
 #pragma dont_inline reset
 
 extern void fn_1_5779A8(void *, s32);
 
-
 #pragma scheduling on
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus on
 #pragma inline_depth(0)
 #pragma inline_depth(smart)
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma inline_depth(0)
 #pragma inline_depth(smart)
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 

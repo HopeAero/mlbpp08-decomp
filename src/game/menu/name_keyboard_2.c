@@ -94,7 +94,6 @@ typedef struct { s32 kind; s32 column; } PanelSlot1B748;
 void *SlidePieces_CreateEnd(void *);
 extern void *lbl_1_data_604E0[];
 
-
 extern s32 SlideGroup_IsOver(void *);
 extern s32 *SlidePieces_GetEntry(void *);
 typedef struct {
@@ -138,11 +137,9 @@ extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 extern void Memory_Delete(void*);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -161,14 +158,11 @@ extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 #pragma opt_propagation off
 
-
 #pragma opt_propagation reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -181,10 +175,8 @@ int Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
-
 
 void MenuScreen_Refresh(void *);
 
@@ -205,17 +197,14 @@ void MenuScreen_Refresh(void *);
 
 #pragma optimize_for_size on
 
-
 #pragma optimize_for_size reset
 
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 #pragma pool_data off
 #pragma pool_data on
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
@@ -239,15 +228,12 @@ extern "C" void Picture_SetData(void *, void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -272,15 +258,12 @@ extern "C" void Picture_SetData(void *, void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 extern void Picture_Destroy(void *, s32);
 extern void Pane_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 void Pane_Create(void *);
 void Picture_Create(void *);
-
 
 extern void Screen_AreFilesReady(void);
 extern void Screen_Build(u8 *arg0);
@@ -803,8 +786,6 @@ extern "C" void ScreenBase_HideSheetLayer(void);
 extern "C" void ScreenBase_ShowMainLayers(void);
 extern "C" s32 fn_1_E4DE8(void *);
 extern "C" void Task_Update(s32);
-extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" s32 Input_IsCancelPressed(s32);
 /* While a player's sheet is open, closes it with A or B. */
 extern "C" void Screen_UpdateSheet(VObj230B18 *arg0) {
     Task_Update(fn_1_E4DE8(arg0));
@@ -890,8 +871,6 @@ void Screen_AddLoadedPictureAt(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 fa
 }
 
 extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-extern void SurfBuilder_AddSurf(void *, s32);
-extern void SurfBuilder_AddSurfAt(void *, s32, s16, s16);
 extern void *SurfBuilder_Create(s32);
 /* Adds one fixed picture to a layer of the screen at a given place. */
 void Screen_AddPictureAt(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
@@ -1041,7 +1020,6 @@ void fn_1_2313DC(void *arg0, void *arg1) { fn_1_2313D4((int *)arg0, (int)((char 
 int SlidePieces_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
 extern void SlideGroup_Clear(void *);
-extern void *lbl_1_data_604E0[];
 void *SlidePieces_Destroy(void *, int);
 /* Puts away a group of sliding pieces. */
 void *SlideGroup_Destroy(void *arg0, int arg1) {
@@ -1150,18 +1128,12 @@ typedef struct Unk231790 {
 /* Copies a rectangle. */
 void SlideGroup_CopyBox(Unk231790 *__restrict arg0, Unk231790 *__restrict arg1);
 
-
-extern void Memory_Delete(void *);
-
-
 #pragma dont_inline on
 
 /* Prepares the memory of an entry of the group. */
 void *SlideGroup_CreatePiece(void *arg0);
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -1170,9 +1142,7 @@ void SlidePieces_Add(void *, void *);
 /* Adds a piece at the end of that list. */
 void SlidePieces_Add(void *arg0, void *arg1);
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -1181,7 +1151,6 @@ void SlidePieces_Add(void *arg0, void *arg1);
 /* Empties the group and leaves the pieces where they are. */
 void SlideGroup_Clear(void *arg0);
 #pragma pop
-
 
 /* Starts sliding an element in (mode 1) or out (mode 2) from one of the screen's edges. */
 #pragma push
@@ -1218,7 +1187,6 @@ s32 SlideGroup_HasPiece(s32 arg0, u32 arg1);
 
 /* Lists the parts of a piece that have their own frame, to move the frame with them. */
 void SlideGroup_FindClippedParts(void *arg0);
-
 
 void *lbl_1_data_60410[52] = {
     0, 0, (void *)Screen_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

@@ -1,9 +1,9 @@
 /* Functions from 0x001FCD38 to 0x001FFB94 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 /* a picture and the place where it is drawn */
 typedef struct PictureAt { u32 picture; f32 x; f32 y; } PictureAt;
-
 
 extern void SuccessAbilityList_ShowPage(u8 *);
 #pragma cplusplus on
@@ -32,7 +32,6 @@ extern u8 Player_GetStamina(void *);
 extern u8 Player_GetPitchLevel(void *, int);
 extern u8 Player_GetPitchType(void *, int);
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void AbilityPlate_Show(s32, s32, s32, s32, s32);
 #pragma cplusplus on
 class V1FC75C {
@@ -49,7 +48,6 @@ struct VObj_1FE2B0 {
 
 #pragma cplusplus reset
 
-
 extern int SurfBuilder_Create(int);
 
 extern void SuccessAbilityList_MoveCursor(void *, s32);
@@ -62,7 +60,6 @@ extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern s16 *Layout_GetPlace(s32, s32);
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(s32, s32);
-
 
 #include "item_data.h"
 extern s32 SuccessStatusPanel_AddBonus(s8 *obj, s32 idx, s32 a, s32 b, s32 c);
@@ -99,7 +96,6 @@ extern void SuccessAbilityList_DrawOtherPage(void *);
 extern void SuccessAbilityList_DrawFieldingPage(void *);
 extern void SuccessAbilityList_DrawPitchingPage(void *);
 extern void SuccessAbilityList_DrawBattingPage(u8 *arg0);
-extern void SuccessAbilityList_MoveCursor(void *, s32);
 extern void SuccessStatusPanel_SetView(void *, s32);
 extern void *SuccessStatusPanel_Get(void);
 extern void Picture_SetPalettes(void *, void *);
@@ -108,8 +104,6 @@ extern f32 Math_SinFloat(f32);
 extern f32 lbl_1_data_54070[];
 extern f32 lbl_1_data_54088[];
 extern PictureAt lbl_1_data_540A0[64];
-extern void SuccessWindow_DrawPictureList(void *, s32, s32, void *);
-extern u8 SuccessParam_GetTopSpeedMph(void *arg0, u8 *arg1);
 #pragma cplusplus on
 struct Unk1FEB54 {
     virtual void vf08();
@@ -127,9 +121,6 @@ extern u8 Player_GetBattingSide(void *);
 extern s32 Text_GetAbilityHelp(u8, u8);
 void SuccessAbilityList_DrawHittingZone(u8 *, s32);
 void SuccessAbilityList_DrawBattingPlates(u8 *);
-
-
-
 
 #pragma dont_inline on
 
@@ -164,12 +155,9 @@ extern "C" s32 SuccessTabButtons_Remove(...);
 
 #pragma dont_inline reset
 
-
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 
@@ -181,28 +169,21 @@ extern "C" s32 SuccessTabButtons_Remove(...);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 extern void SuccessAbilityList_Build(void *);
 extern u32 SuccessAbilityList_Slide(void *, int);
@@ -212,26 +193,18 @@ extern void SuccessAbilityList_Init(void *);
 
 extern u32 SuccessAbilityList_Slide(void*, int);
 
-
 extern void SuccessAbilityList_DestroyParts(void *);
-
 
 #pragma dont_inline reset
 
-
-void* SuccessStatusPanel_Get(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-extern u8 Player_GetMainPosition(void *);
 
 #pragma cplusplus on
 extern "C" void SuccessStatusPanel_Refresh(void *);
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -249,13 +222,10 @@ extern "C" void SuccessWindow_SetHelpBox(void *, void *, void *, s32, s32, s32);
 
 #pragma dont_inline on
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
-
 
 extern "C" {
 s32 lbl_1_data_53B48[2][6] = {
@@ -512,7 +482,6 @@ void SuccessStatusPanel_DrawBatting(void *arg0) {
     SuccessStatusPanel_DrawNumber(p, 7, p->x1B9, 0x5F, 0x18B, 0x195, p->x1E6);
     SuccessStatusPanel_DrawNumber(p, 8, p->x1BB, 0x5F, 0x1C7, 0x195, p->x1E7);
 }
-
 
 /* Adds the gear bonus to an ability within its limits. */
 extern "C" s32 SuccessStatusPanel_AddBonus(s8 *obj, s32 idx, s32 a, s32 b, s32 c) {
@@ -816,7 +785,6 @@ void SuccessAbilityList_Init(void *arg0) {
     p->x239 = 0;
 }
 
-
 #pragma cplusplus on
 /* Deletes the windows, plates and texts of the page of abilities. */
 extern "C" void SuccessAbilityList_DestroyParts(void *arg0) {
@@ -963,7 +931,6 @@ const u8 lbl_1_rodata_18824[182] = {
     252, 1, 15, 1, 0, 0, 4, 255, 255
 };
 
-
 /* Slides the page of abilities in or out sideways. */
 extern "C" u32 SuccessAbilityList_Slide(void *arg0, int arg1) {
     s32 r;
@@ -983,7 +950,6 @@ extern "C" u32 SuccessAbilityList_Slide(void *arg0, int arg1) {
     return r != 0;
 }
 
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void *AbilityPlate_New(void *);
 extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern "C" void *CursorFrame_New(void *, s32);
@@ -1155,7 +1121,6 @@ extern "C" void SuccessAbilityList_ShowPage(u8 *arg0) {
     }
 }
 #pragma cplusplus reset
-
 
 extern "C" void AbilityPlate_Show(s32, s32, s32, s32, s32);
 /* Shows an ability plate at its place. */
@@ -1535,7 +1500,6 @@ void SuccessAbilityList_DrawBattingPlates(u8 *arg0) {
         SuccessAbilityList_ShowLayer(p, 5);
     }
 }
-
 
 extern s32 Traits_HasOppositeField(void *);
 /* Tells whether the player is good at hitting to the opposite field. */

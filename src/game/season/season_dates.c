@@ -5,39 +5,6 @@
 #include "pair.h"
 /* Layout ids (file 0x714) of the gauge set up by BracketSegment_PlaceFirst and BracketSegment_Place: start/end pairs, then positions per kind. */
 extern s32 lbl_1_data_150528[2] ;
-extern s32 lbl_1_data_150530[2] ;
-extern s32 lbl_1_data_150538[2] ;
-extern s32 *lbl_1_data_150540[2] ;
-extern s32 lbl_1_data_150548[2] ;
-extern s32 lbl_1_data_150550[2] ;
-extern s32 *lbl_1_data_150558[2] ;
-extern s32 lbl_1_data_150560[4] ;
-extern s32 lbl_1_data_150570[8] ;
-extern s32 lbl_1_data_150590[2] ;
-extern s32 lbl_1_data_150598[2] ;
-extern s32 lbl_1_data_1505A0[2] ;
-s32 AwardScore_CalcRookie(void *arg0, void *arg1);
-typedef struct VObj5D4EDC { struct { void *a; void *b; void *c; void *d; void *e; void *f; void *g; void *h; void *i; void *j; void *k; void *l; s32 *(*vf30)(void *, s32); s32 *(*vf34)(void *, s32); s32 *(*vf38)(void *, s32); } *vt; } VObj5D4EDC;
-#pragma cplusplus on
-class Obj5DC3EC { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(s32); virtual void vf40(s32);
-};
-#pragma cplusplus reset
-extern s32 lbl_1_data_151348[4];
-extern void Screen_AddTitle(void *, s32, s32);
-extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void Pane_SetPos(void *, void *);
-extern void *StandingsHeading_New(void);
-extern void *StandingsTable_New(void *, void *);
-extern void SeasonScreen_RegisterDisplayPicture(void *, void *, s32);
-s32 Season_GetUserDivision(void);
-s32 Season_GetUserLeague(void);
-#pragma cplusplus on
-extern "C" void LeagueStandingsMenu_ShowTabHeading(void *);
-extern "C" void LeagueStandingsMenu_FillTable(void *);
-#pragma cplusplus reset
 /* Draft class generation (Draft_CreateProspects): what PlayerGenerator_CreatePlayer makes a prospect from. */
 typedef struct DraftGen {
     int a;
@@ -48,114 +15,11 @@ typedef struct DraftGen {
     unsigned char r;
     unsigned char one;
 } DraftGen;
-extern unsigned char sRatio5E10F4[];
-unsigned char Draft_GetProspectPosition(int unused, int mode, int a, unsigned int b);
-s32 Draft_CalcGroupSize(void *arg0, s32 arg1, f32 arg2);
-s32 MonthlyAward_GetAverage(void *);
-extern s32 LeagueBests_GetValue(s32, s32);
-extern s32 PerformanceScore_CalcPoints(s32, s32, s32, s32);
 #pragma cplusplus on
-struct Obj5E35C8 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void *vf10();
-};
-#pragma cplusplus reset
-typedef struct VObj5D9BFC { struct { void *a; void *b; void *c; void *d; void *e; void *f; s32 (*vf18)(void *, u16); } *vt; } VObj5D9BFC;
-extern void PlayerList_SortByKey(void *, s32, s32);
-extern void *lbl_1_bss_206B0[];
-extern s32 gPostseasonMvpFigures[12];
-typedef struct S5D09B8A { s32 w[0x6B7]; } S5D09B8A;
-typedef struct S5D09B8B { s32 w[0x557]; } S5D09B8B;
-typedef struct S5D09B8C { S5D09B8A buf; S5D09B8B obj; } S5D09B8C;
-#pragma cplusplus on
-struct CObj5CBC04 { virtual void *vf08(); virtual void vf0C(); };
-struct CObj5D9BFC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual s32 vf18(u16); };
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-struct CObj5D1410 { virtual void vf08(); virtual void vf0C(); };
 struct CObj53EA30 { virtual void vf08(); virtual void vf0C(); virtual s32 vf10(s32); virtual s32 vf14(u16); };
-struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 #pragma cplusplus reset
-typedef struct { s32 a; s32 b; } Unk5E30Entry;
-extern void SeasonScreen_Init(void *);
-typedef struct VObj5D1410 { struct { void *a; void *b; void (*vf08)(void *); void (*vf0C)(void *); } *vt; } VObj5D1410;
-extern void PlayerSearch_FillFromTeam(void *, s32, s32, s32, s32, s32);
-extern void PlayerSearch_RemoveCandidate(void *, int);
-extern void PlayerRanking_SortByStat(void *, s32, s32, s32);
-extern s32 PlayerRanking_GetScore(void *, s32);
-extern void *PlayerSearch_CreateFiltered(void *);
-extern void PlayerSearch_ClearFilters(void *);
-extern u32 PlayerSearch_ApplyFiltered(void *);
-extern void *PlayerSearch_DestroyFiltered(void *, int);
-extern s16 AwardScore_CalcReliever(u16, s32);
-extern void Awards_Give(s32, u16);
-extern void PlayerList_FillFromTeam(void *, s32, s32, s32, s32, s32);
-extern int PlayerRanking_Create();
-extern void PlayerRanking_CopyPlayers(void *, s32);
-extern s32 PlayerSearch_GetResultList(void *);
-extern int PlayerRanking_SetScore();
-extern int PlayerRanking_SortByScore();
-extern void *PlayerRanking_Destroy(void *, int);
 typedef struct { u32 a, b, c; } Pmf5C9D58;
-typedef struct VtC5C9D58 { void *f[15]; void (*v3C)(void *); } VtC5C9D58;
-typedef struct VObj { struct { void *a; void *b; void (*dtor)(struct VObj *, s32); } *vt; } VObj;
-extern void *AllStarVotesPanel_Create(void *, void *, void *);
-extern void PlayerRowHolder_Destroy();
-extern void NumberTextHolder_Destroy();
-extern void PanelHolder_Destroy();
-extern void ComposedPictureHolder_Destroy();
-extern void Picture_Destroy();
-extern void *Draft_Create(void *);
-void Draft_Prepare(void *);
-extern u8 lbl_1_data_151150[248];
-extern void ShortBag_Clear(void *);
-extern int Postseason_GetChampion(void);
-extern void LeagueBests_Init(void *);
-struct Obj5C7114;
-extern void RosterWork_ListByDraftOrder(struct Obj5C7114 *);
-extern void RosterWork_ListShuffled(struct Obj5C7114 *);
-extern s32 Season_GetCalendar(void);
-extern u32 fn_1_5D9AE0(void *);
-extern s32 fn_1_5D9AE8(void *);
-extern void LeagueBests_Clear(void *);
-extern s32 LastSeason_GetManager(void);
-extern void AllStarPicker_AddElected();
-extern void AllStar_ClearVotes(void);
-extern void LeagueBests_Fill(void *, u32);
-extern void MonthlyAward_PickPlayers(void *, int);
-extern void fn_1_5D0920(void);
-extern int OfferRowList_AddBlock(void *);
-extern void RosterWork_PlanPostseason(void *);
-extern void RosterWork_PlanSeries(void *, int);
-extern u32 next5D3ED8_1[3];
-extern void Postseason_FillClubBests(void *, int);
-extern void Postseason_PickClubMvp(void *, int);
-extern s32 lbl_1_data_150420;
-extern s32 lbl_1_data_150424;
-extern s32 LastSeason_GetHomeRuns(void *);
-extern s32 LastSeason_GetRunsBattedIn(void *);
-extern u32 Player_GetSeasonHomeRuns(void *);
-extern u32 Player_GetSeasonRunsBattedIn(void *);
-extern s32 Contract_GradeIncrease(u32, u32, s32, s32);
-extern void *SeasonMessage_GetQueue(void);
-extern void *MessageQueue_GetFirstId(void);
-extern s32 MessageQueue_GetFirstKind(void);
-extern void SpeechWindows_Open(void *, void *, s32, s32);
-extern s32 SpeechWindows_MustLeave(void *);
-extern s32 SpeechWindows_IsEmpty(void *);
-extern void MessageQueue_RemoveFirst(void);
-typedef struct VtblDtor5DAC68 { void *p0, *p4; void (*vf08)(void *, s32); } VtblDtor5DAC68;
-typedef struct Slot5DAC68 { VtblDtor5DAC68 *vtbl; } Slot5DAC68;
-extern void *TalkLog_Get(void);
-extern void TalkLog_ClearWindow(void *);
-extern void TalkLog_SetActive(void *, s32);
-extern void Screen_Update(void *);
 #pragma cplusplus on
-struct DCF0Obj {
-    virtual void vf08(int);
-    DCF0Obj *next;
-    DCF0Obj *prev;
-};
 struct Obj5DAE4C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -186,7 +50,6 @@ struct Obj5DAE4C {
     char pad4[0x2B94]; void *m2B98; void *m2B9C; void *m2BA0; void *m2BA4; s32 m2BA8; void *m2BAC; void *m2BB0; void *m2BB4;
 };
 typedef void (Obj5DAE4C::*Obj5DAE4CFn)();
-extern Obj5DAE4CFn lbl_1_data_150E48[];
 struct Obj5D5060 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -203,300 +66,26 @@ struct Obj5D4DD4 {
 };
 extern "C" s32 Season_GetLastSpringDay(void);
 #pragma cplusplus reset
-extern s32 Player_IsSeasonBattingQualified(void *);
-extern s32 LastSeason_GetAtBats(void *);
-extern s32 LastSeason_GetHits(void *);
-extern u32 Player_GetSeasonHits(void *);
-extern void Quad_Create(void *);
-#pragma cplusplus on
-class VObj5E0E98 { public: virtual s32 vf08(); };
-class VObj5DAC68 { public: virtual void vf08(s32); };
-class VObj5DB024 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual s32 vf20(); virtual s32 vf24(); };
-struct Unk5E2F60;
-extern "C" void fn_1_5E3538(struct Unk5E2F60 *);
-extern "C" void MessageQueue_Clear(void);
-class Obj5DB024 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104();
-    virtual void vf108(); virtual s32 vf10C(); virtual void vf110(); virtual void vf114();
-    virtual void vf118(); virtual void vf11C(); virtual void vf120(); virtual void vf124();
-    virtual void vf128(); virtual void vf12C(); virtual void vf130(); virtual void vf134();
-    virtual void vf138(); virtual void vf13C(); virtual void vf140(); virtual void vf144();
-    virtual void vf148(); virtual void vf14C(); virtual void vf150(); virtual void vf154();
-    virtual void vf158(); virtual void vf15C(); virtual void vf160(); virtual void vf164();
-    virtual void vf168(); virtual void vf16C(); virtual void vf170(); virtual void vf174();
-    virtual void vf178(); virtual void vf17C(); virtual void vf180(); virtual void vf184();
-    virtual void vf188(); virtual void vf18C(); virtual void vf190(); virtual void vf194();
-    virtual void vf198(); virtual void vf19C(); virtual void vf1A0();
-    char pad4[0x2BA0]; VObj5DB024 *m2BA4; s32 m2BA8; void *m2BAC; void *m2BB0;
-};
-#pragma cplusplus reset
-extern u8 lbl_1_data_151EC0[];
-typedef struct Vec12_5E0B14 { s32 a, b, c; } Vec12_5E0B14;
-extern void PlayerGenerator_Free(void *);
-#pragma cplusplus on
-class Obj5E0898 { public: virtual ~Obj5E0898(); };
-#pragma cplusplus reset
-extern void *PostseasonResultBanner_Create(void *);
-extern u8 lbl_1_data_150830[];
-extern u32 lbl_1_data_15085C[];
-extern f32 lbl_1_rodata_3D2F8;
 #pragma cplusplus on
 class VObj5D1604 { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(s32, s32);
 };
-class VObj5D1914 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
-#pragma cplusplus reset
-extern void Quad_Destroy(void *, s32);
-#pragma cplusplus on
-class VDel5D1730 { public: virtual void vf08(s32); };
-#pragma cplusplus reset
-extern void *Script_GetWindow(void);
-extern void BracketPiece_SetLit(void *, void *);
-extern s32 FreeAgentMap_GetCount(void *);
-extern void FreeAgentMap_Clear(void *);
-extern void FreeAgentMap_Insert(void *, void *, void *, void *);
-extern void RosterRowIter_Copy(void *, void *);
-extern void *RosterRowIter_Get();
-extern void RosterRowIter_Next(s32 *);
-extern int RosterRowIter_AreDifferent();
-extern void FreeAgentMap_Begin(int *, void *);
-extern void FreeAgentMap_End(int *, void *);
-extern int FreeAgentMapIter_AreDifferent(void *, void *);
-extern int *FreeAgentMapIter_Next(int *);
-extern int FreeAgentMapIter_GetNode(int *);
-#pragma cplusplus on
-class Cls5E53C8 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C();
-    virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C();
-    virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC();
-    virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4(); virtual void vfD8(); virtual void vfDC();
-    virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104(); virtual void vf108(); virtual void vf10C();
-    virtual void vf110(); virtual void vf114(); virtual void vf118(); virtual void vf11C(); virtual void vf120(); virtual void vf124();
-    virtual void vf128(s32); virtual void vf12C(); virtual void vf130(); virtual void vf134(); virtual void vf138(); virtual void vf13C();
-    virtual void vf140(); virtual void vf144(); virtual void vf148(); virtual void vf14C(); virtual void vf150(); virtual void vf154();
-    virtual void vf158(); virtual void vf15C(); virtual void vf160();
-};
-#pragma cplusplus reset
-extern s32 Script_GetArg(void *, s32);
-extern void Sound_PlayMusic(void *, s32, s32);
-extern void TextWindow_SetWaiting(void *, int);
-extern void TextWindow_SetSpeed(void *, int);
-extern void TextWindow_SetWaitMarkEnabled(void *, int);
-extern void Script_SkipCommand(void *);
-extern void Script_SetWaiting(void *, int);
-#pragma cplusplus on
-class Cls5E54C4 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C();
-    virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C();
-    virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC();
-    virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4(); virtual void vfD8(); virtual void vfDC();
-    virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC(); virtual void vfF0(s32, s32); virtual void vfF4(s32, s32);
-    virtual void vfF8(s32, s32); virtual void vfFC(); virtual void vf100(); virtual void vf104(); virtual void vf108(); virtual void vf10C();
-    virtual void vf110(s32, s32); virtual void vf114(s32, s32); virtual void vf118(); virtual void vf11C(); virtual void vf120(); virtual void vf124();
-    virtual void vf128(); virtual void vf12C(); virtual void vf130(); virtual void vf134(); virtual void vf138(s32); virtual void vf13C(s32, s32);
-};
-#pragma cplusplus reset
-extern void Script_StartTimer(void *, f32);
-typedef struct { u16 v[49]; } Tbl5E4B94;
-extern Tbl5E4B94 lbl_1_rodata_3D838;
-#pragma cplusplus on
-class VObj5E4C78 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC(); virtual void vf100(int);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj5E50D0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104();
-    virtual void vf108(); virtual void vf10C(); virtual void vf110(); virtual void vf114();
-    virtual void vf118(); virtual void vf11C(); virtual void vf120(f32, void *); virtual void vf124(f32, void *);
-};
-#pragma cplusplus reset
-extern u8 lbl_1_bss_206C0[];
-extern void Script_SetWaiting(void *, int);
-extern f32 lbl_1_rodata_3D8A4;
-typedef struct { u16 v[3]; } Tbl5E4C14;
-extern Tbl5E4C14 lbl_1_rodata_3D89C;
-extern s32 TextWindow_GetState(void);
-extern s32 Script_GetCommand(void *);
-extern void Script_Advance(void *, int);
-extern u8 gScriptCommands[];
-extern void Script_ReadCommand(void *);
-void Script_SkipCommand(void *arg0);
-extern void *lbl_1_data_152034[];
-void *InsertList_Create(void *);
-extern void *lbl_1_data_152034[];
-typedef struct { void *f00, *f04, *f08, *f0C, *f10, *f14, *f18, *f1C; void *(*f20)(void *, void *); } Vt5D9854;
-#pragma cplusplus on
-class Obj5D9854 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void *vf20(s32);
-};
 #pragma cplusplus reset
 extern s32 Season_CalcOffsetDate(s32, s32);
-extern void fn_1_63AB90();
-extern void *fn_1_63AB9C(void);
-extern s32 ModeData_GetPlayerIndex(void *, void *);
-extern s32 ModeData_GetSourceIndex(void *, void *);
-extern u8 *ModeData_GetFileLastSeasonStats(void *);
-extern void *memcpy(void *, const void *, u32);
-extern u8 *ModeData_GetDefaultContracts(void);
-extern u8 *ModeData_GetFileCareerStats(void);
-extern u16 gSeasonFirstPlayerId;
-extern s32 Roster_CountPlayers(void *);
-extern u32 fn_1_107A00(void *, s32, s32);
-extern int PlayerTable_IsPitcher(void *);
-int OfferRowList_Add(void *, void *);
-extern f32 Node_GetAlpha(void *);
-extern void Node_SetAlphaTree(void *, f32);
-extern void PostseasonResultBanner_SetStatus(void *, s32);
-extern void PostseasonResultBanner_SetStep(void *, s32);
-extern f32 lbl_1_rodata_3D2F8;
-extern f32 lbl_1_rodata_3D2FC;
-extern f32 lbl_1_rodata_3D300;
-void *FreeAgentNode_SetPair(u16 *arg0, const u16 *arg1, s32 arg2);
-void *Season_GetMode(void);
-extern s32 Player_IsMoveLocked(void *);
-extern s32 Team_GetLeague(s32);
-u32 Player_GetSeasonAtBats(void *);
-unsigned int Player_GetTeamGamesPlayed(void* arg0);
-s32 PageArrows_GetIndex(void *);
-void StandingsTable_Fill();
-u32 Player_GetSeasonDoublePlays(void *);
-u32 Player_GetSeasonWalks(void *);
-u32 Player_GetSeasonBatterStrikeouts(void *);
-u32 Player_GetSeasonSteals(void *);
-u8 Contract_LimitGrade(u8, u8, u8);
-u32 Player_GetSeasonDoubles(void *);
-s32 Contract_LimitSignedGrade(s32, s32, s32);
-extern s32 AllStarPositionList_GetCount();
 extern s32 Season_IsEventDay(s32, s32, u32);
-extern void AllStarPicker_FillPool(void *, s32, s32);
-extern u32 AllStarPicker_PickPitchers(void *, s32, s32, u32);
-s32 *AllStarPositionStore_GetAt(void *, u32);
-extern u8 lbl_1_data_14FAA0[];
-extern void Script_Update(void);
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
-extern void Fade_SetOpacity(f32);
-extern void fn_1_5E69E0(void *);
-extern const f32 lbl_1_rodata_3D830;
-extern const f32 lbl_1_rodata_3D834;
 typedef struct { u8 d[0x2370]; } Obj5CB9E0Body;
-typedef struct { void *vt; u8 a; u8 b; u8 pad[2]; Obj5CB9E0Body body; } Obj5CB9E0;
 typedef struct { u8 a; u8 b; u8 pad[2]; Obj5CB9E0Body body; } Obj5CB9E0Data;
 static inline void copyData5CB9E0(Obj5CB9E0Data *dst, const Obj5CB9E0Data *src) {
     dst->a = src->a;
     dst->b = src->b;
     dst->body = src->body;
 }
-extern u32 lbl_1_rodata_3D1F0[12];
 s32 Season_GetYearIndex(void);
-int AllStar_GetHostLeague(s32);
-void AllStarPositionList_Push(void *, void *);
-void AllStarPicker_PickReserveFielders(void *, s32);
-void AllStarPicker_PickPitchingStaff(void *, s32);
-void AllStar_CountPlayers(s32);
-typedef struct { s32 a, b, c; } Unk1507F4;
-extern Unk1507F4 lbl_1_data_1507F4[];
-void PostseasonResultBanner_SetStepFunc(void *, Unk1507F4 *);
-void PostseasonResultBanner_Build(void *);
-extern u8 lbl_1_data_150AB0[16];
 extern s32 lbl_1_bss_2096C;
 extern const s32 lbl_1_rodata_3D398[];
 extern const u32 lbl_1_rodata_3D378[];
 #pragma cplusplus on
-class VObj_5D85D0 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28(s32);
-};
-class VObj_5D8664 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    VObj_5D85D0 *m4;
-};
 extern "C" s32 Season_GetNextDay(void *, u32);
 extern "C" void Season_SetToday(s32);
 class VObj_5D8524 {
@@ -515,287 +104,18 @@ public:
     virtual s32 *vf34(s32);
 };
 #pragma cplusplus reset
-typedef struct { void **vtable; } VObj_5D0190;
-#pragma cplusplus on
-class VCls_5D0190 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual s32 vf24(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class Cls5D1A28 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-class Cls5C9A74 {
-public:
-    virtual void vf08(int);
-};
-class Cls5C9B70 {
-public:
-    virtual ~Cls5C9B70();
-};
-#pragma cplusplus reset
-extern u8 lbl_1_data_150518[12];
-extern s32 lbl_1_data_151448[4];
-void Math_ClearVec4(void *);
-#pragma cplusplus on
-class Obj5DCA60 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void *vfF0(); virtual void *vfF4(void *, s32);
-};
-extern "C" void Math_CopyVec4_F118(void *, void *);
-extern "C" void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
-extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void BracketMenu_ShowRoundPicture(void *);
-extern "C" void BracketScreen_AddSimulatorMarks(void *, void *);
-extern "C" void BracketScreen_ShowWholeBracket(void *);
-extern "C" s32 lbl_1_data_151458[2];
-#pragma cplusplus reset
-s32 Postseason_GetRound(void);
-s32 Postseason_IsSeriesClosed(s32);
-void Picture_Load(void *, s32, s32);
-s32 *TodayParkChunk_GetAt(void *, u32);
-void TodayParkEntry_Clear(void *);
-s32 *TodayParkStore_GetAt(void *, u32);
-int TodayParkStore_GetCount(int *);
-u32 TodayParkList_GetCount(void *);
-void TodayParksPanel_ShowCurrent(void *);
-#pragma cplusplus on
-class VObj5C9930 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void vf14(); virtual void vf18(); virtual int vf1C(); };
-class Cls5D928C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(int, int); };
-class Cls5D92B0 { public: virtual void vf08(); virtual void vf0C(s32); };
-class Cls5E4670 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C();
-    virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C();
-    virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC();
-    virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4(); virtual void vfD8(); virtual void vfDC();
-    virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104(); virtual void vf108(); virtual void vf10C();
-    virtual void vf110(); virtual void vf114(); virtual void vf118(); virtual void vf11C(); virtual void vf120(); virtual void vf124();
-    virtual void vf128(); virtual void vf12C(); virtual void vf130(); virtual void vf134(); virtual void vf138(); virtual void vf13C();
-    virtual void vf140(); virtual void vf144(); virtual void vf148(); virtual int vf14C(); virtual int vf150(); virtual int vf154();
-};
-class Cls5E4600 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C();
-    virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C();
-    virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC();
-    virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4(); virtual void vfD8(); virtual void vfDC();
-    virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104(); virtual void vf108(); virtual void vf10C();
-    virtual void vf110(); virtual void vf114(); virtual void vf118(); virtual void vf11C(); virtual void vf120(); virtual void vf124();
-    virtual void vf128(); virtual void vf12C(); virtual void vf130(); virtual void vf134(); virtual void vf138(); virtual void vf13C();
-    virtual void vf140(); virtual void vf144(); virtual void vf148(); virtual void vf14C(); virtual void vf150(); virtual void vf154();
-          virtual void vf158(); virtual int vf15C(); virtual void vf160(); virtual void vf164();
-};
-class Cls5E4ECC { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C();
-    virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C();
-    virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC();
-    virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4(); virtual void vfD8(); virtual void vfDC();
-    virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104(); virtual void vf108(); virtual void vf10C();
-    virtual void vf110(); virtual void vf114(); virtual void vf118(s32);
-    virtual void vf11C(); virtual void vf120(); virtual void vf124(); virtual void vf128(); virtual void vf12C(s32); virtual void vf130();
-};
-class Cls5E4CC0 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C();
-    virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C();
-    virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC();
-    virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4(); virtual void vfD8(); virtual void vfDC();
-    virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC(s32); virtual void vf100(); virtual void vf104(s32); virtual void vf108(); virtual void vf10C(s32);
-    virtual void vf110(); virtual void vf114(); virtual void vf118(); virtual void vf11C(s32); virtual void vf120(); virtual void vf124();
-    virtual void vf128(); virtual void vf12C(); virtual void vf130(); virtual void vf134(); virtual void vf138(); virtual void vf13C();
-    virtual void vf140(); virtual void vf144(); virtual void vf148(); virtual void vf14C(); virtual void vf150(); virtual void vf154();
-    virtual void vf158(); virtual void vf15C(); virtual void vf160(); virtual void vf164(); virtual void vf168(); virtual void vf16C();
-    virtual s32 vf170(s32);
-};
-extern "C" s32 SpeechFiles_AreLoaded(void *);
-extern "C" void SpeechFiles_Request(void *, s32);
-extern "C" void SpeechFiles_FreeOldest(void *);
-extern "C" void Script_Destroy(void *, s32);
-extern "C" void CardEntryList_Destroy(void *, s32);
-extern "C" void ListCursor_Destroy(void *, s32);
-class Cls5E4A04 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual int vf38();
-};
-#pragma cplusplus reset
-typedef struct {
-    void **vtable;
-    void **unk4;
-} Obj5C25EC;
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
-typedef struct { s32 a, b; f32 c; u8 d, e, f; } Tail5D3C20;
 static inline void fn_1_5D454C_set(fn_1_1B812C_vec *dst, fn_1_1B812C_vec *src) { *dst = *src; }
-extern u8 lbl_1_data_1508C0[16];
-extern u8 lbl_1_data_1509F0[104];
-extern fn_1_1B812C_vec next5D3C20_1;
-extern f32 lbl_1_rodata_3D348;
 extern void Memory_Delete(void *);
-extern void RosterRow_Create(void *);
-extern void UpdateTask_Create(void *);
-extern void TeamIdList_Create(void *);
-extern void TeamIdListIter_Init(void *);
-typedef struct Node5CBE84 Node5CBE84;
-struct Node5CBE84 {
-    u8 pad[0x50];
-    s32 unk50;
-    Node5CBE84 *unk54;
-    Node5CBE84 *unk58;
-    Node5CBE84 *unk5C;
-};
-typedef struct {
-    Node5CBE84 *root;
-    s32 unk4;
-    s32 cmp;
-} Tree5CC1A0;
-typedef struct { void **vtable; } Obj5CBB68;
-typedef struct { void *a, *b; void *(*f2)(void *); void (*f3)(void *); } VT5CBB68;
-typedef struct { VT5CBB68 *vt; } Sub5CBB68;
-typedef struct { u8 pad[0x5d44]; Sub5CBB68 sub; } Big5CBB68;
-extern u8 lbl_1_data_150644[12];
-void PlayerSearch_SetPositionFilter(void *, int);
-void *RosterPlan_PickFromList(void *, void *, int, void *, int);
-void FreeAgentTree_Init(void *);
-void FreeAgentMap_Clear(void *);
-s32 FreeAgentTree_Destroy(s32, int);
 
-extern u8 lbl_1_data_151DA0[];
-extern unsigned int lbl_1_data_152058[4];
-extern unsigned int lbl_1_data_152068[6];
-extern unsigned char lbl_1_data_152080[];
-extern void IdList_Create(void *);
-extern u8 lbl_1_data_151F20[32];
-extern u8 lbl_1_data_151EF8[12];
-extern u8 lbl_1_data_151F4C[12];
-extern u8 lbl_1_data_151F98[96];
-extern u8 lbl_1_data_151F40[12];
-void *LevelTask_Init(void *);
-void IdListIter_InitNull(void *);
-void InsertListNodeBase_Init(void *);
-void InsertEntry_Init(void *);
-void InsertList_Clear(void *);
-void InsertListNode_Free(void *);
-s32 InsertListNode_Destroy(s32, int);
-extern void Memory_Delete(void *);
-extern u32 *TeamIdStore_GetAt(void *, int);
-extern u32 TeamIdList_GetCount(void *);
-extern const f32 lbl_1_rodata_3D360;
-extern f32 lbl_1_rodata_3D370;
-extern u32 Engine_GetTick(void);
-extern u8 *gGraphics;
-extern f32 lbl_1_rodata_3D350;
-extern const f32 lbl_1_rodata_3D34C;
-extern u8 lbl_1_data_150A58[16];
 static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
     return (a > b) ? b : a;
 }
-extern void *Season_GetOptions(void);
-extern void *Screen_GetLayer(void *, int);
-extern void *SeasonPicture_New(void *, void *);
-extern void *Season_GetUserTeam(void);
-extern int OfferRowList_GetCount(int *);
-extern s32 PlayerOffers_RateUserOffer();
-extern void *Season_GetClubId(s32);
-extern s32 fn_1_5BEDF0(void *);
-extern s32 Postseason_WonDivision(s32, s32, s32);
-extern s32 Postseason_WonPennant(s32, s32);
-extern int Postseason_IsChampion(int);
-extern void Team_GetLeagueAndDivision(u32, s32 *, s32 *);
 extern const u8 lbl_1_rodata_3D108[8]; /* 90, 95, 100, 105, 110 */
 extern const u8 lbl_1_rodata_3D110[6]; /* 110, 105, 100, 95, 90 */
 extern s32 Player_GetTeam(s32);
-extern void OfferRowList_Push(void *, void *);
-extern void Contract_SetYears(s32, u8);
-extern void Contract_SetSalary(s32, u16);
-extern void SeasonPicture_SetKind(void *, void *, void *);
-extern void SeasonPicture_SetVisible(void *, int);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
-extern u32 SeasonOptionBits_IsDraftOn(u32 *);
-extern u32 SeasonOptionBits_AreFreeAgentsOn(u32 *);
-extern s32 Season_PickDayEvent(void *);
-extern void *SeasonScreen_FinishWithSound(void *, int, u32);
-extern void *SeasonPicture_GetFile(void *);
-extern void Scene_AddFile(void *, void *);
-extern u8 lbl_1_rodata_3D4E0[24];
-extern void *fn_1_E4D1C(void *);
-extern void fn_1_E4D14(void *, int);
-extern void fn_1_16070(void *, int);
-extern void fn_1_CC7C8(void *, int);
-extern void SeasonScreen_Build(void *);
-extern void *SeasonCelebration_New(void *);
-extern void SeasonCelebration_StepLoadPark(void);
-extern void *SeasonCelebrationScreen_Create(void *);
-extern void FrameBudget_Start(void *);
-extern void FrameBudget_Measure(void *);
-extern float FrameBudget_GetSpent(u8 *);
-extern int FrameBudget_IsSpent(void *);
-extern int RosterWork_IsBusy(void *);
 #pragma cplusplus on
-class Obj5E0628 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
 class Obj5D3D7C;
 typedef void (Obj5D3D7C::*Obj5D3D7CFn)();
 class Obj5D3D7C {
@@ -817,7 +137,6 @@ public:
     virtual void vf34();
     virtual u32 *vf38();
 };
-extern "C" s32 Script_GetBankText(void *, s32);
 /* When a day off falls: the nth such weekday of a month. */
 typedef struct DayRule5D5890 { s32 month; s32 week; s32 weekday; } DayRule5D5890;
 /* A day counted from one of those: so many days and weeks later, then moved to a weekday (7 for any). */
@@ -831,27 +150,6 @@ public:
     virtual u32 *vf34();
     virtual u32 *vf38();
 };
-class Obj5DA610 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0();
-    virtual s32 vfF4(); virtual void vfF8();
-};
-extern "C" void *AllStarHeaderHolder_Get(void *);
-extern "C" void AllStarHeader_ShowVoteStage(void *, s32);
 extern "C" s32 Season_IsRegularSeason(Obj5D64D4 *);
 extern "C" s32 Season_IsOffSeason(Obj5D64D4 *);
 extern "C" int Season_IsTiebreakerTime(Obj5D64D4 *);
@@ -860,266 +158,17 @@ extern "C" int Season_IsChampionshipTime(Obj5D64D4 *);
 extern "C" int Season_IsPostseason(Obj5D64D4 *);
 #pragma cplusplus reset
 
-extern void *Memory_New(s32);
-#pragma cplusplus on
-class Obj5C7278 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-};
-#pragma cplusplus reset
-typedef struct Obj5C7114 {
-    u8 pad0[0x38];
-    fn_1_1B812C_vec vec38;
-    u8 list44[0x120];
-    u8 teamIter[8];
-    u8 running;
-} Obj5C7114;
-
-#pragma cplusplus on
-class Obj5DD5F0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104();
-    virtual void vf108(); virtual void vf10C(); virtual void vf110(); virtual void vf114();
-    virtual s32 vf118();
-};
-#pragma cplusplus reset
-typedef struct { s32 a, b, c; } Unk5DD540_vec;
-extern Unk5DD540_vec lbl_1_data_1517F8;
-extern Unk5DD540_vec lbl_1_data_1516C0;
-extern Unk5DD540_vec lbl_1_data_1516CC;
-extern Unk5DD540_vec lbl_1_data_1516E4;
-extern Unk5DD540_vec lbl_1_data_1517C8;
-typedef struct {
-    u8 pad0[0x2CCC];
-    Unk5DD540_vec vec;
-    u8 pad1[0x2CEC - 0x2CCC - 12];
-    s32 unk2CEC;
-    u8 unk2CF0[1];
-} Unk5DDD88_Obj;
-extern Unk5DD540_vec lbl_1_data_1517B0;
-extern Unk5DD540_vec lbl_1_data_1517BC;
-extern void SkipMessageWindow_SetText(s32, s32);
-extern void Window_StartOpening(s32);
-extern s32 *IntListIter_Get(void **);
-extern int IntList_PopBack(void *);
-extern int IntList_IsEmpty(void *);
-extern void IntList_Last(void *, void *);
-void IntListIter_Set(void *, s32, s32);
-int IntList_RemoveLast(void *);
-s32 *IntList_GetAt(void *, u32);
-extern Unk5DD540_vec lbl_1_data_1517D4;
-extern Unk5DD540_vec lbl_1_data_1517E0;
-extern Unk5DD540_vec lbl_1_data_1517EC;
-extern Unk5DD540_vec lbl_1_data_15178C;
-extern Unk5DD540_vec lbl_1_data_151744;
-extern Unk5DD540_vec lbl_1_data_151750;
-extern Unk5DD540_vec lbl_1_data_151738;
-s32 PlayoffSkipMenu_ShowUserResult(void *);
-s32 BracketScreen_IsSecondFadeDone(void *);
-void BracketScreen_SkipSimulation(void *);
-extern s32 fn_1_20F14(void *);
-extern void *Schedule_GetSlot(s32, s32);
-extern s32 Schedule_IsGameState(void *, s32);
-#pragma cplusplus on
-class Obj5DDF38 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual s32 vf5C(); virtual void vf60();
-};
-class Obj5C96F8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(void *);
-};
-#pragma cplusplus reset
-extern void *Scene_GetManager(void);
-extern s32 Scene_AreFilesLoaded(void *);
-extern void *BracketMenu_GetParkFiles(void *);
-extern s32 TodayParkPicture_AddTodaysFiles(void *);
-extern s32 BracketScreen_IsSimulatorIdle(void *);
-extern void BracketScreen_StartMoves(void *);
-
-typedef struct Unk3DD330 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk3DD330;
-
-extern u8 lbl_1_data_150BB0[256];
-extern Unk8003E330* AllStarVoteMenu_Create(Unk8003E330*);
-
-
-extern void AskingSalaryBase_Destroy(void *, int);
-extern void Memory_Delete(void *);
-extern void AskingSalaryBase_Init(void *);
-extern u8 lbl_1_data_1504B0[16];
-extern void TeamIdList_Empty(void *);
-extern s32 Season_CountTeams(void);
-extern void TeamIdList_Add(void *, s32 *);
-extern void TeamIdList_Begin(void *, void *);
-extern void TeamIdListIter_Assign(void *, void *);
-extern void *CpuTrade_Get(void);
-extern void CpuTrade_StartDay(void);
-typedef struct { s32 a, b; u8 c; } Res5D43C4;
-#pragma cplusplus on
-class Obj5D43C4 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual Res5D43C4 vf28();
-};
-#pragma cplusplus reset
-extern s32 *Draft_GetOrder(void);
-extern void Season_CollectTeams(void *, s32);
-extern int Random_GetRange(s32, s32);
-extern void TeamIdList_Swap(void *, int, int);
-extern void TeamIdList_SwapEntries(void *, int, int);
-extern u8 next5D4148_1[12];
-extern u8 next5D41FC_1[12];
-extern u8 next5D43C4_1[12];
-extern u8 next5D43C4_2[12];
-extern void ContractRenewal_New(void);
-extern void *ContractRenewal_Get(void);
-extern void ContractRenewal_Reset();
-extern u8 lbl_1_data_1503F8[12];
-extern void *lbl_1_bss_20688[];
-void *AskingSalary_Create(void *);
-extern void UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, s32);
-extern void Task_Start(void *, s32, s32);
-extern void TeamIdList_Create(void *);
-extern void TeamIdListIter_Init(void *);
-extern void *TeamIdList_Destroy(void *, int);
-extern u8 lbl_1_data_150398[12];
-extern u8 lbl_1_data_150404[28];
-void fn_1_5C6E4C(void *);
-extern void fn_1_32EB0(void *);
-#pragma cplusplus on
-class Obj5C6E50 {
-public:
-    u8 pad[0x38];
-    void (Obj5C6E50::*pmf)();
-};
-class Obj5DB7E4 {
-public:
-    u8 pad[0x2B98];
-    void (Obj5DB7E4::*pmf)();
-};
-#pragma cplusplus reset
-void UpdateTask_End_4B1C(void *);
-extern void *RosterPlan_GetShared(void);
-extern void *TeamIdListIter_GetItem(void *);
-extern void RosterPlan_LoadTeam(void *, s32, s32);
-extern void ContractRenewal_PrepareTeam(void *, s32);
-extern u8 lbl_1_data_15099C[12];
-extern u8 lbl_1_data_1509A8[12];
-extern u8 lbl_1_data_1503A4[12];
-extern u8 lbl_1_data_1503B0[12];
-extern u8 lbl_1_data_1503BC[12];
-extern u8 lbl_1_data_1503E0[12];
-extern u8 lbl_1_data_1503EC[12];
-extern void TeamIdList_End(void *, void *);
-extern void *TeamIdListIter_Next(void *);
-extern int TeamIdListIter_AreDifferent(void *, void *);
-extern void RosterPlan_DestroyShared(void);
-extern void TeamRoles_ApplyPlan();
-extern void Roster_RefreshTeam(int, int);
-extern void MajorsPicker_Create(void *);
-extern void MajorsPicker_Run(void *);
-extern void *MajorsPicker_Destroy(void *, s32);
-extern void ContractRenewal_Free(void);
-extern void AskingSalaryBase_Close(void);
-extern void AskingSalaryBase_Open(void);
-#pragma cplusplus on
-class Obj5C72F0 {
-public:
-    virtual ~Obj5C72F0();
-};
-#pragma cplusplus reset
 #pragma dont_inline on
-
-extern void fn_1_32EB0(void *);
-extern void __ptmf_scall(void *);
-extern void *TeamIdListIter_GetItem(void *);
-extern void *RosterPlan_GetShared(void);
-extern void RosterPlan_LoadTeam(void *, s32, s32);
-extern void ContractRenewal_PrepareTeam(void *, s32);
-extern u8 lbl_1_data_1503A4[12];
-extern u8 lbl_1_data_1503B0[12];
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void ContractRenewal_RenewTeam(u8 *, s32);
-extern u8 lbl_1_data_1503C8[12];
-
-extern void ContractRenewal_ReleaseTeam(void *, s32);
-extern u8 lbl_1_data_1503D4[12];
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma dont_inline reset
-void* AskingSalary_Get(void);
-extern void* lbl_1_bss_20688[];
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void Contract_ApplyRaise(void *, u32, s32 *, s16 *);
-void Contract_CalcRaise(void *, s32, s32 *, s16 *);
-
-extern u16 Contract_GetSalary(void *);
-extern u8 Player_GetProYearsById(void *);
-extern s16 AskingSalary_CalcPerformanceRate(void *, void *);
-extern void Contract_SetNextSalary(void *, void *);
-extern int Math_LimitRange(int, int, int);
-
-extern u16 Contract_GetNextSalary(void *);
-extern void Contract_SetTeamDays(void *, int);
-extern int Contract_GetSeasonsToServiceDays(void *, int);
 
 /* Raise boost when crossing 3 (x1.75) or 6 (x1.20) years of service, then
    scale it by the current-salary band table (gSalaryRaises). */
 extern u16 Contract_GetPastServiceTime(void *);
-extern s32 Contract_HasBigRaiseAt3Years(void *);
-extern s32 gSalaryRaises[];
-extern s32 lbl_1_data_150498;
-extern s32 PlayerWorth_Interpolate(s32 *, s32 *, s32 *, s32 *, s32 *, int);
-
-extern s16 Contract_CalcBatterRaise(void *);
-extern s16 Contract_CalcPitcherRaise(void *);
-extern void Contract_ApplyRaise(void *, u32, s32 *, s16 *);
-extern void PlayerTable_GetById();
-extern u8 PackedPlayer_GetOrigin(void);
-
-extern u32 lbl_1_data_150428[];
-extern s32 PlayerWorth_Interpolate(s32 *, s32 *, s32 *, s32 *, s32 *, int);
-extern s32 Math_LimitTop(s32, s32);
 
 /* New salary from the raise percent: service boosts (Contract_ScaleRaise), rounding
    of the percent, pre-arbitration ceiling, then clamp to 390..30000 and give
@@ -1132,80 +181,18 @@ extern s32 Math_LimitTop(s32, s32);
    Contract_CalcTeamRate (mirrored around 100 when the sum is negative), then
    Contract_ScaleByAtBats, bonuses, and the cap curve with rating range +-400. */
 extern s8 Contract_GradeAtBats(void *);
-extern s8 Contract_GradeHits(void *);
-extern s8 Contract_GradeHomeRuns(void *);
-extern s8 Contract_GradeRunsBattedIn(void *);
-extern s8 Contract_GradeAverage(void *);
-extern u8 Contract_GradeDoubles(void *);
-extern u8 Contract_GradeTriples(void *);
-extern u8 fn_1_5C7F74(void *);
-extern u8 Contract_GradeSacrificeBunts(void *);
-extern u8 Contract_GradeSacrificeFlies(void *);
-extern u8 Contract_GradeSteals(void *);
-extern s8 fn_1_5C8058(void *);
-extern s8 fn_1_5C80D4(void *);
-extern s8 Contract_GradeFielding(void *);
-extern s8 fn_1_5C8250(void *);
-extern s32 Contract_CalcTeamRate(void *, s16);
-extern s32 Contract_ScaleByAtBats(void *, s32);
-extern u8 Contract_CalcAwardBonus(void *);
-extern u8 Contract_CalcBatterTitleBonus(s32);
-extern s16 Contract_CalcRaiseFromScore(u32, s16, s32, s32);
-
-extern s32 Player_IsSeasonPitchingQualified(void *);
-extern s32 Contract_CalcStarterScore(void *);
-extern s32 RosterPlan_GetRole(void *, void *);
-extern s32 Contract_CalcRelieverScore(void *);
-extern u8 Contract_CalcAwardBonus(void *);
-extern u8 Contract_CalcPitcherTitleBonus(void *);
-extern s16 Contract_CalcRaiseFromScore(u32, s16, s32, s32);
-
-s32 LastSeason_GetAverage(void *);
-u32 Player_GetSeasonAverage(void *);
-s32 Contract_GradeDifference(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-u32 Player_GetSeasonTriples(void *);
-
-extern s32 lbl_1_data_150420;
-extern s32 lbl_1_data_150424;
-s32 LastSeason_GetHomeRuns(void *);
-s32 LastSeason_GetRunsBattedIn(void *);
-u32 Player_GetSeasonHomeRuns(void *);
-u32 Player_GetSeasonRunsBattedIn(void *);
-u32 Player_GetSeasonSacrificeBunts(void *);
-u32 Player_GetSeasonSacrificeFlies(void *);
-s32 Contract_GradeIncrease(u32 arg0, u32 arg1, s32 arg2, s32 arg3);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern u16 limits5C8138[8];
-extern int Player_CalcSeasonFieldingPercentage(u32);
-extern u32 Player_SumSeasonGamesAtPositions(s32);
-extern u8 PlayerTable_GetMainPosition(void *);
-
-unsigned int fn_1_5C822C(unsigned int* arg0);
-
-unsigned int fn_1_5C8238(unsigned int* arg0);
-
-extern u32 fn_1_5C8244(void*);
-
-unsigned int Player_GetSeasonOuts(void* arg0);
-unsigned int Player_GetTeamGamesPlayed(void* arg0);
-
-extern u32 fn_1_5904A4(void);
-extern u32 fn_1_590500(void);
 
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-extern s32 Player_GetTitlePlace(s32, s32);
-extern s32 Awards_IsWinner(s32, s32, s32);
 
 /* Salary cap curve (Contract_CalcRaiseFromScore). lbl_1_data_150420 is the start of this
    code's .data; the original addresses it as one block, so the curve
@@ -1222,36 +209,6 @@ extern const s32 lbl_1_rodata_3D15C; /* 150 */
 extern const s32 lbl_1_rodata_3D160; /* 100 */
 extern const s32 lbl_1_rodata_3D164; /* 100 */
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" s32 Postseason_IsMvp(s32);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_1504C0[64];
-extern u8 lbl_1_data_150500[12];
-extern void *Pane_Create(void *);
-extern void *TodayParkStore_Create(void *);
-void *TodayParkList_Create(void *);
-extern void Screen_AttachNode(void *, void *);
-extern void *Fader_Create(void *);
-extern void Fader_SetForgetsAtEnd(void *, s32);
-extern void *TodayParkPicture_New(void *);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_Destroy(void *, s32);
-
-void *TodayParkStore_Destroy(void *, int);
-
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -1265,81 +222,13 @@ void *TodayParkStore_Destroy(void *, int);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma dont_inline reset
-#pragma cplusplus on
 
-extern void TodayParkPicture_ListToday(void *);
-struct Obj5C9E40 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
-struct V5C97A4 {
-    virtual void vf08(); virtual void vf0C(s32, f32); virtual void vf10(); virtual void vf14(f32);
-};
-extern "C" void *fn_1_5C98B8(void *);
-extern "C" s32 fn_1_5C98C0(void *);
-extern "C" s32 *TodayParkList_GetAt(void *, u32);
-extern "C" void TodayParkPicture_Show(void *, s32, s32);
-#pragma cplusplus reset
-
-extern const f32 lbl_1_rodata_3D168;
-extern const f32 lbl_1_rodata_3D16C;
 #pragma dont_inline on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma dont_inline reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_15050C[12];
-void *TodayParkStore_Create(void *);
-void *TodayParkChunk_Create(void *);
-
-int TodayParkStore_Clear(void *);
-void *TodayParkChunk_Destroy(void *, s32);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void Pane_AddScaleX(void *, f32);
-extern void Pane_AddScaleY(void *, f32);
-extern f32 Pane_GetScaleX(void *);
-extern f32 Pane_GetScaleY(void *);
-extern void Pane_SetScaleX(void *, f32);
-extern void Pane_SetScaleY(void *, f32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
-extern const f32 lbl_1_rodata_3D180;
-typedef struct { u32 a, b, c; } Pmf5CA408;
-extern Pmf5CA408 lbl_1_data_1505D8;
-extern Pmf5CA408 lbl_1_data_1505E4;
-#pragma cplusplus on
-class Virt5CA408 { public: virtual void v0(); virtual void v1(); virtual void v2(int); };
-class Obj5CA3BC {
-public:
-    u8 pad[0xDC];
-    void (Obj5CA3BC::*pmf)();
-    u8 padE8[0x104 - 0xE8];
-    Virt5CA408 *m104[2];
-    u8 pad10C[0x118 - 0x10C];
-    f32 m118[2];
-    u8 pad120[0x124 - 0x120];
-    u8 m124;
-};
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_1505F0[64];
-extern void Pane_Destroy(void *, s32);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -1350,17 +239,6 @@ extern void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma optimize_for_size on
-#pragma cplusplus on
-class VObj5C9D58 { public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C();
-};
-#pragma cplusplus reset
-extern Pmf5C9D58 lbl_1_data_1505B4;
-extern f32 lbl_1_rodata_3D170;
-extern f32 lbl_1_rodata_3D174;
 #pragma cplusplus on
 /* The object BracketSegment_New allocates. */
 struct Obj5C9D58 {
@@ -1380,72 +258,29 @@ struct Obj5C9D58 {
 #pragma cplusplus reset
 #pragma optimize_for_size reset
 #pragma opt_propagation off
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma opt_propagation reset
-extern void *Node_AddChild();
-extern void *BracketPiece_New(void *);
-extern void BracketPiece_GetPictureData(void *);
-extern s32 SeasonLayout_MeasurePictureStripWidth();
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
-extern "C" void Vec_Subtract(void *, void *, void *);
-extern "C" void BracketPiece_SetFlipY(void *, s32);
-
-#pragma cplusplus on
-extern "C" s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
-extern "C" void BracketPiece_SetFlipX(void *, s32);
-extern "C" void Pane_AddY(void *, f32);
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-extern Pmf5CA408 lbl_1_data_1505C0;
-extern Pmf5CA408 lbl_1_data_1505CC;
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
 #pragma cplusplus reset
 
-extern s32 NumberMap_GetCount(void *);
+#pragma cplusplus reset
+
+#pragma cplusplus reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern u8 lbl_1_data_150630[20];
-void *PlayerOffers_Create();
-void *FreeAgentMap_Create(void *);
-void *FreeAgentMap_Destroy(void *, int);
-void *FreeAgentNeeds_Destroy(void *, s32);
-void *PlayerOffers_Destroy(void *, s32);
-void *RosterIdList_Destroy(void *, int);
-void *PlayerRanking_Destroy(void *, int);
-void NumberMap_Destroy(void *, int);
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void __destroy_arr(void *, void *, s32, s32);
-
 #pragma scheduling off
-
-extern void *RosterRowList_Get(void *, void *);
-void *RosterRowIter_Get();
 
 #pragma scheduling reset
 
 #pragma dont_inline on
-int FreeAgentMapIter_AreSame(void *arg0, void *arg1);
-
-int FreeAgentTree_GetNext(int);
-void FreeAgentMap_Begin(int *arg0, void *arg1);
-void FreeAgentMap_End(int *arg0, void *arg1);
-extern void fn_1_81B80(void *);
-extern void fn_1_81B84(void *, void *);
 
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
@@ -1470,12 +305,6 @@ extern void FreeAgentMarket_PlanTeamOffers(void *);
 
 #pragma dont_inline reset
 
-void *NumberMap_Assign(u8 *, void *);
-extern int Contract_GetYears(void *);
-extern int PlayerTable_IsFielder(void *);
-extern s32 FreeAgentMarket_PickFielder(u8 *, void *);
-extern void FreeAgentMarket_PickPitcher(void *, void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1485,16 +314,12 @@ extern void FreeAgentMarket_PickPitcher(void *, void *);
    pool, team 0x20, for y > 0) and keeps only the new ones per year:
    these are the per-length quotas that FreeAgentMarket_HasYearRoom compares with 500. */
 extern s32 **Season_GetTeamList();
-extern s32 Roster_GetTeamSize(s32, s32);
-void *FreeAgentNeeds_Copy(void *, void *);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma dont_inline reset
-
-s32 fn_1_5CB2E0(s32);
 
 /* Free-agent market: every player of every team who becomes a free agent
    this winter (Contract_WillBeFreeAgent with 0 years) gets a market row with his
@@ -1503,13 +328,6 @@ s32 fn_1_5CB2E0(s32);
 
 #pragma use_lmw_stmw reset
 
-extern void *RosterPlan_GetTeam(void);
-extern void *FreeAgentMarket_FindBatter(u8 *, s32, s32, s32);
-extern s32 RosterPlan_GetRole(void *, void *);
-extern void *RosterPlan_GetShared(void);
-extern void *fn_1_5CB9D8(u8 *);
-extern void *fn_1_5CB9E0(Obj5CB9E0 *, Obj5CB9E0 *);
-extern int RosterPlan_IsLineupRole(int, int);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1520,54 +338,11 @@ extern int RosterPlan_IsLineupRole(int, int);
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
-#pragma cplusplus on
-extern "C" void *FreeAgentMarket_FindPitcher(u8 *, s32, s32, s32, s32);
-extern "C" s32 RosterPlan_GetImportance(void *, u16);
-extern "C" s32 TeamRanking_PickPitcherNeed(void *, void *);
-extern "C" u8 PlayerTable_GetThrowingHand(void *);
-extern "C" void* RosterPlan_GetTeam(void) ;
 
-#pragma cplusplus reset
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void PlayerSearch_SetPitcherType(void *, s32);
-extern void PlayerSearch_ExcludePitcherType(void *, s32);
-extern void PlayerSearch_SetThrowingHandFilter(void *, s32);
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-void FreeAgentMapIter_Set(int* arg0, int arg1);
-extern void FreeAgentTree_Clear(void *);
-
-extern void FreeAgentMap_Insert(void *, void *, void *, void *);
-void *FreeAgentTree_Insert(void *, void *, void *);
-extern int NumberTree_IsLess(void *, void *, void *);
-void FreeAgentTree_Recolor(Tree5CC1A0 *, Node5CBE84 *);
-void FreeAgentTree_Rebalance(void *, Node5CBE84 *);
-void *FreeAgentNode_Init(u8 *, const u16 *, s32, s32, s32, s32, s32);
-s32 Memory_NewInHeap(s32, s32);
-
-void *FreeAgentTree_Find(void *, void *);
-void *FreeAgentTree_GetFirst(void *);
-
-void *RosterIdList_GetItem(void *, u32);
-void RosterIdList_Append(void *, void *);
-void RosterIdList_Clear(void *);
-int fn_1_5CBF48(int *);
-
-extern void FreeAgentTree_Clear(void *);
-s32 FreeAgentTree_Destroy(s32 arg0, int arg1);
-
-extern int NumberTree_IsLess(void *, void *, void *);
-void FreeAgentTree_Rebalance(void *, Node5CBE84 *);
-void FreeAgentTree_DeleteNodes(void *, u8 *);
 
 #pragma dont_inline on
 
@@ -1576,308 +351,43 @@ void FreeAgentTree_DeleteNodes(void *, u8 *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern void RosterRow_CreateCopy();
-
-extern u8 lbl_1_data_150688[104];
-extern Unk8003E330* AllStarPicker_Init(Unk8003E330*);
-
-extern void *AllStarPicker_Release(void *, int);
-extern u8 lbl_1_data_1506F8[12];
-extern u8 lbl_1_data_1506E8[16];
-void *AllStarPositionStore_Create(void *);
-void *PlayerRanking_Destroy(void *, int);
-void LeagueBests_Init(void *);
-void LeagueBests_Clear(void *);
-void LeagueBests_Fill(void *, u32);
-void *fn_1_5D0CE4(void *);
-s32 fn_1_5D0D20(s32, int);
-void *TeamMap_Destroy(void *, int);
-void TeamMap_Create(void *);
-void AllStarPicker_RemoveIneligible(void *);
-void AllStarPicker_CompleteTeam(void *, s32);
-void NumberMap_Create(void *);
-void *AllStarPositionList_Create(void *);
-void *AllStarPositionList_Destroy(void *, int);
-typedef struct { u8 pad[0x124]; u8 unk124[0x10]; } Obj5CD0D8;
-void NumberMap_Destroy(void *, int);
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void __destroy_arr(void *, void *, s32, s32);
-
-void AllStarPicker_CalcFanVotes(u8 *, s32, s32);
-
-extern void AllStarPicker_CalcFinalVotes(void *, s32, s32);
-typedef struct { u32 value; } Deque5CE5D4_Elem;
-extern int AllStarPositionStore_Push(void *, u32 *);
-int AllStarPositionStore_AddChunk(void *arg0);
-extern void AllStarPicker_RefillReserves(u8 *, s32);
-extern void AllStarPicker_AddVoteWinners(void *, s32, s32);
-extern u8 lbl_1_data_14FAA0[];
-
-extern void AllStarPicker_AddElected();
-
-int Math_LimitTop_5CCB08(int a, int b);
-
-void *AllStarPositionList_Destroy(void *, int);
-
-void *AllStarPositionStore_Destroy(void *, int);
-
-extern void AllStarPicker_PickReserves(void *, s32);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma dont_inline on
-extern u8 *AllStar_GetPlayerEntry(s32 *, s32);
-extern void AllStar_DropPlayer(s32, u16);
-extern int IdListIter_NotEqual(void *, void *);
-extern u32 fn_1_873A4(void *);
-typedef struct { u8 b[0xA0]; } L5CD34C;
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-class List5CE224 { public: virtual u32 vf08(); virtual void vf0C(); };
-#pragma cplusplus reset
-extern s32 fn_1_591B18(u16);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-void AllStarPositionIter_Init(void *, s32, s32);
 
-u32 Player_GetSeasonOps(void *arg0);
-u32 PerformanceScore_ScaleByAtBats(void *arg0, u32 arg1);
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
-int AllStarPositionStore_GetCount(int *arg0);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern s32 AllStarPositionList_GetCount();
-void AllStarPositionIter_End(void *, void *);
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern u8 lbl_1_data_150704[12];
-void *AllStarPositionStore_Create(void *);
-void *AllStarPositionChunk_Create(void *);
-
-int AllStarPositionStore_Clear(void *);
-void *AllStarPositionChunk_Destroy(void *, s32);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-s32 *AllStarPositionStore_GetAt(void *, u32);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-s32 Memory_NewInHeap(s32, s32);
-void LeagueBests_Init(void *);
-void LeagueBests_Clear(void *);
-void LeagueBests_Fill(void *, u32);
-void Awards_GiveMvp(void *, u32);
-void AwardScore_CalcMvp(void *, void *);
-extern s32 PlayerRanking_GetPlayer(void *, s32);
-void Awards_GiveFieldingAwards(void *, u32);
-void Awards_GiveBattingAwards(void *, u32);
-void Awards_GiveBestBatter(void *, u32);
-void Awards_GiveBestPitcher(void *, u32);
-void Awards_GiveBestReliever(void *, u32);
-void Awards_GiveBestRookie(void *, u32);
-extern u32 lbl_1_rodata_3D1F0[12];
 s32 Season_GetYearIndex(void);
-int AllStar_GetHostLeague(s32);
-void AllStarPositionList_Push(void *, void *);
-void AllStarPicker_PickReserveFielders(void *, s32);
-void AllStarPicker_PickPitchingStaff(void *, s32);
-void AllStar_CountPlayers(s32);
-
-extern u32 lbl_1_data_150710[3];
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u32 Player_GetSeasonOps(void *);
-extern s32 AwardScore_CalcBattingTitles(s32);
-extern s32 AwardScore_CalcClubRate(s32);
-s32 AwardScore_CalcMvpBatter(void *, void *, s32);
-void AwardScore_CalcMvpPitcher(void *, void *, s32);
-void MonthlyAward_PickReliever(void);
-s32 Postseason_WonDivision(s32, s32, s32);
-s32 Postseason_WonPennant(s32, s32);
-int Postseason_IsChampion(int);
-void Team_GetLeagueAndDivision(u32, s32 *, s32 *);
-void *Season_GetMode(void);
-#pragma cplusplus on
-class VCls5CFFD0 { public:
-    virtual void vf00(); virtual void vf04(); virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void vf14(); virtual void vf18();
-    virtual s32 vf24(s32);
-};
-#pragma cplusplus reset
-extern s32 Leaders_IsPlayerIn(s32, s32, s32);
-#pragma cplusplus on
-class VCls5D0240 { public:
-    virtual void vf00(); virtual void vf04(); virtual void vf08();
-};
-#pragma cplusplus reset
-
-extern u32 Player_GetSeasonGamesStarted(u16);
-extern s32 Player_GetSeasonWins(u16);
-extern u32 Player_GetSeasonSaves(u16);
-extern u32 Player_GetSeasonLosses(u16);
-
-s32 AwardScore_CalcRookieBatter(void *, void *, s32);
-s32 AwardScore_CalcRookiePitcher(void *, void *, s32);
-
-extern u32 PerformanceScore_ScaleByAtBats(void *, u32);
-extern u32 Player_GetSeasonOps(void *);
-extern s32 LeagueBests_GetRookieValue(s32 *, s32);
-extern s32 AwardScore_CalcBattingTitles(s32);
 
 #pragma opt_propagation off
 #pragma dont_inline on
-s32 PerformanceScore_CalcInningsRate(void *);
-s32 PerformanceScore_CalcGamesRate(u32);
-void *Player_GetSeasonEra(void *);
-s32 Player_CalcSeasonAverageAgainst(void *);
-s32 Player_CalcSeasonWalksPerNine(void *);
-s32 Player_CalcSeasonHomeRunsPerNine(void *);
-s32 Player_GetSeasonStrikeoutsPerNine(void *);
-s32 fn_1_590478(void *);
-s32 fn_1_5904D4(void *);
 
 #pragma dont_inline reset
 #pragma opt_propagation reset
 
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-extern u32 WeekStats_GetGames(void *);
-extern s32 MonthStats_GetWins(void *);
-extern s32 MonthStats_GetSaves(void *);
-extern s32 MonthStats_GetLosses(void *);
-extern s32 MonthStats_GetBlownSaves(void *);
-extern s32 MonthStats_GetEra(void *);
-extern s32 MonthStats_GetStrikeouts(void *);
-
-extern int PlayerRanking_Create();
-extern int PlayerSearch_FillFromOtherTeams();
-extern int PlayerRanking_GetCount();
-extern int PlayerRanking_SetScore();
-extern int PlayerRanking_SortByScore();
-extern int MonthlyAward_GiveReliever();
-extern s32 MonthlyAward_CalcRelieverScore(void *);
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
-
-extern s32 MonthStats_GetHits(s32);
-extern s32 MonthStats_GetSteals(s32);
-extern s32 MonthStats_GetHomeRuns(s32);
-extern s32 MonthStats_GetRunsBattedIn(s32);
-extern s32 Player_IsMonthBattingQualified(s32);
-
-#pragma dont_inline reset
-
-extern s32 MonthStats_GetOuts(void *);
-extern s32 MonthStats_GetEra(void *);
-extern s32 MonthStats_GetAverage(void *);
-s32 MonthlyAward_GetAverage(void *);
-void MonthlyAward_RunLeagueRookies(void *, s32);
-void WeeklyAward_PickPlayers(void *, s32);
-void MonthlyAward_FillBests(void *, s32);
-void MonthlyAward_PickRookie(void *, s32);
-
-void LeagueBests_Init(void *);
-void LeagueBests_Clear(void *);
-#pragma dont_inline on
-
-extern void PlayerSearch_Create(void *);
-extern void PlayerSearch_ResetFilters(void *);
-extern void PlayerSearch_Apply(void *);
-extern s32 PlayerSearch_GetResultList(void *);
-extern void PlayerRanking_CopyPlayers(void *, s32);
-extern void *PlayerSearch_Destroy(void *, int);
-extern s32 gMonthlyRookieFigures[12];
-
-#pragma dont_inline reset
-
-extern u8 lbl_1_data_150780[104];
-extern void PerformanceScore_Init(void*);
-
-extern void PerformanceScore_Destroy(void *, int);
-
-void MonthlyAward_RunPlayers(void);
-void MonthlyAward_RunRookies(void);
-void MonthlyAward_RunRelievers(void);
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-extern s32 WeekStats_GetHits(s32);
-extern s32 LeagueBests_GetValue(s32, s32);
-extern s32 PerformanceScore_CalcPoints(s32, s32, s32, s32);
-extern s32 WeekStats_GetSteals(s32);
-extern s32 WeekStats_GetHomeRuns(s32);
-extern s32 WeekStats_GetRunsBattedIn(s32);
-extern s32 WeeklyAward_GetAverage(void *);
-
-extern u32 WeekStats_GetStrikeouts(void *);
-extern u32 WeekStats_GetStarts(void *);
-extern u32 WeekStats_GetWins(void *);
-extern long WeekStats_GetEra(void *self);
-extern u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
-extern u32 WeekStats_GetLosses(void *);
-extern u32 WeekStats_GetSaves(void *);
-
-extern void *Player_IsWeekBattingQualified(void *);
-extern s32 WeekStats_GetAverage(void *);
-
-extern s32 WeekStats_GetOuts(void *);
-extern s32 WeekStats_GetEra(void *);
-
-extern void PlayerRanking_FillFromTeam(void *, int);
-extern s32 MonthlyAward_CalcPitcherScore(void *, s32, s32);
-extern void Postseason_SetMvp(u16);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma dont_inline reset
 
@@ -1885,37 +395,21 @@ extern void Postseason_SetMvp(u16);
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
+#pragma dont_inline on
 
-#pragma cplusplus reset
+#pragma dont_inline reset
 
-#pragma cplusplus on
+#pragma dont_inline on
 
-#pragma cplusplus reset
-extern void PostseasonResultBanner_BuildPicture(void *);
-extern void PostseasonResultBanner_SetStep(void *, s32);
+#pragma dont_inline reset
 
-#pragma cplusplus on
+#pragma dont_inline on
 
-#pragma cplusplus reset
-
-extern void* lbl_1_data_150850[68];
-
-extern void WinterFreeAgents_Init(void *);
-extern void ShortBag_Create(void *);
-extern void WinterFreeAgents_Destroy(void *, s32);
-extern void ShortBag_Destroy(void *, s32);
-extern u8 lbl_1_data_150880[];
+#pragma dont_inline reset
 
 #pragma inline_depth(0)
 
 #pragma inline_depth(1000)
-void* ContractRenewal_Get(void);
-extern void* lbl_1_bss_206B0[];
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 /* CPU re-signing of the players kept by ContractRenewal_PrepareTeam (list at +0x9588) when
    there are more than 3: sort them by valuation (key 0x18), split them into
@@ -1923,30 +417,11 @@ extern void* lbl_1_bss_206B0[];
    player from 1..3 of the groups, and give the rest the requested salary
    and a CPU contract length (Contract_PickYears). */
 extern u32 ShortBag_GetCount(void *);
-extern void PlayerScoreList_Create(void *);
-extern void ShortBag_GetFirst(void *, void *);
-extern u16 *ShortBag_GetValue(void *);
-extern void *PlayerScoreEntry_Init(void *, u16, s32);
-extern void PlayerScoreList_Add(void *, void *);
-extern void ShortBag_MoveNext(void *);
-extern void PlayerRanking_SetPlayers(void *, void *);
-extern const u32 lbl_1_rodata_3D338[3];
-extern void *ShortBag_CopyPlace(void *, void *);
-extern void ShortBag_RemoveAt(void *, void *, void *);
-extern void ShortBag_GetEnd(void *, void *);
-extern s32 ShortBag_IsOtherPlace(void *, void *);
-extern void PlayerScoreList_Destroy(void *, s32);
 extern void ShortBag_Add(void *, void *);
-extern s32 PlayerRanking_GetPlayer(void *, s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
-extern void ShortBag_Clear(void *);
-extern int Postseason_GetChampion(void);
-extern void Postseason_FillClubBests(void *, int);
-extern void Postseason_PickClubMvp(void *, int);
 
 /* Team contract pass (CPU and user): each player with 0 years left gets his
    requested salary from Contract_CalcAskingSalary (others keep the current one). Players
@@ -1954,9 +429,6 @@ extern void Postseason_PickClubMvp(void *, int);
    1 pitcher / 9 position players (ContractRenewal_CanLosePlayer); when the mode says the team
    re-signs him, the salary is applied and the CPU length from Contract_PickYears. */
 extern void ShortBag_Add(void *, void *);
-extern s32 Roster_CountFielders(s32);
-extern u8 Roster_CountPitchers(s32);
-extern s32 Roster_GetTeamSize(s32, s32);
 extern void *PlayerFilter_Get(void);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -1983,18 +455,9 @@ extern void *PlayerFilter_Get(void);
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
 
-
-int OfferRowList_Add(void *, void *);
-extern s32 Roster_CountPlayers(void *);
-extern u32 fn_1_107A00(void *, s32, s32);
-extern int PlayerTable_IsPitcher(void *);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-extern "C" s32 StatKind_GetSeasonValue(...);
-extern "C" u8 PackedPlayer_GetProYears(void);
-extern "C" s32 fn_1_571A68(...);
-struct V5D2B18 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14(void *); virtual s32 vf18(void *); virtual s32 vf1C(void *); };
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -2006,67 +469,29 @@ struct V5D2B18 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 
 #pragma dont_inline reset
 
-typedef struct Obj5D2F94 { void *vtbl; u8 list[0x4C20]; } Obj5D2F94;
-extern u8 lbl_1_data_150898[];
-extern u8 lbl_1_data_1508A8[];
-void *OfferRowList_Create(void *);
-void *OfferRowList_Empty(void *);
-void *OfferRowList_Init(void *);
-
-void *OfferRowList_Free(void *, int);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-typedef struct { s32 x0; s32 x4; s32 x8; u16 xC; s32 pad[1]; s32 x14; } P5D3108;
 #pragma use_lmw_stmw on
 #pragma scheduling 7400
 
 #pragma use_lmw_stmw reset
 #pragma scheduling reset
 
-void *OfferRowList_Empty(void *);
-
-s32 OfferRowList_GetSize(void *arg0);
-void OfferRowList_Begin(void *arg0, u32 arg1);
-void *OfferRowIter_Get(void *arg0);
-void OfferRowIter_Next(s32 *arg0);
-void OfferRowList_End(void *arg0, void *arg1);
-int OfferRowIter_NotEqual(void *arg0, void *arg1);
-s32 OfferRowList_Assign(s32 arg0, void *arg1);
-void OfferRowIter_Assign(s32 *arg0, const s32 *arg1);
 #pragma dont_inline on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma dont_inline reset
-
-void OfferRowIter_Init(void *, s32, s32);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void *OfferRowList_Get(void *, void *);
-void *OfferRowIter_Get();
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern s32 OfferRowList_GetSize(void *);
-void OfferRowList_End(void *, void *);
-
-void *OfferRowList_CopyFrom();
-
-void PlayerOffers_NormalizeScores(void *);
-void *OfferRowIter_Copy(void *, void *);
 u32 Season_GetToday(void);
-int Random_GetBelow();
 #pragma cplusplus on
-struct V5D3618 {
-    virtual void vf08();
-    virtual void vf0C(void *);
-};
 #pragma dont_inline on
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
@@ -2082,13 +507,6 @@ struct V5D3618 {
 
 #pragma scheduling reset
 
-extern u8 lbl_1_data_1508B4[12];
-void *OfferRowList_Init(void *);
-void *OfferRowBlock_Create(void *);
-
-int OfferRowList_Clear(void *);
-void *OfferRowBlock_Destroy(void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -2096,30 +514,10 @@ void *OfferRowBlock_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-void *OfferRowList_GetAt(void *, u32);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-
-class Cls5D3A18 {
-public:
-    virtual void vf08(int);
-};
-
-#pragma cplusplus reset
-
-void FrameBudget_Create(u32 *);
-void *fn_1_5D98F8(void *);
-typedef struct { s32 a, b, c; } V5D3C20;
-typedef struct { s32 a, b; f32 c; u8 d, e, f; } T5D3C20;
-extern u8 lbl_1_data_1509F0[];
-
-extern void CpuTrade_New(void);
-extern void *fn_1_5D9930(void *, int);
-extern int FrameBudget_Destroy(int, int);
 
 #pragma cplusplus on
 
@@ -2128,9 +526,6 @@ extern int FrameBudget_Destroy(int, int);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-void UpdateTask_End_4B1C(void *);
-void CpuTrade_Free(void *);
 
 #pragma dont_inline on
 
@@ -2147,43 +542,12 @@ extern "C" int Season_IsWorldSeriesTime(Obj5D64D4 *);
 extern "C" int Season_IsCampTime(Obj5D64D4 *);
 #pragma cplusplus reset
 
-extern int *Postseason_GetSeries(int);
-extern int Postseason_CheckSeriesWinner(int);
-extern int Season_IsTeamPlace(int);
 extern void *PlayerFilter_Get(void);
-extern int CpuTeam_SignFreeAgents(void);
-extern void CpuTeam_ReleaseExtra(void *);
-extern u8 next5D446C_1[12];
-extern u8 next5D446C_2[12];
-extern u8 next5D44E4_1[12];
-extern void RosterWork_PlanTeam(void *, int);
 
 #pragma dont_inline reset
 
-extern void Roster_FixIfInvalid(s32);
-#pragma cplusplus on
-class CObj634520 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual int vf24();
-};
-class CScene5D42C0 {
-public:
-    void state4();
-    void state5();
-    void state6();
-};
-
-void RosterWork_PlanTeam(void *arg0, int arg1);
-
-#pragma cplusplus reset
-
-extern void RosterWork_GoToFirstTeam(Obj5C7114 *);
-
 #pragma use_lmw_stmw on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
@@ -2477,7 +841,6 @@ extern "C" s32 Season_CalcDayOfYear(s32 arg0, s32 month, s32 day) {
     return days + day - 1;
 }
 
-
 /* Gives the day of the month of a fixed event. */
 extern "C" s32 Season_GetEventDayOfMonth(Obj5D64D4 *arg0) {
     s32 i;
@@ -2522,7 +885,6 @@ static inline s32 ruleDay5D5890(const DayRule5D5890 *rule, s32 year) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma opt_propagation off
-extern "C" s32 Season_GetShortYear(void);
 /* Which day of the week a date is; the year counts from 2000. */
 static inline s32 weekday5D5890_EG(s32 year, s32 month, s32 day) {
     s32 y = year + 2000;
@@ -2558,12 +920,10 @@ extern "C" s32 Season_CalcEventDay(Obj5D64D4 *arg0, s32 rule, s32 year) {
     return ruleDay5D5890_EG(r, year);
 }
 
-
 #pragma opt_propagation reset
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 /* Gives the day of the month of one of the stops of the winter calendar. */
 extern "C" s32 Season_GetStopDayOfMonth(Obj5D64D4 *arg0) {
@@ -2594,7 +954,6 @@ extern "C" s32 Season_CalcEventDate(Obj5D64D4 *arg0, s32 rule, s32 year) {
     s32 day = Season_CalcEventDay(arg0, rule, year);
     return dateInMonth5D5AA8(arg0, rule, day);
 }
-
 
 /* Gives the date of one of the twenty stops of the winter calendar. */
 extern "C" u32 Season_GetStopDate(Obj5D64D4 *arg0) {
@@ -2641,7 +1000,6 @@ extern "C" s32 Season_CalcOffsetDate(s32 arg0, s32 which) {
     return offsetDate_5D5C6C((Obj5D64D4 *)arg0, which);
 }
 
-
 #pragma dont_inline on
 /* Tells whether a day is that of a fixed event. */
 extern "C" s32 Season_IsEventDay(s32 arg0, s32 unused, u32 arg2) {
@@ -2683,10 +1041,7 @@ extern "C" s32 Season_IsOffsetDay(Obj5D64D4 *arg0, s32 which, s32 date) {
 }
 #pragma cplusplus reset
 
-
-
 #pragma cplusplus on
-extern "C" s32 Season_IsDayInRange(u32 *, u32);
 /* Tells whether a day is one given stop of the winter calendar. */
 extern "C" s32 Season_IsStopDay(Obj5D644C *arg0, s32 unused, u32 arg2) {
     return *arg0->vf38() == arg2;
@@ -2804,8 +1159,6 @@ extern "C" s32 Season_GetDaysToOffset(Obj5D64D4 *arg0, s32 which) {
 }
 #pragma cplusplus reset
 
-
-
 extern "C" s32 Season_IsLastDayOf(u32 *, u32);
 extern "C" s32 Season_IsFirstDayOf(u32 *, u32);
 extern "C" u32 Season_GetToday(void);
@@ -2912,9 +1265,6 @@ extern "C" s32 Season_IsDraftDay(Obj5D64D4 *arg0) {
     return today - ruleDate5D5AA8(arg0, 0) == 0;
 }
 #pragma cplusplus reset
-
-
-
 
 /* Tells whether today is in the training camp, before the spring games. */
 extern "C" int Season_IsCampTime(Obj5D64D4 *arg0) {
@@ -3179,7 +1529,6 @@ extern "C" s32 Season_GetWeekday(Obj5D64D4 *arg0) {
 #pragma cplusplus reset
 #pragma opt_propagation reset
 
-
 /* Works out on which day of the week a month starts. */
 u32 Season_CalcFirstWeekday(s32 arg0, s32 arg1, s32 arg2) {
     s32 y = arg1 + 2000;
@@ -3210,9 +1559,6 @@ void fn_1_5D85B4(void) {
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
-extern u8 lbl_1_data_150AB0[16];
-void DayWork_Create(void *);
 
 extern void fn_1_40AC2C(void);
 extern void fn_1_40AC34(void);

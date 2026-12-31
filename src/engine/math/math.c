@@ -1,5 +1,6 @@
 /* Functions from 0x80055620 to 0x80056074. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void Math_CalcLookAt(void *, void *, void *, void *);
 extern void Vec_Subtract(f32 *, void *, void *);
@@ -13,7 +14,6 @@ static inline f32 sinf_55B84(f32 x) {
 static inline f32 cosf_55B84(f32 x) {
     return cos(x);
 }
-
 
 typedef struct { f32 x, y, z; } V55620;
 static inline void Sub55620(const V55620 *a, const V55620 *b, V55620 *o) {
@@ -58,7 +58,6 @@ void Math_CalcLookAt(void *arg0, void *__restrict arg1, void *arg2, void *__rest
 }
 #pragma auto_inline reset
 #pragma pop
-
 
 void *Camera_Create(void *camera) {
     void Node_Init(void *);
@@ -271,7 +270,6 @@ extern "C" void Camera_UpdateMatrices(Camera_80055928 *camera) {
 #pragma cplusplus off
 #pragma pop
 
-
 extern f64 sin(f64);
 extern f64 cos(f64);
 extern void Vec4_Set(void *, f32, f32, f32, f32);
@@ -380,9 +378,6 @@ void Gfx_SetViewportOffset(void *, f32, f32);
 void Gfx_SetViewport(void *, void *);
 void fn_80045DF8(void *, void *);
 void Gfx_ClearBuffers(void *, s32, s32, f32 *, s32, f32);
-s32 Layout_GetWidth(void);
-s32 Layout_GetHeight(void);
-extern u8 *gGraphics;
 extern void *gCurrentCamera;
 }
 
@@ -414,7 +409,6 @@ extern "C" void Camera_Apply(Camera_80055DF0 *camera) {
     camera->vf38();
 }
 #pragma pop
-
 
 void Camera_GetViewport(void *__restrict object, f32 *__restrict out) {
     if (out != NULL) {
@@ -467,11 +461,9 @@ void Camera_GetProjection(void *__restrict camera, f32 *__restrict projection) {
     }
 }
 
-
 void Camera_SetWideAspect(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x2B8) = 1;
 }
-extern void __BzeroDelayLines(void);
 extern void Node_EndDraw(void);
 extern void Node_ClearChanged(void);
 extern void Node_UpdateMatrix(void);
@@ -483,8 +475,6 @@ extern void Camera_Destroy(void);
 extern void Camera_AddToDrawList(void);
 extern void Camera_TryCast(void);
 extern void fn_80055610(void);
-extern u8 gSoundHeapBuffer[];
-
 
 #pragma fp_contract off
 
@@ -499,12 +489,8 @@ void *lbl_801568AC[15] = {
     (void *)Camera_Apply, (void *)Node_EndDraw, (void *)fn_80055610
 };
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
-
-
 
 #pragma push
 #pragma inline_depth(1)

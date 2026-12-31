@@ -108,13 +108,10 @@ extern s8 Traits_HasBackToBack(u8 *);
 extern s8 Traits_HasHotHitter(u8 *);
 extern void Memory_Delete(void *);
 
-
 void *Scene_GetManager(void);
-
 
 extern void Memory_Delete(void *);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -122,22 +119,16 @@ extern void Memory_Delete(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma pool_data on
 
 #pragma pool_data reset
-
 
 #pragma cplusplus on
 extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *Engine_GetSound(void);
 
 #pragma cplusplus reset
-
-
-void *Scene_GetManager(void);
-
 
 #pragma cplusplus on
 #pragma optimize_for_size on
@@ -149,16 +140,13 @@ void *Scene_GetManager(void);
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
@@ -166,16 +154,13 @@ void *Scene_GetManager(void);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma opt_common_subs off
-
 
 #pragma opt_common_subs reset
 
@@ -185,14 +170,11 @@ void *Scene_GetManager(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 extern void Sound_PlayEffect(void *, s32);
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma peephole off
 
@@ -206,12 +188,9 @@ extern void Sound_PlayEffect(void *, s32);
 
 #pragma opt_propagation reset
 
-
 void* MatchState_GetCutIns(void);
 
-
 extern s8 *gGameState;
-
 
 #pragma cplusplus on
 class Vt2F172C {
@@ -224,6 +203,17 @@ extern "C" Vt2F172C *PadManager_GetMergedPad(void *, s32);
 
 #pragma cplusplus reset
 
+#pragma use_lmw_stmw on
+#pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -231,13 +221,7 @@ extern "C" Vt2F172C *PadManager_GetMergedPad(void *, s32);
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-
-#pragma dont_inline on
-
 #pragma dont_inline reset
-
-#pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -245,9 +229,27 @@ extern "C" Vt2F172C *PadManager_GetMergedPad(void *, s32);
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -255,50 +257,12 @@ extern "C" Vt2F172C *PadManager_GetMergedPad(void *, s32);
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-extern void *MatchState_GetCutIns(void);
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-
-#pragma use_lmw_stmw on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -306,7 +270,6 @@ extern void *MatchState_GetCutIns(void);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -328,17 +291,13 @@ extern void *MatchState_GetCutIns(void);
 
 #pragma dont_inline on
 
-
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 void MatchState_Update(void *);
 
@@ -371,7 +330,6 @@ void MatchState_SetFileLists(void *, const void *, const void *);
 
 void Defense_PrepareFormations(void);
 
-
 #pragma pool_data on
 
 #pragma pool_data reset
@@ -380,7 +338,6 @@ void MatchLooks_Get(void);
 void MatchLooks_StartAll(void);
 
 s32 MatchLooks_IsAllDone(void);
-
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -394,23 +351,17 @@ extern u8 *gAtBat;
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 #pragma scheduling on
 
-
 #pragma dont_inline reset
 #pragma scheduling reset
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
-
-void MatchState_Update(void *);
 
 void MatchState_ReleaseStadium(void *);
 void MatchState_ReleaseCommentary(void *);
@@ -430,16 +381,13 @@ void MatchState_ReleaseCommentary(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
 #pragma pool_data on
 
 #pragma pool_data reset
-
 
 void MatchState_EnterPause(void *, s32);
 
@@ -455,18 +403,11 @@ void MatchState_EnterPause(void *, s32);
 
 #pragma dont_inline reset
 
-
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
 #pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
-
-
-void MatchState_Update(void *);
-
-void MatchState_Release(void *);
-
 
 #pragma use_lmw_stmw on
 
@@ -476,10 +417,8 @@ void MatchState_Release(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma scheduling on
-
 
 #pragma dont_inline reset
 #pragma scheduling reset
@@ -492,7 +431,6 @@ void MatchState_Release(void *);
 
 #pragma dont_inline reset
 
-
 #pragma pool_data on
 
 #pragma pool_data reset
@@ -501,12 +439,6 @@ void MatchState_Release(void *);
 
 #pragma optimization_level reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -515,6 +447,9 @@ void MatchState_Release(void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
@@ -522,18 +457,15 @@ void MatchState_Release(void *);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-
 void MatchState_Destroy(void *, s32);
 void Match_CopyTeamsToLineups(void);
 void MatchCrew_Generate(s32);
 void MatchState_CreateCommentary(void *);
 void MatchState_ResetForStart(void *);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -553,24 +485,17 @@ void MatchState_ResetForStart(void *);
 
 #pragma dont_inline on
 
+#pragma pool_data on
+
+#pragma pool_data reset
 
 #pragma pool_data on
 
 #pragma pool_data reset
 
-
 #pragma pool_data on
 
 #pragma pool_data reset
-
-
-#pragma pool_data on
-
-#pragma pool_data reset
-
-
-extern void *Scene_GetManager(void);
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
@@ -578,20 +503,17 @@ extern void *Scene_GetManager(void);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 struct Obj3032BC { void m0(); void m1(); void m2(); void m3(); void m4(); };
@@ -607,12 +529,10 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -620,14 +540,12 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 extern void MatchState_CreateStadium(void *);
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma pool_data on
 
@@ -637,11 +555,9 @@ extern void MatchState_CreateStadium(void *);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -651,21 +567,15 @@ extern void MatchState_CreateStadium(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void MatchState_SetBallparkTime(void);
-void Uniform_BuildForMatch(void);
-
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
 
 #pragma use_lmw_stmw on
 
@@ -679,11 +589,9 @@ void Uniform_BuildForMatch(void);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma pool_data on
 
 #pragma pool_data reset
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
@@ -701,7 +609,6 @@ extern "C" {
 }
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
@@ -711,22 +618,17 @@ extern "C" {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 extern void Input_DecodeFieldingRemote(void *);
 extern void Input_DecodeFieldingNunchuk(void *);
 extern void Input_DecodeFielding(void *);
-extern void MatchState_ReleaseCommentary(void *);
-
 
 #pragma pool_data on
 
 #pragma pool_data reset
-
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -734,13 +636,11 @@ extern void MatchState_ReleaseCommentary(void *);
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
 
 /* Prepares an exhibition match. */
 void *ExhibitionMatchState_Create(s32 arg0) {
@@ -940,7 +840,6 @@ extern "C" void ExhibitionMatchState_RunLoad(u8 *arg0) {
 #pragma pop
 #pragma cplusplus reset
 
-
 void ExhibitionMatchState_NextStep(void *);
 /* Asks for the ballpark of an exhibition match. */
 void ExhibitionMatchState_RequestBallpark(u8 *arg0)
@@ -1083,7 +982,6 @@ extern "C" void ExhibitionMatchState_RunSpareLoad(u8 *arg0) {
 extern s8 lbl_1_bss_11FCC;
 extern void ExhibitionMatchState_NextStep(void *);
 
-
 /* Sets the time of day, the view and the uniforms of an exhibition match. */
 void ExhibitionMatchState_PrepareMatch(u8 *arg0) {
     void MatchState_ResetView(void *);
@@ -1105,7 +1003,6 @@ static StepEF d30C964[3] = { { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0,
 static PmfEF s0_30C964 = { 0, -1, (void (*)())ExhibitionMatchState_StartFaces };
 static PmfEF s1_30C964 = { 0, -1, (void (*)())ExhibitionMatchState_WaitFaces };
 static PmfEF s2_30C964 = { 0, -1, (void (*)())fn_1_30CACC };
-extern s8 lbl_1_bss_11FCC;
 #pragma push
 #pragma use_lmw_stmw on
 /* Loads the heads of everybody in an exhibition match and marks it as being played. */
@@ -1294,7 +1191,6 @@ extern "C" void ExhibitionMatchState_RunPlay(u8 *arg0) {
 }
 #pragma pop
 #pragma cplusplus reset
-
 
 void fn_1_30CEC8(u8 *arg0) {
     ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
@@ -1649,14 +1545,12 @@ s32 Trait_CalcBattingMorale(void) {
     return count;
 }
 #pragma dont_inline off
-extern u8 **lbl_1_bss_12068;
 extern u8 Lineup_GetStarterCount(s32 i);
 extern u8 Lineup_GetFirstStarter(s32 i);
 extern u8 Lineup_GetBenchCount(s32 i);
 extern u8 Lineup_GetFirstBench(s32 i);
 extern u8 Lineup_GetRelieverCount(s32 i);
 extern u8 Lineup_GetFirstReliever(s32 i);
-extern s8 Traits_GetTeamMorale(u8 *);
 /* Tells whether some player lifts the team in the field, or how many pull it down. */
 s32 Trait_CalcFieldingMorale(void) {
     s32 end;
@@ -1699,7 +1593,6 @@ s32 Trait_CalcFieldingMorale(void) {
 }
 #pragma dont_inline reset
 
-
 /* The batter heats up: he already has two hits today. */
 s32 Trait_IsHotHitterActive(void) {
     if (Traits_HasHotHitter(*(u8 **)(gMatch + 0x19F10) + 0x7C) != 0 && gMatch[0x19F0B] < 4) {
@@ -1739,10 +1632,6 @@ int Trait_IsToughOutActive(void) {
     return c;
 }
 
-extern s8 Traits_HasSprayHitter(u8 *);
-extern s8 Traits_HasOppositeField(u8 *);
-extern s8 Traits_HasBackToBack(u8 *);
-extern s8 Traits_HasHotHitter(u8 *);
 /* The batter's power swing carries farther to the gaps. */
 int Trait_IsSprayHitterActive(void) {
     extern u8 *gAtBat;
@@ -1876,10 +1765,7 @@ int Trait_IsWalkOffHomeRunActive(void) {
 }
 #pragma ppc_iro_level reset
 
-extern s32 Traits_GetWalkOff(u8 *);
-extern s8 Traits_GetLuck(u8 *);
 extern s32 Bases_CountScoringAtPitch(void);
-extern s32 Match_GetBattingDeficit(void);
 /* A hit would end the match and the batter is good at that. */
 s32 Trait_IsWalkOffHitActive(void) {
     if ((Traits_GetWalkOff(*(u8 **)(gMatch + 0x19F10) + 0x7C) & 1) && gMatch[0x19F0B] < 4) {
@@ -1972,11 +1858,9 @@ s32 Trait_IsBreakingPitcher(void) {
     return Traits_GetPitchMix(*(u8 **)(gMatch + 0x19FA0) + 0x7C) < 0;
 }
 
-
 #pragma dont_inline off
 #pragma dont_inline off
 extern u8 Match_IsStarterPitching(void);
-extern s32 Match_GetBattingDeficit(void);
 /* From the seventh inning on, ahead by two runs at most, and nobody warming up. */
 static inline s32 closeLead30E790(void) {
     s32 late, small, lead, ok;
@@ -2122,7 +2006,6 @@ s32 Trait_IsIntimidatingPitcherActive(void) {
 }
 #pragma pop
 
-
 /* The batter often swings for power. */
 s32 Trait_IsSlugger(void) {
     return Traits_GetSwing(*(u8 **)(gMatch + 0x19F10) + 0x7C) > 0;
@@ -2245,7 +2128,6 @@ s32 Trait_IsHotZone(u32 i, s32 on)
     return r;
 }
 
-
 /* The pitcher is better with two strikes. */
 int Trait_IsDrKActive(void) {
     extern s8 Traits_HasDrK(void *);
@@ -2344,11 +2226,9 @@ s32 Trait_IsIntimidatingHitterNear(void) {
 #pragma always_inline reset
 #pragma ppc_iro_level reset
 
-extern u8 *gAtBat;
 extern u8 *gMatch;
 extern s8 Traits_HasStrongFinisher(void *);
 extern u8 Match_IsStarterPitching(void);
-extern s32 Match_GetBattingDeficit(void);
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline on
@@ -2480,7 +2360,6 @@ extern "C" void Input_ReadRunners(void *arg0) {
         }
     }
 }
-
 
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -2778,10 +2657,7 @@ void Input_DecodeFielding(void *__restrict s_) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 extern const f32 lbl_1_rodata_25FC0[];
-extern u8 *gRemoteShake[];
-extern u8 *gField;
 #pragma cplusplus on
 extern "C" void Pad_GetAcceleration(f32 *, void *, s32);
 extern "C" s32 RemoteShake_GetStrongCount(u8 *arg0, u8 arg1, s32 arg2);
@@ -2838,9 +2714,6 @@ extern "C" void Input_DecodeFieldingRemote(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern const f32 lbl_1_rodata_25FC0[];
-extern u8 *gRemoteShake[];
-extern u8 *gField;
 extern void Pad_GetAcceleration(f32 *, void *, s32);
 extern s32 RemoteShake_GetStrongCount(u8 *arg0, u8 arg1, s32 arg2);
 extern s32 RemoteShake_GetWeakCount(u8 *arg0, u8 arg1, s32 arg2);
@@ -2919,7 +2792,6 @@ void Input_DecodeFieldingNunchuk(void *__restrict arg0)
 }
 #pragma dont_inline reset
 
-
 #pragma legacy_struct_alignment on
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -2929,12 +2801,10 @@ void MatchCrew_Generate(s32 arg0_);
 #pragma dont_inline reset
 #pragma opt_loop_invariants reset
 
-
 #pragma scheduling 750
 #pragma legacy_struct_alignment on
 #pragma legacy_struct_alignment reset
 #pragma scheduling reset
-
 
 #pragma legacy_struct_alignment on
 #pragma dont_inline off
@@ -2944,20 +2814,16 @@ void MatchCrew_Generate(s32 arg0_);
 #pragma opt_loop_invariants reset
 #pragma legacy_struct_alignment reset
 
-
 #pragma function_align 4
 #pragma function_align reset
 
-
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
-
 
 #pragma function_align 4
 
 #pragma dont_inline off
 #pragma dont_inline reset
-
 
 #pragma push
 #pragma dont_inline off
@@ -2985,7 +2851,6 @@ u8 Lineup_GetRelieverCount(s32 i);
 
 /* Tells the row where the relievers begin. */
 u8 Lineup_GetFirstReliever(s32 i);
-
 
 #pragma use_lmw_stmw on
 

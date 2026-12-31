@@ -304,57 +304,15 @@ extern u8 *gAtBat;
 #define field gField
 #define man gCurrentFielder
 #define run gCurrentRunner
-extern f32 gRundownSpots[][2];
-extern f32 lbl_1_bss_13678;
 f64 atan2(f64, f64);
 f64 sqrt(f64);
-f64 sin(f64);
-f64 cos(f64);
 s16 Math_WrapWholeDegrees(s16);
-s16 Math_CenterWholeDegrees(s16);
-void Anim_MirrorDir(s32);
-void Match_GetPlayerHomeRuns(void);
 s32 Match_IsHomeRunMode(void);
-s8 Bases_FindClosePlayRunner(s8);
-s32 Runner_IsInPlay(s32);
-void *Ballpark_GetFieldingDugout(void *);
-s32 Practice_IsBaserunning(void);
 u8 *Play_GetScene(void);
-s32 FieldModel_GetMotion(void *, s32, s32);
-u8 Umpire_FindNearestToBall(void);
-void Math_StepHeadTilt(s32, s16 *, u8 *);
-Vec PlayScene_GetBatterPos(void *);
-s32 PlayScene_GetGlovePos(void *, Vec *, s32);
-void Vec_DivideSelf(Vec *, f32);
-s32 Fielder_IsCatching(s32);
-s32 Fielder_IsInRunningJump(s32);
-s32 Fielder_IsBackTurnedAtWall(s32);
-s32 Fielder_IsRelayTurn(s32);
 s32 Rand_Range(s32);
 s32 Rand_Get(void);
-Fielder *Defense_GetBaseFielder(void);
-s32 Runner_GetHomeSlideStage(s32);
 s32 Traits_HasGoldGlover(void *);
-s32 Traits_GetReach(void *);
-Vec Vec_Subtract(const Vec &, const Vec &);
-f32 Angle_Wrap(f32);
-void Fielder_ReturnToPosition(s32);
 void *CommentaryTask_Get(void);
-void CommentaryTask_UpdateFielderPick(void *);
-void CommentaryTask_CallHitToOutfield(void *);
-void CommentaryTask_CallBallReached(void *);
-u8 Defense_PickFielderByButton(void);
-void Defense_SwitchToNearest(void);
-void Defense_HideCursor(void);
-void Defense_ShowCursor(s32);
-void Defense_SetCursorOnBase(void);
-void Defense_SetCursorFree(void);
-void Defense_HideHelperCursor(void);
-void Defense_ShowHelperCursor(s32);
-void Defense_PickControlledFielder(void);
-void Defense_SwapRundownHelper(void);
-s32 Play_IsLongInfieldThrow(s32);
-void Defense_CheckNearestToBall(u8);
 }
 extern "C" {
 extern f32 gLowHitPushX;
@@ -1748,7 +1706,6 @@ static inline f32 stanceRate(void) {
     }
 }
 
-
 /* Throws the ball to a base: speed by the arm, the kind of throw and the stance, height to get there, and errors. */
 void Ball_ThrowToBase(u8 base) {
     static f32 most = 0.16f;
@@ -2599,7 +2556,6 @@ void Ball_ApplyFirstBounceSpin(void) {
     field->ballVx *= 0.99f;
     field->ballVz *= 0.99f;
 }
-
 
 /* The ball touches the ground: finds what ground it is and bounces. */
 void Ball_TouchGround(void) {

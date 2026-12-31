@@ -15,7 +15,6 @@ extern void *Picture_ResolveData(s32, s32);
 extern u8 lbl_1_data_6E3E8[];
 extern u8 fn_1_291B40();
 
-
 typedef struct Unk28FA58Elem {
     u8 unk0;
     u8 unk1;
@@ -36,13 +35,10 @@ typedef struct Unk28FA58 {
 
 int Match_IsSeasonMode(void);
 int Match_IsLeagueMode(void);
-extern u8 *gMiniMatch;
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -60,11 +56,9 @@ extern u8 *gMiniMatch;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -93,9 +87,7 @@ extern u8 *gMiniMatch;
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -106,19 +98,16 @@ extern u8 *gMiniMatch;
 
 #pragma function_align reset
 
-
 #pragma function_align 4
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma function_align reset
-
 
 #pragma use_lmw_stmw on
 #pragma opt_optimizecontrolflow off
 
 #pragma opt_optimizecontrolflow reset
-
 
 #pragma ppc_iro_level 0
 #define ABS282C0C(x) ((x) >= 0 ? (x) : -(x))
@@ -126,12 +115,6 @@ extern u8 *gMiniMatch;
 
 #pragma ppc_iro_level reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -140,11 +123,9 @@ extern u8 *gMiniMatch;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -158,62 +139,54 @@ extern u8 *gMiniMatch;
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma opt_lifetimes off
 
 #pragma opt_lifetimes reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline off
 
 #pragma dont_inline on
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
 #pragma dont_inline reset
-
-
-#pragma dont_inline reset
-
 
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -225,32 +198,25 @@ extern u8 *gMiniMatch;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma optimize_for_size off
-
 
 #pragma opt_strength_reduction off
 
 #pragma opt_strength_reduction reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline off
 
-
 #pragma dont_inline reset
-
 
 #pragma function_align 4
 
 #pragma function_align reset
-
 
 #pragma opt_unroll_loops off
 
@@ -288,14 +254,9 @@ void *QuickPlay_PickFigurePicture(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg
     return Picture_ResolveData(0x2A4, table[col + idx * 3]);
 }
 
-
-s32 MiniMatch_GetSideOwner();
 s32 Match_IsSuccessMode(void);
-s32 fn_1_294FFC(s32 arg0, s32 arg1, s32 arg2);
-
 
 #pragma cplusplus on
-extern "C" s32 fn_1_294FFC(s32 arg0, s32 arg1, s32 arg2);
 
 #pragma cplusplus off
 #pragma cplusplus reset
@@ -321,26 +282,21 @@ public:
 #pragma opt_common_subs reset
 #pragma pop
 
-
 /* Tells whether the game is in Season mode. */
 int Match_IsSeasonMode(void);
 
 /* Tells whether a League match is being played. */
 int Match_IsLeagueMode(void);
 
-
 s32 Match_IsSuccessMode(void);
 /* Tells whether the game is in Success mode. */
 s32 Match_IsSuccessMode(void);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma opt_propagation off
 #pragma opt_propagation reset
-
 
 #pragma function_align 4
 #pragma function_align reset
@@ -348,7 +304,6 @@ s32 Match_IsSuccessMode(void);
 #pragma opt_unroll_loops reset
 
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 

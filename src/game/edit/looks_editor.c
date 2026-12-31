@@ -1,9 +1,9 @@
 /* Functions from 0x0000F7B8 to 0x000159D0 of ovl_main. */
 #include "common.h"
+#include "engine/2d/pane.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 #pragma cplusplus reset
-void Pane_SetRoot(void *, s32);
 extern void *fn_1_E4E08(void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 #pragma cplusplus on
@@ -139,7 +139,6 @@ void LookPreview_Update(void *);
 s32 SlideGroup_IsOver(void *);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
-f32 Pane_GetY(void *);
 void Screen_SetState(void *, s32);
 u8 Player_GetSkinColor(void *);
 u32 Player_GetHairStyle(void *);
@@ -282,7 +281,6 @@ void ScrollBar_Show(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 void LooksEditor_DrawOptionNumbers(void *);
-f32 Pane_GetX(void *);
 void LookPreview_ShowPart(void *, s32);
 void LooksEditor_OpenIconList(void *, s32, void *);
 s32 Input_IsUpPressed(s32);
@@ -313,7 +311,6 @@ void *Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 void MenuScreen_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void *Scene_GetManager(void);
 void fn_1_E4D1C(void *);
 void MenuScreen_Build(void *);
@@ -322,7 +319,6 @@ void *Player_Destroy(void *, int);
 s32 Screen_GetLayer(void *, s32);
 void Screen_AttachNode(void *, s32);
 void Screen_AddHelpItem(void *, s32);
-
 
 s32 fn_1_DA32C(void *);
 void Scene_ShowBackground(void *);
@@ -2011,7 +2007,6 @@ extern "C" void LooksEditor_DrawOptionNumbers(void *arg)
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void LookPreview_Update(void *);
 s32 fn_1_1430C(void *);
 void Screen_UpdateEnter(void *);
 void Screen_UpdateLeave(void *);
@@ -2081,43 +2076,30 @@ extern "C" void *Memory_DestroyHolder(void *arg0, int arg1) {
 }
 #pragma cplusplus reset
 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-void ScreenBase_UpdateDone(void *);
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 int Memory_Delete(void *);
 
-
- 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
 
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);
@@ -2153,39 +2135,23 @@ extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void UpdateTask_TryCast(void);
 
-
 #pragma dont_inline off
 #pragma dont_inline reset
-
-
-void MenuScreen_Create(void *);
-void __construct_array(void *, void *, void *, s32, s32);
-void Screen_Update(void);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
-
 
 #pragma scheduling 750
 #pragma scheduling reset
 
-
 #pragma scheduling reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Destroy(void *, s32);
 extern void MenuScreen_Destroy(void *, s32);
-int MenuScreen_Init(void *);
-
 
 #pragma cplusplus on
 
@@ -2198,7 +2164,6 @@ typedef struct { f32 x, y; } V162E8 __attribute__((aligned(16)));
 #define F(o) (*(f32 *)(tbl + (o)))
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma opt_strength_reduction off
@@ -2206,10 +2171,8 @@ typedef struct { f32 x, y; } V162E8 __attribute__((aligned(16)));
 #pragma opt_strength_reduction reset
 #pragma fp_contract reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -2218,12 +2181,10 @@ typedef struct { f32 x, y; } V162E8 __attribute__((aligned(16)));
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 void *lbl_1_data_1EB0[56] = {
     0, 0, (void *)LooksEditor_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

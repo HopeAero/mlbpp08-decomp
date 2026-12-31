@@ -19,12 +19,10 @@ extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 
-
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 extern s32 Input_GetControllerType(s32);
-extern u8 *gGameState;
 extern void *Memory_New(u32);
 void *BattingPracticePanel_Create(void *, s32, s32);
 void PitchChart_AttachTo(void *, void *);
@@ -39,7 +37,6 @@ void PitchChart_AttachTo(void *, void *);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma inline_depth(0)
@@ -48,11 +45,9 @@ void PitchChart_AttachTo(void *, void *);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -66,13 +61,10 @@ void PitchChart_AttachTo(void *, void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 class V8AFF4 { public: virtual ~V8AFF4(); };
@@ -80,7 +72,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
 #pragma cplusplus reset
 
@@ -117,7 +108,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 #pragma fp_contract off
 #pragma opt_common_subs off
@@ -132,7 +122,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
 
-
 #pragma cplusplus on
 #pragma function_align 4
 #pragma cplusplus reset
@@ -142,7 +131,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma function_align 4
 #pragma cplusplus reset
 #pragma function_align reset
-
 
 s32 lbl_1_data_9628[5][7] = {{0,3,6,11,12,13,14}, {0,3,7,11,12,13,14}, {1,4,8,11,12,13,14}, {2,5,9,11,12,13,14}, {2,5,10,11,12,13,14}};
 static s32 tB91BE4[5][5] = {{15,25,28,29,30}, {16,26,28,29,30}, {17,26,28,29,30}, {18,25,28,29,30}, {19,27,28,29,30}};
@@ -222,7 +210,6 @@ void *PracticeGuide_GetPicture(s32 type, u16 k, s32 c) {
     }
     return PracticeGuide_GetPictureById(id);
 }
-
 
 extern const u8 lbl_1_rodata_5338[], lbl_1_rodata_53F8[], lbl_1_rodata_54C0[], lbl_1_rodata_557C[],
     lbl_1_rodata_5688[], lbl_1_rodata_5794[], lbl_1_rodata_5880[], lbl_1_rodata_5988[], lbl_1_rodata_5A50[],

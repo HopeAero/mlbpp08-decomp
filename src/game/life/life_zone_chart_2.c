@@ -2,7 +2,6 @@
 #include "common.h"
 #include "pair.h"
 
-
 #pragma cplusplus on
 struct Obj38DEEC {
     char pad[0x2ba4];
@@ -26,29 +25,19 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-
 extern __declspec(section ".data") u32 gSeasonFeats;
 
 extern __declspec(section ".data") u32 gModeFormations;
 
 extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -58,6 +47,9 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -67,14 +59,11 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -84,20 +73,16 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -117,12 +102,6 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -135,16 +114,17 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -152,35 +132,27 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 
@@ -188,12 +160,9 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -209,6 +178,13 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -218,29 +194,13 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-
-    
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -249,7 +209,6 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 #pragma peephole off
@@ -257,19 +216,15 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 #pragma peephole reset
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -277,24 +232,14 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -303,20 +248,20 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 
-
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -326,61 +271,46 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma push
 #pragma dont_inline on
-
 
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
-
 
 extern s32 Random_GetBelow(s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
-
 
 extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma dont_inline on
 
-
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline reset
-
 
 #pragma opt_unroll_loops off
 
 #pragma opt_unroll_loops reset
 
-
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 
@@ -388,16 +318,13 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -407,7 +334,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
@@ -416,13 +342,11 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -432,9 +356,7 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -444,37 +366,27 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
-
-
-#pragma dont_inline on
-
 
 #pragma cplusplus on
 
 #pragma cplusplus off
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -486,18 +398,13 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -505,7 +412,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma dont_inline reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size on
@@ -514,23 +420,18 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma optimize_for_size reset
 
-
 #pragma scheduling off
 
 #pragma scheduling reset
 
-
 #pragma scheduling off
 
 #pragma scheduling reset
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -538,18 +439,14 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 
-
 #pragma cplusplus off
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -557,16 +454,13 @@ typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma optimize_for_size on
 
@@ -579,27 +473,22 @@ typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 
+#pragma opt_common_subs off
+
+#pragma opt_common_subs reset
 
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 
-
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-
-
 #pragma dont_inline off
 
 #pragma dont_inline off
@@ -620,10 +509,8 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma dont_inline on
 
 #pragma dont_inline off
-
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -633,21 +520,17 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 
 #pragma optimize_for_size reset
 
-
 #pragma optimization_level 3
 
 #pragma optimization_level reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma fp_contract off
 
@@ -660,7 +543,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 
 #pragma fp_contract off
 
-
 #pragma fp_contract reset
 
 #pragma fp_contract off
@@ -668,7 +550,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma fp_contract reset
 
 #pragma fp_contract off
-
 
 #pragma fp_contract off
 
@@ -680,15 +561,11 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 
 #pragma fp_contract reset
 
-
 #pragma fp_contract reset
-
 
 #pragma fp_contract off
 
-
 #pragma fp_contract reset
-
 
 #pragma optimize_for_size on
 
@@ -696,7 +573,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma fp_contract off
 
 #pragma fp_contract on
-
 
 #pragma cplusplus on
 
@@ -708,7 +584,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma dont_inline reset
 #pragma function_align reset
 
-
 #pragma cplusplus on
 #pragma optimize_for_size on
 
@@ -723,7 +598,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
@@ -731,7 +605,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -745,7 +618,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma dont_inline reset
 
 #pragma cplusplus reset
-
 
 #pragma optimization_level 1
 #pragma scheduling off
@@ -754,7 +626,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma peephole reset
 #pragma scheduling reset
 #pragma optimization_level reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -768,22 +639,16 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 extern void *LifeContactBook_Get(void);
 extern u8 *LifeContactBook_FindPerson(void *, int);
-extern s32 Random_GetBelow(s32);
-
 
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -791,7 +656,6 @@ extern s32 Random_GetBelow(s32);
 #pragma optimization_level reset
 #pragma dont_inline reset
 #pragma inline_depth(smart)
-
 
 typedef struct Bss13688 { u32 a, b; u8 c; u32 d, e; } Bss13688;
 #pragma dont_inline off
@@ -808,12 +672,10 @@ extern u16 Contract_GetNextSalary(u16);
 extern u32 Life_GetNextSalary(void);
 extern void Life_SetNextSalary(u32);
 extern void Life_AddRenewalOffers(u8);
-extern s32 Random_GetBelow(s32);
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma cplusplus reset
 #pragma opt_propagation reset
-
 
 u8 LifeAgent_GetOfferChance(int arg0, int arg1);
 
@@ -878,9 +740,6 @@ void *Contract_MakeLifeFreeAgentOffer(u32 arg0, u32 arg1) {
 
 #pragma dont_inline off
 extern int Life_GetAgent(void);
-extern void *LifeContactBook_Get(void);
-extern u8 *LifeContactBook_FindPerson(void *, int);
-extern s32 Random_GetBelow(s32);
 /* Turns the salary the MLB Life player deserves into an offer, higher or lower by chance and by how well he gets
    on with the person he deals with. */
 u32 Contract_CalcLifeOffer(u32 arg0) {
@@ -1000,6 +859,5 @@ void fn_1_4015D4(u32 a, u32 b, u32 *out1, u32 *out2) {
 #pragma auto_inline reset
 #pragma dont_inline reset
 #pragma opt_propagation reset
-
 
 u32 gLifeContractOffer[6];

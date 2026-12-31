@@ -15,7 +15,6 @@ typedef struct {
     s32 cmp;
 } D8008_Tree;
 
-
 extern void *lbl_1_data_15F308[];
 void *OfficeCalendarActionMap_Init(void *arg0);
 void *OfficeCalendarActionMap_RemoveAll(void *arg0);
@@ -53,16 +52,12 @@ extern void *OfficeCalendarActionIcons_Init(u8 *, void *);
 int OfficeCalendarActionIcons_Build(u8 *arg0, void *arg1);
 #pragma optimize_for_size on
 
-
 #pragma dont_inline on
-
 
 #pragma optimize_for_size off
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline reset
-
 
 #pragma optimize_for_size reset
 #pragma optimize_for_size on
@@ -71,20 +66,15 @@ int OfficeCalendarActionIcons_Build(u8 *arg0, void *arg1);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma fp_contract off
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -98,18 +88,15 @@ int OfficeCalendarActionIcons_Build(u8 *arg0, void *arg1);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
-
 
 extern void *OfficeCalendarActionIcons_Destroy(u8 *arg0, s32 arg1);
 extern void *OfficeCalendarActionMap_Destroy(void *arg0, int arg1);
@@ -126,16 +113,13 @@ extern void Pane_ClearChanged(void);
 extern void Pane_StartClip(void);
 extern void Pane_EndClip(void);
 
-
 void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -197,7 +181,6 @@ extern "C" void *OfficeCalendarActionIcons_Destroy(u8 *arg0, s32 arg1) {
 
 void *Picture_Create(void *);
 void Screen_AttachNode(void *, void *);
-void Pane_SetRoot(void *, s32);
 /* Creates the display child used for the calendar action artwork. */
 int OfficeCalendarActionIcons_Build(u8 *arg0, void *arg1) {
     void *p = Memory_New(0xE0);
@@ -612,53 +595,37 @@ extern "C" void *OfficeDivisionStandings_Create(void *arg0, void *arg1, void *ar
 /* Initializes the standings panel and its two row lists. */
 void *OfficeDivisionStandings_Init(void *arg0, void *arg1, void *arg2);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline off
 #pragma inline_depth(8)
 typedef struct { f32 v[4]; } V6952B0 __attribute__((aligned(16)));
-void Screen_AttachNode(void *, void *);
-void Math_ClearVec4(f32 *);
 s32 Pane_SetPos(void *);
-void Pane_SetRoot(void *, s32);
-void *Pane_Create(void *);
-void *Picture_Create(void *);
-void *Memory_New(u32);
 
 s32 OfficeDivisionStandings_Build(u8 *self, void *a);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw reset
-s32 Pane_SetPos(void *);
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 #define RET628 void *
 #define RETURN628 return arg0;
-
 
 #pragma cplusplus on
 

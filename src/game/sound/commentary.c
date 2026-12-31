@@ -1,16 +1,7 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern void Screen_DetachNode();
-extern void ModelNode_Destroy();
-extern void PieceMesh_Destroy();
-extern void Node3D_Destroy();
-extern void *lbl_1_data_3F4D0[];
 extern s32 CommentaryFacts_WonPlayerOfMonth(void *, u16, u32, u32);
 f32 fn_1_18AC10(void);
-extern u8 fn_1_2B8E28(void);
-extern const f32 lbl_1_rodata_13290[];
-f32 CommentaryFacts_GetRightFieldMetres(void *a, int b);
-f32 CommentaryFacts_GetLeftFieldMetres(void *a, int b);
 f32 Commentary_GetLandingX(void);
 int Commentary_GetStadium(void);
 void *Commentary_GetFacts(u8 *arg0);
@@ -27,7 +18,6 @@ s32 fn_1_18CE90();
 s32 fn_1_18CF04();
 f32 Commentary_GetBaseDistance();
 extern const f32 lbl_1_rodata_132C0;
-extern const f32 lbl_1_rodata_132C4;
 s32 fn_1_189D7C(u32);
 u32 fn_1_189DE4(s32);
 extern s32 CommentaryFacts_GetRankedHomeRuns(void *, s32, s32);
@@ -44,36 +34,15 @@ extern f32 fn_1_189BB8(int);
 extern f32 fn_1_18AB04(u8);
 extern f32 fn_1_18AB1C(u8);
 extern f32 Commentary_CalcAngle(s32, f32, f32);
-extern f32 lbl_1_rodata_13C54;
-extern f32 lbl_1_rodata_13C58[];
-extern f32 Math_Atan2(f32, f32);
 extern f32 Math_GetDistance(f32, f32, f32, f32);
-extern f32 lbl_1_rodata_132D0;
 extern void *fn_1_1923E8(void *);
 extern u32 fn_1_192414(void *);
 extern s32 Commentary_IsBottomHalf(void);
-extern s32 fn_1_19883C(void *);
-extern f32 Commentary_GetSignedLandingDistance(void *, u8);
-extern const f32 lbl_1_rodata_13C48;
-s32 Commentary_IsStarterInLog(s32, s32);
-s32 Commentary_HasBattingTeamSubstituted(void *);
-extern const f32 lbl_1_rodata_132A4;
 
-typedef struct { s32 unk_0x0; s32 unk_0x4; s32 unk_0x8; } Entry3AFD0;
-typedef struct { s32 unk_0x0; s32 unk_0x4; } Entry3B550;
-typedef struct { s32 unk_0x0; s32 unk_0x4; s32 unk_0x8; s32 unk_0xC; s32 unk_0x10; s32 unk_0x14; s32 unk_0x18; } Entry3BBD8;
-typedef struct { void *vt; s32 a; s32 b; s32 c; s32 d; s32 e; s32 f; } Obj182094;
-extern Entry3BBD8 gPitchingForms[];
-extern Entry3AFD0 gBattingForms[];
-extern Entry3B550 gBattingFormInfo[];
-extern void *lbl_1_data_3F140[];
-extern const f32 lbl_1_rodata_13E28;
-extern const f32 lbl_1_rodata_132CC;
 extern f32 fn_1_18949C(void);
 extern f32 fn_1_18948C(void);
 extern void *gField;
 extern f32 lbl_1_rodata_132B0;
-extern f32 lbl_1_rodata_132C8;
 extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void Vec4_Set(void *, f32, f32, f32, f32);
@@ -89,25 +58,15 @@ s32 CommentaryFacts_IsWorldSeriesGame(void *arg0);
 s32 CommentaryFacts_CountWorldSeriesRun(void *arg0, void *arg1);
 s32 CommentaryFacts_CountYearsSinceWorldSeries(void *arg0, void *arg1);
 s32 CommentaryFacts_GetWorldSeriesWins(void *arg0, void *arg1);
-extern u8 Trait_IsBasesLoadedActive(void);
-extern u8 Trait_IsGrandSlamActive(void);
 extern u32 fn_1_194CF0(void);
 extern u32 fn_1_195818(u32);
-extern u8 *Commentary_GetEntry(void *, s32);
-extern s32 Commentary_IsBattingTeamCpu(void);
-extern s32 Commentary_IsFieldingTeamCpu(void);
-void Panel_PlacePiecesFromCorner(void *);
-void LineScore_Refresh(void *);
 extern u8 *gMatch;
-void Panel_PlacePiecesFromCenter(void *);
 
 void* Commentary_GetBattingTeam(void);
 s32 Commentary_GetFirstTeam(void);
 s32 Commentary_GetBatterSlot(void);
-f32 Commentary_GetHitDistance(void);
 u16 CommentaryFacts_GetBatterId(void);
 int fn_1_18B0E0(void);
-s32 Commentary_IsWalkPitch(void);
 s32 Commentary_IsWalkAsked(void);
 extern u32 fn_1_18AF44(void);
 extern u32 CommentaryFacts_GetTeamLeague(void *, void *);
@@ -117,12 +76,6 @@ extern s32 CommentaryFacts_GetDivisionClincher(void *, u32, u32);
 extern s32 CommentaryFacts_IsMajorsHomeRunLeader(void *, u16, u32);
 extern s32 CommentaryFacts_GetHomeRunRank(void *, u16, u32);
 extern s32 CommentaryFacts_GetMonthHomeRuns(void *, u16);
-extern void **lbl_1_bss_12068;
-extern u8 lbl_1_data_3E060[];
-extern u8 lbl_1_data_3D838[];
-extern u8 lbl_1_data_3D848[];
-extern u8 lbl_1_data_3D85C[];
-extern void Commentary_AddPlayerName(void *arg0, void *arg1);
 void *Commentary_PickPhraseOfList(void *arg0, void *arg1);
 void *Commentary_Say(void *arg0, void *arg1);
 extern s32 Commentary_GetPhraseOfList(void *arg0, u32 *arg1, s32 arg2);
@@ -130,126 +83,17 @@ extern s32 labs(s32 arg0);
 extern u8 *gAtBat;
 extern s8 Player_GetBuntTrait();
 s8 Player_HasPopularBatterTrait(void *arg0);
-u16 Commentary_CountFreeEntries(void *arg0);
-void Commentary_QueuePhrase(void *arg0, s32 arg1);
-void Commentary_QueueFullVoiceThenPhrase(void *arg0, s32 arg1, s32 arg2);
-void Commentary_QueueLifeVoiceThenPhrase(void *arg0, s32 arg1, s32 arg2);
 s32 Player_GetVoiceKey(s32 arg0);
 int CommentaryFacts_IsLifeMode(void *arg0);
 s32 fn_1_18DB98(s32 arg0);
-extern s32 Voice_GetExcitedName(s32 arg0);
 extern void Commentary_CancelQueue(void *);
-extern void Sound_PlayEffect(s32, s32);
-extern void Commentary_QueueLine(void);
-void Commentary_QueuePhraseThenLifeVoice(void *arg0, s32 arg1, s32 arg2);
-void Commentary_QueuePhraseThenFullVoice(void *arg0, s32 arg1, s32 arg2);
 extern s32 Commentary_GetPlayerName(void *arg0, s32 arg1, s32 arg2);
-s32 Commentary_GetTeamNameA(u8 *arg0, s32 arg1);
-s32 Commentary_GetTeamNameB(u8 *arg0, s32 arg1);
-s32 Commentary_GetTeamName(void *arg0, s32 arg1, s32 arg2);
 
-#pragma cplusplus on
-class Obj3BC0Cls {
-public:
-    virtual void vf8();
-    virtual void vfC();
-    virtual void vf10(s32 arg);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class Obj19D6C0Cls {
-public:
-    virtual void vf8();
-    virtual void vfC();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50(f32 arg);
-    f32 pad[0x4E];
-    f32 unk_0x13C;
-    f32 unk_0x140;
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class Obj19D660Cls {
-public:
-    virtual void vf8();
-    virtual void vfC();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C(f32 arg);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class Obj19F738Cls {
-public:
-    virtual void vf8(); virtual void vfC(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC();
-    virtual void *vfD0();
-};
-#pragma cplusplus reset
-extern const f32 lbl_1_rodata_13E88;
-extern const f32 lbl_1_rodata_13E90;
-typedef struct { void *pad[4]; void (*fn)(void *, s32); } VT1724;
-extern void Node_SetAlphaTree(void *, f32);
-extern void WiiRemoteMenu_AnimateCards(void *);
-extern s32 Screen_IsEnterOver(void *);
-extern s32 Engine_GetSound(void);
-extern void Sound_PlayMusic(s32, s32, s32);
-extern void *Scene_GetManager(void);
-extern s32 fn_1_DA32C(void *);
-extern void Scene_ShowBackground(void *);
-extern void MenuScreen_Build(void *);
-extern void WiiRemoteMenu_BuildParts(void *);
-extern void Screen_SetState(void *, s32);
-
-extern void Memory_Delete(void);
-extern s32 *FileData_GetAddress(s32, s32);
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
 f32 Commentary_GetBallHeight(void);
 s32 Commentary_GetHitLift(void);
 f32 Commentary_GetHitSpeed(void);
 int Commentary_LandsNearFence(u8 *arg0, f32 arg1);
-f32 Commentary_GetLandingX(void);
-void *Commentary_GetFacts(u8 *arg0);
-int Commentary_GetStadium(void);
 int Commentary_LandsPastFence(u8 *arg0, f32 arg1);
 s32 Commentary_IsAtBat(void);
 s32 Commentary_IsPitcherSteppingOff(void);
@@ -260,10 +104,6 @@ s32 Commentary_HasRunnerTaggedUp(s32 arg0);
 s32 Commentary_IsRunnerIndex(u32 arg0);
 s32 Commentary_IsRunnerOnFirst(s32 arg0);
 s32 Commentary_GetRunnerPlace(s32 arg0);
-s32 Commentary_GetPlayerName(void *arg0, s32 arg1, s32 arg2);
-void Commentary_AddPlayerName(void *arg0, void *arg1);
-void *Commentary_Say(void *arg0, void *arg1);
-void *Commentary_GetBattingTeam(void);
 void *Commentary_GetFieldingTeam(void);
 s32 Commentary_GetBatter(void);
 s32 Commentary_GetPitcher(void);
@@ -277,9 +117,6 @@ s32 Commentary_HasInfieldMoved(void);
 s32 Commentary_IsOutfieldIn(void);
 s32 Commentary_IsOutfieldDeep(void);
 s32 Commentary_HasOutfieldMoved(void);
-s32 Commentary_GetFirstTeam(void);
-s32 Commentary_GetBatterSlot(void);
-s32 Commentary_IsBottomHalf(void);
 void *Commentary_GetVisitorTeam(void);
 void *Commentary_GetHomeTeam(void);
 void *Commentary_GetWinningTeam(void);
@@ -296,27 +133,11 @@ s32 Commentary_GetLosingPitcher(void);
 s32 Commentary_GetSavingPitcher(void);
 s32 fn_1_186570();
 
-extern void* gBatterSharedMotions[3];
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void);
-
-extern void* gBatterExtraMotions[3];
-
-extern s32 *FileData_GetAddress(s32, s32);
-extern void Task_Init(void *);
-extern void *Commentary_Create(void *);
-extern void Commentary_Reset(void *);
-extern void Commentary_SetStep(void *, Entry3AFD0 *);
-
-extern void* gCatcherMotions[3];
-
 #pragma dont_inline on
-
-extern Entry3BBD8 gPitchingFormInfo[];
 
 #pragma dont_inline reset
 
@@ -324,66 +145,24 @@ extern Entry3BBD8 gPitchingFormInfo[];
 
 #pragma dont_inline reset
 
-extern void* gPlateUmpireMotions[3];
-
-extern f32 lbl_1_rodata_13298;
-f32 CommentaryFacts_GetRightFieldMetres(void *a, int b);
-f32 CommentaryFacts_GetLeftFieldMetres(void *a, int b);
-f32 Commentary_GetLandingX(void);
-int Commentary_GetStadium(void);
-
 #pragma dont_inline on
-
-extern u8 Commentary_IsNextReady(void *);
-extern u16 Commentary_CanSendPhrase(void *);
-extern s64 Commentary_TakeNext(void *);
-extern s32 Commentary_IsAtBat(void);
-extern s32 Commentary_IsPitcherSteppingOff(void);
 
 extern void fn_1_188690(u8 *);
 
-extern void CommentaryFacts_RefreshLeaders(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern s16 KssStream_GetPhraseDuration(void *);
-extern u16 Sound_GetQueuedCount(s32);
-
-s32 Commentary_GetPauseFrames(void *arg0, u32 arg1);
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-#pragma cplusplus on
-struct Obj1835F0 { char pad0[0x218]; void (Obj1835F0::*m218)(); };
-#pragma cplusplus reset
-extern int Commentary_OnStart(void *);
-extern s32 Commentary_OnFrame(void *);
-extern int Commentary_OnEnd(void *);
-extern s32 fn_1_B84E0(void *);
-
 #pragma dont_inline reset
-s32 Commentary_UsesFirstVoice(void *arg0);
 s32 Commentary_IsRunnerIndex(u32 arg0);
-s32 Commentary_GetBattingPlayer(void);
 u32 Commentary_GetPlateAppearanceCount(u32 arg0);
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-extern u8 *gMatch;
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -407,7 +186,14 @@ extern u8 *gMatch;
 #pragma dont_inline on
 
 #pragma dont_inline reset
-void Commentary_QueuePhraseThenFullVoice(void *arg0, s32 arg1, s32 arg2);
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -419,26 +205,12 @@ void Commentary_QueuePhraseThenFullVoice(void *arg0, s32 arg1, s32 arg2);
 
 #pragma dont_inline reset
 
-extern s32 Commentary_IsInfieldNormal(void);
-extern s32 Commentary_HasInfieldMoved(void);
-extern s32 Commentary_IsOutfieldIn(void);
-extern s32 Commentary_IsOutfieldDeep(void);
-extern s32 Commentary_HasOutfieldMoved(void);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern u8 lbl_1_data_3DFA8[];
-
-extern u8 lbl_1_data_3E060[];
-void *Commentary_PickPhraseOfList(void *arg0, void *arg1);
-void *Commentary_Say(void *arg0, void *arg1);
 void fn_1_1954C4();
 
-extern u8 lbl_1_data_3E070[];
-
-extern s32 Commentary_HasPitchingHero(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -965,15 +737,6 @@ void fn_1_187AC0(void *self, s32 id, s32 kind) {
     }
 }
 
-
-
-extern s32 Commentary_HasBattingHero(void);
-extern s32 Commentary_HasPitchingHero(void);
-extern u8 Commentary_GetPitchingHeroReason(void);
-
-extern s32 Commentary_HasBattingHero(void);
-extern u8 Commentary_GetBattingHeroReason(void);
-
 void fn_1_188648(s32 arg0) {
     labs(arg0);
 }
@@ -1015,7 +778,6 @@ void *Commentary_FindTeamPitcher(void *arg0, u8 *arg1);
 extern s32 CommentaryFacts_IsTiedForWinsLead(void *, u16, u32);
 extern s32 CommentaryFacts_IsWinsLeader(void *, u16, u32);
 typedef struct S6_18872C { s32 w[6]; } S6_18872C;
-typedef struct S24_18872C { s32 w[24]; } S24_18872C;
 typedef struct T_18872C { s32 w[24]; s32 f60; s32 f64; S6_18872C sub; s32 f80; } T_18872C;
 u8 *fn_1_188724(u8 *arg0) {
     return arg0 + 0x7F8;
@@ -1066,7 +828,6 @@ void fn_1_188734(S188734 *d, S188734 *__restrict s) {
 }
 #pragma use_lmw_stmw reset
 
-
 void fn_1_188880(void *arg0, s32 *arg1) {
     void *r;
     for (; arg1[0] != 0; arg1 += 5) {
@@ -1114,9 +875,6 @@ int fn_1_188A74(void) {
     return !Commentary_GetWinningTeam();
 }
 
-extern s32 CommentaryFacts_GetChampionClincher(void *);
-extern u16 MatchMember_GetId(void);
-extern void *Commentary_KeepNames(void *, s32);
 extern void fn_1_187AC0(void *, s32, s32);
 extern void fn_1_1871F0(void *, s32);
 int fn_1_188A9C(void *arg0) {
@@ -1160,7 +918,6 @@ u32 fn_1_188C18(void) {
     return r;
 }
 
-s32 Commentary_GetFirstTeam(void);
 s32 fn_1_188C34(void) {
     void *a = (void *)Commentary_GetFirstTeam();
     return Commentary_GetWinningTeam() != a;
@@ -1218,7 +975,6 @@ s32 fn_1_188D74(u8 *arg0) {
     return !(c - CommentaryFacts_GetDivisionClincher(Commentary_GetFacts(arg0), a, b));
 }
 
-void* Commentary_GetWinningTeam(void);
 u8 fn_1_188E68(u8 *arg0);
 u8 fn_1_188E44(void) { return fn_1_188E68(Commentary_GetWinningTeam()); }
 
@@ -1767,7 +1523,6 @@ u32 fn_1_18A144(void) {
 }
 
 #pragma dont_inline reset
-void* Commentary_GetFieldingTeam(void);
 extern u32 fn_1_18A1D0(void*, int);
 u32 fn_1_18A19C(int arg0) { return fn_1_18A1D0(Commentary_GetFieldingTeam(), arg0); }
 
@@ -1798,7 +1553,6 @@ s32 fn_1_18A230(void) {
     return cnt;
 }
 
-void* Commentary_GetBattingTeam(void);
 u32 fn_1_18A2FC(int arg0) { return fn_1_18A1D0(Commentary_GetBattingTeam(), arg0); }
 
 s32 fn_1_18A330(void) {
@@ -1972,7 +1726,6 @@ extern f32 Math_GetAbsoluteFloat(f32);
 extern f32 fn_1_18949C(void);
 extern f32 fn_1_18948C(void);
 extern u8 *fn_1_18AA38(u8);
-extern const f32 lbl_1_rodata_132CC;
 u16 fn_1_18AA28(void);
 f32 fn_1_18A9D0(f32 arg0);
 f32 fn_1_18A9D0(f32 arg0) { return Math_GetAbsoluteFloat(arg0); }
@@ -1987,8 +1740,6 @@ u8 fn_1_18A9D4(void) {
 
 u16 fn_1_18AA28(void) { return *(u16 *)(gMatch + 0x3A0); }
 
-extern f32 lbl_1_rodata_132D0;
-extern f32 Commentary_CalcAngle(s32, f32, f32);
 u8 *fn_1_18AA38(u8 arg0) { return gMatch + arg0 * 16 + 0xBC; }
 
 f32 fn_1_18AA50(s32 arg0) {
@@ -2157,7 +1908,6 @@ int fn_1_18B22C(void) {
     return ret;
 }
 
-extern void *Commentary_GetWinningTeam(void);
 int fn_1_18B2B4(void) {
     if (fn_1_18B118() != 0) {
         return *(u8 *)(fn_1_18B118() + 0x7);
@@ -2933,7 +2683,6 @@ s32 fn_1_18D048(u8 *arg0) {
     return ret;
 }
 
-s32 CommentaryFacts_IsChampionshipGame(void *arg0);
 s32 CommentaryFacts_GetChampionshipWins(void *arg0, void *arg1);
 s32 fn_1_18D0BC(u8 *arg0) {
     s32 ret = 0;
@@ -3068,7 +2817,6 @@ extern u32 fn_1_18AF44(void);
 extern u8 Commentary_IsPerfectGameOn(void);
 extern u32 fn_1_18A534(void);
 extern u8 Commentary_IsShutoutNearlyDone();
-extern u8 fn_1_2B90E0(s32);
 extern s32 fn_1_194868();
 s32 fn_1_18D62C(void) {
     s32 a = fn_1_18D68C();
@@ -3669,7 +3417,6 @@ extern s32 fn_1_191314(void);
 extern s32 fn_1_1921AC(void);
 extern void * Commentary_FindTeamPitcher(void *arg0, u8 *arg1);
 extern s32 Commentary_IsStartingBatter(void *arg0, s32 arg1);
-extern s32 Commentary_IsPlayerAgainstCpu(void);
 extern s32 CommentaryFacts_IsRunsBattedInLeader(void *, u16, s32);
 extern s32 CommentaryFacts_WonWinsTitle(void *, u16);
 extern s32 CommentaryFacts_WonWinsTitle_269218(void *, u16);
@@ -6729,7 +6476,6 @@ void fn_1_194EE4(void * self_) {
 #undef S
 #undef H
 
-
 s32 Commentary_CheckCondition(void *arg0, u32 arg1);
 void fn_1_19540C(u8 *arg0, s32 arg1, s32 arg2);
 void fn_1_1952FC(void *arg0, u32 arg1, u32 arg2) {
@@ -6863,7 +6609,6 @@ s32 fn_1_19563C(void *arg0, s32 arg1) {
     return r;
 }
 
-s32 Commentary_IsStartingBatter(void *arg0, s32 arg1);
 s32 fn_1_1956C4(void *arg0) {
     return Commentary_IsStartingBatter(arg0, (u8)fn_1_191B24());
 }
@@ -7164,4 +6909,3 @@ s32 fn_1_196220(void) {
     return cnt;
 }
 
-extern const f32 lbl_1_rodata_13C4C;

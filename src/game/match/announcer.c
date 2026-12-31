@@ -40,7 +40,6 @@ public:
 extern void *lbl_1_data_612E0[];
 s32 LineupColumnRow_Destroy(s32 arg0, int arg1);
 
-
 void Pane_Draw(void *);
 extern void Math_ClearVec4(void *);
 #pragma cplusplus on
@@ -59,12 +58,6 @@ extern "C" s32 Match_IsLifeMode(void);
 
 extern void Memory_Delete(void*);
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -73,14 +66,15 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma cplusplus reset
 
 #pragma opt_propagation off
 
-
 #pragma opt_propagation reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -96,7 +90,6 @@ int Memory_NewInHeap(s32, s32);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 
@@ -119,7 +112,6 @@ int Memory_NewInHeap(s32, s32);
 #pragma optimize_for_size reset
 
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 extern "C" void Layout_LoadPoint(void *, s32, s32);
@@ -148,9 +140,7 @@ extern "C" void Picture_SetData(void *, void *);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -181,7 +171,6 @@ extern "C" void Picture_SetData(void *, void *);
 
 extern void Picture_Destroy(void *, s32);
 extern void Pane_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -194,7 +183,6 @@ extern void Memory_Delete(void *);
 void Pane_Create(void *);
 void Picture_Create(void *);
 
-
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -204,7 +192,6 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -221,13 +208,10 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
-
 
 extern void *SurfBuilder_Create(s32);
 
@@ -239,34 +223,9 @@ extern void Pane_SetRoot(void *, s32);
 
 #pragma peephole reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-extern void Memory_Delete(void *);
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -274,9 +233,23 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 /* Starts sliding an element in (mode 1) or out (mode 2) from one of the screen's edges. */
 
@@ -298,9 +271,6 @@ extern void Memory_Delete(void *);
 #pragma optimize_for_size off
 #pragma dont_inline on
 
-
-extern void Picture_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -310,7 +280,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma use_lmw_stmw reset
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -424,7 +393,6 @@ extern s32 Team_GetVoiceNumber(void *);
 extern u32 Rand_StepMatchSeed(void);
 s32 Announcer_IsDayGame();
 s32 Announcer_IsAllStarGame();
-
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -583,12 +551,9 @@ void Announcer_CallNewBatter(u32 *arg0) {
 
 extern u8 **lbl_1_bss_12068;
 extern s32 Match_IsLifeMode(void);
-extern s32 Life_IsPlayerInMinors(void);
-extern s32 Team_GetVoiceNumber(void *);
 extern s32 lbl_1_rodata_1E9D8[];
 extern s32 Announcer_GetNameVoice(s32, void *);
 extern s32 Announcer_GetPositionVoice(s32, s32);
-extern u16 Player_GetId(void *);
 extern void Announcer_GetNumberVoices(void *, void *, s32 *, s32 *);
 extern void Announcer_Play(s32, s32);
 /* Makes the stadium announcer call the batter: position, number and full name. */
@@ -608,7 +573,6 @@ void Announcer_IntroduceBatter(void *arg0, void *arg1) {
 }
 
 s32 Announcer_GetNameVoice(s32, void *);
-u16 Player_GetId(void *);
 void Announcer_GetNumberVoices(void *, void *, s32 *, s32 *);
 void Announcer_Play(s32, s32);
 void Announcer_CallSeventhInningStretch(s32);
@@ -903,7 +867,6 @@ void Announcer_CallSafe(s32 arg0) {
     Announcer_Play(arg0, 0x823);
 }
 
-
 extern void Announcer_UpdateSituation(s32);
 void Announcer_CallSideChange(s32 arg0) {
     Announcer_UpdateSituation(arg0);
@@ -913,7 +876,6 @@ void Announcer_CallSideChange(s32 arg0) {
 void Screen_AttachNode(void *, void *);
 void *LineupColumn_Create(void *);
 void LineupColumnRow_Create(s32 *);
-void __construct_array(void *, void *, void *, s32, s32);
 void Announcer_OpenSideChange(s32 arg0) {
     Announcer_Play(arg0, 0x828);
 }
@@ -930,7 +892,6 @@ void Announcer_CallOuts(s32 arg0) {
     }
 }
 
-
 void Announcer_CallReachedBase(s32 arg0) {
     if (gMatch->unk3B != 1) {
         return;
@@ -938,7 +899,6 @@ void Announcer_CallReachedBase(s32 arg0) {
     Announcer_Play(arg0, 0x809);
 }
 
-extern u8 *gGameState;
 extern s32 Season_IsAllStarGame(void);
 
 void Announcer_CallForcedRun(s32 arg0) {
@@ -1039,7 +999,6 @@ extern "C" void LineupColumnRow_Clear(void *arg0) {
         M2C_FIELD(arg0, VObj231348 **, 0x10) = 0;
     }
 }
-
 
 #pragma opt_strength_reduction off
 extern "C" void *LineupColumn_Destroy(u8 *arg0, s32 arg1) {
@@ -1178,12 +1137,9 @@ s32 *LineupColumn_GetRow(u8 *arg0, s32 arg1) {
     return (s32 *)(arg0 + arg1 * 0x14 + 0x2F0);
 }
 
-
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
-
 
 #pragma function_align 4
 #pragma function_align reset

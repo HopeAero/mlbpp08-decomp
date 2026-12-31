@@ -8,30 +8,12 @@ extern void Memory_Delete();
 extern void Pane_Create(void *);
 extern void *Pane_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void MenuScreen_Destroy(void *, s32);
-extern void MenuScreen_Init(void *);
-extern void Screen_Update(void);
-extern void Match_GetMenuSide(void);
-extern const f32 lbl_1_rodata_EC00[2];
-extern s32 TeamLogo_GetMatchFile(s32, s32);
-extern s32 lbl_1_bss_8258[20];
-typedef struct {
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    u8 b4;
-    u8 b5;
-} Unk6Bytes;
 extern void PlayerNumberList_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void Slide_Destroy(void *, s32);
 extern void RowNodeList_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);
-extern void *memset(void *, int, unsigned long);
-extern void MenuScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern u8 lbl_1_data_18C48[];
 extern void *lbl_1_data_18D44[];
 extern void Picture_Create(void *, s32);
 extern void RowNodeList_Create(void *);
@@ -44,21 +26,10 @@ extern s32 PitcherMenu_GetFocusedIndex(void *);
 extern u8 *PlayerNumberList_GetAt(void *, s32);
 extern u8 Match_GetSideRowPlayerIndex(s32, u8);
 extern u32 *Match_GetRules(void);
-void LineupMenuFlags_Init(u8 *arg0);
-void *LineupCardSlot_Create(void *arg0);
-void *LineupCardSlot_Destroy(void *arg0, int arg1);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-struct VDelF68F4 { virtual void vf08(int); };
-extern "C" int LineupSnapshot_Destroy(int, int);
-extern "C" void fn_1_E4D1C(void *);
-
-#pragma cplusplus reset
-
-extern void MenuScreen_Build(void *);
 extern void Screen_SetState(void *, s32);
 
 #pragma cplusplus on
@@ -79,24 +50,8 @@ struct ObjF6EF4 {
     virtual void vfD8(); virtual s32 vfDC(); virtual s32 vfE0();
 };
 extern "C" void *fn_1_1B450(void *);
-extern "C" void MenuScreen_BuildParts(void *);
 extern "C" s32 Screen_GetLayer(void *, s32);
-extern "C" void LineupMenu_BuildCards(void *);
-extern "C" void PlayerSheet_SetController(void *, s32);
-extern "C" u8 LineupMenuFlags_HasHeader(u8 *arg0);
-extern "C" u8 LineupMenuFlags_HasTeamBanner(u8 *arg0);
-extern "C" u8 LineupMenuFlags_HasControlTag(u8 *arg0);
-extern "C" u8 LineupMenuFlags_HasTeamLogo(u8 *arg0);
-extern "C" u8 LineupMenuFlags_HasCards(void *arg0);
-extern "C" void LineupMenu_BuildHeader(void *arg0);
-extern "C" void LineupMenu_BuildTeamBanner(ObjF6EF4 *arg0, void *arg1);
-extern "C" void LineupMenu_BuildTeamLogo(void *arg0, void *arg1);
-extern "C" s32 fn_1_E4F78(void);
-extern "C" void *fn_1_E4E08(void *);
-extern "C" void LineupMenu_BuildControlTag(ObjF6EF4 *arg0);
 extern "C" s32 Match_GetSide(s32);
-extern "C" s32 fn_1_E4DE8(void *);
-extern "C" void Task_Update(s32);
 extern "C" s32 Input_GetSidePort(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -110,49 +65,19 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma cplusplus on
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
-extern "C" void Vec_AddSelf(void *, void *);
-extern "C" s32 TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
-extern "C" void LineupMenu_CreateTeamBanner(ObjF6EF4 *arg0, void *arg1, f32 x, f32 y);
-
-extern "C" void Screen_AddPictureGroupAt(void *, s32, s32, s32, f32, f32);
-
-extern "C" s32 TeamLogo_CreateForMatch(void *, s32, s32, s32, f32, f32);
 
 #pragma cplusplus reset
 
 #pragma dont_inline on
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void *Match_GetControlMode(void);
-extern "C" void *Match_GetGameMode(void);
-extern "C" void *ControlTag_PickOwner(void *, void *, s32);
-extern "C" void *ControlTag_GetPicture(void *, s32);
-extern "C" void Screen_AddLoadedPictureAt(void *, void *, s32, f32, f32);
-struct SlotF70AC {
-    u8 pad00[0xE0];
-    void *window;
-    void *cursor;
-    u8 padE8[0xF0 - 0xE8];
-};
-struct MenuF70AC {
-    u8 pad00[0x2950];
-    SlotF70AC slots[2];
-};
 extern "C" void Screen_AttachNode(void *, s32);
-extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
-extern "C" void *PlayerCard_GetNode(void *);
 extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" BOOL LineupMenuFlags_IsPitcherCard(u8 *arg0);
-extern "C" void PlayerCard_SetController(void *arg0, s32 arg1);
 extern "C" void LineupMenu_SetCardVisible(u8 *arg0, s32 arg1, s32 arg2);
 
 #pragma cplusplus on
@@ -162,37 +87,9 @@ extern "C" void LineupMenu_SetCardVisible(u8 *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-#pragma cplusplus on
-struct ObjF7250 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-extern "C" void PlayerCard_SetInputLocked(s32, s32);
 
-#pragma cplusplus reset
-
-u8 Condition_GetInjuryType(u32 *arg0);
-s32 PlayerCard_GetPage(void *arg0);
 s32 Match_GetSide(s32);
-void *Match_GetGameMode(void);
-void *Match_GetPlayer(s32, s32);
-u8 Contract_GetYearsWithTeam(u16);
-extern void *Season_GetMode(void);
-extern u32 *Player_GetConditionData(u16);
-extern u16 Contract_GetSalary(u16);
-extern void PlayerCard_SetPlayerWithContract(s32, s32, s32, u8, u16);
-extern void PlayerCard_SetInjury(s32, u8);
-extern void PlayerCard_SetPlayer(s32, s32);
-extern void PlayerCard_SetPage(s32, s32);
-extern u8 Condition_GetInjury(u32 *);
 #pragma cplusplus on
-struct MgrF72F8 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual s32 vf14(s32);
-};
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -300,41 +197,8 @@ public:
     virtual void vf40();
 };
 #pragma cplusplus reset
-u8 *LineupBackup_GetEntry(u8 *arg0, s32 arg1);
-u8 *LineupBackup_GetGroups(u8 *arg0);
-extern void Lineup_SetEntry(u8, s16, s32);
-extern void Lineup_SetGroups(s32, s32);
-extern void LineupMenu_ShowSideCardPlayer(void *, s32, s32, u8);
-extern void LineupMenu_ShowSideSheetPlayer(void *, s32, u8);
-extern void *LineupBackup_Init(void *);
-extern void LineupBackup_SetEntry(u8 *, s32, s32);
-extern void Lineup_BackupGroups(u8 *, s32);
-void LineupGroups_Copy(u8 *dst, u8 *__restrict src);
-extern s32 Lineup_GetRow(u8, s16);
-extern s32 Match_GetLineupGroups(s32);
-extern void *Memory_New(u32);
 
-#pragma cplusplus on
-
-extern "C" s32 fn_1_E4F78(void);
-extern "C" void *Match_GetPlayer(s32, s32);
-extern "C" u8 Contract_GetYearsWithTeam(u16);
-extern "C" void *fn_1_E4E08(void *);
-extern "C" void PlayerSheet_ShowPlayerWithYears(void *, s32, s32);
-extern "C" void PlayerSheet_ShowPlayer(void *, s32);
-extern "C" void PlayerSheet_SetInjury(void *, s32);
-
-extern "C" void LineupEntry_Copy(u8 *dst, u8 *__restrict src);
-
-#pragma cplusplus reset
-
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 extern void *PitcherMenu_Create(void *);
-extern void Lineup_SetEntry(u8, s16, s32);
-extern void Lineup_SetGroups(s32, s32);
-u8 *LineupBackup_GetEntry(u8 *arg0, s32 arg1);
-u8 *LineupBackup_GetGroups(u8 *arg0);
 
 /* Initializes the pitcher lineup editing screen object. */
 void *PitcherMenu_Create(void *arg0) {
@@ -395,7 +259,6 @@ void *PitcherMenu_Destroy(void *arg0, int arg1) {
 
 #pragma cplusplus on
 extern "C" void LineupMenu_Init(void *);
-extern "C" void *fn_1_1B450(void *);
 extern "C" void LineupMenuFlags_SetHeader(void *, s32);
 extern "C" void LineupMenuFlags_SetTeamBanner(void *, s32);
 extern "C" void fn_1_1B448(void *, s32);
@@ -535,22 +398,15 @@ struct ObjF7E34 {
     virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
     virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(f32, f32);
 };
-extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void *Screen_CreatePanel(s32, s32);
 extern "C" void *ScrollBar_Add(void *, s32, s32, s32, f32, s32, s32, s32, s32);
 extern "C" void ScrollBar_SetPos(void *, f32, f32);
 extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
-extern "C" void Screen_AttachNode(void *, s32);
-extern "C" void *CursorFrame_New(void *, s32);
-extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" s8 *Text_GetLanguage(void);
-extern "C" void Math_ClearVec4(void *);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Pane_SetClipping(void *, s32);
 extern "C" void Pane_SetRectTransformed(void *, s32);
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" u8 lbl_1_bss_82A8[];
 extern "C" u8 lbl_1_bss_82B8[];
 /* Builds the bullpen panel, clip container, rows, top buttons, cursor frames, and scroll bar. */
@@ -606,7 +462,6 @@ extern "C" __declspec(weak) void Math_ClearVec4(void *arg0) {
     v[3] = 1.0f;
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -668,7 +523,6 @@ extern "C" F8318Obj *PlayerRow_GetPlate(void *);
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void Pane_GetWorldPos(f32 *, void *);
 extern "C" void Math_CopyVec4_F118(f32 *, f32 *);
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" int PitcherPick_IsActive(void *);
 extern "C" int PitcherPick_GetIndex(int *);
 extern "C" void PitcherMenu_RefreshCards(F77F4Obj *);
@@ -782,7 +636,6 @@ extern "C" void PitcherMenu_RefreshCards(F77F4Obj *arg0) {
 #pragma cplusplus on
 s32 lbl_1_data_18D40 = 0x400492c4;
 extern "C" void *PlayerRow_New(void *, void *, s32, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Pane_SetPosXY(void *obj, f32 x, f32 y);
 extern "C" void PlayerRow_SetRolePictureFromFile(void *, s32, s32);
 extern "C" s16 PlayerPlate_GetHeight();
@@ -1270,7 +1123,6 @@ extern "C" void PitcherMenu_ScrollToTop(void *p, s32 arg1) {
     }
 }
 
-extern "C" void Pane_GetWorldPos(f32 *, void *);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 /* Advances the bullpen scroll animation and keeps the picked-pitcher frame aligned. */
 extern "C" void PitcherMenu_UpdateScroll(void *arg0) {

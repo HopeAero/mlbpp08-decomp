@@ -4,7 +4,6 @@
 /* Texts loaded before the page opens, 0 ends the list. */
 /* Pictures of the two plates, 0 ends each list. */
 
-
 extern int ShopCart_Destroy(int arg0, int arg1);
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
@@ -12,7 +11,6 @@ void *lbl_1_data_164658[4] = { 0, 0, (void *)ShopCart_Destroy, 0 };
 
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
-
 
 extern s32 Memory_New(s32);
 extern u32 gShopCart;
@@ -55,45 +53,34 @@ extern s32 Save_IsUnlocked(s32);
 extern void *ShopCart_GetEntry(void *, s32);
 extern void ShopCartEntry_SetOwned(void *, s32);
 
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
+#pragma dont_inline on
 
-void *Memory_NewInHeap(s32, s32);
+#pragma dont_inline reset
 
+#pragma dont_inline on
+#pragma dont_inline reset
+
+#pragma dont_inline on
+#pragma dont_inline reset
 
 void *ShopCardPool_Get(void);
 #pragma dont_inline on
-void *ShopCardPool_Get(void);
 #pragma dont_inline reset
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
-
 
 #pragma scheduling off
 #pragma scheduling reset
@@ -108,8 +95,6 @@ void *ShopCardPool_Get(void);
 #pragma auto_inline reset
 #pragma cplusplus reset
 
-
-extern s32 Save_IsUnlocked(s32);
 extern void *ShopCart_Get(void);
 extern void *lbl_1_data_164658[];
 
@@ -204,7 +189,6 @@ void *ShopCart_Get(void) {
     return (void *)gShopCart;
 }
 
-extern void *ShopCardPool_Get(void);
 extern void ShopCardPool_ClearOrders(void *);
 extern void *ShopItem_Get(u32);
 extern u8 ShopCartEntry_GetAmount(void *);
@@ -469,7 +453,6 @@ void SoundOptions_StartMatch(void) {
 #pragma legacy_struct_alignment reset
 #pragma ppc_iro_level reset
 
-
 #pragma dont_inline on
 void SoundOptions_ApplyLevels(u8 *arg0) {
     extern void SoundLevels_SetVoice(s32);
@@ -609,14 +592,12 @@ void *SoundMenu_NewInMatch(s32 arg0) {
 }
 void *SoundMenu_Create(void *self_, s32 flag_);
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -630,7 +611,6 @@ extern u8 *gGameState;
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma opt_loop_invariants reset
-
 
 #pragma dont_inline off
 #pragma cplusplus on
@@ -651,7 +631,6 @@ extern u8 *gGameState;
 #pragma opt_propagation reset
 #pragma dont_inline reset
 extern void *Engine_GetSound(void);
-
 
 u32 gShopCart;
 

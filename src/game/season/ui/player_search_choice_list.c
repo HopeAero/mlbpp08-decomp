@@ -1,5 +1,6 @@
 /* Functions from 0x0059F97C to 0x005A06C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/pane.h"
 
 extern void *lbl_1_data_14D9F0[];
 extern void *lbl_1_data_14DA60[];
@@ -344,7 +345,6 @@ Vec59FE3C SeasonLayout_GetPicturePosition(s32, s32);
 Rect59FE3C SeasonLayout_GetIntegerBounds(s32, s32, s32);
 void *ScrollListBase_GetBackNode(void *);
 Sprite59FE3C *Screen_CreatePanel(void *, s32);
-void Pane_SetRoot(void *, s32);
 void Pane_SetPos(void *, const Vec59FE3C *);
 s32 Rect_GetWidth(const Rect59FE3C *);
 s32 Rect_GetHeight(const Rect59FE3C *);

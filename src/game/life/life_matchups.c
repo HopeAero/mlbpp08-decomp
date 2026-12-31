@@ -15,8 +15,6 @@ void *IdList_CopyFrom(void *arg0, void *arg1);
 void IdList_InitBlock(void *);
 typedef struct Rank4BC9FC { u16 id; u32 a; u32 b; } Rank4BC9FC;
 extern u8 lbl_1_bss_1DCD8[];
-void fn_1_86644(void *);
-void List_AddPlayerId();
 void LifeMatchup_Clear(void *arg0);
 void LifeMatchup_Copy(void *arg0, const void *arg1);
 
@@ -90,7 +88,6 @@ s32 LifeStatsTable_WriteNumber(void *obj, u32 kind, u32 v) {
 }
 #pragma fp_contract reset
 #pragma opt_common_subs reset
-
 
 /* Finds the three batters the MLB Life pitcher held best: average of .200 or less in 5 at-bats. */
 void LifeStats_FindEasyBatters(void *arg0)
@@ -333,14 +330,10 @@ void *IdList_InitCopy(void *arg0, void *arg1) {
     return arg0;
 }
 
-extern u8 lbl_1_data_91A8[];
-extern u8 lbl_1_data_91B4[];
-extern u8 lbl_1_bss_1DCC8[];
 void IdList_Clear(void *);
 u32 fn_1_88310(void *);
 void *fn_1_8830C(void *, u32);
 void IdList_Append(void *, void *);
-void IdList_InitBlock(void *);
 void *IdList_InitCopy(void *arg0, void *arg1);
 void *IdList_CopyFrom(void *arg0, void *arg1);
 void *IdList_CreateCopy(void *arg0, void *arg1);
