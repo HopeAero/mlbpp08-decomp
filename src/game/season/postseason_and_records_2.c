@@ -1,5 +1,7 @@
 /* Functions from 0x0061A9A0 to 0x0062227C of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -40,14 +42,6 @@
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
-typedef struct RetireRule {
-    s32 group;    /* 0x00: player list filter */
-    s32 minAge;   /* 0x04: youngest candidate */
-    s32 sortKey;  /* 0x08: list sort */
-    s32 maxValue; /* 0x0C: stop once a candidate's sort value is above it */
-    s32 roll1;    /* 0x10: chance (of 100) of the first roll */
-    s32 roll2;    /* 0x14: second roll, for players 0x80BA0194 flags */
-} RetireRule;
 typedef struct PlayerListVt {
     void *pad0[2];
     s32 (*count)(void *); /* +8 */
@@ -80,8 +74,8 @@ u32 Retirement_CanLoseBatter(u8 *, void *);
 u32 Retirement_CanLosePitcher(u8 *, void *);
 s32 fn_1_62AB40();
 #pragma cplusplus on
-struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidates */
-struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 vf10(void *); };   /* 0x81049DDC: +0xC age of a player id, +0x10 a number of a record (draft row; probably its age) */
+ /* the season retire candidates */
+   /* 0x81049DDC: +0xC age of a player id, +0x10 a number of a record (draft row; probably its age) */
 #pragma cplusplus reset
 extern void Awards_RemovePlayer(s32, s32);
 extern void *memset(void *, int, unsigned long);
@@ -105,31 +99,16 @@ extern void *fn_1_4C376C(void *);
 struct Rod12_6155_ { u32 a, b, c; };
 extern void *lbl_1_data_155690[];
 extern void *lbl_1_data_15569C[];
-struct Rod12_6155 { u32 a, b, c; };
 extern s32 fn_1_873A4(void *);
 extern s32 Roster_GetOwnPlayersRoom(void *);
 extern void PlayerSearch_ExcludeLifePlayer(void);
 extern void *lbl_1_data_1556CC[];
 s32 Retirement_CalcRoom(void *arg0);
 #pragma cplusplus on
-struct DCF0Obj {
-    virtual void vf08(int);
-    DCF0Obj *next;
-    DCF0Obj *prev;
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class Obj63999C {
-public:
-    u8 pad0[0x38];
-    int state;
-    int prevState;
-};
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 #pragma cplusplus on
 struct VCls621AB8 { virtual void vf08(s32); };
-struct VCls621B58 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
 extern void *Season_GetPlayerForgetter(void);
 extern void *Roster_GetManager(void);
@@ -144,14 +123,6 @@ extern void *lbl_1_rodata_3F040[];
 typedef struct T61CF08 { s16 (*f[15])(void *); } T61CF08;
 extern void *lbl_1_rodata_3F08C[];
 extern s32 TeamRecord_GetWins(void *);
-#pragma cplusplus on
-struct VObj624D54 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C();
-};
-#pragma cplusplus reset
 extern s32 Season_GetMonth(void *);
 extern void *NumberMap_Create(void *);
 extern void NumberMap_End(void *, void *);
@@ -203,24 +174,6 @@ extern void *lbl_1_data_155684[];
 extern void fn_1_32EB0(void *);
 struct D8008_Tree;
 #pragma cplusplus on
-class L62EB20_Obj {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual int vf20();
-    u8 pad0[0x38];
-    s32 prev;
-    s32 state;
-    u8 pad1[0x8];
-    u8 sub[0x20];
-    u8 flag;
-    u8 clr1;
-    u8 clr2;
-};
 extern "C" void (L62EB20_Obj::*lbl_1_data_1560E0[])();
 extern "C" void fn_1_32EB0(void *);
 #pragma cplusplus reset
@@ -236,20 +189,9 @@ extern u8 *Standings_GetDivisionRow(void *, s32, s32);
 extern s32 Season_CountDivisionTeams(void *, s32);
 extern s32 Roster_GetTeamSize(s32, s32);
 extern s32 Roster_GetPlayerIdAt(s32, s32, s32);
-#pragma cplusplus on
-class VClsAlloc {
-public:
-    virtual void *vf08(int, int);
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void *vf14(int, int);
-};
-#pragma cplusplus reset
 struct D8008_Tree;
 #include "unk8003E330.h"
 #include "pair.h"
-
-typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
 
 typedef struct D8008_Node {
     u8 pad0[0x8];
@@ -303,9 +245,7 @@ extern "C" s32 SeasonAwardEntry_IsForPlayer(void *, int);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
@@ -355,7 +295,6 @@ extern "C" void fn_1_610A34_old(void *arg0, s32 arg1) {
     }
 }
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -502,7 +441,6 @@ extern s32 Season_IsTeamPlace(s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -606,7 +544,6 @@ extern "C" {
 
 #pragma inline_depth reset
 #pragma cplusplus on
-struct O615088 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void f(void *); };
 #define CALL615088(q, ...) ((*(O615088 **)(q))->f(__VA_ARGS__))
 #pragma cplusplus reset
 
@@ -748,9 +685,6 @@ void TieList_End(void *arg0, void *arg1);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
-typedef struct { s32 val; s32 id; } Cand619260;
-typedef struct { s32 w[6]; } List619260;
 
 void PostseasonSeed_Copy(void *arg0, void *arg1);
 
@@ -1738,7 +1672,6 @@ int RecordLinkMapIter_Equal(void *arg0, void *arg1) {
 typedef struct E61C194 { u8 unk0[0x26]; u16 unk26; s32 b0 : 16; s32 kind : 4; s32 b20 : 12; } E61C194;
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-typedef struct Table61C194_1 { s32 v[4]; } Table61C194_1;
 const u32 lbl_1_rodata_3EF88[10] = { 0, 1, 2, 3, 5, 4, 7, 6, 8, 9 };
 __declspec(section ".rodata") static Table61C194_1 lbl_1_rodata_3EFB0 = { {16, 16, 19, 15} };
 /* Marks in the record book that a player is without a club, or that he has one again. */
@@ -3512,16 +3445,6 @@ void Roster_AfterMove(void *, s32, u16);
 void Roster_GiveUniformNumber(void *, s32, u16);
 void Roster_PickLevelAfterMove(void *, s32, u16);
 #pragma cplusplus on
-struct Pad620834 { char pad[0x34D0]; };
-struct Obj620834 : Pad620834 {
-    virtual void vf08(s32); virtual void vf0C(s32, void *); virtual void vf10(void *); virtual void vf14(void *);
-};
-struct VObj620834 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(s32, void *);
-};
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 /* Gives a new player a free number in the league and copies his record; without free numbers it fails. */
@@ -3914,7 +3837,6 @@ void Roster_PickLevelAfterMove(void *arg0, s32 team, u16 id) {
         }
     }
 }
-
 
 /* Gives a free uniform number to a player who has none in his new team. */
 void Roster_GiveUniformNumber(void *arg0, s32 arg1, u16 arg2) {

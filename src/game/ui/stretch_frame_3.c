@@ -1,5 +1,7 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -22,22 +24,6 @@ void StretchFrame_SetPos(void *, f32, f32);
 }
 #endif
 #pragma cplusplus on
-struct S6F7C8 {
-    s32 state;
-    u8 unk4;
-    s32 unk8;
-    s32 unkC;
-    void (S6F7C8::*m10)();
-    void *unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    u8 unk2C;
-    s32 unk30;
-    s32 unk34;
-    void *unk38;
-    s32 unk3C;
-};
 extern void (S6F7C8::*const __ptmf_null)();
 #pragma cplusplus reset
 #define RET_6B374 void *
@@ -688,9 +674,6 @@ extern "C" void *StretchFrame_New(void *, s32);
 
 #pragma cplusplus on
 
-struct VObj73E20 {
-    virtual void vf08(s32);
-};
 
 #pragma cplusplus on
 #pragma cplusplus reset

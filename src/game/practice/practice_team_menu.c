@@ -1,5 +1,7 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/practice/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -19,7 +21,6 @@
 #include "game/edit/looks_editor.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
-typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
 #define MS_J (I296.j)
@@ -27,15 +28,6 @@ extern MSortState I296;
 #define MS_N (I296.n)
 #define MS_A (I296.a)
 #define MS_B (I296.b)
-typedef struct { s32 a; s32 b; } Fn2C39ACE;
-typedef struct {
-    u8 pad0[0x200];
-    s32 count;
-    s32 units;
-    u8 pad1[4];
-    u8 list[0x714];
-    Fn2C39ACE tbl[200];
-} Fn2C39ACS;
 static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
     s32 k;
     for (k = lo; k < hi; k++) {
@@ -63,22 +55,6 @@ struct VDelObj {
 
 extern void *lbl_1_data_6F168[];
 extern void *PracticeTeamMenu_Create(void *);
-
-typedef struct Unk28FA58Elem {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3[0x41];
-    u8 unk44;
-    u8 unk45[0x2B];
-} Unk28FA58Elem;
-
-typedef struct Unk28FA58 {
-    u8 unk0[0x10];
-    u8 unk10;
-    u8 unk11[0x89F];
-    Unk28FA58Elem unk8B0[4];
-} Unk28FA58;
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
@@ -267,22 +243,6 @@ void Screen_Update(void *);
 
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-#pragma cplusplus on
-struct VObj2A11C0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32 a, s32 b);
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma scheduling 750
@@ -291,17 +251,6 @@ struct VObj2A11C0 {
 #pragma cplusplus reset
 
 /* The match settings word of Match_GetRules, with the two flags of Bits297E7C.b apart. */
-typedef struct Bits2A8078 {
-    u32 a : 3;
-    u32 pad1 : 6;
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 c : 2;
-    u32 f : 1;
-    u32 pad2 : 11;
-    u32 d : 1;
-    u32 pad3 : 6;
-} Bits2A8078;
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

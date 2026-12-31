@@ -1,5 +1,8 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/menu/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -17,45 +20,17 @@
 #include "game/ui/scroll_window.h"
 #include "game/ui/batter_grade_row.h"
 #pragma cplusplus on
-class Vt570318 {
-public:
-    virtual void vf08(s32);
-};
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
-struct Obj57068C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual s32 v3C();
-};
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
-typedef struct { s32 a, b, c; } Words3_5739;
 static inline void cp573174(void *dst, void *src) {
     *(Words3_5739 *)dst = *(Words3_5739 *)src;
 }
 
 extern void SeasonScreen_Init(void *);
-#pragma cplusplus on
-struct Obj56562C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
-#pragma cplusplus reset
 extern void SeasonScreen_Refresh(void *);
 void SeasonScreen_Build(void *);
 void SeasonScreen_RequestCommonFiles(void *);
@@ -64,10 +39,6 @@ extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 #pragma cplusplus on
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-class Unk571Del {
-public:
-    virtual ~Unk571Del();
-};
 extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30] */
 extern const s32 rowCounts563880[];
 #pragma cplusplus reset
@@ -279,18 +250,6 @@ extern "C" {
 
 #pragma cplusplus on
 /* Screen object that owns the widgets freed by SeasonTeamHistoryMenu_Release. */
-struct Unk56D3FC {
-    u8 pad0[0x2BE4];
-    Unk571Del *cursor;
-    Unk571Del *summaryValues[10];
-    Unk571Del *winRateValues[8];
-    Unk571Del *summaryWordmark;
-    Unk571Del *winRateWordmark;
-    s32 teamPicker;
-    Unk571Del *pages[2];
-    Unk571Del *tabs[2];
-    Unk571Del *tabBacks[2];
-};
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -358,16 +317,6 @@ struct S56D9CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma dont_inline reset
 #pragma cplusplus on
 #pragma dont_inline on
-struct O56E7FC {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual s32 v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual s32 v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual s32 v74();
-};
-struct T56E7FC { char pad[0x2bc4]; O56E7FC *o[3]; };
 #define CUR (((T56E7FC *)self)->o[*(s32 *)(self + 0x2ba8)])
 
 #pragma dont_inline reset
@@ -397,7 +346,6 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 #pragma cplusplus reset
 
 void Math_SetPoint(void *, f32, f32);
-
 
 #pragma dont_inline on
 

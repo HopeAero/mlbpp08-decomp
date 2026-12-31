@@ -1,5 +1,6 @@
 /* Functions from 0x005BE6D0 to 0x005BF4F0 of ovl_main. */
 #include "common.h"
+#include "game/season/types.h"
 #include "engine/memory.h"
 #include "unk8003E330.h"
 #include "game/arrange/pitcher_select_menu.h"
@@ -12,16 +13,9 @@
 #include "game/season/ui/season_screen.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
-typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 #pragma cplusplus on
 struct Unk5C2F8C;
 typedef int (Unk5C2F8C::*Unk5C2F8CFn)();
-struct Unk5C2F8C {
-    s32 unk0;
-    Unk5C2F8C_Hdr *unk4;
-    s32 unk8;
-    s16 unkC;
-};
 #pragma cplusplus reset
 extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
@@ -29,16 +23,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-typedef struct Unk5C15B0 {
-    u32 unk0;
-    s32 fatigue : 8;
-    s32 form : 6;
-    u32 energy : 10;
-    u32 unk4_24 : 4;
-    u32 unk4_28 : 4;
-    u32 absence : 4;
-    u32 unk8_4 : 28;
-} Unk5C15B0;
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -559,8 +543,6 @@ void *Player_GetEnergy(void *arg0) {
     return 0;
 }
 #pragma dont_inline reset
-typedef struct { u8 pad0[0x7D8]; u8 b7D8; u8 pad1[0x89C - 0x7D9]; } Team5BF31C;
-typedef struct { u8 pad0[0x6D8]; Team5BF31C teams[2]; } G5BF31C;
 typedef struct { u8 v0; u8 pad[3]; u16 v4; } Q5BF31C;
 typedef struct { u8 pad0[0xC]; void *p0C; u8 pad1[8]; Q5BF31C *p18; } P5BF31C;
 extern G5BF31C *gMatch;

@@ -1,5 +1,7 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/hud/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/picture.h"
@@ -25,13 +27,6 @@
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-#pragma cplusplus on
-struct VObjB8094Cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 extern u32 lbl_1_data_9548[];
 extern void *lbl_1_data_9538[];
 extern void Button_SetPicture(void *, s32, u32);
@@ -43,20 +38,6 @@ extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
-#pragma cplusplus on
-class VCallObjA9020 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
-class VCallObjB0660 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-};
-#pragma cplusplus reset
 extern u8 *gAtBat;
 extern u8 *gMatch;
 extern void *Button_Create(void *, void *);
@@ -112,7 +93,6 @@ void SkillStrip_Build(void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
 #pragma cplusplus reset
 
@@ -210,11 +190,6 @@ struct Strip_8CBC8 {
     u8 back[0x200 - 0x100];     /* 0x100 */
     Part_8CBC8 *text;           /* 0x200 */
     s32 source;                 /* 0x204: 2 = player shown on request, others = player of the match */
-};
-struct Player_8CBC8 {
-    u8 pad0[0x42];
-    u8 skills[8];               /* 0x42: 0x8D and 0xFF = no more */
-    u8 skill(s32 n) const { return skills[n]; }
 };
 extern "C" int QuickPlay_GetSpeed(void);
 extern "C" void SkillStrip_SetVisible(void *, s32);

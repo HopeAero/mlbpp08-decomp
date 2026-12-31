@@ -1,5 +1,6 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/roster/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -81,13 +82,6 @@ void PositionBadge_SetPosition(void* arg0, u8 arg1);
 extern void* Picture_GetData(void* arg0);
 void *StretchFrame_New(void *arg0, s32 arg1);
 void Pane_SetRoot(void *arg0, s32 arg1);
-#pragma cplusplus on
-struct UnkA2FCCls {
-    virtual void vf08(int);
-    virtual void vf0C(int);
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 
 void *Pane_SetPosXY(void *);
 s8 Injury_GetLoweredPitcherAbilities(void *);
@@ -119,7 +113,6 @@ void NumberText_SetValue(void *, s32, s32, s32);
 #pragma dont_inline reset
 
 extern void *LayerGroup_GetLayer(void *, s32);
-
 
 void *PlayerPlate_New(void *, s32);
 
@@ -153,15 +146,6 @@ void Player_ReadRosterEntry(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-struct Unk4AE0Cls {
-    virtual void vf08(int);
-    virtual void vf0C(int);
-    virtual void vf10(int);
-};
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 

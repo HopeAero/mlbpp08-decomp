@@ -1,5 +1,7 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/hud/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -68,10 +70,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
 static inline void DelSlot91358(VCallObj89274 **slot) {
     VCallObj89274 *o = *slot;
     if (o != 0) {
@@ -128,7 +126,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 extern void FileLoader_Release(void *, s32);
 
 #pragma cplusplus on
-class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
 
 #pragma cplusplus reset

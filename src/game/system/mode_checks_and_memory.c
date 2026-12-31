@@ -1,8 +1,8 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/file/file_data.h"
 #include "game/system/mode_checks_and_memory.h"
-typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
 #define MS_J (I296.j)
@@ -16,21 +16,7 @@ extern void *Picture_ResolveData(s32, u32);
 extern u8 lbl_1_data_6E3E8[];
 extern u8 fn_1_291B40();
 
-typedef struct Unk28FA58Elem {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3[0x41];
-    u8 unk44;
-    u8 unk45[0x2B];
-} Unk28FA58Elem;
 
-typedef struct Unk28FA58 {
-    u8 unk0[0x10];
-    u8 unk10;
-    u8 unk11[0x89F];
-    Unk28FA58Elem unk8B0[4];
-} Unk28FA58;
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 

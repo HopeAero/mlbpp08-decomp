@@ -1,5 +1,6 @@
 /* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/memory.h"
 #include "pair.h"
 #include "game/match/hud/milestone_panel.h"
@@ -28,10 +29,6 @@ void LeagueBests_Fill(void *, s32);
 void *PerformanceScore_Init(void *);
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
-class Vt593Dtor {
-public:
-    virtual void vf08(s32);
-};
 class VObj_58F5E8 {
 public:
     virtual void vf08();

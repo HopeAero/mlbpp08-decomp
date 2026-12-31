@@ -1,5 +1,7 @@
 /* Functions from 0x001B952C to 0x001BA0E0 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/ui/types.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -13,9 +15,6 @@ extern u8 lbl_1_data_454D8[];
 extern void *Slide_Create(void *);
 extern void *lbl_1_data_4550C[];
 #pragma cplusplus on
-struct V1B975C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); };
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -24,31 +23,7 @@ struct B96Node { virtual void vf08(int); };
 void SlideList_Clear(void *);
 extern void *lbl_1_data_45518[];
 
-
 extern void *Math_SetPoint(void *, f32, f32);
-#pragma cplusplus on
-struct fn_1_1B9E18_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual s32 vf2C();
-    char pad[0x1C];
-    f32 f20;
-    f32 f24;
-    s32 f28;
-    char pad2[1];
-    u8 f2D;
-    u8 f2E;
-    char pad3[1];
-    u8 f30[0x44];
-};
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -57,7 +32,6 @@ struct fn_1_1B9E18_cls {
 #pragma cplusplus on
 
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -70,7 +44,6 @@ struct fn_1_1B9E18_cls {
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
@@ -164,7 +137,6 @@ extern int SlideList_GetPreviousNode(int* arg0);
 
 #pragma cplusplus on
 
-struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma scheduling once
 #pragma dont_inline off

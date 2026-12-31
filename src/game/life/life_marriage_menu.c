@@ -1,5 +1,6 @@
 /* Functions from 0x00421164 to 0x004231D8 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -33,9 +34,6 @@ extern void LifeChildrenBoxHolder_InitNull(void *);
 extern void __construct_array();
 extern void *lbl_1_data_135048[];
 #pragma cplusplus on
-struct D6A40_Del {
-    virtual ~D6A40_Del();
-};
 struct D890C_Holder {
     D6A40_Del *object;
 };

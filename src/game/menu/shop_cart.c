@@ -1,5 +1,6 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/memory.h"
 #include "pair.h"
 /* Texts loaded before the page opens, 0 ends the list. */
@@ -12,10 +13,6 @@ void *lbl_1_data_164600[4] = { 0, 0, (void *)ShopWallet_Destroy, 0 };
 
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
-
-#pragma cplusplus on
-struct VDel5557D4 { virtual void vf08(int); };
-#pragma cplusplus reset
 
 #pragma cplusplus on
 class C6EDA7C;
@@ -178,7 +175,6 @@ void ShopWallet_AddDoubles(u8 *arg0, s32 arg1) {
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset

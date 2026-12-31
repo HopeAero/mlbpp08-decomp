@@ -1,5 +1,6 @@
 /* Functions from 0x8000A594 to 0x8000AC60. */
 #include "common.h"
+#include "engine/file/types.h"
 #include "engine/memory.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -19,9 +20,6 @@ s32 fn_8000AC58(void);
 void *memset(void *, int, u32);
 extern void *lbl_80145ED8[];
 extern void Surf_SetQuad(void*, s32, u8, u8, s32, s32, s32, s32, s16, s16, s32);
-
-typedef struct Item { s16 fields[14]; } Item;
-typedef struct Container { u32 first; u32 count; u32 pad[4]; Item *items; } Container;
 
 typedef u16 MeshCount80009708;
 void Surf_SetQuadCount(s16 *p, MeshCount80009708 value);
@@ -121,30 +119,7 @@ void Surf_SetAllUv(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 
 void Surf_SetAllTextures(Container *p, u8 value) { u32 i; for (i = 0; i < p->count; i++) { ((u8 *)&p->items[i])[24] = value; } }
 
-struct Sprite_800083DC; 
-
-struct Node_800083DC;
-typedef struct Head_800083DC { void *vtbl; struct Node_800083DC *next; struct Node_800083DC *prev; } Head_800083DC;
-typedef struct Queue_800083DC { void *vtbl; s32 size; s32 blocks; s32 used; Head_800083DC head; } Queue_800083DC;
 /* sprite: a queue of offsets, a queue of images and two tables of ids */
-typedef struct Sprite_800083DC {
-    void *vtbl;
-    Queue_800083DC layers;
-    u8 pad20[0x100];
-    void *vtbl120;
-    Queue_800083DC offsets;
-    u8 pad140[0x80];
-    void *vtbl1C0;
-    u16 unk1C4;
-    u16 unk1C6;
-    u16 unk1C8;
-    u16 capacity;
-    u8 unk1CC;
-    u8 unk1CD;
-    u32 *idsA;
-    u32 *idsB;
-    void *unk1D8;
-} Sprite_800083DC;
 #pragma push
 #pragma cplusplus on
 #pragma always_inline on
@@ -153,39 +128,6 @@ typedef struct Sprite_800083DC {
 #pragma cplusplus reset
 #pragma pop
 
-
-typedef struct SurfVertex8000A594 {
-    s16 fields[10];
-    u8 color[4];
-    u8 pad18[4];
-} SurfVertex8000A594;
-typedef struct SurfPair8000A594 { s32 unk0; s32 unk4; } SurfPair8000A594;
-typedef struct SurfHeader8000A594 {
-    u32 magic;
-    u32 size;
-    s32 unk8;
-    s16 unkC, unkE;
-    s16 unk10, unk12;
-    s16 unk14;
-    u16 count;
-    SurfVertex8000A594 *items;
-    SurfPair8000A594 *pairA;
-    SurfPair8000A594 *pairB;
-    s32 unk24;
-    s32 unk28;
-} SurfHeader8000A594;
-typedef struct Surf8000A594 {
-    void *vtbl;
-    u32 count;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    SurfVertex8000A594 *items;
-    SurfHeader8000A594 header;
-    SurfPair8000A594 pairA;
-    SurfPair8000A594 pairB;
-} Surf8000A594;
 static inline void Surf8000A594_SetColor(Surf8000A594 *self, u32 index, u8 r, u8 g, u8 b, u8 a) {
     self->items[index].color[0] = r;
     self->items[index].color[1] = g;
@@ -269,7 +211,6 @@ void Surf_SetAllQuads(void *arg0, u8 arg1, u8 arg2, s32 arg3, s32 arg4, s32 arg5
 s32 fn_8000AC50(void) { return 0; }
 
 s32 fn_8000AC58(void) { return 0; }
-
 
 /* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */
 void *lbl_80145ED8[4] = { 0, 0, (void *)Surf_Destroy, 0 };

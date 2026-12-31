@@ -1,5 +1,7 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/hud/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -8,26 +10,6 @@
 #include "engine/2d/pane.h"
 #include "game/match/game_root.h"
 #include "game/roster/pitch_chart.h"
-#pragma cplusplus on
-struct V9183CObj {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44(void *);
-};
-#pragma cplusplus reset
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -63,14 +45,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
-class VCallObjA9020 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
 static inline void DelSlot91358(VCallObj89274 **slot) {
     VCallObj89274 *o = *slot;
     if (o != 0) {
@@ -116,14 +90,12 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
 
 #pragma cplusplus reset
@@ -271,7 +243,6 @@ static inline void vis9B73C(void *o, int v) { ((V9183CObj *)o)->vf10(v); }
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma cplusplus on
-class V9BBF0 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); };
 static inline void V10_9BBF0(void *o, int a) { ((V9BBF0 *)o)->v10(a); }
 static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 #pragma cplusplus reset
@@ -286,7 +257,6 @@ static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma cplusplus on
-class V9BFB4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); };
 static inline void V10_9BFB4(void *o, int a) { ((V9BFB4 *)o)->v10(a); }
 static inline void V44_9BFB4(void *o, s32 a) { ((V9BFB4 *)o)->v44(a); }
 #pragma cplusplus reset
@@ -360,7 +330,6 @@ extern "C" {
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus on
-class VA0DC4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
 static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
 #pragma cplusplus reset
 #pragma push
@@ -400,7 +369,6 @@ extern "C" {
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma  cplusplus on
-class VA4974 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
 static inline void V10_A4974(void *o, int a) { ((VA4974 *)o)->v10(a); }
 #pragma cplusplus reset
 
@@ -428,7 +396,6 @@ static inline void V10_A4974(void *o, int a) { ((VA4974 *)o)->v10(a); }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class VA5BE4 { public: virtual ~VA5BE4(); };
 #define DA5(off) if (*(VA5BE4 **)(s + off) != 0) { delete *(VA5BE4 **)(s + off); *(VA5BE4 **)(s + off) = 0; }
 
 #pragma cplusplus reset
@@ -480,7 +447,6 @@ extern "C" {
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 /* a sentence is made of up to six parts: nothing, a fixed text or the number */
-typedef struct { s32 kind; u16 *text; } A8AB8_Part;
 /* Creates what is drawn over the match the machine plays by itself on the title. */
 void *DemoOverlay_New(void *arg0) {
     u8 *p = Memory_New(0x540);

@@ -1,5 +1,7 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/save/types.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/file/file_data.h"
@@ -44,23 +46,6 @@ struct C6AFD4 {
     void *p18, *p1C, *p20, *p24;
     void *p28, *p2C, *p30;
 };
-struct S6F7C8 {
-    s32 state;
-    u8 unk4;
-    s32 unk8;
-    s32 unkC;
-    void (S6F7C8::*m10)();
-    void *unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    u8 unk2C;
-    s32 unk30;
-    s32 unk34;
-    void *unk38;
-    s32 unk3C;
-};
-struct Tbl6F674 { void (S6F7C8::*e[3])(); };
 extern void *lbl_1_data_8770[];
 extern void (S6F7C8::*const __ptmf_null)();
 extern "C" s32 SaveWindow_KeepsOpen(S6F7C8 *);
@@ -115,10 +100,6 @@ public:
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
     virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
     virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-};
-struct V65C08 {
-    virtual void v08(); virtual void v0C(); virtual void v10(s32, s32); virtual s32 v14(s32);
-    virtual s32 v18();
 };
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -275,10 +256,6 @@ extern int MainSaveBlock_SetRead(void *, s32, void *, s32);
 extern int MainSaveBlock_SetQuietRead(void *, s32, void *, s32);
 extern int SlotSaveBlock_SetWrite(void *, s32, void *, s32);
 #pragma cplusplus on
-struct V6EFF4 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18();
-};
 struct B7016C {
     s32 f0;
     char buf[0x100];
@@ -292,11 +269,6 @@ struct Obj701F8 {
     virtual void v08(); virtual void v0C(); virtual ~Obj701F8();
     u8 f4;
     s32 f8;
-};
-struct V6E0F0 {
-    virtual ~V6E0F0();
-    virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual s32 v1C();
 };
 extern "C" void SaveLayout_ClearPath(void *);
 extern "C" int sprintf(char *, const char *, ...);
@@ -375,7 +347,6 @@ struct C6B940 : B6B2A8 {
     void *p24;
     void *p28;
 };
-struct B69AC8 { int a, b; void *p8; };
 struct C69AC8 : B69AC8 {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
@@ -462,24 +433,11 @@ struct C67D0C_T : B67708B {
     virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
     virtual int v38();
 };
-struct B6887C { char pad[0x38]; };
 struct C6887C : B6887C {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
     virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
     virtual int v38();
-};
-struct C6707C : B6887C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual int v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual int v68();
-    char pad3C[0x318 - 0x3C];
-    int i318;
-    int i31C;
 };
 static inline int IsKind67(C6707C *t) { return t->i31C == 6 || t->i31C == 7; }
 static inline int IsState8Kind67(C6707C *t) { return t->i318 == 8 && IsKind67(t); }
@@ -5288,16 +5246,6 @@ void NandSavePort_OnJobBegun(void) {
 }
 
 #pragma cplusplus on
-class V6D788 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C();
-};
 extern "C" void NandSavePort_CanDropJob(V6D788 *self) { self->vf6C(); }
 #pragma cplusplus reset
 

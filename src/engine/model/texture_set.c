@@ -1,5 +1,6 @@
 /* Functions from 0x80015DC8 to 0x8001775C, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/model/types.h"
 #include "engine/memory.h"
 #include "engine/gfx/gfx.h"
 #include "engine/model/shadow.h"
@@ -333,10 +334,6 @@ void *TextureSet_GetPalette(void *arg0, s32 arg1) {
     return object + arg1 * 8;
 }
 
-typedef struct Link80016CDC {
-    struct Link80016CDC *next;
-    struct Link80016CDC *prev;
-} Link80016CDC;
 
 static void Link_DetachPrev(Link80016CDC *arg0);
 

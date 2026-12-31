@@ -1,5 +1,7 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -46,24 +48,6 @@ void CardTeamMenu_SetFromShop(u8);
 #endif
 
 #pragma cplusplus on
-struct V4F0F40 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44(void *);
-};
 extern "C" {
 void TeamWordmark_SetTeam(void *, s32);
 void CardTeamMenu_RefreshDivision(u8 *);
@@ -75,10 +59,6 @@ void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 #pragma cplusplus on
 extern "C" void *Label_Add(void *, s32, s32);
 #pragma cplusplus reset
-typedef struct {
-    u8 *cont;
-    u32 idx;
-} Q4E4CFC_It;
 static inline int Q4E4CFC_AtEnd(const Q4E4CFC_It *it, u8 *cont, u32 size) {
     return it->cont == cont && it->idx == size;
 }
@@ -163,28 +143,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-#pragma cplusplus on
-class Obj4EF {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32 a, s32 b);
-    u8 pad[0x2934];
-    u8 unk2938;
-    u8 unk2939;
-    u8 pad2[6];
-    s32 unk2940;
-};
-#pragma cplusplus reset
 int CardTeamMenu_IsFromShop(void);
 extern void Scene_SaveCursor(void *, s32, s32);
 extern s32 Scene_LoadCursor(void *, s32, s32);
@@ -293,9 +251,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus reset
 
 /* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
-typedef struct Entry4E2724 {
-    u8 pad00[0xE4];
-} Entry4E2724;
 
 #pragma dont_inline on
 
@@ -363,7 +318,6 @@ extern u8 gCardStates[];
 extern u8 gCardStates[];
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -436,7 +390,6 @@ typedef struct NumberLayout4EA854 {
 } NumberLayout4EA854;
 extern void NumberText_SetFloat(void *, f32, void *, u8, s32);
 
-
 #pragma cplusplus on
 
 #pragma use_lmw_stmw on
@@ -460,7 +413,6 @@ extern void NumberText_SetFloat(void *, f32, void *, u8, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma inline_depth (8)

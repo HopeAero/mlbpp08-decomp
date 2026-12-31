@@ -1,5 +1,6 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -17,10 +18,6 @@ extern void *lbl_1_data_15E9B4[];
 extern void *lbl_1_data_15E9C0[];
 typedef struct Link68D8A4 { s32 unk0; s32 unk4; } Link68D8A4;
 #pragma cplusplus on
-class VObj68D8A4 {
-public:
-    virtual void vf08(s32);
-};
 struct Holder68D8A4 {
     void *vtbl;
     VObj68D8A4 *obj;
@@ -36,25 +33,6 @@ struct Obj68D8A4 {
 #pragma cplusplus reset
 extern void *lbl_1_data_15E9B4[];
 extern void *lbl_1_data_15E9C0[];
-#pragma cplusplus on
-class V68E870 {
-public:
-    virtual void vf08(s32);
-};
-struct L68E870 { s32 unk0; s32 unk4; };
-struct H68E870 {
-    void *vtbl;
-    V68E870 *obj;
-};
-struct O68E870 {
-    void *vtbl;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    H68E870 holder;
-    L68E870 *link;
-};
-#pragma cplusplus reset
 #pragma cplusplus on
 class VCls40 {
 public:
@@ -91,7 +69,6 @@ extern void SeasonLayout_GetPictureSpanByPair(void *, s32, void *);
 void Pane_SetPos(void *, void *);
 void SeasonLayout_GetPicturePosition(void *, s32, u32);
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -113,35 +90,6 @@ void SeasonLayout_GetPicturePosition(void *, s32, u32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-struct Obj68A530_Sub {
-    u8 pad0[0x44];
-    s32 unk44;
-    s32 unk48;
-};
-struct Obj68A530 {
-    u8 pad0[0x2C64];
-    u8 m2C64[44][0xA20];
-    u8 m1E9E4[0x10];
-    Obj68A530_Sub *m1E9F4;
-    s32 *m1E9F8;
-    s32 m1E9FC;
-    u16 m1EA00;
-    u16 pad1EA02;
-    s32 m1EA04;
-    s32 m1EA08;
-    void *m1EA0C;
-    void *m1EA10;
-    s32 m1EA14;
-    s32 m1EA18;
-    s32 m1EA1C;
-    s32 m1EA20;
-    s32 m1EA24;
-    u8 pad1EA28[8];
-    void *m1EA30;
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
 typedef void (Obj68A530::*Obj68A530Fn)();
@@ -203,7 +151,6 @@ extern "C" {
 
 extern void *lbl_1_data_15E99C[];
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -225,12 +172,6 @@ struct Obj68D994 {
 #pragma cplusplus reset
 extern void *lbl_1_data_15E960[];
 #pragma cplusplus on
-struct Node68D994 {
-    void *vtbl;
-    Node68D994 *next;
-    s32 unk8;
-    s32 data[64];
-};
 static inline s32 *at_2_68D994(O68E870 *list, u32 idx) {
     u32 n = idx >> 6;
     u32 off = idx & 0x3F;

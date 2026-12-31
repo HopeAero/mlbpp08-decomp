@@ -1,5 +1,6 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -15,23 +16,6 @@
 #include "game/edit/looks_editor.h"
 #include "game/roster/player_code.h"
 #pragma cplusplus on
-struct S6F7C8 {
-    s32 state;
-    u8 unk4;
-    s32 unk8;
-    s32 unkC;
-    void (S6F7C8::*m10)();
-    void *unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    u8 unk2C;
-    s32 unk30;
-    s32 unk34;
-    void *unk38;
-    s32 unk3C;
-};
-struct Tbl6F674 { void (S6F7C8::*e[3])(); };
 extern Tbl6F674 lbl_1_data_8770;
 extern void (S6F7C8::*const __ptmf_null)();
 static inline s32 IsReady6FB04(void *mgr) {
@@ -59,26 +43,6 @@ extern int SaveBlock_GetKind(void *);
 #define RET_6B374 void *
 #define RETV_6B374 return arg0;
 #pragma cplusplus on
-struct V6E0F0 {
-    virtual ~V6E0F0();
-    virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual s32 v1C();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct B6887C { char pad[0x38]; };
-struct C6707C : B6887C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual int v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual int v68();
-    char pad3C[0x318 - 0x3C];
-    int i318;
-    int i31C;
-};
 static inline int IsKind67(C6707C *t) { return t->i31C == 6 || t->i31C == 7; }
 static inline int IsState8Kind67(C6707C *t) { return t->i318 == 8 && IsKind67(t); }
 #pragma cplusplus reset
@@ -284,7 +248,6 @@ static inline s32 get_state_665F8(void) {
 #pragma scheduling reset
 
 #pragma scheduling on
-
 
 #pragma scheduling on
 

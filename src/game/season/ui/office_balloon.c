@@ -1,5 +1,7 @@
 /* Functions from 0x005A6190 to 0x005A8B7C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -34,35 +36,7 @@ extern __declspec(section ".data") u32 gTeamNewsSize[2];
 extern __declspec(section ".data") s32 gGameModeParts;
 extern void *Picture_AddEmpty(void);
 #pragma cplusplus on
-struct V5A7008 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-struct Obj5A7008 {
-    char pad0[0xF4]; void *mF4; V5A7008 *mF8[4]; s32 m108;
-    void fn5A70A8();
-};
 typedef void (Obj5A7008::*Obj5A7008Fn)();
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObj5A6F90 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void *vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual int vf44();
-};
-struct fn_1_4072EC_cls {
-    virtual ~fn_1_4072EC_cls();
-};
 #pragma cplusplus reset
 extern void OfficeBalloon_ResetPictures(void *);
 extern void *lbl_1_data_14E018[];
@@ -122,7 +96,6 @@ extern "C" {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset

@@ -1,5 +1,7 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/success/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -24,12 +26,6 @@
 #pragma dont_reuse_strings on
 #pragma dont_reuse_strings reset
 extern u8 lbl_1_bss_BA58[];
-#pragma cplusplus on
-struct V1CE0EC { virtual ~V1CE0EC(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V1B2C8C { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
 extern s32 ListCursor_MoveLeft(void *);
 extern s32 ListCursor_MoveRight(void *);
 extern s32 ListCursor_GetIndex(void *);
@@ -39,13 +35,6 @@ extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 
 extern u8 *gMatch;
 extern void *ListCursor_Destroy(void *, s32);
-#pragma cplusplus on
-struct fn_1_1C50C8_child {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32 arg);
-};
-#pragma cplusplus reset
 
 extern u8 lbl_1_bss_BA58[232];
 
@@ -54,7 +43,6 @@ extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
-
 
 extern void *ListCursor_Create(void *);
 
@@ -95,7 +83,6 @@ extern "C" void ListCursor_SetIndex(void *, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
@@ -161,7 +148,6 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma cplusplus on
 
-struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma cplusplus reset
@@ -235,8 +221,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma use_lmw_stmw on
 
-
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -244,7 +228,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -457,14 +440,6 @@ extern u8 lbl_1_bss_BA58[];
 #pragma fp_contract reset
 
 /* A two-frame blinking sprite; five-word entries from +0x20C. */
-struct Blink1CE170 {
-    struct V1CE0EC *sprite;
-    void *layer;
-    s16 x[2];
-    s16 y[2];
-    u8 count;
-    s8 frame;
-};
 
 #pragma cplusplus on
 
@@ -527,12 +502,6 @@ struct Blink1CE170 {
 
 #pragma cplusplus on
 /* The player model (drawn at a place, lit, shown or hidden) as the uniform screen uses it. */
-struct Actor1D2390 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(f32); virtual void vf48(); virtual void vf4C(f32 *);
-    virtual void vf50(s32); virtual void vf54(); virtual void vf58(void *);
-};
 #pragma cplusplus reset
 #pragma push
 #pragma dont_inline off
@@ -609,7 +578,6 @@ static inline s32 checkNo1D2DD4(s32 no, u32 count) {
 #pragma pop
 
 /* Texts drawn on the profile screen: message id and position, ended by id 0. */
-typedef struct { s32 id; f32 x; f32 y; } TextPos1D5CF4;
 
 #pragma cplusplus on
 #pragma opt_common_subs off

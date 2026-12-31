@@ -1,5 +1,6 @@
 /* Functions from 0x0020D50C to 0x0020F2C4 of ovl_main. */
 #include "common.h"
+#include "game/success/types.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -35,29 +36,13 @@ typedef struct Obj20E510 {
     u8 unk20D;
     u16 unk20E;
 } Obj20E510;
-#pragma cplusplus on
-class V1FC75C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-
-#pragma cplusplus reset
-
 
 extern void *Picture_AddFromImage(void *, void *, s16 *);
-
 
 #include "item_data.h"
 
 extern void fn_1_1F044C(void *, s32, void *);
 extern s32 SuccessGamble_UpdateWheel(void *);
-#pragma cplusplus on
-struct Unk1FEB54 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 extern u8 lbl_1_bss_BA58[];
 extern u8 *gMatch;
 
@@ -108,7 +93,6 @@ static u8 s_217968_2[0x14];
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -138,9 +122,6 @@ static u8 s_217968_2[0x14];
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct S1FC120Obj {
-    virtual ~S1FC120Obj();
-};
 extern "C" void SuccessWindow_SetHelpBox(void *, void *, void *, s32, s32, s32);
 #pragma cplusplus reset
 
@@ -148,13 +129,11 @@ extern "C" void SuccessWindow_SetHelpBox(void *, void *, void *, s32, s32, s32);
 
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-
 
 extern "C" void AbilityPlate_Show(s32, s32, s32, s32, s32);
 
@@ -210,7 +189,6 @@ extern u8 Player_GetThrowingHand(void *);
 #pragma dont_inline reset
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 

@@ -1,5 +1,8 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -24,20 +27,12 @@
 #include "game/season/ui/season_character.h"
 #include "game/system/file_set.h"
 #pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
 public:
     VObjDel44E4D4 *p;
     inline ~Ptr6AF074() { if (p != 0) delete p; }
 };
 #pragma cplusplus reset
-typedef struct Chunk6A28F4 {
-    void *vtbl;
-    u32 count;
-    s32 unk08;
-    s32 unk0C;
-    u8 head[0x210];
-} Chunk6A28F4;
 static inline void *chunk6A28F4_get(Chunk6A28F4 *list, u32 idx) {
     u32 n = idx >> 6;
     u32 off = idx & 0x3F;
@@ -57,27 +52,13 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
 extern void *WindowHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
-class Obj6A041C {
-public:
-    int pad;
-};
 typedef void (Obj6A041C::*Obj6A041CFn)();
 #pragma cplusplus reset
 extern void *NodeHolder_Access(void *);
 #pragma cplusplus on
-class Obj6A0A98 {
-public:
-    u8 pad0[0x38];
-    int state;
-};
 typedef void (Obj6A0A98::*Obj6A0A98Fn)();
 #pragma cplusplus reset
 #pragma cplusplus on
-class Obj6A1254 {
-public:
-    u8 pad0[0x200];
-    int state;
-};
 typedef void (Obj6A1254::*Obj6A1254Fn)();
 extern void *gGrowthPanelSteps[];
 class Obj6A12A4Vt {
@@ -92,7 +73,6 @@ public:
     virtual void v7();
     virtual void v8();
 };
-typedef struct Pt6A13D8 { s32 a, b; } Pt6A13D8;
 typedef struct Rect6A13D8 { Pt6A13D8 p, q; } __attribute__((aligned(16))) Rect6A13D8;
 class Obj6A12F4 {
 public:
@@ -123,12 +103,6 @@ extern "C" void GrowthPanel_StartSlide(void *);
 extern void *WindowHolder_Access(void *);
 
 #pragma cplusplus on
-class Obj6A597C {
-public:
-    u8 pad0[4];
-    u8 m4[0xF0];
-    u16 mF4;
-};
 typedef s32 (Obj6A597C::*Obj6A597CFn)();
 #pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
@@ -187,7 +161,6 @@ extern void Player_Unpack(void *, void *);
 #pragma cplusplus reset
 
 /* the constructor of a position is in a header: every file has its copy, and the program keeps the first */
-struct Position6A0CD8 { f32 x, y, z, w; };
 #pragma dont_inline on
 #pragma cplusplus on
 /* Sets a point to zero. */

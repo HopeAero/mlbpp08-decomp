@@ -1,5 +1,7 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -31,9 +33,6 @@ public:
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C();
-};
-struct fn_1_4072EC_cls {
-    virtual ~fn_1_4072EC_cls();
 };
 #pragma cplusplus reset
 
@@ -147,7 +146,6 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) V47CC1C;
 #pragma inline_depth(8)
 #pragma cplusplus on
 #pragma ppc_iro_level 0
-struct C47CC1C { virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 static inline void c3C_47CC1C(void *o, const f32 *a, const f32 *b) { ((C47CC1C *)o)->v3C(a[0] - b[0], a[1] - b[1]); }
 static inline void c10_47CC1C(void *o, int a) { ((C47CC1C *)o)->v10(a); }
 static inline f32 sub_47CC1C(const f32 *a, const f32 *b) { f32 y = b[0]; return a[0] - y; }
@@ -373,14 +371,6 @@ extern s32 lbl_1_data_13B0D8;
 extern s32 lbl_1_data_13B0E0[2];
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
-class VObj47D2D4 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-    virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20();
-    virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30();
-    virtual void vf34(); virtual void vf38(); virtual void vf3C(f32, f32);
-};
-struct Child47D1E8 { virtual void vf08(int); };
 struct Wrap47D3C0 { char pad[0x1E0]; VObj47D2D4 sub; };
 /* Puts the frame of that page at its size and place. */
 extern "C" void LifeFamilyPanel_BuildFrame(void *arg0) {

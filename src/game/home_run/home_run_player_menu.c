@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -70,7 +71,6 @@ extern void *lbl_1_data_125E10[];
 struct VObjDel3311A0 { virtual ~VObjDel3311A0(); };
 #pragma cplusplus reset
 
-typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
 extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
@@ -113,7 +113,6 @@ static inline s32 fn_1_368984_check(void) {
     return 1;
 }
 #pragma cplusplus on
-struct VObj3858A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 static inline void releaseState3797F0(void *state) {
     if (state) {
         ((VObj3858A4 *)state)->vf08();

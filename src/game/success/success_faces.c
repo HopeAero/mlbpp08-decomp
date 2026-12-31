@@ -1,5 +1,7 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -26,12 +28,6 @@ extern u8 lbl_1_data_4B3F0[];
 extern u8 lbl_1_data_4B2F8[];
 int SuccessFaces_GetSkinPalette(void *);
 #pragma cplusplus on
-struct V1CE0EC { virtual ~V1CE0EC(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V1B2C8C { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 extern const u16 lbl_1_rodata_14CEE;
@@ -46,7 +42,6 @@ extern u8 *gMatch;
 
 extern u8 lbl_1_bss_BA58[];
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
-typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
 
 #pragma dont_inline on
 
@@ -212,7 +207,6 @@ static inline void *createTextInline(void *arg0, void *arg1, s16 *color) {
 
 #pragma cplusplus on
 
-struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 /* Copies the entry's handler to out; the caller passes the id too, but it isn't used. */
 #pragma scheduling once
@@ -227,36 +221,9 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-struct fn_1_1B8454_font {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(u16 *text);
-};
 static inline s32 fn_1_1B8454_width(void *text) {
     return ((s32 (*)(void *))Label_GetWidth)(text) + Text_GetLetterSpacing(text) - Text_GetLetterSpacing(text);
 }
-typedef struct {
-    fn_1_1B8454_font *font;
-    u16 x4;
-    u16 text[1];
-} fn_1_1B8454_line;
-typedef struct {
-    u8 pad0[0x1E4];
-    fn_1_1B8454_line **lines;
-    u8 pad1E8[0x1A80E - 0x1E8];
-    u16 drawn;
-    u8 pad1A810[0x1A83C - 0x1A810];
-    u8 lineCount;
-    u8 pad1A83D[0x1A848 - 0x1A83D];
-    int icons[10];
-    s32 iconCount;
-} fn_1_1B8454_self;
-typedef struct {
-    s32 x;
-    s32 y;
-    f32 scale;
-} fn_1_1B8454_layout;
 static inline fn_1_1B8454_font *fn_1_1B8454_attach(fn_1_1B8454_self *self, void *icon, u16 line, fn_1_1B8454_layout *layout) {
     if (line >= self->lineCount) {
         line = self->lineCount - 1;
@@ -438,7 +405,6 @@ extern "C" u8 Player_GetMainPosition(void *);
 /* Cursor position of each option, per screen kind (.rodata+0x14E48). */
 /* Extra x of each option on screen kinds 1 and 2 (.rodata+0x151A8). */
 /* Cursor sprite per screen kind (.rodata+0x17188). */
-typedef struct { f32 scale; u16 base; s16 x; s16 y; } CursorKind17188;
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
@@ -483,25 +449,6 @@ typedef struct { f32 scale; u16 base; s16 x; s16 y; } CursorKind17188;
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct Bits1C19D0 { u8 a : 1, b : 4, c : 1, d : 2; };
-struct G1C19D0 {
-    u8 pad0[0x108];
-    u8 step;
-    u8 unk109;
-    u8 pad10A[0x2E];
-    Bits1C19D0 unk138;
-    Bits1C19D0 unk139;
-    Bits1C19D0 unk13A;
-    u8 pad13B[3];
-    u8 unk13E;
-    u8 pad13F[0x2B09];
-    u8 unk2C48;
-    u8 unk2C49;
-    u8 unk2C4A;
-    u8 unk2C4B;
-    u8 unk2C4C;
-    u8 unk2C4D;
-};
 namespace q1C19D0 { extern "C" struct G1C19D0 lbl_1_bss_BA58; }
 extern "C" void SuccessStage_PlayEvent(void *arg0, void *arg1);
 #pragma cplusplus reset
@@ -525,12 +472,6 @@ extern u8 lbl_1_bss_BA58[232];
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct G1C306C {
-    u8 pad0[0x111];
-    u8 no;
-    u8 used[0x44];
-    u8 kind;
-};
 namespace q1C306C { extern "C" struct G1C306C lbl_1_bss_BA58; }
 extern "C" void SuccessStage_PlayEvent(void *arg0, void *arg1);
 #pragma cplusplus reset
@@ -546,21 +487,6 @@ extern "C" void SuccessStage_PlayEvent(void *arg0, void *arg1);
 #pragma opt_lifetimes reset
 
 #pragma cplusplus on
-struct G1C34F0 {
-    u8 pad0[0x109];
-    u8 unk109;
-    u8 pad10A[0x2B26];
-    u32 pad2C30 : 12;
-    u32 unk2C30 : 3;
-    u32 pad2C31 : 17;
-    u8 pad2C34[0x14];
-    u8 year;
-    u8 month;
-    u8 week;
-    s8 unk2C4B;
-    s8 unk2C4C;
-    u8 unk2C4D;
-};
 namespace q1C34F0 { extern "C" struct G1C34F0 lbl_1_bss_BA58; }
 #pragma cplusplus reset
 
@@ -681,59 +607,13 @@ extern "C" s32 SuccessBackground_IsSetByEvent(void *arg0);
 #pragma dont_inline reset
 
 /* Text and position ids of this menu's parts, one table after another. */
-struct Data46C98 {
-    u8 pad0[0x3D8];
-    const u16 *unk3D8[9];
-    void *unk3FC[3];
-    void *unk408[2];
-    void *unk410[2];
-    s32 unk418[7];
-    s32 unk434[7];
-    s32 unk450[8];
-    s32 unk470[2];
-    s32 unk478[2];
-    s32 unk480[2];
-    s32 unk488[2];
-    s32 unk490[2];
-    s32 unk498[2];
-    s32 unk4A0[6];
-    void *unk4B8[6];
-    s32 unk4D0;
-};
 /* The same tables as this menu's code uses them (.data+0x47094). */
 #pragma cplusplus on
-class Part1C7904 {
-public:
-    virtual void vf08(s32) = 0;
-    virtual void vf0C() = 0;
-    virtual void vf10(s32) = 0;
-};
 /* The menu object SuccessSettings_Build fills in. */
-struct Screen1C7904 {
-    u8 pad0[0x38];
-    s32 parent;
-    u8 pad3C[0x10];
-    Part1C7904 *layer;
-    void *res;
-    void *panel;
-    void *titles[3];
-    Part1C7904 *cursor;
-    Part1C7904 *arrows[2];
-    void *frame;
-    void *labels[7];
-    void *mode;
-    void *highlight;
-    void *text;
-    u8 pad9C[4];
-    u8 fade[0x11E];
-    s16 fadeLevel;
-    s8 fadeDir;
-};
 #pragma cplusplus reset
 
 #pragma opt_propagation off
 #pragma cplusplus on
-struct G1C7894 { u8 pad[0x138]; u8 pad0 : 1; u8 b1 : 1; u8 rest : 6; };
 namespace q1C7894 { extern "C" struct G1C7894 lbl_1_bss_BA58; }
 
 #pragma cplusplus reset
@@ -806,7 +686,6 @@ extern u8 lbl_1_bss_BA58[];
 
 #pragma opt_propagation off
 #pragma cplusplus on
-struct S1CAE78 { u8 pad[0x138]; u8 f138; u8 pad139; u8 f13A; u8 pad13B[0x29]; u8 f164; };
 namespace q1CAE78 { extern "C" struct S1CAE78 lbl_1_bss_BA58; }
 
 #pragma opt_propagation reset
@@ -866,14 +745,6 @@ extern "C" void SuccessMark_Update(u8 *);
 #pragma fp_contract reset
 
 /* A two-frame blinking sprite; five-word entries from +0x20C. */
-struct Blink1CE170 {
-    struct V1CE0EC *sprite;
-    void *layer;
-    s16 x[2];
-    s16 y[2];
-    u8 count;
-    s8 frame;
-};
 
 #pragma cplusplus on
 
@@ -1898,7 +1769,6 @@ void SuccessFaces_ClearEntry(u8 *arg0, u8 *arg1) {
     *(u16 *)(arg1 + 0xE) = 0x140;
     *(u16 *)(arg1 + 0x12) = 0;
 }
-
 
 #pragma opt_strength_reduction off
 /* Keeps the player's name to use it in the dialogue. */

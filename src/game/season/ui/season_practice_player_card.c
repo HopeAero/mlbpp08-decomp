@@ -1,5 +1,8 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -21,9 +24,6 @@
 #include "game/season/ui/leader_snapshot.h"
 #include "game/season/ui/season_character.h"
 #include "game/season/ui/season_practice_fielder_page.h"
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 extern void Pane_SetPos(void *, void *);
 extern void *SeasonPracticePitchesPageHolder_Destroy(void *, int);
 extern void *SeasonPracticePitcherPageHolder_Destroy(void *, int);
@@ -46,21 +46,12 @@ extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
     v[3] = 1.0f;
 }
 #pragma cplusplus reset
-typedef struct Flags6C0F58 {
-    u8 hi : 8;
-    u8 b : 1;
-    u8 rest : 7;
-} Flags6C0F58;
 static inline void clearFlags6C0F58(void *p) {
     ((Flags6C0F58 *)((u8 *)p + 0x2D5E))->hi = 0;
     ((Flags6C0F58 *)((u8 *)p + 0x2D5E))->b = 0;
 }
 #pragma cplusplus on
-class Obj6BD6D0 {
-};
 typedef void (Obj6BD6D0::*Obj6BD6D0Fn)();
-class Obj6B67B0 {
-};
 typedef void (Obj6B67B0::*Obj6B67B0Fn)();
 extern void *lbl_1_data_161A48[];
 #pragma cplusplus reset
@@ -87,12 +78,6 @@ typedef struct { u8 flag : 1; u8 rest : 7; } Flag6B7614;
 extern void *lbl_1_data_161AA8[];
 extern void SeasonPracticeEntryList_Clear(void *);
 #pragma cplusplus on
-class VObjB {
-public:
-    virtual void vf08(s32);
-    virtual void vf0C();
-    virtual void f10(s32);
-};
 class VObjC {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -117,14 +102,6 @@ extern int SeasonPracticePitcherPageHolder_Access(int *);
 extern int SeasonPracticePitchesPageHolder_Access(int *);
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
-class VObjD {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40();
-    virtual void f44(); virtual void f48();
-};
 static inline void fn_vcall44(s32 o) { ((VObjD *)o)->f44(); }
 static inline void fn_vcall48(s32 o) { ((VObjD *)o)->f48(); }
 #pragma cplusplus reset
@@ -1097,7 +1074,6 @@ typedef struct { s32 p; } It6B8148;
 s32 SeasonPracticeEntryList_AreSame(void *, void *);
 void SeasonPracticeEntryList_Add(void *, void *);
 int SeasonPracticeRoster_CopyPartnerForm();
-typedef struct { u8 pad[8]; u8 l1[12][0x18]; u8 l2[0x2c][0x18]; } S6B8148;
 #define L1(n) (((S6B8148 *)self)->l1[n])
 #define L2(n) (self + (n) * 0x18 + 0x128)
 s32 SeasonPracticeRoster_JoinGroup(u8 *self, u32 idx) {

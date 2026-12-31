@@ -1,5 +1,6 @@
 /* Functions from 0x004BD37C to 0x004BF770 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -40,9 +41,6 @@ extern void *lbl_1_data_13DD44[3];
 extern int DayAdvance_IsActive(void *);
 #pragma cplusplus on
 struct V4BD7A0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 #pragma cplusplus reset
 typedef struct L4BD99C_Vec { int x, y, z; } L4BD99C_Vec;
 extern void *DayAdvance_CreateLong(void *);

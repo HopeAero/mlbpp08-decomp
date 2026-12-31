@@ -1,5 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/stadium/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/gfx/mesh_piece.h"
@@ -45,12 +47,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-#pragma cplusplus on
-struct V700D2C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14();
-    virtual s32 vf18(); virtual s32 vf1C();
-};
-#pragma cplusplus reset
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -184,11 +180,6 @@ struct A6FFDDC {
 struct B6FFDDC {
     u8 pad[0x110];
     B6FFDDC() { ModelNode_Init(this); }
-};
-
-struct Q6FFDDC {
-    f32 x, y, z, w;
-    Q6FFDDC() { x = y = z = 0.0f; w = 1.0f; }
 };
 
 struct T6FFDDC {

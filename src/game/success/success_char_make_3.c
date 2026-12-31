@@ -1,5 +1,7 @@
 /* Functions from 0x001C1630 to 0x001C33B8 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/success/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/system/sound.h"
@@ -35,19 +37,14 @@ extern u16 gSuccessCommand;
 struct Flags31B { u8 a : 2; u8 m : 4; u8 d : 1; u8 e : 1; };
 extern u8 lbl_1_bss_BA58[];
 #pragma cplusplus on
-struct V1D3C0C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(int); };
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
-struct Flags1BC { u8 pad : 1; u8 b1 : 1; u8 rest : 6; };
 extern s32 gSuccessPhase;
 #pragma cplusplus on
 struct V1C2EBC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
 #pragma cplusplus reset
 
 extern u8 *gMatch;
-
 
 extern u8 lbl_1_bss_BA58[];
 
@@ -167,7 +164,6 @@ extern s32 Input_IsLeftPressed(s32);
 
 #pragma cplusplus on
 
-struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma scheduling once
 #pragma dont_inline off
@@ -259,7 +255,6 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-
 
 #pragma dont_inline on
 
@@ -354,8 +349,6 @@ extern "C" u8 Player_GetMainPosition(void *);
 
 /* Gives the View data screen, if it is open. */
 
-
-
 extern void* gSuccessMain[];
 M2C_UNK SuccessStatusPanel_Close();
 
@@ -373,7 +366,6 @@ M2C_UNK SuccessStatusPanel_Close();
 #pragma cplusplus reset
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 /* Sets up the main screen of Success. */
 void *SuccessMain_Create(void *p) {
@@ -434,25 +426,6 @@ extern void SuccessMain_HideAbilityPlate();
 extern void SuccessMain_GoToMatch();
 extern int SuccessMain_Close(void *);
 #pragma cplusplus on
-struct Bits1C19D0 { u8 a : 1, b : 4, c : 1, d : 2; };
-struct G1C19D0 {
-    u8 pad0[0x108];
-    u8 step;
-    u8 unk109;
-    u8 pad10A[0x2E];
-    Bits1C19D0 unk138;
-    Bits1C19D0 unk139;
-    Bits1C19D0 unk13A;
-    u8 pad13B[3];
-    u8 unk13E;
-    u8 pad13F[0x2B09];
-    u8 unk2C48;
-    u8 unk2C49;
-    u8 unk2C4A;
-    u8 unk2C4B;
-    u8 unk2C4C;
-    u8 unk2C4D;
-};
 namespace q1C19D0 { extern "C" struct G1C19D0 lbl_1_bss_BA58; }
 extern "C" s32 SuccessMain_RunIntro(u8 *p);
 extern "C" s32 SuccessMain_RunMenu(u8 *p);
@@ -1195,12 +1168,6 @@ s32 SuccessMain_GetMarkedPlace(u8 *arg0) {
 }
 
 #pragma cplusplus on
-struct G1C306C {
-    u8 pad0[0x111];
-    u8 no;
-    u8 used[0x44];
-    u8 kind;
-};
 namespace q1C306C { extern "C" struct G1C306C lbl_1_bss_BA58; }
 #pragma cplusplus reset
 

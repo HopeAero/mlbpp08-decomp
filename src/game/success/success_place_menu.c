@@ -1,5 +1,6 @@
 /* Functions from 0x00216144 to 0x002181C0 of ovl_main. */
 #include "common.h"
+#include "game/success/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -30,9 +31,6 @@ extern void Picture_SetAlpha(void *, s32);
 extern s32 SuccessPlaceMenu_MoveIcon(void *arg0, s16 *arg1);
 extern s32 Success_GetTeamFaceSet(void *);
 extern u8 NameScreen_IsDone(void *);
-#pragma cplusplus on
-struct VObj213ECCa { virtual void v08(); virtual void v0C(); virtual void v10(int); };
-#pragma cplusplus reset
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
 typedef void (*VF214AF8_0)(void *);
@@ -40,29 +38,8 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern s32 lbl_1_data_5A7A0[];
-#pragma cplusplus on
-class V1FC75C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-struct VObj_1FE2B0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-    virtual void vf30(s32, s32, s32, s32);
-    virtual s32 vf34();
-};
-
-#pragma cplusplus reset
 
 extern void *Picture_AddFromImage(void *, void *, s16 *);
-
-#pragma cplusplus on
-struct V21DA9C {
-    virtual void vf8(); virtual void vfC();
-    virtual void vf10(int); virtual void vf14();
-};
-#pragma cplusplus reset
 
 #include "item_data.h"
 /* the texts of the places */
@@ -190,7 +167,6 @@ void NameScreen_SetShownName(void *, void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -204,12 +180,6 @@ void NameScreen_SetShownName(void *, void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
-#pragma cplusplus on
-struct S1FC120Obj {
-    virtual ~S1FC120Obj();
-};
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -220,7 +190,6 @@ struct S1FC120Obj {
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus reset
 
@@ -295,38 +264,6 @@ struct S1FC120Obj {
 
 #pragma peephole reset
 #pragma optimization_level reset
-
-typedef struct Item215A88 {
-    s8 unk0;
-    u8 pad1;
-    s16 unk2;
-    s16 unk4;
-    u8 pad6[6];
-} Item215A88;
-
-typedef struct Obj215A88 {
-    u8 pad0[0x40];
-    s8 unk40;
-    u8 pad41[0x1B];
-    void *unk5C;
-    u8 pad60[0x94];
-    void *unkF4[2];
-    Item215A88 unkFC[8];
-    u8 pad15C[0x60];
-    s8 unk1BC;
-    s8 unk1BD;
-    u8 unk1BE;
-    u8 pad1BF[0xF];
-    s16 unk1CE;
-    u8 unk1D0;
-    u8 pad1D1[9];
-    u8 unk1DA;
-    u8 unk1DB;
-    u8 unk1DC;
-    u8 pad1DD;
-    u16 unk1DE;
-    u8 unk1E0;
-} Obj215A88;
 
 extern void SuccessPlaceMenu_PickMapPoint(void *);
 void SuccessPlaceMenu_StartIcons(void *arg0, s8 arg1);

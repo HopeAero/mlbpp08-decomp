@@ -1,5 +1,7 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -33,8 +35,6 @@
 #include "game/life/life_team_role.h"
 #include "game/season/season_save.h"
 #include "game/ui/label_and_slides.h"
-struct T555A84 { s32 a, b, c; };
-struct TT555A84 { struct T555A84 t[4]; };
 extern struct TT555A84 lbl_1_rodata_2AE28;
 void LifeSaveMenu_SetHandler(void *, struct T555A84 *);
 extern void *lbl_1_data_137E70[];
@@ -57,31 +57,10 @@ typedef struct Unk8003E330 {
 void Screen_SetState(void *, s32);
 extern void fn_1_14348(void *);
 extern void fn_1_17308(void *);
-#pragma cplusplus on
-struct Ptmf444AF4 {
-    u8 pad[0x2B98];
-    void (Ptmf444AF4::*pmf)();
-};
-#pragma cplusplus reset
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
 class VObj445428;
 extern "C" VObj445428 *LifeSaveCardHolder_Get(void *);
-class Obj445038 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(int, int);
-};
 extern "C" int SeasonSaveReader_IsDone(void *);
 extern "C" int SeasonSaveReader_HasSucceeded(void *);
 extern "C" int SeasonSaveReader_WasRefused(void *);
@@ -92,13 +71,6 @@ extern const f32 lbl_1_rodata_2AE58[];
 extern const f32 lbl_1_rodata_2AE20[];
 extern void *lbl_1_data_138108;
 /* An entry of the list at +0x2C28: when it was made (years count from 1900) and its text. */
-typedef struct {
-    u32 year : 8;
-    u32 month : 4;
-    u32 day : 5;
-    u32 rest : 15;
-    u16 id;
-} DatedEntry4443C0;
 extern const u16 lbl_1_rodata_2AE10[4];
 void Pane_SetPos(void *, void *);
 #pragma cplusplus on
@@ -118,13 +90,8 @@ extern u8 *gMatch;
 #pragma cplusplus on
 #ifndef VOBJ445428_DEFINED
 #define VOBJ445428_DEFINED
-class VObj445428 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32);
-};
 #endif
 #pragma cplusplus reset
-typedef struct { s32 a, b, c, d; } V16S_43A200;
 void Screen_Update(void *);
 void Input_IsUpPressed(void *);
 void Input_IsDownPressed(void *);
@@ -147,81 +114,15 @@ extern s32 PageArrows_GetIndex(void *);
 extern void Input_IsNextTabPressed(void *);
 extern void Input_IsPreviousTabPressed(void *);
 
-#pragma cplusplus on
-class VDel438544 {
-public:
-    virtual ~VDel438544();
-};
-
-#pragma cplusplus reset
-
 void Screen_SetState(void *, s32);
 void *LifeSaveMenu_Create(void *);
 void SeasonScreen_Build(void *);
 #pragma cplusplus on
-struct VBase658 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 
 extern "C" void SeasonScreen_Refresh(void *);
 
 extern "C" void fn_1_17308(void *);
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class Obj444B30 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5C();
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6C();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7C();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8C();
-    virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
-    virtual void vf9C();
-    virtual void vfA0();
-    virtual void vfA4();
-    virtual void vfA8();
-    virtual void vfAC();
-    virtual void vfB0();
-    virtual void vfB4();
-    virtual void vfB8();
-    virtual void vfBC();
-    virtual void vfC0(s32 arg1, s32 arg2);
-};
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -357,26 +258,6 @@ void Screen_Update(void *);
 
 #pragma push
 #pragma cplusplus on
-class C43F9E4 { public:
-virtual void p0();
-virtual void p1();
-virtual void p2();
-virtual void p3();
-virtual void p4();
-virtual void p5();
-virtual void v6(s32);
-virtual void p7();
-virtual void p8();
-virtual void p9();
-virtual void p10();
-virtual void p11();
-virtual void p12();
-virtual void p13();
-virtual s32 v14();
-virtual void v15(s32);
-virtual s32 v16();
-virtual void v17(s32);
-};
 #define O43F9E4 (*(C43F9E4 **)LifePanelList_At(self + 0xA044, self[0xA180]))
 
 #pragma pop
@@ -402,7 +283,6 @@ virtual void v17(s32);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 extern "C" void CursorFrame_SetStill(void *, s32);
@@ -438,8 +318,6 @@ extern "C" void Input_IsCancelPressed(void *);
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
-typedef struct { u16 code[11]; } Digits281F68;
-typedef struct { u16 code[2]; } Sign281F68;
 typedef struct { u16 code[32]; } __attribute__((aligned(8))) Text281F68;
 typedef struct { char c[128]; } __attribute__((aligned(8))) Chars281F68;
 __declspec(section ".rodata") static Digits281F68 digitCodes_2ADC8 = { { 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 0xFFFF } };
@@ -1433,10 +1311,6 @@ extern void *lbl_1_data_138100;
 #pragma cplusplus on
 #ifndef VOBJ445428_DEFINED
 #define VOBJ445428_DEFINED
-class VObj445428 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32);
-};
 #endif
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 extern "C" void LifeSaveCardHolder_Set(void *, void *);

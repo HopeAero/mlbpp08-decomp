@@ -1,5 +1,6 @@
 /* Functions from 0x00694E90 to 0x006966CC of ovl_main. */
 #include "common.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -255,7 +256,6 @@ void OfficeDivisionStandings_GetFrameSize(f32 *arg0, s32 arg1);
 extern u32 lbl_1_data_15F360;
 extern u32 lbl_1_data_15F364;
 #pragma cplusplus on
-class A6952B0 { public: virtual void m0(); virtual void m1(); virtual void m2(s32); virtual void m3(); virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7(); virtual void m8(); virtual void m9(); virtual void m10(); virtual void m11(); virtual void m12(); virtual void m13(f32, f32); };
 static inline void v2_6952B0(void *o, s32 a) { ((A6952B0 *)o)->m2(a); }
 static inline void v13_6952B0(void *o, f32 *v) { ((A6952B0 *)o)->m13(v[0], v[1]); }
 #pragma cplusplus reset

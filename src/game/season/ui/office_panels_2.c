@@ -1,5 +1,7 @@
 /* Functions from 0x006925E0 to 0x00694114 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -27,11 +29,6 @@
 #include "game/season/season_dates.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/season/day_simulator.h"
-#pragma cplusplus on
-struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-struct D6A40_Del { virtual ~D6A40_Del(); };
-#pragma cplusplus reset
 typedef struct { u32 value; } Deque693C80_Elem;
 typedef struct Deque693C80_Node {
     void *vtable;
@@ -63,8 +60,6 @@ extern void *Season_GetCalendar(void);
 extern void *CursorFrameHolder_Access(void *);
 extern void CursorFrame_SetStill(void *, int);
 extern void OfficeActions_SetStep(void *, int);
-typedef struct { s32 x, y, z; } Tri32;
-typedef struct { Tri32 e[2]; } TriTbl;
 extern u8 lbl_1_bss_22A80[8];
 extern void OfficeActions_RefreshActionCursor(void *);
 void WindowBox_GetShownSize(u8 *arg0, void *arg1);
@@ -80,16 +75,6 @@ extern void Pane_SetPos(void *, void *);
 class VObj08 {
 public:
     virtual void vf08(int);
-};
-class VObj694DF8 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20(void *, int);
 };
 #pragma cplusplus reset
 extern s32 Season_GetToday(void);

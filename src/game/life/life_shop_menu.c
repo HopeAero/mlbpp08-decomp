@@ -1,5 +1,6 @@
 /* Functions from 0x004457B0 to 0x0044E74C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -101,7 +102,6 @@ int LifeShopItemList_FreeAll(void *arg0);
 struct VObj449D40 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 struct VObj44DDC0 { virtual void vf08(s32); };
 struct VObj4491D0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(f32, f32, s32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); };
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 extern void ScrollBar_Show(void *, s32);
 void LifeShopItemIter_Init(void *arg0, s32 arg1, s32 arg2);

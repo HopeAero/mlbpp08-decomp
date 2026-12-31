@@ -1,5 +1,7 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -49,7 +51,6 @@ struct It483 {
     u32 idx;
     int operator==(const It483 &o) const { return list == o.list && idx == o.idx; }
 };
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void *Life_GetDayExp(void *);
@@ -60,11 +61,8 @@ extern u8 PackedPlayer_GetStamina(void *);
 extern u8 PackedPlayer_GetControl(void *);
 
 /* packed date: year since 1900, then the month */
-typedef struct { u32 year : 8; u32 month : 4; u32 rest : 20; } PackedDate;
 #pragma use_lmw_stmw on
 
-typedef struct V3I485 { s32 x, y, z; } V3I485;
-typedef struct Ent485 { V3I485 v; s32 w; } Ent485;
 static inline void set485(Ent485 *e, V3I485 *v, s32 w) { e->w = w; e->v = *v; }
 typedef struct Unk4A2CB4 {
     u32 year : 8;
@@ -75,13 +73,6 @@ typedef struct Unk4A2CB4 {
     u16 unk6;
 } Unk4A2CB4;
 
-#pragma cplusplus on
-struct Obj48AEAC {
-    virtual void vf08(s32); virtual void vf0C(s32); virtual void vf10(s32); virtual void vf14(s32);
-    virtual void vf18(s32); virtual void vf1C(s32); virtual void vf20(s32); virtual void vf24(s32);
-    virtual void vf28(s32); virtual void vf2C(s32); virtual void vf30(s32);
-};
-#pragma cplusplus reset
 void LifeGrowthChart_Build(void *, void *);
 extern void *LifeGrowthChart_Create(void *);
 extern void PitchChart_AttachTo(void *, void *);
@@ -103,7 +94,6 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
     return 0;
 }
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -111,7 +101,6 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
 extern u8 PackedPlayer_GetMainPosition(void *);
 
 #pragma cplusplus on
-class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual s32 v1C(); virtual void v20(); virtual s32 v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); virtual void v48(); virtual void v4C(s32); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); };
 extern "C" { }
 #define SELF ((C4802DC *)self)
 #define SUB (*(C4802DC **)(self + 0x240))
@@ -172,7 +161,6 @@ struct It483C3C {
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 
@@ -186,7 +174,6 @@ struct It483C3C {
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
-
 
 extern void Pane_SetPos(void *, void *);
 

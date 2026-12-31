@@ -1,15 +1,12 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "pair.h"
 #include "engine/gfx/random.h"
 #include "game/life/life_zone_chart.h"
 #include "game/life/life_player.h"
 
 #pragma cplusplus on
-struct Obj38DEEC {
-    char pad[0x2ba4];
-    void (Obj38DEEC::*pmf)();
-};
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 

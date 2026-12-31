@@ -1,5 +1,6 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/ui/types.h"
 #include "engine/memory.h"
 #include "game/season/ui/season_number_spinner.h"
 #include "engine/system/task.h"
@@ -15,10 +16,6 @@ void MatchDisplayCounter_StartCount(void *, void *, void *, s32);
 #endif
 #define L57B958_DEFINED
 #pragma cplusplus on
-class VObj57979C {
-public:
-    virtual ~VObj57979C();
-};
 /* Deletes the object a slot points at and clears the slot. */
 static inline void SafeDelete57979C(VObj57979C *&p) {
     if (p != 0) {
@@ -34,7 +31,6 @@ class V57B5B8 { public: virtual void v0(); virtual void v1(); virtual void v2();
 extern s32 TimedValue_Advance(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus on
-typedef struct S578Pt { s32 a, b; } S578Pt;
 typedef struct S578Rect { S578Pt p, q; } __attribute__((aligned(16))) S578Rect;
 #pragma cplusplus reset
 /* list refreshed by RosterEventList_DrawVisibleEvents: eleven visible rows, picture ids in pack 0x6AA */
@@ -112,8 +108,6 @@ s32 mode1Places_14AE58[2] = { 0x400215E4, 0x400215E8 };
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-typedef struct Node576CD8 { void *prev; struct Node576CD8 *next; s32 unk8; void *items[64]; } Node576CD8;
-typedef struct List576CD8 { void *vt; u32 count; u8 pad8[8]; Node576CD8 first; } List576CD8;
 
 static inline void *Node576CD8_At(Node576CD8 *node, u32 i) {
     u32 chunk = i >> 6;

@@ -1,5 +1,7 @@
 /* Functions from 0x00433024 to 0x00437210 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -39,12 +41,7 @@
 #include "game/life/life_talk_screen.h"
 #include "game/model/model_set.h"
 #include "game/season/injuries_and_player_worth.h"
-typedef struct S371C { int pad; int a[3]; int n; } S371C;
 /* A screen position packed as x in the high half and y in the low half. */
-typedef struct PackedPos {
-    s16 x;
-    s16 y;
-} PackedPos;
 typedef struct Rod433284 { s32 unk0[16]; s32 unk40; void *unk44; s32 unk48; } Rod433284;
 extern const s32 lbl_1_rodata_2A770[];
 void *LifeMenu_Create(void *);
@@ -102,9 +99,7 @@ public:
     virtual void vf40();
     virtual void vf44(void *);
 };
-struct D6A40_Del { virtual ~D6A40_Del(); };
 struct D890C_Holder { D6A40_Del *object; };
-struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 typedef struct SeqStep6D37BC { SeqFn6D37BC fn; s32 unkC; } SeqStep6D37BC;
 typedef struct SeqSm6D37BC {
@@ -778,10 +773,6 @@ extern "C" void LifeMenu_UpdateCommands(u8 *arg0) {
 void LifeSceneQueue_Add(void *, s32);
 s32 Season_IsPostseason(void *);
 
-#pragma cplusplus on
-struct VDel436128 { virtual void vf08(int); };
-#pragma cplusplus reset
-
 /* Chooses the line of options that has the cursor: the main one or a group. */
 void LifeCommandBar_SetLevel(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xDC) = arg1;
@@ -936,11 +927,6 @@ extern "C" s32 Life_PopNextScene(void *);
 extern "C" void Scene_SaveCursor(void *, s32, s32);
 void LifeMenu_Choose(u8 * arg0_) {
     void * arg0 = (void *)arg0_;
-
-
-
-
-
 
     u32 sel;
     V4345F0 *self = (V4345F0 *)arg0;
@@ -1854,7 +1840,6 @@ extern "C" void LifeCareerSheetMenu_Release(u8 *arg0) {
     }
 }
 #pragma cplusplus reset
-
 
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);

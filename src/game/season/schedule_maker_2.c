@@ -1,5 +1,7 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
@@ -32,10 +34,6 @@
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 extern s32 Team_GetLeague();
 extern s32 Season_IsSpringTraining(void *);
-#pragma cplusplus on
-struct VDel5ED { virtual void vf08(int); };
-class Obj4620C4 { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
-#pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void* gLeaderBoard[];
 extern s32 lbl_1_rodata_3EB68[];
@@ -94,19 +92,9 @@ extern void *lbl_1_data_154E44[];
 extern void *LeaderEntry_Init(void *);
 extern void *LeaderList_Create(void *);
 extern void *LeaderList_Destroy(void *, int);
-#pragma cplusplus on
-struct V5EEA74a { virtual void vf08(int); };
-struct V5F01BC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14(); };
 
-struct V5F875C { virtual void vf08(int a); };
-#pragma cplusplus reset
 extern void *Season_GetUserTeam(void);
 #pragma cplusplus on
-class Obj60A7B0 {
-public:
-    u8 pad0[0x38];
-    int state;
-};
 typedef void (Obj60A7B0::*Obj60A7B0Fn)();
 extern void *gSeasonFileLoaderSteps[];
 #pragma cplusplus reset
@@ -126,19 +114,11 @@ typedef struct { u8 pad[4]; u8 data[0x61C]; } Slot60C348;
 typedef struct { Slot60C348 slot[10]; u8 pad[0x3D40 - 10 * 0x620]; } Row60C348;
 extern int LeaderBoard_GetCount(void *, int);
 extern int *LeaderBoard_GetEntry(void *, int, int);
-#pragma cplusplus on
-struct VObj606088 {
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 #define VCALL(o, off) (*(void (**)(void *, int))((u8 *)*(void **)(o) + (off)))
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus on
-struct C5ED744 { void upd(); };
 typedef void (C5ED744::*PM5ED744)();
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -199,14 +179,6 @@ extern s32 Season_GetClubId(u32);
 #pragma dont_inline reset
 
 typedef struct L5D0D0_Node L5D0D0_Node;
-#pragma cplusplus on
-class L5F01DC_VObj {
-public:
-    virtual void vf08(int);
-    L5F01DC_VObj *unk4;
-    L5F01DC_VObj *unk8;
-};
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -388,16 +360,6 @@ extern s32 Random_GetBelowSafe(s32);
 
 #pragma cplusplus reset
 #pragma inline_depth (smart)
-
-typedef struct Unk5FD28C {
-    u32 unk0;
-    u32 unk4;
-    union {
-        struct { u8 b0; u8 b1; } by;
-        struct { u32 pad : 16; u32 len : 14; u32 e : 2; } bf;
-    } w8;
-    struct { s32 hi : 6; s32 f6 : 3; s32 f9 : 3; s32 f12 : 3; s32 f15 : 2; u32 rest : 15; } wc;
-} Unk5FD28C;
 
 #pragma dont_inline off
 

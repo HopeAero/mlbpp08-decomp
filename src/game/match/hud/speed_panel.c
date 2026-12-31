@@ -1,5 +1,7 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/hud/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -8,22 +10,9 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/screen.h"
 
-
-
-
-
 extern s32 Node_IsVisible(void *);
 extern void *Picture_GetData(void *);
 extern s32 lbl_1_data_10B38[7];
-#pragma cplusplus on
-class VObjC14E0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
-struct DtorC1370 {
-    virtual void vf08(s32);
-};
-#pragma cplusplus reset
 extern void *lbl_1_data_10B54[];
 extern s32 Input_GetControllerType(s32);
 extern void SpeedPanel_Build(void *);

@@ -1,5 +1,7 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/quick_play/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
@@ -38,23 +40,10 @@ void QuickPauseMenu_Open(void *);
 typedef struct { s32 a, b, c; } Unk51421C;
 
 #pragma cplusplus on
-struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 extern "C" {
 }
 #pragma cplusplus reset
-typedef struct {
-    u8 pad0[0x1A];
-    u8 unk1A;
-    u8 pad1[0x25];
-    u8 unk40;
-    u8 pad2[3];
-    s16 unk44;
-} Bss_EAD8;
 extern Bss_EAD8 *gMiniMatch;
-typedef struct {
-    u8 *cont;
-    u32 idx;
-} Q4E4CFC_It;
 static inline int Q4E4CFC_AtEnd(const Q4E4CFC_It *it, u8 *cont, u32 size) {
     return it->cont == cont && it->idx == size;
 }
@@ -79,15 +68,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 }
 extern u8 *gMatch;
 extern void *memset(void *, int, u32);
-#pragma cplusplus on
-class VObj502128 {
-public:
-    virtual ~VObj502128();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VCls501FE8 { public: virtual void vf08(s32); };
-#pragma cplusplus reset
 extern void *ListCursor_Destroy(void *, s32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
@@ -255,9 +235,6 @@ extern void *memset(void *, int, unsigned long);
 #pragma cplusplus reset
 
 /* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
-typedef struct Entry4E2724 {
-    u8 pad00[0xE4];
-} Entry4E2724;
 
 #pragma dont_inline on
 
@@ -393,7 +370,6 @@ typedef struct NumberLayout4EA854 {
     void *format;
     u8 decimals;
 } NumberLayout4EA854;
-
 
 #pragma cplusplus on
 
@@ -572,7 +548,6 @@ extern s32 Input_IsRightPressed(s32);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -609,28 +584,23 @@ extern "C" s32 Input_IsCancelPressed(s32);
 
 #pragma cplusplus on
 extern f32 lbl_1_rodata_35918[8];
-struct V50A760 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma dont_inline off
 static inline void V50(void *p, s32 v) { ((V50A760 *)p)->vf10(v); }
 #pragma cplusplus reset
-typedef struct { u8 pad0[0x1FE]; u8 x1FE; u8 pad1[0x208 - 0x1FF]; f32 x208; f32 x20C; f32 x210; } G50A760;
 #define G50 ((G50A760 *)gMiniMatch)
 
 #pragma dont_inline reset
 #pragma cplusplus on
-typedef struct { u8 b[0x70]; } R50A8;
 #define EN (((R50A8 *)gMiniMatch)[i].b)
 
 #pragma cplusplus reset
 #pragma cplusplus on
-typedef struct { u8 b[0x70]; } R50AA;
 #define PLAYER_50AA (((R50AA *)gMiniMatch)[i].b)
 
 #pragma cplusplus reset
 
 #pragma ppc_iro_level 2
 #pragma cplusplus on
-struct V50ADEC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma dont_inline off
 static inline void C50A(void *p, s32 v) { ((V50ADEC *)p)->vf10(v); }
 #pragma cplusplus reset
@@ -648,8 +618,6 @@ static inline void C50A(void *p, s32 v) { ((V50ADEC *)p)->vf10(v); }
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-struct V50DE { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct S50DE { u8 pad0[0x74]; V50DE *obj[0x40]; };
 #define V(i) (((S50DE *)o)->obj[i])
 
 #pragma cplusplus reset
@@ -702,7 +670,6 @@ static inline void rel510518(VCls501FE8 **slot) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma cplusplus on
-struct V51060C { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma dont_inline off
 static inline void Call51060C(void *p) { ((V51060C *)p)->vf10(0); }
 #pragma cplusplus reset
@@ -736,21 +703,6 @@ static inline void Call51060C(void *p) { ((V51060C *)p)->vf10(0); }
 #pragma opt_propagation off
 #pragma cplusplus on
 /* the board with the line-ups of the two teams */
-struct LineupBoard_511864 {
-    u8 base[0xDC];
-    s32 batters;
-    void *frameImages;
-    void *baseImages;
-    void *stadium;
-    void *frame;
-    void *bases;
-    void *boxes[6];
-    void *numbers[2][10];
-    void *names[2][10];
-    void *orders[2][10];
-    void *positions[2][10];
-    void *logos[2];
-};
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
@@ -786,13 +738,6 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma dont_inline on
 
 /* what the game knows of the batter: the player, his state in the match and the pitcher he faces */
-typedef struct {
-    u8 pad0[0x37C6C];
-    void *batter;
-    u8 *state;
-    u8 pad37C74[0x44];
-    void *pitcher;
-} Match_513AD0;
 #pragma use_lmw_stmw on
 /* shows the player at bat in the panel, with the marks of his nine positions */
 

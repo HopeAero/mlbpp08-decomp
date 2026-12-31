@@ -1,31 +1,13 @@
 /* Functions from 0x8001CE4C to 0x8001D974, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/file/depth_clear.h"
 
-#pragma cplusplus on
-struct VObj8001CF04 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-};
-#pragma cplusplus reset
-
 typedef struct ViewRect {
     f32 x, y, w, h;
 } ViewRect __attribute__((aligned(16)));
-
-typedef struct Flags8 {
-    u8 b7 : 1;
-    u8 b6 : 1;
-    u8 rest : 6;
-} Flags8;
 
 extern ViewRect gPaneOrigin;
 

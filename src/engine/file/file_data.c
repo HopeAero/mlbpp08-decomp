@@ -1,5 +1,6 @@
 /* Functions from 0x8000BBFC to 0x8000DC78. */
 #include "common.h"
+#include "engine/file/types.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/file/file_data.h"
@@ -25,8 +26,6 @@ public:
 
 #pragma dont_inline reset
 
-struct Sprite_800083DC; 
-
 #pragma push
 #pragma scheduling off
 
@@ -46,28 +45,7 @@ void DefaultRender_DrawPass(void *, void *);
 void AdditiveShader_DrawPass(void *, void *);
 void ModelRender_SetTexture(void *);
 
-struct Node_800083DC;
-typedef struct Head_800083DC { void *vtbl; struct Node_800083DC *next; struct Node_800083DC *prev; } Head_800083DC;
-typedef struct Queue_800083DC { void *vtbl; s32 size; s32 blocks; s32 used; Head_800083DC head; } Queue_800083DC;
 /* sprite: a queue of offsets, a queue of images and two tables of ids */
-typedef struct Sprite_800083DC {
-    void *vtbl;
-    Queue_800083DC layers;
-    u8 pad20[0x100];
-    void *vtbl120;
-    Queue_800083DC offsets;
-    u8 pad140[0x80];
-    void *vtbl1C0;
-    u16 unk1C4;
-    u16 unk1C6;
-    u16 unk1C8;
-    u16 capacity;
-    u8 unk1CC;
-    u8 unk1CD;
-    u32 *idsA;
-    u32 *idsB;
-    void *unk1D8;
-} Sprite_800083DC;
 #pragma push
 #pragma cplusplus on
 #pragma always_inline on
@@ -87,7 +65,6 @@ extern "C" {
 #pragma use_lmw_stmw on
 #pragma fp_contract off
 #pragma cplusplus on
-struct Color_8000B5D8 { u8 r, g, b, a; };
 extern "C" {
 void fn_800451D8(void *);
 s32 Gfx_GetTevColor(s32);

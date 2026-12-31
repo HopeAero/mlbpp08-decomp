@@ -1,5 +1,7 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/field/types.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "game/match/field/fielder.h"
@@ -17,7 +19,6 @@ extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
 extern void *gField;
-typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
 static inline s32 fn_1_368894_chk(s32 i) {
     return M2C_FIELD((u8 *)gField + i * 0xAC, s16 *, 0x2262) & 0x8000;
@@ -41,7 +42,6 @@ static inline s32 fn_1_368984_check(void) {
     return 1;
 }
 #pragma cplusplus on
-struct VObj3858A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 static inline void releaseState3797F0(void *state) {
     if (state) {
         ((VObj3858A4 *)state)->vf08();
@@ -209,7 +209,6 @@ static inline void Set1364C_B0(f32 x, f32 y) {
 
 #pragma dont_inline reset
 
-typedef struct SteerPt { f32 x, y; } SteerPt;
 #define STEER_OR(a) \
     { \
         SteerBits tbl = *(SteerBits *)lbl_1_rodata_277AC; \
@@ -226,7 +225,6 @@ typedef struct SteerPt { f32 x, y; } SteerPt;
         u8 *q = (u8 *)gField + ((u8 *)gField)[0x31FC] * 0x150; \
         Math_GetStickForDir(Math_GetDirTo(*(f32 *)(q + 0x2C8), *(f32 *)(q + 0x2CC), ((SteerPt *)gBasePositions)[a].x, ((SteerPt *)gBasePositions)[a].y), q + 0x3F8, q + 0x3FA); \
     }
-typedef struct SteerBits { u32 v[5]; } SteerBits;
 #define STEER_OR_V(a, v) \
     { \
         SteerBits tbl = *(SteerBits *)lbl_1_rodata_277AC; \

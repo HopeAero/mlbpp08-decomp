@@ -1,5 +1,7 @@
 /* Functions from 0x004DD938 to 0x004E2230 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -86,21 +88,11 @@ extern u8 fn_1_76CAC(void *);
 extern void *lbl_1_data_1414F0[];
 void *PlayerPlate_Create(void *);
 void *PlayerPlate_GetBackPicture(void *, s32);
-#pragma cplusplus on
-class VCls4E1308 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(void *); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(s32, s32, s32);
-};
-#pragma cplusplus reset
 extern void PlayerPlateInfo_Set();
 extern unsigned int Node_IsVisible(void *);
 #pragma cplusplus on
 class VCls4E1B70 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 extern "C" void PlayerPlate_SetNumberVisible(u8 *arg0);
-class VCls5097CC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -108,12 +100,6 @@ extern s32 PlayerPlate_SetPlayer(u8 *, s32);
 
 extern void *lbl_1_bss_1E0A8[];
 extern void *lbl_1_bss_1E0B0[];
-#pragma cplusplus on
-class C3A75 {
-public:
-    virtual void vf08(s32 a);
-};
-#pragma cplusplus reset
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -144,7 +130,6 @@ extern __declspec(section ".data") u32 gLifeStats;
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -983,12 +968,6 @@ void *PlayerTablesPlaces_Clear(void *arg0) {
     memset(arg0, 0, 0x1C);
     return arg0;
 }
-
-typedef struct Bits4E0234 {
-    u32 unk0_0 : 7;
-    u32 unk0_7 : 2;
-    u32 unk0_9 : 1;
-} Bits4E0234;
 
 typedef struct Bits4E0278 {
     u32 unk0_0 : 2;

@@ -1,5 +1,6 @@
 /* Functions from 0x00699E74 to 0x0069FDB8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -42,9 +43,6 @@ typedef struct { s32 a, b, c; } V69A5F8Tab;
 #else
 #endif
 extern void *FinanceDisplay_New(void *, void *);
-#pragma cplusplus on
-struct F7D0V { virtual void v0(); virtual void v1(); virtual void v2(s32); virtual void v3(); virtual void v4(s32); };
-#pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern __declspec(section ".rodata") s32 lbl_1_rodata_421E8[];
 void Pane_SetPos(void *, void *);
@@ -82,11 +80,6 @@ struct V69AB90 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 struct V69A55C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3c(); };
 #pragma cplusplus reset
 
-#pragma cplusplus on
-struct V69F32C {
-    virtual void vf08(int);
-};
-#pragma cplusplus reset
 void *PostMatchIncome_InitBreakdown(void *arg0);
 /* Creates the earnings breakdown when it is needed. */
 void *PostMatchIncome_GetOrCreateBreakdown(void) {
@@ -260,7 +253,6 @@ void SeasonMatchBonusManager_FormatEventBonusText(void *arg0, void *dst, s32 cou
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-struct V69A464Obj { virtual void vf8(s32); };
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 extern "C" void *FinanceReportPage_Destroy(void *arg0, s32 arg1) {

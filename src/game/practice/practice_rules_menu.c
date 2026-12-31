@@ -1,5 +1,7 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/practice/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -23,7 +25,6 @@
 #include "engine/2d/picture.h"
 #include "game/edit/looks_editor.h"
 #include "game/roster/player_code.h"
-typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState lbl_1_bss_EAE0;
 #define MS_I (lbl_1_bss_EAE0.i)
 #define MS_J (lbl_1_bss_EAE0.j)
@@ -31,15 +32,6 @@ extern MSortState lbl_1_bss_EAE0;
 #define MS_N (lbl_1_bss_EAE0.n)
 #define MS_A (lbl_1_bss_EAE0.a)
 #define MS_B (lbl_1_bss_EAE0.b)
-typedef struct { s32 a; s32 b; } Fn2C39ACE;
-typedef struct {
-    u8 pad0[0x200];
-    s32 count;
-    s32 units;
-    u8 pad1[4];
-    u8 list[0x714];
-    Fn2C39ACE tbl[200];
-} Fn2C39ACS;
 static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
     s32 k;
     for (k = lo; k < hi; k++) {
@@ -47,9 +39,6 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
         s->tbl[k].b = -1;
     }
 }
-#pragma cplusplus on
-struct VObj296FE0 { virtual void vf08(s32 flag); };
-#pragma cplusplus reset
 extern void *lbl_1_data_6E610[];
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
 void Match_SetOptionPreset(int, int);
@@ -104,22 +93,6 @@ typedef struct Bits297E7C {
 } Bits297E7C;
 extern void Screen_AddHelpButtonPicture(void *, s32, void *);
 extern void Screen_AddHelpButton(void *, s32, s32);
-
-typedef struct Unk28FA58Elem {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3[0x41];
-    u8 unk44;
-    u8 unk45[0x2B];
-} Unk28FA58Elem;
-
-typedef struct Unk28FA58 {
-    u8 unk0[0x10];
-    u8 unk10;
-    u8 unk11[0x89F];
-    Unk28FA58Elem unk8B0[4];
-} Unk28FA58;
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
@@ -294,8 +267,6 @@ static inline f32 mirrorForSide(u8 side, f32 value) {
 #pragma dont_inline reset
 
 /* The batter (0) and the runners on each base (1-3). */
-typedef struct { u8 player; u8 pad[0x17]; } BaseSlot;
-typedef struct { u8 pad[0x19F38]; BaseSlot slot[4]; } BaseSlotOwner;
 static inline BaseSlot *getBaseSlot(s32 base) {
     return &((BaseSlotOwner *)gMatch)->slot[base];
 }
@@ -330,7 +301,6 @@ static inline BaseSlot *getBaseSlot(s32 base) {
 #pragma dont_inline on
 
 #pragma dont_inline off
-typedef struct V3_292000 { f32 x, y, z; } V3_292000;
 
 static inline void Move_292000(V3_292000 *pos, const V3_292000 *vel, f32 div)
 {
@@ -366,7 +336,6 @@ static inline void Move_292000(V3_292000 *pos, const V3_292000 *vel, f32 div)
 
 #pragma dont_inline reset
 
-typedef struct { u8 pad0[0xd]; u8 mode; u8 pad1[0x12a]; u16 sub; } G2960E4;
 #pragma push
 #pragma dont_inline off
 static inline s32 Is2960E4(u32 n) {
@@ -386,7 +355,6 @@ static inline s32 Not2960E4(void) {
 
 #pragma pop
 
-typedef struct { u8 pad0[0xd]; u8 mode; u8 pad1[0x12a]; u16 sub; } G296158;
 #pragma push
 #pragma dont_inline off
 static inline s32 Is296158(void) {
@@ -400,7 +368,6 @@ static inline s32 Is296158(void) {
 
 #pragma pop
 
-typedef struct { u8 pad0[0xd]; u8 mode; u8 pad1[0x12a]; u16 sub; } G296390;
 #pragma push
 #pragma dont_inline off
 static inline s32 Is296390(u32 n) {
@@ -421,7 +388,6 @@ static inline s32 IsB296390(void) {
 #pragma pop
 
 #pragma opt_propagation off
-typedef struct { u8 pad0[0xd]; u8 mode; } G296448;
 #pragma push
 #pragma dont_inline off
 static inline s32 IsB296448(void) {

@@ -1,5 +1,7 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -54,22 +56,10 @@ extern void fn_1_757A50();
 extern int fn_1_757CC0();
 extern void HelpBox_SetText(void *, void *);
 #pragma cplusplus on
-struct VDelObj75CB {
-    virtual void vf08(s32 arg);
-    virtual void vf0C();
-    virtual void vf10(s32 arg);
-};
-class Obj757964 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14();
-    virtual void vf18(void *); virtual s32 vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-};
 extern "C" s32 ListCursor_GetFirstRow(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
@@ -79,38 +69,18 @@ static inline int Ready7537B4(u8 *p) {
 }
 
 #pragma cplusplus on
-class V77499C {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual int v1C();
-};
 static inline int Call77499C(void *p) { return ((V77499C *)p)->v1C(); }
-class V17B4B0 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(int);
-};
 static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf44(arg); }
 static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
 static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
 extern "C" void ModelNode_SetModel(void *, void *);
 static inline void Load7535E4(void *obj, s32 a, s32 b) { ModelNode_SetModel(obj, FileData_LoadModel(a, b)); }
-struct VPad74B81C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual s32 v18(s32);
-};
-struct V17B4B4 : V17B4B0 {
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30();
-    virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40();
-    virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(int);
-};
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
 extern u8 *gGameState;
 extern void *gAtBat[];
 
-typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 
@@ -315,7 +285,6 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on
 
-typedef struct D7541D4 { u32 magic; u32 size; void *data; void *x; } D7541D4;
 extern "C" {
    void ModelNode_SetModel(void *, void *);
 }
@@ -360,7 +329,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V755A7C;
 #pragma function_align 4
 #pragma opt_strength_reduction off
 #pragma fp_contract off
-typedef struct { f32 x, y, z, w; } V755DE4;
 static inline f32 Dot755DE4(const V755DE4 *a, const V755DE4 *b) {
     return b->w + (a->z * b->z + (a->x * b->x + a->y * b->y));
 }
@@ -1110,8 +1078,6 @@ extern "C" void fn_1_757964(u8 *arg0) {
     }
 }
 #pragma cplusplus reset
-typedef struct B757A50 { u32 f0 : 3; u32 f1 : 2; u32 f2 : 4; u32 f3 : 1; u32 f4 : 1; u32 f5 : 2; u32 f6 : 1; u32 f7 : 1; u32 f8 : 1; u32 f9 : 3; u32 p0 : 3; u32 f10 : 2; u32 f11 : 1; u32 f12 : 1; u32 f13 : 1; u32 f14 : 2; u32 p1 : 3; } B757A50;
-typedef struct S757A50 { u8 pad0[0x10]; u8 x10; u8 x11; u8 x12; u8 pad13[0x14C - 0x13]; B757A50 a; B757A50 b; } S757A50;
 #define G757A50 ((S757A50 *)gGameState)
 #define W757A50(o) (*(s32 *)((u8 *)arg0 + (o)))
 void fn_1_757A50(void *arg0) {
@@ -1162,8 +1128,6 @@ int fn_1_757CC0(u8 *p) {
         return 0;
     }
 }
-typedef struct B757E9C { u32 f0 : 3; u32 f1 : 2; u32 f2 : 4; u32 f3 : 1; u32 f4 : 1; u32 f5 : 2; u32 f6 : 1; u32 f7 : 1; u32 f8 : 1; u32 f9 : 3; u32 p0 : 3; u32 f10 : 2; u32 f11 : 1; u32 f12 : 1; u32 f13 : 1; u32 f14 : 2; u32 p1 : 3; } B757E9C;
-typedef struct S757E9C { u8 pad0[0x10]; u8 x10; u8 x11; u8 x12; u8 pad13[0x14C - 0x13]; B757E9C a; B757E9C b; } S757E9C;
 #define G757E9C ((S757E9C *)gGameState)
 void fn_1_757E9C(s32 arg0) {
     G757E9C->x10 = 1;
@@ -1201,8 +1165,6 @@ void fn_1_757E9C(s32 arg0) {
         G757E9C->b.f14 = G757E9C->a.f14;
     }
 }
-typedef struct B7580E8 { u32 f0 : 3; u32 f1 : 2; u32 f2 : 4; u32 f3 : 1; u32 f4 : 1; u32 f5 : 2; u32 f6 : 1; u32 f7 : 1; u32 f8 : 1; u32 f9 : 3; u32 p0 : 3; u32 f10 : 2; u32 f11 : 1; u32 f12 : 1; u32 f13 : 1; u32 f14 : 2; u32 p1 : 3; } B7580E8;
-typedef struct S7580E8 { u8 pad0[0x10]; u8 x10; u8 x11; u8 x12; u8 pad13[0x14C - 0x13]; B7580E8 a; B7580E8 b; } S7580E8;
 #define G7580E8 ((S7580E8 *)gGameState)
 void fn_1_7580E8(s32 arg0) {
     if (arg0 == 3) {

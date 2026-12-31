@@ -1,5 +1,7 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -57,32 +59,17 @@ typedef struct Flags1C3834 {
 struct Flags31B_80 { u8 f : 1; u8 rest : 7; };
 struct Flags31B_20 { u8 a : 2; u8 f : 1; u8 b : 5; };
 extern u8 lbl_1_bss_BA58[];
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 extern void Picture_SetAlpha(void *, s32);
 extern void *gSuccessSettings;
 #pragma cplusplus on
-struct V1BF694 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V1B2C8C { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
-struct Flags1BC { u8 pad : 1; u8 b1 : 1; u8 rest : 6; };
 extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
 extern void Pane_SetPos(void *, void *);
 
 extern u8 *gMatch;
 #pragma cplusplus on
-struct fn_1_1C50C8_child {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32 arg);
-};
 struct fn_1_1C50C8_cls {
     char pad[0x3C];
     fn_1_1C50C8_child *child;
@@ -107,7 +94,6 @@ extern void SuccessMain_SetIconGoal(u8 *, s32, s32);
 
 extern u8 lbl_1_bss_BA58[];
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
-typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
 
 #pragma dont_inline on
 
@@ -275,7 +261,6 @@ static inline void *createTextInline(void *arg0, void *arg1, s16 *color) {
 
 #pragma cplusplus on
 
-struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 /* Copies the entry's handler to out; the caller passes the id too, but it isn't used. */
 #pragma scheduling once
@@ -290,36 +275,9 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-struct fn_1_1B8454_font {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(u16 *text);
-};
 static inline s32 fn_1_1B8454_width(void *text) {
     return ((s32 (*)(void *))Label_GetWidth)(text) + Text_GetLetterSpacing(text) - Text_GetLetterSpacing(text);
 }
-typedef struct {
-    fn_1_1B8454_font *font;
-    u16 x4;
-    u16 text[1];
-} fn_1_1B8454_line;
-typedef struct {
-    u8 pad0[0x1E4];
-    fn_1_1B8454_line **lines;
-    u8 pad1E8[0x1A80E - 0x1E8];
-    u16 drawn;
-    u8 pad1A810[0x1A83C - 0x1A810];
-    u8 lineCount;
-    u8 pad1A83D[0x1A848 - 0x1A83D];
-    int icons[10];
-    s32 iconCount;
-} fn_1_1B8454_self;
-typedef struct {
-    s32 x;
-    s32 y;
-    f32 scale;
-} fn_1_1B8454_layout;
 static inline fn_1_1B8454_font *fn_1_1B8454_attach(fn_1_1B8454_self *self, void *icon, u16 line, fn_1_1B8454_layout *layout) {
     if (line >= self->lineCount) {
         line = self->lineCount - 1;
@@ -496,7 +454,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 /* Cursor position of each option, per screen kind (.rodata+0x14E48). */
 /* Extra x of each option on screen kinds 1 and 2 (.rodata+0x151A8). */
 /* Cursor sprite per screen kind (.rodata+0x17188). */
-typedef struct { f32 scale; u16 base; s16 x; s16 y; } CursorKind17188;
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
@@ -541,25 +498,6 @@ typedef struct { f32 scale; u16 base; s16 x; s16 y; } CursorKind17188;
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct Bits1C19D0 { u8 a : 1, b : 4, c : 1, d : 2; };
-struct G1C19D0 {
-    u8 pad0[0x108];
-    u8 step;
-    u8 unk109;
-    u8 pad10A[0x2E];
-    Bits1C19D0 unk138;
-    Bits1C19D0 unk139;
-    Bits1C19D0 unk13A;
-    u8 pad13B[3];
-    u8 unk13E;
-    u8 pad13F[0x2B09];
-    u8 unk2C48;
-    u8 unk2C49;
-    u8 unk2C4A;
-    u8 unk2C4B;
-    u8 unk2C4C;
-    u8 unk2C4D;
-};
 namespace q1C19D0 { extern "C" struct G1C19D0 lbl_1_bss_BA58; }
 #pragma cplusplus reset
 
@@ -582,12 +520,6 @@ extern u8 lbl_1_bss_BA58[232];
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct G1C306C {
-    u8 pad0[0x111];
-    u8 no;
-    u8 used[0x44];
-    u8 kind;
-};
 namespace q1C306C { extern "C" struct G1C306C lbl_1_bss_BA58; }
 #pragma cplusplus reset
 
@@ -717,21 +649,6 @@ void SuccessMain_ShowParts(u8 *arg0) {
 }
 
 #pragma cplusplus on
-struct G1C34F0 {
-    u8 pad0[0x109];
-    u8 unk109;
-    u8 pad10A[0x2B26];
-    u32 pad2C30 : 12;
-    u32 unk2C30 : 3;
-    u32 pad2C31 : 17;
-    u8 pad2C34[0x14];
-    u8 year;
-    u8 month;
-    u8 week;
-    s8 unk2C4B;
-    s8 unk2C4C;
-    u8 unk2C4D;
-};
 extern "C" void SuccessMain_CheckEnding(u8 *p);
 extern "C" void SuccessMain_StartWeekPicture(u8 *arg0);
 namespace q1C34F0 { extern "C" struct G1C34F0 lbl_1_bss_BA58; }

@@ -1,5 +1,7 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/types.h"
 #include "engine/memory.h"
 #include "FCE6CWidget.h"
 #include "game/match/celebration_cast.h"
@@ -13,7 +15,6 @@
 typedef struct V4_7556B4 { f32 x, y, z, w; } V4_7556B4;
 
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 static inline int Ready7537B4(u8 *p) {
@@ -23,37 +24,17 @@ static inline int Ready7537B4(u8 *p) {
 }
 
 #pragma cplusplus on
-class V77499C {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual int v1C();
-};
 static inline int Call77499C(void *p) { return ((V77499C *)p)->v1C(); }
-class V17B4B0 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(int);
-};
 static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf44(arg); }
 static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
 static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
 extern "C" void ModelNode_SetModel(void *, void *);
 static inline void Load7535E4(void *obj, s32 a, s32 b) { ModelNode_SetModel(obj, FileData_LoadModel(a, b)); }
-struct VPad74B81C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual s32 v18(s32);
-};
-struct V17B4B4 : V17B4B0 {
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30();
-    virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40();
-    virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(int);
-};
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
 extern void *gAtBat[];
 
-typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 #pragma dont_inline on
@@ -247,26 +228,6 @@ struct Vec7531F4 {
     f32 x, y, z, w;
     void Set(f32 a, f32 b, f32 c, f32 d) { z = c; y = b; x = a; w = d; }
 } __attribute__((aligned(16)));
-struct Self7531F4 {
-    u8 pad[0x54];
-    void *f54;
-    u8 pad58[0x1A0C - 0x58];
-    s32 state;
-    s32 f1A10;
-    u8 pad1A14[0xC];
-    s32 f1A20;
-    u8 pad1A24[0xC];
-    u8 f1A30[0x3C];
-    u8 f1A6C;
-    u8 pad1A6D[0x43];
-    u8 f1AB0[0x38];
-    u8 f1AE8;
-    u8 pad1AE9[0x1F];
-    void *f1B08;
-    u8 pad1B0C[0x28];
-    s32 f1B34;
-    void (Self7531F4::*f1B38)();
-};
 extern "C" {
 void RecordedCamera_Apply(void *, void *);
 extern void *gStadium;
@@ -289,7 +250,6 @@ static inline void Notify7531F4(Self7531F4 *self) {
 
 #pragma cplusplus on
 
-typedef struct D7541D4 { u32 magic; u32 size; void *data; void *x; } D7541D4;
 extern "C" {
  void ModelNode_SetModel(void *, void *);
 }
@@ -509,7 +469,6 @@ s32 fn_1_755CA0(S755CA0 *self, V755CA0 *c, f32 r) {
 #pragma function_align 4
 #pragma opt_strength_reduction off
 #pragma fp_contract off
-typedef struct { f32 x, y, z, w; } V755DE4;
 typedef struct { u8 pad0[4]; u8 dirty; u8 pad1[0x90 - 5]; V755DE4 p[8]; } S755DE4;
 extern void fn_1_755A7C(void *);
 static inline f32 Dot755DE4(const V755DE4 *a, const V755DE4 *b) {

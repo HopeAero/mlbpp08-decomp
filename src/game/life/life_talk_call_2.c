@@ -1,5 +1,6 @@
 /* Functions from 0x00459894 to 0x0045FD04 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "engine/system/task.h"
@@ -750,10 +751,6 @@ void *LifeItemList_DestroyBase(void *arg0, int arg1) {
 }
 
 #pragma cplusplus on
-class VObj45D900 {
-public:
-    virtual void vf08(int);
-};
 /* Empties the list of articles that help to rest. */
 extern "C" int LifeItemList_Clear(void *arg0) {
     VObj45D900 *p;
@@ -815,10 +812,6 @@ void LifeItemList_InitBlock(void *arg0) {
 }
 
 #pragma cplusplus on
-class VObj45DA80 {
-public:
-    virtual ~VObj45DA80();
-};
 /* Deletes one part of the list of articles that help to rest and the parts after it. */
 extern "C" void *LifeItemList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {

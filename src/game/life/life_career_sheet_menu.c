@@ -1,5 +1,7 @@
 /* Functions from 0x00433024 to 0x00437210 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -19,14 +21,9 @@
 #include "game/edit/looks_editor.h"
 #include "game/ui/stretch_frame.h"
 /* A screen position packed as x in the high half and y in the low half. */
-typedef struct PackedPos {
-    s16 x;
-    s16 y;
-} PackedPos;
 
 #pragma cplusplus on
 
-struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 

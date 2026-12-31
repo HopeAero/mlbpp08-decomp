@@ -1,5 +1,6 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -10,63 +11,16 @@
 
 typedef void (*MenuCallback)(void);
 
-
-
 extern u8 lbl_1_data_5B88[];
 
-
-#pragma cplusplus on
-class Obj59BB0 {
-public:
-    virtual ~Obj59BB0();
-};
-#pragma cplusplus reset
 extern __declspec(section ".rodata") s32 lbl_1_rodata_3900[];
 extern __declspec(section ".rodata") s32 lbl_1_rodata_38E0[];
 #pragma cplusplus on
-class L617C8_Obj {
-public:
-    u8 pad0[4];
-    L617C8_Obj *unk4;
-    u8 pad8[8];
-    virtual ~L617C8_Obj(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-};
-class L624E8_Sub {
-public:
-    u8 pad0[4];
-    virtual void vf08(); virtual s32 vf0C(); virtual void vf10(); virtual void vf14();
-    virtual s32 vf18(s32);
-};
-class L624E8_Obj {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual L624E8_Sub *vf20(); virtual s32 *vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual s32 vf40(); virtual s32 vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void *vf50();
-    virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60();
-    u8 pad4[0x34];
-    s32 unk38;
-    L617C8_Obj *unk3C;
-    u8 pad40[0x40];
-    s32 unk80;
-    void (L624E8_Obj::*unk84)(int);
-    u8 unk90;
-};
 extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void TeamGrid_Show(u8 *arg0);
-class V589F8 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(void *); virtual void v44(s32);
-};
 typedef struct { f32 x, y, z, w; } T589F8 __attribute__((aligned(16)));
 extern "C" {
 #define D58(o, n) ((void (*)(void *, s32))TeamGrid_Show)(o, n)
@@ -83,9 +37,7 @@ extern "C" {
 extern "C" void TeamGrid_Show(u8 *arg0);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
 void TeamGrid_Show(u8 *arg0);
@@ -104,15 +56,12 @@ extern void Pane_UpdateMatrix(void *);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma scheduling on
 
 #pragma scheduling reset
 
-
 #pragma scheduling reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -121,25 +70,19 @@ extern void Pane_UpdateMatrix(void *);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-
 
 #pragma cplusplus on
 extern "C" void Pane_Draw(void *);
 
-
 #pragma cplusplus reset
-
 
 #pragma scheduling on
 extern s32 lbl_1_rodata_38E0[8];
 extern s32 lbl_1_rodata_3900[4];
-
 
 extern MenuCallback lbl_1_data_5B48[];
 #pragma cplusplus on
@@ -169,7 +112,6 @@ extern "C" void *QuickPlayResult_Destroy(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 #pragma opt_propagation off
-
 
 s32 lbl_1_data_56B8[141][2] = {
     {0x40005478,0x00000000}, {0x40005530,0x00000000}, {0x400055e8,0x00000000}, {0x400056a0,0x00000000},

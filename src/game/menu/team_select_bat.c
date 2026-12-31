@@ -1,5 +1,7 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/menu/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -10,25 +12,12 @@
 #include "game/model/model_set.h"
 #include "game/model/model.h"
 
-#pragma cplusplus on
-struct Ptmf22B770 {
-    u8 pad[0xdc];
-    void (Ptmf22B770::*pmf)();
-};
-class VObj22FCAC {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
-#pragma cplusplus reset
 extern void BatModel_SetType(void *, s32);
 extern void Model_GetBoneTransform(void *, void *, s32);
 extern void Node3D_SetLocalMatrix(void *, void *);
-typedef struct { s32 kind; s32 column; } PanelSlot1B748;
 /* lbl_1_rodata_1B748: the slots, then the floats their screen uses (+0x70) */
 extern const PanelSlot1B748 s_1B748[14];
 
-
-typedef struct { s32 a, b, c; } Data60090;
 extern void *lbl_1_data_60090[];
 static u32 s_5FF00[3] = { 0x4000030c, 0x40000440, 0x40000544 };
 static f32 s_5FF0C = -0.25f;
@@ -43,7 +32,6 @@ static Data60090 s_5FF50 = { 0, -1, 0 };
 extern "C" void Node3D_SetChanged(void *, s32);
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 

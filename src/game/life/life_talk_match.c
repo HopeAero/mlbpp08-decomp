@@ -1,5 +1,6 @@
 /* Functions from 0x0045FD20 to 0x00477F28 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "engine/gfx/random.h"
 #include "game/arrange/pitcher_select_menu.h"
 #include "game/life/life_career.h"
@@ -30,11 +31,6 @@ const u16 lbl_1_rodata_2B5C8[] = { 0, 0xFFFF };
 const u16 lbl_1_rodata_2B5CC[] = { 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 0xFFFF };
 typedef struct { u8 pad0; u8 a : 7; u8 b : 1; } Flag465058;
 #pragma cplusplus on
-struct VObj4615B0 {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf10(int a);
-};
 inline void fn_1_4615B0_call(void *p) {
     ((VObj4615B0 *)p)->vf10(0);
 }
@@ -48,27 +44,12 @@ struct VObj4647F4 {
     virtual void *vf14(int a, int b);
     virtual void *vf18(int a, int b);
 };
-class Obj462108 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 static inline void *Obj462108_vf14(void *p) {
     return (*(Obj462108 **)p)->vf14();
 }
-class Obj464214 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 inline void *Obj464214_vf14(Obj464214 **p) {
     return (*p)->vf14();
 }
-class Obj46CD30 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 static inline void *Obj46CD30_vf14(void *p) {
     return (*(Obj46CD30 **)p)->vf14();
 }
@@ -721,8 +702,6 @@ s32 Team_IsFirstGame(void *, s32);
 s32 Season_IsInPeriod(void *, s32, s32);
 u32 LifeTalk_GetTeamRuns(void);
 s32 fn_1_46A440(f32);
-typedef struct { u8 b7:1; u8 b6:1; u8 b5:1; u8 b4:1; u8 b3:1; u8 b2:1; u8 b1:1; u8 b0:1; } Flags465938;
-typedef struct { u32 v[6]; } Record465938;
 typedef struct { Record465938 v[11]; } Records11_465938;
 typedef struct { Record465938 v[14]; } Records14_465938;
 typedef struct { Record465938 v[6]; } Records6_465938;

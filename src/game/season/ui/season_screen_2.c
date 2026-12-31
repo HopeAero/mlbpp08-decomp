@@ -1,5 +1,6 @@
 /* Functions from 0x005762D4 to 0x00576F60 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -18,7 +19,6 @@
 #define L57B958_DEFINED
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Pane_SetPos(void *, void *);
-typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
 /* list refreshed by RosterEventList_DrawVisibleEvents: eleven visible rows, picture ids in pack 0x6AA */
 s32 flaggedPics_14AE18_14AE18[3] = { 0x400217C8, 0x40021810, 0x40021984 };
 s32 plainPics_14AE24[3] = { 0x40021810, 0x400217C8, 0x40021984 };

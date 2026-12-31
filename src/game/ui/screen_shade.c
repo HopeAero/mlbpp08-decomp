@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -13,7 +14,6 @@ extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 
 
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
-typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
 
 
 #pragma dont_inline on

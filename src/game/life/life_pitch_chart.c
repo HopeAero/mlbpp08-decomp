@@ -1,5 +1,6 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -67,10 +68,6 @@ extern "C" {
 #pragma cplusplus on
 
 extern "C" void *Picture_GetData(void *);
-class V4039CC {
-public:
-    virtual void vf08(int);
-};
 typedef void (V4039CC::*State4039CC)();
 
 #pragma cplusplus reset

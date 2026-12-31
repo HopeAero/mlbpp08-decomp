@@ -1,5 +1,7 @@
 /* Functions from 0x005EBED8 to 0x005EC5C8 of ovl_main. */
 #include "common.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -16,32 +18,6 @@
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V5EC404Obj { virtual void vf08(f32, f32, f32); };
-struct Obj5ED3 {
-    virtual void vf08(int);
-    virtual void vf0C(int);
-    virtual void vf10(int);
-    virtual void vf14(int);
-    virtual void vf18(int);
-};
-struct Obj5EB660 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual int vf14();
-};
-struct V5ED1A8 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C();
-};
-class Obj5E6988 {
-public:
-    u8 pad0[0x44];
-    int state;
-    u8 pad48[0x10];
-    f32 f58;
-};
 typedef void (Obj5E6988::*Obj5E6988Fn)();
 #pragma cplusplus reset
 typedef struct Unk5EBED8 {

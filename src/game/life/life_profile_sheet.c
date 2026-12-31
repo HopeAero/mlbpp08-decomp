@@ -1,5 +1,7 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -20,8 +22,6 @@
 #include "game/life/life_prize_row.h"
 #include "game/life/life_year_row.h"
 #pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void Pane_Draw(void *);
@@ -51,7 +51,6 @@ typedef struct Unk49CC3C {
 } Unk49CC3C;
 extern void LifeProfileSheet_FindPrizeYears();
 extern void LifeProfileSheet_AddYearRow(void *, s32, void *);
-typedef struct Pair13CE90 { s32 a, b; } Pair13CE90;
 static s32 lbl_1_data_13CE90[2] = {0x1055, 0};
 static s32 sIds13CE98[4] = {0x40000548, 0x40000500, 0x40000590, 0x400004B8};
 static s32 sIds13CEA8[4] = {0x400007D4, 0x400006D0, 0x400006D0, 0x400008D8};
@@ -61,32 +60,14 @@ static Pair13CE90 sPositionPair13CE90 = {0x40000074, 0x40000078};
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
 #pragma force_active reset
-#pragma cplusplus on
-class VObj49D7B0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-    virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20();
-    virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30();
-    virtual void vf34(); virtual void vf38(); virtual void vf3C(f32, f32);
-};
-#pragma cplusplus reset
 
 extern s32 lbl_1_bss_1DA3C;
 
-typedef struct Unk4A2C8C {
-    u32 year : 8;
-    u32 month : 4;
-    u32 day : 5;
-    u32 pad : 15;
-    u16 unk4;
-    u8 unk6;
-} Unk4A2C8C;
 extern Unk4A2C8C *Life_GetTitleEntry(s32);
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline reset
 

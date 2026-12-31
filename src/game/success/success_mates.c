@@ -1,5 +1,6 @@
 /* Functions from 0x00224BD0 to 0x0022B43C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "game/arrange/fielder_select_menu.h"
 #include "game/roster/player_code.h"
 #include "game/roster/player_sheet.h"
@@ -504,25 +505,6 @@ s32 Success_StoreCreatedPlayer(void *arg0) {
 }
 
 /* lbl_1_bss_BA58 as the structure it is: the byte array above makes every store look like it could change it */
-typedef struct {
-    u8 pad0[0xFE];
-    u8 unkFE;
-    u8 padFF[0x139 - 0xFF];
-    u8 unk139_0 : 4;
-    u8 unk139_4 : 1;
-    u8 unk139_5 : 3;
-    u8 pad13A[0x13D - 0x13A];
-    u8 unk13D;
-    u8 unk13E;
-    u8 pad13F[0x141 - 0x13F];
-    u8 unk141;
-    u8 unk142;
-    u8 pad143[0x2C48 - 0x143];
-    u8 unk2C48;
-    u8 unk2C49;
-    u8 unk2C4A;
-    u8 pad2C4B[0x2D58 - 0x2C4B];
-} StateBA58;
 #pragma cplusplus on
 namespace qBA58 { extern "C" StateBA58 lbl_1_bss_BA58; }
 #pragma cplusplus reset

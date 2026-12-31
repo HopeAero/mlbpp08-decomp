@@ -1,5 +1,6 @@
 /* Functions from 0x00694114 to 0x00694E90 of ovl_main. */
 #include "common.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -34,16 +35,6 @@ void OfficeCalendarActionMap_InsertCursor(void *arg0, void *arg1, void *arg2, vo
 class VObj08 {
 public:
     virtual void vf08(int);
-};
-class VObj694DF8 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20(void *, int);
 };
 #pragma cplusplus reset
 void OfficeCalendarActionMap_DestroySubtree(D8008_Tree *tree, D8008_Node *node);

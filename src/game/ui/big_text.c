@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
 #include "engine/system/engine.h"
@@ -30,9 +31,7 @@ extern const u16 lbl_1_rodata_14CF2;
 extern const u16 lbl_1_rodata_14CF4;
 
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
-typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
 
-struct Rod32_145D8 { s32 w[8]; };
 extern const struct Rod32_145D8 lbl_1_rodata_14C88;
 extern void *lbl_1_data_44F68[];
 
@@ -67,27 +66,6 @@ extern void *lbl_1_data_44F68[];
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-struct fn_1_1B4D8C_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38_();
-    virtual void vf38(s32 a, s32 b);
-    char pad[0x138];
-    s32 f13C;
-};
-#pragma cplusplus reset
 
 extern void Quad_SetCornerColor(void *, s32, void *);
 

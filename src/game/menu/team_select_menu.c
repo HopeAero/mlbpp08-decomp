@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -221,148 +222,11 @@ extern void *ModelFiles_Get(void);
 extern void *MotionFiles_Get(void);
 extern void Picture_SetPalettes(void *, void *);
 typedef struct C7606_Color { f32 c[4]; } __attribute__((aligned(16))) C7606_Color;
-typedef struct C7606_Obj { u8 b[0x100]; } C7606_Obj;
-typedef struct C7606_Swap { s32 count; void *pal; } C7606_Swap;
-typedef struct Slot7606 { u8 used, r, g, b; u8 pad4[0x3E]; u8 name[0x2403]; u8 f2445; u8 pad2446[2]; } Slot7606;
-typedef struct Screen7606 {
-    u8 pad0[0x2944];
-    u8 f2944;
-    u8 f2945;
-    u8 pad2946[0x2];
-    s32 f2948;
-    s32 f294C[2];
-    s32 team[2];
-    s32 kind[2];
-    s32 f2964;
-    s32 f2968;
-    s32 side;
-    f32 slide;
-    u8 f2974;
-    u8 pad2975[0x3];
-    f32 f2978[2];
-    s32 rows[80][7];
-    s32 rowCount[80];
-    s32 f3380[2];
-    s16 f3388[2];
-    s16 f338C[2];
-    s16 f3390;
-    s16 f3392;
-    u8 f3394[2];
-    u8 f3396[64];
-    u8 f33D6[32];
-    u8 f33F6;
-    u8 f33F7;
-    s16 f33F8[2];
-    s16 f33FC[2];
-    u8 f3400[2];
-    u8 pad3402[0x2];
-    s32 f3404[2];
-    u8 f340C[30];
-    u8 pad342A[0x2];
-    f32 f342C[30];
-    void *signRes;
-    u8 pad34A8[0x8];
-    C7606_Obj panelL;
-    C7606_Obj panelR;
-    void *menu[2];
-    void *res36B8[2];
-    C7606_Obj signA[2];
-    void *anim38C0[2];
-    u8 pad38C8[0x8];
-    C7606_Obj signB[2];
-    C7606_Obj signC[2];
-    void *pal3CD0[2];
-    C7606_Swap swap[2];
-    u8 pad3CE8[0x8];
-    C7606_Obj signD[2];
-    u8 pad3EF0[0x310];
-    void *w4200;
-    void *w4204;
-    u8 pad4208[0x108];
-    void *dots[30];
-    void *mark[2];
-    void *res4390[2];
-    u8 pad4398[0x8];
-    C7606_Obj base[2];
-    void *logo[2];
-    u8 pad45A8[0x8];
-    C7606_Obj panel[2];
-    void *digit[2][4];
-    C7606_Obj icon[2][4];
-    C7606_Obj w4FD0[2];
-    C7606_Obj w51D0[2];
-    void *w53D0[2];
-    void *w53D8[2];
-    u8 f53E0[2];
-    u8 f53E2[2];
-    s32 f53E4[2];
-    u8 pad53EC[0x4];
-    C7606_Obj w53F0[2];
-    u8 pad55F0[0x73b0];
-    void *wC9A0[4];
-    u8 padC9B0[0x3a08];
-    Slot7606 slots[2];
-    f32 f14C48[9];
-} Screen7606;
 enum { TYPE76_HOME, TYPE76_AWAY, TYPE76_COM };
 typedef struct Vec7606 { f32 v[4]; } __attribute__((aligned(16))) Vec7606;
 void *TeamSelectMenu_Create(Screen7606 *self);
 void TeamSelectMenu_BuildParts(Screen7606 *self);
 #pragma cplusplus on
-class V7606Scr {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5C();
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6C();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7C();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8C();
-    virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
-    virtual void vf9C();
-    virtual void vfA0();
-    virtual void vfA4();
-    virtual void vfA8();
-    virtual void vfAC();
-    virtual void vfB0();
-    virtual void vfB4();
-    virtual void vfB8();
-    virtual void vfBC();
-    virtual void vfC0();
-    virtual void vfC4();
-    virtual void vfC8();
-    virtual void vfCC();
-    virtual void *vfD0();
-};
 static inline void *Scr7606_vfD0(void *p) { return ((V7606Scr *)p)->vfD0(); }
 static inline void Scr7606_vf18(void *p) { ((V7606Scr *)p)->vf18(); }
 #pragma cplusplus reset
@@ -373,14 +237,6 @@ extern void *League_GetFirstTeam(void);
 extern void *League_GetSecondTeam(void);
 extern void TeamSelectMenu_AimMapAway(Screen7606 *self);
 #pragma cplusplus on
-struct V7606Obj {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(s32); virtual void vf54();
-    virtual void vf58(s32, void *);
-};
 extern "C" {
 static inline void V7606Obj_show(void *obj, s32 on) { ((V7606Obj *)obj)->vf10(on); }
 static inline void V7606Obj_vf50(void *obj, s32 arg) { ((V7606Obj *)obj)->vf50(arg); }
@@ -392,11 +248,6 @@ extern void Screen_SetState(void *, s32);
 struct V760188 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0(s32, s32); };
 #pragma cplusplus reset
 #pragma cplusplus on
-struct VDelObj75CB {
-    virtual void vf08(s32 arg);
-    virtual void vf0C();
-    virtual void vf10(s32 arg);
-};
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -421,7 +272,6 @@ extern Pair766 lbl_1_data_16A2A8[];
 extern const f32 lbl_1_rodata_4D5F8;
 
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern s32 ModelSet_Init(void *, void *, void *);
@@ -433,29 +283,10 @@ static inline int Ready7537B4(u8 *p) {
 
 extern void *ModelSet_Destroy(void *, s32);
 #pragma cplusplus on
-class V77499C {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual int v1C();
-};
 static inline int Call77499C(void *p) { return ((V77499C *)p)->v1C(); }
-class V17B4B0 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(int);
-};
 static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf44(arg); }
 static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
 static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
-struct VPad74B81C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual s32 v18(s32);
-};
-struct V17B4B4 : V17B4B0 {
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30();
-    virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40();
-    virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(int);
-};
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
@@ -465,29 +296,9 @@ extern u8 *gMatch;
 extern u8 *gGameState;
 extern void *gAtBat[];
 
-typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 #pragma cplusplus on
-class ObjV7585D0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC();
-};
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 void* Scene_GetManager(void);
@@ -716,10 +527,6 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-typedef struct Slot758954 { u8 b[0x6C]; } Slot758954;
-typedef struct Txt758954 { u8 b[0x100]; } Txt758954;
-typedef struct Spr758954 { u8 b[0xE0]; } Spr758954;
-typedef struct Win758954 { u8 b[0x80]; } Win758954;
 /* The match screen object built by VersusMenu_Create. */
 typedef struct Obj758954 {
     /* 0x0000 */ void *vtbl;
@@ -792,21 +599,6 @@ typedef struct Obj758954 {
 } Obj758954;
 #pragma cplusplus on
 /* The base screen: vfC0 switches to another state. */
-class Screen758954 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32);
-};
 #pragma cplusplus reset
 /* One side's (away/home) widgets back to empty. */
 static inline void Obj758954_ClearSide(Obj758954 *self, u32 i) {

@@ -1,5 +1,6 @@
 /* Functions from 0x8001C924 to 0x8001CE40, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -53,13 +54,6 @@ extern "C" void MeshPane_SetMesh(Unk8001C9B4Owner *arg0, Unk8001C944Ref *arg1) {
     arg0->slot = arg1;
 }
 #pragma cplusplus reset
-class Unk8001CA24Ref {
-public:
-    virtual void vf08();
-    int unk4;
-    int refs;
-};
-struct Unk8001CA24Owner { char pad[0xE8]; Unk8001CA24Ref *slot; };
 #pragma cplusplus on
 extern "C" void MeshPane_SetMaterial(Unk8001CA24Owner *arg0, Unk8001CA24Ref *arg1) {
     if (arg1 != 0) {

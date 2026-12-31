@@ -1,5 +1,6 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "unk8003E330.h"
 #include "engine/gfx/random.h"
 #include "game/roster/player_sheet.h"
@@ -7,16 +8,9 @@
 #include "game/success/success_ability_learn.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
-typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 #pragma cplusplus on
 struct Unk5C2F8C;
 typedef int (Unk5C2F8C::*Unk5C2F8CFn)();
-struct Unk5C2F8C {
-    s32 unk0;
-    Unk5C2F8C_Hdr *unk4;
-    s32 unk8;
-    s16 unkC;
-};
 #pragma cplusplus reset
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;

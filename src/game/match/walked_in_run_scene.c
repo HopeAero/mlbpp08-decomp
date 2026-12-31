@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -46,10 +47,6 @@ typedef struct {
     u8 unk30[0x10];
 } Slot1E0B8;
 extern Slot1E0B8 gInputPads[];
-typedef struct {
-    u8 *cont;
-    u32 idx;
-} Q4E4CFC_It;
 static inline int Q4E4CFC_AtEnd(const Q4E4CFC_It *it, u8 *cont, u32 size) {
     return it->cont == cont && it->idx == size;
 }
@@ -82,12 +79,6 @@ extern void Stadium_SetHighView(void *, int);
 extern void Stadium_SetCrowdLevel(void *, int);
 extern void Ballpark_SetFieldView(void *, int);
 extern void Stadium_ShowOutside(void);
-#pragma cplusplus on
-class VObj502128 {
-public:
-    virtual ~VObj502128();
-};
-#pragma cplusplus reset
 extern void *FieldScene_Create(void *, s32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
@@ -306,9 +297,6 @@ void SpareScene_Build(void *arg0) {
 
 extern void FieldScene_Update(void);
 /* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
-typedef struct Entry4E2724 {
-    u8 pad00[0xE4];
-} Entry4E2724;
 typedef struct State4E2724 {
     u8 pad0000[0x80];
     Entry4E2724 *current;

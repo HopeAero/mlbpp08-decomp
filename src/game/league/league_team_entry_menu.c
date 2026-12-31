@@ -1,5 +1,6 @@
 /* Functions from 0x003AE400 to 0x003B31E8 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -27,10 +28,6 @@ typedef struct S3AEEF4 {
     u16 h20, h22, h24, h26, h28, h2A, h2C, h2E, h30, h32, h34, h36, h38, h3A;
 } S3AEEF4;
 /* The block at +4 of S3AEEF4, copied member by member. */
-typedef struct S3AEAE4 {
-    u16 h04, h06, h08, h0A, h0C, h0E, h10, h12, h14, h16, h18, h1A, h1C, h1E;
-    u16 h20, h22, h24, h26, h28, h2A, h2C, h2E, h30, h32, h34, h36, h38, h3A;
-} S3AEAE4;
 #pragma cplusplus on
 extern "C" s32 LeagueTeam_GetChampionPicture(void *);
 #pragma cplusplus reset
@@ -51,22 +48,11 @@ extern s32 League_GetTeamCount(void *);
 typedef struct F3AED8C { u32 pad:18; u32 v:6; u32 rest:8; } F3AED8C;
 extern s32 LeagueTeam_GetBackdropFile(s32);
 #pragma cplusplus on
-struct Obj38DEEC {
-    char pad[0x2ba4];
-    void (Obj38DEEC::*pmf)();
-};
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 
 extern void *Picture_AddEmpty(void);
 extern void *memset(void *, int, u32);
-typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
-#pragma cplusplus on
-class C3A75 {
-public:
-    virtual void vf08(s32 a);
-};
-#pragma cplusplus reset
 extern __declspec(section ".data") u32 gSavedTeams;
 extern __declspec(section ".data") u32 gSavedTeamSize[2];
 
@@ -234,7 +220,6 @@ extern s32 LeagueTeam_IsCpu(s32);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma dont_inline on
@@ -399,7 +384,6 @@ extern "C" u8 Roster_GetSlotLevel(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class D397EEC { public: virtual ~D397EEC(); };
 #define DEL397EEC(p) if (p) { delete p; p = 0; }
 #define LOOP397EEC(n, base) { s32 i; s32 off; for (i = 0, off = 0; i < n; i++, off += 4) { DEL397EEC(*(D397EEC **)((u8 *)self + off + base)); } }
 #define LOOPB397EEC(n, base) { s32 off; s32 i; for (i = 0, off = 0; i < n; i++, off += 4) { DEL397EEC(*(D397EEC **)((u8 *)self + off + base)); } }
@@ -483,7 +467,6 @@ void LeagueTeam_SetCpu(void *arg0, u8 arg1);
 
 extern void League_StoreMatchResult(void *, void *, s32);
 extern void League_LoadTeamStats(void *, s32);
-
 
 #pragma dont_inline on
 
@@ -686,7 +669,6 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(s32 f); };
 #define SH3A9D4C(off, f) (*(V3A9D4C **)(self + (off)))->show(f)
 #pragma use_lmw_stmw on
 #pragma opt_propagation off

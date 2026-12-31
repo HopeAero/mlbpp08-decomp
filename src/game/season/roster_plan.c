@@ -1,5 +1,6 @@
 /* Functions from 0x005B1840 to 0x005B8634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -63,7 +64,6 @@ extern void Rotation_SetPitcher(void *, u16, s32);
 extern u32 SavedConditions_GetEntry(s32 arg0);
 extern u32 SavedTeams_GetEntry(s32 arg0);
 #pragma cplusplus on
-struct D6A40_Del { virtual ~D6A40_Del(); };
 class VObj5B1B34 {
 public:
     virtual void vf0();

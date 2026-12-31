@@ -1,5 +1,7 @@
 /* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -19,9 +21,6 @@
 #include "game/season/day_simulator.h"
 #include "game/season/season_dates.h"
 #include "game/season/season_mode_tools.h"
-#pragma cplusplus on
-struct D6A40_Del { virtual ~D6A40_Del(); };
-#pragma cplusplus reset
 void *SeasonSceneQueue_GetOrCreateContext(void);
 
 extern void* lbl_1_bss_22AB8[];
@@ -155,7 +154,6 @@ extern void Schedule_FindRival(u32, s32, s32 *, s32 *);
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -178,7 +176,6 @@ extern void Schedule_FindRival(u32, s32, s32 *, s32 *);
 #pragma inline_depth(8)
 typedef struct { f32 v[4]; } V6952B0 __attribute__((aligned(16)));
 #pragma cplusplus on
-class A6952B0 { public: virtual void m0(); virtual void m1(); virtual void m2(s32); virtual void m3(); virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7(); virtual void m8(); virtual void m9(); virtual void m10(); virtual void m11(); virtual void m12(); virtual void m13(f32, f32); };
 static inline void v2_6952B0(void *o, s32 a) { ((A6952B0 *)o)->m2(a); }
 static inline void v13_6952B0(void *o, f32 *v) { ((A6952B0 *)o)->m13(v[0], v[1]); }
 #pragma cplusplus reset

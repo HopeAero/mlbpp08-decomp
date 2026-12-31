@@ -1,5 +1,7 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/memory.h"
 #include "game/life/life_day_plan.h"
 #include "game/life/life_school_panel.h"
@@ -21,13 +23,11 @@ struct It483 {
     u32 idx;
     int operator==(const It483 &o) const { return list == o.list && idx == o.idx; }
 };
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void *Life_GetDayExp(void);
 
 /* packed date: year since 1900, then the month */
-typedef struct { u32 year : 8; u32 month : 4; u32 rest : 20; } PackedDate;
 #pragma use_lmw_stmw on
 extern u8 lbl_1_bss_1D934[3];
 struct Item_48EB94;
@@ -37,8 +37,6 @@ extern u32 Random_GetBelow(s32);
 extern void *Life_GetEquippedItem(s32);
 extern s32 LifeHobby_PlayGolf();
 
-typedef struct V3I485 { s32 x, y, z; } V3I485;
-typedef struct Ent485 { V3I485 v; s32 w; } Ent485;
 static inline void set485(Ent485 *e, V3I485 *v, s32 w) { e->w = w; e->v = *v; }
 typedef struct Unk4A2CB4 {
     u32 year : 8;
@@ -1265,25 +1263,6 @@ s32 LifeHobby_DriveCar(u8 *arg0, s32 arg1) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
-class VObj490130 {
-public:
-    virtual void vf08(int);
-};
-struct Node490130 {
-    void *vtbl;
-    Node490130 *next;
-    Node490130 *prev;
-    void *data[0x40];
-};
-struct L490130 {
-    void *vtbl;
-    s32 total;
-    s32 nodes;
-    s32 used;
-    void *headVtbl;
-    VObj490130 *next;
-    Node490130 *last;
-};
 extern "C" {
 extern u16 *Life_GetHomeItem(s32);
 extern void *Life_GetEquippedItem(s32);
@@ -1406,25 +1385,6 @@ extern "C" void LifeHobby_ListGolfClubs(L490130 *list, s32 fill) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
-class VObj490340 {
-public:
-    virtual void vf08(int);
-};
-struct Node490340 {
-    void *vtbl;
-    Node490340 *next;
-    Node490340 *prev;
-    void *data[0x40];
-};
-struct L490340 {
-    void *vtbl;
-    s32 total;
-    s32 nodes;
-    s32 used;
-    void *headVtbl;
-    VObj490340 *next;
-    Node490340 *last;
-};
 extern "C" {
 }
 static inline int Grow490340(L490340 *list) {
@@ -1499,25 +1459,6 @@ extern "C" void LifeHobby_ListFishingRods(L490340 *list, s32 fill) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
-class VObj490B94 {
-public:
-    virtual void vf08(int);
-};
-struct Node490B94 {
-    void *vtbl;
-    Node490B94 *next;
-    Node490B94 *prev;
-    void *data[0x40];
-};
-struct L490B94 {
-    void *vtbl;
-    s32 total;
-    s32 nodes;
-    s32 used;
-    void *headVtbl;
-    VObj490B94 *next;
-    Node490B94 *last;
-};
 extern "C" {
 }
 static inline int Grow490B94(L490B94 *list) {
@@ -1783,25 +1724,6 @@ extern "C" void LifeHobby_ListVideoGames(L490B94 *list, s32 fill) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
-class VObj490DA4 {
-public:
-    virtual void vf08(int);
-};
-struct Node490DA4 {
-    void *vtbl;
-    Node490DA4 *next;
-    Node490DA4 *prev;
-    void *data[0x40];
-};
-struct L490DA4 {
-    void *vtbl;
-    s32 total;
-    s32 nodes;
-    s32 used;
-    void *headVtbl;
-    VObj490DA4 *next;
-    Node490DA4 *last;
-};
 extern "C" {
 }
 static inline int Grow490DA4(L490DA4 *list) {

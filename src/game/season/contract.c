@@ -1,5 +1,7 @@
 /* Functions from 0x005C6D04 to 0x005C9C80 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -27,17 +29,6 @@
 #include "unk8003E330.h"
 #include "pair.h"
 
-typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
-typedef struct Obj5C7114 {
-    u8 pad0[0x38];
-    fn_1_1B812C_vec vec38;
-    u8 list44[0x120];
-    u8 teamIter[8];
-    u8 running;
-} Obj5C7114;
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 struct Obj5C7114;
 extern s32 lbl_1_data_150420;
 extern s32 lbl_1_data_150424;
@@ -47,35 +38,6 @@ extern u32 Player_GetSeasonHomeRuns(void *);
 extern u32 Player_GetSeasonRunsBattedIn(void *);
 extern s32 Contract_GradeIncrease(u32, u32, s32, s32);
 #pragma cplusplus on
-struct Obj5DAE4C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104();
-    virtual void vf108(); virtual void vf10C(); virtual void vf110(); virtual void vf114();
-    virtual void vf118(); virtual void vf11C(); virtual void vf120(); virtual void vf124();
-    virtual void vf128(); virtual void vf12C(); virtual void vf130(); virtual void vf134();
-    virtual void vf138(); virtual void vf13C(); virtual void vf140(); virtual void vf144();
-    virtual void vf148(); virtual void vf14C(); virtual void vf150(); virtual void vf154();
-    virtual void vf158(); virtual void vf15C(); virtual void vf160(); virtual void vf164();
-    virtual void vf168(); virtual void vf16C(); virtual void vf170(); virtual void *vf174();
-    virtual void *vf178(); virtual void *vf17C(); virtual void *vf180(); virtual void vf184();
-    virtual void vf188(); virtual void vf18C(); virtual void vf190(); virtual void vf194();
-    virtual void vf198(); virtual s32 vf19C(); virtual void vf1A0();
-    char pad4[0x2B94]; void *m2B98; void *m2B9C; void *m2BA0; void *m2BA4; s32 m2BA8; void *m2BAC; void *m2BB0; void *m2BB4;
-};
 typedef void (Obj5DAE4C::*Obj5DAE4CFn)();
 #pragma cplusplus reset
 extern u32 LastSeason_GetAtBats(s32);
@@ -90,29 +52,6 @@ u32 Player_GetSeasonBatterStrikeouts(void *);
 u8 Contract_LimitGrade(u8, u8, u8);
 u32 Player_GetSeasonDoubles(void *);
 s32 Contract_LimitSignedGrade(s32, s32, s32);
-#pragma cplusplus on
-class VCls_5D0190 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual s32 vf24(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class Cls5C9A74 {
-public:
-    virtual void vf08(int);
-};
-class Cls5C9B70 {
-public:
-    virtual ~Cls5C9B70();
-};
-#pragma cplusplus reset
 extern void *lbl_1_data_150518[];
 s32 *TodayParkChunk_GetAt(void *, u32);
 void TodayParkEntry_Clear(void *);
@@ -124,28 +63,11 @@ void TodayParksPanel_ShowCurrent(void *);
 class VObj5C9930 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void vf14(); virtual void vf18(); virtual int vf1C(); };
 #pragma cplusplus reset
 
-
 extern s32 Season_GetClubId(u32);
 extern s32 fn_1_5BEDF0(void *);
 extern void Team_GetLeagueAndDivision(u32, s32 *, s32 *);
 extern void Contract_SetSalary(void *, u16);
 #pragma cplusplus on
-class Obj5E0628 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
 class Obj5D3D7C;
 typedef void (Obj5D3D7C::*Obj5D3D7CFn)();
 class Obj5D3D7C {
@@ -188,13 +110,6 @@ extern void *lbl_1_data_150398[];
 extern void *lbl_1_data_150404[];
 void fn_1_5C6E4C(void *);
 extern void fn_1_32EB0(void *);
-#pragma cplusplus on
-class Obj5C6E50 {
-public:
-    u8 pad[0x38];
-    void (Obj5C6E50::*pmf)();
-};
-#pragma cplusplus reset
 void UpdateTask_End_4B1C(void *);
 extern void RosterPlan_LoadTeam(void *, void *, s32);
 extern void ContractRenewal_PrepareTeam(void *, s32);
@@ -1207,12 +1122,6 @@ s32 Contract_GradeDifference(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 /* Salary cap curve (Contract_CalcRaiseFromScore). lbl_1_data_150420 is the start of this
    code's .data; the original addresses it as one block, so the curve
    points are reached as offsets from it. */
-typedef struct SalaryCurveData {
-    s32 other[0x1F];    /* 0x00: lbl_1_data_150420 .. 150498[0] */
-    s32 lowSalary[2];   /* 0x7C: 2000, 4000 */
-    s32 highSalary[2];  /* 0x84: 4000, 12000 */
-    s32 floorRate;      /* 0x8C: 40 */
-} SalaryCurveData;
 extern const s32 lbl_1_rodata_3D154; /* 500 */
 extern const s32 lbl_1_rodata_3D158; /* 250 */
 extern const s32 lbl_1_rodata_3D15C; /* 150 */
@@ -1468,9 +1377,6 @@ extern "C" void TodayParksPanel_Build(void *arg0) {
 }
 
 extern "C" void TodayParkPicture_ListToday(void *);
-struct Obj5C9E40 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
 struct V5C97A4 {
     virtual void vf08(); virtual void vf0C(s32, f32); virtual void vf10(); virtual void vf14(f32);
 };

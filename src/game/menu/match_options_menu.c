@@ -1,5 +1,7 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -74,28 +76,6 @@ extern int MatchOptionsMenu_GetItemValue(void *, int);
 struct fn_1_EB824_Sub {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
 };
-struct E78E4_Obj {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC(); virtual void vf100();
-    u8 pad4[0x3090];
-    u8 unk3094;
-    u8 pad3095[3];
-    s32 unk3098;
-};
 #pragma cplusplus reset
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_169AC[];
@@ -125,16 +105,6 @@ extern void *lbl_1_data_169AC[];
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-class D9AE8Obj { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class DA1B4_Cls { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); };
 
 #pragma cplusplus reset
 
@@ -239,20 +209,6 @@ extern void __destroy_arr(void *, void *, int, int);
 
 #pragma scheduling reset
 #pragma cplusplus on
-struct fn_1_E14A0_Obj {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32);
-};
 
 #pragma dont_inline on
 
@@ -1401,34 +1357,6 @@ struct fn_1_E9058_Obj {
 #pragma opt_lifetimes off
 #pragma cplusplus on
 #pragma dont_inline on
-class CE8A6C {
-public:
-    virtual void f8();
-    virtual void fC();
-    virtual void f10();
-    virtual void f14();
-    virtual void f18();
-    virtual void f1C();
-    virtual void f20();
-    virtual void f24();
-    virtual void f28();
-    virtual void f2C();
-    virtual void f30();
-    virtual void f34();
-    virtual void f38();
-    virtual void f3C();
-    virtual void f40();
-    virtual void f44();
-    virtual void f48();
-    virtual void f4C();
-    virtual void f50();
-    virtual void f54();
-    virtual void f58();
-    virtual void f5C();
-    virtual void f60(void*,s32,s32);
-    virtual void f64();
-    virtual s32 f68();
-};
 extern "C" {
 extern s32 lbl_1_data_16718[];
 extern s32 lbl_1_data_1672C[];
@@ -1604,7 +1532,6 @@ struct fn_1_E94B0_Obj {
 #pragma opt_common_subs off
 #pragma dont_inline on
 #pragma cplusplus on
-struct V_E9174 { virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual s32 v68(); };
 #define GET(n) ((V_E9174 *)OptionList_Find(PLIST, (void *)n))->v68()
 /* Directs vertical cursor movement onto the active half of a split option row. */
 extern "C" s32 MatchOptionsMenu_ResolveSplitJump(void *arg0, s32 arg1) {

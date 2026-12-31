@@ -1,5 +1,7 @@
 /* Functions from 0x00166758 to 0x00166D88 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/model/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/file/file_data.h"
@@ -18,13 +20,6 @@ typedef struct Obj16693C {
 extern void Node3D_SetLocalMatrix(void *, void *);
 extern void Node3D_SetChanged(void *, int);
 extern void *ModelNode_Init(void *);
-#pragma cplusplus on
-struct VObj16683C {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void Node3D_SetChanged(void *, int);
 extern "C" void ModelNode_SetModel(void *, void *);
@@ -369,24 +364,6 @@ s32 BatModel_GetType(void *arg0) {
 #pragma auto_inline reset
 
 #pragma cplusplus on
-class BatPart {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void show(s32);
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void setModel(s32, s32);
-};
 
 #define BAT(at) ((BatPart *)(self + (at)))
 

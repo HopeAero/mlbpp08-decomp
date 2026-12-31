@@ -1,5 +1,7 @@
 /* Functions from 0x003A467C to 0x003A5004 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/league/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -24,26 +26,18 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/edit/looks_editor.h"
-#pragma cplusplus on
-class Obj3979C4 { public: virtual void v08(s32); };
-#pragma cplusplus reset
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
 extern void Pane_SetPos(void *, void *);
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
-struct Obj38DEEC {
-    char pad[0x2ba4];
-    void (Obj38DEEC::*pmf)();
-};
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 
 extern u32 lbl_1_data_12BB18[];
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern s32 StandingsRow_GetTeam(void *);
-typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
 extern u32 lbl_1_data_12BAF0[];
 extern u32 lbl_1_data_12BAF8[];
 extern __declspec(section ".data") u32 gSavedTeams;
@@ -353,7 +347,6 @@ extern void Screen_GoToNextScene(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class D397EEC { public: virtual ~D397EEC(); };
 #define DEL397EEC(p) if (p) { delete p; p = 0; }
 #define LOOP397EEC(n, base) { s32 i; s32 off; for (i = 0, off = 0; i < n; i++, off += 4) { DEL397EEC(*(D397EEC **)((u8 *)self + off + base)); } }
 #define LOOPB397EEC(n, base) { s32 off; s32 i; for (i = 0, off = 0; i < n; i++, off += 4) { DEL397EEC(*(D397EEC **)((u8 *)self + off + base)); } }
@@ -517,13 +510,6 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-struct VDel3A4 {
-    virtual ~VDel3A4();
-    virtual void vf08(s32);
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma opt_common_subs off

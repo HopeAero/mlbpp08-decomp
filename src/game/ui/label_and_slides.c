@@ -1,5 +1,6 @@
 /* Functions from 0x001B6D20 to 0x001B952C of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/2d/picture.h"
 #include "engine/file/file_data.h"
 #include "game/profile/profile_match.h"
@@ -39,27 +40,6 @@ extern void Label_PlaceLetters(void *, void *, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-struct fn_1_1B4D8C_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38_();
-    virtual void vf38(s32 a, s32 b);
-    char pad[0x138];
-    s32 f13C;
-};
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -108,7 +88,6 @@ struct fn_1_1B4D8C_cls {
 #pragma function_align reset
 
 #pragma ppc_iro_level reset
-
 
 /* Writes up to so many letters. */
 extern "C" s32 Label_SetLetters(u8 *arg0, u16 *arg1, s32 arg2) {
@@ -393,7 +372,6 @@ extern "C" u16 Label_GetLetterPlace(u8 *arg0, u16 arg1) {
 
 #pragma cplusplus on
 
-struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma scheduling once
 #pragma dont_inline off

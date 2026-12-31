@@ -1,5 +1,6 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -15,7 +16,6 @@
 #include "game/ui/label_and_slides.h"
 #define L57B958_DEFINED
 #pragma cplusplus on
-typedef struct S578Pt { s32 a, b; } S578Pt;
 typedef struct S578Rect { S578Pt p, q; } __attribute__((aligned(16))) S578Rect;
 extern "C" void Pane_Draw(void *);
 #pragma cplusplus reset
@@ -29,9 +29,6 @@ extern void ButtonPicture_SetButton(void *, s32, s32);
 extern void PageArrows_InitCount(void *, s32);
 extern const u32 lbl_1_rodata_3A598[][2];
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-#pragma cplusplus on
-struct VObj575 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 extern s32 Match_IsLeagueMode(void);

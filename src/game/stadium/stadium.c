@@ -1,5 +1,6 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -112,7 +113,6 @@ extern s32 Replay_IsBottomHalf(void);
 extern void *lbl_1_data_164E70[];
 extern u8 *gGameState;
 extern void *__construct_new_array(void *, void *, void *, s32, s32);
-typedef struct { s32 x, y, z; } Tri32F;
 #pragma cplusplus on
 class C6EDA7C;
 typedef void (C6EDA7C::*Pm6EDA7C)();
@@ -194,14 +194,6 @@ public:
     virtual void vA0(); virtual void vA4(s32 a); virtual void vA8(); virtual void vAC(s32 a);
 };
 #pragma cplusplus reset
-#pragma cplusplus on
-class fn_1_6EBC38_Cls {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 
 #pragma push
 #pragma optimization_level 1
@@ -247,7 +239,6 @@ public:
 
 #pragma auto_inline reset
 #pragma cplusplus reset
-
 
 #pragma scheduling off
 
@@ -306,13 +297,6 @@ static inline void fn_1_6E4C74_Show(u8 *arg0) {
 extern "C" void Stadium_SetAtBatView(void *, s32);
 
 /* one of the six panels that slide in: `offset` is where it is on its way */
-class SlidePanel6E558C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18();
-    /* 0x04 */ u8 pad4[0x3C];
-    /* 0x40 */ f32 offset;
-};
 extern "C" void Node3D_SetChanged(void *, s32);
 
 extern "C" void Stadium_SetFieldView(void *, s32);
@@ -1287,7 +1271,6 @@ extern "C" void Stadium_EndSideChange(fn_1_6E82F8_Cls *arg0) {
     gMatch[0x1C] = 0;
     arg0->vf64(0, 0);
 }
-
 
 /* Updates the scoreboard of the stadium. */
 extern "C" void Stadium_UpdateScoreboard(void *arg0, s32 arg1, s32 arg2) {

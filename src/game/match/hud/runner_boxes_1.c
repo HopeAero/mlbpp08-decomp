@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -48,13 +49,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void *Surf_Create(s32, void *, s32, void *, s32);
-#pragma cplusplus on
-struct VObjB8094Cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 extern s32 lbl_1_bss_12068;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -64,10 +58,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
 static inline void DelSlot91358(VCallObj89274 **slot) {
     VCallObj89274 *o = *slot;
     if (o != 0) {
@@ -269,7 +259,6 @@ extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma scheduling reset
 
 #pragma cplusplus on
@@ -369,7 +358,6 @@ extern void Vec_Subtract(void *, void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma schedule off
 #pragma schedule reset

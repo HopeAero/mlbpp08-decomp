@@ -1,5 +1,8 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -31,7 +34,6 @@
 #include "game/season/ui/season_practice_player_card.h"
 #include "game/ui/stretch_frame.h"
 #pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
 public:
     VObjDel44E4D4 *p;
@@ -42,20 +44,6 @@ struct Obj6A6208 {
     virtual void *vf0C();
 };
 #pragma cplusplus reset
-#pragma cplusplus on
-struct Obj6A4250 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
-typedef struct Chunk6A28F4 {
-    void *vtbl;
-    u32 count;
-    s32 unk08;
-    s32 unk0C;
-    u8 head[0x210];
-} Chunk6A28F4;
 static inline void *chunk6A28F4_get(Chunk6A28F4 *list, u32 idx) {
     u32 n = idx >> 6;
     u32 off = idx & 0x3F;
@@ -73,9 +61,6 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
     return 0;
 }
 #pragma cplusplus on
-struct VObj6A55A0 {
-    virtual void vf08(int);
-};
 struct VObj6A55A0b {
     virtual void vf08(int);
     virtual void vf0C();
@@ -83,34 +68,13 @@ struct VObj6A55A0b {
     virtual void vf14();
     virtual void vf18(int);
 };
-struct VObj6A5690 {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-};
 #pragma cplusplus reset
-typedef struct DLNode { void *vt; struct DLNode *next; struct DLNode *prev; } DLNode;
 extern void *CursorFrameHolder_Destroy(void *, s32);
 extern void *WindowHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *NumberTextHolder_Access(void *);
 extern void NumberText_SetSymbol(void *, s32);
 #pragma cplusplus on
-class Obj6A041C {
-public:
-    int pad;
-};
 typedef void (Obj6A041C::*Obj6A041CFn)();
 #pragma cplusplus reset
 extern int AbilityRank_GetGroup(void *);
@@ -143,21 +107,10 @@ extern void SeasonPracticeBoard_RefreshSelected(void *);
 extern void *SeasonPracticeArrowHolder_Destroy(void *, int);
 extern void *NumberTextHolder_Destroy(void *, s32);
 #pragma cplusplus on
-class Obj6A0A98 {
-public:
-    u8 pad0[0x38];
-    int state;
-};
 typedef void (Obj6A0A98::*Obj6A0A98Fn)();
 #pragma cplusplus reset
 #pragma cplusplus on
-class Obj6A1254 {
-public:
-    u8 pad0[0x200];
-    int state;
-};
 typedef void (Obj6A1254::*Obj6A1254Fn)();
-typedef struct Pt6A13D8 { s32 a, b; } Pt6A13D8;
 typedef struct Rect6A13D8 { Pt6A13D8 p, q; } __attribute__((aligned(16))) Rect6A13D8;
 class Obj6A63F4 {
 public:
@@ -190,12 +143,6 @@ extern "C" void Pane_Draw(void *);
 #pragma cplusplus reset
 extern void *CursorFrameHolder_Access(void *);
 #pragma cplusplus on
-class V6A6918 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 extern "C" s32 SeasonPracticeGearPanelHolder_Access(s32 *);
 extern "C" void SeasonPracticeGearPanel_ShowKind(void *, s32);
 extern "C" s32 SeasonPracticeGearPanel_ShowPractice(void *, s32, s32);
@@ -205,15 +152,8 @@ extern s32 *SeasonPracticePickList_GetAt(void *, u32);
 
 extern void *WindowHolder_Access(void *);
 extern void Window_AddPicture(void *, void *, u32, void *, u32);
-typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
 
 #pragma cplusplus on
-class Obj6A597C {
-public:
-    u8 pad0[4];
-    u8 m4[0xF0];
-    u16 mF4;
-};
 typedef s32 (Obj6A597C::*Obj6A597CFn)();
 extern void *gSeasonAutoPracticeSteps[];
 #pragma cplusplus reset
@@ -1573,7 +1513,6 @@ int SeasonPracticeScene_GetMen(char *);
 void SeasonPracticeEntryList_Add(void *, void *);
 void SeasonPracticeEntryList_SetPlace(s32 *, s32 *);
 #pragma cplusplus  on
-class V6A71B0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
@@ -2115,12 +2054,6 @@ u8 *SeasonPracticePitchRow_Destroy(u8 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-class Unk6A8774 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 extern "C" Unk6A8774 *SeasonPracticeArrowHolder_Access(void *);
 #pragma dont_inline on
 extern "C" void *SeasonPracticePitchRow_New(void *arg0) {

@@ -1,5 +1,6 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/mii/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -483,8 +484,6 @@ void *Mii_DestroyManager(void *arg0, int arg1) {
 struct DemoDC44C;
 typedef void (DemoDC44C::*DemoMethodDC44C)();
 #pragma cplusplus off
-typedef struct { s32 a, b; void (*run)(); } MethodDC44C;
-typedef struct { MethodDC44C method; const char *name; } StepDC44C;
 #pragma cplusplus reset
 /* An object that runs lists of steps inside other lists (up to three levels). */
 struct DemoDC44C {

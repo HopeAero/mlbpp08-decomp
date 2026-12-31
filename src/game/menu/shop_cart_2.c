@@ -1,5 +1,6 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/menu/types.h"
 #include "engine/memory.h"
 #include "pair.h"
 #include "engine/gfx/random.h"
@@ -53,11 +54,6 @@ public:
 };
 #pragma cplusplus reset
 typedef struct DLNode6E { void *vt; struct DLNode6E *next; struct DLNode6E *prev; } DLNode6E;
-#pragma cplusplus on
-struct VObj6E1778 {
-    virtual void vf08(int);
-};
-#pragma cplusplus reset
 #pragma cplusplus on
 struct PtmfOwner;
 typedef void (PtmfOwner::*PtmfFn)(void);

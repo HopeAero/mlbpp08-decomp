@@ -1,5 +1,6 @@
 /* Functions from 0x80011CE8 to 0x800123B0. */
 #include "common.h"
+#include "engine/scene/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/file/depth_clear.h"
@@ -8,20 +9,6 @@
 #include "engine/system/tex_set.h"
 
 void *ScreenEffect_Destroy(void *, int);
-
-
-#pragma cplusplus on
-struct VObj80012F2C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    u8 pad4[0x20];
-    u8 f24_7 : 1;
-    u8 visible : 1;
-    u8 f24_5 : 1;
-};
-#pragma cplusplus reset
-
 
 void SharedSkin_SetSource(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
@@ -245,14 +232,11 @@ void FrameEffect_Apply(void *arg0) {
     GXSetTevKAlphaSel(3, 0);
 }
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline on
@@ -260,21 +244,17 @@ void FrameEffect_Apply(void *arg0) {
 #pragma dont_inline reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma scheduling off
 #pragma scheduling reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
@@ -287,7 +267,6 @@ void FrameEffect_Apply(void *arg0) {
 
 #pragma cplusplus on
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma cplusplus on
@@ -296,10 +275,8 @@ void FrameEffect_Apply(void *arg0) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 #pragma cplusplus reset
-
 
 void *lbl_80146638[4] = { 0, 0, (void *)ScreenEffect_Destroy, 0 };
 void *lbl_80146648[4] = { 0, 0, (void *)FrameEffect_Destroy, (void *)FrameEffect_Apply };

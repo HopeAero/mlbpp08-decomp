@@ -1,5 +1,7 @@
 /* Functions from 0x00415F60 to 0x00417960 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/picture.h"
 #include "engine/system/engine.h"
@@ -27,24 +29,11 @@
 #include "game/season/season_dates.h"
 #include "game/ui/label_and_slides.h"
 #pragma cplusplus on
-struct D6A40_Del {
-    virtual ~D6A40_Del();
-};
 struct D890C_Holder {
     D6A40_Del *object;
 };
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-struct VObj415024 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
 extern "C" void fn_1_14348(void *);
 extern "C" void SeasonScreen_Refresh(void *);
-class Obj2C44 {
-public:
-    virtual ~Obj2C44();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -84,7 +73,6 @@ void LifeAlbumMenu_SetState(void *, s32);
 M2C_UNK LifeAlbumMenu_BuildParts(void *);
 s32 Screen_GetLayer(void *, s32);
 
-struct Rod29D90Ent { s32 unk0; s32 unk4; s32 unk8; };
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void Pane_SetPos(void *, void *);
 void fn_1_17308(void *);
@@ -554,7 +542,6 @@ extern "C" void LifeAlbumMenu_Update(Obj2C4C *self) {
 }
 #pragma cplusplus reset
 
-struct Rod29F40 { struct Rod29D90Ent e[2]; };
 extern struct Rod29F40 lbl_1_rodata_29F40;
 void LifeAlbumMenu_SetHandler(void *, struct Rod29D90Ent);
 /* Changes what the screen of finished careers is doing. */

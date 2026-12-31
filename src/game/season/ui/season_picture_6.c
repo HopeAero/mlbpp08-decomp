@@ -1,5 +1,7 @@
 /* Functions from 0x005ECD84 to 0x005ED1A8 of ovl_main. */
 #include "common.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -30,28 +32,6 @@ s32 fn_1_5ED0EC(s32);
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Obj5E850C {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void *vf10();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct Obj5ED3 {
-    virtual void vf08(int);
-    virtual void vf0C(int);
-    virtual void vf10(int);
-    virtual void vf14(int);
-    virtual void vf18(int);
-};
-struct V5EB6F0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual ~V5EB6F0(); };
-struct Del5ED0F4 { virtual ~Del5ED0F4(); };
-struct V5ED1A8 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C();
-};
 struct PtrDC5ED0F4 {
     Del5ED0F4 *p;
     ~PtrDC5ED0F4() { if (p != 0) delete p; }
@@ -64,13 +44,6 @@ struct Obj5ED0F4 {
     char pad[0xDC];
     PtrDC5ED0F4 m_DC;
     PtrE05ED0F4 m_E0;
-};
-class Obj5E6988 {
-public:
-    u8 pad0[0x44];
-    int state;
-    u8 pad48[0x10];
-    f32 f58;
 };
 typedef void (Obj5E6988::*Obj5E6988Fn)();
 #pragma cplusplus reset
@@ -101,7 +74,6 @@ extern void *PictureHolder_Destroy(void *, s32);
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -186,7 +158,6 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
@@ -210,7 +181,6 @@ extern s32 lbl_1_data_152CD0[];
 
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

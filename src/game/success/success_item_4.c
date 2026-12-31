@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -24,49 +25,10 @@ extern u8 lbl_1_bss_BA58[];
 extern "C" void SuccessItemMenu_AskDiscard(u8 *);
 #pragma cplusplus reset
 extern ItemData5EB70 gSuccessItemTable[];
-#pragma cplusplus on
-class Obj1F01B0 {
-public:
-    virtual ~Obj1F01B0();
-};
-#pragma cplusplus reset
 
 extern void *SuccessBlinkWindow_Destroy(void *, int);
 extern MenuCallback lbl_1_data_52A58[];
 extern void SuccessItemMenu_PlaceMessage(void *);
-#pragma cplusplus on
-class Obj1EF804 {
-public:
-    virtual void vf08(int); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38();
-};
-class L1EFCA8_Obj {
-public:
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
-    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C();
-    virtual void vf40(); virtual void vf44(s32, s32 = 0);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class Obj1EBD04 {
-public:
-    virtual void vf8();
-    virtual void vfC();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj1E9440 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(s32, s32, s32, s32); virtual s32 vf34();
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -254,41 +216,6 @@ extern int Input_IsLeftPressed(int);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct Card1E6D1C { u8 id; u8 a[8]; };
-struct Left1E6D1C {
-    u8 z;
-    u8 flag0 : 1;
-    u8 flag1 : 1;
-    u8 flag2 : 1;
-    u8 flag3 : 1;
-    u8 rest : 4;
-    u32 a : 3;
-    u32 b : 3;
-    u32 c : 3;
-    u32 d : 3;
-    u32 e : 3;
-    u32 y : 1;
-    u32 f : 3;
-    u32 g : 3;
-    u32 h : 3;
-    u32 i : 3;
-    u32 j : 3;
-    u32 x : 17;
-    s16 used[9];
-    void clearSecond() { f = 0; g = 0; h = 0; i = 0; j = 0; }
-    void clearFlags() { flag0 = 0; flag1 = 0; flag2 = 0; flag3 = 0; }
-    void clearFirst() { a = 0; b = 0; c = 0; d = 0; e = 0; }
-};
-struct G1E6D1C {
-    u8 pad0[0x2A5B];
-    u8 unk2A5B;
-    Card1E6D1C cards[3][5];
-    u8 items[12];
-    u8 pad2AEF;
-    u32 unk2AF0[4];
-    u8 pad2B00[0x12C];
-    Left1E6D1C left;
-};
 namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
 #pragma cplusplus reset
 

@@ -1,5 +1,6 @@
 /* Functions from 0x005B8698 to 0x005B9710 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -25,23 +26,6 @@ public:
 };
 #pragma cplusplus reset
 
-#pragma cplusplus on
-class Obj5B8BCC {
-public:
-    virtual void vf08(); virtual void vf0C(f32); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual s32 vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C();
-};
-
-class Obj5B912C {
-public:
-    virtual void vf08(s32);
-};
-#pragma cplusplus reset
-
 void Pane_Draw(void *);
 
 #pragma push
@@ -53,7 +37,6 @@ void Pane_Draw(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 #pragma cplusplus on

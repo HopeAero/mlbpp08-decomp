@@ -1,5 +1,7 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -24,17 +26,6 @@ void OfficeStadiumPicture_ShowCurrent(void *);
 extern void *Window_New(void);
 extern void Window_AddPicture(void *, s32, u32, s32, s32);
 
-typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
-
-#pragma cplusplus on
-struct VObj6905E4 {
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
-
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -56,35 +47,6 @@ struct VObj6905E4 {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-struct Obj68A530_Sub {
-    u8 pad0[0x44];
-    s32 unk44;
-    s32 unk48;
-};
-struct Obj68A530 {
-    u8 pad0[0x2C64];
-    u8 m2C64[44][0xA20];
-    u8 m1E9E4[0x10];
-    Obj68A530_Sub *m1E9F4;
-    s32 *m1E9F8;
-    s32 m1E9FC;
-    u16 m1EA00;
-    u16 pad1EA02;
-    s32 m1EA04;
-    s32 m1EA08;
-    void *m1EA0C;
-    void *m1EA10;
-    s32 m1EA14;
-    s32 m1EA18;
-    s32 m1EA1C;
-    s32 m1EA20;
-    s32 m1EA24;
-    u8 pad1EA28[8];
-    void *m1EA30;
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
 typedef void (Obj68A530::*Obj68A530Fn)();
@@ -141,7 +103,6 @@ typedef void (Obj68A530::*Obj68A530Fn)();
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 

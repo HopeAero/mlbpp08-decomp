@@ -1,5 +1,7 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/mii/types.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "game/mii/mii.h"
@@ -11,10 +13,6 @@
 #include "game/roster/player_card.h"
 extern void *MiiTeams_GetMii(void *, s32, s32);
 
-typedef struct DD6A8Slot {
-    u8 flags : 5;
-    u8 amount : 3;
-} DD6A8Slot;
 
 static inline u8 DD6A8_ClampByte(u8 value, u8 min, u8 max)
 {
@@ -74,8 +72,6 @@ static inline int fn_1_E740C_valid(u32 idx) {
 
 #pragma dont_inline reset
 
-typedef struct { void (*f)(void *, s32); s32 a; } P_D9B8C;
-typedef struct { void *(*f)(void *, s32); s32 a; } Q_D9B8C;
 P_D9B8C Scene_GetFactory();
 #define I(o) (*(s32 *)(self + (o)))
 static inline void *Call_D9B8C(u8 *self, s32 id) {
@@ -157,8 +153,6 @@ extern s32 gGraphics;
 struct DemoDC44C;
 typedef void (DemoDC44C::*DemoMethodDC44C)();
 #pragma cplusplus off
-typedef struct { s32 a, b; void (*run)(); } MethodDC44C;
-typedef struct { MethodDC44C method; const char *name; } StepDC44C;
 #pragma cplusplus reset
 /* An object that runs lists of steps inside other lists (up to three levels). */
 struct DemoDC44C {
@@ -253,13 +247,6 @@ extern s32 fn_1_DB800(void *);
 
 #pragma scheduling reset
 
-typedef struct DB954Args {
-    s16 a;
-    s16 b;
-    s32 c;
-    u8 d[4];
-    s32 e;
-} DB954Args;
 
 static inline void DB954ArgsInit(DB954Args *args, s32 width, s32 height) {
     args->a = width;

@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/match/cpu_sub.h"
 #include "game/match/game_root.h"
 #include "game/match/hud/batter_panel.h"
@@ -165,10 +166,6 @@ struct B6FFDDC {
     B6FFDDC() { ModelNode_Init(this); }
 };
 
-struct Q6FFDDC {
-    f32 x, y, z, w;
-    Q6FFDDC() { x = y = z = 0.0f; w = 1.0f; }
-};
 
 struct T6FFDDC {
     s32 f0;
@@ -317,8 +314,6 @@ struct T6FFDDC {
 #pragma function_align 4
 /* a tree of boxes: marks the entries of the leaves that the view touches */
 typedef struct { f32 v[4]; } Box71091C __attribute__((aligned(16)));
-typedef struct { f32 box[4]; u16 child[2]; u16 first[2]; s8 count[2]; u8 pad[2]; } Node71091C;
-typedef struct { Node71091C *nodes; u16 *list; u8 *hit; u32 total; void *view; } Tree71091C;
 static inline void setBox71091C(Box71091C *b, f32 x, f32 y, f32 z, f32 w) {
     b->v[0] = x;
     b->v[1] = y;

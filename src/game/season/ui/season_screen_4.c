@@ -1,5 +1,6 @@
 /* Functions from 0x00576F60 to 0x005786A0 of ovl_main. */
 #include "common.h"
+#include "game/season/ui/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -35,7 +36,6 @@ extern "C" void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 #pragma cplusplus reset
 extern const s32 lbl_1_rodata_3A790[23];
 #pragma cplusplus on
-struct V57AC84 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void *vf24(void *); virtual void v8(); virtual void v9(); virtual void v10(); virtual void vf34(void *, void *, void *); };
 extern "C" V57AC84 *Season_GetMode(void);
 #pragma cplusplus reset
 
@@ -105,7 +105,6 @@ extern s32 Match_IsLifeMode(void);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-class V578DtorObj { public: virtual ~V578DtorObj(); };
 class V578Obj { public: virtual void vf8(int); };
 #pragma cplusplus reset
 

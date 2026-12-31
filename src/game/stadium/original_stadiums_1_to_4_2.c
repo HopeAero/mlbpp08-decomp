@@ -1,5 +1,6 @@
 /* Functions from 0x00704158 to 0x00704D18 of ovl_main. */
 #include "common.h"
+#include "game/stadium/types.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
 #include "engine/gfx/render_state.h"
@@ -10,8 +11,6 @@
 #include "engine/file/file_data.h"
 #include "engine/memory.h"
 #include "engine/system/task.h"
-
-typedef struct { u32 w0, w1, w2; } W6F6068;
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 extern u32 lbl_1_data_166550[3];
@@ -26,7 +25,6 @@ struct FieldVec {
 extern u32 lbl_1_data_16655C[3];
 extern void Stadium_SetHighView(void *, s32);
 extern void Stadium_SetAtBatView(void *);
-typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
 extern void PlayCamera_Approach(void *, f32);
 
@@ -39,19 +37,6 @@ extern void Stadium_SetFieldView(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-struct V6F6068 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual s32 vf6C();
-};
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 

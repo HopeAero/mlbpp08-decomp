@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/hud/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -23,10 +24,6 @@
 #include "game/season/player_stat_records.h"
 #include "game/season/season_dates.h"
 #include "game/season/season_setup_and_calendar.h"
-
-#pragma cplusplus on
-struct DtorBAD98 { virtual void vf08(s32); };
-#pragma cplusplus reset
 
 void *PauseStats_Create(void *);
 void PauseStats_Build(void *, void *);

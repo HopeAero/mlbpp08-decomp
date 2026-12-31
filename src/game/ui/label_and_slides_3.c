@@ -1,5 +1,7 @@
 /* Functions from 0x001B6D20 to 0x001B952C of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/ui/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -17,17 +19,11 @@
 #include "game/save/save_block.h"
 #include "game/season/injuries_and_player_worth.h"
 #include "game/season/message_queue.h"
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 extern void *lbl_1_data_454D8[];
 extern void *Slide_Create(void *);
 extern void *lbl_1_data_4550C[];
 extern void *SlideList_CreateEndNode(void *);
 void *SlideList_Create(void *);
-#pragma cplusplus on
-struct V1B975C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); };
-#pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -426,7 +422,6 @@ extern "C" void SeasonMessage_StartText(u8 *arg0) {
     TextWindow_StartText((u8 *)arg0);
 }
 
-struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 typedef struct {
     fn_1_1B8064_pmf pmf;
@@ -540,37 +535,10 @@ extern void ButtonPicture_SetButton(void *, s32, s32);
 extern int IconHolder_Get(int *);
 u16 Label_GetWidth(void *arg0);
 #pragma cplusplus on
-struct fn_1_1B8454_font {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(u16 *text);
-};
 extern "C" s32 Text_GetLetterSpacing(void *arg0);
 static inline s32 fn_1_1B8454_width(void *text) {
     return ((s32 (*)(void *))Label_GetWidth)(text) + Text_GetLetterSpacing(text) - Text_GetLetterSpacing(text);
 }
-typedef struct {
-    fn_1_1B8454_font *font;
-    u16 x4;
-    u16 text[1];
-} fn_1_1B8454_line;
-typedef struct {
-    u8 pad0[0x1E4];
-    fn_1_1B8454_line **lines;
-    u8 pad1E8[0x1A80E - 0x1E8];
-    u16 drawn;
-    u8 pad1A810[0x1A83C - 0x1A810];
-    u8 lineCount;
-    u8 pad1A83D[0x1A848 - 0x1A83D];
-    int icons[10];
-    s32 iconCount;
-} fn_1_1B8454_self;
-typedef struct {
-    s32 x;
-    s32 y;
-    f32 scale;
-} fn_1_1B8454_layout;
 static inline fn_1_1B8454_font *fn_1_1B8454_attach(fn_1_1B8454_self *self, void *icon, u16 line, fn_1_1B8454_layout *layout) {
     if (line >= self->lineCount) {
         line = self->lineCount - 1;

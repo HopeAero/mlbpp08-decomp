@@ -1,5 +1,6 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -41,12 +42,6 @@ void *TeamGrowth_New(void);
 }
 #endif
 typedef struct V68BCEC { s32 x, y, z; } V68BCEC;
-#pragma cplusplus on
-class VObj68D8A4 {
-public:
-    virtual void vf08(s32);
-};
-#pragma cplusplus reset
 void *PitchResultMap_Create(void *);
 void GrowthDetailRowList_Reset(void *);
 void *GrowthDetailRowIter_Get(void *);
@@ -75,25 +70,6 @@ void *GrowthResultList_Free(void *, int);
 void *GrowthResultList_Init(void *);
 extern void *lbl_1_data_15E7A0[];
 void *GrowthRowGroupList_Free(void *, int);
-#pragma cplusplus on
-class V68E870 {
-public:
-    virtual void vf08(s32);
-};
-struct L68E870 { s32 unk0; s32 unk4; };
-struct H68E870 {
-    void *vtbl;
-    V68E870 *obj;
-};
-struct O68E870 {
-    void *vtbl;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    H68E870 holder;
-    L68E870 *link;
-};
-#pragma cplusplus reset
 void *PageScrollList_Create(void *, void *);
 void *PageScrollList_Destroy(void *, int);
 void *GrowthRowGroupList_Create(void *);
@@ -169,30 +145,6 @@ typedef struct O689_Obj {
     D7CF0_Pair unk334;
     s32 unk33C;
 } O689_Obj;
-#pragma cplusplus on
-struct VObj690564 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-};
-struct VObj6905E4 {
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 void __construct_array(void *, void *, void *, s32, s32);
 
 void *PitchResultMap_Clear(void *arg0);
@@ -662,36 +614,10 @@ extern void *SeasonPracticeManager_GetRecord(void *, u16);
 extern void Growth_SetValue(void *, s32, s32);
 
 #pragma cplusplus on
-struct Obj68A530_Sub {
-    u8 pad0[0x44];
-    s32 unk44;
-    s32 unk48;
-};
 struct Buf68A530 {
     s32 a[27];
     s32 b[27];
     s32 c[27];
-};
-struct Obj68A530 {
-    u8 pad0[0x2C64];
-    u8 m2C64[44][0xA20];
-    u8 m1E9E4[0x10];
-    Obj68A530_Sub *m1E9F4;
-    s32 *m1E9F8;
-    s32 m1E9FC;
-    u16 m1EA00;
-    u16 pad1EA02;
-    s32 m1EA04;
-    s32 m1EA08;
-    void *m1EA0C;
-    void *m1EA10;
-    s32 m1EA14;
-    s32 m1EA18;
-    s32 m1EA1C;
-    s32 m1EA20;
-    s32 m1EA24;
-    u8 pad1EA28[8];
-    void *m1EA30;
 };
 #pragma cplusplus reset
 
@@ -2225,12 +2151,6 @@ extern "C" void *GrowthRowGroupList_DestroyBlock(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Node68D994 {
-    void *vtbl;
-    Node68D994 *next;
-    s32 unk8;
-    s32 data[64];
-};
 static inline s32 *at_2_68D994(O68E870 *list, u32 idx) {
     u32 n = idx >> 6;
     u32 off = idx & 0x3F;

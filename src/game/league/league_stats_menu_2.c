@@ -1,5 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/league/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -27,15 +29,11 @@ extern u32 lbl_1_data_12B708, lbl_1_data_12B70C, lbl_1_data_12B710;
 #pragma cplusplus reset
 extern void NumberText_SetColor(void *, s32);
 #pragma cplusplus on
-class Obj3A35B8 { public: virtual void vf08(s32); };
 class Obj3A317C { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(void *, s32); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); };
 #pragma cplusplus reset
 extern void *lbl_1_data_12BA20[];
 extern void *lbl_1_data_12B718[];
 extern void NumberText_SetDecimalOrBlank();
-#pragma cplusplus on
-class Obj3979C4 { public: virtual void v08(s32); };
-#pragma cplusplus reset
 extern void NumberText_SetValue(void *, s32, s32, s32);
 
 /* Index of the first of the four records whose counter has run out, or -1. */
@@ -44,10 +42,6 @@ extern void Pane_SetPos(void *, void *);
 extern void SeasonScreen_Init(void *);
 extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
-struct Obj38DEEC {
-    char pad[0x2ba4];
-    void (Obj38DEEC::*pmf)();
-};
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
@@ -58,23 +52,7 @@ extern void *lbl_1_data_12B9C0[];
 void *LeagueTableCell_Create(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void *fn_1_CD830(void *, s32);
-#pragma cplusplus on
-class C3A42 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(s32 a, s32 b = -1); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(s32 a, s32 b);
-};
-#pragma cplusplus reset
-typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
 void LeagueTableCell_BuildBack(O3A *);
-#pragma cplusplus on
-class C3A75 {
-public:
-    virtual void vf08(s32 a);
-};
-#pragma cplusplus reset
 O3A *LeagueTableSelfCell_Create(O3A *arg0);
 void LeagueTableSelfCell_Build(O3A *arg0);
 void *LeagueTableCell_Destroy(void *, s32);
@@ -99,22 +77,6 @@ extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
 void Screen_Update(void *);
-#pragma cplusplus on
-struct Unk38A10C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32); virtual void *vfC4();
-};
-#pragma cplusplus reset
 
 extern __declspec(section ".data") u32 gSeasonFeats;
 
@@ -356,23 +318,6 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 #pragma optimize_for_size reset
 
 extern void SeasonScreen_Refresh(void *);
-#pragma cplusplus on
-class Obj394CB0 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
-    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
-    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
-    virtual void vB8(); virtual void vBC(); virtual void vfC0(s32, s32);
-};
-#pragma cplusplus reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -432,7 +377,6 @@ extern void Screen_GoToNextScene(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class D397EEC { public: virtual ~D397EEC(); };
 #define DEL397EEC(p) if (p) { delete p; p = 0; }
 #define LOOP397EEC(n, base) { s32 i; s32 off; for (i = 0, off = 0; i < n; i++, off += 4) { DEL397EEC(*(D397EEC **)((u8 *)self + off + base)); } }
 #define LOOPB397EEC(n, base) { s32 off; s32 i; for (i = 0, off = 0; i < n; i++, off += 4) { DEL397EEC(*(D397EEC **)((u8 *)self + off + base)); } }

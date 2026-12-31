@@ -1,5 +1,6 @@
 /* The ball in play: it flies, bounces, rolls, hits the walls, and is thrown. */
 #include "common.h"
+#include "game/match/field/types.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "game/match/field/ball.h"
@@ -253,7 +254,6 @@ struct Field {
     /* 3240 */ f32 lastX, lastZ, lastY;
 };
 struct Probe { f32 x, y, z, dx, dy, dz; u32 hit; };
-struct Spot { f32 x, z, y, w; };
 struct Match {
     u8 pad0[2];
     /* 002 */ u8 unk2, unk3;

@@ -1,5 +1,7 @@
 /* Functions from 0x80056074 to 0x80056D6C. */
 #include "common.h"
+#include "engine/types.h"
+#include "game/types.h"
 #include "engine/memory.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -17,16 +19,10 @@ s32 Math_AreVec4Equal(void *, void *);
 #pragma opt_optimizecontrolflow off
 
 /* the camera of the renderer (object at least 0x2BC long) */
-typedef struct Vec4_80055928 {
-    f32 x, y, z, w;
-} Vec4_80055928;
 
 struct Camera_80055928;
 typedef void (Camera_80055928::*Method_80055928)();
 
-struct Mtx34_80055928 {
-    f32 m[3][4];
-};
 
 struct Camera_80055928 {
     void *vtable;
@@ -101,12 +97,6 @@ extern "C" {
 
 #pragma pop
 
-typedef struct Vec4f {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Vec4f;
 
 
 /* A sister of the next two functions that nobody calls: the linker removed it. FAKEMATCH: it is not in the game. Only the order of

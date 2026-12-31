@@ -1,5 +1,7 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -34,20 +36,16 @@ struct It483 {
     u32 idx;
     int operator==(const It483 &o) const { return list == o.list && idx == o.idx; }
 };
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void *memset(void *, int, unsigned long);
 extern void LifeHistoryLine_WriteText(void *, void *, s32, s32);
 
 /* packed date: year since 1900, then the month */
-typedef struct { u32 year : 8; u32 month : 4; u32 rest : 20; } PackedDate;
 #pragma use_lmw_stmw on
 extern void LifeInputPanel_Update(void *);
 extern void LifeInputPanel_Release(void *);
 
-typedef struct V3I485 { s32 x, y, z; } V3I485;
-typedef struct Ent485 { V3I485 v; s32 w; } Ent485;
 static inline void set485(Ent485 *e, V3I485 *v, s32 w) { e->w = w; e->v = *v; }
 typedef struct Unk4A2CB4 {
     u32 year : 8;
@@ -59,18 +57,6 @@ typedef struct Unk4A2CB4 {
 } Unk4A2CB4;
 s32 ListCursor_MoveUp(void *);
 
-#pragma cplusplus on
-struct Obj47F914 {
-    virtual void vf08(void *); virtual void vf0C(void *); virtual void vf10(void *); virtual void vf14(void *);
-    virtual void vf18(void *); virtual void vf1C(void *); virtual void vf20(void *); virtual void vf24(void *);
-    virtual void vf28(void *); virtual void vf2C(void *); virtual void vf30(void *); virtual void vf34(void *);
-    virtual void vf38(void *); virtual void vf3C(void *); virtual void vf40(void *); virtual void vf44(void *);
-    virtual void vf48(void *); virtual void vf4C(void *); virtual void vf50(void *);
-};
-struct Obj482E8C {
-    virtual ~Obj482E8C();
-};
-#pragma cplusplus reset
 extern void *LifeHobbyPanel_Create(void *);
 extern void LifeText_Get(s32, s32);
 extern void *LifeInputPanel_Create(void *);
@@ -79,7 +65,6 @@ extern void *Life_GetHistoryEntry(s32);
 extern void *lbl_1_data_13C048[];
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *Pane_Create(void *);
-typedef struct Tbl13BF88 { s32 unk0; s32 *unk4; s32 *unk8; s32 unkC; } Tbl13BF88;
 extern Tbl13BF88 *lbl_1_data_13BF88[];
 extern void *lbl_1_data_13BFE4[];
 extern void *Pane_Destroy(void *, s32);
@@ -88,18 +73,6 @@ extern void *LifeInputPanel_Destroy(void *, s32);
 #include "unk8003E330.h"
 #include "pair.h"
 
-#pragma cplusplus on
-struct Obj491 {
-    virtual void vf08(int);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct Obj48E {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-};
-#pragma cplusplus reset
 extern void LifeInputPanel_Open(void *);
 extern s32 Life_GetHobby(void);
 extern void LifeInputPanel_SetState(void *, s32);
@@ -133,7 +106,6 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
 s32 Life_GetSpouse(void);
 extern void Screen_AttachNode();
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -150,7 +122,6 @@ extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsUpPressed(s32);
-class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual s32 v1C(); virtual void v20(); virtual s32 v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); virtual void v48(); virtual void v4C(s32); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); };
 extern "C" { void fn_1_4C05E4(void); }
 #define SELF ((C4802DC *)self)
 #define SUB (*(C4802DC **)(self + 0x240))

@@ -1,5 +1,7 @@
 /* Functions from 0x0045FD20 to 0x00477F28 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/memory.h"
 #include "engine/gfx/random.h"
 #include "game/league/league_team_entry_menu.h"
@@ -30,57 +32,21 @@ const u16 lbl_1_rodata_2B938[] = { 0, 0xFFFF };
 const u16 lbl_1_rodata_2B93C[] = { 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 0xFFFF };
 extern u8 lbl_1_bss_1D770;
 #pragma cplusplus on
-class VObj46065C {
-public:
-    virtual ~VObj46065C() {}
-};
-struct VObj46CF4C {
-    virtual void vf08(int a);
-};
-struct VObj4615B0 {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf10(int a);
-};
 inline void fn_1_4615B0_call(void *p) {
     ((VObj4615B0 *)p)->vf10(0);
 }
 inline void VObj4615B0_vf10(void *p, int a) {
     ((VObj4615B0 *)p)->vf10(a);
 }
-class Obj462108 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 static inline void *Obj462108_vf14(void *p) {
     return (*(Obj462108 **)p)->vf14();
 }
-class Obj464214 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 inline void *Obj464214_vf14(Obj464214 **p) {
     return (*p)->vf14();
 }
-class Obj4620C4 {
-public:
-    virtual void vf08(); virtual void vf0C();
-    virtual void *vf10();
-};
-class Obj46CD30 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 static inline void *Obj46CD30_vf14(void *p) {
     return (*(Obj46CD30 **)p)->vf14();
 }
-class Obj462128 {
-public:
-    virtual void vf08(); virtual void *vf0C();
-};
 #pragma cplusplus reset
 #pragma pack(push, 1)
 #pragma pack(pop)
@@ -209,7 +175,6 @@ s32 Life_GetPlayerId(void);
 s32 Season_IsAllStarDay(void *);
 s32 Season_IsInPeriod(void *, s32, s32);
 void Life_AddMoney(s32);
-typedef struct { u8 b7:1; u8 b6:1; u8 b5:1; u8 b4:1; u8 b3:1; u8 b2:1; u8 b1:1; u8 b0:1; } Flags465938;
 
 s32 Season_GetShortYear(void);
 s32 LifeSeason_GetStartKind(void);
@@ -1757,7 +1722,6 @@ s32 LifeTalk_PickVeteran(s32 team, u16 skip, s32 mode, u16 *out) {
 
 extern u16 *Lineup_GetSavedWithDh(void *);
 extern u16 *Lineup_GetSavedWithoutDh(void *);
-typedef struct Entry46DA54 { u16 id; u16 flags; } Entry46DA54;
 #pragma use_lmw_stmw on
 #pragma function_align 4
 u8 LifeTalk_FindLineupPlayerAt(void *arg0, u16 arg1, s32 arg2, u16 *arg3, s32 i) {

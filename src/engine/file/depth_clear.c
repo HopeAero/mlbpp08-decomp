@@ -1,41 +1,17 @@
 /* Functions from 0x8000B4E0 to 0x8000BBFC. */
 #include "common.h"
+#include "engine/file/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/file/disc_queue.h"
 #include "engine/gfx/gfx.h"
 #include "engine/gfx/render_state.h"
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-struct Sprite_800083DC; 
-
-
-struct Node_800083DC;
-typedef struct Head_800083DC { void *vtbl; struct Node_800083DC *next; struct Node_800083DC *prev; } Head_800083DC;
-typedef struct Queue_800083DC { void *vtbl; s32 size; s32 blocks; s32 used; Head_800083DC head; } Queue_800083DC;
 /* sprite: a queue of offsets, a queue of images and two tables of ids */
-typedef struct Sprite_800083DC {
-    void *vtbl;
-    Queue_800083DC layers;
-    u8 pad20[0x100];
-    void *vtbl120;
-    Queue_800083DC offsets;
-    u8 pad140[0x80];
-    void *vtbl1C0;
-    u16 unk1C4;
-    u16 unk1C6;
-    u16 unk1C8;
-    u16 capacity;
-    u8 unk1CC;
-    u8 unk1CD;
-    u32 *idsA;
-    u32 *idsB;
-    void *unk1D8;
-} Sprite_800083DC;
 #pragma push
 #pragma cplusplus on
 #pragma always_inline on
@@ -43,18 +19,6 @@ typedef struct Sprite_800083DC {
 #pragma function_align 4
 #pragma cplusplus reset
 #pragma pop
-
-
-#pragma cplusplus on
-class VObj8000B0FC {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-};
-#pragma cplusplus reset
 
 void *DepthClear_Init(void *arg0) {
     extern void *lbl_80145F28[];
@@ -108,7 +72,6 @@ typedef struct DepthClear_8000B5D8 {
 #pragma use_lmw_stmw on
 #pragma fp_contract off
 #pragma cplusplus on
-struct Color_8000B5D8 { u8 r, g, b, a; };
 extern "C" {
 void Gfx_SetAlphaCompare(s32, s32, u8, s32, s32, u8);
 u32 Color_GetBytes(f32 *);

@@ -1,5 +1,7 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -42,10 +44,6 @@ void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 #pragma cplusplus on
 extern "C" void *Label_Add(void *, s32, s32);
 #pragma cplusplus reset
-typedef struct {
-    u8 *cont;
-    u32 idx;
-} Q4E4CFC_It;
 static inline int Q4E4CFC_AtEnd(const Q4E4CFC_It *it, u8 *cont, u32 size) {
     return it->cont == cont && it->idx == size;
 }
@@ -74,26 +72,6 @@ extern void *CardAlbumMenu_Create(void *);
 extern void Screen_UpdateLeave(void *);
 extern void *lbl_1_data_141950[];
 #pragma cplusplus on
-class VCls5097CC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-class VCls4E6554 { public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
-class VObj502128 {
-public:
-    virtual ~VObj502128();
-};
 struct Scene4E62E4 {
     u8 *vtable;
     u8 pad4[0x2940 - 4];
@@ -110,9 +88,6 @@ struct Scene4E62E4 {
     VObj502128 *m5824[22];
     VObj502128 *m587C[22];
 };
-#pragma cplusplus reset
-#pragma cplusplus on
-class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void PlayerTable_SetMainTable(void *, s32, s32);
@@ -289,14 +264,10 @@ extern void *memset(void *, int, unsigned long);
 #pragma cplusplus reset
 
 /* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
-typedef struct Entry4E2724 {
-    u8 pad00[0xE4];
-} Entry4E2724;
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma function_align 4
 
@@ -1011,26 +982,6 @@ void *fn_1_4E7CC4(void *arg0, s32 arg1) {
 extern void *Lineup_GetPlayerInRow(s32, s16);
 extern s32 *CardEntryList_GetAt(void *, s32);
 #pragma cplusplus on
-class Obj4E7CC8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32 a, s32 b);
-    u8 pad[0x2938];
-    s32 unk293C;
-    u8 pad2[8];
-    u8 unk2948[0x240];
-    s32 unk2B88;
-};
 extern "C" s32 CardAlbumMenu_SelectOption(Obj4E7CC8 *arg0) {
     s32 i;
     s32 n;

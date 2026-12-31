@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -28,36 +29,13 @@ extern s32 lbl_1_data_6DC00[];
 extern void *lbl_1_data_6DBDC[];
 void TalkLogList_ClearLinks(void *);
 extern u8 *gMatch;
-#pragma cplusplus on
-struct DCF0Obj {
-    virtual void vf08(int);
-    DCF0Obj *next;
-    DCF0Obj *prev;
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
-struct Obj25E1B4 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-};
-struct VObj27E198 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
 struct VObj27E5B4 {
     virtual void vf08(); virtual void *vf0C(); virtual void *vf10(); virtual void *vf14();
 };
 
-struct P25E {
-    char pad0[0x38];
-    void (P25E::*m38)(int);
-    s32 f44;
-    s32 f48;
-};
 typedef void (P25E::*P25EFn)(int);
-
 
 #pragma dont_inline on
 
@@ -100,10 +78,6 @@ typedef struct Unk27EF90 {
 #pragma cplusplus on
 
 extern "C" void *Label_Add(void *, void *, void *);
-
-struct VObj25EC40 {
-    virtual void vf08(s32);
-};
 
 #pragma cplusplus reset
 
@@ -177,8 +151,6 @@ extern "C" {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { u8 a, b, c, d[13]; } E265184;
-typedef struct { E265184 e[300]; s32 n; } H265184;
 static inline E265184 *get265184(H265184 *h, s32 k) {
     if (k >= 0 && k <= h->n) return &h->e[h->n - k];
     return 0;
@@ -274,7 +246,6 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 
 #pragma pop
 
-
 #pragma global_optimizer off
 
 #pragma global_optimizer reset
@@ -282,12 +253,6 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 #pragma function_align 4
 
 #pragma function_align reset
-
-
-
-#pragma cplusplus on
-struct VObj2777 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -325,8 +290,6 @@ struct VObj2777 { virtual void vf08(); virtual void vf0C(); virtual void vf10(in
 
 #pragma cplusplus reset
 
-
-
 #pragma cplusplus on
 extern "C" {
 }
@@ -348,7 +311,6 @@ extern "C" {
 #pragma use_lmw_stmw reset
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
-
 
 #pragma scheduling off
 

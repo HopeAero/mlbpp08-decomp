@@ -1,5 +1,7 @@
 /* Functions from 0x0005EC88 to 0x000622AC of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/save/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -58,11 +60,6 @@ public:
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
 };
-class L61FE8_Obj {
-public:
-    u8 pad0[0x14];
-    void (L61FE8_Obj::*pmf)();
-};
 class L62128_Dev {
 public:
     u8 pad0[0x38];
@@ -81,30 +78,6 @@ public:
     virtual int vf28(int, int, int, int);
 };
 class L62128_Mgr { public: L62128_Ctl *unk0; u8 pad4[8]; L62128_Dev *unkC; };
-class V5FEB0 {
-public:
-    u8 pad0[0x38];
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48();
-};
-class L602FC_Buf {
-public:
-    s32 unk0;
-    u8 pad4[0x100];
-    virtual void vf08(); virtual s32 *vf0C(s32); virtual s32 vf10(); virtual void vf14();
-    virtual void vf18(); virtual int vf1C(); virtual void vf20(); virtual u32 vf24();
-    virtual int vf28();
-};
-class L602FC_Obj {
-public:
-    u8 pad0[0x38];
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual L602FC_Buf *vf18(); virtual s32 vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void *vf30();
-};
 class L60D60_Ctl {
 public:
     u8 pad0[4];
@@ -147,7 +120,6 @@ public:
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(void *);
 };
-class L61830_Dev { public: s32 unk0; u8 pad4[8]; u8 unkC; };
 class L61830_A { public: u8 pad0[0xC]; virtual ~L61830_A(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); };
 class L61830_B { public: u8 pad0[0xC]; L61830_Dev *unkC; virtual ~L61830_B(); };
 class L61830_Mgr { public: u8 pad0[4]; u8 padX[8]; L61830_Dev *unkC; };
@@ -159,55 +131,16 @@ public:
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
     virtual void vf28();
 };
-class L617C8_Obj {
-public:
-    u8 pad0[4];
-    L617C8_Obj *unk4;
-    u8 pad8[8];
-    virtual ~L617C8_Obj(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-};
 extern "C" void SaveStep_DeleteNext(void *);
-struct Pad60C3C { s32 unk0; struct Node60C3C *next; s32 unk8; };
-struct Node60C3C : Pad60C3C { virtual ~Node60C3C(); };
 class L61A1C_Node { public: u8 pad0[4]; L61A1C_Node *unk4; u8 pad8[4]; virtual ~L61A1C_Node(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); };
 class L61A1C_Top { public: L61A1C_Node *unk0; L61830_Mgr *unk4; s32 unk8; };
 extern "C" int SaveStepsJob_NextStep(L61B3C_Obj *);
-class L624E8_Sub {
-public:
-    u8 pad0[4];
-    virtual void vf08(); virtual s32 vf0C(); virtual void vf10(); virtual void vf14();
-    virtual s32 vf18(s32);
-};
-class L624E8_Obj {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual L624E8_Sub *vf20(); virtual s32 *vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual s32 vf40(); virtual s32 vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void *vf50();
-    virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60();
-    u8 pad4[0x34];
-    s32 unk38;
-    L617C8_Obj *unk3C;
-    u8 pad40[0x40];
-    s32 unk80;
-    void (L624E8_Obj::*unk84)(int);
-    u8 unk90;
-};
 extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
 #pragma cplusplus reset
 extern u32 lbl_1_bss_7328[];
 
 
 #pragma cplusplus on
-class V589F8 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(void *); virtual void v44(s32);
-};
 typedef struct { f32 x, y, z, w; } T589F8 __attribute__((aligned(16)));
 extern "C" {
 #define D58(o, n) ((void (*)(void *, s32))TeamGrid_Show)(o, n)
@@ -225,7 +158,6 @@ extern "C" {
 
 
 #pragma cplusplus on
-class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
 void Input_GetButtonPicture(s32, void *);

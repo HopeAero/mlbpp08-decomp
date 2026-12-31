@@ -1,5 +1,6 @@
 /* Functions from 0x0045DF60 to 0x0045FD04 of ovl_main. */
 #include "common.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -58,22 +59,6 @@ static inline int fn_1_45D424_skip(u32 i) {
 
 #pragma optimization_level reset
 #pragma optimization_level reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class VObj45D900 {
-public:
-    virtual void vf08(int);
-};
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class VObj45DA80 {
-public:
-    virtual ~VObj45DA80();
-};
-
 #pragma cplusplus reset
 
 extern void *lbl_1_data_13A918[3];

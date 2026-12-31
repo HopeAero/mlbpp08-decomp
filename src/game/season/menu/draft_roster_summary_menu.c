@@ -1,5 +1,8 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/menu/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -22,47 +25,19 @@
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
-typedef struct OptionsValues {
-    u8 pad0[0x2B98];
-    s32 cur[3][18];  /* 0x2B98 */
-    u8 pad1[0x2C84 - 0x2C70];
-    s32 help[18];    /* 0x2C84 */
-    s32 orig[3][18]; /* 0x2CCC */
-    s32 padBackup[17]; /* 0x2DA4: Controller Setup values kept when a row becomes 3 */
-    u8 pad3[0x2DEC - 0x2DE8];
-    u8 linked;        /* 0x2DEC: Season rows 4-5 follow row 3 unless set */
-    u8 pad4[3];
-    void *cursor;     /* 0x2DF0: the list cursor */
-    void *buttons[2]; /* 0x2DF4: OK, CANCEL */
-    void *arrows[2];  /* 0x2DFC: L/R tab arrows */
-    void *tabs;       /* 0x2E04: the 3-tab control */
-    void *rows[18];   /* 0x2E08: row widgets */
-} OptionsValues;
 
 /* One tab of option values (2 columns x 9 rows), copied as a whole. */
-typedef struct OptionsTab {
-    u32 v[2][9];
-} OptionsTab;
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-struct Del68105CA { virtual void va(); virtual void vb(); virtual void vc(); virtual void vd(); virtual ~Del68105CA(); };
 struct Ptr68105CA { Del68105CA *p; inline ~Ptr68105CA() { if (p != 0) delete p; } };
 struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete p; } };
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Ptmf646A48 {
-    u8 pad[0x2B98];
-    void (Ptmf646A48::*pmf)();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
 /* Screen object that owns the widgets freed by DraftRosterSummaryMenu_Release. */
-class Obj657618 { public: virtual ~Obj657618(); virtual void vf08(s32); };
 struct Unk6476FC {
     u8 pad0[0x2BAC];
     Obj657618 *summaryWindow;
@@ -83,23 +58,10 @@ extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
 extern "C" void SeasonScreen_Init(void *);
 #pragma cplusplus reset
-#pragma cplusplus on
-class VObj65D {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 extern void SeasonScreen_Build(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma cplusplus on
-struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct Obj6813 {
-    char pad0[0xE0]; V6813 *m0E0; V6813 *m0E4; s32 m0E8; s32 m0EC; u8 m0F0;
-    void fn681398();
-};
 typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 
@@ -111,11 +73,6 @@ void fn_1_14348(void *);
 extern void *lbl_1_data_1572F8[];
 extern void *memset(void *, int, unsigned long);
 void fn_1_17308(void *);
-typedef struct Unk55CDA8 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk55CDA8;
 
 #define N_COLOR(n) (*(s32 *)((n) + 0x148))
 #define N_PAR(n) (*(u8 **)((n) + 0x14C))

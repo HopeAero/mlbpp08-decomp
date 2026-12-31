@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/memory.h"
 #include "engine/model/model_node.h"
 #include "game/model/model_set.h"
@@ -8,37 +9,19 @@
 #include "game/anim/anim.h"
 #include "game/sound/commentary_queue.h"
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
 /* One result to enter in the records: two values, each tried in two tables. */
-typedef struct Record52A088 {
-    u16 id;
-    s32 best;        /* +0x04 */
-    u32 value[2];    /* +0x08 */
-    s32 kindB[2];    /* +0x10 */
-    s32 kindA[2];    /* +0x18 */
-    s32 index[2];    /* +0x20 */
-} Record52A088;
 
 #pragma cplusplus on
 class fn_1_533590_Cls {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(u8 v);
 };
-class Tgt53BA2C {
-public:
-    u8 run();
-};
 typedef u8 (Tgt53BA2C::*Ptmf53BA2C)();
-class Tgt52B510 {
-public:
-    void run();
-};
 typedef void (Tgt52B510::*Ptmf52B510)();
 extern "C" void *gStadium;
-struct Pos527B60 { f32 v[4][2]; };
 static inline void copyPos527B60(Pos527B60 &dst, const Pos527B60 &src) {
     dst = src;
 }
@@ -49,8 +32,6 @@ static inline void setColor527B60(f32 *c, f32 r, f32 g, f32 b, f32 a) {
     c[3] = a;
 }
 #pragma cplusplus reset
-typedef struct { s32 a, b, c; } Tri53FAD0;
-typedef struct { s32 *ptr; s32 w4; s32 w8; u8 bC; } Entry53FD44;
 #pragma force_active on
 static u32 lbl_1_data_145D30[0xA0 / 4] = { 1 };
 static Entry53FD44 s_tblA0_53FD44[0x21] = { { (s32 *)1, 0, 0, 0 } };
@@ -96,7 +77,6 @@ extern u8 Model_GetExpression(void *);
 extern void FieldModel_StartMotion(void *, s32, s32, s32);
 extern void Anim_SetFrame(f32, void *, s32, s32);
 
-typedef struct { u8 pad[0x29]; u8 cnt; } Ent532;
 extern Ent532 *gMatch;
 #pragma cplusplus on
 class VObj537B3C {
@@ -167,9 +147,6 @@ extern "C" void Node3D_SetPosition(void *, void *);
 
 extern void *gRecordWatch[];
 #pragma cplusplus on
-struct Base528884 {
-    ~Base528884() {}
-};
 struct Single528884 : Base528884 {
     ~Single528884() {}
     static void operator delete(void *p) {

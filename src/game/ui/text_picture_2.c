@@ -1,5 +1,6 @@
 /* Functions from 0x007114D8 to 0x00713520 of ovl_main. */
 #include "common.h"
+#include "game/ui/types.h"
 #include "engine/memory.h"
 #include "game/ui/big_text.h"
 #include "game/season/season_setup_and_calendar.h"
@@ -279,34 +280,10 @@ typedef struct { f32 v[4]; } Box71091C __attribute__((aligned(16)));
 #pragma dont_inline on
 
 /* a picture that text is drawn on (I8 or I4), and the blocks it owns */
-typedef struct {
-    void *vt;
-    void *block;
-    u8 isArray : 1;
-    u8 isNew : 1;
-} DeferredFree711110;
 extern DeferredFree711110 *lbl_8031AAE0;
 extern s32 lbl_8031AAE4;
 extern s32 lbl_8031AAE8;
 extern void *lbl_1_data_167598[];
-typedef struct TextImage711110 {
-    u32 flags;
-    u32 cellWidth;
-    u32 cellHeight;
-    u32 maxWidth;
-    u32 maxHeight;
-    u32 width;
-    u32 height;
-    s32 format;
-    u32 style;
-    u32 color;
-    u32 size;
-    void *texObj;
-    u8 *pixels;
-    void *tlutObj;
-    u8 *texels;
-    void *palette;
-} TextImage711110;
 static inline void freeLater711110(void *block) {
     if (block != 0) {
         DeferredFree711110 *pool = lbl_8031AAE0;

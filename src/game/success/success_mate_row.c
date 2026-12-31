@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -41,15 +42,6 @@ extern void *SuccessMate_Copy(u8 *, u8 *);
 extern void *SuccessPlayer_Copy(void *, void *);
 extern s32 SuccessMateRow_ListAbilities(void *, void *, s32 *, s32 *, s32, s32);
 extern void AbilityPlate_Show(s32, s32, s32, s32, s32);
-#pragma cplusplus on
-class V1FC75C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-
-#pragma cplusplus reset
-
-
 
 #include "item_data.h"
 extern void SuccessMateRow_DrawAbilities(u8 *arg0, s32 arg1);

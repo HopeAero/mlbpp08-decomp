@@ -1,5 +1,7 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/hud/types.h"
 #include "game/screen.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -53,10 +55,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
 extern "C" s32 SuccessMatch_IsChallenge(void);
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
 static inline void DelSlot91358(VCallObj89274 **slot) {
     VCallObj89274 *o = *slot;
     if (o != 0) {
@@ -66,14 +64,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     }
     *slot = 0;
 }
-class VCallObjB0660 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-};
-class VCallObjB05B8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
 #pragma cplusplus reset
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);

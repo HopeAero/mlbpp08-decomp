@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/memory.h"
 #include "game/match/recorded_camera.h"
 #include "engine/math/mtx.h"
@@ -19,9 +20,7 @@ s32 MatchIntroCamera_Update(void *, void *);
 #endif
 
 #pragma cplusplus on
-struct Base302304 {};
 typedef void (Base302304::*BaseFn302304)();
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 typedef struct { s32 a, b, c; } Tri323960;
@@ -34,7 +33,6 @@ extern void *lbl_1_data_125A54[];
 extern s32 __ptmf_cmpr(void *, void *);
 extern void Vec_Subtract(void *, void *, void *);
 #pragma cplusplus on
-struct Pm31F530 { };
 class Cam3232C4;
 typedef void (Cam3232C4::*Cam3232C4Fn)();
 class Cam3232C4 {
@@ -49,10 +47,6 @@ typedef int (Pm31F530::*Pmf31F530)();
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Cls302040 {
-    void f0(); void f1(); void f2(); void f3();
-    void f4(); void f5(); void f6(); void f7();
-};
 typedef void (Cls302040::*Pmf302040)();
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -447,7 +441,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-struct Obj3032BC { void m0(); void m1(); void m2(); void m3(); void m4(); };
 typedef void (Obj3032BC::*Pmf3032BC)();
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
@@ -568,7 +561,6 @@ extern "C" {
 #pragma optimize_for_size reset
 
 #pragma cplusplus on
-struct Base30C208 {};
 typedef void (Base30C208::*BaseFn30C208)();
 #pragma cplusplus reset
 

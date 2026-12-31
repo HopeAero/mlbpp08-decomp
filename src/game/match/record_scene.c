@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -21,38 +22,20 @@
 #include "game/match/match_load.h"
 #include "game/sound/commentary_task.h"
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
 /* One result to enter in the records: two values, each tried in two tables. */
-typedef struct Record52A088 {
-    u16 id;
-    s32 best;        /* +0x04 */
-    u32 value[2];    /* +0x08 */
-    s32 kindB[2];    /* +0x10 */
-    s32 kindA[2];    /* +0x18 */
-    s32 index[2];    /* +0x20 */
-} Record52A088;
 
 #pragma cplusplus on
 class Dtor52A7CC {
 public:
     virtual void vf08(s32);
 };
-class Tgt53BA2C {
-public:
-    u8 run();
-};
 typedef u8 (Tgt53BA2C::*Ptmf53BA2C)();
-class Tgt52B510 {
-public:
-    void run();
-};
 typedef void (Tgt52B510::*Ptmf52B510)();
 extern "C" void CameraDirector_UseCamera(void *, void *);
 extern "C" void *gStadium;
-struct Pos527B60 { f32 v[4][2]; };
 static inline void copyPos527B60(Pos527B60 &dst, const Pos527B60 &src) {
     dst = src;
 }
@@ -90,7 +73,6 @@ struct Vec4A16 {
 extern void Model_SetRotation(void *, void *);
 extern void *gStadium;
 
-typedef struct { u8 pad[0x29]; u8 cnt; } Ent532;
 extern Ent532 *gMatch;
 extern void *Ballpark_GetStadium(void);
 
@@ -100,7 +82,6 @@ extern void *Ballpark_GetStadium(void);
 
 #pragma dont_inline on
 #pragma cplusplus on
-class O525424 { public: virtual void f8(); virtual void fC(); virtual void f10(s32); };
 #define VC(o) ((O525424 *)(o))->f10(1)
 
 #pragma cplusplus reset
@@ -162,9 +143,6 @@ extern "C" {
 
 extern void *gRecordWatch[];
 #pragma cplusplus on
-struct Base528884 {
-    ~Base528884() {}
-};
 struct Single528884 : Base528884 {
     ~Single528884() {}
     static void operator delete(void *p) {
@@ -179,8 +157,6 @@ struct Single528884 : Base528884 {
 #pragma opt_propagation off
 #pragma function_align 4
 #pragma use_lmw_stmw on
-typedef struct { u16 v; u8 pad[0xa]; u32 id; u8 pad2[0x1c]; } P529D50;
-typedef struct { u8 pad[0xf8]; P529D50 e[40]; } L529D50;
 static inline u16 find529D50(L529D50 *l, u32 id) {
     for (u8 i = 0; i < 40; i++) {
         P529D50 *e = &l->e[i];
@@ -190,7 +166,6 @@ static inline u16 find529D50(L529D50 *l, u32 id) {
 }
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { u8 pad[0x24]; u16 v24, v26; u32 pad28a : 16; s32 kind : 4; u32 rest : 12; } R529754;
 extern "C" {
 }
 #define HEAD(F, i, id) { R529754 *p = F(id, 1); e[i].a = p->v26; e[i].c = p->v24; e[i].b = 0; if (p->kind) e[i].a = 0; p = F(id, 2); if (e[i].c == p->v24) e[i].d = 1; else e[i].d = 0; }
@@ -209,8 +184,6 @@ extern "C" {
 
 #pragma function_align 4
 #pragma c99 on
-typedef struct { u16 v; u8 pad[0xa]; u32 id; u8 pad2[0x1c]; } P52A394;
-typedef struct { u8 pad[0xf8]; P52A394 e[40]; } L52A394;
 static inline u16 find52A394(u32 *pid, L52A394 **pl) {
     u8 i;
     u32 x = *pid;

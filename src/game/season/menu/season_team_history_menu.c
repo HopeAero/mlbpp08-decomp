@@ -1,5 +1,8 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -24,17 +27,11 @@
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
-struct Ptmf444AF4 {
-    u8 pad[0x2B98];
-    void (Ptmf444AF4::*pmf)();
-};
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Pane_SetPos(void *, void *);
-typedef struct { s32 a, b, c; } Words3_5739;
 static inline void cp573174(void *dst, void *src) {
     *(Words3_5739 *)dst = *(Words3_5739 *)src;
 }
@@ -44,18 +41,9 @@ extern s32 Screen_GetLayer(void *, s32);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_14348(void *);
-typedef struct { s32 v[3]; } Rod37C10Ent;
-typedef struct Unk55CDA8 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk55CDA8;
 void SeasonScreen_Build(void *);
 void SeasonScreen_RequestCommonFiles(void *);
 extern void Screen_Update(void *);
-typedef struct Unk5609EC {
-    Unk55CDA8 e[3];
-} Unk5609EC;
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern void *SeasonTeamHistoryMenu_Create(void *);
@@ -86,17 +74,7 @@ extern void SeasonTeamHistoryMenu_InstallStepMethod(void *, Unk55CDA8 *);
 extern void *const lbl_1_rodata_39F20[];
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
-class Unk56093C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-class Unk571Del {
-public:
-    virtual ~Unk571Del();
-};
 extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30] */
 extern const s32 rowCounts563880[];
 #pragma cplusplus reset
@@ -339,18 +317,6 @@ void *SeasonTeamHistoryMenu_Create(void *arg0) {
 
 #pragma cplusplus on
 /* Screen object that owns the widgets freed by SeasonTeamHistoryMenu_Release. */
-struct Unk56D3FC {
-    u8 pad0[0x2BE4];
-    Unk571Del *cursor;
-    Unk571Del *summaryValues[10];
-    Unk571Del *winRateValues[8];
-    Unk571Del *summaryWordmark;
-    Unk571Del *winRateWordmark;
-    s32 teamPicker;
-    Unk571Del *pages[2];
-    Unk571Del *tabs[2];
-    Unk571Del *tabBacks[2];
-};
 #pragma cplusplus reset
 
 /* Cleans up the team history screen when it closes. */

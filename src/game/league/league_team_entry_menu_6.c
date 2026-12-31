@@ -1,5 +1,7 @@
 /* Functions from 0x003B4724 to 0x003B636C of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/league/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -27,34 +29,15 @@
 #include "game/season/player_stat_records.h"
 #include "game/menu/boot_scene.h"
 #include "game/roster/player_pack.h"
-#pragma cplusplus on
-struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-class Obj399564 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
-#pragma cplusplus reset
-#pragma cplusplus on
-class Obj3A1048 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-#pragma cplusplus reset
-#pragma cplusplus on
-class Obj3979C4 { public: virtual void v08(s32); };
-#pragma cplusplus reset
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
-typedef struct F3A1550 { u32 hi:8; u8 b; } F3A1550;
 void *LevelMoveRecord_Init(void *);
 void *TradeRecord_Init(void *);
 extern void *memcpy(void *, const void *, unsigned long);
 #pragma cplusplus on
-struct Obj38DEEC {
-    char pad[0x2ba4];
-    void (Obj38DEEC::*pmf)();
-};
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
-typedef struct Unk38Vec { s32 v[3]; } Unk38Vec;
-typedef struct Unk3B50Tbl { Unk38Vec e[6]; } Unk3B50Tbl;
 extern void *lbl_1_data_12D5D0[];
 extern void* gLeagueSave[];
 
@@ -369,7 +352,6 @@ extern void *LeagueSave_Get();
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class D397EEC { public: virtual ~D397EEC(); };
 #define DEL397EEC(p) if (p) { delete p; p = 0; }
 #define LOOP397EEC(n, base) { s32 i; s32 off; for (i = 0, off = 0; i < n; i++, off += 4) { DEL397EEC(*(D397EEC **)((u8 *)self + off + base)); } }
 #define LOOPB397EEC(n, base) { s32 off; s32 i; for (i = 0, off = 0; i < n; i++, off += 4) { DEL397EEC(*(D397EEC **)((u8 *)self + off + base)); } }
@@ -652,7 +634,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(s32 f); };
 #define SH3A9D4C(off, f) (*(V3A9D4C **)(self + (off)))->show(f)
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -847,12 +828,6 @@ void LeagueStartWindow_StepWait(void) {
 }
 
 #pragma cplusplus on
-struct Panel3B4A6C {
-    u8 pad0[0x50];
-    s32 count;   /* 0x50 */
-    u8 pad54[4];
-    u32 state[2]; /* 0x58 */
-};
 
 static inline void setState3B4A6C(u8 *self, s32 state) {
     Unk3B50Tbl tbl;

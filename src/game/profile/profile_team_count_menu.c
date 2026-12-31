@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -19,32 +20,15 @@
 #include "game/profile/profile_record.h"
 #include "game/ui/panel.h"
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
 void __destroy_arr(void *, void *, s32, s32);
 s32 Input_IsCancelPressed(s32);
 /* One result to enter in the records: two values, each tried in two tables. */
-typedef struct Record52A088 {
-    u16 id;
-    s32 best;        /* +0x04 */
-    u32 value[2];    /* +0x08 */
-    s32 kindB[2];    /* +0x10 */
-    s32 kindA[2];    /* +0x18 */
-    s32 index[2];    /* +0x20 */
-} Record52A088;
 
 #pragma cplusplus on
-class Tgt53BA2C {
-public:
-    u8 run();
-};
 typedef u8 (Tgt53BA2C::*Ptmf53BA2C)();
-class Tgt52B510 {
-public:
-    void run();
-};
 typedef void (Tgt52B510::*Ptmf52B510)();
 class VObj5251C0 {
 public:
@@ -58,7 +42,6 @@ struct Obj5251C0 {
     u8 pad0[0x7044];
     Entry5251C0 list[32];
 };
-struct Pos527B60 { f32 v[4][2]; };
 static inline void copyPos527B60(Pos527B60 &dst, const Pos527B60 &src) {
     dst = src;
 }
@@ -70,8 +53,6 @@ static inline void setColor527B60(f32 *c, f32 r, f32 g, f32 b, f32 a) {
 }
 extern "C" void Panel_SetPalette(void *, s32);
 #pragma cplusplus reset
-typedef struct { s32 a, b, c; } Tri53FAD0;
-typedef struct { s32 *ptr; s32 w4; s32 w8; u8 bC; } Entry53FD44;
 #pragma force_active on
 static Entry53FD44 s_tblA0_53FD44[0x21] = { { (s32 *)1, 0, 0, 0 } };
 static Entry53FD44 s_tbl2B0_53FD44[4][6] = { { { (s32 *)1, 0, 0, 0 } } };
@@ -93,9 +74,6 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
 #pragma pack(push, 2)
 #pragma pack(pop)
 #pragma cplusplus on
-struct VDel53D0F4 { virtual void vf08(int); };
-#pragma cplusplus reset
-#pragma cplusplus on
 struct Vec4A16 {
     f32 x, y, z, w;
     inline Vec4A16() {
@@ -105,24 +83,7 @@ struct Vec4A16 {
 } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
-
 extern const s32 gProfileTeamCountFiles[];
-#pragma cplusplus on
-struct ObjVtC0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(int, int);
-};
-#pragma cplusplus reset
 void *ProfileTeamCountRow_Create(void *arg0);
 void *ProfileTeamCountRow_Destroy(void *, int);
 void __construct_array(void *, void *, void *, s32, s32);
@@ -307,7 +268,6 @@ int NumberText_CreateWithStyle();
 void NumberText_SetValue(void *, s32, s32, s32);
 typedef struct { s32 id; u16 a, b, c, d, e, f; s32 g; s32 h; s32 i; } P525424;
 #pragma cplusplus on
-class O525424 { public: virtual void f8(); virtual void fC(); virtual void f10(s32); };
 #define VC(o) ((O525424 *)(o))->f10(1)
 void ProfileTeamCountMenu_BuildRow(void * self_, void * w_, u8 idx_, void * data_) {
     u8 * self = (u8 *)self_;

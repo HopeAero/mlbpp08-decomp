@@ -1,5 +1,7 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/success/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -23,18 +25,10 @@
 extern void SuccessCharMake_ListFormGroups(u8 *arg0);
 extern void *SuccessPage_CreateButton(void *, void *, void *, void *, void *);
 extern void SuccessCharMake_OpenPage(void *);
-#pragma cplusplus on
-struct VObj1C068C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28();
-};
-#pragma cplusplus reset
 extern u8 lbl_1_bss_BA58[];
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
-struct Flags1BC { u8 pad : 1; u8 b1 : 1; u8 rest : 6; };
 extern s32 gSuccessPhase;
 extern s32 gSuccessCharMake[2];
 extern void *lbl_1_data_458D0[];
@@ -44,19 +38,6 @@ extern u32 ShopItem_GetBattingForm(void *);
 extern void Player_SetPitchingForm(void *, s32);
 extern void Player_SetBattingForm(void *, s32);
 extern u16 lbl_1_data_45728[];
-
-#pragma cplusplus on
-struct MenuStateObj {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(s32 arg);
-    u8 pad[0x31];
-    s8 state;
-};
-#pragma cplusplus reset
 
 extern s32 gSuccessGameOver[2];
 extern s32 lbl_1_data_45658[];
@@ -183,7 +164,6 @@ void *Picture_AddFromImage(void *arg0, void *arg1, s16 *arg2);
 
 #pragma cplusplus on
 
-struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma scheduling once
 #pragma dont_inline off

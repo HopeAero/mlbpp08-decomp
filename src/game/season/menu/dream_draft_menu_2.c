@@ -1,5 +1,7 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
+#include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -61,10 +63,6 @@ typedef void (*MenuCallback)(void);
 extern int ScrollListBase_GetIndex();
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
-struct Ptmf655A20 {
-    u8 pad[0x2B98];
-    void (Ptmf655A20::*pmf)();
-};
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 
@@ -73,9 +71,6 @@ extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsDataPressed(void *);
 extern void Screen_SetState(void *, int);
 extern s32 YesNoWindow_IsCancelled(void *);
-#pragma cplusplus on
-class Obj64996C { public: virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7(); virtual void c8(); virtual void c9(); virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4(); virtual void e5(); virtual void vC0(s32, s32); };
-#pragma cplusplus reset
 extern void SearchSession_SetMode(void *, int);
 extern u32 PlayerTable_GetMainPosition(u16);
 extern void DreamDraftMenu_FreeDraft(void);
@@ -93,32 +88,12 @@ extern void Pane_SetPos(void *, void *);
 extern void *Text_GetSeasonText(s32, s32);
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
-struct VObj652B {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(int, int);
-};
 extern "C" void SeasonScreen_Init(void *);
 #pragma cplusplus reset
 extern void SeasonScreen_Build(void *);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 #pragma cplusplus on
-struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct Obj6813 {
-    char pad0[0xE0]; V6813 *m0E0; V6813 *m0E4; s32 m0E8; s32 m0EC; u8 m0F0;
-    void fn681398();
-};
 typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 
@@ -129,13 +104,6 @@ void SeasonScreen_RequestCommonFiles(void *);
 void SeasonScreen_Build(void *);
 extern s32 Roster_GetTeamSize(void *, s32);
 
-#pragma cplusplus on
-struct VObj64B {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 typedef struct Unk6675DCEntry {
     s32 unk0;
     s32 unk4;
@@ -183,9 +151,6 @@ extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Obj64A8B8 {
-    char pad0[0x2BE8]; s32 m2BE8;
-};
 typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 
 #pragma cplusplus reset
@@ -195,7 +160,6 @@ s32 Input_IsDeletePressed(s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -214,7 +178,6 @@ extern void MessageWindow_SetText(void *, void *, s32);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 extern void NumberText_SetValue(void *, s32, s32, s32);
 
@@ -450,7 +413,6 @@ extern "C" s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus reset
 
-
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
@@ -620,9 +582,6 @@ struct V65D0CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern void Screen_WaitFiles(void *);
 
 #pragma cplusplus on
-struct Obj65FC00 {
-    char pad0[0x2BB0]; s32 m2BB0; char pad1[0x2BCC - 0x2BB4]; char m2BCC[12]; void *m2BD8;
-};
 typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 #pragma cplusplus reset
@@ -660,7 +619,6 @@ extern s32 Input_IsDataPressed(void *);
 extern void Screen_SetState(void *, int);
 
 #pragma cplusplus on
-struct V661980 { virtual void v08(s32, s32); };
 static inline void v08661980(void *p, s32 a) { ((V661980 *)p)->v08(a, 0); }
 #pragma cplusplus reset
 #define G(n) v08661980(SeasonMessage_GetQueue(), n)
@@ -716,7 +674,6 @@ struct VObj668144 { virtual void vf08(); virtual void vf0C(); virtual void vf10(
 #pragma dont_inline on
 #pragma dont_inline reset
 
-struct Rod16_6646 { u32 a, b, c, d; };
 extern __declspec(section ".rodata") struct Rod16_6646 lbl_1_rodata_40700;
 
 #pragma dont_inline on
@@ -1258,7 +1215,6 @@ void DreamDraftMenu_CopyStep(void *__restrict arg0, Unk6675DCEntry *__restrict a
 
 #pragma dont_inline reset
 #pragma cplusplus  on
-class VX66767C { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 static inline void a66767C(void *o, s32 x) { ((VX66767C *)o)->v10(x); }
 #pragma cplusplus reset
 #pragma inline_depth(8)
@@ -1345,7 +1301,6 @@ void DreamDraftMenu_SetStep(void *arg0, s32 arg1);
 void DreamDraftMenu_ShowPlayer(void *arg0);
 void PlayerCard_SetInputLocked(void *, s32);
 #pragma cplusplus on
-struct V667A08 { virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual s32 v3C(); };
 static inline void v10667A08(void *p, s32 a) { ((V667A08 *)p)->v10(a); }
 static inline s32 v3C667A08(void *p) { return ((V667A08 *)p)->v3C(); }
 #pragma cplusplus reset

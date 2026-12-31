@@ -1,5 +1,8 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/types.h"
+#include "game/match/field/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -67,7 +70,6 @@ extern void PlayScene_SetFielderMotionAt(void *, s32, s32, s32, s32);
 extern s32 Bases_HasRunnerInPlay(void);
 
 typedef struct Unk12_378 { s32 a; s32 b; s32 c; } Unk12_378;
-typedef struct { u32 w[12]; } Blk30_33BAD8;
 extern Unk12_378 lbl_1_data_127838;
 extern void PlayScene_CreateModels();
 extern void PlayScene_CreateProp(void *, u8, s32, s32, s32);
@@ -77,7 +79,6 @@ extern Unk12_378 lbl_1_data_127844;
 extern void *gField;
 extern u8 *gGameState;
 extern u8 *Ballpark_GetStadium(void *);
-typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 typedef struct Obj3797F0 {
     u8 pad00[0x38];
     s32 mode;
@@ -252,7 +253,6 @@ static inline s32 fn_1_368984_check(void) {
     return 1;
 }
 #pragma cplusplus on
-struct VObj3858A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 static inline void releaseState3797F0(void *state) {
     if (state) {
         ((VObj3858A4 *)state)->vf08();
@@ -491,7 +491,6 @@ static inline void Set1364C_B0(f32 x, f32 y) {
 #pragma dont_inline reset
 
 
-typedef struct SteerPt { f32 x, y; } SteerPt;
 #define STEER_OR(a) \
     { \
         SteerBits tbl = *(SteerBits *)lbl_1_rodata_277AC; \
@@ -508,7 +507,6 @@ typedef struct SteerPt { f32 x, y; } SteerPt;
         u8 *q = (u8 *)gField + ((u8 *)gField)[0x31FC] * 0x150; \
         Math_GetStickForDir(Math_GetDirTo(*(f32 *)(q + 0x2C8), *(f32 *)(q + 0x2CC), ((SteerPt *)gBasePositions)[a].x, ((SteerPt *)gBasePositions)[a].y), q + 0x3F8, q + 0x3FA); \
     }
-typedef struct SteerBits { u32 v[5]; } SteerBits;
 #define STEER_OR_V(a, v) \
     { \
         SteerBits tbl = *(SteerBits *)lbl_1_rodata_277AC; \

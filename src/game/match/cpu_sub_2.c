@@ -1,5 +1,6 @@
 /* Functions from 0x0023A6FC to 0x0023BFB4 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "game/match/cpu_sub.h"
 #include "game/match/cpu_sub_fielders.h"
 #include "game/match/cpu_sub_pinch_hitter.h"
@@ -10,52 +11,11 @@
 extern const u8 lbl_1_rodata_1EF90[];
 extern u8 *gMatch;
 
-typedef struct Unk2375Inner {
-    u8 unk0;
-    u8 pad1;
-    u8 unk2;
-    u8 pad3;
-    u8 unk4;
-    u8 pad5[8];
-    u8 unkD;
-    u8 unkE;
-    u8 padF;
-    u8 unk10;
-} Unk2375Inner;
-
-typedef struct Unk236EEntry {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-} Unk236EEntry;
 
 
-typedef struct Unk2375Outer {
-    u8 pad0[0x3864C];
-    u8 unk3864C;
-    u8 pad3864D[2];
-    u8 unk3864F[2];
-    Unk236EEntry unk38651[40];
-    u8 pad38741[3];
-    u8 *unk38744;
-    Unk236EEntry *unk38748;
-    u8 *unk3874C;
-    void *unk38750;
-    u8 pad38754[4];
-    Unk2375Inner *unk38758;
-    Unk2375Inner *unk3875C;
-} Unk2375Outer;
+
 
 /* What Unk2375Outer.unk38750 points to; Unk2375Outer has one of its own at 0x3864A. */
-typedef struct Unk23B248Side {
-    u8 pad0[4];
-    u8 unk4;
-    u8 pad5[2];
-    Unk236EEntry entries[40];
-} Unk23B248Side;
 
 extern Unk2375Outer *gAtBat;
 extern s32 CpuSub_OrderPinchHitter(void);
@@ -162,12 +122,6 @@ static inline s32 hasFieldersLeft(void) {
 #pragma inline_depth(0)
 
 /* A player of the match: their data and their turn in the pitching order. */
-typedef struct MatchPlayerInfo {
-    u8 unk0[0xC];
-    u8 *player; /* +0x62: level at each position */
-    u8 unk10[0x14];
-    u32 state; /* bits 10-12: kind, bits 5-9: turn */
-} MatchPlayerInfo;
 
 #pragma pop
 

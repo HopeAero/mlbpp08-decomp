@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -87,46 +88,9 @@ extern s32 gSuccessScreenToOpen;
 struct Flags138 { u8 b7 : 1; u8 b6 : 1; u8 rest : 6; };
 extern s32 FileLoader_Request(void *, s32);
 extern void FileLoader_Release(void *, void *);
-#pragma cplusplus on
-class Obj1F01B0 {
-public:
-    virtual ~Obj1F01B0();
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
-class Obj1F0AD8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class Obj1EBD04 {
-public:
-    virtual void vf8();
-    virtual void vfC();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class Obj1E951 {
-public:
-    virtual void vf08(s32);
-};
 /* A menu with four text slots (0x70), their windows (0x80) and a mask of the slots in use. */
-struct Menu1EB25C {
-    u8 pad0[0x70];
-    Obj1E951 *text[4];
-    Obj1EBD04 *window[4];
-    u16 used;
-    u8 pad92[0xA];
-    u8 entry[5][2];   /* 0x9C */
-    u8 padA6[6];
-    Obj1EBD04 *panel[5];   /* 0xAC */
-};
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -143,33 +107,6 @@ struct Menu1EB25C {
 #pragma dont_inline on
 
 /* Text window: four lines of up to 58 characters and one for the speaker, each ended by lbl_1_rodata_14CF4. */
-typedef struct {
-    u8 pad0[0xEC];
-    void *unkEC;
-    u8 padF0[0x6C];
-    u16 unk15C_0 : 2;
-    u16 unk15C_2 : 1;
-    u16 unk15C_3 : 1;
-    u16 unk15C_4 : 1;
-    u16 unk15C_5 : 11;
-    u8 pad15E[0x3A];
-    u16 unk198[4][59];
-    u8 pad370[0x49C];
-    s16 unk80C;
-    s16 unk80E;
-    s16 unk810;
-    u16 unk812;
-    u8 pad814[0x18];
-    s16 unk82C;
-    s16 unk82E;
-    u16 unk830[59];
-    u8 unk8A6;
-    u8 unk8A7;
-    u8 unk8A8;
-    u8 pad8A9[0xF];
-    u16 unk8B8;
-    u16 unk8BA;
-} TextWindow1D9270;
 
 /* How a choice icon is shown: 0 hidden, 1 lit, 2 dimmed. */
 static inline s32 choiceIconState(u8 *obj, s32 index) {
@@ -403,7 +340,6 @@ extern void fn_800224D4(void*, int);
 
 #pragma cplusplus reset
 
-
 #pragma push
 #pragma use_lmw_stmw on
 
@@ -460,12 +396,6 @@ extern void fn_800224D4(void*, int);
 #pragma cplusplus on
 
 /* A menu with five text slots (0x6C), their windows (0x80) and a mask of the slots in use. */
-struct Menu1E9814 {
-    u8 pad0[0x6C];
-    Obj1E951 *text[5];
-    Obj1EBD04 *window[5];
-    u16 used;
-};
 
 #pragma cplusplus reset
 #pragma cplusplus on

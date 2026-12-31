@@ -1,5 +1,6 @@
 /* Functions from 0x8001D980 to 0x8001F670, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/file/depth_clear.h"
@@ -10,13 +11,6 @@
 #include "engine/math/math.h"
 
 #pragma cplusplus on
-class Unk8001CA24Ref {
-public:
-    virtual void vf08();
-    int unk4;
-    int refs;
-};
-struct Unk8001CA24Owner { char pad[0xE8]; Unk8001CA24Ref *slot; };
 typedef struct Unk8001E254Flags {
     u8 bit7 : 1;
     u8 bit6 : 1;

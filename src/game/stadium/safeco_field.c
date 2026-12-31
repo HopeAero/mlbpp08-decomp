@@ -1,5 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/stadium/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "game/match/field/play_calls.h"
@@ -49,7 +51,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern void Stadium_SetAtBatView(void *);
-typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
@@ -190,10 +191,6 @@ struct B6FFDDC {
     B6FFDDC() { ModelNode_Init(this); }
 };
 
-struct Q6FFDDC {
-    f32 x, y, z, w;
-    Q6FFDDC() { x = y = z = 0.0f; w = 1.0f; }
-};
 
 struct T6FFDDC {
     s32 f0;
@@ -244,20 +241,6 @@ public:
     virtual void vf04();
     virtual void vf10(s32 a);
 };
-class VObjAC {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
-    virtual void vA0(); virtual void vAC(s32 a);
-};
 #endif
 
 #pragma cplusplus reset
@@ -304,20 +287,6 @@ public:
     virtual void vf00();
     virtual void vf04();
     virtual void vf10(s32 a);
-};
-class VObjAC {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
-    virtual void vA0(); virtual void vAC(s32 a);
 };
 #endif
 

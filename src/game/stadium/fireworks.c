@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/stadium/types.h"
 #include "engine/memory.h"
 #include "game/menu/ability_plate.h"
 #include "game/stadium/comerica_park.h"
@@ -29,7 +30,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 }
 #pragma cplusplus reset
 
-typedef struct { f32 x, y, z, w; } Q6FBA00;
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -86,16 +86,6 @@ static inline void fn_1_6FBB60_release(s32 *slot) {
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-class O6FBC80 {
-public:
-    virtual void f08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void f18();
-    u8 pad[0x5C];
-    f32 col[4];
-};
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void F08_6FBC80(O6FBC80 *o) { o->f08(); }
@@ -132,7 +122,6 @@ static inline s32 fn_1_6FCECC_init(u8 *p) {
 
 #pragma cplusplus on
 #pragma dont_inline off
-typedef struct C6FC8C8 { f32 x, y, z, w; } C6FC8C8;
 static inline void Set6FC8C8(C6FC8C8 *s, f64 x, f64 y, f64 z, f64 w) {
     s->x = x;
     s->y = y;

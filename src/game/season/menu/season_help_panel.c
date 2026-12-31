@@ -1,5 +1,7 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -18,32 +20,11 @@
 #include "game/season/ui/season_character.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/scroll_window.h"
-typedef struct Tbl13BF88 { s32 unk0; s32 *unk4; s32 *unk8; s32 unkC; } Tbl13BF88;
-typedef struct S69051C { char pad[0x108]; void *u108; f32 u10C; f32 u110; } S69051C;
 void *SeasonHelpTopicList_Free(void *, int);
 void *SeasonHelpTopicList_Create(void *);
 void *SeasonHelpTopicList_Destroy(void *, int);
 void *SeasonHelpRowList_Create(void *);
 void *SeasonHelpRowList_Destroy(void *, int);
-#pragma cplusplus on
-class V68E870 {
-public:
-    virtual void vf08(s32);
-};
-struct L68E870 { s32 unk0; s32 unk4; };
-struct H68E870 {
-    void *vtbl;
-    V68E870 *obj;
-};
-struct O68E870 {
-    void *vtbl;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    H68E870 holder;
-    L68E870 *link;
-};
-#pragma cplusplus reset
 int SeasonHelpTopicList_GetCount(int *);
 int SeasonHelpRowList_Push();
 int SeasonHelpRowList_Clear(void *);
@@ -82,35 +63,6 @@ void __construct_array(void *, void *, void *, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-struct Obj68A530_Sub {
-    u8 pad0[0x44];
-    s32 unk44;
-    s32 unk48;
-};
-struct Obj68A530 {
-    u8 pad0[0x2C64];
-    u8 m2C64[44][0xA20];
-    u8 m1E9E4[0x10];
-    Obj68A530_Sub *m1E9F4;
-    s32 *m1E9F8;
-    s32 m1E9FC;
-    u16 m1EA00;
-    u16 pad1EA02;
-    s32 m1EA04;
-    s32 m1EA08;
-    void *m1EA0C;
-    void *m1EA10;
-    s32 m1EA14;
-    s32 m1EA18;
-    s32 m1EA1C;
-    s32 m1EA20;
-    s32 m1EA24;
-    u8 pad1EA28[8];
-    void *m1EA30;
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
 typedef void (Obj68A530::*Obj68A530Fn)();
@@ -170,8 +122,6 @@ extern "C" {
 
 #pragma dont_inline reset
 
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -179,12 +129,6 @@ extern "C" {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Node68D994 {
-    void *vtbl;
-    Node68D994 *next;
-    s32 unk8;
-    s32 data[64];
-};
 static inline s32 *at_2_68D994(O68E870 *list, u32 idx) {
     u32 n = idx >> 6;
     u32 off = idx & 0x3F;
@@ -222,7 +166,6 @@ extern "C" {
 }
 
 #pragma cplusplus reset
-
 
 extern Tbl13BF88 *lbl_1_data_15ED20[];
 

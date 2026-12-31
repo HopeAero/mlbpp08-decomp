@@ -1,5 +1,7 @@
 /* Functions from 0x005EC5C8 to 0x005ECD84 of ovl_main. */
 #include "common.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -57,31 +59,7 @@ const Row5EC5C8 gSeasonPictureKinds[18] = {
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
 #pragma cplusplus on
-struct V5EC670Cls { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(s32); };
 struct S5EC670 { u8 pad[0xEC]; V5EC670Cls *obj; };
-struct Obj5ED4 {
-    virtual void vf08(f32, f32, f32);
-};
-struct Obj5ED3 {
-    virtual void vf08(int);
-    virtual void vf0C(int);
-    virtual void vf10(int);
-    virtual void vf14(int);
-    virtual void vf18(int);
-};
-struct Obj5EB660 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual int vf14();
-};
-class Obj5E6988 {
-public:
-    u8 pad0[0x44];
-    int state;
-    u8 pad48[0x10];
-    f32 f58;
-};
 typedef void (Obj5E6988::*Obj5E6988Fn)();
 #pragma cplusplus reset
 extern void Window_AddText(void *, u32, u32, s32, s32);

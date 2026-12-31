@@ -1,11 +1,11 @@
 /* Functions from 0x00158E04 to 0x00166398 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/memory.h"
 #include "game/model/uniform_painter.h"
 #include "game/model/model.h"
 
 #pragma cplusplus on
-class SeqOwner159 { public: u8 pad0; };
 typedef void (SeqOwner159::*SeqOwnerFn159)();
 typedef struct SeqStep159 { SeqOwnerFn159 fn; s32 unkC; } SeqStep159;
 static inline void SeqStep159_call(void *owner, SeqStep159 *step) { (((SeqOwner159 *)owner)->*(step->fn))(); }
@@ -84,7 +84,6 @@ void *PieceTextures_Destroy(void *arg0, s32 arg1) {
 }
 
 /* One texture slot of the tables PieceTextures_Apply fills in. */
-typedef struct TexSlot158FB4 { s32 tex; s32 unk4; } TexSlot158FB4;
 /* The look of a character (character + 0x44): the handle (+C) of each picture or palette slot, 0x10 bytes apart; 0 when
    it has none. */
 typedef struct TexSource158FB4 {

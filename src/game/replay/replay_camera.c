@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/memory.h"
 #include "game/match/field/fielder_speed_and_look.h"
 #include "game/match/hud/cut_in.h"
@@ -10,30 +11,13 @@
 #include "game/replay/replay_mix.h"
 #include "game/system/mode_checks_and_memory.h"
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
 /* One result to enter in the records: two values, each tried in two tables. */
-typedef struct Record52A088 {
-    u16 id;
-    s32 best;        /* +0x04 */
-    u32 value[2];    /* +0x08 */
-    s32 kindB[2];    /* +0x10 */
-    s32 kindA[2];    /* +0x18 */
-    s32 index[2];    /* +0x20 */
-} Record52A088;
 
 #pragma cplusplus on
-class Tgt53BA2C {
-public:
-    u8 run();
-};
 typedef u8 (Tgt53BA2C::*Ptmf53BA2C)();
-class Tgt52B510 {
-public:
-    void run();
-};
 typedef void (Tgt52B510::*Ptmf52B510)();
 struct Row52B510 { Ptmf52B510 fn; };
 extern void *gReplayCameraSteps[];
@@ -44,7 +28,6 @@ struct Obj52B510 : Tgt52B510 {
     s32 idx;
 };
 extern "C" void *gStadium;
-struct Pos527B60 { f32 v[4][2]; };
 static inline void copyPos527B60(Pos527B60 &dst, const Pos527B60 &src) {
     dst = src;
 }
@@ -137,9 +120,6 @@ extern "C" {
 
 extern void *gRecordWatch[];
 #pragma cplusplus on
-struct Base528884 {
-    ~Base528884() {}
-};
 struct Single528884 : Base528884 {
     ~Single528884() {}
     static void operator delete(void *p) {

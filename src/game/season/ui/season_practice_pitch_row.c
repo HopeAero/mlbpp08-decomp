@@ -1,5 +1,8 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -12,32 +15,15 @@
 #include "game/ui/scroll_window.h"
 #include "game/match/at_bat/broken_bat.h"
 #include "game/ui/batter_grade_row.h"
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-  #pragma cplusplus reset
 extern void *NumberTextHolder_Access(void *);
 #pragma cplusplus on
-class Obj6A041C {
-public:
-    int pad;
-};
 typedef void (Obj6A041C::*Obj6A041CFn)();
 #pragma cplusplus reset
 extern void *SeasonPracticeArrowHolder_Destroy(void *, int);
 #pragma cplusplus on
-class Obj6A0A98 {
-public:
-    u8 pad0[0x38];
-    int state;
-};
 typedef void (Obj6A0A98::*Obj6A0A98Fn)();
 #pragma cplusplus reset
 #pragma cplusplus on
-class Obj6A1254 {
-public:
-    u8 pad0[0x200];
-    int state;
-};
 typedef void (Obj6A1254::*Obj6A1254Fn)();
 extern "C" void Pane_Draw(void *);
 #pragma cplusplus reset
@@ -46,12 +32,6 @@ extern void *WindowHolder_Access(void *);
 extern void Window_AddPicture(void *, void *, u32, void *, u32);
 
 #pragma cplusplus on
-class Obj6A597C {
-public:
-    u8 pad0[4];
-    u8 m4[0xF0];
-    u16 mF4;
-};
 typedef s32 (Obj6A597C::*Obj6A597CFn)();
 #pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
@@ -161,7 +141,6 @@ struct Vec6A5D78 { f32 v[4]; } __attribute__((aligned(16)));
 
 s32 SeasonPracticeScene_GetMen(void *);
 #pragma cplusplus  on
-class V6A71B0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
@@ -198,12 +177,6 @@ extern void *lbl_1_data_1605C0[];
 extern void SeasonPracticeArrowHolder_Init(int *, int);
 
 #pragma cplusplus on
-class Unk6A8774 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 extern "C" Unk6A8774 *SeasonPracticeArrowHolder_Access(void *);
 #pragma dont_inline on
 

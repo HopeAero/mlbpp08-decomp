@@ -1,5 +1,7 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -32,13 +34,6 @@ void Pennant_SetTitle(void *, s32, s32, s32);
 }
 #endif
 #pragma cplusplus on
-struct VDelObj75CB {
-    virtual void vf08(s32 arg);
-    virtual void vf0C();
-    virtual void vf10(s32 arg);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
 struct VObj7546B4 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -53,13 +48,6 @@ extern const f32 lbl_1_rodata_48268[];
 extern void Model_SetExpression(void *, int);
 extern s32 DressedFieldModel_AdvanceMotion(u8 *arg0, int arg1, f32 arg2);
 #pragma cplusplus on
-struct O75460C {
-    void *objs[14];
-    u8 flag38;
-    u8 pad39[0x17];
-    s32 idx50;
-    s32 unk54;
-};
 class V75458CDtor { public: virtual ~V75458CDtor(); };
 struct Row75460C { void (O75460C::*fn)(); };
 extern void *lbl_1_data_168698[];
@@ -69,7 +57,6 @@ extern "C" void CelebrationCast_Init(O75460C *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
@@ -299,8 +286,6 @@ extern "C" {
 #pragma cplusplus on
 
 class V7541D4 { public: virtual void v08(); };
-typedef struct T7541D4 { u32 a[6]; } T7541D4;
-typedef struct D7541D4 { u32 magic; u32 size; void *data; void *x; } D7541D4;
 typedef struct A7541D4 { u8 b[0x18]; } A7541D4;
 typedef struct O7541D4 { u8 b[0x40]; } O7541D4;
 typedef struct S7541D4 { void *m[6]; u8 p0[8]; O7541D4 obj[6]; A7541D4 anm[6]; D7541D4 desc[6]; } S7541D4;
@@ -879,16 +864,6 @@ int CelebrationActor_Start(void *arg0) {
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma optimize_for_size on
-struct Shade755400 { virtual void remove(); virtual void v0C(); virtual void show(s32); };
-struct Model755400 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void setFrame(f32); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void play(s32, s32, s32);
-    u8 pad4[0x1C20];
-    Shade755400 *shade;
-    u8 alive;
-};
 extern "C" void *ModelNode_Init(void *);
 extern "C" void ModelNode_SetModel(void *, void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);

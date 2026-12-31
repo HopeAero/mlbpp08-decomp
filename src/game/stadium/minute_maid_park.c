@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/stadium/types.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
 #include "engine/system/scene.h"
@@ -18,19 +19,6 @@
 #include "game/stadium/particle_emitter.h"
 
 #pragma cplusplus on
-struct VObj10 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
-struct V702380 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64(s32, s32);
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C();
-};
 struct V6FD964 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -63,7 +51,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 extern u32 __ptmf_null[4];
 
 extern u8 *gMatch;
-typedef struct { f32 x, y, z, w; } Q6FBA00;
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -88,9 +75,7 @@ typedef struct {
     Q6FBA00 trainStarts[2];
 } O6FDBDC;
 extern void Stadium_SetAtBatView(void *);
-typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
-typedef struct { u32 x, y, z; } Vec3u_6F61B0;
 extern f32 PlayCamera_GetDistance(void *);
 extern void PlayCamera_Approach(void *, f32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
@@ -141,16 +126,6 @@ extern void FileList_AddFile(void *, s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-class O6FBC80 {
-public:
-    virtual void f08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void f18();
-    u8 pad[0x5C];
-    f32 col[4];
-};
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void F08_6FBC80(O6FBC80 *o) { o->f08(); }
@@ -185,7 +160,6 @@ static inline s32 fn_1_6FCECC_init(u8 *p) {
 
 #pragma cplusplus on
 #pragma dont_inline off
-typedef struct C6FC8C8 { f32 x, y, z, w; } C6FC8C8;
 static inline void Set6FC8C8(C6FC8C8 *s, f64 x, f64 y, f64 z, f64 w) {
     s->x = x;
     s->y = y;

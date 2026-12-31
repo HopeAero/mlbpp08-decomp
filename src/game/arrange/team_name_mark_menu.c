@@ -1,5 +1,6 @@
 /* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -44,7 +45,6 @@ public:
 extern void *HelpBox_New(void *, s32, s32);
 
 #pragma cplusplus on
-class VObjDel4A8B4 { public: virtual void v08(s32); };
 class VObj4D280 : public VObjDel4A8B4 {
 public:
     virtual void v0C(); virtual void v10(); virtual void v14();
@@ -164,7 +164,6 @@ void CursorFrame_SetSize(void *, f32, f32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct D4B934 { virtual ~D4B934(); };
 #define DEL(o) if (*(D4B934 **)(self + o) != 0) { delete *(D4B934 **)(self + o); *(D4B934 **)(self + o) = 0; }
 
 #undef DEL

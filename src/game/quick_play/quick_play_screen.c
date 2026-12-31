@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -73,38 +74,9 @@ u8 fn_1_5097C4(u8 *);
 #endif
 
 #pragma cplusplus on
-struct V4F0F40 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44(void *);
-};
 extern "C" {
 }
 #pragma cplusplus reset
-#pragma cplusplus on
-class VArg4F9190 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-#pragma cplusplus reset
-typedef struct {
-    u8 pad0[0x1A];
-    u8 unk1A;
-    u8 pad1[0x25];
-    u8 unk40;
-    u8 pad2[3];
-    s16 unk44;
-} Bss_EAD8;
 extern Bss_EAD8 *gMiniMatch;
 typedef struct { u8 pad[0x1BB]; u8 unk1BB; u8 unk1BC; u8 unk1BD; } Bss_EAD8b;
 extern s32 Match_IsLifeMode(void);
@@ -123,10 +95,6 @@ public:
 struct Obj50ECAC { u8 pad[0x260]; void (Obj50ECAC::*m260)(); };
 extern "C" void QuickPlayScreen_Update(Obj50ECAC *self);
 #pragma cplusplus reset
-typedef struct {
-    u8 *cont;
-    u32 idx;
-} Q4E4CFC_It;
 static inline int Q4E4CFC_AtEnd(const Q4E4CFC_It *it, u8 *cont, u32 size) {
     return it->cont == cont && it->idx == size;
 }
@@ -153,13 +121,6 @@ extern u8 *gMatch;
 extern void QuickPlayScreen_RefreshResult(void *);
 extern int Match_IsSuccessMode(void);
 extern void *PlayerTable_GetById(u16);
-#pragma cplusplus on
-class VCls5097CC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-class VObj502128 {
-public:
-    virtual ~VObj502128();
-};
-#pragma cplusplus reset
 extern void QuickPlay_CopyView(void);
 extern u8 *gGameState;
 extern s32 fn_1_233064(void *, s32, void *, void *);
@@ -200,14 +161,6 @@ static inline void initLayer507160(void **slot, void **parent) {
     }
 }
 extern void *SlideGroup_Create(void *);
-#pragma cplusplus on
-class V4FDA24 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -229,7 +182,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-
 #pragma dont_inline on
 
 #pragma use_lmw_stmw on
@@ -245,7 +197,6 @@ extern __declspec(section ".data") u32 gLifeStats;
 
 extern void *Player_GetTeam(void *);
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -257,7 +208,6 @@ extern void *Player_GetTeam(void *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -299,7 +249,6 @@ extern "C" u8 gQuickPlaySpeed;
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma optimize_for_size on
 
@@ -344,9 +293,6 @@ extern s32 Match_IsSeasonMode(void);
 #pragma cplusplus reset
 
 /* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
-typedef struct Entry4E2724 {
-    u8 pad00[0xE4];
-} Entry4E2724;
 
 #pragma dont_inline on
 
@@ -483,7 +429,6 @@ typedef struct NumberLayout4EA854 {
     u8 decimals;
 } NumberLayout4EA854;
 
-
 #pragma cplusplus on
 
 #pragma use_lmw_stmw on
@@ -507,7 +452,6 @@ typedef struct NumberLayout4EA854 {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma inline_depth (8)
@@ -595,7 +539,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 
 #pragma cplusplus reset
 
-
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsDataPressed(void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
@@ -630,7 +573,6 @@ extern s32 Input_IsAcceptPressed(s32);
 #pragma cplusplus reset
 
 #define C780(a, b) ((void (*)(void *, s32, s32, s32))TeamPicker_AddTeam)(*(void **)(o + 0x2C00), a, b, ((s32 (*)(s32))Team_GetByListPlace)(i))
-
 
 #pragma dont_inline off
 #pragma optimize_for_size on
@@ -2349,7 +2291,6 @@ extern "C" void *QuickLifeTurn_New(void *obj);
 extern "C" void QuickLifeTurn_Refresh(void);
 extern void *lbl_1_data_143AF8[];
 
-
 /* Quick play screen of MLB Life: brings in the plate that says the own player has to act. */
 extern "C" void QuickPlayScreen_OpenLifeTurn(u8 *arg0) {
     Hud_5065C8 *self = (Hud_5065C8 *)arg0;
@@ -2409,12 +2350,10 @@ void QuickPlayScreen_StartFade(void) {
     Fade_StartCover();
 }
 #pragma cplusplus on
-struct V50A760 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma dont_inline off
 static inline void V50(void *p, s32 v) { ((V50A760 *)p)->vf10(v); }
 #pragma cplusplus reset
 typedef struct { u8 pad0[0x80]; struct V50A760 *a; struct V50A760 *b; } S50A760;
-typedef struct { u8 pad0[0x1FE]; u8 x1FE; u8 pad1[0x208 - 0x1FF]; f32 x208; f32 x20C; f32 x210; } G50A760;
 #define G50 ((G50A760 *)gMiniMatch)
 /* Draws the ball of the small field and its shadow. */
 void QuickPlayScreen_DrawBall(void *arg0) {
@@ -2452,7 +2391,6 @@ extern "C" void fn_1_5108D8(u8 *arg0, f32 a, f32 b);
 extern "C" void MiniMan_SetPos(u8 *arg0, f32 a, f32 b);
 extern "C" void MiniMan_SetVisible(void *, s32);
 extern "C" void MiniMan_UpdateMark(void *);
-typedef struct { u8 b[0x70]; } R50A8;
 #define EN (((R50A8 *)gMiniMatch)[i].b)
 typedef struct { u8 pad[0x1D0]; void *arr[4]; } S50A8;
 /* Draws the nine fielders of the small field. */
@@ -2508,7 +2446,6 @@ extern "C" void QuickPlayScreen_DrawFielders(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void QuickPlayScreen_MarkRunners(u8 *arg0);
-typedef struct { u8 b[0x70]; } R50AA;
 #define PLAYER_50AA (((R50AA *)gMiniMatch)[i].b)
 typedef struct { u8 pad[0x1C0]; void *arr[4]; } S50AA;
 /* Draws the batter and the runners of the small field. */
@@ -2591,7 +2528,6 @@ void QuickPlayScreen_MarkRunners(u8 *arg0) {
 }
 #pragma ppc_iro_level 2
 #pragma cplusplus on
-struct V50ADEC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma dont_inline off
 static inline void C50A(void *p, s32 v) { ((V50ADEC *)p)->vf10(v); }
 #pragma cplusplus reset
@@ -3475,7 +3411,6 @@ void QuickPlayScreen_HideRunsFlip(u8 *arg0) {
     }
 }
 
-
 /* Notes the runs that have already been shown. */
 void QuickPlayScreen_NoteRuns(void) {
     ((Bss_EAD8b *)gMiniMatch)->unk1BC = *(u8 *)(*(u8 **)(gMatch + 0x19EF8) + 0x803);
@@ -3772,8 +3707,6 @@ void QuickPlayScreen_SetSmallStopButton(u8 *arg0, s32 arg1) {
     }
 }
 #pragma cplusplus on
-struct V50DE { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct S50DE { u8 pad0[0x74]; V50DE *obj[0x40]; };
 #define V(i) (((S50DE *)o)->obj[i])
 /* Shows or hides the help of the orders as the user has left it. */
 extern "C" void QuickPlayScreen_ShowOrderHelp(u8 *o) {

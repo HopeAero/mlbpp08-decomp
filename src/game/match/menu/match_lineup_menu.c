@@ -1,5 +1,6 @@
 /* Functions from 0x0025AF94 to 0x0025E190 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -94,10 +95,6 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class VDel25BB70 {
-public:
-    virtual void vf08(s32);
-};
 struct Pair25BB70 {
     VDel25BB70 *a;
     VDel25BB70 *b;
@@ -143,14 +140,12 @@ s32 fn_1_1CBA58(void);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus  on
-struct O25B288 { virtual void v0(); virtual void v1(); virtual void f10(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void va(); virtual void vb(); virtual s32 f38(); virtual void vd(); virtual void ve(); virtual void f44(f32); };
 static inline void A25B288(void *o, s32 n) { ((O25B288 *)o)->f10(n); }
 static inline s32 B25B288(void *o) { return ((O25B288 *)o)->f38(); }
 static inline void C25B288(void *o, f32 n) { ((O25B288 *)o)->f44(n); }
 #pragma cplusplus off
 typedef struct V25B288 { f32 x, y, z, w; } V25B288 __attribute__((aligned(16)));
 typedef struct M25B288 { f32 m[12]; } M25B288 __attribute__((aligned(16)));
-typedef struct { f32 at[4]; } T025B288;
 typedef T025B288 T25B288 __attribute__((aligned(16)));
 #define V0(n, a) ((void (*)(void *))n)(a)
 #define V1(n, a, b) ((void (*)(void *, s32))n)(a, b)

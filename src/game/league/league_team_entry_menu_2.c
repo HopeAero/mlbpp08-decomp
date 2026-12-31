@@ -1,5 +1,7 @@
 /* Functions from 0x003AE400 to 0x003B31E8 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/league/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -27,9 +29,6 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/edit/looks_editor.h"
 #include "game/menu/boot_scene.h"
-#pragma cplusplus on
-struct VDel5557D4 { virtual void vf08(int); };
-#pragma cplusplus reset
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
@@ -53,70 +52,25 @@ struct VObjC0 {
 #pragma cplusplus reset
 #pragma cplusplus on
 class Obj3B1038 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
-class Obj3B2784 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(void *, s32); };
-class V3B0E1C { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
 #pragma cplusplus reset
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern s32 lbl_1_data_12CE9C;
 extern unsigned int Node_IsVisible(void *);
 void LeagueTeamEntryMenu_RefreshCursor(void *);
-#pragma cplusplus on
-struct Obj3B00C0 { virtual void v08(); virtual void v0C(); virtual void v10(int); };
-#pragma cplusplus reset
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
 extern s32 Pane_SetPos();
 #pragma cplusplus on
 class Obj391;
-class Obj391 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(s32); virtual void vfBC(); virtual void vfC0(s32, s32); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
 #pragma cplusplus reset
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
-class Obj38C4D4 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual s32 vfB8(s32); virtual s32 vfBC();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct Obj38DEEC {
-    char pad[0x2ba4];
-    void (Obj38DEEC::*pmf)();
-};
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void *fn_1_CD830(void *, s32);
-#pragma cplusplus on
-class Obj3A09 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
-#pragma cplusplus reset
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern __declspec(section ".data") u32 gSavedTeams;
 extern __declspec(section ".data") u32 gSavedTeamSize[2];
@@ -425,7 +379,6 @@ extern void Screen_GoToNextScene(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class D397EEC { public: virtual ~D397EEC(); };
 #define DEL397EEC(p) if (p) { delete p; p = 0; }
 #define LOOP397EEC(n, base) { s32 i; s32 off; for (i = 0, off = 0; i < n; i++, off += 4) { DEL397EEC(*(D397EEC **)((u8 *)self + off + base)); } }
 #define LOOPB397EEC(n, base) { s32 off; s32 i; for (i = 0, off = 0; i < n; i++, off += 4) { DEL397EEC(*(D397EEC **)((u8 *)self + off + base)); } }
@@ -700,7 +653,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(s32 f); };
 #define SH3A9D4C(off, f) (*(V3A9D4C **)(self + (off)))->show(f)
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -803,7 +755,6 @@ void *LeagueTeamEntryMenu_New(void *arg0) {
 }
 
 #pragma cplusplus on
-struct VObjDel3AF7D0 { virtual void v08(s32); };
 extern "C" void LeagueTeamEntryMenu_Release(void *arg0) {
     u8 *self = (u8 *)arg0;
     VObjDel3AF7D0 *p;
@@ -872,9 +823,6 @@ void LeagueTeamEntryMenu_RequestFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-#pragma cplusplus on
-class V3AFA68 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-#pragma cplusplus reset
 extern void LeagueTeamEntryMenu_UpdateInput();
 extern void LeagueTeamEntryMenu_PlaceCursor(void *);
 extern void LeagueTeamEntryMenu_ClearTeams(void *);

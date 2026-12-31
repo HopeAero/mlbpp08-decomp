@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -19,29 +20,16 @@
 #include "game/match/announcer.h"
 #include "game/match/field_scene.h"
 
-typedef struct { s32 a, b, c; } Src302304;
-typedef struct { s32 a, b, c, pad; } Dst302304;
 static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
     dst->a = src->a;
     dst->b = src->b;
     dst->c = src->c;
 }
 #pragma cplusplus on
-struct Base302304 {};
 typedef void (Base302304::*BaseFn302304)();
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 #pragma cplusplus on
-struct VObj2F4F00 {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual u8 *v20();
-};
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
@@ -49,7 +37,6 @@ extern double atan2(double, double);
 
 extern void FileList_AddFile(void *, int);
 #pragma cplusplus on
-struct Pm31F530 { };
 class Cam3232C4;
 typedef void (Cam3232C4::*Cam3232C4Fn)();
 class Cam3232C4 {
@@ -62,8 +49,6 @@ public:
 typedef int (Pm31F530::*Pmf31F530)();
 #pragma cplusplus reset
 #pragma cplusplus reset
-typedef struct { s32 a, b, c; } V12D;
-typedef struct { s32 a, b, c, d; } V16D;
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16A;
 static inline void Copy124278(V12D *d, V12D *s) {
     s32 a = s->a, b = s->b, c = s->c;
@@ -77,17 +62,12 @@ static inline void Set2F8534(V16D *d, V12D v) {
     d->c = v.c;
 }
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
-typedef struct { s32 d, v; void (*fn)(); } Pmf12;
 static inline void V16D_set(V16D *d, const V12D *s) {
     d->a = s->a;
     d->b = s->b;
     d->c = s->c;
 }
 #pragma cplusplus on
-struct Cls302040 {
-    void f0(); void f1(); void f2(); void f3();
-    void f4(); void f5(); void f6(); void f7();
-};
 typedef void (Cls302040::*Pmf302040)();
 #pragma push
 #pragma always_inline on
@@ -311,7 +291,6 @@ extern void* gMatchEndScene[];
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct V2F4FCC { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual s32 v20(); };
 inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 #pragma cplusplus reset
 
@@ -604,7 +583,6 @@ extern u8 *gAtBat;
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Obj3032BC { void m0(); void m1(); void m2(); void m3(); void m4(); };
 typedef void (Obj3032BC::*Pmf3032BC)();
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
@@ -756,7 +734,6 @@ extern "C" {
 #pragma optimize_for_size reset
 
 #pragma cplusplus on
-struct Base30C208 {};
 typedef void (Base30C208::*BaseFn30C208)();
 #pragma cplusplus reset
 
@@ -810,38 +787,9 @@ typedef void (Base30C208::*BaseFn30C208)();
 
 #pragma use_lmw_stmw reset
 
-typedef struct {
-    u8 pad0[0x4C];
-    u16 rating;
-    u8 pad4E[3];
-    u8 unk51;
-    u8 pad52[0x10];
-    u8 position;
-    u8 pad63[0x19];
-    u8 pitcher[4];
-} SortPlayer;
 
-typedef struct {
-    u8 slot;
-    u8 player;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-} SortEntry;
 
-typedef struct {
-    u8 pad0[0x5C];
-    u32 unk5C_0 : 22;
-    u32 position : 4;
-    u32 unk5C_26 : 6;
-} SortInfo;
 
-typedef struct {
-    void *unk0;
-    SortInfo *info;
-    SortPlayer *player;
-} SortSlot;
 
 static inline u32 IsSortSlotUsed(const SortSlot *slot) {
     return slot->unk0 != 0 && slot->info != 0;
@@ -928,18 +876,6 @@ extern "C" void *gStadium;
 
 extern void *gField;
 
-typedef struct {
-    void *a;
-    void *b;
-} ResPair31A354;
-typedef struct {
-    void **vtbl;
-    u8 pad4[0x34];
-    void *obj38;
-    u8 flag3C;
-    u8 pad3D[0xA3];
-    ResPair31A354 res[7]; /* 0xE0 */
-} ResObj31A354;
 static inline void SetResA31A354(ResObj31A354 *self, u32 i, void *res) {
     self->res[i].a = res;
 }

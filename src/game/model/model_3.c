@@ -1,5 +1,7 @@
 /* Functions from 0x0016FAE0 to 0x00170878 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/model/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/file/file_data.h"
@@ -30,38 +32,10 @@ extern void Model_SetShadowMode(void *, s32);
 extern "C" void Model_SetRoleAndGear(void *, int);
 #pragma cplusplus reset
 #pragma cplusplus on
-struct VObj16683C {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
 struct VObj1703A4 {
     virtual void vf08();
     virtual void vf0C();
     virtual void vf10();
-};
-struct VObj1705D8 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44(f32);
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50(int);
 };
 extern "C" void Node3D_SetChanged(void *, int);
 extern "C" void ModelNode_SetModel(void *, void *);
@@ -330,24 +304,6 @@ void BatModel_Update(u8 *arg0) {
     Node_Draw(arg0);
 }
 #pragma cplusplus on
-class BatPart {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void show(s32);
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void setModel(s32, s32);
-};
 class Dropped16FC48 {
 public:
     virtual void drop();

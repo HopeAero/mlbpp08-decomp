@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/hud/types.h"
 #include "engine/system/engine.h"
 #include "game/menu/boot_scene.h"
 #include "game/mii/mii.h"
@@ -89,7 +90,6 @@ extern s32 Match_IsHomeRunMode(void);
 extern void FileLoader_Release(void *, s32);
 
 #pragma cplusplus on
-class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
 
 #pragma cplusplus reset
@@ -671,7 +671,6 @@ void QuickPlay_ListTeamFiles(void) {
 #pragma inline_depth(8)
 #pragma dont_inline off
 #pragma cplusplus on
-struct EdgePoint { f32 x, y, z, w; };
 struct EdgeSpot { EdgePoint at; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 

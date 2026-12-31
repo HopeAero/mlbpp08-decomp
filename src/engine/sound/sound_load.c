@@ -1,5 +1,6 @@
 /* Functions from 0x8002BB5C to 0x80041738, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/types.h"
 #include "engine/file/disc_queue.h"
 #include "engine/sound/sound_director.h"
 #include "engine/sound/sound_heap.h"
@@ -46,12 +47,6 @@ extern volatile s32 gSoundLoadBusy;
 extern s32 gSoundModeRequests[8];
 extern s32 gSoundModeRequestArgs[8];
 
-typedef struct WaveHeader WaveHeader;
-typedef struct WaveHeaders {
-    u16 count;
-    u8 unk2[2];
-    WaveHeader *waves;
-} WaveHeaders;
 extern WaveHeaders lbl_8023F760[180];
 typedef struct SndSeqEntry { s16 kind; s16 id; s32 ptr; s32 offset; s32 size; } SndSeqEntry;
 extern SndSeqEntry lbl_8023EC20[0xB4];
@@ -59,16 +54,11 @@ extern u8 lbl_8023EC10[];
 extern void *lbl_8031AD5C;
 extern void *lbl_8031AD60;
 /* Voice bank pieces: start pointer and byte size. */
-typedef struct VoicePiece {
-    u8 *ptr;
-    s32 size;
-} VoicePiece;
 extern VoicePiece lbl_802418B8[16];
 extern u8 lbl_8023E940[];
 extern u8 gRemoteSpeakerAlarm[];
 
 /* code is where the channel reads its sequence; it moves while the sound plays. */
-typedef struct Obj80030470 { u8 pad0[8]; s32 id; u8 padC[0x18]; u8 *volatile code; } Obj80030470;
 extern u8 gSoundHeapBuffer[];
 
 extern s32 gSoundPaused, gSoundTempoBoost, gSoundTempoStep;
@@ -292,7 +282,6 @@ typedef struct SndSeqLoad {
 } SndSeqLoad;
 /* Entry of the sequence table. */
 struct VoiceSlot { void *ptr; s32 count; };
-typedef struct KssSecTable { u16 *sectors; s32 count; s32 pad; } KssSecTable;
 typedef struct DurTable { s16 *ms; s32 count; } DurTable;
 
 /* Work data of this file, one after another in memory. */
@@ -423,13 +412,6 @@ void SoundFile_MakePath(char *arg0, char *arg1, s32 arg2) {
 #pragma auto_inline reset
 
 /* Voice bank descriptor: docs ingenieria-inversa.md, stride 0x14. */
-typedef struct VoiceBankDesc {
-    char* name;
-    s32 offset;
-    s32 size;
-    s32 entrynum;
-    s32 flags;
-} VoiceBankDesc;
 
 static inline void VoicePath(char *buf, char *name, s32 alt) {
     s32 len;
@@ -544,15 +526,6 @@ static inline s32 VoiceBankOffset(VoiceBankDesc *table, s32 i) {
 }
 
 /* Voice work area at gSoundDir: two base directories, then bank slots and tables. */
-typedef struct VoiceWork {
-    char dir0[0xC0];
-    char dir1[0xC0];
-    struct {
-        void *ptr;
-        s32 count;
-    } slot[4];
-    s32 data[4][0x20];
-} VoiceWork;
 
 static inline void VoiceWorkPath(VoiceWork *w, char *buf, char *name, s32 alt) {
     if (name == NULL) {

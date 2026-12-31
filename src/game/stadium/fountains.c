@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/stadium/types.h"
 #include "engine/gfx/texture_scroll.h"
 #include "game/stadium/comerica_park.h"
 #include "game/stadium/fountains.h"
@@ -59,7 +60,6 @@ static inline void fn_1_6FBB60_release(s32 *slot) {
 
 #pragma fp_contract reset
 
-typedef struct { u8 pad0[0x11]; u8 x11; u8 x12; u8 x13; u8 x14; u8 x15; } G_6FAD94;
 #define G6F (*(G_6FAD94 **)&gMatch)
 
 #pragma dont_inline on
@@ -80,16 +80,6 @@ typedef struct { u8 pad0[0x11]; u8 x11; u8 x12; u8 x13; u8 x14; u8 x15; } G_6FAD
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-class O6FBC80 {
-public:
-    virtual void f08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void f18();
-    u8 pad[0x5C];
-    f32 col[4];
-};
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void F08_6FBC80(O6FBC80 *o) { o->f08(); }

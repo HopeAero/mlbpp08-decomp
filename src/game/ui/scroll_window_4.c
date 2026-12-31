@@ -1,5 +1,7 @@
 /* Functions from 0x00545BF4 to 0x00547E0C of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/ui/types.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "game/league/league_team_menus.h"
@@ -23,19 +25,9 @@ void ScrollList_IsCursorVisible(void *arg0);
 void ScrollRangeEntry_Copy(s32 *arg0, const s32 *arg1);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-class VtObj_1_5449E8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual int vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual int vf54(int);
-    virtual void vf58();
-};
 typedef void (VtObj_1_5449E8::*PMF_1_5449E8)();
 extern "C" void ScrollList_Update(void *);
 extern "C" s32 ScrollList_NeedsRefresh(void *);
-class VtObj547988 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void *vf4C(); };
 #pragma cplusplus reset
 extern void ScrollList_SetScrollArrows(void *, s32);
 void ListCursor_SetCount(void *, s32);
@@ -46,28 +38,6 @@ extern void Pane_SetPos(void *, void *);
 extern void Vec_Add(void *, void *, void *);
 extern const f32 lbl_1_rodata_36F68;
 #pragma cplusplus on
-class Unk546C10 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual int vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50(void *, int);
-};
 extern "C" int ScrollList_IsScrollingFlagSet(void *);
 extern "C" int ScrollList_JustFinishedScroll(void *);
 extern "C" void ScrollListBase_SetActive(void *);
@@ -205,17 +175,6 @@ extern "C" void ScrollList_SelectLast(void *arg0);
 extern void fn_1_546FE4(void *arg0);
 extern int ScrollList_GetMovedFlag(void *arg0);
 
-typedef struct Bits_1_8AC {
-    u8 a80 : 1; u8 a40 : 1; u8 a20 : 1; u8 a10 : 1; u8 a08 : 1; u8 a04 : 1; u8 a02 : 1; u8 a01 : 1;
-    u8 b80 : 1; u8 b40 : 1; u8 b20 : 1; u8 b10 : 1; u8 b08 : 1; u8 b04 : 1; u8 b02 : 1; u8 b01 : 1;
-    u8 c80 : 1; u8 c40 : 1; u8 c20 : 1; u8 c10 : 1; u8 c0F : 4;
-} Bits_1_8AC;
-typedef struct ListOwner545930 {
-    u8 pad0[0xAC];
-    s32 unkAC[2];
-    u8 padB4[0x7F8];
-    Bits_1_8AC flags;
-} ListOwner545930;
 void *ScrollRangeList_Create(void *);
 
 void *ScrollListBase_GetSlide(void *);
@@ -881,7 +840,6 @@ extern "C" int ScrollList_IsCrossAxisSame(void *arg0, s32 arg1);
 extern "C" s32 ScrollListBase_GetCrossPos(void *arg0);
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
-class V547050 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual s32 vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); virtual s32 vf30(); virtual void vf34(); virtual s32 vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(s32); };
 struct C547050 { u8 b0 : 1, b1 : 1, y : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct S547050 { u8 p0[0x1E4]; s32 m1e4; u8 p1[0x884 - 0x1E8]; V547050 *p884; u8 p2[0x8A0 - 0x888]; s32 m8a0, m8a4, m8a8; C547050 c, d, e; };
 extern "C" { void ScrollListBase_MovePrevLine(void *); void ScrollListBase_MovePrevCross(void *); void ScrollListBase_MoveNextCross(void *); void ScrollListBase_MoveNextLine(void *); s32 ScrollListBase_MapDirection(u8 *, s32); s32 ScrollListBase_IsInputBlocked(u8 *); s32 Input_IsHeld(void *, s32); s32 Input_IsPressed(void *, s32); s32 Input_IsRepeating(void *, s32); }

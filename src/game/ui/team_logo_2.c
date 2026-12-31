@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -178,22 +179,6 @@ typedef struct TextSprite {
 
 #pragma ppc_iro_level reset
 
-#pragma cplusplus on
-struct Fn23C1CCObj {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(void *, s32); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(s32, s32); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C();
-    u8 pad[0xE4];
-    s32 unkE8;
-    s32 unkEC;
-    u8 unkF0;
-};
-#pragma cplusplus reset
-
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -224,7 +209,6 @@ struct Fn23C1CCObj {
 #pragma opt_propagation reset
 
 #pragma dont_inline reset
-
 
 /* Prepares a text with the big or the small letters of team names. */
 void *NameText_Create(void *arg0, s32 arg1) {

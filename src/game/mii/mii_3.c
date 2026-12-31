@@ -1,5 +1,7 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/mii/types.h"
 #include "engine/memory.h"
 #include "engine/file/file_data.h"
 #include "engine/model/texture_set.h"
@@ -252,8 +254,6 @@ extern void *MiiSlot_Destroy(void *, int);
 struct DemoDC44C;
 typedef void (DemoDC44C::*DemoMethodDC44C)();
 #pragma cplusplus off
-typedef struct { s32 a, b; void (*run)(); } MethodDC44C;
-typedef struct { MethodDC44C method; const char *name; } StepDC44C;
 #pragma cplusplus reset
 /* An object that runs lists of steps inside other lists (up to three levels). */
 struct DemoDC44C {
@@ -364,13 +364,6 @@ s32 MiiSlot_MakeHead(u8 *arg0) {
     return RFLInitCharModel(arg0 + 8, *(s32 *)(arg0 + 0x90), *(s32 *)(arg0 + 0x94), *(u16 *)(arg0 + 0x98), *(s32 *)(arg0 + 0xa4), *(s32 *)(arg0 + 0x9c), *(s32 *)(arg0 + 0xa0)) == 0;
 }
 
-typedef struct DB954Args {
-    s16 a;
-    s16 b;
-    s32 c;
-    u8 d[4];
-    s32 e;
-} DB954Args;
 
 static inline void DB954ArgsInit(DB954Args *args, s32 width, s32 height) {
     args->a = width;

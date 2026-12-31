@@ -1,5 +1,6 @@
 /* Functions from 0x00251F60 to 0x002579D0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -42,41 +43,6 @@ void *LineupColumn_GetPlate(void *, s32);
 s32 PitchingSubMenu_CountScrolledRelievers(void *);
 extern void *lbl_1_data_64D48[];
 u8 *Match_GetChangeState(void);
-
-#pragma cplusplus on
-class VObj251F60 {
-public:
-    virtual void v08(s32); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
-    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
-    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
-    virtual void vB8(); virtual void vBC(); virtual void vC0(s32, s32); virtual void vC4();
-    virtual void vC8(); virtual void vCC(); virtual void vD0(); virtual void vD4();
-    virtual void vD8(); virtual void vDC(); virtual void vE0(); virtual void vE4();
-    virtual void vE8(); virtual void vEC(); virtual void vF0(); virtual void vF4();
-    virtual void vF8(); virtual void vFC(); virtual s32 v100(); virtual void v104();
-    virtual void v108(); virtual void v10C(); virtual void v110(); virtual void v114();
-    virtual void v118(); virtual s32 v11C(); virtual s32 v120(u8, u8);
-    virtual void v124(); virtual s32 v128(s32); virtual void v12C(); virtual void v130(); virtual s32 v134(); virtual s32 v138();
-    virtual void v13C(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14C();
-};
-class VObj252698 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual s32 v14(s32);
-    virtual void v18(); virtual void v1C(s32);
-};
-class VObj2543C8 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32);
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
 struct Obj256F9C_Sub {
@@ -160,7 +126,6 @@ void *Match_GetRowPlayer(void *, u8);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 
 extern "C" void *Match_MakeRowDisplayPlayer(void *, void *);
@@ -175,8 +140,6 @@ extern "C" void *PlayerPlate_New(void *, s32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus  on
-struct O2539B8 { virtual void v0(); virtual void v1(); virtual void v2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void va(); virtual void vb(); virtual void vc(); virtual void vd(); virtual void ve(s32); };
-struct A2539B8 { virtual void v0(); virtual void v1(); virtual void v2(); virtual O2539B8 *v3(s32); virtual void v4(); virtual void v5(s32); };
 static inline void A5_2539B8(void *a, s32 n) { ((A2539B8 *)a)->v5(n); }
 static inline void *A3_2539B8(void *a, s32 n) { return ((A2539B8 *)a)->v3(n); }
 static inline void O2_2539B8(void *o, s32 n) { ((O2539B8 *)o)->v2(n); }

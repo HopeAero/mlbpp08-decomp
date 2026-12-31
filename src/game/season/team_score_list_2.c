@@ -1,19 +1,13 @@
 /* Functions from 0x005BB9C8 to 0x005BE6D0 of ovl_main. */
 #include "common.h"
+#include "game/season/types.h"
 #include "unk8003E330.h"
 #include "game/season/team_score_list.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
-typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 #pragma cplusplus on
 struct Unk5C2F8C;
 typedef int (Unk5C2F8C::*Unk5C2F8CFn)();
-struct Unk5C2F8C {
-    s32 unk0;
-    Unk5C2F8C_Hdr *unk4;
-    s32 unk8;
-    s16 unkC;
-};
 #pragma cplusplus reset
 extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);

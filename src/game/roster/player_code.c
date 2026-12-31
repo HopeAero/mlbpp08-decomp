@@ -1,5 +1,6 @@
 /* Functions from 0x0007462C to 0x0007D8B0 of ovl_main. */
 #include "common.h"
+#include "game/roster/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "game/match/match_load.h"
@@ -54,12 +55,6 @@ static inline s32 Unk7D614_Side(u8 *arg0) {
     }
     return -1;
 }
-typedef struct UnkECD0Entry {
-    u16 shortName;      /* first letter; 0xFFFF = empty place */
-    u8 pad2[0x4F];
-    u8 origin;
-    u8 pad52[0x92];
-} UnkECD0Entry;
 static inline s32 UnkECD0Entry_IsValid(UnkECD0Entry *e) {
     if (e->shortName == 0xFFFF) {
         return 0;
@@ -244,95 +239,6 @@ s32 Defense_FindPresetPlace(void *arg0, s32 arg1, u8 *arg2) {
     }
     return -1;
 }
-typedef struct {
-    u32 f0_0 : 1;
-    u32 f0_1 : 1;
-    u32 f0_2 : 1;
-    u32 f0_3 : 1;
-    u32 f0_4 : 1;
-    u32 f0_5 : 1;
-    u32 f0_6 : 1;
-    u32 f0_7 : 1;
-    u32 f0_8 : 1;
-    u32 f0_9 : 1;
-    u32 f0_10 : 1;
-    u32 f0_11 : 1;
-    u32 f0_12 : 1;
-    u32 f0_13 : 1;
-    u32 f0_14 : 1;
-    u32 f0_15 : 1;
-    u32 f0_16 : 1;
-    u32 f0_17 : 1;
-    u32 f0_18 : 1;
-    u32 f0_19 : 1;
-    u32 f0_20 : 1;
-    u32 f0_21 : 1;
-    u32 f0_22 : 1;
-    u32 f0_23 : 1;
-    u32 f0_24 : 1;
-    u32 f0_25 : 1;
-    u32 f0_26 : 1;
-    u32 f0_27 : 1;
-    u32 f0_28 : 1;
-    u32 f0_29 : 1;
-    u32 f0_30 : 1;
-    u32 f0_31 : 1;
-    u32 f4_0 : 1;
-    u32 f4_1 : 1;
-    u32 f4_2 : 2;
-    u32 f4_4 : 2;
-    u32 f4_6 : 2;
-    u32 f4_8 : 2;
-    u32 f4_10 : 2;
-    u32 f4_12 : 2;
-    u32 f4_14 : 2;
-    u32 f4_16 : 2;
-    u32 f4_18 : 2;
-    u32 f4_20 : 2;
-    u32 f4_22 : 2;
-    u32 f4_24 : 2;
-    u32 f4_26 : 2;
-    u32 f4_28 : 2;
-    u32 f4_30 : 2;
-    u32 f8_0 : 2;
-    u32 f8_2 : 2;
-    u32 f8_4 : 2;
-    u32 f8_6 : 2;
-    u32 f8_8 : 1;
-    u32 f8_9 : 1;
-    u32 f8_10 : 1;
-    u32 f8_11 : 1;
-    u32 f8_12 : 1;
-    u32 f8_13 : 1;
-    u32 f8_14 : 1;
-    u32 f8_15 : 1;
-    u32 f8_16 : 1;
-    u32 f8_17 : 1;
-    u32 f8_18 : 1;
-    u32 f8_19 : 1;
-    u32 f8_20 : 1;
-    u32 f8_21 : 1;
-    u32 f8_22 : 1;
-    u32 f8_23 : 1;
-    u32 f8_24 : 1;
-    u32 f8_25 : 1;
-    u32 f8_26 : 1;
-    u32 f8_27 : 1;
-    u32 f8_28 : 2;
-    u32 f8_30 : 2;
-    u32 fC_0 : 2;
-    u32 fC_2 : 2;
-    u32 fC_4 : 2;
-    u32 fC_6 : 2;
-    u32 fC_8 : 2;
-    u32 fC_10 : 2;
-    u32 fC_12 : 2;
-    u32 fC_14 : 2;
-    u32 fC_16 : 2;
-    u32 fC_18 : 2;
-    u32 fC_20 : 4;
-    u32 : 8;
-} Bits74960;
 
 s32 Traits_HasPopularBatter(void *);
 s32 Traits_GetSwing(void *);
@@ -5112,9 +5018,6 @@ s32 Input_GetSidePort(s32 arg0) {
 
 #pragma legacy_struct_alignment on
 #pragma use_lmw_stmw on
-typedef struct { u16 v[9]; } H9_7DDD8;
-typedef struct { u16 v[13]; } H13_7DDD8;
-typedef struct { u8 v[9]; } B9_7DDD8;
 #pragma cplusplus on
 struct State7DDD8 { u32 a, b, c, d, e; State7DDD8 &operator=(const State7DDD8 &o) { u32 *t = &a; const u32 *s = &o.a; for (s32 i = 0; i < 5; i++) *t++ = *s++; return *this; } };
 typedef struct Rec7DDD8 {

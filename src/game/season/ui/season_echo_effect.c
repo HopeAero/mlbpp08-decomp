@@ -1,5 +1,8 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -12,15 +15,7 @@
 #include "game/ui/label_and_slides.h"
 #include "game/season/injuries_and_player_worth.h"
 #pragma cplusplus on
-struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
-class Cls572EA4 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18();
-    virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
-    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40();
-    virtual void vf44(); virtual void vf48(); virtual void vf4C();
-};
 extern "C" void SeasonAnimatedPicture_StartAnimation(void *);
 extern "C" void SeasonAnimatedPicture_Finish(void *);
 extern "C" f32 TimedValue_GetProgress(u8 *);
@@ -36,35 +31,12 @@ extern s32 PitchingRecord_GetOuts(void *);
 extern s32 lbl_1_data_14A7F8[2];
 extern s32 lbl_1_data_14A800[3];
 extern void (*gDerivedMatchStats[4])(void *, s32);
-typedef struct { s32 a, b, c; } Words3_5739;
 extern void *SeasonAnimatedPicture_GetPicture(void *);
 static inline void cp573174(void *dst, void *src) {
     *(Words3_5739 *)dst = *(Words3_5739 *)src;
 }
 extern s32 __cvt_fp2unsigned(f32);
 #pragma cplusplus on
-class Unk573B00 {
-public:
-    virtual void vf08();
-    virtual void vf0C(s32, f32);
-};
-class Unk573A64 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual s32 vf14();
-};
-class Unk573174A {
-public:
-    virtual void vf08(f32, f32, f32);
-};
-class Unk573174B {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 extern s32 lbl_1_data_14A80C;
 extern void *lbl_1_data_14A85C[];
 class Unk5732E4A {
@@ -72,46 +44,15 @@ public:
     virtual void vf08();
     virtual void vf0C(f32);
 };
-class Unk5732E4B {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void vf14(f32);
-    virtual void vf18(void *);
-};
 #pragma cplusplus reset
 
 extern void *lbl_1_data_14A868[];
 extern s32 SeasonAnimatedPicture_GetTimer(void *);
 #pragma cplusplus on
-class Unk53CD88 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18();
-    virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual s32 vf28();
-};
 extern "C" Unk53CD88 *SeasonAnimatedPicture_GetFader(void *);
 #pragma cplusplus reset
-typedef struct Words3_573264 { s32 a, b, c; } Words3_573264;
 extern void *lbl_1_data_14A850[];
 #pragma cplusplus on
-class Unk56093C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-class Unk56AF50 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24(void *);
-    virtual void *vf28();
-};
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 class Vt56E490Dtor {
 public:
@@ -409,7 +350,6 @@ extern u8 Condition_GetInjury();
 
 #pragma dont_inline reset
 
-typedef struct { s32 d, v; void (*fn)(); } Pmf12;
 void SeasonEchoEffect_StepIdle(void);
 void SeasonEchoEffect_StepGrowEcho(void *);
 void SeasonEchoEffect_StepStartEcho(void *);

@@ -1,5 +1,7 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -44,7 +46,7 @@ extern u32 starTex644[2] ;
 /* Picture ids (layout 0x6A0) read by CalendarEventRow_ShowMonth from one base register, each its own variable. They belong to
    another original file: there they come first in .data. */
 extern s32 lbl_1_data_155BE8[3] ;
-typedef struct CalendarEvents4 { s32 id[4]; } CalendarEvents4; /* March exhibition events 16-19 */
+ /* March exhibition events 16-19 */
 extern const u8 lbl_1_rodata_3F1A0[16];
 extern void *Season_GetCalendar(void);
 extern s32 Season_GetMonth(void *);
@@ -84,21 +86,13 @@ s32 Team_GetLeague(void *);
 s32 PlayerRanking_GetScore(void *, s32);
 u16 PlayerRanking_GetPlayer(void *, s32);
 #pragma cplusplus on
-struct VDel5557D4 { virtual void vf08(int); };
-struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidates */
-struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 vf10(void *); };   /* 0x81049DDC: +0xC age of a player id, +0x10 a number of a record (draft row; probably its age) */
+ /* the season retire candidates */
+   /* 0x81049DDC: +0xC age of a player id, +0x10 a number of a record (draft row; probably its age) */
 #pragma cplusplus reset
 extern void *memset(void *, int, unsigned long);
 extern u32 fn_1_107A00(s32, s32, s32);
 extern void *Season_GetChangeFlags(void);
-struct Bits60F0 { u32 pad : 14; u32 val : 7; u32 rest : 11; };
 struct Bits60EB { u32 pad : 10; u32 hi : 7; u32 lo : 7; u32 rest : 8; };
-typedef struct {
-    u16 a[7];
-    s32 b[7];
-    u8 c;
-    u8 d;
-} E62AF7C;
 #pragma cplusplus on
 inline void *operator new(unsigned long, void *p) { return p; }
 #pragma cplusplus reset
@@ -117,12 +111,6 @@ void *BracketLines_Destroy(void *, s32);
 extern s32 lbl_1_data_156970[3]; /* picture for values[0] above, equal to or below values[1] */
 extern s32 lbl_1_data_15697C[1];
 #pragma cplusplus on
-class Obj63999C {
-public:
-    u8 pad0[0x38];
-    int state;
-    int prevState;
-};
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern void *Roster_GetManager(void);
@@ -134,20 +122,6 @@ extern void BracketSegment_Place(void *, s32, s32);
 extern u32 lbl_1_data_156E48[2];
 extern void *lbl_1_data_155120[];
 extern void *lbl_1_data_155190[];
-#pragma cplusplus on
-struct VObj624D54 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObj625740 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObj610A34 { virtual void vf08(int); };
-#pragma cplusplus reset
 #pragma cplusplus on
 struct VObj611718 { virtual void vf08(int); };
 #pragma cplusplus reset
@@ -192,9 +166,7 @@ struct SeasonTableDesc {
 };
 struct L611_Dst { u32 pad; SeasonTableDesc desc; };
 #pragma cplusplus reset
-typedef struct L643_Ent { s32 a, b, c, d, e, f, g, h, i; } L643_Ent;
 /* The league editor's team slots: 2 leagues x 3 divisions x 7, and how they were on entering the screen. */
-typedef struct L643_Obj { char pad[0x2FD8]; L643_Ent ent[42]; L643_Ent saved[42]; } L643_Obj;
 extern const s32 lbl_1_rodata_3EEF0[];
 extern const s32 lbl_1_rodata_3EF10[];
 extern s32 Season_CalcEventDate(void *, s32, s32);
@@ -220,24 +192,6 @@ extern void PackedPlayer_SetRookie(void *, s32);
 extern void Contract_TakeYear();
 void Contract_TakeYearFromTeam(void *arg0);
 #pragma cplusplus on
-class L62EB20_Obj {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual int vf20();
-    u8 pad0[0x38];
-    s32 prev;
-    s32 state;
-    u8 pad1[0x8];
-    u8 sub[0x20];
-    u8 flag;
-    u8 clr1;
-    u8 clr2;
-};
 extern "C" void (L62EB20_Obj::*lbl_1_data_1560E0[])();
 #pragma cplusplus reset
 extern u16 gPlayerPostseasonStatsFirstId;
@@ -263,13 +217,11 @@ extern int Stats_CalcRate(int, int);
 extern int Stats_CalcRateFloat(int, int);
 extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
-typedef struct L632_Rec1C { u32 pad[7]; u32 flag:1; u32 a:4; u32 b:5; u32 c:7; u32 d:5; u32 rest:10; } L632_Rec1C;
 typedef struct L60E_Rec30 { u32 pad[12]; u32 flag:1; u32 a:4; u32 b:5; u32 c:7; u32 d:5; u32 rest:10; } L60E_Rec30;
 typedef struct L60E_Top1C { u32 pad[7]; u32 top:10; u32 rest:22; } L60E_Top1C;
 typedef struct L60E_Top30 { u32 pad[12]; u32 top:10; u32 rest:22; } L60E_Top30;
 typedef struct L60E_Lo1C { u32 pad[7]; u32 hi:24; u32 v:7; u32 lo:1; } L60E_Lo1C;
 typedef struct L60E_Lo30 { u32 pad[12]; u32 hi:24; u32 v:7; u32 lo:1; } L60E_Lo30;
-typedef struct L632_Ent { u32 p0; u32 p1; s32 v[2]; s32 pad:25; s32 sel:3; s32 rest:4; } L632_Ent;
 extern s32 Season_IsArrangePlace();
 extern L632_Ent *Postseason_GetSeriesOfYear(u8, s32);
 extern s32 Season_GetYear();
@@ -285,13 +237,6 @@ static inline void *L612A14_Init(void *p) {
 }
 void *Postseason_GetMvp(void);
 u8 *AllStar_GetMvp(void);
-#pragma cplusplus on
-struct L62E_VObj {
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 extern void *lbl_1_data_154F14[];
 extern u8 *Standings_GetLeagueRow(void *, s32);
 extern u8 *Standings_GetDivisionRow(void *, s32, s32);
@@ -310,15 +255,6 @@ void TodayParkPicture_Show(void *, s32, s32);
 void TodayParkList_Begin(void *, u32);
 s32 Schedule_GetGameTeam(void *, s32);
 void *TitleRankList_Init(void *);
-#pragma cplusplus on
-class VClsAlloc {
-public:
-    virtual void *vf08(int, int);
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void *vf14(int, int);
-};
-#pragma cplusplus reset
 extern void *lbl_1_data_154E70[];
 #include "unk8003E330.h"
 #include "pair.h"
@@ -2295,11 +2231,6 @@ void *RankEntry_Clear(void *arg0) {
 #pragma dont_inline reset
 
 /* One ranked player: id, place and value. */
-typedef struct RankEntry {
-    u16 id;
-    s32 rank;
-    s32 value;
-} RankEntry;
 extern const s32 gTitleStatIds[10];
 extern const s32 lbl_1_rodata_3EE40[2];
 RankEntry *RankEntry_Set(RankEntry *arg0, u16 id, s32 rank, s32 value) {
@@ -3534,15 +3465,6 @@ static inline void SetLevel_612178(u8 *self, s32 chara, s32 level) {
     BracketLine_SetLastStretch(*(void **)(self + FindSlot_612178(self, chara) * 4 + 0x38), level);
 }
 #pragma cplusplus on
-struct Obj612178 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20(s32);
-};
 static inline void CallVf20_612178(void *obj, s32 v) {
     ((Obj612178 *)obj)->vf20(v);
 }
@@ -3774,11 +3696,6 @@ extern "C" void *BracketPiece_New(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct L612AA0_Obj {
-    virtual void v0(int);
-    virtual void v1(int);
-    virtual void v2(int);
-};
 inline void L612AA0_Call(void *o) { ((L612AA0_Obj *)o)->v2(0); }
 #pragma cplusplus reset
 #pragma scheduling reset

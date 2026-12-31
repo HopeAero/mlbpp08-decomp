@@ -1,5 +1,7 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -17,9 +19,7 @@
 #include "game/roster/player_code.h"
 
 #pragma cplusplus on
-struct Base302304 {};
 typedef void (Base302304::*BaseFn302304)();
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 typedef struct SeqStep41D334 { SeqFn41D334 fn; s32 unkC; } SeqStep41D334;
 typedef struct SeqSm41D334 {
@@ -38,20 +38,12 @@ void MatchState_EnterPreparation();
 void MatchState_EnterInjury();
 void MatchState_EnterReplay();
 #pragma cplusplus on
-struct Pm31F530 { };
 typedef int (Pm31F530::*Pmf31F530)();
 #pragma cplusplus reset
 #pragma cplusplus reset
-typedef struct { s32 a, b, c; } V12D;
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
-typedef struct { s32 d, v; void (*fn)(); } Pmf12;
-typedef struct { Pmf12 v; const char *name; } Step16;
 extern void *ExhibitionMatchState_Create(s32);
 #pragma cplusplus on
-struct Cls302040 {
-    void f0(); void f1(); void f2(); void f3();
-    void f4(); void f5(); void f6(); void f7();
-};
 typedef void (Cls302040::*Pmf302040)();
 #pragma cplusplus reset
 void ExhibitionMatchState_SetStep(s32 *, s32);
@@ -184,11 +176,6 @@ void *Scene_GetManager(void);
 extern s8 *gGameState;
 
 #pragma cplusplus on
-class Vt2F172C {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual s32 v18(s32);
-};
 extern "C" Vt2F172C *PadManager_GetMergedPad(void *, s32);
 
 #pragma cplusplus reset
@@ -495,7 +482,6 @@ void MatchCrew_Generate(s32);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-struct Obj3032BC { void m0(); void m1(); void m2(); void m3(); void m4(); };
 typedef void (Obj3032BC::*Pmf3032BC)();
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
@@ -708,7 +694,6 @@ void ExhibitionMatchState_Setup(u8 *arg0) {
 
 extern s8 lbl_1_bss_11FC9;
 #pragma cplusplus on
-struct Base30C208 {};
 typedef void (Base30C208::*BaseFn30C208)();
 
 #pragma cplusplus reset

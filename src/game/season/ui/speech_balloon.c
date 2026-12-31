@@ -1,5 +1,6 @@
 /* Functions from 0x005A6190 to 0x005A8B7C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/pane.h"
 #include "game/roster/pitch_chart.h"
@@ -14,37 +15,12 @@ extern int lbl_1_data_14DE78[];
 extern int lbl_1_data_14DE90[];
 static const struct { int *p; int n; } lbl_1_rodata_3C578[4] = { { lbl_1_data_14DE60, 5 }, { lbl_1_data_14DE60, 5 }, { lbl_1_data_14DE78, 6 }, { lbl_1_data_14DE90, 3 } };
 #pragma cplusplus on
-struct V5A7008 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-struct Obj5A7008 {
-    char pad0[0xF4]; void *mF4; V5A7008 *mF8[4]; s32 m108;
-    void fn5A70A8();
-};
 typedef void (Obj5A7008::*Obj5A7008Fn)();
 extern void *lbl_1_data_14DEC8[];
 #pragma cplusplus reset
 extern void *lbl_1_data_14DEE0[];
 extern f32 lbl_1_data_14DEB8[4];
 extern f32 lbl_1_data_14DEB4;
-#pragma cplusplus on
-struct VObj5A6F90 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void *vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual int vf44();
-};
-#pragma cplusplus reset
 #pragma scheduling 7450
 #pragma opt_strength_reduction off
 

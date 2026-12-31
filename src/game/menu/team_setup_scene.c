@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -46,7 +47,6 @@ void *TeamSetupScene_Create(void *);
 #ifdef __cplusplus
 }
 #endif
-typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
     for (i = 0; i < 235; i++) {
@@ -68,7 +68,6 @@ typedef struct S115034 {
     u8 *tbl[3];
 } S115034;
 #pragma cplusplus on
-struct Obj115034 { int unk0; };
 typedef void (Obj115034::*Fn115034)();
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -98,11 +97,9 @@ public:
 extern void Pane_Draw(void *);
 extern void *lbl_1_data_190C8[];
 
-typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 unk30; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
 extern void __ptmf_scall(s32, void *);
 #pragma cplusplus on
-class SeqOwnerSt { public: u8 pad0; };
 typedef void (SeqOwnerSt::*SeqOwnerStFn)();
 typedef struct SeqStepSt { SeqOwnerStFn fn; s32 unkC; } SeqStepSt;
 static inline void SeqStepSt_call(void *owner, SeqStepSt *step) { (((SeqOwnerSt *)owner)->*(step->fn))(); }
@@ -199,10 +196,6 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
     if (Unk153C98_changed(a) || Unk153C98_level(a, a->index + 1) != step) return 0;
     return 1;
 }
-#pragma cplusplus on
-struct S115E10Obj { void f(); };
-struct S115E10Ent { void (S115E10Obj::*fn)(); s32 pad; };
-#pragma cplusplus reset
 typedef struct S115E10Sub { u8 pad0[0x18]; s32 unk18; } S115E10Sub;
 typedef struct S115E10 { u8 pad0[4]; void *unk4; u8 pad8[0xC]; S115E10Sub *unk14; u8 pad18[0x20]; u8 unk38; u8 pad39[3]; void *unk3C; s32 count[3]; s32 index; s32 pad50[3]; u8 *ptr[3]; } S115E10;
 static inline void S115E10_inc(S115E10 *p) {
@@ -223,8 +216,6 @@ static inline void S115E10_call(S115E10 *p) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class VObjFDA2C { public: virtual void vf08(s32); };
-class VObj10D868 { public: virtual ~VObj10D868(); };
 class VObjFD038 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -243,7 +234,6 @@ public:
     virtual void vfD0(); virtual void vfD4(); virtual void vfD8(); virtual void vfDC();
     virtual void vfE0();
 };
-class SeqOwner { public: u8 pad0; };
 typedef void (SeqOwner::*SeqOwnerFn)();
 typedef struct SeqStep { SeqOwnerFn fn; s32 unkC; } SeqStep;
 class SeqSm {
@@ -258,7 +248,6 @@ public:
     void call() { (owner->*(table()[current()].fn))(); }
 };
 static inline void SeqStep_call(void *owner, SeqStep *step) { (((SeqOwner *)owner)->*(step->fn))(); }
-typedef struct SeqVec { s32 *begin; s32 *end; } SeqVec;
 static inline s32 SeqVec_at(SeqVec v, s32 i) { return v.begin[i]; }
 typedef struct SeqHostVec {
     u8 pad0[0x38];
@@ -300,11 +289,6 @@ typedef struct UnkFCE9C {
 } UnkFCE9C;
 extern void *PlainScreen_Destroy(void *, s32);
 
-typedef struct Unk1_bss_23118 {
-    u8 pad0[0x13A];
-    s8 unk13A;
-    s8 unk13B;
-} Unk1_bss_23118;
 extern Unk1_bss_23118* gGameState;
 
 #pragma cplusplus on

@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -17,9 +18,6 @@
 #include "engine/file/surf_builder.h"
 #include "game/success/success_window.h"
 
-#pragma cplusplus on
-struct VObj214AF8a { virtual void v08(int); virtual void v0C(); virtual void v10(int); };
-#pragma cplusplus reset
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
 typedef void (*VF214AF8_0)(void *);
@@ -32,21 +30,6 @@ extern void SuccessMateList_SetState(void *, s32);
 extern void *lbl_1_data_53010[];
 
 extern void *Picture_AddFromImage(void *, void *, s16 *);
-
-#pragma cplusplus on
-struct V1FAE0C {
-    virtual void vf8(); virtual void vfC();
-    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual int vf1C();
-    virtual void vf20(); virtual void vf24();
-    u8 pad4[0x238 - 4];
-    s8 f238;
-    u8 pad239;
-    u8 f23A;
-    u8 f23B;
-    u8 pad23C[8];
-    s32 f244;
-};
-#pragma cplusplus reset
 
 #include "item_data.h"
 extern u32 SuccessMate_IsUsed(void *);

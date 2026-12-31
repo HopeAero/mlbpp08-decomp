@@ -1,5 +1,7 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "engine/system/task.h"
@@ -35,9 +37,7 @@
 /* Which of the numbers of a player go in the columns. */
 static const u8 pitcherColumns[11] = { 2, 8, 3, 9, 7, 4, 10, 5, 11, 6, 12 };
 static const u8 batterColumns[11] = { 6, 12, 5, 11, 7, 4, 10, 3, 9, 2, 8 };
-typedef struct Unk57E45CEntry { int unk0, unk4; } Unk57E45CEntry;
 #pragma cplusplus on
-struct D6A40_Del { virtual ~D6A40_Del(); };
 extern "C" {
 extern void *SeasonRosterNameRow_New(void *, s32);
 extern void StatsRowList_Destroy(void *, s32);
@@ -57,24 +57,6 @@ void Pane_SetPos(void *, void *);
 extern void *lbl_1_data_14B900[];
 #pragma cplusplus on
 extern "C" void MatchTeam_LoadFatigue(u8 *arg0);
-class VObj58707C {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14(void *);
-};
 #pragma cplusplus reset
 extern void *TeamPitchList_Create(void *);
 /* list refreshed by TeamPlayerInfoList_DrawVisibleRows: eleven visible rows, picture ids in pack 0xC1E */
@@ -213,16 +195,6 @@ void *StarterScoreList_Init(void *);
 extern void *lbl_1_data_14B99C[];
 extern void *lbl_1_data_14BB30[];
 
-typedef struct Unk14BB40 {
-    s32 (*unk0)(s32);
-    void (*unk4)(s32, u8);
-    u8 unk8;
-    u8 unk9;
-    u8 pad_A[2];
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} Unk14BB40;
 s32 PlayerValue_GetGradeScale(s32 arg0);
 s32 PlayerValue_IsGraded(s32 arg0);
 s32 fn_1_583ABC(s32 arg0);
@@ -252,47 +224,7 @@ typedef struct {
     s32 cmp;
 } D8008_Tree;
 
-typedef struct Unk584D9C {
-    u32 unk0_0 : 18;
-    u32 unk0_18 : 6;
-    u32 unk0_24 : 8;
-} Unk584D9C;
-
 #pragma cplusplus on
-class VObj_5850B4 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20(u32);
-    virtual void vf24(u32);
-};
-class VObj_58393C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40(void *);
-    virtual void vf44();
-    virtual void vf48(void *);
-};
-struct fn_1_58119C_cls {
-    virtual void vf08(int a);
-};
 struct fn_1_581338_cls {
     virtual ~fn_1_581338_cls();
 };
@@ -383,7 +315,6 @@ extern u16 Roster_GetSlotPlayerId();
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 extern void *lbl_1_data_14B860[];
 extern void ConditionRules_InitBase(void*);
@@ -845,10 +776,6 @@ extern "C" void *ConditionListIter_Next(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class EC8BCObj {
-public:
-    virtual void m0(); virtual void m1(); virtual void m2(); virtual void *vf14();
-};
 extern "C" void *ConditionListIter_GetValuePtr(void *arg0) {
     return (*(EC8BCObj **)arg0)->vf14();
 }
@@ -2059,14 +1986,6 @@ extern "C" int PlayerSlotMap_ArePositionsDifferent(void);
 extern "C" void PlayerSlotMap_GetEnd(void *, void *);
 #pragma dont_inline off
 #pragma inline_depth(8)
-class Obj5809C0 {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void f14(u16, u8 *, u8 *);
-    virtual void f18(void *, u8, u8);
-};
 static inline void Call14_5809C0(Obj5809C0 *o, u16 a, u8 *b, u8 *c) { o->f14(a, b, c); }
 static inline void Call18_5809C0(Obj5809C0 *o, void *a, u8 b, u8 c) { o->f18(a, b, c); }
 #pragma cplusplus reset
@@ -2996,11 +2915,6 @@ void *AbilityScoreList_Init(void *arg0) {
     return arg0;
 }
 
-#pragma cplusplus on
-struct Fn5826F4Cls {
-    virtual void vf08(int);
-};
-#pragma cplusplus reset
 int AbilityScoreList_Clear(void *);
 void *AbilityScoreList_DestroyBlock(void *, s32);
 void *AbilityScoreList_DestroyBase(void *arg0, int arg1) {

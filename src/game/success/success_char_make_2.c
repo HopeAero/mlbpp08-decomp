@@ -1,5 +1,7 @@
 /* Functions from 0x001C0FEC to 0x001C1630 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/success/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -25,44 +27,12 @@ void *gSuccessMain[1];
 u16 gSuccessCommand;
 extern u8 lbl_1_bss_BA58[];
 #pragma cplusplus on
-struct V1B2C8C { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 
 extern u32 SuccessDataMenu_Slide(void*, int);
-#pragma cplusplus on
-struct fn_1_1BE5A8_obj {
-    virtual void vf08(s32 arg);
-};
-#pragma cplusplus reset
-
 
 extern u8 lbl_1_bss_BA58[];
-#pragma cplusplus on
-struct fn_1_1B9E18_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual s32 vf2C();
-    char pad[0x1C];
-    f32 f20;
-    f32 f24;
-    s32 f28;
-    char pad2[1];
-    u8 f2D;
-    u8 f2E;
-    char pad3[1];
-    u8 f30[0x44];
-};
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -80,7 +50,6 @@ extern "C" void CursorFrame_SetSize(void *, f32, f32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -189,7 +158,6 @@ void *Picture_AddFromImage(void *arg0, void *arg1, s16 *arg2);
 
 #pragma cplusplus on
 
-struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma scheduling once
 #pragma dont_inline off
@@ -277,7 +245,6 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 /* pieces of the scroll bar image: [vertical, horizontal][first end, middle, last end] */
 
 #pragma use_lmw_stmw reset
-
 
 #pragma opt_propagation off
 
@@ -539,25 +506,6 @@ void SuccessMain_ResetCommand(void) {
 void *SuccessMain_Create(void *p);
 
 #pragma cplusplus on
-struct Bits1C19D0 { u8 a : 1, b : 4, c : 1, d : 2; };
-struct G1C19D0 {
-    u8 pad0[0x108];
-    u8 step;
-    u8 unk109;
-    u8 pad10A[0x2E];
-    Bits1C19D0 unk138;
-    Bits1C19D0 unk139;
-    Bits1C19D0 unk13A;
-    u8 pad13B[3];
-    u8 unk13E;
-    u8 pad13F[0x2B09];
-    u8 unk2C48;
-    u8 unk2C49;
-    u8 unk2C4A;
-    u8 unk2C4B;
-    u8 unk2C4C;
-    u8 unk2C4D;
-};
 namespace q1C19D0 { extern "C" struct G1C19D0 lbl_1_bss_BA58; }
 #pragma cplusplus reset
 
@@ -579,12 +527,6 @@ extern u8 lbl_1_bss_BA58[232];
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct G1C306C {
-    u8 pad0[0x111];
-    u8 no;
-    u8 used[0x44];
-    u8 kind;
-};
 namespace q1C306C { extern "C" struct G1C306C lbl_1_bss_BA58; }
 #pragma cplusplus reset
 

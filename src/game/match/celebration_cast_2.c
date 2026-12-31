@@ -1,5 +1,7 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/types.h"
 #include "game/screen.h"
 #include "engine/memory.h"
 #include "FCE6CWidget.h"
@@ -17,7 +19,6 @@ void CelebrationActor_Update(void *);
 #endif
 
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
@@ -257,16 +258,6 @@ extern "C" void CelebrationActor_SetPart(Model755400 *, s32, s32, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma optimize_for_size on
-struct Shade755400 { virtual void remove(); virtual void v0C(); virtual void show(s32); };
-struct Model755400 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void setFrame(f32); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void play(s32, s32, s32);
-    u8 pad4[0x1C20];
-    Shade755400 *shade;
-    u8 alive;
-};
 extern "C" void Model_SetGloveShape(void *, s32);
 extern "C" void Model_SetShadowMode(void *, int);
 extern "C" void *ModelNode_Init(void *);

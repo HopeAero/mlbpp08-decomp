@@ -1,5 +1,7 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -54,18 +56,13 @@ struct It483 {
     u32 idx;
     int operator==(const It483 &o) const { return list == o.list && idx == o.idx; }
 };
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void *memset(void *, int, unsigned long);
 
 /* packed date: year since 1900, then the month */
-typedef struct { u32 year : 8; u32 month : 4; u32 rest : 20; } PackedDate;
 #pragma use_lmw_stmw on
 
-typedef struct Blob70 { s32 w[27]; } Blob70;
-typedef struct V3I485 { s32 x, y, z; } V3I485;
-typedef struct Ent485 { V3I485 v; s32 w; } Ent485;
 static inline void set485(Ent485 *e, V3I485 *v, s32 w) { e->w = w; e->v = *v; }
 typedef struct Unk4A2CB4 {
     u32 year : 8;
@@ -151,11 +148,6 @@ void LifeChoiceEntryList_Clear(void *);
 void* LifeChoiceEntryListNode_Destroy(void* arg0, int arg1);
 void *LifeChoiceEntryListNode_InitSentinel(void *);
 #pragma cplusplus on
-struct Obj491 {
-    virtual void vf08(int);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
 struct Obj491CD4 {
     virtual void vf08();
     virtual void vf0C();
@@ -176,16 +168,6 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
     return 0;
 }
 extern u16 lbl_1_bss_1D998[0x40];
-#pragma cplusplus on
-struct VObj5C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void *vf5C();
-};
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -315,7 +297,6 @@ extern void CursorFrameHolder_Access(void *);
 
 #pragma opt_optimizecontrolflow reset
 
-
 extern s32 PlayerTable_IsPitcher(void *);
 
 #pragma dont_inline on
@@ -429,25 +410,6 @@ static inline int hi48F8AC(s32 k) { return k > 0x40; }
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
-class VObj490130 {
-public:
-    virtual void vf08(int);
-};
-struct Node490130 {
-    void *vtbl;
-    Node490130 *next;
-    Node490130 *prev;
-    void *data[0x40];
-};
-struct L490130 {
-    void *vtbl;
-    s32 total;
-    s32 nodes;
-    s32 used;
-    void *headVtbl;
-    VObj490130 *next;
-    Node490130 *last;
-};
 extern "C" {
 extern u32 lbl_1_data_13A84C[];
 }
@@ -502,25 +464,6 @@ static inline void B(L490130 *list) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
-class VObj490340 {
-public:
-    virtual void vf08(int);
-};
-struct Node490340 {
-    void *vtbl;
-    Node490340 *next;
-    Node490340 *prev;
-    void *data[0x40];
-};
-struct L490340 {
-    void *vtbl;
-    s32 total;
-    s32 nodes;
-    s32 used;
-    void *headVtbl;
-    VObj490340 *next;
-    Node490340 *last;
-};
 extern "C" {
 }
 static inline int Grow490340(L490340 *list) {
@@ -574,25 +517,6 @@ static inline void B(L490340 *list) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
-class VObj490B94 {
-public:
-    virtual void vf08(int);
-};
-struct Node490B94 {
-    void *vtbl;
-    Node490B94 *next;
-    Node490B94 *prev;
-    void *data[0x40];
-};
-struct L490B94 {
-    void *vtbl;
-    s32 total;
-    s32 nodes;
-    s32 used;
-    void *headVtbl;
-    VObj490B94 *next;
-    Node490B94 *last;
-};
 extern "C" {
 }
 static inline int Grow490B94(L490B94 *list) {
@@ -646,25 +570,6 @@ static inline void B(L490B94 *list) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
-class VObj490DA4 {
-public:
-    virtual void vf08(int);
-};
-struct Node490DA4 {
-    void *vtbl;
-    Node490DA4 *next;
-    Node490DA4 *prev;
-    void *data[0x40];
-};
-struct L490DA4 {
-    void *vtbl;
-    s32 total;
-    s32 nodes;
-    s32 used;
-    void *headVtbl;
-    VObj490DA4 *next;
-    Node490DA4 *last;
-};
 extern "C" {
 }
 static inline int Grow490DA4(L490DA4 *list) {
@@ -1175,7 +1080,6 @@ u32 lbl_1_data_13C1B0[10] = { 0, 0, 1, 2, 3, 4, 5, 6, 7, 8 };
 static u32 tblB491E1C[10] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
 static u32 tblC491E1C[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
 typedef struct { s32 id; s32 v; u16 name[48]; void *p; } Ev491E1C;
-typedef struct { u8 d[0x120]; } Vec491E1C;
 
 #define LIST491E1C(FILL) \
     { \

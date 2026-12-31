@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/stadium/types.h"
 #include "engine/2d/update_task.h"
 #include "game/match/field/ball.h"
 #include "game/match/play_camera.h"
@@ -48,7 +49,6 @@ extern void *Stadium_Create(void *, s32);
 extern void Stadium_Build();
 extern void *Stadium_Destroy(void *, s32);
 extern void Stadium_SetAtBatView(void *);
-typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
 extern f32 PlayCamera_GetDistance(void *);
 extern void PlayCamera_Approach(void *, f32);
@@ -92,7 +92,6 @@ extern void Fountains_UpdateStop();
 
 extern void Stadium_RequestFiles(void *);
 
-typedef struct { u8 pad0[0x11]; u8 x11; u8 x12; u8 x13; u8 x14; u8 x15; } G_6FAD94;
 #define G6F (*(G_6FAD94 **)&gMatch)
 
 #pragma dont_inline on
@@ -368,16 +367,6 @@ void *Fountains_Open(void *arg0, void *arg1, void *arg2, void *arg3) {
 #pragma cplusplus on
 extern "C" void ModelNode_SetTextureSet(void *, void *);
 extern "C" void TextureSet_AddHook(void *, void *);
-class O6FBC80 {
-public:
-    virtual void f08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void f18();
-    u8 pad[0x5C];
-    f32 col[4];
-};
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void F08_6FBC80(O6FBC80 *o) { o->f08(); }

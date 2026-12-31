@@ -1,11 +1,12 @@
 /* Functions from 0x8004C4EC to 0x80050D28. */
 #include "common.h"
+#include "engine/types.h"
+#include "engine/gfx/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/gfx/file_loader.h"
 #include "engine/file/file_data.h"
 #include "engine/system/task.h"
-typedef struct { s32 a, b, c; } Rec12_E2C8;
 #include "unk8003E330.h"
 
 #pragma cplusplus on
@@ -16,36 +17,6 @@ struct Vec4_42730 {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct PtmfHolder {
-    char pad0[8];
-    void (PtmfHolder::*pmf8)();
-    char pad14[0x3c - 0x14];
-    void (PtmfHolder::*pmf3C)();
-    char pad48[0x60 - 0x48];
-    void (PtmfHolder::*pmf60)();
-    char pad6C[0x14C - 0x6C];
-    s32 requestKind;
-    s32 path;
-    s8 permission;
-    char pad155[3];
-    s32 result;
-    u8 fileOpen;
-    char pad15D[3];
-    s32 ioResult;
-    s32 cardFlags;
-    s32 buffer;
-    s32 filePos;
-    s32 bytesLeft;
-    s32 size;
-    s32 start;
-    s32 data;
-    s32 dataPos;
-    char pad184[12];
-    s32 waitFrames;
-    s8 waiting;
-    char pad195[11];
-    void (PtmfHolder::*pmf1A0)(s32);
-};
 typedef void (PtmfHolder::*StepMethod)();
 typedef void (PtmfHolder::*FadeMethod)(s32);
 
@@ -53,21 +24,9 @@ typedef void (PtmfHolder::*FadeMethod)(s32);
 
 void Memory_Free(void *);
 
-typedef struct Unk8004E52C {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk8004E52C;
 
 void *memset(void *, int, unsigned long);
 
-typedef struct Unk8004E52CObject {
-    u8 unk0[0x38];
-    s32 state;
-    Unk8004E52C handler;
-    s32 ids[4];
-    Unk8004E52C entries[5];
-} Unk8004E52CObject;
 
 typedef struct Unk8004E5D8Languages {
     Unk8004E52C entries[10];

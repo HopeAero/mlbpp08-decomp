@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -21,27 +22,14 @@ extern "C" {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-class VDel4FB554 { public: virtual void vf08(s32); };
 extern "C" void *Label_Add(void *, s32, s32);
 extern "C" u32 lbl_1_rodata_14CE8;
 class VCls50F420 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 #pragma cplusplus reset
-typedef struct {
-    u8 pad0[0x1A];
-    u8 unk1A;
-    u8 pad1[0x25];
-    u8 unk40;
-    u8 pad2[3];
-    s16 unk44;
-} Bss_EAD8;
 extern Bss_EAD8 *gMiniMatch;
 extern void BatterPanel_SetFromQuickPlay(void *);
 extern u8 gQuickPlaySpeed;
 extern u8 Player_GetAptitude(void *, s32);
-typedef struct {
-    u8 *cont;
-    u32 idx;
-} Q4E4CFC_It;
 static inline int Q4E4CFC_AtEnd(const Q4E4CFC_It *it, u8 *cont, u32 size) {
     return it->cont == cont && it->idx == size;
 }
@@ -65,12 +53,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern u8 *gMatch;
-#pragma cplusplus on
-class VObj502128 {
-public:
-    virtual ~VObj502128();
-};
-#pragma cplusplus reset
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern s32 PictureGroup_Show(void *, s32, void *);
@@ -224,9 +206,6 @@ extern u8 Player_GetAptitude(void *, s32);
 #pragma cplusplus reset
 
 /* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
-typedef struct Entry4E2724 {
-    u8 pad00[0xE4];
-} Entry4E2724;
 
 #pragma dont_inline on
 
@@ -552,28 +531,23 @@ static inline void Pos508078(void *p, s32 y) { CallText_Move(p, lbl_1_rodata_359
 
 #pragma cplusplus on
 extern f32 lbl_1_rodata_35918[8];
-struct V50A760 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma dont_inline off
 static inline void V50(void *p, s32 v) { ((V50A760 *)p)->vf10(v); }
 #pragma cplusplus reset
-typedef struct { u8 pad0[0x1FE]; u8 x1FE; u8 pad1[0x208 - 0x1FF]; f32 x208; f32 x20C; f32 x210; } G50A760;
 #define G50 ((G50A760 *)gMiniMatch)
 
 #pragma dont_inline reset
 #pragma cplusplus on
-typedef struct { u8 b[0x70]; } R50A8;
 #define EN (((R50A8 *)gMiniMatch)[i].b)
 
 #pragma cplusplus reset
 #pragma cplusplus on
-typedef struct { u8 b[0x70]; } R50AA;
 #define PLAYER_50AA (((R50AA *)gMiniMatch)[i].b)
 
 #pragma cplusplus reset
 
 #pragma ppc_iro_level 2
 #pragma cplusplus on
-struct V50ADEC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma dont_inline off
 static inline void C50A(void *p, s32 v) { ((V50ADEC *)p)->vf10(v); }
 #pragma cplusplus reset
@@ -595,8 +569,6 @@ extern u8 gQuickPlaySpeed;
 extern u8 *gAtBat;
 
 #pragma cplusplus on
-struct V50DE { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct S50DE { u8 pad0[0x74]; V50DE *obj[0x40]; };
 #define V(i) (((S50DE *)o)->obj[i])
 
 #pragma cplusplus reset

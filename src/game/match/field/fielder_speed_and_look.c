@@ -1,5 +1,6 @@
 /* Fielders and runners during a play: where they look, turn and move, and distance checks. */
 #include "common.h"
+#include "game/match/field/types.h"
 #include "game/match/field/play.h"
 #include "engine/math/mtx.h"
 #include "game/anim/motion.h"
@@ -188,7 +189,6 @@ struct Field {
     f32 ballX, ballZ, ballY;
     /* 321C */ f32 ballVx, ballVz, ballVy;
 };
-struct Spot { f32 x, z, y, w; };
 struct Match {
     u8 pad0[2];
     /* 002 */ u8 unk2, unk3;

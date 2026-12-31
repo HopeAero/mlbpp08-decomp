@@ -1,5 +1,7 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/success/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -67,15 +69,6 @@ extern void *lbl_1_data_48D20[];
 extern void SuccessWindow_Create(void *, void *);
 extern void SuccessEndMenu_Init(void *);
 #pragma cplusplus on
-struct V1CE0EC { virtual ~V1CE0EC(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V1BF694 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V1D3C0C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(int); };
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 extern void *SuccessWindow_Destroy(void *, s32);
@@ -84,19 +77,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 
 extern u8 *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
-
-#pragma cplusplus on
-struct MenuStateObj {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(s32 arg);
-    u8 pad[0x31];
-    s8 state;
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
 struct fn_1_1D379C_obj {
@@ -148,27 +128,6 @@ extern s32 Input_IsLeftPressed(s32);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-struct fn_1_1B4D8C_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38_();
-    virtual void vf38(s32 a, s32 b);
-    char pad[0x138];
-    s32 f13C;
-};
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -232,7 +191,6 @@ static inline void Clr1B4740(void **pp) {
 
 #pragma cplusplus on
 
-struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma cplusplus reset
@@ -535,14 +493,6 @@ extern "C" int FileList_IsLoaded(void *);
 #pragma fp_contract reset
 
 /* A two-frame blinking sprite; five-word entries from +0x20C. */
-struct Blink1CE170 {
-    struct V1CE0EC *sprite;
-    void *layer;
-    s16 x[2];
-    s16 y[2];
-    u8 count;
-    s8 frame;
-};
 
 #pragma cplusplus on
 
@@ -838,12 +788,6 @@ void SuccessModel_WaitFiles(u8 *arg0) {
 extern const f32 lbl_1_rodata_17AC0[];
 #pragma cplusplus on
 /* The player model (drawn at a place, lit, shown or hidden) as the uniform screen uses it. */
-struct Actor1D2390 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(f32); virtual void vf48(); virtual void vf4C(f32 *);
-    virtual void vf50(s32); virtual void vf54(); virtual void vf58(void *);
-};
 #pragma cplusplus reset
 #pragma push
 #pragma dont_inline off
@@ -2549,7 +2493,6 @@ extern "C" void SuccessEndMenu_DestroyParts(void *arg0) {
 #pragma pop
 
 /* Texts drawn on the profile screen: message id and position, ended by id 0. */
-typedef struct { s32 id; f32 x; f32 y; } TextPos1D5CF4;
 
 #pragma cplusplus on
 #pragma opt_common_subs off

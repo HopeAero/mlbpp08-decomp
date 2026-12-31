@@ -1,5 +1,8 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -8,13 +11,11 @@
 #include "game/season/ui/season_animated_picture.h"
 #include "game/ui/credits_items.h"
 #pragma cplusplus on
-struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 extern "C" void SeasonAnimatedPicture_StartAnimation(void *);
 extern "C" void SeasonAnimatedPicture_Finish(void *);
 #pragma cplusplus reset
 extern s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
-typedef struct { s32 a, b, c; } Words3_5739;
 extern Words3_5739 lbl_1_data_14A930;
 extern Words3_5739 lbl_1_data_14A924;
 extern f32 lbl_1_data_14A908[];
@@ -29,65 +30,11 @@ static inline void cp573174(void *dst, void *src) {
 }
 extern void Pane_SetScaleXY(f32, f32);
 extern s32 __cvt_fp2unsigned(f32);
-#pragma cplusplus on
-class Unk573B00 {
-public:
-    virtual void vf08();
-    virtual void vf0C(s32, f32);
-};
-class Unk573A64 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual s32 vf14();
-};
-class Unk573174A {
-public:
-    virtual void vf08(f32, f32, f32);
-};
-class Unk573174B {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-class Unk5732E4B {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void vf14(f32);
-    virtual void vf18(void *);
-};
-#pragma cplusplus reset
 
-#pragma cplusplus on
-struct Obj56562C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
-#pragma cplusplus reset
 extern s32 SeasonAnimatedPicture_GetTimer(void *);
 #pragma cplusplus on
-class Unk53CD88 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18();
-    virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual s32 vf28();
-};
 extern "C" Unk53CD88 *SeasonAnimatedPicture_GetFader(void *);
 #pragma cplusplus reset
-typedef struct Words3_573264 { s32 a, b, c; } Words3_573264;
 extern Words3_573264 lbl_1_data_14A93C;
 #pragma cplusplus on
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
@@ -375,8 +322,6 @@ extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-typedef struct { s32 d, v; void (*fn)(); } Pmf12;
 
 #pragma cplusplus on
 

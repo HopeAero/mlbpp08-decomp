@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -16,7 +17,6 @@
 #include "game/edit/looks_editor.h"
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12] ;
-typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
 #define MS_J (I296.j)
@@ -24,15 +24,6 @@ extern MSortState I296;
 #define MS_N (I296.n)
 #define MS_A (I296.a)
 #define MS_B (I296.b)
-typedef struct { s32 a; s32 b; } Fn2C39ACE;
-typedef struct {
-    u8 pad0[0x200];
-    s32 count;
-    s32 units;
-    u8 pad1[4];
-    u8 list[0x714];
-    Fn2C39ACE tbl[200];
-} Fn2C39ACS;
 static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
     s32 k;
     for (k = lo; k < hi; k++) {
@@ -46,12 +37,6 @@ static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
 extern u8 *gMiniMatch;
-#pragma cplusplus on
-class Del28276C {
-public:
-    virtual ~Del28276C();
-};
-#pragma cplusplus reset
 extern u8 *gGameState;
 #pragma cplusplus on
 extern "C" {
@@ -65,22 +50,6 @@ struct VDelObj {
 };
 #pragma cplusplus reset
 extern void Screen_AddHelpButton(void *, s32, s32);
-
-typedef struct Unk28FA58Elem {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3[0x41];
-    u8 unk44;
-    u8 unk45[0x2B];
-} Unk28FA58Elem;
-
-typedef struct Unk28FA58 {
-    u8 unk0[0x10];
-    u8 unk10;
-    u8 unk11[0x89F];
-    Unk28FA58Elem unk8B0[4];
-} Unk28FA58;
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
@@ -278,17 +247,6 @@ void Screen_Update(void *);
 #pragma cplusplus reset
 
 /* The match settings word of Match_GetRules, with the two flags of Bits297E7C.b apart. */
-typedef struct Bits2A8078 {
-    u32 a : 3;
-    u32 pad1 : 6;
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 c : 2;
-    u32 f : 1;
-    u32 pad2 : 11;
-    u32 d : 1;
-    u32 pad3 : 6;
-} Bits2A8078;
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

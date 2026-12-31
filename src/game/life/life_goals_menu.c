@@ -1,5 +1,7 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -52,39 +54,11 @@ typedef struct Unk8003E330 {
  void* unk74;
 } Unk8003E330;
 
-#pragma cplusplus on
-struct V43F95C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(s32); };
-#pragma cplusplus reset
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
 class VObj445428;
 #pragma cplusplus reset
 /* An entry of the list at +0x2C28: when it was made (years count from 1900) and its text. */
-typedef struct {
-    u32 year : 8;
-    u32 month : 4;
-    u32 day : 5;
-    u32 rest : 15;
-    u16 id;
-} DatedEntry4443C0;
-#pragma cplusplus on
-class Obj43B55C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual s32 vf44();
-    virtual s32 vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
-#pragma cplusplus reset
 void Pane_SetPos(void *, void *);
 
 extern s32 Season_GetYearIndex(void);
@@ -94,20 +68,8 @@ extern void *lbl_1_data_136300[1];
 #pragma cplusplus on
 #ifndef VOBJ445428_DEFINED
 #define VOBJ445428_DEFINED
-class VObj445428 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32);
-};
 #endif
-class V43A200 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(s32); virtual void v30(s32); virtual void v34();
-    virtual void v38(); virtual void v3C(f32, f32);
-};
 #pragma cplusplus reset
-typedef struct { s32 a, b, c, d; } V16S_43A200;
 void Screen_Update(void *);
 
 #pragma cplusplus on
@@ -133,9 +95,7 @@ void SeasonScreen_Build(void *);
 
 extern "C" void SeasonScreen_Refresh(void *);
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -479,7 +439,6 @@ extern "C" void LifeGoalsMenu_ShowText(void *arg0, s32 arg1) {
 
 extern void *lbl_1_data_136728[];
 #pragma cplusplus off
-typedef struct { s32 a, b, c; } Words3;
 extern void *lbl_1_data_1366E0[];
 /* Starts the screen where the day goes by. */
 void *LifeDayChangeScreen_Create(u8 *arg0) {

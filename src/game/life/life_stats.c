@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
@@ -43,16 +44,7 @@ static inline s32 getStat4D63C0(s32 mode, s32 idx) {
     return mode == 3 ? b : 0;
 }
 #pragma cplusplus on
-class Unk4CE03C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18();
-    virtual void vf1C(); virtual void vf20(); virtual void vf24();
-};
 static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
-class Unk4DC208 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
 static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 extern u8 lbl_1_data_13F1F4[12];
@@ -114,14 +106,6 @@ int Math_GetSmallerUnsigned(int, int);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-class Unk4C092C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(void *);
-};
 static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
 
 extern "C" {
@@ -273,7 +257,6 @@ extern "C" inline void *LifeStatsGrid_InitSetup(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class Obj4D00F4 { public: virtual ~Obj4D00F4(); };
 #define D4D00F4(p) (*(Obj4D00F4 **)(p))
 
 #pragma cplusplus reset
@@ -307,7 +290,6 @@ extern "C" s32 LifeStats_GetLastFiveStat(u32);
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma dont_inline on
-class V4D2130 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" {
 }
 #define W4D2130(g, j) (((f32 *(*)(void *, u32))ColumnWidthList_GetAt)((u8 *)((void *(*)(void *))fn_1_4D7970)(g) + 0xC, j))
@@ -526,7 +508,6 @@ void fn_1_4D5528(unsigned int *arg0, int arg1);
 void fn_1_4D5570(unsigned int *arg0, int arg1);
 void LifeStreaks_AddMultiHitGames(unsigned int *arg0, int arg1);
 void LifeStreaks_Copy(s32 *__restrict arg0, s32 *__restrict arg1);
-typedef struct F4D4F98 { u8 f80 : 1; u8 x : 3; u8 f08 : 1; u8 f04 : 1; u8 f02 : 1; u8 f01 : 1; } F4D4F98;
 #define Q4D4F98 ((F4D4F98 *)(q + 1))
 /* Updates the streaks and counts of the career: wins, homers, matches with two homers, perfect innings. */
 void LifeStats_UpdateStreaks(void * unused_, void * p_, void * q_) {
@@ -1112,7 +1093,6 @@ extern "C" extern u8 lbl_1_data_140858[];
 extern "C" extern u8 lbl_1_data_140864[];
 extern "C" extern u8 lbl_1_data_13F1F4[12];
 extern "C" extern u8 lbl_1_data_13F1E8[12];
-class Thing4D6674 { public: virtual ~Thing4D6674(); };
 /* list of things in linked blocks of 64 */
 #define LIST_4D6674(NAME, T, VT, BLOCKVT, OUTERVT) \
 struct Block##NAME { \

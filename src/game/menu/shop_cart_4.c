@@ -1,5 +1,6 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -96,10 +97,6 @@ static s32 valueCounts[6] = { 2, 4, 4, 4, 4, 4 };
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
 
-#pragma cplusplus on
-struct VDel5557D4 { virtual void vf08(int); };
-#pragma cplusplus reset
-
 extern u8 *gGameState;
 extern void *lbl_1_data_164818[];
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -127,14 +124,6 @@ struct PtmfOwner {
 };
 #pragma cplusplus reset
 extern struct { u8 pad[0x44]; s32 idx; } *gStadium;
-#pragma cplusplus on
-class fn_1_6EBC38_Cls {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -198,7 +187,6 @@ public:
 #pragma ppc_iro_level reset
 
 #pragma dont_inline on
-
 
 typedef struct { s32 v[11]; } A6E2FF0;
 void *SoundMenu_Create(void *self_, s32 flag_) {

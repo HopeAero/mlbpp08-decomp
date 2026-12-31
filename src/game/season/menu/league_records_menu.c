@@ -1,5 +1,7 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -29,7 +31,6 @@
 #include "engine/system/task.h"
 #pragma cplusplus on
 extern "C" void Screen_Update();
-class Del55AC9C { public: virtual ~Del55AC9C(); };
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 Screen_GetLayer(void *, s32);
@@ -45,13 +46,6 @@ typedef struct Unk435214Tbl {
 } Unk435214Tbl;
 
 extern void *lbl_1_data_147B68[];
-#pragma cplusplus on
-struct VObj55AE30 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 
 void SeasonScreen_Build(void *);
 
@@ -91,24 +85,6 @@ extern void *LeagueRecordsMenu_Create(void *);
 
 extern void fn_1_16070(void *, s32);
 extern void SeasonScreen_Init(void *);
-#pragma cplusplus on
-struct V551CCC {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(s32); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void Pane_SetPos(void *, void *);
@@ -116,10 +92,6 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Ptmf444AF4 {
-    u8 pad[0x2B98];
-    void (Ptmf444AF4::*pmf)();
-};
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
@@ -198,7 +170,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma opt_lifetimes off
 
 #pragma opt_lifetimes reset
-
 
 #pragma use_lmw_stmw on
 
@@ -758,7 +729,6 @@ extern void LeagueRecordsMenu_SetPageStep(void *arg0, s32 arg1);
 #pragma push
 #pragma cplusplus on
 #pragma ppc_iro_level 0
-class C558FE8 { public: virtual void p0(); virtual void p1(); virtual void v2(s32); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void v8(void *); };
 typedef struct V558FE8 { f32 x, y, z, w; } __attribute__((aligned(16))) V558FE8;
 #define P558FE8(off) (*(C558FE8 **)(self + (off)))
 /* Moves the records display to the next page and fills its rows. */

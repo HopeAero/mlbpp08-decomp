@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -59,14 +60,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 class VDel86648 {
 public:
     virtual ~VDel86648();
-};
-class VCallObjA3C48 {
-public:
-    virtual void vf08(int); virtual void vf0C(); virtual void vf10(int);
-};
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
 };
 static inline void DelSlot91358(VCallObj89274 **slot) {
     VCallObj89274 *o = *slot;

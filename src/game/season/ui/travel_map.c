@@ -1,5 +1,6 @@
 /* Functions from 0x000D1544 to 0x000D967C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -34,13 +35,6 @@
 #include "engine/system/engine.h"
 #include "game/match/hud/pitching_practice_panel.h"
 
-typedef struct {
-    void *pad[2];
-    void (*method)(void *, int);
-} D890C_VTable;
-typedef struct {
-    D890C_VTable *vtable;
-} D890C_Object;
 #include "pair.h"
 extern void *lbl_1_bss_8188[4];
 extern void *lbl_1_bss_8198[4];
@@ -115,62 +109,6 @@ public:
     virtual void vf08();
     virtual void vf0C();
     virtual void vf10(unsigned int);
-};
-class D5DE0_Obj {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20(s32);
-    virtual void vf24();
-    virtual void vf28(s32);
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual s32 vf38();
-    virtual void vf3C();
-    virtual s32 vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5C();
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6C();
-    void Request(s32 value, s32 mode) {
-        if (unk44 == 0) return;
-        if (unk54 != 0) {
-            vf6C();
-        } else if (vf38() == 0) {
-            return;
-        }
-        unk50 = value;
-        unk4C = mode;
-    }
-    void SetMode(s32 mode) {
-        if (unk44 == 0) return;
-        if (unk54 != 0) {
-            vf6C();
-        } else if (vf38() == 0) {
-            return;
-        }
-        unk4C = mode;
-    }
-    u8 pad[0x38];
-    s32 unk3C;
-    s32 unk40;
-    s32 unk44;
-    s32 unk48;
-    s32 unk4C;
-    s32 unk50;
-    s32 unk54;
 };
 #pragma cplusplus reset
 extern void *lbl_1_data_14928[];
@@ -256,9 +194,6 @@ struct DayMap_Panel {
     virtual void v0C();
     virtual void setVisible(s32);
     u8 pad4[0xDC];
-};
-struct DayMap_Sprite {
-    virtual ~DayMap_Sprite();
 };
 typedef struct {
     void *vtbl;
@@ -1693,11 +1628,6 @@ void* SaveJob_Destroy(void* arg0, int arg1) {
 #pragma inline_depth(8)
 extern "C" void SaveJob_WaitWrite(D5DE0_Obj *);
 extern "C" void SaveJob_WaitRead(D5DE0_Obj *);
-struct X38D5BC0 { u8 pad[0x38]; s32 x38; };
-struct V5BC0 : public D5DE0_Obj {
-    virtual void v70();
-    virtual void v74();
-};
 extern u8 lbl_1_bss_7328[];
 static inline int Busy5BC0(V5BC0 *p) {
     int busy = 0; if ((*(X38D5BC0 **)((u8 *)p + 0x38))->x38 != 4 || lbl_1_bss_7328[0] != 0) busy = 1; return busy;

@@ -1,5 +1,8 @@
 /* Functions from 0x0053B0EC to 0x0053C9DC of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -55,38 +58,16 @@ struct Obj53BF98 {
     VDel53BF98 *arr[12];
     VDel53BF98 *b;
 };
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
 extern void *SeasonPlayerCard_Create();
 
 #pragma cplusplus on
-class Dtor53F298 {
-public:
-    virtual void vf08(s32);
-};
-class Tgt53BA2C {
-public:
-    u8 run();
-};
 typedef u8 (Tgt53BA2C::*Ptmf53BA2C)();
 struct Row53BA2C { Ptmf53BA2C fn; };
 struct Tbl53BA2C { Row53BA2C r[16]; };
-class Tgt52B510 {
-public:
-    void run();
-};
 typedef void (Tgt52B510::*Ptmf52B510)();
-struct Ptmf53C0A8 {
-    u8 pad[0x8B0];
-    void (Ptmf53C0A8::*pmf)();
-};
-class Cls53B6B8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14(void *);
-};
 class Cls53B76C {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void *vf10(void *);
@@ -134,32 +115,12 @@ struct Vec4A16 {
 #pragma cplusplus reset
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-typedef struct { s32 x, y, z; } Tri32;
-typedef struct { Tri32 e[2]; } TriTbl;
 void ScrollList_Create(void *, s32);
 void ScrollList_Update(void *);
 void AbilityChoiceList_InstallStepMethod(void *, s32 *);
 extern void *lbl_1_data_145A5C[];
 extern void *lbl_1_rodata_36DC0[];
 void *memset(void *, int, unsigned long);
-
-#pragma cplusplus on
-struct ObjVtC0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(int, int);
-};
-#pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -247,7 +208,6 @@ struct ObjVtC0 {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 extern void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma dont_inline on
@@ -261,10 +221,8 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *BattedBallTab_Create(void *, s32);
 extern void *lbl_1_data_1459A0[];
 #pragma cplusplus on
-struct V53B21C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); };
 static inline void V53B21C_call3C(void *p) { ((V53B21C *)p)->vf3C(); }
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
@@ -296,8 +254,6 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma dont_inline reset
 #pragma legacy_struct_alignment reset
-
-struct R53AB10 { u8 pad[0xC]; s16 x; s16 y; };
 
 #pragma cplusplus reset
 
@@ -1144,8 +1100,6 @@ extern "C" void SeasonMovingCharacter_SlideToPlaceFast(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_optimizecontrolflow off
@@ -1222,7 +1176,6 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off

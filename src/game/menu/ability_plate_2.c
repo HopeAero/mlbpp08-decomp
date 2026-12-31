@@ -1,14 +1,8 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/memory.h"
 #include "game/roster/player_code.h"
-
-#pragma cplusplus on
-class VObj231524 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 *vf14();
-};
-#pragma cplusplus reset
 
 #pragma dont_inline on
 

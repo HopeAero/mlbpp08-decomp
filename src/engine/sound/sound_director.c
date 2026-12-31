@@ -1,5 +1,6 @@
 /* Functions from 0x8002250C to 0x8002BA38, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/types.h"
 #include "engine/memory.h"
 #include "engine/file/disc_queue.h"
 #include "engine/gfx/render_state.h"
@@ -20,10 +21,6 @@ extern const f32 lbl_8031BCB0[1], lbl_8031BCB4[1];
 extern const f32 lbl_8031BC64[1];
 const f32 lbl_8031BC50[1] = { 0.5f };
 
-typedef struct UnkListNode {
-    struct UnkListNode *next;
-    void *unk4;
-} UnkListNode;
 extern void *lbl_80153950[];
 extern void *lbl_80153AC4[];
 static const u8 lbl_80129F88[20] = { 0, 0, 64, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1 };
@@ -36,25 +33,8 @@ void PhraseStream_Create(s32, s32, s32, s32);
 M2C_UNK fn_800379E4(M2C_UNK, M2C_UNK);
 extern s32 lbl_8031AC98;
 extern s32 lbl_8031ACA0;
-typedef struct Unk802407E8 {
-    u32 unk0;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    u8 unkA[2];
-    u32 unkC;
-    u8 unk10[0x28];
-} Unk802407E8;
 extern Unk802407E8 lbl_802407E8[16];
 /* Header of a heap block; the user's memory starts 0x40 bytes after it. */
-typedef struct MemBlock {
-    struct MemBlock *next;
-    struct MemBlock *prev;
-    s32 used;
-    u32 size;
-    u32 magic;
-    u8 pad14[0x2C];
-} MemBlock;
 void SoundEngine_CreateStreams(void);
 void SoundLevels_Reset(void);
 
@@ -84,55 +64,10 @@ extern s32 lbl_8031AC0C;
 extern s32 lbl_8031AC4C;
 s32 PhraseStream_GetPhraseAt(s32);
 
-typedef struct Unk8023FD68 {
-    s32 unk0;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-} Unk8023FD68;
 extern Unk8023FD68 lbl_8023FD68[48];
 extern u32 KssStream_GetPlayingPhrase(s32);
 extern s32 KssPhrase_GetBank();
 
-typedef struct Unk80236930 {
-    u8 unk0[4];
-    u16 unk4;
-    u8 unk6[2];
-    s32 unk8;
-    u8 unkC[6];
-    s16 unk12;
-    u8 unk14[2];
-    s16 unk16;
-    u8 unk18[0x14];
-    s32 unk2C;
-    u8 unk30[0xF8];
-    s32 unk128;
-    s32 unk12C;
-    u8 unk130[0x8C];
-    s32 unk1BC;
-    u8 unk1C0[0x24];
-    s32 unk1E4;
-    s32 unk1E8;
-    s32 unk1EC;
-    s32 unk1F0;
-    s32 unk1F4;
-    f32 unk1F8;
-    f32 unk1FC;
-    u32 unk200;
-    u8 unk204[0x50];
-} Unk80236930;
 
 extern Unk80236930 lbl_80236930[];
 extern s32 lbl_8031ACB4;
@@ -147,20 +82,6 @@ typedef struct Unk8023686C {
     u8 unkC[0x18];
 } Unk8023686C;
 
-typedef struct Unk80236890 {
-    u8 unk0[0x17];
-    u8 strikes;
-    u8 balls;
-    u8 outs;
-    u8 unk1A;
-    u8 unk1B;
-    s32 inning;
-    s32 half;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u8 unk30[0x20];
-} Unk80236890;
 extern s32 lbl_8031AC30;
 
 typedef struct Vec4A8002 {
@@ -987,10 +908,6 @@ s32 TexQuad_IsVisible(void *arg0) {
 }
 
 /* A textured quad: one vertex per corner. */
-typedef struct Quad80023C10 {
-    u8 pad0[0x20];
-    f32 vertices[4][16];
-} Quad80023C10;
 
 static inline f32 *Vec4_SetPoint(f32 *v, f32 x, f32 y, f32 z) {
     v[0] = x;
@@ -3715,12 +3632,6 @@ static inline void push80027A54(s32 id, s32 a, s32 b, s32 c) {
 #pragma inline_depth(4)
 #pragma use_lmw_stmw on
 #pragma auto_inline off
-typedef struct Req8002873C {
-    s32 id;
-    u8 unk4[0x58];
-    s32 voice;
-    u32 flags;
-} Req8002873C;
 M2C_UNK memcpy(u8 *, s32, M2C_UNK);
 static inline s32 findChannel8002873C(void) {
     s32 i;

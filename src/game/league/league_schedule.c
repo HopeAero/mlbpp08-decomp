@@ -1,5 +1,7 @@
 /* Functions from 0x003A94E0 to 0x003AC104 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/league/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -27,12 +29,6 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/edit/looks_editor.h"
 #include "game/edit/pitch_name_keyboard.h"
-#pragma cplusplus on
-class Obj4620C4 { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 extern void *Text_GetSeasonText(s32, s32);
 extern s32 League_SetSkipDay(s32);
 extern void League_StartSkip(void);
@@ -68,9 +64,6 @@ extern int League_GetGamesPerTeam(void *);
 extern int League_GetStandings(void);
 void TeamList_Clear(void *);
 s32 TeamList_DestroyEnd(s32, int);
-#pragma cplusplus on
-class Obj38BA { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-#pragma cplusplus reset
 extern void SeasonScreen_Init(void *);
 typedef struct P3ABADC { u32 a:8; u8 b; u16 c; } P3ABADC;
 extern void StandingsEntry_Set(void *, s32, u8);
@@ -102,10 +95,6 @@ void LeagueSchedule_InitOddTable(void *);
 void LeagueSchedule_FillLastTeam(u8 *);
 void LeagueSchedule_InitEvenTable(void *);
 #pragma cplusplus on
-struct Obj38DEEC {
-    char pad[0x2ba4];
-    void (Obj38DEEC::*pmf)();
-};
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 
@@ -114,9 +103,7 @@ u8 League_GetMagicNumber(void *arg0);
 extern s32 League_GetStandingsEntry(s32);
 extern s32 StandingsRow_GetTeam(void *);
 extern void *memset(void *, int, u32);
-typedef struct { s32 w[6]; } Blk24;
 extern unsigned int lbl_1_data_129580[4];
-typedef struct { s32 f00, f04, f08, f0C, f10, f14, f18; } Unk3ABC14;
 extern Unk3ABC14 League_GetMatch(s32 arg0, s32 arg1);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern void NumberText_SetAlign(void *, s32);
@@ -244,7 +231,6 @@ extern s32 League_GetChampion();
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -264,7 +250,6 @@ extern s32 League_GetChampion();
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -413,7 +398,6 @@ void *Text_GetSeasonText(s32, s32); }
 
 #pragma cplusplus on
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -442,7 +426,6 @@ extern void Screen_GoToNextScene(void *);
 
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
@@ -457,7 +440,6 @@ extern void Screen_GoToNextScene(void *);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
@@ -466,7 +448,6 @@ extern void Screen_GoToNextScene(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class D397EEC { public: virtual ~D397EEC(); };
 #define DEL397EEC(p) if (p) { delete p; p = 0; }
 #define LOOP397EEC(n, base) { s32 i; s32 off; for (i = 0, off = 0; i < n; i++, off += 4) { DEL397EEC(*(D397EEC **)((u8 *)self + off + base)); } }
 #define LOOPB397EEC(n, base) { s32 off; s32 i; for (i = 0, off = 0; i < n; i++, off += 4) { DEL397EEC(*(D397EEC **)((u8 *)self + off + base)); } }
@@ -685,7 +666,6 @@ extern "C" u8 League_GetMagicNumber(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -725,7 +705,6 @@ extern "C" void League_StopSkip(s32);
 
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
-struct V3A7844 { f32 v[4]; };
 typedef V3A7844 W3A7844 __attribute__((aligned(16)));
 #pragma dont_inline on
 
@@ -956,13 +935,6 @@ extern int LeagueScheduleRowStore_Push();
 void LeagueScheduleMenu_RefreshRows(void *);
 s32 LeagueScheduleMenu_IsSliding(void *);
 /* The score screen: a moving list of four rows. */
-typedef struct S3AA044 {
-    u8 pad0[0x2C18];
-    void *list;              /* 0x2C18 */
-    u8 rows[0x1B4];          /* 0x2C1C: read through LeagueScheduleRowList_GetAt */
-    f32 listPos[4];          /* 0x2DD0 */
-    s32 rowHeight;           /* 0x2DE0 */
-} S3AA044;
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma ppc_iro_level 1
@@ -1113,7 +1085,6 @@ extern "C" void LeagueScheduleMenu_UpdateSlide(void *arg0) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(s32 f); };
 #define SH3A9D4C(off, f) (*(V3A9D4C **)(self + (off)))->show(f)
 struct S3A9D4C { u8 pad[0x2BC8]; V3A9D4C *arr[8]; };
 #pragma use_lmw_stmw on
@@ -1883,9 +1854,6 @@ void *LeaguePairList_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 void LeaguePairList_RemoveLast(void *);
-#pragma cplusplus on
-struct D6A40_Del { virtual ~D6A40_Del(); };
-#pragma cplusplus reset
 void LeaguePairList_GetEnd(void *, void *);
 void LeaguePairList_GetFirst(void *, void *);
 void LeaguePairList_Clear(void *arg0) {

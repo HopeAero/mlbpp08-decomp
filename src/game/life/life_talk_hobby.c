@@ -1,5 +1,6 @@
 /* Functions from 0x0045FD20 to 0x00477F28 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "engine/gfx/random.h"
 #include "game/life/life_contact_panel.h"
 #include "game/life/life_day_plan.h"
@@ -24,38 +25,18 @@ const u16 lbl_1_rodata_2BB34[] = { 3, 0xFFFF };
 const u16 lbl_1_rodata_2BB38[] = { 0, 0xFFFF };
 const u16 lbl_1_rodata_2BB3C[] = { 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 0xFFFF };
 #pragma cplusplus on
-struct VObj4615B0 {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf10(int a);
-};
 inline void fn_1_4615B0_call(void *p) {
     ((VObj4615B0 *)p)->vf10(0);
 }
 inline void VObj4615B0_vf10(void *p, int a) {
     ((VObj4615B0 *)p)->vf10(a);
 }
-class Obj462108 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 static inline void *Obj462108_vf14(void *p) {
     return (*(Obj462108 **)p)->vf14();
 }
-class Obj464214 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 inline void *Obj464214_vf14(Obj464214 **p) {
     return (*p)->vf14();
 }
-class Obj46CD30 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 static inline void *Obj46CD30_vf14(void *p) {
     return (*(Obj46CD30 **)p)->vf14();
 }

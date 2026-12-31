@@ -1,5 +1,6 @@
 /* Functions from 0x00166758 to 0x001756E0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/memory.h"
 #include "engine/file/file_data.h"
 #include "engine/math/mtx.h"
@@ -186,24 +187,6 @@ extern u32 lbl_1_data_267F8[14];
 #pragma auto_inline reset
 
 #pragma cplusplus on
-class BatPart {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void show(s32);
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void setModel(s32, s32);
-};
 
 #define BAT(at) ((BatPart *)(self + (at)))
 extern "C" {

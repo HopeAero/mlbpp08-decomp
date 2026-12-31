@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -41,11 +42,6 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 void *EventPanel_Create();
 #pragma cplusplus on
-class Obj60A7B0 {
-public:
-    u8 pad0[0x38];
-    int state;
-};
 typedef void (Obj60A7B0::*Obj60A7B0Fn)();
 #pragma cplusplus reset
 
@@ -56,7 +52,6 @@ extern void EventPanel_LoadFiles(void *, void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus on
-struct C5ED744 { void upd(); };
 typedef void (C5ED744::*PM5ED744)();
 #pragma inline_depth(8)
 #pragma dont_inline off

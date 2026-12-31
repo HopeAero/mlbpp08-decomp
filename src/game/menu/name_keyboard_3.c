@@ -1,5 +1,7 @@
 /* Functions from 0x002316B8 to 0x00232828 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/menu/types.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -43,29 +45,6 @@ public:
 };
 #pragma cplusplus reset
 
-#pragma cplusplus on
-class VObj231058 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-struct VObj231348 {
-    virtual ~VObj231348();
-};
-#pragma cplusplus reset
-
-typedef struct {
-    void *unk0;
-    u8 pad04[0x2C];
-    s32 unk30;
-    u8 pad34[0x0C];
-    f32 unk40[4];
-    s32 unk50;
-    s32 unk54;
-    u16 unk58;
-    u16 unk5A;
-    u8 pad5C[0x18];
-    u8 unk74;
-} S2322EC;
 extern void SlideGroup_MovePiece();
 extern void SlideGroup_MoveClipFrames(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
@@ -200,7 +179,6 @@ void *ClippedParts_Create(void *);
 extern "C" void *Math_SetVec4(void *, f32, f32, f32);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -235,11 +213,9 @@ extern unsigned char lbl_1_data_604F8[24];
 
 /* Empties the list of a group of sliding pieces. */
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 /* Tells whether two places of that list are not the same. */
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -283,10 +259,6 @@ void SlideGroup_InitPiece(void *arg0) {
     ClippedParts_Clear(p + 0x5C);
     *(u8 *)(p + 0x74) = 0;
 }
-
-typedef struct Unk231790 {
-    s32 unk0[4];
-} Unk231790;
 
 /* Copies a rectangle. */
 void SlideGroup_CopyBox(Unk231790 *__restrict arg0, Unk231790 *__restrict arg1) {

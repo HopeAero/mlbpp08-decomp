@@ -1,5 +1,8 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -9,51 +12,21 @@
 #include "game/season/ui/all_star_row.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/page_scroll_list.h"
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 extern void *PageScrollList_New(void *, void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 extern s32 lbl_1_data_150120[8];
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16S;
-typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 #pragma cplusplus on
 struct Unk5C2F8C;
 typedef int (Unk5C2F8C::*Unk5C2F8CFn)();
-struct Unk5C2F8C {
-    s32 unk0;
-    Unk5C2F8C_Hdr *unk4;
-    s32 unk8;
-    s16 unkC;
-};
 #pragma cplusplus reset
 extern void Pane_SetPos(void *, void *);
 extern void __destroy_arr(void *, void *, int, int);
-#pragma cplusplus on
-class VCls5B9 {
-public:
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-};
-#pragma cplusplus reset
 extern void AllStarPanel_Init();
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
-
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -71,7 +44,6 @@ extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
-
 
 void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus on
@@ -388,25 +360,6 @@ public:
     virtual void vf38();
     virtual void vf3C();
     virtual void vf40(void *);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VClsE0 {
-public:
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
 };
 #pragma cplusplus reset
 #pragma cplusplus on

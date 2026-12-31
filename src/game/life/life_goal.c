@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -52,16 +53,7 @@ typedef struct {
 } Bits4D84DC;
 typedef struct { u32 pad : 16; u32 a : 4; u32 b : 4; u32 c : 4; u32 d : 4; } NibbleWord;
 #pragma cplusplus on
-class Unk4CE03C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18();
-    virtual void vf1C(); virtual void vf20(); virtual void vf24();
-};
 static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
-class Unk4DC208 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
 static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 extern u8 lbl_1_data_13F1F4[12];
@@ -138,14 +130,6 @@ extern s32 Pane_SetPos(void*);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-class Unk4C092C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(void *);
-};
 static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
 
 extern "C" {
@@ -397,7 +381,6 @@ extern s32 Season_GetYearIndex(void);
 
 #pragma dont_inline reset
 #pragma dont_inline on
-typedef struct F4D4F98 { u8 f80 : 1; u8 x : 3; u8 f08 : 1; u8 f04 : 1; u8 f02 : 1; u8 f01 : 1; } F4D4F98;
 #define Q4D4F98 ((F4D4F98 *)(q + 1))
 
 #pragma dont_inline reset
@@ -427,7 +410,6 @@ extern "C" extern u8 lbl_1_data_140858[];
 extern "C" extern u8 lbl_1_data_140864[];
 extern "C" extern u8 lbl_1_data_13F1F4[12];
 extern "C" extern u8 lbl_1_data_13F1E8[12];
-class Thing4D6674 { public: virtual ~Thing4D6674(); };
 /* list of things in linked blocks of 64 */
 #define LIST_4D6674(NAME, T, VT, BLOCKVT, OUTERVT) \
 struct Block##NAME { \
@@ -549,10 +531,6 @@ struct Grid4D6674 : Part4D6674 {
 #pragma inline_max_total_size(10000)
 #pragma cplusplus on
 /* list in blocks of 64 things; each block frees the next one */
-class Thing4D6D0C { public: virtual ~Thing4D6D0C(); };
-struct Block4D6D0C { void *vt; Block4D6D0C *next; Block4D6D0C *prev; Thing4D6D0C *items[64]; };
-struct List4D6D0C { void *vt; u32 count; s32 blocks; s32 last; Block4D6D0C head; void *vtOuter; };
-struct Iter4D6D0C { List4D6D0C *list; u32 index; };
 static inline Thing4D6D0C **at_4D6D0C(Iter4D6D0C *it) {
     u32 k;
     u32 block = it->index >> 6;
@@ -619,8 +597,6 @@ struct Setup4D6D0C { u8 points; u8 lines; f32 x4; f32 x8; Marks4D6D0C a; Values4
 
 #pragma dont_inline off
 #pragma auto_inline on
-typedef struct Block4D78E4 { void *vt; struct Block4D78E4 *next; struct Block4D78E4 *prev; void *items[64]; } Block4D78E4;
-typedef struct { void *vt; u32 count; s32 blocks; s32 last; Block4D78E4 head; } Texts4D78E4;
 static inline void *at_4D78E4(Texts4D78E4 *list, u32 index) {
     u32 k;
     Block4D78E4 *p;
@@ -1039,8 +1015,6 @@ extern "C" void *LifeGoalLine_Destroy(void *arg0, s32 arg1) {
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" void *Label_Add(void *, s32, s32);
 /* 16-bit text ends in 0xFFFF */
-typedef struct { u16 code[11]; } Digits4D8C90;
-typedef struct { u16 code[2]; } Codes4D8C90;
 /* the same, on a word boundary */
 typedef struct { Digits4D8C90 text; } __attribute__((aligned(4))) DigitsCell4D8C90;
 typedef struct { Codes4D8C90 text; } __attribute__((aligned(4))) CodesCell4D8C90;
@@ -1124,7 +1098,6 @@ static inline u16 *textNumber4D8C90(s32 n) {
     return gNumberText;
 }
 /* what the line is about */
-struct Entry4D8C90 { u8 pad0[4]; u16 kind; u8 pad6[2]; u16 count; };
 /* name of the entry, its number and what is counted */
 static inline u16 *countText4D8C90(Entry4D8C90 *entry) {
     memset(lbl_1_bss_1DFE0, 0xFFFF, 44);
@@ -1152,22 +1125,6 @@ static inline void entryText4D8C90(Entry4D8C90 *entry, u16 *&text) {
         break;
     }
 }
-class Label4D8C90 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
-    virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void setText(u16 *);
-};
-class Line4D8C90 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
-    virtual void v1C(); virtual void attach(void *, s32);
-    u8 pad4[0xFC];
-    u8 node[0xE0];
-    u16 *text;
-    Entry4D8C90 *entry;
-    Label4D8C90 *label;
-};
 extern "C" extern void *lbl_1_data_140D54[];
 static inline Line4D8C90 *newLine4D8C90(void) {
     Line4D8C90 *line = (Line4D8C90 *)Memory_New(0x1F0);

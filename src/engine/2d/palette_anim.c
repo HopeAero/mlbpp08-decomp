@@ -1,5 +1,6 @@
 /* Functions from 0x80021D74 to 0x80022500. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/file/flip_sprite.h"
 #include "engine/gfx/texture_scroll.h"
 #include "engine/memory.h"
@@ -8,24 +9,6 @@
 u8 *Picture_GetPalettes(s32);
 void Picture_SetPalettes(void *, void *);
 M2C_UNK PaletteAnim_CopyPalettes();
-typedef struct Unk80021FCC {
-    void *vtbl;
-    u8 unk4[0x34];
-    s32 track;
-    s32 picture;
-    s32 savedPalettes;
-    s32 part;
-    u8 palettes[8];
-    s32 copyBuffer;
-    u8 restart : 1;
-    u8 playing : 1;
-    u8 loop : 1;
-    u8 active : 1;
-    u8 unk54_4 : 1;
-    u8 unk54_5 : 3;
-    f32 speed;
-    f32 time;
-} Unk80021FCC;
 
 struct Unk80022380 *UpdateTask_Create(struct Unk80022380 *);
 extern s32 lbl_8031ABC8[2];
@@ -301,13 +284,6 @@ void *fn_800222A0(void *arg0) {
     return arg0;
 }
 
-typedef struct Unk80022380 {
-    void **vtbl;
-    u8 unk4[0x30];
-    u8 unk34_7 : 1;
-    u8 unk34_6 : 1;
-    u8 unk34_0 : 6;
-} Unk80022380;
 
 extern s32 lbl_8031ABC8[2];
 extern s32 gUpdateTaskCount;

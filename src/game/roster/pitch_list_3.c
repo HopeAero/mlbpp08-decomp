@@ -1,5 +1,6 @@
 /* Functions from 0x00089F2C to 0x0008A290 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/file/file_data.h"
@@ -19,13 +20,6 @@
         (dst) = cur_ / len_;                            \
     }
 extern void *Surf_Create(s32, void *, s32, void *, s32);
-#pragma cplusplus on
-struct VObjB8094Cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -33,19 +27,6 @@ extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
-#pragma cplusplus on
-class VCallObj96324 {
-public:
-    virtual void vf08(int); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(int);
-};
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
-#pragma cplusplus reset
 extern void *lbl_1_data_9464[];
 extern u8 *gAtBat;
 

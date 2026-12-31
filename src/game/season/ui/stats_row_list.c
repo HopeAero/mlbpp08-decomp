@@ -1,5 +1,6 @@
 /* Functions from 0x005A8C00 to 0x005B1810 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -101,8 +102,6 @@ static inline s32 tb5AD408(const u8 *p) { s32 s = p[0] - (p[1] + p[2] + p[3]); r
 
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { u32 q0 : 10; u32 q1 : 10; u32 q2 : 10; u32 q3 : 2; } W5AD8B8;
-typedef struct { u8 pad[0x94]; W5AD8B8 w94; W5AD8B8 w98; W5AD8B8 w9c; } P5AD8B8;
 static inline P5AD8B8 *Get5AD8B8(s32 id) {
     s32 diff = id - gPlayerSeasonStatsFirstId;
     if (diff < 0) diff = 0;
@@ -118,9 +117,6 @@ static inline u32 S5AD8B8(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) {
 
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { u32 x0 : 14; u32 x1 : 14; u32 x2 : 4; } W5AE2A4;
-typedef struct { u32 x0 : 14; u32 x1 : 17; u32 x2 : 1; } V5AE2A4;
-typedef struct { u8 pad[0x64]; W5AE2A4 w64; W5AE2A4 w68; W5AE2A4 w6c; W5AE2A4 w70; W5AE2A4 w74; V5AE2A4 w78; } P5AE2A4;
 static inline P5AE2A4 *Get5AE2A4(s32 id) {
     s32 diff = id - gPlayerPostseasonStatsFirstId;
     if (diff < 0) diff = 0;
@@ -138,9 +134,6 @@ static inline int OB5AE2A4(u32 h, u32 bb, u32 hbp, u32 ab, u32 sf) {
 
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { u32 x0 : 14; u32 x1 : 14; u32 x2 : 4; } W5AE51C;
-typedef struct { u32 x0 : 14; u32 x1 : 17; u32 x2 : 1; } V5AE51C;
-typedef struct { u8 pad[0x64]; W5AE51C w64; W5AE51C w68; W5AE51C w6c; W5AE51C w70; W5AE51C w74; V5AE51C w78; } P5AE51C;
 static inline P5AE51C *Get5AE51C(s32 id) {
     s32 diff = id - gPlayerPostseasonStatsFirstId;
     if (diff < 0) diff = 0;
@@ -155,9 +148,6 @@ static inline u32 S5AE51C(u32 a1, u32 b0, u32 b1, u32 c0, u32 c1) {
 
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { u32 x0 : 14; u32 x1 : 14; u32 x2 : 4; } W5AE698;
-typedef struct { u32 x0 : 14; u32 x1 : 17; u32 x2 : 1; } V5AE698;
-typedef struct { u8 pad[0x64]; W5AE698 w64; W5AE698 w68; W5AE698 w6c; W5AE698 w70; W5AE698 w74; V5AE698 w78; } P5AE698;
 static inline P5AE698 *Get5AE698(s32 id) {
     s32 diff = id - gPlayerPostseasonStatsFirstId;
     if (diff < 0) diff = 0;
@@ -172,8 +162,6 @@ static inline int TB5AE698(u32 h, u32 d, u32 t, u32 hr) {
 
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { u32 q0 : 10; u32 q1 : 10; u32 q2 : 10; u32 q3 : 2; } W5AE6FC;
-typedef struct { u8 pad[0x40]; W5AE6FC w40; W5AE6FC w44; W5AE6FC w48; W5AE6FC w4c; W5AE6FC w50; W5AE6FC w54; W5AE6FC w58; W5AE6FC w5c; } P5AE6FC;
 static inline P5AE6FC *Get5AE6FC(s32 id) {
     s32 diff = id - gPlayerSeasonStatsFirstId;
     if (diff < 0) diff = 0;
@@ -191,9 +179,6 @@ static inline int AB5AE6FC(u32 pa, u32 bb, u32 hbp, u32 sf, u32 sh) {
 
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { u32 x0 : 14; u32 x1 : 14; u32 x2 : 4; } W5AE790;
-typedef struct { u32 x0 : 14; u32 x1 : 17; u32 x2 : 1; } V5AE790;
-typedef struct { u8 pad[0x64]; W5AE790 w64; W5AE790 w68; W5AE790 w6c; W5AE790 w70; W5AE790 w74; V5AE790 w78; } P5AE790;
 static inline P5AE790 *Get5AE790(s32 id) {
     s32 diff = id - gPlayerPostseasonStatsFirstId;
     if (diff < 0) diff = 0;
@@ -208,14 +193,11 @@ static inline int OB5AE790(u32 h, u32 bb, u32 hbp, u32 ab, u32 sf) {
 
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { u32 q0 : 10; u32 q1 : 10; u32 q2 : 10; u32 q3 : 2; } W5AE7F4;
-typedef struct { u8 pad[0x40]; W5AE7F4 w40; W5AE7F4 w44; W5AE7F4 w48; W5AE7F4 w4c; W5AE7F4 w50; W5AE7F4 w54; W5AE7F4 w58; W5AE7F4 w5c; } P5AE7F4;
 static inline P5AE7F4 *Get5AE7F4(s32 id) {
     s32 diff = id - gPlayerSeasonStatsFirstId;
     if (diff < 0) diff = 0;
     return (P5AE7F4 *)(gPlayerSeasonStats + gPlayerSeasonStatsSize * diff);
 }
-typedef struct { u32 x0 : 14; u32 x1 : 10; u32 x2 : 8; } Z5AE7F4;
 #define PA(p) (((Z5AE7F4 *)&(p)->w58)->x0)
 static inline u32 AB5AE7F4(P5AE7F4 *p) { return PA(p) - p->w48.q1 - p->w50.q0 - p->w4c.q2 - p->w54.q0; }
 static inline u32 H5AE7F4(P5AE7F4 *p) { return p->w40.q2; }
@@ -232,9 +214,6 @@ static inline int OB5AE7F4(u32 ab, u32 h, u32 bb, u32 hbp, u32 sf) {
 
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { u32 x0 : 14; u32 x1 : 14; u32 x2 : 4; } W5AE908;
-typedef struct { u32 x0 : 14; u32 x1 : 17; u32 x2 : 1; } V5AE908;
-typedef struct { u8 pad[0x64]; W5AE908 w64; W5AE908 w68; W5AE908 w6c; W5AE908 w70; W5AE908 w74; V5AE908 w78; } P5AE908;
 static inline P5AE908 *Get5AE908(s32 id) {
     s32 diff = id - gPlayerPostseasonStatsFirstId;
     if (diff < 0) diff = 0;
@@ -249,8 +228,6 @@ static inline int TB5AE908(u32 h, u32 d, u32 t, u32 hr) {
 
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { u32 q0 : 10; u32 q1 : 10; u32 q2 : 10; u32 q3 : 2; } W5AE964;
-typedef struct { u8 pad[0x40]; W5AE964 w40; W5AE964 w44; W5AE964 w48; W5AE964 w4c; W5AE964 w50; W5AE964 w54; W5AE964 w58; W5AE964 w5c; } P5AE964;
 static inline P5AE964 *Get5AE964(s32 id) {
     s32 diff = id - gPlayerSeasonStatsFirstId;
     if (diff < 0) diff = 0;
@@ -569,16 +546,6 @@ void *StatsRowList_Destroy(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-struct VObj5AFD30 {
-    virtual ~VObj5AFD30();
-};
-struct Obj5AFD30 {
-    u8 pad0[0xbf0];
-    u8 mBF0[0x120];
-    u8 mD10[0x120];
-    u8 mE30[0x120];
-    VObj5AFD30 *mF50[2];
-};
 extern "C" {
     void CellStripList_Begin(void *, u32);
     s32 *CellStripListIter_Deref(void *);

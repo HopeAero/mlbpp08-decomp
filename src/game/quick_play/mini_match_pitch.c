@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -31,7 +32,6 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/glyph_text.h"
 #include "game/match/announcer.h"
-typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
 #define MS_J (I296.j)
@@ -39,15 +39,6 @@ extern MSortState I296;
 #define MS_N (I296.n)
 #define MS_A (I296.a)
 #define MS_B (I296.b)
-typedef struct { s32 a; s32 b; } Fn2C39ACE;
-typedef struct {
-    u8 pad0[0x200];
-    s32 count;
-    s32 units;
-    u8 pad1[4];
-    u8 list[0x714];
-    Fn2C39ACE tbl[200];
-} Fn2C39ACS;
 static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
     s32 k;
     for (k = lo; k < hi; k++) {
@@ -94,10 +85,6 @@ extern void *Picture_ResolveData(s32, u32);
 extern void MessageWindow_Create(void *);
 extern void *lbl_1_data_6DCE0[];
 #pragma cplusplus on
-class Del28276C {
-public:
-    virtual ~Del28276C();
-};
 class Unk28276C {
 public:
     void *vtbl;
@@ -129,21 +116,7 @@ extern int (*gAbilityTestsById[114])(void *);
 
 extern s32 (*gAbilityGradesById[17])(void *);
 
-typedef struct Unk28FA58Elem {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3[0x41];
-    u8 unk44;
-    u8 unk45[0x2B];
-} Unk28FA58Elem;
 
-typedef struct Unk28FA58 {
-    u8 unk0[0x10];
-    u8 unk10;
-    u8 unk11[0x89F];
-    Unk28FA58Elem unk8B0[4];
-} Unk28FA58;
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
@@ -185,11 +158,6 @@ void (TextWindow_StepStart)();
 #pragma dont_inline reset
 
 #pragma cplusplus on
-class V280318 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
-    virtual void v1C(); virtual void v20(); virtual void v24(); virtual s32 f28(s32 *); virtual s32 f2C(s32 *, u16); virtual void f30();
-};
 #pragma dont_inline off
 static inline s32 F28_280318(void *o, s32 *a) { return ((V280318 *)o)->f28(a); }
 static inline s32 F2C_280318(void *o, s32 *a, u16 b) { return ((V280318 *)o)->f2C(a, b); }

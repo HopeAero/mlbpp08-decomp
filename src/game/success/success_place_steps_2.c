@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -39,16 +40,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern u8 lbl_1_bss_E7B0[];
 extern int Input_IsAcceptPressed(int);
-#pragma cplusplus on
-struct VObj_1FE2B0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-    virtual void vf30(s32, s32, s32, s32);
-    virtual s32 vf34();
-};
-
-#pragma cplusplus reset
 
 extern s32 lbl_1_bss_B9B8[2];
 
@@ -110,7 +101,6 @@ extern u8 *gMatch;
 
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
 
 #pragma use_lmw_stmw on
@@ -125,12 +115,6 @@ extern u8 *gMatch;
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -139,9 +123,11 @@ extern u8 *gMatch;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma cplusplus on
 extern "C" int Input_IsDownPressed(int);
@@ -222,7 +208,6 @@ extern "C" int Input_IsUpPressed(int);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern int Input_IsCancelPressed(int);
 extern int Input_IsUpPressed(int);
@@ -522,38 +507,6 @@ int SuccessPlaceMenu_Finish(void *arg0) {
     fn_800224D4(arg0, 1);
     return 1;
 }
-
-typedef struct Item215A88 {
-    s8 unk0;
-    u8 pad1;
-    s16 unk2;
-    s16 unk4;
-    u8 pad6[6];
-} Item215A88;
-
-typedef struct Obj215A88 {
-    u8 pad0[0x40];
-    s8 unk40;
-    u8 pad41[0x1B];
-    void *unk5C;
-    u8 pad60[0x94];
-    void *unkF4[2];
-    Item215A88 unkFC[8];
-    u8 pad15C[0x60];
-    s8 unk1BC;
-    s8 unk1BD;
-    u8 unk1BE;
-    u8 pad1BF[0xF];
-    s16 unk1CE;
-    u8 unk1D0;
-    u8 pad1D1[9];
-    u8 unk1DA;
-    u8 unk1DB;
-    u8 unk1DC;
-    u8 pad1DD;
-    u16 unk1DE;
-    u8 unk1E0;
-} Obj215A88;
 
 s32 SuccessPlaceMenu_GetSelected(Obj215A88 *arg0);
 

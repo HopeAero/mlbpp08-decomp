@@ -1,5 +1,6 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -20,12 +21,7 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/system/task.h"
 #pragma cplusplus on
-struct Ptmf550B68 {
-    u8 pad[0x2B98];
-    void (Ptmf550B68::*pmf)();
-};
 extern "C" void Screen_Update(void *);
-class Del55AC9C { public: virtual ~Del55AC9C(); };
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 Screen_GetLayer(void *, s32);
@@ -44,13 +40,6 @@ typedef struct Unk435214Tbl {
 
 void *SeasonItemCountsMenu_Create(void *);
 void SeasonItemCountsMenu_SetStep(void *, s32);
-#pragma cplusplus on
-struct VObj55AE30 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 
 void SeasonScreen_Build(void *);
 

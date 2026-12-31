@@ -1,5 +1,6 @@
 /* Functions from 0x001AD6EC to 0x001B024C of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -57,12 +58,6 @@ extern "C" void NumberText_SetAlign(void *obj, s32);
 extern "C" void NumberText_SetValue(void *obj, s32, s32, s32);
 struct Obj1AFACC {
     virtual ~Obj1AFACC();
-};
-struct fn_1_4071D8_cls {
-    virtual void vf08(int a);
-};
-struct fn_1_4072EC_cls {
-    virtual ~fn_1_4072EC_cls();
 };
 struct Obj1AF8B0Sub {
     virtual void vf08();

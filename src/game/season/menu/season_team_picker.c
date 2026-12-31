@@ -1,5 +1,7 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -19,9 +21,6 @@
 #include "game/menu/keyboard.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/text_picture.h"
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void TeamPicker_Add(void *, s32, s32, s32, s32, s32, void *);
@@ -38,17 +37,10 @@ extern void TeamPicker_StartBack(void *);
 extern void TeamPicker_StartNextGroup(void *);
 extern void TeamPicker_StartPreviousGroup(void *);
 typedef struct { u8 pad0[0x38]; s32 f38[2]; u8 pad40[0x658 - 0x40]; s32 f658[2]; void *f660[7]; } Unk5BB3D0;
-typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 /* list screen refreshed by TradeReportList_DrawVisibleRows: eleven visible rows over up to 30 entries */
 #pragma cplusplus on
 struct Unk5C2F8C;
 typedef int (Unk5C2F8C::*Unk5C2F8CFn)();
-struct Unk5C2F8C {
-    s32 unk0;
-    Unk5C2F8C_Hdr *unk4;
-    s32 unk8;
-    s16 unkC;
-};
 #pragma cplusplus reset
 extern void Pane_SetPos(void *, void *);
 void *SeasonTeamPicker_GetLogoPane(void *);
@@ -103,35 +95,9 @@ int RosterIdList_Append(void *arg0, u16 *arg1);
 void RosterIdList_GetItem(void *arg0);
 int PlayerRowHolder_Get(int *arg0);
 #pragma cplusplus on
-class VCls5B9 {
-public:
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-};
 struct VObj5B9 {
     char pad[0x7E0];
     VCls5B9 *obj;
-};
-class VCls5BAB {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual s32 vf1C(s32, s32);
 };
 inline s32 Call5BABvf1C(void *o, void *a, s32 b) {
     return ((VCls5BAB *)o)->vf1C((s32)a, b);
@@ -159,16 +125,6 @@ extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
-
-
-#pragma cplusplus on
-class Obj5C2604Base {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 
 extern void *WindowHolder_Destroy(void *, s32);
 
@@ -656,11 +612,6 @@ void *SeasonTeamPicker_New(void *arg0, void *arg1, s32 arg2) {
 
 extern void *lbl_1_data_14F830[];
 extern void *TeamPicker_Create(void *);
-#pragma cplusplus on
-struct fn_1_4072EC_cls {
-    virtual ~fn_1_4072EC_cls();
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void *RosterIdList_DestroyBlock(void *arg0, s32 arg1) {

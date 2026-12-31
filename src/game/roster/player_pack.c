@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -30,7 +31,6 @@
 #include "game/roster/player_sheet.h"
 /* Packs this screen loads (0 ends the list). */
 
-typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
 #define MS_J (I296.j)
@@ -38,15 +38,6 @@ extern MSortState I296;
 #define MS_N (I296.n)
 #define MS_A (I296.a)
 #define MS_B (I296.b)
-typedef struct { s32 a; s32 b; } Fn2C39ACE;
-typedef struct {
-    u8 pad0[0x200];
-    s32 count;
-    s32 units;
-    u8 pad1[4];
-    u8 list[0x714];
-    Fn2C39ACE tbl[200];
-} Fn2C39ACS;
 static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
     s32 k;
     for (k = lo; k < hi; k++) {
@@ -54,9 +45,6 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
         s->tbl[k].b = -1;
     }
 }
-#pragma cplusplus on
-struct VObj2B485C { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-#pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
 typedef struct {
     u32 pad0 : 16;
@@ -158,12 +146,6 @@ typedef struct W78b { u8 pad[0x78]; s32 pad0 : 4; s32 a : 2; s32 rest : 26; } W7
 typedef struct W68u { u8 pad[0x68]; u32 pad0 : 14; u32 a : 2; u32 b : 2; u32 rest : 14; } W68u;
 typedef struct W68s { u8 pad[0x68]; s32 pad0 : 18; s32 c : 2; s32 rest : 12; } W68s;
 typedef struct W6C { u8 pad[0x6C]; s32 pad0 : 24; s32 a : 2; s32 rest : 6; } W6C;
-#pragma cplusplus on
-class Del28276C {
-public:
-    virtual ~Del28276C();
-};
-#pragma cplusplus reset
 static s32 lbl_1_data_724E0[2];
 static s32 lbl_1_data_724E8[4][4];
 extern s32 CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
@@ -181,26 +163,9 @@ s32 Player_GetNightGameTrait();
 typedef struct Bits4C { u32 pad0 : 16; u32 lo3 : 3; u32 mid6 : 6; u32 rest : 7; } Bits4C;
 typedef struct Bits54 { u32 hi12 : 12; u32 rest : 20; } Bits54;
 typedef struct Bits80 { u32 pad0 : 5; u32 b5 : 1; u32 pad6 : 3; u32 f9 : 4; u32 b13 : 1; u32 pad14 : 6; u32 year : 11; u32 b31 : 1; } Bits80;
-typedef struct Bits50x { u8 pad[0x50]; u32 pad0 : 5; u32 f8 : 8; u32 rest : 19; } Bits50x;
 typedef struct Bits54x { u8 pad[0x54]; u32 pad0 : 20; u32 f3 : 3; u32 rest : 9; } Bits54x;
 typedef struct Bits54y { u8 pad[0x54]; u32 pad0 : 23; u32 f4 : 4; u32 rest : 5; } Bits54y;
 typedef struct Bits54z { u8 pad[0x54]; u32 pad0 : 27; u32 f4 : 4; u32 rest : 1; } Bits54z;
-
-typedef struct Unk28FA58Elem {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3[0x41];
-    u8 unk44;
-    u8 unk45[0x2B];
-} Unk28FA58Elem;
-
-typedef struct Unk28FA58 {
-    u8 unk0[0x10];
-    u8 unk10;
-    u8 unk11[0x89F];
-    Unk28FA58Elem unk8B0[4];
-} Unk28FA58;
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
@@ -265,20 +230,11 @@ s8 Player_GetClutchTrait(void *arg0);
 
 s8 Player_GetVersusLeftyTrait(void *arg0);
 
-
-
-
-
-
-
-
 s8 Player_GetAfterHitTrait(void *arg0);
 
 s8 Player_GetFastballLifeTrait(void *arg0);
 
 s8 Player_GetBreakingSpinTrait(void *arg0);
-
-
 
 #pragma dont_inline on
 
@@ -287,7 +243,6 @@ s8 Player_HasHitForAvgTrait(void *arg0);
 int Player_GetBasesLoadedTrait(void *arg0);
 
 s8 Player_HasPowerHitterTrait(void *arg0);
-
 
 s8 Player_HasOppositeFieldTrait(void *arg0);
 
@@ -315,35 +270,11 @@ s8 Player_HasIntimidatingHitterTrait(void *arg0);
 
 s8 Player_HasRefinedTrait(void *arg0);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 s8 Player_HasShortTemperTrait(void *arg0);
 
 s8 Player_HasBattlerTrait(void *arg0);
 
 s8 Player_HasPokerFaceTrait(void *arg0);
-
-
-
-
-
-
 
 #pragma dont_inline on
 
@@ -359,7 +290,6 @@ void Player_HasGoodEyeTrait(void *arg0, void *arg1);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -371,7 +301,6 @@ void Player_HasGoodEyeTrait(void *arg0, void *arg1);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -468,17 +397,6 @@ extern "C" void *CursorFrame_New(void *, s32);
 #pragma cplusplus reset
 
 /* The match settings word of Match_GetRules, with the two flags of Bits297E7C.b apart. */
-typedef struct Bits2A8078 {
-    u32 a : 3;
-    u32 pad1 : 6;
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 c : 2;
-    u32 f : 1;
-    u32 pad2 : 11;
-    u32 d : 1;
-    u32 pad3 : 6;
-} Bits2A8078;
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

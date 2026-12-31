@@ -1,5 +1,6 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -64,11 +65,7 @@ extern void *lbl_1_data_161C74[];
 extern void *SeasonPracticeIconSlide_Create(void *arg0);
 extern void fn_1_6BC870(void *arg0);
 #pragma cplusplus on
-class Obj6BD6D0 {
-};
 typedef void (Obj6BD6D0::*Obj6BD6D0Fn)();
-class Obj6B67B0 {
-};
 typedef void (Obj6B67B0::*Obj6B67B0Fn)();
 #pragma cplusplus reset
 extern void SeasonPracticeScrollList_ClearHeaders(void *);
@@ -169,7 +166,6 @@ extern void Pane_SetPos(void *, void *);
 #pragma opt_lifetimes off
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-typedef struct { u8 pad[8]; u8 l1[12][0x18]; u8 l2[0x2c][0x18]; } S6B8148;
 #define L1(n) (((S6B8148 *)self)->l1[n])
 #define L2(n) (self + (n) * 0x18 + 0x128)
 

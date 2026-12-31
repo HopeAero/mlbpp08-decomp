@@ -1,5 +1,6 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/profile/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -20,9 +21,6 @@
 #include "game/match/menu/batter_stats_panel.h"
 #include "engine/2d/picture.h"
 #include "game/edit/looks_editor.h"
-#pragma cplusplus on
-class Fn51F124Del { public: virtual ~Fn51F124Del(); };
-#pragma cplusplus reset
 void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
 struct V51F334 {
@@ -55,16 +53,13 @@ void __construct_array(void *, void *, void *, s32, s32);
 s32 Scene_LoadCursor(void *, s32, s32);
 extern void *lbl_1_data_144D18[];
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 
@@ -366,13 +361,6 @@ void __construct_array(void *, void *, void *, s32, s32);
 #pragma inline_max_size(2000)
 #pragma opt_unroll_loops on
 /* things the screen draws: made by other files, freed through their own destructor */
-struct Part51FA18 {
-    virtual ~Part51FA18();
-    virtual void vf0C(); virtual void show(s32 on); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void setSize(f32 w, f32 h);
-};
 struct Base51FA18 {
     void *vtable;
     u8 pad4[0x2934];

@@ -1,5 +1,7 @@
 /* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -20,30 +22,7 @@ static inline void push59B9D4(int *s, int v) {
     s[3]++;
 }
 
-
 #pragma cplusplus on
-class Unk59A094 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50(void *, int);
-};
 struct Unk59DC40Cls {
     virtual ~Unk59DC40Cls();
 };
@@ -89,13 +68,6 @@ public:
 
 #pragma cplusplus reset
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class Unk59D594Obj {
-public:
-    virtual void vf08(int);
-};
 #pragma cplusplus reset
 
 extern s32 Node_IsVisible(void *);
@@ -205,8 +177,6 @@ static inline void fn_1_599AA0_inl(u8 *arg0, void *arg1) {
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-
 
 #pragma cplusplus on
 #pragma dont_inline on

@@ -1,5 +1,7 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "pair.h"
 #include "game/match/match_setup.h"
 #include "game/life/life_talk_morning.h"
@@ -8,32 +10,7 @@
 #include "game/ui/glyph_text.h"
 #include "game/life/life_club_offers_panel.h"
 #include "game/season/roster_plan.h"
-typedef struct Fn4A2A60Obj {
-    u8 pad0[0x4C];
-    u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
-    u32 pad50;
-    u32 a54_0 : 12; u32 a54_12 : 20;
-    u32 pad58;
-    u32 a5C_0 : 22; u32 a5C_22 : 4; u32 a5C_26 : 6;
-    u32 pad60[2];
-    u32 a68_0 : 20; u32 a68_20 : 3; u32 a68_23 : 4; u32 a68_27 : 5;
-    u32 a6C_0 : 8; u32 a6C_8 : 4; u32 a6C_12 : 4; u32 a6C_16 : 4; u32 a6C_20 : 4; u32 a6C_24 : 8;
-    u32 pad70[2];
-    u32 a78_0 : 6; u32 a78_6 : 8; u32 a78_14 : 16; u32 a78_30 : 2;
-    u32 pad7C;
-    u32 a80_0 : 20; u32 a80_20 : 11; u32 a80_31 : 1;
-    u32 a84_0 : 4; u32 a84_4 : 5; u32 a84_9 : 23;
-} Fn4A2A60Obj;
-typedef struct {
-    u32 : 27, a64_27 : 2, a64_29 : 2, : 1;
-    u32 a68_0 : 2, : 6, a68_8 : 2, a68_10 : 2, a68_12 : 2, : 4, a68_18 : 2, : 12;
-    u32 : 24, a6C_24 : 2, a6C_26 : 3, a6C_29 : 3;
-    u32 a70_0 : 1, a70_1 : 2, : 4, a70_7 : 1, : 9, a70_17 : 2, a70_19 : 2, a70_21 : 2, : 4, a70_27 : 2, a70_29 : 2, a70_31 : 1;
-    u32 a74_0 : 1, a74_1 : 2, : 4, a74_7 : 3, a74_10 : 1, : 1, a74_12 : 2, : 18;
-    u32 : 6, a78_6 : 8, a78_14 : 8, a78_22 : 8, : 2;
-} Flags4ADD94;
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void Life_StepCondition(void);
@@ -94,7 +71,6 @@ typedef struct RecLog4A2BC4 {
     u16 pad1292;
     Rec4A2BC4 recs[399];
 } RecLog4A2BC4;
-typedef struct { u16 a, b; } U16Pair;
 typedef struct { u8 pad[0x68BC]; u32 hi : 21; u32 fa : 1; u32 fb : 1; u32 lo : 9; } Fn4A3C34Bits;
 typedef struct { u8 pad[0x68BC]; u32 p0 : 6; u32 f6 : 1; u32 pad7 : 1; u32 f8 : 1; u32 f9 : 1; u32 rest : 22; } Fn4A39Bits;
 typedef struct { u8 pad[0x68BC]; u32 a : 17; u32 b : 1; u32 c : 1; u32 d : 1; u32 e : 1; u32 f : 11; } Fn4A3Flags;
@@ -104,14 +80,6 @@ extern void *memset(void *, int, u32);
 extern u16 Life_GetDebutDay(void);
 extern s32 Life_GetBabyDueDay(void);
 
-typedef struct Unk4A2C8C {
-    u32 year : 8;
-    u32 month : 4;
-    u32 day : 5;
-    u32 pad : 15;
-    u16 unk4;
-    u8 unk6;
-} Unk4A2C8C;
 extern u16 Life_GetTitleCount(void);
 extern Unk4A2C8C *Life_GetTitleEntry(s32);
 typedef struct Rec4A2C3C {
@@ -1779,21 +1747,6 @@ extern "C" void Life_KeepYearRecord(s32 n, void *__restrict src) {
 #pragma inline_max_total_size(100000)
 /* State of the season kept outside the save tables: options of the current game, lists of moves, results of the
    last games and the players being edited. The names say what is known; the rest are offsets. */
-class Day4A3F {
-    public:
-    u32 month : 4; u32 monthTo : 4; u32 day : 5; u32 kind : 4; u32 rest : 15;
-    Day4A3F() { month = 0; monthTo = 0; day = 0; kind = 0; }
-};
-class Mark4A3F {
-    public:
-    u16 a; u8 b;
-    Mark4A3F() { a = 0; b = 0; }
-};
-class Result4A3F {
-    public:
-    s32 a, b; u16 c; Day4A3F when; u16 d; u8 e, f;
-    Result4A3F() { a = 0; b = 0; c = 0; d = 0; e = 0; f = 0; }
-};
 class Lineup4A3F {
     public:
     u8 a[0x14]; u8 b[0x62]; u8 c[0x1A]; u8 d[0x12];
@@ -1804,49 +1757,11 @@ class Ten4A3F {
     u8 a[10];
     Ten4A3F() { memset(a, 0, sizeof(a)); }
 };
-class Marks4A3F {
-    public:
-    u8 count; Mark4A3F mark[36];
-    Marks4A3F() : count(0) {}
-};
-class Move4A3F {
-    public:
-    Day4A3F when; u16 player[4];
-    Move4A3F() { for (s32 i = 0; i < 4; i++) player[i] = 0; }
-};
-class Offer4A3F {
-    public:
-    Day4A3F when; u32 a, b;
-    Offer4A3F() { }
-};
-class Deal4A3F {
-    public:
-    Day4A3F when; u32 a, b, c;
-    Deal4A3F() { }
-};
-class Pair4A3F {
-    public:
-    u16 a, b;
-    Pair4A3F() { a = 0; b = 0; }
-    void clear() { a = 0; b = 0; }
-};
-class Item4A3F {
-    public:
-    u8 a, b, c; Day4A3F when;
-    Item4A3F() { a = 0; b = 0; c = 0; }
-    void clear() { a = 0; b = 0; c = 0; }
-};
 class Slot4A3F {
     public:
     s32 a; u8 b[0x14]; Day4A3F when; u8 c, d;
     Slot4A3F() { clear(); }
     void clear() { a = 0; c = 0; d = 0; memset(b, 0, sizeof(b)); }
-};
-class Date4A3F {
-    public:
-    u32 month : 4; u32 monthTo : 4; u32 day : 5; u32 kind : 4; u32 rest : 15;
-    Date4A3F() { clear(); }
-    void clear() { month = 11; monthTo = 11; day = 6; kind = 0; }
 };
 class Work4A3F {
     public:

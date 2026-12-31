@@ -1,5 +1,7 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/practice/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -35,7 +37,6 @@ void *PracticePitchingMenu_Create(void *);
 #ifdef __cplusplus
 }
 #endif
-typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
 #define MS_J (I296.j)
@@ -43,15 +44,6 @@ extern MSortState I296;
 #define MS_N (I296.n)
 #define MS_A (I296.a)
 #define MS_B (I296.b)
-typedef struct { s32 a; s32 b; } Fn2C39ACE;
-typedef struct {
-    u8 pad0[0x200];
-    s32 count;
-    s32 units;
-    u8 pad1[4];
-    u8 list[0x714];
-    Fn2C39ACE tbl[200];
-} Fn2C39ACS;
 static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
     s32 k;
     for (k = lo; k < hi; k++) {
@@ -62,52 +54,8 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
 extern s32 Player_IsUsed(void *);
 extern void ListCursor_SetCount(void *, s32);
 extern s32 ListCursor_GetCount(void *);
-#pragma cplusplus on
-struct VObj296FE0 { virtual void vf08(s32 flag); };
-#pragma cplusplus reset
 extern u8 lbl_1_data_6E970[224];
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
-#pragma cplusplus on
-struct VObjA8F60 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual int vf28(); virtual int vf2C();
-};
-struct ObjA8F60 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(int, int); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC();
-    u8 pad[0x2A20 - 4];
-    VObjA8F60 *obj;
-};
-class VObj2A50DC {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
-#pragma cplusplus reset
 extern void ListCursor_SetIndex(void *, s32);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 extern void *lbl_1_data_6EB50[];
@@ -168,23 +116,6 @@ extern s32 ListCursor_GetIndex(void *);
 extern s32 ListCursor_GetCount(void *);
 extern s32 ListCursor_GetVisibleRows(void *);
 extern void PlayerCard_SetPlayer(void *, void *);
-
-
-typedef struct Unk28FA58Elem {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3[0x41];
-    u8 unk44;
-    u8 unk45[0x2B];
-} Unk28FA58Elem;
-
-typedef struct Unk28FA58 {
-    u8 unk0[0x10];
-    u8 unk10;
-    u8 unk11[0x89F];
-    Unk28FA58Elem unk8B0[4];
-} Unk28FA58;
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
@@ -361,8 +292,6 @@ static inline f32 mirrorForSide(u8 side, f32 value) {
 #pragma dont_inline reset
 
 /* The batter (0) and the runners on each base (1-3). */
-typedef struct { u8 player; u8 pad[0x17]; } BaseSlot;
-typedef struct { u8 pad[0x19F38]; BaseSlot slot[4]; } BaseSlotOwner;
 static inline BaseSlot *getBaseSlot(s32 base) {
     return &((BaseSlotOwner *)gMatch)->slot[base];
 }
@@ -397,7 +326,6 @@ static inline BaseSlot *getBaseSlot(s32 base) {
 #pragma dont_inline on
 
 #pragma dont_inline off
-typedef struct V3_292000 { f32 x, y, z; } V3_292000;
 
 static inline void Move_292000(V3_292000 *pos, const V3_292000 *vel, f32 div)
 {
@@ -447,7 +375,6 @@ static inline void Move_292000(V3_292000 *pos, const V3_292000 *vel, f32 div)
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 void Screen_UpdateLeave(void *);
 s8 *Match_GetPracticeSettings(void);
 
@@ -485,7 +412,6 @@ extern "C" s32 Match_GetTeam(s32);
 extern "C" s32 Arrange_GetTeam(s32);
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" s32 Input_IsRightPressed(s32);
@@ -537,13 +463,6 @@ void ListCursor_SetScrollByLine(void *, s32);
 #pragma inline_max_size(2000)
 #pragma opt_unroll_loops on
 /* things the screen draws: made by other files, freed through their own destructor */
-struct Part29C5C4 {
-    virtual ~Part29C5C4();
-    virtual void vf0C(); virtual void show(s32 on); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void setSize(f32 w, f32 h); virtual void setTeam(s32 team); virtual void setPlayer(void *player);
-};
 struct Base29C5C4 {
     void *vtable;
     u8 pad4[0x293C];
@@ -580,7 +499,6 @@ struct Images29C5C4 {
     inline Images29C5C4() { __construct_array(this, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2); }
     inline ~Images29C5C4() {}
 };
-struct Card29C5C4 { u8 data[0xE4]; };
 struct Cards29C5C4 {
     Card29C5C4 item[40];
     inline Cards29C5C4() { __construct_array(this, (void *)Player_Create, (void *)Player_Destroy, 0xE4, 40); }
@@ -729,12 +647,6 @@ void *Lineup_GetPlayerInRow(s32, s16);
 #pragma cplusplus  on
 #pragma dont_inline off
 #pragma inline_depth(8)
-class V29DB34 { public:
- virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
- virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
- virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
- virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
- virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0(s32, s32); };
 static inline void V10_29DB34(void *p, s32 n) { ((V29DB34 *)p)->v10(n); }
 static inline void V64_29DB34(void *p) { ((V29DB34 *)p)->v64(); }
 static inline void VC0_29DB34(void *p, s32 a, s32 b) { ((V29DB34 *)p)->vC0(a, b); }
@@ -774,13 +686,6 @@ void ListCursor_SetScrollByLine(void *, s32);
 #pragma inline_max_size(2000)
 #pragma opt_unroll_loops on
 /* things the screen draws: made by other files, freed through their own destructor */
-struct Part29E54C {
-    virtual ~Part29E54C();
-    virtual void vf0C(); virtual void show(s32 on); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void setSize(f32 w, f32 h); virtual void setTeam(s32 team); virtual void setPlayer(void *player);
-};
 struct Base29E54C {
     void *vtable;
     u8 pad4[0x293C];
@@ -794,7 +699,6 @@ struct Image29E54C {
     u8 data[0x100];
     inline Image29E54C() { Picture_Create(this); }
 };
-struct List29E54C { u8 data[0x6C]; };
 struct Lists29E54C {
     List29E54C item[2];
     inline Lists29E54C() { __construct_array(this, (void *)ListCursor_Create, (void *)ListCursor_Destroy, 0x6C, 2); }
@@ -803,7 +707,6 @@ struct Slide29E54C {
     u8 data[0x1C];
     inline Slide29E54C() { SlideGroup_Create(this); }
 };
-struct Player29E54C { u8 pad0[2]; u8 order; u8 pad3[9]; void *data; };
 /* choice of the starting pitcher: first the pitcher, then how he starts */
 struct Screen29E54C : public Base29E54C {
     Node29E54C clip;                /* 0x2940 */

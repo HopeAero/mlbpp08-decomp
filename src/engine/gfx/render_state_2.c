@@ -1,5 +1,6 @@
 /* Functions from 0x8001926C to 0x8001A730. */
 #include "common.h"
+#include "engine/gfx/types.h"
 #include "engine/memory.h"
 #include "engine/file/disc_queue.h"
 #include "engine/gfx/gfx.h"
@@ -19,19 +20,6 @@ extern void **gCurrentRenderState;
 extern s32 lbl_8031AB54;
 extern s32 lbl_8031AB58;
 
-typedef struct Unk80019E60Flags {
-    u8 unk0 : 1;
-    u8 unk1 : 1;
-    u8 unk2 : 1;
-    u8 unk3 : 1;
-    u8 unk4 : 1;
-    u8 unk5 : 1;
-    u8 unk6 : 1;
-    u8 unk7 : 1;
-    u8 unk8 : 1;
-    u8 unk9 : 1;
-    u8 unk10 : 6;
-} Unk80019E60Flags;
 
 typedef struct Unk80019EDCFlags {
     u32 unk0 : 17;

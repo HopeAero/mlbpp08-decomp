@@ -1,5 +1,6 @@
 /* Functions from 0x8000AC60 to 0x8000AE4C. */
 #include "common.h"
+#include "engine/file/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -27,32 +28,7 @@ struct Obj8000AD2C {
 
 #pragma dont_inline reset
 
-struct Sprite_800083DC; 
-
-
-
-struct Node_800083DC;
-typedef struct Head_800083DC { void *vtbl; struct Node_800083DC *next; struct Node_800083DC *prev; } Head_800083DC;
-typedef struct Queue_800083DC { void *vtbl; s32 size; s32 blocks; s32 used; Head_800083DC head; } Queue_800083DC;
 /* sprite: a queue of offsets, a queue of images and two tables of ids */
-typedef struct Sprite_800083DC {
-    void *vtbl;
-    Queue_800083DC layers;
-    u8 pad20[0x100];
-    void *vtbl120;
-    Queue_800083DC offsets;
-    u8 pad140[0x80];
-    void *vtbl1C0;
-    u16 unk1C4;
-    u16 unk1C6;
-    u16 unk1C8;
-    u16 capacity;
-    u8 unk1CC;
-    u8 unk1CD;
-    u32 *idsA;
-    u32 *idsB;
-    void *unk1D8;
-} Sprite_800083DC;
 #pragma push
 #pragma cplusplus on
 #pragma always_inline on
@@ -60,7 +36,6 @@ typedef struct Sprite_800083DC {
 #pragma function_align 4
 #pragma cplusplus reset
 #pragma pop
-
 
 f32 fn_8000AC60(void) { return 0.0f; }
 
@@ -166,7 +141,6 @@ s32 FlipSprite_GetAge(void *arg0) {
 /* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */
 void *lbl_80145EE8[8] = { 0, 0, (void *)fn_8000ACC4, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)UpdateTask_Update, (void *)UpdateTask_End, 0 };
 /* fixes the file offsets and coded constants of a material block just after loading it */
-
 
 /* reads the display list of a mesh and notes, for every vertex number, which bone matrix it uses */
 

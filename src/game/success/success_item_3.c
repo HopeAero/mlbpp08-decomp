@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -96,30 +97,6 @@ typedef struct { u8 a : 3; u8 f27 : 1; u8 f28 : 1; u8 f29 : 1; u8 b : 2; } Flags
 typedef struct { u32 hi : 16; u32 st : 3; u32 lo : 13; } Flags2C2C_1ED000;
 extern ItemData5EB70 gSuccessItemTable[];
 extern s32 SuccessItem_ImproveGear(void *, void *, s32, s32);
-#pragma cplusplus on
-struct MenuStateObj {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(s32 arg);
-    u8 pad[0x31];
-    s8 state;
-};
-class Obj1EA {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void vf1C(s32);
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-};
-#pragma cplusplus reset
 extern u8 Player_GetMainPosition(void *);
 
 typedef struct { u8 hi : 2; u8 f26 : 1; u8 lo : 5; } Flags2C2D;
@@ -300,7 +277,6 @@ extern u8 lbl_1_bss_E850[];
 
 #pragma dont_inline reset
 
-
 extern int Input_IsAcceptPressed(int);
 extern int Input_IsCancelPressed(int);
 extern int Input_IsUpPressed(int);
@@ -320,41 +296,6 @@ extern void *Picture_AddFromImage(void *, void *, s16 *);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct Card1E6D1C { u8 id; u8 a[8]; };
-struct Left1E6D1C {
-    u8 z;
-    u8 flag0 : 1;
-    u8 flag1 : 1;
-    u8 flag2 : 1;
-    u8 flag3 : 1;
-    u8 rest : 4;
-    u32 a : 3;
-    u32 b : 3;
-    u32 c : 3;
-    u32 d : 3;
-    u32 e : 3;
-    u32 y : 1;
-    u32 f : 3;
-    u32 g : 3;
-    u32 h : 3;
-    u32 i : 3;
-    u32 j : 3;
-    u32 x : 17;
-    s16 used[9];
-    void clearSecond() { f = 0; g = 0; h = 0; i = 0; j = 0; }
-    void clearFlags() { flag0 = 0; flag1 = 0; flag2 = 0; flag3 = 0; }
-    void clearFirst() { a = 0; b = 0; c = 0; d = 0; e = 0; }
-};
-struct G1E6D1C {
-    u8 pad0[0x2A5B];
-    u8 unk2A5B;
-    Card1E6D1C cards[3][5];
-    u8 items[12];
-    u8 pad2AEF;
-    u32 unk2AF0[4];
-    u8 pad2B00[0x12C];
-    Left1E6D1C left;
-};
 namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
 #pragma cplusplus reset
 

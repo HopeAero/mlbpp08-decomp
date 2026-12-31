@@ -1,5 +1,6 @@
 /* Functions from 0x002181C0 to 0x002188C0 of ovl_main. */
 #include "common.h"
+#include "game/success/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -22,7 +23,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern int Input_IsAcceptPressed(int);
 
-
 #include "item_data.h"
 extern void *Quad_Destroy(void *, s32);
 extern void Quad_Create(void *, void *);
@@ -30,17 +30,6 @@ extern void *gSuccessOrderBoard[];
 extern const s32 lbl_1_rodata_1A3E8[];
 extern void *lbl_1_data_5A950[];
 extern void *SuccessOrderBoard_Create(void *, void *);
-
-#pragma cplusplus on
-struct Unk21E318 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(int);
-};
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -72,7 +61,6 @@ struct Unk21E318 {
 
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
 
 #pragma use_lmw_stmw on
@@ -93,7 +81,6 @@ struct Unk21E318 {
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -101,16 +88,6 @@ struct Unk21E318 {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-
-#pragma cplusplus on
-class V1FA7A0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(int);
-};
-
-#pragma cplusplus reset
-
 
 #pragma dont_inline reset
 
@@ -153,7 +130,6 @@ public:
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -187,7 +163,6 @@ public:
 
 #pragma dont_inline reset
 
-
 extern int Input_IsCancelPressed(int);
 
 #pragma opt_loop_invariants off
@@ -202,13 +177,11 @@ extern int Input_IsCancelPressed(int);
 
 #pragma dont_inline reset
 
-
 extern int Input_IsAcceptPressed(int);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma optimization_level 0
 #pragma peephole off

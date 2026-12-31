@@ -1,5 +1,6 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/menu/types.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "pair.h"
@@ -49,11 +50,6 @@ public:
     Pm6EDA7C cur;
     u8 padC8[0xD4 - 0xC8];
     s32 index;
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObj6E1778 {
-    virtual void vf08(int);
 };
 #pragma cplusplus reset
 #pragma cplusplus on

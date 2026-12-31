@@ -1,5 +1,6 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "engine/memory.h"
 #include "pair.h"
 #include "engine/gfx/random.h"
@@ -24,8 +25,6 @@
 extern "C" {
 }
 #pragma cplusplus reset
-typedef struct Q57C96C_Node { u32 pad0; struct Q57C96C_Node *next; u32 pad8; void *items[1]; } Q57C96C_Node;
-typedef struct Q57C96C_It { u32 idx; u8 *cont; } Q57C96C_It;
 static inline void *Q57C96C_At(const Q57C96C_It *it) {
     u32 i;
     Q57C96C_Node *node;
@@ -62,16 +61,6 @@ typedef struct Unk4D8540 {
     u32 unk0_12 : 20;
 } Unk4D8540;
 
-typedef struct Unk14BB40 {
-    s32 (*unk0)(s32);
-    void (*unk4)(s32, u8);
-    u8 unk8;
-    u8 unk9;
-    u8 pad_A[2];
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} Unk14BB40;
 extern Unk14BB40 gPlayerValueKeys[];
 static inline Unk14BB40 *Unk14BB40_at(s32 i) {
     return &gPlayerValueKeys[i];
@@ -96,12 +85,6 @@ typedef struct Pair584780 {
 s32 PlayerWorth_SumAbilities(void *arg0, s32 *arg1, s32 arg2);
 s32 PlayerWorth_SumRunningAbilities(void *arg0);
 
-typedef struct Unk584D9C {
-    u32 unk0_0 : 18;
-    u32 unk0_18 : 6;
-    u32 unk0_24 : 8;
-} Unk584D9C;
-
 /* Points by grade (0-15): the main abilities, then the lesser ones. */
 static const u8 mainPoints[16] = { 0, 0, 7, 15, 25, 40, 50, 55, 60, 65, 70, 75, 80, 85, 95, 100 };
 static const u8 minorPoints[16] = { 0, 0, 3, 7, 12, 20, 25, 27, 30, 32, 35, 37, 40, 42, 47, 50 };
@@ -121,20 +104,6 @@ extern s32 PlayerWorth_SumBattingAbilities(void *);
 extern s32 PlayerWorth_ApplyAge(void *, s32, s32);
 
 #pragma cplusplus on
-class VObj_5850B4 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20(u32);
-    virtual void vf24(u32);
-};
-struct fn_1_58119C_cls {
-    virtual void vf08(int a);
-};
 struct VCls18_58565C {
     virtual void vf08();
     virtual void vf0C();
@@ -142,16 +111,6 @@ struct VCls18_58565C {
     virtual void vf14();
     virtual void vf18(void *, void *, void *);
     virtual void vf1C(void *, void *, void *);
-};
-struct VCls24_585A28 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void *vf24(void *);
 };
 #pragma cplusplus reset
 extern s32 TeamNews_AddInjury(void *, void *);
@@ -280,14 +239,6 @@ struct Vec57FD00 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma inline_depth(8)
-class Obj5809C0 {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void f14(u16, u8 *, u8 *);
-    virtual void f18(void *, u8, u8);
-};
 static inline void Call14_5809C0(Obj5809C0 *o, u16 a, u8 *b, u8 *c) { o->f14(a, b, c); }
 static inline void Call18_5809C0(Obj5809C0 *o, void *a, u8 b, u8 c) { o->f18(a, b, c); }
 #pragma cplusplus reset
@@ -324,12 +275,6 @@ typedef struct Obj5809C0 Obj5809C0;
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-
-#pragma cplusplus on
-struct Fn5826F4Cls {
-    virtual void vf08(int);
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_1_58286C_tmp(void *arg0, s32 arg1) {
@@ -883,17 +828,6 @@ extern "C" s32 Injury_RollUnused(void *self, u32 id, u8 *info);
 extern "C" s32 fn_1_591B18(void *);
 extern "C" s32 Roster_IsPlayerInMajors(void *);
 extern "C" s16 Roster_GetPlayerIdAt();
-class A584DB8 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void f14(void *, u16, void *);
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual s32 f24();
-};
-class B584DB8 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
-    virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void f38(u16, s32, s32);
-};
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline s32 F24_584DB8(void *o) { return ((A584DB8 *)o)->f24(); }
@@ -1039,28 +973,6 @@ u32 Player_IsConditionLocked(u32 arg0) {
 extern "C" u32 Condition_GetLayoffDays(void *arg0);
 extern "C" s32 Injury_Start(void *self, u32 id, u32 flags, u8 kind);
 extern "C" s32 MatchInjury_RollCause(void *);
-class Obj585154 {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual s32 f20(u32);
-    virtual void v24();
-    virtual s32 f28();
-    virtual s32 f2C();
-    virtual void v30();
-    virtual s32 f34(u32);
-    virtual void f38(u32, s32 *);
-};
-class Other585154 {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual s32 f10(void *);
-};
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline s32 C20_585154(Obj585154 *o, u32 a) { return o->f20(a); }

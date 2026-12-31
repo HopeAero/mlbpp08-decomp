@@ -1,12 +1,11 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "unk8003E330.h"
 #include "engine/gfx/random.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/season/ui/season_screen.h"
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 s32 menuTitleIds[10][2] = {
     { 0x40081A78, 0x40081838 }, { 0x40081B98, 0x40081880 },
@@ -23,28 +22,12 @@ s32 menuChoiceIds[3] = { 0x40081ED0, 0x40081F18, 0x40081F60 };
 
 extern void *Condition_GetEnergy(void *);
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16S;
-typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 /* list screen refreshed by TradeReportList_DrawVisibleRows: eleven visible rows over up to 30 entries */
 #pragma cplusplus on
 struct Unk5C2F8C;
 typedef int (Unk5C2F8C::*Unk5C2F8CFn)();
-struct Unk5C2F8C {
-    s32 unk0;
-    Unk5C2F8C_Hdr *unk4;
-    s32 unk8;
-    s16 unkC;
-};
 #pragma cplusplus reset
 #pragma cplusplus on
-class VCls5BAB {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual s32 vf1C(s32, s32);
-};
 inline s32 Call5BABvf1C(void *o, void *a, s32 b) {
     return ((VCls5BAB *)o)->vf1C((s32)a, b);
 }
@@ -61,16 +44,6 @@ typedef struct Unk4D8724 {
     u32 unk8_8 : 24;
 } Unk4D8724;
 
-typedef struct Unk5C15B0 {
-    u32 unk0;
-    s32 fatigue : 8;
-    s32 form : 6;
-    u32 energy : 10;
-    u32 unk4_24 : 4;
-    u32 unk4_28 : 4;
-    u32 absence : 4;
-    u32 unk8_4 : 28;
-} Unk5C15B0;
 extern void Condition_AddEnergy(Unk5C15B0 *, s32);
 typedef struct Unk5C16D0 {
     u32 unk0;
@@ -265,8 +238,6 @@ void Condition_SetEnergy(Unk5C15B0 *arg0, s32 arg1);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-typedef struct { u8 pad0[0x7D8]; u8 b7D8; u8 pad1[0x89C - 0x7D9]; } Team5BF31C;
-typedef struct { u8 pad0[0x6D8]; Team5BF31C teams[2]; } G5BF31C;
 extern G5BF31C *gMatch;
 static inline Team5BF31C *Get5BF31C(s32 i) { return &gMatch->teams[i]; }
 

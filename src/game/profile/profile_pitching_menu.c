@@ -1,5 +1,6 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/profile/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -19,9 +20,6 @@
 #include "game/edit/looks_editor.h"
 /* The files of this page. */
 const s32 gProfilePitchingFiles[4] = { 0x1F, 0x647, 0xD36, 0 };
-#pragma cplusplus on
-class Fn51F124Del { public: virtual ~Fn51F124Del(); };
-#pragma cplusplus reset
 void __destroy_arr(void *, void *, s32, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 void __construct_array(void *, void *, void *, s32, s32);
@@ -32,7 +30,6 @@ extern void *lbl_1_data_144690[];
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 void *ProfilePitchingMenu_Create(void *arg0) {
     u8 *p = arg0;
@@ -93,56 +90,6 @@ void ProfilePitchingMenu_RequestFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 #pragma cplusplus on
-class Obj51A944 {
-public:
-    virtual void f8();
-    virtual void fC();
-    virtual void f10();
-    virtual void f14();
-    virtual void f18();
-    virtual void f1C();
-    virtual void f20();
-    virtual void f24();
-    virtual void f28();
-    virtual void f2C();
-    virtual void f30();
-    virtual void f34();
-    virtual void f38();
-    virtual void f3C();
-    virtual void f40();
-    virtual void f44();
-    virtual void f48();
-    virtual void f4C();
-    virtual void f50();
-    virtual void f54();
-    virtual void f58();
-    virtual void f5C();
-    virtual void f60();
-    virtual void f64();
-    virtual void f68();
-    virtual void f6C();
-    virtual void f70();
-    virtual void f74();
-    virtual void f78();
-    virtual void f7C();
-    virtual void f80();
-    virtual void f84();
-    virtual void f88();
-    virtual void f8C();
-    virtual void f90();
-    virtual void f94();
-    virtual void f98();
-    virtual void f9C();
-    virtual void fA0();
-    virtual void fA4();
-    virtual void fA8();
-    virtual void fAC();
-    virtual void fB0();
-    virtual void fB4();
-    virtual void fB8();
-    virtual void fBC();
-    virtual void fC0(s32 a, s32 b);
-};
 static inline void vc51A944(void *p) { ((Obj51A944 *)p)->fC0(0x1A1, 0); }
 #pragma cplusplus reset
 #pragma cplusplus on

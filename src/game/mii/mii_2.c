@@ -1,5 +1,7 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/mii/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
@@ -33,11 +35,6 @@
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
-#pragma cplusplus on
-struct VObjD9998 {
-    virtual ~VObjD9998();
-};
-#pragma cplusplus reset
 extern u8 lbl_1_data_15B08[32];
 extern u8 lbl_1_data_15B28[16];
 extern void *CursorMap_Create(void *);
@@ -237,7 +234,6 @@ void *Scene_DestroyManager(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-class D9AE8Obj { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 /* Prepares the camera with which the moving background of the menus is drawn. */
 extern "C" void Scene_SetupManagerView(void *arg0) {
     char buf[16] __attribute__((aligned(16)));
@@ -249,8 +245,6 @@ extern "C" void Scene_SetupManagerView(void *arg0) {
 }
 
 #pragma cplusplus reset
-typedef struct { void (*f)(void *, s32); s32 a; } P_D9B8C;
-typedef struct { void *(*f)(void *, s32); s32 a; } Q_D9B8C;
 P_D9B8C Scene_GetFactory();
 #define I(o) (*(s32 *)(self + (o)))
 static inline void *Call_D9B8C(u8 *self, s32 id) {
@@ -482,7 +476,6 @@ void Scene_CloseManager(void *arg0) {
 }
 
 #pragma cplusplus on
-class DA1B4_Cls { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); };
 /* Passes a drawing or updating turn to the scene manager's parts. */
 extern "C" void Scene_DrawManager(DA1B4_Cls *arg0, void *arg1) {
     if (fn_1_B84E0(arg1) == 1) {
@@ -1179,8 +1172,6 @@ D8008_Node *CursorTree_GetPrevious(D8008_Node *node)
 struct DemoDC44C;
 typedef void (DemoDC44C::*DemoMethodDC44C)();
 #pragma cplusplus off
-typedef struct { s32 a, b; void (*run)(); } MethodDC44C;
-typedef struct { MethodDC44C method; const char *name; } StepDC44C;
 #pragma cplusplus reset
 /* An object that runs lists of steps inside other lists (up to three levels). */
 struct DemoDC44C {

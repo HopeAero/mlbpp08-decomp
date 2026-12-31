@@ -1,5 +1,7 @@
 /* Functions from 0x00460B18 to 0x00462A08 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -36,37 +38,12 @@
 #include "game/season/ui/talk_panel.h"
 #include "game/success/success_game_over.h"
 #pragma cplusplus on
-struct VObjDel462A08 { virtual ~VObjDel462A08(); };
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-class VObj46065C {
-public:
-    virtual ~VObj46065C() {}
-};
-struct VObj4615B0 {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf10(int a);
-};
 inline void fn_1_4615B0_call(void *p) {
     ((VObj4615B0 *)p)->vf10(0);
 }
-class Obj462108 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void *vf14();
-};
 static inline void *Obj462108_vf14(void *p) {
     return (*(Obj462108 **)p)->vf14();
 }
-class Obj4620C4 {
-public:
-    virtual void vf08(); virtual void vf0C();
-    virtual void *vf10();
-};
-class Obj462128 {
-public:
-    virtual void vf08(); virtual void *vf0C();
-};
 #pragma cplusplus reset
 #pragma pack(push, 1)
 #pragma pack(pop)
@@ -497,12 +474,6 @@ extern "C" void *CursorFrameHolder_Access(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma dont_inline on
-struct O461614 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(f32, f32);
-};
 struct B461614 { f32 a, b, c, d; };
 struct A461614 { u8 pad[0x510]; u8 a510[3][4]; u8 pad51c[0x628 - 0x51C]; u8 a628[21][4]; };
 extern "C" {
@@ -901,7 +872,6 @@ extern "C" void LifeStorePanel_ShowName(void *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-struct Unk16 { s32 a; s32 b; s32 c; s32 d; };
 __declspec(section ".rodata") struct Unk16 lbl_1_rodata_2B558 = { 0xf8c, 0xf96, 0xf90, 0 };
 /* Asks for the files the panel that shows an article received and the storage of the house needs. */
 void LifeStorePanel_RequestFiles(void *arg0) {

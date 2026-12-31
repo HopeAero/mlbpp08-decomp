@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "engine/system/task.h"
@@ -49,10 +50,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
-class VCallObj89274 {
-public:
-    virtual void vf08(int);
-};
 static inline void DelSlot91358(VCallObj89274 **slot) {
     VCallObj89274 *o = *slot;
     if (o != 0) {
@@ -62,10 +59,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     }
     *slot = 0;
 }
-class VCallObjB05B8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
 #pragma cplusplus reset
 extern u8 *gAtBat;
 extern u8 *MatchPlayer_GetBattingStats(void *);
@@ -1110,10 +1103,6 @@ void* fn_1_B1990(void) {
     return fn_1_B3134();
 }
 #pragma cplusplus on
-class VB1994 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void f10(s32);
-};
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void F10_B1994(void *o, s32 a) { ((VB1994 *)o)->f10(a); }

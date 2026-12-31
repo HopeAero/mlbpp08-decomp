@@ -1,5 +1,7 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -32,7 +34,6 @@
 extern "C" void Screen_Update();
 #pragma cplusplus reset
 #pragma cplusplus on
-class V557C4CA { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 #pragma cplusplus reset
 extern void CursorFrame_SetStill(void *, s32);
@@ -42,20 +43,6 @@ extern void ScrollList_SetCursorStill(void *, s32);
 extern void ListCursor_InitLine(void *, s32, s32, s32);
 extern void ListCursor_SetIndex(void *, s32);
 #pragma cplusplus on
-struct V555FC0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(int); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(int);
-};
-struct VObj55AE30 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 struct VObj55AF30 {
     virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14();
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
@@ -97,7 +84,6 @@ extern void *lbl_1_data_147CF0[];
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern void SlideGroup_Update(void *);
 
-
 #pragma dont_inline on
 #pragma opt_optimizecontrolflow off
 typedef struct { f32 v[4]; } V550C40 __attribute__((aligned(16)));
@@ -121,24 +107,6 @@ void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma dont_inline reset
 
 extern void SeasonScreen_Init(void *);
-#pragma cplusplus on
-struct V551CCC {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(s32); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void Pane_SetPos(void *, void *);
@@ -146,10 +114,6 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Ptmf444AF4 {
-    u8 pad[0x2B98];
-    void (Ptmf444AF4::*pmf)();
-};
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
@@ -247,15 +211,6 @@ s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32);
 
 #pragma use_lmw_stmw reset
 
-typedef struct Unk556F1C_Entry {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk556F1C_Entry;
-typedef struct Unk556F1C_Table {
-    Unk556F1C_Entry e[6];
-} Unk556F1C_Table;
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -304,7 +259,6 @@ extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
 }
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" s32 Node_IsVisible(void *);
 #pragma dont_inline off
@@ -317,7 +271,6 @@ extern "C" s32 Node_IsVisible(void *);
 #pragma push
 #pragma cplusplus on
 #pragma ppc_iro_level 0
-class C558FE8 { public: virtual void p0(); virtual void p1(); virtual void v2(s32); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void v8(void *); };
 #define P558FE8(off) (*(C558FE8 **)(self + (off)))
 
 #pragma ppc_iro_level reset

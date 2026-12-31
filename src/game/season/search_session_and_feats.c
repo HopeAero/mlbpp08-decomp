@@ -1,5 +1,6 @@
 /* Functions from 0x005A06E0 to 0x005A6148 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -31,12 +32,6 @@ s32 SearchSession_ApplyCriteria(void *);
 struct fn_1_5A3604_cls {
     virtual void vf08();
     virtual void vf0C();
-};
-struct fn_1_4071D8_cls {
-    virtual void vf08(int a);
-};
-struct fn_1_4072EC_cls {
-    virtual ~fn_1_4072EC_cls();
 };
 #pragma cplusplus reset
 extern void* gSearchSession[];

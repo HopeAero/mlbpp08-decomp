@@ -1,5 +1,7 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -37,7 +39,6 @@ s32 scrollPlaces_14C388[3] = { 0x400205F0, 0x400205EC, 0x400205F4 };
 s32 numberPlaces_14C394[5] = { 0x40020D94, 0x40020D98, 0x40020D9C, 0x40020DA0, 0x40020DA4 };
 static s32 notePlace[1] = { 0x40020DA8 };
 static s32 refreshPlaces[2] = { 0x40020780, 0x40020D90 }; /* kind picture, mark picture */
-typedef struct Unk57E45CEntry { int unk0, unk4; } Unk57E45CEntry;
 #pragma cplusplus on
 class VC586B94 { public: virtual void v08(s32); virtual void v0c(s32); virtual void v10(s32); };
 extern "C" {
@@ -46,8 +47,6 @@ extern void *SeasonRosterNameRow_New(void *, s32);
 extern void StatsRowList_Destroy(void *, s32);
 }
 #pragma cplusplus reset
-typedef struct Q57C96C_Node { u32 pad0; struct Q57C96C_Node *next; u32 pad8; void *items[1]; } Q57C96C_Node;
-typedef struct Q57C96C_It { u32 idx; u8 *cont; } Q57C96C_It;
 static inline void *Q57C96C_At(const Q57C96C_It *it) {
     u32 i;
     Q57C96C_Node *node;
@@ -79,10 +78,6 @@ extern u32 Roster_GetTeamSize(void *, s32);
 extern s16 fn_1_107A00(void *, u32, s32);
 #pragma cplusplus on
 extern "C" void *PlayerNameCard_New(void *arg0);
-class VObj586D98 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
 #pragma cplusplus reset
 void Pane_SetPos(void *, void *);
 extern u8 *gRankingColumns[11];
@@ -147,16 +142,6 @@ struct Obj58631C {
 #pragma cplusplus reset
 extern u8 lbl_1_data_14BB30[16];
 
-typedef struct Unk14BB40 {
-    s32 (*unk0)(s32);
-    void (*unk4)(s32, u8);
-    u8 unk8;
-    u8 unk9;
-    u8 pad_A[2];
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} Unk14BB40;
 extern Unk14BB40 gPlayerValueKeys[];
 static inline Unk14BB40 *Unk14BB40_at(s32 i) {
     return &gPlayerValueKeys[i];
@@ -165,39 +150,7 @@ static inline void Unk14BB40_call(Unk14BB40 *e, s32 a, u8 b) {
     e->unk4(a, b);
 }
 
-typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
-
 #pragma cplusplus on
-class VObj_58393C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40(void *);
-    virtual void vf44();
-    virtual void vf48(void *);
-};
-struct VCls24_585A28 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void *vf24(void *);
-};
 struct VCls40_585B30 {
     virtual void vf08();
     virtual void vf0C();
@@ -220,7 +173,6 @@ extern void *StatsRowList_Create(void *);
 extern void *TeamPlayerInfoList_Create(void *);
 extern void *lbl_1_data_14C3B8[];
 extern void *memset(void *, int, unsigned long);
-
 
 #pragma dont_inline on
 
@@ -332,14 +284,6 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma inline_depth(8)
-class Obj5809C0 {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void f14(u16, u8 *, u8 *);
-    virtual void f18(void *, u8, u8);
-};
 static inline void Call14_5809C0(Obj5809C0 *o, u16 a, u8 *b, u8 *c) { o->f14(a, b, c); }
 static inline void Call18_5809C0(Obj5809C0 *o, void *a, u8 b, u8 c) { o->f18(a, b, c); }
 #pragma cplusplus reset
@@ -376,12 +320,6 @@ typedef struct Obj5809C0 Obj5809C0;
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-
-#pragma cplusplus on
-struct Fn5826F4Cls {
-    virtual void vf08(int);
-};
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_1_58286C_tmp(void *arg0, s32 arg1) {
@@ -426,21 +364,9 @@ static void Unk14BB40_Call4(Unk14BB40 *entry, s32 key, s32 arg1, u8 arg2);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 typedef struct Obj585154 Obj585154;
 extern "C" s16 Roster_GetPlayerIdAt();
-class A584DB8 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void f14(void *, u16, void *);
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual s32 f24();
-};
-class B584DB8 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
-    virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void f38(u16, s32, s32);
-};
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline s32 F24_584DB8(void *o) { return ((A584DB8 *)o)->f24(); }
@@ -452,28 +378,6 @@ static inline void F38_584DB8(void *o, u16 a, s32 b, s32 c) { ((B584DB8 *)o)->f3
 #pragma inline_depth reset
 
 #pragma cplusplus on
-class Obj585154 {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual s32 f20(u32);
-    virtual void v24();
-    virtual s32 f28();
-    virtual s32 f2C();
-    virtual void v30();
-    virtual s32 f34(u32);
-    virtual void f38(u32, s32 *);
-};
-class Other585154 {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual s32 f10(void *);
-};
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline s32 C20_585154(Obj585154 *o, u32 a) { return o->f20(a); }
@@ -825,7 +729,6 @@ s32 TeamPlayerInfoList_GetSelectedPlayer(u8 *arg0) {
     s32 ScrollListBase_GetIndex(void);
     return *(u16 *)(*(u8 **)(arg0 + ScrollListBase_GetIndex() * 4 + 0xF5C) + 2);
 }
-
 
 void TeamPlayerInfoList_ClearPlayerRows(u8 *arg0) {
     *(s32 *)(arg0 + 0xF58) = 0;

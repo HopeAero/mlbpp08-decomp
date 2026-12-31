@@ -1,5 +1,7 @@
 /* Functions from 0x005EE9B4 to 0x005EEDD8 of ovl_main. */
 #include "common.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -35,9 +37,6 @@ public:
 extern void SeasonPictureTitle_SetLeaving(void *, int);
 void SeasonPictureTitle_SetKind(u8 *arg0, s32 arg1);
 #pragma cplusplus on
-struct VObj5EECA8 {
-    virtual void vf08(f32, f32, f32);
-};
 struct VObj5EEB28 {
     virtual void vf08();
     virtual void vf0C();
@@ -45,9 +44,7 @@ struct VObj5EEB28 {
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-struct V5EEA74a { virtual void vf08(int); };
 struct V5EEA74b { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void vf14(int); virtual void vf18(int); };
-struct V5EE6E4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual int vf14(); };
 
 struct V5EE9B4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); };
 #pragma cplusplus reset
@@ -58,11 +55,6 @@ extern const s32 gSeasonPictureTitles[];
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
-class Obj60A7B0 {
-public:
-    u8 pad0[0x38];
-    int state;
-};
 typedef void (Obj60A7B0::*Obj60A7B0Fn)();
 #pragma cplusplus reset
 
@@ -70,7 +62,6 @@ typedef void (Obj60A7B0::*Obj60A7B0Fn)();
 
 #pragma cplusplus on
 extern "C" void *SeasonPictureTitle_New(void *context);
-struct C5ED744 { void upd(); };
 typedef void (C5ED744::*PM5ED744)();
 #pragma inline_depth(8)
 #pragma dont_inline off

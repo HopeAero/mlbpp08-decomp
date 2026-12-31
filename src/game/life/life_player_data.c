@@ -1,5 +1,7 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -40,7 +42,6 @@ struct It483 {
     u32 idx;
     int operator==(const It483 &o) const { return list == o.list && idx == o.idx; }
 };
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void *LifePlayerData_Copy();
@@ -51,14 +52,9 @@ extern int LifeMode_Start(void *);
 extern void *memset(void *, int, unsigned long);
 
 /* packed date: year since 1900, then the month */
-typedef struct { u32 year : 8; u32 month : 4; u32 rest : 20; } PackedDate;
-struct Rod12 { u32 a, b, c; };
 extern void *lbl_1_data_13C694[];
 #pragma use_lmw_stmw on
 
-typedef struct Blob70 { s32 w[27]; } Blob70;
-typedef struct V3I485 { s32 x, y, z; } V3I485;
-typedef struct Ent485 { V3I485 v; s32 w; } Ent485;
 static inline void set485(Ent485 *e, V3I485 *v, s32 w) { e->w = w; e->v = *v; }
 typedef struct Unk13C688 { s32 a, b, c; } Unk13C688;
 extern void *lbl_1_data_13C6A0[];
@@ -84,7 +80,6 @@ extern void *const lbl_1_rodata_2D9E8[];
 extern void LifePastFile_CopyStep(void *, Unk496D30 *);
 #include "unk8003E330.h"
 #include "pair.h"
-typedef struct Rgba8 { u8 r, g, b, a; } Rgba8;
 
 extern void* lbl_1_bss_1DA18[];
 
@@ -342,25 +337,6 @@ static inline int hi48F8AC(s32 k) { return k > 0x40; }
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
-class VObj490130 {
-public:
-    virtual void vf08(int);
-};
-struct Node490130 {
-    void *vtbl;
-    Node490130 *next;
-    Node490130 *prev;
-    void *data[0x40];
-};
-struct L490130 {
-    void *vtbl;
-    s32 total;
-    s32 nodes;
-    s32 used;
-    void *headVtbl;
-    VObj490130 *next;
-    Node490130 *last;
-};
 extern "C" {
 extern u32 lbl_1_data_13A84C[];
 }
@@ -415,25 +391,6 @@ static inline void B(L490130 *list) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
-class VObj490340 {
-public:
-    virtual void vf08(int);
-};
-struct Node490340 {
-    void *vtbl;
-    Node490340 *next;
-    Node490340 *prev;
-    void *data[0x40];
-};
-struct L490340 {
-    void *vtbl;
-    s32 total;
-    s32 nodes;
-    s32 used;
-    void *headVtbl;
-    VObj490340 *next;
-    Node490340 *last;
-};
 extern "C" {
 }
 static inline int Grow490340(L490340 *list) {
@@ -487,25 +444,6 @@ static inline void B(L490340 *list) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
-class VObj490B94 {
-public:
-    virtual void vf08(int);
-};
-struct Node490B94 {
-    void *vtbl;
-    Node490B94 *next;
-    Node490B94 *prev;
-    void *data[0x40];
-};
-struct L490B94 {
-    void *vtbl;
-    s32 total;
-    s32 nodes;
-    s32 used;
-    void *headVtbl;
-    VObj490B94 *next;
-    Node490B94 *last;
-};
 extern "C" {
 }
 static inline int Grow490B94(L490B94 *list) {
@@ -559,25 +497,6 @@ static inline void B(L490B94 *list) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
-class VObj490DA4 {
-public:
-    virtual void vf08(int);
-};
-struct Node490DA4 {
-    void *vtbl;
-    Node490DA4 *next;
-    Node490DA4 *prev;
-    void *data[0x40];
-};
-struct L490DA4 {
-    void *vtbl;
-    s32 total;
-    s32 nodes;
-    s32 used;
-    void *headVtbl;
-    VObj490DA4 *next;
-    Node490DA4 *last;
-};
 extern "C" {
 }
 static inline int Grow490DA4(L490DA4 *list) {
@@ -648,7 +567,6 @@ static inline void B(L490DA4 *list) {
 
 #pragma optimize_for_size reset
 
-typedef struct { u8 d[0x120]; } Vec491E1C;
 
 #define LIST491E1C(FILL) \
     { \

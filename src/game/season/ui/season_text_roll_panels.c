@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -38,40 +39,14 @@ extern s32 Input_IsDownPressed(s32);
 extern void WindowHolder_Set(void *, void *);
 extern void *WindowHolder_Access(void *);
 void *PictureHolder_Access(void *);
-typedef struct { char b[0x20]; } Blk20;
 extern void Awards_GetWinner(void *, s32, void *);
 extern void *PlayerRowHolder_Get(void *);
 extern void PlayerNameCard_ShowRecord(void *, void *);
 extern void *Text_GetSeasonText(s32, s32);
-#pragma cplusplus on
-struct Obj661704Base {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-    virtual void vfD4(); virtual void vfD8(); virtual void vfDC();
-    virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC();
-    virtual void vfF0(); virtual void vfF4();
-};
-#pragma cplusplus reset
 extern void *PictureHolder_Destroy(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 #pragma cplusplus on
-struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct Obj6813 {
-    char pad0[0xE0]; V6813 *m0E0; V6813 *m0E4; s32 m0E8; s32 m0EC; u8 m0F0;
-    void fn681398();
-};
 typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 extern void Pane_Draw(void *);
@@ -82,19 +57,11 @@ extern void *NumberTextHolder_Destroy(void *, s32);
 extern void *WindowHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, int, int);
 extern void __construct_array(void *, void *, void *, int, int);
-#pragma cplusplus on
-struct VObj64B {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 
 #define N_COLOR(n) (*(s32 *)((n) + 0x148))
 #define N_PAR(n) (*(u8 **)((n) + 0x14C))
 #define N_L(n) (*(u8 **)((n) + 0x150))
 #define N_R(n) (*(u8 **)((n) + 0x154))
-
 
 #pragma cplusplus reset
 
@@ -123,9 +90,6 @@ extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Obj64A8B8 {
-    char pad0[0x2BE8]; s32 m2BE8;
-};
 typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 
 #pragma cplusplus reset
@@ -150,7 +114,6 @@ s32 Input_IsDeletePressed(s32);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 
@@ -230,7 +193,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -250,7 +212,6 @@ extern s32 Input_IsAcceptPressed(s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -351,7 +312,6 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
-
 
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
@@ -505,9 +465,6 @@ struct V65D0CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma dont_inline on
 
 #pragma cplusplus on
-struct Obj65FC00 {
-    char pad0[0x2BB0]; s32 m2BB0; char pad1[0x2BCC - 0x2BB4]; char m2BCC[12]; void *m2BD8;
-};
 typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 #pragma cplusplus reset
@@ -540,10 +497,7 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 #pragma dont_inline reset
 
-
-
 #pragma cplusplus on
-struct V661980 { virtual void v08(s32, s32); };
 static inline void v08661980(void *p, s32 a) { ((V661980 *)p)->v08(a, 0); }
 #pragma cplusplus reset
 #define G(n) v08661980(SeasonMessage_GetQueue(), n)

@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/memory.h"
 #include "engine/gfx/random.h"
 #include "game/roster/player_card.h"
@@ -37,39 +38,23 @@ const u8 lbl_1_rodata_260C8[6] = { 1, 2, 2, 3, 3, 4 };
 const u8 lbl_1_rodata_260D0[2] = { 0, 1 };
 const u8 lbl_1_rodata_260D4[9] = { 140, 120, 100, 80, 60, 20, 10, 20, 0 };
 
-typedef struct { s32 a, b, c; } Src302304;
-typedef struct { s32 a, b, c, pad; } Dst302304;
 static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
     dst->a = src->a;
     dst->b = src->b;
     dst->c = src->c;
 }
 #pragma cplusplus on
-struct Base302304 {};
 typedef void (Base302304::*BaseFn302304)();
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 #pragma cplusplus on
-struct VObj2F4F00 {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual u8 *v20();
-};
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 extern void *lbl_1_data_125330[];
 #pragma cplusplus on
-struct Pm31F530 { };
 typedef int (Pm31F530::*Pmf31F530)();
 #pragma cplusplus reset
 #pragma cplusplus reset
-typedef struct { s32 a, b, c; } V12D;
-typedef struct { s32 a, b, c, d; } V16D;
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16A;
 static inline void Copy124278(V12D *d, V12D *s) {
     s32 a = s->a, b = s->b, c = s->c;
@@ -93,10 +78,6 @@ static inline void V16D_set(V16D *d, const V12D *s) {
     d->c = s->c;
 }
 #pragma cplusplus on
-struct Cls302040 {
-    void f0(); void f1(); void f2(); void f3();
-    void f4(); void f5(); void f6(); void f7();
-};
 typedef void (Cls302040::*Pmf302040)();
 #pragma push
 #pragma always_inline on
@@ -305,7 +286,6 @@ static inline s32 Digits2E15DC(s32 x) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct V2F4FCC { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual s32 v20(); };
 inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 #pragma cplusplus reset
 
@@ -592,7 +572,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Obj3032BC { void m0(); void m1(); void m2(); void m3(); void m4(); };
 typedef void (Obj3032BC::*Pmf3032BC)();
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
@@ -744,7 +723,6 @@ extern "C" {
 #pragma optimize_for_size reset
 
 #pragma cplusplus on
-struct Base30C208 {};
 typedef void (Base30C208::*BaseFn30C208)();
 #pragma cplusplus reset
 

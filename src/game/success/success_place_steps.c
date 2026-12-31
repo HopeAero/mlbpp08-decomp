@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -104,7 +105,6 @@ extern void Pane_SetRect(void *, void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -204,17 +204,6 @@ extern void Pane_SetRect(void *, void *);
 #pragma dont_inline reset
 
 extern void *Button_Create(void);
-
-#pragma cplusplus on
-struct VObj_214050 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-    virtual void vf30(s32, s32, s32, s32);
-    virtual s32 vf34();
-};
-
-#pragma cplusplus reset
 
 extern void SuccessLovePage_Build(void *);
 extern u32 SuccessLovePage_Slide(void *, int);

@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -18,26 +19,10 @@
 #include "game/season/ui/season_change_gauge.h"
 #include "engine/file/file_data.h"
 #pragma cplusplus on
-class VObj4D7978 {
-public:
-    virtual void vf08(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class Unk4CE03C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18();
-    virtual void vf1C(); virtual void vf20(); virtual void vf24();
-};
 static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
-class Unk4DC208 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
 static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Obj4CCFCC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
 /* A position filled by the call itself; the caller goes on with the pointer it returns. */
 struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
@@ -100,14 +85,6 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-class Unk4C092C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(void *);
-};
 static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
 
 extern "C" {
@@ -200,7 +177,6 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct V4C7F20 { virtual s32 vf08(); virtual s32 vf0C(); virtual s32 vf10(u16 id); };
 extern "C" s32 Season_IsInPeriod(void *, s32, s32);
 extern "C" s32 Schedule_HasTeamGame(void *, s32);
 extern "C" s32 Season_GetNextDay(void *, s32);
@@ -279,7 +255,6 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) V4CD708;
 static inline s32 b_4CD708(u8 v) { if (!v) return 0; return 1; }
 
 #pragma cplusplus on
-struct C4CD708V { virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(void *); };
 static inline void call58_4CD708(void *o, void *h) { ((C4CD708V *)o)->v58(h); }
 static inline void call10_4CD708(void *o, int a) { ((C4CD708V *)o)->v10(a); }
 #pragma cplusplus reset

@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x004DD838 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -41,24 +42,7 @@ void LifeTraitPanel_StartScroll(u8 *);
 #endif
 
 #pragma cplusplus on
-class VDel4FB554 { public: virtual void vf08(s32); };
-class VChild4E23E0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-    virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38();
-    virtual void vf3C(); virtual void vf40(void *);
-};
 extern "C" void *Label_Add(void *, s32, s32);
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj4E4030 {
-public:
-    virtual void vf08(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 typedef struct VObj2F0 { u8 pad[0x2F0]; void *obj; } VObj2F0;
 
@@ -703,12 +687,6 @@ s32 LifeRotation_Destroy(s32 arg0, int arg1) {
 }
 
 #pragma cplusplus on
-struct Cls4DD5C8 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(void *);
-};
 /* Creates a bar of energy or of fatigue. */
 extern "C" void *LifeGauge_New(void *arg0, void *arg1) {
     u8 *p = (u8 *)Memory_New(0x300);

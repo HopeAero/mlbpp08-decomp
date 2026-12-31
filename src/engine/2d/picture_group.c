@@ -1,5 +1,6 @@
 /* Functions from 0x80020BF0 to 0x80021D74. */
 #include "common.h"
+#include "engine/2d/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
 #include "engine/2d/palette_anim.h"
@@ -42,24 +43,6 @@ static inline Unk80021040 *Fn800211D8Find(Unk80021040 *arg0, s32 id) {
 }
 void Picture_SetPalettes(void *, void *);
 extern void *lbl_8014EB50[];
-typedef struct Unk80021FCC {
-    void *vtbl;
-    u8 unk4[0x34];
-    s32 track;
-    s32 picture;
-    s32 savedPalettes;
-    s32 part;
-    u8 palettes[8];
-    s32 copyBuffer;
-    u8 restart : 1;
-    u8 playing : 1;
-    u8 loop : 1;
-    u8 active : 1;
-    u8 unk54_4 : 1;
-    u8 unk54_5 : 3;
-    f32 speed;
-    f32 time;
-} Unk80021FCC;
 
 void *UpdateTask_Create(void *);
 
@@ -654,13 +637,6 @@ extern void *UpdateTask_Destroy(void *, int);
 #pragma function_align 4
 #pragma function_align reset
 
-typedef struct Unk80022380 {
-    void **vtbl;
-    u8 unk4[0x30];
-    u8 unk34_7 : 1;
-    u8 unk34_6 : 1;
-    u8 unk34_0 : 6;
-} Unk80022380;
 
 
 s32 UpdateTask_OnMessage(void *, void *);

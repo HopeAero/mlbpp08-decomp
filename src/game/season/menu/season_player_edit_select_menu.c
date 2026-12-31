@@ -1,6 +1,7 @@
 /* Functions from 0x00540674 to 0x0055065C of ovl_main, found by decomp-toolkit. */
-typedef struct Obj541 { void **vt; } Obj541;
 #include "common.h"
+#include "game/types.h"
+#include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -26,15 +27,6 @@ extern s32 PageArrows_GetIndex(void *);
 
 #define HAVE_S549738
 #pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-class VObj54BD74A {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(void *);
-};
 class VObj54BD74B {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -45,15 +37,6 @@ public:
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-class VtObj_1_5449E8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual int vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual int vf54(int);
-    virtual void vf58();
-};
 typedef void (VtObj_1_5449E8::*PMF_1_5449E8)();
 #pragma cplusplus reset
 extern s32 Screen_GetLayer(void *, s32);
@@ -61,7 +44,6 @@ void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 extern void Pane_SetPos(void *, void *);
 extern const f32 lbl_1_rodata_36F68;
-typedef struct L542CA4_Iter { u32 idx; void *list; } L542CA4_Iter;
 static inline void *L542CA4_Deref(L542CA4_Iter *it) {
     u32 i;
     u32 off = it->idx & 0x3F;
@@ -156,8 +138,6 @@ static inline void *L543C28_Get(void *self) {
     return L543C28_Deref(p);
 }
 
-typedef struct Q542A8C_Node { u32 pad0; struct Q542A8C_Node *next; u32 pad8; void *items[1]; } Q542A8C_Node;
-typedef struct Q542A8C_It { u32 idx; u8 *cont; } Q542A8C_It;
 static inline void *q5425F8_at(Q542A8C_It *p) {
     Q542A8C_Node *node = (Q542A8C_Node *)(p->cont + 0x10);
     u32 blk = p->idx >> 6;
@@ -172,12 +152,6 @@ u16 SeasonPlayerEdit_GetSelectedPlayer(u8 *arg0);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-class VtObj_1_548394 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 extern "C" void SeasonScreen_Refresh(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -188,10 +162,6 @@ struct Vec4_548 {
 } __attribute__((aligned(16)));
 extern "C" void Screen_Update(void *);
 #pragma cplusplus on
-struct Ptmf444AF4 {
-    u8 pad[0x2B98];
-    void (Ptmf444AF4::*pmf)();
-};
 #pragma cplusplus reset
 #pragma cplusplus reset
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;

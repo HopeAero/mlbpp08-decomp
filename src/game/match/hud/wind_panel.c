@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -56,12 +57,6 @@ extern void NumberText_SetAlign(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-struct DtorC9A9C {
-    virtual void vf08(s32);
-};
-#pragma cplusplus reset
 
 #pragma scheduling off
 
@@ -339,7 +334,6 @@ typedef struct { const char *name; u16 id; const u16 *list; } EntC9E30;
 extern const EntC9E30 lbl_1_rodata_BD90[44] ;
 extern u16 lbl_1_bss_79E8[64][13];
 extern u16 *lbl_1_bss_8068[64];
-typedef struct PairCB804 { u16 a, b; } PairCB804;
 s32 *Keyboard_GetVariantRows(PairCB804 *key_) {
     u16 *key = (u16 *)key_;
     s32 i;

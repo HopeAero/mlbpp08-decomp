@@ -1,5 +1,7 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/success/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -23,7 +25,6 @@
 #include "game/success/success_status_panel.h"
 
 /* a picture and the place where it is drawn */
-typedef struct PictureAt { u32 picture; f32 x; f32 y; } PictureAt;
 
 typedef void (*MenuCallback)(void);
 
@@ -37,47 +38,11 @@ extern void *SuccessEquipList_Get(void);
 extern void SuccessItem_RemoveBagPlace(void *, s32);
 extern s32 SuccessItem_GetPrice(void *, s32, s32);
 extern ItemData5EB70 gSuccessItemTable[];
-#pragma cplusplus on
-class Obj1F01B0 {
-public:
-    virtual ~Obj1F01B0();
-};
-#pragma cplusplus reset
 extern s32 SuccessEquipList_FadeBackground(void*);
 extern s32 SuccessItem_AddGearToSlot(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 extern const u8 lbl_1_rodata_17E50[40][8];
-#pragma cplusplus on
-class EC8BCObj {
-public:
-    virtual void m0(); virtual void m1(); virtual void m2(); virtual void *vf14();
-};
-#pragma cplusplus reset
 extern void *lbl_1_data_50060[];
 void *ShortBag_CreateEndNode(void *);
-#pragma cplusplus on
-struct MenuStateObj {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(s32 arg);
-    u8 pad[0x31];
-    s8 state;
-};
-class Obj1EA {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void vf1C(s32);
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-};
-#pragma cplusplus reset
 extern s32 SuccessEquipList_ReadButtons(void *);
 extern void SuccessEquipList_UpdateDiscard(void *);
 extern void SuccessEquipList_DrawSelected(void *);
@@ -86,16 +51,6 @@ extern void SuccessEquipList_Init(void *);
 extern u8 Player_GetMainPosition(void *);
 extern MenuCallback lbl_1_data_50278[];
 
-#pragma cplusplus on
-class L1EFCA8_Obj {
-public:
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
-    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C();
-    virtual void vf40(); virtual void vf44(s32, s32 = 0);
-};
-#pragma cplusplus reset
 #pragma cplusplus on
 class Menu1E92EC {
 public:
@@ -116,28 +71,10 @@ public:
 #pragma cplusplus reset
 extern s32 lbl_1_data_50174[];
 extern s32 lbl_1_data_50190[];
-#pragma cplusplus on
-class Obj1EBD04 {
-public:
-    virtual void vf8();
-    virtual void vfC();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 extern void *gSuccessEquipList[];
 void SuccessEquipMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
 #pragma cplusplus on
 extern "C" void *SuccessEquipList_Create(Obj1EA *, void *, s32, s32);
-class Obj1E951 {
-public:
-    virtual void vf08(s32);
-};
-class VObj1E9440 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(s32, s32, s32, s32); virtual s32 vf34();
-};
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -289,15 +226,6 @@ extern u8 lbl_1_bss_E850[];
 
 #pragma use_lmw_stmw reset
 
-#pragma cplusplus on
-
-class V1DF354 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(int);
-};
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -347,7 +275,6 @@ extern s32 SuccessItem_CanAdd(void *, s32);
 
 #pragma dont_inline reset
 
-
 extern int Input_IsAcceptPressed(int);
 extern int Input_IsCancelPressed(int);
 extern int Input_IsUpPressed(int);
@@ -356,7 +283,6 @@ extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void SuccessMate_SetCondition(void *arg0, u8 arg1);
@@ -671,41 +597,6 @@ void *ShortBag_GetNodeValue(void *arg0) {
 }
 
 #pragma cplusplus on
-struct Card1E6D1C { u8 id; u8 a[8]; };
-struct Left1E6D1C {
-    u8 z;
-    u8 flag0 : 1;
-    u8 flag1 : 1;
-    u8 flag2 : 1;
-    u8 flag3 : 1;
-    u8 rest : 4;
-    u32 a : 3;
-    u32 b : 3;
-    u32 c : 3;
-    u32 d : 3;
-    u32 e : 3;
-    u32 y : 1;
-    u32 f : 3;
-    u32 g : 3;
-    u32 h : 3;
-    u32 i : 3;
-    u32 j : 3;
-    u32 x : 17;
-    s16 used[9];
-    void clearSecond() { f = 0; g = 0; h = 0; i = 0; j = 0; }
-    void clearFlags() { flag0 = 0; flag1 = 0; flag2 = 0; flag3 = 0; }
-    void clearFirst() { a = 0; b = 0; c = 0; d = 0; e = 0; }
-};
-struct G1E6D1C {
-    u8 pad0[0x2A5B];
-    u8 unk2A5B;
-    Card1E6D1C cards[3][5];
-    u8 items[12];
-    u8 pad2AEF;
-    u32 unk2AF0[4];
-    u8 pad2B00[0x12C];
-    Left1E6D1C left;
-};
 namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
 extern "C" s32 SuccessItem_AddGear(void *, s32, s32, s32, s32, s32, s32);
 extern "C" void SuccessItem_Equip(void *, s32, s32);
@@ -1753,7 +1644,6 @@ void SuccessEquipMenu_Init(void *p) {
     arg0[0x40] = 0;
 }
 
-
 #pragma cplusplus on
 /* Deletes the windows, icons and texts of the equipment screen. */
 extern "C" void SuccessEquipMenu_DestroyParts(u8 *arg0) {
@@ -1918,12 +1808,6 @@ extern "C" void SuccessEquipMenu_DrawCounts(void *arg0) {
 }
 
 /* A menu with five text slots (0x6C), their windows (0x80) and a mask of the slots in use. */
-struct Menu1E9814 {
-    u8 pad0[0x6C];
-    Obj1E951 *text[5];
-    Obj1EBD04 *window[5];
-    u16 used;
-};
 extern "C" void SuccessEquipMenu_DrawCounts(void *);
 extern "C" void SuccessEquipMenu_DrawRow(void *, s32, s32);
 

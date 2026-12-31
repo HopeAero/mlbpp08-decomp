@@ -1,5 +1,7 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/quick_play/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -26,19 +28,7 @@
 extern "C" {
 }
 #pragma cplusplus reset
-typedef struct {
-    u8 pad0[0x1A];
-    u8 unk1A;
-    u8 pad1[0x25];
-    u8 unk40;
-    u8 pad2[3];
-    s16 unk44;
-} Bss_EAD8;
 extern Bss_EAD8 *gMiniMatch;
-typedef struct {
-    u8 *cont;
-    u32 idx;
-} Q4E4CFC_It;
 static inline int Q4E4CFC_AtEnd(const Q4E4CFC_It *it, u8 *cont, u32 size) {
     return it->cont == cont && it->idx == size;
 }
@@ -66,15 +56,6 @@ extern void *memset(void *, int, u32);
 extern s32 stadiumPlaceId_511864;
 extern s32 Match_GetStadium(void);
 extern s32 Match_IsNight(void);
-#pragma cplusplus on
-class VObj502128 {
-public:
-    virtual ~VObj502128();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VCls501FE8 { public: virtual void vf08(s32); };
-#pragma cplusplus reset
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern s32 PictureGroup_Show(void *, s32, void *);
@@ -160,12 +141,6 @@ extern __declspec(section ".data") u32 gLifeStats;
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct Cls4DD5C8 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(void *);
-};
 extern "C" void *QuickLifePanel_Create(void *);
 
 #pragma cplusplus reset
@@ -243,9 +218,6 @@ extern void *memset(void *, int, unsigned long);
 #pragma cplusplus reset
 
 /* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
-typedef struct Entry4E2724 {
-    u8 pad00[0xE4];
-} Entry4E2724;
 
 #pragma dont_inline on
 
@@ -381,7 +353,6 @@ typedef struct NumberLayout4EA854 {
     void *format;
     u8 decimals;
 } NumberLayout4EA854;
-
 
 #pragma cplusplus on
 
@@ -574,28 +545,23 @@ static inline void Pos508078(void *p, s32 y) { CallText_Move(p, lbl_1_rodata_359
 
 #pragma cplusplus on
 extern f32 lbl_1_rodata_35918[8];
-struct V50A760 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma dont_inline off
 static inline void V50(void *p, s32 v) { ((V50A760 *)p)->vf10(v); }
 #pragma cplusplus reset
-typedef struct { u8 pad0[0x1FE]; u8 x1FE; u8 pad1[0x208 - 0x1FF]; f32 x208; f32 x20C; f32 x210; } G50A760;
 #define G50 ((G50A760 *)gMiniMatch)
 
 #pragma dont_inline reset
 #pragma cplusplus on
-typedef struct { u8 b[0x70]; } R50A8;
 #define EN (((R50A8 *)gMiniMatch)[i].b)
 
 #pragma cplusplus reset
 #pragma cplusplus on
-typedef struct { u8 b[0x70]; } R50AA;
 #define PLAYER_50AA (((R50AA *)gMiniMatch)[i].b)
 
 #pragma cplusplus reset
 
 #pragma ppc_iro_level 2
 #pragma cplusplus on
-struct V50ADEC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma dont_inline off
 static inline void C50A(void *p, s32 v) { ((V50ADEC *)p)->vf10(v); }
 #pragma cplusplus reset
@@ -613,8 +579,6 @@ static inline void C50A(void *p, s32 v) { ((V50ADEC *)p)->vf10(v); }
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-struct V50DE { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct S50DE { u8 pad0[0x74]; V50DE *obj[0x40]; };
 #define V(i) (((S50DE *)o)->obj[i])
 
 #pragma cplusplus reset
@@ -667,7 +631,6 @@ static inline void rel510518(VCls501FE8 **slot) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma cplusplus on
-struct V51060C { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma dont_inline off
 static inline void Call51060C(void *p) { ((V51060C *)p)->vf10(0); }
 #pragma cplusplus reset
@@ -731,21 +694,6 @@ extern "C" void *QuickLifePanel_Create(void *arg0) {
 #pragma opt_propagation off
 #pragma cplusplus on
 /* the board with the line-ups of the two teams */
-struct LineupBoard_511864 {
-    u8 base[0xDC];
-    s32 batters;
-    void *frameImages;
-    void *baseImages;
-    void *stadium;
-    void *frame;
-    void *bases;
-    void *boxes[6];
-    void *numbers[2][10];
-    void *names[2][10];
-    void *orders[2][10];
-    void *positions[2][10];
-    void *logos[2];
-};
 class Screen_511864 { public: virtual ~Screen_511864(); };
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off

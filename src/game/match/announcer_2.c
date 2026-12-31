@@ -1,5 +1,6 @@
 /* Functions from 0x002351D8 to 0x002359B4 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -69,16 +70,6 @@ typedef struct {
     u8 dirty;
 } Surf2354D4Obj;
 
-#pragma cplusplus on
-class VObj22F968 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual s32 vf3C();
-};
-#pragma cplusplus reset
-
 extern void *Picture_ResolveData(s32, u32);
 
 void Pane_Draw(void *);
@@ -86,7 +77,6 @@ void Pane_Draw(void *);
 extern "C" void Pane_Draw(void *);
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -191,7 +181,6 @@ extern "C" void Pane_Draw(void *);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -200,7 +189,6 @@ extern "C" void Pane_Draw(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -224,7 +212,6 @@ extern "C" void Pane_Draw(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma peephole off
 
@@ -310,7 +297,6 @@ extern "C" void Pane_Draw(void *);
 #pragma function_align 4
 #pragma function_align reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

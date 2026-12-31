@@ -1,5 +1,6 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -277,27 +278,7 @@ public:
 #pragma function_align 4
 
 #pragma cplusplus on
-struct Obj19E5F4 {
-    virtual void release() = 0;
-};
-struct Sub19E5F4 {
-    u8 pad[0x110];
-};
 /* The 0x2A0-byte object PictureModel_CreateFromGroup builds and PictureModel_Destroy destroys. */
-struct Self19E5F4 {
-    void *vt;
-    u8 pad4[0xF8];
-    u16 count;
-    u8 padFE[6];
-    void **items;
-    void *buf108;
-    void *buf10C;
-    u8 sub110[0x18];
-    Obj19E5F4 *obj128;
-    u8 pad12C[4];
-    Sub19E5F4 sub130;
-    Obj19E5F4 *obj240;
-};
 #pragma cplusplus reset
 
 #pragma cplusplus on

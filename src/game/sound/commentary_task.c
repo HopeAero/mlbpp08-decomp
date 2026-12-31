@@ -1,5 +1,7 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/sound/types.h"
 #include "engine/memory.h"
 #include "game/match/at_bat/pitch_controls.h"
 #include "game/roster/player_card.h"
@@ -16,12 +18,6 @@ extern u8 *gMatch;
 
 #pragma cplusplus on
 
-struct P25E {
-    char pad0[0x38];
-    void (P25E::*m38)(int);
-    s32 f44;
-    s32 f48;
-};
 typedef void (P25E::*P25EFn)(int);
 
 #pragma dont_inline on
@@ -93,16 +89,6 @@ extern u32 Player_GetPitchType(void *, u8);
 #pragma peephole off
 
 #pragma peephole reset
-typedef struct Pitcher266FA8 {
-    u8 pad0[0x376E0];
-    u8 pitch[13];          /* level of each kind of pitch today */
-    u8 pad376ED[3];
-    f32 speed;
-    f32 unk376F4;
-    f32 control;
-    u8 pad376FC[0x37713 - 0x376FC];
-    u8 pressure;           /* how shaken the pitcher is, 0 to 3 (Pitcher_CalcPressure) */
-} Pitcher266FA8;
 typedef struct Condition266FA8 {
     s16 energy;
     u16 thrown;

@@ -1,5 +1,7 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -28,17 +30,13 @@
 extern s32 Lineup_IsRealPitcherIn(u8 *);
 
 typedef struct { u8 a[13]; u8 m[4][9]; u8 b[14]; } Clr32C940;
-typedef struct { s32 a, b, c; } Src302304;
-typedef struct { s32 a, b, c, pad; } Dst302304;
 static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
     dst->a = src->a;
     dst->b = src->b;
     dst->c = src->c;
 }
 #pragma cplusplus on
-struct Base302304 {};
 typedef void (Base302304::*BaseFn302304)();
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern s32 Match_IsSeasonMode(void);
@@ -46,26 +44,11 @@ extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsSuccessMode(void);
 extern s32 Match_IsLifeMode(void);
 #pragma cplusplus on
-struct VObj2F4F00 {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual u8 *v20();
-};
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
-typedef struct { u8 used; u8 idx; u8 pad[4]; } Rec3286AC;
-typedef struct { u8 pad[7]; Rec3286AC rec[1]; } Team3286AC;
 extern u32 lbl_1_bss_12084[];
 #pragma cplusplus on
-class V31A444 { public: virtual void vf08(int); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct Pm31F530 { };
 class Cam3232C4;
 typedef void (Cam3232C4::*Cam3232C4Fn)();
 class Cam3232C4 {
@@ -78,8 +61,6 @@ public:
 typedef int (Pm31F530::*Pmf31F530)();
 #pragma cplusplus reset
 #pragma cplusplus reset
-typedef struct { s32 a, b, c; } V12D;
-typedef struct { s32 a, b, c, d; } V16D;
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16A;
 static inline void Copy124278(V12D *d, V12D *s) {
     s32 a = s->a, b = s->b, c = s->c;
@@ -93,17 +74,12 @@ static inline void Set2F8534(V16D *d, V12D v) {
     d->c = v.c;
 }
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
-typedef struct { s32 d, v; void (*fn)(); } Pmf12;
 static inline void V16D_set(V16D *d, const V12D *s) {
     d->a = s->a;
     d->b = s->b;
     d->c = s->c;
 }
 #pragma cplusplus on
-struct Cls302040 {
-    void f0(); void f1(); void f2(); void f3();
-    void f4(); void f5(); void f6(); void f7();
-};
 typedef void (Cls302040::*Pmf302040)();
 #pragma push
 #pragma always_inline on
@@ -302,11 +278,6 @@ static inline s32 Digits2E15DC(s32 x) {
 extern s8 *gGameState;
 
 #pragma cplusplus on
-class Vt2F172C {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual s32 v18(s32);
-};
 extern "C" Vt2F172C *PadManager_GetMergedPad(void *, s32);
 
 #pragma cplusplus reset
@@ -357,7 +328,6 @@ extern void* gInjuryScene[];
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct V2F4FCC { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual s32 v20(); };
 inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 #pragma cplusplus reset
 
@@ -671,7 +641,6 @@ extern void Match_RefreshFielders(void);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Obj3032BC { void m0(); void m1(); void m2(); void m3(); void m4(); };
 typedef void (Obj3032BC::*Pmf3032BC)();
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
@@ -823,7 +792,6 @@ extern "C" {
 #pragma optimize_for_size reset
 
 #pragma cplusplus on
-struct Base30C208 {};
 typedef void (Base30C208::*BaseFn30C208)();
 #pragma cplusplus reset
 
@@ -943,18 +911,6 @@ static inline f32 *Set3168CC(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[0] = x; v[1
 
 extern void *gField;
 
-typedef struct {
-    void *a;
-    void *b;
-} ResPair31A354;
-typedef struct {
-    void **vtbl;
-    u8 pad4[0x34];
-    void *obj38;
-    u8 flag3C;
-    u8 pad3D[0xA3];
-    ResPair31A354 res[7]; /* 0xE0 */
-} ResObj31A354;
 static inline void SetResA31A354(ResObj31A354 *self, u32 i, void *res) {
     self->res[i].a = res;
 }
@@ -2708,8 +2664,6 @@ extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsSuccessMode(void);
 extern s32 Match_IsLifeMode(void);
 extern s32 Season_IsAllStarDay(void *);
-typedef struct { u8 pad0[8]; u16 v; u8 padA[0x48]; } Player_32BBE0;
-typedef struct { Player_32BBE0 p[0x2C]; } Team_32BBE0;
 static inline Team_32BBE0 *T_32BBE0(s32 side) { return (Team_32BBE0 *)gMatchSeasonTotals + side; }
 static inline s32 IsAlone_32BBE0(void) {
     if (!Match_IsSeasonMode() && !Match_IsLeagueMode() && !Match_IsLifeMode()) return 1;
@@ -2756,8 +2710,6 @@ extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsSuccessMode(void);
 extern s32 Match_IsLifeMode(void);
 extern s32 Season_IsAllStarDay(void *);
-typedef struct { u8 pad0[0xA]; u16 v; u8 padC[0x46]; } Player_32BDB8;
-typedef struct { Player_32BDB8 p[0x2C]; } Team_32BDB8;
 static inline Team_32BDB8 *T_32BDB8(s32 side) { return (Team_32BDB8 *)gMatchSeasonTotals + side; }
 static inline s32 IsAlone_32BDB8(void) {
     if (!Match_IsSeasonMode() && !Match_IsLeagueMode() && !Match_IsLifeMode()) return 1;

@@ -1,5 +1,7 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -46,7 +48,6 @@ void LifeContactPanel_SetFullRows(void *, void *);
 extern s32 Season_IsInPeriod(void *, s32, s32);
 extern s32 Season_GetToday(void);
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 typedef struct SeqStep41D334 { SeqFn41D334 fn; s32 unkC; } SeqStep41D334;
 typedef struct SeqSm41D334 {
@@ -66,18 +67,10 @@ extern int LifeContactTabList_Append();
 
 extern s32 CharacterViews_WaitFiles(void *);
 extern void LifeContactSteps_Next(void *);
-typedef struct V3I485 { s32 x, y, z; } V3I485;
 extern void LifeContactSteps_Run(void *, void *, s32);
 extern void LifeContactSteps_NextOuter(void *);
 s32 ListCursor_MoveUp(void *);
 
-#pragma cplusplus on
-struct Obj48AEAC {
-    virtual void vf08(s32); virtual void vf0C(s32); virtual void vf10(s32); virtual void vf14(s32);
-    virtual void vf18(s32); virtual void vf1C(s32); virtual void vf20(s32); virtual void vf24(s32);
-    virtual void vf28(s32); virtual void vf2C(s32); virtual void vf30(s32);
-};
-#pragma cplusplus reset
 extern void Picture_Load(void *, s32, s32);
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -87,12 +80,6 @@ extern void *Picture_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #include "unk8003E330.h"
 #include "pair.h"
-
-typedef struct S371C { int pad; int a[3]; int n; } S371C;
-
-#pragma cplusplus on
-struct VObj488 { virtual ~VObj488(); };
-#pragma cplusplus reset
 
 extern s32 *LifeContactTabList_FindEntry(void *, u32);
 
@@ -108,7 +95,6 @@ extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsUpPressed(s32);
-class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual s32 v1C(); virtual void v20(); virtual s32 v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); virtual void v48(); virtual void v4C(s32); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); };
 #define SELF ((C4802DC *)self)
 #define SUB (*(C4802DC **)(self + 0x240))
 #pragma dont_inline on
@@ -145,22 +131,6 @@ extern "C" { V4809E0 SeasonLayout_GetPicturePosition(s32, s32);  }
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-class VObj482040 {
-public:
-    virtual void vf08(int);
-};
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class VObj4824A8 {
-public:
-    virtual ~VObj4824A8();
-};
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 

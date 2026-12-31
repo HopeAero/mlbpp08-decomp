@@ -1,6 +1,7 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #pragma ipa file
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -144,13 +145,6 @@ static inline void fn_1_6E4C74_Show(u8 *arg0) {
 #pragma cplusplus on
 
 /* one of the six panels that slide in: `offset` is where it is on its way */
-class SlidePanel6E558C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18();
-    /* 0x04 */ u8 pad4[0x3C];
-    /* 0x40 */ f32 offset;
-};
 
 #pragma cplusplus reset
 

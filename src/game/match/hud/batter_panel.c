@@ -1,5 +1,7 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/hud/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
@@ -54,15 +56,7 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
-class VCallObjA9020 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
 extern "C" s32 Match_IsSuccessMode(void);
-class VCallObjA3C48 {
-public:
-    virtual void vf08(int); virtual void vf0C(); virtual void vf10(int);
-};
 #pragma cplusplus reset
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -284,7 +278,6 @@ s32 *StepState_Destroy(s32 *arg0, s32 arg1) {
 extern void *lbl_1_data_9510[];
 s32 *StepState_Destroy(s32 *, s32);
 #pragma cplusplus on
-class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
 /* Frees the panel of the batter. */
 extern "C" void *BatterPanel_Destroy(u8 *s, s32 f) {
@@ -847,11 +840,6 @@ void *SkillStrip_New(void *arg0) {
 
 #pragma function_align 4
 #pragma cplusplus on
-struct Player_8CBC8 {
-    u8 pad0[0x42];
-    u8 skills[8];               /* 0x42: 0x8D and 0xFF = no more */
-    u8 skill(s32 n) const { return skills[n]; }
-};
 #define SHOWN_8CBC8 (*(Player_8CBC8 **)(gAtBat + 0x37C64))
 #define INMATCH_8CBC8 (*(Player_8CBC8 **)(gMatch + 0x19F18))
 

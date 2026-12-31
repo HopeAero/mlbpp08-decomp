@@ -1,5 +1,7 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/ui/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -30,33 +32,15 @@ void fn_1_53FACC(void);
 void SeasonCharacter_ShowManager(void *);
 void SeasonCharacter_ShowSecretary(void *);
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
 extern void *lbl_1_data_146254[];
 /* One result to enter in the records: two values, each tried in two tables. */
-typedef struct Record52A088 {
-    u16 id;
-    s32 best;        /* +0x04 */
-    u32 value[2];    /* +0x08 */
-    s32 kindB[2];    /* +0x10 */
-    s32 kindA[2];    /* +0x18 */
-    s32 index[2];    /* +0x20 */
-} Record52A088;
 
 #pragma cplusplus on
-class Tgt53BA2C {
-public:
-    u8 run();
-};
 typedef u8 (Tgt53BA2C::*Ptmf53BA2C)();
-class Tgt52B510 {
-public:
-    void run();
-};
 typedef void (Tgt52B510::*Ptmf52B510)();
-struct Pos527B60 { f32 v[4][2]; };
 static inline void copyPos527B60(Pos527B60 &dst, const Pos527B60 &src) {
     dst = src;
 }
@@ -66,12 +50,7 @@ static inline void setColor527B60(f32 *c, f32 r, f32 g, f32 b, f32 a) {
     c[2] = b;
     c[3] = a;
 }
-class Cls53FAD0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
 #pragma cplusplus reset
-typedef struct { s32 a, b, c; } Tri53FAD0;
 #pragma force_active on
 
 #pragma force_active reset
@@ -157,9 +136,6 @@ extern "C" {
 
 extern void *gRecordWatch[];
 #pragma cplusplus on
-struct Base528884 {
-    ~Base528884() {}
-};
 struct Single528884 : Base528884 {
     ~Single528884() {}
     static void operator delete(void *p) {
@@ -278,7 +254,6 @@ static inline f32 fn_1_533A20_Lerp(f32 a, f32 b, f32 t) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct V53B21C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); };
 static inline void V53B21C_call3C(void *p) { ((V53B21C *)p)->vf3C(); }
 #pragma cplusplus reset
 
@@ -306,7 +281,6 @@ struct F53A37C { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma legacy_struct_alignment on
 #pragma dont_inline off
 typedef struct Q53A998 { f32 x, y, z, w; } __attribute__((aligned(16))) Q53A998;
-typedef struct { s32 a, b; } H53A998; typedef struct { H53A998 x, y; } I53A998;
 static inline void copy53A998(Q53A998 *d, Q53A998 *s) { *(I53A998 *)d = *(I53A998 *)s; }
 
 #pragma dont_inline reset
@@ -479,9 +453,6 @@ static inline void *makeEntry53D4F0(void *entry, u32 id) {
 #pragma use_lmw_stmw on
 #pragma ppc_iro_level 1
 #pragma cplusplus on
-class Panel53E45C { public: virtual void v08(); virtual void v0C(); };
-class Mode53E45C { public: virtual void v08(); virtual s32 v0C(); };
-typedef struct { u8 pad[8]; Panel53E45C panel; } Self53E45C;
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void Open_53E45C(void *self) { ((Self53E45C *)self)->panel.v0C(); }

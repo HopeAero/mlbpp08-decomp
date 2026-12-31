@@ -1,5 +1,7 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/field/types.h"
 #include "game/match/field/fielder.h"
 #include "game/match/field/fielder_catch.h"
 #include "game/match/field/fielder_chase.h"
@@ -28,7 +30,6 @@ extern f32 gFielderProbe[];
 extern u8 Math_GetEighthTo(f32, f32, f32, f32);
 extern u8 Anim_MirrorDir(u8);
 
-typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
 extern void Fielder_TurnBodyToHead(s32);
 extern u16 Fielder_GetStickDir(u8);
@@ -69,7 +70,6 @@ static inline s32 fn_1_368984_check(void) {
     return 1;
 }
 #pragma cplusplus on
-struct VObj3858A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 static inline void releaseState3797F0(void *state) {
     if (state) {
         ((VObj3858A4 *)state)->vf08();
@@ -206,9 +206,6 @@ static inline void tryStart353834(void *owner) {
 #pragma dont_inline reset
 
 /* A table of frame counts, indexed by the level of the fielder. */
-typedef struct {
-    const u8 *frames;
-} WaitTable;
 
 static inline WaitTable waitTable(const u8 *frames) {
     WaitTable waits;
@@ -491,17 +488,6 @@ extern s32 Bases_IsRunnerComingTo(s8);
 extern s32 Defense_IsOutfielder(s32);
 
 /* a fielder and the play, as this function sees them */
-typedef struct Man35FB9C {
-    u8 pad0[0x18];
-    /* 18 */ f32 x, z;
-    u8 pad20[0x58 - 0x20];
-    /* 58 */ u8 fielding;
-    u8 pad59[0xAC - 0x59];
-    /* AC */ f32 unkAC;
-    u8 padB0[0xE2 - 0xB0];
-    /* E2 */ u8 unkE2;
-    u8 padE3[0x150 - 0xE3];
-} Man35FB9C;
 
 #define MIRRORED35FB9C (FIELD_CTRL(s16, 0x44) & 0x20)
 
@@ -646,17 +632,6 @@ static inline s32 aheadOr35FB9C(u8 way) {
 
 /* picks a special throw (motion number in 0x27) for the fielder with the ball: base it goes to, turn needed and distance */
 
-typedef struct Player360AFC {
-    u8 pad00[0x24];
-    f32 stepX, stepZ;
-    u8 pad2C[0x8C];
-    f32 fullX, fullZ;
-    u8 padC0[0x90];
-} Player360AFC;
-typedef struct Field360AFC {
-    u8 pad000[0x2B0];
-    Player360AFC player[9];
-} Field360AFC;
 #define PLAYER360AFC (&((Field360AFC *)gField)->player[FIELD_INDEX])
 
 /* a frame of the wait before the throw: the longer he has had the ball, the faster it goes */
@@ -707,25 +682,6 @@ static inline s32 byHand36231C(void) {
     return flag;
 }
 
-typedef struct Player36231C {
-    u8 state, step, number;
-    u8 pad03[0x34];
-    u8 base;
-    u8 pad38[0x18];
-    u8 skill[0x83];
-    u8 way;
-    u8 padD4[0x3A];
-    u16 troubleTime;
-    u8 pad110;
-    u8 troubleKind;
-    u8 pad112[0x3E];
-} Player36231C;
-typedef struct Field36231C {
-    u8 pad000[0x2BC];
-    Player36231C player[9];
-    u8 padE8C[0x2370];
-    u8 index;
-} Field36231C;
 #define PLAYER36231C (((Field36231C *)gField)->player[FIELD_INDEX])
 
 /* 1 for a throw off balance, 2 when he also has that skill */

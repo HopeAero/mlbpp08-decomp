@@ -1,5 +1,7 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -24,9 +26,6 @@
 #include "game/life/life_practice_list.h"
 #include "engine/file/file_data.h"
 #pragma cplusplus on
-struct D6A40_Del {
-    virtual ~D6A40_Del();
-};
 struct D890C_Holder {
     D6A40_Del *object;
 };
@@ -45,30 +44,6 @@ extern void PanelHolder_Init(void *, s32);
 extern void CursorFrameHolder_Init(void *, int);
 s32 *DrillList_GetSlot(void *, u32);
 extern void Pane_SetRoot(void *, s32);
-#pragma cplusplus on
-struct fn_1_405DF8_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(void *a);
-};
-struct fn_1_4071D8_cls {
-    virtual void vf08(int a);
-};
-struct fn_1_4072EC_cls {
-    virtual ~fn_1_4072EC_cls();
-};
-#pragma cplusplus reset
 
 void __destroy_arr(void *, void *, s32, s32);
 void *Pane_Destroy(void *, s32);
@@ -127,10 +102,6 @@ extern s32 ListCursor_MoveDown(void *);
 
 #pragma cplusplus on
 
-class V4039CC {
-public:
-    virtual void vf08(int);
-};
 typedef void (V4039CC::*State4039CC)();
 
 extern "C" void Pane_Draw(void *);

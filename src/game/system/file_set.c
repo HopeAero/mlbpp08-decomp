@@ -1,5 +1,6 @@
 /* Functions from 0x000D1544 to 0x000D967C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -9,13 +10,6 @@
 #include "engine/gfx/file_loader.h"
 typedef struct { void *a; void *b; } Unk5E30Entry;
 
-typedef struct {
-    void *pad[2];
-    void (*method)(void *, int);
-} D890C_VTable;
-typedef struct {
-    D890C_VTable *vtable;
-} D890C_Object;
 typedef struct {
     D890C_Object *object;
 } D890C_Holder;
@@ -77,62 +71,6 @@ class D7A2CObj {
 public:
     virtual void m0(); virtual void m1(); virtual void m2(); virtual void *vf14();
 };
-class D5DE0_Obj {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20(s32);
-    virtual void vf24();
-    virtual void vf28(s32);
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual s32 vf38();
-    virtual void vf3C();
-    virtual s32 vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5C();
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6C();
-    void Request(s32 value, s32 mode) {
-        if (unk44 == 0) return;
-        if (unk54 != 0) {
-            vf6C();
-        } else if (vf38() == 0) {
-            return;
-        }
-        unk50 = value;
-        unk4C = mode;
-    }
-    void SetMode(s32 mode) {
-        if (unk44 == 0) return;
-        if (unk54 != 0) {
-            vf6C();
-        } else if (vf38() == 0) {
-            return;
-        }
-        unk4C = mode;
-    }
-    u8 pad[0x38];
-    s32 unk3C;
-    s32 unk40;
-    s32 unk44;
-    s32 unk48;
-    s32 unk4C;
-    s32 unk50;
-    s32 unk54;
-};
 #pragma cplusplus reset
 extern const f32 lbl_1_rodata_CDB8[];
 static inline f32 D3B24_itof(s32 v) {
@@ -153,9 +91,6 @@ typedef struct __attribute__((aligned(16))) {
 } D3B24_Color;
 
 #pragma cplusplus on
-struct DayMap_Sprite {
-    virtual ~DayMap_Sprite();
-};
 extern "C" {
 
 }
@@ -219,11 +154,6 @@ typedef struct D3B24_Rect { f32 v[4]; } __attribute__((aligned(16))) D3B24_Rect;
 #pragma cplusplus  on
 #pragma dont_inline off
 #pragma inline_depth(8)
-struct X38D5BC0 { u8 pad[0x38]; s32 x38; };
-struct V5BC0 : public D5DE0_Obj {
-    virtual void v70();
-    virtual void v74();
-};
 extern u8 lbl_1_bss_7328[];
 static inline int Busy5BC0(V5BC0 *p) {
     int busy = 0; if ((*(X38D5BC0 **)((u8 *)p + 0x38))->x38 != 4 || lbl_1_bss_7328[0] != 0) busy = 1; return busy;
@@ -263,9 +193,6 @@ void *FileSet_New(void) {
 #pragma cplusplus on
 struct D6A40_Cls {
     virtual void vf08(int);
-};
-struct D6A40_Del {
-    virtual ~D6A40_Del();
 };
 /* Puts away a set of files, if there is one. */
 extern "C" void FileSet_Delete(void *obj) {

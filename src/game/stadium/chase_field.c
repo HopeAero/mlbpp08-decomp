@@ -1,5 +1,6 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "pair.h"
@@ -63,20 +64,6 @@ struct PtmfOwner {
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-class VObjAC {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
-    virtual void vA0(); virtual void vAC(s32 a);
-};
 extern "C" void Stadium_Update(void *);
 #pragma cplusplus reset
 extern struct { u8 pad[0x44]; s32 idx; } *gStadium;
@@ -382,13 +369,6 @@ extern "C" void ChaseField_SetAtBatView(u8 *arg0) {
 #pragma function_align reset
 
 /* one of the six panels that slide in: `offset` is where it is on its way */
-class SlidePanel6E558C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18();
-    /* 0x04 */ u8 pad4[0x3C];
-    /* 0x40 */ f32 offset;
-};
 extern "C" void Node3D_SetChanged(void *, s32);
 
 extern "C" void Stadium_SetFieldView(void *);

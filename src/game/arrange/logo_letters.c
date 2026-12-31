@@ -1,5 +1,6 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/system/task.h"
@@ -25,39 +26,10 @@ void *OriginalTeamMenu_New(void *);
 }
 #endif
 
-#pragma cplusplus on
-class VObjDel41418 { public: virtual void v08(s32); };
-#pragma cplusplus reset
-
 extern void *memcpy(void *, const void *, u32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-class S41698 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
-    virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40();
-    virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68();
-    virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90();
-    virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
-    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4(); virtual s32 fB8(s32);
-    virtual s32 fBC(); virtual void vC0(); virtual void vC4(); virtual void vC8(); virtual void vCC();
-    virtual void vD0(); virtual void vD4(); virtual void vD8(); virtual void vDC(); virtual void vE0();
-    virtual void vE4(); virtual void vE8(); virtual void vEC(); virtual void fF0(); virtual void fF4();
-};
-class M41698 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void f10(s32);
-};
-class N41698 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
-    virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual s32 f3C();
-};
 #pragma dont_inline off
 static inline s32 FB8_41698(void *o, s32 a) { return ((S41698 *)o)->fB8(a); }
 static inline s32 FBC_41698(void *o) { return ((S41698 *)o)->fBC(); }
@@ -90,7 +62,6 @@ extern "C" {
 
 void Sprite_LoadImage(void *, s32, void *);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -118,7 +89,6 @@ void LogoLetters_ShowRecord(void *, const u8 *);
 void LogoLetters_SetLetters(void *, const u8 *);
 
 #pragma cplusplus on
-class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
 #define OB(o) (*(C431E4 **)(p + (o)))
@@ -126,7 +96,6 @@ extern "C" {
 }
 #undef OB
 #pragma cplusplus reset
-
 
 extern void *lbl_1_data_42F8[];
 #pragma cplusplus on

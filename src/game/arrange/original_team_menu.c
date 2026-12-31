@@ -1,5 +1,6 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -37,15 +38,6 @@
 #include "game/arrange/team_mark.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
-#pragma cplusplus on
-class V46924 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(f32, f32);
-};
-#pragma cplusplus reset
 void Camera_Destroy(void *, s32);
 void fn_1_16070(void *, s32);
 void OriginalTeamMenu_SetMode(int *, int);
@@ -55,25 +47,6 @@ void *OriginalTeamBackground_Destroy(void *, s32);
 s32 Screen_GetLayer(void *, s32);
 void *Picture_AddFromFile(s32, s32, s32, s32);
 #pragma cplusplus on
-class VObj41298 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
-    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
-    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
-    virtual s32 vB8(s32); virtual s32 vBC(); virtual void vC0(); virtual void vC4();
-    virtual void vC8(); virtual void vCC(); virtual void *vD0(); virtual void vD4();
-    virtual void vD8(); virtual s32 vDC(s32);
-    virtual void vE0(); virtual void vE4(); virtual void vE8(); virtual void vEC();
-    virtual void vF0();
-};
 extern "C" s32 OriginalTeamMenu_HasClub(void *arg0);
 extern "C" void OriginalTeamMenu_AskAccept(u8 *arg0);
 extern "C" void Scene_SaveCursor(void *, s32, s32);
@@ -102,31 +75,6 @@ void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-class S41698 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
-    virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40();
-    virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68();
-    virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90();
-    virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
-    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4(); virtual s32 fB8(s32);
-    virtual s32 fBC(); virtual void vC0(); virtual void vC4(); virtual void vC8(); virtual void vCC();
-    virtual void vD0(); virtual void vD4(); virtual void vD8(); virtual void vDC(); virtual void vE0();
-    virtual void vE4(); virtual void vE8(); virtual void vEC(); virtual void fF0(); virtual void fF4();
-};
-class M41698 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void f10(s32);
-};
-class N41698 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
-    virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual s32 f3C();
-};
 #pragma dont_inline off
 static inline s32 FB8_41698(void *o, s32 a) { return ((S41698 *)o)->fB8(a); }
 static inline s32 FBC_41698(void *o) { return ((S41698 *)o)->fBC(); }
@@ -164,13 +112,6 @@ void CursorFrame_SetSize(void *, f32, f32);
 
 }
 #undef F
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct VObj41F54 {
-    virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void *v14(s32);
-};
-
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -213,7 +154,6 @@ extern "C" s32 ListCursor_MoveDown(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
 u8 *Arrange_GetEditedSlot(void);
@@ -348,10 +288,6 @@ void *OriginalTeamMenu_GetModeData(void *arg0) {
     return (u8 *)arg0 + 0x3A90;
 }
 #pragma cplusplus on
-class D454B8 {
-public:
-    virtual ~D454B8();
-};
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void Del454B8(void *p) { delete (D454B8 *)p; }
@@ -1041,7 +977,6 @@ void OriginalTeamMenu_RestoreTeam(void *arg0) {
     }
 }
 /* The match settings: 0x37 bytes, copied field by field. */
-typedef struct MatchState46E { u16 heads[10]; u8 values[35]; } MatchState46E;
 #pragma use_lmw_stmw on
 /* Copies the look of a team: name, city, mark, logo and uniforms. */
 void Arrange_CopyRecord(u8 *__restrict to, void *from) {

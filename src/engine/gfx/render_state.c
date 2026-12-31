@@ -1,5 +1,6 @@
 /* Functions from 0x80017C54 to 0x800181E4. */
 #include "common.h"
+#include "engine/gfx/types.h"
 #include "engine/file/file_data.h"
 #include "engine/memory.h"
 /* not from their header: this file has another function of it with other types */
@@ -19,19 +20,6 @@ extern void *lbl_80146860[];
 extern u8 lbl_80145FF0[];
 extern u8 lbl_80146008[];
 
-typedef struct Unk80019E60Flags {
-    u8 unk0 : 1;
-    u8 unk1 : 1;
-    u8 unk2 : 1;
-    u8 unk3 : 1;
-    u8 unk4 : 1;
-    u8 unk5 : 1;
-    u8 unk6 : 1;
-    u8 unk7 : 1;
-    u8 unk8 : 1;
-    u8 unk9 : 1;
-    u8 unk10 : 6;
-} Unk80019E60Flags;
 
 
 extern void *lbl_80146848[];

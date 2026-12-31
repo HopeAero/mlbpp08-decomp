@@ -1,5 +1,8 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -27,12 +30,7 @@
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
-struct Ptmf444AF4 {
-    u8 pad[0x2B98];
-    void (Ptmf444AF4::*pmf)();
-};
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 extern void NumberText_SetEra(void *, u16, s32);
@@ -40,7 +38,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 extern s32 TeamFigure_IsPlain(void *);
 extern s32 TeamFigure_IsWorst(void *);
 extern void Pane_SetPos(void *, void *);
-typedef struct { s32 a, b, c; } Words3_5739;
 static inline void cp573174(void *dst, void *src) {
     *(Words3_5739 *)dst = *(Words3_5739 *)src;
 }
@@ -53,49 +50,22 @@ extern void __destroy_arr(void *, void *, s32, s32);
 extern void *SeasonStandingsMenu_Create(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_14348(void *);
-typedef struct Unk55CDA8 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk55CDA8;
 void SeasonScreen_Build(void *);
 void SeasonScreen_RequestCommonFiles(void *);
 extern void Screen_Update(void *);
-typedef struct Unk5609EC {
-    Unk55CDA8 e[3];
-} Unk5609EC;
 extern s32 Season_CountDivisionTeams(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern void *lbl_1_data_1494E8[];
 void __construct_array(void *, void *, void *, s32, s32);
 extern void Math_ClearVec4(void *);
-#pragma cplusplus on
-class Obj5712E4 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
-class Unk56093C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30] */
 extern const s32 rowCounts563880[];
 #pragma cplusplus reset
 extern void Screen_SetState(void *, s32);
-
-#pragma cplusplus on
-struct V55CB78 { virtual void vf8(); virtual void vfC(); virtual void vf10(int); };
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 

@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/gfx/random.h"
@@ -7,22 +8,15 @@
 #include "engine/gfx/file_loader.h"
 
 #pragma cplusplus on
-struct Base302304 {};
 typedef void (Base302304::*BaseFn302304)();
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void FileLoader_RequestList(void *, s32);
 #pragma cplusplus on
-struct Pm31F530 { };
 typedef int (Pm31F530::*Pmf31F530)();
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Cls302040 {
-    void f0(); void f1(); void f2(); void f3();
-    void f4(); void f5(); void f6(); void f7();
-};
 typedef void (Cls302040::*Pmf302040)();
 #pragma cplusplus reset
 typedef struct { u32 unk0; u32 unk4; u8 *p; } Lbl11FD0Ent;
@@ -435,7 +429,6 @@ extern void MatchFiles_Release(s32 *);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-struct Obj3032BC { void m0(); void m1(); void m2(); void m3(); void m4(); };
 typedef void (Obj3032BC::*Pmf3032BC)();
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
@@ -563,7 +556,6 @@ extern "C" {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Base30C208 {};
 typedef void (Base30C208::*BaseFn30C208)();
 
 #pragma cplusplus reset

@@ -1,5 +1,6 @@
 /* Functions from 0x0043CF8C to 0x0043D86C of ovl_main. */
 #include "common.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -46,11 +47,6 @@ s32 ListCursor_MoveRight(void *);
 
 void SeasonScreen_Build(void *);
 #pragma cplusplus on
-struct VBase658 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 
 extern "C" void SeasonScreen_Refresh(void *);
 
@@ -182,10 +178,6 @@ void *LifePitcherStatsMenu_Destroy(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-class Obj43D0BC {
-public:
-    virtual ~Obj43D0BC();
-};
 #pragma cplusplus on
 /* Frees everything the second page of a pitcher's statistics built. */
 extern "C" void LifePitcherStatsMenu_Release(u8 *arg0) {

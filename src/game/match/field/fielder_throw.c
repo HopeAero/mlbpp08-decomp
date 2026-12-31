@@ -1,5 +1,7 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/field/types.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "game/match/field/ball.h"
@@ -23,7 +25,6 @@
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
-typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
 extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
@@ -45,7 +46,6 @@ extern void (*gThrowMotionFuncs[])(void);
 extern void *gThrowStepDust[];
 extern void Input_StartRumble(s32, s32, s32, s32);
 extern f32 gBasePositions[];
-typedef struct { f32 x, y; } V2_36C4FC;
 static inline s32 fn_1_368984_check(void) {
     u8 *p = gField;
     s32 i;
@@ -57,7 +57,6 @@ static inline s32 fn_1_368984_check(void) {
     return 1;
 }
 #pragma cplusplus on
-struct VObj3858A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 static inline void releaseState3797F0(void *state) {
     if (state) {
         ((VObj3858A4 *)state)->vf08();
@@ -192,9 +191,6 @@ static inline void tryStart353834(void *owner) {
 #pragma dont_inline reset
 
 /* A table of frame counts, indexed by the level of the fielder. */
-typedef struct {
-    const u8 *frames;
-} WaitTable;
 
 static inline WaitTable waitTable(const u8 *frames) {
     WaitTable waits;

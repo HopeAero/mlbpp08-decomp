@@ -1,5 +1,7 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -51,12 +53,6 @@ struct Pair497930 {
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-class VObj483D20 {
-public:
-    virtual void vf08(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
 struct V489164 { virtual s32 vf08(s32); };
 #pragma cplusplus reset
 extern s32 Season_IsInPeriod(void *, s32, s32);
@@ -68,7 +64,6 @@ struct It483 {
     u32 idx;
     int operator==(const It483 &o) const { return list == o.list && idx == o.idx; }
 };
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern s32 PlayerTable_GetById(u16);
@@ -86,12 +81,9 @@ extern u16 lbl_1_bss_1D820[32];
 typedef struct { u8 v[6]; } Rod2CB60;
 typedef struct { u8 a, b, c, d, e, f; } MonthLimits;
 /* packed date: year since 1900, then the month */
-typedef struct { u32 year : 8; u32 month : 4; u32 rest : 20; } PackedDate;
 #pragma use_lmw_stmw on
 extern u32 Random_GetBelow(s32);
 
-typedef struct V3I485 { s32 x, y, z; } V3I485;
-typedef struct Ent485 { V3I485 v; s32 w; } Ent485;
 static inline void set485(Ent485 *e, V3I485 *v, s32 w) { e->w = w; e->v = *v; }
 typedef struct Unk4A2A2C {
     u32 unk0_0 : 4;
@@ -118,22 +110,6 @@ void LifeMatch_SetupTodaysGame();
 s32 LifeMatch_IsReady(s32);
 void Match_SetMenuSide(s32);
 
-#pragma cplusplus on
-struct Obj47F8B4 {
-    virtual void vf08(void *); virtual void vf0C(void *); virtual void vf10(void *); virtual void vf14(void *);
-    virtual void vf18(void *); virtual void vf1C(void *); virtual void vf20(void *); virtual void vf24(void *);
-    virtual void vf28(void *); virtual void vf2C(void *); virtual void vf30(void *); virtual void vf34(void *);
-    virtual void vf38(void *); virtual void vf3C(void *); virtual void vf40(void *); virtual void vf44(void *);
-    virtual void vf48(void *); virtual void vf4C(void *); virtual void vf50(void *); virtual void vf54(void *);
-    virtual void vf58(void *); virtual void vf5C(void *); virtual void vf60(void *); virtual void vf64(void *);
-    virtual void vf68(void *); virtual void vf6C(void *); virtual void vf70(void *); virtual void vf74(void *);
-    virtual void vf78(void *); virtual void vf7C(void *); virtual void vf80(void *); virtual void vf84(void *);
-    virtual void vf88(void *); virtual void vf8C(void *); virtual void vf90(void *); virtual void vf94(void *);
-    virtual void vf98(void *); virtual void vf9C(void *); virtual void vfA0(void *); virtual void vfA4(void *);
-    virtual void vfA8(void *); virtual void vfAC(void *); virtual void vfB0(void *); virtual void vfB4(void *);
-    virtual void vfB8(void *); virtual void vfBC(void *); virtual void vfC0(void *, s32);
-};
-#pragma cplusplus reset
 extern s32 Life_PopNextScene(void *);
 extern void LifeSceneQueue_Add(void *, s32);
 extern void Screen_Build(void);
@@ -146,13 +122,6 @@ typedef struct { u32 a : 2; u32 f2 : 1; u32 f3 : 1; u32 g : 4; u32 f8 : 1; u32 f
 typedef struct { void *x; u8 pad[8]; W488AE0 w; } E488AE0;
 typedef struct { u32 vt; u8 pad[0x1b80]; E488AE0 e[1]; } S488AE0;
 
-#pragma cplusplus on
-struct Obj48E {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-};
-#pragma cplusplus reset
 extern s32 Season_HasGamesNow(void *);
 extern void *Season_GetYear(void *);
 extern s32 Season_GetMonth(void *);
@@ -169,16 +138,9 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
     }
     return 0;
 }
-typedef struct Date489 {
-    u32 year : 8;
-    u32 month : 4;
-    u32 day : 5;
-    u32 pad : 15;
-} Date489;
 extern s32 Life_CalcAgeToday(Date489 *);
 extern Date489 *LifePerson_GetBirthDate(s32);
 #pragma cplusplus on
-struct VObj488 { virtual ~VObj488(); };
 struct VObj489 { virtual void v0(); virtual void v1(); virtual s32 v2(u16); };
 #pragma cplusplus reset
 typedef struct Ev487 {
@@ -190,11 +152,6 @@ typedef struct Ev487 {
     u16 days;
     u8 d;
 } Ev487;
-typedef struct Flag487 {
-    u32 pad : 13;
-    u32 f : 1;
-    u32 rest : 18;
-} Flag487;
 extern void LifeContactBook_Add(void *, void *);
 extern void *LifeMatchSetup_Create(void *);
 extern s8 lbl_1_bss_1D870;
@@ -210,7 +167,6 @@ extern void *PlainScreen_Destroy(void *, s32);
 extern u8 PackedPlayer_GetMainPosition(void *);
 
 #pragma cplusplus on
-class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual s32 v1C(); virtual void v20(); virtual s32 v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); virtual void v48(); virtual void v4C(s32); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); };
 extern "C" { }
 #define SELF ((C4802DC *)self)
 #define SUB (*(C4802DC **)(self + 0x240))
@@ -319,7 +275,6 @@ void *LifeContactGroup_Destroy(register void *, register int);
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
-
 
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec484A08;
 

@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -25,9 +26,6 @@ void *StandingsHeading_New(void *);
 #endif
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 #pragma cplusplus on
-struct VDel5ED620 { virtual ~VDel5ED620(); };
-#pragma cplusplus reset
-#pragma cplusplus on
 struct V6071A4 { virtual void vf08(int); };
 #pragma cplusplus reset
 extern void *lbl_1_data_154C98[];
@@ -52,26 +50,12 @@ public:
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
-class Obj60A7B0 {
-public:
-    u8 pad0[0x38];
-    int state;
-};
 typedef void (Obj60A7B0::*Obj60A7B0Fn)();
 #pragma cplusplus reset
 
-#pragma cplusplus on
-struct VObj606088 {
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 #define VCALL(o, off) (*(void (**)(void *, int))((u8 *)*(void **)(o) + (off)))
 
-
 #pragma cplusplus on
-struct C5ED744 { void upd(); };
 typedef void (C5ED744::*PM5ED744)();
 #pragma inline_depth(8)
 #pragma dont_inline off

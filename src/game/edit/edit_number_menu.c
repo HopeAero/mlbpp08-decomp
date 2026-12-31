@@ -1,5 +1,7 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/edit/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -48,9 +50,6 @@
 extern "C" {
 }
 #pragma cplusplus reset
-#pragma cplusplus on
-class VArg4F9190 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-#pragma cplusplus reset
 extern u8 fn_1_2B5940(void *);
 extern void *lbl_1_data_143368[];
 extern void *PlayerTable_GetById(u16);
@@ -60,18 +59,9 @@ typedef struct Pair5020F4 { s32 a; u8 b; u8 pad; u16 c; } Pair5020F4;
 void *EditNumberMenu_Create(void *);
 extern void *lbl_1_data_143394[];
 extern void Screen_UpdateLeave(void *);
-#pragma cplusplus on
-class VObj502128 {
-public:
-    virtual ~VObj502128();
-};
-#pragma cplusplus reset
 extern int UsedNumberList_Add(void *arg0, void *arg1);
 extern s32 *fn_1_501FDC(void *arg0, u32 arg1);
 extern int fn_1_501FE0(int *arg0);
-#pragma cplusplus on
-class VCls501FE8 { public: virtual void vf08(s32); };
-#pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void PlayerTable_SetMainTable(void *, s32, s32);
 extern void Roster_SetTeamTable(void *, s32, s32, s32);
@@ -117,7 +107,6 @@ extern __declspec(section ".data") u32 gSeasonState;
 extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
-
 
 #pragma dont_inline on
 
@@ -207,7 +196,6 @@ void PlayerPlate_SetMarkVisible(u8 *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma function_align 4
 
@@ -353,7 +341,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 #pragma optimize_for_size reset
 #pragma opt_common_subs reset
 #pragma dont_inline reset
-
 
 #pragma function_align 4
 #define F47(o) ((s32)Player_GetMainPosition((o) + 0x7B98))
@@ -524,11 +511,6 @@ void *EditNumberMenu_DestroyList(register void *arg0, register int arg1) {
 #pragma opt_strength_reduction off
 #pragma cplusplus on
 /* a player of the team in one of the two lists */
-struct Entry_4FF6E8 {
-    void *player;
-    u8 other;
-    u16 number;
-};
 struct NumberScreen_4FF6E8 {
     u8 base[0x2938];
     void *picture;
@@ -1761,69 +1743,6 @@ void EditSelectMenu_BuildTeams(u8 *o) {
 }
 #pragma cplusplus on
 #pragma dont_inline off
-class V502830 {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void m46(s32, s32);
-    virtual s32 m47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-    virtual void v51();
-    virtual void v52();
-    virtual void v53();
-    virtual void m54();
-};
-struct S502830 {
-    u8 pad0[0x2938]; s32 x2938; u8 pad293c[0x2954 - 0x293c]; u8 x2954[0x2cb4 - 0x2954]; void *x2cb4; u8 pad2cb8[8]; void *x2cc0;
-    u8 pad2cc4[0x2dd0 - 0x2cc4]; u8 x2dd0; u8 x2dd1; u8 pad2dd2[0x2ddc - 0x2dd2]; s32 x2ddc; void *x2de0; void *x2de4; void *x2de8;
-};
-struct D502830 { u8 x0; u8 x1; u8 pad2[2]; s32 x4; u8 pad8[0xc]; s32 x14; s32 x18; u8 pad1c[4]; s32 x20; u8 x24[0xe4]; u8 x108[0xe4]; u8 x1ec[0xe4]; u8 x2d0[4]; };
 extern "C" {
 void *Player_Copy(void *, void *);
 u8 fn_1_2B5940(void *);

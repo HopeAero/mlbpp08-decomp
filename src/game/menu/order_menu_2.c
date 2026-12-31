@@ -1,5 +1,6 @@
 /* Functions from 0x000F3028 to 0x000F672C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -52,15 +53,8 @@ virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); 
 virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
 virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0(s32, s32);
 };
-class FnF324CDel { public: virtual ~FnF324CDel(); };
 #pragma cplusplus reset
 #pragma cplusplus on
-class UnkF5FE8Sub { public:
-virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4();
-virtual void m5(); virtual void m6(); virtual void m7(); virtual void m8(); virtual void m9();
-virtual void m10(); virtual void m11(); virtual void m12(); virtual void m13(); virtual void m14();
-virtual void vf44(void *);
-};
 extern "C" u8 *Match_GetSide(s32);
 #pragma cplusplus reset
 typedef struct UnkF3980Slot {
@@ -500,25 +494,6 @@ extern "C" s32 PreMatchMenu_SelectOption(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class UnkF3BF8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32);
-    virtual void vfC4(); virtual void vfC8(); virtual void vfCC(); virtual void vfD0();
-    virtual void vfD4(); virtual void vfD8(); virtual void vfDC(); virtual void vfE0();
-    virtual void vfE4(); virtual void vfE8(); virtual void vfEC();
-    virtual void vfF0(); virtual void vfF4();
-};
 
 extern "C" void PreMatchMenu_BuildTeamBoards(void *);
 extern "C" void PreMatchMenu_BuildStadiumPreview(void *);
@@ -830,7 +805,6 @@ void ListCursor_InitLine(void *, s32, s32, s32);
 
 #pragma dont_inline on
 struct VF52F4 { f32 x, y, z, w; } __attribute__((aligned(16)));
-struct TF52F4 { s32 a[3]; };
 __declspec(section ".rodata")
 extern const TF52F4 order52F4;
 extern "C" {
@@ -860,7 +834,6 @@ extern "C" {
 #pragma fp_contract reset
 
 #pragma cplusplus on
-class V_F63CC { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
 #define E(o) ((V_F63CC *)(self + o))->v10
 #define Q(o) (*(V_F63CC **)(self + o))->v10
 #pragma dont_inline on

@@ -1,5 +1,7 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -17,7 +19,6 @@
 #include "game/season/season_dates.h"
 #include "game/season/ui/season_screen.h"
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern int LifePastFile_IsOpen(void);
@@ -49,14 +50,6 @@ void SeasonSaveReader_StartCheck(void *, int);
 void SceneList_Add(void *, void *);
 extern void *PlainScreen_Destroy(void *, s32);
 extern u8 lbl_1_bss_1DA28[8];
-typedef struct Unk4A2C8C {
-    u32 year : 8;
-    u32 month : 4;
-    u32 day : 5;
-    u32 pad : 15;
-    u16 unk4;
-    u8 unk6;
-} Unk4A2C8C;
 extern void *Life_GetTitleEntry(s32);
 extern void Life_AddTitleEntry(void *);
 extern s32 Season_GetMonth(void *);

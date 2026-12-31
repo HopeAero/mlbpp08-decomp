@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
 #include "engine/gfx/texture_scroll.h"
@@ -179,10 +180,6 @@ struct B6FFDDC {
     B6FFDDC() { ModelNode_Init(this); }
 };
 
-struct Q6FFDDC {
-    f32 x, y, z, w;
-    Q6FFDDC() { x = y = z = 0.0f; w = 1.0f; }
-};
 
 struct T6FFDDC {
     s32 f0;

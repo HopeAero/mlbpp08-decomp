@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -31,19 +32,6 @@ s32 TeamLogo_ShowRecord(void *, u8 *);
 }
 #endif
 
-#pragma cplusplus on
-class Fn24036CDel { public: virtual ~Fn24036CDel(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-class V2443C0 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-class V244B94 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
-};
-#pragma cplusplus reset
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void TeamLogo_SetPicture(void *, s32, s32);
 extern u32 Node_IsVisible(void *);
@@ -51,8 +39,6 @@ extern u32 Node_IsVisible(void *);
 extern void TeamLogo_LoadPicture(void *);
 extern u8 *Arrange_GetTeam(s32);
 
-
-
 #pragma auto_inline off
 
 #pragma auto_inline reset
@@ -68,7 +54,6 @@ extern u8 *Arrange_GetTeam(s32);
 #pragma dont_inline reset
 #pragma auto_inline off
 
-
 #pragma dont_inline off
 #pragma auto_inline off
 
@@ -78,7 +63,6 @@ extern u8 *Arrange_GetTeam(s32);
 #pragma dont_inline reset
 
 #pragma function_align 4
-
 
 #pragma dont_inline off
 #pragma auto_inline off
@@ -110,7 +94,6 @@ extern u8 *Arrange_GetTeam(s32);
 #pragma function_align reset
 
 #pragma dont_inline reset
-
 
 /* How good a pitcher is for a pitching job: the start of CpuSub_RateWarmUp and CpuSub_RateReliever. */
 
@@ -120,14 +103,12 @@ extern u8 *Arrange_GetTeam(s32);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline off
 #pragma use_lmw_stmw on
@@ -141,7 +122,6 @@ extern u8 *Arrange_GetTeam(s32);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -152,19 +132,14 @@ extern u8 *Arrange_GetTeam(s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -192,9 +167,7 @@ extern u8 *Arrange_GetTeam(s32);
 
 #pragma ppc_iro_level reset
 
-
 extern s32 TeamLogo_ShowArrangeTeam(void *, void *);
-
 
 #pragma dont_inline off
 
@@ -204,8 +177,6 @@ extern s32 TeamLogo_ShowArrangeTeam(void *, void *);
 #pragma opt_propagation reset
 
 #pragma dont_inline off
-
-
 
 #pragma dont_inline on
 
@@ -294,7 +265,6 @@ extern "C" s32 TeamLogo_Init(void *arg0) {
     return 1;
 }
 #pragma cplusplus reset
-
 
 /* Changes the kind of a team logo: icon, mark or big picture. */
 void TeamLogo_SetKind(void *arg0, s32 arg1) {
@@ -402,7 +372,6 @@ extern "C" void TeamLogo_ShowKind(void *arg0) {
 
 /* Pictures of the id sprite (lbl_1_data_61890): six rows, one per display mode, for each kind of id;
  * the second set is the one used when the sprite's 0xE0 flag is on. */
-typedef struct PictureRef { s32 resource; s32 archive; } PictureRef;
 extern void TeamLogo_CreateListDrawing(u8 *);
 
 /* Tells whether a team logo is showing the big mark of an Arrange team. */
@@ -583,7 +552,6 @@ extern "C" void TeamLogo_LoadPicture(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma opt_propagation reset
-
 
 /* Changes the team whose logo is shown. */
 void TeamLogo_SetTeam(void *arg0, s32 arg1) {
@@ -855,9 +823,7 @@ extern "C" void TeamLogo_CreateListDrawing(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-
 extern s32 TeamLogo_ShowArrangeTeam(void *, void *);
-
 
 #pragma cplusplus on
 

@@ -1,5 +1,7 @@
 /* Functions from 0x006D589C to 0x006E0FD0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -70,12 +72,6 @@ typedef struct {
 } Lists6DF418;
 extern void ShopMenu_MoveCursorUp(Lists6DF418 *self, s32 page);
 extern void TextWindow_SetVisible(void *, s32);
-typedef struct {
-    u8 pad0[0x2948];
-    s32 list;
-    u8 pad294C[0x295E - 0x294C];
-    s16 cursor[3];
-} Lists6DF2CC;
 extern void ShopMenu_MoveCursorDown(Lists6DF2CC *self, s32 page);
 extern void ShopNotices_Queue(u8 *arg0, void *arg1, void *arg2);
 extern int Text_Compare(u16 *a, u16 *b);
@@ -124,30 +120,6 @@ extern u8 gUnlockedExtras[];
 void ScrollBar_Show(void *, s32);
 void *ShopCart_GetEntry(void);
 #pragma cplusplus on
-class VObj_6D5BE0 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual s32 vf40();
-    virtual void vf44();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct fn_1_4071D8_cls {
-    virtual void vf08(int a);
-};
 struct Del_6E0C6C {
     static void operator delete(void *p) { Memory_Delete(p); }
 };
@@ -155,35 +127,9 @@ static inline void Free_6E0C6C(void *p) {
     if (p != 0) Memory_Delete(p);
 }
 #pragma cplusplus reset
-#pragma cplusplus on
-class VObj_6D76A8 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(void *);
-    virtual int vf40();
-};
-#pragma cplusplus reset
 extern void *lbl_1_data_1644EC[];
 extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus on
-class D9324Obj {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32);
-    virtual void vf14(); virtual void vf18(void *); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28();
-};
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -223,7 +169,6 @@ extern void TextWindow_SetSkipAllowed(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -315,25 +260,11 @@ extern void __destroy_arr(void *, void *, int, int);
 #pragma scheduling reset
 #pragma pop
 
-
 #pragma function_align reset
-#pragma cplusplus on
-class D954CObj {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(s32 index); virtual void vf40(); virtual void vf44();
-    virtual void vf48();
-};
-
-#pragma cplusplus reset
-
 
 #pragma cplusplus on
 
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 
@@ -602,16 +533,7 @@ static void makeVector6DAEEC(f32 *vector, f32 x, f32 y, f32 z) {
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
-struct Part6DAEEC { virtual ~Part6DAEEC(); };
 /* the menu seen from entry i of its pointer lists */
-struct Slot6DAEEC {
-    u8 pad0[0x33BC];
-    Part6DAEEC *arrowBack;
-    u8 pad33C0[8];
-    Part6DAEEC *arrow;
-    u8 pad33CC[0x38A0 - 0x33CC];
-    Part6DAEEC *mark;
-};
 struct Menu6DAEEC {
     void *vtable;
     u8 pad4[0x2990 - 4];
@@ -2396,7 +2318,6 @@ extern "C" int Text_Compare(u16 *a, u16 *b);
 extern "C" s32 ShopItem_GetTalkLine(void *arg0);
 extern "C" s32 fn_1_6DF114(s32 arg0);
 /* 16-bit text of 0x1B0 bytes, made with GlyphText_CreateFromNumber and ended with GlyphText_Destroy */
-typedef struct { u16 code[0xD8]; } Text6DED84;
 struct Window6DED84 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18();
     virtual void clear();

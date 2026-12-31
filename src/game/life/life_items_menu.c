@@ -1,5 +1,7 @@
 /* Functions from 0x00425B94 to 0x00432FD4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -38,9 +40,6 @@
 #include "game/ui/stretch_frame.h"
 extern void *lbl_1_data_1358F0[];
 #pragma cplusplus on
-struct D6A40_Del {
-    virtual ~D6A40_Del();
-};
 struct D890C_Holder {
     D6A40_Del *object;
 };
@@ -67,10 +66,6 @@ class VSub431808 { public:
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Ptmf444AF4 {
-    u8 pad[0x2B98];
-    void (Ptmf444AF4::*pmf)();
-};
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 extern const f32 lbl_1_rodata_2A654;
@@ -148,34 +143,6 @@ void *LifeLoadMenu_Create(void *arg0);
 void LifeSaveCardHolder_InitNull(int *arg0);
 typedef struct { u8 pad24[0x24]; u8 b0 : 1, b1 : 1, flag : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } Flag24;
 #pragma cplusplus on
-class Obj425D84 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-class Obj427380 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(int, int); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4(int);
-};
-class Obj425D24 {
-public:
-    virtual ~Obj425D24();
-};
 struct Holder429C68 {
     char pad0[0x6D0];
     Obj425D84 o;
@@ -250,12 +217,6 @@ extern void fn_1_17308(void *);
 
 #pragma push
 #pragma cplusplus  on
-class V4260B4 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14();
-    virtual void v18(); virtual void v1C(s32); virtual void v20(); virtual void v24();
-    virtual void v28(f32, f32);
-};
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -295,56 +256,6 @@ extern s32 Scene_GetPrevious(void);
 #pragma cplusplus on
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
-class O426898 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(s32); };
-class V426898 { public:
-    virtual void u0();
-    virtual void u1();
-    virtual void u2();
-    virtual void u3();
-    virtual void u4();
-    virtual void u5();
-    virtual void u6();
-    virtual void u7();
-    virtual void u8();
-    virtual void u9();
-    virtual void u10();
-    virtual void u11();
-    virtual void u12();
-    virtual void u13();
-    virtual void u14();
-    virtual void u15();
-    virtual void u16();
-    virtual void u17();
-    virtual void u18();
-    virtual void u19();
-    virtual void u20();
-    virtual void u21();
-    virtual void u22();
-    virtual void u23();
-    virtual void u24();
-    virtual void u25();
-    virtual void u26();
-    virtual void u27();
-    virtual void u28();
-    virtual void u29();
-    virtual void u30();
-    virtual void u31();
-    virtual void u32();
-    virtual void u33();
-    virtual void u34();
-    virtual void u35();
-    virtual void u36();
-    virtual void u37();
-    virtual void u38();
-    virtual void u39();
-    virtual void u40();
-    virtual void u41();
-    virtual void u42();
-    virtual void u43();
-    virtual void u44();
-    virtual void u45();
-    virtual void msg(void *, s32);
-};
 static inline void msg426898(void *p, void *m, s32 a) { ((V426898 *)p)->msg(m, a); }
 static inline void on426898(void *p, s32 v) { ((O426898 *)p)->v10(v); }
 static inline void set426898(void *p, s32 v) { ((O426898 *)p)->v2C(v); }
@@ -360,12 +271,6 @@ static inline void flag426898(u8 *self, s32 v) {
 #pragma cplusplus reset
 #pragma push
 #pragma cplusplus  on
-class V426C10 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14();
-    virtual void v18(); virtual void v1C(s32); virtual void v20(); virtual void v24();
-    virtual void v28(f32, f32); virtual void v2C(u8);
-};
 static inline void v10426C10(void *p, s32 a) { ((V426C10 *)p)->v10(a); }
 static inline void v1C426C10(void *p, s32 a) { ((V426C10 *)p)->v1C(a); }
 static inline void v28426C10(void *p, const f32 *v) { ((V426C10 *)p)->v28(v[0], v[1]); }
@@ -375,7 +280,6 @@ static inline void v2C426C10(void *p, u8 a) { ((V426C10 *)p)->v2C(a); }
 #pragma fp_contract off
 #pragma ppc_iro_level 0
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec426C10;
-typedef struct { f32 x, y; } Pt426C10;
 typedef struct {
     s32 x0;
     s32 x4;

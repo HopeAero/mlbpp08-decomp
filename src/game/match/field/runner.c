@@ -1,5 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/field/types.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "pair.h"
@@ -299,16 +301,12 @@ static void stop_3DFF54(s32 i) {
 }
 #pragma dont_inline reset
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
-typedef struct T398330_A { u32 a, b, c; } T398330_A;
-typedef struct T398330_B { u32 a, b; } T398330_B;
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
     StretchBar_LoadPictures(o, 0x945, p->a, p->b, p->c);
 }
 static inline void fn_398330_inl_b(void *o, u32 x, T398330_B *p) {
     Window_AddPicture(o, 0x945, x, 0x93E, p->b);
 }
-typedef struct LNode3FF27C { struct LNode3FF27C *next; struct LNode3FF27C *prev; } LNode3FF27C;
-typedef struct LList3FF27C { int pad; LNode3FF27C *first; LNode3FF27C *tail; } LList3FF27C;
 static inline void fn_3FF27C_append(LList3FF27C *list, LNode3FF27C *n) {
     n->prev = list->tail;
     n->next = (LNode3FF27C *)&list->first;
@@ -316,10 +314,6 @@ static inline void fn_3FF27C_append(LList3FF27C *list, LNode3FF27C *n) {
     list->tail = n;
 }
 struct Ent3FF138;
-struct Vt3FF138 { char pad[0x44]; void (*vf44)(void *); void (*vf48)(void *); char pad3[0x10]; int (*vf5c)(void *); };
-struct Node3FF138 { struct Node3FF138 *next; struct Node3FF138 *prev; struct Ent3FF138 *data; };
-struct Ent3FF138 { struct Vt3FF138 *vt; char pad[0xe4]; int id; };
-struct Obj3FF138 { char pad[4]; struct Node3FF138 head; struct Ent3FF138 *cur; };
 static inline struct Ent3FF138 *Find3FF138(struct Obj3FF138 *self, int id) {
     struct Node3FF138 *n = self->head.next;
     if (&self->head == n) n = 0;
@@ -335,20 +329,7 @@ static inline struct Ent3FF138 *Find3FF138(struct Obj3FF138 *self, int id) {
     }
 }
 /* The block at +4 of S3AEEF4, copied member by member. */
-typedef struct S3AEAE4 {
-    u16 h04, h06, h08, h0A, h0C, h0E, h10, h12, h14, h16, h18, h1A, h1C, h1E;
-    u16 h20, h22, h24, h26, h28, h2A, h2C, h2E, h30, h32, h34, h36, h38, h3A;
-} S3AEAE4;
 #pragma cplusplus on
-struct VDel5557D4 { virtual void vf08(int); };
-struct Node3FEF30 { Node3FEF30 *next; Node3FEF30 *prev; char *obj; };
-struct Sel3FEF30 {
-    int pad0;
-    Node3FEF30 *head;
-    int pad8;
-    int padC;
-    void **cur;
-};
 static inline char *Find3FEF30(Sel3FEF30 *self, int id) {
     Node3FEF30 *end = (Node3FEF30 *)((char *)self + 4);
     Node3FEF30 *n = self->head;
@@ -365,7 +346,6 @@ static inline char *Find3FEF30(Sel3FEF30 *self, int id) {
     }
     return 0;
 }
-struct LNode3FF2A8 { LNode3FF2A8 *next; LNode3FF2A8 *prev; VDel5557D4 *obj; };
 static inline LNode3FF2A8 *PopFront3FF2A8(u8 *list) {
     LNode3FF2A8 *node = *(LNode3FF2A8 **)(list + 4);
     if ((u8 *)node == list + 4) {
@@ -441,7 +421,6 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 #pragma pop
 
 #pragma cplusplus on
-class Obj38BB { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); };
 static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
 static inline void fn_38BB_v18(void *p, void *a) { ((Obj38BB *)p)->vf18(a); }
 static inline void fn_38BB_v1C(void *p) { ((Obj38BB *)p)->vf1C(); }
@@ -450,24 +429,16 @@ static inline void fn_38BB_s10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)((cha
 static inline void fn_38BB_s18(void *p, void *a) { ((Obj38BB *)((char *)p + 0x3340))->vf18(a); }
 static inline void fn_38BB_s1C(void *p) { ((Obj38BB *)((char *)p + 0x3340))->vf1C(); }
 static inline s32 fn_38BB_s2C(void *p) { return ((Obj38BB *)((char *)p + 0x3340))->vf2C(); }
-class Obj38BA { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-class Obj3FD0C4 { public: virtual void vf08(s32); };
 static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
 #pragma cplusplus reset
 s16 Math_WrapWholeDegrees(s16 x);
 extern void *Ballpark_GetStadium(void);
 #pragma cplusplus on
-struct Obj38DEEC {
-    char pad[0x2ba4];
-    void (Obj38DEEC::*pmf)();
-};
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
-typedef struct Unk38Vec { s32 v[3]; } Unk38Vec;
-typedef struct Unk3B50Tbl { Unk38Vec e[6]; } Unk3B50Tbl;
 extern Unk3B50Tbl lbl_1_data_12D5D0;
 
 static inline u32 read12BE48(u8 *table, s32 offset) {
@@ -489,11 +460,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-typedef struct Unk3DD330 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk3DD330;
 /* member-function state constants {0, -1, func} of PlayTask_Create */
 extern Unk3DD330 lbl_1_data_131CD4;
 extern float gArmThrowPace[];
@@ -563,12 +529,6 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 #pragma cplusplus on
 /* Record slots of an Obj389930 (at 0x41D0). */
-class Sub389930 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void *v18(void *, u8);
-    u8 pad4[0x27BC];
-};
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -1033,21 +993,7 @@ static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
 #pragma dont_inline on
 
 #pragma cplusplus on
-class Obj3A62B0 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(s32); virtual void vf40(); virtual void vf44(s32);
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(u16); virtual void vf54(u16);
-};
 /* The screen of LeagueTeamFiguresMenu_Build: six rows of six icons, and the two teams' entries. */
-struct Screen3A62B0 {
-    u8 unk0[0x2BC0];
-    Obj3A62B0 *icons[6][6];
-    u8 unk2C50[0x1C];
-    u8 teams[2][0xC20];
-};
 #pragma cplusplus reset
 #pragma push
 #pragma dont_inline off
@@ -1121,13 +1067,6 @@ struct Screen3A62B0 {
 #pragma use_lmw_stmw on
 
 /* The score screen: a moving list of four rows. */
-typedef struct S3AA044 {
-    u8 pad0[0x2C18];
-    void *list;              /* 0x2C18 */
-    u8 rows[0x1B4];          /* 0x2C1C: read through LeagueScheduleRowList_GetAt */
-    f32 listPos[4];          /* 0x2DD0 */
-    s32 rowHeight;           /* 0x2DE0 */
-} S3AA044;
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -1250,12 +1189,6 @@ static inline f32 *setQuad(f32 *quad, f32 x, f32 y, f32 w, f32 h) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct Panel3B4A6C {
-    u8 pad0[0x50];
-    s32 count;   /* 0x50 */
-    u8 pad54[4];
-    u32 state[2]; /* 0x58 */
-};
 
 static inline s32 isAllDone3B4A6C(u8 *self) {
     Panel3B4A6C *panel = (Panel3B4A6C *)self;
@@ -5791,8 +5724,6 @@ void Runner_SetOut(u32 arg0) {
 #pragma dont_inline reset
 #pragma function_align reset
 
-typedef struct R3ECC94 { u8 pad00[0x2D]; u8 b2D; s8 b2E; u8 pad2F; s8 b30; u8 pad31[0xB]; f32 f3C; u8 pad40[0x6C]; } R3ECC94;
-typedef struct T3ECC94 { u8 pad00[0x22]; u8 b22; u8 pad23[0xA6]; u8 st[4]; u8 padCD[0x2163]; R3ECC94 r[4]; } T3ECC94;
 #define G3ECC94 ((T3ECC94 *)gField)
 /* Picks the umpire who makes the out sign: the one at the base, or the nearest for a catch. */
 void Umpire_ShowOutSign(s32 n) {
@@ -6470,7 +6401,6 @@ void Runner_StartHomeRunTrot(void *arg0) {
 #pragma dont_inline reset
 
 #define G gField
-typedef struct R3EE8C8 { u8 b[0xAC]; } R3EE8C8;
 #define P ((R3EE8C8 *)gField)
 #pragma dont_inline off
 static inline void vacate_3EE8C8(u8 i) {

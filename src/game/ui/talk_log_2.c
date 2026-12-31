@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/ui/talk_log.h"
 #include "game/ui/number_text.h"
 
@@ -8,12 +9,6 @@ extern u8 *gMatch;
 
 #pragma cplusplus on
 
-struct P25E {
-    char pad0[0x38];
-    void (P25E::*m38)(int);
-    s32 f44;
-    s32 f48;
-};
 typedef void (P25E::*P25EFn)(int);
 
 #pragma dont_inline on
@@ -92,8 +87,6 @@ extern "C" {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { u8 a, b, c, d[13]; } E265184;
-typedef struct { E265184 e[300]; s32 n; } H265184;
 static inline E265184 *get265184(H265184 *h, s32 k) {
     if (k >= 0 && k <= h->n) return &h->e[h->n - k];
     return 0;
@@ -318,8 +311,6 @@ static inline s32 getKind278DC8(void *arg0) {
 
 #pragma function_align 4
 #pragma dont_inline off
-typedef struct { u16 code[5]; } Word27903C;
-typedef struct { u16 code[2]; } Forms27903C;
 __declspec(section ".rodata") static Word27903C word27903C = { { 238, 231, 234, 239, 0xFFFF } };
 __declspec(section ".rodata") static Forms27903C forms27903C = { { 220, 221 } };
 /* compares n codes of two 16-bit texts */
@@ -405,7 +396,6 @@ extern "C" {
 
 #pragma cplusplus reset
 #pragma opt_propagation reset
-typedef struct { u16 c[9]; } Tab27BD58;
 __declspec(section ".rodata") static Tab27BD58 from_27BD58 = { { 0xDC, 0, 0xDD, 0x110, 0x10F, 0x10F, 0x10A, 0x109, 0xFFFF } };
 __declspec(section ".rodata") static Tab27BD58 to_27BD58 = { { 0xFC, 0, 0xDD, 0x110, 0x10F, 0x10F, 0x10A, 0x109, 0xFFFF } };
 #pragma legacy_struct_alignment on
@@ -444,9 +434,7 @@ static inline s32 len27BF88(const u16 *s) {
     }
     return n;
 }
-typedef struct Table27BF88_1 { u16 v[14]; } Table27BF88_1;
 __declspec(section ".rodata") static Table27BF88_1 table27BF88_1 = { { 0x00f2,0x0104,0x0104,0x0000,0x00ed,0x0100,0x0108,0x010a,0x010f,0x0100,0x0000,0x00cc,0x00eb,0xffff } };
-typedef struct Table27BF88_2 { u16 v[14]; } Table27BF88_2;
 __declspec(section ".rodata") static Table27BF88_2 table27BF88_2 = { { 0x00f2,0x0104,0x0104,0x0000,0x00ed,0x0100,0x0108,0x010a,0x010f,0x0100,0x0000,0x00cd,0x00eb,0xffff } };
 #pragma legacy_struct_alignment on
 

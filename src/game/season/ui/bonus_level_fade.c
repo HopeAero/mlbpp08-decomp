@@ -1,5 +1,8 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -14,38 +17,13 @@ void BonusLevelFade_Start(void *);
 }
 #endif
 #pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
 public:
     VObjDel44E4D4 *p;
     inline ~Ptr6AF074() { if (p != 0) delete p; }
 };
 #pragma cplusplus reset
-#pragma cplusplus on
-struct Obj6A4250 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
-typedef struct Slot6A4250 {
-    s32 pad0[2];
-    s32 cnt8;
-    s32 cntC;
-    s32 idx10;
-    s32 head14;
-    s32 pad18;
-    s32 *cur1c;
-    s32 pad20[0x100 / 4];
-} Slot6A4250;
 extern s32 lbl_1_data_140894[];
-typedef struct Chunk6A28F4 {
-    void *vtbl;
-    u32 count;
-    s32 unk08;
-    s32 unk0C;
-    u8 head[0x210];
-} Chunk6A28F4;
 static inline void *chunk6A28F4_get(Chunk6A28F4 *list, u32 idx) {
     u32 n = idx >> 6;
     u32 off = idx & 0x3F;
@@ -63,41 +41,20 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
     return 0;
 }
 #pragma cplusplus on
-class Obj6A041C {
-public:
-    int pad;
-};
 typedef void (Obj6A041C::*Obj6A041CFn)();
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void BonusLevelFade_AddNumber(Slot6A4250 *, Obj6A4250 *, s32);
 #pragma cplusplus reset
 #pragma cplusplus on
-class Obj6A0A98 {
-public:
-    u8 pad0[0x38];
-    int state;
-};
 typedef void (Obj6A0A98::*Obj6A0A98Fn)();
 #pragma cplusplus reset
 #pragma cplusplus on
-class Obj6A1254 {
-public:
-    u8 pad0[0x200];
-    int state;
-};
 typedef void (Obj6A1254::*Obj6A1254Fn)();
-typedef struct Pt6A13D8 { s32 a, b; } Pt6A13D8;
 typedef struct Rect6A13D8 { Pt6A13D8 p, q; } __attribute__((aligned(16))) Rect6A13D8;
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class Obj6A597C {
-public:
-    u8 pad0[4];
-    u8 m4[0xF0];
-    u16 mF4;
-};
 typedef s32 (Obj6A597C::*Obj6A597CFn)();
 #pragma cplusplus reset
 

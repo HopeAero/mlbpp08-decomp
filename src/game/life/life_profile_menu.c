@@ -1,5 +1,7 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -30,13 +32,6 @@
 #include "engine/2d/picture_group.h"
 #include "game/life/life_year_row.h"
 #include "game/ui/label_and_slides.h"
-#pragma cplusplus on
-class VDel437404 {
-public:
-    virtual ~VDel437404();
-};
-#pragma cplusplus reset
-
 
 void Screen_SetState(void *, s32);
 extern void fn_1_14348(void *);
@@ -46,35 +41,12 @@ extern void SeasonScreen_Init(void *);
 extern s32 Scene_GetPrevious(void *);
 #pragma cplusplus on
 class VObj445428;
-class Obj445038 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(int, int);
-};
 #pragma cplusplus reset
 extern void *lbl_1_data_136308[14];
 /* An entry of the list at +0x2C28: when it was made (years count from 1900) and its text. */
-typedef struct {
-    u32 year : 8;
-    u32 month : 4;
-    u32 day : 5;
-    u32 rest : 15;
-    u16 id;
-} DatedEntry4443C0;
 void Pane_SetPos(void *, void *);
 
 #pragma cplusplus on
-struct D6A40_Del { virtual ~D6A40_Del(); };
 struct D890C_Holder { D6A40_Del *object; };
 #pragma cplusplus reset
 
@@ -105,10 +77,6 @@ void *lbl_1_data_136380[2] = { (void *)0x400000B8, (void *)0x400000BC };
 #pragma cplusplus on
 #ifndef VOBJ445428_DEFINED
 #define VOBJ445428_DEFINED
-class VObj445428 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32);
-};
 #endif
 #pragma cplusplus reset
 void Screen_Update(void *);
@@ -183,10 +151,6 @@ void *LifeProfileMenu_Destroy(u8 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-class VDel438544 {
-public:
-    virtual ~VDel438544();
-};
 /* Frees everything the screen with the player's profile built. */
 extern "C" void LifeProfileMenu_Release(u8 *arg0) {
     u8 i;
@@ -229,11 +193,6 @@ void LifeProfileMenu_Init(u8 *arg0) {
 
 void SeasonScreen_Build(void *);
 #pragma cplusplus on
-struct VBase658 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 /* Hides the cursor while the screen with the player's profile comes in. */
 extern "C" void LifeProfileMenu_OnEnter(u8 *arg0) {
     fn_1_14348(arg0);

@@ -1,5 +1,8 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
+#include "game/season/ui/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -19,27 +22,14 @@
 #include "game/ui/number_text.h"
 #include "game/roster/player_card.h"
 #include "game/ui/batter_grade_row.h"
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-#pragma cplusplus reset
 extern void Pane_SetPos(void *, void *);
 extern void SeasonPracticePitcherPage_BuildPitchRows(void *, s32, s32);
 extern void *lbl_1_data_1619B0[];
 #pragma cplusplus on
-class Obj6BD6D0 {
-};
 typedef void (Obj6BD6D0::*Obj6BD6D0Fn)();
-class Obj6B67B0 {
-};
 typedef void (Obj6B67B0::*Obj6B67B0Fn)();
 #pragma cplusplus reset
 #pragma cplusplus on
-class VObjB {
-public:
-    virtual void vf08(s32);
-    virtual void vf0C();
-    virtual void f10(s32);
-};
 class VObjC {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -267,7 +257,6 @@ extern "C" void SeasonPracticePitcherPage_ShowPlayerInfo(void *arg0, void *arg1)
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-struct V6B5C2C { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 struct S6B5C2C { u8 unk_0x0[0xFC]; u32 objs[6]; };
 extern "C" s32 PitchSlot_HasPitch(u8, void *);
 extern "C" void SeasonPracticePitchRow_ShowPitch(void *, u8, void *);

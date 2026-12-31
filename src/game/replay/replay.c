@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -76,7 +77,6 @@ void Replay_StartClosing(u8 *, u8);
 }
 #endif
 #pragma cplusplus on
-struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 typedef struct SeqStep41D334 { SeqFn41D334 fn; s32 unkC; } SeqStep41D334;
 typedef struct SeqSm41D334 {
@@ -95,32 +95,11 @@ void __destroy_new_array(void *, void *);
 void Replay_DestroyScene(u8 *);
 s32 ReplaySteps_Destroy(s32, s32);
 /* One result to enter in the records: two values, each tried in two tables. */
-typedef struct Record52A088 {
-    u16 id;
-    s32 best;        /* +0x04 */
-    u32 value[2];    /* +0x08 */
-    s32 kindB[2];    /* +0x10 */
-    s32 kindA[2];    /* +0x18 */
-    s32 index[2];    /* +0x20 */
-} Record52A088;
 extern void *BenchPlayers_Create(void *);
 
 #pragma cplusplus on
-class Dtor53F298 {
-public:
-    virtual void vf08(s32);
-};
-class Tgt53BA2C {
-public:
-    u8 run();
-};
 typedef u8 (Tgt53BA2C::*Ptmf53BA2C)();
-class Tgt52B510 {
-public:
-    void run();
-};
 typedef void (Tgt52B510::*Ptmf52B510)();
-struct Pos527B60 { f32 v[4][2]; };
 static inline void copyPos527B60(Pos527B60 &dst, const Pos527B60 &src) {
     dst = src;
 }
@@ -158,7 +137,6 @@ struct Vec4A16 {
 extern void Model_SetRotation(void *, void *);
 extern void Model_SetPosition(void *, void *);
 
-typedef struct { u8 pad[0x29]; u8 cnt; } Ent532;
 typedef struct { u8 pad0[0x48]; u8 *p48; u8 pad1[0x1CC - 0x4C]; s32 idx; u8 sub[1]; } Obj5324;
 extern Ent532 *gMatch;
 extern void Screen_StartFadeOut(s32);
@@ -203,11 +181,6 @@ extern "C" void *Label_Add(s32, s32, u16);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class VObjDel526A1C { public: virtual void v08(s32); };
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 
 #pragma cplusplus on
 
@@ -245,9 +218,6 @@ extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 
 extern void *gRecordWatch[];
 #pragma cplusplus on
-struct Base528884 {
-    ~Base528884() {}
-};
 struct Single528884 : Base528884 {
     ~Single528884() {}
     static void operator delete(void *p) {
@@ -272,7 +242,6 @@ extern void *BenchPlayers_Destroy(void *, s32);
 #pragma cplusplus reset
 #pragma inline_depth reset
 #pragma use_lmw_stmw on
-
 
 /* Replay of a play: what was recorded (one key frame every three frames, one tick per frame) and the models that act it out again. */
 #pragma cplusplus on

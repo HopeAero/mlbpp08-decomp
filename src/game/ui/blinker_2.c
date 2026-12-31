@@ -1,57 +1,21 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/ui/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "game/arrange/arrange_teams_menu.h"
-typedef struct L5BCC0_Obj { s32 unk0; s16 unk4; s16 unk6; u8 unk8; u8 unk9; u8 unkA; u8 unkB; } L5BCC0_Obj;
 extern void Blinker_ApplyEntry(void *, void *);
 extern void BlinkList_ClearPlace(s32 *);
 extern void BlinkList_SetPlace(s32 *, s32 *);
 
 
 #pragma cplusplus on
-class L617C8_Obj {
-public:
-    u8 pad0[4];
-    L617C8_Obj *unk4;
-    u8 pad8[8];
-    virtual ~L617C8_Obj(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-};
-class L624E8_Sub {
-public:
-    u8 pad0[4];
-    virtual void vf08(); virtual s32 vf0C(); virtual void vf10(); virtual void vf14();
-    virtual s32 vf18(s32);
-};
-class L624E8_Obj {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual L624E8_Sub *vf20(); virtual s32 *vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual s32 vf40(); virtual s32 vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void *vf50();
-    virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60();
-    u8 pad4[0x34];
-    s32 unk38;
-    L617C8_Obj *unk3C;
-    u8 pad40[0x40];
-    s32 unk80;
-    void (L624E8_Obj::*unk84)(int);
-    u8 unk90;
-};
 extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
 #pragma cplusplus reset
 
 
 #pragma cplusplus on
-class V589F8 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(void *); virtual void v44(s32);
-};
 typedef struct { f32 x, y, z, w; } T589F8 __attribute__((aligned(16)));
 extern "C" {
 #define D58(o, n) ((void (*)(void *, s32))TeamGrid_Show)(o, n)
@@ -69,7 +33,6 @@ extern "C" {
 
 
 #pragma cplusplus on
-class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
 #define F(o) (*(f32 *)(tbl + (o)))

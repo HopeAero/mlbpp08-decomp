@@ -1,5 +1,7 @@
 /* Functions from 0x005E10F4 to 0x005E3664 of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/gfx/random.h"
@@ -20,59 +22,10 @@
 #include "pair.h"
 /* Layout ids (file 0x714) of the gauge set up by BracketSegment_PlaceFirst and BracketSegment_Place: start/end pairs, then positions per kind. */
 /* Draft class generation (Draft_CreateProspects): what PlayerGenerator_CreatePlayer makes a prospect from. */
-typedef struct DraftGen {
-    int a;
-    int b;
-    int cat;
-    unsigned char flag;
-    unsigned char x;
-    unsigned char r;
-    unsigned char one;
-} DraftGen;
 unsigned char Draft_GetProspectPosition(int unused, int mode, int a, unsigned int b);
 s32 Draft_CalcGroupSize(void *arg0, s32 arg1, f32 arg2);
-#pragma cplusplus on
-struct Obj5E35C8 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void *vf10();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
-#pragma cplusplus reset
 typedef struct { s32 a; s32 b; } Unk5E30Entry;
 #pragma cplusplus on
-struct Obj5DAE4C {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4();
-    virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
-    virtual void vfF8(); virtual void vfFC(); virtual void vf100(); virtual void vf104();
-    virtual void vf108(); virtual void vf10C(); virtual void vf110(); virtual void vf114();
-    virtual void vf118(); virtual void vf11C(); virtual void vf120(); virtual void vf124();
-    virtual void vf128(); virtual void vf12C(); virtual void vf130(); virtual void vf134();
-    virtual void vf138(); virtual void vf13C(); virtual void vf140(); virtual void vf144();
-    virtual void vf148(); virtual void vf14C(); virtual void vf150(); virtual void vf154();
-    virtual void vf158(); virtual void vf15C(); virtual void vf160(); virtual void vf164();
-    virtual void vf168(); virtual void vf16C(); virtual void vf170(); virtual void *vf174();
-    virtual void *vf178(); virtual void *vf17C(); virtual void *vf180(); virtual void vf184();
-    virtual void vf188(); virtual void vf18C(); virtual void vf190(); virtual void vf194();
-    virtual void vf198(); virtual s32 vf19C(); virtual void vf1A0();
-    char pad4[0x2B94]; void *m2B98; void *m2B9C; void *m2BA0; void *m2BA4; s32 m2BA8; void *m2BAC; void *m2BB0; void *m2BB4;
-};
 typedef void (Obj5DAE4C::*Obj5DAE4CFn)();
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -83,8 +36,6 @@ extern void *lbl_1_data_152034[];
 void *InsertList_Create(void *);
 extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
-
-typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
 
 extern void *lbl_1_data_152058[];
 extern void *lbl_1_data_152068[];
@@ -115,25 +66,11 @@ public:
 };
 #pragma cplusplus reset
 
-
 extern s32 Scene_AreFilesLoaded(void *);
-
-typedef struct Unk3DD330 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Unk3DD330;
 
 extern void TeamIdList_Add(void *, void *);
 extern void *TeamIdList_Destroy(void *, int);
 extern void fn_1_32EB0(void *);
-#pragma cplusplus on
-class Obj5C6E50 {
-public:
-    u8 pad[0x38];
-    void (Obj5C6E50::*pmf)();
-};
-#pragma cplusplus reset
 void UpdateTask_End_4B1C(void *);
 extern void TeamIdListIter_Next(void *);
 extern int TeamIdListIter_AreDifferent(void *, void *);
@@ -253,7 +190,6 @@ extern s32 Roster_GetTeamSize(s32, s32);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline on
 
@@ -701,12 +637,7 @@ void InsertHost_RemoveTopNow(s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-struct Obj5DECAC {
-    char pad[0x2ba4];
-    void (Obj5DECAC::*pmf)();
-};
 typedef void (Obj5DECAC::*Obj5DECAC_PMF)();
 #pragma dont_inline on
 
@@ -1664,11 +1595,6 @@ public:
 void InsertHost_Build(void) {}
 
 #pragma cplusplus on
-class Obj5E2E7C {
-public:
-    u8 pad0[0x5c];
-    int state;
-};
 typedef void (Obj5E2E7C::*Obj5E2E7CFn)();
 extern void *lbl_1_data_151FF8[];
 extern "C" void InsertHost_Update(Obj5E2E7C *arg0) {
@@ -2003,7 +1929,6 @@ void *InsertListNodeBase_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -2013,16 +1938,8 @@ void *InsertListNodeBase_Destroy(void *arg0, int arg1) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct Cls5E44BC {};
 typedef void (Cls5E44BC::*Pm5E44BC)();
 /* the script interpreter: gScriptCommands has one entry per command */
-struct Script5E4A70 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual s32 vf34();
-    u8 pad4[0x208 - 4];
-    s32 unk208;
-};
 typedef void (Script5E4A70::*ScriptRun5E4A70)();
 typedef s32 (Script5E4A70::*ScriptDone5E4A70)();
 

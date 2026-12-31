@@ -1,5 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/league/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -58,13 +60,11 @@ class Obj3A1D74 { public: virtual void vf08(s32); };
 extern u8 *gMatch;
 /* Index of the first of the four records whose counter has run out, or -1. */
 
-typedef struct F3A1550 { u32 hi:8; u8 b; } F3A1550;
 extern void Pane_SetPos(void *, void *);
 extern void *lbl_1_data_12B438[];
 void *TeamIdStore_Create(void *);
 void *StandingsCalc_Get(void);
 void StandingsEntry_Init(F3A1550 *);
-typedef struct Ent3B3668 { u8 a; u32 b; u32 c; u8 d; u8 e; } Ent3B3668;
 extern void fn_1_14348(void *);
 #pragma cplusplus on
 class Obj3A2758 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -79,10 +79,6 @@ extern u32 lbl_1_bss_13628[];
 struct VObjDel3A2450 { virtual void v08(s32); };
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Obj38DEEC {
-    char pad[0x2ba4];
-    void (Obj38DEEC::*pmf)();
-};
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
@@ -155,25 +151,6 @@ extern void fn_1_CD87C(void *, int);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-class Fn388900Obj {
-public:
-    virtual void vf00();virtual void vf04();virtual void vf08();virtual void vf0C();
-    virtual void vf10();virtual void vf14();virtual void vf18();virtual void vf1C();
-    virtual void vf20();virtual void vf24();virtual void vf28();virtual void vf2C();
-    virtual void vf30();virtual void vf34();virtual void vf38();virtual void vf3C();
-    virtual void vf40();virtual void vf44();virtual void vf48();virtual void vf4C();
-    virtual void vf50();virtual void vf54();virtual void vf58();virtual void vf5C();
-    virtual void vf60();virtual void vf64();virtual void vf68();virtual void vf6C();
-    virtual void vf70();virtual void vf74();virtual void vf78();virtual void vf7C();
-    virtual void vf80();virtual void vf84();virtual void vf88();virtual void vf8C();
-    virtual void vf90();virtual void vf94();virtual void vf98();virtual void vf9C();
-    virtual void vfA0();virtual void vfA4();virtual void vfA8();virtual void vfAC();
-    virtual void vfB0();virtual void vfB4();
-    virtual void vfC0(s32, s32);
-};
-#pragma cplusplus reset
 
 #pragma dont_inline reset
 
@@ -269,7 +246,6 @@ extern "C" void Screen_SetState(void *, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -299,7 +275,6 @@ extern s32 Input_IsCancelPressed(s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
@@ -307,7 +282,6 @@ extern s32 Input_IsCancelPressed(s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 void Screen_Update(void *);
 
@@ -492,7 +466,6 @@ extern void Screen_GoToNextScene(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-class D397EEC { public: virtual ~D397EEC(); };
 #define DEL397EEC(p) if (p) { delete p; p = 0; }
 #define LOOP397EEC(n, base) { s32 i; s32 off; for (i = 0, off = 0; i < n; i++, off += 4) { DEL397EEC(*(D397EEC **)((u8 *)self + off + base)); } }
 #define LOOPB397EEC(n, base) { s32 off; s32 i; for (i = 0, off = 0; i < n; i++, off += 4) { DEL397EEC(*(D397EEC **)((u8 *)self + off + base)); } }
@@ -550,7 +523,6 @@ extern "C" { void *fn_1_CD830(void *, s32);  }
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #define Q ((void *)((u8 *)self + 0x2bb4))
 #define SE() Sound_PlayEffect(Engine_GetSound(), 0x1000)

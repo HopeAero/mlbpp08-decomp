@@ -1,5 +1,7 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/match/hud/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -92,12 +94,6 @@ extern "C" {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-struct DtorC9A9C {
-    virtual void vf08(s32);
-};
-#pragma cplusplus reset
 
 #pragma scheduling off
 
@@ -264,16 +260,6 @@ void LineupIntro_Update(char *arg0) {
 
 void fn_1_C4504(void) {
 }
-
-#pragma cplusplus on
-class VCallObjC4DAC {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(s32); virtual void vf44(u8);
-};
-#pragma cplusplus reset
 
 /* Fills the board of the line-up and lets it come in. */
 void LineupIntro_Prepare(char *arg0) {

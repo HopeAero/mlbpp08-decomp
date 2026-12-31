@@ -1,5 +1,6 @@
 /* Functions from 0x8002BB5C to 0x80041738, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/types.h"
 #include "engine/file/disc_queue.h"
 #include "engine/sound/kss_stream.h"
 #include "engine/sound/phrase_stream.h"
@@ -15,14 +16,9 @@ extern char *strcpy(char *, const char *);
 extern void *memset(void *, int, u32);
 
 /* Voice bank pieces: start pointer and byte size. */
-typedef struct VoicePiece {
-    u8 *ptr;
-    s32 size;
-} VoicePiece;
 extern u8 gRemoteSpeakerAlarm[];
 
 /* code is where the channel reads its sequence; it moves while the sound plays. */
-typedef struct Obj80030470 { u8 pad0[8]; s32 id; u8 padC[0x18]; u8 *volatile code; } Obj80030470;
 extern u8 lbl_80154600[44];
 
 extern s32 gSoundPaused, gSoundTempoBoost, gSoundTempoStep;
@@ -54,11 +50,6 @@ static inline void fn_80034DFC_set(u32 index, s32 value) {
     M2C_FIELD(object, s32*, 0x86C) = value;
 }
 /* Sound parameters given with a phrase and handed on to the channel callbacks. */
-typedef struct KssTone {
-    s32 f00; s32 f04; s32 f08; s32 f0c; s32 f10;
-    f32 f14; f32 f18;
-    u32 f1c; /* owner tag: a second request with the same tag only updates the tone */
-} KssTone;
 /* Index entry of a phrase: low 16 bits of its sector, sample rate, bytes of data (24 bits) and volume (8 bits). */
 typedef struct KssIndexEntry { u16 sector; u16 freq; u32 sizeRate; } KssIndexEntry;
 /* One queued phrase. */
@@ -72,12 +63,9 @@ typedef struct KssCue {
 /* Ring of 32 queued phrases: a = write index, b = read index. The game thread writes one and the sound thread the other. */
 typedef struct KssStreamBlk { KssCue cues[0x20]; volatile s32 a; volatile s32 b; } KssStreamBlk;
 /* One index sector kept in memory: which one (bank << 16 | sector, 0xFFFF = none) and how recently it was used. */
-typedef struct KssIndexSlot { u32 key; u32 age; } KssIndexSlot;
 /* Sizes a stream is created with: bytes of a block, blocks of the ring, blocks read at a time, whether the
    next phrase is read ahead, and how many index sectors are kept. */
-typedef struct KssConfig { s32 blockSize; s32 blocks; s32 step; s32 readAhead; s32 indexSlots; } KssConfig;
 /* First bytes of the block read before the sound data. */
-typedef struct KssHeader { s32 size; s16 volume; u16 freq; s32 delay; s32 f0c; s32 duration; } KssHeader;
 typedef struct KssStream {
     KssHeader head;
     u8 pad14[0x820 - 0x14];
@@ -110,15 +98,6 @@ static inline s32 KssStream_IsValid(const KssStream *s) {
     return s->magic2 == 0x8A8A8A8AU;
 }
 /* Request to play a phrase, as the callers fill it. */
-typedef struct KssRequest {
-    s32 id;
-    s16 delay; s16 f06; s16 volume; s16 f0a;
-    u32 channelFlags;
-    u8 pad10[8];
-    KssTone tone;
-    u8 pad38[0xA];
-    s16 pitchAdjust; s16 volumeAdjust;
-} KssRequest;
 
 static inline void KssRing_Push(KssStreamBlk *q, KssCue *cue) {
     KssCue *slot;
@@ -401,13 +380,6 @@ extern char gSoundDirAlt[];
 #pragma auto_inline reset
 
 /* Voice bank descriptor: docs ingenieria-inversa.md, stride 0x14. */
-typedef struct VoiceBankDesc {
-    char* name;
-    s32 offset;
-    s32 size;
-    s32 entrynum;
-    s32 flags;
-} VoiceBankDesc;
 
 extern char gSoundDir[0xC0];
 extern char gSoundDirAlt[0xC0];
@@ -448,15 +420,6 @@ static inline s32 VoiceBankOffset(VoiceBankDesc *table, s32 i) {
 }
 
 /* Voice work area at gSoundDir: two base directories, then bank slots and tables. */
-typedef struct VoiceWork {
-    char dir0[0xC0];
-    char dir1[0xC0];
-    struct {
-        void *ptr;
-        s32 count;
-    } slot[4];
-    s32 data[4][0x20];
-} VoiceWork;
 
 static inline void VoiceWorkPath(VoiceWork *w, char *buf, char *name, s32 alt) {
     if (name == NULL) {
@@ -1591,7 +1554,6 @@ static inline void KssStream_ForgetNext(KssStream *s) {
 #pragma dont_inline reset
 
 /* Per voice bank (voiceN.bin): its phrase sector table once loaded (u16 per phrase) and how many phrases. */
-typedef struct KssSecTable { u16 *sectors; s32 count; s32 pad; } KssSecTable;
 
 static inline s32 KssIndex_SectorOf(s32 id) {
     s32 local = KssPhrase_GetLocalIndex(id);

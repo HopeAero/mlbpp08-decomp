@@ -1,5 +1,6 @@
 /* Functions from 0x00032908 to 0x000362B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -1240,7 +1241,6 @@ extern "C" void *PositionBoard_Destroy(void *arg0, s32 arg1) {
 #pragma fp_contract off
 #pragma opt_strength_reduction off
 #pragma cplusplus on
-struct V34CA0 { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void pa(); virtual void pb(); virtual void pc(); virtual void v3C(f32, f32); };
 struct Vec34CA0 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma dont_inline off
 #pragma inline_depth(8)

@@ -1,5 +1,7 @@
 /* Functions from 0x005B8698 to 0x005B9710 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/season/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -21,26 +23,6 @@ f32 Math_CosFloat_5B8FE0(f32);
 #ifdef __cplusplus
 }
 #endif
-
-typedef struct { s32 a, b, c; } Words3;
-
-#pragma cplusplus on
-class Obj5B8BCC {
-public:
-    virtual void vf08(); virtual void vf0C(f32); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual s32 vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C();
-};
-
-class Obj5B8CA4 {
-public:
-    virtual void vf08(); virtual void vf0C(f32, s32); virtual s32 vf10();
-    virtual void vf14(); virtual void vf18(s32);
-};
-#pragma cplusplus reset
 
 extern void *lbl_1_data_14F658[];
 extern void *lbl_1_data_14F628[];

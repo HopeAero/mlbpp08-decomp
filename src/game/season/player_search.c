@@ -1,5 +1,6 @@
 /* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
 #include "engine/memory.h"
 #include "pair.h"
 #include "game/match/hud/pause_stats.h"
@@ -64,7 +65,6 @@ extern void *PlayerSearch_Create(void *);
 extern void *PlayerSearchFilters_Init(void *);
 void RookieFilter_Clear(void *arg0);
 void RookieFilter_SetValue(void *, s32, u8);
-typedef struct { s32 a, b, c; } Unk589D00;
 typedef struct N589E0C { s32 pad0, pad4; struct N589E0C *unk8; struct N589E0C *unkC; struct N589E0C *unk10; } N589E0C;
 int SearchConditionList_Append(void *, void *);
 typedef struct { s32 w[13]; } Unk58A12C;
@@ -83,14 +83,6 @@ extern void *lbl_1_data_14C868[];
 void SearchCondition_Init(u32 *);
 void SearchCondition_InitWithValues(void *, void *, s32, s32);
 #pragma cplusplus on
-class Vt593Dtor {
-public:
-    virtual void vf08(s32);
-};
-class VDel_58C90C {
-public:
-    virtual ~VDel_58C90C();
-};
 class VObj_588814 {
 public:
     virtual void vf08();
@@ -121,9 +113,6 @@ typedef struct {
     s32 cmp;
 } D8008_Tree;
 
-#pragma cplusplus on
-struct V58C344 { virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
-#pragma cplusplus reset
 extern void *PlayerSearch_Destroy(void*, int);
 extern void PlayerSearch_RunConditions(void *);
 extern void *TeamMap_Destroy(void *, int);
@@ -351,10 +340,6 @@ extern "C" void fn_1_2E460(void *);
 extern "C" void fn_1_2E4EC(void *);
 extern "C" void AbilityFilter_Clear(void *);
 void *PlayerSearchFilters_Init(void *arg0) {
-
-
-
-
 
     u8 *p = (u8 *)arg0;
     u8 *q;

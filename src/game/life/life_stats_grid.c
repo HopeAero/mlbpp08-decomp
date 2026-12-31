@@ -1,5 +1,7 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/types.h"
+#include "game/life/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "engine/system/task.h"
@@ -95,37 +97,8 @@ static inline s32 getStat4D63C0(s32 mode, s32 idx) {
 extern void LifeStatsKeeper_ReviewDay(void *arg0, void *arg1, void *arg2, void *arg3, s32 arg4);
 s32 Life_IsPitcher(void);
 #pragma cplusplus on
-class Unk4CE03C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18();
-    virtual void vf1C(); virtual void vf20(); virtual void vf24();
-};
 static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
-class Unk4DC208 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
 static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
-#pragma cplusplus reset
-#pragma cplusplus on
-struct Obj4D06C0 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
-    virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38();
-    virtual int v3C();
-};
-struct Obj4CD330 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
-#pragma cplusplus on
-class VCls1C_4CC {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(void *);
-};
 #pragma cplusplus reset
 extern void *lbl_1_data_13F1F4[];
 extern void *lbl_1_data_13F1E8[];
@@ -147,31 +120,6 @@ void LifeStatsLayout_Copy(Unk4D1F98 *, Unk4D1F98 *__restrict);
 extern void *lbl_1_data_13F1C4[];
 extern void *lbl_1_data_13F1B8[];
 #pragma cplusplus on
-class Unk4C0398 {
-public:
-    virtual void vf08(int);
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(f32, f32);
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50();
-    virtual void vf54();
-    u8 pad4[0x11C];
-    Unk4C0398 *frame;
-};
 class Unk4CFD88 {
 public:
     virtual void vf08();
@@ -189,14 +137,6 @@ public:
 extern "C" {
 }
 struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; } };
-class Unk4CF644 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(int, int);
-};
 class Menu4D1E38 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -222,14 +162,6 @@ extern void *Pane_Create(void *);
 void LifeStatsIconListIter_Set(void *, s32, s32);
 s32 *LifeStatsIconList_FindEntry(void *, u32);
 void UpdateTask_End_4B1C(void *);
-
-typedef struct Unk4D4358 {
-    u32 unk0_0 : 10;
-    u32 unk0_10 : 22;
-    u32 unk4_0 : 20;
-    u32 unk4_20 : 10;
-    u32 unk4_30 : 2;
-} Unk4D4358;
 
 typedef struct Unk4D42DC {
     u8 unk0;
@@ -313,14 +245,6 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-class Unk4C092C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(void *);
-};
 static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
 
 extern "C" {
@@ -613,7 +537,6 @@ extern "C" void *NumberTextIter_Get(void *);
 extern "C" void NumberTextIter_Copy(s32 *, const s32 *);
 extern "C" void NumberTextList_Begin(void *, u32);
 extern "C" void NumberTextIter_Clear(void *);
-class Obj4D00F4 { public: virtual ~Obj4D00F4(); };
 typedef struct { u32 a, b; } It4D00F4;
 #define D4D00F4(p) (*(Obj4D00F4 **)(p))
 /* Frees everything a table of statistics made. */
@@ -1542,7 +1465,6 @@ s32 LifeStatsGrid_CanScroll(void *arg0) {
 extern "C" void NumberTextList_GetAt(void *arg0);
 #pragma fp_contract off
 #pragma dont_inline on
-class V4D2130 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 struct S4D2130 {
     u8 pad0[0x120];
     void *col[2];

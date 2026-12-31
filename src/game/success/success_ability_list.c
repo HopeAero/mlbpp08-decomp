@@ -1,5 +1,6 @@
 /* Functions from 0x001FCD38 to 0x001FFB94 of ovl_main. */
 #include "common.h"
+#include "game/success/types.h"
 #include "engine/2d/pane.h"
 #include "game/menu/ability_plate.h"
 #include "game/model/plate_group.h"
@@ -21,13 +22,8 @@
 #include "game/success/success_window.h"
 
 /* a picture and the place where it is drawn */
-typedef struct PictureAt { u32 picture; f32 x; f32 y; } PictureAt;
 
 extern void SuccessAbilityList_ShowPage(u8 *);
-#pragma cplusplus on
-struct VObj213ECCa { virtual void v08(); virtual void v0C(); virtual void v10(int); };
-struct VDel213ECC { virtual void v08(int); };
-#pragma cplusplus reset
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
 typedef void (*VF214AF8_0)(void *);
@@ -42,21 +38,6 @@ extern u8 Player_GetPitchSpeed(void *);
 extern u8 Player_GetPitchType(void *, int);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern void AbilityPlate_Show(s32, s32, s32, s32, s32);
-#pragma cplusplus on
-class V1FC75C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
-};
-struct VObj_1FE2B0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-    virtual void vf30(s32, s32, s32, s32);
-    virtual s32 vf34();
-};
-
-#pragma cplusplus reset
-
 
 extern void SuccessAbilityList_Init(void *);
 extern u32 lbl_1_data_543A0[6];
@@ -85,13 +66,6 @@ extern u8 *Picture_GetData(void *);
 extern f32 lbl_1_data_54070[];
 extern f32 lbl_1_data_54088[];
 extern PictureAt lbl_1_data_540A0[64];
-#pragma cplusplus on
-struct Unk1FEB54 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
 extern const s16 lbl_1_rodata_188F0[][2];
@@ -189,9 +163,6 @@ extern void SuccessAbilityList_DestroyParts(void *);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-struct S1FC120Obj {
-    virtual ~S1FC120Obj();
-};
 extern "C" void SuccessWindow_SetHelpBox(void *, void *, void *, s32, s32, s32);
 #pragma cplusplus reset
 
