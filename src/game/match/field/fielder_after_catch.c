@@ -390,7 +390,7 @@ static inline void tryStart353834(void *owner) {
 
     M2C_FIELD(gField, u8 *, 0xFD) = 0;
     r = Ball_GetBaseDistanceLevel(1);
-    if (M2C_FIELD(gCurrentFielder, u8 *, 0xE) > 6 ||
+    if (((Fielder_352254 *)gCurrentFielder)->number > 6 ||
         (p = (u8 *)gField, M2C_FIELD(p, s8 *, 0x44) != 0) ||
         M2C_FIELD(p, s32 *, 0x11C) == 0 ||
         M2C_FIELD(p, f32 *, 0x2274) > Defense_GetThrowRatioLimit((u8)r)) {
@@ -399,8 +399,8 @@ static inline void tryStart353834(void *owner) {
         }
     } else {
         M2C_FIELD(p, u8 *, 0x44) = 1;
-        M2C_FIELD(gField, u8 *, 0x45) = M2C_FIELD(gField, u8 *, 0x31FC);
-        M2C_FIELD(gField, u8 *, 0xF4) = M2C_FIELD(gCurrentFielder, u8 *, 0xE);
+        M2C_FIELD(gField, u8 *, 0x45) = ((Play_352254 *)gField)->now;
+        M2C_FIELD(gField, u8 *, 0xF4) = ((Fielder_352254 *)gCurrentFielder)->number;
         M2C_FIELD(gField, u8 *, 0x46) = 0;
         if (owner != 0) {
             ((void (*)(void *))CommentaryTask_CallBobbledBall)(owner);
@@ -425,7 +425,7 @@ static inline WaitTable waitTable(const u8 *frames) {
 }
 
 static inline void setWait(WaitTable waits) {
-    M2C_FIELD(gCurrentFielder, u16 *, 0x48) = waits.frames[M2C_FIELD(gCurrentFielder, u8 *, 0x58)];
+    ((Fielder_352254 *)gCurrentFielder)->timer = waits.frames[((Fielder_352254 *)gCurrentFielder)->fielding];
 }
 
 /* The fielder has the ball in front of him: he catches it, drops it or lets it go through. */
@@ -882,16 +882,16 @@ void Fielder_WaitAfterCatch(void) {
 
 /* The fielder ends the catch and makes the throw that was already ordered. */
 void Fielder_ThrowAfterCatch(void) {
-    if (M2C_FIELD(gCurrentFielder, u16 *, 0x48) != 0) {
-        M2C_FIELD(gCurrentFielder, u16 *, 0x48) = M2C_FIELD(gCurrentFielder, u16 *, 0x48) - 1;
+    if (((Fielder_352254 *)gCurrentFielder)->timer != 0) {
+        ((Fielder_352254 *)gCurrentFielder)->timer = ((Fielder_352254 *)gCurrentFielder)->timer - 1;
     } else {
-        Fielder_MoveToModel(M2C_FIELD(gField, u8 *, 0x31FC));
+        Fielder_MoveToModel(((Play_352254 *)gField)->now);
         Fielder_StopWithBall();
-        M2C_FIELD((u8 *)gField + M2C_FIELD(gField, u8 *, 0x31FC) * 0x150, u8 *, 0x2BC) = 2;
-        M2C_FIELD((u8 *)gField + M2C_FIELD(gField, u8 *, 0x31FC) * 0x150, u8 *, 0x2BD) = 2;
+        ((Play_352254 *)gField)->fielder[((Play_352254 *)gField)->now].state = 2;
+        ((Play_352254 *)gField)->fielder[((Play_352254 *)gField)->now].step = 2;
         Fielder_ThrowToOrderedBase();
-        if (M2C_FIELD((u8 *)gField + M2C_FIELD(gField, u8 *, 0x31FC) * 0x150, u8 *, 0x2BC) == 2 &&
-            M2C_FIELD((u8 *)gField + M2C_FIELD(gField, u8 *, 0x31FC) * 0x150, u8 *, 0x2BD) == 2) {
+        if (((Play_352254 *)gField)->fielder[((Play_352254 *)gField)->now].state == 2 &&
+            ((Play_352254 *)gField)->fielder[((Play_352254 *)gField)->now].step == 2) {
             Fielder_HoldBallStill();
             Fielder_ChangeState(5);
         } else if (M2C_FIELD(gField, u8 *, 0x26) != 0x15) {

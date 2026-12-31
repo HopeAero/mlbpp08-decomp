@@ -175,7 +175,7 @@ static inline void tryStart353834(void *owner) {
         }
     } else {
         M2C_FIELD(p, u8 *, 0x44) = 1;
-        M2C_FIELD(gField, u8 *, 0x45) = M2C_FIELD(gField, u8 *, 0x31FC);
+        M2C_FIELD(gField, u8 *, 0x45) = ((Field36231C *)gField)->index;
         M2C_FIELD(gField, u8 *, 0xF4) = M2C_FIELD(gCurrentFielder, u8 *, 0xE);
         M2C_FIELD(gField, u8 *, 0x46) = 0;
         if (owner != 0) {
@@ -594,7 +594,7 @@ void Fielder_FinishRunningCatch(void) {
     if (M2C_FIELD(gCurrentFielder, u16 *, 0x9C) == 0 || M2C_FIELD(gCurrentFielder, u16 *, 0x9C) + 2 <= M2C_FIELD(gCurrentFielder, u16 *, 0x9E)) {
         Fielder_SetStep(4);
     }
-    Fielder_Move(M2C_FIELD(gField, u8 *, 0x31FC));
+    Fielder_Move(((Field36231C *)gField)->index);
 }
 
 /* Shortens a fielder's wait, faster for good fielders. */
@@ -1751,7 +1751,7 @@ u8 Fielder_GetOrderedBase(void) {
     if (b & 0x10) return 3;
     if (b & 8) return 2;
     if (b & 4) return 1;
-    if (b & 0x40) return M2C_FIELD(gField, u8 *, 0x31FC) < 6;
+    if (b & 0x40) return ((Field36231C *)gField)->index < 6;
     return 1;
 }
 

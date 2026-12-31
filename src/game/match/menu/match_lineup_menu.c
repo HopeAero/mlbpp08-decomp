@@ -1417,7 +1417,7 @@ extern "C" void MatchLineupMenu_ScrollUp(Unk25C8AC *arg0) {
     arg0->unk35E0.vf10(8, 0.0f, v);
     arg0->unk35E0.vf18((u8 *)entry + 0x1C0);
     n = --entry->unk2A8;
-    ScrollBar_SetPosition(M2C_FIELD(entry, void **, 0x2A4), n + 9, 0);
+    ScrollBar_SetPosition(((Unk25CC3CEntry *)entry)->unk2A4, n + 9, 0);
     arg0->unk35AC = 2;
 }
 
@@ -1430,7 +1430,7 @@ extern "C" void MatchLineupMenu_ScrollDown(Unk25C8AC *arg0) {
     arg0->unk35E0.vf10(8, 0.0f, v);
     arg0->unk35E0.vf18((u8 *)entry + 0x1C0);
     n = ++entry->unk2A8;
-    ScrollBar_SetPosition(M2C_FIELD(entry, void **, 0x2A4), n + 9, 0);
+    ScrollBar_SetPosition(((Unk25CC3CEntry *)entry)->unk2A4, n + 9, 0);
     arg0->unk35AC = 2;
 }
 

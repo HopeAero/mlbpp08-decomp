@@ -1035,14 +1035,14 @@ extern "C" int MinorPitcherMenu_GetSendablePitchers(VObj *arg0);
 #pragma dont_inline on
 /* Moves the cursor from the major-league pitcher list to the minor-league pitcher list. */
 extern "C" void MinorPitcherMenu_MoveRight(VObj *arg0) {
-    if (MinorPitcherMenu_HasPick((u8 *)arg0 + 0x2dd4) == 0 && M2C_FIELD(arg0, s32 *, 0x2f64) != 0) {
-        s32 v = M2C_FIELD(arg0, s32 *, 0x2f68);
+    if (MinorPitcherMenu_HasPick((u8 *)arg0 + 0x2dd4) == 0 && ((VObj *)arg0)->unk2F64 != 0) {
+        s32 v = ((VObj *)arg0)->unk2F68;
         if (v == 0) {
-            M2C_FIELD(arg0, s32 *, 0x2dd0) = 0;
+            ((VObj *)arg0)->unk2DD0 = 0;
         } else if (v == 1) {
-            M2C_FIELD(arg0, s32 *, 0x2dd0) += 2;
+            ((VObj *)arg0)->unk2DD0 += 2;
         }
-        M2C_FIELD(arg0, s32 *, 0x2f68) = 2;
+        ((VObj *)arg0)->unk2F68 = 2;
         MinorPitcherMenu_ClampMinorsRow(arg0);
         arg0->v57();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -1051,17 +1051,17 @@ extern "C" void MinorPitcherMenu_MoveRight(VObj *arg0) {
 
 /* Moves the cursor from the minor-league pitcher list back to the major-league pitcher list. */
 extern "C" void MinorPitcherMenu_MoveLeft(VObj *arg0) {
-    if (MinorPitcherMenu_HasPick((u8 *)arg0 + 0x2dd4) == 0 && M2C_FIELD(arg0, s32 *, 0x2f68) == 2) {
-        s32 v = M2C_FIELD(arg0, s32 *, 0x2dd0);
+    if (MinorPitcherMenu_HasPick((u8 *)arg0 + 0x2dd4) == 0 && ((VObj *)arg0)->unk2F68 == 2) {
+        s32 v = ((VObj *)arg0)->unk2DD0;
         if (v == 0) {
-            M2C_FIELD(arg0, s32 *, 0x2f68) = 0;
+            ((VObj *)arg0)->unk2F68 = 0;
         } else if (v == 1) {
-            M2C_FIELD(arg0, s32 *, 0x2f68) = 1;
-            M2C_FIELD(arg0, s32 *, 0x2dd0) = 0;
+            ((VObj *)arg0)->unk2F68 = 1;
+            ((VObj *)arg0)->unk2DD0 = 0;
             MinorPitcherMenu_ClampBullpenRow(arg0);
         } else {
-            M2C_FIELD(arg0, s32 *, 0x2f68) = 1;
-            M2C_FIELD(arg0, s32 *, 0x2dd0) = v - 2;
+            ((VObj *)arg0)->unk2F68 = 1;
+            ((VObj *)arg0)->unk2DD0 = v - 2;
             MinorPitcherMenu_ClampBullpenRow(arg0);
         }
         arg0->v57();
@@ -1183,20 +1183,20 @@ extern "C" void MinorPitcherMenu_QuickMove(VObj *arg0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1003);
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x2f68) == 1) {
+    if (((VObj *)arg0)->unk2F68 == 1) {
         if (MinorPitcherMenu_GetSendablePitchers(arg0) > 0) {
-            MinorPitcherMenu_SetPick(arg0->unk2DD4, M2C_FIELD(arg0, s32 *, 0x2f64), 2);
+            MinorPitcherMenu_SetPick(arg0->unk2DD4, ((VObj *)arg0)->unk2F64, 2);
         }
-    } else if (M2C_FIELD(arg0, s32 *, 0x2f68) == 2) {
+    } else if (((VObj *)arg0)->unk2F68 == 2) {
         if (MinorPitcherMenu_GetFreeMajorSlots(arg0) > 0) {
-            MinorPitcherMenu_SetPick(arg0->unk2DD4, M2C_FIELD(arg0, s32 *, 0x2f60), 1);
+            MinorPitcherMenu_SetPick(arg0->unk2DD4, ((VObj *)arg0)->unk2F60, 1);
         }
     }
     if (MinorPitcherMenu_HasPick(arg0->unk2DD4)) {
         if (MinorPitcherMenu_ApplyMove(arg0)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             arg0->v56();
-            switch (M2C_FIELD(arg0, s32 *, 0x2f68)) {
+            switch (((VObj *)arg0)->unk2F68) {
             case 1:
                 MinorPitcherMenu_ClampBullpenRow(arg0);
                 break;

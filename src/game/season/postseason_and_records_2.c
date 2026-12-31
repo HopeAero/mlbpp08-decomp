@@ -2899,8 +2899,8 @@ int RecordRankMap_Count(void *arg0) {
 #pragma use_lmw_stmw on
 D8008_Node *RecordRankTree_InitNode(D8008_Node *arg0, s32 *arg1, s32 *arg2, s32 arg3, D8008_Node *arg4, D8008_Node *arg5, D8008_Node *arg6) {
     RecordRankTree_SetPair(arg0, (const u16 *)arg1, arg2);
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
-    M2C_FIELD(arg0, D8008_Node **, 0xC) = arg4;
+    ((D8008_Node *)arg0)->unk8 = arg3;
+    ((D8008_Node *)arg0)->unkC = arg4;
     arg0->unk10 = arg5;
     arg0->unk14 = arg6;
     return arg0;
@@ -2908,8 +2908,8 @@ D8008_Node *RecordRankTree_InitNode(D8008_Node *arg0, s32 *arg1, s32 *arg2, s32 
 
 D8008_Node *RecordEntryTree_InitNode(D8008_Node *arg0, s32 *arg1, s32 *arg2, s32 arg3, D8008_Node *arg4, D8008_Node *arg5, D8008_Node *arg6) {
     RecordEntryTree_SetPair(arg0, (const u16 *)arg1, arg2);
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
-    M2C_FIELD(arg0, D8008_Node **, 0xC) = arg4;
+    ((D8008_Node *)arg0)->unk8 = arg3;
+    ((D8008_Node *)arg0)->unkC = arg4;
     arg0->unk10 = arg5;
     arg0->unk14 = arg6;
     return arg0;

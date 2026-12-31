@@ -1367,10 +1367,10 @@ void Gfx_SetViewport(GfxState *p, GfxViewport *__restrict vp) {
     p->viewport.h = vp->h;
     p->viewport.nearZ = vp->nearZ;
     p->viewport.farZ = vp->farZ;
-    if (M2C_FIELD(p, s32 *, 0x1E40) == 0) {
-        GXSetViewportJitter(VIGetNextField() ^ 1, vp->x + M2C_FIELD(p, f32 *, 0x1F3C), vp->y + M2C_FIELD(p, f32 *, 0x1F40), vp->w, vp->h, vp->nearZ, vp->farZ);
+    if (((GfxState *)p)->unk1E40 == 0) {
+        GXSetViewportJitter(VIGetNextField() ^ 1, vp->x + ((GfxState *)p)->offsetX, vp->y + ((GfxState *)p)->offsetY, vp->w, vp->h, vp->nearZ, vp->farZ);
     } else {
-        GfxSetViewportRaw(p, vp->x + M2C_FIELD(p, f32 *, 0x1F3C), vp->y + M2C_FIELD(p, f32 *, 0x1F40), vp->w, vp->h, vp->nearZ, vp->farZ);
+        GfxSetViewportRaw(p, vp->x + ((GfxState *)p)->offsetX, vp->y + ((GfxState *)p)->offsetY, vp->w, vp->h, vp->nearZ, vp->farZ);
     }
 }
 
@@ -3543,36 +3543,36 @@ static inline void GfxInitTev(GfxState *p, u8 mode) {
     s32 var_r30_4;
 
     M2C_FIELD(p, u8 *, 0x2058) = mode;
-    M2C_FIELD(p, s32 *, 0x218C) = 0;
-    M2C_FIELD(p, s32 *, 0x2190) = 0;
+    ((GfxState *)p)->texMaps = 0;
+    ((GfxState *)p)->texCoords = 0;
     GXSetNumTexGens(0);
     if ((s32) M2C_FIELD(p, u8 *, 0x2058) != 0) {
-        M2C_FIELD(p, s32 *, 0x2188) = temp_r3 = 0;
+        ((GfxState *)p)->tevStages = temp_r3 = 0;
         GXSetNumTevStages(1U);
-        var_r0 = M2C_FIELD(p, s32 *, 0x2188) + 1;
-        M2C_FIELD(p, s32 *, 0x2188) = var_r0;
+        var_r0 = ((GfxState *)p)->tevStages + 1;
+        ((GfxState *)p)->tevStages = var_r0;
         if (var_r0 == 0) {
             var_r0 = 1;
         }
         GXSetNumTevStages((u8) var_r0);
-        temp_r3 = M2C_FIELD(p, s32 *, 0x2188);
+        temp_r3 = ((GfxState *)p)->tevStages;
         if (temp_r3 == 0) {
             var_r30 = 0x10;
         } else {
             var_r30 = temp_r3 - 1;
         }
-        M2C_FIELD(p, s32 *, 0x218C) = 1;
-        M2C_FIELD(p, s32 *, 0x2190) = 1;
+        ((GfxState *)p)->texMaps = 1;
+        ((GfxState *)p)->texCoords = 1;
         GXSetNumTexGens(1);
         GXSetTevOrder(var_r30, 0, 0, 4);
         GXSetTevOp(var_r30, 0);
-        var_r0_2 = M2C_FIELD(p, s32 *, 0x2188) + 1;
-        M2C_FIELD(p, s32 *, 0x2188) = var_r0_2;
+        var_r0_2 = ((GfxState *)p)->tevStages + 1;
+        ((GfxState *)p)->tevStages = var_r0_2;
         if (var_r0_2 == 0) {
             var_r0_2 = 1;
         }
         GXSetNumTevStages((u8) var_r0_2);
-        temp_r3_2 = M2C_FIELD(p, s32 *, 0x2188);
+        temp_r3_2 = ((GfxState *)p)->tevStages;
         if (temp_r3_2 == 0) {
             var_r30_2 = 0x10;
         } else {
@@ -3583,18 +3583,18 @@ static inline void GfxInitTev(GfxState *p, u8 mode) {
         GXSetTevColorIn(var_r30_2, 0xF, 0, 2, 0xF);
         GXSetTevAlphaOp(var_r30_2, 0, 0, 0, 1, 0);
         GXSetTevAlphaIn(var_r30_2, 7, 0, 1, 7);
-        M2C_FIELD(p, s32 *, 0x2194) = 1;
+        ((GfxState *)p)->unk2194 = 1;
         return;
     }
-    M2C_FIELD(p, s32 *, 0x2188) = temp_r3_3 = 0;
+    ((GfxState *)p)->tevStages = temp_r3_3 = 0;
     GXSetNumTevStages(1U);
-    var_r0_3 = M2C_FIELD(p, s32 *, 0x2188) + 1;
-    M2C_FIELD(p, s32 *, 0x2188) = var_r0_3;
+    var_r0_3 = ((GfxState *)p)->tevStages + 1;
+    ((GfxState *)p)->tevStages = var_r0_3;
     if (var_r0_3 == 0) {
         var_r0_3 = 1;
     }
     GXSetNumTevStages((u8) var_r0_3);
-    temp_r3_3 = M2C_FIELD(p, s32 *, 0x2188);
+    temp_r3_3 = ((GfxState *)p)->tevStages;
     if (temp_r3_3 == 0) {
         var_r30_3 = 0x10;
     } else {
@@ -3605,13 +3605,13 @@ static inline void GfxInitTev(GfxState *p, u8 mode) {
     GXSetTevColorIn(var_r30_3, 0xF, 0xA, 0xC, 0xF);
     GXSetTevAlphaOp(var_r30_3, 0, 0, 0, 1, 0);
     GXSetTevAlphaIn(var_r30_3, 7, 5, 6, 7);
-    var_r0_4 = M2C_FIELD(p, s32 *, 0x2188) + 1;
-    M2C_FIELD(p, s32 *, 0x2188) = var_r0_4;
+    var_r0_4 = ((GfxState *)p)->tevStages + 1;
+    ((GfxState *)p)->tevStages = var_r0_4;
     if (var_r0_4 == 0) {
         var_r0_4 = 1;
     }
     GXSetNumTevStages((u8) var_r0_4);
-    temp_r3_4 = M2C_FIELD(p, s32 *, 0x2188);
+    temp_r3_4 = ((GfxState *)p)->tevStages;
     if (temp_r3_4 == 0) {
         var_r30_4 = 0x10;
     } else {
@@ -3622,7 +3622,7 @@ static inline void GfxInitTev(GfxState *p, u8 mode) {
     GXSetTevColorIn(var_r30_4, 0xF, 0, 2, 0xF);
     GXSetTevAlphaOp(var_r30_4, 0, 0, 0, 1, 0);
     GXSetTevAlphaIn(var_r30_4, 7, 0, 1, 7);
-    M2C_FIELD(p, s32 *, 0x2194) = 2;
+    ((GfxState *)p)->unk2194 = 2;
 }
 
 /* Copies the 512x480 picture into a texture and draws it back over the whole screen. */

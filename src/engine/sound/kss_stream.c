@@ -1455,8 +1455,8 @@ u32 KssStream_StartPhrase(void *arg0) {
     if (SoundFile_GetVoiceOffset(KssPhrase_GetBank(s->phrase)) == -1) return 6;
     SoundChannel_HandleVoice(s->voice, 2);
     if (SoundChannel_HandleVoice(s->voice, 1) == 0 && SoundChannel_HandleVoice(s->voice, 1) == 0) return 6;
-    if (M2C_FIELD(s, s32 *, 0x1958) != 0) {
-        M2C_FIELD(s, s32 *, 0x1958) = 0;
+    if (((KssStream *)s)->fade != 0) {
+        ((KssStream *)s)->fade = 0;
         s->useSecondRing = 0;
         s->endReason = 1;
         return 5;
@@ -1541,8 +1541,8 @@ u32 KssStream_UpdateLoad(void *arg0) {
         if (ms != 0) s->f85c -= 1;
         SoundChannel_SetPitch(s->voice, ms);
     }
-    if (M2C_FIELD(s, s32 *, 0x1958) != 0) {
-        M2C_FIELD(s, s32 *, 0x1958) = 0;
+    if (((KssStream *)s)->fade != 0) {
+        ((KssStream *)s)->fade = 0;
         s->useSecondRing = 0;
         s->endReason = 1;
         return 5;

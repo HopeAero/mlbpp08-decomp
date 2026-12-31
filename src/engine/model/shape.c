@@ -787,7 +787,7 @@ s32 Shape_GetMesh(void *arg0, s32 arg1) {
 
 s32 Shape_GetUVs(void *arg0, s32 arg1) {
     Unk800592CCEntry *entry = &M2C_FIELD(arg0, Unk800592CCEntry **, 0x20)[arg1 + M2C_FIELD(arg0, s32 *, 0x18) * M2C_FIELD(arg0, s32 *, 0x24)];
-    if ((M2C_FIELD(entry, u8 *, 0x18) >> 3) & 1) {
+    if ((((Unk800592CCEntry *)entry)->unk10[8] >> 3) & 1) {
         return M2C_FIELD(M2C_FIELD(entry, void **, 0), s32 *, 0x18);
     }
     return 0;

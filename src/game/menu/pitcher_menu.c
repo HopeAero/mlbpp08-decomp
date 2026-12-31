@@ -751,31 +751,31 @@ extern "C" void PitcherMenu_MoveUp(F77F4Obj *arg0) {
 /* Moves the cursor down through the starting pitcher and bullpen, scrolling when needed. */
 extern "C" void PitcherMenu_MoveDown(F77F4Obj *arg0) {
     s32 r = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x3148) == 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x3144) == 0) {
+    if (((F77F4Obj *)arg0)->unk3148 == 0) {
+        if (((F77F4Obj *)arg0)->unk3144 == 0) {
             if (!PitcherPick_IsActive(arg0->unk3040)) {
                 arg0->unk3048 = 0;
                 ListCursor_SetIndex(arg0->unk30D0, 0);
                 r = 1;
             }
         } else {
-            M2C_FIELD(arg0, s32 *, 0x3148) = 1;
+            ((F77F4Obj *)arg0)->unk3148 = 1;
             if (arg0->unk313C > 0) {
-                M2C_FIELD(arg0, s32 *, 0x3140) = 1;
+                ((F77F4Obj *)arg0)->unk3140 = 1;
             } else {
-                M2C_FIELD(arg0, s32 *, 0x3140) = 0;
+                ((F77F4Obj *)arg0)->unk3140 = 0;
             }
             r = 1;
         }
-    } else if (M2C_FIELD(arg0, s32 *, 0x3140) == 6 && arg0->unk313C + 8 < M2C_FIELD(arg0, s32 *, 0x3144)) {
+    } else if (((F77F4Obj *)arg0)->unk3140 == 6 && arg0->unk313C + 8 < ((F77F4Obj *)arg0)->unk3144) {
         PitcherMenu_ScrollDown((F92E0_Obj *)arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         return;
     } else {
-        if (arg0->unk313C + M2C_FIELD(arg0, s32 *, 0x3140) < M2C_FIELD(arg0, s32 *, 0x3144) - 1) {
-            M2C_FIELD(arg0, s32 *, 0x3140)++;
+        if (arg0->unk313C + ((F77F4Obj *)arg0)->unk3140 < ((F77F4Obj *)arg0)->unk3144 - 1) {
+            ((F77F4Obj *)arg0)->unk3140++;
         } else if (PitcherPick_IsActive(arg0->unk3040)) {
-            M2C_FIELD(arg0, s32 *, 0x3148) = 0;
+            ((F77F4Obj *)arg0)->unk3148 = 0;
         } else {
             arg0->unk3048 = 0;
             ListCursor_SetIndex(arg0->unk30D0, 0);
@@ -948,7 +948,7 @@ extern "C" void PitcherMenu_UpdateScroll(void *arg0) {
     f32 v[2] __attribute__((aligned(16)));
     if (((SubF95C4 *)((u8 *)arg0 + 0x3050))->v1C() != 0) {
         ((SubF95C4 *)((u8 *)arg0 + 0x3050))->v28();
-        M2C_FIELD(arg0, s32 *, 0x3048) = M2C_FIELD(arg0, s32 *, 0x304C);
+        ((F77F4Obj *)arg0)->unk3048 = M2C_FIELD(arg0, s32 *, 0x304C);
         ((F77F4Obj *)arg0)->vfE4();
     }
     if (((SubF95C4 *)((u8 *)arg0 + 0x3050))->v2C() != 0 && PitcherPick_IsActive((u8 *)arg0 + 0x3040) && PitcherPick_GetIndex((int *)((u8 *)arg0 + 0x3040)) > 0) {

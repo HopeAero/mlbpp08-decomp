@@ -188,7 +188,7 @@ static inline void tryStart353834(void *owner) {
         }
     } else {
         M2C_FIELD(p, u8 *, 0x44) = 1;
-        M2C_FIELD(gField, u8 *, 0x45) = M2C_FIELD(gField, u8 *, 0x31FC);
+        M2C_FIELD(gField, u8 *, 0x45) = ((Field36231C *)gField)->index;
         M2C_FIELD(gField, u8 *, 0xF4) = M2C_FIELD(gCurrentFielder, u8 *, 0xE);
         M2C_FIELD(gField, u8 *, 0x46) = 0;
         if (owner != 0) {
@@ -1205,11 +1205,11 @@ void Fielder_ApplyGravity(void) {
 static inline s32 tryStart364834(void) {
     if (M2C_FIELD(gField, s8 *, 0x3205) != 0 && M2C_FIELD(gCurrentFielder, u8 *, 0x41) == 1 &&
         M2C_FIELD(gCurrentFielder, s8 *, 0x42) == 0 && M2C_FIELD(gField, s32 *, 0x40) != 0 &&
-        M2C_FIELD(gField, u8 *, 0x31FC) <= 8) {
+        ((Field36231C *)gField)->index <= 8) {
         M2C_FIELD(gCurrentFielder, u16 *, 0x30) = Math_GetDirTo(M2C_FIELD(gCurrentFielder, f32 *, 0x18), M2C_FIELD(gCurrentFielder, f32 *, 0x1C),
                                                               M2C_FIELD(gField, f32 *, 0x3210), M2C_FIELD(gField, f32 *, 0x3214));
-        Fielder_SetDir(M2C_FIELD(gField, u8 *, 0x31FC), M2C_FIELD(gCurrentFielder, u16 *, 0x30));
-        Fielder_PlayCatchReadyMotion(M2C_FIELD(gField, u8 *, 0x31FC));
+        Fielder_SetDir(((Field36231C *)gField)->index, M2C_FIELD(gCurrentFielder, u16 *, 0x30));
+        Fielder_PlayCatchReadyMotion(((Field36231C *)gField)->index);
         return 1;
     }
     return 0;
@@ -1220,7 +1220,7 @@ s32 Fielder_FallWhileMoving(void) {
     if (0.0f == M2C_FIELD(gCurrentFielder, f32 *, 0x20) && 0.0f == M2C_FIELD(gCurrentFielder, f32 *, 0x2C)) {
         return 0;
     }
-    Fielder_Move(M2C_FIELD(gField, u8 *, 0x31FC));
+    Fielder_Move(((Field36231C *)gField)->index);
     M2C_FIELD(gCurrentFielder, f32 *, 0x2C) -= 0.0052f;
     M2C_FIELD(gCurrentFielder, f32 *, 0x20) += M2C_FIELD(gCurrentFielder, f32 *, 0x2C);
     if (M2C_FIELD(gCurrentFielder, f32 *, 0x20) > 0.0f || M2C_FIELD(gCurrentFielder, f32 *, 0x2C) > 0.0f) {
@@ -1359,14 +1359,14 @@ void Fielder_SetStartFrames(void) {
 #pragma dont_inline on
 /* The fielder starts to run to the base he has to cover. */
 void Fielder_StartRunToBase(s32 arg0) {
-    M2C_FIELD(gCurrentFielder, u16 *, 0x30) = Fielder_GetStickDir(M2C_FIELD(gField, u8 *, 0x31FC));
+    M2C_FIELD(gCurrentFielder, u16 *, 0x30) = Fielder_GetStickDir(((Field36231C *)gField)->index);
     M2C_FIELD(gCurrentFielder, u8 *, 0x34) = Math_GetEighth(M2C_FIELD(gCurrentFielder, u16 *, 0x32));
     if ((u16)(arg0 + 0x70) <= 0xE0) {
-        Fielder_SetSpeedAhead(M2C_FIELD(gField, u8 *, 0x31FC));
+        Fielder_SetSpeedAhead(((Field36231C *)gField)->index);
     } else {
         Fielder_StopRunning();
     }
-    Fielder_StartRunToBaseMotion(M2C_FIELD(gField, u8 *, 0x31FC));
+    Fielder_StartRunToBaseMotion(((Field36231C *)gField)->index);
 }
 #pragma dont_inline reset
 extern void Fielder_TurnAround(s32);
@@ -1636,8 +1636,8 @@ void Fielder_TurnToGoal(s32 arg0) {
             Math_SubtractFromAngle(&head, turn);
         }
     }
-    Fielder_SetHeadDir(M2C_FIELD(gField, u8 *, 0x31FC), head);
-    Fielder_SetDir(M2C_FIELD(gField, u8 *, 0x31FC), angle);
+    Fielder_SetHeadDir(((Field36231C *)gField)->index, head);
+    Fielder_SetDir(((Field36231C *)gField)->index, angle);
 }
 #pragma dont_inline reset
 /* turns the body to throw; 0 while it still turns, otherwise how many frames were late */
