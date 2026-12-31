@@ -1,5 +1,6 @@
 /* The ball in play: it flies, bounces, rolls, hits the walls, and is thrown. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/match/field/types.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
@@ -21,238 +22,6 @@
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma function_align 4
-struct Runner {
-    /* 00 */ u8 unk0, unk1;
-    /* 04 */ f32 x, z, y;
-    /* 10 */ f32 vx, vy, vz;
-    /* 1C */ u16 goal;
-    /* 1E */ u16 way;
-    /* 20 */ u8 dir;
-    /* 22 */ u16 look;
-    /* 24 */ u16 head;
-    /* 26 */ u8 headDir;
-    /* 28 */ s16 tiltTo;
-    /* 2A */ s16 tilt;
-    /* 2C */ u8 tiltSide;
-    /* 2D */ u8 next;
-    /* 2E */ s8 from;
-    /* 2F */ s8 to;
-    /* 30 */ s8 unk30;
-    /* 32 */ s16 flags;
-    /* 34 */ u16 unk34;
-    u8 pad36[0x51 - 0x36];
-    /* 51 */ u8 speed;
-    u8 pad52;
-    /* 53 */ u8 startLevel;
-    /* 54 */ u8 unk54;
-    /* 58 */ f32 pace;
-    u8 pad5C;
-    /* 5D */ u8 pose;
-    /* 60 */ f32 unk60, unk64;
-    u8 pad68[0x90 - 0x68];
-    /* 90 */ struct Fielder *who;
-    u8 pad94[0xAC - 0x94];
-};
-struct Fielder {
-    u8 pad0[0xC];
-    /* 0C */ u8 state;
-    /* 0D */ u8 step;
-    /* 0E */ u8 number;
-    u8 padF[0x18 - 0xF];
-    /* 18 */ f32 x, z, y;
-    /* 24 */ f32 vx, vz, vy;
-    /* 30 */ u16 goal;
-    /* 32 */ u16 way;
-    /* 34 */ u8 dir;
-    /* 36 */ u16 look;
-    /* 38 */ u16 head;
-    /* 3A */ u8 headDir;
-    /* 3C */ s16 tiltTo;
-    /* 3E */ s16 tilt;
-    /* 40 */ u8 tiltSide;
-    /* 41 */ u8 going;
-    /* 42 */ s8 job;
-    /* 43 */ s8 base;
-    /* 44 */ s16 flags;
-    /* 46 */ u16 unk46;
-    u8 pad48[2];
-    /* 4A */ u16 unk4A;
-    /* 4C */ f32 baseX, baseZ;
-    u8 pad54[2];
-    /* 56 */ u16 clumsy;
-    /* 58 */ u8 fielding, arm, legs;
-    u8 pad5B;
-    /* 5C */ u8 action[0x74 - 0x5C];
-    /* 74 */ f32 unk74;
-    /* 78 */ f32 reach, unk7C;
-    /* 80 */ u16 push;
-    /* 82 */ u8 gait, pacing;
-    /* 84 */ f32 pace;
-    u8 pad88;
-    /* 89 */ u8 pose;
-    u8 pad8A[9];
-    /* 93 */ u8 unk93;
-    u8 pad94[6];
-    /* 9A */ u8 unk9A;
-    u8 pad9B[3];
-    /* 9E */ u16 throwWaitTotal, unkA0;
-    u8 padA2[0xD4 - 0xA2];
-    /* D4 */ u8 catching;
-    u8 padD5[0xDF - 0xD5];
-    /* DF */ u8 throwSide;
-    u8 padE0[0x110 - 0xE0];
-    /* 110 */ u8 unk110;
-    u8 pad111;
-    /* 112 */ s16 unk112;
-    u8 pad114[0x11C - 0x114];
-    /* 11C */ u8 unk11C, unk11D;
-    u8 pad11E[0x137 - 0x11E];
-    /* 137 */ u8 unk137;
-    u8 pad138[0x140 - 0x138];
-    /* 140 */ f32 unk140;
-    u8 pad144[4];
-    /* 148 */ s16 stickX, stickY;
-    u8 pad14C[4];
-};
-struct Field {
-    /* 0000 */ u8 state, unk1;
-    /* 0002 */ u16 time;
-    /* 0004 */ u16 unk4;
-    /* 0006 */ s16 fairMark;
-    /* 0008 */ u8 foul;
-    /* 0009 */ s8 overFence;
-    u8 padA[3];
-    /* 000D */ u8 inningOver;
-    /* 000E */ u8 buntFoulOut;
-    u8 padF[0x19 - 0xF];
-    /* 0019 */ u8 unk19;
-    u8 pad1A[0x23 - 0x1A];
-    /* 0023 */ u8 unk23, thrownTo, askedBase;
-    /* 0026 */ u8 throwKind;
-    u8 pad27[0x2C - 0x27];
-    /* 002C */ u8 command;
-    /* 0030 */ Fielder *near;
-    /* 0034 */ f32 nearGap;
-    /* 0038 */ u8 nearNumber;
-    /* 0039 */ u8 firstTouch, firstHolder;
-    /* 0040 */ s32 pad3C;
-    Runner *unk40;
-    /* 0044 */ s8 chargedError;
-    /* 0045 */ u8 chargedBy, chargedRunner, unk47;
-    /* 0048 */ u8 unk48;
-    u8 pad49[7];
-    /* 0050 */ u8 unk50;
-    u8 pad51[3];
-    /* 0054 */ u8 groundRuleDouble;
-    /* 0055 */ u8 unk55;
-    /* 0056 */ u8 unk56;
-    u8 pad57[3];
-    /* 005A */ u8 infieldFly;
-    /* 005C */ u8 unk5C;
-    u8 pad5D[0x74 - 0x5D];
-    /* 0074 */ f32 unk74, unk78, unk7C, unk80, unk84;
-    u8 pad88[0x9C - 0x88];
-    /* 009C */ f32 windX, windZ;
-    /* 00A4 */ f32 curveX, curveZ;
-    u8 padAC[4];
-    /* 00B0 */ u8 throwsCaught;
-    /* 00B4 */ f32 throwDistance;
-    /* 00B8 */ f32 throwSpeed;
-    /* 00BC */ f32 unkBC;
-    /* 00C0 */ Fielder *thrower;
-    u8 padC4[2];
-    /* 00C6 */ u8 putoutBy;
-    u8 padC7[2];
-    /* 00C9 */ u8 homeUmpireSign;
-    /* 00CA */ u8 firstUmpireSign, secondUmpireSign, thirdUmpireSign;
-    u8 padCD[0xF3 - 0xCD];
-    /* 00F3 */ u8 unkF3, chargedNumber;
-    u8 padF5[0x110 - 0xF5];
-    /* 0110 */ u8 wait, unk111, unk112, unk113;
-    /* 0118 */ s32 pad114;
-    Runner *on[9];
-    /* 013C */ Fielder *unk13C;
-    u8 pad140[0x153 - 0x140];
-    /* 0153 */ u8 unk153;
-    u8 pad154[0x15C - 0x154];
-    /* 015C */ f32 unk15C;
-    u8 pad160[4];
-    /* 0164 */ u16 unk164;
-    u8 pad166[0x178 - 0x166];
-    /* 0178 */ f32 unk178, unk17C;
-    u8 pad180[8];
-    /* 0188 */ f32 fallToBase[5];
-    /* 019C */ f32 toBase[5];
-    u8 pad1B0[3];
-    /* 01B3 */ s8 aside;
-    /* 01B4 */ f32 asideX, asideZ;
-    /* 01BC */ u8 errorKind, errorBy, errorNumber;
-    u8 pad1BF[0x1C3 - 0x1BF];
-    /* 01C3 */ u8 unk1C3;
-    /* 01C4 */ u8 unk1C4, unk1C5;
-    /* 01C6 */ u8 unk1C6;
-    u8 pad1C7[0x1CC - 0x1C7];
-    /* 01CC */ u32 throwCount;
-    u8 pad1D0[4];
-    /* 01D4 */ u32 unk1D4;
-    u8 pad1D8;
-    /* 01D9 */ u8 passedBasesFair;
-    u8 pad1DA[0x1FF - 0x1DA];
-    /* 01FF */ u8 unk1FF;
-    u8 pad200[0x271 - 0x200];
-    /* 0271 */ u8 unk271;
-    /* 0272 */ u8 unk272;
-    u8 pad273[0x278 - 0x273];
-    /* 0278 */ u8 unk278;
-    /* 027C */ f32 throwX, throwZ;
-    /* 0284 */ u8 unk284, unk285;
-    u8 pad286[0x290 - 0x286];
-    /* 0290 */ s16 stickX, stickY;
-    /* 0294 */ u32 buttons;
-    u8 pad298[0x2A0 - 0x298];
-    /* 02A0 */ u8 pushed;
-    /* 02A4 */ f32 pushWay;
-    u8 pad2A8[8];
-    /* 02B0 */ Fielder fielder[24];
-    /* 2230 */ Runner runner[4];
-    u8 pad24E0[0x2FA0 - 0x24E0];
-    /* 2FA0 */ f32 hitVx, hitVz, hitVy;
-    /* 2FAC */ f32 speed, hitSpeed;
-    /* 2FB4 */ u16 ballWay;
-    u8 pad2FB6;
-    /* 2FB7 */ u8 unk2FB7;
-    /* 2FB8 */ u16 unk2FB8, unk2FBA;
-    /* 2FBC */ u16 groundTouches;
-    /* 2FBE */ u8 visible;
-    u8 pad2FBF[0x2FD8 - 0x2FBF];
-    /* 2FD8 */ f32 spinStep;
-    /* 2FDC */ u16 delay;
-    /* 2FDE */ s16 spin, launchSpin;
-    /* 2FE2 */ u8 outOfSight;
-    u8 pad2FE3;
-    /* 2FE4 */ u8 unk2FE4;
-    u8 pad2FE5[0x305C - 0x2FE5];
-    /* 305C */ f32 aheadX[32], aheadZ[32], aheadY[32];
-    /* 31DC */ u8 aheadBounces[32];
-    /* 31FC */ u8 now;
-    /* 31FD */ u8 nowRunner;
-    /* 31FE */ u8 bounces;
-    /* 31FF */ u8 hitFence;
-    /* 3200 */ u8 outOfField;
-    /* 3201 */ u8 held;
-    /* 3202 */ u8 thrown;
-    /* 3203 */ u8 fenceBounces;
-    /* 3204 */ u8 chosen;
-    /* 3205 */ s8 throwTarget;
-    u8 pad3206[2];
-    /* 3208 */ u8 holder;
-    /* 3209 */ u8 lastHolder, unk320A;
-    /* 320B */ u8 mode, step;
-    f32 ballX, ballZ, ballY;
-    /* 321C */ f32 ballVx, ballVz, ballVy;
-    /* 3228 */ f32 keptX, keptZ, keptY, keptVx, keptVz, keptVy;
-    /* 3240 */ f32 lastX, lastZ, lastY;
-};
 struct Probe { f32 x, y, z, dx, dy, dz; u32 hit; };
 struct Match {
     u8 pad0[2];
@@ -311,9 +80,9 @@ struct Vec {
 #define STICK(at) (*(s16 *)(gAtBat + (at)))
 extern "C" {
 extern Match *gMatch;
-extern Field *gField;
-extern Fielder *gCurrentFielder;
-extern Runner *gCurrentRunner;
+extern FieldPlay *gField;
+extern FieldFielder *gCurrentFielder;
+extern FieldRunner *gCurrentRunner;
 extern u8 *gGameState;
 extern u8 *gStadium;
 extern u8 *gAtBat;
@@ -469,7 +238,7 @@ static inline f32 spanFrom(f32 z1, f32 x1, f32 x2, f32 z2) {
 }
 static inline f32 gapFrom(s32 i, f32 x, f32 z) { return spanFrom(field->runner[i].z, field->runner[i].x, x, z); }
 static inline void tiltToBall(s32 i) {
-    Field *f;
+    FieldPlay *f;
     s32 pose;
     field->runner[i].tiltTo = 0;
     f = field;
@@ -488,7 +257,7 @@ static inline void followBall(s32 i) {
 }
 /* The same, for the runner in play. */
 static inline void watchBall(s32 i) {
-    Field *f;
+    FieldPlay *f;
     s32 pose;
     field->runner[i].tiltTo = 0;
     f = field;
@@ -571,7 +340,7 @@ void Ball_CalcSpeedAndDistances(void) {
     field->toBase[2] = Math_GetDistance(field->ballX, field->ballZ, 0.0f, -38.8f);
     field->toBase[3] = Math_GetDistance(field->ballX, field->ballZ, -19.4f, -19.4f);
     field->toBase[4] = field->toBase[0];
-    if (field->groundTouches == 0) {
+    if (field->throwTime == 0) {
         field->spinStep = -(6.0f * field->speed);
     } else {
         field->spinStep = 6.0f * field->speed;
@@ -644,7 +413,7 @@ void Ball_LaunchFromBat(u8 bend) {
     gLowHitPushX = 0.0f;
     gLowHitPushZ = 0.0f;
     if (STICK(0x3767E) <= 10) {
-        field->groundTouches = 1;
+        field->throwTime = 1;
         s16 up = STICK(0x3767E);
         if (up >= -90 && STICK(0x37680) >= -50 && STICK(0x37680) <= 50) {
             f32 drag = (10.0f - (f32)up) / 1000.0f;
@@ -653,7 +422,7 @@ void Ball_LaunchFromBat(u8 bend) {
             gLowHitPushZ *= -drag;
         }
     } else {
-        field->groundTouches = 0;
+        field->throwTime = 0;
     }
     field->visible = 1;
     field->mode = 1;
@@ -775,7 +544,7 @@ static inline void blow(void) {
 static inline void fall(void) {
     if (field->thrown) {
         field->ballVy -= 0.0027222f;
-    } else if (field->groundTouches) {
+    } else if (field->throwTime) {
         field->ballVy -= lbl_1_data_126404;
     } else if (field->ballVy > 0.0f) {
         field->ballVy -= lbl_1_data_126408;
@@ -919,7 +688,7 @@ void Ball_UpdateInGlove(void) {}
 static inline s32 runnerTo(u8 base) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (field->runner[i].unk30 && base == field->runner[i].next) {
+        if (field->runner[i].forceDir && base == field->runner[i].next) {
             return i;
         }
     }
@@ -971,7 +740,7 @@ void Ball_HandleOverthrow(void) {
 void Ball_KnockFromGlove(void) {
     field->unk2FB8 = 0;
     field->unk2FBA = 0;
-    field->groundTouches = 0;
+    field->throwTime = 0;
     field->unk2FB7 = 0;
     if (Rand_Get() & 1) {
         field->ballVx = 0.02f;
@@ -1413,7 +1182,7 @@ f32 Ball_CalcRushedThrowMiss(u8 base) {
     late = rate;
     s32 turn = man->unkA0;
     if (man->throwWaitTotal) {
-        s32 left = turn - throwFrames[field->throwKind];
+        s32 left = turn - throwFrames[field->throwKind26];
         s32 need = rushFrames[man->fielding];
         s32 frames;
         if (Traits_HasGoldGlover(man->action)) {
@@ -1422,7 +1191,7 @@ f32 Ball_CalcRushedThrowMiss(u8 base) {
         if (left < need) {
             need = left;
         }
-        frames = turn + throwFrames[field->throwKind] - need;
+        frames = turn + throwFrames[field->throwKind26] - need;
         if (frames > man->throwWaitTotal) {
             rate = (f32)turn / (f32)man->throwWaitTotal;
             late = man->throwWaitTotal;
@@ -1470,7 +1239,7 @@ u8 Ball_TryWildThrow(u8 base) {
     if (Traits_GetThrowing(field->thrower->action) < 0) {
         chance *= 1.25f;
     }
-    if (match->play == 1 && field->time < 140 && field->thrower->number == 2 && field->throwKind == 3) {
+    if (match->play == 1 && field->time < 140 && field->thrower->number == 2 && field->throwKind26 == 3) {
         if ((s32)(Rand_Get() & 0x3FF) < chance) {
             field->aside = Rand_Range(1) + 2;
             field->asideX = gBasePositions[base][0];
@@ -1510,7 +1279,7 @@ u8 Ball_TryWildThrow(u8 base) {
 extern "C" {
 /* How much of its speed each kind of throw keeps. */
 f32 Ball_GetThrowSpeedRate(void) {
-    switch (field->throwKind) {
+    switch (field->throwKind26) {
     case 11:
         return 0.88f;
     case 12:
@@ -1618,7 +1387,7 @@ s32 Ball_CalcBaseCoverWait(void) {
 
 /* The speed a throw loses because of an awkward way of throwing. */
 f32 Ball_GetThrowSpeedLoss(void) {
-    switch (field->throwKind) {
+    switch (field->throwKind26) {
     case 35:
         return 0.96f;
     case 11:
@@ -1685,9 +1454,9 @@ void Ball_ThrowToBase(u8 base) {
     s32 wait;
     field->unk2FB8 = 0;
     field->unk2FBA = 0;
-    field->groundTouches = 0;
+    field->throwTime = 0;
     field->unk2FB7 = 0;
-    switch (field->throwKind) {
+    switch (field->throwKind26) {
     case 2:
     case 3:
     case 5:
@@ -1718,8 +1487,8 @@ void Ball_ThrowToBase(u8 base) {
     speed *= Ball_GetThrowSpeedLoss();
     speed *= stanceRate();
     if (man->unk11C) {
-        if (man->unk11D == 2) {
-            if (field->throwKind == 15) {
+        if (man->troubleKind == 2) {
+            if (field->throwKind26 == 15) {
                 speed *= 0.95f;
             } else {
                 speed *= 0.75f;
@@ -1756,7 +1525,7 @@ void Ball_ThrowToBase(u8 base) {
     }
     field->holder = 0;
     field->spin = field->thrower->arm / 2 + 5;
-    if (field->throwKind == 19 && Traits_HasLaserBeam(man->action) && base == 4 && field->throwDistance > 70.0f) {
+    if (field->throwKind26 == 19 && Traits_HasLaserBeam(man->action) && base == 4 && field->throwDistance > 70.0f) {
         field->ballVx *= 1.04f;
         field->ballVz *= 1.04f;
         field->spin += 80;
@@ -1770,7 +1539,7 @@ void Ball_ThrowToBase(u8 base) {
 void Ball_ThrowIntoStands(u8 base) {
     field->unk2FB8 = 0;
     field->unk2FBA = 0;
-    field->groundTouches = 0;
+    field->throwTime = 0;
     field->unk2FB7 = 0;
     Play_MoveBallToHand();
     Ball_AimAtPoint(field->thrower->arm, 0.4f, 71.0f, -91.0f);
@@ -1786,7 +1555,7 @@ void Ball_ThrowIntoStands(u8 base) {
 void Ball_TossAfterLastOut(u8 base) {
     field->unk2FB8 = 0;
     field->unk2FBA = 0;
-    field->groundTouches = 0;
+    field->throwTime = 0;
     field->unk2FB7 = 0;
     Play_MoveBallToHand();
     Ball_AimAtPoint(field->thrower->arm, 0.15f, 22.0f, -13.0f);
@@ -1806,11 +1575,11 @@ static inline void advance(f32 rate) {
 
 /* The ball leaves the hand a little ahead of the player. */
 void Ball_LeaveHand(void) {
-    u8 kind = field->throwKind;
+    u8 kind = field->throwKind26;
     if (kind == 25 || kind == 19) {
         field->ballX = field->ballX + 1.4 * field->ballVx;
         field->ballZ = field->ballZ + 1.4 * field->ballVz;
-        if (field->throwKind == 25) {
+        if (field->throwKind26 == 25) {
             field->ballY += 0.2f + field->ballVy;
         } else {
             field->ballY += 0.1f + field->ballVy;
@@ -2119,7 +1888,7 @@ void Ball_PredictHit(u8 bend) {
 
 /* The ball leaves the field: over the wall it is a home run, and off the foul lines a foul. */
 void Ball_LeaveField(u32 hit) {
-    Field *f;
+    FieldPlay *f;
     field->outOfField = 1;
     if (field->ballZ < 0.0f) {
         Ballpark_EndHighView(gStadium);
@@ -2474,7 +2243,7 @@ void Ball_ApplyFirstBounceSpin(void) {
     spin = 0.4f + 0.6f * ((spin - 8.0f) / 8.0f);
     f32 bend = 0.3f * Math_GetAbsolute(atX) * Math_GetAbsolute(spin) + 0.1f * Math_GetAbsolute(spin);
     f32 run = 0.1f * Math_GetAbsolute(atY) * Math_GetAbsolute(spin) + 0.3f * Math_GetAbsolute(spin);
-    Field *f = field;
+    FieldPlay *f = field;
     before = sqrt(f->ballVx * f->ballVx + f->ballVz * f->ballVz);
     if (lift > 40) {
         bend = 5.0f * bend;
@@ -2528,7 +2297,7 @@ void Ball_TouchGround(void) {
     u32 hit;
     if (field->outOfSight) {
         field->bounces++;
-        field->groundTouches++;
+        field->throwTime++;
         return;
     }
     gBallProbe.x = 10.26739f * (field->ballX + field->ballVx);
@@ -2549,7 +2318,7 @@ void Ball_TouchGround(void) {
     Ball_ApplyGroundBounce(hit);
     field->ballY = 0.08f;
     field->bounces++;
-    field->groundTouches++;
+    field->throwTime++;
 }
 
 static inline void bounceKeep(f32 rate, f32 height) {
@@ -2589,7 +2358,7 @@ void Ball_ApplyGroundBounce(u32 ground) {
     } else {
         bounceKeep(0.91f, 0.38f);
     }
-    if (field->groundTouches) {
+    if (field->throwTime) {
         if (field->bounces == 0) {
             field->ballVx += gLowHitPushX;
             field->ballVz += gLowHitPushZ;
@@ -2864,7 +2633,7 @@ s32 Ball_IsFoulPoint(f32 x, f32 z) {
 extern "C" {
 /* A rolling ball: decides whether it is fair or foul. */
 void Ball_JudgeFairOrFoul(void) {
-    Field *f = field;
+    FieldPlay *f = field;
     if (f->thrown || f->foul || f->inningOver || f->fairMark || f->buntFoulOut) {
         return;
     }
@@ -2954,7 +2723,7 @@ void Ball_PredictNextFrames(void) {
     vy = field->ballVy;
     mode = field->mode;
     step = field->step;
-    groundTouches = field->groundTouches;
+    groundTouches = field->throwTime;
     unk1FF = field->unk1FF;
     bounces = field->bounces;
     time = field->time;
@@ -2976,10 +2745,10 @@ void Ball_PredictNextFrames(void) {
             Ball_ApplyRollFriction();
             moveBall();
         }
-        field->aheadX[i] = field->ballX;
-        field->aheadZ[i] = field->ballZ;
-        field->aheadY[i] = field->ballY;
-        field->aheadBounces[i] = field->bounces;
+        field->pathX[i] = field->ballX;
+        field->pathZ[i] = field->ballZ;
+        field->pathY[i] = field->ballY;
+        field->pathTime[i] = field->bounces;
     }
     field->ballX = x;
     field->ballZ = z;
@@ -2989,7 +2758,7 @@ void Ball_PredictNextFrames(void) {
     field->ballVy = vy;
     field->mode = mode;
     field->step = step;
-    field->groundTouches = groundTouches;
+    field->throwTime = groundTouches;
     field->unk1FF = unk1FF;
     field->bounces = bounces;
     field->time = time;

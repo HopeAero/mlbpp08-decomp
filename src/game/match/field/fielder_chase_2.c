@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/match/field/types.h"
 #include "game/match/field/ball.h"
 #include "game/match/field/fielder.h"
@@ -197,10 +198,10 @@ extern u8 *gAtBat;
 #pragma cplusplus reset
 /* A fielder, the play and the match, as this file sees them. */
 /* A moving point that is tested against the walls of the stadium. */
-#define PLAY_35AFDC ((Play_35AFDC *)gField)
-#define PLAY_VIEW_35AFDC ((const Play_35AFDC *)gField) /* only to look */
-#define MAN_VIEW_35AFDC ((const Fielder_35AFDC *)gCurrentFielder)
-#define MAN_35AFDC ((Fielder_35AFDC *)gCurrentFielder)
+#define PLAY_35AFDC ((FieldPlay *)gField)
+#define PLAY_VIEW_35AFDC ((const FieldPlay *)gField) /* only to look */
+#define MAN_VIEW_35AFDC ((const FieldFielder *)gCurrentFielder)
+#define MAN_35AFDC ((FieldFielder *)gCurrentFielder)
 #define MATCH_35AFDC ((Match_35AFDC *)gMatch)
 #define MOVER_35AFDC ((Mover_35AFDC *)gFielderProbe)
 /* An outfielder starts to climb the wall. */
@@ -287,7 +288,7 @@ void Fielder_UpdateMisplay(void) {
         break;
     case 1:
         if (MAN_35AFDC->timer-- != 0) {
-            if (PLAY_35AFDC->unk39 != 0) {
+            if (PLAY_35AFDC->firstTouch != 0) {
                 MAN_35AFDC->lookAheadTime += 1;
                 MAN_35AFDC->look = Fielder_GetHeadShakeDir(MAN_35AFDC->lookAheadTime & 15) * 45;
                 Fielder_LowerHead();
@@ -391,17 +392,17 @@ void Fielder_UpdateMisplay(void) {
 /* The fielder keeps running after the ball went through him, then brakes. */
 void Fielder_RunPastBall(void) {
     Fielder_UpdateBaseContact();
-    ((Fielder_35AFDC *)gCurrentFielder)->push = ((Fielder_35AFDC *)gCurrentFielder)->timer;
-    Fielder_SetSpeedAhead(((Play_35AFDC *)gField)->now);
-    Fielder_UpdateRunPastMotion(((Play_35AFDC *)gField)->now);
-    Fielder_Move(((Play_35AFDC *)gField)->now);
+    ((FieldFielder *)gCurrentFielder)->push = ((FieldFielder *)gCurrentFielder)->timer;
+    Fielder_SetSpeedAhead(((FieldPlay *)gField)->now);
+    Fielder_UpdateRunPastMotion(((FieldPlay *)gField)->now);
+    Fielder_Move(((FieldPlay *)gField)->now);
     if (((Mover_35AFDC *)gFielderProbe)->hit != 0) {
-        ((Fielder_35AFDC *)gCurrentFielder)->timer = 1;
-        ((Fielder_35AFDC *)gCurrentFielder)->tiltTo = -0x2D;
+        ((FieldFielder *)gCurrentFielder)->timer = 1;
+        ((FieldFielder *)gCurrentFielder)->tiltTo = -0x2D;
         Fielder_SetStep(0);
-    } else if (((Fielder_35AFDC *)gCurrentFielder)->timer == 0) {
-        ((Fielder_35AFDC *)gCurrentFielder)->timer = 1;
-        ((Fielder_35AFDC *)gCurrentFielder)->tiltTo = -0x2D;
+    } else if (((FieldFielder *)gCurrentFielder)->timer == 0) {
+        ((FieldFielder *)gCurrentFielder)->timer = 1;
+        ((FieldFielder *)gCurrentFielder)->tiltTo = -0x2D;
         Fielder_SetStep(0);
     } else {
         Fielder_CountDownTimer(2);
@@ -411,23 +412,23 @@ void Fielder_RunPastBall(void) {
 /* The fielder runs with the ball loose in his glove until it falls. */
 void Fielder_BobbleOnTheRun(void) {
     Fielder_UpdateBaseContact();
-    ((Fielder_35AFDC *)gCurrentFielder)->push = 0x64;
-    Fielder_SetSpeedAhead(((Play_35AFDC *)gField)->now);
-    Fielder_UpdateBobbleRunMotion(((Play_35AFDC *)gField)->now);
-    Fielder_Move(((Play_35AFDC *)gField)->now);
+    ((FieldFielder *)gCurrentFielder)->push = 0x64;
+    Fielder_SetSpeedAhead(((FieldPlay *)gField)->now);
+    Fielder_UpdateBobbleRunMotion(((FieldPlay *)gField)->now);
+    Fielder_Move(((FieldPlay *)gField)->now);
     if (((Mover_35AFDC *)gFielderProbe)->hit != 0) {
         Ball_DropOnTheRun();
-        Fielder_ShowTroubleMark(((Play_35AFDC *)gField)->now);
-        ((Fielder_35AFDC *)gCurrentFielder)->timer = 1;
-        ((Fielder_35AFDC *)gCurrentFielder)->tiltTo = -0x2D;
+        Fielder_ShowTroubleMark(((FieldPlay *)gField)->now);
+        ((FieldFielder *)gCurrentFielder)->timer = 1;
+        ((FieldFielder *)gCurrentFielder)->tiltTo = -0x2D;
         Fielder_SetStep(0);
-    } else if (((Fielder_35AFDC *)gCurrentFielder)->timer != 0) {
-        ((Fielder_35AFDC *)gCurrentFielder)->timer -= 1;
+    } else if (((FieldFielder *)gCurrentFielder)->timer != 0) {
+        ((FieldFielder *)gCurrentFielder)->timer -= 1;
     } else {
-        Fielder_ShowTroubleMark(((Play_35AFDC *)gField)->now);
+        Fielder_ShowTroubleMark(((FieldPlay *)gField)->now);
         Ball_DropOnTheRun();
-        Fielder_StartRunPastMotion(((Play_35AFDC *)gField)->now);
-        ((Fielder_35AFDC *)gCurrentFielder)->timer = 0x64;
+        Fielder_StartRunPastMotion(((FieldPlay *)gField)->now);
+        ((FieldFielder *)gCurrentFielder)->timer = 0x64;
         Fielder_SetStep(8);
     }
 }
@@ -436,16 +437,16 @@ void Fielder_BobbleOnTheRun(void) {
 void Fielder_StartRunFromStand(void) {
     extern s32 Math_GetAngleDifference(u16, u16);
     Fielder_SetStartFrames();
-    ((Fielder_35AFDC *)gCurrentFielder)->look = 0xB4;
-    ((Fielder_35AFDC *)gCurrentFielder)->goal = Fielder_GetStickDir(((Play_35AFDC *)gField)->now);
-    if ((u16)(Math_GetAngleDifference(((Fielder_35AFDC *)gCurrentFielder)->goal, ((Fielder_35AFDC *)gCurrentFielder)->way) + 0x16) <= 0x2C) {
-        ((Fielder_35AFDC *)gCurrentFielder)->runTime = 0x46;
+    ((FieldFielder *)gCurrentFielder)->look = 0xB4;
+    ((FieldFielder *)gCurrentFielder)->goal = Fielder_GetStickDir(((FieldPlay *)gField)->now);
+    if ((u16)(Math_GetAngleDifference(((FieldFielder *)gCurrentFielder)->goal, ((FieldFielder *)gCurrentFielder)->way) + 0x16) <= 0x2C) {
+        ((FieldFielder *)gCurrentFielder)->runTime = 0x46;
     } else {
-        ((Fielder_35AFDC *)gCurrentFielder)->runTime = 0;
+        ((FieldFielder *)gCurrentFielder)->runTime = 0;
     }
-    ((Fielder_35AFDC *)gCurrentFielder)->dir = Math_GetEighth(((Fielder_35AFDC *)gCurrentFielder)->way);
-    Fielder_SetSpeedAhead(((Play_35AFDC *)gField)->now);
-    Fielder_StartRunMotion(((Play_35AFDC *)gField)->now);
+    ((FieldFielder *)gCurrentFielder)->dir = Math_GetEighth(((FieldFielder *)gCurrentFielder)->way);
+    Fielder_SetSpeedAhead(((FieldPlay *)gField)->now);
+    Fielder_StartRunMotion(((FieldPlay *)gField)->now);
     Fielder_NextState();
 }
 

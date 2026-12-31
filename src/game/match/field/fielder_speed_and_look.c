@@ -1,5 +1,6 @@
 /* Fielders and runners during a play: where they look, turn and move, and distance checks. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/match/field/types.h"
 #include "game/match/field/play.h"
 #include "engine/math/mtx.h"
@@ -12,183 +13,6 @@
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma function_align 4
-struct Runner {
-    /* 00 */ u8 state, step;
-    /* 04 */ f32 x, z, y;
-    /* 10 */ f32 vx, vy, vz;
-    /* 1C */ u16 goal;
-    /* 1E */ u16 way;
-    /* 20 */ u8 dir;
-    /* 22 */ u16 look;
-    /* 24 */ u16 head;
-    /* 26 */ u8 headDir;
-    /* 28 */ s16 tiltTo;
-    /* 2A */ s16 tilt;
-    /* 2C */ u8 tiltSide;
-    u8 pad2D;
-    /* 2E */ s8 from;
-    /* 2F */ s8 to;
-    /* 30 */ s8 forceDir;
-    /* 32 */ s16 flags;
-    /* 34 */ u16 speedUpTime;
-    u8 pad36[0x51 - 0x36];
-    /* 51 */ u8 speed;
-    u8 pad52;
-    /* 53 */ u8 startLevel;
-    /* 54 */ u8 paceLevel;
-    /* 58 */ f32 pace;
-    u8 pad5C;
-    /* 5D */ u8 pose;
-    /* 60 */ f32 unk60, slideZ;
-    u8 pad68[0x90 - 0x68];
-    /* 90 */ struct Fielder *who;
-    u8 pad94[0xAC - 0x94];
-};
-struct Fielder {
-    u8 pad0[0xC];
-    /* 0C */ u8 state;
-    /* 0D */ u8 step;
-    /* 0E */ u8 number;
-    u8 padF[0x18 - 0xF];
-    /* 18 */ f32 x, z, y;
-    /* 24 */ f32 vx, vz, vy;
-    /* 30 */ u16 goal;
-    /* 32 */ u16 way;
-    /* 34 */ u8 dir;
-    /* 36 */ u16 look;
-    /* 38 */ u16 head;
-    /* 3A */ u8 headDir;
-    /* 3C */ s16 tiltTo;
-    /* 3E */ s16 tilt;
-    /* 40 */ u8 tiltSide;
-    /* 41 */ u8 going;
-    /* 42 */ s8 job;
-    /* 43 */ s8 base;
-    /* 44 */ s16 flags;
-    /* 46 */ u16 lookAheadTime;
-    u8 pad48[2];
-    /* 4A */ u16 runTime;
-    /* 4C */ f32 baseX, baseZ;
-    u8 pad54[4];
-    /* 58 */ u8 fielding, arm, legs;
-    u8 pad5B;
-    /* 5C */ u8 action[0x74 - 0x5C];
-    /* 74 */ f32 landingGap;
-    /* 78 */ f32 reach, lastReach;
-    /* 80 */ u16 push;
-    /* 82 */ u8 gait, pacing;
-    /* 84 */ f32 pace;
-    u8 pad88;
-    /* 89 */ u8 pose;
-    u8 pad8A[9];
-    /* 93 */ u8 unk93;
-    u8 pad94[0xD4 - 0x94];
-    /* D4 */ u8 catching;
-    u8 padD5[0x110 - 0xD5];
-    /* 110 */ u8 closeAtFirst;
-    u8 pad111[0x140 - 0x111];
-    /* 140 */ f32 unk140;
-    u8 pad144[4];
-    /* 148 */ s16 stickX, stickY;
-    u8 pad14C[4];
-};
-struct Field {
-    /* 0000 */ u8 state;
-    /* 0002 */ u16 time;
-    /* 0004 */ u16 unk4;
-    /* 0006 */ s16 unk6;
-    /* 0008 */ u8 unk8;
-    /* 0009 */ s8 unk9;
-    u8 padA[3];
-    /* 000D */ u8 unkD;
-    u8 padE[0x19 - 0xE];
-    /* 0019 */ u8 unk19;
-    u8 pad1A[0x2C - 0x1A];
-    /* 002C */ u8 command;
-    /* 0030 */ Fielder *near;
-    /* 0034 */ f32 nearGap;
-    /* 0038 */ u8 nearNumber;
-    /* 0039 */ u8 unk39;
-    /* 0040 */ s32 pad3C;
-    Runner *unk40;
-    /* 0044 */ s8 unk44;
-    u8 pad45[3];
-    /* 0048 */ u8 unk48;
-    u8 pad49[7];
-    /* 0050 */ u8 unk50;
-    u8 pad51[3];
-    /* 0054 */ u8 unk54;
-    /* 0055 */ u8 unk55;
-    u8 pad56[6];
-    /* 005C */ u8 unk5C;
-    u8 pad5D[0x74 - 0x5D];
-    /* 0074 */ f32 unk74, unk78, unk7C, unk80, unk84;
-    u8 pad88[0xB0 - 0x88];
-    /* 00B0 */ u8 unkB0;
-    /* 00B4 */ f32 unkB4;
-    s32 padB8;
-    /* 00BC */ f32 unkBC;
-    u8 padC0[0x110 - 0xC0];
-    /* 0110 */ u8 wait, unk111, unk112, unk113;
-    /* 0118 */ s32 pad114;
-    Runner *on[9];
-    /* 013C */ Fielder *unk13C;
-    u8 pad140[0x153 - 0x140];
-    /* 0153 */ u8 unk153;
-    u8 pad154[0x15C - 0x154];
-    /* 015C */ f32 unk15C;
-    u8 pad160[4];
-    /* 0164 */ u16 unk164;
-    u8 pad166[0x178 - 0x166];
-    /* 0178 */ f32 unk178, unk17C;
-    u8 pad180[0x1B3 - 0x180];
-    /* 01B3 */ s8 aside;
-    /* 01B4 */ f32 asideX, asideZ;
-    u8 pad1BC[0x1C4 - 0x1BC];
-    /* 01C4 */ u8 unk1C4, unk1C5;
-    /* 01C6 */ u8 unk1C6;
-    u8 pad1C7[0x1D4 - 0x1C7];
-    /* 01D4 */ u32 unk1D4;
-    u8 pad1D8[0x271 - 0x1D8];
-    /* 0271 */ u8 unk271;
-    u8 pad272[0x278 - 0x272];
-    /* 0278 */ u8 unk278;
-    /* 027C */ f32 throwX, throwZ;
-    u8 pad284[0x290 - 0x284];
-    /* 0290 */ s16 stickX, stickY;
-    /* 0294 */ u32 buttons;
-    u8 pad298[0x2A0 - 0x298];
-    /* 02A0 */ u8 pushed;
-    /* 02A4 */ f32 pushWay;
-    u8 pad2A8[8];
-    /* 02B0 */ Fielder fielder[24];
-    /* 2230 */ Runner runner[4];
-    u8 pad24E0[0x2FAC - 0x24E0];
-    /* 2FAC */ f32 unk2FAC;
-    u8 pad2FB0[0x2FB4 - 0x2FB0];
-    /* 2FB4 */ u16 ballWay;
-    u8 pad2FB6[0x2FBC - 0x2FB6];
-    /* 2FBC */ u16 throwTime;
-    u8 pad2FBE[0x2FE4 - 0x2FBE];
-    /* 2FE4 */ u8 unk2FE4;
-    u8 pad2FE5[0x31FC - 0x2FE5];
-    /* 31FC */ u8 now;
-    /* 31FD */ u8 nowRunner;
-    /* 31FE */ u8 bounces;
-    /* 31FF */ u8 unk31FF;
-    /* 3200 */ u8 unk3200;
-    /* 3201 */ u8 held;
-    /* 3202 */ u8 thrown;
-    /* 3203 */ u8 unk3203;
-    /* 3204 */ u8 chosen;
-    /* 3205 */ s8 unk3205;
-    u8 pad3206[2];
-    /* 3208 */ u8 unk3208;
-    /* 3209 */ u8 unk3209;
-    /* 3210 */ s32 pad320C;
-    f32 ballX, ballZ, ballY;
-    /* 321C */ f32 ballVx, ballVz, ballVy;
-};
 struct Match {
     u8 pad0[2];
     /* 002 */ u8 unk2, unk3;
@@ -224,9 +48,9 @@ struct Vec {
 #define STICK(at) (*(s16 *)(gAtBat + (at)))
 extern "C" {
 extern Match *gMatch;
-extern Field *gField;
-extern Fielder *gCurrentFielder;
-extern Runner *gCurrentRunner;
+extern FieldPlay *gField;
+extern FieldFielder *gCurrentFielder;
+extern FieldRunner *gCurrentRunner;
 extern u8 *gGameState;
 extern u8 *gStadium;
 extern u8 *gAtBat;
@@ -255,7 +79,7 @@ void Vec_DivideSelf(Vec *, f32);
 s32 Fielder_IsCatching(s32);
 s32 Fielder_IsInRunningJump(s32);
 s32 Fielder_IsRelayTurn(s32);
-Fielder *Defense_GetBaseFielder(void);
+FieldFielder *Defense_GetBaseFielder(void);
 s32 Runner_GetHomeSlideStage(s32);
 Vec Vec_Subtract(const Vec &, const Vec &);
 void Fielder_ReturnToPosition(s32);
@@ -365,7 +189,7 @@ static inline f32 span(f32 x1, f32 z1, f32 x2, f32 z2) {
     }
     return d;
 }
-static inline f32 spanTo(Fielder *m, f32 x, f32 z) { return span(m->x, m->z, x, z); }
+static inline f32 spanTo(FieldFielder *m, f32 x, f32 z) { return span(m->x, m->z, x, z); }
 /* Where the head turns to face "to": at most 130 degrees to a side. */
 static inline s16 faceTo(u16 to, u16 way, u16 head) {
     s16 turn = Math_WrapWholeDegrees((s16)(to + 540 - way));
@@ -413,16 +237,16 @@ static inline f32 eyes(s32 pose) {
 static inline f32 spanFrom(f32 z1, f32 x1, f32 x2, f32 z2);
 static inline f32 fielderGapTo(s32 i, f32 x, f32 z) { return spanFrom(field->fielder[i].z, field->fielder[i].x, x, z); }
 /* The ball is within a fielder's reach on the ground or just above it. */
-static inline s32 canPickUp(Field *f, s32 i) {
+static inline s32 canPickUp(FieldPlay *f, s32 i) {
     f32 gap;
     u8 grounder;
-    if (f->held || f->unk3200) {
+    if (f->held || f->outOfField) {
         return 0;
     }
-    if (f->thrown && f->throwTime < 2 && f->unk3205 >= 0 && f->fielder[i].push < 40) {
+    if (f->thrown && f->throwTime < 2 && f->throwTarget >= 0 && f->fielder[i].push < 40) {
         return 0;
     }
-    grounder = f->unk31FF;
+    grounder = f->hitFence;
     if (grounder && (f->bounces == 1 || (f->bounces == 2 && f->ballVy > 0.0f))) {
         return 0;
     }
@@ -433,7 +257,7 @@ static inline s32 canPickUp(Field *f, s32 i) {
         return 0;
     }
     gap = span(field->fielder[i].x, field->fielder[i].z, field->ballX, field->ballZ);
-    if (!grounder && f->ballY < 0.3f && f->unk2FAC > 0.01f) {
+    if (!grounder && f->ballY < 0.3f && f->speed > 0.01f) {
         if (gap < 0.7f) {
             return 1;
         }
@@ -460,7 +284,7 @@ static inline f32 spanFrom(f32 z1, f32 x1, f32 x2, f32 z2) {
 }
 static inline f32 gapFrom(s32 i, f32 x, f32 z) { return spanFrom(field->runner[i].z, field->runner[i].x, x, z); }
 static inline void tiltToBall(s32 i) {
-    Field *f;
+    FieldPlay *f;
     s32 pose;
     field->runner[i].tiltTo = 0;
     f = field;
@@ -479,7 +303,7 @@ static inline void followBall(s32 i) {
 }
 /* The same, for the runner in play. */
 static inline void watchBall(s32 i) {
-    Field *f;
+    FieldPlay *f;
     s32 pose;
     field->runner[i].tiltTo = 0;
     f = field;
@@ -886,9 +710,9 @@ void Fielder_WatchRunners(void) {
 
 /* The fielder follows the batter with his eyes, as after a home run. */
 void Fielder_WatchBatter(void) {
-    Field *f = field;
+    FieldPlay *f = field;
     man->tiltTo = 0;
-    if (field->unk9 && (u8 *)Play_GetScene()) {
+    if (field->overFence && (u8 *)Play_GetScene()) {
         Vec at = PlayScene_GetBatterPos((u8 *)Play_GetScene());
         f32 z = man->z;
         f32 x = man->x;
@@ -900,11 +724,11 @@ void Fielder_WatchBatter(void) {
 
 /* The fielder follows the ball with the eyes, or glances at where it will fall. */
 void Fielder_WatchBall(void) {
-    Fielder *m;
+    FieldFielder *m;
     Match *game;
     man->tiltTo = 0;
     m = man;
-    if (m->state == 1 && !field->unk39 && field->now + 1 == field->chosen &&
+    if (m->state == 1 && !field->firstTouch && field->now + 1 == field->chosen &&
         field->time + 30 < (game = match)->unk39E && (field->time & 0x20) &&
         !(span(m->x, m->z, game->firstX, game->firstZ) < 3.0f)) {
         f32 toX;
@@ -961,7 +785,7 @@ void Fielder_TurnAround(s32 i) {
 
 /* Chooses what the current fielder looks at. Each one decides every 15 frames. */
 void Fielder_ChooseLook(void) {
-    if ((((const Field *)field)->time + ((const Field *)field)->now) % 15) {
+    if ((((const FieldPlay *)field)->time + ((const FieldPlay *)field)->now) % 15) {
         return;
     }
     if (Fielder_IsCatching(field->now)) {
@@ -1005,11 +829,11 @@ void Fielder_ChooseLook(void) {
         }
         return;
     }
-    if (field->unk9) {
+    if (field->overFence) {
         man->look = 180;
         if (man->step == 0 && field->now == 3 && field->runner[0].step == 1) {
             man->tiltTo = 0;
-            if (field->unk9 && (u8 *)Play_GetScene()) {
+            if (field->overFence && (u8 *)Play_GetScene()) {
                 Vec at = PlayScene_GetBatterPos((u8 *)Play_GetScene());
                 man->look = faceTo(degreesTo(man->x, man->z, at.x / 10.26739f, at.z / 10.26739f), man->way, man->head);
             } else {
@@ -1021,15 +845,15 @@ void Fielder_ChooseLook(void) {
         }
         return;
     }
-    if (!field->unk39 && field->time < 120) {
+    if (!field->firstTouch && field->time < 120) {
         Fielder_WatchBall();
         return;
     }
-    if ((man->lookAheadTime && field->thrown) || field->unkD || !field->chosen) {
+    if ((man->lookAheadTime && field->thrown) || field->inningOver || !field->chosen) {
         lookAhead(field->now);
         return;
     }
-    if (man->number == field->unk3208) {
+    if (man->number == field->holder) {
         Fielder_WatchRunners();
     } else if (man->base >= 0) {
         Fielder_WatchBall();
@@ -1067,13 +891,13 @@ void Defense_FindNearestToBall(void) {
 
 /* Is this fielder the nearest one that can go for the ball? */
 void Defense_CheckNearestToBall(u8 i) {
-    Field *f = field;
+    FieldPlay *f = field;
     f32 gap;
     u16 time = f->time;
-    if (time < 80 && !f->unk39) {
+    if (time < 80 && !f->firstTouch) {
         return;
     }
-    if (!f->unk39 && !match->play && f->unk48 != 2 && i < 6 && (!f->bounces || time < 164)) {
+    if (!f->firstTouch && !match->play && f->unk48 != 2 && i < 6 && (!f->bounces || time < 164)) {
         return;
     }
     if (f->held) {
@@ -1084,7 +908,7 @@ void Defense_CheckNearestToBall(u8 i) {
             return;
         }
     } else if (f->thrown) {
-        if (f->fielder[i].state == 0 && f->fielder[i].step == 2 && f->unk3205 >= 0) {
+        if (f->fielder[i].state == 0 && f->fielder[i].step == 2 && f->throwTarget >= 0) {
             return;
         }
         if (f->fielder[i].going == 1 && f->fielder[i].job >= 0) {
@@ -1094,7 +918,7 @@ void Defense_CheckNearestToBall(u8 i) {
             return;
         }
     } else {
-        if (time < 164 && f->unk55) {
+        if (time < 164 && f->toOutfield) {
             return;
         }
         if (f->fielder[i].going == 1 && f->fielder[i].job == 0) {
@@ -1113,7 +937,7 @@ void Defense_CheckNearestToBall(u8 i) {
             gap = span(field->fielder[i].x, field->fielder[i].z, field->ballX, field->ballZ);
         }
     }
-    if (f->unk3205 > 0 && f->thrown && gap > 10.0f && f->fielder[i].going == 0 && f->fielder[i].base > 0) {
+    if (f->throwTarget > 0 && f->thrown && gap > 10.0f && f->fielder[i].going == 0 && f->fielder[i].base > 0) {
         return;
     }
     if (gap < f->nearGap) {
@@ -1124,13 +948,13 @@ void Defense_CheckNearestToBall(u8 i) {
 
 /* Chooses the fielder the player controls and shows the mark over him. */
 void Defense_UpdateControlledFielder(void) {
-    if (field->unkD || field->unk9 || !field->chosen || field->state == 6) {
+    if (field->inningOver || field->overFence || !field->chosen || field->state == 6) {
         Defense_HideCursor();
     } else {
         s32 shown;
         Defense_PickControlledFielder();
         shown = 0;
-        if (field->unk5C == 8 || field->unk5C == 14) {
+        if (field->unk5C5C == 8 || field->unk5C5C == 14) {
             shown = 1;
         }
         if (!shown || field->unk2FE4 == field->chosen || match->unk6C5) {
@@ -1145,10 +969,10 @@ void Defense_UpdateControlledFielder(void) {
 
 /* Which infielder the pushed button calls, from the kind of hit. */
 u8 Defense_PickFielderByButton(void) {
-    Field *f = field;
+    FieldPlay *f = field;
     u32 buttons = f->buttons;
     s32 lean;
-    f->unk15C = -arctan(f->unk80 - f->unk74, -(f->unk84 - f->unk78));
+    f->unk15C = -arctan(f->unk80 - f->aimX, -(f->unk84 - f->aimZ));
     switch (field->command) {
     case 0x12:
         lean = STICK(0x37680);
@@ -1270,7 +1094,7 @@ void Defense_PickControlledFielder(void) {
                 field->chosen = best + 1;
                 field->near = &field->fielder[field->chosen - 1];
                 field->wait = 120;
-                field->unk1C4 = 120;
+                field->hurry = 120;
                 for (i = 0; i < 9; i++) {
                     if (i != old && field->fielder[i].base == field->fielder[best].job) {
                         taken = 1;
@@ -1308,7 +1132,7 @@ void Defense_PickControlledFielder(void) {
             off = 1;
         }
         if (!off && ((field->pushed && !field->thrown && gap > 3.0f &&
-                      (match->play == 4 || (field->unk50 && match->fallZ > -35.0f))) || late)) {
+                      (match->play == 4 || (field->fly && match->fallZ > -35.0f))) || late)) {
             Vec target(field->ballX, 0.0f, field->ballZ);
             s8 me = field->chosen - 1;
             f32 way;
@@ -1316,7 +1140,7 @@ void Defense_PickControlledFielder(void) {
             f32 turn;
             if (late) {
                 target = Vec(match->unk374, 0.0f, match->unk378);
-            } else if (field->unk50) {
+            } else if (field->fly) {
                 if (!field->bounces) {
                     target = Vec(match->fallX, 0.0f, match->fallZ);
                 }
@@ -1401,7 +1225,7 @@ void Defense_PickControlledFielder(void) {
     if (CommentaryTask_Get()) {
         CommentaryTask_UpdateFielderPick(CommentaryTask_Get());
     }
-    if (field->unk39 || field->chosen >= 7) {
+    if (field->firstTouch || field->chosen >= 7) {
         if (CommentaryTask_Get()) {
             CommentaryTask_CallBallReached(CommentaryTask_Get());
         }
@@ -1421,8 +1245,8 @@ void Defense_PickControlledFielder(void) {
         Defense_SwitchToNearest();
         return;
     }
-    if (field->unk1C4) {
-        field->unk1C4--;
+    if (field->hurry) {
+        field->hurry--;
         return;
     }
     if (field->bounces && field->time > 180) {
@@ -1450,7 +1274,7 @@ void Defense_PickControlledFielder(void) {
         announce(number);
         field->chosen = number;
         field->near = &field->fielder[field->chosen - 1];
-        field->unk1C4 = 8;
+        field->hurry = 8;
     } else {
         s32 n;
         s32 count;
@@ -1462,7 +1286,7 @@ void Defense_PickControlledFielder(void) {
         number = field->chosen;
         if (match->play == 0 && number == 2) {
             count = 2;
-        } else if (field->unk2FAC > 0.2f && span(field->ballX, field->ballZ, 0.0f, -18.0f) > 25.0f) {
+        } else if (field->speed > 0.2f && span(field->ballX, field->ballZ, 0.0f, -18.0f) > 25.0f) {
             count = 9;
         } else {
             count = 6;
@@ -1482,9 +1306,9 @@ void Defense_PickControlledFielder(void) {
                 margin = d;
             }
         }
-        if (!field->unk55 && number >= 7) {
+        if (!field->toOutfield && number >= 7) {
             s32 lean;
-            field->unk55 = 1;
+            field->toOutfield = 1;
             lean = STICK(0x37680);
             if (lean < -18) {
                 number = 7;
@@ -1494,7 +1318,7 @@ void Defense_PickControlledFielder(void) {
                 number = 8;
             }
             field->nearNumber = number;
-            if (field->unk6 && !field->unk50 && !field->unk44) {
+            if (field->fairMark && !field->fly && !field->chargedError) {
                 if (!Match_IsHomeRunMode() && !(field->unk1D4 & 4)) {
                     scoring();
                     field->unk1D4 |= 4;
@@ -1505,7 +1329,7 @@ void Defense_PickControlledFielder(void) {
             }
         }
         announce(number);
-        field->unk1C4 = 8;
+        field->hurry = 8;
         field->chosen = number;
         field->near = &field->fielder[field->chosen - 1];
     }
@@ -1522,7 +1346,7 @@ void Defense_SwitchToNearest(void) {
         return;
     }
     if (field->chosen != field->nearNumber) {
-        if (field->nearNumber >= 7 && field->unk3205 >= 0) {
+        if (field->nearNumber >= 7 && field->throwTarget >= 0) {
             return;
         }
         field->wait = 16;
@@ -1538,23 +1362,23 @@ void Defense_SwitchToNearest(void) {
 
 /* Shows a second mark over the fielder who helps with the throw or the rundown. */
 void Defense_UpdateHelperCursor(void) {
-    Field *f;
+    FieldPlay *f;
     field->unkBC = 9999.0f;
-    if (field->unkD || field->unk9 || field->state == 6) {
+    if (field->inningOver || field->overFence || field->state == 6) {
         Defense_HideHelperCursor();
         return;
     }
-    if (match->play == 1 && field->unk3208 != 1 && field->time < 150) {
+    if (match->play == 1 && field->holder != 1 && field->time < 150) {
         Defense_HideHelperCursor();
         return;
     }
     Defense_SwapRundownHelper();
     f = field;
-    if ((f->unk5C == 8 || f->unk5C == 14) && f->unk13C && !match->unk6C5) {
-        u8 number = f->unk13C->number;
+    if ((f->unk5C5C == 8 || f->unk5C5C == 14) && f->cover[0] && !match->unk6C5) {
+        u8 number = f->cover[0]->number;
         if (f->chosen != number && f->unk2FE4 != number) {
             f32 ball = span(0.0f, 0.0f, field->ballX, field->ballZ);
-            f32 other = span(0.0f, 0.0f, field->fielder[field->unk13C->number - 1].x, field->fielder[field->unk13C->number - 1].z);
+            f32 other = span(0.0f, 0.0f, field->fielder[field->cover[0]->number - 1].x, field->fielder[field->cover[0]->number - 1].z);
             if (f->thrown || ball > other) {
                 Defense_ShowHelperCursor((void *)number);
             } else {
@@ -1568,14 +1392,14 @@ void Defense_UpdateHelperCursor(void) {
 
 /* The first free infielder takes over the base if he is nearer than the one covering it. */
 void Defense_SwapRundownHelper(void) {
-    Field *f = field;
-    Runner *r;
+    FieldPlay *f = field;
+    FieldRunner *r;
     f32 x;
     f32 z;
     f32 gap;
     u8 number;
     u8 i;
-    if (!f->unk3205 || !f->unk13C || !(r = f->unk40)) {
+    if (!f->throwTarget || !f->cover[0] || !(r = f->lead)) {
         return;
     }
     if ((u8)r->from > 8) {
@@ -1583,12 +1407,12 @@ void Defense_SwapRundownHelper(void) {
     }
     x = gRundownSpots[(u32)r->from >> 1][0];
     z = gRundownSpots[(u32)r->from >> 1][1];
-    f->unkBC = span(f->unk13C->x, f->unk13C->z, x, z);
+    f->unkBC = span(f->cover[0]->x, f->cover[0]->z, x, z);
     gap = 9999.0f;
     f = field;
     for (i = 0; i < 6; i++) {
         number = f->fielder[i].number;
-        if (f->chosen != number && f->unk13C->number != number && f->fielder[i].job <= 0) {
+        if (f->chosen != number && f->cover[0]->number != number && f->fielder[i].job <= 0) {
             gap = span(field->fielder[i].x, field->fielder[i].z, x, z);
             break;
         }
@@ -1597,13 +1421,13 @@ void Defense_SwapRundownHelper(void) {
         return;
     }
     f->unkBC = gap;
-    field->unk13C->going = 1;
-    field->unk13C->job = -1;
-    field->unk13C->base = -1;
+    field->cover[0]->going = 1;
+    field->cover[0]->job = -1;
+    field->cover[0]->base = -1;
     field->fielder[i].going = 1;
     field->fielder[i].job = 0;
     field->fielder[i].base = -1;
-    field->unk13C = &field->fielder[i];
+    field->cover[0] = &field->fielder[i];
 }
 
 /* A vector of a given length towards a point. */
@@ -1725,7 +1549,7 @@ void Ball_AimAtPoint(u8 arm, f32 speed, f32 x, f32 z) {
     f32 c;
     f32 s;
     f32 a;
-    Field *f = field;
+    FieldPlay *f = field;
     f32 fromX = f->ballX;
     f32 fromZ = f->ballZ;
     a = arctan(x - fromX, z - fromZ);
@@ -1738,7 +1562,7 @@ void Ball_AimAtPoint(u8 arm, f32 speed, f32 x, f32 z) {
 
 /* The point a throw to a base goes to: the bag, or beside it when the throw is off. */
 void Ball_PickThrowTarget(u8 base, f32 miss, f32 *x, f32 *z) {
-    Fielder *first = Defense_GetBaseFielder();
+    FieldFielder *first = Defense_GetBaseFielder();
     s16 side = Rand_Get() & 1;
     field->aside = 0;
     if (base) {
@@ -1783,7 +1607,7 @@ void Ball_AimAtBase(u8 base, u8 arm, f32 miss, f32 speed) {
     f32 fromX;
     f32 dx;
     f32 dz;
-    Field *f;
+    FieldPlay *f;
     Ball_PickThrowTarget(base, miss, &x, &z);
     field->throwX = x;
     field->throwZ = z;
@@ -1804,7 +1628,7 @@ void Ball_AimAtBase(u8 base, u8 arm, f32 miss, f32 speed) {
 
 /* Running speed of a runner, from the direction and the speed ability. */
 void Runner_CalcSpeed(u8 i) {
-    Field *f = field;
+    FieldPlay *f = field;
     f32 a = radians(f->runner[i].way);
     f32 s = sin(a);
     f32 c = cos(a);
@@ -1834,24 +1658,24 @@ static inline u8 stepOf(f32 pace, s32 count) {
 }
 
 /* Moves the runner in play. Coming home behind another one, he does not overtake him. */
-typedef struct { f32 v; u8 pad[sizeof(Runner) - 4]; } RunVz;
-static inline f32 *VZ(Field *g, s32 i) { return &g->runner[i].vz; }
-static inline f32 vzOf(Runner *r) { return r->vz; }
-static inline f32 vxOf(Runner *r) { return r->vx; }
+typedef struct { f32 v; u8 pad[sizeof(FieldRunner) - 4]; } RunVz;
+static inline f32 *VZ(FieldPlay *g, s32 i) { return &g->runner[i].vz; }
+static inline f32 vzOf(FieldRunner *r) { return r->vz; }
+static inline f32 vxOf(FieldRunner *r) { return r->vx; }
 static inline s32 fromOf(s32 i) { return field->runner[i].from; }
 static inline s32 flagsOf(s32 i) { return field->runner[i].flags; }
 static inline f32 vzI(s32 i) { return field->runner[i].vz; }
-static inline f32 speedOfR(Runner *r) { return spanFrom(r->vz, r->vx, 0.0f, 0.0f); }
+static inline f32 speedOfR(FieldRunner *r) { return spanFrom(r->vz, r->vx, 0.0f, 0.0f); }
 static inline f32 speedOfI(s32 i) { return spanFrom(field->runner[i].vz, field->runner[i].vx, 0.0f, 0.0f); }
 #pragma opt_propagation off
 
-typedef struct { f32 v; u8 pad[sizeof(Runner) - 4]; } RunVz_r3F7660;
+typedef struct { f32 v; u8 pad[sizeof(FieldRunner) - 4]; } RunVz_r3F7660;
 static inline u8 nowOf_3F7660(void) { return field->nowRunner; }
 #pragma opt_propagation off
 
 /* Moves the runner, slowing him so that he does not pass the one ahead on the way home. */
 void Runner_Move(f32 rate) {
-    Runner *r = run;
+    FieldRunner *r = run;
     f32 vx = r->vx;
     f32 vz = r->vz;
     f32 own = span(vx, vz, 0.0f, 0.0f);
@@ -1860,12 +1684,12 @@ void Runner_Move(f32 rate) {
         if (i == now) {
             continue;
         }
-        if (field->unk9 != 0 && !(field->unk9 == 1 && now != 0)) {
+        if (field->overFence != 0 && !(field->overFence == 1 && now != 0)) {
             continue;
         }
         if (((r->from == 6 && field->runner[i].from == 7) || (r->from == 7 && field->runner[i].from == 7)) &&
             r->flags < 0 && field->runner[i].flags < 0 && r->vz > 0.0f) {
-            Field *g = *(Field **)&field; f32 ox = g->runner[i].vx; RunVz_r3F7660 *list = (RunVz_r3F7660 *)&g->runner[0].vz; f32 oz = list[i].v; f32 ahead = span(ox, oz, 0.0f, 0.0f);
+            FieldPlay *g = *(FieldPlay **)&field; f32 ox = g->runner[i].vx; RunVz_r3F7660 *list = (RunVz_r3F7660 *)&g->runner[0].vz; f32 oz = list[i].v; f32 ahead = span(ox, oz, 0.0f, 0.0f);
             if (ahead <= own && 0.0f != own) {
                 vx = 0.85f * (ahead * (vx / own));
                 vz = 0.85f * (ahead * (vz / own));
@@ -1904,7 +1728,7 @@ void Runner_UpdateStartLevel(s32 i) {
 
 /* Gives a fielder knocked down by a runner the speed with which he is thrown. */
 void Fielder_SetKnockDownSpeed(s32 i) {
-    Field *f = field;
+    FieldPlay *f = field;
     f32 a = radians(f->fielder[i].way);
     f32 s = sin(a);
     f32 c = cos(a);
@@ -1949,8 +1773,8 @@ static inline u16 pushOf3F7ADC_r3F7ADC(s32 i) { return field->fielder[i].push; }
 static inline u8 legsOf3F7ADC_r3F7ADC(s32 i) { return field->fielder[i].legs; }
 static inline u8 legs2_r3F7ADC(s32 i) { return field->fielder[i].fielding; }
 static inline u8 legs_3F7ADC(s32 i) {
-    u8 speed = (*(Field *const *)&field)->fielder[i].fielding;
-    if ((*(Field *const *)&field)->fielder[i].flags & 0x40) {
+    u8 speed = (*(FieldPlay *const *)&field)->fielder[i].fielding;
+    if ((*(FieldPlay *const *)&field)->fielder[i].flags & 0x40) {
         if (speed != 0) {
             speed--;
         }
@@ -1970,7 +1794,7 @@ void Fielder_CalcSpeed(s32 i, u32 dir) {
     f32 s = sin(a);
     f32 c = cos(a);
     u8 speed;
-    Field *f = field;
+    FieldPlay *f = field;
     if (pushOf3F7ADC_r3F7ADC(i) > 0x70) {
         way = 0;
     } else if (f->fielder[i].flags & 0x80) {
@@ -2058,7 +1882,7 @@ void Fielder_SetSpeedAhead(u8 i) { Fielder_CalcSpeed(i, field->fielder[i].way); 
 void Fielder_SetSpeedToGoal(u8 i) { Fielder_CalcSpeed(i, field->fielder[i].goal); }
 
 #pragma optimization_level 3
-static inline s16 stickWayOf(Fielder *f) {
+static inline s16 stickWayOf(FieldFielder *f) {
     f32 y = f->stickY;
     f32 x = f->stickX;
     f32 far = x * x + y * y; /* never used */
@@ -2080,7 +1904,7 @@ void Fielder_DriftWithStick(s32 i) {
 #pragma optimization_level reset
 /* Moves a fielder slowly away from the wall he was climbing. */
 void Fielder_BackOffWall(s32 i) {
-    Field *f = field;
+    FieldPlay *f = field;
     f32 a = radians((u16)(((f->unk1C6 + 4) & 7) * 45));
     f32 s = sin(a);
     f32 c = cos(a);
@@ -2091,10 +1915,10 @@ void Fielder_BackOffWall(s32 i) {
 }
 }
 extern "C" {
-static inline s32 deadBall(void) { return field->held || field->unk3200; }
+static inline s32 deadBall(void) { return field->held || field->outOfField; }
 /* A bounced ball cannot be caught on the way up. */
 static inline s32 rising(void) {
-    return field->unk31FF && (field->bounces == 1 || (field->bounces == 2 && field->ballVy > 0.0f));
+    return field->hitFence && (field->bounces == 1 || (field->bounces == 2 && field->ballVy > 0.0f));
 }
 /* The catcher lets a ball go that has just been hit forward. */
 static inline s32 leaving(s32 i) {
@@ -2103,23 +1927,23 @@ static inline s32 leaving(s32 i) {
 
 /* Can the fielder pick up or catch the ball where it is? */
 u8 Fielder_CanReachBall(u8 i) {
-    Field *f = field;
+    FieldPlay *f = field;
     f32 gap;
     u8 grounder;
-    if (f->held || f->unk3200) {
+    if (f->held || f->outOfField) {
         return 0;
     }
     if (f->thrown) {
-        if (f->throwTime < 2 && f->unk3205 >= 0 && f->fielder[i].push < 40) {
+        if (f->throwTime < 2 && f->throwTarget >= 0 && f->fielder[i].push < 40) {
             return 0;
         }
-    } else if (match->play == 4 && f->unk113 && f->chosen != f->fielder[i].number && !f->unk8 && f->bounces) {
+    } else if (match->play == 4 && f->unk113 && f->chosen != f->fielder[i].number && !f->foul && f->bounces) {
         f32 a = arctan(f->ballX, -f->ballZ);
         if ((f32)__fabs(180.0f * a / 3.1415927f) > 43.0f) {
             return 0;
         }
     }
-    grounder = f->unk31FF;
+    grounder = f->hitFence;
     if (grounder && f->unk271 == 1 && f->bounces == 1) {
         return 0;
     }
@@ -2130,7 +1954,7 @@ u8 Fielder_CanReachBall(u8 i) {
         return 0;
     }
     gap = span(field->fielder[i].x, field->fielder[i].z, field->ballX, field->ballZ);
-    if (f->ballY < 0.3f && f->unk2FAC > 0.01f && !grounder) {
+    if (f->ballY < 0.3f && f->speed > 0.01f && !grounder) {
         if (gap < 1.1f) {
             return 1;
         }
@@ -2145,12 +1969,12 @@ s32 Fielder_CanPitcherReachBall(s32 i) { return canPickUp(field, i); }
 
 /* Tells whether a fielder leaping against the wall can catch the ball. */
 s32 Fielder_CanReachInWallLeap(s32 i) {
-    Field *f;
+    FieldPlay *f;
     f32 up;
-    if (field->held || field->unk3200) {
+    if (field->held || field->outOfField) {
         return 0;
     }
-    if (field->unk31FF) {
+    if (field->hitFence) {
         if (field->bounces < 2) {
             return 0;
         }
@@ -2171,12 +1995,12 @@ s32 Fielder_CanReachInWallLeap(s32 i) {
 
 /* Tells whether a fielder climbing the wall can catch the ball. */
 s32 Fielder_CanReachOnWall(s32 i) {
-    Field *f;
+    FieldPlay *f;
     f32 up;
-    if (field->held || field->unk3200) {
+    if (field->held || field->outOfField) {
         return 0;
     }
-    if (field->unk31FF) {
+    if (field->hitFence) {
         if (field->bounces < 2) {
             return 0;
         }
@@ -2197,10 +2021,10 @@ s32 Fielder_CanReachOnWall(s32 i) {
 
 /* Tells whether a fielder could catch the ball at a given point of its path. */
 s32 Fielder_CanReachPoint(s32 i, f32 x, f32 z, f32 y) {
-    if (field->held || field->unk3200) {
+    if (field->held || field->outOfField) {
         return 0;
     }
-    if (field->unk31FF) {
+    if (field->hitFence) {
         if (field->bounces < 2) {
             return 0;
         }
@@ -2230,7 +2054,7 @@ u8 Fielder_CanReachInDive(u8 i) {
         Vec_DivideSelf(&glove, 10.26739f);
         shown = 1;
     }
-    if (field->held || field->unk3200) {
+    if (field->held || field->outOfField) {
         return 0;
     }
     if (field->fielder[i].catching == 1) {
@@ -2268,7 +2092,7 @@ u8 Fielder_CanReachInDive(u8 i) {
             }
         }
     }
-    if (field->unk31FF && (field->bounces == 1 || (field->bounces == 2 && field->ballVy > 0.0f))) {
+    if (field->hitFence && (field->bounces == 1 || (field->bounces == 2 && field->ballVy > 0.0f))) {
         return 0;
     }
     if (field->fielder[i].number == 2 && field->time < 30 && field->ballVz > 0.0f) {
@@ -2297,11 +2121,11 @@ u8 Fielder_CanReachInDive(u8 i) {
 
 /* Tells whether a fielder lunging forward reaches the ball. */
 u8 Fielder_CanReachInLunge(u8 i) {
-    Field *f = field;
+    FieldPlay *f = field;
     f32 a;
     f32 x;
     f32 z;
-    if (f->held || f->unk3200) {
+    if (f->held || f->outOfField) {
         return 0;
     }
     if (f->bounces == 1) {
@@ -2314,7 +2138,7 @@ u8 Fielder_CanReachInLunge(u8 i) {
     } else if (f->ballY > 2.0f + f->fielder[i].y) {
         return 0;
     }
-    if (f->unk31FF && (f->bounces == 1 || (f->bounces == 2 && f->ballVy > 0.0f))) {
+    if (f->hitFence && (f->bounces == 1 || (f->bounces == 2 && f->ballVy > 0.0f))) {
         return 0;
     }
     if (f->fielder[i].number == 2 && f->time < 30 && f->ballVz > 0.0f) {
@@ -2332,11 +2156,11 @@ u8 Fielder_CanReachInLunge(u8 i) {
 
 /* Tells whether the fielder reaches the ball sliding feet first. */
 u8 Fielder_CanReachSliding(u8 i) {
-    Field *f = field;
+    FieldPlay *f = field;
     f32 a;
     f32 x;
     f32 z;
-    if (f->held || f->unk3200) {
+    if (f->held || f->outOfField) {
         return 0;
     }
     if (f->bounces == 1) {
@@ -2349,7 +2173,7 @@ u8 Fielder_CanReachSliding(u8 i) {
     } else if (f->ballY > 2.0f + f->fielder[i].y) {
         return 0;
     }
-    if (f->unk31FF && (f->bounces == 1 || (f->bounces == 2 && f->ballVy > 0.0f))) {
+    if (f->hitFence && (f->bounces == 1 || (f->bounces == 2 && f->ballVy > 0.0f))) {
         return 0;
     }
     if (f->fielder[i].number == 2 && f->time < 30 && f->ballVz > 0.0f) {
@@ -2367,7 +2191,7 @@ u8 Fielder_CanReachSliding(u8 i) {
 
 /* The same for a jump or a dive: higher, but the ball must be close. */
 u8 Fielder_CanReachInJump(u8 i) {
-    if (field->held || field->unk3200) {
+    if (field->held || field->outOfField) {
         return 0;
     }
     if (man->catching == 4 || man->catching == 6 || man->catching == 7 || man->catching == 5) {
@@ -2377,7 +2201,7 @@ u8 Fielder_CanReachInJump(u8 i) {
     } else if (field->ballY > 2.0f + field->fielder[i].y || field->ballY < field->fielder[i].y) {
         return 0;
     }
-    if (field->unk31FF && (field->bounces == 1 || (field->bounces == 2 && field->ballVy > 0.0f))) {
+    if (field->hitFence && (field->bounces == 1 || (field->bounces == 2 && field->ballVy > 0.0f))) {
         return 0;
     }
     if (field->fielder[i].number == 2 && field->time < 30 && field->ballVz > 0.0f) {
@@ -2402,7 +2226,7 @@ u8 Fielder_CanReachInJump(u8 i) {
 #pragma auto_inline off
 /* Tells whether an infielder has made a long throw with nobody on base, the case of a play at first. */
 s32 Play_IsLongInfieldThrow(s32 i) {
-    if (field->unkB4 >= 15.0f && (u8)(field->unk3209 + 255) <= 5 && !Runner_IsInPlay(3) && !Runner_IsInPlay(2) && !Runner_IsInPlay(1) &&
+    if (field->throwDistance >= 15.0f && (u8)(field->lastHolder + 255) <= 5 && !Runner_IsInPlay(3) && !Runner_IsInPlay(2) && !Runner_IsInPlay(1) &&
         (match->play == 0 || match->play == 4) && (field->aside == 0 || (u8)(field->aside - 2) <= 1)) {
         return 1;
     }
@@ -2410,7 +2234,7 @@ s32 Play_IsLongInfieldThrow(s32 i) {
 }
 #pragma auto_inline reset
 
-static inline s32 onFirst(Field *f) {
+static inline s32 onFirst(FieldPlay *f) {
     u8 i;
     s32 ret = 0;
     for (i = 0; i < 4; i++) {
@@ -2428,9 +2252,9 @@ static inline s32 atFirst(s32 i) {
     }
     return ret;
 }
-static inline s32 closePlay(Field *f, s32 i) {
+static inline s32 closePlay(FieldPlay *f, s32 i) {
     if (onFirst(f)) {
-        if (Play_IsLongInfieldThrow(i) && atFirst(i) && field->unkB0 <= 1) {
+        if (Play_IsLongInfieldThrow(i) && atFirst(i) && field->throwsCaught <= 1) {
             return 1;
         }
         return 0;
@@ -2443,9 +2267,9 @@ s32 Fielder_IsCloseAtFirst(s32 i) { return closePlay(field, i); }
 
 /* How near the ball is for the player covering a base: 1 to catch it, 2 to get ready. */
 s32 Fielder_CheckReachForThrow(s32 i, f32 x, f32 z) {
-    Field *f = field;
+    FieldPlay *f = field;
     f32 gap;
-    if (f->held || f->unk3200) {
+    if (f->held || f->outOfField) {
         return 0;
     }
     gap = span(f->fielder[i].x, f->fielder[i].z, x, z);
@@ -2472,9 +2296,9 @@ s32 Fielder_CheckReachForThrow(s32 i, f32 x, f32 z) {
 
 /* Tells whether the throw has arrived within reach of the fielder on the base, or is about to. */
 s32 Fielder_CheckThrowArrival(s32 i) {
-    Field *f = field;
+    FieldPlay *f = field;
     f32 gap;
-    if (f->held || f->unk3200) {
+    if (f->held || f->outOfField) {
         return 0;
     }
     gap = span(f->fielder[i].x, f->fielder[i].z, f->ballX, f->ballZ);
@@ -2502,7 +2326,7 @@ s32 Fielder_CheckThrowArrival(s32 i) {
 extern "C" {
 /* Tells whether a throw is less than three metres from a fielder. */
 u8 Fielder_IsThrowClose(u8 i) {
-    if (field->held || field->unk3200 || (s32)field->aside == 2) {
+    if (field->held || field->outOfField || (s32)field->aside == 2) {
         return 0;
     }
     if (span(field->fielder[i].x, field->fielder[i].z, field->ballX, field->ballZ) < 3.0f) {
@@ -2524,7 +2348,7 @@ s32 Fielder_IsHighThrowClose(s32 i) {
 
 /* Has the throw arrived at the base? */
 s32 Ball_HasReachedBase(u8 base) {
-    Field *f = field;
+    FieldPlay *f = field;
     f32 gap;
     if (f->aside) {
         gap = span(f->ballX, f->ballZ, f->asideX, f->asideZ);
@@ -2571,13 +2395,13 @@ u8 Fielder_FindLowBallFrame(u8 i, f32 reach) {
     f32 x;
     f32 y;
     s32 end;
-    Field *f;
-    Fielder *m;
+    FieldPlay *f;
+    FieldFielder *m;
     u8 n;
     f32 z;
     Match *game;
     f = field;
-    if (f->unk39 || f->time > 180) {
+    if (f->firstTouch || f->time > 180) {
         return 0;
     }
     n = f->time / 3;
@@ -2608,19 +2432,19 @@ u8 Fielder_FindLowBallFrame(u8 i, f32 reach) {
 /* Finds when the ball will pass near a fielder, at any height. */
 u8 Fielder_FindBallPassFrame(u8 i, f32 reach) {
     Match *game;
-    Field *f;
+    FieldPlay *f;
     f32 x;
     s32 end;
     f32 z;
     u8 n;
     f = field;
-    if (f->unk39 || f->time > 180) {
+    if (f->firstTouch || f->time > 180) {
         return 0;
     }
     n = f->time / 3;
     end = n + 30;
     game = match;
-    f = (Field *)((u8 *)f + i * sizeof(Fielder));
+    f = (FieldPlay *)((u8 *)f + i * sizeof(FieldFielder));
     for (; n < 61 && n < end; n++) {
         u8 half = n / 2;
         if (n & 1) {
@@ -2640,7 +2464,7 @@ u8 Fielder_FindBallPassFrame(u8 i, f32 reach) {
 /* Tells whether a fielder is in the right place under a fly ball. */
 s32 Fielder_IsUnderFly(s32 i) {
     Match *game = match;
-    Fielder *m = &field->fielder[i];
+    FieldFielder *m = &field->fielder[i];
     if (span(m->x, m->z, game->firstX, game->firstZ) < 1.1f) {
         return 1;
     }
@@ -2665,7 +2489,7 @@ u8 Fielder_IsAtFlySpot(u8 i) {
             return 1;
         }
     } else {
-        Fielder *m = &field->fielder[i];
+        FieldFielder *m = &field->fielder[i];
         if (fielderGapTo(i, match->fallX, match->fallZ) < 0.75f || spanTo(m, match->firstX, match->firstZ) < 0.75f) {
             return 1;
         }
@@ -2686,7 +2510,7 @@ u8 Fielder_IsAtBackPoint(u8 i) {
     if (field->time > field->unk164) {
         return 0;
     }
-    if (span(field->fielder[i].x, field->fielder[i].z, field->unk178, field->unk17C) < 1.0f) {
+    if (span(field->fielder[i].x, field->fielder[i].z, field->farX, field->farZ) < 1.0f) {
         return 1;
     }
     return 0;

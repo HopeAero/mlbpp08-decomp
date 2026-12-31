@@ -132,167 +132,6 @@ extern u8 *gAtBat;
 #pragma push
 #pragma opt_lifetimes off
 /* A fielder, the play and the match, as this file sees them. */
-typedef struct Runner_352254 {
-    /* 00 */ u8 state, step;
-    u8 pad2[0x2E - 2];
-    /* 2E */ s8 from;
-    /* 2F */ s8 to;
-    /* 30 */ s8 forceDir;
-    /* 32 */ s16 flags;
-    u8 pad34[0x3C - 0x34];
-    /* 3C */ f32 distFromBase, ratioBack, ratioNext;
-    u8 pad48[0xAC - 0x48];
-} Runner_352254;
-typedef struct Fielder_352254 {
-    s32 pad0;
-    /* 04 */ Player_352254 *player;
-    s32 pad8;
-    /* 0C */ u8 state;
-    /* 0D */ u8 step;
-    /* 0E */ u8 number;
-    u8 padF;
-    /* 10 */ f32 oldX, oldZ;
-    /* 18 */ f32 x, z, y;
-    /* 24 */ f32 vx, vz, vy;
-    /* 30 */ u16 goal;
-    /* 32 */ u16 way;
-    /* 34 */ u8 dir;
-    /* 36 */ u16 look;
-    /* 38 */ u16 head;
-    /* 3A */ u8 headDir;
-    /* 3C */ s16 tiltTo;
-    /* 3E */ s16 tilt;
-    u8 pad40[2];
-    /* 42 */ s8 job;
-    /* 43 */ s8 base;
-    /* 44 */ s16 flags;
-    /* 46 */ u16 lookAheadTime;
-    /* 48 */ u16 timer;
-    /* 4A */ u16 runTime;
-    /* 4C */ f32 baseX, baseZ;
-    u8 pad54[2];
-    /* 56 */ u16 clumsy;
-    /* 58 */ u8 fielding, arm, legs;
-    u8 pad5B;
-    /* 5C */ u8 action[0x74 - 0x5C];
-    /* 74 */ f32 landingGap;
-    /* 78 */ f32 reach, lastReach;
-    /* 80 */ u16 push;
-    /* 82 */ u8 gait, pacing;
-    /* 84 */ f32 pace;
-    u8 pad88[4];
-    /* 8C */ f32 motionFrame;
-    u8 pad90[0x9C - 0x90];
-    /* 9C */ u16 throwWait, throwWaitTotal;
-    u8 padA0[4];
-    /* A4 */ u16 wait;
-    u8 padA6[0xB0 - 0xA6];
-    /* B0 */ f32 diveVx, diveVz;
-    u8 padB8[0xD2 - 0xB8];
-    /* D2 */ u16 turnFrames;
-    /* D4 */ u8 catching;
-    /* D5 */ u8 lastDir;
-    /* D8 */ u32 unkD8;
-    u8 padDC[2];
-    /* DE */ u8 gloveSide;
-    /* DF */ u8 throwSide;
-    u8 padE0[8];
-    /* E8 */ u8 crashed;
-    u8 padE9[5];
-    /* EE */ u16 unkEE;
-    /* F0 */ u16 unkF0;
-    /* F2 */ u8 unkF2;
-    u8 padF3[0xFC - 0xF3];
-    /* FC */ f32 catchX, catchZ, catchY;
-    u8 pad108[2];
-    /* 10A */ u16 catchTime;
-    /* 10C */ u16 totalRunTime;
-    u8 pad10E[0x114 - 0x10E];
-    /* 114 */ u16 runGoal, runGoalDir;
-    /* 118 */ u8 leap;
-    u8 pad119[0x13C - 0x119];
-    /* 13C */ f32 wallHeight, unk140;
-    u8 pad144[4];
-    /* 148 */ s16 stickX, stickY;
-    /* 14C */ u32 buttons;
-} Fielder_352254;
-typedef struct Play_352254 {
-    /* 0000 */ u8 state;
-    /* 0002 */ u16 time;
-    u8 pad4[4];
-    /* 0008 */ u8 unk8;
-    u8 pad9[4];
-    /* 000D */ u8 unkD;
-    u8 padE[0x24 - 0xE];
-    /* 0024 */ s8 unk24;
-    u8 pad25[2];
-    /* 0027 */ u8 throwKind;
-    u8 pad28[0x39 - 0x28];
-    /* 0039 */ u8 unk39, unk3A, unk3B, unk3C;
-    Runner_352254 *lead;
-    /* 0044 */ s8 unk44;
-    u8 pad45[3];
-    /* 0048 */ u8 unk48;
-    u8 pad49[0x5A - 0x49];
-    /* 005A */ u8 unk5A;
-    u8 pad5B[0x74 - 0x5B];
-    /* 0074 */ f32 aimX, aimZ;
-    u8 pad7C[4];
-    /* 0080 */ f32 unk80, unk84;
-    u8 pad88[0xB4 - 0x88];
-    /* 00B4 */ f32 throwDistance;
-    u8 padB8[0xEC - 0xB8];
-    /* 00EC */ u16 unkEC;
-    u8 padEE[0x118 - 0xEE];
-    /* 0118 */ Runner_352254 *on[9];
-    u8 pad13C[0x150 - 0x13C];
-    /* 0150 */ u8 unk150, unk151, unk152, unk153;
-    u8 pad154[4];
-    /* 0158 */ u8 unk158;
-    /* 015C */ f32 unk15C;
-    u8 pad160[0x1C3 - 0x160];
-    /* 01C3 */ u8 unk1C3, unk1C4, unk1C5;
-    /* 01C6 */ u8 unk1C6;
-    s32 pad1C8;
-    /* 01CC */ s32 unk1CC;
-    /* 01D0 */ u8 unk1D0;
-    u8 pad1D1[0x274 - 0x1D1];
-    /* 0274 */ u16 unk274, unk276;
-    /* 0278 */ u8 unk278;
-    u8 pad279[0x290 - 0x279];
-    /* 0290 */ s16 stickX, stickY;
-    /* 0294 */ u32 buttons;
-    u8 pad298[0x2AC - 0x298];
-    /* 02AC */ f32 moved;
-    /* 02B0 */ Fielder_352254 fielder[24];
-    /* 2230 */ Runner_352254 runner[4];
-    u8 pad24E0[0x2FAC - 0x24E0];
-    /* 2FAC */ f32 unk2FAC;
-    u8 pad2FB0[0x2FDC - 0x2FB0];
-    /* 2FDC */ s16 unk2FDC;
-    u8 pad2FDE[0x305C - 0x2FDE];
-    /* 305C */ f32 pathX[32]; /* where the ball will be */
-    /* 30DC */ f32 pathZ[32];
-    /* 315C */ f32 pathY[32];
-    /* 31DC */ u8 pathTime[32];
-    /* 31FC */ u8 now;
-    /* 31FD */ u8 nowRunner;
-    /* 31FE */ u8 bounces;
-    /* 31FF */ u8 unk31FF;
-    /* 3200 */ u8 unk3200;
-    /* 3201 */ u8 held;
-    /* 3202 */ u8 thrown;
-    /* 3203 */ u8 unk3203;
-    /* 3204 */ u8 chosen;
-    /* 3205 */ s8 unk3205;
-    /* 3206 */ u8 unk3206;
-    /* 3207 */ s8 throwTo;
-    /* 3208 */ u8 holder;
-    /* 3209 */ u8 unk3209, unk320A, unk320B;
-    s32 pad320C;
-    /* 3210 */ f32 ballX, ballZ, ballY;
-    /* 321C */ f32 ballVx, ballVz, ballVy;
-} Play_352254;
 typedef struct Match_352254 {
     u8 pad0[2];
     /* 002 */ u8 unk2, unk3;
@@ -320,11 +159,11 @@ typedef struct Match_352254 {
     /* 19F68 */ u8 unk19F68;
 } Match_352254;
 /* A moving point that is tested against the walls of the stadium. */
-#define PLAY_352254 ((Play_352254 *)gField)
-#define PLAY_VIEW_352254 ((const Play_352254 *)gField) /* only to look */
-#define PLAY_VIEW_352254 ((const Play_352254 *)gField) /* only to look */
+#define PLAY_352254 ((FieldPlay *)gField)
+#define PLAY_VIEW_352254 ((const FieldPlay *)gField) /* only to look */
+#define PLAY_VIEW_352254 ((const FieldPlay *)gField) /* only to look */
 #define MATCH_VIEW_352254 ((const Match_352254 *)gMatch)
-#define MAN_352254 ((Fielder_352254 *)gCurrentFielder)
+#define MAN_352254 ((FieldFielder *)gCurrentFielder)
 #define MATCH_352254 ((Match_352254 *)gMatch)
 #define MOVER_352254 ((Mover_352254 *)gFielderProbe)
 /* Places on the field: x and z of each fielder for every way of standing. */
@@ -358,7 +197,7 @@ void (*gHardHitResultFuncs[10])(void) = {
     Fielder_GetHitByBall,
 };
 #pragma fp_contract off
-#define SELF_352254 ((Fielder_352254 *)arg0)
+#define SELF_352254 ((FieldFielder *)arg0)
 /* The buttons of the chosen fielder: the help of the game moves him when the player lets it. */
 
 #pragma fp_contract reset
@@ -391,7 +230,7 @@ static inline void tryStart353834(void *owner) {
 
     ((FieldPlay *)gField)->unkFD = 0;
     r = Ball_GetBaseDistanceLevel(1);
-    if (((Fielder_352254 *)gCurrentFielder)->number > 6 ||
+    if (((FieldFielder *)gCurrentFielder)->number > 6 ||
         (p = (u8 *)gField, M2C_FIELD(p, s8 *, 0x44) != 0) ||
         M2C_FIELD(p, s32 *, 0x11C) == 0 ||
         M2C_FIELD(p, f32 *, 0x2274) > Defense_GetThrowRatioLimit((u8)r)) {
@@ -400,8 +239,8 @@ static inline void tryStart353834(void *owner) {
         }
     } else {
         M2C_FIELD(p, u8 *, 0x44) = 1;
-        ((FieldPlay *)gField)->chargedBy = ((Play_352254 *)gField)->now;
-        ((FieldPlay *)gField)->chargedNumber = ((Fielder_352254 *)gCurrentFielder)->number;
+        ((FieldPlay *)gField)->chargedBy = ((FieldPlay *)gField)->now;
+        ((FieldPlay *)gField)->chargedNumber = ((FieldFielder *)gCurrentFielder)->number;
         ((FieldPlay *)gField)->chargedRunner = 0;
         if (owner != 0) {
             ((void (*)(void *))CommentaryTask_CallBobbledBall)(owner);
@@ -426,7 +265,7 @@ static inline WaitTable waitTable(const u8 *frames) {
 }
 
 static inline void setWait(WaitTable waits) {
-    ((Fielder_352254 *)gCurrentFielder)->timer = waits.frames[((Fielder_352254 *)gCurrentFielder)->fielding];
+    ((FieldFielder *)gCurrentFielder)->timer = waits.frames[((FieldFielder *)gCurrentFielder)->fielding];
 }
 
 /* The fielder has the ball in front of him: he catches it, drops it or lets it go through. */
@@ -474,7 +313,7 @@ static inline s32 checkCurrentSide(void) {
 
 #pragma dont_inline off
 /* Fielder_HasTagPlay for the fielder of this turn and the base he covers. */
-static inline s32 isAtBase_356424(Fielder_352254 *man) {
+static inline s32 isAtBase_356424(FieldFielder *man) {
     s32 Fielder_HasTagPlay(s32, s8);
     return Fielder_HasTagPlay(PLAY_352254->now, man->base);
 }
@@ -612,185 +451,6 @@ const f32 lbl_1_rodata_2724C[3] = { 1.1f, 1.3f, 1.3f };
 const f32 lbl_1_rodata_27258[3] = { 1.1f, 1.2f, 1.2f };
 const s16 lbl_1_rodata_27264[2] = { 16, 16 };
 /* A fielder, the play and the match, as this file sees them. */
-typedef struct Runner_35A750 {
-    /* 00 */ u8 state, step;
-    u8 pad2[0x2E - 2];
-    /* 2E */ s8 from;
-    /* 2F */ s8 to;
-    /* 30 */ s8 forceDir;
-    /* 32 */ s16 flags;
-    u8 pad34[0x3C - 0x34];
-    /* 3C */ f32 distFromBase, ratioBack, ratioNext;
-    u8 pad48[0xAC - 0x48];
-} Runner_35A750;
-typedef struct Player_35A750 {
-    u8 pad0[0x74];
-    /* 74 */ u8 unk74;
-    u8 pad75;
-    /* 76 */ u8 unk76;
-    u8 pad77[5];
-    /* 7C */ u8 unk7C[4];
-} Player_35A750;
-typedef struct Fielder_35A750 {
-    s32 pad0;
-    /* 04 */ Player_35A750 *player;
-    s32 pad8;
-    /* 0C */ u8 state;
-    /* 0D */ u8 step;
-    /* 0E */ u8 number;
-    u8 padF;
-    /* 10 */ f32 oldX, oldZ;
-    /* 18 */ f32 x, z, y;
-    /* 24 */ f32 vx, vz, vy;
-    /* 30 */ u16 goal;
-    /* 32 */ u16 way;
-    /* 34 */ u8 dir;
-    /* 36 */ u16 look;
-    /* 38 */ u16 head;
-    /* 3A */ u8 headDir;
-    /* 3C */ s16 tiltTo;
-    /* 3E */ s16 tilt;
-    u8 pad40[2];
-    /* 42 */ s8 job;
-    /* 43 */ s8 base;
-    /* 44 */ s16 flags;
-    /* 46 */ u16 lookAheadTime;
-    /* 48 */ u16 timer;
-    /* 4A */ u16 runTime;
-    /* 4C */ f32 baseX, baseZ;
-    u8 pad54[2];
-    /* 56 */ u16 clumsy;
-    /* 58 */ u8 fielding, arm, legs;
-    u8 pad5B;
-    /* 5C */ u8 action[0x74 - 0x5C];
-    /* 74 */ f32 landingGap;
-    /* 78 */ f32 reach, lastReach;
-    /* 80 */ u16 push;
-    /* 82 */ u8 gait, pacing;
-    /* 84 */ f32 pace;
-    /* 88 */ u8 unk88, pose;
-    u8 pad8A[2];
-    /* 8C */ f32 motionFrame;
-    u8 pad90[0x9C - 0x90];
-    /* 9C */ u16 throwWait, throwWaitTotal;
-    u8 padA0[4];
-    /* A4 */ u16 wait;
-    u8 padA6[0xB0 - 0xA6];
-    /* B0 */ f32 diveVx, diveVz;
-    u8 padB8[0xD2 - 0xB8];
-    /* D2 */ u16 turnFrames;
-    /* D4 */ u8 catching;
-    /* D5 */ u8 lastDir;
-    /* D8 */ u32 unkD8;
-    u8 padDC[2];
-    /* DE */ u8 gloveSide;
-    /* DF */ u8 throwSide;
-    u8 padE0[8];
-    /* E8 */ u8 crashed;
-    u8 padE9[5];
-    /* EE */ u16 unkEE;
-    /* F0 */ u16 unkF0;
-    /* F2 */ u8 unkF2;
-    u8 padF3[5];
-    /* F8 */ u16 reachPoint;
-    u8 padFA[2];
-    /* FC */ f32 catchX, catchZ, catchY;
-    u8 pad108[2];
-    /* 10A */ u16 catchTime;
-    /* 10C */ u16 totalRunTime;
-    u8 pad10E[0x114 - 0x10E];
-    /* 114 */ u16 runGoal, runGoalDir;
-    /* 118 */ u8 leap;
-    u8 pad119[0x13C - 0x119];
-    /* 13C */ f32 wallHeight, unk140;
-    u8 pad144[4];
-    /* 148 */ s16 stickX, stickY;
-    /* 14C */ u32 buttons;
-} Fielder_35A750;
-typedef struct Play_35A750 {
-    /* 0000 */ u8 state, unk1;
-    /* 0002 */ u16 time;
-    u8 pad4[4];
-    /* 0008 */ u8 unk8;
-    /* 0009 */ s8 unk9;
-    u8 padA[3];
-    /* 000D */ u8 unkD;
-    u8 padE[0x24 - 0xE];
-    /* 0024 */ s8 unk24;
-    u8 pad25[2];
-    /* 0027 */ u8 throwKind;
-    u8 pad28[0x39 - 0x28];
-    /* 0039 */ u8 unk39, unk3A, unk3B, unk3C;
-    Runner_35A750 *lead;
-    /* 0044 */ s8 unk44;
-    u8 pad45[3];
-    /* 0048 */ u8 unk48;
-    u8 pad49[0x5A - 0x49];
-    /* 005A */ u8 unk5A;
-    u8 pad5B[0x74 - 0x5B];
-    /* 0074 */ f32 aimX, aimZ;
-    u8 pad7C[4];
-    /* 0080 */ f32 unk80, unk84;
-    u8 pad88[0xAE - 0x88];
-    /* 00AE */ s16 unkAE;
-    u8 padB0[4];
-    /* 00B4 */ f32 throwDistance;
-    u8 padB8[0xEC - 0xB8];
-    /* 00EC */ u16 unkEC;
-    u8 padEE[0x118 - 0xEE];
-    /* 0118 */ Runner_35A750 *on[9];
-    u8 pad13C[0x150 - 0x13C];
-    /* 0150 */ u8 unk150, unk151, unk152, unk153;
-    u8 pad154[4];
-    /* 0158 */ u8 unk158;
-    /* 015C */ f32 unk15C;
-    u8 pad160[0x1B3 - 0x160];
-    /* 01B3 */ s8 unk1B3;
-    u8 pad1B4[0x1C3 - 0x1B4];
-    /* 01C3 */ u8 unk1C3, unk1C4, unk1C5;
-    /* 01C6 */ u8 unk1C6;
-    s32 pad1C8;
-    /* 01CC */ s32 unk1CC;
-    /* 01D0 */ u8 unk1D0;
-    u8 pad1D1[0x274 - 0x1D1];
-    /* 0274 */ u16 unk274, unk276;
-    /* 0278 */ u8 unk278;
-    u8 pad279[3];
-    /* 027C */ f32 fromX, fromZ; /* where the ball comes from */
-    u8 pad284[0x290 - 0x284];
-    /* 0290 */ s16 stickX, stickY;
-    /* 0294 */ u32 buttons;
-    u8 pad298[0x2AC - 0x298];
-    /* 02AC */ f32 moved;
-    /* 02B0 */ Fielder_35A750 fielder[24];
-    /* 2230 */ Runner_35A750 runner[4];
-    u8 pad24E0[0x2FAC - 0x24E0];
-    /* 2FAC */ f32 unk2FAC;
-    u8 pad2FB0[0x2FDC - 0x2FB0];
-    /* 2FDC */ s16 unk2FDC;
-    u8 pad2FDE[0x305C - 0x2FDE];
-    /* 305C */ f32 pathX[32]; /* where the ball will be */
-    /* 30DC */ f32 pathZ[32];
-    /* 315C */ f32 pathY[32];
-    /* 31DC */ u8 pathTime[32];
-    /* 31FC */ u8 now;
-    /* 31FD */ u8 nowRunner;
-    /* 31FE */ u8 bounces;
-    /* 31FF */ u8 unk31FF;
-    /* 3200 */ u8 unk3200;
-    /* 3201 */ u8 held;
-    /* 3202 */ u8 thrown;
-    /* 3203 */ u8 unk3203;
-    /* 3204 */ u8 chosen;
-    /* 3205 */ s8 unk3205;
-    /* 3206 */ u8 unk3206;
-    /* 3207 */ s8 throwTo;
-    /* 3208 */ u8 holder;
-    /* 3209 */ u8 unk3209, unk320A, unk320B;
-    s32 pad320C;
-    /* 3210 */ f32 ballX, ballZ, ballY;
-    /* 321C */ f32 ballVx, ballVz, ballVy;
-} Play_35A750;
 typedef struct Match_35A750 {
     u8 pad0[2];
     /* 002 */ u8 unk2, unk3;
@@ -819,9 +479,9 @@ typedef struct Match_35A750 {
     u8 pad19F51[0x19F68 - 0x19F51];
     /* 19F68 */ u8 unk19F68;
 } Match_35A750;
-#define PLAY_35A750 ((Play_35A750 *)gField)
+#define PLAY_35A750 ((FieldPlay *)gField)
 #define MATCH_VIEW_35A750 ((const Match_35A750 *)gMatch)
-#define MAN_35A750 ((Fielder_35A750 *)gCurrentFielder)
+#define MAN_35A750 ((FieldFielder *)gCurrentFielder)
 #define MATCH_35A750 ((Match_35A750 *)gMatch)
 extern s32 Fielder_IsBackTurnedCatch(u8);
 extern void Fielder_SetHeadDir(u8, u16);
@@ -883,16 +543,16 @@ void Fielder_WaitAfterCatch(void) {
 
 /* The fielder ends the catch and makes the throw that was already ordered. */
 void Fielder_ThrowAfterCatch(void) {
-    if (((Fielder_352254 *)gCurrentFielder)->timer != 0) {
-        ((Fielder_352254 *)gCurrentFielder)->timer = ((Fielder_352254 *)gCurrentFielder)->timer - 1;
+    if (((FieldFielder *)gCurrentFielder)->timer != 0) {
+        ((FieldFielder *)gCurrentFielder)->timer = ((FieldFielder *)gCurrentFielder)->timer - 1;
     } else {
-        Fielder_MoveToModel(((Play_352254 *)gField)->now);
+        Fielder_MoveToModel(((FieldPlay *)gField)->now);
         Fielder_StopWithBall();
-        ((Play_352254 *)gField)->fielder[((Play_352254 *)gField)->now].state = 2;
-        ((Play_352254 *)gField)->fielder[((Play_352254 *)gField)->now].step = 2;
+        ((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->now].state = 2;
+        ((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->now].step = 2;
         Fielder_ThrowToOrderedBase();
-        if (((Play_352254 *)gField)->fielder[((Play_352254 *)gField)->now].state == 2 &&
-            ((Play_352254 *)gField)->fielder[((Play_352254 *)gField)->now].step == 2) {
+        if (((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->now].state == 2 &&
+            ((FieldPlay *)gField)->fielder[((FieldPlay *)gField)->now].step == 2) {
             Fielder_HoldBallStill();
             Fielder_ChangeState(5);
         } else if (((FieldPlay *)gField)->throwKind26 != 0x15) {
@@ -927,7 +587,7 @@ void Fielder_UpdateGoToBase(void) {
             Fielder_MoveToModel(PLAY_35A750->now);
             Fielder_StartRunToBase((s16)turn);
             MAN_35A750->step++;
-        } else if (PLAY_35A750->unk9 != 0 && ((const Play_35A750 *)gField)->now == 0) {
+        } else if (PLAY_35A750->overFence != 0 && ((const FieldPlay *)gField)->now == 0) {
             Pitcher_PlayHomeRunReaction(PLAY_35A750->now);
         }
         break;
@@ -982,7 +642,7 @@ void Fielder_RunToBase(void) {
             MAN_35A750->push = 30;
         }
     }
-    if (PLAY_35A750->unk9 != 0 || MATCH_35A750->unk59 != 0 || MATCH_35A750->unk5A == 2) {
+    if (PLAY_35A750->overFence != 0 || MATCH_35A750->unk59 != 0 || MATCH_35A750->unk5A == 2) {
         MAN_35A750->push = 15;
     }
     MAN_35A750->goal = Fielder_GetStickDir(PLAY_35A750->now);
@@ -1000,7 +660,7 @@ void Fielder_RunToBase(void) {
     Fielder_StartRunToBaseMotion(PLAY_35A750->now);
     Fielder_MoveThroughWalls(PLAY_35A750->now);
     if (Math_ArePointsClose(MAN_35A750->x, MAN_35A750->z, MAN_35A750->baseX, MAN_35A750->baseZ)) {
-        if (PLAY_35A750->unk9 != 0) {
+        if (PLAY_35A750->overFence != 0) {
             Fielder_PlayStandMotion(PLAY_35A750->now);
             Fielder_SetStep(3);
         } else {

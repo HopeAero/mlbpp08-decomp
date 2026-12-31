@@ -77,10 +77,20 @@ typedef struct FieldRunner {
     /* 98 */ u8 action[20];
 } FieldRunner;
 
+/* The player that a man on the field is. */
+typedef struct FieldPlayer {
+    u8 pad0[0x74];
+    /* 74 */ u8 unk74;
+    u8 pad75[0x1];
+    /* 76 */ u8 unk76;
+    u8 pad77[0x5];
+    /* 7C */ u8 unk7C[4];
+} FieldPlayer;
+
 /* A man on the field (gCurrentFielder). */
 typedef struct FieldFielder {
     u8 pad0[0x4];
-    /* 004 */ void *player;
+    /* 004 */ FieldPlayer *player;
     u8 pad8[0x4];
     /* 00C */ u8 state;
     /* 00D */ u8 step;
@@ -143,7 +153,8 @@ typedef struct FieldFielder {
     /* 0A0 */ u16 unkA0;
     u8 padA2[0x2];
     /* 0A4 */ u16 wait;
-    u8 padA6[0xA];
+    u8 padA6[0x6];
+    /* 0AC */ f32 unkAC;
     /* 0B0 */ f32 diveVx;
     /* 0B4 */ f32 diveVz;
     u8 padB8[0x1A];
@@ -156,7 +167,8 @@ typedef struct FieldFielder {
     /* 0DE */ u8 gloveSide;
     /* 0DF */ u8 throwSide;
     /* 0E0 */ u16 unkE0;
-    u8 padE2[0x6];
+    /* 0E2 */ u8 unkE2;
+    u8 padE3[0x5];
     /* 0E8 */ u8 crashed;
     u8 padE9[0x5];
     /* 0EE */ u16 unkEE;
@@ -218,7 +230,7 @@ typedef struct FieldPlay {
     /* 0020 */ u16 unk20;
     /* 0022 */ u8 unk22;
     /* 0023 */ u8 unk23;
-    /* 0024 */ u8 thrownTo;
+    /* 0024 */ s8 thrownTo;
     /* 0025 */ u8 askedBase;
     /* 0026 */ u8 throwKind26;
     /* 0027 */ u8 throwKind27;
@@ -230,7 +242,7 @@ typedef struct FieldPlay {
     /* 0038 */ u8 nearNumber;
     /* 0039 */ u8 firstTouch;
     /* 003A */ u8 firstHolder;
-    /* 003B */ u8 unk3B;
+    /* 003B */ s8 pitcherCovers;
     /* 003C */ u8 unk3C;
     u8 pad3D[0x3];
     /* 0040 */ FieldRunner *lead;
@@ -239,11 +251,12 @@ typedef struct FieldPlay {
     /* 0046 */ u8 chargedRunner;
     /* 0047 */ u8 unk47;
     /* 0048 */ u8 unk48;
-    u8 pad49[0x7];
-    /* 0050 */ u8 unk50;
+    u8 pad49[0x3];
+    /* 004C */ void *orders;
+    /* 0050 */ u8 fly;
     u8 pad51[0x3];
     /* 0054 */ u8 groundRuleDouble;
-    /* 0055 */ u8 unk55;
+    /* 0055 */ u8 toOutfield;
     /* 0056 */ u8 unk56;
     u8 pad57[0x3];
     /* 005A */ u8 infieldFly;
@@ -301,7 +314,7 @@ typedef struct FieldPlay {
     u8 pad115[0x3];
     /* 0118 */ FieldRunner *on[9];
     /* 013C */ FieldFielder *cover[5];
-    /* 0150 */ u8 unk150;
+    /* 0150 */ u8 bases;
     /* 0151 */ u8 unk151;
     /* 0152 */ u8 unk152;
     /* 0153 */ u8 unk153;
@@ -311,9 +324,11 @@ typedef struct FieldPlay {
     /* 015C */ f32 unk15C;
     u8 pad160[0x4];
     /* 0164 */ u16 unk164;
-    u8 pad166[0x12];
-    /* 0178 */ f32 unk178;
-    /* 017C */ f32 unk17C;
+    u8 pad166[0xA];
+    /* 0170 */ f32 cutX;
+    /* 0174 */ f32 cutZ;
+    /* 0178 */ f32 farX;
+    /* 017C */ f32 farZ;
     u8 pad180[0x8];
     /* 0188 */ f32 fallToBase[5];
     /* 019C */ f32 toBase[5];
@@ -327,13 +342,13 @@ typedef struct FieldPlay {
     /* 01BE */ u8 errorNumber;
     u8 pad1BF[0x4];
     /* 01C3 */ u8 unk1C3;
-    /* 01C4 */ u8 unk1C4;
+    /* 01C4 */ u8 hurry;
     /* 01C5 */ u8 unk1C5;
     /* 01C6 */ u8 unk1C6;
     /* 01C7 */ u8 unk1C7;
     u8 pad1C8[0x4];
     /* 01CC */ u32 throwCount;
-    /* 01D0 */ u8 unk1D0;
+    /* 01D0 */ u8 slow;
     u8 pad1D1[0x3];
     /* 01D4 */ u32 unk1D4;
     u8 pad1D8[0x1];

@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/match/field/types.h"
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
@@ -267,10 +268,10 @@ extern "C" f32 Vec_GetLength(const FieldVec372358 &);
 #pragma cplusplus reset
 /* A fielder, the play and the match, as this file sees them. */
 /* A moving point that is tested against the walls of the stadium. */
-#define PLAY_35AFDC ((Play_35AFDC *)gField)
-#define PLAY_VIEW_35AFDC ((const Play_35AFDC *)gField) /* only to look */
-#define MAN_VIEW_35AFDC ((const Fielder_35AFDC *)gCurrentFielder)
-#define MAN_35AFDC ((Fielder_35AFDC *)gCurrentFielder)
+#define PLAY_35AFDC ((FieldPlay *)gField)
+#define PLAY_VIEW_35AFDC ((const FieldPlay *)gField) /* only to look */
+#define MAN_VIEW_35AFDC ((const FieldFielder *)gCurrentFielder)
+#define MAN_35AFDC ((FieldFielder *)gCurrentFielder)
 #define MATCH_35AFDC ((Match_35AFDC *)gMatch)
 #define MOVER_35AFDC ((Mover_35AFDC *)gFielderProbe)
 extern u8 Fielder_CanReachInDive(u8);
@@ -347,7 +348,7 @@ void Fielder_UpdateChase(void) {
     case 2:
         if (canCatchFly_35AFDC()) {
             Fielder_CatchInDive();
-            if (PLAY_35AFDC->bounces == 0 && PLAY_35AFDC->unk1D0 != 0 && gReplay != 0) {
+            if (PLAY_35AFDC->bounces == 0 && PLAY_35AFDC->slow != 0 && gReplay != 0) {
                 Replay_SetReason(gReplay, 8);
             }
         } else {
@@ -517,7 +518,7 @@ void Fielder_UpdateChase(void) {
 extern void Math_SetVectorLength(f32, f32, f32, f32 *, f32 *);
 /* Tests the step of a fielder against the walls and leaves him where he can stand. */
 static inline void moveInField_35B9D0(s32 i) {
-    Fielder_35AFDC *man = &PLAY_35AFDC->fielder[i];
+    FieldFielder *man = &PLAY_35AFDC->fielder[i];
 
     MOVER_35AFDC->x = PLAY_35AFDC->fielder[i].oldX;
     MOVER_35AFDC->z = PLAY_35AFDC->fielder[i].oldZ;
@@ -665,7 +666,7 @@ void Fielder_StartDive(void) {
         if (MAN_35AFDC->catching == 0) {
             if (PLAY_35AFDC->ballY > 2.0f) {
                 MAN_35AFDC->y = 0.903f;
-            } else if (PLAY_35AFDC->unk320B == 2 || M2C_FIELD(gAtBat, s16 *, 0x3767E) < 10) {
+            } else if (PLAY_35AFDC->mode == 2 || M2C_FIELD(gAtBat, s16 *, 0x3767E) < 10) {
                 MAN_35AFDC->y = 0.403f;
             } else {
                 MAN_35AFDC->y = 0.703f;
@@ -724,7 +725,7 @@ static inline f32 size_35C3A4(f32 v) {
 }
 /* Notes who waits under a fly and calls the infield fly rule when it applies. */
 void Umpire_JudgeInfieldFly(void) {
-    if (PLAY_35AFDC->unk5A != 0 || PLAY_35AFDC->unk3C != 0) {
+    if (PLAY_35AFDC->infieldFly != 0 || PLAY_35AFDC->unk3C != 0) {
         return;
     }
     if (MATCH_35AFDC->play != 0) {
@@ -739,7 +740,7 @@ void Umpire_JudgeInfieldFly(void) {
     if (Fielder_IsBehindLanding(PLAY_35AFDC->now)) {
         PLAY_35AFDC->unk3C = MAN_35AFDC->number;
     }
-    if (PLAY_35AFDC->unk150 != 0 || PLAY_35AFDC->unk153 == 0) {
+    if (PLAY_35AFDC->bases != 0 || PLAY_35AFDC->unk153 == 0) {
         return;
     }
     if (PLAY_35AFDC->ballVy < 0.0f && PLAY_35AFDC->ballY < 3.0f) {
@@ -768,7 +769,7 @@ void Umpire_JudgeInfieldFly(void) {
         CommentaryTask_ClearBigMoment(CommentaryTask_Get());
     }
     Sound_PlayEffect(Engine_GetSound(), 0x202C);
-    PLAY_35AFDC->unk5A = 1;
+    PLAY_35AFDC->infieldFly = 1;
     Umpire_ShowCallText(12);
     if (PLAY_35AFDC->unk3C == 0) {
         PLAY_35AFDC->unk3C = PLAY_35AFDC->unk48;
@@ -786,18 +787,18 @@ void Umpire_JudgeInfieldFly(void) {
 extern "C" void Fielder_ChooseCatchKind(void) {
     MAN_35AFDC->buttons &= ~0x107800;
     FieldVec372358 target(PLAY_35AFDC->ballX, 0.0f, PLAY_35AFDC->ballZ, 1.0f);
-    FieldVec372358 current(PLAY_35AFDC->pathX[0], 0.0f, PLAY_35AFDC->pathZ[0], 1.0f);
+    FieldVec372358 current(PLAY_35AFDC->pathX[31], 0.0f, PLAY_35AFDC->pathZ[31], 1.0f);
     FieldVec372358 diff = Vec_Subtract(current, target);
     FieldVec372358 start(MAN_35AFDC->x, 0.0f, MAN_35AFDC->z, 1.0f);
     FieldVec372358 hit(0.0f, 1.0f);
     Line_FindNearestPoint(&hit, &start, &target, &diff);
     f32 length = Vec_GetLength(Vec_Subtract(hit, start));
 
-    if (PLAY_35AFDC->unk3180 > 2.0f) {
+    if (PLAY_35AFDC->pathY[9] > 2.0f) {
         MAN_35AFDC->buttons |= 0x1000;
     } else if (length < 2.0f) {
         MAN_35AFDC->buttons |= 0x4000;
-    } else if (PLAY_35AFDC->unk3180 < 1.0f && length > 2.0f) {
+    } else if (PLAY_35AFDC->pathY[9] < 1.0f && length > 2.0f) {
         MAN_35AFDC->buttons |= 0x800;
     } else {
         MAN_35AFDC->buttons |= 0x2000;
@@ -817,7 +818,7 @@ extern u8 Fielder_IsUnderFly(u8);
 /* The buttons of the catch: call for it, dive, slide or jump. Returns 1 when the fielder does something. */
 s32 Fielder_HandleCatchButtons(void) {
     if (PLAY_35AFDC->thrown == 0) {
-        if (PLAY_35AFDC->bounces == 0 && PLAY_35AFDC->unk5A == 0 && PLAY_35AFDC->unk3C == 0 && PLAY_35AFDC->unk3200 == 0) {
+        if (PLAY_35AFDC->bounces == 0 && PLAY_35AFDC->infieldFly == 0 && PLAY_35AFDC->unk3C == 0 && PLAY_35AFDC->outOfField == 0) {
             if (CommentaryTask_Get() != 0) {
                 CommentaryTask_UpdateFlyChase(CommentaryTask_Get());
                 fn_1_26E938(CommentaryTask_Get());
@@ -835,7 +836,7 @@ s32 Fielder_HandleCatchButtons(void) {
                 Fielder_PressCatchButton();
                 return 1;
             }
-            if ((MAN_35AFDC->buttons & 0x1000) && PLAY_35AFDC->unk320B != 2) {
+            if ((MAN_35AFDC->buttons & 0x1000) && PLAY_35AFDC->mode != 2) {
                 Fielder_PressCatchButton();
                 return 1;
             }
@@ -847,7 +848,7 @@ s32 Fielder_HandleCatchButtons(void) {
                     Fielder_StartDive();
                     return 1;
                 }
-                if (MAN_35AFDC->push < 40 && PLAY_35AFDC->unk320B != 2) {
+                if (MAN_35AFDC->push < 40 && PLAY_35AFDC->mode != 2) {
                     Fielder_PressCatchButton();
                     return 1;
                 }
@@ -875,10 +876,10 @@ s32 Fielder_HandleCatchButtons(void) {
 u8 Fielder_IsThrowClose(u8);
 /* A fielder who was not going for the ball takes a throw at his base or a hit that passes by him. */
 s32 Fielder_TryReceiveBall(void) {
-    if (((Fielder_35AFDC *)gCurrentFielder)->base >= 0) {
-        if ((((Fielder_35AFDC *)gCurrentFielder)->base == 0 ||
-             Fielder_IsThrowClose(((Play_35AFDC *)gField)->now) != 0) &&
-            ((Play_35AFDC *)gField)->unk3205 == ((Fielder_35AFDC *)gCurrentFielder)->base &&
+    if (((FieldFielder *)gCurrentFielder)->base >= 0) {
+        if ((((FieldFielder *)gCurrentFielder)->base == 0 ||
+             Fielder_IsThrowClose(((FieldPlay *)gField)->now) != 0) &&
+            ((FieldPlay *)gField)->throwTarget == ((FieldFielder *)gCurrentFielder)->base &&
             Defense_IsThrowOnWay() != 0) {
             M2C_FIELD(gCurrentFielder, s16 *, 0x4A) = 0;
             Fielder_StartReceiveThrow();
@@ -886,8 +887,8 @@ s32 Fielder_TryReceiveBall(void) {
         }
     } else {
         Fielder_CheckBaseArrival();
-        if (((Play_35AFDC *)gField)->thrown == 0 &&
-            Fielder_CanReachBall(((Play_35AFDC *)gField)->now) != 0) {
+        if (((FieldPlay *)gField)->thrown == 0 &&
+            Fielder_CanReachBall(((FieldPlay *)gField)->now) != 0) {
             M2C_FIELD(gCurrentFielder, s16 *, 0x4A) = 0;
             Fielder_TryCatchBall();
             return 1;
@@ -938,7 +939,7 @@ void Fielder_SetRunMotion(s32 kind, s16 turn) {
     fn_1_3F137C(PLAY_35AFDC->now);
     Math_GetVectorCosine(MAN_35AFDC->x, MAN_35AFDC->z, PLAY_35AFDC->ballX, PLAY_35AFDC->ballZ);
     if (kind >= 3 && kind <= 5 && PLAY_35AFDC->bounces == 0 && PLAY_35AFDC->thrown == 0 && MAN_35AFDC->landingGap < 3.5f
-        && PLAY_35AFDC->unk31FF == 0 && PLAY_35AFDC->unk3200 == 0 && PLAY_35AFDC->chosen == PLAY_35AFDC->now + 1
+        && PLAY_35AFDC->hitFence == 0 && PLAY_35AFDC->outOfField == 0 && PLAY_35AFDC->chosen == PLAY_35AFDC->now + 1
         && PLAY_35AFDC->fielder[PLAY_35AFDC->now].unkF0 > 16
         && (PLAY_35AFDC->time + 30 <= MATCH_35AFDC->unk39E || MAN_35AFDC->unkF2 == 1)) {
         MAN_35AFDC->unkF2 = 1;
@@ -952,8 +953,8 @@ void Fielder_SetRunMotion(s32 kind, s16 turn) {
         return;
     }
     if (kind >= 3 && kind <= 5 && Play_IsWithinFrames(120) && PLAY_35AFDC->bounces != 0 && PLAY_35AFDC->thrown == 0
-        && PLAY_35AFDC->chosen == PLAY_35AFDC->now + 1 && PLAY_35AFDC->unk31FF == 0 && MAN_35AFDC->z < PLAY_35AFDC->ballZ
-        && MAN_35AFDC->unkEE < 30 && ballOffLine_35CA54() < 5 && ballOffLine_35CA54() > 1 && PLAY_35AFDC->unk3200 == 0) {
+        && PLAY_35AFDC->chosen == PLAY_35AFDC->now + 1 && PLAY_35AFDC->hitFence == 0 && MAN_35AFDC->z < PLAY_35AFDC->ballZ
+        && MAN_35AFDC->unkEE < 30 && ballOffLine_35CA54() < 5 && ballOffLine_35CA54() > 1 && PLAY_35AFDC->outOfField == 0) {
         MAN_35AFDC->unkF2 = 0;
         MAN_35AFDC->way = MAN_35AFDC->goal;
         Fielder_SetSpeedToGoal(PLAY_35AFDC->now);
@@ -1075,7 +1076,7 @@ void Fielder_UpdateRun(void) {
     if (MAN_35AFDC->push < 40) {
         MAN_35AFDC->runTime = 0;
         Fielder_StandStill();
-        if (Fielder_IsWallAhead(PLAY_35AFDC->now) && PLAY_35AFDC->unk3200 == 0 && PLAY_35AFDC->bounces == 0
+        if (Fielder_IsWallAhead(PLAY_35AFDC->now) && PLAY_35AFDC->outOfField == 0 && PLAY_35AFDC->bounces == 0
             && MAN_35AFDC->landingGap < 5.0f && PLAY_35AFDC->chosen == MAN_35AFDC->number) {
             Fielder_AimAwayFromHome(PLAY_35AFDC->now);
             Fielder_PlayFaceWallMotion(PLAY_35AFDC->now);
@@ -1119,7 +1120,7 @@ void Fielder_UpdateRun(void) {
 extern u8 Fielder_GetStickEighth(u8);
 /* The fielder waits next to the wall for the button. */
 void Fielder_WaitAtWall(void) {
-    Fielder_35AFDC *man = &PLAY_35AFDC->fielder[PLAY_VIEW_35AFDC->now];
+    FieldFielder *man = &PLAY_35AFDC->fielder[PLAY_VIEW_35AFDC->now];
 
     if (man->number != PLAY_35AFDC->chosen) {
         man->runTime = 0;
@@ -1142,10 +1143,10 @@ void Fielder_WaitAtWall(void) {
 
 /* Remembers the base the player asked for before the fielder can throw. */
 void Fielder_QueueThrow(void) {
-    if (((Fielder_35AFDC *)gCurrentFielder)->number == ((Play_35AFDC *)gField)->holder
-        && ((Play_35AFDC *)gField)->throwTo < 0 && (u8)Fielder_IsThrowOrdered()) {
+    if (((FieldFielder *)gCurrentFielder)->number == ((FieldPlay *)gField)->holder
+        && ((FieldPlay *)gField)->throwTo < 0 && (u8)Fielder_IsThrowOrdered()) {
         u8 r = Fielder_GetOrderedBase();
-        if (r != 0 || ((Fielder_35AFDC *)gCurrentFielder)->number >= 7) {
+        if (r != 0 || ((FieldFielder *)gCurrentFielder)->number >= 7) {
             M2C_FIELD(gField, u8 *, 0x3207) = r;
         }
     }
@@ -1376,8 +1377,8 @@ static inline void hitWall_35DD9C(s32 i, f32 vx, f32 vz) {
         length_35DD9C(vx, vz);
     }
 }
-static inline void moveOn_35DD9C(s32 i, const Fielder_35AFDC *from) {
-    Fielder_35AFDC *man = &PLAY_35AFDC->fielder[i];
+static inline void moveOn_35DD9C(s32 i, const FieldFielder *from) {
+    FieldFielder *man = &PLAY_35AFDC->fielder[i];
 
     MOVER_35AFDC->x = PLAY_35AFDC->fielder[i].oldX;
     MOVER_35AFDC->z = PLAY_35AFDC->fielder[i].oldZ;
@@ -1392,7 +1393,7 @@ static inline void moveOn_35DD9C(s32 i, const Fielder_35AFDC *from) {
 }
 /* Moves a fielder one step and stops him at the walls. */
 void Fielder_Move(s32 i) {
-    const Fielder_35AFDC *from;
+    const FieldFielder *from;
 
     if (MATCH_35AFDC->play == 10) {
         moveFree_35DD9C(PLAY_35AFDC->now, 1.0f);
@@ -1426,7 +1427,7 @@ void Fielder_Move(s32 i) {
 #pragma opt_propagation off
 /* Tests the step of a fielder against the walls. */
 void Fielder_TestWallAhead(s32 i) {
-    Fielder_35AFDC *man = &PLAY_35AFDC->fielder[i];
+    FieldFielder *man = &PLAY_35AFDC->fielder[i];
 
     MOVER_35AFDC->x = man->oldX;
     MOVER_35AFDC->z = man->oldZ;

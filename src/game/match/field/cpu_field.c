@@ -740,7 +740,7 @@ static inline s32 far371B08(f32 distance) {
 
 /* Tells whether the fielder with the ball is far from the place where the runner is trapped. */
 u8 CpuField_IsFarFromRundown(u8 arg0) {
-    if (M2C_FIELD(gField, s8 *, 0x24) != 0) {
+    if (((FieldPlay *)gField)->thrownTo != 0) {
         return 1;
     }
     return !far371B08(Math_GetDistance(
@@ -1022,7 +1022,7 @@ extern void CpuField_GoForBall(void);
 void CpuField_UpdateChase(void) {
     switch (((FieldFielder *)gCurrentFielder)->step) {
     case 0:
-        if (((FieldPlay *)gField)->unk50 != 0 && ((FieldPlay *)gField)->thrown == 0
+        if (((FieldPlay *)gField)->fly != 0 && ((FieldPlay *)gField)->thrown == 0
             && ((FieldPlay *)gField)->bounces == 0 && M2C_FIELD(gMatch, u8 *, 0x6D1) < 2) {
             switch (M2C_FIELD(gMatch, u8 *, 0x6D1)) {
             case 0:
@@ -1666,25 +1666,9 @@ void fn_1_374C6C(void) {}
 
 void fn_1_374C70(void) {
 }
-typedef struct Runner374C74 {
-    u8 state;
-    u8 pad01[3];
-    f32 x, z;
-    u8 pad0C[0x21];
-    u8 nextBase;
-    s8 from;
-    u8 pad2F;
-    s8 forceDir;
-    u8 pad31;
-    s16 flags;
-    u8 pad34[8];
-    f32 distFromBase;
-    f32 ratioBack, ratioNext;
-    u8 pad48[0x64];
-} Runner374C74;
 typedef struct Field374C74 {
     u8 pad0000[0x2230];
-    Runner374C74 runner[5];
+    FieldRunner runner[5];
 } Field374C74;
 #define RUNNER374C74(i) (((Field374C74 *)gField)->runner[i])
 
@@ -1701,28 +1685,28 @@ u8 CpuField_PickThrowBase(void) {
         u8 count = 0;
         u8 last;
         for (i = 3; i != 0; i--) {
-            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).nextBase);
+            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).next);
             if (RUNNER374C74(i).forceDir) {
                 count++;
                 last = i;
                 if (RUNNER374C74(i).ratioBack < time[(u8)step]) {
-                    return RUNNER374C74(i).nextBase;
+                    return RUNNER374C74(i).next;
                 }
             }
         }
         if (count == 1) {
-            return RUNNER374C74(last).nextBase;
+            return RUNNER374C74(last).next;
         }
         return 0;
     }
     if (FIELD_BALL(u8, 0x3B) == 4) {
         for (i = 3; i < 4; i--) {
-            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).nextBase);
+            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).next);
             if (RUNNER374C74(i).forceDir && RUNNER374C74(i).ratioNext < 0.85f * time[(u8)step]) {
-                return RUNNER374C74(i).nextBase;
+                return RUNNER374C74(i).next;
             }
         }
-        step = Ball_GetBaseDistanceLevel(RUNNER374C74(0).nextBase);
+        step = Ball_GetBaseDistanceLevel(RUNNER374C74(0).next);
         if (RUNNER374C74(0).forceDir && RUNNER374C74(0).ratioNext < 1.15f * time[(u8)step]) {
             return 1;
         }
@@ -1747,20 +1731,20 @@ u8 CpuField_PickThrowBase(void) {
         }
         for (j = 4; j >= 1; j--) {
             if (RUNNER374C74(j).forceDir) {
-                step = Ball_GetBaseDistanceLevel(RUNNER374C74(j).nextBase);
+                step = Ball_GetBaseDistanceLevel(RUNNER374C74(j).next);
                 if (RUNNER374C74(j).forceDir && RUNNER374C74(j).ratioNext < lbl_1_data_1275C8[0] * time[(u8)step]) {
-                    return RUNNER374C74(j).nextBase;
+                    return RUNNER374C74(j).next;
                 }
             }
         }
         for (i = first; i < 4; i--) {
-            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).nextBase);
+            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).next);
             if (RUNNER374C74(i).forceDir && RUNNER374C74(i).ratioNext < time[(u8)step]) {
-                return RUNNER374C74(i).nextBase;
+                return RUNNER374C74(i).next;
             }
         }
         if (Bases_AreEmpty()) {
-            step = Ball_GetBaseDistanceLevel(RUNNER374C74(0).nextBase);
+            step = Ball_GetBaseDistanceLevel(RUNNER374C74(0).next);
             if (RUNNER374C74(0).forceDir && RUNNER374C74(0).ratioNext < 1.3f * time[(u8)step]) {
                 return 1;
             }
@@ -1768,45 +1752,45 @@ u8 CpuField_PickThrowBase(void) {
         break;
     }
     case 1:
-        step = Ball_GetBaseDistanceLevel(RUNNER374C74(1).nextBase);
+        step = Ball_GetBaseDistanceLevel(RUNNER374C74(1).next);
         if (RUNNER374C74(1).forceDir && RUNNER374C74(1).ratioNext < time[(u8)step]) {
-            return RUNNER374C74(1).nextBase;
+            return RUNNER374C74(1).next;
         }
         for (i = 3; i < 4; i--) {
-            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).nextBase);
+            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).next);
             if (RUNNER374C74(i).forceDir && RUNNER374C74(i).ratioNext < 0.8f * time[(u8)step]) {
-                return RUNNER374C74(i).nextBase;
+                return RUNNER374C74(i).next;
             }
         }
         for (i = 1; i < 4; i--) {
-            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).nextBase);
+            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).next);
             if (RUNNER374C74(i).forceDir && RUNNER374C74(i).ratioNext < time[(u8)step]) {
-                return RUNNER374C74(i).nextBase;
+                return RUNNER374C74(i).next;
             }
         }
-        step = Ball_GetBaseDistanceLevel(RUNNER374C74(0).nextBase);
+        step = Ball_GetBaseDistanceLevel(RUNNER374C74(0).next);
         if (RUNNER374C74(0).forceDir && RUNNER374C74(0).ratioNext < 1.15f * time[(u8)step]) {
             return 1;
         }
         break;
     default:
-        step = Ball_GetBaseDistanceLevel(RUNNER374C74(0).nextBase);
+        step = Ball_GetBaseDistanceLevel(RUNNER374C74(0).next);
         if (RUNNER374C74(0).forceDir && RUNNER374C74(0).ratioNext < time[(u8)step]) {
-            return RUNNER374C74(0).nextBase;
+            return RUNNER374C74(0).next;
         }
         for (i = 3; i < 4; i--) {
-            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).nextBase);
+            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).next);
             if (RUNNER374C74(i).forceDir && RUNNER374C74(i).ratioNext < 0.8f * time[(u8)step]) {
-                return RUNNER374C74(i).nextBase;
+                return RUNNER374C74(i).next;
             }
         }
         for (i = 3; i < 4; i--) {
-            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).nextBase);
+            step = Ball_GetBaseDistanceLevel(RUNNER374C74(i).next);
             if (RUNNER374C74(i).forceDir && RUNNER374C74(i).ratioNext < time[(u8)step]) {
-                return RUNNER374C74(i).nextBase;
+                return RUNNER374C74(i).next;
             }
         }
-        step = Ball_GetBaseDistanceLevel(RUNNER374C74(0).nextBase);
+        step = Ball_GetBaseDistanceLevel(RUNNER374C74(0).next);
         if (RUNNER374C74(0).forceDir && RUNNER374C74(0).ratioNext < 1.4f * time[(u8)step]) {
             return 1;
         }
@@ -1822,7 +1806,7 @@ s8 CpuField_FindBeatableRunner(void) {
     u8 half;
     s32 i;
     for (i = 3; i >= 0; i--) {
-        Runner374C74 *p = &RUNNER374C74(i);
+        FieldRunner *p = &RUNNER374C74(i);
         s8 from = p->from;
         if (from >= 0 && p->flags < 0 && (from & 1) && p->forceDir == 0) {
             s32 step;
@@ -2018,7 +2002,7 @@ static inline s8 turn375544(u8 way, u8 facing) {
 
 /* whether the runner on third matters now: 1 when he is on his way */
 static inline s32 thirdRuns375544(void) {
-    Runner374C74 *third = FIELD_STATE(Runner374C74 *, 0x134);
+    FieldRunner *third = FIELD_STATE(FieldRunner *, 0x134);
     if (third && runCounts375544()) {
         if (third->forceDir == -1) {
             return 0;
@@ -2159,7 +2143,7 @@ void CpuField_DecideInfieldPlay(void) {
         if (stopped < 0) {
             Field374C74 *state = (Field374C74 *)gField;
             if (state->runner[off].forceDir) {
-                base = state->runner[off].nextBase;
+                base = state->runner[off].next;
                 if (turnTo375544(base) == 4) {
                     CpuField_ThrowOrRunToBase(base);
                     return;
@@ -2198,7 +2182,7 @@ static inline u8 lastTaken375E90(void) {
     return 0;
 }
 
-static inline s32 slow375E90(Runner374C74 *runner) {
+static inline s32 slow375E90(FieldRunner *runner) {
     const f32 slow = 10.2f;
     if (runner->distFromBase < slow) {
         return 1;
@@ -2209,7 +2193,7 @@ static inline s32 slow375E90(Runner374C74 *runner) {
 /* Decides where the computer throws when a runner steals. */
 void CpuField_DecideStealPlay(void) {
     if (FIELD_CTRL(u8, 0xE) == 1 && FIELD_CTRL(u8, 0xC) == 0 && lastTaken375E90() == 3) {
-        if (slow375E90(FIELD_STATE(Runner374C74 *, 0x124))) {
+        if (slow375E90(FIELD_STATE(FieldRunner *, 0x124))) {
             CpuField_ThrowOrRunToBase(1);
         } else {
             CpuField_ThrowOrRunToBase(2);
@@ -2363,30 +2347,30 @@ void CpuField_DecideOutfieldThrow(void) {
         }
         for (i = 3; i != 0; i--) {
             if (RUNNER374C74(i).forceDir == -1 && RUNNER374C74(i).ratioBack < 2.9f) {
-                SteerButton370428(RUNNER374C74(i).nextBase);
+                SteerButton370428(RUNNER374C74(i).next);
                 return;
             }
         }
         for (i = 3; i != 0; i--) {
             if (RUNNER374C74(i).forceDir == -1 && RUNNER374C74(i).ratioBack < 3.3f) {
-                SteerButton370428(RUNNER374C74(i).nextBase);
+                SteerButton370428(RUNNER374C74(i).next);
                 return;
             }
         }
         for (i = 3; i != 0; i--) {
             if (RUNNER374C74(i).forceDir == -1 && RUNNER374C74(i).ratioBack < 4.5f) {
-                SteerButton370428(RUNNER374C74(i).nextBase);
+                SteerButton370428(RUNNER374C74(i).next);
                 return;
             }
         }
         CpuField_ThrowFromOutfield(0);
         return;
     }
-    if (FIELD_STATE(Runner374C74 *, 0x134) && FIELD_STATE(Runner374C74 *, 0x134)->ratioNext < 3.5f) {
+    if (FIELD_STATE(FieldRunner *, 0x134) && FIELD_STATE(FieldRunner *, 0x134)->ratioNext < 3.5f) {
         CpuField_ThrowFromOutfield(4);
         return;
     }
-    if (FIELD_STATE(Runner374C74 *, 0x130) && FIELD_STATE(Runner374C74 *, 0x130)->ratioNext > 3.1f) {
+    if (FIELD_STATE(FieldRunner *, 0x130) && FIELD_STATE(FieldRunner *, 0x130)->ratioNext > 3.1f) {
         CpuField_ThrowFromOutfield(4);
         return;
     }

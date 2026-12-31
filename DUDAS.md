@@ -1006,3 +1006,7 @@ Lo que quedó sin nombre o con un nombre poco seguro. Los nombres de funciones s
 - FieldPlay +305C, +30DC, +315C: `pathX`/`pathZ`/`pathY` o `aheadX`/`aheadZ`/`aheadY` (ball.c). +31DC: `pathTime` o `aheadBounces` (ball.c).
 - FieldRunner +3C: `distFromBase` o `stride` (fielder_plan.c). +30: `forceDir` u `out` (fielder_plan.c).
 - FieldFielder +48: `timer` o `delay`. +4C/+50: `baseX`/`baseZ` o `toX`/`toZ` (fielder_plan.c).
+- FieldPlay +1CC: `throwCount` (ball.c) u `outs` (fielder_plan.c); hay comparaciones con y sin signo.
+- FieldPlay +24: `thrownTo` (ball.c) o `leadPlace` (fielder_plan.c).
+- fielder_plan.c llamaba distinto a la tenencia de la pelota: +3201 `thrown`, +3202 `caught`, +3208 `thrower`, +3209 `holder`; quedó como en los demás archivos: `held`, `thrown`, `holder`, `lastHolder`.
+- fielder_chase.c leía `pathX[0]` en +30D8 y `pathZ[0]` en +3158: es el último punto de la trayectoria (`pathX[31]`, `pathZ[31]`).
