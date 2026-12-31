@@ -1,5 +1,6 @@
 /* Fielders and runners during a play: where they look, turn and move, and distance checks. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/match/field/types.h"
 #include "game/match/field/play.h"
@@ -13,32 +14,6 @@
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma function_align 4
-struct Match {
-    u8 pad0[2];
-    /* 002 */ u8 unk2, unk3;
-    u8 pad4[0x18 - 4];
-    /* 018 */ u8 side;
-    u8 pad19[0x3B - 0x19];
-    /* 03B */ u8 play;
-    u8 pad3C[0xB0 - 0x3C];
-    /* 0B0 */ Spot path[43];
-    u8 pad360[4];
-    /* 364 */ f32 firstX, firstZ;
-    /* 36C */ f32 fallX, fallZ;
-    /* 374 */ f32 unk374, unk378;
-    /* 37C */ f32 unk37C, unk380;
-    /* 384 */ f32 unk384, unk388;
-    u8 pad38C[8];
-    /* 394 */ f32 wallX, wallZ;
-    u8 pad39C[2];
-    /* 39E */ u16 unk39E, unk3A0, unk3A2;
-    u8 pad3A4[0x3C8 - 0x3A4];
-    /* 3C8 */ u8 unk3C8;
-    u8 pad3C9[0x6C5 - 0x3C9];
-    /* 6C5 */ u8 unk6C5;
-    u8 pad6C6[8];
-    /* 6CE */ u8 unk6CE;
-};
 struct Vec {
     f32 x __attribute__((aligned(16)));
     f32 y, z, w;
@@ -47,7 +22,7 @@ struct Vec {
 };
 #define STICK(at) (*(s16 *)(gAtBat + (at)))
 extern "C" {
-extern Match *gMatch;
+extern MatchState *gMatch;
 extern FieldPlay *gField;
 extern FieldFielder *gCurrentFielder;
 extern FieldRunner *gCurrentRunner;
@@ -631,7 +606,7 @@ void Runner_GlanceAtBall(void) {
         run->tilt = 0;
         run->tiltTo = 0;
         run->look = 180;
-    } else if ((field->time < 60 || (field->time < match->unk3A0 + 45 && field->unk48 >= 7)) && match->play != 1) {
+    } else if ((field->time < 60 || (field->time < match->fallFrame + 45 && field->unk48 >= 7)) && match->play != 1) {
         followBall(field->nowRunner);
     } else {
         run->tiltTo = 0;
@@ -725,11 +700,11 @@ void Fielder_WatchBatter(void) {
 /* The fielder follows the ball with the eyes, or glances at where it will fall. */
 void Fielder_WatchBall(void) {
     FieldFielder *m;
-    Match *game;
+    MatchState *game;
     man->tiltTo = 0;
     m = man;
     if (m->state == 1 && !field->firstTouch && field->now + 1 == field->chosen &&
-        field->time + 30 < (game = match)->unk39E && (field->time & 0x20) &&
+        field->time + 30 < (game = match)->lowFrame && (field->time & 0x20) &&
         !(span(m->x, m->z, game->firstX, game->firstZ) < 3.0f)) {
         f32 toX;
         f32 toZ;
@@ -928,7 +903,7 @@ void Defense_CheckNearestToBall(u8 i) {
     if (f->bounces) {
         gap = span(field->fielder[i].x, field->fielder[i].z, field->ballX, field->ballZ);
     } else {
-        Match *game = match;
+        MatchState *game = match;
         if (game->play == 0) {
             gap = f->ballY < 3.0f ? span(field->fielder[i].x, field->fielder[i].z, field->ballX, field->ballZ) : span(field->fielder[i].x, field->fielder[i].z, game->fallX, game->fallZ);
         } else if (game->play == 4) {
@@ -959,7 +934,7 @@ void Defense_UpdateControlledFielder(void) {
         }
         if (!shown || field->unk2FE4 == field->chosen || match->unk6C5) {
             Defense_HideCursor();
-        } else if (!(gGameState + (match->unk2 ^ match->unk3 ^ 1))[0x2B8]) {
+        } else if (!(gGameState + (match->bottom ^ match->unk3 ^ 1))[0x2B8]) {
             Defense_HideCursor();
         } else {
             Defense_ShowCursor((void *)field->chosen);
@@ -1124,7 +1099,7 @@ void Defense_PickControlledFielder(void) {
             field->pushed = 0;
         }
         late = 0;
-        if (field->chosen < 7 && match->unk3A2 - match->unk3A0 > 90) {
+        if (field->chosen < 7 && match->secondFallFrame - match->fallFrame > 90) {
             late = 1;
         }
         off = 0;
@@ -1139,7 +1114,7 @@ void Defense_PickControlledFielder(void) {
             f32 stick;
             f32 turn;
             if (late) {
-                target = Vec(match->unk374, 0.0f, match->unk378);
+                target = Vec(match->secondFallX, 0.0f, match->secondFallZ);
             } else if (field->fly) {
                 if (!field->bounces) {
                     target = Vec(match->fallX, 0.0f, match->fallZ);
@@ -1260,8 +1235,8 @@ void Defense_PickControlledFielder(void) {
         best = field->near->landingGap;
         number = field->chosen;
         f32 fall = toFall(number);
-        f32 second = span(field->fielder[number - 1].x, field->fielder[number - 1].z, match->unk37C, match->unk380);
-        f32 third = span(field->fielder[number - 1].x, field->fielder[number - 1].z, match->unk384, match->unk388);
+        f32 second = span(field->fielder[number - 1].x, field->fielder[number - 1].z, match->below2mX, match->below2mZ);
+        f32 third = span(field->fielder[number - 1].x, field->fielder[number - 1].z, match->below3mX, match->below3mZ);
         if (best > fall || best > second || best > third) {
             return;
         }
@@ -2399,7 +2374,7 @@ u8 Fielder_FindLowBallFrame(u8 i, f32 reach) {
     FieldFielder *m;
     u8 n;
     f32 z;
-    Match *game;
+    MatchState *game;
     f = field;
     if (f->firstTouch || f->time > 180) {
         return 0;
@@ -2431,7 +2406,7 @@ u8 Fielder_FindLowBallFrame(u8 i, f32 reach) {
 
 /* Finds when the ball will pass near a fielder, at any height. */
 u8 Fielder_FindBallPassFrame(u8 i, f32 reach) {
-    Match *game;
+    MatchState *game;
     FieldPlay *f;
     f32 x;
     s32 end;
@@ -2463,7 +2438,7 @@ u8 Fielder_FindBallPassFrame(u8 i, f32 reach) {
 
 /* Tells whether a fielder is in the right place under a fly ball. */
 s32 Fielder_IsUnderFly(s32 i) {
-    Match *game = match;
+    MatchState *game = match;
     FieldFielder *m = &field->fielder[i];
     if (span(m->x, m->z, game->firstX, game->firstZ) < 1.1f) {
         return 1;

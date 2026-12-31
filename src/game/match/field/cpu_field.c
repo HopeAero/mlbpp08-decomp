@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/field/types.h"
@@ -437,7 +438,7 @@ u8 CpuField_RollDive(void) {
 #pragma fp_contract reset
 /* Decides by luck whether the computer jumps for a ball that passes over an infielder. */
 s32 CpuField_RollJump(void) {
-    switch (M2C_FIELD(gMatch, u8 *, 0x6D1)) {
+    switch (((MatchState *)gMatch)->level) {
     case 0:
         return 0;
     case 1:
@@ -719,7 +720,7 @@ u8 CpuField_FeedRundownHelper(void) {
 
 /* The computer chases the trapped runner and, at the higher levels, fakes a throw now and then. */
 void CpuField_ChaseWithFakes(void) {
-    if (M2C_FIELD(gMatch, u8 *, 0x6D1) < 2 || (((FieldPlay *)gField)->time & 0x3F) != 0) {
+    if (((MatchState *)gMatch)->level < 2 || (((FieldPlay *)gField)->time & 0x3F) != 0) {
         u8 *p = gField;
         u8 *q = p + p[0x31FC] * 0x150;
         f32 y = *(f32 *)(*(u8 **)(p + 0x40) + 0x8);
@@ -1023,8 +1024,8 @@ void CpuField_UpdateChase(void) {
     switch (((FieldFielder *)gCurrentFielder)->step) {
     case 0:
         if (((FieldPlay *)gField)->fly != 0 && ((FieldPlay *)gField)->thrown == 0
-            && ((FieldPlay *)gField)->bounces == 0 && M2C_FIELD(gMatch, u8 *, 0x6D1) < 2) {
-            switch (M2C_FIELD(gMatch, u8 *, 0x6D1)) {
+            && ((FieldPlay *)gField)->bounces == 0 && ((MatchState *)gMatch)->level < 2) {
+            switch (((MatchState *)gMatch)->level) {
             case 0:
                 if ((u32)Rand_Get() % 128 == 0) {
                     u8 *p = gField;
@@ -1289,18 +1290,18 @@ extern "C" void CpuField_GoForBall(void) {
                 s32 sample = frame / 6;
                 s32 next = sample + 1;
                 if (next >= 246) next = 245;
-                f32 height = M2C_FIELD((u8 *)gMatch + sample * 16, f32 *, 0xB8);
+                f32 height = ((MatchState *)gMatch)->path[sample].y;
                 FieldVec372358 start(FIELD_STATE(f32, 0x3210), FIELD_STATE(f32, 0x3214));
-                FieldVec372358 end(M2C_FIELD((u8 *)gMatch + next * 16, f32 *, 0xB0), M2C_FIELD((u8 *)gMatch + next * 16, f32 *, 0xB4));
+                FieldVec372358 end(((MatchState *)gMatch)->path[next].x, ((MatchState *)gMatch)->path[next].z);
                 FieldVec372358 dir = Vec_Subtract(end, start);
                 u8 *player = fieldPlayer372358();
                 FieldVec372358 pos(M2C_FIELD(player, f32 *, 0x2C8), M2C_FIELD(player, f32 *, 0x2CC));
                 FieldVec372358 point;
                 Line_FindNearestPoint(&point, &pos, &start, &dir);
                 if (FIELD_TIME + fieldFrames372358 < frame) {
-                    if (M2C_FIELD((u8 *)gMatch + next * 16, f32 *, 0xB8) < height) {
-                        FIELD_STATE(f32, 0x168) = x = M2C_FIELD((u8 *)gMatch + next * 16, f32 *, 0xB0);
-                        FIELD_STATE(f32, 0x16C) = z = M2C_FIELD((u8 *)gMatch + next * 16, f32 *, 0xB4);
+                    if (((MatchState *)gMatch)->path[next].y < height) {
+                        FIELD_STATE(f32, 0x168) = x = ((MatchState *)gMatch)->path[next].x;
+                        FIELD_STATE(f32, 0x16C) = z = ((MatchState *)gMatch)->path[next].z;
                         frame = next * 6;
                         fieldAim372358(x, z);
                     } else if (Vec_GetLength(Vec_Subtract(point, pos)) > 0.5f) {
@@ -2499,7 +2500,7 @@ void CpuField_UpdateRunWithBall(void) {
 
     switch (((FieldFielder *)gCurrentFielder)->step) {
     case 4:
-        if (M2C_FIELD(gMatch, u8 *, 0x6D1) < 2) {
+        if (((MatchState *)gMatch)->level < 2) {
             break;
         }
     case 0:

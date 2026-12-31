@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/match/field/types.h"
 #include "game/match/field/ball.h"
@@ -202,7 +203,7 @@ extern u8 *gAtBat;
 #define PLAY_VIEW_35AFDC ((const FieldPlay *)gField) /* only to look */
 #define MAN_VIEW_35AFDC ((const FieldFielder *)gCurrentFielder)
 #define MAN_35AFDC ((FieldFielder *)gCurrentFielder)
-#define MATCH_35AFDC ((Match_35AFDC *)gMatch)
+#define MATCH_35AFDC ((MatchState *)gMatch)
 #define MOVER_35AFDC ((Mover_35AFDC *)gFielderProbe)
 /* An outfielder starts to climb the wall. */
 #pragma auto_inline off

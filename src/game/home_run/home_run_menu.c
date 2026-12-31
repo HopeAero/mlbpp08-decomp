@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -1244,7 +1245,7 @@ static inline s32 Get32BF94(u8 *p, s32 v) {
 
 s32 (ResultScene_NeedsLook)(u8 *arg0, void *arg1);
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) V32CD84;
-#define GL32CD84 ((G32CD84 *)gMatch)
+#define GL32CD84 ((MatchState *)gMatch)
 #define CAM32CD84(off) (*(f32 *)((u8 *)gField + (off)))
 
 #pragma opt_common_subs off

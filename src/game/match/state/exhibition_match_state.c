@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "engine/sound/sound.h"
@@ -2473,7 +2474,6 @@ void Input_DecodeRunnersNunchuk(void *arg0)
     }
     *(u32 *)(gField + 0x288) = f;
 }
-typedef struct Game30FDB8 { u8 pad[0x6C1]; u8 x6C1; u8 x6C2; u8 x6C3; u8 x6C4; u8 x6C5; u8 pad6C6[8]; u8 x6CE; } Game30FDB8;
 typedef struct P30FDB8 { u32 hold; u32 trig; u8 pad8[4]; s16 x; s16 y; u8 pad10[4]; u32 w14; } P30FDB8;
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -2488,15 +2488,15 @@ void Input_DecodeFielding(void *__restrict s_) {
     u32 b10;
     u32 b11;
     u32 bits;
-    Game30FDB8 *g;
+    MatchState *g;
 
-    g = (Game30FDB8 *)gMatch;
-    if (g->x6C5 != 0) {
+    g = (MatchState *)gMatch;
+    if (g->unk6C5 != 0) {
         return;
     }
-    if (g->x6CE == 1 || (g->x6CE == 2 && gField[0x3202] == 0)) return;
+    if (g->unk6CE == 1 || (g->unk6CE == 2 && gField[0x3202] == 0)) return;
     bits = 0;
-    if (g->x6C3 != 0) {
+    if (g->unk6C3 != 0) {
         bits |= 0x80000000;
     }
     if (bits & 0x80000000) {
@@ -2533,7 +2533,7 @@ void Input_DecodeFielding(void *__restrict s_) {
     if (t & 0x14) {
         bits |= 0x20002;
     }
-    if (g->x6C1 == 0) {
+    if (g->unk6C1 == 0) {
         if (t & 0x100) {
             bits |= 4;
         } else if (t & 0x40) {

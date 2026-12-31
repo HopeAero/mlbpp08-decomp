@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/field/types.h"
@@ -1267,7 +1268,7 @@ void Fielder_LetBallGo(void) {
     M2C_FIELD(gMatch, u8 *, 0x60) = 0;
     ((FieldPlay *)gField)->held = 0;
     Sound_PlayEffect(Engine_GetSound(), 0x2008);
-    Input_StartRumble(200, 1, 1, M2C_FIELD(gMatch, u8 *, 0x3) ^ M2C_FIELD(gMatch, u8 *, 0x2) ^ 1);
+    Input_StartRumble(200, 1, 1, ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1);
 }
 
 #pragma opt_common_subs off
@@ -1372,7 +1373,7 @@ void Fielder_UpdateShortThrow(void) {
             M2C_FIELD(gMatch, u8 *, 0x60) = 0;
             ((FieldPlay *)gField)->held = 0;
             Sound_PlayEffect(Engine_GetSound(), 0x2008);
-            Input_StartRumble(0xC8, 1, 1, (M2C_FIELD(gMatch, u8 *, 3) ^ M2C_FIELD(gMatch, u8 *, 2)) ^ 1);
+            Input_StartRumble(0xC8, 1, 1, (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1);
             Fielder_SetStep(2);
             *(u8 *)(gAtBat + 0x37584) = 0;
         }
@@ -1401,7 +1402,7 @@ void Fielder_UpdateMediumThrow(void) {
         M2C_FIELD(gMatch, u8 *, 0x60) = 0;
         ((FieldPlay *)gField)->held = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x2008);
-        Input_StartRumble(0xC8, 1, 1, (M2C_FIELD(gMatch, u8 *, 3) ^ M2C_FIELD(gMatch, u8 *, 2)) ^ 1);
+        Input_StartRumble(0xC8, 1, 1, (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1);
         Fielder_SetStep(2);
     }
 }
@@ -1482,7 +1483,7 @@ void Fielder_UpdateRunningFlip(void) {
         M2C_FIELD(gMatch, u8 *, 0x60) = 0;
         ((FieldPlay *)gField)->held = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x2008);
-        Input_StartRumble(0xC8, 1, 1, (M2C_FIELD(gMatch, u8 *, 3) ^ M2C_FIELD(gMatch, u8 *, 2)) ^ 1);
+        Input_StartRumble(0xC8, 1, 1, (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1);
         Fielder_SetStep(2);
     }
 }
@@ -1503,7 +1504,7 @@ void Fielder_UpdateChargingThrow(void) {
         M2C_FIELD(gMatch, u8 *, 0x60) = 0;
         ((FieldPlay *)gField)->held = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x2008);
-        Input_StartRumble(0xC8, 1, 1, (M2C_FIELD(gMatch, u8 *, 3) ^ M2C_FIELD(gMatch, u8 *, 2)) ^ 1);
+        Input_StartRumble(0xC8, 1, 1, (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1);
         Fielder_SetStep(2);
     }
 }
@@ -1689,7 +1690,7 @@ void Fielder_UpdateBarehandThrow(void) {
         M2C_FIELD(gMatch, u8 *, 0x60) = 0;
         ((FieldPlay *)gField)->held = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x2008);
-        Input_StartRumble(200, 1, 1, (M2C_FIELD(gMatch, u8 *, 0x3) ^ M2C_FIELD(gMatch, u8 *, 0x2)) ^ 1);
+        Input_StartRumble(200, 1, 1, (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1);
         Fielder_SetStep(2);
     }
 }
@@ -1816,7 +1817,7 @@ void fn_1_36E128(void) {
         M2C_FIELD(gMatch, u8 *, 0x60) = 0;
         ((FieldPlay *)gField)->held = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x2008);
-        Input_StartRumble(0xC8, 1, 1, (M2C_FIELD(gMatch, u8 *, 3) ^ M2C_FIELD(gMatch, u8 *, 2)) ^ 1);
+        Input_StartRumble(0xC8, 1, 1, (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1);
         Fielder_SetStep(2);
     }
 }
@@ -1878,7 +1879,7 @@ void Fielder_UpdateRunningThrowAfterFake(void) {
         M2C_FIELD(gMatch, u8 *, 0x60) = 0;
         ((FieldPlay *)gField)->held = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x2008);
-        Input_StartRumble(0xC8, 1, 1, (M2C_FIELD(gMatch, u8 *, 3) ^ M2C_FIELD(gMatch, u8 *, 2)) ^ 1);
+        Input_StartRumble(0xC8, 1, 1, (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1);
         Fielder_SetStep(2);
     }
 }
@@ -1897,7 +1898,7 @@ void Fielder_UpdateCatcherBackThrow(void) {
         M2C_FIELD(gMatch, u8 *, 0x60) = 0;
         ((FieldPlay *)gField)->held = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x2008);
-        Input_StartRumble(200, 1, 1, (M2C_FIELD(gMatch, u8 *, 0x3) ^ M2C_FIELD(gMatch, u8 *, 0x2)) ^ 1);
+        Input_StartRumble(200, 1, 1, (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1);
         Fielder_SetStep(2);
     }
 }
