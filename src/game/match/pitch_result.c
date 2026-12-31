@@ -30,6 +30,23 @@
 #include "game/profile/profile_match.h"
 #include "game/screen.h"
 #include "game/ui/message_window.h"
+
+/* Profile Match Save: 0x2950 bytes. */
+typedef struct ProfileMatchSave {
+    u8 pad0[0x2938];
+    /* 2938 */ s32 unk2938;
+    /* 293C */ void *yesNoWindow;
+    /* 2940 */ void *messageWindow;
+    /* 2944 */ u8 unk2944;
+    u8 pad2945[0xB];
+} ProfileMatchSave;
+
+/* Table Row: 0x220 bytes. */
+typedef struct TableRow {
+    u8 pad0[0x1E0];
+    /* 1E0 */ void *surfBuilder;
+    u8 pad1E4[0x3C];
+} TableRow;
 void fn_1_14348(void *);
 s32 Screen_GetLayer(void *, s32);
 void PitchResult_ShowChosen(void *);
@@ -204,9 +221,9 @@ extern "C" void *ProfileMatchSave_Destroy(void *arg0, s32 arg1) {
 extern "C" void ProfileMatchSave_Init(Obj1A3FA4 *arg0) {
     MenuScreen_Init(arg0);
     fn_1_16070(arg0->vfD0(), 0);
-    if (*(u8 *)((u8 *)arg0 + 0x2944) != 0) {
+    if (((ProfileMatchSave *)arg0)->unk2944 != 0) {
         Screen_SetState(arg0, 5);
-        *(s32 *)((u8 *)arg0 + 0x2938) = 4;
+        ((ProfileMatchSave *)arg0)->unk2938 = 4;
     }
 }
 
@@ -214,12 +231,12 @@ extern "C" void ProfileMatchSave_Release(void *arg0) {
     Obj1A400C *p = *(Obj1A400C **)((u8 *)arg0 + 0x293C);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x293C) = 0;
+        ((ProfileMatchSave *)arg0)->yesNoWindow = 0;
     }
     p = *(Obj1A400C **)((u8 *)arg0 + 0x2940);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x2940) = 0;
+        ((ProfileMatchSave *)arg0)->messageWindow = 0;
     }
     ProfileSaveJob_Stop();
     fn_1_E4D1C(arg0);
@@ -236,7 +253,7 @@ void ProfileMatchSave_Build(void *arg0) {
 }
 
 void ProfileMatchSave_UpdateEnter(void *arg0) {
-    if (*(u8 *)((u8 *)arg0 + 0x2944) != 0) {
+    if (((ProfileMatchSave *)arg0)->unk2944 != 0) {
         Screen_SetState(arg0, 6);
     } else {
         Screen_UpdateEnter(arg0);
@@ -259,7 +276,7 @@ struct Obj10E72C {
 extern "C" Obj10E72C *ProfileSaveJob_GetCurrent(void);
 extern "C" void ProfileMatchSave_Update(Obj1A4140 *arg0) {
     Screen_Update();
-    switch (*(int *)((char *)arg0 + 0x2938)) {
+    switch (((ProfileMatchSave *)arg0)->unk2938) {
     case 0:
         ProfileMatchSave_RecordMatch(arg0);
         break;
@@ -319,11 +336,11 @@ extern "C" void ProfileMatchSave_WaitSave(void *p) {
 }
 
 extern "C" void ProfileMatchSave_WaitAnswer(u8 *arg0) {
-    if (YesNoWindow_IsWaiting(*(void **)(arg0 + 0x293C)) == 0) {
-        if (YesNoWindow_ReadAnswer(*(void **)(arg0 + 0x293C)) != 0) {
-            *(s32 *)(arg0 + 0x2938) = 4;
+    if (YesNoWindow_IsWaiting(((ProfileMatchSave *)arg0)->yesNoWindow) == 0) {
+        if (YesNoWindow_ReadAnswer(((ProfileMatchSave *)arg0)->yesNoWindow) != 0) {
+            ((ProfileMatchSave *)arg0)->unk2938 = 4;
         } else {
-            *(s32 *)(arg0 + 0x2938) = 3;
+            ((ProfileMatchSave *)arg0)->unk2938 = 3;
             ProfileSaveJob_GetCurrent()->vf14();
         }
     }
@@ -537,10 +554,10 @@ extern "C" void TableRow_AddCell(void *arg0, s32 arg1, f32 a, f32 b, f32 c) {
     Pane_SetRoot(obj, 0);
     Pane_SetPosXY(obj, b, c);
     ((Obj2 *)((u8 *)arg0 + 0x1E4))->vf10((s32)obj);
-    if (*(void **)((u8 *)arg0 + 0x1E0) == 0) {
-        *(void **)((u8 *)arg0 + 0x1E0) = SurfBuilder_Create(0x40);
+    if (((TableRow *)arg0)->surfBuilder == 0) {
+        ((TableRow *)arg0)->surfBuilder = SurfBuilder_Create(0x40);
     }
-    SurfBuilder_AddSurfAt(*(void **)((u8 *)arg0 + 0x1E0), StretchBar_GetSurface((s32)obj), (s16)b, (s16)c);
+    SurfBuilder_AddSurfAt(((TableRow *)arg0)->surfBuilder, StretchBar_GetSurface((s32)obj), (s16)b, (s16)c);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset

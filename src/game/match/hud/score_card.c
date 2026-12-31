@@ -22,6 +22,14 @@
 #include "game/screen.h"
 #include "game/season/menu/season_team_picker.h"
 #include "game/ui/team_wordmark.h"
+
+/* Score Card: 0xE60 bytes. */
+typedef struct ScoreCard {
+    u8 pad0[0xE30];
+    /* E30 */ s32 unkE30;
+    /* E34 */ u8 unkE34;
+    u8 padE35[0x2B];
+} ScoreCard;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -362,28 +370,28 @@ extern void ScoreCard_UpdateMotion(u8 *);
 /* Loads the file of the card of the score and then moves the card. */
 void ScoreCard_Update(u8 *arg0) {
     s32 ok;
-    switch (*(s32 *)(arg0 + 0xE30)) {
+    switch (((ScoreCard *)arg0)->unkE30) {
     case 1:
-        if (arg0[0xE34] != 0) {
+        if (((ScoreCard *)arg0)->unkE34 != 0) {
             ok = 1;
         } else if (FileLoader_Request(Engine_GetFiles(), 0x66F) != 0) {
-            arg0[0xE34] = 1;
+            ((ScoreCard *)arg0)->unkE34 = 1;
             ok = 1;
         } else {
             ok = 0;
         }
         if (ok != 0) {
-            *(s32 *)(arg0 + 0xE30) = 2;
+            ((ScoreCard *)arg0)->unkE30 = 2;
         }
         break;
     case 2:
-        if (arg0[0xE34] != 0) {
+        if (((ScoreCard *)arg0)->unkE34 != 0) {
             ok = FileLoader_IsLoaded(Engine_GetFiles(), 0x66F);
         } else {
             ok = 0;
         }
         if (ok != 0) {
-            *(s32 *)(arg0 + 0xE30) = 3;
+            ((ScoreCard *)arg0)->unkE30 = 3;
         }
         break;
     case 3:
@@ -1294,15 +1302,15 @@ void ScoreCard_BuildLogos(void *card) {
 /* Frees the card of the score and its file. */
 void ScoreCard_Release(u8 *arg0) {
     ScoreCard_FreeParts(arg0);
-    if (arg0[0xE34] != 0) {
+    if (((ScoreCard *)arg0)->unkE34 != 0) {
         FileLoader_Release(Engine_GetFiles(), 0x66F);
-        arg0[0xE34] = 0;
+        ((ScoreCard *)arg0)->unkE34 = 0;
     }
 }
 
 /* Tells whether the card of the score has its file and can start. */
 s32 ScoreCard_IsLoaded(u8 *arg0) {
-    return *(s32 *)(arg0 + 0xE30) == 3;
+    return ((ScoreCard *)arg0)->unkE30 == 3;
 }
 
 void *lbl_1_data_9580[8] = {

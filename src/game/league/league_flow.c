@@ -44,6 +44,15 @@
 #include "game/sound/commentary_task.h"
 #include "engine/system/engine.h"
 #include "game/menu/name_keyboard.h"
+#include "game/league/league_schedule_data.h"
+
+/* League Start Menu: 0x2DC0 bytes. */
+typedef struct LeagueStartMenu {
+    u8 pad0[0x2C20];
+    /* 2C20 */ u8 unk2C20;
+    /* 2C21 */ u8 unk2C21;
+    u8 pad2C22[0x19E];
+} LeagueStartMenu;
 u32 *LeaguePlayerFilter_Create(u32 *);
 extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
@@ -1089,7 +1098,7 @@ extern "C" void LeagueStartMenu_UpdateSavedOptions(u8 *arg0) {
             s32 scene;
             Condition_BuildTable(0xF0);
             scene = 0xA1;
-            if (arg0[0x2C20] != 0) {
+            if (((LeagueStartMenu *)arg0)->unk2C20 != 0) {
                 scene = 0xA9;
             }
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -1108,13 +1117,13 @@ extern "C" void LeagueStartMenu_UpdateSlide(u8 *arg0) {
     SlideGroup_Update(arg0 + 0x2C40);
     SlideGroup_Update(arg0 + 0x2C5C);
     if (SlideGroup_IsOver(arg0 + 0x2C24) && SlideGroup_IsOver(arg0 + 0x2C40) && SlideGroup_IsOver(arg0 + 0x2C5C)) {
-        if (arg0[0x2C21] != 0) {
+        if (((LeagueStartMenu *)arg0)->unk2C21 != 0) {
             LeagueStartMenu_SetStep((Obj38DEEC *)arg0, 0);
         } else {
             LeagueStartMenu_SetStep((Obj38DEEC *)arg0, 2);
         }
         ((Obj38BA *)CursorFrameHolder_Access((int *)(arg0 + 0x2C7C)))->vf10(1);
-        LeagueStartMenu_ShowOption(arg0, arg0[0x2C21] == 0);
+        LeagueStartMenu_ShowOption(arg0, ((LeagueStartMenu *)arg0)->unk2C21 == 0);
     }
 }
 #pragma cplusplus on
@@ -2112,7 +2121,7 @@ s32 LeagueSetup_GetSettings(void *arg0) {
 
 void LeagueSchedule_SetTeamCount(void *arg0, s32 arg1) {
     if (arg1 > 1) {
-        M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
+        ((LeagueSchedule *)arg0)->unk3C = arg1;
     }
 }
 

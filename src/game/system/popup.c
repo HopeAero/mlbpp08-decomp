@@ -25,6 +25,16 @@
 #include "engine/2d/pane.h"
 #include "game/arrange/arrange_teams_menu.h"
 #include "game/ui/screen_shade.h"
+
+/* Popup: 0x7D0 bytes. */
+typedef struct Popup {
+    u8 pad0[0x774];
+    /* 774 */ u8 unk774;
+    u8 pad775[0x13];
+    /* 788 */ s32 unk788;
+    /* 78C */ u8 unk78C;
+    u8 pad78D[0x43];
+} Popup;
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
@@ -545,7 +555,7 @@ extern "C" void Popup_Init(u8 *self) {
     Screen_AttachNode(self + 0x150, self + 0x50);
     Camera_SetClearsDepth(self + 0x150, 0);
     Screen_AttachNode(self + 0x410, self + 0x150);
-    self[0x774] = 1;
+    ((Popup *)self)->unk774 = 1;
 }
 
 #pragma cplusplus on
@@ -885,7 +895,7 @@ extern "C" void Popup_Update(Popup_27A51C *self) {
 struct Popup_27A51C;
 void Popup_ShowMessage(struct Popup_27A51C *, s32, s32, s32, s32);
 s32 Popup_Open(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    if (M2C_FIELD(arg0, u8 *, 0x774) != 0) {
+    if (((Popup *)arg0)->unk774 != 0) {
         return 0;
     }
     Popup_ShowMessage(arg0, arg1, arg3, arg2, arg4);
@@ -1263,7 +1273,7 @@ extern "C" void Popup_DrawProgress(u8 *arg0, s32 arg1) {
     s32 i;
     u16 first;
     u32 v;
-    if (arg0[0x78C] != 0) {
+    if (((Popup *)arg0)->unk78C != 0) {
         v = gFrameCount;
         if (arg1 == 0 && (v & 0xF) != 0) {
             return;
@@ -1277,9 +1287,9 @@ extern "C" void Popup_DrawProgress(u8 *arg0, s32 arg1) {
         b = b | 0x8000;
         GlyphText_Create(buf);
         for (i = 0; i < 10; i++) {
-            if (i < 10 - *(s32 *)(arg0 + 0x788)) {
+            if (i < 10 - ((Popup *)arg0)->unk788) {
                 GlyphText_AppendGlyph(buf, 0);
-            } else if (i == 10 - *(s32 *)(arg0 + 0x788)) {
+            } else if (i == 10 - ((Popup *)arg0)->unk788) {
                 GlyphText_AppendGlyph(buf, a);
             } else {
                 GlyphText_AppendGlyph(buf, b);

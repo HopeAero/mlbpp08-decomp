@@ -17,6 +17,13 @@
 #include "game/ui/scroll_window.h"
 #include "game/roster/player_table.h"
 #include "game/ui/number_text.h"
+
+/* Monthly Award Display: 0x100 bytes. */
+typedef struct MonthlyAwardDisplay {
+    u8 pad0[0xE4];
+    /* 0E4 */ void *unkE4;
+    u8 padE8[0x18];
+} MonthlyAwardDisplay;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -633,9 +640,9 @@ s32 textIds_14B308_14B308[6] = {
 };
 /* Changes the heading for the award’s league and category. */
 void MonthlyAwardDisplay_SetAwardHeading(u8 *arg0, s32 arg1, s32 arg2) {
-    Window_AddPicture(*(void **)(arg0 + 0xE4), 0x93C, openIds_14B2F0[arg1], 0, 0);
-    PaletteWindow_SetPalette(*(void **)(arg0 + 0xE4), 0x93C, textIds_14B308_14B308[arg2]);
-    Window_AddText(*(void **)(arg0 + 0xE4), 0x93C, closeIds_14B2F8_14B2F8[arg1], 0, 0);
+    Window_AddPicture(((MonthlyAwardDisplay *)arg0)->unkE4, 0x93C, openIds_14B2F0[arg1], 0, 0);
+    PaletteWindow_SetPalette(((MonthlyAwardDisplay *)arg0)->unkE4, 0x93C, textIds_14B308_14B308[arg2]);
+    Window_AddText(((MonthlyAwardDisplay *)arg0)->unkE4, 0x93C, closeIds_14B2F8_14B2F8[arg1], 0, 0);
 }
 
 #pragma dont_inline on

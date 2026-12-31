@@ -18,6 +18,27 @@
 #include "game/ui/team_logo.h"
 #include "game/arrange/arrange_team.h"
 #include "game/season/ui/season_team_logo.h"
+
+/* Line Score: 0x5A0 bytes. */
+typedef struct LineScore {
+    u8 pad0[0x534];
+    /* 534 */ f32 unk534;
+    /* 538 */ f32 unk538;
+    /* 53C */ f32 unk53C;
+    /* 540 */ f32 unk540;
+    /* 544 */ f32 unk544;
+    /* 548 */ f32 unk548;
+    u8 pad54C[0x20];
+    /* 56C */ f32 unk56C;
+    /* 570 */ f32 unk570;
+    /* 574 */ f32 unk574;
+    /* 578 */ f32 unk578;
+    /* 57C */ f32 unk57C;
+    /* 580 */ f32 unk580;
+    /* 584 */ f32 unk584;
+    /* 588 */ f32 unk588;
+    u8 pad58C[0x14];
+} LineScore;
 s32 teamPlaces19B1EC[2][2] = { { 0x4000B7D0, 0x4000B7D4 }, { 0x4000A020, 0x4000A024 } };
 s32 inningPlaces19B1EC[2][4] = { { 0x4000B7F8, 0x4000B7FC, 0x4000B800, 0x4000B804 }, { 0x4000A048, 0x4000A04C, 0x4000A050, 0x4000A054 } };
 s32 runPlaces19B1EC[2][6] = { { 0x4000B808, 0x4000B80C, 0x4000B810, 0x4000B814, 0x4000B818, 0x4000B81C }, { 0x4000A058, 0x4000A05C, 0x4000A060, 0x4000A064, 0x4000A068, 0x4000A06C } };
@@ -794,11 +815,11 @@ extern "C" void LineScore_SetInningNumber(u8 *arg0, s32 arg1, u32 arg2) {
 
     NumberText_SetValue(*(void **)(arg0 + arg1 * 4 + 0x324), value, 1, 0);
     if (value < 10) {
-        Pane_SetX(*(void **)(arg0 + arg1 * 4 + 0x324), *(f32 *)(arg0 + 0x534) + *(f32 *)(arg0 + 0x544) * (f32)arg1);
-        Pane_SetY(*(void **)(arg0 + arg1 * 4 + 0x324), *(f32 *)(arg0 + 0x53C));
+        Pane_SetX(*(void **)(arg0 + arg1 * 4 + 0x324), ((LineScore *)arg0)->unk534 + ((LineScore *)arg0)->unk544 * (f32)arg1);
+        Pane_SetY(*(void **)(arg0 + arg1 * 4 + 0x324), ((LineScore *)arg0)->unk53C);
     } else {
-        Pane_SetX(*(void **)(arg0 + arg1 * 4 + 0x324), *(f32 *)(arg0 + 0x538) + *(f32 *)(arg0 + 0x548) * (f32)arg1);
-        Pane_SetY(*(void **)(arg0 + arg1 * 4 + 0x324), *(f32 *)(arg0 + 0x540));
+        Pane_SetX(*(void **)(arg0 + arg1 * 4 + 0x324), ((LineScore *)arg0)->unk538 + ((LineScore *)arg0)->unk548 * (f32)arg1);
+        Pane_SetY(*(void **)(arg0 + arg1 * 4 + 0x324), ((LineScore *)arg0)->unk540);
     }
 }
 #pragma cplusplus on
@@ -849,11 +870,11 @@ extern "C" void LineScore_SetHits(u8 *arg0, u32 arg1, s32 arg2, u32 arg3) {
 
     NumberText_SetValue(((void *(*)[10])(arg0 + 0x3D0))[arg1][arg2], value, 1, 0);
     if (value < 10) {
-        Pane_SetX(((void *(*)[10])(arg0 + 0x3D0))[arg1][arg2], *(f32 *)(arg0 + 0x56C) + *(f32 *)(arg0 + 0x57C) * arg2);
-        Pane_SetY(((void *(*)[10])(arg0 + 0x3D0))[arg1][arg2], *(f32 *)(arg0 + 0x574) + *(f32 *)(arg0 + 0x584) * arg1);
+        Pane_SetX(((void *(*)[10])(arg0 + 0x3D0))[arg1][arg2], ((LineScore *)arg0)->unk56C + ((LineScore *)arg0)->unk57C * arg2);
+        Pane_SetY(((void *(*)[10])(arg0 + 0x3D0))[arg1][arg2], ((LineScore *)arg0)->unk574 + ((LineScore *)arg0)->unk584 * arg1);
     } else {
-        Pane_SetX(((void *(*)[10])(arg0 + 0x3D0))[arg1][arg2], *(f32 *)(arg0 + 0x570) + *(f32 *)(arg0 + 0x580) * arg2);
-        Pane_SetY(((void *(*)[10])(arg0 + 0x3D0))[arg1][arg2], *(f32 *)(arg0 + 0x578) + *(f32 *)(arg0 + 0x588) * arg1);
+        Pane_SetX(((void *(*)[10])(arg0 + 0x3D0))[arg1][arg2], ((LineScore *)arg0)->unk570 + ((LineScore *)arg0)->unk580 * arg2);
+        Pane_SetY(((void *(*)[10])(arg0 + 0x3D0))[arg1][arg2], ((LineScore *)arg0)->unk578 + ((LineScore *)arg0)->unk588 * arg1);
     }
 }
 

@@ -24,6 +24,15 @@
 #include "game/match/hud/replay_wipe.h"
 #include "game/match/hud/pitching_practice_panel.h"
 
+/* Side Change Wipe: 0x1030 bytes. */
+typedef struct SideChangeWipe {
+    u8 pad0[0x1024];
+    /* 1024 */ f32 unk1024;
+    u8 pad1028[0x1];
+    /* 1029 */ u8 unk1029;
+    u8 pad102A[0x6];
+} SideChangeWipe;
+
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_10920[];
 
@@ -720,7 +729,7 @@ f32 SideChangeWipe_GetProgress(void *arg0, f32 a, f32 b) {
     if (range < 0.0f) {
         range = 0.0f;
     }
-    pos = *(f32 *)((char *)arg0 + 0x1024) - a;
+    pos = ((SideChangeWipe *)arg0)->unk1024 - a;
     if (pos < 0.0f) {
         pos = 0.0f;
     }
@@ -738,10 +747,10 @@ struct VObjBCB9CCls {
 };
 /* Starts the curtain of the change of sides. */
 extern "C" s32 SideChangeWipe_Start(u8 *arg0) {
-    if (arg0[0x1029] != 0) {
+    if (((SideChangeWipe *)arg0)->unk1029 != 0) {
         ((VObjBCB9CCls *)(arg0 + 0x140))->vf10(1);
-        arg0[0x1029] = 0;
-        *(f32 *)(arg0 + 0x1024) = 0.0f;
+        ((SideChangeWipe *)arg0)->unk1029 = 0;
+        ((SideChangeWipe *)arg0)->unk1024 = 0.0f;
         return 1;
     }
     return 0;
@@ -750,7 +759,7 @@ extern "C" s32 SideChangeWipe_Start(u8 *arg0) {
 
 /* Tells whether the curtain of the change of sides already covers the screen. */
 s32 SideChangeWipe_IsCovering(u8 *arg0) {
-    return !(*(f32 *)(arg0 + 0x1024) < 40.0f);
+    return !(((SideChangeWipe *)arg0)->unk1024 < 40.0f);
 }
 
 void *lbl_1_data_10920[8] = {

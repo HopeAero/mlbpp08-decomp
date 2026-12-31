@@ -29,6 +29,7 @@
 #include "game/season/ui/season_team_cell.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+#include "game/season/ui/offer_dialog_data.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 static inline void Call6D2448(Tbl6D2448 *t, s32 i) { t->fn[i](); }
 static inline void RunPlayer6D2448(s32 team, int *entry, Tbl6D2448 *t, s32 i) { if (entry[3] == team) Call6D2448(t, i); }
@@ -209,7 +210,7 @@ extern "C" void OfferDialog_RunState(Obj6928D8 *self) { (self->*self->m38)(); }
 #pragma dont_inline on
 void OfferDialog_SetStep(u8 *arg0, s32 arg1) {
     Tri3Tbl tbl;
-    *(s32 *)(arg0 + 0x44) = arg1;
+    ((OfferDialog *)arg0)->unk44 = arg1;
     tbl = (*(Tri3Tbl *)lbl_1_rodata_44590);
     OfferDialog_InstallStepMethod(arg0, tbl.e[arg1]);
 }
@@ -247,35 +248,35 @@ void OfferDialog_HandleChoiceInput(u8 *arg0) {
             OfferDialog_StartField(arg0, 1);
         } else if (ListCursor_GetIndex(arg0 + 0x48) == 2) {
             OfferDialog_SetStep(arg0, 0);
-            *(s32 *)(arg0 + 0xb8) = 2;
+            ((OfferDialog *)arg0)->unkB8 = 2;
         } else if (ListCursor_GetIndex(arg0 + 0x48) == 3) {
             OfferDialog_SetStep(arg0, 0);
-            *(s32 *)(arg0 + 0xb8) = 3;
+            ((OfferDialog *)arg0)->unkB8 = 3;
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     } else if (Input_IsCancelPressed(0) != 0) {
         OfferDialog_SetStep(arg0, 0);
-        *(s32 *)(arg0 + 0xb8) = 1;
+        ((OfferDialog *)arg0)->unkB8 = 1;
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     }
 }
 
 /* Starts writing the salary or the years of the offer to a player, with their limits. */
 void OfferDialog_StartField(u8 *arg0, u8 arg1) {
-    arg0[0xb5] = arg1;
+    ((OfferDialog *)arg0)->unkB5 = arg1;
     if (arg1 != 0) {
         SeasonNumberSpinner_SetValueRange(*(void **)(arg0 + arg1 * 4 + 0x140), 5, 1);
     } else {
         SeasonNumberSpinner_SetValueRange(*(void **)(arg0 + arg1 * 4 + 0x140), 0x7530, 0x186);
     }
-    SeasonNumberSpinner_RefreshDigitCursor(*(void **)(arg0 + arg0[0xb5] * 4 + 0x140));
-    ((void (*)(void *, s32))CursorFrame_SetStill)(*(void **)(arg0 + 0x130), 1);
+    SeasonNumberSpinner_RefreshDigitCursor(*(void **)(arg0 + ((OfferDialog *)arg0)->unkB5 * 4 + 0x140));
+    ((void (*)(void *, s32))CursorFrame_SetStill)(((OfferDialog *)arg0)->unk130, 1);
     OfferDialog_SetStep(arg0, 2);
 }
 
 void OfferDialog_UpdateFieldEdit(u8 *arg0) {
-    if (SeasonNumberSpinner_GetEditResult(*(void **)(arg0 + arg0[0xb5] * 4 + 0x140)) != 0) {
-        ((void (*)(void *, s32))CursorFrame_SetStill)(*(void **)(arg0 + 0x130), 0);
+    if (SeasonNumberSpinner_GetEditResult(*(void **)(arg0 + ((OfferDialog *)arg0)->unkB5 * 4 + 0x140)) != 0) {
+        ((void (*)(void *, s32))CursorFrame_SetStill)(((OfferDialog *)arg0)->unk130, 0);
         OfferDialog_SetStep(arg0, 1);
     }
 }
@@ -292,7 +293,7 @@ extern "C" void OfferDialog_PlaceCursor(void *self) {
 
 void OfferDialog_StartInput(u8 *arg0) {
     OfferDialog_SetStep(arg0, 1);
-    *(s32 *)(arg0 + 0xb8) = 0;
+    ((OfferDialog *)arg0)->unkB8 = 0;
 }
 
 void OfferDialog_GetSalary(u8 *arg0) {

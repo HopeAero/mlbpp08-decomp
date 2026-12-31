@@ -22,6 +22,14 @@
 #include "game/life/life_position_panel.h"
 #include "game/life/life_start_days.h"
 #include "game/season/day_simulator.h"
+
+/* Life Career Start: 0x2940 bytes. */
+typedef struct LifeCareerStart {
+    u8 pad0[0x292C];
+    /* 292C */ s32 rosterCheck;
+    /* 2930 */ s32 lifeRivalMaker;
+    u8 pad2934[0xC];
+} LifeCareerStart;
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -97,13 +105,13 @@ void LifeCareerStart_Build(void *arg0) {
     Screen_Build();
     fn_1_47F540(tmp);
     Life_StartCareer(tmp);
-    *(s32 *)((u8 *)arg0 + 0x2930) = (s32)LifeRivalMaker_New(arg0);
+    ((LifeCareerStart *)arg0)->lifeRivalMaker = (s32)LifeRivalMaker_New(arg0);
     Life_CreateRival();
     if (SeasonDataBase_IsReady(Season_GetModeData()) == 0) {
         SeasonDataBase_RunSetup(Season_GetModeData(), 8);
     }
     LifeMove_CallUpNow();
-    *(s32 *)((u8 *)arg0 + 0x292C) = (s32)RosterCheck_New(arg0);
+    ((LifeCareerStart *)arg0)->rosterCheck = (s32)RosterCheck_New(arg0);
     RosterCheck_Start();
 }
 

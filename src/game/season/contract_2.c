@@ -21,6 +21,15 @@
 #include "game/ui/label_and_slides.h"
 #include "game/season/season_setup_and_calendar.h"
 
+/* Free Agent Node: 0x60 bytes. */
+typedef struct FreeAgentNode {
+    u8 pad0[0x50];
+    /* 50 */ s32 unk50;
+    /* 54 */ s32 unk54;
+    /* 58 */ s32 unk58;
+    /* 5C */ s32 unk5C;
+} FreeAgentNode;
+
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -1422,10 +1431,10 @@ void FreeAgentTree_DeleteNodes(void *arg0, u8 *arg1) {
 #pragma use_lmw_stmw on
 void *FreeAgentNode_Init(u8 *arg0, const u16 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     FreeAgentNode_SetPair((u16 *)arg0, arg1, arg2);
-    *(s32 *)(arg0 + 0x50) = arg3;
-    *(s32 *)(arg0 + 0x54) = arg4;
-    *(s32 *)(arg0 + 0x58) = arg5;
-    *(s32 *)(arg0 + 0x5C) = arg6;
+    ((FreeAgentNode *)arg0)->unk50 = arg3;
+    ((FreeAgentNode *)arg0)->unk54 = arg4;
+    ((FreeAgentNode *)arg0)->unk58 = arg5;
+    ((FreeAgentNode *)arg0)->unk5C = arg6;
     return arg0;
 }
 #pragma use_lmw_stmw reset

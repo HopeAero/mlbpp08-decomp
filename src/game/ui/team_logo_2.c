@@ -10,6 +10,7 @@
 #include "game/roster/pitch_chart.h"
 #include "game/ui/team_wordmark.h"
 #include "game/ui/label_and_slides.h"
+#include "game/ui/name_text_data.h"
 
 extern void *lbl_1_data_63850[];
 
@@ -213,30 +214,30 @@ typedef struct TextSprite {
 /* Prepares a text with the big or the small letters of team names. */
 void *NameText_Create(void *arg0, s32 arg1) {
     TextBase_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_63850);
-    M2C_FIELD(arg0, s32 *, 0x178) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x17C) = 1;
-    M2C_FIELD(arg0, s32 *, 0x180) = 3;
+    ((NameText *)arg0)->vtable = ((u8 *)lbl_1_data_63850);
+    ((NameText *)arg0)->unk178 = arg1;
+    ((NameText *)arg0)->unk17C = 1;
+    ((NameText *)arg0)->unk180 = 3;
     M2C_FIELD(arg0, s32 *, 0x184) = 0;
-    M2C_FIELD(arg0, s32 *, 0x190) = 0;
-    M2C_FIELD(arg0, s32 *, 0x194) = 0;
-    M2C_FIELD(arg0, s32 *, 0x198) = 0;
-    M2C_FIELD(arg0, s32 *, 0x19C) = 0;
-    M2C_FIELD(arg0, u8 *, 0x1A0) = 0;
+    ((NameText *)arg0)->unk190 = 0;
+    ((NameText *)arg0)->unk194 = 0;
+    ((NameText *)arg0)->unk198 = 0;
+    ((NameText *)arg0)->unk19C = 0;
+    ((NameText *)arg0)->unk1A0 = 0;
     if (arg1 == 0) {
         Text_SetLetterSpacing(arg0, 0);
         Text_SetLineSpacing(arg0, 0);
-        M2C_FIELD(arg0, s16 *, 0x188) = 0x20;
-        M2C_FIELD(arg0, s16 *, 0x18A) = 0x22;
-        M2C_FIELD(arg0, s16 *, 0x18C) = 0x20;
-        M2C_FIELD(arg0, s16 *, 0x18E) = 0x22;
+        ((NameText *)arg0)->unk188 = 0x20;
+        ((NameText *)arg0)->unk18A = 0x22;
+        ((NameText *)arg0)->unk18C = 0x20;
+        ((NameText *)arg0)->unk18E = 0x22;
     } else {
         Text_SetLetterSpacing(arg0, 0);
         Text_SetLineSpacing(arg0, 0);
-        M2C_FIELD(arg0, s16 *, 0x188) = 0x20;
-        M2C_FIELD(arg0, s16 *, 0x18A) = 0x1C;
-        M2C_FIELD(arg0, s16 *, 0x18C) = 0x20;
-        M2C_FIELD(arg0, s16 *, 0x18E) = 0x1C;
+        ((NameText *)arg0)->unk188 = 0x20;
+        ((NameText *)arg0)->unk18A = 0x1C;
+        ((NameText *)arg0)->unk18C = 0x20;
+        ((NameText *)arg0)->unk18E = 0x1C;
     }
     return arg0;
 }
@@ -245,12 +246,12 @@ void *NameText_Create(void *arg0, s32 arg1) {
 void *NameText_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         void *p;
-        M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_63850);
-        p = M2C_FIELD(arg0, void **, 0x184);
+        ((NameText *)arg0)->vtable = ((u8 *)lbl_1_data_63850);
+        p = ((NameText *)arg0)->unk184;
         if (p != 0) {
             if (p != 0) {
                 Memory_DeleteArray(p);
-                M2C_FIELD(arg0, void **, 0x184) = 0;
+                ((NameText *)arg0)->unk184 = 0;
             }
         }
         TextBase_Destroy(arg0, 0);
@@ -396,9 +397,9 @@ s32 NameText_SetBytes(TextSprite *arg0, u8 *arg1) {
 void NameText_SetColor(void *arg0, s32 arg1) {
     s32 i;
 
-    M2C_FIELD(arg0, s32 *, 0x194) = arg1;
-    for (i = 0; i < M2C_FIELD(arg0, u16 *, 0x10A); i++) {
-        M2C_FIELD(arg0, u8 **, 0x130)[i * 0x1C + 0x19] = M2C_FIELD(arg0, s32 *, 0x194);
+    ((NameText *)arg0)->unk194 = arg1;
+    for (i = 0; i < ((NameText *)arg0)->unk10A; i++) {
+        ((NameText *)arg0)->unk130[i * 0x1C + 0x19] = ((NameText *)arg0)->unk194;
     }
 }
 

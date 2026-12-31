@@ -23,6 +23,7 @@
 #include "game/match/at_bat/broken_bat.h"
 #include "game/match/game_root.h"
 #include "game/match/match_setup.h"
+#include "game/success/success_boost_menu_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -2391,15 +2392,15 @@ extern "C" void *SuccessBoostMenu_Create(void *arg0, void *arg1) {
     extern void SuccessBoostMenu_ResetTrial(void *);
     s32 i;
     SuccessWindow_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_54A10);
+    ((SuccessBoostMenu *)arg0)->vtable = ((u8 *)lbl_1_data_54A10);
     SuccessState_Create((s32)((u8 *)arg0 + 0x83C));
     M2C_FIELD(arg0, void **, 0x5C) = arg1;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    M2C_FIELD(arg0, u8 *, 0x1E5) = 0;
-    M2C_FIELD(arg0, u8 *, 0x76) = 0;
-    M2C_FIELD(arg0, u8 *, 0x77) = 0;
-    M2C_FIELD(arg0, u8 *, 0x78) = 0;
-    M2C_FIELD(arg0, u8 *, 0x79) = 0;
+    ((SuccessBoostMenu *)arg0)->unk1E5 = 0;
+    ((SuccessBoostMenu *)arg0)->unk76 = 0;
+    ((SuccessBoostMenu *)arg0)->unk77 = 0;
+    ((SuccessBoostMenu *)arg0)->unk78 = 0;
+    ((SuccessBoostMenu *)arg0)->unk79 = 0;
     for (i = 1; i <= 10; i++) {
         lbl_1_bss_B978[i] = SuccessItem_GetEquippedBonus(lbl_1_bss_E850, i);
     }
@@ -2441,8 +2442,8 @@ public:
 void SuccessBoostMenu_ForgetChild(void *arg0, void *arg1) {
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0x60)) {
-            *(void **)((u8 *)arg0 + 0x60) = 0;
+        if (((void *(*)(void))Task_GetCaller)() == ((SuccessBoostMenu *)arg0)->unk60) {
+            ((SuccessBoostMenu *)arg0)->unk60 = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -2451,7 +2452,7 @@ void SuccessBoostMenu_ForgetChild(void *arg0, void *arg1) {
 #pragma cplusplus on
 /* Runs the boost screen through its steps. */
 extern "C" void SuccessBoostMenu_Update(void *arg0) {
-    switch (*(s8 *)((u8 *)arg0 + 0x35)) {
+    switch (((SuccessBoostMenu *)arg0)->unk35) {
     case 0:
         if ((u32)fn_1_2054C0() == 1) ((V205374 *)arg0)->vf1C(1);
         break;
@@ -2568,7 +2569,7 @@ extern u8 lbl_1_data_553F8[4][9];
 extern u32 SuccessAutoBoost_IsNewPitch(void *, s32);
 /* Ends the boost screen once the gamble files have arrived. */
 s32 SuccessBoostMenu_Finish(void *arg0) {
-    void *entry = M2C_FIELD(arg0, void **, 0x64);
+    void *entry = ((SuccessBoostMenu *)arg0)->unk64;
     if (entry != 0 && FileList_IsLoaded(entry) == 0) {
         return 0;
     }
@@ -2580,7 +2581,7 @@ s32 SuccessBoostMenu_Finish(void *arg0) {
 void SuccessBoostMenu_Release(void *arg0) {
     void *entry;
     SuccessBoostMenu_DestroyParts(arg0);
-    entry = M2C_FIELD(arg0, void **, 0x64);
+    entry = ((SuccessBoostMenu *)arg0)->unk64;
     if (entry != 0) {
         FileList_Release(entry);
     }
@@ -2594,7 +2595,7 @@ s32 SuccessBoostMenu_ReadButtons(u8 *p) {
         return ((s32 (*)())SuccessBoostMenu_Buy)(p, 0);
     }
     if (Input_IsCancelPressed(0) != 0) {
-        if (p[0x1E4] == 0) {
+        if (((SuccessBoostMenu *)p)->unk1E4 == 0) {
             Sound_Post(0x1002);
             return -1;
         }
@@ -2602,17 +2603,17 @@ s32 SuccessBoostMenu_ReadButtons(u8 *p) {
         return 1;
     }
     if (Input_IsNextTabPressed(0) != 0) {
-        (p + *(s8 *)(p + 0x74))[0x1BE] = p[0x40];
+        (p + ((SuccessBoostMenu *)p)->unk74)[0x1BE] = (u8)((SuccessBoostMenu *)p)->unk40;
         p[0x74]++;
-        if (*(s8 *)(p + 0x74) >= 6) {
+        if (((SuccessBoostMenu *)p)->unk74 >= 6) {
             p[0x74] = 0;
         }
         SuccessBoostMenu_Refresh(p, 0);
         Sound_Post(0x1004);
     } else if (Input_IsPreviousTabPressed(0) != 0) {
-        (p + *(s8 *)(p + 0x74))[0x1BE] = p[0x40];
+        (p + ((SuccessBoostMenu *)p)->unk74)[0x1BE] = (u8)((SuccessBoostMenu *)p)->unk40;
         p[0x74]--;
-        if (*(s8 *)(p + 0x74) < 0) {
+        if (((SuccessBoostMenu *)p)->unk74 < 0) {
             p[0x74] = 5;
         }
         SuccessBoostMenu_Refresh(p, 0);
@@ -2633,9 +2634,9 @@ s32 SuccessBoostMenu_ReadButtons(u8 *p) {
 /* Tells whether the files of the gamble board have arrived. */
 u32 SuccessBoostMenu_IsGambleReady(u8 *arg0) {
     u32 ret = 1;
-    if (arg0[0x68] == 0) {
-        if ((u32)FileList_IsLoaded(M2C_FIELD(arg0, void **, 0x64)) == 1) {
-            arg0[0x68] = 1;
+    if (((SuccessBoostMenu *)arg0)->unk68 == 0) {
+        if ((u32)FileList_IsLoaded(((SuccessBoostMenu *)arg0)->unk64) == 1) {
+            ((SuccessBoostMenu *)arg0)->unk68 = 1;
         } else {
             ret = 0;
         }
@@ -2706,7 +2707,7 @@ extern "C" void SuccessBoostMenu_MoveCursor(void *arg0, s32 dir) {
 
 /* Buys the ability pointed at with experience points, or starts the gamble when the points fall short. */
 s32 SuccessBoostMenu_Buy(u8 *arg0) {
-    s8 val = *(s8 *)(arg0 + 0x83B);
+    s8 val = ((SuccessBoostMenu *)arg0)->unk83B;
     if (val < 1) {
         Sound_Post(0x1003);
         return 0;
@@ -2715,12 +2716,12 @@ s32 SuccessBoostMenu_Buy(u8 *arg0) {
         Sound_Post(0x1001);
         return 2;
     }
-    *(s16 *)(arg0 + 0x325A) -= gSuccessBoostCosts[0];
-    *(s16 *)(arg0 + 0x325C) -= gSuccessBoostCosts[1];
-    *(s16 *)(arg0 + 0x325E) -= gSuccessBoostCosts[2];
-    *(s16 *)(arg0 + 0x3262) -= gSuccessBoostCosts[3];
-    *(s16 *)(arg0 + 0x3260) -= gSuccessBoostCosts[4];
-    arg0[0x1E4] = 1;
+    ((SuccessBoostMenu *)arg0)->unk325A -= gSuccessBoostCosts[0];
+    ((SuccessBoostMenu *)arg0)->unk325C -= gSuccessBoostCosts[1];
+    ((SuccessBoostMenu *)arg0)->unk325E -= gSuccessBoostCosts[2];
+    ((SuccessBoostMenu *)arg0)->unk3262 -= gSuccessBoostCosts[3];
+    ((SuccessBoostMenu *)arg0)->unk3260 -= gSuccessBoostCosts[4];
+    ((SuccessBoostMenu *)arg0)->unk1E4 = 1;
     Sound_Post(0x1001);
     SuccessBoostMenu_ApplyAbility(arg0);
     SuccessBoostMenu_Refresh(arg0, 2);
@@ -2845,13 +2846,13 @@ extern "C" void SuccessBoostMenu_Undo(Unk205FD8 *arg0) {
 
 /* Opens the gamble board and waits until it closes. */
 s32 SuccessBoostMenu_UpdateGamble(u8 *arg0) {
-    if ((s8)arg0[0x79] == 0) {
+    if ((s8)((SuccessBoostMenu *)arg0)->unk79 == 0) {
         if (SuccessBoostMenu_IsGambleReady(arg0) == 1) {
-            *(s32 *)(arg0 + 0x60) = SuccessGamble_Open(arg0, *(s32 *)(arg0 + 0x5C));
-            arg0[0x79] = arg0[0x79] + 1;
+            *(s32 *)(arg0 + 0x60) = SuccessGamble_Open(arg0, ((SuccessBoostMenu *)arg0)->unk5C);
+            ((SuccessBoostMenu *)arg0)->unk79 = ((SuccessBoostMenu *)arg0)->unk79 + 1;
         }
     } else if (SuccessGamble_Get() == 0) {
-        arg0[0x79] = 0;
+        ((SuccessBoostMenu *)arg0)->unk79 = 0;
         return 0;
     }
     return 1;

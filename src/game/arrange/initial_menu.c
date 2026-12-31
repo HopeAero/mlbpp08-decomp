@@ -27,6 +27,19 @@
 #include "game/arrange/arrange_team.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+
+/* Initial Menu: 0x2D00 bytes. */
+typedef struct InitialMenu {
+    /* 0000 */ void *vtable;
+    u8 pad4[0x2B4C];
+    /* 2B50 */ void *unk2B50;
+    /* 2B54 */ s32 unk2B54;
+    /* 2B58 */ s32 unk2B58;
+    u8 pad2B5C[0x6C];
+    /* 2BC8 */ s32 unk2BC8;
+    /* 2BCC */ void *unk2BCC;
+    u8 pad2BD0[0x130];
+} InitialMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -90,15 +103,15 @@ void *InitialMenu_Create(void *arg0) {
     u8 *p;
     s32 i;
     KeyboardScreen_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_3BF8);
+    ((InitialMenu *)arg0)->vtable = ((u8 *)lbl_1_data_3BF8);
     ListCursor_Create((u8 *)arg0 + 0x2B5C);
     PictureList_Create((u8 *)arg0 + 0x2BD0);
     Picture_Create((u8 *)arg0 + 0x2BF0);
     M2C_FIELD(arg0, s32 *, 0x2BCC) = 0;
     M2C_FIELD(arg0, s32 *, 0x2B50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC8) = 0;
+    ((InitialMenu *)arg0)->unk2B54 = 0;
+    ((InitialMenu *)arg0)->unk2B58 = 0;
+    ((InitialMenu *)arg0)->unk2BC8 = 0;
     p = (u8 *)Arrange_GetEditedSlot();
     for (i = 0; i < 2; i++) {
         s[i] = ((u16 *)&lbl_1_rodata_2C70)[i];
@@ -191,7 +204,7 @@ extern "C" void InitialMenu_Refresh(VObj41298 *arg0) {
 /* One frame of the initial screen: on the buttons or on the keyboard. */
 extern "C" void InitialMenu_Update(VObj41298 *arg0) {
     KeyboardScreen_Update(arg0);
-    switch (*(s32 *)((u8 *)arg0 + 0x2BC8)) {
+    switch (((InitialMenu *)arg0)->unk2BC8) {
     case 0:
         InitialMenu_UpdateButtons(arg0);
         break;
@@ -326,7 +339,7 @@ extern "C" void InitialMenu_TypeLetter(VObj41298 *arg0, s32 arg1) {
         InitialMenu_SetOnKeyboard(arg0, 0);
     }
     v = *(u16 *)TextField_GetChars(fn_1_CA6FC(arg0));
-    TeamPanel_ShowInitial(M2C_FIELD(arg0, void **, 0x2BCC), v);
+    TeamPanel_ShowInitial(((InitialMenu *)arg0)->unk2BCC, v);
     if (KeyboardScreen_CompareText((u16 *)((u8 *)arg0 + 0x2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)), 1) != 0) {
         ((VObj41298 *)((u8 *)arg0 + 0x2BF0))->v10(0);
     } else {
@@ -407,10 +420,10 @@ void InitialMenu_BuildParts(u8 *p) {
 /* Shows the name, initial and city the team has now. */
 void InitialMenu_Start(void *arg0) {
     u8 *p = (u8 *)Arrange_GetEditedSlot() + 0x42;
-    TeamPanel_SetName(M2C_FIELD(arg0, void **, 0x2BCC), p);
-    TeamPanel_SetInitial(M2C_FIELD(arg0, void **, 0x2BCC), p[0x15]);
-    TeamPanel_SetInitialColor(M2C_FIELD(arg0, void **, 0x2BCC), p[0x1C]);
-    TeamPanel_SetCity(M2C_FIELD(arg0, void **, 0x2BCC), p[0x16]);
+    TeamPanel_SetName(((InitialMenu *)arg0)->unk2BCC, p);
+    TeamPanel_SetInitial(((InitialMenu *)arg0)->unk2BCC, p[0x15]);
+    TeamPanel_SetInitialColor(((InitialMenu *)arg0)->unk2BCC, p[0x1C]);
+    TeamPanel_SetCity(((InitialMenu *)arg0)->unk2BCC, p[0x16]);
     fn_1_E4000(fn_1_CA6FC(arg0), (u8 *)arg0 + 0x2CF0);
     InitialMenu_SetOnKeyboard(arg0, 0);
     Keyboard_SetLetterSet(fn_1_CA6F4(arg0), 6);
@@ -444,7 +457,7 @@ extern "C" void InitialMenu_MoveHighlight(void *arg0) {
     M2C_FIELD(arg0, VObj41F54 **, 0x2B50)->v10(1);
     n = ListCursor_GetIndex((u8 *)arg0 + 0x2B5C);
     Pane_GetWorldPos(v, ((VObj41F54 *)((u8 *)arg0 + 0x2BD0))->v14(n));
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x2B50), v[0], v[1]);
+    Pane_SetPosXY(((InitialMenu *)arg0)->unk2B50, v[0], v[1]);
     switch (n) {
     case 0:
         Keyboard_ShowCursors(fn_1_CA6F4(arg0), 1);
@@ -464,13 +477,13 @@ void Sprite_LoadImage(void *, s32, void *);
 void TeamInitial_SetLetter(void *arg0, s32 arg1);
 /* Passes the control to the keyboard or to the side buttons. */
 void InitialMenu_SetOnKeyboard(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x2BC8) = arg1;
+    ((InitialMenu *)arg0)->unk2BC8 = arg1;
     if (arg1 == 1) {
         Keyboard_ShowFrame(fn_1_CA6F4(arg0), 1);
-        CursorFrame_SetStill(M2C_FIELD(arg0, void **, 0x2B50), 1);
+        CursorFrame_SetStill(((InitialMenu *)arg0)->unk2B50, 1);
     } else if (arg1 == 0) {
         Keyboard_ShowFrame(fn_1_CA6F4(arg0), 0);
-        CursorFrame_SetStill(M2C_FIELD(arg0, void **, 0x2B50), 0);
+        CursorFrame_SetStill(((InitialMenu *)arg0)->unk2B50, 0);
     }
 }
 /* header of a sprite picture in memory */

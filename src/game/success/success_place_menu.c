@@ -26,6 +26,7 @@
 #include "engine/2d/picture.h"
 #include "engine/file/surf_builder.h"
 #include "game/success/success_window.h"
+#include "game/success/success_place_menu_data.h"
 struct Obj215A88;
 
 extern void Picture_SetAlpha(void *, s32);
@@ -339,18 +340,18 @@ void SuccessPlaceMenu_UpdateMap(void *);
 /* Moves every part of the menu of places and tells whether the icons still move. */
 s32 SuccessPlaceMenu_UpdateParts(void *arg0) {
     s32 ret;
-    s8 state = *(s8 *)((u8 *)arg0 + 0x1D1);
+    s8 state = ((SuccessPlaceMenu *)arg0)->unk1D1;
     if (state == -1) {
-        *(s16 *)((u8 *)arg0 + 0x1D2) -= 0x15;
-        if (*(s16 *)((u8 *)arg0 + 0x1D2) <= 0) {
-            *(s16 *)((u8 *)arg0 + 0x1D2) = 0;
-            *(s8 *)((u8 *)arg0 + 0x1D1) = 0;
+        ((SuccessPlaceMenu *)arg0)->unk1D2 -= 0x15;
+        if (((SuccessPlaceMenu *)arg0)->unk1D2 <= 0) {
+            ((SuccessPlaceMenu *)arg0)->unk1D2 = 0;
+            ((SuccessPlaceMenu *)arg0)->unk1D1 = 0;
         }
     } else if (state == 2) {
-        *(s16 *)((u8 *)arg0 + 0x1D2) += 0x15;
-        if (*(s16 *)((u8 *)arg0 + 0x1D2) >= 0xFF) {
-            *(s16 *)((u8 *)arg0 + 0x1D2) = 0xFF;
-            *(s8 *)((u8 *)arg0 + 0x1D1) = 1;
+        ((SuccessPlaceMenu *)arg0)->unk1D2 += 0x15;
+        if (((SuccessPlaceMenu *)arg0)->unk1D2 >= 0xFF) {
+            ((SuccessPlaceMenu *)arg0)->unk1D2 = 0xFF;
+            ((SuccessPlaceMenu *)arg0)->unk1D1 = 1;
         }
     }
     ret = SuccessPlaceMenu_UpdateIcons(arg0);
@@ -365,11 +366,11 @@ s32 SuccessPlaceMenu_UpdateParts(void *arg0) {
 /* Fades the background of the menu of places in and out. */
 extern "C" void SuccessPlaceMenu_UpdateBackground(u8 *arg0) {
     int show = 0;
-    if (*(s8 *)(arg0 + 0x1D1) != 0) {
-        s16 val = *(s16 *)(arg0 + 0x1D2);
-        if (*(s16 *)(arg0 + 0x1D4) != val) {
-            *(s16 *)(arg0 + 0x1D4) = val;
-            Node_SetAlpha(*(void **)(arg0 + 0xD0), (f32)val / 255.0f);
+    if (((SuccessPlaceMenu *)arg0)->unk1D1 != 0) {
+        s16 val = ((SuccessPlaceMenu *)arg0)->unk1D2;
+        if (((SuccessPlaceMenu *)arg0)->unk1D4 != val) {
+            ((SuccessPlaceMenu *)arg0)->unk1D4 = val;
+            Node_SetAlpha(((SuccessPlaceMenu *)arg0)->unkD0, (f32)val / 255.0f);
         }
         show = 1;
     }
@@ -497,7 +498,7 @@ extern "C" void SuccessPlaceMenu_DrawPlayer(u8 *arg0, s32 arg1, s32 arg2, s32 ar
     if (arg2 == 0) {
         Picture_SetPaletteOffset(p, v);
     }
-    Picture_SetAlpha(p, *(s16 *)(arg0 + 0x1D6));
+    Picture_SetAlpha(p, ((SuccessPlaceMenu *)arg0)->unk1D6);
     ((V1FC75C *)p)->vf10(1);
 }
 #pragma cplusplus reset
@@ -522,7 +523,7 @@ extern "C" void SuccessPlaceMenu_HidePlayer(u8 *arg0) {
 /* Writes the text of the place pointed at. */
 extern "C" void SuccessPlaceMenu_DrawDescription(u8 *arg0) {
     s32 idx = SuccessPlaceMenu_GetSelected((Obj215A88 *)arg0) - 7;
-    SuccessWindow_ShowText(*(void **)(arg0 + 0xEC), (void *)lbl_1_data_5A510[idx].unkC, 0x2E, 0x5C);
+    SuccessWindow_ShowText(((SuccessPlaceMenu *)arg0)->unkEC, (void *)lbl_1_data_5A510[idx].unkC, 0x2E, 0x5C);
     (*(V1FC75C **)(arg0 + 0xEC))->vf10(1);
 }
 /* Opens and closes the box of the description. */
@@ -578,18 +579,18 @@ extern "C" void SuccessPlaceMenu_BlinkCursor(u8 *arg0) {
     int i;
     u8 *p = arg0;
 
-    if (arg0[0x1BE] != 0) {
-        arg0[0x41] = 9;
+    if (((SuccessPlaceMenu *)arg0)->unk1BE != 0) {
+        ((SuccessPlaceMenu *)arg0)->unk41 = 9;
         (*(V1FC75C **)(arg0 + 0x3C))->vf10(0);
         for (i = 0; i < 8; i++) {
             (*(V1FC75C **)(p + 0xA4))->vf10(0);
             p += 4;
         }
     } else {
-        arg0[0x41] = arg0[0x41] + 1;
-        if ((s8)arg0[0x41] >= 9) {
-            arg0[0x41] = 0;
-            arg0[0x42] ^= 1;
+        ((SuccessPlaceMenu *)arg0)->unk41 = ((SuccessPlaceMenu *)arg0)->unk41 + 1;
+        if ((s8)((SuccessPlaceMenu *)arg0)->unk41 >= 9) {
+            ((SuccessPlaceMenu *)arg0)->unk41 = 0;
+            ((SuccessPlaceMenu *)arg0)->unk42 ^= 1;
             ((VObj_1FE2B0 *)arg0)->vf24();
         }
     }
@@ -605,12 +606,12 @@ extern "C" void SuccessPlaceMenu_DrawCursor(u8 *arg0) {
         delete obj;
         *(S1FC120Obj **)(arg0 + 0x38) = 0;
     }
-    *(s32 *)(arg0 + 0x38) = (s32)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup((void *)(*(s32 *)(arg0 + 0x38)), 0x103D, lbl_1_data_5A508[(s8)arg0[0x42]]);
-    Picture_SetData((void *)(*(s32 *)(arg0 + 0x3C)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x38)), 1)));
-    Pane_SetPosXY(*(void **)(arg0 + 0x3C), (f32)((s8)arg0[0x40] * 0x3C + 0x12), 21.0f);
+    ((SuccessPlaceMenu *)arg0)->surfBuilder38 = (s32)SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup((void *)(((SuccessPlaceMenu *)arg0)->surfBuilder38), 0x103D, lbl_1_data_5A508[(s8)((SuccessPlaceMenu *)arg0)->unk42]);
+    Picture_SetData((void *)(((SuccessPlaceMenu *)arg0)->unk3C), (void *)((s32)SurfBuilder_Build((void *)(((SuccessPlaceMenu *)arg0)->surfBuilder38), 1)));
+    Pane_SetPosXY(*(void **)(arg0 + 0x3C), (f32)((s8)((SuccessPlaceMenu *)arg0)->unk40 * 0x3C + 0x12), 21.0f);
     (*(V1FC75C **)(arg0 + 0x3C))->vf10(1);
-    if (*(s32 *)(arg0 + 0xA4) != 0) {
+    if (((SuccessPlaceMenu *)arg0)->unkA4 != 0) {
         idx = SuccessPlaceMenu_GetSelected((Obj215A88 *)arg0);
         for (i = 0; i < 8; i++) {
             (*(V1FC75C **)(arg0 + i * 4 + 0xA4))->vf10(arg0[i + 0xC4] == idx);
@@ -633,30 +634,30 @@ extern "C" void SuccessPlaceMenu_HideCursor(u8 *arg0) {
 
 /* Clears what the eight icons show. */
 void SuccessPlaceMenu_InitIcons(void *arg0) {
-    *(u8 *)((u8 *)arg0 + 0x15C) = 0;
-    *(u16 *)((u8 *)arg0 + 0x15E) = 0;
-    *(u16 *)((u8 *)arg0 + 0x160) = 0;
-    *(u8 *)((u8 *)arg0 + 0x168) = 0;
-    *(u16 *)((u8 *)arg0 + 0x16A) = 0;
-    *(u16 *)((u8 *)arg0 + 0x16C) = 0;
-    *(u8 *)((u8 *)arg0 + 0x174) = 0;
-    *(u16 *)((u8 *)arg0 + 0x176) = 0;
-    *(u16 *)((u8 *)arg0 + 0x178) = 0;
-    *(u8 *)((u8 *)arg0 + 0x180) = 0;
-    *(u16 *)((u8 *)arg0 + 0x182) = 0;
-    *(u16 *)((u8 *)arg0 + 0x184) = 0;
-    *(u8 *)((u8 *)arg0 + 0x18C) = 0;
-    *(u16 *)((u8 *)arg0 + 0x18E) = 0;
-    *(u16 *)((u8 *)arg0 + 0x190) = 0;
-    *(u8 *)((u8 *)arg0 + 0x198) = 0;
-    *(u16 *)((u8 *)arg0 + 0x19A) = 0;
-    *(u16 *)((u8 *)arg0 + 0x19C) = 0;
-    *(u8 *)((u8 *)arg0 + 0x1A4) = 0;
-    *(u16 *)((u8 *)arg0 + 0x1A6) = 0;
-    *(u16 *)((u8 *)arg0 + 0x1A8) = 0;
-    *(u8 *)((u8 *)arg0 + 0x1B0) = 0;
-    *(u16 *)((u8 *)arg0 + 0x1B2) = 0;
-    *(u16 *)((u8 *)arg0 + 0x1B4) = 0;
+    ((SuccessPlaceMenu *)arg0)->unk15C = 0;
+    ((SuccessPlaceMenu *)arg0)->unk15E = 0;
+    ((SuccessPlaceMenu *)arg0)->unk160 = 0;
+    ((SuccessPlaceMenu *)arg0)->unk168 = 0;
+    ((SuccessPlaceMenu *)arg0)->unk16A = 0;
+    ((SuccessPlaceMenu *)arg0)->unk16C = 0;
+    ((SuccessPlaceMenu *)arg0)->unk174 = 0;
+    ((SuccessPlaceMenu *)arg0)->unk176 = 0;
+    ((SuccessPlaceMenu *)arg0)->unk178 = 0;
+    ((SuccessPlaceMenu *)arg0)->unk180 = 0;
+    ((SuccessPlaceMenu *)arg0)->unk182 = 0;
+    ((SuccessPlaceMenu *)arg0)->unk184 = 0;
+    ((SuccessPlaceMenu *)arg0)->unk18C = 0;
+    ((SuccessPlaceMenu *)arg0)->unk18E = 0;
+    ((SuccessPlaceMenu *)arg0)->unk190 = 0;
+    ((SuccessPlaceMenu *)arg0)->unk198 = 0;
+    ((SuccessPlaceMenu *)arg0)->unk19A = 0;
+    ((SuccessPlaceMenu *)arg0)->unk19C = 0;
+    ((SuccessPlaceMenu *)arg0)->unk1A4 = 0;
+    ((SuccessPlaceMenu *)arg0)->unk1A6 = 0;
+    ((SuccessPlaceMenu *)arg0)->unk1A8 = 0;
+    ((SuccessPlaceMenu *)arg0)->unk1B0 = 0;
+    ((SuccessPlaceMenu *)arg0)->unk1B2 = 0;
+    ((SuccessPlaceMenu *)arg0)->unk1B4 = 0;
 }
 
 s32 SuccessPlaceMenu_TakeNextIcon(void *arg0, s32 arg1, s32 arg2);
@@ -765,7 +766,7 @@ void SuccessPlaceMenu_SetIconGoal(void *arg0, s32 arg1);
 void SuccessPlaceMenu_StartIcons(void *arg0, s8 arg1) {
     s32 i;
     *(s8 *)((u8 *)arg0 + 0x1BE) = arg1;
-    for (i = 0; i < *(s8 *)((u8 *)arg0 + 0x1BD); i++) {
+    for (i = 0; i < ((SuccessPlaceMenu *)arg0)->unk1BD; i++) {
         SuccessPlaceMenu_SetIconGoal(arg0, i);
     }
 }
@@ -868,7 +869,7 @@ extern "C" void SuccessPlaceMenu_DrawMap(u8 *arg0) {
         delete obj;
         *(S1FC120Obj **)(arg0 + 0xF0) = 0;
     }
-    *(s32 *)(arg0 + 0xF0) = (s32)SurfBuilder_Create(0x40);
+    ((SuccessPlaceMenu *)arg0)->surfBuilderF0 = (s32)SurfBuilder_Create(0x40);
     pos[0] = 0;
     pos[1] = 0;
     SuccessPlaceMenu_AddMapMark(arg0, 0, pos);
@@ -881,7 +882,7 @@ extern "C" void SuccessPlaceMenu_DrawMap(u8 *arg0) {
         kind = idx != 0 ? 1 : 4;
         SuccessPlaceMenu_AddMapMark(arg0, kind, Layout_GetPlace(0x103D, lbl_1_data_5A7CC[idx]));
     }
-    Picture_SetData((void *)(*(s32 *)(arg0 + 0xF4)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0xF0)), 1)));
+    Picture_SetData((void *)(((SuccessPlaceMenu *)arg0)->unkF4), (void *)((s32)SurfBuilder_Build((void *)(((SuccessPlaceMenu *)arg0)->surfBuilderF0), 1)));
     Pane_SetPosXY(*(void **)(arg0 + 0xF4), 0.0f, -54.0f);
 }
 #pragma cplusplus reset
@@ -894,7 +895,7 @@ void SuccessPlaceMenu_SetMapPicture(void *arg0, s32 arg1, s32 arg2) {
 
 /* Adds a mark to the map. */
 void SuccessPlaceMenu_AddMapMark(u8 *arg0, s32 arg1, s16 *arg2) {
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0xF0)), 0x103D, lbl_1_data_5A7A0[arg1], arg2[0], arg2[1]);
+    SurfBuilder_AddFromFileAt((void *)(((SuccessPlaceMenu *)arg0)->surfBuilderF0), 0x103D, lbl_1_data_5A7A0[arg1], arg2[0], arg2[1]);
 }
 
 #pragma cplusplus on

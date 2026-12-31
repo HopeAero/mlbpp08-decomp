@@ -31,6 +31,13 @@
 #include "game/edit/looks_editor.h"
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/sound/commentary_queue.h"
+
+/* Life Ability Menu: 0x3020 bytes. */
+typedef struct LifeAbilityMenu {
+    u8 pad0[0x2BA0];
+    /* 2BA0 */ void *unk2BA0;
+    u8 pad2BA4[0x47C];
+} LifeAbilityMenu;
 #pragma cplusplus on
 extern "C" void SeasonScreen_Refresh(void *);
 #pragma cplusplus reset
@@ -529,7 +536,7 @@ void LifeAbilityMenu_RequestFiles(void *arg0) {
 void LifeAbilityMenu_BuildStep(void *arg0) {
     SeasonScreen_Build(arg0);
     Screen_AddTitle(arg0, 0xF7D, background_40D8E8);
-    *(void **)((u8 *)arg0 + 0x2BA0) = Life_GetPlayerRecord();
+    ((LifeAbilityMenu *)arg0)->unk2BA0 = Life_GetPlayerRecord();
     LifeAbilityMenu_Build((Scene_40D8E8 *)arg0);
     Screen_SetState(arg0, 5);
 }

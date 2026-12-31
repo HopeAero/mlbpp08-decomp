@@ -14,6 +14,16 @@
 #include "game/ui/stretch_frame.h"
 #include "game/save/file_save_block.h"
 #include "game/arrange/uniform_editor.h"
+
+/* Zone Grid: 0xB40 bytes. */
+typedef struct ZoneGrid {
+    u8 pad0[0x3C];
+    /* 03C */ u8 unk3C;
+    u8 pad3D[0xAEF];
+    /* B2C */ s32 unkB2C;
+    /* B30 */ s32 unkB30;
+    u8 padB34[0xC];
+} ZoneGrid;
 #pragma cplusplus on
 struct V713B4 {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -1101,43 +1111,43 @@ struct V71BF4 {
 };
 /* Buttons of the board: A turns a square on or off, OK and B end it. */
 extern "C" void ZoneGrid_Update(u8 *self) {
-    if (*(s32 *)(self + 0xb2c) != 1) {
+    if (((ZoneGrid *)self)->unkB2C != 1) {
         return;
     }
-    if (((s32 (*)(u8))Input_IsAcceptPressed)(self[0x3c])) {
+    if (((s32 (*)(u8))Input_IsAcceptPressed)(((ZoneGrid *)self)->unk3C)) {
         ((void (*)(void *, s32))Sound_PlayEffect)(((void *(*)(void))Engine_GetSound)(), 0x1001);
         if (((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40) == 9) {
-            *(s32 *)(self + 0xb30) = 1;
+            ((ZoneGrid *)self)->unkB30 = 1;
         } else {
             u8 i = ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40);
             { u8 *p = self + i; p[0xb20] = (p[0xb20] ^ 1) != 0; }
             ((V71BF4 *)self)->v40(i);
         }
-    } else if (((s32 (*)(u8))Input_IsCancelPressed)(self[0x3c])) {
+    } else if (((s32 (*)(u8))Input_IsCancelPressed)(((ZoneGrid *)self)->unk3C)) {
         ((void (*)(void *, s32))Sound_PlayEffect)(((void *(*)(void))Engine_GetSound)(), 0x1002);
         if (((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40) != 9) {
             ((void (*)(void *, s32))ListCursor_SetIndex)(self + 0x40, 9);
             ((V71BF4 *)self)->v60((u8)((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40));
         } else {
-            *(s32 *)(self + 0xb30) = 2;
+            ((ZoneGrid *)self)->unkB30 = 2;
         }
     }
-    else if (((s32 (*)(u8))Input_IsUpPressed)(self[0x3c])) {
+    else if (((s32 (*)(u8))Input_IsUpPressed)(((ZoneGrid *)self)->unk3C)) {
         ((void (*)(void *, s32))Sound_PlayEffect)(((void *(*)(void))Engine_GetSound)(), 0x1000);
         ((void (*)(void *))ListCursor_MoveUp)(self + 0x40);
         ((V71BF4 *)self)->v60((u8)((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40));
     }
-    else if (((s32 (*)(u8))Input_IsDownPressed)(self[0x3c])) {
+    else if (((s32 (*)(u8))Input_IsDownPressed)(((ZoneGrid *)self)->unk3C)) {
         ((void (*)(void *, s32))Sound_PlayEffect)(((void *(*)(void))Engine_GetSound)(), 0x1000);
         ((void (*)(void *))ListCursor_MoveDown)(self + 0x40);
         ((V71BF4 *)self)->v60((u8)((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40));
     }
-    else if (((s32 (*)(u8))Input_IsLeftPressed)(self[0x3c])) {
+    else if (((s32 (*)(u8))Input_IsLeftPressed)(((ZoneGrid *)self)->unk3C)) {
         ((void (*)(void *, s32))Sound_PlayEffect)(((void *(*)(void))Engine_GetSound)(), 0x1000);
         ((void (*)(void *))ListCursor_MoveLeft)(self + 0x40);
         ((V71BF4 *)self)->v60((u8)((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40));
     }
-    else if (((s32 (*)(u8))Input_IsRightPressed)(self[0x3c])) {
+    else if (((s32 (*)(u8))Input_IsRightPressed)(((ZoneGrid *)self)->unk3C)) {
         ((void (*)(void *, s32))Sound_PlayEffect)(((void *(*)(void))Engine_GetSound)(), 0x1000);
         ((void (*)(void *))ListCursor_MoveRight)(self + 0x40);
         ((V71BF4 *)self)->v60((u8)((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40));
@@ -1181,13 +1191,13 @@ extern "C" void ZoneGrid_Show(u8 *arg0) {
 
 /* Tells whether the board was closed with OK. */
 int ZoneGrid_IsAccepted(u8 *arg0) {
-    return *(s32 *)(arg0 + 0xB30) == 1;
+    return ((ZoneGrid *)arg0)->unkB30 == 1;
 }
 
 void fn_1_71E7C(void *p, s32 v) { *(s32 *)((u8 *)p + 0xb2c) = v; }
 
 /* Tells whether the board was left with B. */
-s32 ZoneGrid_IsCancelled(void *p) { return *(s32 *)((u8 *)p + 0xb30) == 2; }
+s32 ZoneGrid_IsCancelled(void *p) { return ((ZoneGrid *)p)->unkB30 == 2; }
 
 int fn_1_71E98(u8 *arg0) {
     return *(s32 *)(arg0 + 0xB30) == 1;

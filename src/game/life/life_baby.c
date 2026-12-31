@@ -15,6 +15,13 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/batter_grade_row.h"
 
+/* Life Face Picker: 0x850 bytes. */
+typedef struct LifeFacePicker {
+    u8 pad0[0x140];
+    /* 140 */ void *unk140;
+    u8 pad144[0x70C];
+} LifeFacePicker;
+
 void LifeFacePicker_BuildFaces(void *);
 void LifeFacePicker_BuildPanel(void *);
 void fn_1_47F254(void *);
@@ -323,10 +330,10 @@ void LifeFacePicker_BuildPanel(void *arg0) {
     Layout_LoadPoint(a, lbl_1_data_13B2A8, lbl_1_data_13B2E8[0]);
     Layout_LoadPoint(b, lbl_1_data_13B2A8, lbl_1_data_13B2E8[1]);
     obj = Screen_CreatePanel(arg0, 0);
-    M2C_FIELD(arg0, void **, 0x140) = obj;
+    ((LifeFacePicker *)arg0)->unk140 = obj;
     Pane_SetRoot(obj, 0);
     M2C_FIELD(arg0, VObj47F2C4 **, 0x140)->vf3C(b[0] - a[0], b[1] - a[1]);
-    Pane_SetPos(M2C_FIELD(arg0, void **, 0x140), a);
+    Pane_SetPos(((LifeFacePicker *)arg0)->unk140, a);
     M2C_FIELD(arg0, VObj47F2C4 **, 0x140)->vf10(1);
 }
 

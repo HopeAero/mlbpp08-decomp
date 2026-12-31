@@ -11,6 +11,19 @@
 #include "game/roster/pitch_chart.h"
 #include "engine/file/file_data.h"
 
+/* Warm Up Gauge: 0x310 bytes. */
+typedef struct WarmUpGauge {
+    u8 pad0[0x1E0];
+    /* 1E0 */ s32 unk1E0;
+    /* 1E4 */ s32 unk1E4;
+    /* 1E8 */ s32 unk1E8;
+    /* 1EC */ s32 unk1EC;
+    /* 1F0 */ s32 unk1F0;
+    /* 1F4 */ s32 unk1F4;
+    /* 1F8 */ void *surf;
+    u8 pad1FC[0x114];
+} WarmUpGauge;
+
 extern void *lbl_1_data_64A0[];
 extern void *lbl_1_data_64E0[22];
 extern void *Picture_ResolveData(s32, u32);
@@ -395,17 +408,17 @@ extern "C" void WarmUpGauge_Build(u8 *arg0) {
     Screen_AttachNode(arg0 + 0xE0, arg0);
     Pane_SetRoot(arg0 + 0xE0, 0);
     Picture_Load(arg0 + 0xE0, 0x1F, 0x400E6B40);
-    *(s32 *)(arg0 + 0x1E0) = (s32)FileData_LoadTexture(0x1F, 0x400E6C00);
-    *(s32 *)(arg0 + 0x1E4) = (s32)FileData_LoadPalette(0x1F, 0x400E7860);
-    *(s32 *)(arg0 + 0x1E8) = (s32)FileData_LoadPalette(0x1F, 0x400E7CA0);
-    *(s32 *)(arg0 + 0x1EC) = (s32)FileData_LoadPalette(0x1F, 0x400E7A80);
-    *(s32 *)(arg0 + 0x1F0) = (s32)FileData_LoadPalette(0x1F, 0x400E7EC0);
-    *(s32 *)(arg0 + 0x1F4) = (s32)FileData_LoadPalette(0x1F, 0x400E7640);
-    *(void **)(arg0 + 0x1F8) = Surf_Create(1, arg0 + 0x1E0, 5, arg0 + 0x1E4, 1);
-    Surf_SetQuadArea(*(void **)(arg0 + 0x1F8), 0, 2, 3, 0x18, 0, 0x14, 0x14, 0);
+    ((WarmUpGauge *)arg0)->unk1E0 = (s32)FileData_LoadTexture(0x1F, 0x400E6C00);
+    ((WarmUpGauge *)arg0)->unk1E4 = (s32)FileData_LoadPalette(0x1F, 0x400E7860);
+    ((WarmUpGauge *)arg0)->unk1E8 = (s32)FileData_LoadPalette(0x1F, 0x400E7CA0);
+    ((WarmUpGauge *)arg0)->unk1EC = (s32)FileData_LoadPalette(0x1F, 0x400E7A80);
+    ((WarmUpGauge *)arg0)->unk1F0 = (s32)FileData_LoadPalette(0x1F, 0x400E7EC0);
+    ((WarmUpGauge *)arg0)->unk1F4 = (s32)FileData_LoadPalette(0x1F, 0x400E7640);
+    ((WarmUpGauge *)arg0)->surf = Surf_Create(1, arg0 + 0x1E0, 5, arg0 + 0x1E4, 1);
+    Surf_SetQuadArea(((WarmUpGauge *)arg0)->surf, 0, 2, 3, 0x18, 0, 0x14, 0x14, 0);
     Screen_AttachNode(arg0 + 0x200, arg0 + 0xE0);
     Pane_SetRoot(arg0 + 0x200, 0);
-    Picture_SetData(arg0 + 0x200, *(u8 **)(arg0 + 0x1F8) + 0x1C);
+    Picture_SetData(arg0 + 0x200, (u8 *)((WarmUpGauge *)arg0)->surf + 0x1C);
 }
 
 #pragma scheduling on

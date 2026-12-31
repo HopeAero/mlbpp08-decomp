@@ -26,6 +26,33 @@
 #include "game/ui/scroll_window.h"
 #include "game/arrange/arrange_teams_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/league/league_number_input_data.h"
+
+/* League Main Match Card: 0x120 bytes. */
+typedef struct LeagueMainMatchCard {
+    u8 pad0[0xE0];
+    /* 0E0 */ void *unkE0;
+    /* 0E4 */ void *unkE4;
+    /* 0E8 */ void *unkE8;
+    /* 0EC */ void *stretchBar;
+    /* 0F0 */ void *window;
+    u8 padF4[0x18];
+    /* 10C */ void *picture10C;
+    /* 110 */ void *picture110;
+    u8 pad114[0xC];
+} LeagueMainMatchCard;
+
+/* League Schedule Match Card: 0x110 bytes. */
+typedef struct LeagueScheduleMatchCard {
+    u8 pad0[0xE0];
+    /* 0E0 */ void *unkE0;
+    u8 padE4[0x4];
+    /* 0E8 */ void *unkE8;
+    /* 0EC */ void *stretchBar;
+    /* 0F0 */ void *window;
+    u8 padF4[0x18];
+    /* 10C */ void *picture;
+} LeagueScheduleMatchCard;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -630,22 +657,22 @@ extern void *lbl_1_data_12A22C[];
 void LeagueMainMatchCard_BuildBackground(void *arg0) {
     void *parent;
     s32 i;
-    parent = *(void **)((u8 *)arg0 + 0xE0);
-    *(void **)((u8 *)arg0 + 0xEC) = StretchBar_New(parent);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0xEC), 0);
-    StretchBar_SetAxis(*(void **)((u8 *)arg0 + 0xEC), 0);
-    StretchBar_LoadPictures(*(void **)((u8 *)arg0 + 0xEC), 0x945, lbl_1_data_12A150[0], lbl_1_data_12A150[1], lbl_1_data_12A150[2]);
-    StretchBar_SetWidth(*(void **)((u8 *)arg0 + 0xEC), 284.0f);
-    *(void **)((u8 *)arg0 + 0xF0) = Window_New(parent);
-    Window_SetImmediateDraw(*(void **)((u8 *)arg0 + 0xF0), 0);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0xF0), 0);
+    parent = ((LeagueMainMatchCard *)arg0)->unkE0;
+    ((LeagueMainMatchCard *)arg0)->stretchBar = StretchBar_New(parent);
+    Pane_SetRoot(((LeagueMainMatchCard *)arg0)->stretchBar, 0);
+    StretchBar_SetAxis(((LeagueMainMatchCard *)arg0)->stretchBar, 0);
+    StretchBar_LoadPictures(((LeagueMainMatchCard *)arg0)->stretchBar, 0x945, lbl_1_data_12A150[0], lbl_1_data_12A150[1], lbl_1_data_12A150[2]);
+    StretchBar_SetWidth(((LeagueMainMatchCard *)arg0)->stretchBar, 284.0f);
+    ((LeagueMainMatchCard *)arg0)->window = Window_New(parent);
+    Window_SetImmediateDraw(((LeagueMainMatchCard *)arg0)->window, 0);
+    Pane_SetRoot(((LeagueMainMatchCard *)arg0)->window, 0);
     for (i = 0; i < 2; i++) {
-        Window_AddText(*(void **)((u8 *)arg0 + 0xF0), 0xA98, lbl_1_data_12A15C, 0x93E, lbl_1_data_12A188[i]);
+        Window_AddText(((LeagueMainMatchCard *)arg0)->window, 0xA98, lbl_1_data_12A15C, 0x93E, lbl_1_data_12A188[i]);
     }
-    Window_AddPicture(*(void **)((u8 *)arg0 + 0xF0), 0x945, lbl_1_data_12A164, 0x93E, lbl_1_data_12A17C);
-    Window_AddPicture(*(void **)((u8 *)arg0 + 0xF0), 0x945, lbl_1_data_12A168, 0x93E, lbl_1_data_12A1A0[0]);
-    Window_AddPicture(*(void **)((u8 *)arg0 + 0xF0), 0x945, lbl_1_data_12A168, 0x93E, lbl_1_data_12A1A0[1]);
-    Window_FlushBatch(*(void **)((u8 *)arg0 + 0xF0));
+    Window_AddPicture(((LeagueMainMatchCard *)arg0)->window, 0x945, lbl_1_data_12A164, 0x93E, lbl_1_data_12A17C);
+    Window_AddPicture(((LeagueMainMatchCard *)arg0)->window, 0x945, lbl_1_data_12A168, 0x93E, lbl_1_data_12A1A0[0]);
+    Window_AddPicture(((LeagueMainMatchCard *)arg0)->window, 0x945, lbl_1_data_12A168, 0x93E, lbl_1_data_12A1A0[1]);
+    Window_FlushBatch(((LeagueMainMatchCard *)arg0)->window);
 }
 
 #pragma use_lmw_stmw on
@@ -669,15 +696,15 @@ void LeagueMainMatchCard_BuildParts(void *arg0) {
     u32 *nameIds;
     s32 i;
     s32 k;
-    *(void **)((u8 *)arg0 + 0x10C) = Picture_AddFromFile(*(void **)((u8 *)arg0 + 0xE4), 0x945, lbl_1_data_12A160, 0);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x10C), 0);
+    ((LeagueMainMatchCard *)arg0)->picture10C = Picture_AddFromFile(((LeagueMainMatchCard *)arg0)->unkE4, 0x945, lbl_1_data_12A160, 0);
+    Pane_SetRoot(((LeagueMainMatchCard *)arg0)->picture10C, 0);
     SeasonLayout_GetPicturePosition(leftPos, 0x93E, lbl_1_data_12A178);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0x10C), leftPos);
-    *(void **)((u8 *)arg0 + 0x110) = Picture_AddFromFile(*(void **)((u8 *)arg0 + 0xE8), 0x945, lbl_1_data_12A16C, 0);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x110), 0);
+    Pane_SetPos(((LeagueMainMatchCard *)arg0)->picture10C, leftPos);
+    ((LeagueMainMatchCard *)arg0)->picture110 = Picture_AddFromFile(((LeagueMainMatchCard *)arg0)->unkE8, 0x945, lbl_1_data_12A16C, 0);
+    Pane_SetRoot(((LeagueMainMatchCard *)arg0)->picture110, 0);
     SeasonLayout_GetPicturePosition(rightPos, 0x93E, lbl_1_data_12A180);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0x110), rightPos);
-    parent = *(void **)((u8 *)arg0 + 0xE8);
+    Pane_SetPos(((LeagueMainMatchCard *)arg0)->picture110, rightPos);
+    parent = ((LeagueMainMatchCard *)arg0)->unkE8;
     p = (u8 *)arg0;
     ids = lbl_1_data_12A1B8;
     for (i = 0; i < 2; i++) {
@@ -694,7 +721,7 @@ void LeagueMainMatchCard_BuildParts(void *arg0) {
     markIds[0] = lbl_1_data_12A1A8;
     markIds[1] = lbl_1_data_12A1B0[0];
     markIds[2] = lbl_1_data_12A1B0[1];
-    markParent = *(void **)((u8 *)arg0 + 0xE0);
+    markParent = ((LeagueMainMatchCard *)arg0)->unkE0;
     m = (u8 *)arg0;
     markId = markIds;
     for (k = 0; k < 3; k++) {
@@ -837,20 +864,20 @@ extern void Window_AddPicture(void *, s32, u32, s32, u32);
 void LeagueScheduleMatchCard_BuildBackground(void *arg0) {
     void *parent;
     s32 i;
-    parent = *(void **)((u8 *)arg0 + 0xE0);
-    *(void **)((u8 *)arg0 + 0xEC) = StretchBar_New(parent);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0xEC), 0);
-    StretchBar_SetAxis(*(void **)((u8 *)arg0 + 0xEC), 0);
-    StretchBar_LoadPictures(*(void **)((u8 *)arg0 + 0xEC), 0x945, lbl_1_data_12A150[0], lbl_1_data_12A150[1], lbl_1_data_12A150[2]);
-    StretchBar_SetWidth(*(void **)((u8 *)arg0 + 0xEC), 229.0f);
-    *(void **)((u8 *)arg0 + 0xF0) = Window_New(parent);
-    Window_SetImmediateDraw(*(void **)((u8 *)arg0 + 0xF0), 0);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0xF0), 0);
+    parent = ((LeagueScheduleMatchCard *)arg0)->unkE0;
+    ((LeagueScheduleMatchCard *)arg0)->stretchBar = StretchBar_New(parent);
+    Pane_SetRoot(((LeagueScheduleMatchCard *)arg0)->stretchBar, 0);
+    StretchBar_SetAxis(((LeagueScheduleMatchCard *)arg0)->stretchBar, 0);
+    StretchBar_LoadPictures(((LeagueScheduleMatchCard *)arg0)->stretchBar, 0x945, lbl_1_data_12A150[0], lbl_1_data_12A150[1], lbl_1_data_12A150[2]);
+    StretchBar_SetWidth(((LeagueScheduleMatchCard *)arg0)->stretchBar, 229.0f);
+    ((LeagueScheduleMatchCard *)arg0)->window = Window_New(parent);
+    Window_SetImmediateDraw(((LeagueScheduleMatchCard *)arg0)->window, 0);
+    Pane_SetRoot(((LeagueScheduleMatchCard *)arg0)->window, 0);
     for (i = 0; i < 2; i++) {
-        Window_AddText(*(void **)((u8 *)arg0 + 0xF0), 0xA98, lbl_1_data_12A15C, 0xA98, lbl_1_data_12A1C8[i]);
+        Window_AddText(((LeagueScheduleMatchCard *)arg0)->window, 0xA98, lbl_1_data_12A15C, 0xA98, lbl_1_data_12A1C8[i]);
     }
-    Window_AddPicture(*(void **)((u8 *)arg0 + 0xF0), 0x945, lbl_1_data_12A160, 0xA98, lbl_1_data_12A1C0);
-    Window_FlushBatch(*(void **)((u8 *)arg0 + 0xF0));
+    Window_AddPicture(((LeagueScheduleMatchCard *)arg0)->window, 0x945, lbl_1_data_12A160, 0xA98, lbl_1_data_12A1C0);
+    Window_FlushBatch(((LeagueScheduleMatchCard *)arg0)->window);
 }
 
 #pragma use_lmw_stmw on
@@ -867,11 +894,11 @@ void LeagueScheduleMatchCard_BuildParts(void *arg0) {
     u8 *q;
     u32 *nameIds;
     s32 i;
-    *(void **)((u8 *)arg0 + 0x10C) = Picture_AddFromFile(*(void **)((u8 *)arg0 + 0xE8), 0x945, lbl_1_data_12A16C, 0);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x10C), 0);
+    ((LeagueScheduleMatchCard *)arg0)->picture = Picture_AddFromFile(((LeagueScheduleMatchCard *)arg0)->unkE8, 0x945, lbl_1_data_12A16C, 0);
+    Pane_SetRoot(((LeagueScheduleMatchCard *)arg0)->picture, 0);
     SeasonLayout_GetPicturePosition(titlePos, 0xA98, lbl_1_data_12A1C4);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0x10C), titlePos);
-    parent = *(void **)((u8 *)arg0 + 0xE8);
+    Pane_SetPos(((LeagueScheduleMatchCard *)arg0)->picture, titlePos);
+    parent = ((LeagueScheduleMatchCard *)arg0)->unkE8;
     p = (u8 *)arg0;
     ids = lbl_1_data_12A1E0;
     for (i = 0; i < 2; i++) {
@@ -1112,7 +1139,7 @@ extern "C" void LeagueNumberInput_Update(Obj6928D8 *self) { (self->*self->m38)()
 
 void LeagueNumberInput_SetStep(void* arg0, s32 arg1) {
     extern void LeagueNumberInput_CopyStep(s32*, s32*);
-    *(s32 *)((u8 *)arg0 + 0x44) = arg1;
+    ((LeagueNumberInput *)arg0)->unk44 = arg1;
     {
         Unk399408Pair tbl = (*(Unk399408Pair *)lbl_1_rodata_28078);
         Unk399408 tmp = tbl.e[arg1];
@@ -1191,7 +1218,7 @@ extern "C" void LeagueNumberInput_Open(u8* arg0) {
 }
 #pragma cplusplus reset
 void LeagueNumberInput_SetAnswer(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x48) = arg1;
+    ((LeagueNumberInput *)arg0)->unk48 = arg1;
 }
 
 #pragma cplusplus on
@@ -1213,7 +1240,7 @@ extern "C" void LeagueNumberInput_Close(void* arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 s32 LeagueNumberInput_GetAnswer(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x48);
+    return ((LeagueNumberInput *)arg0)->unk48;
 }
 
 void LeagueNumberInput_SetValue(void* arg0, s32 arg1) {
@@ -1268,21 +1295,21 @@ void LeagueNumberInput_Build(u8 *arg0, void *arg1) {
     s32 i;
     void *p;
 
-    *(void **)(arg0 + 0x60) = p = Node_AddChild(arg1);
-    *(void **)(arg0 + 0x64) = p = NumberText_Create(p, 0, 0x10);
+    ((LeagueNumberInput *)arg0)->unk60 = p = Node_AddChild(arg1);
+    ((LeagueNumberInput *)arg0)->unk64 = p = NumberText_Create(p, 0, 0x10);
     Pane_SetRoot(p, 0);
-    NumberText_SetAlign(*(void **)(arg0 + 0x64), 2);
+    NumberText_SetAlign(((LeagueNumberInput *)arg0)->unk64, 2);
     for (i = 0; i < 2; i++) {
-        p = Screen_CreateButtonIcon(*(void **)(arg0 + 0x60), lbl_1_rodata_28070[i]);
+        p = Screen_CreateButtonIcon(((LeagueNumberInput *)arg0)->unk60, lbl_1_rodata_28070[i]);
         *(void **)(arg0 + i * 4 + 0x68) = p;
         Pane_SetRoot(p, 0);
     }
     Math_ClearVec4(size);
-    NumberText_GetDigitSize(*(void **)(arg0 + 0x64), &w, &h);
-    ButtonIcon_GetSize(*(void **)(arg0 + 0x68), size);
-    Pane_SetPosXY(*(void **)(arg0 + 0x68), 0.5f * -size[0], 0.5f * (f32)-h - size[1]);
-    ButtonIcon_GetSize(*(void **)(arg0 + 0x6C), size);
-    Pane_SetPosXY(*(void **)(arg0 + 0x6C), 0.5f * -size[0], 0.5f * (f32)h);
+    NumberText_GetDigitSize(((LeagueNumberInput *)arg0)->unk64, &w, &h);
+    ButtonIcon_GetSize(((LeagueNumberInput *)arg0)->unk68, size);
+    Pane_SetPosXY(((LeagueNumberInput *)arg0)->unk68, 0.5f * -size[0], 0.5f * (f32)-h - size[1]);
+    ButtonIcon_GetSize(((LeagueNumberInput *)arg0)->unk6C, size);
+    Pane_SetPosXY(((LeagueNumberInput *)arg0)->unk6C, 0.5f * -size[0], 0.5f * (f32)h);
 }
 #pragma fp_contract reset
 void *LeagueOptionsMenu_NewForSetup(void *arg0) {

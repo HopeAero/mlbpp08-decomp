@@ -24,6 +24,21 @@
 #include "game/match/menu/match_sub_menu.h"
 #include "game/save/save_jobs.h"
 #include "game/ui/blinker.h"
+
+/* Sound Menu: 0x5A10 bytes. */
+typedef struct SoundMenu {
+    u8 pad0[0x2938];
+    /* 2938 */ s32 unk2938;
+    u8 pad293C[0x4];
+    /* 2940 */ s32 unk2940;
+    /* 2944 */ s32 unk2944;
+    /* 2948 */ s32 unk2948;
+    /* 294C */ s32 unk294C;
+    /* 2950 */ s32 unk2950;
+    u8 pad2954[0x4C];
+    /* 29A0 */ void *mainSavePort;
+    u8 pad29A4[0x306C];
+} SoundMenu;
 /* Texts loaded before the page opens, 0 ends the list. */
 const u32 pageTexts_44EA0[2] = { 0x946, 0 };
 /* Pictures of the two plates, 0 ends each list. */
@@ -308,7 +323,7 @@ void SoundMenu_LoadFiles(void *arg0) {
 
 void SoundMenu_Build(void *arg0) {
     if (*((u8 *)arg0 + 0x2998) != 0) {
-        *(void **)((u8 *)arg0 + 0x29A0) = MainSavePort_New(arg0, 0);
+        ((SoundMenu *)arg0)->mainSavePort = MainSavePort_New(arg0, 0);
     }
     if (fn_1_DA32C(Scene_GetManager()) == 0) {
         Scene_ShowBackground(Scene_GetManager());
@@ -886,7 +901,7 @@ void SoundMenu_SwitchMode(u8 *arg0) {
 #pragma dont_inline reset
 void SoundMenu_PlaySample(u8 *arg0) {
     u8 buf[5];
-    switch (*(s32 *)(arg0 + 0x2938)) {
+    switch (((SoundMenu *)arg0)->unk2938) {
     case 1:
         Sound_PlayEffect(Engine_GetSound(), 0x1013);
         break;
@@ -903,11 +918,11 @@ void SoundMenu_PlaySample(u8 *arg0) {
         Sound_PlayEffect(Engine_GetSound(), 0x101A);
         break;
     }
-    buf[0] = *(s32 *)(arg0 + 0x2940);
-    buf[1] = *(s32 *)(arg0 + 0x2944);
-    buf[2] = *(s32 *)(arg0 + 0x2948);
-    buf[3] = *(s32 *)(arg0 + 0x294C);
-    buf[4] = *(s32 *)(arg0 + 0x2950);
+    buf[0] = ((SoundMenu *)arg0)->unk2940;
+    buf[1] = ((SoundMenu *)arg0)->unk2944;
+    buf[2] = ((SoundMenu *)arg0)->unk2948;
+    buf[3] = ((SoundMenu *)arg0)->unk294C;
+    buf[4] = ((SoundMenu *)arg0)->unk2950;
     SoundOptions_ApplyLevels(buf);
 }
 

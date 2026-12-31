@@ -12,6 +12,30 @@
 #include "game/season/ui/all_star_row.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/page_scroll_list.h"
+
+/* All Star Panel: 0xC70 bytes. */
+typedef struct AllStarPanel {
+    u8 pad0[0xE4];
+    /* 0E4 */ f32 unkE4;
+    u8 padE8[0xC];
+    /* 0F4 */ f32 unkF4;
+    u8 padF8[0x8];
+    /* 100 */ void *pageScrollList;
+    u8 pad104[0xB68];
+    /* C6C */ f32 unkC6C;
+} AllStarPanel;
+
+/* All Star Row List: 0x10C bytes. */
+typedef struct AllStarRowList {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    u8 pad1C[0xF0];
+} AllStarRowList;
 extern void *PageScrollList_New(void *, void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
@@ -552,11 +576,11 @@ const f32 lbl_1_rodata_3D084[1] = { 1.0f };
 void AllStarPanel_Init(u8 *arg0, void *arg1) {
     V16S local10;
     s32 *d = (s32 *)lbl_1_data_150120;
-    *(void **)(arg0 + 0x100) = PageScrollList_New(arg1, arg0, 0);
+    ((AllStarPanel *)arg0)->pageScrollList = PageScrollList_New(arg1, arg0, 0);
     SeasonLayout_GetPicturePosition(&local10, 0x9D2, d[4]);
-    Pane_SetPos(ScrollListBase_GetContentNode(*(void **)(arg0 + 0x100)), &local10);
-    *(f32 *)(arg0 + 0xF4) = SeasonLayout_GetMarkerHeightByPair(0x9D2, &d[2]);
-    *(f32 *)(arg0 + 0xE4) = SeasonLayout_GetMarkerHeightByPair(0x9D2, &d[6]);
+    Pane_SetPos(ScrollListBase_GetContentNode(((AllStarPanel *)arg0)->pageScrollList), &local10);
+    ((AllStarPanel *)arg0)->unkF4 = SeasonLayout_GetMarkerHeightByPair(0x9D2, &d[2]);
+    ((AllStarPanel *)arg0)->unkE4 = SeasonLayout_GetMarkerHeightByPair(0x9D2, &d[6]);
 }
 
 int AllStarRowList_ReadCount(int *);
@@ -567,20 +591,20 @@ extern void *AllStarHeadingHolder_Access(void *);
 extern void AllStarHeading_SetPosition(void *, s32);
 void AllStarPanel_AddHeading(void *arg0, s32 arg1) {
     void *p = (char *)arg0 + 0x104 + arg1 * 4;
-    AllStarHeadingHolder_Set(p, AllStarHeading_New(ScrollListBase_GetContentNode(*(void **)((char *)arg0 + 0x100))));
+    AllStarHeadingHolder_Set(p, AllStarHeading_New(ScrollListBase_GetContentNode(((AllStarPanel *)arg0)->pageScrollList)));
     Pane_SetRoot(AllStarHeadingHolder_Access(p), 0);
     AllStarHeading_SetPosition(AllStarHeadingHolder_Access(p), arg1);
-    Pane_SetY(AllStarHeadingHolder_Access(p), *(f32 *)((char *)arg0 + 0xC6C));
-    *(f32 *)((char *)arg0 + 0xC6C) = *(f32 *)((char *)arg0 + 0xC6C) + *(f32 *)((char *)arg0 + 0xF4);
+    Pane_SetY(AllStarHeadingHolder_Access(p), ((AllStarPanel *)arg0)->unkC6C);
+    ((AllStarPanel *)arg0)->unkC6C = ((AllStarPanel *)arg0)->unkC6C + ((AllStarPanel *)arg0)->unkF4;
 }
 
 int AllStarPanel_AddRow(u8 *arg0, s32 arg1) {
     void *obj;
-    obj = AllStarRow_New(ScrollListBase_GetContentNode(*(void **)(arg0 + 0x100)));
+    obj = AllStarRow_New(ScrollListBase_GetContentNode(((AllStarPanel *)arg0)->pageScrollList));
     Pane_SetRoot(obj, 0);
-    Pane_SetY(obj, *(f32 *)(arg0 + 0xC6C));
+    Pane_SetY(obj, ((AllStarPanel *)arg0)->unkC6C);
     AllStarRowList_Add(arg0 + arg1 * 0x120 + 0x12C, &obj);
-    *(f32 *)(arg0 + 0xC6C) = *(f32 *)(arg0 + 0xC6C) + *(f32 *)(arg0 + 0xE4);
+    ((AllStarPanel *)arg0)->unkC6C = ((AllStarPanel *)arg0)->unkC6C + ((AllStarPanel *)arg0)->unkE4;
     return (int)obj;
 }
 
@@ -699,13 +723,13 @@ int AllStarRowList_IsEmpty(void) {
 
 #pragma cplusplus on
 extern "C" void AllStarPanel_SetInputEnabled(void *arg0, int arg1) {
-    ((VCls5C *)*(void **)((char *)arg0 + 0x100))->vf50(arg1, 1);
+    ((VCls5C *)((AllStarPanel *)arg0)->pageScrollList)->vf50(arg1, 1);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void AllStarPanel_IsSliding(void *arg0) {
-    ((VCls5C *)*(void **)((char *)arg0 + 0x100))->vf3C();
+    ((VCls5C *)((AllStarPanel *)arg0)->pageScrollList)->vf3C();
 }
 #pragma cplusplus reset
 
@@ -779,11 +803,11 @@ extern "C" int AllStarRowList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((AllStarRowList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((AllStarRowList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((AllStarRowList *)arg0)->unk4 = 0;
+    ((AllStarRowList *)arg0)->unk8 = 1;
+    ((AllStarRowList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -796,12 +820,12 @@ int AllStarRowList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((AllStarRowList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((AllStarRowList *)arg0)->unk18 + 4) = node;
+    ((AllStarRowList *)arg0)->unk18 = node;
+    ((AllStarRowList *)arg0)->unk8 += 1;
+    ((AllStarRowList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -843,9 +867,9 @@ extern "C" void AllStarHeadingHolder_Set(void *arg0, void *arg1) {
 
 extern void *lbl_1_data_1501D8[4];
 void *AllStarRowList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = lbl_1_data_1501D8;
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((AllStarRowList *)arg0)->vtable = lbl_1_data_1501D8;
+    ((AllStarRowList *)arg0)->unk8 = (s32)arg0;
+    ((AllStarRowList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 

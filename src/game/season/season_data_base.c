@@ -43,6 +43,27 @@
 #include "game/league/league_team_entry_menu.h"
 #include "game/season/condition_and_rotation.h"
 #include "game/season/roster_plan.h"
+
+/* Import Place List: 0x8C bytes. */
+typedef struct ImportPlaceList {
+    /* 00 */ void *vtable;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 14 */ void *unk14;
+    /* 18 */ void *unk18;
+    u8 pad1C[0x70];
+} ImportPlaceList;
+
+/* Import Rotation Tree: 0x18 bytes. */
+typedef struct ImportRotationTree {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ void *unkC;
+    u8 pad10[0x8];
+} ImportRotationTree;
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -2937,11 +2958,11 @@ extern "C" int ImportPlaceList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((ImportPlaceList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((ImportPlaceList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((ImportPlaceList *)arg0)->unk4 = 0;
+    ((ImportPlaceList *)arg0)->unk8 = 1;
+    ((ImportPlaceList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -2954,20 +2975,20 @@ int ImportPlaceList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((ImportPlaceList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((ImportPlaceList *)arg0)->unk18 + 4) = node;
+    ((ImportPlaceList *)arg0)->unk18 = node;
+    ((ImportPlaceList *)arg0)->unk8 += 1;
+    ((ImportPlaceList *)arg0)->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_156948[];
 void *ImportPlaceList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_156948);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((ImportPlaceList *)arg0)->vtable = ((u32 *)lbl_1_data_156948);
+    ((ImportPlaceList *)arg0)->unk8 = (s32)arg0;
+    ((ImportPlaceList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -2997,8 +3018,8 @@ void ImportRotationMap_SetPosition(int* arg0, int arg1) {
 }
 
 void ImportRotationTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((ImportRotationTree *)arg0)->unk0 = 0;
+    ((ImportRotationTree *)arg0)->unk4 = 0;
 }
 
 extern void ImportRotationTree_Clear(void *);
@@ -3305,7 +3326,7 @@ int ClubSet_GetCount(void *arg0) {
 #pragma use_lmw_stmw on
 D8008_Node *ImportRotationTree_InitNode(D8008_Node *arg0, s32 *arg1, s32 *arg2, s32 arg3, D8008_Node *arg4, D8008_Node *arg5, D8008_Node *arg6) {
     ImportRotationTree_SetPair(arg0, (const u16 *)arg1, arg2);
-    ((D8008_Node *)arg0)->unk8 = arg3;
+    ((ImportRotationTree *)arg0)->unk8 = arg3;
     ((D8008_Node *)arg0)->unkC = arg4;
     arg0->unk10 = arg5;
     arg0->unk14 = arg6;
@@ -3324,8 +3345,8 @@ D8008_Node *ImportRotationTree_GetPrevious(D8008_Node *node) {
 }
 
 void *ImportRotationTree_SetPair(void *arg0, const u16 *__restrict arg1, const s32 *__restrict arg2) {
-    ((s32 *)arg0)[0] = *(const s32 *)arg1;
-    ((s32 *)arg0)[1] = *arg2;
+    ((ImportRotationTree *)arg0)->unk0 = *(const s32 *)arg1;
+    ((ImportRotationTree *)arg0)->unk4 = *arg2;
     return arg0;
 }
 

@@ -54,6 +54,174 @@
 #include "game/roster/player_pack.h"
 #include "game/save/password.h"
 #include "game/season/menu/season_team_picker.h"
+
+/* Annual Results Menu: 0x2C00 bytes. */
+typedef struct AnnualResultsMenu {
+    u8 pad0[0x2B9C];
+    /* 2B9C */ void *unk2B9C;
+    u8 pad2BA0[0x40];
+    /* 2BE0 */ void *unk2BE0;
+    u8 pad2BE4[0x1C];
+} AnnualResultsMenu;
+
+/* Draft Scouting Text: 0x1BC bytes. */
+typedef struct DraftScoutingText {
+    u8 pad0[0x1B8];
+    /* 1B8 */ s32 unk1B8;
+} DraftScoutingText;
+
+/* Lineup Snapshot Map: 0x20 bytes. */
+typedef struct LineupSnapshotMap {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    u8 pad8[0x8];
+    /* 10 */ s32 unk10;
+    /* 14 */ s32 unk14;
+    /* 18 */ s32 unk18;
+    /* 1C */ s32 unk1C;
+} LineupSnapshotMap;
+
+/* Pitcher Role Map: 0x20 bytes. */
+typedef struct PitcherRoleMap {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    u8 pad8[0x8];
+    /* 10 */ s32 unk10;
+    /* 14 */ s32 unk14;
+    /* 18 */ s32 unk18;
+    /* 1C */ s32 unk1C;
+} PitcherRoleMap;
+
+/* Season Batting Order Menu: 0x4990 bytes. */
+typedef struct SeasonBattingOrderMenu {
+    /* 0000 */ void *vtable;
+    u8 pad4[0x48E4];
+    /* 48E8 */ s32 unk48E8;
+    /* 48EC */ s32 unk48EC;
+    /* 48F0 */ s32 unk48F0;
+    /* 48F4 */ s32 unk48F4;
+    /* 48F8 */ s32 unk48F8;
+    /* 48FC */ s32 unk48FC;
+    /* 4900 */ s32 unk4900;
+    /* 4904 */ s32 unk4904;
+    /* 4908 */ s32 unk4908;
+    /* 490C */ s32 unk490C;
+    /* 4910 */ s32 unk4910;
+    /* 4914 */ s32 unk4914;
+    /* 4918 */ s32 unk4918;
+    /* 491C */ s32 unk491C;
+    /* 4920 */ s32 unk4920;
+    /* 4924 */ s32 unk4924;
+    /* 4928 */ s32 unk4928;
+    /* 492C */ s32 unk492C;
+    /* 4930 */ s32 unk4930;
+    /* 4934 */ s32 unk4934;
+    /* 4938 */ s32 unk4938;
+    /* 493C */ s32 unk493C;
+    /* 4940 */ s32 unk4940;
+    /* 4944 */ s32 unk4944;
+    /* 4948 */ s32 unk4948;
+    /* 494C */ s32 unk494C;
+    /* 4950 */ s32 unk4950;
+    /* 4954 */ s32 unk4954;
+    /* 4958 */ s32 unk4958;
+    /* 495C */ s32 unk495C;
+    /* 4960 */ s32 unk4960;
+    /* 4964 */ s32 unk4964;
+    /* 4968 */ s32 unk4968;
+    /* 496C */ s32 unk496C;
+    /* 4970 */ s32 unk4970;
+    /* 4974 */ s32 unk4974;
+    /* 4978 */ s32 unk4978;
+    /* 497C */ s32 unk497C;
+    /* 4980 */ s32 unk4980;
+    /* 4984 */ s32 unk4984;
+    u8 pad4988[0x8];
+} SeasonBattingOrderMenu;
+
+/* Season Fielder Role Menu: 0x12700 bytes. */
+typedef struct SeasonFielderRoleMenu {
+    u8 pad0[0x126F4];
+    /* 126F4 */ s32 unk126F4;
+    u8 pad126F8[0x8];
+} SeasonFielderRoleMenu;
+
+/* Season Formation Menu: 0x5CE0 bytes. */
+typedef struct SeasonFormationMenu {
+    u8 pad0[0x2954];
+    /* 2954 */ u8 unk2954;
+    /* 2955 */ u8 unk2955;
+    u8 pad2956[0x338A];
+} SeasonFormationMenu;
+
+/* Season Order Menu: 0x4040 bytes. */
+typedef struct SeasonOrderMenu {
+    u8 pad0[0x4039];
+    /* 4039 */ u8 unk4039;
+    u8 pad403A[0x6];
+} SeasonOrderMenu;
+
+/* Season Pitcher Menu: 0x32D0 bytes. */
+typedef struct SeasonPitcherMenu {
+    /* 0000 */ u32 unk0;
+    u8 pad4[0x2E50];
+    /* 2E54 */ void *playerRow;
+    u8 pad2E58[0x478];
+} SeasonPitcherMenu;
+
+/* Season Pitcher Role Menu: 0x69B0 bytes. */
+typedef struct SeasonPitcherRoleMenu {
+    u8 pad0[0x6990];
+    /* 6990 */ void *unk6990;
+    u8 pad6994[0x1C];
+} SeasonPitcherRoleMenu;
+
+/* Season Second Order Menu: 0x4990 bytes. */
+typedef struct SeasonSecondOrderMenu {
+    /* 0000 */ void *vtable;
+    u8 pad4[0x48E4];
+    /* 48E8 */ s32 unk48E8;
+    /* 48EC */ s32 unk48EC;
+    /* 48F0 */ s32 unk48F0;
+    /* 48F4 */ s32 unk48F4;
+    /* 48F8 */ s32 unk48F8;
+    /* 48FC */ s32 unk48FC;
+    /* 4900 */ s32 unk4900;
+    /* 4904 */ s32 unk4904;
+    /* 4908 */ s32 unk4908;
+    /* 490C */ s32 unk490C;
+    /* 4910 */ s32 unk4910;
+    /* 4914 */ s32 unk4914;
+    /* 4918 */ s32 unk4918;
+    /* 491C */ s32 unk491C;
+    /* 4920 */ s32 unk4920;
+    /* 4924 */ s32 unk4924;
+    /* 4928 */ s32 unk4928;
+    /* 492C */ s32 unk492C;
+    /* 4930 */ s32 unk4930;
+    /* 4934 */ s32 unk4934;
+    /* 4938 */ s32 unk4938;
+    /* 493C */ s32 unk493C;
+    /* 4940 */ s32 unk4940;
+    /* 4944 */ s32 unk4944;
+    /* 4948 */ s32 unk4948;
+    /* 494C */ s32 unk494C;
+    /* 4950 */ s32 unk4950;
+    /* 4954 */ s32 unk4954;
+    /* 4958 */ s32 unk4958;
+    /* 495C */ s32 unk495C;
+    /* 4960 */ s32 unk4960;
+    /* 4964 */ s32 unk4964;
+    /* 4968 */ s32 unk4968;
+    /* 496C */ s32 unk496C;
+    /* 4970 */ s32 unk4970;
+    /* 4974 */ s32 unk4974;
+    /* 4978 */ s32 unk4978;
+    /* 497C */ s32 unk497C;
+    /* 4980 */ s32 unk4980;
+    /* 4984 */ s32 unk4984;
+    u8 pad4988[0x8];
+} SeasonSecondOrderMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -1629,7 +1797,7 @@ void *SeasonFielderRoleMenu_Destroy(void *arg0, s32 arg1) {
 /* Initializes the Season fielder roles. */
 void SeasonFielderRoleMenu_Init(u8 *arg0) {
     FielderRoleMenu_Init(arg0);
-    RosterList_Fill(arg0 + 0xFF34, *(s32 *)(arg0 + 0x126F4));
+    RosterList_Fill(arg0 + 0xFF34, ((SeasonFielderRoleMenu *)arg0)->unk126F4);
 }
 
 /* Clears the controls from the Season fielder roles. */
@@ -1792,47 +1960,47 @@ extern MenuCallback lbl_1_data_15C2E0[];
 /* Prepares the Season batting order. */
 void *SeasonBattingOrderMenu_Create(void *arg0) {
     BattingOrderMenu_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((char *)lbl_1_data_15C2E0);
-    M2C_FIELD(arg0, s32 *, 0x48E8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48EC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48F0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48F4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48F8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48FC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4900) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4904) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4908) = 0;
-    M2C_FIELD(arg0, s32 *, 0x490C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4910) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4914) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4918) = 0;
-    M2C_FIELD(arg0, s32 *, 0x491C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4920) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4924) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4928) = 0;
-    M2C_FIELD(arg0, s32 *, 0x492C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4930) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4934) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4938) = 0;
-    M2C_FIELD(arg0, s32 *, 0x493C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4940) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4944) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4948) = 0;
-    M2C_FIELD(arg0, s32 *, 0x494C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4950) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4954) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4958) = 0;
-    M2C_FIELD(arg0, s32 *, 0x495C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4960) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4964) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4968) = 0;
-    M2C_FIELD(arg0, s32 *, 0x496C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4970) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4974) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4978) = 0;
-    M2C_FIELD(arg0, s32 *, 0x497C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4980) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4984) = 0;
+    ((SeasonBattingOrderMenu *)arg0)->vtable = ((char *)lbl_1_data_15C2E0);
+    ((SeasonBattingOrderMenu *)arg0)->unk48E8 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk48EC = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk48F0 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk48F4 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk48F8 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk48FC = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4900 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4904 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4908 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk490C = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4910 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4914 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4918 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk491C = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4920 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4924 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4928 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk492C = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4930 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4934 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4938 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk493C = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4940 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4944 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4948 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk494C = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4950 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4954 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4958 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk495C = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4960 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4964 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4968 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk496C = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4970 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4974 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4978 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk497C = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4980 = 0;
+    ((SeasonBattingOrderMenu *)arg0)->unk4984 = 0;
     return arg0;
 }
 
@@ -2112,7 +2280,7 @@ int LineupSnapshotMap_ArePositionsDifferent(int *arg0, int *arg1) {
 
 /* Checks whether two browsing positions match. */
 int LineupSnapshotMap_ArePositionsEqual(void *arg0, void *arg1) {
-    return *(s32 *)arg0 == *(s32 *)arg1;
+    return ((LineupSnapshotMap *)arg0)->unk0 == *(s32 *)arg1;
 }
 
 /* Retrieves the record at the current browsing position. */
@@ -2223,8 +2391,8 @@ void LineupSnapshotMap_SetPosition(int* arg0, int arg1) { *arg0 = arg1; }
 
 /* Initializes the empty ordered collection. */
 void LineupSnapshotMap_InitTree(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((LineupSnapshotMap *)arg0)->unk0 = 0;
+    ((LineupSnapshotMap *)arg0)->unk4 = 0;
 }
 
 s32 LineupSnapshotMap_DestroyTree(s32 arg0, int arg1);
@@ -2456,10 +2624,10 @@ void LineupSnapshotMap_FreeTreeBranch(void *arg0, void *arg1) {
 /* Prepares the player’s record and its links. */
 void *LineupSnapshotMap_InitTreeEntry(void *arg0, void *a1, void *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     LineupSnapshotMap_CopyKeyedValue(arg0, a1, a2);
-    *(s32 *)((u8 *)arg0 + 0x10) = a3;
-    *(s32 *)((u8 *)arg0 + 0x14) = a4;
-    *(s32 *)((u8 *)arg0 + 0x18) = a5;
-    *(s32 *)((u8 *)arg0 + 0x1C) = a6;
+    ((LineupSnapshotMap *)arg0)->unk10 = a3;
+    ((LineupSnapshotMap *)arg0)->unk14 = a4;
+    ((LineupSnapshotMap *)arg0)->unk18 = a5;
+    ((LineupSnapshotMap *)arg0)->unk1C = a6;
     return arg0;
 }
 
@@ -2489,47 +2657,47 @@ extern MenuCallback lbl_1_data_15C418[];
 /* Prepares the alternate batting order. */
 void *SeasonSecondOrderMenu_Create(void *arg0) {
     SecondOrderMenu_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((char *)lbl_1_data_15C418);
-    M2C_FIELD(arg0, s32 *, 0x48E8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48EC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48F0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48F4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48F8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48FC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4900) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4904) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4908) = 0;
-    M2C_FIELD(arg0, s32 *, 0x490C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4910) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4914) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4918) = 0;
-    M2C_FIELD(arg0, s32 *, 0x491C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4920) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4924) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4928) = 0;
-    M2C_FIELD(arg0, s32 *, 0x492C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4930) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4934) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4938) = 0;
-    M2C_FIELD(arg0, s32 *, 0x493C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4940) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4944) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4948) = 0;
-    M2C_FIELD(arg0, s32 *, 0x494C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4950) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4954) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4958) = 0;
-    M2C_FIELD(arg0, s32 *, 0x495C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4960) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4964) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4968) = 0;
-    M2C_FIELD(arg0, s32 *, 0x496C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4970) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4974) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4978) = 0;
-    M2C_FIELD(arg0, s32 *, 0x497C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4980) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4984) = 0;
+    ((SeasonSecondOrderMenu *)arg0)->vtable = ((char *)lbl_1_data_15C418);
+    ((SeasonSecondOrderMenu *)arg0)->unk48E8 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk48EC = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk48F0 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk48F4 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk48F8 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk48FC = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4900 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4904 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4908 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk490C = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4910 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4914 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4918 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk491C = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4920 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4924 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4928 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk492C = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4930 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4934 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4938 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk493C = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4940 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4944 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4948 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk494C = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4950 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4954 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4958 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk495C = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4960 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4964 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4968 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk496C = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4970 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4974 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4978 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk497C = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4980 = 0;
+    ((SeasonSecondOrderMenu *)arg0)->unk4984 = 0;
     return arg0;
 }
 
@@ -2701,7 +2869,7 @@ extern "C" void SeasonPitcherRoleMenu_Init(u8 *p) {
     base = ((V673F64b *)p)->vfE8();
     count = ((V673F64b *)p)->vfEC();
     for (i = 0; i < count; i++) {
-        item = Roster_GetSlot(*(void **)(p + 0x6990), i);
+        item = Roster_GetSlot(((SeasonPitcherRoleMenu *)p)->unk6990, i);
         if (item != 0) {
             u32 id = Roster_GetSlotPlayerId(item);
             if ((u16)id != 0) {
@@ -2784,7 +2952,7 @@ void SeasonPitcherRoleMenu_SavePitcherRoles(u8 *arg0) {
     }
     n = 0;
     for (i = 0; i < 0x2c; i++) {
-        Rotation_SetPitcher(*(void **)(arg0 + 0x6990), 0, i);
+        Rotation_SetPitcher(((SeasonPitcherRoleMenu *)arg0)->unk6990, 0, i);
     }
     p = RosterList_GetRotation(arg0 + 0x41d0);
     cnt = *RosterList_GetRotationCount(arg0 + 0x41d0);
@@ -2794,13 +2962,13 @@ void SeasonPitcherRoleMenu_SavePitcherRoles(u8 *arg0) {
         PitcherRoleMap_GetEndPosition(&end2, arg0 + 0x6994);
         if (PitcherRoleMap_ArePositionsDifferent(&it2, &end2)) {
             r = (u8 *)PitcherRoleMap_GetRecordAtPosition(&it2);
-            Rotation_SetPitcher(*(void **)(arg0 + 0x6990), *(u16 *)(r + 4), n);
+            Rotation_SetPitcher(((SeasonPitcherRoleMenu *)arg0)->unk6990, *(u16 *)(r + 4), n);
             n++;
         }
     }
-    Rotation_SetCount(*(void **)(arg0 + 0x6990), n);
-    if (n <= (u8)Rotation_GetTurn(*(void **)(arg0 + 0x6990))) {
-        Rotation_SetTurn(*(void **)(arg0 + 0x6990), 0);
+    Rotation_SetCount(((SeasonPitcherRoleMenu *)arg0)->unk6990, n);
+    if (n <= (u8)Rotation_GetTurn(((SeasonPitcherRoleMenu *)arg0)->unk6990)) {
+        Rotation_SetTurn(((SeasonPitcherRoleMenu *)arg0)->unk6990, 0);
     }
 }
 
@@ -2824,7 +2992,7 @@ int PitcherRoleMap_ArePositionsDifferent(void *arg0, void *arg1) {
 
 /* Checks whether two browsing positions match. */
 int PitcherRoleMap_ArePositionsEqual(void *arg0, void *arg1) {
-    return *(s32 *)arg0 == *(s32 *)arg1;
+    return ((PitcherRoleMap *)arg0)->unk0 == *(s32 *)arg1;
 }
 
 /* Retrieves the record at the current browsing position. */
@@ -2906,8 +3074,8 @@ void PitcherRoleMap_SetPosition(int* arg0, int arg1) { *arg0 = arg1; }
 
 /* Initializes the empty ordered collection. */
 void PitcherRoleMap_InitTree(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((PitcherRoleMap *)arg0)->unk0 = 0;
+    ((PitcherRoleMap *)arg0)->unk4 = 0;
 }
 
 extern void PitcherRoleMap_ClearTree(void *);
@@ -3141,10 +3309,10 @@ void PitcherRoleMap_CopyKeyedValue(void *, void *, void *);
 /* Prepares the player’s record and its links. */
 void *PitcherRoleMap_InitTreeEntry(void *arg0, void *a1, void *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     PitcherRoleMap_CopyKeyedValue(arg0, a1, a2);
-    *(s32 *)((u8 *)arg0 + 0x10) = a3;
-    *(s32 *)((u8 *)arg0 + 0x14) = a4;
-    *(s32 *)((u8 *)arg0 + 0x18) = a5;
-    *(s32 *)((u8 *)arg0 + 0x1C) = a6;
+    ((PitcherRoleMap *)arg0)->unk10 = a3;
+    ((PitcherRoleMap *)arg0)->unk14 = a4;
+    ((PitcherRoleMap *)arg0)->unk18 = a5;
+    ((PitcherRoleMap *)arg0)->unk1C = a6;
     return arg0;
 }
 
@@ -3737,7 +3905,7 @@ void* SeasonOrderMenu_Destroy(void* arg0, int arg1) {
 void SeasonOrderMenu_Init(void *arg0) {
     Season_GetToday();
     if (ModeMatch_HasWinner(ModeMatch_Get()) == 0) {
-        ((u8 *)arg0)[0x4039] = 0;
+        ((SeasonOrderMenu *)arg0)->unk4039 = 0;
     }
     OrderMenu_Init(arg0);
     OrderMenu_SetMinorsTabVisible(OrderMenu_GetFlags(arg0), 0);
@@ -3808,7 +3976,7 @@ void *SeasonPitcherMenu_New(void *arg0) {
 /* Prepares the Season pitching lineup. */
 void *SeasonPitcherMenu_Create(void *arg0) {
     PitcherMenu_Create(arg0);
-    M2C_FIELD(arg0, u32 *, 0) = (u32)((u8 *)lbl_1_data_15CDC0);
+    ((SeasonPitcherMenu *)arg0)->unk0 = (u32)((u8 *)lbl_1_data_15CDC0);
     SeasonPitcherConditionList_InitStorage((char *)arg0 + 0x31B0);
     return arg0;
 }
@@ -3907,10 +4075,10 @@ extern "C" void SeasonPitcherMenu_BuildRotationRows(void *arg0) {
 
     Math_ClearVec4(title);
     Layout_LoadPoint(title, 0x33, 0x4004818C);
-    *(void **)((u8 *)arg0 + 0x2E54) = PlayerRow_New(h, arg0, 2, 1);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x2E54), 0);
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x2E54), title[0], title[1]);
-    PlayerRow_SetRolePictureFromFile(*(void **)((u8 *)arg0 + 0x2E54), 0x33, 0x40048B58);
+    ((SeasonPitcherMenu *)arg0)->playerRow = PlayerRow_New(h, arg0, 2, 1);
+    Pane_SetRoot(((SeasonPitcherMenu *)arg0)->playerRow, 0);
+    Pane_SetPosXY(((SeasonPitcherMenu *)arg0)->playerRow, title[0], title[1]);
+    PlayerRow_SetRolePictureFromFile(((SeasonPitcherMenu *)arg0)->playerRow, 0x33, 0x40048B58);
     Math_ClearVec4(row);
     Layout_LoadPoint(row, 0x33, 0x40048190);
     for (i = 0; i < 31; i++) {
@@ -4257,26 +4425,26 @@ extern void Defense_SetCustomFormationStep(void *, u8, s32, s32, u8 *);
 extern void FormationMenu_UpdateSaving(void *);
 void SeasonFormationMenu_UpdateSaving(u8 *arg0) {
     s32 i;
-    if (arg0[0x2954] != 0) {
+    if (((SeasonFormationMenu *)arg0)->unk2954 != 0) {
         for (i = 0; i < 7; i++) {
             u8 a[2];
             u8 b[2];
             a[0] = arg0[0x2938 + i * 2];
             a[1] = arg0[0x2939 + i * 2];
-            Defense_SetCustomFormationStep(gGameState + 0x176, arg0[0x2955], 0, i, a);
+            Defense_SetCustomFormationStep(gGameState + 0x176, ((SeasonFormationMenu *)arg0)->unk2955, 0, i, a);
             b[0] = arg0[0x2946 + i * 2];
             b[1] = arg0[0x2947 + i * 2];
-            Defense_SetCustomFormationStep(gGameState + 0x176, arg0[0x2955], 1, i, b);
+            Defense_SetCustomFormationStep(gGameState + 0x176, ((SeasonFormationMenu *)arg0)->unk2955, 1, i, b);
         }
         for (i = 0; i < 7; i++) {
             u8 a[2];
             u8 b[2];
             a[0] = arg0[0x2938 + i * 2];
             a[1] = arg0[0x2939 + i * 2];
-            Defense_SetCustomFormationStep(gGameState + 0x1ae, arg0[0x2955], 0, i, a);
+            Defense_SetCustomFormationStep(gGameState + 0x1ae, ((SeasonFormationMenu *)arg0)->unk2955, 0, i, a);
             b[0] = arg0[0x2946 + i * 2];
             b[1] = arg0[0x2947 + i * 2];
-            Defense_SetCustomFormationStep(gGameState + 0x1ae, arg0[0x2955], 1, i, b);
+            Defense_SetCustomFormationStep(gGameState + 0x1ae, ((SeasonFormationMenu *)arg0)->unk2955, 1, i, b);
         }
         ModeFormations_Store();
         Screen_SetState(arg0, 7);
@@ -4519,7 +4687,7 @@ extern "C" void AnnualResultsMenu_Build(Obj67781C *arg0) {
         t++;
         p += 4;
     }
-    *(void **)((u8 *)arg0 + 0x2BE0) = fn_1_699A2C(*(void **)((u8 *)arg0 + 0x2B9C), 1);
+    ((AnnualResultsMenu *)arg0)->unk2BE0 = fn_1_699A2C(((AnnualResultsMenu *)arg0)->unk2B9C, 1);
     arg0->a2BA8->vf3C(10);
     arg0->a2BAC->vf3C(1);
 }
@@ -4586,7 +4754,7 @@ void* DraftScoutingText_Get(void) { return lbl_1_bss_22930[0]; }
 /* Initializes the draft scouting text with empty review flags. */
 void *DraftScoutingText_Init(void *arg0) {
     GlyphText_Create(arg0);
-    *(s32 *)((u8 *)arg0 + 0x1B8) = 0;
+    ((DraftScoutingText *)arg0)->unk1B8 = 0;
     return arg0;
 }
 

@@ -17,6 +17,16 @@
 #include "game/ui/panel.h"
 #include "game/arrange/fielder_role_menu.h"
 #include "game/edit/looks_editor.h"
+
+/* Practice Course Menu: 0x2A30 bytes. */
+typedef struct PracticeCourseMenu {
+    u8 pad0[0x2A1C];
+    /* 2A1C */ void *playerCard;
+    /* 2A20 */ void *zoneGrid;
+    /* 2A24 */ void *teamCell;
+    /* 2A28 */ void *panel;
+    u8 pad2A2C[0x4];
+} PracticeCourseMenu;
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12] ;
 extern MSortState I296;
@@ -364,32 +374,32 @@ extern "C" void PracticeCourseMenu_Build(u8 *self) {
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
     Screen_AddTitle(self, 0x1084, 0x40000194);
-    *(void **)(self + 0x2a28) = Screen_CreatePanel((void *)Screen_GetLayer(self, 0xc), 4);
-    Pane_SetRoot(*(void **)(self + 0x2a28), 0);
+    ((PracticeCourseMenu *)self)->panel = Screen_CreatePanel((void *)Screen_GetLayer(self, 0xc), 4);
+    Pane_SetRoot(((PracticeCourseMenu *)self)->panel, 0);
     (*(ObjA2A8BD4 **)(self + 0x2a28))->vf3C(78.0f, 65.0f);
     p = Layout_GetPlace(0x1084, 0x40000050);
-    Pane_SetPosXY(*(void **)(self + 0x2a28), p[0], p[1]);
-    *(void **)(self + 0x2a24) = TeamCell_Create((void *)Screen_GetLayer(self, 0xc), Match_GetTeam(0), 2);
+    Pane_SetPosXY(((PracticeCourseMenu *)self)->panel, p[0], p[1]);
+    ((PracticeCourseMenu *)self)->teamCell = TeamCell_Create((void *)Screen_GetLayer(self, 0xc), Match_GetTeam(0), 2);
     if (Team_IsArrange(Match_GetTeam(0)) != 0) {
         (*(ObjB2A8BD4 **)(self + 0x2a24))->vf40(Arrange_GetTeam(Match_GetTeam(0)));
     }
         q = Layout_GetPlace(0x687, 0x40068980);
-        Pane_SetPosXY(*(void **)(self + 0x2a24), p[0] + q[0], p[1] + q[1]);
-    Pane_SetRoot(*(void **)(self + 0x2a24), 0);
+        Pane_SetPosXY(((PracticeCourseMenu *)self)->teamCell, p[0] + q[0], p[1] + q[1]);
+    Pane_SetRoot(((PracticeCourseMenu *)self)->teamCell, 0);
     if (Match_GetPracticeSettings()[0xa] == 0) {
         Player_Copy(self + 0x2938, (void *)(*(s32 *)((u8 *)Lineup_FindPlayerByPosition(1, 1) + 0xc)));
-        *(void **)(self + 0x2a1c) = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 9), 0, 0, 0);
-        Pane_SetRoot((void *)PlayerCard_GetNode(*(void **)(self + 0x2a1c)), 0);
-        PlayerCard_SetSide(*(void **)(self + 0x2a1c), 0);
-        PlayerCard_SetVisible(*(void **)(self + 0x2a1c), 1);
-        PlayerCard_SetPlayer(*(void **)(self + 0x2a1c), (void *)((self + 0x2938)));
+        ((PracticeCourseMenu *)self)->playerCard = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 9), 0, 0, 0);
+        Pane_SetRoot((void *)PlayerCard_GetNode(((PracticeCourseMenu *)self)->playerCard), 0);
+        PlayerCard_SetSide(((PracticeCourseMenu *)self)->playerCard, 0);
+        PlayerCard_SetVisible(((PracticeCourseMenu *)self)->playerCard, 1);
+        PlayerCard_SetPlayer(((PracticeCourseMenu *)self)->playerCard, (void *)((self + 0x2938)));
         s16 *r = Layout_GetPlace(0x1084, 0x40000054);
-        PlayerCard_SetPos(*(void **)(self + 0x2a1c), r[0], r[1]);
+        PlayerCard_SetPos(((PracticeCourseMenu *)self)->playerCard, r[0], r[1]);
         r = Layout_GetPlace(0x1084, 0x40000058);
-        *(void **)(self + 0x2a20) = ZoneGrid_New(self, (void *)Screen_GetLayer(self, 0xa), 0, r[0], r[1]);
+        ((PracticeCourseMenu *)self)->zoneGrid = ZoneGrid_New(self, (void *)Screen_GetLayer(self, 0xa), 0, r[0], r[1]);
     } else {
         s16 *r = Layout_GetPlace(0x1084, 0x4000005c);
-        *(void **)(self + 0x2a20) = ZoneGrid_New(self, (void *)Screen_GetLayer(self, 0xa), 0, r[0], r[1]);
+        ((PracticeCourseMenu *)self)->zoneGrid = ZoneGrid_New(self, (void *)Screen_GetLayer(self, 0xa), 0, r[0], r[1]);
     }
     (*(ObjC2A8BD4 **)(self + 0x2a20))->vf20(*(u16 *)(gGameState + 0x13e));
     Screen_SetState(self, 5);

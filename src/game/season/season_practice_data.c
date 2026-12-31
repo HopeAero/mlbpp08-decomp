@@ -38,6 +38,23 @@
 #include "game/season/season_data_base.h"
 #include "game/season/ui/season_picture.h"
 #include "game/success/success_item.h"
+
+/* Season Practice Group Tree: 0x2C bytes. */
+typedef struct SeasonPracticeGroupTree {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    u8 pad8[0x14];
+    /* 1C */ s32 unk1C;
+    u8 pad20[0xC];
+} SeasonPracticeGroupTree;
+
+/* Season Practice Record Tree: 0x18 bytes. */
+typedef struct SeasonPracticeRecordTree {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    u8 padC[0xC];
+} SeasonPracticeRecordTree;
 #pragma cplusplus on
 class Ptr6AF074 {
 public:
@@ -1651,8 +1668,8 @@ int SeasonPracticeRecordTree_GetCount(int* arg0) { return arg0[1]; }
 void SeasonPracticeGroupMap_SetPosition(int* arg0, int arg1) { *arg0 = arg1; }
 
 void SeasonPracticeGroupTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((SeasonPracticeGroupTree *)arg0)->unk0 = 0;
+    ((SeasonPracticeGroupTree *)arg0)->unk4 = 0;
 }
 
 extern void SeasonPracticeGroupTree_Clear(void *);
@@ -1938,8 +1955,8 @@ void SeasonPracticeGroupTree_FreeNodes(void *arg0, u8 *arg1) {
 
 #pragma opt_common_subs reset
 void SeasonPracticeRecordTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((SeasonPracticeRecordTree *)arg0)->unk0 = 0;
+    ((SeasonPracticeRecordTree *)arg0)->unk4 = 0;
 }
 
 extern void SeasonPracticeRecordTree_Clear(void *);
@@ -2230,7 +2247,7 @@ void SeasonPracticeRecordTree_FreeNodes(D8008_Tree *tree, D8008_Node *node)
 D8008_Node *SeasonPracticeGroupTree_InitNode(D8008_Node *arg0, u8 *arg1, void *arg2, s32 arg3, D8008_Node *arg4, D8008_Node *arg5, D8008_Node *arg6)
 {
     SeasonPracticeGroupTree_CreatePair((u8 *)arg0, arg1, arg2);
-    ((s32 *)arg0)[7] = arg3;
+    ((SeasonPracticeGroupTree *)arg0)->unk1C = arg3;
     ((D8008_Node **)arg0)[8] = arg4;
     ((D8008_Node **)arg0)[9] = arg5;
     ((D8008_Node **)arg0)[10] = arg6;
@@ -2240,7 +2257,7 @@ D8008_Node *SeasonPracticeGroupTree_InitNode(D8008_Node *arg0, u8 *arg1, void *a
 D8008_Node *SeasonPracticeRecordTree_InitNode(D8008_Node *arg0, s32 *arg1, s32 *arg2, s32 arg3, D8008_Node *arg4, D8008_Node *arg5, D8008_Node *arg6)
 {
     SeasonPracticeRecordTree_SetPair(arg0, (u16 *)arg1, arg2);
-    ((s32 *)arg0)[2] = arg3;
+    ((SeasonPracticeRecordTree *)arg0)->unk8 = arg3;
     ((D8008_Node **)arg0)[3] = arg4;
     ((D8008_Node **)arg0)[4] = arg5;
     ((D8008_Node **)arg0)[5] = arg6;
@@ -2272,7 +2289,7 @@ void *SeasonPracticeRecordTree_SetPair(void *arg0, const u16 *arg1, const s32 *a
 void *SeasonPracticeRecordTree_SetPair(void *arg0, const u16 *arg1, const s32 *arg2)
 {
     M2C_FIELD(arg0, u16 *, 0) = arg1[0];
-    M2C_FIELD(arg0, s32 *, 4) = arg2[0];
+    ((SeasonPracticeRecordTree *)arg0)->unk4 = arg2[0];
     return arg0;
 }
 

@@ -29,6 +29,29 @@
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/edit/looks_editor.h"
+#include "game/edit/voice_menu_data.h"
+#include "game/sound/voice_letter_menu_data.h"
+#include "game/sound/voice_search_menu_data.h"
+
+/* Voice Player Menu: 0x3410 bytes. */
+typedef struct VoicePlayerMenu {
+    u8 pad0[0x2938];
+    /* 2938 */ void *unk2938;
+    u8 pad293C[0x27C];
+    /* 2BB8 */ void *unk2BB8;
+    u8 pad2BBC[0x4];
+    /* 2BC0 */ void *surfBuilder;
+    u8 pad2BC4[0x60C];
+    /* 31D0 */ s32 unk31D0;
+    u8 pad31D4[0x4];
+    /* 31D8 */ s32 unk31D8;
+    u8 pad31DC[0x14];
+    /* 31F0 */ void *unk31F0;
+    u8 pad31F4[0x20C];
+    /* 3400 */ s32 unk3400;
+    /* 3404 */ s32 unk3404;
+    u8 pad3408[0x8];
+} VoicePlayerMenu;
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
@@ -475,7 +498,7 @@ void VoicePlayerMenu_LoadFiles(void *arg0) {
 void VoicePlayerMenu_Build(void *arg0) {
     void *p;
     MenuScreen_Build(arg0);
-    p = *(void **)((char *)arg0 + 0x2938);
+    p = ((VoicePlayerMenu *)arg0)->unk2938;
     if (p != 0) {
         Screen_AttachNode(fn_1_CC724(arg0), p);
     }
@@ -519,19 +542,19 @@ public:
 };
 extern "C" void VoicePlayerMenu_Update(u8 *self) {
     ((void (*)(void *))Screen_Update)(self);
-    switch (*(s32 *)(self + 0x3400)) {
+    switch (((VoicePlayerMenu *)self)->unk3400) {
     case 0:
         if (Input_IsDownPressed(0) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            *(s32 *)(self + 0x3400) = 1;
+            ((VoicePlayerMenu *)self)->unk3400 = 1;
             VoicePlayerMenu_RefreshCursor(self);
         } else if (Input_IsAcceptPressed(0) != 0) {
-            if (*(s32 *)(self + 0x3404) == 0) {
-                **(s32 **)(self + 0x31d4) = *(s32 *)(self + 0x31d8);
+            if (((VoicePlayerMenu *)self)->unk3404 == 0) {
+                **(s32 **)(self + 0x31d4) = ((VoicePlayerMenu *)self)->unk31D8;
                 Screen_SetState(self, 7);
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
             } else {
-                *(s32 *)(self + 0x31d0) = 1;
+                ((VoicePlayerMenu *)self)->unk31D0 = 1;
                 Screen_SetState(self, 7);
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
             }
@@ -539,7 +562,7 @@ extern "C" void VoicePlayerMenu_Update(u8 *self) {
         } else if (Input_IsCancelPressed(0) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
             if (VoicePlayerMenu_CanRestoreVoice(self) != 0) {
-                **(s32 **)(self + 0x31d4) = *(s32 *)(self + 0x31d8);
+                **(s32 **)(self + 0x31d4) = ((VoicePlayerMenu *)self)->unk31D8;
                 VoicePlayerMenu_DrawVoice(self);
             }
             if (((V277764 *)self)->vBC() != 0) {
@@ -551,16 +574,16 @@ extern "C" void VoicePlayerMenu_Update(u8 *self) {
             f32 a[2] __attribute__((aligned(16)));
             f32 b[2] __attribute__((aligned(16)));
             Math_ClearVec4(a);
-            Pane_GetWorldPos((f32 *)b, self + *(s32 *)(self + 0x3404) * 0x100 + 0x3200);
+            Pane_GetWorldPos((f32 *)b, self + ((VoicePlayerMenu *)self)->unk3404 * 0x100 + 0x3200);
             Math_CopyVec4_F118(a, b);
-            Pane_SetPosXY(*(void **)(self + 0x31f0), a[0], a[1]);
+            Pane_SetPosXY(((VoicePlayerMenu *)self)->unk31F0, a[0], a[1]);
         }
         break;
     case 1:
         if (Input_IsAcceptPressed(0) != 0) {
             if (ListCursor_GetIndex(self + 0x2940) == 3) {
                 if (VoicePlayerMenu_CanRestoreVoice(self) != 0) {
-                    **(s32 **)(self + 0x31d4) = *(s32 *)(self + 0x31d8);
+                    **(s32 **)(self + 0x31d4) = ((VoicePlayerMenu *)self)->unk31D8;
                     VoicePlayerMenu_DrawVoice(self);
                     Sound_PlayEffect(Engine_GetSound(), 0x1001);
                 } else {
@@ -582,8 +605,8 @@ extern "C" void VoicePlayerMenu_Update(u8 *self) {
             }
         } else if (Input_IsCancelPressed(0) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
-            *(s32 *)(self + 0x3400) = 0;
-            *(s32 *)(self + 0x3404) = 1;
+            ((VoicePlayerMenu *)self)->unk3400 = 0;
+            ((VoicePlayerMenu *)self)->unk3404 = 1;
             VoicePlayerMenu_RefreshCursor(self);
         } else if (Input_IsPreviousTabPressed(0) != 0) {
             if (VoicePreview_ChooseMain(self + 0x31dc) != 0) {
@@ -604,7 +627,7 @@ extern "C" void VoicePlayerMenu_Update(u8 *self) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         } else if (Input_IsUpPressed(0) != 0) {
-            *(s32 *)(self + 0x3400) = 0;
+            ((VoicePlayerMenu *)self)->unk3400 = 0;
             VoicePlayerMenu_RefreshCursor(self);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
@@ -616,10 +639,10 @@ extern "C" void VoicePlayerMenu_Update(u8 *self) {
 s32 VoicePlayerMenu_SelectOption(void *arg0) {
     switch (ListCursor_GetIndex((char *)arg0 + 0x2940)) {
     case 0:
-        *(s32 *)((char *)arg0 + 0x31D0) = 2;
+        ((VoicePlayerMenu *)arg0)->unk31D0 = 2;
         break;
     case 1:
-        *(s32 *)((char *)arg0 + 0x31D0) = 3;
+        ((VoicePlayerMenu *)arg0)->unk31D0 = 3;
         break;
     }
     return 1;
@@ -717,11 +740,11 @@ extern "C" void VoicePlayerMenu_BuildOptions(u8 *self) {
         Pane_SetRoot(&((S277FB8 *)self)->e[i], 0);
         Picture_Load(&((S277FB8 *)self)->e[i], 0xBD1, ids[i]);
     }
-    *(void **)(self + 0x2BC0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x2BC0), 0xBD1, 0x40000D98);
+    ((VoicePlayerMenu *)self)->surfBuilder = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((VoicePlayerMenu *)self)->surfBuilder, 0xBD1, 0x40000D98);
     Screen_AttachNode(self + 0x2BD0, (void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self + 0x2BD0, 0);
-    Picture_SetData(self + 0x2BD0, SurfBuilder_Build(*(void **)(self + 0x2BC0), 1));
+    Picture_SetData(self + 0x2BD0, SurfBuilder_Build(((VoicePlayerMenu *)self)->surfBuilder, 1));
     ((O277FB8 *)(self + 0x2BD0))->Show(0);
     Node_SetAlpha(self + 0x2BD0, 0.5f);
     V2_277FB8 v;
@@ -729,7 +752,7 @@ extern "C" void VoicePlayerMenu_BuildOptions(u8 *self) {
     Math_CopyVec4_F118(&pos, &v);
     Screen_AttachNode(self + 0x2CD0, (void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self + 0x2CD0, 0);
-    Picture_SetData(self + 0x2CD0, SurfBuilder_Build(*(void **)(self + 0x2BC0), 1));
+    Picture_SetData(self + 0x2CD0, SurfBuilder_Build(((VoicePlayerMenu *)self)->surfBuilder, 1));
     ((O277FB8 *)(self + 0x2CD0))->Show(0);
     Node_SetAlpha(self + 0x2CD0, 0.5f);
     Pane_SetPosXY(self + 0x2CD0, -85.0f, 0.0f);
@@ -765,7 +788,7 @@ extern "C" void VoicePlayerMenu_DrawVoice(void *arg0) {
         (*(VObj2777 **)((u8 *)arg0 + 0x2BBC))->vf10(1);
         (*(VObj270154b **)((u8 *)arg0 + 0x2BBC))->vf40(p);
     }
-    VoicePlayerMenu_SetRestoreEnabled((u8 *)arg0, **(s32 **)((u8 *)arg0 + 0x31D4) != *(s32 *)((u8 *)arg0 + 0x31D8));
+    VoicePlayerMenu_SetRestoreEnabled((u8 *)arg0, **(s32 **)((u8 *)arg0 + 0x31D4) != ((VoicePlayerMenu *)arg0)->unk31D8);
     VoicePlayerMenu_SetClearEnabled((u8 *)arg0, **(s32 **)((u8 *)arg0 + 0x31D4) != 0);
 }
 #pragma opt_common_subs reset
@@ -806,16 +829,16 @@ void VoicePlayerMenu_ShowHelp(u8 *arg0, s32 arg1) {
     struct U2 a;
     struct S4 b;
     u16 *src;
-    switch (*(s32 *)(arg0 + 0x3400)) {
+    switch (((VoicePlayerMenu *)arg0)->unk3400) {
     case 0:
         src = lbl_1_rodata_22158;
         a.a = *src++;
         a.b = *src;
-        HelpBox_SetText(*(void **)(arg0 + 0x2bb8), &a);
+        HelpBox_SetText(((VoicePlayerMenu *)arg0)->unk2BB8, &a);
         break;
     case 1:
         b = lbl_1_rodata_22160;
-        HelpBox_SetText(*(void **)(arg0 + 0x2bb8), VoiceMenu_GetHelpText(((s32 *)&b)[arg1]));
+        HelpBox_SetText(((VoicePlayerMenu *)arg0)->unk2BB8, VoiceMenu_GetHelpText(((s32 *)&b)[arg1]));
         break;
     }
 }
@@ -887,7 +910,7 @@ s32 VoiceMenu_Destroy(s32 arg0, int arg1) {
 
 void VoiceMenu_Update(void *arg0) {
     void VoiceMenu_RunStep(void *);
-    if (M2C_FIELD(arg0, u8 *, 0x50) == 0) {
+    if (((VoiceMenu *)arg0)->unk50 == 0) {
         return;
     }
     VoiceMenu_RunStep(arg0);
@@ -899,11 +922,11 @@ void VoiceMenu_Open(void *arg0, void *arg1_) {
 }
 
 void VoiceMenu_OpenWithDefault(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x48) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x4C) = arg2;
-    M2C_FIELD(arg0, u8 *, 0x50) = 1;
-    M2C_FIELD(arg0, u8 *, 0x51) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 1;
+    ((VoiceMenu *)arg0)->unk48 = arg1;
+    ((VoiceMenu *)arg0)->unk4C = arg2;
+    ((VoiceMenu *)arg0)->unk50 = 1;
+    ((VoiceMenu *)arg0)->unk51 = 0;
+    ((VoiceMenu *)arg0)->unk38 = 1;
 }
 
 s32 VoiceMenu_GetVoice(void *arg0) {
@@ -986,15 +1009,15 @@ end:;
 #pragma opt_optimizecontrolflow reset
 
 s32 VoicePlayerMenu_GetResult(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x31D0);
+    return ((VoicePlayerMenu *)arg0)->unk31D0;
 }
 
 u8 VoiceLetterMenu_WasChosen(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x293C);
+    return ((VoiceLetterMenu *)arg0)->unk293C;
 }
 
 u8 VoiceSearchMenu_WasChosen(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x293C);
+    return ((VoiceSearchMenu *)arg0)->unk293C;
 }
 extern s32 Voice_IsListC(s32);
 /* Finds the written name of a recording. */

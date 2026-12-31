@@ -17,6 +17,7 @@
 #include "game/success/success_window.h"
 #include "game/ui/label_and_slides.h"
 #include "game/life/life_trait_panel.h"
+#include "game/success/success_end_menu_data.h"
 extern void SuccessEndMenu_ShowName(void *);
 #pragma dont_reuse_strings on
 #pragma dont_reuse_strings reset
@@ -879,7 +880,7 @@ void SuccessEndMenu_DrawNumber(void *arg) {
 extern void SuccessEndMenu_DrawValue(void *, s32, s32, s32);
 /* Draws the age. */
 void SuccessEndMenu_DrawAge(u8 *arg0) {
-    s32 value = *(s8 *)(arg0 + 0x146);
+    s32 value = ((SuccessEndMenu *)arg0)->unk146;
     if (value < 0) {
         value = 0;
     } else if (value > 99) {
@@ -909,7 +910,7 @@ void SuccessEndMenu_DrawBirthday(void *arg) {
 
 /* Draws the years in the Majors. */
 void SuccessEndMenu_DrawMajorYears(u8 *arg0) {
-    s32 value = *(s16 *)(arg0 + 0x14A);
+    s32 value = ((SuccessEndMenu *)arg0)->unk14A;
     if (value < 0) {
         value = 0;
     } else if (value > 99) {
@@ -1030,7 +1031,7 @@ extern "C" void SuccessEndMenu_UpdateDigitCursor(void *arg0) {
 
 /* Writes the help of the marked option. */
 void SuccessEndMenu_ShowHelp(u8 *arg0) {
-    SuccessWindow_ShowText(*(void **)(arg0 + 0xD0), lbl_1_data_48F50[*(s8 *)(arg0 + 0x40)], 0x2C, 0x179);
+    SuccessWindow_ShowText(((SuccessEndMenu *)arg0)->unkD0, lbl_1_data_48F50[(s8)((SuccessEndMenu *)arg0)->unk40], 0x2C, 0x179);
 }
 
 #pragma cplusplus on
@@ -1038,19 +1039,19 @@ extern "C" const f32 lbl_1_rodata_17D90[];
 /* Draws the cursor on the marked option. */
 extern "C" void SuccessEndMenu_DrawCursor(u8 *arg0) {
     s32 flag;
-    if (*(s8 *)(arg0 + 0x35) == 3) {
-        if (*(s8 *)(arg0 + 0x14C) != 0 || *(s8 *)(arg0 + 0x108) != 0) {
-            arg0[0x42] = 1;
+    if (((SuccessEndMenu *)arg0)->unk35 == 3) {
+        if (((SuccessEndMenu *)arg0)->unk14C != 0 || (s8)((SuccessEndMenu *)arg0)->unk108 != 0) {
+            ((SuccessEndMenu *)arg0)->unk42 = 1;
         }
         fn_1_1D6078_cls *obj = *(fn_1_1D6078_cls **)(arg0 + 0x38);
         if (obj != 0) {
             delete obj;
-            *(void **)(arg0 + 0x38) = 0;
+            ((SuccessEndMenu *)arg0)->surfBuilder = 0;
         }
-        *(void **)(arg0 + 0x38) = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(*(void **)(arg0 + 0x38), 0x1102, *(s32 *)(((u8 *)lbl_1_data_48E60) + (s8)arg0[0x42] * 4));
-        Picture_SetData(*(void **)(arg0 + 0x3C), SurfBuilder_Build(*(void **)(arg0 + 0x38), 1));
-        Pane_SetPosXY(*(void **)(arg0 + 0x3C), (*(const f32 *)lbl_1_rodata_17D90), (f32)((s8)arg0[0x40] * 0x26 + 0x48));
+        ((SuccessEndMenu *)arg0)->surfBuilder = SurfBuilder_Create(0x40);
+        SurfBuilder_AddGroup(((SuccessEndMenu *)arg0)->surfBuilder, 0x1102, *(s32 *)(((u8 *)lbl_1_data_48E60) + (s8)((SuccessEndMenu *)arg0)->unk42 * 4));
+        Picture_SetData(((SuccessEndMenu *)arg0)->unk3C, SurfBuilder_Build(((SuccessEndMenu *)arg0)->surfBuilder, 1));
+        Pane_SetPosXY(((SuccessEndMenu *)arg0)->unk3C, (*(const f32 *)lbl_1_rodata_17D90), (f32)((s8)((SuccessEndMenu *)arg0)->unk40 * 0x26 + 0x48));
         flag = 1;
     } else {
         flag = 0;

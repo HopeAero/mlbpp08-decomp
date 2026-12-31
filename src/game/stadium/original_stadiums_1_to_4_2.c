@@ -13,6 +13,26 @@
 #include "engine/memory.h"
 #include "engine/system/task.h"
 
+/* Org02Stadium: 0x8F0 bytes. */
+typedef struct Org02Stadium {
+    u8 pad0[0x2C4];
+    /* 2C4 */ s32 unk2C4;
+    u8 pad2C8[0x328];
+    /* 5F0 */ s32 unk5F0;
+    u8 pad5F4[0xC0];
+    /* 6B4 */ u8 *unk6B4;
+    u8 pad6B8[0x1E4];
+    /* 89C */ s32 unk89C;
+    /* 8A0 */ s32 unk8A0;
+    u8 pad8A4[0x30];
+    /* 8D4 */ s32 unk8D4;
+    /* 8D8 */ u8 unk8D8;
+    u8 pad8D9[0x3];
+    /* 8DC */ s32 unk8DC;
+    /* 8E0 */ s32 unk8E0;
+    u8 pad8E4[0xC];
+} Org02Stadium;
+
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 extern u32 lbl_1_data_166550[3];
 
@@ -225,7 +245,7 @@ s32 *Org02Stadium_Create(s32 *arg0, s32 arg1) {
     arg0[0x233] = 0;
     arg0[0x234] = 0;
     arg0[0x235] = -1;
-    ((u8 *)arg0)[0x8D8] = 0;
+    ((Org02Stadium *)arg0)->unk8D8 = 0;
     return arg0;
 }
 
@@ -359,8 +379,8 @@ extern "C" void Org02Stadium_Update(S7045EC *p) {
 extern "C" void Org02Stadium_HideUnseenParts(void *arg0) {
     s32 idx;
     Stadium_HideUnseenParts(arg0);
-    if (((u8 *)arg0)[0x8D8] == 0 && (idx = ((s32 *)arg0)[0x235]) != 0) {
-        VObj *obj = (VObj *)((void **)((s32 *)arg0)[0x17C])[idx];
+    if (((Org02Stadium *)arg0)->unk8D8 == 0 && (idx = ((Org02Stadium *)arg0)->unk8D4) != 0) {
+        VObj *obj = (VObj *)((void **)((Org02Stadium *)arg0)->unk5F0)[idx];
         obj->vf10(0);
     }
 }
@@ -390,26 +410,26 @@ extern "C" s32 Org02Stadium_GetHomeRunShow(u8 *arg0) {
    sign that lights up when the ball hits it. */
 extern "C" void Org02Stadium_RunHomeRunShow(u8 *arg0, s32 arg1) {
     s32 idx;
-    if (arg1 == 1 && arg0[0x8D8] != 0) {
+    if (arg1 == 1 && ((Org02Stadium *)arg0)->unk8D8 != 0) {
     } else if (arg1 == 0) {
         if (((V6F6068 *)arg0)->vf6C() == 6) {
-            idx = *(s32 *)(arg0 + 0x8D4);
-            *(s32 *)(arg0 + 0x8E0) = 0;
-            arg0[0x8D8] = 1;
-            *(s32 *)(arg0 + 0x89C) = 1;
-            *(s32 *)(arg0 + 0x8DC) = 6;
+            idx = ((Org02Stadium *)arg0)->unk8D4;
+            ((Org02Stadium *)arg0)->unk8E0 = 0;
+            ((Org02Stadium *)arg0)->unk8D8 = 1;
+            ((Org02Stadium *)arg0)->unk89C = 1;
+            ((Org02Stadium *)arg0)->unk8DC = 6;
             if (idx != 0) {
                 (*(VObj ***)(arg0 + 0x5F0))[idx]->vf10(1);
             }
             *(W6F6068 *)(arg0 + 0xFC) = *(W6F6068 *)lbl_1_data_166550;
         }
     } else if (arg1 == 2) {
-        idx = *(s32 *)(arg0 + 0x8D4);
+        idx = ((Org02Stadium *)arg0)->unk8D4;
         if (idx != 0) {
             (*(VObj ***)(arg0 + 0x5F0))[idx]->vf10(0);
         }
-        *(s32 *)(arg0 + 0x89C) = 0x18;
-        arg0[0x8D8] = 0;
+        ((Org02Stadium *)arg0)->unk89C = 0x18;
+        ((Org02Stadium *)arg0)->unk8D8 = 0;
     }
 }
 
@@ -419,19 +439,19 @@ extern "C" FieldVec Vec_Divide(const FieldVec &, f32);
 /* After a home run in the invented stadium with the big neon signs (file org02), points the camera at its show
    before following the batter. */
 extern "C" void Org02Stadium_StartHomeRunCamera(u8 *arg0) {
-    if (arg0[0x8D8] != 0) {
-        if (*(s32 *)(arg0 + 0x8E0) == 0) {
-            u8 *box = *(u8 **)(arg0 + 0x6B4) + *(s32 *)(arg0 + 0x8A0) * 0x54;
+    if (((Org02Stadium *)arg0)->unk8D8 != 0) {
+        if (((Org02Stadium *)arg0)->unk8E0 == 0) {
+            u8 *box = ((Org02Stadium *)arg0)->unk6B4 + ((Org02Stadium *)arg0)->unk8A0 * 0x54;
             FieldVec low = Vec4_SetFromVec3((f32 *)(box + 0x28), 1.0f);
             FieldVec high = Vec4_SetFromVec3((f32 *)(box + 0x34), 1.0f);
             FieldVec center = Vec_Divide(Vec_Add(low, high), 2.0f);
             ((FieldPlay *)gField)->unk60 = center.x / 10.26739f;
             ((FieldPlay *)gField)->unk64 = center.z / 10.26739f;
             ((FieldPlay *)gField)->unk68 = center.y / 10.26739f;
-            *(s32 *)(arg0 + 0x2C4) = 60;
+            ((Org02Stadium *)arg0)->unk2C4 = 60;
             Stadium_SetCrowdLevel(arg0, 1);
             Stadium_SetHighView(arg0, 0);
-            *(s32 *)(arg0 + 0x8E0) = 1;
+            ((Org02Stadium *)arg0)->unk8E0 = 1;
         }
         *(W6F6068 *)(arg0 + 0xFC) = *(W6F6068 *)lbl_1_data_16655C;
     } else {
@@ -446,15 +466,15 @@ extern void PlayCamera_Approach(void *, f32);
 /* Keeps the camera on the show of the invented stadium with the big neon signs (file org02) for some seconds and
    then goes on to the batter. */
 extern "C" void Org02Stadium_UpdateHomeRunCamera(u8 *self) {
-    if (self[0x8D8] == 0) {
+    if (((Org02Stadium *)self)->unk8D8 == 0) {
         PlayCamera_UpdateHomeRunTrot(self + 0x40);
         return;
     }
-    s32 state = *(s32 *)(self + 0x8E0);
-    s32 t = --*(s32 *)(self + 0x2C4);
+    s32 state = ((Org02Stadium *)self)->unk8E0;
+    s32 t = --((Org02Stadium *)self)->unk2C4;
     if (state == 1) {
         if (t < 0) {
-            *(s32 *)(self + 0x8E0) = 2;
+            ((Org02Stadium *)self)->unk8E0 = 2;
             ((Cam704B04 *)gField)->eyeX = 18.999083f;
             ((Cam704B04 *)gField)->eyeY = 0.19479147f;
             ((Cam704B04 *)gField)->eyeZ = -72.54979f;
@@ -462,7 +482,7 @@ extern "C" void Org02Stadium_UpdateHomeRunCamera(u8 *self) {
             ((Cam704B04 *)gField)->targetY = 1.7271185f;
             ((Cam704B04 *)gField)->targetZ = -87.46185f;
             ((Cam704B04 *)gField)->scale = 17.113653f;
-            *(s32 *)(self + 0x2C4) = 0xFA;
+            ((Org02Stadium *)self)->unk2C4 = 0xFA;
             Stadium_SetCrowdLevel(self, 0);
         } else {
             PlayCamera_Approach(self + 0x40, 0.01f);

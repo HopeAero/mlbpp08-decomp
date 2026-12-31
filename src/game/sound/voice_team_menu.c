@@ -37,6 +37,49 @@
 #include "game/edit/pitch_name_keyboard.h"
 #include "game/match/hud/formation_menu.h"
 #include "game/save/save_jobs.h"
+
+/* Player Pointer List: 0x10C bytes. */
+typedef struct PlayerPointerList {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    u8 pad1C[0xF0];
+} PlayerPointerList;
+
+/* Voice Choice List: 0x20C bytes. */
+typedef struct VoiceChoiceList {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    u8 pad1C[0x1F0];
+} VoiceChoiceList;
+
+/* Voice Team Menu: 0xF770 bytes. */
+typedef struct VoiceTeamMenu {
+    u8 pad0[0x2B34];
+    /* 2B34 */ s32 unk2B34;
+    /* 2B38 */ s32 unk2B38;
+    /* 2B3C */ s32 unk2B3C;
+    /* 2B40 */ s32 unk2B40;
+    u8 pad2B44[0x2B9];
+    /* 2DFD */ u8 unk2DFD;
+    /* 2DFE */ u8 unk2DFE;
+    u8 pad2DFF[0x1];
+    /* 2E00 */ void *unk2E00;
+    u8 pad2E04[0x20C];
+    /* 3010 */ void *unk3010;
+    u8 pad3014[0x354];
+    /* 3368 */ s32 mainSavePort;
+    u8 pad336C[0xC404];
+} VoiceTeamMenu;
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -526,7 +569,7 @@ extern "C" void VoiceTeamMenu_Init(Unk274718V *arg0) {
     fn_1_1B458(fn_1_1B450(arg0), 1);
     fn_1_1B460(fn_1_1B450(arg0), 0);
     arg0->vfE4();
-    M2C_FIELD(arg0, u8 *, 0x2DFD) = (PlayerPointerList_GetCount((char *)arg0 + 0x3014) + 13) / 14;
+    ((VoiceTeamMenu *)arg0)->unk2DFD = (PlayerPointerList_GetCount((char *)arg0 + 0x3014) + 13) / 14;
 }
 #pragma cplusplus reset
 extern int PlayerPointerList_GetSize(int *);
@@ -581,7 +624,7 @@ void VoiceTeamMenu_Build(void *arg0) {
     Screen_AddHelpItem(arg0, 4);
     Screen_AddHelpButtonPicture(arg0, 8, 0);
     Screen_AddHelpLabel(arg0, 9, 0xBD1, lbl_1_data_65C18);
-    *(s32 *)((u8 *)arg0 + 0x3368) = MainSavePort_New(arg0, 0);
+    ((VoiceTeamMenu *)arg0)->mainSavePort = MainSavePort_New(arg0, 0);
     VoiceTeamMenu_BuildParts(arg0);
     VoiceTeamMenu_DrawPlayers(arg0);
     Screen_SetState(arg0, 5);
@@ -602,7 +645,7 @@ extern "C" void VoiceTeamMenu_StartLeave(u8 *arg0) {
 
 void VoiceTeamMenu_Update(void *arg0) {
     LineupMenu_Update(arg0);
-    switch (*(s32 *)((u8 *)arg0 + 0x2B38)) {
+    switch (((VoiceTeamMenu *)arg0)->unk2B38) {
     case 0:
         VoiceTeamMenu_UpdateButton(arg0);
         break;
@@ -757,7 +800,7 @@ extern "C" void *LineupMenu_GetCard(void *, s32);
 extern "C" void PlayerCard_SetInputLocked(void *, s32);
 extern "C" void VoiceTeamMenu_OpenVoiceMenu(u8 *arg0) {
     Screen_SetState(arg0, 0xC);
-    *(s32 *)(arg0 + 0x2B38) = 2;
+    ((VoiceTeamMenu *)arg0)->unk2B38 = 2;
     (*(VObj2777 **)(arg0 + 0x2B40))->vf10(0);
     PlayerCard_SetInputLocked(LineupMenu_GetCard(arg0, 0), 1);
 }
@@ -771,7 +814,7 @@ void VoiceTeamMenu_UpdateHidden(void *arg0) {
 }
 
 void VoiceTeamMenu_ReturnFromVoiceMenu(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x2B38) = 1;
+    ((VoiceTeamMenu *)arg0)->unk2B38 = 1;
     VoiceTeamMenu_RefreshStep(arg0);
     VoiceTeamMenu_RefreshPage(arg0);
 }
@@ -780,22 +823,22 @@ s32 *VoiceChoiceList_GetAt(void *, u32);
 s32 VoiceTeamMenu_GetCursorPlayer(void *);
 s32 VoiceTeamMenu_RunVoiceMenu(void *arg0) {
     s32 ret = 0;
-    switch (*(s32 *)((u8 *)arg0 + 0x2B3C)) {
+    switch (((VoiceTeamMenu *)arg0)->unk2B3C) {
     case 0:
-        *(s32 *)((u8 *)arg0 + 0x2B3C) = 1;
+        ((VoiceTeamMenu *)arg0)->unk2B3C = 1;
         break;
     case 1: {
         s32 *p = VoiceChoiceList_GetAt((u8 *)arg0 + 0x3134, VoiceTeamMenu_GetCursorPlayer(arg0));
-        VoiceMenu_OpenWithDefault(*(void **)((u8 *)arg0 + 0x3010), p[0], p[1]);
-        *(s32 *)((u8 *)arg0 + 0x2B3C) = 2;
+        VoiceMenu_OpenWithDefault(((VoiceTeamMenu *)arg0)->unk3010, p[0], p[1]);
+        ((VoiceTeamMenu *)arg0)->unk2B3C = 2;
         break;
     }
     case 2:
-        if (((s32 (*)(void *))VoiceMenu_IsOpen)(*(void **)((u8 *)arg0 + 0x3010)) == 0) {
+        if (((s32 (*)(void *))VoiceMenu_IsOpen)(((VoiceTeamMenu *)arg0)->unk3010) == 0) {
             s32 *p = VoiceChoiceList_GetAt((u8 *)arg0 + 0x3134, VoiceTeamMenu_GetCursorPlayer(arg0));
-            p[0] = VoiceMenu_GetVoice(*(void **)((u8 *)arg0 + 0x3010));
+            p[0] = VoiceMenu_GetVoice(((VoiceTeamMenu *)arg0)->unk3010);
             ret = 1;
-            *(s32 *)((u8 *)arg0 + 0x2B3C) = 0;
+            ((VoiceTeamMenu *)arg0)->unk2B3C = 0;
         }
         break;
     }
@@ -847,7 +890,7 @@ void *PlayerTable_GetById(u16);
 void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
 extern "C" void VoiceTeamMenu_WaitSave(void *arg0) {
-    s32 x = *(s32 *)((u8 *)arg0 + 0x3368);
+    s32 x = ((VoiceTeamMenu *)arg0)->mainSavePort;
     if (x == 0 || SavePort_IsBusy((void *)x) == 0) {
         if (((VObj270154 *)arg0)->vfB8(0) != 0) {
             Screen_SetState(arg0, 7);
@@ -857,9 +900,9 @@ extern "C" void VoiceTeamMenu_WaitSave(void *arg0) {
 
 extern "C" void VoiceTeamMenu_Confirm(u8 *arg0) {
     ((VObj270154 *)arg0)->vfF0();
-    if (*(s32 *)(arg0 + 0x2B34) == 0) {
-        *(s32 *)(arg0 + 0x2B38) = 3;
-        CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x2B40)), 1);
+    if (((VoiceTeamMenu *)arg0)->unk2B34 == 0) {
+        ((VoiceTeamMenu *)arg0)->unk2B38 = 3;
+        CursorFrame_SetStill((void *)(((VoiceTeamMenu *)arg0)->unk2B40), 1);
     } else if (((VObj270154 *)arg0)->vfB8(0) != 0) {
         Screen_SetState(arg0, 7);
     }
@@ -875,7 +918,7 @@ extern "C" void VoiceTeamMenu_ApplyVoices(u8 *arg0) {
             Player_SetVoiceKey(*(void **)PlayerPointerList_GetAt(arg0 + 0x3014, i), p[0]);
         }
     }
-    if (*(s32 *)(arg0 + 0x2B34) == 2) {
+    if (((VoiceTeamMenu *)arg0)->unk2B34 == 2) {
         s32 count = VoiceTeamMenu_CountPlayers(arg0);
         s32 m = LeagueTeamRoster_GetCount(arg0 + 0xCFAC);
         u8 *q = LeagueTeamRoster_GetPlayers(arg0 + 0xCFAC);
@@ -1118,7 +1161,7 @@ extern "C" __declspec(weak) void Math_ClearVec4(void *arg0) {
 void VoiceTeamMenu_BuildButton(u8 *arg0) {
     Screen_AttachNode(arg0 + 0x2CF0, (void *)Screen_GetLayer(arg0, 0xC));
     Pane_SetRoot(arg0 + 0x2CF0, 0);
-    if (*(s32 *)(arg0 + 0x2B34) == 0) {
+    if (((VoiceTeamMenu *)arg0)->unk2B34 == 0) {
         Picture_Load(arg0 + 0x2CF0, 0xBD1, lbl_1_data_65C0C);
     } else {
         Picture_Load(arg0 + 0x2CF0, 0xBD1, lbl_1_data_65C08);
@@ -1237,12 +1280,12 @@ extern "C" void VoiceTeamMenu_RefreshPageArrows(u8 *arg0) {
     (*(VObj2777 **)(arg0 + 0x2E0C))->vf10(0);
     ((VObj2777 *)(arg0 + 0x2E10))->vf10(0);
     ((VObj2777 *)(arg0 + 0x2F10))->vf10(0);
-    if (*(s32 *)(arg0 + 0x2B38) == 1) {
-        if (*(u8 *)(arg0 + 0x2DFE) != 0) {
+    if (((VoiceTeamMenu *)arg0)->unk2B38 == 1) {
+        if (((VoiceTeamMenu *)arg0)->unk2DFE != 0) {
             (*(VObj2777 **)(arg0 + 0x2E08))->vf10(1);
             ((VObj2777 *)(arg0 + 0x2E10))->vf10(1);
         }
-        if (*(u8 *)(arg0 + 0x2DFE) < *(u8 *)(arg0 + 0x2DFD) - 1) {
+        if (((VoiceTeamMenu *)arg0)->unk2DFE < ((VoiceTeamMenu *)arg0)->unk2DFD - 1) {
             (*(VObj2777 **)(arg0 + 0x2E0C))->vf10(1);
             ((VObj2777 *)(arg0 + 0x2F10))->vf10(1);
         }
@@ -1255,7 +1298,7 @@ extern "C" void VoiceTeamMenu_RefreshCard(V2764F0 *arg0) {
     s32 p;
     LineupMenu_SetCardVisible(arg0, 0, 0);
     PlayerCard_SetInputLocked(LineupMenu_GetCard(arg0, 0), 1);
-    if (*(s32 *)((u8 *)arg0 + 0x2B38) == 1) {
+    if (((VoiceTeamMenu *)arg0)->unk2B38 == 1) {
         p = VoiceTeamMenu_GetCursorPlayer(arg0);
         arg0->vF8(LineupMenu_GetCard(arg0, 0), (void *)p);
         LineupMenu_SetCardVisible(arg0, 0, 1);
@@ -1346,21 +1389,21 @@ extern "C" void VoiceTeamMenu_DrawPageNumbers(void *arg0, s32 page, s32 count) {
     Math_ClearVec4(pos);
     (*(VObj2777 **)((u8 *)arg0 + 0x2E00))->vf10(1);
     Layout_LoadPoint(pos, 0xBD1, cells.cell[1]);
-    PageCounter_SetPartPos(*(void **)((u8 *)arg0 + 0x2E00), 1, pos[0], pos[1]);
+    PageCounter_SetPartPos(((VoiceTeamMenu *)arg0)->unk2E00, 1, pos[0], pos[1]);
     if (count < 10) {
         Layout_LoadPoint(pos, 0xBD1, cells.cell[2]);
     } else {
         Layout_LoadPoint(pos, 0xBD1, cells.cell[5]);
     }
-    PageCounter_SetPartPos(*(void **)((u8 *)arg0 + 0x2E00), 2, pos[0], pos[1]);
-    PageCounter_SetTotal(*(void **)((u8 *)arg0 + 0x2E00), count);
+    PageCounter_SetPartPos(((VoiceTeamMenu *)arg0)->unk2E00, 2, pos[0], pos[1]);
+    PageCounter_SetTotal(((VoiceTeamMenu *)arg0)->unk2E00, count);
     if (page < 10) {
         Layout_LoadPoint(pos, 0xBD1, cells.cell[0]);
     } else {
         Layout_LoadPoint(pos, 0xBD1, cells.cell[3]);
     }
-    PageCounter_SetPartPos(*(void **)((u8 *)arg0 + 0x2E00), 0, pos[0], pos[1]);
-    PageCounter_SetPage((u8 *)(*(void **)((u8 *)arg0 + 0x2E00)), page);
+    PageCounter_SetPartPos(((VoiceTeamMenu *)arg0)->unk2E00, 0, pos[0], pos[1]);
+    PageCounter_SetPage((u8 *)(((VoiceTeamMenu *)arg0)->unk2E00), page);
 }
 #pragma cplusplus reset
 
@@ -1396,7 +1439,7 @@ u8 *Arrange_GetEditedPlayer(s32);
 void VoiceTeamMenu_AddPlayer(u8 *arg0, void *arg1);
 void LeagueTeamRoster_Fill(void *arg0, void *arg1);
 void VoiceTeamMenu_LoadPlayers(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x2B34)) {
+    switch (((VoiceTeamMenu *)arg0)->unk2B34) {
     case 1: {
         s32 i;
         s32 n = Arrange_CountPlayers();
@@ -1464,9 +1507,9 @@ void *VoiceChoiceList_DestroyBase(void *arg0, int arg1) {
 int VoiceChoiceList_AddEntry(void *arg0, void *arg1) {
     void VoiceChoice_Copy(void *, void *);
     int VoiceChoiceList_AddBlock(void *);
-    VoiceChoice_Copy(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 8 + 0xc, arg1);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    if (++*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    VoiceChoice_Copy(*(char **)((char *)arg0 + 0x18) + ((VoiceChoiceList *)arg0)->unkC * 8 + 0xc, arg1);
+    ((VoiceChoiceList *)arg0)->unk4 += 1;
+    if (++((VoiceChoiceList *)arg0)->unkC >= 0x40) {
         VoiceChoiceList_AddBlock(arg0);
     }
     return 1;
@@ -1486,11 +1529,11 @@ extern "C" int VoiceChoiceList_FreeBlocks(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((VoiceChoiceList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((VoiceChoiceList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((VoiceChoiceList *)arg0)->unk4 = 0;
+    ((VoiceChoiceList *)arg0)->unk8 = 1;
+    ((VoiceChoiceList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1503,12 +1546,12 @@ int VoiceChoiceList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((VoiceChoiceList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((VoiceChoiceList *)arg0)->unk18 + 4) = node;
+    ((VoiceChoiceList *)arg0)->unk18 = node;
+    ((VoiceChoiceList *)arg0)->unk8 += 1;
+    ((VoiceChoiceList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1571,11 +1614,11 @@ extern "C" int PlayerPointerList_FreeBlocks(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((PlayerPointerList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((PlayerPointerList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((PlayerPointerList *)arg0)->unk4 = 0;
+    ((PlayerPointerList *)arg0)->unk8 = 1;
+    ((PlayerPointerList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1588,20 +1631,20 @@ int PlayerPointerList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((PlayerPointerList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((PlayerPointerList *)arg0)->unk18 + 4) = node;
+    ((PlayerPointerList *)arg0)->unk18 = node;
+    ((PlayerPointerList *)arg0)->unk8 += 1;
+    ((PlayerPointerList *)arg0)->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_65D78[];
 void *PlayerPointerList_CreateBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_65D78);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((PlayerPointerList *)arg0)->vtable = ((u32 *)lbl_1_data_65D78);
+    ((PlayerPointerList *)arg0)->unk8 = (s32)arg0;
+    ((PlayerPointerList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -1629,13 +1672,13 @@ void VoiceChoice_Copy(void *arg0, void *arg1) { *(D7CF0_Pair *)arg0 = *(D7CF0_Pa
 void *VoiceChoiceList_CreateBlock(void *arg0) {
     char *end = (char *)arg0 + 0x20c;
     char *p = (char *)arg0 + 0xc;
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_65D60);
+    ((VoiceChoiceList *)arg0)->vtable = ((u8 *)lbl_1_data_65D60);
     do {
         VoiceChoice_Clear(p);
         p += 8;
     } while (p < end);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((VoiceChoiceList *)arg0)->unk8 = (s32)arg0;
+    ((VoiceChoiceList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 

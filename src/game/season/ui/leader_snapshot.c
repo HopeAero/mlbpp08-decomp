@@ -14,6 +14,13 @@
 #include "game/season/ui/leader_snapshot.h"
 #include "game/season/ui/season_character.h"
 #include "game/ui/label_and_slides.h"
+
+/* Leader Snapshot: 0x4B8 bytes. */
+typedef struct LeaderSnapshot {
+    u8 pad0[0x4B0];
+    /* 4B0 */ void *unk4B0;
+    /* 4B4 */ void *unk4B4;
+} LeaderSnapshot;
 #define L57B958_DEFINED
 #pragma cplusplus on
 typedef struct S578Rect { S578Pt p, q; } __attribute__((aligned(16))) S578Rect;
@@ -269,13 +276,13 @@ class V575C38 { public: virtual void vf8(); virtual void vfc(); virtual ~V575C38
 typedef struct Tbl3A570 { u32 v[10]; } Tbl3A570;
 extern const Tbl3A570 lbl_1_rodata_3A570;
 /* Retrieves the first league list used in Season and MLB Life. */
-void *LeaderSnapshot_GetFirstSeasonLeagueList(u8 *self) { return *(void **)(self + 0x4b0); }
+void *LeaderSnapshot_GetFirstSeasonLeagueList(u8 *self) { return ((LeaderSnapshot *)self)->unk4B0; }
 
 /* Retrieves the second league list used in Season and MLB Life. */
-void *LeaderSnapshot_GetSecondSeasonLeagueList(u8 *self) { return *(void **)(self + 0x4b4); }
+void *LeaderSnapshot_GetSecondSeasonLeagueList(u8 *self) { return ((LeaderSnapshot *)self)->unk4B4; }
 
 /* Retrieves the shared rankings list for League mode. */
-void *LeaderSnapshot_GetLeagueModeList(u8 *self) { return *(void **)(self + 0x4b0); }
+void *LeaderSnapshot_GetLeagueModeList(u8 *self) { return ((LeaderSnapshot *)self)->unk4B0; }
 
 #pragma dont_inline on
 /* Creates a player rankings list for the first league. */
@@ -285,7 +292,7 @@ void LeaderSnapshot_CreateFirstSeasonLeagueList(u8 *self) {
         if (p != 0) {
             p = PlayerRanking_Create(p);
         }
-        *(void **)(self + 0x4b0) = p;
+        ((LeaderSnapshot *)self)->unk4B0 = p;
         PlayerRanking_FillFromLeague(LeaderSnapshot_GetFirstSeasonLeagueList(self), 0);
     }
 }
@@ -297,7 +304,7 @@ void LeaderSnapshot_CreateSecondSeasonLeagueList(u8 *self) {
         if (p != 0) {
             p = PlayerRanking_Create(p);
         }
-        *(void **)(self + 0x4b4) = p;
+        ((LeaderSnapshot *)self)->unk4B4 = p;
         PlayerRanking_FillFromLeague(LeaderSnapshot_GetSecondSeasonLeagueList(self), 1);
     }
 }
@@ -310,7 +317,7 @@ void LeaderSnapshot_CreateLeagueModeList(u8 *self) {
         if (p != 0) {
             p = PlayerRanking_Create(p);
         }
-        *(void **)(self + 0x4b0) = p;
+        ((LeaderSnapshot *)self)->unk4B0 = p;
         PlayerRanking_FillFromLeagueModeTeams(LeaderSnapshot_GetLeagueModeList(self));
     }
 }

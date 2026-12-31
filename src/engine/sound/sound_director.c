@@ -15,6 +15,50 @@
 #include "engine/file/file_data.h"
 #include "engine/gfx/texture_scroll.h"
 #include "engine/model/model_node.h"
+
+/* Tex Quad: 0x2E0 bytes. */
+typedef struct TexQuad {
+    /* 000 */ void *vtable;
+    /* 004 */ void *unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    /* 010 */ f32 unk10;
+    /* 014 */ f32 unk14;
+    u8 pad18[0x108];
+    /* 120 */ void *unk120;
+    u8 pad124[0xC];
+    /* 130 */ s32 unk130;
+    u8 pad134[0x24];
+    /* 158 */ void *textureTable;
+    u8 pad15C[0x114];
+    /* 270 */ void *renderState;
+    /* 274 */ s32 unk274;
+    u8 pad278[0x8];
+    /* 280 */ f32 unk280;
+    /* 284 */ f32 unk284;
+    /* 288 */ f32 unk288;
+    /* 28C */ f32 unk28C;
+    /* 290 */ f32 unk290;
+    /* 294 */ f32 unk294;
+    /* 298 */ f32 unk298;
+    /* 29C */ f32 unk29C;
+    /* 2A0 */ f32 unk2A0;
+    /* 2A4 */ f32 unk2A4;
+    /* 2A8 */ f32 unk2A8;
+    /* 2AC */ f32 unk2AC;
+    /* 2B0 */ f32 unk2B0;
+    /* 2B4 */ f32 unk2B4;
+    /* 2B8 */ f32 unk2B8;
+    /* 2BC */ f32 unk2BC;
+    /* 2C0 */ f32 unk2C0;
+    /* 2C4 */ f32 unk2C4;
+    /* 2C8 */ f32 unk2C8;
+    /* 2CC */ f32 unk2CC;
+    /* 2D0 */ f32 unk2D0;
+    /* 2D4 */ f32 unk2D4;
+    /* 2D8 */ f32 unk2D8;
+    /* 2DC */ f32 unk2DC;
+} TexQuad;
 extern const f32 lbl_8031BC50[1];
 extern const f32 lbl_8031BC60[1];
 extern const f32 lbl_8031BCB0[1], lbl_8031BCB4[1];
@@ -652,30 +696,30 @@ static inline void Set800234C0(f32 *v, f32 x, f32 y, f32 z, f32 w) {
 }
 extern "C" void *TexQuad_Create(void *self, s32 arg1, s32 tex, s32 arg3, s32 flags, const Vec4A8002 &a, const Vec4A8002 &b, const Vec4A8002 &c, const Vec4A8002 &d) {
     f32 *color;
-    M2C_FIELD(self, void **, 0) = lbl_8014EC70;
+    ((TexQuad *)self)->vtable = lbl_8014EC70;
     M2C_FIELD(self, s32 *, 4) = arg1;
-    M2C_FIELD(self, s32 *, 8) = tex;
-    M2C_FIELD(self, s32 *, 0xC) = arg3;
-    M2C_FIELD(self, f32 *, 0x10) = M2C_FIELD(tex, u16 *, 2);
-    M2C_FIELD(self, f32 *, 0x14) = M2C_FIELD(tex, u16 *, 0);
+    ((TexQuad *)self)->unk8 = tex;
+    ((TexQuad *)self)->unkC = arg3;
+    ((TexQuad *)self)->unk10 = M2C_FIELD(tex, u16 *, 2);
+    ((TexQuad *)self)->unk14 = M2C_FIELD(tex, u16 *, 0);
     PieceMesh_Init((u8 *)self + 0x140);
     M2C_FIELD(self, s32 *, 0x158) = 0;
     ModelNode_Init((u8 *)self + 0x160);
     M2C_FIELD(self, s32 *, 0x270) = 0;
-    M2C_FIELD(self, s32 *, 0x274) = flags;
-    M2C_FIELD(self, f32 *, 0x280) = M2C_FIELD(self, f32 *, 0x284) = M2C_FIELD(self, f32 *, 0x288) = 0.0f;
-    M2C_FIELD(self, f32 *, 0x28C) = 1.0f;
-    M2C_FIELD(self, f32 *, 0x290) = M2C_FIELD(self, f32 *, 0x294) = M2C_FIELD(self, f32 *, 0x298) = 0.0f;
-    M2C_FIELD(self, f32 *, 0x29C) = 1.0f;
+    ((TexQuad *)self)->unk274 = flags;
+    ((TexQuad *)self)->unk280 = ((TexQuad *)self)->unk284 = ((TexQuad *)self)->unk288 = 0.0f;
+    ((TexQuad *)self)->unk28C = 1.0f;
+    ((TexQuad *)self)->unk290 = ((TexQuad *)self)->unk294 = ((TexQuad *)self)->unk298 = 0.0f;
+    ((TexQuad *)self)->unk29C = 1.0f;
     color = (f32 *)((u8 *)self + 0x2A0);
     do {
         color[0] = color[1] = color[2] = color[3] = 1.0f;
         color += 4;
     } while (color < (f32 *)((u8 *)self + 0x2E0));
-    M2C_FIELD(self, f32 *, 0x2D0) = a.x; M2C_FIELD(self, f32 *, 0x2D4) = a.y; M2C_FIELD(self, f32 *, 0x2D8) = a.z; M2C_FIELD(self, f32 *, 0x2DC) = a.w;
-    M2C_FIELD(self, f32 *, 0x2A0) = b.x; M2C_FIELD(self, f32 *, 0x2A4) = b.y; M2C_FIELD(self, f32 *, 0x2A8) = b.z; M2C_FIELD(self, f32 *, 0x2AC) = b.w;
-    M2C_FIELD(self, f32 *, 0x2C0) = c.x; M2C_FIELD(self, f32 *, 0x2C4) = c.y; M2C_FIELD(self, f32 *, 0x2C8) = c.z; M2C_FIELD(self, f32 *, 0x2CC) = c.w;
-    M2C_FIELD(self, f32 *, 0x2B0) = d.x; M2C_FIELD(self, f32 *, 0x2B4) = d.y; M2C_FIELD(self, f32 *, 0x2B8) = d.z; M2C_FIELD(self, f32 *, 0x2BC) = d.w;
+    ((TexQuad *)self)->unk2D0 = a.x; ((TexQuad *)self)->unk2D4 = a.y; ((TexQuad *)self)->unk2D8 = a.z; ((TexQuad *)self)->unk2DC = a.w;
+    ((TexQuad *)self)->unk2A0 = b.x; ((TexQuad *)self)->unk2A4 = b.y; ((TexQuad *)self)->unk2A8 = b.z; ((TexQuad *)self)->unk2AC = b.w;
+    ((TexQuad *)self)->unk2C0 = c.x; ((TexQuad *)self)->unk2C4 = c.y; ((TexQuad *)self)->unk2C8 = c.z; ((TexQuad *)self)->unk2CC = c.w;
+    ((TexQuad *)self)->unk2B0 = d.x; ((TexQuad *)self)->unk2B4 = d.y; ((TexQuad *)self)->unk2B8 = d.z; ((TexQuad *)self)->unk2BC = d.w;
     TexQuad_Build(self);
     return self;
 }
@@ -691,15 +735,15 @@ extern "C" void *TexQuad_Destroy(void *arg0, s32 arg1) {
     VObj8031ABD8 *p;
     if (arg0 != NULL) {
         p = M2C_FIELD(arg0, VObj8031ABD8 **, 0x158);
-        M2C_FIELD(arg0, void **, 0) = lbl_8014EC70;
+        ((TexQuad *)arg0)->vtable = lbl_8014EC70;
         if (p != NULL) {
             p->v08();
-            M2C_FIELD(arg0, void **, 0x158) = NULL;
+            ((TexQuad *)arg0)->textureTable = NULL;
         }
         p = M2C_FIELD(arg0, VObj8031ABD8 **, 0x270);
         if (p != NULL) {
             p->v08();
-            M2C_FIELD(arg0, void **, 0x270) = NULL;
+            ((TexQuad *)arg0)->renderState = NULL;
         }
         ModelNode_Destroy((void *)((s32)arg0 + 0x160), -1);
         PieceMesh_Destroy((void *)((s32)arg0 + 0x140), -1);
@@ -752,57 +796,57 @@ extern "C" void TexQuad_Build(void *obj) {
     f32 vec[4] __attribute__((aligned(16)));
     void *r;
 
-    TexQuad_CalcCorners(((u8 *)obj), M2C_FIELD(((u8 *)obj), s32 *, 0x274), M2C_FIELD(((u8 *)obj), f32 *, 0x10), M2C_FIELD(((u8 *)obj), f32 *, 0x14));
+    TexQuad_CalcCorners(((u8 *)obj), ((TexQuad *)obj)->unk274, ((TexQuad *)obj)->unk10, ((TexQuad *)obj)->unk14);
     memset(((u8 *)obj) + 0x120, 0, 16);
     memset(((u8 *)obj) + 0x130, 0, 16);
     {
-    s32 a = M2C_FIELD(((u8 *)obj), s32 *, 8);
-    s32 b = M2C_FIELD(((u8 *)obj), s32 *, 0xC);
+    s32 a = ((TexQuad *)obj)->unk8;
+    s32 b = ((TexQuad *)obj)->unkC;
     M2C_FIELD(((u8 *)obj), s32 *, 0x120) = a;
-    M2C_FIELD(((u8 *)obj), s32 *, 0x130) = b;
+    ((TexQuad *)obj)->unk130 = b;
     }
-    M2C_FIELD(((u8 *)obj), void **, 0x158) = TextureTable_Create(1);
-    TextureTable_SetTextures(M2C_FIELD(((u8 *)obj), void **, 0x158), ((u8 *)obj) + 0x120);
-    TextureTable_SetPalettes(M2C_FIELD(((u8 *)obj), void **, 0x158), ((u8 *)obj) + 0x130);
+    ((TexQuad *)obj)->textureTable = TextureTable_Create(1);
+    TextureTable_SetTextures(((TexQuad *)obj)->textureTable, ((u8 *)obj) + 0x120);
+    TextureTable_SetPalettes(((TexQuad *)obj)->textureTable, ((u8 *)obj) + 0x130);
     PieceMesh_SetPieceCount(((u8 *)obj) + 0x140, 1);
-    Node_Attach(((u8 *)obj) + 0x160, M2C_FIELD(((u8 *)obj), void **, 4));
+    Node_Attach(((u8 *)obj) + 0x160, ((TexQuad *)obj)->unk4);
     Node3D_SetPosition(((u8 *)obj) + 0x160, setVec8002370C(vec, lbl_8031BC70, lbl_8031BC70, lbl_8031BC70, lbl_8031BC74));
     ModelNode_SetShader(((u8 *)obj) + 0x160, ((u8 *)obj) + 0x140);
-    ModelNode_SetTextureSet(((u8 *)obj) + 0x160, M2C_FIELD(((u8 *)obj), void **, 0x158));
+    ModelNode_SetTextureSet(((u8 *)obj) + 0x160, ((TexQuad *)obj)->textureTable);
     r = (void *)PieceMesh_GetPiece(((u8 *)obj) + 0x140, 0);
     MeshPiece_SetTexture(r, 0);
     MeshPiece_AllocVertices(r, 0, 4);
     ((void (*)(void *))MeshPiece_Reset)(r);
     MeshVertex_Init(((u8 *)obj) + 0x20);
     MeshVertex_SetColor(((u8 *)obj) + 0x20, ((u8 *)obj) + 0x2A0);
-    setPos8002370C((f32 *)(((u8 *)obj) + 0x20), M2C_FIELD(((u8 *)obj), f32 *, 0x280), M2C_FIELD(((u8 *)obj), f32 *, 0x284), M2C_FIELD(((u8 *)obj), f32 *, 0x288));
+    setPos8002370C((f32 *)(((u8 *)obj) + 0x20), ((TexQuad *)obj)->unk280, ((TexQuad *)obj)->unk284, ((TexQuad *)obj)->unk288);
     setUv8002370C((f32 *)(((u8 *)obj) + 0x20), lbl_8031BC70, lbl_8031BC74);
     MeshPiece_AddVertex(r, ((u8 *)obj) + 0x20);
     MeshVertex_Init(((u8 *)obj) + 0x60);
     MeshVertex_SetColor(((u8 *)obj) + 0x60, ((u8 *)obj) + 0x2B0);
-    setPos8002370C((f32 *)(((u8 *)obj) + 0x60), M2C_FIELD(((u8 *)obj), f32 *, 0x290), M2C_FIELD(((u8 *)obj), f32 *, 0x284), M2C_FIELD(((u8 *)obj), f32 *, 0x288));
+    setPos8002370C((f32 *)(((u8 *)obj) + 0x60), ((TexQuad *)obj)->unk290, ((TexQuad *)obj)->unk284, ((TexQuad *)obj)->unk288);
     setUv8002370C((f32 *)(((u8 *)obj) + 0x60), lbl_8031BC74, lbl_8031BC74);
     MeshPiece_AddVertex(r, ((u8 *)obj) + 0x60);
     MeshVertex_Init(((u8 *)obj) + 0xA0);
     MeshVertex_SetColor(((u8 *)obj) + 0xA0, ((u8 *)obj) + 0x2C0);
-    setPos8002370C((f32 *)(((u8 *)obj) + 0xA0), M2C_FIELD(((u8 *)obj), f32 *, 0x290), M2C_FIELD(((u8 *)obj), f32 *, 0x294), M2C_FIELD(((u8 *)obj), f32 *, 0x288));
+    setPos8002370C((f32 *)(((u8 *)obj) + 0xA0), ((TexQuad *)obj)->unk290, ((TexQuad *)obj)->unk294, ((TexQuad *)obj)->unk288);
     setUv8002370C((f32 *)(((u8 *)obj) + 0xA0), lbl_8031BC74, lbl_8031BC70);
     MeshPiece_AddVertex(r, ((u8 *)obj) + 0xA0);
     MeshVertex_Init(((u8 *)obj) + 0xE0);
     MeshVertex_SetColor(((u8 *)obj) + 0xE0, ((u8 *)obj) + 0x2D0);
-    setPos8002370C((f32 *)(((u8 *)obj) + 0xE0), M2C_FIELD(((u8 *)obj), f32 *, 0x280), M2C_FIELD(((u8 *)obj), f32 *, 0x294), M2C_FIELD(((u8 *)obj), f32 *, 0x288));
+    setPos8002370C((f32 *)(((u8 *)obj) + 0xE0), ((TexQuad *)obj)->unk280, ((TexQuad *)obj)->unk294, ((TexQuad *)obj)->unk288);
     setUv8002370C((f32 *)(((u8 *)obj) + 0xE0), lbl_8031BC70, lbl_8031BC70);
     MeshPiece_AddVertex(r, ((u8 *)obj) + 0xE0);
     MeshPiece_Build(r);
     Node3D_SetChanged(((u8 *)obj) + 0x160, 0);
     ((V8002370C *)(((u8 *)obj) + 0x160))->v10(1);
-    M2C_FIELD(((u8 *)obj), void **, 0x270) = RenderState_Create();
-    RenderState_SetDepthWrite(M2C_FIELD(((u8 *)obj), void **, 0x270), 0);
-    RenderState_SetDepthCompare(M2C_FIELD(((u8 *)obj), void **, 0x270), 1);
-    RenderState_SetDepthTest(M2C_FIELD(((u8 *)obj), void **, 0x270), 0);
-    RenderState_SetLighting(M2C_FIELD(((u8 *)obj), void **, 0x270), 0);
-    RenderState_SetBlend(M2C_FIELD(((u8 *)obj), void **, 0x270), 1);
-    ModelNode_SetRenderState(((u8 *)obj) + 0x160, M2C_FIELD(((u8 *)obj), void **, 0x270));
+    ((TexQuad *)obj)->renderState = RenderState_Create();
+    RenderState_SetDepthWrite(((TexQuad *)obj)->renderState, 0);
+    RenderState_SetDepthCompare(((TexQuad *)obj)->renderState, 1);
+    RenderState_SetDepthTest(((TexQuad *)obj)->renderState, 0);
+    RenderState_SetLighting(((TexQuad *)obj)->renderState, 0);
+    RenderState_SetBlend(((TexQuad *)obj)->renderState, 1);
+    ModelNode_SetRenderState(((u8 *)obj) + 0x160, ((TexQuad *)obj)->renderState);
 }
 #pragma cplusplus reset
 #pragma pop
@@ -842,14 +886,14 @@ extern "C" void TexQuad_CalcCorners(u8 *arg0, s32 flags, f32 w, f32 h) {
     b[1] = h;
     b[2] = 0.0f;
     b[3] = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x280) = a[0];
-    M2C_FIELD(arg0, f32 *, 0x284) = a[1];
-    M2C_FIELD(arg0, f32 *, 0x288) = a[2];
-    M2C_FIELD(arg0, f32 *, 0x28C) = a[3];
-    M2C_FIELD(arg0, f32 *, 0x290) = b[0];
-    M2C_FIELD(arg0, f32 *, 0x294) = b[1];
-    M2C_FIELD(arg0, f32 *, 0x298) = b[2];
-    M2C_FIELD(arg0, f32 *, 0x29C) = b[3];
+    ((TexQuad *)arg0)->unk280 = a[0];
+    ((TexQuad *)arg0)->unk284 = a[1];
+    ((TexQuad *)arg0)->unk288 = a[2];
+    ((TexQuad *)arg0)->unk28C = a[3];
+    ((TexQuad *)arg0)->unk290 = b[0];
+    ((TexQuad *)arg0)->unk294 = b[1];
+    ((TexQuad *)arg0)->unk298 = b[2];
+    ((TexQuad *)arg0)->unk29C = b[3];
 }
 
 #pragma cplusplus reset
@@ -865,11 +909,11 @@ void TexQuad_SetImage(void *arg0, void *arg1) {
     u32 height;
     u32 width;
     M2C_FIELD(arg0, void **, 8) = arg1;
-    M2C_FIELD(arg0, void **, 0x120) = arg1;
+    ((TexQuad *)arg0)->unk120 = arg1;
     height = M2C_FIELD(arg1, u16 *, 2);
-    M2C_FIELD(arg0, f32 *, 0x10) = height;
+    ((TexQuad *)arg0)->unk10 = height;
     width = M2C_FIELD(arg1, u16 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x14) = width;
+    ((TexQuad *)arg0)->unk14 = width;
 }
 
 void TexQuad_LoadImage(void *arg0, s32 arg1, s32 arg2) {
@@ -879,16 +923,16 @@ void TexQuad_LoadImage(void *arg0, s32 arg1, s32 arg2) {
 
     temp_r3 = FileData_LoadTexture(arg1, arg2);
     M2C_FIELD(arg0, void **, 8) = temp_r3;
-    M2C_FIELD(arg0, void **, 0x120) = temp_r3;
+    ((TexQuad *)arg0)->unk120 = temp_r3;
     height = (u32) M2C_FIELD(temp_r3, u16 *, 2);
-    M2C_FIELD(arg0, f32 *, 0x10) = height;
+    ((TexQuad *)arg0)->unk10 = height;
     width = (u32) M2C_FIELD(temp_r3, u16 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x14) = width;
+    ((TexQuad *)arg0)->unk14 = width;
 }
 
 void TexQuad_SetPalette(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xC) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x130) = arg1;
+    ((TexQuad *)arg0)->unkC = arg1;
+    ((TexQuad *)arg0)->unk130 = arg1;
 }
 
 void TexQuad_LoadPalette(void *arg0, s32 arg1_, s32 arg2) {
@@ -941,11 +985,11 @@ extern "C" void TexQuad_SetSize(u8 *arg0, f32 w, f32 h) {
     Quad80023C10 *quad = (Quad80023C10 *)arg0;
     void *r;
     s32 i;
-    TexQuad_CalcCorners(arg0, M2C_FIELD(arg0, s32 *, 0x274), w, h);
-    MeshVertex_SetPosition(quad->vertices[0], Vec4_SetPoint(topLeft, M2C_FIELD(arg0, f32 *, 0x280), M2C_FIELD(arg0, f32 *, 0x284), M2C_FIELD(arg0, f32 *, 0x288)));
-    MeshVertex_SetPosition(quad->vertices[1], Vec4_SetPoint(topRight, M2C_FIELD(arg0, f32 *, 0x290), M2C_FIELD(arg0, f32 *, 0x284), M2C_FIELD(arg0, f32 *, 0x288)));
-    MeshVertex_SetPosition(quad->vertices[2], Vec4_SetPoint(bottomRight, M2C_FIELD(arg0, f32 *, 0x290), M2C_FIELD(arg0, f32 *, 0x294), M2C_FIELD(arg0, f32 *, 0x288)));
-    MeshVertex_SetPosition(quad->vertices[3], Vec4_SetPoint(bottomLeft, M2C_FIELD(arg0, f32 *, 0x280), M2C_FIELD(arg0, f32 *, 0x294), M2C_FIELD(arg0, f32 *, 0x288)));
+    TexQuad_CalcCorners(arg0, ((TexQuad *)arg0)->unk274, w, h);
+    MeshVertex_SetPosition(quad->vertices[0], Vec4_SetPoint(topLeft, ((TexQuad *)arg0)->unk280, ((TexQuad *)arg0)->unk284, ((TexQuad *)arg0)->unk288));
+    MeshVertex_SetPosition(quad->vertices[1], Vec4_SetPoint(topRight, ((TexQuad *)arg0)->unk290, ((TexQuad *)arg0)->unk284, ((TexQuad *)arg0)->unk288));
+    MeshVertex_SetPosition(quad->vertices[2], Vec4_SetPoint(bottomRight, ((TexQuad *)arg0)->unk290, ((TexQuad *)arg0)->unk294, ((TexQuad *)arg0)->unk288));
+    MeshVertex_SetPosition(quad->vertices[3], Vec4_SetPoint(bottomLeft, ((TexQuad *)arg0)->unk280, ((TexQuad *)arg0)->unk294, ((TexQuad *)arg0)->unk288));
     r = (void *)PieceMesh_GetPiece(arg0 + 0x140, 0);
     MeshPiece_Reset();
     for (i = 0; i < 4; i++) {
@@ -974,10 +1018,10 @@ void TexQuad_SetUV(u8 *arg0, f32 a, f32 b, f32 c, f32 d) {
 }
 
 void TexQuad_SetTexelRect(u8 *arg0, u32 a, u32 b, u32 c, u32 d) {
-    f32 x0 = a / *(f32 *)(arg0 + 0x10);
-    f32 y0 = b / *(f32 *)(arg0 + 0x14);
-    f32 x1 = c / *(f32 *)(arg0 + 0x10);
-    f32 y1 = d / *(f32 *)(arg0 + 0x14);
+    f32 x0 = a / ((TexQuad *)arg0)->unk10;
+    f32 y0 = b / ((TexQuad *)arg0)->unk14;
+    f32 x1 = c / ((TexQuad *)arg0)->unk10;
+    f32 y1 = d / ((TexQuad *)arg0)->unk14;
     u8 *p;
     void *r;
     s32 i;

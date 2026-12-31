@@ -21,6 +21,13 @@
 #include "game/season/ui/season_character.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/scroll_window.h"
+
+/* Life Rumors Menu: 0x3EE0 bytes. */
+typedef struct LifeRumorsMenu {
+    u8 pad0[0x323C];
+    /* 323C */ s32 unk323C;
+    u8 pad3240[0xCA0];
+} LifeRumorsMenu;
 /* A screen position packed as x in the high half and y in the low half. */
 
 #pragma cplusplus on
@@ -205,7 +212,7 @@ void LifeRumorsMenu_RequestFiles(void *arg0) {
 #pragma dont_inline on
 void LifeRumorsMenu_BuildStep(void *arg0) {
     LifeCareerSheetMenu_BuildStep(arg0);
-    *(s32 *)((u8 *)arg0 + 0x323C) = Life_GetRumorCount();
+    ((LifeRumorsMenu *)arg0)->unk323C = Life_GetRumorCount();
     LifeRumorsMenu_Build(arg0);
     Screen_SetState(arg0, 5);
 }

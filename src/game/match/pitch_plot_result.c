@@ -31,6 +31,45 @@
 #include "engine/2d/picture_group.h"
 #include "game/edit/looks_editor.h"
 
+/* Pitch Plot Result: 0x3A20 bytes. */
+typedef struct PitchPlotResult {
+    u8 pad0[0x3124];
+    /* 3124 */ s32 unk3124;
+    /* 3128 */ s32 unk3128;
+    u8 pad312C[0x418];
+    /* 3544 */ void *pitchReplayPanel;
+    /* 3548 */ void *pitchTypeTable;
+    u8 pad354C[0x4B0];
+    /* 39FC */ s32 unk39FC;
+    /* 3A00 */ s32 unk3A00;
+    /* 3A04 */ f32 unk3A04;
+    /* 3A08 */ f32 unk3A08;
+    u8 pad3A0C[0x2];
+    /* 3A0E */ u8 unk3A0E;
+    u8 pad3A0F[0x1];
+    /* 3A10 */ u16 unk3A10;
+    u8 pad3A12[0x2];
+    /* 3A14 */ s32 unk3A14;
+    /* 3A18 */ u8 unk3A18;
+    /* 3A19 */ u8 unk3A19;
+    u8 pad3A1A[0x6];
+} PitchPlotResult;
+
+/* Pitch Replay Panel: 0x110 bytes. */
+typedef struct PitchReplayPanel {
+    u8 pad0[0xDC];
+    /* 0DC */ void *pictureDC;
+    /* 0E0 */ void *pictureE0;
+    u8 padE4[0xC];
+    /* 0F0 */ void *label;
+    /* 0F4 */ void *playerPlateF4;
+    /* 0F8 */ void *playerPlateF8;
+    u8 padFC[0x8];
+    /* 104 */ void *numberText;
+    /* 108 */ void *pitchMark;
+    u8 pad10C[0x4];
+} PitchReplayPanel;
+
 extern void *lbl_1_data_40014[];
 void *PitchReplayPanel_Create(void *, void *);
 extern void PitchMark_SetType();
@@ -532,7 +571,7 @@ extern "C" void PitchReplayPanel_Build(void *self) {
     u32 *d = lbl_1_data_3FF80;
     V1A88E8 pos;
     Math_ClearVec4(&pos);
-    ((S1A88E8 *)self)->mDC = Picture_AddFromFile(self, 0x8de, d[7], 0);
+    ((PitchReplayPanel *)self)->pictureDC = Picture_AddFromFile(self, 0x8de, d[7], 0);
     Layout_LoadPoint(&pos, 0x8de, 0x4006CB58);
     ((S1A88E8 *)self)->mF4 = (O1A88E8 *)PlayerPlate_New(self, 1);
     Pane_SetRoot(((S1A88E8 *)self)->mF4, 0);
@@ -544,11 +583,11 @@ extern "C" void PitchReplayPanel_Build(void *self) {
     Pane_SetPosXY(((S1A88E8 *)self)->mF8, pos.x, pos.y);
     ((S1A88E8 *)self)->mF8->v4C(0, 0, 6);
     Layout_LoadPoint(&pos, 0x8de, (s32)d[5]);
-    ((S1A88E8 *)self)->mF0 = Label_Add(self, 0x80, lbl_1_rodata_14CE8);
-    Pane_SetRoot(((S1A88E8 *)self)->mF0, 0);
-    Pane_SetX(((S1A88E8 *)self)->mF0, pos.x);
-    Pane_SetY(((S1A88E8 *)self)->mF0, pos.y);
-    ((S1A88E8 *)self)->mE0 = Picture_AddFromFile(self, 0x8de, PitchResult_GetTypePicture(3), 0x4006CB5C);
+    ((PitchReplayPanel *)self)->label = Label_Add(self, 0x80, lbl_1_rodata_14CE8);
+    Pane_SetRoot(((PitchReplayPanel *)self)->label, 0);
+    Pane_SetX(((PitchReplayPanel *)self)->label, pos.x);
+    Pane_SetY(((PitchReplayPanel *)self)->label, pos.y);
+    ((PitchReplayPanel *)self)->pictureE0 = Picture_AddFromFile(self, 0x8de, PitchResult_GetTypePicture(3), 0x4006CB5C);
     IconSet1A88E8 a = playerIcons_1A88E8;
     IconSet1A88E8 b = teamIcons_1A88E8;
     s32 k = Input_IsWiiRemote(0);
@@ -565,15 +604,15 @@ extern "C" void PitchReplayPanel_Build(void *self) {
         ((S1A88E8 *)self)->mE8[i] = Picture_AddFromFileAt(self, 0x1F, (void *)q, pos.x, pos.y);
     }
     Layout_LoadPoint(&pos, 0x8de, (s32)d[6]);
-    ((S1A88E8 *)self)->m104 = NumberText_Create(self, 0, 0x10);
-    Pane_SetPosXY(((S1A88E8 *)self)->m104, pos.x, pos.y);
-    Pane_SetRoot(((S1A88E8 *)self)->m104, 0);
-    NumberText_SetAlign(((S1A88E8 *)self)->m104, 1);
-    NumberText_SetValue(((S1A88E8 *)self)->m104, 999, 1, 0);
+    ((PitchReplayPanel *)self)->numberText = NumberText_Create(self, 0, 0x10);
+    Pane_SetPosXY(((PitchReplayPanel *)self)->numberText, pos.x, pos.y);
+    Pane_SetRoot(((PitchReplayPanel *)self)->numberText, 0);
+    NumberText_SetAlign(((PitchReplayPanel *)self)->numberText, 1);
+    NumberText_SetValue(((PitchReplayPanel *)self)->numberText, 999, 1, 0);
     Layout_LoadPoint(&pos, 0x8de, 0x4006CB60);
-    ((S1A88E8 *)self)->m108 = PitchMark_New(self, 0, 0);
-    Pane_SetRoot(((S1A88E8 *)self)->m108, 0);
-    Pane_SetPosXY(((S1A88E8 *)self)->m108, pos.x, pos.y);
+    ((PitchReplayPanel *)self)->pitchMark = PitchMark_New(self, 0, 0);
+    Pane_SetRoot(((PitchReplayPanel *)self)->pitchMark, 0);
+    Pane_SetPosXY(((PitchReplayPanel *)self)->pitchMark, pos.x, pos.y);
 }
 #pragma cplusplus reset
 
@@ -584,15 +623,15 @@ void ButtonIcon_SetSynced(void *arg0, u8 arg1) {
 }
 
 void PitchReplayPanel_SetType(void *arg0, s32 arg1) {
-    Picture_SetAutoPos(*(void **)((char *)arg0 + 0xE0), 0);
-    Picture_Load(*(void **)((char *)arg0 + 0xE0), 0x8DE, PitchResult_GetTypePicture(arg1));
+    Picture_SetAutoPos(((PitchReplayPanel *)arg0)->pictureE0, 0);
+    Picture_Load(((PitchReplayPanel *)arg0)->pictureE0, 0x8DE, PitchResult_GetTypePicture(arg1));
 }
 
 void PitchReplayPanel_SetNumber(void *arg0, s32 arg1) {
     if (arg1 > 999) {
         arg1 = 999;
     }
-    NumberText_SetValue(*(void **)((char *)arg0 + 0x104), arg1, 1, 0);
+    NumberText_SetValue(((PitchReplayPanel *)arg0)->numberText, arg1, 1, 0);
 }
 
 #pragma cplusplus on
@@ -602,7 +641,7 @@ extern "C" void PitchReplayPanel_SetResult(void *arg0, u16 arg1) {
 #pragma cplusplus reset
 
 void PitchReplayPanel_SetMark(void *arg0) {
-    PitchMark_SetType(*(void **)((char *)arg0 + 0x108));
+    PitchMark_SetType(((PitchReplayPanel *)arg0)->pitchMark);
 }
 
 void *PitchPlotResult_New(void *arg0) {
@@ -706,9 +745,9 @@ void PitchMark_TickBlink(void);
 #pragma dont_inline on
 void PitchPlotResult_Update(void *arg0) {
     PitchResult_Update(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x3A00) == 0) {
+    if (((PitchPlotResult *)arg0)->unk3A00 == 0) {
         ((struct ObjVtE4 *)arg0)->vfE4();
-    } else if (M2C_FIELD(arg0, s32 *, 0x3A00) == 1) {
+    } else if (((PitchPlotResult *)arg0)->unk3A00 == 1) {
         PitchPlotResult_UpdateReplay(arg0);
     }
     PitchMark_TickBlink();
@@ -719,10 +758,10 @@ void PitchPlotResult_UpdateReplay(void *arg0) {
     extern s32 Input_IsCancelPressed(s32);
     extern s32 Input_IsPreviousTabPressed(s32);
     extern s32 Input_IsNextTabPressed(s32);
-    if (*(s32 *)((u8 *)arg0 + 0x3A14) != 0) {
+    if (((PitchPlotResult *)arg0)->unk3A14 != 0) {
         PitchPlotResult_MovePitch(arg0);
-    } else if (*(u8 *)((u8 *)arg0 + 0x3A18) != 0) {
-        PitchMark_Blink(*(void **)((u8 *)arg0 + *(u8 *)((u8 *)arg0 + 0x3A18) * 4 + 0x354C));
+    } else if (((PitchPlotResult *)arg0)->unk3A18 != 0) {
+        PitchMark_Blink(*(void **)((u8 *)arg0 + ((PitchPlotResult *)arg0)->unk3A18 * 4 + 0x354C));
     }
     if (Input_IsCancelPressed(0) != 0 || Input_IsCancelPressed(1) != 0) {
         PitchPlotResult_SetReplay(arg0, 0);
@@ -817,15 +856,15 @@ extern "C" void PitchPlotResult_MovePitch(S1A9218 *self) {
 #pragma cplusplus on
 struct V1A9454 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 extern "C" void PitchPlotResult_ShowPitchInfo(void *arg0) {
-    ((V1A9454 *)PitchReplayPanel_GetNumber(M2C_FIELD(arg0, void **, 0x3544)))->vf10(1);
-    ((V1A9454 *)PitchReplayPanel_GetResultLabel(M2C_FIELD(arg0, void **, 0x3544)))->vf10(1);
-    PitchReplayPanel_SetNumber(M2C_FIELD(arg0, void **, 0x3544), M2C_FIELD(arg0, u8 *, 0x3A18));
-    PitchReplayPanel_SetResult(M2C_FIELD(arg0, void **, 0x3544), (u8)M2C_FIELD(arg0, u16 *, 0x3A10));
+    ((V1A9454 *)PitchReplayPanel_GetNumber(((PitchPlotResult *)arg0)->pitchReplayPanel))->vf10(1);
+    ((V1A9454 *)PitchReplayPanel_GetResultLabel(((PitchPlotResult *)arg0)->pitchReplayPanel))->vf10(1);
+    PitchReplayPanel_SetNumber(((PitchPlotResult *)arg0)->pitchReplayPanel, ((PitchPlotResult *)arg0)->unk3A18);
+    PitchReplayPanel_SetResult(((PitchPlotResult *)arg0)->pitchReplayPanel, (u8)((PitchPlotResult *)arg0)->unk3A10);
 }
 #pragma cplusplus reset
 
 void *PitchReplayPanel_GetNumber(void *arg0) {
-    return M2C_FIELD(arg0, void **, 0x104);
+    return ((PitchReplayPanel *)arg0)->numberText;
 }
 
 s32 PitchReplayPanel_GetResultLabel(void *arg0) {
@@ -858,8 +897,8 @@ extern "C" void PitchPlotResult_HideMarks(void *arg0) {
         (*(Item1AC33C **)(p + 0x354C))->vf10(0);
         p += 4;
     }
-    M2C_FIELD(arg0, s32 *, 0x3A14) = 0;
-    M2C_FIELD(arg0, u8 *, 0x3A18) = 0;
+    ((PitchPlotResult *)arg0)->unk3A14 = 0;
+    ((PitchPlotResult *)arg0)->unk3A18 = 0;
 }
 #pragma cplusplus reset
 #pragma opt_common_subs off
@@ -886,34 +925,34 @@ static inline void v44_65(void *p, void *a) { ((VM1A965C *)p)->v44(a); }
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 void PitchPlotResult_StartPitch(void *__restrict self, u8 *__restrict d, s32 idx, s32 flag) {
-    ((u8 *)self)[0x3A18] = idx;
+    ((PitchPlotResult *)self)->unk3A18 = idx;
     if (flag) {
-        *(s32 *)((u8 *)self + 0x3A14) = 1;
-        ((u8 *)self)[0x3A19] = 20;
+        ((PitchPlotResult *)self)->unk3A14 = 1;
+        ((PitchPlotResult *)self)->unk3A19 = 20;
     } else {
-        *(s32 *)((u8 *)self + 0x3A14) = 2;
-        ((u8 *)self)[0x3A19] = 0;
+        ((PitchPlotResult *)self)->unk3A14 = 2;
+        ((PitchPlotResult *)self)->unk3A19 = 0;
     }
     void *a;
     void *b;
     s32 k;
     u8 *q;
     a = *(void **)((u8 *)&((R65 *)Match_GetSide(dc65(self)))[d[0]] + 0x104);
-    v44_65((void *)PitchReplayPanel_GetPitcherPlate(*(void **)((u8 *)self + 0x3544)), a);
+    v44_65((void *)PitchReplayPanel_GetPitcherPlate(((PitchPlotResult *)self)->pitchReplayPanel), a);
     b = *(void **)((u8 *)&((R65 *)Match_GetSide(!dc65(self)))[d[1]] + 0x104);
-    v44_65((void *)PitchReplayPanel_GetBatterPlate(*(void **)((u8 *)self + 0x3544)), b);
+    v44_65((void *)PitchReplayPanel_GetBatterPlate(((PitchPlotResult *)self)->pitchReplayPanel), b);
     k = Player_GetPitchType(a, d[2]);
-    PitchReplayPanel_SetType(*(void **)((u8 *)self + 0x3544), (u8)k);
-    call8D4C(*(void **)((u8 *)self + 0x3544), k, Player_GetThrowingHand(a));
+    PitchReplayPanel_SetType(((PitchPlotResult *)self)->pitchReplayPanel, (u8)k);
+    call8D4C(((PitchPlotResult *)self)->pitchReplayPanel, k, Player_GetThrowingHand(a));
     ((void (*)(void *))PitchPath_Clear)((u8 *)self + 0x3A04);
     q = (u8 *)self + idx * 4;
-    *(f32 *)((u8 *)self + 0x3A04) = Pane_GetX(*(void **)(q + 0x354C));
+    ((PitchPlotResult *)self)->unk3A04 = Pane_GetX(*(void **)(q + 0x354C));
     f32 y = Pane_GetY(*(void **)(q + 0x354C));
     u8 t = d[4];
-    *(f32 *)((u8 *)self + 0x3A08) = y;
-    ((u8 *)self)[0x3A0E] = t;
+    ((PitchPlotResult *)self)->unk3A08 = y;
+    ((PitchPlotResult *)self)->unk3A0E = t;
     callA8B8(self, k, Player_GetThrowingHand(a), (u8 *)self + 0x3A0C, (u8 *)self + 0x3A0D);
-    *(u16 *)((u8 *)self + 0x3A10) = *(u16 *)(d + 6);
+    ((PitchPlotResult *)self)->unk3A10 = *(u16 *)(d + 6);
     call803C_r1A965C(*(void **)(q + 0x354C), k, Player_GetThrowingHand(a));
 }
 #pragma use_lmw_stmw reset
@@ -941,8 +980,8 @@ extern "C" s32 PitchPlotResult_ShowNextPitch(void *arg0) {
     s32 found;
     u8 *entry;
 
-    if (((u8 *)arg0)[0x3A18] != 0) {
-        item = *(Item1AC33C **)((u8 *)arg0 + ((u8 *)arg0)[0x3A18] * 4 + 0x354C);
+    if (((PitchPlotResult *)arg0)->unk3A18 != 0) {
+        item = *(Item1AC33C **)((u8 *)arg0 + ((PitchPlotResult *)arg0)->unk3A18 * 4 + 0x354C);
         item->vf10(1);
         Node_SetAlpha(item, lbl_1_rodata_14368);
         PitchMark_ReturnToPlace(item);
@@ -950,7 +989,7 @@ extern "C" s32 PitchPlotResult_ShowNextPitch(void *arg0) {
     }
     found = 0;
     count = Match_CountPitchLog(((ObjVtE4 *)arg0)->vfDC());
-    for (i = ((u8 *)arg0)[0x3A18] + 1; i <= count; i++) {
+    for (i = ((PitchPlotResult *)arg0)->unk3A18 + 1; i <= count; i++) {
         entry = (u8 *)Match_GetPitchLogEntry(((ObjVtE4 *)arg0)->vfDC(), i);
         if (PitchPlotResult_IsPitcherChosen(arg0, entry) != 0 && PitchPlotResult_IsResultChosen(arg0, entry) != 0) {
             found = 1;
@@ -982,17 +1021,17 @@ extern "C" s32 PitchPlotResult_ShowPreviousPitch(void *arg0) {
     s32 found;
     u8 *entry;
 
-    if (((u8 *)arg0)[0x3A18] != 0) {
-        (*(Item1AC33C **)((u8 *)arg0 + ((u8 *)arg0)[0x3A18] * 4 + 0x354C))->vf10(0);
-        PitchMark_ReturnToPlace(*(void **)((u8 *)arg0 + ((u8 *)arg0)[0x3A18] * 4 + 0x354C));
+    if (((PitchPlotResult *)arg0)->unk3A18 != 0) {
+        (*(Item1AC33C **)((u8 *)arg0 + ((PitchPlotResult *)arg0)->unk3A18 * 4 + 0x354C))->vf10(0);
+        PitchMark_ReturnToPlace(*(void **)((u8 *)arg0 + ((PitchPlotResult *)arg0)->unk3A18 * 4 + 0x354C));
         PitchPlotResult_ShowPitchInfo(arg0);
-        if (((u8 *)arg0)[0x3A18] == 1) {
+        if (((PitchPlotResult *)arg0)->unk3A18 == 1) {
             PitchPlotResult_SetReplay(arg0, 0);
             return 1;
         }
-        i = ((u8 *)arg0)[0x3A18] - 1;
+        i = ((PitchPlotResult *)arg0)->unk3A18 - 1;
     } else {
-        i = *(s32 *)((u8 *)arg0 + 0x39FC);
+        i = ((PitchPlotResult *)arg0)->unk39FC;
     }
     found = 0;
     for (; i > 0; i--) {
@@ -1033,7 +1072,7 @@ s32 PitchPlotResult_IsPitcherChosen(void *arg0, u8 *arg1) {
 }
 
 u8 PitchPlotResult_GetChosenLine(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x3128) + M2C_FIELD(arg0, s32 *, 0x3124);
+    return ((PitchPlotResult *)arg0)->unk3128 + ((PitchPlotResult *)arg0)->unk3124;
 }
 
 s32 PitchPlotResult_IsResultChosen(void *arg0, u8 *arg1) {
@@ -1055,7 +1094,7 @@ s32 PitchPlotResult_IsResultChosen(void *arg0, u8 *arg1) {
 }
 
 void PitchPlotResult_OnPreviousTab(void *arg0) {
-    if (*(s32 *)((char *)arg0 + 0x3A00) == 0) {
+    if (((PitchPlotResult *)arg0)->unk3A00 == 0) {
         PitchPlotResult_SetReplay(arg0, 1);
         PitchPlotResult_ShowMarks(arg0, lbl_1_rodata_14368);
         PitchPlotResult_ShowPreviousPitch(arg0);
@@ -1063,7 +1102,7 @@ void PitchPlotResult_OnPreviousTab(void *arg0) {
 }
 
 void PitchPlotResult_OnNextTab(void *arg0) {
-    if (*(s32 *)((char *)arg0 + 0x3A00) == 0) {
+    if (((PitchPlotResult *)arg0)->unk3A00 == 0) {
         PitchPlotResult_SetReplay(arg0, 1);
         PitchPlotResult_HideMarks(arg0);
         PitchPlotResult_ShowNextPitch(arg0);
@@ -1271,14 +1310,14 @@ void PitchPlotResult_BuildTypeTable(void *arg0) {
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x8DE, 0x4006CAF0);
     PitchResult_GetPartsPane(arg0);
-    M2C_FIELD(arg0, void **, 0x3548) = PitchTypeTable_New();
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x3548), pos[0], pos[1]);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0x3548), 0);
+    ((PitchPlotResult *)arg0)->pitchTypeTable = PitchTypeTable_New();
+    Pane_SetPosXY(((PitchPlotResult *)arg0)->pitchTypeTable, pos[0], pos[1]);
+    Pane_SetRoot(((PitchPlotResult *)arg0)->pitchTypeTable, 0);
 }
 
 void PitchPlotResult_BuildReplayPanel(void *arg0) {
-    M2C_FIELD(arg0, void **, 0x3544) = PitchReplayPanel_New(PitchResult_GetPartsPane(arg0));
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0x3544), 0);
+    ((PitchPlotResult *)arg0)->pitchReplayPanel = PitchReplayPanel_New(PitchResult_GetPartsPane(arg0));
+    Pane_SetRoot(((PitchPlotResult *)arg0)->pitchReplayPanel, 0);
 }
 extern void PitchPlotResult_CalcMarkPlace(void *arg0, f32 *outX, f32 *outY, f32 x, f32 y);
 #pragma cplusplus on
@@ -1302,8 +1341,8 @@ extern "C" void PitchPlotResult_BuildMarks(u8 *self) {
         ((VW1AA4AC *)w)->v10(0);
         ((O1AA4AC *)self)->w[i] = w;
     }
-    *(s32 *)(self + 0x39FC) = Match_CountPitchLog((void *)((VS1AA4AC *)self)->vDC());
-    for (s32 i = 1; i <= *(s32 *)(self + 0x39FC); i++) {
+    ((PitchPlotResult *)self)->unk39FC = Match_CountPitchLog((void *)((VS1AA4AC *)self)->vDC());
+    for (s32 i = 1; i <= ((PitchPlotResult *)self)->unk39FC; i++) {
         f32 x, y;
         void *w = ((O1AA4AC *)self)->w[i];
         E1AA4AC *e = (E1AA4AC *)Match_GetPitchLogEntry((void *)((VS1AA4AC *)self)->vDC(), i);
@@ -1331,7 +1370,7 @@ void PitchMark_KeepPlace(void *arg0, f32 arg1, f32 arg2) {
 extern "C" void PitchPlotResult_SetReplay(void *arg0, int arg1) {
     u8 *p = (u8 *)arg0 + 0x3240;
     s32 i;
-    M2C_FIELD(arg0, s32 *, 0x3A00) = arg1;
+    ((PitchPlotResult *)arg0)->unk3A00 = arg1;
     for (i = 0; i < 2; i++) {
         ((V1A9454 *)p)->vf10(0);
         p += 0x100;
@@ -1345,8 +1384,8 @@ extern "C" void PitchPlotResult_SetReplay(void *arg0, int arg1) {
     } else if (arg1 == 1) {
         (*(V1A9454 **)((u8 *)arg0 + 0x3544))->vf10(1);
         PitchPlotResult_HideMarks(arg0);
-        ((V1A9454 *)PitchReplayPanel_GetNumber(M2C_FIELD(arg0, void **, 0x3544)))->vf10(0);
-        ((V1A9454 *)PitchReplayPanel_GetResultLabel(M2C_FIELD(arg0, void **, 0x3544)))->vf10(0);
+        ((V1A9454 *)PitchReplayPanel_GetNumber(((PitchPlotResult *)arg0)->pitchReplayPanel))->vf10(0);
+        ((V1A9454 *)PitchReplayPanel_GetResultLabel(((PitchPlotResult *)arg0)->pitchReplayPanel))->vf10(0);
     }
 }
 #pragma cplusplus reset

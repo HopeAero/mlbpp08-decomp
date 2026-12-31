@@ -22,6 +22,37 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/season/day_simulator.h"
 
+/* Office Header: 0x150 bytes. */
+typedef struct OfficeHeader {
+    u8 pad0[0xDC];
+    /* 0DC */ u32 unkDC;
+    u8 padE0[0x8];
+    /* 0E8 */ void *unkE8;
+    /* 0EC */ void *unkEC;
+    /* 0F0 */ void *unkF0;
+    /* 0F4 */ void *unkF4;
+    /* 0F8 */ void *unkF8;
+    /* 0FC */ void *unkFC;
+    /* 100 */ void *unk100;
+    u8 pad104[0x10];
+    /* 114 */ s32 unk114;
+    /* 118 */ s32 unk118;
+    /* 11C */ s32 unk11C;
+    /* 120 */ s32 unk120;
+    /* 124 */ s32 unk124;
+    /* 128 */ s32 unk128;
+    /* 12C */ s32 unk12C;
+    /* 130 */ s32 unk130;
+    /* 134 */ s32 unk134;
+    /* 138 */ s32 unk138;
+    /* 13C */ s32 unk13C;
+    /* 140 */ f32 unk140;
+    /* 144 */ f32 unk144;
+    /* 148 */ f32 unk148;
+    /* 14C */ u8 unk14C;
+    u8 pad14D[0x3];
+} OfficeHeader;
+
 #pragma cplusplus on
 struct Virt6912E8 {
     virtual void vf0();
@@ -315,14 +346,14 @@ void OfficeHeader_RefreshChangedFields(void *arg0) {
 
 /* Shows the selected club’s emblem and colours in the office header. */
 void OfficeHeader_DrawClubEmblem(u8 *arg0) {
-    void *a = *(void **)(arg0 + 0xE8);
+    void *a = ((OfficeHeader *)arg0)->unkE8;
     void *b;
     if (a != 0) {
-        SeasonTeamCell_SetTeam(a, *(s32 *)(arg0 + 0x114), 2, 0);
+        SeasonTeamCell_SetTeam(a, ((OfficeHeader *)arg0)->unk114, 2, 0);
     }
-    b = *(void **)(arg0 + 0xEC);
+    b = ((OfficeHeader *)arg0)->unkEC;
     if (b != 0) {
-        TeamName_ShowTeam(b, *(s32 *)(arg0 + 0x114));
+        TeamName_ShowTeam(b, ((OfficeHeader *)arg0)->unk114);
     }
 }
 
@@ -330,16 +361,16 @@ void OfficeHeader_DrawClubEmblem(u8 *arg0) {
 void OfficeHeader_RefreshStatusPicture(u8 *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     f32 tmp[2];
-    if (*(void **)(arg0 + 0xF4) != 0) {
+    if (((OfficeHeader *)arg0)->unkF4 != 0) {
         Math_ClearVec4(pos);
-        Window_Clear(*(void **)(arg0 + 0xF4));
-        Window_SetImmediateDraw(*(void **)(arg0 + 0xF4), 0);
+        Window_Clear(((OfficeHeader *)arg0)->unkF4);
+        Window_SetImmediateDraw(((OfficeHeader *)arg0)->unkF4, 0);
         OfficeHeader_GetStatusPicturePosition(tmp);
         Math_CopyVec4_F118(pos, tmp);
-        Window_AddPictureAtXY(*(void **)(arg0 + 0xF4), lbl_1_data_15F148[0],
-                    ((u32 *)(lbl_1_data_15F150 + *(s32 *)(arg0 + 0x118) * 12))[*(s32 *)(arg0 + 0x11C)],
+        Window_AddPictureAtXY(((OfficeHeader *)arg0)->unkF4, lbl_1_data_15F148[0],
+                    ((u32 *)(lbl_1_data_15F150 + ((OfficeHeader *)arg0)->unk118 * 12))[((OfficeHeader *)arg0)->unk11C],
                     pos[0], pos[1]);
-        Window_FlushBatch(*(void **)(arg0 + 0xF4));
+        Window_FlushBatch(((OfficeHeader *)arg0)->unkF4);
     }
 }
 
@@ -349,32 +380,32 @@ void OfficeHeader_DrawDate(u8 *arg0) {
     s32 n;
 
     Math_ClearVec4(pos);
-    WeekdayPicture_ShowDay(*(void **)(arg0 + 0xF0), *(s32 *)(arg0 + 0x120));
-    if (*(void **)(arg0 + 0xF8) != 0) {
-        NumberText_SetValue(*(void **)(arg0 + 0xF8), *(s32 *)(arg0 + 0x124), 4, 0);
+    WeekdayPicture_ShowDay(((OfficeHeader *)arg0)->unkF0, ((OfficeHeader *)arg0)->unk120);
+    if (((OfficeHeader *)arg0)->unkF8 != 0) {
+        NumberText_SetValue(((OfficeHeader *)arg0)->unkF8, ((OfficeHeader *)arg0)->unk124, 4, 0);
     }
-    if (*(void **)(arg0 + 0xFC) != 0) {
-        n = *(s32 *)(arg0 + 0x128);
+    if (((OfficeHeader *)arg0)->unkFC != 0) {
+        n = ((OfficeHeader *)arg0)->unk128;
         if (n >= 10) {
-            NumberText_SetValue(*(void **)(arg0 + 0xFC), n, 2, 0);
+            NumberText_SetValue(((OfficeHeader *)arg0)->unkFC, n, 2, 0);
             Layout_LoadPoint(pos, lbl_1_data_15F148[0], 0x400000F8);
-            ((void (*)(void *, f32 *))Pane_SetPos)(*(void **)(arg0 + 0xFC), pos);
+            ((void (*)(void *, f32 *))Pane_SetPos)(((OfficeHeader *)arg0)->unkFC, pos);
         } else {
-            NumberText_SetValue(*(void **)(arg0 + 0xFC), n, 1, 0);
+            NumberText_SetValue(((OfficeHeader *)arg0)->unkFC, n, 1, 0);
             Layout_LoadPoint(pos, lbl_1_data_15F148[0], 0x400000FC);
-            ((void (*)(void *, f32 *))Pane_SetPos)(*(void **)(arg0 + 0xFC), pos);
+            ((void (*)(void *, f32 *))Pane_SetPos)(((OfficeHeader *)arg0)->unkFC, pos);
         }
     }
-    if (*(void **)(arg0 + 0x100) != 0) {
-        n = *(s32 *)(arg0 + 0x12C);
+    if (((OfficeHeader *)arg0)->unk100 != 0) {
+        n = ((OfficeHeader *)arg0)->unk12C;
         if (n >= 10) {
-            NumberText_SetValue(*(void **)(arg0 + 0x100), n, 2, 0);
+            NumberText_SetValue(((OfficeHeader *)arg0)->unk100, n, 2, 0);
             Layout_LoadPoint(pos, lbl_1_data_15F148[0], 0x40000100);
-            ((void (*)(void *, f32 *))Pane_SetPos)(*(void **)(arg0 + 0x100), pos);
+            ((void (*)(void *, f32 *))Pane_SetPos)(((OfficeHeader *)arg0)->unk100, pos);
         } else {
-            NumberText_SetValue(*(void **)(arg0 + 0x100), n, 1, 0);
+            NumberText_SetValue(((OfficeHeader *)arg0)->unk100, n, 1, 0);
             Layout_LoadPoint(pos, lbl_1_data_15F148[0], 0x40000104);
-            ((void (*)(void *, f32 *))Pane_SetPos)(*(void **)(arg0 + 0x100), pos);
+            ((void (*)(void *, f32 *))Pane_SetPos)(((OfficeHeader *)arg0)->unk100, pos);
         }
     }
 }
@@ -392,10 +423,10 @@ void OfficeHeader_DrawSignedFigure(void *arg0, void *arg1, s32 arg2) {
 }
 
 void OfficeHeader_UpdateFundsCount(u8 *arg0) {
-    *(f32 *)(arg0 + 0x148) = Math_MinFloat(0.1f + *(f32 *)(arg0 + 0x148), 1.0f);
-    if (1.0f <= *(f32 *)(arg0 + 0x148)) {
-        OfficeHeader_SetFunds(arg0, (s32)*(f32 *)(arg0 + 0x144), 0);
-        *(u8 *)(arg0 + 0x14C) = 0;
+    ((OfficeHeader *)arg0)->unk148 = Math_MinFloat(0.1f + ((OfficeHeader *)arg0)->unk148, 1.0f);
+    if (1.0f <= ((OfficeHeader *)arg0)->unk148) {
+        OfficeHeader_SetFunds(arg0, (s32)((OfficeHeader *)arg0)->unk144, 0);
+        ((OfficeHeader *)arg0)->unk14C = 0;
         OfficeHeader_UpdateFundsCount(arg0);
     } else {
         OfficeHeader_SetFunds(arg0, (s32)Math_Mix((f32 *)(arg0 + 0x140), (f32 *)(arg0 + 0x144), (f32 *)(arg0 + 0x148)), 0);
@@ -413,63 +444,63 @@ void OfficeHeader_DrawRosterCount(void *arg0, void *arg1, s32 arg2) {
 #pragma dont_inline on
 /* Sets the club to display in the office header. */
 void OfficeHeader_SetClub(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x114) = arg1;
-    *(u32 *)(arg0 + 0xDC) |= 1;
+    ((OfficeHeader *)arg0)->unk114 = arg1;
+    ((OfficeHeader *)arg0)->unkDC |= 1;
     OfficeHeader_RefreshChangedFields(arg0);
 }
 
 /* Selects the office header status picture and requests a redraw. */
 void OfficeHeader_SetStatusPicture(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + 0x118) = arg1;
-    *(s32 *)(arg0 + 0x11C) = arg2;
-    *(u32 *)(arg0 + 0xDC) |= 2;
+    ((OfficeHeader *)arg0)->unk118 = arg1;
+    ((OfficeHeader *)arg0)->unk11C = arg2;
+    ((OfficeHeader *)arg0)->unkDC |= 2;
     OfficeHeader_RefreshChangedFields(arg0);
 }
 
 #pragma optimize_for_size off
 /* Updates the office date and works out the day of the week. */
 void OfficeHeader_SetDate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    *(s32 *)(arg0 + 0x124) = arg1 + 0x7D0;
-    *(s32 *)(arg0 + 0x128) = arg2;
-    *(s32 *)(arg0 + 0x12C) = arg3;
-    *(s32 *)(arg0 + 0x120) = Season_CalcWeekday(Season_GetCalendar(), arg1, arg2, arg3);
-    *(u32 *)(arg0 + 0xDC) |= 4;
+    ((OfficeHeader *)arg0)->unk124 = arg1 + 0x7D0;
+    ((OfficeHeader *)arg0)->unk128 = arg2;
+    ((OfficeHeader *)arg0)->unk12C = arg3;
+    ((OfficeHeader *)arg0)->unk120 = Season_CalcWeekday(Season_GetCalendar(), arg1, arg2, arg3);
+    ((OfficeHeader *)arg0)->unkDC |= 4;
     OfficeHeader_RefreshChangedFields(arg0);
 }
 #pragma optimize_for_size reset
 /* Updates the displayed funds, optionally counting to the new value. */
 void OfficeHeader_SetFunds(u8 *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
-        *(f32 *)(arg0 + 0x140) = (f32)*(s32 *)(arg0 + 0x130);
-        *(f32 *)(arg0 + 0x144) = (f32)arg1;
-        *(f32 *)(arg0 + 0x148) = 0.0f;
-        *(u8 *)(arg0 + 0x14C) = 1;
+        ((OfficeHeader *)arg0)->unk140 = (f32)((OfficeHeader *)arg0)->unk130;
+        ((OfficeHeader *)arg0)->unk144 = (f32)arg1;
+        ((OfficeHeader *)arg0)->unk148 = 0.0f;
+        ((OfficeHeader *)arg0)->unk14C = 1;
         OfficeHeader_UpdateFundsCount(arg0);
     } else {
-        *(s32 *)(arg0 + 0x130) = arg1;
-        *(u32 *)(arg0 + 0xDC) |= 8;
+        ((OfficeHeader *)arg0)->unk130 = arg1;
+        ((OfficeHeader *)arg0)->unkDC |= 8;
         OfficeHeader_RefreshChangedFields(arg0);
     }
 }
 
 /* Stores the payroll total and refreshes its display in the office header. */
 void OfficeHeader_SetPayroll(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x134) = arg1;
-    *(u32 *)(arg0 + 0xDC) |= 0x10;
+    ((OfficeHeader *)arg0)->unk134 = arg1;
+    ((OfficeHeader *)arg0)->unkDC |= 0x10;
     OfficeHeader_RefreshChangedFields(arg0);
 }
 
 /* Sets how many major leaguers the strip of the Season menu shows. */
 void OfficeHeader_SetMajorsCount(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x138) = arg1;
-    *(u32 *)(arg0 + 0xDC) |= 0x20;
+    ((OfficeHeader *)arg0)->unk138 = arg1;
+    ((OfficeHeader *)arg0)->unkDC |= 0x20;
     OfficeHeader_RefreshChangedFields(arg0);
 }
 
 /* Sets how many minor leaguers the strip of the Season menu shows. */
 void OfficeHeader_SetMinorsCount(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x13C) = arg1;
-    *(u32 *)(arg0 + 0xDC) |= 0x40;
+    ((OfficeHeader *)arg0)->unk13C = arg1;
+    ((OfficeHeader *)arg0)->unkDC |= 0x40;
     OfficeHeader_RefreshChangedFields(arg0);
 }
 #pragma dont_inline reset

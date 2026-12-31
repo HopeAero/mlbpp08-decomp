@@ -17,6 +17,19 @@
 #include "game/ui/form_icon.h"
 #include "game/ui/number_text.h"
 #include "game/life/life_trait_panel.h"
+
+/* Batter Panel: 0x6C0 bytes. */
+typedef struct BatterPanel {
+    u8 pad0[0x632];
+    /* 632 */ u8 unk632;
+    u8 pad633[0x59];
+    /* 68C */ f32 unk68C;
+    u8 pad690[0x1C];
+    /* 6AC */ s32 unk6AC;
+    u8 pad6B0[0x4];
+    /* 6B4 */ u32 unk6B4;
+    u8 pad6B8[0x8];
+} BatterPanel;
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -309,7 +322,7 @@ extern "C" void BatterPanel_Update(u8 *arg0) {
     if (Match_IsHomeRunMode() != 0) return;
     MatchLoad_Get();
     if (MatchLoad_IsInQuickPlay() != 0) return;
-    if (*(s32 *)(arg0 + 0x6AC) == 0) return;
+    if (((BatterPanel *)arg0)->unk6AC == 0) return;
     switch (fn_1_8B374((int *)(arg0 + 0x680))) {
     case 0:
         BatterPanel_UpdateHidden(arg0);
@@ -351,13 +364,13 @@ extern "C" void BatterPanel_UpdateHidden(void *arg0) {
     if (flags->b) {
         s32 changed = 0;
         ((VCallObjA3C48 *)((char *)arg0 + 0x40))->vf10(0);
-        *(u32 *)((char *)arg0 + 0x6B4) = *(u32 *)(gMatch + 0x19F10);
-        if (lbl_1_bss_78A0 != *(u32 *)((char *)arg0 + 0x6B4)) {
+        ((BatterPanel *)arg0)->unk6B4 = *(u32 *)(gMatch + 0x19F10);
+        if (lbl_1_bss_78A0 != ((BatterPanel *)arg0)->unk6B4) {
             changed = 1;
         }
         if (changed) {
-            *(f32 *)((char *)arg0 + 0x68C) = 0.0f;
-            lbl_1_bss_78A0 = *(u32 *)((char *)arg0 + 0x6B4);
+            ((BatterPanel *)arg0)->unk68C = 0.0f;
+            lbl_1_bss_78A0 = ((BatterPanel *)arg0)->unk6B4;
             if (*((u8 *)arg0 + 0x6B0) != 0) {
                 *((u8 *)arg0 + 0x6B0) = 0;
                 StepState_Set((char *)arg0 + 0x680, 2);
@@ -387,7 +400,7 @@ extern "C" void BatterPanel_UpdateSlideIn(void *arg0) {
         ((VCallObjA3C48 *)((char *)arg0 + 0x40))->vf10(1);
         SlideGroup_Reset((char *)arg0 + 0x690);
         SlideGroup_Add((char *)arg0 + 0x690, (char *)arg0 + 0x40);
-        if (*(s32 *)((char *)arg0 + 0x6AC) == 2) {
+        if (((BatterPanel *)arg0)->unk6AC == 2) {
             SlideGroup_StartAll((char *)arg0 + 0x690, 1, 3, 0, 5);
         } else {
             SlideGroup_StartAll((char *)arg0 + 0x690, 1, 2, 0, 5);
@@ -426,8 +439,8 @@ extern "C" void BatterPanel_UpdateShown(void *arg0) {
         if (gAtBat[0x37568] <= 6) {
             return;
         }
-        *(f32 *)((char *)arg0 + 0x68C) += 1.0f;
-        if (*(f32 *)((char *)arg0 + 0x68C) > 120.0f) {
+        ((BatterPanel *)arg0)->unk68C += 1.0f;
+        if (((BatterPanel *)arg0)->unk68C > 120.0f) {
             StepState_Set((char *)arg0 + 0x680, 3);
         }
     }
@@ -448,7 +461,7 @@ extern "C" void BatterPanel_UpdateSlideOut(void *arg0) {
     case 0:
         SlideGroup_Reset((char *)arg0 + 0x690);
         SlideGroup_Add((char *)arg0 + 0x690, (char *)arg0 + 0x40);
-        if (*(s32 *)((char *)arg0 + 0x6AC) == 2) {
+        if (((BatterPanel *)arg0)->unk6AC == 2) {
             SlideGroup_StartAll((char *)arg0 + 0x690, 2, 3, 0, 5);
         } else {
             SlideGroup_StartAll((char *)arg0 + 0x690, 2, 2, 0, 5);
@@ -623,7 +636,7 @@ extern "C" void BatterPanel_SetData(Board_8AD48 *self, u8 side, u8 orderNumber, 
 extern "C" void BatterPanel_UpdateSwingSign(u8 *arg0) {
     u8 *p = gAtBat;
     if (p[0x37568] < 0x10) {
-        if (arg0[0x632] == 1 || p[0x375D8] == 2 || (MatchLoad_Get(), MatchLoad_IsInQuickPlay()) || Input_GetControllerType(0) == 0) {
+        if (((BatterPanel *)arg0)->unk632 == 1 || p[0x375D8] == 2 || (MatchLoad_Get(), MatchLoad_IsInQuickPlay()) || Input_GetControllerType(0) == 0) {
             ((VCallObjA9020 *)(arg0 + 0x510))->vf10(0);
         } else if (gAtBat[0x3767C] != 0) {
             ((VCallObjA9020 *)(arg0 + 0x510))->vf10(1);

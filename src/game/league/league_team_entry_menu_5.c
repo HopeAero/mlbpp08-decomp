@@ -27,6 +27,15 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/arrange/arrange_search_mode.h"
+
+/* League Match List: 0x210 bytes. */
+typedef struct LeagueMatchList {
+    u8 pad0[0xDC];
+    /* 0DC */ s32 unkDC;
+    u8 padE0[0x4];
+    /* 0E4 */ void *unkE4;
+    u8 padE8[0x128];
+} LeagueMatchList;
 extern void Vec_Add(void *, void *, void *);
 extern const f32 lbl_1_rodata_287C8[];
 #pragma cplusplus on
@@ -1136,10 +1145,10 @@ void LeagueMatchList_Build(void *arg0) { LeagueMatchList_BuildParts(arg0); }
 void LeagueMatchList_SetKind(void *arg0, s32 arg1) {
     extern void Pane_SetPos(void *, void *);
     f32 v[4] __attribute__((aligned(16)));
-    M2C_FIELD(arg0, s32 *, 0xDC) = arg1;
-    Picture_Load(M2C_FIELD(arg0, void **, 0xE4), 0x945, lbl_1_data_12D258[LeagueMatchList_GetKind(arg0)]);
+    ((LeagueMatchList *)arg0)->unkDC = arg1;
+    Picture_Load(((LeagueMatchList *)arg0)->unkE4, 0x945, lbl_1_data_12D258[LeagueMatchList_GetKind(arg0)]);
     SeasonLayout_GetPicturePosition(v, 0x93E, lbl_1_data_12D260[LeagueMatchList_GetKind(arg0)]);
-    Pane_SetPos(M2C_FIELD(arg0, void **, 0xE4), v);
+    Pane_SetPos(((LeagueMatchList *)arg0)->unkE4, v);
 }
 
 s32 LeagueMatchList_GetKind(void *arg0) {
@@ -1186,8 +1195,8 @@ extern "C" void LeagueMatchList_BuildParts(void *arg0) {
     *(Obj3B3F **)((char *)arg0 + 0xE0) = o;
     Pane_SetRoot(o, 0);
     (*(Obj3B3F **)((char *)arg0 + 0xE0))->v40((*(f32 *)lbl_1_rodata_287C8));
-    *(void **)((char *)arg0 + 0xE4) = ((void *(*)(void *))Picture_AddEmpty)(arg0);
-    Pane_SetRoot(*(void **)((char *)arg0 + 0xE4), 0);
+    ((LeagueMatchList *)arg0)->unkE4 = ((void *(*)(void *))Picture_AddEmpty)(arg0);
+    Pane_SetRoot(((LeagueMatchList *)arg0)->unkE4, 0);
 }
 #pragma cplusplus reset
 extern void *lbl_1_data_12D2C4[];

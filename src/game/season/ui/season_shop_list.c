@@ -27,6 +27,49 @@
 #include "game/screen.h"
 #include "game/season/menu/season_options_menu.h"
 #include "game/season/season_setup_and_calendar.h"
+
+/* Ambient Light Tree: 0x18 bytes. */
+typedef struct AmbientLightTree {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ s32 unkC;
+    /* 10 */ s32 unk10;
+    /* 14 */ s32 unk14;
+} AmbientLightTree;
+
+/* Directional Light Tree: 0x18 bytes. */
+typedef struct DirectionalLightTree {
+    /* 00 */ u8 unk0;
+    u8 pad1[0x3];
+    /* 04 */ s32 unk4;
+    u8 pad8[0x10];
+} DirectionalLightTree;
+
+/* Field View Tree: 0x18 bytes. */
+typedef struct FieldViewTree {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ void *unkC;
+    u8 pad10[0x8];
+} FieldViewTree;
+
+/* Field Views: 0x158 bytes. */
+typedef struct FieldViews {
+    u8 pad0[0x4];
+    /* 004 */ void *unk4;
+    u8 pad8[0x150];
+} FieldViews;
+
+/* Season Shop List: 0xBC0 bytes. */
+typedef struct SeasonShopList {
+    u8 pad0[0xB54];
+    /* B54 */ s32 unkB54;
+    u8 padB58[0x5A];
+    /* BB2 */ u8 unkBB2;
+    u8 padBB3[0xD];
+} SeasonShopList;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -464,7 +507,7 @@ extern "C" void SeasonShopList_Build(u8 *self) {
 
 extern "C" void SeasonShopList_Reset(u8 *arg0) {
     s32 i;
-    *(s32 *)(arg0 + 0xB54) = Finance_GetMoney(arg0);
+    ((SeasonShopList *)arg0)->unkB54 = Finance_GetMoney(arg0);
     for (i = 0; i < 0x2D; i++) {
         arg0[0xB58 + i] = SeasonShopItem_IsOwned(i);
         arg0[0xB85 + i] = SeasonShopItem_IsUnlocked(i);
@@ -545,7 +588,7 @@ extern "C" void SeasonShopList_DrawVisibleRows(u8 *arg0) {
 
 #pragma dont_inline on
 void SeasonShopList_RefreshRowCount(void *arg0) {
-    ((u8 *)arg0)[0xBB2] = 1;
+    ((SeasonShopList *)arg0)->unkBB2 = 1;
     ScrollList_SetCount(arg0, gSeasonShopTabs[PageArrows_GetIndex(SeasonOptionsTabHolder_Get((u8 *)arg0 + 0xA2C)) * 3 + 2], -1);
 }
 #pragma dont_inline reset
@@ -592,11 +635,11 @@ extern "C" s32 SeasonShopList_BuySelected(u8 *arg0) {
     if (arg0[off + 0xB85] == 0) {
         return 2;
     }
-    diff = *(s32 *)(arg0 + 0xB54) - SeasonTuning_GetTable(5)[off];
+    diff = ((SeasonShopList *)arg0)->unkB54 - SeasonTuning_GetTable(5)[off];
     if (diff < 0) {
         return 3;
     }
-    *(s32 *)(arg0 + 0xB54) = diff;
+    ((SeasonShopList *)arg0)->unkB54 = diff;
     arg0[off + 0xB58] = 1;
     ((ObjVt58 *)arg0)->vf58();
     SeasonShopCart_Add(arg0 + 0xA34, &off);
@@ -609,7 +652,7 @@ void SeasonShopCart_Add(void *arg0) {
 }
 
 s32 SeasonShopList_GetMoney(u8 *arg0) {
-    return *(s32 *)(arg0 + 0xB54);
+    return ((SeasonShopList *)arg0)->unkB54;
 }
 
 void SeasonShopList_RefreshResetButton(u8 *arg0) {
@@ -618,7 +661,7 @@ void SeasonShopList_RefreshResetButton(u8 *arg0) {
 }
 
 s32 SeasonShopList_HasPurchases(u8 *arg0) {
-    return Finance_GetMoney(arg0) != *(s32 *)(arg0 + 0xB54);
+    return Finance_GetMoney(arg0) != ((SeasonShopList *)arg0)->unkB54;
 }
 
 void SeasonShopList_SavePurchases(Obj6C6AD8 *arg0) {
@@ -1502,12 +1545,12 @@ void *FieldViews_Get(void) {
 }
 
 void FieldViews_CreateRoot(void *arg0, s32 arg1) {
-    if (*(void **)((u8 *)arg0 + 4) == 0) {
+    if (((FieldViews *)arg0)->unk4 == 0) {
         void *obj = Memory_New(0x40);
         if (obj != 0) {
             obj = Node_Init(obj);
         }
-        *(void **)((u8 *)arg0 + 4) = obj;
+        ((FieldViews *)arg0)->unk4 = obj;
         Screen_AttachNode(obj, (void *)arg1);
     }
 }
@@ -2097,7 +2140,7 @@ void DirectionalLightMapIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
 
 void DirectionalLightTree_Init(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((DirectionalLightTree *)arg0)->unk4 = 0;
 }
 
 extern void DirectionalLightTree_Clear(void *);
@@ -2301,8 +2344,8 @@ void DirectionalLightTree_DeleteNodes(D8008_Tree *tree, D8008_Node *node)
 }
 #pragma dont_inline reset
 void AmbientLightTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((AmbientLightTree *)arg0)->unk0 = 0;
+    ((AmbientLightTree *)arg0)->unk4 = 0;
 }
 
 extern void AmbientLightTree_Clear(void *);
@@ -2506,8 +2549,8 @@ void AmbientLightTree_DeleteNodes(D8008_Tree *tree, D8008_Node *node)
 }
 #pragma inline_depth(reset)
 void FieldViewTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((FieldViewTree *)arg0)->unk0 = 0;
+    ((FieldViewTree *)arg0)->unk4 = 0;
 }
 
 extern void FieldViewTree_Clear(void *);
@@ -2725,10 +2768,10 @@ void AmbientLightTree_SetPair(void *, const u8 *, const s32 *);
 #pragma use_lmw_stmw on
 void *AmbientLightTree_InitNode(void *arg0, const u8 *a1, const s32 *a2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     AmbientLightTree_SetPair(arg0, a1, a2);
-    *(s32 *)((u8 *)arg0 + 8) = arg3;
-    *(s32 *)((u8 *)arg0 + 0xC) = arg4;
-    *(s32 *)((u8 *)arg0 + 0x10) = arg5;
-    *(s32 *)((u8 *)arg0 + 0x14) = arg6;
+    ((AmbientLightTree *)arg0)->unk8 = arg3;
+    ((AmbientLightTree *)arg0)->unkC = arg4;
+    ((AmbientLightTree *)arg0)->unk10 = arg5;
+    ((AmbientLightTree *)arg0)->unk14 = arg6;
     return arg0;
 }
 #pragma use_lmw_stmw reset
@@ -2737,8 +2780,8 @@ void *FieldViewTree_SetPair(void *, s32 *, s32 *);
 D8008_Node *FieldViewTree_InitNode(D8008_Node *arg0, s32 *arg1, s32 *arg2, s32 arg3, D8008_Node *arg4, D8008_Node *arg5, D8008_Node *arg6)
 {
     FieldViewTree_SetPair(arg0, arg1, arg2);
-    *(s32 *)((char *)arg0 + 8) = arg3;
-    *(void **)((char *)arg0 + 0xC) = arg4;
+    ((FieldViewTree *)arg0)->unk8 = arg3;
+    ((FieldViewTree *)arg0)->unkC = arg4;
     arg0->unk10 = arg5;
     arg0->unk14 = arg6;
     return arg0;
@@ -2747,19 +2790,19 @@ D8008_Node *FieldViewTree_InitNode(D8008_Node *arg0, s32 *arg1, s32 *arg2, s32 a
 
 void DirectionalLightTree_SetPair(void *arg0, const u8 *arg1, const s32 *arg2)
 {
-    M2C_FIELD(arg0, u8 *, 0) = *arg1;
-    M2C_FIELD(arg0, s32 *, 4) = *arg2;
+    ((DirectionalLightTree *)arg0)->unk0 = *arg1;
+    ((DirectionalLightTree *)arg0)->unk4 = *arg2;
 }
 
 void AmbientLightTree_SetPair(void *arg0, const u8 *arg1, const s32 *arg2)
 {
     M2C_FIELD(arg0, u8 *, 0) = *arg1;
-    M2C_FIELD(arg0, s32 *, 4) = *arg2;
+    ((AmbientLightTree *)arg0)->unk4 = *arg2;
 }
 
 void *FieldViewTree_SetPair(void *arg0, s32 *__restrict arg1, s32 *__restrict arg2) {
-    ((s32 *)arg0)[0] = *arg1;
-    ((s32 *)arg0)[1] = *arg2;
+    ((FieldViewTree *)arg0)->unk0 = *arg1;
+    ((FieldViewTree *)arg0)->unk4 = *arg2;
     return arg0;
 }
 

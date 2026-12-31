@@ -15,6 +15,13 @@
 #include "engine/memory.h"
 #include "engine/model/skin_model.h"
 #include "engine/system/task.h"
+
+/* Text Picture: 0x40 bytes. */
+typedef struct TextPicture {
+    u8 pad0[0x1C];
+    /* 1C */ s32 unk1C;
+    u8 pad20[0x20];
+} TextPicture;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -993,7 +1000,7 @@ extern s32 TextPicture_DrawTextIn256Tones(void *, s32, s32, s32, u16, u16 *);
 extern s32 TextPicture_DrawTextIn16Tones(void *, s32, s32, s32, u16, u16 *);
 /* Writes a text inside a rectangle of the picture. */
 int TextPicture_DrawText(void *arg0, u16 x, u16 y, u16 right, u16 bottom, u16 *text) {
-    switch (*(s32 *)((u8 *)arg0 + 0x1C)) {
+    switch (((TextPicture *)arg0)->unk1C) {
     case 0x13:
         return TextPicture_DrawTextIn256Tones((struct TextImage711110 *)arg0, x, y, right, bottom, text);
     case 0x14:

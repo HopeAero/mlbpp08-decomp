@@ -20,6 +20,20 @@
 #include "game/season/contract_offers.h"
 #include "game/season/player_generator.h"
 #include "game/season/player_stat_records.h"
+
+/* All Star Group Map: 0x18 bytes. */
+typedef struct AllStarGroupMap {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    u8 pad8[0x10];
+} AllStarGroupMap;
+
+/* All Star Group Players: 0x18 bytes. */
+typedef struct AllStarGroupPlayers {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    u8 pad8[0x10];
+} AllStarGroupPlayers;
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 #pragma cplusplus on
@@ -783,7 +797,7 @@ void AllStarTeamPanel_ShowTeam(u8 *arg0, s32 arg1, s32 arg2) {
 
 int AllStarGroupMap_AreSame(void *, void *);
 int AllStarGroupMap_AreSame(void *arg0, void *arg1) {
-    return *(s32 *)arg0 == *(s32 *)arg1;
+    return ((AllStarGroupMap *)arg0)->unk0 == *(s32 *)arg1;
 }
 
 int AllStarGroupMap_GetEntry(int* arg0) {
@@ -815,7 +829,7 @@ int AllStarGroupPlayers_AreDifferent(void) {
 }
 
 int AllStarGroupPlayers_AreSame(void *arg0, void *arg1) {
-    return *(s32 *)arg0 == *(s32 *)arg1;
+    return ((AllStarGroupPlayers *)arg0)->unk0 == *(s32 *)arg1;
 }
 
 int AllStarGroupPlayers_GetEntry(int* arg0) {
@@ -939,8 +953,8 @@ void AllStarGroupMap_SetPosition(int* arg0, int arg1) {
 }
 
 void AllStarGroupMap_InitTree(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((AllStarGroupMap *)arg0)->unk0 = 0;
+    ((AllStarGroupMap *)arg0)->unk4 = 0;
 }
 
 extern void AllStarGroupMap_ClearTree(void *);
@@ -1166,8 +1180,8 @@ void AllStarGroupMap_FreeNodes(D8008_Tree *tree, D8008_Node *node)
 }
 
 void AllStarGroupPlayers_InitTree(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((AllStarGroupPlayers *)arg0)->unk0 = 0;
+    ((AllStarGroupPlayers *)arg0)->unk4 = 0;
 }
 
 s32 AllStarGroupPlayers_DestroyTree(s32 arg0, int arg1);
@@ -1233,7 +1247,7 @@ s32 AllStarGroupPlayers_ClearTree(void *arg0) {
     if (tree->root != 0) {
         AllStarGroupPlayers_FreeNodes(tree, tree->root);
         tree->root = 0;
-        *(s32 *)((char *)arg0 + 4) = 0;
+        ((AllStarGroupPlayers *)arg0)->unk4 = 0;
     }
 }
 
@@ -1384,12 +1398,12 @@ D8008_Node *AllStarGroupPlayers_InitTreeEntry(D8008_Node *arg0, const s32 *arg1,
 void AllStarGroupMap_InitPair(void *arg0, const u8 *arg1, const s32 *arg2)
 {
     M2C_FIELD(arg0, u8 *, 0) = *arg1;
-    M2C_FIELD(arg0, s32 *, 4) = *arg2;
+    ((AllStarGroupMap *)arg0)->unk4 = *arg2;
 }
 
 void AllStarGroupPlayers_InitPair(void *arg0, const s32 *arg1, const u16 *arg2)
 {
-    M2C_FIELD(arg0, s32 *, 0) = *arg1;
+    ((AllStarGroupPlayers *)arg0)->unk0 = *arg1;
     M2C_FIELD(arg0, u16 *, 4) = *arg2;
 }
 

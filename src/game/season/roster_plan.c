@@ -28,6 +28,56 @@
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/life/life_talk_call.h"
+#include "game/season/roster_plan_data.h"
+
+/* Candidate List: 0x2190 bytes. */
+typedef struct CandidateList {
+    u8 pad0[0x954];
+    /* 0954 */ s32 unk954;
+    /* 0958 */ s32 unk958;
+    /* 095C */ s32 unk95C;
+    /* 0960 */ s32 unk960;
+    /* 0964 */ s32 unk964;
+    /* 0968 */ s32 unk968;
+    u8 pad96C[0xFC4];
+    /* 1930 */ s32 unk1930;
+    u8 pad1934[0x85C];
+} CandidateList;
+
+/* Condition Pool: 0x160C bytes. */
+typedef struct ConditionPool {
+    /* 0000 */ void *vtable;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    u8 pad1C[0x15F0];
+} ConditionPool;
+
+/* Role Tree: 0x24 bytes. */
+typedef struct RoleTree {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    u8 pad8[0xC];
+    /* 14 */ s32 unk14;
+    /* 18 */ s32 unk18;
+    /* 1C */ s32 unk1C;
+    /* 20 */ s32 unk20;
+} RoleTree;
+
+/* Tab List: 0x10C bytes. */
+typedef struct TabList {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 014 */ void *unk14;
+    /* 018 */ s32 unk18;
+    u8 pad1C[0xF0];
+} TabList;
 void *RoleMap_Create(void *arg0);
 extern int RosterPlan_AddPlayer(void *, u16);
 extern int RoleMap_GetCount(void *);
@@ -693,16 +743,16 @@ public:
 extern "C" int TabList_Clear(void *arg0) {
     VNode5B26FC *p;
     *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
+    ((TabList *)arg0)->unk18 = 0;
     p = *(VNode5B26FC **)((char *)arg0 + 0x14);
     if (p != 0) {
         p->vf08(1);
     }
     *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((TabList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((TabList *)arg0)->unk4 = 0;
+    ((TabList *)arg0)->unk8 = 1;
+    ((TabList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -726,9 +776,9 @@ int TabList_AddBlock(List5B277C *arg0) {
 
 extern void *lbl_1_data_14F520[];
 void *TabList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_14F520);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((TabList *)arg0)->vtable = ((u32 *)lbl_1_data_14F520);
+    ((TabList *)arg0)->unk8 = (s32)arg0;
+    ((TabList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -919,21 +969,21 @@ s32 CandidateList_GetSelectedIndex(void *arg0) {
 
 s32 CandidateList_GetTabStart(void *arg0) {
     int sum = 0;
-    int n = PageArrows_GetIndex((void *)(*(int *)((u8 *)arg0 + 0x1930)));
+    int n = PageArrows_GetIndex((void *)(((CandidateList *)arg0)->unk1930));
     if (n >= 2) {
-        sum = *(int *)((u8 *)arg0 + 0x95C);
+        sum = ((CandidateList *)arg0)->unk95C;
     }
     if (n >= 3) {
-        sum += *(int *)((u8 *)arg0 + 0x960);
+        sum += ((CandidateList *)arg0)->unk960;
     }
     if (n >= 4) {
-        sum += *(int *)((u8 *)arg0 + 0x964);
+        sum += ((CandidateList *)arg0)->unk964;
     }
     return sum;
 }
 
 int CandidateList_GetTabCount(u8 *arg0) {
-    return *(int *)(arg0 + PageArrows_GetIndex((void *)(*(int *)(arg0 + 0x1930))) * 4 + 0x958);
+    return *(int *)(arg0 + PageArrows_GetIndex((void *)(((CandidateList *)arg0)->unk1930)) * 4 + 0x958);
 }
 
 u16 CandidateList_GetSelectedId(u8 *arg0) {
@@ -984,7 +1034,7 @@ void *ScrollRangeListIter_Deref(void *);
 #define P(o) (*(void **)(self + (o)))
 
 void CandidateList_UpdateRows(u8 *self) {
-    if (*(s32 *)(self + 0x958 + PageArrows_GetIndex((void *)(*(s32 *)(self + 0x1930))) * 4) != 0) {
+    if (*(s32 *)(self + 0x958 + PageArrows_GetIndex((void *)(((CandidateList *)self)->unk1930)) * 4) != 0) {
         s32 base;
         s32 k;
         s32 n;
@@ -1010,7 +1060,7 @@ void CandidateList_UpdateRows(u8 *self) {
             PlayerNameCard_ShowPlayer(*(void **)(self + k * 4 + 0x2158), *(u16 *)(self + e * 2 + 0x990));
             PlayerNameCard_SetMarkVisible(*(void **)(self + k * 4 + 0x2158), *(u8 *)(self + e + 0x173c));
             v10_5B2E88(*(void **)(self + k * 4 + 0x2158), 1);
-            if (*(s32 *)(self + 0x954) == 1) {
+            if (((CandidateList *)self)->unk954 == 1) {
                 s32 v = *(s32 *)(self + e * 4 + 0xd78);
                 if (v == 0x20) {
                     PlayerNameCard_ShowTeam(*(void **)(self + k * 4 + 0x2158), 0x2c);
@@ -1043,28 +1093,28 @@ s32 PlayerTable_GetById(s32);
 u8 PackedPlayer_GetMainPosition(void *);
 void CandidateList_AddPlayer(u8 *arg0, u16 arg1, s32 arg2) {
     u8 k = PackedPlayer_GetMainPosition((void *)PlayerTable_GetById(arg1));
-    *(s32 *)(arg0 + *(s32 *)(arg0 + 0x958) * 4 + 0xD78) = arg2;
-    *(u16 *)(arg0 + *(s32 *)(arg0 + 0x958) * 2 + 0x990) = arg1;
+    *(s32 *)(arg0 + ((CandidateList *)arg0)->unk958 * 4 + 0xD78) = arg2;
+    *(u16 *)(arg0 + ((CandidateList *)arg0)->unk958 * 2 + 0x990) = arg1;
     switch (k) {
     case 1:
-        (*(s32 *)(arg0 + 0x95C))++;
+        (((CandidateList *)arg0)->unk95C)++;
         break;
     case 2:
-        (*(s32 *)(arg0 + 0x960))++;
+        (((CandidateList *)arg0)->unk960)++;
         break;
     case 3:
     case 4:
     case 5:
     case 6:
-        (*(s32 *)(arg0 + 0x964))++;
+        (((CandidateList *)arg0)->unk964)++;
         break;
     case 7:
     case 8:
     case 9:
-        (*(s32 *)(arg0 + 0x968))++;
+        (((CandidateList *)arg0)->unk968)++;
         break;
     }
-    (*(s32 *)(arg0 + 0x958))++;
+    (((CandidateList *)arg0)->unk958)++;
     (*(s32 *)(arg0 + (k - 1) * 4 + 0x96C))++;
 }
 
@@ -1456,8 +1506,8 @@ void RosterPlan_AssignRoles(Unk5B59F8 *arg0, s32 arg1, s32 arg2) {
     if (arg2 == 0) {
         RosterPlan_FillLists((u32 *)arg0, arg1);
     } else {
-        *(s32 *)((u8 *)arg0 + 0x7C) = 0xE;
-        *(s32 *)((u8 *)arg0 + 0x80) = 0xB;
+        ((RosterPlan *)arg0)->unk7C = 0xE;
+        ((RosterPlan *)arg0)->unk80 = 0xB;
     }
     RosterPlan_PickLineup(arg0, arg1);
     RosterPlan_PickBench(arg0, arg1);
@@ -1642,7 +1692,7 @@ extern "C" void RosterPlan_PickBench(void *self, s32 p) {
     if (p != 0) {
         n = ((s32 (*)(void *))PlayerSearch_CountCandidates)(O);
     } else {
-        s32 m; n = *(s32 *)((u8 *)self + 0x7c) - 8; m = *(s32 *)((u8 *)self + 0x8c) - 8; if (n > m) n = m;
+        s32 m; n = ((RosterPlan *)self)->unk7C - 8; m = ((RosterPlan *)self)->unk8C - 8; if (n > m) n = m;
     }
     if (n > 0) {
         if (T(1, 0x19, 9)) {
@@ -1711,7 +1761,7 @@ extern "C" void RosterPlan_PickBench(void *self, s32 p) {
 #pragma opt_common_subs reset
 
 void RosterPlan_SetBackupCatcher(void *arg0, u8 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x60) = arg1;
+    ((RosterPlan *)arg0)->unk60 = arg1;
 }
 
 void RosterPlan_SetBenchInfielder(u8 *arg0, s32 arg1, u8 arg2) {
@@ -1723,7 +1773,7 @@ void RosterPlan_SetBenchOutfielder(u8 *arg0, s32 arg1, u8 arg2) {
 }
 
 void RosterPlan_SetBenchFielder(u8 *arg0, u8 arg1) {
-    arg0[0x65] = arg1;
+    ((RosterPlan *)arg0)->unk65 = arg1;
 }
 #pragma cplusplus on
 struct Obj5B4B84 { virtual u32 v08(); virtual void v0C(); };
@@ -1755,7 +1805,7 @@ extern "C" void RosterPlan_PickRotation(void *self, s32 p) {
     if (p != 0) {
         x = ((F1_5B4B84)PlayerSearch_CountCandidates)(O) - 1;
     } else {
-        x = ((S5B4B84 *)self)->x90 - 1;
+        x = ((RosterPlan *)self)->unk90 - 1;
     }
     k = Math_ClampS8(x, 1, 5);
     PlayerRanking_Create(&tmp);
@@ -1810,7 +1860,7 @@ extern "C" void RosterPlan_PickRotation(void *self, s32 p) {
 #pragma cplusplus reset
 
 void RosterPlan_SetRotationSize(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x68) = arg1;
+    ((RosterPlan *)arg0)->unk68 = arg1;
 }
 
 s8 Math_ClampS8(s8 arg0, s8 arg1, s8 arg2) {
@@ -2104,9 +2154,9 @@ extern "C" void RosterPlan_MarkSpares(void *self) {
             s32 c = ((s8 (*)(void *, s32))RosterPlan_CalcSurplus)(self, n);
             if (c > 0 && ((V5B563C *)((void *(*)(void))PlayerFilter_Get)())->v0C()) {
                 if (n == 0) {
-                    ((void (*)(void *, s32, s32, s32, s32, s32))PlayerSearch_FillFromTeam)(list, *(s32 *)((u8 *)self + 4), 2, 1, 1, 1);
+                    ((void (*)(void *, s32, s32, s32, s32, s32))PlayerSearch_FillFromTeam)(list, ((RosterPlan *)self)->unk4, 2, 1, 1, 1);
                 } else {
-                    ((void (*)(void *, s32, s32, s32, s32, s32))PlayerSearch_FillFromTeam)(list, *(s32 *)((u8 *)self + 4), 1, 1, 1, 1);
+                    ((void (*)(void *, s32, s32, s32, s32, s32))PlayerSearch_FillFromTeam)(list, ((RosterPlan *)self)->unk4, 1, 1, 1, 1);
                 }
                 ((V5B563C *)list)->v0C();
                 ((void (*)(void *, s32))PlayerSearch_SetPositionFilter)(list, n);
@@ -2199,23 +2249,23 @@ s32 RosterPlan_CountMajorsPitchers(void *arg0) {
     return RosterPlan_CountMajors(arg0) - RosterPlan_CountMajorsFielders(arg0);
 }
 int RosterPlan_HasEnoughMajorsFielders(void *arg0) {
-    return RosterPlan_CountMajorsFielders(arg0) >= M2C_FIELD(arg0, s32 *, 0x7C);
+    return RosterPlan_CountMajorsFielders(arg0) >= ((RosterPlan *)arg0)->unk7C;
 }
 
 int RosterPlan_HasEnoughMajorsPitchers(void *arg0) {
-    return RosterPlan_CountMajorsPitchers(arg0) >= M2C_FIELD(arg0, s32 *, 0x80);
+    return RosterPlan_CountMajorsPitchers(arg0) >= ((RosterPlan *)arg0)->unk80;
 }
 
 u32 RosterPlan_HasTooManyMajorsFielders(u8 *arg0) {
-    return RosterPlan_CountMajorsFielders(arg0) > *(s32 *)(arg0 + 0x7C);
+    return RosterPlan_CountMajorsFielders(arg0) > ((RosterPlan *)arg0)->unk7C;
 }
 
 u32 RosterPlan_HasTooManyMajorsPitchers(u8 *arg0) {
-    return RosterPlan_CountMajorsPitchers(arg0) > *(s32 *)(arg0 + 0x80);
+    return RosterPlan_CountMajorsPitchers(arg0) > ((RosterPlan *)arg0)->unk80;
 }
 
 s32 RosterPlan_CountMissingMajorsFielders(u8 *arg0) {
-    s8 d = *(s32 *)(arg0 + 0x7C) - RosterPlan_CountMajorsFielders(arg0);
+    s8 d = ((RosterPlan *)arg0)->unk7C - RosterPlan_CountMajorsFielders(arg0);
     return d > 0 ? d : 0;
 }
 
@@ -2226,17 +2276,17 @@ s32 PlayerSearch_ApplyFiltered(void *);
 void *PlayerSearch_DestroyFiltered(void *, s32);
 void RosterPlan_ListTeamPitchers(s32 *arg0, void *arg1);
 s32 RosterPlan_CountMissingMajorsPitchers(u8 *arg0) {
-    s8 d = *(s32 *)(arg0 + 0x80) - RosterPlan_CountMajorsPitchers(arg0);
+    s8 d = ((RosterPlan *)arg0)->unk80 - RosterPlan_CountMajorsPitchers(arg0);
     return d > 0 ? d : 0;
 }
 
 s32 RosterPlan_CountExtraMajorsFielders(u8 *arg0) {
-    s32 d = RosterPlan_CountMajorsFielders(arg0) - *(s32 *)(arg0 + 0x7C);
+    s32 d = RosterPlan_CountMajorsFielders(arg0) - ((RosterPlan *)arg0)->unk7C;
     return d > 0 ? d : 0;
 }
 
 s32 RosterPlan_CountExtraMajorsPitchers(u8 *arg0) {
-    s32 d = RosterPlan_CountMajorsPitchers(arg0) - *(s32 *)(arg0 + 0x80);
+    s32 d = RosterPlan_CountMajorsPitchers(arg0) - ((RosterPlan *)arg0)->unk80;
     return d > 0 ? d : 0;
 }
 
@@ -2276,7 +2326,7 @@ s8 RosterPlan_CalcSurplus(void *arg0, s32 arg1) {
         break;
     }
     case 0:
-        ret = *(s32 *)((u8 *)arg0 + 0x90) - *(s32 *)((u8 *)arg0 + 0x88);
+        ret = ((RosterPlan *)arg0)->unk90 - ((RosterPlan *)arg0)->unk88;
         break;
     case 9:
         ret = RosterPlan_CountInfielders(arg0) - 14;
@@ -2285,7 +2335,7 @@ s8 RosterPlan_CalcSurplus(void *arg0, s32 arg1) {
         ret = RosterPlan_CountOutfielders(arg0) - 12;
         break;
     case 11:
-        ret = *(s32 *)((u8 *)arg0 + 0x8C) - *(s32 *)((u8 *)arg0 + 0x84);
+        ret = ((RosterPlan *)arg0)->unk8C - ((RosterPlan *)arg0)->unk84;
         break;
     }
     return ret;
@@ -2336,7 +2386,7 @@ void *RosterPlan_GetLeftBatters(void *arg0) {
 
 #pragma dont_inline on
 s32 RosterPlan_LacksRightBatters(void *arg0) {
-    return (s32)RosterPlan_GetLeftBatters(arg0) * 2 > M2C_FIELD(arg0, s32 *, 0x8C);
+    return (s32)RosterPlan_GetLeftBatters(arg0) * 2 > ((RosterPlan *)arg0)->unk8C;
 }
 #pragma dont_inline reset
 
@@ -2358,7 +2408,7 @@ s32 RosterPlan_GetLeftPitchers(void *arg0) {
 #pragma dont_inline reset
 
 s32 RosterPlan_LacksRightPitchers(void *arg0) {
-    return (s32)RosterPlan_GetLeftPitchers(arg0) * 2 > M2C_FIELD(arg0, s32 *, 0x90);
+    return (s32)RosterPlan_GetLeftPitchers(arg0) * 2 > ((RosterPlan *)arg0)->unk90;
 }
 /* Decides whether a team controlled by the machine should look for a batter or for a pitcher. */
 s32 Draft_NeedsBatter(u8 *self) {
@@ -2451,14 +2501,14 @@ extern "C" s32 RosterPlan_FilterNeededFielders(void *self, V5B62D0 *list) {
         kind = 0xA;
         msg = 0x1C;
     }
-    if (kind == 0xE && *(s32 *)((u8 *)self + 0x7C) == 0xE && ((s32 (*)(void *))RosterPlan_HasBenchFielder)(self) == 0) {
+    if (kind == 0xE && ((RosterPlan *)self)->unk7C == 0xE && ((s32 (*)(void *))RosterPlan_HasBenchFielder)(self) == 0) {
         kind = 0xB;
         msg = 0x1D;
     }
     if (kind == 0xE) kind = 0xB;
     ((void (*)(void *, s32))PlayerSearch_SetPositionFilter)(list, kind);
     ((void (*)(void *, void *))RosterPlan_AddCoveredKinds)(self, list);
-    if (msg == 0) msg = ((s32 (*)(void *, s32))TeamRanking_PickFielderNeed)((u8 *)self + 0x36A4, *(s32 *)((u8 *)self + 4));
+    if (msg == 0) msg = ((s32 (*)(void *, s32))TeamRanking_PickFielderNeed)((u8 *)self + 0x36A4, ((RosterPlan *)self)->unk4);
     return msg;
 }
 #pragma use_lmw_stmw reset
@@ -2521,7 +2571,7 @@ extern "C" s32 RosterPlan_FilterNeededPitchers(s32 *arg0, void *arg1) {
 #pragma cplusplus reset
 
 s32 RosterPlan_GetRotationSize(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x68);
+    return ((RosterPlan *)arg0)->unk68;
 }
 
 s32 fn_1_5B66B4(void *arg0) {
@@ -2550,7 +2600,7 @@ extern "C" s32 RosterPlan_PickFromList(void *self, void *src, s32 sort, u32 n_, 
         ((void (*)(void *, void *))PlayerScoreList_Add)(list, ((void *(*)(void *, u16, s32))PlayerScoreEntry_Init)(a, id, 0));
     }
     ((void (*)(void *, void *))PlayerRanking_SetPlayers)(src, list);
-    switch (((s32 (*)(s32))fn_1_5BEDF0)(((s32 (*)(s32))Season_GetClubId)(*(s32 *)((u8 *)self + 4)))) {
+    switch (((s32 (*)(s32))fn_1_5BEDF0)(((s32 (*)(s32))Season_GetClubId)(((RosterPlan *)self)->unk4))) {
     case 0:
         ((void (*)(void *, s32, s32))PlayerList_SortByKey)(src, 3, 1);
         n = ((s32 (*)(void *))PlayerRanking_GetRankedCount)(src) / 3;
@@ -2732,16 +2782,16 @@ void RosterPlan_InitLineupOrder(u8 *p) {
     memcpy(p + 0x18, ((u8 *)gLineupFillOrder), 0x20);
     memcpy(p + 0x38, ((u8 *)lbl_1_rodata_3C820), 0x20);
     if (Rand_TestPerMille(500) != 0) {
-        *(int *)(p + 0x1C) = 5;
-        *(int *)(p + 0x20) = 3;
-        *(int *)(p + 0x3C) = 5;
-        *(int *)(p + 0x40) = 3;
+        ((RosterPlan *)p)->unk1C = 5;
+        ((RosterPlan *)p)->unk20 = 3;
+        ((RosterPlan *)p)->unk3C = 5;
+        ((RosterPlan *)p)->unk40 = 3;
     }
     if (Rand_TestPerMille(500) != 0) {
-        *(int *)(p + 0x24) = 8;
-        *(int *)(p + 0x28) = 7;
-        *(int *)(p + 0x44) = 8;
-        *(int *)(p + 0x48) = 7;
+        ((RosterPlan *)p)->unk24 = 8;
+        ((RosterPlan *)p)->unk28 = 7;
+        ((RosterPlan *)p)->unk44 = 8;
+        ((RosterPlan *)p)->unk48 = 7;
     }
 }
 
@@ -2839,8 +2889,8 @@ int RoleTree_GetNextNode(int arg0) {
 void RoleMapIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
 
 void RoleTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((RoleTree *)arg0)->unk0 = 0;
+    ((RoleTree *)arg0)->unk4 = 0;
 }
 
 typedef struct RbN {
@@ -2916,7 +2966,7 @@ void *RoleTree_Clear(void *arg0) {
     if (tree->root != 0) {
         RoleTree_FreeNodes(tree, tree->root);
         tree->root = 0;
-        *(s32 *)((char *)arg0 + 4) = 0;
+        ((RoleTree *)arg0)->unk4 = 0;
     }
 }
 
@@ -3094,10 +3144,10 @@ void RoleTree_FreeNodes(void *arg0, void *arg1) {
 #pragma optimization_level 1
 void *RoleTree_InitNode(u16 *arg0, const u16 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     RoleTree_SetPair(arg0, arg1, arg2);
-    ((s32 *)arg0)[5] = arg3;
-    ((s32 *)arg0)[6] = arg4;
-    ((s32 *)arg0)[7] = arg5;
-    ((s32 *)arg0)[8] = arg6;
+    ((RoleTree *)arg0)->unk14 = arg3;
+    ((RoleTree *)arg0)->unk18 = arg4;
+    ((RoleTree *)arg0)->unk1C = arg5;
+    ((RoleTree *)arg0)->unk20 = arg6;
     return arg0;
 }
 #pragma optimization_level reset
@@ -3379,11 +3429,11 @@ extern "C" int ConditionPool_Clear(void *arg0) {
     if (p != 0) {
         p->vf0(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((ConditionPool *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((ConditionPool *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((ConditionPool *)arg0)->unk4 = 0;
+    ((ConditionPool *)arg0)->unk8 = 1;
+    ((ConditionPool *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -3396,12 +3446,12 @@ int ConditionPool_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((ConditionPool *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xC) = 0;
+    *(void **)((char *)((ConditionPool *)arg0)->unk18 + 4) = node;
+    ((ConditionPool *)arg0)->unk18 = node;
+    ((ConditionPool *)arg0)->unk8 += 1;
+    ((ConditionPool *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -3424,17 +3474,17 @@ extern "C" int ConditionPool_RemoveBlock(void *arg0) {
     if (n != 0) {
         n->vf0(1);
     }
-    *(s32 *)((char *)arg0 + 0xC) = 0x57F;
-    *(s32 *)((char *)arg0 + 8) -= 1;
+    ((ConditionPool *)arg0)->unkC = 0x57F;
+    ((ConditionPool *)arg0)->unk8 -= 1;
     return 1;
 }
 #pragma cplusplus reset
 
 extern u32 lbl_1_data_14F600[3];
 void *ConditionPool_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = lbl_1_data_14F600;
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((ConditionPool *)arg0)->vtable = lbl_1_data_14F600;
+    ((ConditionPool *)arg0)->unk8 = (s32)arg0;
+    ((ConditionPool *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 

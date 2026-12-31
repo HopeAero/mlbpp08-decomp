@@ -32,6 +32,7 @@
 #include "engine/gfx/camera.h"
 #include "game/anim/anim.h"
 #include "game/league/league_info_menus.h"
+#include "game/match/result_scene_data.h"
 extern void *InningBoard_Add(void *arg0, s32 arg1, f32 arg2, f32 arg3);
 
 static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
@@ -1194,17 +1195,17 @@ void ResultScene_Update(u8 *arg0) {
     s32 i;
     if (MatchLooks_IsMatchEndDone(((void *(*)(void))MatchLooks_Get)()) == 0) return;
     if (MatchLooks_IsSceneDone(((void *(*)(void))MatchLooks_Get)()) == 0) return;
-    if (arg0[0x1A2D] == 0) {
+    if (((ResultScene *)arg0)->unk1A2D == 0) {
         ResultScene_ShowHeroes(arg0);
         return;
     }
     p = arg0;
-    for (i = 0; i < *(s32 *)(arg0 + 0x1A28); i++) {
+    for (i = 0; i < ((ResultScene *)arg0)->unk1A28; i++) {
         DressedFieldModel_AdvanceMotion(*(u8 **)(p + 0x1A0C), 1, 1.0f);
         HeroModel_Update(*(void **)(p + 0x1A0C));
         p += 4;
     }
-    r = Scene_GetCamera(*(void **)(arg0 + 0x54), 0);
+    r = Scene_GetCamera(((ResultScene *)arg0)->unk54, 0);
     CameraDirector_UseCamera(Stadium_Get(), r);
 }
 
@@ -1271,11 +1272,11 @@ void ResultScene_Build(u8 *self)
         CAM32CD84(0x74) *= -1.0f;
         CAM32CD84(0x80) *= -1.0f;
     }
-    Math_CopyVec4_F118(*(u8 **)(self + 0x58) + 0x40, Math_SetVec4(a.v, CAM32CD84(0x74), CAM32CD84(0x7C), CAM32CD84(0x78)));
-    Math_CopyVec4_F118(*(u8 **)(self + 0x58) + 0x60, Math_SetVec4(b.v, CAM32CD84(0x80), CAM32CD84(0x88), CAM32CD84(0x84)));
-    Camera_SetFov(*(void **)(self + 0x58), 3.1415927f * CAM32CD84(0x6C) / 180.0f);
-    Camera_SetChanged(*(void **)(self + 0x58), 1);
-    CameraDirector_UseCamera(Stadium_Get(), *(void **)(self + 0x58));
+    Math_CopyVec4_F118((u8 *)((ResultScene *)self)->unk58 + 0x40, Math_SetVec4(a.v, CAM32CD84(0x74), CAM32CD84(0x7C), CAM32CD84(0x78)));
+    Math_CopyVec4_F118((u8 *)((ResultScene *)self)->unk58 + 0x60, Math_SetVec4(b.v, CAM32CD84(0x80), CAM32CD84(0x88), CAM32CD84(0x84)));
+    Camera_SetFov(((ResultScene *)self)->unk58, 3.1415927f * CAM32CD84(0x6C) / 180.0f);
+    Camera_SetChanged(((ResultScene *)self)->unk58, 1);
+    CameraDirector_UseCamera(Stadium_Get(), ((ResultScene *)self)->unk58);
     if (Stadium_Get() != 0) {
         u8 *g = (u8 *)gGameState;
         Ballpark_SetTimeOfDay(Stadium_Get(), (*(u32 *)(g + 0x14C) >> 19) & 3, g[0x12], gMatch);
@@ -1285,37 +1286,37 @@ void ResultScene_Build(u8 *self)
     Ballpark_SetFieldView(Stadium_Get(), 0);
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 0);
     ((MatchState *)gMatch)->unk5F = 1;
-    *(s32 *)(self + 0x1B14) = ((s32 (*)(void *))FeatBanner_New)(GameRoot_GetScreenLayer());
+    ((ResultScene *)self)->unk1B14 = ((s32 (*)(void *))FeatBanner_New)(GameRoot_GetScreenLayer());
     FeatBanner_Show();
     if (*(s32 *)(self + 0x1B10) == 0) {
         Screen_AttachNode(self + 0x1A30, GameRoot_GetScreenLayer());
-        *(void **)(self + 0x1B10) = ((void *(*)(void *, void *, f32, f32))InningBoard_Add)(self, self + 0x1A30, 49.0f, 16.0f);
-        fn_1_1B332C(*(void **)(self + 0x1B10), 0);
-        fn_1_A52D0(*(void **)(self + 0x1B10), 1);
+        ((ResultScene *)self)->unk1B10 = ((void *(*)(void *, void *, f32, f32))InningBoard_Add)(self, self + 0x1A30, 49.0f, 16.0f);
+        fn_1_1B332C(((ResultScene *)self)->unk1B10, 0);
+        fn_1_A52D0(((ResultScene *)self)->unk1B10, 1);
     }
     if (GL32CD84->side[0].a == 0xFF) {
-        *(s32 *)(self + 0x1A24) = 0;
-        *(u8 **)(self + 0x1B18) = GL32CD84->side[1].list;
-        *(s32 *)(self + 0x1A28) = 6;
-        *(s32 *)(self + 0x1B1C) = *(s32 *)(*(u8 **)(self + 0x1B18) + GL32CD84->side[1].b * 0x2C + 0x104);
+        ((ResultScene *)self)->unk1A24 = 0;
+        ((ResultScene *)self)->unk1B18 = GL32CD84->side[1].list;
+        ((ResultScene *)self)->unk1A28 = 6;
+        ((ResultScene *)self)->unk1B1C = *(s32 *)(((ResultScene *)self)->unk1B18 + GL32CD84->side[1].b * 0x2C + 0x104);
     } else if (GL32CD84->side[1].a == 0xFF) {
-        *(s32 *)(self + 0x1A24) = 0;
-        *(u8 **)(self + 0x1B18) = GL32CD84->side[0].list;
-        *(s32 *)(self + 0x1A28) = 6;
-        *(s32 *)(self + 0x1B1C) = *(s32 *)(*(u8 **)(self + 0x1B18) + GL32CD84->side[0].b * 0x2C + 0x104);
+        ((ResultScene *)self)->unk1A24 = 0;
+        ((ResultScene *)self)->unk1B18 = GL32CD84->side[0].list;
+        ((ResultScene *)self)->unk1A28 = 6;
+        ((ResultScene *)self)->unk1B1C = *(s32 *)(((ResultScene *)self)->unk1B18 + GL32CD84->side[0].b * 0x2C + 0x104);
     } else {
-        *(s32 *)(self + 0x1A24) = 1;
-        *(s32 *)(self + 0x1A28) = 4;
-        *(u8 **)(self + 0x1B18) = GL32CD84->side[0].list;
-        *(s32 *)(self + 0x1B1C) = *(s32 *)(GL32CD84->side[0].list + GL32CD84->side[0].b * 0x2C + 0x104);
+        ((ResultScene *)self)->unk1A24 = 1;
+        ((ResultScene *)self)->unk1A28 = 4;
+        ((ResultScene *)self)->unk1B18 = GL32CD84->side[0].list;
+        ((ResultScene *)self)->unk1B1C = *(s32 *)(GL32CD84->side[0].list + GL32CD84->side[0].b * 0x2C + 0x104);
         *(s32 *)(self + 0x1B20) = *(s32 *)(GL32CD84->side[1].list + GL32CD84->side[1].b * 0x2C + 0x104);
     }
     n = 0;
     if (ResultScene_NeedsLook(self, *(void **)(self + 0x1B1C))) {
         n = 1;
-        *(s32 *)(self + 0x1B24) = *(s32 *)(self + 0x1B1C);
+        ((ResultScene *)self)->unk1B24 = *(s32 *)(self + 0x1B1C);
     }
-    if (*(void **)(self + 0x1B20) != 0 && ResultScene_NeedsLook(self, *(void **)(self + 0x1B20))) {
+    if (((ResultScene *)self)->unk1B20 != 0 && ResultScene_NeedsLook(self, ((ResultScene *)self)->unk1B20)) {
         *(s32 *)(self + n * 4 + 0x1B24) = *(s32 *)(self + 0x1B1C);
         n++;
     }
@@ -1328,7 +1329,7 @@ void ResultScene_Build(u8 *self)
 s32 ResultScene_NeedsLook(u8 *arg0, void *arg1) {
     s32 i;
     for (i = 0; i < 40; i++) {
-        u8 *team = *(u8 **)(arg0 + 0x1B18);
+        u8 *team = ((ResultScene *)arg0)->unk1B18;
         if (*(void **)(team + ((Team3286AC *)team)->rec[i].idx * 0x2C + 0x104) == arg1 && (((Team3286AC *)team)->rec[i].used & 1) != 0) {
             return 1;
         }
@@ -1386,7 +1387,7 @@ s32 ResultScene_PickTeammate(u8 * arg0, s32 team_, s32 * flags_) {
     for (i = 0; i < 40; i++) {
         if (flags[i] == 0) {
             p = *(void **)(team + team[i * 6 + 8] * 0x2C + 0x104);
-            if (p != *(void **)(arg0 + 0x1B1C) && p != *(void **)(arg0 + 0x1B20)) {
+            if (p != *(void **)(arg0 + 0x1B1C) && p != ((ResultScene *)arg0)->unk1B20) {
                 flags[i] = 1;
                 break;
             }
@@ -1405,10 +1406,10 @@ extern "C" void ResultScene_PlaceSingleHero(u8 *arg0) {
     s32 work[10] = {0};
     u32 i;
 
-    (*(V32D594 **)(arg0 + 0x1A0C))->vf58(5, *(s32 *)(arg0 + 0x1B18), *(s32 *)(arg0 + 0x1B1C));
-    DressedFieldModel_SetClip(*(u8 **)(arg0 + 0x1A0C), 0x64A, ids.v[0]);
-    HeroModel_Update(*(void **)(arg0 + 0x1A0C));
-    HeroModel_SetKind(*(u8 **)(arg0 + 0x1A10), 1);
+    (*(V32D594 **)(arg0 + 0x1A0C))->vf58(5, *(s32 *)(arg0 + 0x1B18), ((ResultScene *)arg0)->unk1B1C);
+    DressedFieldModel_SetClip(((ResultScene *)arg0)->unk1A0C, 0x64A, ids.v[0]);
+    HeroModel_Update((void *)((ResultScene *)arg0)->unk1A0C);
+    HeroModel_SetKind(((ResultScene *)arg0)->unk1A10, 1);
     for (i = 1; i < 6; i++) {
         s32 value = ResultScene_PickTeammate(arg0, *(s32 *)(arg0 + 0x1B18), work);
         (*(V32D594 **)(arg0 + i * 4 + 0x1A0C))->vf58(5, *(s32 *)(arg0 + 0x1B18), value);
@@ -1435,13 +1436,13 @@ extern "C" void ResultScene_PlaceTwoHeroes(u8 *self)
     s32 team;
     u32 i;
 
-    (*(V32D594 **)(self + 0x1A0C))->vf58(5, *(s32 *)(gMatch + 0x1A070), *(s32 *)(self + 0x1B1C));
-    DressedFieldModel_SetClip(*(u8 **)(self + 0x1A0C), 0x64A, poses.v[0]);
-    HeroModel_SetKind(*(u8 **)(self + 0x1A0C), 2);
-    HeroModel_Update(*(void **)(self + 0x1A0C));
+    (*(V32D594 **)(self + 0x1A0C))->vf58(5, *(s32 *)(gMatch + 0x1A070), ((ResultScene *)self)->unk1B1C);
+    DressedFieldModel_SetClip(((ResultScene *)self)->unk1A0C, 0x64A, poses.v[0]);
+    HeroModel_SetKind(((ResultScene *)self)->unk1A0C, 2);
+    HeroModel_Update((void *)((ResultScene *)self)->unk1A0C);
     (*(V32D594 **)(self + 0x1A10))->vf58(5, *(s32 *)(gMatch + 0x1A080), *(s32 *)(self + 0x1B20));
-    DressedFieldModel_SetClip(*(u8 **)(self + 0x1A10), 0x64A, poses.v[1]);
-    HeroModel_Update(*(void **)(self + 0x1A10));
+    DressedFieldModel_SetClip(((ResultScene *)self)->unk1A10, 0x64A, poses.v[1]);
+    HeroModel_Update((void *)((ResultScene *)self)->unk1A10);
     ((u8 *)used)[((MatchState *)gMatch)->unk1A085] = 1;
     team = *(s32 *)(gMatch + 0x1A070);
     for (i = 2; i < 4; i++) {

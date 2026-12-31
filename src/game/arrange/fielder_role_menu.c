@@ -30,6 +30,28 @@
 #include "game/success/success_game_over.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+
+/* Fielder Role Menu: 0xFF40 bytes. */
+typedef struct FielderRoleMenu {
+    u8 pad0[0x2938];
+    /* 2938 */ s32 unk2938;
+    u8 pad293C[0x6F4];
+    /* 3030 */ s32 unk3030;
+    u8 pad3034[0x90];
+    /* 30C4 */ void *unk30C4;
+    u8 pad30C8[0x108];
+    /* 31D0 */ s16 unk31D0;
+    u8 pad31D2[0xCD6E];
+} FielderRoleMenu;
+
+/* Role Menu: 0x29E0 bytes. */
+typedef struct RoleMenu {
+    u8 pad0[0x2938];
+    /* 2938 */ void *cursorFrame;
+    u8 pad293C[0x6C];
+    /* 29A8 */ void *helpBox;
+    u8 pad29AC[0x34];
+} RoleMenu;
 void RoleMenu_DrawCursor(void *);
 void PlayerCard_SetPlayer(void *, void *);
 void PlayerCard_SetInjury(void *, void *);
@@ -546,7 +568,7 @@ extern "C" void FielderRoleMenu_Build(u8 *self) {
         }
         ent += 0xe4;
     }
-    *(s16 *)(self + 0x31d0) = cnt;
+    ((FielderRoleMenu *)self)->unk31D0 = cnt;
     ListCursor_SetOrientation(self + 0x2944, 1);
     fn_1_8216C(self + 0x2944, 0);
     ListCursor_SetCount(self + 0x2944, 2);
@@ -556,7 +578,7 @@ extern "C" void FielderRoleMenu_Build(u8 *self) {
     ListCursor_SetIndex(self + 0x2944, 0);
     ListCursor_SetOrientation(self + 0x29b0, 1);
     fn_1_8216C(self + 0x29b0, 0);
-    ListCursor_SetCount(self + 0x29b0, *(s16 *)(self + 0x31d0) * 4);
+    ListCursor_SetCount(self + 0x29b0, ((FielderRoleMenu *)self)->unk31D0 * 4);
     ListCursor_SetColumns(self + 0x29b0, 4);
     ListCursor_SetVisibleColumns(self + 0x29b0, 4);
     ListCursor_SetVisibleRows(self + 0x29b0, 0xc);
@@ -564,7 +586,7 @@ extern "C" void FielderRoleMenu_Build(u8 *self) {
         ListCursor_SetScrollByLine(self + 0x29b0, 1);
     }
     ListCursor_SetIndex(self + 0x29b0, 0);
-    *(s32 *)(self + 0x2938) = 0;
+    ((FielderRoleMenu *)self)->unk2938 = 0;
     v->vDC();
     Screen_SetState(self, 5);
 }
@@ -1068,7 +1090,7 @@ void Player_SetTraits(void *arg0, void *arg1);
 void FielderRoleMenu_KeepRoles(void *arg0) {
     u8 sp8[0x14];
     s32 i;
-    for (i = 0; i < M2C_FIELD(arg0, s16 *, 0x31D0); i++) {
+    for (i = 0; i < ((FielderRoleMenu *)arg0)->unk31D0; i++) {
         Traits_Copy(sp8, (char *)arg0 + 0xFC10 + i * 0x14);
         Player_SetTraits(*(void **)((char *)arg0 + i * 4 + 0x31D4), sp8);
         Traits_Destroy((int)sp8, -1);
@@ -1084,7 +1106,7 @@ void Player_SetTraits(void *arg0, void *arg1) {
 void FielderRoleMenu_LoadRoles(void *arg0) {
     u8 sp8[0x14];
     s32 i;
-    for (i = 0; i < M2C_FIELD(arg0, s16 *, 0x31D0); i++) {
+    for (i = 0; i < ((FielderRoleMenu *)arg0)->unk31D0; i++) {
         Traits_CopyFromPlayer(sp8, *(void **)((char *)arg0 + i * 4 + 0x31D4));
         Traits_Assign((s32)((char *)arg0 + 0xFC10 + i * 0x14), sp8);
         Traits_Destroy((int)sp8, -1);
@@ -1127,7 +1149,7 @@ extern "C" void FielderRoleMenu_StartScroll(u8 *arg0) {
 /* Changes the help line for the option or the column under the cursor. */
 void FielderRoleMenu_DrawHelp(void *arg0) {
     s32 idx;
-    if (M2C_FIELD(arg0, s32 *, 0x2938) == 0) {
+    if (((FielderRoleMenu *)arg0)->unk2938 == 0) {
         Picture_Load((char *)arg0 + 0x2C50, 0x9D4, helpPictures[ListCursor_GetIndex((char *)arg0 + 0x2944)]);
     } else {
         idx = ListCursor_GetColumn((char *)arg0 + 0x29B0) + 2;
@@ -1163,35 +1185,35 @@ extern "C" void FielderRoleMenu_DrawCursor(u8 *self) {
     }
     if (ListCursor_GetCount(self + 0x29b0) > 0x30) {
         
-        ScrollBar_SetPosition((void *)(*(s32 *)(self + 0x3030)), ListCursor_GetFirstRow(self + 0x29b0) + ListCursor_GetVisibleRows(self + 0x29b0) - 1, 0);
+        ScrollBar_SetPosition((void *)(((FielderRoleMenu *)self)->unk3030), ListCursor_GetFirstRow(self + 0x29b0) + ListCursor_GetVisibleRows(self + 0x29b0) - 1, 0);
     }
     if (s->sel == 1) {
         s32 n = ListCursor_GetRow(self + 0x29b0);
         s32 extra;
-        PlayerCard_SetPlayer(*(void **)(self + 0x30c4), ((void **)(self + 0x31d4))[ListCursor_GetRow(self + 0x29b0)]);
-        PlayerCard_SetVisible(*(void **)(self + 0x30c4), 1);
-        PlayerCard_SetInputLocked(*(void **)(self + 0x30c4), 0);
+        PlayerCard_SetPlayer(((FielderRoleMenu *)self)->unk30C4, ((void **)(self + 0x31d4))[ListCursor_GetRow(self + 0x29b0)]);
+        PlayerCard_SetVisible(((FielderRoleMenu *)self)->unk30C4, 1);
+        PlayerCard_SetInputLocked(((FielderRoleMenu *)self)->unk30C4, 0);
         extra = 0;
         if (Match_IsLeagueMode() || Match_IsSeasonMode() || Match_IsLifeMode()) {
             if (Player_GetConditionData(((u16 *)(self + 0x3314))[n])) extra = ((int (*)(void))Condition_GetInjury)();
         }
         if (Match_IsSeasonMode()) {
             int m = Contract_GetYearsWithTeam((void *)(((u16 *)(self + 0x3314))[n]));
-            SeasonPlayerCard_SetPlayer(*(void **)(self + 0x30c4), ((void **)(self + 0x31d4))[n]);
-            PlayerCard_SetFilled(*(void **)(self + 0x30c4), 1);
-            PlayerCard_SetVisible(*(void **)(self + 0x30c4), 1);
+            SeasonPlayerCard_SetPlayer(((FielderRoleMenu *)self)->unk30C4, ((void **)(self + 0x31d4))[n]);
+            PlayerCard_SetFilled(((FielderRoleMenu *)self)->unk30C4, 1);
+            PlayerCard_SetVisible(((FielderRoleMenu *)self)->unk30C4, 1);
             PlayerSheet_ShowPlayerWithYears(fn_1_E4E08(self), ((void **)(self + 0x31d4))[n], m);
         } else {
-            PlayerCard_SetPlayer(*(void **)(self + 0x30c4), ((void **)(self + 0x31d4))[n]);
-            PlayerCard_SetFilled(*(void **)(self + 0x30c4), 1);
-            PlayerCard_SetVisible(*(void **)(self + 0x30c4), 1);
+            PlayerCard_SetPlayer(((FielderRoleMenu *)self)->unk30C4, ((void **)(self + 0x31d4))[n]);
+            PlayerCard_SetFilled(((FielderRoleMenu *)self)->unk30C4, 1);
+            PlayerCard_SetVisible(((FielderRoleMenu *)self)->unk30C4, 1);
             PlayerSheet_ShowPlayer(fn_1_E4E08(self), ((void **)(self + 0x31d4))[n]);
         }
-        PlayerCard_SetInjury(*(void **)(self + 0x30c4), (void *)((u8)extra));
+        PlayerCard_SetInjury(((FielderRoleMenu *)self)->unk30C4, (void *)((u8)extra));
         PlayerSheet_SetInjury(fn_1_E4E08(self), extra);
     } else {
-        PlayerCard_SetVisible(*(void **)(self + 0x30c4), 0);
-        PlayerCard_SetInputLocked(*(void **)(self + 0x30c4), 1);
+        PlayerCard_SetVisible(((FielderRoleMenu *)self)->unk30C4, 0);
+        PlayerCard_SetInputLocked(((FielderRoleMenu *)self)->unk30C4, 1);
     }
 }
 #pragma fp_contract reset
@@ -1415,10 +1437,10 @@ extern "C" void RoleMenu_BuildParts(void *arg0) {
     }
     Screen_AddPictureGroup(arg0, 0x956, res[1], 0xB);
     RoleMenu_BuildHelp(arg0);
-    M2C_FIELD(arg0, void **, 0x2938) = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xB), 6);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0x2938), 0);
+    ((RoleMenu *)arg0)->cursorFrame = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xB), 6);
+    Pane_SetRoot(((RoleMenu *)arg0)->cursorFrame, 0);
     M2C_FIELD(arg0, Obj2 **, 0x2938)->vf10(0);
-    CursorFrame_SetSize(M2C_FIELD(arg0, void **, 0x2938), 147.0f, 214.0f);
+    CursorFrame_SetSize(((RoleMenu *)arg0)->cursorFrame, 147.0f, 214.0f);
     ids[0] = res[2];
     ids[1] = res[3];
     ids[2] = res[4];
@@ -1451,7 +1473,7 @@ extern "C" void RoleMenu_DrawCursor(void *arg0) {
     M2C_FIELD(arg0, VObj1A558Sub **, 0x2938)->vf10(1);
     idx = ListCursor_GetIndex((char *)arg0 + 0x293C);
     Math_CopyVec4_F118(pos, (char *)arg0 + idx * 16 + 0x29B0);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x2938), pos[0], pos[1]);
+    Pane_SetPosXY(((RoleMenu *)arg0)->cursorFrame, pos[0], pos[1]);
     RoleMenu_DrawHelp(arg0, idx);
 }
 #pragma cplusplus reset
@@ -1463,17 +1485,17 @@ void RoleMenu_BuildHelp(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x956, lbl_1_data_234C[0]);
-    M2C_FIELD(arg0, void **, 0x29A8) = HelpBox_New(Screen_GetLayer(arg0, 4), 0x100, 0x30);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0x29A8), 0);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x29A8), pos[0], pos[1]);
-    HelpBox_SetLines(M2C_FIELD(arg0, void **, 0x29A8), 1);
+    ((RoleMenu *)arg0)->helpBox = HelpBox_New(Screen_GetLayer(arg0, 4), 0x100, 0x30);
+    Pane_SetRoot(((RoleMenu *)arg0)->helpBox, 0);
+    Pane_SetPosXY(((RoleMenu *)arg0)->helpBox, pos[0], pos[1]);
+    HelpBox_SetLines(((RoleMenu *)arg0)->helpBox, 1);
 }
 
 __declspec(section ".rodata") static Rod4B4 lbl_1_rodata_4B4 = { { 37, 38, 39 } };
 /* Changes the text that explains the chosen option. */
 void RoleMenu_DrawHelp(void *arg0, s32 arg1) {
     Rod4B4 s = lbl_1_rodata_4B4;
-    HelpBox_SetText(M2C_FIELD(arg0, void **, 0x29A8), (void *)Arrange_GetHelpText(s.v[arg1]));
+    HelpBox_SetText(((RoleMenu *)arg0)->helpBox, (void *)Arrange_GetHelpText(s.v[arg1]));
 }
 
 void * lbl_1_data_2230[66] = {

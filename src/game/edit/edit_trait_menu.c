@@ -33,6 +33,12 @@
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/sound/voice_team_menu.h"
 
+/* Edit Voice Menu: 0x2940 bytes. */
+typedef struct EditVoiceMenu {
+    /* 0000 */ u32 unk0;
+    u8 pad4[0x293C];
+} EditVoiceMenu;
+
 #pragma cplusplus on
 extern "C" {
 }
@@ -1553,7 +1559,7 @@ extern void *lbl_1_data_143758[];
 /* Prepares the voice screen of the player editor. */
 void* EditVoiceMenu_Create(void* arg0) {
     MenuScreen_Create(arg0);
-    M2C_FIELD(arg0, u32*, 0) = (u32)((u8 *)lbl_1_data_143758);
+    ((EditVoiceMenu *)arg0)->unk0 = (u32)((u8 *)lbl_1_data_143758);
     return arg0;
 }
 

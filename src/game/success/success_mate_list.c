@@ -18,6 +18,24 @@
 #include "engine/file/surf_builder.h"
 #include "game/success/success_window.h"
 
+/* Success Mate List: 0x160 bytes. */
+typedef struct SuccessMateList {
+    u8 pad0[0x3C];
+    /* 03C */ void *unk3C;
+    u8 pad40[0xF0];
+    /* 130 */ void *unk130;
+    /* 134 */ void *unk134;
+    /* 138 */ void *unk138;
+    /* 13C */ void *unk13C;
+    /* 140 */ s32 unk140;
+    /* 144 */ s32 unk144;
+    /* 148 */ s32 unk148;
+    u8 pad14C[0x8];
+    /* 154 */ s32 unk154;
+    /* 158 */ s32 unk158;
+    u8 pad15C[0x4];
+} SuccessMateList;
+
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
 typedef void (*VF214AF8_0)(void *);
@@ -79,7 +97,7 @@ void *SuccessMateList_Create(void *arg0, s32 arg1) {
 
 /* Sets the step the list of team mates is in. */
 void SuccessMateList_SetState(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0x158) = arg1;
+    ((SuccessMateList *)arg0)->unk158 = arg1;
 }
 
 extern void SuccessMateList_Init(void *);
@@ -130,7 +148,7 @@ int SuccessMateList_IsScrollDone(void *arg0);
 #pragma dont_inline on
 /* Runs the list of team mates through its steps. */
 void SuccessMateList_Update(void *arg0) {
-    switch (*(s32 *)((u8 *)arg0 + 0x158)) {
+    switch (((SuccessMateList *)arg0)->unk158) {
     case 1:
         if (fn_1_1F46B8()) {
             SuccessMateList_SetState(arg0, 2);
@@ -272,11 +290,11 @@ void *SuccessMateList_CreateArrow(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
 #pragma use_lmw_stmw reset
 /* Shows the arrows of the list, if there are any. */
 s32 SuccessMateList_ShowArrows(u8 *arg0) {
-    if (*(void **)(arg0 + 0x130) != 0) {
-        BlinkPicture_Show(*(void **)(arg0 + 0x130));
+    if (((SuccessMateList *)arg0)->unk130 != 0) {
+        BlinkPicture_Show(((SuccessMateList *)arg0)->unk130);
     }
-    if (*(void **)(arg0 + 0x134) != 0) {
-        BlinkPicture_Show(*(void **)(arg0 + 0x134));
+    if (((SuccessMateList *)arg0)->unk134 != 0) {
+        BlinkPicture_Show(((SuccessMateList *)arg0)->unk134);
     }
     return 1;
 }
@@ -285,11 +303,11 @@ s32 SuccessMateList_ShowArrows(u8 *arg0) {
 void SuccessMateList_Scroll(u8 *arg0, s32 arg1) {
     extern void SuccessMateList_StartScroll(void *, s32);
     extern void SuccessMateList_UpdateScrollBar(void *);
-    if (*(s32 *)(arg0 + 0x158) == 5) {
-        if (arg1 == -1 && *(s32 *)(arg0 + 0x148) > 0) {
+    if (((SuccessMateList *)arg0)->unk158 == 5) {
+        if (arg1 == -1 && ((SuccessMateList *)arg0)->unk148 > 0) {
             SuccessMateList_StartScroll(arg0, 0);
             Sound_Post(0x1000);
-        } else if (arg1 == 1 && *(s32 *)(arg0 + 0x148) + 4 < *(s32 *)(arg0 + 0x144)) {
+        } else if (arg1 == 1 && ((SuccessMateList *)arg0)->unk148 + 4 < ((SuccessMateList *)arg0)->unk144) {
             SuccessMateList_StartScroll(arg0, 1);
             Sound_Post(0x1000);
         }
@@ -302,12 +320,12 @@ void SuccessMateList_NextPage(u8 *arg0) {
     extern void SuccessMateList_Sort(void *, s32);
     extern void SuccessMateList_Refresh(void *);
     Sound_Post(0x1004);
-    *(s32 *)(arg0 + 0x140) += 1;
-    if (*(s32 *)(arg0 + 0x140) > 3) {
-        *(s32 *)(arg0 + 0x140) = 0;
+    ((SuccessMateList *)arg0)->unk140 += 1;
+    if (((SuccessMateList *)arg0)->unk140 > 3) {
+        ((SuccessMateList *)arg0)->unk140 = 0;
     }
-    *(s32 *)(arg0 + 0x148) = 0;
-    SuccessMateList_Sort(arg0, *(s32 *)(arg0 + 0x140) == 2);
+    ((SuccessMateList *)arg0)->unk148 = 0;
+    SuccessMateList_Sort(arg0, ((SuccessMateList *)arg0)->unk140 == 2);
     SuccessMateList_Refresh(arg0);
 }
 
@@ -316,11 +334,11 @@ void SuccessMateList_PreviousPage(u8 *arg0) {
     extern void SuccessMateList_Sort(void *, s32);
     extern void SuccessMateList_Refresh(void *);
     Sound_Post(0x1004);
-    if ((*(s32 *)(arg0 + 0x140) -= 1) < 0) {
-        *(s32 *)(arg0 + 0x140) = 3;
+    if ((((SuccessMateList *)arg0)->unk140 -= 1) < 0) {
+        ((SuccessMateList *)arg0)->unk140 = 3;
     }
-    *(s32 *)(arg0 + 0x148) = 0;
-    SuccessMateList_Sort(arg0, *(s32 *)(arg0 + 0x140) == 2);
+    ((SuccessMateList *)arg0)->unk148 = 0;
+    SuccessMateList_Sort(arg0, ((SuccessMateList *)arg0)->unk140 == 2);
     SuccessMateList_Refresh(arg0);
 }
 
@@ -664,14 +682,14 @@ extern "C" void SuccessMateList_Sort(void *arg0, s32 arg1) {
 void SuccessMateList_ForgetChild(void *arg0, void *arg1) {
     void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0x138)) {
-            *(void **)((u8 *)arg0 + 0x138) = 0;
-        } else if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0x13C)) {
-            *(void **)((u8 *)arg0 + 0x13C) = 0;
-        } else if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0x130)) {
-            *(void **)((u8 *)arg0 + 0x130) = 0;
-        } else if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0x134)) {
-            *(void **)((u8 *)arg0 + 0x134) = 0;
+        if (((void *(*)(void))Task_GetCaller)() == ((SuccessMateList *)arg0)->unk138) {
+            ((SuccessMateList *)arg0)->unk138 = 0;
+        } else if (((void *(*)(void))Task_GetCaller)() == ((SuccessMateList *)arg0)->unk13C) {
+            ((SuccessMateList *)arg0)->unk13C = 0;
+        } else if (((void *(*)(void))Task_GetCaller)() == ((SuccessMateList *)arg0)->unk130) {
+            ((SuccessMateList *)arg0)->unk130 = 0;
+        } else if (((void *(*)(void))Task_GetCaller)() == ((SuccessMateList *)arg0)->unk134) {
+            ((SuccessMateList *)arg0)->unk134 = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -708,12 +726,12 @@ public:
 };
 /* Places the whole list sideways, once it is ready. */
 extern "C" s32 SuccessMateList_SetX(u8 *arg0, s32 arg1) {
-    if (*(s32 *)(arg0 + 0x158) != 5) {
-        *(s32 *)(arg0 + 0x154) = arg1;
+    if (((SuccessMateList *)arg0)->unk158 != 5) {
+        ((SuccessMateList *)arg0)->unk154 = arg1;
         return 0;
     }
-    *(s32 *)(arg0 + 0x154) = arg1;
-    Pane_SetX(*(void **)(arg0 + 0x3C), (f32)arg1);
+    ((SuccessMateList *)arg0)->unk154 = arg1;
+    Pane_SetX(((SuccessMateList *)arg0)->unk3C, (f32)arg1);
     (*(V1F5838 **)(arg0 + 0x3C))->vf10(1);
     return 1;
 }

@@ -29,6 +29,21 @@
 #include "engine/math/buttons.h"
 #include "game/edit/looks_editor.h"
 #include "game/roster/player_table.h"
+
+/* Data Menu: 0x5C20 bytes. */
+typedef struct DataMenu {
+    u8 pad0[0x5AEC];
+    /* 5AEC */ s32 unk5AEC;
+    u8 pad5AF0[0xC8];
+    /* 5BB8 */ void *unk5BB8;
+    u8 pad5BBC[0x4];
+    /* 5BC0 */ u32 unk5BC0;
+    u8 pad5BC4[0x2C];
+    /* 5BF0 */ s16 unk5BF0;
+    u8 pad5BF2[0x8];
+    /* 5BFA */ s16 unk5BFA;
+    u8 pad5BFC[0x24];
+} DataMenu;
 typedef struct { u8 pad[0x38]; u16 v[16]; } S2C7204;
 
 typedef struct VDelObj2C4F78 VDelObj2C4F78;
@@ -199,7 +214,7 @@ void *DataMenu_GetItemHelp(u8 *arg0, u16 arg1) {
     case 1:
         return DataMenu_GetText(0x37);
     case 2:
-        if (*(u16 *)(arg0 + 0x5BF0) != 0) {
+        if ((u16)((DataMenu *)arg0)->unk5BF0 != 0) {
             return DataMenu_GetText(0x14);
         }
         return DataMenu_GetText(0x22);
@@ -517,7 +532,7 @@ extern u8 *gMatch;
 /* Updates the active animation or input state of the My Data menu screen. */
 void DataMenu_Update(void *arg0) {
     Screen_Update(arg0);
-    switch (M2C_FIELD(arg0, s32 *, 0x5AEC)) {
+    switch (((DataMenu *)arg0)->unk5AEC) {
     case 0:
         DataMenu_UpdateInput(arg0);
         break;
@@ -880,17 +895,17 @@ extern "C" void DataMenu_RefreshCursor(void *self_) {
 /* Waits for a save check to finish and refreshes custom player availability in the My Data menu. */
 void DataMenu_WaitSaveCheck(void *arg0) {
     s32 i;
-    if (SavePort_IsBusy(M2C_FIELD(arg0, void **, 0x5BB8)) == 0) {
-        M2C_FIELD(arg0, u32 *, 0x5BC0) &= ~0x100;
+    if (SavePort_IsBusy(((DataMenu *)arg0)->unk5BB8) == 0) {
+        ((DataMenu *)arg0)->unk5BC0 &= ~0x100;
         for (i = 0; i < 200; i++) {
             if (Player_IsValidSaved(gMatch + 0xECD0 + i * 0xE4)) {
-                M2C_FIELD(arg0, u32 *, 0x5BC0) |= 0x100;
-                M2C_FIELD(arg0, s16 *, 0x5BF0) = 1;
-                M2C_FIELD(arg0, s16 *, 0x5BFA) = 1;
+                ((DataMenu *)arg0)->unk5BC0 |= 0x100;
+                ((DataMenu *)arg0)->unk5BF0 = 1;
+                ((DataMenu *)arg0)->unk5BFA = 1;
                 break;
             }
         }
-        M2C_FIELD(arg0, s32 *, 0x5AEC) = 0;
+        ((DataMenu *)arg0)->unk5AEC = 0;
     }
 }
 #pragma optimize_for_size on

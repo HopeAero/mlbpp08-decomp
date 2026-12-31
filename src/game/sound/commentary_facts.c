@@ -11,6 +11,7 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/match/hud/line_score.h"
 #include "game/quick_play/mini_match_pitch.h"
+#include "game/sound/commentary_data.h"
 /* voice line of each name: with and without the pause */
 const u32 voiceLinesA[298] = {
     0x0, 0x682A, 0x682B, 0x682C, 0x682D, 0x682E, 0x682F, 0x6830, 0x6831, 0x6832, 0x6833, 0x6834,
@@ -1480,11 +1481,11 @@ L:
 #pragma dont_inline reset
 
 void Commentary_SetBigMoment(u8 *arg0) {
-    arg0[0x35] = 1;
+    ((Commentary *)arg0)->unk35 = 1;
 }
 
 void Commentary_ClearBigMoment(u8 *arg0) {
-    arg0[0x35] = 0;
+    ((Commentary *)arg0)->unk35 = 0;
 }
 
 u8 Commentary_GetPitchZone(void) {

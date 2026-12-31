@@ -10,6 +10,14 @@
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
 
+/* Life Children Box: 0x750 bytes. */
+typedef struct LifeChildrenBox {
+    u8 pad0[0x140];
+    /* 140 */ void *unk140;
+    /* 144 */ void *unk144;
+    u8 pad148[0x608];
+} LifeChildrenBox;
+
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_13B26C[];
 void *LifeChildrenBox_Create(u8 *arg0);
@@ -178,16 +186,16 @@ extern "C" void LifeChildrenBox_BuildPanels(void *arg0) {
     Layout_LoadPoint(c, sBase47E5F8, sPos1_47E7F4[0]);
     Layout_LoadPoint(d, sBase47E5F8, sPos1_47E7F4[1]);
     obj = Screen_CreatePanel(arg0, 0);
-    M2C_FIELD(arg0, void **, 0x140) = obj;
+    ((LifeChildrenBox *)arg0)->unk140 = obj;
     Pane_SetRoot(obj, 0);
     M2C_FIELD(arg0, VObj47E7F4 **, 0x140)->vf3C(b[0] - a[0], b[1] - a[1]);
-    Pane_SetPos(M2C_FIELD(arg0, void **, 0x140), a);
+    Pane_SetPos(((LifeChildrenBox *)arg0)->unk140, a);
     M2C_FIELD(arg0, VObj47E7F4 **, 0x140)->vf10(1);
     obj = Screen_CreatePanel(arg0, 1);
-    M2C_FIELD(arg0, void **, 0x144) = obj;
+    ((LifeChildrenBox *)arg0)->unk144 = obj;
     Pane_SetRoot(obj, 0);
     M2C_FIELD(arg0, VObj47E7F4 **, 0x144)->vf3C(d[0] - c[0], d[1] - c[1]);
-    Pane_SetPos(M2C_FIELD(arg0, void **, 0x144), c);
+    Pane_SetPos(((LifeChildrenBox *)arg0)->unk144, c);
     M2C_FIELD(arg0, VObj47E7F4 **, 0x144)->vf10(1);
 }
 #pragma cplusplus reset

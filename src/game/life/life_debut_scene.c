@@ -35,6 +35,32 @@
 #include "game/life/life_school_panel.h"
 #include "game/season/player_generator.h"
 #include "game/stadium/ballpark.h"
+#include "game/life/life_item_list_data.h"
+
+/* Life Debut Scene: 0x1BC0 bytes. */
+typedef struct LifeDebutScene {
+    u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    u8 pad3C[0xC];
+    /* 0048 */ s32 unk48;
+    u8 pad4C[0x8];
+    /* 0054 */ void *unk54;
+    u8 pad58[0x19AC];
+    /* 1A04 */ void *unk1A04;
+    u8 pad1A08[0x44];
+    /* 1A4C */ u8 unk1A4C;
+    u8 pad1A4D[0x43];
+    /* 1A90 */ void *unk1A90;
+    /* 1A94 */ s32 unk1A94;
+    u8 pad1A98[0x4];
+    /* 1A9C */ s32 unk1A9C;
+    u8 pad1AA0[0x100];
+    /* 1BA0 */ s32 unk1BA0;
+    /* 1BA4 */ s32 unk1BA4;
+    u8 pad1BA8[0x8];
+    /* 1BB0 */ u8 unk1BB0;
+    u8 pad1BB1[0xF];
+} LifeDebutScene;
 s32 FieldScene_CreateNodes(void *, s32);
 #include "pair.h"
 typedef struct { u16 id; u8 pad[0xA]; s32 val; u8 pad2[0x1C]; } Ent4C;
@@ -770,8 +796,8 @@ extern "C" int LifeItemList_DropBlock(void *arg0) {
     if (node != 0) {
         node->vf08(1);
     }
-    M2C_FIELD(arg0, s32 *, 0xc) = 0x3f;
-    M2C_FIELD(arg0, s32 *, 8) -= 1;
+    ((LifeItemList *)arg0)->unkC = 0x3f;
+    ((LifeItemList *)arg0)->unk8 -= 1;
     return 1;
 }
 #pragma cplusplus reset
@@ -817,8 +843,8 @@ extern void FileList_AddFile(void *, s32);
 /* Deletes the scene of the first match in the Majors. */
 void LifeDebutScene_Destroy(u8 *arg0) {
     FieldScene_Release(arg0);
-    if (*(void **)(arg0 + 0x1A90) != 0) {
-        SceneMan_Destroy(*(void **)(arg0 + 0x1A90), 1);
+    if (((LifeDebutScene *)arg0)->unk1A90 != 0) {
+        SceneMan_Destroy(((LifeDebutScene *)arg0)->unk1A90, 1);
         *(s32 *)(arg0 + 0x1A90) = 0;
     }
     gLifeDebutScene[0] = 0;
@@ -846,7 +872,7 @@ void LifeDebutScene_WaitFiles(u8 *arg0) {
     int i;
     MatchLooks_Get();
     if (MatchLooks_IsAllDone() != 0 && MatchLooks_IsSceneDone(MatchLooks_Get()) != 0) {
-        if (*(s32 *)(arg0 + 0x1A94) == 0) {
+        if (((LifeDebutScene *)arg0)->unk1A94 == 0) {
             e = 0;
             s = (Tbl4C4188 *)(gMatch + 0x6D8);
             if (Match_IsLifeMode() != 0) {
@@ -857,14 +883,14 @@ void LifeDebutScene_WaitFiles(u8 *arg0) {
                         break;
                     }
                 }
-                *(s32 *)(arg0 + 0x1A94) = e->val;
+                ((LifeDebutScene *)arg0)->unk1A94 = e->val;
             } else {
-                *(s32 *)(arg0 + 0x1A94) = *(s32 *)(gMatch + 0x20000 - 0x6078);
+                ((LifeDebutScene *)arg0)->unk1A94 = *(s32 *)(gMatch + 0x20000 - 0x6078);
             }
             MatchLooks_StartForScene(MatchLooks_Get(), arg0 + 0x1A94, (u8 *)s, 0, 0);
         }
-        if (FileList_IsLoading(*(void **)(arg0 + 0x1A04)) == 0) {
-            *(s32 *)(arg0 + 0x38) = 3;
+        if (FileList_IsLoading(((LifeDebutScene *)arg0)->unk1A04) == 0) {
+            ((LifeDebutScene *)arg0)->unk38 = 3;
         }
     }
 }
@@ -915,22 +941,22 @@ void LifeDebutScene_Start(u8 *self) {
     Ballpark_SetFieldView(gStadium, 0);
     Stadium_ShowOutside(Ballpark_GetStadium());
     RecordedCamera_Load(self + 0x1A10, 0xFD6, 0x40011324);
-    ModelSet_Init(self + 0x70, *(s32 *)(self + 0x48), 0);
+    ModelSet_Init(self + 0x70, ((LifeDebutScene *)self)->unk48, 0);
     p = Memory_New(0x70);
     if (p != 0) p = SceneMan_Create(p);
-    *(void **)(self + 0x1A90) = p;
-    SceneMan_CreateModel(*(void **)(self + 0x1A90), self + 0x70, 1);
-    SceneMan_SetVisible(*(void **)(self + 0x1A90), 1);
-    SceneMan_Dress(*(void **)(self + 0x1A90), 5, team, *(s32 *)(self + 0x1A94));
-    Model_SetGloveShape(*(void **)(*(u8 **)(self + 0x1A90) + 0x18), 0);
-    *(u8 *)(*(u8 **)(self + 0x1A90) + 0x60) = 0;
-    SceneMan_StartClip(*(void **)(self + 0x1A90), 0xFD6, 0x40000024, 0);
-    *(s32 *)(self + 0x1BA4) = 0;
+    ((LifeDebutScene *)self)->unk1A90 = p;
+    SceneMan_CreateModel(((LifeDebutScene *)self)->unk1A90, self + 0x70, 1);
+    SceneMan_SetVisible(((LifeDebutScene *)self)->unk1A90, 1);
+    SceneMan_Dress(((LifeDebutScene *)self)->unk1A90, 5, team, ((LifeDebutScene *)self)->unk1A94);
+    Model_SetGloveShape(*(void **)((u8 *)((LifeDebutScene *)self)->unk1A90 + 0x18), 0);
+    *(u8 *)((u8 *)((LifeDebutScene *)self)->unk1A90 + 0x60) = 0;
+    SceneMan_StartClip(((LifeDebutScene *)self)->unk1A90, 0xFD6, 0x40000024, 0);
+    ((LifeDebutScene *)self)->unk1BA4 = 0;
     r = Ballpark_GetDugoutSpot(gStadium, 0);
     if (r.v < 0.0f) {
-        *(u8 *)(self + 0x1BB0) = 1;
-        *(u8 *)(self + 0x1A4C) = 1;
-        fn_1_319FE8(*(void **)(*(u8 **)(self + 0x1A90) + 0x18), 1);
+        ((LifeDebutScene *)self)->unk1BB0 = 1;
+        ((LifeDebutScene *)self)->unk1A4C = 1;
+        fn_1_319FE8(*(void **)((u8 *)((LifeDebutScene *)self)->unk1A90 + 0x18), 1);
     }
         Fade_UncoverFrom(0x1E, 0, 0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x3C2D);
@@ -962,32 +988,32 @@ void LifeDebutScene_Update(u8 *self)
     s32 done;
     void *player;
 
-    if (*(s32 *)(self + 0x38) != 5) {
+    if (((LifeDebutScene *)self)->unk38 != 5) {
         return;
     }
     done = 0;
     FieldScene_Update(self);
     if (RecordedCamera_Advance(self + 0x1A10) == 0) {
-        if (*(s32 *)(self + 0x1BA0) >= 6) {
+        if (((LifeDebutScene *)self)->unk1BA0 >= 6) {
             done = 1;
         } else {
-            RecordedCamera_Start(self + 0x1A10, ++*(s32 *)(self + 0x1BA0));
-            setSequenceTex4C4438(self, ++*(s32 *)(self + 0x1BA4));
-            fn_1_319FE8(*(void **)(*(u8 **)(self + 0x1A90) + 0x18), *(u8 *)(self + 0x1BB0));
+            RecordedCamera_Start(self + 0x1A10, ++((LifeDebutScene *)self)->unk1BA0);
+            setSequenceTex4C4438(self, ++((LifeDebutScene *)self)->unk1BA4);
+            fn_1_319FE8(*(void **)((u8 *)((LifeDebutScene *)self)->unk1A90 + 0x18), ((LifeDebutScene *)self)->unk1BB0);
         }
     }
-    RecordedCamera_Apply(self + 0x1A10, Scene_GetCamera(*(void **)(self + 0x54), 0));
-    SceneMan_Update(*(void **)(self + 0x1A90));
+    RecordedCamera_Apply(self + 0x1A10, Scene_GetCamera(((LifeDebutScene *)self)->unk54, 0));
+    SceneMan_Update(((LifeDebutScene *)self)->unk1A90);
     player = gStadium;
     if (player != 0) {
-        CameraDirector_UseCamera(player, Scene_GetCamera(*(void **)(self + 0x54), 0));
+        CameraDirector_UseCamera(player, Scene_GetCamera(((LifeDebutScene *)self)->unk54, 0));
     }
     if (done) {
         Fade_CoverWith(0xA, 0, 0, 0);
-        *(s32 *)(self + 0x38) = 6;
+        ((LifeDebutScene *)self)->unk38 = 6;
         Sound_PlayEffect(Engine_GetSound(), 0x40F);
     }
-    *(s32 *)(self + 0x1A9C) = *(s32 *)(self + 0x1A9C) + 1;
+    ((LifeDebutScene *)self)->unk1A9C = ((LifeDebutScene *)self)->unk1A9C + 1;
 }
 #pragma dont_inline reset
 

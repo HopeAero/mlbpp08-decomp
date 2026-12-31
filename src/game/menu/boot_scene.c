@@ -39,6 +39,13 @@
 #include "engine/memory.h"
 #include "engine/system/task.h"
 
+/* Boot Scene: 0x5C bytes. */
+typedef struct BootScene {
+    u8 pad0[0x54];
+    /* 54 */ void *unk54;
+    /* 58 */ void *unk58;
+} BootScene;
+
 extern s32 Team_GetLeague(void *);
 
 typedef struct O7142C0 { void *vt; u8 pad[0x44]; void *vt48; u8 pad4C[8]; s32 unk54; s32 unk58; } O7142C0;
@@ -1135,27 +1142,27 @@ void BootScene_Update(u8 *self) {
         }
         break;
     case 1:
-        *(void **)(self + 0x54) = ((void *(*)(u8 *, s32))BootSavePort_New)(self, 0);
-        if (*(void **)(self + 0x54) != 0) {
+        ((BootScene *)self)->unk54 = ((void *(*)(u8 *, s32))BootSavePort_New)(self, 0);
+        if (((BootScene *)self)->unk54 != 0) {
             StepState_Set(self + 0x48, 2);
         }
         break;
     case 2:
-        if (((s32 (*)(void *))SavePort_IsBusy)(*(void **)(self + 0x54)) == 0) {
+        if (((s32 (*)(void *))SavePort_IsBusy)(((BootScene *)self)->unk54) == 0) {
             StepState_Set(self + 0x48, 3);
         }
         break;
     case 3:
-        if (*(void **)(self + 0x58) == 0) {
-            *(void **)(self + 0x58) = ((void *(*)(u8 *, s32, s32))Heap_AllocFromTail)(gMem2Heap, 0xD0000, 0x4000);
+        if (((BootScene *)self)->unk58 == 0) {
+            ((BootScene *)self)->unk58 = ((void *(*)(u8 *, s32, s32))Heap_AllocFromTail)(gMem2Heap, 0xD0000, 0x4000);
         }
-        if (*(void **)(self + 0x58) != 0 && ((s32 (*)(void *, void *, s32))BootSavePort_StartReadAll)(*(void **)(self + 0x54), *(void **)(self + 0x58), 0xD0000) != 0) {
+        if (((BootScene *)self)->unk58 != 0 && ((s32 (*)(void *, void *, s32))BootSavePort_StartReadAll)(((BootScene *)self)->unk54, ((BootScene *)self)->unk58, 0xD0000) != 0) {
             StepState_Set(self + 0x48, 4);
         }
         break;
     case 4:
-        if (((s32 (*)(void *))SavePort_IsBusy)(*(void **)(self + 0x54)) == 0) {
-            if (((s32 (*)(void *))SavePort_GetResult)(*(void **)(self + 0x54)) == 1) {
+        if (((s32 (*)(void *))SavePort_IsBusy)(((BootScene *)self)->unk54) == 0) {
+            if (((s32 (*)(void *))SavePort_GetResult)(((BootScene *)self)->unk54) == 1) {
                 GET(1)
                 if (CHK) {
                     ((void (*)(u8 *))SaveScreen_UnpackExtras)(p);
@@ -1226,13 +1233,13 @@ void BootScene_Update(u8 *self) {
                     ((void (*)(u8 *))GameData_Restore)(p);
                 }
             }
-            if (*(void **)(self + 0x54) != 0) {
-                Task_Kill(*(void **)(self + 0x54));
-                *(void **)(self + 0x54) = 0;
+            if (((BootScene *)self)->unk54 != 0) {
+                Task_Kill(((BootScene *)self)->unk54);
+                ((BootScene *)self)->unk54 = 0;
             }
-            if (*(void **)(self + 0x58) != 0) {
-                Memory_Free(*(void **)(self + 0x58));
-                *(void **)(self + 0x58) = 0;
+            if (((BootScene *)self)->unk58 != 0) {
+                Memory_Free(((BootScene *)self)->unk58);
+                ((BootScene *)self)->unk58 = 0;
             }
             StepState_Set(self + 0x48, 5);
         }

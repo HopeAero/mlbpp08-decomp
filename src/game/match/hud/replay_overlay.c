@@ -14,6 +14,15 @@
 #include "game/roster/pitch_chart.h"
 #include "game/roster/player_card.h"
 #include "game/screen.h"
+
+/* Replay Overlay: 0x560 bytes. */
+typedef struct ReplayOverlay {
+    u8 pad0[0x38];
+    /* 038 */ u32 unk38;
+    u8 pad3C[0x518];
+    /* 554 */ u32 unk554;
+    u8 pad558[0x8];
+} ReplayOverlay;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -419,11 +428,11 @@ extern "C" void *ReplayOverlay_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Blinks the sign of the replay and moves its title. */
 extern "C" void ReplayOverlay_Update(u8 *arg0) {
-    if (*(u32 *)(arg0 + 0x38) == 0) {
+    if (((ReplayOverlay *)arg0)->unk38 == 0) {
         ReplayOverlay_UpdateTitle(arg0);
     }
-    ((VCallObjA9020 *)(arg0 + 0x240))->vf10((*(u32 *)(arg0 + 0x554) >> 5) & 1);
-    *(u32 *)(arg0 + 0x554) = *(u32 *)(arg0 + 0x554) + 1;
+    ((VCallObjA9020 *)(arg0 + 0x240))->vf10((((ReplayOverlay *)arg0)->unk554 >> 5) & 1);
+    ((ReplayOverlay *)arg0)->unk554 = ((ReplayOverlay *)arg0)->unk554 + 1;
 }
 #pragma cplusplus reset
 /* Creates the title, the sign and the button to skip a replay. */

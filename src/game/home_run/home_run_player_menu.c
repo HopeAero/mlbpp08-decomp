@@ -36,6 +36,17 @@
 #include "game/edit/looks_editor.h"
 #include "game/menu/team_picker.h"
 #include "game/roster/player_code.h"
+
+/* Home Run Player Menu: 0x2CC0 bytes. */
+typedef struct HomeRunPlayerMenu {
+    u8 pad0[0x2938];
+    /* 2938 */ s32 unk2938;
+    u8 pad293C[0x10];
+    /* 294C */ s32 unk294C;
+    u8 pad2950[0x2B0];
+    /* 2C00 */ s32 unk2C00;
+    u8 pad2C04[0xBC];
+} HomeRunPlayerMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -671,27 +682,27 @@ extern void TeamPicker_StartPreviousGroup(void *);
 int HomeRunPlayerMenu_ReadTeamButtons(char *p)
 {
     if (Input_IsTeamRightPressed(0)) {
-        TeamPicker_StartForward((void *)(*(int *)(p + 0x2C00)));
-        *(int *)(p + 0x2938) = TeamPicker_GetNextTeam((void *)(*(int *)(p + 0x2C00)));
-        *(int *)(p + 0x294C) = 2;
+        TeamPicker_StartForward((void *)(((HomeRunPlayerMenu *)p)->unk2C00));
+        ((HomeRunPlayerMenu *)p)->unk2938 = TeamPicker_GetNextTeam((void *)(((HomeRunPlayerMenu *)p)->unk2C00));
+        ((HomeRunPlayerMenu *)p)->unk294C = 2;
         return 1;
     }
     if (Input_IsGroupRightPressed(0)) {
-        TeamPicker_StartNextGroup((void *)(*(int *)(p + 0x2C00)));
-        *(int *)(p + 0x2938) = TeamPicker_GetNextGroupTeam((void *)(*(int *)(p + 0x2C00)));
-        *(int *)(p + 0x294C) = 2;
+        TeamPicker_StartNextGroup((void *)(((HomeRunPlayerMenu *)p)->unk2C00));
+        ((HomeRunPlayerMenu *)p)->unk2938 = TeamPicker_GetNextGroupTeam((void *)(((HomeRunPlayerMenu *)p)->unk2C00));
+        ((HomeRunPlayerMenu *)p)->unk294C = 2;
         return 1;
     }
     if (Input_IsTeamLeftPressed(0)) {
-        TeamPicker_StartBack((void *)(*(int *)(p + 0x2C00)));
-        *(int *)(p + 0x2938) = TeamPicker_GetPreviousTeam((void *)(*(int *)(p + 0x2C00)));
-        *(int *)(p + 0x294C) = 1;
+        TeamPicker_StartBack((void *)(((HomeRunPlayerMenu *)p)->unk2C00));
+        ((HomeRunPlayerMenu *)p)->unk2938 = TeamPicker_GetPreviousTeam((void *)(((HomeRunPlayerMenu *)p)->unk2C00));
+        ((HomeRunPlayerMenu *)p)->unk294C = 1;
         return 1;
     }
     if (Input_IsGroupLeftPressed(0)) {
-        TeamPicker_StartPreviousGroup((void *)(*(int *)(p + 0x2C00)));
-        *(int *)(p + 0x2938) = TeamPicker_GetPreviousGroupTeam((void *)(*(int *)(p + 0x2C00)));
-        *(int *)(p + 0x294C) = 1;
+        TeamPicker_StartPreviousGroup((void *)(((HomeRunPlayerMenu *)p)->unk2C00));
+        ((HomeRunPlayerMenu *)p)->unk2938 = TeamPicker_GetPreviousGroupTeam((void *)(((HomeRunPlayerMenu *)p)->unk2C00));
+        ((HomeRunPlayerMenu *)p)->unk294C = 1;
         return 1;
     }
     return 0;

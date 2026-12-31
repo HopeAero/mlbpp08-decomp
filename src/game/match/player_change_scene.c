@@ -34,6 +34,7 @@
 #include "game/model/model.h"
 #include "game/model/model_set.h"
 #include "game/sound/commentary_queue.h"
+#include "game/match/player_change_scene_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -1013,7 +1014,7 @@ void PlayerChangeScene_ShowFieldView(u8 *arg0) {
     extern void *Ballpark_GetStadium(void);
     extern void PlayCamera_GetPlace(void *, void *, s32);
     extern void Camera_SetFov(void *, f32);
-    u8 *p = (u8 *)Scene_GetCamera(*(void **)(arg0 + 0x54), 0);
+    u8 *p = (u8 *)Scene_GetCamera(((PlayerChangeScene *)arg0)->unk54, 0);
     PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, p + 0x40, 1);
     PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, p + 0x60, 9);
     Camera_SetFov(p, 0.5f);
@@ -1104,7 +1105,7 @@ extern "C" void PlayerChangeScene_Update(void *arg0) {
 extern "C" void PlayerChangeScene_WaitFadeOut(VObjG *arg0) {
     arg0->vf34();
     if (Fade_IsRunning() == 0) {
-        if (*(s32 *)((u8 *)arg0 + 0x1A0C) == 0) {
+        if (((PlayerChangeScene *)arg0)->unk1A0C == 0) {
             if (CommentaryTask_Get() != 0) {
                 CommentaryTask_UpdateBigMoment(CommentaryTask_Get());
                 CommentaryTask_ResetBatter(CommentaryTask_Get());

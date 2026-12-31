@@ -18,6 +18,19 @@
 #include "game/ui/scroll_window.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/season/season_setup_and_calendar.h"
+
+/* Season Picture Figure: 0x190 bytes. */
+typedef struct SeasonPictureFigure {
+    /* 000 */ void *vtable;
+    u8 pad4[0x130];
+    /* 134 */ s32 unk134;
+    u8 pad138[0x8];
+    /* 140 */ f32 unk140;
+    /* 144 */ f32 unk144;
+    u8 pad148[0x8];
+    /* 150 */ u8 unk150;
+    u8 pad151[0x3F];
+} SeasonPictureFigure;
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 #pragma cplusplus on
 struct Mem5ED620 { VDel5ED620 *p; };
@@ -395,13 +408,13 @@ extern "C" void *GrowthReviewTeamPanelHolder_Destroy(VObjDel44E4D4 **arg0, int a
 
 void *SeasonPictureFigure_Create(void *arg0) {
     SeasonPictureBack_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_153930);
+    ((SeasonPictureFigure *)arg0)->vtable = ((u8 *)lbl_1_data_153930);
     NodeHolder_Init((u8 *)arg0 + 0x104, 0);
     __construct_array((u8 *)arg0 + 0x108, PaletteWindowHolder_InitNull, PaletteWindowHolder_Destroy, 4, 10);
     TimedValueHolder_Init((int *)((u8 *)arg0 + 0x130), 0);
-    M2C_FIELD(arg0, s32 *, 0x134) = 0x12;
+    ((SeasonPictureFigure *)arg0)->unk134 = 0x12;
     Math_ClearVec4((u8 *)arg0 + 0x140);
-    M2C_FIELD(arg0, u8 *, 0x150) = 0;
+    ((SeasonPictureFigure *)arg0)->unk150 = 0;
     return arg0;
 }
 
@@ -560,15 +573,15 @@ extern void Pane_EndClip(void *);
 
 void SeasonPictureFigure_SetLeaving(u8 *arg0, s32 arg1) {
     f32 v;
-    *(u8 *)(arg0 + 0x150) = arg1;
+    ((SeasonPictureFigure *)arg0)->unk150 = arg1;
     SeasonPictureBack_SetLeaving(arg0, arg1);
-    if (*(u8 *)(arg0 + 0x150) != 0) {
-        *(f32 *)(arg0 + 0x140) = 0.0f;
-        *(f32 *)(arg0 + 0x144) = -Layout_GetWidth();
+    if (((SeasonPictureFigure *)arg0)->unk150 != 0) {
+        ((SeasonPictureFigure *)arg0)->unk140 = 0.0f;
+        ((SeasonPictureFigure *)arg0)->unk144 = -Layout_GetWidth();
     } else {
         v = Layout_GetWidth();
-        *(f32 *)(arg0 + 0x144) = 0.0f;
-        *(f32 *)(arg0 + 0x140) = v;
+        ((SeasonPictureFigure *)arg0)->unk144 = 0.0f;
+        ((SeasonPictureFigure *)arg0)->unk140 = v;
     }
     NodeHolder_Access(arg0 + 0x104);
     Pane_SetX(*(f32 *)(arg0 + 0x140));
@@ -577,11 +590,11 @@ void SeasonPictureFigure_SetLeaving(u8 *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void SeasonPictureFigure_StartSlide(u8 *arg0, int arg1) {
     SeasonPictureBack_StartSlide(arg0);
-    if (arg0[0x150] != 0) {
-        ((VObj5EECA8 *)TimedValueHolder_Access(arg0 + 0x130))->vf08(*(f32 *)(arg0 + 0x140), *(f32 *)(arg0 + 0x144), (f32)arg1);
+    if (((SeasonPictureFigure *)arg0)->unk150 != 0) {
+        ((VObj5EECA8 *)TimedValueHolder_Access(arg0 + 0x130))->vf08(((SeasonPictureFigure *)arg0)->unk140, ((SeasonPictureFigure *)arg0)->unk144, (f32)arg1);
     } else {
-        ((VObj5EECA8 *)TimedValueHolder_Access(arg0 + 0x130))->vf08(*(f32 *)(arg0 + 0x140), *(f32 *)(arg0 + 0x144), (f32)arg1);
-        if (*(s32 *)(arg0 + 0x134) == 0x11 || *(s32 *)((unsigned)arg0 + 0x134) == 0x10) {
+        ((VObj5EECA8 *)TimedValueHolder_Access(arg0 + 0x130))->vf08(((SeasonPictureFigure *)arg0)->unk140, ((SeasonPictureFigure *)arg0)->unk144, (f32)arg1);
+        if (((SeasonPictureFigure *)arg0)->unk134 == 0x11 || *(s32 *)((unsigned)arg0 + 0x134) == 0x10) {
             Sound_PlayEffect(Engine_GetSound(), 0x21B5);
         }
     }

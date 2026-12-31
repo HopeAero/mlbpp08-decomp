@@ -31,6 +31,44 @@
 #include "game/season/team_score_list.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/season/ui/season_team_cell.h"
+
+/* Calendar Day: 0x120 bytes. */
+typedef struct CalendarDay {
+    /* 000 */ void *vtable;
+    u8 pad4[0xD8];
+    /* 0DC */ void *unkDC;
+    /* 0E0 */ s32 unkE0;
+    /* 0E4 */ s32 unkE4;
+    /* 0E8 */ s32 unkE8;
+    /* 0EC */ s32 unkEC;
+    /* 0F0 */ s32 unkF0;
+    /* 0F4 */ s32 unkF4;
+    /* 0F8 */ s32 unkF8;
+    /* 0FC */ s32 unkFC;
+    /* 100 */ s32 unk100;
+    /* 104 */ s32 unk104;
+    /* 108 */ s32 unk108;
+    /* 10C */ s32 unk10C;
+    /* 110 */ s32 unk110;
+    /* 114 */ s32 unk114;
+    /* 118 */ s32 unk118;
+    u8 pad11C[0x4];
+} CalendarDay;
+
+/* Calendar Month: 0x60 bytes. */
+typedef struct CalendarMonth {
+    u8 pad0[0x3C];
+    /* 3C */ void *unk3C;
+    u8 pad40[0x4];
+    /* 44 */ s32 unk44;
+    /* 48 */ void *unk48;
+    /* 4C */ void *unk4C;
+    /* 50 */ void *unk50;
+    /* 54 */ s32 unk54;
+    /* 58 */ s32 unk58;
+    /* 5C */ u8 unk5C;
+    u8 pad5D[0x3];
+} CalendarMonth;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -1260,23 +1298,23 @@ u32 numberPlace_155A3C = 0x40072E3C;
 u32 markPlace_155A40 = 0x40072E68;
 void *CalendarDay_Create(void *arg0) {
     Pane_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x0) = ((u8 *)lbl_1_data_155A48);
+    ((CalendarDay *)arg0)->vtable = ((u8 *)lbl_1_data_155A48);
     M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xFC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x100) = 0;
-    M2C_FIELD(arg0, s32 *, 0x104) = 0;
-    M2C_FIELD(arg0, s32 *, 0x108) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x110) = 0;
-    M2C_FIELD(arg0, s32 *, 0x114) = 0;
-    M2C_FIELD(arg0, s32 *, 0x118) = 0;
+    ((CalendarDay *)arg0)->unkE0 = 0;
+    ((CalendarDay *)arg0)->unkE4 = 0;
+    ((CalendarDay *)arg0)->unkE8 = 0;
+    ((CalendarDay *)arg0)->unkEC = 0;
+    ((CalendarDay *)arg0)->unkF0 = 0;
+    ((CalendarDay *)arg0)->unkF4 = 0;
+    ((CalendarDay *)arg0)->unkF8 = 0;
+    ((CalendarDay *)arg0)->unkFC = 0;
+    ((CalendarDay *)arg0)->unk100 = 0;
+    ((CalendarDay *)arg0)->unk104 = 0;
+    ((CalendarDay *)arg0)->unk108 = 0;
+    ((CalendarDay *)arg0)->unk10C = 0;
+    ((CalendarDay *)arg0)->unk110 = 0;
+    ((CalendarDay *)arg0)->unk114 = 0;
+    ((CalendarDay *)arg0)->unk118 = 0;
     return arg0;
 }
 
@@ -1464,7 +1502,7 @@ extern "C" void CalendarDay_SetGame(s32 a0, void *a1, s32 arg2, s32 arg3) {
 
 #pragma cplusplus on
 extern "C" void CalendarDay_SetNoGame(u8 *arg0, void *arg1) {
-    Picture_Load(*(void **)(arg0 + 0xDC), 0x6A0, titlePictures_1559E8[0]);
+    Picture_Load(((CalendarDay *)arg0)->unkDC, 0x6A0, titlePictures_1559E8[0]);
     (*(L62E_VObj **)(arg0 + 0xE8))->vf10(1);
     NumberText_SetValue(*(void **)(arg0 + 0xE8), (s32)arg1, 1, 0);
 }
@@ -1482,7 +1520,7 @@ extern "C" void CalendarDay_SetLabel(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         SeasonTeamCell_SetTeam(*(void **)(arg0 + 0xE4), (s32)arg2, 2, 0);
     }
     if (arg3 != 0) {
-        Picture_Load(*(void **)(arg0 + 0xDC), 0x6A0, titlePictures_1559E8[1]);
+        Picture_Load(((CalendarDay *)arg0)->unkDC, 0x6A0, titlePictures_1559E8[1]);
     }
     found = 0;
     for (i = 9; i >= 0; i--) {
@@ -1622,11 +1660,11 @@ void CalendarMonth_SetMonthRange(void *arg0, s32 arg1, s32 arg2) {
     extern void ListCursor_SetIndex();
     s32 n;
     s32 len = arg2 - arg1 + 1;
-    *(s32 *)((char *)arg0 + 0x54) = arg1;
-    *(s32 *)((char *)arg0 + 0x58) = len;
-    ListCursor_InitGrid(*(void **)((char *)arg0 + 0x50), len, len, 1, 0);
+    ((CalendarMonth *)arg0)->unk54 = arg1;
+    ((CalendarMonth *)arg0)->unk58 = len;
+    ListCursor_InitGrid(((CalendarMonth *)arg0)->unk50, len, len, 1, 0);
     n = Season_GetMonth(Season_GetCalendar());
-    ListCursor_SetIndex(*(void **)((char *)arg0 + 0x50), n - *(s32 *)((char *)arg0 + 0x54));
+    ListCursor_SetIndex(((CalendarMonth *)arg0)->unk50, n - ((CalendarMonth *)arg0)->unk54);
     CalendarMonth_Build(arg0, n);
     CalendarMonth_Refresh(arg0);
     CalendarMonth_RefreshCursor(arg0);
@@ -1649,43 +1687,43 @@ void CalendarMonth_Update(u8 *self) {
     void Input_IsPreviousTabPressed(void *);
     void Input_IsNextTabPressed(void *);
     u32 f;
-    if (self[0x5C] == 0) {
+    if (((CalendarMonth *)self)->unk5C == 0) {
         return;
     }
     f = 0;
     if (((s32 (*)())Input_IsUpPressed)(0) != 0) {
-        ListCursor_MoveUp(*(void **)(self + 0x4C));
+        ListCursor_MoveUp(((CalendarMonth *)self)->unk4C);
         f |= 1;
     } else if (((s32 (*)())Input_IsDownPressed)(0) != 0) {
-        ListCursor_MoveDown(*(void **)(self + 0x4C));
+        ListCursor_MoveDown(((CalendarMonth *)self)->unk4C);
         f |= 1;
     } else if (((s32 (*)())Input_IsRightPressed)(0) != 0) {
         if (CalendarMonth_CanWrapRight(self) != 0) {
-            ListCursor_SetIndex(*(void **)(self + 0x4C), ListCursor_GetIndex(*(void **)(self + 0x4C)) + 1);
+            ListCursor_SetIndex(((CalendarMonth *)self)->unk4C, ListCursor_GetIndex(((CalendarMonth *)self)->unk4C) + 1);
         } else {
             if (CalendarMonth_IsOnLastDay(self) != 0) {
-                ListCursor_MoveRight(*(void **)(self + 0x50));
+                ListCursor_MoveRight(((CalendarMonth *)self)->unk50);
                 f |= 4;
             }
-            ListCursor_MoveRight(*(void **)(self + 0x4C));
+            ListCursor_MoveRight(((CalendarMonth *)self)->unk4C);
         }
         f |= 1;
     } else if (((s32 (*)())Input_IsLeftPressed)(0) != 0) {
         if (CalendarMonth_CanWrapLeft(self) != 0) {
-            ListCursor_SetIndex(*(void **)(self + 0x4C), ListCursor_GetIndex(*(void **)(self + 0x4C)) - 1);
+            ListCursor_SetIndex(((CalendarMonth *)self)->unk4C, ListCursor_GetIndex(((CalendarMonth *)self)->unk4C) - 1);
         } else {
             if (CalendarMonth_IsOnFirstDay(self) != 0) {
-                ListCursor_MoveLeft(*(void **)(self + 0x50));
+                ListCursor_MoveLeft(((CalendarMonth *)self)->unk50);
                 f |= 8;
             }
-            ListCursor_MoveLeft(*(void **)(self + 0x4C));
+            ListCursor_MoveLeft(((CalendarMonth *)self)->unk4C);
         }
         f |= 1;
     } else if (((s32 (*)(s32))Input_IsNextTabPressed)(0) != 0) {
-        ListCursor_MoveRight(*(void **)(self + 0x50));
+        ListCursor_MoveRight(((CalendarMonth *)self)->unk50);
         f |= 2;
     } else if (((s32 (*)(s32))Input_IsPreviousTabPressed)(0) != 0) {
-        ListCursor_MoveLeft(*(void **)(self + 0x50));
+        ListCursor_MoveLeft(((CalendarMonth *)self)->unk50);
         f |= 2;
     }
     if (f & 1) {
@@ -1741,9 +1779,9 @@ extern "C" void CalendarMonth_Release(u8 *arg0) {
 
 void CalendarMonth_SetActive(void *arg0, s32 arg1) {
     extern void CursorFrame_SetStill(void *, s32);
-    *(u8 *)((char *)arg0 + 0x5C) = arg1;
-    PageArrows_SetIconsPressed(*(void **)((char *)arg0 + 0x3C), (u8)arg1 == 0);
-    CursorFrame_SetStill(*(void **)((char *)arg0 + 0x48), *(u8 *)((char *)arg0 + 0x5C) == 0);
+    ((CalendarMonth *)arg0)->unk5C = arg1;
+    PageArrows_SetIconsPressed(((CalendarMonth *)arg0)->unk3C, (u8)arg1 == 0);
+    CursorFrame_SetStill(((CalendarMonth *)arg0)->unk48, ((CalendarMonth *)arg0)->unk5C == 0);
 }
 
 #pragma dont_inline on
@@ -1767,16 +1805,16 @@ void CalendarMonth_PlaceCursorFrame(void *arg0)
     SeasonLayout_GetIntegerBounds(b, 0x6A0, d[4], d[6]);
     sy = Rect_GetHeight(b);
     {
-        f32 y = v[1] + (f32)(sy * ListCursor_GetRow(*(void **)((u8 *)arg0 + 0x4C)));
-        f32 x = v[0] + (f32)(sx * ListCursor_GetColumn(*(void **)((u8 *)arg0 + 0x4C)));
-        Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x48), x, y);
+        f32 y = v[1] + (f32)(sy * ListCursor_GetRow(((CalendarMonth *)arg0)->unk4C));
+        f32 x = v[0] + (f32)(sx * ListCursor_GetColumn(((CalendarMonth *)arg0)->unk4C));
+        Pane_SetPosXY(((CalendarMonth *)arg0)->unk48, x, y);
     }
 }
 #pragma dont_inline reset
 
 void CalendarMonth_SetCursorIndex(void *arg0) {
     extern void ListCursor_SetIndex();
-    ListCursor_SetIndex(*(void **)((char *)arg0 + 0x4C));
+    ListCursor_SetIndex(((CalendarMonth *)arg0)->unk4C);
     CalendarMonth_PlaceCursorFrame(arg0);
 }
 
@@ -1798,8 +1836,8 @@ extern void CalendarMonth_Refresh(void *);
 void CalendarMonth_Refresh(void *arg0) {
     s32 a = CalendarMonth_GetShownMonth(arg0);
     s32 n;
-    CalendarTitle_SetMonth(*(void **)((char *)arg0 + 0x3C), Season_GetYearIndex(), a);
-    n = *(s32 *)((char *)arg0 + 0x54) + ListCursor_GetIndex(*(void **)((char *)arg0 + 0x50));
+    CalendarTitle_SetMonth(((CalendarMonth *)arg0)->unk3C, Season_GetYearIndex(), a);
+    n = ((CalendarMonth *)arg0)->unk54 + ListCursor_GetIndex(((CalendarMonth *)arg0)->unk50);
     CalendarMonth_Build(arg0, n);
     CalendarMonth_RefreshCursor(arg0);
 }
@@ -1863,7 +1901,7 @@ s32 CalendarMonth_CanSkipToChosenDay(u8 *arg0) {
     if (Season_GetMonth(Season_GetCalendar()) > month) {
         return 0;
     }
-    cur = ListCursor_GetIndex(*(void **)(arg0 + 0x4C));
+    cur = ListCursor_GetIndex(((CalendarMonth *)arg0)->unk4C);
     day = cur - first + 1;
     today = Season_GetDayOfMonth(Season_GetCalendar());
     id = Season_GetDateOf(Season_GetCalendar(), month, day);
@@ -1898,7 +1936,7 @@ s32 CalendarMonth_IsCursorOnDay(u8 *arg0, s32 arg1) {
     if (arg1 == 0 && (u32)(a - 3) > 7) {
         return 0;
     }
-    v = ListCursor_GetIndex(*(void **)(arg0 + 0x4c));
+    v = ListCursor_GetIndex(((CalendarMonth *)arg0)->unk4C);
     if (v >= (u32)b && v < (u32)c) {
         return 1;
     }
@@ -1925,21 +1963,21 @@ void CalendarMonth_Build(void *screen, s32 month) {
     first = Season_CalcFirstWeekday(Season_GetCalendar(), Season_GetShortYear(), month);
     end = Season_GetDaysInMonth(Season_GetCalendar(), Season_GetShortYear(), month);
     end += first;
-    ListCursor_EnableAllEntries(*(void **)((u8 *)screen + 0x4C));
-    selected = ListCursor_GetIndex(*(void **)((u8 *)screen + 0x4C));
+    ListCursor_EnableAllEntries(((CalendarMonth *)screen)->unk4C);
+    selected = ListCursor_GetIndex(((CalendarMonth *)screen)->unk4C);
     for (i = 0; i < first; i++) {
-        ListCursor_DisableEntry(*(void **)((u8 *)screen + 0x4C), i);
+        ListCursor_DisableEntry(((CalendarMonth *)screen)->unk4C, i);
         if (i == selected) {
             ((void (*)(void *, s32))CalendarMonth_SetCursorIndex)(screen, CalendarMonth_GetFirstDayCell(screen));
         }
     }
     for (i = end; i < 37; i++) {
-        ListCursor_DisableEntry(*(void **)((u8 *)screen + 0x4C), i);
+        ListCursor_DisableEntry(((CalendarMonth *)screen)->unk4C, i);
         if (i == selected) {
             ((void (*)(void *, s32))CalendarMonth_SetCursorIndex)(screen, CalendarMonth_GetLastDayCell(screen));
         }
     }
-    ListCursor_SetCount(*(void **)((u8 *)screen + 0x4C), end);
+    ListCursor_SetCount(((CalendarMonth *)screen)->unk4C, end);
     for (cell = first, i = 1; cell < end; cell++, i++, date++) {
         if (month < startMonth || (month == startMonth && (u32)i < startDay)) {
             CalendarDay_SetDisabled((void *)CalendarDayGrid_GetDay((s32 *)CalendarMonth_GetDayGrid(screen), cell), 1);
@@ -2094,7 +2132,7 @@ void CalendarMonth_FillPlainDay(void *arg0, void *arg1, void *arg2, s32 arg3) {
 s32 CalendarMonth_GetChosenDate(void *arg0) {
     s32 r;
     s32 a = CalendarMonth_GetShownMonth(arg0);
-    r = ListCursor_GetIndex(*(void **)((char *)arg0 + 0x4C));
+    r = ListCursor_GetIndex(((CalendarMonth *)arg0)->unk4C);
     r = r - Season_CalcFirstWeekday(Season_GetCalendar(), Season_GetShortYear(), a) + 1;
     {
         s32 res = 0xFFFF;
@@ -2106,12 +2144,12 @@ s32 CalendarMonth_GetChosenDate(void *arg0) {
 }
 
 s32 CalendarMonth_GetDayGrid(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x44);
+    return ((CalendarMonth *)arg0)->unk44;
 }
 
 #pragma dont_inline on
 s32 CalendarMonth_GetShownMonth(void *arg0) {
-    s32 n = *(s32 *)((char *)arg0 + 0x54) + ListCursor_GetIndex(*(void **)((char *)arg0 + 0x50));
+    s32 n = ((CalendarMonth *)arg0)->unk54 + ListCursor_GetIndex(((CalendarMonth *)arg0)->unk50);
     if (n > 12) {
         n -= 12;
     }
@@ -2148,14 +2186,14 @@ s32 CalendarMonth_GetLastDayCell(void *arg0)
 s32 CalendarMonth_IsOnFirstDay(void *arg0)
 {
     s32 a = CalendarMonth_GetFirstDayCell(arg0);
-    s32 b = ListCursor_GetIndex(*(void **)((u8 *)arg0 + 0x4C));
+    s32 b = ListCursor_GetIndex(((CalendarMonth *)arg0)->unk4C);
     return a - b == 0;
 }
 
 s32 CalendarMonth_IsOnLastDay(void *arg0)
 {
     s32 a = CalendarMonth_GetLastDayCell(arg0);
-    s32 b = ListCursor_GetIndex(*(void **)((u8 *)arg0 + 0x4C));
+    s32 b = ListCursor_GetIndex(((CalendarMonth *)arg0)->unk4C);
     return a - b == 0;
 }
 
@@ -2163,7 +2201,7 @@ s32 CalendarMonth_IsOnLastDay(void *arg0)
 
 s32 CalendarMonth_CanWrapLeft(void *arg0)
 {
-    if (ListCursor_GetColumn(*(void **)((u8 *)arg0 + 0x4C)) == 0 && CalendarMonth_IsOnFirstDay(arg0) == 0) {
+    if (ListCursor_GetColumn(((CalendarMonth *)arg0)->unk4C) == 0 && CalendarMonth_IsOnFirstDay(arg0) == 0) {
         return 1;
     }
     return 0;
@@ -2172,7 +2210,7 @@ s32 CalendarMonth_CanWrapLeft(void *arg0)
 extern s32 ListCursor_CountColumnsAtCursor(void *);
 s32 CalendarMonth_CanWrapRight(void *arg0)
 {
-    if (ListCursor_GetColumn(*(void **)((u8 *)arg0 + 0x4C)) == ListCursor_CountColumnsAtCursor(*(void **)((u8 *)arg0 + 0x4C)) - 1 && CalendarMonth_IsOnLastDay(arg0) == 0) {
+    if (ListCursor_GetColumn(((CalendarMonth *)arg0)->unk4C) == ListCursor_CountColumnsAtCursor(((CalendarMonth *)arg0)->unk4C) - 1 && CalendarMonth_IsOnLastDay(arg0) == 0) {
         return 1;
     }
     return 0;

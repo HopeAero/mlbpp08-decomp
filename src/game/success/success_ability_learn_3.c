@@ -3,6 +3,7 @@
 #include "engine/2d/pane.h"
 #include "game/success/success_ability_learn.h"
 #include "game/success/success_ability_list.h"
+#include "game/success/success_ability_list_data.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -141,28 +142,28 @@ void SuccessAbilityList_AddFieldingPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3,
         arg0[arg4 * 2 + 0x1E9] = arg3;
     } else {
         SuccessAbilityList_DrawFramePicture(arg0, 1, 4, sPos18968_18A88[arg4][0], sPos18968_18A88[arg4][1]);
-        arg0[0x239]++;
+        ((SuccessAbilityList *)arg0)->unk239++;
     }
-    arg0[0x238]++;
+    ((SuccessAbilityList *)arg0)->unk238++;
 }
 
 /* Moves the cursor on the fielding page. */
 s32 SuccessAbilityList_MoveOnFielding(u8 *p, s32 dir) {
     switch (dir) {
     case 1:
-        p[0x3C]++;
-        if ((s8)p[0x3C] >= 0x17) {
-            p[0x3C] = 0;
+        ((SuccessAbilityList *)p)->unk3C++;
+        if ((s8)((SuccessAbilityList *)p)->unk3C >= 0x17) {
+            ((SuccessAbilityList *)p)->unk3C = 0;
         }
         break;
     case 2:
-        p[0x3C]--;
-        if ((s8)p[0x3C] < 0) {
-            p[0x3C] = 0x16;
+        ((SuccessAbilityList *)p)->unk3C--;
+        if ((s8)((SuccessAbilityList *)p)->unk3C < 0) {
+            ((SuccessAbilityList *)p)->unk3C = 0x16;
         }
         break;
     case 3:
-        switch ((s8)p[0x3C]) {
+        switch ((s8)((SuccessAbilityList *)p)->unk3C) {
         case 0:
         case 1:
         case 2:
@@ -172,47 +173,47 @@ s32 SuccessAbilityList_MoveOnFielding(u8 *p, s32 dir) {
         case 5:
         case 6:
         case 7:
-            p[0x3C] -= 4;
+            ((SuccessAbilityList *)p)->unk3C -= 4;
             break;
         case 8:
-            p[0x3C] = 4;
+            ((SuccessAbilityList *)p)->unk3C = 4;
             break;
         case 9:
-            p[0x3C] = 5;
+            ((SuccessAbilityList *)p)->unk3C = 5;
             break;
         case 10:
-            p[0x3C] = 5;
+            ((SuccessAbilityList *)p)->unk3C = 5;
             break;
         case 11:
-            p[0x3C] = 6;
+            ((SuccessAbilityList *)p)->unk3C = 6;
             break;
         case 12:
-            p[0x3C] = 7;
+            ((SuccessAbilityList *)p)->unk3C = 7;
             break;
         default:
-            p[0x3C] -= 5;
+            ((SuccessAbilityList *)p)->unk3C -= 5;
             break;
         }
         break;
     case 4:
-        switch ((s8)p[0x3C]) {
+        switch ((s8)((SuccessAbilityList *)p)->unk3C) {
         case 0:
         case 1:
         case 2:
         case 3:
-            p[0x3C] += 4;
+            ((SuccessAbilityList *)p)->unk3C += 4;
             break;
         case 4:
-            p[0x3C] = 8;
+            ((SuccessAbilityList *)p)->unk3C = 8;
             break;
         case 5:
-            p[0x3C] = 9;
+            ((SuccessAbilityList *)p)->unk3C = 9;
             break;
         case 6:
-            p[0x3C] = 0xB;
+            ((SuccessAbilityList *)p)->unk3C = 0xB;
             break;
         case 7:
-            p[0x3C] = 0xC;
+            ((SuccessAbilityList *)p)->unk3C = 0xC;
             break;
         case 0x12:
         case 0x13:
@@ -221,7 +222,7 @@ s32 SuccessAbilityList_MoveOnFielding(u8 *p, s32 dir) {
         case 0x16:
             return 0;
         default:
-            p[0x3C] += 5;
+            ((SuccessAbilityList *)p)->unk3C += 5;
             break;
         }
         break;
@@ -232,8 +233,8 @@ s32 SuccessAbilityList_MoveOnFielding(u8 *p, s32 dir) {
 /* Places the cursor on the fielding page. */
 void SuccessAbilityList_PlaceFieldingCursor(u8 *arg0) {
     s8 i;
-    CursorFrame_SetSize(*(void **)(arg0 + 0x1E0), (f32)((s8)arg0[0x3C] < 8 ? 122 : 98), 28.0f);
-    i = arg0[0x3C];
+    CursorFrame_SetSize(((SuccessAbilityList *)arg0)->unk1E0, (f32)((s8)((SuccessAbilityList *)arg0)->unk3C < 8 ? 122 : 98), 28.0f);
+    i = ((SuccessAbilityList *)arg0)->unk3C;
     Pane_SetPosXY(*(void **)(arg0 + 0x1E0), (f32)sPos18968_18A88[i][0], (f32)sPos18968_18A88[i][1]);
     SuccessAbilityList_PickDescription(arg0);
 }

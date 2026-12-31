@@ -31,6 +31,22 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/edit/pitch_name_keyboard.h"
 
+/* Season Advance Button: 0x1CC bytes. */
+typedef struct SeasonAdvanceButton {
+    u8 pad0[0x178];
+    /* 178 */ void *unk178;
+    /* 17C */ void *unk17C;
+    /* 180 */ void *unk180;
+    /* 184 */ s32 unk184;
+    u8 pad188[0x28];
+    /* 1B0 */ s32 unk1B0;
+    /* 1B4 */ f32 unk1B4;
+    /* 1B8 */ f32 unk1B8;
+    u8 pad1BC[0xC];
+    /* 1C8 */ u16 unk1C8;
+    u8 pad1CA[0x2];
+} SeasonAdvanceButton;
+
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
@@ -1402,10 +1418,10 @@ void SeasonAdvanceButton_RequestFiles(u8 *arg0) {
 
 /* Updates the entrance or pressed exit of the advance button. */
 void SeasonAdvanceButton_Update(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x1B0)) {
+    switch (((SeasonAdvanceButton *)arg0)->unk1B0) {
     case 1:
         if (SeasonAdvanceButton_UpdateEntrance(arg0) != 0) {
-            *(s32 *)(arg0 + 0x1B0) = 2;
+            ((SeasonAdvanceButton *)arg0)->unk1B0 = 2;
         }
         break;
     case 2:
@@ -1414,12 +1430,12 @@ void SeasonAdvanceButton_Update(u8 *arg0) {
         break;
     case 3:
         if (SeasonAdvanceButton_UpdatePressedExit(arg0) != 0) {
-            *(s32 *)(arg0 + 0x1B0) = 4;
+            ((SeasonAdvanceButton *)arg0)->unk1B0 = 4;
             InsertPanel_SetStepDone(arg0, 1);
         }
         break;
     case 4:
-        Sound_CheckPlaying(Engine_GetSound(), *(u16 *)(arg0 + 0x1C8));
+        Sound_CheckPlaying(Engine_GetSound(), ((SeasonAdvanceButton *)arg0)->unk1C8);
         break;
     }
 }
@@ -1552,14 +1568,14 @@ extern "C" void SeasonAdvanceButton_PrepareEntrance(void *arg0) {
 #pragma cplusplus on
 /* Restores the advance button’s original artwork positions. */
 extern "C" void SeasonAdvanceButton_RestoreButtonPlacement(u8 *arg0) {
-    Pane_SetPos(*(void **)(arg0 + 0x17C), ((void *(*)(void *))Pane_GetPos)(*(void **)(arg0 + 0x178)));
-    Pane_SetPos(*(void **)(arg0 + 0x180), ((void *(*)(void *))Pane_GetPos)(*(void **)(arg0 + 0x178)));
+    Pane_SetPos(((SeasonAdvanceButton *)arg0)->unk17C, ((void *(*)(void *))Pane_GetPos)(((SeasonAdvanceButton *)arg0)->unk178));
+    Pane_SetPos(((SeasonAdvanceButton *)arg0)->unk180, ((void *(*)(void *))Pane_GetPos)(((SeasonAdvanceButton *)arg0)->unk178));
     (*(Obj66FF00 **)(arg0 + 0x17C))->vf10(1);
     (*(Obj66FF00 **)(arg0 + 0x180))->vf10(0);
-    *(s32 *)(arg0 + 0x184) = 0x18;
-    *(f32 *)(arg0 + 0x1B4) = 0.0f;
-    *(f32 *)(arg0 + 0x1B8) = 0.1f;
-    *(s32 *)(arg0 + 0x1B0) = 3;
+    ((SeasonAdvanceButton *)arg0)->unk184 = 0x18;
+    ((SeasonAdvanceButton *)arg0)->unk1B4 = 0.0f;
+    ((SeasonAdvanceButton *)arg0)->unk1B8 = 0.1f;
+    ((SeasonAdvanceButton *)arg0)->unk1B0 = 3;
 }
 #pragma cplusplus reset
 /* Clears the button’s pressed state and restores its position. */

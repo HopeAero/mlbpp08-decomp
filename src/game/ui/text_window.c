@@ -18,6 +18,25 @@
 #include "game/ui/number_text.h"
 #include "game/roster/player_table.h"
 #include "game/season/injuries_and_player_worth.h"
+
+/* Text Window: 0x1A844 bytes. */
+typedef struct TextWindow {
+    u8 pad0[0xB4];
+    /* 000B4 */ void *unkB4;
+    u8 padB8[0x14];
+    /* 000CC */ void *unkCC;
+    u8 padD0[0x1A750];
+    /* 1A820 */ u32 unk1A820;
+    /* 1A824 */ s32 unk1A824;
+    u8 pad1A828[0x4];
+    /* 1A82C */ f32 unk1A82C;
+    u8 pad1A830[0xC];
+    /* 1A83C */ u8 unk1A83C;
+    u8 pad1A83D[0x4];
+    /* 1A841 */ u8 unk1A841;
+    /* 1A842 */ u8 unk1A842;
+    u8 pad1A843[0x1];
+} TextWindow;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -466,10 +485,10 @@ void TextWindow_SetStep(u8 *__restrict arg0, Vec12 *__restrict arg1) {
 }
 
 void TextWindow_Update(u8 *arg0) {
-    arg0[0x1A842] = 0;
-    if (arg0[0x1A841] != 0) {
+    ((TextWindow *)arg0)->unk1A842 = 0;
+    if (((TextWindow *)arg0)->unk1A841 != 0) {
         TextWindow_RunStep(arg0);
-        *(f32 *)(arg0 + 0x1A82C) += Engine_GetFrameTime();
+        ((TextWindow *)arg0)->unk1A82C += Engine_GetFrameTime();
     }
 }
 
@@ -841,7 +860,7 @@ void TextWindow_SetPos(void *arg0, f32 *arg1) {
 }
 
 void TextWindow_SetPosXY(void *arg0, f32 a, f32 b) {
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0xB4), a, b);
+    Pane_SetPosXY(((TextWindow *)arg0)->unkB4, a, b);
     TextWindow_UpdateClipping(arg0);
 }
 
@@ -907,11 +926,11 @@ void TextWindow_SetLineHeight(u8 *arg0, void *arg1, s32 *arg2) {
     u8 *q;
     u32 i;
     u32 j;
-    *(s32 *)(arg0 + 0x1A824) = SeasonLayout_GetMarkerHeight(arg1, arg2[0], arg2[1]);
+    ((TextWindow *)arg0)->unk1A824 = SeasonLayout_GetMarkerHeight(arg1, arg2[0], arg2[1]);
     p = arg0;
-    for (i = 0; i < *(u32 *)(arg0 + 0x1A820); i++) {
+    for (i = 0; i < ((TextWindow *)arg0)->unk1A820; i++) {
         q = p;
-        for (j = 0; j < *(u8 *)(arg0 + 0x1A83C); j++) {
+        for (j = 0; j < ((TextWindow *)arg0)->unk1A83C; j++) {
             void **e = *(void ***)(q + 0xF4);
             if (e != 0) {
                 Pane_SetY(*e, *(u32 *)(arg0 + 0x1A824) * j);
@@ -950,7 +969,7 @@ extern "C" void TextWindow_ResetPlace(u8 *arg0) {
 #pragma use_lmw_stmw on
 extern "C" void TextWindow_ClearLines(void *arg0) {
     u8 *p; u8 *q; u32 i; u32 j;
-    for (i = 0, p = (u8 *)arg0; i < *(u32 *)((u8 *)arg0 + 0x1A820); p += 0x50, i++) {
+    for (i = 0, p = (u8 *)arg0; i < ((TextWindow *)arg0)->unk1A820; p += 0x50, i++) {
         for (j = 0, q = p; j < *((u8 *)arg0 + 0x1A83C); q += 4, j++) {
             TextWindowLine_Clear(*(u8 **)(q + 0xF4));
             if (**(V280C88 ***)(q + 0xF4) != 0) {
@@ -1049,8 +1068,8 @@ void TextWindow_SetChoiceRow(u8 *arg0, s32 arg1) {
     TextWindow_ShowChoiceBar((struct Hold280B3C *)arg0, 1);
     Math_SetRect(rect, Label_GetLetterWidth(***(u8 ****)(arg0 + 0x1E4)), lbl_1_rodata_230FC[0],
                Label_GetLetterWidth(***(u8 ****)(arg0 + 0x1E4)) * 0x2F, Label_GetLetterHeight(***(u8 ****)(arg0 + 0x1E4)));
-    fn_1_22B944(*(void **)(arg0 + 0xCC), rect);
-    Pane_SetY(*(void **)(arg0 + 0xCC), arg1 * *(s32 *)(arg0 + 0x1A824));
+    fn_1_22B944(((TextWindow *)arg0)->unkCC, rect);
+    Pane_SetY(((TextWindow *)arg0)->unkCC, arg1 * ((TextWindow *)arg0)->unk1A824);
 }
 #pragma dont_inline reset
 #pragma cplusplus on
@@ -1709,7 +1728,7 @@ void TextWindow_SetFastTextAllowed(u8 *p, s32 v) { p[0x1A83F] = v; }
 
 void TextWindow_SetSkipAllowed(u8 *p, s32 v) { p[0x1A840] = v; }
 
-void TextWindow_SetRunning(u8 *p, s32 v) { p[0x1A841] = v; }
+void TextWindow_SetRunning(u8 *p, s32 v) { ((TextWindow *)p)->unk1A841 = v; }
 
 void *lbl_1_data_6DC64[3] = { 0, (void *)0xffffffff, (void *)TextWindow_StepType };
 void *lbl_1_data_6DC70[4] = { 0, (void *)0xffffffff, (void *)TextWindow_StepType, 0 };

@@ -22,6 +22,15 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/life/life_advantage_panel.h"
+
+/* Life Birth Date Picker: 0x3C0 bytes. */
+typedef struct LifeBirthDatePicker {
+    u8 pad0[0x344];
+    /* 344 */ void *unk344;
+    /* 348 */ void *unk348;
+    /* 34C */ void *unk34C;
+    u8 pad350[0x70];
+} LifeBirthDatePicker;
 void LifeInputPanel_Update(void *);
 void LifeInputPanel_KeepChoice(void *);
 void fn_1_4C05E8(void);
@@ -570,21 +579,21 @@ void LifeBirthDatePicker_Open(u8 *self) {
     month = ((u16 (*)(u8 *))PackedPlayer_GetBirthMonth)(p);
     day = ((u16 (*)(u8 *))PackedPlayer_GetBirthDay)(p);
     if (day) {
-        ((void (*)(void *, s32))NumberSpinner_SetValue)(*(void **)(self + 0x344), day);
+        ((void (*)(void *, s32))NumberSpinner_SetValue)(((LifeBirthDatePicker *)self)->unk344, day);
     } else {
-        ((void (*)(void *, s32))NumberSpinner_SetValue)(*(void **)(self + 0x344), 1);
+        ((void (*)(void *, s32))NumberSpinner_SetValue)(((LifeBirthDatePicker *)self)->unk344, 1);
     }
     ((s32 (*)())SeasonNumberSpinner_SetValueRange)(*(void **)(self + 0x344), 0x1F, 1);
     if (month) {
-        ((void (*)(void *, s32))NumberSpinner_SetValue)(*(void **)(self + 0x348), month);
+        ((void (*)(void *, s32))NumberSpinner_SetValue)(((LifeBirthDatePicker *)self)->unk348, month);
     } else {
-        ((void (*)(void *, s32))NumberSpinner_SetValue)(*(void **)(self + 0x348), 1);
+        ((void (*)(void *, s32))NumberSpinner_SetValue)(((LifeBirthDatePicker *)self)->unk348, 1);
     }
     ((s32 (*)())SeasonNumberSpinner_SetValueRange)(*(void **)(self + 0x348), 0xC, 1);
     if (year) {
-        ((void (*)(void *, s32))NumberSpinner_SetValue)(*(void **)(self + 0x34C), year - 0x76C);
+        ((void (*)(void *, s32))NumberSpinner_SetValue)(((LifeBirthDatePicker *)self)->unk34C, year - 0x76C);
     } else {
-        ((void (*)(void *, s32))NumberSpinner_SetValue)(*(void **)(self + 0x34C), 0x59);
+        ((void (*)(void *, s32))NumberSpinner_SetValue)(((LifeBirthDatePicker *)self)->unk34C, 0x59);
     }
     ((s32 (*)())SeasonNumberSpinner_SetValueRange)(*(void **)(self + 0x34C), 0x59, 0x44);
     year = NumberSpinner_GetValue(*(void **)(self + 0x34C)) + 0x76C;
@@ -613,9 +622,9 @@ void LifeBirthDatePicker_SetDate(void *arg0) {
     s32 a;
     u8 *obj;
     LifeInputPanel_KeepChoice(arg0);
-    a = NumberSpinner_GetValue(M2C_FIELD(arg0, void **, 0x34C)) + 0x76C;
-    b = NumberSpinner_GetValue(M2C_FIELD(arg0, void **, 0x348));
-    c = NumberSpinner_GetValue(M2C_FIELD(arg0, void **, 0x344));
+    a = NumberSpinner_GetValue(((LifeBirthDatePicker *)arg0)->unk34C) + 0x76C;
+    b = NumberSpinner_GetValue(((LifeBirthDatePicker *)arg0)->unk348);
+    c = NumberSpinner_GetValue(((LifeBirthDatePicker *)arg0)->unk344);
     obj = Life_GetNewPlayer();
     PackedPlayer_SetBirthYear(obj, a);
     PackedPlayer_SetBirthMonth(obj, b);
@@ -670,18 +679,18 @@ void LifeBirthDatePicker_UpdateDigit(void *arg0) {
     s32 b;
     m = ListCursor_GetIndex((u8 *)arg0 + 0x350);
     if (m <= 1) {
-        SeasonNumberSpinner_RefreshDigitCursor(M2C_FIELD(arg0, void **, 0x348));
-        SeasonNumberSpinner_ResetDigitCursor(M2C_FIELD(arg0, void **, 0x348), m == 1);
+        SeasonNumberSpinner_RefreshDigitCursor(((LifeBirthDatePicker *)arg0)->unk348);
+        SeasonNumberSpinner_ResetDigitCursor(((LifeBirthDatePicker *)arg0)->unk348, m == 1);
     } else if (m <= 3) {
-        SeasonNumberSpinner_RefreshDigitCursor(M2C_FIELD(arg0, void **, 0x344));
-        SeasonNumberSpinner_ResetDigitCursor(M2C_FIELD(arg0, void **, 0x344), m == 3);
+        SeasonNumberSpinner_RefreshDigitCursor(((LifeBirthDatePicker *)arg0)->unk344);
+        SeasonNumberSpinner_ResetDigitCursor(((LifeBirthDatePicker *)arg0)->unk344, m == 3);
     } else {
-        SeasonNumberSpinner_RefreshDigitCursor(M2C_FIELD(arg0, void **, 0x34C));
-        SeasonNumberSpinner_ResetDigitCursor(M2C_FIELD(arg0, void **, 0x34C), m == 5);
+        SeasonNumberSpinner_RefreshDigitCursor(((LifeBirthDatePicker *)arg0)->unk34C);
+        SeasonNumberSpinner_ResetDigitCursor(((LifeBirthDatePicker *)arg0)->unk34C, m == 5);
     }
-    a = NumberSpinner_GetValue(M2C_FIELD(arg0, void **, 0x34C)) - 100;
-    b = NumberSpinner_GetValue(M2C_FIELD(arg0, void **, 0x348));
-    SeasonNumberSpinner_SetValueRange(M2C_FIELD(arg0, void **, 0x344), Season_GetDaysInMonth(Season_GetCalendar(), a, b), 1);
+    a = NumberSpinner_GetValue(((LifeBirthDatePicker *)arg0)->unk34C) - 100;
+    b = NumberSpinner_GetValue(((LifeBirthDatePicker *)arg0)->unk348);
+    SeasonNumberSpinner_SetValueRange(((LifeBirthDatePicker *)arg0)->unk344, Season_GetDaysInMonth(Season_GetCalendar(), a, b), 1);
 }
 #pragma dont_inline reset
 

@@ -30,6 +30,18 @@
 #include "game/ui/page_scroll_list.h"
 #include "game/life/life_player.h"
 #include "game/ui/scroll_window.h"
+
+/* Player Score List: 0x50C bytes. */
+typedef struct PlayerScoreList {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    u8 pad1C[0x4F0];
+} PlayerScoreList;
 extern u32 Roster_GetSlotPitcherRole(void *p);
 extern s32 Season_GetMonth(void *arg0);
 extern s32 PlayerRanking_GetPlayer(void *, s32);
@@ -745,10 +757,10 @@ void PlayerScoreEntry_Copy(Elem4C5768 *dst, Elem4C5768 *src);
 int PlayerScoreList_AddBlock(void *arg0);
 
 int PlayerScoreList_Append(void *arg0, void *arg1) {
-    PlayerScoreEntry_Copy((Elem4C5768 *)((char *)*(void **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 0x14 + 12), (Elem4C5768 *)arg1);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    *(s32 *)((char *)arg0 + 0xc) += 1;
-    if (*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    PlayerScoreEntry_Copy((Elem4C5768 *)((char *)((PlayerScoreList *)arg0)->unk18 + ((PlayerScoreList *)arg0)->unkC * 0x14 + 12), (Elem4C5768 *)arg1);
+    ((PlayerScoreList *)arg0)->unk4 += 1;
+    ((PlayerScoreList *)arg0)->unkC += 1;
+    if (((PlayerScoreList *)arg0)->unkC >= 0x40) {
         PlayerScoreList_AddBlock(arg0);
     }
     return 1;
@@ -763,11 +775,11 @@ extern "C" int PlayerScoreList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((PlayerScoreList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((PlayerScoreList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((PlayerScoreList *)arg0)->unk4 = 0;
+    ((PlayerScoreList *)arg0)->unk8 = 1;
+    ((PlayerScoreList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -780,12 +792,12 @@ int PlayerScoreList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((PlayerScoreList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((PlayerScoreList *)arg0)->unk18 + 4) = node;
+    ((PlayerScoreList *)arg0)->unk18 = node;
+    ((PlayerScoreList *)arg0)->unk8 += 1;
+    ((PlayerScoreList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -804,13 +816,13 @@ extern void LifeSaveCard_BuildParts(void *);
 void *PlayerScoreList_InitBlock(void *arg0) {
     char *end = (char *)arg0 + 0x50c;
     char *p = (char *)arg0 + 0xc;
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_13EB90);
+    ((PlayerScoreList *)arg0)->vtable = ((u32 *)lbl_1_data_13EB90);
     do {
         PlayerScoreEntry_Init(p, 0, 0);
         p += 0x14;
     } while (p < end);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((PlayerScoreList *)arg0)->unk8 = (s32)arg0;
+    ((PlayerScoreList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 

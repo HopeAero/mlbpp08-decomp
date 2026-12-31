@@ -17,6 +17,20 @@
 #include "game/season/ui/calendar_day_grid.h"
 #include "game/roster/player_ranking.h"
 #include "game/season/season_dates.h"
+
+/* Club Set: 0x18 bytes. */
+typedef struct ClubSet {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    u8 pad8[0x10];
+} ClubSet;
+
+/* Club Team Map: 0x18 bytes. */
+typedef struct ClubTeamMap {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    u8 pad8[0x10];
+} ClubTeamMap;
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -1288,7 +1302,7 @@ int ClubSet_ArePositionsDifferent(void) {
 }
 
 int ClubSet_ArePositionsEqual(void *arg0, void *arg1) {
-    return *(s32 *)arg0 == *(s32 *)arg1;
+    return ((ClubSet *)arg0)->unk0 == *(s32 *)arg1;
 }
 
 s32 *ClubSet_CopyPosition(s32 *arg0, s32 *arg1) {
@@ -1689,8 +1703,8 @@ void ClubTeamMap_SetPosition(int* arg0, int arg1) {
 }
 
 void ClubTeamMap_InitTree(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((ClubTeamMap *)arg0)->unk0 = 0;
+    ((ClubTeamMap *)arg0)->unk4 = 0;
 }
 
 extern void ClubTeamMap_ClearTree(void *);
@@ -1882,8 +1896,8 @@ void ClubTeamMap_FreeTreeBranch(void *tree, L617_Node *node)
 }
 #pragma dont_inline reset
 void ClubSet_InitTree(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((ClubSet *)arg0)->unk0 = 0;
+    ((ClubSet *)arg0)->unk4 = 0;
 }
 
 extern void ClubSet_ClearTree(void *);

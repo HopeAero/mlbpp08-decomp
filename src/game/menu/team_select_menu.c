@@ -48,6 +48,38 @@
 #include "game/ui/blinker.h"
 #include "game/ui/team_logo.h"
 
+/* Team Select Menu: 0x14C70 bytes. */
+typedef struct TeamSelectMenu {
+    u8 pad0[0x2944];
+    /* 02944 */ u8 unk2944;
+    /* 02945 */ u8 unk2945;
+    u8 pad2946[0xE];
+    /* 02954 */ u32 unk2954;
+    /* 02958 */ u32 unk2958;
+    /* 0295C */ s32 unk295C;
+    /* 02960 */ s32 unk2960;
+    /* 02964 */ s32 unk2964;
+    /* 02968 */ s32 unk2968;
+    /* 0296C */ s32 unk296C;
+    u8 pad2970[0x4];
+    /* 02974 */ u8 unk2974;
+    u8 pad2975[0xA1B];
+    /* 03390 */ s16 unk3390;
+    /* 03392 */ s16 unk3392;
+    u8 pad3394[0x31C];
+    /* 036B0 */ void *unk36B0;
+    /* 036B4 */ void *unk36B4;
+    u8 pad36B8[0xB48];
+    /* 04200 */ void *unk4200;
+    u8 pad4204[0x184];
+    /* 04388 */ void *unk4388;
+    /* 0438C */ void *unk438C;
+    u8 pad4390[0x8618];
+    /* 0C9A8 */ void *unkC9A8;
+    /* 0C9AC */ void *unkC9AC;
+    u8 padC9B0[0x82C0];
+} TeamSelectMenu;
+
 typedef void (*MenuCallback)(void);
 
 extern s32 lbl_1_bss_25A10[];
@@ -1197,7 +1229,7 @@ void TeamSelectMenu_LoadFiles(u8 *arg0) {
         p += 4;
     }
     Model_LoadFiles(ModelFiles_Get(), 6);
-    if (arg0[0x2944] != 0 || arg0[0x2945] != 0) {
+    if (((TeamSelectMenu *)arg0)->unk2944 != 0 || ((TeamSelectMenu *)arg0)->unk2945 != 0) {
         TeamSelectMenu_LoadLogos(arg0);
     }
     Screen_SetState(arg0, 2);
@@ -1382,7 +1414,7 @@ void TeamSelectMenu_UpdateStep(Screen7606 *self) {
 #pragma cplusplus on
 /* When the Mii teams are ready, leaves the team choice for scene 9. */
 extern "C" void TeamSelectMenu_WaitMiis(u8 *arg0) {
-    if (Team_IsMii(*(s32 *)(arg0 + 0x2954)) == 0 && Team_IsMii(*(s32 *)(arg0 + 0x2958)) == 0) {
+    if (Team_IsMii((s32)((TeamSelectMenu *)arg0)->unk2954) == 0 && Team_IsMii((s32)((TeamSelectMenu *)arg0)->unk2958) == 0) {
         ((V760188 *)arg0)->vC0(9, 0);
         StepState_Set(arg0 + 0x2938, 0xB);
         Screen_SetState(arg0, 6);
@@ -2311,15 +2343,15 @@ extern "C" void TeamSelectMenu_ResetSlides(char *arg0, s32 arg1);
 extern "C" void TeamSelectMenu_UpdateListsOut(char *arg0) {
     switch (fn_1_8B58C(arg0 + 0x2938)) {
     case 0:
-        arg0[0x2974] = 0;
+        ((TeamSelectMenu *)arg0)->unk2974 = 0;
         TeamSelectMenu_ResetSlides(arg0, 0);
-        if (*(void **)(arg0 + 0x36B0) != 0) {
+        if (((TeamSelectMenu *)arg0)->unk36B0 != 0) {
             TeamSelectMenu_SlideFromTop(arg0, 2, (VDelObj75CB *)(arg0 + 0x34B0));
-            TeamSelectMenu_SlideFromTop(arg0, 2, (VDelObj75CB *)TeamGrid_GetRoot(*(void **)(arg0 + 0x36B0)));
+            TeamSelectMenu_SlideFromTop(arg0, 2, (VDelObj75CB *)TeamGrid_GetRoot(((TeamSelectMenu *)arg0)->unk36B0));
         }
-        if (*(void **)(arg0 + 0x36B4) != 0) {
+        if (((TeamSelectMenu *)arg0)->unk36B4 != 0) {
             TeamSelectMenu_SlideFromTop(arg0, 2, (VDelObj75CB *)(arg0 + 0x35B0));
-            TeamSelectMenu_SlideFromTop(arg0, 2, (VDelObj75CB *)TeamGrid_GetRoot(*(void **)(arg0 + 0x36B4)));
+            TeamSelectMenu_SlideFromTop(arg0, 2, (VDelObj75CB *)TeamGrid_GetRoot(((TeamSelectMenu *)arg0)->unk36B4));
         }
         StepState_GoToNextPart((s32 *)(arg0 + 0x2938));
     case 1:
@@ -2370,7 +2402,7 @@ void TeamSelectMenu_UpdateMatchupIn(char *self) {
         TeamSelectMenu_ResetSlides(self, 0);
             TeamSelectMenu_SlideFromLeft(self, 1, (void *)(self + 0x36c0));
             TeamSelectMenu_SlideFromRight(self, 1, (void *)(self + 0x37c0));
-        if (*(s32 *)(self + 0x296c) == 0) {
+        if (((TeamSelectMenu *)self)->unk296C == 0) {
             TeamSelectMenu_SlideFromLeft(self, 1, (void *)(self + 0x38d0));
             TeamSelectMenu_SlideFromLeft(self, 1, (void *)(self + 0x3ad0));
             TeamSelectMenu_SlideFromLeft(self, 1, (void *)(self + 0x3cf0));
@@ -2623,7 +2655,7 @@ void TeamSelectMenu_UpdateMatchupOut(char *arg0) {
         TeamSelectMenu_ResetSlides(arg0, 0);
         TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x36C0));
         TeamSelectMenu_SlideFromRight(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x37C0));
-        if (*(s32 *)(arg0 + 0x296C) == 0) {
+        if (((TeamSelectMenu *)arg0)->unk296C == 0) {
             TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x38D0));
             TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x3AD0));
             TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x3CF0));
@@ -2707,16 +2739,16 @@ void TeamSelectMenu_UpdateFadeOut(u8 *arg0) {
     s32 i;
     switch (fn_1_8B58C(arg0 + 0x2938)) {
     case 0:
-        t = fn_1_CF020(*(void **)(arg0 + 0x4200)) - 0.1f;
+        t = fn_1_CF020(((TeamSelectMenu *)arg0)->unk4200) - 0.1f;
         if (t < 0.0f) {
             t = 0.0f;
         }
-        Screen_SetQuadAlpha(*(void **)(arg0 + 0x4200), t);
+        Screen_SetQuadAlpha(((TeamSelectMenu *)arg0)->unk4200, t);
         for (i = 0; i < 30; i++) {
             Screen_SetQuadAlpha(*(void **)(arg0 + i * 4 + 0x4310), t);
         }
-        Screen_SetQuadAlpha(*(void **)(arg0 + 0x4388), t);
-        Screen_SetQuadAlpha(*(void **)(arg0 + 0x438C), t);
+        Screen_SetQuadAlpha(((TeamSelectMenu *)arg0)->unk4388, t);
+        Screen_SetQuadAlpha(((TeamSelectMenu *)arg0)->unk438C, t);
         if (t <= 0.0f) {
             StepState_GoToNextPart((s32 *)(arg0 + 0x2938));
         }
@@ -2734,30 +2766,30 @@ void TeamSelectMenu_UpdateFadeOut(u8 *arg0) {
 }
 /* Draws by lot who plays at home: the signs change over faster and faster and stop. */
 void TeamSelectMenu_UpdateSideDraw(u8 *arg0) {
-    if (*(s16 *)(arg0 + 0x3392) == 0) {
+    if (((TeamSelectMenu *)arg0)->unk3392 == 0) {
         s16 h;
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        *(s32 *)(arg0 + 0x296C) = !*(s32 *)(arg0 + 0x296C);
-        TeamSelectMenu_DrawHomeSigns((Screen7606 *)arg0, *(s32 *)(arg0 + 0x296C));
-        *(s32 *)(arg0 + 0x295C) = !*(s32 *)(arg0 + 0x296C);
-        *(s32 *)(arg0 + 0x2960) = *(s32 *)(arg0 + 0x296C) != 0;
-        TeamSelectMenu_ShowTeam(arg0, 0, *(u32 *)(arg0 + 0x2954), !*(s32 *)(arg0 + 0x296C), (u16)*(s32 *)(arg0 + 0x296C), 1);
-        TeamSelectMenu_ShowTeam(arg0, 1, *(u32 *)(arg0 + 0x2958), (u16)*(s32 *)(arg0 + 0x2960), (u16)*(s32 *)(arg0 + 0x296C), 1);
-        TeamSelectMenu_DrawUniformName(arg0, 0, *(u32 *)(arg0 + 0x2954), *(s32 *)(arg0 + 0x295C));
-        TeamSelectMenu_DrawUniformName(arg0, 1, *(u32 *)(arg0 + 0x2958), *(s32 *)(arg0 + 0x2960));
-        h = --*(s16 *)(arg0 + 0x3390);
+        ((TeamSelectMenu *)arg0)->unk296C = !((TeamSelectMenu *)arg0)->unk296C;
+        TeamSelectMenu_DrawHomeSigns((Screen7606 *)arg0, ((TeamSelectMenu *)arg0)->unk296C);
+        ((TeamSelectMenu *)arg0)->unk295C = !((TeamSelectMenu *)arg0)->unk296C;
+        ((TeamSelectMenu *)arg0)->unk2960 = ((TeamSelectMenu *)arg0)->unk296C != 0;
+        TeamSelectMenu_ShowTeam(arg0, 0, ((TeamSelectMenu *)arg0)->unk2954, !((TeamSelectMenu *)arg0)->unk296C, (u16)((TeamSelectMenu *)arg0)->unk296C, 1);
+        TeamSelectMenu_ShowTeam(arg0, 1, ((TeamSelectMenu *)arg0)->unk2958, (u16)((TeamSelectMenu *)arg0)->unk2960, (u16)((TeamSelectMenu *)arg0)->unk296C, 1);
+        TeamSelectMenu_DrawUniformName(arg0, 0, ((TeamSelectMenu *)arg0)->unk2954, ((TeamSelectMenu *)arg0)->unk295C);
+        TeamSelectMenu_DrawUniformName(arg0, 1, ((TeamSelectMenu *)arg0)->unk2958, ((TeamSelectMenu *)arg0)->unk2960);
+        h = --((TeamSelectMenu *)arg0)->unk3390;
         if (h == 0) {
             StepState_Set(arg0 + 0x2938, 7);
         } else if (h == 1) {
-            *(s16 *)(arg0 + 0x3392) = 0x1E;
+            ((TeamSelectMenu *)arg0)->unk3392 = 0x1E;
         } else {
-            *(s16 *)(arg0 + 0x3392) = h < 6 ? 0x14 - h * 3 : 6;
+            ((TeamSelectMenu *)arg0)->unk3392 = h < 6 ? 0x14 - h * 3 : 6;
         }
     } else {
-        *(s16 *)(arg0 + 0x3392) -= 1;
+        ((TeamSelectMenu *)arg0)->unk3392 -= 1;
     }
-    TeamSelectBat_Update(*(void **)(arg0 + 0xC9A8));
-    TeamSelectBat_Update(*(void **)(arg0 + 0xC9AC));
+    TeamSelectBat_Update(((TeamSelectMenu *)arg0)->unkC9A8);
+    TeamSelectBat_Update(((TeamSelectMenu *)arg0)->unkC9AC);
     TeamSelectBat_FollowHand(*(void **)(arg0 + 0xC9A8));
     TeamSelectBat_FollowHand(*(void **)(arg0 + 0xC9AC));
 }
@@ -2994,11 +3026,11 @@ extern s32 League_GetTeamLogoFile(s32);
 /* Tells which players have the buttons: both with two persons, one at a time with one. */
 void TeamSelectMenu_SetActiveSides(u8 *arg0, s32 arg1) {
     if (gGameState[0xE] == 1) {
-        *(s32 *)(arg0 + 0x2964) = 0;
-        *(s32 *)(arg0 + 0x2968) = 1;
+        ((TeamSelectMenu *)arg0)->unk2964 = 0;
+        ((TeamSelectMenu *)arg0)->unk2968 = 1;
     } else {
-        *(s32 *)(arg0 + 0x2964) = arg1;
-        *(s32 *)(arg0 + 0x2968) = arg1;
+        ((TeamSelectMenu *)arg0)->unk2964 = arg1;
+        ((TeamSelectMenu *)arg0)->unk2968 = arg1;
     }
 }
 
@@ -3099,7 +3131,7 @@ void TeamSelectMenu_LoadLogos(void *arg0) {
     s32 i;
     for (i = 0; i < 2; i++, q += 4) {
         u32 v;
-        if (((u8 *)arg0)[0x2945] != 0) {
+        if (((TeamSelectMenu *)arg0)->unk2945 != 0) {
             if (i == 0) {
                 v = League_GetTeamLogoFile((u32)League_GetFirstTeam());
             } else {
@@ -3121,7 +3153,7 @@ void TeamSelectMenu_LoadLogos(void *arg0) {
 void TeamSelectMenu_LoadTeamName(u8 *arg0, s32 arg1, s32 team) {
     if (Team_IsArrange(team) != 0) {
         u8 *info;
-        if (arg0[0x2945] != 0) {
+        if (((TeamSelectMenu *)arg0)->unk2945 != 0) {
             info = (u8 *)TeamSelectMenu_GetLeagueTeam(arg0, arg1);
         } else {
             info = (u8 *)Arrange_GetTeam(team);
@@ -3145,7 +3177,7 @@ void *TeamSelectMenu_GetLeagueTeam(u8 *, s32);
 void TeamSelectMenu_DrawWordmark(u8 *arg0, s32 arg1, s32 team) {
     if (Team_IsArrange(team) != 0) {
         u8 *info;
-        if (arg0[0x2945] != 0) {
+        if (((TeamSelectMenu *)arg0)->unk2945 != 0) {
             info = (u8 *)TeamSelectMenu_GetLeagueTeam(arg0, arg1);
         } else {
             info = (u8 *)Arrange_GetTeam(team);

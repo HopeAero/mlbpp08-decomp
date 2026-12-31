@@ -29,6 +29,13 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/season/season_setup_and_calendar.h"
 
+/* Season Setup Menu: 0x2C40 bytes. */
+typedef struct SeasonSetupMenu {
+    u8 pad0[0x2C34];
+    /* 2C34 */ void *unk2C34;
+    u8 pad2C38[0x8];
+} SeasonSetupMenu;
+
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 s32 sMsg66A9A4_15B7B8[2] = { 0x40000078, 0x4000007C };
 s32 sPos66A9A4[2] = { 0x4000008C, 0x40000090 };
@@ -1166,7 +1173,7 @@ extern "C" void SeasonSetupMenu_HandleSetupRows(u8 *arg0) {
             Screen_SetState(arg0, 7);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         } else if (ListCursor_GetIndex(arg0 + 0x2BA8) == 1) {
-            if (Node_IsVisible(*(void **)(arg0 + 0x2C34)) != 0) {
+            if (Node_IsVisible(((SeasonSetupMenu *)arg0)->unk2C34) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
                 ((VObj652B *)arg0)->vfC0(0xC9, 0);

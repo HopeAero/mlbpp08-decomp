@@ -34,6 +34,30 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/glyph_text.h"
 #include "game/match/announcer.h"
+
+/* Yes No Window: 0x590 bytes. */
+typedef struct YesNoWindow {
+    /* 000 */ void *vtbl;
+    u8 pad4[0xD8];
+    /* 0DC */ s32 unkDC;
+    u8 padE0[0x388];
+    /* 468 */ s32 unk468;
+    u8 pad46C[0xE4];
+    /* 550 */ void *unk550;
+    /* 554 */ void *unk554;
+    /* 558 */ void *unk558;
+    /* 55C */ void *unk55C;
+    /* 560 */ void *unk560;
+    u8 pad564[0xC];
+    /* 570 */ f32 unk570;
+    /* 574 */ f32 unk574;
+    u8 pad578[0x8];
+    /* 580 */ u8 unk580;
+    u8 pad581[0x1];
+    /* 582 */ u8 unk582;
+    /* 583 */ u8 unk583;
+    u8 pad584[0xC];
+} YesNoWindow;
 extern MSortState I296;
 #define MS_I (I296.i)
 #define MS_J (I296.j)
@@ -285,7 +309,7 @@ void *YesNoWindow_Create(void *self, void *a, void *a2, void *b, void *c) {
 /* Destroys a window with a yes or no question. */
 extern "C" void *YesNoWindow_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        ((Unk28276C *)arg0)->vtbl = ((s32 *)lbl_1_data_6DCE0);
+        ((YesNoWindow *)arg0)->vtbl = ((s32 *)lbl_1_data_6DCE0);
         if (((Unk28276C *)arg0)->m_554 != 0) {
             delete ((Unk28276C *)arg0)->m_554;
             ((Unk28276C *)arg0)->m_554 = 0;
@@ -353,19 +377,19 @@ void YesNoWindow_Update(u8 *p) {
     v.w = 1.0f;
     o.x = o.y = o.z = 0.0f;
     o.w = 1.0f;
-    ButtonIcon_GetSize(*(void **)(p + 0x550), &o);
-    switch (*(s32 *)(p + 0xDC)) {
+    ButtonIcon_GetSize(((YesNoWindow *)p)->unk550, &o);
+    switch (((YesNoWindow *)p)->unkDC) {
     case 0:
-        if (p[0x582] != 0) src = Pane_GetPos(*(void **)(p + 0x554));
-        else src = Pane_GetPos(*(void **)(p + 0x558));
+        if (((YesNoWindow *)p)->unk582 != 0) src = Pane_GetPos(((YesNoWindow *)p)->unk554);
+        else src = Pane_GetPos(((YesNoWindow *)p)->unk558);
         v.x = src[0];
         v.y = src[1];
         v.z = src[2];
         v.w = src[3];
         break;
     case 1:
-        if (p[0x582] != 0) src = Pane_GetPos(*(void **)(p + 0x55C));
-        else src = Pane_GetPos(*(void **)(p + 0x560));
+        if (((YesNoWindow *)p)->unk582 != 0) src = Pane_GetPos(((YesNoWindow *)p)->unk55C);
+        else src = Pane_GetPos(((YesNoWindow *)p)->unk560);
         v.x = src[0];
         v.y = src[1];
         v.z = src[2];
@@ -374,10 +398,10 @@ void YesNoWindow_Update(u8 *p) {
     default:
         return;
     }
-    v.x += -o.x + *(f32 *)(p + 0x570);
-    v.y += *(f32 *)(p + 0x574);
+    v.x += -o.x + ((YesNoWindow *)p)->unk570;
+    v.y += ((YesNoWindow *)p)->unk574;
     Vec_AddSelf(&v, Pane_GetPos(p + 0x470));
-    Pane_SetPos(*(void **)(p + 0x550), &v);
+    Pane_SetPos(((YesNoWindow *)p)->unk550, &v);
 }
 #pragma opt_optimizecontrolflow reset
 
@@ -412,10 +436,10 @@ void MessageWindow_Open(void *);
 void YesNoWindow_Open(void *arg0, s32 arg1, s32 arg2) {
     void *p;
     MessageWindow_Open(arg0);
-    M2C_FIELD(arg0, u8 *, 0x582) = M2C_FIELD(arg0, u8 *, 0x583);
-    p = M2C_FIELD(arg0, void **, 0x550);
+    ((YesNoWindow *)arg0)->unk582 = ((YesNoWindow *)arg0)->unk583;
+    p = ((YesNoWindow *)arg0)->unk550;
     M2C_FIELD(p, u8 *, 0x1EC) = 1;
-    M2C_FIELD(arg0, u8 *, 0x580) = 0;
+    ((YesNoWindow *)arg0)->unk580 = 0;
 }
 
 void MessageWindow_OpenQuietly(void *);
@@ -423,10 +447,10 @@ void MessageWindow_OpenQuietly(void *);
 void YesNoWindow_OpenQuietly(void *arg0) {
     void *p;
     MessageWindow_OpenQuietly(arg0);
-    M2C_FIELD(arg0, u8 *, 0x582) = M2C_FIELD(arg0, u8 *, 0x583);
-    p = M2C_FIELD(arg0, void **, 0x550);
+    ((YesNoWindow *)arg0)->unk582 = ((YesNoWindow *)arg0)->unk583;
+    p = ((YesNoWindow *)arg0)->unk550;
     M2C_FIELD(p, u8 *, 0x1EC) = 1;
-    M2C_FIELD(arg0, u8 *, 0x580) = 0;
+    ((YesNoWindow *)arg0)->unk580 = 0;
 }
 #pragma ppc_iro_level 0
 #define ABS282C0C(x) ((x) >= 0 ? (x) : -(x))
@@ -531,7 +555,7 @@ void YesNoWindow_Accept(void *arg0) {
     void *p;
     MessageWindow_Accept(arg0);
     *((u8 *)arg0 + 0x581) = *((u8 *)arg0 + 0x582);
-    p = *(void **)((u8 *)arg0 + 0x550);
+    p = ((YesNoWindow *)arg0)->unk550;
     *((u8 *)p + 0x1EC) = 0;
     ButtonIcon_SetFrame(p, 0);
 }
@@ -540,13 +564,13 @@ void YesNoWindow_Accept(void *arg0) {
 void YesNoWindow_Cancel(void *arg0) {
     void MessageWindow_Cancel(void *);
     void *p;
-    if (*((u8 *)arg0 + 0x582) != 0 && *(s32 *)((u8 *)arg0 + 0x468) == 0) {
+    if (*((u8 *)arg0 + 0x582) != 0 && ((YesNoWindow *)arg0)->unk468 == 0) {
         *((s8 *)arg0 + 0x582) = !*((const u8 *)arg0 + 0x582);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else {
         MessageWindow_Cancel(arg0);
         *((u8 *)arg0 + 0x581) = *((u8 *)arg0 + 0x582);
-        p = *(void **)((u8 *)arg0 + 0x550);
+        p = ((YesNoWindow *)arg0)->unk550;
         *((u8 *)p + 0x1EC) = 0;
         ButtonIcon_SetFrame(p, 0);
         *((u8 *)arg0 + 0x580) = 1;

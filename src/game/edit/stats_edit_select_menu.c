@@ -26,6 +26,28 @@
 #include "game/roster/player_code.h"
 #include "game/save/save_jobs.h"
 
+/* Stats Edit Select Menu: 0xEBD0 bytes. */
+typedef struct StatsEditSelectMenu {
+    u8 pad0[0x2938];
+    /* 2938 */ void *menuSavePort;
+    /* 293C */ u32 unk293C;
+    /* 2940 */ s32 unk2940;
+    u8 pad2944[0x108C];
+    /* 39D0 */ s32 unk39D0;
+    /* 39D4 */ f32 unk39D4;
+    /* 39D8 */ f32 unk39D8;
+    u8 pad39DC[0x4];
+    /* 39E0 */ s16 unk39E0;
+    /* 39E2 */ s16 unk39E2;
+    /* 39E4 */ s16 unk39E4;
+    u8 pad39E6[0x9D5E];
+    /* D744 */ s32 unkD744;
+    u8 padD748[0x428];
+    /* DB70 */ void *unkDB70;
+    /* DB74 */ void *unkDB74;
+    u8 padDB78[0x1058];
+} StatsEditSelectMenu;
+
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
     *dst = *src;
 }
@@ -435,7 +457,7 @@ void StatsEditSelectMenu_Build(u8 *arg0) {
     extern void *MenuSavePort_New(void *, s32);
     extern void StatsEditSelectMenu_BuildParts(void *);
     extern int Screen_SetState();
-    *(void **)(arg0 + 0x2938) = MenuSavePort_New(arg0, 0);
+    ((StatsEditSelectMenu *)arg0)->menuSavePort = MenuSavePort_New(arg0, 0);
     MenuScreen_Build(arg0);
     StatsEditSelectMenu_BuildParts(arg0);
     Screen_SetState(arg0, 5);
@@ -449,7 +471,7 @@ extern "C" void StatsEditSelectMenu_UpdateDoneButton(void *);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void StatsEditSelectMenu_Update(u8 *arg0) {
     Screen_Update(arg0);
-    switch (*(u32 *)(arg0 + 0x293C) & 3) {
+    switch (((StatsEditSelectMenu *)arg0)->unk293C & 3) {
     case 1:
         StatsEditSelectMenu_UpdateList(arg0);
         break;
@@ -463,14 +485,14 @@ extern "C" void StatsEditSelectMenu_Update(u8 *arg0) {
     }
 }
 extern "C" void StatsEditSelectMenu_Refresh(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0xD744) != 0 && *(s32 *)(arg0 + 0xDB74) != 0) {
-        f32 px = Pane_GetX(*(void **)(arg0 + 0xDB74));
-        s32 n = *(s32 *)(arg0 + 0x39d0);
-        f32 ox = *(f32 *)(arg0 + 0x39d4) * (f32)(n % 2);
+    if (((StatsEditSelectMenu *)arg0)->unkD744 != 0 && *(s32 *)(arg0 + 0xDB74) != 0) {
+        f32 px = Pane_GetX(((StatsEditSelectMenu *)arg0)->unkDB74);
+        s32 n = ((StatsEditSelectMenu *)arg0)->unk39D0;
+        f32 ox = ((StatsEditSelectMenu *)arg0)->unk39D4 * (f32)(n % 2);
         f32 sx = ox + px;
         f32 x = sx - 5.0f;
         f32 py = Pane_GetY(*(void **)(arg0 + 0xDB74));
-        f32 oy = *(f32 *)(arg0 + 0x39d8) * (f32)(*(s32 *)(arg0 + 0x39d0) / 2);
+        f32 oy = ((StatsEditSelectMenu *)arg0)->unk39D8 * (f32)(((StatsEditSelectMenu *)arg0)->unk39D0 / 2);
         f32 sy = oy + py;
         f32 y = sy - 5.0f;
         Pane_SetPosXY(*(void **)(arg0 + 0xD744), x, y);
@@ -485,9 +507,9 @@ public:
 };
 extern "C" void StatsEditSelectMenu_StartLeave(u8 *self) {
     if (MyDataSession_Get() != 0) {
-        ((s16 *)MyDataSession_Get())[2] = *(s16 *)(self + 0x39e2);
-        ((s16 *)MyDataSession_Get())[3] = *(s16 *)(self + 0x39e2);
-        ((s32 *)MyDataSession_Get())[2] = *(s32 *)(self + 0x39d0);
+        ((s16 *)MyDataSession_Get())[2] = ((StatsEditSelectMenu *)self)->unk39E2;
+        ((s16 *)MyDataSession_Get())[3] = ((StatsEditSelectMenu *)self)->unk39E2;
+        ((s32 *)MyDataSession_Get())[2] = ((StatsEditSelectMenu *)self)->unk39D0;
     }
     V2DF534 *o = *(V2DF534 **)(self + 0x10000 - 0x28bc);
     if (o != 0) {
@@ -961,10 +983,10 @@ extern "C" void StatsEditSelectMenu_UpdateExit(u8 *arg0) {
         *(s32 *)(arg0 + 0x10000 - 0x29d8) = 2;
         memset(arg0 + 0x39e6, 0, 0x10000 - 0x63c0);
         SavedPlayers_PackAllFromMatch(arg0 + 0x39e6);
-        MenuSavePort_StartWrite(*(void **)(arg0 + 0x2938), 9, arg0 + 0x39e6, 0x10000 - 0x63c0);
+        MenuSavePort_StartWrite(((StatsEditSelectMenu *)arg0)->menuSavePort, 9, arg0 + 0x39e6, 0x10000 - 0x63c0);
         break;
     case 2:
-        if (SavePort_IsBusy(*(void **)(arg0 + 0x2938)) == 0) {
+        if (SavePort_IsBusy(((StatsEditSelectMenu *)arg0)->menuSavePort) == 0) {
             ((V32FBDC *)arg0)->vC0(0x41, 0);
             Screen_SetState(arg0, 7);
         }
@@ -987,7 +1009,7 @@ extern "C" void StatsEditSelectMenu_UpdateExit(u8 *arg0) {
             *(s32 *)(arg0 + 0x10000 - 0x29d8) = 3;
         }
         if (MyDataSession_Get() != 0) {
-            s32 v = *(s32 *)(arg0 + (*(s32 *)(arg0 + 0x39d0) + *(s16 *)(arg0 + 0x39e2) * 14) * 4 + 0x2944);
+            s32 v = *(s32 *)(arg0 + (((StatsEditSelectMenu *)arg0)->unk39D0 + ((StatsEditSelectMenu *)arg0)->unk39E2 * 14) * 4 + 0x2944);
             ((s32 *)MyDataSession_Get())[0] = v;
         }
         ((V32FBDC *)arg0)->vC0(0x44, 0);
@@ -1086,9 +1108,9 @@ extern "C" void StatsEditSelectMenu_ShowPage(u8 *arg0) {
     f32 stepX;
     f32 stepY;
 
-    total = *(s32 *)(arg0 + 0x2940);
-    if (total > (*(s16 *)(arg0 + 0x39e2) + 1) * 14) {
-        total = (*(s16 *)(arg0 + 0x39e2) + 1) * 14;
+    total = ((StatsEditSelectMenu *)arg0)->unk2940;
+    if (total > (((StatsEditSelectMenu *)arg0)->unk39E2 + 1) * 14) {
+        total = (((StatsEditSelectMenu *)arg0)->unk39E2 + 1) * 14;
     }
     node = arg0 + 0x10000 - 0x2450;
     for (k = 0; k < 14; k++, node += 0x100) {
@@ -1106,8 +1128,8 @@ extern "C" void StatsEditSelectMenu_ShowPage(u8 *arg0) {
     stepX = 137.0f;
     Layout_GetPlace(0x486, 0x4000CC2C);
     stepY = 28.0f;
-    for (i = *(s16 *)(arg0 + 0x39e2) * 14; i < total; i++) {
-        row = i - *(s16 *)(arg0 + 0x39e2) * 14;
+    for (i = ((StatsEditSelectMenu *)arg0)->unk39E2 * 14; i < total; i++) {
+        row = i - ((StatsEditSelectMenu *)arg0)->unk39E2 * 14;
         cell = arg0 + row * 4;
         slot = cell + 0x10000;
         col = row % 2;
@@ -1140,17 +1162,17 @@ extern "C" void StatsEditSelectMenu_ShowPage(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void StatsEditSelectMenu_RefreshPages(u8 *arg0) {
-    s32 n = *(s16 *)(arg0 + 0x39e0);
+    s32 n = ((StatsEditSelectMenu *)arg0)->unk39E0;
     if (n > 1) {
-        NumberText_SetPageOf(*(void **)(arg0 + 0xDB70), (void *)(*(s16 *)(arg0 + 0x39e4) + 1), (void *)n, PageDigits(*(s16 *)(arg0 + 0x39e4) + 1), PageDigits(n), 0);
-        *(s16 *)(arg0 + 0x39e2) = *(s16 *)(arg0 + 0x39e4);
+        NumberText_SetPageOf(((StatsEditSelectMenu *)arg0)->unkDB70, (void *)(((StatsEditSelectMenu *)arg0)->unk39E4 + 1), (void *)n, PageDigits(((StatsEditSelectMenu *)arg0)->unk39E4 + 1), PageDigits(n), 0);
+        ((StatsEditSelectMenu *)arg0)->unk39E2 = ((StatsEditSelectMenu *)arg0)->unk39E4;
         ((void (*)(void *))StatsEditSelectMenu_ShowPage)(arg0);
-        if (*(s16 *)(arg0 + 0x39e2) == 0) {
+        if (((StatsEditSelectMenu *)arg0)->unk39E2 == 0) {
             (*(VObj2E5244 **)(arg0 + 0xE9B0))->vf10(0);
             (*(VObj2E5244 **)(arg0 + 0xE9B4))->vf10(1);
             ((VObj2E5244 *)(arg0 + 0xE9C0))->vf10(0);
             ((VObj2E5244 *)(arg0 + 0xEAC0))->vf10(1);
-        } else if (*(s16 *)(arg0 + 0x39e2) == *(s16 *)(arg0 + 0x39e0) - 1) {
+        } else if (((StatsEditSelectMenu *)arg0)->unk39E2 == ((StatsEditSelectMenu *)arg0)->unk39E0 - 1) {
             (*(VObj2E5244 **)(arg0 + 0xE9B0))->vf10(1);
             (*(VObj2E5244 **)(arg0 + 0xE9B4))->vf10(0);
             ((VObj2E5244 *)(arg0 + 0xE9C0))->vf10(1);

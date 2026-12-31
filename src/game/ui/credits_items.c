@@ -20,6 +20,7 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/sound/sound_director.h"
 #include "game/anim/anim.h"
+#include "game/ui/credits_screen_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -835,7 +836,7 @@ f32 Math_SinFloat_2BFD3C(f32 x) {
 
 void CreditsScreen_StartBatterMotion(u8 *arg0, int arg1, float arg2) {
     *(float *)(arg0 + 0x55694) = arg2;
-    *(void **)(arg0 + 0x55680) = fn_1_B9BD0(arg0 + 0x533B0);
+    ((CreditsScreen *)arg0)->unk55680 = fn_1_B9BD0(arg0 + 0x533B0);
     Anim_SetMotion(*(void **)(arg0 + 0x55680), 0x9d5, (s32)(*(void **)(arg0 + 0x55684 + arg1 * 4)), 0, 2);
     Anim_SetMirrored(*(void **)(arg0 + 0x55680), 1);
     Anim_UpdateBlend(*(void **)(arg0 + 0x55680), 0);

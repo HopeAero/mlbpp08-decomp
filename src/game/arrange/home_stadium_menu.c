@@ -18,6 +18,19 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/file/file_data.h"
 
+/* Team Flag: 0x410 bytes. */
+typedef struct TeamFlag {
+    u8 pad0[0xE0];
+    /* 0E0 */ u8 unkE0;
+    u8 padE1[0x10F];
+    /* 1F0 */ s32 unk1F0;
+    /* 1F4 */ void *unk1F4;
+    u8 pad1F8[0x108];
+    /* 300 */ void *teamInitial;
+    /* 304 */ void *unk304;
+    u8 pad308[0x108];
+} TeamFlag;
+
 extern void* lbl_1_data_4CD0[16];
 void Picture_SetPalettes(void*, void*);
 void* TeamFlag_Create(void*, s32);
@@ -106,8 +119,8 @@ extern "C" void Pane_SetPos(void *, void *);
 extern "C" void TeamFlag_Build(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
-    *(s32 *)(arg0 + 0x1F0) = 1;
-    *(void **)(arg0 + 0x1F4) = arg0 + 0x1F8;
+    ((TeamFlag *)arg0)->unk1F0 = 1;
+    ((TeamFlag *)arg0)->unk1F4 = arg0 + 0x1F8;
     Screen_AttachNode(arg0 + 0xF0, arg0);
     Pane_SetRoot(arg0 + 0xF0, 0);
     Picture_Load(arg0 + 0xF0, 0x219, 0x40020950);
@@ -115,22 +128,22 @@ extern "C" void TeamFlag_Build(u8 *arg0) {
     Screen_AttachNode(arg0 + 0x200, arg0);
     Pane_SetRoot(arg0 + 0x200, 0);
     Picture_Load(arg0 + 0x200, 0x219, 0x4002087C);
-    *(void **)(arg0 + 0x300) = TeamInitial_CreateIn(arg0, 1);
-    Pane_SetRoot(*(void **)(arg0 + 0x300), 0);
+    ((TeamFlag *)arg0)->teamInitial = TeamInitial_CreateIn(arg0, 1);
+    Pane_SetRoot(((TeamFlag *)arg0)->teamInitial, 0);
     Layout_LoadPoint(v, 0x219, 0x4001FAD0);
-    Pane_SetPos(*(void **)(arg0 + 0x300), v);
+    Pane_SetPos(((TeamFlag *)arg0)->teamInitial, v);
     Screen_AttachNode(arg0 + 0x310, arg0);
     Pane_SetRoot(arg0 + 0x310, 0);
     Picture_Load(arg0 + 0x310, 0xBDD, 0x40008D74);
-    if (arg0[0xE0] != 0) {
-        *(void **)(arg0 + 0x304) = TeamLogo_CreateOtherIn(arg0);
+    if (((TeamFlag *)arg0)->unkE0 != 0) {
+        ((TeamFlag *)arg0)->unk304 = TeamLogo_CreateOtherIn(arg0);
     } else {
-        *(void **)(arg0 + 0x304) = TeamLogo_CreateIn(arg0);
+        ((TeamFlag *)arg0)->unk304 = TeamLogo_CreateIn(arg0);
     }
-    Pane_SetRoot(*(void **)(arg0 + 0x304), 0);
-    TeamLogo_SetKind(*(void **)(arg0 + 0x304), 0);
+    Pane_SetRoot(((TeamFlag *)arg0)->unk304, 0);
+    TeamLogo_SetKind(((TeamFlag *)arg0)->unk304, 0);
     Layout_LoadPoint(v, 0x219, 0x4001FAD4);
-    Pane_SetPos(*(void **)(arg0 + 0x304), v);
+    Pane_SetPos(((TeamFlag *)arg0)->unk304, v);
 }
 
 #pragma optimize_for_size on
@@ -157,8 +170,8 @@ void TeamFlag_SetCapFromUniform(void *arg0, u8 *arg1) {
 /* Puts the letter and its colour on a team flag. */
 void TeamFlag_SetLetter(void *arg0, s32 arg1, u32 arg2) {
     if (arg2 <= 0x1F) {
-        TeamInitial_SetLetter(M2C_FIELD(arg0, void **, 0x300));
-        TeamInitial_SetColor(M2C_FIELD(arg0, void **, 0x300), arg2);
+        TeamInitial_SetLetter(((TeamFlag *)arg0)->teamInitial);
+        TeamInitial_SetColor(((TeamFlag *)arg0)->teamInitial, arg2);
         TeamFlag_SetMode(arg0, 0);
     }
 }
@@ -173,7 +186,7 @@ void TeamFlag_SetMode(void *, s32);
 /* Shows the logo of an MLB team on the flag. */
 void TeamFlag_ShowMlbLogo(u8 *arg0, s32 arg1) {
     if (Team_IsMlb(arg1) != 0) {
-        TeamLogo_SetTeam(M2C_FIELD(arg0, void **, 0x304), arg1);
+        TeamLogo_SetTeam(((TeamFlag *)arg0)->unk304, arg1);
         TeamFlag_SetMode(arg0, 1);
     }
 }

@@ -29,6 +29,20 @@
 #include "game/arrange/team_name_mark_menu.h"
 #include "game/season/season_save.h"
 
+/* Season System Menu: 0x2C40 bytes. */
+typedef struct SeasonSystemMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    u8 pad2BA8[0x70];
+    /* 2C18 */ s32 unk2C18;
+    u8 pad2C1C[0xC];
+    /* 2C28 */ void *unk2C28;
+    /* 2C2C */ void *unk2C2C;
+    /* 2C30 */ void *unk2C30;
+    /* 2C34 */ s32 unk2C34;
+    u8 pad2C38[0x8];
+} SeasonSystemMenu;
+
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
@@ -752,7 +766,7 @@ __declspec(section ".rodata") static void *lbl_1_rodata_406A0[15] = {
 void SeasonSystemMenu_SetStep(void *arg0, int arg1) {
     struct TT56E710 tbl;
     struct T56E710 sel;
-    *(s32 *)((char *)arg0 + 0x2BA4) = arg1;
+    ((SeasonSystemMenu *)arg0)->unk2BA4 = arg1;
     tbl = *(struct TT56E710 *)lbl_1_rodata_406A0;
     sel = tbl.t[arg1];
     SeasonSystemMenu_InstallStepMethod(arg0, &sel);
@@ -797,10 +811,10 @@ void SeasonSystemMenu_WaitSlotInfo(void *self) {
 void SeasonSystemMenu_HandleSlotList(u8 *arg0) {
     s32 idx;
     if (SeasonSaveReader_MustReload(SeasonSaveReader_Get()) != 0) {
-        SeasonSaveCard_Show(*(void **)(arg0 + 0x2C28), 0, 1);
-        SeasonSaveCard_Show(*(void **)(arg0 + 0x2C2C), 0, 1);
-        SeasonSaveCard_Show(*(void **)(arg0 + 0x2C30), 0, 1);
-        CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x2C18)), 1);
+        SeasonSaveCard_Show(((SeasonSystemMenu *)arg0)->unk2C28, 0, 1);
+        SeasonSaveCard_Show(((SeasonSystemMenu *)arg0)->unk2C2C, 0, 1);
+        SeasonSaveCard_Show(((SeasonSystemMenu *)arg0)->unk2C30, 0, 1);
+        CursorFrame_SetStill((void *)(((SeasonSystemMenu *)arg0)->unk2C18), 1);
         SeasonSystemMenu_SetStep(arg0, 0);
     } else if (Input_IsUpPressed(0)) {
         ListCursor_MoveUp(arg0 + 0x2BA8);
@@ -813,7 +827,7 @@ void SeasonSystemMenu_HandleSlotList(u8 *arg0) {
     } else if (Input_IsAcceptPressed(0)) {
         idx = ListCursor_GetIndex(arg0 + 0x2BA8);
         SeasonSaveReader_StartSave(SeasonSaveReader_Get(), idx);
-        CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x2C18)), 1);
+        CursorFrame_SetStill((void *)(((SeasonSystemMenu *)arg0)->unk2C18), 1);
         SeasonSystemMenu_SetStep(arg0, 3);
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     } else if (Input_IsCancelPressed(0)) {
@@ -828,10 +842,10 @@ void SeasonSystemMenu_HandleSlotList(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void SeasonSystemMenu_HandleMainMenuButton(u8 *arg0) {
     if (SeasonSaveReader_MustReload(SeasonSaveReader_Get()) != 0) {
-        SeasonSaveCard_Show(*(void **)(arg0 + 0x2C28), 0, 1);
-        SeasonSaveCard_Show(*(void **)(arg0 + 0x2C2C), 0, 1);
-        SeasonSaveCard_Show(*(void **)(arg0 + 0x2C30), 0, 1);
-        CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x2C18)), 1);
+        SeasonSaveCard_Show(((SeasonSystemMenu *)arg0)->unk2C28, 0, 1);
+        SeasonSaveCard_Show(((SeasonSystemMenu *)arg0)->unk2C2C, 0, 1);
+        SeasonSaveCard_Show(((SeasonSystemMenu *)arg0)->unk2C30, 0, 1);
+        CursorFrame_SetStill((void *)(((SeasonSystemMenu *)arg0)->unk2C18), 1);
         SeasonSystemMenu_SetStep(arg0, 0);
     } else if (Input_IsUpPressed(0)) {
         ListCursor_SetIndex(arg0 + 0x2BA8, 2);
@@ -845,7 +859,7 @@ extern "C" void SeasonSystemMenu_HandleMainMenuButton(u8 *arg0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsAcceptPressed(0)) {
         SeasonSystemMenu_SetStep(arg0, 4);
-        CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x2C18)), 1);
+        CursorFrame_SetStill((void *)(((SeasonSystemMenu *)arg0)->unk2C18), 1);
         YesNoWindow_SetText(*(void **)(arg0 + 0x2C34), Text_GetSeasonText(0x14, 0), 1, 0, 0x19);
         YesNoWindow_Open(*(void **)(arg0 + 0x2C34), 1, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -869,11 +883,11 @@ void SeasonSystemMenu_RefreshSystemChoices(u8 *arg0) {
                 s32 v = (s32)SeasonSaveReader_GetSeasonBlock(SeasonSaveReader_Get());
                 SeasonSaveCard_Show(((void **)(arg0 + 0x2C28))[ListCursor_GetIndex(arg0 + 0x2BA8)], (void *)v, 1);
             } else if (SeasonSaveReader_WasRefused(SeasonSaveReader_Get()) == 0) {
-                SeasonSaveCard_Show(*(void **)(arg0 + 0x2C28), 0, 1);
-                SeasonSaveCard_Show(*(void **)(arg0 + 0x2C2C), 0, 1);
-                SeasonSaveCard_Show(*(void **)(arg0 + 0x2C30), 0, 1);
+                SeasonSaveCard_Show(((SeasonSystemMenu *)arg0)->unk2C28, 0, 1);
+                SeasonSaveCard_Show(((SeasonSystemMenu *)arg0)->unk2C2C, 0, 1);
+                SeasonSaveCard_Show(((SeasonSystemMenu *)arg0)->unk2C30, 0, 1);
             }
-            CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x2C18)), 0);
+            CursorFrame_SetStill((void *)(((SeasonSystemMenu *)arg0)->unk2C18), 0);
             SeasonSystemMenu_SetStep(arg0, 1);
         }
     }
@@ -882,8 +896,8 @@ void SeasonSystemMenu_RefreshSystemChoices(u8 *arg0) {
 #pragma cplusplus on
 /* Returns to the main menu if the player confirms. */
 extern "C" void SeasonSystemMenu_FinishMainMenuPrompt(u8 *arg0) {
-    if (YesNoWindow_IsWaiting((void *)(*(s32 *)(arg0 + 0x2C34))) == 0) {
-        if (YesNoWindow_ReadAnswer((void *)(*(s32 *)(arg0 + 0x2C34))) != 0) {
+    if (YesNoWindow_IsWaiting((void *)(((SeasonSystemMenu *)arg0)->unk2C34)) == 0) {
+        if (YesNoWindow_ReadAnswer((void *)(((SeasonSystemMenu *)arg0)->unk2C34)) != 0) {
             ((Obj64996C *)arg0)->vC0(5, 0);
             Screen_SetState(arg0, 7);
         } else {

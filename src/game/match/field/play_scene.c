@@ -60,6 +60,7 @@
 #include "game/model/model_files.h"
 #include "game/quick_play/quick_play_screen.h"
 #include "game/screen.h"
+#include "game/match/field/play_scene_data.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void PlayScene_SetFielderPartMotion(void *, s32, s32, s32, s32, s32);
@@ -1062,7 +1063,7 @@ void PlayScene_UpdateAll(u8 *arg0) {
     void PlayScene_FixBatInHand(u8 *);
     void PlayScene_FixOnDeckBat(u8 *);
 
-    *(s32 *)(arg0 + 0x44) = 1;
+    ((PlayScene *)arg0)->unk44 = 1;
     if (*((u8 *)gMatch + 0x3C8) == 4 && *(u8 *)gField != 0xB) {
         lbl_1_bss_1E138 = 0;
     }
@@ -1071,7 +1072,7 @@ void PlayScene_UpdateAll(u8 *arg0) {
     PlayScene_UpdateOnDeckBat(arg0);
     PlayScene_PlaceCamera(arg0);
     Camera_SetPlayZoom(arg0);
-    Camera_SaveProjection(*(u8 **)(arg0 + 0x4C));
+    Camera_SaveProjection(((PlayScene *)arg0)->unk4C);
     PlayScene_CullCharacters(arg0);
     PlayScene_UpdateBall(arg0);
     PlayScene_PlaceFielders(arg0);
@@ -1141,7 +1142,7 @@ void PlayScene_ScaleHomeRunBall(void *arg0) {
                 t = 1.3f;
             }
         }
-        PlayScene_SetPropScale(arg0, M2C_FIELD(arg0, void **, 0x9C), 0.626958f * t);
+        PlayScene_SetPropScale(arg0, ((PlayScene *)arg0)->unk9C, 0.626958f * t);
     }
 }
 #pragma cplusplus on
@@ -1672,7 +1673,7 @@ void PlayScene_CreateModels(Obj3797F0 *arg0) {
 
 /* Tells whether the models of the scene are made. */
 int PlayScene_IsReady(u8 *arg0) {
-    return *(int *)(arg0 + 0x80);
+    return ((PlayScene *)arg0)->unk80;
 }
 extern void Model_SetCatcherGear(void *, s32);
 extern void Model_SetGloveColor(void *, s32);
@@ -1799,7 +1800,7 @@ extern u8 Player_GetBattingSide(void *data);
 extern void RunnerModel_SetSide(void *obj, s32 flag);
 /* Dresses the batter who waits on deck. */
 void PlayScene_DressOnDeckBatter(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x80) != 0 && M2C_FIELD(arg0, void **, 0xCC) != 0) {
+    if (((PlayScene *)arg0)->unk80 != 0 && ((PlayScene *)arg0)->unkCC != 0) {
         Match_IsPracticeMode();
         Match_IsPracticeMode();
         Match_IsPracticeMode();
@@ -1810,13 +1811,13 @@ void PlayScene_DressOnDeckBatter(void *arg0) {
                 Practice_GetUniformClash();
             }
         }
-        Look_DressForMatch(M2C_FIELD(arg0, void **, 0xCC), ((MatchState *)gMatch)->unk19F28, M2C_FIELD(gMatch, s32 *, 0x19EF0));
+        Look_DressForMatch(((PlayScene *)arg0)->unkCC, ((MatchState *)gMatch)->unk19F28, M2C_FIELD(gMatch, s32 *, 0x19EF0));
         if (Player_GetBattingSide(((MatchState *)gMatch)->unk19F28) == 0) {
-            RunnerModel_SetSide(M2C_FIELD(arg0, void **, 0xCC), 0);
-            Anim_SetMirrored(fn_1_B9BD0(M2C_FIELD(arg0, void **, 0xCC)), 0);
+            RunnerModel_SetSide(((PlayScene *)arg0)->unkCC, 0);
+            Anim_SetMirrored(fn_1_B9BD0(((PlayScene *)arg0)->unkCC), 0);
         } else {
-            RunnerModel_SetSide(M2C_FIELD(arg0, void **, 0xCC), 1);
-            Anim_SetMirrored(fn_1_B9BD0(M2C_FIELD(arg0, void **, 0xCC)), 1);
+            RunnerModel_SetSide(((PlayScene *)arg0)->unkCC, 1);
+            Anim_SetMirrored(fn_1_B9BD0(((PlayScene *)arg0)->unkCC), 1);
         }
     }
 }
@@ -1866,10 +1867,10 @@ void PlayScene_UpdateBall(u8 *arg0) {
     f32 angle;
     f32 v;
 
-    if (M2C_FIELD(arg0, void **, 0x9C) == 0) {
+    if (((PlayScene *)arg0)->unk9C == 0) {
         angle = 0.0f;
     } else {
-        PlayScene_SetFieldPos(arg0, M2C_FIELD(arg0, void **, 0x9C), ((FieldPlay *)gField)->ballX, ((FieldPlay *)gField)->ballZ, ((FieldPlay *)gField)->ballY);
+        PlayScene_SetFieldPos(arg0, ((PlayScene *)arg0)->unk9C, ((FieldPlay *)gField)->ballX, ((FieldPlay *)gField)->ballZ, ((FieldPlay *)gField)->ballY);
         p = (u8 *)gField;
         angle = 3.1415927f * (f32)(u16)(360 - M2C_FIELD(p, u16 *, 0x2FB4)) / 180.0f;
         v = M2C_FIELD(p, f32 *, 0x2FD8);
@@ -1879,13 +1880,13 @@ void PlayScene_UpdateBall(u8 *arg0) {
         if (v < -6.2831855f) {
             v = -6.2831855f;
         }
-        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x9C), f32 *, 0x50) += v;
-        Math_WrapRadians(arg0, (f32 *)(M2C_FIELD(arg0, u8 **, 0x9C) + 0x50));
-        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x9C), f32 *, 0x54) = angle;
-        Math_WrapRadians(arg0, (f32 *)(M2C_FIELD(arg0, u8 **, 0x9C) + 0x54));
-        Node3D_SetChanged(M2C_FIELD(arg0, void **, 0x9C), 1);
-        if (M2C_FIELD(arg0, void **, 0x98) != 0) {
-            PlayScene_SetFieldPos(arg0, M2C_FIELD(arg0, void **, 0x98), ((FieldPlay *)gField)->ballX, ((FieldPlay *)gField)->ballZ, 0.0f);
+        M2C_FIELD((u8 *)((PlayScene *)arg0)->unk9C, f32 *, 0x50) += v;
+        Math_WrapRadians(arg0, (f32 *)((u8 *)((PlayScene *)arg0)->unk9C + 0x50));
+        M2C_FIELD((u8 *)((PlayScene *)arg0)->unk9C, f32 *, 0x54) = angle;
+        Math_WrapRadians(arg0, (f32 *)((u8 *)((PlayScene *)arg0)->unk9C + 0x54));
+        Node3D_SetChanged(((PlayScene *)arg0)->unk9C, 1);
+        if (((PlayScene *)arg0)->unk98 != 0) {
+            PlayScene_SetFieldPos(arg0, ((PlayScene *)arg0)->unk98, ((FieldPlay *)gField)->ballX, ((FieldPlay *)gField)->ballZ, 0.0f);
         }
     }
 }
@@ -1894,7 +1895,7 @@ void PlayScene_UpdateBall(u8 *arg0) {
 struct VObj37AD { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 /* Shows the ball. */
 extern "C" void PlayScene_ShowBall(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x80) != 0) {
+    if (((PlayScene *)arg0)->unk80 != 0) {
         VObj37AD *obj = *(VObj37AD **)(arg0 + 0x9C);
         if (obj != 0) {
             obj->vf10(1);
@@ -1908,7 +1909,7 @@ extern "C" void PlayScene_ShowBall(u8 *arg0) {
 #pragma cplusplus on
 /* Hides the ball. */
 extern "C" void PlayScene_HideBall(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x80) != 0) {
+    if (((PlayScene *)arg0)->unk80 != 0) {
         VObj37AD *obj = *(VObj37AD **)(arg0 + 0x9C);
         if (obj != 0) {
             obj->vf10(0);
@@ -1921,7 +1922,7 @@ extern "C" void PlayScene_HideBall(u8 *arg0) {
 #pragma cplusplus on
 /* Shows the shadow of the ball. */
 extern "C" void PlayScene_ShowBallShadow(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x80) != 0) {
+    if (((PlayScene *)arg0)->unk80 != 0) {
         VObj37AD *obj = *(VObj37AD **)(arg0 + 0x98);
         if (obj != 0) {
             if (obj != 0) {
@@ -1936,7 +1937,7 @@ extern "C" void PlayScene_ShowBallShadow(u8 *arg0) {
 #pragma cplusplus on
 /* Hides the shadow of the ball. */
 extern "C" void PlayScene_HideBallShadow(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x80) != 0) {
+    if (((PlayScene *)arg0)->unk80 != 0) {
         VObj37AD *obj = *(VObj37AD **)(arg0 + 0x98);
         if (obj != 0) {
             if (obj != 0) {
@@ -2008,7 +2009,7 @@ struct VObjSlot { virtual void vf08(); virtual void vf0C(); virtual int vf10(int
 extern "C" void PlayScene_ShowFielder(u8 *arg0, u8 arg1)
 {
     VObjSlot *p;
-    if (*(s32 *)(arg0 + 0x80) != 0 && arg1 <= 12) {
+    if (((PlayScene *)arg0)->unk80 != 0 && arg1 <= 12) {
         if (arg1 < 9) {
             p = ((VObjSlot **)(arg0 + 0xF0))[arg1];
             if (p != 0) {
@@ -2027,7 +2028,7 @@ extern "C" void PlayScene_ShowFielder(u8 *arg0, u8 arg1)
 extern "C" void PlayScene_HideFielder(u8 *arg0, u8 arg1)
 {
     VObjSlot *p;
-    if (*(s32 *)(arg0 + 0x80) != 0 && arg1 <= 12) {
+    if (((PlayScene *)arg0)->unk80 != 0 && arg1 <= 12) {
         if (arg1 < 9) {
             p = ((VObjSlot **)(arg0 + 0xF0))[arg1];
             if (p != 0) {
@@ -2164,7 +2165,7 @@ extern "C" void PlayScene_PlaceOnDeckBatter(u8 *arg0) {
         u8 *e = (u8 *)gField;
         f32 k = 10.26739f;
         f32 z = 0.02f + *(f32 *)(e + 0x24EC);
-        Model_SetPosition(*(void **)(arg0 + 0xCC), Math_SetVec4(v, k * *(f32 *)(e + 0x24E4), k * z, k * *(f32 *)(e + 0x24E8)));
+        Model_SetPosition(((PlayScene *)arg0)->unkCC, Math_SetVec4(v, k * *(f32 *)(e + 0x24E4), k * z, k * *(f32 *)(e + 0x24E8)));
         PlayScene_TurnRunner(arg0, 4);
     }
 }
@@ -2174,25 +2175,25 @@ extern "C" void PlayScene_PlaceBat(u8 *arg0) {
     extern void *fn_1_16CB4C(void *);
     extern void FieldBat_SetTransform(void *, void *);
     extern void Model_GetBoneTransform(void *, void *, s32);
-    if (*(void **)(arg0 + 0x114) != 0) {
+    if (((PlayScene *)arg0)->unk114 != 0) {
         if (Bat_IsLetGo() == 0) {
             Blk30_33BAD8 a;
             Blk30_33BAD8 b;
             fn_1_2BDF98(&a);
-            if (*(void **)(arg0 + 0xD0) != 0) {
-                Model_GetBoneTransform(&b, *(void **)(arg0 + 0xD0), 0x12);
+            if (((PlayScene *)arg0)->unkD0 != 0) {
+                Model_GetBoneTransform(&b, ((PlayScene *)arg0)->unkD0, 0x12);
                 Math_CopyMatrix_33BAD8(&a, &b);
-                FieldBat_SetTransform(*(void **)(arg0 + 0x114), &a);
+                FieldBat_SetTransform(((PlayScene *)arg0)->unk114, &a);
             }
         } else {
             f32 r;
-            PlayScene_SetFieldPos(arg0, fn_1_16CB4C(*(void **)(arg0 + 0x114)),
+            PlayScene_SetFieldPos(arg0, fn_1_16CB4C(((PlayScene *)arg0)->unk114),
                         ((FieldPlay *)gField)->unk3014,
                         ((FieldPlay *)gField)->unk3018,
                         ((FieldPlay *)gField)->unk301C);
             r = Angle_Wrap(3.1415927f * ((FieldPlay *)gField)->unk302C / 180.0f);
-            *(f32 *)((u8 *)fn_1_16CB4C(*(void **)(arg0 + 0x114)) + 0x54) = r;
-            Node3D_SetChanged(fn_1_16CB4C(*(void **)(arg0 + 0x114)), 1);
+            *(f32 *)((u8 *)fn_1_16CB4C(((PlayScene *)arg0)->unk114) + 0x54) = r;
+            Node3D_SetChanged(fn_1_16CB4C(((PlayScene *)arg0)->unk114), 1);
         }
     }
 }
@@ -2201,7 +2202,7 @@ extern "C" void FieldBat_SetVisible(void *, s32);
 /* Shows the broken piece of the bat if the bat broke, and hides it if not. */
 extern "C" void PlayScene_ShowBrokenBat(u8 *arg0) {
     extern u8 *gAtBat;
-    void *p = *(void **)(arg0 + 0x11C);
+    void *p = ((PlayScene *)arg0)->unk11C;
     if (p != 0 && *(s32 *)(arg0 + 0xBC) != 0) {
         if (*(gAtBat + 0x37C3E) != 1) {
             FieldBat_SetVisible(p, 0);
@@ -2215,7 +2216,7 @@ extern "C" void PlayScene_ShowBrokenBat(u8 *arg0) {
 
 /* Hides the broken piece of the bat. */
 extern "C" void PlayScene_HideBrokenBat(u8 *arg0) {
-    void *p = *(void **)(arg0 + 0x11C);
+    void *p = ((PlayScene *)arg0)->unk11C;
     if (p != 0 && *(s32 *)(arg0 + 0xBC) != 0) {
         FieldBat_SetVisible(p, 0);
         (*(VObjSlot **)(arg0 + 0xBC))->vf10(0);
@@ -2227,24 +2228,24 @@ extern "C" void Node3D_SetChanged(void *, s32);
 extern "C" void PlayScene_SetFieldPos(void *arg0, void *arg1, f32 a, f32 b, f32 c);
 /* Puts the broken piece of the bat where it is flying. */
 extern "C" void PlayScene_PlaceBrokenBat(u8 *arg0) {
-    void *obj = *(void **)(arg0 + 0x11C);
+    void *obj = ((PlayScene *)arg0)->unk11C;
     u8 *p;
     f32 r;
 
-    if (obj != 0 && *(void **)(arg0 + 0xBC) != 0) {
+    if (obj != 0 && ((PlayScene *)arg0)->unkBC != 0) {
         p = (u8 *)gField;
         PlayScene_SetFieldPos(arg0, fn_1_16CB4C(obj), M2C_FIELD(p, f32 *, 0x3030), M2C_FIELD(p, f32 *, 0x3034), M2C_FIELD(p, f32 *, 0x3038));
         r = Angle_Wrap(3.1415927f * ((FieldPlay *)gField)->unk304C / 180.0f);
-        *(f32 *)((u8 *)fn_1_16CB4C(*(void **)(arg0 + 0x11C)) + 0x58) = r;
+        *(f32 *)((u8 *)fn_1_16CB4C(((PlayScene *)arg0)->unk11C) + 0x58) = r;
         r = Angle_Wrap(3.1415927f * ((FieldPlay *)gField)->unk3050 / 180.0f);
-        *(f32 *)((u8 *)fn_1_16CB4C(*(void **)(arg0 + 0x11C)) + 0x54) = r;
-        Node3D_SetChanged(fn_1_16CB4C(*(void **)(arg0 + 0x11C)), 1);
+        *(f32 *)((u8 *)fn_1_16CB4C(((PlayScene *)arg0)->unk11C) + 0x54) = r;
+        Node3D_SetChanged(fn_1_16CB4C(((PlayScene *)arg0)->unk11C), 1);
         p = (u8 *)gField;
-        PlayScene_SetFieldPos(arg0, *(void **)(arg0 + 0xBC), M2C_FIELD(p, f32 *, 0x3030), M2C_FIELD(p, f32 *, 0x3034), M2C_FIELD(p, f32 *, 0x3038));
-        *(f32 *)(*(u8 **)(arg0 + 0xBC) + 0x44) = 0.0f;
-        *(f32 *)(*(u8 **)(arg0 + 0xBC) + 0x58) = Angle_Wrap(3.1415927f * ((FieldPlay *)gField)->unk304C / 180.0f);
-        *(f32 *)(*(u8 **)(arg0 + 0xBC) + 0x54) = Angle_Wrap(3.1415927f * ((FieldPlay *)gField)->unk3050 / 180.0f);
-        Node3D_SetChanged(*(void **)(arg0 + 0xBC), 1);
+        PlayScene_SetFieldPos(arg0, ((PlayScene *)arg0)->unkBC, M2C_FIELD(p, f32 *, 0x3030), M2C_FIELD(p, f32 *, 0x3034), M2C_FIELD(p, f32 *, 0x3038));
+        *(f32 *)((u8 *)((PlayScene *)arg0)->unkBC + 0x44) = 0.0f;
+        *(f32 *)((u8 *)((PlayScene *)arg0)->unkBC + 0x58) = Angle_Wrap(3.1415927f * ((FieldPlay *)gField)->unk304C / 180.0f);
+        *(f32 *)((u8 *)((PlayScene *)arg0)->unkBC + 0x54) = Angle_Wrap(3.1415927f * ((FieldPlay *)gField)->unk3050 / 180.0f);
+        Node3D_SetChanged(((PlayScene *)arg0)->unkBC, 1);
     }
 }
 #pragma cplusplus reset
@@ -2271,7 +2272,7 @@ extern "C" void PlayScene_PlaceCoaches(u8 *arg0) {
 
 /* Shows a runner, the on-deck batter or a coach. */
 extern "C" void PlayScene_ShowRunner(u8 *arg0, u8 arg1) {
-    if (*(s32 *)(arg0 + 0x80) == 0) {
+    if (((PlayScene *)arg0)->unk80 == 0) {
         return;
     }
     if (arg1 < 4) {
@@ -2294,7 +2295,7 @@ extern "C" void PlayScene_ShowRunner(u8 *arg0, u8 arg1) {
 
 /* Hides a runner, the on-deck batter or a coach. */
 extern "C" void PlayScene_HideRunner(u8 *arg0, u8 arg1) {
-    if (*(s32 *)(arg0 + 0x80) != 0) {
+    if (((PlayScene *)arg0)->unk80 != 0) {
         if (arg1 < 4) {
             VObj37AD *obj = ((VObj37AD **)(arg0 + 0xD0))[arg1];
             if (obj != 0) {
@@ -2370,7 +2371,7 @@ extern "C" f32 *Math_GetVectorItem(void *v, s32 i) {
 
 /* Shows the mark over a fielder. */
 extern "C" void PlayScene_ShowCursor(u8 *arg0, s32 arg1) {
-    if (*(s32 *)(arg0 + 0x80) != 0) {
+    if (((PlayScene *)arg0)->unk80 != 0) {
         VObjSlot *obj = *(VObjSlot **)(arg0 + (arg1 + 2) * 4 + 0x98);
         if (obj != 0) {
             obj->vf10(1);
@@ -2380,7 +2381,7 @@ extern "C" void PlayScene_ShowCursor(u8 *arg0, s32 arg1) {
 
 /* Hides the mark over a fielder. */
 extern "C" void PlayScene_HideCursor(u8 *arg0, s32 arg1) {
-    if (*(s32 *)(arg0 + 0x80) != 0) {
+    if (((PlayScene *)arg0)->unk80 != 0) {
         VObj37AD *obj = *(VObj37AD **)(arg0 + (arg1 + 2) * 4 + 0x98);
         if (obj != 0) {
             obj->vf10(0);
@@ -2393,7 +2394,7 @@ extern "C" void PlayScene_HideCursor(u8 *arg0, s32 arg1) {
 extern "C" void Node3D_SetChanged(void *, s32);
 /* Puts the mark over a fielder at a given turn. */
 extern "C" void PlayScene_SetCursorTurn(u8 *arg0, s32 arg1, s32 arg2) {
-    if (*(s32 *)(arg0 + 0x80) != 0) {
+    if (((PlayScene *)arg0)->unk80 != 0) {
         u8 **slot = (u8 **)(arg0 + 0x98) + (arg2 + 2);
         u8 deg = arg1 % 180;
         if (*slot != 0) {
@@ -2408,7 +2409,7 @@ extern "C" void PlayScene_SetCursorTurn(u8 *arg0, s32 arg1, s32 arg2) {
 
 /* Turns the mark over a fielder a little each frame. */
 extern "C" void PlayScene_SpinCursor(u8 *arg0, s32 arg1, s32 arg2) {
-    if (*(s32 *)(arg0 + 0x80) != 0) {
+    if (((PlayScene *)arg0)->unk80 != 0) {
         u8 **slot = (u8 **)(arg0 + 0x98) + (arg2 + 2);
         u8 deg = arg1 % 180;
         if (*slot != 0) {
@@ -2425,7 +2426,7 @@ extern "C" void PlayScene_SpinCursor(u8 *arg0, s32 arg1, s32 arg2) {
 
 /* Changes the shape of the mark over a fielder. */
 extern "C" void PlayScene_SetCursorShape(u8 *arg0, u8 arg1, s32 arg2) {
-    if (*(s32 *)(arg0 + 0x80) != 0) {
+    if (((PlayScene *)arg0)->unk80 != 0) {
         if (arg1 > 3) {
             arg1 = 0;
         }
@@ -2556,7 +2557,7 @@ extern "C" void PlayScene_ReplaceProp(void *arg0, u8 arg1, s32 arg2, u32 arg3) {
         obj = (Sprite37C38C *)ModelNode_Init();
     }
     *slot = obj;
-    Screen_AttachNode(obj, (void *)(((Holder37C38C *)arg0)->unk54));
+    Screen_AttachNode(obj, (void *)(((PlayScene *)arg0)->unk54));
     SceneObject_SetShape(obj, arg2, arg3);
     Node_SetDrawPass(obj, 5);
     Math_CopyVec4_F118(obj->pos, pos);
@@ -2571,10 +2572,10 @@ extern "C" void PlayScene_ReplaceProp(void *arg0, u8 arg1, s32 arg2, u32 arg3) {
 #pragma opt_optimizecontrolflow off
 /* Puts the camera of the play where the shot asks and points it. */
 void PlayScene_PlaceCamera(u8 *arg0) {
-    u8 *cam = M2C_FIELD(arg0, u8 **, 0x4C);
+    u8 *cam = ((PlayScene *)arg0)->unk4C;
 
     Camera_SetChanged(cam, 1);
-    Camera_SetFov(cam, 3.1415927f * (2.0f * M2C_FIELD(arg0, f32 *, 0x8C) / 180.0f));
+    Camera_SetFov(cam, 3.1415927f * (2.0f * ((PlayScene *)arg0)->unk8C / 180.0f));
     switch (((FieldPlay *)gField)->unk5C5C) {
     case 6:
         M2C_FIELD(cam, f32 *, 0x40) = 10.26739f * ((FieldPlay *)gField)->aimX;
@@ -3311,30 +3312,30 @@ void PlayScene_UpdateOnDeckMotion(void *arg0) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     extern void Anim_SetFrame(void *, f32, s32, s32);
     extern void Anim_Advance(f32, void *, s32, s32, s32);
-    void *obj = *(void **)((u8 *)arg0 + 0xcc);
+    void *obj = ((PlayScene *)arg0)->unkCC;
     if (obj != NULL) {
         u32 r = FieldModel_GetMotion(obj, 0, 2);
-        s32 flag = Anim_IsAtEnd(fn_1_B9BD0(*(void **)((u8 *)arg0 + 0xcc)), 0, 2);
+        s32 flag = Anim_IsAtEnd(fn_1_B9BD0(((PlayScene *)arg0)->unkCC), 0, 2);
         switch (r) {
         case 0x170:
         case 0x171:
             if (flag != 0) {
-                Anim_SetFrame(fn_1_B9BD0(*(void **)((u8 *)arg0 + 0xcc)), 0.0f, 0, 2);
+                Anim_SetFrame(fn_1_B9BD0(((PlayScene *)arg0)->unkCC), 0.0f, 0, 2);
             } else {
-                Anim_Advance(1.0f, fn_1_B9BD0(*(void **)((u8 *)arg0 + 0xcc)), 0, 0, 2);
+                Anim_Advance(1.0f, fn_1_B9BD0(((PlayScene *)arg0)->unkCC), 0, 0, 2);
             }
             break;
         case 0x2e7:
             break;
         default:
             if (flag != 0) {
-                Anim_SetFrame(fn_1_B9BD0(*(void **)((u8 *)arg0 + 0xcc)), 0.0f, 0, 2);
+                Anim_SetFrame(fn_1_B9BD0(((PlayScene *)arg0)->unkCC), 0.0f, 0, 2);
             } else {
-                Anim_Advance(1.0f, fn_1_B9BD0(*(void **)((u8 *)arg0 + 0xcc)), 0, 0, 2);
+                Anim_Advance(1.0f, fn_1_B9BD0(((PlayScene *)arg0)->unkCC), 0, 0, 2);
             }
             break;
         }
-        Anim_UpdateBlend(fn_1_B9BD0(*(void **)((u8 *)arg0 + 0xcc)), 0);
+        Anim_UpdateBlend(fn_1_B9BD0(((PlayScene *)arg0)->unkCC), 0);
     }
 }
 extern void PlayScene_SetCoachStandMotion(void *arg0, s32 arg1);
@@ -3418,7 +3419,7 @@ void PlayScene_UpdateCoachMotion(void *arg0, u8 arg1) {
 
 /* Gives a fielder the catching motion that suits the ball. */
 void PlayScene_SetCatchMotion(void *arg0, s32 arg1) {
-    if (*(s32 *)((u8 *)arg0 + 0x80) == 0) return;
+    if (((PlayScene *)arg0)->unk80 == 0) return;
     if ((u32)arg1 > 8) return;
     if (*(s32 *)((u8 *)arg0 + (u8)arg1 * 4 + 0xF0) == 0) return;
     Fielder_PlayCatchMotion(arg1, 0, 0);
@@ -3426,17 +3427,17 @@ void PlayScene_SetCatchMotion(void *arg0, s32 arg1) {
 
 /* Gives the running fielder a catching motion and notes that he is the one with the ball. */
 void PlayScene_SetHolderCatchMotion(void *arg0, s32 arg1) {
-    if (*(s32 *)((u8 *)arg0 + 0x80) != 0 && (u32)arg1 <= 8) {
+    if (((PlayScene *)arg0)->unk80 != 0 && (u32)arg1 <= 8) {
         if (*(s32 *)((u8 *)arg0 + (u8)arg1 * 4 + 0xF0) != 0) {
             Fielder_PlayCatchMotion(arg1, 0, 0);
-            *(u8 *)((u8 *)arg0 + 0x3D) = arg1;
+            ((PlayScene *)arg0)->unk3D = arg1;
         }
     }
 }
 
 /* Makes a fielder reach for the ball without catching it yet. */
 void PlayScene_SetGloveReachMotion(void *arg0, s32 arg1) {
-    if (*(s32 *)((u8 *)arg0 + 0x80) == 0) return;
+    if (((PlayScene *)arg0)->unk80 == 0) return;
     if ((u32)arg1 > 8) return;
     if (*(s32 *)((u8 *)arg0 + (u8)arg1 * 4 + 0xF0) == 0) return;
     Fielder_PlayCatchMotion(arg1, 1, 0);
@@ -3576,7 +3577,7 @@ void PlayScene_SetFielderPartMotion(void *arg0, s32 arg1, s32 arg2, s32 arg3, s3
 
     target = arg2;
     other = arg5 == 0;
-    if (*(s32 *)((u8 *)arg0 + 0x80) != 0 && (u32)arg1 <= 8) {
+    if (((PlayScene *)arg0)->unk80 != 0 && (u32)arg1 <= 8) {
         p = (void **)((u8 *)arg0 + (u8)arg1 * 4);
         if (p[0xF0 / 4] != 0) {
             current = FieldModel_GetMotion(p[0xF0 / 4], 0, arg5);
@@ -3633,7 +3634,7 @@ void PlayScene_SwapFielderMotion(void *arg0, u8 arg1, u32 arg2) {
     extern void Anim_SetFrame(void *, f32, s32, s32);
     f32 f;
     u32 v;
-    if (*(s32 *)((u8 *)arg0 + 0x80) != 0 && arg1 <= 8) {
+    if (((PlayScene *)arg0)->unk80 != 0 && arg1 <= 8) {
         void **p = (void **)((u8 *)arg0 + arg1 * 4);
         if (p[0xf0 / 4] != NULL) {
             v = FieldModel_GetMotion(p[0xf0 / 4], 0, 2);
@@ -3661,13 +3662,13 @@ void PlayScene_KeepHolderMotion(void *arg0, s32 arg1, s32 arg2) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     void *obj;
     u32 r;
-    if (M2C_FIELD(arg0, s32 *, 0x80) != 0 && (u32)arg1 <= 8) {
+    if (((PlayScene *)arg0)->unk80 != 0 && (u32)arg1 <= 8) {
         obj = M2C_FIELD((u8 *)arg0 + (u8)arg1 * 4, void **, 0xF0);
         if (obj != 0) {
             r = FieldModel_GetMotion(obj, 0, 2);
-            if (r != arg2 || M2C_FIELD(arg0, u8 *, 0x3D) != (u32)arg1) {
+            if (r != arg2 || ((PlayScene *)arg0)->unk3D != (u32)arg1) {
                 PlayScene_SetFielderMotion(arg0, arg1, arg2);
-                M2C_FIELD(arg0, u8 *, 0x3D) = arg1;
+                ((PlayScene *)arg0)->unk3D = arg1;
             }
         }
     }
@@ -3694,7 +3695,7 @@ void PlayScene_SetRunnerMotionAt(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern void FieldModel_StartMotion(void *, int, int, int);
     extern void Anim_SetFrame(void *, f32, s32, s32);
     extern void Anim_GetStride(void *, f32 *, f32 *);
-    if (*(s32 *)((u8 *)arg0 + 0x80) != 0 && (u32)arg1 <= 3) {
+    if (((PlayScene *)arg0)->unk80 != 0 && (u32)arg1 <= 3) {
         void **p = (void **)((u8 *)arg0 + (u8)arg1 * 4);
         if (p[0xd0 / 4] != NULL) {
             u32 v = FieldModel_GetMotion(p[0xd0 / 4], 0, 2);
@@ -3725,7 +3726,7 @@ void PlayScene_SetRunnerPartMotion(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32
     f32 a, b, c, d;
     f32 frame;
 
-    if (*(s32 *)((u8 *)arg0 + 0x80) != 0 && (u32)arg1 <= 3) {
+    if (((PlayScene *)arg0)->unk80 != 0 && (u32)arg1 <= 3) {
         p = (void **)((u8 *)arg0 + (u8)arg1 * 4);
         if (p[0xD0 / 4] != 0) {
             current = FieldModel_GetMotion(p[0xD0 / 4], 0, arg4);
@@ -3756,12 +3757,12 @@ void PlayScene_SetOnDeckMotion(void *arg0, s32 arg1) {
     extern void FieldModel_StartMotion(void *, int, int, int);
     void *p;
     u32 r;
-    if (*(s32 *)((u8 *)arg0 + 0x80) != 0) {
-        p = *(void **)((u8 *)arg0 + 0xCC);
+    if (((PlayScene *)arg0)->unk80 != 0) {
+        p = ((PlayScene *)arg0)->unkCC;
         if (p != 0) {
             r = Anim_GetFrame(fn_1_B9BD0(p), 0, 2);
             if (r != arg1) {
-                FieldModel_StartMotion(*(void **)((u8 *)arg0 + 0xCC), arg1, 0, 2);
+                FieldModel_StartMotion(((PlayScene *)arg0)->unkCC, arg1, 0, 2);
             }
         }
     }
@@ -3850,7 +3851,7 @@ void PlayScene_SetCoachMotion(void *arg0, s32 arg1, s32 arg2) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     extern void FieldModel_StartMotion(void *, int, int, int);
     void **p;
-    if (*(s32 *)((u8 *)arg0 + 0x80) != 0 && (u32)arg1 <= 1) {
+    if (((PlayScene *)arg0)->unk80 != 0 && (u32)arg1 <= 1) {
         p = (void **)((u8 *)arg0 + (u8)arg1 * 4);
         if (p[0xC4 / 4] != 0) {
             u32 r = FieldModel_GetMotion(p[0xC4 / 4], 0, 2);
@@ -3867,7 +3868,7 @@ void PlayScene_SetCoachMotionAt(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern void FieldModel_StartMotion(void *, int, int, int);
     extern void Anim_SetFrame(void *, f32, s32, s32);
     void **p;
-    if (*(s32 *)((u8 *)arg0 + 0x80) != 0 && (u32)arg1 <= 1) {
+    if (((PlayScene *)arg0)->unk80 != 0 && (u32)arg1 <= 1) {
         p = (void **)((u8 *)arg0 + (u8)arg1 * 4);
         if (p[0xC4 / 4] != 0) {
             u32 r = FieldModel_GetMotion(p[0xC4 / 4], 0, 2);
@@ -3884,7 +3885,7 @@ void PlayScene_SetUmpireMotion(void *arg0, s32 arg1, s32 arg2) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     extern void FieldModel_StartMotion(void *, int, int, int);
     void **p;
-    if (*(s32 *)((u8 *)arg0 + 0x80) != 0 && (u32)arg1 <= 3) {
+    if (((PlayScene *)arg0)->unk80 != 0 && (u32)arg1 <= 3) {
         p = (void **)((u8 *)arg0 + (u8)arg1 * 4);
         if (p[0xE0 / 4] != 0) {
             u32 r = FieldModel_GetMotion(p[0xE0 / 4], 0, 2);
@@ -3901,7 +3902,7 @@ void PlayScene_SetUmpireMotionAt(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern void FieldModel_StartMotion(void *, int, int, int);
     extern void Anim_SetFrame(void *, f32, s32, s32);
     void **p;
-    if (*(s32 *)((u8 *)arg0 + 0x80) != 0 && (u32)arg1 <= 3) {
+    if (((PlayScene *)arg0)->unk80 != 0 && (u32)arg1 <= 3) {
         p = (void **)((u8 *)arg0 + (u8)arg1 * 4);
         if (p[0xE0 / 4] != 0) {
             u32 r = FieldModel_GetMotion(p[0xE0 / 4], 0, 2);
@@ -4493,7 +4494,7 @@ void PlayScene_StartRoundBaseMotion(void *arg0, u8 arg1) {
     extern void Anim_SetFrame(void *, f32, s32, s32);
     f32 f;
     u32 r;
-    if (*(s32 *)((u8 *)arg0 + 0x80) != 0 && arg1 <= 3) {
+    if (((PlayScene *)arg0)->unk80 != 0 && arg1 <= 3) {
         void **p = (void **)((u8 *)arg0 + arg1 * 4);
         if (p[0xd0 / 4] != NULL) {
             r = FieldModel_GetMotion(p[0xd0 / 4], 0, 2);
@@ -4514,7 +4515,7 @@ void PlayScene_EndRoundBaseMotion(void *arg0, u8 arg1) {
     extern void FieldModel_StartMotion(void *, int, int, int);
     extern void Anim_SetFrame(void *, f32, s32, s32);
     f32 f;
-    if (*(s32 *)((u8 *)arg0 + 0x80) != 0 && arg1 <= 3) {
+    if (((PlayScene *)arg0)->unk80 != 0 && arg1 <= 3) {
         void **p = (void **)((u8 *)arg0 + arg1 * 4);
         if (p[0xd0 / 4] != NULL) {
             if (FieldModel_GetMotion(p[0xd0 / 4], 0, 2) == 0x2a3) {
@@ -4587,7 +4588,7 @@ void PlayScene_SetFastRunMotion(void *arg0, s32 arg1) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     extern void PlayScene_SetFielderMotionAt(void *, s32, s32, s32, s32);
     void **p;
-    if (*(s32 *)((u8 *)arg0 + 0x80) != 0 && (u32)arg1 <= 8) {
+    if (((PlayScene *)arg0)->unk80 != 0 && (u32)arg1 <= 8) {
         p = (void **)((u8 *)arg0 + (u8)arg1 * 4);
         if (p[0xF0 / 4] != 0) {
             if (FieldModel_GetMotion(p[0xF0 / 4], 0, 2) != 0x177) {
@@ -4727,7 +4728,7 @@ void PlayScene_SetCampMotion(void *arg0, u8 arg1) {
     extern void FieldModel_StartMotion(void *, int, int, int);
     extern void Anim_SetFrame(void *, f32, s32, s32);
     u32 r;
-    if (*(s32 *)((u8 *)arg0 + 0x80) != 0 && arg1 <= 8) {
+    if (((PlayScene *)arg0)->unk80 != 0 && arg1 <= 8) {
         void **p = (void **)((u8 *)arg0 + arg1 * 4);
         if (p[0xf0 / 4] != NULL) {
             r = FieldModel_GetMotion(p[0xf0 / 4], 0, 2);
@@ -4846,7 +4847,7 @@ s32 PlayScene_IsFielderStretching(void *arg0, u8 arg1) {
     s32 ret = 0;
     void **p;
     u32 r;
-    if (*(s32 *)((u8 *)arg0 + 0x80) == 0) {
+    if (((PlayScene *)arg0)->unk80 == 0) {
         return 0;
     }
     if (arg1 > 8) {
@@ -4870,7 +4871,7 @@ void fn_1_38243C(void *arg0, s32 arg1) {
 /* The fielder stands holding the ball, unless he is already throwing. */
 void PlayScene_SetHoldBallMotion(void *arg0, u32 arg1) {
     void **p;
-    if (*(s32 *)((u8 *)arg0 + 0x80) == 0) {
+    if (((PlayScene *)arg0)->unk80 == 0) {
         return;
     }
     if (arg1 > 8) {
@@ -4917,7 +4918,7 @@ void PlayScene_SetStillTagMotion(void *arg0, u8 arg1) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     extern void FieldModel_AddMotion(void *, s32, s32, s32);
     void **p;
-    if (*(s32 *)((u8 *)arg0 + 0x80) != 0 && arg1 <= 8) {
+    if (((PlayScene *)arg0)->unk80 != 0 && arg1 <= 8) {
         p = (void **)((u8 *)arg0 + arg1 * 4);
         if (p[0xF0 / 4] != 0) {
             if (FieldModel_GetMotion(p[0xF0 / 4], 0, 2) != 0x1a8) {
@@ -4994,28 +4995,28 @@ void PlayScene_UpdateBat(u8 *arg0) {
     extern void *fn_1_16CB4C(void *);
     extern void FieldBat_SetTransform(void *, void *);
     extern void Model_GetBoneTransform(void *, void *, s32);
-    if (*(void **)(arg0 + 0x114) != 0 && *(void **)(arg0 + 0xD0) != 0) {
-        u32 r = FieldModel_GetMotion(*(void **)(arg0 + 0xD0), 0, 2);
+    if (((PlayScene *)arg0)->unk114 != 0 && ((PlayScene *)arg0)->unkD0 != 0) {
+        u32 r = FieldModel_GetMotion(((PlayScene *)arg0)->unkD0, 0, 2);
         if (r == 0x149 || r == 1) {
             Blk30_33BAD8 a;
             Blk30_33BAD8 b;
             fn_1_2BDF98(&a);
-            Model_GetBoneTransform(&b, *(void **)(arg0 + 0xD0), 0x12);
+            Model_GetBoneTransform(&b, ((PlayScene *)arg0)->unkD0, 0x12);
             Math_CopyMatrix_33BAD8(&a, &b);
-            FieldBat_SetTransform(*(void **)(arg0 + 0x114), &a);
-            FieldBat_SetVisible(*(void **)(arg0 + 0x114), 1);
+            FieldBat_SetTransform(((PlayScene *)arg0)->unk114, &a);
+            FieldBat_SetVisible(((PlayScene *)arg0)->unk114, 1);
         } else {
             if (Bat_IsLetGo() != 0 && (Match_IsPracticeMode() == 0 || *(u16 *)(gGameState + 0x138) != 2)) {
-                FieldBat_SetVisible(*(void **)(arg0 + 0x114), 1);
+                FieldBat_SetVisible(((PlayScene *)arg0)->unk114, 1);
                 PlayScene_ShowBrokenBat(arg0);
             } else {
-                FieldBat_SetVisible(*(void **)(arg0 + 0x114), 0);
+                FieldBat_SetVisible(((PlayScene *)arg0)->unk114, 0);
                 PlayScene_HideBrokenBat(arg0);
             }
-            Node3D_SetMode(fn_1_16CB4C(*(void **)(arg0 + 0x114)), 1);
+            Node3D_SetMode(fn_1_16CB4C(((PlayScene *)arg0)->unk114), 1);
         }
-        if (*(void **)(arg0 + 0x11C) != 0) {
-            Node3D_SetMode(fn_1_16CB4C(*(void **)(arg0 + 0x11C)), 1);
+        if (((PlayScene *)arg0)->unk11C != 0) {
+            Node3D_SetMode(fn_1_16CB4C(((PlayScene *)arg0)->unk11C), 1);
         }
     }
 }
@@ -5030,20 +5031,20 @@ void PlayScene_FixBatInHand(u8 *arg0) {
     extern void *fn_1_16CB4C(void *);
     extern void FieldBat_SetTransform(void *, void *);
     extern void Model_GetBoneTransform(void *, void *, s32);
-    if (*(void **)(arg0 + 0x114) != 0 && *(void **)(arg0 + 0xD0) != 0) {
-        u32 r = FieldModel_GetMotion(*(void **)(arg0 + 0xD0), 0, 2);
+    if (((PlayScene *)arg0)->unk114 != 0 && ((PlayScene *)arg0)->unkD0 != 0) {
+        u32 r = FieldModel_GetMotion(((PlayScene *)arg0)->unkD0, 0, 2);
         if (r == 0x149 || r == 1) {
             Blk30_33BAD8 a;
             Blk30_33BAD8 b;
             u8 v1[16] __attribute__((aligned(16)));
             u8 v2[16] __attribute__((aligned(16)));
             fn_1_2BDF98(&a);
-            Model_GetBoneTransform(&b, *(void **)(arg0 + 0xD0), 0x12);
+            Model_GetBoneTransform(&b, ((PlayScene *)arg0)->unkD0, 0x12);
             Math_CopyMatrix_33BAD8(&a, &b);
-            FieldBat_SetTransform(*(void **)(arg0 + 0x114), &a);
-            FieldBat_SetPosition(*(void **)(arg0 + 0x114), Math_SetVec4(v1, 0.0f, 0.0f, 0.0f));
-            FieldBat_SetRotation(*(void **)(arg0 + 0x114), Math_SetVec4(v2, 0.0f, 0.0f, 0.0f));
-            Node3D_SetChanged(fn_1_16CB4C(*(void **)(arg0 + 0x114)), 0);
+            FieldBat_SetTransform(((PlayScene *)arg0)->unk114, &a);
+            FieldBat_SetPosition(((PlayScene *)arg0)->unk114, Math_SetVec4(v1, 0.0f, 0.0f, 0.0f));
+            FieldBat_SetRotation(((PlayScene *)arg0)->unk114, Math_SetVec4(v2, 0.0f, 0.0f, 0.0f));
+            Node3D_SetChanged(fn_1_16CB4C(((PlayScene *)arg0)->unk114), 0);
         }
     }
 }
@@ -5062,19 +5063,19 @@ void PlayScene_SetOnDeckRunMotion(void *arg0) { PlayScene_SetOnDeckMotion(arg0, 
 /* Shows the bat in the hand of the on-deck batter. */
 void PlayScene_UpdateOnDeckBat(u8 *arg0) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
-    void *obj = *(void **)(arg0 + 0xCC);
+    void *obj = ((PlayScene *)arg0)->unkCC;
     if (obj != 0) {
         u32 r = FieldModel_GetMotion(obj, 0, 2);
-        void *p = *(void **)(arg0 + 0x118);
+        void *p = ((PlayScene *)arg0)->unk118;
         if (p != 0) {
             if (r == 0x149 || r == 1 || (u32)(r - 0x2E6) <= 1) {
                 Blk30_33BAD8 a;
                 Blk30_33BAD8 b;
                 FieldBat_SetVisible(p, 1);
                 fn_1_2BDF98(&a);
-                Model_GetBoneTransform(&b, *(void **)(arg0 + 0xCC), 0x12);
+                Model_GetBoneTransform(&b, ((PlayScene *)arg0)->unkCC, 0x12);
                 Math_CopyMatrix_33BAD8(&a, &b);
-                FieldBat_SetTransform(*(void **)(arg0 + 0x118), &a);
+                FieldBat_SetTransform(((PlayScene *)arg0)->unk118, &a);
             } else {
                 FieldBat_SetVisible(p, 0);
             }
@@ -5084,18 +5085,18 @@ void PlayScene_UpdateOnDeckBat(u8 *arg0) {
 /* Puts the bat exactly in the hand of the on-deck batter once his body has moved. */
 void PlayScene_FixOnDeckBat(u8 *arg0) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
-    void *obj = *(void **)(arg0 + 0xCC);
+    void *obj = ((PlayScene *)arg0)->unkCC;
     if (obj != 0) {
         u32 r = FieldModel_GetMotion(obj, 0, 2);
-        void *p = *(void **)(arg0 + 0x118);
+        void *p = ((PlayScene *)arg0)->unk118;
         if (p != 0) {
             if (r == 0x149 || r == 1 || (u32)(r - 0x2E6) <= 1) {
                 Blk30_33BAD8 a;
                 Blk30_33BAD8 b;
                 fn_1_2BDF98(&a);
-                Model_GetBoneTransform(&b, *(void **)(arg0 + 0xCC), 0x12);
+                Model_GetBoneTransform(&b, ((PlayScene *)arg0)->unkCC, 0x12);
                 Math_CopyMatrix_33BAD8(&a, &b);
-                FieldBat_SetTransform(*(void **)(arg0 + 0x118), &a);
+                FieldBat_SetTransform(((PlayScene *)arg0)->unk118, &a);
             } else {
                 FieldBat_SetVisible(p, 0);
             }
@@ -5208,7 +5209,7 @@ u8 PlayScene_IsFielderMotionDone(void *arg0, u8 arg1) {
 /* Tells whether the batter has got to the end of his way of reaching home after a home run. */
 s32 PlayScene_IsHomeArrivalDone(u8 *p) {
     s32 t;
-    void *o = *(void **)(p + 0xD0);
+    void *o = ((PlayScene *)p)->unkD0;
     if (o != 0) {
         s32 r = FieldModel_GetMotion(o, 0, 2);
         t = 0;
@@ -5223,7 +5224,7 @@ s32 PlayScene_IsHomeArrivalDone(u8 *p) {
         } else if (r == 0x325) {
             t = 0x39;
         }
-        if (Anim_GetFrame(fn_1_B9BD0(*(void **)(p + 0xD0)), 0, 2) >= (f32)t) {
+        if (Anim_GetFrame(fn_1_B9BD0(((PlayScene *)p)->unkD0), 0, 2) >= (f32)t) {
             return 1;
         }
     }
@@ -5239,7 +5240,7 @@ u8 PlayScene_IsRunnerMotionDone(void *arg0, u8 arg1) {
             r = Anim_IsAtEnd(fn_1_B9BD0(p), 0, 2);
         }
     } else if (arg1 == 4) {
-        void *p = *(void **)((u8 *)arg0 + 0xCC);
+        void *p = ((PlayScene *)arg0)->unkCC;
         if (p != 0) {
             r = Anim_IsAtEnd(fn_1_B9BD0(p), 0, 2);
         }
@@ -5764,7 +5765,7 @@ void PlayScene_MoveBallToHand(void *arg0) {
     Vec383D58 v;
     Vec383D58 w;
 
-    if (M2C_FIELD(arg0, s32 *, 0x80) != 0 && PLAYER_383D58 != 0 && M2C_FIELD(arg0, void **, 0xA8) != 0) {
+    if (((PlayScene *)arg0)->unk80 != 0 && PLAYER_383D58 != 0 && ((PlayScene *)arg0)->unkA8 != 0) {
         if (PLAYER_383D58 != 0) {
             release = Fielder_GetThrowReleaseFrame(((FieldPlay *)gField)->now);
             frame = Anim_GetFrame(fn_1_B9BD0(PLAYER_383D58), 0, 2);
@@ -5772,7 +5773,7 @@ void PlayScene_MoveBallToHand(void *arg0) {
             Anim_UpdateBlend(fn_1_B9BD0(PLAYER_383D58), 1);
         }
         PlayScene_PutBallInHand((u8 *)arg0, ((FieldPlay *)gField)->now, 1);
-        ball = M2C_FIELD(arg0, u8 **, 0xA8);
+        ball = (u8 *)((PlayScene *)arg0)->unkA8;
         if (ball != 0) {
             ray.dir.x = M2C_FIELD(ball, f32 *, 0x40) - 10.26739f * ((FieldPlay *)gField)->ballX;
             ray.dir.z = M2C_FIELD(ball, f32 *, 0x48) - 10.26739f * ((FieldPlay *)gField)->ballZ;
@@ -5862,7 +5863,7 @@ f32 PlayScene_GetRunnerFrame(void *arg0) {
             r = Anim_GetFrame(fn_1_B9BD0(p), 0, 2);
         }
     } else if (idx < 5) {
-        void *p = *(void **)((u8 *)arg0 + 0xCC);
+        void *p = ((PlayScene *)arg0)->unkCC;
         if (p != 0) {
             r = Anim_GetFrame(fn_1_B9BD0(p), 0, 2);
         }
@@ -5938,11 +5939,11 @@ void PlayScene_PutBallInHand(u8 *arg0, u8 arg1, s32 arg2) {
     if (*(void **)(arg0 + arg1 * 4 + 0xF0) != 0) {
         Model_GetBonePosition(buf, *(void **)(arg0 + arg1 * 4 + 0xF0), 0x12);
         Math_CopyVec4_F118(vec, buf);
-        if (*(void **)(arg0 + 0xA8) != 0) {
-            M2C_FIELD(*(void **)(arg0 + 0xA8), f32 *, 0x40) = *Math_GetVectorItem(vec, 0);
-            M2C_FIELD(*(void **)(arg0 + 0xA8), f32 *, 0x44) = *Math_GetVectorItem(vec, 1);
-            M2C_FIELD(*(void **)(arg0 + 0xA8), f32 *, 0x48) = *Math_GetVectorItem(vec, 2);
-            Node3D_SetChanged(*(void **)(arg0 + 0xA8), 1);
+        if (((PlayScene *)arg0)->unkA8 != 0) {
+            M2C_FIELD(((PlayScene *)arg0)->unkA8, f32 *, 0x40) = *Math_GetVectorItem(vec, 0);
+            M2C_FIELD(((PlayScene *)arg0)->unkA8, f32 *, 0x44) = *Math_GetVectorItem(vec, 1);
+            M2C_FIELD(((PlayScene *)arg0)->unkA8, f32 *, 0x48) = *Math_GetVectorItem(vec, 2);
+            Node3D_SetChanged(((PlayScene *)arg0)->unkA8, 1);
         }
     }
 }
@@ -5955,11 +5956,11 @@ void PlayScene_PutBallInCoachHand(u8 *arg0, u8 arg1) {
     if (*(void **)(arg0 + arg1 * 4 + 0xC4) != 0) {
         Model_GetBonePosition(buf, *(void **)(arg0 + arg1 * 4 + 0xC4), 0x12);
         Math_CopyVec4_F118(vec, buf);
-        if (*(void **)(arg0 + 0xA8) != 0) {
-            M2C_FIELD(*(void **)(arg0 + 0xA8), f32 *, 0x40) = *Math_GetVectorItem(vec, 0);
-            M2C_FIELD(*(void **)(arg0 + 0xA8), f32 *, 0x44) = *Math_GetVectorItem(vec, 1);
-            M2C_FIELD(*(void **)(arg0 + 0xA8), f32 *, 0x48) = *Math_GetVectorItem(vec, 2);
-            Node3D_SetChanged(*(void **)(arg0 + 0xA8), 1);
+        if (((PlayScene *)arg0)->unkA8 != 0) {
+            M2C_FIELD(((PlayScene *)arg0)->unkA8, f32 *, 0x40) = *Math_GetVectorItem(vec, 0);
+            M2C_FIELD(((PlayScene *)arg0)->unkA8, f32 *, 0x44) = *Math_GetVectorItem(vec, 1);
+            M2C_FIELD(((PlayScene *)arg0)->unkA8, f32 *, 0x48) = *Math_GetVectorItem(vec, 2);
+            Node3D_SetChanged(((PlayScene *)arg0)->unkA8, 1);
         }
     }
 }
@@ -6395,10 +6396,10 @@ void Play_UpdateCallText(void *arg0)
 
 /* Hides the small diagram of the runners. */
 void PlayScene_HideRunnerMarkers(void *arg0) {
-    if (M2C_FIELD(arg0, int *, 0x80) == 0) {
+    if (((PlayScene *)arg0)->unk80 == 0) {
         return;
     }
-    RunnerMarkers_SetVisible(M2C_FIELD(arg0, void **, 0x140), 0);
+    RunnerMarkers_SetVisible(((PlayScene *)arg0)->unk140, 0);
 }
 
 void PlayScene_HideRunnerMarkers(void *);
@@ -6412,10 +6413,10 @@ void Hud_HideRunnerMarkers(void *arg0)
 
 /* Moves the markers of the runners in the small diagram. */
 void PlayScene_UpdateRunnerMarkers(void *arg0) {
-    if (M2C_FIELD(arg0, int *, 0x80) == 0) {
+    if (((PlayScene *)arg0)->unk80 == 0) {
         return;
     }
-    RunnerMarkers_Update(M2C_FIELD(arg0, void **, 0x140), M2C_FIELD(arg0, int *, 0x60) != 0);
+    RunnerMarkers_Update(((PlayScene *)arg0)->unk140, ((PlayScene *)arg0)->unk60 != 0);
 }
 
 void PlayScene_UpdateRunnerMarkers(void *);
@@ -6472,8 +6473,8 @@ void Hud_ShowWindPanel(void *arg0)
 /* Updates the panel of the outs. */
 void PlayScene_UpdateOuts(void *arg0) {
     extern void OutsPanel_SetOuts(void *);
-    if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {
-        OutsPanel_SetOuts(M2C_FIELD(arg0, void **, 0x138));
+    if (((PlayScene *)arg0)->unk80 != 0) {
+        OutsPanel_SetOuts(((PlayScene *)arg0)->unk138);
     }
 }
 
@@ -6496,8 +6497,8 @@ void Hud_ShowHitSign(s32 arg0, s32 arg1) {
 
 /* Hides the sign of hit, error or fielder's choice. */
 void PlayScene_HideHitSign(char *arg0) {
-    if (*(int *)(arg0 + 0x80) != 0) {
-        HitSign_SetVisible(*(void **)(arg0 + 0x13C), 0);
+    if (((PlayScene *)arg0)->unk80 != 0) {
+        HitSign_SetVisible(((PlayScene *)arg0)->unk13C, 0);
     }
 }
 
@@ -6512,7 +6513,7 @@ void Hud_HideHitSign(void *arg0) {
 
 /* Shows the panel with the score of both teams. */
 void PlayScene_DrawScorePanel(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *p = *(void **)(arg0 + 0x154);
+    void *p = ((PlayScene *)arg0)->unk154;
     if (p == 0) {
         return;
     }
@@ -6529,7 +6530,7 @@ void Hud_DrawScorePanel(s32 arg0, s32 arg1, s32 arg2) {
 extern void Hud_ShowHomeRunDistance(void *);
 /* Hides the panel with the score. */
 void PlayScene_HideScorePanel(void *arg0) {
-    void *p = *(void **)((u8 *)arg0 + 0x154);
+    void *p = ((PlayScene *)arg0)->unk154;
     if (p != 0) {
         ScorePanel_Hide(p);
     }
@@ -6548,7 +6549,7 @@ extern void DistancePanel_UpdateFlight(void *);
 #pragma dont_inline on
 /* In Home Run mode, shows how far the ball has gone so far. */
 void PlayScene_UpdateFlightDistance(void *arg0, s32 arg1) {
-    void *p = *(void **)((u8 *)arg0 + 0x12C);
+    void *p = ((PlayScene *)arg0)->obj;
     if (p != 0) {
         ((void (*)(void *, s32))DistancePanel_UpdateFlight)(p, arg1);
     }
@@ -6556,7 +6557,7 @@ void PlayScene_UpdateFlightDistance(void *arg0, s32 arg1) {
 
 /* Shows the distance of a home run. */
 void PlayScene_ShowHomeRunDistance(void *arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4) {
-    void *p = *(void **)((u8 *)arg0 + 0x12C);
+    void *p = ((PlayScene *)arg0)->obj;
     if (p != 0) {
         Hud_ShowHomeRunDistance(p);
     }
@@ -6644,8 +6645,8 @@ void Hud_HidePitchPanel(void)
 /* Puts the arrows and names at the edge of the screen for the fielders out of the picture. */
 void PlayScene_UpdateFielderArrows(void *arg0)
 {
-    if (M2C_FIELD(arg0, void **, 0x130) != 0) {
-        EdgeMarks_Update(M2C_FIELD(arg0, void **, 0x130));
+    if (((PlayScene *)arg0)->unk130 != 0) {
+        EdgeMarks_Update(((PlayScene *)arg0)->unk130);
     }
 }
 
@@ -6659,7 +6660,7 @@ void Hud_UpdateFielderArrows(void)
 
 /* Hides the arrows and names at the edge of the screen. */
 void PlayScene_HideFielderArrows(void *arg0) {
-    void *p = *(void **)((u8 *)arg0 + 0x130);
+    void *p = ((PlayScene *)arg0)->unk130;
     if (p != 0) {
         EdgeMarks_Hide(p);
     }
@@ -6677,23 +6678,23 @@ void Hud_HideFielderArrows(void *arg0)
 /* Writes the name of a player on the panel of the play and shows it. */
 void PlayScene_SetPlayerName(void *arg0, s32 arg1, s32 arg2) {
     extern void EdgeMarks_SetPlayer(void *, s32, s32);
-    if (M2C_FIELD(arg0, void **, 0x130) != 0) {
-        EdgeMarks_SetPlayer(M2C_FIELD(arg0, void **, 0x130), arg1, arg2);
+    if (((PlayScene *)arg0)->unk130 != 0) {
+        EdgeMarks_SetPlayer(((PlayScene *)arg0)->unk130, arg1, arg2);
     }
 }
 
 /* Writes the name of the batter on the panel of the play and shows it. */
 void PlayScene_SetBatterName(void *arg0, s32 arg1, s32 arg2) {
     extern void EdgeMarks_SetBatter(void *);
-    if (M2C_FIELD(arg0, void **, 0x130) != 0) {
-        EdgeMarks_SetBatter(M2C_FIELD(arg0, void **, 0x130));
+    if (((PlayScene *)arg0)->unk130 != 0) {
+        EdgeMarks_SetBatter(((PlayScene *)arg0)->unk130);
     }
 }
 
 /* Hides the panel with the name of a player. */
 void *PlayScene_HidePlayerName(void *arg0) {
     extern void *EdgeMarks_HidePlayer(void *);
-    void *p = M2C_FIELD(arg0, void **, 0x130);
+    void *p = ((PlayScene *)arg0)->unk130;
     if (p != 0) {
         return EdgeMarks_HidePlayer(p);
     }
@@ -6876,10 +6877,10 @@ extern "C" void PlayScene_RaiseRunnerFootDust(void *self, s32 arg1, s32 arg2) {
 void PlayScene_RaiseJumpDust(void *arg0, f32 f1, f32 f2) {
     extern void Effect_RaiseJumpDust(void *);
     void *p;
-    if (M2C_FIELD(arg0, s32 *, 0x80) == 0) {
+    if (((PlayScene *)arg0)->unk80 == 0) {
         return;
     }
-    p = M2C_FIELD(arg0, void **, 0x150);
+    p = ((PlayScene *)arg0)->unk150;
     if (p == 0) {
         return;
     }
@@ -6946,8 +6947,8 @@ void Runner_RaiseFootDust(s32 arg0, s32 arg1) {
 /* Raises the dust of a runner who stops at a base or turns round. */
 void PlayScene_RaiseStopDust(void *arg0, f32 f1, f32 f2) {
     extern void Effect_RaiseStopDust(void *);
-    if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {
-        void *p = M2C_FIELD(arg0, void **, 0x150);
+    if (((PlayScene *)arg0)->unk80 != 0) {
+        void *p = ((PlayScene *)arg0)->unk150;
         if (p != 0) {
             Effect_RaiseStopDust(p);
         }
@@ -6992,8 +6993,8 @@ void Runner_RaiseSlideDust(s32 arg0) {
 /* Raises the dust of a feet-first slide. */
 void PlayScene_RaiseSlideDust(void *arg0, s32 arg1) {
     extern void Effect_RaiseSlideDust(void *, s32);
-    if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {
-        void *p = M2C_FIELD(arg0, void **, 0x150);
+    if (((PlayScene *)arg0)->unk80 != 0) {
+        void *p = ((PlayScene *)arg0)->unk150;
         if (p != 0) {
             Effect_RaiseSlideDust(p, arg1);
         }
@@ -7022,8 +7023,8 @@ void Runner_RaiseHeadSlideDust(s32 arg0) {
 /* Raises the dust of a head-first slide. */
 void PlayScene_RaiseHeadSlideDust(void *arg0, s32 arg1) {
     void Effect_RaiseHeadSlideDust(void *, s32);
-    if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {
-        void *p = M2C_FIELD(arg0, void **, 0x150);
+    if (((PlayScene *)arg0)->unk80 != 0) {
+        void *p = ((PlayScene *)arg0)->unk150;
         if (p != 0) {
             Effect_RaiseHeadSlideDust(p, arg1);
         }
@@ -7033,8 +7034,8 @@ void PlayScene_RaiseHeadSlideDust(void *arg0, s32 arg1) {
 /* Raises the light dust of a man running. */
 void PlayScene_RaiseRunDust(void *arg0, f32 arg1, f32 arg2) {
     void Effect_RaiseRunDust(void *, f32, f32);
-    if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {
-        void *obj = M2C_FIELD(arg0, void **, 0x150);
+    if (((PlayScene *)arg0)->unk80 != 0) {
+        void *obj = ((PlayScene *)arg0)->unk150;
         if (obj != 0) {
             Effect_RaiseRunDust(obj, arg1, arg2);
         }
@@ -7082,10 +7083,10 @@ void Runner_RaiseBrakeDust(s32 arg0, f32 arg1, f32 arg2) {
 void PlayScene_ShowFielderTrouble(void *arg0, s32 arg1) {
     extern void Effect_ShowOverFielder(void *);
     void *p;
-    if (M2C_FIELD(arg0, s32 *, 0x80) == 0) {
+    if (((PlayScene *)arg0)->unk80 == 0) {
         return;
     }
-    p = M2C_FIELD(arg0, void **, 0x150);
+    p = ((PlayScene *)arg0)->unk150;
     if (p == 0) {
         return;
     }
@@ -7107,10 +7108,10 @@ void Fielder_ShowTroubleMark(s32 arg0) {
 void PlayScene_ShowFielderRegret(void *arg0, s32 arg1) {
     extern void Effect_ShowFielderRegret(void *);
     void *p;
-    if (M2C_FIELD(arg0, s32 *, 0x80) == 0) {
+    if (((PlayScene *)arg0)->unk80 == 0) {
         return;
     }
-    p = M2C_FIELD(arg0, void **, 0x150);
+    p = ((PlayScene *)arg0)->unk150;
     if (p == 0) {
         return;
     }
@@ -7137,10 +7138,10 @@ void Fielder_ShowRegretAfterMisplay(s32 arg0) {
 void PlayScene_ShowRunnerTrouble(void *arg0, s32 arg1) {
     extern void Effect_ShowRunnerTrouble(void *);
     void *p;
-    if (M2C_FIELD(arg0, s32 *, 0x80) == 0) {
+    if (((PlayScene *)arg0)->unk80 == 0) {
         return;
     }
-    p = M2C_FIELD(arg0, void **, 0x150);
+    p = ((PlayScene *)arg0)->unk150;
     if (p == 0) {
         return;
     }
@@ -7163,10 +7164,10 @@ void Runner_ShowTroubleMark(s32 arg0) {
 void PlayScene_ShowFielderHurt(void *arg0, s32 arg1) {
     extern void Effect_ShowFielderHurt(void *);
     void *p;
-    if (M2C_FIELD(arg0, s32 *, 0x80) == 0) {
+    if (((PlayScene *)arg0)->unk80 == 0) {
         return;
     }
-    p = M2C_FIELD(arg0, void **, 0x150);
+    p = ((PlayScene *)arg0)->unk150;
     if (p == 0) {
         return;
     }
@@ -7188,10 +7189,10 @@ void Fielder_ShowHurtMark(s32 arg0) {
 void PlayScene_ShowRunnerHurt(void *arg0, s32 arg1) {
     extern void Effect_ShowRunnerHurt(void *);
     void *p;
-    if (M2C_FIELD(arg0, s32 *, 0x80) == 0) {
+    if (((PlayScene *)arg0)->unk80 == 0) {
         return;
     }
-    p = M2C_FIELD(arg0, void **, 0x150);
+    p = ((PlayScene *)arg0)->unk150;
     if (p == 0) {
         return;
     }
@@ -7824,7 +7825,7 @@ void PlayScene_SetBallSize(u8 *arg0) {
 #pragma cplusplus on
 /* Tells whether a fielder is in sight. */
 extern "C" s32 PlayScene_IsFielderVisible(void *arg0, u8 arg1) {
-    if (*(s32 *)((u8 *)arg0 + 0x80) == 0) {
+    if (((PlayScene *)arg0)->unk80 == 0) {
         return -1;
     }
     if (((VObj388020 **)((u8 *)Play_GetScene() + 0xF0))[arg1] == 0) {

@@ -23,6 +23,13 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/2d/picture_group.h"
 
+/* Pitch Zone Result: 0x3C60 bytes. */
+typedef struct PitchZoneResult {
+    u8 pad0[0x3340];
+    /* 3340 */ void *surfBuilder;
+    u8 pad3344[0x91C];
+} PitchZoneResult;
+
 #pragma cplusplus on
 struct VObj1A7BD8 { virtual void v00(); virtual void v04(); virtual void v08(s32); virtual void v10(s32); };
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
@@ -134,14 +141,14 @@ void PitchZoneResult_Init(void *arg0) {
 }
 
 void PitchZoneResult_Release(void *arg0) {
-    void *child = *(void **)((char *)arg0 + 0x3340);
+    void *child = ((PitchZoneResult *)arg0)->surfBuilder;
     char *p;
     int i;
     if (child != 0) {
         if (child != 0) {
             ((struct ObjVt08 *)child)->vf08(1);
         }
-        *(void **)((char *)arg0 + 0x3340) = 0;
+        ((PitchZoneResult *)arg0)->surfBuilder = 0;
     }
     p = (char *)arg0 + 0x3360;
     for (i = 0; i < 8; i++) {
@@ -190,15 +197,15 @@ extern "C" void PitchZoneResult_BuildParts(u8 *self) {
     Screen_AddHelpItem(self, 4);
     Screen_AddHelpItem(self, 0xA);
     Screen_AddPicture(self, 0x7CB, *(s32 *)((u8 *)lbl_1_data_3FDF0), 0xC);
-    *(void **)(self + 0x3340) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x3340), 0x8DE, 0x400020E0);
-    SurfBuilder_AddGroup(*(void **)(self + 0x3340), 0x8DE, 0x40002230);
-    SurfBuilder_AddGroup(*(void **)(self + 0x3340), 0x8DE, 0x400023A0);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x3340), 0x8DE, 0x400023DC);
-    SurfBuilder_AddGroup(*(void **)(self + 0x3340), 0x8DE, *(s32 *)((u8 *)lbl_1_data_3FDF8));
+    ((PitchZoneResult *)self)->surfBuilder = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((PitchZoneResult *)self)->surfBuilder, 0x8DE, 0x400020E0);
+    SurfBuilder_AddGroup(((PitchZoneResult *)self)->surfBuilder, 0x8DE, 0x40002230);
+    SurfBuilder_AddGroup(((PitchZoneResult *)self)->surfBuilder, 0x8DE, 0x400023A0);
+    SurfBuilder_AddFromFile(((PitchZoneResult *)self)->surfBuilder, 0x8DE, 0x400023DC);
+    SurfBuilder_AddGroup(((PitchZoneResult *)self)->surfBuilder, 0x8DE, *(s32 *)((u8 *)lbl_1_data_3FDF8));
     Screen_AttachNode(self + 0x3240, PitchResult_GetPartsPane(self));
     Pane_SetRoot(self + 0x3240, 0);
-    Picture_SetData(self + 0x3240, SurfBuilder_Build(*(void **)(self + 0x3340), 1));
+    Picture_SetData(self + 0x3240, SurfBuilder_Build(((PitchZoneResult *)self)->surfBuilder, 1));
     Vec1A6BBC v;
     Math_ClearVec4(&v);
     Layout_LoadPoint(&v, 0x8DE, 0x4000018C);

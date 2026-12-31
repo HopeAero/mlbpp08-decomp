@@ -8,6 +8,13 @@
 #include "game/life/life_place_picture.h"
 #include "game/season/season_scenes.h"
 #include "engine/gfx/file_loader.h"
+
+/* File Tree: 0x18 bytes. */
+typedef struct FileTree {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    u8 pad8[0x10];
+} FileTree;
 typedef struct { void *a; void *b; } Unk5E30Entry;
 
 typedef struct {
@@ -823,8 +830,8 @@ s32 *FileMap_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; return arg0; }
 
 /* Leaves a tree of files empty. */
 void FileTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((FileTree *)arg0)->unk0 = 0;
+    ((FileTree *)arg0)->unk4 = 0;
 }
 
 extern void FileTree_Clear(void *);

@@ -29,6 +29,26 @@
 #include "game/season/ui/season_team_logo.h"
 #include "game/ui/team_wordmark.h"
 
+/* Match Title: 0x19E0 bytes. */
+typedef struct MatchTitle {
+    u8 pad0[0x130];
+    /* 0130 */ s32 unk130;
+    /* 0134 */ f32 unk134;
+    u8 pad138[0x508];
+    /* 0640 */ void *unk640;
+    /* 0644 */ void *unk644;
+    /* 0648 */ void *surf648;
+    u8 pad64C[0x104];
+    /* 0750 */ void *surfBuilder750;
+    u8 pad754[0x7AC];
+    /* 0F00 */ void *unkF00;
+    /* 0F04 */ void *unkF04;
+    /* 0F08 */ void *surfF08;
+    u8 padF0C[0x1E4];
+    /* 10F0 */ void *surfBuilder10F0;
+    u8 pad10F4[0x8EC];
+} MatchTitle;
+
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 extern s32 lbl_1_bss_79E0;
@@ -941,8 +961,8 @@ extern "C" void MatchTitle_BuildGameNumber(u8 *self) {
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x560, self + 0x40);
     Pane_SetRoot(self + 0x560, 0);
     Node_SetAlphaTree(self + 0x560, 0.0f);
-    *(void **)(self + 0x640) = FileData_LoadTexture(0x6E1, 0x40019160);
-    *(void **)(self + 0x644) = FileData_LoadPalette(0x6E1, 0x400393E0);
+    ((MatchTitle *)self)->unk640 = FileData_LoadTexture(0x6E1, 0x40019160);
+    ((MatchTitle *)self)->unk644 = FileData_LoadPalette(0x6E1, 0x400393E0);
     c = ModeMatch_Get()->v4(MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6104))), MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6108))));
     n = ModeMatch_Get()->v5(c, MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6104))), MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6108))));
     if ((u32)(u8)n < 2) {
@@ -951,11 +971,11 @@ extern "C" void MatchTitle_BuildGameNumber(u8 *self) {
     if ((u32)(u8)n > 7) {
         n = 7;
     }
-    *(void **)(self + 0x648) = Surf_Create(1, (void **)(self + 0x640), 1, (void **)(self + 0x644), 1);
-    fn_1_C2A38(*(void **)(self + 0x648), 0, 0, 0, 0, (s16)(((u8)n - 2) * 0x48), 0, 0x48, 0x80, 0);
+    ((MatchTitle *)self)->surf648 = Surf_Create(1, (void **)(self + 0x640), 1, (void **)(self + 0x644), 1);
+    fn_1_C2A38(((MatchTitle *)self)->surf648, 0, 0, 0, 0, (s16)(((u8)n - 2) * 0x48), 0, 0x48, 0x80, 0);
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x650, self + 0x560);
     Pane_SetRoot(self + 0x650, 0);
-    Picture_SetData(self + 0x650, fn_1_B9BC8(*(void **)(self + 0x648)));
+    Picture_SetData(self + 0x650, fn_1_B9BC8(((MatchTitle *)self)->surf648));
     pos = Layout_GetPlace(0x6E1, 0x400042D4);
     Pane_SetPosXY(self + 0x650, (f32)pos[0], (f32)pos[1]);
 }
@@ -972,17 +992,17 @@ void MatchTitle_BuildDay(u8 *self) {
     Screen_AttachNode(self + 0x560, (void *)(self + 0x40));
     Pane_SetRoot(self + 0x560, 0);
     Node_SetAlphaTree(self + 0x560, 0.0f);
-    *(void **)(self + 0x640) = FileData_LoadTexture(0x6E1, 0x400291A0);
-    *(void **)(self + 0x644) = FileData_LoadPalette(0x6E1, 0x400393E0);
+    ((MatchTitle *)self)->unk640 = FileData_LoadTexture(0x6E1, 0x400291A0);
+    ((MatchTitle *)self)->unk644 = FileData_LoadPalette(0x6E1, 0x400393E0);
     n = League_GetHeadToHeadGameNumber();
     if (n > 9) {
         n = 9;
     }
-    *(void **)(self + 0x648) = Surf_Create(1, (void **)(self + 0x640), 1, (void **)(self + 0x644), 1);
-    Surf_SetQuad(*(void **)(self + 0x648), 0, 0, 0, 0, 0, (s16)(n * 0x33), 0, 0x33, 0x41, 0);
+    ((MatchTitle *)self)->surf648 = Surf_Create(1, (void **)(self + 0x640), 1, (void **)(self + 0x644), 1);
+    Surf_SetQuad(((MatchTitle *)self)->surf648, 0, 0, 0, 0, 0, (s16)(n * 0x33), 0, 0x33, 0x41, 0);
     Screen_AttachNode(self + 0x650, (void *)(self + 0x560));
     Pane_SetRoot(self + 0x650, 0);
-    Picture_SetData(self + 0x650, fn_1_B9BC8(*(void **)(self + 0x648)));
+    Picture_SetData(self + 0x650, fn_1_B9BC8(((MatchTitle *)self)->surf648));
     pos = Layout_GetPlace(0x6E1, 0x400042E0);
     Pane_SetPosXY(self + 0x650, (f32)pos[0], (f32)pos[1]);
 }
@@ -995,8 +1015,8 @@ void MatchTitle_BuildLongDay(u8 *self) {
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x560, self + 0x40);
     Pane_SetRoot(self + 0x560, 0);
     Node_SetAlphaTree(self + 0x560, 0.0f);
-    *(void **)(self + 0x640) = FileData_LoadTexture(0x6E1, 0x400291A0);
-    *(void **)(self + 0x644) = FileData_LoadPalette(0x6E1, 0x400393E0);
+    ((MatchTitle *)self)->unk640 = FileData_LoadTexture(0x6E1, 0x400291A0);
+    ((MatchTitle *)self)->unk644 = FileData_LoadPalette(0x6E1, 0x400393E0);
     n = ((s32 (*)())League_GetHeadToHeadGameNumber)();
     if ((u32)(u8)n < 10) {
         n = 10;
@@ -1004,12 +1024,12 @@ void MatchTitle_BuildLongDay(u8 *self) {
     if ((u32)(u8)n > 99) {
         n = 99;
     }
-    *(void **)(self + 0x648) = Surf_Create(1, (void **)(self + 0x640), 1, (void **)(self + 0x644), 2);
-    Surf_SetQuad(*(void **)(self + 0x648), 0, 0, 0, 0, 0, (s16)((u8)((u8)n % 10) * 0x33), 0, 0x33, 0x41, 0);
-    Surf_SetQuad(*(void **)(self + 0x648), 1, 0, 0, -0x2E, 0, (s16)((u8)((u8)n / 10) * 0x33), 0, 0x33, 0x41, 0);
+    ((MatchTitle *)self)->surf648 = Surf_Create(1, (void **)(self + 0x640), 1, (void **)(self + 0x644), 2);
+    Surf_SetQuad(((MatchTitle *)self)->surf648, 0, 0, 0, 0, 0, (s16)((u8)((u8)n % 10) * 0x33), 0, 0x33, 0x41, 0);
+    Surf_SetQuad(((MatchTitle *)self)->surf648, 1, 0, 0, -0x2E, 0, (s16)((u8)((u8)n / 10) * 0x33), 0, 0x33, 0x41, 0);
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x650, self + 0x560);
     Pane_SetRoot(self + 0x650, 0);
-    ((s32 (*)())Picture_SetData)(self + 0x650, ((s32 (*)())fn_1_B9BC8)(*(void **)(self + 0x648)));
+    ((s32 (*)())Picture_SetData)(self + 0x650, ((s32 (*)())fn_1_B9BC8)(((MatchTitle *)self)->surf648));
     pos = Layout_GetPlace(0x6E1, 0x400042E8);
     Pane_SetPosXY(self + 0x650, (f32)pos[0], (f32)pos[1]);
 }
@@ -1156,22 +1176,22 @@ void MatchTitle_BuildStadium(u8 *self) {
     s16 b;
     s16 *pos;
 
-    *(void **)(self + 0x750) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x750), 0x6E1, 0x400048EC);
-    SurfBuilder_AddGroup(*(void **)(self + 0x750), 0x6E1, 0x40004A7C);
+    ((MatchTitle *)self)->surfBuilder750 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((MatchTitle *)self)->surfBuilder750, 0x6E1, 0x400048EC);
+    SurfBuilder_AddGroup(((MatchTitle *)self)->surfBuilder750, 0x6E1, 0x40004A7C);
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x760, self + 0x40);
     Pane_SetRoot(self + 0x760, 0);
-    ((s32 (*)())Picture_SetData)(self + 0x760, SurfBuilder_Build(*(void **)(self + 0x750), 1));
-    *(void **)(self + 0xF00) = FileData_LoadTexture(lbl_1_data_10B78[*(s32 *)(self + 0x130)][0], lbl_1_data_10B78[*(s32 *)(self + 0x130)][1]);
-    *(void **)(self + 0xF04) = FileData_LoadPalette(lbl_1_data_10B78[*(s32 *)(self + 0x130)][2], lbl_1_data_10B78[*(s32 *)(self + 0x130)][3]);
-    *(void **)(self + 0xF08) = Surf_Create(1, (void **)(self + 0xF00), 1, (void **)(self + 0xF04), 1);
-    a = fn_1_C2A28(*(void **)(self + 0xF00));
-    b = fn_1_C2A30(*(void **)(self + 0xF00));
-    ((void (*)(void *, s32, s32, s16, s16))fn_1_B9B98)(*(void **)(self + 0xF08), 0, 0, a, b);
-    fn_1_C3BF4(*(void **)(self + 0xF08), 0, 0, a, b);
+    ((s32 (*)())Picture_SetData)(self + 0x760, SurfBuilder_Build(((MatchTitle *)self)->surfBuilder750, 1));
+    ((MatchTitle *)self)->unkF00 = FileData_LoadTexture(lbl_1_data_10B78[((MatchTitle *)self)->unk130][0], lbl_1_data_10B78[((MatchTitle *)self)->unk130][1]);
+    ((MatchTitle *)self)->unkF04 = FileData_LoadPalette(lbl_1_data_10B78[((MatchTitle *)self)->unk130][2], lbl_1_data_10B78[((MatchTitle *)self)->unk130][3]);
+    ((MatchTitle *)self)->surfF08 = Surf_Create(1, (void **)(self + 0xF00), 1, (void **)(self + 0xF04), 1);
+    a = fn_1_C2A28(((MatchTitle *)self)->unkF00);
+    b = fn_1_C2A30(((MatchTitle *)self)->unkF00);
+    ((void (*)(void *, s32, s32, s16, s16))fn_1_B9B98)(((MatchTitle *)self)->surfF08, 0, 0, a, b);
+    fn_1_C3BF4(((MatchTitle *)self)->surfF08, 0, 0, a, b);
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0xF10, self + 0x760);
     Pane_SetRoot(self + 0xF10, 0);
-    ((s32 (*)())Picture_SetData)(self + 0xF10, ((s32 (*)())fn_1_B9BC8)(*(void **)(self + 0xF08)));
+    ((s32 (*)())Picture_SetData)(self + 0xF10, ((s32 (*)())fn_1_B9BC8)(((MatchTitle *)self)->surfF08));
     pos = Layout_GetPlace(0x6E1, 0x40004324);
     Pane_SetPosXY(self + 0xF10, (f32)pos[0], (f32)pos[1]);
 }
@@ -1186,12 +1206,12 @@ void fn_1_C3BF4(void* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 void MatchTitle_BuildBackground(u8 *arg0) {
     Screen_AttachNode(arg0 + 0x1010, (void *)(arg0 + 0x40));
     Pane_SetPosXY(arg0 + 0x1010, 256.0f, 224.0f);
-    *(void **)(arg0 + 0x10F0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(arg0 + 0x10F0), 0x84F, 0x40000948);
-    SurfBuilder_AddGroup(*(void **)(arg0 + 0x10F0), 0x84F, 0x40000BC8);
+    ((MatchTitle *)arg0)->surfBuilder10F0 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((MatchTitle *)arg0)->surfBuilder10F0, 0x84F, 0x40000948);
+    SurfBuilder_AddGroup(((MatchTitle *)arg0)->surfBuilder10F0, 0x84F, 0x40000BC8);
     Screen_AttachNode(arg0 + 0x1100, (void *)(arg0 + 0x1010));
     Pane_SetRoot(arg0 + 0x1100, 0);
-    Picture_SetData(arg0 + 0x1100, SurfBuilder_Build(*(void **)(arg0 + 0x10F0), 1));
+    Picture_SetData(arg0 + 0x1100, SurfBuilder_Build(((MatchTitle *)arg0)->surfBuilder10F0, 1));
     Pane_SetPosXY(arg0 + 0x1100, -256.0f, -224.0f);
 }
 
@@ -1348,7 +1368,7 @@ f32 MatchTitle_GetProgress(void *arg0, f32 a, f32 b) {
     if (range < 0.0f) {
         range = 0.0f;
     }
-    pos = *(f32 *)((char *)arg0 + 0x134) - a;
+    pos = ((MatchTitle *)arg0)->unk134 - a;
     if (pos < 0.0f) {
         pos = 0.0f;
     }

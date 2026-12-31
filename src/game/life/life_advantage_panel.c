@@ -18,6 +18,49 @@
 #include "game/roster/player_code.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+
+/* Life Advantage Panel: 0x830 bytes. */
+typedef struct LifeAdvantagePanel {
+    u8 pad0[0x7A0];
+    /* 7A0 */ u8 unk7A0;
+    u8 pad7A1[0x3];
+    /* 7A4 */ void *unk7A4;
+    /* 7A8 */ u8 unk7A8;
+    u8 pad7A9[0x3];
+    /* 7AC */ void *unk7AC;
+    u8 pad7B0[0x6E];
+    /* 81E */ u16 unk81E;
+    /* 820 */ u16 unk820;
+    /* 822 */ u16 unk822;
+    /* 824 */ u16 unk824;
+    /* 826 */ s16 unk826;
+    /* 828 */ s16 unk828;
+    u8 pad82A[0x2];
+    /* 82C */ s32 unk82C;
+} LifeAdvantagePanel;
+
+/* Life Hand Panel: 0x8D0 bytes. */
+typedef struct LifeHandPanel {
+    u8 pad0[0x134];
+    /* 134 */ void *unk134;
+    u8 pad138[0x708];
+    /* 840 */ void *unk840;
+    u8 pad844[0x6C];
+    /* 8B0 */ f32 unk8B0;
+    /* 8B4 */ f32 unk8B4;
+    u8 pad8B8[0x8];
+    /* 8C0 */ u32 unk8C0;
+    /* 8C4 */ u32 unk8C4;
+    u8 pad8C8[0x8];
+} LifeHandPanel;
+
+/* Panel Picture Chunk: 0x10C bytes. */
+typedef struct PanelPictureChunk {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    u8 padC[0x100];
+} PanelPictureChunk;
 u8 *Life_GetNewPlayer(void);
 extern u8 PackedPlayer_GetMainPosition(void);
 void LifeInputPanel_Update(void *);
@@ -259,7 +302,7 @@ extern "C" void LifeAdvantagePanel_Open(void *arg0) {
     LifeInputPanel_Open(arg0);
     LifeAdvantagePanel_FillOptions(arg0);
     if (Life_GetTrait(1) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x82C) = 1;
+        ((LifeAdvantagePanel *)arg0)->unk82C = 1;
         LifeInputPanel_SetStep(arg0, 1);
         LifeAdvantagePanel_MarkTaken(arg0);
     }
@@ -331,12 +374,12 @@ extern "C" void LifeAdvantagePanel_Update(u8 *self) {
     V401C78 *v = (V401C78 *)self;
     ((void (*)(u8 *))fn_1_4C05E4)(self);
     if (v->m7() != 0) {
-        if (self[0x7a0] != 0) {
+        if (((LifeAdvantagePanel *)self)->unk7A0 != 0) {
             if (((V401C78 *)(self + 0x720))->m5() != 0) {
-                self[0x7a0] = 0;
+                ((LifeAdvantagePanel *)self)->unk7A0 = 0;
                 (*(V401C78 **)(self + 0x7ac))->m2(1);
             } else {
-                if (self[0x7a8] != 0) {
+                if (((LifeAdvantagePanel *)self)->unk7A8 != 0) {
                     (*(V401C78 **)(self + 0x7ac))->m2(0);
                 } else {
                     (*(V401C78 **)(self + 0x7ac))->m2(1);
@@ -348,7 +391,7 @@ extern "C" void LifeAdvantagePanel_Update(u8 *self) {
             if (ListCursor_MoveUp(self + 0x7b0) != 0) {
                 v->m23();
                 LifeAdvantagePanel_StartScroll(self);
-                if (self[0x7a8] == 0) {
+                if (((LifeAdvantagePanel *)self)->unk7A8 == 0) {
                     Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 }
             }
@@ -356,7 +399,7 @@ extern "C" void LifeAdvantagePanel_Update(u8 *self) {
             if (ListCursor_MoveDown(self + 0x7b0) != 0) {
                 v->m23();
                 LifeAdvantagePanel_StartScroll(self);
-                if (self[0x7a8] == 0) {
+                if (((LifeAdvantagePanel *)self)->unk7A8 == 0) {
                     Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 }
             }
@@ -371,14 +414,14 @@ extern "C" void LifeAdvantagePanel_Update(u8 *self) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
-            if ((*(s16 *)(self + 0x826) != ListCursor_GetIndex(self + 0x7b0) && *(s16 *)(self + 0x828) != ListCursor_GetIndex(self + 0x7b0)) ||
-                *(s16 *)(self + 0x826) == -1) {
+            if ((((LifeAdvantagePanel *)self)->unk826 != ListCursor_GetIndex(self + 0x7b0) && ((LifeAdvantagePanel *)self)->unk828 != ListCursor_GetIndex(self + 0x7b0)) ||
+                ((LifeAdvantagePanel *)self)->unk826 == -1) {
                 v->m23();
-                if (*(s32 *)(self + 0x82c) == 1) {
+                if (((LifeAdvantagePanel *)self)->unk82C == 1) {
                     v->m15(1);
                     LifeInputPanel_SetState(self, 3);
                 } else {
-                    *(s32 *)(self + 0x82c) = 1;
+                    ((LifeAdvantagePanel *)self)->unk82C = 1;
                     LifeAdvantagePanel_GoToChosen(self);
                     LifeAdvantagePanel_MarkTaken(self);
                     v->m24();
@@ -390,8 +433,8 @@ extern "C" void LifeAdvantagePanel_Update(u8 *self) {
         } else if (Input_IsCancelPressed(0) != 0) {
             Life_SetTrait((s32)(*(void **)(self + 0x82c)), 0);
             LifeInputPanel_SetChanged(self, 1);
-            if (*(s32 *)(self + 0x82c) == 1) {
-                *(s32 *)(self + 0x82c) = 0;
+            if (((LifeAdvantagePanel *)self)->unk82C == 1) {
+                ((LifeAdvantagePanel *)self)->unk82C = 0;
                 Life_SetTrait(1, 0);
                 LifeAdvantagePanel_GoToChosen(self);
                 LifeAdvantagePanel_MarkTaken(self);
@@ -403,7 +446,7 @@ extern "C" void LifeAdvantagePanel_Update(u8 *self) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         }
         LifeAdvantagePanel_PlaceCursor(self);
-        ScrollBar_SetPosition(*(void **)(self + 0x7a4), ListCursor_GetLastVisibleRow(self + 0x7b0), 0);
+        ScrollBar_SetPosition(((LifeAdvantagePanel *)self)->unk7A4, ListCursor_GetLastVisibleRow(self + 0x7b0), 0);
     }
 }
 
@@ -568,8 +611,8 @@ extern "C" void LifeAdvantagePanel_ShowCursor(fn_1_402570_obj *arg0) {
 
 /* Puts the cursor on the chosen advantage. */
 extern "C" void LifeAdvantagePanel_PlaceCursor(u8 *arg0) {
-    f32 a = (f32)(*(u16 *)(arg0 + 0x820) + *(u16 *)(arg0 + 0x824) * ListCursor_GetVisibleRow(arg0 + 0x7B0));
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(arg0 + 0x7AC), (f32)(*(u16 *)(arg0 + 0x81E) + *(u16 *)(arg0 + 0x822) * ListCursor_GetColumn(arg0 + 0x7B0)), a);
+    f32 a = (f32)(((LifeAdvantagePanel *)arg0)->unk820 + ((LifeAdvantagePanel *)arg0)->unk824 * ListCursor_GetVisibleRow(arg0 + 0x7B0));
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeAdvantagePanel *)arg0)->unk7AC, (f32)(((LifeAdvantagePanel *)arg0)->unk81E + ((LifeAdvantagePanel *)arg0)->unk822 * ListCursor_GetColumn(arg0 + 0x7B0)), a);
 }
 extern "C" void Math_SetPoint(void *, f32, f32);
 struct ScrollPos4027A0 { f32 v[4]; } __attribute__((aligned(16)));
@@ -618,17 +661,17 @@ extern "C" void LifeAdvantagePanel_StartScroll(u8 *arg0) {
     s32 a = ListCursor_GetRow(arg0 + 0x7B0);
     s32 row = -(a - ListCursor_GetVisibleRow(arg0 + 0x7B0));
     s32 pos = (s32)Pane_GetY(arg0 + 0x320);
-    s32 diff = row * *(u16 *)(arg0 + 0x824) - pos;
-    if (__abs(diff) > *(u16 *)(arg0 + 0x824)) {
-        arg0[0x7A8] = 1;
+    s32 diff = row * ((LifeAdvantagePanel *)arg0)->unk824 - pos;
+    if (__abs(diff) > ((LifeAdvantagePanel *)arg0)->unk824) {
+        ((LifeAdvantagePanel *)arg0)->unk7A8 = 1;
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
     } else {
-        arg0[0x7A8] = 0;
+        ((LifeAdvantagePanel *)arg0)->unk7A8 = 0;
     }
     ((ScrollMove4027A0 *)(arg0 + 0x720))->vf28();
     ((ScrollMove4027A0 *)(arg0 + 0x720))->vf0C((((const ScrollPos4027A0 &(*)(const EmptyPos4027A0 &, f32, f32))Math_SetPoint)(EmptyPos4027A0(), 0.0f, (f32)diff)), 8);
     ((ScrollMove4027A0 *)(arg0 + 0x720))->vf18(arg0 + 0x320);
-    arg0[0x7A0] = 1;
+    ((LifeAdvantagePanel *)arg0)->unk7A0 = 1;
 }
 #pragma dont_inline reset
 
@@ -860,9 +903,9 @@ int PanelPictureList_AddChunk(void *arg0) {
 extern u32 lbl_1_data_15A9C[3];
 /* Starts a block of 64 places of a list of pictures. */
 void *PanelPictureChunk_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = lbl_1_data_15A9C;
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((PanelPictureChunk *)arg0)->vtable = lbl_1_data_15A9C;
+    ((PanelPictureChunk *)arg0)->unk8 = (s32)arg0;
+    ((PanelPictureChunk *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -915,12 +958,12 @@ extern "C" void LifeHandPanel_Release(void *arg0) {
     fn_1_40315C_cls *p = *(fn_1_40315C_cls **)((u8 *)arg0 + 0x134);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x134) = 0;
+        ((LifeHandPanel *)arg0)->unk134 = 0;
     }
     p = *(fn_1_40315C_cls **)((u8 *)arg0 + 0x840);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x840) = 0;
+        ((LifeHandPanel *)arg0)->unk840 = 0;
     }
     LifeInputPanel_Release(arg0);
 }
@@ -1088,9 +1131,9 @@ void fn_1_403748(void) {
 
 /* Puts the cursor on the chosen pair of hands. */
 void LifeHandPanel_PlaceCursor(u8 *arg0) {
-    f32 x = *(f32 *)(arg0 + 0x8B4) + (f32)(*(u32 *)(arg0 + 0x8C4) * ListCursor_GetRow(arg0 + 0x844));
-    f32 y = *(f32 *)(arg0 + 0x8B0) + (f32)(*(u32 *)(arg0 + 0x8C0) * ListCursor_GetColumn(arg0 + 0x844));
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(arg0 + 0x840), y, x);
+    f32 x = ((LifeHandPanel *)arg0)->unk8B4 + (f32)(((LifeHandPanel *)arg0)->unk8C4 * ListCursor_GetRow(arg0 + 0x844));
+    f32 y = ((LifeHandPanel *)arg0)->unk8B0 + (f32)(((LifeHandPanel *)arg0)->unk8C0 * ListCursor_GetColumn(arg0 + 0x844));
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeHandPanel *)arg0)->unk840, y, x);
 }
 
 #pragma opt_common_subs off

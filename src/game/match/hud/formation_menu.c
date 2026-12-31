@@ -29,6 +29,36 @@
 #include "game/roster/player_card.h"
 #include "game/roster/player_sheet.h"
 #include "game/ui/blinker.h"
+
+/* Formation Menu: 0x5CE0 bytes. */
+typedef struct FormationMenu {
+    u8 pad0[0x2954];
+    /* 2954 */ u8 unk2954;
+    u8 pad2955[0x3];
+    /* 2958 */ s32 mainSavePort;
+    /* 295C */ s32 unk295C;
+    /* 2960 */ s32 unk2960;
+    u8 pad2964[0x2890];
+    /* 51F4 */ f32 unk51F4;
+    /* 51F8 */ f32 unk51F8;
+    /* 51FC */ f32 unk51FC;
+    /* 5200 */ f32 unk5200;
+    u8 pad5204[0x3EC];
+    /* 55F0 */ void *unk55F0;
+    /* 55F4 */ void *unk55F4;
+    /* 55F8 */ void *unk55F8;
+    u8 pad55FC[0x104];
+    /* 5700 */ void *unk5700;
+    /* 5704 */ void *unk5704;
+    /* 5708 */ void *unk5708;
+    /* 570C */ void *unk570C;
+    u8 pad5710[0x530];
+    /* 5C40 */ void *unk5C40;
+    u8 pad5C44[0x94];
+    /* 5CD8 */ s8 unk5CD8;
+    /* 5CD9 */ s8 unk5CD9;
+    u8 pad5CDA[0x6];
+} FormationMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -841,8 +871,8 @@ void FormationMenu_LoadFiles(void *arg0) {
 extern void FormationMenu_RefreshHint(u8 *);
 /* Builds the screen of the own formations with the two formations kept. */
 void FormationMenu_Build(u8 *arg0) {
-    if (arg0[0x2954] != 0) {
-        *(s32 *)(arg0 + 0x2958) = MainSavePort_New(arg0, 0);
+    if (((FormationMenu *)arg0)->unk2954 != 0) {
+        ((FormationMenu *)arg0)->mainSavePort = MainSavePort_New(arg0, 0);
     }
     MenuScreen_Build(arg0);
     FormationMenu_LoadFormations(arg0);
@@ -858,7 +888,7 @@ void FormationMenu_Build(u8 *arg0) {
 /* One frame of the screen of the own formations: choosing, infield, outfield, moving a man or sliding. */
 void FormationMenu_Update(void *arg0) {
     Screen_Update(arg0);
-    switch (M2C_FIELD(arg0, s32 *, 0x295C)) {
+    switch (((FormationMenu *)arg0)->unk295C) {
     case 0:
         FormationMenu_UpdateMain(arg0);
         break;
@@ -1528,18 +1558,18 @@ extern void CursorFrame_SetStill(void *, s32);
 /* Puts the cursor of the screen of formations on the chosen option. */
 void FormationMenu_RefreshCursor(u8 *arg0) {
     s32 r = 0;
-    if (*(s32 *)(arg0 + 0x2960) == 0) {
+    if (((FormationMenu *)arg0)->unk2960 == 0) {
         r = ListCursor_GetIndex(arg0 + 0x2964);
-    } else if (*(s32 *)(arg0 + 0x2960) == 1) {
+    } else if (((FormationMenu *)arg0)->unk2960 == 1) {
         r = ListCursor_GetIndex(arg0 + 0x29D0);
-    } else if (*(s32 *)(arg0 + 0x2960) == 2) {
+    } else if (((FormationMenu *)arg0)->unk2960 == 2) {
         r = ListCursor_GetIndex(arg0 + 0x2A3C);
     }
-    CursorFrame_FitPictureFromFile(*(void **)(arg0 + 0x5C40), 0xF2C, tabText974AC[*(s32 *)(arg0 + 0x2960)][r], 1);
-    if (*(s32 *)(arg0 + 0x295C) == 3) {
-        CursorFrame_SetStill(*(void **)(arg0 + 0x5C40), 1);
+    CursorFrame_FitPictureFromFile(((FormationMenu *)arg0)->unk5C40, 0xF2C, tabText974AC[((FormationMenu *)arg0)->unk2960][r], 1);
+    if (((FormationMenu *)arg0)->unk295C == 3) {
+        CursorFrame_SetStill(((FormationMenu *)arg0)->unk5C40, 1);
     } else {
-        CursorFrame_SetStill(*(void **)(arg0 + 0x5C40), 0);
+        CursorFrame_SetStill(((FormationMenu *)arg0)->unk5C40, 0);
     }
 }
 
@@ -1912,7 +1942,7 @@ s32 FormationMenu_GetTeamId(void *self) {
 
 /* Tells which of the seven fielders is marked in the menu. */
 s32 FormationMenu_GetChosenMan(u8 *arg0) {
-    s32 mode = *(s32 *)(arg0 + 0x2960);
+    s32 mode = ((FormationMenu *)arg0)->unk2960;
     if (mode == 1) {
         switch (ListCursor_GetIndex(arg0 + 0x29D0)) {
         case 2: return 0;
@@ -2175,14 +2205,14 @@ extern "C" void FormationMenu_RefreshButtons(u8 *arg0) {
     ((VObjB8094Cls *)(arg0 + 0x30D0))->vf10(1);
     ((VObjB8094Cls *)(arg0 + 0x31D0))->vf10(1);
     if (FormationMenu_IsUnchanged(arg0) == 0) {
-        if (*(s32 *)(arg0 + 0x2960) == 1) {
+        if (((FormationMenu *)arg0)->unk2960 == 1) {
             ((VObjB8094Cls *)(arg0 + 0x2ED0))->vf10(0);
         } else {
             ((VObjB8094Cls *)(arg0 + 0x30D0))->vf10(0);
         }
     }
     if (FormationMenu_IsStandard(arg0) == 0) {
-        if (*(s32 *)(arg0 + 0x2960) == 1) {
+        if (((FormationMenu *)arg0)->unk2960 == 1) {
             ((VObjB8094Cls *)(arg0 + 0x2FD0))->vf10(0);
         } else {
             ((VObjB8094Cls *)(arg0 + 0x31D0))->vf10(0);
@@ -2231,7 +2261,7 @@ int FormationMenu_DrawInfield(u8 *self, s32 arg1) {
     y = x = 0.0f;
     for (i = 0; i <= 3; i++) {
         u8 *o = self + 0x41E0 + i * 0xE0;
-        switch (*(s8 *)(self + 0x5CD8)) {
+        switch (((FormationMenu *)self)->unk5CD8) {
         case 0:
             vis9B338(o, 1);
             x = Defense_GetPresetFormation(gGameState + 0x1AE, 0)[i * 2];
@@ -2276,7 +2306,7 @@ int FormationMenu_DrawInfield(u8 *self, s32 arg1) {
             vis9B338(o, 0);
             break;
         }
-        Pane_SetPosXY(o, *(f32 *)(self + 0x51F4) + x * *(f32 *)(self + 0x51FC), *(f32 *)(self + 0x51F8) + y * *(f32 *)(self + 0x5200));
+        Pane_SetPosXY(o, ((FormationMenu *)self)->unk51F4 + x * ((FormationMenu *)self)->unk51FC, ((FormationMenu *)self)->unk51F8 + y * ((FormationMenu *)self)->unk5200);
     }
     FormationMenu_SortMen(self);
 }
@@ -2300,7 +2330,7 @@ int FormationMenu_DrawOutfield(u8 *self, s32 arg1) {
     y = x = 0.0f;
     for (i = 4; i <= 6; i++) {
         u8 *o = self + 0x41E0 + i * 0xE0;
-        switch (*(s8 *)(self + 0x5CD9)) {
+        switch (((FormationMenu *)self)->unk5CD9) {
         case 0:
             vis9B73C(o, 1);
             x = Defense_GetPresetFormation(gGameState + 0x1AE, 0)[i * 2];
@@ -2340,7 +2370,7 @@ int FormationMenu_DrawOutfield(u8 *self, s32 arg1) {
             vis9B73C(o, 0);
             break;
         }
-        Pane_SetPosXY(o, *(f32 *)(self + 0x51F4) + x * *(f32 *)(self + 0x51FC), *(f32 *)(self + 0x51F8) + y * *(f32 *)(self + 0x5200));
+        Pane_SetPosXY(o, ((FormationMenu *)self)->unk51F4 + x * ((FormationMenu *)self)->unk51FC, ((FormationMenu *)self)->unk51F8 + y * ((FormationMenu *)self)->unk5200);
     }
     FormationMenu_SortMen(self);
 }
@@ -2387,7 +2417,7 @@ int FormationMenu_RefreshCards(u8 *self) {
     s32 n, i;
     V10_9BBF0(self + 0x5400, 1);
     V10_9BBF0(self + 0x5720, 1);
-    if (*(s32 *)(self + 0x2960) == 0) {
+    if (((FormationMenu *)self)->unk2960 == 0) {
         if (ListCursor_GetIndex(self + 0x2964) == 0) {
             V10_9BBF0(self + 0x5400, 0);
             V10_9BBF0(self + 0x5720, 0);
@@ -2395,12 +2425,12 @@ int FormationMenu_RefreshCards(u8 *self) {
         }
         V10_9BBF0(self + 0x5400, 0);
         return;
-    } else if (*(s32 *)(self + 0x2960) == 1) {
+    } else if (((FormationMenu *)self)->unk2960 == 1) {
         if (ListCursor_GetIndex(self + 0x29D0) == 0 || ListCursor_GetIndex(self + 0x29D0) == 1 || ListCursor_GetIndex(self + 0x29D0) == 6) {
             V10_9BBF0(self + 0x5400, 0);
             return;
         }
-    } else if (*(s32 *)(self + 0x2960) == 2) {
+    } else if (((FormationMenu *)self)->unk2960 == 2) {
         if (ListCursor_GetIndex(self + 0x2A3C) == 0 || ListCursor_GetIndex(self + 0x2A3C) == 1 || ListCursor_GetIndex(self + 0x2A3C) == 5) {
             V10_9BBF0(self + 0x5400, 0);
             return;
@@ -2429,13 +2459,13 @@ int FormationMenu_RefreshCards(u8 *self) {
     b4: i = 6;
     }
 done:
-    V44_9BBF0(*(void **)(self + 0x55F0), ((s32 *)(self + 0x5C60))[i]);
-    PositionBadge_SetPosition(*(void **)(self + 0x55F8), (u8)((void *)(u32)(self + 0x5C7C)[i]));
-    FormIcon_SetForm(*(void **)(self + 0x55F4), ((s32 *)(self + 0x5C84))[i]);
-    GradeIcon_ShowPlayerValue(*(void **)(self + 0x5700), (void *)(((s32 *)(self + 0x5C60))[i]), 2);
-    GradeIcon_ShowPlayerValue(*(void **)(self + 0x5704), (void *)(((s32 *)(self + 0x5C60))[i]), 3);
-    GradeIcon_ShowPlayerValue(*(void **)(self + 0x5708), (void *)(((s32 *)(self + 0x5C60))[i]), 4);
-    GradeIcon_ShowPlayerValue(*(void **)(self + 0x570C), (void *)(((s32 *)(self + 0x5C60))[i]), 5);
+    V44_9BBF0(((FormationMenu *)self)->unk55F0, ((s32 *)(self + 0x5C60))[i]);
+    PositionBadge_SetPosition(((FormationMenu *)self)->unk55F8, (u8)((void *)(u32)(self + 0x5C7C)[i]));
+    FormIcon_SetForm(((FormationMenu *)self)->unk55F4, ((s32 *)(self + 0x5C84))[i]);
+    GradeIcon_ShowPlayerValue(((FormationMenu *)self)->unk5700, (void *)(((s32 *)(self + 0x5C60))[i]), 2);
+    GradeIcon_ShowPlayerValue(((FormationMenu *)self)->unk5704, (void *)(((s32 *)(self + 0x5C60))[i]), 3);
+    GradeIcon_ShowPlayerValue(((FormationMenu *)self)->unk5708, (void *)(((s32 *)(self + 0x5C60))[i]), 4);
+    GradeIcon_ShowPlayerValue(((FormationMenu *)self)->unk570C, (void *)(((s32 *)(self + 0x5C60))[i]), 5);
 }
 #pragma opt_optimizecontrolflow reset
 
@@ -2447,12 +2477,12 @@ extern "C" void FormationMenu_UpdateMark(u8 *arg0) {
     u8 *slot;
     s32 show = 0;
 
-    if (*(s32 *)(arg0 + 0x2960) == 1) {
+    if (((FormationMenu *)arg0)->unk2960 == 1) {
         s32 state = ListCursor_GetIndex(arg0 + 0x29D0);
         if (state >= 2 && state <= 5) {
             show = 1;
         }
-    } else if (*(s32 *)(arg0 + 0x2960) == 2) {
+    } else if (((FormationMenu *)arg0)->unk2960 == 2) {
         s32 state = ListCursor_GetIndex(arg0 + 0x2A3C);
         if (state >= 2 && state <= 4) {
             show = 1;
@@ -2488,7 +2518,7 @@ int FormationMenu_RefreshNames(u8 *self)
     }
     V10_9BFB4(self + 0x5A40, 1);
     V10_9BFB4(self + 0x5B40, 1);
-    n = *(s8 *)(self + 0x5CD8);
+    n = ((FormationMenu *)self)->unk5CD8;
     if (n == 0) goto a0;
     if (n == 1) goto a1;
     if (n == 2) goto a2;
@@ -2504,7 +2534,7 @@ a4: Picture_Load(self + 0x5A40, 0xF2C, 0x4000475C); goto b;
 a5: Picture_Load(self + 0x5A40, 0xF2C, 0x400047A4); goto b;
 ad: V10_9BFB4(self + 0x5A40, 0);
 b:
-    n = *(s8 *)(self + 0x5CD9);
+    n = ((FormationMenu *)self)->unk5CD9;
     if (n == 0) goto b0;
     if (n == 1) goto b1;
     if (n == 2) goto b2;

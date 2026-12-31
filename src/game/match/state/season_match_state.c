@@ -33,6 +33,15 @@
 #include "game/season/player_generator.h"
 #include "game/match/announcer.h"
 #include "game/roster/player_code.h"
+
+/* Season Match State: 0x3AE8 bytes. */
+typedef struct SeasonMatchState {
+    u8 pad0[0x3AA8];
+    /* 3AA8 */ void *unk3AA8;
+    u8 pad3AAC[0x38];
+    /* 3AE4 */ u8 unk3AE4;
+    u8 pad3AE5[0x3];
+} SeasonMatchState;
 #pragma dont_reuse_strings on
 void MatchState_ReleaseClubData(void);
 void MatchState_RequestBallpark(void);
@@ -714,11 +723,11 @@ s32 SeasonMatchState_Init(void *arg0) {
 
 /* Tells whether the user's team has just won a title. */
 s32 SeasonMatchState_HasWonTitle(u8 *arg0) {
-    arg0[0x3ae4] = 0;
+    ((SeasonMatchState *)arg0)->unk3AE4 = 0;
     if ((u8 *)((MatchState *)gMatch)->unk78 == gMatch + 0x6d8) {
-        arg0[0x3ae4] = ((u8 *)((MatchState *)gMatch)->unk78)[0x884];
+        ((SeasonMatchState *)arg0)->unk3AE4 = ((u8 *)((MatchState *)gMatch)->unk78)[0x884];
     }
-    if (arg0[0x3ae4] == 0) {
+    if (((SeasonMatchState *)arg0)->unk3AE4 == 0) {
         return 0;
     }
     return 1;
@@ -1521,7 +1530,7 @@ void SeasonMatchState_RunQuickPlay(u8 *arg0) {
 /* Opens quick play for a Season match, from its beginning. */
 void SeasonMatchState_OpenQuickPlay(u8 *arg0) {
     fn_1_304370();
-    *(void **)(arg0 + 0x3AA8) = fn_1_506554(0, arg0, Engine_GetRootNode(), -1);
+    ((SeasonMatchState *)arg0)->unk3AA8 = fn_1_506554(0, arg0, Engine_GetRootNode(), -1);
     SeasonMatchState_SetStep((s32 *)(arg0 + 0x3AAC), 2);
 }
 
@@ -1529,7 +1538,7 @@ void SeasonMatchState_OpenQuickPlay(u8 *arg0) {
 void SeasonMatchState_ReopenQuickPlay(u8 *arg0) {
     Fade_SetOpacity((*(const f32 *)lbl_1_rodata_25F90));
     fn_1_304370();
-    *(void **)(arg0 + 0x3AA8) = fn_1_506554(1, arg0, Engine_GetRootNode(), -1);
+    ((SeasonMatchState *)arg0)->unk3AA8 = fn_1_506554(1, arg0, Engine_GetRootNode(), -1);
     SeasonMatchState_SetStep((s32 *)(arg0 + 0x3AAC), 2);
 }
 
@@ -1571,14 +1580,14 @@ void SeasonMatchState_RunQuickPlayLoad(void *self) {
 
 /* Starts loading the quick play screen (Season). */
 void SeasonMatchState_StartQuickPlayLoad(u8 *arg0) {
-    QuickPlayScreen_StartLoading(*(void **)(arg0 + 0x3AA8));
+    QuickPlayScreen_StartLoading(((SeasonMatchState *)arg0)->unk3AA8);
     LoadingSign_Show(1);
     SeasonMatchState_NextStep(arg0 + 0x3AAC);
 }
 
 /* Waits until the quick play screen is loaded (Season). */
 void SeasonMatchState_WaitQuickPlayLoad(u8 *arg0) {
-    if (fn_1_506668(*(void **)(arg0 + 0x3AA8)) != 0) {
+    if (fn_1_506668(((SeasonMatchState *)arg0)->unk3AA8) != 0) {
         LoadingSign_Show(0);
         SeasonMatchState_NextStep(arg0 + 0x3AAC);
     }
@@ -1590,9 +1599,9 @@ void fn_1_308578(void) {
 /* Watches quick play: the match may end, go to the field or open another screen (Season). */
 void SeasonMatchState_UpdateQuickPlay(u8 *arg0) {
 
-    if (QuickPlay_IsScreenOver(*(void **)(arg0 + 0x3AA8)) != 0) {
-        QuickPlayScreen_ReleaseFiles(*(void **)(arg0 + 0x3AA8));
-        Task_Kill(*(void **)(arg0 + 0x3AA8));
+    if (QuickPlay_IsScreenOver(((SeasonMatchState *)arg0)->unk3AA8) != 0) {
+        QuickPlayScreen_ReleaseFiles(((SeasonMatchState *)arg0)->unk3AA8);
+        Task_Kill(((SeasonMatchState *)arg0)->unk3AA8);
         if (SeasonMatchState_HasWonTitle(arg0) != 0) {
             if (CommentaryTask_Get() != 0) {
                 CommentaryTask_CallMatchOver(CommentaryTask_Get());
@@ -1608,12 +1617,12 @@ void SeasonMatchState_UpdateQuickPlay(u8 *arg0) {
             MatchState_SetPhase(arg0, 3);
             SeasonMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 0, 4);
         }
-    } else if (QuickPlay_WantsField(*(void **)(arg0 + 0x3AA8)) != 0) {
-        QuickPlayScreen_ReleaseFiles(*(void **)(arg0 + 0x3AA8));
-        Task_Kill(*(void **)(arg0 + 0x3AA8));
+    } else if (QuickPlay_WantsField(((SeasonMatchState *)arg0)->unk3AA8) != 0) {
+        QuickPlayScreen_ReleaseFiles(((SeasonMatchState *)arg0)->unk3AA8);
+        Task_Kill(((SeasonMatchState *)arg0)->unk3AA8);
         Sound_FadeOutMusic(Engine_GetSound(), 0x408);
         SeasonMatchState_SetStep((s32 *)(arg0 + 0x3AAC), 4);
-    } else if (QuickPlay_WantsScreen(*(u8 **)(arg0 + 0x3AA8)) != 0) {
+    } else if (QuickPlay_WantsScreen((u8 *)((SeasonMatchState *)arg0)->unk3AA8) != 0) {
         SeasonMatchState_SetStep((s32 *)(arg0 + 0x3AAC), 8);
     }
 }
@@ -1651,9 +1660,9 @@ void SeasonMatchState_EnterField(u8 *arg0) {
 
 /* Closes quick play and opens the screen the user asked for (Season). */
 void SeasonMatchState_LeaveQuickPlay(u8 *arg0) {
-    u32 v = QuickPlay_GetAskedScreen(*(u8 **)(arg0 + 0x3AA8));
-    QuickPlayScreen_ReleaseFiles(*(void **)(arg0 + 0x3AA8));
-    Task_Kill(*(void **)(arg0 + 0x3AA8));
+    u32 v = QuickPlay_GetAskedScreen((u8 *)((SeasonMatchState *)arg0)->unk3AA8);
+    QuickPlayScreen_ReleaseFiles(((SeasonMatchState *)arg0)->unk3AA8);
+    Task_Kill(((SeasonMatchState *)arg0)->unk3AA8);
     MatchSub_SaveBackup();
     Scene_RequestChange(Scene_GetManager(), v);
     SeasonMatchState_NextStep(arg0 + 0x3AAC);
@@ -1799,7 +1808,7 @@ void SeasonMatchState_StartCelebration(u8 *self) {
     U308BD0 t;
 
     LoadingSign_Show(0);
-    switch (self[0x3ae4]) {
+    switch (((SeasonMatchState *)self)->unk3AE4) {
     default:
         kind = 0;
         break;

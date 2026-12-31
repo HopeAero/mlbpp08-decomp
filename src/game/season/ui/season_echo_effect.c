@@ -15,6 +15,13 @@
 #include "game/season/ui/season_animated_picture.h"
 #include "game/ui/label_and_slides.h"
 #include "game/season/injuries_and_player_worth.h"
+
+/* Season Echo Effect: 0x110 bytes. */
+typedef struct SeasonEchoEffect {
+    u8 pad0[0x108];
+    /* 108 */ void *unk108;
+    /* 10C */ s32 unk10C;
+} SeasonEchoEffect;
 #pragma cplusplus on
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 extern "C" void SeasonAnimatedPicture_StartAnimation(void *);
@@ -418,7 +425,7 @@ extern "C" void SeasonEchoEffect_Build(void *arg0) {
     *(Unk56093C **)((u8 *)arg0 + 0x108) = p;
     p->vf10(0);
     q = (Unk56093C *)RenderState_GetAdditive();
-    Picture_SetRenderState(*(void **)((u8 *)arg0 + 0x108), q);
+    Picture_SetRenderState(((SeasonEchoEffect *)arg0)->unk108, q);
     if (q != 0) {
         q->vf08();
     }
@@ -441,10 +448,10 @@ extern "C" void SeasonEchoEffect_StepIdle(void) {
 
 extern "C" void SeasonEchoEffect_StepGrowEcho(void *arg0) {
     f32 scale = TimedValue_GetCurrentValue((void *)SeasonAnimatedPicture_GetTimer(arg0));
-    ((void (*)(void *, f32, f32))Pane_SetScaleXY)(*(void **)((u8 *)arg0 + 0x108), scale, scale);
-    Node_SetAlpha(*(void **)((u8 *)arg0 + 0x108), 1.0f - TimedValue_GetProgress((u8 *)SeasonAnimatedPicture_GetTimer(arg0)));
+    ((void (*)(void *, f32, f32))Pane_SetScaleXY)(((SeasonEchoEffect *)arg0)->unk108, scale, scale);
+    Node_SetAlpha(((SeasonEchoEffect *)arg0)->unk108, 1.0f - TimedValue_GetProgress((u8 *)SeasonAnimatedPicture_GetTimer(arg0)));
     if (((Unk573A64 *)SeasonAnimatedPicture_GetTimer(arg0))->vf14() == 0) {
-        if (*(s32 *)((u8 *)arg0 + 0x10C) >= lbl_1_data_14A810) {
+        if (((SeasonEchoEffect *)arg0)->unk10C >= lbl_1_data_14A810) {
             s32 frames = __cvt_fp2unsigned(lbl_1_data_14A814);
             ((Unk573B00 *)SeasonAnimatedPicture_GetFader(arg0))->vf0C(frames, 0.0f);
             *(Pmf12 *)((u8 *)arg0 + 0xFC) = lbl_1_data_14A82C;
@@ -452,19 +459,19 @@ extern "C" void SeasonEchoEffect_StepGrowEcho(void *arg0) {
             ((Unk5732E4A *)SeasonAnimatedPicture_GetTimer(arg0))->vf0C((f32)s_572DA8_wait);
             *(Pmf12 *)((u8 *)arg0 + 0xFC) = lbl_1_data_14A838;
         }
-        ((Unk573174B *)*(void **)((u8 *)arg0 + 0x108))->vf10(0);
+        ((Unk573174B *)((SeasonEchoEffect *)arg0)->unk108)->vf10(0);
         Picture_Load(SeasonAnimatedPicture_GetPicture(arg0), 0xD43, s_572DA8_ids[0]);
     }
 }
 
 extern "C" void SeasonEchoEffect_StepStartEcho(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x10C) += 1;
+    ((SeasonEchoEffect *)arg0)->unk10C += 1;
     ((Unk573174A *)SeasonAnimatedPicture_GetTimer(arg0))->vf08(lbl_1_data_14A818, lbl_1_data_14A81C, (f32)lbl_1_data_14A808);
     *(Pmf12 *)((u8 *)arg0 + 0xFC) = lbl_1_data_14A844;
     Picture_Load(SeasonAnimatedPicture_GetPicture(arg0), 0xD43, s_572DA8_ids[1]);
-    ((void (*)(void *, f32, f32))Pane_SetScaleXY)(*(void **)((u8 *)arg0 + 0x108), lbl_1_data_14A818, lbl_1_data_14A818);
-    Node_SetAlpha(*(void **)((u8 *)arg0 + 0x108), 1.0f);
-    ((Unk573174B *)*(void **)((u8 *)arg0 + 0x108))->vf10(1);
+    ((void (*)(void *, f32, f32))Pane_SetScaleXY)(((SeasonEchoEffect *)arg0)->unk108, lbl_1_data_14A818, lbl_1_data_14A818);
+    Node_SetAlpha(((SeasonEchoEffect *)arg0)->unk108, 1.0f);
+    ((Unk573174B *)((SeasonEchoEffect *)arg0)->unk108)->vf10(1);
 }
 
 extern "C" void SeasonEchoEffect_StepFadeOut(u8 *arg0) {
@@ -485,9 +492,9 @@ extern "C" void SeasonEchoEffect_StartAnimation(void *arg0) {
         ((Unk5732E4B *)SeasonAnimatedPicture_GetFader(arg0))->vf18(t);
     }
     ((Unk5732E4B *)SeasonAnimatedPicture_GetFader(arg0))->vf14(1.0f);
-    Node_SetAlpha(*(void **)((u8 *)arg0 + 0x108), 1.0f);
-    ((Unk573174B *)*(void **)((u8 *)arg0 + 0x108))->vf10(0);
-    *(s32 *)((u8 *)arg0 + 0x10C) = 0;
+    Node_SetAlpha(((SeasonEchoEffect *)arg0)->unk108, 1.0f);
+    ((Unk573174B *)((SeasonEchoEffect *)arg0)->unk108)->vf10(0);
+    ((SeasonEchoEffect *)arg0)->unk10C = 0;
     *(Words3_5739 *)((u8 *)arg0 + 0xFC) = (*(Words3_5739 *)lbl_1_data_14A85C);
 }
 #pragma cplusplus reset
@@ -496,10 +503,10 @@ extern "C" void SeasonEchoEffect_StartAnimation(void *arg0) {
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec573404;
 extern "C" void SeasonEchoEffect_PlaceSelectedArtwork(void *arg0) {
     SeasonAnimatedPicture_PlacePicture(arg0, 0xD43, lbl_1_data_14A7F8[0], lbl_1_data_14A800[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
-    Picture_Load(*(void **)((u8 *)arg0 + 0x108), 0xD43, lbl_1_data_14A7F8[1]);
+    Picture_Load(((SeasonEchoEffect *)arg0)->unk108, 0xD43, lbl_1_data_14A7F8[1]);
     Vec573404 buf;
     SeasonLayout_GetPicturePosition(&buf, SeasonAnimatedPicture_GetLayoutId(arg0), lbl_1_data_14A800[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0x108), &buf);
+    Pane_SetPos(((SeasonEchoEffect *)arg0)->unk108, &buf);
 }
 #pragma cplusplus reset
 

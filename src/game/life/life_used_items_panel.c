@@ -19,6 +19,7 @@
 #include "game/life/life_position_panel.h"
 #include "game/life/life_practice.h"
 #include "game/life/life_talk_day.h"
+#include "game/life/life_item_list_data.h"
 
 extern void *lbl_1_data_13AEF8[];
 extern void *TimedTalkPanel_Create(void *);
@@ -253,12 +254,12 @@ int LifeItemList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((LifeItemList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((LifeItemList *)arg0)->unk18 + 4) = node;
+    ((LifeItemList *)arg0)->unk18 = node;
+    ((LifeItemList *)arg0)->unk8 += 1;
+    ((LifeItemList *)arg0)->unkC = 0;
     return 1;
 }
 

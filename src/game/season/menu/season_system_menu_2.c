@@ -29,6 +29,14 @@
 #include "game/league/league_flow.h"
 #include "game/ui/page_scroll_list.h"
 
+/* Team Reports Menu: 0x2BF0 bytes. */
+typedef struct TeamReportsMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ void *unk2BA8;
+    u8 pad2BAC[0x44];
+} TeamReportsMenu;
+
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
@@ -609,7 +617,7 @@ __declspec(section ".rodata") static Unk55CDA8 methods661FF8[1] = { { 0, -1, (s3
 /* Chooses the active step of the team reports directory. */
 void TeamReportsMenu_SetStep(void *arg0, s32 arg1) {
     Unk55CDA8 tbl[1];
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((TeamReportsMenu *)arg0)->unk2BA4 = arg1;
     tbl[0] = methods661FF8[0];
     TeamReportsMenu_InstallStepMethod(arg0, tbl[arg1]);
 }
@@ -647,7 +655,7 @@ extern "C" void TeamReportsMenu_OpenSelectedReport(u8 *arg0) {
             ((VObj66207C *)SeasonOptionsTabHolder_Get(arg0 + 0x2BDC))->vf44();
             TeamReportsMenu_FillDirectoryTab(arg0);
         } else if (Input_IsAcceptPressed(0) != 0) {
-            row = (s32)ScrollListBase_GetIndex(*(void **)(arg0 + 0x2BA8));
+            row = (s32)ScrollListBase_GetIndex(((TeamReportsMenu *)arg0)->unk2BA8);
             lbl_1_bss_228B4 = row;
             ((VObjC0 *)arg0)->vfC0((void *)teamPage661F38[row + lbl_1_bss_228B0 * 12], 0);
             Screen_SetState(arg0, 7);
@@ -787,7 +795,7 @@ extern "C" void TeamReportsMenu_InitReportSelection(void *arg0) {
     NumberText_SetValue(NumberTextHolder_Access((u8 *)arg0 + 0x2BE4), year, 1, 0);
     ((VObj662840 *)SeasonOptionsTabHolder_Get((u8 *)arg0 + 0x2BDC))->vf40(lbl_1_bss_228B0);
     TeamReportsMenu_FillDirectoryTab(arg0);
-    ScrollList_SetIndex(*(void **)((u8 *)arg0 + 0x2BA8), lbl_1_bss_228B4, 0, 1);
+    ScrollList_SetIndex(((TeamReportsMenu *)arg0)->unk2BA8, lbl_1_bss_228B4, 0, 1);
     TeamReportsMenu_SetStep(arg0, 0);
 }
 #pragma cplusplus reset

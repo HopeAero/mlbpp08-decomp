@@ -20,6 +20,7 @@
 #include "game/ui/text_picture.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/save_team_menu_data.h"
 
 #pragma pack(push, 2)
 #pragma pack(pop)
@@ -218,7 +219,7 @@ void SaveTeamMenu_UpdateChoice(u8 *self);
 /* One frame of the screen that saves an Arrange team. */
 void SaveTeamMenu_Update(void *arg0) {
     Screen_Update(arg0);
-    switch (M2C_FIELD(arg0, s32 *, 0x2c40)) {
+    switch (((SaveTeamMenu *)arg0)->unk2C40) {
     case 0:
         SaveTeamMenu_UpdateChoice((u8 *)arg0);
         break;
@@ -253,8 +254,8 @@ void SaveTeamMenu_UpdateChoice(u8 *self) {
     }
     if (Input_IsAcceptPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        if (self[0x2C3C]) {
-            *(s32 *)(self + 0x2C40) = 1;
+        if (((SaveTeamMenu *)self)->unk2C3C) {
+            ((SaveTeamMenu *)self)->unk2C40 = 1;
             v78_353(ArrangeSave_Get());
         } else {
             vC0_353(self, 0x1A1, 0);
@@ -266,20 +267,20 @@ void SaveTeamMenu_UpdateChoice(u8 *self) {
             Screen_SetState(self, 7);
         }
     } else if (Input_IsLeftPressed(0)) {
-        self[0x2C3C] = 1;
+        ((SaveTeamMenu *)self)->unk2C3C = 1;
         SaveTeamMenu_DrawCursor(self);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsRightPressed(0)) {
-        self[0x2C3C] = 0;
+        ((SaveTeamMenu *)self)->unk2C3C = 0;
         SaveTeamMenu_DrawCursor(self);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsUpPressed(0)) {
-        if (*(s32 *)(self + 0x2B90) > 0) {
+        if (((SaveTeamMenu *)self)->unk2B90 > 0) {
             SaveTeamMenu_ScrollUp((struct Obj36170 *)self);
             Sound_PlayEffect(Engine_GetSound(), 0x100E);
         }
     } else if (Input_IsDownPressed(0)) {
-        if (*(s32 *)(self + 0x2B90) + 10 < *(s32 *)(self + 0x2B94)) {
+        if (((SaveTeamMenu *)self)->unk2B90 + 10 < ((SaveTeamMenu *)self)->unk2B94) {
             SaveTeamMenu_ScrollDown((struct Obj36170 *)self);
             Sound_PlayEffect(Engine_GetSound(), 0x100E);
         }
@@ -514,7 +515,7 @@ void SaveTeamMenu_FillTeam(void * self_) {
 void SaveTeamMenu_DrawCursor(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
-    if (M2C_FIELD(arg0, u8 *, 0x2C3C) != 0) {
+    if (((SaveTeamMenu *)arg0)->unk2C3C != 0) {
         Layout_LoadPoint(a, 0xA68, 0x400000A8);
     } else {
         Layout_LoadPoint(a, 0xA68, 0x400000AC);

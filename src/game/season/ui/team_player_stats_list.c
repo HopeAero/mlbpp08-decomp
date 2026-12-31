@@ -15,6 +15,7 @@
 #include "game/season/menu/season_team_voice_menu.h"
 #include "game/season/ui/stats_row_list.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/ui/stats_list_attachment_data.h"
 #pragma cplusplus on
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 #pragma cplusplus reset
@@ -782,11 +783,11 @@ extern "C" int StatsListAttachment_ClearAttachment(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((StatsListAttachment *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((StatsListAttachment *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((StatsListAttachment *)arg0)->unk4 = 0;
+    ((StatsListAttachment *)arg0)->unk8 = 1;
+    ((StatsListAttachment *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -794,9 +795,9 @@ extern "C" int StatsListAttachment_ClearAttachment(void *arg0) {
 extern void *lbl_1_data_14A78C[];
 /* Starts an empty list of attached displays. */
 void StatsListAttachment_InitLinkHead(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_14A78C);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((StatsListAttachment *)arg0)->vtable = ((u32 *)lbl_1_data_14A78C);
+    ((StatsListAttachment *)arg0)->unk8 = (s32)arg0;
+    ((StatsListAttachment *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on

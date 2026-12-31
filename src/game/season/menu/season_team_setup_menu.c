@@ -29,6 +29,21 @@
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/ui/batter_grade_row.h"
 
+/* Season Team Setup Menu: 0x2D30 bytes. */
+typedef struct SeasonTeamSetupMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    u8 pad2BA8[0xEC];
+    /* 2C94 */ void *unk2C94;
+    /* 2C98 */ void *unk2C98;
+    u8 pad2C9C[0x84];
+    /* 2D20 */ void *unk2D20;
+    u8 pad2D24[0x4];
+    /* 2D28 */ u8 unk2D28;
+    u8 pad2D29[0x3];
+    /* 2D2C */ s32 unk2D2C;
+} SeasonTeamSetupMenu;
+
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
@@ -1234,7 +1249,7 @@ void SeasonTeamSetupMenu_SetCursorArea(u8 *arg0, int arg1);
 void SeasonTeamSetupMenu_SetStep(void *arg0, int arg1) {
     Unk54CB10Tbl tbl;
     Unk54CB10 sel;
-    *(int *)((char *)arg0 + 0x2ba4) = arg1;
+    ((SeasonTeamSetupMenu *)arg0)->unk2BA4 = arg1;
     tbl = lbl_1_rodata_40A00;
     sel = tbl.e[arg1];
     SeasonTeamSetupMenu_InstallStepMethod(arg0, &sel);
@@ -1287,11 +1302,11 @@ void SeasonTeamSetupMenu_ConfirmUserClub(u8 *arg0) {
         SeasonSetup_Get();
         n = SeasonSetup_GetTeamCount();
         flag = n != 0x20;
-        mode = (*(s32 *)(arg0 + 0x2D2C) + 1) % 4;
-        *(s32 *)(arg0 + 0x2D2C) = mode;
-        Picture_Load(*(void **)(arg0 + 0x2C94), 0x7ED, markPictures66D360[mode + 1]);
+        mode = (((SeasonTeamSetupMenu *)arg0)->unk2D2C + 1) % 4;
+        ((SeasonTeamSetupMenu *)arg0)->unk2D2C = mode;
+        Picture_Load(((SeasonTeamSetupMenu *)arg0)->unk2C94, 0x7ED, markPictures66D360[mode + 1]);
         ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(buf, 0x7ED, markPoints66D360[flag + 2]);
-        ((void (*)(void *, void *))Pane_SetPos)(*(void **)(arg0 + 0x2C94), buf);
+        ((void (*)(void *, void *))Pane_SetPos)(((SeasonTeamSetupMenu *)arg0)->unk2C94, buf);
         SeasonTeamSetupMenu_RefreshTeamOrder(arg0);
         SeasonTeamSetupMenu_PlaceSelectionCursor(arg0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -1327,7 +1342,7 @@ void SeasonTeamSetupMenu_OpenTeamEntry(u8 *arg0) {
         SeasonTeamSetupMenu_SetCursorArea(arg0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsAcceptPressed(0) != 0) {
-        if (Node_IsVisible(*(void **)(arg0 + 0x2C98)) != 0) {
+        if (Node_IsVisible(((SeasonTeamSetupMenu *)arg0)->unk2C98) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
         } else {
             SeasonSetup_Get();
@@ -1374,8 +1389,8 @@ extern "C" void SeasonTeamSetupMenu_SetCursorArea(u8 *arg0, int arg1) {
     if (arg1 != 0) {
         SeasonTeamSetupMenu_PlaceSelectionCursor(arg0, 1);
         SeasonTeamSetupMenu_SetStep(arg0, 1);
-        if (arg0[0x2D28] != 0) {
-            arg0[0x2D28] = flag;
+        if (((SeasonTeamSetupMenu *)arg0)->unk2D28 != 0) {
+            ((SeasonTeamSetupMenu *)arg0)->unk2D28 = flag;
             SeasonTeamSetupMenu_StartTeamDetailsSlide(arg0, flag, arg1);
         }
     } else {
@@ -1424,7 +1439,7 @@ extern "C" void SeasonTeamSetupMenu_StartTeamDetailsSlide(void *arg0, u8 arg1, i
     }
     Screen_GetTransitions(arg0);
     SlideGroup_Reset();
-    SlideGroup_Add(Screen_GetTransitions(arg0), *(void **)((u8 *)arg0 + 0x2D20));
+    SlideGroup_Add(Screen_GetTransitions(arg0), ((SeasonTeamSetupMenu *)arg0)->unk2D20);
     SlideGroup_StartAll(Screen_GetTransitions(arg0), mode, 1, 1, 5);
     (*(Obj66FF00 **)((u8 *)arg0 + 0x2D20))->vf10(1);
     SeasonTeamSetupMenu_SetStep(arg0, 2);

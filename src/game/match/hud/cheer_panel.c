@@ -10,6 +10,23 @@
 #include "engine/2d/pane.h"
 #include "game/menu/name_keyboard.h"
 #include "game/screen.h"
+
+/* Cheer Panel: 0x950 bytes. */
+typedef struct CheerPanel {
+    u8 pad0[0x38];
+    /* 038 */ s32 unk38;
+    /* 03C */ s32 unk3C;
+    /* 040 */ f32 unk40;
+    u8 pad44[0x4];
+    /* 048 */ s32 unk48;
+    /* 04C */ s32 unk4C;
+    /* 050 */ s32 unk50;
+    /* 054 */ s32 unk54;
+    /* 058 */ u8 unk58;
+    u8 pad59[0x407];
+    /* 460 */ void *unk460;
+    u8 pad464[0x4EC];
+} CheerPanel;
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -287,7 +304,7 @@ s32 CheerPanel_FadeOutText(u8 *, f32);
 #pragma opt_optimizecontrolflow off
 /* Brings the cheering character in, shows his message for three seconds and takes him away. */
 extern "C" void CheerPanel_Update(u8 *o) {
-    s32 s = *(s32 *)(o + 0x38);
+    s32 s = ((CheerPanel *)o)->unk38;
     if (s == 0) goto c0;
     if (s == 1) goto c1;
     if (s == 2) goto c2;
@@ -296,45 +313,45 @@ extern "C" void CheerPanel_Update(u8 *o) {
     if (s == 5) goto c5;
     goto end;
     c0:
-        o[0x58] = 1;
-        *(s32 *)(o + 0x3C) = 0;
+        ((CheerPanel *)o)->unk58 = 1;
+        ((CheerPanel *)o)->unk3C = 0;
         SlideGroup_StartAll(o + 0x930, 1, 3, 0, 0x1E);
-        ((void (*)(u8 *, s32, s32, s32))CheerPanel_SetPose)(o, *(s32 *)(o + 0x50), *(s32 *)(o + 0x54), 1);
+        ((void (*)(u8 *, s32, s32, s32))CheerPanel_SetPose)(o, ((CheerPanel *)o)->unk50, ((CheerPanel *)o)->unk54, 1);
         CheerPanel_StartMotion((float *)o);
-        *(s32 *)(o + 0x38) = 1;
+        ((CheerPanel *)o)->unk38 = 1;
         goto end;
     c1:
         SlideGroup_Update(o + 0x930);
         if (SlideGroup_IsOver(o + 0x930) != 0) {
             ((V_95860 *)(o + 0x360))->set(1);
-            *(s32 *)(o + 0x38) = 2;
+            ((CheerPanel *)o)->unk38 = 2;
         }
         goto end;
     c2:
-        if (++*(s32 *)(o + 0x3C) > *(s32 *)(o + 0x4C)) {
-            *(s32 *)(o + 0x3C) = 0;
-            *(s32 *)(o + 0x38) = 3;
+        if (++((CheerPanel *)o)->unk3C > ((CheerPanel *)o)->unk4C) {
+            ((CheerPanel *)o)->unk3C = 0;
+            ((CheerPanel *)o)->unk38 = 3;
         }
         CheerPanel_FadeInText(o, 0.1f);
         goto end;
     c3:
         ((s32 (*)(float *))CheerPanel_UpdateMotion)((float *)o);
-        if (++*(s32 *)(o + 0x3C) <= 0xB4) {
+        if (++((CheerPanel *)o)->unk3C <= 0xB4) {
             CheerPanel_FadeInText(o, 0.1f);
         } else if (CheerPanel_FadeOutText(o, 0.1f) != 0) {
             ((V_95860 *)(o + 0x360))->set(0);
             SlideGroup_StartAll(o + 0x930, 2, 3, 0, 0x1E);
-            *(s32 *)(o + 0x38) = 4;
+            ((CheerPanel *)o)->unk38 = 4;
         }
         goto end;
     c4:
         SlideGroup_Update(o + 0x930);
         if (SlideGroup_IsOver(o + 0x930) != 0) {
-            *(s32 *)(o + 0x38) = 5;
+            ((CheerPanel *)o)->unk38 = 5;
         }
         goto end;
     c5:
-        o[0x58] = 0;
+        ((CheerPanel *)o)->unk58 = 0;
     end:;
 }
 #pragma opt_optimizecontrolflow reset
@@ -353,7 +370,7 @@ void CheerPanel_StartMotion(float *p) {
 s32 CheerPanel_UpdateMotion(float *p) {
     s32 r = 0;
     p[16] = p[16] + p[17];
-    switch (((s32 *)p)[18]) {
+    switch (((CheerPanel *)p)->unk48) {
     case 0: r = CheerPanel_MoveStill((u8 *)p); break;
     case 1: r = CheerPanel_MoveHop(p); break;
     case 2: r = CheerPanel_MoveNudge(p); break;
@@ -418,7 +435,7 @@ s32 CheerPanel_MoveNudge(void *arg0) {
 #pragma fp_contract off
 /* slides the panel out: 60 frames, from 256 to 0 */
 s32 CheerPanel_MoveIn(u8 *p) {
-    f32 t = *(f32 *)(p + 0x40) > 60.0f ? 60.0f : *(f32 *)(p + 0x40);
+    f32 t = ((CheerPanel *)p)->unk40 > 60.0f ? 60.0f : ((CheerPanel *)p)->unk40;
     f32 rate = t / 60.0f;
     Pane_SetX(p + 0x470, 256.0f - 256.0f * rate);
     Pane_SetY(p + 0x470, 0.0f);
@@ -439,23 +456,23 @@ s32 CheerPanel_MoveOut(void *arg0) {
 
 /* Makes the message of the cheering character appear little by little. */
 s32 CheerPanel_FadeInText(u8 *arg0, f32 arg1) {
-    f32 t = arg1 + Node_GetAlpha(*(void **)(arg0 + 0x460));
+    f32 t = arg1 + Node_GetAlpha(((CheerPanel *)arg0)->unk460);
     if (t > 1.0f) {
         t = 1.0f;
     }
     Node_SetAlpha(arg0 + 0x360, t);
-    Node_SetAlpha(*(void **)(arg0 + 0x460), t);
+    Node_SetAlpha(((CheerPanel *)arg0)->unk460, t);
     return 1.0f == t;
 }
 
 /* Makes the message of the cheering character go away little by little. */
 s32 CheerPanel_FadeOutText(u8 *arg0, f32 arg1) {
-    f32 t = Node_GetAlpha(*(void **)(arg0 + 0x460)) - arg1;
+    f32 t = Node_GetAlpha(((CheerPanel *)arg0)->unk460) - arg1;
     if (t < 0.0f) {
         t = 0.0f;
     }
     Node_SetAlpha(arg0 + 0x360, t);
-    Node_SetAlpha(*(void **)(arg0 + 0x460), t);
+    Node_SetAlpha(((CheerPanel *)arg0)->unk460, t);
     return 0.0f == t;
 }
 extern void *Math_SetRect(f32 *, f32, f32, f32, f32);

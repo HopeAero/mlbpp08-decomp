@@ -17,6 +17,16 @@
 #include "game/season/ui/season_division_panel.h"
 #include "game/season/ui/season_practice_panels.h"
 #include "game/season/team_growth_sources.h"
+
+/* Season Match Bonus Map: 0x18 bytes. */
+typedef struct SeasonMatchBonusMap {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ void *unkC;
+    /* 10 */ void *unk10;
+    /* 14 */ void *unk14;
+} SeasonMatchBonusMap;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -857,8 +867,8 @@ void fn_1_69CD74(int* arg0, int arg1) { *arg0 = arg1; }
 
 /* Clears the root and count for an empty tree. */
 void SeasonMatchBonusMap_InitTree(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((SeasonMatchBonusMap *)arg0)->unk0 = 0;
+    ((SeasonMatchBonusMap *)arg0)->unk4 = 0;
 }
 
 /* Releases the bonus tree entries and optionally frees storage. */
@@ -1061,17 +1071,17 @@ void SeasonMatchBonusMap_DestroySubtree(D8008_Tree *tree, D8008_Node *node)
 /* Initializes a bonus entry with its pair, color and links. */
 void *SeasonMatchBonusMap_InitNode(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, void *arg4, void *arg5, void *arg6) {
     SeasonMatchBonusMap_InitEntry(arg0, arg1, arg2);
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
-    M2C_FIELD(arg0, void **, 0xC) = arg4;
-    M2C_FIELD(arg0, void **, 0x10) = arg5;
-    M2C_FIELD(arg0, void **, 0x14) = arg6;
+    ((SeasonMatchBonusMap *)arg0)->unk8 = arg3;
+    ((SeasonMatchBonusMap *)arg0)->unkC = arg4;
+    ((SeasonMatchBonusMap *)arg0)->unk10 = arg5;
+    ((SeasonMatchBonusMap *)arg0)->unk14 = arg6;
     return arg0;
 }
 
 /* Stores the category key and its value. */
 void SeasonMatchBonusMap_InitEntry(void *arg0, s32 *__restrict arg1, s32 *__restrict arg2) {
-    ((D7CF0_Pair *)arg0)->unk0 = *arg1;
-    ((D7CF0_Pair *)arg0)->unk4 = *arg2;
+    ((SeasonMatchBonusMap *)arg0)->unk0 = *arg1;
+    ((SeasonMatchBonusMap *)arg0)->unk4 = *arg2;
 }
 
 #pragma use_lmw_stmw reset

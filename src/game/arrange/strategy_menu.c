@@ -23,6 +23,17 @@
 #include "engine/memory.h"
 #include "engine/system/task.h"
 #include "game/edit/looks_editor.h"
+
+/* Strategy Menu: 0x36B0 bytes. */
+typedef struct StrategyMenu {
+    u8 pad0[0x293C];
+    /* 293C */ void *helpBox;
+    u8 pad2940[0x2E4];
+    /* 2C24 */ u8 flag;
+    u8 pad2C25[0xA7B];
+    /* 36A0 */ s32 unk36A0;
+    u8 pad36A4[0xC];
+} StrategyMenu;
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
 struct VObjC0 {
@@ -638,18 +649,18 @@ void StrategyMenu_BuildHelp(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x95A, 0x400000D4);
-    *(void **)((u8 *)arg0 + 0x293C) = HelpBox_New((void *)Screen_GetLayer(arg0, 4), 0x100, 0x30);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x293C), 0);
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x293C), pos[0], pos[1]);
-    HelpBox_SetLines(*(void **)((u8 *)arg0 + 0x293C), 2);
-    HelpBox_SetTextY(*(void **)((u8 *)arg0 + 0x293C), 0xA);
-    HelpBox_SetLineSpacing(*(void **)((u8 *)arg0 + 0x293C), -8);
+    ((StrategyMenu *)arg0)->helpBox = HelpBox_New((void *)Screen_GetLayer(arg0, 4), 0x100, 0x30);
+    Pane_SetRoot(((StrategyMenu *)arg0)->helpBox, 0);
+    Pane_SetPosXY(((StrategyMenu *)arg0)->helpBox, pos[0], pos[1]);
+    HelpBox_SetLines(((StrategyMenu *)arg0)->helpBox, 2);
+    HelpBox_SetTextY(((StrategyMenu *)arg0)->helpBox, 0xA);
+    HelpBox_SetLineSpacing(((StrategyMenu *)arg0)->helpBox, -8);
 }
 
 /* Changes the text that explains the button or the value chosen. */
 void StrategyMenu_DrawHelp(u8 *arg0) {
     void *p = 0;
-    switch (*(s32 *)(arg0 + 0x36A0)) {
+    switch (((StrategyMenu *)arg0)->unk36A0) {
         case 0:
             p = Arrange_GetHelpText(lbl_1_rodata_688[(s32)ListCursor_GetIndex(arg0 + 0x2944)]);
             break;
@@ -661,7 +672,7 @@ void StrategyMenu_DrawHelp(u8 *arg0) {
         }
     }
     if (p != 0) {
-        HelpBox_SetText(*(void **)(arg0 + 0x293C), p);
+        HelpBox_SetText(((StrategyMenu *)arg0)->helpBox, p);
     }
 }
 

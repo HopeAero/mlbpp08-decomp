@@ -19,6 +19,7 @@
 #include "game/practice/batting_practice_mode.h"
 #include "game/roster/player_card.h"
 #include "game/sound/commentary_task.h"
+#include "game/match/hud/pitch_history_data.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -892,7 +893,7 @@ extern u8 *gGameState;
 class V9F36C { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
 /* During a pause of a person shows the chart, and two buttons go from one turn at bat to another. */
 extern "C" void PitchHistory_Update(u8 *self) {
-    s32 s = *(s32 *)(self + 0x120);
+    s32 s = ((PitchHistory *)self)->unk120;
     if (s == 0) goto c0;
     if (s == 1) goto c1;
     if (s == 2) goto c2;
@@ -902,16 +903,16 @@ c0:
     {
         if ((((MatchState *)gMatch)->unk22 == 1 && gGameState[0xE] != 2 && ((MatchState *)gMatch)->unk4E == 0) ||
             (((MatchState *)gMatch)->unk22 == 2 && gGameState[0xE] == 1 && ((MatchState *)gMatch)->unk4E == 0)) {
-            *(s32 *)(self + 0x120) = 1;
+            ((PitchHistory *)self)->unk120 = 1;
         }
     }
     goto end;
 c1:
     ((V9F36C *)(self + 0x40))->v10(1);
     PitchHistory_Collect(self);
-    PitchHistory_ShowTurn(self, *(s16 *)(self + 0xD5E));
-    ((V9F36C *)(self + 0x71F0))->v10(*(s16 *)(self + 0xCE4) != 0);
-    *(s32 *)(self + 0x120) = 2;
+    PitchHistory_ShowTurn(self, ((PitchHistory *)self)->cur);
+    ((V9F36C *)(self + 0x71F0))->v10(((PitchHistory *)self)->last != 0);
+    ((PitchHistory *)self)->unk120 = 2;
 c2:
     if (((MatchState *)gMatch)->unk25 == 1) {
         ((V9F36C *)(self + 0x40))->v10(0);
@@ -920,18 +921,18 @@ c2:
         ((V9F36C *)(self + 0x40))->v10(1);
         t = Match_GetPausePad();
         if (((int (*)(u8))Input_IsGroupLeftPressed_7A1F0)(t)) {
-            if (--*(s16 *)(self + 0xD5E) < 0) *(s16 *)(self + 0xD5E) = *(s16 *)(self + 0xCE4);
-            PitchHistory_ShowTurn(self, *(s16 *)(self + 0xD5E));
+            if (--((PitchHistory *)self)->cur < 0) ((PitchHistory *)self)->cur = ((PitchHistory *)self)->last;
+            PitchHistory_ShowTurn(self, ((PitchHistory *)self)->cur);
         } else if (((int (*)(u8))Input_IsGroupRightPressed_7A150)(t)) {
-            if (++*(s16 *)(self + 0xD5E) > *(s16 *)(self + 0xCE4)) *(s16 *)(self + 0xD5E) = 0;
-            PitchHistory_ShowTurn(self, *(s16 *)(self + 0xD5E));
+            if (++((PitchHistory *)self)->cur > ((PitchHistory *)self)->last) ((PitchHistory *)self)->cur = 0;
+            PitchHistory_ShowTurn(self, ((PitchHistory *)self)->cur);
         }
         Pane_SetX(self + 0x40, *(f32 *)(self + ((MatchState *)gMatch)->leftBatter * 4 + 0xB44));
         Pane_SetY(self + 0x40, *(f32 *)(self + ((MatchState *)gMatch)->leftBatter * 4 + 0xB4C));
         PitchHistory_RefreshZones(self);
         if ((((MatchState *)gMatch)->unk22 == 1 && (gGameState[0xE] == 2 || ((MatchState *)gMatch)->unk4E != 0)) ||
             (((MatchState *)gMatch)->unk22 == 2 && (gGameState[0xE] != 1 || ((MatchState *)gMatch)->unk4E != 0)) || ((MatchState *)gMatch)->unk22 == 0) {
-            *(s32 *)(self + 0x120) = 0;
+            ((PitchHistory *)self)->unk120 = 0;
         }
     }
 end:

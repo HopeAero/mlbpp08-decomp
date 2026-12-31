@@ -18,6 +18,15 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/season/ui/match_display_counter.h"
+
+/* Life Money Box: 0x100 bytes. */
+typedef struct LifeMoneyBox {
+    u8 pad0[0xEC];
+    /* 0EC */ s32 unkEC;
+    /* 0F0 */ u8 unkF0;
+    /* 0F1 */ u8 unkF1;
+    u8 padF2[0xE];
+} LifeMoneyBox;
 extern s32 LifeSeason_GetStartKind(void);
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
@@ -484,13 +493,13 @@ extern "C" void LifeMoneyBox_SetValue(u8 *self, s32 value, s32 res, u8 *r, s32 *
     res = (s32)SurfBuilder_Build(ComposedPictureHolder_Get(self + 0xf8), 1);
     Picture_SetData(PictureHolder_Access(self + 0xf4), (void *)res);
     if (anim != 0) {
-        ((void (*)(void *, s32, s32, s32))MatchDisplayCounter_StartCount)(NumberRollHolder_Access(self + 0xe4), *(s32 *)(self + 0xec), value, 1);
-        *(s32 *)(self + 0xec) = value;
-        ((void (*)(void *, s32, s32))NumberText_SetWithCommas)(NumberTextHolder_Access(self + 0xe8), *(s32 *)(self + 0xec), 0);
+        ((void (*)(void *, s32, s32, s32))MatchDisplayCounter_StartCount)(NumberRollHolder_Access(self + 0xe4), ((LifeMoneyBox *)self)->unkEC, value, 1);
+        ((LifeMoneyBox *)self)->unkEC = value;
+        ((void (*)(void *, s32, s32))NumberText_SetWithCommas)(NumberTextHolder_Access(self + 0xe8), ((LifeMoneyBox *)self)->unkEC, 0);
     } else {
-        *(s32 *)(self + 0xec) = value;
+        ((LifeMoneyBox *)self)->unkEC = value;
         ((void (*)(void *, s32, s32, s32))MatchDisplayCounter_StartCount)(NumberRollHolder_Access(self + 0xe4), value, value, 1);
-        ((void (*)(void *, s32, s32))NumberText_SetWithCommas)(NumberTextHolder_Access(self + 0xe8), *(s32 *)(self + 0xec), 0);
+        ((void (*)(void *, s32, s32))NumberText_SetWithCommas)(NumberTextHolder_Access(self + 0xe8), ((LifeMoneyBox *)self)->unkEC, 0);
     }
 }
 
@@ -499,12 +508,12 @@ extern "C" void LifeMoneyBox_Update(u8 *arg0) {
     Pane_Draw(arg0);
     ((A49A39C *)NumberRollHolder_Access(arg0 + 0xE4))->v4();
     if (((A49A39C *)NumberRollHolder_Access(arg0 + 0xE4))->v5() != 0) {
-        if (arg0[0xF0] > arg0[0xF1]) {
+        if (((LifeMoneyBox *)arg0)->unkF0 > ((LifeMoneyBox *)arg0)->unkF1) {
             s32 r = ((A49A39C *)NumberRollHolder_Access(arg0 + 0xE4))->v5() == 0;
             ((B49A39C *)PictureHolder_Access(arg0 + 0xF4))->v4(r);
         }
     } else {
-        arg0[0xF0] = arg0[0xF1];
+        ((LifeMoneyBox *)arg0)->unkF0 = ((LifeMoneyBox *)arg0)->unkF1;
         ((B49A39C *)PictureHolder_Access(arg0 + 0xF4))->v4(1);
     }
 }

@@ -32,6 +32,39 @@
 #include "game/match/hud/edge_marks.h"
 #include "game/profile/profile_save_job.h"
 #include "game/ui/number_text.h"
+
+/* Save Load Menu: 0xD2940 bytes. */
+typedef struct SaveLoadMenu {
+    /* 00000 */ void *vtable;
+    u8 pad4[0x2934];
+    /* 02938 */ s32 unk2938;
+    /* 0293C */ s32 menuSavePort;
+    u8 pad2940[0xD0000];
+} SaveLoadMenu;
+
+/* Saved Player Browser: 0xF70 bytes. */
+typedef struct SavedPlayerBrowser {
+    u8 pad0[0x1F4];
+    /* 1F4 */ void *unk1F4;
+    u8 pad1F8[0x10];
+    /* 208 */ s32 unk208;
+    u8 pad20C[0x6C];
+    /* 278 */ u8 unk278;
+    u8 pad279[0x3];
+    /* 27C */ s32 unk27C;
+    /* 280 */ s32 unk280;
+    u8 pad284[0x40];
+    /* 2C4 */ f32 unk2C4;
+    /* 2C8 */ f32 unk2C8;
+    /* 2CC */ s32 unk2CC;
+    u8 pad2D0[0x10];
+    /* 2E0 */ void *unk2E0;
+    u8 pad2E4[0x10];
+    /* 2F4 */ void *unk2F4;
+    u8 pad2F8[0xC68];
+    /* F60 */ u8 unkF60;
+    u8 padF61[0xF];
+} SavedPlayerBrowser;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -671,19 +704,19 @@ void SavedPlayerBrowser_UpdateInput(u8 *self) {
     u16 top;
     s32 page;
     f32 y;
-    V10_2C2E24(*(void **)(self + 0x2E0), 1);
+    V10_2C2E24(((SavedPlayerBrowser *)self)->unk2E0, 1);
     page = ListCursor_GetCount(X) / 4;
     ListCursor_GetIndex(X);
     if (ListCursor_GetCount(X) > page * 4) {
         page++;
     }
     top = I(0x27C);
-    ((void (*)(void *, s32))ScrollBar_SetCount)(*(void **)(self + 0x1F4), page);
-    ((void (*)(void *, s32))ScrollBar_SetPageRows)(*(void **)(self + 0x1F4), 3);
+    ((void (*)(void *, s32))ScrollBar_SetCount)(((SavedPlayerBrowser *)self)->unk1F4, page);
+    ((void (*)(void *, s32))ScrollBar_SetPageRows)(((SavedPlayerBrowser *)self)->unk1F4, 3);
     if (top + 2 < page) {
-        ScrollBar_SetPosition(*(void **)(self + 0x1F4), top + 2, 0);
+        ScrollBar_SetPosition(((SavedPlayerBrowser *)self)->unk1F4, top + 2, 0);
     }
-    if (self[0x278] != 0) {
+    if (((SavedPlayerBrowser *)self)->unk278 != 0) {
         f32 v = Pane_GetY(self + 0x4C0);
         f32 t = -((f32)I(0x27C) * F(0x2DC));
         if (v < t) {
@@ -697,7 +730,7 @@ void SavedPlayerBrowser_UpdateInput(u8 *self) {
             Pane_SetY(self + 0x4C0, -F(0x2DC));
             SavedPlayerBrowser_RefreshPlates(self);
             SavedPlayerBrowser_ShowSelected(self, ListCursor_GetIndex(X));
-            self[0x278] = 0;
+            ((SavedPlayerBrowser *)self)->unk278 = 0;
         }
         Pane_SetY(self + 0x4C0, y);
         return;
@@ -716,7 +749,7 @@ void SavedPlayerBrowser_UpdateInput(u8 *self) {
         if (a != ListCursor_GetIndex(X)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             if (I(0x208) == 0) {
-                self[0x278] = 1;
+                ((SavedPlayerBrowser *)self)->unk278 = 1;
                 if (I(0x27C) != 0) {
                     I(0x27C)--;
                 }
@@ -739,7 +772,7 @@ void SavedPlayerBrowser_UpdateInput(u8 *self) {
             if (b != ListCursor_GetIndex(X)) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 if (I(0x208) == 2) {
-                    self[0x278] = 1;
+                    ((SavedPlayerBrowser *)self)->unk278 = 1;
                     I(0x27C)++;
                     I(0x2CC)++;
                 } else if (I(0x208) < 2) {
@@ -752,12 +785,12 @@ void SavedPlayerBrowser_UpdateInput(u8 *self) {
         I(0x2F0) = 2;
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     } else if (Input_IsCancelPressed(0)) {
-        V10_2C2E24(*(void **)(self + 0x2E0), 0);
+        V10_2C2E24(((SavedPlayerBrowser *)self)->unk2E0, 0);
         I(0x2F0) = 2;
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     }
     I(0x1F8) = ListCursor_GetIndex(X);
-    Pane_SetPosXY(*(void **)(self + 0x2E0), F(0x284) + ListCursor_GetColumn(X) * 0x62, F(0x294) + F(0x2DC) * I(0x208));
+    Pane_SetPosXY(((SavedPlayerBrowser *)self)->unk2E0, F(0x284) + ListCursor_GetColumn(X) * 0x62, F(0x294) + F(0x2DC) * I(0x208));
 }
 #pragma fp_contract reset
 #undef I
@@ -777,10 +810,10 @@ extern "C" void ScrollBar_Show(void *, s32);
 extern "C" void SavedPlayerBrowser_Close(u8 *arg0) {
     u8 *p;
     s32 i;
-    *(u8 *)(arg0 + 0xF60) = 1;
-    PlayerSheet_SetVisible(*(void **)(arg0 + 0x2F4), 0);
+    ((SavedPlayerBrowser *)arg0)->unkF60 = 1;
+    PlayerSheet_SetVisible(((SavedPlayerBrowser *)arg0)->unk2F4, 0);
     (*(VDelObj **)(arg0 + 0x2E0))->vf10(0);
-    ScrollBar_Show(*(void **)(arg0 + 0x1F4), 0);
+    ScrollBar_Show(((SavedPlayerBrowser *)arg0)->unk1F4, 0);
     p = arg0;
     for (i = 0; i < 0x46; i++, p += 4) {
         (*(VDelObj **)(p + 0xDC))->vf10(0);
@@ -806,7 +839,7 @@ extern "C" void SavedPlayerBrowser_Open(u8 *arg0)
   extern void PlayerSheet_SetInputLocked(void *, s32);
   u8 *p;
   s32 i;
-  arg0[0xF60] = 0;
+  ((SavedPlayerBrowser *)arg0)->unkF60 = 0;
   PlayerSheet_SetVisible(*((void **) (arg0 + 0x2F4)), 1);
   *((s32 *) (arg0 + 0x2F0)) = 0;
   (*((VObj2B485C **) (arg0 + 0x2E0)))->vf10(1);
@@ -815,7 +848,7 @@ extern "C" void SavedPlayerBrowser_Open(u8 *arg0)
   *((s32 *) (arg0 + 0x27C)) = 0;
   *((s32 *) (arg0 + 0x2CC)) = 0;
   *((s32 *) (arg0 + 0x280)) = 0;
-  arg0[0x278] = 0;
+  ((SavedPlayerBrowser *)arg0)->unk278 = 0;
   ListCursor_SetIndex(arg0 + 0x20C, 0);
   Pane_SetY(arg0 + 0x4C0, 0.0f);
   p = arg0;
@@ -839,13 +872,13 @@ extern "C" void SavedPlayerBrowser_Open(u8 *arg0)
 /* Loads a list of custom players into the browser and resets the cursor to the top. */
 void SavedPlayerBrowser_SetPlayers(u8 *arg0, s32 arg1, s32 arg2) {
     f32 f = 0.0f;
-    *(s32 *)(arg0 + 0x208) = 0;
-    *(s32 *)(arg0 + 0x27C) = 0;
-    *(s32 *)(arg0 + 0x2CC) = 0;
-    *(s32 *)(arg0 + 0x280) = 0;
-    *(f32 *)(arg0 + 0x2C4) = f;
-    *(f32 *)(arg0 + 0x2C8) = f;
-    arg0[0x278] = 0;
+    ((SavedPlayerBrowser *)arg0)->unk208 = 0;
+    ((SavedPlayerBrowser *)arg0)->unk27C = 0;
+    ((SavedPlayerBrowser *)arg0)->unk2CC = 0;
+    ((SavedPlayerBrowser *)arg0)->unk280 = 0;
+    ((SavedPlayerBrowser *)arg0)->unk2C4 = f;
+    ((SavedPlayerBrowser *)arg0)->unk2C8 = f;
+    ((SavedPlayerBrowser *)arg0)->unk278 = 0;
     ListCursor_SetIndex(arg0 + 0x20C, 0);
     Pane_SetY(arg0 + 0x4C0, 0.0f);
     SavedPlayerBrowser_CollectUsed(arg0, arg1, arg2);
@@ -992,9 +1025,9 @@ void SavedPlayerBrowser_CollectUsed(void *a0, s32 arg1, s32 arg2) {
 
 /* Resets the visible top row, sorts the collected custom players, and refreshes the grid and detail sheet. */
 void SavedPlayerBrowser_Reload(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + 0x27C) = 0;
-    *(s32 *)(arg0 + 0x208) = 0;
-    ListCursor_SetIndex(arg0 + 0x20C, *(s32 *)(arg0 + 0x208) * 4 + ListCursor_GetColumn(arg0 + 0x20C));
+    ((SavedPlayerBrowser *)arg0)->unk27C = 0;
+    ((SavedPlayerBrowser *)arg0)->unk208 = 0;
+    ListCursor_SetIndex(arg0 + 0x20C, ((SavedPlayerBrowser *)arg0)->unk208 * 4 + ListCursor_GetColumn(arg0 + 0x20C));
     SavedPlayerBrowser_CollectUsed(arg0, arg1, arg2);
     SavedPlayerBrowser_SortPlayers(arg0);
     SavedPlayerBrowser_RefreshPlates(arg0);
@@ -1004,10 +1037,10 @@ void SavedPlayerBrowser_Reload(u8 *arg0, s32 arg1, s32 arg2) {
 /* Displays the currently highlighted custom player on the embedded player detail sheet. */
 void SavedPlayerBrowser_ShowSelected(u8 *arg0, s32 arg1) {
     if (arg1 >= 200 || *(s32 *)(arg0 + arg1 * 8 + 0x920) == 0) {
-        PlayerSheet_SetFilled(*(void **)(arg0 + 0x2F4), 0);
+        PlayerSheet_SetFilled(((SavedPlayerBrowser *)arg0)->unk2F4, 0);
     } else {
-        PlayerSheet_SetFilled(*(void **)(arg0 + 0x2F4), 1);
-        PlayerSheet_ShowPlayer(*(void **)(arg0 + 0x2F4), *(void **)(arg0 + arg1 * 8 + 0x920));
+        PlayerSheet_SetFilled(((SavedPlayerBrowser *)arg0)->unk2F4, 1);
+        PlayerSheet_ShowPlayer(((SavedPlayerBrowser *)arg0)->unk2F4, *(void **)(arg0 + arg1 * 8 + 0x920));
     }
 }
 typedef struct { u8 pad[0x920]; Pair8 e[200]; } Obj2C3CF8;
@@ -1171,8 +1204,8 @@ extern u8 lbl_1_data_72FE0[224];
 /* Initializes the save-data reload menu screen and clears its full-save buffer. */
 void *SaveLoadMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = lbl_1_data_72FE0;
-    M2C_FIELD(arg0, s32 *, 0x2938) = 0;
+    ((SaveLoadMenu *)arg0)->vtable = lbl_1_data_72FE0;
+    ((SaveLoadMenu *)arg0)->unk2938 = 0;
     memset((u8 *)arg0 + 0x2940, 0, 0xD0000);
     return arg0;
 }
@@ -1227,7 +1260,7 @@ void SaveLoadMenu_LoadFiles(void *arg0) {
 void SaveLoadMenu_BuildStep(void *arg0) {
     MenuScreen_Build(arg0);
     fn_1_2C4440(arg0);
-    M2C_FIELD(arg0, s32 *, 0x293C) = MenuSavePort_New(arg0, 0);
+    ((SaveLoadMenu *)arg0)->menuSavePort = MenuSavePort_New(arg0, 0);
     Screen_SetState(arg0, 5);
 }
 
@@ -1240,7 +1273,7 @@ void SaveLoadMenu_Update(void *arg0) {
     s32 done;
     Screen_Update(arg0);
     done = 0;
-    switch (M2C_FIELD(arg0, s32 *, 0x2938)) {
+    switch (((SaveLoadMenu *)arg0)->unk2938) {
     case 0:
         SaveLoadMenu_OpenConfirm(arg0);
         break;

@@ -28,6 +28,8 @@
 #include "game/season/ui/stats_row_list.h"
 #include "game/season/day_simulator.h"
 #include "game/season/player_search.h"
+#include "game/season/roster_plan_data.h"
+#include "game/season/ui/season_character_data.h"
 #pragma cplusplus on
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
@@ -1099,7 +1101,7 @@ u8 RosterPlan_HasBenchOutfielder(u8 *arg0, u32 arg1) { return arg0[arg1 + 0x63];
 
 extern void *RosterPlan_HasBenchFielder(void *);
 void *RosterPlan_HasBenchFielder(void *arg0) {
-    return (void *)((u8 *)arg0)[0x65];
+    return (void *)((RosterPlan *)arg0)->unk65;
 }
 
 extern u8 PlayerTable_GetContact(u16);
@@ -1895,12 +1897,12 @@ extern "C" void SeasonCharacter_Draw(void *arg0) {
     Pane_Draw(arg0);
     if (arg0 != 0) {
         a = Node_GetAlpha(arg0);
-        b = Node_GetAlpha(*(void **)((u8 *)arg0 + 0xDC));
+        b = Node_GetAlpha(((SeasonCharacter *)arg0)->unkDC);
         if (b < a) {
             a = b;
         }
-        Node_SetAlpha(*(void **)((u8 *)arg0 + 0xF0), a);
-        Node_SetAlpha(*(void **)((u8 *)arg0 + 0xE4), a);
+        Node_SetAlpha(((SeasonCharacter *)arg0)->unkF0, a);
+        Node_SetAlpha(((SeasonCharacter *)arg0)->unkE4, a);
     }
     (o->*(o->pmf))();
 }

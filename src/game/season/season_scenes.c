@@ -21,6 +21,7 @@
 #include "game/season/day_simulator.h"
 #include "game/season/season_dates.h"
 #include "game/season/season_mode_tools.h"
+#include "game/season/finance_display_data.h"
 void *SeasonSceneQueue_GetOrCreateContext(void);
 
 extern void* lbl_1_bss_22AB8[];
@@ -707,41 +708,41 @@ void Finance_GetYearPayroll(s32 arg0) {
 /* Prepares the financial display and its numeric labels. */
 void *FinanceDisplay_Create(void *arg0, void *arg1) {
     Pane_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_15F548);
+    ((FinanceDisplay *)arg0)->vtable = ((u8 *)lbl_1_data_15F548);
     M2C_FIELD(arg0, void **, 0x160) = arg1;
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x120) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x124) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x128) = 0;
-    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x130) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x134) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x138) = 0;
-    M2C_FIELD(arg0, s32 *, 0xFC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x13C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x100) = 0;
-    M2C_FIELD(arg0, s32 *, 0x140) = 0;
-    M2C_FIELD(arg0, s32 *, 0x104) = 0;
-    M2C_FIELD(arg0, s32 *, 0x144) = 0;
-    M2C_FIELD(arg0, s32 *, 0x108) = 0;
-    M2C_FIELD(arg0, s32 *, 0x148) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x110) = 0;
-    M2C_FIELD(arg0, s32 *, 0x150) = 0;
-    M2C_FIELD(arg0, s32 *, 0x114) = 0;
-    M2C_FIELD(arg0, s32 *, 0x154) = 0;
-    M2C_FIELD(arg0, s32 *, 0x118) = 0;
-    M2C_FIELD(arg0, s32 *, 0x158) = 0;
-    M2C_FIELD(arg0, s32 *, 0x11C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x15C) = 0;
+    ((FinanceDisplay *)arg0)->unkDC = 0;
+    ((FinanceDisplay *)arg0)->unkE0 = 0;
+    ((FinanceDisplay *)arg0)->unk120 = 0;
+    ((FinanceDisplay *)arg0)->unkE4 = 0;
+    ((FinanceDisplay *)arg0)->unk124 = 0;
+    ((FinanceDisplay *)arg0)->unkE8 = 0;
+    ((FinanceDisplay *)arg0)->unk128 = 0;
+    ((FinanceDisplay *)arg0)->unkEC = 0;
+    ((FinanceDisplay *)arg0)->unk12C = 0;
+    ((FinanceDisplay *)arg0)->unkF0 = 0;
+    ((FinanceDisplay *)arg0)->unk130 = 0;
+    ((FinanceDisplay *)arg0)->unkF4 = 0;
+    ((FinanceDisplay *)arg0)->unk134 = 0;
+    ((FinanceDisplay *)arg0)->unkF8 = 0;
+    ((FinanceDisplay *)arg0)->unk138 = 0;
+    ((FinanceDisplay *)arg0)->unkFC = 0;
+    ((FinanceDisplay *)arg0)->unk13C = 0;
+    ((FinanceDisplay *)arg0)->unk100 = 0;
+    ((FinanceDisplay *)arg0)->unk140 = 0;
+    ((FinanceDisplay *)arg0)->unk104 = 0;
+    ((FinanceDisplay *)arg0)->unk144 = 0;
+    ((FinanceDisplay *)arg0)->unk108 = 0;
+    ((FinanceDisplay *)arg0)->unk148 = 0;
+    ((FinanceDisplay *)arg0)->unk10C = 0;
+    ((FinanceDisplay *)arg0)->unk14C = 0;
+    ((FinanceDisplay *)arg0)->unk110 = 0;
+    ((FinanceDisplay *)arg0)->unk150 = 0;
+    ((FinanceDisplay *)arg0)->unk114 = 0;
+    ((FinanceDisplay *)arg0)->unk154 = 0;
+    ((FinanceDisplay *)arg0)->unk118 = 0;
+    ((FinanceDisplay *)arg0)->unk158 = 0;
+    ((FinanceDisplay *)arg0)->unk11C = 0;
+    ((FinanceDisplay *)arg0)->unk15C = 0;
     return arg0;
 }
 

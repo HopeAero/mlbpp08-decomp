@@ -19,6 +19,40 @@
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/batter_grade_row.h"
+
+/* Weekly Awards Menu: 0x2C10 bytes. */
+typedef struct WeeklyAwardsMenu {
+    /* 0000 */ void *vtable;
+    u8 pad4[0x2B94];
+    /* 2B98 */ s32 unk2B98;
+    /* 2B9C */ s32 unk2B9C;
+    /* 2BA0 */ s32 unk2BA0;
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ s32 unk2BA8;
+    /* 2BAC */ s32 unk2BAC;
+    /* 2BB0 */ s32 unk2BB0;
+    /* 2BB4 */ s32 unk2BB4;
+    /* 2BB8 */ s32 unk2BB8;
+    /* 2BBC */ s32 unk2BBC;
+    /* 2BC0 */ s32 unk2BC0;
+    /* 2BC4 */ s32 unk2BC4;
+    /* 2BC8 */ s32 unk2BC8;
+    /* 2BCC */ s32 unk2BCC;
+    /* 2BD0 */ s32 unk2BD0;
+    /* 2BD4 */ s32 unk2BD4;
+    /* 2BD8 */ s32 unk2BD8;
+    /* 2BDC */ s32 unk2BDC;
+    /* 2BE0 */ s32 unk2BE0;
+    /* 2BE4 */ s32 unk2BE4;
+    /* 2BE8 */ s32 unk2BE8;
+    /* 2BEC */ s32 unk2BEC;
+    /* 2BF0 */ s32 unk2BF0;
+    /* 2BF4 */ s32 unk2BF4;
+    /* 2BF8 */ s32 unk2BF8;
+    /* 2BFC */ s32 unk2BFC;
+    /* 2C00 */ s32 unk2C00;
+    u8 pad2C04[0xC];
+} WeeklyAwardsMenu;
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -385,34 +419,34 @@ void WeeklyAwardsMenu_FillWeeks(void *);
 
 void *WeeklyAwardsMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x0) = lbl_1_data_149D68;
-    M2C_FIELD(arg0, s32 *, 0x2B98) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B9C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BA0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BA8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BAC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BB0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BB4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BB8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BBC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BCC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BEC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BF0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BF4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BF8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BFC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C00) = 0;
+    ((WeeklyAwardsMenu *)arg0)->vtable = lbl_1_data_149D68;
+    ((WeeklyAwardsMenu *)arg0)->unk2B98 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2B9C = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BA0 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BA4 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BA8 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BAC = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BB0 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BB4 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BB8 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BBC = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BC0 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BC4 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BC8 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BCC = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BD0 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BD4 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BD8 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BDC = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BE0 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BE4 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BE8 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BEC = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BF0 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BF4 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BF8 = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2BFC = 0;
+    ((WeeklyAwardsMenu *)arg0)->unk2C00 = 0;
     return arg0;
 }
 

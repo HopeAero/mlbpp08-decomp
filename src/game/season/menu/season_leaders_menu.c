@@ -29,6 +29,21 @@
 #include "game/league/league_options_menu.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/season/day_simulator.h"
+
+/* Season Leaders Menu: 0x4840 bytes. */
+typedef struct SeasonLeadersMenu {
+    u8 pad0[0x2BD0];
+    /* 2BD0 */ s32 unk2BD0;
+    /* 2BD4 */ s32 unk2BD4;
+    /* 2BD8 */ s32 unk2BD8;
+    /* 2BDC */ s32 unk2BDC;
+    /* 2BE0 */ u8 unk2BE0;
+    u8 pad2BE1[0xAB];
+    /* 2C8C */ void *unk2C8C;
+    u8 pad2C90[0xCC];
+    /* 2D5C */ void *unk2D5C;
+    u8 pad2D60[0x1AE0];
+} SeasonLeadersMenu;
 #pragma cplusplus on
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
@@ -327,7 +342,7 @@ void SeasonLeadersMenu_InstallStepMethod(void *, struct Rod29D90Ent);
 /* Changes the current step of the leaders screen. */
 void SeasonLeadersMenu_SetLeaderStep(void *arg0, s32 arg1) {
     struct Rod29F40 tbl;
-    *(s32 *)((u8 *)arg0 + 0x2BD4) = arg1;
+    ((SeasonLeadersMenu *)arg0)->unk2BD4 = arg1;
     tbl = (*(struct Rod29F40 *)lbl_1_rodata_37CA0);
     SeasonLeadersMenu_InstallStepMethod(arg0, tbl.e[arg1]);
 }
@@ -347,28 +362,28 @@ extern "C" void TeamPicker_StartForward(void *);
 #pragma dont_inline on
 /* Changes the selected league or team and handles leaving the leaders screen. */
 extern "C" void SeasonLeadersMenu_HandleLeaderInput(u8 *arg0) {
-    if (((Vt55CE2C *)*(void **)(arg0 + 0x2C8C))->vf3C() == 0) {
+    if (((Vt55CE2C *)((SeasonLeadersMenu *)arg0)->unk2C8C)->vf3C() == 0) {
         if (Input_IsPreviousTabPressed(0)) {
             if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-                *(s32 *)(arg0 + 0x2BD0) = !*(s32 *)(arg0 + 0x2BD0);
+                ((SeasonLeadersMenu *)arg0)->unk2BD0 = !((SeasonLeadersMenu *)arg0)->unk2BD0;
             } else {
-                TeamPicker_StartBack(*(void **)(arg0 + 0x2D5C));
+                TeamPicker_StartBack(((SeasonLeadersMenu *)arg0)->unk2D5C);
             }
             Sound_PlayEffect(Engine_GetSound(), 0x1004);
-            *(s32 *)(arg0 + 0x2BD8) = 0;
-            *(s32 *)(arg0 + 0x2BDC) = 1;
-            *(u8 *)(arg0 + 0x2BE0) = 0;
+            ((SeasonLeadersMenu *)arg0)->unk2BD8 = 0;
+            ((SeasonLeadersMenu *)arg0)->unk2BDC = 1;
+            ((SeasonLeadersMenu *)arg0)->unk2BE0 = 0;
             SeasonLeadersMenu_SetLeaderStep(arg0, 1);
         } else if (Input_IsNextTabPressed(0)) {
             if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-                *(s32 *)(arg0 + 0x2BD0) = !*(s32 *)(arg0 + 0x2BD0);
+                ((SeasonLeadersMenu *)arg0)->unk2BD0 = !((SeasonLeadersMenu *)arg0)->unk2BD0;
             } else {
-                TeamPicker_StartForward(*(void **)(arg0 + 0x2D5C));
+                TeamPicker_StartForward(((SeasonLeadersMenu *)arg0)->unk2D5C);
             }
             Sound_PlayEffect(Engine_GetSound(), 0x1004);
-            *(s32 *)(arg0 + 0x2BD8) = 0;
-            *(s32 *)(arg0 + 0x2BDC) = -1;
-            *(u8 *)(arg0 + 0x2BE0) = 0;
+            ((SeasonLeadersMenu *)arg0)->unk2BD8 = 0;
+            ((SeasonLeadersMenu *)arg0)->unk2BDC = -1;
+            ((SeasonLeadersMenu *)arg0)->unk2BE0 = 0;
             SeasonLeadersMenu_SetLeaderStep(arg0, 1);
         } else if (Input_IsAcceptPressed(0)) {
             SeasonScreen_FinishWithSound(arg0, 1, 1);
@@ -421,22 +436,22 @@ __declspec(section ".rodata") void *lbl_1_rodata_37CA0[6] = {
 /* Slides the old leaders out and fills the new leaders list. */
 extern "C" void SeasonLeadersMenu_UpdateLeaderSlide(u8 *self) {
     Vec55EDF4 pos;
-    *(s32 *)(self + 0x2bd8) += 0x40;
+    ((SeasonLeadersMenu *)self)->unk2BD8 += 0x40;
     Math_SetPoint(&pos, lbl_1_rodata_37C9C[0], lbl_1_rodata_37C9C[0]);
-    s32 t = *(s32 *)(self + 0x2bd8);
+    s32 t = ((SeasonLeadersMenu *)self)->unk2BD8;
     if (t < 0x280) {
-        pos.x += (f32)(*(s32 *)(self + 0x2bdc) * t);
-        ((V55EDF4 *)ScrollListBase_GetLayerNode(*(void **)(self + 0x2c8c), 6))->v10(0);
+        pos.x += (f32)(((SeasonLeadersMenu *)self)->unk2BDC * t);
+        ((V55EDF4 *)ScrollListBase_GetLayerNode(((SeasonLeadersMenu *)self)->unk2C8C, 6))->v10(0);
         (*(W55EDF4 **)(self + 0x2c8c))->v50(0, 1);
     } else if (0x280 <= t && t < 0x500) {
-        pos.x += (f32)(*(s32 *)(self + 0x2bdc) * (t - 0x500));
-        ((V55EDF4 *)ScrollListBase_GetLayerNode(*(void **)(self + 0x2c8c), 6))->v10(0);
-        if (!self[0x2be0]) {
-            self[0x2be0] = 1;
+        pos.x += (f32)(((SeasonLeadersMenu *)self)->unk2BDC * (t - 0x500));
+        ((V55EDF4 *)ScrollListBase_GetLayerNode(((SeasonLeadersMenu *)self)->unk2C8C, 6))->v10(0);
+        if (!((SeasonLeadersMenu *)self)->unk2BE0) {
+            ((SeasonLeadersMenu *)self)->unk2BE0 = 1;
             SeasonLeadersMenu_FillLeaderRows((Screen55F *)self);
         }
     } else if (((s32 *)self)[0x2bd8 / 4] >= 0x500) {
-        ((V55EDF4 *)ScrollListBase_GetLayerNode(*(void **)(self + 0x2c8c), 6))->v10(1);
+        ((V55EDF4 *)ScrollListBase_GetLayerNode(((SeasonLeadersMenu *)self)->unk2C8C, 6))->v10(1);
         (*(W55EDF4 **)(self + 0x2c8c))->v50(1, 1);
         SeasonLeadersMenu_SetLeaderStep(self, 0);
     }

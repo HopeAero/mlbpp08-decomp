@@ -38,6 +38,54 @@
 #include "game/season/day_simulator.h"
 #include "game/season/player_generator.h"
 #include "game/season/ui/trade_panel.h"
+
+/* Arrange Export: 0x2E30 bytes. */
+typedef struct ArrangeExport {
+    u8 pad0[0x3C];
+    /* 003C */ s32 unk3C;
+    /* 0040 */ u8 unk40;
+    /* 0041 */ u8 unk41;
+    /* 0042 */ u8 unk42;
+    u8 pad43[0x54];
+    /* 0097 */ u8 unk97;
+    /* 0098 */ u8 unk98;
+    u8 pad99[0x3];
+    /* 009C */ u8 unk9C;
+    u8 pad9D[0x23E7];
+    /* 2484 */ u8 unk2484;
+    /* 2485 */ u8 unk2485;
+    u8 pad2486[0x9AA];
+} ArrangeExport;
+
+/* Arrange Export Task: 0x4ACC bytes. */
+typedef struct ArrangeExportTask {
+    u8 pad0[0x35];
+    /* 0035 */ u8 unk35;
+    u8 pad36[0x2];
+    /* 0038 */ s32 unk38;
+    u8 pad3C[0x4A8C];
+    /* 4AC8 */ u8 unk4AC8;
+    u8 pad4AC9[0x3];
+} ArrangeExportTask;
+
+/* Arrange Export Tree: 0x18 bytes. */
+typedef struct ArrangeExportTree {
+    /* 00 */ u16 unk0;
+    u8 pad2[0x2];
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ void *unkC;
+    u8 pad10[0x8];
+} ArrangeExportTree;
+
+/* Export Kept Tree: 0x18 bytes. */
+typedef struct ExportKeptTree {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ void *unkC;
+    u8 pad10[0x8];
+} ExportKeptTree;
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 #pragma cplusplus on
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
@@ -599,20 +647,20 @@ int ArrangeExportTask_Init(int *arg0) {
 
 #pragma cplusplus on
 extern "C" void ArrangeExportTask_Update(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x38)) {
+    switch (((ArrangeExportTask *)arg0)->unk38) {
     case 1:
         if (((VObj6CD290 *)ArrangeSave_Get())->vf38() != 0) {
             if (((VObj6CD290 *)ArrangeSave_Get())->vf3C() == 1) {
-                arg0[0x4AC8] = 1;
+                ((ArrangeExportTask *)arg0)->unk4AC8 = 1;
             } else {
-                arg0[0x4AC8] = 0;
+                ((ArrangeExportTask *)arg0)->unk4AC8 = 0;
             }
             ArrangeSave_Stop();
-            *(s32 *)(arg0 + 0x38) = 0;
+            ((ArrangeExportTask *)arg0)->unk38 = 0;
         }
         break;
     case 2:
-        arg0[0x35] = 1;
+        ((ArrangeExportTask *)arg0)->unk35 = 1;
         break;
     }
 }
@@ -998,15 +1046,15 @@ void ArrangeExport_CopyRotation(u8 *arg0) {
     int end;
     u32 n;
     u32 i;
-    arg0[0x2484] = 0;
+    ((ArrangeExport *)arg0)->unk2484 = 0;
     n = Rotation_GetCount(*(void **)(arg0 + 0x3C));
     for (i = 0; i < n; i++) {
         key = Rotation_GetPitcher(*(void **)(arg0 + 0x3C), i);
         ArrangeExportMap_Find(&it, arg0 + 0x2488, &key);
         ArrangeExportMap_End(&end, arg0 + 0x2488);
         if (ArrangeExportMapIter_NotEqual(&it, &end)) {
-            arg0[arg0[0x2484] + 0x245C] = *(u8 *)(*(int *)(ArrangeExportMapIter_Get(&it) + 4) + 2);
-            arg0[0x2484]++;
+            arg0[((ArrangeExport *)arg0)->unk2484 + 0x245C] = *(u8 *)(*(int *)(ArrangeExportMapIter_Get(&it) + 4) + 2);
+            ((ArrangeExport *)arg0)->unk2484++;
             if (Roster_GetSlotLevel(*(void **)(*(int *)(ArrangeExportMapIter_Get(&it) + 4) + 4)) != 1) {
                 Roster_SetSlotLevel(*(void **)(*(int *)(ArrangeExportMapIter_Get(&it) + 4) + 4), 1);
             }
@@ -1019,23 +1067,23 @@ void ArrangeExport_CopyIdentity(u8 *self, s32 x) {
     s32 Season_IsArrangePlace(s32);
     u8 v;
     s32 i;
-    self[0x40] = 1;
-    self[0x41] = x;
-    self[0x42] = ((s32 (*)())Season_GetClubId)(*(s32 *)(self + 0x3C));
-    Team_CopyTactics(self + 0x79, Team_GetTactics(*(s32 *)(self + 0x3C)));
-    if (((s32 (*)())Season_IsArrangePlace)(*(s32 *)(self + 0x3C))) {
-        void *p = (void *)((s32 (*)())Season_GetArrangeRecord)(*(s32 *)(self + 0x3C));
+    ((ArrangeExport *)self)->unk40 = 1;
+    ((ArrangeExport *)self)->unk41 = x;
+    ((ArrangeExport *)self)->unk42 = ((s32 (*)())Season_GetClubId)(((ArrangeExport *)self)->unk3C);
+    Team_CopyTactics(self + 0x79, Team_GetTactics(((ArrangeExport *)self)->unk3C));
+    if (((s32 (*)())Season_IsArrangePlace)(((ArrangeExport *)self)->unk3C)) {
+        void *p = (void *)((s32 (*)())Season_GetArrangeRecord)(((ArrangeExport *)self)->unk3C);
         if (p) memcpy(self + 0x82, p, 0x38);
         else memset(self + 0x82, 0, 0x38);
     } else {
-        v = self[0x42];
-        self[0x98] = Team_GetCity(v);
-        self[0x9C] = v;
-        self[0x97] = 0;
+        v = ((ArrangeExport *)self)->unk42;
+        ((ArrangeExport *)self)->unk98 = Team_GetCity(v);
+        ((ArrangeExport *)self)->unk9C = v;
+        ((ArrangeExport *)self)->unk97 = 0;
         for (i = 0; i < 2; i++) Uniform_CopyChoices((u8 *)(self + 0x9E + i * 10), (u8 *)((u32)Uniform_GetDefaultChoices()));
     }
-    if (((s32 (*)())Season_IsArrangePlace)(*(s32 *)(self + 0x3C)) && (self[0x42] < 0x41 || self[0x42] > 0x42)) self[0x2485] = 2;
-    else self[0x2485] = 1;
+    if (((s32 (*)())Season_IsArrangePlace)(((ArrangeExport *)self)->unk3C) && (((ArrangeExport *)self)->unk42 < 0x41 || ((ArrangeExport *)self)->unk42 > 0x42)) ((ArrangeExport *)self)->unk2485 = 2;
+    else ((ArrangeExport *)self)->unk2485 = 1;
 }
 
 void ArrangeExportTask_SaveTeam(u8 *arg0) { ArrangeExportTask_StartSave(arg0, arg0 + 0x40); }
@@ -1043,11 +1091,11 @@ void ArrangeExportTask_SaveTeam(u8 *arg0) { ArrangeExportTask_StartSave(arg0, ar
 #pragma cplusplus on
 extern "C" void ArrangeExportTask_StartSave(u8 *arg0, u8 *arg1) {
     if (fn_1_64071C(arg0) != 0) {
-        arg0[0x4AC8] = 0;
+        ((ArrangeExportTask *)arg0)->unk4AC8 = 0;
         ArrangeSave_Start(arg0);
         Arrange_StoreTeam(arg1[1], arg1);
         ((VCls40 *)ArrangeSave_Get())->vf1C();
-        *(s32 *)(arg0 + 0x38) = 1;
+        ((ArrangeExportTask *)arg0)->unk38 = 1;
     }
 }
 #pragma cplusplus reset
@@ -1106,7 +1154,7 @@ int ExpansionPreset_PickStadium(int arg0) {
 }
 
 s32 ArrangeExportTask_WasSaved(void *arg0) {
-    return *(u8 *)((char *)arg0 + 0x4ac8);
+    return ((ArrangeExportTask *)arg0)->unk4AC8;
 }
 
 extern void *lbl_1_data_162C54[];
@@ -1228,8 +1276,8 @@ int ArrangeExportTree_GetCount(int* arg0) { return arg0[1]; }
 void ExportKeptMapIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
 
 void ExportKeptTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((ExportKeptTree *)arg0)->unk0 = 0;
+    ((ExportKeptTree *)arg0)->unk4 = 0;
 }
 
 extern void ExportKeptTree_Clear(void *);
@@ -1419,7 +1467,7 @@ void ExportKeptTree_DeleteNodes(D8008_Tree *tree, D8008_Node *node)
 
 void ArrangeExportTree_Init(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((ArrangeExportTree *)arg0)->unk4 = 0;
 }
 
 extern void ArrangeExportTree_Clear(void *);
@@ -1485,7 +1533,7 @@ void ArrangeExportTree_Clear(void *arg0) {
     if (tree->root != 0) {
         ArrangeExportTree_DeleteNodes(tree, tree->root);
         tree->root = 0;
-        *(s32 *)((char *)arg0 + 4) = 0;
+        ((ArrangeExportTree *)arg0)->unk4 = 0;
     }
 }
 
@@ -1625,8 +1673,8 @@ void *ExportKeptTree_SetPair(void *, s32 *, s32 *);
 D8008_Node *ExportKeptTree_InitNode(D8008_Node *arg0, s32 *arg1, s32 *arg2, s32 arg3, D8008_Node *arg4, D8008_Node *arg5, D8008_Node *arg6)
 {
     ExportKeptTree_SetPair(arg0, arg1, arg2);
-    *(s32 *)((char *)arg0 + 8) = arg3;
-    *(void **)((char *)arg0 + 0xC) = arg4;
+    ((ExportKeptTree *)arg0)->unk8 = arg3;
+    ((ExportKeptTree *)arg0)->unkC = arg4;
     arg0->unk10 = arg5;
     arg0->unk14 = arg6;
     return arg0;
@@ -1636,16 +1684,16 @@ D8008_Node *ExportKeptTree_InitNode(D8008_Node *arg0, s32 *arg1, s32 *arg2, s32 
 D8008_Node *ArrangeExportTree_InitNode(D8008_Node *arg0, u16 *arg1, s32 *arg2, s32 arg3, D8008_Node *arg4, D8008_Node *arg5, D8008_Node *arg6)
 {
     ArrangeExportTree_SetPair(arg0, arg1, arg2);
-    *(s32 *)((char *)arg0 + 8) = arg3;
-    *(void **)((char *)arg0 + 0xC) = arg4;
+    ((ArrangeExportTree *)arg0)->unk8 = arg3;
+    ((ArrangeExportTree *)arg0)->unkC = arg4;
     arg0->unk10 = arg5;
     arg0->unk14 = arg6;
     return arg0;
 }
 
 void *ExportKeptTree_SetPair(void *arg0, s32 *__restrict arg1, s32 *__restrict arg2) {
-    ((s32 *)arg0)[0] = *arg1;
-    ((s32 *)arg0)[1] = *arg2;
+    ((ExportKeptTree *)arg0)->unk0 = *arg1;
+    ((ExportKeptTree *)arg0)->unk4 = *arg2;
     return arg0;
 }
 
@@ -1654,8 +1702,8 @@ void *ExportKeptTree_SetPair(void *arg0, s32 *__restrict arg1, s32 *__restrict a
 void *ArrangeExportTree_SetPair(void *arg0, const u16 *arg1, const s32 *arg2);
 void *ArrangeExportTree_SetPair(void *arg0, const u16 *arg1, const s32 *arg2)
 {
-    M2C_FIELD(arg0, u16 *, 0) = arg1[0];
-    M2C_FIELD(arg0, s32 *, 4) = arg2[0];
+    ((ArrangeExportTree *)arg0)->unk0 = arg1[0];
+    ((ArrangeExportTree *)arg0)->unk4 = arg2[0];
     return arg0;
 }
 

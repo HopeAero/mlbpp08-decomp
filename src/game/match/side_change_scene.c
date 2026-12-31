@@ -42,6 +42,32 @@
 #include "game/match/hud/injury_banner.h"
 #include "game/match/match_load.h"
 #include "game/model/field_model.h"
+
+/* Side Change Scene: 0x1B20 bytes. */
+typedef struct SideChangeScene {
+    u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    u8 pad3C[0xC];
+    /* 0048 */ s32 unk48;
+    u8 pad4C[0x4];
+    /* 0050 */ s32 unk50;
+    /* 0054 */ void *unk54;
+    u8 pad58[0x19B0];
+    /* 1A08 */ u8 unk1A08;
+    u8 pad1A09[0x3];
+    /* 1A0C */ u32 unk1A0C;
+    /* 1A10 */ u32 unk1A10;
+    /* 1A14 */ void *unk1A14;
+    u8 pad1A18[0x48];
+    /* 1A60 */ s32 unk1A60;
+    u8 pad1A64[0x8C];
+    /* 1AF0 */ f32 unk1AF0;
+    u8 pad1AF4[0x14];
+    /* 1B08 */ void *unk1B08;
+    u8 pad1B0C[0x4];
+    /* 1B10 */ s32 inningBreakBoard;
+    u8 pad1B14[0xC];
+} SideChangeScene;
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 extern MSortState I296;
@@ -554,7 +580,7 @@ void SideChangeScene_CreateMen(u8 *self) {
     s32 j;
 
     r = (s32)MatchLoad_GetCrew((void *)MatchLoad_Get());
-    ((void (*)(void *, s32, s32))ModelSet_Init)(self + 0x70, *(s32 *)(self + 0x48), 0);
+    ((void (*)(void *, s32, s32))ModelSet_Init)(self + 0x70, ((SideChangeScene *)self)->unk48, 0);
     for (i = 0; i < 0x13; i++) {
         void *p = ((void *(*)(u32))Memory_New)(0x70);
         s32 kind;
@@ -563,10 +589,10 @@ void SideChangeScene_CreateMen(u8 *self) {
         }
         ((void **)(self + 0x1A14))[i] = p;
         kind = 2;
-        if ((*(s32 *)(self + 0x1A60) == 2 && i == 0) || (*(s32 *)(self + 0x1A60) == 4 && i == 9)) {
+        if ((((SideChangeScene *)self)->unk1A60 == 2 && i == 0) || (((SideChangeScene *)self)->unk1A60 == 4 && i == 9)) {
             kind = 1;
-        } else if (*(s32 *)(self + 0x1A60) == 2) {
-            if (*(f32 *)(self + 0x1AF0) > 0.0f) {
+        } else if (((SideChangeScene *)self)->unk1A60 == 2) {
+            if (((SideChangeScene *)self)->unk1AF0 > 0.0f) {
                 if (i == 4 || i == 0x12) {
                     kind = 1;
                 }
@@ -576,7 +602,7 @@ void SideChangeScene_CreateMen(u8 *self) {
         }
         ((void (*)(void *, void *, s32))SceneMan_CreateModel)(((void **)(self + 0x1A14))[i], self + 0x70, kind);
         ((s32 (*)())SceneMan_SetVisible)(((void **)(self + 0x1A14))[i], 0);
-        ((void (*)(void *, s32))ModelDetail_AddModel)(*(void **)(self + 0x1B08), fn_1_2AA894(((void **)(self + 0x1A14))[i]));
+        ((void (*)(void *, s32))ModelDetail_AddModel)(((SideChangeScene *)self)->unk1B08, fn_1_2AA894(((void **)(self + 0x1A14))[i]));
     }
     if (((MatchState *)gMatch)->unk2B == 1) {
         for (j = 0; j < 9; j++) {
@@ -633,7 +659,7 @@ void SideChangeScene_PlaceFielders(u8 *arg0) {
         fn_1_2AAA20(*(int **)(p + 0x1A14));
         SceneMan_SetVisible(*(void **)(p + 0x1A14), 1);
     }
-    SceneMan_WalkTo(*(void **)(arg0 + 0x1A14), arg0 + 0x1AF0, 0, 0);
+    SceneMan_WalkTo(((SideChangeScene *)arg0)->unk1A14, arg0 + 0x1AF0, 0, 0);
 }
 
 extern void *MatchCrew_GetFirstCoach(void *);
@@ -1050,17 +1076,17 @@ void SideChangeScene_UpdatePitcherView(Scene_2AA25C *self) {
 
 /* Ends the scene of the change of sides by time or by a button, but waits for the commentators. */
 void SideChangeScene_CheckEnd(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x38) == 5) {
-        if (*(u32 *)(arg0 + 0x1A10) >= *(u32 *)(arg0 + 0x1A0C)) {
-            s32 v = *(s32 *)(arg0 + 0x1A60);
+    if (((SideChangeScene *)arg0)->unk38 == 5) {
+        if (((SideChangeScene *)arg0)->unk1A10 >= ((SideChangeScene *)arg0)->unk1A0C) {
+            s32 v = ((SideChangeScene *)arg0)->unk1A60;
             if (v != 2 && v != 4 && CommentaryTask_Get() != 0 && CommentaryTask_GetFramesLeft(CommentaryTask_Get()) != 0) {
-                *(s32 *)(arg0 + 0x1A10) = *(s32 *)(arg0 + 0x1A0C);
+                *(s32 *)(arg0 + 0x1A10) = (s32)((SideChangeScene *)arg0)->unk1A0C;
                 return;
             }
             Fade_CoverWith(10, 0, 0, 0);
-            *(s32 *)(arg0 + 0x38) = 6;
+            ((SideChangeScene *)arg0)->unk38 = 6;
         }
-        if (arg0[0x1A08] != 0 || *(s32 *)(arg0 + 0x38) == 6) {
+        if (((SideChangeScene *)arg0)->unk1A08 != 0 || ((SideChangeScene *)arg0)->unk38 == 6) {
             SideChangeScene_StopSounds(arg0);
         }
     }
@@ -1071,8 +1097,8 @@ extern void Announcer_OpenSideChange(void *);
 
 /* Moves the camera of the change of sides and shows the stadium with it. */
 void SideChangeScene_UpdateCamera(u8 *arg0) {
-    SideChangeCamera_Apply(arg0 + 0x1A70, Scene_GetCamera(*(void **)(arg0 + 0x54), 0));
-    CameraDirector_UseCamera(Stadium_Get(), Scene_GetCamera(*(void **)(arg0 + 0x54), 0));
+    SideChangeCamera_Apply(arg0 + 0x1A70, Scene_GetCamera(((SideChangeScene *)arg0)->unk54, 0));
+    CameraDirector_UseCamera(Stadium_Get(), Scene_GetCamera(((SideChangeScene *)arg0)->unk54, 0));
 }
 
 /* Starts the commentary and the music of the change of sides. */
@@ -1122,8 +1148,8 @@ extern "C" void SideChangeScene_WaitFadeOut(VObjG *arg0) {
 #pragma cplusplus reset
 /* Opens the board shown over the change of sides. */
 void SideChangeScene_OpenBoard(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x1B10) == 0) {
-        *(void **)(arg0 + 0x1B10) = InningBreakBoard_New(arg0, (void *)(*(s32 *)(arg0 + 0x50)));
+    if (((SideChangeScene *)arg0)->inningBreakBoard == 0) {
+        *(void **)(arg0 + 0x1B10) = InningBreakBoard_New(arg0, (void *)(((SideChangeScene *)arg0)->unk50));
     }
 }
 

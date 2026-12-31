@@ -14,6 +14,13 @@
 #include "engine/2d/palette_anim.h"
 #include "game/match/game_root.h"
 
+/* Success Order Board: 0x510 bytes. */
+typedef struct SuccessOrderBoard {
+    u8 pad0[0x35];
+    /* 035 */ s8 unk35;
+    u8 pad36[0x4DA];
+} SuccessOrderBoard;
+
 extern int Input_IsCancelPressed(int);
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -281,7 +288,7 @@ extern "C" void SuccessOrderBoard_Update(void *arg0) {
     extern s32 SuccessOrderBoard_UpdateUse(void *);
     extern s32 SuccessOrderBoard_UpdateExit(void *);
     extern int SuccessOrderBoard_Finish(void *);
-    switch (*(s8 *)((u8 *)arg0 + 0x35)) {
+    switch (((SuccessOrderBoard *)arg0)->unk35) {
     case 0:
         if ((u32)SuccessOrderBoard_LoadFiles(arg0) == 1) ((V1FA7A0 *)arg0)->vf1C(1);
         break;

@@ -37,6 +37,15 @@
 #include "game/season/roster_plan.h"
 #include "game/season/skip_message_window.h"
 #include "game/season/team_score_list.h"
+#include "game/season/menu/int_list_data.h"
+#include "game/season/roster_plan_data.h"
+
+/* Season Celebration Screen: 0x2BA0 bytes. */
+typedef struct SeasonCelebrationScreen {
+    u8 pad0[0x2B98];
+    /* 2B98 */ s32 seasonCelebration;
+    u8 pad2B9C[0x4];
+} SeasonCelebrationScreen;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -1399,12 +1408,12 @@ int IntList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((IntList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((IntList *)arg0)->unk18 + 4) = node;
+    ((IntList *)arg0)->unk18 = node;
+    ((IntList *)arg0)->unk8 += 1;
+    ((IntList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma dont_inline reset
@@ -1463,7 +1472,7 @@ extern void *gDraft[];
 #pragma cplusplus on
 extern "C" void SeasonCelebrationScreen_Update(Obj5E0628 *arg0) {
     Screen_Update(arg0);
-    if (SeasonCelebration_IsOver((void *)(*(s32 *)((u8 *)arg0 + 0x2B98))) != 0) {
+    if (SeasonCelebration_IsOver((void *)(((SeasonCelebrationScreen *)arg0)->seasonCelebration)) != 0) {
         fn_1_E4D14(arg0->vfD0(), 1);
         SeasonScreen_FinishWithSound(arg0, 0, 0);
     }
@@ -1687,7 +1696,7 @@ void *RosterPlan_GetFielderCount(void *arg0) {
 }
 
 s32 RosterPlan_GetPitcherCount(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x90);
+    return ((RosterPlan *)arg0)->unk90;
 }
 
 /* Takes a chosen prospect off the machine's lists. */

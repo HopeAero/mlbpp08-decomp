@@ -22,6 +22,13 @@
 #include "game/arrange/fielder_select_menu.h"
 #include "game/ui/glyph_text.h"
 #include "game/season/schedule_maker.h"
+#include "game/season/season_register_entry_data.h"
+
+/* Season Roster Manager: 0x34D4 bytes. */
+typedef struct SeasonRosterManager {
+    u8 pad0[0x34D0];
+    /* 34D0 */ void *unk34D0;
+} SeasonRosterManager;
 extern s32 SeasonAutoPractice_Choose(void *, s32, s32);
 extern void *SeasonPracticeManager_GetRecord(void *, u32);
 typedef struct { s32 id; s32 val; } Pair6BE8C0;
@@ -646,7 +653,7 @@ void TeamHistoryEntry_SetFielding(unsigned int *arg0, int arg1) { struct { unsig
 extern void *lbl_1_data_161E00[];
 void *SeasonRosterManager_Create(void *arg0) {
     fn_1_4C3268(arg0);
-    *(void **)((char *)arg0 + 0x34D0) = ((u8 *)lbl_1_data_161E00);
+    ((SeasonRosterManager *)arg0)->unk34D0 = ((u8 *)lbl_1_data_161E00);
     return arg0;
 }
 
@@ -789,10 +796,10 @@ void *SeasonRegisterList_CreateEnd(void *arg0) {
 
 void *SeasonRegisterEntry_Create(void *arg0) {
     Player_Create(arg0);
-    *(u16 *)((char *)arg0 + 0xe4) = 0;
-    *(int *)((char *)arg0 + 0xe8) = 0;
-    *(u8 *)((char *)arg0 + 0xec) = 0;
-    *(u8 *)((char *)arg0 + 0xed) = 0;
+    ((SeasonRegisterEntry *)arg0)->unkE4 = 0;
+    ((SeasonRegisterEntry *)arg0)->unkE8 = 0;
+    ((SeasonRegisterEntry *)arg0)->unkEC = 0;
+    ((SeasonRegisterEntry *)arg0)->unkED = 0;
     return arg0;
 }
 
@@ -935,10 +942,10 @@ void *SeasonRegisterEntry_CreateFrom(u8 *arg0, void *arg1, u16 arg2, u8 arg3) {
     extern void *Player_Copy(void *, void *);
     Player_Create(arg0);
     Player_Copy(arg0, arg1);
-    *(u16 *)(arg0 + 0xE4) = arg2;
-    *(s32 *)(arg0 + 0xE8) = 0;
-    arg0[0xEC] = 0;
-    arg0[0xED] = arg3;
+    ((SeasonRegisterEntry *)arg0)->unkE4 = arg2;
+    ((SeasonRegisterEntry *)arg0)->unkE8 = 0;
+    ((SeasonRegisterEntry *)arg0)->unkEC = 0;
+    ((SeasonRegisterEntry *)arg0)->unkED = arg3;
     return arg0;
 }
 
@@ -947,7 +954,7 @@ void SeasonRegisterEntry_SetMarked(u8 *arg0, u8 arg1) {
     if (*(void **)(arg0 + 0xE8) != 0) {
         PlayerPlate_SetMarkVisible(*(void **)(arg0 + 0xE8));
     }
-    arg0[0xEC] = arg1;
+    ((SeasonRegisterEntry *)arg0)->unkEC = arg1;
 }
 
 void SeasonRegisterList_Add(void *list, void *arg) {
@@ -1041,7 +1048,7 @@ s32 SeasonRegisterRoster_RegisterPlayer(void *arg0, s32 arg1) {
 }
 
 s32 SeasonRegisterEntry_IsNew(u8 *arg0) {
-    return *(u16 *)(arg0 + 0xE4) == 0;
+    return ((SeasonRegisterEntry *)arg0)->unkE4 == 0;
 }
 
 void *SeasonRegisterEntry_Copy(void *, void *);

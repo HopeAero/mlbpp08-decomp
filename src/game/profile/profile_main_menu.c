@@ -25,6 +25,20 @@
 #include "game/edit/looks_editor.h"
 #include "game/menu/name_keyboard.h"
 #include "game/profile/profile_match.h"
+
+/* Profile Main Menu: 0x3870 bytes. */
+typedef struct ProfileMainMenu {
+    u8 pad0[0x2938];
+    /* 2938 */ void *helpBox;
+    /* 293C */ void *unk293C;
+    /* 2940 */ s32 unk2940;
+    u8 pad2944[0x1CC];
+    /* 2B10 */ s32 unk2B10;
+    u8 pad2B14[0xEC];
+    /* 2C00 */ s32 unk2C00;
+    /* 2C04 */ s32 unk2C04;
+    u8 pad2C08[0xC68];
+} ProfileMainMenu;
 #pragma cplusplus on
 struct Obj2 {
     virtual void vf08();
@@ -515,7 +529,7 @@ void ProfileMainMenu_StartSave(void *);
 void ProfileMainMenu_WaitSave(void *);
 void ProfileMainMenu_Update(void *arg0) {
     Screen_Update(arg0);
-    switch (M2C_FIELD(arg0, s32 *, 0x2B10)) {
+    switch (((ProfileMainMenu *)arg0)->unk2B10) {
     case 0:
         ProfileMainMenu_UpdateInput(arg0);
         break;
@@ -576,15 +590,15 @@ extern "C" void ProfileTable_ClearSlot(void);
 extern "C" void ProfileTable_SetDirty(s32);
 extern "C" void ProfileMainMenu_RefreshPrompts(void *);
 extern "C" void ProfileMainMenu_WaitDeleteAnswer(void *arg0) {
-    if (YesNoWindow_IsWaiting((void *)M2C_FIELD(arg0, s32 *, 0x2940)) == 0) {
-        if (YesNoWindow_ReadAnswer((void *)M2C_FIELD(arg0, s32 *, 0x2940)) != 0) {
+    if (YesNoWindow_IsWaiting((void *)((ProfileMainMenu *)arg0)->unk2940) == 0) {
+        if (YesNoWindow_ReadAnswer((void *)((ProfileMainMenu *)arg0)->unk2940) != 0) {
             s32 n = ProfileMainMenu_GetSlot((u8 *)arg0);
             ProfileTable_ClearSlot();
             ProfileCard_Show(((Obj517078 *)((u8 *)arg0 + 0x3850))->vf14(n), n);
             ProfileTable_SetDirty(1);
             ProfileMainMenu_RefreshPrompts(arg0);
         }
-        M2C_FIELD(arg0, s32 *, 0x2B10) = 0;
+        ((ProfileMainMenu *)arg0)->unk2B10 = 0;
     }
 }
 #pragma cplusplus reset
@@ -643,7 +657,7 @@ struct Obj51727C : Obj5174AC {
 extern "C" s32 ProfileTable_IsDirty(void);
 extern "C" Obj5171C4 *ProfileSaveJob_GetCurrent(void);
 extern "C" void ProfileMainMenu_StartSave(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x2B10) = 4;
+    ((ProfileMainMenu *)arg0)->unk2B10 = 4;
     Profile_SetSavedSide(0);
     ProfileSaveJob_GetCurrent()->vf20(0);
 }
@@ -711,7 +725,7 @@ extern "C" void ProfileMainMenu_SelectProfile(void *arg0) {
             return;
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        *(s32 *)((u8 *)arg0 + 0x2B10) = 2;
+        ((ProfileMainMenu *)arg0)->unk2B10 = 2;
         YesNoWindow_SetText(*(void **)((u8 *)arg0 + 0x2940), (void *)Profile_GetText(1), 1, 1, 0x19);
         YesNoWindow_Open(*(void **)((u8 *)arg0 + 0x2940), 1, 1);
         break;
@@ -725,7 +739,7 @@ extern "C" void ProfileMainMenu_SelectProfile(void *arg0) {
 
 extern "C" void ProfileMainMenu_Cancel(Obj5174AC *arg0) {
     if (ProfileTable_IsDirty() != 0) {
-        *(s32 *)((u8 *)arg0 + 0x2B10) = 3;
+        ((ProfileMainMenu *)arg0)->unk2B10 = 3;
     } else if (arg0->vfBC() != 0) {
         Screen_SetState(arg0, 7);
     }
@@ -737,7 +751,7 @@ extern "C" void ProfileMainMenu_ScrollDown(fn_1_5185DC_obj *);
 extern "C" void ProfileMainMenu_MoveUp(fn_1_5185DC_obj *arg0) {
     s32 *p = (s32 *)((u8 *)arg0 + 0x2C04);
     if (ProfileMainMenu_GetTab(arg0) == 0) {
-        if (*(s32 *)((u8 *)arg0 + 0x2C00) > 0 && *p == 1) {
+        if (((ProfileMainMenu *)arg0)->unk2C00 > 0 && *p == 1) {
             ProfileMainMenu_ScrollUp(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             return;
@@ -762,11 +776,11 @@ extern "C" void ProfileMainMenu_MoveUp(fn_1_5185DC_obj *arg0) {
 extern "C" void ProfileMainMenu_MoveDown(fn_1_5185DC_obj *arg0) {
     s32 *p = (s32 *)((u8 *)arg0 + 0x2C04);
     if (ProfileMainMenu_GetTab(arg0) == 0) {
-        if (*(s32 *)((u8 *)arg0 + 0x2C00) + 5 < 6 && *p == 3) {
+        if (((ProfileMainMenu *)arg0)->unk2C00 + 5 < 6 && *p == 3) {
             ProfileMainMenu_ScrollDown(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             return;
-        } else if (*p + *(s32 *)((u8 *)arg0 + 0x2C00) < 5) {
+        } else if (*p + ((ProfileMainMenu *)arg0)->unk2C00 < 5) {
             *p = *p + 1;
         } else {
             ProfileMainMenu_ScrollUp(arg0);
@@ -917,9 +931,9 @@ void Screen_AddHelpButton(void *, s32, s32);
 #pragma dont_inline on
 extern "C" void ProfileMainMenu_PlaceCursor(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
-    ((fn_1_516448_cls *)*(void **)((u8 *)arg0 + 0x293C))->vf10(1);
+    ((fn_1_516448_cls *)((ProfileMainMenu *)arg0)->unk293C)->vf10(1);
     Pane_GetWorldPos(pos, ((Obj517078 *)((u8 *)arg0 + 0x3850))->vf14(ProfileMainMenu_GetSlot((u8 *)arg0)));
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x293C), pos[0], pos[1]);
+    Pane_SetPosXY(((ProfileMainMenu *)arg0)->unk293C, pos[0], pos[1]);
 }
 #pragma dont_inline reset
 
@@ -927,17 +941,17 @@ extern "C" void ProfileMainMenu_BuildHelpBox(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0xC5A, 0x40000110);
-    *(void **)((u8 *)arg0 + 0x2938) = HelpBox_New((void *)Screen_GetLayer(arg0, 4), 0x100, 0x30);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x2938), 0);
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x2938), pos[0], pos[1]);
-    HelpBox_SetLines(*(void **)((u8 *)arg0 + 0x2938), 1);
+    ((ProfileMainMenu *)arg0)->helpBox = HelpBox_New((void *)Screen_GetLayer(arg0, 4), 0x100, 0x30);
+    Pane_SetRoot(((ProfileMainMenu *)arg0)->helpBox, 0);
+    Pane_SetPosXY(((ProfileMainMenu *)arg0)->helpBox, pos[0], pos[1]);
+    HelpBox_SetLines(((ProfileMainMenu *)arg0)->helpBox, 1);
 }
 
 /* the four page tabs */
 __declspec(section ".rodata") static Rod16_517CC0 tabs517CC0 = { { 4, 5, 6, 7 } };
 extern "C" void ProfileMainMenu_RefreshHelpText(void *arg0) {
     Rod16_517CC0 t = tabs517CC0;
-    HelpBox_SetText(*(void **)((u8 *)arg0 + 0x2938), (void *)((s32)Profile_GetText(t.v[ProfileMainMenu_GetTab(arg0)])));
+    HelpBox_SetText(((ProfileMainMenu *)arg0)->helpBox, (void *)((s32)Profile_GetText(t.v[ProfileMainMenu_GetTab(arg0)])));
 }
 
 void ProfileMainMenu_RefreshHelpBar(void *arg0) {
@@ -1208,9 +1222,9 @@ extern "C" int ProfileMainMenu_GetTab(void *arg0) {
 #pragma dont_inline reset
 extern "C" int ProfileMainMenu_GetSlot(u8 *arg0) {
     if (ProfileMainMenu_GetTab(arg0) == 0) {
-        return *(s32 *)(arg0 + 0x2C00) + *(s32 *)(arg0 + 0x2C04);
+        return ((ProfileMainMenu *)arg0)->unk2C00 + ((ProfileMainMenu *)arg0)->unk2C04;
     }
-    return *(s32 *)(arg0 + 0x2C04);
+    return ((ProfileMainMenu *)arg0)->unk2C04;
 }
 #pragma cplusplus reset
 

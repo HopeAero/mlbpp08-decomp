@@ -26,6 +26,28 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/2d/picture.h"
 #include "game/edit/looks_editor.h"
+
+/* Life Looks Editor: 0x16A10 bytes. */
+typedef struct LifeLooksEditor {
+    u8 pad0[0x2A20];
+    /* 02A20 */ s32 unk2A20;
+    u8 pad2A24[0x13FEC];
+} LifeLooksEditor;
+
+/* Life Pitching Stats Menu: 0x3120 bytes. */
+typedef struct LifePitchingStatsMenu {
+    u8 pad0[0x3080];
+    /* 3080 */ void *unk3080;
+    /* 3084 */ void *unk3084;
+    u8 pad3088[0x8];
+    /* 3090 */ f32 unk3090;
+    /* 3094 */ f32 unk3094;
+    u8 pad3098[0x8];
+    /* 30A0 */ f32 unk30A0;
+    u8 pad30A4[0xC];
+    /* 30B0 */ u8 unk30B0;
+    u8 pad30B1[0x6F];
+} LifePitchingStatsMenu;
 extern void Player_Unpack(void *, void *);
 
 extern void SeasonScreen_Init(void *);
@@ -260,7 +282,7 @@ void LifePitchingStatsMenu_BuildStep(u8 *arg0) {
     mode = Scene_GetPrevious(Scene_GetManager());
     if (mode != 0x15E && mode != 0x15D && mode != 0x160) {
         *(s32 *)lbl_1_bss_1D5B8 = mode;
-        arg0[0x30B0] = 1;
+        ((LifePitchingStatsMenu *)arg0)->unk30B0 = 1;
     }
     Screen_AddTitle(arg0, 0xF67, 0x40021D0C);
     LifePitchingStatsMenu_Build(arg0);
@@ -339,7 +361,7 @@ virtual void vf2c(s32);
 /* Handles the pitching statistics: change page or move along the table by years. */
 extern "C" void LifePitchingStatsMenu_Update(u8 *self) {
     Screen_Update(self);
-    if (LifeStatsGrid_IsMoving(*(void **)(self + 0x3080))) {
+    if (LifeStatsGrid_IsMoving(((LifePitchingStatsMenu *)self)->unk3080)) {
         return;
     }
     if (((s32 (*)(s32))Input_IsAcceptPressed)(0)) {
@@ -354,7 +376,7 @@ extern "C" void LifePitchingStatsMenu_Update(u8 *self) {
                 Screen_SetState(self, 7);
             } else {
                 F43DB54 = false;
-                CursorFrame_SetStill(*(void **)(self + 0x3084), !F43DB54);
+                CursorFrame_SetStill(((LifePitchingStatsMenu *)self)->unk3084, !F43DB54);
                 (*(B43DB54 **)(self + 0x3080))->vf2c(F43DB54);
                 ((A43DB54 *)(self + 0x2F80))->vf10(!F43DB54);
             }
@@ -367,7 +389,7 @@ extern "C" void LifePitchingStatsMenu_Update(u8 *self) {
             Screen_SetState(self, 7);
         } else {
             F43DB54 = true;
-            CursorFrame_SetStill(*(void **)(self + 0x3084), !F43DB54);
+            CursorFrame_SetStill(((LifePitchingStatsMenu *)self)->unk3084, !F43DB54);
             (*(B43DB54 **)(self + 0x3080))->vf2c(F43DB54);
             ((A43DB54 *)(self + 0x2F80))->vf10(!F43DB54);
         }
@@ -493,8 +515,8 @@ void LifePitchingStatsMenu_Build(void * self_) {
 
 /* Puts the cursor of the screen of pitching statistics on the chosen option. */
 void LifePitchingStatsMenu_PlaceCursor(u8 *arg0) {
-    f32 ofs = *(f32 *)(arg0 + 0x30A0) * (f32)ListCursor_GetIndex(arg0 + 0x30B4);
-    Pane_SetPosXY(*(void **)(arg0 + 0x3084), *(f32 *)(arg0 + 0x3090) + ofs, *(f32 *)(arg0 + 0x3094));
+    f32 ofs = ((LifePitchingStatsMenu *)arg0)->unk30A0 * (f32)ListCursor_GetIndex(arg0 + 0x30B4);
+    Pane_SetPosXY(((LifePitchingStatsMenu *)arg0)->unk3084, ((LifePitchingStatsMenu *)arg0)->unk3090 + ofs, ((LifePitchingStatsMenu *)arg0)->unk3094);
 }
 
 /* Tells which screen the pitching statistics were opened from. */
@@ -550,7 +572,7 @@ void LifeLooksEditor_BuildStep(void *arg0) {
 extern "C" void LifeLooksEditor_Update(Obj43B55C *arg0) {
     LooksEditor_Update(arg0);
     if (fn_1_1310C(arg0) == 7) {
-        if (*(s32 *)((u8 *)arg0 + 0x2A20) != 0) {
+        if (((LifeLooksEditor *)arg0)->unk2A20 != 0) {
             Player_Pack(Life_GetNewPlayer(), (u8 *)arg0 + 0x293C);
             arg0->vfC0(0x143, 0);
         } else {

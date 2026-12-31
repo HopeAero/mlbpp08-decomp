@@ -16,6 +16,18 @@
 #include "game/season/ui/calendar_month.h"
 #include "engine/2d/picture_group.h"
 #include "game/season/ui/game_score_line.h"
+
+/* Day Games: 0x50 bytes. */
+typedef struct DayGames {
+    /* 00 */ void *vtable;
+    u8 pad4[0x34];
+    /* 38 */ s32 unk38;
+    /* 3C */ s32 unk3C;
+    /* 40 */ u8 *unk40;
+    /* 44 */ f32 unk44;
+    /* 48 */ f32 unk48;
+    /* 4C */ f32 unk4C;
+} DayGames;
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -1391,13 +1403,13 @@ extern void *lbl_1_data_155FAC[];
 
 void *DayGames_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_155FAC);
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    ((DayGames *)arg0)->vtable = ((u8 *)lbl_1_data_155FAC);
+    ((DayGames *)arg0)->unk38 = 0;
+    ((DayGames *)arg0)->unk3C = 0;
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, f32 *, 0x44) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x48) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x4C) = 0.0f;
+    ((DayGames *)arg0)->unk44 = 0.0f;
+    ((DayGames *)arg0)->unk48 = 0.0f;
+    ((DayGames *)arg0)->unk4C = 0.0f;
     return arg0;
 }
 
@@ -1528,7 +1540,7 @@ extern "C" void DayGames_End(u8 *arg0) {
 #pragma cplusplus reset
 
 int DayGames_IsSimulationIdle(void *arg0) {
-    return *(s32 *)(*(u8 **)((u8 *)arg0 + 0x40) + 0x40) == 0;
+    return *(s32 *)(((DayGames *)arg0)->unk40 + 0x40) == 0;
 }
 #pragma cplusplus on
 #pragma dont_inline off
@@ -1564,17 +1576,17 @@ void DayGames_StartDay(O62E018 *o) {
 #pragma dont_inline reset
 
 void DayGames_SetAdvance(void *arg0, f32 arg1) {
-    f32 base = M2C_FIELD(arg0, f32 *, 0x4C);
+    f32 base = ((DayGames *)arg0)->unk4C;
     f32 max = 1.0f;
     f32 d = arg1 * (max - base);
     f32 v = base + d;
-    M2C_FIELD(arg0, f32 *, 0x44) = v;
-    M2C_FIELD(arg0, f32 *, 0x44) = v > max ? max : v;
-    SeasonDatePanel_SetGauge(M2C_FIELD(arg0, void **, 0x3C), M2C_FIELD(arg0, f32 *, 0x44));
+    ((DayGames *)arg0)->unk44 = v;
+    ((DayGames *)arg0)->unk44 = v > max ? max : v;
+    SeasonDatePanel_SetGauge(M2C_FIELD(arg0, void **, 0x3C), ((DayGames *)arg0)->unk44);
 }
 
 int DayGames_IsFromDivision(void *arg0, s32 arg1, s32 arg2) {
-    u8 *p = M2C_FIELD(arg0, u8 **, 0x40);
+    u8 *p = ((DayGames *)arg0)->unk40;
     void *a;
     void *b;
     if (p[0x6D] == 0) {
@@ -1593,7 +1605,7 @@ int DayGames_IsFromDivision(void *arg0, s32 arg1, s32 arg2) {
 
 void DayGames_ShowStopMark(void *arg0, s32 arg1) {
     extern void SeasonDatePanel_ShowStopMark(s32);
-    SeasonDatePanel_ShowStopMark(*(s32 *)((u8 *)arg0 + 0x3C));
+    SeasonDatePanel_ShowStopMark(((DayGames *)arg0)->unk3C);
 }
 
 s32 picturePlace62DB5C = 0x40000068;

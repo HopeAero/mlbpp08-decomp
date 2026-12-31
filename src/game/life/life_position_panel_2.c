@@ -26,6 +26,21 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/screen.h"
 #include "game/ui/panel.h"
+
+/* Life Position Panel: 0xBD0 bytes. */
+typedef struct LifePositionPanel {
+    u8 pad0[0x134];
+    /* 134 */ void *unk134;
+    u8 pad138[0xA08];
+    /* B40 */ void *unkB40;
+    u8 padB44[0x6C];
+    /* BB0 */ f32 unkBB0;
+    /* BB4 */ f32 unkBB4;
+    u8 padBB8[0x8];
+    /* BC0 */ u32 unkBC0;
+    /* BC4 */ u32 unkBC4;
+    u8 padBC8[0x8];
+} LifePositionPanel;
 extern u32 lbl_1_data_13E458[][4];
 struct Rod12_4BFE { u32 a, b, c; };
 extern void LifeInputPanel_SetChanged(void *, int);
@@ -827,14 +842,14 @@ extern "C" void LifePositionPanel_Release(void *arg0) {
         if (p != 0) {
             p->vf08(1);
         }
-        *(void **)((u8 *)arg0 + 0x134) = 0;
+        ((LifePositionPanel *)arg0)->unk134 = 0;
     }
     p = *(Unk4C0ACC **)((u8 *)arg0 + 0xB40);
     if (p != 0) {
         if (p != 0) {
             p->vf08(1);
         }
-        *(void **)((u8 *)arg0 + 0xB40) = 0;
+        ((LifePositionPanel *)arg0)->unkB40 = 0;
     }
     LifeInputPanel_Release((Unk4C0398 *)arg0);
 }
@@ -1008,9 +1023,9 @@ void fn_1_4C1094(void *arg0) { fn_1_4C05E8(arg0); }
 
 /* Moves the frame over the chosen position. */
 void LifePositionPanel_PlaceCursor(u8 *arg0) {
-    f32 x = *(f32 *)(arg0 + 0xBB4) + (f32)(*(u32 *)(arg0 + 0xBC4) * ListCursor_GetRow(arg0 + 0xB44));
-    f32 y = *(f32 *)(arg0 + 0xBB0) + (f32)(*(u32 *)(arg0 + 0xBC0) * ListCursor_GetColumn(arg0 + 0xB44));
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(arg0 + 0xB40), y, x);
+    f32 x = ((LifePositionPanel *)arg0)->unkBB4 + (f32)(((LifePositionPanel *)arg0)->unkBC4 * ListCursor_GetRow(arg0 + 0xB44));
+    f32 y = ((LifePositionPanel *)arg0)->unkBB0 + (f32)(((LifePositionPanel *)arg0)->unkBC0 * ListCursor_GetColumn(arg0 + 0xB44));
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifePositionPanel *)arg0)->unkB40, y, x);
 }
 
 /* Gives the new player of MLB Life the position under the cursor. */

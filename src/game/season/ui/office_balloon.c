@@ -10,6 +10,13 @@
 #include "game/roster/pitch_chart.h"
 #include "game/season/team_news.h"
 #include "game/season/ui/speech_balloon.h"
+
+/* Office Balloon: 0x3A0 bytes. */
+typedef struct OfficeBalloon {
+    u8 pad0[0xDC];
+    /* 0DC */ s32 unkDC;
+    u8 padE0[0x2C0];
+} OfficeBalloon;
 extern void *lbl_1_data_14E00C[];
 #pragma cplusplus on
 class V5A8A04 {
@@ -462,7 +469,7 @@ extern "C" void OfficeBalloon_Build(void *arg0) {
         obj->vf10(0);
         p += 4;
     }
-    *(s32 *)((u8 *)arg0 + 0xDC) = 1;
+    ((OfficeBalloon *)arg0)->unkDC = 1;
     OfficeBalloon_ResetPictures(arg0);
     ((V5A794C *)arg0)->vf3C(0);
 }
@@ -540,7 +547,7 @@ extern "C" void OfficeBalloon_StepWait(Panel_5A7490 *self) {
 void OfficeBalloon_StepRest(void) {}
 
 void OfficeBalloon_SetPictureSet(void *arg0, s32 arg1) {
-    *(s32 *)((char *)arg0 + 0xDC) = arg1;
+    ((OfficeBalloon *)arg0)->unkDC = arg1;
     OfficeBalloon_ResetPictures(arg0);
 }
 #pragma cplusplus on

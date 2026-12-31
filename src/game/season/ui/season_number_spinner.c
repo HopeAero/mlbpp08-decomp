@@ -19,6 +19,7 @@
 #include "game/arrange/home_stadium_menu.h"
 #include "game/arrange/uniform_editor.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/ui/season_number_spinner_data.h"
 #define L57B958_DEFINED
 typedef struct L57B958_Ptmf { int this_delta; int vtbl_offset; void (*func)(void *); } L57B958_Ptmf;
 typedef struct L57B958_Tbl { L57B958_Ptmf e[2]; } L57B958_Tbl;
@@ -318,7 +319,7 @@ const L57B958_Ptmf lbl_1_rodata_3A8E0_pool[2] = { { 0, -1, SeasonNumberSpinner_S
 void SeasonNumberSpinner_SetStep(void *arg0, int arg1) {
     L57B958_Tbl tbl;
     L57B958_Ptmf v;
-    M2C_FIELD(arg0, s32 *, 0x44) = arg1;
+    ((SeasonNumberSpinner *)arg0)->unk44 = arg1;
     tbl = *(L57B958_Tbl *)lbl_1_rodata_3A8E0;
     v = tbl.e[arg1];
     SeasonNumberSpinner_InstallStepMethod(arg0, &v);
@@ -335,7 +336,7 @@ void SeasonNumberSpinner_InstallStepMethod(void *__restrict arg0, L57B958_Ptmf *
 
 /* Activates the spinner so the player can change digits. */
 void SeasonNumberSpinner_StartEditing(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x44) == 0) {
+    if (((SeasonNumberSpinner *)arg0)->unk44 == 0) {
         return;
     }
     SeasonNumberSpinner_SetStep(arg0, 1);
@@ -363,22 +364,22 @@ void SeasonNumberSpinner_UpdateDigits(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     int n;
     Math_SetFourFloats(v, 1.0f, 1.0f, 0.0f, 0.5f);
-    v[1] = 0.75 + 0.25 * Math_SinOfFrame(M2C_FIELD(arg0, int *, 0xCC));
-    if (M2C_FIELD(arg0, int *, 0xC8) % 2 == 0) {
-        M2C_FIELD(arg0, int *, 0xCC)++;
+    v[1] = 0.75 + 0.25 * Math_SinOfFrame(((SeasonNumberSpinner *)arg0)->unkCC);
+    if (((SeasonNumberSpinner *)arg0)->unkC8 % 2 == 0) {
+        ((SeasonNumberSpinner *)arg0)->unkCC++;
     }
-    M2C_FIELD(arg0, int *, 0xC8)++;
-    Node_SetColor(M2C_FIELD(arg0, void **, 0xEC), v);
-    n = M2C_FIELD(arg0, int *, 0xB4) - 1 - ListCursor_GetIndex((char *)arg0 + 0x48);
+    ((SeasonNumberSpinner *)arg0)->unkC8++;
+    Node_SetColor(((SeasonNumberSpinner *)arg0)->unkEC, v);
+    n = ((SeasonNumberSpinner *)arg0)->unkB4 - 1 - ListCursor_GetIndex((char *)arg0 + 0x48);
     if (Input_IsUpPressed(0)) {
-        NumberSpinner_SetValue(arg0, SeasonNumberSpinner_StepSelectedDigit(arg0, M2C_FIELD(arg0, int *, 0xB8), n, 1));
+        NumberSpinner_SetValue(arg0, SeasonNumberSpinner_StepSelectedDigit(arg0, ((SeasonNumberSpinner *)arg0)->unkB8, n, 1));
     } else if (Input_IsDownPressed(0)) {
-        NumberSpinner_SetValue(arg0, SeasonNumberSpinner_StepSelectedDigit(arg0, M2C_FIELD(arg0, int *, 0xB8), n, 0));
+        NumberSpinner_SetValue(arg0, SeasonNumberSpinner_StepSelectedDigit(arg0, ((SeasonNumberSpinner *)arg0)->unkB8, n, 0));
     } else if (Input_IsLeftPressed(0)) {
         if (ListCursor_MoveLeft((char *)arg0 + 0x48)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
-        if (M2C_FIELD(arg0, int *, 0xE0) == 1 && ListCursor_DidWrap((char *)arg0 + 0x48)) {
+        if (((SeasonNumberSpinner *)arg0)->unkE0 == 1 && ListCursor_DidWrap((char *)arg0 + 0x48)) {
             SeasonNumberSpinner_FinishEditing(arg0, 3);
         } else {
             SeasonNumberSpinner_PlaceDigitCursor(arg0);
@@ -387,7 +388,7 @@ void SeasonNumberSpinner_UpdateDigits(void *arg0) {
         if (ListCursor_MoveRight((char *)arg0 + 0x48)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
-        if (M2C_FIELD(arg0, int *, 0xE0) == 1 && ListCursor_DidWrap((char *)arg0 + 0x48)) {
+        if (((SeasonNumberSpinner *)arg0)->unkE0 == 1 && ListCursor_DidWrap((char *)arg0 + 0x48)) {
             SeasonNumberSpinner_FinishEditing(arg0, 3);
         } else {
             SeasonNumberSpinner_PlaceDigitCursor(arg0);
@@ -496,9 +497,9 @@ extern "C" void SeasonNumberSpinner_RefreshDigitCursor(void *arg0) {
         p += 4;
     }
     (*(V578B **)((u8 *)arg0 + 0xEC))->vf10(1);
-    *(s32 *)((u8 *)arg0 + 0x44) = 1;
+    ((SeasonNumberSpinner *)arg0)->unk44 = 1;
     SeasonNumberSpinner_PlaceDigitCursor(arg0);
-    *(s32 *)((u8 *)arg0 + 0xE4) = 0;
+    ((SeasonNumberSpinner *)arg0)->unkE4 = 0;
 }
 
 #pragma cplusplus on
@@ -553,9 +554,9 @@ void NumberSpinner_SetValue(void *arg0, int arg1) {
 
 /* Sets the minimum and maximum selectable values. */
 extern "C" void SeasonNumberSpinner_SetValueRange(void *arg0, int arg1, int arg2) {
-    int v = *(int *)((u8 *)arg0 + 0xB8);
-    *(int *)((u8 *)arg0 + 0xBC) = arg1;
-    *(int *)((u8 *)arg0 + 0xC0) = arg2;
+    int v = ((SeasonNumberSpinner *)arg0)->unkB8;
+    ((SeasonNumberSpinner *)arg0)->unkBC = arg1;
+    ((SeasonNumberSpinner *)arg0)->unkC0 = arg2;
     if (v < arg2) {
         NumberSpinner_SetValue(arg0, arg2);
     } else if (v > arg1) {
@@ -585,7 +586,7 @@ void SeasonNumberSpinner_ResetDigitCursor(u8 *arg0, u8 arg1) {
 /* Sets up the cursor used to choose a digit. */
 void SeasonNumberSpinner_InitDigitCursor(u8 *arg0) {
     ((void (*)(void *))SeasonNumberSpinner_BuildNumberDisplay)(arg0);
-    ListCursor_InitLine(arg0 + 0x48, *(s32 *)(arg0 + 0xB4), 1, 0);
+    ListCursor_InitLine(arg0 + 0x48, ((SeasonNumberSpinner *)arg0)->unkB4, 1, 0);
     ListCursor_SetHorizontalMode(arg0 + 0x48, 0);
     SeasonNumberSpinner_FinishEditing(arg0, 1);
 }

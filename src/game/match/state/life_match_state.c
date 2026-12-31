@@ -37,6 +37,16 @@
 #include "game/quick_play/quick_play_screen.h"
 #include "engine/gfx/file_loader.h"
 #include "game/roster/player_code.h"
+#include "game/match/celebration_data.h"
+
+/* Life Match State: 0x3AE8 bytes. */
+typedef struct LifeMatchState {
+    u8 pad0[0x3AA8];
+    /* 3AA8 */ void *unk3AA8;
+    u8 pad3AAC[0x38];
+    /* 3AE4 */ u8 unk3AE4;
+    u8 pad3AE5[0x3];
+} LifeMatchState;
 #pragma dont_reuse_strings on
 u8 lbl_1_data_122ED0[36] = {
     0x0, 0x0, 0x0, 0x84, 0x0, 0x0, 0x2, 0x19, 0x0, 0x0, 0x8, 0x4f,
@@ -693,11 +703,11 @@ u8 *LifeMatchState_GetHudFiles(void) {
 
 /* Tells whether the team of your player has just won a title. */
 s32 LifeMatchState_HasWonTitle(u8 *arg0) {
-    arg0[0x3ae4] = 0;
+    ((LifeMatchState *)arg0)->unk3AE4 = 0;
     if ((u8 *)((MatchState *)gMatch)->unk78 == gMatch + 0x6d8) {
-        arg0[0x3ae4] = ((u8 *)((MatchState *)gMatch)->unk78)[0x884];
+        ((LifeMatchState *)arg0)->unk3AE4 = ((u8 *)((MatchState *)gMatch)->unk78)[0x884];
     }
-    if (arg0[0x3ae4] == 0) {
+    if (((LifeMatchState *)arg0)->unk3AE4 == 0) {
         return 0;
     }
     return 1;
@@ -1631,7 +1641,7 @@ void LifeMatchState_RunQuickPlay(u8 *arg0) {
 /* Opens quick play for an MLB Life match, from its beginning. */
 void LifeMatchState_OpenQuickPlay(u8 *arg0) {
     fn_1_304370();
-    *(void **)(arg0 + 0x3AA8) = fn_1_506554(2, arg0, Engine_GetRootNode(), -1);
+    ((LifeMatchState *)arg0)->unk3AA8 = fn_1_506554(2, arg0, Engine_GetRootNode(), -1);
     LifeMatchState_SetStep((s32 *)(arg0 + 0x3AAC), 2);
 }
 
@@ -1639,7 +1649,7 @@ void LifeMatchState_OpenQuickPlay(u8 *arg0) {
 void LifeMatchState_ReopenQuickPlay(u8 *arg0) {
     Fade_SetOpacity((*(const f32 *)lbl_1_rodata_25F78));
     fn_1_304370();
-    *(void **)(arg0 + 0x3AA8) = fn_1_506554(3, arg0, Engine_GetRootNode(), -1);
+    ((LifeMatchState *)arg0)->unk3AA8 = fn_1_506554(3, arg0, Engine_GetRootNode(), -1);
     LifeMatchState_SetStep((s32 *)(arg0 + 0x3AAC), 2);
 }
 
@@ -1681,14 +1691,14 @@ void LifeMatchState_RunQuickPlayLoad(void *self) {
 
 /* Starts loading the quick play screen (MLB Life). */
 void LifeMatchState_StartQuickPlayLoad(u8 *arg0) {
-    QuickPlayScreen_StartLoading(*(void **)(arg0 + 0x3AA8));
+    QuickPlayScreen_StartLoading(((LifeMatchState *)arg0)->unk3AA8);
     LoadingSign_Show(1);
     LifeMatchState_NextStep(arg0 + 0x3AAC);
 }
 
 /* Waits until the quick play screen is loaded (MLB Life). */
 void LifeMatchState_WaitQuickPlayLoad(u8 *arg0) {
-    if (fn_1_506668(*(void **)(arg0 + 0x3AA8)) != 0) {
+    if (fn_1_506668(((LifeMatchState *)arg0)->unk3AA8) != 0) {
         LoadingSign_Show(0);
         LifeMatchState_NextStep(arg0 + 0x3AAC);
     }
@@ -1703,9 +1713,9 @@ void LifeMatchState_SetLevelStep(s32 *arg0, s32 arg1, s32 arg2);
 void LifeMatchState_UpdateQuickPlay(u8 *self) {
     s32 r;
 
-    if (QuickPlay_IsScreenOver(*(void **)(self + 0x3AA8)) != 0) {
-        QuickPlayScreen_ReleaseFiles(*(void **)(self + 0x3AA8));
-        Task_Kill(*(void **)(self + 0x3AA8));
+    if (QuickPlay_IsScreenOver(((LifeMatchState *)self)->unk3AA8) != 0) {
+        QuickPlayScreen_ReleaseFiles(((LifeMatchState *)self)->unk3AA8);
+        Task_Kill(((LifeMatchState *)self)->unk3AA8);
         r = Life_IsDebutDay();
         if (LifeMatchState_HasWonTitle(self) != 0) {
             if (CommentaryTask_Get() != 0) {
@@ -1727,12 +1737,12 @@ void LifeMatchState_UpdateQuickPlay(u8 *self) {
             MatchState_SetPhase(self, 3);
             LifeMatchState_SetLevelStep((s32 *)(self + 0x3AAC), 0, 5);
         }
-    } else if (QuickPlay_WantsField(*(void **)(self + 0x3AA8)) != 0) {
-        QuickPlayScreen_ReleaseFiles(*(void **)(self + 0x3AA8));
-        Task_Kill(*(void **)(self + 0x3AA8));
+    } else if (QuickPlay_WantsField(((LifeMatchState *)self)->unk3AA8) != 0) {
+        QuickPlayScreen_ReleaseFiles(((LifeMatchState *)self)->unk3AA8);
+        Task_Kill(((LifeMatchState *)self)->unk3AA8);
         Sound_FadeOutMusic(Engine_GetSound(), 0x408);
         LifeMatchState_SetStep((s32 *)(self + 0x3AAC), 4);
-    } else if (QuickPlay_WantsScreen(*(u8 **)(self + 0x3AA8)) != 0) {
+    } else if (QuickPlay_WantsScreen((u8 *)((LifeMatchState *)self)->unk3AA8) != 0) {
         LifeMatchState_SetStep((s32 *)(self + 0x3AAC), 8);
     }
 }
@@ -1772,9 +1782,9 @@ void LifeMatchState_EnterField(u8 *arg0) {
 
 /* Closes quick play and opens the screen the user asked for (MLB Life). */
 void LifeMatchState_LeaveQuickPlay(u8 *arg0) {
-    u32 v = QuickPlay_GetAskedScreen(*(u8 **)(arg0 + 0x3AA8));
-    QuickPlayScreen_ReleaseFiles(*(void **)(arg0 + 0x3AA8));
-    Task_Kill(*(void **)(arg0 + 0x3AA8));
+    u32 v = QuickPlay_GetAskedScreen((u8 *)((LifeMatchState *)arg0)->unk3AA8);
+    QuickPlayScreen_ReleaseFiles(((LifeMatchState *)arg0)->unk3AA8);
+    Task_Kill(((LifeMatchState *)arg0)->unk3AA8);
     MatchSub_SaveBackup();
     Scene_RequestChange(Scene_GetManager(), v);
     LifeMatchState_NextStep(arg0 + 0x3AAC);
@@ -1915,7 +1925,7 @@ void LifeMatchState_WaitCelebrationFiles(u8 *arg0)
 /* Tells whether the celebration has its files. */
 s32 Celebration_IsLoaded(u8 *arg0)
 {
-    return *(s32 *)(arg0 + 0x1A10) >= 1;
+    return ((Celebration *)arg0)->unk1A10 >= 1;
 }
 void LifeMatchState_NextStep(void *arg0);
 typedef struct { f32 x; f32 y; } V306014;
@@ -1930,9 +1940,9 @@ void LifeMatchState_StartCelebration(u8 *self) {
 
     LoadingSign_Show(0);
     Ballpark_Show(Stadium_Get(), 1);
-    if ((s32)self[0x3AE4] == 2) goto k2;
-    if ((s32)self[0x3AE4] == 3) goto k3;
-    if ((s32)self[0x3AE4] == 4) goto k4;
+    if ((s32)((LifeMatchState *)self)->unk3AE4 == 2) goto k2;
+    if ((s32)((LifeMatchState *)self)->unk3AE4 == 3) goto k3;
+    if ((s32)((LifeMatchState *)self)->unk3AE4 == 4) goto k4;
     kind = 0;
     goto done;
 k2:

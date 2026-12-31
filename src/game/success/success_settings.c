@@ -33,6 +33,52 @@
 #include "engine/system/task.h"
 #include "game/edit/voice_player_menu.h"
 #include "game/screen.h"
+#include "game/edit/voice_menu_data.h"
+
+/* Success Settings: 0x1D0 bytes. */
+typedef struct SuccessSettings {
+    u8 pad0[0x38];
+    /* 038 */ s32 unk38;
+    /* 03C */ void *unk3C;
+    /* 040 */ s32 voiceMenu;
+    /* 044 */ void *unk44;
+    /* 048 */ void *unk48;
+    /* 04C */ void *unk4C;
+    u8 pad50[0x20];
+    /* 070 */ void *unk70;
+    u8 pad74[0x24];
+    /* 098 */ void *unk98;
+    u8 pad9C[0x104];
+    /* 1A0 */ s32 unk1A0;
+    /* 1A4 */ s32 unk1A4;
+    /* 1A8 */ s32 unk1A8;
+    /* 1AC */ u8 unk1AC;
+    /* 1AD */ u8 unk1AD;
+    u8 pad1AE[0x2];
+    /* 1B0 */ s32 unk1B0;
+    /* 1B4 */ s32 unk1B4;
+    u8 pad1B8[0x4];
+    /* 1BC */ s16 unk1BC;
+    /* 1BE */ s16 unk1BE;
+    /* 1C0 */ s8 unk1C0;
+    u8 pad1C1[0x3];
+    /* 1C4 */ s32 unk1C4;
+    u8 pad1C8[0x8];
+} SuccessSettings;
+
+/* Success Training: 0x64 bytes. */
+typedef struct SuccessTraining {
+    /* 00 */ void *vtable;
+    u8 pad4[0x34];
+    /* 38 */ s32 unk38;
+    u8 pad3C[0x4];
+    /* 40 */ u8 unk40;
+    /* 41 */ u8 unk41;
+    u8 pad42[0x14];
+    /* 56 */ s8 unk56;
+    /* 57 */ s8 unk57;
+    u8 pad58[0xC];
+} SuccessTraining;
 extern s16 lbl_1_bss_93F0;
 extern s16 lbl_1_bss_93EE;
 extern u8 gSuccessTrainingTable[];
@@ -694,7 +740,7 @@ void *SuccessSettings_Create(void *arg0, void *arg1) {
 #pragma dont_inline on
 /* Sets the step of the settings screen. */
 void SuccessSettings_SetStep(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1A0) = arg1;
+    ((SuccessSettings *)arg0)->unk1A0 = arg1;
 }
 #pragma dont_inline reset
 
@@ -729,17 +775,17 @@ void SuccessSettings_ForgetChild(void *arg0, void *arg1) {
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = Task_GetCaller();
-        if (p == *(void **)((u8 *)arg0 + 0x3C)) {
-            *(void **)((u8 *)arg0 + 0x3C) = 0;
+        if (p == ((SuccessSettings *)arg0)->unk3C) {
+            ((SuccessSettings *)arg0)->unk3C = 0;
         }
         if (p == *(void **)((u8 *)arg0 + 0x40)) {
             *(void **)((u8 *)arg0 + 0x40) = 0;
         }
-        if (p == *(void **)((u8 *)arg0 + 0x44)) {
-            *(void **)((u8 *)arg0 + 0x44) = 0;
+        if (p == ((SuccessSettings *)arg0)->unk44) {
+            ((SuccessSettings *)arg0)->unk44 = 0;
         }
-        if (p == *(void **)((u8 *)arg0 + 0x48)) {
-            *(void **)((u8 *)arg0 + 0x48) = 0;
+        if (p == ((SuccessSettings *)arg0)->unk48) {
+            ((SuccessSettings *)arg0)->unk48 = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -747,7 +793,7 @@ void SuccessSettings_ForgetChild(void *arg0, void *arg1) {
 
 /* Takes the settings screen through its steps. */
 void SuccessSettings_Update(void *arg0) {
-    switch (*(s32 *)((u8 *)arg0 + 0x1A0)) {
+    switch (((SuccessSettings *)arg0)->unk1A0) {
     case 0: SuccessSettings_LoadFiles(arg0); break;
     case 1: SuccessSettings_BuildWhenLoaded(arg0); break;
     case 2: SuccessSettings_WaitEntry(arg0); break;
@@ -884,7 +930,7 @@ void SuccessSettings_UpdateUse(void *arg0) {
     void SuccessSettings_FadeShade(u8 *);
     void SuccessSettings_StartOption(u8 *, s32);
     s32 result = 0;
-    switch (M2C_FIELD(arg0, s32 *, 0x1A4)) {
+    switch (((SuccessSettings *)arg0)->unk1A4) {
     case 0:
         if (SuccessSettings_ReadButtons(arg0) == 1) {
             result = 1;
@@ -918,13 +964,13 @@ void SuccessSettings_UpdateUse(void *arg0) {
 
 /* Goes into one of the options. */
 void SuccessSettings_StartOption(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x1A4) = arg1;
-    *(s32 *)(arg0 + 0x1A8) = 0;
+    ((SuccessSettings *)arg0)->unk1A4 = arg1;
+    ((SuccessSettings *)arg0)->unk1A8 = 0;
 }
 
 /* Starts taking the settings screen away. */
 void SuccessSettings_StartExit(void *arg0) {
-    *(s16 *)((u8 *)arg0 + 0x1BC) = -0x30;
+    ((SuccessSettings *)arg0)->unk1BC = -0x30;
     SuccessSettings_SetStep(arg0, 5);
 }
 
@@ -934,7 +980,7 @@ void SuccessSettings_WaitExit(void *arg0)
   if (((u32) SuccessSettings_Slide(arg0)) != 1)
   {
     fn_800224D4(arg0, 1);
-    gSuccessPhase = (((s8) ((u8 *) arg0)[0x1AC]) != 0) ? (3) : (4);
+    gSuccessPhase = (((s8) ((SuccessSettings *)arg0)->unk1AC) != 0) ? (3) : (4);
   }
 }
 
@@ -1185,7 +1231,7 @@ extern "C" void SuccessSettings_DestroyParts(void *arg0) {
 s32 SuccessSettings_Slide(u8 *arg0) {
     s32 done = 1;
     s16 *p = (s16 *)(arg0 + 0x1bc);
-    if (*(s32 *)(arg0 + 0x1a0) <= 2) {
+    if (((SuccessSettings *)arg0)->unk1A0 <= 2) {
         *p += 0x30;
         if (*p >= 0) {
             *p = 0;
@@ -1198,28 +1244,28 @@ s32 SuccessSettings_Slide(u8 *arg0) {
             done = 0;
         }
     }
-    Pane_SetPosXY(*(void **)(arg0 + 0x4c), 0.0f, (f32)*p);
+    Pane_SetPosXY(((SuccessSettings *)arg0)->unk4C, 0.0f, (f32)*p);
     return done;
 }
 
 /* Darkens or clears what is behind an option that is open. */
 void SuccessSettings_FadeShade(u8 *arg0) {
-    s8 mode = *(s8 *)(arg0 + 0x1c0);
+    s8 mode = ((SuccessSettings *)arg0)->unk1C0;
     if (mode == 0) {
         return;
     }
     {
         if (mode > 0) {
-            *(s16 *)(arg0 + 0x1be) += 0x19;
-            if (*(s16 *)(arg0 + 0x1be) >= 0xff) {
-                *(s16 *)(arg0 + 0x1be) = 0xff;
-                *(s8 *)(arg0 + 0x1c0) = 0;
+            ((SuccessSettings *)arg0)->unk1BE += 0x19;
+            if (((SuccessSettings *)arg0)->unk1BE >= 0xff) {
+                ((SuccessSettings *)arg0)->unk1BE = 0xff;
+                ((SuccessSettings *)arg0)->unk1C0 = 0;
             }
         } else {
-            *(s16 *)(arg0 + 0x1be) -= 0x19;
-            if (*(s16 *)(arg0 + 0x1be) <= 0) {
-                *(s16 *)(arg0 + 0x1be) = 0;
-                *(s8 *)(arg0 + 0x1c0) = 0;
+            ((SuccessSettings *)arg0)->unk1BE -= 0x19;
+            if (((SuccessSettings *)arg0)->unk1BE <= 0) {
+                ((SuccessSettings *)arg0)->unk1BE = 0;
+                ((SuccessSettings *)arg0)->unk1C0 = 0;
             }
         }
     }
@@ -1316,80 +1362,80 @@ s32 SuccessSettings_IsVibrationLocked(void *arg0) {
 /* Writes the help of the marked option, in a small or a big box. */
 void SuccessSettings_DrawHelp(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
-    const u16 *entries = helps47070[*(s32 *)(arg0 + 0x1B0)];
+    const u16 *entries = helps47070[((SuccessSettings *)arg0)->unk1B0];
     if (Text_CountLetters(entries) <= 0x37) {
-        arg0[0x1AD] = 0;
+        ((SuccessSettings *)arg0)->unk1AD = 0;
     } else {
-        arg0[0x1AD] = 1;
+        ((SuccessSettings *)arg0)->unk1AD = 1;
     }
     Math_ClearVec4(v);
     Layout_LoadPoint(v, 0x1088, helpPos47100[0]);
-    Button_SetPicture(*(void **)(arg0 + 0x70), 0xEF5, (void *)frames470A8[arg0[0x1AD]]);
-    Pane_SetPos(*(void **)(arg0 + 0x70), v);
+    Button_SetPicture(((SuccessSettings *)arg0)->unk70, 0xEF5, (void *)frames470A8[((SuccessSettings *)arg0)->unk1AD]);
+    Pane_SetPos(((SuccessSettings *)arg0)->unk70, v);
     v[0] += 24.0f;
     v[1] += 16.0f;
-    SuccessWindow_ShowText(*(void **)(arg0 + 0x98), (void *)entries, (s32)v[0], (s32)v[1]);
-    Pane_SetPos(*(void **)(arg0 + 0x98), v);
+    SuccessWindow_ShowText(((SuccessSettings *)arg0)->unk98, (void *)entries, (s32)v[0], (s32)v[1]);
+    Pane_SetPos(((SuccessSettings *)arg0)->unk98, v);
 }
 
 #pragma dont_inline reset
 
 /* Puts the cursor at the start. */
 void SuccessSettings_InitCursor(u8 *arg0) {
-    *(s32 *)(arg0 + 0x1B4) = 0;
+    ((SuccessSettings *)arg0)->unk1B4 = 0;
     SuccessSettings_PlaceCursor(arg0);
 }
 
 /* Moves the cursor among the buttons above and the options below. */
 void SuccessSettings_MoveCursor(u8 *arg0, s32 dir) {
-    s32 old = *(s32 *)(arg0 + 0x1B0);
+    s32 old = ((SuccessSettings *)arg0)->unk1B0;
     switch (dir) {
     case 1:
         if (old < 2) {
-            *(s32 *)(arg0 + 0x1B0) = old + 1;
+            ((SuccessSettings *)arg0)->unk1B0 = old + 1;
         } else if (old == 2) {
-            *(s32 *)(arg0 + 0x1B0) = 0;
+            ((SuccessSettings *)arg0)->unk1B0 = 0;
         }
         break;
     case 2:
         if (old == 0) {
-            *(s32 *)(arg0 + 0x1B0) = 2;
+            ((SuccessSettings *)arg0)->unk1B0 = 2;
         } else if (old <= 2) {
-            *(s32 *)(arg0 + 0x1B0) = old - 1;
+            ((SuccessSettings *)arg0)->unk1B0 = old - 1;
         }
         break;
     case 3:
         if (old <= 2) {
-            *(s32 *)(arg0 + 0x1B0) = 8;
+            ((SuccessSettings *)arg0)->unk1B0 = 8;
         } else if (old == 3) {
-            *(s32 *)(arg0 + 0x1B0) = 0;
+            ((SuccessSettings *)arg0)->unk1B0 = 0;
         } else {
-            *(s32 *)(arg0 + 0x1B0) = old - 1;
+            ((SuccessSettings *)arg0)->unk1B0 = old - 1;
         }
         break;
     case 4:
         if (old <= 2) {
-            *(s32 *)(arg0 + 0x1B0) = 3;
+            ((SuccessSettings *)arg0)->unk1B0 = 3;
         } else if (old < 8) {
-            *(s32 *)(arg0 + 0x1B0) = old + 1;
+            ((SuccessSettings *)arg0)->unk1B0 = old + 1;
         } else {
-            *(s32 *)(arg0 + 0x1B0) = 0;
+            ((SuccessSettings *)arg0)->unk1B0 = 0;
         }
         break;
     }
     SuccessSettings_PlaceCursor(arg0);
     SuccessSettings_RefreshHelp(arg0);
-    if (old != *(s32 *)(arg0 + 0x1B0)) {
+    if (old != ((SuccessSettings *)arg0)->unk1B0) {
         Sound_Post(0x1000);
     }
 }
 
 /* Places the cursor again every few frames. */
 void SuccessSettings_UpdateCursor(u8 *arg0) {
-    s32 n = *(s32 *)(arg0 + 0x1B4) + 1;
-    *(s32 *)(arg0 + 0x1B4) = n;
+    s32 n = ((SuccessSettings *)arg0)->unk1B4 + 1;
+    ((SuccessSettings *)arg0)->unk1B4 = n;
     if (n >= 9) {
-        *(s32 *)(arg0 + 0x1B4) = 0;
+        ((SuccessSettings *)arg0)->unk1B4 = 0;
         SuccessSettings_PlaceCursor(arg0);
         return;
     }
@@ -1556,14 +1602,14 @@ u32 SuccessSettings_Select(u8 * arg0_, s32 unused1) {
 
 /* Runs the question of saving and leaving. */
 s32 SuccessSettings_RunSave(u8 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x1A8) == 0) {
-        M2C_FIELD(arg0, void **, 0x44) = SuccessSettings_OpenSaveQuestion(arg0);
-        M2C_FIELD(arg0, s32 *, 0x1A8) += 1;
+    if (((SuccessSettings *)arg0)->unk1A8 == 0) {
+        ((SuccessSettings *)arg0)->unk44 = SuccessSettings_OpenSaveQuestion(arg0);
+        ((SuccessSettings *)arg0)->unk1A8 += 1;
     } else if (SuccessSettings_GetSaveQuestion() == 0) {
         if ((u32)SuccessSettings_WasSaveCancelled() == 1) {
             return -1;
         }
-        arg0[0x1AC] = 1;
+        ((SuccessSettings *)arg0)->unk1AC = 1;
         return 1;
     }
     return 0;
@@ -1599,14 +1645,14 @@ int SuccessSettings_WasSaveCancelled(void) {
 
 /* Runs the question of quitting Success. */
 s32 SuccessSettings_RunQuit(u8 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x1A8) == 0) {
-        M2C_FIELD(arg0, void **, 0x48) = SuccessSettings_OpenQuitQuestion();
-        M2C_FIELD(arg0, s32 *, 0x1A8) += 1;
+    if (((SuccessSettings *)arg0)->unk1A8 == 0) {
+        ((SuccessSettings *)arg0)->unk48 = SuccessSettings_OpenQuitQuestion();
+        ((SuccessSettings *)arg0)->unk1A8 += 1;
     } else if (SuccessSettings_GetQuitQuestion() == 0) {
         if ((u32)SuccessSettings_WasQuitCancelled() == 1) {
             return -1;
         }
-        arg0[0x1AC] = 1;
+        ((SuccessSettings *)arg0)->unk1AC = 1;
         return 1;
     }
     return 0;
@@ -1682,32 +1728,32 @@ s32 SuccessSettings_RunControls(u8 * arg0_) {
 /* Opens the choice of the player's voice and keeps the one chosen. */
 s32 SuccessSettings_RunVoice(u8 *arg0) {
     extern s32 VoiceMenu_New(void *, s32);
-    if (*(s32 *)(arg0 + 0x1A8) == 0) {
+    if (((SuccessSettings *)arg0)->unk1A8 == 0) {
         FileList_Load((void *)scenes178A8);
-        *(s32 *)(arg0 + 0x1A8) += 1;
-    } else if (*(s32 *)(arg0 + 0x1A8) == 1) {
+        ((SuccessSettings *)arg0)->unk1A8 += 1;
+    } else if (((SuccessSettings *)arg0)->unk1A8 == 1) {
         if (FileList_IsLoaded((void *)scenes178A8) == 0) {
             return 0;
         }
-        *(s32 *)(arg0 + 0x40) = VoiceMenu_New(arg0, *(s32 *)(arg0 + 0x38));
-        VoiceMenu_OpenWithDefault((void *)(*(s32 *)(arg0 + 0x40)), *(s32 *)(arg0 + 0x1C4), *(s32 *)(arg0 + 0x1C4));
-        *(s8 *)(arg0 + 0x1C0) = 1;
-        *(s32 *)(arg0 + 0x1A8) += 1;
-    } else if (*(s32 *)(arg0 + 0x1A8) == 2) {
-        *(s32 *)(arg0 + 0x1A8) += 1;
-    } else if (*(s32 *)(arg0 + 0x1A8) == 3) {
-        if (((s32 (*)(s32))VoiceMenu_IsOpen)(*(s32 *)(arg0 + 0x40)) == 0) {
-            *(s32 *)(arg0 + 0x1C4) = VoiceMenu_GetVoice((void *)(*(s32 *)(arg0 + 0x40)));
-            Player_SetVoiceKey(lbl_1_bss_BA58, *(s32 *)(arg0 + 0x1C4));
-            if (*(s32 *)(arg0 + 0x40) != 0) {
-                Task_Kill((void *)(*(s32 *)(arg0 + 0x40)));
-                *(s32 *)(arg0 + 0x40) = 0;
+        ((SuccessSettings *)arg0)->voiceMenu = VoiceMenu_New(arg0, ((SuccessSettings *)arg0)->unk38);
+        VoiceMenu_OpenWithDefault((void *)(((SuccessSettings *)arg0)->voiceMenu), ((SuccessSettings *)arg0)->unk1C4, ((SuccessSettings *)arg0)->unk1C4);
+        ((SuccessSettings *)arg0)->unk1C0 = 1;
+        ((SuccessSettings *)arg0)->unk1A8 += 1;
+    } else if (((SuccessSettings *)arg0)->unk1A8 == 2) {
+        ((SuccessSettings *)arg0)->unk1A8 += 1;
+    } else if (((SuccessSettings *)arg0)->unk1A8 == 3) {
+        if (((s32 (*)(s32))VoiceMenu_IsOpen)(((SuccessSettings *)arg0)->voiceMenu) == 0) {
+            ((SuccessSettings *)arg0)->unk1C4 = VoiceMenu_GetVoice((void *)(((SuccessSettings *)arg0)->voiceMenu));
+            Player_SetVoiceKey(lbl_1_bss_BA58, ((SuccessSettings *)arg0)->unk1C4);
+            if (((SuccessSettings *)arg0)->voiceMenu != 0) {
+                Task_Kill((void *)(((SuccessSettings *)arg0)->voiceMenu));
+                ((SuccessSettings *)arg0)->voiceMenu = 0;
             }
             SuccessSettings_RefreshHelp(arg0);
             SuccessSettings_DrawValues(arg0);
-            *(s8 *)(arg0 + 0x1C0) = -1;
+            ((SuccessSettings *)arg0)->unk1C0 = -1;
             FileList_Release((void *)scenes178A8);
-            *(s32 *)(arg0 + 0x1A8) += 1;
+            ((SuccessSettings *)arg0)->unk1A8 += 1;
         }
     } else {
         return 1;
@@ -1717,7 +1763,7 @@ s32 SuccessSettings_RunVoice(u8 *arg0) {
 
 /* Tells whether the voice menu is still open. */
 u8 VoiceMenu_IsOpen(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x50);
+    return ((VoiceMenu *)arg0)->unk50;
 }
 
 /* Tells which controller picture to show. */
@@ -1775,10 +1821,10 @@ void* SuccessTraining_Get(void) { return gSuccessTraining[0]; }
 /* Sets up a training session. */
 void *SuccessTraining_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x0) = lbl_1_data_471B0;
-    M2C_FIELD(arg0, u8 *, 0x40) = 0;
-    M2C_FIELD(arg0, u8 *, 0x41) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    ((SuccessTraining *)arg0)->vtable = lbl_1_data_471B0;
+    ((SuccessTraining *)arg0)->unk40 = 0;
+    ((SuccessTraining *)arg0)->unk41 = 0;
+    ((SuccessTraining *)arg0)->unk38 = 0;
     return arg0;
 }
 
@@ -1836,9 +1882,9 @@ u32 SuccessTraining_Play(void *arg0) {
 
 /* Closes the window of the points. */
 void SuccessTraining_Release(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
-        Task_Kill((void *)M2C_FIELD(arg0, s32 *, 0x38));
-        M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    if (((SuccessTraining *)arg0)->unk38 != 0) {
+        Task_Kill((void *)((SuccessTraining *)arg0)->unk38);
+        ((SuccessTraining *)arg0)->unk38 = 0;
     }
     gSuccessTraining[0] = 0;
 }
@@ -1880,7 +1926,7 @@ extern "C" void SuccessTraining_StartScene(u8 *arg0) {
     if (q1C9638::lbl_1_bss_BA58.unk2A1D != 0) {
         lbl_1_bss_93EE |= 2;
     }
-    if (*(s8 *)(arg0 + 0x56) != 0) {
+    if (((SuccessTraining *)arg0)->unk56 != 0) {
         lbl_1_bss_93EE |= 4;
     }
     if (q1C9638::lbl_1_bss_BA58.used[q1C9638::lbl_1_bss_BA58.no] != 0) {
@@ -1902,10 +1948,10 @@ extern "C" void SuccessTraining_StartScene(u8 *arg0) {
             lbl_1_bss_93EE |= 0x40;
         }
     }
-    lbl_1_bss_93F0 = *(s8 *)(arg0 + 0x57);
+    lbl_1_bss_93F0 = ((SuccessTraining *)arg0)->unk57;
     q1C9638::lbl_1_bss_BA58.unk107 = 1;
     SuccessStage_PlayEvent(SuccessStage_Get(), (void *)0x381);
-    arg0[0x41] = 1;
+    ((SuccessTraining *)arg0)->unk41 = 1;
 }
 #pragma cplusplus reset
 #pragma opt_propagation reset

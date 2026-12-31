@@ -25,6 +25,23 @@
 #include "game/quick_play/quick_play_screen.h"
 #include "engine/gfx/file_loader.h"
 #include "game/roster/player_code.h"
+
+/* Success Match State: 0x3AFC bytes. */
+typedef struct SuccessMatchState {
+    u8 pad0[0x65];
+    /* 0065 */ u8 unk65;
+    /* 0066 */ u8 unk66;
+    u8 pad67[0x3A41];
+    /* 3AA8 */ void *unk3AA8;
+    /* 3AAC */ void *unk3AAC;
+    /* 3AB0 */ void *unk3AB0;
+    /* 3AB4 */ void *unk3AB4;
+    /* 3AB8 */ void *unk3AB8;
+    /* 3ABC */ u8 unk3ABC;
+    u8 pad3ABD[0x3];
+    /* 3AC0 */ s32 unk3AC0;
+    u8 pad3AC4[0x38];
+} SuccessMatchState;
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
 
@@ -880,20 +897,20 @@ s32 SuccessMatchState_Init(u8 *arg0) {
     if (p != 0) {
         p = Node_Init(p);
     }
-    *(void **)(arg0 + 0x3AB8) = p;
-    ((void (*)(void *, void *))Screen_AttachNode)(*(void **)(arg0 + 0x3AB8), Engine_GetRootNode());
+    ((SuccessMatchState *)arg0)->unk3AB8 = p;
+    ((void (*)(void *, void *))Screen_AttachNode)(((SuccessMatchState *)arg0)->unk3AB8, Engine_GetRootNode());
     p = Memory_New(0x40);
     if (p != 0) {
         p = Node_Init(p);
     }
-    *(void **)(arg0 + 0x3AB4) = p;
-    ((void (*)(void *, void *))Screen_AttachNode)(*(void **)(arg0 + 0x3AB4), Engine_GetRootNode());
+    ((SuccessMatchState *)arg0)->unk3AB4 = p;
+    ((void (*)(void *, void *))Screen_AttachNode)(((SuccessMatchState *)arg0)->unk3AB4, Engine_GetRootNode());
     p = Memory_New(0x40);
     if (p != 0) {
         p = Node_Init(p);
     }
-    *(void **)(arg0 + 0x3AB0) = p;
-    ((void (*)(void *, void *))Screen_AttachNode)(*(void **)(arg0 + 0x3AB0), Engine_GetRootNode());
+    ((SuccessMatchState *)arg0)->unk3AB0 = p;
+    ((void (*)(void *, void *))Screen_AttachNode)(((SuccessMatchState *)arg0)->unk3AB0, Engine_GetRootNode());
     MatchState_Init(arg0);
     gMatch[0x20000 - 0x5F50] = 1;
     return 1;
@@ -936,8 +953,8 @@ void SuccessMatchState_RunStates(void *arg0) {
         lbl_1_data_1242B0[3].v = lbl_1_data_124314;
         lbl_1_bss_11FB8 = 1;
     }
-    ((u8 *)arg0)[0x65] = 0;
-    ((u8 *)arg0)[0x66] = 0;
+    ((SuccessMatchState *)arg0)->unk65 = 0;
+    ((SuccessMatchState *)arg0)->unk66 = 0;
     SuccessMatchState_RunLevel((u8 *)arg0 + 0x3AC4, lbl_1_data_1242B0, 4);
 }
 #pragma pop
@@ -1089,7 +1106,7 @@ void SuccessMatchState_RunField(u8 *arg0) {
         lbl_1_data_1243E0[5].v = lbl_1_data_12447C;
         lbl_1_bss_11FBA = 1;
     }
-    arg0[0x65] = 1;
+    ((SuccessMatchState *)arg0)->unk65 = 1;
     SuccessMatchState_RunLevel(arg0 + 0x3AC4, lbl_1_data_1243E0, 6);
 }
 #pragma pop
@@ -1809,7 +1826,7 @@ void SuccessMatchState_RunQuickPlay(u8 *arg0) {
         lbl_1_data_1248E0[11].v = lbl_1_data_124A24;
         lbl_1_bss_11FBF = 1;
     }
-    arg0[0x66] = 1;
+    ((SuccessMatchState *)arg0)->unk66 = 1;
     SuccessMatchState_RunLevel(arg0 + 0x3AC4, lbl_1_data_1248E0, 12);
 }
 #pragma pop
@@ -1817,8 +1834,8 @@ void SuccessMatchState_RunQuickPlay(u8 *arg0) {
 /* Opens quick play for a Success match, from its beginning. */
 void SuccessMatchState_OpenQuickPlay(u8 *arg0) {
     extern void SuccessMatchState_SetStep(void *, s32);
-    *(void **)(arg0 + 0x3AA8) = fn_1_506554(2, arg0, *(void **)(arg0 + 0x3AB4), -1);
-    arg0[0x3ABC] = 0;
+    ((SuccessMatchState *)arg0)->unk3AA8 = fn_1_506554(2, arg0, ((SuccessMatchState *)arg0)->unk3AB4, -1);
+    ((SuccessMatchState *)arg0)->unk3ABC = 0;
     SuccessMatchState_SetStep(arg0 + 0x3AC4, 2);
 }
 
@@ -1827,8 +1844,8 @@ void SuccessMatchState_ReopenQuickPlay(u8 *arg0) {
     extern void SuccessMatchState_SetStep(void *, s32);
     extern const f32 lbl_1_rodata_25FAC;
     Fade_SetOpacity(0.0f);
-    *(void **)(arg0 + 0x3AA8) = fn_1_506554(3, arg0, *(void **)(arg0 + 0x3AB4), -1);
-    arg0[0x3ABC] = 1;
+    ((SuccessMatchState *)arg0)->unk3AA8 = fn_1_506554(3, arg0, ((SuccessMatchState *)arg0)->unk3AB4, -1);
+    ((SuccessMatchState *)arg0)->unk3ABC = 1;
     SuccessMatchState_SetStep(arg0 + 0x3AC4, 2);
 }
 
@@ -1874,7 +1891,7 @@ void SuccessMatchState_RunQuickPlayLoad(u8 *arg0) {
 
 /* Starts loading the quick play screen (Success). */
 void SuccessMatchState_StartQuickPlayLoad(u8 *arg0) {
-    QuickPlayScreen_StartLoading(*(void **)(arg0 + 0x3AA8));
+    QuickPlayScreen_StartLoading(((SuccessMatchState *)arg0)->unk3AA8);
     Sound_FadeOutMusic(Engine_GetSound(), 0x408);
     LoadingSign_Show(1);
     SuccessMatchState_NextStep(arg0 + 0x3AC4);
@@ -1882,7 +1899,7 @@ void SuccessMatchState_StartQuickPlayLoad(u8 *arg0) {
 
 /* Waits until the quick play screen is loaded (Success). */
 void SuccessMatchState_WaitQuickPlayLoad(u8 *arg0) {
-    if (fn_1_506668(*(void **)(arg0 + 0x3AA8))) {
+    if (fn_1_506668(((SuccessMatchState *)arg0)->unk3AA8)) {
         SuccessMatchState_NextStep(arg0 + 0x3AC4);
     }
 }
@@ -1953,7 +1970,7 @@ void SuccessMatchState_OpenVersus(u8 *arg0) {
     b = SuccessMatch_GetOwnTeam();
     c = SuccessMatch_GetRival();
     d = SuccessMatch_GetOccasion();
-    *(void **)(arg0 + 0x3AAC) = SuccessVersus_Open(arg0, *(s32 *)(arg0 + 0x3AB8), *(s32 *)(arg0 + 0x3AB0), 1, d, c, b, a);
+    ((SuccessMatchState *)arg0)->unk3AAC = SuccessVersus_Open(arg0, *(s32 *)(arg0 + 0x3AB8), *(s32 *)(arg0 + 0x3AB0), 1, d, c, b, a);
     SuccessMatchState_NextStep(arg0 + 0x3AC4);
 }
 
@@ -2049,7 +2066,7 @@ void SuccessMatchState_RunQuickPlayGame(u8 *arg0) {
 /* Starts quick play in Success with its music. */
 void SuccessMatchState_StartQuickPlayGame(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
-    QuickPlayScreen_StartBuilding(*(void **)(arg0 + 0x3AA8));
+    QuickPlayScreen_StartBuilding(((SuccessMatchState *)arg0)->unk3AA8);
     Sound_PlayMusic(Engine_GetSound(), 0x3C3B, 0);
     SuccessMatchState_NextStep(arg0 + 0x3AC4);
 }
@@ -2058,11 +2075,11 @@ void SuccessMatchState_StartQuickPlayGame(u8 *arg0) {
 void SuccessMatchState_UpdateQuickPlay(u8 *arg0) {
     extern void SuccessMatchState_SetStep(void *, s32);
     extern void SuccessMatchState_NextStep(void *);
-    if (QuickPlay_IsScreenOver(*(void **)(arg0 + 0x3AA8)) != 0) {
+    if (QuickPlay_IsScreenOver(((SuccessMatchState *)arg0)->unk3AA8) != 0) {
         SuccessMatchState_NextStep(arg0 + 0x3AC4);
-    } else if (QuickPlay_WantsField(*(void **)(arg0 + 0x3AA8)) != 0) {
+    } else if (QuickPlay_WantsField(((SuccessMatchState *)arg0)->unk3AA8) != 0) {
         SuccessMatchState_SetStep(arg0 + 0x3AC4, 6);
-    } else if (QuickPlay_WantsScreen(*(void **)(arg0 + 0x3AA8)) != 0) {
+    } else if (QuickPlay_WantsScreen(((SuccessMatchState *)arg0)->unk3AA8) != 0) {
         SuccessMatchState_SetStep(arg0 + 0x3AC4, 9);
     }
 }
@@ -2086,21 +2103,21 @@ void SuccessMatchState_FadeOutQuickPlay(u8 *arg0) {
 /* Closes the versus screen and quick play and ends the match. */
 void SuccessMatchState_FinishQuickPlay(u8 *arg0) {
     if (Fade_IsRunning() == 0) {
-        if (*(void **)(arg0 + 0x3AAC) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x3AAC));
-            *(void **)(arg0 + 0x3AAC) = 0;
+        if (((SuccessMatchState *)arg0)->unk3AAC != 0) {
+            Task_Kill(((SuccessMatchState *)arg0)->unk3AAC);
+            ((SuccessMatchState *)arg0)->unk3AAC = 0;
         }
-        if (*(void **)(arg0 + 0x3AA8) != 0) {
-            QuickPlayScreen_ReleaseFiles(*(void **)(arg0 + 0x3AA8));
+        if (((SuccessMatchState *)arg0)->unk3AA8 != 0) {
+            QuickPlayScreen_ReleaseFiles(((SuccessMatchState *)arg0)->unk3AA8);
         }
-        if (*(void **)(arg0 + 0x3AA8) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x3AA8));
-            *(void **)(arg0 + 0x3AA8) = 0;
+        if (((SuccessMatchState *)arg0)->unk3AA8 != 0) {
+            Task_Kill(((SuccessMatchState *)arg0)->unk3AA8);
+            ((SuccessMatchState *)arg0)->unk3AA8 = 0;
         }
         MatchState_SetPhase(arg0, 3);
         SuccessMatchState_SetLevelStep((s32 *)(arg0 + 0x3AC4), 0, 3);
     } else {
-        *(s32 *)(arg0 + 0x3AC0) -= 1;
+        ((SuccessMatchState *)arg0)->unk3AC0 -= 1;
     }
 }
 
@@ -2135,16 +2152,16 @@ void SuccessMatchState_WaitSituation(u8 *arg0) {
 /* Closes the versus screen and quick play to go to the field. */
 void SuccessMatchState_CloseSituation(u8 *arg0) {
     if (Fade_IsRunning() == 0) {
-        if (*(void **)(arg0 + 0x3AAC) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x3AAC));
-            *(void **)(arg0 + 0x3AAC) = 0;
+        if (((SuccessMatchState *)arg0)->unk3AAC != 0) {
+            Task_Kill(((SuccessMatchState *)arg0)->unk3AAC);
+            ((SuccessMatchState *)arg0)->unk3AAC = 0;
         }
-        if (*(void **)(arg0 + 0x3AA8) != 0) {
-            QuickPlayScreen_ReleaseFiles(*(void **)(arg0 + 0x3AA8));
+        if (((SuccessMatchState *)arg0)->unk3AA8 != 0) {
+            QuickPlayScreen_ReleaseFiles(((SuccessMatchState *)arg0)->unk3AA8);
         }
-        if (*(void **)(arg0 + 0x3AA8) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x3AA8));
-            *(void **)(arg0 + 0x3AA8) = 0;
+        if (((SuccessMatchState *)arg0)->unk3AA8 != 0) {
+            Task_Kill(((SuccessMatchState *)arg0)->unk3AA8);
+            ((SuccessMatchState *)arg0)->unk3AA8 = 0;
         }
         SuccessMatchState_SetLevelStep((s32 *)(arg0 + 0x3AC4), 1, 5);
     }
@@ -2178,9 +2195,9 @@ void SuccessMatchState_EnterField(u8 *arg0) {
 
 /* Closes quick play and opens the screen the user asked for (Success). */
 void SuccessMatchState_LeaveQuickPlay(u8 *arg0) {
-    u32 v = QuickPlay_GetAskedScreen(*(u8 **)(arg0 + 0x3AA8));
-    QuickPlayScreen_ReleaseFiles(*(void **)(arg0 + 0x3AA8));
-    Task_Kill(*(void **)(arg0 + 0x3AA8));
+    u32 v = QuickPlay_GetAskedScreen((u8 *)((SuccessMatchState *)arg0)->unk3AA8);
+    QuickPlayScreen_ReleaseFiles(((SuccessMatchState *)arg0)->unk3AA8);
+    Task_Kill(((SuccessMatchState *)arg0)->unk3AA8);
     Scene_RequestChange(Scene_GetManager(), v);
     SuccessMatchState_NextStep(arg0 + 0x3AC4);
 }

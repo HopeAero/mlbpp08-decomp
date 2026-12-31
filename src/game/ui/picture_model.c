@@ -18,6 +18,29 @@
 #include "game/ui/panel.h"
 #include "engine/gfx/texture_scroll.h"
 #include "engine/model/model_node.h"
+
+/* Picture Model: 0x2A0 bytes. */
+typedef struct PictureModel {
+    u8 pad0[0xF0];
+    /* 0F0 */ s32 unkF0;
+    /* 0F4 */ void *unkF4;
+    /* 0F8 */ void *unkF8;
+    /* 0FC */ u16 unkFC;
+    /* 0FE */ u16 unkFE;
+    /* 100 */ u16 unk100;
+    u8 pad102[0x2];
+    /* 104 */ void *tex;
+    /* 108 */ void *ent;
+    /* 10C */ void *unk10C;
+    u8 pad110[0x18];
+    /* 128 */ void *textureTable;
+    u8 pad12C[0x114];
+    /* 240 */ void *renderState;
+    u8 pad244[0x4C];
+    /* 290 */ f32 unk290;
+    /* 294 */ f32 unk294;
+    u8 pad298[0x8];
+} PictureModel;
 extern void *lbl_1_data_3F4D0[];
 
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
@@ -524,22 +547,22 @@ extern "C" void PictureModel_Build(void *self_)
     s32 n1;
     s32 n2;
     if (((S19E748 *)self_)->a) {
-        ((S19E748 *)self_)->xFC = ((S19E748 *)self_)->a->x16;
-        ((S19E748 *)self_)->xFE = ((S19E748 *)self_)->a->t1C->n;
-        ((S19E748 *)self_)->x100 = ((S19E748 *)self_)->a->t20->n;
+        ((PictureModel *)self_)->unkFC = ((S19E748 *)self_)->a->x16;
+        ((PictureModel *)self_)->unkFE = ((S19E748 *)self_)->a->t1C->n;
+        ((PictureModel *)self_)->unk100 = ((S19E748 *)self_)->a->t20->n;
     } else if (((S19E748 *)self_)->b) {
         for (i = 0; i < ((S19E748 *)self_)->b->n; i++) {
-            ((S19E748 *)self_)->xFC += ((S19E748 *)self_)->b->list[i]->x16;
-            ((S19E748 *)self_)->xFE = ((S19E748 *)self_)->xFE + ((S19E748 *)self_)->b->list[i]->t1C->n;
-            ((S19E748 *)self_)->x100 = ((S19E748 *)self_)->x100 + ((S19E748 *)self_)->b->list[i]->t20->n;
+            ((PictureModel *)self_)->unkFC += ((S19E748 *)self_)->b->list[i]->x16;
+            ((PictureModel *)self_)->unkFE = ((PictureModel *)self_)->unkFE + ((S19E748 *)self_)->b->list[i]->t1C->n;
+            ((PictureModel *)self_)->unk100 = ((PictureModel *)self_)->unk100 + ((S19E748 *)self_)->b->list[i]->t20->n;
         }
     } else {
         return;
     }
-    ((S19E748 *)self_)->p108 = (Slot19E748 *)Memory_NewArrayInHeap((((S19E748 *)self_)->xFE + 1) * 8, 1);
-    ((S19E748 *)self_)->p10C = (Slot19E748 *)Memory_NewArrayInHeap((((S19E748 *)self_)->x100 + 1) * 8, 1);
-    memset(((S19E748 *)self_)->p108, 0, (((S19E748 *)self_)->xFE + 1) * 8);
-    memset(((S19E748 *)self_)->p10C, 0, (((S19E748 *)self_)->x100 + 1) * 8);
+    ((S19E748 *)self_)->p108 = (Slot19E748 *)Memory_NewArrayInHeap((((PictureModel *)self_)->unkFE + 1) * 8, 1);
+    ((S19E748 *)self_)->p10C = (Slot19E748 *)Memory_NewArrayInHeap((((PictureModel *)self_)->unk100 + 1) * 8, 1);
+    memset(((S19E748 *)self_)->p108, 0, (((PictureModel *)self_)->unkFE + 1) * 8);
+    memset(((S19E748 *)self_)->p10C, 0, (((PictureModel *)self_)->unk100 + 1) * 8);
     if (((S19E748 *)self_)->a) {
         objs = ((S19E748 *)self_)->a->t1C;
         for (i = 0; (u32)i < objs->n; i++) {
@@ -565,10 +588,10 @@ n2++;
             }
         }
     }
-    ((S19E748 *)self_)->x128 = TextureTable_Create(((S19E748 *)self_)->xFE);
-    TextureTable_SetTextures(((S19E748 *)self_)->x128, ((S19E748 *)self_)->p108);
-    TextureTable_SetPalettes(((S19E748 *)self_)->x128, ((S19E748 *)self_)->p10C);
-    PieceMesh_SetPieceCount(((S19E748 *)self_)->o110, ((S19E748 *)self_)->xFC);
+    ((PictureModel *)self_)->textureTable = TextureTable_Create(((PictureModel *)self_)->unkFE);
+    TextureTable_SetTextures(((PictureModel *)self_)->textureTable, ((S19E748 *)self_)->p108);
+    TextureTable_SetPalettes(((PictureModel *)self_)->textureTable, ((S19E748 *)self_)->p10C);
+    PieceMesh_SetPieceCount(((S19E748 *)self_)->o110, ((PictureModel *)self_)->unkFC);
     Screen_AttachNode(((S19E748 *)self_)->o130, self_);
     Node3D_SetIgnoreParent(((S19E748 *)self_)->o130, 0);
     {
@@ -576,9 +599,9 @@ n2++;
         Node3D_SetPosition(((S19E748 *)self_)->o130, origin.set(0.0f, 0.0f, 0.0f, 1.0f));
     }
     ModelNode_SetShader(((S19E748 *)self_)->o130, ((S19E748 *)self_)->o110);
-    ModelNode_SetTextureSet(((S19E748 *)self_)->o130, ((S19E748 *)self_)->x128);
-    ((S19E748 *)self_)->tex = (void **)Memory_NewArrayInHeap(((S19E748 *)self_)->xFC * 4, 1);
-    for (i = 0; i < ((S19E748 *)self_)->xFC; i++) {
+    ModelNode_SetTextureSet(((S19E748 *)self_)->o130, ((PictureModel *)self_)->textureTable);
+    ((S19E748 *)self_)->tex = (void **)Memory_NewArrayInHeap(((PictureModel *)self_)->unkFC * 4, 1);
+    for (i = 0; i < ((PictureModel *)self_)->unkFC; i++) {
         ((S19E748 *)self_)->tex[i] = Memory_NewArrayInHeap(0x100, 1);
         memset(((S19E748 *)self_)->tex[i], 0, 0x100);
     }
@@ -605,7 +628,7 @@ n2++;
             ofs += ((S19E748 *)self_)->b->list[i]->t1C->n;
         }
     }
-    for (i = 0; i < ((S19E748 *)self_)->xFC; i++) {
+    for (i = 0; i < ((PictureModel *)self_)->unkFC; i++) {
         void *obj = (void *)PieceMesh_GetPiece(((S19E748 *)self_)->o110, i);
         MeshPiece_AddVertex(obj, ((S19E748 *)self_)->tex[i]);
         MeshPiece_AddVertex(obj, (u8 *)((S19E748 *)self_)->tex[i] + 0x40);
@@ -615,14 +638,14 @@ n2++;
     }
     Node3D_SetChanged(((S19E748 *)self_)->o130, 0);
     ((V19E748 *)((S19E748 *)self_)->o130)->vf10(1);
-    ((S19E748 *)self_)->x240 = RenderState_Create();
-    RenderState_SetDepthWrite(((S19E748 *)self_)->x240, 0);
-    RenderState_SetDepthCompare(((S19E748 *)self_)->x240, 1);
-    RenderState_SetDepthTest(((S19E748 *)self_)->x240, 0);
-    RenderState_SetLighting(((S19E748 *)self_)->x240, 0);
-    RenderState_SetBlend(((S19E748 *)self_)->x240, 1);
-    ModelNode_SetRenderState(((S19E748 *)self_)->o130, ((S19E748 *)self_)->x240);
-    Node3D_SetScale(self_, &Vec4_19E748(((S19E748 *)self_)->x290, ((S19E748 *)self_)->x294, 1.0f, 1.0f));
+    ((PictureModel *)self_)->renderState = RenderState_Create();
+    RenderState_SetDepthWrite(((PictureModel *)self_)->renderState, 0);
+    RenderState_SetDepthCompare(((PictureModel *)self_)->renderState, 1);
+    RenderState_SetDepthTest(((PictureModel *)self_)->renderState, 0);
+    RenderState_SetLighting(((PictureModel *)self_)->renderState, 0);
+    RenderState_SetBlend(((PictureModel *)self_)->renderState, 1);
+    ModelNode_SetRenderState(((S19E748 *)self_)->o130, ((PictureModel *)self_)->renderState);
+    Node3D_SetScale(self_, &Vec4_19E748(((PictureModel *)self_)->unk290, ((PictureModel *)self_)->unk294, 1.0f, 1.0f));
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -655,8 +678,8 @@ void PictureModel_BuildPiece(void *self, void *tex, void *vtx, void *spr, void *
     MeshPiece_SetTexture(tex, ((Spr19EDE0 *)spr)->page);
     MeshPiece_AllocVertices(tex, 0, 4);
     MeshPiece_Reset(tex);
-    scaleX = ((Obj19EDE0 *)self)->xf0 == 0 ? 1.25f : 1.0f;
-    scaleY = ((Obj19EDE0 *)self)->xf0 == 0 ? 1.07f : 1.0f;
+    scaleX = ((PictureModel *)self)->unkF0 == 0 ? 1.25f : 1.0f;
+    scaleY = ((PictureModel *)self)->unkF0 == 0 ? 1.07f : 1.0f;
     x0 = scaleX * ((f32)((Spr19EDE0 *)spr)->x0 - 256.0f + x);
     y0 = scaleY * (224.0f + (f32)(((Spr19EDE0 *)spr)->y0 - ((Spr19EDE0 *)spr)->y1) - y);
     x1 = w / 100.0f * (scaleX * ((f32)((Spr19EDE0 *)spr)->x1 - 256.0f + x));

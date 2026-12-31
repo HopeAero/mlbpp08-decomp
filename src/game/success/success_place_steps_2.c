@@ -15,6 +15,7 @@
 #include "game/match/hud/formation_menu.h"
 #include "game/save/save_port.h"
 #include "game/system/popup.h"
+#include "game/success/success_place_menu_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -400,16 +401,16 @@ extern "C" void *SuccessPlaceMenu_Create(void *arg0) {
     extern void *lbl_1_data_5A4D0[];
     extern void SuccessPlaceMenu_Init(void *);
     SuccessWindow_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_5A4D0);
-    M2C_FIELD(arg0, void **, 0x5C) = SuccessStage_Get();
+    ((SuccessPlaceMenu *)arg0)->vtable = ((u8 *)lbl_1_data_5A4D0);
+    ((SuccessPlaceMenu *)arg0)->unk5C = SuccessStage_Get();
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    M2C_FIELD(arg0, u8 *, 0x1CC) = 0;
-    M2C_FIELD(arg0, u8 *, 0x1E4) = 0;
-    M2C_FIELD(arg0, u8 *, 0x1BC) = 0;
+    ((SuccessPlaceMenu *)arg0)->unk1CC = 0;
+    ((SuccessPlaceMenu *)arg0)->unk1E4 = 0;
+    ((SuccessPlaceMenu *)arg0)->unk1BC = 0;
     M2C_FIELD(arg0, u8 *, 0x1BD) = 0;
-    M2C_FIELD(arg0, u8 *, 0x1BE) = 1;
+    ((SuccessPlaceMenu *)arg0)->unk1BE = 1;
     SuccessPlaceMenu_Init(arg0);
-    SuccessMap_Show(M2C_FIELD(arg0, void **, 0x5C), 1);
+    SuccessMap_Show(((SuccessPlaceMenu *)arg0)->unk5C, 1);
     ((V21558C *)arg0)->vf1C(1);
     return arg0;
 }
@@ -419,8 +420,8 @@ extern "C" void *SuccessPlaceMenu_Create(void *arg0) {
 void SuccessPlaceMenu_ForgetChild(void *arg0, void *arg1) {
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (((void *(*)(void))Task_GetCaller)() == M2C_FIELD(arg0, void **, 0x60)) {
-            M2C_FIELD(arg0, void **, 0x60) = 0;
+        if (((void *(*)(void))Task_GetCaller)() == ((SuccessPlaceMenu *)arg0)->unk60) {
+            ((SuccessPlaceMenu *)arg0)->unk60 = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -429,7 +430,7 @@ void SuccessPlaceMenu_ForgetChild(void *arg0, void *arg1) {
 #pragma cplusplus on
 /* Runs the menu of places through its steps. */
 extern "C" void SuccessPlaceMenu_Update(void *arg0) {
-    switch (*(s8 *)((u8 *)arg0 + 0x35)) {
+    switch (((SuccessPlaceMenu *)arg0)->unk35) {
     case 1:
         if ((u32)SuccessPlaceMenu_StartEntry(arg0) == 1) ((V2156E8 *)arg0)->vf1C(3);
         break;
@@ -450,11 +451,11 @@ extern "C" void SuccessPlaceMenu_Update(void *arg0) {
 /* Builds the menu of places a frame after it opens. */
 extern "C" s32 SuccessPlaceMenu_StartEntry(void *arg0) {
     extern void SuccessPlaceMenu_Build(void *);
-    if ((s8)M2C_FIELD(arg0, u8 *, 0x1CC) == 0) {
-        M2C_FIELD(arg0, u8 *, 0x1CC) = M2C_FIELD(arg0, u8 *, 0x1CC) + 1;
+    if ((s8)((SuccessPlaceMenu *)arg0)->unk1CC == 0) {
+        ((SuccessPlaceMenu *)arg0)->unk1CC = ((SuccessPlaceMenu *)arg0)->unk1CC + 1;
     } else {
         SuccessPlaceMenu_Build(arg0);
-        M2C_FIELD(arg0, u8 *, 0x1CC) = 0;
+        ((SuccessPlaceMenu *)arg0)->unk1CC = 0;
         return 1;
     }
     return 0;
@@ -469,7 +470,7 @@ extern "C" s32 SuccessPlaceMenu_UpdateUse(void *arg0) {
     u8 *bytes = (u8 *)arg0;
 
     if ((s8)bytes[0x1CC] == 0) {
-        M2C_FIELD(arg0, s16 *, 0x1CE) = 0;
+        ((SuccessPlaceMenu *)arg0)->unk1CE = 0;
         SuccessPlaceMenu_Fill(arg0);
         bytes[0x40] = 0;
         SuccessPlaceMenu_ShowSelected((struct Obj215A88 *)arg0);
@@ -478,9 +479,9 @@ extern "C" s32 SuccessPlaceMenu_UpdateUse(void *arg0) {
         s32 res = SuccessPlaceMenu_ReadButtons(arg0);
         if (res != 0) {
             lbl_1_bss_93F0 = (s8)bytes[0x40];
-            lbl_1_bss_93F2 = M2C_FIELD(arg0, s16 *, 0x1CE);
-            M2C_FIELD(arg0, s8 *, 0x1D1) = -1;
-            SuccessMap_HideAtExit(M2C_FIELD(arg0, void **, 0x5C), 1);
+            lbl_1_bss_93F2 = ((SuccessPlaceMenu *)arg0)->unk1CE;
+            ((SuccessPlaceMenu *)arg0)->unk1D1 = -1;
+            SuccessMap_HideAtExit(((SuccessPlaceMenu *)arg0)->unk5C, 1);
             return 1;
         }
     }
@@ -594,22 +595,22 @@ s32 SuccessPlaceMenu_ReadButtons(void *arg0) {
 extern "C" void SuccessPlaceMenu_ShowSelected(Obj215A88 *);
 /* Moves the cursor between the places. */
 extern "C" void SuccessPlaceMenu_MoveCursor(u8 *arg0, s32 arg1) {
-    u8 raw = arg0[0x40];
+    u8 raw = ((SuccessPlaceMenu *)arg0)->unk40;
     s8 old = raw;
-    s32 max = *(s8 *)(arg0 + 0x1BD);
+    s32 max = ((SuccessPlaceMenu *)arg0)->unk1BD;
     switch (arg1) {
     case 1:
-        arg0[0x40] = (s8)(u8)(raw + 1) % max;
+        ((SuccessPlaceMenu *)arg0)->unk40 = (s8)(u8)(raw + 1) % max;
         break;
     case 2:
         if (old != 0) {
-            arg0[0x40] = raw - 1;
+            ((SuccessPlaceMenu *)arg0)->unk40 = raw - 1;
         } else {
-            arg0[0x40] = max - 1;
+            ((SuccessPlaceMenu *)arg0)->unk40 = max - 1;
         }
         break;
     }
-    if (old != (s8)arg0[0x40]) {
+    if (old != (s8)((SuccessPlaceMenu *)arg0)->unk40) {
         Sound_Post(0x1000);
         ((VObj_1FE2B0 *)arg0)->vf24();
         SuccessPlaceMenu_DrawDescription(arg0);

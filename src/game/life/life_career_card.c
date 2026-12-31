@@ -20,6 +20,13 @@
 #include "engine/2d/picture_group.h"
 #include "engine/file/surf_builder.h"
 #include "game/life/life_trait_panel.h"
+
+/* Life Career Card: 0x8B0 bytes. */
+typedef struct LifeCareerCard {
+    u8 pad0[0x148];
+    /* 148 */ void *unk148;
+    u8 pad14C[0x764];
+} LifeCareerCard;
 #pragma cplusplus on
 struct D890C_Holder {
     D6A40_Del *object;
@@ -505,10 +512,10 @@ extern "C" void LifeCareerCard_BuildFrame(void *arg0) {
     Layout_LoadPoint(a, (s32)cardFile40B, (s32)boxPos40B[0]);
     Layout_LoadPoint(b, (s32)cardFile40B, (s32)boxPos40B[1]);
     obj = Screen_CreatePanel(arg0, 0);
-    *(void **)((u8 *)arg0 + 0x148) = obj;
+    ((LifeCareerCard *)arg0)->unk148 = obj;
     Pane_SetRoot(obj, 0);
     (*(VObj40C93C **)((u8 *)arg0 + 0x148))->vf3C(b[0] - a[0], b[1] - a[1]);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0x148), a);
+    Pane_SetPos(((LifeCareerCard *)arg0)->unk148, a);
 }
 #pragma cplusplus on
 #pragma opt_common_subs off

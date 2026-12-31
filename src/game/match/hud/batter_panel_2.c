@@ -14,6 +14,17 @@
 #include "game/profile/profile_match.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/arrange/arrange_teams_menu.h"
+
+/* Skill Strip: 0x210 bytes. */
+typedef struct SkillStrip {
+    /* 000 */ void *vtable;
+    u8 pad4[0xEC];
+    /* 0F0 */ s32 unkF0;
+    u8 padF4[0x10C];
+    /* 200 */ s32 unk200;
+    /* 204 */ s32 unk204;
+    u8 pad208[0x8];
+} SkillStrip;
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -140,12 +151,12 @@ extern "C" void *MatchLoad_IsOnField(s32 *);
 
 /* Prepares the empty strip of abilities. */
 void *SkillStrip_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_9538);
+    ((SkillStrip *)arg0)->vtable = ((u8 *)lbl_1_data_9538);
     Pane_Create((u8 *)arg0 + 0x10);
     Picture_Create((u8 *)arg0 + 0x100);
-    M2C_FIELD(arg0, s32 *, 0x204) = 0;
-    M2C_FIELD(arg0, s32 *, 0x200) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
+    ((SkillStrip *)arg0)->unk204 = 0;
+    ((SkillStrip *)arg0)->unk200 = 0;
+    ((SkillStrip *)arg0)->unkF0 = 0;
     return arg0;
 }
 

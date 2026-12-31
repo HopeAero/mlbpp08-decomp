@@ -35,6 +35,21 @@
 #include "game/match/lineup_rating.h"
 #include "game/menu/display_style_menu.h"
 #include "game/roster/batting_record_panel.h"
+
+/* Life Type Panel: 0x6D0 bytes. */
+typedef struct LifeTypePanel {
+    u8 pad0[0x134];
+    /* 134 */ void *unk134;
+    u8 pad138[0x508];
+    /* 640 */ void *unk640;
+    u8 pad644[0x6C];
+    /* 6B0 */ f32 unk6B0;
+    /* 6B4 */ f32 unk6B4;
+    u8 pad6B8[0x8];
+    /* 6C0 */ u32 unk6C0;
+    /* 6C4 */ u32 unk6C4;
+    u8 pad6C8[0x8];
+} LifeTypePanel;
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
     StretchBar_LoadPictures(o, 0x945, p->a, p->b, p->c);
@@ -2543,12 +2558,12 @@ extern "C" void LifeTypePanel_Release(void *arg0) {
     Obj400410A *p = *(Obj400410A **)((u8 *)arg0 + 0x134);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x134) = 0;
+        ((LifeTypePanel *)arg0)->unk134 = 0;
     }
     Obj400410B *q = *(Obj400410B **)((u8 *)arg0 + 0x640);
     if (q != 0) {
         delete q;
-        *(void **)((u8 *)arg0 + 0x640) = 0;
+        ((LifeTypePanel *)arg0)->unk640 = 0;
     }
     LifeInputPanel_Release(arg0);
 }
@@ -2738,9 +2753,9 @@ void fn_1_4009D4(void)
 /* Puts the cursor on the chosen type of player. */
 void LifeTypePanel_PlaceCursor(u8 *arg0)
 {
-    f32 x = *(f32 *)(arg0 + 0x6B4) + (f32)(*(u32 *)(arg0 + 0x6C4) * ListCursor_GetRow(arg0 + 0x644));
-    f32 y = *(f32 *)(arg0 + 0x6B0) + (f32)(*(u32 *)(arg0 + 0x6C0) * ListCursor_GetColumn(arg0 + 0x644));
-    Pane_SetPosXY(*(void **)(arg0 + 0x640), y, x);
+    f32 x = ((LifeTypePanel *)arg0)->unk6B4 + (f32)(((LifeTypePanel *)arg0)->unk6C4 * ListCursor_GetRow(arg0 + 0x644));
+    f32 y = ((LifeTypePanel *)arg0)->unk6B0 + (f32)(((LifeTypePanel *)arg0)->unk6C0 * ListCursor_GetColumn(arg0 + 0x644));
+    Pane_SetPosXY(((LifeTypePanel *)arg0)->unk640, y, x);
 }
 
 /* Gives the new player the type under the cursor. */

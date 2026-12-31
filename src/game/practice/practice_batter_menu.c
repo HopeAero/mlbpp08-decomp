@@ -31,6 +31,20 @@
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/arrange/fielder_role_menu.h"
 #include "game/edit/looks_editor.h"
+
+/* Practice Batter Menu: 0x56C0 bytes. */
+typedef struct PracticeBatterMenu {
+    u8 pad0[0x31A8];
+    /* 31A8 */ void *unk31A8;
+    u8 pad31AC[0x4];
+    /* 31B0 */ void *unk31B0;
+    u8 pad31B4[0x24E4];
+    /* 5698 */ s32 unk5698;
+    u8 pad569C[0x10];
+    /* 56AC */ s32 unk56AC;
+    /* 56B0 */ u8 unk56B0;
+    u8 pad56B1[0xF];
+} PracticeBatterMenu;
 extern MSortState I296;
 #define MS_I (I296.i)
 #define MS_J (I296.j)
@@ -747,7 +761,7 @@ void PracticeBatterMenu_BuildStep(u8 *arg0) {
     }
     MenuScreen_Build(arg0);
     PracticeBatterMenu_Build(arg0);
-    if (arg0[0x56B0] != 0) {
+    if (((PracticeBatterMenu *)arg0)->unk56B0 != 0) {
         PracticeBatterMenu_ShowBatterList(arg0, 0);
         PracticeBatterMenu_ShowModeOptions(arg0, 1);
     } else {
@@ -762,7 +776,7 @@ void PracticeBatterMenu_BuildStep(u8 *arg0) {
 void PracticeBatterMenu_Update(u8 *arg0) {
     Screen_Update(arg0);
     SlideGroup_Update(arg0 + 0x3088);
-    switch (*(s32 *)(arg0 + 0x56AC)) {
+    switch (((PracticeBatterMenu *)arg0)->unk56AC) {
     case 0:
         PracticeBatterMenu_WaitListSlideIn((Unk29DF5C *)arg0);
         break;
@@ -787,7 +801,7 @@ void PracticeBatterMenu_Update(u8 *arg0) {
 /* Plays the screen open sound and shows the cursor for whichever panel is active. */
 void PracticeBatterMenu_OnOpen(u8 *arg0) {
     Sound_PlayMusic(Engine_GetSound(), 0x3C01, 0);
-    if (arg0[0x56B0] != 0) {
+    if (((PracticeBatterMenu *)arg0)->unk56B0 != 0) {
         (*(struct VDelObj **)(arg0 + 0x30B0))->vf10(1);
     } else {
         (*(struct VDelObj **)(arg0 + 0x30AC))->vf10(1);
@@ -1205,9 +1219,9 @@ void PracticeBatterMenu_ShowBatterList(void *a, s32 arg1) {
     u8 *p;
     s32 i;
     (*(struct VDelObj **)((u8 *)a + 0x31AC))->vf10(arg1);
-    ScrollBar_Show(*(void **)((u8 *)a + 0x31B0), arg1);
-    PlayerCard_SetVisible(*(void **)((u8 *)a + 0x31A8), arg1);
-    for (p = a, i = 0; i < *(s32 *)((u8 *)a + 0x5698); p += 4, i++) {
+    ScrollBar_Show(((PracticeBatterMenu *)a)->unk31B0, arg1);
+    PlayerCard_SetVisible(((PracticeBatterMenu *)a)->unk31A8, arg1);
+    for (p = a, i = 0; i < ((PracticeBatterMenu *)a)->unk5698; p += 4, i++) {
         (*(struct VDelObj **)(p + 0x31B4))->vf10(arg1);
     }
 }

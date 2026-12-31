@@ -25,6 +25,13 @@
 #include "game/season/ui/season_team_logo.h"
 #include "game/ui/panel.h"
 
+/* Quick Life Panel: 0x260 bytes. */
+typedef struct QuickLifePanel {
+    u8 pad0[0xE8];
+    /* 0E8 */ void *stadiumPreview;
+    u8 padEC[0x174];
+} QuickLifePanel;
+
 #pragma cplusplus on
 extern "C" {
 }
@@ -1001,9 +1008,9 @@ extern "C" void QuickLifePanel_BuildStadium(u8 *arg0) {
     s16 *p = Layout_GetPlace(0x103F, stadiumPlaceId_511864);
     s32 a = Match_GetStadium();
     s32 b = Match_IsNight();
-    *(void **)(arg0 + 0xE8) = StadiumPreview_New(arg0, a, b);
-    Pane_SetRoot(*(void **)(arg0 + 0xE8), 0);
-    Pane_SetPosXY(*(void **)(arg0 + 0xE8), (f32)p[0], (f32)p[1]);
+    ((QuickLifePanel *)arg0)->stadiumPreview = StadiumPreview_New(arg0, a, b);
+    Pane_SetRoot(((QuickLifePanel *)arg0)->stadiumPreview, 0);
+    Pane_SetPosXY(((QuickLifePanel *)arg0)->stadiumPreview, (f32)p[0], (f32)p[1]);
 }
 
 extern "C" void Pane_Update(void *);

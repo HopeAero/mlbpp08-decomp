@@ -10,6 +10,27 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/panel.h"
 
+/* Player Search Choice List: 0xC20 bytes. */
+typedef struct PlayerSearchChoiceList {
+    /* 000 */ void *vtable;
+    u8 pad4[0x8AC];
+    /* 8B0 */ void *unk8B0;
+    u8 pad8B4[0x368];
+    /* C1C */ s32 unkC1C;
+} PlayerSearchChoiceList;
+
+/* Search Choice Node List: 0x10C bytes. */
+typedef struct SearchChoiceNodeList {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    u8 pad1C[0xF0];
+} SearchChoiceNodeList;
+
 extern void *lbl_1_data_14D9F0[];
 extern void *lbl_1_data_14DA60[];
 void *memset(void *, int, u32);
@@ -58,12 +79,12 @@ extern "C" void *PlayerSearchChoiceList_New(void *arg0, void *arg1, void *arg2) 
 
 void *PlayerSearchChoiceList_Create(void *arg0, void *arg1) {
     ScrollList_Create(arg0, 0);
-    M2C_FIELD(arg0, void **, 0x8B0) = arg1;
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_14D9F0);
+    ((PlayerSearchChoiceList *)arg0)->unk8B0 = arg1;
+    ((PlayerSearchChoiceList *)arg0)->vtable = ((u8 *)lbl_1_data_14D9F0);
     CardEntryList_Create((u8 *)arg0 + 0x8B4);
     SearchChoiceNodeList_Create((u8 *)arg0 + 0x9D4);
     SearchChoiceNodeList_Create((u8 *)arg0 + 0xAF4);
-    M2C_FIELD(arg0, s32 *, 0xC1C) = 0;
+    ((PlayerSearchChoiceList *)arg0)->unkC1C = 0;
     memset((u8 *)arg0 + 0xC14, 0, 8);
     return arg0;
 }
@@ -529,11 +550,11 @@ extern "C" int SearchChoiceNodeList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((SearchChoiceNodeList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((SearchChoiceNodeList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((SearchChoiceNodeList *)arg0)->unk4 = 0;
+    ((SearchChoiceNodeList *)arg0)->unk8 = 1;
+    ((SearchChoiceNodeList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -546,20 +567,20 @@ int SearchChoiceNodeList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((SearchChoiceNodeList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((SearchChoiceNodeList *)arg0)->unk18 + 4) = node;
+    ((SearchChoiceNodeList *)arg0)->unk18 = node;
+    ((SearchChoiceNodeList *)arg0)->unk8 += 1;
+    ((SearchChoiceNodeList *)arg0)->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_14DAD8[];
 void *SearchChoiceNodeList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_14DAD8);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((SearchChoiceNodeList *)arg0)->vtable = ((u32 *)lbl_1_data_14DAD8);
+    ((SearchChoiceNodeList *)arg0)->unk8 = (s32)arg0;
+    ((SearchChoiceNodeList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 #pragma cplusplus on

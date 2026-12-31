@@ -12,6 +12,17 @@
 #include "game/roster/player_card.h"
 #include "game/roster/player_sheet.h"
 #include "game/ui/number_text.h"
+
+/* Pitch List: 0x1080 bytes. */
+typedef struct PitchList {
+    u8 pad0[0x1030];
+    /* 1030 */ void *unk1030;
+    u8 pad1034[0x40];
+    /* 1074 */ f32 unk1074;
+    u8 pad1078[0x4];
+    /* 107C */ u8 unk107C;
+    u8 pad107D[0x3];
+} PitchList;
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -150,25 +161,25 @@ extern "C" void PitchList_Update(u8 *arg0) {
 
     if (Node_IsVisible(arg0 + 0xF30) != 0) {
         f32 angle = 3.1415927f;
-        angle = *(f32 *)(arg0 + 0x1074) - 0.1f;
+        angle = ((PitchList *)arg0)->unk1074 - 0.1f;
         if (angle < 0.0f) {
             angle = 3.1415927f;
         }
-        *(f32 *)(arg0 + 0x1074) = angle;
-        Node_SetAlpha(arg0 + 0xF30, Math_SinFloat(*(f32 *)(arg0 + 0x1074)));
+        ((PitchList *)arg0)->unk1074 = angle;
+        Node_SetAlpha(arg0 + 0xF30, Math_SinFloat(((PitchList *)arg0)->unk1074));
     } else {
         Node_SetAlpha(arg0 + 0xF30, 0.0f);
-        *(f32 *)(arg0 + 0x1074) = 0.0f;
+        ((PitchList *)arg0)->unk1074 = 0.0f;
     }
-    Node_SetAlpha(*(void **)(arg0 + 0x1030), 1.0f);
+    Node_SetAlpha(((PitchList *)arg0)->unk1030, 1.0f);
     mode = gAtBat[0x375D8];
-    if (arg0[0x107C] != mode) {
+    if (((PitchList *)arg0)->unk107C != mode) {
         if (mode == 0) {
             PitchList_SetPitcher(arg0, (void *)((MatchState *)gMatch)->fielder[0].who, 0);
         } else if (mode == 1 || mode == 2) {
             PitchList_SetPitcher(arg0, (void *)((MatchState *)gMatch)->fielder[0].who, 1);
         }
-        arg0[0x107C] = mode;
+        ((PitchList *)arg0)->unk107C = mode;
     }
 }
 

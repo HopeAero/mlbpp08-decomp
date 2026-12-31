@@ -23,6 +23,18 @@
 #include "game/screen.h"
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
+
+/* Success Save Menu: 0x2CC0 bytes. */
+typedef struct SuccessSaveMenu {
+    u8 pad0[0x29B4];
+    /* 29B4 */ u8 unk29B4;
+    u8 pad29B5[0x2EB];
+    /* 2CA0 */ void *unk2CA0;
+    /* 2CA4 */ void *unk2CA4;
+    u8 pad2CA8[0x8];
+    /* 2CB0 */ void *unk2CB0;
+    u8 pad2CB4[0xC];
+} SuccessSaveMenu;
 #pragma dont_reuse_strings on
 #pragma dont_reuse_strings reset
 extern u8 lbl_1_bss_BA58[];
@@ -722,12 +734,12 @@ void SuccessSaveMenu_Update(u8 *arg0) {
 
 /* Turns the player's card on once the screen has come in. */
 void SuccessSaveMenu_Refresh(u8 *arg0) {
-    PlayerSheet_SetInputLocked(*(void **)(arg0 + 0x2ca4), 0);
+    PlayerSheet_SetInputLocked(((SuccessSaveMenu *)arg0)->unk2CA4, 0);
 }
 
 /* Turns the player's card off when the screen starts to leave. */
 void SuccessSaveMenu_StopCard(u8 *arg0) {
-    PlayerSheet_SetInputLocked(*(void **)(arg0 + 0x2ca4), 1);
+    PlayerSheet_SetInputLocked(((SuccessSaveMenu *)arg0)->unk2CA4, 1);
 }
 #pragma cplusplus on
 extern u32 lbl_1_data_48F70[];
@@ -814,12 +826,12 @@ int PlayerSaveList_IsDone(void *arg0);
 int PlayerSaveList_WasSaved(void *arg0);
 /* Waits for the saving and remembers that the player was saved. */
 void SuccessSaveMenu_UpdateSaving(void *arg0) {
-    if (PlayerSaveList_IsDone(*(void **)((char *)arg0 + 0x2CB0))) {
-        if (PlayerSaveList_WasSaved(*(void **)((char *)arg0 + 0x2CB0))) {
-            *(u8 *)((char *)arg0 + 0x29B4) = 1;
+    if (PlayerSaveList_IsDone(((SuccessSaveMenu *)arg0)->unk2CB0)) {
+        if (PlayerSaveList_WasSaved(((SuccessSaveMenu *)arg0)->unk2CB0)) {
+            ((SuccessSaveMenu *)arg0)->unk29B4 = 1;
         }
-        CursorFrame_SetStill(*(void **)((char *)arg0 + 0x2CA0), 0);
-        PlayerSheet_SetInputLocked(*(void **)((char *)arg0 + 0x2CA4), 0);
+        CursorFrame_SetStill(((SuccessSaveMenu *)arg0)->unk2CA0, 0);
+        PlayerSheet_SetInputLocked(((SuccessSaveMenu *)arg0)->unk2CA4, 0);
         StepState_Set((char *)arg0 + 0x2938, 0);
     }
 }
@@ -853,7 +865,7 @@ extern "C" void SuccessSaveMenu_UpdatePassword(void *arg0) {
         Screen_AddHelpButton(arg0, 0xF, 4);
         Screen_FinishHelpBar(arg0);
         (*(fn_1_1C50C8_child **)((u8 *)arg0 + 0x2CA8))->vf10(0);
-        PlayerSheet_SetInputLocked(*(void **)((u8 *)arg0 + 0x2CA4), 0);
+        PlayerSheet_SetInputLocked(((SuccessSaveMenu *)arg0)->unk2CA4, 0);
         (*(fn_1_1C50C8_child **)((u8 *)arg0 + 0x2CA0))->vf10(1);
         StepState_Set((u8 *)arg0 + 0x2938, 0);
     }

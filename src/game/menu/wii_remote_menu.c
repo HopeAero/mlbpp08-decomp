@@ -37,6 +37,13 @@
 #include "game/edit/looks_editor.h"
 #include "game/ui/stretch_frame.h"
 
+/* Wii Remote Menu: 0x3BD0 bytes. */
+typedef struct WiiRemoteMenu {
+    u8 pad0[0x2938];
+    /* 2938 */ s32 unk2938;
+    u8 pad293C[0x1294];
+} WiiRemoteMenu;
+
 
 
 #pragma cplusplus on
@@ -1047,7 +1054,7 @@ extern "C" void WiiRemoteMenu_PulseCardPlates(ModeScreen_19F254 *self, void *unu
 #pragma cplusplus reset
 
 void WiiRemoteMenu_SortCards(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x2938) == 0) {
+    if (((WiiRemoteMenu *)arg0)->unk2938 == 0) {
         Screen_AttachNode(arg0 + 0x32B0, arg0 + 0x2AB0);
         Screen_AttachNode(arg0 + 0x31C0, arg0 + 0x2AB0);
     } else {

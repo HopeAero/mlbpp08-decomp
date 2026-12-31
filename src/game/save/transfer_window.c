@@ -18,6 +18,21 @@
 #include "game/ui/panel.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+
+/* Transfer Window: 0x1C50 bytes. */
+typedef struct TransferWindow {
+    u8 pad0[0x1C10];
+    /* 1C10 */ void *unk1C10;
+    u8 pad1C14[0x4];
+    /* 1C18 */ s32 unk1C18;
+    u8 pad1C1C[0x4];
+    /* 1C20 */ s32 unk1C20;
+    /* 1C24 */ s32 unk1C24;
+    u8 pad1C28[0x14];
+    /* 1C3C */ u8 *unk1C3C;
+    /* 1C40 */ u8 *unk1C40;
+    u8 pad1C44[0xC];
+} TransferWindow;
 typedef struct { u32 v[2]; } Pair2E6280;
 typedef struct { u32 v[3]; } Triple2E62F4;
 
@@ -1029,15 +1044,15 @@ extern "C" void TransferWindow_HideRemoteLight(u8 *arg0, u16 arg1) {
 }
 
 extern "C" void TransferWindow_SetMode(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1C20) = arg1;
-    TransferPanel_SetMode(M2C_FIELD(arg0, void **, 0x1C3C), (void *)arg1);
-    TransferPanel_SetMode(M2C_FIELD(arg0, void **, 0x1C40), (void *)arg1);
+    ((TransferWindow *)arg0)->unk1C20 = arg1;
+    TransferPanel_SetMode((void *)((TransferWindow *)arg0)->unk1C3C, (void *)arg1);
+    TransferPanel_SetMode((void *)((TransferWindow *)arg0)->unk1C40, (void *)arg1);
     if (arg1 <= 2) {
-        TransferPanel_SetKindSize(M2C_FIELD(arg0, u8 **, 0x1C3C), arg1);
-        TransferPanel_SetKindSize(M2C_FIELD(arg0, u8 **, 0x1C40), arg1);
+        TransferPanel_SetKindSize(((TransferWindow *)arg0)->unk1C3C, arg1);
+        TransferPanel_SetKindSize(((TransferWindow *)arg0)->unk1C40, arg1);
     } else {
-        TransferPanel_SetKindSize(M2C_FIELD(arg0, u8 **, 0x1C3C), 2);
-        TransferPanel_SetKindSize(M2C_FIELD(arg0, u8 **, 0x1C40), 2);
+        TransferPanel_SetKindSize(((TransferWindow *)arg0)->unk1C3C, 2);
+        TransferPanel_SetKindSize(((TransferWindow *)arg0)->unk1C40, 2);
     }
 }
 
@@ -1212,7 +1227,7 @@ extern void TransferWindow_PlaceCursor(void *);
 extern void MessageWindow_Cancel(void *);
 extern void MessageWindow_Accept(void *);
 void TransferWindow_HandleInput(void *arg0) {
-    switch (*(s32 *)((char *)arg0 + 0x1C24)) {
+    switch (((TransferWindow *)arg0)->unk1C24) {
     case 0:
         TransferWindow_UpdateYesNoInput(arg0);
         return;
@@ -1225,9 +1240,9 @@ void TransferWindow_HandleInput(void *arg0) {
 }
 
 void TransferWindow_Cancel(void *arg0) {
-    if (*(s32 *)((char *)arg0 + 0x1C24) == 0) {
-        if (*(s32 *)((char *)arg0 + 0x1C18) == 0) {
-            *(s32 *)((char *)arg0 + 0x1C18) = 1;
+    if (((TransferWindow *)arg0)->unk1C24 == 0) {
+        if (((TransferWindow *)arg0)->unk1C18 == 0) {
+            ((TransferWindow *)arg0)->unk1C18 = 1;
             TransferWindow_PlaceCursor(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         } else {
@@ -1245,7 +1260,7 @@ void TransferWindow_Accept(void *arg0) {
 void TransferWindow_PlaceYesNoCursor(u8 *);
 void TransferWindow_PlaceRemoteCursor(u8 *);
 void TransferWindow_PlaceCursor(void *arg0) {
-    switch (*(s32 *)((u8 *)arg0 + 0x1C24)) {
+    switch (((TransferWindow *)arg0)->unk1C24) {
     case 0:
         TransferWindow_PlaceYesNoCursor((u8 *)arg0);
         return;
@@ -1265,14 +1280,14 @@ void TransferWindow_PlaceYesNoCursor(u8 *arg0) {
     {
         Ids2E7F7C ids0 = { { 0x400000A4, 0x400000A8 } };
         Ids2E7F7C ids1 = { { 0x4000008C, 0x40000090 } };
-        if (*(s32 *)(arg0 + 0x1C20) == 1) {
+        if (((TransferWindow *)arg0)->unk1C20 == 1) {
             Ids2E7F7C ids = { { 0x4000008C, 0x40000090 } };
-            Layout_LoadPoint(a, 0x5AE, ids.v[*(s32 *)(arg0 + 0x1C18) % 2]);
-            Pane_SetPosXY(*(void **)(arg0 + 0x1C10), a[0] - 4.0f, a[1]);
+            Layout_LoadPoint(a, 0x5AE, ids.v[((TransferWindow *)arg0)->unk1C18 % 2]);
+            Pane_SetPosXY(((TransferWindow *)arg0)->unk1C10, a[0] - 4.0f, a[1]);
         } else {
             Ids2E7F7C ids = { { 0x4001244C, 0x40012450 } };
-            Layout_LoadPoint(a, 0x5AE, ids.v[*(s32 *)(arg0 + 0x1C18)]);
-            Pane_SetPosXY(*(void **)(arg0 + 0x1C10), a[0], a[1]);
+            Layout_LoadPoint(a, 0x5AE, ids.v[((TransferWindow *)arg0)->unk1C18]);
+            Pane_SetPosXY(((TransferWindow *)arg0)->unk1C10, a[0], a[1]);
         }
     }
 }
@@ -1282,9 +1297,9 @@ void TransferWindow_PlaceRemoteCursor(u8 *arg0) {
     Math_ClearVec4(a);
     {
         u32 ids[2] = { 0x40012454, 0x40012458 };
-        Layout_LoadPoint(a, 0x5AE, ids[*(s32 *)(arg0 + 0x1C18)]);
+        Layout_LoadPoint(a, 0x5AE, ids[((TransferWindow *)arg0)->unk1C18]);
     }
-    Pane_SetPosXY(*(void **)(arg0 + 0x1C10), a[0], a[1]);
+    Pane_SetPosXY(((TransferWindow *)arg0)->unk1C10, a[0], a[1]);
 }
 
 #pragma cplusplus on
@@ -1397,30 +1412,30 @@ extern "C" void TransferWindow_ShowQuestion(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 int TransferWindow_IsYesChosen(u8 *arg0) {
-    return *(s32 *)(arg0 + 0x1C18) == 0;
+    return ((TransferWindow *)arg0)->unk1C18 == 0;
 }
 
 extern void MessageWindow_Open(void *);
 u16 TransferWindow_GetChoice(u8 *arg0) {
-    return *(u32 *)(arg0 + 0x1C18);
+    return (u32)((TransferWindow *)arg0)->unk1C18;
 }
 
 #pragma cplusplus on
 extern "C" void TransferWindow_OpenYesNo(u8 *arg0, s32 arg1, s32 arg2) {
     MessageWindow_Open(arg0);
-    *(s32 *)(arg0 + 0x1C24) = 0;
+    ((TransferWindow *)arg0)->unk1C24 = 0;
     ((V3186A8 *)(arg0 + 0x550))->vf10(1);
     ((V3186A8 *)(arg0 + 0x630))->vf10(0);
-    *(s32 *)(arg0 + 0x1C18) = 0;
+    ((TransferWindow *)arg0)->unk1C18 = 0;
     TransferWindow_PlaceCursor(arg0);
 }
 
 extern "C" void TransferWindow_OpenRemoteChoice(u8 *arg0, s32 arg1, s32 arg2) {
     MessageWindow_Open(arg0);
-    *(s32 *)(arg0 + 0x1C24) = 1;
+    ((TransferWindow *)arg0)->unk1C24 = 1;
     ((V3186A8 *)(arg0 + 0x550))->vf10(0);
     ((V3186A8 *)(arg0 + 0x630))->vf10(1);
-    *(s32 *)(arg0 + 0x1C18) = 0;
+    ((TransferWindow *)arg0)->unk1C18 = 0;
     TransferWindow_PlaceCursor(arg0);
 }
 
@@ -1490,15 +1505,15 @@ extern "C" void TransferWindow_ShowOverwriteQuestion(u8 *arg0, int arg1) {
 extern "C" s32 Input_IsPressed(void *, s32);
 extern "C" void TransferWindow_UpdateRemoteInput(void *arg0) {
     if (Input_IsPressed(0, 2) != 0) {
-        if (++*(s32 *)((char *)arg0 + 0x1C18) > 1) {
-            *(s32 *)((char *)arg0 + 0x1C18) = 1;
+        if (++((TransferWindow *)arg0)->unk1C18 > 1) {
+            ((TransferWindow *)arg0)->unk1C18 = 1;
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             TransferWindow_PlaceCursor(arg0);
         }
     } else if (Input_IsPressed(0, 3) != 0) {
-        if (--*(s32 *)((char *)arg0 + 0x1C18) < 0) {
-            *(s32 *)((char *)arg0 + 0x1C18) = 0;
+        if (--((TransferWindow *)arg0)->unk1C18 < 0) {
+            ((TransferWindow *)arg0)->unk1C18 = 0;
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             TransferWindow_PlaceCursor(arg0);

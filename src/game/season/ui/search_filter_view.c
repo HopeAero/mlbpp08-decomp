@@ -11,6 +11,36 @@
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/scroll_window.h"
 #include "game/season/menu/season_team_voice_menu.h"
+
+/* Search Filter Grade List: 0x14 bytes. */
+typedef struct SearchFilterGradeList {
+    /* 00 */ void *vtable;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ s32 unkC;
+    u8 pad10[0x4];
+} SearchFilterGradeList;
+
+/* Search Filter Number List: 0x14 bytes. */
+typedef struct SearchFilterNumberList {
+    /* 00 */ void *vtable;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ s32 unkC;
+    u8 pad10[0x4];
+} SearchFilterNumberList;
+
+/* Search Filter Picture List: 0x24 bytes. */
+typedef struct SearchFilterPictureList {
+    /* 00 */ void *vtable;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 14 */ void *unk14;
+    /* 18 */ void *unk18;
+    u8 pad1C[0x8];
+} SearchFilterPictureList;
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 
@@ -978,9 +1008,9 @@ void *SearchFilterPictureList_DestroyBase(void *arg0, int arg1) {
 
 extern int SearchFilterPictureList_AddBlock(void *);
 int SearchFilterPictureList_Append(void *arg0, const s32 *arg1) {
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 4 + 0xc) = *arg1;
-    *(s32 *)((char *)arg0 + 4) += 1;
-    if (++*(s32 *)((char *)arg0 + 0xc) >= 6) {
+    *(s32 *)(*(char **)((char *)arg0 + 0x18) + ((SearchFilterPictureList *)arg0)->unkC * 4 + 0xc) = *arg1;
+    ((SearchFilterPictureList *)arg0)->unk4 += 1;
+    if (++((SearchFilterPictureList *)arg0)->unkC >= 6) {
         SearchFilterPictureList_AddBlock(arg0);
     }
     return 1;
@@ -1009,11 +1039,11 @@ extern "C" int SearchFilterPictureList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((SearchFilterPictureList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((SearchFilterPictureList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((SearchFilterPictureList *)arg0)->unk4 = 0;
+    ((SearchFilterPictureList *)arg0)->unk8 = 1;
+    ((SearchFilterPictureList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1026,12 +1056,12 @@ int SearchFilterPictureList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((SearchFilterPictureList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((SearchFilterPictureList *)arg0)->unk18 + 4) = node;
+    ((SearchFilterPictureList *)arg0)->unk18 = node;
+    ((SearchFilterPictureList *)arg0)->unk8 += 1;
+    ((SearchFilterPictureList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1063,9 +1093,9 @@ void *SearchFilterNumberList_DestroyBase(void *arg0, int arg1) {
 }
 
 int SearchFilterNumberList_Append(void *arg0, const s32 *arg1) {
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 4 + 0xc) = *arg1;
-    *(s32 *)((char *)arg0 + 4) += 1;
-    if (++*(s32 *)((char *)arg0 + 0xc) >= 2) {
+    *(s32 *)(*(char **)((char *)arg0 + 0x18) + ((SearchFilterNumberList *)arg0)->unkC * 4 + 0xc) = *arg1;
+    ((SearchFilterNumberList *)arg0)->unk4 += 1;
+    if (++((SearchFilterNumberList *)arg0)->unkC >= 2) {
         SearchFilterNumberList_AddBlock(arg0);
     }
     return 1;
@@ -1147,9 +1177,9 @@ void *SearchFilterGradeList_DestroyBase(void *arg0, int arg1) {
 }
 
 int SearchFilterGradeList_Append(void *arg0, const s32 *arg1) {
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 4 + 0xc) = *arg1;
-    *(s32 *)((char *)arg0 + 4) += 1;
-    if (++*(s32 *)((char *)arg0 + 0xc) >= 2) {
+    *(s32 *)(*(char **)((char *)arg0 + 0x18) + ((SearchFilterGradeList *)arg0)->unkC * 4 + 0xc) = *arg1;
+    ((SearchFilterGradeList *)arg0)->unk4 += 1;
+    if (++((SearchFilterGradeList *)arg0)->unkC >= 2) {
         SearchFilterGradeList_AddBlock(arg0);
     }
     return 1;
@@ -1205,9 +1235,9 @@ int SearchFilterGradeList_AddBlock(void *arg0) {
 
 extern void *lbl_1_data_14D540[];
 void *SearchFilterGradeList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_14D540);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((SearchFilterGradeList *)arg0)->vtable = ((u32 *)lbl_1_data_14D540);
+    ((SearchFilterGradeList *)arg0)->unk8 = (s32)arg0;
+    ((SearchFilterGradeList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -1229,9 +1259,9 @@ extern "C" void *SearchFilterGradeList_DestroyBlock(void *arg0, s32 arg1) {
 
 extern void *lbl_1_data_14D528[];
 void *SearchFilterNumberList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_14D528);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((SearchFilterNumberList *)arg0)->vtable = ((u32 *)lbl_1_data_14D528);
+    ((SearchFilterNumberList *)arg0)->unk8 = (s32)arg0;
+    ((SearchFilterNumberList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -1253,9 +1283,9 @@ extern "C" void *SearchFilterNumberList_DestroyBlock(void *arg0, s32 arg1) {
 
 extern void *lbl_1_data_14D510[];
 void *SearchFilterPictureList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_14D510);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((SearchFilterPictureList *)arg0)->vtable = ((u32 *)lbl_1_data_14D510);
+    ((SearchFilterPictureList *)arg0)->unk8 = (s32)arg0;
+    ((SearchFilterPictureList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 

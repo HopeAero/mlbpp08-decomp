@@ -19,6 +19,7 @@
 #include "game/ui/stretch_frame.h"
 #include "game/roster/player_sheet.h"
 #include "game/edit/looks_editor.h"
+#include "game/edit/id_list_data.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -776,11 +777,11 @@ extern "C" int IdList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((IdList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((IdList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((IdList *)arg0)->unk4 = 0;
+    ((IdList *)arg0)->unk8 = 1;
+    ((IdList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -789,8 +790,8 @@ extern void *lbl_1_data_91C0[];
 /* Prepares a block of a list of small numbers. */
 void IdList_InitBlock(void *arg0) {
     M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_91C0);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((IdList *)arg0)->unk8 = (s32)arg0;
+    ((IdList *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on

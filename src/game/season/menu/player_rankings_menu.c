@@ -28,6 +28,27 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/system/task.h"
 #include "game/season/ui/team_player_info_list.h"
+
+/* Player Rankings Menu: 0x4750 bytes. */
+typedef struct PlayerRankingsMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ s32 unk2BA8;
+    /* 2BAC */ s32 unk2BAC;
+    u8 pad2BB0[0x1B48];
+    /* 46F8 */ s32 unk46F8;
+    /* 46FC */ u8 unk46FC;
+    /* 46FD */ u8 unk46FD;
+    /* 46FE */ u8 unk46FE;
+    /* 46FF */ u8 unk46FF;
+    u8 pad4700[0x4];
+    /* 4704 */ s32 unk4704;
+    u8 pad4708[0x1C];
+    /* 4724 */ void *unk4724;
+    /* 4728 */ void *unk4728;
+    /* 472C */ void *unk472C;
+    u8 pad4730[0x20];
+} PlayerRankingsMenu;
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
@@ -329,12 +350,12 @@ extern "C" void PlayerRankingsMenu_Release(u8 *arg0) {
     p = *(VDel5557D4 **)(arg0 + 0x4728);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x4728) = 0;
+        ((PlayerRankingsMenu *)arg0)->unk4728 = 0;
     }
     p = *(VDel5557D4 **)(arg0 + 0x472C);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x472C) = 0;
+        ((PlayerRankingsMenu *)arg0)->unk472C = 0;
     }
 }
 #pragma cplusplus reset
@@ -343,19 +364,19 @@ extern "C" void PlayerRankingsMenu_Release(u8 *arg0) {
 /* Starts the entrance to the player rankings display. */
 extern "C" void PlayerRankingsMenu_StartEnter(void *arg0) {
     fn_1_14348(arg0);
-    ((VObj55AE30 **)((u8 *)arg0 + 0x473C))[M2C_FIELD(arg0, s32 *, 0x46F8)]->vf10(0);
+    ((VObj55AE30 **)((u8 *)arg0 + 0x473C))[((PlayerRankingsMenu *)arg0)->unk46F8]->vf10(0);
 }
 
 /* Refreshes the player rankings display. */
 extern "C" void PlayerRankingsMenu_Refresh(void *arg0) {
     SeasonScreen_Refresh(arg0);
-    ((VObj55AE30 **)((u8 *)arg0 + 0x473C))[M2C_FIELD(arg0, s32 *, 0x46F8)]->vf10(1);
+    ((VObj55AE30 **)((u8 *)arg0 + 0x473C))[((PlayerRankingsMenu *)arg0)->unk46F8]->vf10(1);
 }
 
 /* Starts leaving the player rankings display. */
 extern "C" void PlayerRankingsMenu_StartLeave(void *arg0) {
     fn_1_17308(arg0);
-    ((VObj55AE30 **)((u8 *)arg0 + 0x473C))[M2C_FIELD(arg0, s32 *, 0x46F8)]->vf10(0);
+    ((VObj55AE30 **)((u8 *)arg0 + 0x473C))[((PlayerRankingsMenu *)arg0)->unk46F8]->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -365,7 +386,7 @@ extern const s32 lbl_1_rodata_378A0[];
 void PlayerRankingsMenu_RequestFiles(void *arg0) {
     fn_1_230268(arg0);
     Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_378A0), 1);
-    if (M2C_FIELD(arg0, s32 *, 0x2BAC) == 0) {
+    if (((PlayerRankingsMenu *)arg0)->unk2BAC == 0) {
         SeasonScreen_RequestExtraFile(arg0, 3);
     }
 }
@@ -392,9 +413,9 @@ void PlayerRankingsMenu_InstallStepMethod(void *, void *);
 void PlayerRankingsMenu_SetStep(void *arg0, s32 arg1) {
     Unk556F1C_Table tbl;
     Unk556F1C_Entry sel;
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((PlayerRankingsMenu *)arg0)->unk2BA4 = arg1;
     tbl = (*(Unk556F1C_Table *)lbl_1_rodata_378C0);
-    sel = tbl.e[M2C_FIELD(arg0, s32 *, 0x2BA4)];
+    sel = tbl.e[((PlayerRankingsMenu *)arg0)->unk2BA4];
     PlayerRankingsMenu_InstallStepMethod(arg0, &sel);
 }
 
@@ -413,62 +434,62 @@ struct S556FB4 { u8 pad[0x4730]; V556FB4 *a[3]; };
 extern "C" void PlayerRankingsMenu_HandleRankingInput(u8 *self) {
     s32 n;
     s32 i;
-    if (((V556FB4 **)(self + 0x4730))[*(s32 *)(self + 0x46f8)]->m17() == 3) {
-        s32 s = *(s32 *)(self + 0x2bac);
-        if (s == 0 && self[0x46fd] != 0) {
+    if (((V556FB4 **)(self + 0x4730))[((PlayerRankingsMenu *)self)->unk46F8]->m17() == 3) {
+        s32 s = ((PlayerRankingsMenu *)self)->unk2BAC;
+        if (s == 0 && ((PlayerRankingsMenu *)self)->unk46FD != 0) {
             PlayerRankingsMenu_SetRankingFocus(self, 1);
             PlayerRankingsMenu_SetStep(self, 4);
         } else if (s == 1) {
-            if (self[0x46fe] != 0) {
-                self[0x46fe] = 0;
+            if (((PlayerRankingsMenu *)self)->unk46FE != 0) {
+                ((PlayerRankingsMenu *)self)->unk46FE = 0;
                 (*(V556FB4 **)(self + 0x472c))->m2(0);
             }
         }
-    } else if (((V556FB4 *)GridScrollList_GetColumnList(((V556FB4 **)(self + 0x4730))[*(s32 *)(self + 0x46f8)]))->m17() == 1) {
-        self[0x46ff] = 1;
+    } else if (((V556FB4 *)GridScrollList_GetColumnList(((V556FB4 **)(self + 0x4730))[((PlayerRankingsMenu *)self)->unk46F8]))->m17() == 1) {
+        ((PlayerRankingsMenu *)self)->unk46FF = 1;
         ((void (*)(void *))PlayerRankingsMenu_RefreshStatisticHelp)(self);
-    } else if (((V556FB4 **)(self + 0x4730))[*(s32 *)(self + 0x46f8)]->m23() == 0) {
-        if (((s32 (*)(void *))ScrollList_IsBusy)(GridScrollList_GetColumnList(((V556FB4 **)(self + 0x4730))[*(s32 *)(self + 0x46f8)])) == 0) {
-            if (((V556FB4 **)(self + 0x4730))[*(s32 *)(self + 0x46f8)]->m12() != 0) {
-                if (TeamPicker_HandleInputNoGcGroupJump(*(void **)(self + 0x4724)) != 0) {
+    } else if (((V556FB4 **)(self + 0x4730))[((PlayerRankingsMenu *)self)->unk46F8]->m23() == 0) {
+        if (((s32 (*)(void *))ScrollList_IsBusy)(GridScrollList_GetColumnList(((V556FB4 **)(self + 0x4730))[((PlayerRankingsMenu *)self)->unk46F8])) == 0) {
+            if (((V556FB4 **)(self + 0x4730))[((PlayerRankingsMenu *)self)->unk46F8]->m12() != 0) {
+                if (TeamPicker_HandleInputNoGcGroupJump(((PlayerRankingsMenu *)self)->unk4724) != 0) {
                     PlayerRankingsMenu_SetRankingFocus(self, 1);
                     PlayerRankingsMenu_SetStep(self, 1);
                 } else if (Input_IsDeletePressed(0) != 0) {
-                    ((bool *)self)[0x46ff] = !self[0x46ff];
+                    ((bool *)self)[0x46ff] = !((PlayerRankingsMenu *)self)->unk46FF;
                     PlayerRankingsMenu_FillRankedPlayers(self);
                     Sound_PlayEffect(Engine_GetSound(), 0x1001);
                 } else if (((s32 (*)(s32))Input_IsMinusPressed_7A508)(0) != 0) {
-                    s32 s = *(s32 *)(self + 0x2bac);
+                    s32 s = ((PlayerRankingsMenu *)self)->unk2BAC;
                     if (s == 0) {
                         PlayerRankingsMenu_SetRankingFocus(self, 1);
                         PlayerRankingsMenu_SetStep(self, 4);
                         Sound_PlayEffect(Engine_GetSound(), 0x100e);
                     } else if (s == 1) {
-                        ((bool *)self)[0x46fe] = !self[0x46fe];
+                        ((bool *)self)[0x46fe] = !((PlayerRankingsMenu *)self)->unk46FE;
                         (*(V556FB4 **)(self + 0x472c))->m2(self[0x46fe]);
                         Sound_PlayEffect(Engine_GetSound(), 0x1001);
                     }
                 } else if (Input_IsDataPressed(0) != 0) {
-                    ((void (*)(void *, u16))PlayerCard_ShowById)(self, ((u16 (*)(void *))PlayerRankingList_GetSelectedPlayer)(((V556FB4 **)(self + 0x4730))[*(s32 *)(self + 0x46f8)]));
+                    ((void (*)(void *, u16))PlayerCard_ShowById)(self, ((u16 (*)(void *))PlayerRankingList_GetSelectedPlayer)(((V556FB4 **)(self + 0x4730))[((PlayerRankingsMenu *)self)->unk46F8]));
                 } else if (Input_IsHelpPressed() != 0) {
                     SeasonScreen_OpenHelpOverlay(self);
                 }
-            } else if (((s32 (*)(void *))TeamPicker_HandleInput)(*(void **)(self + 0x4724)) != 0) {
+            } else if (((s32 (*)(void *))TeamPicker_HandleInput)(((PlayerRankingsMenu *)self)->unk4724) != 0) {
                 PlayerRankingsMenu_SetRankingFocus(self, 1);
                 PlayerRankingsMenu_SetStep(self, 1);
             } else if (Input_IsAcceptPressed(0) != 0) {
-                n = ((s32 (*)(void *))TabbedScrollList_GetHeaderIndex)(((V556FB4 **)(self + 0x4730))[*(s32 *)(self + 0x46f8)]);
-                if (n != *(s32 *)(self + 0x46f8)) {
+                n = ((s32 (*)(void *))TabbedScrollList_GetHeaderIndex)(((V556FB4 **)(self + 0x4730))[((PlayerRankingsMenu *)self)->unk46F8]);
+                if (n != ((PlayerRankingsMenu *)self)->unk46F8) {
                     for (i = 0; i < 3; i++) {
                         ((void (*)(void *, s32))TabbedScrollList_SetHeaderIndex)(((S556FB4 *)self)->a[i], n);
                     }
-                    *(s32 *)(self + 0x46f8) = n;
+                    ((PlayerRankingsMenu *)self)->unk46F8 = n;
                     PlayerRankingsMenu_SetRankingFocus(self, 1);
                     Sound_PlayEffect(Engine_GetSound(), 0x100e);
                     PlayerRankingsMenu_SetStep(self, 2);
                 }
             } else if (Input_IsCancelPressed(0) != 0) {
-                if (((s32 (*)(void *))TabbedScrollList_GetHeaderIndex)(((V556FB4 **)(self + 0x4730))[*(s32 *)(self + 0x46f8)]) == 0) {
+                if (((s32 (*)(void *))TabbedScrollList_GetHeaderIndex)(((V556FB4 **)(self + 0x4730))[((PlayerRankingsMenu *)self)->unk46F8]) == 0) {
                     SeasonScreen_FinishWithSound(self, 0, 1);
                 }
             } else if (Input_IsHelpPressed() != 0) {
@@ -486,7 +507,7 @@ void PlayerRankingsMenu_StartRankingSlide(void *arg0) {
     s32 mode = 1;
     u8 *p;
     s32 i;
-    if (*(u8 *)((u8 *)arg0 + 0x46FC) != 0) {
+    if (((PlayerRankingsMenu *)arg0)->unk46FC != 0) {
         mode = 2;
     }
     SlideGroup_Reset(Screen_GetTransitions(arg0));
@@ -505,15 +526,15 @@ void PlayerRankingsMenu_StartRankingSlide(void *arg0) {
 void PlayerRankingsMenu_UpdateRankingSlide(void *arg0) {
     SlideGroup_Update(Screen_GetTransitions(arg0));
     if (SlideGroup_IsOver(Screen_GetTransitions(arg0))) {
-        if (*(u8 *)((u8 *)arg0 + 0x46FC) != 0) {
+        if (((PlayerRankingsMenu *)arg0)->unk46FC != 0) {
             PlayerRankingsMenu_SetStep(arg0, 2);
-            *(u8 *)((u8 *)arg0 + 0x46FC) = 0;
-            PlayerRankingsMenu_SwitchRankingCategory(arg0, *(s32 *)((u8 *)arg0 + 0x46F8));
-            *(u8 *)((u8 *)arg0 + 0x46FF) = 0;
+            ((PlayerRankingsMenu *)arg0)->unk46FC = 0;
+            PlayerRankingsMenu_SwitchRankingCategory(arg0, ((PlayerRankingsMenu *)arg0)->unk46F8);
+            ((PlayerRankingsMenu *)arg0)->unk46FF = 0;
             PlayerRankingsMenu_FillRankedPlayers(arg0);
         } else {
             PlayerRankingsMenu_SetStep(arg0, 0);
-            *(u8 *)((u8 *)arg0 + 0x46FC) = 1;
+            ((PlayerRankingsMenu *)arg0)->unk46FC = 1;
             PlayerRankingsMenu_SetRankingFocus(arg0, 0);
         }
     }
@@ -523,10 +544,10 @@ void PlayerRankingsMenu_SetStep(void *, s32);
 #pragma cplusplus on
 /* Opens or hides the ranking help panel. */
 extern "C" void PlayerRankingsMenu_ToggleRankingHelp(u8 *self) {
-    if (self[0x46FD] != 0) {
-        SeasonMessagePanel_StartClose(*(void **)(self + 0x4728));
+    if (((PlayerRankingsMenu *)self)->unk46FD != 0) {
+        SeasonMessagePanel_StartClose(((PlayerRankingsMenu *)self)->unk4728);
     } else {
-        SeasonMessagePanel_StartOpen(*(void **)(self + 0x4728));
+        SeasonMessagePanel_StartOpen(((PlayerRankingsMenu *)self)->unk4728);
     }
     (*(VObj55AE30 **)(self + 0x4728))->vf10(1);
     *(bool *)(self + 0x46FD) = !*(bool *)(self + 0x46FD);
@@ -536,7 +557,7 @@ extern "C" void PlayerRankingsMenu_ToggleRankingHelp(u8 *self) {
 
 /* Restores control after the ranking help stops moving. */
 void PlayerRankingsMenu_FinishHelpTransition(u8 *arg0) {
-    if (SeasonMessagePanel_IsMoving(*(void **)(arg0 + 0x4728)) == 0) {
+    if (SeasonMessagePanel_IsMoving(((PlayerRankingsMenu *)arg0)->unk4728) == 0) {
         PlayerRankingsMenu_SetRankingFocus(arg0, 0);
         PlayerRankingsMenu_SetStep(arg0, 0);
     }
@@ -546,10 +567,10 @@ void PlayerRankingsMenu_FinishHelpTransition(u8 *arg0) {
 /* Refreshes the rankings once a new team has been selected. */
 extern "C" void PlayerRankingsMenu_FinishTeamChange(u8 *arg0) {
     s32 n;
-    if (TeamPicker_IsMoving(*(void **)(arg0 + 0x4724)) == 0) {
-        s32 mode = *(s32 *)(arg0 + 0x2BA8);
+    if (TeamPicker_IsMoving(((PlayerRankingsMenu *)arg0)->unk4724) == 0) {
+        s32 mode = ((PlayerRankingsMenu *)arg0)->unk2BA8;
         if (mode == 0) {
-            n = SeasonTeamPicker_GetTeam(*(void **)(arg0 + 0x4724));
+            n = SeasonTeamPicker_GetTeam(((PlayerRankingsMenu *)arg0)->unk4724);
         } else if (mode == 1) {
             n = (*(VObj557588 **)(arg0 + 0x4724))->v64();
         }
@@ -636,14 +657,14 @@ extern "C" void PlayerRankingsMenu_RefreshStatisticHelp(V557B48 *arg0);
 extern "C" void PlayerRankingsMenu_SwitchRankingCategory(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     s32 i;
-    *(s32 *)((u8 *)arg0 + 0x46F8) = arg1;
+    ((PlayerRankingsMenu *)arg0)->unk46F8 = arg1;
     for (i = 0; i < 3; i++) {
         (*(V555FC0 **)(p + 0x4730))->vf74(0);
         (*(VObj55AE30 **)(p + 0x473C))->vf10(0);
         p += 4;
     }
-    M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x46F8) * 4, V555FC0 **, 0x4730)->vf74(1);
-    M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x46F8) * 4, VObj55AE30 **, 0x473C)->vf10(1);
+    M2C_FIELD((u8 *)arg0 + ((PlayerRankingsMenu *)arg0)->unk46F8 * 4, V555FC0 **, 0x4730)->vf74(1);
+    M2C_FIELD((u8 *)arg0 + ((PlayerRankingsMenu *)arg0)->unk46F8 * 4, VObj55AE30 **, 0x473C)->vf10(1);
     PlayerRankingsMenu_FillRankedPlayers(arg0);
     PlayerRankingsMenu_RefreshStatisticHelp((V557B48 *)arg0);
 }
@@ -658,7 +679,7 @@ void PlayerRankingsMenu_SetRankingFocus(void *arg0, s32 arg1) {
         CursorFrame_SetStill(*(void **)(p + 0x473C), arg1);
         p += 4;
     }
-    TeamPicker_SetInactive(*(void **)((u8 *)arg0 + 0x4724), arg1);
+    TeamPicker_SetInactive(((PlayerRankingsMenu *)arg0)->unk4724, arg1);
 }
 extern s32 PlayerRanking_GetPlayer();
 extern void ScrollList_SetCount(void *, s32, s32);
@@ -831,7 +852,7 @@ int PlayerRankingsMenu_BuildRankingTabs(void *arg0) {
 }
 
 void PlayerRankingsMenu_SetRankingMode(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x4704) = arg1;
+    ((PlayerRankingsMenu *)arg0)->unk4704 = arg1;
 }
 
 /* Prepares the preset player rankings display. */

@@ -15,6 +15,14 @@
 #include "game/success/success_window.h"
 #include "game/ui/batter_grade_row.h"
 #include "engine/system/engine.h"
+
+/* Scroll Node Chunk: 0x10C bytes. */
+typedef struct ScrollNodeChunk {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    u8 padC[0x100];
+} ScrollNodeChunk;
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 extern void *ScrollNodeListIter_Deref(void *);
@@ -1293,9 +1301,9 @@ int ScrollStepList_GetSize(int* arg0) { return arg0[1]; }
 extern u32 lbl_1_data_140894[3];
 /* Initializes a 64-pointer block for the row-node list. */
 void *ScrollNodeChunk_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = lbl_1_data_140894;
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((ScrollNodeChunk *)arg0)->vtable = lbl_1_data_140894;
+    ((ScrollNodeChunk *)arg0)->unk8 = (s32)arg0;
+    ((ScrollNodeChunk *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 

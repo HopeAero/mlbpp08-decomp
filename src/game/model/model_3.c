@@ -16,6 +16,14 @@
 #include "game/mii/mii_teams.h"
 #include "game/model/model_set.h"
 #include "game/screen.h"
+#include "game/model/bat_model_data.h"
+
+/* Plate Batter Model: 0x22A0 bytes. */
+typedef struct PlateBatterModel {
+    u8 pad0[0x1B78];
+    /* 1B78 */ s32 unk1B78;
+    u8 pad1B7C[0x724];
+} PlateBatterModel;
 
 extern void *lbl_1_data_26920[];
 extern void *PlateModel_Create(void*);
@@ -297,9 +305,9 @@ extern "C" void BatModel_SetOpacity(u8 *arg0, f32 alpha) {
 
 /* Each frame changes the model of the bat if its state, hand or type has changed. */
 void BatModel_Update(u8 *arg0) {
-    if (arg0[0x290] != 0) {
+    if (((BatModel *)arg0)->unk290 != 0) {
         BatModel_RefreshModel(arg0);
-        arg0[0x290] = 0;
+        ((BatModel *)arg0)->unk290 = 0;
     }
     Node_Draw(arg0);
 }
@@ -355,22 +363,22 @@ extern "C" void BatModel_Init(u8 *self, s32 light, s32 shines) {
     Shadow_SetGroundHeight(self + 0x470, 0.0f);
     Shadow_SetFlatten(self + 0x470, 1);
     Node3D_SetChanged(self + 0x470, 0);
-    self[0x641] = shines;
+    ((BatModel *)self)->unk641 = shines;
     if ((u8)shines) {
-        *(void **)(self + 0x644) = AdditiveShader_Create();
-        *(void **)(self + 0x648) = AdditiveShader_Create();
+        ((BatModel *)self)->additiveShader644 = AdditiveShader_Create();
+        ((BatModel *)self)->additiveShader648 = AdditiveShader_Create();
         void *texture = FileData_LoadTexture(0x6A1, 0x400576A0);
         void *palette = FileData_LoadPalette(0x6A1, 0x400576C4);
-        AdditiveShader_SetTexture(*(void **)(self + 0x644), texture);
-        AdditiveShader_SetPalette(*(void **)(self + 0x644), palette);
-        AdditiveShader_SetTexture(*(void **)(self + 0x648), texture);
-        AdditiveShader_SetPalette(*(void **)(self + 0x648), palette);
-        ModelNode_SetShader(self + 0x40, *(void **)(self + 0x644));
-        ModelNode_SetShader(self + 0x150, *(void **)(self + 0x648));
-        AdditiveShader_SetModel(*(void **)(self + 0x644), (void *)ModelNode_GetModel(self + 0x40));
-        *(void **)(self + 0x64C) = (void *)ModelNode_GetModel(self + 0x40);
-        AdditiveShader_SetModel(*(void **)(self + 0x648), (void *)ModelNode_GetModel(self + 0x150));
-        *(void **)(self + 0x650) = (void *)ModelNode_GetModel(self + 0x150);
+        AdditiveShader_SetTexture(((BatModel *)self)->additiveShader644, texture);
+        AdditiveShader_SetPalette(((BatModel *)self)->additiveShader644, palette);
+        AdditiveShader_SetTexture(((BatModel *)self)->additiveShader648, texture);
+        AdditiveShader_SetPalette(((BatModel *)self)->additiveShader648, palette);
+        ModelNode_SetShader(self + 0x40, ((BatModel *)self)->additiveShader644);
+        ModelNode_SetShader(self + 0x150, ((BatModel *)self)->additiveShader648);
+        AdditiveShader_SetModel(((BatModel *)self)->additiveShader644, (void *)ModelNode_GetModel(self + 0x40));
+        ((BatModel *)self)->unk64C = (void *)ModelNode_GetModel(self + 0x40);
+        AdditiveShader_SetModel(((BatModel *)self)->additiveShader648, (void *)ModelNode_GetModel(self + 0x150));
+        ((BatModel *)self)->unk650 = (void *)ModelNode_GetModel(self + 0x150);
     }
 }
 #pragma cplusplus reset
@@ -383,9 +391,9 @@ public:
 };
 /* Puts the model of the bat for its state: whole, broken in two or cracked, for a right-handed or a left-handed batter. */
 extern "C" void BatModel_RefreshModel(u8 *self) {
-    switch (*(s32 *)(self + 0x284)) {
+    switch (((BatModel *)self)->unk284) {
     case 0:
-        if (*(s32 *)(self + 0x288) == 0) {
+        if (((BatModel *)self)->unk288 == 0) {
             ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x40036C4C));
         } else {
             ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x4002E7EC));
@@ -393,7 +401,7 @@ extern "C" void BatModel_RefreshModel(u8 *self) {
         BAT(0x2A0)->setModel(0x6A1, 0x40052DD0);
         break;
     case 1:
-        if (*(s32 *)(self + 0x288) == 0) {
+        if (((BatModel *)self)->unk288 == 0) {
             ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x4004AE94));
             ModelNode_SetModel(self + 0x150, (void *)FileData_LoadModel(0x6A1, 0x4004D0F4));
         } else {
@@ -403,7 +411,7 @@ extern "C" void BatModel_RefreshModel(u8 *self) {
         BAT(0x2A0)->setModel(0x6A1, 0x40054C58);
         break;
     case 2:
-        if (*(s32 *)(self + 0x288) == 0) {
+        if (((BatModel *)self)->unk288 == 0) {
             ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x40045C90));
         } else {
             ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x4003AE70));
@@ -411,15 +419,15 @@ extern "C" void BatModel_RefreshModel(u8 *self) {
         BAT(0x2A0)->setModel(0x6A1, 0x40052DD0);
         break;
     }
-    if (*(void **)(self + 0x644) && *(void **)(self + 0x64C) != (void *)ModelNode_GetModel(self + 0x40)) {
-        AdditiveShader_SetModel(*(void **)(self + 0x644), (void *)ModelNode_GetModel(self + 0x40));
-        *(void **)(self + 0x64C) = (void *)ModelNode_GetModel(self + 0x40);
+    if (((BatModel *)self)->additiveShader644 && ((BatModel *)self)->unk64C != (void *)ModelNode_GetModel(self + 0x40)) {
+        AdditiveShader_SetModel(((BatModel *)self)->additiveShader644, (void *)ModelNode_GetModel(self + 0x40));
+        ((BatModel *)self)->unk64C = (void *)ModelNode_GetModel(self + 0x40);
     }
-    if (*(void **)(self + 0x648) && *(void **)(self + 0x650) != (void *)ModelNode_GetModel(self + 0x150)) {
-        AdditiveShader_SetModel(*(void **)(self + 0x648), (void *)ModelNode_GetModel(self + 0x150));
-        *(void **)(self + 0x650) = (void *)ModelNode_GetModel(self + 0x150);
+    if (((BatModel *)self)->additiveShader648 && ((BatModel *)self)->unk650 != (void *)ModelNode_GetModel(self + 0x150)) {
+        AdditiveShader_SetModel(((BatModel *)self)->additiveShader648, (void *)ModelNode_GetModel(self + 0x150));
+        ((BatModel *)self)->unk650 = (void *)ModelNode_GetModel(self + 0x150);
     }
-    ((BatHolder *)self)->show((self[0x64] >> 6) & 1);
+    ((BatHolder *)self)->show((((BatModel *)self)->unk64 >> 6) & 1);
 }
 #pragma cplusplus reset
 
@@ -456,7 +464,7 @@ extern "C" int PlateBatterModel_Init(u8 *arg0, void *arg1, s32 arg2) {
     BatModel_Attach(arg0 + 0x1C30, (s32)ModelSet_GetBatLayer(arg1), a, arg2);
     Model_SetDetail(arg0, 0);
     Model_SetRoleAndGear(arg0, 1);
-    if (*(s32 *)(arg0 + 0x1B78) == 0) {
+    if (((PlateBatterModel *)arg0)->unk1B78 == 0) {
         BatModel_SetSide(arg0 + 0x1C30, 0);
     } else {
         BatModel_SetSide(arg0 + 0x1C30, 1);

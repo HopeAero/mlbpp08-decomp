@@ -20,6 +20,12 @@
 #include "game/season/contract.h"
 #include "game/ui/batter_grade_row.h"
 
+/* Season Growth Menu: 0x2BA0 bytes. */
+typedef struct SeasonGrowthMenu {
+    u8 pad0[0x2B9C];
+    /* 2B9C */ void *unk2B9C;
+} SeasonGrowthMenu;
+
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
 
@@ -285,17 +291,17 @@ extern "C" void SeasonGrowthMenu_Build(u8 *self) {
     e = lbl_1_rodata_3FE18;
     Screen_AddTitle(self, 0xc06, 0x40042E64);
     obj = TeamPlayerScrollList_New(self, (void *)Screen_GetLayer(self, 3), 0);
-    *(void **)(self + 0x2b9c) = obj;
+    ((SeasonGrowthMenu *)self)->unk2B9C = obj;
     TeamPlayerScrollList_Fill(obj, 0xc06, &a, 0xb, 1);
-    ScrollListBase_AddScrollBarByIds(*(void **)(self + 0x2b9c), 0xc06, &b, 1);
-    TeamPlayerScrollList_LayoutRows(*(void **)(self + 0x2b9c), 0xc06, &c);
-    TeamPlayerScrollList_SetWindowPanel(*(void **)(self + 0x2b9c), 0xc06, &d);
-    TeamPlayerScrollList_SetCursorSize(*(void **)(self + 0x2b9c), 0xc06, &e);
+    ScrollListBase_AddScrollBarByIds(((SeasonGrowthMenu *)self)->unk2B9C, 0xc06, &b, 1);
+    TeamPlayerScrollList_LayoutRows(((SeasonGrowthMenu *)self)->unk2B9C, 0xc06, &c);
+    TeamPlayerScrollList_SetWindowPanel(((SeasonGrowthMenu *)self)->unk2B9C, 0xc06, &d);
+    TeamPlayerScrollList_SetCursorSize(((SeasonGrowthMenu *)self)->unk2B9C, 0xc06, &e);
     SeasonLayout_GetPicturePosition(&buf, 0xc06, 0x40041C20);
-    ScrollListBase_SetClipOffset(*(void **)(self + 0x2b9c), &buf);
+    ScrollListBase_SetClipOffset(((SeasonGrowthMenu *)self)->unk2B9C, &buf);
     ((O64C214 *)self)->f0();
     ((O64C214 *)self)->f8(1);
-    SeasonScreen_RegisterDisplayPicture(self, *(void **)(self + 0x2b9c), 0);
+    SeasonScreen_RegisterDisplayPicture(self, ((SeasonGrowthMenu *)self)->unk2B9C, 0);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset

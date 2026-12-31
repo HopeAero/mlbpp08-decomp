@@ -13,6 +13,19 @@
 #include "game/season/ui/season_message_panel.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
+
+/* Bracket Date Panel: 0x100 bytes. */
+typedef struct BracketDatePanel {
+    u8 pad0[0xDC];
+    /* 0DC */ void *window;
+    /* 0E0 */ void *unkE0;
+    /* 0E4 */ void *unkE4;
+    /* 0E8 */ void *unkE8;
+    /* 0EC */ void *unkEC;
+    /* 0F0 */ void *empty;
+    /* 0F4 */ void *unkF4;
+    u8 padF8[0x8];
+} BracketDatePanel;
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -513,12 +526,12 @@ extern "C" void BracketDatePanel_Build(void *arg0) {
     void *p;
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
-    *(void **)((u8 *)arg0 + 0xDC) = Window_New();
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0xDC), 0);
-    Window_AddTextArray(*(void **)((u8 *)arg0 + 0xDC), 0x714, lbl_1_data_1551D0, 3, 0, 0);
-    *(void **)((u8 *)arg0 + 0xEC) = ((void *(*)(void *))SeasonValueDisplay_New)(arg0);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0xEC), 0);
-    SeasonValueDisplay_SetLabelAndPosition(*(void **)((u8 *)arg0 + 0xEC), 0x714, lbl_1_data_1551E0, count_6138);
+    ((BracketDatePanel *)arg0)->window = Window_New();
+    Pane_SetRoot(((BracketDatePanel *)arg0)->window, 0);
+    Window_AddTextArray(((BracketDatePanel *)arg0)->window, 0x714, lbl_1_data_1551D0, 3, 0, 0);
+    ((BracketDatePanel *)arg0)->unkEC = ((void *(*)(void *))SeasonValueDisplay_New)(arg0);
+    Pane_SetRoot(((BracketDatePanel *)arg0)->unkEC, 0);
+    SeasonValueDisplay_SetLabelAndPosition(((BracketDatePanel *)arg0)->unkEC, 0x714, lbl_1_data_1551E0, count_6138);
     o = (void **)arg0;
     q = (s32 *)lbl_1_data_155208;
     for (i = 0; i < 3; i++, o++, q++) {
@@ -530,12 +543,12 @@ extern "C" void BracketDatePanel_Build(void *arg0) {
         Pane_SetPos(p, a);
         NumberText_SetSpacing(p, -4);
     }
-    *(void **)((u8 *)arg0 + 0xF0) = Picture_AddEmpty(arg0);
-    Picture_SetAutoPos(*(void **)((u8 *)arg0 + 0xF0), 0);
+    ((BracketDatePanel *)arg0)->empty = Picture_AddEmpty(arg0);
+    Picture_SetAutoPos(((BracketDatePanel *)arg0)->empty, 0);
     SeasonLayout_GetPicturePosition(b, 0x714, lbl_1_data_155214);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0xF0), b);
+    Pane_SetPos(((BracketDatePanel *)arg0)->empty, b);
     p = Picture_AddFromFile(arg0, 0x714, face_6138, 0);
-    *(void **)((u8 *)arg0 + 0xF4) = p;
+    ((BracketDatePanel *)arg0)->unkF4 = p;
     ((VObj625740 *)p)->vf10(0);
 }
 #pragma use_lmw_stmw reset
@@ -544,15 +557,15 @@ extern "C" void BracketDatePanel_Build(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void BracketDatePanel_ShowValue(void *arg0, s32 arg1) {
-    ((VObj624D54 *)*(void **)((u8 *)arg0 + 0xEC))->vf10();
+    ((VObj624D54 *)((BracketDatePanel *)arg0)->unkEC)->vf10();
 }
 #pragma cplusplus reset
 
 void BracketDatePanel_SetDate(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    NumberText_SetValue(*(void **)((u8 *)arg0 + 0xE0), arg1, 1, 0);
-    NumberText_SetValue(*(void **)((u8 *)arg0 + 0xE4), arg2, 1, 0);
-    NumberText_SetValue(*(void **)((u8 *)arg0 + 0xE8), arg3, 1, 0);
-    Picture_Load(*(void **)((u8 *)arg0 + 0xF0), 0x714, lbl_1_data_1551E8[arg4]);
+    NumberText_SetValue(((BracketDatePanel *)arg0)->unkE0, arg1, 1, 0);
+    NumberText_SetValue(((BracketDatePanel *)arg0)->unkE4, arg2, 1, 0);
+    NumberText_SetValue(((BracketDatePanel *)arg0)->unkE8, arg3, 1, 0);
+    Picture_Load(((BracketDatePanel *)arg0)->empty, 0x714, lbl_1_data_1551E8[arg4]);
 }
 
 extern void SeasonValueDisplay_SetTargetValue(s32);

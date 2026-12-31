@@ -23,6 +23,7 @@
 #include "game/ui/scroll_window.h"
 #include "game/season/season_dates.h"
 #include "game/season/ui/weekly_award_row.h"
+#include "game/season/ui/calendar_event_row_data.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -1414,7 +1415,7 @@ extern "C" void CalendarEventRow_ShowDate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3
     b = WeekdayPicture_GetFile();
     Window_AddPicture(WindowHolder_Access(arg0 + 0xEC), b, a, 0x6A0, lbl_1_data_155BF8);
     Window_FlushBatch(WindowHolder_Access(arg0 + 0xEC));
-    if ((s32)Season_GetToday() >= *(s32 *)(arg0 + 0x100)) {
+    if ((s32)Season_GetToday() >= ((CalendarEventRow *)arg0)->unk100) {
         CalendarListRow_ShowNote(arg0);
     }
 }
@@ -1434,14 +1435,14 @@ extern "C" void CalendarEventRow_ShowNumbers(void *arg0, void *arg1) {
 
 #pragma dont_inline on
 s32 CalendarEventRow_GetDay(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x100);
+    return ((CalendarEventRow *)arg0)->unk100;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
 s32 CalendarEventRow_IsAhead(void *arg0) {
     s32 ret = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x100) != -1 && ((s32 (*)(void *))CalendarListRow_IsNoteShown)(arg0) == 0) {
+    if (((CalendarEventRow *)arg0)->unk100 != -1 && ((s32 (*)(void *))CalendarListRow_IsNoteShown)(arg0) == 0) {
         ret = 1;
     }
     return ret;
@@ -1450,9 +1451,9 @@ s32 CalendarEventRow_IsAhead(void *arg0) {
 
 void CalendarEventRow_SetDay(void *arg0, s32 arg1, void *arg2) {
     s32 c, a, b;
-    M2C_FIELD(arg0, s32 *, 0x100) = arg1;
-    a = Season_GetMonthAt(Season_GetCalendar(), M2C_FIELD(arg0, s32 *, 0x100));
-    b = Season_GetDayOfMonthAt(Season_GetCalendar(), M2C_FIELD(arg0, s32 *, 0x100));
+    ((CalendarEventRow *)arg0)->unk100 = arg1;
+    a = Season_GetMonthAt(Season_GetCalendar(), ((CalendarEventRow *)arg0)->unk100);
+    b = Season_GetDayOfMonthAt(Season_GetCalendar(), ((CalendarEventRow *)arg0)->unk100);
     c = Season_GetShortYear();
     CalendarEventRow_ShowDate((u8 *)arg0, a, b, Season_CalcWeekday(Season_GetCalendar(), c, a, b));
     CalendarListRow_SetText(arg0, arg2, -1);

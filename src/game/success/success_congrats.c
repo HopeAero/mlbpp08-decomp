@@ -26,6 +26,18 @@
 #include "engine/2d/picture_group.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/screen.h"
+
+/* Success Congrats: 0x5C bytes. */
+typedef struct SuccessCongrats {
+    u8 pad0[0x44];
+    /* 44 */ void *unk44;
+    /* 48 */ void *button48;
+    /* 4C */ void *button4C;
+    /* 50 */ void *picture;
+    /* 54 */ s32 unk54;
+    /* 58 */ u8 unk58;
+    u8 pad59[0x3];
+} SuccessCongrats;
 extern void *SuccessPage_CreateButton(void *, void *, void *, u32, s32);
 extern u8 lbl_1_bss_BA58[];
 #pragma cplusplus on
@@ -713,7 +725,7 @@ void *SuccessCongrats_Create(void *arg0, void *arg1, u8 arg2) {
     u32 *self = arg0;
     SuccessPage_Create(arg0, arg1, ((u8 *)lbl_1_data_47248));
     *self = (u32)((u8 *)lbl_1_data_47298);
-    ((u8 *)arg0)[0x58] = arg2;
+    ((SuccessCongrats *)arg0)->unk58 = arg2;
     self[0x44 / 4] = 0;
     self[0x48 / 4] = 0;
     self[0x4C / 4] = 0;
@@ -776,8 +788,8 @@ s32 SuccessCongrats_Update(u8 *self) {
     O1CB218 o;
     C1CB218 c0, c2, c5, c7;
     ((void (*)(void *))Math_SetFourOnes)(&o);
-    if (*(s32 *)(self + 0x54) > 4 && Input_IsAcceptPressed(0)) return 1;
-    switch (*(u32 *)(self + 0x54)) {
+    if (((SuccessCongrats *)self)->unk54 > 4 && Input_IsAcceptPressed(0)) return 1;
+    switch ((u32)((SuccessCongrats *)self)->unk54) {
     case 0:
         FADE(c0, 1.0f, 0.0f, 0.25f, 0.0f)
         Fade_StartCover();
@@ -838,17 +850,17 @@ extern "C" void SuccessCongrats_Build(u8 *arg0) {
     if (p != 0) {
         p = ((void *(*)(void *))Pane_Create)(p);
     }
-    *(void **)(arg0 + 0x44) = p;
-    Screen_AttachNode(*(void **)(arg0 + 0x44), (void *)SuccessPage_GetLayer(arg0));
-    ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(arg0 + 0x44), 1);
-    if (arg0[0x58] != 0) {
-        *(void **)(arg0 + 0x48) = SuccessPage_CreateButton(arg0, ((void **)((u8 *)lbl_1_data_47248))[0], *(void **)(arg0 + 0x44), 0x40000110, 0);
+    ((SuccessCongrats *)arg0)->unk44 = p;
+    Screen_AttachNode(((SuccessCongrats *)arg0)->unk44, (void *)SuccessPage_GetLayer(arg0));
+    ((void (*)(void *, s32))Pane_SetRoot)(((SuccessCongrats *)arg0)->unk44, 1);
+    if (((SuccessCongrats *)arg0)->unk58 != 0) {
+        ((SuccessCongrats *)arg0)->button48 = SuccessPage_CreateButton(arg0, ((void **)((u8 *)lbl_1_data_47248))[0], ((SuccessCongrats *)arg0)->unk44, 0x40000110, 0);
     } else {
-        *(void **)(arg0 + 0x48) = SuccessPage_CreateButton(arg0, ((void **)((u8 *)lbl_1_data_47248))[0], *(void **)(arg0 + 0x44), 0x4000017C, 0);
+        ((SuccessCongrats *)arg0)->button48 = SuccessPage_CreateButton(arg0, ((void **)((u8 *)lbl_1_data_47248))[0], ((SuccessCongrats *)arg0)->unk44, 0x4000017C, 0);
     }
-    *(void **)(arg0 + 0x4C) = SuccessPage_CreateButton(arg0, ((void **)((u8 *)lbl_1_data_47248))[0], *(void **)(arg0 + 0x44), 0x40080704, 0);
-    *(void **)(arg0 + 0x50) = Picture_AddFromFile(*(void **)(arg0 + 0x44), ((void **)((u8 *)lbl_1_data_47248))[1], lbl_1_data_47258[Player_GetSkinColor(lbl_1_bss_BA58) % 6], 0);
-    ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(arg0 + 0x50), 0);
+    ((SuccessCongrats *)arg0)->button4C = SuccessPage_CreateButton(arg0, ((void **)((u8 *)lbl_1_data_47248))[0], ((SuccessCongrats *)arg0)->unk44, 0x40080704, 0);
+    ((SuccessCongrats *)arg0)->picture = Picture_AddFromFile(((SuccessCongrats *)arg0)->unk44, ((void **)((u8 *)lbl_1_data_47248))[1], lbl_1_data_47258[Player_GetSkinColor(lbl_1_bss_BA58) % 6], 0);
+    ((void (*)(void *, s32))Pane_SetRoot)(((SuccessCongrats *)arg0)->picture, 0);
     SuccessCongrats_Show(arg0, 0);
     Sound_Post(0x3C4D);
 }

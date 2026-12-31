@@ -14,6 +14,14 @@
 #include "game/match/hud/milestone_panel.h"
 #include "game/roster/player_table.h"
 #include "game/league/league_stats_menu.h"
+
+/* Team Map Tree: 0x18 bytes. */
+typedef struct TeamMapTree {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    u8 padC[0xC];
+} TeamMapTree;
 extern void PlayerSearch_FillFromTeam(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5);
 extern void PlayerSearch_FillFromLeagueModeTeam(void *arg0, void *arg1, void *arg2, void *arg3);
 extern void PlayerRanking_IsQualified(void);
@@ -1339,8 +1347,8 @@ void NumberPairNode_Delete(void *arg0) { Memory_Delete(arg0); }
 void TeamMapIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
 
 void TeamMapTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((TeamMapTree *)arg0)->unk0 = 0;
+    ((TeamMapTree *)arg0)->unk4 = 0;
 }
 
 extern void TeamMapTree_Clear(void *);
@@ -1551,7 +1559,7 @@ void TeamMapTree_DeleteNodes(D8008_Tree *tree, D8008_Node *node)
 void *TeamMapTree_InitNode(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, void *arg4, void *arg5, void *arg6)
 {
     TeamMapTree_SetPair(arg0, arg1, arg2);
-    ((s32 *)arg0)[2] = arg3;
+    ((TeamMapTree *)arg0)->unk8 = arg3;
     ((void **)arg0)[3] = arg4;
     ((void **)arg0)[4] = arg5;
     ((void **)arg0)[5] = arg6;
@@ -1559,8 +1567,8 @@ void *TeamMapTree_InitNode(void *arg0, s32 *arg1, s32 *arg2, s32 arg3, void *arg
 }
 
 void *TeamMapTree_SetPair(void *arg0, s32 *__restrict arg1, s32 *__restrict arg2) {
-    ((D7CF0_Pair *)arg0)->unk0 = *arg1;
-    ((D7CF0_Pair *)arg0)->unk4 = *arg2;
+    ((TeamMapTree *)arg0)->unk0 = *arg1;
+    ((TeamMapTree *)arg0)->unk4 = *arg2;
     return arg0;
 }
 

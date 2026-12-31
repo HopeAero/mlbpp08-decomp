@@ -40,6 +40,13 @@
 #include "game/season/ui/player_move_list.h"
 #include "game/season/ui/season_own_part_panel.h"
 #include "game/ui/scroll_window.h"
+
+/* Roster Event Review Menu: 0xCD60 bytes. */
+typedef struct RosterEventReviewMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    u8 pad2BA8[0xA1B8];
+} RosterEventReviewMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -356,7 +363,7 @@ void RosterEventReviewMenu_InstallStepMethod(void *arg0, Unk435214 arg1);
 /* Selects the current step of the roster event review. */
 void RosterEventReviewMenu_SetStep(void *arg0, s32 arg1) {
     Unk435214Tbl tbl;
-    *(s32 *)((u8 *)arg0 + 0x2BA4) = arg1;
+    ((RosterEventReviewMenu *)arg0)->unk2BA4 = arg1;
     tbl = *(Unk435214Tbl *)((u8 *)lbl_1_rodata_3FE30);
     RosterEventReviewMenu_InstallStepMethod(arg0, tbl.e[arg1]);
 }

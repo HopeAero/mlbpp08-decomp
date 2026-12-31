@@ -21,6 +21,25 @@
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "engine/system/task.h"
+#include "game/season/menu/ability_search_menu_data.h"
+
+/* Player Edit Map: 0x64 bytes. */
+typedef struct PlayerEditMap {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    u8 pad8[0x5C];
+} PlayerEditMap;
+
+/* Search Category Menu: 0x2BB0 bytes. */
+typedef struct SearchCategoryMenu {
+    u8 pad0[0x2B98];
+    /* 2B98 */ void *window2B98;
+    /* 2B9C */ void *window2B9C;
+    /* 2BA0 */ void *seasonHelpArrows;
+    /* 2BA4 */ void *empty;
+    /* 2BA8 */ void *monthlyAwardsTabs;
+    u8 pad2BAC[0x4];
+} SearchCategoryMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -222,24 +241,24 @@ s32 lbl_1_data_1470C8[2] = { 0x40000118, 0x4000011C };
 extern "C" void SearchCategoryMenu_Build(u8 *arg0) {
     f32 pos[4] __attribute__((aligned(16)));
     SeasonScreen_Build(arg0);
-    *(void **)(arg0 + 0x2B98) = Window_New((void *)Screen_GetLayer(arg0, 5));
-    Pane_SetRoot(*(void **)(arg0 + 0x2B98), 0);
-    Window_AddTextArray(*(void **)(arg0 + 0x2B98), 0x93C, lbl_1_data_147088, 1, 0, 0);
-    *(void **)(arg0 + 0x2B9C) = Window_New((void *)Screen_GetLayer(arg0, 4));
-    Pane_SetRoot(*(void **)(arg0 + 0x2B9C), 0);
-    Window_AddTextArray(*(void **)(arg0 + 0x2B9C), 0x93C, lbl_1_data_147090, 4, 0, 0);
-    *(void **)(arg0 + 0x2BA0) = SeasonHelpArrows_New((void *)Screen_GetLayer(arg0, 5));
-    Pane_SetRoot(*(void **)(arg0 + 0x2BA0), 0);
-    PageArrows_MoveIconsToLayout(*(void **)(arg0 + 0x2BA0), 0x93C, lbl_1_data_1470C0);
-    SeasonHelpArrows_SetButtonPositions(*(void **)(arg0 + 0x2BA0), 0x93C, lbl_1_data_1470C8);
+    ((SearchCategoryMenu *)arg0)->window2B98 = Window_New((void *)Screen_GetLayer(arg0, 5));
+    Pane_SetRoot(((SearchCategoryMenu *)arg0)->window2B98, 0);
+    Window_AddTextArray(((SearchCategoryMenu *)arg0)->window2B98, 0x93C, lbl_1_data_147088, 1, 0, 0);
+    ((SearchCategoryMenu *)arg0)->window2B9C = Window_New((void *)Screen_GetLayer(arg0, 4));
+    Pane_SetRoot(((SearchCategoryMenu *)arg0)->window2B9C, 0);
+    Window_AddTextArray(((SearchCategoryMenu *)arg0)->window2B9C, 0x93C, lbl_1_data_147090, 4, 0, 0);
+    ((SearchCategoryMenu *)arg0)->seasonHelpArrows = SeasonHelpArrows_New((void *)Screen_GetLayer(arg0, 5));
+    Pane_SetRoot(((SearchCategoryMenu *)arg0)->seasonHelpArrows, 0);
+    PageArrows_MoveIconsToLayout(((SearchCategoryMenu *)arg0)->seasonHelpArrows, 0x93C, lbl_1_data_1470C0);
+    SeasonHelpArrows_SetButtonPositions(((SearchCategoryMenu *)arg0)->seasonHelpArrows, 0x93C, lbl_1_data_1470C8);
     (*(V555FC0 **)(arg0 + 0x2BA0))->vf3C(6);
-    *(void **)(arg0 + 0x2BA4) = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 5));
-    Pane_SetRoot(*(void **)(arg0 + 0x2BA4), 0);
-    Picture_SetAutoPos(*(void **)(arg0 + 0x2BA4), 0);
+    ((SearchCategoryMenu *)arg0)->empty = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 5));
+    Pane_SetRoot(((SearchCategoryMenu *)arg0)->empty, 0);
+    Picture_SetAutoPos(((SearchCategoryMenu *)arg0)->empty, 0);
     SeasonLayout_GetPicturePosition(pos, 0x93C, lbl_1_data_1470B8[0]);
-    Pane_SetPos(*(void **)(arg0 + 0x2BA4), pos);
-    *(void **)(arg0 + 0x2BA8) = MonthlyAwardsTabs_New(arg0, (void *)Screen_GetLayer(arg0, 4));
-    MonthlyAwardsTabs_FillMonths(*(void **)(arg0 + 0x2BA8));
+    Pane_SetPos(((SearchCategoryMenu *)arg0)->empty, pos);
+    ((SearchCategoryMenu *)arg0)->monthlyAwardsTabs = MonthlyAwardsTabs_New(arg0, (void *)Screen_GetLayer(arg0, 4));
+    MonthlyAwardsTabs_FillMonths(((SearchCategoryMenu *)arg0)->monthlyAwardsTabs);
     ArrangeSearchFilterMenu_RefreshTabDescription(arg0);
 }
 #pragma cplusplus reset
@@ -408,7 +427,7 @@ int PlayerEditMap_ArePositionsDifferent(void *arg0, void *arg1) {
 
 /* Checks whether two positions in the player edits match. */
 int PlayerEditMap_ArePositionsEqual(void *arg0, void *arg1) {
-    return *(s32 *)arg0 == *(s32 *)arg1;
+    return ((PlayerEditMap *)arg0)->unk0 == *(s32 *)arg1;
 }
 
 /* Retrieves the edits for the current player in the list. */
@@ -652,8 +671,8 @@ void PlayerEditMap_SetPosition(int* arg0, int arg1) { *arg0 = arg1; }
 
 /* Starts an empty collection of player edit entries. */
 void PlayerEditMap_InitTree(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((PlayerEditMap *)arg0)->unk0 = 0;
+    ((PlayerEditMap *)arg0)->unk4 = 0;
 }
 
 extern void PlayerEditMap_ClearTree(void *);
@@ -1077,22 +1096,22 @@ extern "C" void AbilitySearchMenu_Release(u8 *arg0) {
     p = *(VDel5557D4 **)(arg0 + 0x3274);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x3274) = 0;
+        ((AbilitySearchMenu *)arg0)->unk3274 = 0;
     }
     p = *(VDel5557D4 **)(arg0 + 0x3660);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x3660) = 0;
+        ((AbilitySearchMenu *)arg0)->unk3660 = 0;
     }
     p = *(VDel5557D4 **)(arg0 + 0x3264);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x3264) = 0;
+        ((AbilitySearchMenu *)arg0)->unk3264 = 0;
     }
     p = *(VDel5557D4 **)(arg0 + 0x3270);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x3270) = 0;
+        ((AbilitySearchMenu *)arg0)->unk3270 = 0;
     }
 }
 #pragma cplusplus reset

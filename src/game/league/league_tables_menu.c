@@ -27,6 +27,54 @@
 #include "game/ui/number_text.h"
 #include "game/edit/looks_editor.h"
 
+/* League Head To Head Menu: 0x2C50 bytes. */
+typedef struct LeagueHeadToHeadMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ s32 unk2BA8;
+    /* 2BAC */ s32 unk2BAC;
+    /* 2BB0 */ s32 unk2BB0;
+    /* 2BB4 */ s32 unk2BB4;
+    /* 2BB8 */ s32 unk2BB8;
+    /* 2BBC */ s32 unk2BBC;
+    /* 2BC0 */ s32 unk2BC0;
+    /* 2BC4 */ s32 unk2BC4;
+    /* 2BC8 */ s32 unk2BC8;
+    /* 2BCC */ s32 unk2BCC;
+    /* 2BD0 */ s32 unk2BD0;
+    /* 2BD4 */ s32 unk2BD4;
+    /* 2BD8 */ s32 unk2BD8;
+    /* 2BDC */ s32 unk2BDC;
+    /* 2BE0 */ s32 unk2BE0;
+    /* 2BE4 */ s32 unk2BE4;
+    /* 2BE8 */ s32 unk2BE8;
+    /* 2BEC */ s32 unk2BEC;
+    /* 2BF0 */ s32 unk2BF0;
+    /* 2BF4 */ s32 unk2BF4;
+    /* 2BF8 */ s32 unk2BF8;
+    /* 2BFC */ s32 unk2BFC;
+    /* 2C00 */ s32 unk2C00;
+    /* 2C04 */ s32 unk2C04;
+    /* 2C08 */ s32 unk2C08;
+    /* 2C0C */ s32 unk2C0C;
+    /* 2C10 */ s32 unk2C10;
+    /* 2C14 */ s32 unk2C14;
+    /* 2C18 */ s32 unk2C18;
+    /* 2C1C */ s32 unk2C1C;
+    /* 2C20 */ s32 unk2C20;
+    /* 2C24 */ s32 unk2C24;
+    /* 2C28 */ s32 unk2C28;
+    /* 2C2C */ s32 unk2C2C;
+    /* 2C30 */ s32 unk2C30;
+    /* 2C34 */ s32 unk2C34;
+    /* 2C38 */ s32 unk2C38;
+    /* 2C3C */ s32 unk2C3C;
+    /* 2C40 */ s32 unk2C40;
+    /* 2C44 */ s32 unk2C44;
+    /* 2C48 */ s32 unk2C48;
+    /* 2C4C */ s32 unk2C4C;
+} LeagueHeadToHeadMenu;
+
 /* Index of the first of the four records whose counter has run out, or -1. */
 
 extern void Pane_SetPos(void *, void *);
@@ -669,49 +717,49 @@ s32 LeagueHeadToHeadMenu_Destroy(register s32 arg0, register int arg1) {
 
 void LeagueHeadToHeadMenu_Init(void *arg0) {
     SeasonScreen_Init(arg0);
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BA8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BCC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BAC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BEC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BB0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BF0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BF4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BF8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BFC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C00) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C04) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BB4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C08) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C0C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BB8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BBC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C4C) = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BA4 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BA8 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BC0 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BC4 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BC8 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BCC = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BD0 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BD4 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BAC = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BD8 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BDC = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BE0 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BE4 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BE8 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BEC = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BB0 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BF0 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BF4 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BF8 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BFC = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C00 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C04 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BB4 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C08 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C0C = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C10 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C14 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C18 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C1C = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BB8 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C20 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C24 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C28 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C2C = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C30 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C34 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2BBC = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C38 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C3C = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C40 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C44 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C48 = 0;
+    ((LeagueHeadToHeadMenu *)arg0)->unk2C4C = 0;
 }
 
 #pragma cplusplus on

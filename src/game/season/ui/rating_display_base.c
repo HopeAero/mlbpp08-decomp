@@ -20,6 +20,13 @@
 #include "game/ui/label_and_slides.h"
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/ui/batter_grade_row.h"
+
+/* Growth Values Tree: 0x158 bytes. */
+typedef struct GrowthValuesTree {
+    /* 000 */ s32 unk0;
+    /* 004 */ s32 unk4;
+    u8 pad8[0x150];
+} GrowthValuesTree;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -1584,8 +1591,8 @@ s32 *GrowthValuesMap_CopyPosition(s32 *arg0, s32 *arg1) { *arg0 = *arg1; return 
 void GrowthValuesMap_SetPosition(int* arg0, int arg1) { *arg0 = arg1; }
 
 void GrowthValuesTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((GrowthValuesTree *)arg0)->unk0 = 0;
+    ((GrowthValuesTree *)arg0)->unk4 = 0;
 }
 
 extern void GrowthValuesTree_Clear(void *);

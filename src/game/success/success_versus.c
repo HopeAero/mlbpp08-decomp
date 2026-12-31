@@ -26,6 +26,8 @@
 #include "engine/file/surf_builder.h"
 #include "game/match/cpu_sub.h"
 #include "game/screen.h"
+#include "game/success/success_shop_data.h"
+#include "game/success/success_versus_data.h"
 
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
@@ -942,10 +944,10 @@ extern "C" void SuccessVersus_UpdateScore(void *arg0) {
 /* Builds the title of the versus screen. */
 void SuccessVersus_BuildTitle(void *arg0) {
     extern u32 lbl_1_data_5ACE0[];
-    if (*(s32 *)((u8 *)arg0 + 0x1BC) < 4) {
-        *(s32 *)((u8 *)arg0 + 0x100) = (s32)SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup((void *)(*(s32 *)((u8 *)arg0 + 0x100)), 0x1099, lbl_1_data_5ACE0[*(s32 *)((u8 *)arg0 + 0x1BC)]);
-        *(s32 *)((u8 *)arg0 + 0x104) = (s32)Picture_AddFromImage((void *)(*(s32 *)((u8 *)arg0 + 0xF8)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)arg0 + 0x100)), 1)), 0);
+    if (((SuccessVersus *)arg0)->unk1BC < 4) {
+        ((SuccessVersus *)arg0)->surfBuilder100 = (s32)SurfBuilder_Create(0x40);
+        SurfBuilder_AddGroup((void *)(((SuccessVersus *)arg0)->surfBuilder100), 0x1099, lbl_1_data_5ACE0[((SuccessVersus *)arg0)->unk1BC]);
+        ((SuccessVersus *)arg0)->picture104 = (s32)Picture_AddFromImage((void *)(((SuccessVersus *)arg0)->unkF8), (void *)((s32)SurfBuilder_Build((void *)(((SuccessVersus *)arg0)->surfBuilder100), 1)), 0);
     }
 }
 #pragma cplusplus on
@@ -989,7 +991,7 @@ extern "C" void SuccessVersus_BuildTeams(void *arg0) {
 extern "C" void SuccessVersus_BuildLogos(void *arg0) {
     s32 *p;
     s32 i;
-    if (*(s32 *)((u8 *)arg0 + 0x18C) == 0) {
+    if (((SuccessVersus *)arg0)->unk18C == 0) {
         p = (s32 *)arg0;
         for (i = 0; i < 2; i++) {
             V21DA9C *obj;
@@ -1000,7 +1002,7 @@ extern "C" void SuccessVersus_BuildLogos(void *arg0) {
             obj->vf10(0);
             p++;
         }
-        *(u16 *)((u8 *)arg0 + 0x194) = 0;
+        ((SuccessVersus *)arg0)->unk194 = 0;
     }
 }
 #pragma cplusplus reset
@@ -1082,7 +1084,7 @@ typedef struct LogoPlace { s16 x; s16 step; } LogoPlace;
 __declspec(section ".rodata") LogoPlace lbl_1_rodata_1A4A8[2] = { { 44, 280 }, { 24, 328 } };
 /* Gives the place of a logo by the kind of screen. */
 s32 SuccessVersus_GetLogoX(u8 *arg0, s32 arg1) {
-    s32 i = *(s32 *)(arg0 + 0x1B8) != 0;
+    s32 i = ((SuccessVersus *)arg0)->unk1B8 != 0;
     return lbl_1_rodata_1A4A8[i].x + arg1 * lbl_1_rodata_1A4A8[i].step;
 }
 
@@ -1109,19 +1111,19 @@ void SuccessVersus_BuildVsSign(u8 *arg0) {
     u32 *p2;
     s32 i;
     Math_ClearVec4(v);
-    *(s32 *)(arg0 + 0x110) = Picture_AddFromFile(*(s32 *)(arg0 + 0xF4), 0x1099, d[0x3F], d[0x40]);
-    *(s32 *)(arg0 + 0x114) = (s32)SurfBuilder_Create(0x40);
+    ((SuccessVersus *)arg0)->picture110 = Picture_AddFromFile(((SuccessVersus *)arg0)->unkF4, 0x1099, d[0x3F], d[0x40]);
+    ((SuccessVersus *)arg0)->surfBuilder114 = (s32)SurfBuilder_Create(0x40);
     p2 = d + 0x48;
     p1 = d + 0x46;
     for (i = 0; i < 2; i++) {
-        SurfBuilder_AddFromFileAtPlace((void *)(*(s32 *)(arg0 + 0x114)), 0x1099, (u32)*p1, 0x1099, (u32)*p2);
+        SurfBuilder_AddFromFileAtPlace((void *)(((SuccessVersus *)arg0)->surfBuilder114), 0x1099, (u32)*p1, 0x1099, (u32)*p2);
         p2++;
         p1++;
     }
-    *(s32 *)(arg0 + 0x118) = (s32)Picture_AddFromImage((void *)(*(s32 *)(arg0 + 0xF4)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x114)), 1)), 0);
-    arg0[0x19A] = 0;
-    *(s16 *)(arg0 + 0x1A0) = 0;
-    *(s16 *)(arg0 + 0x1B2) = 0;
+    ((SuccessVersus *)arg0)->picture118 = (s32)Picture_AddFromImage((void *)(((SuccessVersus *)arg0)->unkF4), (void *)((s32)SurfBuilder_Build((void *)(((SuccessVersus *)arg0)->surfBuilder114), 1)), 0);
+    ((SuccessVersus *)arg0)->unk19A = 0;
+    ((SuccessVersus *)arg0)->unk1A0 = 0;
+    ((SuccessVersus *)arg0)->unk1B2 = 0;
 }
 #pragma cplusplus on
 /* Makes the VS sign fall in from large to normal size. */
@@ -1239,10 +1241,10 @@ extern "C" void *SuccessShop_Create(void *arg0, void *arg1, void *arg2) {
     extern void SuccessShop_Prepare(void *);
     extern void SuccessShop_Init(void *);
     SuccessWindow_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_5AE78);
-    M2C_FIELD(arg0, void **, 0x5C) = arg1;
+    ((SuccessShop *)arg0)->vtable = ((u8 *)lbl_1_data_5AE78);
+    ((SuccessShop *)arg0)->unk5C = arg1;
     M2C_FIELD(arg0, void **, 0x6C) = arg2;
-    M2C_FIELD(arg0, u8 *, 0x68) = 0;
+    ((SuccessShop *)arg0)->unk68 = 0;
     SuccessShop_Prepare(arg0);
     SuccessShop_Init(arg0);
     ((Unk21E318 *)arg0)->vf1C(0);
@@ -1263,8 +1265,8 @@ void* SuccessShop_Destroy(void* arg0, int arg1) {
 void SuccessShop_ForgetChild(void *arg0, void *arg1) {
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (((void *(*)(void))Task_GetCaller)() == M2C_FIELD(arg0, void **, 0x60)) {
-            M2C_FIELD(arg0, void **, 0x60) = 0;
+        if (((void *(*)(void))Task_GetCaller)() == ((SuccessShop *)arg0)->unk60) {
+            ((SuccessShop *)arg0)->unk60 = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -1279,7 +1281,7 @@ extern "C" int SuccessShop_WaitExit(void *);
 extern "C" int SuccessShop_Finish(void *);
 /* Runs the shop through its steps. */
 extern "C" void SuccessShop_Update(void *arg0) {
-    switch (*(s8 *)((u8 *)arg0 + 0x35)) {
+    switch (((SuccessShop *)arg0)->unk35) {
     case 0:
         if ((u32)SuccessShop_LoadFiles(arg0) == 1) ((V21E470 *)arg0)->vf1C(1);
         break;
@@ -1437,22 +1439,22 @@ s32 SuccessShop_ReadButtons(u8 *arg0) {
 extern "C" void SuccessShop_ChangePage(u8 *arg0) {
     s8 old;
     Sound_Post(0x1004);
-    old = arg0[0x40];
-    if (old >= (arg0 + 0x220)[(s8)arg0[0x107]]) {
-        arg0[0x40] = (arg0 + 0x220)[(s8)arg0[0x107]] - 1;
-        if ((s8)arg0[0x40] < 0) {
-            arg0[0x40] = 0;
+    old = ((SuccessShop *)arg0)->unk40;
+    if (old >= (arg0 + 0x220)[(s8)((SuccessShop *)arg0)->unk107]) {
+        ((SuccessShop *)arg0)->unk40 = (arg0 + 0x220)[(s8)((SuccessShop *)arg0)->unk107] - 1;
+        if ((s8)((SuccessShop *)arg0)->unk40 < 0) {
+            ((SuccessShop *)arg0)->unk40 = 0;
         }
     }
-    if ((s8)arg0[0x40] < 3) {
-        arg0[0xFD] = arg0[0x40];
-        if ((arg0 + 0x220)[(s8)arg0[0x107]] == 0) {
-            arg0[0x40] = 3;
+    if ((s8)((SuccessShop *)arg0)->unk40 < 3) {
+        ((SuccessShop *)arg0)->unkFD = ((SuccessShop *)arg0)->unk40;
+        if ((arg0 + 0x220)[(s8)((SuccessShop *)arg0)->unk107] == 0) {
+            ((SuccessShop *)arg0)->unk40 = 3;
             ((Unk21F478 *)arg0)->vf24();
-        } else if (old != (s8)arg0[0x40]) {
+        } else if (old != (s8)((SuccessShop *)arg0)->unk40) {
             ((Unk21F478 *)arg0)->vf24();
         }
-    } else if (old != (s8)arg0[0x40]) {
+    } else if (old != (s8)((SuccessShop *)arg0)->unk40) {
         ((Unk21F478 *)arg0)->vf24();
     }
     SuccessShop_Refresh(arg0, 0);
@@ -1629,7 +1631,7 @@ extern "C" {   s32 SuccessShop_GetEntryItem(void *, s32);      s32 SuccessItem_A
 /* Buys or sells what is pointed at, undoes, changes between buying and selling, or finishes. */
 extern "C" s32 SuccessShop_Select(u8 *self)
 {
-    u8 raw = self[0x40];
+    u8 raw = ((SuccessShop *)self)->unk40;
     s32 c = (s8)raw;
     if (c == 3) {
         void *p;
@@ -1645,23 +1647,23 @@ extern "C" s32 SuccessShop_Select(u8 *self)
         return 0;
     } else if ((u8)(raw - 5) <= 1) {
         Sound_Post(0x1001);
-        if ((s8)self[0x40] == 5) W(0x6C) = 0;
+        if ((s8)((SuccessShop *)self)->unk40 == 5) W(0x6C) = 0;
         else W(0x6C) = 1;
         SuccessShop_Reset(self, 2);
         {
-            s32 p = (s8)self[0x107];
-            self[0xFE] = 0;
-            self[0xFF] = 0;
-            self[0x100] = 0;
-            self[0x101] = 0;
-            self[0x102] = 0;
-            self[0x103] = 0;
+            s32 p = (s8)((SuccessShop *)self)->unk107;
+            ((SuccessShop *)self)->unkFE = 0;
+            ((SuccessShop *)self)->unkFF = 0;
+            ((SuccessShop *)self)->unk100 = 0;
+            ((SuccessShop *)self)->unk101 = 0;
+            ((SuccessShop *)self)->unk102 = 0;
+            ((SuccessShop *)self)->unk103 = 0;
             if (self[0x226 + p * 512]) {
-                self[0x40] = 0;
+                ((SuccessShop *)self)->unk40 = 0;
             } else if (W(0x6C) == 0) {
-                self[0x40] = 6;
+                ((SuccessShop *)self)->unk40 = 6;
             } else {
-                self[0x40] = 5;
+                ((SuccessShop *)self)->unk40 = 5;
             }
         }
         SuccessShop_Refresh(self, 0);
@@ -1683,10 +1685,10 @@ extern "C" s32 SuccessShop_Select(u8 *self)
                 } else {
                     SuccessItem_Add(lbl_1_bss_E850, n);
                     {
-                        u8 k = self[0x1441];
+                        u8 k = ((SuccessShop *)self)->unk1441;
                         if ((s8)k < 0xC) {
                             (self + (s8)k)[0x1435] = n;
-                            self[0x1441] = k + 1;
+                            ((SuccessShop *)self)->unk1441 = k + 1;
                         }
                     }
                 }
@@ -1717,7 +1719,7 @@ extern "C" s32 SuccessShop_Select(u8 *self)
         if (r == 0) {
             s32 p;
             Sound_Post(0x1001);
-            p = (s8)self[0x107];
+            p = (s8)((SuccessShop *)self)->unk107;
             if (p == 0) {
                 if (n < 0xC) self[0x104 + W(0x6C)] |= 2;
                 else if (n < 0x18) self[0x104 + W(0x6C)] |= 4;
@@ -1741,14 +1743,14 @@ extern "C" s32 SuccessShop_Select(u8 *self)
 s32 SuccessShop_Cancel(u8 *arg0) {
     s8 old;
     Sound_Post(0x1002);
-    old = arg0[0x40];
-    if (arg0[0x104] + arg0[0x105] != 0) {
-        if (old != 4) arg0[0x40] = 4;
-        else arg0[0x40] = 3;
+    old = ((SuccessShop *)arg0)->unk40;
+    if (((SuccessShop *)arg0)->unk104 + ((SuccessShop *)arg0)->unk105 != 0) {
+        if (old != 4) ((SuccessShop *)arg0)->unk40 = 4;
+        else ((SuccessShop *)arg0)->unk40 = 3;
     } else {
-        arg0[0x40] = 3;
+        ((SuccessShop *)arg0)->unk40 = 3;
     }
-    if (old != (s8)arg0[0x40]) {
+    if (old != (s8)((SuccessShop *)arg0)->unk40) {
         ((struct Unk21F478 *)arg0)->vf24();
         SuccessShop_DrawDescription(arg0);
     }
@@ -1757,7 +1759,7 @@ s32 SuccessShop_Cancel(u8 *arg0) {
 
 /* Offers to put on the gear just bought, one kind at a time. */
 s32 SuccessShop_UpdateEquipOffer(u8 *arg0) {
-    u8 raw = arg0[0x69];
+    u8 raw = ((SuccessShop *)arg0)->unk69;
     s8 state = raw;
     if (state == 0) {
         s32 r;
@@ -1768,26 +1770,26 @@ s32 SuccessShop_UpdateEquipOffer(u8 *arg0) {
         if (r == -1) {
             return 0;
         }
-        x = arg0[0x106] + 2;
-        if (*(s32 *)(arg0 + 0x6C) == 1) {
+        x = ((SuccessShop *)arg0)->unk106 + 2;
+        if (((SuccessShop *)arg0)->unk6C == 1) {
             x += 4;
         }
         SuccessShop_Ask(arg0, x);
-        arg0[0x69]++;
+        ((SuccessShop *)arg0)->unk69++;
     } else if (state == 1) {
-        if ((s8)arg0[0x109] == 0) {
-            if ((s8)arg0[0x10A] == 1) {
-                arg0[0x69] = raw + 1;
+        if ((s8)((SuccessShop *)arg0)->unk109 == 0) {
+            if ((s8)(u8)((SuccessShop *)arg0)->unk10A == 1) {
+                ((SuccessShop *)arg0)->unk69 = raw + 1;
             } else {
-                arg0[0x69] = 0;
+                ((SuccessShop *)arg0)->unk69 = 0;
             }
         }
     } else if (state == 2) {
-        *(s32 *)(arg0 + 0x60) = SuccessEquipList_Open(arg0, *(s32 *)(arg0 + 0x5C), 1, arg0[0x106]);
-        arg0[0x69]++;
+        *(s32 *)(arg0 + 0x60) = SuccessEquipList_Open(arg0, *(s32 *)(arg0 + 0x5C), 1, ((SuccessShop *)arg0)->unk106);
+        ((SuccessShop *)arg0)->unk69++;
     } else {
         if (SuccessEquipList_Get() == 0) {
-            arg0[0x69] = 0;
+            ((SuccessShop *)arg0)->unk69 = 0;
         }
     }
     return 1;

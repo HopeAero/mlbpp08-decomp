@@ -10,6 +10,14 @@
 #include "game/ui/batter_grade_row.h"
 #include "engine/memory.h"
 
+/* Color Number Label: 0x1F0 bytes. */
+typedef struct ColorNumberLabel {
+    u8 pad0[0x1E0];
+    /* 1E0 */ void *unk1E0;
+    /* 1E4 */ s32 unk1E4;
+    u8 pad1E8[0x8];
+} ColorNumberLabel;
+
 #pragma cplusplus on
 class VObj {
 public:
@@ -173,10 +181,10 @@ extern "C" void ColorNumberLabel_SetNumber(void *arg0, s32 arg1) {
     } else {
         Layout_LoadPoint(pos, 0x93B, 0x40000044);
     }
-    NumberText_SetSpacing(*(void **)((u8 *)arg0 + 0x1E0), -7);
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x1E0), pos[0], pos[1]);
-    NumberText_SetValue(*(void **)((u8 *)arg0 + 0x1E0), arg1, 1, 0);
-    *(s32 *)((u8 *)arg0 + 0x1E4) = arg1;
+    NumberText_SetSpacing(((ColorNumberLabel *)arg0)->unk1E0, -7);
+    Pane_SetPosXY(((ColorNumberLabel *)arg0)->unk1E0, pos[0], pos[1]);
+    NumberText_SetValue(((ColorNumberLabel *)arg0)->unk1E0, arg1, 1, 0);
+    ((ColorNumberLabel *)arg0)->unk1E4 = arg1;
 }
 
 /* Writes dashes in place of the number when no colour was chosen. */
@@ -184,9 +192,9 @@ extern "C" void ColorNumberLabel_SetNone(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x93B, 0x40000044);
-    NumberText_SetValue(*(void **)((u8 *)arg0 + 0x1E0), 0, 2, 1);
-    NumberText_SetSpacing(*(void **)((u8 *)arg0 + 0x1E0), -5);
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x1E0), pos[0], pos[1]);
+    NumberText_SetValue(((ColorNumberLabel *)arg0)->unk1E0, 0, 2, 1);
+    NumberText_SetSpacing(((ColorNumberLabel *)arg0)->unk1E0, -5);
+    Pane_SetPosXY(((ColorNumberLabel *)arg0)->unk1E0, pos[0], pos[1]);
 }
 
 /* Creates the word and the number of the label of the chosen colour. */
@@ -199,11 +207,11 @@ extern "C" void ColorNumberLabel_Build(void *arg0) {
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x93B, 0x4000004C);
     obj = NumberText_Create(arg0, 0xB, 0x10);
-    *(void **)((u8 *)arg0 + 0x1E0) = obj;
+    ((ColorNumberLabel *)arg0)->unk1E0 = obj;
     Pane_SetRoot(obj, 0);
-    NumberText_SetAlign(*(void **)((u8 *)arg0 + 0x1E0), 0);
-    NumberText_SetSpacing(*(void **)((u8 *)arg0 + 0x1E0), -7);
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x1E0), pos[0], pos[1]);
+    NumberText_SetAlign(((ColorNumberLabel *)arg0)->unk1E0, 0);
+    NumberText_SetSpacing(((ColorNumberLabel *)arg0)->unk1E0, -7);
+    Pane_SetPosXY(((ColorNumberLabel *)arg0)->unk1E0, pos[0], pos[1]);
 }
 
 #pragma cplusplus reset

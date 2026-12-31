@@ -18,6 +18,13 @@
 #include "game/life/life_trait_panel.h"
 #include "game/match/cpu_sub.h"
 #include "engine/2d/picture_group.h"
+
+/* Life Save Card: 0xC60 bytes. */
+typedef struct LifeSaveCard {
+    u8 pad0[0x110];
+    /* 110 */ void *unk110;
+    u8 pad114[0xB4C];
+} LifeSaveCard;
 #pragma cplusplus on
 class VObj4C6E44 {
 public:
@@ -537,10 +544,10 @@ extern "C" void LifeSaveCard_BuildPanel(void *arg0) {
     Layout_LoadPoint(a, (s32)panelFile_4C61D0, (s32)photoPlaces_4C61D0[0]);
     Layout_LoadPoint(b, (s32)panelFile_4C61D0, (s32)photoPlaces_4C61D0[1]);
     obj = Screen_CreatePanel(arg0, 0);
-    *(void **)((u8 *)arg0 + 0x110) = obj;
+    ((LifeSaveCard *)arg0)->unk110 = obj;
     ((void (*)(void *, s32))Pane_SetRoot)(obj, 0);
     (*(VObj4C6E44 **)((u8 *)arg0 + 0x110))->vf3C(b[0] - a[0], b[1] - a[1]);
-    ((void (*)(void *, void *))Pane_SetPos)(*(void **)((u8 *)arg0 + 0x110), a);
+    ((void (*)(void *, void *))Pane_SetPos)(((LifeSaveCard *)arg0)->unk110, a);
 }
 #pragma cplusplus reset
 

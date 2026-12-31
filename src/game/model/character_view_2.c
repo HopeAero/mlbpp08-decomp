@@ -20,6 +20,28 @@
 #include "game/model/model_set.h"
 #include "game/system/quat.h"
 #include "game/screen.h"
+
+/* Character View: 0x48A0 bytes. */
+typedef struct CharacterView {
+    u8 pad0[0x35];
+    /* 0035 */ u8 unk35;
+    u8 pad36[0x47EA];
+    /* 4820 */ f32 unk4820;
+    /* 4824 */ f32 unk4824;
+    /* 4828 */ f32 unk4828;
+    /* 482C */ f32 unk482C;
+    /* 4830 */ f32 unk4830;
+    /* 4834 */ f32 unk4834;
+    /* 4838 */ f32 unk4838;
+    /* 483C */ f32 unk483C;
+    /* 4840 */ f32 unk4840;
+    /* 4844 */ f32 unk4844;
+    /* 4848 */ f32 unk4848;
+    /* 484C */ f32 unk484C;
+    u8 pad4850[0x20];
+    /* 4870 */ s32 unk4870;
+    u8 pad4874[0x2C];
+} CharacterView;
 #pragma cplusplus on
 extern "C" void Vec_AddSelf(void *, void *);
 #pragma cplusplus reset
@@ -1219,7 +1241,7 @@ extern "C" void CharacterView_Update(u8 *arg0) {
     steps.v = lbl_1_data_1EB10;
     steps.w = lbl_1_data_1EB1C;
     CharacterViewAnim_Update(arg0 + 0x4790);
-    if (arg0[0x35] && CharacterViewAnim_IsMoving(arg0 + 0x4790) && Model_IsFaceReady(arg0 + 0x1F70) && Model_IsUniformReady(arg0 + 0x1F70)) {
+    if (((CharacterView *)arg0)->unk35 && CharacterViewAnim_IsMoving(arg0 + 0x4790) && Model_IsFaceReady(arg0 + 0x1F70) && Model_IsUniformReady(arg0 + 0x1F70)) {
         ((Actor14CB60 *)(arg0 + 0x500))->vf10(1);
     }
     o->index++;
@@ -1390,18 +1412,18 @@ extern "C" void CharacterView_ThrowBat(u8 *p) {
         {
             f32 r[4] __attribute__((aligned(16)));
             Mtx_GetTranslation(r, &m);
-            *(f32 *)(p + 0x4820) = r[0];
-            *(f32 *)(p + 0x4824) = r[1];
-            *(f32 *)(p + 0x4828) = r[2];
-            *(f32 *)(p + 0x482C) = r[3];
+            ((CharacterView *)p)->unk4820 = r[0];
+            ((CharacterView *)p)->unk4824 = r[1];
+            ((CharacterView *)p)->unk4828 = r[2];
+            ((CharacterView *)p)->unk482C = r[3];
         }
         {
             f32 r[4] __attribute__((aligned(16)));
             Vec_Subtract(r, to, (f32 *)(p + 0x4820));
-            *(f32 *)(p + 0x4840) = r[0];
-            *(f32 *)(p + 0x4844) = r[1];
-            *(f32 *)(p + 0x4848) = r[2];
-            *(f32 *)(p + 0x484C) = r[3];
+            ((CharacterView *)p)->unk4840 = r[0];
+            ((CharacterView *)p)->unk4844 = r[1];
+            ((CharacterView *)p)->unk4848 = r[2];
+            ((CharacterView *)p)->unk484C = r[3];
         }
         Vec_SetLength((f32 *)(p + 0x4840), 6.4814816f);
         Quat_FromMatrix(p + 0x4830, &m);
@@ -1416,8 +1438,8 @@ extern "C" void CharacterView_ThrowBat(u8 *p) {
         }
         Quat_FromAxisAngle(p + 0x4850, axis, 0.62831855f);
         Quat_Normalize(p + 0x4850);
-        *(s32 *)(p + *(s32 *)(p + 0x4870) * 4 + 0x4864) += 1;
-        for (i = *(s32 *)(p + 0x4870) + 1; i < 3; i++) {
+        *(s32 *)(p + ((CharacterView *)p)->unk4870 * 4 + 0x4864) += 1;
+        for (i = ((CharacterView *)p)->unk4870 + 1; i < 3; i++) {
             *(s32 *)(p + i * 4 + 0x4864) = 0;
         }
         Quat_Destroy(q, -1);
@@ -1436,21 +1458,21 @@ extern "C" void CharacterView_UpdateFlyingBat(u8 *p) {
     {
         VecS14DACC q;
         Quat_Multiply(&q, p + 0x4850, p + 0x4830);
-        *(f32 *)(p + 0x4830) = q.x;
-        *(f32 *)(p + 0x4834) = q.y;
-        *(f32 *)(p + 0x4838) = q.z;
-        *(f32 *)(p + 0x483C) = q.w;
+        ((CharacterView *)p)->unk4830 = q.x;
+        ((CharacterView *)p)->unk4834 = q.y;
+        ((CharacterView *)p)->unk4838 = q.z;
+        ((CharacterView *)p)->unk483C = q.w;
         Quat_Destroy(&q, -1);
     }
     Quat_Normalize(p + 0x4830);
     Quat_ToMatrix(p + 0x4830, &m);
-    *(f32 *)(p + 0x4844) -= 0.01f;
+    ((CharacterView *)p)->unk4844 -= 0.01f;
     Vec_AddSelf(p + 0x4820, p + 0x4840);
     Mtx_SetTranslation(&m, p + 0x4820);
     Node3D_SetLocalMatrix(p + 0x4570, &m);
-    if (*(f32 *)(p + 0x4828) > 100.0f) {
-        *(s32 *)(p + *(s32 *)(p + 0x4870) * 4 + 0x4864) += 1;
-        for (i = *(s32 *)(p + 0x4870) + 1; i < 3; i++) {
+    if (((CharacterView *)p)->unk4828 > 100.0f) {
+        *(s32 *)(p + ((CharacterView *)p)->unk4870 * 4 + 0x4864) += 1;
+        for (i = ((CharacterView *)p)->unk4870 + 1; i < 3; i++) {
             *(s32 *)(p + i * 4 + 0x4864) = 0;
         }
     }
@@ -1463,8 +1485,8 @@ extern "C" void Vec_AddSelf(void *, void *);
 extern "C" void CharacterView_WaitThrowMotion(u8 *arg0) {
     s32 i;
     if (CharacterViewAnim_IsThrowStarting(arg0 + 0x4790)) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x4870) * 4 + 0x4864) = 1;
-        for (i = *(s32 *)(arg0 + 0x4870) + 1; i < 3; i += 1) {
+        *(s32 *)(arg0 + ((CharacterView *)arg0)->unk4870 * 4 + 0x4864) = 1;
+        for (i = ((CharacterView *)arg0)->unk4870 + 1; i < 3; i += 1) {
             *(s32 *)(arg0 + i * 4 + 0x4864) = 0;
         }
     }

@@ -26,6 +26,19 @@
 #include "engine/system/task.h"
 #include "game/success/success_match.h"
 
+/* Success Stage: 0x30D0 bytes. */
+typedef struct SuccessStage {
+    u8 pad0[0x3C];
+    /* 003C */ void *unk3C;
+    /* 0040 */ s8 unk40;
+    u8 pad41[0xBB];
+    /* 00FC */ s32 unkFC;
+    /* 0100 */ s32 unk100;
+    u8 pad104[0xC2];
+    /* 01C6 */ u8 unk1C6;
+    u8 pad1C7[0x2F09];
+} SuccessStage;
+
 /* a picture and the place where it is drawn */
 void SuccessWipe_Place(u8 *arg0);
 extern void SuccessMap_Scroll(u8 *arg0, s32 arg1);
@@ -941,8 +954,8 @@ void SuccessStage_ForgetChild(void *arg0, void *arg1) {
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = Task_GetCaller();
-        if (p == M2C_FIELD(arg0, void **, 0x3C)) {
-            M2C_FIELD(arg0, void **, 0x3C) = 0;
+        if (p == ((SuccessStage *)arg0)->unk3C) {
+            ((SuccessStage *)arg0)->unk3C = 0;
         } else if (p == M2C_FIELD(arg0, void **, 0xFC)) {
             M2C_FIELD(arg0, void **, 0xFC) = 0;
         } else if (p == M2C_FIELD(arg0, void **, 0x100)) {
@@ -961,18 +974,18 @@ extern "C" void SuccessTabButtons_Blink(u8 *, s32);
 /* Updates everything on the stage every frame. */
 extern "C" void SuccessStage_Update(u8 *arg0) {
     s32 i;
-    if (*(s8 *)(arg0 + 0x40) == 0) {
+    if (((SuccessStage *)arg0)->unk40 == 0) {
         if (FileList_IsLoaded((void *)scenes17900) == 0) {
             return;
         }
-        if (arg0[0x1C6] & 2) {
+        if (((SuccessStage *)arg0)->unk1C6 & 2) {
             if (FileLoader_IsBusy(Engine_GetFiles()) != 0) {
                 return;
             }
-            arg0[0x1C6] ^= 2;
+            ((SuccessStage *)arg0)->unk1C6 ^= 2;
         }
         LoadingSign_Show(0);
-        (*(s8 *)(arg0 + 0x40))++;
+        (((SuccessStage *)arg0)->unk40)++;
     }
     for (i = 0; i < 2; i++) {
         SuccessMap_Update(arg0, i);
@@ -996,13 +1009,13 @@ extern "C" void SuccessStage_Update(u8 *arg0) {
 void SuccessStage_Release(u8 *arg0) {
     s32 r;
     SuccessStage_DestroyParts(arg0);
-    if (SuccessFaceFiles_Get() != 0 && *(s32 *)(arg0 + 0x100) != 0) {
-        Task_Kill((void *)(*(s32 *)(arg0 + 0x100)));
-        *(s32 *)(arg0 + 0x100) = 0;
+    if (SuccessFaceFiles_Get() != 0 && ((SuccessStage *)arg0)->unk100 != 0) {
+        Task_Kill((void *)(((SuccessStage *)arg0)->unk100));
+        ((SuccessStage *)arg0)->unk100 = 0;
     }
-    if (SuccessBackground_Get() != 0 && *(s32 *)(arg0 + 0xFC) != 0) {
-        Task_Kill((void *)(*(s32 *)(arg0 + 0xFC)));
-        *(s32 *)(arg0 + 0xFC) = 0;
+    if (SuccessBackground_Get() != 0 && ((SuccessStage *)arg0)->unkFC != 0) {
+        Task_Kill((void *)(((SuccessStage *)arg0)->unkFC));
+        ((SuccessStage *)arg0)->unkFC = 0;
     }
     r = (s32)SuccessStatusPanel_Get();
     if ((unsigned)r != 0 && r != 0) {
@@ -1258,7 +1271,7 @@ extern "C" void SuccessStage_DestroyParts(void *arg0) {
 
 /* Tells whether the stage has its files. */
 s32 SuccessStage_IsReady(void *arg0) {
-    return M2C_FIELD(arg0, s8 *, 0x40) != 0;
+    return ((SuccessStage *)arg0)->unk40 != 0;
 }
 
 /* Gives the layer where the main screen draws. */

@@ -16,6 +16,17 @@
 #include "game/life/life_stats_cells.h"
 #include "game/season/ui/player_search_result_list.h"
 #include "game/ui/batter_grade_row.h"
+
+/* Row Widget List: 0x10C bytes. */
+typedef struct RowWidgetList {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x8];
+    /* 018 */ void *unk18;
+    u8 pad1C[0xF0];
+} RowWidgetList;
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -435,12 +446,12 @@ int RowWidgetList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((RowWidgetList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((RowWidgetList *)arg0)->unk18 + 4) = node;
+    ((RowWidgetList *)arg0)->unk18 = node;
+    ((RowWidgetList *)arg0)->unk8 += 1;
+    ((RowWidgetList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -488,9 +499,9 @@ int ColumnWidthList_ReadCount(int* arg0) { return arg0[1]; }
 
 extern u32 lbl_1_data_14087C[3];
 void *RowWidgetList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = lbl_1_data_14087C;
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((RowWidgetList *)arg0)->vtable = lbl_1_data_14087C;
+    ((RowWidgetList *)arg0)->unk8 = (s32)arg0;
+    ((RowWidgetList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 

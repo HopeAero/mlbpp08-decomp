@@ -24,6 +24,18 @@
 #include "engine/math/vec.h"
 #include "game/roster/player_code.h"
 #include "game/screen.h"
+
+/* Runner Boxes: 0xC1C0 bytes. */
+typedef struct RunnerBoxes {
+    u8 pad0[0xC0];
+    /* 00C0 */ u8 unkC0;
+    /* 00C1 */ u8 unkC1;
+    u8 padC2[0x31E];
+    /* 03E0 */ void *unk3E0;
+    /* 03E4 */ void *unk3E4;
+    /* 03E8 */ void *unk3E8;
+    u8 pad3EC[0xBDD4];
+} RunnerBoxes;
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -999,7 +1011,7 @@ struct ObjBA5D0 {
 };
 /* Hides the names, the frames and the buttons of the little windows. */
 extern "C" void RunnerBoxes_HideParts(u8 *arg0) {
-    if (arg0[0xC1] != 0) {
+    if (((RunnerBoxes *)arg0)->unkC1 != 0) {
         u8 *p = arg0;
         u8 *q = arg0 + 0xE0;
         u8 *r = arg0 + 0x3F0;
@@ -1017,7 +1029,7 @@ extern "C" void RunnerBoxes_HideParts(u8 *arg0) {
 
 /* Hides the names of the runners of the little windows. */
 extern "C" void RunnerBoxes_HideNames(u8 *arg0) {
-    if (arg0[0xC1] != 0) {
+    if (((RunnerBoxes *)arg0)->unkC1 != 0) {
         u8 *p = arg0;
         s32 i;
         for (i = 0; i < 3; i++, p += 4) {
@@ -1029,15 +1041,15 @@ extern "C" void RunnerBoxes_HideNames(u8 *arg0) {
 #pragma cplusplus on
 /* Shows the names of the runners that are on base. */
 extern "C" void RunnerBoxes_ShowNames(u8 *arg0) {
-    if (arg0[0xC1] != 0) {
+    if (((RunnerBoxes *)arg0)->unkC1 != 0) {
         if (gAtBat[0x37B90] != 0) {
-            ((VObjB8094Cls *)*(void **)(arg0 + 0x3E0))->vf10(1);
+            ((VObjB8094Cls *)((RunnerBoxes *)arg0)->unk3E0)->vf10(1);
         }
         if (gAtBat[0x37BB8] != 0 && gAtBat[0x375D8] == 1) {
-            ((VObjB8094Cls *)*(void **)(arg0 + 0x3E4))->vf10(1);
+            ((VObjB8094Cls *)((RunnerBoxes *)arg0)->unk3E4)->vf10(1);
         }
         if (gAtBat[0x37BE0] != 0) {
-            ((VObjB8094Cls *)*(void **)(arg0 + 0x3E8))->vf10(1);
+            ((VObjB8094Cls *)((RunnerBoxes *)arg0)->unk3E8)->vf10(1);
         }
     }
 }
@@ -1050,7 +1062,7 @@ extern "C" void fn_1_BA4C4(void *arg0, s32 arg1) {
 extern "C" void RunnerBoxes_SetBoxVisible(ObjBA5D0 *, s32, s32);
 /* Shows or hides the little windows of the runners. */
 extern "C" void RunnerBoxes_SetVisible(void *arg0, s32 arg1) {
-    ((u8 *)arg0)[0xC0] = arg1;
+    ((RunnerBoxes *)arg0)->unkC0 = arg1;
     if (gAtBat[0x37B90] != 0) {
         RunnerBoxes_SetBoxVisible((ObjBA5D0 *)arg0, 0, arg1);
     }

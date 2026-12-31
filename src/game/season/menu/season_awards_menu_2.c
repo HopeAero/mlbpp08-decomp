@@ -23,6 +23,16 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/batter_grade_row.h"
+
+/* Season Awards Menu: 0x2C50 bytes. */
+typedef struct SeasonAwardsMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ s32 unk2BA8;
+    /* 2BAC */ s32 unk2BAC;
+    /* 2BB0 */ s32 unk2BB0;
+    u8 pad2BB4[0x9C];
+} SeasonAwardsMenu;
 #pragma cplusplus on
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
@@ -277,9 +287,9 @@ __declspec(section ".rodata") static Rod37C10Tbl pageMethods55D = { {
 void SeasonAwardsMenu_SetStep(void *arg0, s32 arg1) {
     Rod37C10Tbl tbl;
     Rod37C10Ent sel;
-    *(s32 *)((u8 *)arg0 + 0x2BA4) = arg1;
+    ((SeasonAwardsMenu *)arg0)->unk2BA4 = arg1;
     tbl = pageMethods55D;
-    sel = tbl.e[*(s32 *)((u8 *)arg0 + 0x2BA4)];
+    sel = tbl.e[((SeasonAwardsMenu *)arg0)->unk2BA4];
     SeasonAwardsMenu_InstallStepMethod(arg0, &sel);
 }
 
@@ -296,26 +306,26 @@ void SeasonAwardsMenu_InstallStepMethod(void *__restrict arg0, void *__restrict 
 
 /* Changes award pages or leaves the awards display. */
 void SeasonAwardsMenu_HandlePageInput(void *arg0) {
-    s32 sel = *(s32 *)((u8 *)arg0 + 0x2BA4);
+    s32 sel = ((SeasonAwardsMenu *)arg0)->unk2BA4;
     if (Input_IsPreviousTabPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
         sel--;
-        *(s32 *)((u8 *)arg0 + 0x2BAC) = *(s32 *)((u8 *)arg0 + 0x2BA4);
-        *(s32 *)((u8 *)arg0 + 0x2BB0) = 0;
+        ((SeasonAwardsMenu *)arg0)->unk2BAC = ((SeasonAwardsMenu *)arg0)->unk2BA4;
+        ((SeasonAwardsMenu *)arg0)->unk2BB0 = 0;
         if (sel < 0) {
             sel = 6;
         }
-        *(s32 *)((u8 *)arg0 + 0x2BA8) = sel;
+        ((SeasonAwardsMenu *)arg0)->unk2BA8 = sel;
         SeasonAwardsMenu_SetStep(arg0, 7);
     } else if (Input_IsNextTabPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
         sel++;
-        *(s32 *)((u8 *)arg0 + 0x2BAC) = *(s32 *)((u8 *)arg0 + 0x2BA4);
-        *(s32 *)((u8 *)arg0 + 0x2BB0) = 0;
+        ((SeasonAwardsMenu *)arg0)->unk2BAC = ((SeasonAwardsMenu *)arg0)->unk2BA4;
+        ((SeasonAwardsMenu *)arg0)->unk2BB0 = 0;
         if (sel > 6) {
             sel = 0;
         }
-        *(s32 *)((u8 *)arg0 + 0x2BA8) = sel;
+        ((SeasonAwardsMenu *)arg0)->unk2BA8 = sel;
         SeasonAwardsMenu_SetStep(arg0, 7);
     } else if (Input_IsAcceptPressed(0)) {
         SeasonScreen_FinishWithSound(arg0, 1, 1);

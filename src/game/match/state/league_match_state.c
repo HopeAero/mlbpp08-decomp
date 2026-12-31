@@ -20,6 +20,13 @@
 #include "game/sound/commentary_task.h"
 #include "game/quick_play/quick_play_screen.h"
 #include "game/roster/player_code.h"
+
+/* League Match State: 0x3AE4 bytes. */
+typedef struct LeagueMatchState {
+    u8 pad0[0x3AA8];
+    /* 3AA8 */ void *unk3AA8;
+    u8 pad3AAC[0x38];
+} LeagueMatchState;
 #pragma dont_reuse_strings on
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
@@ -1325,7 +1332,7 @@ void LeagueMatchState_RunQuickPlay(u8 *arg0) {
 
 /* Opens quick play for a League match, from its beginning. */
 void LeagueMatchState_OpenQuickPlay(u8 *arg0) {
-    *(void **)(arg0 + 0x3AA8) = fn_1_506554(0, arg0, Engine_GetRootNode(), -1);
+    ((LeagueMatchState *)arg0)->unk3AA8 = fn_1_506554(0, arg0, Engine_GetRootNode(), -1);
     LeagueMatchState_SetStep(arg0 + 0x3AAC, 2);
 }
 const s32 lbl_1_rodata_25F40[2] = { 0, 0 };
@@ -1336,7 +1343,7 @@ void LeagueMatchState_ReopenQuickPlay(u8 *arg0) {
     void *r;
     Fade_SetOpacity(0.0f);
     r = fn_1_506554(1, arg0, Engine_GetRootNode(), -1);
-    *(void **)(arg0 + 0x3AA8) = r;
+    ((LeagueMatchState *)arg0)->unk3AA8 = r;
     LeagueMatchState_SetStep(arg0 + 0x3AAC, 2);
 }
 
@@ -1370,7 +1377,7 @@ void LeagueMatchState_RunQuickPlayLoad(u8 *arg0) {
     LeagueMatchState_RunLevel(arg0 + 0x3AAC, lbl_1_data_1227F0, 3);
     if (LeagueMatchState_IsInnerOver(arg0 + 0x3AAC, 3) != 0) {
         MatchState_SetPhase(arg0, 2);
-        QuickPlayScreen_StartBuilding(*(void **)(arg0 + 0x3AA8));
+        QuickPlayScreen_StartBuilding(((LeagueMatchState *)arg0)->unk3AA8);
         Sound_PlayMusic(Engine_GetSound(), 0x3C14, 0);
         LeagueMatchState_NextStep(arg0 + 0x3AAC);
     }
@@ -1379,13 +1386,13 @@ void LeagueMatchState_RunQuickPlayLoad(u8 *arg0) {
 
 /* Starts loading the quick play screen (League). */
 void LeagueMatchState_StartQuickPlayLoad(u8 *arg0) {
-    QuickPlayScreen_StartLoading(*(void **)(arg0 + 0x3AA8));
+    QuickPlayScreen_StartLoading(((LeagueMatchState *)arg0)->unk3AA8);
     LeagueMatchState_NextStep(arg0 + 0x3AAC);
 }
 
 /* Waits until the quick play screen is loaded (League). */
 void LeagueMatchState_WaitQuickPlayLoad(u8 *arg0) {
-    if (fn_1_506668(*(void **)(arg0 + 0x3AA8)) != 0) {
+    if (fn_1_506668(((LeagueMatchState *)arg0)->unk3AA8) != 0) {
         LeagueMatchState_NextStep(arg0 + 0x3AAC);
     }
 }
@@ -1395,16 +1402,16 @@ void fn_1_3013CC(void) {
 
 /* Watches quick play: the match may end, go to the field or open another screen (League). */
 void LeagueMatchState_UpdateQuickPlay(u8 *arg0) {
-    if (QuickPlay_IsScreenOver(*(void **)(arg0 + 0x3AA8)) != 0) {
-        QuickPlayScreen_ReleaseFiles(*(void **)(arg0 + 0x3AA8));
-        Task_Kill(*(void **)(arg0 + 0x3AA8));
+    if (QuickPlay_IsScreenOver(((LeagueMatchState *)arg0)->unk3AA8) != 0) {
+        QuickPlayScreen_ReleaseFiles(((LeagueMatchState *)arg0)->unk3AA8);
+        Task_Kill(((LeagueMatchState *)arg0)->unk3AA8);
         MatchState_SetPhase(arg0, 3);
         LeagueMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 0, 3);
-    } else if (QuickPlay_WantsField(*(void **)(arg0 + 0x3AA8)) != 0) {
-        QuickPlayScreen_ReleaseFiles(*(void **)(arg0 + 0x3AA8));
-        Task_Kill(*(void **)(arg0 + 0x3AA8));
+    } else if (QuickPlay_WantsField(((LeagueMatchState *)arg0)->unk3AA8) != 0) {
+        QuickPlayScreen_ReleaseFiles(((LeagueMatchState *)arg0)->unk3AA8);
+        Task_Kill(((LeagueMatchState *)arg0)->unk3AA8);
         LeagueMatchState_SetStep(arg0 + 0x3AAC, 4);
-    } else if (QuickPlay_WantsScreen(*(void **)(arg0 + 0x3AA8)) != 0) {
+    } else if (QuickPlay_WantsScreen(((LeagueMatchState *)arg0)->unk3AA8) != 0) {
         LeagueMatchState_SetStep(arg0 + 0x3AAC, 8);
     }
 }
@@ -1456,9 +1463,9 @@ void LeagueMatchState_EnterField(u8 *arg0) {
 
 /* Closes quick play and opens the screen the user asked for (League). */
 void LeagueMatchState_LeaveQuickPlay(u8 *arg0) {
-    u32 v = QuickPlay_GetAskedScreen(*(u8 **)(arg0 + 0x3AA8));
-    QuickPlayScreen_ReleaseFiles(*(void **)(arg0 + 0x3AA8));
-    Task_Kill(*(void **)(arg0 + 0x3AA8));
+    u32 v = QuickPlay_GetAskedScreen((u8 *)((LeagueMatchState *)arg0)->unk3AA8);
+    QuickPlayScreen_ReleaseFiles(((LeagueMatchState *)arg0)->unk3AA8);
+    Task_Kill(((LeagueMatchState *)arg0)->unk3AA8);
     MatchSub_SaveBackup();
     Scene_RequestChange(Scene_GetManager(), v);
     LeagueMatchState_NextStep(arg0 + 0x3AAC);

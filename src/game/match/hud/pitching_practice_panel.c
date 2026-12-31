@@ -15,6 +15,21 @@
 #include "engine/scene/node3d.h"
 #include "engine/model/model_node.h"
 #include "game/screen.h"
+
+/* Pitching Practice Panel: 0x830 bytes. */
+typedef struct PitchingPracticePanel {
+    u8 pad0[0x38];
+    /* 038 */ void *unk38;
+    /* 03C */ void *unk3C;
+    /* 040 */ void *unk40;
+    /* 044 */ s32 unk44;
+    /* 048 */ s32 unk48;
+    /* 04C */ s32 unk4C;
+    /* 050 */ s32 unk50;
+    u8 pad54[0x10C];
+    /* 160 */ s32 unk160;
+    u8 pad164[0x6CC];
+} PitchingPracticePanel;
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -205,21 +220,21 @@ void *PitchingPracticePanel_Create(void *p, void *a, void *b) {
 
     UpdateTask_Create(((u8 *)p));
     *(u32 **)((u8 *)p) = ((u32 *)lbl_1_data_9C34);
-    *(void **)(((u8 *)p) + 0x38) = a;
-    *(void **)(((u8 *)p) + 0x3C) = b;
+    ((PitchingPracticePanel *)p)->unk38 = a;
+    ((PitchingPracticePanel *)p)->unk3C = b;
     *(s32 *)(((u8 *)p) + 0x40) = 0;
-    *(s32 *)(((u8 *)p) + 0x44) = 0;
+    ((PitchingPracticePanel *)p)->unk44 = 0;
     Picture_Create(((u8 *)p) + 0x60);
-    *(s32 *)(((u8 *)p) + 0x160) = 0;
+    ((PitchingPracticePanel *)p)->unk160 = 0;
     Picture_Create(((u8 *)p) + 0x170);
     ModelNode_Init(((u8 *)p) + 0x270);
     ModelNode_Init(((u8 *)p) + 0x380);
     Picture_Create(((u8 *)p) + 0x490);
     Picture_Create(((u8 *)p) + 0x590);
     Picture_Create(((u8 *)p) + 0x6E0);
-    *(s32 *)(((u8 *)p) + 0x48) = 0;
-    *(s32 *)(((u8 *)p) + 0x4C) = 0;
-    *(s32 *)(((u8 *)p) + 0x50) = 0;
+    ((PitchingPracticePanel *)p)->unk48 = 0;
+    ((PitchingPracticePanel *)p)->unk4C = 0;
+    ((PitchingPracticePanel *)p)->unk50 = 0;
     for (i = 0; i < 9; i++) {
         ((f32 *)(((u8 *)p) + 0x690))[i] = 0.0f;
         ((f32 *)(((u8 *)p) + 0x6B4))[i] = 0.0f;
@@ -611,8 +626,8 @@ int fn_1_952A4(int arg0) {
 
 /* Writes the name of the chosen pitch in the panel of pitching practice. */
 void PitchingPracticePanel_RefreshPitchName(void *arg0) {
-    PitchName_Refresh(*(void **)((char *)arg0 + 0x40));
-    PitchName_SetVisible(*(void **)((char *)arg0 + 0x40), 1);
+    PitchName_Refresh(((PitchingPracticePanel *)arg0)->unk40);
+    PitchName_SetVisible(((PitchingPracticePanel *)arg0)->unk40, 1);
 }
 #pragma cplusplus on
 #pragma scheduling once

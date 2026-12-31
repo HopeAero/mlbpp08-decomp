@@ -13,6 +13,7 @@
 #include "engine/2d/picture.h"
 #include "engine/file/surf_builder.h"
 #include "game/success/success_stage.h"
+#include "game/success/success_item_menu_data.h"
 
 /* a picture and the place where it is drawn */
 
@@ -401,7 +402,7 @@ extern "C" u32 SuccessItemMenu_Slide(void *arg0, int arg1) {
         }
     }
     r = ((VObj1E9440 *)arg0)->vf34();
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x84), 0.0f, *(s16 *)((u8 *)arg0 + 0x44));
+    Pane_SetPosXY(((SuccessItemMenu *)arg0)->unk84, 0.0f, ((SuccessItemMenu *)arg0)->unk44);
     return r != 0;
 }
 
@@ -486,14 +487,14 @@ extern "C" void SuccessItemMenu_DrawPlace(u8 *arg0, s32 arg1) {
     if (item != 0) {
         s32 ok;
         SuccessItemMenu_DrawPicture(arg0, 1, item < 0x50 ? 4 : 5, arg1);
-        SuccessItem_AddIcon(item, *(void **)(arg0 + 0x74), lbl_1_data_505F8[arg1 * 2] + 2, lbl_1_data_505F8[arg1 * 2 + 1] + 2);
+        SuccessItem_AddIcon(item, ((SuccessItemMenu *)arg0)->unk74, lbl_1_data_505F8[arg1 * 2] + 2, lbl_1_data_505F8[arg1 * 2 + 1] + 2);
         ok = 1;
-        arg0[0xCC] |= 4;
-        if (*(s32 *)(arg0 + 0x64) == 3) {
+        ((SuccessItemMenu *)arg0)->unkCC |= 4;
+        if (((SuccessItemMenu *)arg0)->unk64 == 3) {
             if (SuccessItem_IsPresent(arg0, item) != 0) {
                 ok = 0;
             }
-        } else if (*(s32 *)(arg0 + 0x64) == 2 || SuccessItem_TestUse(arg0, item) == 1) {
+        } else if (((SuccessItemMenu *)arg0)->unk64 == 2 || SuccessItem_TestUse(arg0, item) == 1) {
             ok = 0;
         }
         if (ok) {
@@ -566,10 +567,10 @@ extern "C" void SuccessItemMenu_RefreshAfterRemoval(u8 *arg0) {
     Obj1EF804 *self = (Obj1EF804 *)arg0;
     s32 idx;
     SuccessItemMenu_Refresh(arg0);
-    idx = (s8)arg0[0x40];
+    idx = (s8)((SuccessItemMenu *)arg0)->unk40;
     if ((arg0 + idx)[0xD8] == 0) {
         if (idx != 0) {
-            arg0[0x40] = arg0[0x40] - 1;
+            ((SuccessItemMenu *)arg0)->unk40 = ((SuccessItemMenu *)arg0)->unk40 - 1;
         }
         self->vf24();
         SuccessItemMenu_DrawDescription(arg0);
@@ -637,22 +638,22 @@ extern "C" void SuccessItemMenu_DrawDescription(void *arg0) {
 /* Draws the cursor of the bag screen. */
 extern "C" void SuccessItemMenu_DrawCursor(u8 *arg0) {
     s32 flag = 0;
-    if ((arg0 + (s8)arg0[0x40])[0xD8] != 0) {
+    if ((arg0 + (s8)((SuccessItemMenu *)arg0)->unk40)[0xD8] != 0) {
         Obj1F01B0 *obj;
         s32 idx;
-        if (*(s8 *)(arg0 + 0xE4) != 0 || *(s8 *)(arg0 + 0xEC) != 0) {
-            arg0[0x42] = 1;
+        if ((s8)((SuccessItemMenu *)arg0)->unkE4 != 0 || ((SuccessItemMenu *)arg0)->unkEC != 0) {
+            ((SuccessItemMenu *)arg0)->unk42 = 1;
         }
         obj = *(Obj1F01B0 **)(arg0 + 0x38);
         if (obj != 0) {
             delete obj;
             *(Obj1F01B0 **)(arg0 + 0x38) = 0;
         }
-        *(void **)(arg0 + 0x38) = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(*(void **)(arg0 + 0x38), 0xEF5, lbl_1_data_505D0[(s8)arg0[0x42]]);
-        Picture_SetData(*(void **)(arg0 + 0x3C), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x38)), 1)));
-        idx = (s8)arg0[0x40] * 2;
-        Pane_SetPosXY(*(void **)(arg0 + 0x3C), (f32)lbl_1_data_505F8[idx], (f32)lbl_1_data_505F8[idx + 1]);
+        ((SuccessItemMenu *)arg0)->surfBuilder38 = SurfBuilder_Create(0x40);
+        SurfBuilder_AddGroup(((SuccessItemMenu *)arg0)->surfBuilder38, 0xEF5, lbl_1_data_505D0[(s8)((SuccessItemMenu *)arg0)->unk42]);
+        Picture_SetData(((SuccessItemMenu *)arg0)->unk3C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x38)), 1)));
+        idx = (s8)((SuccessItemMenu *)arg0)->unk40 * 2;
+        Pane_SetPosXY(((SuccessItemMenu *)arg0)->unk3C, (f32)lbl_1_data_505F8[idx], (f32)lbl_1_data_505F8[idx + 1]);
         flag = 1;
     }
     (*(Obj1EBD04 **)(arg0 + 0x3C))->vf10(flag);
@@ -663,23 +664,23 @@ extern "C" void SuccessItemMenu_DrawCursor(u8 *arg0) {
 extern "C" void SuccessItemMenu_BuildDiscardWindow(u8 *arg0) {
     s32 mgr;
 
-    *(void **)(arg0 + 0xA0) = Picture_AddEmpty(*(void **)(arg0 + 0x84));
-    *(void **)(arg0 + 0x9C) = SurfBuilder_Create(0x40);
+    ((SuccessItemMenu *)arg0)->emptyA0 = Picture_AddEmpty(((SuccessItemMenu *)arg0)->unk84);
+    ((SuccessItemMenu *)arg0)->surfBuilder9C = SurfBuilder_Create(0x40);
     mgr = (s32)SuccessStage_Get();
     if (mgr != 0) {
-        SuccessWindow_SetHelpBox((void *)mgr, *(void **)(arg0 + 0xA0), *(void **)(arg0 + 0x9C), 0, 0xE, 5);
+        SuccessWindow_SetHelpBox((void *)mgr, ((SuccessItemMenu *)arg0)->emptyA0, ((SuccessItemMenu *)arg0)->surfBuilder9C, 0, 0xE, 5);
     }
-    ((Obj1EBD04 *)*(void **)(arg0 + 0xA0))->vf10(0);
-    *(void **)(arg0 + 0xAC) = SuccessWindow_CreateText(*(void **)(arg0 + 0xA0), 0x1A, 0x1A, 0);
-    arg0[0xE8] = 0;
-    arg0[0xEB] = 0;
-    arg0[0xEA] = 0;
-    *(void **)(arg0 + 0xC4) = SurfBuilder_Create(0x40);
-    *(void **)(arg0 + 0xC8) = Picture_AddEmpty(*(void **)(arg0 + 0x84));
-    SurfBuilder_AddFromFile(*(void **)(arg0 + 0xC4), 0xEF5, 0x4000C704);
-    Picture_SetData(*(void **)(arg0 + 0xC8), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0xC4)), 1)));
-    ((Obj1EBD04 *)*(void **)(arg0 + 0xC8))->vf10(0);
-    arg0[0xE4] = 0;
+    ((Obj1EBD04 *)((SuccessItemMenu *)arg0)->emptyA0)->vf10(0);
+    ((SuccessItemMenu *)arg0)->textAC = SuccessWindow_CreateText(((SuccessItemMenu *)arg0)->emptyA0, 0x1A, 0x1A, 0);
+    ((SuccessItemMenu *)arg0)->unkE8 = 0;
+    ((SuccessItemMenu *)arg0)->unkEB = 0;
+    ((SuccessItemMenu *)arg0)->unkEA = 0;
+    ((SuccessItemMenu *)arg0)->surfBuilderC4 = SurfBuilder_Create(0x40);
+    ((SuccessItemMenu *)arg0)->emptyC8 = Picture_AddEmpty(((SuccessItemMenu *)arg0)->unk84);
+    SurfBuilder_AddFromFile(((SuccessItemMenu *)arg0)->surfBuilderC4, 0xEF5, 0x4000C704);
+    Picture_SetData(((SuccessItemMenu *)arg0)->emptyC8, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0xC4)), 1)));
+    ((Obj1EBD04 *)((SuccessItemMenu *)arg0)->emptyC8)->vf10(0);
+    ((SuccessItemMenu *)arg0)->unkE4 = 0;
 }
 #pragma cplusplus reset
 
@@ -688,17 +689,17 @@ extern "C" void SuccessItemMenu_BuildDiscardWindow(u8 *arg0) {
 /* Draws one picture at a place of the bag. */
 extern "C" void SuccessItemMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), 0xEF5, lbl_1_data_505D0[arg2], lbl_1_data_505F8[arg3 * 2], lbl_1_data_505F8[arg3 * 2 + 1]);
-    arg0[0xCC] = arg0[0xCC] | (1 << arg1);
+    ((SuccessItemMenu *)arg0)->unkCC = ((SuccessItemMenu *)arg0)->unkCC | (1 << arg1);
 }
 
 /* Asks whether to throw away the item. */
 extern "C" void SuccessItemMenu_AskDiscard(u8 *arg0) {
-    arg0[0xE4] = 1;
-    ((Obj1EBD04 *)*(void **)(arg0 + 0xA0))->vf10(1);
-    SuccessWindow_ShowText(*(void **)(arg0 + 0xAC), lbl_1_data_50648, 0x2E, 0x16);
-    *(s16 *)(arg0 + 0xE6) = -0x50;
+    ((SuccessItemMenu *)arg0)->unkE4 = 1;
+    ((Obj1EBD04 *)((SuccessItemMenu *)arg0)->emptyA0)->vf10(1);
+    SuccessWindow_ShowText(((SuccessItemMenu *)arg0)->textAC, lbl_1_data_50648, 0x2E, 0x16);
+    ((SuccessItemMenu *)arg0)->unkE6 = -0x50;
     SuccessItemMenu_PlaceDiscardWindow(arg0);
-    arg0[0xE8] = 0;
+    ((SuccessItemMenu *)arg0)->unkE8 = 0;
     arg0[0xE9] = 0;
 }
 
@@ -756,8 +757,8 @@ extern "C" s32 SuccessItemMenu_AnswerDiscard(u8 *arg0) {
     s32 flip = 0;
     if (Input_IsAcceptPressed(0) != 0) {
         Sound_Post(0x1001);
-        if (((s8 *)arg0)[0xE9] == 0) {
-            SuccessItem_RemoveFromBag(lbl_1_bss_E850, (arg0 + ((s8 *)arg0)[0x40])[0xD8]);
+        if (((SuccessItemMenu *)arg0)->unkE9 == 0) {
+            SuccessItem_RemoveFromBag(lbl_1_bss_E850, (arg0 + (s8)((SuccessItemMenu *)arg0)->unk40)[0xD8]);
             SuccessItemMenu_RefreshAfterRemoval(arg0);
             return 1;
         }
@@ -768,18 +769,18 @@ extern "C" s32 SuccessItemMenu_AnswerDiscard(u8 *arg0) {
         return -1;
     }
     if (Input_IsRightPressed(0) != 0) {
-        if (((s8 *)arg0)[0xE9] == 0) {
+        if (((SuccessItemMenu *)arg0)->unkE9 == 0) {
             flip = 1;
         }
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (((s8 *)arg0)[0xE9] != 0) {
+        if (((SuccessItemMenu *)arg0)->unkE9 != 0) {
             flip = 1;
         }
     }
     if (flip != 0) {
         arg0[0xE9] ^= 1;
-        arg0[0xEA] = 0;
-        arg0[0xEB] = 1;
+        ((SuccessItemMenu *)arg0)->unkEA = 0;
+        ((SuccessItemMenu *)arg0)->unkEB = 1;
         SuccessItemMenu_BlinkDiscardChoice(arg0);
         Sound_Post(0x1000);
     }
@@ -802,22 +803,22 @@ extern "C" void SuccessItemMenu_PlaceDiscardWindow(void *);
 /* Shows or hides the mark on yes or no in the discard question. */
 extern "C" void SuccessItemMenu_BlinkDiscardChoice(u8 *arg0) {
     s32 on;
-    if (*(s8 *)(arg0 + 0xE8) != 0 && *(s8 *)(arg0 + 0xEB) != 0) {
-        Pane_SetPosXY(*(void **)(arg0 + 0xC8), (f32)(*(s8 *)(arg0 + 0xE9) * 0x47 + 0x116), 17.0f);
+    if ((s8)((SuccessItemMenu *)arg0)->unkE8 != 0 && *(s8 *)(arg0 + 0xEB) != 0) {
+        Pane_SetPosXY(((SuccessItemMenu *)arg0)->emptyC8, (f32)(((SuccessItemMenu *)arg0)->unkE9 * 0x47 + 0x116), 17.0f);
         on = 1;
     } else {
         on = 0;
     }
-    ((Obj1EBD04 *)*(void **)(arg0 + 0xC8))->vf10(on);
+    ((Obj1EBD04 *)((SuccessItemMenu *)arg0)->emptyC8)->vf10(on);
 }
 #pragma cplusplus reset
 
 /* Builds the hidden message that tells what an item did. */
 extern "C" void SuccessItemMenu_BuildMessage(u8 *arg0) {
-    *(void **)(arg0 + 0xA8) = Picture_AddEmpty(*(void **)(arg0 + 0x84));
-    *(void **)(arg0 + 0xB0) = SuccessWindow_CreateText(*(void **)(arg0 + 0x84), 0x2E, 0x17, 0);
+    ((SuccessItemMenu *)arg0)->emptyA8 = Picture_AddEmpty(((SuccessItemMenu *)arg0)->unk84);
+    ((SuccessItemMenu *)arg0)->textB0 = SuccessWindow_CreateText(((SuccessItemMenu *)arg0)->unk84, 0x2E, 0x17, 0);
     arg0[0xEC] = 0;
-    *(s16 *)(arg0 + 0xEE) = 0x200;
+    ((SuccessItemMenu *)arg0)->unkEE = 0x200;
     SuccessItemMenu_PlaceMessage(arg0);
 }
 

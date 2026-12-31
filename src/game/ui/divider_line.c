@@ -17,6 +17,14 @@
 #include "game/arrange/uniform_editor.h"
 #include "game/ui/batter_grade_row.h"
 #include "engine/file/file_data.h"
+
+/* Divider Line: 0x1E0 bytes. */
+typedef struct DividerLine {
+    u8 pad0[0xDC];
+    /* 0DC */ void *unkDC;
+    /* 0E0 */ void *surfBuilder;
+    u8 padE4[0xFC];
+} DividerLine;
 extern void DividerLine_Build();
 extern void DividerPieceList_FreeLink(void *);
 
@@ -666,15 +674,15 @@ void DividerLine_Build(u8 *obj) {
     u8 *win;
     s32 i;
 
-    *(void **)(obj + 0xE0) = SurfBuilder_Create(0x40);
+    ((DividerLine *)obj)->surfBuilder = SurfBuilder_Create(0x40);
     win = (u8 *)Memory_NewInHeap(0x100, 1);
     if (win != 0) {
         win = (u8 *)Picture_Create(win);
     }
-    *(void **)(obj + 0xDC) = win;
+    ((DividerLine *)obj)->unkDC = win;
     Screen_AttachNode(win, obj);
-    Pane_SetRoot(*(void **)(obj + 0xDC), 0);
-    Picture_SetAutoPos(*(void **)(obj + 0xDC), 0);
+    Pane_SetRoot(((DividerLine *)obj)->unkDC, 0);
+    Picture_SetAutoPos(((DividerLine *)obj)->unkDC, 0);
     {
         u32 id[10] = { 0x400703B4, 0x40070324, 0x4007036C, 0x400702DC, 0x400703FC,
                        0x40070444, 0x4007048C, 0x400704D4, 0x4007051C, 0x40070564 };

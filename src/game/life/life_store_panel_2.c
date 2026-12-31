@@ -22,6 +22,31 @@
 #include "game/league/league_flow.h"
 #include "game/match/hud/zone_grid.h"
 #include "game/season/ui/season_team_cell.h"
+
+/* Life Empty Panel: 0x19C bytes. */
+typedef struct LifeEmptyPanel {
+    /* 000 */ u32 unk0;
+    u8 pad4[0x198];
+} LifeEmptyPanel;
+
+/* Life Mood Panel: 0x3E0 bytes. */
+typedef struct LifeMoodPanel {
+    u8 pad0[0x19C];
+    /* 19C */ s32 unk19C;
+    u8 pad1A0[0x214];
+    /* 3B4 */ s16 unk3B4;
+    /* 3B6 */ s16 unk3B6;
+    /* 3B8 */ s16 unk3B8;
+    /* 3BA */ s16 unk3BA;
+    /* 3BC */ s16 unk3BC;
+    u8 pad3BE[0x2];
+    /* 3C0 */ f32 unk3C0;
+    /* 3C4 */ f32 unk3C4;
+    /* 3C8 */ f32 unk3C8;
+    /* 3CC */ s32 unk3CC;
+    /* 3D0 */ s32 unk3D0;
+    u8 pad3D4[0xC];
+} LifeMoodPanel;
 #pragma pack(push, 1)
 #pragma pack(pop)
 extern void InsertPanel_SetStepDone(void *, s32);
@@ -164,7 +189,7 @@ extern "C" void LifeItemIconHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1
 /* Gives a panel of the talks that shows nothing its starting values. */
 void* LifeEmptyPanel_Create(void* arg0, void* arg1, void* arg2) {
     TalkPanel_Create(arg0);
-    M2C_FIELD(arg0, u32*, 0) = (u32)((u8 *)lbl_1_data_13AB40);
+    ((LifeEmptyPanel *)arg0)->unk0 = (u32)((u8 *)lbl_1_data_13AB40);
     return arg0;
 }
 
@@ -296,19 +321,19 @@ void LifeMoodPanel_Build(u8 *self) {
     a = p[0];
     p = Layout_GetPlace(0x1118, 0x40000058);
     fn_1_71920(self + 0x3B0, p);
-    *(f32 *)(self + 0x3C0) = (p[0] - a) / 100.0f;
+    ((LifeMoodPanel *)self)->unk3C0 = (p[0] - a) / 100.0f;
     w = (s32)LifeSeason_GetTeamState();
-    *(s32 *)(self + 0x3CC) = (u8)Life_GetOldTeamMood();
+    ((LifeMoodPanel *)self)->unk3CC = (u8)Life_GetOldTeamMood();
     r = (u8)LifeSeason_GetTeamMood((void *)w);
-    *(s32 *)(self + 0x3D0) = r;
-    *(s16 *)(self + 0x3BC) = *(s16 *)(self + 0x3B4) + r * *(f32 *)(self + 0x3C0);
-    *(s16 *)(self + 0x3BA) = *(s16 *)(self + 0x3B6);
-    *(s16 *)(self + 0x3B8) = *(s16 *)(self + 0x3B4) + *(s32 *)(self + 0x3CC) * *(f32 *)(self + 0x3C0);
-    *(f32 *)(self + 0x3C4) = (*(s16 *)(self + 0x3BC) - *(s16 *)(self + 0x3B8)) / 120.0f;
-    *(f32 *)(self + 0x3C8) = *(s16 *)(self + 0x3B8);
+    ((LifeMoodPanel *)self)->unk3D0 = r;
+    ((LifeMoodPanel *)self)->unk3BC = ((LifeMoodPanel *)self)->unk3B4 + r * ((LifeMoodPanel *)self)->unk3C0;
+    ((LifeMoodPanel *)self)->unk3BA = ((LifeMoodPanel *)self)->unk3B6;
+    ((LifeMoodPanel *)self)->unk3B8 = ((LifeMoodPanel *)self)->unk3B4 + ((LifeMoodPanel *)self)->unk3CC * ((LifeMoodPanel *)self)->unk3C0;
+    ((LifeMoodPanel *)self)->unk3C4 = (((LifeMoodPanel *)self)->unk3BC - ((LifeMoodPanel *)self)->unk3B8) / 120.0f;
+    ((LifeMoodPanel *)self)->unk3C8 = ((LifeMoodPanel *)self)->unk3B8;
     LifeMoodPanel_PlaceMark(self);
-    *(s32 *)(self + 0x19C) = 1;
-    if (*(s32 *)(self + 0x3CC) == *(s32 *)(self + 0x3D0)) *(s32 *)(self + 0x19C) = 2;
+    ((LifeMoodPanel *)self)->unk19C = 1;
+    if (((LifeMoodPanel *)self)->unk3CC == ((LifeMoodPanel *)self)->unk3D0) ((LifeMoodPanel *)self)->unk19C = 2;
 }
 }
 #pragma cplusplus reset
@@ -332,20 +357,20 @@ void LifeMoodPanel_PlaceMark(void *p);
 void LifeMoodPanel_UpdateOpen(u8 *self) {
     TalkPanel_UpdateOpen(self);
     InsertPanel_SetStepDone(self, 0);
-    if (*(s32 *)(self + 0x19C) == 1) goto c1;
-    if (*(s32 *)(self + 0x19C) == 2) goto c2;
+    if (((LifeMoodPanel *)self)->unk19C == 1) goto c1;
+    if (((LifeMoodPanel *)self)->unk19C == 2) goto c2;
     return;
 c1:
-    *(f32 *)(self + 0x3C8) += *(f32 *)(self + 0x3C4);
-    if (*(s32 *)(self + 0x3CC) < *(s32 *)(self + 0x3D0)) {
-        if (*(f32 *)(self + 0x3C8) >= (f32)*(s16 *)(self + 0x3BC)) {
-            *(s32 *)(self + 0x19C) = 2;
-            *(f32 *)(self + 0x3C8) = *(s16 *)(self + 0x3BC);
+    ((LifeMoodPanel *)self)->unk3C8 += ((LifeMoodPanel *)self)->unk3C4;
+    if (((LifeMoodPanel *)self)->unk3CC < ((LifeMoodPanel *)self)->unk3D0) {
+        if (((LifeMoodPanel *)self)->unk3C8 >= (f32)((LifeMoodPanel *)self)->unk3BC) {
+            ((LifeMoodPanel *)self)->unk19C = 2;
+            ((LifeMoodPanel *)self)->unk3C8 = ((LifeMoodPanel *)self)->unk3BC;
         }
     } else {
-        if (*(f32 *)(self + 0x3C8) <= (f32)*(s16 *)(self + 0x3BC)) {
-            *(s32 *)(self + 0x19C) = 2;
-            *(f32 *)(self + 0x3C8) = *(s16 *)(self + 0x3BC);
+        if (((LifeMoodPanel *)self)->unk3C8 <= (f32)((LifeMoodPanel *)self)->unk3BC) {
+            ((LifeMoodPanel *)self)->unk19C = 2;
+            ((LifeMoodPanel *)self)->unk3C8 = ((LifeMoodPanel *)self)->unk3BC;
         }
     }
     LifeMoodPanel_PlaceMark(self);

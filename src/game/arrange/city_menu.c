@@ -23,6 +23,7 @@
 #include "game/ui/stretch_frame.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/city_menu_data.h"
 
 #pragma cplusplus on
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
@@ -232,7 +233,7 @@ void CityMenu_FindCurrentCity(void *self) {
         s16 n = x / 2;
         u16 m = x % 2;
         s32 i;
-        for (i = 0; i < n; i++) *(s32 *)((u8 *)self + 0x2a44) = (*(s32 *)((u8 *)self + 0x2a44) + 1) % 5;
+        for (i = 0; i < n; i++) ((CityMenu *)self)->unk2A44 = (((CityMenu *)self)->unk2A44 + 1) % 5;
         if (n / 5 > 0) CityMenu_SkipPages((void *)self, n / 5);
         if (m == 1) CityMenu_MoveRight(self);
         CityMenu_ShowList(self);
@@ -241,7 +242,7 @@ void CityMenu_FindCurrentCity(void *self) {
         s16 n = x / 2;
         u16 m = x % 2;
         s32 i;
-        for (i = 0; i < n; i++) *(s32 *)((u8 *)self + 0x2a44) = (*(s32 *)((u8 *)self + 0x2a44) + 1) % 5;
+        for (i = 0; i < n; i++) ((CityMenu *)self)->unk2A44 = (((CityMenu *)self)->unk2A44 + 1) % 5;
         if (m == 1) CityMenu_MoveRight(self);
         CityMenu_ShowList(self);
     } else {
@@ -249,7 +250,7 @@ void CityMenu_FindCurrentCity(void *self) {
         s16 n = x / 2;
         u16 m = x % 2;
         s32 i;
-        for (i = 0; i < n; i++) *(s32 *)((u8 *)self + 0x2a44) = (*(s32 *)((u8 *)self + 0x2a44) + 1) % 5;
+        for (i = 0; i < n; i++) ((CityMenu *)self)->unk2A44 = (((CityMenu *)self)->unk2A44 + 1) % 5;
         if (n / 5 > 0) CityMenu_SkipPages((void *)self, n / 5);
         if (m == 1) CityMenu_MoveRight(self);
         CityMenu_ShowList(self);
@@ -282,7 +283,7 @@ void CityMenu_Build(u8 *arg0) {
             CityMenu_OpenList(arg0);
         }
     }
-    *(s32 *)(arg0 + 0x2A48) = 0;
+    ((CityMenu *)arg0)->unk2A48 = 0;
     CityMenu_FindCurrentCity(arg0);
     Screen_SetState(arg0, 5);
 }
@@ -367,12 +368,12 @@ void CityMenu_Update(u8 *self) {
     u8 *p;
     s32 i;
     Screen_Update(self);
-    if (*(s32 *)(self + 0x2A48) == 0) goto s0;
-    if (*(s32 *)(self + 0x2A48) == 1) goto s1;
-    if (*(s32 *)(self + 0x2A48) == 2) goto s2;
+    if (((CityMenu *)self)->unk2A48 == 0) goto s0;
+    if (((CityMenu *)self)->unk2A48 == 1) goto s1;
+    if (((CityMenu *)self)->unk2A48 == 2) goto s2;
     return;
 s0:
-    *(s32 *)(self + 0x2A48) = 1;
+    ((CityMenu *)self)->unk2A48 = 1;
     return;
 s1:
     e = self + 0x2A50;
@@ -380,7 +381,7 @@ s1:
     if (CityMenu_IsScrolling(self)) {
         for (i = 0; i < 3; i++, e += 0x520) Pane_SetClipping(e, 1);
     } else {
-        *(s32 *)(self + 0x2A48) = 2;
+        ((CityMenu *)self)->unk2A48 = 2;
         for (i = 0; i < 3; i++, e += 0x520) {
             Pane_SetRect(e, lbl_1_bss_7150);
             Pane_SetClipping(e, 1);
@@ -452,16 +453,16 @@ extern "C" void CityMenu_GoToLastPage(Obj40AD8 *arg0);
 
 /* Tells which of the ten cities that are seen the cursor is on. */
 s32 CityMenu_GetCell(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x2A40) + *(s32 *)((u8 *)arg0 + 0x2A44) * 2;
+    return ((CityMenu *)arg0)->unk2A40 + ((CityMenu *)arg0)->unk2A44 * 2;
 }
 
 /* Moves the cursor up in the cities, turning the page at the edge. */
 void CityMenu_MoveUp(void *arg0) {
     u8 *p = (u8 *)arg0 + CityMenu_GetTab(arg0) * 0x520;
-    if (*(s32 *)((u8 *)arg0 + 0x2A44) == 0 && *(s32 *)(p + 0x2F2C) == 0) {
+    if (((CityMenu *)arg0)->unk2A44 == 0 && *(s32 *)(p + 0x2F2C) == 0) {
         s32 n = *(s32 *)(p + 0x2F24) % 10;
-        *(s32 *)((u8 *)arg0 + 0x2A44) = (n + 1) / 2 - 1;
-        *(s32 *)((u8 *)arg0 + 0x2A40) = n % 2 - 1;
+        ((CityMenu *)arg0)->unk2A44 = (n + 1) / 2 - 1;
+        ((CityMenu *)arg0)->unk2A40 = n % 2 - 1;
         if (*(s32 *)(p + 0x2F28) > 1) {
             CityMenu_GoToLastPage(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x100E);
@@ -469,9 +470,9 @@ void CityMenu_MoveUp(void *arg0) {
             CityMenu_DrawCursor(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
-    } else if (--*(s32 *)((u8 *)arg0 + 0x2A44) < 0) {
+    } else if (--((CityMenu *)arg0)->unk2A44 < 0) {
         CityMenu_PagePrevious(arg0);
-        *(s32 *)((u8 *)arg0 + 0x2A44) = 4;
+        ((CityMenu *)arg0)->unk2A44 = 4;
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
     } else {
         CityMenu_DrawCursor(arg0);
@@ -489,7 +490,7 @@ void CityMenu_MoveDown(void *arg0) {
     s32 rest = *(s32 *)(q + 0x2F24) % 10;
     s32 next = CityMenu_GetCell(arg0) + 2;
     if (*(s32 *)(q + 0x2F2C) == *(s32 *)(q + 0x2F28) - 1 && next > rest - 1) {
-        *(s32 *)((u8 *)arg0 + 0x2A44) = 0;
+        ((CityMenu *)arg0)->unk2A44 = 0;
         if (*(s32 *)(q + 0x2F28) > 1) {
             CityMenu_GoToFirstPage((struct Obj40AD8 *)arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x100E);
@@ -497,9 +498,9 @@ void CityMenu_MoveDown(void *arg0) {
             CityMenu_DrawCursor(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
-    } else if (++*(s32 *)((u8 *)arg0 + 0x2A44) > 4) {
+    } else if (++((CityMenu *)arg0)->unk2A44 > 4) {
         CityMenu_PageNext((struct Obj40AD8 *)arg0);
-        *(s32 *)((u8 *)arg0 + 0x2A44) = 0;
+        ((CityMenu *)arg0)->unk2A44 = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
     } else {
         CityMenu_DrawCursor(arg0);
@@ -510,8 +511,8 @@ void CityMenu_MoveDown(void *arg0) {
 
 /* Moves the cursor to the left column of cities. */
 void CityMenu_MoveLeft(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x2A40) > 0) {
-        (*(s32 *)((u8 *)arg0 + 0x2A40))--;
+    if (((CityMenu *)arg0)->unk2A40 > 0) {
+        (((CityMenu *)arg0)->unk2A40)--;
         CityMenu_DrawCursor(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
@@ -520,12 +521,12 @@ void CityMenu_MoveLeft(void *arg0) {
 #pragma dont_inline on
 /* Moves the cursor to the right column of cities. */
 void CityMenu_MoveRight(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x2A40) < 1) {
+    if (((CityMenu *)arg0)->unk2A40 < 1) {
         u8 *q;
-        (*(s32 *)((u8 *)arg0 + 0x2A40))++;
+        (((CityMenu *)arg0)->unk2A40)++;
         q = (u8 *)arg0 + CityMenu_GetTab(arg0) * 0x520;
         if (*(s32 *)(q + 0x2F2C) * 10 + CityMenu_GetCell(arg0) >= *(s32 *)(q + 0x2F24)) {
-            (*(s32 *)((u8 *)arg0 + 0x2A44))--;
+            (((CityMenu *)arg0)->unk2A44)--;
         }
         CityMenu_DrawCursor(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -817,7 +818,7 @@ extern "C" void CityMenu_DrawCursor(void *arg0) {
     p = (u8 *)arg0 + CityMenu_GetTab(arg0) * 0x520;
     idx = *(s32 *)(p + 0x2F2C) * 10 + CityMenu_GetCell(arg0);
     Pane_GetWorldPos(pos, ((VCls40A10 *)(p + 0x2F50))->vf14(idx));
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x2938), pos[0] - 1.0f, pos[1] - 1.0);
+    Pane_SetPosXY(((CityMenu *)arg0)->unk2938, pos[0] - 1.0f, pos[1] - 1.0);
 }
 #pragma dont_inline reset
 
@@ -844,7 +845,7 @@ extern "C" void CityMenu_PagePrevious(Obj40AD8 *arg0) {
     arg0->listSlide.vf28();
     arg0->listSlide.vf10(8, 0.0f, v);
     arg0->listSlide.vf18(p + 0x2B30);
-    ScrollBar_SetPosition(*(void **)((u8 *)arg0 + 0x2948), *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
+    ScrollBar_SetPosition(((CityMenu *)arg0)->unk2948, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
     (*(VCls40954 **)((u8 *)arg0 + 0x2938))->vf10(0);
 }
 
@@ -860,7 +861,7 @@ extern "C" void CityMenu_PageNext(Obj40AD8 *arg0) {
     arg0->listSlide.vf28();
     arg0->listSlide.vf10(8, 0.0f, v);
     arg0->listSlide.vf18(p + 0x2B30);
-    ScrollBar_SetPosition(*(void **)((u8 *)arg0 + 0x2948), *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
+    ScrollBar_SetPosition(((CityMenu *)arg0)->unk2948, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
     (*(VCls40954 **)((u8 *)arg0 + 0x2938))->vf10(0);
 }
 
@@ -877,7 +878,7 @@ extern "C" void CityMenu_SkipPages(Obj40AD8 *arg0, u16 arg1) {
     arg0->listSlide.vf28();
     arg0->listSlide.vf10(0, 0.0f, v);
     arg0->listSlide.vf18(p + 0x2B30);
-    ScrollBar_SetPosition(*(void **)((u8 *)arg0 + 0x2948), *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
+    ScrollBar_SetPosition(((CityMenu *)arg0)->unk2948, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
     (*(VCls40954 **)((u8 *)arg0 + 0x2938))->vf10(0);
 }
 
@@ -893,7 +894,7 @@ extern "C" void CityMenu_GoToLastPage(Obj40AD8 *arg0) {
     arg0->listSlide.vf28();
     arg0->listSlide.vf10(8, 0.0f, v);
     arg0->listSlide.vf18(p + 0x2B30);
-    ScrollBar_SetPosition(*(void **)((u8 *)arg0 + 0x2948), *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
+    ScrollBar_SetPosition(((CityMenu *)arg0)->unk2948, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
     (*(VCls40954 **)((u8 *)arg0 + 0x2938))->vf10(0);
 }
 
@@ -909,7 +910,7 @@ extern "C" void CityMenu_GoToFirstPage(Obj40AD8 *arg0) {
     arg0->listSlide.vf28();
     arg0->listSlide.vf10(8, 0.0f, v);
     arg0->listSlide.vf18(p + 0x2B30);
-    ScrollBar_SetPosition(*(void **)((u8 *)arg0 + 0x2948), *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
+    ScrollBar_SetPosition(((CityMenu *)arg0)->unk2948, *(s32 *)(p + 0x2F2C) * 5 + 4, 0);
     (*(VCls40954 **)((u8 *)arg0 + 0x2938))->vf10(0);
 }
 

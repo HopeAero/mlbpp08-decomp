@@ -14,6 +14,15 @@
 #include "game/stadium/stadium_view.h"
 #include "engine/memory.h"
 #include "engine/system/task.h"
+
+/* Crowd: 0x60 bytes. */
+typedef struct Crowd {
+    u8 pad0[0x34];
+    /* 34 */ s32 unk34;
+    /* 38 */ void *items;
+    /* 3C */ s32 count;
+    u8 pad40[0x20];
+} Crowd;
 /* Where each of the six panels starts, and how far it moves in a frame (3000 frames in all). */
 static const f32 slideTable[6][2] = {
     { -790.1264f, -0.26337546f },
@@ -713,8 +722,8 @@ s32 Crowd_RunStep(void *arg0, s32 *arg1) {
     s32 n;
     switch (arg1[1]) {
     case 1:
-        n = *(s32 *)((u8 *)arg0 + 0x34);
-        *(void **)((u8 *)arg0 + 0x38) = __construct_new_array(Memory_NewArray(n * 0x74 + 0x10), CrowdPiece_Create, CrowdPiece_Destroy, 0x74, n);
+        n = ((Crowd *)arg0)->unk34;
+        ((Crowd *)arg0)->items = __construct_new_array(Memory_NewArray(n * 0x74 + 0x10), CrowdPiece_Create, CrowdPiece_Destroy, 0x74, n);
         break;
     case 2:
         Crowd_Update(arg0);
@@ -866,7 +875,7 @@ void Crowd_Update(void * arg0) {
     s32 i;
     I6E63B8 *item;
     s32 j;
-    for (i = 0; i < ((S6E63B8 *)arg0)->count; i++) {
+    for (i = 0; i < ((Crowd *)arg0)->count; i++) {
         item = &((S6E63B8 *)arg0)->items[i];
         for (j = 0; j < 2; j++) {
             E6E63B8 *e = &item->e[j];

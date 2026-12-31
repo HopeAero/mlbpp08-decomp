@@ -27,6 +27,34 @@
 #include "game/save/save_jobs.h"
 #include "game/edit/looks_editor.h"
 
+/* Display Style Menu: 0x3680 bytes. */
+typedef struct DisplayStyleMenu {
+    u8 pad0[0x2938];
+    /* 2938 */ void *mainSavePort;
+    u8 pad293C[0xA54];
+    /* 3390 */ void *unk3390;
+    u8 pad3394[0x18];
+    /* 33AC */ void *unk33AC;
+    u8 pad33B0[0x220];
+    /* 35D0 */ u8 unk35D0;
+    u8 pad35D1[0xB];
+    /* 35DC */ f32 unk35DC;
+    /* 35E0 */ f32 unk35E0;
+    u8 pad35E4[0x4];
+    /* 35E8 */ f32 unk35E8;
+    /* 35EC */ u8 unk35EC;
+    u8 pad35ED[0x6F];
+    /* 365C */ s32 unk365C;
+    /* 3660 */ s32 unk3660;
+    /* 3664 */ s32 unk3664;
+    /* 3668 */ s32 unk3668;
+    /* 366C */ s32 unk366C;
+    /* 3670 */ s32 unk3670;
+    /* 3674 */ s32 unk3674;
+    /* 3678 */ s32 unk3678;
+    u8 pad367C[0x4];
+} DisplayStyleMenu;
+
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
     *dst = *src;
 }
@@ -542,8 +570,8 @@ extern void DisplayStyleMenu_BuildParts(void *);
 extern void DisplayStyle_Reset(void);
 void DisplayStyleMenu_Build(u8 *arg0)
 {
-    if (arg0[0x35D0] != 0) {
-        *(void **)(arg0 + 0x2938) = MainSavePort_New(arg0, 0);
+    if (((DisplayStyleMenu *)arg0)->unk35D0 != 0) {
+        ((DisplayStyleMenu *)arg0)->mainSavePort = MainSavePort_New(arg0, 0);
     }
     MenuScreen_Build(arg0);
     DisplayStyleMenu_BuildParts(arg0);
@@ -572,19 +600,19 @@ extern "C" void DisplayStyleMenu_Update(u8 *self) {
     Screen_Update(self);
     pad = 0;
     changed = 0;
-    if (self[0x35D0] == 0) {
+    if (((DisplayStyleMenu *)self)->unk35D0 == 0) {
         pad = ((u8 *)gGameState)[9];
     }
     cur = ListCursor_GetRow(self + 0x35F0);
-    if (*(s32 *)(self + 0x3678) != 0) {
-    switch (*(s32 *)(self + 0x3678)) {
+    if (((DisplayStyleMenu *)self)->unk3678 != 0) {
+    switch (((DisplayStyleMenu *)self)->unk3678) {
     case 1: {
         void *p = &((S2EBA70 *)self)->slide[cur];
         Pane_AddX(p, 30.0f);
         if (Pane_GetX(p) > 226.0f) {
             Picture_Load(&((S2EBA70 *)self)->label[cur], 0x69D, choiceTex_2EB5EC[cur][((S2EBA70 *)self)->choice[cur]]);
             Pane_SetX(p, -226.0f);
-            *(s32 *)(self + 0x3678) = 2;
+            ((DisplayStyleMenu *)self)->unk3678 = 2;
         }
         break;
     }
@@ -593,7 +621,7 @@ extern "C" void DisplayStyleMenu_Update(u8 *self) {
         Pane_AddX(p, 30.0f);
         if (Pane_GetX(p) >= 0.0f) {
             Pane_SetX(p, 0.0f);
-            *(s32 *)(self + 0x3678) = 0;
+            ((DisplayStyleMenu *)self)->unk3678 = 0;
         }
         break;
     }
@@ -603,7 +631,7 @@ extern "C" void DisplayStyleMenu_Update(u8 *self) {
         if (Pane_GetX(p) < -226.0f) {
             Picture_Load(&((S2EBA70 *)self)->label[cur], 0x69D, choiceTex_2EB5EC[cur][((S2EBA70 *)self)->choice[cur]]);
             Pane_SetX(p, 226.0f);
-            *(s32 *)(self + 0x3678) = 4;
+            ((DisplayStyleMenu *)self)->unk3678 = 4;
         }
         break;
     }
@@ -612,54 +640,54 @@ extern "C" void DisplayStyleMenu_Update(u8 *self) {
         Pane_AddX(p, -30.0f);
         if (Pane_GetX(p) <= 0.0f) {
             Pane_SetX(p, 0.0f);
-            *(s32 *)(self + 0x3678) = 0;
+            ((DisplayStyleMenu *)self)->unk3678 = 0;
         }
         break;
     }
     }
     } else {
         if (Input_IsRightPressed(pad)) {
-            if (self[0x35EC] == 0) {
+            if (((DisplayStyleMenu *)self)->unk35EC == 0) {
                 if (cur == 0 || (cur == 1 && !Node_IsVisible(self + 0x33C0)) || (cur == 2 && !Node_IsVisible(self + 0x34D0))) {
                     Sound_PlayEffect(Engine_GetSound(), 0x1000);
                     if (++((S2EBA70 *)self)->choice[cur] >= choiceCount_2EB5EC[cur]) {
                         ((S2EBA70 *)self)->choice[cur] = 0;
                     }
-                    *(s32 *)(self + 0x3678) = 1;
+                    ((DisplayStyleMenu *)self)->unk3678 = 1;
                 }
             }
             changed = 1;
         } else if (Input_IsLeftPressed(pad)) {
-            if (self[0x35EC] == 0) {
+            if (((DisplayStyleMenu *)self)->unk35EC == 0) {
                 if (cur == 0 || (cur == 1 && !Node_IsVisible(self + 0x33C0)) || (cur == 2 && !Node_IsVisible(self + 0x34D0))) {
                     Sound_PlayEffect(Engine_GetSound(), 0x1000);
                     if (--((S2EBA70 *)self)->choice[cur] < 0) {
                         ((S2EBA70 *)self)->choice[cur] = choiceCount_2EB5EC[cur] - 1;
                     }
-                    *(s32 *)(self + 0x3678) = 3;
+                    ((DisplayStyleMenu *)self)->unk3678 = 3;
                 }
             }
             changed = 1;
         } else if (Input_IsUpPressed(pad)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            if (self[0x35EC] == 1) {
-                self[0x35EC] = 0;
+            if (((DisplayStyleMenu *)self)->unk35EC == 1) {
+                ((DisplayStyleMenu *)self)->unk35EC = 0;
                 ListCursor_SetIndex(self + 0x35F0, 2);
             } else if (ListCursor_MoveUp(self + 0x35F0) && ListCursor_DidWrap(self + 0x35F0)) {
-                self[0x35EC] = 1;
+                ((DisplayStyleMenu *)self)->unk35EC = 1;
             }
             changed = 1;
         } else if (Input_IsDownPressed(pad)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            if (self[0x35EC] == 1) {
-                self[0x35EC] = 0;
+            if (((DisplayStyleMenu *)self)->unk35EC == 1) {
+                ((DisplayStyleMenu *)self)->unk35EC = 0;
                 ListCursor_SetIndex(self + 0x35F0, 0);
             } else if (ListCursor_MoveDown(self + 0x35F0) && ListCursor_DidWrap(self + 0x35F0)) {
-                self[0x35EC] = 1;
+                ((DisplayStyleMenu *)self)->unk35EC = 1;
             }
             changed = 1;
         } else if (Input_IsAcceptPressed(pad)) {
-            if (self[0x35EC] == 1) {
+            if (((DisplayStyleMenu *)self)->unk35EC == 1) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
                 ((V2EBA70 *)self)->vfC0(0x1A1, 0);
                 ((void (*)(void *, s32))Screen_SetState)(self, 0xF);
@@ -667,24 +695,24 @@ extern "C" void DisplayStyleMenu_Update(u8 *self) {
             changed = 1;
         } else if (Input_IsCancelPressed(pad)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
-            if (self[0x35EC] == 1) {
+            if (((DisplayStyleMenu *)self)->unk35EC == 1) {
                 ((V2EBA70 *)self)->vfC0(0x1A1, 0);
                 ((void (*)(void *, s32))Screen_SetState)(self, 7);
             } else {
-                self[0x35EC] = 1;
+                ((DisplayStyleMenu *)self)->unk35EC = 1;
             }
             changed = 1;
         }
     }
     if (changed != 0) {
-        if (self[0x35EC] != 0) {
-            CursorFrame_FitPictureFromFile(*(void **)(self + 0x3390), 0x69D, panelTex_2EB5EC, 1);
-            HelpBox_SetText(*(void **)(self + 0x33AC), DisplayStyleMenu_GetHelpText(9));
+        if (((DisplayStyleMenu *)self)->unk35EC != 0) {
+            CursorFrame_FitPictureFromFile(((DisplayStyleMenu *)self)->unk3390, 0x69D, panelTex_2EB5EC, 1);
+            HelpBox_SetText(((DisplayStyleMenu *)self)->unk33AC, DisplayStyleMenu_GetHelpText(9));
         } else {
-            CursorFrame_SetSize(*(void **)(self + 0x3390), 226.0f, 33.0f);
-            Pane_SetX(*(void **)(self + 0x3390), *(f32 *)(self + 0x35DC));
-            Pane_SetY(*(void **)(self + 0x3390), *(f32 *)(self + 0x35E0) + *(f32 *)(self + 0x35E8) * (f32)ListCursor_GetRow(self + 0x35F0));
-            HelpBox_SetText(*(void **)(self + 0x33AC), DisplayStyleMenu_GetHelpText(help_2EB5EC[ListCursor_GetIndex(self + 0x35F0)][((S2EBA70 *)self)->choice[ListCursor_GetRow(self + 0x35F0)]]));
+            CursorFrame_SetSize(((DisplayStyleMenu *)self)->unk3390, 226.0f, 33.0f);
+            Pane_SetX(((DisplayStyleMenu *)self)->unk3390, ((DisplayStyleMenu *)self)->unk35DC);
+            Pane_SetY(((DisplayStyleMenu *)self)->unk3390, ((DisplayStyleMenu *)self)->unk35E0 + ((DisplayStyleMenu *)self)->unk35E8 * (f32)ListCursor_GetRow(self + 0x35F0));
+            HelpBox_SetText(((DisplayStyleMenu *)self)->unk33AC, DisplayStyleMenu_GetHelpText(help_2EB5EC[ListCursor_GetIndex(self + 0x35F0)][((S2EBA70 *)self)->choice[ListCursor_GetRow(self + 0x35F0)]]));
         }
     }
 }
@@ -693,32 +721,32 @@ extern "C" void DisplayStyleMenu_Update(u8 *self) {
 
 void DisplayStyleMenu_UpdateSaving(u8 *self) {
     extern s8 *gGameState;
-    switch (*(s32 *)(self + 0x365c)) {
+    switch (((DisplayStyleMenu *)self)->unk365C) {
     case 0:
-        if (*(s32 *)(self + 0x366c) == *(s32 *)(self + 0x3660) && *(s32 *)(self + 0x3670) == *(s32 *)(self + 0x3664) && *(s32 *)(self + 0x3674) == *(s32 *)(self + 0x3668)) {
+        if (((DisplayStyleMenu *)self)->unk366C == ((DisplayStyleMenu *)self)->unk3660 && ((DisplayStyleMenu *)self)->unk3670 == ((DisplayStyleMenu *)self)->unk3664 && ((DisplayStyleMenu *)self)->unk3674 == ((DisplayStyleMenu *)self)->unk3668) {
             ((void (*)(void *, s32))Screen_SetState)(self, 7);
         } else {
             gGameState[0x154] = 1;
-            gGameState[0x155] = *(s32 *)(self + 0x3660);
-            gGameState[0x156] = *(s32 *)(self + 0x3664);
-            gGameState[0x157] = *(s32 *)(self + 0x3668);
-            if (self[0x35d0]) {
+            gGameState[0x155] = ((DisplayStyleMenu *)self)->unk3660;
+            gGameState[0x156] = ((DisplayStyleMenu *)self)->unk3664;
+            gGameState[0x157] = ((DisplayStyleMenu *)self)->unk3668;
+            if (((DisplayStyleMenu *)self)->unk35D0) {
                 gGameState[0x158] = 1;
-                gGameState[0x159] = *(s32 *)(self + 0x3660);
-                gGameState[0x15a] = *(s32 *)(self + 0x3664);
-                gGameState[0x15b] = *(s32 *)(self + 0x3668);
-                *(s32 *)(self + 0x365c) = 1;
+                gGameState[0x159] = ((DisplayStyleMenu *)self)->unk3660;
+                gGameState[0x15a] = ((DisplayStyleMenu *)self)->unk3664;
+                gGameState[0x15b] = ((DisplayStyleMenu *)self)->unk3668;
+                ((DisplayStyleMenu *)self)->unk365C = 1;
             } else {
                 ((void (*)(void *, s32))Screen_SetState)(self, 7);
             }
         }
         break;
     case 1:
-        ((void (*)(void *, s32, void *, s32))MainSavePort_StartWrite)(*(void **)(self + 0x2938), 6, gGameState + 0x158, 4);
-        *(s32 *)(self + 0x365c) = 2;
+        ((void (*)(void *, s32, void *, s32))MainSavePort_StartWrite)(((DisplayStyleMenu *)self)->mainSavePort, 6, gGameState + 0x158, 4);
+        ((DisplayStyleMenu *)self)->unk365C = 2;
         break;
     case 2:
-        if (!SavePort_IsBusy(*(void **)(self + 0x2938))) {
+        if (!SavePort_IsBusy(((DisplayStyleMenu *)self)->mainSavePort)) {
             ((void (*)(void *, s32))Screen_SetState)(self, 7);
         }
         break;

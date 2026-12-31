@@ -20,6 +20,13 @@
 #include "game/ui/number_text.h"
 #include "game/edit/looks_editor.h"
 #include "game/ui/stretch_frame.h"
+
+/* Life Career Sheet Menu: 0x2BC0 bytes. */
+typedef struct LifeCareerSheetMenu {
+    u8 pad0[0x2B98];
+    /* 2B98 */ s32 unk2B98;
+    u8 pad2B9C[0x24];
+} LifeCareerSheetMenu;
 /* A screen position packed as x in the high half and y in the low half. */
 
 #pragma cplusplus on
@@ -103,7 +110,7 @@ void LifeCareerSheetMenu_BuildStep(void *arg0) {
     SeasonScreen_Build(arg0);
     LifeCareerSheetMenu_BuildButtons(arg0);
     SeasonLayout_GetPicturePosition(v, 0x1052, lbl_1_data_135E08[0]);
-    Screen_AddTitleAt(arg0, 0x1052, lbl_1_data_135DF8[*(s32 *)((u8 *)arg0 + 0x2B98)], v[0], v[1]);
+    Screen_AddTitleAt(arg0, 0x1052, lbl_1_data_135DF8[((LifeCareerSheetMenu *)arg0)->unk2B98], v[0], v[1]);
     Screen_SetState(arg0, 5);
 }
 void Pane_SetPos(void *, void *);

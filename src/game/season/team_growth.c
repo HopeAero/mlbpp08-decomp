@@ -24,6 +24,48 @@
 #include "game/season/condition_and_rotation.h"
 #include "game/season/day_simulator.h"
 #include "game/season/performance_score.h"
+
+/* Growth Result Tree: 0x18 bytes. */
+typedef struct GrowthResultTree {
+    /* 00 */ u16 unk0;
+    u8 pad2[0x2];
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ void *unkC;
+    /* 10 */ void *unk10;
+    /* 14 */ void *unk14;
+} GrowthResultTree;
+
+/* Growth Row Group List: 0x10C bytes. */
+typedef struct GrowthRowGroupList {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    /* 00C */ s32 unkC;
+    u8 pad10[0x4];
+    /* 014 */ void *unk14;
+    /* 018 */ void *unk18;
+    u8 pad1C[0xF0];
+} GrowthRowGroupList;
+
+/* Pitch Result Tree: 0x18 bytes. */
+typedef struct PitchResultTree {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ void *unkC;
+    /* 10 */ void *unk10;
+    /* 14 */ void *unk14;
+} PitchResultTree;
+
+/* Team Growth: 0x1EAD8 bytes. */
+typedef struct TeamGrowth {
+    u8 pad0[0x1EA28];
+    /* 1EA28 */ s32 unk1EA28;
+    /* 1EA2C */ s32 unk1EA2C;
+    /* 1EA30 */ void *unk1EA30;
+    u8 pad1EA34[0xA4];
+} TeamGrowth;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -293,8 +335,8 @@ void PitchResultMap_Find(void *arg0, void *arg1, void *arg2) {
 void PitchResultMap_SetPosition(int* arg0, int arg1) { *arg0 = arg1; }
 
 void PitchResultTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((PitchResultTree *)arg0)->unk0 = 0;
+    ((PitchResultTree *)arg0)->unk4 = 0;
 }
 
 s32 PitchResultTree_Destroy(s32 arg0, int arg1) {
@@ -486,10 +528,10 @@ void *PitchResultTree_SetPair(void *arg0, const u16 *arg1, const s32 *arg2);
 void *PitchResultTree_InitNode(void *arg0, const u16 *arg1, const s32 *arg2, s32 arg3, void *arg4, void *arg5, void *arg6)
 {
     PitchResultTree_SetPair(arg0, arg1, arg2);
-    M2C_FIELD(arg0, s32 *, 0x8) = arg3;
-    M2C_FIELD(arg0, void **, 0xC) = arg4;
-    M2C_FIELD(arg0, void **, 0x10) = arg5;
-    M2C_FIELD(arg0, void **, 0x14) = arg6;
+    ((PitchResultTree *)arg0)->unk8 = arg3;
+    ((PitchResultTree *)arg0)->unkC = arg4;
+    ((PitchResultTree *)arg0)->unk10 = arg5;
+    ((PitchResultTree *)arg0)->unk14 = arg6;
     return arg0;
 }
 #pragma use_lmw_stmw reset
@@ -497,7 +539,7 @@ void *PitchResultTree_InitNode(void *arg0, const u16 *arg1, const s32 *arg2, s32
 void *PitchResultTree_SetPair(void *arg0, const u16 *arg1, const s32 *arg2)
 {
     M2C_FIELD(arg0, u16 *, 0) = arg1[0];
-    M2C_FIELD(arg0, s32 *, 4) = arg2[0];
+    ((PitchResultTree *)arg0)->unk4 = arg2[0];
     return arg0;
 }
 
@@ -580,8 +622,8 @@ void TeamGrowth_Init(u8 *arg0) {
     s32 a;
     TeamGrowthBase_Init();
     a = (s32)Season_GetUserTeam();
-    *(s32 *)(arg0 + 0x1EA28) = Roster_CountMajorsPitchers((void *)a);
-    *(s32 *)(arg0 + 0x1EA2C) = (u8)Roster_CountFitFielders((void *)a);
+    ((TeamGrowth *)arg0)->unk1EA28 = Roster_CountMajorsPitchers((void *)a);
+    ((TeamGrowth *)arg0)->unk1EA2C = (u8)Roster_CountFitFielders((void *)a);
 }
 
 s32 TeamGrowth_HasSaved(u8 *arg0) {
@@ -956,32 +998,32 @@ extern void PackedPlayer_SetPitchType(void *, u32, u32);
 extern void PackedPlayer_SetPitchLevel(void *, void *, int);
 #pragma opt_common_subs off
 int TeamGrowth_ConvertToPitcher(void *arg0, void *arg1, void *arg2) {
-    if (*(s32 *)((char *)arg0 + 0x1EA2C) <= 9) {
+    if (((TeamGrowth *)arg0)->unk1EA2C <= 9) {
         return 0;
     }
     if (TeamGrowth_RollChance(arg0, 0x50) == 0) {
         return 0;
     }
-    *(s32 *)((char *)arg0 + 0x1EA2C) -= 1;
-    *(s32 *)((char *)arg0 + 0x1EA28) += 1;
-    PackedPlayer_SetMainPosition(*(void **)((char *)arg0 + 0x1EA30), arg2);
-    PackedPlayer_SetAptitude(*(void **)((char *)arg0 + 0x1EA30), arg2, 7);
+    ((TeamGrowth *)arg0)->unk1EA2C -= 1;
+    ((TeamGrowth *)arg0)->unk1EA28 += 1;
+    PackedPlayer_SetMainPosition(((TeamGrowth *)arg0)->unk1EA30, arg2);
+    PackedPlayer_SetAptitude(((TeamGrowth *)arg0)->unk1EA30, arg2, 7);
     return 1;
 }
 
 int TeamGrowth_ConvertToFielder(void *arg0, void *arg1, void *arg2) {
-    if (PackedPlayer_GetMainPosition(*(void **)((char *)arg0 + 0x1EA30)) == 1) {
-        if (*(s32 *)((char *)arg0 + 0x1EA28) <= 1) {
+    if (PackedPlayer_GetMainPosition(((TeamGrowth *)arg0)->unk1EA30) == 1) {
+        if (((TeamGrowth *)arg0)->unk1EA28 <= 1) {
             return 0;
         }
         if (TeamGrowth_RollChance(arg0, 0x50) == 0) {
             return 0;
         }
-        *(s32 *)((char *)arg0 + 0x1EA2C) += 1;
-        *(s32 *)((char *)arg0 + 0x1EA28) -= 1;
+        ((TeamGrowth *)arg0)->unk1EA2C += 1;
+        ((TeamGrowth *)arg0)->unk1EA28 -= 1;
     }
-    PackedPlayer_SetMainPosition(*(void **)((char *)arg0 + 0x1EA30), arg2);
-    PackedPlayer_SetAptitude(*(void **)((char *)arg0 + 0x1EA30), arg2, 7);
+    PackedPlayer_SetMainPosition(((TeamGrowth *)arg0)->unk1EA30, arg2);
+    PackedPlayer_SetAptitude(((TeamGrowth *)arg0)->unk1EA30, arg2, 7);
     return 1;
 }
 
@@ -1246,10 +1288,10 @@ void *GrowthResultTree_SetPair(void *arg0, const u16 *arg1, const s32 *arg2);
 void *GrowthResultTree_InitNode(void *arg0, const u16 *arg1, const s32 *arg2, s32 arg3, void *arg4, void *arg5, void *arg6)
 {
     GrowthResultTree_SetPair(arg0, arg1, arg2);
-    M2C_FIELD(arg0, s32 *, 0x8) = arg3;
-    M2C_FIELD(arg0, void **, 0xC) = arg4;
-    M2C_FIELD(arg0, void **, 0x10) = arg5;
-    M2C_FIELD(arg0, void **, 0x14) = arg6;
+    ((GrowthResultTree *)arg0)->unk8 = arg3;
+    ((GrowthResultTree *)arg0)->unkC = arg4;
+    ((GrowthResultTree *)arg0)->unk10 = arg5;
+    ((GrowthResultTree *)arg0)->unk14 = arg6;
     return arg0;
 }
 #pragma use_lmw_stmw reset
@@ -1275,8 +1317,8 @@ extern "C" void *GrowthResultList_DestroyBlock(void *arg0, s32 arg1) {
 
 void *GrowthResultTree_SetPair(void *arg0, const u16 *arg1, const s32 *arg2)
 {
-    M2C_FIELD(arg0, u16 *, 0) = arg1[0];
-    M2C_FIELD(arg0, s32 *, 4) = arg2[0];
+    ((GrowthResultTree *)arg0)->unk0 = arg1[0];
+    ((GrowthResultTree *)arg0)->unk4 = arg2[0];
     return arg0;
 }
 
@@ -1779,7 +1821,7 @@ extern "C" int GrowthResultList_FreeBlocks(void *arg0) {
 
 void GrowthResultTree_Init(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((GrowthResultTree *)arg0)->unk4 = 0;
 }
 
 s32 GrowthResultTree_Destroy(s32 arg0, int arg1);
@@ -2097,11 +2139,11 @@ extern "C" int GrowthRowGroupList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((GrowthRowGroupList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((GrowthRowGroupList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((GrowthRowGroupList *)arg0)->unk4 = 0;
+    ((GrowthRowGroupList *)arg0)->unk8 = 1;
+    ((GrowthRowGroupList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -2114,12 +2156,12 @@ int GrowthRowGroupList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((GrowthRowGroupList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((GrowthRowGroupList *)arg0)->unk18 + 4) = node;
+    ((GrowthRowGroupList *)arg0)->unk18 = node;
+    ((GrowthRowGroupList *)arg0)->unk8 += 1;
+    ((GrowthRowGroupList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -2127,9 +2169,9 @@ int GrowthRowGroupList_AddBlock(void *arg0) {
 
 extern void *lbl_1_data_15E864[];
 void *GrowthRowGroupList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_15E864);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((GrowthRowGroupList *)arg0)->vtable = ((u32 *)lbl_1_data_15E864);
+    ((GrowthRowGroupList *)arg0)->unk8 = (s32)arg0;
+    ((GrowthRowGroupList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 

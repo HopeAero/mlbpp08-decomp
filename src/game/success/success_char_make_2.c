@@ -12,6 +12,7 @@
 #include "game/success/success_stage.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/stretch_frame.h"
+#include "game/success/success_data_menu_data.h"
 #pragma cplusplus on
 struct VObj1C0FEC {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -352,8 +353,8 @@ extern "C" u32 SuccessDataMenu_Slide(void *arg0, int arg1) {
         }
     }
     r = ((VObj1C0FEC *)arg0)->vf34();
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x104), 0.0f, (f32)*(s16 *)((u8 *)arg0 + 0x40));
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x10C), (f32)*(s16 *)((u8 *)arg0 + 0x4C), 0.0f);
+    Pane_SetPosXY(((SuccessDataMenu *)arg0)->unk104, 0.0f, (f32)((SuccessDataMenu *)arg0)->unk40);
+    Pane_SetPosXY(((SuccessDataMenu *)arg0)->unk10C, (f32)((SuccessDataMenu *)arg0)->unk4C, 0.0f);
     return r != 0;
 }
 
@@ -369,30 +370,30 @@ extern "C" void SuccessDataMenu_Build(u8 *arg0) {
     void CursorFrame_SetSize(void *, f32, f32);
     void *obj;
 
-    obj = Picture_AddEmpty(*(void **)(arg0 + 0xEC));
-    *(void **)(arg0 + 0x104) = obj;
+    obj = Picture_AddEmpty(((SuccessDataMenu *)arg0)->unkEC);
+    ((SuccessDataMenu *)arg0)->unk104 = obj;
     Pane_SetRoot(obj, 1);
     SuccessDataMenu_DrawTitle(arg0);
-    *(void **)(arg0 + 0x108) = SurfBuilder_Create(0x40);
-    fn_1_1F044C(*(void **)(arg0 + 0x108), 0x10BC, lbl_1_data_46260 + (arg0[0x120] != 0 ? 2 : arg0[0x11F]) * 0x3C);
-    obj = Picture_AddFromImage(*(void **)(arg0 + 0xEC), SurfBuilder_Build(*(void **)(arg0 + 0x108), 1), 0);
-    *(void **)(arg0 + 0x10C) = obj;
+    ((SuccessDataMenu *)arg0)->surfBuilder108 = SurfBuilder_Create(0x40);
+    fn_1_1F044C(((SuccessDataMenu *)arg0)->surfBuilder108, 0x10BC, lbl_1_data_46260 + (((SuccessDataMenu *)arg0)->unk120 != 0 ? 2 : ((SuccessDataMenu *)arg0)->unk11F) * 0x3C);
+    obj = Picture_AddFromImage(((SuccessDataMenu *)arg0)->unkEC, SurfBuilder_Build(((SuccessDataMenu *)arg0)->surfBuilder108, 1), 0);
+    ((SuccessDataMenu *)arg0)->unk10C = obj;
     Pane_SetRoot(obj, 1);
-    if (arg0[0x120] == 0) {
-        *(void **)(arg0 + 0x110) = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroupAt(*(void **)(arg0 + 0x110), 0x10BC, 0x4001595C, 1, 1);
-        obj = Picture_AddFromImage(*(void **)(arg0 + 0x10C), SurfBuilder_Build(*(void **)(arg0 + 0x110), 1), 0);
-        *(void **)(arg0 + 0x114) = obj;
+    if (((SuccessDataMenu *)arg0)->unk120 == 0) {
+        ((SuccessDataMenu *)arg0)->surfBuilder110 = SurfBuilder_Create(0x40);
+        SurfBuilder_AddGroupAt(((SuccessDataMenu *)arg0)->surfBuilder110, 0x10BC, 0x4001595C, 1, 1);
+        obj = Picture_AddFromImage(((SuccessDataMenu *)arg0)->unk10C, SurfBuilder_Build(((SuccessDataMenu *)arg0)->surfBuilder110, 1), 0);
+        ((SuccessDataMenu *)arg0)->unk114 = obj;
         Node_SetAlpha(obj, 0.7f);
-        SuccessDataMenu_PlaceMark(arg0, arg0[0x11C]);
+        SuccessDataMenu_PlaceMark(arg0, ((SuccessDataMenu *)arg0)->unk11C);
     }
-    obj = CursorFrame_New((void *)((s32)*(void **)(arg0 + 0x10C)), 0);
-    *(void **)(arg0 + 0x118) = obj;
+    obj = CursorFrame_New((void *)((s32)((SuccessDataMenu *)arg0)->unk10C), 0);
+    ((SuccessDataMenu *)arg0)->unk118 = obj;
     Pane_SetRoot(obj, 0);
-    CursorFrame_SetSize(*(void **)(arg0 + 0x118), 69.0f, 45.0f);
-    CursorFrame_SetKind(*(void **)(arg0 + 0x118), 0);
-    arg0[0x3C] = 0;
-    arg0[0x3E] = 0;
+    CursorFrame_SetSize(((SuccessDataMenu *)arg0)->unk118, 69.0f, 45.0f);
+    CursorFrame_SetKind(((SuccessDataMenu *)arg0)->unk118, 0);
+    ((SuccessDataMenu *)arg0)->unk3C = 0;
+    ((SuccessDataMenu *)arg0)->unk3E = 0;
     ((fn_1_1B9E18_cls *)arg0)->vf24();
 }
 #pragma dont_inline reset
@@ -408,15 +409,15 @@ extern "C" void SuccessDataMenu_DrawTitle(u8 *arg0) {
         if (obj != NULL) {
             obj->vf08(1);
         }
-        *(void **)(arg0 + 0x100) = NULL;
+        ((SuccessDataMenu *)arg0)->surfBuilder100 = NULL;
     }
-    *(void **)(arg0 + 0x100) = SurfBuilder_Create(0x40);
+    ((SuccessDataMenu *)arg0)->surfBuilder100 = SurfBuilder_Create(0x40);
     mgr = SuccessStage_Get();
     if (mgr != NULL) {
-        SuccessWindow_AddTitleBar(mgr, *(void **)(arg0 + 0x100));
+        SuccessWindow_AddTitleBar(mgr, ((SuccessDataMenu *)arg0)->surfBuilder100);
     }
-    SurfBuilder_AddFromFileAt(*(void **)(arg0 + 0x100), 0x10BC, *(s32 *)(((u8 *)lbl_1_data_46250) + arg0[0x11C] * 4), 1, 1);
-    Picture_SetData(*(void **)(arg0 + 0x104), SurfBuilder_Build(*(void **)(arg0 + 0x100), 1));
+    SurfBuilder_AddFromFileAt(((SuccessDataMenu *)arg0)->surfBuilder100, 0x10BC, *(s32 *)(((u8 *)lbl_1_data_46250) + ((SuccessDataMenu *)arg0)->unk11C * 4), 1, 1);
+    Picture_SetData(((SuccessDataMenu *)arg0)->unk104, SurfBuilder_Build(((SuccessDataMenu *)arg0)->surfBuilder100, 1));
 }
 
 extern "C" s32 SuccessDataMenu_GetNameSpacing(void *arg0);
@@ -449,10 +450,10 @@ s32 SuccessDataMenu_GetNameSpacing(void *arg0) {
 #pragma cplusplus on
 /* Draws the cursor again when it changes place. */
 extern "C" void SuccessDataMenu_RefreshCursor(u8 *arg0) {
-    if ((s8)arg0[0x3E] == (s8)arg0[0x3C]) {
+    if ((s8)((SuccessDataMenu *)arg0)->unk3E == (s8)((SuccessDataMenu *)arg0)->unk3C) {
         return;
     }
-    arg0[0x3E] = arg0[0x3C];
+    ((SuccessDataMenu *)arg0)->unk3E = ((SuccessDataMenu *)arg0)->unk3C;
     ((fn_1_1B9E18_cls *)arg0)->vf24();
 }
 #pragma cplusplus reset
@@ -463,10 +464,10 @@ extern "C" void SuccessDataMenu_DrawCursor(u8 *arg0) {
     s32 a;
     s16 *v;
     s32 show;
-    if (arg0[0x11E] != 0) {
+    if (((SuccessDataMenu *)arg0)->unk11E != 0) {
         a = SuccessDataMenu_GetNameSpacing(arg0);
         v = Layout_GetPlace(0x10BC, 0x400106C0);
-        Pane_SetPosXY(*(void **)(arg0 + 0x118), (f32)(v[0] + a * (s8)arg0[0x3C]), (f32)v[1]);
+        Pane_SetPosXY(((SuccessDataMenu *)arg0)->unk118, (f32)(v[0] + a * (s8)((SuccessDataMenu *)arg0)->unk3C), (f32)v[1]);
         show = 1;
     } else {
         show = 0;

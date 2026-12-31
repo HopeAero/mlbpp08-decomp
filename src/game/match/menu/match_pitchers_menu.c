@@ -29,6 +29,20 @@
 #include "game/edit/looks_editor.h"
 #include "game/ui/stretch_frame.h"
 
+/* Match Pitchers Menu: 0x3FC0 bytes. */
+typedef struct MatchPitchersMenu {
+    u8 pad0[0x35B4];
+    /* 35B4 */ s32 unk35B4;
+    /* 35B8 */ s32 unk35B8;
+    /* 35BC */ s32 unk35BC;
+    u8 pad35C0[0x9F0];
+    /* 3FB0 */ u8 unk3FB0;
+    u8 pad3FB1[0x3];
+    /* 3FB4 */ s32 unk3FB4;
+    /* 3FB8 */ s32 unk3FB8;
+    u8 pad3FBC[0x4];
+} MatchPitchersMenu;
+
 extern u8 *gGameState;
 
 #pragma cplusplus on
@@ -333,7 +347,7 @@ void MatchPitchersMenu_UpdateScroll(void *);
 /* Updates one frame of the pitchers overview screen in top-tabs, list, or scroll state. */
 void MatchPitchersMenu_Update(void *arg0) {
     LineupMenu_Update(arg0);
-    switch (M2C_FIELD(arg0, s32 *, 0x35B4)) {
+    switch (((MatchPitchersMenu *)arg0)->unk35B4) {
     case 0:
         MatchPitchersMenu_UpdateTopButtons(arg0);
         break;
@@ -639,17 +653,17 @@ extern "C" void MatchPitchersMenu_Refresh(Unk2593B8 *arg0) {
 extern "C" void MatchPitchersMenu_ClampCursor(void *);
 /* Moves cursor focus from the away team's pitcher column to the home team's pitcher column. */
 extern "C" void MatchPitchersMenu_MoveRight(Unk2593B8 *arg0) {
-    if (((Unk2593B8 *)arg0)->unk35B8 == 0) {
-        ((Unk2593B8 *)arg0)->unk35B8 = 1;
+    if (((MatchPitchersMenu *)arg0)->unk35B8 == 0) {
+        ((MatchPitchersMenu *)arg0)->unk35B8 = 1;
         if (((Unk2593B8 *)arg0)->unk3950[1].unk2B8 == 0) {
             s32 v = ((Unk2593B8 *)arg0)->unk3950[0].unk2C0;
             if (v == 0) {
                 ((Unk2593B8 *)arg0)->unk3950[1].unk2C0 = 0;
-            } else if (((Unk2593B8 *)arg0)->unk3FB0 != 0) {
+            } else if (((MatchPitchersMenu *)arg0)->unk3FB0 != 0) {
                 if (v == 1) {
                     ((Unk2593B8 *)arg0)->unk3950[1].unk2C0 = v;
                 } else {
-                    ((Unk2593B8 *)arg0)->unk3FB8 = 1;
+                    ((MatchPitchersMenu *)arg0)->unk3FB8 = 1;
                     ((Unk2593B8 *)arg0)->unk3950[1].unk2C0 = 1;
                 }
             } else {
@@ -666,17 +680,17 @@ extern "C" void MatchPitchersMenu_MoveRight(Unk2593B8 *arg0) {
 }
 /* Moves cursor focus from the home team's pitcher column to the away team's pitcher column. */
 extern "C" void MatchPitchersMenu_MoveLeft(Unk2593B8 *arg0) {
-    if (((Unk2593B8 *)arg0)->unk35B8 == 1) {
-        ((Unk2593B8 *)arg0)->unk35B8 = 0;
+    if (((MatchPitchersMenu *)arg0)->unk35B8 == 1) {
+        ((MatchPitchersMenu *)arg0)->unk35B8 = 0;
         if (((Unk2593B8 *)arg0)->unk3950[0].unk2B8 == 0) {
             s32 v = ((Unk2593B8 *)arg0)->unk3950[1].unk2C0;
             if (v == 0) {
                 ((Unk2593B8 *)arg0)->unk3950[0].unk2C0 = 0;
-            } else if (((Unk2593B8 *)arg0)->unk3FB0 != 0) {
+            } else if (((MatchPitchersMenu *)arg0)->unk3FB0 != 0) {
                 if (v == 1) {
                     ((Unk2593B8 *)arg0)->unk3950[0].unk2C0 = v;
                 } else {
-                    ((Unk2593B8 *)arg0)->unk3FB8 = 1;
+                    ((MatchPitchersMenu *)arg0)->unk3FB8 = 1;
                     ((Unk2593B8 *)arg0)->unk3950[0].unk2C0 = 1;
                 }
             } else {
@@ -857,7 +871,7 @@ void MatchPitchersMenu_UpdateCards(void *arg0) {
     u8 r;
     LineupMenu_SetCardVisible(arg0, 0, 0);
     LineupMenu_SetCardVisible(arg0, 1, 0);
-    if (M2C_FIELD(arg0, s32 *, 0x35B4) == 1) {
+    if (((MatchPitchersMenu *)arg0)->unk35B4 == 1) {
         idx = MatchPitchersMenu_GetActiveSide(arg0);
         c = MatchPitchersMenu_GetFocusedRow(arg0);
         if (c != 0xFF) {
@@ -880,14 +894,14 @@ u8 MatchPitchersMenu_GetFocusedRow(void *arg0) {
         return Match_FindPitcherRow(idx);
     }
     if (p->unk2C0 == 1) {
-        return p->unk2BC[M2C_FIELD(arg0, s32 *, 0x3FB8)];
+        return p->unk2BC[((MatchPitchersMenu *)arg0)->unk3FB8];
     }
-    return p->unk2E0[(M2C_FIELD(arg0, s32 *, 0x35BC) + p->unk2B4) * 2];
+    return p->unk2E0[(((MatchPitchersMenu *)arg0)->unk35BC + p->unk2B4) * 2];
 }
 
 /* Returns which team column (0 or 1) currently has cursor focus on the pitchers overview screen. */
 s32 MatchPitchersMenu_GetActiveSide(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x35B8);
+    return ((MatchPitchersMenu *)arg0)->unk35B8;
 }
 
 #pragma cplusplus on
@@ -1444,7 +1458,7 @@ void MatchPitchersMenu_CollectSideRelievers(u8 *self, s32 idx) {
     for (c = first; c <= t[5]; c++) {
         s32 x;
         if (c >= 0x28) break;
-        if (self[0x3FB0] != 0) {
+        if (((MatchPitchersMenu *)self)->unk3FB0 != 0) {
             if (c == e->skip[0] || c == e->skip[1]) continue;
         }
         x = Match_GetRowPlayerRecord(p, (u8)c);
@@ -1455,7 +1469,7 @@ void MatchPitchersMenu_CollectSideRelievers(u8 *self, s32 idx) {
     }
     for (i = 0; i < first; i++) {
         s32 x;
-        if (self[0x3FB0] != 0) {
+        if (((MatchPitchersMenu *)self)->unk3FB0 != 0) {
             u8 *row = p + ((u8 (*)(u8 *, s32))Match_GetRelieverRow)(p, i) * 6;
             if (p[0x801] == row[8] || p[0x802] == row[8]) continue;
         }
@@ -1547,8 +1561,8 @@ extern "C" void MatchPitchersMenu_ScrollUp(u8 *arg0) {
     ((Unk25A8F0Sub *)(arg0 + 0x35D0))->vf10(8, 0.0f, v);
     ((Unk25A8F0Sub *)(arg0 + 0x35D0))->vf18(e + 0x3B10);
     n = --*(s32 *)(e + 0x3C04);
-    ScrollBar_SetPosition(*(void **)(e + 0x3BF4), n + *(s32 *)(arg0 + 0x3FB4) - 1, 0);
-    *(s32 *)(arg0 + 0x35B4) = 2;
+    ScrollBar_SetPosition(*(void **)(e + 0x3BF4), n + ((MatchPitchersMenu *)arg0)->unk3FB4 - 1, 0);
+    ((MatchPitchersMenu *)arg0)->unk35B4 = 2;
 }
 
 /* Scrolls the active team's reliever list down by one row. */
@@ -1560,8 +1574,8 @@ extern "C" void MatchPitchersMenu_ScrollDown(u8 *arg0) {
     ((Unk25A8F0Sub *)(arg0 + 0x35D0))->vf10(8, 0.0f, v);
     ((Unk25A8F0Sub *)(arg0 + 0x35D0))->vf18(e + 0x3B10);
     n = ++*(s32 *)(e + 0x3C04);
-    ScrollBar_SetPosition(*(void **)(e + 0x3BF4), n + *(s32 *)(arg0 + 0x3FB4) - 1, 0);
-    *(s32 *)(arg0 + 0x35B4) = 2;
+    ScrollBar_SetPosition(*(void **)(e + 0x3BF4), n + ((MatchPitchersMenu *)arg0)->unk3FB4 - 1, 0);
+    ((MatchPitchersMenu *)arg0)->unk35B4 = 2;
 }
 #pragma dont_inline reset
 
@@ -1615,18 +1629,18 @@ void MatchPitchersMenu_ClampCursor(void *arg0) {
     s32 MatchPitchersSide_CanScrollDown(u8 *, s32);
     Elem *p = &((Elem *)((char *)arg0 + 0x3950))[MatchPitchersMenu_GetActiveSide(arg0)];
     if (p->unk2C0 == 2) {
-        if (M2C_FIELD(arg0, s32 *, 0x35BC) == 0 && MatchPitchersSide_CanScrollUp(p) != 0) {
-            M2C_FIELD(arg0, s32 *, 0x35BC) = 1;
-        } else if (M2C_FIELD(arg0, s32 *, 0x35BC) >= M2C_FIELD(arg0, s32 *, 0x3FB4) - 1
-                   && MatchPitchersSide_CanScrollDown((u8 *)p, M2C_FIELD(arg0, u8 *, 0x3FB0)) != 0) {
-            M2C_FIELD(arg0, s32 *, 0x35BC) = M2C_FIELD(arg0, s32 *, 0x3FB4) - 2;
+        if (((MatchPitchersMenu *)arg0)->unk35BC == 0 && MatchPitchersSide_CanScrollUp(p) != 0) {
+            ((MatchPitchersMenu *)arg0)->unk35BC = 1;
+        } else if (((MatchPitchersMenu *)arg0)->unk35BC >= ((MatchPitchersMenu *)arg0)->unk3FB4 - 1
+                   && MatchPitchersSide_CanScrollDown((u8 *)p, ((MatchPitchersMenu *)arg0)->unk3FB0) != 0) {
+            ((MatchPitchersMenu *)arg0)->unk35BC = ((MatchPitchersMenu *)arg0)->unk3FB4 - 2;
         } else {
             s32 n = p->unk2B8;
-            if (n > M2C_FIELD(arg0, s32 *, 0x3FB4)) {
-                n = M2C_FIELD(arg0, s32 *, 0x3FB4);
+            if (n > ((MatchPitchersMenu *)arg0)->unk3FB4) {
+                n = ((MatchPitchersMenu *)arg0)->unk3FB4;
             }
-            if (M2C_FIELD(arg0, s32 *, 0x35BC) > n - 1) {
-                M2C_FIELD(arg0, s32 *, 0x35BC) = n - 1;
+            if (((MatchPitchersMenu *)arg0)->unk35BC > n - 1) {
+                ((MatchPitchersMenu *)arg0)->unk35BC = n - 1;
             }
         }
     }

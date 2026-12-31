@@ -22,6 +22,14 @@
 #include "engine/2d/picture_group.h"
 #include "game/success/success_game_over.h"
 
+/* Batting Box Score: 0x38C0 bytes. */
+typedef struct BattingBoxScore {
+    u8 pad0[0x2CF8];
+    /* 2CF8 */ s32 unk2CF8;
+    /* 2CFC */ s32 unk2CFC;
+    u8 pad2D00[0xBC0];
+} BattingBoxScore;
+
 extern void *NumberPaneList_DestroyLink(void*, int);
 void *BoxScoreTable_CreateNumber(s32 arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5);
 extern void *lbl_1_data_3F958[];
@@ -261,8 +269,8 @@ extern "C" void BattingBoxScore_BuildTable(Obj1A283C *arg0) {
     TableRow_BuildPicture(obj);
     ((VObj1A32E4Sub *)((u8 *)arg0 + 0x37b8))->vf10(obj);
 
-    *(s32 *)((u8 *)arg0 + 0x2cf8) = 16;
-    *(s32 *)((u8 *)arg0 + 0x2cfc) = count + 1;
+    ((BattingBoxScore *)arg0)->unk2CF8 = 16;
+    ((BattingBoxScore *)arg0)->unk2CFC = count + 1;
 
     void *dummyRow = TableRow_New(BoxScore_GetSlidePane((u8 *)arg0, 4));
     ((VObj1A1D54 *)dummyRow)->vf10(0);
@@ -273,8 +281,8 @@ extern "C" void BattingBoxScore_BuildTable(Obj1A283C *arg0) {
 
     ScrollBar_SetPageRows((void *)(BoxScore_GetScrollBar((u8 *)arg0, 1)), 8);
     ScrollBar_SetPageRows((void *)(BoxScore_GetScrollBar((u8 *)arg0, 0)), 10);
-    ScrollBar_SetCount((void *)(BoxScore_GetScrollBar((u8 *)arg0, 1)), *(s32 *)((u8 *)arg0 + 0x2cf8));
-    ScrollBar_SetCount((void *)(BoxScore_GetScrollBar((u8 *)arg0, 0)), *(s32 *)((u8 *)arg0 + 0x2cfc));
+    ScrollBar_SetCount((void *)(BoxScore_GetScrollBar((u8 *)arg0, 1)), ((BattingBoxScore *)arg0)->unk2CF8);
+    ScrollBar_SetCount((void *)(BoxScore_GetScrollBar((u8 *)arg0, 0)), ((BattingBoxScore *)arg0)->unk2CFC);
 }
 
 extern "C" f32 lbl_1_rodata_108;

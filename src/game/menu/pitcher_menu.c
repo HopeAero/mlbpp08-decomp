@@ -29,6 +29,28 @@
 #include "game/success/success_game_over.h"
 #include "game/ui/panel.h"
 
+/* Pitcher Menu: 0x31B0 bytes. */
+typedef struct PitcherMenu {
+    u8 pad0[0x2E40];
+    /* 2E40 */ void *panel;
+    u8 pad2E44[0x4];
+    /* 2E48 */ void *unk2E48;
+    u8 pad2E4C[0x4];
+    /* 2E50 */ s32 unk2E50;
+    /* 2E54 */ void *first;
+    u8 pad2E58[0x1F0];
+    /* 3048 */ s32 unk3048;
+    /* 304C */ s32 unk304C;
+    u8 pad3050[0xEC];
+    /* 313C */ s32 unk313C;
+    /* 3140 */ s32 unk3140;
+    /* 3144 */ s32 unk3144;
+    /* 3148 */ s32 unk3148;
+    u8 pad314C[0x61];
+    /* 31AD */ u8 unk31AD;
+    u8 pad31AE[0x2];
+} PitcherMenu;
+
 #pragma cplusplus on
 struct VDelF7B88 { virtual void vf08(int); };
 #pragma cplusplus reset
@@ -184,12 +206,12 @@ extern "C" void PitcherMenu_Release(char *arg0) {
     p = *(VDelF7B88 **)(arg0 + 0x2E40);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x2E40) = 0;
+        ((PitcherMenu *)arg0)->panel = 0;
     }
     p = *(VDelF7B88 **)(arg0 + 0x2E54);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x2E54) = 0;
+        ((PitcherMenu *)arg0)->first = 0;
     }
     q = arg0;
     for (i = 0; i < 3; i++) {
@@ -286,10 +308,10 @@ extern "C" void PitcherMenu_BuildParts(F77F4Obj *arg0) {
     f32 pos[4] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x33, 0x400481B8);
-    *(void **)((u8 *)arg0 + 0x2E40) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 3), 0);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x2E40), 0);
+    ((PitcherMenu *)arg0)->panel = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 3), 0);
+    Pane_SetRoot(((PitcherMenu *)arg0)->panel, 0);
     (*(ObjF7E34 **)((u8 *)arg0 + 0x2E40))->vf3C(268.0f, 328.0f);
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x2E40), pos[0], pos[1]);
+    Pane_SetPosXY(((PitcherMenu *)arg0)->panel, pos[0], pos[1]);
     if (*(s8 *)Text_GetLanguage() == 0) {
         Screen_AddPictureGroup(arg0, 0x33, lbl_1_data_18D38, 0xA);
     } else {
@@ -312,10 +334,10 @@ extern "C" void PitcherMenu_BuildParts(F77F4Obj *arg0) {
         obj->vf10(0);
         *(void **)((u8 *)arg0 + i * 4 + 0x2E44) = obj;
     }
-    Pane_SetRect(*(void **)((u8 *)arg0 + 0x2E48), lbl_1_bss_82B8);
-    Pane_SetClipping(*(void **)((u8 *)arg0 + 0x2E48), 0);
-    Pane_SetRectTransformed(*(void **)((u8 *)arg0 + 0x2E48), 0);
-    CursorFrame_SetStill(*(void **)((u8 *)arg0 + 0x2E48), 1);
+    Pane_SetRect(((PitcherMenu *)arg0)->unk2E48, lbl_1_bss_82B8);
+    Pane_SetClipping(((PitcherMenu *)arg0)->unk2E48, 0);
+    Pane_SetRectTransformed(((PitcherMenu *)arg0)->unk2E48, 0);
+    CursorFrame_SetStill(((PitcherMenu *)arg0)->unk2E48, 1);
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
@@ -350,7 +372,7 @@ extern "C" void PitcherMenu_FillList(F77F4Obj *arg0) {
     for (s32 i = 0; i < n; i++) {
         if (Match_GetRowPosition((void *)p, i) == 1) {
             u8 id;
-            arg0->vfF8(((OwnerF8100 *)arg0)->first, i);
+            arg0->vfF8(((PitcherMenu *)arg0)->first, i);
             id = i;
             PlayerNumberList_Add(arg0->unk314C, &id);
             break;
@@ -378,7 +400,7 @@ extern "C" void PitcherMenu_FillList(F77F4Obj *arg0) {
         PlayerNumberList_Add(arg0->unk314C, &id);
     }
     arg0->unk3144 = count;
-    ScrollBar_SetCount((void *)(*(s32 *)((u8 *)arg0 + 0x2E50)), count);
+    ScrollBar_SetCount((void *)(((PitcherMenu *)arg0)->unk2E50), count);
 }
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
@@ -435,11 +457,11 @@ extern "C" void PitcherMenu_DrawCursor(F77F4Obj *arg0) {
             void *item;
             cursor->vf10(1);
             if (PitcherPick_GetIndex((int *)arg0->unk3040) == 0) {
-                item = *(void **)((u8 *)arg0 + 0x2E54);
-                Pane_SetClipping(*(void **)((u8 *)arg0 + 0x2E48), 0);
+                item = ((PitcherMenu *)arg0)->first;
+                Pane_SetClipping(((PitcherMenu *)arg0)->unk2E48, 0);
             } else {
                 item = ((List *)((u8 *)arg0 + 0x2E58))->vf14(PitcherPick_GetIndex((int *)arg0->unk3040) - 1);
-                Pane_SetClipping(*(void **)((u8 *)arg0 + 0x2E48), 1);
+                Pane_SetClipping(((PitcherMenu *)arg0)->unk2E48, 1);
             }
             Pane_GetWorldPos(v, PlayerRow_GetPlate(item));
             Math_CopyVec4_F118(pos, v);
@@ -449,7 +471,7 @@ extern "C" void PitcherMenu_DrawCursor(F77F4Obj *arg0) {
             f32 v[4] __attribute__((aligned(16)));
             Cursor *cursor = *(Cursor **)((u8 *)arg0 + 0x2E4C);
             cursor->vf10(1);
-            Pane_GetWorldPos(v, PlayerRow_GetPlate(*(void **)((u8 *)arg0 + 0x2E54)));
+            Pane_GetWorldPos(v, PlayerRow_GetPlate(((PitcherMenu *)arg0)->first));
             Math_CopyVec4_F118(pos, v);
             Pane_SetPosXY(cursor, pos[0], pos[1]);
         } else {
@@ -538,10 +560,10 @@ extern "C" void PitcherMenu_BuildRows(void *arg0) {
 
     Math_ClearVec4(title);
     Layout_LoadPoint(title, 0x33, 0x4004818C);
-    *(void **)((u8 *)arg0 + 0x2E54) = PlayerRow_New(h, arg0, 1, 1);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x2E54), 0);
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x2E54), title[0], title[1]);
-    PlayerRow_SetRolePictureFromFile(*(void **)((u8 *)arg0 + 0x2E54), 0x33, lbl_1_data_18D40);
+    ((PitcherMenu *)arg0)->first = PlayerRow_New(h, arg0, 1, 1);
+    Pane_SetRoot(((PitcherMenu *)arg0)->first, 0);
+    Pane_SetPosXY(((PitcherMenu *)arg0)->first, title[0], title[1]);
+    PlayerRow_SetRolePictureFromFile(((PitcherMenu *)arg0)->first, 0x33, lbl_1_data_18D40);
     Math_ClearVec4(row);
     Layout_LoadPoint(row, 0x33, 0x40048190);
     for (i = 0; i < 40; i++) {
@@ -571,7 +593,7 @@ extern "C" void PitcherMenu_BuildTopButtons(u8 *arg0) {
     } else {
         count = 2;
     }
-    if (arg0[0x31AD] != 0) {
+    if (((PitcherMenu *)arg0)->unk31AD != 0) {
         count = 2;
     }
     for (i = 0; i < count; i++) {
@@ -751,31 +773,31 @@ extern "C" void PitcherMenu_MoveUp(F77F4Obj *arg0) {
 /* Moves the cursor down through the starting pitcher and bullpen, scrolling when needed. */
 extern "C" void PitcherMenu_MoveDown(F77F4Obj *arg0) {
     s32 r = 0;
-    if (((F77F4Obj *)arg0)->unk3148 == 0) {
-        if (((F77F4Obj *)arg0)->unk3144 == 0) {
+    if (((PitcherMenu *)arg0)->unk3148 == 0) {
+        if (((PitcherMenu *)arg0)->unk3144 == 0) {
             if (!PitcherPick_IsActive(arg0->unk3040)) {
                 arg0->unk3048 = 0;
                 ListCursor_SetIndex(arg0->unk30D0, 0);
                 r = 1;
             }
         } else {
-            ((F77F4Obj *)arg0)->unk3148 = 1;
+            ((PitcherMenu *)arg0)->unk3148 = 1;
             if (arg0->unk313C > 0) {
-                ((F77F4Obj *)arg0)->unk3140 = 1;
+                ((PitcherMenu *)arg0)->unk3140 = 1;
             } else {
-                ((F77F4Obj *)arg0)->unk3140 = 0;
+                ((PitcherMenu *)arg0)->unk3140 = 0;
             }
             r = 1;
         }
-    } else if (((F77F4Obj *)arg0)->unk3140 == 6 && arg0->unk313C + 8 < ((F77F4Obj *)arg0)->unk3144) {
+    } else if (((PitcherMenu *)arg0)->unk3140 == 6 && arg0->unk313C + 8 < ((PitcherMenu *)arg0)->unk3144) {
         PitcherMenu_ScrollDown((F92E0_Obj *)arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         return;
     } else {
-        if (arg0->unk313C + ((F77F4Obj *)arg0)->unk3140 < ((F77F4Obj *)arg0)->unk3144 - 1) {
-            ((F77F4Obj *)arg0)->unk3140++;
+        if (arg0->unk313C + ((PitcherMenu *)arg0)->unk3140 < ((PitcherMenu *)arg0)->unk3144 - 1) {
+            ((PitcherMenu *)arg0)->unk3140++;
         } else if (PitcherPick_IsActive(arg0->unk3040)) {
-            ((F77F4Obj *)arg0)->unk3148 = 0;
+            ((PitcherMenu *)arg0)->unk3148 = 0;
         } else {
             arg0->unk3048 = 0;
             ListCursor_SetIndex(arg0->unk30D0, 0);
@@ -899,9 +921,9 @@ extern "C" void PitcherMenu_ScrollUp(F92E0_Obj *arg0) {
     arg0->sub.vf28();
     arg0->sub.vf10(8, 0.0f, v);
     arg0->sub.vf18((u8 *)arg0 + 0x2F60);
-    ScrollBar_SetPosition((void *)M2C_FIELD(arg0, s32 *, 0x2E50), --M2C_FIELD(arg0, s32 *, 0x313C) + 7, 0);
-    M2C_FIELD(arg0, s32 *, 0x3048) = 2;
-    M2C_FIELD(arg0, s32 *, 0x304C) = 1;
+    ScrollBar_SetPosition((void *)((PitcherMenu *)arg0)->unk2E50, --((PitcherMenu *)arg0)->unk313C + 7, 0);
+    ((PitcherMenu *)arg0)->unk3048 = 2;
+    ((PitcherMenu *)arg0)->unk304C = 1;
 }
 
 /* Starts sliding the bullpen list down by one row. */
@@ -910,16 +932,16 @@ extern "C" void PitcherMenu_ScrollDown(F92E0_Obj *arg0) {
     arg0->sub.vf28();
     arg0->sub.vf10(8, 0.0f, v);
     arg0->sub.vf18((u8 *)arg0 + 0x2F60);
-    M2C_FIELD(arg0, s32 *, 0x313C)++;
-    ScrollBar_SetPosition((void *)M2C_FIELD(arg0, s32 *, 0x2E50), M2C_FIELD(arg0, s32 *, 0x313C) + 7, 0);
-    M2C_FIELD(arg0, s32 *, 0x3048) = 2;
-    M2C_FIELD(arg0, s32 *, 0x304C) = 1;
+    ((PitcherMenu *)arg0)->unk313C++;
+    ScrollBar_SetPosition((void *)((PitcherMenu *)arg0)->unk2E50, ((PitcherMenu *)arg0)->unk313C + 7, 0);
+    ((PitcherMenu *)arg0)->unk3048 = 2;
+    ((PitcherMenu *)arg0)->unk304C = 1;
 }
 
 /* Smoothly scrolls the bullpen list back to the top before changing screen state. */
 extern "C" void PitcherMenu_ScrollToTop(void *p, s32 arg1) {
     s32 i;
-    if (M2C_FIELD(p, s32 *, 0x313C) > 0) {
+    if (((PitcherMenu *)p)->unk313C > 0) {
         F92E0_Obj *arg0 = (F92E0_Obj *)p;
         f32 v = M2C_FIELD(arg0, s32 *, 0x313C) * PlayerPlate_GetHeight();
         arg0->sub.vf28();
@@ -948,12 +970,12 @@ extern "C" void PitcherMenu_UpdateScroll(void *arg0) {
     f32 v[2] __attribute__((aligned(16)));
     if (((SubF95C4 *)((u8 *)arg0 + 0x3050))->v1C() != 0) {
         ((SubF95C4 *)((u8 *)arg0 + 0x3050))->v28();
-        ((F77F4Obj *)arg0)->unk3048 = M2C_FIELD(arg0, s32 *, 0x304C);
+        ((PitcherMenu *)arg0)->unk3048 = ((PitcherMenu *)arg0)->unk304C;
         ((F77F4Obj *)arg0)->vfE4();
     }
     if (((SubF95C4 *)((u8 *)arg0 + 0x3050))->v2C() != 0 && PitcherPick_IsActive((u8 *)arg0 + 0x3040) && PitcherPick_GetIndex((int *)((u8 *)arg0 + 0x3040)) > 0) {
         s32 i = PitcherPick_GetIndex((int *)((u8 *)arg0 + 0x3040)) - 1;
-        void *x = M2C_FIELD(arg0, void **, 0x2E48);
+        void *x = ((PitcherMenu *)arg0)->unk2E48;
         Pane_GetWorldPos(v, PlayerRow_GetPlate(((SubF95C4 *)((u8 *)arg0 + 0x2E58))->v14(i)));
         Pane_SetPosXY(x, v[0], v[1]);
     }
@@ -965,10 +987,10 @@ extern "C" void PitcherMenu_UpdateScroll(void *arg0) {
 
 /* Gets the combined pitcher list index (0 for starter, 1+ for bullpen) under the cursor. */
 s32 PitcherMenu_GetFocusedIndex(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x3148) == 0) {
+    if (((PitcherMenu *)arg0)->unk3148 == 0) {
         return 0;
     }
-    return M2C_FIELD(arg0, s32 *, 0x3140) + M2C_FIELD(arg0, s32 *, 0x313C) + 1;
+    return ((PitcherMenu *)arg0)->unk3140 + ((PitcherMenu *)arg0)->unk313C + 1;
 }
 
 #pragma dont_inline on

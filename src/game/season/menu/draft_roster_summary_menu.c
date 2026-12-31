@@ -23,6 +23,14 @@
 #include "game/season/ui/season_team_cell.h"
 #include "game/ui/batter_grade_row.h"
 
+/* Draft Roster Summary Menu: 0x2C60 bytes. */
+typedef struct DraftRosterSummaryMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ void *unk2BA8;
+    u8 pad2BAC[0xB4];
+} DraftRosterSummaryMenu;
+
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
 
@@ -224,7 +232,7 @@ void DraftRosterSummaryMenu_RequestFiles(void *arg0) {
 /* Builds the user’s draft roster summary and shows its totals. */
 void DraftRosterSummaryMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    *(void **)((char *)arg0 + 0x2BA8) = Season_GetUserTeam();
+    ((DraftRosterSummaryMenu *)arg0)->unk2BA8 = Season_GetUserTeam();
     Screen_AddTitle(arg0, 0xD4B, background647[0]);
     DraftRosterSummaryMenu_BuildSummaryControls(arg0);
     DreamDraftResultsMenu_FillPickSummary(arg0);
@@ -311,7 +319,7 @@ void DraftRosterSummaryMenu_InstallStepMethod(void *, Unk55CDA8);
 /* Selects the active step of the draft roster summary. */
 void DraftRosterSummaryMenu_SetStep(void *arg0, s32 arg1) {
     Unk55CDA8 tbl[1];
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((DraftRosterSummaryMenu *)arg0)->unk2BA4 = arg1;
     tbl[0] = ((Unk55CDA8 *)lbl_1_rodata_3FC8C)[0];
     DraftRosterSummaryMenu_InstallStepMethod(arg0, tbl[arg1]);
 }

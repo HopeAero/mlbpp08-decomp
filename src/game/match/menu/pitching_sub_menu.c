@@ -29,6 +29,7 @@
 #include "game/menu/lineup_menu.h"
 #include "game/save/password.h"
 #include "game/success/success_game_over.h"
+#include "game/match/menu/pitching_sub_menu_data.h"
 
 #pragma cplusplus on
 class VObj255F8Cv {
@@ -243,12 +244,12 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
     V254D1C b;
     Math_ClearVec4(&b);
     f32 px;
-    if (self[0x3b80]) {
+    if (((PitchingSubMenu *)self)->unk3B80) {
         Screen_AddPictureGroup(self, 0x6af, lbl_1_data_64D40, 9);
         Layout_LoadPoint(&a, 0x6af, 0x40010be8);
         Layout_LoadPoint(&b, 0x6af, 0x40010bec);
         px = 170.0f;
-    } else if (self[0x3b82]) {
+    } else if (((PitchingSubMenu *)self)->unk3B82) {
         Screen_AddPictureGroup(self, 0x6af, lbl_1_data_64D38, 9);
         Screen_AddPictureGroup(self, 0x6af, lbl_1_data_64D3C, 9);
         Layout_LoadPoint(&a, 0x6af, 0x40010c14);
@@ -265,16 +266,16 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
     Layout_LoadPoint(&c, 0x6af, 0x40010bb8);
     Screen_AttachNode(self + 0x2ef0, (void *)Screen_GetLayer(self, 2));
     Pane_SetRoot(self + 0x2ef0, 0);
-    *(void **)(self + 0x3190) = Screen_CreatePanel(self + 0x2ef0, 0);
-    Pane_SetRoot(*(void **)(self + 0x3190), 0);
+    ((PitchingSubMenu *)self)->panel = Screen_CreatePanel(self + 0x2ef0, 0);
+    Pane_SetRoot(((PitchingSubMenu *)self)->panel, 0);
     (*(P254D1C **)(self + 0x3190))->vf3C(px, 328.0f);
-    Pane_SetPosXY(*(void **)(self + 0x3190), c.x, c.y);
-    *(void **)(self + 0x3194) = ScrollBar_Add(self, 0.125f, self + 0x2ef0, 0x28, *(s32 *)(self + 0x3b84), *(s32 *)(self + 0x3b84) - 1, (s32)(b.y - a.y), 0, 0);
-    Pane_SetRoot(fn_1_10D1C(*(void **)(self + 0x3194)), 0);
-    ScrollBar_SetPos(*(void **)(self + 0x3194), a.x, a.y);
+    Pane_SetPosXY(((PitchingSubMenu *)self)->panel, c.x, c.y);
+    ((PitchingSubMenu *)self)->scrollBar = ScrollBar_Add(self, 0.125f, self + 0x2ef0, 0x28, ((PitchingSubMenu *)self)->unk3B84, ((PitchingSubMenu *)self)->unk3B84 - 1, (s32)(b.y - a.y), 0, 0);
+    Pane_SetRoot(fn_1_10D1C(((PitchingSubMenu *)self)->scrollBar), 0);
+    ScrollBar_SetPos(((PitchingSubMenu *)self)->scrollBar, a.x, a.y);
     Screen_AttachNode(self + 0x2fd0, self + 0x2ef0);
     Pane_SetRoot(self + 0x2fd0, 0);
-    if (self[0x3b82]) {
+    if (((PitchingSubMenu *)self)->unk3B82) {
         Pane_SetRect(self + 0x2fd0, (void *)&lbl_1_bss_E9F0);
     } else {
         Pane_SetRect(self + 0x2fd0, (void *)&lbl_1_bss_E9E0);
@@ -286,11 +287,11 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
     V254D1C d;
     Math_ClearVec4(&d);
     Layout_LoadPoint(&d, 0x6af, 0x40010bb4);
-    *(void **)(self + 0x2b34) = LineupColumn_New((void *)Screen_GetLayer(self, 0xa), self, Match_IsDhUsed(), self[0x3b82]);
-    Pane_SetRoot(*(void **)(self + 0x2b34), 0);
-    Pane_SetPosXY(*(void **)(self + 0x2b34), d.x, d.y);
-    ((M254D1C *)LineupColumn_GetSecondPicture(*(void **)(self + 0x2b34)))->vf10(0);
-    if (self[0x3b82]) {
+    ((PitchingSubMenu *)self)->lineupColumn = LineupColumn_New((void *)Screen_GetLayer(self, 0xa), self, Match_IsDhUsed(), ((PitchingSubMenu *)self)->unk3B82);
+    Pane_SetRoot(((PitchingSubMenu *)self)->lineupColumn, 0);
+    Pane_SetPosXY(((PitchingSubMenu *)self)->lineupColumn, d.x, d.y);
+    ((M254D1C *)LineupColumn_GetSecondPicture(((PitchingSubMenu *)self)->lineupColumn))->vf10(0);
+    if (((PitchingSubMenu *)self)->unk3B82) {
         C254D1C col = lbl_1_rodata_205B0;
         V254D1C e;
         Math_ClearVec4(&e);
@@ -316,14 +317,14 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
         }
     }
     s32 n = 0;
-    if (self[0x3b80]) {
+    if (((PitchingSubMenu *)self)->unk3B80) {
         n = 4;
-    } else if (self[0x3b82]) {
+    } else if (((PitchingSubMenu *)self)->unk3B82) {
         n = 5;
     }
     V254D1C f;
     Math_ClearVec4(&f);
-    if (self[0x3b82]) {
+    if (((PitchingSubMenu *)self)->unk3B82) {
         Layout_LoadPoint(&f, 0x6af, 0x40010c1c);
     } else {
         Layout_LoadPoint(&f, 0x6af, 0x40010bbc);
@@ -334,9 +335,9 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
         Pane_SetPosXY(p, f.x, f.y + (f32)(i * PlayerPlate_GetHeight()));
         ((L254D1C *)(self + 0x2e40))->vf10(p);
     }
-    PitchingSubMenu_ApplyGaugeMode(self, self[0x3b81]);
+    PitchingSubMenu_ApplyGaugeMode(self, ((PitchingSubMenu *)self)->unk3B81);
     s32 v[2] __attribute__((aligned(8)));
-    if (self[0x3b82] == 0) {
+    if (((PitchingSubMenu *)self)->unk3B82 == 0) {
         v[0] = lbl_1_data_64D28;
         v[1] = lbl_1_data_64D2C;
     } else {
@@ -361,7 +362,7 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
     CursorFrame_SetStill(((L254D1C *)(self + 0x2e5c))->vf14(1), 1);
     CursorFrame_SetStill(((L254D1C *)(self + 0x2e5c))->vf14(3), 1);
     ((L254D1C *)(self + 0x2e5c))->vf1C(0);
-    if (self[0x3b80]) {
+    if (((PitchingSubMenu *)self)->unk3B80) {
         void *w = (void *)LineupMenu_GetTeamLogo(self);
         V254D1C g;
         Math_ClearVec4(&g);
@@ -657,7 +658,7 @@ extern "C" void PitchingSubMenu_PlaceGroupHeaders(u8 *arg0) {
         obj += 0x110;
         p += 0x110;
     }
-    p = (u8 *)M2C_FIELD(arg0, s32 *, 0x3A64);
+    p = (u8 *)((PitchingSubMenu *)arg0)->unk3A64;
     v = (s32)p * PlayerPlate_GetHeight();
     if ((s32)p > 0) {
         v += lbl_1_bss_EA00;
@@ -688,7 +689,7 @@ extern "C" void PitchingSubMenu_FillRelieverRow(u8 *arg0, VObj255F8Cv *arg1, u8 
         u8 *q = (u8 *)Match_GetRowPlayer(p, arg2);
         WarmUpGauge_SetValue(PlayerRow_GetWarmUpGauge(arg1), *(u16 *)(*(u8 **)(q + 0x10) + 2));
     }
-    if (arg0[0x3B80] != 0) {
+    if (((PitchingSubMenu *)arg0)->unk3B80 != 0) {
         u8 d = Match_GetRowPlayerIndex(p, arg2);
         StaminaBar_SetFatigue((u8 *)PlayerRow_GetStaminaBar(arg1), **(u8 **)(p + d * 0x2C + 0x110));
     }
@@ -764,39 +765,39 @@ extern "C" void PitchingSubMenu_DrawCursor(void *arg0) {
 
 /* Moves the cursor up through relievers, warm-up slots, or starters on the pitching change screen. */
 extern "C" void PitchingSubMenu_MoveUp(VObj251F60 *arg0) {
-    s32 old = M2C_FIELD(arg0, s32 *, 0x31A8);
-    if (M2C_FIELD(arg0, s32 *, 0x31A4) == 4) {
-        if (M2C_FIELD(arg0, s32 *, 0x3B88) == 0) {
-            M2C_FIELD(arg0, s32 *, 0x31A0) = 0;
+    s32 old = ((PitchingSubMenu *)arg0)->unk31A8;
+    if (((PitchingSubMenu *)arg0)->unk31A4 == 4) {
+        if (((PitchingSubMenu *)arg0)->unk3B88 == 0) {
+            ((PitchingSubMenu *)arg0)->unk31A0 = 0;
             ListCursor_SetIndex((u8 *)arg0 + 0x2E78, 0);
         } else {
-            M2C_FIELD(arg0, s32 *, 0x3B88) = 0;
+            ((PitchingSubMenu *)arg0)->unk3B88 = 0;
         }
         old = -1;
-    } else if (M2C_FIELD(arg0, s32 *, 0x31A4) == 2) {
-        if (arg0->v134() != 0 && M2C_FIELD(arg0, s32 *, 0x31A8) == 1) {
-            if (M2C_FIELD(arg0, s32 *, 0x3198) == 1) {
-                M2C_FIELD(arg0, s32 *, 0x31A8) = M2C_FIELD(arg0, s32 *, 0x31A8) - 1;
+    } else if (((PitchingSubMenu *)arg0)->unk31A4 == 2) {
+        if (arg0->v134() != 0 && ((PitchingSubMenu *)arg0)->unk31A8 == 1) {
+            if (((PitchingSubMenu *)arg0)->unk3198 == 1) {
+                ((PitchingSubMenu *)arg0)->unk31A8 = ((PitchingSubMenu *)arg0)->unk31A8 - 1;
             }
             arg0->v14C();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             return;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x31A8) > 0) {
-            M2C_FIELD(arg0, s32 *, 0x31A8) = M2C_FIELD(arg0, s32 *, 0x31A8) - 1;
-        } else if (M2C_FIELD(arg0, u8 *, 0x3B82) == 0) {
-            M2C_FIELD(arg0, s32 *, 0x31A0) = 0;
+        if (((PitchingSubMenu *)arg0)->unk31A8 > 0) {
+            ((PitchingSubMenu *)arg0)->unk31A8 = ((PitchingSubMenu *)arg0)->unk31A8 - 1;
+        } else if (((PitchingSubMenu *)arg0)->unk3B82 == 0) {
+            ((PitchingSubMenu *)arg0)->unk31A0 = 0;
             ListCursor_SetIndex((u8 *)arg0 + 0x2E78, 0);
         } else {
-            M2C_FIELD(arg0, s32 *, 0x31A4) = 4;
-            M2C_FIELD(arg0, s32 *, 0x3B88) = 1;
+            ((PitchingSubMenu *)arg0)->unk31A4 = 4;
+            ((PitchingSubMenu *)arg0)->unk3B88 = 1;
         }
     } else {
-        if ((M2C_FIELD(arg0, s32 *, 0x31A8) = old - 1) < 0) {
-            M2C_FIELD(arg0, s32 *, 0x31A8) = M2C_FIELD(arg0, s32 *, 0x31AC) - 1;
+        if ((((PitchingSubMenu *)arg0)->unk31A8 = old - 1) < 0) {
+            ((PitchingSubMenu *)arg0)->unk31A8 = ((PitchingSubMenu *)arg0)->unk31AC - 1;
         }
     }
-    if (old != M2C_FIELD(arg0, s32 *, 0x31A8) || M2C_FIELD(arg0, s32 *, 0x31A0) == 0 || M2C_FIELD(arg0, s32 *, 0x31A4) == 4) {
+    if (old != ((PitchingSubMenu *)arg0)->unk31A8 || ((PitchingSubMenu *)arg0)->unk31A0 == 0 || ((PitchingSubMenu *)arg0)->unk31A4 == 4) {
         arg0->vF0();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
@@ -809,64 +810,64 @@ extern "C" void PitchingSubMenu_BuildRowMap(void *, u8 *);
 extern "C" void PitchingSubMenu_ScrollDownExtra(Obj256F9C *, s32);
 /* Moves the cursor down through warm-up slots, relievers, or starters on the pitching change screen. */
 extern "C" void PitchingSubMenu_MoveDown(VObj251F60 *arg0) {
-    s32 old = M2C_FIELD(arg0, s32 *, 0x31A8);
-    if (M2C_FIELD(arg0, s32 *, 0x31A4) == 4) {
-        if (M2C_FIELD(arg0, s32 *, 0x3B88) == 1) {
-            if (M2C_FIELD(arg0, s32 *, 0x31B8) == 0) {
-                M2C_FIELD(arg0, s32 *, 0x31A0) = 0;
+    s32 old = ((PitchingSubMenu *)arg0)->unk31A8;
+    if (((PitchingSubMenu *)arg0)->unk31A4 == 4) {
+        if (((PitchingSubMenu *)arg0)->unk3B88 == 1) {
+            if (((PitchingSubMenu *)arg0)->unk31B8 == 0) {
+                ((PitchingSubMenu *)arg0)->unk31A0 = 0;
                 ListCursor_SetIndex((u8 *)arg0 + 0x2E78, 0);
             } else {
-                M2C_FIELD(arg0, s32 *, 0x31A4) = 2;
+                ((PitchingSubMenu *)arg0)->unk31A4 = 2;
                 if (arg0->v134() != 0) {
-                    M2C_FIELD(arg0, s32 *, 0x31A8) = 1;
+                    ((PitchingSubMenu *)arg0)->unk31A8 = 1;
                 } else {
-                    M2C_FIELD(arg0, s32 *, 0x31A8) = 0;
+                    ((PitchingSubMenu *)arg0)->unk31A8 = 0;
                 }
             }
         } else {
-            M2C_FIELD(arg0, s32 *, 0x3B88) = 1;
+            ((PitchingSubMenu *)arg0)->unk3B88 = 1;
         }
         old = -1;
-    } else if (M2C_FIELD(arg0, s32 *, 0x31A4) == 2) {
+    } else if (((PitchingSubMenu *)arg0)->unk31A4 == 2) {
         s32 count = PitchingSubMenu_CountVisibleRelievers(arg0);
         s32 scroll = 0;
         s32 extra = 0;
         if (arg0->v138() != 0) {
             s32 total = PitchingSubMenu_CountVisibleLines(arg0);
-            if (M2C_FIELD(arg0, s32 *, 0x31A8) == count - 2) {
+            if (((PitchingSubMenu *)arg0)->unk31A8 == count - 2) {
                 scroll = 1;
-            } else if (M2C_FIELD(arg0, s32 *, 0x31A8) == total - 2) {
+            } else if (((PitchingSubMenu *)arg0)->unk31A8 == total - 2) {
                 u8 buf[42] = {0};
                 u8 *end;
                 PitchingSubMenu_BuildRowMap(arg0, buf);
-                end = buf + (M2C_FIELD(arg0, s32 *, 0x3198) + M2C_FIELD(arg0, s32 *, 0x3B84));
+                end = buf + (((PitchingSubMenu *)arg0)->unk3198 + ((PitchingSubMenu *)arg0)->unk3B84);
                 if (end[-1] == 1) {
-                    M2C_FIELD(arg0, s32 *, 0x3198) = M2C_FIELD(arg0, s32 *, 0x3198) + 1;
-                    M2C_FIELD(arg0, s32 *, 0x31A8) = M2C_FIELD(arg0, s32 *, 0x31A8) - 1;
+                    ((PitchingSubMenu *)arg0)->unk3198 = ((PitchingSubMenu *)arg0)->unk3198 + 1;
+                    ((PitchingSubMenu *)arg0)->unk31A8 = ((PitchingSubMenu *)arg0)->unk31A8 - 1;
                     extra = 1;
                 }
                 scroll = 1;
             }
             if (scroll != 0) {
-                if (M2C_FIELD(arg0, s32 *, 0x3198) == 0) {
-                    M2C_FIELD(arg0, s32 *, 0x31A8) = M2C_FIELD(arg0, s32 *, 0x31A8) + 1;
+                if (((PitchingSubMenu *)arg0)->unk3198 == 0) {
+                    ((PitchingSubMenu *)arg0)->unk31A8 = ((PitchingSubMenu *)arg0)->unk31A8 + 1;
                 }
                 PitchingSubMenu_ScrollDownExtra((Obj256F9C *)arg0, extra);
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 return;
             }
         }
-        M2C_FIELD(arg0, s32 *, 0x31A8) = M2C_FIELD(arg0, s32 *, 0x31A8) + 1;
-        if (M2C_FIELD(arg0, s32 *, 0x31A8) + PitchingSubMenu_CountScrolledRelievers(arg0) > M2C_FIELD(arg0, s32 *, 0x31B8) - 1) {
-            M2C_FIELD(arg0, s32 *, 0x31A0) = 0;
+        ((PitchingSubMenu *)arg0)->unk31A8 = ((PitchingSubMenu *)arg0)->unk31A8 + 1;
+        if (((PitchingSubMenu *)arg0)->unk31A8 + PitchingSubMenu_CountScrolledRelievers(arg0) > ((PitchingSubMenu *)arg0)->unk31B8 - 1) {
+            ((PitchingSubMenu *)arg0)->unk31A0 = 0;
             ListCursor_SetIndex((u8 *)arg0 + 0x2E78, 0);
         }
-    } else if (M2C_FIELD(arg0, s32 *, 0x31A4) == 0) {
-        if ((M2C_FIELD(arg0, s32 *, 0x31A8) = old + 1) > M2C_FIELD(arg0, s32 *, 0x31AC) - 1) {
-            M2C_FIELD(arg0, s32 *, 0x31A8) = 0;
+    } else if (((PitchingSubMenu *)arg0)->unk31A4 == 0) {
+        if ((((PitchingSubMenu *)arg0)->unk31A8 = old + 1) > ((PitchingSubMenu *)arg0)->unk31AC - 1) {
+            ((PitchingSubMenu *)arg0)->unk31A8 = 0;
         }
     }
-    if (old != M2C_FIELD(arg0, s32 *, 0x31A8) || M2C_FIELD(arg0, s32 *, 0x31A0) == 0 || M2C_FIELD(arg0, s32 *, 0x31A4) == 4) {
+    if (old != ((PitchingSubMenu *)arg0)->unk31A8 || ((PitchingSubMenu *)arg0)->unk31A0 == 0 || ((PitchingSubMenu *)arg0)->unk31A4 == 4) {
         arg0->vF0();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
@@ -901,30 +902,30 @@ extern "C" void PitchingSubMenu_PressAccept(VObj251F60 *arg0) {
             LineupPick_Set((u8 *)arg0 + 0x31BC, 0, 2);
             LineupPick_Clear((u8 *)arg0 + 0x31BC);
             DefenseSubMenu_SetResetEnabled(arg0, 1);
-            M2C_FIELD(arg0, s32 *, 0x31A0) = 0;
+            ((PitchingSubMenu *)arg0)->unk31A0 = 0;
             ListCursor_SetIndex((u8 *)arg0 + 0x2E78, 0);
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
             return;
         }
     } else {
-        M2C_FIELD(arg0, s32 *, 0x3B8C) = M2C_FIELD(arg0, s32 *, 0x31A4);
-        if (M2C_FIELD(arg0, s32 *, 0x31A4) == 4) {
-            if (*((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x3B88) * 0xF0 + 0x3C7D) != 0) {
+        ((PitchingSubMenu *)arg0)->unk3B8C = ((PitchingSubMenu *)arg0)->unk31A4;
+        if (((PitchingSubMenu *)arg0)->unk31A4 == 4) {
+            if (*((u8 *)arg0 + ((PitchingSubMenu *)arg0)->unk3B88 * 0xF0 + 0x3C7D) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x100A);
-                LineupPick_Set((u8 *)arg0 + 0x31BC, M2C_FIELD(arg0, s32 *, 0x3B88), 3);
-                M2C_FIELD(arg0, s32 *, 0x31A4) = 0;
-                M2C_FIELD(arg0, s32 *, 0x31A8) = Match_FindTeamPitcherRow(p);
+                LineupPick_Set((u8 *)arg0 + 0x31BC, ((PitchingSubMenu *)arg0)->unk3B88, 3);
+                ((PitchingSubMenu *)arg0)->unk31A4 = 0;
+                ((PitchingSubMenu *)arg0)->unk31A8 = Match_FindTeamPitcherRow(p);
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             }
-        } else if (M2C_FIELD(arg0, s32 *, 0x31A4) == 2) {
+        } else if (((PitchingSubMenu *)arg0)->unk31A4 == 2) {
             s32 index;
             Sound_PlayEffect(Engine_GetSound(), 0x100A);
-            index = M2C_FIELD(arg0, s32 *, 0x31A8) + PitchingSubMenu_CountScrolledRelievers(arg0);
+            index = ((PitchingSubMenu *)arg0)->unk31A8 + PitchingSubMenu_CountScrolledRelievers(arg0);
             LineupPick_Set((u8 *)arg0 + 0x31BC, index, 2);
-            M2C_FIELD(arg0, s32 *, 0x31A4) = 0;
-            M2C_FIELD(arg0, s32 *, 0x31A8) = Match_FindTeamPitcherRow(p);
+            ((PitchingSubMenu *)arg0)->unk31A4 = 0;
+            ((PitchingSubMenu *)arg0)->unk31A8 = Match_FindTeamPitcherRow(p);
         }
     }
     arg0->vF0();
@@ -934,18 +935,18 @@ extern "C" void PitchingSubMenu_PressAccept(VObj251F60 *arg0) {
 extern "C" void PitchingSubMenu_PressCancel(VObj251F60 *arg0) {
     if (LineupPick_IsActive((u8 *)arg0 + 0x31BC) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        if (M2C_FIELD(arg0, s32 *, 0x3B8C) == 2) {
-            M2C_FIELD(arg0, s32 *, 0x31A4) = 2;
-            M2C_FIELD(arg0, s32 *, 0x31A8) = LineupPick_GetIndex((u8 *)arg0 + 0x31BC) - PitchingSubMenu_CountScrolledRelievers(arg0);
+        if (((PitchingSubMenu *)arg0)->unk3B8C == 2) {
+            ((PitchingSubMenu *)arg0)->unk31A4 = 2;
+            ((PitchingSubMenu *)arg0)->unk31A8 = LineupPick_GetIndex((u8 *)arg0 + 0x31BC) - PitchingSubMenu_CountScrolledRelievers(arg0);
         } else {
-            M2C_FIELD(arg0, s32 *, 0x31A4) = 4;
-            M2C_FIELD(arg0, s32 *, 0x31A8) = LineupPick_GetIndex((u8 *)arg0 + 0x31BC);
+            ((PitchingSubMenu *)arg0)->unk31A4 = 4;
+            ((PitchingSubMenu *)arg0)->unk31A8 = LineupPick_GetIndex((u8 *)arg0 + 0x31BC);
         }
         LineupPick_Set((u8 *)arg0 + 0x31BC, 0, 2);
         LineupPick_Clear((u8 *)arg0 + 0x31BC);
     } else {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        M2C_FIELD(arg0, s32 *, 0x31A0) = 0;
+        ((PitchingSubMenu *)arg0)->unk31A0 = 0;
         ListCursor_SetIndex((u8 *)arg0 + 0x2E78, 0);
     }
     arg0->vF0();
@@ -956,7 +957,7 @@ extern "C" void PitchingSubMenu_PressCancel(VObj251F60 *arg0) {
 #pragma cplusplus on
 /* Toggles between showing condition icons and warm-up gauges on the pitching change screen. */
 extern "C" void PitchingSubMenu_ToggleGaugeMode(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x3B82) != 0) {
+    if (((PitchingSubMenu *)arg0)->unk3B82 != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         M2C_FIELD(arg0, bool *, 0x3B81) ^= 1;
         PitchingSubMenu_ApplyGaugeMode(arg0, M2C_FIELD(arg0, bool *, 0x3B81));
@@ -977,7 +978,7 @@ s32 PitchingSubMenu_TrySub(void *arg0) {
     u8 a;
     s32 b;
     Match_GetFieldingTeam(arg0);
-    a = M2C_FIELD(arg0, s32 *, 0x31A8);
+    a = ((PitchingSubMenu *)arg0)->unk31A8;
     b = PitchingSubMenu_GetRelieverRow(arg0, LineupPick_GetIndex((u8 *)arg0 + 0x31BC));
     if (PitchingSubMenu_CanSub(arg0, a, b) != 0) {
         MatchSub_ApplyPitchingChange(a, b);
@@ -1012,8 +1013,8 @@ extern const f32 lbl_1_rodata_205E0[2];
 extern "C" void PitchingSubMenu_ResetChanges(VObj251F60 *arg0) {
     MatchSub_UndoPitchingChange(arg0);
     MatchSub_UndoBullpenAndSubs();
-    if (M2C_FIELD(arg0, s32 *, 0x3198) > 0) {
-        M2C_FIELD(arg0, s32 *, 0x3198) = 0;
+    if (((PitchingSubMenu *)arg0)->unk3198 > 0) {
+        ((PitchingSubMenu *)arg0)->unk3198 = 0;
         Pane_SetY((u8 *)arg0 + 0x30B0, lbl_1_rodata_205E0[0]);
     }
     DefenseSubMenu_SetResetEnabled(arg0, 0);
@@ -1026,15 +1027,15 @@ s32 PitchingSubMenu_CountScrolledRelievers(void *arg0);
 s32 PitchingSubMenu_GetFocusedPlayer(void *arg0) {
     void *p = Match_GetFieldingTeam(arg0);
     s32 ret = -1;
-    if (M2C_FIELD(arg0, s32 *, 0x31A0) == 1) {
-        if (M2C_FIELD(arg0, s32 *, 0x31A4) == 0) {
-            ret = Match_GetRowPlayerIndex(p, M2C_FIELD(arg0, s32 *, 0x31A8));
-        } else if (M2C_FIELD(arg0, s32 *, 0x31A4) == 4) {
-            if (*((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x3B88) * 0xF0 + 0x3C7D) != 0) {
-                ret = Match_GetRowPlayerIndex(p, *((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x3B88) * 0xF0 + 0x3C7C));
+    if (((PitchingSubMenu *)arg0)->unk31A0 == 1) {
+        if (((PitchingSubMenu *)arg0)->unk31A4 == 0) {
+            ret = Match_GetRowPlayerIndex(p, ((PitchingSubMenu *)arg0)->unk31A8);
+        } else if (((PitchingSubMenu *)arg0)->unk31A4 == 4) {
+            if (*((u8 *)arg0 + ((PitchingSubMenu *)arg0)->unk3B88 * 0xF0 + 0x3C7D) != 0) {
+                ret = Match_GetRowPlayerIndex(p, *((u8 *)arg0 + ((PitchingSubMenu *)arg0)->unk3B88 * 0xF0 + 0x3C7C));
             }
-        } else if (M2C_FIELD(arg0, s32 *, 0x31A4) == 2) {
-            s32 idx = M2C_FIELD(arg0, s32 *, 0x31A8) + PitchingSubMenu_CountScrolledRelievers(arg0);
+        } else if (((PitchingSubMenu *)arg0)->unk31A4 == 2) {
+            s32 idx = ((PitchingSubMenu *)arg0)->unk31A8 + PitchingSubMenu_CountScrolledRelievers(arg0);
             idx = PitchingSubMenu_GetRelieverRow(arg0, idx);
             ret = Match_GetRowPlayerIndex(p, idx);
         }
@@ -1048,7 +1049,7 @@ s32 PitchingSubMenu_GetPickedPlayer(void *arg0) {
     void *p = Match_GetFieldingTeam(arg0);
     s32 ret = -1;
     if (LineupPick_GetColumn((u8 *)arg0 + 0x31BC) == 3) {
-        ret = Match_GetRowPlayerIndex(p, *((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x3B88) * 0xF0 + 0x3C7C));
+        ret = Match_GetRowPlayerIndex(p, *((u8 *)arg0 + ((PitchingSubMenu *)arg0)->unk3B88 * 0xF0 + 0x3C7C));
     } else if (LineupPick_GetColumn((u8 *)arg0 + 0x31BC) == 2) {
         s32 idx = PitchingSubMenu_GetRelieverRow(arg0, LineupPick_GetIndex((u8 *)arg0 + 0x31BC));
         ret = Match_GetRowPlayerIndex(p, idx);
@@ -1087,9 +1088,9 @@ extern "C" void PitchingSubMenu_ScrollDown(Obj256F9C *self) {
 extern "C" s32 PitchingSubMenu_GetRelieverRow(void *arg0, s32 arg1) {
     s32 ret = 0;
     if (LineupPick_GetColumn((u8 *)arg0 + 0x31BC) == 3) {
-        ret = *((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x3B88) * 0xF0 + 0x3C7C);
+        ret = *((u8 *)arg0 + ((PitchingSubMenu *)arg0)->unk3B88 * 0xF0 + 0x3C7C);
     } else if (LineupPick_GetColumn((u8 *)arg0 + 0x31BC) == 2) {
-        if (arg1 < M2C_FIELD(arg0, s32 *, 0x3A64)) {
+        if (arg1 < ((PitchingSubMenu *)arg0)->unk3A64) {
             ret = MatchSub_GetRelieverGroupARow(*(u8 *)((u32)arg0 + arg1 + 0x3D70));
         } else {
             ret = MatchSub_GetRelieverGroupBRow(*(u8 *)((u32)arg0 + arg1 + 0x3D70));
@@ -1100,7 +1101,7 @@ extern "C" s32 PitchingSubMenu_GetRelieverRow(void *arg0, s32 arg1) {
 
 /* Builds a 42-slot layout map marking group headers (1) and reliever rows (2) in the scrollable list. */
 extern "C" void PitchingSubMenu_BuildRowMap(void *arg0, u8 *buf) {
-    s32 left = M2C_FIELD(arg0, s32 *, 0x31B8);
+    s32 left = ((PitchingSubMenu *)arg0)->unk31B8;
     s32 i;
     for (i = 0; i < 42; i++) {
         if (left == 0) {
@@ -1109,8 +1110,8 @@ extern "C" void PitchingSubMenu_BuildRowMap(void *arg0, u8 *buf) {
         if (i == 0) {
             buf[i] = 1;
         } else {
-            s32 first = M2C_FIELD(arg0, s32 *, 0x3A64);
-            s32 second = M2C_FIELD(arg0, s32 *, 0x3B74);
+            s32 first = ((PitchingSubMenu *)arg0)->unk3A64;
+            s32 second = ((PitchingSubMenu *)arg0)->unk3B74;
             if (first > 0 && second > 0) {
                 if (i == first + 1) {
                     buf[i] = 1;
@@ -1139,8 +1140,8 @@ s32 PitchingSubMenu_CountVisibleRelievers(void *arg0) {
 
     PitchingSubMenu_BuildRowMap(arg0, buf);
     cnt = 0;
-    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x3B84); i++) {
-        s32 idx = i + M2C_FIELD(arg0, s32 *, 0x3198);
+    for (i = 0; i < ((PitchingSubMenu *)arg0)->unk3B84; i++) {
+        s32 idx = i + ((PitchingSubMenu *)arg0)->unk3198;
         if (buf[idx] == 0) {
             break;
         }
@@ -1162,7 +1163,7 @@ s32 PitchingSubMenu_CountVisibleLines(void *arg0) {
     PitchingSubMenu_BuildRowMap(arg0, buf);
     cnt = 0;
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x3B84); i++) {
-        s32 idx = i + M2C_FIELD(arg0, s32 *, 0x3198);
+        s32 idx = i + ((PitchingSubMenu *)arg0)->unk3198;
         if (buf[idx] == 0) {
             break;
         }
@@ -1179,14 +1180,14 @@ s32 PitchingSubMenu_CountScrolledRelievers(void *arg0) {
     s32 cnt;
     s32 i;
 
-    if (M2C_FIELD(arg0, s32 *, 0x3198) == 0) {
+    if (((PitchingSubMenu *)arg0)->unk3198 == 0) {
         return 0;
     }
     {
         u8 buf[42] = {0};
         PitchingSubMenu_BuildRowMap(arg0, buf);
         cnt = 0;
-        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x3198); i++) {
+        for (i = 0; i < ((PitchingSubMenu *)arg0)->unk3198; i++) {
             if (buf[i] == 2) {
                 cnt++;
             }
@@ -1198,7 +1199,7 @@ s32 PitchingSubMenu_CountScrolledRelievers(void *arg0) {
 
 /* Checks whether more reliever rows exist below the visible scroll window. */
 s32 PitchingSubMenu_CanScrollDown(void *arg0) {
-    return PitchingSubMenu_CountScrolledRelievers(arg0) + PitchingSubMenu_CountVisibleRelievers(arg0) < M2C_FIELD(arg0, s32 *, 0x31B8);
+    return PitchingSubMenu_CountScrolledRelievers(arg0) + PitchingSubMenu_CountVisibleRelievers(arg0) < ((PitchingSubMenu *)arg0)->unk31B8;
 }
 
 #pragma cplusplus on
@@ -1229,7 +1230,7 @@ s32 ScrollBar_GetCount(void *arg0) {
 
 /* Checks whether the pitching change screen was opened due to a mandatory pitcher replacement. */
 s32 PitchingSubMenu_IsForcedChange(void *arg0) {
-    if (Match_GetChangeState()[0xC6] != 0 && M2C_FIELD(arg0, s32 *, 0x31B8) > 0) {
+    if (Match_GetChangeState()[0xC6] != 0 && ((PitchingSubMenu *)arg0)->unk31B8 > 0) {
         return 1;
     }
     return 0;

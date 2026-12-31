@@ -31,6 +31,19 @@
 #include "game/match/match_load.h"
 #include "game/ui/panel.h"
 
+/* Quick Life Turn: 0x120 bytes. */
+typedef struct QuickLifeTurn {
+    u8 pad0[0xE0];
+    /* 0E0 */ void *surfBuilderE0;
+    /* 0E4 */ void *surfBuilderE4;
+    /* 0E8 */ void *surfBuilderE8;
+    /* 0EC */ void *emptyEC;
+    /* 0F0 */ void *emptyF0;
+    /* 0F4 */ void *emptyF4;
+    u8 padF8[0x24];
+    /* 11C */ void *label;
+} QuickLifeTurn;
+
 #pragma cplusplus on
 extern "C" {
 }
@@ -1164,12 +1177,12 @@ extern "C" void QuickLifeTurn_Build(u8 *arg0) {
     u8 *o;
     s32 i;
     Math_ClearVec4(pos);
-    *(void **)(arg0 + 0xE0) = SurfBuilder_Create(0x40);
-    *(void **)(arg0 + 0xE4) = SurfBuilder_Create(0x40);
-    *(void **)(arg0 + 0xE8) = SurfBuilder_Create(0x40);
-    *(void **)(arg0 + 0xEC) = Picture_AddEmpty(arg0);
-    *(void **)(arg0 + 0xF0) = Picture_AddEmpty(arg0);
-    *(void **)(arg0 + 0xF4) = Picture_AddEmpty(arg0);
+    ((QuickLifeTurn *)arg0)->surfBuilderE0 = SurfBuilder_Create(0x40);
+    ((QuickLifeTurn *)arg0)->surfBuilderE4 = SurfBuilder_Create(0x40);
+    ((QuickLifeTurn *)arg0)->surfBuilderE8 = SurfBuilder_Create(0x40);
+    ((QuickLifeTurn *)arg0)->emptyEC = Picture_AddEmpty(arg0);
+    ((QuickLifeTurn *)arg0)->emptyF0 = Picture_AddEmpty(arg0);
+    ((QuickLifeTurn *)arg0)->emptyF4 = Picture_AddEmpty(arg0);
     o = arg0;
     for (i = 0; i < 6; i++) {
         *(void **)(o + 0x104) = NumberText_Create(arg0, 0, 0x10);
@@ -1178,9 +1191,9 @@ extern "C" void QuickLifeTurn_Build(u8 *arg0) {
         o += 4;
     }
     Layout_LoadPoint(pos, 0x1040, 0x4000011C);
-    *(void **)(arg0 + 0x11C) = Label_Add(arg0, 0x80, (u16)lbl_1_rodata_14CE8);
-    Pane_SetRoot(*(void **)(arg0 + 0x11C), 0);
-    Pane_SetPos(*(void **)(arg0 + 0x11C), pos);
+    ((QuickLifeTurn *)arg0)->label = Label_Add(arg0, 0x80, (u16)lbl_1_rodata_14CE8);
+    Pane_SetRoot(((QuickLifeTurn *)arg0)->label, 0);
+    Pane_SetPos(((QuickLifeTurn *)arg0)->label, pos);
 }
 
 #pragma cplusplus reset

@@ -17,6 +17,16 @@
 #include "game/ui/stretch_frame.h"
 #include "engine/2d/picture.h"
 #include "engine/file/surf_builder.h"
+
+/* Life School Panel: 0x5B0 bytes. */
+typedef struct LifeSchoolPanel {
+    /* 000 */ void *vtable;
+    u8 pad4[0x130];
+    /* 134 */ u32 unk134;
+    u8 pad138[0x408];
+    /* 540 */ u32 unk540;
+    u8 pad544[0x6C];
+} LifeSchoolPanel;
 extern s32 lbl_1_data_133318[14];
 extern void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus on
@@ -161,11 +171,11 @@ extern "C" void *LifeSchoolPanel_New(void *arg0, void *arg1) {
 /* Starts the panel that asks what the new player did before: high school, college or other. */
 void *LifeSchoolPanel_Create(void *arg0) {
     LifeInputPanel_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_133248);
-    M2C_FIELD(arg0, u32 *, 0x134) = 0;
+    ((LifeSchoolPanel *)arg0)->vtable = ((u8 *)lbl_1_data_133248);
+    ((LifeSchoolPanel *)arg0)->unk134 = 0;
     Picture_Create((u8 *)arg0 + 0x140);
     __construct_array((u8 *)arg0 + 0x240, Picture_Create, Picture_Destroy, 0x100, 3);
-    M2C_FIELD(arg0, u32 *, 0x540) = 0;
+    ((LifeSchoolPanel *)arg0)->unk540 = 0;
     ListCursor_Create((u8 *)arg0 + 0x544);
     return arg0;
 }

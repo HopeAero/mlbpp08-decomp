@@ -33,6 +33,17 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/screen_shade.h"
 
+/* Season Text Roll: 0x2E00 bytes. */
+typedef struct SeasonTextRoll {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    u8 pad2BA8[0x120];
+    /* 2CC8 */ s32 unk2CC8;
+    /* 2CCC */ s32 unk2CCC;
+    /* 2CD0 */ s32 unk2CD0;
+    u8 pad2CD4[0x12C];
+} SeasonTextRoll;
+
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
 
@@ -310,7 +321,7 @@ extern "C" void SeasonTextRoll_Build(u8 *arg0) {
     s32 bounds[4] __attribute__((aligned(8)));
     s32 year, step;
     S64 *self = (S64 *)arg0;
-    s32 &y = *(s32 *)(arg0 + 0x2CCC);
+    s32 &y = ((SeasonTextRoll *)arg0)->unk2CCC;
 
     SeasonScreen_Build(arg0);
     PictureHolder_Set(arg0 + 0x2D6C, Picture_AddEmpty((void *)Screen_GetLayer(arg0, 1)));
@@ -569,7 +580,7 @@ void SeasonTextRoll_InstallStepMethod(void *, Unk54CB10);
 /* Selects the next step of the scrolling display. */
 void SeasonTextRoll_SetStep(void *arg0, int arg1) {
     Unk54CB10Tbl tbl;
-    *(int *)((char *)arg0 + 0x2ba4) = arg1;
+    ((SeasonTextRoll *)arg0)->unk2BA4 = arg1;
     tbl = lbl_1_rodata_3FCEC;
     SeasonTextRoll_InstallStepMethod(arg0, tbl.e[arg1]);
 }
@@ -587,12 +598,12 @@ void SeasonTextRoll_InstallStepMethod(void *__restrict arg0, Unk54CB10 arg1) {
 
 /* Waits briefly before the text begins scrolling. */
 void SeasonTextRoll_WaitBeforeScroll(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x2CD0) >= 30) {
-        *(s32 *)((u8 *)arg0 + 0x2CD0) = 0;
-        *(s32 *)((u8 *)arg0 + 0x2CC8) = 0;
+    if (((SeasonTextRoll *)arg0)->unk2CD0 >= 30) {
+        ((SeasonTextRoll *)arg0)->unk2CD0 = 0;
+        ((SeasonTextRoll *)arg0)->unk2CC8 = 0;
         SeasonTextRoll_SetStep(arg0, 1);
     }
-    *(s32 *)((u8 *)arg0 + 0x2CD0) += 1;
+    ((SeasonTextRoll *)arg0)->unk2CD0 += 1;
 }
 #pragma cplusplus on
 class A649794 {

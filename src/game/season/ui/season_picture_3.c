@@ -11,6 +11,15 @@
 #include "game/roster/pitch_chart.h"
 #include "game/season/ui/dream_draft_window.h"
 #include "game/ui/label_and_slides.h"
+
+/* Season Picture Frame: 0x8C bytes. */
+typedef struct SeasonPictureFrame {
+    u8 pad0[0x38];
+    /* 38 */ s32 unk38;
+    /* 3C */ s32 unk3C;
+    /* 40 */ s32 unk40;
+    u8 pad44[0x48];
+} SeasonPictureFrame;
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
@@ -404,22 +413,22 @@ void SeasonPictureFrame_SetLeaving(void *arg0, s32 arg1) {
 extern void SeasonPictureBand_StartMove(s32, s32);
 
 void SeasonPictureFrame_StartSides(void *arg0, s32 arg1) {
-    SeasonPictureBand_StartMove(*(s32 *)((u8 *)arg0 + 0x38), arg1);
-    SeasonPictureBand_StartMove(*(s32 *)((u8 *)arg0 + 0x3c), arg1);
+    SeasonPictureBand_StartMove(((SeasonPictureFrame *)arg0)->unk38, arg1);
+    SeasonPictureBand_StartMove(((SeasonPictureFrame *)arg0)->unk3C, arg1);
 }
 
 s32 SeasonPictureFrame_UpdateSides(u8 *arg0) {
-    s32 a = SeasonPictureBand_UpdateMove(*(s32 *)(arg0 + 0x38));
-    s32 b = SeasonPictureBand_UpdateMove(*(s32 *)(arg0 + 0x3C));
+    s32 a = SeasonPictureBand_UpdateMove(((SeasonPictureFrame *)arg0)->unk38);
+    s32 b = SeasonPictureBand_UpdateMove(((SeasonPictureFrame *)arg0)->unk3C);
     return a != 0 || b != 0;
 }
 
 void SeasonPictureFrame_StartLine(void *arg0, s32 arg1) {
-    ((void (*)(s32))SeasonPictureBand_StartMove)(*(s32 *)((u8 *)arg0 + 0x40));
+    ((void (*)(s32))SeasonPictureBand_StartMove)(((SeasonPictureFrame *)arg0)->unk40);
 }
 
 void SeasonPictureFrame_UpdateLine(void *arg0) {
-    SeasonPictureBand_UpdateMove(*(s32 *)((u8 *)arg0 + 0x40));
+    SeasonPictureBand_UpdateMove(((SeasonPictureFrame *)arg0)->unk40);
 }
 
 void fn_1_5EBB88(s32 *arg0) {

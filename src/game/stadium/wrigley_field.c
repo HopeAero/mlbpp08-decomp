@@ -12,6 +12,16 @@
 #include "engine/memory.h"
 #include "engine/system/task.h"
 
+/* Wrigley Field: 0x930 bytes. */
+typedef struct WrigleyField {
+    u8 pad0[0x5C4];
+    /* 5C4 */ s32 unk5C4;
+    u8 pad5C8[0xEC];
+    /* 6B4 */ u8 *unk6B4;
+    /* 6B8 */ u8 *unk6B8;
+    u8 pad6BC[0x274];
+} WrigleyField;
+
 extern u8 *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
@@ -106,11 +116,11 @@ void WrigleyField_Build(void *arg0) {
     f32 k;
     Stadium_Build(arg0);
     StadiumMesh_SetOpenField((u8 *)arg0 + 0x6D0, -580.0f);
-    if (*(s32 *)((u8 *)arg0 + 0x5C4) != 7) {
+    if (((WrigleyField *)arg0)->unk5C4 != 7) {
         k = 1000.0f;
         for (i = 0, off = 0; i < **(s32 **)((u8 *)arg0 + 0x838); off += 0x54, i++) {
             s32 t;
-            rec = *(u8 **)((u8 *)arg0 + 0x6B4) + off;
+            rec = ((WrigleyField *)arg0)->unk6B4 + off;
             t = rec[0x53] - 1;
             if (t >= 0) {
                 if (*(u16 *)(rec + 0x50) & 4) {
@@ -122,7 +132,7 @@ void WrigleyField_Build(void *arg0) {
                 } else {
                     *(s32 *)((u8 *)arg0 + t * 12 + 0x83C) = i;
                 }
-                *(f32 *)(*(u8 **)((u8 *)arg0 + 0x6B4) + off + 0x48) -= k;
+                *(f32 *)(((WrigleyField *)arg0)->unk6B4 + off + 0x48) -= k;
             }
         }
     }
@@ -255,10 +265,10 @@ void WrigleyField_SetAtBatView(void *arg0) {
     for (i = 0; i < 12; i++) {
         s32 idx = ((s32 *)arg0)[0x83C / 4 + i];
         if (idx != 0) {
-            if (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x6B4) + idx * 0x54 + 0x52) == 8) {
-                (*(u8 **)((u8 *)arg0 + 0x6B8))[idx] = *((u8 *)arg0 + 0x7DB);
+            if (*(u8 *)(((WrigleyField *)arg0)->unk6B4 + idx * 0x54 + 0x52) == 8) {
+                (((WrigleyField *)arg0)->unk6B8)[idx] = *((u8 *)arg0 + 0x7DB);
             } else {
-                (*(u8 **)((u8 *)arg0 + 0x6B8))[idx] = 1;
+                (((WrigleyField *)arg0)->unk6B8)[idx] = 1;
             }
         }
     }
@@ -272,10 +282,10 @@ void WrigleyField_SetFieldView(void *arg0) {
     for (i = 0; i < 12; i++) {
         s32 idx = ((s32 *)arg0)[0x83C / 4 + i];
         if (idx != 0) {
-            if (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x6B4) + idx * 0x54 + 0x52) == 8) {
-                (*(u8 **)((u8 *)arg0 + 0x6B8))[idx] = *((u8 *)arg0 + 0x7DB);
+            if (*(u8 *)(((WrigleyField *)arg0)->unk6B4 + idx * 0x54 + 0x52) == 8) {
+                (((WrigleyField *)arg0)->unk6B8)[idx] = *((u8 *)arg0 + 0x7DB);
             } else {
-                (*(u8 **)((u8 *)arg0 + 0x6B8))[idx] = 1;
+                (((WrigleyField *)arg0)->unk6B8)[idx] = 1;
             }
         }
     }

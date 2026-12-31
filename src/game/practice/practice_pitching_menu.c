@@ -29,6 +29,28 @@
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
 #include "game/edit/looks_editor.h"
+
+/* Practice Options Menu: 0x31D0 bytes. */
+typedef struct PracticeOptionsMenu {
+    u8 pad0[0x3194];
+    /* 3194 */ s32 mainSavePort;
+    u8 pad3198[0x38];
+} PracticeOptionsMenu;
+
+/* Practice Pitching Menu: 0x2F40 bytes. */
+typedef struct PracticePitchingMenu {
+    u8 pad0[0x2D08];
+    /* 2D08 */ void *unk2D08;
+    u8 pad2D0C[0x21C];
+    /* 2F28 */ f32 unk2F28;
+    u8 pad2F2C[0x4];
+    /* 2F30 */ u8 unk2F30;
+    u8 pad2F31[0x3];
+    /* 2F34 */ f32 unk2F34;
+    /* 2F38 */ f32 unk2F38;
+    /* 2F3C */ s16 unk2F3C;
+    u8 pad2F3E[0x2];
+} PracticePitchingMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -1107,7 +1129,7 @@ extern void PracticePitchingMenu_Build(void *);
 /* Plays the screen open sound and shows the active selection cursor. */
 extern "C" void PracticePitchingMenu_OnOpen(void *arg0) {
     Sound_PlayMusic(Engine_GetSound(), 0x3C01, 0);
-    (*(VDelObj **)((u8 *)arg0 + ((s32)*(s16 *)((u8 *)arg0 + 0x2F3C) << 2) + 0x2DE4))->vf10(1);
+    (*(VDelObj **)((u8 *)arg0 + ((s32)((PracticePitchingMenu *)arg0)->unk2F3C << 2) + 0x2DE4))->vf10(1);
 }
 
 /* Hides both cursors when leaving the pitching practice selection screen. */
@@ -1287,29 +1309,29 @@ s32 PracticePitchingMenu_GetPlayerData(void *arg0, s16 arg1) {
 
 /* Starts smoothly scrolling the pitcher grid when moving past visible rows. */
 void PracticePitchingMenu_StartGridScroll(void *arg0, f32 arg1) {
-    if (M2C_FIELD(arg0, s16 *, 0x2F3C) != 1) {
+    if (((PracticePitchingMenu *)arg0)->unk2F3C != 1) {
         f32 f = Pane_GetY((u8 *)arg0 + 0x2A20);
         s32 i = ListCursor_GetFirstRow((u8 *)arg0 + 0x2D0C);
-        M2C_FIELD(arg0, f32 *, 0x2F38) = -(M2C_FIELD(arg0, f32 *, 0x2F28) * i);
-        M2C_FIELD(arg0, u8 *, 0x2F30) = 1;
-        M2C_FIELD(arg0, f32 *, 0x2F34) = arg1 * (M2C_FIELD(arg0, f32 *, 0x2F38) - f);
+        ((PracticePitchingMenu *)arg0)->unk2F38 = -(((PracticePitchingMenu *)arg0)->unk2F28 * i);
+        ((PracticePitchingMenu *)arg0)->unk2F30 = 1;
+        ((PracticePitchingMenu *)arg0)->unk2F34 = arg1 * (((PracticePitchingMenu *)arg0)->unk2F38 - f);
     }
 }
 
 /* Updates the side player card to show the currently highlighted pitcher. */
 void PracticePitchingMenu_UpdatePlayerCard(void *arg0) {
     u8 *self = arg0;
-    if (M2C_FIELD(arg0, s16 *, 0x2F3C) != 1) {
+    if (((PracticePitchingMenu *)arg0)->unk2F3C != 1) {
         u16 i = ListCursor_GetIndex(&self[0x2D0C]);
         s32 r = PracticePitchingMenu_GetPlayerData(arg0, M2C_FIELD(self + i * 2, s16 *, 0x2EAC));
-        PlayerCard_SetPlayer(M2C_FIELD(arg0, void **, 0x2D08), (void *)r);
+        PlayerCard_SetPlayer(((PracticePitchingMenu *)arg0)->unk2D08, (void *)r);
     }
 }
 
 /* Updates the pitcher grid scroll bar thumb position. */
 void PracticePitchingMenu_UpdateScrollBar(void *arg0) {
     u8 *self = arg0;
-    if (M2C_FIELD(arg0, s16 *, 0x2F3C) != 1) {
+    if (((PracticePitchingMenu *)arg0)->unk2F3C != 1) {
         if (ListCursor_GetCount(&self[0x2D0C]) > 0x21) {
             ScrollBar_SetPosition(M2C_FIELD(self, void **, 0x2D04), ListCursor_GetFirstRow(&self[0x2D0C]) + ListCursor_GetVisibleRows(&self[0x2D0C]) - 1, 0);
         }
@@ -1378,7 +1400,7 @@ int MainSavePort_New(void *, int);
 /* Builds the practice options screen and creates its save job helper. */
 void PracticeOptionsMenu_Build(char *arg0) {
     MatchOptionsMenu_BuildParts(arg0);
-    *(int *)(arg0 + 0x3194) = MainSavePort_New(arg0, 0);
+    ((PracticeOptionsMenu *)arg0)->mainSavePort = MainSavePort_New(arg0, 0);
 }
 
 void MatchOptionsMenu_SetSaveMode(char *, int);

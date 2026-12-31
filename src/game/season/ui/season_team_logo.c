@@ -12,6 +12,15 @@
 #include "game/league/league_team_entry_menu.h"
 #include "game/menu/keyboard.h"
 #include "game/season/day_simulator.h"
+#include "game/match/team_logo_data.h"
+
+/* Season Team Logo: 0x220 bytes. */
+typedef struct SeasonTeamLogo {
+    u8 pad0[0x210];
+    /* 210 */ void *numberText;
+    /* 214 */ s32 unk214;
+    u8 pad218[0x8];
+} SeasonTeamLogo;
 
 #pragma cplusplus on
 struct VObj5B979C {
@@ -132,22 +141,22 @@ void SeasonTeamLogo_ShowTeam(void *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 TeamLogo_GetKind(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1F0);
+    return ((TeamLogo *)arg0)->unk1F0;
 }
 
 #pragma cplusplus on
 extern "C" void SeasonTeamLogo_Build(void *arg0) {
     TeamLogo_Init(arg0);
-    *(void **)((u8 *)arg0 + 0x210) = NumberText_Create(arg0, 1, 0x10);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x210), 0);
+    ((SeasonTeamLogo *)arg0)->numberText = NumberText_Create(arg0, 1, 0x10);
+    Pane_SetRoot(((SeasonTeamLogo *)arg0)->numberText, 0);
     (*(VObj5B979C **)((u8 *)arg0 + 0x210))->vf10(0);
-    NumberText_SetAlign(*(void **)((u8 *)arg0 + 0x210), 1);
-    if (*(s32 *)((u8 *)arg0 + 0x214) == 0) {
-        Pane_SetPos(*(void **)((u8 *)arg0 + 0x210), &lbl_1_bss_204A0);
-    } else if (*(s32 *)((u8 *)arg0 + 0x214) == 1) {
-        Pane_SetPos(*(void **)((u8 *)arg0 + 0x210), &lbl_1_bss_20490);
+    NumberText_SetAlign(((SeasonTeamLogo *)arg0)->numberText, 1);
+    if (((SeasonTeamLogo *)arg0)->unk214 == 0) {
+        Pane_SetPos(((SeasonTeamLogo *)arg0)->numberText, &lbl_1_bss_204A0);
+    } else if (((SeasonTeamLogo *)arg0)->unk214 == 1) {
+        Pane_SetPos(((SeasonTeamLogo *)arg0)->numberText, &lbl_1_bss_20490);
     } else {
-        Pane_SetPos(*(void **)((u8 *)arg0 + 0x210), &lbl_1_bss_20480);
+        Pane_SetPos(((SeasonTeamLogo *)arg0)->numberText, &lbl_1_bss_20480);
     }
 }
 #pragma cplusplus reset

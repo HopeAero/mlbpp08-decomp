@@ -33,6 +33,29 @@
 #include "game/season/injuries_and_player_worth.h"
 #include "game/season/menu/shared_screens.h"
 #include "game/season/trade.h"
+
+/* Free Number Chunk: 0x7DC bytes. */
+typedef struct FreeNumberChunk {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    u8 padC[0x7D0];
+} FreeNumberChunk;
+
+/* Leaders Ranker: 0x8 bytes. */
+typedef struct LeadersRanker {
+    /* 00 */ void *vtable;
+    /* 04 */ void *unk4;
+} LeadersRanker;
+
+/* Today Park Picture: 0xF0 bytes. */
+typedef struct TodayParkPicture {
+    u8 pad0[0xDC];
+    /* DC */ void *empty;
+    /* E0 */ s32 unkE0;
+    /* E4 */ s32 unkE4;
+    u8 padE8[0x8];
+} TodayParkPicture;
 extern void Player_KeepLastTitles(void *);
 extern void Player_SetTitlePlace(void *, s32, s32);
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
@@ -993,9 +1016,9 @@ int FreeNumberList_AddBlock(void *arg0) {
 
 extern void *lbl_1_data_154EF8[];
 void *FreeNumberChunk_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_154EF8);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((FreeNumberChunk *)arg0)->vtable = ((u32 *)lbl_1_data_154EF8);
+    ((FreeNumberChunk *)arg0)->unk8 = (s32)arg0;
+    ((FreeNumberChunk *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -2275,7 +2298,7 @@ void **LeadersRanker_Create(void **arg0) {
 extern "C" void *LeadersRanker_Destroy(void *self, s32 arg1) {
     if (self != 0) {
         Obj6101C0Base *p = ((Obj6101C0 *)self)->unk4;
-        ((Obj6101C0 *)self)->vtable = ((unsigned char *)lbl_1_data_154F08);
+        ((LeadersRanker *)self)->vtable = ((unsigned char *)lbl_1_data_154F08);
         if (p != 0) {
             if (p != 0) {
                 p->vf10(1);
@@ -2328,7 +2351,7 @@ void LeadersRanker_CreateList(void *arg0) {
     if (p != 0) {
         p = PlayerRanking_Create();
     }
-    *(void **)((char *)arg0 + 4) = p;
+    ((LeadersRanker *)arg0)->unk4 = p;
 }
 
 #pragma cplusplus on
@@ -3046,7 +3069,7 @@ void TodayParkPicture_Build(void *arg0) {
     s32 *b;
     TodayParkList_Create(buf);
     TodayParkPicture_ListToday(buf);
-    *(void **)((u8 *)arg0 + 0xDC) = Picture_AddEmpty(arg0);
+    ((TodayParkPicture *)arg0)->empty = Picture_AddEmpty(arg0);
     TodayParkList_Begin(pair, (u32)buf);
     a = TodayParkIter_Get(pair);
     b = TodayParkIter_Get(pair);
@@ -3079,9 +3102,9 @@ static inline void SetAnim_6118D8(void *widget, s32 kind, s32 variant) {
 void TodayParkPicture_Show(void *arg0, s32 arg1, s32 arg2) {
     void *p = Scene_GetManager();
     if (Scene_IsFileLoaded(p, gParkPictureLayouts[arg1])) {
-        M2C_FIELD(arg0, s32 *, 0xE0) = arg1;
-        M2C_FIELD(arg0, s32 *, 0xE4) = arg2;
-        SetAnim_6118D8(M2C_FIELD(arg0, void **, 0xDC), M2C_FIELD(arg0, s32 *, 0xE0), M2C_FIELD(arg0, s32 *, 0xE4));
+        ((TodayParkPicture *)arg0)->unkE0 = arg1;
+        ((TodayParkPicture *)arg0)->unkE4 = arg2;
+        SetAnim_6118D8(((TodayParkPicture *)arg0)->empty, ((TodayParkPicture *)arg0)->unkE0, ((TodayParkPicture *)arg0)->unkE4);
     }
 }
 

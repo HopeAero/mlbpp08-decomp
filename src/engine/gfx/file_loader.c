@@ -10,6 +10,24 @@
 #include "engine/memory.h"
 #include "engine/system/engine.h"
 
+/* Disc Error Screen: 0x180 bytes. */
+typedef struct DiscErrorScreen {
+    u8 pad0[0x40];
+    /* 040 */ s32 unk40;
+    /* 044 */ s32 unk44;
+    /* 048 */ void *unk48;
+    /* 04C */ void *unk4C;
+    /* 050 */ s16 unk50;
+    /* 052 */ s16 unk52;
+    /* 054 */ s16 unk54;
+    /* 056 */ s16 unk56;
+    /* 058 */ s16 unk58;
+    /* 05A */ s16 unk5A;
+    u8 pad5C[0x114];
+    /* 170 */ s32 unk170;
+    u8 pad174[0xC];
+} DiscErrorScreen;
+
 #pragma cplusplus on
 struct Vec4_42730 {
     f32 x, y, z, w;
@@ -71,16 +89,16 @@ extern "C" { void WPADControlMotor(s32, s32); }
 extern "C" void *FileLoader_Destroy(void *arg0, s32 arg1);
 
 extern "C" s32 DiscErrorScreen_Init(u8 *arg0) {
-    *(s32 *)(arg0 + 0x40) = 0x53505244;
-    *(s32 *)(arg0 + 0x44) = 0x1C;
-    *(void **)(arg0 + 0x48) = lbl_80135DC0;
-    *(void **)(arg0 + 0x4C) = lbl_80135DE8;
-    *(s16 *)(arg0 + 0x50) = 0xA0;
-    *(s16 *)(arg0 + 0x52) = 0x32;
-    *(s16 *)(arg0 + 0x54) = 0;
-    *(s16 *)(arg0 + 0x56) = 0;
-    *(s16 *)(arg0 + 0x58) = 0x140;
-    *(s16 *)(arg0 + 0x5A) = 0x64;
+    ((DiscErrorScreen *)arg0)->unk40 = 0x53505244;
+    ((DiscErrorScreen *)arg0)->unk44 = 0x1C;
+    ((DiscErrorScreen *)arg0)->unk48 = lbl_80135DC0;
+    ((DiscErrorScreen *)arg0)->unk4C = lbl_80135DE8;
+    ((DiscErrorScreen *)arg0)->unk50 = 0xA0;
+    ((DiscErrorScreen *)arg0)->unk52 = 0x32;
+    ((DiscErrorScreen *)arg0)->unk54 = 0;
+    ((DiscErrorScreen *)arg0)->unk56 = 0;
+    ((DiscErrorScreen *)arg0)->unk58 = 0x140;
+    ((DiscErrorScreen *)arg0)->unk5A = 0x64;
     Node_Attach(arg0 + 0x60, arg0);
     Pane_SetRoot(arg0 + 0x60, 1);
     Sprite_SetImage(arg0 + 0x60, arg0 + 0x40);
@@ -106,22 +124,22 @@ extern "C" void DiscErrorScreen_SetMessage(u8 *arg0, s32 arg1) {
     case 1:
     case 2:
         Node_Attach(arg0, (void *)Engine_GetRootNode());
-        *(void **)(arg0 + 0x48) = lbl_80135DC0;
-        *(void **)(arg0 + 0x4C) = lbl_80135DE8;
+        ((DiscErrorScreen *)arg0)->unk48 = lbl_80135DC0;
+        ((DiscErrorScreen *)arg0)->unk4C = lbl_80135DE8;
         Sprite_SetImage(arg0 + 0x60, arg0 + 0x40);
         ((VObj80042730 *)(arg0 + 0x60))->v10(1);
         break;
     case 3:
         Node_Attach(arg0, (void *)Engine_GetRootNode());
-        *(void **)(arg0 + 0x48) = lbl_8013DE20;
-        *(void **)(arg0 + 0x4C) = lbl_8013DE48;
+        ((DiscErrorScreen *)arg0)->unk48 = lbl_8013DE20;
+        ((DiscErrorScreen *)arg0)->unk4C = lbl_8013DE48;
         Sprite_SetImage(arg0 + 0x60, arg0 + 0x40);
         ((VObj80042730 *)(arg0 + 0x60))->v10(1);
         break;
     case 4:
         Node_Attach(arg0, (void *)Engine_GetRootNode());
-        *(void **)(arg0 + 0x48) = lbl_8012DD60;
-        *(void **)(arg0 + 0x4C) = lbl_8012DD88;
+        ((DiscErrorScreen *)arg0)->unk48 = lbl_8012DD60;
+        ((DiscErrorScreen *)arg0)->unk4C = lbl_8012DD88;
         Sprite_SetImage(arg0 + 0x60, arg0 + 0x40);
         ((VObj80042730 *)(arg0 + 0x60))->v10(1);
         break;
@@ -130,7 +148,7 @@ extern "C" void DiscErrorScreen_SetMessage(u8 *arg0, s32 arg1) {
         ((VObj80042730 *)(arg0 + 0x60))->v10(0);
         break;
     }
-    if (arg1 != *(s32 *)(arg0 + 0x170) && (u32)arg1 <= 4) {
+    if (arg1 != ((DiscErrorScreen *)arg0)->unk170 && (u32)arg1 <= 4) {
         PADControlMotor(0, 0);
         PADControlMotor(1, 0);
         PADControlMotor(2, 0);
@@ -140,7 +158,7 @@ extern "C" void DiscErrorScreen_SetMessage(u8 *arg0, s32 arg1) {
         WPADControlMotor(2, 0);
         WPADControlMotor(3, 0);
     }
-    *(s32 *)(arg0 + 0x170) = arg1;
+    ((DiscErrorScreen *)arg0)->unk170 = arg1;
 }
 #pragma cplusplus reset
 

@@ -25,6 +25,8 @@
 #include "game/success/success_mate_list.h"
 #include "engine/system/task.h"
 #include "game/success/success_match.h"
+#include "game/success/success_char_make_data.h"
+#include "game/success/success_data_menu_data.h"
 extern void SuccessCharMake_DrawOptions(void *arg0, s32 arg1);
 extern void SuccessCharMake_ShowPosition(void *, s32);
 extern u8 lbl_1_bss_BA58[];
@@ -1148,7 +1150,7 @@ void SuccessCharMake_BuildAnswers(u8 *arg0) {
     SuccessCharMake_DrawAnswerTitles(arg0, -1);
     p = arg0 + 0x120;
     for (i = 0; i < 5; i++) {
-        *(void **)(p + 4) = Picture_AddEmpty(*(void **)(arg0 + 0x9C));
+        *(void **)(p + 4) = Picture_AddEmpty(((SuccessCharMake *)arg0)->unk9C);
         *(s16 *)(p + 8) = 0x12C;
         *(s16 *)(p + 0xA) = 0x12C;
         *(s16 *)(p + 0xC) = 0;
@@ -1166,9 +1168,9 @@ void SuccessCharMake_DrawAnswerTitles(void *arg0, s32 arg1) {
         if (obj != NULL) {
             obj->vf08(1);
         }
-        *(void **)((u8 *)arg0 + 0x80) = NULL;
+        ((SuccessCharMake *)arg0)->surfBuilder = NULL;
     }
-    *(void **)((u8 *)arg0 + 0x80) = SurfBuilder_Create(0x40);
+    ((SuccessCharMake *)arg0)->surfBuilder = SurfBuilder_Create(0x40);
     i = 0;
     x = 0x7D;
     for (; i < 5; i++) {
@@ -1177,7 +1179,7 @@ void SuccessCharMake_DrawAnswerTitles(void *arg0, s32 arg1) {
         SuccessCharMake_AddPicture(arg0, 4, i, y, x);
         x += 0x24;
     }
-    Picture_SetData(*(void **)((u8 *)arg0 + 0xAC), SurfBuilder_Build(*(void **)((u8 *)arg0 + 0x80), 1));
+    Picture_SetData(((SuccessCharMake *)arg0)->unkAC, SurfBuilder_Build(((SuccessCharMake *)arg0)->surfBuilder, 1));
 }
 #pragma cplusplus on
 extern "C" void fn_1_1BF06C(u8 *arg0);
@@ -1415,10 +1417,10 @@ extern "C" void SuccessCharMake_MoveAnswers(void *arg0) {
 
 /* Creates the scroll bar of the answers. */
 void SuccessCharMake_BuildScrollBar(u8 *arg0) {
-    arg0[0x1B9] = 1;
-    arg0[0x17D] = 0;
-    arg0[0x17C] = 0;
-    *(void **)(arg0 + 0xD4) = Picture_AddEmpty(*(void **)(arg0 + 0xA0));
+    ((SuccessCharMake *)arg0)->unk1B9 = 1;
+    ((SuccessCharMake *)arg0)->unk17D = 0;
+    ((SuccessCharMake *)arg0)->unk17C = 0;
+    ((SuccessCharMake *)arg0)->empty = Picture_AddEmpty(((SuccessCharMake *)arg0)->unkA0);
     SuccessCharMake_DrawArrows(arg0);
     SuccessCharMake_DrawScrollBar(arg0);
 }
@@ -1542,32 +1544,32 @@ extern "C" void SuccessCharMake_DrawCursor(void *arg0) {
 /* Makes the cursor blink and fades it when the page changes. */
 extern "C" void SuccessCharMake_BlinkCursor(u8 *p)
 {
-    u8 c = p[0x41] + 1;
-    p[0x41] = c;
+    u8 c = ((SuccessCharMake *)p)->unk41 + 1;
+    ((SuccessCharMake *)p)->unk41 = c;
     if ((s8)c >= 9) {
-        p[0x41] = 0;
-        p[0x42] ^= 1;
+        ((SuccessCharMake *)p)->unk41 = 0;
+        ((SuccessCharMake *)p)->unk42 ^= 1;
         ((V1BF694 *)p)->vf24();
-        if (p[0x245] == 0)
-            Picture_SetAlpha(*(void **)(p + 0x3c), 0xff);
+        if (((SuccessCharMake *)p)->unk245 == 0)
+            Picture_SetAlpha(((SuccessCharMake *)p)->unk3C, 0xff);
     }
-    if (p[0x245] != 0) {
-        if (p[0x245] == 1) {
+    if (((SuccessCharMake *)p)->unk245 != 0) {
+        if (((SuccessCharMake *)p)->unk245 == 1) {
             s16 *a = (s16 *)(p + 0x246);
             *a = *a - 0x1e;
             if (*a <= 0) {
                 *a = 0;
-                p[0x245] = p[0x245] + 1;
+                ((SuccessCharMake *)p)->unk245 = ((SuccessCharMake *)p)->unk245 + 1;
             }
         } else {
             s16 *a = (s16 *)(p + 0x246);
             *a = *a + 0x1e;
             if (*a >= 0xff) {
                 *a = 0xff;
-                p[0x245] = 0;
+                ((SuccessCharMake *)p)->unk245 = 0;
             }
         }
-        Picture_SetAlpha(*(void **)(p + 0x3c), *(s16 *)(p + 0x246));
+        Picture_SetAlpha(((SuccessCharMake *)p)->unk3C, ((SuccessCharMake *)p)->unk246);
     }
 }
 #pragma cplusplus reset
@@ -1705,10 +1707,10 @@ extern "C" void SuccessCharMake_DrawOptions(void *arg0, s32 arg1) {
 
 /* Shows the league of the club under the cursor. */
 void SuccessCharMake_DrawLeagueMark(u8 *arg0, s32 arg1) {
-    s32 n = arg0[(s8)arg0[0x1B4] + (s8)arg0[0x40] + 0x24B];
+    s32 n = arg0[(s8)((SuccessCharMake *)arg0)->unk1B4 + (s8)((SuccessCharMake *)arg0)->unk40 + 0x24B];
     SuccessCharMake_ReplacePicture(arg0, 7, (n < 0xF) ? 1 : 2, 0, 0);
     if (arg1 != 0) {
-        Picture_SetAlpha(*(void **)(arg0 + 0xB8), arg0[0x1B2]);
+        Picture_SetAlpha(((SuccessCharMake *)arg0)->unkB8, ((SuccessCharMake *)arg0)->unk1B2);
     }
 }
 
@@ -2014,23 +2016,23 @@ extern "C" void *SuccessDataMenu_Create(void *arg0, void *arg1) {
     extern void SuccessDataMenu_Init(void *);
     extern void SuccessDataMenu_OpenPage(void *);
     SuccessBlinkWindow_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x0) = ((u8 *)lbl_1_data_461F8);
-    M2C_FIELD(arg0, void **, 0xEC) = arg1;
+    ((SuccessDataMenu *)arg0)->vtable = ((u8 *)lbl_1_data_461F8);
+    ((SuccessDataMenu *)arg0)->unkEC = arg1;
     if (SuccessEndMenu_Get() != 0) {
-        M2C_FIELD(arg0, u8 *, 0x120) = 1;
+        ((SuccessDataMenu *)arg0)->unk120 = 1;
     } else {
-        M2C_FIELD(arg0, u8 *, 0x120) = 0;
+        ((SuccessDataMenu *)arg0)->unk120 = 0;
     }
     SuccessDataMenu_Init(arg0);
-    M2C_FIELD(arg0, void **, 0xF0) = 0;
-    M2C_FIELD(arg0, void **, 0xF4) = 0;
-    M2C_FIELD(arg0, void **, 0xF8) = 0;
-    M2C_FIELD(arg0, void **, 0xFC) = 0;
-    M2C_FIELD(arg0, u8 *, 0x122) = 0;
-    M2C_FIELD(arg0, u8 *, 0x11F) = 1;
-    M2C_FIELD(arg0, u8 *, 0x11D) = 5;
+    ((SuccessDataMenu *)arg0)->unkF0 = 0;
+    ((SuccessDataMenu *)arg0)->unkF4 = 0;
+    ((SuccessDataMenu *)arg0)->unkF8 = 0;
+    ((SuccessDataMenu *)arg0)->unkFC = 0;
+    ((SuccessDataMenu *)arg0)->unk122 = 0;
+    ((SuccessDataMenu *)arg0)->unk11F = 1;
+    ((SuccessDataMenu *)arg0)->unk11D = 5;
     SuccessDataMenu_OpenPage(arg0);
-    M2C_FIELD(arg0, u8 *, 0x121) = 0;
+    ((SuccessDataMenu *)arg0)->unk121 = 0;
     ((V1D3C0C *)arg0)->vf1C(1);
     return arg0;
 }
@@ -2051,17 +2053,17 @@ void SuccessDataMenu_ForgetChild(void *arg0, void *arg1) {
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = Task_GetCaller();
-        if (p == M2C_FIELD(arg0, void **, 0xF0)) {
-            M2C_FIELD(arg0, void **, 0xF0) = 0;
+        if (p == ((SuccessDataMenu *)arg0)->unkF0) {
+            ((SuccessDataMenu *)arg0)->unkF0 = 0;
         }
-        if (p == M2C_FIELD(arg0, void **, 0xF4)) {
-            M2C_FIELD(arg0, void **, 0xF4) = 0;
+        if (p == ((SuccessDataMenu *)arg0)->unkF4) {
+            ((SuccessDataMenu *)arg0)->unkF4 = 0;
         }
-        if (p == M2C_FIELD(arg0, void **, 0xF8)) {
-            M2C_FIELD(arg0, void **, 0xF8) = 0;
+        if (p == ((SuccessDataMenu *)arg0)->unkF8) {
+            ((SuccessDataMenu *)arg0)->unkF8 = 0;
         }
-        if (p == M2C_FIELD(arg0, void **, 0xFC)) {
-            M2C_FIELD(arg0, void **, 0xFC) = 0;
+        if (p == ((SuccessDataMenu *)arg0)->unkFC) {
+            ((SuccessDataMenu *)arg0)->unkFC = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -2211,12 +2213,12 @@ extern "C" void SuccessDataMenu_MoveCursor(u8 *arg0, s32 arg1) {
     s32 max;
     s32 old;
 
-    if (arg0[0x11E] == 0) {
+    if (((SuccessDataMenu *)arg0)->unk11E == 0) {
         return;
     }
     old = *(s8 *)(arg0 + 0x3C);
-    if (arg0[0x120] == 0) {
-        if (arg0[0x11F] != 0) {
+    if (((SuccessDataMenu *)arg0)->unk120 == 0) {
+        if (((SuccessDataMenu *)arg0)->unk11F != 0) {
             max = 3;
         } else {
             max = 2;
@@ -2227,27 +2229,27 @@ extern "C" void SuccessDataMenu_MoveCursor(u8 *arg0, s32 arg1) {
 
     switch (arg1) {
     case 1:
-        arg0[0x3C]++;
-        if ((s8)arg0[0x3C] > max) {
-            arg0[0x3C] = 0;
+        ((SuccessDataMenu *)arg0)->unk3C++;
+        if ((s8)((SuccessDataMenu *)arg0)->unk3C > max) {
+            ((SuccessDataMenu *)arg0)->unk3C = 0;
         }
         break;
     case 2:
-        arg0[0x3C]--;
-        if ((s8)arg0[0x3C] < 0) {
-            arg0[0x3C] = max;
+        ((SuccessDataMenu *)arg0)->unk3C--;
+        if ((s8)((SuccessDataMenu *)arg0)->unk3C < 0) {
+            ((SuccessDataMenu *)arg0)->unk3C = max;
         }
         break;
     case 4:
-        if (arg0[0x11C] == 0 && *(void **)(arg0 + 0xF0) != 0) {
-            if (SuccessAbilityList_SetFocus(*(void **)(arg0 + 0xF0), 1) == 1) {
-                arg0[0x11E] = 0;
+        if (((SuccessDataMenu *)arg0)->unk11C == 0 && ((SuccessDataMenu *)arg0)->unkF0 != 0) {
+            if (SuccessAbilityList_SetFocus(((SuccessDataMenu *)arg0)->unkF0, 1) == 1) {
+                ((SuccessDataMenu *)arg0)->unk11E = 0;
             }
         }
         break;
     }
 
-    if (arg0[0x11E] == 0 || old != *(s8 *)(arg0 + 0x3C)) {
+    if (((SuccessDataMenu *)arg0)->unk11E == 0 || old != (s8)((SuccessDataMenu *)arg0)->unk3C) {
         Sound_Post(0x1000);
         ((V1BF694 *)arg0)->vf24();
     }
@@ -2257,8 +2259,8 @@ extern "C" void SuccessDataMenu_MoveCursor(u8 *arg0, s32 arg1) {
 extern void SuccessDataMenu_PlaceMark(void *, s32);
 /* Opens the page under the cursor. */
 s32 SuccessDataMenu_SelectPage(u8 *arg0) {
-    if (arg0[0x11E] == 0 || arg0[0x11C] == (s8)arg0[0x3C]) {
-        if (arg0[0x120] == 0) {
+    if (((SuccessDataMenu *)arg0)->unk11E == 0 || ((SuccessDataMenu *)arg0)->unk11C == (s8)((SuccessDataMenu *)arg0)->unk3C) {
+        if (((SuccessDataMenu *)arg0)->unk120 == 0) {
             Sound_Post(0x1003);
         } else {
             Sound_Post(0x1001);
@@ -2266,8 +2268,8 @@ s32 SuccessDataMenu_SelectPage(u8 *arg0) {
         }
     } else {
         Sound_Post(0x1001);
-        arg0[0x11D] = arg0[0x3C];
-        SuccessDataMenu_PlaceMark(arg0, arg0[0x11D]);
+        ((SuccessDataMenu *)arg0)->unk11D = ((SuccessDataMenu *)arg0)->unk3C;
+        SuccessDataMenu_PlaceMark(arg0, ((SuccessDataMenu *)arg0)->unk11D);
         SuccessDataMenu_ChangePage(arg0);
     }
     return 0;
@@ -2315,18 +2317,18 @@ extern void *SuccessMateList_Open(void *, void *);
 M2C_UNK SuccessStatusPanel_Close();
 /* Opens one of the four pages. */
 void SuccessDataMenu_OpenPage(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x11C) == 0) {
-        M2C_FIELD(arg0, void **, 0xF0) = SuccessAbilityList_Open(arg0, M2C_FIELD(arg0, void **, 0xEC));
-    } else if (M2C_FIELD(arg0, u8 *, 0x11C) == 1) {
-        M2C_FIELD(arg0, u8 *, 0x122) = 1;
-        M2C_FIELD(arg0, s16 *, 0x124) = 0x200;
-        M2C_FIELD(arg0, void **, 0xFC) = SuccessMateList_Open(arg0, M2C_FIELD(arg0, void **, 0xEC));
-    } else if (M2C_FIELD(arg0, u8 *, 0x11C) == 2) {
-        M2C_FIELD(arg0, void **, 0xF4) = SuccessAssessmentPage_Open(arg0, M2C_FIELD(arg0, void **, 0xEC));
-    } else if (M2C_FIELD(arg0, u8 *, 0x11C) == 3) {
-        M2C_FIELD(arg0, void **, 0xF8) = SuccessLovePage_Open(arg0, M2C_FIELD(arg0, void **, 0xEC));
+    if (((SuccessDataMenu *)arg0)->unk11C == 0) {
+        ((SuccessDataMenu *)arg0)->unkF0 = SuccessAbilityList_Open(arg0, ((SuccessDataMenu *)arg0)->unkEC);
+    } else if (((SuccessDataMenu *)arg0)->unk11C == 1) {
+        ((SuccessDataMenu *)arg0)->unk122 = 1;
+        ((SuccessDataMenu *)arg0)->unk124 = 0x200;
+        ((SuccessDataMenu *)arg0)->unkFC = SuccessMateList_Open(arg0, ((SuccessDataMenu *)arg0)->unkEC);
+    } else if (((SuccessDataMenu *)arg0)->unk11C == 2) {
+        ((SuccessDataMenu *)arg0)->unkF4 = SuccessAssessmentPage_Open(arg0, ((SuccessDataMenu *)arg0)->unkEC);
+    } else if (((SuccessDataMenu *)arg0)->unk11C == 3) {
+        ((SuccessDataMenu *)arg0)->unkF8 = SuccessLovePage_Open(arg0, ((SuccessDataMenu *)arg0)->unkEC);
     }
-    if (M2C_FIELD(arg0, u8 *, 0x11C) == 1) {
+    if (((SuccessDataMenu *)arg0)->unk11C == 1) {
         if ((s32)SuccessStatusPanel_Get() != 0) {
             SuccessStatusPanel_Close();
         }
@@ -2338,20 +2340,20 @@ void SuccessDataMenu_ClosePage(void *arg0) {
     extern void SuccessAssessmentPage_Close(void *, s32);
     extern void SuccessLovePage_Close(void *, s32);
     extern void SuccessStatusPanel_Show(void);
-    u8 state = M2C_FIELD(arg0, u8 *, 0x11C);
-    if (state == 0 && M2C_FIELD(arg0, void **, 0xF0) != 0) {
-        SuccessAbilityList_SetFocus(M2C_FIELD(arg0, void **, 0xF0), 2);
-        M2C_FIELD(arg0, void **, 0xF0) = 0;
+    u8 state = ((SuccessDataMenu *)arg0)->unk11C;
+    if (state == 0 && ((SuccessDataMenu *)arg0)->unkF0 != 0) {
+        SuccessAbilityList_SetFocus(((SuccessDataMenu *)arg0)->unkF0, 2);
+        ((SuccessDataMenu *)arg0)->unkF0 = 0;
     } else if (state == 1) {
         M2C_FIELD(arg0, s8 *, 0x122) = -1;
-    } else if (state == 2 && M2C_FIELD(arg0, void **, 0xF4) != 0) {
-        SuccessAssessmentPage_Close(M2C_FIELD(arg0, void **, 0xF4), 2);
-        M2C_FIELD(arg0, void **, 0xF4) = 0;
-    } else if (state == 3 && M2C_FIELD(arg0, void **, 0xF8) != 0) {
-        SuccessLovePage_Close(M2C_FIELD(arg0, void **, 0xF8), 2);
-        M2C_FIELD(arg0, void **, 0xF8) = 0;
+    } else if (state == 2 && ((SuccessDataMenu *)arg0)->unkF4 != 0) {
+        SuccessAssessmentPage_Close(((SuccessDataMenu *)arg0)->unkF4, 2);
+        ((SuccessDataMenu *)arg0)->unkF4 = 0;
+    } else if (state == 3 && ((SuccessDataMenu *)arg0)->unkF8 != 0) {
+        SuccessLovePage_Close(((SuccessDataMenu *)arg0)->unkF8, 2);
+        ((SuccessDataMenu *)arg0)->unkF8 = 0;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x11C) == 1) {
+    if (((SuccessDataMenu *)arg0)->unk11C == 1) {
         s32 result = (s32)SuccessStatusPanel_Get();
         if (result == 0) {
             result = (s32)SuccessStatusPanel_Open(SuccessStage_Get());
@@ -2371,11 +2373,11 @@ s32 SuccessDataMenu_IsEntryDone(u8 *arg0) {
 /* Gives the cursor back to the page names, or takes it away. */
 extern "C" s32 SuccessDataMenu_SetActive(u8 *arg0, int arg1) {
     if (arg1 == 0) {
-        arg0[0x11E] = 0;
+        ((SuccessDataMenu *)arg0)->unk11E = 0;
         ((fn_1_1B9E18_cls *)arg0)->vf24();
     } else if (arg1 == 1) {
-        arg0[0x11E] = 1;
-        arg0[0x3C] = arg0[0x11C];
+        ((SuccessDataMenu *)arg0)->unk11E = 1;
+        ((SuccessDataMenu *)arg0)->unk3C = ((SuccessDataMenu *)arg0)->unk11C;
         ((fn_1_1B9E18_cls *)arg0)->vf24();
     }
     return 1;

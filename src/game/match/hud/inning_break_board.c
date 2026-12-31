@@ -18,6 +18,16 @@
 #include "game/match/hud/inning_board.h"
 #include "game/screen.h"
 #include "game/season/ui/season_team_cell.h"
+
+/* Inning Break Board: 0x670 bytes. */
+typedef struct InningBreakBoard {
+    u8 pad0[0x314];
+    /* 314 */ void *unk314;
+    u8 pad318[0x330];
+    /* 648 */ s32 unk648;
+    /* 64C */ s32 unk64C;
+    u8 pad650[0x20];
+} InningBreakBoard;
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -506,7 +516,7 @@ extern "C" void *InningBreakBoard_Destroy(void *arg0, s32 arg1) {
 void InningBreakBoard_WaitStart(u8 *arg0);
 /* Runs the present step of the board between half innings. */
 void InningBreakBoard_Update(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x648)) {
+    switch (((InningBreakBoard *)arg0)->unk648) {
     case 0:
         InningBreakBoard_WaitStart(arg0);
         return;
@@ -529,17 +539,17 @@ void InningBreakBoard_Update(u8 *arg0) {
 /* Board between half innings: waits until it can start. */
 void InningBreakBoard_WaitStart(u8 *arg0) {
     if (lbl_1_bss_1E138 != 2) {
-        *(s32 *)(arg0 + 0x648) = 1;
+        ((InningBreakBoard *)arg0)->unk648 = 1;
     }
 }
 
 /* Board between half innings: waits five frames and fills itself. */
 void InningBreakBoard_UpdateDelay(u8 *arg0) {
-    if (--*(s32 *)(arg0 + 0x64c) == 0) {
+    if (--((InningBreakBoard *)arg0)->unk64C == 0) {
         InningBreakBoard_SetVisible(arg0, 1);
         InningBreakBoard_RefreshTeam(arg0);
         InningBreakBoard_RefreshBatters(arg0);
-        *(s32 *)(arg0 + 0x648) = 2;
+        ((InningBreakBoard *)arg0)->unk648 = 2;
     }
 }
 
@@ -813,7 +823,7 @@ extern "C" void InningBreakBoard_RefreshTeam(void *arg0) {
     u8 *p = ((MatchState *)gMatch)->teams[1];
     u8 id;
     if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) {
-        SeasonTeamCell_SetMatchTeam(*(void **)((char *)arg0 + 0x314), p);
+        SeasonTeamCell_SetMatchTeam(((InningBreakBoard *)arg0)->unk314, p);
         return;
     }
     id = *p;

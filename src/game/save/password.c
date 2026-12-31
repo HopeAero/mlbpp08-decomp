@@ -15,6 +15,14 @@
 #include "engine/2d/picture.h"
 #include "game/screen.h"
 #include "game/season/ui/season_screen.h"
+
+/* Layer Group: 0x4E0 bytes. */
+typedef struct LayerGroup {
+    /* 000 */ void *vtable;
+    u8 pad4[0xD8];
+    /* 0DC */ u8 unkDC;
+    u8 padDD[0x403];
+} LayerGroup;
 extern void *Password_Create(void *);
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -362,8 +370,8 @@ void *LayerGroup_Create(void *arg0, s32 arg1) {
     void **slot;
     s32 i;
     Pane_Create(arg0);
-    M2C_FIELD(arg0, u8 *, 0xDC) = arg1;
-    M2C_FIELD(arg0, void **, 0) = &((u32 *)lbl_1_data_19830)[0];
+    ((LayerGroup *)arg0)->unkDC = arg1;
+    ((LayerGroup *)arg0)->vtable = &((u32 *)lbl_1_data_19830)[0];
     for (i = 0, off = 0; i < 0x100; i++, off += 4) {
         if (i < arg1) {
             void *p = Memory_NewInHeap(0xE0, 1);

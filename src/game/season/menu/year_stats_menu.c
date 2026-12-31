@@ -33,6 +33,31 @@
 #include "game/season/day_simulator.h"
 #include "game/season/postseason_and_records.h"
 #include "game/season/ui/season_team_cell.h"
+
+/* Season Player Voice Menu: 0x2BB0 bytes. */
+typedef struct SeasonPlayerVoiceMenu {
+    u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ void *voiceMenu;
+    u8 pad2BAC[0x4];
+} SeasonPlayerVoiceMenu;
+
+/* Year Stats Menu: 0x3080 bytes. */
+typedef struct YearStatsMenu {
+    u8 pad0[0x2D60];
+    /* 2D60 */ s32 unk2D60;
+    u8 pad2D64[0x6C];
+    /* 2DD0 */ void *unk2DD0;
+    /* 2DD4 */ void *unk2DD4;
+    /* 2DD8 */ s32 unk2DD8;
+    /* 2DDC */ s32 unk2DDC;
+    /* 2DE0 */ s32 unk2DE0;
+    /* 2DE4 */ u8 unk2DE4;
+    u8 pad2DE5[0xB7];
+    /* 2E9C */ void *unk2E9C;
+    /* 2EA0 */ void *unk2EA0;
+    u8 pad2EA4[0x1DC];
+} YearStatsMenu;
 #pragma cplusplus on
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
@@ -381,7 +406,7 @@ void SeasonPlayerVoiceMenu_InstallStepMethod(void *, Unk55CDA8);
 /* Selects the active step for the Season voice picker. */
 void SeasonPlayerVoiceMenu_SetStep(void *arg0, s32 arg1) {
     Unk55CDA8 tbl[1];
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((SeasonPlayerVoiceMenu *)arg0)->unk2BA4 = arg1;
     tbl[0] = lbl_1_rodata_37ED0[0];
     SeasonPlayerVoiceMenu_InstallStepMethod(arg0, tbl[arg1]);
 }
@@ -399,10 +424,10 @@ extern void SeasonPlayerEdit_SetVoice(void *, u16, void *);
 #pragma cplusplus on
 /* Stores the player voice choice and closes the voice picker. */
 extern "C" void SeasonPlayerVoiceMenu_FinishVoiceSelection(Unk55D030 *arg0) {
-    if (((s32 (*)(void *))VoiceMenu_IsOpen)(*(void **)((u8 *)arg0 + 0x2BA8)) == 0) {
+    if (((s32 (*)(void *))VoiceMenu_IsOpen)(((SeasonPlayerVoiceMenu *)arg0)->voiceMenu) == 0) {
         u16 id = SeasonPlayerEdit_GetSelectedPlayer((u8 *)SeasonPlayerEdit_GetSession());
-        SeasonPlayerEdit_SetVoice(SeasonPlayerEdit_GetSession(), id, (void *)VoiceMenu_GetVoice(*(void **)((u8 *)arg0 + 0x2BA8)));
-        if (((s32 (*)(void *))VoiceMenu_WasCancelled)(*(void **)((u8 *)arg0 + 0x2BA8)) != 0) {
+        SeasonPlayerEdit_SetVoice(SeasonPlayerEdit_GetSession(), id, (void *)VoiceMenu_GetVoice(((SeasonPlayerVoiceMenu *)arg0)->voiceMenu));
+        if (((s32 (*)(void *))VoiceMenu_WasCancelled)(((SeasonPlayerVoiceMenu *)arg0)->voiceMenu) != 0) {
             arg0->vfC0(0x1A1, 0);
         } else {
             arg0->vfB8(0);
@@ -414,13 +439,13 @@ extern "C" void SeasonPlayerVoiceMenu_FinishVoiceSelection(Unk55D030 *arg0) {
 
 /* Creates the controls for picking the player’s voice. */
 void SeasonPlayerVoiceMenu_CreateVoicePicker(void *arg0) {
-    M2C_FIELD(arg0, void **, 0x2BA8) = VoiceMenu_New(arg0, 0);
+    ((SeasonPlayerVoiceMenu *)arg0)->voiceMenu = VoiceMenu_New(arg0, 0);
 }
 
 /* Sets the picker to the selected player’s current voice. */
 void SeasonPlayerVoiceMenu_LoadCurrentVoice(void *arg0) {
     void *p = (void *)PackedPlayer_GetVoiceKey(PlayerTable_GetById(SeasonPlayerEdit_GetSelectedPlayer((u8 *)SeasonPlayerEdit_GetSession())));
-    VoiceMenu_Open(M2C_FIELD(arg0, void **, 0x2BA8), p);
+    VoiceMenu_Open(((SeasonPlayerVoiceMenu *)arg0)->voiceMenu, p);
 }
 
 int SeasonSceneConfig_ContainsScene(s32 *arg0, s32 arg1);
@@ -1108,8 +1133,8 @@ extern void YearStatsMenu_SetStep(void *, s32);
 /* Sets up the year-by-year statistics screen. */
 extern "C" void YearStatsMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    *(void **)((u8 *)arg0 + 0x2DD0) = Season_GetUserTeam();
-    *(void **)((u8 *)arg0 + 0x2DD4) = (void *)Season_GetUserLeague();
+    ((YearStatsMenu *)arg0)->unk2DD0 = Season_GetUserTeam();
+    ((YearStatsMenu *)arg0)->unk2DD4 = (void *)Season_GetUserLeague();
     Screen_AddTitle(arg0, 0x6A7, title565F8C);
     ListCursor_SetOrientation((u8 *)arg0 + 0x2D64, 0);
     fn_1_8216C((u8 *)arg0 + 0x2D64, 1);
@@ -1159,7 +1184,7 @@ extern Unk5609EC lbl_1_rodata_39D18;
 void YearStatsMenu_SetStep(void *arg0, s32 arg1) {
     Unk5609EC tbl;
     Unk55CDA8 sel;
-    M2C_FIELD(arg0, s32 *, 0x2D60) = arg1;
+    ((YearStatsMenu *)arg0)->unk2D60 = arg1;
     tbl = lbl_1_rodata_39D18;
     sel = tbl.e[arg1];
     YearStatsMenu_InstallStepMethod(arg0, &sel);
@@ -1208,7 +1233,7 @@ extern "C" void YearStatsMenu_HandleYearCursor(void *arg0) {
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        *(s32 *)((u8 *)arg0 + 0x2DD8) = 0;
+        ((YearStatsMenu *)arg0)->unk2DD8 = 0;
         Screen_SetState(arg0, 0xC);
         YearStatsMenu_SetStep(arg0, 2);
     } else if (Input_IsCancelPressed(0) != 0) {
@@ -1222,17 +1247,17 @@ extern "C" void YearStatsMenu_SetStep(void *, s32);
 extern "C" void YearStatsMenu_HandleYearDetails(void *arg0) {
     if (Input_IsPreviousTabPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
-        *(s32 *)((u8 *)arg0 + 0x2DD8) = !*(s32 *)((u8 *)arg0 + 0x2DD8);
-        *(s32 *)((u8 *)arg0 + 0x2DDC) = 0;
-        *(s32 *)((u8 *)arg0 + 0x2DE0) = 1;
-        *(u8 *)((u8 *)arg0 + 0x2DE4) = 0;
+        ((YearStatsMenu *)arg0)->unk2DD8 = !((YearStatsMenu *)arg0)->unk2DD8;
+        ((YearStatsMenu *)arg0)->unk2DDC = 0;
+        ((YearStatsMenu *)arg0)->unk2DE0 = 1;
+        ((YearStatsMenu *)arg0)->unk2DE4 = 0;
         YearStatsMenu_SetStep(arg0, 1);
     } else if (Input_IsNextTabPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
-        *(s32 *)((u8 *)arg0 + 0x2DD8) = !*(s32 *)((u8 *)arg0 + 0x2DD8);
-        *(s32 *)((u8 *)arg0 + 0x2DDC) = 0;
-        *(s32 *)((u8 *)arg0 + 0x2DE0) = -1;
-        *(u8 *)((u8 *)arg0 + 0x2DE4) = 0;
+        ((YearStatsMenu *)arg0)->unk2DD8 = !((YearStatsMenu *)arg0)->unk2DD8;
+        ((YearStatsMenu *)arg0)->unk2DDC = 0;
+        ((YearStatsMenu *)arg0)->unk2DE0 = -1;
+        ((YearStatsMenu *)arg0)->unk2DE4 = 0;
         YearStatsMenu_SetStep(arg0, 1);
     } else if (Input_IsAcceptPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -1281,21 +1306,21 @@ extern "C" void YearStatsMenu_UpdateYearPageSlide(u8 *arg0) {
     extern void YearStatsMenu_SetStep(void *, s32);
     f32 pos[4] __attribute__((aligned(16)));
 
-    *(s32 *)(arg0 + 0x2DDC) += 0x40;
+    ((YearStatsMenu *)arg0)->unk2DDC += 0x40;
     Math_CopyPoint(pos, arg0 + 0x2CF0);
-    if (*(s32 *)(arg0 + 0x2DDC) < 0x280) {
-        pos[0] += (f32)(*(s32 *)(arg0 + 0x2DE0) * *(s32 *)(arg0 + 0x2DDC));
-    } else if (*(s32 *)(arg0 + 0x2DDC) >= 0x280 && *(s32 *)(arg0 + 0x2DDC) < 0x500) {
-        pos[0] += (f32)(*(s32 *)(arg0 + 0x2DE0) * (*(s32 *)(arg0 + 0x2DDC) - 0x500));
-        if (arg0[0x2DE4] == 0) {
-            arg0[0x2DE4] = 1;
+    if (((YearStatsMenu *)arg0)->unk2DDC < 0x280) {
+        pos[0] += (f32)(((YearStatsMenu *)arg0)->unk2DE0 * ((YearStatsMenu *)arg0)->unk2DDC);
+    } else if (((YearStatsMenu *)arg0)->unk2DDC >= 0x280 && ((YearStatsMenu *)arg0)->unk2DDC < 0x500) {
+        pos[0] += (f32)(((YearStatsMenu *)arg0)->unk2DE0 * (((YearStatsMenu *)arg0)->unk2DDC - 0x500));
+        if (((YearStatsMenu *)arg0)->unk2DE4 == 0) {
+            ((YearStatsMenu *)arg0)->unk2DE4 = 1;
             YearStatsMenu_RefreshYearDetails(arg0);
         }
-    } else if (*(s32 *)(arg0 + 0x2DDC) >= 0x500) {
+    } else if (((YearStatsMenu *)arg0)->unk2DDC >= 0x500) {
         YearStatsMenu_SetStep(arg0, 2);
     }
-    Pane_SetPos(*(void **)(arg0 + 0x2E9C), pos);
-    Pane_SetPos(*(void **)(arg0 + 0x2EA0), pos);
+    Pane_SetPos(((YearStatsMenu *)arg0)->unk2E9C, pos);
+    Pane_SetPos(((YearStatsMenu *)arg0)->unk2EA0, pos);
 }
 
 #pragma dont_inline reset

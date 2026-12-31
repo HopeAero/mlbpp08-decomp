@@ -18,6 +18,18 @@
 #include "game/screen.h"
 #include "game/season/ui/season_team_cell.h"
 
+/* Lineup Intro: 0xDB0 bytes. */
+typedef struct LineupIntro {
+    u8 pad0[0x3C];
+    /* 03C */ s32 unk3C;
+    /* 040 */ s32 unk40;
+    u8 pad44[0x2E0];
+    /* 324 */ void *unk324;
+    u8 pad328[0xA80];
+    /* DA8 */ f32 unkDA8;
+    /* DAC */ u8 *unkDAC;
+} LineupIntro;
+
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -242,7 +254,7 @@ void LineupIntro_UpdateOut(char *arg0);
 void LineupIntro_DrawTeam(char *arg0);
 /* Runs the present step of the board of the line-up. */
 void LineupIntro_Update(char *arg0) {
-    switch (*(int *)(arg0 + 0x3C)) {
+    switch (((LineupIntro *)arg0)->unk3C) {
     case 0:
         LineupIntro_Prepare(arg0);
         return;
@@ -265,7 +277,7 @@ void fn_1_C4504(void) {
 void LineupIntro_Prepare(char *arg0) {
     LineupIntro_DrawTeam(arg0);
     LineupIntro_DrawPlayers(arg0);
-    *(int *)(arg0 + 0x3C) = 1;
+    ((LineupIntro *)arg0)->unk3C = 1;
 }
 #pragma cplusplus on
 class PanelPart {
@@ -290,21 +302,21 @@ extern "C" void LineupIntro_UpdateIn(char *self) {
     bool busy;
     s32 j;
     s32 k;
-    switch (*(s32 *)(self + 0x40)) {
+    switch (((LineupIntro *)self)->unk40) {
     case 0:
         ((PanelPart *)(self + 0x130))->vf10(1);
-        Pane_SetY(self + 0x130, *(f32 *)(self + 0xda8) - 512.0f);
+        Pane_SetY(self + 0x130, ((LineupIntro *)self)->unkDA8 - 512.0f);
         for (i = 0; i < 10; i++) {
             ((PanelPart *)(self + 0x330 + i * 0x100))->vf10(1);
             Node_SetAlphaTree(self + 0x330 + i * 0x100, 0.0f);
         }
-        (*(s32 *)(self + 0x40))++;
+        (((LineupIntro *)self)->unk40)++;
     case 1:
         done = 1;
         busy = true;
         Pane_AddY(self + 0x130, slideStep_11490);
-        if (Pane_GetY(self + 0x130) >= *(f32 *)(self + 0xda8)) {
-            Pane_SetY(self + 0x130, *(f32 *)(self + 0xda8));
+        if (Pane_GetY(self + 0x130) >= ((LineupIntro *)self)->unkDA8) {
+            Pane_SetY(self + 0x130, ((LineupIntro *)self)->unkDA8);
             busy = false;
         } else {
             done = 0;
@@ -331,12 +343,12 @@ extern "C" void LineupIntro_UpdateIn(char *self) {
             }
         }
         if (done != 0) {
-            (*(s32 *)(self + 0x40))++;
+            (((LineupIntro *)self)->unk40)++;
         }
         break;
     default:
-        *(s32 *)(self + 0x40) = 0;
-        *(s32 *)(self + 0x3c) = 2;
+        ((LineupIntro *)self)->unk40 = 0;
+        ((LineupIntro *)self)->unk3C = 2;
         break;
     }
 }
@@ -468,10 +480,10 @@ extern s32 Match_IsLeagueMode(void);
 #pragma cplusplus on
 /* Shows the team's emblem and name on the starting lineup panel. */
 extern "C" void LineupIntro_DrawTeam(char *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0xDAC);
+    u8 *p = ((LineupIntro *)arg0)->unkDAC;
     u8 id;
     if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) {
-        SeasonTeamCell_SetMatchTeam(*(void **)(arg0 + 0x324), p);
+        SeasonTeamCell_SetMatchTeam(((LineupIntro *)arg0)->unk324, p);
         return;
     }
     id = *p;

@@ -30,6 +30,8 @@
 #include "game/season/message_queue.h"
 #include "game/season/roster_plan.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/edit/id_list_data.h"
+#include "game/life/life_item_list_data.h"
 
 #pragma cplusplus on
 struct LifeMsg4599DC {
@@ -760,11 +762,11 @@ extern "C" int LifeItemList_Clear(void *arg0) {
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((LifeItemList *)arg0)->unk18 = (char *)arg0 + 0x10;
+    ((LifeItemList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((LifeItemList *)arg0)->unk4 = 0;
+    ((LifeItemList *)arg0)->unk8 = 1;
+    ((LifeItemList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -794,21 +796,21 @@ int IdList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
+    *(void **)((char *)node + 8) = ((IdList *)arg0)->unk18;
     *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)((IdList *)arg0)->unk18 + 4) = node;
+    ((IdList *)arg0)->unk18 = node;
+    ((IdList *)arg0)->unk8 += 1;
+    ((IdList *)arg0)->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_13A84C[];
 /* Prepares a new part of the list of articles that help to rest. */
 void LifeItemList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_13A84C);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((LifeItemList *)arg0)->vtable = ((u32 *)lbl_1_data_13A84C);
+    ((LifeItemList *)arg0)->unk8 = (s32)arg0;
+    ((LifeItemList *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on

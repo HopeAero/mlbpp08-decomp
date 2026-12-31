@@ -26,6 +26,19 @@
 #include "engine/2d/pane.h"
 #include "game/season/menu/season_player_edit.h"
 #include "game/season/ui/row_widgets.h"
+
+/* Head To Head Menu: 0x4820 bytes. */
+typedef struct HeadToHeadMenu {
+    u8 pad0[0x2BAC];
+    /* 2BAC */ s32 unk2BAC;
+    /* 2BB0 */ s32 unk2BB0;
+    /* 2BB4 */ s32 unk2BB4;
+    /* 2BB8 */ s32 unk2BB8;
+    /* 2BBC */ s32 unk2BBC;
+    u8 pad2BC0[0xC0];
+    /* 2C80 */ void *unk2C80;
+    u8 pad2C84[0x1B9C];
+} HeadToHeadMenu;
 extern void *PlayerTable_GetById(u16);
 
 #define HAVE_S549738
@@ -680,19 +693,19 @@ void HeadToHeadMenu_Build(u8 *self) {
     u8 j;
     SeasonScreen_Build(self);
     ((void (*)(void *, s32, s32))Screen_AddTitle)(self, 0x6a7, lbl_1_data_146AB0);
-    *(s32 *)(self + 0x2bac) = ((s32 (*)(void))Season_GetUserTeam)();
-    ((void (*)(s32, void *, void *))Team_GetLeagueAndDivision)(*(s32 *)(self + 0x2bac), self + 0x2bb4, self + 0x2bb8);
-    if (*(s32 *)(self + 0x2bb4) == 0) {
-        switch (*(s32 *)(self + 0x2bb8)) {
-        case 0: *(s32 *)(self + 0x2bb0) = 0x22; break;
-        case 1: *(s32 *)(self + 0x2bb0) = 0x23; break;
-        case 2: *(s32 *)(self + 0x2bb0) = 0x24; break;
+    ((HeadToHeadMenu *)self)->unk2BAC = ((s32 (*)(void))Season_GetUserTeam)();
+    ((void (*)(s32, void *, void *))Team_GetLeagueAndDivision)(((HeadToHeadMenu *)self)->unk2BAC, self + 0x2bb4, self + 0x2bb8);
+    if (((HeadToHeadMenu *)self)->unk2BB4 == 0) {
+        switch (((HeadToHeadMenu *)self)->unk2BB8) {
+        case 0: ((HeadToHeadMenu *)self)->unk2BB0 = 0x22; break;
+        case 1: ((HeadToHeadMenu *)self)->unk2BB0 = 0x23; break;
+        case 2: ((HeadToHeadMenu *)self)->unk2BB0 = 0x24; break;
         }
-    } else if (*(s32 *)(self + 0x2bb4) == 1) {
-        switch (*(s32 *)(self + 0x2bb8)) {
-        case 0: *(s32 *)(self + 0x2bb0) = 0x26; break;
-        case 1: *(s32 *)(self + 0x2bb0) = 0x27; break;
-        case 2: *(s32 *)(self + 0x2bb0) = 0x28; break;
+    } else if (((HeadToHeadMenu *)self)->unk2BB4 == 1) {
+        switch (((HeadToHeadMenu *)self)->unk2BB8) {
+        case 0: ((HeadToHeadMenu *)self)->unk2BB0 = 0x26; break;
+        case 1: ((HeadToHeadMenu *)self)->unk2BB0 = 0x27; break;
+        case 2: ((HeadToHeadMenu *)self)->unk2BB0 = 0x28; break;
         }
     }
     for (i = 0; i < 2; i++) {
@@ -718,7 +731,7 @@ extern "C" void HeadToHeadMenu_Update(Ptmf444AF4 *arg0) {
 /* Switches between browsing results and changing the team group. */
 void HeadToHeadMenu_SetTableStep(void *arg0, s32 arg1) {
     Unk146B40 tbl[1];
-    *(s32 *)((u8 *)arg0 + 0x2BBC) = arg1;
+    ((HeadToHeadMenu *)arg0)->unk2BBC = arg1;
     tbl[0] = ((Unk146B40 *)lbl_1_data_146B40)[arg1];
     HeadToHeadMenu_InstallTableStepMethod(arg0, tbl);
 }
@@ -732,7 +745,7 @@ void HeadToHeadMenu_InstallTableStepMethod(void *__restrict arg0, void *__restri
 
 /* Handles the team selector and the buttons for leaving the table. */
 void HeadToHeadMenu_HandleTableInput(u8 *arg0) {
-    if (TeamPicker_HandleInput(*(void **)(arg0 + 0x2C80)) != 0) {
+    if (TeamPicker_HandleInput(((HeadToHeadMenu *)arg0)->unk2C80) != 0) {
         HeadToHeadMenu_SetTableStep(arg0, 1);
     } else if (Input_IsAcceptPressed(0) != 0) {
         SeasonScreen_FinishWithSound(arg0, 1, 1);
@@ -745,38 +758,38 @@ void HeadToHeadMenu_FillResults(void *);
 void HeadToHeadMenu_SetTableStep(void *, s32);
 /* Refreshes the results after the team selector stops moving. */
 void HeadToHeadMenu_RefreshAfterTeamChange(u8 *arg0) {
-    if (TeamPicker_IsMoving(*(void **)(arg0 + 0x2C80)) == 0) {
-        s32 r = SeasonTeamPicker_GetTeam(*(void **)(arg0 + 0x2C80));
+    if (TeamPicker_IsMoving(((HeadToHeadMenu *)arg0)->unk2C80) == 0) {
+        s32 r = SeasonTeamPicker_GetTeam(((HeadToHeadMenu *)arg0)->unk2C80);
         switch (r) {
         case 0x22:
-            *(s32 *)(arg0 + 0x2BB4) = 0;
-            *(s32 *)(arg0 + 0x2BB8) = 0;
-            *(s32 *)(arg0 + 0x2BB0) = r;
+            ((HeadToHeadMenu *)arg0)->unk2BB4 = 0;
+            ((HeadToHeadMenu *)arg0)->unk2BB8 = 0;
+            ((HeadToHeadMenu *)arg0)->unk2BB0 = r;
             break;
         case 0x23:
-            *(s32 *)(arg0 + 0x2BB4) = 0;
-            *(s32 *)(arg0 + 0x2BB8) = 1;
-            *(s32 *)(arg0 + 0x2BB0) = r;
+            ((HeadToHeadMenu *)arg0)->unk2BB4 = 0;
+            ((HeadToHeadMenu *)arg0)->unk2BB8 = 1;
+            ((HeadToHeadMenu *)arg0)->unk2BB0 = r;
             break;
         case 0x24:
-            *(s32 *)(arg0 + 0x2BB4) = 0;
-            *(s32 *)(arg0 + 0x2BB8) = 2;
-            *(s32 *)(arg0 + 0x2BB0) = r;
+            ((HeadToHeadMenu *)arg0)->unk2BB4 = 0;
+            ((HeadToHeadMenu *)arg0)->unk2BB8 = 2;
+            ((HeadToHeadMenu *)arg0)->unk2BB0 = r;
             break;
         case 0x26:
-            *(s32 *)(arg0 + 0x2BB4) = 1;
-            *(s32 *)(arg0 + 0x2BB8) = 0;
-            *(s32 *)(arg0 + 0x2BB0) = r;
+            ((HeadToHeadMenu *)arg0)->unk2BB4 = 1;
+            ((HeadToHeadMenu *)arg0)->unk2BB8 = 0;
+            ((HeadToHeadMenu *)arg0)->unk2BB0 = r;
             break;
         case 0x27:
-            *(s32 *)(arg0 + 0x2BB4) = 1;
-            *(s32 *)(arg0 + 0x2BB8) = 1;
-            *(s32 *)(arg0 + 0x2BB0) = r;
+            ((HeadToHeadMenu *)arg0)->unk2BB4 = 1;
+            ((HeadToHeadMenu *)arg0)->unk2BB8 = 1;
+            ((HeadToHeadMenu *)arg0)->unk2BB0 = r;
             break;
         case 0x28:
-            *(s32 *)(arg0 + 0x2BB4) = 1;
-            *(s32 *)(arg0 + 0x2BB8) = 2;
-            *(s32 *)(arg0 + 0x2BB0) = r;
+            ((HeadToHeadMenu *)arg0)->unk2BB4 = 1;
+            ((HeadToHeadMenu *)arg0)->unk2BB8 = 2;
+            ((HeadToHeadMenu *)arg0)->unk2BB0 = r;
             break;
         }
         HeadToHeadMenu_FillResults(arg0);

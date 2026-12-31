@@ -42,6 +42,7 @@
 #include "game/menu/keyboard.h"
 #include "engine/gfx/file_loader.h"
 #include "game/match/announcer.h"
+#include "game/replay/replay_data.h"
 void MatchState_ReleaseClubData(void);
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
@@ -2181,7 +2182,7 @@ void MatchState_ChooseAfterMatch(void *self) {
 
 /* Tells whether plays were kept to show them after the match. */
 s32 Replay_HasHighlights(void *arg0) {
-    s32 v = M2C_FIELD(arg0, s32 *, 0x164);
+    s32 v = ((Replay *)arg0)->unk164;
     return v > 1;
 }
 
@@ -3117,7 +3118,7 @@ void MatchState_EndReplay(u8 *self) {
 
 /* Tells why a play deserves its replay. */
 s32 Replay_GetReason(char *arg0) {
-    return *(s32 *)(arg0 + 0x168);
+    return ((Replay *)arg0)->unk168;
 }
 
 extern s8 lbl_1_bss_11F52;

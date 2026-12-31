@@ -8,6 +8,13 @@
 #include "engine/sound/sound_director.h"
 #include "engine/gfx/gfx.h"
 
+/* Directional Light: 0x60 bytes. */
+typedef struct DirectionalLight {
+    u8 pad0[0x24];
+    /* 24 */ u8 unk24;
+    u8 pad25[0x3B];
+} DirectionalLight;
+
 
 extern void *lbl_801688B0[];
 extern void *lbl_80168878[];
@@ -143,7 +150,7 @@ extern void Mtx_MultVec4(f32 *, void *, void *);
 #pragma optimization_level 3
 #pragma opt_optimizecontrolflow off
 void DirectionalLight_Draw(u8 *arg0) {
-    if ((arg0[0x24] >> 6) & 1) {
+    if ((((DirectionalLight *)arg0)->unk24 >> 6) & 1) {
         enum { E_NONE = 0, E_ONE = 1, E_TWO = 2 } val;
         f32 v3[4] __attribute__((aligned(16)));
         f32 v2[4] __attribute__((aligned(16)));

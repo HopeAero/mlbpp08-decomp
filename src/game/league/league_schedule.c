@@ -29,6 +29,16 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/edit/looks_editor.h"
 #include "game/edit/pitch_name_keyboard.h"
+#include "game/league/league_schedule_data.h"
+#include "game/league/league_schedule_menu_data.h"
+
+/* League Schedule Row Chunk: 0x10C bytes. */
+typedef struct LeagueScheduleRowChunk {
+    /* 000 */ void *vtable;
+    /* 004 */ s32 unk4;
+    /* 008 */ s32 unk8;
+    u8 padC[0x100];
+} LeagueScheduleRowChunk;
 extern void *Text_GetSeasonText(s32, s32);
 extern s32 League_SetSkipDay(s32);
 extern void League_StartSkip(void);
@@ -1232,18 +1242,18 @@ extern "C" void LeagueScheduleMenu_RefreshRows(void *arg0) {
 
 extern "C" void MessageWindow_SetText(void *, void *, s32);
 extern "C" void LeagueScheduleMenu_BuildMessage(void *arg0) {
-    *(void **)((u8 *)arg0 + 0x2DE4) = MessageWindow_New((void *)Screen_GetLayer((void *)arg0, 0xD), 1, 5);
+    ((LeagueScheduleMenu *)arg0)->messageWindow = MessageWindow_New((void *)Screen_GetLayer((void *)arg0, 0xD), 1, 5);
 }
 
 extern "C" void LeagueScheduleMenu_UpdateMessage(void *arg0) {
-    if (Window_IsMoving(*(void **)((u8 *)arg0 + 0x2DE4)) == 0) {
+    if (Window_IsMoving(((LeagueScheduleMenu *)arg0)->messageWindow) == 0) {
         LeagueScheduleMenu_SetStep(arg0, 0);
     }
 }
 
 extern "C" void LeagueScheduleMenu_ShowMessage(void *arg0) {
-    MessageWindow_SetText(*(void **)((u8 *)arg0 + 0x2DE4), Text_GetSeasonText(0x28, 3), 1);
-    MessageWindow_Open(*(void **)((u8 *)arg0 + 0x2DE4), 1, 1);
+    MessageWindow_SetText(((LeagueScheduleMenu *)arg0)->messageWindow, Text_GetSeasonText(0x28, 3), 1);
+    MessageWindow_Open(((LeagueScheduleMenu *)arg0)->messageWindow, 1, 1);
     LeagueScheduleMenu_SetStep(arg0, 2);
 }
 
@@ -1333,9 +1343,9 @@ int LeagueScheduleRowStore_AddChunk(void *arg0) {
 
 extern void *lbl_1_data_12C650[];
 void *LeagueScheduleRowChunk_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_12C650);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((LeagueScheduleRowChunk *)arg0)->vtable = ((u32 *)lbl_1_data_12C650);
+    ((LeagueScheduleRowChunk *)arg0)->unk8 = (s32)arg0;
+    ((LeagueScheduleRowChunk *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -1451,10 +1461,10 @@ void LeagueSchedule_Run(void *arg0) {
 }
 
 void LeagueSchedule_MakeTable(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x3C) % 2 == 0) {
+    if (((LeagueSchedule *)arg0)->unk3C % 2 == 0) {
         LeagueSchedule_InitEvenTable(arg0);
         LeagueSchedule_FillTable(arg0);
-        LeagueSchedule_ReplaceSelfPairs(arg0, *(u32 *)((u8 *)arg0 + 0x40));
+        LeagueSchedule_ReplaceSelfPairs(arg0, ((LeagueSchedule *)arg0)->unk40);
         LeagueSchedule_FillLastTeam(arg0);
     } else {
         LeagueSchedule_InitOddTable(arg0);
@@ -1466,7 +1476,7 @@ void LeagueSchedule_MakeTable(void *arg0) {
 void LeaguePairTable_Alloc(void *arg0, s32 n, s32 m);
 void LeaguePairTable_Free(void *);
 void LeagueSchedule_InitEvenTable(void *arg0) {
-    s32 n = *(s32 *)((u8 *)arg0 + 0x3C);
+    s32 n = ((LeagueSchedule *)arg0)->unk3C;
     *(s32 *)((u8 *)arg0 + 0x40) = n - 1;
     LeaguePairTable_Alloc((u8 *)arg0 + 4, n, n - 1);
 }
@@ -1488,7 +1498,7 @@ void LeaguePairTable_Alloc(void *arg0, s32 n, s32 m) {
 }
 #pragma use_lmw_stmw reset
 void LeagueSchedule_InitOddTable(void *arg0) {
-    s32 n = *(s32 *)((u8 *)arg0 + 0x3C);
+    s32 n = ((LeagueSchedule *)arg0)->unk3C;
     *(s32 *)((u8 *)arg0 + 0x40) = n;
     LeaguePairTable_Alloc((u8 *)arg0 + 4, n, n);
 }
@@ -1696,9 +1706,9 @@ void LeagueSchedule_ReplaceSelfPairs(u8 *arg0, u32 arg1) {
     u32 jo;
     u32 i;
     u32 j;
-    for (i = 0, io = 0; i < *(u32 *)(arg0 + 0x40); io += 4, i++) {
-        for (j = 0, jo = 0; j < *(u32 *)(arg0 + 0x40); jo += 4, j++) {
-            u8 *row = *(u8 **)(io + *(u32 *)(arg0 + 4));
+    for (i = 0, io = 0; i < ((LeagueSchedule *)arg0)->unk40; io += 4, i++) {
+        for (j = 0, jo = 0; j < ((LeagueSchedule *)arg0)->unk40; jo += 4, j++) {
+            u8 *row = *(u8 **)(io + ((LeagueSchedule *)arg0)->unk4);
             if (i == *(u32 *)(row + jo)) {
                 *(u32 *)(row + jo) = arg1;
             }
@@ -1713,10 +1723,10 @@ void LeagueSchedule_FillLastTeam(u8 *arg0) {
     u32 table;
     u32 i;
     u32 j;
-    for (i = 0, io = 0; i < *(u32 *)(arg0 + 0x40); io += 4, i++) {
-        for (j = 0, jo = 0; j < (n = *(u32 *)(arg0 + 0x40)); jo += 4, j++) {
+    for (i = 0, io = 0; i < ((LeagueSchedule *)arg0)->unk40; io += 4, i++) {
+        for (j = 0, jo = 0; j < (n = ((LeagueSchedule *)arg0)->unk40); jo += 4, j++) {
             u8 *row;
-            table = *(u32 *)(arg0 + 4);
+            table = ((LeagueSchedule *)arg0)->unk4;
             row = *(u8 **)(io + table);
             if ((s32)n == *(s32 *)(row + jo)) {
                 row = *(u8 **)(table + n * 4);

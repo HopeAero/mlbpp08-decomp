@@ -27,6 +27,29 @@
 #include "engine/file/file_data.h"
 #include "engine/file/surf_builder.h"
 #include "game/menu/ability_plate.h"
+
+/* Player Sheet: 0x4F20 bytes. */
+typedef struct PlayerSheet {
+    u8 pad0[0x3C];
+    /* 003C */ u8 unk3C;
+    u8 pad3D[0x1];
+    /* 003E */ u8 unk3E;
+    u8 pad3F[0x1];
+    /* 0040 */ u8 unk40;
+    u8 pad41[0x3];
+    /* 0044 */ u32 unk44;
+    u8 pad48[0x8];
+    /* 0050 */ s32 unk50;
+    u8 pad54[0xED];
+    /* 0141 */ u8 unk141;
+    /* 0142 */ u8 unk142;
+    u8 pad143[0xE5];
+    /* 0228 */ s32 unk228;
+    u8 pad22C[0x4CE8];
+    /* 4F14 */ void *unk4F14;
+    /* 4F18 */ void *unk4F18;
+    u8 pad4F1C[0x4];
+} PlayerSheet;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -1886,10 +1909,10 @@ void PlayerSheet_BuildAbilityPlates(u8 *arg0, void *arg1) {
 /* Creates the cursor that goes over the abilities. */
 extern "C" void PlayerSheet_BuildCursor(u8 *arg0, void *arg1) {
     void *obj = StretchFrame_New(arg1, 0);
-    *(void **)(arg0 + 0x4F18) = obj;
+    ((PlayerSheet *)arg0)->unk4F18 = obj;
     Pane_SetRoot(obj, 0);
-    StretchFrame_SetInnerSize(*(void **)(arg0 + 0x4F18), 98.0f, 28.0f);
-    ((UnkA2FCCls *)*(void **)(arg0 + 0x4F18))->vf10(0);
+    StretchFrame_SetInnerSize(((PlayerSheet *)arg0)->unk4F18, 98.0f, 28.0f);
+    ((UnkA2FCCls *)((PlayerSheet *)arg0)->unk4F18)->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -1970,11 +1993,11 @@ extern "C" s32 PlayerSheet_ShowPage(Screen_6B98 *self, u32 page) {
 #pragma cplusplus on
 /* Puts the title of the page, the name and the position badge. */
 extern "C" void PlayerSheet_DrawHeader(u8 *arg0) {
-    Picture_SetData(arg0 + 0x250, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + *(s32 *)(arg0 + 0x44) * 4 + 0x22C)), 1)));
-    (*(VObjA664b **)(arg0 + 0x4F10))->vf44(*(s32 *)(arg0 + 0x50));
-    (*(VObjA664b **)(arg0 + 0x4F10))->vf10(*(u8 *)(arg0 + 0x40));
-    PositionBadge_SetPosition(*(void **)(arg0 + 0x4F14), Player_GetMainPosition(*(s32 *)(arg0 + 0x50)));
-    (*(VObjA664 **)(arg0 + 0x4F14))->vf10(*(u8 *)(arg0 + 0x40));
+    Picture_SetData(arg0 + 0x250, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + (s32)((PlayerSheet *)arg0)->unk44 * 4 + 0x22C)), 1)));
+    (*(VObjA664b **)(arg0 + 0x4F10))->vf44(((PlayerSheet *)arg0)->unk50);
+    (*(VObjA664b **)(arg0 + 0x4F10))->vf10(((PlayerSheet *)arg0)->unk40);
+    PositionBadge_SetPosition(((PlayerSheet *)arg0)->unk4F14, Player_GetMainPosition(((PlayerSheet *)arg0)->unk50));
+    (*(VObjA664 **)(arg0 + 0x4F14))->vf10(((PlayerSheet *)arg0)->unk40);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -2760,14 +2783,14 @@ u8 Player_GetAccessory1(u8 *arg0) {
 /* Gives the player sheet a player already unpacked and draws it from the first ability. */
 void PlayerSheet_ShowPlayer(u8 *arg0, u8 *arg1) {
     *(u8 **)(arg0 + 0x50) = arg1;
-    arg0[0x3E] = Player_IsUsed(arg1);
-    PlayerSheet_SetVisible(arg0, arg0[0x3C]);
+    ((PlayerSheet *)arg0)->unk3E = Player_IsUsed(arg1);
+    PlayerSheet_SetVisible(arg0, ((PlayerSheet *)arg0)->unk3C);
     *(u32 *)(arg0 + 0x228) = 0;
     ListCursor_SetIndex(arg0 + 0x150, 0);
     ListCursor_SetIndex(arg0 + 0x1BC, 0);
-    arg0[0x142] = 0;
-    arg0[0x141] = 0;
-    PlayerSheet_ShowPage((Screen_6B98 *)arg0, *(u32 *)(arg0 + 0x44));
+    ((PlayerSheet *)arg0)->unk142 = 0;
+    ((PlayerSheet *)arg0)->unk141 = 0;
+    PlayerSheet_ShowPage((Screen_6B98 *)arg0, ((PlayerSheet *)arg0)->unk44);
 }
 #pragma dont_inline reset
 
@@ -2808,10 +2831,10 @@ void PlayerSheet_SetPlayer(u8 *arg0, void *arg1, void *arg2, u8 arg3) {
 
 /* Opens the sheet on the pitching page for a pitcher and on the batting page for the others. */
 void PlayerSheet_GoToOwnPage(u8 *arg0) {
-    if (Player_GetMainPosition(*(s32 *)(arg0 + 0x50)) == 1) {
-        *(u32 *)(arg0 + 0x44) = 0;
+    if (Player_GetMainPosition(((PlayerSheet *)arg0)->unk50) == 1) {
+        ((PlayerSheet *)arg0)->unk44 = 0;
     } else {
-        *(u32 *)(arg0 + 0x44) = 2;
+        ((PlayerSheet *)arg0)->unk44 = 2;
     }
     PlayerSheet_ShowPage((Screen_6B98 *)arg0, *(u32 *)(arg0 + 0x44));
 }
@@ -2819,10 +2842,10 @@ void PlayerSheet_GoToOwnPage(u8 *arg0) {
 /* Marks on the sheet the abilities that an injury lowers. */
 void PlayerSheet_SetInjury(u8 *arg0, void *arg1) {
     ModeMatch_Get();
-    arg0[0x142] = Injury_GetLoweredPitcherAbilities(arg1);
+    ((PlayerSheet *)arg0)->unk142 = Injury_GetLoweredPitcherAbilities(arg1);
     ModeMatch_Get();
-    arg0[0x141] = Injury_GetLoweredBatterAbilities(arg1);
-    PlayerSheet_ShowPage((Screen_6B98 *)arg0, *(u32 *)(arg0 + 0x44));
+    ((PlayerSheet *)arg0)->unk141 = Injury_GetLoweredBatterAbilities(arg1);
+    PlayerSheet_ShowPage((Screen_6B98 *)arg0, ((PlayerSheet *)arg0)->unk44);
 }
 
 /* Shows or hides the data of the sheet, leaving its frame. */
@@ -2831,7 +2854,7 @@ void PlayerSheet_SetFilled(void *arg0, u32 arg1) {
         return;
     }
     *((u8 *)arg0 + 0x40) = arg1;
-    PlayerSheet_ShowPage((Screen_6B98 *)arg0, *(u32 *)((u8 *)arg0 + 0x44));
+    PlayerSheet_ShowPage((Screen_6B98 *)arg0, ((PlayerSheet *)arg0)->unk44);
 }
 
 /* Puts the player sheet at a place on the screen. */
@@ -3023,10 +3046,10 @@ void *PlayerSheet_GetAbilityHelp(u8 *arg0) {
     s32 id = 0;
     s32 kind = 0;
 
-    if (*(s32 *)(arg0 + 0x228) == 0) {
+    if (((PlayerSheet *)arg0)->unk228 == 0) {
         id = fn_1_232F80(((void **)(arg0 + 0x360))[ListCursor_GetIndex(arg0 + 0x150)]);
         kind = (s32)fn_1_232F88(((void **)(arg0 + 0x360))[ListCursor_GetIndex(arg0 + 0x150)]);
-    } else if (*(s32 *)(arg0 + 0x228) == 1) {
+    } else if (((PlayerSheet *)arg0)->unk228 == 1) {
         if (ListCursor_GetIndex(arg0 + 0x1BC) < 0x15) {
             id = fn_1_232F80(((void **)(arg0 + 0x380))[ListCursor_GetIndex(arg0 + 0x1BC)]);
             kind = (s32)fn_1_232F88(((void **)(arg0 + 0x380))[ListCursor_GetIndex(arg0 + 0x1BC)]);
@@ -3038,7 +3061,7 @@ void *PlayerSheet_GetAbilityHelp(u8 *arg0) {
     if (id == 0) {
         return 0;
     }
-    if (*(s32 *)(arg0 + 0x44) == 5) {
+    if ((s32)((PlayerSheet *)arg0)->unk44 == 5) {
         return 0;
     }
     return Text_GetAbilityHelp(id, kind);

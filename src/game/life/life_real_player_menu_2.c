@@ -28,6 +28,18 @@
 #include "game/life/life_start_days.h"
 #include "game/season/season_dates.h"
 #include "game/ui/label_and_slides.h"
+
+/* Life Album Menu: 0x2C70 bytes. */
+typedef struct LifeAlbumMenu {
+    u8 pad0[0x2BD0];
+    /* 2BD0 */ u8 unk2BD0;
+    u8 pad2BD1[0x3];
+    /* 2BD4 */ s32 unk2BD4;
+    u8 pad2BD8[0x6C];
+    /* 2C44 */ void *unk2C44;
+    /* 2C48 */ void *unk2C48;
+    u8 pad2C4C[0x24];
+} LifeAlbumMenu;
 #pragma cplusplus on
 struct D890C_Holder {
     D6A40_Del *object;
@@ -466,7 +478,7 @@ void LifeAlbumMenu_Init(void *arg0) {
     LifeData_Get();
     LifeData_UseCurrentPlayer();
     LifeCareers_ClearAll();
-    *(u8 *)((u8 *)arg0 + 0x2BD0) = 0;
+    ((LifeAlbumMenu *)arg0)->unk2BD0 = 0;
 }
 
 #pragma cplusplus on
@@ -475,12 +487,12 @@ extern "C" void LifeAlbumMenu_Release(void *arg0) {
     Obj2C44 *p = *(Obj2C44 **)((u8 *)arg0 + 0x2C44);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x2C44) = 0;
+        ((LifeAlbumMenu *)arg0)->unk2C44 = 0;
     }
     p = *(Obj2C44 **)((u8 *)arg0 + 0x2C48);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x2C48) = 0;
+        ((LifeAlbumMenu *)arg0)->unk2C48 = 0;
     }
     LifePastFile_Forget();
     fn_1_E4D1C(arg0);
@@ -547,7 +559,7 @@ void LifeAlbumMenu_SetHandler(void *, struct Rod29D90Ent);
 /* Changes what the screen of finished careers is doing. */
 void LifeAlbumMenu_SetState(void *arg0, s32 arg1) {
     struct Rod29F40 tbl;
-    *(s32 *)((u8 *)arg0 + 0x2BD4) = arg1;
+    ((LifeAlbumMenu *)arg0)->unk2BD4 = arg1;
     tbl = lbl_1_rodata_29F40;
     LifeAlbumMenu_SetHandler(arg0, tbl.e[arg1]);
 }
@@ -578,7 +590,7 @@ void LifeAlbumMenu_SetState(void *, s32);
 extern "C" void LifeAlbumMenu_WaitLoad(u8 *self) {
     u8 *p;
     if (LifePastFile_IsOpen() && ((s32 (*)(s32))LifeAlbumLoader_IsDone)((s32)((u8 *)LifePastFile_Get()))) {
-        CursorFrame_SetStill(*(void **)(self + 0x2C44), 0);
+        CursorFrame_SetStill(((LifeAlbumMenu *)self)->unk2C44, 0);
         p = (u8 *)LifePastFile_Get();
         if (((s32 (*)(s32))LifeAlbumLoader_HasSucceeded)((s32)(p))) {
             if (((s32 (*)(s32))LifeAlbumLoader_HasCareers)((s32)(p))) {
@@ -646,7 +658,7 @@ extern "C" void LifeAlbumMenu_UpdateChoice(u8 *arg0) {
         LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(arg0 + 0x2C58), 0, 0, 0);
         LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(arg0 + 0x2C5C), 1, 0, 0);
         LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(arg0 + 0x2C60), 2, 0, 0);
-        CursorFrame_SetStill(*(void **)(arg0 + 0x2C44), 1);
+        CursorFrame_SetStill(((LifeAlbumMenu *)arg0)->unk2C44, 1);
         LifeAlbumMenu_SetState(arg0, 0);
     } else if (Input_IsUpPressed(0)) {
         ListCursor_MoveUp(arg0 + 0x2BD8);
@@ -764,7 +776,7 @@ void *LifeCareer_Create(u8 *arg0);
 void *LifeCareer_Copy(u8 *arg0, u8 *arg1);
 /* Puts the cursor on the chosen career. */
 void LifeAlbumMenu_PlaceCursor(u8 *arg0) {
-    Pane_SetPos(*(void **)(arg0 + 0x2C44), arg0 + 0x2BA0 + ListCursor_GetIndex(arg0 + 0x2BD8) * 0x10);
+    Pane_SetPos(((LifeAlbumMenu *)arg0)->unk2C44, arg0 + 0x2BA0 + ListCursor_GetIndex(arg0 + 0x2BD8) * 0x10);
 }
 
 /* Prepares the choice among three careers. */

@@ -8,6 +8,18 @@
 #include "engine/file/file_data.h"
 #include "engine/gfx/gfx.h"
 #include "engine/gfx/render_state.h"
+
+/* Model Node: 0x110 bytes. */
+typedef struct ModelNode {
+    /* 000 */ void *vtable;
+    u8 pad4[0xEC];
+    /* 0F0 */ s32 unkF0;
+    /* 0F4 */ s32 unkF4;
+    /* 0F8 */ s32 unkF8;
+    /* 0FC */ s32 unkFC;
+    /* 100 */ s32 unk100;
+    u8 pad104[0xC];
+} ModelNode;
 #pragma cplusplus on
 struct VObj800156C4 {
     virtual void vf08();
@@ -64,12 +76,12 @@ int ModelNode_QueryType(int arg0, void *arg1, int *arg2) {
 #pragma cplusplus on
 extern "C" void ModelNode_SetModel(VObj800156C4 *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    *(s32 *)((u8 *)arg0 + 0xF0) = arg1;
+    ((ModelNode *)arg0)->unkF0 = arg1;
     arg0->vf3C();
 }
 #pragma cplusplus reset
 s32 ModelNode_GetModel(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xF0);
+    return ((ModelNode *)arg0)->unkF0;
 }
 
 #pragma cplusplus on
@@ -120,7 +132,7 @@ extern "C" void ModelNode_SetRenderState(Unk800157E0Owner *arg0, Unk800157E0Ref 
 }
 #pragma cplusplus reset
 s32 ModelNode_GetRenderState(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xF4);
+    return ((ModelNode *)arg0)->unkF4;
 }
 
 #pragma cplusplus on
@@ -150,7 +162,7 @@ extern "C" void ModelNode_SetTextureSet(void *arg0, VObj800156C4 *arg1) {
 }
 #pragma cplusplus reset
 s32 ModelNode_GetTextureSet(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xFC);
+    return ((ModelNode *)arg0)->unkFC;
 }
 
 extern void *Node3D_Init(void *);
@@ -159,13 +171,13 @@ extern s32 gModelNodeCount;
 #pragma cplusplus on
 extern "C" void *ModelNode_Init(VObj800156C4 *arg0) {
     Node3D_Init(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_80146798);
+    ((ModelNode *)arg0)->vtable = ((u8 *)lbl_80146798);
     gModelNodeCount++;
-    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x100) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xFC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF8) = 0;
+    ((ModelNode *)arg0)->unkF0 = 0;
+    ((ModelNode *)arg0)->unk100 = 0;
+    ((ModelNode *)arg0)->unkF4 = 0;
+    ((ModelNode *)arg0)->unkFC = 0;
+    ((ModelNode *)arg0)->unkF8 = 0;
     arg0->vf3C();
     return arg0;
 }
@@ -177,7 +189,7 @@ extern "C" void *ModelNode_Destroy(void *arg0, s32 arg1) {
     VObj800156C4 *p;
     if (arg0 != 0) {
         p = M2C_FIELD(arg0, VObj800156C4 **, 0xFC);
-        M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_80146798);
+        ((ModelNode *)arg0)->vtable = ((u8 *)lbl_80146798);
         if (p != 0) {
             p->vf08();
             M2C_FIELD(arg0, VObj800156C4 **, 0xFC) = 0;
@@ -265,10 +277,10 @@ extern "C" void ModelNode_Draw(void *arg0) {
     }
     Node3D_TurnToCamera(arg0);
     Gfx_SetTevColor((void *)gGraphics, (f32 *)Node_GetColor(arg0));
-    RenderState_Use((void * *)M2C_FIELD(arg0, s32 *, 0xF4));
+    RenderState_Use((void * *)((ModelNode *)arg0)->unkF4);
     M2C_FIELD(arg0, Unk80015C10Target **, 0xFC)->vf14(arg);
     M2C_FIELD(arg0, Unk80015C10Target **, 0xFC)->vf34(Node3D_GetWorldMatrix(arg0));
-    if (M2C_FIELD(arg0, s32 *, 0x100) == 1) {
+    if (((ModelNode *)arg0)->unk100 == 1) {
         ModelRender_SetSurfaceLighting(1);
     }
     count = M2C_FIELD(arg0, Unk80015C10Passes **, 0xF8)->vf14();

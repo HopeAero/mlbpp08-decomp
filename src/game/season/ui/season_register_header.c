@@ -21,6 +21,7 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/season/ui/season_character.h"
 #include "game/ui/stretch_frame.h"
+#include "game/season/ui/season_register_header_data.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 static inline void Call6D2448(Tbl6D2448 *t, s32 i) { t->fn[i](); }
 static inline void RunPlayer6D2448(s32 team, int *entry, Tbl6D2448 *t, s32 i) { if (entry[3] == team) Call6D2448(t, i); }
@@ -198,9 +199,9 @@ extern "C" void SeasonRegisterHeader_Build(void *self_, void *arg) {
 void SeasonRegisterHeader_PlaceCursor(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     s32 i = ListCursor_GetIndex((u8 *)arg0 + 0x2944);
-    CursorFrame_FitPictureFromFile(*(void **)((u8 *)arg0 + 0x29b4), 0xd2e, (s32)lbl_1_data_162078[*(s32 *)((u8 *)arg0 + 0x2940)], 1);
+    CursorFrame_FitPictureFromFile(((SeasonRegisterHeader *)arg0)->unk29B4, 0xd2e, (s32)lbl_1_data_162078[((SeasonRegisterHeader *)arg0)->unk2940], 1);
     SeasonLayout_GetPicturePosition(v, 0xd2e, lbl_1_data_1620A8[i]);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0x29b4), v);
+    Pane_SetPos(((SeasonRegisterHeader *)arg0)->unk29B4, v);
 }
 #pragma dont_inline reset
 
@@ -242,7 +243,7 @@ void SeasonRegisterHeader_SetNumber(u8 *arg0, s32 arg1, s32 arg2) {
 
 void *SeasonRegisterHeader_SetCursorStill(u8 *arg0, s32 arg1) {
     void *CursorFrame_SetStill(void *);
-    return CursorFrame_SetStill(*(void **)(arg0 + 0x29b4));
+    return CursorFrame_SetStill(((SeasonRegisterHeader *)arg0)->unk29B4);
 }
 
 extern void Screen_Update(void *);
@@ -254,7 +255,7 @@ extern s32 ListCursor_MoveDown(void *);
 extern void SeasonRegisterHeader_PlaceCursor(void *);
 void SeasonRegisterHeader_SelectButton(u8 *arg0, s32 arg1) {
     if (arg1 < 4) {
-        *(s32 *)(arg0 + 0x293C) = arg1;
+        ((SeasonRegisterHeader *)arg0)->unk293C = arg1;
         ListCursor_SetIndex(arg0 + 0x2944, arg1);
         SeasonRegisterHeader_PlaceCursor(arg0);
     }
@@ -275,7 +276,7 @@ void SeasonRegisterHeader_Update(u8 *arg0) {
         }
         if (hit != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            *(s32 *)(arg0 + 0x293C) = ListCursor_GetIndex(arg0 + 0x2944);
+            ((SeasonRegisterHeader *)arg0)->unk293C = ListCursor_GetIndex(arg0 + 0x2944);
             SeasonRegisterHeader_PlaceCursor(arg0);
         }
     }

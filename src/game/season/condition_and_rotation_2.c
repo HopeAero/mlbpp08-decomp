@@ -34,6 +34,33 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/edit/form_menu.h"
 #include "game/season/ui/season_screen.h"
+
+/* Ability Set: 0x18 bytes. */
+typedef struct AbilitySet {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ s32 unkC;
+    /* 10 */ s32 unk10;
+    /* 14 */ s32 unk14;
+} AbilitySet;
+
+/* Condition Map: 0x18 bytes. */
+typedef struct ConditionMap {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ void *unkC;
+    /* 10 */ void *unk10;
+    /* 14 */ void *unk14;
+} ConditionMap;
+
+/* Player Slot Map: 0x18 bytes. */
+typedef struct PlayerSlotMap {
+    /* 00 */ s32 unk0;
+    /* 04 */ s32 unk4;
+    u8 pad8[0x10];
+} PlayerSlotMap;
 /* Which of the numbers of a player go in the columns. */
 static const u8 pitcherColumns[11] = { 2, 8, 3, 9, 7, 4, 10, 5, 11, 6, 12 };
 static const u8 batterColumns[11] = { 6, 12, 5, 11, 7, 4, 10, 3, 9, 2, 8 };
@@ -400,7 +427,7 @@ int ConditionMap_ArePositionsDifferent(void *arg0, void *arg1) {
 }
 
 int ConditionMap_ArePositionsEqual(void *arg0, void *arg1) {
-    return *(s32 *)arg0 == *(s32 *)arg1;
+    return ((ConditionMap *)arg0)->unk0 == *(s32 *)arg1;
 }
 
 int ConditionMap_GetEntryAtPosition(int* arg0) { return *arg0; }
@@ -860,8 +887,8 @@ void ConditionListNode_Free(void *arg0) { Memory_Delete(arg0); }
 void ConditionMap_SetPosition(int* arg0, int arg1) { *arg0 = arg1; }
 
 void ConditionMap_InitTree(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((ConditionMap *)arg0)->unk0 = 0;
+    ((ConditionMap *)arg0)->unk4 = 0;
 }
 
 extern void ConditionMap_ClearTree(void *);
@@ -1072,10 +1099,10 @@ void ConditionMap_FreeTreeBranch(D8008_Tree *tree, D8008_Node *node)
 void *ConditionMap_InitTreeEntry(void *arg0, u16 *arg1, s32 *arg2, s32 arg3, void *arg4, void *arg5, void *arg6)
 {
     ConditionMap_CopyKeyedValue(arg0, arg1, arg2);
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
-    M2C_FIELD(arg0, void **, 0xC) = arg4;
-    M2C_FIELD(arg0, void **, 0x10) = arg5;
-    M2C_FIELD(arg0, void **, 0x14) = arg6;
+    ((ConditionMap *)arg0)->unk8 = arg3;
+    ((ConditionMap *)arg0)->unkC = arg4;
+    ((ConditionMap *)arg0)->unk10 = arg5;
+    ((ConditionMap *)arg0)->unk14 = arg6;
     return arg0;
 }
 #pragma use_lmw_stmw reset
@@ -1084,7 +1111,7 @@ void *ConditionMap_InitTreeEntry(void *arg0, u16 *arg1, s32 *arg2, s32 arg3, voi
 void *ConditionMap_CopyKeyedValue(void *arg0, const u16 *arg1, const s32 *arg2)
 {
     M2C_FIELD(arg0, u16 *, 0) = arg1[0];
-    M2C_FIELD(arg0, s32 *, 4) = arg2[0];
+    ((ConditionMap *)arg0)->unk4 = arg2[0];
     return arg0;
 }
 
@@ -2101,7 +2128,7 @@ int PlayerSlotMap_ArePositionsDifferent(void) {
 }
 
 int PlayerSlotMap_ArePositionsEqual(void *arg0, void *arg1) {
-    return *(s32 *)arg0 == *(s32 *)arg1;
+    return ((PlayerSlotMap *)arg0)->unk0 == *(s32 *)arg1;
 }
 
 int IdList_IsEmpty(void) {
@@ -2324,8 +2351,8 @@ extern "C" void *StarterScoreList_DestroyBlock(void *arg0, s32 arg1) {
 void PlayerSlotMap_SetPosition(int* arg0, int arg1) { *arg0 = arg1; }
 
 void PlayerSlotMap_InitTree(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((PlayerSlotMap *)arg0)->unk0 = 0;
+    ((PlayerSlotMap *)arg0)->unk4 = 0;
 }
 
 extern void PlayerSlotMap_ClearTree(void *);
@@ -2529,7 +2556,7 @@ void *PlayerSlotMap_CopyKeyedValue(void *arg0, const u16 *arg1, const s32 *arg2)
 void *PlayerSlotMap_CopyKeyedValue(void *arg0, const u16 *arg1, const s32 *arg2)
 {
     M2C_FIELD(arg0, u16 *, 0) = arg1[0];
-    M2C_FIELD(arg0, s32 *, 4) = arg2[0];
+    ((PlayerSlotMap *)arg0)->unk4 = arg2[0];
     return arg0;
 }
 
@@ -2636,7 +2663,7 @@ int AbilitySet_ArePositionsDifferent(void *a, void *b) {
 }
 
 int AbilitySet_ArePositionsEqual(void *arg0, void *arg1) {
-    return *(s32 *)arg0 == *(s32 *)arg1;
+    return ((AbilitySet *)arg0)->unk0 == *(s32 *)arg1;
 }
 
 int AbilitySet_GetEntryAtPosition(int* arg0) { return *arg0; }
@@ -3038,8 +3065,8 @@ extern "C" void fn_1_58286C_tmp(void *arg0, s32 arg1) {
 void AbilitySet_SetPosition(int* arg0, int arg1) { *arg0 = arg1; }
 
 void AbilitySet_InitTree(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((AbilitySet *)arg0)->unk0 = 0;
+    ((AbilitySet *)arg0)->unk4 = 0;
 }
 
 extern void AbilitySet_ClearTree(void *);
@@ -3236,16 +3263,16 @@ void *AbilitySet_InitTreeEntry(void *arg0, void *arg1, void *arg2, s32 arg3, s32
 {
     extern void *AbilitySet_CopyKeyedValue(void *, void *, void *);
     AbilitySet_CopyKeyedValue(arg0, arg1, arg2);
-    *(s32 *)((char *)arg0 + 8) = arg3;
-    *(s32 *)((char *)arg0 + 0xC) = arg4;
-    *(s32 *)((char *)arg0 + 0x10) = arg5;
-    *(s32 *)((char *)arg0 + 0x14) = arg6;
+    ((AbilitySet *)arg0)->unk8 = arg3;
+    ((AbilitySet *)arg0)->unkC = arg4;
+    ((AbilitySet *)arg0)->unk10 = arg5;
+    ((AbilitySet *)arg0)->unk14 = arg6;
     return arg0;
 }
 
 void *AbilitySet_CopyKeyedValue(void *dst, void *__restrict a, void *__restrict b) {
-    ((s32 *)dst)[0] = *(s32 *)a;
-    ((s32 *)dst)[1] = *(s32 *)b;
+    ((AbilitySet *)dst)->unk0 = *(s32 *)a;
+    ((AbilitySet *)dst)->unk4 = *(s32 *)b;
     return dst;
 }
 

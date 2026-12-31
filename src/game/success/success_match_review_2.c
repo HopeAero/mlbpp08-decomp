@@ -13,6 +13,7 @@
 #include "engine/gfx/file_loader.h"
 #include "game/ui/team_logo.h"
 #include "game/ui/team_wordmark.h"
+#include "game/success/success_versus_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -305,14 +306,14 @@ extern "C" void *SuccessVersus_Create(void *arg0, s32 a, s32 b, s32 c, s32 d, s3
 
 /* Chooses the title of the versus screen. */
 s32 SuccessVersus_GetTitle(void *arg0) {
-    s32 state = *(s32 *)((u8 *)arg0 + 0x1B8);
+    s32 state = ((SuccessVersus *)arg0)->unk1B8;
     if (state == 0) {
         return 2;
     }
     if (state == 3) {
         return 3;
     }
-    return (u32)(*(s32 *)((u8 *)arg0 + 0x1C0) - 2) <= 1;
+    return (u32)(((SuccessVersus *)arg0)->unk1C0 - 2) <= 1;
 }
 
 /* Destroys the versus screen. */
@@ -336,7 +337,7 @@ void fn_1_21B754(void *arg0, void *arg1) {
 #pragma cplusplus on
 /* Runs the versus screen through its steps. */
 extern "C" void SuccessVersus_Update(void *arg0) {
-    switch (*(s8 *)((u8 *)arg0 + 0x35)) {
+    switch (((SuccessVersus *)arg0)->unk35) {
     case 0:
         if ((u32)SuccessVersus_LoadFiles(arg0) == 1) ((V21B7A8 *)arg0)->vf1C(1);
         break;
@@ -423,7 +424,7 @@ s32 SuccessVersus_UpdateUse(void *arg0) {
 
 /* Waits for the fade and ends the versus screen. */
 s32 SuccessVersus_UpdateExit(void *arg0) {
-    s32 state = *(s32 *)((u8 *)arg0 + 0x1B8);
+    s32 state = ((SuccessVersus *)arg0)->unk1B8;
 
     if (state != 1 && state != 2 && Fade_IsRunning() != 0) {
         return 0;
@@ -457,40 +458,40 @@ void SuccessVersus_Release(void *arg0) {
 
 /* Shows the moment of the match: inning, half, outs and bases. */
 void SuccessVersus_SetSituation(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    *(s32 *)(arg0 + 0x1B8) = 2;
-    arg0[0x1DC] = arg1;
-    arg0[0x1DD] = arg2;
-    arg0[0x1DE] = arg3;
+    ((SuccessVersus *)arg0)->unk1B8 = 2;
+    ((SuccessVersus *)arg0)->unk1DC = arg1;
+    ((SuccessVersus *)arg0)->unk1DD = arg2;
+    ((SuccessVersus *)arg0)->unk1DE = arg3;
     switch (arg4) {
     case 7:
-        arg0[0x1DF] = 7;
+        ((SuccessVersus *)arg0)->unk1DF = 7;
         break;
     case 6:
-        arg0[0x1DF] = 6;
+        ((SuccessVersus *)arg0)->unk1DF = 6;
         break;
     case 5:
-        arg0[0x1DF] = 5;
+        ((SuccessVersus *)arg0)->unk1DF = 5;
         break;
     case 3:
-        arg0[0x1DF] = 4;
+        ((SuccessVersus *)arg0)->unk1DF = 4;
         break;
     case 4:
-        arg0[0x1DF] = 3;
+        ((SuccessVersus *)arg0)->unk1DF = 3;
         break;
     case 2:
-        arg0[0x1DF] = 2;
+        ((SuccessVersus *)arg0)->unk1DF = 2;
         break;
     case 1:
-        arg0[0x1DF] = 1;
+        ((SuccessVersus *)arg0)->unk1DF = 1;
         break;
     case -1:
         arg0[0x1DF] = -1;
         break;
     default:
-        arg0[0x1DF] = 0;
+        ((SuccessVersus *)arg0)->unk1DF = 0;
         break;
     }
-    *(s32 *)(arg0 + 0x1E0) = arg5;
+    ((SuccessVersus *)arg0)->unk1E0 = arg5;
 }
 
 typedef struct Obj21BD70 {
@@ -509,24 +510,24 @@ typedef struct Obj21BD70 {
 
 /* Gives the final score and works out who won. */
 void SuccessVersus_SetScore(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + 0x1B8) = 3;
-    arg0[0x1CD] = arg1;
-    arg0[0x1CE] = arg2;
-    if (arg0[0x1C4] == 0) {
+    ((SuccessVersus *)arg0)->unk1B8 = 3;
+    ((SuccessVersus *)arg0)->unk1CD = arg1;
+    ((SuccessVersus *)arg0)->unk1CE = arg2;
+    if (((SuccessVersus *)arg0)->unk1C4 == 0) {
         if (arg2 > arg1) {
-            arg0[0x1CC] = 0;
+            ((SuccessVersus *)arg0)->unk1CC = 0;
         } else if (arg2 < arg1) {
-            arg0[0x1CC] = 1;
+            ((SuccessVersus *)arg0)->unk1CC = 1;
         } else {
-            arg0[0x1CC] = 2;
+            ((SuccessVersus *)arg0)->unk1CC = 2;
         }
     } else {
         if (arg1 > arg2) {
-            arg0[0x1CC] = 0;
+            ((SuccessVersus *)arg0)->unk1CC = 0;
         } else if (arg1 < arg2) {
-            arg0[0x1CC] = 1;
+            ((SuccessVersus *)arg0)->unk1CC = 1;
         } else {
-            arg0[0x1CC] = 2;
+            ((SuccessVersus *)arg0)->unk1CC = 2;
         }
     }
 }
@@ -583,48 +584,48 @@ void SuccessVersus_Close(u8 *arg0) {
 
 /* Clears the parts of the versus screen. */
 void SuccessVersus_Init(u8 *arg0) {
-    *(s32 *)(arg0 + 0xF4) = 0;
-    *(s32 *)(arg0 + 0xF8) = 0;
-    *(s32 *)(arg0 + 0xFC) = 0;
-    *(s32 *)(arg0 + 0x168) = 0;
-    *(s32 *)(arg0 + 0x100) = 0;
-    *(s32 *)(arg0 + 0x104) = 0;
-    *(s32 *)(arg0 + 0x108) = 0;
-    *(s32 *)(arg0 + 0x10C) = 0;
-    *(s32 *)(arg0 + 0x16C) = 0;
-    *(s32 *)(arg0 + 0x170) = 0;
-    *(s32 *)(arg0 + 0x178) = 0;
-    *(s32 *)(arg0 + 0x17C) = 0;
-    *(s32 *)(arg0 + 0x180) = 0;
-    *(s32 *)(arg0 + 0x188) = 0;
-    *(s32 *)(arg0 + 0x110) = 0;
-    *(s32 *)(arg0 + 0x114) = 0;
-    *(s32 *)(arg0 + 0x118) = 0;
-    *(s32 *)(arg0 + 0x11C) = 0;
-    *(s32 *)(arg0 + 0x120) = 0;
-    *(s32 *)(arg0 + 0x124) = 0;
-    *(s32 *)(arg0 + 0x128) = 0;
-    *(s32 *)(arg0 + 0x144) = 0;
-    *(s32 *)(arg0 + 0x148) = 0;
-    *(s32 *)(arg0 + 0x14C) = 0;
-    *(s32 *)(arg0 + 0x154) = 0;
-    *(s32 *)(arg0 + 0x150) = 0;
-    *(s32 *)(arg0 + 0x158) = 0;
-    *(s32 *)(arg0 + 0x12C) = 0;
-    *(s32 *)(arg0 + 0x130) = 0;
-    *(s32 *)(arg0 + 0x134) = 0;
-    *(s32 *)(arg0 + 0x138) = 0;
-    *(s32 *)(arg0 + 0x13C) = 0;
-    *(s32 *)(arg0 + 0x140) = 0;
-    *(s32 *)(arg0 + 0x15C) = 0;
-    *(s32 *)(arg0 + 0x18C) = 0;
-    *(s32 *)(arg0 + 0x190) = 0;
-    arg0[0x1B0] = 0;
-    *(s16 *)(arg0 + 0x1A2) = 0;
-    arg0[0x19A] = 0;
-    *(s16 *)(arg0 + 0x1A0) = 0;
-    arg0[0x1A5] = 0;
-    *(s16 *)(arg0 + 0x1B2) = 0;
+    ((SuccessVersus *)arg0)->unkF4 = 0;
+    ((SuccessVersus *)arg0)->unkF8 = 0;
+    ((SuccessVersus *)arg0)->unkFC = 0;
+    ((SuccessVersus *)arg0)->unk168 = 0;
+    ((SuccessVersus *)arg0)->surfBuilder100 = 0;
+    ((SuccessVersus *)arg0)->picture104 = 0;
+    ((SuccessVersus *)arg0)->unk108 = 0;
+    ((SuccessVersus *)arg0)->unk10C = 0;
+    ((SuccessVersus *)arg0)->unk16C = 0;
+    ((SuccessVersus *)arg0)->unk170 = 0;
+    ((SuccessVersus *)arg0)->unk178 = 0;
+    ((SuccessVersus *)arg0)->unk17C = 0;
+    ((SuccessVersus *)arg0)->unk180 = 0;
+    ((SuccessVersus *)arg0)->unk188 = 0;
+    ((SuccessVersus *)arg0)->picture110 = 0;
+    ((SuccessVersus *)arg0)->surfBuilder114 = 0;
+    ((SuccessVersus *)arg0)->picture118 = 0;
+    ((SuccessVersus *)arg0)->unk11C = 0;
+    ((SuccessVersus *)arg0)->unk120 = 0;
+    ((SuccessVersus *)arg0)->unk124 = 0;
+    ((SuccessVersus *)arg0)->unk128 = 0;
+    ((SuccessVersus *)arg0)->unk144 = 0;
+    ((SuccessVersus *)arg0)->unk148 = 0;
+    ((SuccessVersus *)arg0)->unk14C = 0;
+    ((SuccessVersus *)arg0)->unk154 = 0;
+    ((SuccessVersus *)arg0)->unk150 = 0;
+    ((SuccessVersus *)arg0)->unk158 = 0;
+    ((SuccessVersus *)arg0)->unk12C = 0;
+    ((SuccessVersus *)arg0)->unk130 = 0;
+    ((SuccessVersus *)arg0)->unk134 = 0;
+    ((SuccessVersus *)arg0)->unk138 = 0;
+    ((SuccessVersus *)arg0)->unk13C = 0;
+    ((SuccessVersus *)arg0)->unk140 = 0;
+    ((SuccessVersus *)arg0)->unk15C = 0;
+    ((SuccessVersus *)arg0)->unk18C = 0;
+    ((SuccessVersus *)arg0)->unk190 = 0;
+    ((SuccessVersus *)arg0)->unk1B0 = 0;
+    ((SuccessVersus *)arg0)->unk1A2 = 0;
+    ((SuccessVersus *)arg0)->unk19A = 0;
+    ((SuccessVersus *)arg0)->unk1A0 = 0;
+    ((SuccessVersus *)arg0)->unk1A5 = 0;
+    ((SuccessVersus *)arg0)->unk1B2 = 0;
 }
 #pragma cplusplus on
 /* Deletes the pictures of the versus screen. */

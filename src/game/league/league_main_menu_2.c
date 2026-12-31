@@ -25,6 +25,8 @@
 #include "game/ui/number_text.h"
 #include "game/match/announcer.h"
 #include "game/match/hud/edge_marks.h"
+#include "game/league/league_mode_data.h"
+#include "game/league/league_save_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -468,7 +470,7 @@ void League_ClearUnsaved(void *arg0) {
 }
 
 void LeagueMode_Update(void *arg0) {
-    switch (*(s32 *)((u8 *)arg0 + 0x38)) {
+    switch (((LeagueMode *)arg0)->unk38) {
     case 1:
         if (LeagueSave_IsIdle(LeagueSave_Get()) != 0) {
             Popup_Get();
@@ -516,33 +518,33 @@ void* LeagueMode_ApplySceneAudio(void* arg0, void* arg1) {
 
 void LeagueMode_StartSave(void *arg0) {
     LeagueSave_StartSave(LeagueSave_Get());
-    *(s32 *)((u8 *)arg0 + 0x38) = 1;
+    ((LeagueMode *)arg0)->unk38 = 1;
 }
 
 void LeagueSave_StartSave(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x38) = 1;
+    ((LeagueSave *)arg0)->unk38 = 1;
 }
 
 void LeagueMode_WaitSave(void *arg0) {
     if (LeagueSave_GetResult(LeagueSave_Get()) == 1) {
         ((void (*)(void))League_ClearUnsaved)();
     }
-    *(s32 *)((u8 *)arg0 + 0x38) = 0;
+    ((LeagueMode *)arg0)->unk38 = 0;
 }
 
 void LeagueSave_StartLoad(void *arg0);
 s32 LeagueSave_GetResult(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x21868);
+    return ((LeagueSave *)arg0)->unk21868;
 }
 
 void LeagueMode_StartLoad(void *arg0) {
     LeagueSave_StartLoad(LeagueSave_Get());
-    *(s32 *)((u8 *)arg0 + 0x38) = 2;
+    ((LeagueMode *)arg0)->unk38 = 2;
 }
 
 void LeagueSave_StartLoad(void *arg0)
 {
-    *(s32 *)((u8 *)arg0 + 0x38) = 4;
+    ((LeagueSave *)arg0)->unk38 = 4;
 }
 
 extern s32 LeagueSave_GetResult();
@@ -553,7 +555,7 @@ void LeagueMode_WaitLoad(void *arg0) {
         LeagueSave_Get();
         LeagueSave_ClearData();
     }
-    *(s32 *)((u8 *)arg0 + 0x38) = 0;
+    ((LeagueMode *)arg0)->unk38 = 0;
 }
 
 void *LeagueMatchCard_Create(void *arg0) {

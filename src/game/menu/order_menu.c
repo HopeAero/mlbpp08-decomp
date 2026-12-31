@@ -27,6 +27,21 @@
 #include "game/edit/looks_editor.h"
 #include "game/edit/pitch_name_keyboard.h"
 
+/* Order Menu: 0x4040 bytes. */
+typedef struct OrderMenu {
+    /* 0000 */ u8 unk0;
+    /* 0001 */ u8 unk1;
+    /* 0002 */ u8 unk2;
+    u8 pad3[0x3EBD];
+    /* 3EC0 */ void *unk3EC0;
+    u8 pad3EC4[0x74];
+    /* 3F38 */ s32 unk3F38;
+    u8 pad3F3C[0xF8];
+    /* 4034 */ s32 unk4034;
+    /* 4038 */ u8 unk4038;
+    u8 pad4039[0x7];
+} OrderMenu;
+
 extern const s32 lbl_1_rodata_EBB0[];
 s32 Match_GetGameMode(void);
 s32 Match_GetControlMode(void);
@@ -199,9 +214,9 @@ void *OrderMenuTab_Create(void *arg0) {
 
 /* Enables the minors tab and unlocks the fielder and pitcher buttons by default. */
 void OrderMenu_InitFlags(u8 *arg0) {
-    arg0[0] = 1;
-    arg0[1] = 0;
-    arg0[2] = 0;
+    ((OrderMenu *)arg0)->unk0 = 1;
+    ((OrderMenu *)arg0)->unk1 = 0;
+    ((OrderMenu *)arg0)->unk2 = 0;
 }
 
 /* Destroys one majors or minors tab panel on the lineup overview screen. */
@@ -263,7 +278,7 @@ void *OrderMenu_GetFlags(void *arg0) {
 
 void OrderMenu_SetFielderLocked(void *, s32);
 /* Sets whether the Fielder editing button appears locked on the lineup overview screen. */
-void OrderMenu_SetFielderLocked(void *arg0, s32 arg1) { ((u8 *)arg0)[1] = arg1; }
+void OrderMenu_SetFielderLocked(void *arg0, s32 arg1) { ((OrderMenu *)arg0)->unk1 = arg1; }
 
 /* Sets whether the Pitcher editing button appears locked on the lineup overview screen. */
 void OrderMenu_SetPitcherLocked(u8* arg0, u8 arg1) {
@@ -436,18 +451,18 @@ extern "C" void OrderMenu_Update(u8 *self) {
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else if (Input_IsPreviousTabPressed(pad) != 0) {
-        if (self[0x4038] == 0) {
-            if (OrderMenu_IsMinorsTabVisible((u8 *)OrderMenu_GetFlags(self)) != 0 && *(s32 *)(self + 0x3f38) == 1) {
+        if (((OrderMenu *)self)->unk4038 == 0) {
+            if (OrderMenu_IsMinorsTabVisible((u8 *)OrderMenu_GetFlags(self)) != 0 && ((OrderMenu *)self)->unk3F38 == 1) {
                 OrderMenu_SetTab(self, 0);
-                *(s32 *)(self + 0x4034) = 0;
+                ((OrderMenu *)self)->unk4034 = 0;
                 Sound_PlayEffect(Engine_GetSound(), 0x1004);
             }
         }
     } else if (Input_IsNextTabPressed(pad) != 0) {
-        if (self[0x4038] == 0) {
-            if (OrderMenu_IsMinorsTabVisible((u8 *)OrderMenu_GetFlags(self)) != 0 && *(s32 *)(self + 0x3f38) == 0) {
+        if (((OrderMenu *)self)->unk4038 == 0) {
+            if (OrderMenu_IsMinorsTabVisible((u8 *)OrderMenu_GetFlags(self)) != 0 && ((OrderMenu *)self)->unk3F38 == 0) {
                 OrderMenu_SetTab(self, 1);
-                *(s32 *)(self + 0x4034) = 0;
+                ((OrderMenu *)self)->unk4034 = 0;
                 Sound_PlayEffect(Engine_GetSound(), 0x1004);
             }
         }
@@ -465,10 +480,10 @@ extern "C" void OrderMenu_Update(u8 *self) {
         }
     } else if (Input_IsUpPressed(pad) != 0) {
         OrderMenu_ScrollUp((UnkF61C0 *)self);
-        *(s32 *)(self + 0x4034) = 0;
+        ((OrderMenu *)self)->unk4034 = 0;
     } else if (Input_IsDownPressed(pad) != 0) {
         OrderMenu_ScrollDown((UnkF61C0 *)self);
-        *(s32 *)(self + 0x4034) = 0;
+        ((OrderMenu *)self)->unk4034 = 0;
     } else if (Input_IsMinusPressed(pad) != 0) {
         if (scene->choose(4) != 0) {
             Screen_SetState(self, 7);
@@ -774,7 +789,7 @@ __declspec(weak) void Math_ClearVec4(void *point) {
 
 /* Checks whether the Fielder editing button is shown with a lock overlay. */
 u8 OrderMenu_IsFielderLocked(u8 *arg0) {
-    return arg0[1];
+    return ((OrderMenu *)arg0)->unk1;
 }
 
 /* Checks whether the Pitcher editing button is shown with a lock overlay. */
@@ -931,7 +946,7 @@ extern "C" void OrderMenu_DrawCursor(void *arg0) {
     M2C_FIELD(arg0, UnkF60B8Sub **, 0x3EC0)->vf10(1);
     idx = ListCursor_GetIndex((u8 *)arg0 + 0x3F3C);
     Pane_GetWorldPos(pos, (u8 *)arg0 + (idx << 8) + 0x36A0);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x3EC0), pos[0], pos[1]);
+    Pane_SetPosXY(((OrderMenu *)arg0)->unk3EC0, pos[0], pos[1]);
 }
 
 /* Advances the reserve list scroll animation if one is running. */
@@ -949,7 +964,7 @@ extern "C" s32 OrderMenu_UpdateScroll(UnkF6138 *arg0) {
 #pragma cplusplus on
 /* Scrolls the active reserve list up by one row. */
 extern "C" void OrderMenu_ScrollUp(UnkF61C0 *arg0) {
-    u8 *entry = (u8 *)arg0 + *(s32 *)((u8 *)arg0 + 0x3F38) * 0x5B0;
+    u8 *entry = (u8 *)arg0 + ((OrderMenu *)arg0)->unk3F38 * 0x5B0;
     s32 n;
     if (*(s32 *)(entry + 0x30E8) > 0) {
         f32 v = PlayerPlate_GetHeight();
@@ -964,7 +979,7 @@ extern "C" void OrderMenu_ScrollUp(UnkF61C0 *arg0) {
 #pragma cplusplus on
 /* Scrolls the active reserve list down by one row. */
 extern "C" void OrderMenu_ScrollDown(UnkF61C0 *arg0) {
-    u8 *entry = (u8 *)arg0 + *(s32 *)((u8 *)arg0 + 0x3F38) * 0x5B0;
+    u8 *entry = (u8 *)arg0 + ((OrderMenu *)arg0)->unk3F38 * 0x5B0;
     s32 n;
     if (*(s32 *)(entry + 0x30E4) >= *(s32 *)(entry + 0x30E8) + 10) {
         f32 v = -PlayerPlate_GetHeight();
@@ -983,7 +998,7 @@ extern "C" void OrderMenu_ScrollDown(UnkF61C0 *arg0) {
 
 /* Resets the active reserve tab's scroll position back to the top. */
 void OrderMenu_ResetTabScroll(void *arg0) {
-    u8 *p = (u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x3F38) * 0x5B0;
+    u8 *p = (u8 *)arg0 + ((OrderMenu *)arg0)->unk3F38 * 0x5B0;
     M2C_FIELD(p, s32 *, 0x30E8) = 0;
     Pane_SetY(p + 0x2D00, 0.0f);
 }
@@ -1015,12 +1030,12 @@ public:
 /* Switches the reserve list between the Major League and Minor League tabs. */
 extern "C" void OrderMenu_SetTab(u8 *self, int mode) {
     if (!OrderMenu_IsMinorsTabVisible((u8 *)OrderMenu_GetFlags(self)) && mode == 1) return;
-    *(s32 *)(self + 0x3f38) = mode;
+    ((OrderMenu *)self)->unk3F38 = mode;
     if (mode == 0) {
         E(0x2b40)(1);
         E(0x30f0)(0);
         if (OrderMenu_IsMinorsTabVisible((u8 *)OrderMenu_GetFlags(self))) {
-            if (self[0x4038]) {
+            if (((OrderMenu *)self)->unk4038) {
                 E(0x3cc0)(0); E(0x3dc0)(0); Q(0x3cb0)(0); Q(0x3cb4)(0);
             } else {
                 E(0x3cc0)(0); E(0x3dc0)(1); Q(0x3cb0)(0); Q(0x3cb4)(1);
@@ -1030,7 +1045,7 @@ extern "C" void OrderMenu_SetTab(u8 *self, int mode) {
         E(0x2b40)(0);
         E(0x30f0)(1);
         if (OrderMenu_IsMinorsTabVisible((u8 *)OrderMenu_GetFlags(self))) {
-            if (self[0x4038]) {
+            if (((OrderMenu *)self)->unk4038) {
                 E(0x3cc0)(0); E(0x3dc0)(0); Q(0x3cb0)(0); Q(0x3cb4)(0);
             } else {
                 E(0x3cc0)(1); E(0x3dc0)(0); Q(0x3cb0)(1); Q(0x3cb4)(0);
@@ -1038,7 +1053,7 @@ extern "C" void OrderMenu_SetTab(u8 *self, int mode) {
         }
     }
     OrderMenu_ResetTabScroll(self);
-    u8 *p = self + *(s32 *)(self + 0x3f38) * 0x5b0;
+    u8 *p = self + ((OrderMenu *)self)->unk3F38 * 0x5b0;
     if (*(s32 *)(p + 0x30e4) >= 9) ScrollBar_SetPosition(*(void **)(p + 0x30e0), *(s32 *)(p + 0x30e8) + 8, 1);
 }
 #undef E
