@@ -1,5 +1,10 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma dont_reuse_strings on
 s32 lbl_1_data_1218A0 = -1; /* the lane of the last frame */
 void MatchState_ReleaseClubData(void);
@@ -27,7 +32,6 @@ typedef struct SeqSm41D334 {
     s32 mode[3];
 } SeqSm41D334;
 #pragma cplusplus reset
-extern void *Engine_GetFiles(void);
 extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
 #pragma cplusplus on
@@ -122,10 +126,7 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 void HomeRunState_NextStep(void *);
 void Uniform_BuildForMatch(void);
 void MatchState_SetBallparkTime(void);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void Fade_SetOpacity(f32);
-extern void *Engine_GetRootNode(void);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
 extern void MatchState_ResetForReturn(void *);
@@ -179,7 +180,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -214,15 +214,9 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
 
 void *Scene_GetManager(void);
 
-extern void Memory_Delete(void *);
-
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -230,21 +224,10 @@ void *Task_Start(void *, void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void Task_Kill(void *);
-
-#pragma cplusplus reset
 
 static inline s32 Digits2E15DC(s32 x) {
     return (x / 10 >= 1) + 1;
 }
-
-#pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma optimize_for_size on
@@ -286,8 +269,6 @@ extern "C" void *Engine_GetSound(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Sound_PlayEffect(void *, s32);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -311,13 +292,7 @@ void* MatchState_GetCutIns(void);
 
 void FileLoader_ReleaseList(void *, s32);
 
-void Task_Kill(void *);
 extern s8 *gGameState;
-
-#pragma cplusplus on
-extern "C" void *Engine_GetPad(void);
-
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 
@@ -417,9 +392,6 @@ s32 Fade_IsRunning(void);
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 void MatchState_Update(void *);
 
 void MatchState_Release(void *);
@@ -490,13 +462,6 @@ extern "C" u8 Match_GetBattingPlayer(void);
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
-#pragma cplusplus on
-extern "C" void *Memory_New(u32);
-extern "C" void Task_Kill(void *);
-extern "C" void *Task_Start(void *, void *, s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -610,8 +575,6 @@ s32 HomeRunState_Init(void) {
     return 1;
 }
 extern void fn_1_2F0CA4(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const s32 lbl_1_rodata_25F18[2] = { 0, 0 };
 const s32 lbl_1_rodata_25F20[2] = { 1707, 0 };
 
@@ -1223,8 +1186,6 @@ void HomeRunState_RunRound(u8 *arg0) {
 /* Starts the round with its music and sound. */
 void HomeRunState_StartRound(u8 *arg0) {
     extern u8 *gMatch;
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     void HomeRunState_NextStep(void *);
     gMatch[0x2C] = 0;
     gMatch[0x2B] = 1;
@@ -1297,8 +1258,6 @@ void HomeRunState_UpdateAtBat(u8 *self) {
 void HomeRunState_EndTurn(u8 *arg0) {
     extern u8 *gField;
     extern const f32 lbl_1_rodata_25F38;
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     extern void Match_NextBatter(void);
     extern void AtBat_SetState(s32);
     u8 next = (*(u8 **)(gMatch + 0x19EF0))[5] + 1;

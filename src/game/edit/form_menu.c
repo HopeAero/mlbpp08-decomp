@@ -1,5 +1,11 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -29,8 +35,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
 extern void *IdList_Create(void *);
 extern int fn_1_86644(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void Screen_Update(void *);
 
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -63,8 +67,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_AttachNode(void *, s32);
 void ScreenBase_UpdateDone(void *);
 void *fn_1_8830C(void *, u32);
 void *fn_1_87FE8(void *, u32);
@@ -72,9 +74,6 @@ extern u32 ShopItem_GetPitchingForm(void *);
 extern u32 ShopItem_GetBattingForm(void *);
 extern void LookPreview_ShowPitchingForm(void *, u32);
 extern void LookPreview_ShowBattingForm(void *, u32);
-extern void Memory_Delete(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void *lbl_1_data_91B4[];
 void *IdList_Init(void *);
 void *IdList_Get(void *, u32);
@@ -274,7 +273,6 @@ u32 s_digits_86874[10] = {
     0x400C8700, 0x400C8748, 0x400C8790, 0x400C87D8, 0x400C8820, 0x400C8868, 0x400C88B0, 0x400C88F8, 0x400C8940, 0x400C8988
 };
 u32 s_kinds_86874[3] = { 0x400C85FC, 0x400C8644, 0x400C868C };
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *Scene_GetManager(void);
 extern "C" s32 fn_1_DA32C(void *);
 extern "C" void Scene_ShowBackground(void *);
@@ -320,7 +318,7 @@ extern "C" void FormMenu_Build(void *arg0) {
     for (i = 0; i < 2; i++) {
         Pane_SetRoot(&self->tabs[i], 0);
         Picture_Load(&self->tabs[i], 0xBCB, s_tabs_86874[i]);
-        Screen_AttachNode(&self->tabs[i], (s32)Screen_GetLayer(self, 7));
+        Screen_AttachNode(&self->tabs[i], (void *)Screen_GetLayer(self, 7));
     }
     self->cursor = (Part_86874 *)CursorFrame_New(Screen_GetLayer(self, 7), 0);
     Pane_SetRoot(self->cursor, 0);
@@ -350,11 +348,11 @@ extern "C" void FormMenu_Build(void *arg0) {
     self->tensX = pos[0] - Pane_GetWorldX(self->listPanel) - digit->origin[4];
     for (i = 0; i < 13; i++) {
         Pane_SetRoot(&self->rows[i][0], 0);
-        Screen_AttachNode(&self->rows[i][0], (s32)self->listPanel);
+        Screen_AttachNode(&self->rows[i][0], (void *)self->listPanel);
         Pane_SetRoot(&self->rows[i][1], 0);
-        Screen_AttachNode(&self->rows[i][1], (s32)self->listPanel);
+        Screen_AttachNode(&self->rows[i][1], (void *)self->listPanel);
         Pane_SetRoot(&self->rows[i][2], 0);
-        Screen_AttachNode(&self->rows[i][2], (s32)self->listPanel);
+        Screen_AttachNode(&self->rows[i][2], (void *)self->listPanel);
     }
     count = fn_1_873A4(self->list);
     if (count < 13) {
@@ -365,7 +363,7 @@ extern "C" void FormMenu_Build(void *arg0) {
     self->scrollBar = ScrollBar_Add(self, self->listPanel, count, 13, 12, pos2[1] - pos[1], 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(self->scrollBar), 0);
     ScrollBar_SetPos(self->scrollBar, pos[0] - Pane_GetWorldX(self->listPanel), pos[1] - Pane_GetWorldY(self->listPanel));
-    Screen_AttachNode(self->cursor, (s32)self->listPanel);
+    Screen_AttachNode(self->cursor, (void *)self->listPanel);
     Pane_SetPosXY(self->cursor, self->listX, self->listY + self->row * self->stepY);
     CursorFrame_SetSize(self->cursor, 152.0f, 19.0f);
 
@@ -383,27 +381,27 @@ extern "C" void FormMenu_Build(void *arg0) {
     Pane_SetPosXY(self->infoPanel, pos[0] - Pane_GetX(self->infoFrame), pos[1] - Pane_GetY(self->infoFrame));
     Pane_SetRoot(&self->title, 0);
     Picture_Load(&self->title, 0xBCB, s_title_86874[0]);
-    Screen_AttachNode(&self->title, (s32)self->infoPanel);
+    Screen_AttachNode(&self->title, (void *)self->infoPanel);
     Pane_AddPosXY(&self->title, -Pane_GetWorldX(self->infoPanel), -Pane_GetWorldY(self->infoPanel));
     for (i = 0; i < 9; i++) {
         Pane_SetRoot(&self->labels[i], 0);
         Picture_Load(&self->labels[i], 0xBCB, s_labels_86874[i]);
-        Screen_AttachNode(&self->labels[i], (s32)self->infoPanel);
+        Screen_AttachNode(&self->labels[i], (void *)self->infoPanel);
         Pane_AddPosXY(&self->labels[i], -Pane_GetWorldX(self->infoPanel), -Pane_GetWorldY(self->infoPanel));
     }
     Pane_SetRoot(&self->chosen[0], 0);
-    Screen_AttachNode(&self->chosen[0], (s32)self->infoPanel);
+    Screen_AttachNode(&self->chosen[0], (void *)self->infoPanel);
     Pane_SetRoot(&self->chosen[1], 0);
-    Screen_AttachNode(&self->chosen[1], (s32)self->infoPanel);
+    Screen_AttachNode(&self->chosen[1], (void *)self->infoPanel);
     Pane_SetRoot(&self->chosen[2], 0);
-    Screen_AttachNode(&self->chosen[2], (s32)self->infoPanel);
+    Screen_AttachNode(&self->chosen[2], (void *)self->infoPanel);
     Pane_SetRoot(&self->kindTitle, 0);
     Picture_Load(&self->kindTitle, 0xBCB, s_kinds_86874[2]);
-    Screen_AttachNode(&self->kindTitle, (s32)self->infoPanel);
+    Screen_AttachNode(&self->kindTitle, (void *)self->infoPanel);
     Pane_AddPosXY(&self->kindTitle, -Pane_GetWorldX(self->infoPanel), -Pane_GetWorldY(self->infoPanel));
     Pane_SetRoot(&self->kindName, 0);
     Picture_Load(&self->kindName, 0xBCB, s_kinds_86874[self->kind != 2 ? 1 : 0]);
-    Screen_AttachNode(&self->kindName, (s32)self->infoPanel);
+    Screen_AttachNode(&self->kindName, (void *)self->infoPanel);
     Pane_AddPosXY(&self->kindName, -Pane_GetWorldX(self->infoPanel), -Pane_GetWorldY(self->infoPanel));
 
     /* the figure of the player */
@@ -431,7 +429,7 @@ extern "C" void FormMenu_Build(void *arg0) {
     FormMenu_TryForm(self, self->top + self->row);
     FormMenu_FindPresentForm((u8 *)self);
     FormMenu_TryForm(self, self->top + self->row);
-    Screen_AttachNode(self->cursor, (s32)Screen_GetLayer(self, 7));
+    Screen_AttachNode(self->cursor, (void *)Screen_GetLayer(self, 7));
     Pane_SetPosXY(self->cursor, Pane_GetX(&self->tabs[self->tab]), Pane_GetY(&self->tabs[self->tab]));
     CursorFrame_SetSize(self->cursor, 65.0f, 45.0f);
 }
@@ -486,7 +484,7 @@ extern "C" void FormMenu_Update(Screen_86874 *self) {
             self->tab ^= 1;
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
-        Screen_AttachNode(self->cursor, (s32)Screen_GetLayer(self, 7));
+        Screen_AttachNode(self->cursor, (void *)Screen_GetLayer(self, 7));
         Pane_SetPosXY(self->cursor, Pane_GetX(&self->tabs[self->tab]), Pane_GetY(&self->tabs[self->tab]));
         CursorFrame_SetSize(self->cursor, 65.0f, 45.0f);
         if (Input_IsAcceptPressed(0) != 0) {
@@ -557,7 +555,7 @@ extern "C" void FormMenu_Update(Screen_86874 *self) {
             }
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
-        Screen_AttachNode(self->cursor, (s32)self->listPanel);
+        Screen_AttachNode(self->cursor, (void *)self->listPanel);
         Pane_SetPosXY(self->cursor, self->listX, self->listY + self->row * self->stepY);
         CursorFrame_SetSize(self->cursor, 152.0f, 19.0f);
         if (index != self->top + self->row) {
@@ -880,7 +878,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_90CC[55] = {
     0, 0, (void *)FormMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)fn_1_230268,

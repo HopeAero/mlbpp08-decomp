@@ -1,12 +1,14 @@
 /* Functions from 0x003A94E0 to 0x003AC104 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 #pragma cplusplus on
 class Obj4620C4 { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -68,7 +70,6 @@ extern void *lbl_1_data_12C6B4[];
 #pragma cplusplus reset
 extern int League_IsMatchPlayed(s32 arg0);
 extern s32 League_GetMatchesPerDay(void);
-void Memory_DeleteArray(void *);
 void LeagueSchedule_FillTable(void *);
 void *TeamList_Create(void *);
 void TeamList_Add(void *, void *);
@@ -132,15 +133,11 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void *Memory_NewInHeap(s32, s32);
 typedef struct Pair3AB { s32 a; s32 b; } Pair3AB;
 extern void *LeaguePairList_CreateLink(void *, Pair3AB);
 void TeamList_InitPosition(int *, int);
-extern void Memory_Delete(void *);
 void League_StopSkip(s32);
-void *Engine_GetSound(void);
 s32 League_IsSkipping(void);
-void Sound_PlayEffect(void *, s32);
 void *Screen_GetLayer(s32, s32);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_SetKind(void *, s32);
@@ -150,8 +147,6 @@ extern __declspec(section ".data") u32 gSeasonFeats;
 extern __declspec(section ".data") u32 gModeFormations;
 
 extern __declspec(section ".data") u32 gLeagueManagedTeam;
-
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -394,8 +389,6 @@ void *Text_GetSeasonText(s32, s32); }
 
 #pragma dont_inline reset
 
-extern "C" void *Memory_NewArray(u32);
-
 #pragma cplusplus reset
 
 #pragma optimize_for_size on
@@ -455,12 +448,6 @@ extern void Screen_GoToNextScene(void *);
 #pragma use_lmw_stmw on
 
 extern void NumberText_SetSpacing(void *, s32);
-
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw reset
 
@@ -601,8 +588,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma cplusplus on
 extern "C" {
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 }
 
 #pragma cplusplus reset
@@ -730,11 +715,6 @@ extern void ButtonPicture_SetButton(void *, u32, s32);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -905,8 +885,6 @@ second:
 #pragma dont_inline reset
 
 void LeagueScheduleMenu_PlayCursorSound(void *arg0) {
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     Sound_PlayEffect(Engine_GetSound(), 0x1000);
 }
 
@@ -1120,7 +1098,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const u32 lbl_1_rodata_284D8[9] = { 31, 2373, 2366, 2712, 1671, 3037, 537, 0, 0x3e800000 };
 const f32 lbl_1_rodata_284FC[5] = { 0.0f, 1.0f, 65.0f, 45.0f, 0.25f };
 
@@ -1598,7 +1575,6 @@ void LeagueSchedule_MakeTable(void *arg0) {
 
 void LeaguePairTable_Alloc(void *arg0, s32 n, s32 m);
 void LeaguePairTable_Free(void *);
-void *Memory_NewArray(u32);
 void LeagueSchedule_InitEvenTable(void *arg0) {
     s32 n = *(s32 *)((u8 *)arg0 + 0x3C);
     *(s32 *)((u8 *)arg0 + 0x40) = n - 1;

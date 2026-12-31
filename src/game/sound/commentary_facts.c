@@ -1,5 +1,6 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 /* voice line of each name: with and without the pause */
 const u32 voiceLinesA[298] = {
     0x0, 0x682A, 0x682B, 0x682C, 0x682D, 0x682E, 0x682F, 0x6830, 0x6831, 0x6832, 0x6833, 0x6834,
@@ -2378,7 +2379,6 @@ s32 Commentary_GetNicknameLine(s32 unused, s32 arg1) {
     return lbl_1_rodata_13D6C[idx];
 }
 
-void *Memory_NewInHeap(s32, s32);
 void *LineScore_Create(void *, s32, s32, s32, f32, f32);
 #pragma cplusplus on
 class Obj19B128Cls {

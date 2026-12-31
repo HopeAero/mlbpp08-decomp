@@ -1,5 +1,7 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 typedef struct Link483D20 { s32 unk0; s32 unk4; } Link483D20;
 #pragma cplusplus on
 class VObj483D20 {
@@ -38,12 +40,9 @@ struct Obj482F7C {
 };
 #pragma cplusplus reset
 extern void *lbl_1_bss_1D818;
-extern void *Memory_NewInHeap(int, int);
-extern void Memory_Delete(void *);
 #include "unk8003E330.h"
 #include "pair.h"
 
-extern void Task_Start(void *, void *, s32);
 typedef struct Date489 {
     u32 year : 8;
     u32 month : 4;
@@ -61,7 +60,6 @@ typedef struct Ev487 {
     u8 e;
 } Ev487;
 extern void *LifeContactBook_Get(void);
-void* Memory_New(s32);
 typedef struct Node4827C4 { s32 a, b; s16 c; s16 pad; u32 hi:17; u32 lo:15; s16 d; u8 e, f; } Node4827C4;
 typedef struct Pool4827C4 {
     void *vt0; void *vt4; s32 cnt; s32 one; s32 z10; void *vt14; Node4827C4 *head18; Node4827C4 *tail1c;
@@ -73,7 +71,6 @@ extern void *lbl_1_data_13B76C[3];
 
 extern void *lbl_1_data_13B784[3];
 extern void *lbl_1_data_13B778[3];
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -381,7 +378,6 @@ struct L483B58 {
 };
 #pragma cplusplus on
 /* The list of events of the calendar: pages of 200 events chained in a ring. */
-extern "C" void *Memory_NewInHeap(int, int);
 extern "C" void *lbl_1_data_13B784[3];
 struct Page482FF8 { void *vtbl; Page482FF8 *next; Page482FF8 *prev; };
 struct FullPage482FF8 : Page482FF8 { Ev487 items[200]; };
@@ -712,7 +708,6 @@ extern "C" __attribute__((never_inline)) void *fn_1_483C3C(void *arg0, u32 arg1)
 }
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 /* Deletes the blocks where the contacts are kept. */
 extern "C" Obj483D20 *LifeContactStore_DestroyBase(Obj483D20 *arg0, s32 arg1) {
     if (arg0 != 0) {

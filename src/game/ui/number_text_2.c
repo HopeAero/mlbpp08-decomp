@@ -1,5 +1,11 @@
 /* Functions from 0x000E4C78 to 0x000E740C of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 extern void *ButtonBar_New(void *, s32);
 #pragma cplusplus on
 extern "C" void fn_1_E4D1C(void *);
@@ -19,11 +25,7 @@ typedef struct E58C8Rec {
     s32 h, i, j;
 } E58C8Rec;
 extern void NumberText_CopyStyle(E58C8Rec *, E58C8Rec *);
-extern void Memory_DeleteArray(void *);
-extern void *Memory_NewArrayInHeap(s32, s32);
 extern void *memset(void *, int, u32);
-extern void *Memory_NewInHeap(s32, s32);
-extern void Picture_Create(void *);
 typedef struct { u8 hi : 2; u8 lo : 6; } E51C4Bits;
 extern void *DigitList_Create(void *);
 extern void DigitList_Clear(void *);
@@ -99,11 +101,9 @@ extern const f32 lbl_1_rodata_E770;
 extern void Screen_SetState(void *, int);
 extern void NumberText_SetFloat(void *, s32, f32, s32, s32);
 extern void NumberText_SetDecimal(void *, s16, s32, s32, s32, s32);
-extern void Memory_Delete(void *);
 s32 Picture_ResolveData(s32, s32);
 void *NumberText_GetPresetStyle(u32 arg0);
 
-extern void Memory_Delete(void *);
 void* Scene_GetManager(void);
 
 #pragma scheduling off
@@ -132,7 +132,6 @@ void* Scene_GetManager(void);
 
 #pragma dont_inline reset
 
-extern void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus reset
 
@@ -186,7 +185,6 @@ extern void Screen_AttachNode(void *, s32);
 
 #pragma function_align reset
 
-extern void Memory_Delete(void*);
 #pragma scheduling 750
 
 #pragma scheduling reset
@@ -218,8 +216,6 @@ extern void *FileData_LoadPalette(s32, s32);
 #pragma opt_propagation reset
 
 #pragma cplusplus on
-extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -656,8 +652,6 @@ void MenuScreen_OpenSheet(void* arg0) {
 /* Shows the player sheet over the menu, with the accept sound. */
 void MenuScreen_ShowSheet(void *arg0) {
     extern void Screen_ShowSheetLayer(void *);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     Screen_ShowSheetLayer(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x2934) != 0) {
         PlayerSheet_SetInputLocked(M2C_FIELD(arg0, s32 *, 0x2934), 0);
@@ -668,8 +662,6 @@ void MenuScreen_ShowSheet(void *arg0) {
 /* Hides the player sheet of the menu, with the back sound. */
 void MenuScreen_HideSheet(void *arg0) {
     extern void Screen_HideSheetLayer(void *);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     Screen_HideSheetLayer(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x2934) != 0) {
         PlayerSheet_SetInputLocked(M2C_FIELD(arg0, s32 *, 0x2934), 1);
@@ -750,7 +742,6 @@ void* DigitList_DestroyEnd(void* arg0, int arg1) {
 }
 #pragma scheduling reset
 void fn_1_E53B4(void *arg0) {
-    extern void Memory_Delete(void *);
     Memory_Delete(arg0);
 }
 
@@ -761,7 +752,6 @@ void fn_1_E53B4(void *arg0) {
 void *DigitList_Destroy(void *arg0, int arg1) {
     extern void *lbl_1_data_16338[];
     extern void DigitList_Clear(void *);
-    extern void Memory_Delete(void *);
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_16338);
         DigitList_Clear(arg0);
@@ -842,7 +832,6 @@ int DigitList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 != *(in
 /* Puts away a number made of digit pictures. */
 void *NumberText_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_162F8[];
-    extern void Picture_Destroy(void *, s32);
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_162F8);
         if (*(void **)((char *)arg0 + 0xf8) != 0) {
@@ -868,7 +857,7 @@ void *NumberText_Create(void *arg0, s32 arg1, s32 arg2) {
         obj = NumberText_Init(obj);
     }
     if (obj != 0 && arg0 != 0) {
-        Screen_AttachNode(obj, (s32)arg0);
+        Screen_AttachNode(obj, (void *)arg0);
     }
     E55F0_vf3C(obj, arg1, arg2);
     return obj;
@@ -880,7 +869,7 @@ void *NumberText_CreateWithStyle(void *arg0, s32 arg1, s32 arg2) {
     void *obj = (void *)Memory_NewInHeap(0x170, 1);
     if (obj != 0) obj = NumberText_Init(obj);
     if (obj != 0 && arg0 != 0) {
-        Screen_AttachNode(obj, (s32)arg0);
+        Screen_AttachNode(obj, (void *)arg0);
     }
     E5698_vf3C(obj, 0x10, arg2, arg1);
     return obj;
@@ -890,7 +879,6 @@ extern void NumberText_SetStyle(void *, s32);
 extern void NumberText_SetKind(void *, s32);
 extern void NumberText_SetPlaces(void *, s32);
 extern void NumberText_SetColor(void *, s32);
-extern void Picture_SetData(void *, void *);
 /* Chooses the digits of a number and how many places it has. */
 void NumberText_SetUp(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg3 == 0) {
@@ -1790,14 +1778,9 @@ void *DigitList_DestroyLink(void *arg0, int arg1) {
 
 extern void Pane_ClearChanged(void);
 extern void Pane_Update(void);
-extern void Picture_TryCast(void);
-extern void Node_SetVisible(void);
 extern void Pane_Draw(void);
-extern void Node_DrawEntry(void);
 extern void Screen_AttachNodeAt(void);
-extern void Node_DrawChildren(void);
 extern void Pane_UpdateMatrix(void);
-extern void Picture_Draw(void);
 extern void Pane_EndClip(void);
 extern void Picture_GetLocalRect(void);
 void *lbl_1_data_162F8[16] = {

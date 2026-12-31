@@ -1,11 +1,13 @@
 /* Functions from 0x00540674 to 0x0055065C of ovl_main, found by decomp-toolkit. */
 typedef struct Obj541 { void **vt; } Obj541;
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 extern void *PlayerTable_GetById(u16);
 
 #define HAVE_S549738
 extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 typedef struct { s32 a, b, c; } Unk146B40;
 extern void *lbl_1_data_146B40[];
 #pragma use_lmw_stmw on
@@ -53,7 +55,6 @@ static inline void *L542CA4_Back(void *self) {
     }
     return L542CA4_Deref(p);
 }
-extern void *SurfBuilder_Create(int);
 static inline int L542CA4_Empty(void *self) {
     return M2C_FIELD(self, s32 *, 0xE0) == 0;
 }
@@ -1163,7 +1164,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 
 const s32 lbl_1_rodata_37198[3] = { 1703, 132, 0 };
 __declspec(section ".rodata") f32 lbl_1_rodata_371A4 = 0.0f;

@@ -1,5 +1,9 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -12,7 +16,6 @@ struct V6071A4 { virtual void vf08(int); };
 #pragma cplusplus reset
 extern void *lbl_1_data_154C98[];
 extern void StandingsHelpPrompt_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #define OBJ62B680_DEFINED
 #pragma cplusplus reset
@@ -30,13 +33,9 @@ public:
     char sub[4];
 };
 #pragma cplusplus reset
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Memory_New(u32);
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void Layout_LoadPoint(void *, s32, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void Pane_SetPos(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class Obj60A7B0 {
 public:
@@ -67,8 +66,6 @@ typedef void (C5ED744::*PM5ED744)();
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -113,15 +110,9 @@ extern void *Memory_New(u32);
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-extern void *Memory_New(u32);
-
-extern void Memory_Delete(void*);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -156,8 +147,6 @@ extern void *Memory_New(u32);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-extern void Memory_Delete();
 
 #pragma dont_inline reset
 
@@ -202,10 +191,6 @@ extern void Memory_Delete();
 
 #pragma use_lmw_stmw on
 
-extern void Memory_Delete(void *);
-
-void Memory_Delete(void *);
-
 /* Texture and position ids of StandingsHeading_SetDivision's two pictures: they start their original file's .data. */
 #pragma cplusplus on
 extern "C" {
@@ -230,9 +215,6 @@ u32 lbl_1_data_154C90[2] = { 0x40028A48, 0x40028A4C };
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Memory_New(u32);
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma function_align 4
 
@@ -298,8 +280,6 @@ extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma cplusplus reset
 #pragma inline_depth (smart)
-
-extern void *Memory_New(u32);
 
 #pragma dont_inline off
 
@@ -459,8 +439,6 @@ extern "C" void StandingsHelpPrompt_Build(void *);
 extern "C" void PageArrows_MoveIconsToLayout(void *, s32, void *);
 extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, void *);
 extern "C" void StandingsHelpPrompt_SetPromptVisible(void *, s32);
-extern "C" void *Picture_Create(void *);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void StandingsHelpPrompt_UpdatePrompt(void *, f32);
 /* Builds the heading of the standings with its two pictures and its frame. */
 extern "C" void StandingsHeading_Build(u8 *arg0) {
@@ -586,19 +564,12 @@ extern void PageArrows_MoveLeft(void);
 extern void PageArrows_MoveRight(void);
 extern void PageArrows_SetIndex(void);
 extern void SeasonHelpArrows_InitCount(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
 
 #pragma opt_optimizecontrolflow off
 void *lbl_1_data_154C98[22] = {

@@ -1,5 +1,12 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
@@ -33,9 +40,7 @@ struct VObj2F4F00 {
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 typedef struct { s32 a, b, c; } Tri2E4E38;
-extern void Picture_Load(void *, s32, s32);
 extern void *Screen_GetLayer(void *, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void TeamMoveMenu_ShowCursors(void *);
 #pragma cplusplus on
 class V3186A8 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
@@ -68,7 +73,6 @@ static inline void V16D_set(V16D *d, const V12D *s) {
     d->b = s->b;
     d->c = s->c;
 }
-extern void Screen_AttachNode();
 #pragma cplusplus on
 struct Cls302040 {
     void f0(); void f1(); void f2(); void f3();
@@ -97,10 +101,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
@@ -132,7 +132,6 @@ extern u32 lbl_1_bss_11F1C[];
 extern void *gEditSession[];
 extern void Player_ClearAbilities(void *);
 extern s32 Team_GetByListPlace(s32);
-extern void *Memory_New(u32);
 extern void *memset(void *, int, unsigned long);
 /* One 0xE4-byte record; its last part has a constructor (Player_ClearAbilities) and a destructor (Traits_Destroy). */
 typedef struct { u8 pad0[0x7C]; u8 unk7C[0x68]; } Rec2ED044;
@@ -153,7 +152,6 @@ void *Roster_FindTeamSlot();
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -173,8 +171,6 @@ struct Outer2ED15C {
 };
 #pragma always_inline reset
 #pragma cplusplus reset
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern u8 *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
@@ -190,7 +186,6 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
@@ -203,11 +198,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 
 extern "C" void fn_1_E5030(void *, s32, s32);
 extern "C" void Screen_AddHelpItem(void *, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *Screen_CreateButtonIcon(void *, s32);
 static inline s32 PageDigits(s32 x) {
     s32 digits = 1;
@@ -219,7 +209,6 @@ static inline s32 PageDigits(s32 x) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 extern void Screen_RunState(void *);
 
@@ -254,8 +243,6 @@ extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 
 #pragma cplusplus reset
 
@@ -415,7 +402,6 @@ extern s8 *gGameState;
 
 #pragma cplusplus reset
 
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma dont_inline off
 
@@ -1347,7 +1333,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_7413C[55] = {
     0, 0, (void *)DisplayStyleMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)DisplayStyleMenu_LoadFiles,

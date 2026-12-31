@@ -1,9 +1,11 @@
 /* Functions from 0x003AE400 to 0x003B31E8 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct Obj3B2E20 {
@@ -49,9 +51,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void Memory_Delete(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 
@@ -60,8 +59,6 @@ extern __declspec(section ".data") u32 gSeasonFeats;
 extern __declspec(section ".data") u32 gModeFormations;
 
 extern __declspec(section ".data") u32 gLeagueManagedTeam;
-
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -309,12 +306,6 @@ typedef struct VObjDel44E4D4 VObjDel44E4D4;
 
 #pragma use_lmw_stmw on
 
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
@@ -391,8 +382,6 @@ class D397EEC { public: virtual ~D397EEC(); };
 
 #pragma optimize_for_size reset
 
-void Memory_Delete(void *);
-
 #define Q ((void *)((u8 *)self + 0x2bb4))
 #define SE() Sound_PlayEffect(Engine_GetSound(), 0x1000)
 
@@ -443,8 +432,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma cplusplus on
 extern "C" {
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 }
 
 #pragma cplusplus reset
@@ -555,11 +542,6 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -684,9 +666,6 @@ extern void *LeagueTeamCards_New(void *, s32);
 typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

@@ -1,5 +1,8 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -40,7 +43,6 @@ static inline void advance115034(S115034 *p) {
 extern void *MotionFiles_Get(void);
 extern u8 lbl_1_data_24B60[];
 extern s32 gModelDetail;
-extern void UpdateTask_Create(void *);
 extern s32 ModelFiles_IsPlayerUniformReady(void *, s32, s32);
 
 u8 *Look_GetCameramanUniform(void);
@@ -192,8 +194,6 @@ static V3_11AA64 s_14E22C_step21 = STEP(fn_1_15165C);
 extern void* MatchLooks_Destroy(void* arg0, int arg1);
 extern void MatchLooks_RunJob(Unk153C98 *arg0);
 extern void fn_1_14E224(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 static Step23D38 s_152B48_steps[30] = {
     STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
     STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM, STEP_ROOM,
@@ -287,7 +287,6 @@ static inline void S115E10_call(S115E10 *p) {
 
 extern __declspec(section ".data") u32 lbl_1_bss_8310;
 
-extern void Memory_Delete(void*);
 typedef struct Link1565BC { void* vt; int pad; struct Link1565BC* prev; struct Link1565BC* next; } Link1565BC;
 typedef struct Obj1565BC { u8 pad[0x40]; Link1565BC sub; } Obj1565BC;
 #pragma cplusplus on
@@ -363,8 +362,6 @@ typedef struct SeqHost151C54 {
 } SeqHost151C54;
 extern "C" s32 MotionFiles_IsPitchingFormReady(void *, s32);
 #pragma cplusplus reset
-extern void* Memory_New(u32);
-extern void* Task_Start(void*, void*, s32);
 
 extern u8 *gMatch;
 extern u8 lbl_1_data_1D95C[];
@@ -599,7 +596,6 @@ static inline u8 *Unk107CD4_Skip4(u8 *x) { return x + 4; }
 #pragma scheduling reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -637,7 +633,6 @@ extern "C" void Memory_Delete(void *);
 #pragma optimize_for_size off
 
 #pragma optimize_for_size reset
-extern void UpdateTask_Destroy(void *, int);
 
 #pragma optimize_for_size reset
 
@@ -856,7 +851,6 @@ extern void MotionFiles_LoadPitchingForm(void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
 
 #pragma scheduling on
 

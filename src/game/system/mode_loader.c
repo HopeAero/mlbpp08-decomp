@@ -1,5 +1,8 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma dont_reuse_strings on   /* every empty name of the step tables is its own object */
 typedef struct ADDA0S { s32 pad0; s32 a[5]; s32 n; } ADDA0S;
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -27,8 +30,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void* Task_Start(void*, void*, s32);
-extern void Task_Kill(void *);
 extern u8 *gGameRoot[4];
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -53,10 +54,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
-extern void UpdateTask_Destroy(void*, int);
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -1714,8 +1711,6 @@ void StepStack_SetStepAt(void *arg0, int arg1, int arg2) {
 
 #pragma cplusplus on
 
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_D208[8] = {
     0, 0, (void *)ModeLoader_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)ModeLoader_Update,
     (void *)fn_1_AC1C0, 0

@@ -1,5 +1,7 @@
 /* Functions from 0x80013324 to 0x800155DC, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 
 typedef struct Unk800144B0 {
     u8 unk_0x0[0x50];
@@ -32,13 +34,9 @@ typedef struct Unk80013E34 {
 } Unk80013E34;
 
 extern void Node_Destroy(void*, s32);
-extern void Memory_Delete(void*);
 
 extern s32 gGraphics;
 
-void UpdateTask_Create(void *);
-void UpdateTask_Destroy(void *, s32);
-void UpdateTask_OnMessage(void *);
 
 extern void *lbl_80146738[];
 void FileList_Update(void *);
@@ -71,7 +69,6 @@ typedef struct Obj80013AE0 {
 } Obj80013AE0;
 
 extern s32 gNode3DCount;
-extern void *Memory_New(u32);
 extern void *Task_Start(void *, s32, s32);
 extern void *memset(void *, int, u32);
 
@@ -147,8 +144,6 @@ typedef struct { u8 b0 : 1; u8 rest : 7; } B13AE0;
 void *FileList_Delete(void *arg0, s32 arg1) {
     s32 Engine_GetFiles(void);
     void FileLoader_Release(s32, s32);
-    void UpdateTask_Destroy(void *, s32);
-    void Memory_Delete(void *);
     extern void *lbl_80146738[];
     u8 *p;
     u32 i;
@@ -594,7 +589,6 @@ void Node3D_SetIgnoreParent(void *arg0, s32 arg1) {
     p->a = arg1;
 }
 
-extern void *Memory_New(u32);
 extern void *Task_Start(void *, s32, s32);
 extern void *memset(void *, int, u32);
 void Node3D_SetMode(void *arg0, s32 arg1) {
@@ -1043,7 +1037,6 @@ extern void Node_Insert(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_80146738[8] = {
     0, 0, (void *)FileList_Delete, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_80013C1C, (void *)FileList_End, 0
 };

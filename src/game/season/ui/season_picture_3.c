@@ -1,5 +1,10 @@
 /* Functions from 0x005EB2E4 to 0x005EBED8 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
@@ -71,21 +76,16 @@ extern void *SeasonPictureLightsHolder_Destroy(void *, int);
 extern void TimedValue_GetCurrentValue(void *);
 void SeasonPictureLightsHolder_InitNull(s32 *arg0);
 void SeasonPictureBandHolder_InitNull(s32 *arg0);
-extern void Node_SetAlphaTree(void *, f32);
 extern void *Picture_AddEmpty(void *);
 extern void *TimedValue_New(void);
 extern void *Node_AddChild(void *);
-extern void Picture_Load(void *, s32, s32);
 
-extern void *Memory_New(u32);
-extern void Memory_Delete(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void SeasonPictureFigure_SetKind(void *);
 u32 SeasonPictureKind_GetFile(s32 arg0);
 u32 SeasonPictureKind_GetFrontPicture(void *arg0, s32 arg1);
 extern void SeasonPictureFigure_Create(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *lbl_1_data_152D60[];
 
 #pragma dont_inline on
@@ -110,10 +110,7 @@ extern void *lbl_1_data_152D60[];
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-extern void UpdateTask_Create(void *);
 
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -196,7 +193,6 @@ struct V5E9BF4 { s32 a[4]; } __attribute__((aligned(16)));
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Memory_Delete();
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -577,14 +573,9 @@ extern "C" void *SeasonPictureLights_New(void *arg0);
 
 #pragma fp_contract off
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
 extern "C" void SeasonPictureLights_SetPlace(void *p, s32 arg1);
 #pragma fp_contract reset

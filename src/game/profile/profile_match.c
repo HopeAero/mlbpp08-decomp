@@ -1,5 +1,8 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
@@ -142,7 +145,6 @@ static inline void S115E10_call(S115E10 *p) {
 
 extern u32 lbl_1_bss_8310;
 
-extern void Memory_Delete(void*);
 #pragma cplusplus on
 class VObjFDA2C { public: virtual void vf08(s32); };
 class VObj11411C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
@@ -188,7 +190,6 @@ struct SeqVecRef {
 #pragma cplusplus reset
 #pragma cplusplus reset
 extern void *ProfileTable_Create(void *);
-extern void *Memory_NewInHeap(s32, s32);
 extern void Picture_Destroy(void*, int);
 extern void Picture_SetAutoPos(void*, s32);
 extern void Picture_SetData(void*, s32);
@@ -494,7 +495,6 @@ static inline u8 *Unk107CD4_Skip4(u8 *x) { return x + 4; }
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -502,7 +502,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-extern "C" void *Memory_NewInHeap(s32, s32);
 
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
@@ -525,7 +524,6 @@ static inline void Start108C78(u8 *p) {
 
 #pragma cplusplus reset
 
-extern "C" void *SurfBuilder_Create(s32);
 extern "C" void *Label_Add(void *, s32, s32);
 #pragma use_lmw_stmw on
 
@@ -1421,9 +1419,6 @@ public:
 };
 struct F1141CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" {
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
 void Picture_SetData(void *, s32);
 void Layout_LoadPoint(F1141CC *, s32, s32);
 void *Label_Add(void *, s32, s32);
@@ -1587,9 +1582,6 @@ s32 Anim_IsOnFrame(void *arg0, f32 arg1) {
 void Anim_CreateMover(void *arg0);
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 const s32 lbl_1_rodata_F430[3][720] = {

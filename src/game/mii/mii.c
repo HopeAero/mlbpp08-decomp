@@ -1,5 +1,9 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 s32 MiiSlot_MakeHead();
 s32 MiiSlot_MakeIcon();
 s32 MiiSlot_ReadInfo();
@@ -17,15 +21,9 @@ u16 RFLGetMiddleDBStoredSize(void *arg0);
 extern void *memset(void *, int, u32);
 extern void *Engine_GetFiles(void);
 void MiiSlot_FreeMemory(u8 *arg0);
-extern void UpdateTask_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_15C90[];
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
-extern void Memory_Delete(void *);
 extern u8 gMem2Heap[32];
-extern void *Heap_Alloc(void *, s32, s32);
-extern void Memory_Free(void *);
 extern void FileLoader_Release(void *, void *);
 
 extern void *lbl_1_data_15CB0[];
@@ -52,7 +50,6 @@ extern void *lbl_1_data_15CB0[];
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void UpdateTask_Destroy(void *, int);
 
 extern void Screen_AttachNode(void *, s32);
 #define I(o) (*(s32 *)(self + (o)))
@@ -64,7 +61,6 @@ extern void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus reset
 
-void UpdateTask_OnMessage(void *, void *);
 
 #pragma dont_inline on
 
@@ -801,7 +797,6 @@ void *MiiHeadModel_Create(void *arg0) {
 }
 
 extern void* Node3D_Destroy(void*, s32);
-extern void Memory_Delete(void*);
 #pragma scheduling 750
 /* Puts away the drawing of a Mii's head. */
 void* MiiHeadModel_Destroy(void* arg0, int arg1) {
@@ -857,14 +852,10 @@ s8 lbl_1_bss_81D5;
 u32 lbl_1_bss_81D8[4];
 u32 lbl_1_bss_81E8[4];
 
-extern void UpdateTask_TryCast();
 extern void Node3D_QueryType();
-extern void Node_SetVisible();
 extern void Node3D_Draw();
 extern void Node3D_Update();
-extern void Node_DrawEntry();
 extern void Screen_AttachNodeAt();
-extern void Node_DrawChildren();
 extern void Node3D_CalcMatrix();
 extern void Node3D_ClearChanged();
 extern void fn_1_DD218();

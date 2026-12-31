@@ -1,5 +1,7 @@
 /* Functions from 0x80051474 to 0x80053924. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "unk8003E330.h"
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
@@ -119,7 +121,6 @@ extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 extern struct { u8 unk0[32]; } gMem2Heap;
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -263,7 +264,6 @@ extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 
 #pragma opt_propagation reset
 
-s32 Memory_New(M2C_UNK);
 M2C_UNK Task_Start(s32, s32, M2C_UNK);
 
 #pragma use_lmw_stmw on
@@ -385,8 +385,6 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 #pragma dont_inline reset
 
 s32 BootScreenTask_Destroy(s32 arg0, int arg1) {
-    void UpdateTask_Destroy(void*, s32);
-    void Memory_Delete(void*);
     if (arg0 != 0) {
         UpdateTask_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -395,7 +393,6 @@ s32 BootScreenTask_Destroy(s32 arg0, int arg1) {
 }
 
 void *BootScreenTask_New(void *arg0) {
-    extern void UpdateTask_Create(void *);
     extern void *lbl_80156378[];
     void *p = (void *)Memory_New(0x40);
     if (p != 0) {
@@ -444,8 +441,6 @@ state_one:
         }
     }
 }
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_80156378[8] = {
     0, 0, (void *)BootScreenTask_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)BootScreenTask_Update, (void *)BootScreenTask_End, 0
 };

@@ -1,5 +1,7 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -49,8 +51,6 @@ extern s32 SeasonPracticeScrollList_GetSelected(u8 *arg0);
 extern s32 *SeasonPracticeBallpark_Destroy(s32 *arg0, s32 arg1);
 extern void SeasonPracticeBallpark_Init(void *arg0);
 extern int SeasonPracticeIconSlide_Destroy(int arg0, int arg1);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_161BF8[26] = {
     0, 0, (void *)SeasonPracticeScrollList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SeasonPracticeScrollList_Update, (void *)SeasonPracticeScrollList_Release,
     (void *)ScrollListBase_ClearCustomSteps, (void *)ScrollList_Relayout, (void *)ScrollListBase_InitClip,
@@ -70,7 +70,6 @@ extern "C" void Math_ClearVec4(void *arg);
 extern void *lbl_1_data_161C74[];
 extern void *SeasonPracticeIconSlide_Create(void *arg0);
 extern void fn_1_6BC870(void *arg0);
-extern void *Memory_New(u32);
 #pragma cplusplus on
 class Obj6BD6D0 {
 };
@@ -83,7 +82,6 @@ extern void SeasonPracticeScrollList_ClearHeaders(void *);
 extern void SeasonPracticeScrollList_AddHeader(void *, int);
 extern void Pane_SetPos(void *, void *);
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 

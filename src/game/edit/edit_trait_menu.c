@@ -1,5 +1,12 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -43,8 +50,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern u8 fn_1_2B5940(void *);
-void Screen_AttachNode(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 extern void *PlayerTable_GetById(u16);
 void *EditSession_Get(void);
 extern void ScreenBase_UpdateDone(void *);
@@ -94,7 +99,6 @@ extern void fn_1_E4D1C(void *);
 extern void *lbl_1_bss_13428;
 extern void *lbl_1_bss_13434;
 extern void *lbl_1_bss_1343C;
-extern void *Memory_New(u32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_Load(void *, s32, u32);
@@ -133,10 +137,7 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(s32, s32);
-extern s16 *Layout_GetPlace(s32, s32);
-extern void Task_Start(void *, void *, s32);
 extern void *lbl_1_data_143678[];
 extern void MenuScreen_Create(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -153,8 +154,6 @@ s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound();
-void Sound_PlayEffect(void *, s32);
 extern __declspec(section ".data") u32 lbl_1_bss_204F0;
 
 extern __declspec(section ".data") u32 gSeasonUserInfo;
@@ -167,7 +166,6 @@ extern __declspec(section ".data") u32 gLifeStats;
 
 extern void fn_1_17308(void *);
 extern void *Scene_GetManager(void);
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -282,7 +280,6 @@ typedef struct Entry4E2724 {
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -342,7 +339,6 @@ extern u8 gCardStates[];
 
 #pragma cplusplus on
 
-extern "C" void *Engine_GetFiles(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -483,7 +479,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 #pragma opt_common_subs reset
 #pragma dont_inline reset
 
-extern void *Engine_GetFiles(void);
 extern void FileLoader_AreLoaded(void *, void *);
 
 #pragma function_align 4
@@ -717,7 +712,6 @@ void Roster_CopySlot(s32 *, const s32 *);
 s32 Input_IsAcceptPressed(s32);
 u16 Roster_GetSlotPlayerId(void *);
 u32 Player_GetVoiceKey(void *);
-s16 *Layout_GetPlace(s32, s32);
 extern void *lbl_1_bss_13428;
 extern void *lbl_1_bss_13434;
 extern void *lbl_1_bss_1343C;
@@ -1568,7 +1562,7 @@ struct D505804 {
     s16 listLeft; s16 listTop; s16 columns; s16 lines;
 };
 extern "C" {
-void Screen_Update(void *); void Sound_PlayEffect(void *, s32);
+void Screen_Update(void *); 
 void *EditSession_Get(void); void Player_Copy(void *, void *); 
 void *Traits_CopyFromPlayer(void *, void *);  
  void *fn_1_E4E08(void *); void PlayerSheet_ShowPlayer(void *, void *);
@@ -1942,7 +1936,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_35900[6] = { 31, 1607, 3025, 515, 0, 0 };
 void *lbl_1_data_143678[56] = {
     0, 0, (void *)EditTraitMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

@@ -1,16 +1,17 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 
-extern void *Memory_NewInHeap(s32, s32);
 
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
 typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
 
-void Screen_AttachNode(void *, s32);
 
 #pragma dont_inline on
 
@@ -32,7 +33,6 @@ void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus reset
 
-extern "C" void *Memory_NewInHeap(s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -77,7 +77,7 @@ extern "C" void *ScreenShade_Add(void *arg0) {
     }
     if (arg0 != 0) {
         Quad_SetDefaultRenderState(p);
-        Screen_AttachNode(p, (s32)arg0);
+        Screen_AttachNode(p, (void *)arg0);
     }
     ((V1B4104 *)p)->vf3C();
     return p;
@@ -170,9 +170,6 @@ void ScreenShade_Update(void *arg0) {
 
 extern void ScreenShade_Destroy(void);
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 extern void Quad_TryCast(void);

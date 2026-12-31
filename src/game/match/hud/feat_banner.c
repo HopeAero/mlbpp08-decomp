@@ -1,5 +1,10 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
@@ -46,9 +51,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -81,11 +83,8 @@ public:
     virtual void vf18(); virtual void vf1C(); virtual void vf20(void *, int);
 };
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
-extern void Memory_Delete(void *);
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
-extern void *Memory_New(u32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -119,18 +118,6 @@ extern void *Memory_New(u32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
-
-#pragma cplusplus on
-extern "C" void Picture_SetData(void *, void *);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -181,11 +168,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
-#pragma cplusplus reset
-
 #pragma fp_contract off
 #pragma opt_common_subs off
 
@@ -216,7 +198,6 @@ extern const u16 lbl_1_rodata_14CF4;
 
 #pragma cplusplus off
 #pragma function_align 4
-void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -240,8 +221,6 @@ extern "C" {
 #pragma opt_common_subs reset
 
 extern void *Label_Add(void *, s32, u16);
-extern void *SurfBuilder_Create(s32);
-extern void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -413,9 +392,6 @@ extern u8 *gMatch;
 
 #pragma use_lmw_stmw reset
 
-void *SurfBuilder_Create(s32);
-void Picture_SetData(void *, void *);
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -423,8 +399,6 @@ void Picture_SetData(void *, void *);
 #pragma cplusplus reset
 #pragma push
 #pragma opt_propagation off
-void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
 extern u8 *gMatch;
 #pragma cplusplus on
 class VA0DC4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
@@ -719,7 +693,6 @@ struct Screen_A73FC {
 };
 extern "C" {
 void Match_PickAllStarMvp(void);
-void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 void FeatBanner_WriteSentence(void *, u32, s32);
 }
 /* 0 or 1; any other number counts as 0 */
@@ -1224,7 +1197,6 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
 #pragma dont_inline reset
 
 extern "C" void *Screen_CreatePanel(void *, s32);
-extern "C" void *SurfBuilder_Create(s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *Label_Add(void *, s32, u16);
 extern "C" void Text_SetLineSpacing(void *, s32);
@@ -1242,7 +1214,7 @@ void FeatBanner_Build(void *arg0) {
     *(void **)(p + 0xDC) = obj;
     ((VCallObjA3C48 *)obj)->vf10(0);
     *(void **)(p + 0xE0) = SurfBuilder_Create(0x40);
-    Screen_AttachNode(p + 0xF0, (s32)p);
+    Screen_AttachNode(p + 0xF0, (void *)p);
     Pane_SetRoot(p + 0xF0, 0);
     ((VCallObjA3C48 *)(p + 0xF0))->vf10(0);
     q = p;
@@ -1281,9 +1253,6 @@ typedef struct { s32 kind; u16 *text; } A8AB8_Part;
 typedef struct { A8AB8_Part part[6]; } A8AB8_Sentence;
 extern A8AB8_Sentence lbl_1_data_BB18[];
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

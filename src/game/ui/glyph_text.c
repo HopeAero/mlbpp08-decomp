@@ -1,6 +1,8 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #pragma ipa file
 #include "common.h"
+#include "game/screen.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -37,8 +39,6 @@ struct Obj4E3F3C {
 #pragma cplusplus reset
 extern void *lbl_1_data_1417C0[];
 extern void *lbl_1_data_1417CC[];
-extern void Memory_DeleteArray(void *);
-extern void *Memory_NewArray(u32);
 typedef struct {
     u8 *cont;
     u32 idx;
@@ -65,8 +65,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
     return *(u16 *)(node + 0xC + off * 2);
 }
-void Screen_AttachNode(void *, void *);
-extern void *Memory_NewInHeap(s32, s32);
 typedef struct Ent4E5558 { u8 a : 5; u8 b : 3; } Ent4E5558;
 typedef struct Unk4E5558 {
     u8 pad0[0x78];
@@ -79,7 +77,6 @@ typedef struct Unk4E5558 {
 #pragma cplusplus on
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_Load(void *, s32, u32);
@@ -118,7 +115,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void Memory_Delete(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -137,7 +133,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -245,7 +240,6 @@ typedef struct Entry4E2724 {
 #pragma opt_loop_invariants off
 typedef struct V4E2A48 { f32 x, y, z, w; V4E2A48() {} V4E2A48(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } } __attribute__((aligned(16))) V4E2A48;
 extern "C" {
-extern void *Memory_New(u32);
 static inline u8 G4E2A48(u8 *p) { return p[0x57]; }
 }
 
@@ -340,7 +334,6 @@ extern "C" GlyphText *GlyphText_Create(GlyphText *self) {
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 extern "C" Obj4E4030 *GlyphText_DestroyList(Obj4E4030 *arg0, s32 arg1) {
     if (arg0 != 0) {
         if (arg0 != 0) {

@@ -1,5 +1,10 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma dont_reuse_strings on
 void MatchState_ReleaseClubData(void);
 void MatchState_RequestBallpark(void);
@@ -45,7 +50,6 @@ void MatchState_EnterPreparation();
 void MatchState_EnterInjury();
 void MatchState_EnterReplay();
 s32 Scene_IsMatchBack(u8 *arg0);
-extern void Sound_FadeOutMusic(void *, s32);
 #pragma cplusplus on
 struct Pm31F530 { };
 typedef int (Pm31F530::*Pmf31F530)();
@@ -124,11 +128,8 @@ void SeasonMatchState_SetStep(s32 *, s32);
 void SeasonMatchState_SetLevelStep(s32 *, s32, s32);
 void Uniform_BuildForMatch(void);
 void MatchState_SetBallparkTime(void);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void LoadingSign_Show(s32);
 extern void Fade_SetOpacity(f32);
-extern void *Engine_GetRootNode(void);
 extern void *fn_1_506554(s32, void *, void *, s32);
 extern const s32 lbl_1_rodata_25F90[];
 void MatchState_SetPhase(void *, s32);
@@ -187,7 +188,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -222,15 +222,9 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
 
 void *Scene_GetManager(void);
 
-extern void Memory_Delete(void *);
-
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -238,21 +232,10 @@ void *Task_Start(void *, void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void Task_Kill(void *);
-
-#pragma cplusplus reset
 
 static inline s32 Digits2E15DC(s32 x) {
     return (x / 10 >= 1) + 1;
 }
-
-#pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma optimize_for_size on
@@ -294,8 +277,6 @@ extern "C" void *Engine_GetSound(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Sound_PlayEffect(void *, s32);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -314,7 +295,6 @@ extern void Sound_PlayEffect(void *, s32);
 
 void* MatchState_GetCutIns(void);
 
-void Task_Kill(void *);
 extern s8 *gGameState;
 
 #pragma use_lmw_stmw on
@@ -412,9 +392,6 @@ s32 Fade_IsRunning(void);
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 void MatchState_Update(void *);
 
 void MatchState_Release(void *);
@@ -476,13 +453,6 @@ s32 MatchLooks_IsAllDone(void);
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
-#pragma cplusplus on
-extern "C" void *Memory_New(u32);
-extern "C" void Task_Kill(void *);
-extern "C" void *Task_Start(void *, void *, s32);
-
-#pragma cplusplus reset
 
 void MatchState_ReleaseStadium(void *);
 void MatchState_ReleaseCommentary(void *);
@@ -668,8 +638,6 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 
 #pragma cplusplus on
 extern "C" {
-void *Memory_New(u32);
-void Task_Kill(void *);
 }
 
 extern "C" {
@@ -699,8 +667,6 @@ extern void fn_1_304370(void);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
-extern void Sound_PlayMusic(void *, s32, s32);
 
 void MatchState_ReleaseClubData();
 
@@ -942,8 +908,6 @@ s32 SeasonMatchState_IsInnerOver(void *arg0, s32 arg1);
 void SeasonMatchState_NextStep(void *arg0);
 
 extern void fn_1_2F0CA4(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 s32 lbl_1_data_123AAC[1] = { 0 };
 s32 lbl_1_data_123AB0[1] = { 0 };
 s32 lbl_1_data_123AB4[1] = { 0 };
@@ -1646,8 +1610,6 @@ Pmf12 lbl_1_data_124100 = { 0, -1, (void (*)())fn_1_308578 };
 void SeasonMatchState_RunQuickPlayLoad(void *self) {
     u8 *arg0 = (u8 *)self;
     extern void QuickPlayScreen_StartBuilding(void *);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayMusic(void *, s32, s32);
     if (lbl_1_bss_11FAF == 0) {
         lbl_1_data_1240B8[0].v = lbl_1_data_1240E8;
         lbl_1_data_1240B8[1].v = lbl_1_data_1240F4;

@@ -1,5 +1,10 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
@@ -15,10 +20,6 @@
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern s32 Match_IsHomeRunMode(void);
 #pragma cplusplus on
 struct V8B250Obj {
@@ -56,22 +57,14 @@ public:
 };
 extern "C" void FormIcon_SetPicture(void *, u8);
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void PositionBadge_SetPosition(void *, void *);
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
-extern void *Memory_New(u32);
 void *SkillStrip_Create(void *);
 void SkillStrip_Build(void *, void *);
-void Picture_Create(void *);
-extern void UpdateTask_Destroy(void*, int);
 void PitchChart_AttachTo(void *, void *);
-extern void *UpdateTask_Create(void *);
 extern void StepState_Set(void *, s32);
 extern void SlideGroup_Reset(void *);
 extern void SlideGroup_Add(void *, void *);
@@ -119,18 +112,7 @@ extern void *Match_GetRules(void);
 #pragma cplusplus reset
 
 extern s32 Match_IsHomeRunMode(void);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
-
-#pragma cplusplus on
-extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
-
-#pragma cplusplus reset
 
 void *BatterPanel_Create(void *, void *, void *);
 void BatterPanel_Build(void *);
@@ -704,10 +686,10 @@ extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void BatterPanel_Build(void *arg0) {
     Board_8AD48 *self = (Board_8AD48 *)arg0;
     s16 *pos;
-    Screen_AttachNode(&self->all, (s32)self->parent);
+    Screen_AttachNode(&self->all, (void *)self->parent);
 
     /* the record */
-    Screen_AttachNode(&self->recordNode, (s32)&self->all);
+    Screen_AttachNode(&self->recordNode, (void *)&self->all);
     Pane_SetRoot(&self->recordNode, 0);
     if (MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
         if (gAtBat[0x375D8] == 1) {
@@ -747,7 +729,7 @@ extern "C" void BatterPanel_Build(void *arg0) {
         SurfBuilder_AddGroup(self->recordTexture, 0x78, 0x400096B4);
         SurfBuilder_AddGroup(self->recordTexture, 0x78, 0x400097B8);
     }
-    Screen_AttachNode(&self->recordBack, (s32)&self->recordNode);
+    Screen_AttachNode(&self->recordBack, (void *)&self->recordNode);
     Picture_SetData(&self->recordBack, SurfBuilder_Build(self->recordTexture, 1));
     Pane_SetRoot(&self->recordBack, 0);
     self->average = (Part_8AD48 *)NumberText_Create(&self->recordNode, 2, 5);
@@ -777,7 +759,7 @@ extern "C" void BatterPanel_Build(void *arg0) {
     }
 
     /* the name */
-    Screen_AttachNode(&self->nameNode, (s32)&self->all);
+    Screen_AttachNode(&self->nameNode, (void *)&self->all);
     Pane_SetRoot(&self->nameNode, 0);
     if (MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
         if (gAtBat[0x375D8] == 1) {
@@ -815,7 +797,7 @@ extern "C" void BatterPanel_Build(void *arg0) {
     } else {
         SurfBuilder_AddGroup(self->nameTexture, 0x78, 0x40008E7C);
     }
-    Screen_AttachNode(&self->nameBack, (s32)&self->nameNode);
+    Screen_AttachNode(&self->nameBack, (void *)&self->nameNode);
     Pane_SetRoot(&self->nameBack, 0);
     Picture_SetData(&self->nameBack, SurfBuilder_Build(self->nameTexture, 1));
     self->order = (Part_8AD48 *)NumberText_Create(&self->nameNode, 6, 1);
@@ -843,7 +825,7 @@ extern "C" void BatterPanel_Build(void *arg0) {
     }
 
     /* the arrow */
-    Screen_AttachNode(&self->arrow, (s32)self->parent);
+    Screen_AttachNode(&self->arrow, (void *)self->parent);
     Picture_SetAutoPos(&self->arrow, 0);
     ((Part_8AD48 *)&self->arrow)->show(0);
     pos = Layout_GetPlace(0x78, 0x400065DC);
@@ -883,12 +865,9 @@ struct Player_8CBC8 {
     u8 skills[8];               /* 0x42: 0x8D and 0xFF = no more */
     u8 skill(s32 n) const { return skills[n]; }
 };
-extern "C" s16 *Layout_GetPlace(s32, s32);
 #define SHOWN_8CBC8 (*(Player_8CBC8 **)(gAtBat + 0x37C64))
 #define INMATCH_8CBC8 (*(Player_8CBC8 **)(gMatch + 0x19F18))
 extern "C" void UpdateTask_End_4B1C(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
 #undef SHOWN_8CBC8
 #undef INMATCH_8CBC8
@@ -897,9 +876,6 @@ extern "C" void UpdateTask_OnMessage(void);
 
 void *SkillStrip_Create(void *);
 void SkillStrip_Build(void *, void *);
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-#pragma cplusplus reset
 
 #pragma cplusplus on
 /* hangs the strip from its parent and loads its image */

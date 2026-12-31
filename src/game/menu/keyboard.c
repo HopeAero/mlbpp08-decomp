@@ -1,8 +1,14 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-
-extern void Picture_Create(void *);
 
 typedef struct { s32 v[9]; } TblC594;
 extern TblC594 lbl_1_rodata_C594;
@@ -20,10 +26,7 @@ s32 fn_1_CD310(void *arg0);
 void League_GetNextMatch(int a, int b);
 
 extern void *memset(void *, int, u32);
-extern void Screen_AttachNode(void *, s32);
-extern void* Memory_New(u32);
 extern unsigned char *fn_1_C4074(void);
-extern void* Task_Start(void*, void*, s32);
 
 extern u8 *gMatch;
 extern void *League_GetFirstTeam(void);
@@ -40,15 +43,6 @@ extern s32 Arrange_BuildWorkTeam(s32, u8, u8, u8, void *);
 extern void TeamWordmark_ShowArrangeTeam(void *, s32, s32, s32);
 extern void TeamWordmark_SetTeam(void *, s32);
 
-extern void Picture_Create(void *);
-#pragma cplusplus on
-extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
-extern void Picture_SetData(void *, void *);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
 #pragma cplusplus on
 struct UnkC7CB0Cls {
     virtual void vf08();
@@ -104,14 +98,11 @@ extern void Keyboard_Build(void *);
 struct DtorC9A9C {
     virtual void vf08(s32);
 };
-extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 #pragma scheduling off
 
 #pragma scheduling reset
-extern void Picture_Destroy(void *, s32);
 extern void Screen_ForgetChild(void *, void *);
 #pragma cplusplus on
 extern "C" void fn_1_E4D1C(void *);
@@ -295,7 +286,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) VecCAB48;
 #pragma function_align 4
 #pragma cplusplus on
 extern "C" void *lbl_1_data_14154[];
-extern "C" void Picture_Create(void *);
 extern "C" s32 fn_1_CC6C0(s32 arg0);
 struct ListCAFB0 {
     s32 count, pages, unk8, unkC;
@@ -474,7 +464,7 @@ void Keyboard_Build(void *arg) {
         SurfBuilder_AddGroup(*(void **)(self + 0x1CC), 0x203, 0x40002AD8);
         SurfBuilder_AddGroup(*(void **)(self + 0x1CC), 0x203, 0x4000280C);
     }
-    Screen_AttachNode(self + 0x1E0, (s32)self);
+    Screen_AttachNode(self + 0x1E0, (void *)self);
     Pane_SetRoot(self + 0x1E0, 0);
     Picture_SetData(self + 0x1E0, SurfBuilder_Build(*(void **)(self + 0x1CC), 1));
     for (i = 0; i < CountCB3C4(self); i++) {
@@ -1074,14 +1064,9 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void Task_QueryType(void);
 extern const u8 lbl_1_rodata_C000[28];
 extern const u8 lbl_1_rodata_C01C[28];
 extern const u8 lbl_1_rodata_C038[28];
@@ -1973,9 +1958,7 @@ u16 fn_1_CD9CC(u8* arg0, u32 arg1) {
     return 0;
 }
 
-extern void *Engine_GetFiles(void);
 extern void FileLoader_Release(void *, s32);
-extern void Task_Destroy(void *, s32);
 extern void *lbl_1_data_143F8[];
 extern void *lbl_1_bss_8180[];
 
@@ -2009,9 +1992,7 @@ void* ClubData_Get(void) { return lbl_1_bss_8180[0]; }
 
 /* Makes the table with data of each club, still without its file. */
 void* ClubData_New(void* arg0) {
-    extern void* Memory_New(u32);
     extern void Task_Init(void*);
-    extern void* Task_Start(void*, void*, s32);
     extern void* lbl_1_data_143F8[];
     void* p;
     if (lbl_1_bss_8180[0] == 0) {
@@ -2029,7 +2010,6 @@ void* ClubData_New(void* arg0) {
 
 /* Asks for the end of the table with data of each club. */
 void ClubData_Release(void) {
-    extern void Task_Kill(void*);
     if (lbl_1_bss_8180[0] != 0) {
         Task_Kill(lbl_1_bss_8180[0]);
         lbl_1_bss_8180[0] = 0;

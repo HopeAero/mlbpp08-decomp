@@ -1,5 +1,13 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
@@ -8,14 +16,12 @@ extern s32 Input_IsDownPressed(s32);
 extern u32 Node_IsVisible(void *);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
-extern void Memory_Delete(void *);
 extern void MenuScreen_Destroy(void *, s32);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 extern void *HomeRunRecordMenu_Create(void *);
 
-extern void Screen_AttachNode(void *, s32);
 
 extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
@@ -39,8 +45,6 @@ static inline s32 fn_1_368984_check(void) {
     }
     return 1;
 }
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 struct VObj3858A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 static inline void releaseState3797F0(void *state) {
@@ -55,8 +59,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Task_Start(void *, void *, s32);
 extern void MenuScreen_Build(void *);
 extern void Screen_SetState(void *, s32);
 s32 HomeRunRecordMenu_ChangeRankingOrder(u8 *arg0);
@@ -79,11 +81,9 @@ extern void MenuScreen_Init(void *);
 
 #pragma use_lmw_stmw reset
 
-extern s16 *Layout_GetPlace(s32 layout, s32 item);
 extern void StretchFrame_SetPos(void *obj, f32 x, f32 y);
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" s16 *Layout_GetPlace(s32 layout, s32 item);
 extern "C" void StretchFrame_SetPos(void *obj, f32 x, f32 y);
 
 #pragma fp_contract reset
@@ -101,7 +101,6 @@ extern "C" void StretchFrame_SetPos(void *obj, f32 x, f32 y);
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 /* Creates the screen of the records of Home Run mode. */
 void *HomeRunRecordMenu_New(void *arg0) {
@@ -291,14 +290,6 @@ Player_3335B4 *HomeRunMode_GetClubPointsRow(s32);
 u8 *HomeRunMode_GetPlayerData(void);
 s32 HomeRunMode_GetTeamPicture(s32);
 void Pane_SetRect(void *, void *);
-void Picture_SetAutoPos(void *, s32);
-s32 Picture_IsAutoPos(void *);
-void Picture_Load(void *, s32, s32);
-void Picture_SetData(void *, void *);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
 void *Screen_GetLayer(void *, s32);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 void NumberText_SetAlign(void *, s32);
@@ -326,8 +317,6 @@ void HomeRunRecordMenu_BuildParts(Scene_3335B4 *);
 void HomeRunRecordMenu_MarkOwnRow(Scene_3335B4 *, u8);
 void __construct_array(void *, void *, void *, s32, s32);
 void MenuScreen_Create(void *);
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
 extern void *lbl_1_data_1260B8[];
 }
 /* Starts the screen of the records. */
@@ -689,7 +678,6 @@ done:
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern void StretchFrame_SetPos(void *, f32, f32);
-extern s16 *Layout_GetPlace(s32, s32);
 /* Moves the cursor over the four lists of records. */
 s32 HomeRunRecordMenu_MoveCursor(u8 *arg0) {
     u8 moved = 0;
@@ -1544,7 +1532,7 @@ extern "C" void HomeRunRecordMenu_BuildRanking(Scene_3335B4 *self) {
         for (u32 k = 5; k <= 9; k++) {
             SurfBuilder_AddFromFile(self->batterImages[i], images_3335B4[k].layout, images_3335B4[k].item);
         }
-        Screen_AttachNode(&self->batterRows[i], (s32)Screen_GetLayer(self, 9));
+        Screen_AttachNode(&self->batterRows[i], (void *)Screen_GetLayer(self, 9));
         Picture_SetData(&self->batterRows[i], SurfBuilder_Build(self->batterImages[i], 1));
         self->batterRows[i].SetVisible(1);
         if (i >= 4) {
@@ -1580,7 +1568,7 @@ extern "C" void HomeRunRecordMenu_BuildRanking(Scene_3335B4 *self) {
         NumberText_SetValue(self->batterRanks[i], rank, 1, 0);
         place = Layout_GetPlace(batterRankPlace_3335B4.layout, batterRankPlace_3335B4.item);
         Pane_SetPosXY(self->batterRanks[i], place[0], place[1]);
-        Screen_AttachNode(&self->batterSuffixes[i], (s32)&self->batterRows[i]);
+        Screen_AttachNode(&self->batterSuffixes[i], (void *)&self->batterRows[i]);
         Pane_SetRoot(&self->batterSuffixes[i], 0);
         if (rank < 4) {
             Picture_Load(&self->batterSuffixes[i], 0x340, suffixes_3335B4[rank - 1]);
@@ -1627,7 +1615,7 @@ extern "C" void HomeRunRecordMenu_BuildRanking(Scene_3335B4 *self) {
         Pane_SetPosXY(self->batterIcons[i], place[0], place[1]);
         Picture_Load(&self->batterTeams[i], 0x340, HomeRunMode_GetTeamPicture(HomeRunMode_GetRankingEntry(i)->team));
         Pane_SetRoot(&self->batterTeams[i], 0);
-        Screen_AttachNode(&self->batterTeams[i], (s32)&self->batterRows[i]);
+        Screen_AttachNode(&self->batterTeams[i], (void *)&self->batterRows[i]);
         place = Layout_GetPlace(batterTeamPlace_3335B4.layout, batterTeamPlace_3335B4.item);
         Pane_SetPosXY(&self->batterTeams[i], place[0], place[1]);
     }
@@ -1635,11 +1623,11 @@ extern "C" void HomeRunRecordMenu_BuildRanking(Scene_3335B4 *self) {
     for (s32 k = 11; k <= 15; k++) {
         SurfBuilder_AddFromFile(self->markImages[0], images_3335B4[k].layout, images_3335B4[k].item);
     }
-    Screen_AttachNode(&self->marks[0], (s32)Screen_GetLayer(self, 13));
+    Screen_AttachNode(&self->marks[0], (void *)Screen_GetLayer(self, 13));
     Picture_SetData(&self->marks[0], SurfBuilder_Build(self->markImages[0], 1));
     Pane_SetRoot(&self->marks[0], 0);
     self->marks[0].SetVisible(0);
-    Screen_AttachNode(&self->batterPane, (s32)Screen_GetLayer(self, 9));
+    Screen_AttachNode(&self->batterPane, (void *)Screen_GetLayer(self, 9));
     self->batterPaneImage = (Widget_3335B4 *)SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->batterPaneImage, 0x342, 0x40000300);
     SurfBuilder_AddGroup(self->batterPaneImage, 0x342, 0x40031054);
@@ -1683,7 +1671,7 @@ extern "C" void HomeRunRecordMenu_BuildClubs(Scene_3335B4 *self) {
         for (u32 k = 5; k <= 7; k++) {
             SurfBuilder_AddFromFile(self->playerImages[i], images_3335B4[k].layout, images_3335B4[k].item);
         }
-        Screen_AttachNode(&self->playerRows[i], (s32)Screen_GetLayer(self, 9));
+        Screen_AttachNode(&self->playerRows[i], (void *)Screen_GetLayer(self, 9));
         Picture_SetData(&self->playerRows[i], SurfBuilder_Build(self->playerImages[i], 1));
         self->playerRows[i].SetVisible(1);
         place = Layout_GetPlace(playerRowPlaces_3335B4[0].layout, playerRowPlaces_3335B4[0].item);
@@ -1693,7 +1681,7 @@ extern "C" void HomeRunRecordMenu_BuildClubs(Scene_3335B4 *self) {
         /* the game takes the team from the list of batters */
         Picture_Load(&self->playerTeams[i], 0x340, HomeRunMode_GetTeamPicture(HomeRunMode_GetRankingEntry(i)->team));
         Pane_SetRoot(&self->playerTeams[i], 0);
-        Screen_AttachNode(&self->playerTeams[i], (s32)&self->playerRows[i]);
+        Screen_AttachNode(&self->playerTeams[i], (void *)&self->playerRows[i]);
         place = Layout_GetPlace(playerTeamPlace_3335B4.layout, playerTeamPlace_3335B4.item);
         Pane_SetPosXY(&self->playerTeams[i], place[0], place[1]);
         self->playerNumbers[i] = (Widget_3335B4 *)NumberText_CreateWithStyle(&self->playerRows[i], &style, 3);
@@ -1727,11 +1715,11 @@ extern "C" void HomeRunRecordMenu_BuildClubs(Scene_3335B4 *self) {
     for (u8 k = 0; k < 3; k++) {
         SurfBuilder_AddFromFile(self->markImages[1], 0x340, markItems[k]);
     }
-    Screen_AttachNode(&self->marks[1], (s32)Screen_GetLayer(self, 13));
+    Screen_AttachNode(&self->marks[1], (void *)Screen_GetLayer(self, 13));
     Picture_SetData(&self->marks[1], SurfBuilder_Build(self->markImages[1], 1));
     Pane_SetRoot(&self->marks[1], 0);
     self->marks[1].SetVisible(0);
-    Screen_AttachNode(&self->playerPane, (s32)Screen_GetLayer(self, 9));
+    Screen_AttachNode(&self->playerPane, (void *)Screen_GetLayer(self, 9));
     self->playerPaneImage = (Widget_3335B4 *)SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->playerPaneImage, 0x342, 0x40030C44);
     SurfBuilder_AddGroup(self->playerPaneImage, 0x342, 0x40041500);
@@ -1861,7 +1849,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_1260B8[56] = {
     0, 0, (void *)HomeRunRecordMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady,

@@ -1,5 +1,13 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
@@ -94,8 +102,6 @@ typedef struct V2A0248 { void **vt; } V2A0248;
 extern s32 ListCursor_GetFirstRow(void *);
 extern s32 PlayerPlate_GetHeight(void);
 extern u8 *gMiniMatch;
-extern void Memory_Free(void *);
-extern void *Heap_Alloc(void *, s32, s32);
 extern u8 gMem1Heap[];
 void *memset(void *, int, unsigned long);
 /* Work area of this module: freed, reallocated and cleared section by section. */
@@ -144,12 +150,7 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayMusic(void *, s32, s32);
 extern void fn_1_E4D1C(void *);
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Task_Start(void *, void *, s32);
-extern void Memory_Delete(void *);
 extern void MenuScreen_Destroy(void *, int);
 extern s32 ListCursor_GetIndex(void *);
 extern s32 ListCursor_GetCount(void *);
@@ -185,8 +186,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
 }
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -259,10 +258,7 @@ extern void *Math_SetRect(void *, f32, f32, f32, f32);
 #pragma function_align reset
 
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
-#pragma cplusplus reset
 #pragma opt_optimizecontrolflow off
 typedef struct V28295C { f32 x, y, z, w; } __attribute__((aligned(16))) V28295C;
 
@@ -279,8 +275,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -462,7 +456,6 @@ extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" s32 PlayerPlate_GetWidth(void);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void *PlayerPlate_New(void *, s32);
@@ -484,10 +477,6 @@ extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_GetNode(void *);
 extern "C" void PlayerCard_SetPos(void *, f32, f32);
 extern "C" void PlayerCard_SetSide(void *, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void *FormIcon_New(void *, void *);
 extern "C" void FormIcon_SetForm(void *, u8);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
@@ -509,8 +498,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void ListCursor_MoveRight(void *);
 extern "C" void ListCursor_MoveLeft(void *);
 extern "C" void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
@@ -527,11 +514,9 @@ extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" {
 extern u8 lbl_1_data_6E970[];
 extern u8 lbl_1_data_6E970[];
-void *Picture_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void MenuScreen_Create(void *);
 void ListCursor_Create(void *);
-void *Picture_Destroy(void *, s32);
 void *Player_Create(void *);
 void *Player_Destroy(void *, s32);
 void Player_Copy(void *, s32);
@@ -971,7 +956,6 @@ extern void *lbl_1_data_6EA74[];
 /* Cleans up the pitching practice selection screen and all of its UI parts. */
 extern "C" void *PracticePitchingMenu_Destroy(void *arg0, s32 arg1) {
     extern void __destroy_arr(void *, void *, s32, s32);
-    extern void *Picture_Destroy(void *, s32);
     extern void ListCursor_Destroy(void *, s32);
     extern void SlideGroup_Destroy(void *, s32);
     u8 *self = (u8 *)arg0;
@@ -1085,8 +1069,6 @@ s32 Input_IsCancelPressed(s32);
 s32 Input_IsDataPressed(s32);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void PracticePitchingMenu_StartGridScroll(void *, f32);
 void PracticePitchingMenu_UpdatePlayerCard(void *);
 void PracticePitchingMenu_UpdateScrollBar(void *);
@@ -1269,20 +1251,14 @@ extern "C" {
 void Screen_AddTitle(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(void *, s32);
-s16 *Layout_GetPlace(s32, s32);
 s32 Match_GetTeam(s32);
 void *TeamCell_Create(void *, s32, s32);
 s32 Team_IsArrange(s32);
 s32 Arrange_GetTeam(s32);
-void Screen_AttachNode(void *, void *);
 void Screen_AddHelpItem(void *, s32);
 s32 PlayerPlate_GetWidth(void);
 s32 PlayerPlate_GetHeight(void);
 void *PlayerPlate_New(void *, s32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 s32 ListCursor_CountRows(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
@@ -1702,7 +1678,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 u32 cardPos29F474[4] = { 0x40099d7c, 0x40099d80, 0x40099d84, 0x40099d88 };
 u32 styleTexture29F474[5] = { 0x40044e18, 0x40044e60, 0x40044ea8, 0x40044ef0, 0x40044f38 };
 void *lbl_1_data_6EA74[55] = {

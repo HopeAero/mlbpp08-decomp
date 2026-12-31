@@ -1,5 +1,9 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
@@ -8,7 +12,6 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void *Memory_New(u32);
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16S;
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 /* list screen refreshed by TradeReportList_DrawVisibleRows: eleven visible rows over up to 30 entries */
@@ -26,7 +29,6 @@ struct Unk5C2F8C {
 #pragma cplusplus reset
 extern void Pane_SetPos();
 extern void *Picture_AddEmpty(void);
-extern void Screen_AttachNode(void *, void *);
 extern void NumberTextHolder_Init(void *, s32);
 extern void NumberTextHolder_Destroy(void *, s32);
 extern void *PlaceNumberHolder_Destroy(void *, s32);
@@ -91,7 +93,6 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-extern void Memory_Delete(void *);
 
 extern void NodeHolder_Init(void *, s32);
 extern void PictureHolder_Init(void *, s32);
@@ -386,7 +387,6 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma cplusplus on
 
-extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma cplusplus reset
 
@@ -717,9 +717,6 @@ static inline void VCls5B9_del(void *o) { ((VCls5B9 *)o)->vf08(1); }
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_150098[34] = {

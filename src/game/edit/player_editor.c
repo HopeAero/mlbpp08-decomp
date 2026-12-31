@@ -1,5 +1,12 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -36,8 +43,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern void *memset(void *, int, u32);
-void Screen_AttachNode(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 extern void *PlayerTable_GetById(u16);
 extern void Player_Unpack(void *, void *);
 void *EditSession_Get(void);
@@ -77,7 +82,6 @@ extern void Screen_SetState(void *, s32);
 extern int MenuScreen_Init(void *);
 extern void fn_1_10C98(void *, s32);
 extern void fn_1_E4D1C(void *);
-extern void *Memory_New(u32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_Load(void *, s32, u32);
@@ -116,13 +120,10 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void Memory_Delete(void *);
 extern void SlideGroup_Create(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern void SlideGroup_Reset(void *);
 extern void SlideGroup_Destroy(void *, s32);
-extern s16 *Layout_GetPlace(s32, s32);
-extern void Task_Start(void *, void *, s32);
 void **EditNameMenu_Create(void **);
 #pragma cplusplus on
 class V4FDA24 {
@@ -136,8 +137,6 @@ extern void *PlayerEditor_Create(void *);
 extern u32 ShopItem_GetPitchingForm(void *);
 extern void MenuScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void *Player_Create(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -153,8 +152,6 @@ s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound();
-void Sound_PlayEffect(void *, s32);
 extern __declspec(section ".data") u32 lbl_1_bss_204F0;
 
 extern __declspec(section ".data") u32 gSeasonUserInfo;
@@ -167,7 +164,6 @@ extern __declspec(section ".data") u32 gLifeStats;
 
 extern void fn_1_17308(void *);
 extern void *Scene_GetManager(void);
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -293,7 +289,6 @@ typedef struct Entry4E2724 {
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -354,7 +349,6 @@ extern u8 gCardStates[];
 
 #pragma cplusplus on
 
-extern "C" void *Engine_GetFiles(void);
 extern "C" void *memcpy(void *, const void *, unsigned long);
 #pragma dont_inline on
 
@@ -391,7 +385,6 @@ static inline u8 *fn_1_4E9894_at(s32 x, s32 y) {
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-extern "C" void Picture_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -498,7 +491,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 #pragma opt_common_subs reset
 #pragma dont_inline reset
 
-extern void *Engine_GetFiles(void);
 extern void FileLoader_AreLoaded(void *, void *);
 
 #pragma function_align 4
@@ -589,7 +581,6 @@ extern void *lbl_1_data_142F8C[];
 extern void LookPreview_Create(void *);
 u8 EditSession_IsEdited(void *);
 void fn_1_779F4(void *, s32);
-void Picture_Destroy(void *, s32);
 /* Prepares the player editor and marks the player as edited if he differs from the original. */
 void *PlayerEditor_Create(void *arg0) {
     u8 *self = arg0;
@@ -1736,7 +1727,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_142F8C[55] = {
     0, 0, (void *)PlayerEditor_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)PlayerEditor_AreFilesReady, (void *)PlayerEditor_LoadFiles,

@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 extern s32 Season_GetUserTeam(void);
@@ -8,7 +9,6 @@ struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 s32 Season_GetUserTeam(void);
 

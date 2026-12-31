@@ -1,5 +1,10 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
@@ -46,11 +51,8 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void *lbl_1_data_C31C[];
 extern void DemoOverlay_Build(void *);
-extern void* Task_Start(void*, void*, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -77,13 +79,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_AttachNode(void *, s32);
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
 void Screen_InsertNode(void *, void *, s32);
-extern void UpdateTask_Destroy(void*, int);
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -119,7 +115,6 @@ extern void *UpdateTask_Create(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern s16 *Layout_GetPlace(s32, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -289,7 +284,6 @@ static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 #pragma push
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class V9BFB4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); };
 static inline void V10_9BFB4(void *o, int a) { ((V9BFB4 *)o)->v10(a); }
@@ -364,7 +358,6 @@ extern "C" {
 #pragma cplusplus reset
 #pragma push
 #pragma opt_propagation off
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class VA0DC4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
 static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
@@ -555,22 +548,22 @@ void DemoOverlay_Build(void *arg0) {
     A9074_Panel *self = (A9074_Panel *)arg0;
     s16 *place;
     Screen_InsertNode(&self->root, GameRoot_GetFrontLayer(), -1);
-    Screen_AttachNode(&self->first, (s32)&self->root);
+    Screen_AttachNode(&self->first, (void *)&self->root);
     Picture_Load(&self->first, 0x665, s_image1_A9074);
     place = Layout_GetPlace(0x665, s_place1_A9074);
     Pane_SetX(&self->first, place[0]);
     Pane_SetY(&self->first, place[1]);
-    Screen_AttachNode(&self->second, (s32)&self->root);
+    Screen_AttachNode(&self->second, (void *)&self->root);
     Picture_Load(&self->second, 0x665, s_image2_A9074);
     place = Layout_GetPlace(0x665, s_place2_A9074);
     Pane_SetX(&self->second, place[0]);
     Pane_SetY(&self->second, place[1]);
-    Screen_AttachNode(&self->third, (s32)&self->root);
+    Screen_AttachNode(&self->third, (void *)&self->root);
     Picture_Load(&self->third, 0x78, 0x400D7C50);
     place = Layout_GetPlace(0x665, s_place3_A9074);
     Pane_SetX(&self->third, place[0]);
     Pane_SetY(&self->third, place[1]);
-    Screen_AttachNode(&self->caption, (s32)&self->third);
+    Screen_AttachNode(&self->caption, (void *)&self->third);
     Pane_SetRoot(&self->caption, 0);
     Picture_Load(&self->caption, 0x1F, 0x400A8A94);
     place = Layout_GetPlace(0x78, 0x400D7BA0);
@@ -580,8 +573,6 @@ void DemoOverlay_Build(void *arg0) {
 
 #pragma use_lmw_stmw on
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_C31C[7] = {
     0, 0, (void *)DemoOverlay_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)DemoOverlay_Update,
     (void *)fn_1_A9070

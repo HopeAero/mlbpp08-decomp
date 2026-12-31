@@ -1,5 +1,11 @@
 /* Functions from 0x005E9A90 to 0x005EB2E4 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
@@ -27,9 +33,6 @@ extern void *Window_New(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 
-extern void *Memory_New(u32);
-extern void Memory_Delete(void *);
-extern void Task_Start(void *, void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void EventPanel_Create();
@@ -40,7 +43,6 @@ extern void TalkPanel_Destroy(void *, int);
 #pragma cplusplus on
 struct S5E9A90 { u8 pad[0x1A0]; Obj5E85Del *obj; };
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, void *);
 extern void EventPanel_Destroy(void *, int);
 extern void PlayerRowHolder_Destroy();
 extern void PlayerRowHolder_InitNull();
@@ -70,7 +72,6 @@ extern void *PlayerRowHolder_Get(void *);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void *);
 
 extern void *Season_GetCalendar(void);
 
@@ -253,8 +254,6 @@ extern void PanelHolder_Init();
 extern void ComposedPictureHolder_InitNull();
 extern void ComposedPictureHolder_Destroy();
 extern void PanelHolder_Destroy();
-extern void Picture_Create();
-extern void Picture_Destroy();
 struct Unk12 { s32 a; s32 b; s32 c; };
 extern struct Unk12 lbl_1_rodata_3DA60;
 void MonthlyAwardPanel_RequestFiles(void* arg0) {
@@ -292,7 +291,6 @@ void *TitleLeadersPanel_Create(void *arg0, int arg1, int arg2) {
 }
 
 extern void EventPanel_Destroy();
-extern void Memory_Delete();
 void *TitleLeadersPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         __destroy_arr((u8 *)arg0 + 0x250, Picture_Destroy, 0x100, 4);
@@ -345,16 +343,15 @@ struct S5EA170 {
 extern "C" {
 extern s32 gTitleLeadersCategories[][4];
 extern s32 lbl_1_data_152CA8[];
-s16 *Layout_GetPlace(s32, s32);
 void *Screen_CreatePanel(void *, s32); void PanelHolder_Set(void *, void *); void *PanelHolder_Access(void *); void *PanelHolder_Get(void *);
- void *SurfBuilder_Create(s32); void ComposedPictureHolder_Set(void *, void *); s32 ComposedPictureHolder_Get(void *);
-void SurfBuilder_AddGroup(void *, s32, s32); s32 TalkPanel_GetKind(void *); void SurfBuilder_AddFromFile(void *, s32, s32);
+  void ComposedPictureHolder_Set(void *, void *); s32 ComposedPictureHolder_Get(void *);
+ s32 TalkPanel_GetKind(void *); 
 void *PlayerNameCard_New(void *); void PlayerRowHolder_Set(void *, void *); void PlayerNameCard_PlaceParts(void *, s32, void *);
 void *NumberText_Create(void *, s32, s32); void NumberTextHolder_Set(void *, void *); void *NumberTextHolder_Access(void *); void NumberText_SetAlign(void *, s32);
 void fn_1_71920(void *, void *); void LeaderBoard_New(void); void LeaderBoard_Fill(s32, s32); s32 LeaderBoard_GetCount(s32, s32);
 Q5EA170 *LeaderBoard_GetEntry(s32, s32, s32); void NumberText_SetValue(void *, s32, s32, s32); void LeaderEntry_CopyTo(Q5EA170 *, void *);
-void PlayerNameCard_ShowRecord(void *, void *); void TitleLeadersPanel_DrawFigure(void *, s32, s32, s32); void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *); void LeaderBoard_Free(void);
+void PlayerNameCard_ShowRecord(void *, void *); void TitleLeadersPanel_DrawFigure(void *, s32, s32, s32); 
+ void LeaderBoard_Free(void);
 }
 __declspec(section ".rodata") static T5EA170 lbl_1_rodata_3DA70 = { { 0x40000070, 0x40000078, 0 } };
 extern "C" void TitleLeadersPanel_Build(S5EA170 *self) {
@@ -462,7 +459,6 @@ extern s32 lbl_1_data_152CD0[];
 void TitleLeadersPanel_DrawFigure(void *arg0, s32 a, s32 b, s32 c) {
     S_5EA834 *self = (S_5EA834 *)arg0;
     s32 ComposedPictureHolder_Get(void *);
-    void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
     s32 value = self->val[a * 3 + b];
 
     if (c == 0) {
@@ -673,8 +669,6 @@ extern "C" void TalkPanel_StartLeave(void);
 extern "C" void TalkPanel_TurnPage(void);
 extern "C" void TalkPanel_HasMorePages(void);
 extern "C" void TalkPanel_NeedsAccept(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
 #pragma fp_contract reset
 

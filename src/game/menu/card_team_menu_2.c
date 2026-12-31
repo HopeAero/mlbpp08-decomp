@@ -1,5 +1,10 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -65,7 +70,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 }
 extern void *memset(void *, int, u32);
 extern void Picture_SetAutoPos(void *, s32);
-void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, s32);
 extern u32 CardCollection_GetTeamPlayers(u32);
 extern s32 CardCollection_GetTeamSize(s32);
@@ -77,7 +81,6 @@ extern "C" void MenuScreen_Build(void *);
 #pragma cplusplus reset
 extern void Screen_SetState(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void *Memory_New(u32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_Load(void *, s32, u32);
@@ -133,8 +136,6 @@ s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound();
-void Sound_PlayEffect(void *, s32);
 extern __declspec(section ".data") u32 lbl_1_bss_204F0;
 
 extern __declspec(section ".data") u32 gSeasonUserInfo;
@@ -357,7 +358,6 @@ extern void ScreenShade_Fade(void *, s32, f32, f32);
 
 #pragma cplusplus on
 
-extern "C" void *Engine_GetFiles(void);
 extern "C" void *FileLoader_GetBuffer(void *, s32);
 extern "C" void *memcpy(void *, const void *, unsigned long);
 #pragma dont_inline on
@@ -487,7 +487,6 @@ extern void MenuScreen_Build(void *);
 extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpLabel(void *, s32, s32, void *);
 extern void CardTeamMenu_BuildParts(void *);
-extern void Sound_PlayMusic();
 const s32 files4EF20C[39] = { 0x1F, 0x647, 0x392, 0x687, 0xBDD, 0x84, 0x83, 0x85, 0x87, 0x88, 0x89, 0x8A, 0x8B, 0x8C, 0x8D, 0x8E, 0x8F, 0x90, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x98, 0x99, 0x9A, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2, 0xBF1, 0xBEF, 0 };
 
 void CardTeamMenu_RequestFiles(void *arg0) {
@@ -740,7 +739,6 @@ void CardTeamMenu_BuildParts(void *self_) {
     void TeamWordmark_SetTeam(void *, void *);
     void *TeamGrid_GetTeam(void *, s32);
     s32 Label_GetLetterHeight(void *);
-    void Screen_AttachNode(void *, void *);
     void *Scene_GetManager(void);
     s32 Scene_LoadCursor(void *, s32, s32);
     void NumberText_SetColor(void *, s32);
@@ -1041,7 +1039,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 extern const u8 lbl_1_rodata_33E20[64];
 extern const u8 lbl_1_rodata_33E60[60];
 extern const u8 lbl_1_rodata_33E9C[68];

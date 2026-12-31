@@ -1,5 +1,8 @@
 /* Functions from 0x005713B0 to 0x005718C8 of ovl_main. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
@@ -23,7 +26,6 @@ void *SeasonAnimatedPicture_Init(void *);
 extern void SeasonAnimatedPicture_PlacePicture(void *, s32, s32, s32);
 extern void *SeasonAnimatedPicture_GetLayoutId(void *);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 extern f32 TimedValue_GetCurrentValue(void *);
 
@@ -32,8 +34,6 @@ extern void SeasonAnimatedPicture_BuildDefault(void *);
 extern void *Picture_AddEmpty(void *);
 extern void SeasonAnimatedPicture_UpdateIdle(void *);
 extern void SeasonAnimatedPicture_Update(void *);
-extern void Memory_Delete(void *);
-void *Memory_New(u32);
 #pragma cplusplus on
 class Obj571478 {
 public:
@@ -69,8 +69,6 @@ public:
 };
 extern "C" void Pane_Create(void);
 extern "C" void Pane_Destroy(void *, s32);
-extern "C" void *Memory_New(u32);
-extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
@@ -92,7 +90,6 @@ extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -112,7 +109,6 @@ extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma cplusplus reset
 
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -357,9 +353,6 @@ extern "C" void TimedValue_StartTimer(Obj571478 *arg0, f32 arg1);
 extern "C" void SeasonAnimatedPicture_PlaceSelectedArtwork(void);
 extern "C" void SeasonAnimatedPicture_Draw(void);
 extern "C" void SeasonAnimatedPicture_IsPlaying(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_TryCast(void);
 extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);

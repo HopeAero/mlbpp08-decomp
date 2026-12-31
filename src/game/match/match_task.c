@@ -1,5 +1,8 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 typedef struct { s32 d, v; void (*fn)(); } Pmf12;
@@ -66,7 +69,6 @@ static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 void MatchTask_RunSteps(u8 *arg0);
 void MatchTask_SetStepOwner(int *, int);
 void MatchTask_CreateSteps(s32 *);
-extern void *Memory_New(u32);
 void Task_Kill(s32);
 extern void *Task_Start(void *, void *, s32);
 extern u8 *gMatch;
@@ -106,11 +108,7 @@ public:
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 void* Scene_GetManager(void);
-extern void UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 
@@ -211,7 +209,6 @@ s32 ProfileRecord_GetSlot(void *);
 
 #pragma dont_inline reset
 
-extern void UpdateTask_OnMessage(void *);
 
 #pragma cplusplus on
 struct PtmfHolder714A14;
@@ -699,7 +696,6 @@ public:
 };
 extern "C" {
 void *MatchTask_Create(s32 *arg0, s32 arg1);
-void *Memory_New(u32);
 void *Task_Start(void *, void *, s32);
 void Task_Kill(s32);
 #pragma dont_inline on
@@ -1069,7 +1065,6 @@ void __register_global_object(s32 arg0, s32 arg1, void *arg2) {
     __global_destructor_chain = arg2;
 }
 
-extern void UpdateTask_TryCast(void);
 void * lbl_1_data_16AE18[8] = {
     0, 0, (void *)MatchTask_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)MatchTask_Update, (void *)fn_1_774B4C,
     (void *)MatchTask_Init

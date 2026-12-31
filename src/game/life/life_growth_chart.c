@@ -1,5 +1,9 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -36,7 +40,6 @@ typedef struct { u32 year : 8; u32 month : 4; u32 rest : 20; } PackedDate;
 typedef struct V3I485 { s32 x, y, z; } V3I485;
 typedef struct Ent485 { V3I485 v; s32 w; } Ent485;
 static inline void set485(Ent485 *e, V3I485 *v, s32 w) { e->w = w; e->v = *v; }
-extern void UpdateTask_Create(void *);
 typedef struct Unk4A2CB4 {
     u32 year : 8;
     u32 month : 4;
@@ -45,8 +48,6 @@ typedef struct Unk4A2CB4 {
     u16 unk4;
     u16 unk6;
 } Unk4A2CB4;
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 struct Obj48AEAC {
@@ -60,11 +61,9 @@ void SeasonChangeGauge_Resume(void *);
 void LifeAbilityPlate_ResumeGauge(void *);
 extern f32 Pane_GetY(void*);
 extern void *LifeGrowthChart_Create(void *);
-extern void *Memory_NewInHeap(int, int);
 extern void PitchChart_AttachTo(void *, void *);
 extern s32 Life_GetHistoryCount(void);
 extern u32 *Life_GetHistoryEntry(s32);
-extern void Memory_Delete(void *);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -81,7 +80,6 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
     return 0;
 }
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -143,7 +141,6 @@ struct It483C3C {
 };
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
@@ -154,7 +151,6 @@ extern "C" void Memory_Delete(void *);
 #pragma dont_inline reset
 
 extern void UpdateTask_End_4B1C(void *);
-extern void UpdateTask_Destroy(void *, int);
 
 #pragma use_lmw_stmw off
 #pragma cplusplus on
@@ -1287,8 +1283,6 @@ s32 LifeGrowthChart_ShowBasic(void *arg0, s32 index, s32 change) {
 }
 #pragma cplusplus reset
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 extern f32 lbl_1_data_13BF80[1];
 extern f32 lbl_1_data_13BF84[1];
 void *const  lbl_1_rodata_2C7A0[4] = {

@@ -1,5 +1,10 @@
 /* Functions from 0x00050FD8 to 0x000578B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
@@ -33,16 +38,8 @@ struct VObj55498 {
 #pragma cplusplus reset
 
 extern void* lbl_1_data_4CD0[16];
-void* Picture_Create(void*);
-void* Memory_New(s32);
-void Screen_AttachNode(void*, void*);
-void Picture_Destroy(void*, s32);
-void Memory_Delete(void*);
 s32 FileData_LoadPalette(s32, s32);
 void Picture_SetPalettes(void*, void*);
-void Task_Start(void *, void *, s32);
-void Picture_Load(void*, s32, s32);
-void* Memory_NewInHeap(s32, s32);
 void* TeamFlag_Create(void*, s32);
 void TeamInitial_SetLetter(void*);
 void TeamInitial_SetColor(void*, u32);
@@ -355,9 +352,6 @@ HomeStadiumScene *HomeStadiumMenu_Create(HomeStadiumScene *s);
 #pragma dont_inline on
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

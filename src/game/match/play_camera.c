@@ -1,5 +1,7 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "pair.h"
 /* fields of the play (gField), of the match (gMatch) and of the camera itself */
 #define PLAY(type, off) (*(type *)(gField + (off)))
@@ -26,8 +28,6 @@ extern void PlayCamera_StartPoleView(u8 *);
 extern void *PlayCamera_Create(void *);
 
 extern s32 lbl_1_data_1646C0[][6];
-extern void Picture_Load(void *, s32, s32);
-extern void Memory_Delete(void *);
 extern u8 *gReplay;
 extern u8 *gMatch;
 typedef struct { s32 x, y, z; } Tri32F;
@@ -157,7 +157,6 @@ static inline void fn_1_6E4C74_Set(u8 *arg0) {
 }
 
 static inline void fn_1_6E4C74_Show(u8 *arg0) {
-    void Picture_Load(void *, s32, s32);
     s32 i;
     for (i = 1; i <= 5; i++) {
         Picture_Load(arg0 + 0x4910 + i * 0x100, 0x946, lbl_1_data_1646C0[i][*(s32 *)(arg0 + 0x293C + i * 4)]);

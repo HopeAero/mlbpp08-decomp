@@ -1,5 +1,6 @@
 /* Functions from 0x80053924 to 0x80053CA4. */
 #include "common.h"
+#include "engine/memory.h"
 #include "unk8003E330.h"
 extern s32 lbl_8031AE74;
 typedef struct { f32 x, y, z; } GfxVec;
@@ -132,7 +133,6 @@ s32 GXSetVtxAttrFmt(s32, s32, s32, s32, s32);
 
 extern s32 lbl_8031AFC4;
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 

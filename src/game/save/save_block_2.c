@@ -1,25 +1,22 @@
 /* Functions from 0x0005EC88 to 0x000622AC of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void *Memory_NewInHeap(s32, s32);
-extern void Screen_AttachNode(void *, void *);
 extern u32 lbl_1_data_6538[21];
 extern void *Picture_ResolveData(s32, void *);
 extern void ButtonBar_AddPicture(void *, void *, void *);
 extern void ButtonBar_AddImage(void *, void *);
-extern void Picture_Destroy(void *, int);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Obj59BB0 {
 public:
     virtual ~Obj59BB0();
 };
 #pragma cplusplus reset
-extern void *Picture_Create(void *);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 class L59A28_VObj {
 public:
@@ -94,10 +91,8 @@ class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
 void Layout_LoadPoint(void *, s32, u32);
-void Screen_AttachNode(void *, void *);
 void TeamGrid_Show(u8 *arg0);
 void Input_GetButtonPicture(void* arg0, void* arg1);
-void *SurfBuilder_Create(s32);
 #define F(o) (*(f32 *)(tbl + (o)))
 #define OB(o) (*(C58FF8 **)(p + (o)))
 
@@ -110,7 +105,6 @@ void *SurfBuilder_Create(s32);
 
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void *);
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -297,7 +291,6 @@ extern "C" s32 Pane_Draw(...);
 #pragma scheduling 750
 
 #pragma scheduling reset
-void *Memory_NewInHeap(s32, s32);
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -396,7 +389,6 @@ extern "C" void *ButtonBar_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern "C" void *SurfBuilder_Create(s32);
 /* Makes the pieces of the help bar and reads from the file where the buttons begin. */
 extern "C" void ButtonBar_Build(void *arg0, void *arg1) {
     u8 *p = (u8 *)arg0;
@@ -571,7 +563,6 @@ extern "C" void ButtonBar_SetPos(u8 *arg0, f32 arg1, f32 arg2) {
 #pragma cplusplus reset
 #pragma scheduling reset
 
-extern void Picture_Destroy(void*, int);
 
 #pragma scheduling on
 
@@ -579,9 +570,6 @@ extern void Picture_Destroy(void*, int);
 void Input_GetButtonPicture(void* arg0, void* arg1);
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 u32 lbl_1_data_6538[21] = { 0, 1, 0, 18, 14, 0, 12, 2, 12, 2, 12, 1, 2, 2, 2, 2, 14, 12, 2, 2, 2 };
@@ -714,9 +702,6 @@ extern void *Picture_ResolveData(s32, void *);
 #pragma dont_inline on
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 

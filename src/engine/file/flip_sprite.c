@@ -1,10 +1,11 @@
 /* Functions from 0x8000AC60 to 0x8000AE4C. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 extern void *lbl_80145EE8[];
 extern s32 lbl_8031AA70;
-extern void UpdateTask_Create(void*);
-extern void Memory_Delete(void*);
 
 #pragma cplusplus on
 class VObj8000AD2C {
@@ -58,7 +59,6 @@ typedef struct Sprite_800083DC {
 #pragma cplusplus reset
 #pragma pop
 
-extern void Memory_Delete(void *);
 
 f32 fn_8000AC60(void) { return 0.0f; }
 
@@ -75,7 +75,6 @@ void* fn_8000AC7C(void** arg0) {
  return arg0;
 }
 
-extern void UpdateTask_Destroy(void*, s32);
 void* fn_8000ACC4(void* arg0, s32 arg1) {
     if (arg0 != 0) {
         lbl_8031AA70--;
@@ -92,14 +91,12 @@ void UpdateTask_Update(void) {
 }
 
 #pragma cplusplus on
-extern "C" void *Memory_New(s32);
 extern "C" void *FlipSprite_Init(void *);
 extern "C" void ModelNode_SetRenderState(void *, VObj8000AD2C *);
 extern "C" void ModelNode_SetTextureSet(void *, VObj8000AD2C *);
 extern "C" VObj8000AD2C *RenderState_GetBlended(void);
 extern "C" VObj8000AD2C *TextureSet_Create(void);
 extern "C" void TextureSet_AddHook(VObj8000AD2C *, void *);
-extern "C" void *Task_Start(void *, void *, s32);
 #pragma cplusplus reset
 
 #pragma push
@@ -169,12 +166,9 @@ void *FlipSprite_Init(void *arg0);
 #pragma pop
 
 /* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_80145EE8[8] = { 0, 0, (void *)fn_8000ACC4, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)UpdateTask_Update, (void *)UpdateTask_End, 0 };
 /* fixes the file offsets and coded constants of a material block just after loading it */
 
-void* Memory_New(s32);
 
 /* reads the display list of a mesh and notes, for every vertex number, which bone matrix it uses */
 

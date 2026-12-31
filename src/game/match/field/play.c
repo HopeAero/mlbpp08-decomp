@@ -1,5 +1,8 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "pair.h"
 /* Speed grade (0-15) of a man to one of the five classes used below. */
 static u8 s_speedClass[16] = { 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4 };
@@ -108,8 +111,6 @@ extern u8 *gAtBat;
 extern u8 *gField;
 extern float lbl_1_rodata_28958;
 extern u8 Play_IsGameEndingHomeRun(void);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 extern "C" {
 /* Message and texture ids of the two result windows (LeagueMatchCard_SetState to LeagueScheduleMatchCard_BuildParts): they start
@@ -191,8 +192,6 @@ class Obj3FD0C4 { public: virtual void vf08(s32); };
 static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
 #pragma cplusplus reset
 extern u8 gMem1Heap[];
-extern void Memory_Free(void *);
-extern void *Heap_Alloc(void *, s32, s32);
 extern void Play_ClearMemory(void);
 extern s32 Play_TrySkipHomeRun(void);
 extern void Hud_ShowBatterName(s32, s32);
@@ -235,9 +234,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
-
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 typedef struct Unk3DD330 {
     s32 unk0;
@@ -557,12 +553,6 @@ extern "C" { }
 
 #pragma use_lmw_stmw on
 
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
@@ -849,7 +839,6 @@ struct Screen3A62B0 {
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
@@ -3453,8 +3442,6 @@ void Sound_PlayRunScored(void) {
     }
     Sound_PlayEffect(Engine_GetSound(), 0x2006);
 }
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 /* Moves everyone two bases on a ground-rule double and ends the play. */
 void Play_ScoreGroundRuleDouble(void) {
     u32 i;

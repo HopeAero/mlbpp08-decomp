@@ -1,8 +1,11 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
-extern void *SurfBuilder_Create(s32);
 #pragma cplusplus on
 class VObj4C6E44 {
 public:
@@ -98,7 +101,6 @@ public:
 extern "C" {
 }
 struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; } };
-extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -134,7 +136,6 @@ void LifeText_Get(s32 arg0, s32 arg1);
 extern s32 Pane_SetPos(void*);
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" Unk4C0398 *Screen_CreatePanel(void *, s32);
 
 #pragma cplusplus reset
@@ -253,10 +254,6 @@ extern "C" void LifeSaveCard_BuildNamePlate(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void LifeSaveCard_BuildBack(void *arg0) {
     u8 *p = (u8 *)arg0;
     u16 i;
@@ -266,7 +263,7 @@ extern "C" void LifeSaveCard_BuildBack(void *arg0) {
         SurfBuilder_AddFromFile(*(void **)(p + 0x11C), panelFile_4C61D0, backNames_4C61D0[i]);
     }
     ((void (*)(void *, s32))Pane_SetRoot)(p + 0x150, 0);
-    Screen_AttachNode(p + 0x150, (s32)arg0);
+    Screen_AttachNode(p + 0x150, (void *)arg0);
     Picture_SetData(p + 0x150, SurfBuilder_Build(*(void **)(p + 0x11C), 1));
     ((Unk4DC208 *)(p + 0x150))->vf10(0);
 }
@@ -336,7 +333,6 @@ void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetSymbol(void *, s32);
 void *FileData_LoadPalette(s32, s32);
 void Picture_LoadPalettes(void *, s32, void *);
-void Picture_Load(void *, s32, s32);
 }
 #define PICTURE_4C61D0(p) ((Drawn_4C61D0 *)(p))
 #define ENABLE_4C61D0(p) ((void (*)(void *, s32))Pane_SetRoot)(p, 0)
@@ -345,9 +341,6 @@ void Picture_Load(void *, s32, s32);
 #define FIND_4C61D0(at, file, name) Layout_LoadPoint(at, (void *)(file), (void *)(name))
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void LifeSaveCard_Destroy(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
@@ -393,7 +386,7 @@ extern "C" void LifeSaveCard_BuildNumbers(void *arg0) {
     self->inningNumber->show(0);
     FIND_4C61D0(&at, panelFile_4C61D0, inningPlace_4C61D0);
     ENABLE_4C61D0(self->inningPicture);
-    Screen_AttachNode(self->inningPicture, (s32)self);
+    Screen_AttachNode(self->inningPicture, (void *)self);
     self->inningTexture = FileData_LoadPalette(inningFile_4C61D0, 0x40004940);
     self->textures = &self->inningTexture;
     self->textureCount = 1;
@@ -490,21 +483,20 @@ extern "C" void LifeSaveCard_BuildDate(void *arg0) {
     NumberText_SetValue(self->hitB, self->date[1], 1, 0);
     self->hitB->show(0);
     ENABLE_4C61D0(self->sidePicture);
-    Screen_AttachNode(self->sidePicture, (s32)self);
+    Screen_AttachNode(self->sidePicture, (void *)self);
     Picture_Load(self->sidePicture, panelFile_4C61D0, sideNames_4C61D0[self->side]);
     PICTURE_4C61D0(self->sidePicture)->show(0);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void LifeSaveCard_BuildMarks(void *arg0) {
     u8 *p = (u8 *)arg0;
     u8 buf[16] __attribute__((aligned(16)));
     Math_ClearVec4(buf);
     Layout_LoadPoint(buf, (void *)panelFile_4C61D0, (void *)markPlaceA_4C61D0);
     ((void (*)(void *, s32))Pane_SetRoot)(p + 0x650, 0);
-    Screen_AttachNode(p + 0x650, (s32)arg0);
+    Screen_AttachNode(p + 0x650, (void *)arg0);
     ((void (*)(void *, void *))Pane_SetPos)(p + 0x650, buf);
     {
         s32 *names = markNamesA_4C61D0;
@@ -513,7 +505,7 @@ extern "C" void LifeSaveCard_BuildMarks(void *arg0) {
     ((Unk4DC208 *)(p + 0x650))->vf10(0);
     Layout_LoadPoint(buf, (void *)panelFile_4C61D0, (void *)markPlaceB_4C61D0);
     ((void (*)(void *, s32))Pane_SetRoot)(p + 0x750, 0);
-    Screen_AttachNode(p + 0x750, (s32)arg0);
+    Screen_AttachNode(p + 0x750, (void *)arg0);
     ((void (*)(void *, void *))Pane_SetPos)(p + 0x750, buf);
     {
         s32 *names = markNamesB_4C61D0;
@@ -522,7 +514,7 @@ extern "C" void LifeSaveCard_BuildMarks(void *arg0) {
     ((Unk4DC208 *)(p + 0x750))->vf10(0);
     Layout_LoadPoint(buf, (void *)panelFile_4C61D0, (void *)markPlaceC_4C61D0);
     ((void (*)(void *, s32))Pane_SetRoot)(p + 0x850, 0);
-    Screen_AttachNode(p + 0x850, (s32)arg0);
+    Screen_AttachNode(p + 0x850, (void *)arg0);
     ((void (*)(void *, void *))Pane_SetPos)(p + 0x850, buf);
     {
         s32 *names = markNamesC_4C61D0;
@@ -531,7 +523,7 @@ extern "C" void LifeSaveCard_BuildMarks(void *arg0) {
     ((Unk4DC208 *)(p + 0x850))->vf10(0);
     Layout_LoadPoint(buf, (void *)panelFile_4C61D0, (void *)formPlace_4C61D0);
     ((void (*)(void *, s32))Pane_SetRoot)(p + 0x950, 0);
-    Screen_AttachNode(p + 0x950, (s32)arg0);
+    Screen_AttachNode(p + 0x950, (void *)arg0);
     ((void (*)(void *, void *))Pane_SetPos)(p + 0x950, buf);
     {
         s32 *names = formNames_4C61D0;
@@ -570,7 +562,7 @@ extern "C" void fn_1_4C6C6C(void *arg0) {
         SurfBuilder_AddGroup(*(void **)(p + 0x118), panelFile_4C61D0, names[*(u16 *)(p + 0xDE)]);
     }
     ((void (*)(void *, s32))Pane_SetRoot)(p + 0x350, 0);
-    Screen_AttachNode(p + 0x350, (s32)arg0);
+    Screen_AttachNode(p + 0x350, (void *)arg0);
     Picture_SetData(p + 0x350, SurfBuilder_Build(*(void **)(p + 0x118), 1));
     ((void (*)(void *, void *))Pane_SetPos)(p + 0x350, buf);
     ((Unk4DC208 *)(p + 0x350))->vf10(0);
@@ -588,7 +580,7 @@ extern "C" void LifeSaveCard_BuildEmptyPicture(void *arg0) {
         SurfBuilder_AddGroup(*(void **)(p + 0x114), panelFile_4C61D0, names[*(u16 *)(p + 0xDE)]);
     }
     ((void (*)(void *, s32))Pane_SetRoot)(p + 0x250, 0);
-    Screen_AttachNode(p + 0x250, (s32)arg0);
+    Screen_AttachNode(p + 0x250, (void *)arg0);
     Picture_SetData(p + 0x250, SurfBuilder_Build(*(void **)(p + 0x114), 1));
     ((void (*)(void *, void *))Pane_SetPos)(p + 0x250, buf);
     ((Unk4DC208 *)(p + 0x250))->vf10(0);

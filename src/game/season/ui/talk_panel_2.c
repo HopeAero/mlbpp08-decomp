@@ -1,5 +1,10 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -11,7 +16,6 @@ class Obj4620C4 { public: virtual void vf08(); virtual void vf0C(); virtual void
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct V5EF1D4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #define OBJ62B680_DEFINED
 #pragma cplusplus reset
@@ -31,9 +35,7 @@ public:
 #pragma cplusplus reset
 typedef struct Vec2_5EFA78 { s32 a; s32 b; } Vec2_5EFA78;
 extern void InsertPanel_LoadFiles(void *, void *);
-extern void *Memory_NewInHeap(s32, s32);
 extern void *TalkPanel_Destroy(void *, int);
-extern void *Memory_New(u32);
 extern void InsertPanel_NeedsAccept(void);
 #pragma cplusplus on
 class Obj5EF97C { public:
@@ -84,7 +86,6 @@ struct Obj5EF520 {
 extern void InsertPanel_SetStepDone(void *, s32);
 extern void *lbl_1_data_153B28[];
 extern void *lbl_1_data_153B88[];
-extern void UpdateTask_Create(void *);
 extern void InsertPanel_StepShown(void *);
 extern void InsertPanel_StepLeave(void *);
 extern void *lbl_1_data_153A40[];
@@ -115,8 +116,6 @@ extern void InsertPanel_StartEnter(void *);
 extern void InsertPanel_StartLeave(void *);
 extern void InsertPanel_TurnPage(void *);
 extern void TalkPanel_StartSlide(void *, s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 typedef struct { s32 v[3]; } Vec5EF804;
 extern void *lbl_1_data_153A58[];
 extern void *lbl_1_data_153A4C[];
@@ -158,7 +157,6 @@ extern void EventPanel_LoadFiles(void *, void *);
 
 #pragma cplusplus on
 extern "C" void *Node_AddChild();
-extern "C" void Task_Start(void *, void *, s32);
 struct C5ED744 { void upd(); };
 typedef void (C5ED744::*PM5ED744)();
 #pragma inline_depth(8)
@@ -171,7 +169,6 @@ typedef void (C5ED744::*PM5ED744)();
 extern void *Node_AddChild();
 extern void InsertPanel_Create(void *);
 extern void InsertPanel_GetParent(void *);
-extern void Task_Start(void *, void *, s32);
 extern void *TalkPanel_Create();
 extern void *Screen_CreatePanel(void *, int);
 extern void Panel_SetPalette(void *, int);
@@ -310,8 +307,6 @@ extern void fn_1_5F0408(void);
 extern int SpeechWindowListNode_GetPrev(int* arg0);
 extern s32 SpeechWindowListNode_GetNext(void *arg0);
 extern void *SpeechWindowListNode_GetData(void *arg0);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 
 void TalkPanel_Build(void *arg0) {
     char *p = (char *)arg0;
@@ -625,8 +620,6 @@ s32 SpeechWindowList_GetCount(void *arg0);
 
 void SpeechWindowListIter_Set(int *, int);
 extern void *SpeechWindowList_Destroy(void *, int);
-extern void UpdateTask_Destroy(void *, int);
-extern void Task_Start(void *, void *, s32);
 extern void *SpeechWindows_Create(void *);
 extern void fn_1_5EFFE4(void *);
 
@@ -674,7 +667,6 @@ void SpeechWindows_Update(u8 *arg0) {
     extern s32 Script_GetCalledMessage(void *);
     extern s32 SpeechWindow_GetKind(void *);
     extern void Script_Resume(void *);
-    extern void Task_Kill(void *);
     extern void SpeechWindowListIter_Copy(s32 *, s32 *);
     extern void SpeechWindowListIter_Assign(s32 *, s32 *);
     extern s32 SpeechWindowList_IsEmpty(void *);

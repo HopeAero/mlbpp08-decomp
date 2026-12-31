@@ -1,6 +1,7 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "engine/2d/update_task.h"
 #pragma cplusplus on
 const char *lbl_1_data_164544 = "pawameja3";
 const char *lbl_1_data_164550 = ".dat";
@@ -48,8 +49,6 @@ extern void ExtrasSave_OnWriteDone(void);
 extern void ExtrasSave_ClearBuffer(void);
 extern void ExtrasSave_UnpackBuffer(void);
 extern void ExtrasSave_QueueWrite(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_164588[30] = {
     0, 0, (void *)ExtrasSave_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SaveJob_Update,
     (void *)ExtrasSave_Release, (void *)ExtrasSave_Write, (void *)SaveJob_StartWrite, (void *)ExtrasSave_Read,

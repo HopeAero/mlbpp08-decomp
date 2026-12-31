@@ -1,5 +1,11 @@
 /* Functions from 0x001A679C to 0x001AC444 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
@@ -61,12 +67,9 @@ struct ObjVt14P {
 
 extern void Layout_LoadPoint(void *, s32, void *);
 extern void Math_ClearVec4(void *);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern s32 PitchResult_GetTypePicture(s32);
 extern void PitchTypeCounter_ShowCount(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Screen_AttachNode(void *, void *);
 static inline void SetPosFC(void *p, f32 x, f32 y) {
     M2C_FIELD(p, f32 *, 0xFC) = x;
     M2C_FIELD(p, f32 *, 0x100) = y;
@@ -80,8 +83,6 @@ extern void PitchResult_Release(void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void NumberPaneList_Destroy(void *, int);
 extern void PitchResult_Destroy(void *, int);
-extern void Picture_Destroy(void *, int);
-extern void Memory_Delete(void *);
 void PitchResult_Update(void *);
 extern void PitchResult_Create(void *);
 extern void NumberPaneList_Create(void *);
@@ -89,9 +90,6 @@ extern void *lbl_1_data_3FE08[];
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Scene_GetManager(void);
 extern s32 Scene_GetPrevious(void);
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
-extern void *Picture_Create(void *);
 void *PitchZoneResult_Create(void *);
 void *PitchTypeCounter_Create(void *);
 void *PitchTypeCounter_Destroy(void *, s32);
@@ -232,11 +230,6 @@ extern "C" void PitchResult_BuildParts(void *);
 extern "C" void PitchZoneResult_BuildCounters(void *);
 extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void Screen_AddPicture(void *, s32, s32, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void PitchZoneResult_BuildParts(u8 *self) {
     s32 i;
     s32 j;
@@ -705,7 +698,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_F68F0(void);
-extern void UpdateTask_TryCast(void);
 u32 lbl_1_data_3FDF0[2] = { 0x4000051C, 0x40048734 };
 u32 lbl_1_data_3FDF8[4] = { 0x40047ED4, 0x40047314, 0x40047318, 0 };
 void *lbl_1_data_3FE08[94] = {

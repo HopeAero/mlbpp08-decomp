@@ -1,5 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
 #include "pair.h"
 extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
@@ -97,8 +99,6 @@ static inline BOOL InRange1B1C(s32 v) {
 }
 extern u8 *gAtBat;
 extern u8 *gField;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 extern "C" {
 /* Message and texture ids of the two result windows (LeagueMatchCard_SetState to LeagueScheduleMatchCard_BuildParts): they start
@@ -186,9 +186,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
-
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 typedef struct Unk3DD330 {
     s32 unk0;
@@ -555,12 +552,6 @@ extern "C" { }
 
 #pragma use_lmw_stmw on
 
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
@@ -881,7 +872,6 @@ struct Screen3A62B0 {
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 

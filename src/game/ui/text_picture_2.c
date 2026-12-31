@@ -1,19 +1,16 @@
 /* Functions from 0x007114D8 to 0x00713520 of ovl_main. */
 #include "common.h"
+#include "engine/memory.h"
 
 extern s32 Match_GetGameMode_6D3988(void);
 extern s32 Team_GetLeague(s32);
 
 
-extern void Memory_Delete(void *);
 struct TextImage711110;
 extern void TextPicture_CopyIn256Tones(struct TextImage711110 *);
 extern void TextPicture_CopyIn16Tones(struct TextImage711110 *);
-extern void Memory_DeleteArray(void *);
-extern void *Memory_NewArray(s32);
 extern void *memset(void *, int, u32);
 extern void *lbl_1_data_1675A8[4];
-extern void Memory_Free(void *);
 #pragma cplusplus on
 struct V71311C { virtual void vf04(); virtual void vf08(); virtual void vf0C(); };
 #pragma cplusplus reset
@@ -74,7 +71,6 @@ typedef struct { u32 unk0; void *unk4; u8 unk8_0 : 1; u8 unk8_1 : 1; u8 unk8_res
 #pragma cplusplus on
 
 extern "C" u8 gMem1Heap[];
-extern "C" void *Heap_Alloc(void *, s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -212,7 +208,6 @@ extern "C" void *Heap_Alloc(void *, s32, s32);
 #pragma dont_inline on
 
 
-extern void Memory_DeleteArray(void *);
 
 
 #pragma cplusplus on

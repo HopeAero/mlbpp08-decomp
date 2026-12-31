@@ -149,19 +149,19 @@ void Engine_SetFrameCount(s32 arg0) {
     gFrameCount = arg0;
 }
 
-s32 Engine_GetGraphics(void) {
+void *Engine_GetGraphics(void) {
     extern s32 gGraphics;
-    return gGraphics;
+    return (void *)gGraphics;
 }
 
-s32 Engine_GetPad(void) {
+void *Engine_GetPad(void) {
     extern s32 gPad;
-    return gPad;
+    return (void *)gPad;
 }
 
-s32 Engine_GetFiles(void) {
+void *Engine_GetFiles(void) {
     extern s32 gFiles;
-    return gFiles;
+    return (void *)gFiles;
 }
 
 s32 Engine_GetModules(void) {
@@ -169,9 +169,9 @@ s32 Engine_GetModules(void) {
     return gModules;
 }
 
-s32 Engine_GetSound(void) {
+void *Engine_GetSound(void) {
     extern s32 gSound;
-    return gSound;
+    return (void *)gSound;
 }
 
 s32 Engine_GetRootTask(void) {
@@ -179,9 +179,9 @@ s32 Engine_GetRootTask(void) {
     return lbl_8031AAD8;
 }
 
-s32 Engine_GetRootNode(void) {
+void *Engine_GetRootNode(void) {
     extern s32 gRootNode;
-    return gRootNode;
+    return (void *)gRootNode;
 }
 
 void fn_80010FA4(void) {

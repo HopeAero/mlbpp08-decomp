@@ -1,12 +1,13 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 typedef struct L5BCC0_Obj { s32 unk0; s16 unk4; s16 unk6; u8 unk8; u8 unk9; u8 unkA; u8 unkB; } L5BCC0_Obj;
 extern void Blinker_ApplyEntry(void *, void *);
 extern void BlinkList_ClearPlace(s32 *);
 extern void BlinkList_SetPlace(s32 *, s32 *);
 
 
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class L617C8_Obj {
 public:
@@ -85,7 +86,6 @@ void TeamGrid_Show(u8 *arg0);
 #pragma use_lmw_stmw reset
 
 
-extern void Memory_Delete(void *);
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -204,7 +204,6 @@ extern "C" void BlinkList_MoveNext(s32 *arg0, s32 *arg1, int arg2);
 #pragma dont_inline on
 
 
-extern void Node_SetAlpha(void *, f32);
 #pragma cplusplus on
 extern "C" int BlinkList_GetPrevLink(int* arg0);
 extern "C" s32 BlinkList_GetNextLink(void *arg0);

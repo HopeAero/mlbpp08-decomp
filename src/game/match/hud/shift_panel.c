@@ -1,5 +1,7 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -27,11 +29,8 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void *lbl_1_data_9D54[];
 extern void ShiftPanel_Build(void *);
-extern void Picture_SetAutoPos(void *, s32);
 #pragma cplusplus on
 struct VObjB8094Cls {
     virtual void vf08();
@@ -70,13 +69,10 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10();
 };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
-extern void Memory_Delete(void *);
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
-extern void *Memory_New(u32);
 extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -114,12 +110,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus reset
 
 extern s32 SuccessMatch_IsSpecialNow(void);
-extern s16 *Layout_GetPlace(s32, s32);
-
-#pragma cplusplus on
-extern "C" void Picture_SetAutoPos(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma dont_inline on

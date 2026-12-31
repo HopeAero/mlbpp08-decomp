@@ -1,9 +1,12 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 extern "C" {
 extern u32 lbl_1_data_12A170[2];
@@ -82,14 +85,8 @@ extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
 extern void* gLeagueMode[];
 extern s32 LeagueMode_Start(void *);
-extern void Task_Kill(void *);
-extern void *Memory_NewInHeap(s32, s32);
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
 void** LeagueMode_Create(void** arg0);
 void LeagueMode_Close(void);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
 
@@ -109,9 +106,6 @@ typedef struct Unk8003E330 {
  u8 unk18[92];
    void* unk74;
 } Unk8003E330;
-
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -399,11 +393,6 @@ extern "C" { void *Scene_GetManager(void); }
 
 #pragma use_lmw_stmw on
 
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
@@ -447,7 +436,6 @@ void* LeagueMode_Get(void);
 void* LeagueMode_Get(void) { return gLeagueMode[0]; }
 
 extern void *lbl_1_data_12A130[];
-extern void UpdateTask_Create(void*);
 void** LeagueMode_Create(void** arg0) {
     UpdateTask_Create(arg0);
     *arg0 = ((u8 *)lbl_1_data_12A130);
@@ -705,8 +693,6 @@ void LeagueMatchCard_ShowTie(s32 *arg0) {
         StandingsNumber_StyleEqualValue((void *)arg0[i + 0x3D]);
     }
 }
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 
 void StandingsNumber_StyleEqualValue(void *arg0) {
     extern f32 lbl_1_rodata_28060;

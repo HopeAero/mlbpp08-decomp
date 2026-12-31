@@ -1,5 +1,7 @@
 /* Functions from 0x8000AE4C to 0x8000B4E0. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 
 void *FileData_GetAddress(s32, s32);
 void *FileData_LoadTexture(s32, s32);
@@ -11,7 +13,6 @@ void *memset(void *, int, u32);
 extern void *lbl_80145F08[];
 extern void* TextureSwap_Destroy_8000C71C(void*, s32);
 extern void ModelNode_Destroy(void*, s32);
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -54,7 +55,6 @@ typedef struct Sprite_800083DC {
 #pragma cplusplus reset
 #pragma pop
 
-extern void Memory_Delete(void *);
 
 void* fn_8000AC7C(void** arg0);
 
@@ -339,8 +339,6 @@ void *FileData_GetAddress(s32 arg0, s32 arg1);
 #pragma pop
 
 /* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_80145F08[8] = { 0, 0, (void *)FlipSprite_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FlipSprite_Update, (void *)FlipSprite_End, 0 };
 /* fixes the file offsets and coded constants of a material block just after loading it */
 

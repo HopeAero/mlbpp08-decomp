@@ -1,9 +1,11 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class VObj68D8A4 {
 public:
@@ -19,10 +21,7 @@ extern int SpringCamp_GetSite_631194(int);
 extern void Season_SetCampSite(int, int);
 extern void *gExpansionTeams[];
 typedef struct S69051C { char pad[0x108]; void *u108; f32 u10C; f32 u110; } S69051C;
-void *Memory_New(s32);
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_15EF38[];
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VCls40 {
 public:
@@ -230,7 +229,6 @@ typedef void (Obj68A530::*Obj68A530Fn)();
 
 #pragma cplusplus on
 extern "C" {
-void Memory_Delete(void *);
 }
 
 #pragma cplusplus reset
@@ -839,9 +837,6 @@ void OfficeStadiumPicture_BuildWindow(O3A *);
 void OfficeStadiumPicture_BuildWindow(O3A *arg0);
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

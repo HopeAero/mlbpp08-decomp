@@ -1,5 +1,6 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #define L57B958_DEFINED
 #pragma cplusplus on
 class VObj57979C {
@@ -36,7 +37,6 @@ s32 places_14AE40[3] = { 0x400215F0, 0x400215F4, 0x400215EC };
 s32 mode0Places_14AE50[2] = { 0x400215E0, 0x400215E4 };
 s32 mode1Places_14AE58[2] = { 0x400215E4, 0x400215E8 };
 
-extern void *Memory_New(u32);
 extern void *Task_Start(void *, s32, s32);
 
 #pragma dont_inline on

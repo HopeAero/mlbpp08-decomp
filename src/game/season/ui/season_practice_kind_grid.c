@@ -1,5 +1,10 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
@@ -40,7 +45,6 @@ extern void Memory_DestroyHolder(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void *SeasonPracticeLevelIconHolder_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Obj6A041C {
 public:
@@ -370,7 +374,6 @@ extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern "C" void SeasonLayout_GetPictureSpanByPair(void *, s32, void *);
 extern "C" void SeasonLayout_GetPictureSpan(void *, s32, s32, s32);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 #pragma cplusplus off
 struct C6A89C0 { s32 a[4]; } __attribute__((aligned(16)));
@@ -591,8 +594,6 @@ void SeasonPracticeKindGrid_Move(Unk6A935C *arg0, s32 arg1) {
     extern s32 ListCursor_GetIndex(void *);
     extern void SeasonPracticeKindGrid_MoveCursor(void *, s32);
     extern void SeasonPracticeKindGrid_PlaceCursor(void *);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     s32 prev;
 
     if (SeasonPracticeKindGrid_IsCursorActive((u8 *)arg0) != 0) {
@@ -699,9 +700,6 @@ extern "C" void SeasonPracticeLevelIconHolder_Set(VObjDel44E4D4 **arg0, VObjDel4
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *const  lbl_1_rodata_425B8[12] = {

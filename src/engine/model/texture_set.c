@@ -1,5 +1,6 @@
 /* Functions from 0x80015DC8 to 0x8001775C, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
 typedef union Unk8001614CColor {
     u16 value;
@@ -15,7 +16,6 @@ extern u8 gTextureSetType[8];
 extern void *lbl_801467D8[];
 extern u8 lbl_80145FF0[24];
 int ModelTextures_QueryType(int, void*, int*);
-void* Memory_New(s32);
 void ModelTextures_Init(void*);
 void DCFlushRange(void *, u32);
 void *memset(void *, int, u32);
@@ -44,7 +44,6 @@ typedef struct Unk80015FD4Obj {
 } Unk80015FD4Obj;
 
 extern u8 gMem1Heap[32];
-extern void *Heap_Alloc(void *, s32, s32);
 
 #pragma cplusplus on
 struct Node80016780Base {
@@ -122,7 +121,6 @@ Color_80015DFC Palette_GetColor(const Palette_80015DFC *self, s32 index) {
 #pragma pop
 
 
-void Memory_Delete(void *);
 void *PaletteCopy_Init(void *arg0) {
     memset(arg0, 0, 8);
     memset((u8 *)arg0 + 8, 0, 8);
@@ -363,8 +361,6 @@ typedef struct Material_800167E0 {
 } Material_800167E0;
 s32 TextureSet_SetTextures(void *arg0, s32 arg1) {
     u32 PairList_Count(void *);
-    void Memory_DeleteArray(void *);
-    void *Memory_NewArray(u32);
     Material_800167E0 *self = arg0;
     Slot_800167E0 *source = (Slot_800167E0 *)arg1;
     s32 i;
@@ -418,8 +414,6 @@ typedef struct Material_8001698C {
 } Material_8001698C;
 s32 TextureSet_SetPalettes(void *arg0, s32 arg1) {
     u32 PairList_Count2(void *);
-    void Memory_DeleteArray(void *);
-    void *Memory_NewArray(u32);
     Material_8001698C *self = arg0;
     Slot_8001698C *source = (Slot_8001698C *)arg1;
     s32 i;
@@ -506,7 +500,6 @@ typedef struct Material_80016B38 {
 } Material_80016B38;
 extern "C" {
     extern u8 lbl_80146008[];
-    void Memory_DeleteArray(void *);
     void *ModelTextures_Destroy(void *, s32);
 }
 extern "C" void *TextureSet_Destroy(Material_80016B38 *self, s32 arg1) {

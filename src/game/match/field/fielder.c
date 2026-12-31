@@ -1,5 +1,7 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
 s32 Fielder_TagRunnersMidMotion(void);
 extern void Play_RaiseDust(f32, f32);
 extern void Fielder_StartThrow(void);
@@ -110,8 +112,6 @@ static inline s32 fn_1_368984_check(void) {
     }
     return 1;
 }
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void Rand_RangeFromMatch(s32);
 void Umpire_ShowCallText(s32);
 #pragma cplusplus on

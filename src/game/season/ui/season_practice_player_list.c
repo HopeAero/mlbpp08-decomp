@@ -1,5 +1,11 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -46,14 +52,9 @@ extern void SeasonPracticePlayerList_DestroyFromRoster(u8 *arg0, int arg1);
 extern void *SeasonPracticePlayerRow_Destroy(u8 *arg0, int arg1);
 extern void SeasonPracticePlayerRow_Build(u8 *self);
 extern int SeasonPracticeCamera_Destroy(int arg0, int arg1);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_161AF0[3] = { 0, 0, (void *)SeasonPracticePickList_Destroy };
 void *lbl_1_data_161AFC[3] = { 0, 0, (void *)SeasonPracticeEntryMap_Destroy };
 void *lbl_1_data_161B08[3] = { 0, 0, (void *)SeasonPracticePickList_Free };
@@ -99,9 +100,6 @@ extern void *SeasonPracticeBoard_Create(void *);
 extern void SeasonPracticeBoard_Init(void *);
 void *SeasonPracticePlayerList_Create(void *arg0);
 extern void *lbl_1_data_161B20[];
-extern void Task_Start(void *, void *, s32);
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VObj6BB504 {
 public:
@@ -123,7 +121,6 @@ class Obj6B67B0 {
 typedef void (Obj6B67B0::*Obj6B67B0Fn)();
 #pragma cplusplus reset
 extern void *lbl_1_data_161AF0[];
-extern void *Memory_NewInHeap(s32, s32);
 void *SeasonPracticePickList_Init(void *);
 void SeasonPracticeEntryTree_Init(void *arg0);
 void SeasonPracticeEntryMap_Find(int *arg0, void *arg1, void *arg2);
@@ -212,8 +209,6 @@ extern void PlayerPlateHolder_Set(void *, void *);
 extern void *PlayerPlateHolder_Access(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
-extern void Picture_Load(void *, s32, s32);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Node6BA9F0v {
 public:
@@ -1387,7 +1382,6 @@ public:
     virtual void v48(s32);
     virtual void v4C(s32, s32, s32);
 };
-extern "C" void Node_SetChildrenDrawPass(void *, int);
 extern "C" void CursorFrame_SetStill(void *);
 extern "C" void SeasonPracticeGaugeHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6BB9A8;

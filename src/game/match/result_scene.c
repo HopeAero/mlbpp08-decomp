@@ -1,5 +1,8 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern s32 Replay_IsIdle(s32 arg0);
 extern void *FeatBanner_New(void *arg0);
@@ -80,7 +83,6 @@ static inline void V16D_set(V16D *d, const V12D *s) {
     d->b = s->b;
     d->c = s->c;
 }
-extern void Screen_AttachNode();
 #pragma cplusplus on
 struct Cls302040 {
     void f0(); void f1(); void f2(); void f3();
@@ -102,7 +104,6 @@ struct PmfWrap302040 {
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *Memory_New(u32);
 extern "C" void *ModelNode_Init(void *obj);
 static inline void *NewModel315FE8(void) {
     void *p = Memory_New(0x110);
@@ -152,7 +153,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -187,11 +187,6 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
-
-extern void Memory_Delete(void *);
-
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -392,8 +387,6 @@ static V12D s_2F63B4_src5;
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -481,11 +474,6 @@ static V12D s_2F8534_src30;
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
-#pragma cplusplus on
-extern "C" void *Memory_New(u32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -683,7 +671,6 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 
 #pragma cplusplus on
 extern "C" {
-void *Memory_New(u32);
 }
 
 extern "C" {
@@ -1496,7 +1483,6 @@ extern "C" void ResultScene_PlaceSingleHero(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void *Memory_New(u32);
 extern void *DressedFieldModel_Create(void *);
 extern int DressedFieldModel_Init(void *, int, int);
 extern void Model_SetExpression(void *, int);
@@ -1658,10 +1644,7 @@ extern void fn_1_114578(void);
 extern void fn_1_11457C(void);
 extern void fn_1_319FC0(void);
 extern void fn_1_DD6A4(void);
-extern void Node_QueryType(void);
 extern void Node_Update(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern const u8 lbl_1_rodata_26660[68];
 extern const u8 lbl_1_rodata_266A4[60];
 const u8 lbl_1_rodata_26660[68] = {

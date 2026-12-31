@@ -1,5 +1,7 @@
 /* Functions from 0x005EC5C8 to 0x005ECD84 of ovl_main. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* a text of the list: its file, a list of ten identifiers, one or two texts and one more identifier */
@@ -66,7 +68,6 @@ extern void *Picture_AddEmpty(void *);
 extern void *TimedValue_New(void);
 extern void *Window_New(void *);
 
-extern void Memory_Delete(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 u32 SeasonPictureKind_GetFile(s32 arg0);
@@ -97,7 +98,6 @@ extern void PictureHolder_Destroy();
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -181,7 +181,6 @@ extern "C" void *Window_New(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Memory_Delete();
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -425,9 +424,6 @@ extern "C" void *SeasonPictureLights_Destroy(u8 *arg0, s32 arg1) {
 
 #pragma fp_contract off
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

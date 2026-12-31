@@ -1,5 +1,7 @@
 /* Functions from 0x005E10F4 to 0x005E3664 of ovl_main. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -71,8 +73,6 @@ extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
-extern void Memory_Delete(void *);
-extern void UpdateTask_Create(void *);
 extern void TeamIdList_Create(void *);
 
 extern void *lbl_1_data_152058[];
@@ -91,7 +91,6 @@ void InsertEntry_Init(void *);
 void InsertList_Clear(void *);
 void InsertListNode_Free(void *);
 s32 InsertListNode_Destroy(s32, int);
-extern void Memory_Delete(void *);
 extern void *Season_GetUserTeam(void);
 void *Scene_GetManager(void);
 extern void Scene_AddFile(void *, void *);
@@ -107,7 +106,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern void *Memory_New(s32);
 
 extern s32 *IntListIter_Get(void **);
 void IntListIter_Set(void *, s32, s32);
@@ -119,12 +117,10 @@ typedef struct Unk3DD330 {
     s32 unk8;
 } Unk3DD330;
 
-extern void Memory_Delete(void *);
 extern s32 Season_CountTeams(void);
 extern void TeamIdList_Add(void *, s32 *);
 extern void TeamIdList_Begin(void *, void *);
 extern int Random_GetRange(s32, s32);
-extern void UpdateTask_Destroy(void *, s32);
 extern void Task_Start(void *, s32, s32);
 extern void *TeamIdList_Destroy(void *, int);
 extern void fn_1_32EB0(void *);
@@ -257,7 +253,6 @@ extern s32 Roster_GetTeamSize(s32, s32);
 
 #pragma use_lmw_stmw on
 
-s32 Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline on
 
@@ -1080,8 +1075,6 @@ extern void InsertHost_StepLoad(s32 arg0);
 extern int InsertListNode_GetPrev(int* arg0);
 extern s32 InsertListNode_GetNext(void *arg0);
 extern void *InsertListNode_GetData(void *arg0);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 
 /* Works out how many prospects of each group of positions come this year. */
 s32 Draft_CalcGroupSize(void *arg0, s32 arg1, f32 arg2) {
@@ -1849,7 +1842,6 @@ void *InsertRow_CreatePanel(void *arg0, void *arg1, int arg2, void *arg3) {
 #pragma cplusplus on
 extern "C" void *InsertListNode_Init(void *, Unk5E30Entry);
 void InsertList_PushBack(void *__restrict arg0, void *__restrict arg1) {
-    s32 Memory_NewInHeap(s32, s32);
     void *InsertListNode_Init(void *, Unk5E30Entry);
     void *node = (void *)Memory_NewInHeap(0x14, 1);
     if (node != 0) {
@@ -2026,7 +2018,6 @@ void *InsertListNodeBase_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void Memory_Delete();
 
 #pragma dont_inline off
 

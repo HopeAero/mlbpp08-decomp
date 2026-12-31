@@ -1,5 +1,8 @@
 /* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 extern void **ScrollNodeListIter_Deref(void *);
@@ -18,8 +21,6 @@ extern void fn_1_D89B4(void *, s32);
 extern void fn_1_D881C(void *, s32);
 extern void LifeStatsCells_DestroyRowList(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
-extern void UpdateTask_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_14D1A8[];
 
 extern void fn_1_3349F4(void *, f32);
@@ -258,12 +259,10 @@ extern "C" void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-s32 Memory_NewInHeap(s32, s32);
 
 extern void *ScrollListBase_Create(void *, void *);
 
 extern void *ScrollListBase_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -282,7 +281,6 @@ extern void Pane_SetRect(void*, s32);
 extern void ScrollListBase_ClearCustomSteps(void *);
 
 #pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *Engine_GetSound(void);
 extern "C" void ListCursor_MoveLeft(void *);
 extern "C" void ListCursor_MoveUp(void *);
@@ -339,7 +337,6 @@ void ScrollListBase_UpdateHoldSpeed(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void UpdateTask_Create(void *);
 extern void ListCursor_Create(void *);
 extern void fn_1_D87DC(int *, int);
 extern void fn_1_D8974(int *, int);
@@ -549,8 +546,6 @@ extern "C" void fn_1_59AF60(void);
 extern "C" s32 fn_1_59B8AC(void);
 extern "C" s32 fn_1_59B91C(void);
 extern "C" s32 fn_1_59B924(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
 /* Creates and attaches a scroll bar of a given length to the scrolling list. */
 extern "C" void ScrollListBase_AddScrollBar(void *arg0, void *arg1) {
@@ -1202,7 +1197,6 @@ void ScrollListBase_SetSoundEnabled(u8 *arg0, u8 arg1) {
 }
 
 extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 /* Plays a menu sound effect if sounds are enabled for the list. */
 void ScrollListBase_PlaySound(u8 *arg0, s32 arg1) {
     if (arg0[0x663] != 0) {

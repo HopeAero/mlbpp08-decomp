@@ -1,5 +1,12 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -12,12 +19,7 @@ void ScrollBar_SetPosition(void *, s32, s32);
 #pragma cplusplus on
 class VArg4F9190 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
-extern void Memory_DeleteArray(void *);
-extern void *Memory_NewArray(u32);
 extern u8 fn_1_2B5940(void *);
-void Screen_AttachNode(void *, void *);
-extern void Picture_Load(void *, s32, s32);
-extern void *Memory_NewInHeap(s32, s32);
 extern void *lbl_1_data_143368[];
 extern void *PlayerTable_GetById(u16);
 void *UsedNumberList_Create(void *);
@@ -58,21 +60,15 @@ extern void *lbl_1_bss_13428;
 extern void *lbl_1_bss_13434;
 extern void *lbl_1_bss_1343C;
 extern s32 Player_GetDayGameTrait(void *arg0);
-extern void *Memory_New(u32);
 
-extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern void Panel_SetPalette(void *, s32);
-extern s16 *Layout_GetPlace(s32, s32);
-extern void Task_Start(void *, void *, s32);
 extern s8 Player_HasBattlerTrait(void *);
 extern s8 Player_HasPokerFaceTrait(void *);
 extern void *EditTraitMenu_Create(void *);
 extern u8 lbl_1_data_143678[224];
 extern void MenuScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void *Player_Create(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -94,8 +90,6 @@ s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound();
-void Sound_PlayEffect(void *, s32);
 void Player_SetPopularPitcherTrait(void *arg0, s8 arg1);
 void Player_SetPopularBatterTrait(void *arg0, s8 arg1);
 s8 Player_HasPopularPitcherTrait(void *arg0);
@@ -114,7 +108,6 @@ extern __declspec(section ".data") u32 gLifeStats;
 
 extern void fn_1_17308(void *);
 extern void *Scene_GetManager(void);
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -220,11 +213,6 @@ extern void *FileData_GetAddress(int, void *);
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 
 #pragma use_lmw_stmw on
 
@@ -270,7 +258,6 @@ extern u16 Player_GetId(void *);
 
 #pragma cplusplus on
 
-extern "C" void *Engine_GetFiles(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -297,7 +284,6 @@ extern "C" void *Engine_GetFiles(void);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-extern "C" void Picture_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -375,7 +361,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 #pragma opt_common_subs reset
 #pragma dont_inline reset
 
-extern void *Engine_GetFiles(void);
 extern void FileLoader_AreLoaded(void *, void *);
 
 #pragma function_align 4
@@ -421,8 +406,6 @@ extern u16 Player_GetBattingForm(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
-void Picture_Destroy(void *, s32);
 
 extern u16 Player_GetUniformNumber(void *);
 extern void NumberText_SetUniformNumber(void *, u16, s32);
@@ -611,8 +594,6 @@ extern "C" {
 void Player_Destroy(void *, int);
 void *EditNumberMenu_DestroyList(register void *arg0, register int arg1);
 void MenuScreen_Destroy(void *p, int f);
-void Picture_Destroy(void *, s32);
-void Memory_DeleteArray(void *);
 void __destroy_arr(void *, void *, s32, s32);
 void __destroy_new_array(void *, void *);
 }
@@ -1920,7 +1901,6 @@ void Memory_Clear(void *, s32);
 u16 Roster_GetSlotPlayerId(void *);
 u32 Player_GetVoiceKey(void *);
 int Player_IsUsed(void *obj);
-s16 *Layout_GetPlace(s32, s32);
 extern void *lbl_1_bss_13428;
 extern void *lbl_1_bss_13434;
 extern void *lbl_1_bss_1343C;
@@ -2824,7 +2804,6 @@ s32 EditTraitMenu_GetCarelessChoice(void *arg0) {
 }
 
 extern void *EditTraitMenu_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void *Player_Create(void *);
 extern s8 Player_GetClutchTrait(void *arg0);
 /* Tells the special ability editor how the batter does with runners in scoring position, in five steps. */
@@ -3280,7 +3259,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_34A28[12] = { 1671, 3037, 832, 839, 308, 671, 1673, 1983, 2988, 1545, 0, 0 };
 const f64 lbl_1_rodata_34A58[3] = { 4503601774854144.0, 43980473745408.0, 2473901704832.0 };
 void *lbl_1_data_14328C[55] = {

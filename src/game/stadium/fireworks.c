@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
 #pragma cplusplus on
 struct VObj08 {
@@ -21,7 +22,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 }
 #pragma cplusplus reset
 
-extern s32 Memory_New(s32);
 typedef struct { f32 x, y, z, w; } Q6FBA00;
 #pragma cplusplus on
 struct FieldVec {

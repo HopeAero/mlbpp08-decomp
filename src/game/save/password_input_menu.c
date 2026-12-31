@@ -1,5 +1,13 @@
 /* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
@@ -15,10 +23,7 @@ extern void *Player_GetSavedName(void *);
 extern void NameScreen_GetShownName(void *, void *);
 extern void Player_SetVoiceKey(void *, int);
 extern void Player_SetFirstName(void *, void *);
-extern void Task_Kill(void *);
 extern u16 NameScreen_GetVoiceId(u8 *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void Player_Copy(void *, void *);
 extern s32 YesNoWindow_IsWaiting(void *);
 extern s32 YesNoWindow_ReadAnswer(void *);
@@ -94,19 +99,15 @@ struct VCls2CC2C4 {
     virtual void vfC0(s32, s32);
 };
 #pragma cplusplus reset
-extern void Picture_Create(void *);
 extern void *__construct_array(void *, void *, void *, s32, s32);
 extern void Player_Create(void *);
 
 extern void MenuScreen_Build(void *);
 extern void Player_Destroy(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Destroy(void *, s32);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 extern void MenuScreen_Init(void *);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 void *DataMenu_GetText(s32 arg0);
 
 extern void ListCursor_Destroy(void *);
@@ -268,7 +269,6 @@ void * PasswordInputMenu_Create(void * p_) {
 }
 
 #pragma cplusplus on
-extern "C" s32 Memory_Delete(...);
 extern "C" s32 Password_Destroy(...);
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
@@ -369,7 +369,6 @@ extern s32 Password_Decode(void *);
 extern s32 Password_SetText(void *, void *);
 extern s32 Password_CopyPlayerOut(void *, void *);
 extern void ScrollBar_SetPosition(void *, s32, s32);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void SlideGroup_Add(void *, void *);
 extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 extern s32 PasswordInputMenu_MoveCaretRight(u8 *);
@@ -382,13 +381,6 @@ extern void PasswordInputMenu_SetChar(u8 *, s32, u16);
 extern void PasswordInputMenu_InsertChar(u8 *, s32, u16);
 extern void PasswordInputMenu_DeleteChar(u8 *, s32);
 extern void *Screen_GetLayer(void *, s32);
-extern void Screen_AttachNode(void *, void *);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 extern void *Screen_CreatePanel(void *, s32);
 extern void Panel_SetPalette(void *, s32);
 extern void *Label_Add(void *, s32, s32);
@@ -571,7 +563,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 u8 lbl_1_data_73480[512] = {
     0, 220, 0, 221, 0, 222, 0, 223, 0, 224, 0, 225, 0, 226, 0, 227, 0, 228, 0, 229, 0, 230, 0, 231, 0, 232, 0, 233,
     0, 234, 0, 235, 0, 236, 0, 237, 0, 238, 0, 239, 0, 240, 0, 241, 0, 242, 0, 243, 0, 244, 0, 245, 32, 252, 32,

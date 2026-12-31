@@ -1,5 +1,7 @@
 /* Functions from 0x002316B8 to 0x00232828 of ovl_main. */
 #include "common.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 class VNode232598 {
@@ -50,13 +52,6 @@ void *ClippedParts_DestroyEnd(void *, int);
 extern void Math_ClearVec4(void *);
 extern void NumberText_ClearBox(void *);
 void *ClippedParts_Create(void *);
-#pragma cplusplus on
-extern "C" int Memory_NewInHeap(s32, s32);
-
-
-#pragma cplusplus reset
-
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -90,7 +85,6 @@ extern void Memory_Delete(void*);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-int Memory_NewInHeap(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -542,7 +536,6 @@ void SlideGroup_StartAll(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 void SlideGroup_Start(void *arg0, void *arg1, s32 mode, s32 edge, s32 follow, s32 frames) {
     u32 *SlideGroup_FindPiece(s32, u32);
     s32 SlideGroup_RoundUpToStep(void *, s32, u32);
-    void *Engine_GetGraphics(void);
     s32 Screen_GetPixelHeight(void *);
     f32 Pane_GetY(void *);
     void Vec4_Set(void *, f32, f32, f32, f32);

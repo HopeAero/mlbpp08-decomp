@@ -1,5 +1,9 @@
 /* Functions from 0x00570D4C to 0x005713B0 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 class Vt570318 {
@@ -21,8 +25,6 @@ public:
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
 
-extern void Memory_Delete(void *);
-void *Memory_New(u32);
 extern void WindowBox_SetScale(void *, f32, f32);
 #pragma cplusplus on
 class Obj5712E4 {
@@ -34,9 +36,6 @@ public:
 #pragma cplusplus reset
 #pragma cplusplus on
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void *Memory_New(u32);
-extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
@@ -78,7 +77,6 @@ extern void PlayerNameCard_ShowPlayer();
 
 #pragma cplusplus reset
 
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -511,14 +509,9 @@ extern "C" void Window_SetSize(void);
 extern "C" void WindowBox_SetInnerHeight(void);
 extern "C" void WindowBox_SetInnerWidth(void);
 extern "C" void WindowBox_SetInnerSize(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
-extern "C" void Picture_Draw(void);
 
 /* Hides the draft details and resets the window size. */
 extern "C" void DreamDraftWindow_HideDraftContents(u8 *arg0) {

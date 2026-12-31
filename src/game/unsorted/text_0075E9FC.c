@@ -1,5 +1,7 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 extern s32 lbl_1_bss_25A10[];
 /* Packs this screen loads (0 ends each list). */
 const u32 lbl_1_rodata_4D468[10] = { 0xd6, 0x687, 0xbdd, 0x84, 0x49e, 0x219, 0x21a, 0x164, 0xbff, 0x0 };
@@ -369,8 +371,6 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern u8 *gGameState;
 extern void *gAtBat[];
 

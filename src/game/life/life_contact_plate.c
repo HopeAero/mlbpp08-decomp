@@ -1,10 +1,11 @@
 /* Functions from 0x004BD37C to 0x004BF770 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void *Memory_New(int);
 extern void PlayerPlate_Destroy(void*, int);
-extern void Memory_Delete(void*);
 typedef struct L4BD37C_Ent { s32 unk0; s32 unk4; u8 unk8; s32 unkC; u32 unk10; } L4BD37C_Ent;
 const L4BD37C_Ent gLifePitchingColumns[35] = {
     { 0x23, 0x1C, 4, 7, 0x400753BC }, { 0x2A, 0x1D, 6, 9, 0x40075404 }, { 0x32, 0x1E, 4, 8, 0x4007556C },
@@ -57,7 +58,6 @@ const L4BD37C_Ent lbl_1_rodata_2E9C4[5] = {
 };
 extern void *lbl_1_data_13DC68[];
 extern void PlayerPlate_Create(void *);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 struct V4BD48C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(void *); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(int, int, int); };
 #pragma cplusplus reset
@@ -158,9 +158,6 @@ extern "C" void PlayerPlate_ShowPackedPlayer(void);
 extern "C" void PlayerPlate_ShowPlayer(void);
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void fn_1_4E16C0(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

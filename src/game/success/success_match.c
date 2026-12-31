@@ -1,5 +1,9 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
@@ -21,9 +25,6 @@ extern void Player_Destroy(void *, int);
 extern void __destroy_arr(void *, void (*)(void *, int), u32, u32);
 extern int Input_IsAcceptPressed(int);
 extern u8 Player_GetContact(u8 *);
-extern void Memory_Delete(void *);
-extern void UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, int);
 extern void Sound_Post(int);
 typedef struct S1FC624 { u8 pad[0x8C]; s32 target; s32 cur; } S1FC624;
 extern void Fade_SetFrames(int);
@@ -93,8 +94,6 @@ extern s32 fn_1_1CBA58(void);
 extern void Fade_StartTo(f32);
 extern void *SuccessPreMatchMenu_Create(void *);
 extern void Match_SetMenuSide(s32);
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 extern u8 *gMatch;
 extern void PreMatchMenu_Create(void *);
 extern f32 Fade_GetOpacity(void);
@@ -155,11 +154,6 @@ extern void FielderMenu_Create(void*);
 #pragma use_lmw_stmw reset
 
 #pragma fp_contract off
-
-#pragma cplusplus on
-extern "C" s32 Task_Kill(...);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -227,8 +221,6 @@ void* SuccessPoints_Destroy(register void* arg0, register int arg1) {
 
 /* Makes the points screen of Success. */
 void *SuccessPoints_New(void *arg0) {
-    extern void *Memory_New(s32);
-    extern void Task_Start(void *, void *, s32);
     extern void *SuccessPoints_Create(void *);
     void *p = Memory_New(0x3C60);
     if (p != 0) {
@@ -406,7 +398,6 @@ extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E1C94(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_53398[58] = {
     0, 0, (void *)SuccessPoints_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)PointsScreen_LoadFiles,
@@ -489,15 +480,12 @@ void fn_1_1F71C8(void) {
 
 void fn_1_1F71CC(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
-    extern void UpdateTask_OnMessage(void *, void *);
     fn_1_B84E0(arg1);
     UpdateTask_OnMessage(arg0, arg1);
 }
 
 /* Makes the screen to change batters and fielders in a Success match. */
 void *SuccessFielderMenu_New(void *arg0) {
-    extern void *Memory_New(s32);
-    extern void Task_Start(void *, void *, s32);
     extern void *SuccessFielderMenu_Create(void *);
     void *p = Memory_New(0x3260);
     if (p != 0) {
@@ -1777,7 +1765,6 @@ void fn_1_1F9DE4(void *arg0) {
 
 extern void MenuScreen_Refresh(void);
 extern void *Engine_GetSound(void);
-extern void Sound_PlayMusic(void *, s32, s32);
 void fn_1_1F9E48(void) {
     MenuScreen_Refresh();
     if (fn_1_1CBA60() != 0 || fn_1_1CBA58() != 0) {
@@ -1980,7 +1967,6 @@ extern "C" s32 SuccessPitcherMenu_GoBack(Obj1F73C8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void *Memory_NewInHeap(s32, s32);
 Unk8003E330 *SuccessPasswordInput_Create(Unk8003E330 *);
 /* Makes the screen to type a player's password inside Success. */
 u8 *SuccessPasswordInput_New(void *arg0) {
@@ -2070,7 +2056,6 @@ void* SuccessAbilityList_Destroy(void* arg0, int arg1) {
 void fn_1_1FA74C(void *arg0, void *arg1) {
     s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
-    void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();
     }
@@ -2332,8 +2317,6 @@ s32 SuccessAbilityList_IsReady(u8 *arg0) {
 
 /* Opens the panel at the bottom with vitality, money, motivation and abilities. */
 void *SuccessStatusPanel_Open(void *arg0) {
-    extern void *Memory_NewInHeap(s32, s32);
-    extern void Task_Start(void *, void *, s32);
     extern void *SuccessStatusPanel_Create(void *);
     extern void *gSuccessStatusPanel[];
     if (gSuccessStatusPanel[0] != 0) {
@@ -2384,7 +2367,6 @@ void* SuccessStatusPanel_Destroy(void* arg0, int arg1) {
 void SuccessStatusPanel_ForgetChild(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0x84)) {
             *(void **)((u8 *)arg0 + 0x84) = 0;

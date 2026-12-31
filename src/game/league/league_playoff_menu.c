@@ -1,5 +1,11 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
@@ -85,11 +91,6 @@ static inline LNode3FF2A8 *PopFront3FF2A8(u8 *list) {
     return node;
 }
 #pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(u32);
-extern "C" void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-#pragma cplusplus reset
 static inline BOOL InRange1B1C(s32 v) {
     if (v >= 0x1B && v <= 0x1C) {
         return 1;
@@ -97,8 +98,6 @@ static inline BOOL InRange1B1C(s32 v) {
     return 0;
 }
 extern u8 *gField;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
@@ -111,7 +110,6 @@ extern "C" {
  * their original file's .data, so they go first once this file is split at League_SetMatchIndex. */
 }
 #pragma cplusplus reset
-extern void Picture_SetData(void *, void *);
 extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 extern void *Text_GetSeasonText(s32, s32);
 extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
@@ -251,12 +249,10 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void Memory_Delete(void *);
 extern void fn_1_17308(void *);
 void Screen_Update(void *);
 void fn_1_CD8D4(void *);
 void Screen_SetState(void *, s32);
-void *Engine_GetSound(void);
 void *Screen_GetLayer(s32, s32);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_SetKind(void *, s32);
@@ -648,11 +644,7 @@ extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus on
 
-extern "C" void *SurfBuilder_Create(u32 size);
 extern "C" void NumberText_SetSpacing(void *obj, s32 value);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
 
 extern "C" __attribute__((never_inline)) inline void *Math_SetPoint(void *p, f32 x, f32 y) {
     f32 *v = (f32 *)p;
@@ -695,7 +687,6 @@ extern void NumberText_SetSpacing(void *, s32);
 
 extern "C" int YesNoWindow_IsWaiting(void *);
 extern "C" int YesNoWindow_ReadAnswer(void *);
-extern "C" void *Engine_GetSound(void);
 
 #pragma cplusplus reset
 int League_IsUnsaved(void);
@@ -1257,8 +1248,6 @@ void LeaguePlayoffMenu_MoveLeft(void *arg0) {
 class V39F424 { public: virtual void v008(); virtual void v00C(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01C(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02C(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03C(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04C(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05C(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06C(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07C(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08C(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09C(); virtual void v0A0(); virtual void v0A4(); virtual void v0A8(); virtual void v0AC(); virtual void v0B0(); virtual void v0B4(); virtual void v0B8(); virtual void v0BC(); virtual void vC0(s32, s32); };
 extern "C" {
 extern s32 LeaguePlayoffMenu_GetFocus(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 extern void Screen_SetState(void *, s32);
 extern void LeaguePlayoffMenu_SetStep(void *, int);
@@ -1348,15 +1337,10 @@ void LeaguePlayoffMenu_PressCancel(void *arg0) {
 extern "C" {
 extern s32 LeagueTeam_GetBackdropPicture(void *);
 extern s32 LeagueTeam_GetBackdropFile(s32);
-extern void *SurfBuilder_Create(u32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void LeaguePlayoffMenu_AddWinLines(u8 *);
 extern void *Picture_AddEmpty(void);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern s32 LeaguePlayoff_GetTeam(u32);
 extern void LeaguePlayoffMenu_BuildScores(u8 *);
-extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 }
 struct Vec39F748 { f32 v[4]; Vec39F748() {} } __attribute__((aligned(16)));
 typedef struct S39F748 {
@@ -1630,13 +1614,9 @@ s32 LeaguePlayoffMenu_FindNextMatch(void *arg0) {
 extern "C" {
 extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
-extern void *SurfBuilder_Create(u32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void LeaguePlayoffMenu_AddWinLines(u8 *);
-extern void *SurfBuilder_Build(void *, s32);
 extern s32 LeaguePlayoff_GetTeam(u32);
 extern void LeaguePlayoffMenu_BuildScores(u8 *);
-extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 }
 typedef struct R3A02C8 { s32 a, b, c, d, e, f, g; } R3A02C8;
 struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
@@ -1792,7 +1772,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_12B228[60] = {
     0, 0, (void *)LeaguePlayoffMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LeaguePlayoffMenu_Release, (void *)LeaguePlayoffMenu_Init, (void *)SeasonScreen_AreFilesReady, (void *)LeaguePlayoffMenu_RequestFiles,

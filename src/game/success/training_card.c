@@ -1,5 +1,9 @@
 /* Functions from 0x00224BD0 to 0x0022B43C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern void Layout_LoadPoint(f32 *, void *, void *);
@@ -12,8 +16,6 @@ class V226668 { public: virtual void vf08(); virtual void vf0C(); virtual void v
 #pragma cplusplus reset
 extern u8 lbl_1_bss_BA58[232];
 extern void *lbl_1_data_5FAF0[];
-extern void Memory_Delete(void*);
-extern void *Memory_New(u32);
 #pragma dont_inline on
 extern s32 Rand_Range(s32);
 
@@ -73,8 +75,6 @@ namespace qBA58 { extern "C" StateBA58 lbl_1_bss_BA58; }
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void *Picture_Create(void *);
-extern "C" void Picture_Destroy(void *, s32);
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
 extern "C" void TrainingCard_Build(void *);
 
@@ -108,8 +108,6 @@ extern "C" void *TrainingCard_New(void *arg0, u8 *arg1) {
 }
 #pragma cplusplus reset
 
-extern void Screen_DetachNode(void *);
-extern void Picture_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
 extern "C" void *TrainingCard_Destroy(void *arg0, s32 arg1) {
@@ -152,12 +150,9 @@ extern "C" void *TrainingCard_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 class Trophy3D { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" {
-extern void Screen_AttachNode(void *, void *);
 extern void *SurfBuilder_Create(u32);
 extern void SurfBuilder_AddGroup(int, int, int);
 extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 extern void Picture_SetPaletteOffset(void *, u8);
 extern void Layout_LoadPoint(f32 *, void *, void *);
 extern void Vec_Subtract(f32 *, void *, void *);
@@ -281,12 +276,10 @@ extern "C" void TrainingCard_TurnFaceDown(void *arg0) {
 extern "C" void SurfBuilder_Clear(void *);
 extern "C" void TrainingCard_ShowSuccess(u8 *arg0) {
     extern void Vec_Subtract(f32 *, void *, void *);
-    extern void Picture_Load(void *, s32, s32);
     extern void Picture_SetPaletteOffset(void *, u8);
     extern void SurfBuilder_Clear(void *);
     extern void SurfBuilder_AddGroup(int, int, int);
     extern void *SurfBuilder_Build(void *, s32);
-    extern void Picture_SetData(void *, void *);
     f32 diff[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
@@ -479,9 +472,6 @@ s32 TrainingCard_IsSuccessShown(s32 arg0) {
 #pragma dont_inline reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

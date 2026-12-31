@@ -1,5 +1,12 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 extern u32 lbl_1_data_12A150[];
@@ -106,11 +113,6 @@ class Obj394148 { public:
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
 #pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(u32);
-extern "C" void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-#pragma cplusplus reset
 static inline BOOL InRange1B1C(s32 v) {
     if (v >= 0x1B && v <= 0x1C) {
         return 1;
@@ -118,8 +120,6 @@ static inline BOOL InRange1B1C(s32 v) {
     return 0;
 }
 extern u8 *gField;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void HelpBox_SetText(void *, void *);
 extern void *SeasonTeamCell_New(void *, s32, u8);
 extern void *LeagueTeamNamePlate_New(void *, s32, s32, s32);
@@ -130,7 +130,6 @@ extern "C" {
 extern u32 lbl_1_data_12A150[3];
 }
 #pragma cplusplus reset
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -216,7 +215,6 @@ public:
 #pragma cplusplus reset
 extern void fn_1_E4D1C(void *);
 extern s32 League_GetMatchesPerDay(void);
-void Memory_DeleteArray(void *);
 #pragma cplusplus on
 struct Obj38DEEC {
     char pad[0x2ba4];
@@ -257,8 +255,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void *Memory_NewInHeap(s32, s32);
-extern void Memory_Delete(void *);
 void LeagueInput_Press(s32, s32);
 extern void fn_1_17308(void *);
 void Screen_Update(void *);
@@ -299,8 +295,6 @@ extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 extern void LeagueTeamNamePlate_SetTeam(void *, s32);
 
 extern void fn_1_CD87C(void *, int);
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 #pragma push
 #pragma optimize_for_size on
 
@@ -954,7 +948,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_27F18[8] = { 31, 1607, 1134, 2373, 1671, 3037, 537, 0 };
 const s32 lbl_1_rodata_27F38[15] = { 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 };
 
@@ -1109,7 +1102,6 @@ extern "C" void Text_CopyTrimmed(u16 *, u16 *, s32);
 extern "C" s32 Memory_Sort(void *, u32, s32, void *);
 extern "C" s32 LeagueInjuryList_Add(void *);
 extern "C" int LeagueInjuryScreen_CompareEntries(int *, int *);
-extern "C" void *Memory_NewArray(u32);
 extern "C" void LeagueInjuryScreen_FillList(void *arg0) {
     u8 *self = (u8 *)arg0;
     S3938B4 *list;
@@ -2063,10 +2055,8 @@ void LeagueInfoMenu_FillPlayerStats(void * arg0, s32 unused1) {
     ScrollList_SetCount(self->b, self->count, -1);
 }
 
-extern "C" void *SurfBuilder_Create(u32 size);
 extern "C" void NumberText_SetSpacing(void *obj, s32 value);
 extern "C" s32 lbl_1_data_129E08[];
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 void LeagueInfoMenu_BuildBoard(void *p) {
     s32 *t = lbl_1_data_129E08;
     f32 pos[4] __attribute__((aligned(16)));

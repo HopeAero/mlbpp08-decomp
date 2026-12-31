@@ -1,5 +1,11 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "FCE6CWidget.h"
 extern void *Match_GetCustomOptions(s32);
@@ -52,19 +58,16 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
 extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
-extern void Node_SetDrawPass(void *, int);
 extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 extern u8 *gGameState;
 
 void* Scene_GetManager(void);
-extern void Memory_Delete(void *);
 void Scene_SetFiles(void *, void *, s32);
 extern void StepState_Create(void *);
 extern void StepState_Set(void *, s32);
 
 extern void *Picture_Create(void);
-extern void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, void *);
 
 #pragma dont_inline on
@@ -101,7 +104,6 @@ extern void Picture_Load(void *, s32, void *);
 #pragma dont_inline reset
 
 extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma dont_inline on
 
@@ -356,7 +358,6 @@ extern void ListCursor_SetVisibleRows(void *, s32);
 extern void ListCursor_SetIndex(void *, s32);
 extern s32 Scene_GetPrevious(void *);
 extern void ControllerPrompt_Show(void *, s32, s32, s32, s32);
-extern void Node_SetAlphaTree(void *, f32);
 extern void VersusMenu_StoreChoices(Obj758954 *);
 extern void VersusMenu_PlaceCursor(void *, s32, s32, u8);
 extern s32 Input_IsUpPressed(s32);
@@ -586,7 +587,6 @@ extern "C" Obj758954 *VersusMenu_Create(Obj758954 *self) {
 #pragma opt_propagation off
 class O758 { public: virtual ~O758(); };
 typedef struct S758EAC { void *vt; u8 p4[0x3bd0 - 4]; O758 *a3bd0[2]; u8 q0[0x3de0-0x3bd8]; O758 *a3de0[2]; u8 q1[0x3ff0-0x3de8]; O758 *a3ff0[2]; O758 *a3ff8[2]; u8 q2[0x4580-0x4000]; O758 *a4580[2]; u8 q3[0x4e18-0x4588]; O758 *a4e18[2]; u8 q4[0x5020-0x4e20]; O758 *a5020[2][5]; O758 *a5048[2][5]; u8 q5[0x5a70-0x5070]; O758 *a5a70[2][5]; u8 q6[0x64a0-0x5a98]; O758 *a64a0[2]; u8 q7[0x66b0-0x64a8]; O758 *p66b0; u8 q8[0x6734-0x66b4]; O758 *p6734; O758 *a6738[2]; O758 *a6740[2]; u8 q9[0x6960-0x6748]; O758 *a6960[2]; } S758EAC;
-extern "C" void Screen_DetachNode(void *);
 extern "C" void Quad_Destroy(void *, s32);
 extern "C" void SlideGroup_Destroy(void *, s32);
 extern "C" void StepState_Destroy(void *, s32);
@@ -777,7 +777,6 @@ void VersusMenu_Update(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" f32 Node_GetAlpha(void *);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void Sound_Post(s32);
@@ -1297,10 +1296,6 @@ public:
 extern void Screen_AddTitle(void *obj, s32, s32);
 extern void *HelpBox_New(void *obj, s32, s32);
 extern void HelpBox_SetLines(void *obj, s32);
-extern void SurfBuilder_AddFromFileAtPlace(void *obj, s32, s32, s32, s32);
-extern void *SurfBuilder_Create(s32 size);
-extern void SurfBuilder_AddFromFile(void *obj, s32, s32);
-extern void *SurfBuilder_Build(void *obj, s32);
 extern void Picture_SetData(void *obj, void *);
 extern s32 Screen_GetLayer(void *obj, s32);
 extern void Screen_AddHelpItem(void *obj, s32);
@@ -1329,9 +1324,6 @@ extern "C" void CursorFrame_SetOwnPicture(void *, void *);
 /* A 16-byte aligned vector (rectangle or colour). The alignment must sit on the type: on the locals it
    turns off loop strength reduction for the whole function. */
 struct Vec4_75AEF4 { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern "C" void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
-extern "C" void SurfBuilder_AddGroupAtPlace(void *, s32, s32, s32, s32);
-extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
     Vec4_75AEF4 bounds;
     Vec4_75AEF4 screen;
@@ -1863,7 +1855,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_169270[58] = {
     0, 0, (void *)VersusMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)VersusMenu_LoadFiles,

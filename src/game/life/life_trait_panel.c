@@ -1,5 +1,10 @@
 /* Functions from 0x004DC3B8 to 0x004DD838 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -20,19 +25,11 @@ public:
     virtual void vf08(s32);
 };
 #pragma cplusplus reset
-void Screen_AttachNode(void *, void *);
-extern void Picture_Load(void *, s32, s32);
-extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 typedef struct VObj2F0 { u8 pad[0x2F0]; void *obj; } VObj2F0;
-extern void *Memory_New(u32);
 
-extern void Memory_Delete(void *);
-extern s16 *Layout_GetPlace(s32, s32);
-extern void *Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -741,10 +738,6 @@ extern "C" void *LifeGauge_Destroy(VObj2F0 *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" u32 lbl_1_data_141218[2];
 extern "C" u32 lbl_1_data_141220[2];
-extern "C" void *SurfBuilder_Create(u32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, u32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 /* Prepares the energy or fatigue gauge, empty and with 100 as its top. */
 extern "C" void LifeGauge_Build(u8 *arg0, s32 arg1) {
     void *p;
@@ -853,8 +846,6 @@ extern "C" void LifeTraitPanel_StartScroll(u8 *arg0);
 
 #pragma cplusplus on
 extern "C" {
-void Screen_AttachNode(void *, void *);
-void Picture_Load(void *, s32, s32);
 }
 #pragma cplusplus reset
 
@@ -917,15 +908,10 @@ extern "C" void fn_1_6391BC(void);
 extern "C" void fn_1_6391C4(void);
 extern "C" void fn_1_639220(void);
 extern "C" void fn_1_6392A8(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
-extern "C" void Picture_Draw(void);
 void *lbl_1_data_1410F0[12] = {
     0, 0, (void *)LifeTrade_Destroy, (void *)fn_1_4DC5C4, (void *)fn_1_4DC6D8, (void *)LifeTrade_NewsOfTrade,
     (void *)LifeTrade_CanOfferPlayer, (void *)fn_1_4DC530, (void *)LifeTrade_ResetNews,

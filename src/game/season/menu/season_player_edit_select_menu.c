@@ -1,6 +1,12 @@
 /* Functions from 0x00540674 to 0x0055065C of ovl_main, found by decomp-toolkit. */
 typedef struct Obj541 { void **vt; } Obj541;
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void *PlayerTable_GetById(u16);
 extern s32 PageArrows_GetIndex(void *);
@@ -27,7 +33,6 @@ public:
 };
 #pragma cplusplus reset
 extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 class VtObj_1_5449E8 {
@@ -75,7 +80,6 @@ static inline void *L542CA4_Back(void *self) {
     }
     return L542CA4_Deref(p);
 }
-extern void *SurfBuilder_Create(int);
 static inline int L542CA4_Empty(void *self) {
     return M2C_FIELD(self, s32 *, 0xE0) == 0;
 }
@@ -156,8 +160,6 @@ static inline void *q5425F8_at(Q542A8C_It *p) {
 }
 
 extern void *lbl_1_data_146720[];
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, int);
 extern int ScrollListBase_GetIndex();
 extern void ScrollList_SetIndex(void *, int, int, int);
 u16 SeasonPlayerEdit_GetSelectedPlayer(u8 *arg0);
@@ -212,7 +214,6 @@ extern void ScrollList_SetIndex(void *, int, int, int);
 extern void *PlayerTable_GetById(u16);
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -329,12 +330,6 @@ extern "C" int Input_IsCancelPressed(int);
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -425,8 +420,6 @@ extern "C" int Input_IsAcceptPressed(int);
 extern "C" int Input_IsCancelPressed(int);
 extern "C" int Input_IsHelpPressed(void);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 extern "C" int Input_IsDataPressed(int);
 
@@ -988,7 +981,6 @@ extern "C" void SeasonPlayerEditSelectMenu_RestoreRosterCursor(u8 *self) {
 
 extern void SeasonPlayerEditSelectMenu_RefreshRoster(void *);
 
-extern void UpdateTask_TryCast(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_RunState(void);
 extern void SeasonScreen_Init(void);

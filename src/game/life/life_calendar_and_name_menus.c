@@ -1,5 +1,8 @@
 /* Functions from 0x004457B0 to 0x0044E74C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "pair.h"
 #pragma cplusplus on
 struct VObjC0 {
@@ -18,8 +21,6 @@ struct VObjC0 {
     virtual void vfC0(void *, int);
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, int);
 extern void *memset(void *, int, unsigned long);
 extern int LifeDay_GetFlags(void);
 extern int LifeDayFlags_IsDebut(void);
@@ -57,7 +58,6 @@ u32* LifeCalendarMenu_Create(u32* arg0) {
 }
 
 extern void CalendarMenu_Destroy(void *, int);
-extern void Memory_Delete(void *);
 s32 LifeCalendarMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         CalendarMenu_Destroy((void *)arg0, 0);
@@ -355,7 +355,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const s32 gLifeCalendarFiles[10] = { 31, 1607, 671, 1983, 1696, 1688, 3037, 1671, 0, 0 };
 void *lbl_1_data_138208[68] = {
     0, 0, (void *)LifeCalendarMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

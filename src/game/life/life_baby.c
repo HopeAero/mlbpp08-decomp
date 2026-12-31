@@ -1,5 +1,9 @@
 /* Functions from 0x0047E98C to 0x0047F3B0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 void LifeFacePicker_BuildFaces(void *);
@@ -12,13 +16,8 @@ extern s32 lbl_1_data_13B2D8;
 void Layout_LoadPoint(void *, s32, s32);
 void Math_CopyVec4_F118(void *, void *);
 extern void *lbl_1_data_13B2F0[];
-void *Memory_New(u32);
-void Screen_AttachNode(void *, void *);
 void Math_ClearVec4(void *);
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class VObj47F254 {
 public:
@@ -151,9 +150,7 @@ extern s32 lbl_1_data_13B2E8[2];
 extern void *Screen_CreatePanel(void *, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
-void Screen_DetachNode(void *);
 void __destroy_arr(void *, void *, s32, s32);
-void Memory_Delete(void *);
 u8 *Life_GetFamilyMember(s32);
 s32 LifeGirl_GetLook(s32);
 int Life_IsBabyExpected(void *arg0) {
@@ -344,9 +341,6 @@ void LifeFacePicker_BuildPanel(void *arg0) {
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

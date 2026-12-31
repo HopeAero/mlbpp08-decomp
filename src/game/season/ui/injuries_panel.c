@@ -1,5 +1,8 @@
 /* Functions from 0x005E5E4C to 0x005ED5CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
@@ -68,9 +71,6 @@ extern void *Window_New(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 
-extern void *Memory_New(u32);
-extern void Memory_Delete(void *);
-extern void Task_Start(void *, void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void EventPanel_Create();
@@ -336,8 +336,6 @@ extern "C" void TalkPanel_StartLeave(void);
 extern "C" void TalkPanel_TurnPage(void);
 extern "C" void TalkPanel_HasMorePages(void);
 extern "C" void TalkPanel_NeedsAccept(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_152BA8[24] = {
     0, 0, (void *)InjuriesPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)InjuriesPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,

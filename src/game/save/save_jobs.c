@@ -1,5 +1,7 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -81,7 +83,6 @@ extern "C" void SaveStepsJob_OnFinished(C6BB74 *);
 #pragma cplusplus reset
 extern ScreenCallback lbl_1_data_7DD8[];
 extern ScreenCallback lbl_1_data_7ED0[];
-extern void Memory_Free(void *);
 extern void SaveWindow_FinishProgress(void *);
 extern void SaveStep_OnError(void *, void *);
 extern ScreenCallback lbl_1_data_7FB0[];
@@ -248,7 +249,6 @@ extern void SavePort_Close(void *);
 extern void SavePort_Start(void *);
 extern void SaveFile_Destroy(void *, s32);
 extern void FileLoader_ReleaseList(void *, void *);
-extern void *Engine_GetFiles(void);
 extern const s32 lbl_1_rodata_3E00[];
 extern int SaveStates_Get(void *, int, int);
 extern int SaveBlock_GetFile(void *);
@@ -397,7 +397,6 @@ struct C6AB1C : B6B2A8 {
 #pragma cplusplus reset
 extern ScreenCallback lbl_1_data_7D30[];
 extern ScreenCallback lbl_1_data_7DA0[];
-extern void *Memory_NewInHeap(s32, s32);
 extern void *Task_Start(void *, s32, s32);
 extern void *BannerCheckStep_Create(void *);
 extern void SaveStep_OnDone(void *, s32);
@@ -532,7 +531,6 @@ void SectionWriteStep_OnBegin(void *);
 void SectionWriteStep_ShowSaving(void *);
 void SaveWindow_ShowProgress(void *, int, void *, int);
 void WriteStep_Start(void *);
-extern void Memory_Delete(void *);
 extern s32 fn_1_64350(void *);
 extern s32 MainSaveBlock_Get(void *);
 extern s32 SaveWindow_IsYes(void *, s32);
@@ -2445,7 +2443,6 @@ void BannerWriteStep_TakeBlock(void *arg0) {
 extern "C" s32 TPLGet(...);
 extern "C" s32 TPLBind(...);
 extern "C" void *memcpy(void *, const void *, u32);
-extern "C" void *Heap_Alloc(void *, s32, s32);
 extern "C" void *FileData_GetAddress(s32, s32);
 extern "C" s32 FileSaveLayout_GetGameTitle(...);
 extern "C" s32 NANDInitBanner(...);
@@ -3133,7 +3130,6 @@ s32 WindowCloseJob_Destroy(s32 arg0, int arg1) {
 #pragma scheduling on
 #pragma cplusplus on
 extern "C" int WindowCloseJob_BuildSteps(C69BF0 *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     void *WindowCloseStep_Create(void *);
     void SaveStepsJob_FailNoMemory(void *);
     void *a = Memory_NewInHeap(0x20, 1);
@@ -3154,7 +3150,6 @@ extern "C" int WindowCloseJob_BuildSteps(C69BF0 *arg0) {
 #pragma scheduling off
 #pragma scheduling 750
 int WindowCloseJob_CreateHandler(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     void *SilentSaveHandler_Create(void *);
     if (M2C_FIELD(arg0, void **, 4) == 0) {
         void *p = Memory_NewInHeap(0x14, 1);
@@ -3249,7 +3244,6 @@ void* PastReadJob_Destroy(void* arg0, int arg1) {
 }
 
 void *PastReadJob_NewReadStep(void) {
-    void *Memory_NewInHeap(s32, s32);
     void *p = Memory_NewInHeap(0x14, 1);
     if (p != 0) {
         p = PastReadStep_Create(p);
@@ -3275,7 +3269,6 @@ s32 SuccessReadJob_Destroy(s32 arg0, int arg1) {
 }
 
 void *SuccessReadJob_NewReadStep(void) {
-    void *Memory_NewInHeap(s32, s32);
     void *p = Memory_NewInHeap(0x14, 1);
     if (p != 0) {
         p = SuccessReadStep_Create(p);
@@ -3311,7 +3304,6 @@ void MainWriteJob_TakeBlock(void *arg0) {
 }
 #pragma scheduling on
 void *MainWriteJob_NewAskStep(void) {
-    void *Memory_NewInHeap(s32, s32);
     void *p = Memory_NewInHeap(0x14, 1);
     if (p != 0) {
         p = MainSaveAskStep_Create(p);
@@ -3425,7 +3417,6 @@ void* SummaryReadJob_Destroy(void* arg0, int arg1) {
 
 #pragma cplusplus on
 extern "C" int SummaryReadJob_BuildSteps(C6B468 *self) {
-    void *Memory_NewInHeap(s32, s32);
     void *CheckMessageStep_Create(void *);
     void *FileCheckStep_Create(void *);
     void *SummaryReadStep_Create(void *);
@@ -3465,7 +3456,6 @@ extern "C" int SummaryReadJob_BuildSteps(C6B468 *self) {
 
 #pragma scheduling on
 int SummaryReadJob_CreateHandler(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     if (M2C_FIELD(arg0, void **, 4) == 0) {
         void *p = Memory_NewInHeap(0x18, 1);
         if (p != 0) {
@@ -3542,7 +3532,6 @@ s32 BootReadJob_Destroy(s32 arg0, int arg1) {
 extern "C" int BootReadJob_BuildSteps(C6B2A8 *arg0) {
     extern ScreenCallback lbl_1_data_7CA0[];
     int FileCheckJob_BuildSteps(C6B2A8 *);
-    void *Memory_NewInHeap(s32, s32);
     void *MissingSpaceStep_Create(void *);
     void *HeaderReadStep_Create(void *);
     void *QuietReadStep_Create(void *);
@@ -3807,7 +3796,6 @@ void* FileCheckJob_Destroy(register void* arg0, register int arg1) {
 
 #pragma cplusplus on
 extern "C" int FileCheckJob_BuildSteps(C6B2A8 *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     void *CheckMessageStep_Create(void *);
     void *FileCheckStep_Create(void *);
     void SaveStep_SetNext(void *, void *);
@@ -3939,7 +3927,6 @@ extern "C" int FileCreateJob_BuildSteps(C6AFD4 *self) {
 #pragma cplusplus reset
 
 int FileCreateJob_CreateHandler(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     void *WriteSaveHandler_Create(void *);
     if (M2C_FIELD(arg0, void **, 4) == 0) {
         void *p = Memory_NewInHeap(0x18, 1);
@@ -3993,7 +3980,6 @@ void* FileDeleteJob_Destroy(void* arg0, int arg1) {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" int FileDeleteJob_BuildSteps(C6B2A8 *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     void *FileDeleteStep_Create(void *);
     void *WindowCloseStep_Create(void *);
     void SaveStep_SetNext(void *, void *);
@@ -4136,7 +4122,6 @@ void* SlotCheckJob_Destroy(void* arg0, int arg1) {
 
 #pragma cplusplus on
 extern "C" int SlotCheckJob_BuildSteps(C6B2A8 *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     void *CheckMessageStep_Create(void *);
     void *MissingSpaceStep_Create(void *);
     void SaveStep_SetNext(void *, void *);
@@ -4174,7 +4159,6 @@ extern "C" int SlotCheckJob_BuildSteps(C6B2A8 *arg0) {
 #pragma cplusplus reset
 
 int SlotCheckJob_CreateHandler(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     void *CheckSaveHandler_Create(void *);
     if (M2C_FIELD(arg0, void **, 4) == 0) {
         void *p = Memory_NewInHeap(0x18, 1);
@@ -4266,7 +4250,6 @@ extern "C" int SectionWriteJob_BuildSteps(C6B940 *self) {
 #pragma cplusplus reset
 
 int SectionWriteJob_CreateHandler(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     void *WriteSaveHandler_Create(void *);
     if (M2C_FIELD(arg0, void **, 4) == 0) {
         void *p = Memory_NewInHeap(0x18, 1);
@@ -4377,7 +4360,6 @@ s32 RemoteCreateJob_Destroy(s32 arg0, int arg1) {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" int RemoteCreateJob_BuildSteps(C6BCFC *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     void *RemoteNewTitleStep_Create(void *);
     void *RemoteWriteStep_Create(void *);
     void SaveStep_SetNext(void *, void *);
@@ -4432,7 +4414,6 @@ s32 RemoteFirstJob_Destroy(s32 arg0, int arg1) {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" int RemoteFirstJob_BuildSteps(C6B2A8 *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     void *RemoteTitleStep_Create(void *);
     void *RemoteAddressStep_Create(void *);
     void SaveStepsJob_FailNoMemory(void *);
@@ -4576,7 +4557,6 @@ void RemoteReadJob_ClearSteps(s32 *arg0) {
 }
 
 void *RemoteReadJob_NewHeaderStep(void) {
-    void *Memory_NewInHeap(s32, s32);
     void *RemoteHeaderStep_Create(void *);
     void *p = Memory_NewInHeap(0x14, 1);
     if (p != 0) {
@@ -4603,7 +4583,6 @@ s32 RemoteQuietReadJob_Destroy(register s32 arg0, register int arg1) {
 }
 
 void *RemoteQuietReadJob_NewHeaderStep(void) {
-    void *Memory_NewInHeap(s32, s32);
     void *RemoteQuietHeaderStep_Create(void *);
     void *p = Memory_NewInHeap(0x14, 1);
     if (p != 0) {
@@ -5371,7 +5350,6 @@ extern "C" void NandSavePort_LeaveWork(Y6D684 *arg0) {
 #pragma cplusplus reset
 
 void NandSavePort_StartFirstJob(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     extern void *BannerCheckJob_Create(void *);
     void *p = Memory_NewInHeap(0x20, 1);
     if (p != 0) {
@@ -5381,7 +5359,6 @@ void NandSavePort_StartFirstJob(void *arg0) {
 }
 
 void NandSavePort_StartCreateJob(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     extern void *FileCreateJob_Create(void *);
     void *p = Memory_NewInHeap(0x34, 1);
     if (p != 0) {
@@ -5391,7 +5368,6 @@ void NandSavePort_StartCreateJob(void *arg0) {
 }
 
 void NandSavePort_StartDeleteJob(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     extern void *FileDeleteJob_Create(void *);
     void *p = Memory_NewInHeap(0x24, 1);
     if (p != 0) {
@@ -5406,7 +5382,6 @@ void NandSavePort_StartDeleteJob(void *arg0) {
 extern void NandSavePort_StartDeleteJob(void*);
 extern void NandSavePort_StartCreateJob(void*);
 void NandSavePort_StartWriteJob(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     extern void *SectionWriteJob_Create(void *);
     void *p = Memory_NewInHeap(0x2C, 1);
     if (p != 0) {
@@ -5417,7 +5392,6 @@ void NandSavePort_StartWriteJob(void *arg0) {
 
 extern void NandSavePort_StartReadJob(void*);
 void NandSavePort_StartReadJob(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     extern void *SectionReadJob_Create(void *);
     void *p = Memory_NewInHeap(0x24, 1);
     if (p != 0) {
@@ -5427,7 +5401,6 @@ void NandSavePort_StartReadJob(void *arg0) {
 }
 
 s32 NandSavePort_StartResetJob(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     extern void *SaveResetJob_Create(void *);
     void *p = Memory_NewInHeap(0x20, 1);
     if (p != 0) {
@@ -5533,7 +5506,6 @@ void MainSavePort_StartCreateJob(void* arg0) { NandSavePort_StartCreateJob(arg0)
 void MainSavePort_StartDeleteJob(void* arg0) { NandSavePort_StartDeleteJob(arg0); }
 
 void MainSavePort_StartWriteJob(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     extern void *MainWriteJob_Create(void *);
     void *p = Memory_NewInHeap(0x2C, 1);
     if (p != 0) {
@@ -5544,7 +5516,6 @@ void MainSavePort_StartWriteJob(void *arg0) {
 
 extern void MainSavePort_StartQuietReadJob(void*);
 void MainSavePort_StartQuietReadJob(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     extern void *QuietReadJob_Create(void *);
     void *p = Memory_NewInHeap(0x24, 1);
     if (p != 0) {
@@ -5628,7 +5599,6 @@ extern "C" void BootSavePort_StartRequestJob(V6E268 *self) {
 
 extern void BootSavePort_StartBootReadJob(void*);
 void BootSavePort_StartBootReadJob(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     extern void *BootReadJob_Create(void *);
     void *p = Memory_NewInHeap(0x34, 1);
     if (p != 0) {
@@ -6057,7 +6027,6 @@ extern "C" s32 SlotSavePort_StartRequestJob(W6DE2C *arg0) {
 #pragma cplusplus reset
 
 void SlotSavePort_StartSummaryJob(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     extern void *SummaryReadJob_Create(void *);
     void *p = Memory_NewInHeap(0x2C, 1);
     if (p != 0) {
@@ -6067,7 +6036,6 @@ void SlotSavePort_StartSummaryJob(void *arg0) {
 }
 
 void SlotSavePort_StartFilesCheckJob(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     extern void *SlotCheckJob_Create(void *);
     void *p = Memory_NewInHeap(0x2C, 1);
     if (p != 0) {
@@ -6202,7 +6170,6 @@ void RemoteSavePort_OnJobBegun(void) {}
 
 extern void RemoteSavePort_StartFirstJob(void*);
 void RemoteSavePort_StartFirstJob(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     extern void *RemoteFirstJob_Create(void *);
     void *p = Memory_NewInHeap(0x24, 1);
     if (p != 0) {
@@ -6244,7 +6211,6 @@ extern "C" s32 RemoteSavePort_StartRequestJob(void *arg0) {
 }
 #pragma cplusplus reset
 void RemoteSavePort_StartCreateJob(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     extern void *RemoteCreateJob_Create(void *);
     void *p = Memory_NewInHeap(0x20, 1);
     if (p != 0) {
@@ -6702,7 +6668,6 @@ void PracticeOptions_Reset(void) {
 }
 
 void *ButtonCodeTask_New(s32 arg0, s32 arg1) {
-    void *Memory_NewInHeap(s32, s32);
     void *ButtonCodeTask_Create(void *, s32);
     void *p = Memory_NewInHeap(0x304, 1);
     if (p != 0) {
@@ -6756,7 +6721,6 @@ void ButtonCodeTask_Update(void *arg0) {
     ButtonCodeTask_CheckCodes(arg0);
 }
 #pragma cplusplus on
-extern "C" int Engine_GetPad(...);
 extern "C" int PadManager_GetMergedPad(...);
 #pragma use_lmw_stmw on
 struct V7078C { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual s32 v18(s32); virtual void v1C(); virtual void v20(); virtual void v24(); virtual s32 v28(); };

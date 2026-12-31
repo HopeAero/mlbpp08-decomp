@@ -1,5 +1,10 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 extern int Season_IsInPeriod(int, int, int);
 extern s32 Season_GetToday(void);
 extern s32 Life_IsPlayerInMajors(void);
@@ -34,10 +39,7 @@ extern void *CharacterViews_Create(void *, s32);
 extern void CharacterViews_LoadFiles(void *);
 extern void LifeContactSteps_Run(void *, void *, s32);
 extern void LifeContactSteps_NextOuter(void *);
-extern void UpdateTask_Create(void *);
 void *ListCursor_MoveUp(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 int ListCursor_GetIndex(void *);
 
 #pragma cplusplus on
@@ -48,7 +50,6 @@ struct Obj48AEAC {
 };
 #pragma cplusplus reset
 extern void Picture_Load(void *, s32, s32);
-extern void *Memory_NewInHeap(int, int);
 extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Pane_Create(void *);
@@ -56,7 +57,6 @@ extern void ListCursor_Create(void *);
 extern void Math_ClearVec4(void *);
 extern void Pane_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #include "unk8003E330.h"
@@ -69,10 +69,8 @@ extern s32 Season_GetCalendar(void);
 struct VObj488 { virtual ~VObj488(); };
 #pragma cplusplus reset
 extern void *LifeContactBook_Get(void);
-extern void Screen_AttachNode(void *, void *);
 
 extern s32 *LifeContactTabList_FindEntry(void *, u32);
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -164,16 +162,11 @@ extern "C" void *LifeContactBook_GetAt(void *self, u32 index);
 #pragma auto_inline off
 #pragma cplusplus on
 /* The list of events of the calendar: pages of 200 events chained in a ring. */
-extern "C" void *Memory_NewInHeap(int, int);
 #pragma cplusplus reset
 
 #pragma auto_inline reset
 
 extern "C" __attribute__((never_inline)) void *fn_1_483C3C(void *arg0, u32 arg1);
-
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -285,7 +278,6 @@ void *LifeContactTabList_Destroy(register void *arg0, register int arg1) {
 
 extern void *lbl_1_data_13B860[];
 extern void UpdateTask_End_4B1C(void *);
-extern void UpdateTask_Destroy(void *, int);
 /* Deletes the panel with the tabs of contacts and what it holds. */
 void *LifeContactPanel_Destroy(void *arg0, s32 arg1)
 {
@@ -470,7 +462,6 @@ extern "C" {
 void Math_ClearVec4(void *);
 V4809E0 Vec_Subtract(const V4809E0 *, const V4809E0 *);
 void LifeContactPanel_SortContacts(u8 *);
-void Screen_AttachNode(void *, void *);
 s32 Pane_SetRoot(void *, s32);
 Picture484690 *SeasonHelpArrows_New(void *);
 void PageArrows_MoveIconsToLayout(void *, s32, s32 *);
@@ -1539,8 +1530,6 @@ extern "C" void *LifeContactTabList_DestroyBlock(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_13B860[12] = {
     0, 0, (void *)LifeContactPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage,
     (void *)LifeContactPanel_Update, (void *)LifeContactPanel_Release, (void *)LifeContactPanel_SetLevel,

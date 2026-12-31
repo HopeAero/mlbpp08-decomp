@@ -1,5 +1,10 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
@@ -14,7 +19,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern void *SuccessStage_Get(void);
 extern void *Picture_AddEmpty(void *);
-extern void Memory_Delete(void *);
 
 extern int SurfBuilder_Create(int);
 extern void SurfBuilder_AddGroup(int, int, int);
@@ -41,11 +45,8 @@ u32 lbl_1_data_5A3B8[1] = {
     0x400000C0,
 };
 extern void SuccessFace_SetPlayerPicture(void *, void *, s32, s32);
-extern s16 *Layout_GetArea(s32, s32);
 extern void Pane_SetPos(void *, void *);
 extern u8 lbl_1_bss_BA58[];
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 
 #pragma cplusplus on
 struct Unk21E318 {
@@ -96,7 +97,6 @@ extern void Pane_SetRect(void *, void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -294,7 +294,7 @@ extern "C" void SuccessAssessmentPage_Build(void *arg0) {
         o = ((void *(*)(void *))Pane_Create)(o);
     }
     p->xF0 = (V *)o;
-    Screen_AttachNode(p->xF0, (s32)p->xEC);
+    Screen_AttachNode(p->xF0, (void *)p->xEC);
     Pane_SetRoot(p->xF0, 1);
     p->x11C = Layout_GetArea(lbl_1_rodata_1A130[0], lbl_1_data_5A3B8[0]);
     p->x120 = p->x11C[2];
@@ -367,9 +367,7 @@ void SuccessAssessmentPage_GetOffset(void *arg0, f32 *out, f32 *a, f32 *b) {
 /* Opens the page with how much each girl likes the player. */
 void *SuccessLovePage_Open(void *arg0, void *arg1) {
     extern void* gSuccessLovePage[];
-    extern void *Memory_New(s32);
     extern void *SuccessLovePage_Create(void *, void *);
-    extern void Task_Start(void *, void *, s32);
     void *obj;
     if (gSuccessLovePage[0] != 0) {
         return 0;
@@ -444,7 +442,6 @@ void* SuccessLovePage_Destroy(void* arg0, int arg1) {
 void fn_1_2147E4(void *arg0, void *arg1) {
     s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
-    void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();
     }
@@ -615,7 +612,6 @@ extern "C" void SuccessBlinkWindow_StopBlink(void);
 extern "C" void SuccessBlinkWindow_UpdateBlinks(void);
 extern "C" void SuccessBlinkWindow_UpdateSlides(void);
 extern "C" void fn_1_1EF9B0(void);
-extern "C" void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_1A158[2] = { 1.0f, 0.0f };
 void *lbl_1_data_5A3C0[22] = {
     0, 0, (void *)SuccessLovePage_Destroy, (void *)UpdateTask_TryCast, (void *)fn_1_2147E4, (void *)SuccessLovePage_Update,

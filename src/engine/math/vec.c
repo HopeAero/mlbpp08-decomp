@@ -1,10 +1,11 @@
 /* Functions from 0x800628BC to 0x800631F8. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 void Node_Detach(void *);
-extern void *Memory_New(s32);
-extern void UpdateTask_Create(void *);
 extern void Scene_Init(void *, void *);
 extern void Camera_Create(void *);
 extern void Quad_Create(void *);
@@ -15,7 +16,6 @@ extern void Task_Start(void *, s32, s32);
 struct Screen_80062D24; extern void OpeningScreen_InitSprites(struct Screen_80062D24 *);
 extern void *lbl_8020FDB8[];
 extern s32 gOpeningScreenTimer;
-extern void Node_SetAlpha(void *, f32);
 /* Number of 8-byte entries before the one that starts with 0. */
 s32 PairList_Count(s32 *arg0) {
     s32 count;
@@ -273,9 +273,7 @@ void OpeningScreen_SetVisible(void *arg0, s32 arg1) {
 }
 
 extern void Quad_Destroy(void *, s32);
-extern void UpdateTask_Destroy(void *, s32);
 extern void Camera_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void Scene_Destroy(void *, s32);
 extern void Picture_Destroy(void *, s32);
 extern void __destroy_arr(void *, void (*)(void *, s32), s32, s32);
@@ -330,8 +328,6 @@ void Vec4_Set(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
 
 s32 gOpeningScreenTimer;
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_8020FDB8[8] = {
     0, 0, (void *)OpeningScreen_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)OpeningScreen_Update, (void *)OpeningScreen_End, 0
 };

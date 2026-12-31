@@ -1,5 +1,10 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
@@ -46,9 +51,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern void* Task_Start(void*, void*, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -71,14 +73,12 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void PitchHistory_Build(void *);
 extern void *ReplayOverlay_Create(void *, s32, s32);
 extern u8 *gMatch;
-extern void *Memory_New(u32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -114,18 +114,7 @@ extern void *Memory_New(u32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
-
-#pragma cplusplus on
-extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -176,10 +165,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma cplusplus reset
 
 extern u8 *gField;
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
-#pragma cplusplus reset
 
 #pragma fp_contract off
 #pragma opt_common_subs off
@@ -230,10 +215,6 @@ extern "C" {
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
-
-extern void *SurfBuilder_Create(s32);
-extern void Picture_Load(void *, s32, s32);
-extern void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -317,7 +298,6 @@ static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 #pragma push
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class V9BFB4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); };
 static inline void V10_9BFB4(void *o, int a) { ((V9BFB4 *)o)->v10(a); }
@@ -394,7 +374,6 @@ struct EdgeMarks {
     s8 set;             /* 0x8B8 */
 };
 extern "C" void EdgeMarks_Project(EdgePoint *, EdgeMarks *, f32, f32);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Picture_SetPalettes(void *, void *);
 /* cells of the layout that hold the place of the name for each side */
 /* the arrow blinks while the ball is his */
@@ -456,7 +435,6 @@ extern void *lbl_1_data_A9D0[];
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-void Picture_Load(void *, s32, s32);
 int Player_GetThrowingHand();
 extern const f32 lbl_1_rodata_9740[];
 typedef struct { u8 pad[0x7060]; void *e[99]; } S_9FF8C;
@@ -744,8 +722,6 @@ extern "C" void PitchHistory_ShowTurn(u8 *self, s32 idx) {
 extern void PitchHistory_Destroy(void);
 extern void PitchHistory_Update(void);
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const f32 lbl_1_rodata_9740[2] = { 5.0f, 0.0f };
 
 /* Tells which ball to draw for a type of pitch, mirrored for a left-hander or for the view from behind the

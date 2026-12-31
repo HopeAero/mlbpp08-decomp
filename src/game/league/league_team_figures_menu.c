@@ -1,5 +1,11 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
@@ -92,8 +98,6 @@ static inline BOOL InRange1B1C(s32 v) {
     return 0;
 }
 extern u8 *gField;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 extern "C" {
 
@@ -229,7 +233,6 @@ extern s32 LeagueHeadToHead_GetLosses();
 extern s32 LeagueHeadToHead_GetWins();
 
 extern void *Picture_AddEmpty(void);
-extern void Picture_Load(void *, s32, s32);
 static inline u32 read12BE48(u8 *table, s32 offset) {
     return *(u32 *)(table + offset);
 }
@@ -270,7 +273,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void Memory_Delete(void *);
 extern void fn_1_17308(void *);
 s32 LeagueAutoPress_IsCancelled(void *);
 s32 LeagueAutoPress_Stop(void *);
@@ -279,8 +281,6 @@ void LeagueAutoPress_Update(void *);
 void LoadingSign_Show(s32);
 void fn_1_CD8D4(void *);
 void Screen_SetState(void *, s32);
-void *Engine_GetSound(void);
-void Sound_PlayMusic(void *, s32, s32);
 s32 League_IsSkipping(void);
 void LeagueAutoPress_Start(void *);
 void LeagueInput_SetWait(s32, s32);
@@ -300,7 +300,6 @@ struct Unk38A10C {
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32); virtual void *vfC4();
 };
 #pragma cplusplus reset
-void Sound_PlayEffect(void *, s32);
 void *Screen_GetLayer(s32, s32);
 
 typedef struct Unk3DD330 {
@@ -318,8 +317,6 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 extern void *LeagueTableMenu_Create(void*);
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 #pragma push
 #pragma optimize_for_size on
 
@@ -713,12 +710,6 @@ extern void Screen_GoToNextScene(void *);
 
 #pragma use_lmw_stmw on
 
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
@@ -909,8 +900,6 @@ static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
 
 #pragma cplusplus on
 extern "C" {
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void Screen_SetState(void *, s32);
 }
 
@@ -972,7 +961,6 @@ void League_GetMatchTeams(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -1752,7 +1740,6 @@ void LeagueMatchResult_Update(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" s32 LeagueMatchResult_SelectOption(void *arg0) {
     ((Unk38A10C *)arg0)->vfC0(0x8C, 0);
     return 1;
@@ -1977,7 +1964,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_F68F0(void);
-extern void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_28438[6] = { 0, 1, 2, 3, 4, 5 };
 const Rod28450 lbl_1_rodata_28450 = { { 0, 1, 2, 3, 4, 5 } };
 T12BE48 lbl_1_data_12BE48 = {

@@ -1,5 +1,9 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
@@ -36,7 +40,6 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
 extern void PictureHolder_Destroy(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 extern void *NumberTextHolder_Access(void *);
 extern void Window_ClearDrawLists(void);
 extern void Window_FlushBatch(void);
@@ -59,7 +62,6 @@ public:
     u8 pad0[0x38];
     int state;
 };
-extern "C" void *Memory_New(s32);
 typedef void (Obj6A0A98::*Obj6A0A98Fn)();
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -73,7 +75,6 @@ typedef struct Pt6A13D8 { s32 a, b; } Pt6A13D8;
 typedef struct Rect6A13D8 { Pt6A13D8 p, q; } __attribute__((aligned(16))) Rect6A13D8;
 extern "C" void Pane_Draw(void *);
 #pragma cplusplus reset
-extern void *Memory_New(s32);
 
 extern void *WindowHolder_Access(void *);
 extern void Window_AddPicture(void *, void *, void *, s32, s32);
@@ -93,7 +94,6 @@ extern void Pane_SetPos(void *, void *);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void NumberText_SetColor(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 
 extern void WindowHolder_Init(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -119,7 +119,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -179,7 +178,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus reset
 
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -427,7 +425,6 @@ struct Obj6A597C;
 
 extern void PictureHolder_Init(void *, s32);
 extern void NumberTextHolder_InitNull(void);
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 
@@ -437,7 +434,6 @@ extern void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus on
 extern "C" void *PictureHolder_Access(void *);
-extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma cplusplus reset
 
@@ -447,8 +443,6 @@ extern void SeasonPracticeGradeHolder_Init(int *, int);
 extern void *SeasonPracticeGradeHolder_Destroy(void *, int);
 extern void SeasonPracticePage_Create(void *);
 extern void *lbl_1_data_160A20[];
-extern void *Memory_New(s32);
-extern void Screen_AttachNode(void *, void *);
 void SeasonPracticeGradeHolder_InitNull(void *);
 void SeasonPracticeArrowHolder_InitNull(void *);
 
@@ -548,7 +542,6 @@ extern "C" void *NumberTextHolder_Get(void *);
 extern "C" void Vec_Scale(void *, void *, f32);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Picture_SetAutoPos(void *, s32);
 s32 textures_6AE51C[2] = { 0x400C8C98, 0x400C8F18 };
 s32 throwsBatsPictures_6AE51C[6] = { 0x400C8FC0, 0x400C9008, 0x400C90E0, 0x400C9050, 0x400C9098, 0x400C9128 };
 s32 lbl_1_data_1609F8 = 0x400C79D0;
@@ -769,9 +762,6 @@ void SeasonPracticeRoomPanel_SetFull(u8 *arg0, s32 arg1) {
 }
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_160A20[34] = {

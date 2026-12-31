@@ -1,5 +1,8 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 typedef struct { s32 d, v; void (*fn)(); } Pmf12;
@@ -61,7 +64,6 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 void Task_Kill(s32);
 extern void *Task_Start(void *, void *, s32);
 extern u8 *gGameState;
@@ -94,9 +96,6 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 void* Scene_GetManager(void);
 extern f32 lbl_1_rodata_4E17C;
-extern void UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 char *PracticeTask_Create(char *);
 extern void PracticeTask_CreateSteps(void *);
 void PracticeTask_SetStepOwner(int *, int);
@@ -104,7 +103,6 @@ extern void *lbl_1_data_16A850[];
 
 void Scene_RequestNoHistory(void *, long);
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 
@@ -205,7 +203,6 @@ s32 ProfileRecord_GetSlot(void *);
 
 #pragma dont_inline reset
 
-extern void UpdateTask_OnMessage(void *);
 
 #pragma cplusplus on
 struct PtmfHolder714A14;
@@ -901,7 +898,6 @@ s32 PracticeTask_HasStepChanged(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void UpdateTask_TryCast(void);
 void *lbl_1_data_16A850[8] = {
     0, 0, (void *)PracticeTask_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PracticeTask_Update, (void *)fn_1_771DB0,
     (void *)PracticeTask_Init

@@ -1,13 +1,16 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void ScoreCard_SetOldScore(void *, u16, u16);
 extern void ScoreCard_SetNewScore(void *, u16, u16);
-extern void Node_SetAlphaTree(void *, f32);
 extern void Node3D_SetUniformScale(void *, f32);
 extern f32 Angle_WrapOnce(f32);
 extern void Node3D_SetRotationZ(void *, f32);
-extern void Node_SetAlpha(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -61,15 +64,10 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 }
 #pragma cplusplus reset
 extern void Screen_AttachNode(void *, s32);
-extern void Memory_Delete(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern u8 *gMatch;
 extern void *ScoreCard_Create(void *);
 extern void *gScoreCard[2];
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void UpdateTask_Destroy(void*, int);
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -117,7 +115,6 @@ extern "C" void *FileData_LoadPalette(s32, u32);
 #pragma cplusplus reset
 
 extern void ScoreCard_FreeParts(void *);
-extern void *Engine_GetFiles(void);
 extern void FileLoader_Release(void *, s32);
 
 #pragma cplusplus on
@@ -1318,8 +1315,6 @@ s32 ScoreCard_IsLoaded(u8 *arg0) {
     return *(s32 *)(arg0 + 0xE30) == 3;
 }
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_9580[8] = {
     0, 0, (void *)ScoreCard_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)ScoreCard_Update,
     (void *)ScoreCard_Release, 0

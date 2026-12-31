@@ -1,5 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
 
 #pragma cplusplus on
 struct V70F2A0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -443,7 +445,6 @@ void MeshPiece_AllocVertices(void *, s32, s32);
 void MeshVertex_Init(void *);
 void MeshPiece_AddVertex(void *, f32 *);
 void MeshPiece_Build(void *);
-void Screen_AttachNode(void *, void *);
 void ModelNode_SetShader(void *, void *);
 Widget_70E574 *NullTextures_Get(void);
 void ModelNode_SetTextureSet(void *, void *);
@@ -453,7 +454,6 @@ Widget_70E574 *RenderState_Create(void);
 void RenderState_SetDepthWrite(void *, s32);
 void RenderState_SetDepthCompare(void *, s32);
 void RenderState_SetLighting(void *, s32);
-void Node_SetDrawPass(void *, s32);
 void ModelNode_SetRenderState(void *, void *);
 }
 struct Points_70E574 { Point_70E574 p[8]; };

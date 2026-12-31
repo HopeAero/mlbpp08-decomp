@@ -1,6 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #pragma ipa file
 #include "common.h"
+#include "engine/memory.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -16,7 +17,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 }
 #pragma cplusplus reset
 
-extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -30,7 +30,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern void Memory_Delete(void *);
 extern void TextPicture_Destroy(void *, s32);
 extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {

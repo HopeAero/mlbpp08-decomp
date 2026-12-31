@@ -1,11 +1,15 @@
 /* Functions from 0x006D8484 to 0x006D95C8 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 extern void *lbl_1_data_163870[];
 extern void PlayerList_Create(void *);
-extern void *Memory_NewInHeap(s32, s32);
 
 extern void *IdList_Create(void *);
 extern void *IdList_Destroy(void *, int);
@@ -14,15 +18,11 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 void ShopCardList_StartScroll(void *);
 void ScrollBar_SetPosition(s32, s32, s32);
 void *ShopCardList_New(s32);
-extern s16 *Layout_GetPlace(s32, s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void Screen_AttachNode(void *, s32);
 #pragma cplusplus on
 struct fn_1_4071D8_cls {
     virtual void vf08(int a);
 };
-extern "C" void Memory_Delete(void *);
 struct Del_6E0C6C {
     static void operator delete(void *p) { Memory_Delete(p); }
 };
@@ -53,8 +53,6 @@ void *ShopCardList_Create(void *);
 void ShopCardList_Build(void *);
 void Screen_AttachNode(void *, s32);
 
-extern void Memory_Delete(void *);
-extern void Node_SetVisible(void *, s32);
 extern void *ShopNotices_Get(void);
 
 #pragma dont_inline on
@@ -496,8 +494,6 @@ void ShopCardList_ScrollDown(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 const f32 lbl_1_rodata_44CE0[2] = { 0.0f, 1.0f };
@@ -593,12 +589,9 @@ s32 ShopItem_FindByPitchingForm(s32 value) {
     return -1;
 }
 
-void *Memory_NewInHeap(s32, s32);
 void *ShopItemRow_Create(void *);
 void Screen_AttachNode(void *, s32);
 void ScrollBar_SetPosition(s32, s32, s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void ShopCardList_StartScroll(void *);
 s32 ShopItem_FindByBattingForm(s32 value) {
     s32 i;

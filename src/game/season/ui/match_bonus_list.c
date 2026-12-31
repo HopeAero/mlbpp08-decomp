@@ -1,5 +1,7 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
@@ -51,7 +53,6 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
     return 0;
 }
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Obj6A041C {
 public:
@@ -106,7 +107,6 @@ public:
     u8 pad0[0x38];
     int state;
 };
-extern "C" void *Memory_New(s32);
 extern "C" void *MatchBonusList_Create(void *);
 typedef void (Obj6A0A98::*Obj6A0A98Fn)();
 #pragma cplusplus reset
@@ -120,7 +120,6 @@ typedef void (Obj6A1254::*Obj6A1254Fn)();
 typedef struct Pt6A13D8 { s32 a, b; } Pt6A13D8;
 typedef struct Rect6A13D8 { Pt6A13D8 p, q; } __attribute__((aligned(16))) Rect6A13D8;
 #pragma cplusplus reset
-extern void *Memory_New(s32);
 extern void *lbl_1_data_1601CC[];
 extern void *lbl_1_data_160158[];
 extern void *TabbedScrollList_Create(void *);
@@ -616,7 +615,6 @@ extern "C" int MatchBonusRowList_FreeBlocks(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void *Memory_NewInHeap(s32, s32);
 int MatchBonusRowList_AddBlock(void *arg0) {
     void *node = Memory_NewInHeap(0x10c, 1);
     if (node != 0) {
@@ -701,8 +699,6 @@ extern "C" void TabbedScrollList_SetEnabled(void);
 extern "C" void TabbedScrollList_ShowHeaderCursor(void);
 extern "C" void fn_1_5449E4(void);
 extern "C" void fn_1_5451E8(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 const s32 lbl_1_rodata_42570[2] = { 5, 4 };
 void *lbl_1_data_160158[29] = {
     0, 0, (void *)MatchBonusList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)MatchBonusList_Update, (void *)MatchBonusList_Release,

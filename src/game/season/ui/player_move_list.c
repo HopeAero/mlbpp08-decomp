@@ -1,5 +1,8 @@
 /* Functions from 0x0068546C to 0x006895DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern s32 PlayerTable_IsFielder(void);
 extern void PlayerSearch_RemoveCandidate(void *, u32);
@@ -13,7 +16,6 @@ extern const u32 gDreamDraftNeeds[];
 extern void *Season_GetUserTeam(void);
 extern void PlayerSearch_DestroyFiltered(void *, s32);
 extern void *TabbedRowList_Create(void *);
-extern void *Task_Start(void *, void *, s32);
 extern void *lbl_1_data_15E0F4[];
 extern void *fn_1_6854F8(void *);
 extern void PlayerRanking_Create(void *);
@@ -55,9 +57,7 @@ extern "C" void PlayerSearch_SetThrowingHandFilter(void *, s32);
 extern "C" void *SeasonSaveCard_Create(void *);
 #pragma cplusplus reset
 
-extern void *Memory_New(s32);
 extern void *memset(void *, int, unsigned long);
-extern void Memory_Delete(void *);
 extern void *PlayerTable_GetById(u16);
 extern void *memcpy(void *, const void *, u32);
 
@@ -130,7 +130,6 @@ void *fn_1_6854F8(void *arg0) {
 #pragma use_lmw_stmw on
 class D685590 { public: virtual ~D685590(); };
 extern "C" void TabbedRowList_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
 extern "C" void *fn_1_685590(void *s, s32 arg1) {
     u8 *self = (u8 *)s;
     if (s != 0) {
@@ -258,8 +257,6 @@ extern "C" void PlayerMoveList_Build(void *self_, s32 arg1);
 extern "C" void PlayerMoveList_DrawVisibleRows(Obj685AD4 *arg0);
 extern "C" u16 PlayerMoveList_GetSelectedPlayer(u8 *arg0);
 extern "C" void PlayerMoveList_ClearMoves(u8 *arg0);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 const u32 lbl_1_rodata_41490[6] = { 0x40018730, 0x40018734, 0x40018738, 0x4001873c, 0x40018740, 0 };
 
 extern "C" void PlayerMoveList_Build(void *self_, s32 arg1) {

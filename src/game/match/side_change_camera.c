@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -41,7 +42,6 @@ extern "C" {
 #pragma cplusplus reset
 typedef struct Unk6F388 { s32 a, b, c; } Unk6F388;
 extern void SideChangeCamera_Apply(void *, void *);
-extern void Memory_Delete(void *);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -662,7 +662,6 @@ extern void fn_1_2AD194(void **);
 extern void *lbl_1_data_6F388[];
 /* Camera of the change of sides: follows a movement recorded in a file. */
 void SideChangeCamera_StartRecorded(u8 *arg0) {
-    extern void *Memory_New(u32);
     extern void *RecordedCamera_Create(void *);
     extern void RecordedCamera_Load(void *, s32, s32);
     BallCamera *self = (BallCamera *)arg0;

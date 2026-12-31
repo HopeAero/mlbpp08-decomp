@@ -1,5 +1,6 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
 #pragma cplusplus on
 class VObj231524 {
@@ -7,13 +8,6 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 *vf14();
 };
 #pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" int Memory_NewInHeap(s32, s32);
-
-#pragma cplusplus reset
-
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -40,7 +34,6 @@ extern void Memory_Delete(void*);
 #pragma cplusplus reset
 
 void *AbilityPlate_Create(void *);
-int Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 class Obj232A2C {
 public:

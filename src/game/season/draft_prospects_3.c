@@ -1,5 +1,9 @@
 /* Functions from 0x005E4200 to 0x005E5DE0 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -59,7 +63,6 @@ class Cls5E53C8 { public:
 };
 #pragma cplusplus reset
 extern s32 Script_GetArg(void *, s32);
-extern void Sound_PlayMusic(void *, s32, s32);
 extern void TextWindow_SetWaiting(void *, int);
 extern void TextWindow_SetSpeed(void *, int);
 extern void TextWindow_SetWaitMarkEnabled(void *, int);
@@ -239,9 +242,7 @@ class Cls5E4A04 { public:
 #pragma cplusplus reset
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
-extern void Memory_Delete(void *);
 
-extern void Memory_Delete(void *);
 extern void *Season_GetUserTeam(void);
 #pragma cplusplus on
 class Obj5D3D7C;
@@ -277,7 +278,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -321,9 +321,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -826,8 +823,6 @@ extern s32 Input_IsAcceptPressed(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -857,12 +852,6 @@ typedef void (Obj5DECAC::*Obj5DECAC_PMF)();
 #pragma cplusplus reset
 
 /* The screen SkipDaysMenu_Build builds: its virtual slots from 0xF0 on. */
-
-#pragma cplusplus on
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -972,8 +961,6 @@ typedef void (Obj5E2E7C::*Obj5E2E7CFn)();
 #pragma cplusplus reset
 
 #pragma scheduling reset
-
-extern void Memory_Delete();
 
 #pragma dont_inline off
 
@@ -1825,8 +1812,6 @@ void *lbl_1_data_152790[24] = {
     (void *)0xffffffff, (void *)ScriptCmp_LessEqual, (void *)0x33
 };
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 extern void fn_1_458588(void);
 void *lbl_1_data_1527F0[18] = {
     0, 0, (void *)SpeechWindow_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SpeechWindow_Update, (void *)SpeechWindow_End,

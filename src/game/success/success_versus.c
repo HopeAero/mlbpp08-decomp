@@ -1,5 +1,8 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern int Input_IsRightPressed(int);
@@ -26,7 +29,6 @@ extern void Picture_Load(void *, s32, u32);
 extern int Input_IsAcceptPressed(int);
 extern void *Picture_AddEmpty(void *);
 extern void SuccessShop_UpdateScrollBar(void *);
-extern void Memory_Delete(void *);
 extern void Sound_Post(int);
 
 extern s32 SuccessItem_Remove(void *, s32, s32);
@@ -154,8 +156,6 @@ extern void Vec_AddSelf(void *, void *);
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
 extern s32 fn_1_1CBA60(void);
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 extern int FileList_IsLoaded(void *);
 M2C_UNK SuccessVersus_UpdateParts(void *);
 extern u8 *gMatch;
@@ -264,7 +264,6 @@ extern void Fade_CoverWith(s32, s32, s32, s32);
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline on
 
@@ -528,7 +527,6 @@ extern void SuccessVersus_Build(void *);
 
 /* Builds all the parts of the versus screen. */
 extern "C" void SuccessVersus_Build(void *a0) {
-    extern void *Memory_New(s32);
     extern void Screen_AttachNode(void *, s32);
     extern void Pane_SetRoot(void *, int);
     extern void Picture_Load(void *, s32, u32);
@@ -1274,9 +1272,7 @@ M2C_UNK SuccessVersus_UpdateParts(void *arg0) {
 /* Opens the shop. */
 void *SuccessShop_Open(void *arg0, void *arg1, void *arg2) {
     extern void *gSuccessShop[];
-    extern void *Memory_NewInHeap(s32, s32);
     extern void *SuccessShop_Create(void *, void *, void *);
-    extern void Task_Start(void *, void *, s32);
     void *p;
     if (gSuccessShop[0] != 0) {
         return 0;
@@ -1330,7 +1326,6 @@ void* SuccessShop_Destroy(void* arg0, int arg1) {
 void SuccessShop_ForgetChild(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == M2C_FIELD(arg0, void **, 0x60)) {
             M2C_FIELD(arg0, void **, 0x60) = 0;
@@ -2080,7 +2075,6 @@ extern "C" void SuccessWindow_DestroyCursor(void);
 extern "C" void SuccessWindow_SetState(void);
 extern "C" void SuccessWindow_StartSlide(void);
 extern "C" void SuccessWindow_UpdateSlides(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_1A4B8[2] = { 4339, 0 };
 u32 lbl_1_data_5AE68[2] = { 0x400001d8, 0x400001dc };
 u32 lbl_1_data_5AE70[2] = { 0x400001f8, 0x400001fc };

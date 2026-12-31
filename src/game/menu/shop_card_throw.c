@@ -1,5 +1,10 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
@@ -54,8 +59,6 @@ struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
-extern void Picture_Destroy(void *, s32);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
 static inline void T163130_copy(T163130Dst *d, T163130Src *s) { d->a = s->a; d->b = s->b; d->c = s->c; }
@@ -67,7 +70,6 @@ struct ObjVt08 {
 typedef struct { s32 unk_0x0; s32 unk_0x4; } Entry3B550;
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
 extern void *ScrollListBase_GetLayerNode(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 
 #pragma cplusplus on
 class VCls44 {
@@ -89,7 +91,6 @@ public:
     virtual void vf40();
     virtual void vf44();
 };
-extern "C" void *Memory_NewInHeap(s32, s32);
 extern "C" void *ShopCardThrow_Create(void *);
 extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
@@ -98,8 +99,6 @@ extern "C" void Screen_AttachNode(void *, s32);
 
 #pragma dont_inline reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
@@ -459,7 +458,6 @@ struct Cards_6D3A14 {
     s16 soundTimer;             /* 0x217A */
 };
 extern "C" {
-void Picture_Create(void *);
 extern void *lbl_1_data_163288[];
 }
 static inline Vec4_6D3A14 *startVec_6D3A14(Vec4_6D3A14 *v) {
@@ -531,7 +529,6 @@ extern "C" {
 void TexQuad_Show(Quad_6D3A14 *, s32);
 void TexQuad_SetSize(Quad_6D3A14 *, f32, f32);
 void TexQuad_SetTexelRect(Quad_6D3A14 *, s32, s32, s32, s32);
-void Picture_Load(void *, s32, s32);
 }
 s32 cardPicture_6D3C54 = 0x401E4EC0;
 s32 cardPalette_6D3C54 = 0x401F5100;
@@ -571,13 +568,9 @@ extern "C" void ShopCardThrow_Build(Cards_6D3A14 *self) {
 #pragma cplusplus on
 extern "C" {
 s32 Random_GetRange(s32, s32);
-void Node_SetAlpha(void *, f32);
-f32 Node_GetAlpha(void *);
 void Node3D_SetChanged(void *, s32);
 f64 cos(f64);
 f64 sin(f64);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 s32 ShopCardThrow_IsCardOnScreen(Cards_6D3A14 *, s32);
 }
 static inline void copyVec_6D3A14(Vec4_6D3A14 *to, const Vec4_6D3A14 &from) {
@@ -860,9 +853,6 @@ extern "C" void ShopCardThrow_Start(u8 *arg0, s32 arg1, u8 arg2) {
 #pragma opt_common_subs off
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

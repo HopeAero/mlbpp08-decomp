@@ -1,7 +1,11 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern int Memory_Delete(void *);
 void Screen_AddHelpItem(void *, s32);
 #pragma cplusplus on
 class Fn51F124Del { public: virtual ~Fn51F124Del(); };
@@ -39,8 +43,6 @@ s32 ListCursor_GetRow(void *);
 void *Profile_GetText(s32);
 extern s32 gProfileRecordScenes[7];
 extern s32 gProfileRecordHelp[7];
-void *Memory_NewInHeap(s32, s32);
-extern void Task_Start(void *, void *, s32);
 void MenuScreen_Init(void *);
 void fn_1_E4D1C(void *);
 void *ProfilePitcherRecordMenu_Create(void *);
@@ -67,7 +69,6 @@ extern void MenuScreen_Build(void *);
 
 #pragma use_lmw_stmw reset
 
-extern void *Engine_GetFiles(void);
 extern void FileLoader_AreLoaded(void *, void *);
 
 #pragma use_lmw_stmw on
@@ -284,7 +285,6 @@ void Screen_AddHelpItem(void *, s32);
 void *Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(void *, s32);
 s16 *Layout_GetPlace(s32, void *);
-void Screen_AttachNode(void *, void *);
 s32 Picture_Load(void *, s32, s32);
 void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetLines(void *, s32);
@@ -554,7 +554,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 s32 gProfileRecordScenes[7] = { 119, 124, 120, 121, 122, 123, 125 };
 s32 gProfileRecordHelp[7] = { 10, 11, 12, 13, 14, 15, 16 };
 void *lbl_1_data_144D18[56] = {

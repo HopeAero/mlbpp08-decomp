@@ -1,5 +1,12 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct Grid331E1C {
     u8 pad0[0x2940];
@@ -22,7 +29,6 @@ extern void Player_Copy(void *, s32);
 extern void HomeRunMode_ReadPlayer(void *, s32, s32);
 extern void Player_Destroy(void *, s32);
 extern void *lbl_1_data_125E10[];
-extern void Memory_Delete(void *);
 extern void MenuScreen_Destroy(void *, s32);
 #pragma cplusplus on
 struct VObjDel3311A0 { virtual ~VObjDel3311A0(); };
@@ -31,7 +37,6 @@ struct VObjDel3311A0 { virtual ~VObjDel3311A0(); };
 typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
-extern void Screen_AttachNode(void *, s32);
 
 extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
@@ -74,8 +79,6 @@ static inline s32 fn_1_368984_check(void) {
     }
     return 1;
 }
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 struct VObj3858A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 static inline void releaseState3797F0(void *state) {
@@ -90,8 +93,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Task_Start(void *, void *, s32);
 extern void *HomeRunPlayerMenu_Create(void *);
 extern s32 fn_1_DA32C(void *);
 extern void Scene_ShowBackground(void *);
@@ -332,7 +333,6 @@ extern const u16 lbl_1_rodata_14CF4;
 extern "C" {
 int HomeRunPlayerMenu_ReadTeamButtons(char *);
 int fn_1_331914(void);
-s16 *Layout_GetPlace(s32, s32);
 void StretchFrame_SetPos(void *, f32, f32);
 s32 Team_GetByListPlace(s32);
 void Screen_Update(void *);
@@ -384,7 +384,6 @@ void TeamPicker_Add(void *, s32, s32, s32, s32, s32, s32);
 void *DividerLine_New(void *);
 void DividerLine_DrawHorizontal(void *, s32);
 void DividerLine_DrawHorizontalStep(void *, s32, s32, s32);
-void *Engine_GetGraphics(void);
 s32 Screen_GetPixelWidth(void *);
 }
 #pragma cplusplus reset
@@ -809,11 +808,9 @@ extern "C" void HomeRunPlayerMenu_FillGrid(Scene_330FAC *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s16 *Layout_GetPlace(s32 layout, s32 item);
 extern void StretchFrame_SetPos(void *obj, f32 x, f32 y);
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" s16 *Layout_GetPlace(s32 layout, s32 item);
 extern "C" void StretchFrame_SetPos(void *obj, f32 x, f32 y);
 /* Shows the cursor when the screen has come in. */
 extern "C" void HomeRunPlayerMenu_ShowCursor(u8 *arg0) {
@@ -852,7 +849,7 @@ extern "C" void HomeRunPlayerMenu_BuildParts(Scene_330FAC *self) {
     Screen_AddHelpItem(self, 3);
     Screen_AddHelpButtonPicture(self, 8, 0);
     Screen_AddHelpButton(self, 9, 13);
-    Screen_AttachNode(self->pane, (s32)Screen_GetLayer(self, 4));
+    Screen_AttachNode(self->pane, (void *)Screen_GetLayer(self, 4));
     Pane_SetRoot(self->pane, 0);
     Screen_AddTitle(self, layouts_330FAC[0], backgrounds[0]);
     self->makeTabs();
@@ -885,7 +882,7 @@ extern "C" void HomeRunPlayerMenu_BuildParts(Scene_330FAC *self) {
         self->cells[i]->show(1);
         Pane_SetPosXY(self->cells[i], (f32)p[0] + 100.0f * (f32)cells_330FAC[i].column, (f32)p[1] + 30.0f * (f32)cells_330FAC[i].row);
     }
-    Screen_AttachNode(&self->notice, (s32)self->pane);
+    Screen_AttachNode(&self->notice, (void *)self->pane);
     Pane_SetRoot(&self->notice, 0);
     self->notice.show(1);
     HomeRunPlayerMenu_DrawMinorsLine(self, (u8)Lineup_GetFirstMinorFielder(0));
@@ -1096,7 +1093,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_125E10[60] = {
     0, 0, (void *)HomeRunPlayerMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)fn_1_E4D1C, (void *)fn_1_331350, (void *)Screen_AreFilesReady,

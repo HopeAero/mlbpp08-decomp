@@ -1,10 +1,13 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 int Screen_SetState();
 /* The files of this page. */
 const s32 gProfilePitchingFiles[4] = { 0x1F, 0x647, 0xD36, 0 };
-extern int Memory_Delete(void *);
 void Screen_AddHelpItem(void *, s32);
 #pragma cplusplus on
 class Fn51F124Del { public: virtual ~Fn51F124Del(); };
@@ -84,7 +87,6 @@ extern "C" void *ProfilePitchingMenu_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-extern void *Engine_GetFiles(void);
 extern void FileLoader_AreLoaded(void *, void *);
 void ProfilePitchingMenu_AreFilesReady(void) {
     FileLoader_AreLoaded(Engine_GetFiles(), (void *)gProfilePitchingFiles);
@@ -204,7 +206,6 @@ extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Picture_Load(void *, s32, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void *CursorFrame_New(void *, s32);
@@ -614,7 +615,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_1447FC[55] = {
     0, 0, (void *)ProfilePitchingMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)ProfilePitchingMenu_AreFilesReady, (void *)ProfilePitchingMenu_RequestFiles, (void *)Screen_WaitFiles,

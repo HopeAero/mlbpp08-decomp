@@ -1,5 +1,13 @@
 /* Functions from 0x006D589C to 0x006E0FD0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -33,7 +41,6 @@ extern void ShopCart_GetAmount(void);
 extern void ShopCart_IsOwned(void);
 extern void *ShopSubitemRow_New(s32 arg0);
 typedef struct { s32 w[5]; } Rod6DD320;
-extern void *Memory_NewInHeap(s32, s32);
 extern void MenuScreen_Init(void *);
 extern void fn_1_16070(void *, s32);
 #pragma cplusplus on
@@ -81,14 +88,6 @@ void CardList_Clear(void *);
 extern u8 gUnlockedExtras[];
 void ScrollBar_Show(s32, s32);
 void *ShopCart_GetEntry(void);
-extern s16 *Layout_GetPlace(s32, s32);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_Clear(void *);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
-void Screen_AttachNode(void *, s32);
 #pragma cplusplus on
 class VObj_6D5BE0 {
 public:
@@ -114,7 +113,6 @@ public:
 struct fn_1_4071D8_cls {
     virtual void vf08(int a);
 };
-extern "C" void Memory_Delete(void *);
 struct Del_6E0C6C {
     static void operator delete(void *p) { Memory_Delete(p); }
 };
@@ -170,8 +168,6 @@ struct VObjC0 {
 };
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
-extern void Picture_Create(void *);
 extern void Math_ClearVec4(void *);
 extern void *ShopNotices_Get(void);
 extern void *TextWindow_New(s32, void *, s32, s32, s32);
@@ -197,7 +193,6 @@ extern void TextWindow_SetSkipAllowed(void *, s32);
 
 #pragma dont_inline reset
 
-extern void Picture_Destroy(void *, int);
 
 #pragma dont_inline on
 
@@ -291,11 +286,7 @@ extern void __destroy_arr(void *, void *, int, int);
 #pragma scheduling reset
 #pragma pop
 
-void *Memory_NewInHeap(s32, s32);
-void Screen_AttachNode(void *, s32);
 void ScrollBar_SetPosition(s32, s32, s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma function_align reset
 #pragma cplusplus on
@@ -316,7 +307,6 @@ extern u8 ShopCartEntry_GetAmount(u8 *);
 
 #pragma cplusplus on
 
-extern "C" void Picture_Create(void *);
 
 #pragma cplusplus on
 
@@ -434,7 +424,6 @@ void * ShopMenu_Create(void * self_) {
     extern void *AmbientLight_Init(void *);
     extern void DirectionalLight_Init(void);
     extern void DirectionalLight_Destroy(void);
-    extern void *Node_Init(void *);
     extern void *ModelSet_Create(void *);
     extern void *MenuBatterModel_Create(void *);
     extern void *MenuBatterAnim_Create(void *);
@@ -661,8 +650,6 @@ void *ShopCardDraw_Destroy(register void *arg0, register int arg1);
 void *ShopRowList_Destroy(register void *arg0, register int arg1);
 void ShopMenu_ClearItems(u8 *arg0);
 void ShopMenu_ClearSubitems(u8 *arg0);
-void Picture_Destroy(void *, int);
-void Memory_Delete(void *);
 void __destroy_arr(void *, void *, int, int);
 extern void *lbl_1_data_164410[];
 void ShopCart_Close(void);
@@ -672,7 +659,6 @@ void *MenuPitcherAnim_Destroy(void *, s32);
 void *MenuBatterAnim_Destroy(void *, s32);
 void *MenuBatterModel_Destroy(void *, s32);
 void *ModelSet_Destroy(void *, s32);
-void *Node_Destroy(void *, s32);
 void DirectionalLight_Destroy(void);
 void *AmbientLight_Destroy(void *, s32);
 void *Camera_Destroy(void *, s32);
@@ -953,8 +939,6 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void Screen_SetState(void *, s32);
 void Screen_Update(void *);
 void TextWindow_SetVisible(void *, s32);
@@ -1418,7 +1402,6 @@ void TextWindow_SetLetterSpacing(void *, s32);
 void fn_1_2809D8(void *, s32);
 void TextWindow_SetFastTextAllowed(void *, s32);
 void TextWindow_SetSkipAllowed(void *, s32);
-void Screen_AttachNode(void *, s32);
 void ShopNotices_Open(void *arg0, void *arg1);
 void ShopMenu_SetCategory(u8 *arg0, u32 arg1);
 void ShopMenu_ShowVisibleRows(u8 *arg0);
@@ -1427,12 +1410,6 @@ void ShopMenu_RefreshDoubles(u8 *arg0);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetValue(void *, u32, u32, s32);
 void NumberText_SetSpacing(void *, s32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddFromFile(void *, s32, u32);
-void *SurfBuilder_Build(void *, s32);
-s16 *Layout_GetPlace(s32, s32);
-void Picture_Load(void *, s32, s32);
-void Picture_SetData(void *, void *);
 void Screen_AddPicture(void *, s32, s32, s32);
 void Screen_AddPictureGroup(void *, s32, s32, s32);
 void *Screen_GetLayer(void *, s32);
@@ -1460,7 +1437,6 @@ void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 s32 Input_IsWiiRemote(s32);
 s16 *Picture_ResolveData(s32, s32);
-void Picture_SetAutoPos(void *, s32);
 }
 /* makes every part of the menu: the main rows, the two lists with their bars and arrows, the help window and the text panels */
 extern "C" void ShopMenu_BuildParts(void *menu) {
@@ -1480,7 +1456,7 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
     SeasonCharacter_ResetPosition(self->voice);
     place = Layout_GetPlace(0x680, 0x40000248);
     Pane_SetPosXY(self->voice, place[0], place[1]);
-    Screen_AttachNode(self->title, (s32)Screen_GetLayer(self, 8));
+    Screen_AttachNode(self->title, (void *)Screen_GetLayer(self, 8));
     Pane_SetRoot(self->title, 0);
     Picture_Load(self->title, 0x680, 0x40001EAC);
     self->window = TextWindow_New((s32)self, Screen_GetLayer(self, 12), 2, 1, 0);
@@ -1497,14 +1473,14 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
         Area6DC450 area;
         layer = Screen_GetLayer(self, 10);
         Math_ClearRect(&area);
-        Screen_AttachNode(self->first, (s32)layer);
+        Screen_AttachNode(self->first, (void *)layer);
         Pane_SetRoot(self->first, 0);
         self->firstPanel[0] = Screen_CreatePanel(self->first, 0);
         Pane_SetRoot(self->firstPanel[0], 0);
         self->firstPanel[0]->setSize(323.0f, 291.0f);
         place = Layout_GetPlace(0x680, 0x40000140);
         Pane_SetPosXY(self->firstPanel[0], place[0], place[1]);
-        Screen_AttachNode(self->firstClip, (s32)self->first);
+        Screen_AttachNode(self->firstClip, (void *)self->first);
         Pane_SetRoot(self->firstClip, 0);
         Pane_SetClipping(self->firstClip, 1);
         place = Layout_GetPlace(0x680, 0x40000160);
@@ -1517,7 +1493,7 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
         area.bottom = area.top + 5.0f * self->firstStep;
         Pane_SetTreeRect(self->firstClip, &area);
     }
-    Screen_AttachNode(self->firstRows, (s32)self->firstClip);
+    Screen_AttachNode(self->firstRows, (void *)self->firstClip);
     Pane_SetRoot(self->firstRows, 0);
     self->firstPanel[1] = Screen_CreatePanel(self->first, 1);
     Pane_SetRoot(self->firstPanel[1], 0);
@@ -1533,10 +1509,10 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
     self->mainY = place[7];
     place = Picture_ResolveData(0x680, lbl_1_data_164188[1]);
     self->mainStep = place[7] - self->mainY;
-    Screen_AttachNode(self->part32B0, (s32)self->first);
+    Screen_AttachNode(self->part32B0, (void *)self->first);
     Pane_SetRoot(self->part32B0, 0);
     Picture_SetData(self->part32B0, SurfBuilder_Build(self->mainRows, 1));
-    Screen_AttachNode(self->part31B0, (s32)self->first);
+    Screen_AttachNode(self->part31B0, (void *)self->first);
     Pane_SetRoot(self->part31B0, 0);
     Picture_Load(self->part31B0, 0x680, lbl_1_data_164190[self->step]);
     place = Layout_GetPlace(0x680, 0x40000180);
@@ -1588,7 +1564,7 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
         Area6DC450 area;
         void *board = Screen_GetLayer(self, 10);
         Math_ClearRect(&area);
-        Screen_AttachNode(&self->second, (s32)board);
+        Screen_AttachNode(&self->second, (void *)board);
         Pane_SetRoot(&self->second, 0);
         self->secondPanel[0] = Screen_CreatePanel(&self->second, 0);
         Pane_SetRoot(self->secondPanel[0], 0);
@@ -1600,7 +1576,7 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
         self->secondPanel[1]->setSize(225.0f, 244.0f);
         place = Layout_GetPlace(0x680, 0x4000015C);
         Pane_SetPosXY(self->secondPanel[1], place[0], place[1]);
-        Screen_AttachNode(self->secondClip, (s32)&self->second);
+        Screen_AttachNode(self->secondClip, (void *)&self->second);
         Pane_SetRoot(self->secondClip, 0);
         Pane_SetClipping(self->secondClip, 1);
         s16 *corner = Layout_GetPlace(0x680, 0x40000168);
@@ -1613,7 +1589,7 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
         area.bottom = area.top + 5.0f * self->secondStep;
         Pane_SetTreeRect(self->secondClip, &area);
     }
-    Screen_AttachNode(self->secondRows, (s32)self->secondClip);
+    Screen_AttachNode(self->secondRows, (void *)self->secondClip);
     Pane_SetRoot(self->secondRows, 0);
     self->namePanel[0] = Screen_CreatePanel(&self->second, 0);
     Pane_SetRoot(self->namePanel[0], 0);
@@ -1625,10 +1601,10 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
     self->namePanel[1]->setSize(238.0f, 244.0f);
     place = Layout_GetPlace(0x680, 0x40000158);
     Pane_SetPosXY(self->namePanel[1], place[0], place[1]);
-    Screen_AttachNode(self->part3790, (s32)&self->second);
+    Screen_AttachNode(self->part3790, (void *)&self->second);
     Pane_SetRoot(self->part3790, 0);
     Picture_Load(self->part3790, 0x680, 0x40001CB0);
-    Screen_AttachNode(self->part3690, (s32)&self->second);
+    Screen_AttachNode(self->part3690, (void *)&self->second);
     Pane_SetRoot(self->part3690, 0);
     self->mark[2] = CursorFrame_New(&self->second, 0);
     Pane_SetRoot(self->mark[2], 0);
@@ -1670,7 +1646,6 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-extern void Picture_Load(void *, s32, s32);
 extern void Panel_SetPalette(void *, s32);
 extern void ShopMenu_FillItems(u8 *, s32);
 extern s32 ScrollBar_SetCount(void *, s32);
@@ -2355,7 +2330,6 @@ extern void ShopCartEntry_ClearAmount(void*);
 extern s32 ShopWallet_GetCost(void *);
 extern int ShopWallet_GetPoints(int *);
 extern s32 ShopMenu_HasPurchases(void *);
-extern void SurfBuilder_AddFromFile(void *, s32, u32);
 void *ShopCart_ClearItem() { ShopCartEntry_ClearAmount(ShopCart_GetEntry()); }
 
 void ShopCartEntry_ClearAmount(void *arg0) {
@@ -2873,7 +2847,6 @@ s32 Screen_GetPixelHeight(void *);
 void *Math_SetVec4(void *, f32, f32, f32);
 void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 void *GameRoot_GetScreenLayer(void);
-void *Engine_GetGraphics(void);
 void Node_SetColor(void *, void *);
 void Camera_SetFov(void *, f32);
 void Camera_SetOffset(void *, f32, f32);
@@ -2899,8 +2872,8 @@ extern "C" void ShopMenu_BuildModels(void *menu) {
     Vec6DF8D0 batPlace;
     s16 *corner;
     f32 x, y, width, tall;
-    Screen_AttachNode(self->heap, (s32)GameRoot_GetScreenLayer());
-    Screen_AttachNode(self->camera, (s32)self->heap);
+    Screen_AttachNode(self->heap, (void *)GameRoot_GetScreenLayer());
+    Screen_AttachNode(self->camera, (void *)self->heap);
     Camera_SetMode(self->camera, 1);
     Camera_SetEye(self->camera, Math_SetVec4(&eye, 0.0f, 10.0f, 100.0f));
     Camera_SetTarget(self->camera, Math_SetVec4(&target, 0.0f, 10.0f, 0.0f));
@@ -2919,17 +2892,17 @@ extern "C" void ShopMenu_BuildModels(void *menu) {
     area[2] = corner[0];
     area[3] = corner[1];
     Camera_SetScissor(self->camera, area);
-    Screen_AttachNode(self->ambient, (s32)self->heap);
+    Screen_AttachNode(self->ambient, (void *)self->heap);
     Node_SetColor(self->ambient, Math_SetFourFloats(&color0, 0.63f, 0.63f, 0.63f, 1.0f));
-    Screen_AttachNode(self->lights[0].color, (s32)self->heap);
+    Screen_AttachNode(self->lights[0].color, (void *)self->heap);
     Node_SetColor(self->lights[0].color, Math_SetFourFloats(&color1, 0.4f, 0.4f, 0.4f, 1.0f));
     Vec4_Set(self->lights[0].direction, -0.37f, -0.81f, -0.46f, 1.0f);
     Vec_NormalizeSelf(self->lights[0].direction);
-    Screen_AttachNode(self->lights[1].color, (s32)self->heap);
+    Screen_AttachNode(self->lights[1].color, (void *)self->heap);
     Node_SetColor(self->lights[1].color, Math_SetFourFloats(&color2, 0.35f, 0.35f, 0.35f, 1.0f));
     Vec4_Set(self->lights[1].direction, -0.23f, -0.4f, -0.89f, 1.0f);
     Vec_NormalizeSelf(self->lights[1].direction);
-    Screen_AttachNode(self->part3FD0, (s32)self->heap);
+    Screen_AttachNode(self->part3FD0, (void *)self->heap);
     ModelSet_Init(self->part4010, self->part3FD0, 0);
     self->thrower.setLights(self->part4010);
     Model_SetLoadsOwnFiles(&self->thrower, 1);
@@ -3232,7 +3205,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_1643E8[5] = { 0, 0, (void *)ShopNoticeValue_GetData, (void *)ShopNoticeValue_GetSize, (void *)ShopNoticeValue_Clone };
 #pragma explicit_zero_data on
 s32 lbl_1_data_1643FC[5] = { 0 };

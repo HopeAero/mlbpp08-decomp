@@ -1,5 +1,7 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
 #include "pair.h"
 /* the play: fielders and runners (same layout as in fn_1_3F137C's file) */
 struct Fielder_3DFF54;
@@ -369,8 +371,6 @@ extern u8 *gAtBat;
 extern u8 *gField;
 extern float lbl_1_rodata_28958;
 extern u8 Play_IsGameEndingHomeRun(void);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void Umpire_ShowCallText(s32);
 extern void Runner_SetOut(u32);
 extern void Play_DressPracticeRunner(u8);
@@ -483,9 +483,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
-
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 typedef struct Unk3DD330 {
     s32 unk0;
@@ -794,12 +791,6 @@ void* League_GetSaveData(void);
 
 #pragma use_lmw_stmw on
 
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
@@ -1073,7 +1064,6 @@ struct Screen3A62B0 {
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
@@ -4064,8 +4054,6 @@ void Umpire_CallSafeAtHome(void) {
     extern void CommentaryTask_CallCloseSafeAtHome(void *);
     extern void Umpire_ShowCallText(s32);
     extern f32 Math_GetDistance(f32, f32, f32, f32);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     s32 done = 0;
     if (gField[0xCD] == 9) {
         done = 1;
@@ -4207,8 +4195,6 @@ extern s32 Practice_IsFielding(void);
     extern s32 Practice_IsBaserunning(void);
     extern void Runner_SetScored(void);
     extern void Runner_TryScore(void);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
 /* A runner is on home: checks if the play is still alive before he scores. */
 void Runner_TouchHome(s32 n) {
     extern void Sound_PlayRunScored(void);

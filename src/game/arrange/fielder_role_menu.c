@@ -1,5 +1,12 @@
 /* Functions from 0x0000F7B8 to 0x0001F828 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
@@ -51,15 +58,11 @@ extern "C" u32 Traits_HasPinchRunnerRole(u32 *);
 extern "C" u32 Traits_HasDefensiveLiability(u32 *);
 #pragma cplusplus reset
 void ScrollBar_SetPosition(s32, s32, s32);
-void Picture_Load(void *, s32, s32);
-s16 *Layout_GetPlace(s32, s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsDataPressed(s32);
 s32 Match_IsLifeMode(void);
 u8 Player_GetMainPosition(void *);
 void Screen_Update(void);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void Screen_SetState(void *, s32);
 
 void CursorFrame_SetSize(void *, f32, f32);
@@ -117,16 +120,12 @@ public:
     virtual void vf118(); virtual s32 vf11C(); virtual s32 vf120();
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 void *FielderRoleMenu_Create(void *);
 typedef struct ListNodeVtbl { void *unk0; void *unk4; void (*dtor)(void *, int); } ListNodeVtbl;
 typedef struct ListNode { ListNodeVtbl *vtbl; struct ListNode *next; struct ListNode *prev; } ListNode;
 void ScreenBase_UpdateDone(void *);
-void *Picture_Create(void *);
 extern int Traits_Destroy();
 extern void Slide_Destroy(void *, s32);
-extern void Picture_Destroy(void *, s32);
 void MenuScreen_Create(void *);
 void ListCursor_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
@@ -160,7 +159,6 @@ void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void MenuScreen_Destroy(void *, s32);
-extern "C" int Memory_Delete(void *ptr);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -214,11 +212,6 @@ extern "C" int Memory_Delete(void *ptr);
 void Screen_UpdateEnter(void *);
 void Screen_UpdateLeave(void *);
 
-#pragma cplusplus on
-extern "C" int Memory_Delete(void *);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -240,8 +233,6 @@ static inline void ListNode_Delete(ListNode *node) {
 
 #pragma dont_inline reset
 
-int Memory_Delete(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -258,7 +249,6 @@ int Memory_Delete(void *);
 #pragma optimize_for_size on
 
 #pragma pop
-
 
 #pragma dont_inline off
 
@@ -313,7 +303,7 @@ extern "C" void *PlayerPlate_New(void *, s32);
 #pragma fp_contract off
 #pragma opt_strength_reduction off
 typedef struct { f32 x, y; } __attribute__((aligned(16))) V167E8;
-extern "C" { void *SurfBuilder_Create(s32); void *SurfBuilder_Build(void *, s32); void Picture_SetData(void *, void *); }
+extern "C" {    }
 
 #pragma cplusplus reset
 #pragma opt_strength_reduction reset
@@ -764,8 +754,6 @@ public:
 };
 class O18638 { public: virtual void f8(); virtual void fC(); virtual void f10(); virtual void f14(); virtual void f18(); virtual s32 f1C(); };
 extern "C" {
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 int ListCursor_GetRow(void *);
 u32 Traits_HasDefensiveLiability(u32 *);
 u32 Traits_HasPinchRunnerRole(u32 *);
@@ -938,7 +926,6 @@ extern "C" s32 FielderRoleMenu_SelectOption(Obj18C80 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void Math_SetRect(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 extern "C" s32 ListCursor_GetVisibleRows(void *arg0);
 extern "C" s32 ListCursor_GetFirstRow(void *arg0);
@@ -955,10 +942,6 @@ extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" s32 ListCursor_CountRows(void *, s32);
 extern "C" void Button_SetPicture(void *, s32, s32);
 extern "C" void *Button_Create(void *, void *);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 
 struct Sprite18CB8 {
     virtual void vf08(); virtual void vf0C(); virtual void setVisible(s32);
@@ -1241,7 +1224,6 @@ extern "C" void FielderRoleMenu_StartScroll(u8 *arg0) {
 
 /* Changes the help line for the option or the column under the cursor. */
 void FielderRoleMenu_DrawHelp(void *arg0) {
-    extern void Picture_Load(void *, s32, s32);
     extern s32 ListCursor_GetColumn(void *);
     s32 idx;
     if (M2C_FIELD(arg0, s32 *, 0x2938) == 0) {
@@ -1552,7 +1534,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_4A0[3] = { 31, 2390, 0 };
 
 /* Creates the pictures, the three options and the cursor of the Role Setup menu. */

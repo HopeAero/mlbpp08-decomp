@@ -1,10 +1,9 @@
 /* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/picture.h"
 #include "engine/2d/pane.h"
-extern void Picture_Destroy(void *, int);
 extern void Memory_Delete(void *);
-extern void Screen_AttachNode(void *, void *);
-extern void Picture_Create(void*);
 extern s32 Memory_New(s32);
 
 #pragma cplusplus on
@@ -17,7 +16,6 @@ public:
     virtual void vf18();
 };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, u32);
 extern void Memory_Delete(void*);
 extern const u32 lbl_1_rodata_688[2];
 extern void Math_ClearVec4(void *);
@@ -174,7 +172,6 @@ static inline void w2_241A4(void *o, s32 a) { ((W241A4 *)o)->m2(a); }
    keeps its constants here, though the linker merged the code. */
 const f32 lbl_1_rodata_6A0[2] = { 0.0f, 1.0f };
 
-extern void Picture_SetAutoPos(void *, s32);
 extern void ColorNumberLabel_Build(void *);
 extern u8 lbl_1_data_2DB0[64];
 void *ColorNumberLabel_Init(void *);
@@ -319,7 +316,6 @@ extern "C" void MarkNameLabel_ShowTeam(void *arg0, u8 *arg1) {
     }
 }
 #pragma cplusplus reset
-extern "C" void Picture_SetData(void *, s32);
 #pragma cplusplus on
 /* Shows dashes in place of the name of the mark. */
 extern "C" void MarkNameLabel_ShowNone(void *arg0) {

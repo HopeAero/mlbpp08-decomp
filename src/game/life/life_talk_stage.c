@@ -1,5 +1,11 @@
 /* Functions from 0x004542EC to 0x00459888 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef void (*MenuCallback)(void);
@@ -7,7 +13,6 @@ typedef void (*MenuCallback)(void);
 struct Rod2B128 { s32 a; s32 b; s32 c; s32 d; };
 typedef struct { u32 v[3]; } Blk12x;
 extern void Picture_Destroy(void *, int);
-extern void Memory_Delete(void *);
 typedef struct Obj457798 { u8 pad[0x170]; s32 idx; u8 sub[1]; } Obj457798;
 extern MenuCallback lbl_1_data_13A020[];
 extern void InsertPanel_Create(void *);
@@ -84,7 +89,6 @@ extern void *PackedPlayer_GetVoiceKey(void *);
 extern void VoiceMenu_Open(void *, void *);
 extern void Match_SetMenuSide(s32);
 extern void *LifePreMatchMenu_Create(Unk8003E330 *);
-extern void *Memory_New(u32);
 extern void InsertPanel_Destroy(void *, int);
 extern void fn_1_5E6E10(void *);
 extern void *Draft_Get(void);
@@ -155,7 +159,6 @@ public:
     virtual int vfDC();
 };
 #pragma cplusplus reset
-extern void Task_Start(void *, void *, s32);
 extern void *LifeDraftPanel_Create(void *);
 Unk8003E330* LifeMatchResult_Create(Unk8003E330* arg0);
 s32 Life_GetPlayerLeague(void);
@@ -169,11 +172,8 @@ extern void SeasonScreen_Build(void *);
 s32 Season_GetCalendar(void);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma cplusplus reset
@@ -609,7 +609,6 @@ extern "C" {
     void LifeInputPanel_Build(void *);
     void *LifeInputPanel_GetGroup(void *);
     VObj4563BC_134 *Screen_CreatePanel(void *, s32);
-    void Screen_AttachNode(void *, void *);
     void Picture_Load(void *, s32, s32);
     u32 __cvt_fp2unsigned(f32);
     void ListCursor_InitGrid(void *, s32, s32, s32, s32);
@@ -852,8 +851,6 @@ extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_F68F0(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 extern char lbl_1_data_13A228[32];
 const s32 lbl_1_rodata_2B0E0[6] = { 31, 1607, 3025, 515, 0, 0 };
 const s32 lbl_1_rodata_2B0F8[2] = { 4150, 0 };
@@ -946,8 +943,6 @@ s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void Life_SetDraftRound(int);
 }
 class VObj456724 {
@@ -1084,8 +1079,6 @@ s32 LifeTalkInserts_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 #pragma cplusplus on
 class VObj456A90 {
 public:
@@ -2277,8 +2270,6 @@ void *LifeDraftNews_Destroy(void *arg0, int arg1) {
 #pragma scheduling reset
 #pragma cplusplus on
 class VObj4590E4 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); };
-extern "C" void *Memory_New(u32);
-extern "C" void Task_Start(void *, void *, s32);
 extern "C" void *LifeDraftNews_Create(void *);
 #pragma dont_inline on
 /* Creates the part of the season that tells the news of draft day in MLB Life. */
@@ -2328,8 +2319,6 @@ extern "C" void fn_1_459228(void *arg0, void *__restrict arg1) {
 }
 
 #pragma cplusplus reset
-extern void* Memory_New(u32);
-extern void Task_Start(void*, void*, s32);
 extern s32 DayTasks_IsBusy(void*);
 extern void Season_RunDayEvents(void*);
 extern void Season_RunNightEvents(void);
@@ -2391,8 +2380,6 @@ extern "C" void LifeSeason_RunDayEvents(Unk459260 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void* Memory_New(u32);
-extern void Task_Start(void*, void*, s32);
 void* LifeTalkContractCall_Create(void* arg0);
 s32 LifeTalkCall_GetNumber(s32 *arg0, s32 arg1);
 void LifeTalkContractCall_SetNumber(void *arg0, s32 arg1);

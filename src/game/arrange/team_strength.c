@@ -1,5 +1,7 @@
 /* Functions from 0x0003ABF8 to 0x00041234 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/memory.h"
 
 #pragma cplusplus on
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
@@ -39,7 +41,6 @@ static inline Rank3D0B0 *ChunkList_70_Find(u8 *list, s32 id) {
 
 extern double sqrt(double);
 
-extern void Memory_Delete(void *);
 extern void *StrengthTable_Destroy(void *, s32);
 extern void *lbl_1_data_39A8[];
 extern void *lbl_1_data_3990[];
@@ -49,10 +50,8 @@ extern void *lbl_1_data_39C0[];
 void *TeamStrength_Create(void *);
 int TeamStrength_Destroy(int, int);
 void *StrengthChart_Create(void *);
-void Screen_AttachNode(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
-void *Memory_New(u32);
 #pragma cplusplus on
 class VCls3D3DC {
 public:
@@ -121,7 +120,7 @@ int TeamStrength_Destroy(int arg0, int arg1) {
 #pragma inline_max_total_size(40000)
 #pragma always_inline on
 struct Out3BD50;
-extern "C" { void *Memory_NewInHeap(u32, s32); void *Player_Create(void *); void *Player_Destroy(void *, int); void Player_ClearAbilities(void *); void Traits_Destroy(void *, s32); void EditTeam_Create(void *); void EditTeam_Destroy(void *, s32);
+extern "C" {  void *Player_Create(void *); void *Player_Destroy(void *, int); void Player_ClearAbilities(void *); void Traits_Destroy(void *, s32); void EditTeam_Create(void *); void EditTeam_Destroy(void *, s32);
 s32 Roster_CountTeamPlayers(u8); u16 Roster_GetTeamPlayerIdAt(u8, s16); void *PlayerTable_GetById(u16); void *Roster_GetTeamSlot(u8, s16); u16 *Lineup_GetTeamOrders(u8, s32);
 void Player_Unpack(void *, void *); void Player_ReadRosterEntry(void *, void *); s32 EditTeam_FindPlayer(void *, u16); void TeamStrength_CalcAverages(struct Out3BD50 *, u8 *, u8 *, s32, u8 *, s32); extern u8 lbl_1_data_21DC[]; }
 struct Slot3ACFC { u16 id; u16 kind : 4; u16 rest : 12; };
@@ -234,7 +233,7 @@ extern "C" void TeamStrength_CalcClub(u8 *self)
 #pragma inline_max_size(20000)
 #pragma inline_max_total_size(40000)
 #pragma always_inline on
-extern "C" { void *Memory_NewInHeap(u32, s32); 
+extern "C" {  
 void Traits_CopyFromPlayer(void *, void *); s32 Traits_GetPitcherRole(void *); u8 *Arrange_GetTeam(void *); void TeamStrength_CalcAverages(struct Out3BD50 *, u8 *, u8 *, s32, u8 *, s32); }
 struct Ent3B500 { u8 id, pos, x; };
 struct Team3B500 { u8 pad0[3]; Ent3B500 a[9]; Ent3B500 b[9]; u8 pad39[0x7C - 0x39]; Rec3ACFC players[40]; };
@@ -639,7 +638,6 @@ extern "C" void *Team_GetByListPlace(s32);
 extern "C" int Team_IsClub(void *);
 extern "C" int Team_IsArrange(void *);
 extern "C" u8 *Arrange_GetTeam(void *);
-extern "C" void *Memory_NewInHeap(u32, s32);
 extern void *lbl_1_data_39A8[];
 extern void *lbl_1_data_39C0[];
 }
@@ -849,7 +847,7 @@ extern "C" void *StrengthChart_CreateIn(void *arg0) {
         p = StrengthChart_Create(p);
     }
     if (p != 0) {
-        Screen_AttachNode(p, (s32)arg0);
+        Screen_AttachNode(p, (void *)arg0);
         ((VCls3D3DC *)p)->vf3C();
     }
     return p;

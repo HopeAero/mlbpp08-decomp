@@ -1,5 +1,6 @@
 /* Functions from 0x80055620 to 0x80056074. */
 #include "common.h"
+#include "engine/scene/node.h"
 #include "engine/2d/pane.h"
 
 extern void Math_CalcLookAt(void *, void *, void *, void *);
@@ -60,7 +61,6 @@ void Math_CalcLookAt(void *arg0, void *__restrict arg1, void *arg2, void *__rest
 #pragma pop
 
 void *Camera_Create(void *camera) {
-    void Node_Init(void *);
     void Camera_Init(void *);
     void Camera_SetScissor(void *, f32 *);
     s32 Layout_GetHeight(void);
@@ -468,9 +468,6 @@ extern void Node_EndDraw(void);
 extern void Node_ClearChanged(void);
 extern void Node_UpdateMatrix(void);
 extern void Node_Insert(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Camera_Destroy(void);
 extern void Camera_AddToDrawList(void);
 extern void Camera_TryCast(void);

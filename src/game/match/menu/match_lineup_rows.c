@@ -1,5 +1,8 @@
 /* Functions from 0x0025AF94 to 0x0025E190 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/system/engine.h"
 
 #pragma cplusplus on
 class Cls25AF94 {
@@ -180,8 +183,6 @@ const T025B288 lbl_1_rodata_20718 = { { -0.16f, -0.13f, -0.075f, 0.1f } };
 void Anim_SetMoverMirrored(void *, s32);
 void MenuPitcherAnim_StartThrowing(void *);
 void fn_1_25B158(void *arg0, s32 arg1);
-void Sound_PlayEffect(void *, s32);
-void *Engine_GetSound(void);
 void MenuBall_SetShadowOn(void *, s32);
 void MenuBall_SetShadowHeight(void *, f32);
 void Model_GetBoneTransform(void *, void *, s32);
@@ -317,10 +318,7 @@ extern void fn_1_114574(void);
 extern void fn_1_114578(void);
 extern void fn_1_11457C(void);
 extern void fn_1_DD6A4(void);
-extern void Node_QueryType(void);
 extern void Node_Update(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 void *lbl_1_data_650F0[24] = {
     0, 0, (void *)BullpenPitcherModel_Destroy, (void *)Node_QueryType, (void *)MenuBatterModel_SetVisible,
     (void *)Model_Refresh, (void *)Node_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt,

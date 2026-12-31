@@ -1,5 +1,10 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma dont_reuse_strings on
 u8 lbl_1_data_122ED0[36] = {
     0x0, 0x0, 0x0, 0x84, 0x0, 0x0, 0x2, 0x19, 0x0, 0x0, 0x8, 0x4f,
@@ -33,7 +38,6 @@ typedef struct SeqSm41D334 {
     s32 mode[3];
 } SeqSm41D334;
 #pragma cplusplus reset
-extern void *Engine_GetFiles(void);
 extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
 extern void MatchState_NextStep(void *);
@@ -55,7 +59,6 @@ void MatchState_EnterPreparation();
 void MatchState_EnterInjury();
 void MatchState_EnterReplay();
 s32 Scene_IsMatchBack(u8 *arg0);
-extern void Sound_FadeOutMusic(void *, s32);
 #pragma cplusplus on
 struct Pm31F530 { };
 typedef int (Pm31F530::*Pmf31F530)();
@@ -140,12 +143,9 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 void Uniform_BuildForMatch(void);
 void MatchState_SetBallparkTime(void);
 void LifeMatchState_SetLevelStep(s32 *, s32, s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void LoadingSign_Show(s32);
 extern const s32 lbl_1_rodata_25F78[];
 extern void Fade_SetOpacity(f32);
-extern void *Engine_GetRootNode(void);
 extern void *fn_1_506554(s32, void *, void *, s32);
 void LifeMatchState_SetStep(s32 *p, s32 val);
 void MatchState_SetPhase(void *, s32);
@@ -206,7 +206,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -241,15 +240,9 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
 
 void *Scene_GetManager(void);
 
-extern void Memory_Delete(void *);
-
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -257,21 +250,10 @@ void *Task_Start(void *, void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void Task_Kill(void *);
-
-#pragma cplusplus reset
 
 static inline s32 Digits2E15DC(s32 x) {
     return (x / 10 >= 1) + 1;
 }
-
-#pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma optimize_for_size on
@@ -313,8 +295,6 @@ extern "C" void *Engine_GetSound(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Sound_PlayEffect(void *, s32);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -339,7 +319,6 @@ void* MatchState_GetCutIns(void);
 
 void FileLoader_ReleaseList(void *, s32);
 
-void Task_Kill(void *);
 extern s8 *gGameState;
 
 #pragma use_lmw_stmw on
@@ -435,9 +414,6 @@ s32 Fade_IsRunning(void);
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 void MatchState_Update(void *);
 
 void MatchState_Release(void *);
@@ -500,13 +476,6 @@ s32 MatchLooks_IsAllDone(void);
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
-#pragma cplusplus on
-extern "C" void *Memory_New(u32);
-extern "C" void Task_Kill(void *);
-extern "C" void *Task_Start(void *, void *, s32);
-
-#pragma cplusplus reset
 
 void MatchState_ReleaseStadium(void *);
 void MatchState_ReleaseCommentary(void *);
@@ -691,8 +660,6 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 
 #pragma cplusplus on
 extern "C" {
-void *Memory_New(u32);
-void Task_Kill(void *);
 }
 
 /* Creates an MLB Life match and hangs it from its owner. */
@@ -976,8 +943,6 @@ void LifeMatchState_RunPlay(void *self);
 void LifeMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 
 extern void LifeMatchState_ChooseAfterMatch(u8 *arg0);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 s32 lbl_1_data_12305C[1] = { 0 };
 s32 lbl_1_data_123060[1] = { 0 };
 s32 lbl_1_data_123064[1] = { 0 };
@@ -1402,7 +1367,6 @@ void LifeMatchState_StartNewFaces(u8 *arg0)
 }
 
 extern s32 Life_IsPlayerInMinors(void);
-extern void Sound_PlayMusic(void *, s32, s32);
 /* Waits until those heads are loaded (MLB Life). */
 void LifeMatchState_WaitNewFaces(u8 *arg0)
 {
@@ -1756,8 +1720,6 @@ Pmf12 lbl_1_data_123740 = { 0, -1, (void (*)())fn_1_305998 };
 void LifeMatchState_RunQuickPlayLoad(void *self) {
     u8 *arg0 = (u8 *)self;
     extern void QuickPlayScreen_StartBuilding(void *);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayMusic(void *, s32, s32);
     if (lbl_1_bss_11FA0 == 0) {
         lbl_1_data_1236F8[0].v = lbl_1_data_123728;
         lbl_1_data_1236F8[1].v = lbl_1_data_123734;
@@ -1794,8 +1756,6 @@ void fn_1_305998(void) {
 s32 LifeMatchState_HasWonTitle(u8 *arg0);
 void LifeMatchState_SetStep(s32 *p, s32 val);
 void LifeMatchState_SetLevelStep(s32 *arg0, s32 arg1, s32 arg2);
-void *Engine_GetSound(void);
-void Task_Kill(void *);
 /* Watches quick play: the match may end, go to the field or open another screen (MLB Life). */
 void LifeMatchState_UpdateQuickPlay(u8 *self) {
     s32 r;

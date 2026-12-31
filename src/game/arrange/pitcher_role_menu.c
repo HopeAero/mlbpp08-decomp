@@ -1,13 +1,15 @@
 /* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void Traits_Destroy(void *, s32);
 extern void Slide_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Destroy(void *, int);
 extern void ListCursor_Destroy(void *, int);
 extern void MenuScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class VObj2373C {
 public:
@@ -42,7 +44,6 @@ typedef struct Obj22B1C {
     s32 active;
     s32 selected;
 } Obj22B1C;
-extern void Screen_AttachNode(void *, void *);
 extern void MenuScreen_Create(void *);
 extern void ListCursor_Create(void *);
 extern s32 lbl_1_data_29E8[];
@@ -86,11 +87,8 @@ public:
 };
 #pragma cplusplus reset
 extern void *lbl_1_data_2A0C[];
-extern void Picture_Create(void*);
-extern void Picture_Destroy(void*, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *PlayerNumberList_FindByte(void *, s32);
-extern s32 Memory_New(s32);
 extern void Task_Start(s32, s32, s32);
 
 extern void *NumberList_DestroyLink(void*, int);
@@ -107,7 +105,6 @@ struct VObj08 {
     virtual void vf08(int);
 };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, u32);
 extern void *ListCursor_GetIndex(void *);
 #pragma cplusplus on
 class VObj130 {
@@ -141,7 +138,6 @@ extern void Screen_SetState(void *, s32);
 extern void *Screen_GetLayer(void *, s32);
 extern void *CursorFrame_New(void *, s32);
 extern void NumberList_FreeLink(void*);
-extern void Memory_Delete(void*);
 void NumberList_ClearLinks(void *);
 void NumberList_InitPlace(int *, int);
 extern void *lbl_1_data_29D0[];
@@ -987,11 +983,9 @@ extern "C" void Picture_SetPalettes(void *, void *);
 extern "C" s32 FileData_LoadPalette(s32, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void Button_SetPicture(void *, s32, u32);
 extern "C" void *Button_Create(void *, void *);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void MessageWindow_SetText(void *, void *, s32);
 extern "C" void fn_1_21CC4(void *);
@@ -1464,7 +1458,6 @@ typedef struct {
 } S226A4;
 extern "C" s32 NumberList_GetCount(void *);
 extern "C" s32 NumberList_GetAt(void *, u32);
-extern "C" void Screen_AttachNode(void *, void *);
 /* Places the groups and the names, numbers the starters and leaves a gap where a pitcher will be put. */
 extern "C" void PitcherRoleMenu_DrawGroups(S226A4 *self) {
     s32 i;
@@ -2267,7 +2260,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_2870[4] = { 0, 0, (void *)PlayerNumberList_Destroy, 0 };
 void *lbl_1_data_2880[80] = {
     0, 0, (void *)PitcherRoleMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

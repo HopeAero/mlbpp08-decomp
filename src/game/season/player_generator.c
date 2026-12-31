@@ -1,5 +1,11 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef void (*ScreenCallback)(void);
@@ -132,7 +138,6 @@ struct V5EF1D4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int
 struct V60642C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); };
 struct Obj60642C { char pad[0xBC]; V60642C *m_BC; };
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 typedef struct Rec606440 { s32 a, b, c, d, e, f, g; f32 h; s32 i; u8 j, k, l, m; s32 n; } Rec606440;
 extern const f32 lbl_1_rodata_3EB40;
 Rec606440 *StandingsRow_InitData(Rec606440 *arg0);
@@ -288,7 +293,6 @@ typedef struct F9520_Node {
     struct F9520_Node *unk10;
 } F9520_Node;
 F9520_Node *ByteMap_FindRemovalSuccessor(F9520_Node *node);
-extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 class Unk5F0FCCDel {
 public:
@@ -301,9 +305,7 @@ public:
 };
 #pragma cplusplus reset
 extern void *memset(void *, int, unsigned long);
-extern void *Memory_New(u32);
 
-extern void UpdateTask_Create(void *);
 typedef struct { s32 a, b, c; } Vec5EDA8C;
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern Vec5EDA8C lbl_1_data_1549BC;
@@ -336,7 +338,6 @@ extern "C" s32 RosterWork_IsBusy(void *);
 #pragma cplusplus reset
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
-extern s32 Node_SetDrawPassTree(void *, int);
 extern void fn_1_63AB78(void);
 extern void fn_1_63AB90(void);
 void ByteMap_InitTree(void *arg0);
@@ -379,13 +380,11 @@ struct V5F875C { virtual void vf08(int a); };
 struct V5F88A8 { virtual ~V5F88A8(); };
 #pragma cplusplus reset
 extern void *TimedValue_New(void);
-extern void Screen_AttachNode(void *, void *);
 extern s32 Season_GetUserTeam();
 u8 Postseason_GetGamesToday(void);
 s32 Schedule_GetTeamInSlot(s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class Obj60A7B0 {
 public:
@@ -537,7 +536,6 @@ extern void Math_ClearVec4(void *);
 
 #pragma cplusplus on
 extern "C" void *Node_AddChild();
-extern "C" void Task_Start(void *, void *, s32);
 struct V5ED744 { virtual ~V5ED744(); };
 struct W5ED744 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual ~W5ED744(); };
 struct C5ED744 { void upd(); };
@@ -600,10 +598,7 @@ static inline S5ED744 *mk5ED744(void) {
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 extern void *Node_AddChild();
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 extern void *TimedValue_New(void);
 #pragma dont_inline on
 
@@ -682,17 +677,12 @@ extern void *SeasonMessage_GetQueue();
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-extern void *Memory_New(u32);
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void UpdateTask_Destroy(void *, int);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
 
@@ -728,7 +718,6 @@ extern void Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
 
-extern void Memory_Delete();
 
 #pragma dont_inline reset
 
@@ -837,7 +826,6 @@ typedef struct Unk5F3884 {
     u8 unk11980C[0x1C];
 } Unk5F3884;
 
-extern void Memory_Delete(void *);
 
 /* Tail of the Season block: three plain words and four packed ones; only the low bits of each are kept. */
 typedef struct Unk5F3B54 {
@@ -850,7 +838,6 @@ typedef struct Unk5F3B54 {
     u32 x6 : 25; u32 v6 : 7;
 } Unk5F3B54;
 
-void Memory_Delete(void *);
 
 /* Texture and position ids of StandingsHeading_SetDivision's two pictures: they start their original file's .data. */
 #pragma cplusplus on
@@ -867,10 +854,7 @@ extern "C" void *ScoreLine_Destroy(u8 *arg0, s32 arg1);
 
 void fn_1_5F6048(void *, int);
 #pragma cplusplus on
-extern "C" void *Memory_New(u32);
 extern "C" void *ScoreLine_Create(void *);
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma function_align 4
 
@@ -1016,8 +1000,6 @@ typedef struct {
 } S5F5DCC;
 extern "C" {
 void *Window_New(void *);
-void Picture_SetAutoPos(void *, s32);
-void *Picture_Create(void *);
 void Window_AddPanelByIds(void *, s32, s32, s32, s32, s32);
 void *SeasonTeamCell_New(void *, s32, s32);
 void *NumberText_Create(void *, s32, s32);
@@ -3338,8 +3320,6 @@ struct V3474C_5FC4C8 {
 extern "C" V3474C_5FC4C8 *Season_GetMode(void);
 #pragma cplusplus reset
 extern s32 Roster_GetSlot(s32, s32);
-extern void *Memory_NewArray(u32);
-extern void Memory_DeleteArray(void *);
 extern void Roster_CopySlot(void *, void *);
 extern void TeamIdListIter_Next(void *);
 extern void TeamIdList_End(void *, void *);
@@ -3932,8 +3912,6 @@ extern void fn_1_5FF90C(void);
 extern void* LifeMatch_Destroy_604934(void* arg0, int arg1);
 extern void* StandingsTable_Destroy(void* arg0, int arg1);
 extern void fn_1_606084(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 extern const s32 lbl_1_rodata_3E150[];
 extern const s32 lbl_1_rodata_3E164[];
 extern const s32 lbl_1_rodata_3E178[];
@@ -4114,9 +4092,6 @@ extern s32 DayAdvance_StartTeamDecisions(struct Obj604570 *arg0);
 extern void fn_1_60456C(void);
 extern s32 DayAdvance_StepFinish(u8 *arg0);
 extern void fn_1_6046C4(void *arg0);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
@@ -4556,7 +4531,6 @@ void* fn_1_5FC604(void* arg0, int arg1) {
 
 void fn_1_5FC65C(void) { fn_1_5FC680(fn_1_573FA8()); }
 
-extern void *Memory_New(u32);
 void *fn_1_5FC680(void *arg0);
 extern void *fn_1_493458(void *);
 extern void CleanupList_Add(void *, void (*)(void));
@@ -6261,7 +6235,6 @@ extern "C" void *PlayerGenerator_New(void *arg0, u8 arg1) {
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern void Task_Kill(void *);
 void PlayerGenerator_Free(void);
 /* Throws away the maker of invented players. */
 void PlayerGenerator_Free(void) {

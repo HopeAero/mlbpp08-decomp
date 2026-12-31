@@ -1,5 +1,8 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -40,7 +43,6 @@ typedef struct V3I485 { s32 x, y, z; } V3I485;
 typedef struct Ent485 { V3I485 v; s32 w; } Ent485;
 static inline void set485(Ent485 *e, V3I485 *v, s32 w) { e->w = w; e->v = *v; }
 typedef struct Unk13C688 { s32 a, b, c; } Unk13C688;
-extern void UpdateTask_Create(void *);
 extern void *lbl_1_data_13C6A0[];
 extern void *lbl_1_data_13C688[];
 typedef struct Unk4A2CB4 {
@@ -62,13 +64,11 @@ typedef struct Unk496D30 { s32 a, b, c; } Unk496D30;
 typedef struct Tbl496D30 { Unk496D30 e[10]; } Tbl496D30;
 extern void *const lbl_1_rodata_2D9E8[];
 extern void LifePastFile_CopyStep(void *, Unk496D30 *);
-extern void *Memory_NewInHeap(int, int);
 extern s32 Life_GetHistoryCount(void);
 extern u32 *Life_GetHistoryEntry(s32);
 extern void *Season_GetModeData(void);
 extern s32 SeasonDataBase_IsReady(void *);
 extern void SeasonDataBase_RunSetup(void *, s32);
-extern void Memory_Delete(void *);
 #include "unk8003E330.h"
 #include "pair.h"
 typedef struct Rgba8 { u8 r, g, b, a; } Rgba8;
@@ -85,7 +85,6 @@ extern void* lbl_1_bss_1DA20[];
 extern void LifePastFile_Start(void *);
 extern void LifePastFile_SetStep(void *, int);
 extern s32 PastSavePort_New(void *, s32);
-extern void Task_Start(void *, void *, s32);
 extern void *LifePastFile_Create(void *, s32);
 extern void *LifePastFile_CreateCareers(void *);
 extern s32 Season_GetCalendar(void);
@@ -101,9 +100,7 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
     }
     return 0;
 }
-void* Memory_New(s32);
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -152,7 +149,6 @@ struct It483C3C {
 };
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
@@ -162,7 +158,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-extern void UpdateTask_Destroy(void *, int);
 
 #pragma use_lmw_stmw off
 #pragma cplusplus on
@@ -295,7 +290,6 @@ static inline s32 fn_1_489C70_HasKey(Unk4A2CB4 key) {
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -364,7 +358,6 @@ extern "C" {
 extern void *Life_GetHomeItem(s32);
 extern u16 *Life_GetEquippedItem(s32);
 extern s32 Life_CountHomeItems(void);
-extern void *Memory_NewInHeap(int, int);
 extern u32 lbl_1_data_13A84C[];
 }
 static inline int Grow490130(L490130 *list) {
@@ -1705,8 +1698,6 @@ void LifePastFile_CheckEmpty(void *arg0) {
 
 #pragma dont_inline reset
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *const  lbl_1_rodata_2D9E8[30] = {
     0, (void *)0xffffffff, (void *)LifePastFile_StepBeginCheck, 0, (void *)0xffffffff,
     (void *)LifePastFile_StepReadCheck, 0, (void *)0xffffffff, (void *)LifePastFile_StepEndCheck, 0,

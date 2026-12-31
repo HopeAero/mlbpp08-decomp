@@ -1,5 +1,11 @@
 /* Functions from 0x00251F60 to 0x002579D0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 u32 *Match_GetRules(void);
@@ -74,18 +80,13 @@ static inline void fn_1_254354_set(void *arg0, s32 arg1) {
 }
 
 extern void OffenseSubMenu_Destroy(void*, int);
-extern void Memory_Delete(void*);
 void OffenseSubMenu_Create(void *);
 void *OffenseSubMenu_Init(void);
 void *Match_GetBattingTeam(void *);
 void MatchSub_BuildBenchList(void *, s32);
 void OffenseSubMenu_Release(void *);
 s32 OffenseSubMenu_CanScrollDown(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
-void *Memory_New(u32);
 void *PinchHitterMenu_Create(void *);
-void Task_Start(void *, void *, s32);
 /* Creates the in-match pinch hitter selection screen. */
 void *PinchHitterMenu_New(void *arg0) {
     void *p = Memory_New(0x3550);
@@ -219,7 +220,6 @@ extern "C" void PinchHitterMenu_BuildParts(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void *PauseLineup_GetButtonPicture(s32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" void fn_1_82174(void *, s32);
 extern "C" void ListCursor_DisableEntry(void *, s32);
@@ -545,7 +545,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_F68F0(void);
-extern void UpdateTask_TryCast(void);
 u32 lbl_1_data_64A68[4] = { 0x400000c4, 0x400000cc, 0x40000828, 0x400007e0 };
 void *lbl_1_data_64A78[74] = {
     0, 0, (void *)PinchHitterMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

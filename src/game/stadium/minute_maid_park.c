@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
 
 #pragma cplusplus on
 struct VObj10 {
@@ -645,7 +646,6 @@ extern "C" void fn_1_6E5ACC(void);
 extern "C" void fn_1_6FED64(void *arg0, s32 arg1);
 extern "C" void fn_1_6FED6C(void *arg0, s32 arg1);
 extern "C" s32 fn_1_6FED74(s32 arg0, s32 arg1);
-extern "C" void UpdateTask_TryCast(void);
 Method_6FD7D4 lampsMethod_6FDCE0 = { 0, 36, 0 };
 Vec3u_6F61B0 cameraMethod_6FE008 = { 0, 44, 0 };
 /* After a home run in Minute Maid Park (Houston), points the camera at its show before following the batter. */

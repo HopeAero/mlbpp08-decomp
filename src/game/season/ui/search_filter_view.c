@@ -1,9 +1,10 @@
 /* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
-extern void Memory_Delete(void *);
 
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
@@ -55,7 +56,6 @@ void *SearchFilterView_Create(void *);
 void *SearchFilterNumberList_Create(void *);
 void *SearchFilterGradeList_Create(void *);
 void *SearchFilterGradeList_Init(void *);
-void *Memory_New(int);
 extern void *lbl_1_data_14D498[];
 extern void *lbl_1_data_14D4A4[];
 extern void *lbl_1_data_14D458[];
@@ -200,9 +200,7 @@ static inline void fn_1_599AA0_inl(u8 *arg0, void *arg1) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-s32 Memory_NewInHeap(s32, s32);
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -897,7 +895,6 @@ struct Page59CFE0 {
     Part59CFE0 *title;
 };
 extern "C" {
-extern void Picture_Load(void *, s32, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void GradeIcon_SetPicture(void *, s32);
 extern void *SearchFilterPictureList_Get(void *, void *);

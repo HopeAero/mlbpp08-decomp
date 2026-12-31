@@ -1,5 +1,11 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -8,7 +14,6 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 
 void Screen_SetState(void *, s32);
 s32 Input_IsCancelPressed(s32);
-void Memory_Delete(void *);
 /* One result to enter in the records: two values, each tried in two tables. */
 typedef struct Record52A088 {
     u16 id;
@@ -72,7 +77,6 @@ static Tri53FAD0 s_pmf500_53FD44 = { 1, 0, 0 };
 #pragma force_active reset
 extern void *gSeasonCharacterFiles[68];
 #pragma cplusplus on
-extern "C" void Picture_Load(void *, s32, u32);
 static inline s32 fn_1_53FBFC_in(s32 arg0) {
     return (s32)gSeasonCharacterFiles[arg0];
 }
@@ -81,7 +85,6 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
 #pragma pack(pop)
 extern void fn_1_17308(void *);
 extern void Math_ClearVec4(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *ProfileTable_GetSelectedRecord(void);
 extern s32 ProfileRecord_IsUsed(void *);
 extern void ProfileRecord_SetUsed(void *, s32);
@@ -100,13 +103,10 @@ struct Vec4A16 {
 } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 void ListCursor_Create(void *);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
-extern void Picture_Create(void *);
 void fn_1_14348(void *);
 s32 Screen_GetLayer(void *, s32);
 #pragma cplusplus on
@@ -140,7 +140,6 @@ struct ObjVtB8 {
 };
 #pragma cplusplus reset
 
-void *Picture_Destroy(void *, int);
 
 #pragma use_lmw_stmw on
 
@@ -153,7 +152,6 @@ extern "C" void Screen_AddHelpItem(void *, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-void Picture_Load(void *, s32, u32);
 #pragma cplusplus on
 class O525424 { public: virtual void f8(); virtual void fC(); virtual void f10(s32); };
 #define VC(o) ((O525424 *)(o))->f10(1)
@@ -543,7 +541,6 @@ void ProfileNameMenu_ShowProfile(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void *ProfileCard_Create(s32);
-extern "C" void Picture_Load(void *, s32, u32);
 extern "C" void KeyboardScreen_ReceiveKey(void);
 extern "C" void KeyboardScreen_UpdateKeyboard(void);
 extern "C" void MenuScreen_BuildBackground(void);
@@ -590,7 +587,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 gProfileNameFiles[5] = { 31, 3165, 3164, 515, 0 };
 const f32 lbl_1_rodata_3661C = 95.0f;
 const f32 lbl_1_rodata_36620 = 27.0f;

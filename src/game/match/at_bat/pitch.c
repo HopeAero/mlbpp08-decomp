@@ -1,5 +1,7 @@
 /* Flight of the pitch and of the ball: the pitch types, the path set up at release and its step per frame. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
 struct PlayState;
 extern struct PlayState *gAtBat;
 extern u8 *gMatch;
@@ -30,8 +32,6 @@ extern void Math_GetDirVector(u16, f32 *, f32 *);
 extern void *AtBatScene_Get(void);
 extern void Pitch_UpdateArrivalMark(void *);
 extern void AtBatScene_ShowBounceDust(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 f32 Pitch_GetTypeBreakX(s32 i);
 f32 Pitch_GetTypeBreakY(s32 i);
 u32 Math_ClampUnsigned(u32 a, u32 b, u32 c);

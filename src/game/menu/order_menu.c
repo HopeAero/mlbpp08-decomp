@@ -1,5 +1,12 @@
 /* Functions from 0x000F3028 to 0x000F672C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern const s32 lbl_1_rodata_EBB0[];
@@ -8,10 +15,6 @@ void Scene_SetFiles(void *, void *, s32);
 s32 Match_GetGameMode(void);
 s32 Match_GetControlMode(void);
 void LineupMenu_Create(void *);
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
-void *Picture_Create(void *);
-void Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void ListCursor_Create(void *);
 void LineupMenu_Init(void *);
@@ -28,7 +31,6 @@ void RowNodeList_Destroy(void *, s32);
 void LineupMenu_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
-void Memory_Delete(void *);
 void *OrderMenuTab_Destroy(void *, s32);
 void *OrderMenuTab_Create(void *);
 extern void *lbl_1_data_18AF0[];
@@ -103,11 +105,6 @@ void Screen_SetState(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" void LineupMenu_Update(void *);
 extern "C" s32 Input_GetSidePort(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -118,15 +115,12 @@ extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
 #pragma cplusplus reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 s32 ListCursor_GetIndex(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 class UnkF3BF8 {
@@ -185,7 +179,6 @@ extern "C" void PositionBadge_SetPosition(void *, u8);
 
 void *OrderMenu_Create(void *);
 void __destroy_arr(void *, void *, s32, s32);
-void Memory_Delete(void *);
 /* Creates the team lineup overview screen. */
 void *OrderMenu_New(void *arg0) {
     void *p = Memory_New(0x4040);
@@ -353,7 +346,6 @@ extern "C" void MenuScreen_OpenSheet(void);
 extern "C" void Screen_UpdateHide(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void Screen_UpdateEnter(void);
-extern "C" void UpdateTask_TryCast(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_RunState(void);
 extern "C" void Screen_AreFilesReady(void);
@@ -621,8 +613,6 @@ extern "C" s32 OrderMenu_GoBack(UnkF523C *arg0) {
 }
 #pragma cplusplus reset
 s32 LineupMenu_GetButtonPicture();
-s32 Screen_AttachNode();
-s32 Picture_SetData();
 s32 ListCursor_InitLine();
 #pragma cplusplus on
 
@@ -1017,7 +1007,6 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
 };
 
-
 /* Positions the cursor frame over the selected top button on the lineup overview screen. */
 extern "C" void OrderMenu_DrawCursor(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
@@ -1154,7 +1143,6 @@ extern "C" s32 OrderMenu_IsCpuSide(UnkF668C *arg0) {
 
 const f32 lbl_1_rodata_EBF0[4] = { 214.0f, 139.0f, 465.0f, 390.0f };
 
-extern void UpdateTask_TryCast(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_RunState(void);
 extern void Screen_AreFilesReady(void);

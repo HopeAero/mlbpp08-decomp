@@ -1,5 +1,6 @@
 /* Functions from 0x00704D18 to 0x00705100 of ovl_main. */
 #include "common.h"
+#include "engine/2d/update_task.h"
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 
@@ -316,7 +317,6 @@ extern void fn_1_6E5CE8(void);
 extern void fn_1_6E5CEC(void);
 extern void fn_1_6E82F4(void);
 extern s32 fn_1_7050F8(s32 arg0, s32 arg1);
-extern void UpdateTask_TryCast(void);
 
 /* Gives the sky of the invented stadium of file org04 its colours, with a tint of its own for the scenery outside. */
 void Org04Stadium_TintBySky(S704F10 *p, s32 a1, s32 a2, u8 *c) {

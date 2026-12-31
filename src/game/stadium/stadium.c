@@ -1,5 +1,10 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 
@@ -32,7 +37,6 @@ extern void *PlayCamera_Create(void *);
 extern void *fn_1_7556B4(u8 *);
 
 extern s32 lbl_1_data_1646C0[][6];
-extern void Picture_Load(void *, s32, s32);
 extern s32 Memory_New(s32);
 extern void Task_Start(s32, s32, s32);
 extern void Memory_Delete(void *);
@@ -43,7 +47,6 @@ extern void *StadiumTree_Destroy(void *, s32);
 extern void *StadiumMesh_Destroy(void *, s32);
 extern void *CaptureTexture_Destroy(void *, s32);
 extern void *StadiumView_Destroy(void *, s32);
-extern void *UpdateTask_Destroy(void *, s32);
 extern void *lbl_1_data_164DC0[];
 extern u8 *gReplay;
 extern u8 *gMatch;
@@ -244,7 +247,6 @@ static inline void fn_1_6E4C74_Set(u8 *arg0) {
 }
 
 static inline void fn_1_6E4C74_Show(u8 *arg0) {
-    void Picture_Load(void *, s32, s32);
     s32 i;
     for (i = 1; i <= 5; i++) {
         Picture_Load(arg0 + 0x4910 + i * 0x100, 0x946, lbl_1_data_1646C0[i][*(s32 *)(arg0 + 0x293C + i * 4)]);
@@ -301,7 +303,6 @@ void Crowd_SetMood(s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern void UpdateTask_Create(void *);
 extern void CaptureTexture_Init(void *);
 extern void StadiumMesh_Create(void *);
 extern void StadiumTree_Create(void *);
@@ -696,7 +697,6 @@ extern "C" void Stadium_RestoreForReplay(void *self, u8 *look) {
     ((VObj6E72D8 *)self)->v8C(*(s32 *)look);
 }
 #pragma dont_inline off
-extern "C" void Screen_DetachNode(void *);
 extern "C" void Screen_InsertNode(void *, void *, s32);
 static inline void setMotion_6E74C4(void *model, void *motion) {
     Screen_DetachNode(model);
@@ -1098,7 +1098,6 @@ extern "C" void Stadium_SetFieldView(void *self, s32 far) {
 #pragma optimization_level reset
 extern "C" void *ModelNode_GetRenderState(void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
-extern "C" void Node_SetAlpha(void *, f32);
 #pragma dont_inline off
 #pragma function_align 4
 typedef struct {
@@ -1657,7 +1656,6 @@ extern "C" void Stadium_LoadTurfDetail(u8 *arg0) {
 #pragma function_align 4
 extern "C" void StadiumView_CreateLayers(void *);
 extern "C" void *memset(void *, int, u32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void fn_1_6E962C(void *);
 extern "C" void *RenderState_Create(void);
 extern "C" void RenderState_SetBlend(void *, s32);
@@ -1666,7 +1664,6 @@ extern "C" void RenderState_SetBlendMode(void *, s32);
 extern "C" void RenderState_SetAlphaReference(void *, f32);
 extern "C" void RenderState_SetDepthWrite(void *, s32);
 extern "C" void RenderState_SetDepthCompare(void *, s32);
-extern "C" void *Node_Init(void *);
 extern "C" void *DepthClear_Init(void *);
 extern "C" void DepthClear_CreateRenderState(void *);
 extern "C" void *ModelNode_Init(void *);
@@ -1899,7 +1896,6 @@ void fn_1_6E962C(void *arg0) {
 #pragma dont_inline off
 #pragma function_align 4
 extern "C" void StadiumMesh_Load(void *, s32, void *);
-extern "C" void *Engine_GetGraphics(void);
 extern "C" void fn_80044A08(void *, s32);
 extern "C" void PlayCamera_LoadPaths(u8 *, s32);
 extern "C" void PlayCamera_SetPlace(u8 *, s32, f32 *);
@@ -2107,7 +2103,6 @@ extern "C" void Stadium_Build(void *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 extern void Node3D_SetIgnoreParent(void *, s32);
-extern void Node_SetDrawPass(void *, s32);
 extern void *RenderState_Create(void);
 extern void RenderState_SetLighting(void *, s32);
 extern void RenderState_SetBlend(void *, s32);
@@ -2500,11 +2495,8 @@ void Stadium_CreateFlags(void *arg0) {
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma fp_contract off
-extern "C" f32 Node_GetAlpha(void *);
-extern "C" void Node_AddAlpha(void *, f32);
 extern "C" void *ModelNode_GetRenderState(void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
-extern "C" void Node_SetAlpha(void *, f32);
 #define WALL(type, off) (*(type *)(arg0 + (off)))
 typedef struct {
     void *mode;
@@ -3114,7 +3106,6 @@ extern void fn_1_6E5AC4(void);
 extern void fn_1_6E5ACC(void);
 extern void fn_1_6E5CE8(void);
 extern void fn_1_6E5CEC(void);
-extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_44FF4[1] = { 0.8f };
 void * lbl_1_data_164D10[44] = {
     0, 0, (void *)Stadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,

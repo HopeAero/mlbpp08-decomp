@@ -1,9 +1,8 @@
 /* Functions from 0x001A1B84 to 0x001A3DA4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
-extern void Memory_Delete(void*);
 extern void* gRemoteShake[];
-extern void *Memory_New(u32);
 
 void *RemoteShake_Allocate(void) {
     s32 *p;
@@ -22,7 +21,6 @@ void *RemoteShake_Allocate(void) {
 }
 
 void RemoteShake_Free(void) {
-    extern void Memory_Delete(void*);
     if (gRemoteShake[0] != 0) {
         Memory_Delete(gRemoteShake[0]);
         gRemoteShake[0] = 0;

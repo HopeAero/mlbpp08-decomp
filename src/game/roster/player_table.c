@@ -1,5 +1,9 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 void *IntroModels_Destroy(void *arg0, s32 arg1);
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
@@ -35,7 +39,6 @@ inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 typedef struct { s32 a, b, c; } Tri2E4E38;
 extern void TeamMoveMenu_ShowCursors(void *);
-extern void Memory_DeleteArray(void *);
 #pragma cplusplus on
 struct Pm31F530 { };
 typedef int (Pm31F530::*Pmf31F530)();
@@ -90,8 +93,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
@@ -118,7 +119,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F04[2];
 extern __declspec(section ".data") s32 lbl_1_bss_11F00;
 extern __declspec(section ".data") u32 lbl_1_bss_11EF8[9];
 extern __declspec(section ".data") u32 lbl_1_bss_11EC8[11];
-extern void *Memory_New(u32);
 /* One 0xE4-byte record; its last part has a constructor (Player_ClearAbilities) and a destructor (Traits_Destroy). */
 typedef struct { u8 pad0[0x7C]; u8 unk7C[0x68]; } Rec2ED044;
 /* The object gEditSession points to. */
@@ -136,7 +136,6 @@ typedef struct {
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -171,7 +170,6 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
 
 void* MyDataSession_Get(void);
 #pragma cplusplus on
@@ -185,10 +183,6 @@ static inline s32 PageDigits(s32 x) {
 
 #pragma fp_contract reset
 #pragma cplusplus reset
-
-extern void Memory_Delete(void *);
-
-void *Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
 
@@ -212,12 +206,6 @@ void *Task_Start(void *, void *, s32);
 #pragma pool_data on
 
 #pragma pool_data reset
-
-#pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -357,8 +345,6 @@ extern Tri2E4E38 lbl_1_rodata_256D0; /* non-const: the copy stays after the stat
 
 #pragma cplusplus reset
 
-extern void Sound_PlayEffect(void *, s32);
-
 #pragma dont_inline off
 
 #pragma dont_inline on
@@ -455,7 +441,6 @@ extern void RenderState_SetAlphaTest(void *, s32);
 extern void RenderState_SetAlphaCompare(void *, s32);
 extern void RenderState_SetAlphaReference(void *, f32);
 extern void RenderState_SetCulling(void *, s32);
-extern void **Memory_NewArray(u32);
 
 void IntroModels_Load(S2E8DCC *self, s32 arg1) {
     f32 dx;

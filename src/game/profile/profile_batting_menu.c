@@ -1,9 +1,15 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 int Screen_SetState();
 /* The files of this page. */
 const s32 gProfileBattingFiles[2] = { 0xD42, 0 };
-extern int Memory_Delete(void *);
 void Screen_AddHelpItem(void *, s32);
 void MenuScreen_Destroy(void *, s32);
 #pragma cplusplus on
@@ -11,9 +17,7 @@ struct V52373C { virtual void vf08(int); };
 #pragma cplusplus reset
 void Pane_SetX(void *, f32);
 void Pane_SetY(void *, f32);
-void *Memory_NewInHeap(s32, s32);
 void *ProfileBattingMenu_Create(void *);
-extern void Task_Start(void *, void *, s32);
 extern void NumberText_SetValue(void *, u32, s32, s32);
 void MenuScreen_Init(void *);
 void fn_1_E4D1C(void *);
@@ -39,7 +43,6 @@ extern void MenuScreen_Build(void *);
 
 #pragma use_lmw_stmw reset
 
-extern void *Engine_GetFiles(void);
 extern void FileLoader_AreLoaded(void *, void *);
 
 #pragma cplusplus on
@@ -216,8 +219,6 @@ extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void Pane_SetX(void *, f32);
 extern "C" void Pane_SetY(void *, f32);
 extern "C" void ProfileBattingMenu_ShowStats(void *);
@@ -335,12 +336,7 @@ GridItem lbl_1_data_1449E0[24] = {
 struct PanelView { virtual void vf08(); virtual void vf0C(); virtual void setVisible(s32 on); };
 extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Picture_SetData(void *, void *);
 extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void *NumberText_Create(void *, s32, s32);
@@ -631,7 +627,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_144AA0[56] = {
     0, 0, (void *)ProfileBattingMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)ProfileBattingMenu_AreFilesReady, (void *)ProfileBattingMenu_RequestFiles, (void *)Screen_WaitFiles,

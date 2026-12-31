@@ -1,5 +1,9 @@
 /* Functions from 0x005A8C00 to 0x005B1810 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 struct Rod12 { u32 a, b, c; };
 struct Pair8 { s32 a, b; };
 struct Rod16 { u32 a, b, c, d; };
@@ -71,7 +75,6 @@ extern void ModeMatch_Get();
 
 #pragma optimize_for_size reset
 
-void Memory_Delete(void *);
 
 s32 *RowWidgetList_At(void *, u32);
 int RowWidgetList_GetCount(int *);
@@ -84,7 +87,6 @@ void ScrollRangeListIter_Copy(s32 *, const s32 *);
 struct VObj5B0018_Pad;
 extern "C" s32 Node_IsVisible(void);
 extern "C" s32 Input_GetControllerType(s32);
-extern "C" void *Engine_GetPad(void);
 extern "C" VObj5B0018_Pad *PadManager_GetRemote(void *, s32);
 extern "C" void *ScrollList_BuildVisibleRange(void *);
 extern "C" void ScrollRangeList_Begin(void *, void *);
@@ -103,7 +105,6 @@ void *StatsListDisplay_Copy(void *, void *);
 
 #pragma dont_inline reset
 
-s32 Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline on
 
@@ -595,8 +596,6 @@ s32 SeasonOtherSpinEffect_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 extern void SeasonSpinEffect_Create(void *);
 extern void *lbl_1_data_14F370[];
 #pragma cplusplus on
@@ -785,9 +784,6 @@ extern void SeasonAnimatedPicture_Draw(void);
 extern void fn_1_593B18(void);
 extern void SeasonSpinEffect_Update(void);
 extern void SeasonSpinEffect_StartAnimation(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_TryCast(void);
 extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);

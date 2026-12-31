@@ -1,5 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -298,7 +300,6 @@ void fn_1_702744(void *arg0, s32 arg1) {
 }
 
 extern void ModelTextures_Apply(void *);
-extern void *Engine_GetGraphics(void);
 extern void *Gfx_GetTextures(void *);
 extern void TexSet_Reset(void *);
 extern void TextureSource_AddImages(void *, s32, s32);
@@ -851,7 +852,6 @@ extern void fn_1_6E5CE8(void);
 extern void fn_1_6E5CEC(void);
 extern void fn_1_6E82F4(void);
 extern void RefObject_Release_701F8(void);
-extern void UpdateTask_TryCast(void);
 extern void ModelTextures_QueryType(void);
 extern void ModelTextures_AfterDraw(void);
 extern void TextureSource_GetCount(void);

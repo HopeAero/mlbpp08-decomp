@@ -1,5 +1,8 @@
 /* Functions from 0x005A06E0 to 0x005A6148 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void *AwardEntry_CopyExtendedEntry_5A5700(u8 *dst, u8 *src);
 int PlayerPool_GetCount(u8 *arg0);
@@ -35,7 +38,6 @@ extern void SeasonFeats_UpdateLeagueLeaders(s32);
 extern void SeasonFeats_StoreTeamMatch(void *, void *);
 void SeasonFeats_UpdateLeaders(void);
 
-extern void *Memory_New(u32);
 extern void *lbl_1_data_14DCC8[];
 extern void *lbl_1_data_14DD08[];
 void *SearchResultRow_Create(void *);
@@ -140,7 +142,6 @@ void *SearchRowPictureList_Create(void *arg0) {
 }
 
 void *SearchRowPictureList_DestroyBase(void *, int);
-int Memory_Delete(void *);
 void *SearchRowPictureList_Destroy(register void *arg0, register int arg1) {
     if (arg0 != 0) {
         SearchRowPictureList_DestroyBase(arg0, -1);
@@ -440,7 +441,6 @@ extern "C" void SearchResultRow_PlaceGradeIcon(void *, void *, s32, void *, s32)
 extern "C" void SearchResultRow_PlaceColumns(u8 *);
 extern "C" void PlayerTable_GetById(u16);
 extern "C" u8 fn_1_2B5F14(void *);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" s32 Season_GetTeamOfPlayer(s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" s32 TeamPlayerStatsMenu_IsRosterPlayerRookie(s32);
@@ -2043,9 +2043,6 @@ extern void SeasonFeats_SetBattingFeatCount(void *, s32, s32);
 extern void SeasonFeats_AddBattingFeatCount(void *, s32);
 extern void SeasonFeats_ClearBattingFeatRow(void *, s32);
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

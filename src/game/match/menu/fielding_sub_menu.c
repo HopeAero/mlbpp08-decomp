@@ -1,8 +1,13 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 extern "C" s16 PlayerPlate_GetHeight(void);
 #pragma cplusplus reset
@@ -10,8 +15,6 @@ extern u8 *Match_GetChangeState(void);
 extern void MatchSub_BuildBenchList(void *, s32);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, s32);
-extern void Picture_SetData(void *, void *);
-extern void Screen_AttachNode(void *, void *);
 
 typedef struct Unk24E004 {
     void* unk0;
@@ -39,7 +42,6 @@ extern void CursorFrame_SetStill(void *, s32);
 extern void *lbl_1_data_645E4[];
 extern void *DefenseSubMenu_Create(void*);
 
-extern void Memory_Delete(void *);
 void *TeamPicker_GetEntry();
 extern void Pane_SetPos(void *);
 
@@ -347,7 +349,6 @@ extern "C" {
 #pragma cplusplus on
 extern "C" void *fn_1_1B450(void *);
 
-extern "C" void *Engine_GetSound(void);
 
 class Unk2472D4Sub {
 public:
@@ -447,14 +448,10 @@ extern "C" void *PlayerRow_GetFormIcon(void *);
 extern "C" void FormIcon_SetPicture(void *, int);
 
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" s32 DefenseSubMenu_SelectOption(Unk248778 *arg0, s32 arg1);
 
 #pragma cplusplus reset
 #pragma opt_propagation off
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_GetIndex(void *);
 #pragma inline_depth(8)
@@ -472,8 +469,6 @@ extern "C" s32 Screen_GetLayer(...);
 typedef f32 V248BAC[4] __attribute__((aligned(16)));
 
 extern "C" {
-extern "C" void Screen_AttachNode(void *, void *);
-void Picture_SetData(void *, void *);
 }
 
 extern "C" s32 WarmUpGauge_SetValue(...);
@@ -567,7 +562,6 @@ extern u8 Match_GetRowPosition(void *, u8);
 
 extern void *fn_1_1B450(void *);
 extern void fn_1_1B460(void *, s32);
-extern void *Engine_GetSound(void);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -783,7 +777,6 @@ public:
 extern "C" void *Match_GetFieldingTeam(void);
 extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void *fn_1_10D1C(void);
@@ -1615,7 +1608,6 @@ s32 lbl_1_data_645E0[1] = { 0x4000062c };
 extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_RunState(void);
-extern "C" void UpdateTask_TryCast(void);
 void *lbl_1_data_645E4[85] = {
     0, 0, (void *)FieldingSubMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)FieldingSubMenu_Release, (void *)FieldingSubMenu_Init, (void *)Screen_AreFilesReady,

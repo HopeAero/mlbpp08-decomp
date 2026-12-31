@@ -1,5 +1,6 @@
 /* Functions from 0x80051474 to 0x80053924. */
 #include "common.h"
+#include "engine/system/engine.h"
 typedef struct { s32 a, b, c; } Rec12_E2C8;
 #include "unk8003E330.h"
 typedef struct { f32 x, y, z; } GfxVec;
@@ -643,7 +644,6 @@ u8 ArchiveThread_IsDone(void) {
 
 /* Thread body: opens /PROJECT.BIN (FileLoader_Start), raises gArchiveThreadDone and then only waits. */
 void ArchiveThread_Run(void *arg0) {
-    extern void *Engine_GetFiles(void);
     extern s32 FileLoader_Start(void *);
     extern u8 gArchiveThreadDone;
     M2C_UNK VIWaitForRetrace(void);

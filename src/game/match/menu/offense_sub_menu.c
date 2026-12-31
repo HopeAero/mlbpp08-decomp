@@ -1,5 +1,11 @@
 /* Functions from 0x0024FF9C to 0x00251EDC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern void *OffenseRowList_Destroy(void *, s32);
@@ -89,20 +95,15 @@ extern void ScrollBar_SetPosition(s32, s32, s32);
 extern void *lbl_1_data_649C8[];
 void OffenseRowChain_Clear(void *);
 
-extern void Memory_Delete(void*);
 
 #pragma cplusplus on
 extern "C" void *Scene_GetManager(void);
 extern "C" s32 Match_GetGameMode(void);
 extern "C" s32 SuccessMatch_GetOccasion(void);
-extern "C" void *Engine_GetSound(void);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Picture_Create(void *);
-extern "C" void Picture_Destroy(void *, int);
 
 extern "C" {
 }
@@ -116,8 +117,6 @@ extern "C" {
 extern void *lbl_1_data_64880[];
 extern void LineupMenu_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, int);
 extern void CursorList_Create(void *);
 extern void ListCursor_Create(void *);
 extern void Slide_Create(void *);
@@ -277,7 +276,6 @@ extern "C" void OffenseRowIter_Copy(s32 *, s32 *);
 extern "C" void OffenseRowChain_End(void *, void *);
 extern "C" int OffenseRowIter_NotEqual(void *, void *);
 extern "C" void OffenseRowChain_Clear(void *);
-extern "C" void Screen_DetachNode(void *);
 extern "C" void *OffenseRowIter_Deref(void *);
 extern "C" void OffenseRowIter_PostInc(void *, void *, int);
 /* Detaches and deletes every player row widget stored in the batting substitution row list. */
@@ -598,7 +596,6 @@ extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" void Sound_PlayEffect(void *, s32);
 /* Handles controller input while the cursor is on the top tabs of a batting substitution screen. */
 extern "C" void OffenseSubMenu_UpdateTopButtons(void *self_) {
     s32 done = 0;
@@ -731,7 +728,6 @@ extern "C" s32 OffenseSubMenu_GoBack(Obj251400 *arg0) {
 
 #pragma cplusplus on
 extern "C" void MenuScreen_Refresh(void *);
-extern "C" void Sound_PlayMusic(void *, int, int);
 /* Refreshes a batting substitution screen and plays Success mode music if applicable. */
 extern "C" void OffenseSubMenu_Refresh(Obj251BA4 *arg0) {
     MenuScreen_Refresh(arg0);
@@ -800,7 +796,6 @@ void Layout_LoadPoint(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(void *, s32);
 void Screen_AddPicture(void *, s32, s32, s32);
-void Screen_AttachNode(void *, void *);
 void Pane_SetRect(void *, void *);
 void *OffenseRow_New(void *, void *);
 s16 PlayerPlate_GetHeight(void);
@@ -1166,7 +1161,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_F68F0(void);
-extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_20544[7] = { 1.0f, 11.0f, 173.0f, 489.0f, 396.0f, 10.0f, 0.0f };
 void *lbl_1_data_64880[74] = {
     0, 0, (void *)OffenseSubMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

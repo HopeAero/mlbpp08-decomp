@@ -1,6 +1,7 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "engine/2d/update_task.h"
 
 typedef struct {
     s32 unk0;
@@ -82,7 +83,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 f32 lbl_1_data_134650[2] = { 2.0000515f, 0.0f };
 u32 lbl_1_data_134658[2] = { 0x40000040, 0x40000044 };
 void *lbl_1_data_134660[60] = {

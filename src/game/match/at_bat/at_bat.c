@@ -1,5 +1,7 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
 #include "FCE6CWidget.h"
 /*P*/ void Batter_UpdateAfterCall(void);
 /*P*/ u8 fn_1_73594C(void);
@@ -655,8 +657,6 @@ extern s32 Match_IsLeagueMode(void);
 
 extern void fn_1_736410(void);
 extern int Pitcher_IsNotSteppingOff(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma ppc_iro_level 0
 #pragma opt_common_subs off
@@ -2282,8 +2282,6 @@ void AtBat_UpdateWarmUpFlight(void) {
     extern void Pitch_UpdateFlightControls(void);
     extern void Pitch_UpdateFlight(void);
     extern void Pitch_UpdateAfterPlate(void);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     extern void AtBat_NextState(void);
     playState->x37640--;
     Pitch_UpdateFlightControls();
@@ -2753,8 +2751,6 @@ void AtBat_EndWarmUp(void) {
     void AtBatScene_EndWarmUpHelp();
     u8 Match_IsStarterPitching(void);
     void AtBat_ResetForBatter(void);
-    void *Engine_GetSound(void);
-    void Sound_PlayEffect(void *, s32);
 
     if (AtBatScene_Get() != 0) {
         AtBatScene_HidePitchSpeed(AtBatScene_Get());
@@ -2871,8 +2867,6 @@ void Pitcher_ShowInjuryMark(void);
 void AtBatScene_HidePitchName(void*);
 void AtBatScene_HidePitchList(void*);
 void AtBatScene_ClearPitchHint(void*);
-void* Engine_GetSound(void);
-void Sound_PlayEffect(void*, s32);
 void Batter_PlaceInBox(void);
 void Pitcher_ResetOnMound(void);
 void Defense_PlaceFielders(void);
@@ -3096,8 +3090,6 @@ void AtBat_StartWindup(void) {
     extern void CpuField_ChooseFormation(void);
     extern s32 Match_CountsForStats(void);
     extern u8 Match_IsOutTheLast(void);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     extern void Lineup_KeepPositions(void);
     extern void AtBat_LeaveForNext(void);
     extern u8 **lbl_1_bss_12068;

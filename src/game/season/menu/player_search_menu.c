@@ -1,9 +1,13 @@
 /* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
-extern void Memory_Delete(void *);
 extern void CursorFrame_SetStill(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
@@ -55,8 +59,6 @@ extern s32 Node_AddChild(void *);
 extern void Pane_SetPos(void *, void *);
 void *ScrollListBase_GetContentNode(void *);
 void Math_CopyVec4_F118(void *, void *);
-void *Memory_New(int);
-void *Task_Start(void *, void *, s32);
 void *ScrollList_Create(void *, s32);
 void *PlayerSearchRangeList_Create(void *, s32);
 extern void *memset(void *, int, unsigned long);
@@ -189,7 +191,6 @@ static inline void fn_1_599AA0_inl(u8 *arg0, void *arg1) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -267,8 +268,6 @@ void *ScrollListBase_GetContentNode(void *arg0);
 
 #pragma dont_inline reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 extern "C" {
@@ -576,8 +575,6 @@ extern "C" void ScrollList_SetPageTotal(void);
 extern "C" void fn_1_54566C(void);
 extern "C" void fn_1_546FE4(void);
 extern "C" void fn_1_547984(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
 /* Builds one row of the player search, with its label and the boxes of the lowest and highest values. */
 extern "C" void PlayerSearchMenu_BuildFilterRow(void *arg0) {

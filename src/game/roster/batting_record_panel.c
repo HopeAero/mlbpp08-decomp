@@ -1,5 +1,9 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -26,12 +30,8 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern u8 *gGameState;
 extern u8 *MatchPlayer_GetPitchingStats(void *);
-extern void* Task_Start(void*, void*, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -60,16 +60,12 @@ public:
 #pragma cplusplus reset
 extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
-extern void Memory_Delete(void *);
 extern u8 *MatchPlayer_GetBattingStats(void *);
 extern void *lbl_1_data_D940[];
 extern u8 *gMatch;
-extern void *Memory_New(u32);
-extern void UpdateTask_Destroy(void*, int);
 extern char lbl_1_data_DE30[];
 void *MilestonePanel_Create(void *arg0, void *arg1);
 void *MilestonePanel_Build(void *arg0);
-extern void *UpdateTask_Create(void *);
 extern void SlideGroup_Reset(void *);
 extern void SlideGroup_Add(void *, void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
@@ -112,11 +108,6 @@ extern void MilestonePanel_SetVisible(void *, u8);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void Picture_SetData(void *, void *);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -371,9 +362,7 @@ extern void SurfBuilder_AddGroup(void *, s32, s32);
 
 #pragma dont_inline reset
 
-s16 *Layout_GetPlace(s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 
@@ -1312,7 +1301,6 @@ extern "C" void MilestonePanel_UpdatePlace(void *);
 extern "C" void MilestonePanel_RefreshPicture(void *);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void *PictureGroup_New(void *);
 extern "C" void PictureGroup_SetParent(void *, void *);
 extern "C" void PictureGroup_SetRoot(void *, s32);

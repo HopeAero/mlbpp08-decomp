@@ -1,8 +1,8 @@
 /* Functions from 0x8006161C to 0x80061D8C. */
 #include "common.h"
+#include "engine/memory.h"
 
 
-extern void Memory_Delete(void *);
 extern void KssStream_GetQueuedCount(void);
 extern void SoundLoad_RequestMode(s32, s32);
 extern f32 Vec_GetLength(void *);

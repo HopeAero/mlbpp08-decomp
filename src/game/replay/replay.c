@@ -1,5 +1,12 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -22,8 +29,6 @@ void __destroy_new_array(void *, void *);
 void Replay_DestroyScene(u8 *);
 s32 ReplaySteps_Destroy(s32, s32);
 void SwingReach_Destroy(void *, s32);
-void UpdateTask_Destroy(void *, s32);
-void Memory_Delete(void *);
 /* One result to enter in the records: two values, each tried in two tables. */
 typedef struct Record52A088 {
     u16 id;
@@ -33,7 +38,6 @@ typedef struct Record52A088 {
     s32 kindA[2];    /* +0x18 */
     s32 index[2];    /* +0x20 */
 } Record52A088;
-extern void *Memory_NewInHeap(s32, s32);
 extern void *BenchPlayers_Create(void *);
 
 #pragma cplusplus on
@@ -77,7 +81,6 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
     return (s32)gSeasonCharacterFiles[arg0];
 }
 #pragma cplusplus reset
-extern void Node_SetAlpha(void *, f32);
 extern u8 *gField;
 extern u8 Play_GetHomeRunKind(void);
 #pragma pack(push, 2)
@@ -86,10 +89,8 @@ extern void Replay_WriteInningText(void *, s32, u8, u8, u16 *);
 extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void *FileData_GetAddress(s32, s32);
-extern void *Memory_New(u32);
 extern void *AmbientLight_Init(void *);
 extern void *DirectionalLight_Init(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 extern void Node_SetColor(void *, void *);
 extern void Vec4_Set(void *, f32, f32, f32, f32);
@@ -110,8 +111,6 @@ extern void Model_SetPosition(void *, void *);
 typedef struct { u8 pad[0x29]; u8 cnt; } Ent532;
 typedef struct { u8 pad0[0x48]; u8 *p48; u8 pad1[0x1CC - 0x4C]; s32 idx; u8 sub[1]; } Obj5324;
 extern Ent532 *gMatch;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void *MatchState_GetCutIns(void);
 extern void CutIn_SetKind(void *, s32);
 extern void *Ballpark_GetStadium(void);
@@ -190,7 +189,6 @@ extern "C" void RenderState_SetLighting(void *, s32);
 extern "C" void RenderState_SetBlend(void *, s32);
 extern "C" void RenderState_SetBlendMode(void *, s32);
 extern "C" void ModelNode_SetRenderState(void *, void *);
-extern "C" void *Memory_NewArray(u32);
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 
 #pragma cplusplus reset
@@ -372,7 +370,6 @@ struct Score_52CE5C { f32 a; s32 b; };
 extern "C" {
 s32 Screen_GetPixelWidth(void *);
 s32 Screen_GetPixelHeight(void *);
-void *Engine_GetGraphics(void);
 void Camera_ProjectToScreen(void *, void *);
 s32 Model_GetPosition(void *);
 extern void *gAtBat;
@@ -445,7 +442,6 @@ void *Replay_Create(u8 *self) {
     void fn_1_532C90(int* arg0, int arg1);
     void ReplaySteps_Init(s32 *arg0);
     u8 *Replay_InitRecording(u8 *arg0);
-    extern void UpdateTask_Create(void *);
     extern void SwingReach_Create(void *);
     extern void *lbl_1_data_145860[];
     s32 off;
@@ -1276,7 +1272,6 @@ void Replay_ChangeToHitPart(Replay_52C8A4 *self);
 void Replay_UpdateSteps(u8 *);
 s32 Screen_IsFadeOver(void);
 u8 *Input_GetPad(s32);
-void *Engine_GetPad(void);
 void *PadManager_GetRemote(void *, s32);
 s32 ReplayWipe_IsCovering(void *);
 #pragma cplusplus  on
@@ -1777,7 +1772,6 @@ void *ReplayOverlay_New(void *, void *, s32);
 void Quad_Create(void *);
 void Quad_Destroy(void);
 void *__construct_new_array(void *, void *, void *, u32, u32);
-void *Memory_NewArray(u32);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 void Quad_SetRect(void *, void *);
 void Quad_SetCornerColor(void *, s32, void *);
@@ -1842,7 +1836,6 @@ extern "C" void Replay_BuildOverlay(Replay_52C8A4 *self) {
 #pragma cplusplus on
 extern "C" void Quad_Destroy(void);
 extern "C" void __destroy_new_array(void *, void *);
-extern "C" void Task_Kill(void *);
 /* Removes the bars, the text and the sign of a replay. */
 extern "C" void Replay_DestroyOverlay(u8 *arg0) {
     VObjDel526A1C *p;
@@ -1881,7 +1874,6 @@ extern "C" {
 void *MatchLoad_GetLayer(void *, s32);
 void Camera_SetLookAt(void *, void *, void *, void *);
 void Camera_SetWideAspect(void *);
-void *Node_Init(void *);
 void *ModelSet_Create(void *);
 void ModelSet_Init(void *, void *, s32);
 void BenchPlayers_Build(void *, s32, void *, s32, s32);
@@ -2176,8 +2168,6 @@ void *FieldCoachModel_Create(void *);
 void FieldCoachModel_Init(void *, void *);
 void Replay_RestoreCoachLook(void *, void *, s32);
 void Vec4_Set(void *, f32, f32, f32, f32);
-void Node_SetDrawPass(void *, s32);
-void Node_SetAlpha(void *, f32);
 f32 Model_GetRoundShadowOpacity(void);
 void RenderState_SetDepthCompare(void *, s32);
 void RenderState_SetBlend(void *, s32);
@@ -2373,7 +2363,6 @@ void Replay_UpdateMotions(u8 *arg0) {
         break;
     }
 }
-void Task_Kill(void *);
 void *Stadium_Get(void);
 void Ballpark_SetVideoBoardParent(void *, s32);
 void FieldBat_Destroy(void *, s32);
@@ -2820,7 +2809,6 @@ u8 Replay_IsSignFading(void *arg0) {
     }
 }
 #pragma pop
-extern void Task_Kill(void *);
 /* Removes the sign that announces a replay. */
 void Replay_DestroySign(u8 *arg0) {
     void *p = *(void **)(arg0 + 0x160);
@@ -3360,7 +3348,6 @@ s32 ReplaySteps_Get(void *arg0) {
 }
 
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
 const u8 lbl_1_rodata_36A5C[20] = { 0, 0, 0, 200, 66, 150, 0, 0, 67, 22, 0, 0, 65, 160, 0, 0, 0, 0, 0, 0 };
 void * lbl_1_data_145860[8] = {
     0, 0, (void *)Replay_Destroy, (void *)UpdateTask_TryCast, (void *)Replay_HandleMessage, (void *)Replay_Update,

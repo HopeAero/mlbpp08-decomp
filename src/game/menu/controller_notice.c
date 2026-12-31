@@ -1,5 +1,7 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 const u32 packs_2A1114[12] = { 0x1f, 0x647, 0x495, 0x69b, 0x689, 0x134, 0x687, 0xbdd, 0x219, 0x29f, 0x7bf, 0x0 };
@@ -40,12 +42,10 @@ public:
 };
 #pragma cplusplus reset
 extern s32 lbl_1_data_724E0[2];
-extern s32 Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 extern "C" {
 }
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -349,7 +349,6 @@ static inline Del28276C **cell2B00(s32 screen, s32 rowOff, s32 columnOff) {
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void fn_1_2B457C(void *, s32);
-extern "C" s32 Picture_Load(void *, s32, s32);
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
@@ -383,7 +382,6 @@ extern "C" void *ControllerNotice_Create(void *, s32, s32, s32, s32, s32);
 void *ControllerNotice_Create(void *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     extern u8 lbl_1_data_72548[];
     extern void fn_1_2B457C(void *, s32);
-    M2C_UNK Picture_Create();
     extern void __construct_array(void *, void *, void *, s32, s32);
     extern void *ControllerNoticePart_Create(void *);
     extern void *ControllerNoticePart_Destroy(void *, s32);
@@ -418,7 +416,6 @@ void *ControllerNotice_Create(void *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4
 }
 #pragma opt_common_subs reset
 void *ControllerNoticePart_Create(void *arg0) {
-    M2C_UNK Picture_Create();
     Pane_Create(arg0);
     Picture_Create((u8 *)arg0 + 0xF0);
     Picture_Create((u8 *)arg0 + 0x200);
@@ -432,7 +429,6 @@ void *ControllerNoticePart_Create(void *arg0) {
 }
 
 void *ControllerNoticePart_Destroy(void *arg0, s32 arg1) {
-    extern void *Picture_Destroy(void *, s32);
     if (arg0 != 0) {
         Picture_Destroy((u8 *)arg0 + 0x420, -1);
         Picture_Destroy((u8 *)arg0 + 0x310, -1);
@@ -454,7 +450,6 @@ void *ControllerNoticePart_Destroy(void *arg0, s32 arg1) {
 #pragma opt_propagation off
 extern "C" u8 lbl_1_data_72548[];
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void *Picture_Destroy(void *, s32);
 extern "C" void *ControllerNoticePart_Destroy(void *, s32);
 /* Destructor: frees every part, then the members and the base class. */
 extern "C" void *ControllerNotice_Destroy(void *self, s32 flag) {

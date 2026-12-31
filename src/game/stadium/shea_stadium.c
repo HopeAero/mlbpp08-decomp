@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
 
 typedef struct { u32 w0, w1, w2; } W6F6068;
 
@@ -532,7 +533,6 @@ extern void fn_1_6E5CE8(void);
 extern void fn_1_6E5CEC(void);
 extern void fn_1_6E82F4(void);
 extern void *fn_1_703FE0(void *arg0, s32 arg1);
-extern void UpdateTask_TryCast(void);
 const u8 lbl_1_rodata_45B50[8] = { 0, 3, 0, 0, 0, 0, 0, 0 };
 
 /* Prepares Yankee Stadium (New York) once its files are loaded: the ball bounces a little less. */

@@ -1,5 +1,7 @@
 /* Functions from 0x00166758 to 0x00166D88 of ovl_main. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 
 typedef struct Obj16693C {
     u8 pad0[0x2f0];
@@ -7,7 +9,6 @@ typedef struct Obj16693C {
     f32 v300[4];
 } Obj16693C;
 
-extern void Memory_Delete(void*);
 extern void Shadow_SetGroundHeight(void *, f32);
 extern void Shadow_Init(void *);
 extern void Node3D_SetLocalMatrix(void *, int);
@@ -24,7 +25,6 @@ struct VObj16683C {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void Node3D_SetChanged(void *, int);
-extern "C" void Memory_Delete(void *);
 extern "C" void ModelNode_SetModel(void *, s32);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 extern "C" void Screen_AttachNode(void *, s32);
@@ -54,7 +54,6 @@ extern "C" void RenderState_SetLighting(void *, int);
 extern "C" void RenderState_SetCulling(void *, int);
 extern "C" void ModelNode_SetShaderMode(void *, int);
 extern "C" void *FileData_LoadModel(s32, s32);
-extern "C" void Node_SetAlpha(void *, f32);
 extern "C" void Shadow_SetProjected(void *, s32);
 extern "C" void Shadow_SetFlatten(void *, s32);
 extern "C" const f32 lbl_1_rodata_12E18[];
@@ -414,7 +413,6 @@ public:
 
 #pragma dont_inline on
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 

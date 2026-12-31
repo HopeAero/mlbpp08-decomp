@@ -1,5 +1,9 @@
 /* Functions from 0x002088F0 to 0x0020D50C of ovl_main. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef void (*VF214AF8)(void *, int);
@@ -42,7 +46,6 @@ extern const f32 lbl_1_rodata_18B38[];
 extern void *AbilityPlate_New(void *);
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
-extern void *Memory_New(s32);
 extern void Quad_Create(void *, void *);
 
 extern void SuccessBoostMenu_Refresh(void *, s32);
@@ -500,7 +503,6 @@ extern const u8 lbl_1_rodata_18B68[];
 extern u8 gSuccessBoostTable[];
 extern void SuccessGamble_Init(void *);
 extern void *lbl_1_data_599D8[];
-extern void Memory_Delete(void *);
 extern s8 lbl_1_bss_B95C[];
 extern s8 lbl_1_bss_B983;
 extern s16 gSuccessBoostCosts[];
@@ -564,8 +566,6 @@ struct Unk1FEB54 {
 extern s32 Text_GetAbilityHelp(u8, u8);
 extern void* SuccessGamble_Get(void);
 extern s32 SuccessGamble_Open(void *, s32);
-extern void Task_Start(void *, void *, s32);
-extern void Node_SetAlpha(void *, f32);
 
 #pragma cplusplus on
 struct Unk21E318 {
@@ -599,7 +599,6 @@ extern void SuccessGamble_DrawCursor(void);
 extern void SuccessGamble_Release(void *arg0);
 extern void SuccessGamble_Update(void *arg0);
 extern void fn_1_20C78C(void *arg0, void *arg1);
-extern void UpdateTask_TryCast(void);
 void * gSuccessBoostMenu[1];
 s8 lbl_1_bss_B934[2];
 s8 lbl_1_bss_B938[2];
@@ -3576,7 +3575,6 @@ void *SuccessGamble_Create(void *arg0, s32 arg1) {
 void fn_1_20C78C(void *arg0, void *arg1) {
     s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
-    void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();
     }

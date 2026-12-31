@@ -1,5 +1,7 @@
 /* Functions from 0x80051474 to 0x80053924. */
 #include "common.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "unk8003E330.h"
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
@@ -134,13 +136,11 @@ typedef struct Unk80053698Entry {
     u8 unk4C[0x2C];
 } Unk80053698Entry;
 
-extern s32 Engine_GetGraphics(void);
 
 extern struct { u8 unk0[32]; } gMem2Heap;
 
 extern void* memset(void*, int, u32);
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -264,7 +264,7 @@ extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 #pragma opt_propagation off
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" { s32 Engine_GetGraphics(void); }
+extern "C" {  }
 
 #pragma cplusplus reset
 #pragma pop

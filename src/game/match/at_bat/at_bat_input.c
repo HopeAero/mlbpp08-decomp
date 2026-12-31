@@ -1,5 +1,7 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "FCE6CWidget.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
@@ -56,7 +58,6 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-extern void Memory_Free(void *);
 extern u8 *gMatch;
 extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
@@ -67,7 +68,6 @@ extern void Runner_OrderSteal(s32);
 extern void AtBat_SetState(s32);
 extern void AtBat_NextState(void);
 extern u8 gMem1Heap[];
-extern void *Heap_Alloc(void *, s32, s32);
 extern void AtBat_ClearMemory(void);
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
@@ -98,7 +98,6 @@ static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 extern s32 Rand_Range(s32);
 extern s32 Match_IsSuccessMode(void);
 
-extern void *Engine_GetPad(void);
 extern void ***PadManager_GetGcPad(void *, s32);
 extern void *PadManager_GetRemote(void *, s32);
 
@@ -1459,7 +1458,6 @@ s32 AtBat_Allocate(void) {
 
 /* Gives back the memory of the at-bat. */
 void AtBat_Free(void) {
-    extern void Memory_Free(void*);
     if (gAtBat[0] != 0) {
         Memory_Free(gAtBat[0]);
         gAtBat[0] = 0;

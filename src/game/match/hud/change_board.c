@@ -1,5 +1,11 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void *fn_1_ABE4C(void *arg0, int arg1);
 #pragma cplusplus on
@@ -29,8 +35,6 @@ struct V9183CObj {
     virtual void vf44(void *);
 };
 #pragma cplusplus reset
-extern void Node_SetAlphaTree(void *, f32);
-extern void Node_SetAlpha(void *, f32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -57,9 +61,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern int fn_1_8B374(int *);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -83,18 +84,12 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void PositionBadge_SetPosition(void *, void *);
-extern void *Memory_New(u32);
 extern void __destroy_arr(void *, void *, s32, s32);
-void Screen_DetachNode(void *);
 void Screen_InsertNode(void *, void *, s32);
-extern void UpdateTask_Destroy(void*, int);
 typedef struct { u8 b[0xA4]; } A92A4Arg;
 void PitchChart_AttachTo(void *, void *);
-extern void *UpdateTask_Create(void *);
 extern void StepState_Set(void *, s32);
 
 #pragma cplusplus on
@@ -131,18 +126,7 @@ extern void StepState_Set(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
-
-#pragma cplusplus on
-extern "C" void Picture_SetData(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -195,11 +179,6 @@ extern void StepState_GoToNextPart(s32 *);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
-#pragma cplusplus reset
-
 #pragma fp_contract off
 #pragma opt_common_subs off
 
@@ -230,8 +209,6 @@ extern void PlayerPlate_SetName(void *, u16 *);
 
 #pragma cplusplus off
 #pragma function_align 4
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -253,9 +230,6 @@ extern "C" {
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
-
-extern void *SurfBuilder_Create(s32);
-extern void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -397,9 +371,6 @@ extern "C" {
 
 #pragma use_lmw_stmw reset
 
-void *SurfBuilder_Create(s32);
-void Picture_SetData(void *, void *);
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -408,8 +379,6 @@ void Picture_SetData(void *, void *);
 #pragma push
 #pragma opt_propagation off
 void NumberText_SetValue(void *, s32, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
 #pragma cplusplus on
 class VA0DC4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
 static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
@@ -542,7 +511,6 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma opt_strength_reduction off
 #pragma cplusplus on
 
-extern "C" void *SurfBuilder_Create(s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 
 #pragma cplusplus reset
@@ -856,7 +824,6 @@ void ChangeBoard_Update(void *arg0) {
 void fn_1_A9D44(void) {
 }
 
-extern void Picture_SetData(void *, void *);
 extern void *TeamCell_CreateOtherIn(void *, s32, s32);
 extern void NumberText_SetAverage(void *, s32, s32);
 extern void NumberText_SetColor(void *, s32);
@@ -968,15 +935,15 @@ extern "C" void ChangeBoard_Build(void *arg0) {
     f32 delta[4] __attribute__((aligned(16)));
     f32 rowDest[4] __attribute__((aligned(16)));
     f32 rowDelta[4] __attribute__((aligned(16)));
-    Screen_AttachNode(&self->root, (s32)self->scene);
-    Screen_AttachNode(&self->panel, (s32)(&self->root));
+    Screen_AttachNode(&self->root, (void *)self->scene);
+    Screen_AttachNode(&self->panel, (void *)(&self->root));
     Pane_SetRoot(&self->panel, 0);
     ((V9183CObj *)(&self->panel))->vf10(0);
     self->panelImage = SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(self->panelImage, 0x78, 0x400D5F00);
     SurfBuilder_AddFromFile(self->panelImage, 0x78, 0x400D5F48);
     SurfBuilder_AddFromFile(self->panelImage, 0x78, 0x400D5EB8);
-    Screen_AttachNode(&self->panelSprite, (s32)(&self->panel));
+    Screen_AttachNode(&self->panelSprite, (void *)(&self->panel));
     Pane_SetRoot(&self->panelSprite, 0);
     Picture_SetData(&self->panelSprite, SurfBuilder_Build(self->panelImage, 1));
     self->title = Screen_CreatePanel(&self->panel, 4);
@@ -1001,7 +968,7 @@ extern "C" void ChangeBoard_Build(void *arg0) {
                 SurfBuilder_AddFromFile(self->image[i][1], 0x78, s_right_A9D48[type][j].image);
             }
         }
-        Screen_AttachNode(&self->row[i][1], (s32)(&self->root));
+        Screen_AttachNode(&self->row[i][1], (void *)(&self->root));
         Pane_SetRoot(&self->row[i][1], 0);
         Picture_SetData(&self->row[i][1], SurfBuilder_Build(self->image[i][1], 1));
         if (type == 0) {
@@ -1128,7 +1095,7 @@ extern "C" void ChangeBoard_Build(void *arg0) {
                 SurfBuilder_AddFromFile(self->image[i][0], 0x78, s_left_A9D48[type][j].image);
             }
         }
-        Screen_AttachNode(&self->row[i][0], (s32)(&self->root));
+        Screen_AttachNode(&self->row[i][0], (void *)(&self->root));
         Pane_SetRoot(&self->row[i][0], 0);
         Picture_SetData(&self->row[i][0], SurfBuilder_Build(self->image[i][0], 1));
         if (type == 0) {
@@ -1276,7 +1243,6 @@ s32 ChangeList_IsEnteringMarked(u8 *arg0, s32 arg1) {
 
 extern void EffectNode_SetEffect(void *, void *);
 extern void fn_80012774(void *, s32);
-extern void Node_Init(void *);
 extern void EffectNode_Init(void *);
 extern void fn_80012660(void *);
 extern void fn_800123B0(void *);
@@ -1339,7 +1305,6 @@ struct Sprite_AB5F4 {
     virtual void show(s32 on);
 };
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" f32 Node_GetAlpha(void *);
 #define SPRITE_AB5F4(p) ((Sprite_AB5F4 *)(p))
 /* the rows slide in from the right, one after another, while their arrows appear */
 extern "C" void ChangeBoard_UpdateSlideIn(void *arg0) {
@@ -1503,7 +1468,6 @@ extern void FrameEffect_Destroy(void *, s32);
 extern void fn_80012604(void *, s32);
 extern void fn_8001242C(void *, s32);
 extern void fn_800126F0(void *, s32);
-extern void Node_Destroy(void *, s32);
 void *fn_1_ABE4C(void *arg0, int arg1) {
     if (arg0 != 0) {
         fn_8001251C((u8 *)arg0 + 0x270, -1);
@@ -1524,8 +1488,6 @@ void *fn_1_ABE4C(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void * lbl_1_data_C6F4[7] = {
     0, 0, (void *)ChangeBoard_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)ChangeBoard_Update,
     (void *)fn_1_A9D44

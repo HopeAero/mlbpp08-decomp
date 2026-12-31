@@ -1,5 +1,10 @@
 /* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -49,7 +54,6 @@ public:
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *Picture_Create(void *);
 
 #pragma opt_common_subs on
 #pragma optimization_level 4
@@ -67,14 +71,11 @@ extern void ListCursor_MoveDown(void *);
 extern s32 ListCursor_GetIndex(void *);
 void MenuScreen_Refresh(void *);
 void ListCursor_Create(void *);
-void *Picture_Create(void *);
 void Screen_AddHelpItem(void *, s32);
 void Screen_SetState(void *, s32);
 extern u8 *Arrange_GetEditedSlot(void);
 
 extern void fn_1_16070(void *, s32);
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void MenuScreen_Create(void *);
@@ -134,8 +135,6 @@ __declspec(weak) void Math_ClearVec4(f32 *v);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
 
 void ListCursor_Destroy(void *, s32);
 
@@ -145,8 +144,6 @@ void Scene_SetFiles(void *, void *, s32);
 void ListCursor_SetIndex(void *, s32);
 void *TeamNameMarkMenu_Create(void *);
 void TeamNameMenu_SetOnKeyboard(void *, s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
@@ -165,8 +162,6 @@ void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_GetIndex(void *);
 void ListCursor_MoveUp(void *);
 void ListCursor_MoveDown(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 }
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset

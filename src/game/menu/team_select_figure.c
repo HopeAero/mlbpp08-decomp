@@ -1,5 +1,8 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 class VObj22E214 {
@@ -56,8 +59,6 @@ void Pane_Draw(void *);
 #pragma cplusplus on
 extern "C" void Pane_Draw(void *);
 extern "C" void SeasonMessageWindow_Build(void *);
-extern "C" int Memory_NewInHeap(s32, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *SeasonMessageWindow_New(void *arg0) {
     u8 *obj = (u8 *)Memory_NewInHeap(0x110, 1);
 
@@ -152,7 +153,6 @@ u32* TeamSelectFigure_Create(u32* arg0) {
 }
 
 extern void DressedModel_Destroy(void*, int);
-extern void Memory_Delete(void*);
 void* TeamSelectFigure_Destroy(register void* arg0, register int arg1) {
     if (arg0 != 0) {
         DressedModel_Destroy(arg0, 0);
@@ -380,11 +380,7 @@ extern "C" void fn_1_114574(void);
 extern "C" void fn_1_114578(void);
 extern "C" void fn_1_11457C(void);
 extern "C" void fn_1_DD6A4(void);
-extern "C" void Node_QueryType(void);
-extern "C" void Node_SetVisible(void);
 extern "C" void Node_Update(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 const s32 lbl_1_rodata_1AC80[6] = { 0, 1, 2, 4, 5, 0 };

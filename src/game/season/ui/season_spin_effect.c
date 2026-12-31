@@ -1,5 +1,9 @@
 /* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 static s32 lbl_1_data_14CCC8[2] = {0x4000043C, 0x40000484};
@@ -10,8 +14,6 @@ static s32 lbl_1_data_14CCE0[2] = {0x40000044, 0x40000054};
 #pragma pack(pop)
 #pragma pack(push, 2)
 #pragma pack(pop)
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
 extern void SeasonAnimatedPicture_Destroy(void *, int);
 extern void *Picture_AddEmpty(void *);
 extern void SeasonAnimatedPicture_Build(void *, int, int, int);
@@ -34,7 +36,6 @@ public:
     virtual void vf0C();
     virtual void vf10(s32);
 };
-extern "C" void Screen_AttachNode(void *, void *);
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -167,8 +168,6 @@ extern void SeasonSpinEffect_StepIdle(void);
 extern void SeasonSpinEffect_StepGrow(void *arg0);
 extern void SeasonSpinEffect_StepHold(void *arg0);
 extern void SeasonSpinEffect_StepFadeOut(void *arg0);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
 extern void Pane_Update(void);
 void *lbl_1_data_14CCE8[3] = { 0, (void *)0xffffffff, (void *)SeasonSpinEffect_StepIdle };
 void *lbl_1_data_14CCF4[3] = { 0, (void *)0xffffffff, (void *)SeasonSpinEffect_StepHold };
@@ -177,7 +176,6 @@ void *lbl_1_data_14CD0C[3] = { 0, (void *)0xffffffff, (void *)SeasonSpinEffect_S
 void *lbl_1_data_14CD18[3] = { 0, (void *)0xffffffff, (void *)SeasonSpinEffect_StepGrow };
 
 #pragma cplusplus on
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_UpdateMatrix(void);
 extern "C" void fn_1_593B18(void *arg0);
 extern "C" void SeasonSpinEffect_Update(struct Ptmf593B1C *arg0);
@@ -527,7 +525,6 @@ extern "C" void SeasonSpinEffect_StepFadeOut(void *arg0) {
 extern "C" s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
 extern "C" void *SeasonAnimatedPicture_GetLayoutId(void *);
 extern "C" void SeasonAnimatedPicture_PlacePicture(void *, s32, s32, s32);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern "C" s32 Pane_SetPos(void *, void *);
 

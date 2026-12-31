@@ -1,5 +1,10 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
@@ -55,8 +60,6 @@ extern s32 Input_IsDataPressed(s32);
 extern s32 PlayerCard_ShowById(void *, u16);
 extern void Screen_SetState(void *, int);
 extern void SeasonScreen_Create(void *);
-extern void *Task_Start(void *, void *, int);
-extern void *Memory_New(u32);
 #pragma cplusplus on
 /* Screen object that owns the widgets freed by DraftRosterSummaryMenu_Release. */
 class Obj657618 { public: virtual ~Obj657618(); virtual void vf08(s32); };
@@ -65,12 +68,9 @@ extern void SearchSession_SetMode(void *, int);
 extern void SeasonTradeState_Open(void);
 extern u32 PlayerTable_GetMainPosition(u16);
 extern s32 Finance_CalcPayroll(void);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void Memory_Delete(void *);
 extern void *Window_New(void);
 typedef struct Unk556F1C_Entry {
     s32 unk0;
@@ -1547,7 +1547,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_3FE20[4] = { 2372, 1671, 3037, 0 };
 __declspec(section ".rodata") void *lbl_1_rodata_3FE30[6] = {
     0, (void *)-1, (void *)RosterEventReviewMenu_HandleReviewInput, 0, (void *)-1, (void

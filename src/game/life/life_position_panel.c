@@ -1,5 +1,8 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "pair.h"
 extern s32 Random_GetBelow(s32);
 #pragma cplusplus on
@@ -11,14 +14,11 @@ struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
 void LifeRivalMaker_OpenGenerator(void *);
-void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 extern "C" void fn_1_32EB0(void *);
 #pragma cplusplus reset
 
-extern void *Task_Start(void *, void *, s32);
 void UpdateTask_End_4B1C(void *);
-
 
 typedef struct Unk8003E330 {
  void* unk0;
@@ -29,9 +29,7 @@ typedef struct Unk8003E330 {
  void* unk74;
 } Unk8003E330;
 
-
 extern void *lbl_1_data_13DF50[];
-extern void UpdateTask_Create(void*);
 #pragma dont_inline on
 
 /* Gives the part that invents the first rival of the player its starting values. */
@@ -44,8 +42,6 @@ Unk8003E330* LifeRivalMaker_Create(Unk8003E330* arg0) {
 }
 #pragma dont_inline reset
 
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
 /* Deletes the part that invents the first rival of the player and what it holds. */
 s32 LifeRivalMaker_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -151,7 +147,6 @@ void Life_CreateRival(void) {
 #pragma legacy_struct_alignment reset
 #pragma use_lmw_stmw reset
 
-
 /* Tells if the level of the player is between two limits. */
 int LifeRivalMaker_IsInRange(s32 *arg0, s32 arg1) {
     int result = 0;
@@ -161,7 +156,6 @@ int LifeRivalMaker_IsInRange(s32 *arg0, s32 arg1) {
     return result;
 }
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -174,29 +168,19 @@ int LifeRivalMaker_IsInRange(s32 *arg0, s32 arg1) {
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 extern void PackedPlayer_SetMainPosition(void *, u8);
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma optimization_level 3
-#pragma cplusplus on
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
-#pragma cplusplus reset
 #pragma optimization_level reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -209,7 +193,6 @@ extern "C" void UpdateTask_OnMessage(void);
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 void *lbl_1_data_13DF50[8] = {
     0, 0, (void *)LifeRivalMaker_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_1_32EB0,

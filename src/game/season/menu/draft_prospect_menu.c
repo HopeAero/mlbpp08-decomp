@@ -1,5 +1,12 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
@@ -12,7 +19,6 @@ struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 v
 #pragma cplusplus reset
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 struct Ptmf640300 {
     u8 pad[0x2B98];
     void (Ptmf640300::*pmf)();
@@ -21,10 +27,8 @@ extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 extern void *Season_GetUserTeam(void);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void NumberText_SetColor(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class Obj63999C {
 public:
@@ -35,7 +39,6 @@ public:
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern void *Roster_GetManager(void);
-extern void Memory_Delete(void *);
 extern s32 Window_IsMoving(void *);
 extern void CandidateList_SetCursorStill(void *, s32);
 #pragma cplusplus on
@@ -44,7 +47,6 @@ extern "C" void DraftProspectMenu_BuildProspectPicker(Screen645D *);
 #pragma cplusplus reset
 extern void DraftMenu_FillList(void *);
 extern void DraftProspectMenu_SetStep(void *, int);
-extern void Screen_AttachNode(void *, void *);
 extern void TeamList_CreateCopy(void *, void *);
 extern void TeamList_Destroy(void *, int);
 #pragma cplusplus on
@@ -89,13 +91,11 @@ extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 extern void *SeasonScreen_Create(void *);
 extern void *SeasonScreen_Destroy(void *, int);
-void Memory_Delete(void *);
 s32 Team_GetDivision(void *);
 void *Scene_GetManager(void);
 void *Picture_AddEmpty(void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void *Memory_New(int);
 extern void *Window_New();
 #include "unk8003E330.h"
 #include "pair.h"
@@ -103,7 +103,6 @@ extern void *Window_New();
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 typedef struct Unk54CB10Tbl { Unk54CB10 e[3]; } Unk54CB10Tbl;
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -150,7 +149,6 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -215,8 +213,6 @@ extern u32 PlayerTable_GetPitcherStars(void *);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void Screen_AttachNode(void *, void *);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -332,7 +328,6 @@ extern s32 Postseason_IsDivisionSeriesSetUp(s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma use_lmw_stmw on
 
@@ -984,7 +979,6 @@ extern u8 PackedPlayer_GetMainPosition(void *);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma use_lmw_stmw on
 
@@ -1375,8 +1369,6 @@ extern void *memset(void *, int, unsigned long);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsHelpPressed(void);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void SeasonModeTask_GetSceneQueue();
 
 extern "C" s32 Input_IsAcceptPressed(s32 type);
@@ -1500,8 +1492,6 @@ extern void ListCursor_Create(void *);
 
 extern s32 Input_IsAcceptPressed(s32 t);
 extern s32 Input_IsHelpPressed(void);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *p, s32 v);
 extern void CursorFrame_SetStill(void *p, s32 v);
 extern void YesNoWindow_Open(void *p, s32 a, s32 b);
 extern void SeasonScreen_OpenHelpOverlay(void *p);
@@ -1510,8 +1500,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *p);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsHelpPressed(void);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
@@ -1603,7 +1591,6 @@ void *DraftProspectMenu_Destroy(void *arg0, s32 arg1) {
     extern void PieceMesh_Destroy();
     extern void ListCursor_Destroy(void *, s32);
     extern void *SeasonScreen_Destroy(void *, int);
-    extern void Memory_Delete(void *);
     if (arg0 != 0) {
         __destroy_arr((u8 *)arg0 + 0x2D30, ModelNode_Destroy, 0x110, 10);
         __destroy_arr((u8 *)arg0 + 0x2C3C, PieceMesh_Destroy, 0x18, 10);
@@ -2208,7 +2195,6 @@ extern "C" void HelpBox_SetLines(void *, s32);
 extern "C" void Window_AddText(void *, s32, u32, s32, u32);
 extern "C" void *CandidateList_New(void *, void *, void *);
 extern "C" void *DraftHelpBox_New(void *);
-extern "C" void Node_SetAlpha(void *, f32);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 extern "C" void ModelNode_SetShader(void *, void *);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
@@ -2459,7 +2445,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_156EB8[96] = {
     0, 0, (void *)DraftProspectMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)DraftProspectMenu_Release, (void *)SeasonScreen_Init,

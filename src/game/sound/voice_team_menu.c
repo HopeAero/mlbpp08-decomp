@@ -1,5 +1,12 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObjC0 {
@@ -20,15 +27,11 @@ struct VObjC0 {
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
 
-extern void Picture_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 void VoiceMenu_RestorePhrases(void);
 extern void *VoiceMenu_GetHelpText(s32 arg0);
 extern void VoiceTeamMenu_RefreshPage(void *);
 extern void *Screen_GetLayer(void *, s32);
-extern void Screen_AttachNode(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 extern s32 lbl_1_data_65C0C;
 extern s32 lbl_1_data_65C08;
 extern void fn_1_17308(void *);
@@ -48,12 +51,9 @@ struct DCF0Obj {
 };
 #pragma cplusplus reset
 
-extern void *Memory_New(u32);
-extern void Picture_Create(void *);
 extern void ListCursor_Create(void *);
 void VoiceMenu_LowerPhrases(void);
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
 struct P25E {
     char pad0[0x38];
@@ -63,7 +63,6 @@ struct P25E {
 };
 typedef void (P25E::*P25EFn)(int);
 
-extern "C" void *Task_Start(void *, void *, int);
 
 #pragma dont_inline on
 
@@ -72,8 +71,6 @@ extern "C" void *Task_Start(void *, void *, int);
 #pragma cplusplus reset
 
 void *VoiceChoiceList_CreateBase(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void *PlayerPointerList_CreateBase(void *);
 
 #pragma cplusplus on
@@ -97,7 +94,6 @@ struct Unk274718V {
 
 #pragma cplusplus on
 
-extern "C" s32 Memory_NewInHeap(s32, s32);
 extern "C" void *Label_Add(void *, void *, void *);
 
 #pragma cplusplus reset
@@ -269,7 +265,6 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 
 #pragma pop
 
-extern void *Task_Start(void *, void *, int);
 
 #pragma global_optimizer off
 
@@ -283,13 +278,10 @@ extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern void Screen_AddHelpLabel(void *, s32, s32, s32);
 
-void *Memory_New(u32);
-void *Task_Start(void *, void *, int);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 void *VoicePreview_Create(void *arg0);
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 struct VObj2777 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
@@ -473,7 +465,7 @@ extern "C" {
 void Math_ClearVec4(void *); void Layout_LoadPoint(void *, s32, s32); void *Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(void *, s32);  
 void Panel_SetPalette(void *, s32); void Screen_AddPictureGroup(void *, s32, s32, s32); void Screen_AddTitle(void *, s32, s32);
-void Screen_AddPicture(void *, s32, s32, s32); void Screen_AttachNode(void *, void *); void Picture_Load(void *, s32, s32);
+void Screen_AddPicture(void *, s32, s32, s32);  
 void *Label_Add(void *, void *, void *); void *PlayerPlate_New(void *, s32); void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
 void *CursorFrame_New(void *, s32); void *LineupMenu_GetCardSlot(void *, s32); s32 Input_IsWiiRemote(s32); void *Screen_CreateButtonIcon(void *, s32);
 void *Input_GetButtonPicture(s32, s32); void *PageCounter_New(void *, s32); void ListCursor_SetOrientation(void *, s32); void ListCursor_SetCount(void *, int);
@@ -502,7 +494,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 void *LeagueTeamRoster_Create(void *);
 void *PlayerPointerList_Create(void *);
 void *VoiceChoiceList_Create(void *);
-void *Task_Start(void *, void *, int);
 
 void *VoiceTeamMenu_NewForSavedPlayers(void *arg0) {
     void *p = Memory_New(0xF770);
@@ -1138,7 +1129,6 @@ struct S275804 {
 };
 extern "C" {
 void Layout_LoadPoint(void *, s32, s32); 
-void Screen_AttachNode(void *, void *); 
 void *Label_Add(void *, void *, void *); 
 void ListCursor_SetCount(void *, int);
 void ListCursor_SetIndex(void *, s32);
@@ -1286,7 +1276,6 @@ void VoiceTeamMenu_BuildButton(u8 *arg0) {
 
 extern void VoiceTeamMenu_RefreshPage(void *);
 extern void VoiceTeamMenu_RefreshStep(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *LineupMenu_SetCardVisible(void *, s32, s32);
 extern void *LineupMenu_GetCard(void *, s32);
 extern void PlayerCard_SetInputLocked(void *, s32);
@@ -1357,7 +1346,6 @@ void VoiceTeamMenu_RefreshStep(void * arg0_) {
 
 #pragma cplusplus on
 extern "C" s32 Voice_GetNameList(s32);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" s32 lbl_1_data_65C10;
 extern "C" s32 lbl_1_data_65C14;
 #pragma push
@@ -1666,7 +1654,6 @@ extern "C" int VoiceChoiceList_FreeBlocks(void *arg0) {
 }
 #pragma cplusplus reset
 
-s32 Memory_NewInHeap(s32, s32);
 int VoiceChoiceList_AddBlock(void *arg0) {
     void *node = (void *)Memory_NewInHeap(0x20c, 1);
     if (node != 0) {
@@ -1905,7 +1892,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_F68F0(void);
-extern void UpdateTask_TryCast(void);
 s32 lbl_1_data_65C08 = 0x40006cec;
 s32 lbl_1_data_65C0C = 0x40006d7c;
 s32 lbl_1_data_65C10 = 0x40006f3c;

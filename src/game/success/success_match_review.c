@@ -1,5 +1,9 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef void (*VF214AF8)(void *, int);
@@ -12,7 +16,6 @@ extern void *SuccessStage_Get(void);
 extern void *Picture_AddEmpty(void *);
 extern s32 SuccessMatchReview_GetAbilityMessage(void *, u32);
 extern void FormIcon_SetPicture(void *, s32);
-extern void Memory_Delete(void *);
 extern s32 SuccessItem_Remove(void *, s32, s32);
 extern s32 SuccessItem_FindGearSlot(void *, s32, s32);
 extern void SuccessItem_Equip(void *, s32, s32);
@@ -56,15 +59,12 @@ extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
 extern u16 lbl_1_bss_93F0;
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 extern s32 SuccessOrderBoard_Slide(void *, s32);
 extern void SuccessOrderBoard_Build(void *);
 extern void SuccessOrderBoard_Init(void *);
 extern void *gSuccessVersus[];
 extern u8 lbl_1_bss_E7C0[];
 extern u8 lbl_1_bss_E820[];
-extern void Node_SetAlpha(void *, f32);
 extern void *SuccessVersus_Create(void *, s32, s32, s32, s32, s32, s32, s32);
 extern u8 *gMatch;
 
@@ -100,14 +100,12 @@ extern void *Math_SetRect(void *, f32, f32, f32, f32);
 
 #pragma fp_contract reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -125,8 +123,6 @@ extern void *Player_GetSavedName(void *);
 
 #pragma dont_inline on
 
-void *Memory_New(s32);
-void Task_Start(void *, void *, s32);
 
 #pragma cplusplus on
 
@@ -452,7 +448,7 @@ extern "C" void SuccessOrderBoard_Build(void *arg0) {
     s32 m;
     void *g;
     C4 rect, b0, a0, b1, a1, b2, a2, b3, a3;
-    Screen_AttachNode(p->x140, (s32)p->xEC);
+    Screen_AttachNode(p->x140, (void *)p->xEC);
     Quad_SetRect(p->x140, Math_SetRect(rect.v, 0.0f, 0.0f, 512.0f, 448.0f));
     Color_Copy(b0.v, Math_SetFourFloats(a0.v, 0.0f, 0.0f, 0.0f, 1.0f));
     Quad_SetCornerColor(p->x140, 0, Color_SetAlpha(b0.v, 1.0f));
@@ -558,7 +554,7 @@ extern "C" void SuccessOrderBoard_BuildRows(void *arg0) {
             o = ((void *(*)(void *))Pane_Create)(o);
         }
         p->xF0[i] = o;
-        Screen_AttachNode(p->xF0[i], (s32)p->xEC);
+        Screen_AttachNode(p->xF0[i], (void *)p->xEC);
         Pane_SetRoot(p->xF0[i], 1);
     }
     Picture_SetClipSides(p->xF0[1], -1, 0x82, -1, 0x174);

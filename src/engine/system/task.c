@@ -1,8 +1,8 @@
 /* Functions from 0x80060EF8 to 0x8006161C. */
 #include "common.h"
+#include "engine/system/engine.h"
 
 extern f32 lbl_8031C088;
-extern void *Engine_GetGraphics(void);
 extern void Gfx_SetTextureWrap(void *, s32, s32);
 extern void Gfx_ResetTexCoords(void *);
 extern void Gfx_ResetTexMaps(void *);
@@ -170,7 +170,6 @@ extern "C" void ModelRender_DrawMesh(Obj80061150 *arg0, Mesh80061150 *mesh) {
 #pragma optimize_for_size on
 #pragma opt_propagation off
 #include "common.h"
-void *Engine_GetGraphics(void);
 typedef struct { f32 r, g, b, a; } __attribute__((aligned(16))) C80061220;
 typedef struct { u8 r, g, b, a; } B80061220;
 typedef struct { u8 pad[4]; B80061220 material; B80061220 light[2]; } M80061220;
@@ -222,7 +221,6 @@ void ModelRender_SetTexture(void *arg0, const s16 *arg1) {
     TexSet_Reload(Gfx_GetTextures(Engine_GetGraphics()), slot);
 }
 
-extern void* Engine_GetGraphics(void);
 extern void Gfx_LoadMatrixList(void*, s32);
 void ModelRender_LoadMatrixList(s32 arg0, s32 arg1) {
     Gfx_LoadMatrixList(Engine_GetGraphics(), arg1);

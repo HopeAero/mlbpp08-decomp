@@ -1,5 +1,11 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 void *IntroModels_Destroy(void *arg0, s32 arg1);
 
 typedef struct { s32 a, b, c; } Src302304;
@@ -78,7 +84,6 @@ static inline void V16D_set(V16D *d, const V12D *s) {
     d->b = s->b;
     d->c = s->c;
 }
-extern void Screen_AttachNode();
 #pragma cplusplus on
 struct Cls302040 {
     void f0(); void f1(); void f2(); void f3();
@@ -100,7 +105,6 @@ struct PmfWrap302040 {
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *Memory_New(u32);
 extern "C" void *ModelNode_Init(void *obj);
 static inline void *NewModel315FE8(void) {
     void *p = Memory_New(0x110);
@@ -118,8 +122,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void *CommentaryTask_Get(void);
 extern void CommentaryTask_StopSpeech(void *);
 extern void Sound_Post(int);
@@ -137,7 +139,6 @@ s32 Fade_IsRunning(void);
 #pragma cplusplus reset
 void *Input_GetPad(s32);
 void Match_SetEndPlace(void);
-extern void *Engine_GetGraphics(void);
 extern void fn_80044A08(void *, s32);
 typedef struct S322D3C {
     s32 a, b, c, d;
@@ -179,7 +180,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -214,11 +214,6 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
-
-extern void Memory_Delete(void *);
-
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -235,12 +230,6 @@ void *Memory_New(u32);
 static inline s32 Digits2E15DC(s32 x) {
     return (x / 10 >= 1) + 1;
 }
-
-#pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma optimize_for_size on
@@ -281,8 +270,6 @@ extern "C" void *Engine_GetSound(void);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-extern void Sound_PlayEffect(void *, s32);
 
 extern void *RecordedModel_Destroy(void *, s32);
 extern s32 RecordedModel_Advance(void *);
@@ -435,8 +422,6 @@ s32 Fade_IsRunning(void);
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -526,11 +511,6 @@ static V12D s_2F8534_src30;
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
-#pragma cplusplus on
-extern "C" void *Memory_New(u32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -728,7 +708,6 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 
 #pragma cplusplus on
 extern "C" {
-void *Memory_New(u32);
 }
 
 extern "C" {
@@ -1046,7 +1025,6 @@ extern "C" void SceneMan_WalkTo(void *, void *, s32, s32);
 extern int Random_GetBelow_8005F600(int);
 
 extern void ModelNode_SetRenderState(void *, void *);
-extern void Node_SetAlpha(void *, f32);
 
 typedef struct {
     void *a;
@@ -2268,8 +2246,6 @@ void *MatchIntro_Destroy(void *arg0, s32 arg1) {
 extern void FieldScene_RunState(void);
 extern void FieldScene_CreateCamera(void);
 extern void FieldScene_CreateLights(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const u8 lbl_1_rodata_26540[16] = { 63, 94, 184, 82, 63, 94, 184, 82, 0, 0, 1, 144, 0, 0, 0, 0 };
 void *lbl_1_data_1259F0[16] = {
     0, 0, (void *)MatchIntro_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,

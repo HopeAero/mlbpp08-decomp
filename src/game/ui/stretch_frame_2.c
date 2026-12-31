@@ -1,5 +1,6 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct S6F7C8 {
     s32 state;
@@ -715,7 +716,6 @@ extern "C" void StretchFrame_AddUser(void);
 
 #pragma cplusplus reset
 
-void Memory_DeleteArray(void *);
 typedef struct Bss73F0 {
     void *p0;
     void *p4;
@@ -724,7 +724,6 @@ typedef struct Bss73F0 {
 extern void *lbl_1_bss_73F0;
 extern s32 lbl_1_bss_73F8;
 extern u8 lbl_1_data_8998[][0x30];
-void *Memory_NewArrayInHeap(s32, s32);
 
 
 #pragma cplusplus on

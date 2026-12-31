@@ -1,15 +1,21 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void LogoTextMenu_SetOnKeyboard(void *, s32);
 
 void KeyboardScreen_Build(void *);
 typedef struct { s32 a[4]; } Tbl2D50;
 s32 Screen_GetLayer(void *, s32);
-void Screen_AttachNode(void *, void *);
 void *Picture_AddFromFile(s32, s32, s32, s32);
 void ListCursor_InitLine(void *, s32, s32, s32);
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class V41E48 { public: virtual void v0(); virtual void v1(); virtual void vf10(void *); virtual void v3(); };
 class VObj41298 {
@@ -60,8 +66,6 @@ extern u8 *Arrange_GetEditedSlot(void);
 void *fn_1_CA6FC(void *);
 s32 TextField_GetChars(void *);
 s32 TextField_GetCursor(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void TextField_EraseAt(void *, s32);
 void TextField_CursorLeft(void *);
 void fn_1_E4000(void *, void *);
@@ -70,18 +74,13 @@ void Keyboard_SetLetterSet(void *, s32);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
 void KeyboardScreen_Create(void *);
 void ListCursor_Create(void *);
 void PictureList_Create(void *);
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void PictureList_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
 void KeyboardScreen_Destroy(void *, s32);
-void Memory_Delete(void *);
 extern void *lbl_1_data_3E48[];
 void PageCounter_SetPage(void *, s32);
 extern void *memcpy(void *, const void *, u32);
@@ -434,8 +433,6 @@ extern "C" void *fn_1_CA6F4(void *);
 extern "C" void *fn_1_CA6FC(void *);
 extern "C" void fn_1_E4000(void *, void *);
 extern "C" s32 TextField_GetChars(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void LogoLetters_SetText(void *, u16 *);
 /* Moves through the side buttons of the Logo Text screen: letters, delete, cancel and OK. */
 void LogoTextMenu_UpdateButtons(void * self_) {
@@ -567,8 +564,6 @@ void *fn_1_CA6FC(void *);
 void *fn_1_CA6F4(void *);
 s32 TextField_GetChars(void *);
 s32 TextField_GetCursor(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void fn_1_E4000(void *, void *);
 void LogoText_FromChars(void *, s32);
 void LogoLetters_ShowRecord(void *, void *);
@@ -611,13 +606,7 @@ void *Screen_CreatePanel(s32, s32);
 void *LogoLetters_Create(void *arg0);
 void LogoLetters_SetMode(void *arg0, s32 arg1);
 void LogoTextMenu_BuildButtons(u8 *arg0);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Screen_AttachNode(void *, void *);
-void Picture_SetData(void *, void *);
 u8 *Arrange_GetEditedSlot(void);
-void Picture_Load(void *, s32, s32);
 void *PageCounter_New(void *, s32);
 void PageCounter_SetColor(void *, s32);
 void PageCounter_SetPartPos(void *, s32, f32, f32);
@@ -847,7 +836,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 
 #pragma fp_contract reset
 #pragma dont_inline reset

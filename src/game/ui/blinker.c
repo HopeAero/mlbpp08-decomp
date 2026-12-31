@@ -1,5 +1,8 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 extern void *lbl_1_data_6380[];
 typedef struct L5BCC0_Obj { s32 unk0; s16 unk4; s16 unk6; u8 unk8; u8 unk9; u8 unkA; u8 unkB; } L5BCC0_Obj;
 extern void Blinker_ApplyEntry(void *, void *);
@@ -11,10 +14,8 @@ extern void BlinkList_ClearPlace(s32 *);
 extern void BlinkEntry_Init(void *);
 extern void BlinkList_SetPlace(s32 *, s32 *);
 
-extern void *Memory_NewInHeap(s32, s32);
 extern void *lbl_1_data_6360[];
 extern u8 lbl_1_data_141648[];
-extern void UpdateTask_Create(void *);
 extern s8 lbl_1_bss_72F0;
 extern f32 lbl_1_bss_7300[4];
 #pragma cplusplus on
@@ -51,8 +52,6 @@ public:
 #pragma cplusplus on
 class V5C620 { public: virtual ~V5C620(); };
 #pragma cplusplus reset
-extern void Task_Start(void *, void *, int);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class L617C8_Obj {
 public:
@@ -170,7 +169,6 @@ extern void* gFrameCount[];
 
 #pragma optimize_for_size on
 
-extern void UpdateTask_Destroy(void *, s32);
 #pragma cplusplus on
 #pragma scheduling on
 #pragma use_lmw_stmw on
@@ -652,8 +650,6 @@ void* Engine_GetFrameCount(void) { return gFrameCount[0]; }
 extern "C" int BlinkList_GetPrevLink(int* arg0);
 extern "C" s32 BlinkList_GetNextLink(void *arg0);
 extern "C" void *BlinkList_GetLinkValue(void *arg0);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
 extern "C" void Blinker_ApplyEntry(void *arg0, void *arg1);
 #pragma cplusplus reset

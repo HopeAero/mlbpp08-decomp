@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -165,7 +166,6 @@ static inline void S115E10_call(S115E10 *p) {
 }
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 #pragma cplusplus on
 class VObj10D868 { public: virtual ~VObj10D868(); };
 class SeqOwner { public: u8 pad0; };
@@ -203,7 +203,6 @@ struct SeqVecRef {
 #pragma cplusplus reset
 extern void *lbl_1_bss_82F8;
 extern void *ProfileTable_Create(void *);
-extern void *Memory_NewInHeap(s32, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -497,7 +496,6 @@ static inline u8 *Unk107CD4_Skip4(u8 *x) { return x + 4; }
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -505,7 +503,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-extern "C" void *Memory_NewInHeap(s32, s32);
 
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset

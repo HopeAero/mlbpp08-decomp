@@ -1,5 +1,8 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
@@ -10,7 +13,6 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 extern s32 lbl_1_data_150120[8];
 extern void *ScrollListBase_GetContentNode(void *);
-extern void *Memory_New(u32);
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16S;
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 #pragma cplusplus on
@@ -24,7 +26,6 @@ struct Unk5C2F8C {
 };
 #pragma cplusplus reset
 extern void Pane_SetPos();
-extern void Screen_AttachNode(void *, void *);
 extern void __destroy_arr(void *, void *, int, int);
 #pragma cplusplus on
 class VCls5B9 {
@@ -69,9 +70,7 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-extern void Memory_Delete(void *);
 
-extern void *Memory_NewInHeap(int, int);
 void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus on
 #pragma cplusplus on
@@ -903,12 +902,9 @@ extern int AllStarHeadingHolder_Get(int *);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Node_SetVisible(void);
 extern "C" void fn_1_5C5928(void *arg0);
 extern "C" void Pane_Update(void);
-extern "C" void Node_DrawEntry(void);
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_UpdateMatrix(void);
 s32 lbl_1_data_150120[8] = { 0x400000a4, 0x400000a8, 0x40081088, 0x4008108c, 0x40000090, 0, 0x40081040, 0x40081044 };
 s32 lbl_1_data_150140[2] = { 0x400000a4, 0x400000a8 };

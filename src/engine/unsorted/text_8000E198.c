@@ -1,5 +1,6 @@
 /* Functions from 0x8000E198 to 0x8000EA7C, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #include "VObj80060B68.h"
 
 extern void** gCurrentModelRender;
@@ -33,7 +34,6 @@ extern Unk8031AFC8* gModelRenderModel;
 extern s32 lbl_8031A064;
 
 extern void DefaultRender_Destroy(void*, int);
-extern void Memory_Delete(void*);
 void fn_8000E650(void**);
 void Gfx_SetLighting(s32, s32);
 s32 Gfx_IsLightingOn(s32);
@@ -42,7 +42,6 @@ void GXInitTexObj(void*, void*, u16, u16, s32, s32, s32, u8);
 void GXLoadTexObj(void*, s32);
 extern u8 lbl_8031AA90[8];
 int DefaultRender_QueryType(int, void*, int*);
-extern void *Memory_New(s32);
 extern void DefaultRender_Init(void *);
 extern f32 *Vec_NegateSelf(f32 *);
 extern void *lbl_801462C8[];

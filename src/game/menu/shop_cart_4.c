@@ -1,5 +1,12 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 /* Texts loaded before the page opens, 0 ends the list. */
@@ -61,7 +68,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
 s32 titlePictures_164668[2] = { 0x4000128C, 0 };
@@ -104,8 +110,6 @@ static s32 valueCounts[6] = { 2, 4, 4, 4, 4, 4 };
 struct VDel5557D4 { virtual void vf08(int); };
 #pragma cplusplus reset
 
-extern void Picture_Load(void *, s32, s32);
-extern void Memory_Delete(void *);
 extern u8 *gGameState;
 extern void SoundOptions_ApplyLevels(u8 *);
 extern void *lbl_1_data_164818[];
@@ -217,8 +221,6 @@ void SoundOptions_ApplyFrom(s8 *__restrict arg0);
 typedef struct { s32 v[11]; } A6E2FF0;
 void *SoundMenu_Create(void *self_, s32 flag_) {
     void *Blinker_Destroy(void *, s32);
-    void *Picture_Destroy(void *, s32);
-    extern void Picture_Create(void *);
     extern void Blinker_Create(void *);
     extern void MenuScreen_Create(void *);
     u8 *self = (u8 *)self_;
@@ -279,7 +281,6 @@ void *SoundMenu_Create(void *self_, s32 flag_) {
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *arr, void *dtor, s32 size, s32 count);
-extern "C" void *Picture_Destroy(void *, s32);
 extern "C" void *Blinker_Destroy(void *, s32);
 extern "C" void *MenuScreen_Destroy(void *, s32);
 #pragma use_lmw_stmw on
@@ -363,8 +364,6 @@ void SoundMenu_RestoreLevels(s32 arg0);
 void SoundMenu_PlaySample(u8 *arg0);
 void SoundMenu_SwitchMode(u8 *arg0);
 void SoundMenu_RefreshRows(void *, s32);
-void Sound_PlayEffect(void *, s32);
-void *Engine_GetSound(void);
 extern u8 *gGameState;
 void Screen_Update(void *);
 void ButtonIcon_SetDisabled(void *, s32);
@@ -376,7 +375,6 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void Picture_Load(void *, s32, s32);
 void Picture_LoadPalettes(void *, s32, s32);
 }
 /* A text or a picture of the page. */
@@ -705,11 +703,6 @@ void Blinker_Update(void *);
 #pragma dont_inline off
 #pragma fp_contract off
 extern "C" {
-void Picture_SetData(void *, void *);
-void *SurfBuilder_Build(void *, s32);
-void *SurfBuilder_Create(s32);
-void *Layout_GetPlace(s32, s32);
-void Screen_AttachNode(void *, void *);
 void *Screen_GetLayer(void *, s32);
 void Screen_AddHelpItem(void *, s32);
 void Screen_AddTitle(void *, s32, s32);
@@ -718,8 +711,6 @@ void *Screen_CreateButtonIcon(void *, s32);
 void Blinker_Add(void *, void *, s32, s32);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSizeKind(void *, s32);
-void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
 void *FileData_LoadPalette(s32, s32);
 }
 struct Place6E4194 { s16 x, y; };
@@ -914,7 +905,6 @@ typedef struct {
 /* Changes the five quality rows to their usual values, or back to what the player had, and writes them again. */
 extern s32 lbl_1_data_1646C0[][6];
 void SoundMenu_SwitchMode(u8 *arg0) {
-    void Picture_Load(void *, s32, s32);
     S6E4C74 *s = (S6E4C74 *)arg0;
     s32 i;
     if (s->x293c[s->x2938] == 0) {
@@ -942,8 +932,6 @@ void SoundMenu_SwitchMode(u8 *arg0) {
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma dont_inline reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 void SoundMenu_PlaySample(u8 *arg0) {
     u8 buf[5];
     switch (*(s32 *)(arg0 + 0x2938)) {

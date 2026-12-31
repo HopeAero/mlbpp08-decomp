@@ -1,5 +1,6 @@
 /* Collision of the ball and the players with the stadium: triangles, walls and ground. */
 #include "common.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma auto_inline off
@@ -50,9 +51,6 @@ extern "C" {
 extern void *gStadiumMesh;
 extern const FieldVec lbl_802B59B0;
 extern void *FileData_GetAddress(s32, s32);
-extern void *Memory_NewArray(u32);
-extern void Memory_DeleteArray(void *);
-extern void Memory_Delete(void *);
 void *memset(void *, int, u32);
 FieldVec Vec_Divide(const FieldVec &, f32);
 FieldVec Vec_Scale2(f32, const FieldVec &);

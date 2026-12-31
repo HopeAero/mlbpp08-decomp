@@ -1,5 +1,10 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 
 extern int Input_IsCancelPressed(int);
@@ -24,7 +29,6 @@ extern void *lbl_1_data_5F870[];
 extern void *lbl_1_data_5F87C[];
 extern u8 lbl_1_bss_E7B0[];
 extern void SurfBuilder_AddFromFile(s32, s32, s32);
-extern void Picture_Load(void *, s32, u32);
 extern int Input_IsAcceptPressed(int);
 extern void Sound_Post(int);
 
@@ -32,7 +36,6 @@ extern int SurfBuilder_Create(int);
 extern void SurfBuilder_AddGroup(int, int, int);
 
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
-extern s16 *Layout_GetPlace(s32, s32);
 extern s32 SurfBuilder_Build(s32, s32);
 
 #include "item_data.h"
@@ -50,7 +53,6 @@ extern void SuccessResume_SetQuestion(void *, s32);
 extern void *SuccessResume_Open(void *, void *);
 extern void fn_80010CB8(void *, s32);
 extern void *PadManager_GetMergedPad(void *, s32);
-extern void *Engine_GetPad(void);
 extern struct Unk12 lbl_1_data_5F834;
 extern struct Unk12 lbl_1_data_5F81C;
 extern struct Unk12 lbl_1_data_5F810;
@@ -63,7 +65,6 @@ extern struct Unk12 lbl_1_data_5F7AC;
 struct Unk12;
 extern u32 SuccessMate_IsUsed(void *);
 extern u8 lbl_1_bss_BA58[];
-extern void Node_SetAlpha(void *, f32);
 extern u8 *gMatch;
 
 #pragma dont_inline on
@@ -101,7 +102,6 @@ extern u8 *gMatch;
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -462,16 +462,16 @@ extern "C" void SuccessStart_Build(u8 *arg0) {
     s32 j;
     s32 k;
     s32 l;
-    Screen_AttachNode(&p->x40, (s32)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+    Screen_AttachNode(&p->x40, (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
     p->x38 = SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(p->x38, 0xBDB, 0x4000009C);
     Picture_Load(&p->x40, 0xBDB, SurfBuilder_Build(p->x38, 1));
-    Screen_AttachNode(&p->x150, (s32)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+    Screen_AttachNode(&p->x150, (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
     p->x140 = SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(p->x140, 0xBDB, 0x40040550);
     Picture_Load(&p->x150, 0xBDB, SurfBuilder_Build(p->x140, 1));
     ((V *)&p->x150)->v10(0);
-    Screen_AttachNode(&p->x260, (s32)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+    Screen_AttachNode(&p->x260, (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
     p->x250 = SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(p->x250, 0xBDB, 0x40080C24);
     SurfBuilder_AddFromFile(p->x250, 0xBDB, 0x40080C90);
@@ -480,13 +480,13 @@ extern "C" void SuccessStart_Build(u8 *arg0) {
     Picture_Load(&p->x260, 0xBDB, SurfBuilder_Build(p->x250, 1));
     Node_SetAlpha(&p->x260, 0.0f);
     ((V *)&p->x260)->v10(0);
-    Screen_AttachNode(&p->x370, (s32)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+    Screen_AttachNode(&p->x370, (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
     p->x360 = SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(p->x360, 0xBDB, 0x40040694);
     SurfBuilder_AddGroup(p->x360, 0xBDB, 0x40040880);
     Picture_Load(&p->x370, 0xBDB, SurfBuilder_Build(p->x360, 1));
     for (i = 0; i < 3; i++) {
-        Screen_AttachNode(&p->x480[i], (s32)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+        Screen_AttachNode(&p->x480[i], (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
         p->x470[i] = SurfBuilder_Create(0x40);
     }
     SurfBuilder_AddGroup(p->x470[0], 0xBDB, 0x400C11CC);
@@ -497,13 +497,13 @@ extern "C" void SuccessStart_Build(u8 *arg0) {
         Picture_Load(&p->x480[i], 0xBDB, SurfBuilder_Build(p->x470[i], 1));
         ((V *)&p->x480[i])->v10(0);
     }
-    Screen_AttachNode(&p->x790, (s32)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+    Screen_AttachNode(&p->x790, (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
     p->x780 = SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(p->x780, 0xBDB, 0x400D1AC4);
     Picture_Load(&p->x790, 0xBDB, SurfBuilder_Build(p->x780, 1));
     ((V *)&p->x790)->v10(0);
     for (j = 0; j < 4; j++) {
-        Screen_AttachNode(&p->x8A0[j], (s32)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+        Screen_AttachNode(&p->x8A0[j], (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
         p->x890[j] = SurfBuilder_Create(0x40);
     }
     SurfBuilder_AddGroup(p->x890[0], 0xBDB, 0x400D1C64);
@@ -745,7 +745,7 @@ extern "C" void SuccessStart_StepDrawFreePlaces(u8 *arg0) {
         break;
     }
     }
-    Screen_AttachNode(&p->xCB0, (s32)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+    Screen_AttachNode(&p->xCB0, (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
     Picture_Load(&p->xCB0, 0xBDB, SurfBuilder_Build(p->xCA8, 1));
     if (p->xCAC != 0) {
         V *o = (V *)p->xCAC;
@@ -773,7 +773,7 @@ extern "C" void SuccessStart_StepDrawFreePlaces(u8 *arg0) {
         break;
     }
     }
-    Screen_AttachNode(&p->xDB0, (s32)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+    Screen_AttachNode(&p->xDB0, (void *)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
     Picture_Load(&p->xDB0, 0xBDB, SurfBuilder_Build(p->xCAC, 1));
     p->xEBC = 0;
     s = *(struct Unk12 *)sState5F7FC;
@@ -1029,7 +1029,6 @@ extern "C" void SuccessStart_Update(Obj224B80 *self) {
 extern void SuccessStart_Destroy(void);
 extern void SuccessStart_ForgetChild(void);
 extern void SuccessStart_Release(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_5F864[3] = { 0, (void *)0xffffffff, (void *)SuccessStart_StepWaitErase };
 void *lbl_1_data_5F870[3] = { 0, (void *)0xffffffff, (void *)SuccessStart_StepDrawFreePlaces };
 void *lbl_1_data_5F87C[7] = {

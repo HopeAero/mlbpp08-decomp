@@ -1,5 +1,7 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Ptmf550B68 {
@@ -75,8 +77,6 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma opt_optimizecontrolflow reset
 #pragma dont_inline reset
@@ -215,8 +215,6 @@ extern "C" void AbilitySearchMenu_AddAbilityFilter(void *);
 extern "C" void AbilitySearchMenu_RefreshAbilityCursor(void *, s32);
 extern "C" void AbilitySearchMenu_KeepAbilityCursorInRange(u8 *, s32);
 extern "C" void AbilitySearchMenu_RemoveAbilityFilter(u8 *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma cplusplus reset
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -465,8 +463,6 @@ extern "C" void *PageArrows_GetIndex(void *);
 extern "C" s32 AbilitySearchMenu_IsGradedAbility(s32 arg0, s32 arg1, s32 arg2);
 extern "C" void AbilitySearchMenu_RefreshFilterButtons(void *self);
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *memcpy(void *, const void *, u32);
 #define W55471C(o) (*(s32 *)(self + (o)))
 enum State55471C { STATE_PICKED = 0, STATE_NONE = 3 };
@@ -523,8 +519,6 @@ extern "C" void AbilitySearchMenu_AddAbilityFilter(void *self_) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" s32 *lbl_1_data_147224[];
 #pragma optimize_for_size on
 /* Removes the highlighted ability from the filters. */

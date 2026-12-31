@@ -1,5 +1,10 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "FCE6CWidget.h"
 extern int Screen_SetState();
 
@@ -45,8 +50,6 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
@@ -74,21 +77,17 @@ public:
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 void* Scene_GetManager(void);
-extern void Memory_Delete(void *);
 extern s32 Scene_AreFilesLoaded(void*);
 void Scene_SetFiles(void *, void *, s32);
 
 extern void Scene_Init(void *);
 extern void Camera_Create(void *);
-extern void Screen_AttachNode(void *, void *);
 
-extern void *Engine_GetPad(void);
 extern void ***PadManager_GetGcPad(void *, s32);
 extern void *PadManager_GetRemote(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void *Engine_GetPad(void);
 extern "C" void *PadManager_GetRemote(void *, s32);
 
 #pragma cplusplus reset
@@ -150,7 +149,6 @@ void OpeningMovieScene_LoadFiles(void *arg0) {
 #pragma cplusplus on
 struct Pad7173E4 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual s32 v18(s32); };
 extern "C" {
-void Screen_AttachNode(void *, void *);
 void Fade_SetOpacity(f32);
 void *GameRoot_GetScreenLayer(void);
 void *Scene_GetManager(void);
@@ -158,7 +156,6 @@ void Scene_RequestChange(void *, s32);
 void Scene_ShowBackground(void *);
 void Scene_HideBackground(void *);
 s32 fn_1_DA32C(void *);
-void *Engine_GetPad(void);
 void *PadManager_GetRemote(void *, s32);
 void ***PadManager_GetGcPad(void *, s32);
 s32 Movie_InitPlayer(void *);
@@ -199,7 +196,6 @@ extern "C" void ScreenBase_HideSheetLayer(void);
 extern "C" void ScreenBase_ShowMainLayers(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 extern u8 lbl_1_data_167C18[];
 const s32 lbl_1_rodata_46538[1] = { 0 };
 

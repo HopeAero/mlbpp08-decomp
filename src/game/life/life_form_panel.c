@@ -1,5 +1,12 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -21,8 +28,6 @@ extern int PanelPictureIter_NotEqual(void *, void *);
 typedef struct Rod2C148 { u32 v[10]; } Rod2C148;
 extern __declspec(section ".rodata") Rod2C148 lbl_1_rodata_2C148;
 void *ListCursor_MoveUp(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 int ListCursor_GetIndex(void *);
 
 #pragma cplusplus on
@@ -48,10 +53,7 @@ void LifeForm_Copy(void *, const void *);
 void *LifeFormList_Init(void *);
 extern struct Obj47F914 *LifeFormPanel_Create(void *);
 extern void *lbl_1_data_13B6FC[];
-extern void Picture_Load(void *, s32, s32);
-extern void *Memory_NewInHeap(int, int);
 extern void *LifeInputPanel_Create(void *);
-extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_13B680[];
 extern void PanelPictureList_Create(void *);
@@ -61,8 +63,6 @@ extern void *LifeFormList_Create(void *);
 extern void *LifeFormList_Destroy(void *, int);
 extern void ListCursor_Create(void *);
 extern void Math_ClearVec4(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void LifeInputPanel_Destroy(void *, s32);
@@ -83,9 +83,6 @@ extern void ListCursor_SetIndex(void *, s32);
 extern void LifeInputPanel_SetState(void *, s32);
 extern void fn_1_4C05E8(void);
 extern void LifeInputPanel_KeepChoice(void *);
-extern void Task_Start(void *, void *, s32);
-void* Memory_New(s32);
-extern void Screen_AttachNode();
 
 u32 LifeFormPanel_CountMostForms(void);
 u32 LifeFormPanel_CountMostNumbered(void);
@@ -1313,8 +1310,6 @@ extern "C" void LifeInputPanel_SetLevel(void);
 extern "C" void LifeInputPanel_SetPoint(void);
 extern "C" void LifeInputPanel_SetPos(void);
 extern "C" void LifeInputPanel_SetVisible(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_13B680[28] = {
     0, 0, (void *)LifeFormPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifeFormPanel_RunStep,
     (void *)LifeFormPanel_Release, (void *)LifeInputPanel_SetLevel, (void *)LifeInputPanel_SetVisible,

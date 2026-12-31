@@ -1,5 +1,8 @@
 /* Functions from 0x005E5E4C to 0x005ED5CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
@@ -145,9 +148,6 @@ extern void *Window_New(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 
-extern void *Memory_New(u32);
-extern void Memory_Delete(void *);
-extern void Task_Start(void *, void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void EventPanel_Create();
@@ -334,7 +334,6 @@ void Script_GetBankText(s32 *arg0, s32 arg1) {
     FileData_GetAddress(arg0[0], FileData_GetAddress(arg0[0], arg0[2])[arg1]);
 }
 
-extern void UpdateTask_Create(void *);
 extern const s32 lbl_1_rodata_3D910[];
 extern void *lbl_1_data_152940[];
 extern void *lbl_1_data_152978[];
@@ -355,7 +354,6 @@ void *Script_Create(void *arg0) {
     return arg0;
 }
 
-extern void UpdateTask_Destroy(void *, int);
 s32 Script_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         UpdateTask_Destroy((void *)arg0, 0);
@@ -672,8 +670,6 @@ extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
 extern void TalkPanel_HasMorePages(void);
 extern void TalkPanel_NeedsAccept(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const s32 lbl_1_rodata_3D910[2] = { 0, 0 };
 const s32 lbl_1_rodata_3D918[11] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12 };
 const s32 lbl_1_rodata_3D944[5] = { 13, 14, 15, 16, 17 };

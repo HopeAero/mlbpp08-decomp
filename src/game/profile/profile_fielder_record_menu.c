@@ -1,5 +1,13 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void Screen_SetState(void *, s32);
 static u32 lbl_1_data_144B80[9] = { 0x4010C4AC, 0x4010C4F4, 0x4010C53C, 0x4010C65C, 0x4010C5CC, 0x4010C614, 0x4010C77C, 0x4010C6EC, 0x4010C734 };
@@ -7,7 +15,6 @@ u32 cellFrames_144BA4[3] = { 0x400C200C, 0x400C2110, 0x400C2214 };
 u32 titleText_144BB0 = 0x400005F8;
 static u32 sumText = 0x400EB180;
 u32 headTexts_144BB8[19] = { 0x400EABBC, 0x400EAC04, 0x400EAC4C, 0x400EAC94, 0x400EACDC, 0x400EAD24, 0x400EAD6C, 0x400EADB4, 0x400EADFC, 0x400EAE44, 0x400EAE8C, 0x400EAED4, 0x400EAF1C, 0x400EAF64, 0x400EAFAC, 0x400EAFF4, 0x400EB03C, 0x400EB084, 0x400EB0CC };
-extern int Memory_Delete(void *);
 void Screen_AddHelpItem(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void MenuScreen_Destroy(void *, s32);
@@ -39,8 +46,6 @@ void *ProfileFielderRecordMenu_Create(void *);
 extern void StretchBar_SetAxis(void *, s32);
 extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void StretchBar_SetWidth(void *, f32);
-void *Memory_NewInHeap(s32, s32);
-extern void Task_Start(void *, void *, s32);
 extern void NumberText_SetValue(void *, u32, s32, s32);
 void MenuScreen_Init(void *);
 void fn_1_E4D1C(void *);
@@ -205,7 +210,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 
 extern void TableSlide_Destroy(void *, s32);
 extern void MenuScreen_Destroy(void *, s32);
-extern int Memory_Delete(void *);
 extern void *lbl_1_data_144C04[];
 }
 /* Destructor: frees every part, then the members from the last to the first. */
@@ -507,8 +511,6 @@ extern "C" s32 Input_IsRightPressed(...);
 extern "C" void ProfileFielderRecordMenu_StartScroll(void *arg0, s32 way);
 extern "C" s32 Input_IsLeftPressed(...);
 extern "C" s32 Input_IsDeletePressed(...);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 extern "C" s32 Input_IsCancelPressed(...);
 extern "C" void ProfileFielderRecordMenu_ShowNumbers(u8 *self);
 extern "C" void ProfileFielderRecordMenu_ShowVisibleRows(u8 *arg0);
@@ -633,7 +635,6 @@ extern "C" s32 ProfileFielderRecordMenu_GoBack(V518CCC *arg0) {
 struct Rect_51D8E0 { f32 left, top, right, bottom; };
 extern "C" {
 void *Screen_GetLayer(void *, s32);
-void Screen_AttachNode(void *, void *);
 void fn_1_71920(void *, void *);
 void TableSlide_SetPart(void *, void *, s32);
 void *StretchBar_New(void *);
@@ -641,10 +642,6 @@ void ProfileFielderRecordMenu_SetBar(void *, void *, s32, f32);
 void Math_ClearRect(void *);
 void *TeamCell_Create(void *, s32, s32);
 void Picture_Load(void *, s32, u32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroupAt(void *, s32, u32, s16, s16);
-void SurfBuilder_AddFromFileAt(void *, s32, u32, s16, s16);
-void *SurfBuilder_Build(void *, s32);
 void Picture_SetData(void *, void *);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
@@ -900,8 +897,6 @@ extern "C" void ProfileFielderRecordMenu_ShowVisibleRows(u8 *arg0) {
 #pragma fp_contract off
 extern "C" {
 void ProfileFielderRecordMenu_ShowStat(void *arg0, void *arg1, u32 arg2, s32 arg3);
-void Node_SetAlpha(void *, f32);
-f32 Node_GetAlpha(void *);
 }
 class Obj51EA14 {
 public:
@@ -944,8 +939,6 @@ extern "C" void ProfileFielderRecordMenu_ShowNumbers(u8 *self) {
 extern "C" {
 void TableSlide_ScrollAcross(void *, f32, f32);
 void TableSlide_ScrollDown(void *, f32, f32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 }
 /* moves the table: 0 left, 1 up, 2 right, 3 down; the row that comes in and the one that goes out fade */
 extern "C" void ProfileFielderRecordMenu_StartScroll(void *arg0, s32 way) {
@@ -1076,7 +1069,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_144C04[55] = {
     0, 0, (void *)ProfileFielderRecordMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)ProfileFielderRecordMenu_Release, (void *)ProfileFielderRecordMenu_Init, (void *)Screen_AreFilesReady, (void *)ProfileFielderRecordMenu_RequestFiles,

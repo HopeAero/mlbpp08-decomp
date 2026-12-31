@@ -1,5 +1,13 @@
 /* Functions from 0x00460B18 to 0x00462A08 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObjDel462A08 { virtual ~VObjDel462A08(); };
@@ -51,17 +59,10 @@ extern void ScrollBar_SetPosition(void *, void *, s32);
 extern s32 ListCursor_GetFirstRow(void *);
 
 extern void TalkPanel_Destroy(void *, int);
-extern void Task_Start(void *, void *, s32);
-extern void *Memory_New(u32);
 extern void *TalkPanel_GetContent(void *);
-extern s16 *Layout_GetPlace(s32, s32);
 #pragma cplusplus on
 extern "C" void LifeItemEntry_Copy(void *, s32);
 #pragma cplusplus reset
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern u8 *MessageQueue_GetDetails();
 extern void *LifeItemIcon_New(void *);
 extern void *LifeItemIconHolder_Access(void *);
@@ -80,23 +81,19 @@ extern void *Screen_CreatePanel(void *);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, void *, s32);
 extern void ComposedPictureHolder_Init(void*, int);
-extern void Picture_Create(void*);
 extern s32 LifeStoreItemList_FindEntry(void *arg0, u32 arg1);
 extern void CursorFrameHolder_Init(void *, int);
 extern void ListCursor_Create(void *);
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-extern void Screen_AttachNode(void *, void *);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -290,8 +287,6 @@ void YesNoWindowHolder_Destroy();
 s32 EventPanel_Destroy(s32 arg0, int arg1);
 void *LifeStoreItemList_Destroy(void *arg0, int arg1);
 void ListCursor_Destroy(void *, s32);
-void Picture_Destroy(void *, int);
-void Memory_Delete(void *);
 void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_13AAA0[];
 void *LifeStorePanel_Destroy(u8 *self, s32 flag);
@@ -387,8 +382,6 @@ int TalkPanel_GetPageCount(); int Input_IsRightPressed(); int Input_IsLeftPresse
 #pragma opt_optimizecontrolflow off
 /* Handles the article received: goes on, or chooses which one to throw away when the house is full. */
 void LifeStorePanel_UpdateOpen(u8 *self) {
-    void Sound_PlayEffect(void *, s32);
-    void *Engine_GetSound(void);
     void ListCursor_MoveDown(void *);
     s32 ListCursor_DidWrap(void *);
     s32 ListCursor_DidMove(void *);
@@ -1019,7 +1012,6 @@ void *LifeStoreItemListNode_DestroyBase(void *arg0, int arg1) {
 void LabelHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 /* Deletes a text that its holder keeps. */
 extern "C" void *LabelHolder_Destroy(VObjDel44E4D4 **arg0, int arg1) {
     if (arg0 != 0) {
@@ -1070,14 +1062,12 @@ extern "C" void LifeItemIconHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void Picture_Destroy(void *, int);
 extern void ComposedPictureHolder_Destroy(void *, int);
 
 #pragma cplusplus on
 extern "C" {
 u8 (LifeSeason_GetTeamMood)(void *arg0);
-void *SurfBuilder_Create(s32); void Screen_AttachNode(void *, void *); void *TalkPanel_GetContent(void *);
- void Picture_SetData(void *, void *); void *SurfBuilder_Build(void *, s32); s16 *Layout_GetPlace(s32, s32); 
+  void *TalkPanel_GetContent(void *);
 #pragma fp_contract off
 extern void fn_1_457928(void);
 extern void UpdateTask_End_4B1C(void);
@@ -1092,8 +1082,6 @@ extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
 extern void TalkPanel_HasMorePages(void);
 extern void TalkPanel_NeedsAccept(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 
 }
 #pragma cplusplus reset
@@ -1134,8 +1122,6 @@ extern void ListCursor_MoveUp(void *);
 extern s32 ListCursor_DidMove(void *);
 extern s32 ListCursor_DidWrap(void *);
 extern void ListCursor_MoveDown(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 extern void *CursorFrameHolder_Access(void *);
 

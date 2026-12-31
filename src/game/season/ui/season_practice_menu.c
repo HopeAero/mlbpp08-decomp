@@ -1,5 +1,10 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -45,8 +50,6 @@ static inline void clearFlags6C0F58(void *p) {
     ((Flags6C0F58 *)((u8 *)p + 0x2D5E))->hi = 0;
     ((Flags6C0F58 *)((u8 *)p + 0x2D5E))->b = 0;
 }
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class Obj6BD6D0 {
 };
@@ -56,8 +59,6 @@ class Obj6B67B0 {
 };
 typedef void (Obj6B67B0::*Obj6B67B0Fn)();
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 SeasonPracticeMenu_IsKindOpen(void *);
 s32 SeasonPracticeMenu_GetKindCells(u8 *arg0, s32 arg1);
 extern s32 SeasonPracticeMenu_SlideKind(void *, s32);
@@ -110,7 +111,6 @@ int SeasonPracticePickIter_NotEqual(void *arg0, void *arg1);
 void SeasonPracticePickList_End(void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
-extern void Memory_Delete(void *);
 
 extern void __construct_array();
 
@@ -353,7 +353,6 @@ extern u32 SeasonPracticePickList_GetSize(void *);
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Node_SetChildrenDrawPass(void *, int);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6BB9A8;
 extern "C" void *Node_AddChild(void *);
 extern "C" void NodeHolder_Set(void *, void *);
@@ -406,7 +405,6 @@ extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void SeasonPracticeIconHolder_Set(void *, void *);
 extern void *SeasonPracticeIconHolder_Access();
 extern void SeasonPracticeIcon_ShowPractice(void *, void *);
-extern void Node_SetChildrenDrawPass(void *, int);
 void SeasonPracticeIconCell_Setup(u8 *arg0, void *arg1, s32 arg2, s32 arg3, void *arg4) {
     Vec4_Set(arg0 + 0x10, (f32)arg2, (f32)arg3, 0.0f, 1.0f);
     SeasonPracticeIconHolder_Set(arg0, arg1);
@@ -546,13 +544,11 @@ extern "C" void Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Vec4_Set(void *, f32, f32, f32, f32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" s32 SeasonPracticeKind_GetPracticeCount(s32);
-extern "C" void *Memory_NewArray(u32);
 extern "C" void *__construct_new_array(void *, void *, void *, u32, s32);
 extern "C" void SeasonPracticeMenu_BuildKindIcons(void *, s32);
 extern "C" void *NodeHolder_Get(void *);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
-extern "C" void Node_SetDrawPassTree(void *, s32);
 extern "C" void ListCursor_SetOrientation(void *, s32);
 extern "C" void ListCursor_SetCount(void *, s32);
 extern "C" void ListCursor_SetColumns(void *, s32);
@@ -1076,9 +1072,6 @@ extern "C" void SeasonPracticeIconHolder_Set(void *arg0, void *arg1) {
 #pragma cplusplus on
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 const R6BDD38 lbl_1_rodata_44498[8] = {

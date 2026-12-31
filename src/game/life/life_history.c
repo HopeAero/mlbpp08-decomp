@@ -1,5 +1,12 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -42,8 +49,6 @@ typedef struct Unk4A2CB4 {
     u16 unk6;
 } Unk4A2CB4;
 void *ListCursor_MoveUp(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 int ListCursor_GetIndex(void *);
 
 #pragma cplusplus on
@@ -58,14 +63,12 @@ struct Obj482E8C {
     virtual ~Obj482E8C();
 };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
 extern void *LifeHobbyPanel_Create(void *);
 extern void LifeText_Get(s32, s32);
 extern void *LifeInputPanel_Create(void *);
 extern s32 Life_GetHistoryCount(void);
 extern u32 *Life_GetHistoryEntry(s32);
 extern void *lbl_1_data_13C048[];
-extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Pane_Create(void *);
 extern void ListCursor_Create(void *);
@@ -75,8 +78,6 @@ extern Tbl13BF88 *lbl_1_data_13BF88[];
 extern void *lbl_1_data_13BFE4[];
 extern void *FileData_GetAddress(s32, s32);
 extern void Pane_Destroy(void *, s32);
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void LifeInputPanel_Destroy(void *, s32);
@@ -102,7 +103,6 @@ extern void LifeInputPanel_SetState(void *, s32);
 extern void fn_1_4C05E8(void);
 extern void LifeInputPanel_KeepChoice(void *);
 extern void Life_SetHobby(s32);
-extern void Task_Start(void *, void *, s32);
 typedef struct Unk4A2BC4Msg {
     u32 year : 8;
     u32 month : 4;
@@ -131,11 +131,9 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
     return 0;
 }
 s32 Life_GetSpouse(void);
-void* Memory_New(s32);
 extern u16 *LifeText_GetName(int, int);
 extern void Screen_AttachNode();
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -207,7 +205,6 @@ struct It483C3C {
 };
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
@@ -454,17 +451,12 @@ static inline void addText48CA30(u16 *to, const u16 *from) {
     to[length] = 0xFFFF;
 }
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
 extern "C" void Pane_ClearChanged(void);
 extern "C" void Pane_EndClip(void);
-extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
-extern "C" void Picture_Draw(void);
 extern u8 lbl_1_rodata_2C7A0[];
 Tbl13BF88 * lbl_1_data_13BF88[2] = { (Tbl13BF88 *)&lbl_1_rodata_2C7A0, 0 };
 
@@ -791,7 +783,6 @@ void *LifeHobbyPanel_Create(void *arg0) {
     return arg0;
 }
 
-extern void Memory_Delete(void *);
 void *LifeHobbyPanel_Destroy(void *arg0, s32 arg1)
 {
     if (arg0 != 0) {
@@ -1026,8 +1017,6 @@ extern void LifeInputPanel_SetLevel(void);
 extern void LifeInputPanel_SetPoint(void);
 extern void LifeInputPanel_SetPos(void);
 extern void LifeInputPanel_SetVisible(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_13C048[28] = {
     0, 0, (void *)LifeHobbyPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifeHobbyPanel_RunStep, (void *)LifeHobbyPanel_Release,
     (void *)LifeInputPanel_SetLevel, (void *)LifeInputPanel_SetVisible, (void *)LifeInputPanel_IsVisible,

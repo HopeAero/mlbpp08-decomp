@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #include "pair.h"
 typedef struct { s32 v[5]; } Tbl4CBFDC;
 extern s32 Life_GetSkillLevel(s32);
@@ -32,7 +33,6 @@ struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
 extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
-void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 extern "C" {
 }
@@ -238,7 +238,6 @@ extern "C" u16 Life_GetPlayerId(void);
 #pragma cplusplus on
 extern "C" u8 lbl_1_data_1385AC[];
 extern "C" u8 lbl_1_data_138600[];
-extern "C" void *Memory_NewInHeap(s32, s32);
 extern "C" s32 LifeSeason_GetShopSeed(void);
 extern "C" void Random_SetSecondSeed(s32);
 extern "C" s32 Season_GetYearIndex(void);

@@ -1,10 +1,14 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void Memory_Delete(void *);
 extern void Text_SetLineSpacing(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *Scene_CreateManager(void);
 extern void Scene_RequestChange(void *, s32);
 extern void *Panel_Create(void *, s32);
@@ -17,9 +21,7 @@ extern s32 Panel_Init(void *);
 extern void Panel_Destroy(void *, int);
 extern u8 *gMatch;
 
-extern void *Memory_New(u32);
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
 struct P25E {
     char pad0[0x38];
@@ -39,18 +41,13 @@ extern "C" void *Label_Add(void *, void *, void *);
 
 typedef void (P25E::*P25EFn)(int);
 
-extern "C" void UpdateTask_Create(void *);
-extern "C" void *Task_Start(void *, void *, int);
 extern "C" void MainFlowTask_SetStep(P25E *self, const P25EFn &fn, s32 arg2);
 extern "C" void *MainFlowTask_Create(void *arg0);
 extern void *lbl_1_data_65420[];
 extern s32 lbl_1_bss_EA38[2];
 
-extern "C" void Node_SetVisible(void);
 extern "C" void Pane_Update(void);
-extern "C" void Node_DrawEntry(void);
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_UpdateMatrix(void);
 /* Allocates and attaches the root game flow task that creates the scene manager. */
 extern "C" void MainFlowTask_New(void *arg0) {
@@ -101,8 +98,6 @@ extern "C" void MainFlowTask_SetStep(P25E *self, const P25EFn &fn, s32 arg2) {
 #pragma cplusplus reset
 
 extern s32 lbl_1_bss_EA38[2];
-extern void UpdateTask_Destroy(void *, int);
-extern void UpdateTask_OnMessage(void *, void *);
 
 /* Destroys the root game flow task and clears its global singleton pointer. */
 void* MainFlowTask_Destroy(void* arg0, int arg1) {
@@ -161,7 +156,6 @@ struct Cls25EB {
 extern "C" void fn_1_25EB08(void) {
 }
 
-extern "C" s32 Memory_NewInHeap(s32, s32);
 /* size of the help box, height of a line, and place of its text */
 extern "C" const f32 lbl_1_rodata_20A08[1];
 extern "C" const f32 lbl_1_rodata_20A0C[1];
@@ -238,10 +232,7 @@ extern "C" void Panel_SetInnerWidth(void);
 extern "C" void Panel_SetOuterHeight(void);
 extern "C" void Panel_SetInnerHeight(void);
 extern "C" void Panel_GetInnerPos(void);
-extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
-extern "C" void Picture_Draw(void);
-extern "C" void UpdateTask_TryCast(void);
 
 /* Initializes the nine-slice frame graphics and default size of a help-text box. */
 extern "C" s32 HelpBox_Init(Cls25ED *self) {

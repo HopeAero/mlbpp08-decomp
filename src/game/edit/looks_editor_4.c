@@ -1,5 +1,11 @@
 /* Functions from 0x000159D0 to 0x00017D5C of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 
@@ -25,10 +31,7 @@ public:
     virtual void vf10(s32 a);
 };
 #pragma cplusplus reset
-void Picture_Load(void *, s32, s32);
 void Screen_Update(void);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void Screen_SetState(void *, s32);
 
 #pragma cplusplus on
@@ -61,8 +64,6 @@ public:
 void ScreenBase_UpdateDone(void *);
 extern void *lbl_1_data_2170[];
 extern void *lbl_1_data_2190[];
-void *Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void *TeamListTab_Destroy(void *, s32);
 void *NodeGroup_Destroy(void *, int);
 extern void *lbl_1_data_2088[];
@@ -111,7 +112,6 @@ s32 Screen_CreatePanel(s32, s32);
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void MenuScreen_Destroy(void *, s32);
-extern "C" int Memory_Delete(void *ptr);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -185,10 +185,6 @@ void fn_1_14344(void);
 
 void fn_1_14348(void);
 
-#pragma cplusplus on
-extern "C" int Memory_Delete(void *);
-#pragma cplusplus reset
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -203,8 +199,6 @@ extern "C" int Memory_Delete(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-int Memory_Delete(void *);
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -213,8 +207,6 @@ int Memory_Delete(void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
-int Memory_NewInHeap();
 
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);
@@ -258,7 +250,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 
 #pragma dont_inline off
 #pragma dont_inline reset
@@ -689,7 +680,7 @@ typedef struct { f32 x, y; } __attribute__((aligned(16))) V167E8;
 typedef struct { u8 b[0x3920]; } L167E8;
 typedef struct { u8 a[0x100]; u8 b[0x100]; u8 c[0x100]; void *p0; void *p1; void *p2; u8 pad[0x24]; } E167E8;
 typedef struct { u8 pad[0x2A90]; E167E8 e[2]; } W167E8;
-extern "C" { void *SurfBuilder_Create(s32); void SurfBuilder_AddGroup(void *, s32, s32); void *SurfBuilder_Build(void *, s32); void Picture_SetData(void *, void *); }
+extern "C" {     }
 /* Creates the pictures of the two tabs and one name plate for each player, in four columns. */
 extern "C" void TeamListsMenu_BuildLists(u8 *self)
 {

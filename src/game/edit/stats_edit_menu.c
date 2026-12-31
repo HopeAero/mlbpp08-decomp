@@ -1,5 +1,13 @@
 /* Functions from 0x002DA73C to 0x002DE9EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* Screen object of this file (0xB1D0 bytes, vtable lbl_1_data_73B34). */
@@ -101,9 +109,7 @@ void Screen_Update(void *);
 void StatsEditMenu_UpdateButtons(void *);
 void StatsEditMenu_UpdateDigits(void *);
 void StatsEditMenu_UpdateButtonCovers(void *);
-void *Memory_New(u32);
 void *StatsEditMenu_Create(void *);
-void Task_Start(void *, void *, s32);
 void *StatsEditMenu_New(void *arg0) {
     void *p = Memory_New(0xB1D0);
     if (p != 0) {
@@ -119,8 +125,6 @@ void *StatsEditMenu_New(void *arg0) {
 extern void *lbl_1_data_73B34[];
 extern u8 lbl_1_bss_F97C[228];
 void *MenuScreen_Create(void *);
-void *Picture_Create(void *);
-void *Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, u32, u32);
 void **MyDataSession_Get(void);
 u16 Player_GetRunsBattedIn(void *);
@@ -203,7 +207,6 @@ void *StatsEditMenu_Create(void *arg0) {
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, u32, u32);
 extern "C" void *MenuScreen_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
 extern "C" void *StatsEditMenu_Destroy(Screen2DA73C *self, s32 flag) {
     if (self != 0) {
         self->vtbl = ((u8 *)lbl_1_data_73B34);
@@ -279,8 +282,6 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void StatsEditMenu_AcceptButton(void *);
 void StatsEditMenu_CancelButton(void *);
 void *DataMenu_GetText(s32);
@@ -370,7 +371,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 s32 lbl_1_data_73AC8[19] = {
     0x4000064c, 0x40000694, 0x40000724, 0x400006dc, 0x4000079c, 0x400007e4, 0x4000082c, 0x400008a0, 0x400008e8,
     0x40000930, 0x400009a4, 0x400009ec, 0x40000a7c, 0x40000ac4, 0x40000a34, 0x400118ac, 0x40011984, 0x4001193c,
@@ -437,7 +437,6 @@ extern "C" s32 Input_IsUpPressed(s32);
 extern "C" f32 Math_ModFloat(f32, f32);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" void StatsEditMenu_ShowStats(void *);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 #pragma dont_inline on
 extern "C" void StatsEditMenu_EditAverage(void *arg0) {
     s32 changed = 0;
@@ -1006,17 +1005,10 @@ extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
-extern "C" void *SurfBuilder_Create(u32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_ResetColor(void *);
 extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);

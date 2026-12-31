@@ -1,5 +1,8 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -47,9 +50,7 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 }
 extern void *memset(void *, int, u32);
 extern void Picture_SetAutoPos(void *, s32);
-void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, s32);
-extern void *Memory_NewInHeap(s32, s32);
 extern int Team_IsClub(int);
 typedef struct { u32 p0; u32 p1; u32 p2; u32 f0C; } Ent141E20;
 extern Ent141E20 *gCardPhotos[32];
@@ -69,7 +70,6 @@ class VCls4E9A00 { public:
 };
 #pragma cplusplus reset
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void *Memory_New(u32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_Load(void *, s32, u32);
@@ -108,7 +108,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void Memory_Delete(void *);
 extern s16 *Layout_GetPlace(s32, s32);
 extern void *Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
@@ -130,7 +129,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -257,7 +255,6 @@ typedef struct Entry4E2724 {
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -552,9 +549,6 @@ extern "C" void *TeamCell_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
 extern "C" void Surf_SetQuad(void *, s32, u8, u8, s32, s32, s32, s32, s32, s32, s32);
 extern "C" void Node_SetAlphaTree(void *, f32);
@@ -905,9 +899,6 @@ extern "C" void NumberText_AddSymbol(void *, s32);
 extern "C" void NumberText_SetEra(void *, u16, s32);
 extern "C" void NumberText_SetAverage(void *, u16, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-extern "C" void SurfBuilder_Clear(void *);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern "C" void *GlyphText_AddString(void *, u16 *);
 extern "C" Obj4E3F3C *GlyphText_Create(Obj4E3F3C *);
 extern "C" Obj4E3F3C *GlyphText_Destroy(Obj4E3F3C *, s32);

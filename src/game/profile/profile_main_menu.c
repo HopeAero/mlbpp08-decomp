@@ -1,5 +1,12 @@
 /* Functions from 0x00515A6C to 0x0051891C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Obj516AAC { virtual ~Obj516AAC(); };
@@ -37,8 +44,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void ListCursor_MoveLeft(void *);
 extern "C" void ListCursor_MoveRight(void *);
 #pragma cplusplus reset
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 void HelpBox_SetText(void *, s32);
 extern void *ProfileCardList_DestroyLink(void *, int);
@@ -46,7 +51,6 @@ extern s32 ProfileCardList_CountLinks(void *);
 extern void ScrollBar_SetPosition(void *, int, int);
 extern void ProfileMainMenu_PlaceCursor(void *);
 extern int ProfileMainMenu_GetTab(void *);
-extern void *Picture_Create(void *);
 typedef struct { s32 v[4]; } Rod16_517CC0;
 #pragma cplusplus on
 struct fn_1_516980_cls {
@@ -106,7 +110,6 @@ struct fn_1_5184C0_obj {
 #pragma cplusplus reset
 extern void ListCursor_Create(void *);
 extern void ListCursor_Destroy(void *, s32);
-extern void Task_Start(void *, void *, s32);
 extern void *memset(void *, int, unsigned long);
 extern void ProfileCardList_FreeLink(void *);
 extern unsigned char lbl_1_data_144580[24];
@@ -115,8 +118,6 @@ void ProfileCardList_InitLink(void *);
 extern u8 lbl_1_data_144550[32];
 void *ProfileCardList_Create(void *);
 void *ProfileCardList_CreateItems(void *);
-extern void Picture_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern void* gMatchSeasonTotals[];
 void QuickTurnMenu_SetButtonFocus(void *, s32);
 void ListCursor_SetIndex(void *, s32);
@@ -136,10 +137,6 @@ s32 SeasonOwnPartPanel_IsUnchanged(void *);
 #pragma cplusplus on
 extern "C" void HelpBox_SetLines(void *, s32);
 extern "C" void *HelpBox_New(void *, s32, s32);
-extern "C" void *SurfBuilder_Build();
-extern "C" void Picture_SetData();
-extern "C" void SurfBuilder_AddFromFile();
-extern "C" void *SurfBuilder_Create();
 extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(f32 *v) {
     v[0] = v[1] = v[2] = 0.0f;
@@ -185,8 +182,6 @@ void DaySimulator_ResetMatch(void) {
     *((u8*)gMatch + 0x84) = 0;
 }
 
-extern void Memory_Free(void*);
-extern void *Heap_Alloc(void *, s32, s32);
 extern u8 gMem1Heap[32];
 s32 Match_AllocateSeasonTotals(void) {
     if (gMatchSeasonTotals[0] != 0) {
@@ -214,7 +209,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *ProfileMainTab_Create(void *, int);
 void *ProfileMainTab_Destroy(void *, int);
 extern u8 lbl_1_data_144470[224];
-extern void *Memory_NewInHeap(s32, s32);
 void *ProfileMainMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
     *(void **)arg0 = lbl_1_data_144470;
@@ -369,7 +363,6 @@ extern "C" void ProfileCardList_SetPlace(s32 *, s32 *);
 extern "C" void ProfileCardList_GetEnd(void *, void *);
 extern "C" int ProfileCardList_AreDifferent(void *, void *);
 extern "C" void ProfileCardList_ClearLinks(void *);
-extern "C" void Screen_DetachNode(void *);
 extern "C" void *ProfileCardList_GetEntry(void *);
 extern "C" void ProfileCardList_MoveNext(void *, void *, int);
 extern "C" void ProfileCardList_Clear(s32 arg0) {
@@ -993,12 +986,6 @@ void ProfileMainMenu_RefreshHelpBar(void *arg0) {
 
 #pragma cplusplus reset
 void *Screen_GetLayer(void *, s32);
-void Screen_AttachNode();
-void *SurfBuilder_Create();
-void SurfBuilder_AddFromFile();
-void SurfBuilder_AddGroup();
-void *SurfBuilder_Build();
-void Picture_SetData();
 #pragma use_lmw_stmw on
 typedef struct Table517D98_1 { s32 v[4][4]; } Table517D98_1;
 __declspec(section ".rodata") static Table517D98_1 lbl_1_rodata_35F68 = { {{0x400015E0, 0x400012C8, 0x400848FC, 0x40084A4C},

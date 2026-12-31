@@ -1,5 +1,10 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
@@ -59,7 +64,6 @@ public:
 extern void Pane_Draw(void *);
 extern void *lbl_1_data_190C8[];
 extern void *Picture_Create(void *);
-extern void Screen_AttachNode(void *, s32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 unk30; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -185,7 +189,6 @@ static inline void S115E10_call(S115E10 *p) {
 }
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 #pragma cplusplus on
 class VObjFDA2C { public: virtual void vf08(s32); };
 class VObj10D868 { public: virtual ~VObj10D868(); };
@@ -240,8 +243,6 @@ struct SeqVecRef {
 };
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern void* Memory_New(u32);
-extern void *Memory_NewInHeap(s32, s32);
 extern void *lbl_1_data_19518[];
 extern u32 lbl_1_data_191F8[];
 extern void *FileData_LoadTexture(s32, s32);
@@ -263,7 +264,6 @@ extern void* Lineup_GetPlayer(u8, s16);
 extern s32 Match_GetUniformKind(s32);
 extern void fn_1_77A10(void*, u8);
 extern void Picture_Destroy(void*, int);
-extern void* Task_Start(void*, void*, s32);
 extern void Picture_SetAutoPos(void*, s32);
 extern void Picture_SetData(void*, s32);
 extern void Picture_Load(void*, s32, s32);
@@ -298,7 +298,7 @@ extern "C" void *PlayerRow_New(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         *(s32 *)((u8 *)p + 0x1F0) = 0;
         *(s32 *)((u8 *)p + 0x1F4) = 0;
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     p->vf40(arg1, arg2, arg3);
     return p;
 }
@@ -350,7 +350,6 @@ public:
     virtual void v10(s32);
 };
 extern "C" {
-void Screen_AttachNode(void *, s32);
 s32 PlayerPlate_GetWidth(void *);
 void *PlayerPlate_New(void *, s32);
 void *FormIcon_New(void *, s32);
@@ -370,13 +369,13 @@ void PlayerRow_Build(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Pane_SetX(*(void **)(arg0 + 0xe0), x);
     Pane_SetY(*(void **)(arg0 + 0xe0), 0.0f);
     if (arg2 == 1) {
-        Screen_AttachNode(arg0 + 0xf0, (s32)arg0);
+        Screen_AttachNode(arg0 + 0xf0, (void *)arg0);
         ((void (*)(void *, s32))Pane_SetRoot)(arg0 + 0xf0, 0);
         Pane_SetX(arg0 + 0xf0, -57.0f);
         Pane_SetY(arg0 + 0xf0, 3.0f);
         ((VFCBD8 *)(arg0 + 0xf0))->v10(1);
     } else if (arg2 == 3) {
-        Screen_AttachNode(arg0 + 0xf0, (s32)arg0);
+        Screen_AttachNode(arg0 + 0xf0, (void *)arg0);
         ((void (*)(void *, s32))Pane_SetRoot)(arg0 + 0xf0, 0);
         Pane_SetX(arg0 + 0xf0, 119.0f);
         Pane_SetY(arg0 + 0xf0, 1.0f);
@@ -775,7 +774,7 @@ void *StadiumPreview_New(void *arg0, s32 arg1, s32 arg2) {
     if (p == NULL) {
         return NULL;
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     tbl = (s32 *)lbl_1_data_191F8;
     res = tbl[M2C_FIELD(p, s32 *, 0xDC) * 5];
     if (M2C_FIELD(p, s32 *, 0xE0) == 0) {
@@ -787,7 +786,7 @@ void *StadiumPreview_New(void *arg0, s32 arg1, s32 arg2) {
     }
     M2C_FIELD(p, void **, 0xEC) = Surf_Create(1, p + 0xE4, 1, p + 0xE8, 1);
     Surf_SetQuadArea(M2C_FIELD(p, void **, 0xEC), 0, 0, 0, 0, 0, 0x100, 0x100, 0);
-    Screen_AttachNode(p + 0xF0, (s32)p);
+    Screen_AttachNode(p + 0xF0, (void *)p);
     ((s32 (*)(void *, int))Pane_SetRoot)(p + 0xF0, 0);
     Picture_SetData(p + 0xF0, M2C_FIELD(p, s32 *, 0xEC) + 0x1C);
     return p;
@@ -1022,12 +1021,8 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_ED58[14] = {
     0.0f, -57.0f, 3.0f, 119.0f, 1.0f, -22.0f, 76.0f, -3.0f, -53.0f, 1.0f, 104.0f, 98.0f, -3.0f, 123.0f
 };

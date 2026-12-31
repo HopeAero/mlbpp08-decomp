@@ -1,14 +1,21 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
 
-extern void Picture_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void MenuScreen_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 void VoiceMenu_RestorePhrases(void);
 extern void VoicePlayerMenu_RefreshCursor(void *);
 extern void VoicePlayerMenu_BuildPanels(void *);
@@ -20,8 +27,6 @@ extern s16 Voice_GetLetterStart();
 extern void *VoiceMenu_GetHelpText(s32 arg0);
 extern void *VoiceSearchMenu_New(void *arg0, s32 arg1, s32 arg2);
 extern void *Screen_GetLayer(void *, s32);
-extern void Screen_AttachNode(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 extern void fn_1_17308(void *);
 extern void Screen_SetState(void *, s32);
 extern u8 *gAtBat;
@@ -32,14 +37,11 @@ __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
 }
 extern u8 *gMatch;
 
-extern void *Memory_New(u32);
 extern u32 Voice_CountPlayerNames(void);
-extern void Picture_Create(void *);
 extern void MenuScreen_Create(void *);
 extern void ListCursor_Create(void *);
 void VoiceMenu_LowerPhrases(void);
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
 struct P25E {
     char pad0[0x38];
@@ -49,24 +51,16 @@ struct P25E {
 };
 typedef void (P25E::*P25EFn)(int);
 
-extern "C" void UpdateTask_Create(void *);
-extern "C" void *Task_Start(void *, void *, int);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma cplusplus reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 s32 Sound_CheckPlaying(void *, s32);
 void Sound_PlayEffect_8002047C(void *, s32);
 s32 VoicePreview_GetSound();
 extern s32 gVoiceMenuCount[2];
-
-extern void UpdateTask_Destroy(void *, int);
-extern void UpdateTask_OnMessage(void *, void *);
 
 #pragma cplusplus on
 
@@ -128,11 +122,6 @@ static inline s32 SelectedVariant(void) {
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-extern "C" void Node_SetAlpha(void *, f32);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" {
@@ -246,8 +235,6 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 
 #pragma pop
 
-extern void *Task_Start(void *, void *, int);
-
 #pragma global_optimizer off
 
 #pragma global_optimizer reset
@@ -263,13 +250,8 @@ extern void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern void Screen_AddHelpLabel(void *, s32, s32, s32);
 extern void Screen_Update(void *);
 
-void *Memory_New(u32);
-void *Task_Start(void *, void *, int);
-
 extern void __construct_array(void *, void *, void *, s32, s32);
 void *VoicePreview_Create(void *arg0);
-
-extern void Memory_Delete(void *);
 
 extern void MenuScreen_Init();
 #pragma cplusplus on
@@ -446,14 +428,10 @@ extern "C" {
 void Math_ClearVec4(void *); void Layout_LoadPoint(void *, s32, s32); void *Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(void *, s32);  
 void Panel_SetPalette(void *, s32); void Screen_AddPictureGroup(void *, s32, s32, s32); void Screen_AddTitle(void *, s32, s32);
-void Screen_AddPicture(void *, s32, s32, s32); void Screen_AttachNode(void *, void *); void Picture_Load(void *, s32, s32);
+void Screen_AddPicture(void *, s32, s32, s32);  
 void *Label_Add(void *, void *, void *); 
 void *CursorFrame_New(void *, s32); 
 extern const s32 lbl_1_rodata_14CE8;
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
 void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetLines(void *, s32);
 s32 Voice_GetNameList(s32);
@@ -471,7 +449,6 @@ extern s32 Voice_GetPlayerNameKey(void*);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 void VoiceMenu_LowerPhrases(void);
-void *Task_Start(void *, void *, int);
 
 void VoiceMenu_OpenWithDefault(void *, s32, s32);
 s32 VoiceMenu_GetVoice(void *);
@@ -491,7 +468,6 @@ struct O275804 {
 };
 extern "C" {
 void Layout_LoadPoint(void *, s32, s32); 
-void Screen_AttachNode(void *, void *); 
 void *Label_Add(void *, void *, void *); 
 void *VoiceMenu_GetHelpText(s32); 
 void VoiceMenu_New(void *, void *);
@@ -502,8 +478,6 @@ void VoiceMenu_New(void *, void *);
 #pragma cplusplus reset
 #pragma legacy_struct_alignment reset
 #pragma fp_contract reset
-
-extern void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus on
 extern "C" {
@@ -1086,7 +1060,6 @@ void VoiceMenu_RunStep(void * self_) {
     u8 VoiceSearchMenu_WasChosen(void *arg0);
     u8 VoiceLetterMenu_WasChosen(void *arg0);
     s32 VoicePlayerMenu_GetResult(void *arg0);
-    void Task_Kill(void*);
     u8 * self = (u8 *)self_;
     s32 s = *(s32 *)(self + 0x38);
     s32 r;
@@ -1416,7 +1389,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_22170[2] = { 0, 1 };
 const s32 lbl_1_rodata_22178[2] = { 2, 0 };
 s32 lbl_1_data_65D88 = 0x40006f3c;

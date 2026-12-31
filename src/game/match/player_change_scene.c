@@ -1,5 +1,8 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -63,7 +66,6 @@ extern void Fade_CoverWith(s32, s32, s32, s32);
 extern void *Scene_GetCamera(void *, s32);
 extern void *Stadium_Get(void);
 extern void CameraDirector_UseCamera(void *, void *);
-extern void Memory_Delete(void *);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -138,10 +140,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -431,10 +429,8 @@ typedef struct Match_2ADBE4 {
 #define MATCH_2ADBE4 ((Match_2ADBE4 *)gMatch)
 
 extern "C" {
-extern void *Memory_New(u32);
 extern void *ModelNode_Init(void *);
 extern void Node_SetColor(void *, void *);
-extern void Node_SetAlpha(void *, f32);
 extern int fn_1_2AA894(void *);
 extern void fn_1_2AACAC(void *, u8);
 extern void fn_1_2AACB4(void *, Vec4_2ADBE4);
@@ -1367,7 +1363,6 @@ void *PlayerChangeScene_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 #pragma dont_inline reset
-extern void *Memory_New(u32);
 
 const f32 lbl_1_rodata_23CCC[3] = { 0.6f, 0.6f, 0.87f };
 u8 lbl_1_bss_EB05;

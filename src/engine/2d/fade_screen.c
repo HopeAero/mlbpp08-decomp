@@ -1,17 +1,16 @@
 /* Functions from 0x80013324 to 0x800155DC, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void Node_Destroy(void*, s32);
-extern void Memory_Delete(void*);
 
 void EffectNode_SetEffect(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x40) = arg1;
 }
 
 extern void *lbl_801466E0[];
-void Node_Init(void *);
-void Node_SetDrawPass(void *, s32);
 void Node_InsertAt(void *, s32, s32);
 void Node_Detach(void *);
 void *EffectNode_Init(void *arg0) {
@@ -40,11 +39,9 @@ typedef struct SprdHeader {
 
 SprdHeader gFadeScreenSprd;
 extern void *memset(void *, int, unsigned long);
-void *Memory_New(u32);
 void *FadeScreen_Init(void *);
 void Sprite_SetImage(void *, void *);
 void Node_SetColor(void *, void *);
-void *Task_Start(void *, void *, s32);
 #pragma cplusplus on
 struct Sprite80013418 {
     virtual void vf08();
@@ -283,19 +280,13 @@ extern "C" void FadeScreen_Update(u8 *self) {
 #pragma cplusplus reset
 #pragma pop
 
-extern void Node_Destroy(void*, s32);
-extern void Memory_Delete(void*);
 
 extern void Node_EndDraw(void);
 extern void Node_ClearChanged(void);
 extern void Node_UpdateMatrix(void);
 extern void Node_Insert(void);
-extern void Node_QueryType(void);
-extern void Node_SetVisible(void);
 extern void Node_Update(void);
-extern void Node_DrawEntry(void);
 extern void Node_Draw(void);
-extern void Node_DrawChildren(void);
 extern void UpdateTask_TryCast(void);
 void *lbl_801466E0[14] = {
     0, 0, (void *)EffectNode_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Node_Draw, (void *)Node_Update,

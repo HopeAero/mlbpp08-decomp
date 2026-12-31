@@ -1,5 +1,10 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
@@ -13,8 +18,6 @@ int ListCursorHolder_Access(int *);
 unsigned int SeasonHelpWindow_IsVisible(char *arg0);
 extern void *Picture_AddFromFile(void *, s32, u32, u32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16S;
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 /* list screen refreshed by TradeReportList_DrawVisibleRows: eleven visible rows over up to 30 entries */
@@ -74,7 +77,6 @@ extern void HelpText_GetTitle(void *, s32);
 extern void SeasonHelpWindow_Build(void *, void *);
 s32 SeasonHelpWindow_GetPage(char *arg0);
 Unk8003E330* HelpTextWindow_Create(Unk8003E330* arg0);
-extern void Memory_Delete(void *);
 
 extern void *lbl_1_data_14FC08[];
 extern void *SeasonHelpWindow_Create(void*);
@@ -83,7 +85,6 @@ void ButtonBarHolder_Init(int *, int);
 void ListCursorHolder_Init(int *, int);
 extern void *ButtonBarHolder_Destroy(void *, s32);
 extern void *ListCursorHolder_Destroy(void *, s32);
-extern void *UpdateTask_Create(void *);
 extern void NodeHolder_Init(void *, s32);
 extern void fn_1_D87DC(void *, s32);
 extern void PictureHolder_Init(void *, s32);
@@ -91,7 +92,6 @@ extern void PictureHolder_Destroy(void *, s32);
 extern void fn_1_D881C(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
 extern void Memory_DestroyHolder(void *, s32);
-extern void UpdateTask_Destroy(void *, s32);
 
 void WindowHolder_Init(void *, int);
 #pragma cplusplus on
@@ -392,8 +392,6 @@ extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_MoveLeft(void *);
 extern void ListCursor_MoveRight(void *);
 extern s32 ListCursor_GetPreviousIndex(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 void SeasonHelpWindow_Update(u8 *arg0) {
     s32 n;
     s32 m;
@@ -719,8 +717,6 @@ s32 LifeHelpTextWindow_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const struct T5C07A0 slotOrder5C0[2] = { { 0, 1 }, { 1, 15 } };
 void *lbl_1_data_14FBD8[12] = {
     0, 0, (void *)LifeHelpTextWindow_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SeasonHelpWindow_Update, (void *)fn_1_5C0B60,

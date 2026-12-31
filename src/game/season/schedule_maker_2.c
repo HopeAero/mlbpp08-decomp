@@ -1,5 +1,9 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "unk8003E330.h"
 #include "pair.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
@@ -31,7 +35,6 @@ struct V60ABE0B { virtual void vf08(void *, void *); };
 #pragma cplusplus on
 struct V60A970 { virtual void vf08(int); };
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #define OBJ62B680_DEFINED
 #pragma cplusplus reset
@@ -57,15 +60,12 @@ extern void *Season_GetCalendar(void);
 extern int Season_IsRegularSeason(void *);
 extern s32 Season_IsInPeriod(void *, s32, s32);
 extern s32 Season_GetEventDate(void *, s32);
-extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 struct VObj08 {
     virtual void vf08(int);
 };
 #pragma cplusplus reset
 extern void *memset(void *, int, unsigned long);
-extern void *Memory_New(u32);
-extern void UpdateTask_Create(void *);
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern s32 Season_IsEventDay(void *, s32, s32);
 extern void *ModeMatch_Get(void);
@@ -122,7 +122,6 @@ struct VObj606088 {
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus on
-extern "C" void Task_Start(void *, void *, s32);
 struct C5ED744 { void upd(); };
 typedef void (C5ED744::*PM5ED744)();
 #pragma inline_depth(8)
@@ -132,9 +131,6 @@ typedef void (C5ED744::*PM5ED744)();
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -182,9 +178,7 @@ extern s32 Season_GetClubId(void *);
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-extern void *Memory_New(u32);
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -200,9 +194,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern void UpdateTask_Destroy(void *, int);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
 
@@ -240,7 +231,6 @@ extern int Match_IsLifeMode(void);
 
 #pragma dont_inline on
 
-extern void Memory_Delete();
 
 #pragma dont_inline reset
 
@@ -297,9 +287,7 @@ extern u16 PlayerRanking_GetPlayer(void *, s32);
 
 #pragma use_lmw_stmw on
 
-extern void Memory_Delete(void *);
 
-void Memory_Delete(void *);
 
 /* Texture and position ids of StandingsHeading_SetDivision's two pictures: they start their original file's .data. */
 
@@ -310,7 +298,6 @@ void Memory_Delete(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Memory_New(u32);
 
 #pragma function_align 4
 
@@ -386,7 +373,6 @@ extern "C" V3474C_5FC4C8 *Season_GetMode(void);
 #pragma cplusplus reset
 extern s32 Roster_GetSlot(s32, s32);
 extern u16 Roster_GetSlotPlayerId();
-extern void *Memory_NewArray(u32);
 extern void TeamIdList_Destroy(void *, int);
 
 extern void ScheduleGame_Copy(void *, void *);
@@ -409,7 +395,6 @@ extern s32 Random_GetBelowSafe(s32);
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-extern void *Memory_New(u32);
 
 typedef struct Unk5FD28C {
     u32 unk0;
@@ -1586,7 +1571,6 @@ void ScheduleMaker_TakeRivalPair(void * arg0, int unused_, int a2_, int a3_) {
 #pragma peephole off
 /* Sorts the games of each day by hour. */
 extern "C" void ScheduleMaker_SortDays(void *arg0) {
-    extern void *Memory_NewArray(u32);
     extern void *__construct_new_array(void *, void *, void *, u32, u32);
     extern void __destroy_new_array(void *, void *);
     extern void ScheduleGame_Create(void);
@@ -1622,7 +1606,6 @@ extern "C" void ScheduleMaker_SortDays(void *arg0) {
 
 #pragma peephole reset
 #pragma cplusplus reset
-extern void *Memory_NewArrayInHeap(s32, s32);
 extern void GameList_MergeSort(void *, void *, s32, s32, void *);
 /* Sorts a list of games with the comparison given. */
 s32 GameList_Sort(void *arg0, u32 arg1, void *arg2) {
@@ -1948,7 +1931,6 @@ void *SeasonFileLoader_New(void *arg0) {
     return p;
 }
 
-extern void *Engine_GetFiles(void);
 extern void FileLoader_ReleaseList(void *, void *);
 extern s32 FileLoader_AreLoaded(void *, void *);
 #pragma cplusplus on
@@ -2010,7 +1992,6 @@ void *SeasonMatch_Create(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void ModeMatch_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 /* Puts away the part that joins a match with the season. */
 extern "C" void *SeasonMatch_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -2132,8 +2113,6 @@ void *gSeasonFileLoaderSteps[12] = {
     0, (void *)0xffffffff, (void *)SeasonFileLoader_Idle, 0, (void *)0xffffffff, (void *)SeasonFileLoader_RequestFiles, 0, (void *)0xffffffff,
     (void *)SeasonFileLoader_WaitFiles, 0, (void *)0xffffffff, (void *)SeasonFileLoader_ReleaseFiles
 };
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_154D78[8] = {
     0, 0, (void *)SeasonFileLoader_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SeasonFileLoader_Update, (void *)SeasonFileLoader_End, 0
 };

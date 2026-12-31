@@ -1,5 +1,7 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState lbl_1_bss_EAE0;
 #define MS_I (lbl_1_bss_EAE0.i)
@@ -10,8 +12,6 @@ extern MSortState lbl_1_bss_EAE0;
 #define MS_B (lbl_1_bss_EAE0.b)
 extern void *memcpy(void *, const void *, unsigned long);
 extern u8 *gMiniMatch;
-extern void Memory_Free(void *);
-extern void *Heap_Alloc(void *, s32, s32);
 extern u8 gMem1Heap[];
 void *memset(void *, int, unsigned long);
 /* Work area of this module: freed, reallocated and cleared section by section. */
@@ -60,8 +60,6 @@ VObjF *PadManager_GetMergedPad(s32, s32);
 #pragma cplusplus reset
 extern s32 Random_GetRange(s32, s32);
 extern f64 sqrt(f64);
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Task_Start(void *, void *, s32);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -345,7 +343,6 @@ s32 QuickPlay_AllocateMemory(void) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-extern void Memory_Free(void *);
 /* Frees the memory of quick play. */
 void QuickPlay_FreeMemory(void) {
     if (gMiniMatch != 0) {
@@ -1167,9 +1164,7 @@ u16 Save_UnpackFields(u8 *src, u8 *dst, u8 *widths) {
 #pragma use_lmw_stmw on
 /* Sorts a list of things of any size, keeping the order of the equal ones. */
 s32 Memory_Sort(void *arg0, u32 arg1, s32 arg2, void *arg3) {
-    void *Memory_NewArrayInHeap(s32, s32);
     void Memory_MergeSort(void *, void *, s32, s32, s32, void *);
-    void Memory_DeleteArray(void *);
     void *p;
     if (arg1 < 2) {
         return 0;
@@ -1231,9 +1226,7 @@ extern "C" void Memory_MergeSort(void *arg0, void *arg1, s32 lo, s32 hi, s32 siz
 
 #pragma use_lmw_stmw reset
 void *PracticeRulesMenu_New(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     void *PracticeRulesMenu_Create(void *);
-    extern void* Task_Start(void*, void*, s32);
     void *p = Memory_NewInHeap(0x3690, 1);
     if (p != 0) {
         p = PracticeRulesMenu_Create(p);

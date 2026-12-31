@@ -1,29 +1,18 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void UpdateTask_Create(void *);
-extern void Picture_Create(void *);
-
-
-extern void Screen_AttachNode(void *, s32);
-extern void* Memory_New(u32);
 extern void NumberText_SetValue(s32, s32, s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
-extern s16 *Layout_GetPlace(s32, s32);
-
 
 extern void PitchChart_AttachTo(void *, void *);
-#pragma cplusplus on
-extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
-extern void Picture_SetData(void *, void *);
-extern void Node_SetAlphaTree(void *, f32);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
 
 void* Player_GetSeasonStatsById(void);
 extern s32 Match_IsSeasonMode(void);
@@ -181,9 +170,6 @@ void *IntroCard_Create(void *self, void *arg1) {
 class VDBF55C { public: virtual ~VDBF55C(); };
 extern "C" {
 void Fader_Destroy(void *, s32);
-void Picture_Destroy(void *, s32);
-void UpdateTask_Destroy(void *, s32);
-void Memory_Delete(void *);
 extern void *lbl_1_data_10B18[];
 }
 /* Frees the card of the opening. */
@@ -417,12 +403,12 @@ extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void IntroCard_Build(void *arg0) {
     Board_BFB3C *self = (Board_BFB3C *)arg0;
     s16 *place;
-    Screen_AttachNode(self->group, (s32)self->parent);
+    Screen_AttachNode(self->group, (void *)self->parent);
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
         self->pitchingImage = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(self->pitchingImage, 0x78, 0x400D0648);
         SurfBuilder_AddGroup(self->pitchingImage, 0x78, 0x400D0798);
-        Screen_AttachNode(&self->pitching, (s32)self->group);
+        Screen_AttachNode(&self->pitching, (void *)self->group);
         Pane_SetRoot(&self->pitching, 0);
         Picture_SetData(&self->pitching, SurfBuilder_Build(self->pitchingImage, 1));
         place = Layout_GetPlace(0x78, 0x400CFC44);
@@ -468,7 +454,7 @@ extern "C" void IntroCard_Build(void *arg0) {
         self->pitchingImage = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(self->pitchingImage, 0x78, 0x40009064);
         SurfBuilder_AddGroup(self->pitchingImage, 0x78, 0x4000911C);
-        Screen_AttachNode(&self->pitching, (s32)self->group);
+        Screen_AttachNode(&self->pitching, (void *)self->group);
         Pane_SetRoot(&self->pitching, 0);
         Picture_SetData(&self->pitching, SurfBuilder_Build(self->pitchingImage, 1));
         place = Layout_GetPlace(0x78, 0x400CFC50);
@@ -488,7 +474,7 @@ extern "C" void IntroCard_Build(void *arg0) {
     }
     self->pitcherImage = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->pitcherImage, 0x78, 0x400D0EA0);
-    Screen_AttachNode(&self->pitcher, (s32)self->group);
+    Screen_AttachNode(&self->pitcher, (void *)self->group);
     Pane_SetRoot(&self->pitcher, 0);
     Picture_SetData(&self->pitcher, SurfBuilder_Build(self->pitcherImage, 1));
     place = Layout_GetPlace(0x78, 0x400CFC40);
@@ -511,7 +497,7 @@ extern "C" void IntroCard_Build(void *arg0) {
         self->battingImage = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(self->battingImage, 0x78, 0x400D0B48);
         SurfBuilder_AddGroup(self->battingImage, 0x78, 0x400D0C98);
-        Screen_AttachNode(&self->batting, (s32)self->group);
+        Screen_AttachNode(&self->batting, (void *)self->group);
         Pane_SetRoot(&self->batting, 0);
         Picture_SetData(&self->batting, SurfBuilder_Build(self->battingImage, 1));
         place = Layout_GetPlace(0x78, 0x400CFC4C);
@@ -548,7 +534,7 @@ extern "C" void IntroCard_Build(void *arg0) {
         self->battingImage = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(self->battingImage, 0x78, 0x40009434);
         SurfBuilder_AddGroup(self->battingImage, 0x78, 0x400097B8);
-        Screen_AttachNode(&self->batting, (s32)self->group);
+        Screen_AttachNode(&self->batting, (void *)self->group);
         Pane_SetRoot(&self->batting, 0);
         Picture_SetData(&self->batting, SurfBuilder_Build(self->battingImage, 1));
         place = Layout_GetPlace(0x78, 0x400CFC54);
@@ -578,7 +564,7 @@ extern "C" void IntroCard_Build(void *arg0) {
     }
     self->batterImage = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->batterImage, 0x78, 0x400D0EA0);
-    Screen_AttachNode(&self->batter, (s32)self->group);
+    Screen_AttachNode(&self->batter, (void *)self->group);
     Pane_SetRoot(&self->batter, 0);
     Picture_SetData(&self->batter, SurfBuilder_Build(self->batterImage, 1));
     place = Layout_GetPlace(0x78, 0x400CFC48);
@@ -816,8 +802,6 @@ extern "C" void IntroCard_Hide(VC1228 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void * lbl_1_data_10B18[8] = {
     0, 0, (void *)IntroCard_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)IntroCard_Update,
     (void *)fn_1_BFB38, 0

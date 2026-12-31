@@ -1,5 +1,10 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern s32 lbl_1_data_1484E0[2];
 s32 lbl_1_data_1484E8[2];
@@ -28,7 +33,6 @@ extern void NumberText_SetAverage(void *, s32, s32);
 extern void NumberText_SetEra(void *, s32, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 typedef struct { s32 a, b, c; } Words3_5739;
 static inline void cp573174(void *dst, void *src) {
@@ -62,7 +66,6 @@ extern void fn_1_230DD0(void *);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_E4D1C(void *);
-extern void Memory_Delete(void *);
 extern void fn_1_14348(void *);
 extern void ListCursor_Destroy(void *, s32);
 typedef struct Unk55CDA8 {
@@ -105,7 +108,6 @@ public:
     virtual void vf50(s32, s32);
 };
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-extern "C" void Memory_Delete(void *);
 class Unk5608BC {
 public:
     char pad[0x2B9C];
@@ -123,8 +125,6 @@ public:
 extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30] */
 extern const s32 rowCounts563880[];
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void Screen_SetState(void *, s32);
 
 extern void SeasonScreen_Destroy(void *, int);
@@ -235,7 +235,6 @@ extern "C" void ScrollList_ResetToTop(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void Picture_Load(void *, s32, s32);
 static s32 lbl_1_data_1484E0[2] = { 0x4000026C, 0 };
 s32 lbl_1_data_1484E8[2] = { 0x400A19FC, 0x400001FC };
 s32 lbl_1_data_1484F0[2] = { 0x400A2014, 0x40020CA4 };
@@ -529,7 +528,6 @@ extern "C" void SeasonRecordBookMenu_HandleRecordDetails(void *arg0) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Math_ClearVec4(void *);
 extern "C" V_560D1C *ScrollListBase_GetLayerNode(void *, s32);
 extern "C" void SeasonRecordBookMenu_SetStep(void *, s32);
@@ -921,7 +919,6 @@ void CursorFrame_New(void);
 void CursorFrame_SetKind(void);
 void CursorFrame_SetSizeVector(void);
 void NumberText_Create(void);
-void Picture_SetAutoPos(void);
 void Vec_Scale(void);
 void Vec_Add(void);
 void Vec_Subtract(void);
@@ -1127,7 +1124,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 void *lbl_1_data_1487A8[98] = {
     0, 0, (void *)SeasonRecordBookMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)SeasonRecordBookMenu_Release, (void *)SeasonRecordBookMenu_Init,

@@ -1,5 +1,9 @@
 /* Functions from 0x0005EC88 to 0x000622AC of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void *lbl_1_data_68C8[];
 typedef struct L607_Inner { s32 unk_0; u8 pad[8]; u8 unk_C; } L607_Inner;
@@ -14,16 +18,8 @@ typedef struct L62010_Entry {
     s32 unk8;
 } L62010_Entry;
 
-extern void *Memory_NewInHeap(s32, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void *Picture_ResolveData(s32, void *);
-extern void Picture_Destroy(void *, int);
-extern void Memory_Delete(void *);
-extern void *Picture_Create(void *);
-extern void Picture_SetData(void *, void *);
 extern void *lbl_1_data_6784[];
-extern s32 Picture_IsAutoPos(void*);
-extern void Picture_SetAutoPos(void*, s32);
 extern void* Match_GetMenuSide(void);
 extern void* Input_GetSidePort(void*);
 extern void* Input_GetControllerType(void*);
@@ -233,7 +229,6 @@ extern "C" {
 class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
-void Screen_AttachNode(void *, void *);
 void TeamGrid_Show(u8 *arg0);
 void Input_GetButtonPicture(void* arg0, void* arg1);
 #define F(o) (*(f32 *)(tbl + (o)))
@@ -249,7 +244,6 @@ void Input_GetButtonPicture(void* arg0, void* arg1);
 #pragma use_lmw_stmw reset
 
 
-extern void Memory_Delete(void *);
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -450,7 +444,6 @@ extern "C" s32 Pane_Draw(...);
 #pragma scheduling 750
 
 #pragma scheduling reset
-void *Memory_NewInHeap(s32, s32);
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -537,14 +530,11 @@ extern "C" void *ButtonPicture_New(void *arg0) {
 #pragma scheduling reset
 
 extern void *lbl_1_data_6784[];
-extern s32 Picture_IsAutoPos(void*);
-extern void Picture_SetAutoPos(void*, s32);
 extern void* Match_GetMenuSide(void);
 extern void* Input_GetSidePort(void*);
 extern void* Input_GetControllerType(void*);
 void* Input_FindButtonPicture(void*, void*, void*);
 
-extern void Picture_Destroy(void*, int);
 /* Puts away a picture of a button. */
 void* ButtonPicture_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -580,9 +570,6 @@ void Input_GetButtonPicture(void* arg0, void* arg1) {
 }
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 s32 lbl_1_data_65C8[23] = {0x400a83e8,0x400a8430,0x400a8478,0x400a84c0,0x400a82c8,0x400a8310,0x400a82c8,0x400a8310,0x400a86b8,0x400a8700,0x400a82c8,0x400a8310,0x400a8358,0x400a8670,0x400a8598,0x400a85e0,0x400a8628,0x400a8550,0x400a83a0,0x400a8358,0x400a82c8,0x400a8310,0x400a8670};
@@ -1920,7 +1907,6 @@ void *NandJob_Destroy(void *arg0, int arg1) {
 }
 
 int NandJob_CreateHandler(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     void *FileSaveHandler_Create(void *);
     if (M2C_FIELD(arg0, void **, 4) == 0) {
         void *p = Memory_NewInHeap(0x18, 1);
@@ -1985,7 +1971,6 @@ void* RemoteJob_Destroy(void* arg0, int arg1) {
 }
 
 int RemoteJob_CreateHandler(void *arg0) {
-    void *Memory_NewInHeap(s32, s32);
     void *RemoteSaveHandler_Create(void *);
     if (M2C_FIELD(arg0, void **, 4) == 0) {
         void *p = Memory_NewInHeap(0x18, 1);
@@ -2099,14 +2084,9 @@ extern "C" void WriteStep_WriteHeader(L62128_Obj *arg0) {
 }
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
-extern "C" void Picture_Draw(void);
 void *lbl_1_data_6784[15] = {
     0, 0, (void *)ButtonPicture_Destroy, (void *)Picture_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

@@ -1,10 +1,10 @@
 /* Functions from 0x0017B1A0 to 0x00181CE0 of ovl_main: the players around the plate (batter, pitcher, catcher and umpire),
    what each one does every frame, their hands and the catcher's glove. The constants follow the order of this file. */
 #include "common.h"
+#include "engine/memory.h"
 
 extern s32 PitcherAnim_Start(void *, s32);
 extern void PitcherAnim_Update(void *);
-extern void Memory_Delete();
 extern u8 *gMatch;
 extern void *MotionFiles_Get(void);
 extern void *MotionFiles_GetPitchingForm(void *, s32);

@@ -1,5 +1,7 @@
 /* Functions from 0x000F6750 to 0x000F97C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
 #include "engine/2d/pane.h"
 
 extern void Memory_Delete();
@@ -740,7 +742,6 @@ u8 *LineupBackup_GetEntry(u8 *arg0, s32 arg1) {
     return arg0 + arg1 * 6;
 }
 
-extern void Task_Start(void *, void *, s32);
 extern void *PitcherMenu_Create(void *);
 u8 *LineupBackup_GetEntry(u8 *arg0, s32 arg1);
 u8 *LineupBackup_GetGroups(u8 *arg0);
@@ -803,7 +804,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_EC1C[1] = { 20 };
 void *lbl_1_data_18C48[58] = {
     0, 0, (void *)LineupMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

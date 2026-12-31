@@ -1,5 +1,8 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "FCE6CWidget.h"
 #pragma cplusplus on
 struct VDelObj75CB {
@@ -82,11 +85,8 @@ extern void *RenderState_Create(void);
 extern void RenderState_SetLighting(void *, int);
 extern void *ModelNode_Init(void *);
 extern void ModelNode_SetRenderState(void *, void *);
-extern void *Memory_New(u32);
 
-extern void Memory_Delete(void *);
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 
@@ -308,7 +308,7 @@ typedef struct A7541D4 { u8 b[0x18]; } A7541D4;
 typedef struct O7541D4 { u8 b[0x40]; } O7541D4;
 typedef struct S7541D4 { void *m[6]; u8 p0[8]; O7541D4 obj[6]; A7541D4 anm[6]; D7541D4 desc[6]; } S7541D4;
 extern "C" {
-void *Memory_New(u32); void Screen_AttachNode(void *, void *); void *FileData_LoadModel(s32, s32); void ModelNode_SetModel(void *, void *);
+  void *FileData_LoadModel(s32, s32); void ModelNode_SetModel(void *, void *);
 void ModelNode_SetRenderState(void *, void *); void ModelNode_SetTextureSet(void *, void *); void RenderState_SetLighting(void *, int); void RenderState_SetBlend(void *, int);
 void RenderState_SetBlendMode(void *, int); void RenderState_SetAlphaTest(void *, int); void RenderState_SetAlphaCompare(void *, int); void RenderState_SetAlphaReference(void *, f32);
 void *FileData_LoadTexture(s32, s32); void *FileData_LoadPalette(s32, s32); void TextureReplace_SetTarget(void *, void *); void TextureReplace_SetSource(void *, void *);
@@ -896,8 +896,6 @@ struct Model755400 {
     Shade755400 *shade;
     u8 alive;
 };
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void *Memory_New(u32);
 extern "C" void *ModelNode_Init(void *);
 extern "C" void *FileData_LoadModel(s32, s32);
 extern "C" void ModelNode_SetModel(void *, void *);
@@ -922,10 +920,7 @@ extern "C" void fn_1_114574(void);
 extern "C" void fn_1_114578(void);
 extern "C" void fn_1_11457C(void);
 extern "C" void fn_1_DD6A4(void);
-extern "C" void Node_QueryType(void);
 extern "C" void Node_Update(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 const f32 lbl_1_rodata_48260[2] = { 0.5f, 0.0f };
 const f32 lbl_1_rodata_48268[2] = { 1.0f, 0.0f };
 

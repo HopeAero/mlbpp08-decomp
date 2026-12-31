@@ -1,5 +1,7 @@
 /* Functions from 0x8001D980 to 0x8001F670, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 
 #pragma cplusplus on
 class Unk8001CA24Ref {
@@ -148,7 +150,6 @@ extern void *lbl_80146A88[];
 extern s32 gPictureCount;
 void Pane_Create(void *);
 void Pane_Destroy(void *, int);
-void Memory_Delete(void *);
 int Pane_TryCast(int, void *, int *);
 #pragma use_lmw_stmw on
 void *Picture_ResolveData(s32 arg0, s32 arg1) {
@@ -197,13 +198,13 @@ void *Picture_ResolvePalettes(s32 arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 
 /* Gives a place written in a file of a screen. */
-void Layout_GetPlace(s32 arg0, s32 arg1) {
-    FileData_GetAddress(arg0, arg1);
+s16 *Layout_GetPlace(s32 arg0, s32 arg1) {
+    return (s16 *)FileData_GetAddress(arg0, arg1);
 }
 
 /* Like Layout_GetPlace; the caller reads x, y, width and height. */
-void Layout_GetArea(s32 arg0, s32 arg1) {
-    FileData_GetAddress(arg0, arg1);
+s16 *Layout_GetArea(s32 arg0, s32 arg1) {
+    return (s16 *)FileData_GetAddress(arg0, arg1);
 }
 #pragma push
 #pragma use_lmw_stmw on
@@ -970,9 +971,6 @@ void Picture_Draw(void *self)
 }
 
 extern void Node_Insert(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

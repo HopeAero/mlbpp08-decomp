@@ -1,5 +1,10 @@
 /* Functions from 0x0022CF0C to 0x002316B8 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
@@ -82,8 +87,6 @@ public:
 };
 #pragma cplusplus reset
 extern s32 fn_1_B84E0(void *);
-extern void UpdateTask_OnMessage(void *, void *);
-extern void Screen_DetachNode(void *);
 extern void ScreenBase_Release(void *);
 extern void ScreenBase_Init(void);
 extern void Screen_SetState(void *, s32);
@@ -123,17 +126,6 @@ int fn_1_230680(int *);
 void* Scene_GetManager(void);
 extern void Scene_AreFilesLoaded(void*);
 extern void NumberText_ClearBox(void *);
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" int Memory_NewInHeap(s32, s32);
-extern "C" void Screen_AttachNode(void *, void *);
-
-
-#pragma cplusplus reset
-
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -167,7 +159,6 @@ extern void Memory_Delete(void*);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-int Memory_NewInHeap(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -217,8 +208,6 @@ extern "C" void Screen_AddPicture(void *, s32, s32, s32);
 
 #pragma use_lmw_stmw on
 
-extern "C" void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
-extern "C" void Picture_SetData(void *, void *);
 #pragma fp_contract off
 #pragma fp_contract reset
 
@@ -256,9 +245,6 @@ extern "C" void Picture_SetData(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void Picture_Destroy(void *, s32);
-void Picture_Create(void *);
 
 extern void Screen_AreFilesReady(void);
 extern void Screen_Build(u8 *arg0);
@@ -308,7 +294,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 
 static const PanelSlot1B748 s_1B748[14] = {
     { 2, 4 }, { 1, 4 }, { 0, 3 }, { 0, 2 }, { 0, 1 }, { 0, 0 }, { 0, 1 },
@@ -825,9 +810,6 @@ extern s32 Screen_RunLeave();
 extern void *Screen_GetPictureList(void *, s32);
 extern void SurfBuilder_AddSurf(void *, s32);
 extern void SurfBuilder_AddSurfAt(void *, s32, s16, s16);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 /* One frame of a screen going out of view without being closed. */
 void Screen_UpdateHide(void *arg0) {
     if (Screen_RunLeave(arg0) != 0) {
@@ -849,7 +831,6 @@ void Screen_AddPictureGroupAt(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg
     SurfBuilder_AddGroupAt(Screen_GetPictureList(arg0, arg3), arg1, arg2, (s16)farg0, (s16)farg1);
 }
 
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
 /* Adds one fixed picture to a layer of the screen. */
 void Screen_AddPicture(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SurfBuilder_AddFromFile(Screen_GetPictureList(arg0, arg3), arg1, arg2);
@@ -865,8 +846,6 @@ void Screen_AddLoadedPictureAt(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 fa
     SurfBuilder_AddSurfAt(Screen_GetPictureList(arg0, arg2), arg1, (s16)farg0, (s16)farg1);
 }
 
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-extern void *SurfBuilder_Create(s32);
 /* Adds one fixed picture to a layer of the screen at a given place. */
 void Screen_AddPictureAt(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
     SurfBuilder_AddFromFileAt(Screen_GetPictureList(arg0, arg3), arg1, arg2, (s16)farg0, (s16)farg1);
@@ -880,8 +859,6 @@ void *Screen_GetPictureList(void *arg0, s32 arg1) {
     return M2C_FIELD((u8 *)arg0 + arg1 * 4, void **, 0x28F0);
 }
 
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 /* Joins the fixed pictures of each layer of a screen in one drawing. */
 extern "C" void Screen_CompilePictures(void *arg0) {

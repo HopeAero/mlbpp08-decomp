@@ -1,5 +1,7 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern s32 SurfBuilder_Clear();
@@ -24,7 +26,6 @@ extern u8 Player_GetControl(void *);
 extern u8 Player_GetStamina(void *);
 extern u8 Player_GetPitchLevel(void *, int);
 extern void FormIcon_SetPicture(void *, s32);
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_53358[];
 extern void Player_Copy(void *);
 extern u8 *Text_GetLanguage(void);
@@ -51,7 +52,6 @@ extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(s32, s32);
 
 #include "item_data.h"
-extern void Memory_DeleteArray(void *);
 extern void *Player_GetSavedName(void *);
 extern void SuccessMateRow_DrawAbilities(u8 *arg0, s32 arg1);
 extern void SuccessMateRow_DrawBatting(void *, s32);
@@ -66,7 +66,6 @@ extern void Player_SetSavedName(void *, void *);
 extern s32 Player_GetAbilityLevel(void *, s32);
 extern u16 SuccessMate_GetCharacter(u8 *arg0);
 extern u8 SuccessMate_GetCondition(u8 *arg0);
-extern void *Memory_NewArray(s32);
 extern void *AbilityPlate_New(void *);
 extern void *PositionBadge_New(void *);
 extern void FormIcon_SetPlaying(void *, s32);
@@ -146,7 +145,6 @@ extern void PositionBadge_SetPosition(void *, u8);
 extern u32 SuccessMate_IsUsed(void *);
 extern u8 Player_GetMainPosition(void *);
 extern u8 Player_GetBattingSide(void *);
-extern void *Memory_New(s32);
 
 static u8 s_217968_0[0x1C];
 static u8 s_217968_1[0x1C];
@@ -814,9 +812,6 @@ extern "C" void SuccessMateRow_DrawAbilities(u8 *arg0, s32 arg1) {
 extern void SuccessMateRow_Build(void *);
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

@@ -1,5 +1,10 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 s32 teamPlaces19B1EC[2][2] = { { 0x4000B7D0, 0x4000B7D4 }, { 0x4000A020, 0x4000A024 } };
 s32 inningPlaces19B1EC[2][4] = { { 0x4000B7F8, 0x4000B7FC, 0x4000B800, 0x4000B804 }, { 0x4000A048, 0x4000A04C, 0x4000A050, 0x4000A054 } };
@@ -9,7 +14,6 @@ extern void NumberText_AddSymbol(void *arg0, s32 arg1);
 
 extern u8 *gMatch;
 
-extern void Memory_Delete(void);
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
 f32 Commentary_GetBallHeight(void);
 
@@ -17,7 +21,6 @@ f32 Commentary_GetBallHeight(void);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void);
 
 #pragma dont_inline on
 
@@ -332,7 +335,6 @@ struct Board_19B1EC {
 struct Pos_19B1EC { s16 x, y; };
 extern "C" {
 extern void *lbl_1_data_3F0B8[];
-void Picture_Create(void *);
 void LineScore_Build(Board_19B1EC *);
 void LineScore_Refresh(Board_19B1EC *);
 }
@@ -379,8 +381,6 @@ extern "C" Board_19B1EC *LineScore_Create(Board_19B1EC *self, s32 mode, s32 turn
 
 extern "C" void *LineScore_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_3F0B8[];
-    extern void Picture_Destroy(void *, s32);
-    extern void Memory_Delete(void *);
     Ob19B398x *self = (Ob19B398x *)arg0;
     s32 off;
     Ob19B398x * slot;
@@ -452,12 +452,6 @@ extern "C" void *LineScore_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-void Screen_AttachNode(void *, void *);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
-s16 *Layout_GetPlace(s32, s32);
 void *TeamLogo_CreateOtherIn(void *);
 void *TeamLogo_CreateIn(void *);
 void TeamLogo_SetKind(void *, s32);
@@ -888,18 +882,12 @@ void LineScore_TurnPage(u8 *arg0) {
     }
 }
 
-extern void Picture_Destroy();
-extern void Picture_Create();
-extern void Memory_Delete();
 
 s32 LineScore_HasTwoPages(void) {
     return gMatch[0] > 10;
 }
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

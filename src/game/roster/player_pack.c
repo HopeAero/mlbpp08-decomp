@@ -1,5 +1,11 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 
@@ -144,7 +150,6 @@ public:
 #pragma cplusplus reset
 static s32 lbl_1_data_724E0[2];
 static s32 lbl_1_data_724E8[4][4];
-extern s32 Picture_Load(void *, s32, s32);
 extern s32 CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern u8 Match_GetBattingPlayer(void);
 extern u8 fn_1_18A72C(void);
@@ -152,13 +157,11 @@ extern u8 **lbl_1_bss_12068;
 extern u8 *gAtBat;
 extern s32 MatchLoad_Get();
 extern u8 *gGameState;
-extern s32 Engine_GetPad(void);
 #pragma cplusplus on
 extern "C" {
 }
 #pragma cplusplus reset
 s32 Player_GetNightGameTrait();
-extern void *Engine_GetSound(void);
 extern void *CommentaryTask_Get(void);
 
 typedef struct Bits4C { u32 pad0 : 16; u32 lo3 : 3; u32 mid6 : 6; u32 rest : 7; } Bits4C;
@@ -196,8 +199,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
 }
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 void Player_HasPullHitterTrait(void *arg0, void *arg1);
 void Player_HasBarehandTrait(void *arg0, void *arg1);
@@ -216,7 +217,6 @@ void Player_HasPivotManTrait(void *arg0, void *arg1);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -248,16 +248,6 @@ void Player_HasPivotManTrait(void *arg0, void *arg1);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
-
-#pragma cplusplus reset
 
 s8 Player_GetInjuryTrait(void *arg0);
 s8 Player_GetClutchTrait(void *arg0);
@@ -486,13 +476,7 @@ u8 Player_GetBattingSide(void *);
 
 #pragma cplusplus on
 extern "C" void *Screen_CreatePanel(void *, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *CursorFrame_New(void *, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
-extern "C" void Picture_SetAutoPos(void *, s32);
 
 #pragma cplusplus reset
 
@@ -528,8 +512,6 @@ typedef struct Bits2A8078 {
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma dont_inline on
 
@@ -596,7 +578,6 @@ static inline Del28276C **cell2B00(s32 screen, s32 rowOff, s32 columnOff) {
 extern "C" void ControlPanel_ShowLayout(u8 *, s32);
 extern "C" void fn_1_2B457C(void *, s32);
 extern "C" void ControlPanel_ShowRumble(u8 *, s32);
-extern "C" s32 Picture_Load(void *, s32, s32);
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
@@ -711,20 +692,10 @@ static s32 extra_2B[4] = {0x0, 0x40055820, 0x0, 0x400018fc};
 #pragma explicit_zero_data reset
 
 void *Screen_CreatePanel(void *, s32);
-void Screen_AttachNode(void *, void *);
 void *Screen_CreateButtonIcon(void *, s32);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_SetKind(void *, s32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Node_SetAlpha(void *, f32);
-s16 *Layout_GetPlace(s32, s32);
-void Picture_SetAutoPos(void *, s32);
-s32 Picture_Load(void *, s32, s32);
 s32 PadManager_IsMotorEnabled(void);
-void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
 struct Screen2B3758 {
@@ -3908,9 +3879,6 @@ s32 fn_1_2B90E0(int arg0) {
 
 extern void Screen_AttachNodeAt(void);
 extern void ControllerNotice_Destroy(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

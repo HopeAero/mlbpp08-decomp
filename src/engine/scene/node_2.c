@@ -1,8 +1,8 @@
 /* Functions from 0x800123B0 to 0x80012488. */
 #include "common.h"
+#include "engine/memory.h"
 
 void *ScreenEffect_Destroy(void *, int);
-void Memory_Delete(void *);
 
 
 void **ScreenEffect_Init(void **arg0);

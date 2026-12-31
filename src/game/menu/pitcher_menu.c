@@ -1,20 +1,22 @@
 /* Functions from 0x000F6750 to 0x000F97C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
 struct VDelF7B88 { virtual void vf08(int); };
 #pragma cplusplus reset
-extern void Memory_Delete();
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void PlayerNumberList_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void Slide_Destroy(void *, s32);
 extern void RowNodeList_Destroy(void *, s32);
-extern void Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_18D44[];
-extern void Picture_Create(void *, s32);
 extern void RowNodeList_Create(void *);
 extern void PitcherPick_Init(void *);
 extern void Slide_Create(void *);
@@ -632,7 +634,6 @@ extern "C" void *PlayerRow_New(void *, void *, s32, s32);
 extern "C" void PlayerRow_SetRolePictureFromFile(void *, s32, s32);
 extern "C" s16 PlayerPlate_GetHeight();
 extern "C" void *LineupMenu_GetButtonPicture(s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" u8 PitcherMenu_IsMinorsEnabled(u8 *arg0);
 extern "C" u8 *PitcherMenu_GetOptionFlags(u8 *arg0);
@@ -687,7 +688,6 @@ extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_F68F0(void);
-extern "C" void UpdateTask_TryCast(void);
 
 /* Creates the starting pitcher row and 40 reusable bullpen list rows. */
 extern "C" void PitcherMenu_BuildRows(void *arg0) {
@@ -770,8 +770,6 @@ s32 ListCursor_GetIndex(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
 void ListCursor_SetIndex(void *, s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void LineupMenu_RestoreBackup(F77F4Obj *arg0);
@@ -843,8 +841,6 @@ extern "C" void PitcherMenu_UpdateTopButtons(F77F4Obj *arg0) {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsDataPressed(s32);
@@ -873,7 +869,6 @@ extern "C" void PitcherMenu_UpdateList(ObjF6EF4 *arg0) {
 #pragma cplusplus on
 extern "C" int PitcherPick_IsActive(void *);
 extern "C" void PitcherMenu_ScrollUp(F92E0_Obj *);
-extern "C" void *Engine_GetSound();
 /* Moves the cursor up through the bullpen and starting pitcher, scrolling when needed. */
 extern "C" void PitcherMenu_MoveUp(F77F4Obj *arg0) {
     s32 r = 0;
@@ -963,8 +958,6 @@ extern "C" void PitcherPick_Clear(void *);
 extern "C" void PitcherPick_Set(void *, s32);
 extern "C" s32 PitcherMenu_GetFocusedIndex(void *);
 extern "C" s32 PitcherMenu_ApplySwap(F77F4Obj *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 /* Picks up the highlighted pitcher or swaps them with the already picked pitcher. */
 extern "C" void PitcherMenu_PressAccept(F77F4Obj *arg0) {
     Match_GetSide(arg0->vfD4());
@@ -992,8 +985,6 @@ void PitcherPick_Clear(void *arg0) {
     M2C_FIELD(arg0, u8 *, 4) = 0;
 }
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void ListCursor_SetIndex(void *, s32);
 extern void PitcherMenu_ScrollToTop(void *, s32);
 /* Stores the index of the picked-up pitcher. */

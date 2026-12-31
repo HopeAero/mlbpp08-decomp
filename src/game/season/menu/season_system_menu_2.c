@@ -1,5 +1,9 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
@@ -18,14 +22,11 @@ struct VObjDel649A74 { virtual ~VObjDel649A74(); };
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 
-extern void Picture_Load(void *, int, int);
 extern s32 Input_IsAcceptPressed(s32);
 extern void Screen_SetState(void *, int);
 extern s32 Season_GetLastSeasonYear(void);
 extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern void PictureHolder_Set(void *, void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
@@ -272,8 +273,6 @@ extern "C" void Pane_SetPos(void *, void *);
 extern "C" s32 Input_IsDeletePressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -314,8 +313,6 @@ void *Screen_GetLayer(void *, int);
 
 #pragma dont_inline reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 void SeasonScreen_Build(void *);
 void Math_ClearVec4(void *);
@@ -353,8 +350,6 @@ extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern void Screen_SetState(void *, int);
-extern void Sound_PlayEffect(void *, s32);
-extern void *Engine_GetSound(void);
 extern void OfficeMenu_UpdateHelp(u8 *);
 extern void *OfficeActions_GetRootNode(u8 *);
 extern u8 OfficeActions_IsSubmenuMoving(u8 *);
@@ -628,8 +623,6 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 #pragma dont_inline reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 extern void Screen_SetState(void *, int);
 
@@ -750,7 +743,6 @@ extern s32 lbl_1_data_15A914[3];
 extern s32 lbl_1_data_15A920[];
 extern "C" void ScrollList_DisableEntry(void *, s32);
 extern "C" void ScrollList_ResetDisabledEntries(void *);
-extern "C" void Picture_Load(void *, int, int);
 struct VObj6621EC {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
 };
@@ -917,7 +909,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 
 #pragma cplusplus reset
 

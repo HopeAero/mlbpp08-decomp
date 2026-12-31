@@ -1,5 +1,9 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "pair.h"
 
 const D7CF0_Pair lbl_1_rodata_2F750[30] = {
@@ -109,7 +113,6 @@ void *ColumnStyleList_Create(void *);
 void *ColumnWidthList_Init(void *);
 void *ColumnStyleList_Init(void *);
 void *ScrollStepList_Init(void *);
-void *Memory_NewInHeap(s32, s32);
 void *LifeStatsIconList_Init(void *);
 void *LifeStatsClubList_Init(void *);
 void *LifeStatsGrid_Create(void *);
@@ -192,7 +195,6 @@ extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
 extern void Pane_Create(void *);
-extern void *Task_Start(void *, void *, s32);
 void LifeStatsIconListIter_Set(void *, s32, s32);
 s32 *LifeStatsIconList_FindEntry(void *, u32);
 void UpdateTask_End_4B1C(void *);
@@ -241,15 +243,12 @@ void LifeStatLine_AddSaves(void *, int);
 void LifeStatLine_AddOuts(void *, int);
 void LifeStatLine_AddEarnedRuns(void *, int);
 
-extern void UpdateTask_Create(void*);
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
 void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -438,7 +437,6 @@ extern "C" {
 
 extern "C" void *DaySimulator_FindNextGame(void);
 extern "C" void *Season_GetUserTeam(void);
-extern "C" void *Memory_NewInHeap(s32, s32);
 static inline void *Get4CE1F8(void *arg0) {
     if (*((u8 *)arg0 + 0x78) != 0) {
         return DaySimulator_FindNextGame();
@@ -917,7 +915,6 @@ extern "C" void ScrollListBase_SetClipRect(void *, void *, int);
 extern "C" void ScrollList_ShowScrollBar(void *, int);
 extern "C" void *Picture_AddEmpty(s32);
 extern "C" s32 *LifeStatsClubList_GetAt(void *, u32);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void PanelPictureList_Append(void *, void **);
 extern "C" int LifeStatsClubList_GetCount(int *);
 extern "C" void *LifeStats_CopyMatchupList(void *, s32);
@@ -2108,7 +2105,6 @@ int NumberTextList_Append(s32 *__restrict arg0, s32 *__restrict arg1) {
     return 1;
 }
 
-void *Memory_NewInHeap(s32, s32);
 void *NumberTextChunk_Create(void *);
 int NumberTextList_AddBlock(void *arg0);
 /* Makes room for more entries in the list of numbers of a table. */
@@ -2940,8 +2936,6 @@ void LifeStatsKeeper_ReviewDay(void *arg0, void *arg1, void *arg2, void *arg3, s
 extern void Life_FillCareerLine(void);
 extern void Life_NoteTeamMatch(void);
 extern void fn_1_4D5EE4(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_13F16C[3] = { 0, 0, (void *)fn_1_D8C84 };
 void *lbl_1_data_13F178[16] = {
     0, 0, (void *)LifeStatsGrid_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifeStatsGrid_Update,

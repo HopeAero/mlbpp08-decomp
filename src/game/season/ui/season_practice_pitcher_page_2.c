@@ -1,5 +1,8 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -10,8 +13,6 @@ extern void Pane_SetPos(void *, void *);
 extern void SeasonPracticePitcherPage_BuildPitchRows(void *, s32, s32);
 extern void *lbl_1_data_1619B0[];
 extern void Math_ClearVec4(void *);
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class Obj6BD6D0 {
 };
@@ -49,7 +50,6 @@ extern void WindowHolder_Set(void *, void *);
 extern void *WindowHolder_Access(void *);
 extern void Window_SetImmediateDraw(void *, s32);
 
-extern void Memory_Delete(void *);
 
 void *SeasonPracticePage_Create(void *);
 extern void WindowHolder_Init(void *, int);
@@ -65,12 +65,9 @@ extern void *SeasonPracticePitchRowHolder_Destroy(void *, int);
 extern void SeasonPracticeArrowHolder_InitNull();
 extern void SeasonPracticeArrowHolder_Destroy();
 #pragma dont_inline on
-extern void Node_SetVisible(void);
 extern void Pane_Draw(void);
 extern void Pane_Update(void);
-extern void Node_DrawEntry(void);
 extern void Screen_AttachNodeAt(void);
-extern void Node_DrawChildren(void);
 extern void Pane_UpdateMatrix(void);
 
 void *SeasonPracticePitcherPage_Create(void *arg0) {

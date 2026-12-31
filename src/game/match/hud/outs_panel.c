@@ -1,5 +1,10 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
@@ -21,7 +26,6 @@ struct V9183CObj {
     virtual void vf44(void *);
 };
 #pragma cplusplus reset
-extern void Node_SetAlpha(void *, f32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -48,9 +52,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern s32 Match_IsHomeRunMode(void);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -89,10 +90,6 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_AttachNode(void *, s32);
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
 extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -127,16 +124,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-
-#pragma cplusplus on
-extern "C" void Picture_SetData(void *, void *);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -190,10 +177,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 extern void *lbl_1_data_B688[];
 extern u8 *gField;
 void OutsPanel_Build(void *, void *);
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
-#pragma cplusplus reset
 
 #pragma fp_contract off
 #pragma opt_common_subs off
@@ -244,9 +227,6 @@ extern "C" {
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
-
-extern void *SurfBuilder_Create(s32);
-extern void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -330,7 +310,6 @@ static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 #pragma push
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class V9BFB4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); };
 static inline void V10_9BFB4(void *o, int a) { ((V9BFB4 *)o)->v10(a); }
@@ -417,9 +396,6 @@ extern "C" {
 
 #pragma use_lmw_stmw reset
 
-void *SurfBuilder_Create(s32);
-void Picture_SetData(void *, void *);
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -427,9 +403,6 @@ void Picture_SetData(void *, void *);
 #pragma cplusplus reset
 #pragma push
 #pragma opt_propagation off
-void *SurfBuilder_Build(void *, s32);
-void Picture_Load(void *, s32, s32);
-void Picture_SetData(void *, void *);
 #pragma cplusplus on
 class VA0DC4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
 static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
@@ -582,16 +555,16 @@ extern "C" void OutsPanel_SetVisible(void *arg0) {
 extern "C" void OutsPanel_Build(void *self, void *parent) {
     u8 *arg0 = (u8 *)self;
     s32 i;
-    Screen_AttachNode(arg0 + 0x10, (s32)parent);
+    Screen_AttachNode(arg0 + 0x10, (void *)parent);
     Pane_SetPosXY(arg0 + 0x10, 43.0f, 65.0f);
     *(void **)(arg0 + 0xF0) = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(*(void **)(arg0 + 0xF0), 0x78, 0x40042F58);
-    Screen_AttachNode(arg0 + 0x100, (s32)(arg0 + 0x10));
+    Screen_AttachNode(arg0 + 0x100, (void *)(arg0 + 0x10));
     Pane_SetRoot(arg0 + 0x100, 0);
     Picture_SetData(arg0 + 0x100, SurfBuilder_Build(*(void **)(arg0 + 0xF0), 1));
     for (i = 0; i < 2; i++) {
         u8 *p = arg0 + 0x200 + i * 0x100;
-        Screen_AttachNode(p, (s32)(arg0 + 0x10));
+        Screen_AttachNode(p, (void *)(arg0 + 0x10));
         Pane_SetRoot(p, 0);
         Picture_Load(p, 0x78, 0x40042F94);
         Pane_SetPosXY(p, 51.0f + 14.0f * i, 0.0f);

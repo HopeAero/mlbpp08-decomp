@@ -1,8 +1,10 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern void UpdateTask_Create(void *);
-extern void Memory_Delete(void *);
-extern void UpdateTask_Destroy(void *, int);
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -25,25 +27,19 @@ struct O1BB438 { u8 pad0[4]; E1BB438 e[6]; u8 pad34[12]; V1BB438 sub; };
 extern const f32 lbl_1_rodata_14DD0[2];
 extern u32 __cvt_fp2unsigned(f32);
 extern u32 FileData_LoadPalette(int, u32);
-extern void Picture_SetData(void *, void *);
 extern void Pane_SetRoot();
 extern void TableSlide_SetPart(void *, s32, s32);
 
 extern const s32 lbl_1_rodata_14DD8[];
-extern void *Engine_GetFiles(void);
 extern void Screen_SetState(void *, int);
 extern void FileLoader_RequestList(void *, void *);
 extern void FileLoader_ReleaseList(void *, void *);
 extern void LooksEditor_Destroy(void *, int);
 extern void LooksEditor_Build(void *);
-extern void Memory_Delete(void *);
-extern void *Memory_NewInHeap(s32, s32);
 extern void Pane_Create(void *);
 extern void *lbl_1_data_45578[];
 extern void LooksEditor_Create(void*);
 
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern s32 gSuccessGameOver[2];
 void *SuccessGameOver_Create(void *arg0, void *arg1);
 #pragma cplusplus on
@@ -75,14 +71,11 @@ extern void Slide_SetForgetsAtEnd(void *, u8);
 extern void TableSlide_SetFixedAcross(u8 *, int, u8);
 extern void TableSlide_SetFixedDown(u8 *, int, u8);
 
-extern void Picture_Create(void *);
 extern void TableSlide_SetPart(void *, s32, s32);
 
 #pragma dont_inline on
 
 #pragma cplusplus on
-
-extern "C" void *Memory_NewInHeap(s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -95,14 +88,6 @@ extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-extern void UpdateTask_Destroy(void*, int);
-extern void Memory_Delete(void*);
-
-#pragma cplusplus on
-extern "C" void UpdateTask_OnMessage(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -234,7 +219,6 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 extern void *ScrollBar_Create(void *, f32, void *, void *, void *, void *, void *, void *, void *);
 #pragma dont_inline on
 
@@ -252,7 +236,6 @@ extern void *ScrollBar_Create(void *, f32, void *, void *, void *, void *, void 
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -283,7 +266,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 extern void *ScrollBar_Create(void *, f32, void *, void *, void *, void *, void *, void *, void *);
 extern void *lbl_1_data_45548[];
 void ScrollBar_Build(void *arg0);
@@ -544,7 +526,6 @@ void ScrollBar_SetLength(u8 *arg0, s32 arg1) {
 extern void ButtonIcon_SetFrame(void *, s32);
 extern void ButtonIcon_SetGrey(void *);
 extern void Player_CreateCopy(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void Surf_SetQuadUv(void *, s32, s16, s16, s16, s16);
 extern void Surf_SetQuadRect(void *, s32, s16, s16, s16, s16);
 
@@ -805,7 +786,6 @@ void TableSlide_InitPart(void *arg0) {
 }
 
 void *Slide_Destroy(void *, s32);
-void Memory_Delete(void *);
 /* Sets whether the slide forgets its drawings when it ends. */
 void Slide_SetForgetsAtEnd(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, u8 *, 0x2C) = arg1;
@@ -933,7 +913,6 @@ void SuccessLooksEditor_Build(void *arg0) {
 }
 
 extern void LooksEditor_Update(void);
-extern void Memory_Delete(void *);
 /* Runs one frame of the appearance screen. */
 void SuccessLooksEditor_Update(void) {
     LooksEditor_Update();
@@ -1024,7 +1003,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_14DD0[2] = { 0.0f, 0.0f };
 const s32 lbl_1_rodata_14DD8[8] = { 31, 1607, 671, 1983, 1673, 3024, 0, 0 };
 

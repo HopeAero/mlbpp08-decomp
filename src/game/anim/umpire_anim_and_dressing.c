@@ -1,5 +1,6 @@
 /* Functions from 0x001449EC to 0x001495FC of ovl_main. */
 #include "common.h"
+#include "engine/memory.h"
 #pragma dont_reuse_strings on   /* every empty name of the step tables is its own object */
 typedef struct { char pad[0x24]; int arr[3]; int idx; } Fn144BE8S;
 #pragma cplusplus on
@@ -44,7 +45,6 @@ typedef struct Rgba8 { u8 r, g, b, a; } Rgba8;
 typedef struct UnkPal { u8 pad0[4]; Rgba8 *colors; } UnkPal;
 typedef struct Unk145BA0 { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void *motions; s32 motion; s32 nextMotion; u8 pad1C[8]; s32 count[3]; s32 index; } Unk145BA0;
 
-extern void Memory_Delete(void*);
 extern void Anim_UpdateBlend(void *, s32);
 #pragma cplusplus on
 class SeqOwner { public: u8 pad0; };
@@ -266,11 +266,6 @@ extern void *FileData_LoadPalette(s32, s32);
 #pragma scheduling reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 
 #pragma use_lmw_stmw on
 
@@ -475,8 +470,6 @@ extern "C" void Memory_Delete(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void Memory_Delete(void *);
 
 #pragma scheduling on
 

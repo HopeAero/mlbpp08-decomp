@@ -1,5 +1,7 @@
 /* Functions from 0x0068546C to 0x006895DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void *lbl_1_data_15E320[];
 extern void *Season_GetUserTeam(void);
@@ -43,11 +45,9 @@ typedef struct RBTree688C30 {
     s32 count;
     char cmp[1];
 } RBTree688C30;
-extern s32 Memory_NewInHeap(s32, s32);
 extern void *GrowthSource_Create(void *);
 extern void *GrowthValues_Clear(void *);
 extern void *lbl_1_data_15E3A8[];
-extern void *Memory_New(s32);
 void fn_1_6877A0(void *arg0);
 void *MatchGrowth_Create(void *arg0);
 extern s32 NumberTree_IsLess(void *, void *, void *);
@@ -60,7 +60,6 @@ extern void *memset(void *, int, unsigned long);
 extern void *lbl_1_data_15E414[];
 void *OldPlayerMap_Create(void *arg0);
 extern void GrowthSource_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern void *SeasonPracticeData_Destroy(void *, int);
 void *OldPlayerMap_Destroy(void *, int);
 extern s32 fn_1_107A00(void *, s32, s32);
@@ -117,7 +116,6 @@ extern void PracticeGrowth_AddDay(void *);
 #pragma opt_common_subs off
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void Memory_Delete(void *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -191,7 +189,6 @@ void *SeasonSaveCard_Create(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 extern void *lbl_1_data_15E320[];
-void Memory_Delete(void *);
 #pragma cplusplus on
 class D68684C { public: virtual ~D68684C(); };
 extern "C" void *SeasonSaveCard_Destroy(u8 *self, s32 flag) {
@@ -1638,9 +1635,6 @@ extern void fn_1_3FFF3C(void);
 extern void fn_1_3FFF40(void);
 extern void fn_1_3FFF48(void);
 extern void MatchRoster_UsesTodaysStarter(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

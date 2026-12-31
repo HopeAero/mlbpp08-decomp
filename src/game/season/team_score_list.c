@@ -1,5 +1,9 @@
 /* Functions from 0x005BB9C8 to 0x005BE6D0 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
@@ -7,7 +11,6 @@
 extern void *lbl_1_data_14FA60[];
 extern void *lbl_1_data_14F990[];
 extern void TeamScoreList_Clear(void *);
-extern void *Memory_New(u32);
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 #pragma cplusplus on
 struct Unk5C2F8C;
@@ -25,7 +28,6 @@ extern u8 TeamRanking_GetLastPlace();
 extern u8 TeamRanking_GetPlace(u8 *, s32, s32);
 extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
-extern void Memory_DeleteArray(void *);
 extern void *Picture_AddEmpty(void);
 extern void *TeamNameText_CreateIn(void *, int, int);
 extern void fn_1_25CF0(void *, int);
@@ -33,7 +35,6 @@ extern s32 NameText_GetWidth(void *);
 void TeamName_SetTextX(void *, f32);
 extern u32 lbl_1_rodata_14CE8;
 extern int Match_IsLeagueMode(void);
-extern void Screen_AttachNode(void *, void *);
 void TeamScoreList_Build(void *);
 void *TeamScoreList_MergeSort(void *, s32, s32, s32);
 void TeamScoreList_CalcScores(void *, s32, s32);
@@ -45,7 +46,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
 extern void Math_ClearVec4(void *);
 extern u32 League_GetTeamCount(void);
-extern void *Memory_NewArray(u32);
 extern void *memset(void *, int, u32);
 
 extern __declspec(section ".data") u32 gTeamNews;
@@ -65,8 +65,6 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-extern void *Memory_New(u32);
-extern void Memory_Delete(void *);
 
 extern void *Season_GetShownTeam(void *, s32, s32);
 #pragma cplusplus on
@@ -202,7 +200,6 @@ s32 lbl_1_data_14F924[23] = { 0x40000dac, 0x4000134c, 0x400012bc, 0x40001394, 0x
 s32 lbl_1_data_14F980[4] = { 0x400419e0, 0x40041a20, 0x40041a60, 0x400419a0 };
 #pragma dont_inline on
 extern "C" void TeamName_ShowTeam(u8 *arg0, s32 arg1) {
-    extern void Picture_Load(void *, s32, s32);
     extern s32 FileData_LoadPalette(s32, s32);
     extern void Picture_LoadPalettes(void *, s32, void *);
     extern void TeamName_Show(void *, void *, s32, s32);
@@ -243,7 +240,6 @@ public:
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec5BBC9C;
 extern "C" s32 TeamName_AddPicture(u8 *);
 extern "C" void Math_ClearVec4(void *);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" s32 FileData_LoadPalette(s32, s32);
 extern "C" void Picture_LoadPalettes(void *, s32, void *);
 extern "C" void NameText_SetColor(void *, s32);
@@ -1477,9 +1473,6 @@ extern void PlayerTable_IsPitcher(void);
 extern void Screen_AttachNodeAt(void);
 extern void PlayerTable_IsStarterRole(void);
 extern void fn_1_5B3C60(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

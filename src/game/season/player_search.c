@@ -1,5 +1,6 @@
 /* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #include "pair.h"
 void fn_1_2E0D8(void *arg0, s32 arg1, u8 arg2);
 extern void *PlayerScoreList_Add();
@@ -75,7 +76,6 @@ void NumberMap_Find(s32 *, void *, void *);
 void NumberMap_End(int *, void *);
 int NumberMap_AreDifferent(s32 *, int *);
 void NumberMap_EraseAt(u8 *, int *);
-extern void Memory_Delete(void *);
 extern void *PlayerScoreList_GetEntry();
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_1_data_14C868[];
@@ -105,7 +105,6 @@ extern void *lbl_1_data_14C838[];
 extern void PlayerScoreList_Create(void *);
 extern void NumberMap_Create(void *);
 extern u16 PlayerScoreEntry_GetPlayerId(void *);
-extern void *Memory_NewInHeap(s32, s32);
 extern void *lbl_1_data_14C850[];
 void *SearchConditionList_Init(void *);
 void NumberMap_Destroy(void *, int);

@@ -1,5 +1,6 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -48,7 +49,6 @@ typedef struct Unk4A2CB4 {
 extern void Life_PlanToday(void *);
 extern s32 LifePlan_IsSplit(void *);
 extern s32 LifeSeason_GetDayPart(void);
-extern void *Memory_NewInHeap(int, int);
 extern s32 Life_GetHistoryCount(void);
 extern u32 *Life_GetHistoryEntry(s32);
 #include "unk8003E330.h"
@@ -1293,7 +1293,6 @@ extern "C" {
 extern void *Life_GetHomeItem(s32);
 extern u16 *Life_GetEquippedItem(s32);
 extern s32 Life_CountHomeItems(void);
-extern void *Memory_NewInHeap(int, int);
 }
 static inline int Grow490130(L490130 *list) {
     Node490130 *node = (Node490130 *)Memory_NewInHeap(0x10C, 1);
@@ -1597,7 +1596,6 @@ extern "C" {
 extern void *Life_GetHomeItem(s32);
 extern u16 *Life_GetEquippedItem(s32);
 extern s32 Life_CountHomeItems(void);
-extern void *Memory_NewInHeap(int, int);
 extern s32 Life_HasItem(s32, s32, s32);
 extern u32 lbl_1_data_13A84C[];
 }

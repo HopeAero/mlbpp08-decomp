@@ -1,5 +1,10 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 class V46924 {
@@ -13,9 +18,7 @@ public:
 void LogoTextMenu_SetOnKeyboard(void *, s32);
 
 s32 Screen_GetLayer(void *, s32);
-void Screen_AttachNode(void *, void *);
 void ListCursor_InitLine(void *, s32, s32, s32);
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -37,8 +40,6 @@ void MenuScreen_Refresh(void *);
 void Screen_AddHelpItem(void *, s32);
 void ListCursor_SetIndex(void *, s32);
 extern u8 *Arrange_GetEditedSlot(void);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
@@ -151,8 +152,6 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 }
 #pragma opt_optimizecontrolflow reset
@@ -163,8 +162,6 @@ extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
@@ -172,9 +169,7 @@ typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
 void Math_ClearVec4(void *);
 void *Screen_CreatePanel(s32, s32);
-void Screen_AttachNode(void *, void *);
 u8 *Arrange_GetEditedSlot(void);
-void Picture_Load(void *, s32, s32);
 #define OB(o) (*(C431E4 **)(p + (o)))
 
 }
@@ -270,7 +265,6 @@ void *Arrange_GetHelpText(s32);
 
 #pragma cplusplus on
 
-extern void Picture_Load(void *, s32, s32);
 extern void ListCursor_InitLine(void *, s32, s32, s32);
 #pragma use_lmw_stmw on
 
@@ -769,7 +763,6 @@ extern void TeamMarkPicture_SetMark(void *, s32);
 extern void TeamMarkPicture_SetColor(void *, s32);
 extern void TeamMark_SetMark(void *, s32);
 extern void TeamMark_SetColor(void *, s32);
-extern void Picture_SetAutoPos(void *, s32);
 extern s32 fn_1_26040(s32);
 #pragma cplusplus on
 class O488F0 { public: virtual void a(); virtual void b(); virtual void Show(s32 on); };
@@ -900,7 +893,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_2FD0[12] = {
     486.0f, 294.0f, 466.0f, 48.0f, 224.0f, 284.0f, 50.0f, 512.0f, 350.0f, 1.0f, 2.0f, 0.0f
 };

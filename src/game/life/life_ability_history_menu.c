@@ -1,5 +1,10 @@
 /* Functions from 0x0040D888 to 0x00417960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* The background. */
 u32 titleText_133F90 = 0x400002AC;
@@ -51,17 +56,12 @@ extern "C" void fn_1_E4D1C(void *);
 void SeasonScreen_Build(void *);
 void SeasonScreen_Create(void *);
 void SeasonScreen_Init(void);
-extern void* Memory_New(u32);
-extern void Task_Start(void*, void*, s32);
 void *Screen_GetLayer(void *, s32);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
-void *Engine_GetSound(void);
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
-void Sound_PlayEffect(void *, s32);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void Pane_SetPos(void *, void *);
@@ -298,7 +298,7 @@ class V41142C { public:
 };
 struct Vec41142C { f32 v[4]; } __attribute__((aligned(16)));
 extern "C" {
-s32 Input_IsCancelPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); void *Engine_GetSound(void); void Sound_PlayEffect(void *, s32);
+s32 Input_IsCancelPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32);  
 void Screen_SetState(void *, s32); void SeasonLayout_GetPicturePosition(void *, s32, s32); void Pane_SetPos(void *, void *);
 }
 extern "C" void LifeAbilityHistoryMenu_Update(u8 *self) {
@@ -490,7 +490,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_29B98[10] = { 3982, 3965, 3964, 4005, 1671, 3037, 308, 671, 0, 0 };
 
 /* Builds the page of the team list: the three tabs, and for every man a row with his number, name, icon and the statistics of

@@ -1,5 +1,6 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #include "pair.h"
 /* Texts loaded before the page opens, 0 ends the list. */
 /* Pictures of the two plates, 0 ends each list. */
@@ -22,7 +23,6 @@ s32 lbl_1_data_164640[6] = { 0 };
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
 
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class C6EDA7C;
 typedef void (C6EDA7C::*Pm6EDA7C)();
@@ -36,7 +36,6 @@ public:
 };
 #pragma cplusplus reset
 typedef struct DLNode6E { void *vt; struct DLNode6E *next; struct DLNode6E *prev; } DLNode6E;
-void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 struct VObj6E1778 {
     virtual void vf08(int);

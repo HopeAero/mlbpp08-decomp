@@ -1,5 +1,7 @@
 /* Functions from 0x00545BF4 to 0x00547E0C of ovl_main. */
 #include "common.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 #define HAVE_S549738
 #pragma cplusplus on
@@ -65,8 +67,6 @@ extern "C" void ScrollListBase_SetActive(void *);
 extern "C" int ScrollList_IsBusy(Unk546C10 *);
 #pragma cplusplus reset
 
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, int);
 extern int ScrollListBase_GetCount(void *);
 extern int ScrollListBase_GetIndex();
 extern void ScrollList_SetIndex(void *, int, int, int);
@@ -120,11 +120,9 @@ extern void ScrollList_SetIndex(void *, int, int, int);
 #pragma inline_depth(8)
 #pragma cplusplus on
 extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma inline_depth(8)
 #pragma cplusplus on
 extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma inline_depth(smart)
@@ -136,8 +134,6 @@ extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 #pragma inline_depth(smart)
 
-extern void *Memory_NewInHeap(s32, s32);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw on
@@ -151,9 +147,6 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma use_lmw_stmw reset
 #pragma inline_depth(8)
-#pragma cplusplus on
-extern "C" void *Memory_NewInHeap(s32, s32);
-#pragma cplusplus reset
 #pragma inline_depth(smart)
 
 #pragma cplusplus on

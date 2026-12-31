@@ -1,5 +1,11 @@
 /* Functions from 0x004265A0 to 0x00427708 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Math_CopyVec4_F118(void *, void *);
@@ -11,13 +17,9 @@ extern void CursorFrame_FitPictureFromFile(void *, s32, void *, s32);
 extern void *CursorFrame_New(s32, s32);
 extern void Math_ClearVec4(void *);
 extern s32 Screen_GetLayer(void *, s32);
-extern void Picture_Destroy(void *, int);
-extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 void Math_ClearVec4(void *);
-extern void *Memory_New(s32);
 extern void Task_Start(void *, s32, s32);
-extern void Memory_Delete(void *);
 extern void *SeasonScreen_Create(void *);
 extern void ListCursor_Create(void *);
 extern void ListCursor_Destroy(void *, s32);
@@ -66,7 +68,6 @@ public:
 #pragma cplusplus reset
 
 void CursorFrame_SetStill(s32, s32);
-void Picture_Load(void *, s32, s32);
 
 extern void *lbl_1_data_1355F8[];
 extern void DayGamesMenu_Create(void *);
@@ -93,8 +94,6 @@ extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" void CursorFrame_SetStill(s32, s32);
 extern "C" void Screen_SetState(void *, s32);
 extern "C" void *LifeBattingStatsMenu_GetReturnScene(void);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus off
@@ -157,7 +156,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 
 #pragma pop
 
@@ -398,7 +396,6 @@ const s32 lbl_1_rodata_2A238[4] = { 3943, 4004, 4279, 0 };
 
 /* Builds the batting statistics: buttons above and the table by years. */
 void LifeBattingStatsMenu_Build(void * self_) {
-    void Screen_AttachNode(void *, s32);
     void Pane_SetRoot(void *, s32);
     u8 * self = (u8 *)self_;
     extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -529,11 +526,9 @@ void *LifeDayGamesMenu_Create(void *arg0) {
 
 extern void *lbl_1_data_1355F8[];
 extern void DayGamesMenu_Create(void *);
-extern void *Memory_New(s32);
 extern void Task_Start(void *, s32, s32);
 void *LifeDayGamesMenu_Create(void *arg0);
 extern void DayGamesMenu_Destroy(void *, int);
-extern void Memory_Delete(void *);
 /* Deletes the screen with the games of the day, after the player's match. */
 s32 LifeDayGamesMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -747,7 +742,6 @@ extern "C" void Screen_SetState(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Math_ClearVec4(void *);
-extern "C" void Screen_AttachNode(void *, s32);
 #pragma fp_contract off
 #pragma opt_common_subs off
 #pragma ppc_iro_level 0

@@ -1,5 +1,7 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
@@ -61,9 +63,6 @@ typedef struct {
 } S631798;
 extern void *lbl_1_data_1562C0[];
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
-#pragma cplusplus on
 struct ObjVt38 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -90,11 +89,9 @@ static inline void E62AF7C_init(E62AF7C *e) {
     e->c = 0;
     e->d = 0;
 }
-extern void Memory_Delete(void *);
 /* record list refreshed by RenewalPlayerList_DrawVisibleRows: ten visible rows */
 extern s32 lbl_1_data_156970[3]; /* picture for values[0] above, equal to or below values[1] */
 extern s32 lbl_1_data_15697C[1];
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class Obj63999C {
 public:
@@ -105,7 +102,6 @@ public:
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern s32 BracketLine_IsTeam(void *, s32);
-extern void Memory_Delete(void *);
 extern u8 lbl_1_data_155190[];
 extern void TeamList_CreateCopy(void *, void *);
 extern void TeamList_Destroy(void *, int);
@@ -187,7 +183,6 @@ static inline void *L612A14_Init(void *p) {
     *(s32 *)((u8 *)p + 0xE0) = 0;
     return p;
 }
-void Memory_Delete(void *);
 s32 Team_GetDivision(void *);
 extern u8 *Standings_GetLeagueRow(void *, s32);
 extern u8 *Standings_GetDivisionRow(void *, s32, s32);
@@ -196,11 +191,8 @@ static inline u8 *fn_1_slotGet(u8 slot, s32 a, s32 b) { u8 s = slot; return Stan
 static inline void fn_1_62B924_u8(u8 k, s32 a) { Standings_GetLeagueRow((void *)k, a); }
 extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
-extern void *Memory_New(int);
 #include "unk8003E330.h"
 #include "pair.h"
-
-extern void Memory_Delete(void *);
 
 extern void *Season_GetCalendar(void);
 
@@ -275,8 +267,6 @@ typedef struct RankEntry {
     s32 rank;
     s32 value;
 } RankEntry;
-
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -369,7 +359,6 @@ static inline void SetAnim_6118D8(void *widget, s32 kind, s32 variant) {
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 

@@ -1,5 +1,11 @@
 /* Functions from 0x00419B5C to 0x00421114 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
@@ -13,11 +19,9 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 void *SeasonScreen_Create(void *);
 typedef struct S41C2 { s32 a, b; } S41C2;
 static inline void S41C2_pick(s32 *dst, S41C2 *t, s32 i) { *dst = ((s32 *)t)[i]; }
-void *Memory_New(u32);
 
 /* The switch in LifeTalkScreen_ShowSpeaker supplies the 33 case addresses when recovered. */
 
-void Task_Start(void *, void *, s32);
 void Screen_StartBuild(void *);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
@@ -28,7 +32,6 @@ void Screen_SetState(void *, int);
 void SeasonScreen_Build(void);
 extern void SeasonScreen_Destroy(void *, int);
 void *LifeFamilyMenu_Create(void *);
-extern void Memory_Delete(void *);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -300,8 +303,6 @@ s32 ListCursor_MoveRight(void *);
 void ListCursor_SetIndex(void *, s32);
 void CursorFrame_SetStill(void *, s32);
 void LifeFamilyMenu_ShowDateNumbers(void *, s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 extern u16 lbl_1_bss_1D588;
 #pragma cplusplus on
 class VObj41F350 {
@@ -689,7 +690,6 @@ void LifeFamilyMenu_BuildParts(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Picture_Load(void *, u32, u32);
 /* Adds the picture behind the screen of the family. */
 extern "C" void LifeFamilyMenu_BuildBack(void *arg0) {
     Unk41DDA0Cls *obj = (Unk41DDA0Cls *)Picture_AddEmpty(Screen_GetLayer(arg0, 8));
@@ -1062,9 +1062,7 @@ void ListCursor_MoveUp(void *);
 void ListCursor_MoveDown(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
-void *Engine_GetSound(void);
 void Pane_SetPos(void *, void *);
-void Sound_PlayEffect(void *, s32);
 extern u16 lbl_1_bss_1D588;
 /* Handles the rows of the children: name and birthday. */
 void LifeFamilyMenu_UpdateChildRows(void * self_) {
@@ -1815,7 +1813,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_134ED8[60] = {
     0, 0, (void *)LifeFamilyMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifeFamilyMenu_Release, (void *)LifeFamilyMenu_Init, (void *)SeasonScreen_AreFilesReady,

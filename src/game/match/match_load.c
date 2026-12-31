@@ -1,5 +1,11 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma dont_reuse_strings on   /* every empty name of the step tables is its own object */
 s32 MatchState_GetPhase(void *arg0);
 
@@ -28,7 +34,6 @@ typedef struct SeqSm41D334 {
 extern s32 MatchLoad_Get();
 extern s32 Match_IsSuccessMode(void);
 extern u8 *MatchLoad_GetHudFiles(void);
-extern void *Engine_GetFiles(void);
 extern s32 FileLoader_IsLoaded(void *, s32);
 extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
@@ -78,7 +83,6 @@ static inline void V16D_set(V16D *d, const V12D *s) {
     d->c = s->c;
 }
 void MatchLoad_NextStep(void *);
-extern void Screen_AttachNode();
 #pragma cplusplus on
 struct Cls302040 {
     void f0(); void f1(); void f2(); void f3();
@@ -110,7 +114,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
 extern void *gMatchLoad[];
 extern void LoadingSign_Show(s32);
 #pragma cplusplus on
@@ -143,7 +146,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -166,7 +168,6 @@ struct Outer2ED15C {
 extern void *MatchCrew_Create(void *);
 extern void *fn_1_2F0A34(void *);
 extern void *lbl_1_data_122EB0[];
-extern void *UpdateTask_Create(void *);
 extern void MatchLoad_CreateSteps(s32 *);
 extern void fn_1_3034DC(int *, int);
 extern void MatchFiles_Create(s32 *);
@@ -186,16 +187,9 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void UpdateTask_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 
 void *Scene_GetManager(void);
 
-extern void Memory_Delete(void *);
-
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -203,11 +197,6 @@ void *Task_Start(void *, void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void Task_Kill(void *);
-
-#pragma cplusplus reset
 
 #pragma pool_data on
 
@@ -216,11 +205,6 @@ extern "C" void Task_Kill(void *);
 static inline s32 Digits2E15DC(s32 x) {
     return (x / 10 >= 1) + 1;
 }
-
-#pragma cplusplus on
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma optimize_for_size on
@@ -277,8 +261,6 @@ extern "C" void *Engine_GetSound(void);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-
-void Task_Kill(void *);
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -386,9 +368,6 @@ extern void FileLoader_Release(void *, s32);
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -442,13 +421,6 @@ void *Task_Start(void *, void *, s32);
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
-#pragma cplusplus on
-extern "C" void *Memory_New(u32);
-extern "C" void Task_Kill(void *);
-extern "C" void *Task_Start(void *, void *, s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -876,7 +848,6 @@ void MatchLoad_RunSounds(u8 *arg0) {
 #pragma cplusplus reset
 /* Asks for the sounds of the match. */
 void MatchLoad_RequestMatchSounds(u8 *arg0) {
-    extern void *Engine_GetSound(void);
     extern void Sound_LoadGroup(void *, s32);
     extern void MatchLoad_NextStep(void *);
     if (*(u32 *)(arg0 + 0x38) <= 7) {
@@ -887,7 +858,6 @@ void MatchLoad_RequestMatchSounds(u8 *arg0) {
 
 /* Waits until the sounds of the match are loaded. */
 void MatchLoad_WaitMatchSounds(u8 *arg0) {
-    extern void *Engine_GetSound(void);
     extern s32 Sound_IsLoading(void *);
     extern void MatchLoad_NextStep(void *);
     if (Sound_IsLoading(Engine_GetSound()) == 0) {
@@ -1124,7 +1094,6 @@ void MatchLoad_WaitEffects(u8 *arg0) {
 void MatchLoad_RequestHudFiles(u8 *arg0) {
     extern s32 Match_IsHomeRunMode(void);
     extern void *Match_GetTeamEmblemFile(s32);
-    extern void *Engine_GetFiles(void);
     extern void FileLoader_RequestList(void *, s32);
     extern void MatchLoad_NextStep(void *);
     if (Match_IsHomeRunMode() == 0) {
@@ -1221,7 +1190,6 @@ void MatchLoad_CreateMatch(u8 *self) {
     s32 SeasonMatchState_Open();
     s32 ExhibitionMatchState_Open();
     s32 GameRoot_GetWorldLayer();
-    s32 Node_Init();
     s32 i;
     for (i = 0; i < 5; i++) {
         if (*(void **)(self + i * 4 + 0x8a8) == 0) {
@@ -1600,7 +1568,6 @@ void MatchLoad_RequestMenuSounds(u8 *arg0)
 
 /* Waits until the sounds of the menus are loaded. */
 void MatchLoad_WaitMenuSounds(u8 *arg0) {
-    extern void *Engine_GetSound(void);
     extern s32 Sound_IsLoading(void *);
     extern void MatchLoad_NextStep(void *);
     if (Sound_IsLoading(Engine_GetSound()) == 0) {
@@ -1741,12 +1708,8 @@ s32 MatchLoad_HasStepChanged(void *arg0) {
 
 #pragma cplusplus on
 extern "C" {
-void *Memory_New(u32);
-void Task_Kill(void *);
 }
 
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 const s32 lbl_1_rodata_25F58[4] = { 12, 1121, 0, 0 };
 void *lbl_1_data_122EB0[8] = {
     0, 0, (void *)MatchLoad_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)MatchLoad_Update,

@@ -1,5 +1,11 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
@@ -67,7 +73,6 @@ s32 SimMatchRoster_Destroy(s32 arg0, int arg1);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
-extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 #pragma cplusplus on
 struct ObjVt38 {
@@ -103,12 +108,10 @@ extern s32 Season_IsRegularSeason(void *);
 extern s32 Season_IsTiebreakerTime(void *);
 extern s32 Season_IsPostseason(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void NumberText_SetColor(void *, s32);
 /* record list refreshed by RenewalPlayerList_DrawVisibleRows: ten visible rows */
 extern s32 lbl_1_data_156970[3]; /* picture for values[0] above, equal to or below values[1] */
 extern s32 lbl_1_data_15697C[1];
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 struct V639788 { virtual void vf08(); virtual void vf0C(); virtual s32 vf10(void *); };
 extern "C" V639788 *PlayerFilter_Get(void);
@@ -179,9 +182,6 @@ extern void *lbl_1_data_156240[];
 extern void Standings_UpdateDivision(s32, s32);
 extern s32 BracketLine_IsTeam(void *, s32);
 extern s32 DaySimulator_GetGameCount(void *);
-extern void *UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern u8 lbl_1_data_155190[];
 extern void TeamStats_AddWinVsAmerican(s32 arg0);
 extern void TeamStats_AddLossVsAmerican(s32 arg0);
@@ -193,7 +193,6 @@ extern void TeamStats_AddWinVsEast(s32 arg0);
 extern void TeamStats_AddWinVsCentral(s32 arg0);
 extern void TeamStats_AddWinVsWest(s32 arg0);
 extern void TeamStats_AddWinVsNational(s32 arg0);
-extern void Screen_AttachNode(void *, void *);
 extern void TeamList_CreateCopy(void *, void *);
 extern void TeamList_Destroy(void *, int);
 #pragma cplusplus on
@@ -313,7 +312,6 @@ extern f32 lbl_1_data_156098[];
 void WeekdayPicture_ShowDay(void *, s32);
 void *SeasonValueDisplay_New(void);
 void SeasonValueDisplay_SetLabelAndPosition(void *, s32, void *, u32);
-void Memory_Delete(void *);
 extern void *lbl_1_data_156008[];
 s32 Team_GetDivision(void *);
 extern u8 *Standings_GetLeagueRow(void *, s32);
@@ -330,10 +328,7 @@ void Season_SetUserDivision(s32);
 void SeasonDatePanel_SetGauge(void *arg0, f32 arg1);
 extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
-void Memory_DeleteArray(void *);
 s32 Schedule_GetGameTeam(void *, s32);
-extern void *Memory_New(int);
-extern void *Task_Start(void *, void *, int);
 extern void Window_AddPictureArray(void *, int, void *, int, int, int);
 extern void *Window_New();
 extern void *lbl_1_data_156168[];
@@ -356,7 +351,6 @@ typedef struct Unk3DD330 {
     s32 unk8;
 } Unk3DD330;
 
-extern void Memory_Delete(void *);
 
 extern void *Season_GetCalendar(void);
 extern void *Season_GetUserTeam(void);
@@ -434,7 +428,6 @@ typedef struct RankEntry {
     s32 value;
 } RankEntry;
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -542,8 +535,6 @@ extern s32 Schedule_IsDayGame(void *);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void Screen_AttachNode(void *, void *);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -713,7 +704,6 @@ extern s32 Postseason_IsDivisionSeriesSetUp(s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma use_lmw_stmw on
 
@@ -1410,7 +1400,6 @@ extern "C" int Roster_IsNumberFree(void *arg0, u16 arg1);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
 extern "C" void Window_AddPanelByIds(void *, s32, s32, s32, s32, s32);
 
@@ -2190,7 +2179,6 @@ void** SimMatchRoster_Create(void** arg0) {
 
 extern void SortEntry_Set(s32 *, s32, s32);
 extern s32 Memory_Sort(void *, s32, s32, void *);
-extern void *Memory_NewArray(s32);
 extern s32 SortTable_CompareIntUp(s32 *, s32 *);
 extern s32 SortTable_CompareIntDown(s32 *, s32 *);
 extern s32 SortTable_CompareFloatUp(f64 *, f64 *);
@@ -3344,14 +3332,9 @@ extern void fn_1_49307C(void);
 extern void fn_1_4CE2FC(void);
 extern void fn_1_5F7124(void);
 extern void MatchRoster_UsesTodaysStarter(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_156008[34] = {
     0, 0, (void *)SeasonDatePanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

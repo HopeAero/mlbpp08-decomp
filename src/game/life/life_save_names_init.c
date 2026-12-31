@@ -1,6 +1,7 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "engine/2d/update_task.h"
 #pragma cplusplus on
 const char *lbl_1_data_13C6DC = "pawameja3";
 const char *lbl_1_data_13C6E8 = ".dat";
@@ -25,8 +26,6 @@ extern "C" void fn_1_498544(void) {
 extern void LifePastFile_Destroy(void);
 extern void LifePastFile_Update(void);
 extern void fn_1_496CA8(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_13C720[8] = {
     0, 0, (void *)LifePastFile_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifePastFile_Update,
     (void *)fn_1_496CA8, 0

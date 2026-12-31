@@ -1,21 +1,18 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 void Pane_SetPos(void *);
-void Screen_AttachNode(void *, void *);
 void *LifePitchChart_Create(void *);
 void PitchChart_AttachTo(void *, void *);
 void LifePitchChart_Build(void *, void *);
-extern void Picture_Load(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 
 void __destroy_arr(void *, void *, s32, s32);
-void Picture_Destroy(void *, s32);
-int Memory_Delete(void *);
-void *Memory_NewInHeap(u32, s32);
-void Picture_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_132EC8[];
 void PitchChart_Destroy(void *, s32);
@@ -56,7 +53,6 @@ struct EmptyPos4027A0 { f32 v[4]; EmptyPos4027A0() {} } __attribute__((aligned(1
 
 #pragma cplusplus on
 extern "C" {
-    void Picture_Load(void *, s32, s32);
 }
 
 #pragma cplusplus reset
@@ -78,7 +74,6 @@ typedef void (V4039CC::*State4039CC)();
 
 #pragma cplusplus on
 
-extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus on
 
@@ -305,12 +300,10 @@ extern "C" void LifePitchChart_UpdateColors(void *arg0) {
 }
 #pragma pop
 
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" s32 FileData_LoadPalette(s32, s32);
 
 #pragma use_lmw_stmw on
 void LifePitchChart_Build(void *arg0, void *arg1) {
-    extern void *SurfBuilder_Create(s32);
     u8 *self = (u8 *)arg0;
     s32 i;
 
@@ -381,8 +374,6 @@ struct Panel4055 {
     Label4055 name[12];
     Player4055 *player;
 };
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void Picture_SetPalettes(void *, void *);
 static inline u32 least4055(u32 value, u32 limit) {
     u32 r = limit;
@@ -552,8 +543,6 @@ void LifePitchChart_SetPos(void *arg0) {
 #pragma cplusplus on
 
 extern "C" void UpdateTask_End_4B1C(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 s32 titleTex4055 = 0x4007ecc8;
 void *lbl_1_data_132EC8[8] = {
     0, 0, (void *)LifePitchChart_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifePitchChart_UpdateColors, (void *)UpdateTask_End_4B1C, 0

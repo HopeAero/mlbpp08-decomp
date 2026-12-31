@@ -1,5 +1,8 @@
 /* Functions from 0x005B8698 to 0x005B9710 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
@@ -35,10 +38,7 @@ public:
 };
 #pragma cplusplus reset
 
-void *Memory_New(u32);
-void Screen_AttachNode(void *, void *);
 void Pane_Draw(void *);
-int Memory_Delete(void *);
 
 #pragma push
 #pragma cplusplus on
@@ -273,9 +273,6 @@ extern void fn_1_23C444(void);
 extern void fn_1_23C44C(void);
 extern void fn_1_23C5D0(void);
 extern void fn_1_23C5D8(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_14F698[26] = {

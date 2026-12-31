@@ -1,5 +1,6 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
 #include "engine/2d/pane.h"
 typedef struct Vec4f {
     f32 x;
@@ -342,9 +343,6 @@ __declspec(section ".ctors") static void (*const fn_1_F4C4_ctor)(void) = fn_1_F4
 extern void Screen_AttachNodeAt(void);
 extern void BatterGradeRow_Destroy(void);
 extern void BatterGradeRow_Build(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

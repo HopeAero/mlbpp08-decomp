@@ -1,5 +1,14 @@
 /* Functions from 0x00050FD8 to 0x000578B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
@@ -13,10 +22,6 @@ extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 #pragma cplusplus reset
 
 typedef struct Fn53FC0Struct {
@@ -140,14 +145,9 @@ struct VObjD0_50 {
 extern s32 s_positionText[32] ;
 extern void* lbl_1_data_50D8[26];
 void* WindowHandler_Create(void*);
-void* Picture_Create(void*);
 void* ListCursor_Create(void*);
-void* Memory_New(s32);
 void* LineTypeWindow_Init(void*);
-void Screen_AttachNode(void*, void*);
 extern void* lbl_1_data_4FA8[16];
-void Picture_Destroy(void*, s32);
-void Memory_Delete(void*);
 void* UniformRow_Create(void*, s32);
 s32 FileData_LoadPalette(s32, s32);
 void Picture_SetPalettes(void*, void*);
@@ -155,7 +155,6 @@ void UniformRow_ClearPalette(void*);
 void Math_CopyPoint(f32 *__restrict, f32 *__restrict);
 void NumberText_SetValue(void *, s32, s32, s32);
 void *UniformEditor_Create(void *);
-void Task_Start(void *, void *, s32);
 typedef struct Tbl3740 { u32 v[12]; } Tbl3740;
 s32 UniformEditor_GetRow(void*);
 void UniformEditor_SetTurnTarget(int*, int);
@@ -170,8 +169,6 @@ void* ColorWindow_Create(void*);
 s32 ListCursor_GetIndex(void*);
 s32 fn_1_26080(s32);
 s32 fn_1_26044(s32);
-void Picture_SetAutoPos(void*, s32);
-void Picture_Load(void*, s32, s32);
 void UniformEditor_DressFigures(void *, int);
 typedef struct Ids542A4 { s32 v[9]; } Ids542A4;
 extern void* lbl_1_data_4FE8[30];
@@ -314,8 +311,6 @@ s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveUp(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -328,7 +323,6 @@ extern void fn_1_14344(void);
 s32 Screen_GetLayer(void *, s32);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
-void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 
@@ -509,7 +503,6 @@ extern "C" void *LineTypeWindow_Destroy(u8 *arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
-extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 /* GUESS: never called, only its two constants are left in the file */
 static f32 clampUnit(f32 v) {
     if (v < 0.0f) return 0.0f;
@@ -1038,7 +1031,6 @@ static const u8 s_rowEnabled[3][12] = {
     { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
     { 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1 },
 };
-extern "C" void Task_Kill(void *);
 extern "C" void ModelFiles_ReleaseList(void *, s32);
 extern "C" s32 ModelFiles_HasMemory(void *);
 extern "C" void ModelFiles_ReleaseMemory(void *);
@@ -1251,8 +1243,6 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 ListCursor_MoveUp(void *);
 extern "C" s32 ListCursor_MoveDown(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void UniformEditor_OpenWindow(u8 *);
 extern "C" void UniformEditor_OnRowChanged(void *);
 extern "C" void UniformEditor_OnSideChanged(void *);
@@ -1330,8 +1320,6 @@ extern "C" s32 ListCursor_MoveUp(void *);
 extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #define OBJ55250(s) (*(V55250 **)((s) + 0x4868))
 /* Handles the buttons while a window of the uniform editor is open. */
 void UniformEditor_UpdateWindow(void * self_) {
@@ -2159,13 +2147,9 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
 s32 s_positionText[32] = {
     0x40032ea0, 0x40074600, 0x40074640, 0x40074680, 0x400746c0, 0x40074700, 0x40074740, 0x40074780, 0x400747c0,
     0x40074800, 0x40074840, 0x40074880, 0x400748c0, 0x40074900, 0x40074940, 0x40074980, 0x400749c0, 0x40074a00,
@@ -2227,7 +2211,6 @@ typedef struct Screen56EAC {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" void *Engine_GetGraphics(void);
 extern "C" s32 Screen_GetPixelWidth(void *);
 extern "C" s32 Screen_GetPixelHeight(void *);
 extern "C" void *GameRoot_GetScreenLayer(void);

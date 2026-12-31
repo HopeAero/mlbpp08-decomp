@@ -1,5 +1,10 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 #pragma cplusplus on
@@ -18,12 +23,8 @@ void *AbilityRow_Create(void *);
 void *AbilityRow_Destroy(void *, int);
 extern void *PitchBarHolder_Destroy(void *, int);
 void Pane_SetPos(void *);
-void *Memory_New(u32);
 void ComposedPictureHolder_InitNull(int *);
 void *LifePracticePanel_Create(void *);
-void Screen_AttachNode(void *, void *);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 struct fn_1_405DF8_cls {
     virtual void vf08();
@@ -44,9 +45,6 @@ struct fn_1_405DF8_cls {
 #pragma cplusplus reset
 
 void __destroy_arr(void *, void *, s32, s32);
-void Picture_Destroy(void *, s32);
-int Memory_Delete(void *);
-void Picture_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void *Math_ClearVec4(void *);
 
@@ -117,7 +115,6 @@ extern "C" void Pane_Draw(void *);
 
 #pragma cplusplus on
 
-extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus on
 
@@ -319,8 +316,6 @@ s32 Life_IsPitcher(void);
 void PanelHolder_Set(void *, void *);
 void Panel_SetPalette(void *, s32);
 void SeasonLayout_GetGridCellPosition(void *, s32, s32 *, s32, s32);
-void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
-void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 void NumberTextHolder_Set(void *, void *);
 void *NumberTextHolder_Access(void *);
 void *SeasonGradeIcon_New(void *);
@@ -346,7 +341,6 @@ void Vec_Add(void *, void *, void *);
 typedef struct VObj4088A8 VObj4088A8;
 extern "C" VObj4088A8 *PanelHolder_Access(void *);
 extern "C" s32 PanelHolder_Get(...);
-s16 *Layout_GetPlace(s32, s32);
 }
 #define PAGE4077(n) ((void *)PanelHolder_Access(&self->page[n]))
 #define OWNER4077(n) (((void *(*)(void *))PanelHolder_Get)(&self->page[n]))
@@ -621,9 +615,6 @@ typedef struct { u8 t[12]; } Tbl408588;
 __declspec(section ".rodata") static Tbl408588 lbl_1_rodata_292A8 = { { 6, 1, 2, 5, 4, 3, 0xc, 7, 8, 0xb, 0xa, 9 } };
 #pragma legacy_struct_alignment on
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 f32 lbl_1_data_1331BC[1] = { 4.0f };

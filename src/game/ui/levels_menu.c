@@ -1,6 +1,11 @@
 /* Functions from 0x00540674 to 0x0055065C of ovl_main, found by decomp-toolkit. */
 typedef struct Obj541 { void **vt; } Obj541;
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 s32 RosterScrollList_GetSelectedEntry(u8 *arg0);
 void ScrollList_SetCursorStill(void *arg0);
 typedef struct { s32 a, b, c; } L5BB54_Vec;
@@ -51,7 +56,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void WindowHolder_Init(void *, s32);
 extern void CursorFrameHolder_Init(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 extern s32 YesNoWindow_IsWaiting(s32);
 extern s32 YesNoWindow_ReadAnswer(s32);
 extern void LevelsMenu_SetState(void *, s32);
@@ -110,7 +114,6 @@ static inline void *L542CA4_Back(void *self) {
     }
     return L542CA4_Deref(p);
 }
-extern void *SurfBuilder_Create(int);
 static inline int L542CA4_Empty(void *self) {
     return M2C_FIELD(self, s32 *, 0xE0) == 0;
 }
@@ -300,7 +303,6 @@ extern "C" VCell540D94 *PictureHolder_Access(void *);
 extern s32 lbl_1_data_15A9C[];
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 struct Head541364 { s32 *vt; VObjDel44E4D4 *next; Head541364 *prev; };
 struct List541364 { s32 *vt; s32 size; s32 cap; s32 n; Head541364 head; };
 static inline void HeadInit541364(Head541364 *h) { h->next = 0; }
@@ -335,7 +337,6 @@ extern void Pane_SetRoot(void *, int);
 
 #pragma inline_depth(8)
 #pragma cplusplus on
-extern "C" void *Memory_NewInHeap(s32, s32);
 struct Block54238C { s32 *vt; Block54238C *next; Block54238C *prev; void *data[64]; };
 struct Deque54238C { s32 *vt; s32 size; s32 cap; s32 count; s32 *headVt; Block54238C *next; Block54238C *prev; };
 static inline s32 Abs54238C(s32 v) { return v < 0 ? -v : v; }
@@ -368,7 +369,6 @@ static inline void Push54238C(Deque54238C *q, void *p) {
 #pragma cplusplus reset
 #pragma inline_depth(smart)
 
-extern void *Memory_NewInHeap(s32, s32);
 
 #pragma use_lmw_stmw on
 
@@ -449,7 +449,6 @@ static inline void *L542CA4_Get_542A8C(void *self) {
 #pragma use_lmw_stmw reset
 #pragma inline_depth(8)
 #pragma cplusplus on
-extern "C" void *Memory_NewInHeap(s32, s32);
 struct Block543794 { s32 *vt; Block543794 *next; Block543794 *prev; void *data[64]; };
 struct Deque543794 { s32 *vt; s32 size; s32 cap; s32 count; s32 *headVt; Block543794 *next; Block543794 *prev; };
 static inline Block543794 *NewBlockA543794(void) {
@@ -518,7 +517,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 
 extern void NumberTextHolder_InitNull(void *);
 extern void NumberTextHolder_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberTextHolder_Set(void *, void *);
 extern void *NumberTextHolder_Access(void *);
@@ -535,7 +533,6 @@ extern void NumberText_SetColor(void *, s32);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -567,8 +564,6 @@ extern "C" int Input_IsCancelPressed(int);
 
 #pragma cplusplus on
 extern "C" s32 ScrollList_ResetToTop(void *, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -951,8 +946,6 @@ extern "C" int Input_IsCancelPressed(int);
 extern "C" int Input_IsDeletePressed(int);
 extern "C" int Input_IsHelpPressed(void);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void RosterScrollList_GoToBottom(void *);
 extern "C" void LevelsMenu_ChangeMode(void *, s32);
 extern "C" int ListCursor_MoveLeft(void *);
@@ -2215,7 +2208,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 s32 lbl_1_data_1465B8 = 0x40000b70;
 s32 lbl_1_data_1465BC[3] = { 0x400001ac, 0x400001b4, 0x400001b0 };
 void *lbl_1_data_1465C8[70] = {

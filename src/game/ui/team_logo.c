@@ -1,8 +1,11 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Fn24036CDel { public: virtual ~Fn24036CDel(); };
 #pragma cplusplus reset
@@ -21,12 +24,7 @@ extern void fn_1_85874(void *, s32);
 extern void PlayerListMark_Show(void *, s32);
 extern void Player_Create(void *);
 extern void Player_Destroy(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *Picture_Create(void *);
-extern void Picture_Destroy();
-extern void Screen_AttachNode(void *, void *);
-extern void Picture_SetAutoPos(void *, s32);
 extern void Picture_SetInset(void *, f32);
 extern void TeamLogo_SetPicture(void *, s32, s32);
 extern u32 Node_IsVisible(void *);
@@ -35,8 +33,6 @@ extern void TeamLogo_LoadPicture(void *);
 extern u8 *Arrange_GetTeam(s32);
 
 
-extern void Picture_SetLinearFilter(void *, s32);
-extern void Memory_Delete(void *);
 
 #pragma auto_inline off
 
@@ -900,9 +896,6 @@ extern void TeamLogo_SetTeam(void *, s32);
 #pragma opt_common_subs off
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

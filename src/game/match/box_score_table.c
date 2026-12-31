@@ -1,5 +1,9 @@
 /* Functions from 0x001AC50C to 0x001AD6EC of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Obj2 {
@@ -29,7 +33,6 @@ void *TableRowList_CreateItems(void *);
 void BoxScore_Release(void *);
 void BoxScore_Update(void *);
 void BoxScore_PlaceTable(void *);
-void Node_SetAlphaTree(void *, f32);
 #pragma cplusplus on
 class V1AC7DC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 class Obj1AC92C {
@@ -119,7 +122,6 @@ void *TableRowList_CreateEnd(void *arg0) {
 
 void TableRowList_ClearLinks(void *);
 void *TableRowList_DestroyItems(void *, int);
-int Memory_Delete(void *);
 void *TableRowList_DestroyItems(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_40690);
@@ -185,7 +187,6 @@ extern "C" void *TableRowList_Destroy(void *arg0, int arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Screen_DetachNode(void *);
 extern "C" void TableRowList_ClearPlace(s32 *);
 extern "C" void TableRowList_SetPlace(s32 *, s32 *);
 extern "C" void *TableRowList_GetEntry(void *);
@@ -575,7 +576,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_F68F0(void);
-extern void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_144D0[2] = { 11, 9 };
 s32 lbl_1_data_40528[9] = { 31, 1691, 1995, 2119, 1671, 3037, 537, 2124, 0 };
 s32 lbl_1_data_4054C = 0x400005ac;

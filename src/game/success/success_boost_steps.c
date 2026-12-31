@@ -1,5 +1,8 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef void (*VF214AF8)(void *, int);
@@ -34,7 +37,6 @@ static const s16 s211CCC_tbl5[11][2] = {
 };
 extern u8 gSuccessBoostTable[];
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void UpdateTask_Create(void *);
 extern void Sound_Post(int);
 #pragma cplusplus on
 class V1FC75C {
@@ -46,8 +48,6 @@ public:
 
 #include "item_data.h"
 extern void SuccessBoostMenu_PlaceGridCursor(u8 *arg0);
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 extern void Quad_Create(void *, void *);
 
 extern s32 SuccessBoostMenu_GetAbility(void *, s32);
@@ -97,7 +97,6 @@ extern void SuccessBoostMenu_Refresh(void *, s32);
 
 #pragma dont_inline reset
 
-extern void UpdateTask_Create(void *);
 
 #pragma dont_inline on
 
@@ -423,9 +422,7 @@ extern "C" void SuccessBoostMenu_PlaceGridCursor(u8 *arg0) {
 /* Opens the opening scene of the story. */
 void *SuccessPrologue_Open(void *arg0, void *arg1) {
     extern void* gSuccessPrologue[];
-    extern void *Memory_New(s32);
     extern void *SuccessPrologue_Create(void *, void *);
-    extern void Task_Start(void *, void *, s32);
     void *obj;
     if (gSuccessPrologue[0] != 0) {
         return 0;

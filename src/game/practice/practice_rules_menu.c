@@ -1,5 +1,11 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState lbl_1_bss_EAE0;
@@ -43,8 +49,6 @@ static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
 extern u8 *gMiniMatch;
-extern void Memory_Free(void *);
-extern void *Heap_Alloc(void *, s32, s32);
 extern u8 gMem1Heap[];
 void *memset(void *, int, unsigned long);
 /* Work area of this module: freed, reallocated and cleared section by section. */
@@ -84,7 +88,6 @@ extern u8 *gGameState;
 extern "C" {
 }
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
 extern void fn_1_E4D1C(void *);
 typedef struct Bits297E7C {
     u32 a : 3;
@@ -97,7 +100,6 @@ typedef struct Bits297E7C {
     u32 e : 2;
     u32 pad4 : 3;
 } Bits297E7C;
-extern void Memory_Delete(void *);
 extern void MenuScreen_Destroy(void *, int);
 extern s32 ListCursor_GetIndex(void *);
 extern void Screen_AddHelpItem(void *, s32);
@@ -131,8 +133,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
 }
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -205,10 +205,7 @@ extern void *Math_SetRect(void *, f32, f32, f32, f32);
 #pragma function_align reset
 
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
-#pragma cplusplus reset
 #pragma opt_optimizecontrolflow off
 typedef struct V28295C { f32 x, y, z, w; } __attribute__((aligned(16))) V28295C;
 
@@ -223,8 +220,6 @@ typedef struct V28295C { f32 x, y, z, w; } __attribute__((aligned(16))) V28295C;
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -687,8 +682,6 @@ extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 ListCursor_GetIndex(void *);
 extern void ListCursor_MoveUp(void *);
 extern void ListCursor_MoveDown(void *);
@@ -891,9 +884,6 @@ extern void Screen_AddTitle(void *, s32, u32);
 extern void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern void Screen_AddHelpButton(void *, s32, s32);
 extern void Screen_AddHelpItem(void *, s32);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddFromFile(void *, s32, u32);
-extern void *SurfBuilder_Build(void *, s32);
 extern void *FileData_LoadPalette(s32, u32);
 extern void Picture_SetData(void *, void *);
 }
@@ -1032,7 +1022,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_6E610[56] = {
     0, 0, (void *)PracticeRulesMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)PracticeRulesMenu_LoadFiles,

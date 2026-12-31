@@ -1,7 +1,9 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct S6F7C8 {
     s32 state;
@@ -57,7 +59,6 @@ struct V6E0F0 {
     virtual void v18(); virtual s32 v1C();
 };
 #pragma cplusplus reset
-extern void *Memory_NewInHeap(s32, s32);
 extern void *Task_Start(void *, s32, s32);
 #pragma cplusplus on
 struct B6887C { char pad[0x38]; };
@@ -77,7 +78,6 @@ static inline int IsKind67(C6707C *t) { return t->i31C == 6 || t->i31C == 7; }
 static inline int IsState8Kind67(C6707C *t) { return t->i318 == 8 && IsKind67(t); }
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 extern void SaveWindow_ShowMessage(void *, s32);
 #pragma scheduling off
 #pragma scheduling on
@@ -868,7 +868,6 @@ static inline s32 IsC6FE7C(u8 *p)
 #pragma function_align reset
 
 extern void Pane_Create(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *lbl_1_data_88B0[];
 #pragma cplusplus on
 
@@ -898,7 +897,6 @@ extern "C" void *FormIcon_New(void *arg0, s32 arg1) {
 
 extern "C" void *FormIcon_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_88B0[];
-    void Picture_Destroy(void *, s32);
     void Pane_Destroy(void *, s32);
     if (arg0 != 0) {
         u8 *p = (u8 *)arg0;
@@ -944,7 +942,6 @@ extern "C" void fn_1_159B8(void *, s32, s32);
 extern "C" void *fn_1_159C8(void *);
 extern "C" void PictureAnim_SetLoop(void *, s32);
 extern "C" void PictureAnim_SetSpeed(void *, f32);
-extern "C" void Picture_SetLinearFilter(void *, s32);
 #pragma cplusplus on
 /* the pictures of the face, by number */
 s32 faces70CCC[10] = { 0x40075FA4, 0x40075FFC, 0x40076054, 0x400760AC, 0x40076104, 0x4007615C, 0x400761B4, 0x400761FC, 0x400842CC, 0x40084324 };
@@ -1110,7 +1107,6 @@ extern "C" void FormIcon_UpdateChange(void *arg0) {
 #pragma cplusplus reset
 
 void *ZoneGrid_New(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4) {
-    void *Memory_NewInHeap(s32, s32);
     void *ZoneGrid_Create(void *, s32, s32, f32, f32);
     void *p = Memory_NewInHeap(0xb40, 1);
     if (p != 0) {
@@ -1126,9 +1122,6 @@ void *ZoneGrid_New(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4) {
 #pragma cplusplus on
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_TryCast(void);
 extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);

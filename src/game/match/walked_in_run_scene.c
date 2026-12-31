@@ -1,5 +1,9 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -49,7 +53,6 @@ extern void *gStadium;
 extern void FieldScene_RequestFiles(void *);
 extern void FileList_SetLoading(void *, int);
 extern void ModelSet_Destroy(void *, s32);
-extern void UpdateTask_Destroy(void *, int);
 extern void FieldScene_Build(void *);
 extern void FieldScene_CreateNodes(void *, int);
 extern void *Ballpark_GetStadium(void);
@@ -57,14 +60,12 @@ extern void Stadium_SetHighView(void *, int);
 extern void Stadium_SetCrowdLevel(void *, int);
 extern void Ballpark_SetFieldView(void *, int);
 extern void Stadium_ShowOutside(void);
-void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VObj502128 {
 public:
     virtual ~VObj502128();
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 extern void *FieldScene_Create(void *, void *);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
@@ -104,13 +105,11 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_141580[];
 extern void *lbl_1_bss_1E0A8[];
 extern void *lbl_1_bss_1E0B0[];
 extern void *lbl_1_data_1415C0[];
 extern void RecordedCamera_Create(void *, void *);
-extern void Task_Start(void *, void *, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -244,7 +243,6 @@ void *SpareScene_Open(void *arg0, void *arg1) {
 /* Closes the scene that the game never uses. */
 void SpareScene_Close(void) {
     extern void* lbl_1_bss_1E0A8[];
-    extern void Task_Kill(void*);
     if (lbl_1_bss_1E0A8[0] != 0) {
         if (lbl_1_bss_1E0A8[0] != 0) {
             Task_Kill(lbl_1_bss_1E0A8[0]);
@@ -376,7 +374,6 @@ void *WalkedInRunScene_Open(void *arg0, void *arg1) {
 /* Closes the scene of a run walked in. */
 void WalkedInRunScene_Close(void) {
     extern void* lbl_1_bss_1E0B0[];
-    extern void Task_Kill(void*);
     if (lbl_1_bss_1E0B0[0] != 0) {
         if (lbl_1_bss_1E0B0[0] != 0) {
             Task_Kill(lbl_1_bss_1E0B0[0]);
@@ -436,7 +433,6 @@ extern void FieldScene_Build(void *);
 extern void FieldScene_CreateNodes(void *, int);
 extern void RecordedCamera_Load(void *, s32, s32);
 extern void ModelSet_Init(void *, s32, s32);
-extern void *Memory_New(u32);
 extern void *SceneMan_Create(void *);
 extern void SceneMan_CreateModel(void *, void *, s32);
 extern void SceneMan_SetVisible(void *, s32);
@@ -711,8 +707,6 @@ extern void FieldScene_CreateLights(void);
 extern void FieldScene_WaitFiles(void);
 extern void FieldScene_UpdateLeave(void);
 extern void fn_1_5AEC8(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_141580[16] = {
     0, 0, (void *)SpareScene_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,
     (void *)SpareScene_Release, (void *)FieldScene_CreateNodes, (void *)FieldScene_CreateCamera, (void *)FieldScene_CreateLights,

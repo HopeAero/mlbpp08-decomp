@@ -1,5 +1,10 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 class VDel437404 {
@@ -14,8 +19,6 @@ void LifeCareerSheetMenu_Create(void *);
 void SeasonScreen_Create(void *);
 void ListCursor_Create(void *);
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 
 void* Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
@@ -74,7 +77,6 @@ extern void Slide_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void Math_ClearVec4(void *);
 extern void LifeCareerSheetMenu_Destroy(void*, int);
-extern void Memory_Delete(void*);
 extern void *Screen_GetLayer(void *, s32);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
 void *lbl_1_data_136300[1] = { (void *)0x1052 };
@@ -114,8 +116,6 @@ s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void LifeProfileMenu_HideFace(void *);
 void LifeProfileMenu_PlaceCursor(u8 *);
 
@@ -961,7 +961,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_136388[72] = {
     0, 0, (void *)LifeProfileMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifeProfileMenu_Release, (void *)LifeProfileMenu_Init, (void *)SeasonScreen_AreFilesReady,

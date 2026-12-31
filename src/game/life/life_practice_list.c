@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #include "pair.h"
 extern s32 Random_GetBelow(s32);
 s32 Life_IsPitcher(void);
@@ -26,7 +27,6 @@ extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
 void *LifeContactBook_Get(void);
 u8 *LifeContactBook_FindPerson(void *, int);
-void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 extern "C" {
 }

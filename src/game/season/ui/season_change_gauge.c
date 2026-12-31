@@ -1,14 +1,15 @@
 /* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 #pragma pack(push, 2)
 #pragma pack(pop)
 #pragma pack(push, 2)
 #pragma pack(pop)
-extern void Memory_Delete(void *);
 void *Season_GetMode(void);
-extern void *Memory_New(u32);
 #pragma cplusplus on
 class VObj_591BB8 {
 public:
@@ -25,7 +26,6 @@ public:
     virtual void vf08(s32);
 };
 extern "C" void *PlayerTable_GetById(void *);
-extern "C" void Screen_AttachNode(void *, void *);
 #pragma cplusplus reset
 u8 PlayerTable_GetMainPosition(void *);
 
@@ -596,9 +596,6 @@ void SeasonChangeGauge_Resume(u8 *arg0) {
 }
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_14CB40[16] = {

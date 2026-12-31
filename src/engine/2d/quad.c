@@ -1,5 +1,7 @@
 /* Functions from 0x8001C1E0 to 0x8001C918, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct VObj8001C360 {
@@ -31,7 +33,6 @@ void Color_SetFromBytes(f32 *, u8, u8, u8, u8);
 void **RenderState_GetOverlay(void);
 extern u8 gQuadTypeId[8];
 extern void *lbl_80146990[];
-void Memory_Delete(void *);
 static inline void SetColor8001C224(u8 *arg0, int arg1, void *arg2) {
     Color8001C414 c;
     Color8001C414 *s;
@@ -323,9 +324,6 @@ extern "C" void Quad_SetDefaultRenderState(void *arg0) {
 #pragma cplusplus reset
 
 extern void Node_Insert(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

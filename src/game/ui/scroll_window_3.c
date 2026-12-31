@@ -1,5 +1,9 @@
 /* Functions from 0x0054501C to 0x00545BF4 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 #define HAVE_S549738
 #pragma cplusplus on
@@ -15,7 +19,6 @@ extern "C" int ScrollNodeListIter_NotEqual(void *, void *);
 #pragma cplusplus reset
 void *ScrollList_Destroy(void *, s32);
 void *ScrollList_Create(void *);
-extern void Memory_Delete(void *);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 class VtObj_1_5449E8 {
@@ -69,8 +72,6 @@ extern "C" void ScrollListBase_SetActive(void *);
 extern "C" int ScrollList_IsBusy(Unk546C10 *);
 #pragma cplusplus reset
 
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, int);
 extern int ScrollListBase_GetCount(void *);
 void ScrollNodeListIter_Init(void *arg0, s32 arg1, s32 arg2);
 void ScrollRangeListIter_Init(void *arg0, s32 arg1, s32 arg2);
@@ -141,8 +142,6 @@ extern "C" void fn_1_5451E8(void *arg0);
 extern "C" void fn_1_54566C(void *);
 extern "C" void fn_1_546FE4(void *arg0);
 extern "C" void fn_1_547984(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
 #pragma cplusplus reset
 
@@ -151,11 +150,6 @@ extern int ScrollListBase_GetCount(void *);
 
 #pragma dont_inline reset
 
-extern void Screen_AttachNode(void *, void *);
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma dont_inline off
@@ -193,8 +187,6 @@ extern "C" void Memory_Delete(void *);
 #pragma inline_depth(8)
 #pragma inline_depth(smart)
 
-extern void Memory_Delete(void *);
-
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -202,8 +194,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 #pragma dont_inline reset

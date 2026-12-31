@@ -1,15 +1,17 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void *SurfBuilder_Create(s32);
 extern void *SurfBuilder_Build(void *, s32);
-extern void UpdateTask_Create(void *);
 extern u8 lbl_1_data_40EF8[];
 extern void InningBoard_Build(void *);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void Picture_Load(void *, s32, s32);
-extern void Memory_Delete(void *);
-extern void UpdateTask_Destroy(void *, int);
 #pragma cplusplus on
 struct V1CE0EC { virtual ~V1CE0EC(); };
 #pragma cplusplus reset
@@ -23,13 +25,10 @@ extern u8 *gGameState;
 extern void Picture_SetData(void *, void *);
 
 extern u8 *gMatch;
-extern void *Memory_NewInHeap(s32, s32);
 extern void CountPanel_Build(void *);
 extern void Picture_Destroy(void *, int);
 
-extern void *Task_Start(void *, void *, s32);
 
-void Screen_AttachNode(void *, s32);
 
 extern void Picture_Create(void *);
 
@@ -165,7 +164,6 @@ extern "C" void CountPanel_SetOuts(u8 *arg0, u8 arg1) {
     }
 }
 
-extern "C" void *Memory_NewInHeap(s32, s32);
 extern "C" void *InningBoard_Create(void *, s32, f32, f32, s32);
 extern "C" void NumberText_SetValue(void *, void *, s32, s32);
 /* Writes the minutes the match has lasted. */
@@ -312,9 +310,6 @@ extern "C" void InningBoard_Update(u8 *arg0) {
 
 extern "C" void CountPanel_Destroy(void);
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

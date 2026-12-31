@@ -1,5 +1,9 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
 
@@ -48,8 +52,6 @@ s32 Traits_GetWalkOff(u8 *);
 void ExhibitionMatchState_SetLevelStep(s32 *, s32, s32);
 void Uniform_BuildForMatch(void);
 void MatchState_SetBallparkTime(void);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
 extern void Match_RequestHudFiles();
@@ -92,7 +94,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11EC8[11];
 extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
-extern "C" void Memory_Delete(void *);
 #pragma always_inline reset
 #pragma cplusplus reset
 extern u8 *gMatch;
@@ -106,11 +107,8 @@ extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 extern s8 Traits_HasBackToBack(u8 *);
 extern s8 Traits_HasHotHitter(u8 *);
-extern void Memory_Delete(void *);
 
 void *Scene_GetManager(void);
-
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -123,12 +121,6 @@ extern void Memory_Delete(void *);
 #pragma pool_data on
 
 #pragma pool_data reset
-
-#pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma optimize_for_size on
@@ -170,8 +162,6 @@ extern "C" void *Engine_GetSound(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Sound_PlayEffect(void *, s32);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -198,7 +188,6 @@ public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
     virtual s32 v18(s32);
 };
-extern "C" void *Engine_GetPad(void);
 extern "C" Vt2F172C *PadManager_GetMergedPad(void *, s32);
 
 #pragma cplusplus reset
@@ -943,8 +932,6 @@ extern "C" void ExhibitionMatchState_RunSpareLoad(u8 *arg0);
 #pragma dont_reuse_strings on
 
 extern "C" void fn_1_2F0CA4(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 static StepEF d30C7E8[7] = { { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" } };
 #pragma dont_reuse_strings reset
 static PmfEF s0_30C7E8 = { 0, -1, (void (*)())ExhibitionMatchState_RequestPanels };
@@ -2446,8 +2433,6 @@ void Input_DecodeRunners(void *arg0)
     *(u32 *)(gField + 0x288) = f;
 }
 extern u8 *gField;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void RemoteShake_CountStrong(u8 *, u8, s32);
 extern void RemoteShake_CountWeak(u8 *, u8, s32);
 extern s32 RemoteShake_GetWeakCount(u8 *, u8, s32);

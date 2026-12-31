@@ -1,5 +1,10 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 u32 *LeaguePlayerFilter_Create(u32 *);
@@ -101,7 +106,6 @@ static inline BOOL InRange1B1C(s32 v) {
 }
 extern u8 *gField;
 extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 typedef struct Rod2_38E674 { s32 v[2]; } Rod2_38E674;
@@ -295,7 +299,6 @@ typedef struct Unk38Tbl { Unk38Vec e[3]; } Unk38Tbl;
 extern void **fn_1_C4074(void);
 
 extern void *Picture_AddEmpty(void);
-extern void Picture_Load(void *, s32, s32);
 static inline u32 read12BE48(u8 *table, s32 offset) {
     return *(u32 *)(table + offset);
 }
@@ -391,8 +394,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void *Memory_NewInHeap(s32, s32);
-extern void Memory_Delete(void *);
 void LeagueInput_Press(s32, s32);
 extern void fn_1_17308(void *);
 extern void Fade_UncoverFrom(s32, s32, s32, s32);
@@ -472,8 +473,6 @@ typedef struct Unk8003E330 {
 } Unk8003E330;
 
 extern void fn_1_CD87C(void *, int);
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 #pragma push
 #pragma optimize_for_size on
 
@@ -3009,7 +3008,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_27E28[4] = { 31, 1607, 1117, 0 };
 const s32 lbl_1_rodata_27E38[2] = { 0, 0 };
 

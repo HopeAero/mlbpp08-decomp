@@ -1,5 +1,11 @@
 /* Functions from 0x004DD938 to 0x004E2230 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -60,11 +66,8 @@ extern int Match_IsSuccessMode(void);
 extern u8 Player_GetOrigin(void *);
 extern u8 fn_1_76CAC(void *);
 extern void *lbl_1_data_1414F0[];
-extern s32 Picture_IsAutoPos(void *);
-extern void Picture_SetAutoPos(void *, s32);
 void *PlayerPlate_Create(void *);
 void *PlayerPlate_GetBackPicture(void *, s32);
-void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VCls4E1308 { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -74,9 +77,7 @@ class VCls4E1308 { public:
     virtual void vf48(); virtual void vf4C(s32, s32, s32);
 };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
 extern void PlayerPlateInfo_Set();
-extern void *Memory_NewInHeap(s32, s32);
 void *Player_GetSavedName(void *);
 extern unsigned int Node_IsVisible(void *);
 #pragma cplusplus on
@@ -87,10 +88,7 @@ class VCls5097CC { public: virtual void vf08(); virtual void vf0C(); virtual voi
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern s32 PlayerPlate_SetPlayer(u8 *, s32);
-extern void *Memory_New(u32);
 
-extern void Memory_Delete(void *);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void *lbl_1_bss_1E0A8[];
 extern void *lbl_1_bss_1E0B0[];
 #pragma cplusplus on
@@ -99,10 +97,7 @@ public:
     virtual void vf08(s32 a);
 };
 #pragma cplusplus reset
-extern void Task_Start(void *, void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -240,14 +235,9 @@ extern "C" void fn_1_63AF20(void);
 extern "C" void SeasonDataBase_StartSeason(void);
 extern "C" void SeasonDataBase_CopyStartingData(void);
 extern "C" void SeasonDataBase_AfterLoad(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
 #pragma fp_contract reset
 #pragma cplusplus reset
@@ -1634,7 +1624,6 @@ void *PlayerPlate_Create(void *p) {
     return arg0;
 }
 
-extern void Screen_DetachNode(void *);
 #pragma cplusplus on
 /* Deletes the plate with the name of a player and what it holds. */
 extern "C" void *PlayerPlate_Destroy(u8 *arg0, s32 arg1) {
@@ -1675,13 +1664,11 @@ extern "C" s32 Math_ClearVec4(...);
 extern "C" s32 PlayerPlateName_New(...);
 extern "C" {
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4E1514;
-void Screen_AttachNode(void *, void *);
 void PlayerPlate_SetBack(u8 *arg0, s32 arg1);
 void PlayerPlate_SetName(u8 *, s32);
 void PlayerPlate_SetForm(u8 *arg0, s32 arg1);
 void PlayerPlate_SetMarkVisible(u8 *arg0);
 void NumberText_SetValue(void *, s32, s32, s32);
-void Picture_Load(void *, s32, s32);
 extern s32 lbl_1_data_1414E8;
 extern s32 lbl_1_data_1414EC;
 }
@@ -1734,8 +1721,6 @@ extern "C" void PlayerPlate_Build(u8 *self, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern s32 Picture_IsAutoPos(void *);
-extern void Picture_SetAutoPos(void *, s32);
 extern void *lbl_1_data_1414F0[];
 void *PlayerPlate_Create(void *);
 void fn_1_4E16C0(void) {

@@ -1,5 +1,11 @@
 /* Functions from 0x00540674 to 0x005421D4 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void *PlayerTable_GetById(u16);
 extern void SeasonRosterNameRow_ShowEmptyRow(void *);
@@ -29,7 +35,6 @@ void PlayerRowCellHolder_InitNull(void *arg0);
 void FormIconHolder_InitNull(void *arg0);
 void *ScrollList_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 extern s32 lbl_1_data_15AB4[];
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -85,9 +90,7 @@ typedef struct UnkBits_1_328 {
 extern void *lbl_1_data_146408[];
 extern s32 lbl_1_data_15A78[];
 extern s32 lbl_1_data_15A84[];
-extern void *Memory_New(u32);
 extern void *RosterScrollList_Create(void *, int);
-extern void *Task_Start(void *, void *, int);
 extern int ScrollListBase_GetCount(void *);
 extern int ScrollListBase_GetIndex();
 extern void ScrollList_SetIndex(void *, int, int, int);
@@ -266,14 +269,9 @@ extern "C" void fn_1_546FE4(void *arg0);
 extern "C" void fn_1_547984(void);
 extern "C" void fn_1_D8B24(void);
 extern "C" void fn_1_D8BD4(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 const s32 lbl_1_rodata_36F20[4] = { 0x40000f14, 0x40000ea8, 0x40001214, 0x40001280 };
 const u32 lbl_1_rodata_36F30[2] = { 0x400012ec, 0x40001334 };
 const u32 lbl_1_rodata_36F38[2] = { 0x40001698, 0x400016e0 };
@@ -380,7 +378,6 @@ extern s32 lbl_1_data_1462A8[];
 extern const u32 lbl_1_rodata_36F38[2];
 extern const u32 lbl_1_rodata_36F30[2];
 extern s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
-extern void Picture_Load(void *, s32, u32);
 #pragma cplusplus on
 extern "C" void PlayerPlate_SetNumberVisible(void *, bool);
 #pragma cplusplus reset
@@ -545,7 +542,6 @@ void WindowDrawList_Init(s32 *arg0) {
     arg0[5] = (s32) (arg0 + 4);
 }
 
-extern void Screen_AttachNode(void *, void *);
 /* Sets up an empty list of background panels for a window. */
 void WindowPanelList_Init(s32 *arg0) {
     arg0[0x11C / 4] = (s32) ((s32 *)lbl_1_data_146414);
@@ -559,7 +555,6 @@ void WindowPanelList_Init(s32 *arg0) {
 }
 #pragma cplusplus on
 extern "C" void Window_Clear(void *);
-extern "C" void Memory_Delete(void *);
 struct Head541364 { s32 *vt; VObjDel44E4D4 *next; Head541364 *prev; };
 struct List541364 { s32 *vt; s32 size; s32 cap; s32 n; Head541364 head; };
 static inline void Dtor541364(List541364 *p, s32 *vt, s32 *headVt) {
@@ -848,7 +843,6 @@ void Window_SetImmediateDraw(void *arg0, u8 arg1);
 /* Finishes a batch of pictures and labels in a window so they render together. */
 void Window_FlushBatch(void *arg0);
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -858,7 +852,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 #pragma dont_inline reset

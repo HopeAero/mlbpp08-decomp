@@ -1,5 +1,12 @@
 /* Functions from 0x000F9848 to 0x000FC944 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 void *Scene_GetManager(void);
 void *LineupMenu_AppendTeamLogoFile(void *, void *);
@@ -50,13 +57,9 @@ struct Obj2DE0Owner {
     SObj2DE0 unk2DE0;
 };
 #pragma cplusplus reset
-void *Memory_New(s32);
-void Task_Start(void *, void *, s32);
 void *MinorPitcherMenu_Create(void *);
 void *LineupMenu_Create(void *);
 extern void *lbl_1_data_18EE4[];
-void Picture_Create(void *);
-void Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void CursorList_Create(void *);
 void ListCursor_Create(void *);
@@ -68,7 +71,6 @@ void *MinorPitcherColumn_Create(void *);
 void *MinorPitcherColumn_Destroy(void *, int);
 void Pane_Create(void *);
 void Pane_Destroy(void *, s32);
-void Memory_Delete(void *);
 
 /* Creates the screen for moving pitchers between the major and minor leagues. */
 void *MinorPitcherMenu_New(void *arg0) {
@@ -269,8 +271,6 @@ extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" void LineupMenu_RestoreBackup(void *);
 extern "C" void MinorPitcherMenu_ClampBullpenRow(void *);
 extern "C" void MinorPitcherMenu_ClampMinorsRow(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 /* Updates one frame of the minor-league pitcher screen in button, list, or scroll state. */
 extern "C" void MinorPitcherMenu_Update(VObj *arg0) {
     LineupMenu_Update(arg0);
@@ -521,7 +521,6 @@ extern u8 lbl_1_bss_82D8[];
 }
 extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void Screen_AttachNode(void *, void *);
 /* Builds the major-league and minor-league pitcher panels, scroll bars, rows, and cursors. */
 extern "C" void MinorPitcherMenu_BuildParts(u8 *self) {
     Match_GetSide(((SelfFA30C *)self)->vDC());
@@ -623,10 +622,8 @@ extern "C" void MinorPitcherMenu_BuildParts(u8 *self) {
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *LineupMenu_GetButtonPicture(s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 const f32 lbl_1_rodata_ECF0[2] = { 0.0f, 1.0f };
@@ -984,8 +981,6 @@ extern "C" void MinorPitcherMenu_ScrollBullpenDown(FBD24_Obj *arg0);
 extern "C" void MinorPitcherMenu_ScrollMinorsDown(FBD24_Obj *arg0);
 extern "C" void MinorPitcherMenu_ClampBullpenRow(void *arg0);
 extern "C" void MinorPitcherMenu_ClampMinorsRow(void *arg0);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #define S(o) (*(s32 *)(obj + o))
 /* Moves the cursor down in the starter, bullpen, or minors pitcher list, scrolling when needed. */
 void MinorPitcherMenu_MoveDown(VObj * obj_) {
@@ -1051,8 +1046,6 @@ void MinorPitcherMenu_MoveDown(VObj * obj_) {
 #pragma cplusplus reset
 
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void MinorPitcherMenu_ClampBullpenRow(void *);
 void MinorPitcherMenu_ScrollBullpenToTop(void *, s32);
 void ListCursor_SetIndex(void *, s32);
@@ -1111,8 +1104,6 @@ extern "C" void MinorPitcherMenu_SetPick(void *arg0, s32 arg1, s32 arg2);
 extern "C" void MinorPitcherMenu_ClampBullpenRow(void *arg0);
 extern "C" void MinorPitcherMenu_ClampMinorsRow(void *arg0);
 extern "C" int MinorPitcherMenu_ApplyMove(void *p);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 /* Picks up a pitcher or completes a swap, call-up, or send-down with the other list. */
 void MinorPitcherMenu_PressAccept(VObj * arg0_) {
     u8 * arg0 = (u8 *)arg0_;
@@ -1601,7 +1592,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_F68F0(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_18EE4[121] = {
     0, 0, (void *)MinorPitcherMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)MinorPitcherMenu_Release, (void *)MinorPitcherMenu_Init,

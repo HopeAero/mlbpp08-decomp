@@ -1,5 +1,8 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct S6F7C8 {
@@ -22,9 +25,7 @@ extern void (S6F7C8::*const __ptmf_null)();
 #pragma cplusplus reset
 #define RET_6B374 void *
 #define RETV_6B374 return arg0;
-extern void *Memory_NewInHeap(s32, s32);
 
-extern void Memory_Delete(void *);
 #pragma scheduling off
 #pragma scheduling on
 
@@ -537,7 +538,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-extern void *Memory_NewInHeap(s32, s32);
 
 #pragma scheduling on
 #pragma dont_inline on
@@ -654,11 +654,9 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma function_align reset
 
-extern void Screen_AttachNode(void *, void *);
 extern void Pane_Draw(void *);
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" s32 Picture_ResolveData(s32, s32);
 struct C71EAC;
 extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
@@ -692,10 +690,8 @@ struct VObj73E20 {
     virtual void vf08(s32);
 };
 
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus on
-extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 
 /* Makes a frame of nine pieces of one of the ready made kinds. */
@@ -723,7 +719,6 @@ typedef struct Vec2f {
 extern "C" s32 Picture_ResolveData(s32, s32);
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -815,9 +810,6 @@ void StretchFrame_SetColorStep(void *arg0, s32 arg1);
 #pragma inline_depth(8)
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 #pragma dont_inline reset
@@ -1084,9 +1076,6 @@ u8 CursorFrame_IsBlinking(u8 *arg0) {
 }
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 const u8 lbl_1_rodata_4560[236] = {

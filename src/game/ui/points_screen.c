@@ -1,5 +1,11 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" void fn_1_E4D1C(void *);
@@ -25,7 +31,6 @@ static inline u8 DD6A8_LimitByte(u8 value, u8 max)
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
-extern void Memory_DeleteArray(void *);
 extern void Picture_Create(void *);
 static inline void E592C_Free(void **slot) {
     if (*slot != 0) {
@@ -39,13 +44,11 @@ struct VObjD9998 {
 };
 #pragma cplusplus reset
 extern void FileLoader_ReleaseList(void *, s32);
-extern void *Engine_GetFiles(void);
 const u32 lbl_1_rodata_E3D0[] = { 31, 1607, 1636, 0 };
 void *PointsScreen_Create(void *);
 void LoadingSign_Show(s32);
 s32 Match_IsExhibitionMode(void);
 extern void Screen_SetState(void *, int);
-extern void Memory_Delete(void *);
 typedef struct E3564_Entry {
     void *unk0;
     void *unk4;
@@ -61,8 +64,6 @@ typedef struct E3564_Pool {
     void *unk194[0x20];
 } E3564_Pool;
 extern u8 gMem2Heap[32];
-extern void *Heap_Alloc(void *, s32, s32);
-extern void Memory_Free(void *);
 extern void FileLoader_Release(void *, void *);
 static inline int fn_1_E740C_valid(u32 idx) {
     if (idx > 14) {
@@ -71,7 +72,6 @@ static inline int fn_1_E740C_valid(u32 idx) {
     return 1;
 }
 
-extern void Memory_Delete(void *);
 void* Scene_GetManager(void);
 
 #pragma scheduling off
@@ -102,7 +102,6 @@ void* Scene_GetManager(void);
 
 extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 
-extern void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus reset
 
@@ -170,7 +169,6 @@ extern u8 *gMatch;
 
 #pragma function_align reset
 
-extern void Memory_Delete(void*);
 #pragma scheduling 750
 
 #pragma scheduling reset
@@ -562,7 +560,6 @@ extern "C" void *PointsScreen_Create(void *arg0) {
 extern "C" void *MenuScreen_Destroy(void *, int);
 extern "C" void Picture_Destroy(void *, s32);
 extern "C" void SlideGroup_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
 extern void *lbl_1_data_16080[];
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
@@ -746,8 +743,6 @@ extern "C" {
 void Screen_Update(void *);
 void Picture_Load(void *, int, void *);
 void Shop_EarnPoints(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void SlideGroup_Reset(void *);
 void SlideGroup_Add(void *, void *);
 void SlideGroup_StartAll(void *, s32, s32, s32, s32);
@@ -899,7 +894,6 @@ extern u8 gUnlockedExtras[];
 extern void Shop_AddPoints(u8 *, s32);
 extern s32 Shop_GetPoints(void *);
 extern void Shop_SetPoints(u8 *, s32);
-extern void Sound_PlayMusic(void *, s32, s32);
 /* Adds the points won to the ones the player has. */
 void Shop_EarnPoints(s32 arg0) {
     Shop_AddPoints(gUnlockedExtras, arg0);
@@ -926,7 +920,6 @@ void Shop_SetPoints(u8 *arg0, s32 arg1) {
 
 /* When the screen of the points is in, starts the digits one after another. */
 void PointsScreen_EndEnter(u8 *arg0) {
-    extern void *Engine_GetSound(void);
     Sound_PlayMusic(Engine_GetSound(), 0x3C04, 0);
     if (*(s32 *)(arg0 + 0x2938) == 0) {
         if (*(s32 *)(arg0 + 0x29B8) > 0) {
@@ -956,11 +949,6 @@ extern "C" {
 void fn_1_E5030(void *, s32, s32);
 void Screen_AddHelpItem(void *, s32);
 void *Screen_GetLayer(void *, s32);
-void Screen_AttachNode(void *, s32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
 Colour_E1C98 *Math_SetRect(Colour_E1C98 *, f32, f32, f32, f32);
 void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 void *NumberText_Create(void *, s32, s32);
@@ -980,18 +968,18 @@ extern "C" void PointsScreen_BuildParts(void *arg0) {
     s16 *pos;
     fn_1_E5030(self, 0x664, s_background_E0D88[self->mode]);
     Screen_AddHelpItem(self, 0);
-    Screen_AttachNode(self->page, (s32)Screen_GetLayer(self, 12));
+    Screen_AttachNode(self->page, (void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(self->page, 0);
     self->titleImage = SurfBuilder_Create(0x40);
     if (self->mode == 0) {
         for (s32 j = 0; j < 3; j++) SurfBuilder_AddFromFile(self->titleImage, 0x664, s_longTitle_E0D88[j]);
-        Screen_AttachNode(self->title, (s32)self->page);
+        Screen_AttachNode(self->title, (void *)self->page);
         Picture_Load(self->title, 0x664, SurfBuilder_Build(self->titleImage, 1));
         Pane_SetRoot(self->title, 0);
-        Screen_AttachNode(self->caption, (s32)self->page);
+        Screen_AttachNode(self->caption, (void *)self->page);
         Picture_Load(self->caption, 0x664, (void *)s_caption_E0D88[0]);
         Pane_SetRoot(self->caption, 0);
-        Screen_AttachNode(self->counter, (s32)self->page);
+        Screen_AttachNode(self->counter, (void *)self->page);
         Pane_SetRoot(self->counter, 0);
         Pane_SetClipping(self->counter, 1);
         Pane_SetRectTransformed(self->counter, 1);
@@ -1017,11 +1005,11 @@ extern "C" void PointsScreen_BuildParts(void *arg0) {
         }
     } else if (self->mode == 1) {
         for (s32 j = 0; j < 2; j++) SurfBuilder_AddFromFile(self->titleImage, 0x664, s_shortTitle_E0D88[j]);
-        Screen_AttachNode(self->title, (s32)self->page);
+        Screen_AttachNode(self->title, (void *)self->page);
         Picture_Load(self->title, 0x664, SurfBuilder_Build(self->titleImage, 1));
         Pane_SetRoot(self->title, 0);
     }
-    Screen_AttachNode(self->menu, (s32)Screen_GetLayer(self, 9));
+    Screen_AttachNode(self->menu, (void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->menu, 0);
     self->yes = (Widget_E0D88 *)Screen_CreatePanel(self->menu, 0);
     Pane_SetRoot(self->yes, 0);
@@ -1035,7 +1023,7 @@ extern "C" void PointsScreen_BuildParts(void *arg0) {
     Pane_SetPosXY(self->no, pos[0], pos[1]);
     self->questionImage = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->questionImage, 0x664, s_question_E0D88[0]);
-    Screen_AttachNode(self->question, (s32)self->menu);
+    Screen_AttachNode(self->question, (void *)self->menu);
     Pane_SetRoot(self->question, 0);
     Picture_SetData(self->question, SurfBuilder_Build(self->questionImage, 1));
     self->cursor = Screen_CreateButtonIcon(self->menu, 6);
@@ -1587,7 +1575,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 struct SparkPlan_E0D88 s_sparkPlan_E0D88[20] = {
     { 110.0f, 120.0f, 1.0f, 0.0f, 119 },
     { 220.0f, 100.0f, 0.5f, 0.0f, 115 },

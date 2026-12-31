@@ -1,5 +1,9 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
@@ -66,9 +70,6 @@ extern void *TradeMove_Copy(void *, void *);
 void AwardEntry_LoadPlayerClubDetails(void *, void *);
 void TeamNews_AddTrade(s32, void *);
 s32 PlayerWorth_Interpolate(s32 *, s32 *, s32 *, s32 *, s32 *, int);
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
 extern u32 fn_1_107A00(s32, s32, s32);
 extern void *Season_GetChangeFlags(void);
 extern void DayEvents_AddUserFlag(u32 *, u32);
@@ -113,12 +114,10 @@ s32 TeamHistory_ShouldAddClubRun(s32, s32);
 extern u16 fn_1_CD9F4(void *, s32);
 s32 TradeOffer_IsPending(void *arg0);
 void TradeOffer_Cancel(void *arg0);
-extern void Memory_Delete(void *);
 extern s32 fn_1_873A4(void *);
 /* record list refreshed by RenewalPlayerList_DrawVisibleRows: ten visible rows */
 extern s32 lbl_1_data_156970[3]; /* picture for values[0] above, equal to or below values[1] */
 extern s32 lbl_1_data_15697C[1];
-extern void Picture_Load(void *, s32, s32);
 void SeasonOwnPart_SetBatterOn(int);
 void SeasonOwnPart_SetBatterMoment(int);
 void fn_1_6393CC(int);
@@ -152,9 +151,6 @@ extern void IdList_Destroy(void *, s32);
 extern s32 Roster_FindPlayer(s32, s32);
 extern s32 BracketLine_IsTeam(void *, s32);
 extern u32 lbl_1_data_156E48[2];
-extern void *UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern u8 lbl_1_data_155190[];
 extern void TeamStats_AddWinVsAmerican(s32 arg0);
 extern void TeamStats_AddLossVsAmerican(s32 arg0);
@@ -294,7 +290,6 @@ static inline void *L612A14_Init(void *p) {
 extern u8 *TradeOffer_Get(void *);
 extern void TradeOffer_CountTrade(void *);
 extern void TradeOffer_SetPartner(void *, s32);
-void Memory_Delete(void *);
 typedef struct Pk9 { u32 a; u32 b; u8 c; } Pk9;
 s32 Team_GetDivision(void *);
 extern f32 StandingsRow_GetTeam(void);
@@ -317,8 +312,6 @@ public:
 };
 #pragma cplusplus reset
 struct D8008_Tree;
-extern void *Memory_New(int);
-extern void *Task_Start(void *, void *, int);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -459,8 +452,6 @@ typedef struct D8008_Tree {
     s32 cmp;
 } D8008_Tree;
 
-extern void Memory_Delete(void *);
-
 #pragma cplusplus on
 extern "C" void *Player_GetTeam(void *);
 extern "C" void *SeasonMessage_GetQueue(void);
@@ -548,7 +539,6 @@ typedef struct RankEntry {
     s32 value;
 } RankEntry;
 
-extern void Memory_Delete(void *);
 extern void *PlayerRanking_Create();
 
 #pragma dont_inline on
@@ -664,7 +654,6 @@ static inline void SetAnim_6118D8(void *widget, s32 kind, s32 variant) {
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -6625,8 +6614,6 @@ void * gLastSeasonTable[1];
 void * gRosterFiller[2];
 void * gCpuTrade[2];
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_156440[8] = {
     0, 0, (void *)SeasonCelebration_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SeasonCelebration_Update,
     (void *)fn_1_6399D8, 0

@@ -1,27 +1,25 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef void (*MenuCallback)(void);
 
-extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern void SurfBuilder_AddSurf(void *, s32);
 
 
 extern u8 lbl_1_data_5B88[];
 
 
-extern void Picture_Destroy(void *, int);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Obj59BB0 {
 public:
     virtual ~Obj59BB0();
 };
 #pragma cplusplus reset
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern __declspec(section ".rodata") s32 lbl_1_rodata_3900[];
 extern __declspec(section ".rodata") s32 lbl_1_rodata_38E0[];
 #pragma cplusplus on
@@ -100,9 +98,6 @@ void TeamGrid_Show(u8 *arg0);
 #pragma use_lmw_stmw on
 extern void Screen_AttachNodeAt(void);
 extern void *QuickPlayResult_Destroy(void *arg0, s32 arg1);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern s32 Pane_Draw(...);
 extern void Pane_UpdateMatrix(void);
@@ -110,7 +105,6 @@ extern void Pane_UpdateMatrix(void);
 #pragma use_lmw_stmw reset
 
 
-extern void Memory_Delete(void *);
 #pragma scheduling on
 
 #pragma scheduling reset

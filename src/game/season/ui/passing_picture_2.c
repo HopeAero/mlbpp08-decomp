@@ -1,11 +1,14 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern void *TradeReportList_Create(void *);
 extern void *TabbedRowList_Create(void *);
 extern void *lbl_1_data_14FB28[32];
@@ -52,7 +55,6 @@ struct Obj5BFB3C_Inner {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VCls5B9 {
 public:
@@ -95,9 +97,6 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -515,11 +514,8 @@ extern "C" void *TradeReportList_Destroy(void *self, s32 flag) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Node_SetVisible(void);
 extern void Pane_Update(void);
-extern void Node_DrawEntry(void);
 extern void Screen_AttachNodeAt(void);
-extern void Node_DrawChildren(void);
 extern void Pane_UpdateMatrix(void);
 
 void *lbl_1_data_14FAB8[3] = { 0, (void *)-1, (void *)PassingPicture_StepIdle };
@@ -535,8 +531,6 @@ void *lbl_1_data_14FAE8[16] = {
     (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)PassingPicture_Build
 };
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 extern void TabbedRowList_Update(void);
 extern void TabbedRowList_Release(void);
 extern void ScrollListBase_ClearCustomSteps(void);

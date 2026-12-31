@@ -1,5 +1,9 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -37,8 +41,6 @@ static inline void clearFlags6C0F58(void *p) {
     ((Flags6C0F58 *)((u8 *)p + 0x2D5E))->hi = 0;
     ((Flags6C0F58 *)((u8 *)p + 0x2D5E))->b = 0;
 }
-extern void Task_Start(void *, void *, s32);
-extern void *Memory_New(u32);
 #pragma cplusplus on
 class Obj6BD6D0 {
 };
@@ -52,7 +54,6 @@ extern unsigned int lbl_1_data_161AF0[3];
 extern void *lbl_1_data_161AB4[];
 typedef struct { u32 w[8]; } S6B8CF0;
 typedef struct { u16 a; s32 b; s32 c; s32 d; u8 e; u8 f; u16 g; u8 h; u8 i; s32 j; s32 k; } S6B8E04;
-extern void *Memory_NewInHeap(s32, s32);
 void *SeasonPracticeSavedList_CreateLink();
 extern void *SeasonPracticeManager_Get(void);
 extern void SeasonPracticeManager_SetPractice(void *, u16, s32, u8, u8, s32);
@@ -145,7 +146,6 @@ extern void SeasonPracticeEntryList_MoveNext(void *);
 extern void SeasonPracticeEntryList_GetEnd(void *, void *);
 extern s32 SeasonPracticeEntryList_AreDifferent(void *, void *);
 
-extern void Memory_Delete(void *);
 
 void *SeasonPracticePage_Create(void *);
 extern void __construct_array();
@@ -507,14 +507,9 @@ extern void *SeasonPracticeRoster_Destroy(void *arg0, s32 arg1);
 extern void SeasonPracticeSavedLink_GetPrevious(void);
 extern void SeasonPracticeSavedLink_GetNext(void);
 extern void SeasonPracticeSavedLink_GetEntry(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_1619F8[16] = {
     0, 0, (void *)SeasonPracticePage_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

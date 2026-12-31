@@ -1,5 +1,12 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 u8 *Life_GetNewPlayer(void);
@@ -11,9 +18,6 @@ extern s32 ListCursor_GetRow(void *);
 extern s32 ListCursor_GetColumn(void *);
 extern void PackedPlayer_SetThrowingHand(void *, u8);
 extern void PackedPlayer_SetBattingSide(void *, u8);
-void *Memory_New(u32);
-void Screen_AttachNode(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 extern void fn_1_4C05E4(void);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
@@ -82,20 +86,15 @@ struct fn_1_4029B0_cls {
 
 void LifeInputPanel_Release(void *);
 void *LifeAdvantagePanel_Create(void *);
-void Task_Start(void *, void *, s32);
 void *PanelPictureList_Init(void *);
 extern void *lbl_1_data_132738[];
 void ListCursor_Destroy(void *, s32);
 void Slide_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void fn_1_D8B7C(void *, s32);
-void Picture_Destroy(void *, s32);
 void LifeInputPanel_Destroy(void *, s32);
-int Memory_Delete(void *);
-void *Memory_NewInHeap(u32, s32);
 void *LifeHandPanel_Create(void *);
 void *LifeInputPanel_Create(void *);
-void Picture_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void *ListCursor_Create(void *);
 void *Math_ClearVec4(void *);
@@ -372,8 +371,6 @@ extern "C" void *ListCursor_MoveUp(void *);
 extern "C" void *ListCursor_MoveDown(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 }
 /* Handles the panel of advantages: moving, choosing the first and the second, and going back. */
 extern "C" void LifeAdvantagePanel_Update(u8 *self) {
@@ -481,11 +478,9 @@ extern "C" V4031EC_134 *Screen_CreatePanel(void *, s32);
 extern "C" void *LifeInputPanel_GetGroup(void *);
 extern "C" void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
 extern "C" void Math_CopyVec4_F118(f32 *, f32 *);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void PanelPictureList_Append(s32 *, s32 *);
 extern "C" void ListCursor_SetCount(void *, s32);
 extern "C" void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void LifeInputPanel_Build(void *);
 extern "C" V4031EC_840 *CursorFrame_New(void *, s32);
 extern "C" void *Picture_AddEmpty(void *);
@@ -633,8 +628,6 @@ extern "C" void LifeAdvantagePanel_PlaceCursor(u8 *arg0) {
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(arg0 + 0x7AC), (f32)(*(u16 *)(arg0 + 0x81E) + *(u16 *)(arg0 + 0x822) * ListCursor_GetColumn(arg0 + 0x7B0)), a);
 }
 extern "C" s32 Math_SetPoint(...);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 struct ScrollPos4027A0 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4027A0 { f32 v[4]; EmptyPos4027A0() {} } __attribute__((aligned(16)));
 struct ScrollMove4027A0 {
@@ -791,8 +784,6 @@ extern void LifeInputPanel_SetLevel(void);
 extern void LifeInputPanel_SetPoint(void);
 extern void LifeInputPanel_SetPos(void);
 extern void LifeInputPanel_SetVisible(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 s32 lbl_1_data_1324D8[34] = {
     0x400f685c, 0x400f68a4, 0x400f68ec, 0x400f6934, 0x400f697c, 0x400f69c4, 0x400f6a0c, 0x400f6a54, 0x400f6a9c,
     0x400f6ae4, 0x400f6b2c, 0x400f6b74, 0x400f6bbc, 0x400f6c04, 0x400f6c4c, 0x400f6c94, 0x400f6cdc, 0x400f6d24,
@@ -1039,7 +1030,6 @@ extern "C" {
     void *LifeInputPanel_GetGroup(void *);
     V4031EC_134 *Screen_CreatePanel(void *, s32);
     void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
-    void Picture_Load(void *, s32, s32);
     void Math_CopyVec4_F118(f32 *, f32 *);
     u32 __cvt_fp2unsigned(f32);
     void ListCursor_InitGrid(void *, s32, s32, s32, s32);
@@ -1118,8 +1108,6 @@ void LifeHandPanel_Open(void *arg0) {
 
 extern void *ListCursor_MoveUp(void *);
 extern void *ListCursor_MoveDown(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void LifeHandPanel_PlaceCursor(u8 *);
 #pragma cplusplus on
 /* Handles the buttons of the panel of hands. */

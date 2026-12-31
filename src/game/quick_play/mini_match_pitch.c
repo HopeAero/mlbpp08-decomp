@@ -1,5 +1,11 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
@@ -31,8 +37,6 @@ static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
 extern u8 *gMiniMatch;
-extern void Memory_Free(void *);
-extern void *Heap_Alloc(void *, s32, s32);
 extern u8 gMem1Heap[];
 void *memset(void *, int, unsigned long);
 /* Work area of this module: freed, reallocated and cleared section by section. */
@@ -95,9 +99,6 @@ s32 Player_GetNightGameTrait();
 extern void PlayerTable_HasCarelessTrait(void);
 extern void PlayerTable_HasNaturalCutTrait(void);
 extern void PlayerTable_HasGyroballTrait(void);
-extern void *Engine_GetSound(void);
-extern void *Memory_NewInHeap(s32, s32);
-extern void Memory_Delete(void *);
 
 extern void (*lbl_1_data_6E28C[])(void);
 
@@ -140,8 +141,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
 }
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 extern void (*lbl_1_data_6E280[])(void);
 
 void MiniMatch_SetManMovement(Unk28FA58Elem *, u32);
@@ -342,7 +341,6 @@ public:
     virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
     virtual void v38(); virtual void v3C();
 };
-extern "C" void Screen_AttachNode(void *, void *);
 /* Makes a window with a yes or no question and puts it on the screen. */
 extern "C" void *YesNoWindow_Add(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     V2828C0 *p = (V2828C0 *)Memory_NewInHeap(0x590, 1);
@@ -520,8 +518,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 /* Reads the buttons: left and right change the answer, accept and cancel close. */
 extern "C" void YesNoWindow_ReadButtons(Unk282E18 *self) {
     s8 *flag;
@@ -559,8 +555,6 @@ void YesNoWindow_Accept(void *arg0) {
 
 /* Goes to no first, and the second time closes the window with it. */
 void YesNoWindow_Cancel(void *arg0) {
-    void *Engine_GetSound(void);
-    void Sound_PlayEffect(void *, s32);
     void MessageWindow_Cancel(void *);
     void ButtonIcon_SetFrame(void *, s32);
     void *p;
@@ -579,10 +573,6 @@ void YesNoWindow_Cancel(void *arg0) {
 #pragma cplusplus on
 class V282FD8 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(void *); };
 typedef struct { s32 l, t, r, b; } R282FD8;
-extern "C" void *Memory_NewInHeap(s32, s32);
-extern "C" void *Picture_Create(void *);
-extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void *Picture_ResolveData(s32, s32);
 extern "C" void *Screen_CreateButtonIcon(void *, s32);
 extern "C" void Vec4_Set(void *, f32, f32, f32, f32);
@@ -3487,8 +3477,6 @@ extern void fn_1_288AD4(void);
 extern void fn_1_28BC04(void);
 extern void fn_1_28BC08(void);
 extern void fn_1_4C058(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 const u8 gPlayerGradeLetters[88] = {

@@ -1,5 +1,9 @@
 /* Functions from 0x005EBED8 to 0x005EC5C8 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
@@ -49,17 +53,13 @@ extern void SeasonPictureBand_SetPlace(void *, s32);
 extern void TimedValue_GetCurrentValue(void *);
 extern void TimedValue_GetProgress(void *);
 extern void Vec4_Set(void *, f32, f32, f32, f32);
-extern void Node_SetAlphaTree(void *, f32);
 extern void *Picture_AddEmpty(void *);
 extern void *TimedValue_New(void);
 extern void *Window_New(void *);
 extern void *Node_AddChild(void *);
-extern void Picture_Load(void *, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 
@@ -373,9 +373,6 @@ extern "C" void *Window_New(void *);
 
 #pragma fp_contract off
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

@@ -1,5 +1,9 @@
 /* Functions from 0x00425B94 to 0x00432FD4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void *lbl_1_data_1358F0[];
 #pragma cplusplus on
@@ -101,9 +105,7 @@ extern void Picture_Destroy(void *, int);
 extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 void Math_ClearVec4(void *);
-extern void *Memory_New(s32);
 extern void Task_Start(void *, s32, s32);
-extern void Memory_Delete(void *);
 extern void *SeasonScreen_Create(void *);
 extern void *lbl_1_data_1359E0[];
 void *LifeItemActions_Create(void *);
@@ -259,8 +261,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void CursorFrame_SetStill(s32, s32);
 extern "C" void Screen_SetState(void *, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -292,8 +292,6 @@ extern s32 Scene_GetPrevious(void);
 #pragma cplusplus on
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 class O426898 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(s32); };
 class V426898 { public:
     virtual void u0();
@@ -390,9 +388,7 @@ static inline u8 *g426C10(u8 *s, u8 i) { return s + i * 0x100 + 0x2c80; }
 
 #pragma dont_inline reset
 
-extern void *Memory_New(s32);
 extern void Task_Start(void *, s32, s32);
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma cplusplus reset
@@ -415,8 +411,6 @@ extern void Memory_Delete(void *);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void Screen_SetState(void *, s32);
 
 #pragma cplusplus on
@@ -800,8 +794,6 @@ void LifePropertyMenu_AskSellCar(u8 *self) {
 #pragma use_lmw_stmw reset
 #pragma legacy_struct_alignment reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void YesNoWindow_SetText(void *, s32, s32, s32, s32);
 void YesNoWindow_Open(void *, s32, s32);
 void Math_ClearVec4(void *);
@@ -2275,8 +2267,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void LifeItemFocus_UpdateSlide(u8 *);
 extern "C" void LifeItemFocus_EndSlide(u8 *);
 extern "C" void LifeItemFocus_PlaceAfterSlide(Flag0 *);
@@ -2645,7 +2635,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 extern const u8 lbl_1_rodata_2A4D4[12];
 extern const u8 lbl_1_rodata_2A4E0[336];
 const s32 lbl_1_rodata_2A4C8[3] = { 3998, 0x40000084, 0 };

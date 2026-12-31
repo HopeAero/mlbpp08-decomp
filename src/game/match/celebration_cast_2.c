@@ -1,5 +1,7 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/memory.h"
 #include "FCE6CWidget.h"
 
 #pragma cplusplus on
@@ -18,9 +20,7 @@ extern void RenderState_SetLighting(void *, int);
 extern void RenderState_SetCulling(void *, int);
 extern void *ModelNode_Init(void *);
 extern void ModelNode_SetRenderState(void *, void *);
-extern void *Memory_New(u32);
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 
@@ -216,7 +216,7 @@ extern void *FileData_LoadModel(s32, s32);
 #pragma cplusplus on
 
 extern "C" {
-void *Memory_New(u32); void Screen_AttachNode(void *, void *); void *FileData_LoadModel(s32, s32); void ModelNode_SetModel(void *, void *);
+  void *FileData_LoadModel(s32, s32); void ModelNode_SetModel(void *, void *);
 void ModelNode_SetRenderState(void *, void *); void RenderState_SetLighting(void *, int); }
 #pragma opt_common_subs off
 #pragma use_lmw_stmw off
@@ -265,8 +265,6 @@ struct Model755400 {
 extern "C" void Model_SetGloveShape(void *, s32);
 extern "C" void Model_DressPlayer(void *);
 extern "C" void Model_SetShadowMode(void *, int);
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void *Memory_New(u32);
 extern "C" void *ModelNode_Init(void *);
 extern "C" void *FileData_LoadModel(s32, s32);
 extern "C" void ModelNode_SetModel(void *, void *);

@@ -1,5 +1,9 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
@@ -46,7 +50,6 @@ struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 v
 #pragma cplusplus reset
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 struct Bits60F0 { u32 pad : 14; u32 val : 7; u32 rest : 11; };
 typedef struct {
@@ -67,11 +70,9 @@ static inline void E62AF7C_init(E62AF7C *e) {
     e->c = 0;
     e->d = 0;
 }
-extern void Memory_Delete(void *);
 /* record list refreshed by RenewalPlayerList_DrawVisibleRows: ten visible rows */
 extern s32 lbl_1_data_156970[3]; /* picture for values[0] above, equal to or below values[1] */
 extern s32 lbl_1_data_15697C[1];
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class Obj63999C {
 public:
@@ -82,9 +83,7 @@ public:
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern s32 BracketLine_IsTeam(void *, s32);
-extern void Memory_Delete(void *);
 extern u8 lbl_1_data_155190[];
-extern void Screen_AttachNode(void *, void *);
 extern void TeamList_CreateCopy(void *, void *);
 extern void TeamList_Destroy(void *, int);
 #pragma cplusplus on
@@ -165,7 +164,6 @@ static inline void *L612A14_Init(void *p) {
     *(s32 *)((u8 *)p + 0xE0) = 0;
     return p;
 }
-void Memory_Delete(void *);
 s32 Team_GetDivision(void *);
 extern u8 *Standings_GetLeagueRow(void *, s32);
 extern u8 *Standings_GetDivisionRow(void *, s32, s32);
@@ -175,12 +173,10 @@ static inline u8 *fn_1_slotGet(u8 slot, s32 a, s32 b) { u8 s = slot; return Stan
 static inline void fn_1_62B924_u8(u8 k, s32 a) { Standings_GetLeagueRow((void *)k, a); }
 extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
-extern void *Memory_New(int);
 extern void *Window_New();
 #include "unk8003E330.h"
 #include "pair.h"
 
-extern void Memory_Delete(void *);
 
 #pragma push
 #pragma ppc_iro_level 0
@@ -254,7 +250,6 @@ typedef struct RankEntry {
     s32 value;
 } RankEntry;
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -347,8 +342,6 @@ static inline void SetAnim_6118D8(void *widget, s32 kind, s32 variant) {
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void Screen_AttachNode(void *, void *);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -515,7 +508,6 @@ extern s32 Postseason_IsDivisionSeriesSetUp(s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
 #pragma use_lmw_stmw on
 
@@ -593,7 +585,6 @@ extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 #pragma cplusplus  on
 struct Id614BFC { u32 a[4]; } __attribute__((aligned(16)));
 extern "C" {
-extern void *Memory_New(int);
 }
 #pragma dont_inline on
 
@@ -1380,9 +1371,6 @@ s32 Schedule_CanUseOfficial(void) {
 }
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

@@ -1,5 +1,8 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
@@ -22,7 +25,6 @@ extern void Window_SetImmediateDraw(void *, s32);
 extern void *lbl_1_data_1627BC[];
 extern void *lbl_1_data_1627CC[];
 extern const f32 lbl_1_rodata_44730[];
-extern void Memory_Delete(void *);
 extern void NumberTextHolder_Destroy(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
 extern void Memory_DestroyHolder(void *, s32);
@@ -54,9 +56,7 @@ public:
     virtual void vf0C();
     virtual void vf10(int);
 };
-extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
-extern void *Memory_New(int);
 
 #pragma dont_inline on
 
@@ -145,7 +145,7 @@ extern "C" void *SeasonShopRow_New(void *arg0) {
         p = SeasonShopRow_Create((u8 *)p);
     }
     if (p != 0) {
-        Screen_AttachNode(p, (s32)arg0);
+        Screen_AttachNode(p, (void *)arg0);
         ((VCls40 *)p)->vf3C();
     }
     return p;
@@ -210,9 +210,6 @@ s32 SeasonShopItem_GetPicture(s32 arg0) {
 extern void SeasonShopRow_ShowItem(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

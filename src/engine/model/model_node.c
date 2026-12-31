@@ -1,5 +1,7 @@
 /* Functions from 0x800155E8 to 0x80015DBC, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct VObj800156C4 {
     virtual void vf08();
@@ -167,7 +169,6 @@ extern "C" void *ModelNode_Init(VObj800156C4 *arg0) {
 
 #pragma cplusplus on
 extern "C" void Node3D_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
 extern "C" void *ModelNode_Destroy(void *arg0, s32 arg1) {
     VObj800156C4 *p;
     if (arg0 != 0) {
@@ -305,9 +306,6 @@ void ModelNode_LoadMatrix(void *arg0) {
 
 extern void Node_EndDraw(void);
 extern void Node_Insert(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Node3D_Update(void);
 extern void Node3D_Draw(void);
 extern void Node3D_CalcMatrix(void);

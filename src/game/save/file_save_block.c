@@ -1,11 +1,10 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
-extern void *Memory_NewInHeap(s32, s32);
 extern s32 FileData_LoadPalette(s32, s32);
 extern void *ButtonIcon_GetKindData(u32);
 struct L5D0D0_Node;
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class V63794_Ret { public: u8 pad0[0x10]; u32 unk10; };
 class V63794_Mid {

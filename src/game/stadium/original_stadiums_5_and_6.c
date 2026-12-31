@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -586,7 +587,6 @@ extern void fn_1_6E5ACC(void);
 extern void fn_1_6E5CE8(void);
 extern void fn_1_6E5CEC(void);
 extern void fn_1_6E82F4(void);
-extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_45BE8[2] = { 0.001f, 0.0f };
 f32 lbl_1_data_1667E8[2] = { 0.0001f, 0.0f };
 void *lbl_1_data_1667F0[44] = {

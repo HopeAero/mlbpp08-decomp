@@ -1,6 +1,7 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "engine/2d/update_task.h"
 #pragma cplusplus on
 const char *lbl_1_data_14D24 = "pawameja3";
 const char *lbl_1_data_14D30 = ".dat";
@@ -556,7 +557,6 @@ extern void Scene_UpdateManager(void);
 extern void fn_1_DA150(void);
 extern void fn_1_DAA8C(void);
 extern void fn_1_DAA94(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_15B08[8] = {
     0, 0, (void *)Scene_DestroyManager, (void *)UpdateTask_TryCast, (void *)Scene_DrawManager, (void *)Scene_UpdateManager,
     (void *)Scene_CloseManager, (void *)Scene_SetupManagerView

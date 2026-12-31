@@ -1,5 +1,8 @@
 /* Functions from 0x00648348 to 0x00649DB4 of ovl_main. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
@@ -74,7 +77,6 @@ extern void *Picture_AddFromFile(void *, s32, s32, s32);
 extern void PictureHolder_Set(void *, void *);
 extern void *SeasonTextRoll_Create(void *);
 extern void Math_ClearRect(void *);
-extern void Memory_Delete(void *);
 extern void *Window_New(void);
 extern void WindowHolder_Set(void *, void *);
 extern void *WindowHolder_Access(void *);
@@ -598,7 +600,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 #pragma use_lmw_stmw reset
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
@@ -746,7 +747,6 @@ struct Roll649794 {
 extern "C" void *NodeHolder_Access(void *);
 extern "C" void *PictureHolder_Access(void *);
 extern "C" void SeasonTextRoll_SetStep(void *, int);
-extern "C" void Node_SetAlpha(void *, f32);
 extern "C" const f32 lbl_1_rodata_3FCE8;
 #pragma dont_inline off
 #pragma fp_contract off

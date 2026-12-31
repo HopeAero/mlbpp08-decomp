@@ -1,5 +1,7 @@
 /* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -40,7 +42,6 @@ static inline void fn_vcall44(s32 o) { ((VObjD *)o)->f44(); }
 static inline void fn_vcall48(s32 o) { ((VObjD *)o)->f48(); }
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -543,9 +544,6 @@ extern void *SeasonRegisterPage_GetName(void *arg0, u32 arg1);
 
 extern void Screen_AttachNodeAt(void);
 extern void SeasonRegisterPage_DestroyThunk(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_161E88[18] = {

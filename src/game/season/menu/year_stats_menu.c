@@ -1,5 +1,11 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Ptmf56E6D4 {
@@ -15,7 +21,6 @@ struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 typedef struct { s32 a, b, c; } Words3_5739;
 static inline void cp573174(void *dst, void *src) {
@@ -122,9 +127,6 @@ extern void fn_1_230DD0(void *);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_E4D1C(void *);
-extern void Memory_Delete(void *);
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 extern void fn_1_14348(void *);
 extern void ListCursor_Destroy(void *, s32);
 typedef struct Unk55CDA8 {
@@ -162,8 +164,6 @@ public:
     virtual void vf10(s32);
 };
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-extern "C" void *Memory_New(u32);
-extern "C" void Memory_Delete(void *);
 extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30] */
 extern const s32 rowCounts563880[];
 class Unk55D030 {
@@ -217,8 +217,6 @@ public:
     virtual void vfC0(s32, s32);
 };
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void Screen_SetState(void *, s32);
 extern void NameKeyboard_Create(void *);
 
@@ -265,7 +263,6 @@ extern "C" void Screen_UpdateReturn(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -406,7 +403,6 @@ extern "C" s32 SeasonPlayerNameMenu_OpenVoiceEditor(Unk5654E0 *arg0) {
 }
 #pragma cplusplus reset
 
-void *Memory_New(u32);
 void *SeasonPlayerVoiceMenu_Create(void *);
 /* Opens the player voice picker screen. */
 void *SeasonPlayerVoiceMenu_New(void *arg0) {
@@ -533,7 +529,6 @@ int SeasonSceneConfig_ContainsScene(s32 *arg0, s32 arg1);
 
 #pragma dont_inline on
 
-extern void UpdateTask_TryCast(void);
 extern void Screen_RunState(void);
 extern void Screen_WaitFiles(void);
 extern void Screen_StartBuild(void);
@@ -971,8 +966,6 @@ s32 SeasonSceneRecord_GetTransitionCode(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
 
-void *Engine_GetSound(void);
-void Sound_FadeOutMusic(void *, s32);
 void SeasonSceneAudio_FadeOutMusic(void)
 {
     Sound_FadeOutMusic(Engine_GetSound(), 0x408);
@@ -1352,8 +1345,6 @@ extern "C" void YearStatsMenu_HandleYearCursor(void *arg0) {
     }
 }
 
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void Screen_SetState(void *, s32);
 extern "C" void YearStatsMenu_SetStep(void *, s32);
 /* Switches batting and pitching views or goes back to year selection. */
@@ -1427,7 +1418,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_39D08[2] = { 1703, 0 };
 const f32 lbl_1_rodata_39D10[1] = { 0.0f };
 const f32 lbl_1_rodata_39D14[1] = { 1.0f };
@@ -1798,7 +1788,6 @@ void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSizeVector(void *, Rect_565F8C);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void Picture_SetAutoPos(void *, s32);
 void *SeasonHelpArrows_New(void *);
 void PageArrows_MoveIconsToLayout(void *, s32, s32 *);
 void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);

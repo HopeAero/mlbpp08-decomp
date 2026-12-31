@@ -1,5 +1,8 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 class Vt570318 {
@@ -50,9 +53,6 @@ extern void fn_1_230DD0(void *);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_E4D1C(void *);
-extern void Memory_Delete(void *);
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 extern void fn_1_14348(void *);
 void SeasonScreen_Build(void *);
 void SeasonScreen_RequestCommonFiles(void *);
@@ -68,8 +68,6 @@ class Unk571Del {
 public:
     virtual ~Unk571Del();
 };
-extern "C" void *Memory_New(u32);
-extern "C" void Memory_Delete(void *);
 extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30] */
 extern const s32 rowCounts563880[];
 #pragma cplusplus reset
@@ -145,7 +143,6 @@ extern "C" void Screen_UpdateReturn(void *);
 
 #pragma cplusplus reset
 
-void *Memory_New(u32);
 
 #pragma cplusplus on
 
@@ -678,7 +675,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void * lbl_1_data_149D68[90] = {
     0, 0, (void *)WeeklyAwardsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)WeeklyAwardsMenu_Release, (void *)WeeklyAwardsMenu_Init, (void *)SeasonScreen_AreFilesReady, (void *)WeeklyAwardsMenu_RequestFiles,

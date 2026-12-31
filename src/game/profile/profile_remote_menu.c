@@ -1,11 +1,17 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void Screen_SetState(void *, s32);
 extern void *lbl_1_data_145128[];
 void ProfileStepList_ClearLinks(void *);
 s32 ProfileStepList_DestroyEnd(s32, int);
-extern int Memory_Delete(void *);
 void Screen_ClearHelpBar(void *);
 void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
@@ -22,8 +28,6 @@ struct V52373C { virtual void vf08(int); };
 struct V522EF0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); u8 pad[0xFC]; };
 #pragma cplusplus reset
 void *Profile_GetText(s32);
-void *Memory_NewInHeap(s32, s32);
-extern void Task_Start(void *, void *, s32);
 void MenuScreen_Init(void *);
 void fn_1_E4D1C(void *);
 void MenuScreen_Refresh(void *);
@@ -169,7 +173,6 @@ s32 ProfileStepList_DestroyEnd(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern int Memory_Delete(void *);
 void ProfileStepList_FreeLink(void *arg0) { Memory_Delete(arg0); }
 
 #pragma dont_inline on
@@ -383,20 +386,14 @@ void ListCursor_InitLine(void *, s32, s32, s32);
 void *Screen_CreatePanel(void *, s32);
 void Panel_SetPalette(void *, s32);
 void Screen_AddPicture(void *, s32, s32, s32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void Screen_AttachNode(void *, void *);
 void Picture_SetData(void *, void *);
-void *SurfBuilder_Build(void *, s32);
 void *Label_Add(void *, s32, u16);
-void SurfBuilder_AddGroup(void *, s32, s32);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 void CursorFrame_SetKind(void *, s32);
 void ProfileSaveJob_Start(void *);
 void *TransferWindow_New(void *, s32);
 void *RemoteSavePort_New(void *, s32);
-void *Memory_NewArrayInHeap(s32, s32);
 void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetLines(void *, s32);
 }
@@ -811,8 +808,6 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsDataPressed(s32);
 void *ProfileSaveJob_GetCurrent(void);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_MoveRight(void *);
 s32 ListCursor_MoveLeft(void *);
@@ -1370,7 +1365,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_145030[62] = {
     0, 0, (void *)ProfileRemoteMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)ProfileRemoteMenu_RequestFiles,

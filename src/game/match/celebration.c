@@ -1,5 +1,11 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "FCE6CWidget.h"
 typedef struct S7535E4 {
     u8 pad0[0x54];
@@ -63,7 +69,6 @@ extern void CameraDirector_UseCamera(void *, s32);
 
 extern void RecordedCamera_Destroy(void *, s32);
 extern void ModelSet_Destroy(void *, s32);
-extern void *Engine_GetGraphics(void);
 extern void fn_80044A08(void *, s32);
 #pragma cplusplus on
 class V77499C {
@@ -100,18 +105,13 @@ extern void RenderState_SetLighting(void *, int);
 extern void RenderState_SetCulling(void *, int);
 extern void *ModelNode_Init(void *);
 extern void ModelNode_SetRenderState(void *, void *);
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern u8 *gMatch;
 extern void *gAtBat[];
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
-extern void UpdateTask_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 
@@ -146,8 +146,6 @@ extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
@@ -215,7 +213,6 @@ extern int Fade_IsRunning();
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 
-extern void UpdateTask_OnMessage(void *);
 
 #pragma cplusplus on
 struct PtmfHolder714A14;
@@ -231,7 +228,6 @@ struct PtmfHolder714A14 {
 
 #pragma dont_inline reset
 
-extern s32 Engine_GetPad(void);
 extern f32 Fade_GetOpacity(void);
 
 #pragma dont_inline on
@@ -581,7 +577,6 @@ void CelebrationCast_SetShot(void *, s32);
 s32 CelebrationCast_Update(void *);
 f32 Fade_GetOpacity(void);
 void Fade_StartUncover(void);
-void *Engine_GetRootNode(void);
 void Layout_LoadPoint(void *, s32, s32);
 void *PictureGroup_New(void *);
 void PictureGroup_Load(void *, s32, s32);
@@ -949,7 +944,7 @@ extern "C" void Pennant_FreeParts(void *arg0) {
 }
 typedef struct D7541D4 { u32 magic; u32 size; void *data; void *x; } D7541D4;
 extern "C" {
-void *Memory_New(u32); void Screen_AttachNode(void *, void *); void *FileData_LoadModel(s32, s32); void ModelNode_SetModel(void *, void *);
+  void *FileData_LoadModel(s32, s32); void ModelNode_SetModel(void *, void *);
 void ModelNode_SetRenderState(void *, void *); void RenderState_SetLighting(void *, int); 
 }
 #pragma inline_depth(8)
@@ -959,7 +954,6 @@ extern "C" void FieldScene_RunState(void);
 extern "C" void FieldScene_CreateCamera(void);
 extern "C" void FieldScene_CreateLights(void);
 extern "C" void FieldScene_UpdateLeave(void);
-extern "C" void UpdateTask_TryCast(void);
 void *lbl_1_data_168518[40] = {
     0, (void *)0xffffffff, (void *)fn_1_753544, 0, (void *)0xffffffff, (void *)fn_1_753544, 0, (void *)0xffffffff,
     (void *)Celebration_UpdateUnusedFirstShot, 0, (void *)0xffffffff, (void *)Celebration_UpdateUnusedSecondShot, 0,

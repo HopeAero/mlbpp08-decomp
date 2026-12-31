@@ -1,5 +1,10 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 extern u32 lbl_1_data_12A150[];
@@ -102,8 +107,6 @@ static inline BOOL InRange1B1C(s32 v) {
     return 0;
 }
 extern u8 *gField;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void *SeasonTeamCell_New(void *, s32, u8);
 #pragma cplusplus on
 extern "C" {
@@ -176,7 +179,6 @@ typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 
 extern void *Picture_AddEmpty(void);
-extern void Picture_Load(void *, s32, s32);
 static inline u32 read12BE48(u8 *table, s32 offset) {
     return *(u32 *)(table + offset);
 }
@@ -211,9 +213,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void *Memory_NewInHeap(s32, s32);
-extern void Memory_Delete(void *);
-void *Engine_GetSound(void);
 
 typedef struct Unk3DD330 {
     s32 unk0;
@@ -230,7 +229,6 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 
-void *Memory_New(u32);
 #pragma push
 #pragma optimize_for_size on
 
@@ -557,7 +555,6 @@ extern "C" void LeagueRankRow_SetPlace(u8 *arg0, s32 arg1);
 extern "C" void *LeagueRankRow_New(s32 arg0);
 extern "C" void *LeagueRankBoard_New(s32 arg0);
 
-extern "C" void *Engine_GetSound(void);
 
 #pragma cplusplus reset
 
@@ -747,8 +744,6 @@ static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
 
 #pragma cplusplus on
 extern "C" {
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 }
 
 #pragma cplusplus reset
@@ -1190,9 +1185,6 @@ extern "C" void *LeagueRankRowChunk_Destroy(void *arg0, s32 arg1) {
 }
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

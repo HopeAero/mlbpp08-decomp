@@ -1,5 +1,6 @@
 /* Functions from 0x8002250C to 0x8002BA38, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 extern const f32 lbl_8031BC50[1];
 extern const f32 lbl_8031BC60[1];
 extern const f32 lbl_8031BCB0[1], lbl_8031BCB4[1];
@@ -184,7 +185,6 @@ s32 Sound_GetWaveMemory(void);
 u32 Engine_GetTick(void) {
     return OSGetTick();
 }
-void *Memory_NewArray(u32);
 void *__construct_new_array(void *, void *, void *, u32, s32);
 extern void (*lbl_802366D0[32])(void *);
 extern s32 lbl_8031ABE8;
@@ -649,7 +649,6 @@ void DrawListNode_Init(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-void Memory_Delete(void *);
 int DrawListNode_Destroy(int arg0, int arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) {
@@ -661,7 +660,6 @@ int DrawListNode_Destroy(int arg0, int arg1) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void *Memory_NewInHeap(u32, s32);
 extern "C" void *TexQuad_Create(void *, s32, s32, s32, s32, const Vec4A8002 &, const Vec4A8002 &, const Vec4A8002 &, const Vec4A8002 &);
 /* A textured rectangle made as a small model, with one colour per corner; arg3 says which corner is the origin. */
 extern "C" void *TexQuad_New(s32 arg0, s32 arg1, s32 arg2, s32 arg3, const Vec4A8002 *arg4, const Vec4A8002 *arg5, const Vec4A8002 *arg6, const Vec4A8002 *arg7) {

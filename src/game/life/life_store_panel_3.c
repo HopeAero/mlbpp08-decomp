@@ -1,5 +1,12 @@
 /* Functions from 0x004633E8 to 0x0046474C of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 class Obj464214 {
@@ -41,14 +48,10 @@ void *Player_Destroy(void *, int);
 extern void TalkPanel_Create(void*);
 extern void TalkPanel_Build(void*);
 extern void TalkPanel_Destroy(void *, int);
-extern void Task_Start(void *, void *, s32);
-extern void *Memory_New(u32);
 extern void *TalkPanel_GetKind(void *);
 extern void *TalkPanel_GetContent(void *);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void *Screen_CreatePanel(void *);
 extern void InsertPanel_LoadFiles(void*, void*);
-extern void Picture_Create(void*);
 extern void PanelHolder_Init(void *, int);
 extern void CursorFrameHolder_Init(void *, int);
 extern void NodeGroup_Create(void *);
@@ -74,18 +77,13 @@ struct Unk463678V {
 };
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
-
 #pragma dont_inline on
 
-extern void Screen_AttachNode(void *, void *);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -121,8 +119,6 @@ extern void PanelHolder_Destroy(void *, int);
 extern "C" {
 void CursorFrameHolder_Destroy(void *, int);
 void ListCursor_Destroy(void *, s32);
-void Picture_Destroy(void *, int);
-void Memory_Delete(void *);
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -173,24 +169,16 @@ extern void *CursorFrameHolder_Access(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
-extern void Picture_Destroy(void *, int);
 
 #pragma cplusplus on
 extern "C" {
 u8 (LifeSeason_GetTeamMood)(void *arg0);
-void TalkPanel_Build(void *); void Screen_AttachNode(void *, void *); void *TalkPanel_GetContent(void *);
- s16 *Layout_GetPlace(s32, s32); 
+void TalkPanel_Build(void *);  void *TalkPanel_GetContent(void *);
 #pragma fp_contract off
 extern void LifeNewTeammatesPanel_Build(u8 *self);
 extern void *LifeNewTeammatesPanel_Destroy(void *arg0, s32 arg1);
@@ -215,8 +203,6 @@ extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
 extern void TalkPanel_HasMorePages(void);
 extern void TalkPanel_NeedsAccept(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 
 }
 #pragma cplusplus reset
@@ -420,7 +406,7 @@ extern "C" {
 void TradeRecord_Init(void *); s32 Life_GetPlayerTeam(void); s32 TeamNews_GetTradeCount(s32); void *TeamNews_GetTrade(s32, s32);
 s32 Season_GetShortYear(void); s32 Player_GetTeam(u16); void *PlayerTable_GetById(u16); void Player_Unpack(void *, void *); s32 Roster_GetPlayerSlot(u16);
 void Player_ReadRosterEntry(void *, s32); 
-void *PanelHolder_Get(void *); void Picture_Load(void *, s32, s32); 
+void *PanelHolder_Get(void *);  
 s16 PlayerPlate_GetWidth(void); 
 void *PlayerPlate_New(void *, s32); 
 void *PlayerCard_CreateIn(void *, void *, s32, s32, s32); void *PlayerCard_GetNode(void);
@@ -659,8 +645,6 @@ extern void ListCursor_MoveUp(void *);
 extern s32 ListCursor_DidMove(void *);
 extern s32 ListCursor_DidWrap(void *);
 extern void ListCursor_MoveDown(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern u16 Player_GetId(void *);
 extern void LifeTalk_GreetTeammate(u16);
 void LifeNewTeammatesPanel_UpdateScroll(u8 *arg0);

@@ -1,5 +1,10 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 typedef struct Fn4A2A60Obj {
@@ -50,14 +55,11 @@ static inline void SetStat4ADD94(Stats4ADD94 *s, s32 i, u8 v) { s->v[i] = v; }
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern void Picture_Create(void *);
 extern void Pane_Draw(void *);
 extern void *LifeClubIcons_New(void *);
 static inline s32 get49C420(s32 *p) { return p[3]; }
-extern void Memory_Delete(void *);
 typedef struct V3_49B5D4 { s32 x, y, z; } V3_49B5D4;
 static inline void cpv3_49B5D4(V3_49B5D4 *d, const V3_49B5D4 *s) { *d = *s; }
-extern void Picture_Destroy(void *, s32);
 extern void *lbl_1_data_13D388[];
 extern void SeasonTeamCellHolder_InitNull(void);
 extern void SeasonTeamCellHolder_Destroy(void);
@@ -66,10 +68,6 @@ extern void LifeClubIcons_Build(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Layout_LoadPoint(f32 *, s32, s32);
 extern void Math_ClearVec4(void *);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern u8 Life_GetCareerClubCount(void);
 
 // The sequence data precedes five nonvirtual member-function descriptors.
@@ -89,8 +87,6 @@ public:
 #pragma cplusplus reset
 extern s32 LifeSeason_GetStartKind(void);
 
-extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
 
 #pragma use_lmw_stmw on
 
@@ -140,7 +136,6 @@ extern void *Memory_New(u32);
 
 #pragma cplusplus reset
 
-extern void Screen_DetachNode(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -185,10 +180,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on
 
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 inline s32 Entry13CE90_x8(void **e) { return (s32)e[2]; }
 inline s32 Entry13CE90_xC(void **e) { return (s32)e[3]; }
@@ -381,9 +372,6 @@ s32 LifeMatchExp_IsInfieldPlay(u32 arg0) {
 }
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_13D388[16] = {

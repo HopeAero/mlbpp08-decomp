@@ -1,5 +1,7 @@
 /* Functions from 0x0016FAE0 to 0x00170878 of ovl_main. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 
 extern void *lbl_1_data_26920[];
 extern void *PlateModel_Create(void*);
@@ -9,7 +11,6 @@ extern void BatModel_RefreshModel(u8 *);
 extern void Node_Draw(void *);
 extern void BatModel_Init(u8 *, s32, s32);
 
-extern void Memory_Delete(void*);
 extern void Shadow_SetGroundHeight(void *, f32);
 extern void Node3D_SetChanged(void *, int);
 extern void *FileData_LoadPalette(s32, u32);
@@ -55,7 +56,6 @@ struct VObj1705D8 {
     virtual void vf50(int);
 };
 extern "C" void Node3D_SetChanged(void *, int);
-extern "C" void Memory_Delete(void *);
 extern "C" void ModelNode_SetModel(void *, s32);
 extern "C" VObj16683C *TextureSet_Create(void);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
@@ -67,7 +67,6 @@ extern "C" void RenderState_SetLighting(void *, int);
 extern "C" void RenderState_SetCulling(void *, int);
 extern "C" void ModelNode_SetShaderMode(void *, int);
 extern "C" void *FileData_LoadModel(s32, s32);
-extern "C" void Node_SetAlpha(void *, f32);
 extern "C" void Shadow_SetProjected(void *, s32);
 extern "C" void Shadow_SetFlatten(void *, s32);
 extern "C" void RenderState_SetBlend(void *, int);
@@ -103,10 +102,7 @@ extern void fn_1_114574(void);
 extern void fn_1_114578(void);
 extern void fn_1_11457C(void);
 extern void fn_1_DD6A4(void);
-extern void Node_QueryType(void);
 extern void Node_Update(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 
 /* Gets a character ready to be dressed. */
 int Model_Init(void *p);
@@ -660,7 +656,6 @@ void PlateCatcherModel_SetVisible(void *arg0, int arg1) {
 }
 
 extern void Model_SetSide();
-extern void Memory_Delete(void *);
 /* Chooses the hand the catcher throws with. */
 void PlateCatcherModel_SetSide(void) {
     Model_SetSide();

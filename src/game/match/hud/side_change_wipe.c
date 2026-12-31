@@ -1,38 +1,30 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
 struct DtorBAD98 { virtual void vf08(s32); };
 #pragma cplusplus reset
 
-extern void UpdateTask_Create(void *);
 extern void Scene_Init(void *);
 extern void Camera_Create(void *);
 extern void Quad_Create(void *);
-extern void Picture_Create(void *);
 extern void Node3D_Init(void *);
 extern void Node3D_Destroy(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_10920[];
 
-
-extern void Screen_AttachNode(void *, s32);
-extern void* Memory_New(u32);
-extern void* Task_Start(void*, void*, s32);
-
 extern u8 *gMatch;
 
-#pragma cplusplus on
-extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
 extern void *FileData_LoadTexture(s32, s32);
 extern void *FileData_LoadPalette(s32, s32);
-extern void Picture_SetData(void *, void *);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
 
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
@@ -112,13 +104,10 @@ void *SideChangeWipe_Create(void *arg0, void *arg1) {
 /* Frees the curtain of the change of sides. */
 extern "C" void *SideChangeWipe_Destroy(void *arg0, s32 arg1) {
     extern void __destroy_arr(void *, void *, s32, s32);
-    extern void Picture_Destroy(void *, s32);
     extern void Pane_Destroy(void *, int);
     extern void Quad_Destroy(void *, s32);
     extern void Camera_Destroy(void *, s32);
     extern void Scene_Destroy(void *, s32);
-    extern void UpdateTask_Destroy(void *, s32);
-    extern void Memory_Delete(void *);
     u8 *self = (u8 *)arg0;
     DtorBAD98 *obj;
     u32 off;
@@ -399,10 +388,8 @@ extern "C" Color_BB0DC *Math_SetVec4(Color_BB0DC *, f32, f32, f32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Quad_SetCornerColor(void *, s32, Color_BB0DC *);
 extern "C" void Quad_SetRect(void *, Color_BB0DC *);
-extern "C" void Node_SetChildrenAlpha(void *, f32);
 extern "C" void Node3D_SetRotationZ(void *, f32);
 extern "C" void Node3D_SetUniformScale(void *, f32);
-extern "C" void Node_SetAlpha(void *, f32);
 extern "C" void Quad_SetX(u8 *, f32);
 extern "C" void Quad_SetY(u8 *, f32);
 extern "C" void Quad_SetScaleX(u8 *, f32);
@@ -531,38 +518,38 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     void *palette;
     void *image;
     u8 emblem;
-    Screen_AttachNode(&self->view, (s32)parent);
-    Screen_AttachNode(&self->camera, (s32)&self->view);
+    Screen_AttachNode(&self->view, (void *)parent);
+    Screen_AttachNode(&self->camera, (void *)&self->view);
     Camera_SetLookAt(&self->camera, Math_SetVec4(&eye, 0.0f, 0.0f, 1400.0f), Math_SetVec4(&target, 0.0f, 0.0f, -1.0f), Math_SetVec4(&up, 0.0f, 1.0f, 0.0f));
     self->camera.show(0);
-    Screen_AttachNode(&self->back, (s32)&self->camera);
+    Screen_AttachNode(&self->back, (void *)&self->camera);
     Quad_SetRect(&self->back, (Color_BB0DC *)Math_SetRect(&rect, 0.0f, 0.0f, 512.0f, 448.0f));
     Quad_SetCornerColor(&self->back, 0, Math_SetFourFloats(&back0, 0.0f, 0.2f, 0.4f, 1.0f));
     Quad_SetCornerColor(&self->back, 1, Math_SetFourFloats(&back1, 0.0f, 0.2f, 0.4f, 1.0f));
     Quad_SetCornerColor(&self->back, 2, Math_SetFourFloats(&back2, 0.0f, 0.2f, 0.4f, 1.0f));
     Quad_SetCornerColor(&self->back, 3, Math_SetFourFloats(&back3, 0.0f, 0.2f, 0.4f, 1.0f));
-    Screen_AttachNode(&self->title, (s32)&self->camera);
+    Screen_AttachNode(&self->title, (void *)&self->camera);
     Pane_SetPosXY(&self->title, 256.0f, 224.0f);
     self->titleImage = (Image_BB0DC *)SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->titleImage, 0x84F, 0x40000948);
     SurfBuilder_AddGroup(self->titleImage, 0x84F, 0x40000BC8);
-    Screen_AttachNode(&self->titleText, (s32)&self->title);
+    Screen_AttachNode(&self->titleText, (void *)&self->title);
     Pane_SetRoot(&self->titleText, 0);
     Picture_SetData(&self->titleText, SurfBuilder_Build(self->titleImage, 1));
     Pane_SetPosXY(&self->titleText, -256.0f, -224.0f);
     self->upperImage = (Image_BB0DC *)SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->upperImage, 0x84F, 0x40000C80);
-    Screen_AttachNode(&self->upper, (s32)&self->camera);
+    Screen_AttachNode(&self->upper, (void *)&self->camera);
     Picture_SetData(&self->upper, SurfBuilder_Build(self->upperImage, 1));
     self->lowerImage = (Image_BB0DC *)SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->lowerImage, 0x84F, 0x40000D38);
-    Screen_AttachNode(&self->lower, (s32)&self->camera);
+    Screen_AttachNode(&self->lower, (void *)&self->camera);
     Picture_SetData(&self->lower, SurfBuilder_Build(self->lowerImage, 1));
     {
     void *image = FileData_LoadTexture(0x84F, 0x40000D60);
     void *palette = FileData_LoadPalette(0x84F, 0x40001FA0);
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->ray[i], (s32)&self->camera);
+        Screen_AttachNode(&self->ray[i], (void *)&self->camera);
         for (j = 0; j < 4; j++) {
             rayA = *Math_SetFourFloats(&a0, 1.0f, 1.0f, 1.0f, 0.5f);
             rayB = *Math_SetFourFloats(&b0, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -579,7 +566,7 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     }
     image = FileData_LoadTexture(0x84F, 0x4000A480);
     palette = FileData_LoadPalette(0x84F, 0x4000E6C0);
-    Screen_AttachNode(&self->halo, (s32)&self->camera);
+    Screen_AttachNode(&self->halo, (void *)&self->camera);
     for (j = 0; j < 4; j++) {
         cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
         cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -594,7 +581,7 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     }
     image = FileData_LoadTexture(0x84F, 0x40006220);
     palette = FileData_LoadPalette(0x84F, 0x4000A460);
-    Screen_AttachNode(&self->ring, (s32)&self->camera);
+    Screen_AttachNode(&self->ring, (void *)&self->camera);
     for (j = 0; j < 4; j++) {
         Color_BB0DC d, c, b, a;
         cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -612,7 +599,7 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     s32 size[3][2] = { { 47, 180 }, { 74, 180 }, { 47, 180 } };
     image = FileData_LoadTexture(0x84F, 0x4001AB80);
     palette = FileData_LoadPalette(0x84F, 0x40022DC0);
-    Screen_AttachNode(&self->plate, (s32)&self->camera);
+    Screen_AttachNode(&self->plate, (void *)&self->camera);
     for (j = 0; j < 3; j++) {
         Color_BB0DC d, c, b, a;
         cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -629,7 +616,7 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
             Quad_SetX((u8 *)self->plateQuad[j], size[2][0] / 2 + size[1][0] / 2);
         }
     }
-    Screen_AttachNode(&self->emblem, (s32)&self->plate);
+    Screen_AttachNode(&self->emblem, (void *)&self->plate);
     Node3D_SetIgnoreParent(&self->emblem, 0);
     u8 *side;
     if (self->side == 0) {
@@ -715,7 +702,7 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     }
     image = FileData_LoadTexture(0x84F, 0x4000E6E0);
     palette = FileData_LoadPalette(0x84F, 0x40012920);
-    Screen_AttachNode(&self->leaf, (s32)&self->camera);
+    Screen_AttachNode(&self->leaf, (void *)&self->camera);
     for (i = 0; i < 9; i++) {
         Color_BB0DC d, c, b, a;
         cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -781,8 +768,6 @@ s32 SideChangeWipe_IsCovering(u8 *arg0) {
 }
 
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_10920[8] = {
     0, 0, (void *)SideChangeWipe_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SideChangeWipe_Update,
     (void *)UpdateTask_End_4B1C, 0

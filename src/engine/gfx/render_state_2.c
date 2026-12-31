@@ -1,5 +1,6 @@
 /* Functions from 0x8001926C to 0x8001A730. */
 #include "common.h"
+#include "engine/memory.h"
 
 extern void *lbl_8031AB78;
 #pragma cplusplus on
@@ -15,7 +16,6 @@ public:
 extern void **gCurrentRenderState;
 extern s32 lbl_8031AB54;
 extern s32 lbl_8031AB58;
-extern void Memory_Delete(void *);
 
 typedef struct Unk80019E60Flags {
     u8 unk0 : 1;
@@ -90,7 +90,6 @@ extern "C" s32 fn_8001A728(void);
 #pragma pop
 
 
-extern void Memory_Delete(void *);
 
 
 int fn_80019660(int arg0, int arg1) {
@@ -119,7 +118,6 @@ extern "C" void RenderState_Use(void **arg0) {
 }
 #pragma cplusplus reset
 void *RenderState_GetLit(void) {
-    void *Memory_New(M2C_UNK);
     extern void *lbl_8031AB5C;
     u8 temp_r4;
     void *var_r3;
@@ -149,7 +147,6 @@ void *RenderState_GetLit(void) {
 }
 
 void *RenderState_GetUnlit(void) {
-    void *Memory_New(M2C_UNK);
     extern void *lbl_8031AB70;
     u8 temp_r4;
     void *var_r3;
@@ -179,7 +176,6 @@ void *RenderState_GetUnlit(void) {
 }
 
 void *RenderState_GetBlended(void) {
-    void *Memory_New(M2C_UNK);
     extern void *lbl_8031AB74;
     u8 temp_r4;
     void *var_r3;
@@ -215,7 +211,6 @@ void *RenderState_GetBlended(void) {
 }
 
 void *RenderState_GetBlendedDepthWrite(void) {
-    void *Memory_New(M2C_UNK);
     extern void *lbl_8031AB78;
     u8 temp_r4;
     void *var_r3;
@@ -254,7 +249,6 @@ void *RenderState_GetBlendedDepthWrite(void) {
 }
 
 void *RenderState_GetAlphaTested(void) {
-    void *Memory_New(M2C_UNK);
     extern void *lbl_8031AB7C;
     u8 temp_r4;
     void *var_r3;
@@ -290,7 +284,6 @@ void *RenderState_GetAlphaTested(void) {
 }
 
 void *RenderState_GetAdditive(void) {
-    void *Memory_New(M2C_UNK);
     extern void *lbl_8031AB80;
     u8 temp_r4;
     void *var_r3;
@@ -326,7 +319,6 @@ void *RenderState_GetAdditive(void) {
 }
 
 void *RenderState_GetOverlay(void) {
-    void *Memory_New(M2C_UNK);
     extern void *lbl_8031AB84;
     u8 temp_r4;
     void *var_r3;
@@ -374,7 +366,6 @@ void *RenderState_GetOverlay(void) {
 }
 
 void *RenderState_GetAdditiveOverlay(void) {
-    void *Memory_New(M2C_UNK);
     extern void *lbl_8031AB88;
     u8 temp_r4;
     void *var_r3;
@@ -422,7 +413,6 @@ void *RenderState_GetAdditiveOverlay(void) {
 }
 
 void *RenderState_Create(void) {
-    void *Memory_New(M2C_UNK);
     void *var_r3;
 
     var_r3 = Memory_New(0x58);

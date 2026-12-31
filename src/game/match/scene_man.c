@@ -1,5 +1,8 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -126,7 +129,6 @@ struct PmfWrap302040 {
 #pragma cplusplus reset
 #pragma cplusplus on
 class Vt317D4C { public: virtual void vf08(int); };
-extern "C" void *Memory_New(u32);
 extern "C" void *ModelNode_Init(void *obj);
 static inline void *NewModel315FE8(void) {
     void *p = Memory_New(0x110);
@@ -158,7 +160,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
-extern void *Engine_GetGraphics(void);
 extern __declspec(section ".data") u32 lbl_1_bss_11F30;
 
 extern __declspec(section ".data") u32 lbl_1_bss_11F14;
@@ -186,7 +187,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -221,11 +221,6 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
-
-extern void Memory_Delete(void *);
-
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -400,8 +395,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -455,11 +448,6 @@ void *Memory_New(u32);
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
-#pragma cplusplus on
-extern "C" void *Memory_New(u32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -657,7 +645,6 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 
 #pragma cplusplus on
 extern "C" {
-void *Memory_New(u32);
 }
 
 extern "C" {
@@ -1711,10 +1698,7 @@ extern "C" void fn_1_114578(void);
 extern "C" void fn_1_11457C(void);
 extern "C" void fn_1_319FC0(void);
 extern "C" void fn_1_DD6A4(void);
-extern "C" void Node_QueryType(void);
 extern "C" void Node_Update(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 const f32 lbl_1_rodata_26288[4] = { 75.0f, 150.0f, 20.0f, 0.0f };
 void *lbl_1_data_1255F0[26] = {
     0, 0, (void *)DressedFieldModel_Destroy, (void *)Node_QueryType, (void *)DressedModel_SetVisible,

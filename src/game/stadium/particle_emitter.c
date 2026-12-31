@@ -1,11 +1,13 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
-void Memory_Delete(void *);
 typedef struct { u32 unk0; u32 unk4; u32 unk8; u8 unkC; } Entry52A2B0;
 /* One result to enter in the records: two values, each tried in two tables. */
 typedef struct Record52A088 {
@@ -17,7 +19,6 @@ typedef struct Record52A088 {
     s32 index[2];    /* +0x20 */
 } Record52A088;
 extern s32 Season_GetYearIndex(void);
-extern void Memory_DeleteArray(void *);
 extern void ParticleEmitter_UpdateParticles(void *);
 extern s32 ParticleEmitter_UpdateLife(void *);
 typedef struct { void **vt; u8 pad[0x30]; void *p34; u8 pad2[0x3C]; void *p74; } O527E8C;
@@ -100,8 +101,6 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
 extern u8 *gField;
 #pragma pack(push, 2)
 #pragma pack(pop)
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 struct Vec4A16 {
     f32 x, y, z, w;
@@ -260,7 +259,6 @@ extern "C" void TextureTable_SetTextures(void *, void *);
 extern "C" void TextureTable_SetPalettes(void *, void *);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
 extern "C" VObj526550 *NullTextures_Get(void);
-extern "C" void *Memory_NewArray(u32);
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 extern "C" void MeshVertex_Init(void *);
 extern "C" void Particle_Create(f32 *);
@@ -1121,7 +1119,6 @@ s32 RecordWatch_GetValueToBeat(K52A394 *k, s32 kind) {
 #pragma c99 reset
 #pragma function_align reset
 
-extern void Task_QueryType(void);
 void *lbl_1_data_145490[8] = {
     0, 0, (void *)ParticleEmitter_Destroy, (void *)Task_QueryType, (void *)ParticleEmitter_RunStep, (void *)ParticleEmitter_Build, (void *)ParticleEmitter_Update,
     (void *)ParticleEmitter_Release

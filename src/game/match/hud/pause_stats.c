@@ -1,40 +1,29 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
 struct DtorBAD98 { virtual void vf08(s32); };
 #pragma cplusplus reset
 
-extern void UpdateTask_Create(void *);
-extern void Picture_Create(void *);
-
 void *PauseStats_Create(void *);
 void PauseStats_Build(void *, void *);
 
-
-extern void *Memory_NewInHeap(u32, s32);
 extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(s32, s32, s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
-extern s16 *Layout_GetPlace(s32, s32);
-extern void* Task_Start(void*, void*, s32);
 
 extern u8 *gMatch;
 
-extern void Picture_Load(void *, s32, s32);
-#pragma cplusplus on
-extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
-extern void Picture_SetData(void *, void *);
 extern void *Screen_CreateButtonIcon(void *, s32);
 extern s32 Input_GetButtonPicture(s32, s32);
 extern void StepState_Set(void *, s32);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern s32 Input_GetControllerType(s32);
 
 void* Player_GetSeasonStatsById(void);
@@ -232,11 +221,8 @@ extern "C" void *PauseStats_Create(void *arg0) {
 /* Frees the panel of numbers of the pause. */
 extern "C" void *PauseStats_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_10AF8[];
-    extern void Picture_Destroy(void *, s32);
     extern void Pane_Destroy(void *, int);
     extern void StepState_Destroy(void *, s32);
-    extern void UpdateTask_Destroy(void *, s32);
-    extern void Memory_Delete(void *);
     s32 off;
     s32 i;
     u8 *self = (u8 *)arg0;
@@ -695,8 +681,6 @@ extern "C" unsigned int Player_GetSeasonAtBats(void);
 #pragma push
 #pragma use_lmw_stmw on
 extern "C" void UpdateTask_End_4B1C(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 extern u8 lbl_1_data_10958[];
 extern u8 lbl_1_data_10990[];
 extern u8 lbl_1_data_109B0[];
@@ -1013,7 +997,6 @@ int Math_LimitTop(int a, int b) {
     }
     return b;
 }
-s16 *Layout_GetArea(s32, s32);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 
 #pragma dont_inline on

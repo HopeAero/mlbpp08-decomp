@@ -1,5 +1,10 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern void *SuccessEndMenu_Get(void);
@@ -39,9 +44,6 @@ extern void SuccessShop_UpdateScrollBar(void *);
 extern void SuccessShop_DrawArrows(void *);
 extern u32 lbl_1_data_5B178[];
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void Memory_Delete(void *);
-extern void UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, int);
 extern void Sound_Post(int);
 #pragma cplusplus on
 class V1FC75C {
@@ -153,7 +155,6 @@ extern u8 Player_GetMainPosition(void *);
 extern void Quad_Create(void *, void *);
 extern u8 *gMatch;
 
-extern void *Engine_GetFiles(void);
 extern s32 FileLoader_RequestList(void *, void *);
 extern void FileLoader_ReleaseList(void *, void *);
 
@@ -166,11 +167,6 @@ extern void FileLoader_ReleaseList(void *, void *);
 #pragma use_lmw_stmw reset
 
 #pragma fp_contract off
-
-#pragma cplusplus on
-extern "C" s32 Task_Kill(...);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -235,8 +231,6 @@ extern "C" void __construct_array(void *, s32 (*)(s32), void *(*)(void *, int), 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void *Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline on
 
@@ -2151,7 +2145,6 @@ s32 SuccessShop_GetSellPrice(void *arg0, s32 arg1) {
 void SuccessStart_ForgetChild(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = ((void *(*)(void))Task_GetCaller)();
@@ -2208,7 +2201,6 @@ void *SuccessStart_Destroy(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" s32 Screen_DetachNode(...);
 /* Frees what the start screen made and its files. */
 extern "C" void SuccessStart_Release(void *arg0) {
     class V {

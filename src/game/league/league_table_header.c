@@ -1,5 +1,11 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 extern u32 lbl_1_data_12A150[];
@@ -86,11 +92,6 @@ static inline LNode3FF2A8 *PopFront3FF2A8(u8 *list) {
     return node;
 }
 #pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(u32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-#pragma cplusplus reset
 static inline BOOL InRange1B1C(s32 v) {
     if (v >= 0x1B && v <= 0x1C) {
         return 1;
@@ -98,8 +99,6 @@ static inline BOOL InRange1B1C(s32 v) {
     return 0;
 }
 extern u8 *gField;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void *SeasonTeamCell_New(void *, s32, u8);
 #pragma cplusplus on
 extern "C" {
@@ -108,7 +107,6 @@ extern "C" {
 extern u32 lbl_1_data_12A150[3];
 }
 #pragma cplusplus reset
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
 #pragma cplusplus reset
@@ -194,9 +192,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void Memory_Delete(void *);
-void *Engine_GetSound(void);
-
 typedef struct Unk3DD330 {
     s32 unk0;
     s32 unk4;
@@ -212,7 +207,6 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
 extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 
-void *Memory_New(u32);
 #pragma push
 #pragma optimize_for_size on
 
@@ -503,10 +497,6 @@ extern "C" {
 
 #pragma cplusplus on
 
-extern "C" void *SurfBuilder_Create(u32 size);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -530,12 +520,6 @@ extern "C" { }
 /* NONMATCHING: the two-word rodata copy differs by one addi. */
 
 #pragma use_lmw_stmw on
-
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw reset
 
@@ -720,8 +704,6 @@ static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
 
 #pragma cplusplus on
 extern "C" {
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 }
 
 #pragma cplusplus reset
@@ -731,11 +713,7 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 
 #pragma cplusplus on
 extern "C" {
-extern void *SurfBuilder_Create(u32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void *Picture_AddEmpty(void);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void *SeasonTeamCell_New(void *, s32, u8);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
@@ -785,7 +763,6 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -870,7 +847,6 @@ extern "C" void *LeagueTableHeader_New(s32 arg0, s32 arg1, s32 arg2) {
 }
 #pragma cplusplus reset
 
-extern void *SurfBuilder_Create(u32);
 extern void LeagueTableHeader_SetKind(Panel3A416C *, s32, s32);
 
 void LeagueTableHeader_Build(O3A *arg0, s32 arg1, s32 arg2) {
@@ -882,8 +858,6 @@ void LeagueTableHeader_Build(O3A *arg0, s32 arg1, s32 arg2) {
 }
 #pragma cplusplus on
 extern "C" {
-void SurfBuilder_Clear(void *);
-void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s32);
 void LeagueTableHeader_BuildLogos(void *);
 }
 class Face3A43E8 { public: virtual void v08(); virtual void v0C(); virtual void show(s32); };
@@ -932,9 +906,6 @@ void LeagueTableHeader_BuildLogos(void *arg0) {
 }
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

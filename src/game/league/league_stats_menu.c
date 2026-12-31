@@ -1,9 +1,12 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
@@ -103,17 +106,13 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void *Memory_NewInHeap(s32, s32);
-extern void Memory_Delete(void *);
 extern void fn_1_17308(void *);
 void Screen_Update(void *);
 void fn_1_CD8D4(void *);
 void Screen_SetState(void *, s32);
-void *Engine_GetSound(void);
 s32 ListCursor_MoveUp(void *);
 void LeagueStatsMenu_AfterMove(void *);
 s32 ListCursor_GetIndex(void *);
-void Sound_PlayEffect(void *, s32);
 void *Screen_GetLayer(s32, s32);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_SetKind(void *, s32);
@@ -152,8 +151,6 @@ typedef struct Unk8003E330 {
 } Unk8003E330;
 
 extern void fn_1_CD87C(void *, int);
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -483,12 +480,6 @@ extern void Screen_GoToNextScene(void *);
 
 #pragma use_lmw_stmw on
 
-#pragma cplusplus on
-
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
@@ -627,8 +618,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma cplusplus on
 extern "C" {
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void Screen_SetState(void *, s32);
 }
 
@@ -1373,7 +1362,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 void *lbl_1_data_12B438[4] = { 0, 0, (void *)TeamIdList_Destroy, 0 };
 void *lbl_1_data_12B448[6] = {
     0, 0, (void *)LeagueStandingsCalc_Destroy, (void *)fn_1_3A1B54, (void *)fn_1_3A1B5C, (void *)LeagueStandingsCalc_GetMaxWins

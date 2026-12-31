@@ -1,5 +1,6 @@
 /* Functions from 0x80007360 to 0x8000A594. */
 #include "common.h"
+#include "engine/2d/picture.h"
 
 typedef struct Entry80233B80 {
     volatile s32 state;
@@ -833,11 +834,11 @@ void Node_InsertAt(void *arg0, void *arg1, s32 arg2) {
     }
 }
 
-s32 SurfBuilder_Create(s32 arg0) {
+void *SurfBuilder_Create(s32 arg0) {
     s32 result = Memory_NewInHeap(0x1DC, 1);
     if (result != 0) result = (s32)SurfBuilder_Init((struct Sprite_800083DC *)result, arg0);
     if (result == 0) result = 0;
-    return result;
+    return (void *)result;
 }
 struct Node_800083DC;
 typedef struct Head_800083DC { void *vtbl; struct Node_800083DC *next; struct Node_800083DC *prev; } Head_800083DC;
@@ -1204,7 +1205,6 @@ static inline void PushPosXY8A8C(s32 *arg0, s32 e, s16 *p) {
     PushAt8A8C(arg0, e, x, y);
 }
 #pragma cplusplus on
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void SurfBuilder_AddFromFileAtPlace(s32 *arg0, s32 a, s32 b, s32 c, s32 dd) {
     PushPosXY8A8C(arg0, Picture_ResolveData(a, b), Layout_GetPlace(c, dd));
 }

@@ -1,5 +1,10 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
@@ -15,9 +20,6 @@
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 struct VObjB8094Cls {
     virtual void vf08();
@@ -31,7 +33,6 @@ extern s32 Match_IsHomeRunMode(void);
 extern u32 MatchLoad_Get(void);
 extern void Button_SetPicture(void *, s32, u32);
 typedef struct { u8 pad0[4]; void *sign; } S8D56C;
-extern void* Task_Start(void*, void*, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -53,19 +54,14 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10();
 };
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern u8 *gMatch;
-extern void *Memory_New(u32);
 extern void *Button_Create(void *, void *);
 extern void *ScoreCard_Create(void *);
 extern void *lbl_1_data_9570[];
 extern void *gScoreCard[2];
 void *SkillStrip_Create(void *);
 void SkillStrip_Build(void *, void *);
-void Picture_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -103,17 +99,6 @@ void Picture_Create(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
-
-#pragma cplusplus on
-extern "C" void Picture_SetData(void *, void *);
-
 #pragma cplusplus reset
 
 /* column and row of each digit in its image */
@@ -234,7 +219,6 @@ extern "C" s32 Practice_IsBaserunning(void);
 extern "C" s32 Practice_IsPitching(void);
 extern "C" s32 Font_GetLetterWidth(s32, s32);
 extern "C" u16 *Text_GetPlateResultWord(s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" int QuickPlay_GetSpeed(void);
 extern "C" void SkillStrip_SetVisible(void *, s32);
 #define SHOWN_8CBC8 (*(Player_8CBC8 **)(gAtBat + 0x37C64))
@@ -397,7 +381,6 @@ int QuickPlay_GetSpeed(void) {
 void *SkillStrip_Create(void *);
 void SkillStrip_Build(void *, void *);
 #pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
 /* Shows or hides the strip of abilities. */
 extern "C" void SkillStrip_SetVisible(void *arg0, s32 on) {
     ((VCallObjA9020 *)((u8 *)arg0 + 0x10))->vf10(on);
@@ -424,12 +407,12 @@ extern "C" void *Label_Add(void *, s32, u16);
 extern "C" void SkillStrip_Build(void *arg0, void *parent) {
     Strip_8D1E4 *self = (Strip_8D1E4 *)arg0;
     s16 *pos;
-    Screen_AttachNode(self->all, (s32)parent);
+    Screen_AttachNode(self->all, (void *)parent);
     if (MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
         if (gAtBat[0x375D8] == 1) {
             self->texture = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(self->texture, 0x7EE, 0x400105F4);
-            Screen_AttachNode(self->back, (s32)self->all);
+            Screen_AttachNode(self->back, (void *)self->all);
             Pane_SetRoot(self->back, 0);
             Picture_SetData(self->back, SurfBuilder_Build(self->texture, 1));
             pos = Layout_GetPlace(0x7EE, 0x4000F814);
@@ -437,13 +420,13 @@ extern "C" void SkillStrip_Build(void *arg0, void *parent) {
         } else {
             self->texture = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(self->texture, 0x7EE, 0x4001005C);
-            Screen_AttachNode(self->back, (s32)self->all);
+            Screen_AttachNode(self->back, (void *)self->all);
             Picture_SetData(self->back, SurfBuilder_Build(self->texture, 1));
         }
     } else {
         self->texture = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(self->texture, 0x7EE, 0x40010328);
-        Screen_AttachNode(self->back, (s32)self->all);
+        Screen_AttachNode(self->back, (void *)self->all);
         Picture_SetData(self->back, SurfBuilder_Build(self->texture, 1));
         pos = Layout_GetPlace(0x7EE, 0x4000F80C);
         Pane_SetPosXY(self->back, pos[0], pos[1]);

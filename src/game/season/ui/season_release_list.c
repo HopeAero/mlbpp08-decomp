@@ -1,5 +1,9 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
@@ -56,7 +60,6 @@ typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 
 extern void *Node_AddChild(void *);
 extern void *Window_New(void *);
-extern void Memory_Delete(void *);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
 static inline void T163130_copy(T163130Dst *d, T163130Src *s) { d->a = s->a; d->b = s->b; d->c = s->c; }
@@ -76,7 +79,6 @@ extern s32 ScrollRangeListIter_NotEqual(void *, void *);
 extern s32 *ScrollRangeListIter_Deref(void *);
 extern void ScrollRangeListIter_Next(void *);
 extern void SeasonRosterNameRow_ShowEmptyRow(void *);
-extern void Picture_Load(void *, s32, s32);
 extern s32 PlayerTable_GetById(s32);
 #pragma cplusplus on
 struct Row6C3E30 {
@@ -123,8 +125,6 @@ public:
     virtual void vf40(void *);
 };
 #pragma cplusplus reset
-extern void *Memory_New(int);
-extern void *Task_Start(void *, void *, s32);
 
 extern void TabbedRowList_Create(void *);
 extern void *lbl_1_data_162258[];
@@ -452,8 +452,6 @@ extern "C" void fn_1_5449E4(void);
 extern "C" void fn_1_56E9E0(void);
 extern "C" void TabbedRowList_Release(void);
 extern "C" void TabbedRowList_Update(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_162258[86] = {
     0, 0, (void *)ReleaseList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)TabbedRowList_Update, (void *)TabbedRowList_Release,
     (void *)ScrollListBase_ClearCustomSteps, (void *)ScrollList_Relayout, (void *)ScrollListBase_InitClip,

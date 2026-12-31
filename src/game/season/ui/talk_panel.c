@@ -1,11 +1,13 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #define OBJ62B680_DEFINED
 #pragma cplusplus reset
@@ -23,7 +25,6 @@ public:
     char sub[4];
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 
 #pragma cplusplus on
 struct Obj5EF520 {
@@ -78,7 +79,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Math_ClearVec4(void *);
 
 #pragma cplusplus on
-extern "C" void Task_Start(void *, void *, s32);
 struct C5ED744 { void upd(); };
 typedef void (C5ED744::*PM5ED744)();
 #pragma inline_depth(8)
@@ -89,9 +89,7 @@ typedef void (C5ED744::*PM5ED744)();
 #pragma cplusplus reset
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 extern void *RetiredPlayersPanel_Create(void *, int, int);
-extern void Task_Start(void *, void *, s32);
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -228,8 +226,6 @@ void RetiredPlayersPanel_ShowPage(u8 *arg0);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 
 #pragma cplusplus on
 extern "C" void TalkPanel_StepEnter(Obj5EF520 *arg0);
@@ -277,7 +273,6 @@ void EventPanel_LoadFiles(void *arg0, void *arg1);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
 #pragma dont_inline reset

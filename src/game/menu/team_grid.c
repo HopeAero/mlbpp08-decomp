@@ -1,12 +1,17 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
 extern u32 Traits_GetPitcherRole(void *);
-extern void Memory_Delete(void *);
 extern void Slide_Create(void *);
 #pragma cplusplus on
 class V24A0B4 { public:
@@ -49,7 +54,6 @@ public:
 extern u8 *gMatch;
 extern void TeamGrid_PlaceCursor(void *, s32);
 extern void TeamGrid_SetCursorInUse(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern s32 lbl_1_data_64288[];
 static s32 sTeams30[30] = {
     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
@@ -68,12 +72,7 @@ static s32 sOtherTeams[32] = {
 };
 extern f32 lbl_1_data_64298[][3][2];
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void UpdateTask_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *Picture_Create(void *);
-extern void Picture_Destroy();
-extern void Screen_AttachNode(void *, void *);
-extern void Picture_SetAutoPos(void *, s32);
 extern void *lbl_1_bss_E970[12];
 
 static inline u32 FindOrAdd23CAFC(void *arg0, s32 key) {
@@ -201,7 +200,6 @@ typedef struct TextSprite {
     s32 height;
     u8 fixedLength;
 } TextSprite;
-extern void *Memory_NewInHeap(int, int);
 
 typedef struct Unk2375Inner {
     u8 unk0;
@@ -277,7 +275,6 @@ extern Unk24DEB0Sub *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 
 extern void Slide_Destroy(void *, s32);
-extern void *UpdateTask_Destroy(void *, s32);
 void *TeamPicker_GetEntry();
 extern void Pane_SetPos(void *);
 
@@ -952,7 +949,6 @@ typedef struct NameRef61890 { s32 file; void *name; } NameRef61890;
 
 #pragma cplusplus reset
 
-extern void *Task_Start(void *, void *, int);
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -1325,7 +1321,6 @@ void ScrollBar_SetPosX(void *, f32);
 void ScrollBar_SetPosY(void *, f32);
 void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
-void Node_SetDrawPass(void *, s32);
 s32 Team_IsArrange(s32);
 s32 TeamList_GetTeam(s32, s32);
 void *TeamCell_Create(void *, s32, s32);
@@ -1708,8 +1703,6 @@ extern "C" void TeamGrid_RefreshArrangeTeams(u8 *arg0) {
 extern u32 TeamList_GetCount(u32);
 extern s32 Team_GetByListPlace(s32);
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 u32 lbl_1_data_64268[8] = { 30, 32, 62, 64, 32, 68, 67, 67 };
 s32 lbl_1_data_64288[4] = { 0x400af21c, 0x400af264, 0x400af2ac, 0 };
 f32 lbl_1_data_64298[2][3][2] = {

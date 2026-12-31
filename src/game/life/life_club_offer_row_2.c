@@ -1,20 +1,20 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 
-extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(void *, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, int);
-extern void *Memory_New(int);
 
 extern void *lbl_1_data_13B098[];
 extern void RosterRow_Create(void *);
 extern void fn_1_45E880(void *);
 extern void Math_ClearVec4(void *);
 extern void *LifeClubOfferRow_Create(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *LifeFamilyCard_Create(void *);
 extern void LifeFamilyCard_BuildPanel(void *, void *);
 extern void LifeFamilyCard_BuildFrame(void *);
@@ -23,8 +23,6 @@ extern void LifeFamilyCard_BuildBirthDate(void *, void *);
 extern void LifeFamilyCard_BuildKind(void *, void *);
 extern void LifeFamilyCard_BuildFace(void *, void *);
 extern s32 lbl_1_data_13B0DC;
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_DetachNode(void *);
 #pragma cplusplus on
 class VObj47C9C0 {
 public:
@@ -64,7 +62,6 @@ struct fn_1_4072EC_cls {
 #pragma dont_inline reset
 
 
-extern void Memory_Delete(void *);
 
 
 #pragma cplusplus on
@@ -141,10 +138,6 @@ extern "C" void *LifeClubOfferRow_Destroy(u8 *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Picture_SetData(void *, void *);
-extern "C" void *SurfBuilder_Build(void *, int);
-extern "C" void SurfBuilder_AddGroup(void *, void *, int);
-extern "C" void *SurfBuilder_Create(int);
 extern "C" s32 SeasonLayout_GetPicturePosition(...);
 #pragma ppc_iro_level 0
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) V47CC1C;
@@ -270,9 +263,6 @@ static inline void vB47CEFC(void *p, s32 a) { ((Obj47CEFC *)p)->f40(a); }
 #pragma opt_propagation off
 extern void *LifeFamilyPanel_Destroy(void *arg0, s32 arg1);
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

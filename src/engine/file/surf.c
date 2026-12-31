@@ -1,10 +1,9 @@
 /* Functions from 0x8000A594 to 0x8000AC60. */
 #include "common.h"
+#include "engine/memory.h"
 
 void *memset(void *, int, u32);
 extern void *lbl_80145ED8[];
-extern void Memory_Delete(void*);
-extern void Memory_DeleteArray(void*);
 extern void Surf_SetQuad(void*, s32, u8, u8, s32, s32, s32, s32, s16, s16, s32);
 
 typedef struct Item { s16 fields[14]; } Item;
@@ -140,11 +139,9 @@ typedef struct Sprite_800083DC {
 #pragma always_inline on
 #pragma optimize_for_size off
 #pragma function_align 4
-extern "C" void *Memory_NewArrayInHeap(s32, s32);
 #pragma cplusplus reset
 #pragma pop
 
-extern void Memory_Delete(void *);
 
 typedef struct SurfVertex8000A594 {
     s16 fields[10];
@@ -184,7 +181,6 @@ static inline void Surf8000A594_SetColor(Surf8000A594 *self, u32 index, u8 r, u8
     self->items[index].color[2] = b;
     self->items[index].color[3] = a;
 }
-void *Memory_NewArrayInHeap(s32, s32);
 void *Surf_Init(Surf8000A594 *, s32, s32, s32, s32, u32);
 
 #pragma push
@@ -263,7 +259,6 @@ s32 fn_8000AC50(void) { return 0; }
 
 s32 fn_8000AC58(void) { return 0; }
 
-extern void Memory_Delete(void*);
 
 /* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */
 void *lbl_80145ED8[4] = { 0, 0, (void *)Surf_Destroy, 0 };

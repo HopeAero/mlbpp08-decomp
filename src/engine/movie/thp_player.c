@@ -1,4 +1,5 @@
 #include "common.h"
+#include "engine/system/engine.h"
 
 /* The movie player: opening a THP file, its buffers, the play control run on every retrace, the audio mixer.
    Structure follows the THP player of the Nintendo SDK as published in zeldaret/tp (CC0). */
@@ -131,7 +132,6 @@ void AIStartDMA(void);
 u32 AIGetDMAStartAddr(void);
 s32 THPInit(void);
 void LCEnable(void);
-void Engine_GetGraphics(void);
 void Gfx_WaitDrawDone(void);
 void VIWaitForRetrace(void);
 

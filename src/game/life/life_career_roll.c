@@ -1,5 +1,8 @@
 /* Functions from 0x00419B5C to 0x00421114 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
@@ -11,9 +14,7 @@ extern void *lbl_1_data_134A78[];
 void *SeasonScreen_Create(void *);
 typedef struct S41C2 { s32 a, b; } S41C2;
 static inline void S41C2_pick(s32 *dst, S41C2 *t, s32 i) { *dst = ((s32 *)t)[i]; }
-void *Memory_New(u32);
 
-void Task_Start(void *, void *, s32);
 void Screen_StartBuild(void *);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
@@ -34,7 +35,6 @@ extern void SeasonScreen_Destroy(void *, int);
 #pragma cplusplus on
 struct C41Show { virtual void v0(); virtual void v1(); virtual void show(s32); };
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 void *LifeCareerRoll_Create(void *);
 void fn_1_41AAB8(void *, u8 *);
 /* Creates the screen where the whole history of the career goes by at the end. */
@@ -263,7 +263,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 pageFiles419F5C[8] = { 4386, 3994, 4170, 3943, 4180, 4181, 3989, 0 };
 
 /* Makes the history go up slowly, faster while down is held, and leaves at the end. */

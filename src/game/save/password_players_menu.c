@@ -1,5 +1,13 @@
 /* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void *memset(void *, int, u32);
 extern u8 Player_GetPositionGroups(void *);
@@ -15,8 +23,6 @@ struct VSub2D0964 {
 struct VDelObj2C4F78 { virtual void vf08(s32 arg); };
 #pragma cplusplus reset
 typedef struct VDelObj2C4F78 VDelObj2C4F78;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void Player_Copy(void *, void *);
 extern void *SavedPlayersStore_GetPlayer(void *, s32, s32);
 typedef struct { u8 pad0[0x10]; s8 guard; u8 pad1[3]; u8 reg[0xc]; u8 obj[0xe4]; } S2D2208;
@@ -34,7 +40,6 @@ extern s32 Input_IsCancelPressed(s32);
 void PlayerSheet_SetFilled(void *, s32);
 void PlayerSheet_ShowPlayer(void *, s32);
 extern void fn_1_E4D1C(void *);
-extern void *Memory_NewInHeap(s32, s32);
 extern void *PasswordPlayersMenu_Create(void *);
 
 extern void *lbl_1_bss_F96C;
@@ -76,18 +81,15 @@ public:
 #pragma cplusplus reset
 typedef struct { u32 a; u32 b; } Pair2D;
 void PasswordPlayerEntry_Copy(Pair2D *, Pair2D *);
-extern void Picture_Create(void *);
 extern void *__construct_array(void *, void *, void *, s32, s32);
 extern void Player_Create(void *);
 
 extern void MenuScreen_Build(void *);
 extern void Player_Destroy(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Destroy(void *, s32);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 extern void MenuScreen_Init(void *);
-extern void Task_Start(void *, void *, s32);
 void *DataMenu_GetText(s32 arg0);
 
 extern void ListCursor_Destroy(void *);
@@ -363,8 +365,6 @@ void Player_Destroy(void *);
 void SavedPlayersStore_Destroy(void *, s32);
 void ListCursor_Destroy(void *);
 void MenuScreen_Destroy(void *, s32);
-void Picture_Destroy(void *, s32);
-void Memory_Delete(void *);
 void __destroy_arr(void *, void *, s32, s32);
 /* Destroys the saved custom players browser and password display screen. */
 void *PasswordPlayersMenu_Destroy(u8 *self, s32 flag) {
@@ -593,11 +593,9 @@ typedef struct { u8 pad[0x2938]; void *items[32]; } W2CE080;
 extern "C" {
 s32 Input_GetControllerType(s32);
 void *Screen_GetLayer(void *, s32);
-void Screen_AttachNode(void *, void *);
 void *PasswordGrid_New(void *);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 s16 *FileData_GetAddress(s32, s32);
-s16 *Layout_GetPlace(s32, s32);
 void *PlayerPlate_New(void *, s32);
 void *Screen_CreateButtonIcon(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, f32, s32, s32, s32);
@@ -615,13 +613,7 @@ void PlayerSheet_SetAllowPageSwitch(void *, s32);
 void *PlayerSheet_GetNode(void *);
 void PlayerSheet_SetVisible(void *, s32);
 void fn_1_DB74(void *, s32);
-void *SurfBuilder_Create(s32);
 s32 Input_GetButtonPicture(s32, s32);
-void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
-void Picture_Load(void *, s32, s32);
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 void fn_1_4C488(void *, s32);
@@ -852,8 +844,6 @@ void PasswordPlayersMenu_LoadTeamPlayers(u8 *);
 void PasswordPlayersMenu_SortByIndex(u8 *);
 
 u8 CheatCode_IsTriggered(void *, s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32);
 s32 Input_IsMinusPressed(s32); s32 Input_IsGroupRightPressed(s32); s32 Input_IsGroupLeftPressed(s32);
 void ListCursor_MoveRight(void *); void ListCursor_MoveLeft(void *); void ListCursor_MoveUp(void *); void ListCursor_MoveDown(void *); void ListCursor_GetPreviousIndex(void *);
@@ -2114,7 +2104,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_73870[70] = {
     0, 0, (void *)PasswordPlayersMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)fn_1_2CDC7C, (void *)PasswordPlayersMenu_Init, (void *)Screen_AreFilesReady,

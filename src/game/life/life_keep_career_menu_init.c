@@ -1,6 +1,7 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "engine/2d/update_task.h"
 extern u8 lbl_1_bss_13708[];
 extern void LifeCareer_Create(void *);
 #pragma cplusplus on
@@ -86,7 +87,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 s32 lbl_1_data_134944 = 0x400000d8;
 s32 lbl_1_data_134948 = 0x400010c4;
 s32 lbl_1_data_13494C[1] = { 0x40000048 };

@@ -1,5 +1,9 @@
 /* Functions from 0x00159878 to 0x00166758 of ovl_main. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 typedef struct { char pad[0x194]; int arr[3]; int idx; } Fn15B400S;
 typedef struct { char pad[0x180]; short s; char pad2[0x12]; int arr[3]; int idx; } Fn15B81CS;
@@ -22,7 +26,6 @@ typedef void (SeqOwner159::*SeqOwnerFn159)();
 typedef struct SeqStep159 { SeqOwnerFn159 fn; s32 unkC; } SeqStep159;
 static inline void SeqStep159_call(void *owner, SeqStep159 *step) { (((SeqOwner159 *)owner)->*(step->fn))(); }
 #pragma cplusplus reset
-extern void Memory_Delete(void*);
 
 /* One texture slot of the tables PieceTextures_Apply fills in. */
 typedef struct TexSlot158FB4 { s32 tex; s32 unk4; } TexSlot158FB4;
@@ -221,9 +224,6 @@ extern void* gMiiTeamsBuilder[];
 /* Gives the helper that builds the two teams of Miis. */
 void* MiiTeams_GetBuilder(void) { return gMiiTeamsBuilder[0]; }
 
-extern void *Memory_New(u32);
-extern void UpdateTask_Create(void *);
-extern void Task_Start(void *, void *, s32);
 extern void *lbl_1_data_25F54[];
 /* Creates the builder of the two teams of Miis. */
 void *MiiTeams_Create(void *arg0) {
@@ -440,7 +440,6 @@ void *MiiTeams_GetMiiSource(u8 *arg0, s32 arg1, s32 arg2) {
     return ((void *(*)[39])(arg0 + 0x74))[arg1][arg2];
 }
 
-extern void UpdateTask_Destroy(void*, int);
 /* Destroys the builder of teams of Miis. */
 void* MiiTeams_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -851,7 +850,6 @@ void MiiTeams_BuildBegin(Fn15B400S *p) {
 }
 
 extern u8 gMem2Heap[32];
-extern void *Heap_Alloc(void *, s32, s32);
 extern void MiiTeams_ShuffleConsoleMiis(u8 *, void *, void *, u16);
 /* If a team uses the Miis of the console, makes the two shuffled lists: favourites and the rest. */
 void MiiTeams_MakeConsoleLists(u8 *arg0) {
@@ -1845,7 +1843,6 @@ f32 Model_GetRoundShadowOpacity(void) {
     return lbl_1_data_25F70[0];
 }
 typedef struct Quat162 { f32 x, y, z, w; } Quat162;
-void *Node_Init(void *);
 void *Look_Create(void *);
 void *Anim_CreateController(void *);
 void *Model_CreateBody(void *);
@@ -1935,7 +1932,6 @@ void *Model_Destroy(void *arg0, s32 arg1) {
     void BodyModel_Destroy(void *, s32);
     void Anim_DestroyController(void *, s32);
     void Look_Destroy(void *, s32);
-    void Node_Destroy(void *, s32);
     if (arg0 != 0) {
         Shadow_Destroy((u8 *)arg0 + 0x19A0, -1);
         Shadow_Destroy((u8 *)arg0 + 0x17D0, -1);
@@ -2494,7 +2490,6 @@ public:
     virtual void show(s32);
 };
 extern "C" {
-void Node_SetVisible(void *, s32);
 void Anim_SetPoseOn(void *, s32);
 }
 /* A piece shows only when the character shows and has one chosen. */
@@ -2552,7 +2547,6 @@ extern "C" {
 void Screen_DetachNode(void *);
 void Screen_AttachNode(void *, void *);
 s32 FileData_LoadModel(s32, s32);
-void Node_SetAlpha(void *, f32);
 void Shadow_SetModel(void *, void *);
 void Shadow_SetProjected(void *, s32);
 void *ModelSet_GetShadowLayer(void *);
@@ -3112,12 +3106,7 @@ extern void fn_1_114574(void);
 extern void fn_1_114578(void);
 extern void fn_1_11457C(void);
 extern void fn_1_DD6A4(void);
-extern void Node_QueryType(void);
 extern void Node_Update(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_25F54[7] = {
     0, 0, (void *)MiiTeams_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)MiiTeams_RunStep,
     (void *)MiiTeams_Release

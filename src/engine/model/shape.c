@@ -1,5 +1,6 @@
 /* Functions from 0x80055620 to 0x8005B210, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/engine.h"
 
 #pragma cplusplus on
 struct Unk8005833C {
@@ -951,7 +952,6 @@ static inline s32 setup80059558(Image_80059558 **table) {
 
 s32 DiscCheck_CreateThread(s32 handle) {
     void *thread = (void *)handle;
-    void *Engine_GetGraphics(void);
     s32 Gfx_GetFrameBuffer(void *);
     void DiscCheck_RunThread(void);
     s32 OSCreateThread(void *, void (*)(void), void *, void *, u32, s32, s32);
@@ -980,7 +980,6 @@ s32 DiscCheck_CreateThread(s32 handle) {
 }
 
 void DiscCheck_RunThread(void) {
-    void *Engine_GetGraphics(void);
     void Exit_InstallCallbacks(void);
     s32 Exit_IsBlocked(void);
     void Exit_SetEnabled(s32);
@@ -1487,7 +1486,6 @@ s32 Display_GetNode(void) {
     return gDisplay + 0x10;
 }
 
-extern void *Engine_GetGraphics(void);
 s32 Display_DrawFrame(char *arg0);
 
 void Memory_Free(void *arg0);

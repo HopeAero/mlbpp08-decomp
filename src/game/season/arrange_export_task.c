@@ -1,5 +1,11 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
@@ -28,9 +34,6 @@ extern void *ArrangeExportMap_Destroy(void *, int);
 extern void *ArrangeExportEntry_Destroy(void *, int);
 extern void *lbl_1_data_162C38[];
 extern void fn_1_2CF18(void *, int);
-extern void UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void SeasonTeamCellHolder_Destroy(void *, s32);
 extern void NumberTextHolder_Destroy(void *, s32);
 void NumberTextHolder_InitNull(void);
@@ -46,7 +49,6 @@ struct VObj6CD290 {
 #pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern void Pane_SetPos(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 extern s32 PlayerTable_GetById(s32);
 
 typedef struct D8008_Node {
@@ -106,12 +108,7 @@ public:
     virtual void vf3C();
     virtual void vf40(void *);
 };
-extern "C" void *Memory_NewInHeap(s32, s32);
-extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
-extern void *Memory_New(int);
-extern void *Task_Start(void *, void *, s32);
-extern void Task_Kill(void *);
 
 extern int memset();
 
@@ -363,7 +360,7 @@ extern "C" void *SeasonTeamDetails_New(void *arg0) {
         p = SeasonTeamDetails_Create(p);
     }
     if (p != 0) {
-        Screen_AttachNode(p, (s32)arg0);
+        Screen_AttachNode(p, (void *)arg0);
         ((VCls40 *)p)->vf3C();
     }
     return p;
@@ -1693,14 +1690,9 @@ void *ArrangeExportTree_SetPair(void *arg0, const u16 *arg1, const s32 *arg2)
 #pragma cplusplus on
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 const u16 lbl_1_rodata_44A78[4] = { 65535, 0, 0, 0 };
 void *lbl_1_data_162BF8[16] = {
     0, 0, (void *)SeasonTeamDetails_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,

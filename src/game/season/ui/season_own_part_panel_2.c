@@ -1,5 +1,7 @@
 /* Functions from 0x006D1FF8 to 0x006D2550 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
 #include "unk8003E330.h"
 /* ids of pictures, areas and points of the page */
 /* each button: free and chosen */
@@ -49,8 +51,6 @@ extern int memset();
 
 #pragma dont_inline reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 

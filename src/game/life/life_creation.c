@@ -1,5 +1,6 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #include "pair.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
@@ -55,7 +56,6 @@ struct O4AEFF8 {
     L4AEFF8 *link;
 };
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
@@ -328,7 +328,6 @@ extern "C" u8 PackedPlayer_GetPitchLevel(void *, u8);
 extern "C" s32 Life_HasTrait(s32);
 extern "C" s32 Life_GetAbility(u32);
 extern "C" s32 Pitch_KmhToMph(u32);
-extern "C" void *Memory_NewInHeap(s32, s32);
 extern "C" void *lbl_1_data_13DA64[];
 /* experience points of the player: 9999 = learned for good, 4999 = half learned */
 struct Learned4ABB0C {

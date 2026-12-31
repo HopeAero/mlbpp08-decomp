@@ -1,5 +1,10 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #define L57B958_DEFINED
 #pragma cplusplus on
@@ -8,14 +13,9 @@ typedef struct S578Rect { S578Pt p, q; } __attribute__((aligned(16))) S578Rect;
 extern "C" void Pane_Draw(void *);
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
-extern void *Engine_GetSound(void);
 #pragma cplusplus on
 struct V575F18 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void vf4c(); };
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, void *);
-extern void Sound_PlayEffect(void *, s32);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *IconHolder_Access(void *);
@@ -30,7 +30,6 @@ void* LeaderSnapshot_Get(void);
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 extern s32 Match_IsLeagueMode(void);
-extern void *Memory_NewInHeap(s32, s32);
 void LeaderSnapshot_ReleaseFirstSeasonLeagueList(u8 *self);
 void LeaderSnapshot_ReleaseSecondSeasonLeagueList(u8 *self);
 void LeaderSnapshot_ReleaseLeagueModeList(u8 *self);
@@ -429,9 +428,6 @@ extern "C" void PageArrows_MoveLeft(void);
 extern "C" void PageArrows_MoveRight(void);
 extern "C" void PageArrows_SetIndex(void);
 extern "C" void SeasonHelpArrows_InitCount(void *arg0, s32 arg1);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 const Tbl3A570 lbl_1_rodata_3A570 = { { 35, 49, 33, 6, 15, 7, 14, 28, 11, 3 } };

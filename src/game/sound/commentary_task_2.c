@@ -1,17 +1,18 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 extern void *gFirstCommentator;
 extern void *gSecondCommentator;
 extern void Commentary_Reset(void *);
-extern void Memory_Delete(void *);
 extern u32 Rotation_GetPitcher(void *, s32);
 extern u32 Player_GetId(void *);
 extern s32 Commentary_GetPitcher(void);
 extern u32 Player_GetSeasonHittingStreak(u16);
 extern s32 CommentaryFacts_IsSpringGame(void *);
 extern s32 CommentaryFacts_IsAllStarGame(void *);
-extern void *Engine_GetFiles(void);
 extern int FileLoader_Request(void *, int);
 extern int FileLoader_IsLoaded(void *, int);
 extern void Task_Init(void *);
@@ -76,7 +77,6 @@ extern s32 CommentaryFacts_GetProYears(void *, void *);
 extern void *TeamRecord_GetWins(u8);
 extern void *LeagueTeam_GetWins(u8);
 
-extern void *Memory_New(u32);
 #pragma cplusplus on
 
 struct P25E {
@@ -87,7 +87,6 @@ struct P25E {
 };
 typedef void (P25E::*P25EFn)(int);
 
-extern "C" void *Task_Start(void *, void *, int);
 
 extern "C" u32 __cvt_fp2unsigned(f32);
 
@@ -149,7 +148,6 @@ extern u32 SeasonPitching_GetGames(void*);
 
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void*);
 
 #pragma use_lmw_stmw on
 
@@ -782,7 +780,6 @@ s32 CommentaryFacts_IsShakerName(void *a, void *b) { return fn_1_295A40(b, 0x24)
 s32 CommentaryFacts_IsWhipName(void *a, void *b) { return fn_1_295A40(b, 0x25); }
 extern void *CommentaryTask_Destroy(void *arg0, s32 arg1);
 extern s32 CommentaryTask_OnMessage(u8 *arg0, void *arg1);
-extern void Task_QueryType(void);
 extern const u8 lbl_1_rodata_21B90[48];
 extern const u8 lbl_1_rodata_21BC0[104];
 extern const u8 lbl_1_rodata_21C28[88];
@@ -2378,7 +2375,6 @@ void *CommentaryTask_Create(void *arg0) {
 
 extern void *gCommentaryTask[];
 extern void FileLoader_Release(void *, s32);
-extern void Task_Destroy(void *, s32);
 void *CommentaryTask_Destroy(void *arg0, s32 arg1) {
     void **g = gCommentaryTask;
     if (arg0 != 0) {
@@ -2403,7 +2399,6 @@ void* CommentaryTask_Get(void) { return gCommentaryTask[0]; }
 
 extern void *CommentaryTask_Create(void *);
 extern void *Commentary_New(void *, s32);
-extern void *Task_Start(void *, void *, int);
 void *CommentaryTask_New(void *arg0) {
     void **g = gCommentaryTask;
     if (CommentaryTask_Get() == 0) {
@@ -2420,7 +2415,6 @@ void *CommentaryTask_New(void *arg0) {
 }
 
 void CommentaryTask_Free(void) {
-    extern void Task_Kill(void*);
     if (gCommentaryTask[0] != 0) {
         Task_Kill(gCommentaryTask[0]);
         gCommentaryTask[0] = 0;
@@ -3732,8 +3726,6 @@ void *VoiceMenu_GetHelpText(s32 arg0) {
     return gVoiceMenuHelpTexts[arg0];
 }
 
-void *Memory_New(u32);
-void *Task_Start(void *, void *, int);
 
 const s32 gCommentaryIdleTalk[58] = {
     150, 30, 136, 100, 30, 137, 70, 30, 138, 50, 0, 139, 70, 30, 140, 70, 30, 141, 70, 30, 142, 50, 30, 143, 50, 20,

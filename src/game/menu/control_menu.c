@@ -1,5 +1,13 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
@@ -62,7 +70,6 @@ public:
     virtual ~Del28276C();
 };
 #pragma cplusplus reset
-extern s32 Picture_Load(void *, s32, s32);
 extern s32 CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern void MenuScreen_Build(void *);
 extern void fn_1_16070(void *, int);
@@ -101,12 +108,8 @@ struct VDelObj {
 struct VObj2809DC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 #pragma cplusplus reset
 extern void *Engine_GetSound(void);
-extern void Sound_PlayMusic(void *, s32, s32);
 extern void fn_1_E4D1C(void *);
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Task_Start(void *, void *, s32);
 extern void Fade_CoverWith(s32, s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void MenuScreen_Destroy(void *, int);
 
 extern void MenuScreen_Create(void *);
@@ -138,7 +141,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     return 0;
 }
 void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -153,7 +155,6 @@ void Sound_PlayEffect(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -186,10 +187,6 @@ void Sound_PlayEffect(void *, s32);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 Input_IsRightPressed(s32);
@@ -197,7 +194,6 @@ extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -315,14 +311,8 @@ extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void *CursorFrame_New(void *, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void *Engine_GetRootNode(void);
 extern "C" void Quad_SetRect(void *, void *);
 extern "C" void *Math_SetFourFloats(void *, f32, f32, f32, f32);
@@ -373,8 +363,6 @@ typedef struct Bits2A8078 {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Sound_PlayEffect(void *, s32);
-
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -410,7 +398,6 @@ static inline void Fn2AD32CSet(f32 *d, f32 x, f32 y, f32 z, f32 w) {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void *Memory_New(u32);
 extern void MenuScreen_Init(void *);
 extern void SlideGroup_Create(void *);
 
@@ -465,15 +452,12 @@ extern void Fade_StartTo(f32);
 extern void Fade_StartUncover(void);
 extern void SlideGroup_Create(void *);
 extern void SlideGroup_Destroy(void *, int);
-extern void Screen_DetachNode(void *);
 extern void MenuScreen_Destroy(void *, int);
 extern void *Quad_Create(void *);
 extern void *Quad_Destroy(void *, int);
 extern u8 lbl_1_bss_E7B0[];
 extern u8 *gHomeRunMode;
 extern u8 *gGameState;
-extern M2C_UNK Picture_Create(...);
-extern void *Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 }
@@ -665,10 +649,8 @@ extern "C" void *ControlMenu_Create(void *arg0, s32 arg1) {
 #pragma opt_propagation off
 /* Removes the screen of the controllers. */
 extern "C" void *ControlMenu_Destroy(void *arg0, s32 arg1) {
-    extern void Screen_DetachNode(void *);
     extern void SlideGroup_Destroy(void *, int);
     extern void __destroy_arr(void *, void *, s32, s32);
-    extern void *Picture_Destroy(void *, s32);
     extern void *Quad_Destroy(void *, int);
     u8 *self = (u8 *)arg0;
     u8 *row;
@@ -1065,8 +1047,6 @@ struct VObjF;
 extern VObj2B2E14 *PadManager_GetRemote(s32, s32);
 extern s32 MergedPad_GetDeviceKind(void *);
 extern s32 MergedPad_IsGcPadConnected(void *);
-extern f32 Node_GetAlpha(void *);
-extern void Node_SetAlphaTree(void *, f32);
 extern s32 Remote_GetDeviceKind(void *);
 extern void ControllerPrompt_Show(void *, s32, s32, s32, s32);
 extern s32 SuccessMatch_IsSpecialKind(void);
@@ -1208,13 +1188,6 @@ void fn_1_2B22D0(void) {
 #pragma cplusplus on
 extern "C" {
 extern void *ControllerNotice_New(void *, s32, s32, s32, s32, s32);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Node_SetAlpha(void *, f32);
 extern void *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetKind(void *, s32);
 extern void *Engine_GetRootNode(void);
@@ -1349,7 +1322,6 @@ extern "C" void ControlMenu_BuildPanels(void *arg0) {
 extern "C" void ControlPanel_ShowLayout(u8 *, s32);
 extern "C" void fn_1_2B457C(void *, s32);
 extern "C" void ControlPanel_ShowRumble(u8 *, s32);
-extern "C" s32 Picture_Load(void *, s32, s32);
 /* Shows on the panels the options a side has chosen. */
 extern "C" void ControlMenu_ShowOptions(void *self, int side) {
     struct S2B2A70 {
@@ -1639,7 +1611,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 RumbleOrder s_rumbleOrder = { 0, (void *)&lbl_1_bss_EB08 };
 void *lbl_1_data_6F628[56] = {
     0, 0, (void *)ControlMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

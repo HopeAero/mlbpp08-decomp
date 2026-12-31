@@ -1,5 +1,10 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef struct Node_682 {
@@ -59,11 +64,9 @@ struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete 
 struct Unk68105C { char pad[0xDC]; Ptr68105CB m_DC; Ptr68105CB m_E0; Ptr68105CB m_E4; Ptr68105CA m_E8; };
 #pragma cplusplus reset
 
-extern void Picture_Load(void *, int, int);
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
 extern void Screen_SetState(void *, int);
-extern void Node_SetAlphaTree(void *, f32);
 extern f32 TimedValue_GetCurrentValue(void *);
 extern f32 TimedValue_GetProgress(void *);
 #pragma cplusplus on
@@ -81,14 +84,11 @@ f32 lbl_1_data_15DF18_0C = 0.9f;
 f32 lbl_1_data_15DF18_10 = 1.0f;
 s32 lbl_1_data_15DF18_14 = 30;
 extern double cos(double);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern void Memory_Delete(void *);
 typedef struct { char b[0x6C]; } Blk6C;
 typedef struct Blk6C3 { Blk6C a, b, c; } Blk6C3;
 extern void Pane_SetPos(void *, void *);
@@ -117,11 +117,9 @@ typedef void (Obj6813::*Obj6813Fn)();
 extern void *lbl_1_data_15DF30[];
 #pragma cplusplus reset
 extern void Pane_Draw(void *);
-extern void Node_SetVisible(void *, s32);
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
 extern int NumberTree_IsLess(void *, void *, void *);
-void *Memory_NewInHeap(s32, s32);
 void *TalkLog_Get(void);
 extern void TalkLog_SetEnabled(void *, s32);
 extern void Screen_SetState(void *, int);
@@ -342,8 +340,6 @@ extern "C" void Pane_SetPos(void *, void *);
 extern "C" s32 Input_IsDeletePressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -391,8 +387,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 void Math_ClearVec4(void *);
 extern void *memset(void *, int, unsigned long);
@@ -429,8 +423,6 @@ extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern void Screen_SetState(void *, int);
-extern void Sound_PlayEffect(void *, s32);
-extern void *Engine_GetSound(void);
 extern void OfficeMenu_UpdateHelp(u8 *);
 extern void *OfficeActions_GetRootNode(u8 *);
 extern u8 OfficeActions_IsSubmenuMoving(u8 *);
@@ -744,8 +736,6 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 
 #pragma dont_inline reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 extern void Screen_SetState(void *, int);
 
@@ -811,7 +801,6 @@ static inline void vC0661980(void *p, s32 a) { ((W661980 *)p)->fC0(a, 0); }
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Picture_Load(void *, int, int);
 struct Buf6621EC { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
@@ -987,8 +976,6 @@ static inline s32 v3C667A08(void *p) { return ((V667A08 *)p)->v3C(); }
 #pragma cplusplus on
 extern "C" {
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void *Text_GetSeasonText(s32, s32);
 }
 
@@ -1347,7 +1334,6 @@ extern void *lbl_1_data_15DF58[];
 
 #pragma pop
 
-extern void *Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline on
 
@@ -1459,7 +1445,6 @@ extern "C" void *RatingDisplayBase_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void *RenderState_GetAdditiveOverlay(void);
 extern "C" void Picture_SetRenderState(void *, void *);
 extern "C" void *TimedValue_New(void);
@@ -1602,7 +1587,6 @@ BOOL RatingDisplayBase_IsGlowing(u8 *arg0) {
 struct Unk12 { s32 a; s32 b; s32 c; };
 extern struct Unk12 lbl_1_rodata_4119C;
 void RatingDisplayBase_SetBackground(u8 *arg0, s32 arg1) {
-    void Picture_Load(void *, int, int);
     struct Unk12 s = lbl_1_rodata_4119C;
     Picture_Load(*(void **)(arg0 + 0xE0), 0xC06, ((s32 *)&s)[arg1]);
 }
@@ -2086,8 +2070,6 @@ Node_682 *GrowthValuesTree_GetPrevious(Node_682 *node)
 }
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_15DF30[10] = {

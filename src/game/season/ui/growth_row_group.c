@@ -1,9 +1,11 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_15E9B4[];
 extern void *lbl_1_data_15E9C0[];
 typedef struct Link68D8A4 { s32 unk0; s32 unk4; } Link68D8A4;
@@ -25,11 +27,8 @@ struct Obj68D8A4 {
     Link68D8A4 *link;
 };
 #pragma cplusplus reset
-void *Memory_NewInHeap(s32, s32);
-void *Memory_New(s32);
 extern void *lbl_1_data_15E9B4[];
 extern void *lbl_1_data_15E9C0[];
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class V68E870 {
 public:
@@ -49,7 +48,6 @@ struct O68E870 {
     L68E870 *link;
 };
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 class VCls40 {
 public:
@@ -244,7 +242,6 @@ static inline s32 *at_2_68D994(O68E870 *list, u32 idx) {
 
 #pragma cplusplus on
 extern "C" {
-void Memory_Delete(void *);
 extern void *lbl_1_data_15E9A8[];
 }
 class Obj68D55C {
@@ -496,7 +493,6 @@ extern "C" void Layout_LoadPoint(void *, s32, u32);
 extern "C" void *SeasonPracticeIcon_New(void *arg0);
 extern "C" void SeasonPracticeIcon_ShowPractice(u8 *arg0, int arg1);
 extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void *Memory_NewInHeap(s32, s32);
 extern void *lbl_1_data_15E9C0[];
 struct Place_68DC84 {
     f32 x, y, z, w;
@@ -829,9 +825,6 @@ extern "C" void *GrowthRowList_DestroyBlock(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

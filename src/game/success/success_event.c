@@ -1,5 +1,10 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef void (*ScreenCallback)(void);
@@ -16,7 +21,6 @@ extern s32 SuccessStreaks_IsOpening(void *);
 extern s32 SuccessFaces_AreLoading(void *);
 extern s32 SuccessBackground_IsChanging(void *);
 extern s32 SuccessLog_IsOpen(void *);
-extern void *Engine_GetPad(void);
 extern void SuccessScript_ChangeVariable(void *, s32, s32, s32);
 extern void SuccessScript_SetOverride(u16 *);
 extern void SuccessTalk_StartBanner(u8 *, u8);
@@ -77,7 +81,6 @@ extern s32 SuccessEvent_IsFlagSet(s32);
 extern s32 SuccessEvent_ClearFlag(s32);
 extern void SuccessStatusPanel_SetHeight(s32, s32);
 extern void Picture_Load(void *, s32, s32);
-extern void Task_Kill(void *);
 extern void *lbl_1_bss_94E4;
 extern void *lbl_1_bss_94E8[6];
 #pragma cplusplus on
@@ -140,7 +143,6 @@ extern s16 lbl_1_bss_94D6;
 struct Flags138 { u8 b7 : 1; u8 b6 : 1; u8 rest : 6; };
 typedef struct { u8 pad[0x15C]; u16 unk0 : 1; u16 f : 1; u16 rest : 14; } Bits1D9;
 typedef struct { u8 pad[0x15C]; u16 high : 3; u16 pending : 1; u16 low : 12; } Flags1D8574;
-extern void *Engine_GetFiles(void);
 extern void FileLoader_Release(void *, void *);
 #pragma cplusplus on
 class Obj1F01B0 {
@@ -168,13 +170,11 @@ extern u8 lbl_1_bss_93E0[2];
 extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(void *, s32);
-extern void Node_SetAlpha(void *, f32);
 
 void* SuccessTalk_Get(void);
 extern u8 *gGameState;
 extern void* gSuccessTalk[];
 extern void *SuccessBlinkWindow_Destroy(void *, int);
-extern void UpdateTask_Create(void *);
 extern void *Picture_AddEmpty(void *);
 extern s32 SuccessStage_Get(void);
 #pragma cplusplus on
@@ -199,7 +199,6 @@ extern u32 lbl_1_data_4B2E8[];
 extern u32 lbl_1_data_4B270[];
 extern s16 *Layout_GetPlace(s32, s32);
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
-extern void Memory_Delete(void *);
 extern u16 *SuccessScript_SkipCommand(void *, u16 *);
 extern void* lbl_1_bss_9490[16];
 void SuccessSaveMenu_Destroy(u8 *arg0);
@@ -217,8 +216,6 @@ public:
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 extern void *SurfBuilder_Create(s32);
 #pragma cplusplus on
 class Obj1E951 {
@@ -1165,7 +1162,6 @@ extern "C" void SuccessTalk_Update(void *arg0);
 extern "C" void Success_PlayMusic(void);
 extern "C" s32 fn_1_1DFE38(void);
 extern "C" void fn_1_1E5668(void *arg0, void *arg1);
-extern "C" void UpdateTask_TryCast(void);
 extern s16 lbl_1_bss_93F4;
 extern u8 lbl_1_bss_93EC;
 extern u8 lbl_1_bss_93ED;
@@ -3268,8 +3264,6 @@ s32 SuccessTalk_TakeNextChange(void *arg0) {
 #pragma auto_inline off
 /* Starts running a script at a level. */
 void *SuccessScript_Open(void *arg0, s32 arg1, s32 arg2) {
-    extern void *Memory_NewInHeap(int, int);
-    extern void Task_Start(void *, void *, s32);
     extern void *SuccessScript_Create(void *, s32, s32);
     void *obj;
     if (arg1 >= 0x10) {
@@ -3302,7 +3296,6 @@ void *SuccessScript_Get(s32 arg0) {
 /* Prepares a script to run. */
 extern "C" Obj1DC224 *SuccessScript_Create(Obj1DC224 *obj, u8 arg1, s32 arg2) {
     extern ScreenCallback lbl_1_data_49C2C[];
-    extern void UpdateTask_Create(void *);
     extern s32 SuccessStage_Get();
     UpdateTask_Create(obj);
     *(void **)obj = ((u8 *)lbl_1_data_49C2C);
@@ -3321,8 +3314,6 @@ extern "C" Obj1DC224 *SuccessScript_Create(Obj1DC224 *obj, u8 arg1, s32 arg2) {
 
 /* Destroys a script. */
 void *SuccessScript_Destroy(u8 *arg0, s32 arg1) {
-    extern void UpdateTask_Destroy(void*, int);
-    extern void Memory_Delete(void *);
     if (arg0 != 0) {
         lbl_1_bss_9490[arg0[0x44]] = 0;
         UpdateTask_Destroy(arg0, 0);
@@ -3337,7 +3328,6 @@ void *SuccessScript_Destroy(u8 *arg0, s32 arg1) {
 void SuccessScript_ForgetChild(u8 *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         void *cur = ((void *(*)(void))Task_GetCaller)();
         if (cur == *(void **)(arg0 + 0x40)) {
@@ -4500,8 +4490,6 @@ s32 SuccessScript_TellChanges(u8 *arg0) {
 
 /* Opens the conversation of an event. */
 void *SuccessTalk_Open(void *arg0, void *arg1) {
-    extern void *Memory_NewInHeap(int, int);
-    extern void Task_Start(void *, void *, s32);
     extern void *SuccessTalk_Create(void *, void *);
     void *obj;
     if (gSuccessTalk[0] != 0) {
@@ -4562,7 +4550,6 @@ public:
 extern "C" void SuccessTalk_ForgetChild(void *arg0, void *arg1) {
     extern long fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0xF0)) {
             *(void **)((u8 *)arg0 + 0xF0) = 0;
@@ -7114,8 +7101,6 @@ s32 SuccessEvent_ClearFlag(s32 n) {
 /* Opens the screen that asks what to do with the story in progress. */
 void *SuccessResume_Open(void *arg0, void *arg1) {
     extern void* gSuccessResume[];
-    extern void *Memory_New(s32);
-    extern void Task_Start(void *, void *, s32);
     extern void *SuccessResume_Create(void *, void *);
     void *obj;
     if (gSuccessResume[0] != 0) {
@@ -7177,7 +7162,6 @@ void *SuccessResume_Destroy(void *arg0, int arg1) {
 extern "C" void SuccessResume_ForgetChild(void *arg0, void *arg1) {
     extern long fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0xF0)) {
             *(void **)((u8 *)arg0 + 0xF0) = 0;
@@ -7850,7 +7834,6 @@ void *SuccessFaceFiles_Create(void *arg0) {
     return arg0;
 }
 
-extern void UpdateTask_Destroy(void*, int);
 /* Destroys the keeper of the characters' pictures. */
 void* SuccessFaceFiles_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -7916,7 +7899,6 @@ s32 SuccessFaceFiles_Load(void *arg0, s32 arg1) {
     void FileLoader_RequestInto(void *, s32, void *, void *);
     struct Ids { u8 pad[0x38]; s32 last; s32 ids[6]; u8 dirty; };
     extern void *lbl_1_data_4B2F8[];
-    void *Engine_GetFiles(void);
     void *name = *(void **)((u8 *)lbl_1_data_4B2F8 + (arg1 - 1) * 4);
     s32 i;
     s32 t;
@@ -7957,7 +7939,6 @@ void SuccessFaceFiles_Init(s32 *arg0) {
 void SuccessFaceFiles_Update(void *arg0) {
     struct Ids { u8 pad[0x3C]; s32 ids[6]; u8 dirty; };
     extern void *lbl_1_data_4B2F8[];
-    void *Engine_GetFiles(void);
     s32 FileLoader_IsLoaded(void *, void *);
     s32 id;
     void **table = lbl_1_data_4B2F8;
@@ -7978,7 +7959,6 @@ void SuccessFaceFiles_Release(void *arg0) {
     struct Ids { u8 pad[0x3C]; s32 ids[6]; u8 dirty; };
     extern void *lbl_1_data_4B2F8[];
     extern s32 lbl_1_bss_9500;
-    void *Engine_GetFiles(void);
     void FileLoader_Release(void *, void *);
     s32 id;
     void **table = lbl_1_data_4B2F8;
@@ -7995,7 +7975,6 @@ void SuccessFaceFiles_Release(void *arg0) {
 void fn_1_1E5668(void *arg0, void *arg1) {
     s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
-    void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();
     }

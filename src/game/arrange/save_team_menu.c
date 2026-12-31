@@ -1,13 +1,15 @@
 /* Functions from 0x00032908 to 0x000362B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 
 #pragma pack(push, 2)
 #pragma pack(pop)
 
 extern void Screen_AddHelpItem(void *, s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 void Screen_SetState(void *, s32);
 
 #pragma cplusplus on
@@ -145,7 +147,6 @@ static inline void v3C_34CA0(void *p, f32 a, f32 b) { ((V34CA0 *)p)->v3C(a, b); 
 extern void *Screen_CreatePanel();
 extern void *NumberText_Create();
 extern void Layout_LoadPoint(void *, s32, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void Math_ClearVec4(void *);
 extern void NumberText_SetValue();
 
@@ -323,7 +324,6 @@ s16 PlayerPlate_GetHeight(void);
 void NumberText_SetSymbol(void *, s32);
 void *PlayerPlate_New(void *, s32);
 void *PositionBadge_New(void *);
-void Screen_AttachNode(void *, void *);
 void Pane_SetRect(void *, void *);
 void *Screen_CreateButtonIcon(void *, s32);
 void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);
@@ -620,7 +620,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_29F0[6] = { 1.0f, 182.0f, 110.0f, 480.0f, 399.0f, 0.0f };
 s32 lbl_1_data_3888 = 0x400004ac;
 s32 lbl_1_data_388C = 0x400005b0;

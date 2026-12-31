@@ -1,5 +1,11 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void fn_1_A4334(void *arg0, s16 arg1);
 void fn_1_A433C(u8 *arg0, u16 arg1);
@@ -55,8 +61,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         if (cur_ > len_) cur_ = len_;                   \
         (dst) = cur_ / len_;                            \
     }
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 #pragma cplusplus on
 struct VObjB8094Cls {
     virtual void vf08();
@@ -67,7 +71,6 @@ struct VObjB8094Cls {
 extern void* lbl_1_bss_78D0[];
 extern void* lbl_1_data_B600[];
 extern void GameRoot_New();
-extern void* Task_Start(void*, void*, s32);
 extern s32 lbl_1_bss_12068;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -107,24 +110,18 @@ public:
     virtual void vf18(); virtual void vf1C(); virtual void vf20(void *, int);
 };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *lbl_1_data_B620[];
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_B5C0[];
-extern void *Memory_New(u32);
 extern void *InningBreakBoard_Create(void *, void *);
 extern void InningBreakBoard_Build(void *);
-extern void *Engine_GetRootNode(void);
 void Screen_DetachNode(void *);
 void Screen_InsertNode(void *, void *, s32);
 void ScorePanel_Build(void *, void *);
 void *ScorePanel_Create(void *);
 extern void *lbl_1_bss_78D8[];
 extern void *lbl_1_data_B650[];
-extern void UpdateTask_Destroy(void*, int);
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -160,7 +157,6 @@ extern void *UpdateTask_Create(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern s16 *Layout_GetPlace(s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
 
 #pragma cplusplus on
@@ -349,7 +345,6 @@ static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 #pragma push
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class V9BFB4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); };
 static inline void V10_9BFB4(void *o, int a) { ((V9BFB4 *)o)->v10(a); }
@@ -448,7 +443,6 @@ extern "C" {
 #pragma push
 #pragma opt_propagation off
 void NumberText_SetValue(void *, s32, s32, s32);
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class VA0DC4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
 static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
@@ -635,14 +629,9 @@ extern "C" void *fn_1_A3D30(void *arg0, s32 arg1);
 extern "C" void fn_1_A3D88(void);
 extern "C" void fn_1_A3D8C(void);
 extern "C" void fn_1_A3F78(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 const f32 lbl_1_rodata_9898[6] = { 420.0f, 152.0f, 47.0f, 16.0f, 59.0f, 28.0f };
 
 /* the banner about an injured player: club, player and what he is being treated for */

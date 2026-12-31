@@ -1,5 +1,7 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "pair.h"
 /* Texts loaded before the page opens, 0 ends the list. */
 /* Pictures of the two plates, 0 ends each list. */
@@ -12,10 +14,8 @@ void *lbl_1_data_164658[4] = { 0, 0, (void *)ShopCart_Destroy, 0 };
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
 
-extern s32 Memory_New(s32);
 extern u32 gShopCart;
 extern void Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
 extern u8 *gGameState;
 extern void SoundOptions_ApplyLevels(u8 *);
 #pragma cplusplus on
@@ -31,7 +31,6 @@ public:
 };
 #pragma cplusplus reset
 extern void *SoundMenu_Create(void *, s32);
-void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 struct VObj6E1778 {
     virtual void vf08(int);
@@ -311,7 +310,6 @@ void *ShopCart_GetEntry(void *arg0, s32 arg1) {
 extern s32 Sound_GetOutputMode(void *);
 #pragma optimization_level 1
 void SoundOptions_Reset(void) {
-    extern void *Engine_GetSound(void);
     extern void Sound_SetOutputMode(void *, s32);
     extern void SoundLevels_SetVoice(s32);
     extern void fn_80023FF8(s32);
@@ -366,7 +364,6 @@ void SoundOptions_Reset(void) {
 #pragma optimization_level reset
 #pragma opt_propagation reset
 void SoundOptions_Apply(void) {
-    extern void *Engine_GetSound(void);
     extern void Sound_SetOutputMode(void *, s32);
     extern void SoundLevels_SetVoice(s32);
     extern void fn_80023FF8(s32);
@@ -406,7 +403,6 @@ void SoundOptions_Apply(void) {
 typedef struct { u8 a; s8 b, c, d, e, f, g, h, i, j, k, l, m; } S6E2A70;
 #pragma ppc_iro_level 1
 void SoundOptions_StartMatch(void) {
-    extern void *Engine_GetSound(void);
     extern void Sound_SetOutputMode(void *, s32);
     extern void SoundLevels_SetVoice(s32);
     extern void fn_80023FF8(s32);
@@ -469,7 +465,6 @@ void SoundOptions_ApplyLevels(u8 *arg0) {
 }
 
 void SoundOptions_ApplyFrom(s8 *__restrict arg0) {
-    extern void *Engine_GetSound(void);
     extern void Sound_SetOutputMode(void *, s32);
     extern void SoundLevels_SetVoice(s32);
     extern void fn_80023FF8(s32);
@@ -506,7 +501,6 @@ void SoundOptions_ApplyFrom(s8 *__restrict arg0) {
 }
 
 void SoundOptions_Load(void *arg0) {
-    extern void *Engine_GetSound(void);
     extern void Sound_SetOutputMode(void *, s32);
     extern void SoundLevels_SetVoice(s32);
     extern void fn_80023FF8(s32);
@@ -603,7 +597,6 @@ void *SoundMenu_Create(void *self_, s32 flag_);
 #pragma dont_inline off
 #pragma fp_contract off
 extern "C" {
-void *Engine_GetSound(void);
 extern u8 *gGameState;
 }
 #pragma opt_loop_invariants off
@@ -630,7 +623,6 @@ extern u8 *gGameState;
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma dont_inline reset
-extern void *Engine_GetSound(void);
 
 u32 gShopCart;
 

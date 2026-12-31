@@ -1,5 +1,9 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 
@@ -48,8 +52,6 @@ extern s32 stadiumPlaceId_511864;
 extern void *StadiumPreview_New(void *, s32, s32);
 extern s32 Match_GetStadium(void);
 extern s32 Match_IsNight(void);
-void Screen_AttachNode(void *, void *);
-extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 class VObj502128 {
 public:
@@ -59,7 +61,6 @@ public:
 #pragma cplusplus on
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 extern void *QuickLifePanel_New(void *, void *);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
@@ -99,7 +100,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(s32, s32);
 extern s16 *Layout_GetPlace(s32, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -121,7 +121,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -257,7 +256,6 @@ typedef struct Entry4E2724 {
 #pragma function_align reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -379,7 +377,6 @@ extern void NumberText_SetColor(void *, s32);
 
 void Picture_SetData(void *, s32);
 
-void Node_SetVisible(void *);
 
 #pragma cplusplus on
 
@@ -895,18 +892,14 @@ u8 *Match_GetSide(s32);
 void *Picture_AddEmpty(void *);
 void Pane_SetPos(void *, void *);
 void QuickLifePanel_BuildStadium(u8 *);
-void *SurfBuilder_Create(s32);
 void Math_ClearVec4(void *);
-void SurfBuilder_AddGroup(void *, s32, s32);
 s32 Match_IsFirstTeamHome(void);
-void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 void *TeamLogo_CreateOtherIn(void *);
 void TeamLogo_SetKind(void *, s32);
 void SeasonTeamLogo_SetMatchTeam(void *, void *);
 void *PlayerPlate_New(void *, s32);
 void *FormIcon_New(void *, void *);
 void *PositionBadge_New(void *);
-void *SurfBuilder_Build(void *, s32);
 }
 /* puts up the board: boxes, team marks (the visitor first), logos and ten rows for each team */
 #pragma fp_contract off
@@ -1005,7 +998,6 @@ void NumberText_SetSymbol(void *, s32);
 u8 Match_GetRowForm(void *, u8);
 void FormIcon_SetPicture(void *, s32);
 u8 Match_GetRowPosition(void *, u8);
-void SurfBuilder_Clear(void *);
 }
 #pragma use_lmw_stmw on
 /* fills the rows with the players of both teams, lights the outs and puts the runners on their bases */
@@ -1080,8 +1072,6 @@ extern "C" void QuickLifePanel_BuildStadium(u8 *arg0) {
 }
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

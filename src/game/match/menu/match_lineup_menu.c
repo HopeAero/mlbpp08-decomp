@@ -1,5 +1,11 @@
 /* Functions from 0x0025AF94 to 0x0025E190 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern const s32 gMatchLineupMenuFiles[13];
 /* Graphics archives of the in-match lineup screen, ended by 0. */
@@ -7,8 +13,6 @@ const s32 gMatchLineupMenuFiles[13] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6B0, 0x64C,
 
 extern void *lbl_1_data_65218[];
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void);
 extern void LineupMenu_Create(void *);
 extern void ListCursor_Create(void *);
 extern void Slide_Create(void *);
@@ -131,8 +135,6 @@ typedef T025B288 T25B288 __attribute__((aligned(16)));
 #define P0(n, a) ((u8 *(*)(void *))n)(a)
 #define W(o) (*(s32 *)(self + (o)))
 #define O25 (self + 0x25A4)
-void Sound_PlayEffect(void *, s32);
-void *Engine_GetSound(void);
 
 #pragma dont_inline reset
 #pragma inline_depth(smart)
@@ -175,7 +177,6 @@ s32 MatchLineupMenu_CanEditSubs(void) {
     return 1;
 }
 
-void *Memory_New(s32);
 void Task_Start(void *, s32, s32);
 void *MatchLineupMenu_Create(void *);
 /* Creates the in-match both-teams lineup and box score overview screen. */
@@ -252,12 +253,10 @@ void MatchLineupOrderSlot_Init(void *arg0) {
 }
 
 void RowNodeList_Destroy(void *, s32);
-void Memory_Delete(void *);
 void __destroy_arr(void *, void *, s32, s32);
 void Slide_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
 void LineupMenu_Destroy(void *, s32);
-void Picture_Destroy(void);
 /* Destroys one team's lineup column on the in-match lineup overview screen. */
 void *MatchLineupSide_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -346,7 +345,6 @@ extern "C" void MatchLineupMenu_Release(Obj25BB70 *self) {
 
 #pragma cplusplus reset
 
-void *Engine_GetSound(void);
 s32 fn_80020318(void *);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
@@ -380,7 +378,6 @@ void LineupMenu_Build(void *);
 void Screen_AddHelpItem(void *, s32);
 void MenuScreen_Refresh(void *);
 s32 SuccessMatch_GetOccasion(void);
-void Sound_PlayMusic(void *, s32, s32);
 void LineupMenu_Update(void *);
 void MatchLineupMenu_UpdateCenterButtons(void *);
 void MatchLineupMenu_UpdateLists(void *);
@@ -437,7 +434,6 @@ extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" void MatchLineupSide_ResetScroll(void *arg0);
 extern "C" void ScrollBar_SetPosition(void *obj, s32 n, s32 flag);
 extern "C" s32 Input_IsCancelPressed(void *);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void *Input_GetSidePort(void);
 struct Self25BF84 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -527,7 +523,6 @@ void MatchLineupMenu_UpdateCenterButtons(void * self__) {
     }
 }
 
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" s32 MatchLineupMenu_GetActiveSide(Unk25C8AC *arg0);
 
 /* Resets one team's lineup list scroll offset back to the top. */
@@ -570,8 +565,6 @@ extern "C" void MatchLineupMenu_ScrollUp(Unk25C8AC *arg0);
 extern "C" s32 ScrollBar_GetCount(void *);
 extern "C" void ScrollBar_SetPosition(void *obj, s32 n, s32 flag);
 extern "C" s16 PlayerPlate_GetHeight(void);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 }
 class Sub25C3B0 {
 public:
@@ -768,7 +761,6 @@ extern "C" void MatchLineupMenu_MoveLeft(Unk25C8AC *arg0) {
     }
 }
 
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" s32 MatchLineupMenu_GetActiveSide(Unk25C8AC *arg0);
 extern "C" s32 MatchLineupMenu_CanLeave(void);
@@ -1108,9 +1100,7 @@ public:
     virtual void vf38(); virtual void vf3C(f32, f32);
 };
 extern "C" void Layout_LoadPoint(void *, s32, u32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void *Screen_CreatePanel(void *arg0, s32 arg1);
-extern "C" void Screen_AttachNode(void *arg0, s32 arg1);
 extern "C" void* PauseLineup_GetButtonPicture(s32 arg0);
 extern "C" void ListCursor_InitLine(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern "C" void fn_1_82174(void *arg0, s32 arg1);
@@ -1561,7 +1551,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_F68F0(void);
-extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_207EC[5] = { 10.0f, 118.0f, 485.0f, 398.0f, 0.0f };
 s32 rowOfChoice25C75C[10] = { 0, 0, 0, 0, 1, 1, 2, 2, 3, 3 };
 s32 shortRowOfChoice25C75C[10] = { 0, 0, 0, 0, 1, 1, 2, 3, 4, 4 };

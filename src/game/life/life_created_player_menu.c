@@ -1,5 +1,12 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void *Life_GetPlayerRecord(void);
 typedef struct Grid43BEB0 {
@@ -84,8 +91,6 @@ const s8 lbl_1_rodata_2A9D0[10][5] = {
     {35, 36, 37, 38, 39}
 };
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 
 void* Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
@@ -143,7 +148,6 @@ struct D890C_Holder { D6A40_Del *object; };
 
 extern void SeasonScreen_Destroy(void*, int);
 extern void Math_ClearVec4(void *);
-extern void Memory_Delete(void*);
 extern void *Screen_GetLayer(void *, s32);
 extern void *TeamPicker_CreateIn(void *, void *, int);
 extern void TeamPicker_Add(void *, int, int, int, int, int, int);
@@ -191,8 +195,6 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -304,8 +306,6 @@ extern "C" V43A200 *Screen_CreatePanel(void *, s32);
 
 extern void SeasonScreen_Destroy(void*, int);
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -453,7 +453,6 @@ s32 LifeCreatedPlayerMenu_ReadTeamButtons(u8 *);
 #pragma cplusplus on
 extern "C" void Memory_Clear(void *, u32);
 extern "C" u8 Player_GetOrigin(void *);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 #pragma cplusplus reset
 /* Builds the screen where a created player is chosen to start MLB Life with him when its files are in. */
 void LifeCreatedPlayerMenu_BuildStep(u8 *arg0) {
@@ -541,7 +540,6 @@ extern "C" void LifeCreatedPlayerMenu_Update(u8 *arg0) {
 #pragma cplusplus reset
 
 /* The screen, its width in pixels, and moving an item sideways by an amount. */
-extern void *Engine_GetGraphics(void);
 extern s32 Screen_GetPixelWidth(void *);
 #pragma cplusplus on
 #pragma optimization_level 3
@@ -803,7 +801,6 @@ void LifeCreatedPlayerMenu_OnLeave(u8 *arg0) {
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma opt_common_subs off
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void TeamPicker_SetTeam(void *, s32);
 extern "C" void TeamPicker_SetPos(void *, void *);
@@ -1183,7 +1180,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_2AA58[6] = { 31, 1607, 1550, 3994, 0, 0 };
 void *lbl_1_data_136B78[64] = {
     0, 0, (void *)LifeCreatedPlayerMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,

@@ -1,5 +1,8 @@
 /* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -27,8 +30,6 @@ extern void Finance_SetMonthlyItem(void *, s32, s32, s32);
 extern void Finance_SetYearlyItem(void *, s32, s32, s32);
 extern int Finance_GetMoney(void);
 extern void *Finance_GetLedger(void);
-extern void Memory_Delete(void *);
-extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 class VObj08 {
 public:
@@ -57,7 +58,6 @@ extern void *SeasonMessage_GetQueue(void);
 extern s32 Season_GetToday(void);
 extern s32 Season_IsEventDay(void *, s32, s32);
 extern s32 Finance_IsInDebt(void);
-extern void *Memory_New(u32);
 void SeasonSceneQueue_AddQueuedSceneLink(void *arg0, void *arg1);
 extern void Scene_GetManager(void);
 extern s32 Scene_GetCurrent(void);
@@ -151,7 +151,6 @@ extern void Schedule_FindRival(u32, s32, s32 *, s32 *);
 
 #pragma cplusplus reset
 
-void Screen_AttachNode(void *, void *);
 
 #pragma use_lmw_stmw on
 
@@ -833,9 +832,6 @@ extern "C" s32 Finance_GetMonthlyItem(void *arg0, s32 arg1);
 
 extern "C" void FinanceDisplay_Build(void);
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

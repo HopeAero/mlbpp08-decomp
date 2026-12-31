@@ -1,5 +1,9 @@
 /* Functions from 0x00459894 to 0x0045FD04 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 
@@ -36,9 +40,6 @@ extern void LifeContact_AddPerson(s32, s32, s32, s32);
 extern void LifeContact_AddTrust(void *, s32);
 extern __declspec(section ".data") u32 gLifeTalkCallContact;
 void *LifeItemList_Init(void *);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
-extern void *Memory_NewInHeap(s32, s32);
 extern s32 LifeTalkCall_GetNumber(s32 *, s32);
 void LifeTalkOtherCall_SetNumber(void *, s32);
 void LifeTalkGirlCall_SetNumber(void *, s32);
@@ -65,10 +66,8 @@ extern Unk8003E330* TalkCall_Create(void*);
 #pragma dont_inline reset
 
 extern void TalkCall_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern void ListCursor_Destroy(void *, s32);
 extern void Slide_Destroy(void *, s32);
-extern void Picture_Destroy(void *, s32);
 extern void TalkPanel_Destroy(void *, s32);
 
 #pragma dont_inline on
@@ -908,7 +907,6 @@ void *LifeClubOfferRowList_Create(void *);
 void *LifeClubOffersPanel_Create(void *arg0, int arg1, int arg2) {
     extern u8 lbl_1_data_13A8B8[96];
     extern void TalkPanel_Create(void *);
-    extern void Picture_Create(void *);
     extern void Slide_Create(void *);
     extern void ListCursor_Create(void *);
     extern void Math_ClearVec4(void *);
@@ -1012,8 +1010,6 @@ extern void fn_1_5E7770(void);
 extern void TalkCall_IsDone(void);
 extern void TalkCalls_Update(void);
 extern void fn_1_5E7868(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_13A7C8[10] = {
     0, 0, (void *)LifeTalkGirlCall_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_1_5E776C,
     (void *)fn_1_5E7770, (void *)TalkCall_IsDone, (void *)LifeTalkCall_RunGirls, 0

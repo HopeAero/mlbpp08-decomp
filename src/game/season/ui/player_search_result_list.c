@@ -1,9 +1,10 @@
 /* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
-extern void Memory_Delete(void *);
 extern void StatsRowList_DrawVisibleRows(void *);
 extern void *ScrollList_BuildVisibleRange(void *);
 extern void ScrollRangeList_Begin(void *, void *);
@@ -422,7 +423,6 @@ int StatsListAttachment_Append(s32 *__restrict arg0, s32 *__restrict arg1) {
     return 1;
 }
 
-s32 Memory_NewInHeap(s32, s32);
 void *StatsListAttachment_InitLinkHead(void *);
 int StatsListAttachment_AddBlock(void *arg0);
 int StatsListAttachment_AddBlock(void *arg0) {
@@ -484,8 +484,6 @@ extern void GridScrollList_WaitEnterHeader(void);
 extern void GridScrollList_SetPosition(void);
 extern void GridScrollList_SetVisible(void);
 extern void StatsRowList_Release(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 const u8 lbl_1_rodata_3C148[8] = { 63, 128, 0, 0, 0, 0, 2, 121 };
 void *lbl_1_data_14D0B0[32] = {
     0, 0, (void *)PlayerSearchResultList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PlayerSearchResultList_Update, (void *)StatsRowList_Release,

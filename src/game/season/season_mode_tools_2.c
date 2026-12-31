@@ -1,9 +1,10 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
-extern void Memory_Delete(void *);
 s32 Season_GetUserTeam(void);
 extern void *Window_New(void);
 extern void Window_AddPicture(void *, s32, u32, s32, s32);
@@ -18,7 +19,6 @@ struct VObj6905E4 {
 };
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 #pragma use_lmw_stmw on
 
@@ -136,7 +136,6 @@ typedef void (Obj68A530::*Obj68A530Fn)();
 
 #pragma cplusplus on
 extern "C" {
-void Memory_Delete(void *);
 }
 
 #pragma cplusplus reset
@@ -295,9 +294,6 @@ void OfficeStadiumPicture_Draw(void *arg0, void *arg1) {
     Window_FlushBatch(*(void **)(self + 0xDC));
 }
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

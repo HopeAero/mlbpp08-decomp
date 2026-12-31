@@ -1,5 +1,11 @@
 /* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern s32 MenuSavePort_StartWrite(void *, s32, void *, s32);
 typedef struct { u8 pad[0x38]; u16 v[16]; } S2C7204;
@@ -10,8 +16,6 @@ struct VDelObj2C4F78 { virtual void vf08(s32 arg); };
 #pragma cplusplus reset
 typedef struct VDelObj2C4F78 VDelObj2C4F78;
 extern void *lbl_1_data_73224[];
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void *SavedPlayersStore_GetPlayer(void *, s32, s32);
 extern void Player_SetSavedNameLetter(void *, s32, u16);
 s32 SavedPlayersStore_WaitSingleOp(u8 *);
@@ -189,9 +193,7 @@ extern void Picture_Destroy(void *, s32);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 extern void MenuScreen_Init(void *);
-extern void *Memory_New(u32);
 extern void *DataMenu_Create(void *);
-extern void Task_Start(void *, void *, s32);
 extern void Blowfish_Destroy(void *, s32);
 extern void SavedPlayersStore_SetMode(void *, s32);
 extern s32 MenuSavePort_New(void *, s32);
@@ -753,8 +755,6 @@ s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 void Screen_SetState(void *, s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 }
 /* Handles cursor movement, option selection, and page-back navigation in the My Data menu. */
@@ -928,7 +928,6 @@ extern "C" {
 void Screen_AddTitle(void *, s32, s32);
 void Screen_AddHelpItem(void *, s32);
 void *Screen_GetLayer(void *, s32);
-void Screen_AttachNode(void *, void *);
 void *DataMenu_GetItemTexture(s32, s32);
 void Picture_Load(void *, s32, void *);
 void *CursorFrame_New(void *, s32);
@@ -1827,7 +1826,6 @@ void SavedPlayers_PackArray(char *arg0, char *arg1, s32 arg2) {
 }
 #pragma use_lmw_stmw reset
 extern void SavedPlayers_UnpackToMatch(void *, u8);
-extern void UpdateTask_Destroy(void *, s32);
 #pragma optimization_level reset
 typedef struct { u8 pad[0xECD0]; u8 p[1][0xE4]; } G2C885C;
 extern void *lbl_1_data_8BF0[];
@@ -1911,7 +1909,6 @@ void *DataMenu_GetText(s32 arg0) {
     return lbl_1_data_73330[arg0];
 }
 
-extern void UpdateTask_Create(void *);
 extern void *lbl_1_data_73464[];
 /* Creates the background task that saves a newly created or password player into the custom player list. */
 void *PlayerSaveList_New(void *arg0) {
@@ -2023,7 +2020,6 @@ static inline BOOL valid2C8D44(P2C8D44 *p) {
     }
     return p->x51 != 0;
 }
-extern void UpdateTask_TryCast(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_RunState(void);
 extern void Screen_AreFilesReady(void);
@@ -2112,7 +2108,6 @@ void * lbl_1_data_73330[64] = {
 };
 extern void PlayerSaveList_Update(S2C8D44 *self);
 extern void fn_1_2C9B7C(void);
-extern void UpdateTask_OnMessage(void);
 extern void *lbl_1_data_73224[57] ;
 
 /* Runs the multi-step flow to load existing players, find a free slot, save a new custom player, and sync memory. */

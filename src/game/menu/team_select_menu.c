@@ -1,5 +1,12 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef void (*MenuCallback)(void);
@@ -464,7 +471,6 @@ public:
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 void* Scene_GetManager(void);
-extern void Memory_Delete(void *);
 extern s32 Scene_AreFilesLoaded(void*);
 extern s32 Scene_AddFile(void *, u32);
 extern s32 Scene_IsFileLoaded(void *, u32);
@@ -475,7 +481,6 @@ extern void TeamSelectBat_Update(void *);
 extern void TeamSelectBat_FollowHand(void *);
 
 extern void *Picture_Create(void);
-extern void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, void *);
 
 #pragma dont_inline on
@@ -511,8 +516,6 @@ extern void Picture_Load(void *, s32, void *);
 
 #pragma dont_inline reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
@@ -585,7 +588,6 @@ s32 ProfileRecord_GetSlot(void *);
 
 extern void ModelSet_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Node_Init(void *);
 extern void *Scene_Init(void *);
 extern void *Camera_Create(void *);
 
@@ -797,7 +799,6 @@ extern void ListCursor_SetColumns(void *, s32);
 extern void ListCursor_SetVisibleColumns(void *, s32);
 extern void ListCursor_SetVisibleRows(void *, s32);
 extern void ListCursor_SetIndex(void *, s32);
-extern void Node_SetAlphaTree(void *, f32);
 #pragma cplusplus on
 /* The base screen: vfC0 switches to another state. */
 class Screen758954 {
@@ -899,7 +900,6 @@ void Screen_Update(void *);
 s32 fn_1_8B374(void *);
 
 #pragma cplusplus on
-extern "C" f32 Node_GetAlpha(void *);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 #pragma opt_common_subs off
@@ -908,22 +908,16 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma cplusplus reset
 
 extern s16 *Layout_GetPlace(s32 id, s32 key);
-extern void SurfBuilder_AddFromFileAtPlace(void *obj, s32, s32, s32, s32);
-extern void *SurfBuilder_Create(s32 size);
-extern void SurfBuilder_AddFromFile(void *obj, s32, s32);
-extern void *SurfBuilder_Build(void *obj, s32);
 extern void Picture_SetData(void *obj, void *);
 extern s32 Screen_GetLayer(void *obj, s32);
 extern void Screen_AddHelpItem(void *obj, s32);
 extern void Screen_AddHelpButton(void *obj, s32, s32);
 extern s16 *Layout_GetArea(s32, s32);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
-extern void *Engine_GetRootNode(void);
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" s32 ProfileRecord_IsUsed(void *);
 extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void SurfBuilder_AddGroupAtPlace(void *, s32, s32, s32, s32);
 
 #pragma cplusplus on
 #pragma fp_contract off
@@ -1167,7 +1161,6 @@ void *TeamSelectMenu_Create(Screen7606 *self) {
         } \
         (field) = 0; \
     }
-extern "C" void Screen_DetachNode(void *);
 extern "C" void fn_1_DA87C(void *, s32);
 extern "C" s32 ModelFiles_HasMemory(void *);
 extern "C" void ModelFiles_ReleaseMemory(void *);
@@ -1181,7 +1174,6 @@ extern "C" void MenuScreen_Destroy(void *, s32);
 extern "C" void UniformPainter_Destroy(void *, s32);
 extern "C" void TeamSelectBat_Destroy(void *, s32);
 extern "C" void TeamSelectFigure_Destroy(void *, s32);
-extern "C" void Node_Destroy(void *, s32);
 extern "C" void AmbientLight_Destroy(void *, s32);
 extern "C" void Camera_Destroy(void *, s32);
 extern "C" void Scene_Destroy(void *, s32);
@@ -1659,11 +1651,7 @@ void TeamSelectMenu_SlideFiguresIn(Screen7606 *self) {
 
 extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpButton(void *, s32, s32);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
 extern s32 Screen_GetLayer(void *, s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern void Node3D_SetY(void *, f32);
 extern void *FileData_LoadTexture(s32, s32);
@@ -3698,7 +3686,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 MenuCallback lbl_1_data_16A3E8[62] = {
     0, 0, (MenuCallback)TeamSelectMenu_Destroy, (MenuCallback)UpdateTask_TryCast, (MenuCallback)Screen_ForgetChild,
     (MenuCallback)Screen_RunState, (MenuCallback)fn_1_E4D1C, (MenuCallback)MenuScreen_Init,

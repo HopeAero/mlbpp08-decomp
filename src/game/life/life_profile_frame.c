@@ -1,5 +1,9 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 typedef struct Fn4A2A60Obj {
@@ -50,22 +54,18 @@ static inline void SetStat4ADD94(Stats4ADD94 *s, s32 i, u8 v) { s->v[i] = v; }
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern void Picture_Create(void *);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void Pane_Draw(void *);
 static inline s32 get49C420(s32 *p) { return p[3]; }
-extern void Memory_Delete(void *);
 typedef struct V3_49B5D4 { s32 x, y, z; } V3_49B5D4;
 static inline void cpv3_49B5D4(V3_49B5D4 *d, const V3_49B5D4 *s) { *d = *s; }
-extern void Picture_Destroy(void *, s32);
 extern void *lbl_1_data_13D018[];
 extern void *LifeProfileFrame_Create(void *);
 extern void LifeProfileFrame_BuildPanel(void *);
 extern void LifeProfileFrame_BuildPicture(void *);
 extern void LifeProfileFrame_BuildData(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void Layout_LoadPoint(f32 *, s32, s32);
 extern void *Screen_CreatePanel(void *, s32);
 extern void Math_ClearVec4(void *);
@@ -93,8 +93,6 @@ void *Life_GetPlayerRecord(void);
 u8 Life_GetYearsWithTeam(void);
 s32 Life_GetPlayerAge(void);
 
-extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
 
 #pragma use_lmw_stmw on
 
@@ -144,7 +142,6 @@ extern void *Memory_New(u32);
 
 #pragma cplusplus reset
 
-extern void Screen_DetachNode(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -609,9 +606,6 @@ extern "C" void LifeProfileFrame_BuildData(void *arg0) {
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_13D018[16] = {

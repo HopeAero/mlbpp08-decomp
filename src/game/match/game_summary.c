@@ -1,5 +1,11 @@
 /* Functions from 0x001AD6EC to 0x001B024C of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 class Item1AFD38 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
@@ -23,7 +29,6 @@ struct Obj1AD6EC {
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(s32, s32, s32, s32, s32);
 };
-extern "C" void *Memory_New(int);
 extern "C" void *HomeRunRow_Create(void *);
 extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
@@ -78,21 +83,17 @@ void *HomeRunRowList_GetEntry(void *);
 void HomeRunRowList_MoveNext(void *, void *, int);
 
 extern void *HomeRunRowList_DestroyLink(void*, int);
-void *Memory_NewInHeap(s32, s32);
 int MatchHomeRunList_AddBlock(void *);
 void MatchHomeRun_Copy(s32 *, const s32 *);
 extern void HomeRunRowList_FreeLink(void*);
 void HomeRunRowList_ClearLinks(void *);
 void *HomeRunRowList_DestroyEnd(void *, int);
-int Memory_Delete(void *);
 extern void *lbl_1_data_40908[];
 void *HomeRunRowList_CreateEnd(void *);
 void HomeRunRowList_InitLink(void *);
 extern void *lbl_1_data_408D8[];
 void *HomeRunRowList_Create(void *);
 void *HomeRunRowList_CreateItems(void *);
-extern void *Memory_New(int);
-extern void Task_Start(void *, void *, int);
 extern void *GameSummary_Create(void *);
 extern void ResultScreen_Create(void *);
 extern void *lbl_1_data_407E0[];
@@ -527,8 +528,6 @@ extern "C" void GameSummary_Build(Obj1AE310 *arg0) {
 
 void MenuScreen_Refresh(void *);
 s32 Match_GetGameMode(void);
-void *Engine_GetSound(void);
-void Sound_PlayMusic(void *, s32, s32);
 void fn_1_17308(void *);
 #pragma cplusplus on
 extern "C" void GameSummary_Refresh(Obj1AE310 *arg0) {
@@ -551,7 +550,6 @@ extern "C" s32 LineScore_HasTwoPages(void *);
 extern "C" void LineScore_TurnPage(void *);
 extern "C" void GameSummary_ScrollUp(Obj1AF8B0 *o);
 extern "C" void GameSummary_ScrollDown(Obj1AF8B0 *o);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void GameSummary_Update(void *arg0) {
     LineupMenu_Update(arg0);
     if (GameSummary_UpdateScroll((Obj1AF790 *)arg0) == 0) {
@@ -600,8 +598,6 @@ extern "C" void GameSummary_Cancel(Obj1AE310 *arg0) {
 #pragma cplusplus on
 extern "C" void MenuScreen_Refresh(void *);
 extern "C" s32 Match_GetGameMode(void);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayMusic(void *, s32, s32);
 extern "C" s32 GameSummary_SelectOption(Obj1AE310 *arg0) {
     arg0->vfC0(0x1F, 0);
     return 1;
@@ -1556,13 +1552,9 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_F68F0(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
 void * gStadiumNamePictures[40] = {
     0, (void *)0x40013434, (void *)0x400134a0, (void *)0x4001350c, (void *)0x40013578, (void *)0x400135e4,
     (void *)0x40013650, (void *)0x400136bc, (void *)0x40013728, (void *)0x40013794, (void *)0x40013800,

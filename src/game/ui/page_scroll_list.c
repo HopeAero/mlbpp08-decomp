@@ -1,5 +1,10 @@
 /* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
@@ -7,7 +12,6 @@ extern void **ScrollNodeListIter_Deref(void *);
 extern void ScrollNodeListIter_Next(void *);
 extern void ScrollNodeList_End(void *, void *);
 extern int ScrollNodeListIter_NotEqual(void *, void *);
-extern void Memory_Delete(void *);
 
 extern void Pane_SetPos(void *, void *);
 
@@ -78,8 +82,6 @@ void PageScrollList_SetInputEnabled(void *, s32);
 extern void Pane_SetPos(void *, void *);
 void *ScrollListBase_GetContentNode(void *);
 void ListCursor_SetOrientation(void *, s32);
-void *Memory_New(int);
-void *Task_Start(void *, void *, s32);
 
 #pragma cplusplus on
 
@@ -294,7 +296,6 @@ void *PageScrollList_Create(void *arg0, void *arg1) {
 }
 
 extern void *ScrollListBase_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 /* Cleans up a smooth-scrolling list pane. */
 s32 PageScrollList_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -419,8 +420,6 @@ extern "C" void PageScrollList_SetCount(u8 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
 extern "C" void ListCursor_MoveLeft(void *);
 extern "C" void ListCursor_MoveUp(void *);
 extern "C" s32 ScrollListBase_MapDirection(u8 *arg0, s32 arg1);
@@ -981,8 +980,6 @@ extern "C" void ScrollListBase_SetPosition(void *arg0, void *arg1);
 extern "C" void ScrollListBase_SetVisible(void *arg0, void *arg1);
 extern "C" void fn_1_59AE78(void);
 extern "C" void fn_1_59AF60(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -1093,8 +1090,6 @@ void ScrollListBase_UpdateHoldSpeed(void *p);
 
 #pragma dont_inline reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 /* Marks a scrolling list as active or inactive. */
 void ScrollListBase_SetActive(void *arg0, s32 arg1);

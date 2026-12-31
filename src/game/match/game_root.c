@@ -1,5 +1,12 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void *fn_1_ABE4C(void *arg0, int arg1);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -28,12 +35,9 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern u8 *gGameState;
 extern void GameRoot_New();
 extern void *GameRoot_Create(void *);
-extern void* Task_Start(void*, void*, s32);
 extern void RemoteShake_Free(void);
 extern void GameData_DisconnectTables(void);
 extern void ProfileTable_Free(void);
@@ -45,7 +49,6 @@ extern void QuickPlay_FreeMemory(void);
 extern void AtBat_Free(void);
 extern void GameState_Free(void);
 extern void Match_Free(void);
-extern void Task_Kill(void *);
 extern void *Popup_New(void);
 extern s32 lbl_1_bss_1205C;
 extern s32 lbl_1_bss_12060;
@@ -81,9 +84,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
-extern void Memory_Delete(void *);
-extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 struct PmfB857 {
     u8 pad[0x4D0];
@@ -91,13 +91,8 @@ struct PmfB857 {
 };
 #pragma cplusplus reset
 extern u8 *gMatch;
-extern void *Memory_New(u32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *Engine_GetRootNode(void);
-void Screen_DetachNode(void *);
 void Screen_InsertNode(void *, void *, s32);
-extern void UpdateTask_Destroy(void*, int);
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -121,7 +116,6 @@ extern void *UpdateTask_Create(void *);
 
 #pragma dont_inline reset
 
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -140,7 +134,6 @@ extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus reset
 
-extern void *Engine_GetFiles(void);
 extern void FileLoader_Release(void *, s32);
 
 #pragma dont_inline reset
@@ -392,13 +385,11 @@ void *Camera_Create(void *);
 
 #pragma dont_inline reset
 
-extern void Node_Init(void *);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void Node_Destroy(void *, s32);
 
 #pragma schedule off
 #pragma schedule reset
@@ -515,7 +506,6 @@ void ModeLoader_FreeModule(u8 *arg0);
 extern u8 *gMatch;
 extern u8 *gGameState;
 
-extern "C" void *UpdateTask_Create(void *);
 extern "C" void *Scene_Init(void *);
 extern "C" void *Camera_Create(void *);
 
@@ -570,7 +560,6 @@ void *GameRoot_GetFrontLayer(void) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Node_Init(void *);
 extern "C" void *fn_1_ABDCC(u8 *);
 extern "C" void ModelFiles_Create(void *);
 extern "C" void MotionFiles_Create(void *);
@@ -676,7 +665,6 @@ extern "C" void *GameRoot_Destroy(u8 *arg0, int arg1) {
 
 void fn_1_B8478(void *arg0, void *arg1) {
     extern void *Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         if (Task_GetCaller() == *(void **)((u8 *)arg0 + 0x200)) {
             *(void **)((u8 *)arg0 + 0x200) = 0;
@@ -694,7 +682,6 @@ void GameRoot_Release(u8 *arg0) {
     extern void GameRoot_FreeGameData(u8 *);
     extern void fn_1_B8B24(u8 *);
     extern void GameRoot_DetachLayers(u8 *);
-    extern void Memory_Free(void *);
     GameRoot_FreeGameData(arg0);
     fn_1_B8B24(arg0);
     GameRoot_DetachLayers(arg0);
@@ -874,13 +861,13 @@ void fn_1_B8970(u8 *arg0, s32 arg1) {
 
 /* Hangs the seven layers of the game from the program, in the order in which they are drawn. */
 s32 GameRoot_AttachLayers(u8 *arg0) {
-    Screen_AttachNode(arg0 + 0x40, (s32)Engine_GetRootNode());
-    Screen_AttachNode(arg0 + 0x80, (s32)Engine_GetRootNode());
-    Screen_AttachNode(arg0 + 0xC0, (s32)Engine_GetRootNode());
-    Screen_AttachNode(arg0 + 0x100, (s32)Engine_GetRootNode());
-    Screen_AttachNode(arg0 + 0x140, (s32)Engine_GetRootNode());
-    Screen_AttachNode(arg0 + 0x180, (s32)Engine_GetRootNode());
-    Screen_AttachNode(arg0 + 0x1C0, (s32)Engine_GetRootNode());
+    Screen_AttachNode(arg0 + 0x40, (void *)Engine_GetRootNode());
+    Screen_AttachNode(arg0 + 0x80, (void *)Engine_GetRootNode());
+    Screen_AttachNode(arg0 + 0xC0, (void *)Engine_GetRootNode());
+    Screen_AttachNode(arg0 + 0x100, (void *)Engine_GetRootNode());
+    Screen_AttachNode(arg0 + 0x140, (void *)Engine_GetRootNode());
+    Screen_AttachNode(arg0 + 0x180, (void *)Engine_GetRootNode());
+    Screen_AttachNode(arg0 + 0x1C0, (void *)Engine_GetRootNode());
     fn_1_ABD7C(arg0 + 0x210, arg0 + 0xC0);
     fn_1_ABD08(arg0 + 0x210);
     return 1;
@@ -1151,7 +1138,6 @@ extern "C" void *RunnerBoxes_Destroy(SB90F0 *self, s32 flag) {
 #pragma use_lmw_stmw reset
 #pragma ppc_iro_level reset
 
-extern void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_9B08[4] = { 3411, 3081, 0, 0 };
 void *lbl_1_data_F650[3] = { 0, (void *)0xffffffff, (void *)fn_1_B8DB0 };
 char lbl_1_data_F65C[14] = "StepSoundLoad";

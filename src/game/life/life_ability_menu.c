@@ -1,5 +1,10 @@
 /* Functions from 0x0040D888 to 0x00417960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" void fn_1_14348(void *);
@@ -11,17 +16,12 @@ void SeasonScreen_Build(void *);
 void SeasonScreen_Create(void *);
 void SeasonScreen_Init(void);
 void *LifeAbilityMenu_Create(void *);
-extern void* Memory_New(u32);
-extern void Task_Start(void*, void*, s32);
 void *Screen_GetLayer(void *, s32);
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
-void *Engine_GetSound(void);
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
-void Sound_PlayEffect(void *, s32);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void Pane_SetPos(void *, void *);
@@ -1247,7 +1247,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 s32 pitchPlaces_40D8E8[3] = { 0x400002d8, 0x400002e0, 0x400002e4 };
 s32 pitchShift_40D8E8[2] = { 0x400002d8, 0x400002dc };
 

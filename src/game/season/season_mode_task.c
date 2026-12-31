@@ -1,11 +1,16 @@
 /* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
 void *SeasonSceneQueue_GetOrCreateContext(void);
 
-extern void Task_Kill(void *);
 extern void *ArrangeExportTask_New(void);
 extern void *Season_GetData(void);
 extern int SeasonDataBase_IsLoaded(void);
@@ -16,7 +21,6 @@ extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(f32 *v) {
 }
 #pragma cplusplus reset
 void Layout_LoadPoint(void *, s32, s32);
-extern void Memory_Delete(void *);
 extern s32 Pane_SetPos(void *);
 #pragma cplusplus on
 class VObj08 {
@@ -34,12 +38,9 @@ public:
     virtual void vf20(void *, int);
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 extern void *lbl_1_data_15F3F0[];
 void *OfficeGameWeather_Create(void *, void *, void *);
 s32 OfficeGameWeather_Build(void *);
-extern void UpdateTask_Create(void *);
-extern void *Task_Start(void *, void *, s32);
 #pragma optimize_for_size on
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
@@ -61,7 +62,6 @@ extern void NumberText_SetColor(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-extern void *UpdateTask_Destroy(void *, int);
 
 #pragma dont_inline on
 
@@ -89,7 +89,6 @@ extern void *UpdateTask_Destroy(void *, int);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Picture_Load(void *, s32, u32);
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -108,8 +107,6 @@ extern void Picture_Load(void *, s32, u32);
 
 #pragma cplusplus reset
 
-void *Picture_Create(void *);
-void Screen_AttachNode(void *, void *);
 
 extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 
@@ -258,9 +255,7 @@ void *SurfBuilder_Create(s32);
 void SurfBuilder_AddFromFile(void *, s32, u32);
 void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 int SurfBuilder_Build(void *, s32);
-void Picture_Load(void *, s32, u32);
 void *SeasonTeamCell_New(void *, s32, s32);
-void *Picture_Create(void *);
 void Layout_LoadPoint(void *, s32, s32);
 }
 extern "C" s32 OfficeGameWeather_Build(void *self_) {
@@ -534,14 +529,9 @@ s32 SeasonUserGameTime_Destroy(s32 arg0, int arg1) {
 
 extern void Schedule_GetUserGameTime(void);
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_15F3F0[16] = {
     0, 0, (void *)OfficeGameWeather_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

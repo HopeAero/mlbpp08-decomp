@@ -1,5 +1,8 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -73,11 +76,9 @@ extern s32 RosterCheck_New(void *);
 extern void RosterCheck_Start(void);
 extern void *LifeCareerStart_Create(void *);
 extern void PlainScreen_Create(void*);
-extern void Memory_Delete(void *);
 #include "unk8003E330.h"
 #include "pair.h"
 
-extern void Task_Start(void *, void *, s32);
 static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
 {
     u16 n = Life_GetHistoryCount();
@@ -90,7 +91,6 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
     }
     return 0;
 }
-void* Memory_New(s32);
 
 extern void PlainScreen_Destroy(void*, int);
 void *LifeCareerStart_New(void *arg0) {
@@ -291,7 +291,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_13B330[54] = {
     0, 0, (void *)LifeCareerStart_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_78780, (void *)fn_1_7877C, (void *)Screen_AreFilesReady, (void *)fn_1_230268,

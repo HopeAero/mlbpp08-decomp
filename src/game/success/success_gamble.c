@@ -1,5 +1,7 @@
 /* Functions from 0x0020D50C to 0x0020F2C4 of ovl_main. */
 #include "common.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern void Picture_SetAlpha(void *, s32);
@@ -10,7 +12,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern void *SuccessStage_Get(void);
-extern void Picture_Load(void *, s32, u32);
 extern void Picture_SetPaletteOffset(void *, u8);
 extern int Input_IsAcceptPressed(int);
 extern void *Picture_AddEmpty(void *);
@@ -45,7 +46,6 @@ extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern void SuccessWindow_ShowText(void *, s32, s32, s32);
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
-extern void Picture_SetData(s32, s32);
 
 #include "item_data.h"
 
@@ -63,7 +63,6 @@ struct Unk1FEB54 {
 };
 #pragma cplusplus reset
 extern u8 lbl_1_bss_BA58[];
-extern void *Memory_New(s32);
 extern u8 *gMatch;
 
 extern void SuccessBoostMenu_ResetTrial(void *);
@@ -419,8 +418,6 @@ void *AbilityPlate_New(void *);
 void Screen_AttachNode(void *, s32);
 int SurfBuilder_Create(int);
 s32 SurfBuilder_Build(s32, s32);
-void Picture_Load(void *, s32, u32);
-void *Memory_New(s32);
 }
 extern u8 *gMatch;
 extern "C" s32 SuccessGamble_GetKind(void);

@@ -1,5 +1,11 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 #pragma cplusplus on
@@ -35,7 +41,6 @@ __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
     v[0] = v[1] = v[2] = 0.0f;
     v[3] = 1.0f;
 }
-void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 class Unk4CE374 {
 public:
@@ -50,11 +55,8 @@ public:
 extern "C" {
 }
 struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; } };
-extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
@@ -62,7 +64,6 @@ void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -87,7 +88,6 @@ extern void Memory_Delete(void *);
 extern s32 Pane_SetPos(void*);
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma cplusplus reset
@@ -108,9 +108,7 @@ public:
 static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
 
 extern "C" {
-extern void Picture_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 }
 
@@ -136,7 +134,6 @@ extern "C" {
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void Picture_Destroy(void *, s32);
 
 #pragma cplusplus reset
 
@@ -194,7 +191,6 @@ extern s32 Life_GetPlayerTeam(void);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma cplusplus reset
 
@@ -315,7 +311,6 @@ static inline void call10_4CD708(void *o, int a) { ((C4CD708V *)o)->v10(a); }
 extern "C" void *DaySimulator_FindNextGame(void);
 extern "C" void *Season_GetUserTeam(void);
 extern "C" void *LifeAbilityPlate_Create(void *);
-extern "C" void *Memory_NewInHeap(s32, s32);
 static inline void *Get4CE1F8(void *arg0) {
     if (*((u8 *)arg0 + 0x78) != 0) {
         return DaySimulator_FindNextGame();
@@ -341,7 +336,6 @@ extern "C" void *LifeAbilityPlate_New(void *arg0) {
 
 extern "C" void AbilityPlate_Create(void *);
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
-extern "C" void Picture_Create(void *);
 extern "C" void *lbl_1_data_13EFCC[];
 extern "C" void *LifeAbilityPlate_Create(void *arg0) {
     u8 *self = (u8 *)arg0;
@@ -363,7 +357,7 @@ extern "C" void *LifeAbilityPlate_Create(void *arg0) {
     off = 0;
     for (; i < 2; i++) {
         p = self + 0x6E0 + off;
-        Screen_AttachNode(p, (s32)self);
+        Screen_AttachNode(p, (void *)self);
         ((void (*)(void *, s32))Pane_SetRoot)(p, 0);
         off += 0xE0;
     }
@@ -508,7 +502,6 @@ void LifeAbilityPlate_SetSpecialLevel(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void Picture_SetPalettes(void *, void *);
 extern "C" s32 FileData_LoadPalette(s32, s32);
-extern "C" void Picture_SetAutoPos(void *, s32);
 typedef struct { f32 v[4]; } Vec4CE938 __attribute__((aligned(16)));
 class Part4CE938 {
 public:
@@ -531,19 +524,19 @@ struct Skill4CE938 {
 extern "C" void LifeAbilityPlate_ShowPitch(Skill4CE938 *self, u8 kind, u8 a, s32 b, u8 c) {
     
     if (self->hasBack == 0) {
-        Screen_AttachNode(&self->back, (s32)self->iconStyle);
+        Screen_AttachNode(&self->back, (void *)self->iconStyle);
         ((void (*)(void *, s32))Pane_SetRoot)(&self->back, 0);
         Picture_SetAutoPos(&self->back, 0);
         Picture_Load(&self->back, 0xf7c, backPicture);
-        Screen_AttachNode(&self->rankMark, (s32)self->iconStyle);
+        Screen_AttachNode(&self->rankMark, (void *)self->iconStyle);
         ((void (*)(void *, s32))Pane_SetRoot)(&self->rankMark, 0);
-        Screen_AttachNode(&self->levelMark, (s32)self->iconStyle);
+        Screen_AttachNode(&self->levelMark, (void *)self->iconStyle);
         ((void (*)(void *, s32))Pane_SetRoot)(&self->levelMark, 0);
         self->hasBack = 1;
     }
     self->back.show(1);
     if (self->hasName == 0) {
-        Screen_AttachNode(&self->name, (s32)self->textStyle);
+        Screen_AttachNode(&self->name, (void *)self->textStyle);
         ((void (*)(void *, s32))Pane_SetRoot)(&self->name, 0);
         Picture_SetAutoPos(&self->name, 0);
         self->hasName = 1;
@@ -650,7 +643,6 @@ s32 fn_1_4CED28(s32 arg0, int arg1) {
 
 void *fn_1_4CED80(void *arg0) {
     extern void *lbl_1_data_13F008[];
-    extern void *Memory_New(u32);
     extern void fn_1_62FA00(void *);
     extern void fn_1_62FAB8(void *);
     void *obj = Memory_New(0x48);
@@ -670,14 +662,9 @@ void *fn_1_4CED80(void *arg0) {
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void fn_1_62FABC(void);
 extern "C" void fn_1_62FAE4(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_13EFCC[15] = {
     0, 0, (void *)LifeAbilityPlate_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

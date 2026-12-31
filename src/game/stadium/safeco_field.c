@@ -1,5 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -241,7 +243,6 @@ struct T6FFDDC {
 
 #pragma cplusplus reset
 
-extern void *Engine_GetGraphics(void);
 
 #pragma cplusplus on
 #ifndef VOBJ_CLASSES
@@ -1088,7 +1089,6 @@ extern void fn_1_6E5ACC(void);
 extern void fn_1_6E5CE8(void);
 extern void fn_1_6E5CEC(void);
 extern void fn_1_6E82F4(void);
-extern void UpdateTask_TryCast(void);
 const u8 lbl_1_rodata_45D54[4] = { 0, 3, 0, 0 };
 const f32 lbl_1_rodata_45D58[6] = { 0.0f, 14.0f, 5.0f, 1.0f, 2.424457e-38f, 0.0f };
 void *lbl_1_data_166D00[44] = {

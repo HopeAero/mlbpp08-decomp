@@ -1,8 +1,12 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
 extern const f32 lbl_1_rodata_17840;
 extern void SuccessMain_UpdateFigure(void *);
 extern void SuccessMain_UpdateWaitingSign(void *);
@@ -14,11 +18,9 @@ extern s32 SuccessMain_UpdateIcons(void *);
 extern void SuccessMain_UpdateCommandGauge(void *);
 extern void SuccessMain_UpdateMiniMap(void *);
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void FileList_Load(void *);
 extern s32 lbl_1_data_46880[12];
 extern s32 lbl_1_data_46830[20];
-extern void Picture_Load(void *, s32, s32);
 extern void SuccessMain_Init(void *);
 typedef struct Flags1C3834 {
     u8 pad0[0x64];
@@ -67,15 +69,12 @@ extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 struct Flags1BC { u8 pad : 1; u8 b1 : 1; u8 rest : 6; };
 extern u32 FileData_LoadPalette(int, u32);
-extern void Node_SetAlpha(void *, f32);
-extern void Picture_SetData(void *, void *);
 extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
 extern s32 Layout_CopyPoint(f32 *, s16 *);
 extern void Pane_SetPos(void *, f32 *);
 
 extern u8 *gMatch;
-extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 struct fn_1_1C50C8_child {
     virtual void vf08();
@@ -104,20 +103,15 @@ extern s32 lbl_1_data_46760[52];
 extern s32 lbl_1_data_46690[52];
 extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 extern void SuccessMain_SetIconGoal(u8 *, s32, s32);
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern s32 SuccessMain_GetMarkedCommand(u8 *);
 
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern s32 Rand_Range(s32);
 extern u8 lbl_1_bss_BA58[];
 extern u8 SuccessEvent_IsFlagSet(s32);
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
 typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
 
-void Screen_AttachNode(void *, s32);
 
-extern void Picture_Create(void *);
 
 #pragma dont_inline on
 
@@ -139,7 +133,6 @@ extern void Picture_Create(void *);
 
 #pragma cplusplus reset
 
-extern "C" void *Memory_NewInHeap(s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -248,7 +241,7 @@ static inline void *createTextInline(void *arg0, void *arg1, s16 *color) {
     if (p != 0) {
         p = ((void *(*)(void *))Picture_Create)(p);
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     Pane_SetRoot(p, 0);
     Picture_SetData(p, arg1);
     if (color != 0) {
@@ -347,7 +340,7 @@ static inline fn_1_1B8454_font *fn_1_1B8454_attach(fn_1_1B8454_self *self, void 
     }
     Pane_SetScaleXY(icon, layout->scale, layout->scale);
     fn_1_1B8454_font *font = self->lines[line]->font;
-    Screen_AttachNode(icon, (s32)font);
+    Screen_AttachNode(icon, (void *)font);
     return font;
 }
 static inline void fn_1_1B8454_place(fn_1_1B8454_self *self, fn_1_1B8454_layout *layout, void *icon, s32 pos, s32 row) {
@@ -382,7 +375,6 @@ static inline void fn_1_1B8454_place(fn_1_1B8454_self *self, fn_1_1B8454_layout 
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -432,14 +424,12 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 
-extern s16 *Layout_GetPlace(s32, s32);
 
 /* pieces of the scroll bar image: [vertical, horizontal][first end, middle, last end] */
 
@@ -491,7 +481,6 @@ extern "C" u8 Player_GetSkinColor(void *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s16 *Layout_GetPlace(s32, s32);
 
 #pragma cplusplus on
 
@@ -561,7 +550,6 @@ extern int FileList_IsLoaded(void*);
 
 extern void Sound_Post(s32);
 
-extern s16 *Layout_GetPlace(s32, s32);
 
 #pragma cplusplus on
 
@@ -1844,7 +1832,6 @@ s32 SuccessMain_TakeNextIcon(void *arg0, s32 arg1, s32 arg2) {
     return -1;
 }
 #pragma cplusplus on
-extern "C" s32 SurfBuilder_AddFromFile(...);
 extern "C" s32 SuccessMain_MoveIcon(u8 *arg0, s32 arg1, s16 *arg2);
 /* Draws the icon of a command at its place. */
 extern "C" void SuccessMain_DrawIcon(void *arg0, s32 kind, s32 slot, s32 idx) {
@@ -2532,9 +2519,6 @@ extern "C" void SuccessMain_BuildMiniMap(Obj1C5FEC *arg0) {
 #pragma dont_inline on
 /* Draws the small map with the places to go and marks where something will happen. */
 extern "C" void SuccessMain_DrawMiniMap(u8 *arg0) {
-    extern void *SurfBuilder_Create(s32);
-    extern void *SurfBuilder_Build(void *, s32);
-    extern void Picture_SetData(void *, void *);
     extern void Pane_SetPosXY(void *, f32, f32);
     extern s32 Success_GetTeamFaceSet(void *);
     extern void SuccessMain_AddMiniMapPicture(u8 *, s32, s32, s32);
@@ -2594,9 +2578,6 @@ extern "C" void SuccessMain_BuildInjuryPanel(u8 *arg0) {
 #pragma opt_propagation off
 /* Shows the level of the marked practice and the chance of an injury. */
 extern "C" void SuccessMain_DrawInjuryPanel(void *p) {
-    extern void *SurfBuilder_Create(s32);
-    extern void *SurfBuilder_Build(void *, s32);
-    extern void Picture_SetData(void *, void *);
     extern void Pane_SetPosXY(void *, f32, f32);
     extern s32 SuccessMain_GetMarkedCommand(u8 *);
     extern void SuccessTraining_UpdateInjuryRate(s32);

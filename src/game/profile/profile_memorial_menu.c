@@ -1,10 +1,14 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-int Engine_GetSound();
-int Sound_PlayEffect();
 void ProfileMemorialMenu_UpdateScroll(void *);
-extern int Memory_Delete(void *);
 void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
@@ -33,8 +37,6 @@ struct V518CCC {
     s32 m4370;
 };
 #pragma cplusplus reset
-void *Memory_NewInHeap(s32, s32);
-extern void Task_Start(void *, void *, s32);
 extern void NumberText_SetValue(void *, u32, s32, s32);
 void MenuScreen_Init(void *);
 void fn_1_E4D1C(void *);
@@ -275,17 +277,11 @@ typedef struct Page518FF0 {
 extern "C" void Math_ClearRect(void *);
 extern "C" u16 *ProfileRecord_GetSummaryStats(void *);
 extern "C" void *ProfileTable_GetSelectedRecord(void);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-extern "C" void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 extern "C" void *NumberText_CreateWithStyle(void *, void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Math_CopyVec4(void *, void *);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Picture_SetData(void *, void *);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Pane_SetRect(void *, void *);
 const T518 lbl_1_rodata_36040 = {{0x400C282C, 0x400C2874, 0x400C28BC, 0x400C2904, 0x400C294C, 0x400C2994, 0x400C29DC, 0x400C2A24, 0x400C2A6C, 0x400C2AB4, 0x400C2AFC, 0x400C2B44, 0x400C2B8C, 0x400C2BD4, 0x400C2C1C, 0x400C2C64, 0x400C2CF4, 0x400C2D84, 0x400C2DCC, 0x400C2E14, 0x400C2EA4, 0x400C2F34, 0x400C2FC4, 0x400C3054, 0x400C2CAC, 0x400C2D3C, 0x400C2E5C, 0x400C2EEC, 0x400C2F7C, 0x400C300C, 0x400C309C, 0x400C30E4}};
 const U518 lbl_1_rodata_360C0 = {{{0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}}};
@@ -534,7 +530,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_1445B0[56] = {
     0, 0, (void *)ProfileMemorialMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)ProfileMemorialMenu_RequestFiles,

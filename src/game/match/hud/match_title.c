@@ -1,26 +1,27 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void UpdateTask_Create(void *);
 extern void Scene_Init(void *);
 extern void Camera_Create(void *);
-extern void Picture_Create(void *);
 extern void Node3D_Init(void *);
 extern void Node3D_Destroy(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-
 
 extern s32 lbl_1_bss_79E0;
 extern void FileSet_FreeAll(s32);
 extern void FileSet_Delete(s32);
 extern s32 FileSet_AreLoaded(s32);
 
-extern void Screen_AttachNode(void *, s32);
-extern void* Memory_New(u32);
 extern unsigned char *League_GetSaveData(void);
 extern unsigned char *fn_1_C4074(void);
-extern s16 *Layout_GetPlace(s32, s32);
 
 extern u8 *gMatch;
 extern s32 Team_IsArrange();
@@ -29,20 +30,10 @@ extern void TeamWordmark_SetTeam(void *, s32);
 extern void PitchChart_AttachTo(void *, void *);
 extern void *MatchTitle_Create(void *, void *);
 extern void MatchTitle_BuildByKind(void *);
-extern void Picture_Load(void *, s32, s32);
-#pragma cplusplus on
-extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
 extern void Surf_SetQuad(void *, s32, u8, u8, s32, s32, s32, s32, s32, s32, s32);
 extern void *FileData_LoadTexture(s32, s32);
 extern void *FileData_LoadPalette(s32, s32);
 extern void *Surf_Create(s32, void **, s32, void **, s32);
-extern void Picture_SetData(void *, void *);
-extern void Node_SetAlphaTree(void *, f32);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
 
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
@@ -81,16 +72,12 @@ extern void MatchTitle_BuildByKind(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma cplusplus on
 extern "C" {
-void Picture_Destroy(void *, s32);
-void UpdateTask_Destroy(void *, s32);
-void Memory_Delete(void *);
 }
 
 #pragma cplusplus reset
@@ -278,7 +265,6 @@ extern "C" {
 void __destroy_arr(void *, void *, s32, s32);
 void Camera_Destroy(void *, s32);
 void Scene_Destroy(void *, s32);
-void Screen_DetachNode(void *);
 }
 class Owned_C19D4 { public: virtual ~Owned_C19D4(); };
 #define DELETE_C19D4(slot) if (*(Owned_C19D4 **)&(slot)) { if (*(Owned_C19D4 **)&(slot)) { delete *(Owned_C19D4 **)&(slot); *(Owned_C19D4 **)&(slot) = 0; } }
@@ -606,8 +592,6 @@ extern "C" void MatchTitle_BuildLongDay(u8 *);
 extern "C" void MatchTitle_Build(u8 *);
 extern "C" s32 lbl_1_bss_79E4;
 extern "C" void UpdateTask_End_4B1C(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 extern u8 lbl_1_data_10E28[48];
 extern u8 lbl_1_data_10E58[48];
 extern u8 lbl_1_data_10E88[48];
@@ -789,7 +773,7 @@ TC284C * lbl_1_data_11320[25] = {
 /* Creates the parts of the title that the kind of match needs. */
 extern "C" void MatchTitle_BuildByKind(void *arg0) {
     Announce_C1758 *self = (Announce_C1758 *)arg0;
-    Screen_AttachNode(&self->group, (s32)self->parent);
+    Screen_AttachNode(&self->group, (void *)self->parent);
     self->group.show(0);
     MatchTitle_BuildBackground((u8 *)self);
     MatchTitle_BuildStadium((u8 *)self);
@@ -945,7 +929,6 @@ extern "C" VC2AA8 *ModeMatch_Get(void);
 extern "C" s32 MatchTeam_GetSeasonTeam(s32);
 extern "C" void *fn_1_B9BC8(void *);
 extern "C" void fn_1_C2A38(void *, u8, u8, s32, s32, s32, s32, s32, s16, s32);
-extern "C" void Screen_AttachNode(void *, s32);
 /* Creates the number of the game of a playoff series, from 2 to 7. */
 extern "C" void MatchTitle_BuildGameNumber(u8 *self) {
     s32 c;
@@ -980,16 +963,14 @@ extern "C" void MatchTitle_BuildGameNumber(u8 *self) {
 void MatchTitle_BuildDay(u8 *self) {
     extern u8 League_GetHeadToHeadGameNumber(void);
     extern void Surf_SetQuad(void *, s32, u8, u8, s32, s32, s32, s32, s32, s32, s32);
-    extern void Node_SetAlphaTree(void *, f32);
     extern void *FileData_LoadTexture(s32, s32);
     extern void *FileData_LoadPalette(s32, s32);
     extern void *Surf_Create(s32, void **, s32, void **, s32);
     extern void *fn_1_B9BC8(void *);
-    extern void Picture_SetData(void *, void *);
     s16 *pos;
     u8 n;
 
-    Screen_AttachNode(self + 0x560, (s32)(self + 0x40));
+    Screen_AttachNode(self + 0x560, (void *)(self + 0x40));
     Pane_SetRoot(self + 0x560, 0);
     Node_SetAlphaTree(self + 0x560, 0.0f);
     *(void **)(self + 0x640) = FileData_LoadTexture(0x6E1, 0x400291A0);
@@ -1000,7 +981,7 @@ void MatchTitle_BuildDay(u8 *self) {
     }
     *(void **)(self + 0x648) = Surf_Create(1, (void **)(self + 0x640), 1, (void **)(self + 0x644), 1);
     Surf_SetQuad(*(void **)(self + 0x648), 0, 0, 0, 0, 0, (s16)(n * 0x33), 0, 0x33, 0x41, 0);
-    Screen_AttachNode(self + 0x650, (s32)(self + 0x560));
+    Screen_AttachNode(self + 0x650, (void *)(self + 0x560));
     Pane_SetRoot(self + 0x650, 0);
     Picture_SetData(self + 0x650, fn_1_B9BC8(*(void **)(self + 0x648)));
     pos = Layout_GetPlace(0x6E1, 0x400042E0);
@@ -1039,9 +1020,7 @@ void MatchTitle_BuildLongDay(u8 *self) {
 /* builds the two teams: emblem, name, rays and the two rings that open behind */
 #pragma cplusplus on
 extern "C" Color_C1F0C *Math_SetFourFloats(Color_C1F0C *, f32, f32, f32, f32);
-extern "C" void *Engine_GetRootNode(void);
 extern "C" void Camera_SetMode(void *, s32);
-extern "C" void SurfBuilder_AddGroupAtPlace(void *, s32, s32, s32, s32);
 extern "C" void *TeamWordmark_CreateIn(void *, s32, s32);
 extern "C" void *TeamLogo_CreateOtherIn(void *);
 extern "C" void TeamLogo_SetKind(void *, s32);
@@ -1078,30 +1057,30 @@ extern "C" void MatchTitle_Build(u8 *arg0) {
     s16 width;
     s16 height;
     Announce_C1758 *self = (Announce_C1758 *)arg0;
-    Screen_AttachNode(&self->view, (s32)Engine_GetRootNode());
+    Screen_AttachNode(&self->view, (void *)Engine_GetRootNode());
     self->view.show(0);
-    Screen_AttachNode(&self->camera, (s32)&self->view);
+    Screen_AttachNode(&self->camera, (void *)&self->view);
     Camera_SetMode(&self->camera, 3);
     self->camera.place();
     self->rayImage = FileData_LoadTexture(0x6E1, 0x40000020);
     self->rayPalette = FileData_LoadPalette(0x6E1, 0x40000044);
-    Screen_AttachNode(&self->versus, (s32)&self->group);
+    Screen_AttachNode(&self->versus, (void *)&self->group);
     Pane_SetRoot(&self->versus, 0);
     Picture_Load(&self->versus, 0x6E1, 0x40004970);
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->sides[i], (s32)&self->group);
+        Screen_AttachNode(&self->sides[i], (void *)&self->group);
         Pane_SetRoot(&self->sides[i], 0);
         Pane_SetClipping(&self->sides[i], 1);
         self->sideImages[i] = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroupAtPlace(self->sideImages[i], 0x6E1, 0x40004C84, 0x6E1, namePlates_C1758[i]);
-        Screen_AttachNode(&self->sideSprites[i], (s32)&self->sides[i]);
+        Screen_AttachNode(&self->sideSprites[i], (void *)&self->sides[i]);
         Pane_SetRoot(&self->sideSprites[i], 0);
         Picture_SetData(&self->sideSprites[i], SurfBuilder_Build(self->sideImages[i], 1));
         self->names[i] = TeamWordmark_CreateIn(&self->sides[i], 2, 0);
         Pane_SetRoot(self->names[i], 0);
         place = Layout_GetPlace(0x6E1, namePlaces_C1758[i]);
         Pane_SetPosXY(self->names[i], place[0], place[1]);
-        Screen_AttachNode(&self->emblemGroups[i], (s32)&self->sides[i]);
+        Screen_AttachNode(&self->emblemGroups[i], (void *)&self->sides[i]);
         Pane_SetRoot(&self->emblemGroups[i], 0);
         place = Layout_GetPlace(0x6E1, emblemPlaces_C1758[i]);
         Pane_SetPosXY(&self->emblemGroups[i], place[0], place[1]);
@@ -1123,7 +1102,7 @@ extern "C" void MatchTitle_Build(u8 *arg0) {
         }
         image = FileData_LoadTexture(0x84F, 0x4000A480);
         palette = FileData_LoadPalette(0x84F, 0x4000E6C0);
-        Screen_AttachNode(&self->halos[i], (s32)&self->camera);
+        Screen_AttachNode(&self->halos[i], (void *)&self->camera);
         Node3D_SetX(&self->halos[i], i == 0 ? -124.0f : 128.0f);
         Node3D_SetY(&self->halos[i], 15.0f);
         for (j = 0; j < 4; j++) {
@@ -1141,7 +1120,7 @@ extern "C" void MatchTitle_Build(u8 *arg0) {
         }
         image = FileData_LoadTexture(0x84F, 0x40006220);
         palette = FileData_LoadPalette(0x84F, 0x4000A460);
-        Screen_AttachNode(&self->rings[i], (s32)&self->camera);
+        Screen_AttachNode(&self->rings[i], (void *)&self->camera);
         Node3D_SetX(&self->rings[i], i == 0 ? -124.0f : 128.0f);
         Node3D_SetY(&self->rings[i], 15.0f);
         for (j = 0; j < 4; j++) {
@@ -1222,16 +1201,12 @@ void fn_1_C3BF4(void* arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 
 /* Creates the band behind the title of a match. */
 void MatchTitle_BuildBackground(u8 *arg0) {
-    extern void *SurfBuilder_Create(s32);
-    extern void SurfBuilder_AddGroup(void *, s32, s32);
-    extern void *SurfBuilder_Build(void *, s32);
-    extern void Picture_SetData(void *, void *);
-    Screen_AttachNode(arg0 + 0x1010, (s32)(arg0 + 0x40));
+    Screen_AttachNode(arg0 + 0x1010, (void *)(arg0 + 0x40));
     Pane_SetPosXY(arg0 + 0x1010, 256.0f, 224.0f);
     *(void **)(arg0 + 0x10F0) = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(*(void **)(arg0 + 0x10F0), 0x84F, 0x40000948);
     SurfBuilder_AddGroup(*(void **)(arg0 + 0x10F0), 0x84F, 0x40000BC8);
-    Screen_AttachNode(arg0 + 0x1100, (s32)(arg0 + 0x1010));
+    Screen_AttachNode(arg0 + 0x1100, (void *)(arg0 + 0x1010));
     Pane_SetRoot(arg0 + 0x1100, 0);
     Picture_SetData(arg0 + 0x1100, SurfBuilder_Build(*(void **)(arg0 + 0x10F0), 1));
     Pane_SetPosXY(arg0 + 0x1100, -256.0f, -224.0f);
@@ -1358,16 +1333,9 @@ extern "C" s32 MatchTitle_GetKind(void) {
 
 s32 fn_1_C4044(void) { return *(s32 *)fn_1_C4074() == 1; }
 
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
-
-extern void Memory_Delete(void*);
 #pragma scheduling off
 
-extern void Screen_AttachNode(void *, s32);
 #pragma scheduling reset
-extern void Picture_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma dont_inline on
 #pragma dont_inline reset

@@ -1,6 +1,7 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "engine/2d/update_task.h"
 
 
 // The texture ids are separate variables; the static initialiser copies them into the list.
@@ -85,7 +86,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 s32 lbl_1_data_1380F8[2] = { 3994, 0 };
 u32 lbl_1_data_138100[2] = { 0x40000108, 0x400010C4 };
 f32 lbl_1_data_138108[2] = { 2.0000172f, 0.0f };

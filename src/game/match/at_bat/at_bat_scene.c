@@ -1,5 +1,8 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "FCE6CWidget.h"
 extern void Replay_Get(void);
 void *AtBatScene_ShowMatchupRecord(s32 *arg0);
@@ -112,7 +115,6 @@ extern void SceneObject_SetShape(void *, int, u32);
 extern void ModelNode_SetRenderState(void *, void *);
 extern void *RenderState_GetBlended(void);
 extern f32 Model_GetRoundShadowOpacity(void);
-extern void Node_SetAlpha(void *, f32);
 extern void PlateGroup_PlaceBatter();
 extern void *PlateGroup_GetBatter();
 extern void FieldUmpireModel_Init(void *, void *);
@@ -134,7 +136,6 @@ extern void AtBatScene_DressRunner(void *, int);
 extern void Pitch_CreateModels(void *);
 extern void *RenderState_GetUnlit(void);
 extern void *RenderState_GetBlendedDepthWrite(void);
-extern void Node_SetDrawPass(void *, int);
 extern void *lbl_1_data_1684CC[];
 extern s32 Ballpark_GetLightSet(void *);
 extern void *HomeRunPanel_New(void *);
@@ -177,7 +178,6 @@ extern void *CallText_Create(void *, void *);
 extern void CallText_SetPos(void *, f32, f32);
 extern void CallText_Show(void *, s32);
 extern void AtBatScene_HideByMode(void *);
-extern void *Memory_New(u32);
 void Task_Kill(s32);
 extern void *Task_Start(void *, void *, s32);
 void BatterPanel_SetVisible(void *, void *);
@@ -236,9 +236,7 @@ extern s32 Rand_Range(s32);
 extern s32 Match_IsSuccessMode(void);
 extern void UpdateTask_Create(void *);
 extern void UpdateTask_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 
@@ -434,7 +432,6 @@ extern void FielderModel_Create(void);
 extern void FielderModel_Destroy(void);
 extern void FieldUmpireModel_Create(void);
 extern void FieldUmpireModel_Destroy(void);
-extern void Node_Init(void *);
 extern void *Scene_Init(void *);
 extern void *GameRoot_GetScreenLayer(void);
 extern void *Camera_Create(void *);
@@ -702,7 +699,6 @@ extern "C" void AtBatScene_Release(u8 *self) {
 
 /* Destroys the scene of the at-bat with its players. */
 extern "C" void *AtBatScene_Destroy(void *arg0, s32 arg1) {
-    extern void Node_Destroy(void *, s32);
     extern void __destroy_arr(void *, void *, s32, s32);
     extern void FieldUmpireModel_Destroy(void);
     extern void FielderModel_Destroy(void);

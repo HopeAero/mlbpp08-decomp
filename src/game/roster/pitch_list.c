@@ -1,7 +1,11 @@
 /* Functions from 0x0008843C to 0x00089124 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern void Node_SetAlpha(void *, f32);
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -17,8 +21,6 @@ extern void Node_SetAlpha(void *, f32);
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void *FileData_LoadPalette(s32, u32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -33,20 +35,12 @@ public:
     virtual void vf08(int);
 };
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
 extern void *lbl_1_data_92A0[];
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern u8 *gMatch;
-extern void *Memory_New(u32);
-void Picture_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void UpdateTask_Destroy(void*, int);
 void PitchChart_AttachTo(void *, void *);
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -236,7 +230,6 @@ extern "C" Pitch_887A0 Player_GetPitchSlot(void *, u8);
 extern "C" void Pitch_CopySlot(void *, const Pitch_887A0 &);
 extern "C" u8 PitchSlot_GetType(u8 *);
 extern "C" u8 PitchSlot_GetLevel(u8 *);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void Picture_SetPalettes(void *, void *);
 /* reads the pitches of a player and places their icons */
 extern "C" void PitchList_SetPitcher(void *arg0, void *player, bool mirrored) {
@@ -369,25 +362,24 @@ extern "C" void PitchList_UpdateChosen(void *arg0) {
 extern "C" void PitchSlot_SetType(u8 *, int);
 extern "C" void PitchSlot_SetLevel(u8 *, int);
 extern "C" void *NumberText_Create(void *, s32, s32);
-extern "C" void Picture_SetLinearFilter(void *, s32);
 extern "C" void *FileData_LoadPalette(s32, u32);
 /* hangs the parts of the chart from its parent and gives them their images */
 extern "C" void PitchList_Build(void *arg0, void *parent) {
     PitchChart_887A0 *self = (PitchChart_887A0 *)arg0;
     s32 i;
-    Screen_AttachNode(self->node, (s32)parent);
-    Screen_AttachNode(&self->back, (s32)self->node);
+    Screen_AttachNode(self->node, (void *)parent);
+    Screen_AttachNode(&self->back, (void *)self->node);
     Pane_SetRoot(&self->back, 0);
     Picture_Load(&self->back, 0x78, 0x400CBDF4);
     for (i = 11; i >= 0; i--) {
         PitchSlot_SetType((u8 *)&self->pitches[i], 0);
         PitchSlot_SetLevel((u8 *)&self->pitches[i], 0);
-        Screen_AttachNode(&self->icons[i], (s32)self->node);
+        Screen_AttachNode(&self->icons[i], (void *)self->node);
         Pane_SetRoot(&self->icons[i], 0);
     }
-    Screen_AttachNode(&self->chosenIcon, (s32)self->node);
+    Screen_AttachNode(&self->chosenIcon, (void *)self->node);
     Pane_SetRoot(&self->chosenIcon, 0);
-    Screen_AttachNode(&self->flash, (s32)&self->chosenIcon);
+    Screen_AttachNode(&self->flash, (void *)&self->chosenIcon);
     Pane_SetRoot(&self->flash, 0);
     self->level = (Part_887A0 *)NumberText_Create(self->node, 7, 1);
     Picture_SetLinearFilter(self->level, 1);
@@ -420,8 +412,6 @@ void PitchSlot_SetLevel(u8 *arg0, int arg1) {
 #pragma ppc_iro_level 1
 #pragma opt_lifetimes off
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 
 #pragma opt_lifetimes reset
 #pragma ppc_iro_level reset
@@ -440,7 +430,6 @@ extern void UpdateTask_OnMessage(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern s16 *Layout_GetPlace(s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
 
 #pragma cplusplus on

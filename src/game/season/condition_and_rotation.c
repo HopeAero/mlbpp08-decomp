@@ -1,5 +1,7 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 /* Which of the numbers of a player go in the columns. */
@@ -79,7 +81,6 @@ public:
 extern "C" void Window_Create(void *);
 extern "C" void *lbl_1_data_14B660[];
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 extern void Screen_AttachNodeAt(void);
 extern void ModeMatch_StoreTeams(void);
 extern void fn_1_39D5D4(void);
@@ -93,9 +94,6 @@ extern void *ModeMatch_Destroy(void *arg0, s32 arg1);
 extern s32 ModeMatch_IsOwnClub(void);
 extern void* ModeMatch_RefreshTeamCards(void* arg0, void* arg1);
 extern s32 ModeMatch_ShowsMilestones(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
@@ -111,13 +109,11 @@ void *lbl_1_data_14B6A0[15] = {
 };
 void *lbl_1_data_14B6DC[3] = { 0, 0, (void *)ModeMatch_DestroyBase };
 extern s32 Player_GetCondition(u16);
-extern void Memory_Delete(void *);
 extern void *lbl_1_data_14BB30[];
 
 extern s32 MatchTeam_GetSeasonTeam(void *);
 
 extern void Window_Destroy(void *, int);
-extern void Memory_Delete(void *);
 void* LineupFiller_Get(void);
 void *gLineupFiller[2];
 extern void *lbl_1_data_14B650[];
@@ -801,7 +797,6 @@ void MatchTeam_LoadFatigue(u8 *arg0);
 #pragma use_lmw_stmw on
 struct Vec57FD00 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off

@@ -1,9 +1,10 @@
 /* Functions from 0x001B952C to 0x001BA0E0 of ovl_main. */
 #include "common.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern s32 Slide_ReturnsAtEnd(u8 *);
 void SlideList_SetPlace(int *, int);
-extern void Memory_Delete(void *);
 extern u8 lbl_1_data_454D8[];
 extern void *Slide_Create(void *);
 extern void *lbl_1_data_4550C[];
@@ -20,10 +21,7 @@ struct B96Node { virtual void vf08(int); };
 void SlideList_Clear(void *);
 extern void *lbl_1_data_45518[];
 
-extern void Memory_Delete(void *);
-extern void *Memory_NewInHeap(s32, s32);
 
-extern void *Task_Start(void *, void *, s32);
 extern void *Math_SetPoint(void *, f32, f32);
 #pragma cplusplus on
 struct fn_1_1B9E18_cls {
@@ -58,7 +56,6 @@ extern "C" void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus reset
 
-extern "C" void *Memory_NewInHeap(s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -72,7 +69,6 @@ extern "C" void *Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void*);
 
 #pragma cplusplus reset
 
@@ -213,7 +209,6 @@ void *SlideList_InitEntry(u8 *arg0) {
 }
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 extern void *ScrollBar_Create(void *, f32, void *, void *, void *, void *, void *, void *, void *);
 extern void Math_CopyPoint(void *, void *);
 extern void *lbl_1_data_45518[];
@@ -297,7 +292,6 @@ int SlideList_IsOtherPlace(void *arg0, void *arg1) { return *(int *)arg0 != *(in
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" void *SlideList_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 /* Frees a slide. */
 extern "C" void *Slide_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -547,7 +541,6 @@ void *SlideList_DestroyNodeBase(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void *Memory_NewInHeap(s32, s32);
 extern void *lbl_1_data_45518[];
 #pragma use_lmw_stmw on
 /* Makes a scroll bar and puts it on a screen. */

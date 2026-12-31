@@ -1,5 +1,8 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 extern void *Window_New();
@@ -15,8 +18,6 @@ extern void LifeZoneChart_Build(Panel400ED8 *, void *, void *);
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 extern void LifeZoneChart_ShowSide(void *, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void Picture_SetPalettes(void *, void *);
 
 extern s32 Pane_SetPos();
@@ -59,17 +60,11 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void *Memory_NewInHeap(s32, s32);
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
-
 extern __declspec(section ".data") u32 gSeasonFeats;
 
 extern __declspec(section ".data") u32 gModeFormations;
 
 extern __declspec(section ".data") u32 gLeagueManagedTeam;
-
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -292,8 +287,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-extern void UpdateTask_Create(void*);
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
@@ -328,8 +321,6 @@ extern void Window_AddText(void *, s32, u32, s32, u32);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
-void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -570,13 +561,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 
 #pragma optimize_for_size reset
 
-#pragma cplusplus on
-extern "C" int UpdateTask_OnMessage(void *, void *);
-
-#pragma cplusplus reset
-
-extern int UpdateTask_OnMessage(void *, void *);
-
 #pragma optimization_level 3
 
 #pragma optimization_level reset
@@ -662,11 +646,6 @@ extern int UpdateTask_OnMessage(void *, void *);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -967,7 +946,6 @@ const u8 gLifeAgents[48] = {
 #pragma dont_inline reset
 #pragma opt_propagation reset
 
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_132470[26] = {
     0, 0, (void *)LifeZoneChart_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifeZoneChart_Update, (void *)UpdateTask_End_4B1C, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0

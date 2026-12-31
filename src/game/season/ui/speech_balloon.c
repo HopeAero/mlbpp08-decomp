@@ -1,5 +1,6 @@
 /* Functions from 0x005A6190 to 0x005A8B7C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
 #include "engine/2d/pane.h"
 
 extern __declspec(section ".data") u32 gTeamNews;
@@ -203,9 +204,6 @@ extern "C" void Screen_AttachNodeAt(void);
 extern "C" void SpeechBalloon_Destroy(void);
 extern "C" void SpeechBalloon_Build(void);
 extern "C" void SpeechBalloon_Update(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 s32 lbl_1_data_14DEA0[4] = { 0x40000070, 0x40000070, 0x40000074, 0x40020e00 };

@@ -1,11 +1,10 @@
 /* Functions from 0x8000DCA0 to 0x8000E18C, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #include "unk8003E330.h"
 #include "VObj80060B68.h"
 
 extern void DefaultRender_Destroy(void*, int);
-extern void Memory_Delete(void*);
-void *Memory_New(s32);
 Unk8003E330 *DefaultRender_Init(Unk8003E330 *);
 extern void *lbl_80146058[];
 extern u8 lbl_8031AA88[8];

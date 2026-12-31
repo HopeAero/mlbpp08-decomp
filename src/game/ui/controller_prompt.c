@@ -1,13 +1,11 @@
 /* Functions from 0x001A1B84 to 0x001A3DA4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void Memory_Delete(void*);
-extern void Picture_Load(void *, s32, u32);
-extern s16 *Layout_GetPlace(s32, u32);
-extern void *Memory_NewInHeap(u32, s32);
-extern void Picture_Create(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *lbl_1_data_3F744[];
 #pragma cplusplus on
 u32 lbl_1_data_3F6C0[2] = { 0x400006f4, 0x4000073c };
@@ -62,7 +60,6 @@ extern "C" void *ControllerPrompt_New(void *arg0) {
 #pragma cplusplus reset
 
 void *ControllerPrompt_Destroy(u8 *arg0, s32 arg1) {
-    extern void Picture_Destroy(void *, s32);
     if (arg0 != 0) {
         Picture_Destroy(arg0 + 0x3c0, -1);
         Picture_Destroy(arg0 + 0x2c0, -1);
@@ -102,9 +99,6 @@ extern "C" void ControllerPrompt_Show(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s3
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

@@ -1,12 +1,17 @@
 /* Functions from 0x0053C9DC to 0x0053FD44 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
 void __destroy_arr(void *, void *, s32, s32);
-void Memory_Delete(void *);
 extern s32 lbl_1_data_146254[];
 extern s32 lbl_1_data_1461C4[3];
 typedef struct { s32 a, b, c; } Tri53F6;
@@ -70,8 +75,6 @@ extern void * const gSeasonCharacterFiles[];
 extern s32 lbl_1_data_1461DC[3];
 extern s32 lbl_1_data_1461E8[3];
 extern void Pane_Draw(void *);
-extern f32 Node_GetAlpha(void *);
-extern void Node_SetAlpha(void *, f32);
 extern s32 Random_GetRange(s32, s32);
 #pragma pack(push, 2)
 #pragma pack(pop)
@@ -83,8 +86,6 @@ extern u8 Roster_GetSlotPitcherRole(void *);
 extern void TeamRoles_FixLineup(void *, s32);
 extern void TeamRoles_Close(void);
 extern void Pane_Destroy(void *, s32);
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 typedef struct { s32 x, y, z; } Tri32A;
 typedef struct { u8 pad[0xFC]; Tri32A v; } Obj53CB54;
 extern void *lbl_1_data_145B1C[];
@@ -120,8 +121,6 @@ struct V53DB44 {
 };
 #pragma cplusplus reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void *ButtonIconHolder_Access(void *);
 typedef struct { u16 a; u16 kind : 4; u16 rest : 12; } fn_1_53E7F4_ent;
 extern void ButtonIconHolder_Init(int *, int);
@@ -318,9 +317,6 @@ extern void SeasonSpinEffect_New(void);
 extern void SeasonStretchEffect_New(void);
 extern void SeasonOtherSpinEffect_New(void);
 extern void SeasonSlideEffect_New(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_TryCast(void);
 extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
@@ -373,8 +369,6 @@ extern void *SeasonCharacter_Create(void *);
 extern void SeasonCharacter_SetKindAndFace(void *, void *, s32);
 extern void SeasonCharacter_Build(void *);
 extern s32 SeasonCharacter_GetBody(void *);
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
 extern void *SeasonCharacter_Destroy(void *, s32);
 #pragma use_lmw_stmw off
 #pragma ppc_iro_level 1
@@ -1540,8 +1534,6 @@ void PageArrows_SetCount(Unk53EDObj *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 void PageArrows_PlaySound(void) {
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     Sound_PlayEffect(Engine_GetSound(), 0x1000);
 }
 #pragma cplusplus on
@@ -1925,8 +1917,6 @@ extern "C" void *SeasonCharacter_New(void *arg0) {
 
 extern s32 lbl_1_data_1461D0[3];
 extern "C" void *Picture_AddEmpty(void *);
-extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Picture_SetLinearFilter(void *, s32);
 #pragma dont_inline off
 static inline void setKind53F900(s32 *self, s32 kind) {
     u8 buf[0x10] __attribute__((aligned(16)));
@@ -2000,8 +1990,6 @@ extern "C" void SeasonCharacter_WaitBlink(void *arg0) {
 
 #pragma cplusplus on
 extern void Pane_Draw(void *);
-extern f32 Node_GetAlpha(void *);
-extern void Node_SetAlpha(void *, f32);
 extern s32 Random_GetRange(s32, s32);
 extern "C" void SeasonCharacter_EndBlink(void *arg0) {
     s32 *p = (s32 *)arg0;

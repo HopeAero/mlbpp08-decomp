@@ -168,9 +168,9 @@ extern void Memory_DeleteArray(void *);
 extern void Memory_Free(void *);
 
 #pragma cplusplus on
-extern "C" void *Memory_New(s32);
+extern "C" void *Memory_New(u32);
 
-extern "C" void Memory_Delete(s32);
+extern "C" void Memory_Delete(void *);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -183,7 +183,7 @@ void *Heap_Alloc(void *, s32, s32);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-void *Memory_New(s32);
+void *Memory_New(u32);
 
 #pragma function_align 4
 #pragma function_align reset
@@ -196,7 +196,7 @@ void *Memory_New(s32);
 extern u8 gMem1Heap[16];
 extern void Memory_Free(void *);
 extern void *Heap_AllocFromTail(void *, u32, s32);
-extern void *Memory_NewArray(s32);
+extern void *Memory_NewArray(u32);
 extern void Memory_DeleteArray(void *);
 
 void *fn_8005A698(void *allocation, s32 deleteFlag) {
@@ -697,15 +697,15 @@ extern u8 gMem2Heap[16];
 extern void *Heap_Alloc(void *, s32, s32);
 extern void Heap_Free(void *, void *);
 /* operator new: from the MEM1 heap. */
-void *Memory_New(s32 arg0) {
+void *Memory_New(u32 arg0) {
     return Heap_Alloc(gMem1Heap, arg0, 0x20);
 }
 
-void *Memory_NewArray(s32 arg0) {
+void *Memory_NewArray(u32 arg0) {
     return Heap_Alloc(gMem1Heap, arg0, 0x20);
 }
 
-void Memory_Delete(s32 arg0) {
+void Memory_Delete(void *arg0) {
     if (arg0 != 0) {
         if (GameHeap_Contains((GameHeap *)gMem1Heap, (u32)arg0)) {
             Heap_Free(gMem1Heap, (void *)arg0);

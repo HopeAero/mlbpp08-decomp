@@ -1,5 +1,6 @@
 /* Functions from 0x80041780 to 0x80042730. */
 #include "common.h"
+#include "engine/scene/node.h"
 extern void *lbl_80155D58[];
 #include "unk8003E330.h"
 typedef struct { f32 x, y, z; } GfxVec;
@@ -64,8 +65,6 @@ typedef struct GfxState {
     s32 quadSize;
 } GfxState;
 extern void *lbl_80155D68[];
-void Node_Init(void *);
-void Node_Destroy(void *, int);
 void Sprite_Create(void *);
 void Sprite_Destroy(void *, int);
 
@@ -703,13 +702,9 @@ extern "C" void Node_EndDraw(void);
 extern "C" void Node_ClearChanged(void);
 extern "C" void Node_UpdateMatrix(void);
 extern "C" void Node_Insert(void);
-extern "C" void Node_QueryType(void);
-extern "C" void Node_SetVisible(void);
 extern "C" void Node_Update(void);
-extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawSelf(void);
 extern "C" void Node_Draw(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void fn_8003EE7C(void);
 extern "C" void Pad_IsHeld(void);
 extern "C" void Pad_IsPressed(void);
@@ -966,9 +961,7 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 #pragma scheduling reset
 #pragma dont_inline reset
 
-void Node_Init(void *);
 
-extern void Node_Destroy(void *, int);
 #pragma peephole on
 #pragma peephole reset
 

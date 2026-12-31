@@ -1,5 +1,8 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" void Screen_Update();
@@ -36,7 +39,6 @@ void PlayerEditMap_GetEndPosition(int *, void *);
 void PlayerEditMap_FindPlayerPosition(int *, void *, void *);
 void SeasonPlayerEdit_CopyEditRecord(void *, void *);
 void SeasonPlayerEdit_ApplyBackupToRoster(void *, int);
-extern void *Memory_New(s32);
 extern void Task_Start(void *, s32, s32);
 extern void *lbl_1_data_1470D0[];
 void *SearchCategoryMenu_Create(void *);
@@ -67,7 +69,6 @@ extern void PlayerEditMap_CopyStoredRecord();
 extern void *AbilitySearchMenu_Create(void *);
 void *PlayerEditMap_InitKeyedRecord(u16 *, const u16 *, s32);
 extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 void PlayerEditMap_SetPosition(int *, int);
 extern void PlayerEditMap_ClearTree(void *);
 extern void *PlayerEditMap_FindTreeEntry(void *, void *);
@@ -220,7 +221,6 @@ extern "C" void *SeasonHelpArrows_New(void *);
 extern "C" void PageArrows_MoveIconsToLayout(void *, s32, s32 *);
 extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);
 extern "C" void *Picture_AddEmpty(void *);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void *MonthlyAwardsTabs_New(void *, void *);
 extern "C" void MonthlyAwardsTabs_FillMonths(void *);
@@ -627,7 +627,6 @@ int NumberTree_IsLess(void *, void *, void *);
 void PlayerEditMap_MarkNewTreeEntry(void *, void *);
 void PlayerEditMap_RebalanceAfterInsert(void *, void *);
 void *PlayerEditMap_InitTreeEntry(s32 *, const u16 *, s32, s32, s32, s32, s32);
-s32 Memory_NewInHeap(s32, s32);
 /* Adds an edit record under the player’s ID. */
 void PlayerEditMap_InsertRecord(void *arg0, void *arg1, void *arg2, void *arg3) {
     PlayerEditMap_SetPosition((int *)arg0, (int)PlayerEditMap_InsertTreeEntry((char *)arg1 + 4, arg2, arg3));
@@ -858,7 +857,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 extern u8 lbl_1_rodata_372B8[];
 extern u8 lbl_1_rodata_3731C[];
 extern u8 lbl_1_rodata_37380[];

@@ -1,5 +1,11 @@
 /* Functions from 0x006925E0 to 0x00694114 of ovl_main. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -27,7 +33,6 @@ typedef struct {
 
 extern u8 lbl_1_bss_22A88[8];
 extern s32 ListCursor_MoveUp(void *);
-extern void *Engine_GetSound(void);
 extern s32 Season_IsOffSeason(void *);
 extern s32 Season_IsDraftDay(void *);
 extern s32 Draft_WasHeld();
@@ -44,7 +49,6 @@ extern void OfficeActions_SetStep(void *, int);
 typedef struct { s32 x, y, z; } Tri32;
 typedef struct { Tri32 e[2]; } TriTbl;
 extern u8 lbl_1_bss_22A80[8];
-extern void Sound_PlayEffect(void *, int);
 extern void OfficeActions_RefreshActionCursor(void *);
 extern void Vec4_Set(void *, f32, f32, f32, f32);
 void WindowBox_GetShownSize(u8 *arg0, void *arg1);
@@ -55,10 +59,8 @@ s32 *OfficeActionList_GetNestedAction(void *, u32);
 void Math_ClearVec4(f32 *);
 extern void *lbl_1_data_15F2B4[];
 void WindowBoxHolder_Init(int *, int);
-extern void Memory_Delete(void *);
 extern void *OfficeActionList_Destroy(void *, int);
 extern s32 Pane_SetPos(void *);
-extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 class VObj08 {
 public:
@@ -76,10 +78,8 @@ public:
 };
 #pragma cplusplus reset
 extern s32 Season_GetToday(void);
-extern void *Memory_New(u32);
 extern void *OfficeActions_Create(void *);
 extern void *lbl_1_data_15F288[];
-extern void UpdateTask_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *ListCursor_Create(void *);
 extern void *ListCursor_Destroy(void *, int);
@@ -180,7 +180,6 @@ void *OfficeActionList_DestroyStorage(register void *arg0, register int arg1) {
 extern void __destroy_arr(void *, void *, int, int);
 extern void *WindowBoxHolder_Destroy(void *, int);
 extern void *OfficeActionList_DestroyStorage(void *, int);
-extern void *UpdateTask_Destroy(void *, int);
 /* Releases the office action lists and their display controls. */
 void *OfficeActions_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -234,8 +233,6 @@ void OfficeActions_UpdateIdle(void) {
 
 extern const s32 lbl_1_rodata_41A48[108];
 extern void Math_ClearRect(void *);
-extern void Node_SetAlphaTree(void *, f32);
-extern void Node_SetAlpha(void *, f32);
 extern void *NodeHolder_Access(void *);
 extern void *PictureHolder_Access(void *);
 extern int Node_IsVisible(void *);
@@ -493,7 +490,6 @@ extern s32 lbl_1_data_15F200[4];
 extern s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 extern s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void Picture_Load(void *, s32, u32);
 extern void ListCursor_InitLine(void *, s32, s32, s32);
 extern void ListCursor_SetHorizontalMode(void *, s32);
 s32 OfficeActions_BuildDailyChoices(u8 *arg0, s32 arg1, s32 arg2);
@@ -641,8 +637,6 @@ int OfficeActionList_GetStorageCount(int *arg0) {
 extern void *OfficeActionList_DestroyActionBlockHead(void *, s32);
 extern void OfficeActions_BuildActionDisplay(void *arg0, void *arg1);
 extern void UpdateTask_End_4B1C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 s32 lbl_1_data_15F200[4] = { 0x40029660, 0x40029664, 0x40029670, 0 };
 s32 lbl_1_data_15F210[3] = { 0x40029668, 0x4002966c, 0x4002a940 };
 

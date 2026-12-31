@@ -1,5 +1,12 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
 
@@ -25,7 +32,6 @@ typedef struct SeqSm41D334 {
     s32 mode[3];
 } SeqSm41D334;
 #pragma cplusplus reset
-extern void *Engine_GetFiles(void);
 extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
 #pragma cplusplus on
@@ -45,7 +51,6 @@ void MatchState_EnterPreparation();
 void MatchState_EnterInjury();
 s32 Scene_IsMatchBack(u8 *arg0);
 extern void SuccessMatchState_NextStep(void *);
-extern void Sound_FadeOutMusic(void *, s32);
 #pragma cplusplus on
 struct Pm31F530 { };
 typedef int (Pm31F530::*Pmf31F530)();
@@ -77,7 +82,6 @@ static inline void V16D_set(V16D *d, const V12D *s) {
     d->c = s->c;
 }
 extern void *ExhibitionMatchState_Create(s32);
-extern void Screen_AttachNode();
 #pragma cplusplus on
 struct Cls302040 {
     void f0(); void f1(); void f2(); void f3();
@@ -121,10 +125,8 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 #pragma cplusplus reset
 void Uniform_BuildForMatch(void);
 void MatchState_SetBallparkTime(void);
-extern void *Engine_GetSound(void);
 extern void LoadingSign_Show(s32);
 extern void Fade_SetOpacity(f32);
-extern void *Engine_GetRootNode(void);
 extern void *fn_1_506554(s32, void *, void *, s32);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
@@ -172,7 +174,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 struct Inner2ED15C {
     u8 pad[0xE4];
     inline ~Inner2ED15C() {
@@ -207,15 +208,9 @@ static inline s32 Ovl1E8Ok(void) {
     }
     return 0;
 }
-extern void Memory_Delete(void *);
 
 void *Scene_GetManager(void);
 
-extern void Memory_Delete(void *);
-
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -223,11 +218,6 @@ void *Task_Start(void *, void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void Task_Kill(void *);
-
-#pragma cplusplus reset
 
 #pragma pool_data on
 
@@ -236,11 +226,6 @@ extern "C" void Task_Kill(void *);
 static inline s32 Digits2E15DC(s32 x) {
     return (x / 10 >= 1) + 1;
 }
-
-#pragma cplusplus on
-extern "C" void *Engine_GetSound(void);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma optimize_for_size on
@@ -303,8 +288,6 @@ void MatchState_CreateBallpark(void *);
 void* MatchState_GetCutIns(void);
 
 void FileLoader_ReleaseList(void *, s32);
-
-void Task_Kill(void *);
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -434,9 +417,6 @@ s32 Fade_IsRunning(void);
 
 #pragma dont_inline reset
 
-void *Memory_New(u32);
-void *Task_Start(void *, void *, s32);
-
 void MatchState_Update(void *);
 
 void MatchState_Release(void *);
@@ -539,13 +519,6 @@ static V12D s_2F8534_src30;
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
-#pragma cplusplus on
-extern "C" void *Memory_New(u32);
-extern "C" void Task_Kill(void *);
-extern "C" void *Task_Start(void *, void *, s32);
-
-#pragma cplusplus reset
 
 void MatchState_ReleaseStadium(void *);
 void MatchState_ReleaseCommentary(void *);
@@ -763,8 +736,6 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 
 #pragma cplusplus on
 extern "C" {
-void *Memory_New(u32);
-void Task_Kill(void *);
 }
 
 extern "C" {
@@ -796,8 +767,6 @@ extern void MatchState_CreateStadium(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
-extern void Sound_PlayMusic(void *, s32, s32);
 
 void Ballpark_Show(void *, s32);
 
@@ -953,7 +922,6 @@ extern "C" void SuccessMatchState_Release(u8 *arg0) {
 /* First preparation of a Success match. */
 s32 SuccessMatchState_Init(u8 *arg0) {
     void *p;
-    extern void *Node_Init(void *);
     extern u8 *gMatch;
     M2C_UNK MatchState_Init();
     p = Memory_New(0x40);
@@ -1144,8 +1112,6 @@ void SuccessMatchState_RunPlay(u8 *arg0);
 #pragma dont_reuse_strings on
 typedef struct Step_309B20 { V12D v; char *label; } Step_309B20;
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 s32 lbl_1_data_1243D4[1] = { 0 };
 s32 lbl_1_data_1243D8[2] = { 0, 0 };
 Step_309B20 lbl_1_data_1243E0[6] = {
@@ -1603,8 +1569,6 @@ void SuccessMatchState_WaitNewFaces(u8 *arg0) {
     extern void MatchLooks_Get(void);
     extern s32 MatchLooks_IsAllDone(void);
     extern s32 SuccessMatch_GetOccasion(void);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayMusic(void *, s32, s32);
     extern void SuccessMatchState_NextStep(void *);
     MatchLooks_Get();
     if (MatchLooks_IsAllDone() != 0) {
@@ -1809,7 +1773,6 @@ void SuccessMatchState_WaitHandOver(u8 *arg0) {
 }
 
 extern void MatchState_ReleaseModelMemory(void *);
-extern void Task_Kill(void *);
 extern void MatchState_ReleaseFiles(u8 *);
 extern void MatchState_ReleaseCommentary(void *);
 /* Lets go of the field and opens quick play (Success). */
@@ -2143,8 +2106,6 @@ void SuccessMatchState_RunQuickPlayGame(u8 *arg0) {
 /* Starts quick play in Success with its music. */
 void SuccessMatchState_StartQuickPlayGame(u8 *arg0) {
     extern void QuickPlayScreen_StartBuilding(void *);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayMusic(void *, s32, s32);
     extern void SuccessMatchState_NextStep(void *);
     QuickPlayScreen_StartBuilding(*(void **)(arg0 + 0x3AA8));
     Sound_PlayMusic(Engine_GetSound(), 0x3C3B, 0);
@@ -2182,7 +2143,6 @@ void SuccessMatchState_FadeOutQuickPlay(u8 *arg0) {
 
 /* Closes the versus screen and quick play and ends the match. */
 void SuccessMatchState_FinishQuickPlay(u8 *arg0) {
-    void Task_Kill(void *);
     if (Fade_IsRunning() == 0) {
         if (*(void **)(arg0 + 0x3AAC) != 0) {
             Task_Kill(*(void **)(arg0 + 0x3AAC));

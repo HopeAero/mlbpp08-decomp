@@ -1,5 +1,13 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12] ;
@@ -43,7 +51,6 @@ public:
     virtual ~Del28276C();
 };
 #pragma cplusplus reset
-extern s32 Picture_Load(void *, s32, s32);
 extern void MenuScreen_Build(void *);
 extern void *Scene_GetManager(void);
 extern u8 *gGameState;
@@ -58,10 +65,7 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
 extern void fn_1_E4D1C(void *);
-extern void *Task_Start(void *, void *, s32);
-extern void Memory_Delete(void *);
 extern void MenuScreen_Destroy(void *, int);
 extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpButton(void *, s32, s32);
@@ -93,8 +97,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
 }
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -141,18 +143,12 @@ void Sound_PlayEffect(void *, s32);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -269,9 +265,6 @@ static s32 panelIds298F54[] = {
 
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 static u8 order298F54[2][6] = {
     {1, 2, 5, 4, 3, 0}, {1, 2, 5, 4, 3, 0}
 };
@@ -314,8 +307,6 @@ typedef struct Bits2A8078 {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Sound_PlayEffect(void *, s32);
-
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -351,7 +342,6 @@ static inline void Fn2AD32CSet(f32 *d, f32 x, f32 y, f32 z, f32 w) {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void *Memory_New(u32);
 extern void MenuScreen_Init(void *);
 extern void SlideGroup_Create(void *);
 extern void *lbl_1_data_6F468[];
@@ -385,8 +375,6 @@ void *RemoteGuide_OpenForPauser(void *arg0) {
 
 /* Prepares the screen that explains the Wii Remote. */
 void *RemoteGuide_Create(void *arg0, int arg1) {
-    M2C_UNK Picture_Create();
-    extern void *Picture_Destroy(void *, s32);
     extern void __construct_array(void *, void *, void *, s32, s32);
     MenuScreen_Create(arg0);
     M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_6F468);
@@ -408,7 +396,6 @@ void *RemoteGuide_Create(void *arg0, int arg1) {
 extern "C" void *RemoteGuide_Destroy(void *arg0, int arg1) {
     extern void SlideGroup_Destroy(void *, int);
     extern void __destroy_arr(void *, void *, s32, s32);
-    extern void *Picture_Destroy(void *, s32);
     s32 off;
     s32 i;
     if (arg0 != 0) {
@@ -536,7 +523,6 @@ extern u8 *gMatch;
 #pragma opt_common_subs off
 /* Makes the two pages with their moving drawings and chooses the first by who is at bat. */
 void RemoteGuide_BuildPages(void *s) {
-    s32 SurfBuilder_AddFromFileAtPlace();
     E2B05D0 *e;
     s32 i;
     u32 n;
@@ -633,7 +619,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 extern u32 lbl_1_data_6F428[6];
 extern u32 lbl_1_data_6F440[8];
 const s32 lbl_1_rodata_23CD8[2] = { 3502, 0 };

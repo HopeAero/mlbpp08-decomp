@@ -1,5 +1,11 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -42,10 +48,8 @@ extern void Pane_SetPosXY();
 extern u32 gFrameCount;
 extern void Pane_Draw(void *);
 extern void *Picture_Create(void *);
-extern void UpdateTask_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void SlideGroup_Create(void *);
-extern void *Engine_GetFiles(void);
 extern void FileLoader_Request(void *, s32);
 extern void *lbl_1_data_196A0[];
 extern void Screen_AttachNode(void *, s32);
@@ -140,7 +144,6 @@ static inline void S115E10_call(S115E10 *p) {
 }
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 extern void *Pane_Create(void *);
 extern void* lbl_1_bss_82E8[];
 extern void* lbl_1_data_196C0[];
@@ -187,12 +190,9 @@ struct SeqVecRef {
 #pragma cplusplus reset
 class VObjFFCA4 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(s32); };
 #pragma cplusplus reset
-extern void* Memory_New(u32);
-extern void *Memory_NewInHeap(s32, s32);
 extern s32 Pane_SetRoot(void *);
 extern void Picture_Destroy(void*, int);
 extern void Pane_Destroy(void*, int);
-extern void* Task_Start(void*, void*, s32);
 extern void Picture_Load(void*, s32, s32);
 
 typedef struct Unk1_bss_23118 {
@@ -301,7 +301,6 @@ extern "C" void *PitchNameKeyboard_Create(void * arg0, void *__restrict arg1, s3
 void PitchNameKeyboard_OnChildEvent(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void *Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = Task_GetCaller();
@@ -330,8 +329,6 @@ void *PitchNameKeyboard_Destroy(void *arg0, int arg1) {
     extern void Pane_Destroy(void *, int);
     extern void Picture_Destroy(void *, int);
     extern void __destroy_arr(void *, void *, s32, s32);
-    extern void UpdateTask_Destroy(void *, int);
-    extern void Memory_Delete(void *);
     if (arg0 != 0) {
         SlideGroup_Destroy((u8 *)arg0 + 0x560, -1);
         Pane_Destroy((u8 *)arg0 + 0x480, -1);
@@ -348,9 +345,6 @@ typedef struct { s16 x, y; } PFF258;
 extern "C" void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 extern "C" void *BlinkPicture_New(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, void *arg6, f32 arg7, f32 arg8);
 extern "C" PFF258 *Layout_GetPlace(s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Create(s32);
 extern "C" void Color_SetAlpha(void *arg0, f32 arg1);
 extern "C" void Color_Copy(f32 *arg0, f32 *arg1);
 extern "C" void Screen_DetachNode(void *);
@@ -589,7 +583,6 @@ typedef struct SFF258 SFF258;
 struct ObjFEB80 { virtual ~ObjFEB80(); };
 struct SelfFEB80 { u8 pad0[0x468]; ObjFEB80 *obj; s32 state; u8 pad470[0x10]; u8 f480[0xE0]; u8 f560[0x44]; u8 f5a4; };
 extern "C" {
-void *Engine_GetFiles(void);
 s32 FileLoader_IsLoaded(void *, s32);
 void PitchNameKeyboard_Build(u8 *);
 void SlideGroup_Update(void *);
@@ -859,7 +852,6 @@ s32 PitchNameKeyboard_HasText(void *a, u16 *p) {
 
 #pragma cplusplus on
 extern "C" void FileLoader_Release(void *, s32);
-extern "C" void Task_Kill(void *);
 struct SFF600 { u8 pad0[0x38]; VObj10D868 *objs[4]; };
 #pragma use_lmw_stmw on
 /* Unloads the pitch-name keyboard graphics and frees its sprites and cursors. */
@@ -1037,7 +1029,6 @@ extern void *PageCounter_Create(void *);
 extern void PaletteAnim_Load(void *, s32, s32);
 extern void PaletteAnim_SetPicture(void *, void *);
 extern void PaletteAnim_SetPart(void *, void *);
-extern void *Memory_NewArrayInHeap(s32, s32);
 typedef struct Obj1FFF20 { void *vt; u8 pad4[0x31]; u8 paletteCount; u8 pad36[2]; void *picture; u8 enabled; u8 pad3D[3]; s32 bindCount; void *currentPalette; void *palettes; } Obj1FFF20;
 extern void Pane_SetPosXY(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -1246,9 +1237,6 @@ void *PaletteCycler_New(void *arg0, u8 arg1) {
 
 /* Destroys a palette-cycling task and frees its palette list. */
 void *PaletteCycler_Destroy(void *arg0, s32 arg1) {
-    extern void Memory_DeleteArray(void *);
-    extern void Memory_Delete(void *);
-    extern void UpdateTask_Destroy(void *, int);
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_197B8);
         if (*(void **)((u8 *)arg0 + 0x48) != 0) {
@@ -1305,9 +1293,6 @@ extern void fn_1_1B40A0(void);
 extern void fn_1_1B40A4(void);
 extern void fn_1_1B40A8(void);
 extern void UpdateTask_End_4B1C(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_TryCast(void);
 extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
@@ -1315,8 +1300,6 @@ extern void Pane_UpdateMatrix(void);
 extern void Pane_ClearChanged(void);
 extern void Pane_StartClip(void);
 extern void Pane_EndClip(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void *, void *);
 u32 lbl_1_data_19558[13] = {
     0x400003a4, 0x40000314, 0x400003ec, 0x4000035c, 0x40000434, 0x40000554, 0x4000059c, 0x4000047c, 0x4000050c,
     0x400004c4, 0x400002cc, 0x400005e4, 0x4000050c

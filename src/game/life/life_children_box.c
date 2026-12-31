@@ -1,20 +1,18 @@
 /* Functions from 0x0047E368 to 0x0047E974 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern void Math_ClearVec4(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void);
-extern void Picture_Destroy(void);
 extern void *lbl_1_data_13B26C[];
-extern void *Memory_New(s32);
 void *LifeChildrenBox_Create(u8 *arg0);
-extern void Screen_AttachNode(void *, void *);
 extern void LifeChildrenBox_BuildPanels(void *);
 extern void LifeChildrenBox_BuildChoices(void *, s32, s32);
-extern void Screen_DetachNode(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(void *, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
@@ -106,7 +104,6 @@ extern "C" void *LifeChildrenBox_Destroy(u8 *arg0, s32 arg1) {
     }
     return arg0;
 }
-extern "C" s32 Picture_Load(...);
 extern "C" s32 Math_CopyVec4_F118(...);
 typedef f32 V47E5F8[4] __attribute__((aligned(16)));
 s32 sBase47E5F8 = 0xFAE;
@@ -199,9 +196,6 @@ extern "C" void LifeChildrenBox_BuildPanels(void *arg0) {
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

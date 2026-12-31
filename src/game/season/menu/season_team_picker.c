@@ -1,5 +1,10 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
@@ -10,8 +15,6 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 extern void TeamPicker_Add(void *, s32, s32, s32, s32, s32, void *);
 extern s32 TeamPicker_GetLeagueGroup(s32);
 extern void *ScrollListBase_GetContentNode(void *);
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16S;
 extern void TeamPicker_StepBack(void *, void *, int);
 extern s32 Input_IsTeamRightPressed(s32);
@@ -78,9 +81,7 @@ extern "C" V3474C_5BB85C *Season_GetMode(void);
 #pragma cplusplus reset
 extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
-extern void Memory_DeleteArray(void *);
 extern int Match_IsLeagueMode(void);
-extern void Screen_AttachNode(void *, void *);
 void *SeasonTeamWordmark_Create(void *, void *, void *, void *);
 extern void fn_1_23EFAC(void *, int);
 extern void *lbl_1_data_14F740[];
@@ -127,12 +128,10 @@ inline s32 Call5BABvf1C(void *o, void *a, s32 b) {
     return ((VCls5BAB *)o)->vf1C((s32)a, b);
 }
 #pragma cplusplus reset
-extern void Task_Kill(void *);
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-extern void *Memory_NewArray(u32);
 extern void *memset(void *, int, u32);
 
 extern __declspec(section ".data") u32 gTeamNews;
@@ -152,7 +151,6 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 class Obj5C2604Base {
@@ -169,7 +167,6 @@ extern void WindowHolder_Destroy(void *, s32);
 extern void *lbl_1_data_14F7F0[];
 void *RosterIdList_Init(void *);
 void *RosterIdList_InitBlock(void *);
-extern void *Memory_NewInHeap(int, int);
 extern void *RosterIdList_Get();
 int RosterIdList_AddBlock(void *);
 extern void *lbl_1_data_14F780[];
@@ -981,14 +978,9 @@ extern void TeamPicker_Release(void);
 extern void TeamPicker_Update(void);
 extern void fn_1_54566C(void);
 extern void fn_1_546FE4(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_14F740[16] = {
     0, 0, (void *)SeasonTeamWordmark_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

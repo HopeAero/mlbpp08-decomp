@@ -1,5 +1,7 @@
 /* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 struct Unk12 { s32 a; s32 b; s32 c; };
 
 #include "unk8003E330.h"
@@ -92,7 +94,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 s32 lbl_1_data_150AA8[2] = { 32, 0 };
 
 #pragma cplusplus on
@@ -271,7 +272,6 @@ typedef struct {
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
 static inline void fn_1_5D454C_set(fn_1_1B812C_vec *dst, fn_1_1B812C_vec *src) { *dst = *src; }
-extern void Memory_Delete(void *);
 extern void TeamIdList_Create(void *);
 void PlayerSearch_SetPositionFilter(void *, int);
 
@@ -314,7 +314,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern void *Memory_New(s32);
 
 extern s32 Schedule_IsGameState(void *, s32);
 
@@ -1834,7 +1833,6 @@ void *fn_1_5D9D88(s32 arg0) {
 
 void fn_1_5D9DF0(void) { AllStarVoteMenu_Release(); }
 
-extern void UpdateTask_OnMessage(void);
 void * lbl_1_data_150AF8[30] = {
     0, 0, (void *)DayAdvance_DestroyLong, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)DayAdvanceLong_Update,
     (void *)DayAdvanceLong_Release, (void *)DayAdvance_Start, (void *)DayAdvanceLong_Setup, 0, (void *)DayAdvance_StepIdle, (void *)DayAdvance_ResetRecordSteps,

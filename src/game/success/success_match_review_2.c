@@ -1,5 +1,8 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -8,7 +11,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern int Input_IsAcceptPressed(int);
-extern void Memory_Delete(void *);
 extern void Sound_Post(int);
 
 s32 SuccessVersus_LoadFiles(void *);
@@ -54,7 +56,6 @@ typedef struct S21B8F4 {
     void *unk1D4[2];
 } S21B8F4;
 
-extern void *Engine_GetFiles(void);
 
 #pragma dont_inline on
 
@@ -86,7 +87,6 @@ extern void *Engine_GetFiles(void);
 
 #pragma fp_contract reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -258,7 +258,6 @@ extern void SuccessVersus_Release(void *arg0);
 extern void SuccessVersus_Update(void *arg0);
 extern void fn_1_1EF9B0(void);
 extern void fn_1_21B754(void *arg0, void *arg1);
-extern void UpdateTask_TryCast(void);
 void * gSuccessVersus[2];
 
 #pragma use_lmw_stmw on
@@ -335,7 +334,6 @@ void* SuccessVersus_Destroy(void* arg0, int arg1) {
 void fn_1_21B754(void *arg0, void *arg1) {
     s32 fn_1_B84E0(void *);
     void Task_GetCaller(void);
-    void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         Task_GetCaller();
     }

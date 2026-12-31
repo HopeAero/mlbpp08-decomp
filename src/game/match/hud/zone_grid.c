@@ -1,5 +1,12 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct V713B4 {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -10,11 +17,8 @@ struct V713B4 {
     virtual void v58(); virtual void v5C();
 };
 #pragma cplusplus reset
-extern void UpdateTask_Create(void *);
 extern void ListCursor_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void *lbl_1_data_88F0[26];
 #pragma cplusplus on
 struct S6F7C8 {
@@ -80,7 +84,6 @@ static inline int IsKind67(C6707C *t) { return t->i31C == 6 || t->i31C == 7; }
 static inline int IsState8Kind67(C6707C *t) { return t->i318 == 8 && IsKind67(t); }
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 extern void SaveWindow_ShowMessage(void *, s32);
 #pragma scheduling off
 #pragma scheduling on
@@ -874,7 +877,6 @@ static inline s32 IsC6FE7C(u8 *p)
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-extern void UpdateTask_Destroy(void *, int);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -886,7 +888,6 @@ extern void UpdateTask_Destroy(void *, int);
 
 #pragma function_align reset
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus on
 extern "C" void Pane_SetRoot(void *, s32);
@@ -935,9 +936,7 @@ void fn_1_714CC(void *arg0) {
 extern "C" void *ZoneGrid_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_88F0[26];
     void __destroy_arr(void *, void *, s32, s32);
-    void Picture_Destroy(void *, s32);
     void ListCursor_Destroy(void *, s32);
-    void UpdateTask_Destroy(void *, int);
     if (arg0 != 0) {
         *(void **)arg0 = lbl_1_data_88F0;
         ((V6EFF4 *)arg0)->v18();
@@ -990,7 +989,6 @@ struct C71B1C {
     u8 squares[9][0x100];
     u8 flags[9];
 };
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -1020,12 +1018,8 @@ struct O71654 { virtual void v08(); virtual void v0C(); virtual void v10(int); v
     virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
     virtual void v38(); virtual void v3C(f32, f32); };
 struct Pt71654 { s16 x; s16 y; };
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, u32);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" s32 Picture_ResolveData(s32, s32);
 extern "C" void Picture_CopyDrawInfo(void *, s32);
 extern "C" void fn_1_71920(s16 *__restrict, s16 *__restrict);
@@ -1115,7 +1109,6 @@ extern "C" void ZoneGrid_PlaceCursor(C71B1C *arg0, u8 arg1) {
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
-void *Layout_GetPlace(s32, s32);
 typedef union P71A2C { s16 v[2]; s32 w; } P71A2C;
 /* Tells where a square of the board is on the screen. */
 s32 ZoneGrid_GetSquarePos(s32 unused, u32 n)
@@ -1166,8 +1159,6 @@ extern "C" s32 Input_IsDownPressed(...);
 extern "C" s32 ListCursor_MoveUp(...);
 extern "C" s32 Input_IsUpPressed(...);
 extern "C" s32 Input_IsCancelPressed(...);
-extern "C" s32 Engine_GetSound(...);
-extern "C" s32 Sound_PlayEffect(...);
 extern "C" s32 Input_IsAcceptPressed(...);
 struct V71BF4 {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -1333,7 +1324,6 @@ extern "C" void ZoneGrid_SetSquares(C71EAC *p, u16 bits) {
     }
 }
 
-extern "C" void Screen_AttachNode(void *, void *);
 /* Tells whether a square of the board is on. */
 extern "C" u8 ZoneGrid_IsSquareOn(C71EAC *p, u32 i) {
     return p->flags[i];
@@ -1343,8 +1333,6 @@ extern "C" u8 ZoneGrid_IsSquareOn(C71EAC *p, u32 i) {
 #pragma push
 #pragma dont_inline off
 
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void * lbl_1_data_88F0[26] = {
     0, 0, (void *)ZoneGrid_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)ZoneGrid_Update,
     (void *)ZoneGrid_Release, (void *)ZoneGrid_IsSquareOn, (void *)ZoneGrid_SetSquares,

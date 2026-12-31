@@ -1,5 +1,9 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 extern "C" void Screen_Update();
@@ -28,7 +32,6 @@ extern void CursorFrame_SetStill(void *, s32);
 
 extern void *lbl_1_data_1476B4[];
 extern u32 lbl_1_data_1476B0;
-extern void *Memory_New(s32);
 extern void Task_Start(void *, s32, s32);
 #pragma cplusplus on
 struct VObj557588 {
@@ -61,7 +64,6 @@ void SeasonScreen_Build(void *);
 void Screen_AddTitle(void *, s32, u32);
 
 extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern void PlayerRanking_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void ListCursor_Create(void *);
@@ -127,8 +129,6 @@ void SeasonScreen_FinishWithSound(void *, s32, s32);
 void *SeasonMessagePanel_SetMessageText(u8 *, void *);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma opt_optimizecontrolflow reset
 #pragma dont_inline reset
@@ -217,8 +217,6 @@ extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma cplusplus on
 extern "C" s32 Input_IsDeletePressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma cplusplus reset
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -227,8 +225,6 @@ extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
@@ -254,7 +250,7 @@ extern void fn_1_E4D1C(void *);
 extern "C" {
 void *GridScrollList_GetColumnList(void *); int ScrollList_IsBusy(void *); 
 int TeamPicker_HandleInputNoGcGroupJump(void *); int TeamPicker_HandleInput(void *); 
-s32 Input_IsDeletePressed(s32); void *Engine_GetSound(void); void Sound_PlayEffect(void *, s32);
+s32 Input_IsDeletePressed(s32);  
 int Input_IsDataPressed(s32); void PlayerCard_ShowById(void *, u16); s32 Input_IsHelpPressed(); void SeasonScreen_OpenHelpOverlay(void *);
 s32 Input_IsAcceptPressed(s32); int TabbedScrollList_GetHeaderIndex(void *); void TabbedScrollList_SetHeaderIndex(void *, int);
 s32 Input_IsCancelPressed(s32); void SeasonScreen_FinishWithSound(void *, s32, s32);
@@ -993,7 +989,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 
 /* Creates the team selector and controls for browsing the player rankings. */
 extern "C" void PlayerRankingsMenu_BuildRankingControls(void *arg) {

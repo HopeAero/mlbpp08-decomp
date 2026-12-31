@@ -1,5 +1,9 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct Ptmf56E6D4 {
     u8 pad[0x2B98];
@@ -21,7 +25,6 @@ extern void *Screen_GetLayer();
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_E4D1C(void *);
-extern void Memory_Delete(void *);
 extern void fn_1_14348(void *);
 typedef struct Unk55CDA8 {
     s32 unk0;
@@ -68,7 +71,6 @@ public:
     virtual s32 vf3C();
 };
 extern "C" void *GridScrollList_GetColumnList(void *);
-extern "C" void Memory_Delete(void *);
 class Unk55D030 {
 public:
     virtual void vf08();
@@ -126,8 +128,6 @@ extern s32 PlayerSearch_GetMode(void);
 extern s32 PlayerSearchResultList_IsSelectedBlocked(void *);
 extern s32 PlayerSearchResultList_GetSelectedPlayer(void *);
 extern void SearchSession_SetChosenPlayer(void *, u16);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void Screen_SetState(void *, s32);
 extern void PlayerSearchResultsMenu_FillResults(void *);
 extern void *PlayerSearchResultList_New(void *, void *);
@@ -379,7 +379,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 s32 lbl_1_data_147EE0[2] = { 0x400000C4, 0 };
 void *lbl_1_data_147EE8[62] = {
     0, 0, (void *)PlayerSearchResultsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,

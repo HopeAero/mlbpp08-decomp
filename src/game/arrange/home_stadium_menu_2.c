@@ -1,5 +1,12 @@
 /* Functions from 0x00050FD8 to 0x000578B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 
 #pragma cplusplus on
 struct VObj53388 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -8,10 +15,6 @@ struct VObj53388 { virtual void vf08(); virtual void vf0C(); virtual void vf10()
     virtual void vf38(); virtual void vf3C(f32, f32); };
 extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 #pragma cplusplus reset
 
 
@@ -73,20 +76,15 @@ struct VObj5309C {
 #pragma cplusplus reset
 
 void* Pane_Create(void*);
-void* Picture_Create(void*);
 void* ListCursor_Create(void*);
 f32 Pane_GetY(void*);
 s32 ListCursor_GetFirstRow(void*);
 void Pane_AddY(void*);
-void Screen_AttachNode(void*, void*);
-void Picture_Destroy(void*, s32);
 void Pane_Destroy(void*, s32);
-void Memory_Delete(void*);
 void NumberText_SetValue(void *, s32, s32, s32);
 void MenuScreen_Init(void *);
 void fn_1_16070(void *, s32);
 s32 ListCursor_GetIndex(void*);
-void Picture_Load(void*, s32, s32);
 void Pane_SetPosXY(void*, f32, f32);
 
 void __destroy_arr(void *, void *, s32, s32);
@@ -532,8 +530,6 @@ s32 Match_IsArrangeMode(void);
 s32 Match_IsSeasonMode(void);
 void Match_SetStadium(s32);
 u8 *HomeRunMode_GetCurrentResult(void);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void HomeStadiumMenu_ScrollList(u8 *);
 #pragma cplusplus on
 #pragma dont_inline on
@@ -680,7 +676,6 @@ extern "C" int HomeStadiumMenu_SelectOption(void *arg0) {
 #pragma cplusplus reset
 
 s32 Screen_GetLayer(void *, s32);
-s16 *Layout_GetPlace(s32, s32);
 void Pane_SetClipping(void *, s32);
 void Pane_SetRectTransformed(void *, s32);
 f32 *Math_SetRect(f32 *, f32, f32, f32, f32);
@@ -699,8 +694,6 @@ void CursorFrame_SetSize(void *, f32, f32);
 void Pane_SetX(void *, f32);
 void Pane_SetY(void *, f32);
 void *StadiumPicture_New(void *);
-void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-void SurfBuilder_AddFromFile(void *, s32, s32);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetColor(void *, s32);
 void NumberText_SetAlign(void *, s32);
@@ -928,7 +921,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 s32 lbl_1_data_4D10[38] = {
     0, 2275, 2276, 2277, 2278, 2279, 2280, 2281, 2282, 2283, 2284, 2285, 2286, 2287, 2288, 2289, 2290, 2291, 2308,
     2292, 2293, 2294, 2295, 2296, 2297, 2298, 2299, 2300, 2301, 2302, 2303, 2304, 2305, 2306, 2307, 3947, 3948, 4006

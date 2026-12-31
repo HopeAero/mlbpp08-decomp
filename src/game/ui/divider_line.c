@@ -1,14 +1,16 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void SurfBuilder_AddSurf(void *, s32);
 extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void DividerLine_Build();
 extern void DividerPieceList_FreeLink(void *);
 
-extern void *Memory_New(u32);
-extern void *Memory_NewInHeap(s32, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void *Picture_ResolveData(s32, void *);
 extern s32 FileData_LoadPalette(s32, s32);
 extern void *ButtonIcon_GetKindData(u32);
@@ -44,12 +46,6 @@ extern void DividerLine_AddHorizontalStart(f32 *, void *, f32 *, s32);
 extern void DividerLine_AddHorizontal(f32 *, void *, f32 *, s32, s32, s32);
 extern void DividerLine_AddHorizontalEnd();
 extern void DividerLine_BuildPicture();
-extern void Memory_Delete(void *);
-extern void *Picture_Create(void *);
-extern void SurfBuilder_Clear(void *);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern void Picture_SetAutoPos(void*, s32);
 #pragma cplusplus on
 class L617C8_Obj {
 public:
@@ -131,9 +127,7 @@ class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
 void Math_ClearVec4(void *);
-void Screen_AttachNode(void *, void *);
 void TeamGrid_Show(u8 *arg0);
-void *SurfBuilder_Create(s32);
 #define F(o) (*(f32 *)(tbl + (o)))
 #define OB(o) (*(C58FF8 **)(p + (o)))
 
@@ -1371,9 +1365,6 @@ void *DividerPieceList_DestroyLink(void *arg0, int arg1) {
 #pragma cplusplus on
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 void *lbl_1_data_63C8[17] = {

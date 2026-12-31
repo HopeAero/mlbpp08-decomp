@@ -1,8 +1,8 @@
 /* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 extern void Traits_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 extern void* Arrange_GetEditedSlot(void);
 extern u8 *gGameState;
 extern void *memset(void *, int, unsigned long);
@@ -14,7 +14,6 @@ struct VObj08 {
     virtual void vf08(int);
 };
 #pragma cplusplus reset
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -1323,7 +1322,6 @@ void *RankedPlayer_Destroy(void *arg0, s32 arg1) {
 #pragma optimize_for_size off
 #pragma inline_max_size(20000)
 #pragma inline_max_total_size(90000)
-extern "C" void *Memory_NewInHeap(u32 size, s32 count);
 static inline RankedBlock *newRankedBlock(void) {
     RankedBlock *b = (RankedBlock *)Memory_NewInHeap(sizeof(RankedBlock), 1);
     if (b != 0) {

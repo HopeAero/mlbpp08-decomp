@@ -1,18 +1,19 @@
 /* Functions from 0x00433024 to 0x00437210 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 /* A screen position packed as x in the high half and y in the low half. */
 typedef struct PackedPos {
     s16 x;
     s16 y;
 } PackedPos;
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 void Screen_SetState(void *, s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void LifeCareerSheetMenu_Release(u8 *);
 
 #pragma cplusplus on
@@ -57,8 +58,6 @@ void Screen_SetState(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
 
@@ -89,8 +88,6 @@ s32 lbl_1_data_135E28[2] = { 0x40000064, 0x40000068 };
 void LifeCareerSheetMenu_BuildButtons(void *);
 void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
 void Screen_AddTitleAt(void *, s32, s32, f32, f32);
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
 void *LifeRumorsMenu_Create(void *);
 
 extern const s32 gLifeCareerSheetFiles[];
@@ -294,7 +291,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 gLifeCareerSheetFiles[2] = { 4178, 0 };
 
 extern "C" void LifeCareerSheetMenu_BuildButtons(void *self_) {

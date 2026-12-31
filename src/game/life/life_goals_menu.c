@@ -1,5 +1,8 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void LifeTalkScreen_Update(void);
 extern u8 lbl_1_bss_1D580[8];
@@ -8,8 +11,6 @@ typedef struct { s32 w[12]; } Blob30;
 void SeasonScreen_Create(void *);
 void *LifeCreatedPlayerMenu_Create(void *);
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 void *LifeNightfall_IsBusy(void *);
 typedef struct Unk8003E330 {
  void* unk0;
@@ -67,7 +68,6 @@ extern u8 LifeRetirement_GetYearIndex(void *);
 extern s32 Season_GetYearIndex(void);
 extern void LifeCareerSheetMenu_BuildStep(void *);
 extern void SeasonScreen_Destroy(void*, int);
-extern void Memory_Delete(void*);
 extern void *Screen_GetLayer(void *, s32);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
 extern void *lbl_1_data_136300[1];
@@ -114,7 +114,6 @@ extern "C" void fn_1_E4D1C(void *);
 
 #pragma cplusplus reset
 
-extern void *Memory_NewInHeap(s32, s32);
 void SeasonScreen_Build(void *);
 #pragma cplusplus on
 
@@ -509,8 +508,6 @@ void* LifeDayChangeScreen_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { SeasonScreen_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 #pragma dont_inline on
 /* Creates the screen where the day goes by. */
 void *LifeDayChangeScreen_New(void *arg0) {
@@ -854,7 +851,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_2A940[2] = { 0, 0 };
 const s32 lbl_1_rodata_2A948[2] = { 0, 0 };
 const s32 lbl_1_rodata_2A950[1] = { 0 };

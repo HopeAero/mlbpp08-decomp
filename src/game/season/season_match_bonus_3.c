@@ -1,5 +1,8 @@
 /* Functions from 0x00699E74 to 0x0069FDB8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 #ifdef __cplusplus
@@ -15,7 +18,6 @@ extern void *FileData_LoadPalette(s32, s32);
 extern __declspec(section ".rodata") s32 lbl_1_rodata_421E8[];
 void Pane_SetPos(void *, void *);
 
-void Memory_Delete(void *);
 typedef struct { u32 x, y, z; } Vec69F8A8;
 /* An options screen row (OptionRow_New): its tab, value set and index in lbl_1_rodata_42240, and its name picture. */
 typedef struct OptionRow {
@@ -93,9 +95,6 @@ extern __declspec(section ".rodata") s32 gBalanceTierThresholds[];
 #pragma dont_inline reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
@@ -205,7 +204,6 @@ s32 Input_GetControllerType(s32);
 extern void *lbl_1_data_15FDB4[];
 extern u8 lbl_1_bss_22B30[16];
 extern const u32 lbl_1_rodata_42240[];
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void OptionRow_SetValue(void *, void *);
 /* Initializes an options row and clears its display fields. */

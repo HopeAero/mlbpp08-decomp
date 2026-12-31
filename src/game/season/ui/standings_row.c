@@ -1,5 +1,9 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -68,7 +72,6 @@ extern u8 lbl_1_data_15495C[12], lbl_1_data_154968[12];
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct V5EF1D4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 extern f32 lbl_1_rodata_3EB40;
 extern void *lbl_1_data_154B98[];
 /* Object with 32 numbered child icons on a layout. */
@@ -124,16 +127,13 @@ public:
     inline ~Ptr5F0FCC() { if (p != 0) delete p; }
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void NumberText_SetValue(void *, s32, s32, s32);
 
 extern void *TimedValue_New(void);
-extern void Screen_AttachNode(void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class Obj60A7B0 {
 public:
@@ -283,8 +283,6 @@ static inline S5ED744 *mk5ED744(void) {
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
 extern void *TimedValue_New(void);
 #pragma dont_inline on
 
@@ -359,15 +357,12 @@ extern void *TimedValue_New(void);
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-extern void *Memory_New(u32);
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void *Memory_New(u32);
 
 #pragma dont_inline on
 
@@ -403,7 +398,6 @@ extern void *Memory_New(u32);
 
 #pragma dont_inline on
 
-extern void Memory_Delete();
 
 #pragma dont_inline reset
 
@@ -476,7 +470,6 @@ typedef struct Unk5F3884 {
     u8 unk11980C[0x1C];
 } Unk5F3884;
 
-extern void Memory_Delete(void *);
 
 /* Tail of the Season block: three plain words and four packed ones; only the low bits of each are kept. */
 typedef struct Unk5F3B54 {
@@ -489,7 +482,6 @@ typedef struct Unk5F3B54 {
     u32 x6 : 25; u32 v6 : 7;
 } Unk5F3B54;
 
-void Memory_Delete(void *);
 
 /* Texture and position ids of StandingsHeading_SetDivision's two pictures: they start their original file's .data. */
 #pragma cplusplus on
@@ -504,9 +496,6 @@ extern "C" {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Memory_New(u32);
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Picture_Load(void *, s32, s32);
 
 #pragma function_align 4
 
@@ -647,7 +636,6 @@ extern void PackedPlayer_SetContact(void *, u8);
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-extern void *Memory_New(u32);
 
 #pragma dont_inline off
 
@@ -977,8 +965,6 @@ void *SeasonTeamCell_New(void *, s32, s32);
 void *TeamName_Create(void *, s32, s32);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void *Picture_Create(void *);
-void Picture_SetAutoPos(void *, s32);
 }
 static inline void *newLayer606AEC() {
     void *p = Memory_New(0xE0);
@@ -1156,9 +1142,6 @@ extern "C" void StandingsRow_ShowBadges(void *arg0, void *arg1) {
 #pragma cplusplus reset
 
 extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

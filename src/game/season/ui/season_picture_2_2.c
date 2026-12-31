@@ -1,5 +1,9 @@
 /* Functions from 0x005EE9B4 to 0x005EEDD8 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
@@ -22,7 +26,6 @@ public:
     char sub[4];
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void SeasonPictureTitle_SetLeaving(void *, int);
 void SeasonPictureTitle_SetKind(u8 *arg0, s32 arg1);
@@ -47,15 +50,12 @@ extern void *Picture_AddEmpty(void *);
 extern void *TimedValue_New(void);
 extern f32 TimedValue_GetCurrentValue(void);
 extern f32 TimedValue_GetProgress(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *lbl_1_data_153980[16];
 extern void Vec4_Set(void *, f32, f32, f32, f32);
-extern void Node_SetAlphaTree(void *, f32);
 extern f32 lbl_1_data_153978[];
 extern const s32 gSeasonPictureTitles[];
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class Obj60A7B0 {
 public:
@@ -202,12 +202,9 @@ extern "C" int SeasonPictureTitle_UpdateOpen(u8 *arg0) {
 
 f32 lbl_1_data_153978[2] = { 2.0000763f, 0.0f };
 extern void SeasonPictureTitle_Destroy(void);
-extern void Node_SetVisible(void);
 extern void Pane_Draw(void);
 extern void Pane_Update(void);
-extern void Node_DrawEntry(void);
 extern void Screen_AttachNodeAt(void);
-extern void Node_DrawChildren(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_153980[16] = {
     0, 0, (void *)SeasonPictureTitle_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,

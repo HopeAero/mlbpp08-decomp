@@ -1,8 +1,8 @@
 /* Functions from 0x001568C0 to 0x00158540 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 
-extern void Node_Destroy(void*, int);
-extern void Memory_Delete(void*);
 extern void *gMotionClips[];
 
 /* Header of a texture image as GXInitTexObj takes it: height, width, format, then the data. */
@@ -55,8 +55,6 @@ static inline void Release83A8(Sub83A8 *p) {
 }
 extern void *lbl_1_data_25858[];
 extern void *lbl_1_data_25890[];
-void Node_Init(void *);
-void Node_SetDrawPass(void *, s32);
 int Look_GetBodyShirtPlace(char *);
 extern Bss156A0C gShirtImage;
 
@@ -246,7 +244,6 @@ void UniformPainter_PaintNumber(void *);
 void UniformCanvas_PaintCapBase(void *);
 void UniformCanvas_RestoreScreen(void);
 void fn_1_1795E8(void);
-void *Heap_Alloc(void *, u32, s32);
 void DCFlushRange(void *, u32);
 void *memcpy(void *, const void *, unsigned long);
 extern u8 gMem1Heap[];
@@ -884,12 +881,8 @@ extern void Screen_AttachNodeAt(void);
 extern void fn_1_114578(void);
 extern void fn_1_11457C(void);
 extern void fn_1_DD6A4(void);
-extern void Node_QueryType(void);
-extern void Node_SetVisible(void);
 extern void Node_Update(void);
-extern void Node_DrawEntry(void);
 extern void Node_Draw(void);
-extern void Node_DrawChildren(void);
 const f32 lbl_1_rodata_12D0C[43] = {
     64.0f, 32.0f, 36.0f, 47.0f, 44.0f, 59.0f, 4.0f, 28.0f, 12.0f, 40.0f, 37.0f, 49.0f, 42.0f, 54.0f, 2.0f, 10.0f,
     38.0f, 46.0f, 52.0f, 20.0f, 18.0f, 60.0f, 26.0f, 62.0f, 48.0f, 16.0f, 14.0f, 50.0f, 22.0f, 8.0f, 56.0f, 88.0f,

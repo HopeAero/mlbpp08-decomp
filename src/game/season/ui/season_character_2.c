@@ -1,5 +1,8 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void SeasonCharacter_ShowManager(void *);
 void SeasonCharacter_ShowSecretary(void *);
@@ -8,7 +11,6 @@ struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
-void Memory_Delete(void *);
 extern void *lbl_1_data_146254[];
 /* One result to enter in the records: two values, each tried in two tables. */
 typedef struct Record52A088 {
@@ -64,7 +66,6 @@ struct Obj53FD44 {
     s32 f100;
     Tri53FAD0 pmf;
 };
-extern "C" void Picture_Load(void *, s32, u32);
 static inline s32 fn_1_53FBFC_in(s32 arg0) {
     return (s32)gSeasonCharacterFiles[arg0];
 }
@@ -832,9 +833,6 @@ void SeasonCharacter_GetPlacePosition(void *arg0, f32 *arg1, s32 arg2) {
 }
 extern void Screen_AttachNodeAt(void);
 extern void SeasonCharacter_Draw(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 const s32 gSeasonCharacterFileList[7] = { 3396, 3397, 3398, 3395, 3399, 3401, 0 };

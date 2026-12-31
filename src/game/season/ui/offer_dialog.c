@@ -1,5 +1,10 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
@@ -58,9 +63,6 @@ typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 extern void *Node_AddChild(void *);
 extern void *Window_New(void *);
 extern void Window_SetImmediateDraw(void *, s32);
-extern void UpdateTask_Create(void *);
-extern void UpdateTask_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
 static inline void T163130_copy(T163130Dst *d, T163130Src *s) { d->a = s->a; d->b = s->b; d->c = s->c; }
@@ -80,10 +82,8 @@ extern void Pane_SetPos(void *, void *);
 extern void ListCursor_Destroy(void *, s32);
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
 extern void *ScrollListBase_GetLayerNode(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern s32 PlayerTable_GetById(s32);
 
-extern void *Memory_New(int);
 
 void* SeasonTradeState_Get(void);
 extern void* gSeasonTradeState[];
@@ -103,8 +103,6 @@ extern s32 ListCursor_MoveUp(void *);
 extern s32 ListCursor_MoveDown(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void ListCursor_SetIndex(void *, s32);
 
 #pragma cplusplus on
@@ -425,8 +423,6 @@ extern "C" u8 PackedPlayer_GetMainPosition(void);
 #pragma use_lmw_stmw on
 extern "C" void OfferDialog_Build(Dlg6C4E80 *self, void *parent, s32 mode, u8 flag);
 extern "C" void UpdateTask_End_4B1C(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void * const lbl_1_rodata_44560[12] = {
     (void *)0x40051520, (void *)0x40051524, (void *)0x40051528, (void *)0x4005152c, (void *)0x40051530,
     (void *)0x40051534, (void *)0x40051548, (void *)0x4005154c, (void *)0x40051550, (void *)0x40051554,

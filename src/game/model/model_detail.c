@@ -1,6 +1,7 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "engine/2d/update_task.h"
 
 extern f32 lbl_1_bss_8398;
 extern f32 lbl_1_bss_839C;
@@ -21,8 +22,6 @@ extern void ModelDetail_RunStep(void);
 extern void ModelDetail_UpdateAll(void);
 extern void fn_1_156788(void);
 extern void fn_1_15678C(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 extern s32 lbl_1_data_24B1C[1];
 extern s32 lbl_1_data_24B20[2];
 void *lbl_1_data_24B04[3] = { 0, (void *)0xffffffff, (void *)fn_1_15678C };

@@ -1,5 +1,7 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -195,7 +197,6 @@ __declspec(section ".rodata") static T6FC48C lbl_1_rodata_456E0 = { { -60.0f, 60
 static s32 d_6FC48C = 0x40000060;
 extern "C" void *FileData_LoadTexture(s32, u32);
 extern "C" void *FileData_LoadPalette(s32, s32);
-extern "C" void Node_SetDrawPass(void *, s32);
 extern "C" void Node3D_SetPosition(void *, void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 extern "C" void ModelNode_SetShader(void *, void *);
@@ -526,7 +527,6 @@ extern "C" s32 FireworkBurst_CreatePalettes(u8 *arg0) {
 
 #pragma cplusplus reset
 
-extern void UpdateTask_Destroy(void *, int);
 /* Removes the fireworks from memory. */
 s32 Fireworks_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {

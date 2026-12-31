@@ -1,5 +1,11 @@
 /* Functions from 0x0045DF60 to 0x0045FD04 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
 
@@ -15,10 +21,8 @@ extern int LifeClubOfferRowList_Append();
 extern void InsertPanel_LoadFiles(void *, Unk2B200 *);
 extern void *LifeClubOfferRowList_FindEntry(void *, void *);
 extern __declspec(section ".data") u32 gLifeTalkCallContact;
-extern void *Memory_NewInHeap(s32, s32);
 void *LifeClubOfferRowList_Init(void *);
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 #pragma function_align 4
@@ -107,7 +111,6 @@ void *WinterFreeAgents_Get(void);
 void WinterFreeAgents_New(void);
 struct Obj45F50C;
 extern u32 lbl_1_data_13A880[3];
-extern "C" void Screen_AttachNode(void *arg0, s32 arg1);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Math_CopyVec4_F118(void *arg0, void *arg1);
 extern s32 lbl_1_data_13A888;
@@ -123,10 +126,7 @@ extern "C" void TalkPanel_Build(void *arg0);
 extern "C" void *TalkPanel_GetContent(void *arg0);
 extern "C" void *Screen_CreatePanel(void *arg0, s32 arg1);
 extern "C" void Panel_SetPalette(void *arg0, s32 arg1);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 extern "C" void Picture_SetData(void *, void *);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void *NumberText_Create(void *arg0, s32 arg1, s32 arg2);
 extern "C" void NumberText_SetColor(void *arg0, s32 arg1);
 extern "C" void NumberText_SetAlign(void *arg0, u32 arg1);
@@ -387,8 +387,6 @@ s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 /* Handles the panel with the offers of the clubs: moves the cursor, asks if he signs and scrolls. */
 void LifeClubOffersPanel_Update(u8 *self) {
     InsertPanel_Update(self);
@@ -691,11 +689,7 @@ u32 lbl_1_data_13A8A4 = 0;
 #pragma force_active reset
 u32 lbl_1_data_13A8A8[4] = { 0x40009038, 0x4000903C, 0x40009040, 0x40009044 };
 extern "C" {
-    void SurfBuilder_Clear(void *);
     void SeasonLayout_GetPicturePosition(void *, s32, s32);
-    void SurfBuilder_AddFromFile(void *, s32, u32);
-    void SurfBuilder_AddFromFileAtPlace(void *, s32, u32, s32, u32);
-    void *SurfBuilder_Build(void *, s32);
     void Picture_Load(void *, s32, void *);
     void Math_CopyVec4_F118(void *, void *);
 }
@@ -751,8 +745,6 @@ extern const f32 lbl_1_rodata_2B4C0[1];
 #pragma cplusplus on
 extern "C" s32 ListCursor_GetRow(void *);
 extern "C" s32 ListCursor_GetVisibleRow(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma dont_inline off
 /* Starts moving the offers of the clubs towards the chosen one. */
 extern "C" void LifeClubOffersPanel_StartScroll(u8 *arg0) {
@@ -1003,8 +995,6 @@ extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
 extern void TalkPanel_HasMorePages(void);
 extern void TalkPanel_NeedsAccept(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_13A8B8[24] = {
     0, 0, (void *)LifeClubOffersPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage,
     (void *)LifeClubOffersPanel_Update, (void *)LifeClubOffersPanel_Finish, (void *)LifeClubOffersPanel_Build,

@@ -1,5 +1,8 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 class VDel437404 {
@@ -10,8 +13,6 @@ public:
 extern void *lbl_1_data_136198[];
 void LifeCareerSheetMenu_Create(void *);
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 
 void* Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
@@ -61,7 +62,6 @@ extern void LifeCareerSheetMenu_BuildStep(void *);
 extern void *LifeProfileMenu_Create(void *);
 extern void Math_ClearVec4(void *);
 extern void LifeCareerSheetMenu_Destroy(void*, int);
-extern void Memory_Delete(void*);
 extern void *Screen_GetLayer(void *, s32);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
 extern void *lbl_1_data_136300[1];
@@ -318,7 +318,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 const s32 screenFiles437590[5] = { 4182, 4178, 4170, 3994, 0 };
 const f32 lbl_1_rodata_2A8F4[1] = { 0.0f };
 

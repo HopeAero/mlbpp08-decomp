@@ -1,12 +1,18 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern void *lbl_1_data_65B1C[];
-extern void Picture_Destroy(void *, s32);
 extern void ListCursor_Destroy(void *, s32);
 extern void MenuScreen_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 void VoiceMenu_RestorePhrases(void);
 extern void VoiceLetterMenu_ChooseName(u8 *);
 extern s32 Voice_GetPlayerNameText(s32);
@@ -19,7 +25,6 @@ void VoiceLetterMenu_GetCursorKey(void);
 s32 VoiceLetterMenu_CanScrollUp(void *);
 s8 VoiceLetterMenu_GetCursorLetter(void *);
 extern void *Screen_GetLayer(void *, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void fn_1_17308(void *);
 extern void Screen_SetState(void *, s32);
 extern u8 *gAtBat;
@@ -31,15 +36,12 @@ __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
 u16 VoiceLetterMenu_GetKeyAt(void *arg0, int arg1, int arg2);
 extern u8 *gMatch;
 
-extern void *Memory_New(u32);
 extern u32 Voice_CountPlayerNames(void);
 extern void *VoiceLetterMenu_Create(void *, s32, s32);
-extern void Picture_Create(void *);
 extern void MenuScreen_Create(void *);
 extern void ListCursor_Create(void *);
 void VoiceMenu_LowerPhrases(void);
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
 struct P25E {
     char pad0[0x38];
@@ -49,7 +51,6 @@ struct P25E {
 };
 typedef void (P25E::*P25EFn)(int);
 
-extern "C" void *Task_Start(void *, void *, int);
 
 #pragma dont_inline on
 
@@ -57,8 +58,6 @@ extern "C" void *Task_Start(void *, void *, int);
 
 #pragma cplusplus reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
@@ -233,7 +232,6 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 
 #pragma pop
 
-extern void *Task_Start(void *, void *, int);
 
 #pragma global_optimizer off
 
@@ -250,12 +248,9 @@ extern void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern void Screen_AddHelpLabel(void *, s32, s32, s32);
 extern void Screen_Update(void *);
 
-void *Memory_New(u32);
-void *Task_Start(void *, void *, int);
 
 void *VoicePreview_Create(void *arg0);
 
-extern void Memory_Delete(void *);
 
 extern void MenuScreen_Init();
 #pragma cplusplus on
@@ -822,15 +817,10 @@ extern "C" {
 void Math_ClearVec4(void *); void Layout_LoadPoint(void *, s32, s32); void *Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(void *, s32);  
 void Panel_SetPalette(void *, s32); void Screen_AddTitle(void *, s32, s32);
-void Screen_AddPicture(void *, s32, s32, s32); void Screen_AttachNode(void *, void *); 
+void Screen_AddPicture(void *, s32, s32, s32);  
 void *Label_Add(void *, void *, void *); 
 void *YesNoWindow_Add(void *, s32, s32, s32, s32); void fn_1_4C488(void *, s32); 
 extern const s32 lbl_1_rodata_14CE8;
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
 void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetLines(void *, s32);
 void *StretchFrame_New(void *, s32);
@@ -994,7 +984,6 @@ typedef struct { u16 v[10]; } T2738DC;
 __declspec(section ".rodata") static T2738DC lbl_1_rodata_22070 = { { 0xFFFF } };
 #pragma legacy_struct_alignment on
 struct S2738DC { u8 pad[0x2cc4]; O2738DC *o[3]; };
-extern "C" void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 extern "C" void Text_Copy(void *arg0, void *arg1);
 extern "C" void *BigText_Add(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern "C" void BigText_SetLetterWidth(void *p, s16 v);
@@ -1202,7 +1191,6 @@ void VoiceLetterMenu_PlayVoice(u8 *arg0) {
 void VoiceLetterMenu_GoToNextScene(void) {
 }
 
-void *Task_Start(void *, void *, int);
 
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);
@@ -1246,7 +1234,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_65B1C[59] = {
     0, 0, (void *)VoiceLetterMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)VoiceLetterMenu_Release, (void *)VoiceLetterMenu_Init, (void *)Screen_AreFilesReady, (void *)VoiceLetterMenu_LoadFiles,

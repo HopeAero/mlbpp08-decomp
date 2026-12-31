@@ -1,9 +1,9 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 
 extern void *lbl_1_data_13AEA0[];
 extern void *lbl_1_data_13AEAC[];
-extern void Memory_Delete(void *);
 void *LifeDivisionWinnerBlocks_Create(void *);
 void *LifeWildCardBlocks_Destroy(void *, int);
 void *LifeDivisionWinnerBlocks_Destroy(void *, int);

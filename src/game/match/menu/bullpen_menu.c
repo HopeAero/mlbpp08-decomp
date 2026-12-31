@@ -1,8 +1,15 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
-extern void Memory_Delete(void *);
 extern void Slide_Create(void *);
 #pragma cplusplus on
 class V24A0B4 { public:
@@ -32,18 +39,10 @@ public:
 };
 #pragma cplusplus reset
 extern u8 *Match_GetChangeState(void);
-extern void Picture_Load(void *, s32, s32);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *Picture_Create(void *);
-extern void Picture_Destroy();
-extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
 #pragma cplusplus on
 struct VObj24657C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -77,7 +76,6 @@ struct T24657C {
     void *unk4BD0;
 };
 #pragma cplusplus reset
-extern void Picture_SetAutoPos(void *, s32);
 
 extern s32 ListCursor_GetFirstRow(void *);
 extern void ScrollBar_SetPosition(void *, s32, s32);
@@ -111,7 +109,6 @@ extern Unk24DEB0Sub *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 
 extern void Slide_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 void *TeamPicker_GetEntry();
 extern void Pane_SetPos(void *);
 
@@ -291,7 +288,6 @@ extern void Pane_SetPos(void *);
 
 #pragma cplusplus reset
 
-extern void *Task_Start(void *, void *, int);
 
 #pragma dont_inline on
 
@@ -299,7 +295,6 @@ extern void *Task_Start(void *, void *, int);
 
 #pragma scheduling reset
 
-extern void *SurfBuilder_Create(s32);
 
 #pragma dont_inline on
 
@@ -351,7 +346,6 @@ extern "C" void Pane_SetRect(void *, void *);
 
 #pragma use_lmw_stmw on
 
-extern void Picture_Load(void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 
@@ -410,7 +404,6 @@ extern void Node3D_Init(void *);
 
 /* TeamCell_Build belongs right after TeamCell_CreateOtherIn; same reason as below. */
 #pragma cplusplus on
-extern "C" s16 *Layout_GetPlace(s32, s32);
 /* CpuSub_PickPinchRunners belongs right before CpuSub_PickPinchRunner; same reason as below. */
 
 #pragma dont_inline off
@@ -644,7 +637,6 @@ extern "C" void LineupMenu_Build(void *);
 extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void Screen_AddHelpLabel(void *, s32, s32, s32);
 extern "C" s32 BullpenStage_IsReady(void *);
-extern "C" void *Engine_GetSound(void);
 class V246FEC {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -734,7 +726,6 @@ extern "C" void BullpenMenu_Release(u8 *self) {
 
 extern "C" void MenuScreen_Refresh(void *);
 extern "C" s32 SuccessMatch_GetOccasion(void);
-extern "C" void Sound_PlayMusic(void *, s32, s32);
 extern "C" void LineupMenu_Update(void *);
 extern "C" void BullpenMenu_UpdateTopButtons(void *);
 extern "C" void BullpenMenu_UpdateRelieverList(void *);
@@ -840,11 +831,8 @@ public:
 extern "C" void MatchSub_UndoBullpenAndSubs(void);
 
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void MenuScreen_Refresh(void *);
 extern "C" s32 SuccessMatch_GetOccasion(void);
-extern "C" void Sound_PlayMusic(void *, s32, s32);
 extern "C" void LineupMenu_Update(void *);
 extern "C" void BullpenMenu_UpdateTopButtons(void *);
 extern "C" void BullpenMenu_UpdateRelieverList(void *);
@@ -872,8 +860,6 @@ extern "C" void BullpenMenu_HideSheet(Unk248778 *arg0) {
 
 #pragma cplusplus reset
 #pragma opt_propagation off
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 s32 ListCursor_GetIndex(void *);
 void BullpenMenu_FillStatsPanel(u8 *arg0);
 void BullpenMenu_UpdateDirtyFlag(void *arg0);
@@ -1634,7 +1620,6 @@ extern "C" void BullpenMenu_BuildTopButtons(u8 *self) {
     ListCursor_InitLine(self + 0x3240, 6, 1, 0);
 }
 extern "C" {
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void *PitchChart_CreateIn(void *, void *);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void PitchChart_SetPos(void *, f32, f32);
@@ -1643,20 +1628,9 @@ extern "C" void *Text_GetLanguage(void);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-s16 *Layout_GetPlace(s32, s32);
-void Picture_SetAutoPos(void *, s32);
-void Picture_SetData(void *, void *);
 }
 extern "C" {
 void *Screen_CreatePanel(void *, s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void *SurfBuilder_Create(s32);
-s16 *Layout_GetArea(s32, s32);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 void Pane_SetRect(void *, void *);
 void *PlayerPlate_New(void *, s32);
@@ -1669,9 +1643,6 @@ void ListCursor_SetVisibleRows(void *, s32);
 void ListCursor_SetVerticalMode(void *, s32);
 void ListCursor_SetHorizontalMode(void *, s32);
 void ListCursor_SetScrollByLine(void *, s32);
-void Picture_Load(void *, s32, s32);
-void Picture_SetData(void *, void *);
-s16 *Layout_GetPlace(s32, s32);
 }
 struct Panel_248E28 {
     virtual void vf08(); virtual void vf0C(); virtual void show(s32); virtual void vf14();
@@ -1751,7 +1722,6 @@ extern "C" void BullpenMenu_BuildRelieverList(void *arg0) {
     ListCursor_SetScrollByLine(self->listCursor, 1);
 }
 extern "C" {
-void SurfBuilder_AddGroup(void *, s32, s32);
 void *GameRoot_GetFrontLayer(void);
 void BullpenStage_Build(void *, void *, void *);
 void BullpenMenu_BuildStatsPanel(u8 *, void *);
@@ -1872,7 +1842,6 @@ extern "C" void PlayerPlate_SetMarkVisible(void *, s32);
 extern "C" s32 WarmUpGauge_SetValue(...);
 extern "C" s32 FormIcon_SetForm(...);
 extern "C" s32 Match_GetPlayerForm(void *, u8);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 }
 class V249A90 {
 public:
@@ -1999,7 +1968,6 @@ extern "C" void GradeIcon_ShowPlayerValue(void *, void *, s32);
 extern "C" s32 Player_GetPitchingForm(void *);
 extern "C" s32 PitchingForm_GetKind(u16);
 extern "C" s8 Player_GetThrowingHand(void *);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void PitchChart_SetPlayer(void *, void *);
 #pragma opt_lifetimes off
 /* Updates the bullpen pitcher stats panel with the currently highlighted pitcher's abilities. */
@@ -2204,7 +2172,6 @@ s32 groupTitles_248E28[8] = {
 extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_RunState(void);
-extern "C" void UpdateTask_TryCast(void);
 void *lbl_1_data_64378[60] = {
     0, 0, (void *)BullpenMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)BullpenMenu_Release, (void *)BullpenMenu_Init, (void *)Screen_AreFilesReady,

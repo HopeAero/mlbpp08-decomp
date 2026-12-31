@@ -1,5 +1,7 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 extern void *MiiTeams_GetBuilder(void);
 extern void *MiiTeams_GetMiiSource(void *, s32, s32);
 extern void *MiiTeams_GetMii(void *, s32, s32);
@@ -25,7 +27,6 @@ static inline u8 DD6A8_LimitByte(u8 value, u8 max)
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
-extern void Memory_DeleteArray(void *);
 extern void *memset(void *, int, u32);
 static inline void E592C_Free(void **slot) {
     if (*slot != 0) {
@@ -33,8 +34,6 @@ static inline void E592C_Free(void **slot) {
     }
     *slot = 0;
 }
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 extern const f32 lbl_1_rodata_E384;
 static const f32 lbl_1_rodata_E3E8 = 12000.0f;
 static const f32 lbl_1_rodata_E3EC = 0.9f;

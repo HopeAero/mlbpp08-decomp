@@ -1,5 +1,10 @@
 /* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #include "unk8003E330.h"
@@ -71,7 +76,6 @@ s32 Season_GetYearIndex(void);
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
 static inline void fn_1_5D454C_set(fn_1_1B812C_vec *dst, fn_1_1B812C_vec *src) { *dst = *src; }
-extern void Memory_Delete(void *);
 
 static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
     return (a > b) ? b : a;
@@ -115,7 +119,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern void *Memory_New(s32);
 
 typedef struct { s32 a, b, c; } Unk5DD540_vec;
 
@@ -170,7 +173,6 @@ extern const s32 lbl_1_rodata_3D15C; /* 150 */
 extern const s32 lbl_1_rodata_3D160; /* 100 */
 extern const s32 lbl_1_rodata_3D164; /* 100 */
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -192,8 +194,6 @@ extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -917,8 +917,6 @@ void SeasonScreen_Refresh(void *);
 #pragma cplusplus on
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void *Season_GetSkipTarget(void);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1183,8 +1181,6 @@ void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 s32 Input_IsPressed(s32, s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 }
 
 extern "C" void CalendarMenu_SetStep(Obj5DECAC *arg0, Obj5DECAC_PMF arg1);
@@ -1298,8 +1294,6 @@ s32 CalendarList_GetChosenDay(void *);
 void CalendarMenu_SetSkipQuestion(void *, s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 }
 
 /* Handles the buttons of the calendar while it shows the list of matches. */
@@ -1474,7 +1468,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_1519C4[3] = { 0, (void *)0xffffffff, (void *)CalendarMenu_UpdateMonthView };
 void *lbl_1_data_1519D0[3] = { 0, (void *)0xffffffff, (void *)CalendarMenu_UpdateListView };
 void *lbl_1_data_1519DC[3] = { 0, (void *)0xffffffff, (void *)CalendarMenu_UpdateMonthView };

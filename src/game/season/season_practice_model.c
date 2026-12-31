@@ -1,5 +1,9 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "unk8003E330.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -32,7 +36,6 @@ static inline s32 chunk6A28F4_eq(Chunk6A28F4 *a, u32 ia, Chunk6A28F4 *b, u32 ib)
     }
     return 0;
 }
-extern void Memory_Delete(void *);
 extern u32 Season_GetToday(void);
 extern void *Season_GetCalendar(void);
 extern s32 Season_IsInPeriod(void *, s32, u32);
@@ -70,8 +73,6 @@ public:
     u8 pad0[0x38];
     int state;
 };
-extern "C" void *Memory_New(s32);
-extern "C" void Task_Start(void *, void *, s32);
 typedef void (Obj6A0A98::*Obj6A0A98Fn)();
 extern void *lbl_1_data_15FF40[];
 #pragma cplusplus reset
@@ -90,9 +91,6 @@ extern void Uniform_BuildForUserTeam(void);
 extern s32 Look_GetCatcherGear(void *);
 extern void Model_SetGloveShape(void *, s32);
 extern void *lbl_1_data_15FFA0[];
-extern void *Memory_New(s32);
-extern void UpdateTask_Create(void *);
-extern void Task_Start(void *, void *, s32);
 #pragma cplusplus on
 class V6A0108 {
 public:
@@ -507,7 +505,6 @@ void PracticeBallHolder_SetBall(u32 *arg0, u32 arg1) {
     *arg0 = arg1;
 }
 
-extern void UpdateTask_Destroy(void*, int);
 extern void UniformPainter_Destroy(void *, int);
 /* Cleans up the practice uniform painter and its controller. */
 void *SeasonPracticeUniform_Destroy(void *arg0, s32 arg1) {
@@ -660,12 +657,7 @@ extern void fn_1_11457C(void);
 extern void SeasonMatch_RefreshTeamCards(void);
 extern void fn_1_60AAE4(void);
 extern void fn_1_DD6A4(void);
-extern void Node_QueryType(void);
 extern void Node_Update(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_15FE38[16] = {
     0, 0, (void *)SeasonRegularMatch_Destroy, (void *)SeasonMatch_ShowsMilestones,
     (void *)SeasonMatch_PrepareRegularSeasonGame, (void *)SeasonMatch_IsOwnClub, (void *)SeasonMatch_GetKind,

@@ -1,5 +1,9 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
@@ -41,7 +45,6 @@ static inline void advance115034(S115034 *p) {
 extern void* WindowBox_Destroy(void*, int);
 extern void *WindowBox_Create();
 extern void WindowBox_SetScale(void *, f32, f32);
-extern void Screen_AttachNode(void *, s32);
 
 struct Rod12_109F { u32 a, b, c; };
 typedef struct { s32 a, b, c; } V3_11AA64;
@@ -133,7 +136,6 @@ static inline void S115E10_call(S115E10 *p) {
 }
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 #pragma cplusplus on
 class VObj10AB54 {
 public:
@@ -189,7 +191,6 @@ public:
 };
 #pragma cplusplus reset
 extern void Vec4_Set(void *, f32, f32, f32, f32);
-extern void *Memory_NewInHeap(s32, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -485,7 +486,6 @@ static inline u8 *Unk107CD4_Skip4(u8 *x) { return x + 4; }
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus on
 
@@ -495,7 +495,6 @@ extern "C" void Memory_Delete(void *);
 #pragma opt_common_subs off
 extern "C" void *WindowBox_New(void *, s32);
 extern "C" void Panel_PlacePieces(void *);
-extern "C" void *Memory_NewInHeap(s32, s32);
 
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
@@ -608,7 +607,7 @@ extern "C" void *WindowBox_New(void *arg0, s32 arg1) {
             return 0;
         }
         if (arg0 != 0) {
-            Screen_AttachNode(p, (s32)arg0);
+            Screen_AttachNode(p, (void *)arg0);
         }
     }
     return p;
@@ -625,7 +624,6 @@ struct StepData_10A198 {
 };
 extern "C" {
 s32 Panel_Init(Box_10A198 *);
-void Node_SetVisible(Box_10A198 *, s32);
 u8 WindowBox_IsWaitingOpen(u8 *);
 u8 WindowBox_IsWaitingClose(u8 *);
 s32 WindowBox_StepOpening(Box_10A198 *);
@@ -892,13 +890,9 @@ extern void Window_SetSize(void);
 extern void WindowBox_SetInnerHeight(void);
 extern void WindowBox_SetInnerWidth(void);
 extern void WindowBox_SetInnerSize(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
-extern void Picture_TryCast(void);
 extern void Picture_GetLocalRect(void);
-extern void Picture_Draw(void);
 void *lbl_1_data_19DF0[24] = {
     0, (void *)0xffffffff, (void *)WindowBox_IsWaitingOpen, 0, (void *)0xffffffff, (void *)WindowBox_StepOpening, 0,
     (void *)0xffffffff, (void *)WindowBox_IsWaitingClose, 0, (void *)0xffffffff, (void *)WindowBox_StepClosing, 0,

@@ -1,5 +1,14 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct V9183CObj {
@@ -22,7 +31,6 @@ struct V9183CObj {
 };
 #pragma cplusplus reset
 typedef struct { void **vtbl; u8 pad[0xFC]; } S994D8Slot;
-extern void Node_SetAlpha(void *, f32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -49,8 +57,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 typedef struct {
     u8 pad0[0x2960];
     s32 tab;
@@ -60,8 +66,6 @@ typedef struct {
     u8 slide[4];
 } S994D8;
 extern void *FileData_LoadPalette(s32, u32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
 #pragma cplusplus on
 struct VObjB8094Cls {
     virtual void vf08();
@@ -84,7 +88,6 @@ extern u8 *Match_GetSide(void *);
 extern s32 ListCursor_GetIndex(void *);
 extern void Defense_ResetCustomFormations(void *);
 extern u8 *gGameState;
-extern void* Task_Start(void*, void*, s32);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -112,16 +115,10 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Picture_Load(void *, s32, s32);
-extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 void ScreenBase_UpdateDone(void *);
-extern void Memory_Delete(void *);
 extern void PositionBadge_SetPosition(void *, void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern u8 *gMatch;
-extern void *Memory_New(u32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void SlideGroup_Reset(void *);
 extern void SlideGroup_Add(void *, void *);
@@ -174,19 +171,11 @@ extern "C" unsigned int Node_IsVisible(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void *NumberText_Create(void *, s32, s32);
 extern void Node_SetColor(void *, void *);
 
 #pragma cplusplus on
 extern "C" void *FileData_LoadPalette(s32, u32);
-extern "C" void Picture_SetAutoPos(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 
 #pragma cplusplus reset
 
@@ -239,11 +228,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
-#pragma cplusplus reset
-
 #pragma fp_contract off
 #pragma opt_common_subs off
 
@@ -272,7 +256,6 @@ extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus off
 #pragma function_align 4
-void SurfBuilder_AddFromFile(void *, s32, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -296,9 +279,6 @@ extern "C" {
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
-
-extern void *SurfBuilder_Create(s32);
-extern void Picture_SetData(void *, void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -1729,14 +1709,14 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
     Screen_AddHelpButtonPicture(self, 4, 0);
     Screen_AddHelpLabel(self, 5, 0xF2C, 0x400085C0);
 
-    Screen_AttachNode(&self->tabGroup, (s32)Screen_GetLayer(self, 10));
+    Screen_AttachNode(&self->tabGroup, (void *)Screen_GetLayer(self, 10));
     Pane_SetRoot(&self->tabGroup, 0);
     for (s32 i = 0; i < 3; i++) {
         self->tabImages[i] = (Widget974AC *)SurfBuilder_Create(0x40);
         for (s32 j = 0; *(const s32 *)&tabText974AC[i][j] != 0; j++) {
             SurfBuilder_AddFromFile(self->tabImages[i], 0xF2C, tabText974AC[i][j]);
         }
-        Screen_AttachNode(&self->tabSprite[i], (s32)&self->tabGroup);
+        Screen_AttachNode(&self->tabSprite[i], (void *)&self->tabGroup);
         Pane_SetRoot(&self->tabSprite[i], 0);
         Picture_SetData(&self->tabSprite[i], SurfBuilder_Build(self->tabImages[i], 1));
         self->tabSprite[i].vf10(0);
@@ -1748,13 +1728,13 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
             SurfBuilder_AddGroup(self->buttonImages[i][j], 0xF2C, buttonTex974AC[j]);
             s32 tab = TAB_OUTFIELD;
             if (i == 0) tab = TAB_INFIELD;
-            Screen_AttachNode(&self->button[i][j], (s32)&self->tabSprite[tab]);
+            Screen_AttachNode(&self->button[i][j], (void *)&self->tabSprite[tab]);
             Pane_SetRoot(&self->button[i][j], 0);
             Picture_SetData(&self->button[i][j], SurfBuilder_Build(self->buttonImages[i][j], 1));
         }
     }
 
-    Screen_AttachNode(&self->fieldGroup, (s32)Screen_GetLayer(self, 9));
+    Screen_AttachNode(&self->fieldGroup, (void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(&self->fieldGroup, 0);
     self->card = (Widget974AC *)Screen_CreatePanel(&self->fieldGroup, 0);
     Pane_SetRoot(self->card, 0);
@@ -1764,13 +1744,13 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
     SurfBuilder_AddGroup(self->fieldImages, 0xF2C, 0x400041A8);
     SurfBuilder_AddGroup(self->fieldImages, 0xF2C, 0x40004988);
     SurfBuilder_AddGroup(self->fieldImages, 0xF2C, 0x40004FE4);
-    Screen_AttachNode(&self->field, (s32)&self->fieldGroup);
+    Screen_AttachNode(&self->field, (void *)&self->fieldGroup);
     Pane_SetRoot(&self->field, 0);
     Picture_SetData(&self->field, SurfBuilder_Build(self->fieldImages, 1));
     for (s32 i = 0; i < 4; i++) {
         self->hintImages[i] = (Widget974AC *)SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(self->hintImages[i], 0xF2C, hintTex974AC[i]);
-        Screen_AttachNode(&self->hint[i], (s32)&self->fieldGroup);
+        Screen_AttachNode(&self->hint[i], (void *)&self->fieldGroup);
         Pane_SetRoot(&self->hint[i], 0);
         Picture_SetData(&self->hint[i], SurfBuilder_Build(self->hintImages[i], 1));
         self->hint[i].vf10(0);
@@ -1781,7 +1761,7 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
         for (s32 j = 0; *(const s32 *)&spotTex974AC[i][j] != 0; j++) {
             SurfBuilder_AddFromFile(self->spotImages[i], 0xF2C, spotTex974AC[i][j]);
         }
-        Screen_AttachNode(&self->spot[i], (s32)&self->fieldGroup);
+        Screen_AttachNode(&self->spot[i], (void *)&self->fieldGroup);
         Pane_SetRoot(&self->spot[i], 0);
         Picture_SetData(&self->spot[i], SurfBuilder_Build(self->spotImages[i], 1));
         self->spot[i].vf10(0);
@@ -1796,12 +1776,12 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
     self->stepX = (f32)pos[0] - self->originX;
     pos = Layout_GetPlace(0xF2C, 0x4000028C);
     self->stepY = (f32)pos[1] - self->originY;
-    Screen_AttachNode(&self->markGroup, (s32)&self->fieldGroup);
+    Screen_AttachNode(&self->markGroup, (void *)&self->fieldGroup);
     Pane_SetRoot(&self->markGroup, 0);
     for (s32 i = 0; i < 7; i++) {
-        Screen_AttachNode(&self->mark[i], (s32)&self->markGroup);
+        Screen_AttachNode(&self->mark[i], (void *)&self->markGroup);
         Pane_SetRoot(&self->mark[i], 0);
-        Screen_AttachNode(&self->markSprite[i], (s32)&self->mark[i]);
+        Screen_AttachNode(&self->markSprite[i], (void *)&self->mark[i]);
         Pane_SetRoot(&self->markSprite[i], 0);
         Picture_Load(&self->markSprite[i], 0xF2C, 0x40008430);
         Pane_SetPosXY(&self->mark[i], self->originX + self->stepX * (f32)ListCursor_GetColumn(&self->cursor[i]),
@@ -1812,16 +1792,16 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
     self->arrowTex[1] = (s32)FileData_LoadPalette(0xF2C, 0x40045BC0);
     self->arrowCount = 1;
     self->arrowIds = self->arrowTex;
-    Screen_AttachNode(&self->arrowGroup, (s32)&self->fieldGroup);
+    Screen_AttachNode(&self->arrowGroup, (void *)&self->fieldGroup);
     Pane_SetRoot(&self->arrowGroup, 0);
     self->arrowGroup.vf10(0);
-    Screen_AttachNode(&self->arrow, (s32)&self->arrowGroup);
+    Screen_AttachNode(&self->arrow, (void *)&self->arrowGroup);
     Pane_SetRoot(&self->arrow, 0);
     Picture_Load(&self->arrow, 0xF2C, 0x4000849C);
     Picture_SetPalettes(&self->arrow, &self->arrowCount);
 
     for (s32 i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->plate[i], (s32)&self->fieldGroup);
+        Screen_AttachNode(&self->plate[i], (void *)&self->fieldGroup);
         Pane_SetRoot(&self->plate[i], 0);
         if (self->online == 0 || i == 0) {
             self->plate[i].name = (Widget974AC *)PlayerPlate_New(&self->plate[i], 1);
@@ -1836,7 +1816,7 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
         } else {
             s16 *pos = Layout_GetPlace(0xF2C, 0x40000278);
             self->plate[i].back = (Widget974AC *)TeamCell_CreateForMatch(&self->plate[i], FormationMenu_GetTeamId(self), (s32)fn_1_9A84C(self), 0, (f32)pos[0], (f32)pos[1]);
-            Screen_AttachNode(&self->plate[i].frame, (s32)&self->plate[i]);
+            Screen_AttachNode(&self->plate[i].frame, (void *)&self->plate[i]);
             Pane_SetRoot(&self->plate[i].frame, 0);
             Picture_Load(&self->plate[i].frame, 0xF2C, 0x400036EC);
         }
@@ -1847,7 +1827,7 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
         } else {
             SurfBuilder_AddGroup(self->plate[i].images, 0xF2C, 0x40003644);
         }
-        Screen_AttachNode(&self->plate[i].stats, (s32)&self->plate[i]);
+        Screen_AttachNode(&self->plate[i].stats, (void *)&self->plate[i]);
         Pane_SetRoot(&self->plate[i].stats, 0);
         Picture_SetData(&self->plate[i].stats, SurfBuilder_Build(self->plate[i].images, 1));
         SetPos9976C(&self->plate[i].stats, platePos974AC[i])
@@ -1864,12 +1844,12 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
         }
     }
 
-    Screen_AttachNode(&self->notice, (s32)&self->fieldGroup);
+    Screen_AttachNode(&self->notice, (void *)&self->fieldGroup);
     Pane_SetRoot(&self->notice, 0);
     Picture_SetAutoPos(&self->notice, 0);
     SetPos9976C(&self->notice, 0x40000280)
     self->notice.vf10(0);
-    Screen_AttachNode(&self->noticeB, (s32)&self->fieldGroup);
+    Screen_AttachNode(&self->noticeB, (void *)&self->fieldGroup);
     Pane_SetRoot(&self->noticeB, 0);
     Picture_SetAutoPos(&self->noticeB, 0);
     SetPos9976C(&self->noticeB, 0x40000284)
@@ -1905,7 +1885,7 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
         void *player = Match_GetRowPlayerRecord(lineup, lineup[5]);
         u8 spot = Match_GetRowPosition(lineup, lineup[5]);
         s32 skill = Match_GetRowForm(lineup, lineup[5]);
-        Screen_AttachNode(&self->batter, (s32)&self->markGroup);
+        Screen_AttachNode(&self->batter, (void *)&self->markGroup);
         Pane_SetRoot(&self->batter, 0);
         Picture_Load(&self->batter, 0xF2C, batterTex974AC[gMatch[0x18]]);
         self->plate[1].name->vf44(player);
@@ -2428,7 +2408,7 @@ void FormationMenu_SortMen(u8 *self) {
         }
     }
     for (i = 0; i < 7; i++) {
-        Screen_AttachNode(self + 0x41E0 + order.v[i] * 0xE0, (s32)(self + 0x4100));
+        Screen_AttachNode(self + 0x41E0 + order.v[i] * 0xE0, (void *)(self + 0x4100));
     }
 }
 #pragma use_lmw_stmw reset
@@ -2536,7 +2516,6 @@ extern "C" void FormationMenu_UpdateMark(u8 *arg0) {
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 s32 ListCursor_GetIndex(void *);
-void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 class V9BFB4 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); };
 static inline void V10_9BFB4(void *o, int a) { ((V9BFB4 *)o)->v10(a); }
@@ -2845,7 +2824,6 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_A618[58] = {
     0, 0, (void *)FormationMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)FormationMenu_LoadFiles,

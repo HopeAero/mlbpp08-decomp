@@ -1,5 +1,12 @@
 /* Functions from 0x00515A6C to 0x0051891C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Obj516AAC { virtual ~Obj516AAC(); };
@@ -25,8 +32,6 @@ extern "C" void ListCursor_MoveRight(void *);
 extern "C" s32 Node_IsVisible(void *);
 extern "C" void SeasonOwnPartPanel_LoadOptions(void *);
 #pragma cplusplus reset
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 s32 Text_GetSeasonText(s32);
 void HelpBox_SetText(void *, s32);
@@ -49,19 +54,14 @@ struct fn_1_515A6C_cls {
     virtual void vf1C(void *a);
 };
 #pragma cplusplus reset
-extern void UpdateTask_Destroy(void *, int);
-extern void UpdateTask_Create(void *);
 extern void ListCursor_Create(void *);
 extern void ListCursor_Destroy(void *, s32);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 extern void *QuickTurnMenu_Create(void *);
 extern void *memset(void *, int, unsigned long);
 typedef struct { s32 a, b, c; } Unk1443E8;
 extern void *lbl_1_data_1443E8[];
 extern void *lbl_1_data_144400[];
 extern void QuickTurnMenu_CopyStep(void *, Unk1443E8 *);
-extern void Memory_Delete(void *);
 s32 CursorFrame_IsBlinking(void *);
 s32 SeasonOwnPartPanel_IsReleased(void *);
 s32 SeasonOwnPartPanel_HasMoved(void *);
@@ -291,15 +291,11 @@ extern "C" void QuickTurnMenu_SetButtonFocus(void* arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void HelpBox_SetLines(void *, s32);
 extern "C" void *HelpBox_New(void *, s32, s32);
-extern "C" void *SurfBuilder_Build();
-extern "C" void Picture_SetData();
-extern "C" void SurfBuilder_AddFromFile();
-extern "C" void *SurfBuilder_Create();
 extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 extern "C" void Math_ClearVec4(f32 *);
 class V5161F0 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void set(f32 x, f32 y); };
 struct Q5161F0 { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern "C" { void *Screen_CreatePanel(void *, s32); void *Picture_AddFromFile(void *, s32, u32, s32); void *Picture_AddEmpty(void *); void *SeasonOwnPartPanel_New(void *, void *); void *CursorFrame_New(void *, s32); void SurfBuilder_Clear(void *); }
+extern "C" { void *Screen_CreatePanel(void *, s32); void *Picture_AddFromFile(void *, s32, u32, s32); void *Picture_AddEmpty(void *); void *SeasonOwnPartPanel_New(void *, void *); void *CursorFrame_New(void *, s32);  }
 u32 lbl_1_data_1443B0[4] = {0x40077508, 0x40077550, 0x40077598, 0x400005D8};
 u32 lbl_1_data_1443C0[1] = {0x40000644};
 u32 lbl_1_data_1443C4[3] = {0x4004A35C, 0x4004A3A4, 0x4004A3EC};
@@ -360,8 +356,6 @@ extern "C" void QuickTurnMenu_Build(void *self, void **arg1) {
 #pragma dont_inline on
 #pragma cplusplus on
 
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 void *lbl_1_data_1443E8[6] = {
     0, (void *)0xffffffff, (void *)QuickTurnMenu_UpdateButtons, 0, (void *)0xffffffff, (void *)QuickTurnMenu_UpdateOptions
 };

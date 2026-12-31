@@ -1,12 +1,11 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 
-extern void *Memory_NewInHeap(s32, s32);
-extern void UpdateTask_Create(void *);
 extern s32 FileData_LoadPalette(s32, s32);
 extern void *ButtonIcon_GetKindData(u32);
 struct L5D0D0_Node;
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class V5FEB0 {
 public:
@@ -148,7 +147,6 @@ static inline void SetFrame_5A84C(u8 *arg0, s32 arg1) {
 
 #pragma optimize_for_size on
 
-extern void UpdateTask_Destroy(void *, s32);
 #pragma cplusplus on
 #pragma scheduling on
 #pragma use_lmw_stmw on
@@ -772,7 +770,6 @@ void SavePort_StepWork(Machine_628B4 *, s32);
 void SaveStepsJob_Drop(L617C8_Obj *);
 s32 SaveWindow_IsClosed(void *);
 void *WindowCloseJob_Create(void *);
-void *Memory_NewInHeap(s32, s32);
 void SaveBlock_ResetForRetry(V5FEB0 *);
 void Exit_Request(s32);
 void SavePort_StepWait(Machine_628B4 *, s32);
@@ -1026,8 +1023,6 @@ extern "C" void SavePort_StepWork(Machine_628B4 *self, s32 step) {
 void SavePort_LeaveWork(void) {
 }
 
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 
 void *lbl_1_data_6B68[3] = { 0, (void *)-1, (void *)SavePort_StepWait };   // size 16 but this is 12
 void * lbl_1_data_6B78[26] = {

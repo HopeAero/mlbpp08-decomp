@@ -1,5 +1,9 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef void (*MenuCallback)(void);
@@ -36,13 +40,8 @@ extern u32 *FileData_GetAddress(s32, s32);
 void Pane_Draw(void *);
 #pragma cplusplus on
 extern "C" void Pane_Draw(void *);
-extern "C" int Memory_NewInHeap(s32, s32);
-extern "C" void Screen_AttachNode(void *, void *);
-
 
 #pragma cplusplus reset
-
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -60,23 +59,15 @@ extern void Memory_Delete(void*);
 
 #pragma opt_propagation off
 
-#pragma cplusplus on
-extern "C" void Node_SetAlpha(void *, f32);
-
-#pragma cplusplus reset
-
 #pragma opt_propagation reset
 
-extern void Node_SetAlpha(void *, f32);
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void *Memory_New(s32 arg0);
 void *AbilityPlate_Create(void *);
-int Memory_NewInHeap(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -115,7 +106,6 @@ int Memory_NewInHeap(s32, s32);
 
 #pragma use_lmw_stmw on
 
-extern "C" void Picture_SetData(void *, void *);
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -157,8 +147,6 @@ extern "C" void Picture_SetData(void *, void *);
 
 #pragma dont_inline reset
 
-extern void Picture_Destroy(void *, s32);
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -166,8 +154,6 @@ extern void Picture_Destroy(void *, s32);
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-void Picture_Create(void *);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 
@@ -195,8 +181,6 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern void Picture_SetData(void *, void *);
 
 #pragma peephole off
 
@@ -334,9 +318,7 @@ static s32 t232_A50[6] = { 0x4009D020, 0x4009CBE0, 0x4009CBE0, 0x4009CE00, 0x400
 static s32 t232_A68[2] = { 0x4009C9C0, 0x4009D240 };
 /* Writes an ability on its plate, with the colour of its level. */
 extern "C" void AbilityPlate_Show(void *self, s32 id, s32 rank, u32 framed, u32 marked) {
-    void Picture_Load(void *, s32, s32);
     void Picture_SetPalettes(void *, void *);
-    void Picture_SetAutoPos(void *, s32);
     typedef struct { s32 count; void **list; } Anims;
     typedef struct {
         u8 a[0xDC]; s32 id; s32 rank; u8 b[0xC]; u8 back[0xE0]; u8 front[0xE0]; u8 frame[0x100]; u8 label[0x100];
@@ -467,15 +449,11 @@ void fn_1_233064(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma cplusplus on
 extern "C" void Screen_AttachNodeAt(void);
 extern "C" void *StadiumPicture_Destroy(void *arg0, s32 arg1);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 
 /* Makes the pictures that a layout table tells, each at its place and depth. */
 extern "C" s32 Layout_CreatePictures(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void Picture_SetAutoPos(void *, s32);
     void Picture_SetPalettes(void *, void *);
     LayoutRow23306C *row = (LayoutRow23306C *)arg2;
     VObj23306C **out = (VObj23306C **)arg0;
@@ -748,7 +726,6 @@ extern void Surf_SetQuadRect(void *, u32, s16, s16, s16, s16);
 
 #pragma cplusplus on
 extern "C" u8 *Surf_Create(s32, void *, s32, void *, s32);
-extern "C" void Picture_SetAutoPos(void *, s32);
 /* Makes the picture of a ballpark for a menu. */
 extern "C" void *StadiumPicture_New(void *arg0) {
     u8 *obj = (u8 *)Memory_NewInHeap(0x200, 1);
@@ -873,8 +850,6 @@ void Announcer_Destroy(void) {
 }
 
 #pragma dont_inline reset
-
-extern void Node_SetAlpha(void *, f32);
 
 void* Announcer_Get(void);
 extern void* gAnnouncer[];

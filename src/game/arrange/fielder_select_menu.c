@@ -1,5 +1,12 @@
 /* Functions from 0x0002E088 to 0x000328C0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 s32 TeamCounts_GetAll(void *);
 s32 TeamCounts_GetMinors(void *);
 s32 TeamCounts_GetAllFielders(void *);
@@ -52,7 +59,6 @@ extern void *lbl_1_data_3028[];
 extern void TeamListsMenu_Create(void *);
 extern void ListCursor_Create(void *);
 extern void StrengthTable_Create(void *);
-extern void Picture_Create(void *);
 extern void Pane_Create(void *);
 extern void Arrange_MarkIfChanged(void);
 extern void *memcpy(void *, const void *, u32);
@@ -62,7 +68,6 @@ extern void *ArrangeRosterMenu_Create(void*);
 extern void* Player_GetUniformNumber(void*);
 extern int PlayerList_FreeBlocks(void*);
 extern void PlayerPickMenu_BuildOptions(void*);
-extern void Picture_Load(void*, s32, s32);
 extern u32 gArrangeNeedsSave[];
 int Arrange_IsChanged(void);
 void ArrangeMenu_RequestSave(void* arg0);
@@ -242,7 +247,6 @@ void LongNameFilter_Clear(void *arg0) {
 }
 
 extern void *SaveJob_Create(void *);
-extern void *Memory_NewArray(u32);
 void SaveJob_SetSection(void *arg0, s32 arg1);
 void SaveJob_SetBuffer(void *arg0, s32 arg1, s32 arg2);
 extern void *EditTeam_GetPlayer(void *);
@@ -423,8 +427,6 @@ void AbilityFilter_CopyTo(void *arg0, void *arg1) {
     memcpy(arg1, arg0, 4);
 }
 
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 void *ArrangeSave_Create(void *);
 extern void* lbl_1_bss_4B38[];
 extern void *lbl_1_data_2E18[];
@@ -474,9 +476,7 @@ extern void fn_800224D4(void *, s32);
 extern void SaveJob_Release(void);
 extern s32 SearchSession_Get(void);
 extern void SearchSession_Close(void);
-extern void Memory_DeleteArray(void *);
 extern void SaveJob_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 void* ArrangeSave_Get(void);
 /* Sets the memory a save job works with. */
 void SaveJob_SetBuffer(void *arg0, s32 arg1, s32 arg2) {
@@ -1246,8 +1246,6 @@ public:
 #pragma cplusplus reset
 extern void PlayerPickMenu_StartRemoving(void *);
 extern s32 ListCursor_GetIndex(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 void Screen_SetState(void *, s32);
 s32 TeamCounts_GetMinorFielders(void *arg0);
 void ArrangeRosterMenu_KeepTeam(u8 *);
@@ -1571,7 +1569,6 @@ void Scene_CutHistory(void *, s32);
 void TeamListsMenu_Init(void *);
 void StrengthTable_Destroy(void *, s32);
 void Pane_Destroy(void *, s32);
-void Picture_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void ListCursor_Destroy(void *, s32);
 void TeamListsMenu_Destroy(void *, s32);
@@ -1752,8 +1749,6 @@ extern "C" void ListCursor_MoveLeft(void *);
 extern "C" void ListCursor_MoveRight(void *);
 extern "C" void ArrangeMenu_SwapView(void *);
 extern "C" void Screen_SetState(void *, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 /* Reads the buttons of the Arrange menu. */
 extern "C" void ArrangeMenu_UpdateOptions(void *arg0) {
     Obj30888 *obj = (Obj30888 *)arg0;
@@ -1967,9 +1962,7 @@ extern "C" void ArrangeMenu_DrawCursor(void *arg0) {
 #pragma use_lmw_stmw on
 struct O30FC0 { u8 x[0x100]; };
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" s32 Pane_GetPos(void *);
 extern "C" void Pane_SetPos(void *, s32);
 extern "C" s32 Team_IsAllStar(u8);
@@ -3114,8 +3107,6 @@ void * lbl_1_bss_4B38[2];
 u32 lbl_1_bss_4B30[2];
 u32 gArrangeNeedsSave[2];
 
-extern void UpdateTask_TryCast();
-extern void UpdateTask_OnMessage();
 extern void SaveJob_Update();
 extern void SaveJob_StartWrite();
 extern void SaveJob_Read();

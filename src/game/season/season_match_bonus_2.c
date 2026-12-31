@@ -1,5 +1,8 @@
 /* Functions from 0x00699E74 to 0x0069FDB8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "pair.h"
 #ifdef __cplusplus
 #else
@@ -42,7 +45,6 @@ void SeasonTeamSetupList_CursorAdvance(s32 *arg0);
 void *SeasonTeamSetupList_CursorCopy(void *arg0, void *arg1);
 void CustomLeagueMenu_AssignTeamEntry(void *, void *);
 extern void* gSeasonSetup[];
-void *Memory_New(u32);
 void *Finance_GetBonusLevelRule(s32);
 typedef struct { u8 pad0[4]; u16 pitches; u8 pad6[6]; u8 xC; u8 xD; u8 xE; u8 xF; u8 x10; u8 x11; } Field_69B1EC;
 typedef struct { u8 pad0[7]; u8 x7; u8 x8; u8 x9; u8 xA; u8 padB[6]; u8 x11; u8 x12; u8 pad13[3]; u8 x16; u8 pad17[2]; u8 x19; } Bat_69B1EC;
@@ -60,7 +62,6 @@ s32 SeasonMatchBonus_HasEventFlag(void *, s32);
 void SeasonMatchBonusMap_FindCursor(void *, void *, void *);
 s32 Finance_CalcEventBonusAmount(void *, s32);
 void Finance_SetEventBonusEarned(s32, s32);
-void Memory_Delete(void *);
 extern int Roster_CountTeamPlayers(int);
 extern int Roster_GetTeamPlayerIdAt(int, int);
 extern unsigned short *ModeData_GetDefaultContract(int);
@@ -75,7 +76,6 @@ void *SeasonTeamSetupList_Assign(void *, void *);
 void *fn_1_5FF3A0(void);
 void SeasonSetup_RestoreArrangeTeams(u8 *arg0, s32 arg1, void *arg2);
 void SeasonSetup_WriteTeamEntry(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-void Task_Start(void *, void *, s32);
 void DayAdvance_CreateLong(void *);
 void SeasonMatchBonusMap_InitEntry(void *, s32 *, s32 *);
 void *SeasonTravelDayAdvance_Init(void *);
@@ -394,8 +394,6 @@ extern void SeasonTravelDayAdvance_Setup(void);
 extern void SeasonTravelDayAdvance_Update(void);
 extern void SeasonTravelDayAdvance_Release(void);
 extern void SeasonTravelDayAdvance_Start(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 extern s32 lbl_1_rodata_421E8[4];
 extern s32 gBalanceTierThresholds[4];
 
@@ -852,7 +850,6 @@ void SeasonMatchBonusMap_InitTree(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-void Memory_Delete(void *);
 /* Releases the bonus tree entries and optionally frees storage. */
 s32 SeasonMatchBonusMap_DestroyTree(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -863,7 +860,6 @@ s32 SeasonMatchBonusMap_DestroyTree(s32 arg0, int arg1) {
 }
 
 int SeasonMatchBonusMap_KeyLess(void *, void *, void *);
-void *Memory_NewInHeap(s32, s32);
 void *SeasonMatchBonusMap_InitNode(void *, s32 *, s32 *, s32, void *, void *, void *);
 void SeasonMatchBonusMap_RecolorAfterInsert(D8008_Tree *tree, D8008_Node *node);
 void SeasonMatchBonusMap_RebalanceAfterInsert(D8008_Tree *tree, D8008_Node *node);

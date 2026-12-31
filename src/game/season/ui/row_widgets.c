@@ -1,5 +1,8 @@
 /* Functions from 0x00594060 to 0x00595D08 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern void SeasonLayout_GetPicturePosition();
@@ -8,7 +11,6 @@ void *CellBoxList_DestroyBase(void *, int);
 s32 *CellBoxList_GetAt(void *, u32);
 int CellBoxList_GetCount(int *);
 void CellBoxListIter_Init(void *, s32, s32);
-int Memory_Delete(void *);
 extern void CellStrip_PlaceNumber();
 void CellBox_GetImage(u8 *arg0);
 extern void CellStrip_Flush(void *);
@@ -23,8 +25,6 @@ extern void *NumberTextHolder_Access(void *);
 extern void *NumberText_Create(void *, s32, s32);
 extern void RankNumber_SetRank(void *, s32);
 extern void NumberText_SetAlign(void *, s32);
-extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
 extern void *lbl_1_data_14CDC0[];
 extern s32 Standings_GetRowPlace(void *);
 extern void *StandingsRow_GetTeam(void *);
@@ -635,7 +635,6 @@ extern "C" int CellBoxList_Clear(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void *Memory_NewInHeap(s32, s32);
 int CellBoxList_AddBlock(void *arg0) {
     void *node = Memory_NewInHeap(0x10c, 1);
     if (node != 0) {
@@ -1029,9 +1028,6 @@ extern "C" void SeasonAnimatedPicture_Build(void);
 extern "C" void SeasonAnimatedPicture_PlacePicture(void);
 extern "C" void SeasonAnimatedPicture_Draw(void);
 extern "C" void SeasonAnimatedPicture_IsPlaying(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

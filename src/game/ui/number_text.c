@@ -1,5 +1,8 @@
 /* Functions from 0x000E39AC to 0x000E4C78 of ovl_main. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #ifndef E64_OBJ_DEF
@@ -44,16 +47,13 @@ struct E78E4_Obj {
 };
 #pragma cplusplus reset
 extern void *TextField_GetSizeKind(void *, s32);
-extern void *Memory_New(u32);
 
 extern void NumberText_SetFloat(void *, s32, f32, s32, s32);
-extern void Memory_Delete(void *);
 
 extern void *lbl_1_data_161F0[];
 extern void Screen_Create(void *);
 extern void Screen_Destroy(void *, int);
 void MenuScreen_InitMarks(u8 *arg0);
-extern void Memory_Delete(void *);
 
 #pragma scheduling off
 
@@ -137,7 +137,6 @@ extern void Screen_AttachNode(void *, s32);
 
 #pragma function_align reset
 
-extern void Memory_Delete(void*);
 #pragma scheduling 750
 
 #pragma scheduling reset
@@ -169,7 +168,6 @@ extern void Memory_Delete(void*);
 
 #pragma cplusplus on
 extern "C" void *MenuScreen_Destroy(void *, int);
-extern "C" void Memory_Delete(void *);
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -221,7 +219,6 @@ struct T_E39AC { s32 v[4]; };
 __declspec(section ".rodata") static T_E39AC lbl_1_rodata_E470 = { { 0x40002BCC, 0x40002C38, 0x40002BCC, 0x40002F2C } };
 __declspec(section ".rodata") static T_E39AC s_E39AC_b = { { 0x40002E54, 0x40002EC0, 0x40002E54, 0x40003004 } };
 extern "C" void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
-extern "C" void Node_SetAlpha(void *, f32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Quad_SetRect(void *, void *);
 extern "C" void *KeyboardText_New(void *, s32);
@@ -311,7 +308,6 @@ typedef struct { u16 a, b; } P_E3D88;
 extern s32 KeyboardText_IsOverLimit(void *);
 extern void KeyboardText_ReplaceChars(void *, s32, s32, u16 *);
 extern void KeyboardText_Append(void *, u16 *);
-extern void *Memory_NewArray(s32);
 __declspec(section ".rodata") static P_E3D88 lbl_1_rodata_E4A8 = { 0, 0xFFFF };
 #pragma legacy_struct_alignment on
 /* Writes a letter in the text box at the cursor. */
@@ -961,7 +957,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_161F0[56] = {
     0, 0, (void *)MenuScreen_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)fn_1_230268,

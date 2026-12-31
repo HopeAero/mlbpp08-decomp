@@ -1,5 +1,12 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "FCE6CWidget.h"
 extern void *Match_GetCustomOptions(s32);
@@ -74,8 +81,6 @@ static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
 extern s32 Input_GetControllerType(s32);
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern u8 *gMatch;
 extern u8 *gGameState;
 extern void *gAtBat[];
@@ -106,7 +111,6 @@ public:
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
 void* Scene_GetManager(void);
-extern void Memory_Delete(void *);
 extern s32 Scene_AreFilesLoaded(void*);
 extern s32 Scene_AddFile(void *, u32);
 extern s32 Scene_IsFileLoaded(void *, u32);
@@ -115,7 +119,6 @@ extern u32 lbl_1_data_169358[];
 void Scene_SetFiles(void *, void *, s32);
 
 extern void *Picture_Create(void);
-extern void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, void *);
 
 #pragma dont_inline on
@@ -151,8 +154,6 @@ extern void Picture_Load(void *, s32, void *);
 
 #pragma dont_inline reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 
 static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
@@ -192,8 +193,6 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 #pragma dont_inline reset
 
-void* Engine_GetSound(void);
-void Sound_PlayEffect(void*, s32);
 
 #pragma inline_depth(0)
 
@@ -554,8 +553,6 @@ public:
 #pragma cplusplus reset
 extern s16 *Layout_GetPlace(s32 id, s32 key);
 extern void Screen_AddTitle(void *obj, s32, s32);
-extern void *SurfBuilder_Create(s32 size);
-extern void *SurfBuilder_Build(void *obj, s32);
 extern void Picture_SetData(void *obj, void *);
 extern s32 Screen_GetLayer(void *obj, s32);
 extern void Screen_AddHelpItem(void *obj, s32);
@@ -689,7 +686,6 @@ extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_E4D1C(void);
-extern void UpdateTask_TryCast(void);
 const s32 lbl_1_rodata_4D448[3] = { 3799, 2274, 0 };
 
 void *StadiumSelectMenu_Create(void *s_) {
@@ -785,7 +781,6 @@ extern "C" void *StadiumSelectMenu_Destroy(void *arg0, s32 arg1) {
     extern void SlideGroup_Destroy(void *, s32);
     extern void Picture_Destroy(void *, s32);
     extern void MenuScreen_Destroy(void *, s32);
-    extern void Memory_Delete(void *);
     u32 off;
     s32 i;
     u8 *self = (u8 *)arg0;
@@ -889,8 +884,6 @@ extern "C" void Screen_Update(void *);
 extern "C" void SlideGroup_Update(void *);
 extern "C" s32 SlideGroup_IsOver(void *);
 extern "C" void SlideGroup_StartAll(void *, s32, s32, s32, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" s32 Random_GetBelow(s32);
 extern "C" void StadiumSelectMenu_ShowStadium(void *, s32, s32);
 extern "C" s32 Input_IsRightPressed(s32);
@@ -1075,8 +1068,6 @@ extern "C" void StadiumSelectMenu_StoreStadium(u8 *arg0) {
 #pragma cplusplus on
 #pragma function_align 4
 extern "C" void Screen_Update(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void StadiumSelectMenu_ShowStadium(void *, s32, s32);
 extern "C" s32 Input_GetControllerType(s32);
 extern "C" void Picture_Load(void *, s32, void *);
@@ -1094,10 +1085,6 @@ extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void *StadiumPicture_New(s32);
 extern "C" void StadiumPicture_Show(void *, s32, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Picture_SetData(void *, void *);
 extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
 extern "C" void Picture_SetPieceArea(void *, s32, s32, s32, s32, s32, s32, s32);

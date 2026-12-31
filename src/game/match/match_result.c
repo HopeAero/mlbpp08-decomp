@@ -1,5 +1,9 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
 #include "engine/2d/pane.h"
 extern void Math_ClearVec4(void *);
 #pragma cplusplus on
@@ -41,7 +45,6 @@ struct V1B1344Obj {
 };
 #pragma cplusplus reset
 extern u32 FileData_LoadPalette(int, u32);
-extern void Picture_SetData(void *, void *);
 
 extern void Screen_SetState(void *, int);
 #pragma cplusplus on
@@ -127,8 +130,6 @@ extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void LineupMenu_Build(void *);
 
 extern void *lbl_1_data_40AE8[];
@@ -612,7 +613,6 @@ extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_F68F0(void);
-extern "C" void UpdateTask_TryCast(void);
 const u8 lbl_1_rodata_1472C[28] = {
     0, 0, 0, 30, 0, 0, 0, 36, 99, 99, 0, 0, 0, 0, 0, 45, 0, 0, 0, 36, 0, 0, 0, 75, 0, 0, 0, 0
 };

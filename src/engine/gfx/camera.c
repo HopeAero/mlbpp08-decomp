@@ -1,5 +1,7 @@
 /* Functions from 0x80054350 to 0x80055614, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 void Gfx_SetTextured(void *, s32);
 void Gfx_SetVertexFormat(void *, s32);
@@ -56,7 +58,6 @@ extern u8 gCameraTypeTag[8];
 int Node_QueryType(int, void*, int*);
 
 void PolygonList_DrawPolygons(void *);
-void *Engine_GetGraphics(void);
 void Gfx_SetVertexColor(void *, s32);
 void PolygonList_Draw(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x14) > 0) {
@@ -181,7 +182,6 @@ extern "C" void PolygonList_DrawPolygons(void *arg0) {
 #pragma cplusplus reset
 
 extern void Node_Destroy(void*, int);
-extern void Memory_Delete(void*);
 s32 Camera_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         Node_Destroy((void *)arg0, 0);

@@ -1,5 +1,12 @@
 /* Functions from 0x004542EC to 0x00459888 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 class VObj454994 {
@@ -7,9 +14,7 @@ public:
     virtual void v08(s32);
 };
 #pragma cplusplus reset
-extern void Picture_Destroy(void *, int);
 extern void SeasonScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 void *LifePhoneMenu_GetCalled(void);
 extern __declspec(section ".data") u32 lbl_1_bss_1D748;
 
@@ -27,12 +32,9 @@ void *Scene_GetManager(void);
 Unk8003E330* SeasonScreen_Create(Unk8003E330*);
 extern void* gLifeCalledContact[];
 extern u8 lbl_1_data_138BE8[240];
-extern void Picture_Create(void *);
 void Scene_SetFiles(void *, void *, s32);
 extern void Screen_SetState(void *, s32);
-extern void *Memory_New(u32);
 extern void fn_1_E4D1C(void);
-extern void Task_Start(void *, void *, s32);
 extern void fn_1_17308(void *);
 extern void LifeContactPanel_ShowCursor(void *, s32);
 extern void SeasonScreen_Refresh(void *);
@@ -132,8 +134,6 @@ void *fn_1_62B6A4();
 s32 Season_GetCalendar(void);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void LifePhoneMenu_Update(void *p);
 #pragma cplusplus on
 class Obj45457C {
@@ -243,8 +243,6 @@ void LifePhoneMenu_Update(void *p) {
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" VObj454778 *LifeContactPanel_New(void *, void *, s32);
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void LifePhoneMenu_Build(void *arg0) {
     u8 *self = (u8 *)arg0;
     f32 a[2] __attribute__((aligned(16)));
@@ -410,7 +408,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const s32 gLifePhoneFiles[4] = { 3998, 4248, 4053, 0 };
 void *lbl_1_data_138A98[60] = {
     0, 0, (void *)LifePhoneMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

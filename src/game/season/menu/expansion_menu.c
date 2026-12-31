@@ -1,5 +1,10 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
@@ -29,7 +34,6 @@ typedef struct OptionsTab {
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
 void Math_ClearVec4(void *);
-void Task_Kill(void *);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -60,14 +64,10 @@ extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
 extern void Screen_SetState(void *, int);
 extern void SeasonScreen_Create(void *);
-extern void *Task_Start(void *, void *, int);
-extern void *Memory_New(u32);
 #pragma cplusplus on
 /* Screen object that owns the widgets freed by DraftRosterSummaryMenu_Release. */
 class Obj657618 { public: virtual ~Obj657618(); virtual void vf08(s32); };
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void UniformPainter_Destroy(void *, int);
 void ListCursor_Destroy(void *, int);
 extern s32 Input_IsCancelPressed(s32);
@@ -75,7 +75,6 @@ extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern void Memory_Delete(void *);
 extern void *Window_New(void);
 extern void Pane_SetPos(void *, void *);
 void *SeasonSetup_Get(void);
@@ -649,7 +648,6 @@ struct S64BCF8 { u8 p[0x2C3C]; void *o[2]; };
 struct R64BCF8 { f32 v[4]; } __attribute__((aligned(16)));
 struct V64BCF8 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" {
-void *Engine_GetGraphics(void);
 s32 Screen_GetPixelWidth(void *);
 s32 Screen_GetPixelHeight(void *);
 void Math_SetRect(R64BCF8 *, f32, f32, f32, f32);
@@ -786,7 +784,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_3FDD0[4] = { 1.0f, 118.0f, 0.13962634f, 0.0f };
 void *lbl_1_data_157BC0[60] = {
     0, 0, (void *)ExpansionMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

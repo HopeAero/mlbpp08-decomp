@@ -1,5 +1,13 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* How well each kind of pitcher (row) does each pitching job (column). */
@@ -7,7 +15,6 @@ extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
 extern u8 *gGameState;
 extern u32 Traits_GetPitcherRole(void *);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class V24D870 {
 public:
@@ -35,18 +42,12 @@ extern void Match_RefreshFielders(void);
 extern void MatchSub_BuildBenchList(void *, s32);
 extern void FielderMenu_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void UpdateTask_Create(void *);
 extern void ModelSet_Create(void *);
-extern void Node_Init(void *);
 extern void AmbientLight_Init(void *);
 extern void DirectionalLight_Init(void *);
 extern void DirectionalLight_Destroy(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_64468[8];
-extern void *Picture_Create(void *);
-extern void Picture_Destroy();
-extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
 extern void *lbl_1_bss_E970[12];
 
 static inline u32 FindOrAdd23CAFC(void *arg0, s32 key) {
@@ -245,7 +246,6 @@ extern void MenuScreen_HideSheet(void *);
 extern void *DefenseSubMenu_Create(void*);
 extern void *lbl_1_data_64488[86];
 
-extern void *UpdateTask_Destroy(void *, s32);
 void *TeamPicker_GetEntry();
 extern void Pane_SetPos(void *);
 
@@ -788,7 +788,6 @@ typedef struct NameRef61890 { s32 file; void *name; } NameRef61890;
 
 #pragma cplusplus reset
 
-extern void *Task_Start(void *, void *, int);
 extern void *BullpenStage_Create(void *);
 extern void *ModelFiles_Get(void);
 extern void *MotionFiles_Get(void);
@@ -1111,7 +1110,6 @@ extern "C" void Screen_StartBuild(void);
 extern "C" s32 LoadingSign_IsMade(void);
 extern "C" void LoadingSign_Show(s32);
 extern "C" void *BullpenStage_New(void *);
-extern "C" void *Engine_GetSound(void);
 
 class Unk2472D4Sub {
 public:
@@ -1151,7 +1149,6 @@ public:
 extern "C" { }
 
 extern "C" s32 SuccessMatch_GetOccasion(void);
-extern "C" void Sound_PlayMusic(void *, s32, s32);
 extern "C" void MatchSub_FadeIfLeaving(void *);
 
 #pragma cplusplus reset
@@ -1163,16 +1160,11 @@ extern "C" void MatchSub_UndoBullpenAndSubs(void);
 extern "C" void *Match_GetFieldingTeam(void);
 
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" s32 DefenseSubMenu_SelectOption(Unk248778 *arg0, s32 arg1);
 extern "C" s32 SuccessMatch_GetOccasion(void);
-extern "C" void Sound_PlayMusic(void *, s32, s32);
 
 #pragma cplusplus reset
 #pragma opt_propagation off
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 s32 ListCursor_GetIndex(void *);
 void Screen_SetState(void *, s32);
 #pragma cplusplus  on
@@ -1261,7 +1253,6 @@ extern "C" s32 MatchSub_IsFielding(void);
 typedef f32 V248BAC[4] __attribute__((aligned(16)));
 
 extern "C" {
-extern "C" void Screen_AttachNode(void *, void *);
 }
 
 extern "C" void BullpenStage_SetPitcher(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -1548,7 +1539,6 @@ void BullpenStage_SetPitcher(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern void AmbientLight_Destroy(void *, s32);
-extern void Node_Destroy(void *, s32);
 extern void ModelSet_Destroy(void *, s32);
 /* Destroys the 3D bullpen stage task and its embedded graphics resources. */
 void *BullpenStage_Destroy(void *arg0, s32 arg1) {
@@ -2770,7 +2760,6 @@ extern void fn_1_10C98(void *, s32);
 extern void FielderMenu_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern s32 Match_GetGameMode(void);
-extern void *Engine_GetSound(void);
 extern s32 fn_80020318(void *);
 extern void *LineupMenu_AppendTeamLogoFile(void *, void *);
 extern void *Scene_GetManager(void);
@@ -2837,8 +2826,6 @@ void DefenseSubMenu_Update(void *arg0) {
 void DefenseSubMenu_Refresh(void *arg0) {
     extern s32 Match_GetGameMode(void);
     extern s32 SuccessMatch_GetOccasion(void);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayMusic(void *, s32, s32);
     void FielderMenu_Refresh(void *);
     FielderMenu_Refresh(arg0);
     if (Match_GetGameMode() == 4 && SuccessMatch_GetOccasion() != 3) {
@@ -3105,8 +3092,6 @@ extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void fn_1_F68F0(void);
 const s32 lbl_1_rodata_20460[12] = { 31, 1671, 3037, 1691, 1712, 1711, 308, 1673, 671, 1983, 537, 0 };
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_64468[8] = {
     0, 0, (void *)BullpenStage_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)BullpenStage_Update,
     (void *)BullpenStage_Cleanup, 0

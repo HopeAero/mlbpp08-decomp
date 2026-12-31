@@ -1,5 +1,9 @@
 /* Functions from 0x0041893C to 0x00419B04 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 extern u8 lbl_1_data_134918[68];
@@ -107,8 +111,6 @@ public:
 #pragma cplusplus reset
 /* Creates the screen where the place to keep a finished career is chosen. */
 void *LifeKeepCareerMenu_New(void *arg0) {
-    void *Memory_New(u32);
-    void Task_Start(void *, void *, s32);
     void *obj;
     obj = Memory_New(0x2C80);
     if (obj != NULL) {
@@ -150,7 +152,6 @@ void *LifeKeepCareerMenu_Destroy(void *arg0, s32 arg1) {
     void __destroy_arr(void *, void *, s32, s32);
     void ListCursor_Destroy(void *, s32);
     void SeasonScreen_Destroy(void *, s32);
-    void Memory_Delete(void *);
     if (arg0 != NULL) {
         __destroy_arr((u8 *)arg0 + 0x2C68, LifeCareerCardHolder_Destroy, 4, 3);
         ListCursor_Destroy((u8 *)arg0 + 0x2BE8, -1);
@@ -351,8 +352,6 @@ void LifeKeepCareerMenu_UpdateChoice(void * self_) {
     s32 Input_IsAcceptPressed();
     s32 ListCursor_MoveDown();
     s32 Input_IsDownPressed();
-    s32 Engine_GetSound();
-    s32 Sound_PlayEffect();
     s32 ListCursor_GetPreviousIndex();
     s32 ListCursor_MoveUp();
     s32 Input_IsUpPressed();

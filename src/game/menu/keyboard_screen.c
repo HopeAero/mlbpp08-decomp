@@ -1,5 +1,10 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #pragma cplusplus on
@@ -31,22 +36,15 @@ public:
 };
 #pragma cplusplus reset
 extern void MenuScreen_Init(void *);
-extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void fn_1_16070(void *, s32);
 
-
 extern void Screen_AttachNode(void *, s32);
-extern void* Memory_New(u32);
 
-
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 struct DtorC1370 {
     virtual void vf08(s32);
 };
-extern "C" void Picture_Destroy(void *, s32);
-extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 extern void *Screen_CreateButtonIcon(void *, s32);
 extern s32 Input_GetButtonPicture(s32, s32);
@@ -93,17 +91,12 @@ public:
 
 extern void *Keyboard_Create(void *, s32, s32);
 extern void Keyboard_Build(void *);
-#pragma cplusplus on
-extern "C" void Memory_Delete(void *);
-#pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 #pragma scheduling off
 
 #pragma scheduling reset
 extern void MenuScreen_Create(void *);
 extern void MenuScreen_Destroy(void *, s32);
-extern void Picture_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_14058[];
 extern s32 fn_1_B84E0(void *);
@@ -200,8 +193,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -348,8 +339,6 @@ s32 KeyboardScreen_UpdateKeyboard(void *arg0, s32 arg1) {
     extern s32 Keyboard_MoveCursor(u8 *, s32, s32);
     extern void Keyboard_Press(void *);
     extern void Keyboard_Cancel(void *);
-    extern void *Engine_GetSound(void);
-    extern void Sound_PlayEffect(void *, s32);
     s32 ret = 0;
     s32 old;
     if (Input_IsUpPressed(arg1)) {
@@ -711,7 +700,6 @@ extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 void * lbl_1_data_14058[58] = {
     0, 0, (void *)KeyboardScreen_Destroy, (void *)UpdateTask_TryCast, (void *)KeyboardScreen_ReceiveKey,
     (void *)Screen_RunState, (void *)KeyboardScreen_Release, (void *)KeyboardScreen_Init,

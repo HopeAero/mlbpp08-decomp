@@ -1,9 +1,10 @@
 /* Functions from 0x8001C924 to 0x8001CE40, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void *lbl_801469D0[];
 extern s32 gMeshPaneCount;
-void Memory_Delete(void *);
 
 extern u8 gMeshPaneTypeId[4];
 int MeshPane_TryCast(int arg0, void *arg1, int *arg2) {
@@ -208,9 +209,6 @@ extern "C" void MeshPane_Draw(Model8001CBD4 *self) {
 
 
 extern "C" void Node_Insert(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

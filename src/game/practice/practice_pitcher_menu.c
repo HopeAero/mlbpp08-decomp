@@ -1,5 +1,13 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
@@ -61,8 +69,6 @@ static inline void h2A0138(int a, u8 *p) {
 extern s32 ListCursor_GetFirstRow(void *);
 extern s32 PlayerPlate_GetHeight(void);
 extern u8 *gMiniMatch;
-extern void Memory_Free(void *);
-extern void *Heap_Alloc(void *, s32, s32);
 extern u8 gMem1Heap[];
 void *memset(void *, int, unsigned long);
 /* Work area of this module: freed, reallocated and cleared section by section. */
@@ -92,7 +98,6 @@ static inline void ClearWork_29509C(void) {
     memset(gMiniMatch + 0xCA0, 0, 2);
 }
 #pragma pop
-extern s32 Picture_Load(void *, s32, s32);
 extern void MenuScreen_Build(void *);
 extern void *Scene_GetManager(void);
 extern void LoadingSign_Show(s32);
@@ -120,11 +125,7 @@ struct VDelObj {
 };
 #pragma cplusplus reset
 extern void *Engine_GetSound(void);
-extern void Sound_PlayMusic(void *, s32, s32);
 extern void fn_1_E4D1C(void *);
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Task_Start(void *, void *, s32);
-extern void Memory_Delete(void *);
 extern void MenuScreen_Destroy(void *, int);
 extern s32 ListCursor_GetIndex(void *);
 extern void PracticePitcherMenu_RefreshPitchIcons(void *, s32);
@@ -165,7 +166,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     return 0;
 }
 void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -238,10 +238,7 @@ extern void *Math_SetRect(void *, f32, f32, f32, f32);
 #pragma function_align reset
 
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
-#pragma cplusplus reset
 #pragma opt_optimizecontrolflow off
 typedef struct V28295C { f32 x, y, z, w; } __attribute__((aligned(16))) V28295C;
 
@@ -259,7 +256,6 @@ extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
@@ -537,8 +533,6 @@ typedef struct Screen2980 {
     u8 shadeQuad[0x100];
     void *overlay[2];
 } Screen2980;
-extern void *Picture_Create(void *);
-extern void *Picture_Destroy(void *, s32);
 extern void *Player_Create(void *);
 extern void *ListCursor_Create(void *);
 extern void *ListCursor_Destroy(void *, s32);
@@ -694,7 +688,6 @@ extern "C" void *PracticePitcherMenu_Create(void *arg0) {
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void Quad_Destroy(void *, s32);
 extern "C" void SlideGroup_Destroy(void *, s32);
-extern "C" void Screen_DetachNode(void *);
 /* gives back one object of the screen */
 #define FREE_298308(field) \
     obj = (VDelObj *)(field); \
@@ -872,8 +865,6 @@ struct V2989 {
     virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC();
     virtual void vfC0(s32, s32);
 };
-extern "C" f32 Node_GetAlpha(void *);
-extern "C" void Node_SetAlphaTree(void *, f32);
 extern "C" void ControllerPrompt_Show(void *, s32, s32, s32, s32);
 extern "C" void Sound_Post(s32);
 extern "C" s32 MergedPad_IsGcPadConnected(void *);
@@ -1034,7 +1025,6 @@ extern "C" void PracticePitcherMenu_AddHelpItems(u8 *arg0, u32 arg1) {
 extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Screen_CreatePanel(void *, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *TeamPicker_CreateIn(void *, void *, s32);
 extern "C" s32 Team_GetByListPlace(s32);
 extern "C" void TeamPicker_AddTeam(void *, s32, s32, s32);
@@ -1067,15 +1057,10 @@ extern "C" void PlayerCard_SetPos(void *, f32, f32);
 extern "C" void PlayerCard_SetSide(void *, s32);
 extern "C" void PracticePitcherMenu_UpdatePlayerCard(u8 *);
 extern "C" void PlayerCard_SetInputLocked(void *, s32);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void *FormIcon_New(void *, void *);
 extern "C" void FormIcon_SetForm(void *, u8);
 extern "C" void *Button_Create(void *, void *);
 extern "C" void Button_SetPicture(void *, s32, u32);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" u32 FileData_LoadPalette(int, u32);
 extern "C" void SlideGroup_Add(void *, void *);
 extern "C" void PlayerCard_SetVisible(void *arg0, s32 arg1);
@@ -1714,7 +1699,6 @@ extern "C" void PracticePitcherMenu_WaitConditionSlideIn(u8 *arg0) {
 #pragma cplusplus on
 struct V29B3DC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 extern "C" void CursorFrame_SetStill(void *, s32);
 /* Handles choosing the pitcher's condition face or backing out to the pitcher list. */
@@ -2153,7 +2137,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_6E874[55] = {
     0, 0, (void *)PracticePitcherMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)fn_1_E4D1C, (void *)PracticePitcherMenu_Init, (void *)Screen_AreFilesReady,

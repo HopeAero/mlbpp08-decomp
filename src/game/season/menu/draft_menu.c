@@ -1,5 +1,10 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
@@ -61,8 +66,6 @@ extern void DraftMenu_SetStep(void *, s32);
 extern void SeasonMessage_QueueDraftPicks(void);
 extern void Draft_SetHeld(s32);
 extern int Draft_Get(void);
-extern void *Task_Start(void *, void *, int);
-extern void *Memory_New(u32);
 extern void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus on
 extern "C" void *DraftScoutingText_GetOrCreate(void);
@@ -71,14 +74,11 @@ extern "C" void *DraftScoutingText_GetOrCreate(void);
 /* Screen object that owns the widgets freed by DraftRosterSummaryMenu_Release. */
 class Obj657618 { public: virtual ~Obj657618(); virtual void vf08(s32); };
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 void *SeasonModeTask_GetSceneQueue();
 void *SeasonSceneQueue_PopScene();
 extern void DraftBoard_SetPromptPressed(void *, s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void Memory_Delete(void *);
 extern void *Window_New(void);
 typedef struct Unk556F1C_Entry {
     s32 unk0;
@@ -768,7 +768,6 @@ extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void UpdateTask_TryCast(void);
 void *lbl_1_data_157058[60] = {
     0, 0, (void *)DraftMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)SeasonScreen_Init, (void *)DraftMenu_AreFilesReady, (void *)DraftMenu_RequestFiles,

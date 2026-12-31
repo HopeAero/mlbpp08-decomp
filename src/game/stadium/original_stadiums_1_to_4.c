@@ -1,5 +1,6 @@
 /* Functions from 0x00704158 to 0x00704D18 of ovl_main. */
 #include "common.h"
+#include "engine/2d/update_task.h"
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 
@@ -263,7 +264,6 @@ extern "C" void fn_1_6E5ACC(void);
 extern "C" void fn_1_6E5CE8(void);
 extern "C" void fn_1_6E5CEC(void);
 extern "C" void fn_1_6E82F4(void);
-extern "C" void UpdateTask_TryCast(void);
 void *lbl_1_data_166458[44] = {
     0, 0, (void *)Org01Stadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,
     (void *)Stadium_Release, 0, 0, (void *)fn_1_704244, (void *)PlayCamera_StartInjuryView,
@@ -320,7 +320,6 @@ extern void fn_1_537C5C(void);
 extern void fn_1_6E5ACC(void);
 extern void fn_1_6E5CE8(void);
 extern void fn_1_6E5CEC(void);
-extern void UpdateTask_TryCast(void);
 
 #pragma dont_inline reset
 

@@ -1,5 +1,10 @@
 /* Functions from 0x006B29A0 to 0x006B51F4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 
 typedef struct Vec6B472C { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6B472C;
 /* One of the four people of the scene, with the ball and the trail that belong to him. */
@@ -41,8 +46,6 @@ extern u32 lbl_1_data_161840[];
 extern u32 lbl_1_data_161830[];
 extern void Random_GetRange(u32, u32);
 extern void __destroy_arr(void *, void *, int, int);
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern void SeasonPracticeMan_Update(Scene6B34F4 *, int);
 extern void SeasonPracticeMen_StartMotion(void *, void *, int);
 extern void MenuBatterAnim_SetModel(void *, void *);
@@ -73,12 +76,9 @@ extern void SeasonPracticeMen_SetThrower(u8 *, int, int *);
 extern void Math_ClearVec4(void *);
 extern void MenuBatterAnim_Create(void *);
 extern void MenuPitcherAnim_Create(void *);
-extern void UpdateTask_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void *lbl_1_data_161850[];
 extern void *SeasonPracticeMan_Create(void *);
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 extern void *SeasonPracticeMen_Create(void *);
 extern void *SeasonPracticeView_GetCamera(void *);
 extern void *SeasonPracticeView_GetLight(void *);
@@ -507,8 +507,6 @@ void SeasonPracticeMen_SetSprinter(Scene6B34F4 *scene, int index) {
 #pragma dont_inline reset
 #pragma dont_inline reset
 
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 #pragma dont_inline on
 /* Gives his gear to a player who waits for his turn in the practice. */
 void SeasonPracticeMen_SetWaitingMan(u8 *arg0, int arg1, int arg2) {
@@ -708,8 +706,6 @@ extern "C" void SeasonPracticeMen_SetCoach(u8 *arg0, int arg1) {
 extern "C" s32 Anim_IsAtEnd(void *, int, int);
 extern "C" f32 Anim_GetFrame(void *, s32, s32);
 extern "C" void Anim_SetFrame(void *, int, int, f32);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" s32 SeasonPractice_IsBatterFormReady(void *);
 extern "C" s32 SeasonPractice_IsPitcherFormReady(void *);
 extern "C" s32 SeasonPracticeModel_AreFaceAndUniformReady(void *);
@@ -822,8 +818,6 @@ static inline Slot6B34F4 *GetSlot(Scene6B34F4 *scene, const s32 & index) {
     return &scene->slot[index];
 }
 extern "C" void fn_1_6B51F0(void);
-extern "C" void UpdateTask_TryCast(void);
-extern "C" void UpdateTask_OnMessage(void);
 f32 lbl_1_data_1617A0 = 8.0f;
 s32 lbl_1_data_1617A4 = 10;
 f32 lbl_1_data_1617A8[4] = { -0.16f, -0.13f, -0.075f, 0.1f };
@@ -1206,8 +1200,6 @@ extern "C" void SeasonPracticeMan_UpdateGroundBalls(Scene6B34F4 *scene, s32 inde
 extern s32 Anim_IsAtEnd(void *, int, int);
 extern f32 Anim_GetFrame(void *, s32, s32);
 extern void Anim_SetFrame(void *, int, int, f32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 #pragma cplusplus on
 #pragma cplusplus on
 /* Moves the sprints: everybody starts over when the last one has finished. */

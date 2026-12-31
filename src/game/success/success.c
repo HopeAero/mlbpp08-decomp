@@ -1,5 +1,12 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "item_data.h"
 extern void Success_StepWaitSystem(u8 *);
@@ -42,7 +49,6 @@ static char *sDev = sDevice;
 static s32 sCard[9] = { 0xD0400, 0xD0000, 0xD0000, 0xD4000, 0x8051001, 4, 0, 0, 0 };
 static s32 sFilesTitle[6] = { 0x689, 0x29F, 0x7BF, 0x60E, 0x5E2, 0 };
 static s32 sFilesGame[6] = { 0x1F, 0x689, 0x29F, 0x7BF, 0x60E, 0 };
-extern void Task_Kill(void *);
 extern void *lbl_1_bss_94E4;
 extern void *lbl_1_bss_94E8[6];
 extern void *lbl_1_bss_BA38[2];
@@ -64,7 +70,6 @@ extern void *lbl_1_data_52E68[];
 extern void *lbl_1_data_52E5C[];
 extern s32 gSuccessScreenToOpen;
 struct Flags138 { u8 b7 : 1; u8 b6 : 1; u8 rest : 6; };
-extern void *Engine_GetFiles(void);
 extern void *Scene_GetManager();
 extern void FileLoader_Request(void *, void *);
 extern void FileLoader_Release(void *, void *);
@@ -76,7 +81,6 @@ public:
 #pragma cplusplus reset
 extern void Sound_Post(s32);
 
-extern void UpdateTask_Create(void *);
 #pragma cplusplus on
 class Obj1F0AD8 {
 public:
@@ -86,7 +90,6 @@ public:
     virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
 };
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Obj1EBD04 {
 public:
@@ -95,8 +98,6 @@ public:
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
 #pragma cplusplus on
 class Obj1E951 {
 public:
@@ -390,7 +391,6 @@ extern void fn_800224D4(void*, int);
 
 #pragma cplusplus reset
 
-extern void UpdateTask_Destroy(void*, int);
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -603,7 +603,6 @@ extern "C" {
 #pragma pop
 
 extern void FileLoader_Request(void *, void *);
-void* Engine_GetFiles(void);
 
 #pragma dont_inline on
 
@@ -667,7 +666,6 @@ void Success_OpenScreen(u32 id) {
 void Success_ForgetChild(void *arg0, void *arg1) {
     extern s32 fn_1_B84E0(void *);
     extern void Task_GetCaller(void);
-    extern void UpdateTask_OnMessage(void *, void *);
     if (fn_1_B84E0(arg1) == 4) {
         if (((void *(*)(void))Task_GetCaller)() == M2C_FIELD(arg0, void **, 0x9F0)) {
             M2C_FIELD(arg0, void **, 0x9F0) = 0;
@@ -709,7 +707,6 @@ s32 Success_LoadPlayerData(u8 *arg0) {
     return 1;
 }
 
-extern void Memory_Free(void *);
 /* Frees the memory and files of the story. */
 s32 Success_FreeBuffers(u8 *arg0) {
     s32 i;
@@ -823,18 +820,12 @@ extern "C" void Scene_AddFile(void *, s32);
 extern "C" s32 NamePool_New(...);
 extern "C" void LoadingSign_Show();
 extern const f32 lbl_1_rodata_184AC[];
-extern "C" s32 Engine_GetRootNode(...);
-extern "C" s32 Screen_AttachNode(...);
 extern "C" s32 GameRoot_GetScreenLayer(...);
 extern u8 lbl_1_data_52C58[];
 extern "C" s32 Camera_Create(...);
 extern "C" s32 Scene_Init(...);
 extern "C" s32 OriginNode_Create(...);
-extern "C" s32 Node_Init(...);
-extern "C" s32 Picture_Create(...);
 extern void *lbl_1_data_52FD0[];
-extern "C" void Screen_DetachNode(void *);
-extern "C" void *Engine_GetPad(void);
 extern "C" void *PadManager_GetMergedPad(void *, s32);
 extern "C" void SuccessMatch_RecordResult(void);
 /* Prepares the Success game: layers, camera and memory; coming back from a match it also takes the result. */
@@ -945,8 +936,6 @@ extern "C" void MatchResult_Copy(Record1F2030 *dst, const Record1F2030 *src) {
 extern void Camera_Destroy(void *, int);
 extern void Scene_Destroy(void *, int);
 extern void OriginNode_Destroy(void *, int);
-extern void Node_Destroy(void *, int);
-extern void Picture_Destroy(void *, int);
 /* Destroys the Success game. */
 void *Success_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -981,7 +970,6 @@ void Success_StepWaitSystem(u8 *arg0) {
     extern void *Scene_GetManager();
     extern s32 fn_1_DA32C(void *);
     extern void Scene_ShowBackground(void *);
-    extern void *Engine_GetSound(void);
     extern void Sound_LoadGroup(void *, s32);
     struct Unk12 s;
     if (SavePort_IsBusy(*(void **)(arg0 + 0x9F8)) == 0 && FileLoader_IsBusy(Engine_GetFiles()) == 0) {
@@ -1010,7 +998,6 @@ void Success_SetStep(void *__restrict arg0, struct Unk12 *__restrict arg1) {
 void Success_StepStart(void *arg0) {
     void* SuccessStage_Open(void*, void*);
     s32 Sound_IsLoading();
-    void *Engine_GetSound(void);
     typedef struct { u8 pad[0x138]; u8 f0 : 1; u8 b1 : 1; u8 f2 : 6; u8 pad139[2]; u8 x13B; u8 x13C; u8 pad13D[2]; u8 x13F; u8 pad140[0x2BB0]; s16 x2CF0; } GS;
     f32 ray[4] __attribute__((aligned(16)));
     u8 *p = (u8 *)arg0;
@@ -1047,7 +1034,6 @@ void Success_StepStart(void *arg0) {
 void Success_StepBeginExit(u8 *arg0)
 {
     extern struct Unk12 lbl_1_data_52C94;
-    extern void Screen_DetachNode();
     extern void Success_SetStep();
     struct Unk12 s;
     Sound_Post(0x40A);
@@ -1063,7 +1049,6 @@ void Success_StepFadeExit(u8 *arg0)
     extern struct Unk12 lbl_1_data_52CA0;
     extern void LoadingSign_Show();
     extern void Success_SetStep();
-    extern void *Engine_GetSound();
     extern void Sound_LoadGroup();
     struct Unk12 s;
     s32 v = *(s32 *)(arg0 + 0xA04) - 1;
@@ -1080,7 +1065,6 @@ void Success_StepFadeExit(u8 *arg0)
 /* Leaves Success: to the main menu, or to the points screen when the story was finished. */
 void Success_StepExit(u8 *arg0)
 {
-    extern void *Engine_GetSound();
     extern s32 Sound_IsLoading();
     extern void *Scene_GetManager();
     extern void Scene_RequestChange(void *, int);
@@ -1134,7 +1118,6 @@ void Success_StepChoosePhase(void *arg0) {
     void* SuccessStage_Open(void*, void*);
     extern u32 lbl_1_bss_9524[];
     s32 Sound_IsLoading();
-    void *Engine_GetSound(void);
     typedef struct { u8 pad[0x138]; u8 f0 : 1; u8 b1 : 1; u8 f2 : 6; u8 pad139[2]; u8 x13B; u8 x13C; u8 pad13D[2]; u8 x13F; u8 pad140[0x2BB0]; s16 x2CF0; } GS;
     u8 *p = (u8 *)arg0;
     ((s32 (*)())Engine_GetSound)();
@@ -1671,7 +1654,6 @@ void Success_StepOpenSaveMenu(u8 *arg0) {
     extern void *lbl_1_data_52F4C[];
     s32 FileLoader_IsBusy(void *);
     s32 SavePort_IsBusy(void *);
-    void Task_Kill(void *);
     void fn_1_226210(void);
     void *SuccessSaveMenu_Open(void *, u8);
     void Success_SetStep(void *, struct Unk12 *);
@@ -1700,7 +1682,6 @@ void Success_StepCloseSaveMenu(void* arg0) {
     extern u8 lbl_1_data_52BE8[];
     extern void *lbl_1_data_52F58[];
     s32 fn_1_CC7D0(void*);
-    void Task_Kill(void*);
     void FileLoader_ReleaseList(void*, void*);
     void Success_SetStep(void*, struct Unk12*);
     struct Unk12 s;
@@ -1747,7 +1728,6 @@ void Success_StepOpenPasswordInput(u8* arg0) {
     extern void* lbl_1_bss_955C;
     extern void *lbl_1_data_52F7C[];
     s32 FileLoader_IsBusy(void*);
-    void Task_Kill();
     void* SuccessPasswordInput_New(void*);
     void Success_SetStep();
     struct Unk12 s;
@@ -1768,7 +1748,6 @@ void Success_StepClosePasswordInput(void *arg0) {
     extern void *lbl_1_bss_955C;
     extern void *lbl_1_data_52F88[];
     s32 fn_1_CC7D0(void *);
-    void Task_Kill(void *);
     void Success_SetStep(void *, struct Unk12 *);
     struct Unk12 s;
     if (fn_1_CC7D0(lbl_1_bss_955C) != 0) {
@@ -1822,7 +1801,6 @@ void Success_StepOpenGameOver(void *arg0) {
     extern s32 gSuccessScreenToOpen;
     s32 Fade_IsRunning(void);
     void fn_1_226210(void);
-    void Screen_DetachNode(void *);
     void Success_SetStep(void *, struct Unk12 *);
     struct Unk12 s;
     if (Fade_IsRunning() == 0) {
@@ -1886,8 +1864,6 @@ extern "C" void Success_Update(Obj1F2698 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Task_Kill(void *);
-extern "C" void Memory_Free(void *);
 extern "C" void FileLoader_ReleaseList(void *, void *);
 extern "C" u8 lbl_1_data_52C00[];
 /* Frees what the Success game holds. */
@@ -1927,7 +1903,6 @@ extern "C" void Success_Release(u8 *arg0) {
 
 #pragma cplusplus reset
 
-extern void UpdateTask_TryCast(void);
 const f32 lbl_1_rodata_184AC[1] = { 10.0f };
 void *lbl_1_data_52E44[3] = { 0, (void *)0xffffffff, (void *)Success_StepOpenScreen };
 void *lbl_1_data_52E50[3] = { 0, (void *)0xffffffff, (void *)Success_StepOpenScreen };

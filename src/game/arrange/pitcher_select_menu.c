@@ -1,5 +1,13 @@
 /* Functions from 0x00032908 to 0x000362B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 s32 TeamCounts_GetAll(void *);
 s32 TeamCounts_GetMinors(void *);
@@ -49,7 +57,6 @@ struct VObjC0 {
 };
 #pragma cplusplus reset
 
-extern void Picture_Destroy(void *, s32);
 
 #pragma pack(push, 2)
 #pragma pack(pop)
@@ -61,16 +68,12 @@ extern void Window_SetFixed(void *, s32);
 extern void AbilitySearchMenu_Build(void *);
 extern void AbilitySearchMenu_RequestFiles(void);
 extern void *lbl_1_data_3848[];
-extern void Picture_Create(void *);
-extern void *Memory_New(u32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void UpdateTask_Create(void *);
 extern void Scene_Init(void *);
 extern void Camera_Create(void *);
 extern void AmbientLight_Init(void *);
 extern void DirectionalLight_Init(void *);
 extern void DirectionalLight_Destroy(void *);
-extern void Node_Init(void *);
 extern void ModelSet_Create(void *);
 extern void UniformDoll_Create(void *);
 extern s32 UniformView_Init(void *, void *);
@@ -88,8 +91,6 @@ typedef struct Unk8003E330 {
 extern void Screen_AddHelpItem(void *, s32);
 extern void PlayerPickMenu_StartRemoving(void *);
 extern s32 ListCursor_GetIndex(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 void Screen_SetState(void *, s32);
 s32 TeamCounts_GetMinorPitchers(void *arg0);
 void *EditTeam_CountGroups(void *arg0);
@@ -130,15 +131,12 @@ Unk8003E330 *ArrangeSearchNameMenu_Create(Unk8003E330 *);
 void* ArrangeRosterMenu_KeepTeam(void);
 extern void* lbl_1_data_32A8[68];
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 extern void Player_Destroy(void *, s32);
 extern void UniformDoll_Destroy(void *, s32);
 extern void ModelSet_Destroy(void *, s32);
-extern void Node_Destroy(void *, s32);
 extern void AmbientLight_Destroy(void *, s32);
 extern void Camera_Destroy(void *, s32);
 extern void Scene_Destroy(void *, s32);
-extern void UpdateTask_Destroy(void *, s32);
 extern void Arrange_FixRotation(void*);
 extern void *lbl_1_data_33D8[];
 extern void ArrangeRosterMenu_Create(void*);
@@ -225,7 +223,6 @@ typedef struct { u8 pad[0x40]; u8 r[0x20]; } E32A40;
 typedef struct { u8 pad[0x440]; E32A40 e[2]; } S32A40;
 /* Sets up the camera, the lights and the figure that wears the team's uniform. */
 s32 UniformView_Init(void * self_, void * arg1) {
-    void Screen_AttachNode(void *, void *);
     s32 Anim_UpdateBlend();
     s32 Anim_SetMotion();
     s32 Model_SetExpression();
@@ -343,8 +340,6 @@ void Uniform_BuildEdited(u8 *arg0) {
 void fn_1_32EB0(void) {
 }
 
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 Unk8003E330 *PitcherSelectMenu_Create(Unk8003E330 *);
 /* Creates the Pitcher Select screen of Arrange. */
 void *PitcherSelectMenu_New(void *arg0) {
@@ -365,7 +360,6 @@ Unk8003E330* PitcherSelectMenu_Create(Unk8003E330* arg0) {
 }
 
 extern void ArrangeRosterMenu_Destroy(void *, int);
-extern void Memory_Delete(void *);
 #pragma scheduling 750
 /* Frees the Pitcher Select screen. */
 s32 PitcherSelectMenu_Destroy(s32 arg0, int arg1) {
@@ -414,7 +408,6 @@ extern "C" s32 PitcherSelectMenu_SelectOption(Obj34640 *arg0, s32 arg1) {
 #pragma cplusplus reset
 Unk8003E330* PitcherSelectMenu_Create(Unk8003E330* arg0);
 extern void PlayerPickMenu_BuildOptions(void *);
-extern void Picture_Load(void *, s32, s32);
 void ArrangeRosterMenu_OpenSearch(void);
 void SearchedPlayers_SetPosition(u32 arg0);
 int TeamCounts_GetPitchers(int *arg0);
@@ -955,7 +948,6 @@ public:
 // vtable slot at +0x3C is virtual #13 (header is 8 bytes)
 #pragma cplusplus reset
 Unk8003E330* SaveTeamMenu_Create(Unk8003E330* arg0);
-extern void Task_Start(void *, void *, s32);
 extern void SeasonPlayerSearchMenu_Create(void *);
 extern void *lbl_1_data_3568[];
 extern s32 Scene_GetPrevious(void *);
@@ -1258,7 +1250,6 @@ void *PositionBoard_Create(void *arg0) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void Picture_Destroy(void *, s32);
 class Obj3979C4_34BB8 { public: virtual void v08(s32); };
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -1309,7 +1300,6 @@ extern void *Screen_CreatePanel();
 extern void *NumberText_Create();
 extern void *NumberText_SetAlign();
 extern void Layout_LoadPoint(void *, s32, s32);
-extern void Screen_AttachNode(void *, void *);
 extern void Math_ClearVec4(void *);
 extern void NumberText_SetValue();
 extern void NumberText_SetColor();
@@ -1603,14 +1593,9 @@ extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 extern u8 lbl_1_rodata_1020[];
 extern u8 lbl_1_rodata_1040[];
 extern u8 lbl_1_rodata_1060[];

@@ -1,5 +1,8 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 extern void Player_KeepLastTitles(void *);
 extern void Player_SetTitlePlace(void *, s32, s32);
@@ -62,7 +65,6 @@ extern u8 *AllStar_GetPlayerEntry(s32 *, s32);
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 extern void *Season_GetChangeFlags(void);
 struct Bits60F0 { u32 pad : 14; u32 val : 7; u32 rest : 11; };
@@ -87,11 +89,9 @@ static inline void E62AF7C_init(E62AF7C *e) {
 }
 void Standings_SetMagicNumber(void *arg0, s32 arg1, s32 arg2);
 extern s32 Season_IsRegularSeason(void *);
-extern void Memory_Delete(void *);
 /* record list refreshed by RenewalPlayerList_DrawVisibleRows: ten visible rows */
 extern s32 lbl_1_data_156970[3]; /* picture for values[0] above, equal to or below values[1] */
 extern s32 lbl_1_data_15697C[1];
-extern void Picture_Load(void *, s32, s32);
 typedef struct { s32 a : 4; s32 b : 4; s32 c : 16; u32 rest : 8; } Bits62B0;
 typedef struct { u32 kind : 8; u8 val; } Slot62CF;
 extern void StandingsEntry_Copy(s32 *, s32 *);
@@ -108,7 +108,6 @@ extern void *Season_GetPlayerForgetter(void);
 extern void *Roster_GetManager(void);
 extern s32 BracketLine_IsTeam(void *, s32);
 extern u32 lbl_1_data_156E48[2];
-extern void Memory_Delete(void *);
 extern u32 lbl_1_bss_20920;
 extern u32 lbl_1_bss_20924;
 extern u32 lbl_1_bss_20928;
@@ -232,7 +231,6 @@ static inline void *L612A14_Init(void *p) {
     return p;
 }
 u8 *AllStar_GetMvp(void);
-void Memory_Delete(void *);
 s32 Team_GetLeague(void *);
 s32 Team_GetDivision(void *);
 extern s32 TeamEntry_GetDivision(s32);
@@ -271,8 +269,6 @@ public:
 };
 extern "C" void *ScrollListBase_GetLayerNode(void *, int);
 #pragma cplusplus reset
-void *Memory_NewArrayInHeap(s32, s32);
-void Memory_DeleteArray(void *);
 void CalendarList_MergeSort(void *, void *, s32, s32, s32);
 s32 ScrollListBase_GetIndex(void *);
 void *CalendarRowPtr_GetRow(void *);
@@ -313,7 +309,6 @@ extern M2C_UNK Contract_GetPlayerData(void);
 #include "unk8003E330.h"
 #include "pair.h"
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 extern "C" void *Player_GetTeam(void *);
@@ -406,7 +401,6 @@ typedef struct RankEntry {
     s32 value;
 } RankEntry;
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -516,7 +510,6 @@ extern s32 Schedule_IsGameState(void *, s32);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -2057,9 +2050,6 @@ void Player_ClearTitles(void *arg0) {
 }
 extern void Screen_AttachNodeAt(void);
 extern int SkipTarget_Destroy(int arg0, int arg1);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

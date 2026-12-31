@@ -1,5 +1,8 @@
 /* Functions from 0x005E3664 to 0x005E4200 of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #include "unk8003E330.h"
@@ -47,9 +50,7 @@ s32 Season_GetYearIndex(void);
 int AllStar_GetHostLeague(s32);
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
-extern void Memory_Delete(void *);
 
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class Obj5D3D7C;
 typedef void (Obj5D3D7C::*Obj5D3D7CFn)();
@@ -62,9 +63,7 @@ public:
 };
 #pragma cplusplus reset
 
-extern void *Memory_New(s32);
 
-extern void Memory_Delete(void *);
 extern void Task_Start(void *, s32, s32);
 void UpdateTask_End_4B1C(void *);
 #pragma dont_inline on
@@ -93,7 +92,6 @@ void UpdateTask_End_4B1C(void *);
 
 #pragma dont_inline reset
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -703,8 +701,6 @@ extern void TalkPanel_TurnPage(void);
 extern void TalkPanel_HasMorePages(void);
 extern void TalkPanel_NeedsAccept(void);
 extern void EventPanel_LoadFiles();
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
 
 #pragma function_align 4
 #pragma function_align reset
@@ -787,7 +783,6 @@ extern void PanelHolder_Destroy();
 extern void NumberTextHolder_Destroy();
 extern void PlayerRowHolder_Destroy();
 extern void EventPanel_Destroy();
-extern void Memory_Delete();
 void *AllStarVotesPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         __destroy_arr((u8 *)arg0 + 0x270, Picture_Destroy, 0x100, 4);

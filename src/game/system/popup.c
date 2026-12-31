@@ -1,31 +1,29 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
 
 extern void Pane_Destroy(void *, s32);
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
-extern void *Engine_GetFiles(void);
 
 extern void FileLoader_ReleaseList(void *, void *);
-extern void Screen_DetachNode(void *);
 extern void ScreenBase_Release(void *);
 extern s32 Layout_GetWidth(void);
 extern void Pane_SetPosXY(void *, f32, f32);
-extern void Screen_AttachNode(void *, void *);
 extern void *Picture_ResolveData(s32, s32);
 extern u8 *gAtBat;
 extern u8 *gMatch;
 
-extern void *Memory_New(u32);
 extern void Pane_Create(void *);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern s32 Font_GetLetterWidth(s32, s32);
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, void *);
 
 struct P25E {
     char pad0[0x38];
@@ -35,7 +33,6 @@ struct P25E {
 };
 typedef void (P25E::*P25EFn)(int);
 
-extern "C" void *Task_Start(void *, void *, int);
 
 #pragma dont_inline on
 
@@ -43,8 +40,6 @@ extern "C" void *Task_Start(void *, void *, int);
 
 #pragma cplusplus reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus on
 
@@ -219,7 +214,6 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 
 #pragma pop
 
-extern void *Task_Start(void *, void *, int);
 
 #pragma global_optimizer off
 
@@ -229,12 +223,9 @@ extern void *Task_Start(void *, void *, int);
 
 #pragma function_align reset
 
-void *Memory_New(u32);
-void *Task_Start(void *, void *, int);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 
-extern void Memory_Delete(void *);
 
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
@@ -298,9 +289,7 @@ s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
-void *Task_Start(void *, void *, int);
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma cplusplus on
 extern "C" {
@@ -454,8 +443,6 @@ extern "C" void ScreenBase_Create(void *);
 extern "C" void Scene_Init(void *);
 extern "C" void Camera_Create(void *);
 extern "C" void Pane_Create(void *);
-extern "C" void Picture_Create(void *);
-extern "C" void Picture_Destroy(void *, s32);
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
 extern "C" void *lbl_1_data_6DB10[];
 /* a line of the window that asks for a number */
@@ -517,7 +504,6 @@ extern "C" void *Popup_Create(void *arg0) {
 
 extern void* gPopup[];
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Destroy(void *, s32);
 extern void Camera_Destroy(void *, s32);
 extern void Scene_Destroy(void *, s32);
 extern void ScreenBase_Destroy(void *, s32);
@@ -562,8 +548,6 @@ public:
 };
 extern "C" {
 void ScreenBase_Init(void *);
-void *Engine_GetRootNode(void);
-void Screen_AttachNode(void *, void *);
 void Camera_SetClearsDepth(void *, int);
 #pragma cplusplus on
 extern "C" void Popup_Init(u8 *self) {
@@ -653,13 +637,11 @@ extern "C" s32 Layout_GetWidth(void);
 extern "C" s32 Layout_GetHeight(void);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void *Picture_ResolveData(s32, s32);
-extern "C" void Screen_AttachNode(void *, void *);
 extern "C" void ScreenBase_Build(void *);
 extern "C" Vc27A2C4 *ScreenShade_Add(void *);
 extern "C" u8 *WindowBox_New(void *, s32);
 extern "C" void Panel_PlacePieces(void *);
 extern "C" Vc27A2C4 *Screen_CreateButtonIcon(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void HomeMenu_SetBlocked(s32);
 extern "C" void Popup_Build(S27A2C4 *self)
 {
@@ -720,7 +702,6 @@ struct VecBase_27A51C {
 typedef VecBase_27A51C Vec_27A51C __attribute__((aligned(16)));
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
 extern "C" void WindowBox_SetScale(void *, f32, f32);
-extern "C" void Screen_DetachNode(void *);
 extern "C" void Screen_InsertNode(void *, void *, s32);
 /* anything drawn on the screen: a picture, a text line or a window */
 class Sprite_27A51C {
@@ -780,7 +761,6 @@ public:
 };
 /* the message window: up to 16 lines, a yes/no question, a number or up to 3 options */
 extern "C" {
-void Screen_DetachNode(void *);
 void Screen_InsertNode(void *, void *, s32);
 void *Label_SetFont(void *, s32);
 void Quad_SetCornerColor(void *, s32, void *);
@@ -998,8 +978,6 @@ s32 Input_IsRightPressed(s32 pad);
 s32 Input_IsLeftPressed(s32 pad);
 s32 Input_IsAcceptPressed(s32 pad);
 s32 Input_IsCancelPressed(s32 pad);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void WindowBox_SetScale(void *, f32, f32);
 }
 /* the buttons: left and right for the yes/no question, up and down for the options, A and B to close */
@@ -1539,7 +1517,6 @@ extern void ScreenBase_HideSheetLayer(void);
 extern void ScreenBase_ShowMainLayers(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 s32 marginY_27A51C = 20;
 f32 cursorX_27A51C = -26.0f;
 void *lbl_1_data_6DB10[34] = {

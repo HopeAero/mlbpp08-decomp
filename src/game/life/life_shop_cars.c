@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #include "pair.h"
 #pragma cplusplus on
 class Unk4CE03C {
@@ -22,7 +23,6 @@ struct EmptyPos { f32 v[4]; EmptyPos() {} } __attribute__((aligned(16)));
 #define newScrollPos(x, y) (((const ScrollPos &(*)(const EmptyPos &, f32, f32))Math_SetPoint)(EmptyPos(), x, y))
 extern "C" Pos4CD480 *Math_SetPoint(void *, f32, f32);
 #pragma cplusplus reset
-void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 extern "C" {
 }
@@ -35,7 +35,6 @@ void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
@@ -229,7 +228,6 @@ extern "C" u16 Life_GetPlayerId(void);
 extern "C" u32 lbl_1_data_138588[];
 extern "C" u32 lbl_1_data_1385B8[];
 extern "C" u32 lbl_1_data_1385C4[];
-extern "C" void *Memory_NewInHeap(s32, s32);
 extern "C" s32 LifeSeason_GetShopSeed(void);
 extern "C" void Random_SetSecondSeed(s32);
 extern "C" s32 Random_GetSecondBelow(s32);

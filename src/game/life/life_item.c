@@ -1,5 +1,10 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/file/surf_builder.h"
+#include "engine/scene/node.h"
+#include "engine/2d/picture.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #pragma cplusplus on
 struct Pair497930 {
@@ -51,13 +56,8 @@ typedef struct Unk4A2CB4 {
     u16 unk6;
 } Unk4A2CB4;
 
-extern void Picture_Load(void *, s32, s32);
-extern void *Memory_NewInHeap(int, int);
 extern s32 Life_GetHistoryCount(void);
 extern u32 *Life_GetHistoryEntry(s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -73,8 +73,6 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
     }
     return 0;
 }
-void* Memory_New(s32);
-extern void Screen_AttachNode();
 #pragma cplusplus on
 struct VObj3C {
     virtual void vf08();
@@ -94,7 +92,6 @@ struct VObj3C {
 };
 #pragma cplusplus reset
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -144,7 +141,6 @@ struct It483C3C {
 };
 
 #pragma cplusplus on
-extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
@@ -288,7 +284,6 @@ static inline s32 fn_1_489C70_HasKey(Unk4A2CB4 key) {
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -360,7 +355,6 @@ extern "C" {
 extern void *Life_GetHomeItem(s32);
 extern u16 *Life_GetEquippedItem(s32);
 extern s32 Life_CountHomeItems(void);
-extern void *Memory_NewInHeap(int, int);
 extern u32 lbl_1_data_13A84C[];
 }
 static inline int Grow490130(L490130 *list) {
@@ -758,11 +752,9 @@ extern "C" void *LifeItemIcon_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern "C" void *SurfBuilder_Create(u32);
 extern "C" void *Picture_AddEmpty(void *);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 #pragma cplusplus on
 /* Prepares the parts of the picture of an article: colour layer, number of uses and frame. */
 extern "C" void LifeItemIcon_Build(void *arg0) {
@@ -803,7 +795,6 @@ typedef struct {
 } S493C9C;
 extern "C" {
 extern void SurfBuilder_AddSurfAt(void *, void *, s32, s32);
-extern void SurfBuilder_Clear(void *);
 extern s32 LifeItem_GetPicture(s32);
 extern s32 LifeItem_GetBatColorLayer(void);
 extern s32 LifeItem_GetGloveColorLayer(void);
@@ -813,19 +804,13 @@ extern s32 LifeItem_GetBatPalette(s32);
 extern s32 LifeItem_GetGlovePalette(s32);
 extern s32 LifeItem_GetWristbandPalette(s32);
 extern s32 FileData_LoadPalette();
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
 extern void Picture_SetPalettes(void *, P493FB8 *);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void LifeItemIcon_SetUses(u8 *, s32);
 extern void LifeItemIcon_SetUsesVisible(u8 *, u8);
 extern int LifeItem_GetFlags(void *);
 extern int LifeItem_ShowsUses(void *);
 extern void *fn_1_493FB0(void *);
 extern void LifeItemIcon_SetFrameVisible(u8 *);
-extern void Picture_Load(void *, s32, s32);
-extern s16 *Layout_GetPlace(s32, s32);
 extern s32 LifeShop_CanBuyItem(s32);
 /* Shows an article of the MLB Life shop in its icon. */
 void LifeItemIcon_SetItem(S493C9C *self, s32 d)
@@ -1264,15 +1249,10 @@ extern "C" void *LifeCommandBar_New(void *arg0, void *arg1) {
 }
 
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
-extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
-extern "C" void Picture_Draw(void);
 void *lbl_1_data_13C494[15] = {
     0, 0, (void *)LifeItemIcon_Destroy, (void *)Picture_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

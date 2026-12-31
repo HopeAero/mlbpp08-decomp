@@ -1,5 +1,13 @@
 /* Functions from 0x000F3028 to 0x000F672C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 void *Scene_GetManager(void);
@@ -9,10 +17,6 @@ extern void *lbl_1_data_189D8[];
 s32 Match_GetGameMode(void);
 s32 Match_GetControlMode(void);
 void LineupMenu_Create(void *);
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
-void *Picture_Create(void *);
-void Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void *PreMatchSide_Create(void *);
 void *PreMatchSide_Destroy(void *, s32);
@@ -27,7 +31,6 @@ void LineupMenuFlags_SetControlTag(void *, s32);
 void LineupMenu_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
-void Memory_Delete(void *);
 void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
 #pragma cplusplus on
@@ -137,7 +140,6 @@ void *PreMatchSide_Create(void *arg0) {
 /* Destroys one team's display slot on the pre-match screen. */
 void *PreMatchSide_Destroy(void *arg0, s32 arg1) {
     void ListCursor_Destroy(void *, s32);
-    void Memory_Delete(void *);
     if (arg0 != 0) {
         Picture_Destroy((u8 *)arg0 + 0x80, -1);
         ListCursor_Destroy((u8 *)arg0 + 0xC, -1);
@@ -277,8 +279,6 @@ public:
 };
 struct UnkF3860;
 extern "C" s32 PreMatchMenu_CheckAction(UnkF3860 *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 #pragma cplusplus reset
 
 const s32 files_F34D4[8] = {0x1F, 0x687, 0xBDD, 0x69B, 0x6A6, 0x671, 0x219, 0};
@@ -376,8 +376,6 @@ extern "C" void PreMatchMenu_Update(UnkF353C *arg0) {
 }
 #pragma cplusplus reset
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 s32 ListCursor_GetIndex(void *);
 void StretchFrame_SetStill(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
@@ -565,8 +563,6 @@ void PreMatchMenu_BuildButtons(u8 *self) {
     void Math_ClearVec4(void *);
     s32 ListCursor_InitLine();
     s32 LineupMenu_GetButtonPicture();
-    s32 Picture_SetData();
-    s32 Screen_AttachNode();
     u8 PreMatchMenu_IsOptionsButtonVisible(u8 *arg0);
     V_F3C9C v[3];
     s32 n;
@@ -654,11 +650,8 @@ void PreMatchMenu_BuildTeamBoards(void *arg0) {
     s8 *Match_GetOptions(s32);
     void *StretchFrame_New(void *, s32);
     void StretchFrame_SetInnerSize(void *, f32, f32);
-    void Node_SetDrawPass(void *, s32);
-    s32 Screen_AttachNode();
     s32 ControlTag_PickOwner(s32, s32, s32);
     s32 ControlTag_GetPicture(s32, s32);
-    s32 Picture_SetData();
     void Pane_SetZ(void *, f32);
     PosF3E40 v[2];
     s32 i;
@@ -808,7 +801,6 @@ extern "C" void PreMatchMenu_FillLineups(u8 *arg0) {
 #pragma cplusplus reset
 
 void __destroy_arr(void *, void *, s32, s32);
-void Memory_Delete(void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -823,7 +815,6 @@ extern "C" void MenuScreen_OpenSheet(void);
 extern "C" void Screen_UpdateHide(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void Screen_UpdateEnter(void);
-extern "C" void UpdateTask_TryCast(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_RunState(void);
 extern "C" void Screen_AreFilesReady(void);
@@ -888,8 +879,6 @@ void *lbl_1_data_189D8[62] = {
 
 #pragma cplusplus reset
 s32 LineupMenu_GetButtonPicture();
-s32 Screen_AttachNode();
-s32 Picture_SetData();
 s32 ListCursor_InitLine();
 #pragma cplusplus on
 
@@ -937,7 +926,6 @@ class V_F63CC { public: virtual void v08(); virtual void v0C(); virtual void v10
 
 #pragma cplusplus reset
 
-extern void UpdateTask_TryCast(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_RunState(void);
 extern void Screen_AreFilesReady(void);

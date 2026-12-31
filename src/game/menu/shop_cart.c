@@ -1,5 +1,6 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/memory.h"
 #include "pair.h"
 /* Texts loaded before the page opens, 0 ends the list. */
 /* Pictures of the two plates, 0 ends each list. */
@@ -16,7 +17,6 @@ void *lbl_1_data_164600[4] = { 0, 0, (void *)ShopWallet_Destroy, 0 };
 struct VDel5557D4 { virtual void vf08(int); };
 #pragma cplusplus reset
 
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 class C6EDA7C;
 typedef void (C6EDA7C::*Pm6EDA7C)();
@@ -31,7 +31,6 @@ public:
 #pragma cplusplus reset
 extern void *lbl_1_data_164600[];
 extern u32 *gShopWallet;
-void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 struct PtmfOwner;
 typedef void (PtmfOwner::*PtmfFn)(void);
@@ -180,7 +179,6 @@ void ShopWallet_AddDoubles(u8 *arg0, s32 arg1) {
 #pragma dont_inline on
 #pragma dont_inline reset
 
-void *Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline on
 #pragma dont_inline reset

@@ -1,5 +1,8 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "pair.h"
 /* Speed grade (0-15) of a man to one of the five classes used below. */
 /* Factor of the seconds a fielder needs, by speed grade. */
@@ -195,10 +198,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
-extern void Task_Kill(void *);
-extern void UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
-
 typedef struct Unk3DD330 {
     s32 unk0;
     s32 unk4;
@@ -221,8 +220,6 @@ extern __declspec(section ".data") u32 gModeFormations;
 
 extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
-void *Task_Start(void *, void *, int);
-void *Memory_New(u32);
 #pragma push
 #pragma optimize_for_size on
 
@@ -538,8 +535,6 @@ extern "C" { }
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void UpdateTask_Create(void*);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -1530,7 +1525,6 @@ void *PlayTask_Create(void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" int UpdateTask_OnMessage(void *, void *);
 extern "C" int fn_1_3DD124(Obj3DD124 *arg0, Arg3DD124 *arg1) {
     if (arg1->f4 == 1) {
         if (arg0->v1C() == 0) {
@@ -1548,11 +1542,6 @@ int fn_1_3DD190(void) { return 1; }
 extern "C" void PlayTask_Update(Obj6928D8 *self) { (self->*self->m38)(); }
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" int UpdateTask_OnMessage(void *, void *);
-#pragma cplusplus reset
-
-extern int UpdateTask_OnMessage(void *, void *);
 void fn_1_3DD1C0(void) {
 }
 
@@ -2749,7 +2738,6 @@ void Runner_RollInjury(s32 n, s32 type) {
     }
 }
 
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_131D04[3] = { 0, (void *)0xffffffff, (void *)PlayTask_WaitHomeRunScene };
 void *lbl_1_data_131D10[3] = { 0, (void *)0xffffffff, (void *)PlayTask_WaitScene };
 void *lbl_1_data_131D1C[3] = { 0, (void *)0xffffffff, (void *)PlayTask_UpdatePlay };

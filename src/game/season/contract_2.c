@@ -1,5 +1,10 @@
 /* Functions from 0x005C9C80 to 0x005CC69C of ovl_main. */
 #include "common.h"
+#include "game/screen.h"
+#include "engine/sound/sound.h"
+#include "engine/scene/node.h"
+#include "engine/system/engine.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 #include "unk8003E330.h"
@@ -92,7 +97,6 @@ typedef struct { void *vt; u8 a; u8 b; u8 pad[2]; Obj5CB9E0Body body; } Obj5CB9E
 s32 Season_GetYearIndex(void);
 extern s32 lbl_1_bss_2096C;
 
-extern void Memory_Delete(void *);
 typedef struct Node5CBE84 Node5CBE84;
 struct Node5CBE84 {
     u8 pad[0x50];
@@ -126,7 +130,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern void *Memory_New(s32);
 
 extern s32 Season_CountTeams(void);
 extern int Random_GetRange(s32, s32);
@@ -203,7 +206,6 @@ extern s32 RosterPlan_GetRole(void *, void *);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -237,9 +239,6 @@ extern "C" void BracketSegment_GrowDown(u8 *arg0);
 extern "C" void *FreeAgentMarket_Destroy(void *arg0, s32 arg1);
 extern "C" void *FreeAgentMap_Destroy(void *, int);
 extern "C" void PlayerOffers_Accept(void);
-extern "C" void Node_SetVisible(void);
-extern "C" void Node_DrawEntry(void);
-extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
@@ -247,8 +246,6 @@ extern "C" void Pane_UpdateMatrix(void);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern const f32 lbl_1_rodata_3D180[];
 typedef struct { u32 a, b, c; } Pmf5CA408;
 extern void *lbl_1_data_1505D8[];
@@ -1258,7 +1255,6 @@ extern int NumberTree_IsLess(void *, void *, void *);
 void FreeAgentTree_Recolor(Tree5CC1A0 *, Node5CBE84 *);
 void FreeAgentTree_Rebalance(void *, Node5CBE84 *);
 void *FreeAgentNode_Init(u8 *, const u16 *, s32, s32, s32, s32, s32);
-s32 Memory_NewInHeap(s32, s32);
 void FreeAgentMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3) {
     FreeAgentMapIter_Set((int *)arg0, (int)FreeAgentTree_Insert((char *)arg1 + 4, arg2, arg3));
 }

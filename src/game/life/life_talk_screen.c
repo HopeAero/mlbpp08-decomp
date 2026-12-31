@@ -1,5 +1,9 @@
 /* Functions from 0x00419B5C to 0x00421114 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/2d/update_task.h"
+#include "engine/2d/picture.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
 #include "engine/2d/pane.h"
 
 typedef struct FilePair41C470 { s32 file[2]; } FilePair41C470;
@@ -64,7 +68,6 @@ void LifeStepStack_GoNext(void *);
 typedef struct S41C3 { s32 a, b, c; } S41C3;
 typedef struct S41C2 { s32 a, b; } S41C2;
 static inline void S41C2_pick(s32 *dst, S41C2 *t, s32 i) { *dst = ((s32 *)t)[i]; }
-void *Memory_New(u32);
 void *LifeTalkScreen_Create(void *);
 void LifeTalkScreen_LoadFigure(u8 *);
 void LifeTalkScreen_CreateFigure(u8 *);
@@ -73,7 +76,6 @@ void LifeTalkScreen_BuildFigure(u8 *);
 void fn_1_41CCE4(void);
 void fn_1_41CCE8(void);
 
-void Task_Start(void *, void *, s32);
 void TalkScreen_Release(void *);
 void Screen_StartBuild(void *);
 s32 Life_GetAgent(void *);
@@ -88,7 +90,6 @@ extern void LifeStepStack_GoNextOuter(void *);
 extern void CharacterViews_LoadFiles(void *);
 extern int CharacterViews_WaitFiles(void *);
 void *LifeTalkCalls_New(void *);
-extern void Memory_Delete(void *);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -109,7 +110,6 @@ extern void *TalkScreen_Create(void *);
 extern void PanelHolder_Init(void *, int);
 extern void HelpBoxHolder_Init(void *, int);
 extern void LifePlayerBoxHolder_Init(void *, int);
-extern void Picture_Create(void *);
 extern void LifeStepStack_Create(s32 *);
 extern void LifeStepStack_SetOwner(int *, int);
 extern void LifeStoryPictureHolder_Init(int *, int);
@@ -152,7 +152,6 @@ void *LifeTalkScreen_Create(void *arg0) {
 
 extern void LifeStatus_ReleaseTeam(void);
 extern int LifeStepStack_Destroy(int, int);
-extern void Picture_Destroy(void *, int);
 extern void *LifeStoryPictureHolder_Destroy(void *, int);
 extern void *LifeBackdropHolder_Destroy(void *, int);
 extern void *LifeTalkFaceHolder_Destroy(void *, int);
@@ -248,7 +247,6 @@ extern void *SeasonMessage_Add(void *, s32, s32, s32, s32);
 extern void TextWindow_SetCursorEnabled(void *, s32);
 extern void TextWindow_SetPosXY(void *, f32, f32);
 extern void TextWindow_SetLineHeight(void *, s32, void *);
-extern s16 *Layout_GetPlace(s32, s32);
 /* Adds the box where the words of the talks are written. */
 void *LifeTalkScreen_AddMessage(void *arg0) {
     s16 *a[2];
@@ -303,8 +301,6 @@ void *LifeContactPlate_New(s32, s32);
 u32 LifePortraitFrame_GetNamePlace(void *);
 u32 LifePortraitFrame_GetFacePlace(void *);
 void *LifeTalkFace_New(s32);
-s16 *Layout_GetPlace(s32, s32);
-void Picture_Load(void *, s32, s32);
 }
 extern const s32 lbl_1_rodata_14CE8;
 extern "C" void LifeBackdropHolder_Set(void *a0, void *a1);
@@ -1732,7 +1728,6 @@ extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 void *lbl_1_data_134C80[108] = {
     0, 0, (void *)LifeTalkScreen_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)LifeTalkScreen_RunFrame, (void *)LifeTalkScreen_Release, (void *)TalkScreen_Init,
