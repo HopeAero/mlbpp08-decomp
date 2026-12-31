@@ -25,7 +25,7 @@ struct V575F18 { virtual void v0(); virtual void v1(); virtual void v2(); virtua
 #pragma cplusplus reset
 
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void ButtonPicture_SetButton(void *, void *, void *);
+extern void ButtonPicture_SetButton(void *, s32, s32);
 extern void PageArrows_InitCount(void *, s32);
 extern const u32 lbl_1_rodata_3A598[][2];
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -431,7 +431,7 @@ extern "C" void SeasonHelp_SetControllerButton(void *arg0) {
     for (i = 0; i < 2; i++) {
         IconHolder_Set(&self->obj[i], ButtonPicture_New(arg0));
         Pane_SetRoot(IconHolder_Access(&self->obj[i]), 0);
-        ButtonPicture_SetButton(IconHolder_Access(&self->obj[i]), (void *)lbl_1_rodata_3A598[self->type][i], 0);
+        ButtonPicture_SetButton(IconHolder_Access(&self->obj[i]), (s32)lbl_1_rodata_3A598[self->type][i], 0);
     }
     mode = Input_GetControllerType(0);
     tbl = lbl_1_rodata_3A5A8;
@@ -462,7 +462,7 @@ void SeasonHelpArrows_SetButtonPair(void *arg0, s32 arg1) {
     s32 i;
     *(s32 *)((u8 *)arg0 + 0x15C) = arg1;
     for (i = 0; i < 2; i++) {
-        ButtonPicture_SetButton(IconHolder_Access((s32 *)((u8 *)arg0 + 0x154) + i), (void *)lbl_1_rodata_3A598[*(s32 *)((u8 *)arg0 + 0x15C)][i], 0);
+        ButtonPicture_SetButton(IconHolder_Access((s32 *)((u8 *)arg0 + 0x154) + i), (s32)lbl_1_rodata_3A598[*(s32 *)((u8 *)arg0 + 0x15C)][i], 0);
     }
 }
 #pragma use_lmw_stmw reset

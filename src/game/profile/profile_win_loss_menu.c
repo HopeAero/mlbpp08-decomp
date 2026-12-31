@@ -20,6 +20,7 @@
 #include "engine/2d/picture_group.h"
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/ui/panel.h"
 #pragma cplusplus on
 class Fn525AC0Del { public: virtual ~Fn525AC0Del(); };
 struct SeqOwner41D334 { u8 pad0; };
@@ -75,7 +76,6 @@ public:
     virtual void vf38(); virtual void vf3C(f32, f32);
 };
 extern "C" void Panel_SetPalette(void *, s32);
-extern "C" void *Screen_CreatePanel(s32, s32);
 #pragma cplusplus reset
 typedef struct { s32 a, b, c; } Tri53FAD0;
 typedef struct { s32 *ptr; s32 w4; s32 w8; u8 bC; } Entry53FD44;
@@ -290,12 +290,12 @@ struct S525DCC {
     void *p[7][5];
 };
 /*V*/
-extern "C" u16 *ProfileRecord_GetTotalRecord(void *);
-extern "C" u16 *ProfileRecord_GetCpuRecord(void *);
-extern "C" u16 *ProfileRecord_GetFilteredTotalRecord(void *);
-extern "C" u16 *ProfileRecord_GetFilteredCpuRecord(void *);
-extern "C" u16 *ProfileRecord_GetVersusRecord(void *, u32);
-extern "C" u16 *ProfileRecord_GetFilteredVersusRecord(void *, u32);
+extern "C" u8 *ProfileRecord_GetTotalRecord(u8 *);
+extern "C" u8 *ProfileRecord_GetCpuRecord(u8 *);
+extern "C" u8 *ProfileRecord_GetFilteredTotalRecord(u8 *);
+extern "C" u8 *ProfileRecord_GetFilteredCpuRecord(u8 *);
+extern "C" u8 *ProfileRecord_GetVersusRecord(u8 *, s32);
+extern "C" u8 *ProfileRecord_GetFilteredVersusRecord(u8 *, s32);
 extern "C" void *ProfileRecord_GetSlot(void);
 extern "C" void ProfileWinLossMenu_BuildProfileName(u8 *, s32);
 extern "C" void ProfileWinLossMenu_BuildPanel(void *, s32);
@@ -308,17 +308,17 @@ extern "C" void ProfileWinLossMenu_BuildRows(void *arg0) {
     Math_ClearRect(&buf);
     S525DCC *self = (S525DCC *)arg0;
     void *team = ProfileTable_GetSelectedRecord();
-    u16 *s0 = ProfileRecord_GetTotalRecord(team);
-    u16 *s1 = ProfileRecord_GetCpuRecord(team);
-    u16 *s2 = ProfileRecord_GetFilteredTotalRecord(team);
-    u16 *s3 = ProfileRecord_GetFilteredCpuRecord(team);
+    u16 *s0 = (u16 *)ProfileRecord_GetTotalRecord((u8 *)team);
+    u16 *s1 = (u16 *)ProfileRecord_GetCpuRecord((u8 *)team);
+    u16 *s2 = (u16 *)ProfileRecord_GetFilteredTotalRecord((u8 *)team);
+    u16 *s3 = (u16 *)ProfileRecord_GetFilteredCpuRecord((u8 *)team);
     u16 *a[5];
     u16 *b[5];
     u32 kinds[5] = { 0, 1, 2, 3, 4 };
     u32 k;
     for (k = 0; k < 5; k++) {
-        a[k] = ProfileRecord_GetVersusRecord(team, kinds[k]);
-        b[k] = ProfileRecord_GetFilteredVersusRecord(team, kinds[k]);
+        a[k] = (u16 *)ProfileRecord_GetVersusRecord((u8 *)team, (u32)kinds[k]);
+        b[k] = (u16 *)ProfileRecord_GetFilteredVersusRecord((u8 *)team, (u32)kinds[k]);
     }
     u16 val[7][5] = {
         { s0[0], s0[1], s0[2], s2[0], s2[1] },
@@ -426,7 +426,7 @@ extern "C" __declspec(weak) void Math_ClearRect(void *color) {
 
 #pragma cplusplus on
 extern "C" void *Label_Add(s32, s32, u16);
-extern "C" void *ProfileRecord_GetName(s32);
+extern "C" void *ProfileRecord_GetName(void *);
 extern "C" const u32 lbl_1_rodata_14CE8;
 extern "C" void ProfileWinLossMenu_BuildProfileName(u8 *self, s32 idx) {
     f32 pos[4] __attribute__((aligned(16)));
@@ -443,7 +443,7 @@ extern "C" void ProfileWinLossMenu_BuildProfileName(u8 *self, s32 idx) {
     Pane_SetRoot(((VObj526550 **)(self + 0x2954))[idx], 0);
     item = ProfileTable_GetRecord(tbl.v[idx]);
     if (ProfileRecord_IsUsed(item) != 0) {
-        ((VObj526550 **)(self + 0x2954))[idx]->vf40(ProfileRecord_GetName((s32)item));
+        ((VObj526550 **)(self + 0x2954))[idx]->vf40(ProfileRecord_GetName((void *)item));
     } else {
         ((VObj526550 **)(self + 0x2954))[idx]->vf40(Profile_GetText(2));
     }
@@ -464,7 +464,7 @@ extern "C" void ProfileWinLossMenu_BuildPanel(void *arg0, s32 idx) {
     s32 pos[3][2] = { { 0x1FA, 0x38 }, { 0x1FA, 0x38 }, { 0x1FA, 0xEA } };
     s16 *ofs = Layout_GetPlace(*(s32 *)((u8 *)gProfileWinLossFiles), ids[idx]);
 
-    ((VObj527224 **)(self + 0x2938))[idx] = (VObj527224 *)Screen_CreatePanel(Screen_GetLayer(arg0, 4), 0);
+    ((VObj527224 **)(self + 0x2938))[idx] = (VObj527224 *)Screen_CreatePanel((void *)Screen_GetLayer(arg0, 4), 0);
     Pane_SetRoot(((VObj527224 **)(self + 0x2938))[idx], 0);
     ((VObj527224 **)(self + 0x2938))[idx]->vf3C(pos[idx][0], pos[idx][1]);
     Pane_SetPosXY(((VObj527224 **)(self + 0x2938))[idx], ofs[0], ofs[1]);

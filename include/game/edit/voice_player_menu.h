@@ -25,6 +25,7 @@ s32 VoicePreview_ChooseColor(void *);
 void VoicePreview_Reset(void *);
 void VoiceMenu_LowerPhrases(void);
 void VoiceMenu_RestorePhrases(void);
+void VoiceMenu_Open(void *, void *);
 
 #ifdef __cplusplus
 }

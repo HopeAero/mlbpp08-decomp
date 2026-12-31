@@ -32,6 +32,8 @@
 #include "game/profile/profile_match.h"
 #include "game/success/success_window.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/looks_editor.h"
+#include "game/save/unlocked_extras.h"
 void LifePlayerSheetMenu_BuildFigures(u8 *);
 void LifePlayerSheetMenu_WaitFigures(u8 *);
 void LifePlayerSheetMenu_ShowFigure(u8 *);
@@ -42,13 +44,10 @@ void LifePlayerSheetMenu_RequestFigureFiles(void *);
 
 void* Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
-void Screen_SetState(void *, s32);
 s32 *LifePanelList_GetAt(void *, u32);
 #pragma cplusplus on
 struct V43F95C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(s32); };
 #pragma cplusplus reset
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 void LifePlayerSheetMenu_WaitFigureFiles(u8 *);
 void LifePlayerSheetMenu_AllowFigures(void *);
 #pragma cplusplus on
@@ -57,7 +56,6 @@ public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual s32 v20();
 };
 #pragma cplusplus reset
-extern void ShopItem_LoadTable(void);
 extern void SeasonScreen_Init(void *);
 extern s32 Scene_GetPrevious(void *);
 /* An entry of the list at +0x2C28: when it was made (years count from 1900) and its text. */
@@ -83,7 +81,6 @@ public:
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *Screen_GetLayer(void *, s32);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
 extern u8 *gMatch;
 extern u8 *Life_GetNewPlayer(void);
@@ -119,7 +116,6 @@ struct VBase658 {
 
 extern "C" void SeasonScreen_Refresh(void *);
 
-extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus reset
 
@@ -368,7 +364,7 @@ void Anim_SetMoverMirrored(void *, s32);
 void MenuPitcherAnim_StartDemo(void *);
 u8 PackedPlayer_GetBattingSide(void *);
 void Pane_SetRect(void *, void *);
-void Model_SetSkinColor(void *, u8);
+void Model_SetSkinColor(void *, s32);
 u32 PackedPlayer_GetSkinColor(void *);
 u16 PackedPlayer_GetBirthYear(void *);
 u16 PackedPlayer_GetBirthMonth(void *);
@@ -387,7 +383,6 @@ void MenuBatterAnim_StartDemo(void *);
 void MenuBatterAnim_SetForm(void *, s32, s32);
 void MenuPitcherAnim_SetForm(void *, s32, s32);
 void *ShopItem_Get(u32);
-s32 ShopItem_GetNamePicture(s32);
 u8 PackedPlayer_GetMainPosition(void *);
 void LifePlayerSheetMenu_InitLine(u8 *);
 void LifePlayerSheetMenu_ShowAnswer(Scene_43E54C *);
@@ -500,7 +495,7 @@ void *LifePlayerSheetMenu_Destroy(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-extern s32 ModelFiles_Get();
+extern void *ModelFiles_Get(void);
 extern s32 ModelFiles_HasMemory();
 extern s32 ModelFiles_ReleaseMemory();
 extern void ModelFiles_ReleaseList(void *, s32);
@@ -551,7 +546,7 @@ extern "C" void LifePlayerSheetMenu_Release(u8 *self) {
         ModelFiles_Get();
         ModelFiles_ReleaseMemory();
     }
-    ((void (*)(s32, s32))ModelFiles_ReleaseList)(ModelFiles_Get(), 3);
+    ((void (*)(s32, s32))ModelFiles_ReleaseList)((s32)ModelFiles_Get(), 3);
     MotionFiles_Get();
     if (MotionFiles_HasMemory()) {
         MotionFiles_Get();
@@ -626,7 +621,7 @@ extern "C" void LifePlayerSheetMenu_BuildStep(Scene_43E54C *self) {
     Math_ClearVec4(&last);
     Math_ClearVec4(&place);
     ShopItem_LoadTable();
-    Screen_AttachNode(self->pane, Screen_GetLayer(self, 12));
+    Screen_AttachNode(self->pane, (void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(self->pane, 0);
     self->bubble = (Bubble_43E54C *)Screen_CreatePanel(self->pane, 0);
     Pane_SetRoot(self->bubble, 0);
@@ -718,7 +713,7 @@ extern "C" void LifePlayerSheetMenu_BuildStep(Scene_43E54C *self) {
     SeasonTeamCell_SetTeam(self->position, Life_FindClubIndex(PackedPlayer_GetRecordTeam(player)), 2, 0);
     LifePlayerSheetMenu_InitLine((u8 *)self);
     for (u8 i = 0; i < 11; i++) {
-        Panel_43E54C *panel = (Panel_43E54C *)makePanels_43E54C[i](self, Screen_GetLayer(self, 11));
+        Panel_43E54C *panel = (Panel_43E54C *)makePanels_43E54C[i](self, (void *)Screen_GetLayer(self, 11));
         panel->vf1C(0);
         Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(0xFA3, 0x4000011C));
         panel->setPosition(place.x, place.y);
@@ -940,8 +935,8 @@ extern "C" void LifePlayerSheetMenu_ShowAnswer(Scene_43E54C *self) {
     void *player = Life_GetNewPlayer();
     switch (self->line) {
     case -1:
-        Model_SetSkinColor(&self->pitcher, PackedPlayer_GetSkinColor(player));
-        Model_SetSkinColor(&self->batter, PackedPlayer_GetSkinColor(player));
+        Model_SetSkinColor(&self->pitcher, (u8)PackedPlayer_GetSkinColor(player));
+        Model_SetSkinColor(&self->batter, (u8)PackedPlayer_GetSkinColor(player));
         break;
     case 0:
         {
@@ -1004,12 +999,12 @@ extern "C" void LifePlayerSheetMenu_ShowAnswer(Scene_43E54C *self) {
             choice = PackedPlayer_GetPitchingForm(player);
             MenuPitcherAnim_SetForm(self->pitcherForm, choice, 0);
             MenuPitcherAnim_StartDemo(self->pitcherForm);
-            text = ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(ShopItem_FindByPitchingForm(choice))));
+            text = (s32)ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(ShopItem_FindByPitchingForm(choice))));
         } else {
             choice = PackedPlayer_GetBattingForm(player);
             MenuBatterAnim_SetForm(self->batterForm, choice, 0);
             MenuBatterAnim_StartDemo(self->batterForm);
-            text = ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(ShopItem_FindByBattingForm(choice))));
+            text = (s32)ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(ShopItem_FindByBattingForm(choice))));
         }
         if (LifeInputPanel_GetStep(*(void **)LifePanelList_At(self->panels, 6)) >= 1) {
             Picture_Load(&self->answers[5], 0x104E, text);
@@ -1111,8 +1106,8 @@ extern "C" void LifePlayerSheetMenu_ShowAllAnswers(Scene_43E54C *self) {
     for (u8 i = 0; i < 11; i++) {
         switch (i) {
         case -1:
-            Model_SetSkinColor(&self->pitcher, PackedPlayer_GetSkinColor(player));
-            Model_SetSkinColor(&self->batter, PackedPlayer_GetSkinColor(player));
+            Model_SetSkinColor(&self->pitcher, (u8)PackedPlayer_GetSkinColor(player));
+            Model_SetSkinColor(&self->batter, (u8)PackedPlayer_GetSkinColor(player));
             break;
         case 0:
             {
@@ -1160,14 +1155,14 @@ extern "C" void LifePlayerSheetMenu_ShowAllAnswers(Scene_43E54C *self) {
                     MenuPitcherAnim_SetForm(self->pitcherForm, choice, 0);
                     MenuPitcherAnim_StartDemo(self->pitcherForm);
                 }
-                text = ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(ShopItem_FindByPitchingForm(choice))));
+                text = (s32)ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(ShopItem_FindByPitchingForm(choice))));
             } else {
                 choice = PackedPlayer_GetBattingForm(player);
                 if (self->modelsReady != 0) {
                     MenuBatterAnim_SetForm(self->batterForm, choice, 0);
                     MenuBatterAnim_StartDemo(self->batterForm);
                 }
-                text = ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(ShopItem_FindByBattingForm(choice))));
+                text = (s32)ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(ShopItem_FindByBattingForm(choice))));
             }
             Picture_Load(&self->answers[5], 0x104E, text);
             number = LifePlayerSheetMenu_GetFormNumber(self, choice);
@@ -1316,20 +1311,20 @@ void LifePlayerSheetMenu_RunFigures(u8 *arg0) {
 
 /* Reserves the room for the two figures and their movements. */
 void LifePlayerSheetMenu_ReserveFigures(void *arg0) {
-    ModelFiles_CreateMemory(ModelFiles_Get(), 2, 12);
+    ModelFiles_CreateMemory((s32)ModelFiles_Get(), 2, 12);
     MotionFiles_CreateMemory(MotionFiles_Get(), 0, 1, 4);
     *(s32 *)((u8 *)arg0 + 0xA188) = 1;
 }
 
 /* Asks for the common files of the figures. */
 void LifePlayerSheetMenu_RequestFigureFiles(void *arg0) {
-    Model_LoadFiles(ModelFiles_Get(), 3);
+    Model_LoadFiles((s32)ModelFiles_Get(), 3);
     *(s32 *)((u8 *)arg0 + 0xA188) = 2;
 }
 
 /* Looks whether the common files of the figures are in. */
 void LifePlayerSheetMenu_WaitFigureFiles(u8 *arg0) {
-    if (ModelFiles_IsListReady(ModelFiles_Get(), 3) != 0) {
+    if (ModelFiles_IsListReady((s32)ModelFiles_Get(), 3) != 0) {
         *(s32 *)(arg0 + 0xA188) = 3;
     }
 }
@@ -1351,7 +1346,7 @@ extern void Model_SetLoadsOwnFiles(void *, s32);
 void Model_SetPosition(void *, void *);
 extern void Model_SetFieldRole(void *, s32);
 extern int PackedPlayer_GetUniformNumber();
-extern int Model_SetUniform();
+extern void Model_SetUniform(void *, void *);
 extern u8 *Uniform_GetClubUniform(s32, s32);
 extern int PackedPlayer_GetFace();
 extern void Model_SetAccessory1(void *, s32);
@@ -1663,16 +1658,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
 void *lbl_1_data_137390[60] = {
     0, 0, (void *)LifePlayerSheetMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)LifePlayerSheetMenu_Release, (void *)SeasonScreen_Init,

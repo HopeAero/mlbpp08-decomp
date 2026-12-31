@@ -98,7 +98,7 @@ void *InjuriesPanel_Create(void *arg0, int arg1, int arg2);
 extern void *MessageQueue_GetDetails();
 extern void *WindowHolder_Access(void *);
 extern void *PlayerRowHolder_Get(void *);
-extern void PlayerNameCard_ShowPlayer(void *, int);
+extern void PlayerNameCard_ShowPlayer(void *, void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -298,7 +298,7 @@ extern "C" void InjuriesPanel_Build(void *self_) {
     for (i = 0; i < 6; i++) {
         if (p->h[i] != 0) {
             ((O5E9754 *)WindowHolder_Access(&self->a[i]))->v10(1);
-            PlayerNameCard_ShowPlayer(PlayerRowHolder_Get(&self->b[i]), p->h[i]);
+            PlayerNameCard_ShowPlayer(PlayerRowHolder_Get(&self->b[i]), (void *)p->h[i]);
             ((O5E9754 *)PlayerRowHolder_Get(&self->b[i]))->v10(1);
             ((O5E9754 *)LabelHolder_Access(&self->m[i]))->v40(StatText_Get(0, p->m1c - 1));
             ((O5E9754 *)LabelHolder_Access(&self->m[i]))->v10(1);

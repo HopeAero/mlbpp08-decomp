@@ -5,6 +5,9 @@
 #include "engine/2d/palette_anim.h"
 #include "engine/file/disc_queue.h"
 #include "engine/math/vec.h"
+#include "engine/2d/pane.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 
 typedef struct Unk80021D5C {
     u8 unk0[0x54];
@@ -37,8 +40,7 @@ static inline Unk80021040 *Fn800211D8Find(Unk80021040 *arg0, s32 id) {
     }
     return 0;
 }
-M2C_UNK Picture_SetPalettes(s32, s32);
-M2C_UNK Memory_DeleteArray(s32);
+void Picture_SetPalettes(void *, void *);
 extern void *lbl_8014EB50[];
 typedef struct Unk80021FCC {
     void *vtbl;
@@ -60,8 +62,6 @@ typedef struct Unk80021FCC {
 } Unk80021FCC;
 
 void *UpdateTask_Create(void *);
-s32 Memory_New(s32);
-s32 Task_Start(s32, s32, s32);
 
 typedef struct Unk80021D4C {
     u8 unk0[0x54];
@@ -88,12 +88,11 @@ extern s32 UpdateTask_OnMessage(void *, void *);
 
 
 extern void *UpdateTask_Destroy(void*, int);
-extern void Memory_Delete(void*);
 
 
 void *PictureGroup_ResolveData(s32 arg0, s32 arg1) {
     M2C_UNK FileData_GetAddress();
-    s32 Picture_ResolveData(s32, s32);
+    void *Picture_ResolveData(s32, u32);
     s32 off;
     u32 i;
     void *p = (void *)FileData_GetAddress(arg0, arg1);
@@ -101,7 +100,7 @@ void *PictureGroup_ResolveData(s32 arg0, s32 arg1) {
         M2C_FIELD(p, s32 *, 8) = FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 8));
         M2C_FIELD(p, s32 *, 0x10) = FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x10));
         for (i = 0, off = 0; i < M2C_FIELD(p, u8 *, 0xC); i++, off += 4) {
-            *(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off) = Picture_ResolveData(arg0, *(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off));
+            *(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off) = (s32)Picture_ResolveData(arg0, (s32)(*(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off)));
         }
     }
     return p;
@@ -140,7 +139,7 @@ s32 Layout_CopyPoint(f32 *arg0, const s16 *arg1) {
 
 s32 PictureGroup_New(s32 arg0) {
     extern void *lbl_8014EB50[];
-    s32 p = Memory_New(0x50);
+    s32 p = (s32)Memory_New(0x50);
     if (p != 0) {
         UpdateTask_Create((struct Unk80022380 *)p);
         M2C_FIELD(p, void ***, 0) = lbl_8014EB50;
@@ -152,7 +151,7 @@ s32 PictureGroup_New(s32 arg0) {
         M2C_FIELD(p, s32 *, 0x4C) = 5;
     }
     if (p != 0) {
-        p = Task_Start(p, arg0, -1);
+        p = (s32)Task_Start((void *)p, (void *)arg0, -1);
     }
     return p;
 }
@@ -174,7 +173,7 @@ static inline void Clear_80020E5C(Unk80021040 *arg0) {
         }
         if (arg0->elements != 0) {
             if (arg0->elements != 0) {
-                Memory_DeleteArray((s32)(arg0->elements - 0x10));
+                Memory_DeleteArray((void *)((arg0->elements - 0x10)));
             }
             arg0->elements = 0;
         }
@@ -195,16 +194,17 @@ extern "C" s32 PictureGroup_Load(Unk80021040 *arg0, s32 arg1, u32 arg2) {
 #pragma pop
 
 
-void PictureGroup_SetParent(void *arg0, s32 arg1) {
+void PictureGroup_SetParent(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
 }
 
 s32 PictureGroup_FindPicture(Unk80021040 *arg0, s32 arg1, s32 arg2) {
-    s32 Picture_ResolveData(s32, s32);
+    void *Picture_ResolveData(s32, u32);
     u32 Picture_GetData(s32);
     u32 i;
     s32 off;
-    u32 id = Picture_ResolveData(arg1, arg2);
+    u32 id = (s32)Picture_ResolveData(arg1, (s32)arg2);
     for (i = 0, off = 0; i < arg0->data[0xC]; off += 0xC0, i++) {
         u32 cur = Picture_GetData(*(s32 *)(arg0->elements + off));
         if (cur == id) {
@@ -215,19 +215,17 @@ s32 PictureGroup_FindPicture(Unk80021040 *arg0, s32 arg1, s32 arg2) {
 }
 
 void PictureGroup_SetRoot(Unk80021040 *arg0, s32 arg1) {
-    M2C_UNK Pane_SetRoot(s32, s32);
     s32 off;
     u32 i;
     arg0->isRoot = arg1;
     for (i = 0, off = 0; i < arg0->count; off += 0xC0, i++) {
         if (*(s32 *)(arg0->elements + off) != 0) {
-            Pane_SetRoot(*(s32 *)(arg0->elements + off), arg1);
+            Pane_SetRoot((void *)(*(s32 *)(arg0->elements + off)), arg1);
         }
     }
 }
 
 s32 PictureGroup_SetPosXY(Unk80021040 *arg0, s32 arg1, f32 x, f32 y) {
-    void Pane_SetPosXY(void *, f32, f32);
     u32 i;
     s32 off;
     if (arg1 != 0) {
@@ -249,7 +247,6 @@ s32 PictureGroup_SetPosXY(Unk80021040 *arg0, s32 arg1, f32 x, f32 y) {
 }
 
 s32 PictureGroup_SetY(Unk80021040 *arg0, s32 arg1, f32 arg2) {
-    void Pane_SetY(void *, f32);
     u32 i;
     s32 off;
     if (arg1 != 0) {
@@ -272,9 +269,9 @@ s32 PictureGroup_SetY(Unk80021040 *arg0, s32 arg1, f32 arg2) {
 
 #pragma dont_inline on
 void PictureGroup_SetPosXYByData(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
-    s32 Picture_ResolveData(s32, s32);
+    void *Picture_ResolveData(s32, u32);
     s32 PictureGroup_SetPosXY(Unk80021040 *, s32, f32, f32);
-    PictureGroup_SetPosXY((Unk80021040 *)arg0, Picture_ResolveData(arg1, arg2), farg0, farg1);
+    PictureGroup_SetPosXY((Unk80021040 *)arg0, (s32)Picture_ResolveData(arg1, (s32)arg2), farg0, farg1);
 }
 #pragma dont_inline reset
 
@@ -285,7 +282,8 @@ struct VObj80021334 {
     virtual void v10(s32);
 };
 #pragma use_lmw_stmw on
-extern "C" s32 PictureGroup_Show(Unk80021040 *arg0, s32 arg1, s32 arg2) {
+extern "C" s32 PictureGroup_Show(Unk80021040 *arg0, s32 arg1, void *arg2_) {
+    s32 arg2 = (s32)arg2_;
     u32 i;
     s32 off;
     if (arg2 != 0) {
@@ -329,7 +327,7 @@ extern "C" void *PictureGroup_Destroy(void *arg0, s32 arg1) {
             }
             if (*(u8 **)((u8 *)arg0 + 0x40) != 0) {
                 if (*(u8 **)((u8 *)arg0 + 0x40) != 0) {
-                    Memory_DeleteArray((s32)(*(u8 **)((u8 *)arg0 + 0x40) - 0x10));
+                    Memory_DeleteArray((void *)((*(u8 **)((u8 *)arg0 + 0x40) - 0x10)));
                 }
                 *(void **)((u8 *)arg0 + 0x40) = 0;
             }
@@ -364,7 +362,7 @@ extern "C" void PictureGroup_End(Unk80021040 *arg0) {
         }
         if (arg0->elements != 0) {
             if (arg0->elements != 0) {
-                Memory_DeleteArray((s32)(arg0->elements - 0x10));
+                Memory_DeleteArray((void *)((arg0->elements - 0x10)));
             }
             arg0->elements = 0;
         }
@@ -408,7 +406,7 @@ static inline void Clear_800215F0(Group_800215F0 *self) {
         }
         if (self->elements != 0) {
             if (self->elements != 0) {
-                Memory_DeleteArray((s32)((u8 *)self->elements - 0x10));
+                Memory_DeleteArray((void *)(((u8 *)self->elements - 0x10)));
             }
             self->elements = 0;
         }
@@ -418,11 +416,8 @@ static inline void Clear_800215F0(Group_800215F0 *self) {
 extern "C" void PictureGroup_InitElement(void *);
 #pragma use_lmw_stmw off
 extern "C" s32 PictureGroup_Build(Group_800215F0 *self) {
-    extern void *Memory_NewArray(u32);
     extern void *__construct_new_array(void *, void (*)(void *), void (*)(void *), u32, u32);
     extern void *memset(void *, int, u32);
-    extern s32 Memory_New(s32);
-    extern void Pane_SetRoot(void *, s32);
     if (self->count != self->table->count) {
         Clear_800215F0(self);
         u32 n = self->table->count;
@@ -512,7 +507,6 @@ struct Group_8002183C { u8 pad0[0x40]; Element_8002183C *elements; u32 count; };
 extern "C" {
 void Node_SetColor(void *, void *);
 void Pane_SetPos(void *, void *);
-void Pane_SetScale(void *, void *);
 Color_8002183C Math_LerpVec4(const f32 *, const f32 *, f32);
 }
 #pragma ppc_iro_level 1
@@ -584,18 +578,17 @@ extern "C" void PictureGroup_Animate(void *arg0) {
 #pragma pop
 
 
-s32 Memory_New(s32);
-s32 Task_Start(s32, s32, s32);
-void PaletteAnim_New(s32 arg0) {
-    s32 result = Memory_New(0x60);
+void PaletteAnim_New(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
+    s32 result = (s32)Memory_New(0x60);
     if (result != 0) result = (s32)PaletteAnim_Create((Unk80021FCC *)result);
-    if (result != 0) Task_Start(result, arg0, -1);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, -1);
 }
 
 #pragma use_lmw_stmw on
 void PaletteAnim_Load(u8 *arg0, s32 arg1, void *arg2) {
     extern M2C_UNK FileData_GetAddress();
-    extern s32 FileData_LoadPalette(s32, s32);
+    extern void *FileData_LoadPalette(s32, s32);
     u8 *obj = (u8 *)FileData_GetAddress(arg1, arg2);
     u32 i;
     s32 off;
@@ -605,7 +598,7 @@ void PaletteAnim_Load(u8 *arg0, s32 arg1, void *arg2) {
         i = 0;
         off = 0;
         for (; i < obj[0xB]; i++) {
-            *(s32 *)(*(u8 **)(obj + 0x10) + off) = FileData_LoadPalette(arg1, *(s32 *)(*(u8 **)(obj + 0x10) + off));
+            *(s32 *)(*(u8 **)(obj + 0x10) + off) = (s32)FileData_LoadPalette(arg1, *(s32 *)(*(u8 **)(obj + 0x10) + off));
             off += 4;
         }
     }
@@ -617,12 +610,13 @@ void PaletteAnim_Load(u8 *arg0, s32 arg1, void *arg2) {
     }
 }
 #pragma use_lmw_stmw reset
-void PaletteAnim_SetPicture(Unk80021FCC *arg0, s32 arg1) {
+void PaletteAnim_SetPicture(Unk80021FCC *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     if (arg0->picture != 0 && Picture_GetPalettes(arg0->picture) == arg0->palettes) {
-        Picture_SetPalettes(arg0->picture, arg0->savedPalettes);
+        Picture_SetPalettes((void *)arg0->picture, (void *)arg0->savedPalettes);
     }
     if (arg0->copyBuffer != 0) {
-        Memory_DeleteArray(arg0->copyBuffer);
+        Memory_DeleteArray((void *)arg0->copyBuffer);
         arg0->copyBuffer = 0;
     }
     arg0->picture = arg1;
@@ -631,7 +625,8 @@ void PaletteAnim_SetPicture(Unk80021FCC *arg0, s32 arg1) {
     }
 }
 
-void PaletteAnim_SetPart(void *arg0, s32 arg1) {
+void PaletteAnim_SetPart(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0x44) = arg1;
 }
 
@@ -654,7 +649,6 @@ void PaletteAnim_SetSpeed(void *arg0, f32 farg0) {
 
 
 extern void *UpdateTask_Destroy(void *, int);
-extern void Memory_Delete(void *);
 
 
 #pragma function_align 4

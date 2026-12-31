@@ -6,10 +6,10 @@
 #include "engine/2d/pane.h"
 #include "game/match/hud/batter_panel.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/screen.h"
 
 
 
-extern void Screen_AttachNode(void *, s32);
 
 
 extern s32 Node_IsVisible(void *);
@@ -170,7 +170,7 @@ extern "C" void SpeedPanel_SetVisible(u8 *arg0, s32 arg1) {
 /* Creates the pictures of the sign of the speed, with the buttons of the controller in use. */
 extern "C" void SpeedPanel_Build(void *arg0) {
     u8 *self = (u8 *)arg0;
-    Screen_AttachNode(self + 0x10, *(s32 *)(self + 4));
+    Screen_AttachNode(self + 0x10, (void *)(*(s32 *)(self + 4)));
     *(void **)(self + 0xF0) = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(*(void **)(self + 0xF0), 0x344, 0x4005303C);
     SurfBuilder_AddGroup(*(void **)(self + 0xF0), 0x344, 0x400530A8);
@@ -181,15 +181,15 @@ extern "C" void SpeedPanel_Build(void *arg0) {
     } else {
         SurfBuilder_AddGroup(*(void **)(self + 0xF0), 0x344, 0x40053218);
     }
-    Screen_AttachNode(self + 0x100, (s32)(self + 0x10));
+    Screen_AttachNode(self + 0x100, (void *)((self + 0x10)));
     Picture_SetData(self + 0x100, SurfBuilder_Build(*(void **)(self + 0xF0), 1));
     Pane_SetPosXY(self + 0x100, 370.0f, 16.0f);
     *(void **)(self + 0x200) = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(*(void **)(self + 0x200), 0x344, 0x40053758);
-    Screen_AttachNode(self + 0x210, (s32)(self + 0x100));
+    Screen_AttachNode(self + 0x210, (void *)((self + 0x100)));
     Pane_SetRoot(self + 0x210, 0);
     Picture_SetData(self + 0x210, SurfBuilder_Build(*(void **)(self + 0x200), 1));
-    Screen_AttachNode(self + 0x310, (s32)(self + 0x100));
+    Screen_AttachNode(self + 0x310, (void *)((self + 0x100)));
     Pane_SetRoot(self + 0x310, 0);
     Picture_Load(self + 0x310, 0x344, lbl_1_data_10B38[(u8)QuickPlay_GetAskedSpeed()]);
 }

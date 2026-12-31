@@ -19,6 +19,12 @@
 #include "game/ui/text_picture.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/menu/lineup_menu.h"
+#include "game/screen.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct Sprite1E5B0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
@@ -73,7 +79,6 @@ void BattingOrderMenu_CopyOrder(void *);
 void *LineupMenu_GetCard(void *, s32);
 void PlayerCard_SetPlayer(void *, void *);
 void PlayerCard_SetInjury(void *, void *);
-extern void *fn_1_E4E08(void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 #pragma cplusplus on
 class D7A2CObj {
@@ -91,7 +96,6 @@ struct MarkFlags198B0 {
     u32 v[5];
 };
 #pragma cplusplus reset
-void ScrollBar_SetPosition(s32, s32, s32);
 void SlideGroup_Update(void *);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsDataPressed(void *);
@@ -185,21 +189,13 @@ void BattingOrderMenu_DrawCursors(void *);
 u8 *Arrange_GetEditedSlot(void);
 u8 *Arrange_GetEditedPlayer(s32);
 s32 Player_GetPower(void *);
-void Screen_AttachNode(void *, s32);
-void LineupMenu_Build(void *);
-void Screen_AddHelpItem(void *, s32);
 #pragma cplusplus on
 struct LineupScreen1D45C;
 #pragma cplusplus reset
 void BattingOrderMenu_BuildParts(struct LineupScreen1D45C *);
-void *LineupMenu_AppendTeamLogoFile(void *, void *);
 M2C_UNK BenchList_Clear();
 extern void *memset(void *, int, u32);
 
-void fn_1_E5030(void *, s32, s32);
-void *CursorFrame_New(s32, s32);
-s32 Screen_CreatePanel(s32, s32);
-void *NumberText_Create(s32, s32, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void Panel_SetPalette(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
@@ -228,8 +224,6 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 
 #pragma dont_inline reset
 
-s32 ScrollBar_SetCount(void *, s32);
-void ScrollBar_SetPos(void *, f32, f32);
 
 #pragma cplusplus on
 
@@ -319,7 +313,6 @@ s32 ListCursor_MoveRight(void *);
 
 #pragma dont_inline reset
 
-void Screen_DetachNode(void *);
 
 #pragma dont_inline on
 
@@ -341,7 +334,7 @@ extern void *Pane_Destroy(void *, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Input_GetButtonPicture(void *, void *);
+extern "C" void Input_GetButtonPicture(s32, void *);
 struct S162E8 {
 #define P(o) virtual void p##o();
     P(08)P(0C)P(10)P(14)P(18)P(1C)P(20)P(24)P(28)P(2C)P(30)P(34)P(38)P(3C)P(40)P(44)P(48)P(4C)P(50)P(54)P(58)P(5C)P(60)P(64)P(68)P(6C)P(70)P(74)P(78)P(7C)P(80)P(84)P(88)P(8C)P(90)P(94)P(98)P(9C)P(A0)P(A4)P(A8)P(AC)P(B0)P(B4)P(B8)P(BC)P(C0)P(C4)P(C8)P(CC)P(D0)P(D4)P(D8)P(DC)
@@ -402,7 +395,6 @@ typedef struct Pair8 Pair8;
 
 #pragma cplusplus on
 extern "C" {
-void Screen_AddHelpItem(void *, s32); 
 }
 #pragma use_lmw_stmw on
 
@@ -443,9 +435,8 @@ s32 Input_IsAcceptPressed(s32);
 
 #pragma cplusplus on
 extern "C" {
-void ScrollBar_SetPosition(s32, s32, s32); 
 void PlayerCard_SetPlayer(void *, void *); void PlayerCard_SetInputLocked(void *, bool); 
-void *fn_1_E4E08(void *); void PlayerSheet_ShowPlayer(void *, void *); void PlayerCard_SetInjury(void *, void *); 
+ void PlayerSheet_ShowPlayer(void *, void *); void PlayerCard_SetInjury(void *, void *); 
 }
 #pragma fp_contract off
 
@@ -535,7 +526,6 @@ void *BattingOrderMenu_New(void *arg0) {
 /* Prepares the batting order screen. */
 void *BattingOrderMenu_Create(void *arg0) {
     extern void *lbl_1_data_259C[];
-    extern void *LineupMenu_Create(void *);
     extern void *OrderRow_Create(void *);
     extern void *OrderRow_Destroy(void *, int);
     extern s32 BenchList_Create(s32);
@@ -596,7 +586,6 @@ void *PictureList_CreateEnd(void *);
 void CursorList_InitPlace(int *, int);
 void OrderRow_Release(void *);
 void *CursorList_CreateEnd(void *);
-extern void LineupMenu_Release(void *);
 #pragma cplusplus on
 struct V1B53CObj { virtual void vf08(int); };
 #pragma cplusplus reset
@@ -976,7 +965,6 @@ extern "C" void *PictureList_GetEntry(void *arg0) {
 /* Makes a new place of a list of pictures equal to another one. */
 void PictureList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
-extern void *LineupMenu_Destroy(void *, s32);
 /* Frees the batting order screen. */
 void *BattingOrderMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -1015,7 +1003,6 @@ void fn_1_1B448(u8 *, u8);
 void *fn_1_1B450(u8 *);
 void fn_1_1B458(void *, s32);
 void fn_1_1B460(void *, s32);
-void LineupMenu_Init(void *);
 
 #pragma cplusplus on
 struct Obj1B3BC {
@@ -1160,7 +1147,7 @@ void BattingOrderMenu_Refresh(void *arg0) {
 void BattingOrderMenu_EndSwap(void *arg0) {
     fn_1_17308(arg0);
     if (M2C_FIELD(arg0, u8 *, 0x30F4) != 0) {
-        Screen_AttachNode((char *)arg0 + 0x2F10, Screen_GetLayer(arg0, 9));
+        Screen_AttachNode((char *)arg0 + 0x2F10, (void *)Screen_GetLayer(arg0, 9));
     }
 }
 typedef struct {
@@ -1194,7 +1181,7 @@ void BattingOrderMenu_WaitSwap(void *arg0);
 class C1B7E0 { public: virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15(); virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19(); virtual void a20(); virtual void a21(); virtual void a22(); virtual void v64(); virtual void a24(); virtual void a25(); virtual void a26(); virtual void a27(); virtual void a28(); virtual void a29(); virtual void a30(); virtual void a31(); virtual void a32(); virtual void a33(); virtual void a34(); virtual void a35(); virtual void a36(); virtual void a37(); virtual void a38(); virtual void a39(); virtual void a40(); virtual void a41(); virtual void a42(); virtual void a43(); virtual s32 vB8(s32); virtual s32 vBC(); virtual void a46(); virtual void a47(); virtual void a48(); virtual void a49(); virtual void a50(); virtual void a51(); virtual void a52(); virtual void a53(); virtual void a54(); virtual void a55(); virtual void a56(); virtual void a57(); virtual void a58(); virtual void a59(); virtual void a60(); virtual void a61(); virtual void v100(); virtual void a63(); virtual void v108(); virtual void v10C(); virtual void v110(); };
 #define SELF ((C1B7E0 *)self)
 #define W(o) (*(s32 *)(self + o))
-extern "C" { void BattingOrderMenu_Cancel(Unk1C5F4 *); void BattingOrderMenu_MoveRight(S1C07C *); void LineupMenu_Update(void *); extern u8 gKeptBattingOrder[]; }
+extern "C" { void BattingOrderMenu_Cancel(Unk1C5F4 *); void BattingOrderMenu_MoveRight(S1C07C *);  extern u8 gKeptBattingOrder[]; }
 #pragma dont_inline on
 /* One frame of the batting order screen: options, moving, picking up players and changing the view. */
 extern "C" void BattingOrderMenu_Update(u8 *arg0)
@@ -1716,14 +1703,13 @@ void OrderEntry_SwapBytes(u8 *arg0, u8 *arg1) {
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" s16 PlayerPlate_GetHeight(void);
-extern "C" void ScrollBar_SetPosition(s32, s32, s32);
 /* Slides the bench list one row up. */
 extern "C" void BattingOrderMenu_ScrollBenchUp(Unk1CA08 *arg0) {
     f32 v = PlayerPlate_GetHeight();
     arg0->benchSlide.vf28();
     arg0->benchSlide.vf10(8, 0.0f, v);
     arg0->benchSlide.vf18((u8 *)arg0 + 0x4720);
-    ScrollBar_SetPosition(M2C_FIELD(arg0, s32 *, 0x2B44), --M2C_FIELD(arg0, s32 *, 0x4838) + 9, 0);
+    ScrollBar_SetPosition((void *)M2C_FIELD(arg0, s32 *, 0x2B44), --M2C_FIELD(arg0, s32 *, 0x4838) + 9, 0);
     arg0->state = 2;
 }
 
@@ -1735,7 +1721,7 @@ extern "C" void BattingOrderMenu_ScrollBenchDown(Unk1CA08 *arg0) {
     arg0->benchSlide.vf28();
     arg0->benchSlide.vf10(8, 0.0f, v);
     arg0->benchSlide.vf18((u8 *)arg0 + 0x4720);
-    ScrollBar_SetPosition(M2C_FIELD(arg0, s32 *, 0x2B44), ++M2C_FIELD(arg0, s32 *, 0x4838) + 9, 0);
+    ScrollBar_SetPosition((void *)M2C_FIELD(arg0, s32 *, 0x2B44), ++M2C_FIELD(arg0, s32 *, 0x4838) + 9, 0);
     arg0->state = 2;
 }
 
@@ -2088,11 +2074,9 @@ __declspec(weak) void Math_ClearVec4(void *point) {
 }
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void *LineupMenu_GetCardSlot(void *, s32);
 extern "C" void BattingOrderMenu_BuildOtherOrder(LineupScreen1D45C *);
 extern "C" void BattingOrderMenu_BuildBench(u8 *self);
 extern "C" s32 BattingOrderMenu_UsesDh(void *arg0);
-extern "C" void Screen_AddLoadedPictureAt(void *, s32, s32, f32, f32);
 extern "C" void Vec_AddSelf(void *, void *);
 
 typedef struct { f32 x, y, z, w; } Place1D45C __attribute__((aligned(16)));
@@ -2141,13 +2125,13 @@ extern "C" void BattingOrderMenu_BuildParts(LineupScreen1D45C *self) {
     void *cursor;
 
     fn_1_E5030(self, 0x96B, 0x40057490);
-    Screen_AttachNode(self->teamWindow, Screen_GetLayer(self, 8));
+    Screen_AttachNode(self->teamWindow, (void *)Screen_GetLayer(self, 8));
     Pane_SetRoot(self->teamWindow, 0);
     self->setup();
 
     Math_ClearVec4(&panel);
     Layout_LoadPoint(&panel, 0x96B, 0x40000150);
-    self->panel = (Sprite1D45C *)Screen_CreatePanel(Screen_GetLayer(self, 3), 0);
+    self->panel = (Sprite1D45C *)Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0);
     Pane_SetRoot(self->panel, 0);
     self->panel->setSize(306.0f, 335.0f);
     Pane_SetPosXY(self->panel, panel.x, panel.y);
@@ -2163,11 +2147,11 @@ extern "C" void BattingOrderMenu_BuildParts(LineupScreen1D45C *self) {
         Layout_LoadPoint(&title, 0x96B, 0x40000168);
         Layout_LoadPoint(&timer, 0x96B, 0x4000016C);
     }
-    Screen_AddLoadedPictureAt(self, ((s32 (*)(s32, s32))Input_GetButtonPicture)(5, 0), 10, title.x, title.y);
+    Screen_AddLoadedPictureAt(self, (void *)(((s32 (*)(s32, s32))Input_GetButtonPicture)(5, 0)), 10, title.x, title.y);
     self->timer = (void *)((s32 (*)(s32, s32))Screen_CreateButtonIcon)(Screen_GetLayer(self, 10), 1);
     Pane_SetRoot(self->timer, 0);
     Pane_SetPosXY(self->timer, timer.x, timer.y);
-    Screen_AttachNode(self->orderPicture, Screen_GetLayer(self, 10));
+    Screen_AttachNode(self->orderPicture, (void *)Screen_GetLayer(self, 10));
     Pane_SetRoot(self->orderPicture, 0);
 
     Math_ClearVec4(&guide);
@@ -2189,12 +2173,12 @@ extern "C" void BattingOrderMenu_BuildParts(LineupScreen1D45C *self) {
 
     Math_ClearVec4(&emblem);
     Layout_LoadPoint(&emblem, 0x96B, 0x40000158);
-    self->emblem = (Sprite1D45C *)Screen_CreatePanel((s32)self->teamWindow, 0);
+    self->emblem = (Sprite1D45C *)Screen_CreatePanel((void *)self->teamWindow, 0);
     Pane_SetRoot(self->emblem, 0);
     Panel_SetPalette(self->emblem, 3);
     self->emblem->setSize(144.0f, 144.0f);
     Pane_SetPosXY(self->emblem, emblem.x, emblem.y);
-    Screen_AttachNode(self->teamLabel, (s32)self->teamWindow);
+    Screen_AttachNode(self->teamLabel, (void *)self->teamWindow);
     Pane_SetRoot(self->teamLabel, 0);
     if (BattingOrderMenu_UsesDh(self) != 0) {
         Picture_Load(self->teamLabel, 0x96B, screenPictures[3]);
@@ -2208,7 +2192,7 @@ extern "C" void BattingOrderMenu_BuildParts(LineupScreen1D45C *self) {
     {
         s32 kinds[2] = { 1, 6 };
         for (i = 0; i < 2; i++) {
-            cursor = CursorFrame_New(Screen_GetLayer(self, 12), kinds[i]);
+            cursor = CursorFrame_New((void *)Screen_GetLayer(self, 12), kinds[i]);
             Pane_SetRoot(cursor, 0);
             self->cursors.add(cursor);
         }
@@ -2230,8 +2214,8 @@ extern "C" void BattingOrderMenu_BuildParts(LineupScreen1D45C *self) {
     Layout_LoadPoint(&secondList, 0x96B, 0x40000164);
     Pane_SetPosXY(LineupMenu_GetCardSlot(self, 0), firstList.x, firstList.y);
     Pane_SetPosXY(LineupMenu_GetCardSlot(self, 1), secondList.x, secondList.y);
-    Screen_AttachNode(LineupMenu_GetCardSlot(self, 0), (s32)self->teamWindow);
-    Screen_AttachNode(LineupMenu_GetCardSlot(self, 1), (s32)self->teamWindow);
+    Screen_AttachNode(LineupMenu_GetCardSlot(self, 0), (void *)self->teamWindow);
+    Screen_AttachNode(LineupMenu_GetCardSlot(self, 1), (void *)self->teamWindow);
 }
 #pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
@@ -2252,14 +2236,13 @@ void *CursorList_CreateLink(void *arg0, void *arg1) {
     return arg0;
 }
 
-extern void *LineupMenu_GetTeamLogo(void *);
 /* Puts the team panel of the lineup screens in its place. */
 void BattingOrderMenu_PlaceTeamName(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x96B, 0x4000015C);
-    Pane_SetPosXY(LineupMenu_GetTeamLogo(arg0), pos[0], pos[1]);
-    Screen_AttachNode(LineupMenu_GetTeamLogo(arg0), (s32)((char *)arg0 + 0x2B50));
+    Pane_SetPosXY((void *)LineupMenu_GetTeamLogo(arg0), pos[0], pos[1]);
+    Screen_AttachNode((void *)LineupMenu_GetTeamLogo(arg0), (void *)(((char *)arg0 + 0x2B50)));
 }
 #pragma cplusplus on
 extern "C" s16 PlayerPlate_GetHeight(void);
@@ -2306,7 +2289,7 @@ class V1E06C { public: virtual void v08(); virtual void v0C(); virtual void v10(
 struct Vec1E06C { f32 v[4]; } __attribute__((aligned(16)));
 typedef struct E1E06C { void *a; V1E06C *b; void *c; u8 pad[4]; u8 obj[0x100]; } E1E06C;
 extern "C" {
- void Vec_AddSelf(void *, void *); s16 PlayerPlate_GetHeight(void); void *NumberText_Create(s32, s32, s32);
+ void Vec_AddSelf(void *, void *); s16 PlayerPlate_GetHeight(void); 
 void Pane_SetRoot(void *, s32); void Pane_SetPosXY(void *, f32, f32); void NumberText_SetSymbol(void *, int); void NumberText_SetValue(void *, s32, s32, s32);
  void PositionBadge_SetPosition(void *, u8); 
 }
@@ -2317,11 +2300,11 @@ extern "C" void BattingOrderMenu_BuildOtherOrder(LineupScreen1D45C *self) {
     Place1D45C panel;
     Place1D45C place;
 
-    Screen_AttachNode(self->rosterWindow, Screen_GetLayer(self, 8));
+    Screen_AttachNode(self->rosterWindow, (void *)Screen_GetLayer(self, 8));
     Pane_SetRoot(self->rosterWindow, 0);
     Math_ClearVec4(&panel);
     Layout_LoadPoint(&panel, 0x96B, 0x40000154);
-    self->rosterPanel = (Sprite1D45C *)Screen_CreatePanel((s32)self->rosterWindow, 0);
+    self->rosterPanel = (Sprite1D45C *)Screen_CreatePanel((void *)self->rosterWindow, 0);
     Pane_SetRoot(self->rosterPanel, 0);
     Panel_SetPalette(self->rosterPanel, 3);
     self->rosterPanel->setSize(197.0f, 335.0f);
@@ -2342,7 +2325,7 @@ extern "C" void BattingOrderMenu_BuildOtherOrder(LineupScreen1D45C *self) {
     Layout_LoadPoint(&place, 0x96B, secondTitlePlace);
     Vec_AddSelf(&place, &panel);
     SurfBuilder_AddFromFileAt(self->rosterCanvas, 0x96B, screenPictures[1], place.x, place.y);
-    Screen_AttachNode(self->rosterText, (s32)self->rosterWindow);
+    Screen_AttachNode(self->rosterText, (void *)self->rosterWindow);
     Pane_SetRoot(self->rosterText, 0);
     Picture_SetData(self->rosterText, SurfBuilder_Build(self->rosterCanvas, 1));
 
@@ -2383,7 +2366,7 @@ extern "C" void BattingOrderMenu_BuildRows(void *self, s32 arg1, void *items_, V
     for (i = 0; i < n; i++) {
         f32 y = b.v[1] + (f32)(i * PlayerPlate_GetHeight());
         E1E06C *p = &items[i];
-        p->a = NumberText_Create(arg1, 6, 0x10);
+        p->a = NumberText_Create((void *)arg1, 6, 0x10);
         Pane_SetRoot(p->a, 0);
         Pane_SetPosXY(p->a, a.v[0], y);
         if (i == 9) {
@@ -2890,7 +2873,7 @@ extern "C" void SecondOrderMenu_BuildOptions(void *arg0) {
     if (obj != 0) {
         obj = Picture_Create(obj);
     }
-    Screen_AttachNode(obj, Screen_GetLayer(arg0, 7));
+    Screen_AttachNode(obj, (void *)Screen_GetLayer(arg0, 7));
     Pane_SetRoot(obj, 0);
     if (((s32 (*)(void *))BattingOrderMenu_UsesDh)(arg0)) {
         Picture_Load(obj, 0x96B, 0x400571C4);
@@ -2903,7 +2886,7 @@ extern "C" void SecondOrderMenu_BuildOptions(void *arg0) {
         if (item != 0) {
             item = Picture_Create(item);
         }
-        Screen_AttachNode(item, Screen_GetLayer(arg0, 7));
+        Screen_AttachNode(item, (void *)Screen_GetLayer(arg0, 7));
         Pane_SetRoot(item, 0);
         Picture_Load(item, 0x96B, 0x40001750);
         ((VObj1F404 *)item)->vf10(0);
@@ -3040,11 +3023,6 @@ extern void *lbl_1_data_27A0[4] ;
 extern void *lbl_1_data_27B0[6] ;
 extern "C" void LineupMenu_BuildParts(void *);
 extern "C" void LineupMenu_UpdateSheet(void *);
-extern "C" void MenuScreen_BuildBackground(void *);
-extern "C" void MenuScreen_CompilePictures(void *);
-extern "C" void MenuScreen_HideSheet(void *);
-extern "C" void MenuScreen_OpenSheet(void *);
-extern "C" void MenuScreen_ShowSheet(void *);
 extern "C" void Screen_EndSheet(void *);
 extern "C" void Screen_ForgetChild(void *, void *);
 extern "C" void Screen_GoToNextScene(void *);
@@ -3053,7 +3031,6 @@ extern "C" void Screen_RunState(void *);
 extern "C" void Screen_Suspend(void *);
 extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_WaitFiles(void *);
-extern "C" void fn_1_F68F0(void);
 void *lbl_1_data_2478[73] = {
     0, 0, (void *)SecondOrderMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)BattingOrderMenu_Release, (void *)BattingOrderMenu_Init, (void *)Screen_AreFilesReady,

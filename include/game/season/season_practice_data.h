@@ -54,6 +54,7 @@ s32 SeasonPractice_IsInGroupAt(s32);
 void SeasonPracticeManager_Close(void *);
 s32 SeasonPractice_GetView(s32);
 u32 SeasonPractice_GetPosition(void *);
+s32 SeasonPracticeManager_HasPlayer(void *, s32);
 
 #ifdef __cplusplus
 }

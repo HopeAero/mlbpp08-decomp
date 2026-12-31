@@ -18,6 +18,10 @@
 #include "game/life/life_trait_panel.h"
 #include "game/match/game_root.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/gfx/camera.h"
+#include "engine/math/vec.h"
+#include "game/roster/player_code.h"
+#include "game/screen.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -74,9 +78,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
-extern u32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 
 #pragma cplusplus on
@@ -267,7 +269,6 @@ extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Camera_SetClearsDepth(void *, s32);
 
 #pragma scheduling reset
 
@@ -554,11 +555,11 @@ struct Scene_B92C8 {
 };
 extern "C" {
 extern u8 *gMatch; extern s32 lbl_1_bss_12068; extern u8 *gAtBat;
- void *Math_SetVec4(void *, f32, f32, f32); void Node_SetColor(void *, void *); void Vec_NormalizeSelf(void *); void Camera_SetMode(void *, s32); void Camera_SetClearsDepth(void *, s32);
- s32 Match_GetStadium(void); void ModelSet_Init(void *, void *, s32);   void Look_DressForMatch(void *, s32, s32); 
-   u32 Input_GetControllerType(s32); void RunnerBoxes_PlaceCameras(u8 *); void RunnerBoxes_PlaceRunners(u8 *); void RunnerBoxes_Refresh(u8 *);
-void Screen_AttachNode(void *, s32); void RunnerBoxes_PlaceWindows(struct ObjBA958 *);
-void RunnerBoxes_HideNames(u8 *); void RunnerBoxes_HideParts(u8 *);  void Math_CopyFourFloats(f32 *__restrict, f32 *__restrict); void fn_1_B9B98(void *, s16, s16, s16, s16); void fn_1_B9BB8(void *, s32, s32);   s32 fn_1_79B98(s32);
+ void *Math_SetVec4(void *, f32, f32, f32); void Node_SetColor(void *, void *); void Vec_NormalizeSelf(void *); void Camera_SetMode(void *, s32); 
+  s32 ModelSet_Init(void *, void *, void *);   void Look_DressForMatch(void *, s32, s32); 
+    void RunnerBoxes_PlaceCameras(u8 *); void RunnerBoxes_PlaceRunners(u8 *); void RunnerBoxes_Refresh(u8 *);
+ void RunnerBoxes_PlaceWindows(struct ObjBA958 *);
+void RunnerBoxes_HideNames(u8 *); void RunnerBoxes_HideParts(u8 *);  void Math_CopyFourFloats(f32 *__restrict, f32 *__restrict); void fn_1_B9B98(void *, s16, s16, s16, s16); void fn_1_B9BB8(void *, s32, s32);   
 }
 TexRec_B92C8 stadiumTex_B92C8[42] = {
     { 0, 0, 0 },
@@ -678,9 +679,9 @@ extern "C" void RunnerBoxes_Build(void *self_) {
     V_B92C8 ambient, colorA, colorB, dirA, dirB;
     s32 *list[3];
     for (i = 0; i < 3; i++) {
-        Screen_AttachNode(&self->panel[i], self->front);
+        Screen_AttachNode(&self->panel[i], (void *)self->front);
         self->panel[i].v10(self->shown);
-        Screen_AttachNode(&self->world[i], (s32)&self->panel[i]);
+        Screen_AttachNode(&self->world[i], (void *)&self->panel[i]);
         Camera_SetMode(&self->world[i], 1);
         if (i == 0) {
             Camera_SetClearsDepth(&self->world[i], 1);
@@ -700,20 +701,20 @@ extern "C" void RunnerBoxes_Build(void *self_) {
             Math_CopyFourFloats((f32 *)&colorB, (f32 *)Math_SetFourFloats(&t3, self->setup[9], self->setup[10], self->setup[11], 1.0f));
             Math_CopyVec4_F118(&dirB, Math_SetVec4(&t4, self->setup[12], self->setup[13], self->setup[14]));
         }
-        Screen_AttachNode(&self->ambient[i], (s32)&self->panel[i]);
+        Screen_AttachNode(&self->ambient[i], (void *)&self->panel[i]);
         Node_SetColor(&self->ambient[i], &ambient);
-        Screen_AttachNode(self->light[i].a, (s32)&self->panel[i]);
+        Screen_AttachNode(self->light[i].a, (void *)&self->panel[i]);
         Node_SetColor(self->light[i].a, &colorA);
         Math_CopyVec4_F118(self->light[i].dirA, &dirA);
         Vec_NormalizeSelf(self->light[i].dirA);
-        Screen_AttachNode(self->light[i].b, (s32)&self->panel[i]);
+        Screen_AttachNode(self->light[i].b, (void *)&self->panel[i]);
         Node_SetColor(self->light[i].b, &colorB);
         Math_CopyVec4_F118(self->light[i].dirB, &dirB);
         Vec_NormalizeSelf(self->light[i].dirB);
     }
     RunnerBoxes_PlaceCameras((u8 *)self);
-    Screen_AttachNode(self->nodeA, self->root);
-    Screen_AttachNode(self->nodeB, self->front);
+    Screen_AttachNode(self->nodeA, (void *)self->root);
+    Screen_AttachNode(self->nodeB, (void *)self->front);
     s32 park = Match_GetStadium();
     self->tex = FileData_LoadTexture(stadiumTex_B92C8[park].file, stadiumTex_B92C8[park].tex);
     self->pal = FileData_LoadPalette(stadiumTex_B92C8[park].file, stadiumTex_B92C8[park].pal);
@@ -722,7 +723,7 @@ extern "C" void RunnerBoxes_Build(void *self_) {
         self->mat[j] = Surf_Create(1, &self->tex, 1, &self->pal, 1);
         fn_1_B9B98(self->mat[j], texRect_B92C8[j][0], texRect_B92C8[j][1], texRect_B92C8[j][2], texRect_B92C8[j][3]);
         fn_1_B9BB8(self->mat[j], 0, 0);
-        Screen_AttachNode(&self->sprite[j], (s32)self->nodeA);
+        Screen_AttachNode(&self->sprite[j], (void *)self->nodeA);
         Picture_SetAutoPos(&self->sprite[j], 0);
         Picture_SetData(&self->sprite[j], fn_1_B9BC8(self->mat[j]));
         if (gAtBat[0x375D8] == 1) {
@@ -734,8 +735,8 @@ extern "C" void RunnerBoxes_Build(void *self_) {
         self->sprite[j].v10(0);
     }
     for (s32 j = 0; j < 3; j++) {
-        Screen_AttachNode(&self->window[j], (s32)&self->panel[j]);
-        ModelSet_Init(&self->view[j], &self->window[j], self->camera);
+        Screen_AttachNode(&self->window[j], (void *)&self->panel[j]);
+        ModelSet_Init(&self->view[j], &self->window[j], (void *)self->camera);
         RunnerModel_Init(&self->model[j], &self->view[j]);
         Model_SetDetail(&self->model[j], 3);
         if (look_B92C8(j + 1) != 0) {
@@ -764,13 +765,13 @@ extern "C" void RunnerBoxes_Build(void *self_) {
         self->mark[j]->v10(0);
     }
     for (s32 j = 0; j < 3; j++) {
-        Screen_AttachNode(&self->card[j], (s32)self->nodeB);
+        Screen_AttachNode(&self->card[j], (void *)self->nodeB);
         u8 kind = Input_GetControllerType((gMatch[3] ^ gMatch[2]) ^ 1);
         if (kind == 5) kind = 0;
         s32 (*e)[20] = gAtBat[0x375D8] == 1 ? &lbl_1_data_FCE0[kind][j] : &lbl_1_data_F920[kind][j];
         if (*(s8 *)*(u8 **)(*(u8 **)(lbl_1_bss_12068 + 4) + 0x890) == 0) {
             if ((*e)[1] != 0) {
-                Screen_AttachNode(&self->part[j][0], (s32)&self->card[j]);
+                Screen_AttachNode(&self->part[j][0], (void *)&self->card[j]);
                 Pane_SetRoot(&self->part[j][0], 0);
                 Picture_Load(&self->part[j][0], (*e)[0], (*e)[1]);
                 if ((*e)[3] != 0) {
@@ -785,7 +786,7 @@ extern "C" void RunnerBoxes_Build(void *self_) {
             list[2] = &(*e)[16];
             for (n = 0; n < 3; n++) {
                 if (list[n][1] != 0) {
-                    Screen_AttachNode(&self->part[j][n], (s32)&self->card[j]);
+                    Screen_AttachNode(&self->part[j][n], (void *)&self->card[j]);
                     Pane_SetRoot(&self->part[j][n], 0);
                     Picture_Load(&self->part[j][n], list[n][0], list[n][1]);
                     if (list[n][3] != 0) {
@@ -833,11 +834,8 @@ void Math_CopyFourFloats(f32 *__restrict arg0, f32 *__restrict arg1) {
     arg0[3] = arg1[3];
 }
 #pragma cplusplus on
-extern "C" s32 fn_1_79B98(s32);
 extern "C" void Model_SetRotation(void *model, void *rot);
-extern "C" void fn_1_751650(u8 team, void *out);
 extern "C" void Model_SetPosition(void *model, void *pos);
-extern "C" void Runner_GetModelPos(u8 team, void *out);
 extern "C" void RunnerBoxes_HideNames(u8 *arg0);
 #pragma dont_inline on
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) VB9BFC;
@@ -895,7 +893,6 @@ extern "C" void RunnerBoxes_SetBoxVisible(ObjBA5D0 *, s32, s32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 extern "C" void Look_DressForMatch(void *, s32, s32);
-extern "C" u8 *Match_GetOptions(s32);
 extern "C" void RunnerBoxes_HideNames(u8 *arg0);
 extern "C" void RunnerBoxes_SetVisible(void *arg0, s32 arg1);
 class VB9E64 { public: virtual void m0(); virtual void m1(); virtual void m2(s32); virtual void m3(); virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7(); virtual void m8(); virtual void m9(); virtual void m10(); virtual void m11(); virtual void m12(); virtual void m13(); virtual void m14(); virtual void m15(s32); };
@@ -940,7 +937,7 @@ extern "C" void RunnerBoxes_Refresh(u8 *self) {
             RunnerBoxes_SetBoxVisible((ObjBA5D0 *)self, i, 1);
             v2_B9E64(SCENE->mark[i], 1);
             v15_B9E64(SCENE->mark[i], look_B9E64(i + 1));
-            if ((*(u8 **)(lbl_1_bss_12068 + 4))[4] == 0 && mode_B9E64(Match_GetOptions(x)) != 2) {
+            if ((*(u8 **)(lbl_1_bss_12068 + 4))[4] == 0 && mode_B9E64((u8 *)Match_GetOptions(x)) != 2) {
                 v2_B9E64(self + 0x3f0 + i * 0xe0, 1);
             } else {
                 v2_B9E64(self + 0x3f0 + i * 0xe0, 0);
@@ -960,9 +957,7 @@ extern "C" void RunnerBoxes_Refresh(u8 *self) {
 #undef GAME
 #undef SCENE
 
-extern void Runner_GetModelPos(u8 team, void *out);
 extern void Model_SetPosition(void *model, void *pos);
-extern void fn_1_751650(u8 team, void *out);
 extern void Model_SetRotation(void *model, void *rot);
 #pragma push
 #pragma use_lmw_stmw on
@@ -1113,14 +1108,11 @@ extern "C" s32 Screen_GetPixelWidth(void *);
 extern "C" s32 Screen_GetPixelHeight(void *);
 extern "C" void *Math_SetVec4(void *, f32, f32, f32);
 extern "C" void Camera_SetFov(void *, f32);
-extern "C" void Camera_SetOffsetPoint(void *, void *);
 extern "C" void Camera_SetEye(void *, void *);
-extern "C" void Camera_SetTarget(void *, void *);
-extern "C" void Camera_SetUp(void *, void *);
-extern "C" void Vec4_Set(void *, f32, f32, f32, f32);
+extern "C" void Camera_SetTarget(void *, f32 *);
+extern "C" void Camera_SetUp(void *, f32 *);
 extern "C" f32 Vec_GetLength(void *);
 extern "C" void Vec_AddSelf(void *, void *);
-extern "C" void Vec_SetLength(void *, f32);
 /* Points the camera of each little window at its base and puts its centre at its place of the screen. */
 extern "C" void RunnerBoxes_PlaceCameras(u8 *self) {
     V_BA67C pos;
@@ -1146,14 +1138,14 @@ extern "C" void RunnerBoxes_PlaceCameras(u8 *self) {
             pos.x *= (f32)Layout_GetWidth() / w;
             w = (f32)Screen_GetPixelHeight(gGraphics);
             pos.y *= (f32)Layout_GetHeight() / w;
-            Camera_SetOffsetPoint(obj, &pos);
+            Camera_SetOffsetPoint(obj, (f32 *)&pos);
             Vec_Subtract(&q, &lightFrom_BA67C[i], &lightTo_BA67C[i]);
             f32 length = Vec_GetLength(&q);
-            Vec_SetLength(&q, length * lightDist_B92C8);
+            Vec_SetLength((f32 *)&q, length * lightDist_B92C8);
             Vec_AddSelf(&q, &lightTo_BA67C[i]);
             Camera_SetEye(obj, &q);
-            Camera_SetTarget(obj, &lightTo_BA67C[i]);
-            Camera_SetUp(obj, Math_SetVec4(&v, 0.0f, 1.0f, 0.0f));
+            Camera_SetTarget(obj, (f32 *)&lightTo_BA67C[i]);
+            Camera_SetUp(obj, (f32 *)Math_SetVec4(&v, 0.0f, 1.0f, 0.0f));
             Camera_SetFov(obj, lightPower_B92C8 * lightScale_B92C8);
         }
     }

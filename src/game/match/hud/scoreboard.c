@@ -13,6 +13,8 @@
 #include "game/system/mode_loader.h"
 #include "game/ui/number_text.h"
 #include "game/ui/team_logo.h"
+#include "engine/file/surf_builder.h"
+#include "game/season/ui/season_team_logo.h"
 void fn_1_A433C(u8 *arg0, u16 arg1);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -154,12 +156,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-extern void *SurfBuilder_Build(void *, s32);
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
-#pragma cplusplus reset
-
 #pragma fp_contract off
 #pragma opt_common_subs off
 
@@ -188,8 +184,6 @@ extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus off
 #pragma function_align 4
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 
 #pragma cplusplus reset
 #pragma function_align reset
@@ -313,7 +307,6 @@ extern "C" s32 Match_IsLifeMode(void);
 
 #pragma cplusplus reset
 
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -365,8 +358,6 @@ extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern void SurfBuilder_AddFromFile(void *, s32, s32);
-extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 
 #pragma dont_inline on
@@ -1033,8 +1024,7 @@ extern "C" void Scoreboard_SetVisible(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-void TeamLogo_ShowArrangeTeam(void *, s32);
-void SeasonTeamLogo_SetMatchTeam(void *, void *);
+s32 TeamLogo_ShowArrangeTeam(void *, void *);
 void *WindPanel_New(void *, void *);
 s32 MatchLoad_IsOnField(void);
 }
@@ -1121,7 +1111,7 @@ extern "C" void Scoreboard_Build(void *arg0) {
                 self->teamMark[i] = (Object_AE61C *)TeamLogo_CreateOtherIn(&self->board);
                 TeamLogo_SetTeam(self->teamMark[i], id);
                 TeamLogo_SetKind(self->teamMark[i], 3);
-                TeamLogo_ShowArrangeTeam(self->teamMark[i], Arrange_BuildMatchTeam(team[i]));
+                TeamLogo_ShowArrangeTeam(self->teamMark[i], (void *)Arrange_BuildMatchTeam(team[i]));
             } else {
                 self->teamMark[i] = (Object_AE61C *)TeamLogo_CreateOtherFor(&self->board, id, 3);
             }

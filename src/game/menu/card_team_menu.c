@@ -11,6 +11,7 @@
 #include "game/ui/number_text.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/blinker.h"
+#include "game/ui/label_and_slides.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -44,7 +45,7 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 }
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Show(void *, s32, void *);
+extern s32 PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
     u8 pad0[0x38];
@@ -125,14 +126,6 @@ extern __declspec(section ".data") u32 gLifeStats;
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void *Slide_Destroy(void *, s32);
-
-#pragma cplusplus on
-
-extern "C" void *Slide_Create(void *);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -432,7 +425,6 @@ void * CardTeamMenu_Create(void * self_) {
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
 class D4EED48 { public: virtual ~D4EED48(); };
-extern "C" void *Fader_Destroy(void *, s32);
 /* Destructor: frees every part, then the members and the base class. */
 extern "C" void *CardTeamMenu_Destroy(void *self, s32 flag) {
     D4EED48 *none1;

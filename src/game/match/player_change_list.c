@@ -13,6 +13,8 @@
 #include "game/sound/commentary_task.h"
 #include "game/stadium/ballpark.h"
 #include "game/match/bench_players.h"
+#include "game/match/hud/change_board.h"
+#include "game/roster/player_code.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -45,7 +47,6 @@ static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
 extern u8 *gMiniMatch;
-extern u8 fn_1_AB514(u8 *);
 extern u8 **lbl_1_bss_12068;
 extern u8 *gGameState;
 #pragma cplusplus on
@@ -59,7 +60,6 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern void *Stadium_Get(void);
 extern void FileList_AddFile(void *, s32);
 
 typedef struct Unk28FA58Elem {
@@ -495,13 +495,12 @@ extern "C" void fn_1_2AD784(u8 *arg0, s32 arg1) {
     }
 }
 #pragma cplusplus reset
-extern u8 *Match_GetChangeState(void);
 
 /* Asks for the files of the scene of a change: the one of the batter or the one of the pitcher. */
 void PlayerChangeScene_RequestFiles(u8 *arg0) {
     u8 *p;
     FieldScene_RequestFiles(arg0);
-    p = Match_GetChangeState();
+    p = (u8 *)Match_GetChangeState();
     if (p[0xB1] & 1) {
         FileList_AddFile(*(void **)(arg0 + 0x1A04), 0xBF4);
     } else if (*(s32 *)(p + 0xA8) != 0) {
@@ -509,9 +508,6 @@ void PlayerChangeScene_RequestFiles(u8 *arg0) {
     }
     FileList_SetLoading(*(void **)(arg0 + 0x1A04), 1);
 }
-extern s32 ChangeList_GetLeaving(void *, u8);
-extern s32 ChangeList_GetEntering(void *, u8);
-extern u8 ChangeList_GetOldPosition(void *, u8);
 #pragma use_lmw_stmw on
 /* Builds the scene of a change: new batter, pinch runners, new pitcher or new fielders, and what the commentators
    say. */
@@ -528,7 +524,7 @@ void PlayerChangeScene_Build(u8 *self) {
     ((s32 (*)())fn_1_2AD784)(((s32 (*)())Ballpark_GetStadium)(((s32 (*)())Stadium_Get)()), 0);
     Stadium_ShowOutside(((s32 (*)())Ballpark_GetStadium)(((s32 (*)())Stadium_Get)()));
     ModelSet_Init(self + 0x70, *(void **)(self + 0x48), 0);
-    o = Match_GetChangeState();
+    o = (u8 *)Match_GetChangeState();
     if (o[0xB1] & 1) {
         *(s32 *)(self + 0x1A0C) = 0;
         PlayerChangeScene_ListPinchChanges(self, o);
@@ -582,7 +578,7 @@ void PlayerChangeScene_Build(u8 *self) {
                 for (i = 0; i < fn_1_AB514(self + 0x1B28); i++) {
                     a = ChangeList_GetLeaving(self + 0x1B28, i);
                     b = ChangeList_GetEntering(self + 0x1B28, i);
-                    switch (ChangeList_GetOldPosition(self + 0x1B28, i)) {
+                    switch (ChangeList_GetOldPosition((u8 *)(self + 0x1B28), (u8)i)) {
                     case 0:
                     case 1:
                         break;

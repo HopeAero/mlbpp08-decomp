@@ -20,6 +20,10 @@
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
 #include "game/menu/team_picker.h"
+#include "game/league/league_schedule.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/team_score_list.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -53,7 +57,7 @@ static inline void cp573174(void *dst, void *src) {
 }
 
 extern void SeasonScreen_Init(void *);
-extern void *Screen_GetLayer(void *, s32);
+extern s32 Screen_GetLayer(void *, s32);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_14348(void *);
@@ -72,8 +76,6 @@ extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern void *lbl_1_data_1497F8[];
 extern void Math_ClearVec4(void *);
-extern void *Season_CountTeams(void);
-extern s32 SeasonTeamPicker_GetTeam(void *);
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
 class Unk56093C {
@@ -488,7 +490,7 @@ extern "C" void SeasonTeamStatsMenu_Build(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x2BD4) = *(s32 *)((u8 *)arg0 + 0x2BD0);
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
         Screen_AddTitle(arg0, 0x6A7, titles56A988[0]);
-        *(void **)((u8 *)arg0 + 0x2BA8) = Season_CountTeams();
+        *(void **)((u8 *)arg0 + 0x2BA8) = (void *)Season_CountTeams();
         SeasonTeamStatsMenu_FillTeamRecord(arg0);
         SeasonTeamStatsMenu_FillPitchingStats((Screen_56A988 *)arg0);
         SeasonTeamStatsMenu_FillFieldingStats((Screen_56A988 *)arg0);
@@ -687,38 +689,17 @@ extern "C" void SeasonTeamStatsMenu_UpdatePageSlide(Screen_56A988 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern "C" void *TeamRecord_GetWinRate(s32);
 #pragma dont_inline on
-extern "C" s32 TeamStats_GetLossesVsAmerican(void *);
-extern "C" s32 TeamStats_GetWinsVsAmerican(void *);
-extern "C" s32 TeamStats_GetLossesVsNational(void *);
-extern "C" s32 TeamStats_GetWinsVsNational(void *);
-extern "C" s32 TeamStats_GetLossesVsWest(void *);
-extern "C" s32 TeamStats_GetWinsVsWest(void *);
-extern "C" s32 TeamStats_GetLossesVsCentral(void *);
-extern "C" s32 TeamStats_GetWinsVsCentral(void *);
-extern "C" s32 TeamStats_GetLossesVsEast(void *);
-extern "C" s32 TeamStats_GetWinsVsEast(void *);
-extern "C" s32 TeamRecord_GetLongestLossStreak(void *);
-extern "C" s32 TeamRecord_GetLongestWinStreak(void *);
-extern "C" s32 TeamRecord_CountLast10Losses(void *);
-extern "C" s32 TeamRecord_CountLast10Wins(void *);
-extern "C" s32 TeamRecord_GetRoadLosses(void *);
-extern "C" s32 TeamRecord_GetRoadWins(void *);
-extern "C" s32 TeamRecord_GetHomeLosses(void *);
-extern "C" s32 TeamRecord_GetHomeWins(void *);
-extern "C" s32 TeamRecord_GetLosses(void *);
 extern "C" s32 TeamRecord_GetWins(void *);
-extern "C" s32 TeamRecord_GetGamesPlayed(void *);
 /* Shows the club's win rate and results against other divisions and leagues. */
 void SeasonTeamStatsMenu_FillTeamRecord(void * self_) {
     u8 * self = (u8 *)self_;
     ((s32 (*)(s32, s32, s32))NumberText_SetPercentage)((s32)(*(void **)(self + 0x2be8)), (s32)((u16)((s32 (*)(s32))TeamRecord_GetWinRate)((s32)(*(void **)(self + 0x2bd4)))), (s32)(0));
     NumberText_SetValue(*(void **)(self + 0x2bec), TeamRecord_GetWins(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bf0), TeamRecord_GetLosses(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c00), TeamRecord_GetHomeWins(*(void **)(self + 0x2bd4)), 1, 0);
+    NumberText_SetValue(*(void **)(self + 0x2bf0), TeamRecord_GetLosses((s32)(*(void **)(self + 0x2bd4))), 1, 0);
+    NumberText_SetValue(*(void **)(self + 0x2c00), TeamRecord_GetHomeWins((s32)(*(void **)(self + 0x2bd4))), 1, 0);
     NumberText_SetValue(*(void **)(self + 0x2c04), TeamRecord_GetHomeLosses(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c08), TeamRecord_GetRoadWins(*(void **)(self + 0x2bd4)), 1, 0);
+    NumberText_SetValue(*(void **)(self + 0x2c08), TeamRecord_GetRoadWins((s32)(*(void **)(self + 0x2bd4))), 1, 0);
     NumberText_SetValue(*(void **)(self + 0x2c0c), TeamRecord_GetRoadLosses(*(void **)(self + 0x2bd4)), 1, 0);
     NumberText_SetValue(*(void **)(self + 0x2c10), TeamStats_GetWinsVsEast(*(void **)(self + 0x2bd4)), 1, 0);
     NumberText_SetValue(*(void **)(self + 0x2c14), TeamStats_GetLossesVsEast(*(void **)(self + 0x2bd4)), 1, 0);
@@ -734,7 +715,7 @@ void SeasonTeamStatsMenu_FillTeamRecord(void * self_) {
     NumberText_SetValue(*(void **)(self + 0x2c3c), TeamRecord_CountLast10Losses(*(void **)(self + 0x2bd4)), 1, 0);
     NumberText_SetValue(*(void **)(self + 0x2bf4), TeamRecord_GetLongestWinStreak(*(void **)(self + 0x2bd4)), 1, 0);
     NumberText_SetValue(*(void **)(self + 0x2bf8), TeamRecord_GetLongestLossStreak(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bfc), 0xa2 - TeamRecord_GetGamesPlayed(*(void **)(self + 0x2bd4)), 1, 0);
+    NumberText_SetValue(*(void **)(self + 0x2bfc), 0xa2 - TeamRecord_GetGamesPlayed((s32)(*(void **)(self + 0x2bd4))), 1, 0);
     *(s32 *)(self + 0x2bdc) = 0;
     SeasonTeamStatsMenu_SetStep(self, 4);
 }
@@ -744,14 +725,7 @@ void SeasonTeamStatsMenu_FillTeamRecord(void * self_) {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" {
-void Team_GetDivisionPlace(void *);
-void League_GetTeamPlace(void *);
 s32 TeamRecord_GetWins(void *);
-s32 TeamRecord_GetLosses(void *);
-s32 TeamRecord_GetLongestWinStreak(void *);
-s32 TeamRecord_GetLongestLossStreak(void *);
-s32 TeamRecord_IsOnWinStreak(void *);
-s32 TeamRecord_GetWinStreak(void *);
 }
 extern "C" void SeasonTeamStatsMenu_FillBestRow(Screen_56A988 *, s32);
 #pragma dont_inline on
@@ -759,19 +733,19 @@ extern "C" void SeasonTeamStatsMenu_FillBestRow(Screen_56A988 *, s32);
 extern "C" void SeasonTeamStatsMenu_FillPitchingStats(Screen_56A988 *self) {
     s32 count;
     if (Match_IsSeasonMode() || Match_IsLifeMode()) {
-        Team_GetDivisionPlace(self->shown);
+        Team_GetDivisionPlace((s32)self->shown);
     } else {
-        League_GetTeamPlace(self->shown);
+        League_GetTeamPlace((s32)self->shown);
     }
     NumberText_SetValue(self->arm[0], TeamRecord_GetWins(self->shown), 1, 0);
-    NumberText_SetValue(self->arm[1], TeamRecord_GetLosses(self->shown), 1, 0);
+    NumberText_SetValue(self->arm[1], TeamRecord_GetLosses((s32)self->shown), 1, 0);
     count = TeamRecord_GetLongestWinStreak(self->shown);
     self->arm[2]->show(count > 1);
     NumberText_SetValue(self->arm[2], count, 1, 0);
     count = TeamRecord_GetLongestLossStreak(self->shown);
     self->arm[3]->show(count > 1);
     NumberText_SetValue(self->arm[3], count, 1, 0);
-    self->arm[4]->show(TeamRecord_IsOnWinStreak(self->shown));
+    self->arm[4]->show(TeamRecord_IsOnWinStreak((s32)self->shown));
     NumberText_SetValue(self->arm[4], TeamRecord_GetWinStreak(self->shown), 1, 0);
     SeasonTeamStatsMenu_FillBestRow(self, 0);
     SeasonTeamStatsMenu_FillBestRow(self, 1);
@@ -798,11 +772,6 @@ struct Pitch_56B910 {
     Pitch_56B910 &operator=(const Pitch_56B910 &other) { fn_1_56BC9C(this, &other); return *this; }
 };
 extern "C" {
-Sign_56B910 *TeamHistory_GetMostHits(void *);
-Sign_56B910 *TeamHistory_GetMostHomeRuns(void *);
-Sign_56B910 *TeamHistory_GetMostRuns(void *);
-Sign_56B910 *TeamHistory_GetMostRunsAllowed(void *);
-Sign_56B910 *fn_1_632CD0(void *);
 Pitch_56B910 LeagueTeamBests_GetMostHits(void *);
 Pitch_56B910 LeagueTeamBests_GetMostHomeRuns(void *);
 Pitch_56B910 LeagueTeamBests_GetMostRuns(void *);
@@ -818,11 +787,11 @@ void NumberText_SetValue(void *, s32, s32, s32);
 inline void showSign_56B910(Screen_56A988 *self, s32 which) {
         Sign_56B910 *sign;
         switch (which) {
-        case 0: sign = TeamHistory_GetMostHits(self->shown); break;
-        case 1: sign = TeamHistory_GetMostHomeRuns(self->shown); break;
-        case 2: sign = TeamHistory_GetMostRuns(self->shown); break;
-        case 3: sign = TeamHistory_GetMostRunsAllowed(self->shown); break;
-        case 4: sign = fn_1_632CD0(self->shown); break;
+        case 0: sign = (Sign_56B910 *)TeamHistory_GetMostHits(self->shown); break;
+        case 1: sign = (Sign_56B910 *)TeamHistory_GetMostHomeRuns(self->shown); break;
+        case 2: sign = (Sign_56B910 *)TeamHistory_GetMostRuns(self->shown); break;
+        case 3: sign = (Sign_56B910 *)TeamHistory_GetMostRunsAllowed(self->shown); break;
+        case 4: sign = (Sign_56B910 *)fn_1_632CD0(self->shown); break;
         }
         int cell = which * 3;
         NumberText_SetValue(self->arm[cell + 5], sign->value, 1, 0);
@@ -873,35 +842,25 @@ extern "C" void fn_1_56BC9C(void *__restrict to, const void *__restrict from) {
 }
 #pragma cplusplus on
 extern "C" {
-s32 TeamRecord_GetScoredFirstWins(void *);
-s32 TeamRecord_GetComebackWins(void *);
-s32 TeamRecord_GetComebackLosses(void *);
-s32 TeamRecord_GetWalkOffWins(void *);
-s32 TeamRecord_GetWalkOffLosses(void *);
-s32 TeamRecord_GetShutoutWins(void *);
-s32 TeamRecord_GetOneRunWins(void *);
-s32 TeamRecord_GetOneRunLosses(void *);
-s32 TeamRecord_GetExtraInningWins(void *);
-s32 TeamRecord_GetExtraInningLosses(void *);
 }
 #pragma dont_inline on
 /* fills the fielding table */
 extern "C" void SeasonTeamStatsMenu_FillFieldingStats(Screen_56A988 *self) {
     s32 count;
     if (Match_IsSeasonMode() || Match_IsLifeMode()) {
-        Team_GetDivisionPlace(self->shown);
+        Team_GetDivisionPlace((s32)self->shown);
     } else {
-        League_GetTeamPlace(self->shown);
+        League_GetTeamPlace((s32)self->shown);
     }
     NumberText_SetValue(self->game[0], TeamRecord_GetWins(self->shown), 1, 0);
-    NumberText_SetValue(self->game[1], TeamRecord_GetLosses(self->shown), 1, 0);
+    NumberText_SetValue(self->game[1], TeamRecord_GetLosses((s32)self->shown), 1, 0);
     count = TeamRecord_GetLongestWinStreak(self->shown);
     self->game[2]->show(count > 1);
     NumberText_SetValue(self->game[2], count, 1, 0);
     count = TeamRecord_GetLongestLossStreak(self->shown);
     self->game[3]->show(count > 1);
     NumberText_SetValue(self->game[3], count, 1, 0);
-    self->game[4]->show(TeamRecord_IsOnWinStreak(self->shown));
+    self->game[4]->show(TeamRecord_IsOnWinStreak((s32)self->shown));
     NumberText_SetValue(self->game[4], TeamRecord_GetWinStreak(self->shown), 1, 0);
     NumberText_SetValue(self->game[5], TeamRecord_GetScoredFirstWins(self->shown), 1, 0);
     NumberText_SetValue(self->game[6], TeamRecord_GetComebackWins(self->shown), 1, 0);
@@ -992,11 +951,11 @@ void SeasonTeamStatsMenu_GoBack(void *arg0) {
 extern "C" {
 Place_56A988 SeasonLayout_GetPicturePosition(s32, s32);
 Place_56A988 SeasonLayout_GetGridCellPosition(s32, s32 *, s32, s32);
-void *Screen_GetLayer(void *, s32);
+s32 Screen_GetLayer(void *, s32);
 void Window_AddPanelByPair(void *, s32, s32 *, s32, s32);
 void Window_AddText(void *, s32, s32, s32, s32);
 void *Picture_AddFromFile(void *, s32, s32, s32);
-void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
+void *Picture_AddFromFileAt(void *, s32, void *, f32, f32);
 void NumberText_SetAlign(void *, s32);
 void *SeasonTeamWordmark_New(void *, s32, s32);
 void *LeagueTeamNamePlate_New(void *, s32, s32, s32);
@@ -1008,7 +967,7 @@ extern "C" void SeasonTeamStatsMenu_BuildStatisticsViews(Screen_56A988 *self) {
     Place_56A988 places[4];
     for (s32 i = 0; i < 4; i++) {
         places[i] = SeasonLayout_GetPicturePosition(0x6A7, tabPlaces56A988[i]);
-        self->tabs[i] = (Part_56A988 *)Picture_AddFromFileAt(Screen_GetLayer(self, 12), 0x6A7, tabTexts56A988[i], places[i].x, places[i].y);
+        self->tabs[i] = (Part_56A988 *)Picture_AddFromFileAt((void *)Screen_GetLayer(self, 12), 0x6A7, (void *)tabTexts56A988[i], places[i].x, places[i].y);
         Pane_SetRoot(self->tabs[i], 0);
         self->tabBacks[i] = (Part_56A988 *)Picture_AddFromFile(self->tabs[i], 0x6A7, tabBack56A988, 0);
         Pane_SetRoot(self->tabBacks[i], 0);
@@ -1023,12 +982,12 @@ extern "C" void SeasonTeamStatsMenu_BuildStatisticsViews(Screen_56A988 *self) {
         self->tabs[0]->show(0);
         self->tabs[3]->show(0);
     }
-    self->cursor = (Part_56A988 *)CursorFrame_New(Screen_GetLayer(self, 12), 0);
+    self->cursor = (Part_56A988 *)CursorFrame_New((void *)Screen_GetLayer(self, 12), 0);
     Pane_SetRoot(self->cursor, 0);
     CursorFrame_FitPictureFromFile(self->cursor, 0x6A7, tabBack56A988, 1);
     Pane_SetPos(self->cursor, Pane_GetPos(self->tabs[self->tab]));
     if (Match_IsSeasonMode() || Match_IsLifeMode()) {
-        self->menu = (Part_56A988 *)SeasonTeamPicker_New(self, Screen_GetLayer(self, 12), 15);
+        self->menu = (Part_56A988 *)SeasonTeamPicker_New(self, (void *)Screen_GetLayer(self, 12), 15);
         TeamPicker_SetPos(self->menu, &SeasonLayout_GetPicturePosition(0x6A7, menuPlace56A988));
         SeasonTeamPicker_AddAllTeams(self->menu);
         self->shown = Season_GetUserTeam();
@@ -1039,7 +998,7 @@ extern "C" void SeasonTeamStatsMenu_BuildStatisticsViews(Screen_56A988 *self) {
     } else {
         self->pagePlace = SeasonLayout_GetPicturePosition(0x6A7, pagePlaces56A988[1]);
     }
-    self->pages[0] = (Part_56A988 *)Window_New(Screen_GetLayer(self, 11));
+    self->pages[0] = (Part_56A988 *)Window_New((void *)Screen_GetLayer(self, 11));
     Pane_SetRoot(self->pages[0], 0);
     Pane_SetPos(self->pages[0], &self->pagePlace);
     Window_AddPanelByPair(self->pages[0], 0x6A7, batFrames56A988[0], 0, 4);
@@ -1062,7 +1021,7 @@ extern "C" void SeasonTeamStatsMenu_BuildStatisticsViews(Screen_56A988 *self) {
         NumberText_SetAlign(self->bat[i], 1);
         NumberText_SetValue(self->bat[i], -1, 1, 0);
     }
-    self->pages[1] = (Part_56A988 *)Window_New(Screen_GetLayer(self, 11));
+    self->pages[1] = (Part_56A988 *)Window_New((void *)Screen_GetLayer(self, 11));
     Pane_SetRoot(self->pages[1], 0);
     Pane_SetPos(self->pages[1], &self->pagePlace);
     Window_AddPanelByPair(self->pages[1], 0x6A7, armFrames56A988[0], 0, 0);
@@ -1149,7 +1108,7 @@ extern "C" void SeasonTeamStatsMenu_BuildStatisticsViews(Screen_56A988 *self) {
             Pane_AddY(self->armHelp, -15.0f);
         }
     }
-    self->pages[2] = (Part_56A988 *)Window_New(Screen_GetLayer(self, 11));
+    self->pages[2] = (Part_56A988 *)Window_New((void *)Screen_GetLayer(self, 11));
     Pane_SetRoot(self->pages[2], 0);
     Pane_SetPos(self->pages[2], &self->pagePlace);
     Window_AddPanelByPair(self->pages[2], 0x6A7, gameFrames56A988[0], 0, 3);
@@ -1174,7 +1133,7 @@ extern "C" void SeasonTeamStatsMenu_BuildStatisticsViews(Screen_56A988 *self) {
             Pane_AddY(self->gameHelp, -15.0f);
         }
     }
-    self->pages[3] = (Part_56A988 *)Window_New(Screen_GetLayer(self, 11));
+    self->pages[3] = (Part_56A988 *)Window_New((void *)Screen_GetLayer(self, 11));
     Pane_SetRoot(self->pages[3], 0);
     Pane_SetPos(self->pages[3], &self->pagePlace);
     Window_AddPanelByPair(self->pages[3], 0x6A7, clubFrames56A988[0], 0, 2);

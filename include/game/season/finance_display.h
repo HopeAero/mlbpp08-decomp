@@ -26,6 +26,9 @@ s32 Finance_ReadYearlyItem(void *, void *, s32);
 void Finance_StorePayrollForYear(void *, void *, s32);
 s32 Finance_ReadPayrollForYear(s32 *, s32);
 void *fn_1_6992A8(void *, s32);
+void FinanceDisplay_FillMonthlyLedger(void *, s32, void *);
+void FinanceDisplay_FillYearlyLedger(void *, void *);
+void *Finance_GetEventBonusRule(void *);
 
 #ifdef __cplusplus
 }

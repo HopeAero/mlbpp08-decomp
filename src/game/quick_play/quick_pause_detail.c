@@ -10,6 +10,10 @@
 #include "game/ui/panel.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "engine/file/surf_builder.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/roster/player_code.h"
 
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_1_data_144370[];
@@ -161,13 +165,7 @@ struct Self5153EC {
     Obj5153EC *unk104;
 };
 extern "C" u16 lbl_1_rodata_14CF4[];
-extern "C" void *Match_GetSide(void *);
 extern "C" void *Match_GetRowPlayerRecord(void *, u8);
-extern "C" u8 Match_GetRowPosition(void *, u8);
-extern "C" void SurfBuilder_Clear(void *);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" s32 SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, s32);
 extern "C" u8 *Match_GetRowPitchingRecord(void *, u8);
 extern "C" u8 *Match_GetRowSeasonPitching(void *, u8);
 extern "C" s32 Match_GetPlayerEra(void *, u8);
@@ -177,7 +175,6 @@ extern "C" s32 Match_GetPlayerHomeRuns(void *, u8);
 extern "C" u8 *Match_GetRowBattingRecord(void *, u8);
 extern "C" void NumberText_SetEra(void *, u16, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-extern "C" u16 *Text_GetPlateResultWord(u8);
 static inline void SetA5153EC(void *o, s32 v) {
     NumberText_SetEra(o, (u16)v, 0);
 }
@@ -211,7 +208,7 @@ extern "C" void QuickPauseDetail_ShowPlayer(void *self_, void *arg1, s32 arg2) {
     s32 m;
     Vec5153EC a;
     u16 buf[64];
-    u8 *p = (u8 *)Match_GetSide(arg1);
+    u8 *p = (u8 *)Match_GetSide((s32)arg1);
     q = Match_GetRowPlayerRecord(p, arg2);
     n = ((u8 (*)(void *, u8))Match_GetRowPosition)(p, arg2);
     Self5153EC *t1 = (Self5153EC *)self_;
@@ -221,7 +218,7 @@ extern "C" void QuickPauseDetail_ShowPlayer(void *self_, void *arg1, s32 arg2) {
     if (n != 1) {
         SurfBuilder_AddGroup(t1->unkE0, 0x344, lbl_1_data_144320[3]);
     }
-    Picture_SetData(t1->unkE4, SurfBuilder_Build(t1->unkE0, 1));
+    Picture_SetData(t1->unkE4, (void *)SurfBuilder_Build(t1->unkE0, 1));
     t1->unkE8->v44(q);
     t1->unk104->v10(n != 1);
     for (j = 0; j < 6; j++) {
@@ -299,7 +296,6 @@ extern "C" void QuickPauseDetail_ShowPlayer(void *self_, void *arg1, s32 arg2) {
 extern f32 lbl_1_bss_1E760[];
 extern u32 lbl_1_rodata_14CE8;
 extern void Pane_SetPos(void *, void *);
-extern void *SurfBuilder_Create(s32);
 extern void *PlayerPlate_New(void *, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void *Label_Add(void *, s32, u16);

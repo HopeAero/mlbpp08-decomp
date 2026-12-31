@@ -7,6 +7,7 @@
 #include "engine/sound/sound_work.h"
 #include "engine/sound/kss_stream.h"
 #include "engine/sound/sound_heap.h"
+#include "engine/model/shape.h"
 extern u8 lbl_80153950[360], lbl_80153AC4[20];
 static const u8 lbl_80129F88[20] = { 0, 0, 64, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1 };
 static const u8 streamConfig1[20] = { 0, 0, 64, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1 };
@@ -1090,11 +1091,10 @@ void SoundWork_Init(void) {
     extern s32 gSoundWorkBase;
     extern s32 gSoundReadBuffer;
     extern s32 gSoundWaveMemory;
-    s32 Heap_AllocFromTail(void *, s32, s32);
 
-    gSoundWorkBase = Heap_AllocFromTail(gMem2Heap, 0x100000, 0x40);
+    gSoundWorkBase = (s32)Heap_AllocFromTail(gMem2Heap, 0x100000, 0x40);
     gSoundWorkSize = 0x100000;
-    gSoundWaveMemory = Heap_AllocFromTail(gMem2Heap, 0x200000, 0x40);
+    gSoundWaveMemory = (s32)Heap_AllocFromTail(gMem2Heap, 0x200000, 0x40);
     if (gSoundWorkBase != 0) {
         gSoundWorkUsed = 0;
         memset((void *)gSoundWorkBase, 0, gSoundWorkSize);

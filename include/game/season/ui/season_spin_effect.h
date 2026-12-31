@@ -15,6 +15,7 @@ void SeasonSpinEffect_Build(void *);
 void fn_1_593B18(void *);
 void SeasonSpinEffect_StartAnimation(void *);
 void SeasonSpinEffect_PlaceSelectedArtwork(u8 *);
+void SeasonSpinEffect_Update(void *);
 
 #ifdef __cplusplus
 }

@@ -5,6 +5,8 @@
 #include "engine/memory.h"
 #include "engine/file/disc_queue.h"
 #include "engine/file/flip_sprite.h"
+#include "engine/gfx/render_state.h"
+#include "engine/model/texture_set.h"
 
 extern void *lbl_80145EE8[];
 extern s32 lbl_8031AA70;
@@ -93,8 +95,6 @@ void UpdateTask_Update(void) {
 #pragma cplusplus on
 extern "C" void ModelNode_SetRenderState(void *, void *);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
-extern "C" VObj8000AD2C *RenderState_GetBlended(void);
-extern "C" VObj8000AD2C *TextureSet_Create(void);
 extern "C" void TextureSet_AddHook(void *, void *);
 #pragma cplusplus reset
 
@@ -110,12 +110,12 @@ extern "C" void *FlipSprite_Create(void *arg0) {
     }
     if (obj != 0) {
         Node_Detach(obj->unk40);
-        o = RenderState_GetBlended();
+        o = (VObj8000AD2C *)RenderState_GetBlended();
         ModelNode_SetRenderState(obj->unk40, o);
         if (o != 0) {
             o->vf08();
         }
-        o = TextureSet_Create();
+        o = (VObj8000AD2C *)TextureSet_Create();
         ModelNode_SetTextureSet(obj->unk40, o);
         TextureSet_AddHook(o, obj->unk158);
         if (o != 0) {

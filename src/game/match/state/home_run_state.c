@@ -17,6 +17,8 @@
 #include "game/match/lineup_sort.h"
 #include "game/roster/player_sheet.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "engine/gfx/file_loader.h"
+#include "game/roster/player_code.h"
 #pragma dont_reuse_strings on
 s32 lbl_1_data_1218A0 = -1; /* the lane of the last frame */
 void MatchState_ReleaseClubData(void);
@@ -44,7 +46,6 @@ typedef struct SeqSm41D334 {
     s32 mode[3];
 } SeqSm41D334;
 #pragma cplusplus reset
-extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
 #pragma cplusplus on
 struct VObj2F4F00 {
@@ -141,10 +142,8 @@ extern s32 Fade_SetOpacity(f32);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
 extern void MatchState_ResetForReturn(void *);
-void *Stadium_Get(void);
 extern void Fade_CoverWith(int, int, int, int);
 extern s32 HomeRunState_GetStep(void *);
-s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 class Vt327B3C {
@@ -583,16 +582,12 @@ const s32 lbl_1_rodata_25F20[2] = { 1707, 0 };
 
 /* Sets the rules of the home run mode: who pitches, at 120 km/h, never tired, and no wind or errors. */
 void HomeRunState_SetupRules(void *arg0) {
-    extern void Match_SetOptions(s32, void *);
     extern void Match_Start(void);
     extern void Ballpark_SetTimeOfDay(void *, u32, u32, void *);
     extern void Player_SetPitchingForm(void *, s32);
-    extern void Player_SetPitchSpeed(void *, u8);
-    extern void Player_SetStamina(void *, u8);
     extern void Player_SetSkinColor(void *, u32);
     extern void Player_SetGloveColor(void *, u32);
     extern void Player_SetThrowingHand(void *, s32);
-    extern void Player_SetCatcherTrait(void *, s8);
     extern u16 Player_GetPitchingForm(void *);
     extern u8 Player_GetBattingSide(void *);
     extern u8 *gAtBat;
@@ -718,7 +713,7 @@ Step16 lbl_1_data_1218B8[4] = {
 };
 u8 Player_GetPower(void *);
 s32 Player_GetTrajectory(void *);
-s32 *HomeRunMode_GetCurrentResult(void);
+u8 *HomeRunMode_GetCurrentResult(void);
 /* Works out the points of a try in Home Run mode from the home runs and the batter's strength. */
 void HomeRunMode_CalcPoints(void * unused0) {
 
@@ -772,9 +767,9 @@ void HomeRunMode_CalcPoints(void * unused0) {
         if (v > 999999) {
             v = 999999;
         }
-        *HomeRunMode_GetCurrentResult() = v;
+        *(s32 *)HomeRunMode_GetCurrentResult() = v;
     } else {
-        *HomeRunMode_GetCurrentResult() = 0;
+        *(s32 *)HomeRunMode_GetCurrentResult() = 0;
     }
 }
 
@@ -943,10 +938,9 @@ void HomeRunState_WaitPanels(u8 *arg0)
 
 /* Creates the cut-in pictures (home runs). */
 void HomeRunState_CreateCutIns(u8 *arg0) {
-    extern s8 *Text_GetLanguage(void);
     extern void CutIn_New(void *, s32);
     extern void HomeRunState_NextStep(void *);
-    if (*Text_GetLanguage() == 0) {
+    if (*(s8 *)Text_GetLanguage() == 0) {
         CutIn_New(arg0, 0);
     } else {
         CutIn_New(arg0, 1);
@@ -1314,7 +1308,6 @@ void HomeRunState_StartFieldPlay(u8 *arg0)
 /* Uncovers the view of the field. */
 void HomeRunState_FadeInFieldPlay(u8 *arg0)
 {
-    void Fade_UncoverFrom(int, int, int, int);
     void HomeRunState_RunNextStep(void *);
     Fade_UncoverFrom(1, 0, 0, 0);
     HomeRunState_RunNextStep(arg0 + 0x3AA8);
@@ -1815,10 +1808,9 @@ void HomeRunState_WaitPausePanels(u8 *arg0)
 
 /* Creates the cut-in pictures again (home runs). */
 void HomeRunState_CreatePauseCutIns(u8 *arg0) {
-    extern s8 *Text_GetLanguage(void);
     extern void CutIn_New(void *, s32);
     extern void HomeRunState_NextStep(void *);
-    if (*Text_GetLanguage() == 0) {
+    if (*(s8 *)Text_GetLanguage() == 0) {
         CutIn_New(arg0, 0);
     } else {
         CutIn_New(arg0, 1);
@@ -1851,7 +1843,7 @@ void HomeRunState_RequestPauseLastFiles(u8 *arg0)
 /* Waits until that list is loaded (home runs). */
 void HomeRunState_WaitPauseLastFiles(u8 *arg0)
 {
-    if (FileLoader_AreLoaded(Engine_GetFiles(), *(s32 *)(arg0 + 0x3C)) != 0) {
+    if (FileLoader_AreLoaded(Engine_GetFiles(), (void *)(*(s32 *)(arg0 + 0x3C))) != 0) {
         HomeRunState_NextStep(arg0 + 0x3AA8);
     }
 }

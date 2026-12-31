@@ -13,6 +13,9 @@
 #include "game/menu/name_keyboard.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/travel_map.h"
+#include "game/life/life_menu.h"
+#include "game/season/season_dates.h"
+#include "game/season/ui/season_screen.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -56,16 +59,14 @@ typedef struct Unk4A2C8C {
 } Unk4A2C8C;
 extern void *Life_GetTitleEntry(s32);
 extern void Life_AddTitleEntry(void *);
-extern s32 Season_GetYear(void *);
 extern s32 Season_GetMonth(void *);
-extern s32 Season_GetDayOfMonth(void *);
 /* Writes a title of the player with today's date. */
 void Life_AddTitleToday(s32 arg0, s32 arg1) {
     Unk4A2C8C entry;
     entry.year = 0;
     entry.month = 0;
     entry.day = 0;
-    entry.year = Season_GetYear(Season_GetCalendar()) - 1900;
+    entry.year = (s32)Season_GetYear(Season_GetCalendar()) - 1900;
     entry.month = Season_GetMonth(Season_GetCalendar());
     entry.day = Season_GetDayOfMonth(Season_GetCalendar());
     entry.unk4 = arg0;
@@ -319,9 +320,7 @@ extern void Life_AddCommonFiles(void *);
 extern void *Scene_GetManager(void);
 extern void *SeasonSceneConfig_Lookup(void);
 extern void SeasonFileList_AddFileIds(void *, void *);
-extern void *LifeMenu_GetBackdrop(void);
 extern void *LifeBackdrop_GetFile(void *);
-extern void SeasonFileList_AddFileId(void *, void *);
 extern const s32 lbl_1_rodata_2DA60[];
 extern s32 SceneInfo_HasFlag(void *, s32, u32);
 /* Adds the files that the MLB Life screens always need. */
@@ -337,7 +336,7 @@ void Life_AddCommonFiles(void *arg0) {
             SeasonFileList_AddFileIds(arg0, ((u8 *)lbl_1_rodata_2DA60));
         }
         if (SceneInfo_HasFlag(p, id, 2)) {
-            SeasonFileList_AddFileId(arg0, LifeBackdrop_GetFile(LifeMenu_GetBackdrop()));
+            SeasonFileList_AddFileId(arg0, LifeBackdrop_GetFile((void *)LifeMenu_GetBackdrop()));
         }
     }
 }

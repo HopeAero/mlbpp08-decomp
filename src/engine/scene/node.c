@@ -23,7 +23,8 @@ struct VObj80012F2C {
 #pragma cplusplus reset
 
 
-void SharedSkin_SetSource(void *arg0, s32 arg1) {
+void SharedSkin_SetSource(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0x148) = arg1;
 }
 
@@ -133,26 +134,26 @@ typedef struct ScreenEffect_80011F00 {
 
 void FrameEffect_Apply(void *arg0) {
     extern s32 gGraphics;
-    extern void *Gfx_GetTextures(s32);
+    extern s32 Gfx_GetTextures(s32);
     extern u8 *Gfx_GetFrameBuffer(s32);
-    extern void Gfx_ResetTevStages(s32);
-    extern void Gfx_ResetTexMaps(s32);
-    extern s32 Gfx_AddTexMap(s32);
-    extern void Gfx_ResetTexCoords(s32);
+    extern void Gfx_ResetTevStages(void *);
+    extern void Gfx_ResetTexMaps(void *);
+    extern s32 Gfx_AddTexMap(void *);
+    extern void Gfx_ResetTexCoords(void *);
     extern void fn_80044BCC(s32);
-    extern void Gfx_SetLighting(s32, s32);
-    extern void Gfx_SetViewport(s32, Viewport_80011F00 *);
-    extern Viewport_80011F00 *Gfx_GetViewport(s32);
-    extern void fn_80045DF8(s32, Mtx34_80011F00 *);
-    extern void Gfx_SetProjection(s32, Mtx44_80011F00 *);
-    extern void fn_80046030(s32, Mtx34_80011F00 *);
-    extern void Gfx_SetScreenCamera(s32);
+    extern void Gfx_SetLighting(void *, s32);
+    extern void Gfx_SetViewport(void *, void *);
+    extern s32 Gfx_GetViewport(s32);
+    extern void fn_80045DF8(void *, void *);
+    extern void Gfx_SetProjection(void *, void *);
+    extern void fn_80046030(void *, void *);
+    extern void Gfx_SetScreenCamera(void *);
     extern void Gfx_DrawTexturedRect(s32, Rect_80011F00 *, Rect_80011F00 *, f32 *, f32, s32);
-    extern void Gfx_SetZMode(s32, s32, s32, s32);
-    extern void Gfx_SetZCompare(s32, s32);
-    extern u8 Gfx_GetZCompare(s32);
-    extern void Gfx_SetBlendMode(s32, s32, s32, s32, s32);
-    extern void Gfx_AddTevColorStage(s32);
+    extern void Gfx_SetZMode(void *, u8, s32, u8);
+    extern void Gfx_SetZCompare(void *, u8);
+    extern u8 Gfx_GetZCompare(void *);
+    extern void Gfx_SetBlendMode(void *, s32, s32, s32, s32);
+    extern void Gfx_AddTevColorStage(void *);
     extern void TexSet_SetTexObj(void *, s32, TexObj_80011F00 *, s32);
     extern void TexSet_SetCurrent(void *, s32);
     extern void GXInitTexObj(TexObj_80011F00 *, void *, u16, u16, s32, s32, s32, s32);
@@ -182,31 +183,31 @@ void FrameEffect_Apply(void *arg0) {
     s32 lumaMap;
 
     RenderState_Use(0);
-    zEnable = Gfx_GetZCompare(gGraphics) != 0;
-    Gfx_SetZMode(gGraphics, 1, 3, 0);
-    Gfx_SetBlendMode(gGraphics, 1, 4, 5, 0);
+    zEnable = Gfx_GetZCompare((void *)gGraphics) != 0;
+    Gfx_SetZMode((void *)gGraphics, 1, 3, 0);
+    Gfx_SetBlendMode((void *)gGraphics, 1, 4, 5, 0);
     frame = Gfx_GetFrameBuffer(gGraphics);
     width = ((Renderer_80011F00 *)gGraphics)->frameWidth;
     height = ((Renderer_80011F00 *)gGraphics)->frameHeight;
-    Gfx_ResetTevStages(gGraphics);
-    Gfx_ResetTexMaps(gGraphics);
-    Gfx_ResetTexCoords(gGraphics);
-    TexSet_Reset(Gfx_GetTextures(gGraphics));
-    Gfx_SetLighting(gGraphics, 0);
+    Gfx_ResetTevStages((void *)gGraphics);
+    Gfx_ResetTexMaps((void *)gGraphics);
+    Gfx_ResetTexCoords((void *)gGraphics);
+    TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+    Gfx_SetLighting((void *)gGraphics, 0);
     fn_80044BCC(gGraphics);
-    Gfx_AddTevColorStage(gGraphics);
-    colorMap = Gfx_AddTexMap(gGraphics);
-    lumaMap = Gfx_AddTexMap(gGraphics);
+    Gfx_AddTevColorStage((void *)gGraphics);
+    colorMap = Gfx_AddTexMap((void *)gGraphics);
+    lumaMap = Gfx_AddTexMap((void *)gGraphics);
     GXInvalidateTexAll();
     GXInitTexObj(&lumaTexture, frame, width, height, 1, 0, 0, 0);
     GXInitTexObjLOD(&lumaTexture, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     GXLoadTexObj(&lumaTexture, lumaMap);
-    TexSet_SetCurrent(Gfx_GetTextures(gGraphics), 1);
-    TexSet_SetTexObj(Gfx_GetTextures(gGraphics), 1, &lumaTexture, lumaMap);
+    TexSet_SetCurrent((void *)Gfx_GetTextures(gGraphics), 1);
+    TexSet_SetTexObj((void *)Gfx_GetTextures(gGraphics), 1, &lumaTexture, lumaMap);
     GXInitTexObj(&colorTexture, frame + width * height, width / 2, height / 2, 3, 0, 0, 0);
     GXInitTexObjLOD(&colorTexture, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     GXLoadTexObj(&colorTexture, colorMap);
-    TexSet_SetTexObj(Gfx_GetTextures(gGraphics), 0, &colorTexture, colorMap);
+    TexSet_SetTexObj((void *)Gfx_GetTextures(gGraphics), 0, &colorTexture, colorMap);
     zero = 0.0f;
     screen.left = zero;
     screen.right = width;
@@ -219,14 +220,14 @@ void FrameEffect_Apply(void *arg0) {
     memcpy(&projection, &((Renderer_80011F00 *)gGraphics)->projection, sizeof(projection));
     modelView = ((Renderer_80011F00 *)gGraphics)->modelView;
     view = ((Renderer_80011F00 *)gGraphics)->view;
-    viewport = *Gfx_GetViewport(gGraphics);
-    Gfx_SetScreenCamera(gGraphics);
+    viewport = *(Viewport_80011F00 *)Gfx_GetViewport(gGraphics);
+    Gfx_SetScreenCamera((void *)gGraphics);
     Gfx_DrawTexturedRect(gGraphics, &screen, &uv, self->color, zero, 0);
-    Gfx_SetProjection(gGraphics, &projection);
-    fn_80045DF8(gGraphics, &modelView);
-    fn_80046030(gGraphics, &view);
-    Gfx_SetViewport(gGraphics, &viewport);
-    Gfx_SetZCompare(gGraphics, zEnable);
+    Gfx_SetProjection((void *)gGraphics, &projection);
+    fn_80045DF8((void *)gGraphics, &modelView);
+    fn_80046030((void *)gGraphics, &view);
+    Gfx_SetViewport((void *)gGraphics, &viewport);
+    Gfx_SetZCompare((void *)gGraphics, (s32)zEnable);
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
     GXSetTevSwapModeTable(1, 0, 1, 2, 3);
     GXSetTevSwapModeTable(2, 0, 1, 2, 3);

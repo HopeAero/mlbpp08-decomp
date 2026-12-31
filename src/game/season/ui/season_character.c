@@ -21,6 +21,8 @@
 #include "engine/2d/picture_group.h"
 #include "game/season/injuries_and_player_worth.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/menu/ability_plate.h"
+#include "game/menu/lineup_menu.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -101,7 +103,7 @@ extern void *AbilityChoiceList_Create(void *, s32);
 struct V53BE88 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40(s32); };
 #pragma cplusplus reset
 extern void *CursorFrameHolder_Access(void *);
-extern void *Player_GetTeam(s32);
+extern void *Player_GetTeam(void *);
 extern void *PlayerTable_GetById(s32);
 extern s32 Roster_FindPlayer(void *, s32);
 extern u8 PackedPlayer_GetMainPosition(void *);
@@ -110,9 +112,8 @@ extern void SeasonPlayerCard_SetRosterPlayer(void *, void *, void *);
 extern u8 Contract_GetYearsWithTeam(u16);
 extern u16 Contract_GetSalary(u16);
 extern void PlayerCard_SetPlayerWithContract(void *, void *, void *, s32, s32);
-extern u8 Condition_GetInjuryType(void *);
 extern u8 Condition_GetInjury(void *);
-extern void PlayerCard_SetInjury(void *, u8);
+extern void PlayerCard_SetInjury(void *, void *);
 extern void Vec_Subtract(void *, void *, void *);
 extern void SeasonMovingCharacter_CalcPlaceOffset(void *, void *, s32);
 extern void SeasonMovingCharacter_SetPlaceIndex(void *, s32);
@@ -526,12 +527,12 @@ void *SeasonPlayerCard_Destroy(void *arg0, s32 arg1) {
 }
 
 extern void PlayerCard_Build(void *);
-extern void *PlayerCard_GetNode(void *);
+extern s32 PlayerCard_GetNode(void *);
 extern void CursorFrameHolder_Set(void *, void *);
 extern void CursorFrame_SetSizeKind(void *, s32);
 void SeasonPlayerCard_Build(u8 *arg0) {
     PlayerCard_Build(arg0);
-    CursorFrameHolder_Set(arg0 + 0xD40, CursorFrame_New(PlayerCard_GetNode(arg0), 0));
+    CursorFrameHolder_Set(arg0 + 0xD40, CursorFrame_New((void *)PlayerCard_GetNode(arg0), 0));
     Pane_SetRoot(CursorFrameHolder_Access(arg0 + 0xD40), 0);
     CursorFrame_SetSizeKind(CursorFrameHolder_Access(arg0 + 0xD40), 7);
 }
@@ -544,9 +545,9 @@ extern "C" void SeasonPlayerCard_SetPlayer(void *arg0, void *arg1) {
     void *d = ((Cls53B6B8 *)Season_GetMode())->vf14(arg1);
     s32 c = Contract_GetYearsWithTeam(id);
     PlayerCard_SetPlayerWithContract(arg0, arg1, d, c, Contract_GetSalary(id));
-    if (Condition_GetInjuryType(p)) {
+    if (Condition_GetInjuryType((u32 *)p)) {
         u8 v = Condition_GetInjury(p);
-        PlayerCard_SetInjury(arg0, v);
+        PlayerCard_SetInjury(arg0, (void *)v);
     }
 }
 
@@ -557,9 +558,9 @@ extern "C" void SeasonPlayerCard_SetRosterPlayer(void *arg0, void *arg1, void *a
     void *d = ((Cls53B76C *)Season_GetMode())->vf10(arg1);
     s32 c = Contract_GetYearsWithTeam(id);
     PlayerCard_SetPackedPlayerWithContract(arg0, arg1, arg2, d, c, Contract_GetSalary(id));
-    if (p != 0 && Condition_GetInjuryType(p)) {
+    if (p != 0 && Condition_GetInjuryType((u32 *)p)) {
         u8 v = Condition_GetInjury(p);
-        PlayerCard_SetInjury(arg0, v);
+        PlayerCard_SetInjury(arg0, (void *)v);
     }
 }
 #pragma dont_inline reset
@@ -568,7 +569,7 @@ extern "C" void SeasonPlayerCard_SetRosterPlayer(void *arg0, void *arg1, void *a
 #pragma cplusplus reset
 
 void SeasonPlayerCard_ShowById(void *arg0, u16 arg1) {
-    void *p = Player_GetTeam(arg1);
+    void *p = Player_GetTeam((void *)arg1);
     void *a = PlayerTable_GetById(arg1);
     u32 v;
     p = Roster_GetSlot(p, Roster_FindPlayer(p, arg1));
@@ -838,8 +839,8 @@ void fn_1_53C184(void) {
 s32 AbilityChoiceList_GetAbility(void *arg0) {
     extern const s32 lbl_1_rodata_36D70[];
     extern const s32 lbl_1_rodata_36D94[];
-    extern s32 ScrollListBase_GetIndex(void *);
-    s32 idx = ScrollListBase_GetIndex(arg0);
+    extern void *ScrollListBase_GetIndex(void *);
+    s32 idx = (s32)ScrollListBase_GetIndex(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x92C) == 0) {
         return lbl_1_rodata_36D70[idx];
     }
@@ -849,7 +850,7 @@ s32 AbilityChoiceList_GetAbility(void *arg0) {
 extern void ScrollList_Build(void *);
 extern void AbilityChoiceList_BuildRows(void *);
 extern void AbilityChoiceList_SetStep(void *, s32);
-extern s32 ScrollListBase_GetIndex(void *);
+extern void *ScrollListBase_GetIndex(void *);
 extern const s32 lbl_1_rodata_36D70[];
 extern const s32 lbl_1_rodata_36D94[];
 void AbilityChoiceList_Build(void *arg0) {
@@ -907,10 +908,8 @@ extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" void *Window_New(void *);
 extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, void *);
 extern "C" void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
-extern "C" void *AbilityPlate_New(void *);
 extern "C" void AbilityPlate_Show(void *, s32, s32, s32, s32);
-extern "C" s32 AbilityPlate_GetNamePicture(void *);
-extern "C" void CursorFrame_FitPicture(void *, s32, s32);
+extern "C" void CursorFrame_FitPicture(void *, void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
@@ -953,7 +952,7 @@ extern "C" void AbilityChoiceList_BuildRows(void *self_) {
         }
         ScrollListBase_AddRowNode(self, self->m934[i], 0);
     }
-    CursorFrame_FitPicture(self->m964, AbilityPlate_GetNamePicture(self->m934[0]), 1);
+    CursorFrame_FitPicture(self->m964, (void *)AbilityPlate_GetNamePicture(self->m934[0]), 1);
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
     V53C224 w;

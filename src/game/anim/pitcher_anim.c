@@ -143,8 +143,6 @@ typedef struct Seq14252C { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void
 extern const f32 lbl_1_rodata_12C08[];
 extern void Anim_StartMotion(void *, s32, s32, s32, s32);
 typedef struct Unk141D70 { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void *form; s32 motion; s32 nextMotion; u8 pad1C[0xD]; u8 unk29; u8 pad2A[6]; s32 count[3]; s32 index; } Unk141D70;
-extern s32 PitchingForm_GetMotion(void *, s32);
-extern s32 PitchingForm_GetFile(void *);
 typedef struct Counter3 {
     void *unk0;
     void *anim;
@@ -598,15 +596,6 @@ typedef struct BitPacker8300 {
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" s32 PitchingForm_GetMotion(void *, s32);
-extern "C" s32 PitchingForm_GetFile(void *);
-
-extern "C" s32 PitchingForm_GetMotion(void *, s32);
-extern "C" s32 PitchingForm_GetFile(void *);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -736,7 +725,6 @@ extern "C" s32 PitchingForm_GetFile(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma scheduling on
 
@@ -2669,8 +2657,6 @@ void PitcherAnim_LoopCollapseWindup(Unk143A18 *arg0) {
     }
 }
 
-extern s32 PitchingForm_GetMotion(void *, s32);
-extern s32 PitchingForm_GetFile(void *);
 /* Keeps the pitcher in the worst state until he has to throw, from the set position. */
 void PitcherAnim_LoopCollapseSet(Seq14252C *arg0) {
     s32 i;
@@ -2973,8 +2959,6 @@ extern "C" void PitcherAnim_RunWalkDismay(StepRun *arg0) {
 /* Step after the last one of the pickoff steps: does nothing, the last clip stays as it ended. */
 void PitcherAnim_EndPickoff(void) {}
 
-s32 PitchingForm_GetMotion(void *, s32);
-s32 PitchingForm_GetFile(void *);
 typedef struct Unk1446F0 { void *vt; void *anim; void *mirrored; void *model; void *form; u8 pad14[8]; s32 timer; u8 pad20[8]; u8 fromStretch; u8 pad29[7]; s32 count[3]; s32 index; } Unk1446F0;
 
 /* Starts the motion with which the pitcher regrets having given a walk. */

@@ -20,6 +20,10 @@
 #include "engine/2d/picture_group.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/season/ui/season_own_part_panel.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/profile/profile_match.h"
 #pragma cplusplus on
 struct Obj516AAC { virtual ~Obj516AAC(); };
 struct Obj2 {
@@ -55,7 +59,7 @@ extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
 #pragma cplusplus reset
 
-void HelpBox_SetText(void *, s32);
+void HelpBox_SetText(void *, void *);
 extern void *ProfileCardList_DestroyLink(void *, int);
 extern s32 ProfileCardList_CountLinks(void *);
 extern void ProfileMainMenu_PlaceCursor(void *);
@@ -467,7 +471,6 @@ extern "C" void ProfileMainMenu_Release(u8 *arg0) {
 
 /* packs the page needs (0 ends the list) */
 const u32 packs516DD4[4] = { 0x1F, 0xC5A, 0xC5C, 0 };
-void Screen_SetState(void *, s32);
 void ProfileMainMenu_RequestFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)packs516DD4, 1);
     Screen_SetState(arg0, 2);
@@ -504,7 +507,6 @@ extern "C" void ProfileMainMenu_Build(Obj516E1C *arg0) {
 #pragma cplusplus reset
 
 void ProfileMainMenu_RefreshTab(void *);
-void MenuScreen_Refresh(void *);
 void ProfileMainMenu_Refresh(void *arg0) {
     MenuScreen_Refresh(arg0);
     ProfileMainMenu_RefreshTab(arg0);
@@ -574,16 +576,13 @@ extern "C" void ProfileMainMenu_UpdateInput(void *arg0) {
 struct Obj517078 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14(s32);
 };
-extern "C" s32 YesNoWindow_IsWaiting(s32);
-extern "C" s32 YesNoWindow_ReadAnswer(s32);
 extern "C" int ProfileMainMenu_GetSlot(u8 *);
 extern "C" void ProfileTable_ClearSlot(void);
-extern "C" void ProfileCard_Show(void *, s32);
 extern "C" void ProfileTable_SetDirty(s32);
 extern "C" void ProfileMainMenu_RefreshPrompts(void *);
 extern "C" void ProfileMainMenu_WaitDeleteAnswer(void *arg0) {
-    if (YesNoWindow_IsWaiting(M2C_FIELD(arg0, s32 *, 0x2940)) == 0) {
-        if (YesNoWindow_ReadAnswer(M2C_FIELD(arg0, s32 *, 0x2940)) != 0) {
+    if (YesNoWindow_IsWaiting((void *)M2C_FIELD(arg0, s32 *, 0x2940)) == 0) {
+        if (YesNoWindow_ReadAnswer((void *)M2C_FIELD(arg0, s32 *, 0x2940)) != 0) {
             s32 n = ProfileMainMenu_GetSlot((u8 *)arg0);
             ProfileTable_ClearSlot();
             ProfileCard_Show(((Obj517078 *)((u8 *)arg0 + 0x3850))->vf14(n), n);
@@ -647,7 +646,6 @@ struct Obj51727C : Obj5174AC {
     virtual void vfC0(s32, s32);
 };
 extern "C" s32 ProfileTable_IsDirty(void);
-extern "C" void Profile_SetSavedSide(s32);
 extern "C" Obj5171C4 *ProfileSaveJob_GetCurrent(void);
 extern "C" void ProfileMainMenu_StartSave(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2B10) = 4;
@@ -667,8 +665,7 @@ extern "C" void ProfileMainMenu_WaitSave(void *arg0) {
 extern "C" s32 ProfileTable_GetSideSlot(s32);
 extern "C" void ProfileTable_SetSideSlot(s32, s32);
 extern "C" void ProfileTable_SelectRecord(s32);
-extern "C" s32 Profile_GetText(s32);
-extern "C" void YesNoWindow_SetText(void *, s32, s32, s32, s32);
+extern "C" void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 extern "C" void YesNoWindow_Open(void *, s32, s32);
 extern "C" void Scene_SaveCursor(void *, s32, s32);
 extern "C" void ProfileMainMenu_SelectProfile(void *arg0) {
@@ -720,7 +717,7 @@ extern "C" void ProfileMainMenu_SelectProfile(void *arg0) {
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         *(s32 *)((u8 *)arg0 + 0x2B10) = 2;
-        YesNoWindow_SetText(*(void **)((u8 *)arg0 + 0x2940), Profile_GetText(1), 1, 1, 0x19);
+        YesNoWindow_SetText(*(void **)((u8 *)arg0 + 0x2940), (void *)Profile_GetText(1), 1, 1, 0x19);
         YesNoWindow_Open(*(void **)((u8 *)arg0 + 0x2940), 1, 1);
         break;
     }
@@ -794,19 +791,16 @@ extern "C" void ProfileMainMenu_MoveDown(fn_1_5185DC_obj *arg0) {
 #pragma cplusplus on
 extern "C" {
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void *fn_1_10D1C(void *);
 void *Input_GetButtonPicture(s32, s32);
-void Screen_AddPictureAt(void *, s32, void *, s32, f32, f32);
 void CursorFrame_SetSize(void *, f32, f32);
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-void YesNoWindow_SetText(void *, s32, s32, s32, s32);
+void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 }
 class O5176BC { public: virtual void v0(); virtual void v1(); virtual void v2(s32); };
 struct V5176BC { f32 x, y; } __attribute__((aligned(16)));
 extern "C" void ProfileMainMenu_BuildHelpBox(void *arg0);
 extern "C" void ProfileMainMenu_BuildTabs(u8 *self);
 extern "C" void ProfileMainMenu_BuildCards(u8 *self);
-extern "C" void *Screen_GetLayer(void *, s32);
 #pragma dont_inline on
 #pragma ppc_iro_level 0
 extern "C" void ProfileMainMenu_BuildParts(void *page) {
@@ -826,7 +820,7 @@ extern "C" void ProfileMainMenu_BuildParts(void *page) {
     Math_ClearVec4((f32 *)&b);
     Layout_LoadPoint((f32 *)&a, 0xc5a, 0x40000100);
     Layout_LoadPoint((f32 *)&b, 0xc5a, 0x40000104);
-    *(void **)(self + 0x2944) = ScrollBar_Add(self, Screen_GetLayer(self, 0xb), 6, 5, 4, (s32)(b.y - a.y), 0, 0, 0.125f);
+    *(void **)(self + 0x2944) = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 0xb), 6, 5, 4, (s32)(b.y - a.y), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(*(void **)(self + 0x2944)), 0);
     ScrollBar_SetPos(*(void **)(self + 0x2944), a.x, a.y);
     Math_ClearVec4((f32 *)&c);
@@ -844,20 +838,20 @@ extern "C" void ProfileMainMenu_BuildParts(void *page) {
         Layout_LoadPoint((f32 *)&e, 0xc5a, 0x400000f0);
         Layout_LoadPoint((f32 *)&f, 0xc5a, 0x400000f4);
     }
-    Screen_AddPictureAt(self, 0x1f, Input_GetButtonPicture(4, 0), 0xb, c.x, c.y);
-    Screen_AddPictureAt(self, 0x1f, Input_GetButtonPicture(5, 0), 0xb, d.x, d.y);
-    *(void **)(self + 0x2948) = Screen_CreateButtonIcon(Screen_GetLayer(self, 0xb), 0);
-    *(void **)(self + 0x294c) = Screen_CreateButtonIcon(Screen_GetLayer(self, 0xb), 1);
+    Screen_AddPictureAt(self, 0x1f, (s32)Input_GetButtonPicture(4, 0), 0xb, c.x, c.y);
+    Screen_AddPictureAt(self, 0x1f, (s32)Input_GetButtonPicture(5, 0), 0xb, d.x, d.y);
+    *(void **)(self + 0x2948) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xb), 0);
+    *(void **)(self + 0x294c) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xb), 1);
     Pane_SetRoot(*(void **)(self + 0x2948), 0);
     Pane_SetRoot(*(void **)(self + 0x294c), 0);
     Pane_SetPosXY(*(void **)(self + 0x2948), e.x, e.y);
     Pane_SetPosXY(*(void **)(self + 0x294c), f.x, f.y);
-    *(void **)(self + 0x293c) = CursorFrame_New(Screen_GetLayer(self, 0xb), 6);
+    *(void **)(self + 0x293c) = CursorFrame_New((void *)Screen_GetLayer(self, 0xb), 6);
     Pane_SetRoot(*(void **)(self + 0x293c), 0);
     CursorFrame_SetSize(*(void **)(self + 0x293c), 429.0f, 41.0f);
     ((O5176BC *)*(void **)(self + 0x293c))->v2(0);
-    *(void **)(self + 0x2940) = YesNoWindow_Add(Screen_GetLayer(self, 0xd), 1, 5, 0, 0);
-    YesNoWindow_SetText(*(void **)(self + 0x2940), Profile_GetText(1), 1, 1, 0x19);
+    *(void **)(self + 0x2940) = YesNoWindow_Add((void *)Screen_GetLayer(self, 0xd), 1, 5, 0, 0);
+    YesNoWindow_SetText(*(void **)(self + 0x2940), (void *)Profile_GetText(1), 1, 1, 0x19);
 }
 #pragma ppc_iro_level reset
 #pragma dont_inline reset
@@ -922,9 +916,7 @@ extern "C" void ProfileMainMenu_RefreshPrompts(void *p) {
 
 extern "C" {
 void Math_ClearVec4(f32 *);
-void *Screen_GetLayer(void *, s32);
 void *HelpBox_New(void *, s32, s32);
-s32 Profile_GetText(s32);
 void Screen_AddHelpButton(void *, s32, s32);
 }
 #pragma dont_inline on
@@ -940,7 +932,7 @@ extern "C" void ProfileMainMenu_BuildHelpBox(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0xC5A, 0x40000110);
-    *(void **)((u8 *)arg0 + 0x2938) = HelpBox_New(Screen_GetLayer(arg0, 4), 0x100, 0x30);
+    *(void **)((u8 *)arg0 + 0x2938) = HelpBox_New((void *)Screen_GetLayer(arg0, 4), 0x100, 0x30);
     Pane_SetRoot(*(void **)((u8 *)arg0 + 0x2938), 0);
     Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x2938), pos[0], pos[1]);
     HelpBox_SetLines(*(void **)((u8 *)arg0 + 0x2938), 1);
@@ -950,7 +942,7 @@ extern "C" void ProfileMainMenu_BuildHelpBox(void *arg0) {
 __declspec(section ".rodata") static Rod16_517CC0 tabs517CC0 = { { 4, 5, 6, 7 } };
 extern "C" void ProfileMainMenu_RefreshHelpText(void *arg0) {
     Rod16_517CC0 t = tabs517CC0;
-    HelpBox_SetText(*(void **)((u8 *)arg0 + 0x2938), Profile_GetText(t.v[ProfileMainMenu_GetTab(arg0)]));
+    HelpBox_SetText(*(void **)((u8 *)arg0 + 0x2938), (void *)((s32)Profile_GetText(t.v[ProfileMainMenu_GetTab(arg0)])));
 }
 
 void ProfileMainMenu_RefreshHelpBar(void *arg0) {
@@ -964,7 +956,6 @@ void ProfileMainMenu_RefreshHelpBar(void *arg0) {
 }
 
 #pragma cplusplus reset
-void *Screen_GetLayer(void *, s32);
 #pragma use_lmw_stmw on
 typedef struct Table517D98_1 { s32 v[4][4]; } Table517D98_1;
 __declspec(section ".rodata") static Table517D98_1 lbl_1_rodata_35F68 = { {{0x400015E0, 0x400012C8, 0x400848FC, 0x40084A4C},
@@ -983,7 +974,7 @@ void ProfileMainMenu_BuildTabs(u8 *self) {
         p = base + i * 0x310;
         *(void **)(p + 0x304) = SurfBuilder_Create(0x40);
         SurfBuilder_AddFromFile(*(void **)(p + 0x304), 0xC5A, t.v[i][2]);
-        Screen_AttachNode(p + 0x100, Screen_GetLayer(self, 0xB));
+        Screen_AttachNode(p + 0x100, (void *)Screen_GetLayer(self, 0xB));
         Pane_SetRoot(p + 0x100, 0);
         Picture_SetData(p + 0x100, SurfBuilder_Build(*(void **)(p + 0x304), 1));
     }
@@ -992,12 +983,12 @@ void ProfileMainMenu_BuildTabs(u8 *self) {
         *(void **)(p + 0x300) = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(*(void **)(p + 0x300), 0xC5A, t.v[j][1]);
         SurfBuilder_AddFromFile(*(void **)(p + 0x300), 0xC5A, t.v[j][3]);
-        Screen_AttachNode(p, Screen_GetLayer(self, 0xB));
+        Screen_AttachNode(p, (void *)Screen_GetLayer(self, 0xB));
         Pane_SetRoot(p, 0);
         Picture_SetData(p, SurfBuilder_Build(*(void **)(p + 0x300), 1));
         *(void **)(p + 0x308) = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(*(void **)(p + 0x308), 0xC5A, t.v[j][0]);
-        Screen_AttachNode(p + 0x200, Screen_GetLayer(self, 0xB));
+        Screen_AttachNode(p + 0x200, (void *)Screen_GetLayer(self, 0xB));
         Pane_SetRoot(p + 0x200, 0);
         Picture_SetData(p + 0x200, SurfBuilder_Build(*(void **)(p + 0x308), 1));
     }
@@ -1011,8 +1002,6 @@ void ScrollBar_Show(void *, s32);
 void ProfileMainTab_SetSelected(fn_1_518790_obj *, s32);
 s32 ProfileTable_GetSideRecord(s32);
 s32 ProfileRecord_GetSlot(void);
-void ProfileCard_Show(void *, s32);
-void ProfileCard_SetEmptyMark(void *, s32);
 void ProfileMainMenu_PlaceCursor(void *);
 void ProfileMainMenu_RefreshHelpText(void *);
 void ProfileMainMenu_RefreshHelpBar(void *);
@@ -1070,7 +1059,6 @@ extern "C" void ProfileMainMenu_RefreshTab(void *page) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *ProfileCard_Create(s32);
 extern u8 lbl_1_bss_1E778[];
 extern "C" void Pane_SetRect(void *, void *);
 #pragma fp_contract off
@@ -1085,7 +1073,7 @@ extern "C" void ProfileMainMenu_BuildCards(u8 *self) {
     s32 i;
     void *p;
 
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0x2950, Screen_GetLayer(self, 0xb));
+    ((void (*)(void *, void *))Screen_AttachNode)(self + 0x2950, (void *)Screen_GetLayer(self, 0xb));
     Pane_SetRoot(self + 0x2950, 0);
     ((void (*)(void *, void *))Pane_SetRect)(self + 0x2950, lbl_1_bss_1E778);
     ((void (*)(void *, s32))Pane_SetRectTransformed)(self + 0x2950, 1);

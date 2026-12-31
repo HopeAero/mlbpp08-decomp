@@ -17,6 +17,9 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/travel_map.h"
 #include "game/season/player_generator.h"
+#include "game/life/life_position_panel.h"
+#include "game/life/life_start_days.h"
+#include "game/season/day_simulator.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -62,18 +65,13 @@ struct Obj47F8B4 {
     virtual void vfB8(void *); virtual void vfBC(void *); virtual void vfC0(void *, s32);
 };
 #pragma cplusplus reset
-extern void *Life_PopNextScene();
+extern s32 Life_PopNextScene(void *);
 extern void LifeSceneQueue_Add(void *, s32);
 extern void Screen_Build(void);
-extern s32 Life_PlanToday(void *);
-extern s32 LifePlan_IsSplit(void *);
 extern void *lbl_1_data_13B408[];
 extern void *lbl_1_data_13B330[];
 extern void fn_1_47F540(void *);
-extern s32 LifeRivalMaker_New(void *);
-extern void Life_CreateRival(void);
 extern void LifeMove_CallUpNow(void);
-extern s32 RosterCheck_New(void *);
 extern void RosterCheck_Start(void);
 extern void *LifeCareerStart_Create(void *);
 #include "unk8003E330.h"
@@ -117,13 +115,13 @@ void LifeCareerStart_Build(void *arg0) {
     Screen_Build();
     fn_1_47F540(tmp);
     Life_StartCareer(tmp);
-    *(s32 *)((u8 *)arg0 + 0x2930) = LifeRivalMaker_New(arg0);
+    *(s32 *)((u8 *)arg0 + 0x2930) = (s32)LifeRivalMaker_New(arg0);
     Life_CreateRival();
     if (SeasonDataBase_IsReady(Season_GetModeData()) == 0) {
         SeasonDataBase_RunSetup(Season_GetModeData(), 8);
     }
     LifeMove_CallUpNow();
-    *(s32 *)((u8 *)arg0 + 0x292C) = RosterCheck_New(arg0);
+    *(s32 *)((u8 *)arg0 + 0x292C) = (s32)RosterCheck_New(arg0);
     RosterCheck_Start();
 }
 
@@ -148,10 +146,10 @@ struct Obj47F544 {
     s32 unk292C;
 };
 #pragma cplusplus reset
-extern s32 RosterCheck_IsRunning(s32);
+extern s32 RosterCheck_IsRunning(u8 *);
 s32 LifeCareerStart_Update(struct Obj47F544 *arg0) {
     Season_SetYearIndex(-1);
-    if (RosterCheck_IsRunning(arg0->unk292C) != 0) {
+    if (RosterCheck_IsRunning((u8 *)arg0->unk292C) != 0) {
         return 0;
     }
     LifeTalk_TellOpening();
@@ -236,7 +234,7 @@ void LifeDayStart_Build(void) {
 
 s32 LifeDayStart_Update(struct Obj47F8B4 *arg0) {
     LifeTalk_TellMorningNews();
-    arg0->vfC0(Life_PopNextScene(LifeSceneQueue_Get()), 0);
+    arg0->vfC0((void *)Life_PopNextScene(LifeSceneQueue_Get()), 0);
     LifeSceneQueue_Add(LifeSceneQueue_Get(), 0x14F);
     return 1;
 }

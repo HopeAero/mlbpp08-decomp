@@ -17,6 +17,9 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/arrange/pitcher_role_menu.h"
+#include "engine/2d/picture.h"
+#include "game/edit/looks_editor.h"
+#include "game/profile/profile_record.h"
 void ProfileMemorialMenu_UpdateScroll(void *);
 void Screen_AddHelpButton(void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
@@ -45,16 +48,12 @@ struct V518CCC {
 };
 #pragma cplusplus reset
 extern void NumberText_SetValue(void *, s32, s32, s32);
-void MenuScreen_Refresh(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void *Picture_Create(void *);
-void *Picture_Destroy(void *, s32);
 extern void *lbl_1_data_1445B0[];
 
 /* packs the page needs (0 ends the list) */
 const u32 packs518C28[2] = { 0xD03, 0 };
 void *ProfileMemorialMenu_Create(void *);
-s16 *Layout_GetPlace(s32, void *);
 void *ProfileMemorialMenu_New(void *arg0) {
     void *p = Memory_NewInHeap(0x4380, 1);
     if (p != 0) {
@@ -202,7 +201,6 @@ struct ScrollList {
 extern "C" void ScrollBar_Show(void *, s32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void ProfileMemorialMenu_BuildRows(void *);
-extern "C" void *Screen_GetLayer(void *, s32);
 class O518DB4 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 typedef struct P518DB4 { s32 id; s32 group; } P518DB4;
 const P518DB4 lbl_1_rodata_36000 = {0x400C27F0, 0xD03};
@@ -225,16 +223,16 @@ extern "C" void ProfileMemorialMenu_BuildParts(void *arg0) {
     Screen_AddHelpButton(self, 0x10, 0x10);
     fn_1_E5030(self, a.group, a.id);
     Screen_AddPictureGroup(self, b.group, b.id, 0xC);
-    p = (s16 *)Layout_GetPlace(c.group, (void *)c.id);
-    o = (O518DB4 *)Screen_CreatePanel(Screen_GetLayer(self, 0xD), 0);
+    p = (s16 *)Layout_GetPlace(c.group, (s32)c.id);
+    o = (O518DB4 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 0xD), 0);
     *(O518DB4 **)(self + 0x2938) = o;
     Pane_SetRoot(o, 0);
     (*(O518DB4 **)(self + 0x2938))->v3C(430.0f, 348.0f);
     Pane_SetPosXY(*(void **)(self + 0x2938), p[0], p[1]);
     ProfileMemorialMenu_BuildRows(self);
-    p = (s16 *)Layout_GetPlace(d.group, (void *)d.id);
-    q = (s16 *)Layout_GetPlace(e.group, (void *)e.id);
-    *(void **)(self + 0x42A4) = ScrollBar_Add(self, Screen_GetLayer(self, 0xD), 0x18, 0x18, 0xA, q[1] - p[1], 0, 1, 0.125f);
+    p = (s16 *)Layout_GetPlace(d.group, (s32)d.id);
+    q = (s16 *)Layout_GetPlace(e.group, (s32)e.id);
+    *(void **)(self + 0x42A4) = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 0xD), 0x18, 0x18, 0xA, q[1] - p[1], 0, 1, 0.125f);
     ScrollBar_SetPos(*(void **)(self + 0x42A4), p[0], p[1]);
     ScrollBar_Show(*(void **)(self + 0x42A4), 1);
     ScrollBar_SetCount(*(void **)(self + 0x42A4), 0x18);
@@ -263,11 +261,9 @@ typedef struct Page518FF0 {
     void *numbersA[24];
     void *numbersB[24];
 } Page518FF0;
-extern "C" u16 *ProfileRecord_GetSummaryStats(void *);
 extern "C" void *NumberText_CreateWithStyle(void *, void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" void Picture_SetData(void *, void *);
 extern "C" void Pane_SetRect(void *, void *);
 const T518 lbl_1_rodata_36040 = {{0x400C282C, 0x400C2874, 0x400C28BC, 0x400C2904, 0x400C294C, 0x400C2994, 0x400C29DC, 0x400C2A24, 0x400C2A6C, 0x400C2AB4, 0x400C2AFC, 0x400C2B44, 0x400C2B8C, 0x400C2BD4, 0x400C2C1C, 0x400C2C64, 0x400C2CF4, 0x400C2D84, 0x400C2DCC, 0x400C2E14, 0x400C2EA4, 0x400C2F34, 0x400C2FC4, 0x400C3054, 0x400C2CAC, 0x400C2D3C, 0x400C2E5C, 0x400C2EEC, 0x400C2F7C, 0x400C300C, 0x400C309C, 0x400C30E4}};
 const U518 lbl_1_rodata_360C0 = {{{0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0x400C3368, 0x400C33B0}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}, {0, 0xFFFF}}};
@@ -288,7 +284,7 @@ extern "C" void ProfileMemorialMenu_BuildRows(void *arg0) {
     s16 *next;
     Page518FF0 *page = (Page518FF0 *)arg0;
     Math_ClearRect(&v);
-    s = ProfileRecord_GetSummaryStats(ProfileTable_GetSelectedRecord());
+    s = (u16 *)ProfileRecord_GetSummaryStats((u8 *)ProfileTable_GetSelectedRecord());
     u16 lo[6];
     u16 hi[24];
     lo[0] = s[0];
@@ -347,7 +343,7 @@ extern "C" void ProfileMemorialMenu_BuildRows(void *arg0) {
         page->anims[i] = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(page->anims[i], frame.group, frame.id);
         SurfBuilder_AddFromFileAtPlace(page->anims[i], screen.group, ids.v[i], screen.group, screen.id);
-        pos = (s16 *)Layout_GetPlace(screen.group, (void *)screen.id);
+        pos = (s16 *)Layout_GetPlace(screen.group, (s32)screen.id);
         switch (i) {
         case 0xF:
             SurfBuilder_AddFromFileAt(page->anims[i], screen.group, ids.v[24], pos[0], pos[1]);
@@ -376,13 +372,13 @@ extern "C" void ProfileMemorialMenu_BuildRows(void *arg0) {
             page->numbersA[i] = NumberText_CreateWithStyle(page->boxes[i], &cfg, 3);
             Pane_SetRoot(page->numbersA[i], 0);
             NumberText_SetAlign(page->numbersA[i], 1);
-            pos = (s16 *)Layout_GetPlace(numA.group, (void *)numA.id);
+            pos = (s16 *)Layout_GetPlace(numA.group, (s32)numA.id);
             Pane_SetPosXY(page->numbersA[i], pos[0], pos[1]);
             NumberText_SetValue(page->numbersA[i], lo[i], 1, 0);
             SurfBuilder_AddFromFileAtPlace(page->anims[i], iconA.group, flags.v[i].a, iconA.group, iconA.id);
         }
         if (flags.v[i].b != 0) {
-            pos = (s16 *)Layout_GetPlace(numB.group, (void *)numB.id);
+            pos = (s16 *)Layout_GetPlace(numB.group, (s32)numB.id);
             page->numbersB[i] = NumberText_CreateWithStyle(page->boxes[i], &cfg, 3);
             Pane_SetRoot(page->numbersB[i], 0);
             NumberText_SetAlign(page->numbersB[i], 1);
@@ -393,11 +389,11 @@ extern "C" void ProfileMemorialMenu_BuildRows(void *arg0) {
             }
         }
         V518 area;
-        pos = (s16 *)Layout_GetPlace(rows.v[0].group, (void *)rows.v[0].id);
-        next = (s16 *)Layout_GetPlace(rows.v[1].group, (void *)rows.v[1].id);
+        pos = (s16 *)Layout_GetPlace(rows.v[0].group, (s32)rows.v[0].id);
+        next = (s16 *)Layout_GetPlace(rows.v[1].group, (s32)rows.v[1].id);
         Math_CopyVec4(&v, Math_SetRect(&area, 0.0f, 73.0f, (f32)Layout_GetWidth(), 402.0f));
         Picture_SetData(page->boxes[i], SurfBuilder_Build(page->anims[i], 1));
-        Screen_AttachNode(page->boxes[i], Screen_GetLayer(page, 0xD));
+        Screen_AttachNode(page->boxes[i], (void *)Screen_GetLayer(page, 0xD));
         Pane_SetRoot(page->boxes[i], 0);
         Pane_SetRect(page->boxes[i], &v);
         Pane_SetClipping(page->boxes[i], 1);
@@ -480,18 +476,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 void *lbl_1_data_1445B0[56] = {
     0, 0, (void *)ProfileMemorialMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)ProfileMemorialMenu_RequestFiles,

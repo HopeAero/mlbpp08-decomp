@@ -14,6 +14,15 @@
 #include "game/life/life_practice_panel.h"
 #include "game/life/life_zone_chart.h"
 #include "game/ui/glyph_text.h"
+#include "engine/2d/pane.h"
+#include "game/life/life_ability_plate.h"
+#include "game/life/life_birth_date_picker.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/ui/season_change_gauge.h"
+#include "game/season/ui/season_character.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/scroll_window.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -74,9 +83,6 @@ struct Obj48AEAC {
 };
 #pragma cplusplus reset
 void LifeGrowthChart_Build(void *, void *);
-void SeasonChangeGauge_Resume(void *);
-void LifeAbilityPlate_ResumeGauge(void *);
-extern f32 Pane_GetY(void*);
 extern void *LifeGrowthChart_Create(void *);
 extern void PitchChart_AttachTo(void *, void *);
 extern u16 Life_GetHistoryCount(void);
@@ -103,7 +109,6 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
 #pragma dont_inline reset
 
 extern u8 PackedPlayer_GetMainPosition(void *);
-extern void Pane_SetPosXY(void *, f32, f32);
 
 #pragma cplusplus on
 class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual s32 v1C(); virtual void v20(); virtual s32 v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); virtual void v48(); virtual void v4C(s32); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); };
@@ -182,7 +187,6 @@ struct It483C3C {
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 
-extern void Pane_SetRoot(void *, s32);
 
 extern void Pane_SetPos(void *, void *);
 
@@ -534,18 +538,16 @@ void *LifeGrowthChart_Destroy(Panel48A0F4 *self, s32 release) {
 #pragma opt_strength_reduction reset
 
 /* Gives the growth chart its player and builds it. */
-void LifeGrowthChart_SetPlayer(u8 *arg0, s32 arg1, s32 arg2) {
+void LifeGrowthChart_SetPlayer(u8 *arg0, void *arg1_, void *arg2_) {
+    s32 arg1 = (s32)arg1_;
+    s32 arg2 = (s32)arg2_;
     *(s32 *)(arg0 + 0x38) = arg2;
     *(s32 *)(arg0 + 0x3C) = arg1;
     LifeGrowthChart_Build(arg0, (void *)arg1);
 }
 #pragma cplusplus on
 extern "C" {
-extern s32 SeasonChangeGauge_IsIdle(void *);
 extern void GradeIcon_ShowPackedValue(void *, void *, s32);
-extern s32 LifeAbilityPlate_IsGaugeDone(void *);
-extern void LifeAbilityPlate_SetPitchLevel(void *, s32);
-extern void LifeAbilityPlate_SetSpecialLevel(void *, s32);
 extern int LifeGrowthArrow_IsUp(u8 *);
 /* moves the bars one after the other: basic abilities, breaking balls, ranks and special abilities */
 void LifeGrowthChart_Update(void *arg0) {
@@ -576,7 +578,7 @@ void LifeGrowthChart_Update(void *arg0) {
                     }
                     if (++self->basicNow < count) {
                         if (basic[self->basicNow].changed != 0) {
-                            SeasonChangeGauge_Resume(basic[self->basicNow].bar);
+                            SeasonChangeGauge_Resume((u8 *)basic[self->basicNow].bar);
                             basic[self->basicNow].icon->show(1);
                         }
                     } else {
@@ -684,12 +686,12 @@ extern "C" void LifeGrowthChart_StartBasics(u8 *arg0) {
     if (arg0[0x6A5] == 0) {
         if (PackedPlayer_GetMainPosition(*(void **)(arg0 + 0x38)) == 1) {
             if (arg0[0x4C] != 0) {
-                SeasonChangeGauge_Resume(*(void **)(arg0 + 0x64));
+                SeasonChangeGauge_Resume((u8 *)(*(void **)(arg0 + 0x64)));
                 (*(Obj48AEAC **)(arg0 + 0x58))->vf10(1);
             }
         } else {
             if (arg0[0xB8] != 0) {
-                SeasonChangeGauge_Resume(*(void **)(arg0 + 0xD0));
+                SeasonChangeGauge_Resume((u8 *)(*(void **)(arg0 + 0xD0)));
                 (*(Obj48AEAC **)(arg0 + 0xC4))->vf10(1);
             }
         }
@@ -778,46 +780,27 @@ extern Place48AFF4 SeasonLayout_GetColumnFirstCellPosition(s32, u32 *, s32, s32)
 extern Place48AFF4 Vec_Add(const Place48AFF4 &, const Place48AFF4 &);
 extern Place48AFF4 Vec_Subtract(const Place48AFF4 &, const Place48AFF4 &);
 extern s32 SeasonLayout_GetMarkerHeightByPair(s32, u32 *);
-extern Part48A0F4 *Screen_CreatePanel(void *, s32);
 extern s32 Rect_GetHeight(void *);
 extern s32 Rect_GetWidth(void *);
-extern Part48A0F4 *Window_New(void *);
 extern void Window_SetImmediateDraw(void *, s32);
-extern void Window_FlushBatch(void *);
 extern void Window_AddText(void *, s32, u32, s32, s32);
 extern void Window_AddPicture(void *, s32, u32, s32, s32);
-extern Part48A0F4 *PaletteWindow_New(void *);
 extern void Panel_SetPalette(void *, s32);
-extern Part48A0F4 *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
-extern Part48A0F4 *SeasonGradeIcon_New(void *);
-extern Part48A0F4 *SeasonChangeGauge_New(void *, s32);
-extern void SeasonGauge_SetWidthByPictures(void *, s32, u32 *);
+extern void SeasonGauge_SetWidthByPictures(void *, s32, s32 *);
 extern void LifePitchChart_SetPlayer(void *, void *);
 extern void LifePitchChart_SetPos(void *, void *);
 extern void LifeGrowthChart_FillPitcher(u8 *);
 extern void LifeGrowthChart_FillFielder(u8 *);
-extern Part48A0F4 *PageScrollList_New(void *, void *, s32);
+extern void *PageScrollList_New(void *, void *, void *);
 extern void ScrollListBase_SetExtraRows(void *, s32);
 extern Ball48AFF4 *fn_1_40888C(void *, s32);
 extern u8 PackedPlayer_GetThrowingHand(void *);
 extern s16 LifeDayExp_GetPitch(void *, u8);
-extern Part48A0F4 *LifeAbilityPlate_New(void *);
-extern Part48A0F4 *ChangeArrow_New(void *, s32);
-extern void ChangeArrow_Start(void *);
-extern void LifeAbilityPlate_ShowPitch(void *, u8, u8, s32, s32);
-extern void LifeAbilityPlate_ShowSpecial(void *, s32, s32, s32, s32);
-extern void LifeAbilityPlate_SetGaugeChange(void *, s32, f32, f32);
-extern void LifeAbilityPlate_StartGauge(void *);
-extern void LifeAbilityPlate_PauseGauge(void *);
 extern u8 Player_GetAbilityPlate(void *, s32);
-extern u16 AbilityExp_GetSpecial(void *, s32);
-extern void PageScrollList_InitByIds(void *, s32, s32, s32, u32 *);
+extern u16 AbilityExp_GetSpecial(u8 *, s32);
+extern void PageScrollList_InitByIds(void *, s32, s32, s32, void *);
 extern void ScrollListBase_AddScrollBarByIds(void *, s32, u32 *, s32);
-extern void Pane_AddPos(void *, void *);
-extern void Pane_AddPosXY(void *, f32, f32);
-extern void Pane_AddY(void *, f32);
-extern Vec48AFF4 *Pane_GetPos(void *);
 }
 #define setVisible_48AFF4(p, v) ((void (*)(void *, s32))Pane_SetRoot)(p, v)
 #define moveTo_48AFF4(p, place) ((void (*)(void *, const Place48AFF4 *))Pane_SetPos)(p, place)
@@ -832,20 +815,20 @@ extern "C" void LifeGrowthChart_Build(void *arg0, void *parent) {
     u8 *before;
     Panel48A0F4 *self = (Panel48A0F4 *)arg0;
     Rect48AFF4 rect = SeasonLayout_GetIntegerBoundsByPair(0xFA5, windowCorners_48AFF4);
-    self->window = Screen_CreatePanel(parent, 0);
+    self->window = (Part48A0F4 *)Screen_CreatePanel(parent, 0);
     setVisible_48AFF4(self->window, 0);
     self->window->resize(Rect_GetWidth(&rect), Rect_GetHeight(&rect));
     moveToXY_48AFF4(self->window, rect.left, rect.top);
-    Place48AFF4 origin = *Pane_GetPos(self->window);
+    Place48AFF4 origin = *(Vec48AFF4 *)Pane_GetPos(self->window);
     Place48AFF4 titlePlace = SeasonLayout_GetPicturePosition(0xFA5, titlePlace_48AFF4);
-    self->title = Window_New(self->window);
+    self->title = (Part48A0F4 *)Window_New(self->window);
     setVisible_48AFF4(self->title, 0);
     Window_SetImmediateDraw(self->title, 0);
     moveToXY_48AFF4(self->title, titlePlace.x - origin.x, titlePlace.y - origin.y);
-    Place48AFF4 base = *Pane_GetPos(self->title);
+    Place48AFF4 base = *(Vec48AFF4 *)Pane_GetPos(self->title);
     if (PackedPlayer_GetMainPosition(self->player) == 1) {
         for (i = 0; i < 3; i++) {
-            self->pitching[i].icon = Window_New(self->window);
+            self->pitching[i].icon = (Part48A0F4 *)Window_New(self->window);
             Window_SetImmediateDraw(self->pitching[i].icon, 0);
             setVisible_48AFF4(self->pitching[i].icon, 0);
             Window_AddText(self->pitching[i].icon, 0xFA5, pitcherIcon_48AFF4, 0, 0);
@@ -857,7 +840,7 @@ extern "C" void LifeGrowthChart_Build(void *arg0, void *parent) {
         }
     } else {
         for (i = 0; i < 7; i++) {
-            self->batting[i].icon = Window_New(self->window);
+            self->batting[i].icon = (Part48A0F4 *)Window_New(self->window);
             Window_SetImmediateDraw(self->batting[i].icon, 0);
             setVisible_48AFF4(self->batting[i].icon, 0);
             Window_AddText(self->batting[i].icon, 0xFA5, batterIcon_48AFF4, 0, 0);
@@ -867,7 +850,7 @@ extern "C" void LifeGrowthChart_Build(void *arg0, void *parent) {
             Pane_AddPos(self->batting[i].icon, &base);
         }
     }
-    self->frame = PaletteWindow_New(self->window);
+    self->frame = (Part48A0F4 *)PaletteWindow_New(self->window);
     setVisible_48AFF4(self->frame, 0);
     Window_SetImmediateDraw(self->frame, 0);
     moveTo_48AFF4(self->frame, &base);
@@ -878,20 +861,20 @@ extern "C" void LifeGrowthChart_Build(void *arg0, void *parent) {
         Window_AddPicture(self->frame, 0xFA5, pitcherFrameB_48AFF4, 0, 0);
         self->isPitcher = 1;
         for (i = 0; i < 3; i++) {
-            self->pitching[i].rank = NumberText_Create(self->window, 2, 0x10);
+            self->pitching[i].rank = (Part48A0F4 *)NumberText_Create(self->window, 2, 0x10);
             setVisible_48AFF4(self->pitching[i].rank, 0);
             NumberText_SetAlign(self->pitching[i].rank, 1);
             moveTo_48AFF4(self->pitching[i].rank, &SeasonLayout_GetPicturePosition(0xFA5, pitcherRankPlaces_48AFF4[i]));
             Pane_AddPos(self->pitching[i].rank, &base);
             if (i > 0) {
-                self->pitching[i].number = SeasonGradeIcon_New(self->window);
+                self->pitching[i].number = (Part48A0F4 *)SeasonGradeIcon_New(self->window);
                 setVisible_48AFF4(self->pitching[i].number, 0);
                 moveTo_48AFF4(self->pitching[i].number, &SeasonLayout_GetPicturePosition(0xFA5, pitcherNumberPlaces_48AFF4[i]));
                 Pane_AddPos(self->pitching[i].number, &base);
             }
-            self->pitching[i].bar = SeasonChangeGauge_New(self->window, 2);
+            self->pitching[i].bar = (Part48A0F4 *)SeasonChangeGauge_New(self->window, 2);
             setVisible_48AFF4(self->pitching[i].bar, 0);
-            SeasonGauge_SetWidthByPictures(self->pitching[i].bar, 0xFA5, pitcherBarCorners_48AFF4);
+            SeasonGauge_SetWidthByPictures(self->pitching[i].bar, 0xFA5, (s32 *)pitcherBarCorners_48AFF4);
             moveTo_48AFF4(self->pitching[i].bar, &SeasonLayout_GetPicturePosition(0xFA5, pitcherBarPlaces_48AFF4[i]));
             Pane_AddPos(self->pitching[i].bar, &base);
         }
@@ -905,18 +888,18 @@ extern "C" void LifeGrowthChart_Build(void *arg0, void *parent) {
         Window_AddText(self->title, 0xFA5, batterTitle_48AFF4, 0, 0);
         Window_AddText(self->frame, 0xFA5, batterFrame_48AFF4, 0, 0);
         for (i = 0; i < 7; i++) {
-            self->batting[i].rank = NumberText_Create(self->window, 2, 0x10);
+            self->batting[i].rank = (Part48A0F4 *)NumberText_Create(self->window, 2, 0x10);
             setVisible_48AFF4(self->batting[i].rank, 0);
             NumberText_SetAlign(self->batting[i].rank, 1);
             moveTo_48AFF4(self->batting[i].rank, &SeasonLayout_GetPicturePosition(0xFA5, batterRankPlaces_48AFF4[i]));
             Pane_AddPos(self->batting[i].rank, &base);
-            self->batting[i].number = SeasonGradeIcon_New(self->window);
+            self->batting[i].number = (Part48A0F4 *)SeasonGradeIcon_New(self->window);
             setVisible_48AFF4(self->batting[i].number, 0);
             moveTo_48AFF4(self->batting[i].number, &SeasonLayout_GetPicturePosition(0xFA5, batterNumberPlaces_48AFF4[i]));
             Pane_AddPos(self->batting[i].number, &base);
-            self->batting[i].bar = SeasonChangeGauge_New(self->window, 2);
+            self->batting[i].bar = (Part48A0F4 *)SeasonChangeGauge_New(self->window, 2);
             setVisible_48AFF4(self->batting[i].bar, 0);
-            SeasonGauge_SetWidthByPictures(self->batting[i].bar, 0xFA5, batterBarCorners_48AFF4);
+            SeasonGauge_SetWidthByPictures(self->batting[i].bar, 0xFA5, (s32 *)batterBarCorners_48AFF4);
             moveTo_48AFF4(self->batting[i].bar, &SeasonLayout_GetPicturePosition(0xFA5, batterBarPlaces_48AFF4[i]));
             Pane_AddPos(self->batting[i].bar, &base);
         }
@@ -929,12 +912,12 @@ extern "C" void LifeGrowthChart_Build(void *arg0, void *parent) {
     Window_FlushBatch(self->title);
     Window_FlushBatch(self->frame);
     rect = SeasonLayout_GetIntegerBoundsByPair(0xFA5, listCorners_48AFF4);
-    self->listWindow = Screen_CreatePanel(parent, 1);
+    self->listWindow = (Part48A0F4 *)Screen_CreatePanel(parent, 1);
     setVisible_48AFF4(self->listWindow, 0);
     self->listWindow->resize(Rect_GetWidth(&rect), Rect_GetHeight(&rect));
     moveToXY_48AFF4(self->listWindow, rect.left, rect.top);
     origin = SeasonLayout_GetPicturePosition(0xFA5, listPlaces_48AFF4[0]);
-    self->list = PageScrollList_New(self, parent, 0);
+    self->list = (Part48A0F4 *)PageScrollList_New(self, parent, 0);
     moveTo_48AFF4(ScrollListBase_GetLayerNode(self->list, 3), &origin);
     ScrollListBase_SetExtraRows(self->list, 1);
     self->list->vf24(1);
@@ -979,11 +962,11 @@ extern "C" void LifeGrowthChart_Build(void *arg0, void *parent) {
             if (change == 0) {
                 continue;
             }
-            self->ballLines[count].part = LifeAbilityPlate_New(ScrollListBase_GetLayerNode(self->list, 3));
+            self->ballLines[count].part = (Part48A0F4 *)LifeAbilityPlate_New(ScrollListBase_GetLayerNode(self->list, 3));
             setVisible_48AFF4(self->ballLines[count].part, 0);
             self->ballLines[count].part->show(0);
             moveTo_48AFF4(self->ballLines[count].part, &Vec_Subtract(SeasonLayout_GetGridCellPosition(0xFA5, ballPlaces_48AFF4, count, 3), origin));
-            self->ballLines[count].arrow = ChangeArrow_New(self->ballLines[count].part, change > 0 ? 0 : 1);
+            self->ballLines[count].arrow = (Part48A0F4 *)ChangeArrow_New(self->ballLines[count].part, (void *)(change > 0 ? 0 : 1));
             setVisible_48AFF4(self->ballLines[count].arrow, 0);
             moveTo_48AFF4(self->ballLines[count].arrow, &SeasonLayout_GetPicturePosition(0xFA5, ballArrowPlace_48AFF4));
             ChangeArrow_Start(self->ballLines[count].arrow);
@@ -1018,23 +1001,23 @@ extern "C" void LifeGrowthChart_Build(void *arg0, void *parent) {
         if (change == 0) {
             continue;
         }
-        self->rankLines[count].part = LifeAbilityPlate_New(ScrollListBase_GetLayerNode(self->list, 3));
+        self->rankLines[count].part = (Part48A0F4 *)LifeAbilityPlate_New(ScrollListBase_GetLayerNode(self->list, 3));
         setVisible_48AFF4(self->rankLines[count].part, 0);
         self->rankLines[count].part->show(0);
         moveTo_48AFF4(self->rankLines[count].part, &Vec_Subtract(SeasonLayout_GetGridCellPosition(0xFA5, rankPlaces_48AFF4, count, 3), origin));
         Pane_AddY(self->rankLines[count].part, y);
         if (skill == 28) {
-            self->rankLines[count].arrow = ChangeArrow_New(self->rankLines[count].part, change < 0 ? 0 : 1);
+            self->rankLines[count].arrow = (Part48A0F4 *)ChangeArrow_New(self->rankLines[count].part, (void *)(change < 0 ? 0 : 1));
         } else {
-            self->rankLines[count].arrow = ChangeArrow_New(self->rankLines[count].part, change > 0 ? 0 : 1);
+            self->rankLines[count].arrow = (Part48A0F4 *)ChangeArrow_New(self->rankLines[count].part, (void *)(change > 0 ? 0 : 1));
         }
         setVisible_48AFF4(self->rankLines[count].arrow, 0);
         moveTo_48AFF4(self->rankLines[count].arrow, &SeasonLayout_GetPicturePosition(0xFA5, rankArrowPlace_48AFF4));
         ChangeArrow_Start(self->rankLines[count].arrow);
         self->rankLines[count].level = Player_GetAbilityPlate(self->player, skill);
         u8 oldLevel = Player_GetAbilityPlate(before, skill);
-        LifeAbilityPlate_ShowSpecial(self->rankLines[count].part, skill, oldLevel, 1, 1);
-        u16 now = AbilityExp_GetSpecial(points, skill);
+        LifeAbilityPlate_ShowSpecial((u8 *)self->rankLines[count].part, (s32)skill, (s32)oldLevel, 1, 1);
+        u16 now = AbilityExp_GetSpecial((u8 *)points, skill);
         f32 from = (f32)(now - change) / 9999.0f;
         f32 to = (f32)now / 9999.0f;
         if (skill == 28) {
@@ -1066,19 +1049,19 @@ extern "C" void LifeGrowthChart_Build(void *arg0, void *parent) {
         if (change == 0) {
             continue;
         }
-        self->skillLines[count].part = LifeAbilityPlate_New(ScrollListBase_GetLayerNode(self->list, 3));
+        self->skillLines[count].part = (Part48A0F4 *)LifeAbilityPlate_New(ScrollListBase_GetLayerNode(self->list, 3));
         setVisible_48AFF4(self->skillLines[count].part, 0);
         self->skillLines[count].part->show(0);
         moveTo_48AFF4(self->skillLines[count].part, &Vec_Subtract(SeasonLayout_GetGridCellPosition(0xFA5, skillPlaces_48AFF4, count, 4), origin));
         Pane_AddY(self->skillLines[count].part, skillY);
-        self->skillLines[count].arrow = ChangeArrow_New(self->skillLines[count].part, change > 0 ? 0 : 1);
+        self->skillLines[count].arrow = (Part48A0F4 *)ChangeArrow_New(self->skillLines[count].part, (void *)(change > 0 ? 0 : 1));
         setVisible_48AFF4(self->skillLines[count].arrow, 0);
         moveTo_48AFF4(self->skillLines[count].arrow, &SeasonLayout_GetPicturePosition(0xFA5, skillArrowPlace_48AFF4));
         ChangeArrow_Start(self->skillLines[count].arrow);
         self->skillLines[count].level = Player_GetAbilityPlate(self->player, skill);
         u8 oldLevel = Player_GetAbilityPlate(before, skill);
-        LifeAbilityPlate_ShowSpecial(self->skillLines[count].part, skill, oldLevel, 0, 1);
-        u16 now = AbilityExp_GetSpecial(points, skill);
+        LifeAbilityPlate_ShowSpecial((u8 *)self->skillLines[count].part, (s32)skill, (s32)oldLevel, 0, 1);
+        u16 now = AbilityExp_GetSpecial((u8 *)points, skill);
         f32 from = (f32)(now - change) / 9999.0f;
         f32 to = (f32)now / 9999.0f;
         s32 j = 0;
@@ -1202,8 +1185,6 @@ extern "C" s32 LifeDayExp_GetBasic(s16 *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" {
 extern void SeasonChangeGauge_SetChange(void *, s32, f32, f32);
-extern void SeasonChangeGauge_StartChange(void *);
-extern void SeasonChangeGauge_Pause(void *);
 /* one basic ability: with a change it moves the bar from the old value, without one it only shows it */
 s32 LifeGrowthChart_ShowBasic(void *arg0, s32 index, s32 change) {
     Panel48A0F4 *self = (Panel48A0F4 *)arg0;
@@ -1266,7 +1247,7 @@ s32 LifeGrowthChart_ShowBasic(void *arg0, s32 index, s32 change) {
         }
         SeasonChangeGauge_SetChange(basic->bar, 1, before, now);
         SeasonChangeGauge_StartChange(basic->bar);
-        SeasonChangeGauge_Pause(basic->bar);
+        SeasonChangeGauge_Pause((u8 *)basic->bar);
         basic->changed = 1;
         basic->delay = 10;
         NumberText_SetValue(basic->rank, level, 1, 0);

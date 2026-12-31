@@ -82,7 +82,7 @@ class V5EF860Sub { public:
     virtual void v28();
 };
 #pragma cplusplus reset
-extern void InsertPanel_StepEnter(void *);
+extern void InsertPanel_StepEnter(u8 *);
 #pragma cplusplus on
 struct Obj5EF520 {
     u8 pad0[0x170];
@@ -122,7 +122,7 @@ void *SpeechWindowListNode_Destroy(void *, int);
 void *SpeechWindowListNode_Create(void *);
 extern void InsertPanel_StartEnter(u8 *);
 extern void InsertPanel_StartLeave(u8 *);
-extern void InsertPanel_TurnPage(void *);
+extern void InsertPanel_TurnPage(u8 *);
 extern void TalkPanel_StartSlide(void *, s32);
 typedef struct { s32 v[3]; } Vec5EF804;
 extern void *lbl_1_data_153A58[];
@@ -336,7 +336,7 @@ void TalkPanel_Build(void *arg0) {
 extern "C" void TalkPanel_StepEnter(Obj5EF520 *arg0) {
     (arg0->*(arg0->step))();
     if (arg0->finished != 0) {
-        InsertPanel_StepEnter(arg0);
+        InsertPanel_StepEnter((u8 *)arg0);
     }
 }
 #pragma cplusplus reset
@@ -402,7 +402,7 @@ extern "C" void TalkPanel_StartLeave(u8 *arg0) {
 
 extern "C" void TalkPanel_TurnPage(VObj5EF468 *arg0) {
     arg0->vf2C();
-    InsertPanel_TurnPage(arg0);
+    InsertPanel_TurnPage((u8 *)arg0);
     *(Vec5EF804 *)((u8 *)arg0 + 0x170) = (*(Vec5EF804 *)lbl_1_data_153A4C);
 }
 
@@ -809,7 +809,8 @@ extern int Match_IsLifeMode(void);
 extern void *LifeSpeechWindow_New(void *);
 extern void SpeechWindow_SetScreen(void *, int);
 extern s32 Script_Open(void *, s32, s32);
-void SpeechWindows_SetScreen(void *arg0, int arg1, int arg2) {
+void SpeechWindows_SetScreen(void *arg0, void *arg1_, int arg2) {
+    int arg1 = (int)arg1_;
     *(int *)((char *)arg0 + 0x3c) = arg1;
     *(int *)((char *)arg0 + 0x38) = arg2;
 }

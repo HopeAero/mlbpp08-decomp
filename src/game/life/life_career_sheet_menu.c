@@ -16,12 +16,13 @@
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/edit/looks_editor.h"
+#include "game/ui/stretch_frame.h"
 /* A screen position packed as x in the high half and y in the low half. */
 typedef struct PackedPos {
     s16 x;
     s16 y;
 } PackedPos;
-void Screen_SetState(void *, s32);
 
 #pragma cplusplus on
 
@@ -39,7 +40,6 @@ void SeasonScreen_Init(void *);
 #pragma optimize_for_size reset
 
 
-void *Screen_GetLayer(void *, s32);
 extern void SeasonScreen_Build(void *);
 
 void Screen_RunState(void *);
@@ -50,7 +50,6 @@ s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 
-void Screen_SetState(void *, s32);
 #pragma cplusplus on
 #pragma opt_common_subs off
 
@@ -252,25 +251,12 @@ extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
-extern "C" void *fn_1_10CA0(void *);
-extern "C" void fn_1_1431C(void);
-extern "C" s32 fn_1_14320(void *);
-extern "C" s32 fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
 const s32 gLifeCareerSheetFiles[2] = { 4178, 0 };
 
 extern "C" void LifeCareerSheetMenu_BuildButtons(void *self_) {
     u8 *self = (u8 *)self_;
-    extern s32 SeasonLayout_GetMarkerWidthByPair(s32, s32 *);
+    extern s32 SeasonLayout_GetMarkerWidthByPair(s32, void *);
     extern V436504 *Picture_AddFromFile(void *, s32, s32, s32);
-    extern V436504 *CursorFrame_New(void *, s32);
-    extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
     Vec436504 v;
     s32 width;
     s32 ofs;
@@ -302,17 +288,17 @@ extern "C" void LifeCareerSheetMenu_BuildButtons(void *self_) {
     width = SeasonLayout_GetMarkerWidthByPair(0x1052, &lbl_1_data_135E28[0]);
     
     for (i = 0, ofs = 0; i < 4; i++, ofs += width) {
-        ((Obj436504 *)self)->arr[i] = Picture_AddFromFile(Screen_GetLayer(self, 0xc), 0x1052, lbl_1_data_135E10[i], 0);
+        ((Obj436504 *)self)->arr[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xc), 0x1052, lbl_1_data_135E10[i], 0);
         Pane_SetRoot(((Obj436504 *)self)->arr[i], 0);
         SeasonLayout_GetPicturePosition((f32 *)&v, 0x1052, lbl_1_data_135E28[0]);
         Pane_SetPos(((Obj436504 *)self)->arr[i], &v);
         Pane_AddX(((Obj436504 *)self)->arr[i], (f32)ofs);
         ((Obj436504 *)self)->arr[i]->v10(1);
     }
-    *(V436504 **)(self + 0x2bac) = Picture_AddFromFile(Screen_GetLayer(self, 0xc), 0x1052, lbl_1_data_135E20[0], 0);
+    *(V436504 **)(self + 0x2bac) = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xc), 0x1052, lbl_1_data_135E20[0], 0);
     Pane_SetRoot(*(void **)(self + 0x2bac), 0);
     (*(V436504 **)(self + 0x2bac))->v10(1);
-    *(V436504 **)(self + 0x2bb0) = CursorFrame_New(Screen_GetLayer(self, 0xc), 0);
+    *(V436504 **)(self + 0x2bb0) = (V436504 *)CursorFrame_New((void *)Screen_GetLayer(self, 0xc), 0);
     Pane_SetRoot(*(void **)(self + 0x2bb0), 0);
     CursorFrame_FitPictureFromFile(*(void **)(self + 0x2bb0), 0x1052, lbl_1_data_135E10[0], 1);
     (*(V436504 **)(self + 0x2bb0))->v10(1);

@@ -11,13 +11,11 @@
 #include "game/roster/player_code.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/menu/display_style_menu.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void *gInjuryScene[];
 extern s32 lbl_1_bss_13428[];
-extern void PlayerTable_ClearTables(void);
-extern void Roster_ClearTables(void);
-extern void Lineup_ClearTables(void);
 extern void *memset(void *, int, u32);
 
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
@@ -153,13 +151,8 @@ void HomeRunMode_FreeMemory(void) {
 
 extern s32 gGameData;
 extern void PlayerTable_SetMainTable(void *, s32, s32);
-extern void PlayerTable_SetRecordsFrom5001(void *);
-extern void PlayerTable_SetRecordsFrom5321(void *);
 extern void Roster_SetTeamTable(void *, s32, s32, s32);
-extern void Roster_SetArrangeTable(void *);
 extern void Roster_SetFreeAgentTable(void *, s32);
-extern void Lineup_SetTeamTable(void *, s32, s32);
-extern void Lineup_SetArrangeTable(void *);
 #pragma cplusplus on
 extern "C" void GameData_ConnectTables(void) {
     s32 (&slots)[8] = (s32 (&)[8])lbl_1_bss_13428;
@@ -169,8 +162,8 @@ extern "C" void GameData_ConnectTables(void) {
     slots[5] = gGameData + FileData_GetOffset(0x609, 0x40041060);
     slots[6] = gGameData + FileData_GetOffset(0x609, 0x40040760);
     PlayerTable_SetMainTable((void *)slots[0], 0xB0, 0);
-    PlayerTable_SetRecordsFrom5001((void *)slots[1]);
-    PlayerTable_SetRecordsFrom5321((void *)slots[2]);
+    PlayerTable_SetRecordsFrom5001((u32)((void *)slots[1]));
+    PlayerTable_SetRecordsFrom5321((u32)((void *)slots[2]));
     Roster_SetTeamTable((void *)slots[3], 8, 0x28, 0);
     Roster_SetArrangeTable((void *)slots[4]);
     Roster_SetFreeAgentTable((void *)slots[5], 0xC8);

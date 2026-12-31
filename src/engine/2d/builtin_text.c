@@ -5,6 +5,8 @@
 #include "engine/2d/pane.h"
 #include "engine/file/depth_clear.h"
 #include "engine/system/tex_set.h"
+#include "engine/gfx/gfx.h"
+#include "engine/gfx/render_state.h"
 #pragma cplusplus on
 struct VObj8001F7DC {
     virtual void vf08();
@@ -31,7 +33,6 @@ struct Obj8001F6C0 {
     f32 color[4];
 };
 extern "C" {
-    Ref8001F6C0 *RenderState_GetOverlay(void);
 }
 #pragma cplusplus reset
 
@@ -87,7 +88,7 @@ extern "C" void *BuiltinText_Create(Obj8001F6C0 *arg0) {
         arg0->ref->vf08();
         arg0->ref = 0;
     }
-    ref = RenderState_GetOverlay();
+    ref = (Ref8001F6C0 *)RenderState_GetOverlay();
     if (ref != 0) {
         ref->refs++;
         arg0->ref = ref;
@@ -156,22 +157,7 @@ static inline void GlyphP_8001F89C(DebugText_8001F89C *self, const u8 *c, f32 x,
 void BuiltinText_Draw(void *arg0) {
     extern s32 gGraphics;
     extern u8 gBuiltinFontImage[];
-    extern void RenderState_Use(void **);
     extern void BuiltinText_DrawGlyph(void *, f32, f32, f32, f32);
-    extern void Gfx_ResetTevStages(s32);
-    extern s32 Gfx_AddTevStage(s32);
-    extern void Gfx_ResetTexMaps(s32);
-    extern s32 Gfx_AddTexMap(s32);
-    extern void Gfx_ResetTexCoords(s32);
-    extern s32 Gfx_AddTexCoord(s32);
-    extern void fn_800451D8(s32);
-    extern void Gfx_SetViewport(s32, Viewport_8001F89C *);
-    extern Viewport_8001F89C *Gfx_GetViewport(s32);
-    extern void fn_80045DF8(s32, Mtx34_8001F89C *);
-    extern void Gfx_SetProjection(s32, Mtx44_8001F89C *);
-    extern void fn_80046030(s32, Mtx34_8001F89C *);
-    extern void Gfx_SetVirtualScreenCamera(s32);
-    extern void Gfx_AddTevColorStage(s32);
     extern void GXSetTexCoordGen2(s32, s32, s32, s32, s32, s32);
     extern void GXSetNumTexGens(s32);
     extern void GXInitTexObj(TexObj_8001F89C *, void *, u16, u16, s32, s32, s32, s32);
@@ -203,29 +189,29 @@ void BuiltinText_Draw(void *arg0) {
     }
     Pane_StartClip(self);
     RenderState_Use(self->renderState);
-    Gfx_ResetTexMaps(gGraphics);
-    Gfx_ResetTexCoords(gGraphics);
-    texMap = Gfx_AddTexMap(gGraphics);
-    texCoord = Gfx_AddTexCoord(gGraphics);
+    Gfx_ResetTexMaps((void *)gGraphics);
+    Gfx_ResetTexCoords((void *)gGraphics);
+    texMap = Gfx_AddTexMap((void *)gGraphics);
+    texCoord = Gfx_AddTexCoord((void *)gGraphics);
     GXInitTexObj(&font, gBuiltinFontImage, 256, 128, 0, 1, 1, 0);
     Texture_SetCacheRegion(texMap, &font);
     GXLoadTexObj(&font, texMap);
-    Gfx_ResetTevStages(gGraphics);
+    Gfx_ResetTevStages((void *)gGraphics);
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
-    fn_800451D8(gGraphics);
-    stage = Gfx_AddTevStage(gGraphics);
+    fn_800451D8((void *)gGraphics);
+    stage = Gfx_AddTevStage((void *)gGraphics);
     GXSetTevOrder(stage, texCoord, texMap, 4);
     GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
     GXSetTevColorIn(stage, 0xF, 0xA, 0xC, 0xF);
     GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
     GXSetTevAlphaIn(stage, 7, 5, 4, 7);
-    Gfx_AddTevColorStage(gGraphics);
+    Gfx_AddTevColorStage((void *)gGraphics);
     memcpy(&projection, Projection_8001F89C((void *)gGraphics), sizeof(projection));
     view = ((Renderer_8001F89C *)gGraphics)->view;
     modelView = ((Renderer_8001F89C *)gGraphics)->modelView;
-    viewport = *Gfx_GetViewport(gGraphics);
-    Gfx_SetVirtualScreenCamera(gGraphics);
+    viewport = *(Viewport_8001F89C *)Gfx_GetViewport(gGraphics);
+    Gfx_SetVirtualScreenCamera((void *)gGraphics);
     Pane_SetScissor(self);
     left = self->x;
     y = self->y;
@@ -259,10 +245,10 @@ void BuiltinText_Draw(void *arg0) {
             x += self->charWidth;
         }
     }
-    Gfx_SetProjection(gGraphics, &projection);
-    fn_80045DF8(gGraphics, &modelView);
-    fn_80046030(gGraphics, &view);
-    Gfx_SetViewport(gGraphics, &viewport);
+    Gfx_SetProjection((void *)gGraphics, &projection);
+    fn_80045DF8((void *)gGraphics, &modelView);
+    fn_80046030((void *)gGraphics, &view);
+    Gfx_SetViewport((void *)gGraphics, &viewport);
     RenderState_Use(0);
 }
 #pragma pop
@@ -276,8 +262,7 @@ struct Window_8001FCF4 {
 };
 extern "C" void BuiltinText_DrawGlyph(void *arg0, f32 x, f32 y, f32 s, f32 t) {
     extern s32 gGraphics;
-    extern void Mtx_MultVec4(Vec_8001FCF4 *, void *, Vec_8001FCF4 *);
-    extern void Gfx_DrawTexturedRect(s32, Vec_8001FCF4 *, Vec_8001FCF4 *, f32 *, s32, f32);
+    extern void Mtx_MultVec4(f32 *, void *, void *);
     Window_8001FCF4 *self = (Window_8001FCF4 *)arg0;
     f32 z = -(self->depth + Layout_GetDepthOffset());
     Vec_8001FCF4 rect, uv, first, second, frame, placed, placed2;
@@ -298,14 +283,14 @@ extern "C" void BuiltinText_DrawGlyph(void *arg0, f32 x, f32 y, f32 s, f32 t) {
     second.x = first.x + (f32)self->cellWidth;
     second.y = first.y + (f32)self->cellHeight;
     {
-        Mtx_MultVec4(&placed, self->matrix, &first);
+        Mtx_MultVec4((f32 *)&placed, self->matrix, &first);
         first.x = placed.x;
         first.y = placed.y;
         first.z = placed.z;
         first.w = placed.w;
     }
     {
-        Mtx_MultVec4(&placed2, self->matrix, &second);
+        Mtx_MultVec4((f32 *)&placed2, self->matrix, &second);
         second.x = placed2.x;
         second.y = placed2.y;
         second.z = placed2.z;
@@ -332,14 +317,14 @@ extern "C" void BuiltinText_DrawGlyph(void *arg0, f32 x, f32 y, f32 s, f32 t) {
         frame.y = first.y - self->border;
         frame.z = second.x + self->border;
         frame.w = second.y + self->border;
-        Gfx_DrawTexturedRect(gGraphics, &frame, &uv, self->color, 1, z);
+        Gfx_DrawTexturedRect((void *)gGraphics, (f32 *)&frame, (f32 *)&uv, self->color, 1, z);
         frame.x = rect.x + self->border;
         frame.y = rect.y + self->border;
         frame.z = rect.z - self->border;
         frame.w = rect.w - self->border;
-        Gfx_DrawTexturedRect(gGraphics, &frame, &uv, self->color, 1, z);
+        Gfx_DrawTexturedRect((void *)gGraphics, (f32 *)&frame, (f32 *)&uv, self->color, 1, z);
     }
-    Gfx_DrawTexturedRect(gGraphics, &rect, &uv, self->tint, 1, z);
+    Gfx_DrawTexturedRect((void *)gGraphics, (f32 *)&rect, (f32 *)&uv, self->tint, 1, z);
 }
 #pragma pop
 

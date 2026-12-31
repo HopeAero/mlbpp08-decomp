@@ -19,7 +19,10 @@
 #include "game/ui/number_text.h"
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/match/hud/zone_grid.h"
-void Screen_SetState(void *, s32);
+#include "engine/2d/picture.h"
+#include "game/edit/looks_editor.h"
+#include "game/profile/profile_record.h"
+#include "game/success/success_game_over.h"
 static u32 lbl_1_data_144B80[9] = { 0x4010C4AC, 0x4010C4F4, 0x4010C53C, 0x4010C65C, 0x4010C5CC, 0x4010C614, 0x4010C77C, 0x4010C6EC, 0x4010C734 };
 u32 cellFrames_144BA4[3] = { 0x400C200C, 0x400C2110, 0x400C2214 };
 u32 titleText_144BB0 = 0x400005F8;
@@ -52,12 +55,8 @@ struct V518CCC {
 #pragma cplusplus reset
 void *ProfileFielderRecordMenu_Create(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-void MenuScreen_Refresh(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void *Picture_Create(void *);
-void *Picture_Destroy(void *, s32);
 
-s16 *Layout_GetPlace(s32, void *);
 
 #pragma use_lmw_stmw on
 
@@ -111,11 +110,8 @@ typedef struct {
     s32 x8230;
     s32 x8234;
 } S51C990;
-void *TableSlide_Create(void *);
 extern void *lbl_1_data_144C04[];
 void * ProfileFielderRecordMenu_Create(void * self_) {
-    void *Fader_Destroy(void *, s32);
-    void *Fader_Create(void *);
     S51C990 * self = (S51C990 *)self_;
     u8 *p = (u8 *)self;
     s32 i;
@@ -179,7 +175,6 @@ void * ProfileFielderRecordMenu_Create(void * self_) {
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
 #pragma cplusplus off
-extern void *Fader_Destroy(void *, s32);
 #pragma cplusplus reset
 class D51CD34 {
 public:
@@ -203,10 +198,8 @@ typedef struct {
     D51CD34 *a81e4[19];
 } S51CD34;
 extern "C" {
-extern void *Picture_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 
-extern void *TableSlide_Destroy(void *, s32);
 extern void *lbl_1_data_144C04[];
 }
 /* Destructor: frees every part, then the members from the last to the first. */
@@ -378,10 +371,8 @@ struct Page_51D0B0 {
 struct Record_51D0B0 { u16 v[15]; };
 extern "C" {
 s32 Team_GetByListPlace(s32);
-void *ProfileRecord_GetTeamStats(void *, s32);
 void ProfileFielderRecordMenu_CopyStats(u16 *, u16 *__restrict);
 void ProfileFielderRecordMenu_BuildTable(Page_51D0B0 *);
-void Screen_SetState(void *, s32);
 }
 /* reads the 32 records, works out the averages and the sums, and builds the page */
 #pragma fp_contract off
@@ -397,7 +388,7 @@ extern "C" void ProfileFielderRecordMenu_Build(void *arg0) {
     for (i = 1; i <= 32; i++) {
         place = Team_GetByListPlace(i);
         if (place >= 1 && place <= 32) {
-            ProfileFielderRecordMenu_CopyStats(records[(u32)(i - 1)].v, (u16 *)((u8 *)ProfileRecord_GetTeamStats(list, place) + 8));
+            ProfileFielderRecordMenu_CopyStats(records[(u32)(i - 1)].v, (u16 *)((u8 *)ProfileRecord_GetTeamStats((u8 *)list, place) + 8));
         }
     }
     for (i = 0; i < 32; i++) {
@@ -495,7 +486,6 @@ void ProfileFielderRecordMenu_Refresh(void *arg0) {
     MenuScreen_Refresh(arg0);
 }
 #pragma cplusplus on
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 extern "C" void Input_IsNextTabPressed(void *);
 extern "C" void Input_IsPreviousTabPressed(void *);
 extern "C" void Input_IsDownPressed(void *);
@@ -507,7 +497,6 @@ extern "C" void Input_IsDeletePressed(void *);
 extern "C" void Input_IsCancelPressed(void *);
 extern "C" void ProfileFielderRecordMenu_ShowNumbers(u8 *self);
 extern "C" void ProfileFielderRecordMenu_ShowVisibleRows(u8 *arg0);
-extern "C" void TableSlide_Update(void *);
 extern "C" void Screen_Update(void *);
 class O51D628 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual s32 v1C(); };
 class V51D628 { public:
@@ -627,19 +616,13 @@ extern "C" s32 ProfileFielderRecordMenu_GoBack(V518CCC *arg0) {
 #pragma cplusplus on
 struct Rect_51D8E0 { f32 left, top, right, bottom; };
 extern "C" {
-void *Screen_GetLayer(void *, s32);
-void TableSlide_SetPart(void *, void *, s32);
 void ProfileFielderRecordMenu_SetBar(void *, void *, s32, f32);
-void Picture_Load(void *, s32, s32);
-void Picture_SetData(void *, void *);
 void NumberText_SetAlign(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void *fn_1_10D1C(void *);
-void ScrollBar_SetPos(void *, f32, f32);
 void ProfileFielderRecordMenu_ShowNumbers(u8 *);
 void ProfileFielderRecordMenu_ShowStat(void *, void *, u32, s32);
 }
-#define PLACE_51D8E0(code) Layout_GetPlace(0xD30, (void *)(code))
+#define PLACE_51D8E0(code) Layout_GetPlace(0xD30, (s32)((code)))
 static inline f32 gap_51D8E0(u32 far, u32 near, s16 **from) {
     f32 gap = PLACE_51D8E0(far)[1];
     *from = PLACE_51D8E0(near);
@@ -655,7 +638,7 @@ extern "C" void ProfileFielderRecordMenu_BuildTable(Page_51D0B0 *self) {
     s32 j;
     f32 barWidth, height, width;
     Point_51D0B0 nameAt, backAt, headAt, cellAt, numberAt, footAt, sumAt;
-    Screen_AttachNode(&self->root, Screen_GetLayer(self, 8));
+    Screen_AttachNode(&self->root, (void *)Screen_GetLayer(self, 8));
     Pane_SetRoot(&self->root, 0);
     p = PLACE_51D8E0(0x40000070);
     Pane_SetPosXY(&self->root, p[0], p[1]);
@@ -666,12 +649,12 @@ extern "C" void ProfileFielderRecordMenu_BuildTable(Page_51D0B0 *self) {
         Screen_AttachNode(&self->moved[j], &self->window[j]);
         Pane_SetRoot(&self->moved[j], 0);
     }
-    TableSlide_SetPart(self->scroll, &self->moved[0], 0);
-    TableSlide_SetPart(self->scroll, &self->moved[1], 1);
-    TableSlide_SetPart(self->scroll, &self->moved[2], 2);
-    TableSlide_SetPart(self->scroll, &self->moved[3], 3);
-    TableSlide_SetPart(self->scroll, &self->moved[4], 4);
-    TableSlide_SetPart(self->scroll, &self->moved[5], 5);
+    TableSlide_SetPart(self->scroll, (s32)&self->moved[0], 0);
+    TableSlide_SetPart(self->scroll, (s32)&self->moved[1], 1);
+    TableSlide_SetPart(self->scroll, (s32)&self->moved[2], 2);
+    TableSlide_SetPart(self->scroll, (s32)&self->moved[3], 3);
+    TableSlide_SetPart(self->scroll, (s32)&self->moved[4], 4);
+    TableSlide_SetPart(self->scroll, (s32)&self->moved[5], 5);
     self->corner = StretchBar_New(&self->moved[0]);
     Pane_SetRoot(self->corner, 0);
     width = PLACE_51D8E0(0x400C1184)[0];
@@ -925,8 +908,6 @@ extern "C" void ProfileFielderRecordMenu_ShowNumbers(u8 *self) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-void TableSlide_ScrollAcross(void *, f32, f32);
-void TableSlide_ScrollDown(void *, f32, f32);
 }
 /* moves the table: 0 left, 1 up, 2 right, 3 down; the row that comes in and the one that goes out fade */
 extern "C" void ProfileFielderRecordMenu_StartScroll(void *arg0, s32 way) {
@@ -1020,17 +1001,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 void *lbl_1_data_144C04[55] = {
     0, 0, (void *)ProfileFielderRecordMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)ProfileFielderRecordMenu_Release, (void *)ProfileFielderRecordMenu_Init, (void *)Screen_AreFilesReady, (void *)ProfileFielderRecordMenu_RequestFiles,

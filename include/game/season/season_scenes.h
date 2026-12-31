@@ -39,6 +39,8 @@ void SeasonSceneQueue_QueuePointsThenTarget(void *, void *);
 void SeasonSceneQueue_QueueOfficeFollowUp(void *, void *);
 void *FinanceDisplay_New(void *, void *);
 void SeasonMessage_MarkDisplayed(s32, s32);
+void fn_1_697C54(void *, s32);
+s32 SeasonMessage_WasDisplayed(void *);
 
 #ifdef __cplusplus
 }

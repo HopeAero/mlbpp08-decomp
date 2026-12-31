@@ -22,6 +22,7 @@ void Camera_GetProjection(void *, void *);
 void Math_AddVec4(void *, void *, void *);
 void Math_MultiplyVec4(f32 *, f32 *, f32 *);
 void Math_MultiplyVec4InPlace(f32 *, void *);
+void Color_SetFromInts(f32 *, s32, s32, s32, s32);
 
 #ifdef __cplusplus
 }

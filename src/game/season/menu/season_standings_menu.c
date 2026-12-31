@@ -23,6 +23,7 @@
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
 #include "game/menu/team_picker.h"
+#include "game/season/season_setup_and_calendar.h"
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -45,7 +46,7 @@ static inline void cp573174(void *dst, void *src) {
 }
 
 extern void SeasonScreen_Init(void *);
-extern void *Screen_GetLayer(void *, s32);
+extern s32 Screen_GetLayer(void *, s32);
 extern void SeasonStandingsMenu_ShowSelectedStandingsView(void *, s32);
 extern void fn_1_17308(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -63,16 +64,12 @@ extern void Screen_Update(void *);
 typedef struct Unk5609EC {
     Unk55CDA8 e[3];
 } Unk5609EC;
-typedef struct Unk5674E { s8 id; u8 val; u8 pad[2]; } Unk5674E;
-extern void Team_GetLeagueAndDivision(u32, s32 *, s32 *);
-extern Unk5674E *Standings_GetDivisionRow(u8, s32, s32);
-extern s32 Season_CountDivisionTeams(s32, s32);
+extern s32 Season_CountDivisionTeams(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern void *lbl_1_data_1494E8[];
 void __construct_array(void *, void *, void *, s32, s32);
 extern void Math_ClearVec4(void *);
-extern s32 SeasonTeamPicker_GetTeam(void *);
 #pragma cplusplus on
 class Obj5712E4 {
 public:
@@ -173,8 +170,6 @@ extern "C" void Screen_UpdateReturn(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void *Season_GetCalendar(void);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -498,8 +493,8 @@ void SeasonStandingsMenu_Build(u8 *self) {
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 3; j++) {
-            ((T568B4C *)self)->a[(u8)i][(u8)j] = (s32)Standings_GetDivisionRow((u8)((s32 (*)(void *))Season_GetLastSeasonIndex)(Season_GetCalendar()), (u8)i, (u8)j);
-            ((T568B4C *)self)->b[(u8)i][(u8)j] = Season_CountDivisionTeams((u8)i, (u8)j);
+            ((T568B4C *)self)->a[(u8)i][(u8)j] = (s32)Standings_GetDivisionRow((void *)((u8)((s32 (*)(void *))Season_GetLastSeasonIndex)(Season_GetCalendar())), (u8)i, (u8)j);
+            ((T568B4C *)self)->b[(u8)i][(u8)j] = Season_CountDivisionTeams((void *)((u8)i), (u8)j);
         }
     }
     SeasonStandingsMenu_BuildStandingsViews((struct Screen_568384 *)self);
@@ -603,7 +598,7 @@ struct Obj_5690A8 {
     Widget_5690A8 *line[7];
 };
 extern "C" {
-void TeamFigureList_Fill(void *, s32, void *, s32);
+void TeamFigureList_Fill(u8 *, s32, void *, s32);
 s32 StandingsRow_GetTeam(void *);
 u8 *TeamFigureRow_GetFigure(void *, s32);
 void SeasonStandingsMenu_DrawBattingFigures(u8 *arg0, void *arg1, s32 arg2, s32 arg3);
@@ -690,7 +685,7 @@ extern "C" void SeasonStandingsMenu_FillBattingRows(void *arg0) {
     s32 n; s32 i; Obj_5690A8 *self = (Obj_5690A8 *)arg0;
     self->cursor->v10(1);
     n = self->count[self->row][self->col];
-    TeamFigureList_Fill(self->list[self->row][self->col], n, &self->rec[self->row][self->col], 1);
+    TeamFigureList_Fill((u8 *)self->list[self->row][self->col], n, &self->rec[self->row][self->col], 1);
     for (i = 0; i < 7; i++) {
         if (i < n) {
             SeasonTeamCell_SetTeam(self->label[i], StandingsRow_GetTeam(&self->list[self->row][self->col][i]), 2, 0);
@@ -755,7 +750,7 @@ extern "C" void SeasonStandingsMenu_FillPitchingRows(void *arg0) {
     s32 n; s32 i; Obj_569410 *self = (Obj_569410 *)arg0;
     self->cursor->v10(1);
     n = self->count[self->row][self->col];
-    TeamFigureList_Fill(self->list[self->row][self->col], n, &self->rec[self->row][self->col], 0);
+    TeamFigureList_Fill((u8 *)self->list[self->row][self->col], n, &self->rec[self->row][self->col], 0);
     for (i = 0; i < 7; i++) {
         if (i < n) {
             SeasonTeamCell_SetTeam(self->label[i], StandingsRow_GetTeam(&self->list[self->row][self->col][i]), 2, 0);
@@ -882,7 +877,7 @@ Place_568384 Vec_Subtract(const Place_568384 &, const Place_568384 &);
 Place_568384 Vec_Scale(const Place_568384 &, f32);
 void Window_AddText(void *, s32, s32, s32, s32);
 void *Picture_AddFromFile(void *, s32, s32, s32);
-void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
+void *Picture_AddFromFileAt(void *, s32, void *, f32, f32);
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 }
@@ -912,17 +907,17 @@ extern "C" void SeasonStandingsMenu_BuildStandingsViews(Screen_568384 *self) {
     for (s32 i = 0; i < 2; i++) {
         Place_568384 place;
         place = SeasonLayout_GetPicturePosition(0xBD2, tabPlaces568384[i]);
-        self->tabs[i] = (Part_568384 *)Picture_AddFromFileAt(Screen_GetLayer(self, 12), 0xBD2, tabTexts568384[i], place.x, place.y);
+        self->tabs[i] = (Part_568384 *)Picture_AddFromFileAt((void *)Screen_GetLayer(self, 12), 0xBD2, (void *)tabTexts568384[i], place.x, place.y);
         Pane_SetRoot(self->tabs[i], 0);
-        self->tabBacks[i] = (Part_568384 *)Picture_AddFromFileAt(Screen_GetLayer(self, 12), 0xBD2, tabBack568384, place.x, place.y);
+        self->tabBacks[i] = (Part_568384 *)Picture_AddFromFileAt((void *)Screen_GetLayer(self, 12), 0xBD2, (void *)tabBack568384, place.x, place.y);
         Pane_SetRoot(self->tabBacks[i], 0);
         self->tabBacks[i]->show(0);
     }
-    self->cursor = (Part_568384 *)CursorFrame_New(Screen_GetLayer(self, 12), 0);
+    self->cursor = (Part_568384 *)CursorFrame_New((void *)Screen_GetLayer(self, 12), 0);
     Pane_SetRoot(self->cursor, 0);
     CursorFrame_FitPictureFromFile(self->cursor, 0xBD2, tabBack568384, 1);
     Pane_SetPos(self->cursor, Pane_GetPos(self->tabs[self->tab]));
-    self->menu = (Part_568384 *)SeasonTeamPicker_New(self, Screen_GetLayer(self, 12), 15);
+    self->menu = (Part_568384 *)SeasonTeamPicker_New(self, (void *)Screen_GetLayer(self, 12), 15);
     TeamPicker_SetPos(self->menu, &SeasonLayout_GetPicturePosition(0xBD2, menuPlace568384));
     SeasonTeamPicker_AddToLeague(self->menu, 0, 0x22);
     SeasonTeamPicker_AddToLeague(self->menu, 0, 0x23);
@@ -935,15 +930,15 @@ extern "C" void SeasonStandingsMenu_BuildStandingsViews(Screen_568384 *self) {
     first = SeasonLayout_GetPicturePosition(0xBD2, pitchPlaces568384[0]);
     cell = SeasonLayout_GetPicturePosition(0xBD2, pitchPlaces568384[1]);
     step = Vec_Subtract(SeasonLayout_GetPicturePosition(0xBD2, pitchPlaces568384[2]), cell);
-    self->pitchTitle = (Part_568384 *)Picture_AddFromFile(Screen_GetLayer(self, 10), 0xBD2, pitchBacks568384[0], 0);
+    self->pitchTitle = (Part_568384 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 10), 0xBD2, pitchBacks568384[0], 0);
     Pane_SetRoot(self->pitchTitle, 0);
     Pane_SetPos(self->pitchTitle, &Vec_Add(page, first));
     for (s32 i = 0; i < 6; i++) {
-        self->pitchMarks[i] = (Part_568384 *)Picture_AddFromFile(Screen_GetLayer(self, 10), 0xBD2, pitchBacks568384[1], 0);
+        self->pitchMarks[i] = (Part_568384 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 10), 0xBD2, pitchBacks568384[1], 0);
         Pane_SetRoot(self->pitchMarks[i], 0);
         Pane_SetPos(self->pitchMarks[i], &Vec_Add(Vec_Add(page, cell), Vec_Scale(step, i)));
     }
-    self->pitchHead = (Part_568384 *)Window_New(Screen_GetLayer(self, 10));
+    self->pitchHead = (Part_568384 *)Window_New((void *)Screen_GetLayer(self, 10));
     Pane_SetRoot(self->pitchHead, 0);
     Pane_SetPos(self->pitchHead, &page);
     Window_AddText(self->pitchHead, 0xBD2, pitchHead568384, 0, 0);
@@ -962,7 +957,7 @@ extern "C" void SeasonStandingsMenu_BuildStandingsViews(Screen_568384 *self) {
         s32 layer = i % 2 ? 10 : 9;
         s32 kind = i % 2 ? 4 : 2;
         Place_568384 row = Vec_Add(first, Vec_Scale(rowStep, i));
-        self->pitchRows[i] = (Part_568384 *)Picture_AddFromFile(Screen_GetLayer(self, layer), 0xBD2, pitchBacks568384[kind], 0);
+        self->pitchRows[i] = (Part_568384 *)Picture_AddFromFile((void *)Screen_GetLayer(self, layer), 0xBD2, pitchBacks568384[kind], 0);
         Pane_SetRoot(self->pitchRows[i], 0);
         Pane_SetPos(self->pitchRows[i], &Vec_Add(page, row));
         self->pitchRanks[i] = (Part_568384 *)NumberText_Create(self->pitchRows[i], 6, 0x10);
@@ -990,15 +985,15 @@ extern "C" void SeasonStandingsMenu_BuildStandingsViews(Screen_568384 *self) {
     first = SeasonLayout_GetPicturePosition(0xBD2, hitPlaces568384[0]);
     cell = SeasonLayout_GetPicturePosition(0xBD2, hitPlaces568384[1]);
     step = Vec_Subtract(SeasonLayout_GetPicturePosition(0xBD2, hitPlaces568384[2]), cell);
-    self->hitTitle = (Part_568384 *)Picture_AddFromFile(Screen_GetLayer(self, 10), 0xBD2, hitBacks568384[0], 0);
+    self->hitTitle = (Part_568384 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 10), 0xBD2, hitBacks568384[0], 0);
     Pane_SetRoot(self->hitTitle, 0);
     Pane_SetPos(self->hitTitle, &Vec_Add(page, first));
     for (s32 i = 0; i < 6; i++) {
-        self->hitMarks[i] = (Part_568384 *)Picture_AddFromFile(Screen_GetLayer(self, 10), 0xBD2, hitBacks568384[1], 0);
+        self->hitMarks[i] = (Part_568384 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 10), 0xBD2, hitBacks568384[1], 0);
         Pane_SetRoot(self->hitMarks[i], 0);
         Pane_SetPos(self->hitMarks[i], &Vec_Add(Vec_Add(page, cell), Vec_Scale(step, i)));
     }
-    self->hitHead = (Part_568384 *)Window_New(Screen_GetLayer(self, 10));
+    self->hitHead = (Part_568384 *)Window_New((void *)Screen_GetLayer(self, 10));
     Pane_SetRoot(self->hitHead, 0);
     Pane_SetPos(self->hitHead, &page);
     Window_AddText(self->hitHead, 0xBD2, hitHead568384, 0, 0);
@@ -1017,7 +1012,7 @@ extern "C" void SeasonStandingsMenu_BuildStandingsViews(Screen_568384 *self) {
         s32 layer = i % 2 ? 10 : 9;
         s32 kind = i % 2 ? 4 : 2;
         Place_568384 row = Vec_Add(first, Vec_Scale(rowStep, i));
-        self->hitRows[i] = (Part_568384 *)Picture_AddFromFile(Screen_GetLayer(self, layer), 0xBD2, hitBacks568384[kind], 0);
+        self->hitRows[i] = (Part_568384 *)Picture_AddFromFile((void *)Screen_GetLayer(self, layer), 0xBD2, hitBacks568384[kind], 0);
         Pane_SetRoot(self->hitRows[i], 0);
         Pane_SetPos(self->hitRows[i], &Vec_Add(page, row));
         self->hitRanks[i] = (Part_568384 *)NumberText_Create(self->hitRows[i], 6, 0x10);

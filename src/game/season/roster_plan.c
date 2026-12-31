@@ -26,6 +26,7 @@
 #include "game/league/league_team_entry_menu.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/life/life_talk_call.h"
 void *RoleMap_Create(void *arg0);
 extern int RosterPlan_AddPlayer(void *, u16);
 extern int RoleMap_GetCount(void *);
@@ -151,7 +152,7 @@ typedef struct Obj5B449C {
     Sub5B449C unk36A4;
 } Obj5B449C;
 s32 RosterPlan_CountStarterPitchers(s32 *);
-s32 TeamRanking_IsAboveAverage(void *, s32, s32);
+s32 TeamRanking_IsAboveAverage(u8 *, s32, s32);
 s32 TeamRanking_IsNearBottom(void *, s32, s32, s32);
 s32 TeamRanking_PickWeakerCategory(void *, s32, s32, s32 *, s32);
 void *TabList_Free(void *, int);
@@ -199,8 +200,8 @@ public:
 };
 #pragma cplusplus reset
 extern void *Memory_New(u32);
-void SeasonMessagePanel_SetMessageText(void *, s32);
-void HelpBox_SetText(void *, s32);
+void *SeasonMessagePanel_SetMessageText(void *, void *);
+void HelpBox_SetText(void *, void *);
 typedef struct O5B1840 { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; s32 f_e4; } O5B1840;
 #pragma cplusplus on
 class V5B1840 {
@@ -292,9 +293,9 @@ extern "C" void HelpPane_Build(O5B1840 *arg0, void *arg1) {
 extern "C" void HelpPane_SetText(O5B1840 *arg0, s32 arg1) {
     if (arg1 != 0) {
         if (arg0->f_e4 == 0) {
-            SeasonMessagePanel_SetMessageText(arg0->f_dc, arg1);
+            SeasonMessagePanel_SetMessageText(arg0->f_dc, (void *)arg1);
         } else {
-            HelpBox_SetText(arg0->f_e0, arg1);
+            HelpBox_SetText(arg0->f_e0, (void *)arg1);
         }
     }
 }
@@ -459,7 +460,7 @@ s32 TabList_Size(int *arg0) {
 }
 
 int TabList_Append();
-int PageArrows_GetIndex(int);
+s32 PageArrows_GetIndex(void *);
 void TabPanel_ShowCurrentPage(void *);
 extern void *TabPanel_GetTab(void *);
 #pragma cplusplus on
@@ -612,7 +613,7 @@ extern "C" void TabPanel_ShowCurrentPage(void *arg0) {
     s32 it[2];
     s32 end[2];
     for (TabList_Begin(it, (s32)(self + 0x160)); (TabList_End(end, (int *)(self + 0x160)), ((int (*)(void *, void *))TabListIter_AreDifferent)(it, end)) != 0; TabListIter_Next(it)) {
-        if (i == PageArrows_GetIndex((s32)self)) {
+        if (i == PageArrows_GetIndex((void *)self)) {
             (*(VObj5B242C **)(*(u8 **)TabListIter_Get(it) + 0x18))->v08(1);
             (*(VObj5B242C **)(*(u8 **)TabListIter_Get(it) + 0x14))->v08(0);
         } else {
@@ -918,7 +919,7 @@ s32 CandidateList_GetSelectedIndex(void *arg0) {
 
 s32 CandidateList_GetTabStart(void *arg0) {
     int sum = 0;
-    int n = PageArrows_GetIndex(*(int *)((u8 *)arg0 + 0x1930));
+    int n = PageArrows_GetIndex((void *)(*(int *)((u8 *)arg0 + 0x1930)));
     if (n >= 2) {
         sum = *(int *)((u8 *)arg0 + 0x95C);
     }
@@ -932,7 +933,7 @@ s32 CandidateList_GetTabStart(void *arg0) {
 }
 
 int CandidateList_GetTabCount(u8 *arg0) {
-    return *(int *)(arg0 + PageArrows_GetIndex(*(int *)(arg0 + 0x1930)) * 4 + 0x958);
+    return *(int *)(arg0 + PageArrows_GetIndex((void *)(*(int *)(arg0 + 0x1930))) * 4 + 0x958);
 }
 
 u16 CandidateList_GetSelectedId(u8 *arg0) {
@@ -959,7 +960,7 @@ void CandidateList_SetPlateMark(u8 *arg0, s32 arg1, u8 arg2) {
 
 void CandidateList_UpdateRowCount(void *arg0) {
     u8 *p = arg0;
-    s32 v = *(s32 *)(p + 0x958 + PageArrows_GetIndex(*(s32 *)(p + 0x1930)) * 4);
+    s32 v = *(s32 *)(p + 0x958 + PageArrows_GetIndex((void *)(*(s32 *)(p + 0x1930))) * 4);
     ScrollList_SetCount(p, v != 0 ? v : 1, -1);
 }
 #pragma dont_inline off
@@ -978,12 +979,12 @@ void ScrollList_AttachRowWidget(void *, void *, void *);
 int PlayerNameCard_ShowPlayer();
 void PlayerNameCard_ShowTeam(void *, s32);
 void PlayerNameCard_SetMarkVisible(void *, u8);
-int ScrollList_BuildVisibleRange();
+void *ScrollList_BuildVisibleRange(void *);
 void *ScrollRangeListIter_Deref(void *);
 #define P(o) (*(void **)(self + (o)))
 
 void CandidateList_UpdateRows(u8 *self) {
-    if (*(s32 *)(self + 0x958 + PageArrows_GetIndex(*(s32 *)(self + 0x1930)) * 4) != 0) {
+    if (*(s32 *)(self + 0x958 + PageArrows_GetIndex((void *)(*(s32 *)(self + 0x1930))) * 4) != 0) {
         s32 base;
         s32 k;
         s32 n;
@@ -996,7 +997,7 @@ void CandidateList_UpdateRows(u8 *self) {
         It5B2E88 end;
 
         base = ((s32 (*)(void *))CandidateList_GetTabStart)(self);
-        n = ScrollList_BuildVisibleRange(self);
+        n = (s32)ScrollList_BuildVisibleRange(self);
 
         ScrollRangeList_Begin(&it, n);
         while (ScrollRangeList_End(&end, n), ((s32 (*)(void *, void *))ScrollRangeListIter_NotEqual)(&it, &end)) {
@@ -1039,9 +1040,9 @@ void CandidateList_UpdateRows(u8 *self) {
 #pragma dont_inline reset
 
 s32 PlayerTable_GetById(s32);
-u8 PackedPlayer_GetMainPosition(s32);
+u8 PackedPlayer_GetMainPosition(void *);
 void CandidateList_AddPlayer(u8 *arg0, u16 arg1, s32 arg2) {
-    u8 k = PackedPlayer_GetMainPosition(PlayerTable_GetById(arg1));
+    u8 k = PackedPlayer_GetMainPosition((void *)PlayerTable_GetById(arg1));
     *(s32 *)(arg0 + *(s32 *)(arg0 + 0x958) * 4 + 0xD78) = arg2;
     *(u16 *)(arg0 + *(s32 *)(arg0 + 0x958) * 2 + 0x990) = arg1;
     switch (k) {
@@ -1511,7 +1512,7 @@ extern "C" void RosterPlan_CalcTargets(Obj5B449C *self) {
         ready = 1;
     }
     if (TeamRanking_IsNearBottom(&self->unk36A4, 7, self->unk4, 1) != 0
-        && TeamRanking_IsAboveAverage(&self->unk36A4, 7, self->unk4) == 0) {
+        && TeamRanking_IsAboveAverage((u8 *)&self->unk36A4, 7, self->unk4) == 0) {
         ready = 0;
     }
     if (ready == 0) {
@@ -1522,7 +1523,7 @@ extern "C" void RosterPlan_CalcTargets(Obj5B449C *self) {
     self->unk88 = 0x12;
     if (((VObj53EA30 *)PlayerFilter_Get())->vf0C() != 0 && Season_IsExpansionPlace(self->unk4) == 0
         && TeamRanking_PickWeakerCategory(&self->unk36A4, 9, 10, &kind, self->unk4) == 1 && kind == 10
-        && TeamRanking_IsAboveAverage(&self->unk36A4, 10, self->unk4) == 0) {
+        && TeamRanking_IsAboveAverage((u8 *)&self->unk36A4, 10, self->unk4) == 0) {
         self->unk84 = 0x15;
         self->unk88 = 0x13;
     }
@@ -2151,7 +2152,6 @@ s32 RosterPlan_CountOutfielders(u8 *arg0) {
     return RosterPlan_CountMainPosition(arg0, 7) + RosterPlan_CountMainPosition(arg0, 8) + RosterPlan_CountMainPosition(arg0, 9);
 }
 
-extern void List_AddPlayerId(void *, int);
 void *RosterPlan_CountCanPlay(u8 *arg0, u32 arg1) {
     if (arg1 != 0 && arg1 < 10) {
         return *(void **)(arg0 + (arg1 - 1) * 4 + 0xB8);
@@ -2164,7 +2164,7 @@ void RosterPlan_ListIds(u8 *arg0, void *arg1) {
     int end;
     fn_1_86644(arg1);
     for (RoleMap_Begin(&it, arg0 + 8); RoleMap_End(&end, arg0 + 8), RoleMapIter_AreDifferent(&it, &end); RoleMapIter_Next(&it)) {
-        List_AddPlayerId(arg1, RoleMapIter_GetNode(&it));
+        List_AddPlayerId(arg1, (u16 *)RoleMapIter_GetNode(&it));
     }
 }
 

@@ -8,6 +8,7 @@
 #include "game/anim/umpire_anim_and_dressing.h"
 #include "game/life/life_match_teams.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/roster/player_code.h"
 #pragma dont_reuse_strings on
 
 typedef struct { s32 a, b, c; } Src302304;
@@ -668,10 +669,9 @@ void DemoMatchState_WaitPanels(u8 *arg0)
 
 /* Creates the cut-in pictures (demo). */
 void DemoMatchState_CreateCutIns(u8 *arg0) {
-    extern s8 *Text_GetLanguage(void);
     extern void CutIn_New(void *, s32);
     extern void DemoMatchState_NextStep(void *);
-    if (*Text_GetLanguage() == 0) {
+    if (*(s8 *)Text_GetLanguage() == 0) {
         CutIn_New(arg0, 0);
     } else {
         CutIn_New(arg0, 1);

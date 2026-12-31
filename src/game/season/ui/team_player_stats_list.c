@@ -510,7 +510,7 @@ s32 Rect_GetHeight(void *); s32 Rect_GetWidth(void *);
 void Window_SetImmediateDraw(void *, s32); void Window_AddPictureArray(void *, s32, s32 *, s32, s32, s32); void Window_FlushBatch(void *);
 void Window_AddText(void *, s32, s32, s32, s32); void *StatsRowList_GetRowWidget(void *, s32, s32); 
 void *SeasonRosterNameRow_New(void *, s32); void Pane_SetPos(void *, void *); void *FormIcon_New(void *, void *);
- void NumberText_SetAlign(void *, s32);  void ScrollListBase_ShowPageCounter(void *, s32, s32 *);
+ void NumberText_SetAlign(void *, s32);  void ScrollListBase_ShowPageCounter(void *, s32, void *);
 }
 struct S572120 {
     u8 pad[0x100c]; void *x100c, *x1010; struct { void *p; s32 q; } x1014[11]; void *x106c[11]; void *x1098[11];
@@ -717,7 +717,7 @@ extern "C" void ScrollRangeList_End(void *, void *);
 extern "C" s32 ScrollRangeListIter_NotEqual(void *, void *);
 extern "C" void ScrollRangeListIter_Next(void *);
 extern "C" s32 *ScrollRangeListIter_Deref(void *);
-extern "C" void SeasonGradeIcon_ShowPackedValue(void *, s32, s32, s32, s32);
+extern "C" s32 SeasonGradeIcon_ShowPackedValue(void *, void *, void *, s32, void *);
 /* Draws the names and numbers visible in the statistics list. */
 extern "C" void TeamPlayerStatsList_DrawVisibleRows(S5729AC *self) {
     It5729AC it;
@@ -744,7 +744,7 @@ extern "C" void TeamPlayerStatsList_DrawVisibleRows(S5729AC *self) {
                 FormIcon_SetForm(self->x1098[a], e->x4);
                 for (i = 0; i < 12; i++) {
                     s32 at = a * 12 + i;
-                    SeasonGradeIcon_ShowPackedValue(self->x1250[at], e->h2, e->x8, lbl_1_data_14A670[i], i >= 9 ? 0 : self->x10c4[a * 9 + i]);
+                    SeasonGradeIcon_ShowPackedValue(self->x1250[at], (void *)e->h2, (void *)e->x8, lbl_1_data_14A670[i], (void *)(i >= 9 ? 0 : self->x10c4[a * 9 + i]));
                 }
             }
         }

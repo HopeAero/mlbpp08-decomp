@@ -14,18 +14,23 @@
 #include "game/profile/profile_match.h"
 #include "game/roster/pitch_chart.h"
 #include "game/anim/anim.h"
+#include "engine/file/file_data.h"
+#include "engine/model/default_render.h"
+#include "engine/model/model_node.h"
+#include "game/model/model.h"
+#include "game/screen.h"
 
 typedef struct { char pad[0x194]; int arr[3]; int idx; } Fn15B400S;
 typedef struct { char pad[0x180]; short s; char pad2[0x12]; int arr[3]; int idx; } Fn15B81CS;
 
 typedef struct { char pad[0x18c]; u16 s; char pad2[6]; int arr[3]; int idx; } Fn15C04CS;
 extern s32 MiiSlot_IsReady(void);
-extern s32 MiiSlot_IsEmpty(s32);
+extern s32 MiiSlot_IsEmpty(s32 *);
 extern void MiiTeams_AddMii(void *, s32);
 extern void *Mii_GetManager(void);
-extern s32 Mii_IsInConsole(void *, u16);
+extern s32 Mii_IsInConsole(void *, void *);
 extern u16 fn_1_DBBC0(void *);
-extern s32 Mii_GetSlot(void *, s32);
+extern void *Mii_GetSlot(void *, s32);
 
 typedef struct { s32 a, b, c; } V3_159DC8;
 extern s8 lbl_1_bss_8A84;
@@ -281,7 +286,7 @@ s32 MiiTeams_Open(u8 *arg0) {
     *(u16 *)(arg0 + 0xDC) = 0;
     arg0[0x171] = 0;
     for (i = 0; i < fn_1_DBBC0(h); i++) {
-        if (Mii_IsInConsole(h, i) != 0) {
+        if (Mii_IsInConsole(h, (void *)i) != 0) {
             arg0[0x171] = 1;
             break;
         }
@@ -308,9 +313,9 @@ void MiiTeams_Close(u8 *arg0) {
 s32 MiiTeams_GetDefaultMii(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0:
-        return Mii_GetSlot(Mii_GetManager(), 0);
+        return (s32)Mii_GetSlot(Mii_GetManager(), 0);
     case 1:
-        return Mii_GetSlot(Mii_GetManager(), 1);
+        return (s32)Mii_GetSlot(Mii_GetManager(), 1);
     default:
         return 0;
     }
@@ -519,7 +524,7 @@ void MiiTeams_ShuffleConsoleMiis(u8 *arg0, void *list1, void *list2, u16 size) {
     u16 n1 = 0;
     u16 n2 = 0;
     for (i = 0; i < fn_1_DBBC0(h); i++) {
-        if (Mii_IsInConsole(h, i)) {
+        if (Mii_IsInConsole(h, (void *)i)) {
             if (Mii_IsConsoleFavorite(h, i)) {
                 first[n1++] = i;
             } else {
@@ -893,7 +898,7 @@ void MiiTeams_BeginFavorites(Fn15B81CS *p) {
     }
 }
 
-extern s32 Mii_TakeFromConsole(void *, u16, u16);
+extern s32 Mii_TakeFromConsole(void *, void *, u16);
 /* Gives the next favourite Mii of the console to the team that has fewer. */
 void MiiTeams_TakeFavorite(u8 *arg0) {
     s32 i;
@@ -948,7 +953,7 @@ void MiiTeams_TakeFavorite(u8 *arg0) {
         break;
     }
     *(u16 *)(arg0 + 0x18E) = id;
-    if (Mii_TakeFromConsole(Mii_GetManager(), id, *(u16 *)(arg0 + 0x18C))) {
+    if (Mii_TakeFromConsole(Mii_GetManager(), (void *)id, *(u16 *)(arg0 + 0x18C))) {
         *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
         for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
@@ -959,14 +964,14 @@ void MiiTeams_TakeFavorite(u8 *arg0) {
 /* Waits until a favourite Mii is drawn and adds it to its team. */
 void MiiTeams_WaitFavorite(Fn15C04CS *arg0) {
     s32 i;
-    s32 v = Mii_GetSlot(Mii_GetManager(), arg0->s);
+    s32 v = (s32)Mii_GetSlot(Mii_GetManager(), arg0->s);
     if (MiiSlot_IsReady() != 0) {
         MiiTeams_AddMii(arg0, 1);
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
         }
-    } else if (MiiSlot_IsEmpty(v) != 0) {
+    } else if (MiiSlot_IsEmpty((s32 *)v) != 0) {
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
@@ -1037,7 +1042,7 @@ void MiiTeams_TakeOther(u8 *arg0) {
         break;
     }
     *(u16 *)(arg0 + 0x18E) = id;
-    if (Mii_TakeFromConsole(Mii_GetManager(), id, *(u16 *)(arg0 + 0x18C))) {
+    if (Mii_TakeFromConsole(Mii_GetManager(), (void *)id, *(u16 *)(arg0 + 0x18C))) {
         *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
         for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
@@ -1048,14 +1053,14 @@ void MiiTeams_TakeOther(u8 *arg0) {
 /* Waits until a Mii that is no favourite is drawn and adds it to its team. */
 void MiiTeams_WaitOther(Fn15C04CS *arg0) {
     s32 i;
-    s32 v = Mii_GetSlot(Mii_GetManager(), arg0->s);
+    s32 v = (s32)Mii_GetSlot(Mii_GetManager(), arg0->s);
     if (MiiSlot_IsReady() != 0) {
         MiiTeams_AddMii(arg0, 1);
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
         }
-    } else if (MiiSlot_IsEmpty(v) != 0) {
+    } else if (MiiSlot_IsEmpty((s32 *)v) != 0) {
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
@@ -1130,7 +1135,7 @@ void MiiTeams_FillFirstFromSecond(u8 *arg0) {
         break;
     }
     p->item = id;
-    if (Mii_TakeFromConsole(Mii_GetManager(), id, p->slot)) {
+    if (Mii_TakeFromConsole(Mii_GetManager(), (void *)id, p->slot)) {
         *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
         for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
@@ -1141,14 +1146,14 @@ void MiiTeams_FillFirstFromSecond(u8 *arg0) {
 /* Waits for a Mii taken from the second team and adds it to the first. */
 void MiiTeams_WaitFirstFromSecond(Fn15C04CS *arg0) {
     s32 i;
-    s32 v = Mii_GetSlot(Mii_GetManager(), arg0->s);
+    s32 v = (s32)Mii_GetSlot(Mii_GetManager(), arg0->s);
     if (MiiSlot_IsReady() != 0) {
         MiiTeams_AddMii(arg0, 1);
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
         }
-    } else if (MiiSlot_IsEmpty(v) != 0) {
+    } else if (MiiSlot_IsEmpty((s32 *)v) != 0) {
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
@@ -1205,7 +1210,7 @@ void MiiTeams_FillSecondFromFirst(u8 *arg0) {
         break;
     }
     p->item = id;
-    if (Mii_TakeFromConsole(Mii_GetManager(), id, p->slot)) {
+    if (Mii_TakeFromConsole(Mii_GetManager(), (void *)id, p->slot)) {
         *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
         for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
@@ -1216,14 +1221,14 @@ void MiiTeams_FillSecondFromFirst(u8 *arg0) {
 /* Waits for a Mii taken from the first team and adds it to the second. */
 void MiiTeams_WaitSecondFromFirst(Fn15C04CS *arg0) {
     s32 i;
-    s32 v = Mii_GetSlot(Mii_GetManager(), arg0->s);
+    s32 v = (s32)Mii_GetSlot(Mii_GetManager(), arg0->s);
     if (MiiSlot_IsReady() != 0) {
         MiiTeams_AddMii(arg0, 1);
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
         }
-    } else if (MiiSlot_IsEmpty(v) != 0) {
+    } else if (MiiSlot_IsEmpty((s32 *)v) != 0) {
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
@@ -1332,14 +1337,14 @@ void MiiTeams_FillFirstFromRemote1(u8 *arg0) {
 /* Waits for a Mii of player 1's Remote and adds it to the first team. */
 void MiiTeams_WaitFirstFromRemote1(Fn15C04CS *arg0) {
     s32 i;
-    s32 v = Mii_GetSlot(Mii_GetManager(), arg0->s);
+    s32 v = (s32)Mii_GetSlot(Mii_GetManager(), arg0->s);
     if (MiiSlot_IsReady() != 0) {
         MiiTeams_AddMii(arg0, 2);
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
         }
-    } else if (MiiSlot_IsEmpty(v) != 0) {
+    } else if (MiiSlot_IsEmpty((s32 *)v) != 0) {
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
@@ -1421,14 +1426,14 @@ void MiiTeams_FillSecondFromRemote1(u8 *arg0) {
 /* Waits for a Mii of player 1's Remote and adds it to the second team. */
 void MiiTeams_WaitSecondFromRemote1(Fn15C04CS *arg0) {
     s32 i;
-    s32 v = Mii_GetSlot(Mii_GetManager(), arg0->s);
+    s32 v = (s32)Mii_GetSlot(Mii_GetManager(), arg0->s);
     if (MiiSlot_IsReady() != 0) {
         MiiTeams_AddMii(arg0, 2);
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
         }
-    } else if (MiiSlot_IsEmpty(v) != 0) {
+    } else if (MiiSlot_IsEmpty((s32 *)v) != 0) {
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
@@ -1510,14 +1515,14 @@ void MiiTeams_FillFirstFromRemote2(u8 *arg0) {
 /* Waits for a Mii of player 2's Remote and adds it to the first team. */
 void MiiTeams_WaitFirstFromRemote2(Fn15C04CS *arg0) {
     s32 i;
-    s32 v = Mii_GetSlot(Mii_GetManager(), arg0->s);
+    s32 v = (s32)Mii_GetSlot(Mii_GetManager(), arg0->s);
     if (MiiSlot_IsReady() != 0) {
         MiiTeams_AddMii(arg0, 3);
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
         }
-    } else if (MiiSlot_IsEmpty(v) != 0) {
+    } else if (MiiSlot_IsEmpty((s32 *)v) != 0) {
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
@@ -1599,14 +1604,14 @@ void MiiTeams_FillSecondFromRemote2(u8 *arg0) {
 /* Waits for a Mii of player 2's Remote and adds it to the second team. */
 void MiiTeams_WaitSecondFromRemote2(Fn15C04CS *arg0) {
     s32 i;
-    s32 v = Mii_GetSlot(Mii_GetManager(), arg0->s);
+    s32 v = (s32)Mii_GetSlot(Mii_GetManager(), arg0->s);
     if (MiiSlot_IsReady() != 0) {
         MiiTeams_AddMii(arg0, 3);
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
         }
-    } else if (MiiSlot_IsEmpty(v) != 0) {
+    } else if (MiiSlot_IsEmpty((s32 *)v) != 0) {
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
@@ -1724,14 +1729,14 @@ void MiiTeams_FillFirstFromRandom(u8 *arg0) {
 /* Waits for a random Mii and adds it to the first team. */
 void MiiTeams_WaitFirstFromRandom(Fn15C04CS *arg0) {
     s32 i;
-    s32 v = Mii_GetSlot(Mii_GetManager(), arg0->s);
+    s32 v = (s32)Mii_GetSlot(Mii_GetManager(), arg0->s);
     if (MiiSlot_IsReady() != 0) {
         MiiTeams_AddMii(arg0, 4);
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
         }
-    } else if (MiiSlot_IsEmpty(v) != 0) {
+    } else if (MiiSlot_IsEmpty((s32 *)v) != 0) {
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
@@ -1809,14 +1814,14 @@ void MiiTeams_FillSecondFromRandom(u8 *arg0) {
 /* Waits for a random Mii and adds it to the second team. */
 void MiiTeams_WaitSecondFromRandom(Fn15C04CS *arg0) {
     s32 i;
-    s32 v = Mii_GetSlot(Mii_GetManager(), arg0->s);
+    s32 v = (s32)Mii_GetSlot(Mii_GetManager(), arg0->s);
     if (MiiSlot_IsReady() != 0) {
         MiiTeams_AddMii(arg0, 4);
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
         }
-    } else if (MiiSlot_IsEmpty(v) != 0) {
+    } else if (MiiSlot_IsEmpty((s32 *)v) != 0) {
         arg0->arr[arg0->idx]--;
         for (i = arg0->idx + 1; i < 3; i++) {
             arg0->arr[i] = 0;
@@ -1852,10 +1857,6 @@ f32 Model_GetRoundShadowOpacity(void) {
     return lbl_1_data_25F70[0];
 }
 typedef struct Quat162 { f32 x, y, z, w; } Quat162;
-void *Look_Create(void *);
-void *Model_CreateBody(void *);
-void *PieceModel_Create(void *);
-void *MiiFaceModel_Create(void *);
 void *ModelNode_Init(void *);
 /* A 3x4 transform: a turn and a place. */
 typedef struct Placing { f32 m[3][4]; } Placing;
@@ -1927,7 +1928,6 @@ void *Model_Create(void *self) {
 /* Destroys a character: its shadows, its fourteen pieces, its Mii face, its skeleton and its look. */
 void *Model_Destroy(void *arg0, s32 arg1) {
     void **Shadow_Destroy(void *, s32);
-    void *ModelNode_Destroy(void *, s32);
     void PieceModel_Destroy(void *, s32);
     void MiiFaceModel_Destroy(void *, s32);
     void BodyModel_Destroy(void *, s32);
@@ -1966,12 +1966,11 @@ void *Model_Destroy(void *arg0, s32 arg1) {
 /* Connects a character with the set of pieces shared by all of them. */
 s32 Model_AttachPieces(void *arg0, void *arg1) {
     s32 ModelSet_GetModelLayer(void *);
-    void Screen_AttachNode(void *, s32);
     void Look_SetPieceSet(void *, void *);
     void Model_BuildPieces(void *);
     void Anim_InitController(void *, s32, s32);
     M2C_FIELD(arg0, void **, 0x40) = arg1;
-    Screen_AttachNode(arg0, ModelSet_GetModelLayer(arg1));
+    Screen_AttachNode(arg0, (void *)ModelSet_GetModelLayer(arg1));
     Look_SetPieceSet((u8 *)arg0 + 0x44, M2C_FIELD(arg0, u8 **, 0x40) + 0x280);
     Model_BuildPieces(arg0);
     Anim_InitController((u8 *)arg0 + 0x250, M2C_FIELD(arg0, s32 *, 0x4EC), M2C_FIELD(arg0, s32 *, 0x340));
@@ -1985,11 +1984,7 @@ public:
     virtual void v0C();
     virtual void SetVisible(s32);
 };
-extern "C" void Look_SetBody(void *, s32);
-extern "C" u8 *Look_GetBodyPiece(void *);
-extern "C" void ModelNode_SetModel(void *, s32);
-extern "C" void ModelStates_Apply(void *, void *, s32);
-extern "C" void fn_1_16EBD8(void *);
+extern "C" void ModelNode_SetModel(void *, void *);
 
 #pragma dont_inline on
 /* Shows one of the six bodies of a character: four levels of detail, one for MLB Life and the one for Miis. */
@@ -2002,7 +1997,7 @@ extern "C" void Model_ShowBody(u8 *arg0, s32 arg1) {
             ((Obj1630C4Item *)(arg0 + 0x1600))->SetVisible(0);
         } else {
             entry = Look_GetBodyPiece(arg0 + 0x44);
-            ModelNode_SetModel(arg0 + 0x3E0, *(s32 *)(entry + 0xC));
+            ModelNode_SetModel(arg0 + 0x3E0, (void *)(*(s32 *)(entry + 0xC)));
             ((Obj1630C4Item *)(arg0 + 0x3E0))->SetVisible(1);
             ModelStates_Apply(*(u8 **)(arg0 + 0x40) + 0x1964, arg0 + 0x3E0, *(s32 *)(entry + 0x10));
             ((Obj1630C4Item *)(arg0 + 0x1600))->SetVisible(1);
@@ -2014,8 +2009,6 @@ extern "C" void Model_ShowBody(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Look_SetHeadgear(void *, s32);
-extern "C" u8 *Look_GetHeadgearPiece(void *);
 /* Puts a given cap, helmet or mask on a character. */
 extern "C" void Model_ShowHeadgear(u8 *arg0, s32 arg1) {
     u8 *entry;
@@ -2025,7 +2018,7 @@ extern "C" void Model_ShowHeadgear(u8 *arg0, s32 arg1) {
             ((Obj1630C4Item *)(arg0 + 0x550))->SetVisible(0);
         } else {
             entry = Look_GetHeadgearPiece(arg0 + 0x44);
-            ModelNode_SetModel(arg0 + 0x550, *(s32 *)(entry + 0xC));
+            ModelNode_SetModel(arg0 + 0x550, (void *)(*(s32 *)(entry + 0xC)));
             ((Obj1630C4Item *)(arg0 + 0x550))->SetVisible(1);
             ModelStates_Apply(*(u8 **)(arg0 + 0x40) + 0x1964, arg0 + 0x550, *(s32 *)(entry + 0x10));
             fn_1_16EBD8(arg0 + 0x44);
@@ -2044,8 +2037,6 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Look_SetSpecialHead(void *, s32);
-extern "C" u8 *Look_GetSpecialHeadPiece(void *);
 /* Changes the separate head of the special characters, or hides it. */
 extern "C" void Model_SetSpecialHead(u8 *arg0, s32 arg1) {
     u8 *entry;
@@ -2055,7 +2046,7 @@ extern "C" void Model_SetSpecialHead(u8 *arg0, s32 arg1) {
             ((Obj163264Item *)(arg0 + 0x670))->SetVisible(0);
         } else {
             entry = Look_GetSpecialHeadPiece(arg0 + 0x44);
-            ModelNode_SetModel(arg0 + 0x670, *(s32 *)(entry + 0xC));
+            ModelNode_SetModel(arg0 + 0x670, (void *)(*(s32 *)(entry + 0xC)));
             ((Obj163264Item *)(arg0 + 0x670))->SetVisible(1);
             ModelStates_Apply(*(u8 **)(arg0 + 0x40) + 0x1964, arg0 + 0x670, *(s32 *)(entry + 0x10));
         }
@@ -2079,16 +2070,7 @@ public:
     virtual void v3C();
     virtual void v40(s32, u32);
 };
-extern "C" s32 Look_GetMii(void *);
 extern "C" void fn_1_DD210(void *, s32);
-extern "C" void Look_SetMiiFaceShown(void *, s32);
-extern "C" void Look_SetSpecialMask(void *, s32);
-extern "C" u8 *Look_GetSpecialMaskPiece(void *);
-extern "C" void Look_SetRightEarGuard(void *, s32);
-extern "C" u8 *Look_GetRightEarGuardPiece(void *);
-extern "C" void Look_SetHairStyle(void *, s32);
-extern "C" void Look_SetHairShape(void *, s32);
-extern "C" u8 *Look_GetHairPiece(void *);
 
 /* Shows the face of a Mii on the character, or takes it away. */
 extern "C" void Model_ShowMiiFace(u8 *arg0, s32 arg1) {
@@ -2112,15 +2094,13 @@ extern "C" void Model_ShowSpecialMask(u8 *arg0, s32 arg1) {
             ((Obj163314Item *)(arg0 + 0x890))->SetVisible(0);
         } else {
             entry = Look_GetSpecialMaskPiece(arg0 + 0x44);
-            ModelNode_SetModel(arg0 + 0x890, *(s32 *)(entry + 0xC));
+            ModelNode_SetModel(arg0 + 0x890, (void *)(*(s32 *)(entry + 0xC)));
             ((Obj163314Item *)(arg0 + 0x890))->SetVisible(1);
             ModelStates_Apply(*(u8 **)(arg0 + 0x40) + 0x1964, arg0 + 0x890, *(s32 *)(entry + 0x10));
         }
     }
 }
 
-extern "C" void Look_SetRightHand(void *, s32);
-extern "C" u8 *Look_GetRightHandPiece(void *);
 /* Shows one of the fourteen right hands of a character, bare or with a glove, and its shadow. */
 extern "C" void Model_ShowRightHand(u8 *arg0, s32 arg1) {
     u8 *entry;
@@ -2131,7 +2111,7 @@ extern "C" void Model_ShowRightHand(u8 *arg0, s32 arg1) {
             ((Obj163314Item *)(arg0 + 0x17D0))->SetVisible(0);
         } else {
             entry = Look_GetRightHandPiece(arg0 + 0x44);
-            ModelNode_SetModel(arg0 + 0x9B0, *(s32 *)(entry + 0xC));
+            ModelNode_SetModel(arg0 + 0x9B0, (void *)(*(s32 *)(entry + 0xC)));
             ((Obj163314Item *)(arg0 + 0x9B0))->SetVisible(1);
             ModelStates_Apply(*(u8 **)(arg0 + 0x40) + 0x1964, arg0 + 0x9B0, *(s32 *)(entry + 0x10));
             if (arg1 == 0 || arg1 == 6 || arg1 == 7 || arg1 == 11 || arg1 == 13) {
@@ -2145,8 +2125,6 @@ extern "C" void Model_ShowRightHand(u8 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void Look_SetLeftHand(void *, s32);
-extern "C" u8 *Look_GetLeftHandPiece(void *);
 /* Shows one of the fourteen left hands of a character, bare or with a glove, and its shadow. */
 extern "C" void Model_ShowLeftHand(u8 *arg0, s32 arg1) {
     u8 *entry;
@@ -2157,7 +2135,7 @@ extern "C" void Model_ShowLeftHand(u8 *arg0, s32 arg1) {
             ((Obj163314Item *)(arg0 + 0x19A0))->SetVisible(0);
         } else {
             entry = Look_GetLeftHandPiece(arg0 + 0x44);
-            ModelNode_SetModel(arg0 + 0xAD0, *(s32 *)(entry + 0xC));
+            ModelNode_SetModel(arg0 + 0xAD0, (void *)(*(s32 *)(entry + 0xC)));
             ((Obj163314Item *)(arg0 + 0xAD0))->SetVisible(1);
             ModelStates_Apply(*(u8 **)(arg0 + 0x40) + 0x1964, arg0 + 0xAD0, *(s32 *)(entry + 0x10));
             if (arg1 == 0 || arg1 == 6 || arg1 == 7 || arg1 == 11 || arg1 == 13) {
@@ -2179,8 +2157,8 @@ extern "C" void Model_ShowRightEarGuard(u8 *arg0, s32 arg1) {
         if (arg1 == -1) {
             ((Obj163314Item *)(arg0 + 0xBF0))->SetVisible(0);
         } else {
-            entry = Look_GetRightEarGuardPiece(arg0 + 0x44);
-            ModelNode_SetModel(arg0 + 0xBF0, *(s32 *)(entry + 0xC));
+            entry = (u8 *)Look_GetRightEarGuardPiece(arg0 + 0x44);
+            ModelNode_SetModel(arg0 + 0xBF0, (void *)(*(s32 *)(entry + 0xC)));
             ((Obj163314Item *)(arg0 + 0xBF0))->SetVisible(1);
             ModelStates_Apply(*(u8 **)(arg0 + 0x40) + 0x1964, arg0 + 0xBF0, *(s32 *)(entry + 0x10));
             fn_1_16EBD8(arg0 + 0x44);
@@ -2188,8 +2166,6 @@ extern "C" void Model_ShowRightEarGuard(u8 *arg0, s32 arg1) {
     }
 }
 
-extern "C" void Look_SetLeftEarGuard(void *, s32);
-extern "C" u8 *Look_GetLeftEarGuardPiece(void *);
 /* Shows the ear guard on the left side of the helmet, or takes it away. */
 extern "C" void Model_ShowLeftEarGuard(u8 *arg0, s32 arg1) {
     u8 *entry;
@@ -2198,8 +2174,8 @@ extern "C" void Model_ShowLeftEarGuard(u8 *arg0, s32 arg1) {
         if (arg1 == -1) {
             ((Obj163314Item *)(arg0 + 0xD10))->SetVisible(0);
         } else {
-            entry = Look_GetLeftEarGuardPiece(arg0 + 0x44);
-            ModelNode_SetModel(arg0 + 0xD10, *(s32 *)(entry + 0xC));
+            entry = (u8 *)Look_GetLeftEarGuardPiece(arg0 + 0x44);
+            ModelNode_SetModel(arg0 + 0xD10, (void *)(*(s32 *)(entry + 0xC)));
             ((Obj163314Item *)(arg0 + 0xD10))->SetVisible(1);
             ModelStates_Apply(*(u8 **)(arg0 + 0x40) + 0x1964, arg0 + 0xD10, *(s32 *)(entry + 0x10));
             fn_1_16EBD8(arg0 + 0x44);
@@ -2209,8 +2185,6 @@ extern "C" void Model_ShowLeftEarGuard(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Look_SetChestPiece(void *, s32);
-extern "C" u8 *Look_GetChestPiece(void *);
 /* Shows the piece worn on the chest, such as the catcher's protector, or takes it away. */
 extern "C" void Model_ShowChestPiece(u8 *arg0, s32 arg1) {
     u8 *entry;
@@ -2219,8 +2193,8 @@ extern "C" void Model_ShowChestPiece(u8 *arg0, s32 arg1) {
         if (arg1 == -1) {
             ((Obj163314Item *)(arg0 + 0xE30))->SetVisible(0);
         } else {
-            entry = Look_GetChestPiece(arg0 + 0x44);
-            ModelNode_SetModel(arg0 + 0xE30, *(s32 *)(entry + 0xC));
+            entry = (u8 *)Look_GetChestPiece(arg0 + 0x44);
+            ModelNode_SetModel(arg0 + 0xE30, (void *)(*(s32 *)(entry + 0xC)));
             ((Obj163314Item *)(arg0 + 0xE30))->SetVisible(1);
             ModelStates_Apply(*(u8 **)(arg0 + 0x40) + 0x1964, arg0 + 0xE30, *(s32 *)(entry + 0x10));
         }
@@ -2236,8 +2210,8 @@ extern "C" void Model_ShowHair(u8 *arg0, s32 arg1, s32 arg2) {
         if (arg1 == -1) {
             ((Obj163314Item *)(arg0 + 0xF50))->SetVisible(0);
         } else {
-            entry = Look_GetHairPiece(arg0 + 0x44);
-            ModelNode_SetModel(arg0 + 0xF50, *(s32 *)(entry + 0xC));
+            entry = (u8 *)Look_GetHairPiece(arg0 + 0x44);
+            ModelNode_SetModel(arg0 + 0xF50, (void *)(*(s32 *)(entry + 0xC)));
             ((Obj163314Item *)(arg0 + 0xF50))->SetVisible(1);
             ModelStates_Apply(*(u8 **)(arg0 + 0x40) + 0x1964, arg0 + 0xF50, *(s32 *)(entry + 0x10));
         }
@@ -2246,8 +2220,6 @@ extern "C" void Model_ShowHair(u8 *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Look_SetBeard(void *, s32);
-extern "C" u8 *Look_GetBeardPiece(void *);
 /* Puts a beard on a character. */
 extern "C" void Model_ShowBeard(u8 *arg0, s32 arg1) {
     u8 *entry;
@@ -2257,7 +2229,7 @@ extern "C" void Model_ShowBeard(u8 *arg0, s32 arg1) {
             ((Obj163314Item *)(arg0 + 0x1070))->SetVisible(0);
         } else {
             entry = Look_GetBeardPiece(arg0 + 0x44);
-            ModelNode_SetModel(arg0 + 0x1070, *(s32 *)(entry + 0xC));
+            ModelNode_SetModel(arg0 + 0x1070, (void *)(*(s32 *)(entry + 0xC)));
             ((Obj163314Item *)(arg0 + 0x1070))->SetVisible(1);
             ModelStates_Apply(*(u8 **)(arg0 + 0x40) + 0x1964, arg0 + 0x1070, *(s32 *)(entry + 0x10));
         }
@@ -2266,8 +2238,6 @@ extern "C" void Model_ShowBeard(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Look_SetGlasses(void *, s32);
-extern "C" u8 *Look_GetGlassesPiece(void *);
 /* Puts glasses or eye paint on a character. */
 extern "C" void Model_ShowGlasses(u8 *arg0, s32 arg1) {
     u8 *entry;
@@ -2277,7 +2247,7 @@ extern "C" void Model_ShowGlasses(u8 *arg0, s32 arg1) {
             ((Obj163314Item *)(arg0 + 0x1190))->SetVisible(0);
         } else {
             entry = Look_GetGlassesPiece(arg0 + 0x44);
-            ModelNode_SetModel(arg0 + 0x1190, *(s32 *)(entry + 0xC));
+            ModelNode_SetModel(arg0 + 0x1190, (void *)(*(s32 *)(entry + 0xC)));
             ((Obj163314Item *)(arg0 + 0x1190))->SetVisible(1);
             ModelStates_Apply(*(u8 **)(arg0 + 0x40) + 0x1964, arg0 + 0x1190, *(s32 *)(entry + 0x10));
         }
@@ -2286,8 +2256,6 @@ extern "C" void Model_ShowGlasses(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Look_SetRightEarring(void *, s32);
-extern "C" u8 *Look_GetRightEarringPiece(void *);
 /* Puts the right earring on a character. */
 extern "C" void Model_ShowRightEarring(u8 *arg0, s32 arg1) {
     u8 *entry;
@@ -2297,7 +2265,7 @@ extern "C" void Model_ShowRightEarring(u8 *arg0, s32 arg1) {
             ((Obj163314Item *)(arg0 + 0x12B0))->SetVisible(0);
         } else {
             entry = Look_GetRightEarringPiece(arg0 + 0x44);
-            ModelNode_SetModel(arg0 + 0x12B0, *(s32 *)(entry + 0xC));
+            ModelNode_SetModel(arg0 + 0x12B0, (void *)(*(s32 *)(entry + 0xC)));
             ((Obj163314Item *)(arg0 + 0x12B0))->SetVisible(1);
             ModelStates_Apply(*(u8 **)(arg0 + 0x40) + 0x1964, arg0 + 0x12B0, *(s32 *)(entry + 0x10));
         }
@@ -2306,8 +2274,6 @@ extern "C" void Model_ShowRightEarring(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Look_SetLeftEarring(void *, s32);
-extern "C" u8 *Look_GetLeftEarringPiece(void *);
 /* Shows the earring of the left ear, or takes it away. */
 extern "C" void Model_ShowLeftEarring(u8 *arg0, s32 arg1) {
     u8 *entry;
@@ -2317,7 +2283,7 @@ extern "C" void Model_ShowLeftEarring(u8 *arg0, s32 arg1) {
             ((Obj163314Item *)(arg0 + 0x13D0))->SetVisible(0);
         } else {
             entry = Look_GetLeftEarringPiece(arg0 + 0x44);
-            ModelNode_SetModel(arg0 + 0x13D0, *(s32 *)(entry + 0xC));
+            ModelNode_SetModel(arg0 + 0x13D0, (void *)(*(s32 *)(entry + 0xC)));
             ((Obj163314Item *)(arg0 + 0x13D0))->SetVisible(1);
             ModelStates_Apply(*(u8 **)(arg0 + 0x40) + 0x1964, arg0 + 0x13D0, *(s32 *)(entry + 0x10));
         }
@@ -2325,12 +2291,6 @@ extern "C" void Model_ShowLeftEarring(u8 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 void Node3D_SetPosition(void *, void *);
-void Look_SetGlasses(void *, s32);
-u8 *Look_GetGlassesPiece(void *);
-void Look_SetRightEarring(void *, s32);
-u8 *Look_GetRightEarringPiece(void *);
-void Look_SetLeftEarring(void *, s32);
-u8 *Look_GetLeftEarringPiece(void *);
 /* Puts a character in a place of the field or the scene. */
 void Model_SetPosition(u8 *arg0, void *place) {
     Node3D_SetPosition(arg0 + 0x3E0, place);
@@ -2544,10 +2504,6 @@ public:
 };
 #define SHADOW(at) ((ShadowItem *)(p + (at)))
 extern "C" {
-void Screen_DetachNode(void *);
-void Screen_AttachNode(void *, void *);
-s32 FileData_LoadModel(s32, s32);
-void Shadow_SetModel(void *, void *);
 void *ModelSet_GetShadowLayer(void *);
 extern f32 lbl_1_data_25F70[];
 }
@@ -2566,7 +2522,7 @@ extern "C" void Model_SetShadowMode(u8 *p, s32 mode) {
     case 1: {
         u8 *owner = *(u8 **)(p + 0x40);
         Screen_AttachNode(p + 0x14F0, ModelSet_GetShadowLayer(owner));
-        ModelNode_SetModel(p + 0x14F0, FileData_LoadModel(0x6A1, 0x40000038));
+        ModelNode_SetModel(p + 0x14F0, (void *)FileData_LoadModel(0x6A1, 0x40000038));
         ModelStates_Apply(owner + 0x1964, p + 0x14F0, 5);
         Node_SetAlpha(p + 0x14F0, lbl_1_data_25F70[0]);
         SHADOW(0x14F0)->show(p[0x3AC]);
@@ -2693,9 +2649,6 @@ void Model_SetCapLetterVisible(void *arg0, s32 arg1) {
 extern "C" void *ModelSet_GetBodyLayer(void *);
 extern "C" void *ModelSet_GetHairLayer(void *);
 extern "C" void *ModelSet_GetMiiFaceLayer(void *);
-extern "C" void BodyModel_Init(void *, void *, s32, s32, void *);
-extern "C" void PieceModel_Init(void *, void *, s32, s32, s32, void *);
-extern "C" s32 MiiFaceModel_Init(void *, void *, s32);
 extern "C" void PieceSlot_SetPicture(void *, s32, u32);
 extern "C" void PieceSlot_SetPalette(void *, s32, u32);
 extern "C" void ModelNode_SetShaderMode(void *, s32);
@@ -2742,19 +2695,19 @@ extern "C" void Model_BuildPieces(u8 *self)
         PieceModel_Init(self + 0xAD0, ModelSet_GetBodyLayer(owner), *(s32 *)(entry + 0xC), 6, *(s32 *)(owner + 0x1984), self + 0x44);
         ((Obj1630C4Item *)(self + 0xAD0))->SetVisible(0);
     }
-    entry = Look_GetRightEarGuardPiece(self + 0x44);
+    entry = (u8 *)Look_GetRightEarGuardPiece(self + 0x44);
     if (entry) {
         owner = *(u8 **)(self + 0x40);
         PieceModel_Init(self + 0xBF0, ModelSet_GetBodyLayer(owner), *(s32 *)(entry + 0xC), 7, *(s32 *)(owner + 0x1984), self + 0x44);
         ((Obj1630C4Item *)(self + 0xBF0))->SetVisible(0);
     }
-    entry = Look_GetLeftEarGuardPiece(self + 0x44);
+    entry = (u8 *)Look_GetLeftEarGuardPiece(self + 0x44);
     if (entry) {
         owner = *(u8 **)(self + 0x40);
         PieceModel_Init(self + 0xD10, ModelSet_GetBodyLayer(owner), *(s32 *)(entry + 0xC), 8, *(s32 *)(owner + 0x1984), self + 0x44);
         ((Obj1630C4Item *)(self + 0xD10))->SetVisible(0);
     }
-    entry = Look_GetChestPiece(self + 0x44);
+    entry = (u8 *)Look_GetChestPiece(self + 0x44);
     if (entry) {
         owner = *(u8 **)(self + 0x40);
         PieceModel_Init(self + 0xE30, ModelSet_GetBodyLayer(owner), *(s32 *)(entry + 0xC), 9, *(s32 *)(owner + 0x1984), self + 0x44);
@@ -2766,7 +2719,7 @@ extern "C" void Model_BuildPieces(u8 *self)
         PieceModel_Init(self + 0x1070, ModelSet_GetHairLayer(owner), *(s32 *)(entry + 0xC), 11, *(s32 *)(owner + 0x1984), self + 0x44);
         ((Obj1630C4Item *)(self + 0x1070))->SetVisible(0);
     }
-    entry = Look_GetHairPiece(self + 0x44);
+    entry = (u8 *)Look_GetHairPiece(self + 0x44);
     if (entry) {
         owner = *(u8 **)(self + 0x40);
         PieceModel_Init(self + 0xF50, ModelSet_GetHairLayer(owner), *(s32 *)(entry + 0xC), 10, *(s32 *)(owner + 0x1984), self + 0x44);
@@ -2796,7 +2749,7 @@ extern "C" void Model_BuildPieces(u8 *self)
     if (*(s32 *)(self + 0x50) != 6) {
         Look_SetHeadgear(self + 0x44, 6);
         entry = Look_GetHeadgearPiece(self + 0x44);
-        ModelNode_SetModel(self + 0x550, *(s32 *)(entry + 0xC));
+        ModelNode_SetModel(self + 0x550, (void *)(*(s32 *)(entry + 0xC)));
         ((Obj1630C4Item *)(self + 0x550))->SetVisible(1);
         ModelStates_Apply(*(u8 **)(self + 0x40) + 0x1964, self + 0x550, *(s32 *)(entry + 0x10));
         fn_1_16EBD8(self + 0x44);
@@ -3029,19 +2982,13 @@ public:
     virtual void drop();
 };
 extern "C" {
-DrawStyle *AdditiveShader_Create(void);
-DrawStyle *DefaultRender_Get(void);
-void *FileData_LoadTexture(s32, s32);
-void *FileData_LoadPalette(s32, s32);
-void AdditiveShader_SetTexture(DrawStyle *, void *);
-void AdditiveShader_SetPalette(DrawStyle *, void *);
-s32 AdditiveShader_SetModel(void *, void *);
-void *ModelNode_GetModel(void *);
+void AdditiveShader_SetTexture(void *, void *);
+void AdditiveShader_SetPalette(void *, void *);
 void ModelNode_SetShader(void *, void *);
 }
 /* The style that draws a piece twice, the second time with a reflection. */
 static inline DrawStyle *shinyStyle(void) {
-    DrawStyle *style = AdditiveShader_Create();
+    DrawStyle *style = (DrawStyle *)AdditiveShader_Create();
     if (!style) {
         return 0;
     }
@@ -3053,14 +3000,14 @@ static inline DrawStyle *shinyStyle(void) {
 }
 static inline void makeShiny(u8 *item) {
     DrawStyle *style = shinyStyle();
-    AdditiveShader_SetModel(style, ModelNode_GetModel(item));
+    AdditiveShader_SetModel(style, (void *)ModelNode_GetModel(item));
     ModelNode_SetShader(item, style);
     if (style) {
         style->drop();
     }
 }
 #define MAKE_PLAIN(item) \
-    DrawStyle *plain = DefaultRender_Get(); \
+    DrawStyle *plain = (DrawStyle *)DefaultRender_Get(); \
     ModelNode_SetShader(item, plain); \
     if (plain) { \
         plain->drop(); \

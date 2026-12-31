@@ -12,6 +12,10 @@
 #include "game/season/season_dates.h"
 #include "game/sound/commentary.h"
 #include "game/ui/glyph_text.h"
+#include "game/life/life_choice_list.h"
+#include "game/life/life_item.h"
+#include "game/life/life_items_menu.h"
+#include "game/match/hud/milestone_panel.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -97,16 +101,9 @@ s32 *Life_GetFamilyMember(s32);
 void Life_AddMoney(s32);
 void Life_SetHousePayment(s32);
 void Life_SetHouseMonthsLeft(u16);
-void *Life_GetHouse(void);
-u32 LifeHouse_GetPrice(s32);
-u32 LifeHouse_GetResale(s32);
-u32 LifeHouse_GetRent(s32);
-u32 LifeHouse_GetDeposit(s32);
-s32 LifeHouse_IsRental(s32);
-u32 LifeHouse_CalcPayment(u32);
-u32 LifeHouse_CalcFirstPayment(u32);
+s32 Life_GetHouse(void);
 void *Season_GetCalendar(void);
-void *Schedule_GetGame(s32, s32);
+s32 Schedule_GetGame(s32, s32);
 s32 Schedule_GetGameTeam(void *, s32);
 void Life_SetDebutDay(u16);
 void LifeGrowth_RaisePitchLimit(void);
@@ -177,11 +174,13 @@ void LifeStats_SetSeason(s32 idx, Blk4B9C50 *arg1) {
 #pragma optimization_level reset
 
 /* Gives the pitching numbers of one season against one club. */
-Pair8 *LifeStats_GetVersusClub(s32 arg0, s32 arg1) {
+Pair8 *LifeStats_GetVersusClub(s32 arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     return &((Pair8 *)(gLifeStats + arg0 * 0x1ac + 0xa0))[arg1];
 }
 
-void LifeStats_SetVersusClub(s32 arg0, s32 arg1, s32 *__restrict arg2) {
+void LifeStats_SetVersusClub(s32 arg0, void *arg1_, s32 *__restrict arg2) {
+    s32 arg1 = (s32)arg1_;
     s32 *__restrict d = (s32 *)(gLifeStats + arg0 * 0x1ac + 0xa0) + arg1 * 2;
     d[0] = arg2[0];
     d[1] = arg2[1];
@@ -343,9 +342,8 @@ void *Life_GetYearRecord(s32);
 void *PlayerTable_GetById(u16);
 u8 *Life_GetRetirementData(void);
 u8 LifeRetirement_GetAge(u8 *arg0);
-void Player_GetSeasonStats(u16);
 void Life_GetSeasonStats(void) {
-    Player_GetSeasonStats(Life_GetPlayerId());
+    Player_GetSeasonStats((u16)Life_GetPlayerId());
 }
 
 #pragma dont_inline on
@@ -443,7 +441,7 @@ s32 Life_IsPlayerInMajors(void) {
 }
 
 s32 Roster_IsPlayerInMinors(u16);
-s32 Team_GetDivision(s32);
+s32 Team_GetDivision(void *);
 /* Tells if the MLB Life player is in the minors. */
 s32 Life_IsPlayerInMinors(void) {
     if (lbl_1_bss_1DCC4[0] != 0) {
@@ -469,13 +467,13 @@ s32 Life_GetPlayerDivision(void) {
     if (lbl_1_bss_1DCC4[0] != 0) {
         return 3;
     }
-    return Team_GetDivision(Life_GetPlayerTeam());
+    return Team_GetDivision((void *)Life_GetPlayerTeam());
 }
 
 u8 LifeRetirement_GetYearsWithTeam(u8 *arg0);
 u8 Contract_GetYearsWithTeam(u16);
 u16 *Life_GetHomeItem(s32);
-u16 *Life_GetEquippedItem(s32);
+void *Life_GetEquippedItem(s32);
 /* Tells how many years the MLB Life player has been with his team. */
 u8 Life_GetYearsWithTeam(void) {
     if (lbl_1_bss_1DCC4[0] != 0) {
@@ -507,7 +505,7 @@ s32 Life_HasItem(s32 arg0, s32 arg1, s32 arg2) {
     }
     if (arg2 != 0) {
         for (i = 0; i < 9; i++) {
-            s32 v = *Life_GetEquippedItem(i);
+            s32 v = *(u16 *)Life_GetEquippedItem(i);
             if (v == arg0) {
                 found = 1;
                 break;
@@ -657,7 +655,7 @@ s32 Life_IsDebutDay(void) {
 
 /* Tells whether the bat bought in MLB Life can break. */
 s32 LifeEquipment_CanBatBreak(void) {
-    return *Life_GetEquippedItem(0) != 0x4a;
+    return *(u16 *)Life_GetEquippedItem(0) != 0x4a;
 }
 
 /* Takes one use from the bat when it breaks in the match; the best bat never wears out. */
@@ -880,8 +878,7 @@ s32 Life_SetNicknameOnce(s32 arg0) {
 }
 
 extern s32 Season_IsSpringTraining(void *);
-extern void *Life_GetHouse(void);
-extern s32 LifeHouse_GetEnergyBonus(void *);
+extern s32 Life_GetHouse(void);
 extern u8 Life_GetGarlicDays(void);
 extern u8 Life_GetRecoveryDays(void);
 /* Works out how much energy the MLB Life player recovers each day, by age, house and medicines. */
@@ -904,7 +901,7 @@ u8 Life_CalcDailyEnergy(void) {
         ret = 10;
     }
     if (Life_IsAtHome() != 0) {
-        ret = ret + LifeHouse_GetEnergyBonus(Life_GetHouse());
+        ret = ret + LifeHouse_GetEnergyBonus((void *)Life_GetHouse());
     }
     if (Life_GetGarlicDays() != 0) {
         ret += 2;
@@ -1286,7 +1283,6 @@ void *Life_GetGrowthLimits(void);
 void LifeGrowthLimits_SetHighest(u8 *arg0, s32 arg1, u8 arg2);
 void LifeGrowthLimits_SetPitchTotal(u8 *arg0, s32 arg1);
 void LifeItemEntry_Create(void *arg0);
-s32 LifeItem_WearsOut(s32 arg0);
 s32 Life_StoreItem(Unk4BBF44 *arg0);
 typedef struct { Pair8 e[5]; } SlotTable4BBFA4;
 extern const SlotTable4BBFA4 lbl_1_rodata_2E1F0;
@@ -1324,7 +1320,7 @@ void Life_GiveItem(s32 arg0) {
     Unk4BBF44 s;
     LifeItemEntry_Create(&s);
     s.a = arg0;
-    if (LifeItem_WearsOut(arg0) != 0) {
+    if (LifeItem_WearsOut((void *)arg0) != 0) {
         s.c = 0xF;
     } else {
         s.c = 1;
@@ -1332,10 +1328,7 @@ void Life_GiveItem(s32 arg0) {
     Life_StoreItem(&s);
 }
 
-s32 LifeItem_CanEquip(s32);
-s32 LifeItem_GetFlags(s32);
 void Life_SetEquippedItem(s32, Unk4BBF44 *);
-u32 LifeHouse_GetStorageSize(void *);
 s32 Life_AddHomeItem(void *);
 #pragma opt_optimizecontrolflow off
 /* Puts an article on the player if its place is free, or keeps it at home: 0 worn, 1 at home, 2 no room. */
@@ -1345,11 +1338,11 @@ s32 Life_StoreItem(Unk4BBF44 *arg0) {
     s32 j;
     u8 max;
 
-    if (LifeItem_CanEquip(id) != 0) {
+    if (LifeItem_CanEquip((void *)id) != 0) {
         SlotTable4BBFA4 table = lbl_1_rodata_2E1F0;
 
         for (i = 0; i < 5; i++) {
-            if ((table.e[i].b & LifeItem_GetFlags(id)) && *Life_GetEquippedItem(table.e[i].a) == 0) {
+            if ((table.e[i].b & LifeItem_GetFlags((void *)id)) && *(u16 *)Life_GetEquippedItem(table.e[i].a) == 0) {
                 Life_SetEquippedItem(table.e[i].a, arg0);
                 Life_UpdateLookGear();
                 return 0;
@@ -1357,14 +1350,14 @@ s32 Life_StoreItem(Unk4BBF44 *arg0) {
         }
         if (id < 0x41 || id > 0x50) {
             for (j = 5; j <= 8; j++) {
-                if (*Life_GetEquippedItem(j) == 0) {
+                if (*(u16 *)Life_GetEquippedItem(j) == 0) {
                     Life_SetEquippedItem(j, arg0);
                     return 0;
                 }
             }
         }
     }
-    max = LifeHouse_GetStorageSize(Life_GetHouse());
+    max = LifeHouse_GetStorageSize((void *)Life_GetHouse());
     if (Life_CountHomeItems() < max && Life_AddHomeItem(arg0) != 0) {
         return 1;
     }
@@ -1376,7 +1369,7 @@ s32 Life_RemoveItem(s32 arg0) {
     s32 i;
     s32 n;
     for (i = 0; i < 9; i++) {
-        s32 v = *Life_GetEquippedItem(i);
+        s32 v = *(u16 *)Life_GetEquippedItem(i);
         if (v == arg0) {
             Life_ClearEquippedItem(i);
             return 1;
@@ -1420,14 +1413,14 @@ void Life_ThrowWornItems(void) {
     s32 i;
     u16 *p;
     for (i = 0; i < 9; i++) {
-        p = Life_GetEquippedItem(i);
-        if (LifeItem_WearsOut(*p) != 0 && ((u8 *)p)[3] == 0) {
+        p = (u16 *)Life_GetEquippedItem(i);
+        if (LifeItem_WearsOut((void *)*p) != 0 && ((u8 *)p)[3] == 0) {
             Life_ClearEquippedItem(i);
         }
     }
     for (i = 0; i < 0x50; i++) {
         p = Life_GetHomeItem(i);
-        if (LifeItem_WearsOut(*p) != 0 && ((u8 *)p)[3] == 0) {
+        if (LifeItem_WearsOut((void *)*p) != 0 && ((u8 *)p)[3] == 0) {
             Life_RemoveHomeItem(i);
             i--;
         }
@@ -1529,7 +1522,7 @@ void Life_FindDebutDay(void) {
     for (i = 1; i <= 0x1f; i++) {
         id = Season_CalcDayOfYear(Season_GetCalendar(), 9, i);
         for (j = 0; j < 0x10; j++) {
-            s32 v = Schedule_GetGameTeam(Schedule_GetGame(id, j), 0);
+            s32 v = Schedule_GetGameTeam((void *)Schedule_GetGame(id, j), 0);
             if (v == Life_GetPlayerTeam()) {
                 Life_SetDebutDay(id);
                 return;
@@ -1546,10 +1539,10 @@ extern void PackedPlayer_SetAccessory1(void *, u8);
 /* Makes the player look like what he wears: bat, glove and wristbands. */
 void Life_UpdateLookGear(void) {
     void *p = Life_GetPlayerRecord();
-    u16 *a = Life_GetEquippedItem(1);
-    u16 *b = Life_GetEquippedItem(0);
-    u16 *c = Life_GetEquippedItem(3);
-    u16 *d = Life_GetEquippedItem(4);
+    u16 *a = (u16 *)Life_GetEquippedItem(1);
+    u16 *b = (u16 *)Life_GetEquippedItem(0);
+    u16 *c = (u16 *)Life_GetEquippedItem(3);
+    u16 *d = (u16 *)Life_GetEquippedItem(4);
     PackedPlayer_SetGloveColor(p, 0);
     PackedPlayer_SetBatType(p, 0);
     PackedPlayer_SetAccessory2(p, 0);

@@ -18,6 +18,8 @@
 #include "game/stadium/stadium.h"
 #include "game/match/field/play_scene.h"
 #include "game/model/model_set.h"
+#include "game/match/match_load.h"
+#include "game/sound/commentary_task.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -225,7 +227,7 @@ static inline u16 find52A394(u32 *pid, L52A394 **pl) {
 void *RecordScene_Open(void *arg0, void *arg1) {
     extern void *gRecordScene[];
     extern void *lbl_1_data_145524[];
-    extern void FieldScene_Create(void *, void *);
+    extern void *FieldScene_Create(void *, s32);
     extern void RecordedCamera_Create(void *, void *);
     void *p;
     if (gRecordScene[0] != 0) {
@@ -233,7 +235,7 @@ void *RecordScene_Open(void *arg0, void *arg1) {
     }
     p = Memory_New(0x1AF0);
     if (p != 0) {
-        FieldScene_Create(p, arg1);
+        FieldScene_Create(p, (s32)arg1);
         ((u32 *)p)[0] = (u32)((u8 *)lbl_1_data_145524);
         RecordedCamera_Create((char *)p + 0x1A10, ((u8 *)lbl_1_data_145524));
         ((s32 *)p)[0x1ADC / 4] = 0;
@@ -336,14 +338,12 @@ static inline void setPoint_52A8C0(V4_52A8C0 *v, f32 x, f32 y, f32 z) {
     v->w = 1.0f;
 }
 extern "C" {
-void *MatchLoad_Get(void);
-s32 MatchLoad_GetCrew(void *);
 void FieldScene_Build(void *);
 s32 FieldScene_CreateNodes(void *, s32);
 void Stadium_SetHighView(void *, s32);
 void Ballpark_SetFieldView(void *, s32);
 s32 ModelSet_Init(void *, void *, void *);
-void RecordedCamera_Load(void *, s32, u32);
+void RecordedCamera_Load(void *, s32, s32);
 void *FieldScene_GetSpot(s32);
 void *Ballpark_GetFieldingDugout(void *);
 void *Ballpark_GetBattingDugout(void *);
@@ -354,14 +354,12 @@ void BenchPlayers_Build(void *, u32, void *, s32, s32);
 void *SceneMan_Create(void *);
 s32 SceneMan_CreateModel(void *, void *, s32);
 void SceneMan_Dress(void *, s32, u32, u32);
-s32 SceneMan_SetupMember(void *, s32, s32, s32);
+s32 SceneMan_SetupMember(void *, s32, void *, s32);
 void SceneMan_SetVisible(void *, s32);
 void SceneMan_SetPosition(void *, void *, s32);
 void SceneMan_StartMotion(void *, s32, s32, f32);
 void SceneMan_StartClip(void *, s32, s32, s32);
 void SceneMan_FacePlace(void *, void *);
-void CommentaryTask_CallRecord(s32);
-s32 CommentaryTask_Get(void);
 }
 #pragma ppc_iro_level 1
 #pragma opt_optimizecontrolflow off
@@ -387,7 +385,7 @@ extern "C" void RecordScene_Build(S_52A8C0 *self) {
     V2_52A8C0 tmp;
     f32 ang;
 
-    a = MatchLoad_GetCrew(MatchLoad_Get());
+    a = (s32)MatchLoad_GetCrew((void *)MatchLoad_Get());
     FieldScene_Build(self);
     FieldScene_CreateNodes(self, 1);
     Stadium_SetHighView(Ballpark_GetStadium(), 0);
@@ -511,7 +509,7 @@ extern "C" void RecordScene_Build(S_52A8C0 *self) {
                 SceneMan_StartClip(self->o[n], 0xbfc, 0x40000024, 0);
                 if (self->st != 5 && GAME_52A8C0->cheer != 0) Model_SetSide(self->o[n]->x18, 1);
             } else {
-                if (SceneMan_SetupMember(self->o[n], n, a, 0) == 0) SceneMan_SetVisible(self->o[n], 0);
+                if (SceneMan_SetupMember(self->o[n], n, (void *)a, 0) == 0) SceneMan_SetVisible(self->o[n], 0);
                 e0 = *(V4_52A8C0 *)FieldScene_GetSpot(n);
                 setPoint_52A8C0(&v3, e0.x, 0.0f, e0.y);
                 SceneMan_SetPosition(self->o[n], &v3, 1);
@@ -524,7 +522,7 @@ extern "C" void RecordScene_Build(S_52A8C0 *self) {
     self->x1adc = RecordMessage_New(self->x50);
     RecordMessage_Write(self->x1adc);
     Sound_PlayEffect(Engine_GetSound(), 0x20b9);
-    if (CommentaryTask_Get()) CommentaryTask_CallRecord(CommentaryTask_Get());
+    if ((s32)CommentaryTask_Get()) CommentaryTask_CallRecord((void *)CommentaryTask_Get());
 }
 #pragma cplusplus reset
 #pragma opt_optimizecontrolflow reset

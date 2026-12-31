@@ -3,6 +3,7 @@
 #include "pair.h"
 #include "engine/gfx/random.h"
 #include "game/life/life_zone_chart.h"
+#include "game/life/life_player.h"
 
 #pragma cplusplus on
 struct Obj38DEEC {
@@ -799,7 +800,6 @@ static const E4015D4 t1_4015D4[10] = { { 54, 50 }, { 53, 50 }, { 56, 70 }, { 29,
 static const E4015D4 t2_4015D4[6] = { { 50, 40 }, { 49, 50 }, { 32, 60 }, { 29, 70 }, { 56, 70 }, { 57, 90 } };
 static const E4015D4 t3_4015D4[9] = { { 40, 20 }, { 35, 30 }, { 34, 50 }, { 39, 50 }, { 26, 70 }, { 24, 70 }, { 28, 70 }, { 23, 70 }, { 33, 70 } };
 static const E4015D4 t4_4015D4[4] = { { 38, 50 }, { 37, 60 }, { 36, 70 }, { 25, 70 } };
-extern u32 Life_GetPlayerRecord(void);
 extern s32 PackedPlayer_GetRoleAptitude(u32, s32);
 
 static inline s32 Min_4015D4(s32 a, s32 b) { return a <= b ? a : b; }
@@ -813,7 +813,7 @@ void fn_1_4015D4(u32 a, u32 b, u32 *out1, u32 *out2) {
     if ((u32)Random_GetBelow(100) < p) {
         const E4015D4 *tbl = 0;
         s32 n = 0;
-        u32 x = Life_GetPlayerRecord();
+        u32 x = (u32)Life_GetPlayerRecord();
 
         if (Life_IsPitcher()) {
             if ((u8)PackedPlayer_GetRoleAptitude(x, 0)) {

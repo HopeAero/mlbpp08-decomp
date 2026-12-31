@@ -10,6 +10,8 @@
 #include "game/season/menu/season_team_picker.h"
 #include "game/season/player_generator.h"
 #include "game/season/ui/talk_panel.h"
+#include "engine/system/task.h"
+#include "game/season/all_star_data.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -50,7 +52,6 @@ struct Obj5DAE4C {
 };
 typedef void (Obj5DAE4C::*Obj5DAE4CFn)();
 #pragma cplusplus reset
-int AllStar_GetHostLeague(s32);
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
 
@@ -66,7 +67,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern void Task_Start(void *, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -785,7 +785,7 @@ void *AllStarVotesPanel_New(void *arg0, void *arg1, void *arg2) {
         p = AllStarVotesPanel_Create(p, arg1, arg2);
     }
     if (p != 0) {
-        Task_Start(p, (s32)arg0, -1);
+        Task_Start(p, (void *)arg0, -1);
     }
     return p;
 }
@@ -883,7 +883,7 @@ void AllStarVotesPanel_Build(u8 *self_) {
         NumberText_SetColor(NumberTextHolder_Access(&self->digits[i]), 3);
     }
     count = 0;
-    kind = AllStar_GetHostLeague(Season_GetYearIndex());
+    kind = AllStar_GetHostLeague((void *)Season_GetYearIndex());
     for (i = 0; i < 8; i++) {
         if (i == 7) {
             continue;

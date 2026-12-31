@@ -27,12 +27,12 @@
 #include "game/season/menu/season_player_search_menu.h"
 #include "game/season/ui/search_filter_view.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/looks_editor.h"
 #pragma cplusplus on
 extern "C" void Screen_Update();
 #pragma cplusplus reset
 #pragma cplusplus on
 class V557C4CA { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
-extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 #pragma cplusplus reset
 extern void CursorFrame_SetStill(void *, s32);
@@ -81,14 +81,13 @@ struct Obj55BE7C {
 };
 void *SearchSession_Get(void);
 extern void GlyphText_GetString(void);
-extern void *PageArrows_GetIndex(void *);
+extern s32 PageArrows_GetIndex(void *);
 extern s32 ListCursor_GetIndex(void *);
-extern s32 PlayerSearch_GetGroupStart(void *);
+extern s32 PlayerSearch_GetGroupStart(s32);
 extern void SearchSession_Reset(void);
 extern void SeasonPlayerSearchMenu_LoadFilterCriteria(void *, void *);
 extern s32 ScrollListBase_GetIndex(void);
 s32 SearchSession_GetResultsScene(void *);
-void Screen_SetState(void *, int);
 void SeasonPlayerSearchMenu_SaveFilterCriteria(void *, void *);
 void *memcpy(void *, const void *, unsigned long);
 
@@ -290,7 +289,6 @@ typedef struct { f32 x, y, z, w; } Point556 __attribute__((aligned(16)));
 
 #pragma cplusplus on
 extern "C" {
-void *Screen_GetLayer(void *, s32);
 void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 }
 #pragma dont_inline on
@@ -665,7 +663,7 @@ extern "C" void SeasonPlayerSearchMenu_StartFilterChoiceSlide(void *arg0) {
     ((VObj55AE30 *)ScrollListBase_GetLayerNode(*(void **)((u8 *)arg0 + SeasonPlayerSearchMenu_GetSelectedFilterIndex((u8 *)arg0) * 4 + 0x2dec), 0))->vf10(1);
 }
 
-extern "C" void ScrollListBase_SetSoundEnabled(void *, s32);
+extern "C" void ScrollListBase_SetSoundEnabled(u8 *, u8);
 /* Finishes opening the list of values and prepares it for input. */
 extern "C" void SeasonPlayerSearchMenu_FinishFilterChoiceSlide(u8 *arg0) {
     s32 idx = SeasonPlayerSearchMenu_GetSelectedFilterIndex(arg0);
@@ -674,9 +672,9 @@ extern "C" void SeasonPlayerSearchMenu_FinishFilterChoiceSlide(u8 *arg0) {
     if (SlideGroup_IsOver(Screen_GetTransitions(arg0))) {
         if (*(u8 *)(arg0 + 0x2d5c) != 0) {
             slot = (void **)(arg0 + 0x2dec) + idx;
-            ScrollListBase_SetSoundEnabled(*slot, 0);
+            ScrollListBase_SetSoundEnabled((u8 *)*slot, 0);
             ScrollList_ResetToTop(*slot, 1);
-            ScrollListBase_SetSoundEnabled(*slot, 1);
+            ScrollListBase_SetSoundEnabled((u8 *)*slot, 1);
             ((VObj55AE30 *)ScrollListBase_GetLayerNode(*slot, 0))->vf10(0);
             CursorFrame_SetStill(*(void **)(arg0 + 0x2e5c), 0);
             *(u8 *)(arg0 + 0x2d5c) = 0;
@@ -833,10 +831,10 @@ void fn_1_55BD60(void *arg0) {
 /* Finds the filter highlighted in the active group. */
 s32 SeasonPlayerSearchMenu_GetSelectedFilterIndex(u8 *self) {
     s32 n;
-    void *p = PageArrows_GetIndex(*(void **)(self + 0x2D60));
+    void *p = (void *)PageArrows_GetIndex(*(void **)(self + 0x2D60));
     s32 r;
     n = ListCursor_GetIndex(self + 0x2C14);
-    r = PlayerSearch_GetGroupStart(p);
+    r = PlayerSearch_GetGroupStart((s32)p);
     return r + n;
 }
 
@@ -954,7 +952,6 @@ __declspec(section ".rodata") static Tyt140_55C128 it140_55C128 = { {0x40000208,
 /* Creates the filter controls and search prompts. */
 void ArrangeSearchMenu_BuildSearchControls(void *arg0) {
     S_55C128 *self = (S_55C128 *)arg0;
-    void *Screen_GetLayer(void *, s32);
     void *Picture_AddFromFile(void *, s32, s32, s32);
     void Window_AddText(void *, s32, s32, s32, s32);
     void ScrollList_SetCursorStill(void *, s32);
@@ -983,7 +980,7 @@ void ArrangeSearchMenu_BuildSearchControls(void *arg0) {
     s32 i;
 
     SeasonPlayerSearchMenu_LoadFilterCriteria(SearchSession_Get(), self->pr);
-    self->x2d60 = TabPanel_New(Screen_GetLayer(self, 9), 4, 0);
+    self->x2d60 = TabPanel_New((void *)Screen_GetLayer(self, 9), 4, 0);
     Pane_SetRoot(self->x2d60, 0);
     TabPanel_SetTabPictures(self->x2d60, 0xafc, t104.a, 0xf);
     TabPanel_SetTabPictures(self->x2d60, 0xafc, t8c.a, 0xf);
@@ -998,7 +995,7 @@ void ArrangeSearchMenu_BuildSearchControls(void *arg0) {
         Window_AddText(self->x2d64[i], 0xafc, t40.a[i], 0, 0);
     }
     for (i = 0; i < 3; i++) {
-        self->x2d74[i] = Picture_AddFromFile(Screen_GetLayer(self, 0xc), 0xafc, lbl_1_data_147CE0[i], 0);
+        self->x2d74[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xc), 0xafc, lbl_1_data_147CE0[i], 0);
     }
     for (i = 0; i < 27; i++) {
         s32 flag = 0;
@@ -1013,9 +1010,9 @@ void ArrangeSearchMenu_BuildSearchControls(void *arg0) {
         SearchFilterView_SetBlocked(self->x2d80[i], flag);
         if (T_55C128[i] != 2) {
             if (T_55C128[i] == 1) {
-                self->x2dec[i] = PlayerSearchRangeList_New(self, Screen_GetLayer(self, 0xc), i);
+                self->x2dec[i] = PlayerSearchRangeList_New(self, (void *)Screen_GetLayer(self, 0xc), i);
             } else if (T_55C128[i] == 0) {
-                self->x2dec[i] = PlayerSearchChoiceList_New(self, Screen_GetLayer(self, 0xc), i);
+                self->x2dec[i] = PlayerSearchChoiceList_New(self, (void *)Screen_GetLayer(self, 0xc), i);
             }
             b10_55C128(ScrollListBase_GetLayerNode(self->x2dec[i], 0), 0);
             ScrollList_SetCursorStill(self->x2dec[i], 1);
@@ -1023,9 +1020,9 @@ void ArrangeSearchMenu_BuildSearchControls(void *arg0) {
             b28_55C128(self->x2dec[i], &v);
         }
     }
-    self->x2e5c = CursorFrame_New(Screen_GetLayer(self, 9), 0);
+    self->x2e5c = CursorFrame_New((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(self->x2e5c, 0);
-    self->x2e58 = MessageWindow_New(Screen_GetLayer(self, 0xd), 1, 5);
+    self->x2e58 = MessageWindow_New((void *)Screen_GetLayer(self, 0xd), 1, 5);
     Pane_SetRoot(self->x2e58, 0);
 }
 
@@ -1067,15 +1064,6 @@ extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
 s32 lbl_1_data_147CD0[2] = { 0x40002C48, 0 };
 s32 lbl_1_data_147CD8[2] = { 0x40000200, 0x40000204 };
 s32 lbl_1_data_147CE0[4] = { 0x40002cb4, 0x40002cfc, 0x40002d44, 0 };

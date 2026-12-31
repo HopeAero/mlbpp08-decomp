@@ -31,6 +31,8 @@
 #include "game/match/hud/replay_wipe.h"
 #include "game/menu/main_menu.h"
 #include "game/save/save_port.h"
+#include "engine/system/engine.h"
+#include "game/match/hud/pitching_practice_panel.h"
 
 typedef struct {
     void *pad[2];
@@ -194,11 +196,9 @@ extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
 extern void Camera_SetEye(void *, void *);
 extern void Camera_SetTarget(void *, f32 *);
 extern unsigned int Node_IsVisible(void *);
-extern void TexQuad_Show(void *, s32);
 typedef struct __attribute__((aligned(16))) {
     f32 r, g, b, a;
 } D3B24_Color;
-extern D3B24_Color *Math_SetFourFloats(D3B24_Color *, f32, f32, f32, f32);
 typedef struct {
     u8 pad0[0x6C8];
     u32 flags;
@@ -236,7 +236,6 @@ extern void *TexQuad_New(void *, void *, void *, s32, D3B24_Color *, D3B24_Color
 extern void TexQuad_SetSize(void *, f32, f32);
 extern void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
 extern u32 lbl_1_data_14AA0[39];
-extern void TexQuad_SetMode(void *, s32);
 extern void Screen_SetQuadAlpha(void *, f32);
 extern void Node3D_SetY(void *, f32);
 extern void TexQuad_SetIgnoreParent(void *, s32);
@@ -344,7 +343,6 @@ void TravelMap_SetCamera(void *, f32, f32);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsDeletePressed(s32);
-extern void *Engine_GetSound(void);
 extern s32 ListCursor_MoveUp(void *);
 extern s32 ListCursor_MoveDown(void *);
 void TravelMap_PickNextTrip(DayMap *);
@@ -745,7 +743,6 @@ s32 TravelMap_IsMarkShown(DayMap *p) {
     return Quad_GetScaleX(p->placeMark) >= 1.0f;
 }
 
-s32 Engine_GetPad(void);
 void **PadManager_GetMergedPad(s32, s32);
 #pragma cplusplus on
 class D2754_Obj {
@@ -758,7 +755,7 @@ public:
 };
 /* Reads a button of the controller and does nothing with it. */
 extern "C" s32 TravelMap_ReadTestButton(void *arg0) {
-    D2754_Obj *object = (D2754_Obj *)PadManager_GetMergedPad(Engine_GetPad(), 0);
+    D2754_Obj *object = (D2754_Obj *)PadManager_GetMergedPad((s32)Engine_GetPad(), 0);
     object->vf18(6);
     return 1;
 }
@@ -1213,10 +1210,10 @@ extern "C" void TravelMap_Build(DayMap *sp) {
         tex = FileData_LoadTexture(0x7C6, 0x4014A9A0);
         pal = FileData_LoadPalette(0x7C6, 0x4014A9C4);
         for (i = 0; i < 63; i++) {
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             sp->tiles[i] = TexQuad_New(p + 0x140, tex, pal, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(sp->tiles[i], 256.0f, 256.0f);
@@ -1233,10 +1230,10 @@ extern "C" void TravelMap_Build(DayMap *sp) {
         pal2 = FileData_LoadPalette(0x7C6, 0x4018EE20);
         {
             D3B24_Color d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             self->background = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(self->background, 1024.0f, 1024.0f);
@@ -1250,10 +1247,10 @@ extern "C" void TravelMap_Build(DayMap *sp) {
         pal2 = FileData_LoadPalette(0x7C6, 0x40193080);
         {
             D3B24_Color d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             self->overlay = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(self->overlay, 256.0f, 256.0f);
@@ -1269,10 +1266,10 @@ extern "C" void TravelMap_Build(DayMap *sp) {
         pal2 = FileData_LoadPalette(0x7C6, 0x40149060);
         for (i = 0; i < 39; i++) {
             D3B24_Color d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             sp->dot[i] = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(sp->dot[i], 20.0f, 20.0f);
@@ -1311,10 +1308,10 @@ extern "C" void TravelMap_Build(DayMap *sp) {
         pal2 = FileData_LoadPalette(0x7C6, 0x40149720);
         for (i = 0; i < 50; i++) {
             D3B24_Color d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             sp->link[i] = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(sp->link[i], 16.0f, 16.0f);
@@ -1328,10 +1325,10 @@ extern "C" void TravelMap_Build(DayMap *sp) {
         pal2 = FileData_LoadPalette(0x7C6, 0x40149280);
         {
             D3B24_Color d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             self->unkAC0 = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(self->unkAC0, 32.0f, 32.0f);
@@ -1345,10 +1342,10 @@ extern "C" void TravelMap_Build(DayMap *sp) {
         pal2 = FileData_LoadPalette(0x7C6, 0x401494A0);
         {
             D3B24_Color d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             self->toDot = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(self->toDot, 32.0f, 32.0f);
@@ -1362,10 +1359,10 @@ extern "C" void TravelMap_Build(DayMap *sp) {
         pal2 = FileData_LoadPalette(0x7C6, 0x4014A980);
         for (i = 0; i < 5; i++) {
             D3B24_Color d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             sp->rings[i] = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(sp->rings[i], 32.0f, 32.0f);
@@ -1379,10 +1376,10 @@ extern "C" void TravelMap_Build(DayMap *sp) {
         pal2 = FileData_LoadPalette(0x7C6, 0x401972E0);
         {
             D3B24_Color d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             self->placeMark = TexQuad_New(p + 0x140, tex2, pal2, 0x22,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(self->placeMark, 100.0f, 100.0f);
@@ -1400,10 +1397,10 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             D3B24_Color d, c, b, a;
             tex2 = FileData_LoadTexture(0x7C6, ((const u32 *)lbl_1_data_14AA0)[i]);
             pal2 = FileData_LoadPalette(0x7C6, 0x401BB7E0);
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             sp->name[i] = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(sp->name[i], 256.0f, 32.0f);
@@ -1428,10 +1425,10 @@ extern "C" void TravelMap_Build(DayMap *sp) {
         pal2 = FileData_LoadPalette(0x7C6, 0x4019B540);
         {
             D3B24_Color d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             self->plane = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(self->plane, 100.0f, 100.0f);
@@ -1448,10 +1445,10 @@ extern "C" void TravelMap_Build(DayMap *sp) {
         pal2 = FileData_LoadPalette(0x7C6, 0x401BFA40);
         for (i = 0; i < 18; i++) {
             D3B24_Color d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             sp->clouds[i] = TexQuad_New(p + 0x140, tex2, pal2, 0x12,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetSize(sp->clouds[i], 256.0f, 256.0f);
@@ -1470,10 +1467,10 @@ extern "C" void TravelMap_Build(DayMap *sp) {
         pal2 = FileData_LoadPalette(0x7C6, 0x401C3CA0);
         {
             D3B24_Color d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             self->panel = TexQuad_New(p + 0xB20, tex2, pal2, 0x11,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetIgnoreParent(self->panel, 0);
@@ -1484,10 +1481,10 @@ extern "C" void TravelMap_Build(DayMap *sp) {
 
         for (i = 0; i < 3; i++) {
             D3B24_Color d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(D3B24_Color *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(D3B24_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(D3B24_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(D3B24_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             sp->digits[i] = TexQuad_New(p + 0xB20, tex2, pal2, 0x11,
                 &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetIgnoreParent(sp->digits[i], 0);
@@ -2283,8 +2280,7 @@ void ScreenBase_UpdateDone(void) {
 }
 
 void ScreenBase_UpdateSheet(void *arg0) {
-    extern void Task_Update(s32);
-    Task_Update(*(s32 *)((u8 *)arg0 + 0x3C));
+    Task_Update((void *)(*(s32 *)((u8 *)arg0 + 0x3C)));
 }
 
 #pragma cplusplus on
@@ -2296,8 +2292,7 @@ extern "C" void Screen_EndSheet(D67CC_Obj *arg0) {
 }
 #pragma cplusplus reset
 void ScreenBase_UpdateHelpOverlay(void *arg0) {
-    extern void Task_Update(s32);
-    Task_Update(*(s32 *)((u8 *)arg0 + 0x40));
+    Task_Update((void *)(*(s32 *)((u8 *)arg0 + 0x40)));
 }
 
 void ScreenBase_UpdateExtraState(void) {

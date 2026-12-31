@@ -20,6 +20,12 @@
 #include "game/life/life_player_box.h"
 #include "game/life/life_talk_day.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/life/life_career_card.h"
+#include "game/life/life_condition_gauge.h"
+#include "game/life/life_practice_panel.h"
+#include "game/life/life_start_days.h"
+#include "game/season/season_dates.h"
+#include "game/ui/label_and_slides.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -59,7 +65,6 @@ struct VObj3474C {
     virtual s32 vf10(s32);
 };
 extern "C" VObj3474C *Season_GetMode(void);
-extern "C" Obj2C44 *Picture_AddEmpty(void *);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
 #pragma cplusplus reset
@@ -77,7 +82,7 @@ void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void LifeAlbumMenu_SetState(void *, s32);
 M2C_UNK LifeAlbumMenu_BuildParts(void *);
-void *Screen_GetLayer(void *, s32);
+s32 Screen_GetLayer(void *, s32);
 
 struct Rod29D90Ent { s32 unk0; s32 unk4; s32 unk8; };
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
@@ -153,7 +158,7 @@ extern "C" {
 /* constant of LifeRealPlayerMenu_UpdateTeamSlide, which uses the same pool before this function */
 
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
+extern "C" s32 Screen_GetLayer(void *, s32);
 #pragma fp_contract off
 #pragma fp_contract on
 #pragma cplusplus reset
@@ -192,15 +197,12 @@ struct VObj415F60 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
     virtual void vf20(); virtual void vf24(); virtual s32 vf28();
 };
-extern "C" void *LifePracticePanel_New(void *, void *);
 extern "C" u8 Life_GetEnergy(void);
 extern "C" u8 Life_GetFatigue(void);
 extern "C" s32 Life_GetShownCondition(void);
 extern "C" u8 Life_GetConditionTrend(void);
 extern "C" s32 Life_GetMoney(void);
-extern "C" u8 Roster_IsPlayerInMajors(u16);
-extern "C" s32 Season_GetYear(void *);
-extern "C" s32 Season_GetDayOfMonth(void *);
+extern "C" s32 Roster_IsPlayerInMajors(void *);
 extern "C" s32 Season_GetMonth(void *);
 extern "C" s32 Season_GetWeekday(void *);
 /* Builds the screen of the practice: status bar, list of drills and the player's card. */
@@ -209,7 +211,7 @@ extern "C" void LifePracticeMenu_BuildStep(u8 *self) {
     if (fn_1_DA32C(Scene_GetManager()) == 0) {
         Scene_ShowBackground(Scene_GetManager());
     }
-    LifePlayerBoxHolder_Set(self + 0x2B9C, LifePlayerBox_New(Screen_GetLayer(self, 0xC), self));
+    LifePlayerBoxHolder_Set(self + 0x2B9C, LifePlayerBox_New((void *)Screen_GetLayer(self, 0xC), self));
     ((VObj415024 *)LifePlayerBoxHolder_Get(self + 0x2B9C))->vf10(1);
     Info415F60 info = {0};
     info.a = PlayerTable_GetById(Life_GetPlayerId());
@@ -217,18 +219,18 @@ extern "C" void LifePracticeMenu_BuildStep(u8 *self) {
     info.c = ((s32 (*)(u16))Season_GetTeamOfPlayer)(Life_GetPlayerId());
     info.d = Life_GetShownCondition();
     info.e = Life_GetConditionTrend();
-    info.f = Roster_IsPlayerInMajors(Life_GetPlayerId());
+    info.f = Roster_IsPlayerInMajors((void *)Life_GetPlayerId());
     info.g = Life_GetEnergy();
     info.h = Life_GetFatigue();
     info.i = Life_GetMoney();
-    info.j = Season_GetYear(Season_GetCalendar());
+    info.j = (s32)Season_GetYear(Season_GetCalendar());
     info.k = Season_GetMonth(Season_GetCalendar());
     info.l = Season_GetDayOfMonth(Season_GetCalendar());
     info.m = Season_GetWeekday(Season_GetCalendar());
     LifePlayerBox_SetValues(LifePlayerBoxHolder_Get(self + 0x2B9C), &info);
-    LifePracticeListHolder_Set((VObjDel44E4D4 **)(self + 0x2B98), (VObjDel44E4D4 *)LifePracticeList_New(Screen_GetLayer(self, 0xB), self));
+    LifePracticeListHolder_Set((VObjDel44E4D4 **)(self + 0x2B98), (VObjDel44E4D4 *)LifePracticeList_New((void *)Screen_GetLayer(self, 0xB), self));
     ((VObj415024 *)LifePracticeListHolder_Get(self + 0x2B98))->vf10(1);
-    LifePracticePanelHolder_Set(self + 0x2BA0, LifePracticePanel_New(Screen_GetLayer(self, 0xB), self));
+    LifePracticePanelHolder_Set(self + 0x2BA0, LifePracticePanel_New((void *)Screen_GetLayer(self, 0xB), self));
     ((VObj415024 *)LifePracticeMenu_GetPlayerPanel(self + 0x2BA0))->vf10(1);
     pos = Layout_GetPlace(0x10B8, 0x400000CC);
     Pane_SetPosXY(LifePracticeMenu_GetPlayerPanel(self + 0x2BA0), pos[0], pos[1]);
@@ -249,14 +251,9 @@ s32 Season_GetTeamOfPlayer(u16 arg0) {
 #pragma cplusplus on
 extern "C" void *LifePracticeMenu_GetPlayerPanel(void *arg0);
 extern "C" void *LifePracticeListHolder_Get(void *arg0);
-extern "C" void LifePracticePanel_ShowAbilities(void *, s32);
-extern "C" void LifePracticePanel_SetConditionTravel(void *, s32);
 extern "C" void *LifeTalk_PracticeWithTeam(s32);
 extern "C" void LifePractice_RunDrill(s32, s32, s32);
-extern "C" s32 LifePlan_IsSplit(void *);
-extern "C" s32 Life_PlanToday(void *);
-extern "C" s32 PlayerTable_IsPitcher(u16);
-extern "C" s32 Season_IsCampTime(void *);
+extern "C" s32 PlayerTable_IsPitcher(void *);
 /* Moves through the drills of MLB Life and starts the chosen one. */
 extern "C" void LifePracticeMenu_Update(u8 *self) {
     Screen_Update(self);
@@ -285,14 +282,14 @@ extern "C" void LifePracticeMenu_Update(u8 *self) {
         }
     }
     LifePracticeList_PlaceCursor(LifePracticeListHolder_Get(self + 0x2B98));
-    if (PlayerTable_IsPitcher(Life_GetPlayerId())) {
+    if (PlayerTable_IsPitcher((void *)Life_GetPlayerId())) {
         if (LifePracticeList_GetDrill(LifePracticeListHolder_Get(self + 0x2B98)) >= 9 && LifePracticeList_GetDrill(LifePracticeListHolder_Get(self + 0x2B98)) <= 0x20) {
-            LifePracticePanel_ShowAbilities(LifePracticeMenu_GetPlayerPanel(self + 0x2BA0), 2);
+            LifePracticePanel_ShowAbilities((u8 *)LifePracticeMenu_GetPlayerPanel(self + 0x2BA0), 2);
         } else {
-            LifePracticePanel_ShowAbilities(LifePracticeMenu_GetPlayerPanel(self + 0x2BA0), 0);
+            LifePracticePanel_ShowAbilities((u8 *)LifePracticeMenu_GetPlayerPanel(self + 0x2BA0), 0);
         }
     } else {
-        LifePracticePanel_ShowAbilities(LifePracticeMenu_GetPlayerPanel(self + 0x2BA0), 1);
+        LifePracticePanel_ShowAbilities((u8 *)LifePracticeMenu_GetPlayerPanel(self + 0x2BA0), 1);
     }
     if (LifePracticeList_GetDrill(LifePracticeListHolder_Get(self + 0x2B98)) == 0x21) {
         LifePracticePanel_SetConditionTravel(LifePracticeMenu_GetPlayerPanel(self + 0x2BA0), 1);
@@ -586,9 +583,7 @@ extern "C" u8 LifeAlbumLoader_IsDone(u8 *p);
 class Obj2C44;
 #pragma dont_inline on
 extern "C" {
-s32 LifePastFile_GetCareer(void *, s32);
 void CursorFrame_SetStill(void *, s32);
-void LifeCareerCard_ShowCareer(void *, s32, s32, s32);
 Obj2C44 *LifeCareerCardHolder_Get(void *);
 void LifeAlbumMenu_SetState(void *, s32);
 }
@@ -600,18 +595,18 @@ extern "C" void LifeAlbumMenu_WaitLoad(u8 *self) {
         p = (u8 *)LifePastFile_Get();
         if (((s32 (*)(s32))LifeAlbumLoader_HasSucceeded)((s32)(p))) {
             if (((s32 (*)(s32))LifeAlbumLoader_HasCareers)((s32)(p))) {
-                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C58), 0, LifePastFile_GetCareer(p, 0), 0);
-                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C5C), 1, LifePastFile_GetCareer(p, 1), 0);
-                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C60), 2, LifePastFile_GetCareer(p, 2), 0);
+                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C58), 0, (u8 *)((s32)LifePastFile_GetCareer(p, 0)), 0);
+                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C5C), 1, (u8 *)((s32)LifePastFile_GetCareer(p, 1)), 0);
+                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C60), 2, (u8 *)((s32)LifePastFile_GetCareer(p, 2)), 0);
             } else {
                 LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C58), 0, 0, 0);
                 LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C5C), 1, 0, 0);
                 LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C60), 2, 0, 0);
             }
         } else if (((s32 (*)(s32))fn_1_416E00)((s32)(p))) {
-            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C58), 0, LifePastFile_GetCareer(p, 0), 1);
-            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C5C), 1, LifePastFile_GetCareer(p, 1), 1);
-            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C60), 2, LifePastFile_GetCareer(p, 2), 1);
+            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C58), 0, (u8 *)((s32)LifePastFile_GetCareer(p, 0)), 1);
+            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C5C), 1, (u8 *)((s32)LifePastFile_GetCareer(p, 1)), 1);
+            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C60), 2, (u8 *)((s32)LifePastFile_GetCareer(p, 2)), 1);
         } else if (!((s32 (*)(s32))fn_1_416E0C)((s32)(p))) {
             LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C58), 0, 0, 0);
             LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C5C), 1, 0, 0);
@@ -649,11 +644,9 @@ u8 fn_1_416E0C(u8 *p) {
 extern "C" u8 LifeAlbumLoader_MustReload(u8 *p);
 extern "C" void LifeCareers_ClearAll(void);
 extern "C" Obj2C44 *LifeCareerCardHolder_Get(void *slot);
-extern "C" void LifeCareerCard_ShowCareer(void *, s32, s32, s32);
 extern "C" void LifeAlbumMenu_SetState(void *, s32);
 extern "C" s32 ListCursor_MoveUp(void *);
 extern "C" s32 ListCursor_MoveDown(void *);
-extern "C" s32 LifeCareerCard_HasCareer(void *);
 extern "C" void *LifeData_Get(void);
 extern "C" void LifeData_UseCurrentPlayer(void);
 extern "C" void LifeAlbumMenu_PlaceCursor(u8 *arg0);
@@ -739,14 +732,13 @@ M2C_UNK LifeAlbumMenu_BuildParts(void *arg0) {
 /* Adds the title of the screen of finished careers. */
 extern "C" void LifeAlbumMenu_BuildTitle(void *self) {
     u8 *arg0 = (u8 *)self;
-    Obj2C44 *obj = Picture_AddEmpty(Screen_GetLayer(arg0, 0xC));
+    Obj2C44 *obj = (Obj2C44 *)Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
     *(Obj2C44 **)(arg0 + 0x2C48) = obj;
     Picture_Load(obj, lbl_1_data_134618[0], lbl_1_data_134650[0]);
     (*(Obj2C44 **)(arg0 + 0x2C48))->vf10(1);
 }
 
 #pragma cplusplus on
-extern "C" void *LifeCareerCard_New(void *, u32);
 extern "C" void LifeCareerCardHolder_Set(void *, void *);
 extern "C" Obj2C44 *LifeCareerCardHolder_Get(void *);
 extern "C" void LifeData_UsePastPlayer(void *, u8);
@@ -756,7 +748,7 @@ extern "C" void LifeAlbumMenu_BuildCards(void *arg0) {
     for (i = 0; i < 3; i++) {
         LifeData_UsePastPlayer(LifeData_Get(), (u8)i);
         LifeData_GetPastPlayer(LifeData_Get(), (u8)i);
-        LifeCareerCardHolder_Set((u8 *)arg0 + 0x2C58 + i * 4, LifeCareerCard_New(Screen_GetLayer(arg0, 8), i));
+        LifeCareerCardHolder_Set((u8 *)arg0 + 0x2C58 + i * 4, LifeCareerCard_New((void *)Screen_GetLayer(arg0, 8), (void *)i));
         Pane_SetPos(LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C58 + i * 4), (u8 *)arg0 + 0x2BA0 + i * 0x10);
         LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C58 + i * 4)->vf10(1);
         LifeData_Get();
@@ -771,7 +763,7 @@ extern "C" void LifeAlbumMenu_BuildCards(void *arg0) {
 /* Adds the cursor of the finished careers. */
 extern "C" void LifeAlbumMenu_BuildCursor(void *self) {
     u8 *arg0 = (u8 *)self;
-    Obj2C44 *obj = (Obj2C44 *)CursorFrame_New(Screen_GetLayer(arg0, 0xD), 0);
+    Obj2C44 *obj = (Obj2C44 *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
     *(Obj2C44 **)(arg0 + 0x2C44) = obj;
     Pane_SetRoot(obj, 0);
     Pane_SetPos(*(void **)(arg0 + 0x2C44), arg0 + 0x2BA0);

@@ -17,6 +17,7 @@
 #include "game/success/training_cards.h"
 #include "game/ui/label_and_slides.h"
 #include "engine/2d/picture_group.h"
+#include "game/roster/player_code.h"
 void *SuccessTalk_Get(void);
 extern void SuccessFaces_Show(void *, s32, s32, s32, s32, s32);
 extern u8 lbl_1_bss_BA58[];
@@ -1898,7 +1899,6 @@ void SuccessFaces_ClearEntry(u8 *arg0, u8 *arg1) {
     *(u16 *)(arg1 + 0x12) = 0;
 }
 
-extern u16 *Text_GetShortenedName(u16 *);
 
 #pragma opt_strength_reduction off
 /* Keeps the player's name to use it in the dialogue. */
@@ -1914,7 +1914,7 @@ void SuccessStage_KeepPlayerName(void *arg0) {
         s32 cnt;
         s32 i;
         if (lbl_1_rodata_14CEE == (lbl_1_rodata_14CEE & *src)) {
-            src = Text_GetShortenedName(src);
+            src = (u16 *)Text_GetShortenedName(src);
             max = 20;
         }
         cnt = 0;

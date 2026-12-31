@@ -16,6 +16,11 @@
 #include "game/season/ui/weekly_award_row.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/page_scroll_list.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/season/season_dates.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/team_news.h"
+#include "game/season/ui/season_animated_picture.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 const s32 sNeed3BFB8[6] = { 1, 1, 1, 2, 5, 10 };
 static const s32 sBonus3BFD0[6] = { 3, 1, 0, -1, -3, 0 };
@@ -80,10 +85,6 @@ extern "C" Unk596670Obj *Season_GetMode(void);
 extern "C" Unk5975BCObj *PlayerFilter_Get(void);
 #pragma cplusplus reset
 
-extern s32 Season_GetCalendar(void);
-extern s32 Season_IsPostseason(s32);
-extern s32 Season_IsMonth(s32, s32);
-extern s32 Season_GetDayOfMonth(s32);
 extern s32 Postseason_IsQualified(void *);
 
 
@@ -271,13 +272,12 @@ extern "C" s32 MajorsPicker_CallUp(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32
 
 extern s32 fn_1_873A4(void *);
 extern s32 PlayerRanking_GetPlayer(void *, s32);
-extern s32 fn_1_591B18(s32);
-s32 fn_1_59161C(s32);
+extern s32 fn_1_591B18(void *);
 s32 MajorsPicker_DeservesCallUp(void *, s32);
 typedef struct Obj596278 { u8 pad0[0x1ADC]; u8 list[0x10]; } Obj596278;
 extern s32 MajorsPicker_HasStayedEnough(void *, u32);
 extern s32 MajorsPicker_DeservesSendDown(void *, s32);
-extern s32 Roster_IsPlayerInMajors(u16);
+extern s32 Roster_IsPlayerInMajors(void *);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 s32 MajorsPicker_ListCallUps(Obj596278 *arg0, s32 arg1, u32 arg2, s32 arg3) {
@@ -291,12 +291,12 @@ s32 MajorsPicker_ListCallUps(Obj596278 *arg0, s32 arg1, u32 arg2, s32 arg3) {
         } else {
             if (MajorsPicker_IsImportant(arg0, id)) continue;
         }
-        if (fn_1_59161C(id)) {
+        if (fn_1_59161C((void *)id)) {
             if (arg3) {
                 if (MajorsPicker_DeservesCallUp(arg0, id)) {
                     List_AddPlayerId(arg0->list, &id);
                 }
-            } else if (fn_1_591B18(id)) {
+            } else if (fn_1_591B18((void *)id)) {
                 List_AddPlayerId(arg0->list, &id);
             }
         }
@@ -354,9 +354,9 @@ void MajorsPicker_ListSendDowns(Obj596278 *arg0, s32 arg1, u32 arg2, s32 arg3) {
         } else {
             if (MajorsPicker_IsImportant(arg0, id)) continue;
         }
-        if (Roster_IsPlayerInMajors(id)) {
+        if (Roster_IsPlayerInMajors((void *)id)) {
             if (*(u8 *)((u8 *)arg0 + 0x1B80) == 0 || MajorsPicker_HasStayedEnough(arg0, id)) {
-                if (Roster_IsPlayerInMajors(id) && arg3) {
+                if (Roster_IsPlayerInMajors((void *)id) && arg3) {
                     if (MajorsPicker_DeservesSendDown(arg0, id)) {
                         List_AddPlayerId(arg0->list, &id);
                     }
@@ -375,7 +375,7 @@ void MajorsPicker_ListSendDowns(Obj596278 *arg0, s32 arg1, u32 arg2, s32 arg3) {
 
 typedef struct It580 { void *node; void *list; } It580;
 extern void IdList_Begin(It580 *, void *);
-extern u16 *IdListIter_Get(It580 *);
+extern void *IdListIter_Get(void *);
 extern void IdListIter_Next(void *);
 extern void IdList_End(void *, void *);
 extern s32 IdListIter_NotEqual(It580 *, It580 *);
@@ -397,7 +397,7 @@ extern "C" s32 MajorsPicker_MoveListed(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s
     }
     IdList_Begin(&it, arg0 + 0x1ADC);
     for (i = 0; (IdList_End(&end, arg0 + 0x1ADC), IdListIter_NotEqual(&it, &end)) && i < arg2; i++) {
-        u16 *p = IdListIter_Get(&it);
+        u16 *p = (u16 *)IdListIter_Get(&it);
         Season_GetMode()->vf38(*p, arg1, arg4);
         IdListIter_Next(&it);
     }
@@ -405,12 +405,11 @@ extern "C" s32 MajorsPicker_MoveListed(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s
 }
 #pragma use_lmw_stmw reset
 
-extern "C" s32 fn_1_59161C(s32);
 extern "C" s32 MajorsPicker_DeservesCallUp(void *, s32);
 extern "C" s32 MajorsPicker_MakeRoomFor(void *, s32);
 #pragma dont_inline on
 extern "C" void MajorsPicker_TryCallUp(void *arg0, s32 arg1) {
-    if (fn_1_59161C(arg1) && MajorsPicker_IsImportant(arg0, arg1) && MajorsPicker_DeservesCallUp(arg0, arg1)) {
+    if (fn_1_59161C((void *)arg1) && MajorsPicker_IsImportant(arg0, arg1) && MajorsPicker_DeservesCallUp(arg0, arg1)) {
         if (MajorsPicker_IsMajorsFull(arg0)) {
             if (MajorsPicker_MakeRoomFor(arg0, arg1)) {
                 Season_GetMode()->vf38(arg1, 1, 1);
@@ -623,7 +622,7 @@ extern "C" s32 MajorsPicker_CallUpSubstitute(void *self, s32 x) {
             res = 1;
         }
     } else {
-        if (MajorsPicker_CallUp(self, kind == 7, 1, 1, !fn_1_591B18(x))) {
+        if (MajorsPicker_CallUp(self, kind == 7, 1, 1, !fn_1_591B18((void *)x))) {
             res = 1;
         }
     }
@@ -654,13 +653,13 @@ extern "C" s32 MajorsPicker_FindFielderToCallUp(void *self, s32 x, s32 flag) {
         if (n) {
             for (i = 0; i < n; i++) {
                 id = ((s32 (*)(void *, u32))PlayerSearch_GetResultId)(self, i);
-                if (fn_1_59161C((u16)id)) {
+                if (fn_1_59161C((void *)((u16)id))) {
                     if (flag) {
                         if (((s32 (*)(void *, s32))MajorsPicker_DeservesCallUp)(self, (u16)id)) {
                             u8 a[0x14];
                             ((void (*)(void *, void *))PlayerScoreList_Add)(list, ((void *(*)(void *, s32, s32))PlayerScoreEntry_Init)(a, (u16)id, 0));
                         }
-                    } else if (fn_1_591B18((u16)id)) {
+                    } else if (fn_1_591B18((void *)((u16)id))) {
                         u8 b[0x14];
                         ((void (*)(void *, void *))PlayerScoreList_Add)(list, ((void *(*)(void *, s32, s32))PlayerScoreEntry_Init)(b, (u16)id, 0));
                     }
@@ -714,13 +713,13 @@ extern "C" s32 MajorsPicker_FindPitcherToCallUp(void *self, s32 x, s32 flag) {
     if (n) {
             for (i = 0; i < n; i++) {
                 id = ((s32 (*)(void *, u32))PlayerSearch_GetResultId)(self, i);
-                if (fn_1_59161C((u16)id)) {
+                if (fn_1_59161C((void *)((u16)id))) {
                     if (flag) {
                         if (((s32 (*)(void *, s32))MajorsPicker_DeservesCallUp)(self, (u16)id)) {
                             u8 a[0x14];
                             ((void (*)(void *, void *))PlayerScoreList_Add)(list, ((void *(*)(void *, s32, s32))PlayerScoreEntry_Init)(a, (u16)id, 0));
                         }
-                    } else if (fn_1_591B18((u16)id)) {
+                    } else if (fn_1_591B18((void *)((u16)id))) {
                         u8 b[0x14];
                         ((void (*)(void *, void *))PlayerScoreList_Add)(list, ((void *(*)(void *, s32, s32))PlayerScoreEntry_Init)(b, (u16)id, 0));
                     }
@@ -841,7 +840,6 @@ extern "C" void MajorsPicker_FillFromTeam(void *arg0, void *arg1, void *arg2) {
 extern s32 MajorsPicker_IsDecisiveTime(void);
 extern s32 Player_GetCondition(s32);
 extern s32 Player_IsFitToPlay(s32);
-extern s32 fn_1_571A68(s32);
 extern s32 Player_GetEnergyBonus(s32);
 extern s32 gCallUpConditionBonus[6];
 extern s32 gCallUpNeed[18];
@@ -854,7 +852,7 @@ s32 MajorsPicker_DeservesCallUp(void *arg0, s32 arg1) {
     if (((s32 (*)(void *))MajorsPicker_IsDecisiveTime)(arg0) != 0) {
         return MajorsPicker_IsImportant(arg0, arg1);
     }
-    if (fn_1_571A68(arg1) != 0) {
+    if (fn_1_571A68((void *)arg1) != 0) {
         return 1;
     }
     if (Player_IsFitToPlay(arg1) != 0) {
@@ -865,7 +863,6 @@ s32 MajorsPicker_DeservesCallUp(void *arg0, s32 arg1) {
 
 #pragma use_lmw_stmw on
 extern s32 RosterPlan_IsOnlyChoice(void *, s32);
-extern u32 *Player_GetConditionData(s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 s32 MajorsPicker_DeservesSendDown(void *arg0, s32 arg1) {
@@ -877,14 +874,14 @@ s32 MajorsPicker_DeservesSendDown(void *arg0, s32 arg1) {
     obj = RosterPlan_GetShared();
     a = RosterPlan_GetImportance(obj, arg1);
     b = Player_GetCondition(arg1);
-    if (fn_1_571A68(arg1) != 0) {
+    if (fn_1_571A68((void *)arg1) != 0) {
         return 0;
     }
     if (RosterPlan_IsOnlyChoice(obj, arg1) != 0) {
         return 0;
     }
-    if (fn_1_591B18(arg1) != 0) {
-        if (((*Player_GetConditionData(arg1) >> 16) & 0xFF) >= sNeed3BFB8[a]) {
+    if (fn_1_591B18((void *)arg1) != 0) {
+        if (((*(u32 *)Player_GetConditionData((s32)arg1) >> 16) & 0xFF) >= sNeed3BFB8[a]) {
             return 1;
         }
     }
@@ -916,9 +913,6 @@ s32 MajorsPicker_IsMajorsFull(void) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" s32 TeamNews_GetLevelMoveCount(s32);
-extern "C" u8 *TeamNews_GetLevelMove(s32, s32);
-extern "C" s32 Season_GetDateOf(s32, s32, s32);
 extern "C" s32 Season_GetToday(void);
 extern "C" s32 MajorsPicker_HasStayedEnough(void *arg0, u32 arg1) {
     void *list = Season_GetMode()->vf24(arg1);
@@ -926,10 +920,10 @@ extern "C" s32 MajorsPicker_HasStayedEnough(void *arg0, u32 arg1) {
     u32 i;
     if (n != 0) {
         for (i = 0; i < n; i++) {
-            u8 *e = TeamNews_GetLevelMove((s32)list, i);
+            u8 *e = (u8 *)TeamNews_GetLevelMove((s32)list, i);
             if (*(u16 *)(e + 0x1E) == arg1 && e[0x23] == 0) {
                 if (PlayerFilter_Get()->vf0C()) {
-                    return Season_GetToday() >= Season_GetDateOf(Season_GetCalendar(), e[0x21], e[0x22]) + 5;
+                    return Season_GetToday() >= Season_GetDateOf((void *)Season_GetCalendar(), e[0x21], e[0x22]) + 5;
                 } else {
                     return League_GetDay() >= e[0x22] + 5;
                 }
@@ -1062,10 +1056,10 @@ s32 MajorsPicker_IsDecisiveTime(void) {
     if (Match_IsLeagueMode() != 0) {
         return 0;
     }
-    if (Season_IsPostseason(Season_GetCalendar()) != 0) {
+    if (Season_IsPostseason((void *)Season_GetCalendar()) != 0) {
         return 1;
     }
-    if (Season_IsMonth(Season_GetCalendar(), 9) != 0 && Season_GetDayOfMonth(Season_GetCalendar()) >= 0x14) {
+    if (Season_IsMonth((void *)Season_GetCalendar(), 9) != 0 && Season_GetDayOfMonth((void *)Season_GetCalendar()) >= 0x14) {
         RosterPlan_GetShared();
         if (Postseason_IsQualified(RosterPlan_GetTeam()) != 0) {
             return 1;

@@ -9,6 +9,7 @@
 #include "game/roster/pitch_chart.h"
 #include "game/system/mode_loader.h"
 #include "game/match/menu/batter_stats_panel.h"
+#include "game/roster/player_code.h"
 extern void RecordMessage_AddText(u8 *arg0, u16 *arg1);
 extern void *memset(void *, int, u32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -826,7 +827,6 @@ extern "C" void RecordMessage_Write(u8 *self)
     HelpBox_SetText(*(void **)(self + 0x3C4), self + 0x1C0);
 }
 #pragma opt_lifetimes reset
-extern "C" u16 *Text_GetShortenedName(void *);
 extern "C" const u16 lbl_1_rodata_14CEE;
 typedef struct { u8 pad0[0x1C0]; u16 text[256]; u16 length; } MessageB31A0;
 static inline void addTextB3B98(MessageB31A0 *self, u16 *src)
@@ -862,7 +862,7 @@ extern "C" void RecordMessage_AddPlayerName(void *arg0)
     match = gMatch;
     name = *(u16 **)(match + 0x94);
     if ((mask & name[0]) == lbl_1_rodata_14CEE) {
-        addTextB3B98(self, Text_GetShortenedName(name));
+        addTextB3B98(self, (u16 *)Text_GetShortenedName((u16 *)name));
     } else {
         addNameB3B98(self, name);
     }

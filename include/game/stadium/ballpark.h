@@ -34,6 +34,7 @@ void Ballpark_SetFieldView(void *, s32);
 void Ballpark_ShowHitSign(void *, void *, s32);
 void Ballpark_ChangeWind(void *, s32);
 void Ballpark_SetTimeOfDay(void *, u32, u32, void *);
+void CameraDirector_UseCamera(void *, void *);
 
 #ifdef __cplusplus
 }

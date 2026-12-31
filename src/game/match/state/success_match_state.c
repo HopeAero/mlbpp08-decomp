@@ -20,6 +20,8 @@
 #include "game/sound/commentary_task.h"
 #include "game/success/success_match_review.h"
 #include "game/quick_play/quick_play_screen.h"
+#include "engine/gfx/file_loader.h"
+#include "game/roster/player_code.h"
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
 
@@ -45,7 +47,6 @@ typedef struct SeqSm41D334 {
     s32 mode[3];
 } SeqSm41D334;
 #pragma cplusplus reset
-extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
 #pragma cplusplus on
 struct VObj2F4F00 {
@@ -140,10 +141,8 @@ extern void *fn_1_506554(s32, void *, void *, s32);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
 extern void MatchState_ResetForReturn(void *);
-void *Stadium_Get(void);
 extern void Fade_CoverWith(int, int, int, int);
 extern void SuccessMatchState_SetLevelStep(s32 *, s32, s32);
-s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
@@ -1057,7 +1056,7 @@ void SuccessMatchState_RequestEmblems(u8 *arg0)
 
 /* Waits until those files are loaded in Success. */
 void SuccessMatchState_WaitEmblems(u8 *arg0) {
-    if (FileLoader_AreLoaded(Engine_GetFiles(), (s32)s_fileList) != 0) {
+    if (FileLoader_AreLoaded(Engine_GetFiles(), (void *)s_fileList) != 0) {
         SuccessMatchState_NextStep(arg0 + 0x3AC4);
     }
 }
@@ -1246,10 +1245,9 @@ void SuccessMatchState_WaitPanels(u8 *arg0) {
 
 /* Creates the cut-in pictures (Success). */
 void SuccessMatchState_CreateCutIns(u8 *arg0) {
-    extern s8 *Text_GetLanguage(void);
     extern void CutIn_New(void *, s32);
     extern void SuccessMatchState_NextStep(void *);
-    if (*Text_GetLanguage() == 0) {
+    if (*(s8 *)Text_GetLanguage() == 0) {
         CutIn_New(arg0, 0);
     } else {
         CutIn_New(arg0, 1);

@@ -37,6 +37,10 @@ void RenderState_SetCulling(void *, s32);
 void fn_80019FE8(void *, s32);
 void CaptureTexture_SetSource(void *, s32 *);
 void RenderState_Use(void **);
+void fn_8001A004(void *, s32);
+void CaptureTexture_SetTarget(void *, void *);
+void TextureReplace_SetSource(void *, void *);
+void TextureReplace_SetTarget(void *, void *);
 
 #ifdef __cplusplus
 }

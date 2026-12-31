@@ -19,6 +19,7 @@ void *YesNoWindow_Add(void *, void *, void *, void *, void *);
 s32 Ability_GetLetter(s32, u32);
 void YesNoWindow_Open(void *, s32, s32);
 void MiniMatch_Start(u8);
+void YesNoWindow_SetPicture(void *, void *, s32, s32);
 
 #ifdef __cplusplus
 }

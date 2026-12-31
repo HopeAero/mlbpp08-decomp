@@ -8,6 +8,7 @@
 #include "engine/file/file_data.h"
 #include "game/roster/pitch_chart.h"
 #include "game/ui/label_and_slides.h"
+#include "game/roster/player_code.h"
 #ifdef __cplusplus
 #else
 #endif
@@ -200,7 +201,6 @@ void OptionsRow_Build(void *);
 struct V69FBB8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(u8); };
 extern "C" void OptionsRow_RefreshArtwork(void *);
 extern s32 lbl_1_data_15FD30[26];
-extern "C" u32 Input_GetControllerType(s32);
 extern void *lbl_1_data_15FDB4[];
 extern u8 lbl_1_bss_22B30[16];
 extern const u32 lbl_1_rodata_42240[];

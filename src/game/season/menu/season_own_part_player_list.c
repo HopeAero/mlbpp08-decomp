@@ -7,6 +7,7 @@
 #include "unk8003E330.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/fielder_role_menu.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -71,7 +72,7 @@ typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
 static inline void T163130_copy(T163130Dst *d, T163130Src *s) { d->a = s->a; d->b = s->b; d->c = s->c; }
 typedef struct { s32 unk_0x0; s32 unk_0x4; } Entry3B550;
-extern s32 ScrollListBase_GetIndex(u8 *);
+extern void *ScrollListBase_GetIndex(void *);
 #pragma cplusplus on
 struct VObj6CF604 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -139,7 +140,6 @@ extern int memset();
 
 #pragma dont_inline reset
 
-extern s32 CursorFrame_IsBlinking(s32);
 
 #pragma cplusplus on
 
@@ -393,7 +393,7 @@ static inline void Put6C9D9C(void *q, u32 v) {
 #pragma dont_inline reset
 
 extern s32 PlayerTable_GetById();
-extern int *PlayerRowCellHolder_Access(void *);
+extern s32 PlayerRowCellHolder_Access(s32 *);
 
 #pragma dont_inline on
 
@@ -511,9 +511,9 @@ void fn_1_6CF5FC(void *arg0) {
 }
 
 void SeasonOwnPartPlayerList_UpdatePlayerCard(u8 *arg0) {
-    s32 ScrollListBase_GetIndex(u8 *);
+    void *ScrollListBase_GetIndex(void *);
     u16 v;
-    if (Node_IsVisible(CursorFrameHolder_Access(arg0 + 0x9CC)) == 0 || CursorFrame_IsBlinking((s32)CursorFrameHolder_Access(arg0 + 0x9CC)) == 0) {
+    if (Node_IsVisible(CursorFrameHolder_Access(arg0 + 0x9CC)) == 0 || CursorFrame_IsBlinking((u8 *)((s32)CursorFrameHolder_Access(arg0 + 0x9CC))) == 0) {
         return;
     }
     if (((struct VObj6CF604 *)arg0)->vf3C() != 0) {
@@ -522,15 +522,15 @@ void SeasonOwnPartPlayerList_UpdatePlayerCard(u8 *arg0) {
     if (ScrollList_DidSelectionChange(arg0) == 0) {
         return;
     }
-    v = *(u16 *)(arg0 + ScrollListBase_GetIndex(arg0) * 2 + 0x8C0);
+    v = *(u16 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 2 + 0x8C0);
     if (v != 0) {
         SeasonPlayerCard_ShowById(*(void **)(arg0 + 0x9D0), v);
     }
 }
 
 u16 SeasonOwnPartPlayerList_GetSelectedPlayer(u8 *arg0) {
-    s32 ScrollListBase_GetIndex(u8 *);
-    return *(u16 *)(arg0 + ScrollListBase_GetIndex(arg0) * 2 + 0x8C0);
+    void *ScrollListBase_GetIndex(void *);
+    return *(u16 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 2 + 0x8C0);
 }
 
 void SeasonOwnPartPlayerList_SetCardLocked(u8 *arg0) {
@@ -547,12 +547,12 @@ void SeasonOwnPartPlayerList_SetPlayers(u8 *arg0, u16 *arg1, s32 arg2) {
     for (i = 0; i < n; i++) {
         *(u16 *)(q + 0x8C0) = *src;
         v = PlayerTable_GetById(*(u16 *)(q + 0x8C0));
-        ((struct VObj6CF6E8 *)PlayerRowCellHolder_Access(p))->vf48(v);
+        ((struct VObj6CF6E8 *)PlayerRowCellHolder_Access((s32 *)p))->vf48(v);
         src++;
         q += 2;
         p += 4;
     }
-    SeasonPlayerCard_ShowById(*(void **)(arg0 + 0x9D0), *(u16 *)(arg0 + ScrollListBase_GetIndex(arg0) * 2 + 0x8C0));
+    SeasonPlayerCard_ShowById(*(void **)(arg0 + 0x9D0), *(u16 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 2 + 0x8C0));
     ScrollList_SetCount(arg0, n, 3);
 }
 #pragma cplusplus on
@@ -567,10 +567,9 @@ extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, void *);
 extern "C" void Window_SetImmediateDraw(void *, s32);
 extern "C" void PlayerRowCellHolder_Set(void *, void *);
-extern "C" void *PlayerRowCellHolder_Get(void *);
+extern "C" s32 PlayerRowCellHolder_Get(s32 *);
 extern "C" void ScrollListBase_AddRowNode(void *, void *, s32);
 extern "C" void *SeasonPlayerCard_New(void *, void *, s32, s32, s32);
-extern "C" void *PlayerCard_GetNode(void *);
 extern "C" void CursorFrameHolder_Set(void *, void *);
 extern "C" void *CursorFrameHolder_Get_38AA84(void *);
 extern "C" s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
@@ -601,15 +600,15 @@ extern "C" void SeasonOwnPartPlayerList_Build(S6CF798 *self) {
     for (i = 0; i < 0x2c; i++) {
         SeasonLayout_GetGridCellPosition(&v, 0xbeb, lbl_1_data_162C90, i, 3);
         PlayerRowCellHolder_Set(self->m91c[i], SeasonRosterNameRow_New(ScrollListBase_GetContentNode(self), 1));
-        Pane_SetRoot(PlayerRowCellHolder_Access(self->m91c[i]), 0);
-        Pane_SetPos(PlayerRowCellHolder_Access(self->m91c[i]), &v);
-        ScrollListBase_AddRowNode(self, PlayerRowCellHolder_Get(self->m91c[i]), 0);
+        Pane_SetRoot((s32 *)PlayerRowCellHolder_Access((s32 *)self->m91c[i]), 0);
+        Pane_SetPos((s32 *)PlayerRowCellHolder_Access((s32 *)self->m91c[i]), &v);
+        ScrollListBase_AddRowNode(self, (void *)PlayerRowCellHolder_Get((s32 *)self->m91c[i]), 0);
     }
     self->m9d0 = SeasonPlayerCard_New(self, ScrollListBase_GetBackNode(self), 1, 0, 0);
-    Pane_SetRoot(PlayerCard_GetNode(self->m9d0), 0);
+    Pane_SetRoot((void *)PlayerCard_GetNode(self->m9d0), 0);
     V6CF798 w;
     SeasonLayout_GetPicturePosition(&w, 0xbeb, (void *)lbl_1_data_162C9C);
-    Pane_SetPos(PlayerCard_GetNode(self->m9d0), &w);
+    Pane_SetPos((void *)PlayerCard_GetNode(self->m9d0), &w);
     CursorFrameHolder_Set(self->m9cc, CursorFrame_New(ScrollListBase_GetRootNode(self), 0));
     CursorFrame_SetSizeKind(CursorFrameHolder_Access(self->m9cc), 1);
     Pane_SetRoot(CursorFrameHolder_Access(self->m9cc), 0);

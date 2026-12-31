@@ -15,6 +15,10 @@
 #include "game/ui/page_scroll_list.h"
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/life/life_ability_history_menu.h"
+#include "game/life/life_batting_stats_menu.h"
+#include "game/life/life_condition_gauge.h"
+#include "game/life/life_pitching_stats_menu.h"
+#include "game/screen.h"
 #pragma cplusplus on
 class Unk4CE03C {
 public:
@@ -55,7 +59,6 @@ public:
 };
 extern "C" void fn_1_32EB0(void *);
 extern "C" s32 *LifeStatsSectionList_FindEntry(void *, u32);
-extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
 extern void *Pane_Create(void *);
@@ -98,7 +101,6 @@ extern s32 Pane_SetPosXY(void*);
 extern s32 Pane_SetPos(void*);
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma cplusplus reset
@@ -216,7 +218,7 @@ extern "C" void *Pane_Destroy(void *, s32);
 #pragma cplusplus on
 struct V4C7F20 { virtual s32 vf08(); virtual s32 vf0C(); virtual s32 vf10(u16 id); };
 extern "C" s32 Season_IsInPeriod(void *, s32, s32);
-extern "C" s32 Schedule_HasTeamGame(s32, s32);
+extern "C" s32 Schedule_HasTeamGame(void *, s32);
 extern "C" s32 Season_GetNextDay(void *, s32);
 extern "C" V4C7F20 *fn_1_CD824(void);
 #pragma push
@@ -235,7 +237,7 @@ static inline s32 L4C7F20_CountDays(void) {
             if (Season_IsInPeriod(Season_GetCalendar(), 8, day) == 0) {
                 return -1;
             }
-            if (day >= limit && Schedule_HasTeamGame(day, team) != 0) {
+            if (day >= limit && Schedule_HasTeamGame((void *)day, team) != 0) {
                 return count;
             }
             count++;
@@ -358,7 +360,6 @@ void *LifeStatsList_Create(void *arg0) {
     extern void *lbl_1_data_13F030[];
     extern void *Pane_Create(void *);
     extern void *LifeStatsSectionList_Create(void *);
-    extern void *Vec2_InitZero(void *);
     UpdateTask_Create(arg0);
     M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_13F030);
     Pane_Create((u8 *)arg0 + 0x40);
@@ -443,14 +444,7 @@ struct V4CF040 { f32 v[4]; } __attribute__((aligned(16)));
 struct P4CF040 { s32 x0; s32 x4; };
 struct S4CF040 { u8 pad[0x240]; R4CF040 *x240; R4CF040 *x244; u32 x248; };
 extern "C" void *PageScrollList_New(void *, void *, void *);
-extern "C" void LifeStatsKind_Clear(void *);
-extern "C" s32 LifePitchingStatsMenu_GetReturnScene(void);
-extern "C" s32 LifeBattingStatsMenu_GetReturnScene(void);
 extern "C" s32 LifeStatsList_HasSection(void *, s32);
-extern "C" O4CF040 *LifeStatsTable_New(void *, void *, void *);
-extern "C" u32 LifeStatsTable_GetLineCount(void *);
-extern "C" u32 LifeStatsTable_GetHeight(void *);
-extern "C" void *LifeStatsTable_GetLine(void *, s32, u32);
 extern "C" void PageScrollList_Init(void *, u8, u32, void *);
 extern "C" void ScrollListBase_SetExtraRows(void *, s32);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
@@ -495,7 +489,7 @@ extern "C" void LifeStatsList_Build(void *arg0, s32 arg1) {
     V4CF040 r90;
     u32 n;
     ((void (*)(void *))Math_ClearVec4)(&vA0);
-    Screen_AttachNode((u8 *)arg0 + 0x40, arg1);
+    Screen_AttachNode((u8 *)arg0 + 0x40, (void *)arg1);
     ((void (*)(void *, s32))Pane_SetRoot)((u8 *)arg0 + 0x40, 0);
     for (i = 0; i < 2; i++) {
         (&s->x240)[i] = (R4CF040 *)PageScrollList_New(s, (u8 *)arg0 + 0x40, 0);
@@ -504,9 +498,9 @@ extern "C" void LifeStatsList_Build(void *arg0, s32 arg1) {
     height = 0;
     LifeStatsKind_Clear(&p);
     if (Life_IsPitcher()) {
-        mode = LifePitchingStatsMenu_GetReturnScene();
+        mode = (s32)LifePitchingStatsMenu_GetReturnScene();
     } else {
-        mode = LifeBattingStatsMenu_GetReturnScene();
+        mode = (s32)LifeBattingStatsMenu_GetReturnScene();
     }
     if (Life_IsPitcher()) {
         n = 6;
@@ -517,11 +511,11 @@ extern "C" void LifeStatsList_Build(void *arg0, s32 arg1) {
             p.x4 = total;
             p.x0 = sectionsB_4CF040[k];
             if (LifeStatsList_HasSection(s, p.x0)) {
-                O4CF040 *o = LifeStatsTable_New(s, ScrollListBase_GetLayerNode(s->x240, 3), &p);
+                O4CF040 *o = (O4CF040 *)LifeStatsTable_New(s, ScrollListBase_GetLayerNode(s->x240, 3), &p);
                 o->v1C(0);
                 o->v28(0.0f, (f32)height);
-                total += LifeStatsTable_GetLineCount(o);
-                height += LifeStatsTable_GetHeight(o);
+                total += (u32)LifeStatsTable_GetLineCount(o);
+                height += (u32)LifeStatsTable_GetHeight(o);
                 ((void (*)(void *, void *))LifeStatsSectionList_Add)((u8 *)s + 0x120, &o);
             }
         }
@@ -534,18 +528,18 @@ extern "C" void LifeStatsList_Build(void *arg0, s32 arg1) {
             p.x4 = total;
             p.x0 = sectionsA_4CF040[k2];
             if (LifeStatsList_HasSection(s, p.x0)) {
-                O4CF040 *o = LifeStatsTable_New(s, ScrollListBase_GetLayerNode(s->x240, 3), &p);
+                O4CF040 *o = (O4CF040 *)LifeStatsTable_New(s, ScrollListBase_GetLayerNode(s->x240, 3), &p);
                 o->v1C(0);
                 o->v28(0.0f, (f32)height);
-                total += LifeStatsTable_GetLineCount(o);
-                height += LifeStatsTable_GetHeight(o);
+                total += (u32)LifeStatsTable_GetLineCount(o);
+                height += (u32)LifeStatsTable_GetHeight(o);
                 ((void (*)(void *, void *))LifeStatsSectionList_Add)((u8 *)s + 0x120, &o);
             }
         }
     }
     n = ((u32 (*)(void *))LifeStatsSectionList_GetCount)((u8 *)s + 0x120);
     for (u32 q = 0; q < n; q++) {
-        s->x248 += LifeStatsTable_GetLineCount((void *)*LifeStatsSectionList_GetAt((u8 *)s + 0x120, q));
+        s->x248 += (u32)LifeStatsTable_GetLineCount((void *)*LifeStatsSectionList_GetAt((u8 *)s + 0x120, q));
     }
     {
         u8 base = 0xC - skip_4CF040(n, s->x248);
@@ -556,7 +550,7 @@ extern "C" void LifeStatsList_Build(void *arg0, s32 arg1) {
         y = 0;
         k = 0;
         for (a = 0; a < n; a++) {
-            u32 m = LifeStatsTable_GetLineCount((void *)*LifeStatsSectionList_GetAt((u8 *)s + 0x120, a));
+            u32 m = (u32)LifeStatsTable_GetLineCount((void *)*LifeStatsSectionList_GetAt((u8 *)s + 0x120, a));
             for (j = 0; j < m; j++) {
                 V4CF040 t80, t70, t60, t50;
                 if (s->x248 - 1 - base == k + j) {
@@ -653,11 +647,8 @@ extern "C" void LifeStatsList_CopyPlace(void *__restrict arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-s32 LifePitchingStatsMenu_GetReturnScene(void);
-s32 LifeBattingStatsMenu_GetReturnScene(void);
 s32 Season_GetLastSeasonIndex(void *);
 s32 Life_FindClubIndex(u8);
-void *LifeStats_GetVersusClub(u32, s32);
 s32 fn_1_873A4(void *);
 s32 IdList_Assign(s32 arg0);
 }
@@ -669,14 +660,14 @@ extern "C" s32 LifeStatsList_HasSection(void *self, s32 kind) {
     u32 n;
     IdList_Create(all);
     u32 order[30] = { 2, 3, 5, 1, 4, 7, 8, 10, 6, 9, 11, 13, 12, 14, 18, 17, 15, 19, 16, 20, 23, 25, 22, 21, 24, 26, 27, 29, 28, 30 };
-    if ((Life_IsPitcher() ? LifePitchingStatsMenu_GetReturnScene() : LifeBattingStatsMenu_GetReturnScene()) == 0x14F) {
+    if ((Life_IsPitcher() ? (s32)LifePitchingStatsMenu_GetReturnScene() : (s32)LifeBattingStatsMenu_GetReturnScene()) == 0x14F) {
         n = Season_GetLastSeasonIndex((void *)Season_GetCalendar());
     } else {
         n = LifeRetirement_GetYearIndex(Life_GetRetirementData());
     }
     if (kind == 1 || kind == 2) {
         for (u32 i = 0; i < 30; i++) {
-            any = (any | LifeStatLine_IsPlayed(LifeStats_GetVersusClub(n, Life_FindClubIndex(order[(u8)i])))) != 0;
+            any = (any | LifeStatLine_IsPlayed(LifeStats_GetVersusClub((u32)n, (void *)(Life_FindClubIndex(order[(u8)i]))))) != 0;
         }
     } else if (kind == 7) {
         for (u8 i = 0; i <= n; i++) {

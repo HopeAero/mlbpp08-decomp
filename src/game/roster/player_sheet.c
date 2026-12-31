@@ -21,6 +21,10 @@
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
 #include "game/match/at_bat/broken_bat.h"
+#include "engine/2d/picture.h"
+#include "engine/file/file_data.h"
+#include "engine/file/surf_builder.h"
+#include "game/menu/ability_plate.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -57,10 +61,8 @@ u8 fn_1_ECC4(void *);
 #endif
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *Picture_Destroy(void *, s32);
 s32 Player_IsUsed(u8 *arg0);
 
-void *AbilityPlate_New(void *);
 void fn_1_DB74(u8 *arg0, u8 arg1);
 
 typedef struct UnkD268 {
@@ -74,17 +76,11 @@ typedef struct UnkD268 {
 } UnkD268;
 typedef void (*SetPosFn)(void *, f32, f32);
 
-s32 SurfBuilder_Build(s32 arg0, s32 arg1);
-void Picture_SetData(void* arg0, s32 arg1);
 u8 Player_GetMainPosition(s32 arg0);
 void PositionBadge_SetPosition(void* arg0, u8 arg1);
 extern void* Picture_GetData(void* arg0);
-extern s32 FileData_LoadPalette(s32 arg0, s32 arg1);
 void *StretchFrame_New(void *arg0, s32 arg1);
 void Pane_SetRoot(void *arg0, s32 arg1);
-void *SurfBuilder_Create(s32);
-void Picture_Load(void *, s32, s32);
-void Picture_SetAutoPos(void *, s32);
 #pragma cplusplus on
 struct UnkA2FCCls {
     virtual void vf08(int);
@@ -124,10 +120,8 @@ void NumberText_SetValue(void *, s32, s32, s32);
 
 extern void *LayerGroup_GetLayer(void *, s32);
 
-void SurfBuilder_AddFromFile(void *, s32, s32);
 
 void *PlayerPlate_New(void *, s32);
-s16 *Layout_GetPlace(s32, s32);
 
 void *memset(void *, int, unsigned long);
 void Player_Unpack(void *, void *);
@@ -177,8 +171,6 @@ struct Unk4AE0Cls {
 
 #pragma dont_inline reset
 
-extern void *Picture_Create(void *);
-extern void *Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -384,21 +376,12 @@ typedef struct Screen_6B98 {
 #define showPosition_6B98 ((void (*)(void *, u8))PositionBadge_SetPosition)
 #define setAbility_6B98 ((void (*)(void *, s32, s32, s32, s32))AbilityPlate_Show)
 extern "C" {
-s16 *Layout_GetPlace(s32, s32);
 void Pane_SetX(void *, f32);
 void Pane_SetY(void *, f32);
 void Pane_SetRoot(void *, s32);
-void Picture_SetAutoPos(void *, s32);
-void Picture_Load(void *, s32, s32);
 void Picture_SetPalettes(void *, void *);
-void *SurfBuilder_Create(s32);
-s32 FileData_LoadPalette(s32, s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
 void NumberText_SetAlign(void *, s32);
-void ButtonPicture_SetButton(void *, void *, void *);
+void ButtonPicture_SetButton(void *, s32, s32);
 void *PlayerPlate_New(void *, s32);
 void *Label_Add(void *, s32, u16);
 void NumberText_SetValue(void *, s32, s32, s32);
@@ -630,8 +613,6 @@ static s32 ids1598_6B98[21][2] = {
 static s32 ids1640_6B98[13] = { 0x74, 0x75, 0x76, 0x77, 0x78, 0x79, 0x7A, 0x7B, 0, 0, 0, 0, 0 };
 static s32 ids1678_6B98[10] = { 0x6A, 0x6B, 0x6C, 0x6D, 0x6E, 0x6F, 0x70, 0x71, 0x72, 0x73 };
 extern "C" {
-void *Picture_Create(void *);
-void *Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void Player_SetRecordTeam(void *, u8);
 void Player_SetMainPosition(void *, s32);
@@ -1680,9 +1661,9 @@ extern "C" void PlayerSheet_BuildBatting(Screen_6B98 *self, void *parent) {
         Pane_SetRoot(&self->zones[i], 0);
         Picture_Load(&self->zones[i], LAYOUT_6B98, zoneItems_6B98[i]);
     }
-    self->zoneColorItems[0] = FileData_LoadPalette(LAYOUT_6B98, 0x40097300);
-    self->zoneColorItems[1] = FileData_LoadPalette(LAYOUT_6B98, 0x400970E0);
-    self->zoneColorItems[2] = FileData_LoadPalette(LAYOUT_6B98, 0x4002BBA0);
+    self->zoneColorItems[0] = (s32)FileData_LoadPalette(LAYOUT_6B98, 0x40097300);
+    self->zoneColorItems[1] = (s32)FileData_LoadPalette(LAYOUT_6B98, 0x400970E0);
+    self->zoneColorItems[2] = (s32)FileData_LoadPalette(LAYOUT_6B98, 0x4002BBA0);
     s32 *items = self->zoneColorItems;
     for (i = 0; i < 3; i++) {
         self->zoneColors[i].count = 1;
@@ -1699,8 +1680,6 @@ extern "C" void PlayerSheet_BuildBatting(Screen_6B98 *self, void *parent) {
 #pragma use_lmw_stmw on
 /* Builds the fifteen empty frames of the abilities of the first pitching page. */
 void PlayerSheet_BuildPitchingFrames(void *arg0, void *arg1) {
-    extern s16 *Layout_GetPlace(s32, s32);
-    extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
     u8 *self = (u8 *)arg0;
     s32 i;
     s32 x;
@@ -1720,15 +1699,13 @@ void PlayerSheet_BuildPitchingFrames(void *arg0, void *arg1) {
     }
     ((void (*)(void *, s32))Screen_AttachNode)(self + 0x3630, (s32)arg1);
     Pane_SetRoot(self + 0x3630, 0);
-    Picture_SetData(self + 0x3630, SurfBuilder_Build(*(s32 *)(self + 0x3624), 1));
+    Picture_SetData(self + 0x3630, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(self + 0x3624)), 1)));
 }
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 /* Builds the twenty empty frames of the abilities of the second pitching page. */
 void PlayerSheet_BuildPitchingFrames2(void *arg0, void *arg1) {
-    extern s16 *Layout_GetPlace(s32, s32);
-    extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
     u8 *self = (u8 *)arg0;
     s32 i;
     s16 *p;
@@ -1749,14 +1726,12 @@ void PlayerSheet_BuildPitchingFrames2(void *arg0, void *arg1) {
 
     Screen_AttachNode(self + 0x3740, (void *)arg1);
     Pane_SetRoot(self + 0x3740, 0);
-    Picture_SetData(self + 0x3740, SurfBuilder_Build(*(s32 *)(self + 0x3730), 1));
+    Picture_SetData(self + 0x3740, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(self + 0x3730)), 1)));
 }
 
 #pragma use_lmw_stmw on
 /* Builds the twenty empty frames of the batting abilities. */
 void PlayerSheet_BuildBattingFrames(void *arg0, void *arg1) {
-    extern s16 *Layout_GetPlace(s32, s32);
-    extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
     u8 *self = (u8 *)arg0;
     s32 i;
     s32 x;
@@ -1776,14 +1751,12 @@ void PlayerSheet_BuildBattingFrames(void *arg0, void *arg1) {
     }
     ((void (*)(void *, s32))Screen_AttachNode)(self + 0x3850, (s32)arg1);
     Pane_SetRoot(self + 0x3850, 0);
-    Picture_SetData(self + 0x3850, SurfBuilder_Build(*(s32 *)(self + 0x3840), 1));
+    Picture_SetData(self + 0x3850, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(self + 0x3840)), 1)));
 }
 
 #pragma use_lmw_stmw on
 /* Builds the fifteen empty frames of the running and fielding abilities. */
 void PlayerSheet_BuildFieldingFrames(void *arg0, void *arg1) {
-    extern s16 *Layout_GetPlace(s32, s32);
-    extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
     u8 *self = (u8 *)arg0;
     s32 i;
     s32 x;
@@ -1803,7 +1776,7 @@ void PlayerSheet_BuildFieldingFrames(void *arg0, void *arg1) {
     }
     ((void (*)(void *, s32))Screen_AttachNode)(self + 0x3960, (s32)arg1);
     Pane_SetRoot(self + 0x3960, 0);
-    Picture_SetData(self + 0x3960, SurfBuilder_Build(*(s32 *)(self + 0x3950), 1));
+    Picture_SetData(self + 0x3960, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(self + 0x3950)), 1)));
 }
 #pragma use_lmw_stmw reset
 
@@ -2012,7 +1985,7 @@ extern "C" s32 PlayerSheet_ShowPage(Screen_6B98 *self, u32 page) {
 #pragma cplusplus on
 /* Puts the title of the page, the name and the position badge. */
 extern "C" void PlayerSheet_DrawHeader(u8 *arg0) {
-    Picture_SetData(arg0 + 0x250, SurfBuilder_Build(*(s32 *)(arg0 + *(s32 *)(arg0 + 0x44) * 4 + 0x22C), 1));
+    Picture_SetData(arg0 + 0x250, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + *(s32 *)(arg0 + 0x44) * 4 + 0x22C)), 1)));
     (*(VObjA664b **)(arg0 + 0x4F10))->vf44(*(s32 *)(arg0 + 0x50));
     (*(VObjA664b **)(arg0 + 0x4F10))->vf10(*(u8 *)(arg0 + 0x40));
     PositionBadge_SetPosition(*(void **)(arg0 + 0x4F14), Player_GetMainPosition(*(s32 *)(arg0 + 0x50)));
@@ -2675,12 +2648,12 @@ extern "C" void PlayerSheet_DrawProfile(Screen_6B98 *self) {
         setPlace_6B98(&self->parts[2], place[0], place[1]);
     }
     if (formColors_6B98[Player_GetBatType(self->player)] != 0) {
-        self->partColorItems[1] = FileData_LoadPalette(LAYOUT_6B98, formColors_6B98[Player_GetBatType(self->player)]);
+        self->partColorItems[1] = (s32)FileData_LoadPalette(LAYOUT_6B98, formColors_6B98[Player_GetBatType(self->player)]);
         self->partColors[1].count = 1;
         self->partColors[1].items = &self->partColorItems[1];
         Picture_SetPalettes(&self->profileIcons[1], &self->partColors[1]);
         if (gloveColors_6B98[Player_GetBatType(self->player)] != 0) {
-            self->partColorItems[1] = FileData_LoadPalette(LAYOUT_6B98, formColors_6B98[Player_GetBatType(self->player)]);
+            self->partColorItems[1] = (s32)FileData_LoadPalette(LAYOUT_6B98, formColors_6B98[Player_GetBatType(self->player)]);
             self->partColors[1].count = 1;
             self->partColors[1].items = &self->partColorItems[1];
             Picture_SetPalettes(&self->profileIcons[1], &self->partColors[1]);
@@ -2692,7 +2665,7 @@ extern "C" void PlayerSheet_DrawProfile(Screen_6B98 *self) {
         s16 *place = Layout_GetPlace(LAYOUT_6B98, batPlaces_6B98[Player_GetGloveColor(self->player)]);
         setPlace_6B98(&self->parts[3], place[0], place[1]);
         if (gloveColors_6B98[Player_GetGloveColor(self->player)] != 0) {
-            self->partColorItems[2] = FileData_LoadPalette(LAYOUT_6B98, gloveColors_6B98[Player_GetGloveColor(self->player)]);
+            self->partColorItems[2] = (s32)FileData_LoadPalette(LAYOUT_6B98, gloveColors_6B98[Player_GetGloveColor(self->player)]);
             self->partColors[2].count = 1;
             self->partColors[2].items = &self->partColorItems[2];
             Picture_SetPalettes(&self->profileIcons[2], &self->partColors[2]);
@@ -2703,7 +2676,7 @@ extern "C" void PlayerSheet_DrawProfile(Screen_6B98 *self) {
         s16 *place = Layout_GetPlace(LAYOUT_6B98, batPlaces_6B98[Player_GetGloveColor(self->player)]);
         setPlace_6B98(&self->parts[3], place[0], place[1]);
         if (batColors_6B98[Player_GetGloveColor(self->player)] != 0) {
-            self->partColorItems[2] = FileData_LoadPalette(LAYOUT_6B98, batColors_6B98[Player_GetGloveColor(self->player)]);
+            self->partColorItems[2] = (s32)FileData_LoadPalette(LAYOUT_6B98, batColors_6B98[Player_GetGloveColor(self->player)]);
             self->partColors[2].count = 1;
             self->partColors[2].items = &self->partColorItems[2];
             Picture_SetPalettes(&self->profileIcons[2], &self->partColors[2]);
@@ -2721,7 +2694,7 @@ extern "C" void PlayerSheet_DrawProfile(Screen_6B98 *self) {
     } else {
         self->profileIcons[3].SetVisible(1);
         if (wearColors_6B98[Player_GetAccessory2(self->player)] != 0) {
-            self->partColorItems[3] = FileData_LoadPalette(LAYOUT_6B98, wearColors_6B98[Player_GetAccessory2(self->player)]);
+            self->partColorItems[3] = (s32)FileData_LoadPalette(LAYOUT_6B98, wearColors_6B98[Player_GetAccessory2(self->player)]);
             self->partColors[3].count = 1;
             self->partColors[3].items = &self->partColorItems[3];
             Picture_SetPalettes(&self->profileIcons[3], &self->partColors[3]);
@@ -2732,7 +2705,7 @@ extern "C" void PlayerSheet_DrawProfile(Screen_6B98 *self) {
     } else {
         self->profileIcons[4].SetVisible(1);
         if (wearColors_6B98[Player_GetAccessory1(self->player)] != 0) {
-            self->partColorItems[4] = FileData_LoadPalette(LAYOUT_6B98, wearColors_6B98[Player_GetAccessory1(self->player)]);
+            self->partColorItems[4] = (s32)FileData_LoadPalette(LAYOUT_6B98, wearColors_6B98[Player_GetAccessory1(self->player)]);
             self->partColors[4].count = 1;
             self->partColors[4].items = &self->partColorItems[4];
             Picture_SetPalettes(&self->profileIcons[4], &self->partColors[4]);
@@ -2891,7 +2864,6 @@ extern "C" void PlayerSheet_SetVisible(void *arg0, s32 arg1) {
 
 /* Tells the sheet which controller turns its pages and moves its button pictures. */
 void PlayerSheet_SetController(UnkD268 *arg0, s32 arg1) {
-    extern s16 *Layout_GetPlace(s32, s32);
     s32 mode;
     s32 i;
     s16 *pos;
@@ -3001,7 +2973,7 @@ next:;
             setParent_6B98(name, &self->pitchPanel);
             Picture_SetAutoPos(name, 0);
             Pane_SetRoot(name, 0);
-            self->nameColor = FileData_LoadPalette(LAYOUT_6B98, 0x40096EC0);
+            self->nameColor = (s32)FileData_LoadPalette(LAYOUT_6B98, 0x40096EC0);
             self->nameColors.count = 1;
             self->nameColors.items = &self->nameColor;
             name->SetVisible(0);
@@ -3060,8 +3032,6 @@ void fn_1_DB74(u8* arg0, u8 arg1) {
     arg0[0x41] = 0;
 }
 
-s32 fn_1_232F80(void *);
-s32 fn_1_232F88(void *);
 void *Text_GetAbilityHelp(s32, u8);
 /* Gives the text that explains the ability under the cursor. */
 void *PlayerSheet_GetAbilityHelp(u8 *arg0) {
@@ -3070,11 +3040,11 @@ void *PlayerSheet_GetAbilityHelp(u8 *arg0) {
 
     if (*(s32 *)(arg0 + 0x228) == 0) {
         id = fn_1_232F80(((void **)(arg0 + 0x360))[ListCursor_GetIndex(arg0 + 0x150)]);
-        kind = fn_1_232F88(((void **)(arg0 + 0x360))[ListCursor_GetIndex(arg0 + 0x150)]);
+        kind = (s32)fn_1_232F88(((void **)(arg0 + 0x360))[ListCursor_GetIndex(arg0 + 0x150)]);
     } else if (*(s32 *)(arg0 + 0x228) == 1) {
         if (ListCursor_GetIndex(arg0 + 0x1BC) < 0x15) {
             id = fn_1_232F80(((void **)(arg0 + 0x380))[ListCursor_GetIndex(arg0 + 0x1BC)]);
-            kind = fn_1_232F88(((void **)(arg0 + 0x380))[ListCursor_GetIndex(arg0 + 0x1BC)]);
+            kind = (s32)fn_1_232F88(((void **)(arg0 + 0x380))[ListCursor_GetIndex(arg0 + 0x1BC)]);
         }
     }
     if (kind == 0) {
@@ -3319,7 +3289,7 @@ extern "C" void PlayerSheet_DrawCursor(void *arg0, s32 page) {
 /* Changes the colour of the panel for the page being shown. */
 void PlayerSheet_SetPageColor(s32 arg0, void* arg1, s32 arg2) {
     u8* p = Picture_GetData(arg1);
-    s32 v = FileData_LoadPalette(0x29f, pageColors_6B98[arg2]);
+    s32 v = (s32)FileData_LoadPalette(0x29f, pageColors_6B98[arg2]);
     **(s32**)(*(u8**)(p + 0x20) + 4) = v;
 }
 #pragma cplusplus on

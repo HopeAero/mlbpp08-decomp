@@ -12,6 +12,9 @@
 #include "game/league/league_team_entry_menu.h"
 #include "game/season/ui/team_player_info_list.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/menu/lineup_menu.h"
+#include "game/season/ui/stats_row_list.h"
+#include "game/ui/page_scroll_list.h"
 #pragma cplusplus on
 struct E575020 { s16 a; s16 b; };
 #pragma cplusplus reset
@@ -56,7 +59,6 @@ extern void ScrollRangeList_End(void *, void *);
 extern s32 ScrollRangeListIter_NotEqual(void *, void *);
 extern s32 *ScrollRangeListIter_Deref(void *);
 extern void ScrollRangeListIter_Next(void *);
-extern u8 Condition_GetInjuryType(void *);
 extern u32 Condition_IsMoveLocked(void *);
 extern s32 StatText_Get(s32, s32);
 extern s32 Condition_GetInjuryDays(void *);
@@ -210,7 +212,6 @@ extern void ScrollListBase_ShowPageCounter(void *, s32, void *);
 extern void *TabbedRowList_GetRow(void *, s32);
 extern void *TabbedRowList_GetPanel(void *);
 extern void *TabbedRowList_SetDisplay(void *, void *);
-extern void TabbedRowList_BuildRows(void *, void *);
 __declspec(section ".rodata") static Starts574280 startIds574280 = { { 0x40020E40, 0x40020E44, 0x40020E48, 0x40020E4C, 0x40020E50 } };
 __declspec(section ".rodata") static Three574280 stepIds574280 = { 0x40020E40, 0x40020E54, 0x40020E58 };
 __declspec(section ".rodata") static Titles574280 titleIds574280 = { { 0x40020F70, 0x40020FB8, 0x40021000, 0x40021048 } };
@@ -318,7 +319,6 @@ void InjuryReportList_AppendReportEntry(void *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xF04)++;
 }
 
-extern int ScrollListBase_GetIndex(void *);
 /* Empties the injury report list. */
 void InjuryReportList_ClearReportEntries(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xF04) = 0;
@@ -327,7 +327,7 @@ void InjuryReportList_ClearReportEntries(void *arg0) {
 /* Finds the player highlighted in the injury report. */
 u16 InjuryReportList_GetSelectedPlayer(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0xF04) != 0) {
-        u8 *p = *(u8 **)((u8 *)arg0 + ScrollListBase_GetIndex(arg0) * 8 + 0xE14);
+        u8 *p = *(u8 **)((u8 *)arg0 + (s32)ScrollListBase_GetIndex(arg0) * 8 + 0xE14);
         if (p[0x15] == 2) {
             return 0;
         }
@@ -343,12 +343,6 @@ u16 InjuryReportList_GetSelectedPlayer(void *arg0) {
 extern "C" void InjuryReportList_DrawVisibleRows(Obj57477C *arg0);
 extern "C" void *MatchPlayerRecordCache_Destroy(void *arg0, s32 arg1);
 extern "C" O574D20 *MatchPlayerRecordCache_DestroyRecordList(O574D20 *arg0, s32 arg1);
-extern "C" void ScrollListBase_ClearCustomSteps(void *);
-extern "C" void ScrollListBase_Init(u8 *, void *, s32);
-extern "C" void ScrollListBase_InitClip(u8 *, s32);
-extern "C" u8 ScrollListBase_IsActive(void *);
-extern "C" void ScrollListBase_SetPosition(void *, void *);
-extern "C" void ScrollListBase_SetVisible(void *, void *);
 extern "C" s32 ScrollList_IsCursorActive(const void *);
 extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
 extern "C" s32 ScrollList_IsSliding(void *);
@@ -383,7 +377,7 @@ extern "C" void InjuryReportList_DrawVisibleRows(Obj57477C *arg0) {
         for (ScrollRangeList_Begin(it, list); ScrollRangeList_End(end, list), ScrollRangeListIter_NotEqual(it, end); ScrollRangeListIter_Next(it)) {
             s32 row = ScrollRangeListIter_Deref(it)[1];
             Info57477C *info = arg0->entries[ScrollRangeListIter_Deref(it)[0]].info;
-            u8 level = Condition_GetInjuryType(info->state);
+            u8 level = Condition_GetInjuryType((u32 *)info->state);
             s32 kind = Condition_IsMoveLocked(info->state);
             arg0->rows[row]->vf10(1);
             PlayerNameCard_ShowRecord(arg0->names[row], info);

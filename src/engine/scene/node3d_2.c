@@ -6,6 +6,9 @@
 #include "engine/gfx/home_menu_files.h"
 #include "engine/math/mtx.h"
 #include "engine/gfx/file_loader.h"
+#include "engine/gfx/gfx.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
 
 typedef struct Unk800144B0 {
     u8 unk_0x0[0x50];
@@ -44,9 +47,7 @@ extern s32 gGraphics;
 
 extern void *lbl_80146738[];
 void FileList_Update(void *);
-s32 Engine_GetFiles(void);
 void FileLoader_Release(s32, s32);
-void fn_80046030(s32, void *);
 
 typedef struct Slot80013B94 {
     u8 requested : 1;
@@ -73,7 +74,6 @@ typedef struct Obj80013AE0 {
 } Obj80013AE0;
 
 extern s32 gNode3DCount;
-extern void *Task_Start(void *, s32, s32);
 extern void *memset(void *, int, u32);
 
 void *FileList_New(s32 arg0) {
@@ -87,7 +87,7 @@ void *FileList_New(s32 arg0) {
         ((struct { u8 pad[0x34]; u32 b0 : 15; u32 b15 : 1; u32 rest : 16; } *)p)->b15 = 0;
     }
     if (p != 0) {
-        p = Task_Start(p, arg0, -1);
+        p = Task_Start(p, (void *)arg0, -1);
     }
     return p;
 }
@@ -134,7 +134,7 @@ void FileList_FreeAll(void *arg0) {
     ((Flags80013B94 *)arg0)->loading = 0;
     for (; i < M2C_FIELD(arg0, u32 *, 0xD8); p++, i++) {
         if (p->requested) {
-            FileLoader_Release(Engine_GetFiles(), p->fileId);
+            FileLoader_Release((s32)Engine_GetFiles(), p->fileId);
             p->requested = 0;
         }
     }
@@ -146,7 +146,6 @@ typedef struct { u8 b0 : 1; u8 rest : 7; } B13AE0;
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 void *FileList_Delete(void *arg0, s32 arg1) {
-    s32 Engine_GetFiles(void);
     void FileLoader_Release(s32, s32);
     extern void *lbl_80146738[];
     u8 *p;
@@ -159,7 +158,7 @@ void *FileList_Delete(void *arg0, s32 arg1) {
         for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0xD8); off += 8, i++) {
             p = (u8 *)arg0 + off;
             if (((B13AE0 *)(p + 0x38))->b0) {
-                FileLoader_Release(Engine_GetFiles(), M2C_FIELD(p, s32 *, 0x3C));
+                FileLoader_Release((s32)Engine_GetFiles(), M2C_FIELD(p, s32 *, 0x3C));
                 ((B13AE0 *)(p + 0x38))->b0 = 0;
             }
         }
@@ -181,7 +180,7 @@ void FileList_End(void *arg0) {
     ((Flags80013B94 *)arg0)->loading = 0;
     for (; i < M2C_FIELD(arg0, u32 *, 0xD8); p++, i++) {
         if (p->requested) {
-            FileLoader_Release(Engine_GetFiles(), p->fileId);
+            FileLoader_Release((s32)Engine_GetFiles(), p->fileId);
             p->requested = 0;
         }
     }
@@ -214,7 +213,7 @@ typedef struct {
 } M80013C20;
 void FileList_Update(void *arg0) {
     M80013C20 *m = (M80013C20 *)arg0;
-    s32 FileLoader_Request(s32, s32);
+    s32 FileLoader_Request(void *, s32);
     E80013C20 *p;
     s32 pending;
     u32 i;
@@ -226,12 +225,12 @@ void FileList_Update(void *arg0) {
             if (!p->requested) {
                 if (!(((F80013C20 *)m)->f34b)) {
                     if (FileLoader_IsBusy((void *)Engine_GetFiles()) == 0) {
-                        if (FileLoader_Request(Engine_GetFiles(), p->id) != 0) {
+                        if (FileLoader_Request((void *)Engine_GetFiles(), p->id) != 0) {
                             p->requested = 1;
                         }
                     }
                 } else {
-                    if (FileLoader_Request(Engine_GetFiles(), p->id) != 0) {
+                    if (FileLoader_Request((void *)Engine_GetFiles(), p->id) != 0) {
                         p->requested = 1;
                     }
                 }
@@ -585,7 +584,6 @@ void Node3D_SetIgnoreParent(void *arg0, s32 arg1) {
     p->a = arg1;
 }
 
-extern void *Task_Start(void *, s32, s32);
 extern void *memset(void *, int, u32);
 void Node3D_SetMode(void *arg0, s32 arg1) {
     struct { u8 pad[0x70]; u32 b0 : 8; u32 b8 : 8; u32 rest : 16; } *p = arg0;
@@ -604,7 +602,8 @@ s32 Node3D_GetLocalMatrix(s32 arg0) {
     return arg0 + 0x90;
 }
 
-s32 Node3D_GetWorldMatrix(s32 arg0) {
+s32 Node3D_GetWorldMatrix(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     return arg0 + 0xC0;
 }
 
@@ -651,7 +650,6 @@ public:
 typedef void (*Fn8031A09C)(Obj80014E38 *, f32 *);
 extern "C" Fn8031A09C gDrawListAddFunc;
 extern "C" void Mtx_GetTranslation3(void *, f32 *);
-extern "C" void *Gfx_GetMtxStack(s32);
 extern "C" void *MtxStack_Push(void *, void *);
 #pragma cplusplus reset
 typedef struct Vec4_80014BE8 { f32 x, y, z, w; } Vec4_80014BE8;
@@ -740,9 +738,9 @@ extern "C" void Node3D_Draw(Obj80014E38 *self) {
         v[3] = 1.0f;
         Mtx_GetTranslation3(self->mtx, v);
         gDrawListAddFunc(self, v);
-        MtxStack_Push(Gfx_GetMtxStack(gGraphics), self->mtx);
+        MtxStack_Push((void *)Gfx_GetMtxStack(gGraphics), self->mtx);
         self->vf24();
-        MtxStack_Pop(Gfx_GetMtxStack(gGraphics));
+        MtxStack_Pop((void *)Gfx_GetMtxStack(gGraphics));
         if (self->post) {
             gDrawListAddFunc(self, v);
         }
@@ -791,7 +789,6 @@ static inline void InverseScale_80014F30(Node_80014F30 *self) {
 #pragma use_lmw_stmw on
 #pragma ppc_iro_level 0
 void Node3D_CalcMatrix(void *arg0) {
-    void *Gfx_GetMtxStack(s32);
     Mtx34_80014F30 *MtxStack_GetTop(void *);
     void Mtx_Concat2(Mtx34_80014F30 *, Mtx34_80014F30 *, Mtx34_80014F30 *);
     void Mtx_RotateZYX(Mtx34_80014F30 *, f32, f32, f32);
@@ -852,8 +849,8 @@ void Node3D_CalcMatrix(void *arg0) {
         }
         self->matrixReady = 1;
     }
-    if (!self->ignoreParent && MtxStack_GetTop(Gfx_GetMtxStack(gGraphics)) != 0) {
-        Mtx_Concat2(&self->world, MtxStack_GetTop(Gfx_GetMtxStack(gGraphics)), &self->local);
+    if (!self->ignoreParent && MtxStack_GetTop((void *)Gfx_GetMtxStack(gGraphics)) != 0) {
+        Mtx_Concat2(&self->world, MtxStack_GetTop((void *)Gfx_GetMtxStack(gGraphics)), &self->local);
         self->matrixReady = 1;
     } else if (self->matrixReady) {
         self->world = self->local;
@@ -947,7 +944,7 @@ f32 *Mtx_RotateX(void *, f32);
 f32 *Mtx_RotateY(void *, f32);
 f32 *Mtx_RotateZ(void *, f32);
 void Mtx_Translate(void *, void *);
-void Mtx_ScaleColumns(Mtx34_8001537C *, Vec4_8001537C *);
+void Mtx_ScaleColumns(void *, f32 *);
 void Mtx_GetScale(Mtx34_8001537C *, Vec4_8001537C *);
 void Vec_Subtract(void *, void *, void *);
 f64 sqrt(f64);
@@ -1011,7 +1008,7 @@ extern "C" void Node3D_TurnToCamera(void *arg0) {
         Set_8001537C(&used, angles.x, angles.y, angles.z, 0.0f);
         Mtx_MakeFromDir(&self->world, used.x, used.y, used.z);
         Mtx_ConcatSelf(&self->world, &turn);
-        Mtx_ScaleColumns(&self->world, &scale);
+        Mtx_ScaleColumns(&self->world, (f32 *)&scale);
         Mtx_Translate(&self->world, &position);
         InverseScale_8001537C(self);
     }
@@ -1021,7 +1018,7 @@ extern "C" void Node3D_TurnToCamera(void *arg0) {
 #pragma cplusplus reset
 
 void Node3D_LoadMatrix(void *arg0) {
-    fn_80046030(gGraphics, (u8 *)arg0 + 0xC0);
+    fn_80046030((void *)gGraphics, (u8 *)arg0 + 0xC0);
 }
 
 extern void Node_SetVisible(void *, s32);

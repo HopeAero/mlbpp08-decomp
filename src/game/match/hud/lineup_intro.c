@@ -12,19 +12,18 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/match/hud/lineup_intro_colors.h"
+#include "engine/file/surf_builder.h"
+#include "game/screen.h"
+#include "game/season/ui/season_team_cell.h"
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 
-extern void Screen_AttachNode(void *, s32);
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 
 extern u8 *gMatch;
 
 extern void PitchChart_AttachTo(void *, void *);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
 
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
@@ -52,7 +51,7 @@ extern s32 Match_IsLifeMode(void);
 extern u8 gGameState[];
 #pragma dont_inline on
 #pragma cplusplus  on
-extern "C" void NumberText_SetValue(s32, s32, s32, s32);
+extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -84,10 +83,7 @@ extern "C" {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-#pragma cplusplus  on
-extern "C" void Screen_AttachNode(void *, s32);
 
-#pragma cplusplus reset
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -105,8 +101,7 @@ struct DtorC9A9C {
 
 #pragma scheduling off
 
-extern void Screen_AttachNode(void *, s32);
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma scheduling reset
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -425,13 +420,8 @@ extern "C" void LineupIntro_UpdateOut(char *arg0) {
 struct SelfC49C4 { u8 pad[0xd30]; void *a[10]; void *b[10]; void *c[10]; };
 extern u8 gGameState[];
 extern "C" {
-void Screen_AttachNode(void *, s32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddFromFile(void *, s32, void *);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
 void NumberText_SetAlign(void *, s32);
-void NumberText_SetValue(s32, s32, s32, s32);
+void NumberText_SetValue(void *, s32, s32, s32);
 void *PlayerPlate_New(void *, s32);
 }
 /* Creates the title and the ten places of the board of the line-up. */
@@ -440,14 +430,14 @@ extern "C" void LineupIntro_Build(void *self_) {
     s32 i;
     s16 *p;
     char *self = (char *)self_;
-    Screen_AttachNode(self + 0x50, *(s32 *)(self + 0x38));
-    Screen_AttachNode(self + 0x130, *(s32 *)(self + 0x38));
+    Screen_AttachNode(self + 0x50, (void *)(*(s32 *)(self + 0x38)));
+    Screen_AttachNode(self + 0x130, (void *)(*(s32 *)(self + 0x38)));
     ((PanelPart *)(self + 0x130))->vf10(0);
     *(void **)(self + 0x210) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x210), 0x78, (void *)0x400D0D1C);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x210), 0x78, (void *)0x400D0D64);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x210), 0x78, (void *)0x400D0CD4);
-    Screen_AttachNode(self + 0x220, (s32)(self + 0x130));
+    SurfBuilder_AddFromFile(*(void **)(self + 0x210), 0x78, 0x400D0D1C);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x210), 0x78, 0x400D0D64);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x210), 0x78, 0x400D0CD4);
+    Screen_AttachNode(self + 0x220, (void *)((self + 0x130)));
     Pane_SetRoot(self + 0x220, 0);
     Picture_SetData(self + 0x220, SurfBuilder_Build(*(void **)(self + 0x210), 1));
     *(void **)(self + 0x320) = (Screen_CreatePanel)(self + 0x130, 4);
@@ -463,7 +453,7 @@ extern "C" void LineupIntro_Build(void *self_) {
     SurfBuilder_AddGroup(*(void **)(self + 0x328), 0x78, 0x400D0EA0);
     for (i = 0; i < 10; i++) {
         if ((*(u8 **)gGameState)[0x10] == 0 && i == 9) continue;
-        Screen_AttachNode(self + 0x330 + i * 0x100, (s32)(self + 0x50));
+        Screen_AttachNode(self + 0x330 + i * 0x100, (void *)((self + 0x50)));
         Pane_SetRoot(self + 0x330 + i * 0x100, 0);
         Picture_SetData(self + 0x330 + i * 0x100, SurfBuilder_Build(*(void **)(self + 0x328), 1));
         p = Layout_GetPlace(0x78, (s32)slotIds[i]);
@@ -474,7 +464,7 @@ extern "C" void LineupIntro_Build(void *self_) {
         NumberText_SetAlign(((SelfC49C4 *)self)->a[i], 1);
         p = Layout_GetPlace(0x78, (s32)0x400CFC58);
         Pane_SetPosXY(((SelfC49C4 *)self)->a[i], p[0], p[1]);
-        NumberText_SetValue((s32)((SelfC49C4 *)self)->a[i], i, 1, 0);
+        NumberText_SetValue((void *)((s32)((SelfC49C4 *)self)->a[i]), i, 1, 0);
         ((SelfC49C4 *)self)->b[i] = PlayerPlate_New(self + 0x330 + i * 0x100, 1);
         Pane_SetRoot(((SelfC49C4 *)self)->b[i], 0);
         p = Layout_GetPlace(0x78, (s32)0x400CFC5C);
@@ -489,7 +479,6 @@ extern "C" void LineupIntro_Build(void *self_) {
 #pragma cplusplus reset
 
 extern s32 Match_IsLeagueMode(void);
-extern void SeasonTeamCell_SetMatchTeam(void *, u8 *);
 #pragma cplusplus on
 /* Shows the team's emblem and name on the starting lineup panel. */
 extern "C" void LineupIntro_DrawTeam(char *arg0) {

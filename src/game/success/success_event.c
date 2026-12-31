@@ -24,17 +24,20 @@
 #include "game/match/game_root.h"
 #include "game/roster/player_code.h"
 #include "game/success/success_versus.h"
+#include "engine/2d/picture.h"
+#include "engine/file/file_data.h"
+#include "engine/file/surf_builder.h"
+#include "engine/gfx/file_loader.h"
+#include "game/success/success_faces.h"
+#include "game/success/success_match.h"
+#include "game/success/success_stage.h"
 
 typedef void (*ScreenCallback)(void);
 
 #include "item_data.h"
 extern s32 SuccessMain_GetWeekPictureStep(void);
 extern void *PadManager_GetMergedPad(void *, s32);
-extern void SuccessStreaks_Set(void *, s32, s32);
 extern s32 SuccessParam_GetAbility(void *arg0, s32 arg1);
-extern s32 SuccessStreaks_IsOpening(void *);
-extern s32 SuccessFaces_AreLoading(void *);
-extern s32 SuccessBackground_IsChanging(void *);
 extern void SuccessScript_ChangeVariable(void *, s32, s32, s32);
 extern void SuccessScript_SetOverride(u16 *);
 extern void SuccessTalk_StartBanner(u8 *, u8);
@@ -92,8 +95,7 @@ extern s32 SuccessScript_TellChanges(u8 *);
 extern s32 Success_GetEventScript(void *, s32);
 extern s32 SuccessEvent_SetFlag(s32);
 extern s32 SuccessEvent_ClearFlag(s32);
-extern void SuccessStatusPanel_SetHeight(s32, s32);
-extern void Picture_Load(void *, s32, s32);
+extern void SuccessStatusPanel_SetHeight(u8 *, s32);
 extern void *lbl_1_bss_94E4;
 extern void *lbl_1_bss_94E8[6];
 #pragma cplusplus on
@@ -133,7 +135,6 @@ extern u8 lbl_1_bss_E854[4];
 extern void SuccessTalk_ClearText(void *);
 extern void SuccessTalk_PlaceCursor(void *, s32);
 extern s32 SuccessTalk_IsAdvancePressed(void *);
-extern void SuccessWipe_Start(u8 *, u8);
 extern void SuccessTalk_HideBox(void *, s32);
 extern void SuccessTalk_SetColor(void *, s32);
 extern s32 SuccessTalk_AddLetter(void *, s32);
@@ -141,7 +142,6 @@ extern const u16 lbl_1_rodata_14CF4;
 extern const f32 lbl_1_rodata_17DF8;
 extern const f32 lbl_1_rodata_17DFC;
 extern s32 lbl_1_data_495A8[6];
-extern u32 SuccessFaces_AreMoving(void *);
 typedef struct { u8 a : 3; u8 f27 : 1; u8 f28 : 1; u8 f29 : 1; u8 b : 2; } Flags13A;
 extern ScreenCallback lbl_1_data_50030[];
 extern s32 SuccessGift_PickBat();
@@ -176,13 +176,9 @@ public:
 #pragma cplusplus reset
 extern u8 Player_GetMainPosition(void *);
 extern u8 lbl_1_bss_93E0[2];
-extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
-extern s32 SurfBuilder_Build(s32, s32);
-extern void Picture_SetData(void *, s32);
 
 extern u8 *gGameState;
 extern void* gSuccessTalk[];
-extern s32 SuccessStage_Get(void);
 #pragma cplusplus on
 class Obj1EF804 {
 public:
@@ -203,16 +199,11 @@ extern void *Label_Add(void *, s32, u16);
 extern void SuccessResume_DrawDate(void *);
 extern u32 lbl_1_data_4B2E8[];
 extern u32 lbl_1_data_4B270[];
-extern s16 *Layout_GetPlace(s32, s32);
-extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern u16 *SuccessScript_SkipCommand(void *, u16 *);
 extern void* lbl_1_bss_9490[16];
 void SuccessSaveMenu_Destroy(u8 *arg0);
 extern u16 lbl_1_bss_93EA;
-void SuccessMark_Start(void *arg0, s32 arg1, u16 arg2);
 void SuccessFaces_Load(void *arg0, s32 arg1, u16 arg2);
-void SuccessFaces_BringToFront(void *arg0, s32 arg1);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
 #pragma cplusplus on
 class Obj1EBD04 {
 public:
@@ -221,7 +212,6 @@ public:
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void *SurfBuilder_Create(s32);
 #pragma cplusplus on
 class Obj1E951 {
 public:
@@ -249,7 +239,6 @@ void fn_1_1D7BAC(u8 *arg0) {
 }
 
 extern u16 gSuccessFixedEvents[][12][4][2];
-extern void SuccessStage_PlayEvent(s32, s32);
 s32 SuccessEvent_CanPlayFixed(s32 arg0);
 /* Plays the event that the story has for this very week, if there is one. */
 s32 SuccessEvent_PlayFixed(s32 arg0) {
@@ -283,9 +272,9 @@ s32 SuccessEvent_PlayFixed(s32 arg0) {
         return 0;
     }
     if ((u32)SuccessEvent_CanPlayFixed(id) == 1) {
-        mgr = SuccessStage_Get();
+        mgr = (s32)SuccessStage_Get();
         if (mgr != 0) {
-            SuccessStage_PlayEvent(mgr, id);
+            SuccessStage_PlayEvent((void *)mgr, (void *)id);
             return 1;
         }
     }
@@ -352,10 +341,10 @@ s32 Success_PickEvent(s32 arg0) {
     if (found == 0) {
         return 0;
     }
-    mgr = SuccessStage_Get();
+    mgr = (s32)SuccessStage_Get();
     if (mgr != 0) {
         e->check(1);
-        SuccessStage_PlayEvent(mgr, e->id);
+        SuccessStage_PlayEvent((void *)mgr, (void *)e->id);
         return 1;
     }
     return 0;
@@ -534,9 +523,6 @@ extern "C" void SuccessTalk_DestroyParts(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void SuccessTalk_HideCursor(void *arg0);
-extern "C" void *SuccessStage_GetWindowLayer(void *);
-extern "C" s32 SuccessStage_GetMessageLayer(void *);
-extern "C" s32 SuccessStage_GetFaceLayer(void *);
 #pragma use_lmw_stmw on
 /* Builds the conversation window: box, tails, four lines and ten choices. */
 extern "C" void SuccessTalk_Build(void *arg0) {
@@ -599,7 +585,6 @@ void SuccessTalk_StartBanner(u8 *arg0, u8 arg1) {
     *(u16 *)(arg0 + 0x15C) |= 0x1000;
 }
 
-extern s32 SuccessWipe_GetStep(s8 *);
 void SuccessTalk_ClearStage(u8 *);
 /* Tells whether the banner is still on and clears the speakers when it ends. */
 s32 SuccessTalk_IsBannerRunning(u8 *arg0) {
@@ -687,7 +672,6 @@ extern "C" void SuccessTalk_SetBox(u8 *, s32);
 extern "C" void SuccessTalk_SetColor(void *, s32);
 extern "C" void SuccessTalk_ResetTails(void *);
 extern "C" void SuccessTalk_DrawBox(void *);
-extern "C" void *SuccessStage_GetPlayerName(void *);
 /* Shows the mark that waits for a button, or the one over a choice, at a place. */
 extern "C" void SuccessTalk_ShowCursor(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *obj = (u8 *)arg0;
@@ -749,7 +733,6 @@ extern "C" void SuccessTalk_UpdateCursor(void *arg0) {
 #pragma cplusplus on
 /* Draws the waiting mark or the mark of the choice. */
 extern "C" void SuccessTalk_DrawCursor(u8 *arg0) {
-    extern void Picture_Load(void *, s32, s32);
     if (*(s8 *)(arg0 + 0x151) == 0) {
         Picture_Load(*(void **)(arg0 + 0x38), 0xEF5, 0x4002CEC4);
     } else {
@@ -765,7 +748,7 @@ extern "C" void SuccessTalk_DrawCursor(u8 *arg0) {
         }
         *(void **)(arg0 + 0x148) = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(*(void **)(arg0 + 0x148), 0xEF5, 0x4000C6C8);
-        Picture_SetData(*(void **)(arg0 + 0x14C), SurfBuilder_Build(*(s32 *)(arg0 + 0x148), 1));
+        Picture_SetData(*(void **)(arg0 + 0x14C), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x148)), 1)));
         Pane_SetPosXY(*(void **)(arg0 + 0x14C), 5.0f, (f32)(*(s16 *)(arg0 + 0x108) + *(s16 *)(arg0 + 0x154) - 0x1D));
         break;
     }
@@ -815,7 +798,6 @@ extern "C" void SuccessTalk_SetBox(u8 *arg0, s32 arg1) {
     }
 }
 
-extern "C" s32 SuccessFaces_GetAtPlace(void *, s32);
 /* Points the box also to the character at a place. */
 extern "C" void SuccessTalk_AddSpeaker(u8 *arg0, u32 arg1) {
     if (arg1 <= 5 && SuccessFaces_GetAtPlace(*(void **)(arg0 + 0xEC), arg1) >= 1) {
@@ -823,7 +805,6 @@ extern "C" void SuccessTalk_AddSpeaker(u8 *arg0, u32 arg1) {
     }
 }
 
-extern "C" s32 SuccessFaces_GetPlaceOfEntry(void *, s32);
 /* Points the box to everybody on stage. */
 extern "C" void SuccessTalk_AddAllSpeakers(u8 *arg0) {
     s32 i;
@@ -862,7 +843,7 @@ extern "C" void SuccessTalk_DrawBox(void *arg0) {
         }
         *(void **)(obj + 0xF8) = SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup(*(void **)(obj + 0xF8), 0xEF5, lbl_1_data_495A8[obj[0x8A6] % 5]);
-        Picture_SetData(*(void **)(obj + 0xFC), SurfBuilder_Build(*(s32 *)(obj + 0xF8), 1));
+        Picture_SetData(*(void **)(obj + 0xFC), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(obj + 0xF8)), 1)));
         Node_SetAlpha(*(void **)(obj + 0xFC), lbl_1_rodata_17DF8);
         Pane_SetY(*(void **)(obj + 0xFC), lbl_1_rodata_17DFC);
     }
@@ -969,7 +950,7 @@ extern "C" void SuccessTalk_DrawTail(void *arg0, s32 index, s32 state) {
     }
     p->text[index] = (Obj1F01B0 *)SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(p->text[index], 0xEF5, lbl_1_data_495C0[state][index]);
-    Picture_SetData(p->icon[index], SurfBuilder_Build((s32)p->text[index], 1));
+    Picture_SetData(p->icon[index], (void *)((s32)SurfBuilder_Build((void *)p->text[index], 1)));
     Node_SetAlpha(p->icon[index], lbl_1_rodata_17DF8);
     x = 0;
     if (state != 0) {
@@ -1857,7 +1838,6 @@ extern "C" s32 SuccessTalk_UpdateChoices(void *arg0, u16 btn, s32 cur) {
 }
 #pragma cplusplus reset
 
-extern void SuccessFaces_Show(void *, s32, s32, s32, s32, s32);
 /* Tells how many choices there are. */
 s32 SuccessTalk_GetChoiceCount(s8 *arg0) {
     return arg0[0x8b4];
@@ -1939,7 +1919,6 @@ extern "C" void SuccessTalk_DrawChoices(void *arg0) {
 void SuccessTalk_SetSpeaker(u8 *arg0, s32 arg1) {
     extern u8 *gMatch;
     extern s32 Success_GetTeamFaceSet();
-    extern u32 SuccessFaces_GetPlaceOf(void *, u16);
     u32 index;
 
     *(u16 *)(arg0 + 0x8B8) = arg1 - 0xF1FF;
@@ -1985,7 +1964,6 @@ void SuccessTalk_BringSpeaker(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-extern void SuccessFaces_SetStandIn(void *, u32, s32);
 /* Sets a character to stand in for one of the changing ones. */
 void SuccessTalk_SetStandIn(void *arg0, s32 arg1, s32 arg2) {
     u32 value = (arg1 - 0xF241) & 3;
@@ -1993,7 +1971,6 @@ void SuccessTalk_SetStandIn(void *arg0, s32 arg1, s32 arg2) {
     SuccessFaces_SetStandIn(M2C_FIELD(arg0, void **, 0xEC), value, arg2 - 0xF1FF);
 }
 
-extern void fn_1_1CFD60(u8 *, s32, s32);
 /* Chooses the look of the stand-in character. */
 void SuccessTalk_SetStandInLook(u8 *arg0, s32 arg1) {
     fn_1_1CFD60(*(u8 **)(arg0 + 0xEC), *(u16 *)(arg0 + 0x8FE), (arg1 - 0xF250) % 6);
@@ -2006,8 +1983,6 @@ void SuccessTalk_SetExpression(u8 *arg0, s32 arg1) {
     SuccessFaces_Show(*(void **)(arg0 + 0xEC), *(u16 *)(arg0 + 0x8B8), arg1 - 0xF120, -1, -1, 1);
 }
 
-extern u32 SuccessFaces_GetPlaceOf(void *, u16);
-extern void SuccessFaces_Remove(void *, u16);
 /* Takes the speaker off the stage. */
 void SuccessTalk_RemoveSpeaker(u8 *arg0) {
     u32 index = SuccessFaces_GetPlaceOf(*(void **)(arg0 + 0xEC), *(u16 *)(arg0 + 0x8B8));
@@ -2017,7 +1992,6 @@ void SuccessTalk_RemoveSpeaker(u8 *arg0) {
     SuccessFaces_Remove(*(void **)(arg0 + 0xEC), *(u16 *)(arg0 + 0x8B8));
 }
 
-extern void SuccessFaces_Clear(void *, s32);
 /* Takes everybody off the stage. */
 void SuccessTalk_ClearStage(u8 *arg0)
 {
@@ -2044,13 +2018,11 @@ void SuccessTalk_StartMark(u8 *arg0, s32 arg1) {
     SuccessMark_Start(*(void **)(arg0 + 0xEC), arg1, *(u16 *)(arg0 + 0x8B8));
 }
 
-void SuccessFaces_MoveVertically(void *arg0, u16 arg1, s32 arg2);
 /* Moves the speaker up or down. */
 void SuccessTalk_MoveSpeaker(u8 *arg0, s32 arg1) {
     SuccessFaces_MoveVertically(*(void **)(arg0 + 0xEC), *(u16 *)(arg0 + 0x8B8), arg1);
 }
 
-void SuccessFaces_SetSpeed(void *arg0, u16 arg1, s32 arg2);
 /* Sets how fast the speaker moves. */
 void SuccessTalk_SetSpeakerSpeed(u8 *arg0, s32 arg1) {
     SuccessFaces_SetSpeed(*(void **)(arg0 + 0xEC), *(u16 *)(arg0 + 0x8B8), arg1);
@@ -3203,7 +3175,6 @@ void SuccessTalk_ClearChanges(void *arg0) {
 
 /* Gives the next change to tell the player, or says there are none left. */
 s32 SuccessTalk_TakeNextChange(void *arg0) {
-    s32 SuccessStatusPanel_Get();
     M2C_UNK SuccessStatusPanel_Refresh();
     u8 *p = arg0;
     if (*(s16 *)(p + 0x900) == 0) {
@@ -3216,7 +3187,7 @@ s32 SuccessTalk_TakeNextChange(void *arg0) {
         s16 val = *(s16 *)(p + 0x902 + idx * 2);
         lbl_1_bss_94D6 = val;
         if (val != 0) {
-            s32 mgr = SuccessStatusPanel_Get();
+            s32 mgr = (s32)SuccessStatusPanel_Get();
             if (mgr != 0) {
                 SuccessStatusPanel_Refresh(mgr);
             }
@@ -3266,7 +3237,6 @@ void *SuccessScript_Get(s32 arg0) {
 /* Prepares a script to run. */
 extern "C" Obj1DC224 *SuccessScript_Create(Obj1DC224 *obj, u8 arg1, s32 arg2) {
     extern ScreenCallback lbl_1_data_49C2C[];
-    extern s32 SuccessStage_Get();
     UpdateTask_Create(obj);
     *(void **)obj = ((u8 *)lbl_1_data_49C2C);
     obj->unk38 = (void *)SuccessStage_Get();
@@ -4483,11 +4453,10 @@ extern void SuccessTalk_Init(void *);
 #pragma cplusplus on
 /* Prepares the conversation of an event. */
 extern "C" void *SuccessTalk_Create(Obj1EA *obj, void *arg1) {
-    extern s32 SuccessStage_Get();
     extern void SuccessStage_KeepPlayerName();
     SuccessBlinkWindow_Create(obj);
     *(void **)obj = ((u8 *)lbl_1_data_4AFF0);
-    *(s32 *)((u8 *)obj + 0xEC) = SuccessStage_Get();
+    *(s32 *)((u8 *)obj + 0xEC) = (s32)SuccessStage_Get();
     *(void **)((u8 *)obj + 0xF0) = 0;
     *(void **)((u8 *)obj + 0xF4) = arg1;
     SuccessStage_KeepPlayerName();
@@ -4610,7 +4579,6 @@ extern void SuccessTalk_HideBox(void *, s32);
 extern void SuccessTalk_ClearChanges(void *);
 extern void *SuccessScript_Open(void *, s32, s32);
 extern s32 Success_GetEventScript(void *, s32);
-extern s32 FileData_GetAddress(s32, s32);
 extern s32 gSuccessEventScripts[];
 /* Frees what the conversation made. */
 void SuccessTalk_Release(void *arg0) {
@@ -4638,7 +4606,6 @@ s32 Success_GetEventScript(void *arg0, s32 arg1) {
     struct B { u8 a : 5; u8 b : 1; u8 c : 2; };
     extern u8 lbl_1_bss_BA58[];
     extern s32 gSuccessEventScripts[];
-    extern s32 FileData_GetAddress(s32, s32);
     struct B *flags = (struct B *)(lbl_1_bss_BA58 + 0x139);
     s32 n;
     if (flags->b) {
@@ -4649,7 +4616,7 @@ s32 Success_GetEventScript(void *arg0, s32 arg1) {
         arg1 = 1;
     }
     n = arg1 - 1;
-    return FileData_GetAddress(0xEDF, gSuccessEventScripts[n]);
+    return (s32)FileData_GetAddress(0xEDF, gSuccessEventScripts[n]);
 }
 #pragma dont_inline reset
 /* Notes that an event is waiting for a screen, from its first step. */
@@ -4864,17 +4831,14 @@ void SuccessEvent_RollThiefChase(void) {
 /* Refreshes the status panel after an event changed the player. */
 void SuccessEvent_RefreshPanel(void) {
     M2C_UNK SuccessStatusPanel_Refresh();
-    s32 SuccessStatusPanel_Get();
-    if (SuccessStatusPanel_Get() != 0) {
+    if ((s32)SuccessStatusPanel_Get() != 0) {
         SuccessStatusPanel_Refresh();
     }
 }
 
 /* Draws the date of the story again. */
 void SuccessEvent_DrawDate(void) {
-    s32 SuccessStage_Get();
-    void SuccessDate_Draw(s32, s32);
-    SuccessDate_Draw(SuccessStage_Get(), 1);
+    SuccessDate_Draw((void *)SuccessStage_Get(), 1);
 }
 
 #pragma dont_inline on
@@ -4899,7 +4863,6 @@ void SuccessEvent_MakeRoomInBag(void) {
 extern s16 lbl_1_bss_93E2;
 extern u8* gMatch;
 extern u8 lbl_1_bss_E850[];
-void SuccessDate_Draw(s32, s32);
 /* Tells whether the player has a discount coupon he has not used yet. */
 s32 SuccessEvent_CanUseCoupon(void) {
     if (((lbl_1_bss_BA58[0x2c2d] >> 4) & 1) == 0 && SuccessItem_CountInBag(lbl_1_bss_E850, 0x3b) != 0) {
@@ -4955,10 +4918,10 @@ void SuccessEvent_ShowOrderBoard(void) {
 }
 
 extern s16 lbl_1_bss_93F2;
-void SuccessMatchReview_Destroy(void*, s32);
+s32 SuccessMatchReview_Destroy(void *, s32);
 void* SuccessAutoBoost_Create(void*);
 s32 SuccessAutoBoost_Run(void *);
-void SuccessAutoBoost_Destroy(void*, s32);
+s32 SuccessAutoBoost_Destroy(void *, s32);
 /* Works out what the player earned in the match for the scene that follows. */
 void SuccessEvent_ReviewMatch(void) {
     void* p;
@@ -5155,8 +5118,7 @@ void Success_PlayMusic(void) {
 /* Brings back the date after a dream or a memory. */
 void SuccessEvent_ShowDate(void) {
     M2C_UNK SuccessDate_SlideIn();
-    s32 SuccessStage_Get();
-    if (SuccessStage_Get() != 0) {
+    if ((s32)SuccessStage_Get() != 0) {
         SuccessDate_SlideIn();
     }
 }
@@ -5164,8 +5126,7 @@ void SuccessEvent_ShowDate(void) {
 /* Takes the date away during a dream or a memory. */
 void SuccessEvent_HideDate(void) {
     M2C_UNK SuccessDate_SlideOut();
-    s32 SuccessStage_Get();
-    if (SuccessStage_Get() != 0) {
+    if ((s32)SuccessStage_Get() != 0) {
         SuccessDate_SlideOut();
     }
 }
@@ -7476,10 +7437,8 @@ u32 SuccessResume_Slide(void* arg0, int mode_) {
 #pragma cplusplus reset
 
 extern void *Picture_AddFromImage(void *, void *, s16 *);
-extern s32 SuccessStatusPanel_Get();
-extern s32 SuccessStatusPanel_Open(void *);
-extern void SuccessStatusPanel_ShowAtOnce(s32);
-extern void SuccessStatusPanel_SetHeight(s32, s32);
+extern void SuccessStatusPanel_ShowAtOnce(u8 *);
+extern void SuccessStatusPanel_SetHeight(u8 *, s32);
 extern void SuccessResume_BuildGauge(void *);
 extern u32 lbl_1_data_4B188[];
 #pragma cplusplus on
@@ -7488,18 +7447,18 @@ extern "C" void SuccessResume_DrawQuestion(u8 *);
 extern "C" void SuccessResume_Build(void *arg0) {
     u8 *self = (u8 *)arg0;
     *(void **)(self + 0xF4) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroupAt(*(s32 *)(self + 0xF4), 0x999, 0x400006C8, 1, 1);
-    *(void **)(self + 0xFC) = Picture_AddFromImage(*(void **)(self + 0xEC), (void *)SurfBuilder_Build(*(s32 *)(self + 0xF4), 1), 0);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(self + 0xF4)), 0x999, 0x400006C8, 1, 1);
+    *(void **)(self + 0xFC) = Picture_AddFromImage(*(void **)(self + 0xEC), (void *)SurfBuilder_Build((void *)(*(s32 *)(self + 0xF4)), 1), 0);
     Pane_SetRoot(*(void **)(self + 0xFC), 1);
     *(self + 0x11C) = 0;
-    *(s32 *)(self + 0xF0) = SuccessStatusPanel_Get();
+    *(s32 *)(self + 0xF0) = (s32)SuccessStatusPanel_Get();
     if (*(s32 *)(self + 0xF0) == 0) {
-        *(s32 *)(self + 0xF0) = SuccessStatusPanel_Open(self);
+        *(s32 *)(self + 0xF0) = (s32)SuccessStatusPanel_Open(self);
         *(self + 0x11C) = 1;
     }
     if (*(s32 *)(self + 0xF0) != 0) {
-        SuccessStatusPanel_ShowAtOnce(*(s32 *)(self + 0xF0));
-        SuccessStatusPanel_SetHeight(*(s32 *)(self + 0xF0), 0x100);
+        SuccessStatusPanel_ShowAtOnce((u8 *)(*(s32 *)(self + 0xF0)));
+        SuccessStatusPanel_SetHeight((u8 *)(*(s32 *)(self + 0xF0)), 0x100);
     }
     SuccessResume_BuildGauge(self);
     *(void **)(self + 0x100) = Picture_AddEmpty(*(void **)(self + 0xEC));
@@ -7534,13 +7493,13 @@ extern "C" void SuccessResume_DrawQuestion(u8 *arg0) {
             idx = 2;
         }
         if (idx >= 0) {
-            SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + 0x104), 0x999, lbl_1_data_4B200[idx], 1, 1);
+            SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x104)), 0x999, lbl_1_data_4B200[idx], 1, 1);
         }
         for (i = 0; i < 2; i++) {
             s16 *p = Layout_GetPlace(0x999, i != 0 ? 0x40000098 : 0x40000090);
-            SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + 0x104), 0x999, lbl_1_data_4B200[i + 5], p[0], p[1]);
+            SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x104)), 0x999, lbl_1_data_4B200[i + 5], p[0], p[1]);
         }
-        Picture_SetData(*(void **)(arg0 + 0x108), SurfBuilder_Build(*(s32 *)(arg0 + 0x104), 1));
+        Picture_SetData(*(void **)(arg0 + 0x108), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x104)), 1)));
     }
 }
 
@@ -7607,7 +7566,6 @@ extern "C" void SuccessResume_BuildGauge(void *arg0) {
 /* Draws the cursor on yes or no. */
 void SuccessResume_DrawCursor(u8 *arg0) {
     extern s32 lbl_1_data_4B200[];
-    void Picture_Load(void *, s32, s32);
     s16 *p;
     s32 x;
     Picture_Load(*(void **)(arg0 + 0x38), 0x999, lbl_1_data_4B200[*(s8 *)(arg0 + 0x3E) + 3]);
@@ -7673,7 +7631,7 @@ extern "C" void SuccessResume_DrawDate(void *arg0) {
         k = ((lbl_1_bss_BA58[0x2C4A] - 1) & 3) * 2 + 0xF;
         ((s32 (*)(s32, s32, s32))SuccessResume_DrawDatePicture)((s32)(p), (s32)(k++), (s32)(3));
         ((s32 (*)(s32, s32, s32))SuccessResume_DrawDatePicture)((s32)(p), (s32)(k), (s32)(3));
-        Picture_SetData(p->win, ((s32 (*)(s32, s32))SurfBuilder_Build)((s32)(p->text), (s32)(1)));
+        Picture_SetData(p->win, (void *)(((s32 (*)(s32, s32))SurfBuilder_Build)((s32)(p->text), (s32)(1))));
         Pane_SetPosXY(p->win, *(f32 *)((u8 *)lbl_1_rodata_17E40), (f32)p->y);
         p->win->v10(1);
     }
@@ -7685,7 +7643,7 @@ extern "C" void SuccessResume_DrawDate(void *arg0) {
 /* Draws one picture of the date at its place. */
 void SuccessResume_DrawDatePicture(u8 *arg0, s32 arg1, s32 arg2) {
     s16 *p = Layout_GetPlace(0x999, ((s32 *)((u8 *)lbl_1_data_4B2E8))[arg2]);
-    SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + 0x124), 0x999, ((s32 *)((u8 *)lbl_1_data_4B270))[arg1], p[0], p[1]);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x124)), 0x999, ((s32 *)((u8 *)lbl_1_data_4B270))[arg1], p[0], p[1]);
 }
 
 #pragma cplusplus on
@@ -7829,7 +7787,6 @@ void SuccessFaceFiles_Unload(void *arg0, s32 arg1) {
 #pragma pop
 /* Asks for the pictures of a character in a free place. */
 s32 SuccessFaceFiles_Load(void *arg0, s32 arg1) {
-    void FileLoader_RequestInto(void *, s32, void *, void *);
     struct Ids { u8 pad[0x38]; s32 last; s32 ids[6]; u8 dirty; };
     extern void *lbl_1_data_4B2F8[];
     void *name = *(void **)((u8 *)lbl_1_data_4B2F8 + (arg1 - 1) * 4);
@@ -7872,7 +7829,6 @@ void SuccessFaceFiles_Init(s32 *arg0) {
 void SuccessFaceFiles_Update(void *arg0) {
     struct Ids { u8 pad[0x3C]; s32 ids[6]; u8 dirty; };
     extern void *lbl_1_data_4B2F8[];
-    s32 FileLoader_IsLoaded(void *, void *);
     s32 id;
     void **table = lbl_1_data_4B2F8;
     s32 i;
@@ -7880,7 +7836,7 @@ void SuccessFaceFiles_Update(void *arg0) {
         ((struct Ids *)arg0)->dirty = 0;
         for (i = 0; i < 6; i++) {
             id = ((struct Ids *)arg0)->ids[i];
-            if (id != 0 && FileLoader_IsLoaded(Engine_GetFiles(), table[id - 1]) == 0) {
+            if (id != 0 && FileLoader_IsLoaded(Engine_GetFiles(), (s32)table[id - 1]) == 0) {
                 ((struct Ids *)arg0)->dirty = 1;
             }
         }

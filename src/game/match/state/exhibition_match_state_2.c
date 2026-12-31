@@ -4,6 +4,7 @@
 #include "engine/memory.h"
 #include "engine/gfx/random.h"
 #include "game/roster/player_card.h"
+#include "engine/gfx/file_loader.h"
 
 #pragma cplusplus on
 struct Base302304 {};
@@ -11,7 +12,6 @@ typedef void (Base302304::*BaseFn302304)();
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
 #pragma cplusplus on
 struct Pm31F530 { };
@@ -690,10 +690,9 @@ BOOL MatchFiles_IsRequested(s32 *arg0) {
     return *arg0 != 0;
 }
 
-extern s32 FileLoader_AreLoaded(void *, s32);
 /* Tells whether the files of the list are loaded. */
 s32 MatchFiles_AreLoaded(s32 *arg0) {
-    return FileLoader_AreLoaded(Engine_GetFiles(), *arg0);
+    return FileLoader_AreLoaded(Engine_GetFiles(), (void *)*arg0);
 }
 
 /* Prepares the coaches, umpires and bench players of a match. */
@@ -1195,7 +1194,9 @@ void Lineup_FindGroups(u8 *o, E3110A8 *ents, T3110A8 *tbl, s32 n) {
 
 extern void Lineup_MakeGroups();
 /* Gives the match the lineup and players of a team. */
-void Lineup_SetTeam(s32 i, u32 a, u32 b, s32 c) {
+void Lineup_SetTeam(s32 i, u8 *a_, u8 *b_, s32 c) {
+    u32 a = (u32)a_;
+    u32 b = (u32)b_;
     Lbl11FD0Ent *e = &lbl_1_bss_11FD0[i];
     e->unk0 = a;
     e->unk4 = b;

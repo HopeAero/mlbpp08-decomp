@@ -23,14 +23,12 @@
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "game/edit/looks_editor.h"
 extern void Player_Unpack(void *, void *);
 
-void Screen_SetState(void *, s32);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 extern void SeasonScreen_Init(void *);
 void LooksEditor_Update(void *);
-s32 fn_1_1310C(void *);
 #pragma cplusplus on
 class Obj43B55C {
 public:
@@ -52,12 +50,10 @@ public:
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *Screen_GetLayer(void *, s32);
 #pragma cplusplus on
 #ifndef VOBJ445428_DEFINED
 #define VOBJ445428_DEFINED
 #endif
-extern "C" void Picture_Load(void *, void *, void *);
 #pragma cplusplus reset
 void Screen_Update(void *);
 void Input_IsRightPressed(void *);
@@ -73,7 +69,6 @@ s32 ListCursor_MoveRight(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Screen_SetState(void *, s32);
 void SeasonScreen_Build(void *);
 #pragma cplusplus on
 struct VBase658 {
@@ -84,7 +79,6 @@ struct VBase658 {
 
 extern "C" void SeasonScreen_Refresh(void *);
 
-extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus reset
 
@@ -181,8 +175,6 @@ extern void Screen_Update(void *);
 
 #pragma dont_inline reset
 
-extern void *Picture_Destroy(void *, s32);
-extern void *Picture_Create(void *);
 
 #pragma cplusplus on
 class Obj43D0BC {
@@ -225,18 +217,6 @@ extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
-extern "C" void *fn_1_10CA0(void *);
-extern "C" void fn_1_14314(void *);
-extern "C" void fn_1_14318(void *);
-extern "C" void fn_1_1431C(void);
-extern "C" s32 fn_1_14320(void *);
-extern "C" s32 fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
 
 #pragma opt_common_subs reset
 #pragma fp_contract reset
@@ -443,7 +423,6 @@ extern "C" void LifePitchingStatsMenu_Update(u8 *self) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void *LifeStatsGrid_New(void *, void *, void *);
 #pragma fp_contract off
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
@@ -475,7 +454,7 @@ void LifePitchingStatsMenu_Build(void * self_) {
     u32 j;
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
-    Screen_AttachNode(self + 0x2BA0, Screen_GetLayer(self, 0xC));
+    Screen_AttachNode(self + 0x2BA0, (void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self + 0x2BA0, 0);
     for (i = 0; i < 3; i++) {
         Screen_AttachNode(((W43DDDC *)self)->part[(u8)i], self + 0x2BA0);
@@ -496,7 +475,7 @@ void LifePitchingStatsMenu_Build(void * self_) {
     ((void (*)(void *, s32, s32, s32))ListCursor_InitLine)(self + 0x30B4, 3, 1, 0);
     Screen_AttachNode(self + 0x2F80, self + 0x2BA0);
     Pane_SetRoot(self + 0x2F80, 0);
-    Picture_Load(self + 0x2F80, (void *)0xF67, (void *)0x40021EC8);
+    Picture_Load(self + 0x2F80, 0xF67, 0x40021EC8);
     Pane_SetPosXY(self + 0x2F80, a.x, a.y);
     ((O43DDDC *)(self + 0x2F80))->v10(self[0x30B0] == 0);
     ((void (*)(S43DDDC *))LifeStatsGrid_InitSetup)(&st);
@@ -529,7 +508,7 @@ void LifePitchingStatsMenu_Build(void * self_) {
     Math_CopyVec4_F118(&i2, &o2);
     st.p[3].x = i2.x;
     st.p[3].y = i2.y;
-    *(O43DDDC **)(self + 0x3080) = ((O43DDDC *(*)(void *, void *, S43DDDC *))LifeStatsGrid_New)(self, Screen_GetLayer(self, 0xB), &st);
+    *(O43DDDC **)(self + 0x3080) = ((O43DDDC *(*)(void *, void *, S43DDDC *))LifeStatsGrid_New)(self, (void *)Screen_GetLayer(self, 0xB), &st);
     (*(O43DDDC **)(self + 0x3080))->v1C(0);
     (*(O43DDDC **)(self + 0x3080))->v28(g2.x, g2.y);
     (*(O43DDDC **)(self + 0x3080))->v2C(self[0x30B0]);
@@ -568,7 +547,6 @@ void *LifeLooksEditor_New(void *arg0) {
 }
 
 extern void *lbl_1_data_136F68[];
-extern void *LooksEditor_Create(void *);
 /* Starts the appearance screen for MLB Life. */
 void* LifeLooksEditor_Create(void* arg0) {
     void* result = arg0;

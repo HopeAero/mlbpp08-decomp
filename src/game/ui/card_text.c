@@ -8,6 +8,9 @@
 #include "game/menu/album_card.h"
 #include "game/roster/pitch_chart.h"
 #include "engine/2d/picture_group.h"
+#include "engine/2d/picture.h"
+#include "engine/file/file_data.h"
+#include "game/ui/label_and_slides.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -41,8 +44,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 }
 extern void *memset(void *, int, u32);
 extern void *lbl_1_data_141F80[];
-extern void *TextBase_Create(void *);
-extern void Picture_SetLinearFilter(void *, s32);
 #pragma cplusplus on
 struct V4EE3F0 {
     virtual void vf08(int); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -53,7 +54,7 @@ struct V4EE3F0 {
 #pragma cplusplus reset
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Show(void *, s32, void *);
+extern s32 PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
     u8 pad0[0x38];
@@ -347,9 +348,6 @@ typedef struct NumberLayout4EA854 {
     u8 decimals;
 } NumberLayout4EA854;
 
-s32 FileData_LoadTexture(s32, s32);
-s32 FileData_LoadPalette(s32, s32);
-void Picture_SetData(void *, s32);
 
 #pragma cplusplus on
 
@@ -408,7 +406,6 @@ extern "C" void *CardText_New(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void *TextBase_Destroy(void *, s32);
 s32 CardText_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         TextBase_Destroy((void *)arg0, 0);
@@ -462,7 +459,6 @@ struct TextSprite_4EE554 {
     u16 textWidth, textHeight;  /* 0x180 */
 };
 typedef struct TextSprite_4EE554 TextSprite_4EE554;
-extern void Text_LoadCommonColors(void *);
 /* gets the memory for a text of up to that many letters and loads the letters' picture and its colours */
 s32 CardText_Allocate(TextSprite_4EE554 *self, s32 maxLetters, u16 colour) {
     self->maxLetters = maxLetters;
@@ -488,16 +484,16 @@ s32 CardText_Allocate(TextSprite_4EE554 *self, s32 maxLetters, u16 colour) {
         return 0;
     }
     memset(self->paletteData, 0, 0x20);
-    self->imageData[0] = FileData_LoadTexture(0xBEC, 0x40000020);
-    self->paletteData[0] = FileData_LoadPalette(0xBEC, 0x40010080);
-    self->paletteData[1] = FileData_LoadPalette(0xBEC, 0x400100C0);
-    self->paletteData[2] = FileData_LoadPalette(0xBEC, 0x40010100);
-    self->paletteData[3] = FileData_LoadPalette(0xBEC, 0x40010240);
-    self->paletteData[4] = FileData_LoadPalette(0xBEC, 0x40010140);
-    self->paletteData[5] = FileData_LoadPalette(0xBEC, 0x40010180);
-    self->paletteData[6] = FileData_LoadPalette(0xBEC, 0x400101C0);
-    self->paletteData[7] = FileData_LoadPalette(0xBEC, 0x40010200);
-    Text_LoadCommonColors(self);
+    self->imageData[0] = (s32)FileData_LoadTexture(0xBEC, 0x40000020);
+    self->paletteData[0] = (s32)FileData_LoadPalette(0xBEC, 0x40010080);
+    self->paletteData[1] = (s32)FileData_LoadPalette(0xBEC, 0x400100C0);
+    self->paletteData[2] = (s32)FileData_LoadPalette(0xBEC, 0x40010100);
+    self->paletteData[3] = (s32)FileData_LoadPalette(0xBEC, 0x40010240);
+    self->paletteData[4] = (s32)FileData_LoadPalette(0xBEC, 0x40010140);
+    self->paletteData[5] = (s32)FileData_LoadPalette(0xBEC, 0x40010180);
+    self->paletteData[6] = (s32)FileData_LoadPalette(0xBEC, 0x400101C0);
+    self->paletteData[7] = (s32)FileData_LoadPalette(0xBEC, 0x40010200);
+    Text_LoadCommonColors((u8 *)self);
     if (self->letters != 0) {
         Memory_DeleteArray(self->letters);
         self->letters = 0;
@@ -523,17 +519,16 @@ s32 CardText_Allocate(TextSprite_4EE554 *self, s32 maxLetters, u16 colour) {
     self->images.items = self->imageData;
     self->palettes.count = 8;
     self->palettes.items = self->paletteData;
-    Picture_SetData(self, (s32)&self->surface);
+    Picture_SetData(self, (void *)&self->surface);
     return 1;
 }
 
-extern s32 Text_GetLength(void *, u16 *);
 struct TextSprite_4EE554;
 extern void CardText_PlaceLetters(struct TextSprite_4EE554 *, u16 *, s32);
 #pragma opt_propagation off
 s32 CardText_SetLetters(TextSprite_4EE554 *self, u16 *text, s32 count) {
     u16 *next = text;
-    u32 n = Text_GetLength(self, next);
+    u32 n = Text_GetLength((u8 *)self, next);
     if (n < count) count = n;
     if (count == -1) {
         return -1;
@@ -560,8 +555,6 @@ extern "C" void CardText_SetText(Cls4EE878 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 extern const s32 letterGaps_4EE88C[288] ;
-extern void Text_ClearColors(void *);
-extern u8 Text_UseColor(void *, s32);
 extern const u16 lbl_1_rodata_14CEE;    /* marks of the text: its end */
 extern const u16 lbl_1_rodata_14CF0;    /* a mark that is not drawn */
 extern const u16 lbl_1_rodata_14CF2;    /* a new line */
@@ -576,7 +569,7 @@ void CardText_PlaceLetters(TextSprite_4EE554 *self, u16 *text, s32 count) {
     u32 i;
     s32 used = 0;
 
-    Text_ClearColors(self);
+    Text_ClearColors((u8 *)self);
     for (i = 0; i < count; i++) {
         u16 code = *next++;
         s32 palette = code >> 13;
@@ -607,7 +600,7 @@ void CardText_PlaceLetters(TextSprite_4EE554 *self, u16 *text, s32 count) {
             }
             letter = &self->letters[used];
             letter->image = 0;
-            letter->palette = Text_UseColor(self, palette);
+            letter->palette = Text_UseColor((u8 *)self, palette);
             gap = letterGaps_4EE88C[code];
             used++;
             letter->left = x;
@@ -634,11 +627,9 @@ void CardText_PlaceLetters(TextSprite_4EE554 *self, u16 *text, s32 count) {
 
 #pragma inline_depth (smart)
 
-extern void Text_Draw(u8 *);
 extern void Pane_Update(void *);
 extern void Pane_Draw(void *);
 extern void Pane_UpdateMatrix(void *);
-extern s32 Picture_TryCast(s32, void *, s32 *);
 extern void Picture_GetLocalRect(void);
 const s32 letterGaps_4EE88C[288] = {
     11, 11, -1, 12, 12, 10, 12, 12, 7, 11, 9, -1, -1, -1, 9, 7, 10, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, 8, -1, 8,

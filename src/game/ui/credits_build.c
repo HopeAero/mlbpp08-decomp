@@ -25,6 +25,13 @@
 #include "game/mii/mii_teams.h"
 #include "game/roster/player_pack.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/file/file_data.h"
+#include "engine/sound/sound_director.h"
+#include "game/life/life_player.h"
+#include "game/match/hud/runner_boxes.h"
+#include "game/menu/main_menu.h"
+#include "game/model/model_files.h"
+#include "game/model/piece_textures.h"
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12];
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -60,7 +67,6 @@ static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
 extern u8 *gMiniMatch;
-extern void *FileData_GetAddress(s32, s32);
 extern void *Picture_ResolveData(s32, u32);
 #pragma cplusplus on
 class Del28276C {
@@ -284,7 +290,6 @@ static s32 panelIds298F54[] = {
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" u32 FileData_LoadPalette(int, u32);
 extern "C" void Quad_SetRect(void *, void *);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
 static u8 order298F54[2][6] = {
@@ -429,7 +434,7 @@ extern "C" {
 
 #pragma cplusplus reset
 
-extern void Player_Unpack(void *dst, int srcAddr);
+extern void Player_Unpack(void *, void *);
 
 #pragma dont_inline on
 
@@ -544,10 +549,7 @@ void CreditsScreen_LoadTimeline(u8 *self) {
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" {
-extern int Life_GetPlayerRecord(void);
-extern void Player_Unpack(void *, int);
-extern int Uniform_GetClubUniform(int, int);
-extern int Uniform_GetSuccessUniform(int, int);
+extern void Player_Unpack(void *, void *);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -583,19 +585,16 @@ void fn_1_2B9774(void) {
 }
 
 #pragma cplusplus on
-extern "C" u32 FileData_LoadTexture(int, u32);
 extern "C" int Surf_Create(int, u32 *, int, u32 *, int);
-extern "C" void Picture_SetPieceArea(u32, int, int, int, int, int, int, int);
-extern "C" u32 fn_1_B9BC8(u32);
 extern "C" void CreditsScreen_BuildTitle(u8 *arg0) {
-    *(u32 *)(arg0 + 0x3D00) = FileData_LoadTexture(0x9d5, 0x40076F80);
-    *(u32 *)(arg0 + 0x3D04) = FileData_LoadPalette(0x9d5, 0x400871C0);
+    *(u32 *)(arg0 + 0x3D00) = (u32)FileData_LoadTexture(0x9d5, 0x40076F80);
+    *(u32 *)(arg0 + 0x3D04) = (u32)FileData_LoadPalette(0x9d5, 0x400871C0);
     *(u32 *)(arg0 + 0x3D08) = Surf_Create(1, (u32 *)(arg0 + 0x3D00), 1, (u32 *)(arg0 + 0x3D04), 1);
-    Picture_SetPieceArea(*(u32 *)(arg0 + 0x3D08), 0, 0, 0, 0, 0x200, 0x50, 0);
+    Picture_SetPieceArea((void *)(*(u32 *)(arg0 + 0x3D08)), 0, 0, 0, 0, 0x200, 0x50, 0);
     Screen_AttachNode(arg0 + 0x3C00, arg0 + 0x3910);
     Node_SetDrawPass(arg0 + 0x3C00, 9);
     Pane_SetRoot(arg0 + 0x3C00, 0);
-    Picture_SetData(arg0 + 0x3C00, (void *)fn_1_B9BC8(*(u32 *)(arg0 + 0x3D08)));
+    Picture_SetData(arg0 + 0x3C00, (void *)fn_1_B9BC8((void *)(*(u32 *)(arg0 + 0x3D08))));
     Pane_SetY(arg0 + 0x3C00, (f32)((Layout_GetHeight() - 0x50) / 2));
     ((VObj2B485C *)(arg0 + 0x3C00))->vf10(0);
 }
@@ -724,15 +723,15 @@ extern "C" int CreditsScreen_GetBatterUniform(u8 *arg0, int arg1) {
     int a;
     if (arg1 == 0x197) {
         Player_Create(buf);
-        a = Life_GetPlayerRecord();
+        a = (s32)Life_GetPlayerRecord();
         b = PackedPlayer_GetRecordTeam((Bits50x *)a);
-        Player_Unpack(buf, a);
+        Player_Unpack(buf, (void *)a);
         Look_DressForClub(arg0 + 0x533B0, buf, 0);
-        r = Uniform_GetClubUniform(b - 1, 0);
+        r = (s32)Uniform_GetClubUniform(b - 1, 0);
         Player_Destroy(buf, -1);
         return r;
     }
-    return Uniform_GetSuccessUniform(1, 1);
+    return (s32)Uniform_GetSuccessUniform(1, 1);
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -794,7 +793,6 @@ extern u32 lbl_1_data_7284C[];
 extern void Node3D_SetScale(void *, void *);
 extern void *TexQuad_New(void *, u32, s32, s32, Vec4_2B9FB4, Vec4_2B9FB4, Vec4_2B9FB4, Vec4_2B9FB4);
 extern void TexQuad_SetIgnoreParent(void *, s32);
-extern void TexQuad_Show(void *, s32);
 extern void TexQuad_SetSize(void *, f32, f32);
 extern void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
 }
@@ -863,8 +861,8 @@ extern "C" int CreditsScreen_BuildTextItem(u8 *self, u32 id, TextIcon_2B9FB4 *ic
     } else {
         SET_2B9FB4(icon->scale, t5, 1.0f, 1.0f, 1.0f);
     }
-    u32 texture = FileData_LoadTexture(0x9D5, lbl_1_data_72800[sheet]);
-    icon->shownPalette = icon->palette = FileData_LoadPalette(0x9D5, lbl_1_data_7284C[sheet]);
+    u32 texture = (u32)FileData_LoadTexture(0x9D5, (u32)lbl_1_data_72800[sheet]);
+    icon->shownPalette = icon->palette = (u32)FileData_LoadPalette(0x9D5, (u32)lbl_1_data_7284C[sheet]);
     icon->quad = TexQuad_New(icon, texture, icon->palette, 0x10, WHITE_2B9FB4, WHITE_2B9FB4, WHITE_2B9FB4, WHITE_2B9FB4);
     TexQuad_SetIgnoreParent(icon->quad, 0);
     TexQuad_Show(icon->quad, 1);
@@ -988,9 +986,8 @@ extern void Model_SetFieldRole(void *, s32);
 extern void Model_SetGloveShape(void *, s32);
 extern void Model_SetExpression(void *, s32);
 extern void Model_SetSkinColor(void *, s32);
-extern void Model_SetUniform(void *, s32);
+extern void Model_SetUniform(void *, void *);
 extern void Model_SetLoadsOwnFiles(void *, s32);
-extern s32 Look_GetSpecialUniform(s32, s32);
 extern void CreditsScreen_StartBatterMotion(u8 *, int, float);
 }
 /* Puts the player model in the scene and dresses it for the mode: 2 the created player, 0 and 1 a sample one. */
@@ -1011,25 +1008,25 @@ extern "C" void CreditsScreen_BuildBatter(u8 *self, s32 kind, s32 unused) {
         case 2: {
             u8 player[0xE4];
             Player_Create(player);
-            Player_Unpack(player, Life_GetPlayerRecord());
+            Player_Unpack(player, (void *)Life_GetPlayerRecord());
             Look_DressForClub(self + 0x533B0, player, 0);
             Player_Destroy(player, -1);
             break;
         }
         case 0:
-            *(s32 *)(self + 0x5569C) = Look_GetSpecialUniform(7, 0);
+            *(s32 *)(self + 0x5569C) = (s32)Look_GetSpecialUniform(7, 0);
             Model_SetSkinColor(self + 0x533B0, 0);
             Model_SetFace(self + 0x533B0, 0xF6);
             Model_SetExpression(self + 0x533B0, 0);
             break;
         default:
-            *(s32 *)(self + 0x5569C) = Look_GetSpecialUniform(5, 0);
+            *(s32 *)(self + 0x5569C) = (s32)Look_GetSpecialUniform(5, 0);
             Model_SetSkinColor(self + 0x533B0, 0);
             Model_SetFace(self + 0x533B0, 0xF6);
             Model_SetExpression(self + 0x533B0, 0);
             break;
     }
-    Model_SetUniform(self + 0x533B0, *(s32 *)(self + 0x5569C));
+    Model_SetUniform(self + 0x533B0, (void *)(*(s32 *)(self + 0x5569C)));
     *(f32 *)(self + 0x55694) = 0.5f;
     *(u32 *)(self + 0x55684) = 0x40072CC4;
     *(u32 *)(self + 0x55688) = 0x40073844;
@@ -1056,18 +1053,14 @@ extern "C" {
 struct Rod12_2BACA4 { u32 v[3]; };
 __declspec(section ".rodata") static Rod12_2BACA4 textures_2BACA4 = { 0x400709C0, 0x40071C00, 0x40072460 };
 __declspec(section ".rodata") static Rod12_2BACA4 palettes_2BACA4 = { 0x400709E4, 0x40071C24, 0x40072484 };
-extern u32 FileData_LoadPalette(int, u32);
-extern u32 FileData_LoadTexture(int, u32);
-extern void TextureSwap_SetPictures(void *, void *, int);
-extern void TextureSwap_SetPalettes(void *, void *, int);
 }
 extern "C" void CreditsScreen_SetGlobeTexture(int arg0, u8 arg1, u8 *arg2) {
     Rod12_2BACA4 b = textures_2BACA4;
     Rod12_2BACA4 a = palettes_2BACA4;
-    *(u32 *)(arg2 + 0x130) = FileData_LoadPalette(0x9d5, a.v[arg1]);
-    *(u32 *)(arg2 + 0x134) = FileData_LoadTexture(0x9d5, b.v[arg1]);
+    *(u32 *)(arg2 + 0x130) = (u32)FileData_LoadPalette(0x9d5, (u32)a.v[arg1]);
+    *(u32 *)(arg2 + 0x134) = (u32)FileData_LoadTexture(0x9d5, (u32)b.v[arg1]);
     TextureSwap_SetPictures(arg2 + 0x110, arg2 + 0x134, 1);
-    TextureSwap_SetPalettes(arg2 + 0x110, arg2 + 0x130, 1);
+    TextureSwap_SetPalettes(arg2 + 0x110, (s32)(arg2 + 0x130), 1);
 }
 extern "C" void SceneObject_SetShape(void *, s32, s32);
 extern "C" void Node3D_SetChanged(void *, s32);

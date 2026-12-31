@@ -13,6 +13,7 @@
 #include "game/mii/mii.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/edit/looks_editor.h"
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12] ;
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -40,9 +41,6 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
     }
 }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
-#pragma cplusplus on
-extern "C" void Screen_SetState(void *, s32);
-#pragma cplusplus reset
 void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
@@ -67,7 +65,6 @@ struct VDelObj {
 };
 #pragma cplusplus reset
 extern void Screen_AddHelpButton(void *, s32, s32);
-
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -246,7 +243,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 void Screen_UpdateLeave(void *);
 
 static s32 panelIds298F54[] = {
@@ -258,7 +254,6 @@ static s32 panelIds298F54[] = {
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
 static u8 order298F54[2][6] = {
     {1, 2, 5, 4, 3, 0}, {1, 2, 5, 4, 3, 0}
 };
@@ -522,14 +517,14 @@ void RemoteGuide_BuildPages(void *s) {
     Screen_AddHelpItem(s, 1);
     Screen_AddHelpButton(s, 0xf, 4);
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(((T2B05D0 *)s)->p[i], Screen_GetLayer(s, 0xc));
+        Screen_AttachNode(((T2B05D0 *)s)->p[i], (void *)Screen_GetLayer(s, 0xc));
         Pane_SetRoot(((T2B05D0 *)s)->p[i], 0);
         Picture_Load(((T2B05D0 *)s)->p[i], 0xdae, lbl_1_data_6F420[i]);
         ((T2B05D0 *)s)->h[i] = SurfBuilder_Create(0x40);
         for (e = lbl_1_data_6F460[i]; e->a != 0; e++) {
             ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(((T2B05D0 *)s)->h[i], 0xdae, e->a, 0xdae, e->b);
         }
-        Screen_AttachNode(((T2B05D0 *)s)->q[i], Screen_GetLayer(s, 0xb));
+        Screen_AttachNode(((T2B05D0 *)s)->q[i], (void *)Screen_GetLayer(s, 0xb));
         Pane_SetRoot(((T2B05D0 *)s)->q[i], 0);
         Picture_SetData(((T2B05D0 *)s)->q[i], SurfBuilder_Build(((T2B05D0 *)s)->h[i], 1));
     }
@@ -564,7 +559,6 @@ extern "C" void RemoteGuide_StartSlide(char *arg0, s32 arg1, VDelObj *arg2, s32 
 }
 #pragma cplusplus reset
 
-extern void MenuScreen_Refresh(void *);
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);
 extern void Screen_GoToNextScene(void *);
@@ -574,18 +568,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 extern u32 lbl_1_data_6F428[6];
 extern u32 lbl_1_data_6F440[8];
 const s32 lbl_1_rodata_23CD8[2] = { 3502, 0 };

@@ -23,6 +23,9 @@
 #include "game/roster/player_sheet.h"
 #include "game/season/injuries_and_player_worth.h"
 #include "game/ui/big_text.h"
+#include "game/season/season_scenes.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/season_help_window.h"
 #define L57B958_DEFINED
 #pragma cplusplus on
 typedef struct T577C04 { s32 a, b; } T577C04;
@@ -133,15 +136,13 @@ extern void *SeasonSceneConfig_GetHelpButtons(void);
 typedef struct S577880 { s32 type; u8 id; } S577880;
 extern void SeasonScreen_AddConfiguredHelpButtons(void *, s32 **);
 extern void fn_1_DA864(void *, void *);
-extern s32 SeasonCharacter_GetFile(void *);
 extern void fn_1_5779A8();
 extern u8 *SeasonScreen_GetRosterFileList(void);
 extern void SeasonPictureList_AppendPicture(void *, void *);
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 extern void *SeasonModeTask_GetSceneQueue(void *);
-extern void *SeasonSceneQueue_PopScene(void *);
-extern void *Life_PopNextScene(void *);
+extern s32 Life_PopNextScene(void *);
 #pragma cplusplus on
 struct VObj577 {
     virtual void vf08();
@@ -341,9 +342,9 @@ s32 SeasonScreen_HasQueuedSeasonScene(void *arg0) {
 
 extern s32 Roster_FindPlayer(void *, s32);
 extern void *Roster_GetSlot(void *, s32);
-extern s32 Contract_GetYearsWithTeam(u16);
+extern s32 Contract_GetYearsWithTeam(void *);
 extern u8 Condition_GetInjury(void);
-extern void PlayerSheet_SetInjury(void *, u8);
+extern void PlayerSheet_SetInjury(void *, void *);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 /* Fills the player card of a screen with a player and opens it. */
@@ -359,13 +360,13 @@ extern "C" s32 PlayerCard_ShowById(void *scene, u16 id) {
     b = PlayerTable_GetById((void *)(u32)id);
     c = Roster_GetSlot(a, Roster_FindPlayer(a, id));
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-        PlayerSheet_SetPlayer(fn_1_E4E08(scene), b, c, (u8)Contract_GetYearsWithTeam(id));
+        PlayerSheet_SetPlayer(fn_1_E4E08(scene), b, c, (u8)Contract_GetYearsWithTeam((void *)id));
     } else if (Match_IsLeagueMode() != 0) {
         PlayerSheet_ShowPackedPlayer(fn_1_E4E08(scene), b, c);
     }
     if (Player_GetConditionData(id) != 0) {
         t = Condition_GetInjury();
-        PlayerSheet_SetInjury(fn_1_E4E08(scene), t);
+        PlayerSheet_SetInjury(fn_1_E4E08(scene), (void *)t);
     }
     MenuScreen_OpenSheet(scene);
     return 1;
@@ -377,14 +378,11 @@ extern "C" s32 Match_IsLifeMode(void);
 extern "C" void *SeasonScreen_GetOverlayAnchor(void *self);
 extern "C" void ScreenShade_SetColor(s32 self, void *color);
 extern "C" s32 Screen_GetOverlayTasks(void *self);
-extern "C" void *HelpTextWindow_New(s32 a, void *b);
 extern "C" const s32 lbl_1_rodata_3A790[23] = {
     0x400006c8, 0x40000710, 0x40000758, 0x400007a0, 0x400007e8, 0x40000830, 0x40000878, 0x400008c0, 0x40000908,
     0x40000950, 0x40000998, 0x400009e0, 0x40000a28, 0x40000a70, 0x40000ab8, 0x40000b00, 0x40000b48, 0x40000b90,
     0x40000bd8, 0x40000c20, 0x40000c68, 0x40000cb0, 0x40000cf8
 };
-extern "C" void *LifeHelpTextWindow_New(s32 a, void *b);
-extern "C" void SeasonHelpWindow_SetVisible(void *p, s32 n);
 extern "C" void SeasonScreen_SetHelpOverlayStep(void *p, s32 n);
 #pragma cplusplus on
 /* Builds the shared Season controls and dimming overlay. */
@@ -408,9 +406,9 @@ extern "C" void SeasonScreen_Build(u8 *arg0) {
         Math_SetFourFloats(color, 0.0f, 0.0f, 0.0f, 1.0f));
     if (((Self *)arg0)->vfE8() != 0) {
         if (Match_IsSeasonMode() != 0) {
-            *(void **)(arg0 + 0x2B94) = HelpTextWindow_New(Screen_GetOverlayTasks(arg0), *(void **)(arg0 + 0x2B90));
+            *(void **)(arg0 + 0x2B94) = HelpTextWindow_New((void *)Screen_GetOverlayTasks(arg0), *(void **)(arg0 + 0x2B90));
         } else if (Match_IsLifeMode() != 0) {
-            *(void **)(arg0 + 0x2B94) = LifeHelpTextWindow_New(Screen_GetOverlayTasks(arg0), *(void **)(arg0 + 0x2B90));
+            *(void **)(arg0 + 0x2B94) = LifeHelpTextWindow_New((void *)Screen_GetOverlayTasks(arg0), *(void **)(arg0 + 0x2B90));
         }
         SeasonHelpWindow_SetVisible(*(void **)(arg0 + 0x2B94), 0);
         Node_SetChildrenDrawPass(*(void **)(arg0 + 0x2B90), 8);
@@ -624,9 +622,9 @@ s32 arg2;
 /* Leaves for the next scheduled Season or MLB Life screen. */
 extern "C" void SeasonScreen_GoToQueuedScene(VObj577 *arg0) {
     if (Match_IsSeasonMode() != 0) {
-        arg0->vfC0(SeasonSceneQueue_PopScene(SeasonModeTask_GetSceneQueue(SeasonModeTask_Get())), 0);
+        arg0->vfC0((void *)SeasonSceneQueue_PopScene(SeasonModeTask_GetSceneQueue(SeasonModeTask_Get())), 0);
     } else if (Match_IsLifeMode() != 0) {
-        arg0->vfC0(Life_PopNextScene(LifeSceneQueue_Get()), 0);
+        arg0->vfC0((void *)Life_PopNextScene(LifeSceneQueue_Get()), 0);
     }
     Screen_SetState(arg0, 7);
 }
@@ -636,7 +634,8 @@ extern "C" void SeasonScreen_GoToQueuedScene(VObj577 *arg0) {
 
 #pragma cplusplus on
 /* Leaves the current Season screen for the requested screen. */
-extern "C" void SeasonScreen_GoToScene(VObj577 *arg0, void *arg1, s32 arg2) {
+extern "C" void SeasonScreen_GoToScene(VObj577 *arg0, s32 arg1_, s32 arg2) {
+    void *arg1 = (void *)arg1_;
     if (arg2 != 0) {
         fn_1_5779A8(arg0, 0x1001);
     }
@@ -663,9 +662,10 @@ void SeasonScreen_RequestRosterFiles(void *arg0) {
 }
 
 /* Loads an additional Season screen resource. */
-void SeasonScreen_RequestExtraFile(void *arg0, void *arg1) {
+void SeasonScreen_RequestExtraFile(void *arg0, s32 arg1_) {
+    void *arg1 = (void *)arg1_;
     fn_1_DA864(Scene_GetManager(), SeasonScreen_GetExtraFileList());
-    Scene_AddFile(Scene_GetManager(), SeasonCharacter_GetFile(arg1));
+    Scene_AddFile(Scene_GetManager(), (s32)SeasonCharacter_GetFile((s32)arg1));
 }
 
 #pragma scheduling on
@@ -708,8 +708,6 @@ void SeasonScreen_GetSceneHelpMode(void) {
 
 #pragma cplusplus on
 extern "C" f32 lbl_1_data_14AFC0;
-extern "C" s32 SeasonHelpWindow_GetNode(void *p);
-extern "C" void SeasonHelpWindow_ShowTopic(void *p, s32 n);
 extern "C" void *Screen_GetFader(void *p);
 #pragma inline_depth(0)
 /* Opens the in-screen help overlay and dims the background. */
@@ -725,7 +723,7 @@ extern "C" void SeasonScreen_OpenHelpOverlay(u8 *arg0) {
     if (((Self *)arg0)->vfE8() != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1007);
         arg0[0x2B89] = 0;
-        SeasonHelpWindow_ShowTopic(*(void **)(arg0 + 0x2B94), ((Self *)arg0)->vfEC());
+        SeasonHelpWindow_ShowTopic((u8 *)(*(void **)(arg0 + 0x2B94)), ((Self *)arg0)->vfEC());
         SeasonHelpWindow_SetVisible(*(void **)(arg0 + 0x2B94), 1);
         ((Child *)SeasonScreen_GetOverlayAnchor(arg0))->vf10(1);
         ((Child *)*(void **)(arg0 + 0x2B90))->vf10(1);
@@ -742,7 +740,6 @@ extern "C" void SeasonScreen_OpenHelpOverlay(u8 *arg0) {
 #pragma cplusplus reset
 
 extern f32 lbl_1_data_14AFC0;
-extern s32 SeasonHelpWindow_GetNode(void *);
 #pragma cplusplus on
 struct V577EF8 {
     virtual void vf08(); virtual void vf0C(s32, f32); virtual void vf10(); virtual void vf14(f32);
@@ -840,7 +837,6 @@ void SeasonScreen_HandleHelpOverlayInput(u8 *arg0) {
 
 extern void SlideGroup_Update(void *);
 extern s32 SlideGroup_IsOver(void *);
-extern void SeasonHelpWindow_SetVisible(void *, s32);
 extern s32 ScreenShade_IsFading(u8 *);
 #pragma cplusplus on
 struct VObj57817Cb {
@@ -1031,7 +1027,9 @@ void SeasonFileList_AddFileIds(s32 arg0, s32 *arg1) {
 }
 
 /* Adds one resource to the files the screen needs. */
-void SeasonFileList_AddFileId(s32 arg0, s32 arg1) {
+void SeasonFileList_AddFileId(void *arg0_, void *arg1_) {
+    s32 arg0 = (s32)arg0_;
+    s32 arg1 = (s32)arg1_;
     extern void FileMap_Insert(void *, s32, s32 *, s32 *);
     u8 buf[4];
     s32 local;

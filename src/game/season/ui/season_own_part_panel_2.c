@@ -6,6 +6,7 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/roster_panel.h"
 #include "game/season/postseason_and_records.h"
+#include "game/season/day_simulator.h"
 /* ids of pictures, areas and points of the page */
 /* each button: free and chosen */
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -18,7 +19,6 @@ extern void LeaderBoard_Fill(int, int);
 extern int LeaderBoard_GetCount(void *, int);
 extern int *LeaderBoard_GetEntry(void *, int, int);
 extern void LeaderBoard_Free(void);
-extern s32 Season_GetUserTeam(void);
 #pragma cplusplus on
 struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
@@ -27,16 +27,14 @@ typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 extern s32 Finance_CalcLuxuryTax(void);
 extern void Finance_AddExpense(s32, s32);
 extern const f32 lbl_1_rodata_44B10[];
-extern s32 Season_GetUserLeague(void);
-extern u8 *MonthlyAward_GetPlayer(void *, s32, s32);
-extern u8 *MonthlyAward_GetRookie(void *, s32);
-extern u8 *MonthlyAward_GetReliever(void *);
+extern void *MonthlyAward_GetPlayer(void *, s32, s32);
+extern void *MonthlyAward_GetRookie(void *, s32);
+extern void *MonthlyAward_GetReliever(void *);
 extern void SeasonTrophies_AddMonthlyBatter(void);
 extern void SeasonTrophies_AddMonthlyPitcher(void);
 extern void SeasonTrophies_AddMonthlyRookie(void);
 extern void SeasonTrophies_AddMonthlyReliever(void);
 
-s32 Season_GetUserTeam(void);
 typedef struct Slot6D2104 { u8 b[0x18]; } Slot6D2104;
 extern void StandingsSortEntry_Init(void *);
 extern s32 StandingsRow_IsTeam(void *, s32);
@@ -369,7 +367,7 @@ void Finance_AddStandingsIncome(void) {
         q++;
     } while (q < slots + 32);
     memset(slots, 0, 0x300);
-    id = Season_GetUserTeam();
+    id = (s32)Season_GetUserTeam();
     count = Season_CountTeams();
     Standings_SortAllTeams(slots, count);
     p = slots;
@@ -389,21 +387,21 @@ int Finance_IsInDebt(void *arg0) {
 
 void SeasonTrophies_AddMonthlyAwards(void *arg0) {
     s32 a = Season_GetUserLeague();
-    s32 b = Season_GetUserTeam();
+    s32 b = (s32)Season_GetUserTeam();
     u8 *p;
-    p = MonthlyAward_GetPlayer(arg0, 1, a);
+    p = (u8 *)MonthlyAward_GetPlayer(arg0, 1, a);
     if (*(s32 *)(p + 0x18) == b) {
         SeasonTrophies_AddMonthlyBatter();
     }
-    p = MonthlyAward_GetPlayer(arg0, 0, a);
+    p = (u8 *)MonthlyAward_GetPlayer(arg0, 0, a);
     if (*(s32 *)(p + 0x18) == b) {
         SeasonTrophies_AddMonthlyPitcher();
     }
-    p = MonthlyAward_GetRookie(arg0, a);
+    p = (u8 *)MonthlyAward_GetRookie(arg0, a);
     if (*(s32 *)(p + 0x18) == b) {
         SeasonTrophies_AddMonthlyRookie();
     }
-    p = MonthlyAward_GetReliever(arg0);
+    p = (u8 *)MonthlyAward_GetReliever(arg0);
     if (*(s32 *)(p + 0x18) == b) {
         SeasonTrophies_AddMonthlyReliever();
     }
@@ -413,7 +411,7 @@ extern S6D22C8 Awards_GetWinner(s32, s32);
 extern S6D22C8 *Postseason_GetMvp(void);
 void SeasonTrophies_AddYearAwards(void) {
     s32 a = Season_GetUserLeague();
-    s32 id = Season_GetUserTeam();
+    s32 id = (s32)Season_GetUserTeam();
     s32 x;
     x = Awards_GetWinner(0, a).x;
     if (x == id) SeasonTrophies_AddLeagueMvp();
@@ -460,7 +458,7 @@ void SeasonTrophies_AddLeaderTitles(void) {
     LeaderBoard_New();
     LeaderBoard_Get();
     LeaderBoard_Fill(1, 0);
-    team = Season_GetUserTeam();
+    team = (s32)Season_GetUserTeam();
     a = ((void *(*)(s32))Team_GetLeague)(team);
     for (i = 0; i <= 9; i++) {
         n = LeaderBoard_GetCount(a, i);

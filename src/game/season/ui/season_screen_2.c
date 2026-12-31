@@ -12,6 +12,9 @@
 #include "engine/2d/picture_group.h"
 #include "game/season/ui/team_player_info_list.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/system/task.h"
+#include "game/season/ui/stats_row_list.h"
+#include "game/ui/page_scroll_list.h"
 #define L57B958_DEFINED
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void Pane_SetPos(void *, void *);
@@ -56,7 +59,6 @@ struct Obj576AA4 {
 };
 #pragma cplusplus reset
 
-extern void *Task_Start(void *, s32, s32);
 extern void *RosterEventList_Create(void *, void *);
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -131,7 +133,7 @@ extern "C" void *RosterEventList_New(s32 arg0, s32 arg1, void *arg2) {
     }
     VObjC *p = (VObjC *)obj;
     if (p != NULL) {
-        p = (VObjC *)Task_Start(p, arg0, -1);
+        p = (VObjC *)Task_Start(p, (void *)arg0, -1);
         if (p != NULL) {
             p->vf40(arg1);
         }
@@ -140,7 +142,6 @@ extern "C" void *RosterEventList_New(s32 arg0, s32 arg1, void *arg2) {
 }
 #pragma cplusplus reset
 
-extern s32 ScrollListBase_GetIndex(void *);
 extern void *lbl_1_data_14AE68[];
 /* Prepares empty rows for a roster event list. */
 void *RosterEventList_Create(void *arg0, void *arg1) {
@@ -238,7 +239,6 @@ extern void ScrollListBase_ShowPageCounter(void *, s32, void *);
 extern void *TabbedRowList_GetRow(void *, s32);
 extern void *TabbedRowList_GetPanel(void *);
 extern void *TabbedRowList_SetDisplay(void *, void *);
-extern void TabbedRowList_BuildRows(void *, void *);
 typedef struct {
     u8 pad[0xF0C];
     void *title;
@@ -375,7 +375,7 @@ void RosterEventList_ClearEvents(void *arg0) {
 /* Finds the player associated with the highlighted event. */
 u16 RosterEventList_GetSelectedPlayer(void *arg0) {
     if (*(s32 *)((u8 *)arg0 + 0xF08) != 0) {
-        u8 *p = *(u8 **)((u8 *)arg0 + ScrollListBase_GetIndex((u8 *)arg0) * 8 + 0xE14);
+        u8 *p = *(u8 **)((u8 *)arg0 + (s32)ScrollListBase_GetIndex((u8 *)arg0) * 8 + 0xE14);
         if (p[0x15] == 2) {
             return 0;
         }
@@ -431,12 +431,6 @@ extern "C" void RosterEventList_DrawVisibleEvents(Obj576AA4 *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void ScrollListBase_ClearCustomSteps(void *);
-extern "C" void ScrollListBase_Init(u8 *, void *, s32);
-extern "C" void ScrollListBase_InitClip(u8 *, s32);
-extern "C" u8 ScrollListBase_IsActive(void *);
-extern "C" void ScrollListBase_SetPosition(void *, void *);
-extern "C" void ScrollListBase_SetVisible(void *, void *);
 extern "C" s32 ScrollList_IsCursorActive(const void *);
 extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
 extern "C" s32 ScrollList_IsSliding(void *);

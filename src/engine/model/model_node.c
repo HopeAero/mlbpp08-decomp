@@ -5,6 +5,9 @@
 #include "engine/file/depth_clear.h"
 #include "engine/model/model_render.h"
 #include "engine/model/default_render.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/gfx.h"
+#include "engine/gfx/render_state.h"
 #pragma cplusplus on
 struct VObj800156C4 {
     virtual void vf08();
@@ -33,8 +36,6 @@ struct Owner800156E0 { char pad[0xF8]; Unk800157E0Ref *obj; char padFC[4]; s32 m
 #pragma cplusplus reset
 #include "draw_passes.h"
 
-void *FileData_GetAddress(s32, s32);
-s32 FileData_LoadMaterials(s32, s32);
 extern s32 gModelNodeType;
 int Node3D_QueryType(int, void *, int *);
 void *FileData_LoadModel(s32 arg0, s32 arg1) {
@@ -43,7 +44,7 @@ void *FileData_LoadModel(s32 arg0, s32 arg1) {
     void *p = FileData_GetAddress(arg0, arg1);
     if (p != NULL) {
         M2C_FIELD(p, s32 *, 8) = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 8));
-        M2C_FIELD(p, s32 *, 0xC) = FileData_LoadMaterials(arg0, M2C_FIELD(p, s32 *, 0xC));
+        M2C_FIELD(p, s32 *, 0xC) = (s32)FileData_LoadMaterials(arg0, M2C_FIELD(p, s32 *, 0xC));
         M2C_FIELD(p, s32 *, 0x10) = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x10));
         for (i = 1, off = 4; i < M2C_FIELD(p, u32 *, 0x14); i++, off += 4) {
             *(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off) = (s32)FileData_GetAddress(arg0, *(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off));
@@ -61,7 +62,8 @@ int ModelNode_QueryType(int arg0, void *arg1, int *arg2) {
 }
 
 #pragma cplusplus on
-extern "C" void ModelNode_SetModel(VObj800156C4 *arg0, s32 arg1) {
+extern "C" void ModelNode_SetModel(VObj800156C4 *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     *(s32 *)((u8 *)arg0 + 0xF0) = arg1;
     arg0->vf3C();
 }
@@ -250,8 +252,6 @@ extern "C" s32 ModelNode_FillDefaults(Unk800157E0Owner *arg0) {
 }
 extern "C" void Node3D_TurnToCamera(void *);
 extern "C" s32 Node_GetColor(void *);
-extern "C" void Gfx_SetTevColor(s32, s32);
-extern "C" void RenderState_Use(s32);
 extern "C" s32 Node3D_GetWorldMatrix(void *);
 extern "C" s32 gGraphics;
 extern "C" void ModelNode_Draw(void *arg0) {
@@ -264,8 +264,8 @@ extern "C" void ModelNode_Draw(void *arg0) {
         arg = M2C_FIELD(info, s32 *, 0xC);
     }
     Node3D_TurnToCamera(arg0);
-    Gfx_SetTevColor(gGraphics, Node_GetColor(arg0));
-    RenderState_Use(M2C_FIELD(arg0, s32 *, 0xF4));
+    Gfx_SetTevColor((void *)gGraphics, (f32 *)Node_GetColor(arg0));
+    RenderState_Use((void * *)M2C_FIELD(arg0, s32 *, 0xF4));
     M2C_FIELD(arg0, Unk80015C10Target **, 0xFC)->vf14(arg);
     M2C_FIELD(arg0, Unk80015C10Target **, 0xFC)->vf34(Node3D_GetWorldMatrix(arg0));
     if (M2C_FIELD(arg0, s32 *, 0x100) == 1) {

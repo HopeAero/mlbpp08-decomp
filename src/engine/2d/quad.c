@@ -6,6 +6,7 @@
 #include "engine/file/depth_clear.h"
 #include "engine/gfx/render_state.h"
 #include "engine/system/tex_set.h"
+#include "engine/gfx/gfx.h"
 #pragma cplusplus on
 struct VObj8001C360 {
     virtual void vf08();
@@ -224,17 +225,7 @@ static inline Mtx44_8001C4BC *Projection_8001C4BC(void *r) { return &((Renderer_
 void Quad_Draw(void *arg0) {
     extern s32 gGraphics;
     extern const f32 lbl_8031BDE8;
-    extern void *Gfx_GetTextures(s32);
-    extern void Gfx_SetTextured(s32, s32);
-    extern void Gfx_SetVertexColor(s32, s32);
-    extern void Gfx_SetViewport(s32, Viewport_8001C4BC *);
-    extern Viewport_8001C4BC *Gfx_GetViewport(s32);
-    extern void fn_80045DF8(s32, Mtx34_8001C4BC *);
-    extern void Gfx_SetProjection(s32, Mtx44_8001C4BC *);
-    extern void fn_80046030(s32, Mtx34_8001C4BC *);
-    extern void Gfx_SetVirtualScreenCamera(s32);
-    extern void Gfx_SetTevColor(s32, f32 *);
-    extern void Mtx_MultVec4(Vec4_8001C4BC *, Mtx34_8001C4BC *, Vec4_8001C4BC *);
+    extern void Mtx_MultVec4(f32 *, void *, void *);
     extern void GXSetVtxDesc(s32, s32);
     extern void GXClearVtxDesc(void);
     extern void GXSetVtxAttrFmt(s32, s32, s32, s32, s32);
@@ -254,20 +245,20 @@ void Quad_Draw(void *arg0) {
     f32 z;
 
     RenderState_Use(self->renderState);
-    TexSet_Reset(Gfx_GetTextures(gGraphics));
-    Gfx_SetTevColor(gGraphics, self->tint);
-    Gfx_SetVertexColor(gGraphics, 1);
-    Gfx_SetTextured(gGraphics, 0);
+    TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+    Gfx_SetTevColor((void *)gGraphics, self->tint);
+    Gfx_SetVertexColor((void *)gGraphics, 1);
+    Gfx_SetTextured((void *)gGraphics, 0);
     SetVec4_8001C4BC(&corners, 0.0f, 0.0f, 0.0f, 0.0f);
     SetVec4_8001C4BC(&unused, 0.0f, 0.0f, 0.0f, 0.0f);
     SetVec4_8001C4BC(&first, self->rect.left, self->rect.top, 0.0f, 1.0f);
     SetVec4_8001C4BC(&second, self->rect.right, self->rect.bottom, 0.0f, 1.0f);
-    Mtx_MultVec4(&firstPlaced, &self->placement, &first);
+    Mtx_MultVec4((f32 *)&firstPlaced, &self->placement, &first);
     first.x = firstPlaced.x;
     first.y = firstPlaced.y;
     first.z = firstPlaced.z;
     first.w = firstPlaced.w;
-    Mtx_MultVec4(&secondPlaced, &self->placement, &second);
+    Mtx_MultVec4((f32 *)&secondPlaced, &self->placement, &second);
     second.x = secondPlaced.x;
     second.y = secondPlaced.y;
     second.z = secondPlaced.z;
@@ -277,11 +268,11 @@ void Quad_Draw(void *arg0) {
     corners.z = second.x;
     corners.w = second.y;
     z = lbl_8031BDE8 + self->depth;
-    viewport = *Gfx_GetViewport(gGraphics);
+    viewport = *(Viewport_8001C4BC *)Gfx_GetViewport(gGraphics);
     memcpy(&projection, Projection_8001C4BC((void *)gGraphics), 0x40);
     modelView = ((Renderer_8001C4BC *)gGraphics)->modelView;
     view = ((Renderer_8001C4BC *)gGraphics)->view;
-    Gfx_SetVirtualScreenCamera(gGraphics);
+    Gfx_SetVirtualScreenCamera((void *)gGraphics);
     Pane_SetScissor(self);
     GXClearVtxDesc();
     GXSetVtxDesc(9, 1);
@@ -297,11 +288,11 @@ void Quad_Draw(void *arg0) {
     Color_8001C4BC(self->color[2].r, self->color[2].g, self->color[2].b, self->color[2].a);
     Vertex_8001C4BC(corners.z, corners.w, z);
     Color_8001C4BC(self->color[3].r, self->color[3].g, self->color[3].b, self->color[3].a);
-    Gfx_SetProjection(gGraphics, &projection);
-    fn_80045DF8(gGraphics, &modelView);
-    fn_80046030(gGraphics, &view);
-    Gfx_SetViewport(gGraphics, &viewport);
-    Gfx_SetVertexColor(gGraphics, 0);
+    Gfx_SetProjection((void *)gGraphics, &projection);
+    fn_80045DF8((void *)gGraphics, &modelView);
+    fn_80046030((void *)gGraphics, &view);
+    Gfx_SetViewport((void *)gGraphics, &viewport);
+    Gfx_SetVertexColor((void *)gGraphics, 0);
 }
 
 #pragma cplusplus on

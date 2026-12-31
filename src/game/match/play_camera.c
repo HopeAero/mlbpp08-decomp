@@ -12,6 +12,7 @@
 #include "game/stadium/chase_field.h"
 #include "game/stadium/stadium.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/match/walked_in_run_scene.h"
 /* fields of the play (gField), of the match (gMatch) and of the camera itself */
 #define PLAY(type, off) (*(type *)(gField + (off)))
 #define RUNNER(type, i, off) (*(type *)(gField + (i) * 0xAC + (off)))
@@ -898,7 +899,6 @@ void PlayCamera_StartHomeRunMode(u8 *arg0) {
 }
 #pragma ppc_iro_level 0
 typedef struct { s32 v[4]; u32 flags; s32 w[11]; } Pad_6EEBB8;
-extern Pad_6EEBB8 *Input_GetPad(s32);
 static State_6ED57C s1650F4 = { 0, -1, (s32)PlayCamera_UpdateStandsView };
 /* the original has this copy too, which nothing reads: the one of the helper's own body */
 State_6ED57C s165100 = { 0, -1, (s32)PlayCamera_UpdateStandsView };
@@ -934,7 +934,7 @@ void PlayCamera_UpdateHomeRunMode(u8 *arg0) {
     Pad_6EEBB8 pad;
     f32 speed;
     Buttons_GetHeld(Buttons_Get(), 0, 0);
-    pad = *Input_GetPad(0);
+    pad = *(Pad_6EEBB8 *)Input_GetPad(0);
     if (PLAY(u8, 0x3200) == 0 && PLAY(u8, 0x31FE) == 0 && (pad.flags & 0x80) && PLAY(u16, 2) > 25 && PLAY(u16, 2) < 100) {
         CAM(State_6ED57C, 0xBC) = s16510C;
         return;
@@ -1090,7 +1090,7 @@ void PlayCamera_UpdateStandsView(u8 *arg0) {
         aimAtBall_6EEBB8(arg0);
         CAM(State_6ED57C, 0xBC) = s16513C;
     } else {
-        pad = *Input_GetPad(0);
+        pad = *(Pad_6EEBB8 *)Input_GetPad(0);
         if (pad.flags & 0x40) {
             if (CAM(s32, 0x264) != 9) {
                 setView_6EEBB8(arg0, 9);

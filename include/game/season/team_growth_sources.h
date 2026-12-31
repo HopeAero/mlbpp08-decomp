@@ -28,6 +28,7 @@ void GrowthResult_Create(void *);
 s32 TeamGrowth_HasSource(void *, s32);
 void GrowthIndexList_Add(void *, void *);
 s32 Growth_ConvertPoints(s32, void *, void *, s32 *, s32 *, s32 *);
+void *fn_1_687C7C(void *);
 
 #ifdef __cplusplus
 }

@@ -12,6 +12,10 @@
 #include "game/ui/form_icon.h"
 #include "game/ui/label_and_slides.h"
 #include "engine/2d/palette_anim.h"
+#include "engine/2d/picture.h"
+#include "engine/file/file_data.h"
+#include "engine/file/surf_builder.h"
+#include "game/life/life_trait_panel.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -20,7 +24,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern s32 lbl_1_data_53AF0[];
-extern void Picture_Load(void *, s32, s32);
 extern const f32 lbl_1_rodata_18588[];
 extern void SuccessStatusPanel_DrawMoney(void *);
 extern void SuccessStatusPanel_DrawVitality(void *);
@@ -44,18 +47,12 @@ typedef struct S1FC75C {
 } S1FC75C;
 extern void SuccessStatusPanel_ShowVitalityWarning(S1FC75C *);
 
-extern int SurfBuilder_Create(int);
 
-extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
-extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
-extern s32 SurfBuilder_Build(s32, s32);
-extern void Picture_SetData(s32, s32);
 
 extern u8 lbl_1_bss_E850[];
 #include "item_data.h"
 extern void *FormIcon_New(void *, void *);
 extern void *PlayerPlate_New(void *, s32);
-extern s16 *Layout_GetArea(s32, s32);
 extern void SuccessStatusPanel_UpdateAutoHide(void *);
 extern void Picture_SetPalettes(void *, void *);
 #pragma cplusplus on
@@ -615,9 +612,9 @@ extern "C" void SuccessStatusPanel_RefreshState(void *arg) {
         delete obj;
         *(S1FC120Obj **)(arg0 + 0x60) = 0;
     }
-    *(s32 *)(arg0 + 0x60) = SurfBuilder_Create(0x40);
+    *(s32 *)(arg0 + 0x60) = (s32)SurfBuilder_Create(0x40);
     SuccessStatusPanel_DrawPicture(arg0, 0, 0x13, 0x112, 0x180);
-    Picture_SetData(*(s32 *)(arg0 + 0x6C), SurfBuilder_Build(*(s32 *)(arg0 + 0x60), 1));
+    Picture_SetData((void *)(*(s32 *)(arg0 + 0x6C)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x60)), 1)));
     Pane_SetY(*(void **)(arg0 + 0x6C), (f32)(s8)arg0[0x99]);
     SuccessStatusPanel_DrawName(arg0);
     SuccessStatusPanel_DrawCondition(arg0);
@@ -634,18 +631,17 @@ extern "C" void SuccessStatusPanel_DrawLabels(u8 *arg0) {
         delete obj;
         *(S1FC120Obj **)(arg0 + 0x64) = 0;
     }
-    *(s32 *)(arg0 + 0x64) = SurfBuilder_Create(0x40);
+    *(s32 *)(arg0 + 0x64) = (s32)SurfBuilder_Create(0x40);
     for (i = 0; i < 5; i++) {
         SuccessStatusPanel_DrawPicture(arg0, 1, i + 0xE, 8, 0x140);
     }
-    Picture_SetData(*(s32 *)(arg0 + 0x70), SurfBuilder_Build(*(s32 *)(arg0 + 0x64), 1));
+    Picture_SetData((void *)(*(s32 *)(arg0 + 0x70)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x64)), 1)));
     Pane_SetY(*(void **)(arg0 + 0x70), (f32)(s8)arg0[0x98]);
 }
 
 #pragma cplusplus on
 /* Draws the name of the player with the colour of his positions. */
-extern "C" s32 PlayerPlate_ChooseBack();
-extern "C" u8 Player_GetAptitude(u8 *, s32);
+extern "C" u8 Player_GetAptitude(void *, s32);
 void SuccessStatusPanel_DrawName(void * p_) {
     extern const u32 lbl_1_rodata_185A4[];
     extern const f32 lbl_1_rodata_185A0[];
@@ -776,7 +772,7 @@ extern "C" void SuccessStatusPanel_DrawMoney(void *arg0) {
             neg = 1;
         }
     }
-    Picture_SetData((s32)((S *)arg0)->x74, SurfBuilder_Build((s32)((S *)arg0)->x68, 1));
+    Picture_SetData((void *)((s32)((S *)arg0)->x74), (void *)((s32)SurfBuilder_Build((void *)((s32)((S *)arg0)->x68), 1)));
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
@@ -863,7 +859,7 @@ extern "C" void SuccessStatusPanel_DrawVitality(void *arg0) {
 
 /* Draws one small picture or digit on a layer of the panel. */
 extern "C" void SuccessStatusPanel_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + arg1 * 4 + 0x60), 0x109B, lbl_1_data_53AF0[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x60)), 0x109B, lbl_1_data_53AF0[arg2], arg3, arg4);
 }
 
 extern "C" {
@@ -938,7 +934,7 @@ extern "C" void SuccessStatusPanel_DrawAbilities(void *arg0) {
     }
     for (i = 0; i < 9; i++) {
         if (p->x14E & (1 << i)) {
-            Picture_SetData((s32)p->xC0[i], SurfBuilder_Build((s32)p->x9C[i], 1));
+            Picture_SetData((void *)p->xC0[i], (void *)((s32)SurfBuilder_Build((void *)p->x9C[i], 1)));
             k = -1;
             if (p->x14D == 1) {
                 if (i >= 2) {
@@ -955,19 +951,18 @@ extern "C" void SuccessStatusPanel_DrawAbilities(void *arg0) {
     }
 }
 
-extern "C" s32 FileData_LoadPalette(s32, s32);
-extern "C" u8 Player_GetAptitude(u8 *, s32);
+extern "C" u8 Player_GetAptitude(void *, s32);
 
 /* Draws the plate behind the abilities. */
 extern "C" void SuccessStatusPanel_DrawPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SurfBuilder_AddGroupAt(*(s32 *)(arg0 + 0x9C), 0x109B, lbl_1_data_53B48[arg0[0x14D]][arg1], arg2, arg3);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x9C)), 0x109B, lbl_1_data_53B48[arg0[0x14D]][arg1], arg2, arg3);
     *(u16 *)(arg0 + 0x14E) |= 1;
 }
 
 /* Draws a digit, letter or position on a layer, coloured by the bonus. */
 extern "C" void SuccessStatusPanel_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, s32 arg5) {
     u16 *flags;
-    SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + arg1 * 4 + 0x9C), 0x109B, lbl_1_data_53B78[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x9C)), 0x109B, lbl_1_data_53B78[arg2], arg3, arg4);
     if (arg1 > 1) {
         (arg0 + arg1)[0x144] = arg5 < 0 ? 3 : arg5 > 0;
     }
@@ -983,7 +978,7 @@ extern "C" void SuccessStatusPanel_LoadColors(u8 *arg0) {
     s32 *b = (s32 *)(arg0 + 0x198);
     s32 i;
     for (i = 0; i < 5; i++) {
-        a[0x66] = FileData_LoadPalette(0x109B, lbl_1_data_5405C[i]);
+        a[0x66] = (s32)FileData_LoadPalette(0x109B, lbl_1_data_5405C[i]);
         a++;
         *(s32 *)(q + 0x170) = 1;
         *(s32 **)(q + 0x174) = b;

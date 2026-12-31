@@ -6,10 +6,20 @@
 #include "game/life/life_day_plan.h"
 #include "game/life/life_menu.h"
 #include "game/life/life_position_panel.h"
-#include "game/life/life_start_days.h"
 #include "game/season/all_star_data.h"
 #include "game/season/condition_and_rotation.h"
 #include "game/season/day_simulator.h"
+#include "game/life/life_player.h"
+#include "game/season/performance_score.h"
+#include "game/season/season_dates.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 Life_GetDaysToStart(s32);
+s32 Life_HasNextStart(void);
+#ifdef __cplusplus
+}
+#endif
 static s32 s_table4D0774_labels[20] = {
     0x40001388, 0x400013D0, 0x40001418, 0x40001460, 0x400014A8,
     0x400014F0, 0x40001538, 0x40001580, 0x400015C8, 0x40001610,
@@ -36,8 +46,6 @@ static s32 s_table4D0774_headsB[6] = {
 };
 static s32 s_table4D0774_headsC[2] = { 0x400739CC, 0x400739D0 };
 static s32 s_table4D0774_style = 1;
-s32 Life_IsPitcher(void);
-extern void *Life_GetPlayerSlot(void);
 #pragma cplusplus on
 class Unk4CE03C {
 public:
@@ -91,7 +99,6 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 Life_IsPlayerInMajors(void);
 
 #pragma dont_inline on
 
@@ -149,7 +156,6 @@ extern "C" {
 #pragma cplusplus reset
 
 #pragma dont_inline on
-extern s32 Life_GetPlayerTeam(void);
 
 #pragma dont_inline reset
 
@@ -263,18 +269,14 @@ s32 LifePlan_GetDetail(void *arg0) {
 #pragma cplusplus on
 extern "C" s32 Season_GetNextDay(void *, s32);
 extern "C" int Life_IsDebutWithinWeek(void);
-extern "C" s32 Season_IsRuleDay(void *, s32, void *);
 extern "C" s32 Season_IsInPeriod(void *, s32, s32);
-extern "C" s32 Life_IsPlayerInMinors(void);
 #pragma opt_lifetimes off
 #pragma dont_inline on
 extern "C" s32 Roster_GetSlotPitcherRole(void *);
-extern "C" s32 Roster_CountMajorsPitchers(s32);
-extern "C" s32 Roster_CountFitFielders(s32);
-extern "C" s32 Contract_WillBeFreeAgent(u16, s32);
+extern "C" s32 Contract_WillBeFreeAgent(void *, s32);
 extern "C" s32 Season_IsEventDay(void *, s32, u32);
 extern "C" s32 Travel_IsNeeded(void *, s32);
-extern "C" s32 Contract_GetYears(u16);
+extern "C" s32 Contract_GetYears(void *);
 struct V4C80AC;
 extern "C" V4C80AC *fn_1_62B6A4(void);
 struct V4C7AA8 { virtual s32 vf08(s32); };
@@ -297,12 +299,12 @@ extern "C" void Life_PlanDay(u8 *self_, s32 id) {
     }
     if (Player_GetCondition((u16)Life_GetPlayerId()) == 6) {
         d = 3;
-    } else if (!Season_IsRuleDay(Season_GetCalendar(), 1, (void *)id)) {
+    } else if (!Season_IsRuleDay((s32)Season_GetCalendar(), 1, (u32)((void *)id))) {
         if (!Life_GetDaysToStart(1)) {
             d = 2;
         } else if (Life_IsPlayerInMinors() && Life_IsPitcher()) {
             d = 3;
-        } else if (!(u8)Roster_GetSlotPitcherRole(Life_GetPlayerSlot())) {
+        } else if (!(u8)Roster_GetSlotPitcherRole((void *)Life_GetPlayerSlot())) {
             s32 r = Life_GetDaysToStart(1);
             d = 3;
             if (!r) d = 2;
@@ -312,10 +314,10 @@ extern "C" void Life_PlanDay(u8 *self_, s32 id) {
         d = 3;
     }
     if (Life_IsPitcher()) {
-        if ((u8)Roster_CountMajorsPitchers(b) <= 1) {
+        if ((u8)Roster_CountMajorsPitchers((void *)b) <= 1) {
             d = 2;
         }
-    } else if ((u8)Roster_CountFitFielders(b) <= 9) {
+    } else if ((u8)Roster_CountFitFielders((void *)b) <= 9) {
         d = 2;
     }
     if (id == (u16)Life_GetDebutDay()) {
@@ -340,12 +342,12 @@ extern "C" void Life_PlanDay(u8 *self_, s32 id) {
         LifePlan_SetAct((s32 *)self_, 3, 5, 1);
         return;
     }
-    if (!(u8)Contract_GetYears((u16)a)) {
+    if (!(u8)Contract_GetYears((void *)((u16)a))) {
         if (Season_IsInPeriod(Season_GetCalendar(), 0xc, id) && !fn_1_4A398C()) {
             LifePlan_SetAct((s32 *)self_, 3, 5, 1);
             return;
         }
-        if (Season_IsInPeriod(Season_GetCalendar(), 0xd, id) && Contract_WillBeFreeAgent((u16)a, 0)) {
+        if (Season_IsInPeriod(Season_GetCalendar(), 0xd, id) && Contract_WillBeFreeAgent((void *)((u16)a), 0)) {
             LifePlan_SetAct((s32 *)self_, 3, 5, 2);
             return;
         }
@@ -387,12 +389,10 @@ struct V4C80AC { virtual s32 vf08(s32); };
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V4C7F20 { virtual s32 vf08(); virtual s32 vf0C(); virtual s32 vf10(u16 id); };
-extern "C" s32 Life_GetPlayerTeam(void);
 extern "C" void *Season_GetCalendar(void);
-extern "C" s32 Schedule_HasTeamGame(s32, s32);
+extern "C" s32 Schedule_HasTeamGame(void *, s32);
 extern "C" V4C7F20 *fn_1_CD824(void);
 extern "C" s32 Season_IsSpringTraining(void *);
-extern "C" s32 Life_IsPlayerInMajors(void);
 #pragma push
 #pragma dont_inline off
 static inline s32 L4C7F20_CountDays(void) {
@@ -409,7 +409,7 @@ static inline s32 L4C7F20_CountDays(void) {
             if (Season_IsInPeriod(Season_GetCalendar(), 8, day) == 0) {
                 return -1;
             }
-            if (day >= limit && Schedule_HasTeamGame(day, team) != 0) {
+            if (day >= limit && Schedule_HasTeamGame((void *)day, team) != 0) {
                 return count;
             }
             count++;
@@ -445,8 +445,6 @@ int Life_IsDebutWithinWeek(void) {
 
 #pragma cplusplus on
 extern "C" void *Season_GetCalendar(void);
-extern "C" s32 Season_IsWinter(void *);
-extern "C" s32 Season_IsCampTime(void *);
 extern "C" int Life_IsDebutWithinWeek(void);
 extern "C" s32 Life_HasNextStart(void) {
     u16 id = Life_GetPlayerId();
@@ -464,7 +462,7 @@ extern "C" s32 Life_HasNextStart(void) {
     if (Life_IsDebutWithinWeek() != 0) {
         return 0;
     }
-    if (Season_IsRuleDay(Season_GetCalendar(), 1, Season_GetToday()) != 0 && AllStar_IsPlayerSelected(id) != 0) {
+    if (Season_IsRuleDay((s32)Season_GetCalendar(), 1, (u32)Season_GetToday()) != 0 && AllStar_IsPlayerSelected(id) != 0) {
         return 0;
     }
     n = Life_GetDaysToStart(1);

@@ -18,6 +18,9 @@ void PaletteAnim_Load(void *, s32, void *);
 void PaletteAnim_SetPlaying(void *, s32);
 void PaletteAnim_SetLoop(void *, s32);
 s32 PictureGroup_Load(void *, s32, u32);
+void PaletteAnim_New(void *);
+void PaletteAnim_SetPicture(void *, void *);
+void PaletteAnim_SetPart(void *, void *);
 
 #ifdef __cplusplus
 }

@@ -25,6 +25,10 @@
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/season/season_dates.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/looks_editor.h"
+#include "game/league/league_flow.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/screen_shade.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -70,7 +74,6 @@ struct Ptmf646A48 {
 #pragma cplusplus reset
 extern void Scene_HideBackground(void);
 extern s32 Input_IsAcceptPressed(s32);
-extern void Screen_SetState(void *, int);
 extern void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus on
 class Obj64996C { public: virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7(); virtual void c8(); virtual void c9(); virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4(); virtual void e5(); virtual void vC0(s32, s32); };
@@ -122,9 +125,7 @@ struct Obj661704 : Obj661704Base {
 };
 #pragma cplusplus reset
 extern void SeasonScreen_Init(void *);
-extern void fn_1_16070(void *, s32);
 extern void fn_1_CC7C8(void *, s32);
-extern void *Season_GetCalendar(void);
 #pragma cplusplus on
 extern "C" void SeasonScreen_Init(void *);
 #pragma cplusplus reset
@@ -159,20 +160,16 @@ extern void WindowHolder_Init(void *, int);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 void SeasonScreen_Refresh(void *);
-void fn_1_14348(void);
-void fn_1_17308(void *);
 
 #define N_COLOR(n) (*(s32 *)((n) + 0x148))
 #define N_PAR(n) (*(u8 **)((n) + 0x14C))
 #define N_L(n) (*(u8 **)((n) + 0x150))
 #define N_R(n) (*(u8 **)((n) + 0x154))
 
-extern void PictureHolder_InitNull(s32 *);
 extern void Screen_Update(void *);
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
-void *Screen_GetLayer(void *, int);
 
 #pragma cplusplus on
 
@@ -211,9 +208,7 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) B647ED4;
 
 #pragma dont_inline on
 extern void *lbl_1_data_1574D0[];
-extern void *Memory_DestroyHolder(void *, s32);
 extern void NodeHolder_Init(void *, int);
-extern void WindowHolder_InitNull(s32 *);
 
 void * SeasonTextRoll_Create(void * self_) {
     void SeasonTextRollShadeHolder_Init(int* arg0, int arg1);
@@ -331,9 +326,7 @@ void SeasonTextRoll_RequestFiles(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *PictureHolder_Get(void *);
 extern "C" void ParkPicture_Load(void *, void *, int);
-extern "C" VObjDel649A74 *ScreenShade_Add(void *);
 extern "C" VT64AAFC *SeasonTextRollShadeHolder_Get(void *);
 extern "C" void NodeHolder_Set(void *, void *);
 extern "C" s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
@@ -357,7 +350,6 @@ extern "C" s32 Rect_GetHeight(void *);
 extern "C" void Window_AddTextAtXY(void *, s32, s32, s16, s16);
 extern "C" void PlayerRowHolder_Set(void *, void *);
 extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
-extern "C" Blk20 *AllStar_GetMvp(void);
 extern "C" void *Postseason_GetMvp(void);
 extern "C" void Pane_CalcTreeScreenRect(void *, void *);
 static const s32 pairs[6][2] = { {0,0}, {0,1}, {0,2}, {1,0}, {1,1}, {1,2} };
@@ -392,14 +384,14 @@ extern "C" void SeasonTextRoll_Build(u8 *arg0) {
     s32 &y = *(s32 *)(arg0 + 0x2CCC);
 
     SeasonScreen_Build(arg0);
-    PictureHolder_Set(arg0 + 0x2D6C, Picture_AddEmpty(Screen_GetLayer(arg0, 1)));
-    PictureHolder_Set(arg0 + 0x2D70, Picture_AddEmpty(Screen_GetLayer(arg0, 1)));
-    ParkPicture_Load(PictureHolder_Get(arg0 + 0x2D6C), Season_GetTeamStadium(Season_GetUserTeam()), 1);
-    ParkPicture_Load(PictureHolder_Get(arg0 + 0x2D70), Season_GetTeamStadium(Season_GetUserTeam()), 0);
-    SeasonTextRollShadeHolder_Replace((VObjDel649A74 **)(arg0 + 0x2DFC), ScreenShade_Add(Screen_GetLayer(arg0, 1)));
+    PictureHolder_Set(arg0 + 0x2D6C, Picture_AddEmpty((void *)Screen_GetLayer(arg0, 1)));
+    PictureHolder_Set(arg0 + 0x2D70, Picture_AddEmpty((void *)Screen_GetLayer(arg0, 1)));
+    ParkPicture_Load((void *)PictureHolder_Get((s32 *)(arg0 + 0x2D6C)), Season_GetTeamStadium(Season_GetUserTeam()), 1);
+    ParkPicture_Load((void *)PictureHolder_Get((s32 *)(arg0 + 0x2D70)), Season_GetTeamStadium(Season_GetUserTeam()), 0);
+    SeasonTextRollShadeHolder_Replace((VObjDel649A74 **)(arg0 + 0x2DFC), (VObjDel649A74 *)ScreenShade_Add((void *)Screen_GetLayer(arg0, 1)));
     Pane_SetRoot(SeasonTextRollShadeHolder_Get(arg0 + 0x2DFC), 0);
     SeasonTextRollShadeHolder_Get(arg0 + 0x2DFC)->v10(1);
-    NodeHolder_Set(arg0 + 0x2D48, Node_AddChild(Screen_GetLayer(arg0, 1)));
+    NodeHolder_Set(arg0 + 0x2D48, Node_AddChild((void *)Screen_GetLayer(arg0, 1)));
     Math_ClearRect(rect);
     rect[0] = origin6487D8;
     rect[2] = Layout_GetWidth();
@@ -499,7 +491,7 @@ extern "C" void SeasonTextRoll_Build(u8 *arg0) {
         SeasonLayout_GetIntegerBounds(size, 0xF8B, dSize_1574C0[0], dSize_1574C0[1]);
         y += Rect_GetHeight(size);
     }
-    PlayerNameCard_ShowRecord(PlayerRowHolder_Get(arg0 + 0x2DE8), AllStar_GetMvp());
+    PlayerNameCard_ShowRecord(PlayerRowHolder_Get(arg0 + 0x2DE8), (Blk20 *)AllStar_GetMvp());
     PlayerNameCard_ShowRecord(PlayerRowHolder_Get(arg0 + 0x2DEC), Postseason_GetMvp());
     y += 50;
     for (s32 i = 0; i < 2; i++) {
@@ -550,16 +542,6 @@ extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
 #pragma use_lmw_stmw reset
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up

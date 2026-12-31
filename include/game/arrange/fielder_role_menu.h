@@ -45,6 +45,7 @@ void FielderRoleMenu_Release(void *);
 void FielderRoleMenu_Refresh(void *);
 void FielderRoleMenu_Update(void *);
 void FielderRoleMenu_BuildParts(void *);
+void *Traits_Copy(void *, void *);
 
 #ifdef __cplusplus
 }

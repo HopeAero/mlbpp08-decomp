@@ -18,6 +18,10 @@
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/team_logo.h"
+#include "engine/file/file_data.h"
+#include "game/screen.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct VObj1B12D4 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -43,7 +47,6 @@ extern s32 ListCursor_MoveLeft(void *);
 extern s32 ListCursor_MoveRight(void *);
 extern s32 ListCursor_GetIndex(void *);
 #pragma cplusplus on
-extern "C" void *Screen_CreatePanel(s32, s32);
 extern "C" void MatchResult_DrawExtraNumber(u8 *, u8);
 extern "C" void MatchResult_ShowScore(u8 *);
 struct V1B1344Obj {
@@ -53,7 +56,6 @@ struct V1B1344Obj {
     virtual void vf38(); virtual void vf3C(f32, f32);
 };
 #pragma cplusplus reset
-extern u32 FileData_LoadPalette(int, u32);
 
 #pragma cplusplus on
 struct fn_1_1C50C8_child {
@@ -63,7 +65,6 @@ struct fn_1_1C50C8_child {
 };
 #pragma cplusplus reset
 
-void Screen_AttachNode(void *, s32);
 extern void Screen_AddHelpButton(void *, s32, s32);
 struct Rod32_145D8 { s32 w[8]; };
 const f32 lbl_1_rodata_145D0[2] = { 0.0f, 1.0f };
@@ -284,7 +285,7 @@ extern "C" void MatchResult_BuildParts(u8 *arg0) {
     u8 flag;
     Math_ClearVec4(v);
     Layout_LoadPoint(v, 0xB6, 0x40063A3C);
-    *(void **)(arg0 + 0x2B40) = Screen_CreatePanel(Screen_GetLayer(arg0, 1), 0);
+    *(void **)(arg0 + 0x2B40) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 1), 0);
     Pane_SetRoot(*(void **)(arg0 + 0x2B40), 0);
     (*(V1B1344Obj **)(arg0 + 0x2B40))->vf3C(503.0f, 316.0f);
     Pane_SetPosXY(*(void **)(arg0 + 0x2B40), v[0], v[1]);
@@ -304,7 +305,6 @@ extern "C" void MatchResult_BuildParts(u8 *arg0) {
     }
 }
 
-extern "C" s32 TeamLogo_CreateForMatch(void *, s32, s32, s32, f32, f32);
 extern "C" s32 Match_GetControlMode(void);
 extern "C" s32 Match_GetGameMode(void);
 #pragma dont_inline off
@@ -344,7 +344,7 @@ extern "C" void MatchResult_BuildTeams(u8 *arg0) {
 
     for (i = 0; i < 2; i++) {
         panel = &((Self1B14D4 *)arg0)->panel[i];
-        Screen_AttachNode(panel, Screen_GetLayer(arg0, a[i]));
+        Screen_AttachNode(panel, (void *)Screen_GetLayer(arg0, a[i]));
         Pane_SetRoot(panel, 0);
         Math_ClearVec4(pos);
         Layout_LoadPoint(pos, 0xB6, b[i]);
@@ -360,7 +360,7 @@ extern "C" void MatchResult_BuildTeams(u8 *arg0) {
             Pane_AddX(panel->mark, y);
         }
         for (n = 0; n < 2; n++) {
-            Screen_AttachNode(&panel->child[n], (s32)panel);
+            Screen_AttachNode(&panel->child[n], (void *)panel);
             Pane_SetRoot(&panel->child[n], 0);
         }
         Math_ClearVec4(pos2);
@@ -376,14 +376,13 @@ extern "C" void MatchResult_BuildTeams(u8 *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *CursorFrame_New(s32, s32);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" void ListCursor_SetIndex(void *, s32);
 /* Creates the cursor of the final score screen with its three places. */
 extern "C" void MatchResult_BuildCursor(u8 *arg0) {
     s32 i;
 
-    *(void **)(arg0 + 0x2B44) = CursorFrame_New(Screen_GetLayer(arg0, 0xD), 6);
+    *(void **)(arg0 + 0x2B44) = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 6);
     Pane_SetRoot(*(void **)(arg0 + 0x2B44), 0);
     (*(fn_1_1C50C8_child **)(arg0 + 0x2B44))->vf10(0);
     CursorFrame_SetSize(*(void **)(arg0 + 0x2B44), 151.0f, 48.0f);
@@ -403,8 +402,8 @@ extern "C" void MatchResult_DrawTeamScore(u8 *, s32, u8, s32);
 /* Shows the runs of both teams, with the winner and the loser in different colours. */
 extern "C" void MatchResult_ShowScore(u8 *arg0) {
     u32 a, b;
-    *(u32 *)(arg0 + 0x32D0) = FileData_LoadPalette(0xB6, 0x400A62C0);
-    *(u32 *)(arg0 + 0x32D4) = FileData_LoadPalette(0xB6, 0x40086060);
+    *(u32 *)(arg0 + 0x32D0) = (u32)FileData_LoadPalette(0xB6, 0x400A62C0);
+    *(u32 *)(arg0 + 0x32D4) = (u32)FileData_LoadPalette(0xB6, 0x40086060);
     a = Match_GetHomeTeam()[0x803];
     b = Match_GetAwayTeam()[0x803];
     if (a == b) {
@@ -505,7 +504,7 @@ extern "C" void MatchResult_DrawTeamScore(u8 *arg0, s32 side, u8 num, s32 result
 
 #pragma cplusplus on
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
-extern "C" void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
+extern "C" void *Picture_AddFromFileAt(void *, s32, void *, f32, f32);
 struct Rod40_14700 { s32 w[10]; };
 __declspec(section ".rodata") Rod40_14700 lbl_1_rodata_14700 = {
     { 0x40065854, 0x4006589C, 0x400658E4, 0x4006592C, 0x40065974,
@@ -525,7 +524,7 @@ extern "C" void MatchResult_DrawExtraNumber(u8 *arg0, u8 num) {
     } else {
         digits = 2;
     }
-    Screen_AttachNode(arg0 + 0x31E0, Screen_GetLayer(arg0, 8));
+    Screen_AttachNode(arg0 + 0x31E0, (void *)Screen_GetLayer(arg0, 8));
     Pane_SetRoot(arg0 + 0x31E0, 0);
     s32 frames[2] = { lbl_1_data_40AD8, lbl_1_data_40ADC };
     *(void **)(arg0 + 0x32C0) = Picture_AddFromFile(arg0 + 0x31E0, 0xB6, lbl_1_data_40AD4, frames[digits - 1]);
@@ -542,7 +541,7 @@ extern "C" void MatchResult_DrawExtraNumber(u8 *arg0, u8 num) {
         }
         pos[0] -= 30.0f;
         pos[1] -= 36.0f;
-        *(void **)(arg0 + 0x32C4 + i * 4) = Picture_AddFromFileAt(arg0 + 0x31E0, 0xB6, numbers.w[digit], pos[0], pos[1]);
+        *(void **)(arg0 + 0x32C4 + i * 4) = Picture_AddFromFileAt(arg0 + 0x31E0, 0xB6, (void *)numbers.w[digit], pos[0], pos[1]);
         num /= 10;
     }
 }

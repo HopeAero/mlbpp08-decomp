@@ -16,6 +16,11 @@
 #include "game/roster/player_card.h"
 #include "game/season/ui/travel_map.h"
 #include "game/success/success_event.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/password.h"
+#include "game/screen.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 #pragma dont_reuse_strings on
 #pragma dont_reuse_strings reset
 extern u8 lbl_1_bss_BA58[];
@@ -44,8 +49,6 @@ struct fn_1_1C50C8_child {
 
 extern u8 lbl_1_bss_BA58[232];
 
-void Screen_AttachNode(void *, s32);
-extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpButton(void *, s32, s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
@@ -74,7 +77,6 @@ extern void *ListCursor_Create(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *CursorFrame_New(s32, s32);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" void ListCursor_SetIndex(void *, s32);
 
@@ -645,11 +647,9 @@ extern "C" const s16 lbl_1_rodata_17D40[5][4][2];
 #pragma cplusplus reset
 
 extern s32 *StepState_Destroy(void *, s32);
-extern void *MenuScreen_Destroy(void *, s32);
 #pragma cplusplus on
 class VDel1D704C { public: virtual void vf08(s32); };
 #pragma cplusplus reset
-extern void *MenuScreen_Create(void *);
 extern f32 Fade_GetOpacity(void);
 extern void Fade_SetFrames(s32);
 extern s32 Fade_StartTo(f32);
@@ -720,7 +720,6 @@ extern "C" void *SuccessSaveMenu_Destroy(u8 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void MenuScreen_Build(void *);
 extern void SuccessSaveMenu_BuildParts(void *);
 extern int fn_1_8B374(void *);
 extern void SuccessSaveMenu_ReadButtons(void *);
@@ -763,10 +762,7 @@ void SuccessSaveMenu_StopCard(u8 *arg0) {
     PlayerSheet_SetInputLocked(*(void **)(arg0 + 0x2ca4), 1);
 }
 #pragma cplusplus on
-extern "C" void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern u32 lbl_1_data_48F70[];
-extern "C" void Screen_FinishHelpBar(void *);
-extern "C" void Screen_ClearHelpBar(void *);
 extern "C" void PlayerSaveList_StartSave(void *, s32);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" void Screen_Update(void *);
@@ -870,8 +866,6 @@ int PlayerSaveList_WasSaved(void *arg0) {
     return *(u8 *)((char *)arg0 + 0x14EAD);
 }
 
-extern void Screen_ClearHelpBar(void *);
-extern void Screen_FinishHelpBar(void *);
 #pragma cplusplus on
 /* Shows the player's password until a button is pressed. */
 extern "C" void SuccessSaveMenu_UpdatePassword(void *arg0) {
@@ -929,14 +923,7 @@ extern "C" void SuccessSaveMenu_UpdateQuestion(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_1_E5030(void *, s32, s32);
-extern "C" void *PlayerSheet_CreateIn(void *, s32);
-extern "C" void *PlayerSheet_GetNode(void *);
-extern "C" void *PlayerSheet_SetPos(void *, f32, f32);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
-extern "C" void PlayerSheet_GoToOwnPage(void *);
-extern "C" void *PasswordGrid_New(s32);
-extern "C" void PasswordGrid_ShowPlayer(void *, void *);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void *YesNoWindow_Add(s32, s32, s32, s32, s32);
@@ -959,30 +946,30 @@ extern "C" void SuccessSaveMenu_BuildParts(void *arg0) {
     Screen_AddHelpButton(p, 0xF, 4);
     fn_1_E5030(p, 0x5E2, 0x40020B24);
 
-    Screen_AttachNode(p->x2AA0, Screen_GetLayer(p, 7));
+    Screen_AttachNode(p->x2AA0, (void *)Screen_GetLayer(p, 7));
     Pane_SetRoot(p->x2AA0, 0);
     Picture_Load(p->x2AA0, 0x5E2, 0x40000440);
     pos = (s16 *)FileData_GetAddress(0x5E2, 0x40000074);
     Pane_SetPosXY(p->x2AA0, (f32)pos[0], (f32)pos[1]);
     ((V *)p->x2AA0)->v10(0);
 
-    Screen_AttachNode(p->x2BA0, Screen_GetLayer(p, 5));
+    Screen_AttachNode(p->x2BA0, (void *)Screen_GetLayer(p, 5));
     Pane_SetRoot(p->x2BA0, 0);
     Picture_Load(p->x2BA0, 0x5E2, 0x40020BCC);
 
-    p->x2CA0 = (V *)CursorFrame_New(Screen_GetLayer(p, 0xC), 0);
+    p->x2CA0 = (V *)CursorFrame_New((void *)Screen_GetLayer(p, 0xC), 0);
     Pane_SetRoot(p->x2CA0, 0);
     ((s32 (*)(s32, s32, s32, s32))CursorFrame_FitPictureFromFile)((s32)(p->x2CA0), (s32)(0x5E2), (s32)(((u32 *)((u8 *)lbl_1_data_48F70))[ListCursor_GetIndex(p->x2948)]), (s32)(1));
 
-    p->x2CA4 = PlayerSheet_CreateIn(p, Screen_GetLayer(p, 4));
-    Pane_SetRoot(PlayerSheet_GetNode(p->x2CA4), 0);
+    p->x2CA4 = PlayerSheet_CreateIn(p, (void *)Screen_GetLayer(p, 4));
+    Pane_SetRoot((void *)PlayerSheet_GetNode(p->x2CA4), 0);
     pos = (s16 *)FileData_GetAddress(0x5E2, 0x40000070);
     PlayerSheet_SetPos(p->x2CA4, (f32)pos[0], (f32)pos[1]);
     PlayerSheet_ShowPlayer(p->x2CA4, p->x29B8);
     PlayerSheet_GoToOwnPage(p->x2CA4);
     PlayerSheet_SetInputLocked(p->x2CA4, 1);
 
-    p->x2CA8 = (V *)PasswordGrid_New(Screen_GetLayer(p, 0xB));
+    p->x2CA8 = (V *)PasswordGrid_New((void *)Screen_GetLayer(p, 0xB));
     Pane_SetRoot(p->x2CA8, 0);
     PasswordGrid_ShowPlayer(p->x2CA8, p->x29B8);
     pos = (s16 *)FileData_GetAddress(0x5E2, 0x40000080);
@@ -1010,13 +997,6 @@ void fn_1_1D7B90(void) {
 #pragma cplusplus on
 #pragma cplusplus reset
 
-extern "C" void MenuScreen_BuildBackground(void *);
-extern "C" void MenuScreen_BuildParts(void *);
-extern "C" void MenuScreen_CompilePictures(void *);
-extern "C" void MenuScreen_HideSheet(void *);
-extern "C" void MenuScreen_Init(void *);
-extern "C" void MenuScreen_OpenSheet(void *);
-extern "C" void MenuScreen_ShowSheet(void *);
 extern "C" void Screen_EndSheet(void *);
 extern "C" void Screen_ForgetChild(void *, void *);
 extern "C" void Screen_Resume(void *);
@@ -1026,7 +1006,6 @@ extern "C" void Screen_UpdateLeave(void *);
 extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
-extern "C" void fn_1_E4D1C(void *);
 u32 lbl_1_data_48F70[3] = { 0x40020A58, 0x40020AA0, 0x40020AE8 };
 u16 lbl_1_data_48F7C[74] = {
     240, 265, 270, 252, 273, 256, 255, 0, 222, 269, 256, 252, 271, 256, 255, 0, 235, 263, 252, 276, 256, 269, 0,

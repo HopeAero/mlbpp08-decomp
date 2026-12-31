@@ -187,7 +187,7 @@ extern void Model_SetLoadsOwnFiles(void *, s32);
 extern void TeamSelectFigure_SetRole();
 extern void Model_SetDetail(void *, s32);
 extern void Model_SetRoleAndGear(void *, s32);
-extern void Model_SetUniform();
+extern void Model_SetUniform(void *, void *);
 extern void Model_SetExpression(void *, s32);
 extern void Model_SetFace(void *, s32);
 extern void Model_SetAccessory2(void *, s32);

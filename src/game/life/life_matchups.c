@@ -6,13 +6,13 @@
 #include "game/life/life_trait_panel.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/ui/number_text.h"
+#include "game/life/life_stats.h"
 
 extern u8 lbl_1_data_91A8[];
 extern u8 lbl_1_data_91B4[];
 extern u8 lbl_1_bss_1DCC8[];
 extern u8 lbl_1_bss_1DD88[];
 typedef struct S4BCC04 { u16 id; u32 b; u32 c; } S4BCC04;
-u32 LifeStats_GetVersusPlayerStat(s32, u32);
 void List_AddPlayerId();
 void *IdList_InitCopy(void *arg0, void *arg1);
 void *IdList_CopyFrom(void *arg0, void *arg1);
@@ -21,7 +21,8 @@ extern u8 lbl_1_bss_1DCD8[];
 void LifeMatchup_Clear(void *arg0);
 void LifeMatchup_Copy(void *arg0, const void *arg1);
 
-s32 fn_1_4BC808(s32 arg0) {
+s32 fn_1_4BC808(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     M2C_UNK Life_ClearDayStats();
     Life_ClearDayStats();
     return arg0;
@@ -100,8 +101,8 @@ void LifeStats_FindEasyBatters(void *arg0)
     LifeMatchup_Clear(&top[2]);
     for (i = 0; i < 400; i++) {
         cur.id = i;
-        cur.a = LifeStats_GetVersusPlayerStat(0x3d, i);
-        cur.b = LifeStats_GetVersusPlayerStat(0x3c, i);
+        cur.a = LifeStats_GetVersusPlayerStat(0x3d, (void *)i);
+        cur.b = LifeStats_GetVersusPlayerStat(0x3c, (void *)i);
         if (cur.a >= 5) {
             if (cur.b < top[0].b || (cur.b == top[0].b && cur.a > top[0].a)) {
                 LifeMatchup_Copy(&top[2], &top[1]);
@@ -157,8 +158,8 @@ void LifeStats_FindToughBatters(void *arg0) {
     LifeMatchup_Clear(&a[3]);
     for (i = 0; i < 400; i++) {
         a[0].id = i;
-        a[0].b = LifeStats_GetVersusPlayerStat(0x3D, (u16)i);
-        a[0].c = LifeStats_GetVersusPlayerStat(0x3C, (u16)i);
+        a[0].b = LifeStats_GetVersusPlayerStat(0x3D, (void *)((u16)i));
+        a[0].c = LifeStats_GetVersusPlayerStat(0x3C, (void *)((u16)i));
         if (a[0].b >= 5) {
             if (a[0].c > a[1].c || (a[0].c == a[1].c && a[0].b > a[1].b)) {
                 LifeMatchup_Copy(&a[3], &a[2]);
@@ -194,8 +195,8 @@ void LifeStats_FindEasyPitchers(void *arg0) {
     LifeMatchup_Clear(&a[3]);
     for (i = 0; i < 400; i++) {
         a[0].id = i;
-        a[0].b = LifeStats_GetVersusPlayerStat(0x3D, (u16)i);
-        a[0].c = LifeStats_GetVersusPlayerStat(0x3C, (u16)i);
+        a[0].b = LifeStats_GetVersusPlayerStat(0x3D, (void *)((u16)i));
+        a[0].c = LifeStats_GetVersusPlayerStat(0x3C, (void *)((u16)i));
         if (a[0].b >= 5) {
             if (a[0].c > a[1].c || (a[0].c == a[1].c && a[0].b > a[1].b)) {
                 LifeMatchup_Copy(&a[3], &a[2]);
@@ -233,8 +234,8 @@ void LifeStats_FindToughPitchers(void *arg0)
     LifeMatchup_Clear(&top[2]);
     for (i = 0; i < 400; i++) {
         cur.id = i;
-        cur.a = LifeStats_GetVersusPlayerStat(0x3d, i);
-        cur.b = LifeStats_GetVersusPlayerStat(0x3c, i);
+        cur.a = LifeStats_GetVersusPlayerStat(0x3d, (void *)i);
+        cur.b = LifeStats_GetVersusPlayerStat(0x3c, (void *)i);
         if (cur.a >= 5) {
             if (cur.b < top[0].b || (cur.b == top[0].b && cur.a > top[0].a)) {
                 LifeMatchup_Copy(&top[2], &top[1]);

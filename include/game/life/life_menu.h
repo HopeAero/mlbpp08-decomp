@@ -29,6 +29,7 @@ void LifeCareerSheetMenu_EndEnter(void *);
 void LifeCareerSheetMenu_OnLeave(void *);
 void LifeCareerSheetMenu_Release(u8 *);
 void YesNoWindowHolder_Init(void *, s32);
+u32 LifeDayFlags_IsWeddingDay(u32 *);
 
 #ifdef __cplusplus
 }

@@ -30,6 +30,9 @@
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/season/ui/match_bonus_list.h"
 #include "game/season/ui/season_practice_board.h"
+#include "game/season/finance_display.h"
+#include "game/season/ui/roster_panel.h"
+#include "game/season/ui/season_screen.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -50,13 +53,11 @@ typedef struct Unk435214Tbl {
 extern void *ListCursor_Create(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsDataPressed(void *);
-extern s32 PlayerCard_ShowById(void *, u16);
 extern void ListCursor_SetIndex(void *, s32);
 extern void *SeasonPicture_IsMoving(void *);
 extern void Screen_SetState(void *, int);
-extern void *SeasonScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
-extern s32 SeasonMessagePanel_SetMessageText(void *, s32);
+extern void *SeasonMessagePanel_SetMessageText(void *, void *);
 extern void *SeasonMessagePanelHolder_Get(void *);
 void *ListCursor_Destroy(void *, s32);
 void Season_PlanScenes();
@@ -105,7 +106,6 @@ struct Obj65E390 { char pad0[0x2E1C]; void (Obj65E390::*m2E1C)(); };
 #pragma cplusplus reset
 extern void SeasonScreen_Init(void *);
 extern void *fn_1_CC724(void *);
-extern void *SeasonPicture_New(void *, int);
 extern void SeasonPicture_SetKind(void *, int, void *);
 #pragma cplusplus on
 struct VObj652B {
@@ -139,7 +139,6 @@ extern void SeasonScreen_Build(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Screen_AddTitleAt(void *, f32, f32, int, int);
 
-extern void SeasonScreen_UpdateSceneAudio(void);
 extern void SeasonTabbedReportMenu_Refresh(void *);
 void fn_1_DA864(void *, void *);
 #pragma cplusplus on
@@ -174,17 +173,14 @@ void fn_1_17308(void *);
 
 extern void *lbl_1_data_15A170[];
 extern void *lbl_1_data_159F00[];
-extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 extern void Screen_Update(void *);
 extern void *lbl_1_data_159E08[];
 void SeasonMessagePanelHolder_Init(int* arg0, int arg1);
 extern void *MenuButtonHolder_Access(void *);
 extern void SeasonTurnMenu_SetButtonFocus(void *, int);
 extern void CursorFrame_SetSizeKind(void *, int);
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 
-extern void *SeasonScreen_Destroy(void *, s32);
-s32 SeasonScreen_AreFilesReady(void *);
 
 #pragma cplusplus reset
 
@@ -303,13 +299,12 @@ extern void BackupMatchRoster_Destroy(void *, int);
 
 #pragma cplusplus on
 extern "C" void SeasonScreen_Init(void *);
-extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -328,7 +323,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 
 extern unsigned int Node_IsVisible(void *);
 extern s32 Input_IsAcceptPressed(s32);
-extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -356,7 +350,7 @@ extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma dont_inline reset
 
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 void SeasonScreen_RegisterDisplayPicture(void *, void *, int);
 
 #pragma dont_inline on
@@ -365,7 +359,6 @@ void SeasonScreen_RegisterDisplayPicture(void *, void *, int);
 
 
 void *ListCursor_Destroy(void *, s32);
-void *SeasonScreen_Create(void *);
 void *ListCursor_Create(void *);
 void SeasonScreen_Build(void *);
 void Screen_AddTitleAt(void *, f32, f32, int, int);
@@ -391,7 +384,6 @@ struct V656008 { s32 a[4]; } __attribute__((aligned(16)));
 
 void Screen_GoToNextScene(void *);
 
-extern void SeasonScreen_BuildSceneHelp(void *);
 
 #pragma dont_inline on
 
@@ -467,12 +459,12 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-extern void *Screen_GetLayer(void *, int);
+extern s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus reset
 
@@ -572,7 +564,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 Input_IsDataPressed(void *);
 extern "C" s32 Input_IsHelpPressed(void);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
-extern "C" s32 PlayerCard_ShowById(void *, u16);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -724,7 +715,7 @@ extern "C" void SeasonTurnMenu_Update(Obj65D844 *arg0) {
     Screen_Update(arg0);
     if (arg0->messageId != arg0->shownMessageId) {
         s32 r = ((s32 (*)(s32, s32))Text_GetSeasonText)(0x1B, arg0->messageId);
-        SeasonMessagePanel_SetMessageText(SeasonMessagePanelHolder_Get((u8 *)arg0 + 0x2C28), r);
+        SeasonMessagePanel_SetMessageText(SeasonMessagePanelHolder_Get((u8 *)arg0 + 0x2C28), (void *)r);
         arg0->shownMessageId = arg0->messageId;
     }
     (arg0->*(arg0->pm))();
@@ -855,26 +846,26 @@ s32 numberPlaces_65DD04[2] = { 0x40000090, 0x40000094 };
 extern "C" void SeasonTurnMenu_BuildParts(void *self_) {
     s32 i;
     S65DD04 *self = (S65DD04 *)self_;
-    WindowHolder_Set(&self->m2C1C, ((void *(*)(void *))Window_New)(Screen_GetLayer(self, 9)));
+    WindowHolder_Set(&self->m2C1C, ((void *(*)(void *))Window_New)((void *)Screen_GetLayer(self, 9)));
     Window_SetImmediateDraw(WindowHolder_Access(&self->m2C1C), 0);
     Pane_SetRoot(WindowHolder_Access(&self->m2C1C), 0);
     Window_AddPictureArray(WindowHolder_Access(&self->m2C1C), 0xBEB, &titleScene_65DD04, 1, 0, 0);
     Window_FlushBatch(WindowHolder_Access(&self->m2C1C));
     V65DD04 v, w;
     for (i = 0; i < 2; i++) {
-        MenuButtonHolder_Set(&self->m2C20[i], SeasonButton_New(Screen_GetLayer(self, 0xC), i));
+        MenuButtonHolder_Set(&self->m2C20[i], SeasonButton_New((void *)Screen_GetLayer(self, 0xC), i));
         Pane_SetRoot(MenuButtonHolder_Access(&self->m2C20[i]), 0);
         SeasonLayout_GetPicturePosition(&v, 0xBEB, numberPlaces_65DD04[i]);
         Pane_SetPos(MenuButtonHolder_Access(&self->m2C20[i]), &v);
     }
-    SeasonMessagePanelHolder_Set((VObjDel649A74 **)&self->m2C28, (VObjDel649A74 *)SeasonMessagePanel_New(self, Screen_GetLayer(self, 9)));
+    SeasonMessagePanelHolder_Set((VObjDel649A74 **)&self->m2C28, (VObjDel649A74 *)SeasonMessagePanel_New(self, (void *)Screen_GetLayer(self, 9)));
     Pane_SetRoot(SeasonMessagePanelHolder_Get(&self->m2C28), 0);
     SeasonLayout_GetPicturePosition(&w, 0xBEB, iconPlace_65DD04);
     Pane_SetPos(SeasonMessagePanelHolder_Get(&self->m2C28), &w);
     SeasonMessagePanel_SetCharacter(SeasonMessagePanelHolder_Get(&self->m2C28), 3);
-    CursorFrameHolder_Set(&self->m2C2C, CursorFrame_New(Screen_GetLayer(self, 9), 0));
+    CursorFrameHolder_Set(&self->m2C2C, CursorFrame_New((void *)Screen_GetLayer(self, 9), 0));
     Pane_SetRoot(CursorFrameHolder_Access(&self->m2C2C), 0);
-    self->m2C30 = ((void *(*)(void *, void *))SeasonOwnPartPanel_New)(self, Screen_GetLayer(self, 9));
+    self->m2C30 = ((void *(*)(void *, void *))SeasonOwnPartPanel_New)(self, (void *)Screen_GetLayer(self, 9));
 }
 #pragma pop
 #pragma cplusplus reset
@@ -1026,7 +1017,7 @@ void SeasonBracketEntryMenu_RequestFiles(void *arg0) {
 void SeasonBracketEntryMenu_Build(u8 *arg0) {
     void *p;
     PlayoffDayMenu_Build(arg0);
-    p = SeasonPicture_New(arg0, (int)Screen_GetLayer(arg0, 0xD));
+    p = SeasonPicture_New(arg0, (void *)((int)Screen_GetLayer(arg0, 0xD)));
     *(void **)(arg0 + 0x2E28) = p;
     SeasonPicture_SetKind(*(void **)(arg0 + 0x2E28), 0x11, Season_GetUserTeam());
     fn_1_5EDA00(*(void **)(arg0 + 0x2E28));
@@ -1199,7 +1190,6 @@ void SeasonTabbedReportMenu_BuildReportTitle(void *arg0) {
     Screen_AddTitleAt(arg0, v[0], v[1], 0xC5E, c);
 }
 
-void SeasonScreen_AddListTransition(void *, s32, s32);
 /* Refreshes the tabbed Season report. */
 void SeasonTabbedReportMenu_Refresh(void *arg0) {
     SeasonScreen_Refresh(arg0);
@@ -1209,13 +1199,13 @@ void SeasonTabbedReportMenu_Refresh(void *arg0) {
 /* Adds the report list to the entrance transition. */
 void SeasonTabbedReportMenu_AddReportEntranceSlide(void *arg0) {
     fn_1_14340(arg0);
-    SeasonScreen_AddListTransition(arg0, M2C_FIELD(arg0, s32 *, 0x2B98), 1);
+    SeasonScreen_AddListTransition(arg0, (void *)M2C_FIELD(arg0, s32 *, 0x2B98), 1);
 }
 
 /* Adds the report list to the exit transition. */
 void SeasonTabbedReportMenu_AddReportExitSlide(void *arg0) {
     fn_1_14330(arg0);
-    SeasonScreen_AddListTransition(arg0, M2C_FIELD(arg0, s32 *, 0x2B98), 2);
+    SeasonScreen_AddListTransition(arg0, (void *)M2C_FIELD(arg0, s32 *, 0x2B98), 2);
 }
 
 #pragma cplusplus on
@@ -1234,7 +1224,7 @@ extern "C" void SeasonTabbedReportMenu_Update(void *self) {
 
 /* Creates the scrolling list for the report. */
 void SeasonTabbedReportMenu_BuildReportList(u8 *arg0) {
-    void *p = Screen_GetLayer(arg0, 0xC);
+    void *p = (void *)Screen_GetLayer(arg0, 0xC);
     *(s32 *)(arg0 + 0x2B98) = MatchBonusList_New(arg0, fn_1_CC724(arg0), (s32)p, 0);
 }
 
@@ -1272,10 +1262,7 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void SeasonScreen_FinishPictureBuild(u8 *);
-extern s32 SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void SeasonScreen_UpdateLeave(u8 *);
 extern void SeasonTabbedReportMenu_FillMatchBonusRows(u8 *arg0);
 extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
@@ -1285,29 +1272,21 @@ extern void fn_1_14334(void);
 extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14344(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
 const s32 lbl_1_rodata_40328[4] = { 2942, 2945, 2944, 0 };
 const s32 lbl_1_rodata_40338[4] = { 2783, 3166, 1700, 0 };
 
 /* Fills the report with match bonus categories, progress and amounts. */
 void SeasonTabbedReportMenu_FillMatchBonusRows(u8 *arg0) {
-    extern u8 *Finance_GetLevelBonusState(int);
-    extern s32 Finance_IsEventBonusEarned(int);
     extern void MatchBonusRow_SetLevel(void *, int);
     extern void SeasonMatchBonusManager_CopyLevelBonusText(void *, int, int, void *, int);
     extern void SeasonMatchBonusManager_CopyEventBonusText(void *, int, void *, int);
-    extern void MatchBonusRow_SetText(void *, void *);
     extern void MatchBonusRow_SetBar(void *, f32, f32);
-    extern void *Finance_GetBonusLevelRule(s32);
-    extern s32 Finance_CalcLevelBonusAmount(void *, s32, s32);
-    extern int Finance_GetEventBonusRule(int);
-    extern int Finance_CalcEventBonusAmount(int, int);
     u8 *e;
     int n;
     int i;
     for (i = 0; i < 0x11; i++) {
         void *base = ((void *(*)(void *))SeasonTabbedReportMenu_GetNextRowLayer)(arg0);
-        e = Finance_GetLevelBonusState(i);
+        e = (u8 *)Finance_GetLevelBonusState((void *)i);
         if (e != 0) {
             u16 buf[100];
             void *obj;
@@ -1330,7 +1309,7 @@ void SeasonTabbedReportMenu_FillMatchBonusRows(u8 *arg0) {
         u16 buf[100];
         void *base = ((void *(*)(void *))SeasonTabbedReportMenu_GetNextRowLayer)(arg0);
         void *obj;
-        if (Finance_IsEventBonusEarned(i) != 0) {
+        if (Finance_IsEventBonusEarned((void *)i) != 0) {
             obj = MatchBonusRow_New(base, 2);
         } else {
             obj = MatchBonusRow_New(base, 5);
@@ -1338,7 +1317,7 @@ void SeasonTabbedReportMenu_FillMatchBonusRows(u8 *arg0) {
         Pane_SetRoot(obj, 0);
         SeasonMatchBonusManager_CopyEventBonusText((void *)SeasonMatchBonusManager_Get(), i, buf, 100);
         MatchBonusRow_SetText(obj, buf);
-        MatchBonusRow_SetAmount(obj, Finance_CalcEventBonusAmount(Finance_GetEventBonusRule(i), 0));
+        MatchBonusRow_SetAmount(obj, Finance_CalcEventBonusAmount((void *)((s32)Finance_GetEventBonusRule((void *)i)), 0));
         MatchBonusList_AddRow(*(void **)(arg0 + 0x2B98), obj);
     }
 }

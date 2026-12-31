@@ -13,6 +13,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/ui/drifting_team_mark.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -197,8 +198,6 @@ extern void Window_AddPanelByPair(void *, s32, void *, s32, void *);
 extern void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
 extern void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 extern void Window_AddText(void *, s32, s32, s32, s32);
-extern void DriftingTeamMark_PlaceMarks(void *, s32, void *);
-extern void DriftingTeamMark_SetTeam(void *, void *);
 extern void NumberText_SetAlign(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
@@ -237,7 +236,7 @@ void fn_1_699AF8(void *arg0) {
     s->xf4 = DriftingTeamMark_New(s);
     Pane_SetRoot(s->xf4, 0);
     DriftingTeamMark_PlaceMarks(s->xf4, 0x949, lbl_1_data_15F670);
-    DriftingTeamMark_SetTeam(s->xf4, Season_GetUserTeam());
+    DriftingTeamMark_SetTeam(s->xf4, (s32)Season_GetUserTeam());
     for (i = 0; i < 3; i++) {
         o = NumberText_Create(s, 2, 0x10);
         s->f8[i] = o;

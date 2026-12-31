@@ -9,6 +9,7 @@
 #include "game/model/model_set.h"
 #include "game/sound/commentary_queue.h"
 #include "game/mii/mii_teams.h"
+#include "game/match/match_load.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -363,7 +364,7 @@ typedef struct SeqHost153368 {
     u8 pad40[0x4C - 0x40];
     SeqSm sm;
 } SeqHost153368;
-extern "C" void ModelFiles_LoadCrewFace(void *, s32, s32);
+extern "C" void ModelFiles_LoadCrewFace(void *, s32 *, s32);
 typedef struct SeqHost1517E0 {
     u8 pad0[0x38];
     s32 slot;
@@ -372,7 +373,7 @@ typedef struct SeqHost1517E0 {
     u8 pad48[0x4C - 0x48];
     SeqSm sm;
 } SeqHost1517E0;
-extern "C" void ModelFiles_LoadPlayerFace(void *, s32, s32, s32);
+extern "C" void ModelFiles_LoadPlayerFace(void *, s32 *, s32, s32);
 typedef struct SeqHost151C54 {
     u8 pad0[0x38];
     s32 slot;
@@ -1382,7 +1383,7 @@ extern "C" void MatchLooks_LoadAwayFace(SeqHost153368 *arg0) {
     u8 *base = *(u8 **)(gMatch + 0x19EF8);
     void *p = *(void **)(base + *(u8 *)(base + idx * 6 + 8) * 0x2C + 0x104);
     if (idx < gMatch[0x29] + 9) {
-        ModelFiles_LoadPlayerFace(ModelFiles_Get(), Look_GetFaceModel(p), 0, idx);
+        ModelFiles_LoadPlayerFace(ModelFiles_Get(), (s32 *)Look_GetFaceModel(p), 0, idx);
     } else {
         arg0->slot = 0;
         arg0->sm.count[arg0->sm.index]++;
@@ -1417,7 +1418,7 @@ extern "C" void MatchLooks_LoadHomeFace(SeqHost153368 *arg0) {
     u8 *tbl = *(u8 **)(gMatch + 0x19EFC);
     void *p = *(void **)(tbl + *(u8 *)(tbl + idx * 6 + 8) * 0x2C + 0x104);
     if (idx < gMatch[0x29] + 9) {
-        ModelFiles_LoadPlayerFace(ModelFiles_Get(), Look_GetFaceModel(p), 1, idx);
+        ModelFiles_LoadPlayerFace(ModelFiles_Get(), (s32 *)Look_GetFaceModel(p), 1, idx);
     } else {
         arg0->slot = 0;
         arg0->sm.count[arg0->sm.index]++;
@@ -1445,8 +1446,6 @@ extern "C" void MatchLooks_WaitHomeFace(SeqHost *arg0) {
     }
 }
 
-extern "C" void *MatchLoad_Get(void);
-extern "C" void *MatchLoad_GetCrew(void *);
 extern "C" void *MatchCrew_GetHomeUmpire(void *);
 extern "C" void *MatchCrew_GetFirstUmpire(void *);
 extern "C" void *MatchCrew_GetSecondUmpire(void *);
@@ -1456,7 +1455,7 @@ extern "C" void *MatchCrew_GetThirdCoach(void *);
 /* Asks for the face of the next umpire or coach. */
 extern "C" void MatchLooks_LoadCrewFace(SeqHost153368 *arg0) {
     s32 i;
-    void *obj = MatchLoad_GetCrew(MatchLoad_Get());
+    void *obj = MatchLoad_GetCrew((void *)MatchLoad_Get());
     void *p = 0;
     s32 idx;
     switch (arg0->slot) {
@@ -1469,7 +1468,7 @@ extern "C" void MatchLooks_LoadCrewFace(SeqHost153368 *arg0) {
     }
     idx = arg0->slot;
     if (idx < 6) {
-        ModelFiles_LoadCrewFace(ModelFiles_Get(), Look_GetFaceModel(p), idx);
+        ModelFiles_LoadCrewFace(ModelFiles_Get(), (s32 *)Look_GetFaceModel(p), idx);
     } else {
         arg0->slot = 0;
         arg0->sm.count[arg0->sm.index]++;
@@ -1571,7 +1570,7 @@ extern "C" void MatchLooks_WaitHomeUniform(SeqHost *arg0) {
 /* Asks for the clothes of the next umpire or coach: the umpires' suit or the batting team's uniform. */
 extern "C" void MatchLooks_LoadCrewUniform(SeqHost153368 *arg0) {
     s32 i;
-    void *obj = MatchLoad_GetCrew(MatchLoad_Get());
+    void *obj = MatchLoad_GetCrew((void *)MatchLoad_Get());
     s32 idx;
     void *p = 0;
     switch (arg0->slot) {
@@ -1642,7 +1641,7 @@ extern "C" void MatchLooks_LoadExtraAwayFace(SeqHost1517E0 *arg0) {
     s32 i;
     void *p = arg0->extraAway;
     if (p != 0) {
-        ModelFiles_LoadPlayerFace(ModelFiles_Get(), Look_GetFaceModel(p), 0, arg0->slot);
+        ModelFiles_LoadPlayerFace(ModelFiles_Get(), (s32 *)Look_GetFaceModel(p), 0, arg0->slot);
     } else {
         arg0->sm.count[arg0->sm.index]++;
         for (i = arg0->sm.index + 1; i < 3; i++) {
@@ -1673,7 +1672,7 @@ extern "C" void MatchLooks_LoadExtraHomeFace(SeqHost151C54 *arg0) {
     s32 i;
     void *p = arg0->extraHome;
     if (p != 0) {
-        ModelFiles_LoadPlayerFace(ModelFiles_Get(), Look_GetFaceModel(p), 1, arg0->slot);
+        ModelFiles_LoadPlayerFace(ModelFiles_Get(), (s32 *)Look_GetFaceModel(p), 1, arg0->slot);
     } else {
         arg0->sm.count[arg0->sm.index]++;
         for (i = arg0->sm.index + 1; i < 3; i++) {
@@ -1857,7 +1856,7 @@ extern "C" void MatchLooks_LoadSceneFace(SeqHost153368 *arg0) {
     s32 idx = arg0->slot;
     void *p = arg0->people[idx];
     if (p != 0) {
-        ModelFiles_LoadCrewFace(ModelFiles_Get(), Look_GetFaceModel(p), idx);
+        ModelFiles_LoadCrewFace(ModelFiles_Get(), (s32 *)Look_GetFaceModel(p), idx);
     } else {
         arg0->slot = 0;
         arg0->sm.count[arg0->sm.index]++;
@@ -2010,7 +2009,7 @@ extern "C" void MatchLooks_LoadCelebrationFace(SeqHost153368 *arg0) {
     s32 idx = arg0->slot;
     void *p = arg0->people[idx];
     if (p != 0) {
-        ModelFiles_LoadCrewFace(ModelFiles_Get(), Look_GetFaceModel(p), idx);
+        ModelFiles_LoadCrewFace(ModelFiles_Get(), (s32 *)Look_GetFaceModel(p), idx);
     } else {
         arg0->sm.count[arg0->sm.index]++;
         for (i = arg0->sm.index + 1; i < 3; i++) {
@@ -2040,7 +2039,7 @@ extern "C" void MatchLooks_WaitCelebrationFace(SeqHost *arg0) {
 /* Asks for the face of the cameraman of the celebration. */
 extern "C" void MatchLooks_LoadCameramanFace(SeqHost *arg0) {
     s32 i;
-    ModelFiles_LoadCrewFace(ModelFiles_Get(), Look_GetCameramanFace(), arg0->slot);
+    ModelFiles_LoadCrewFace(ModelFiles_Get(), (s32 *)Look_GetCameramanFace(), arg0->slot);
     arg0->sm.count[arg0->sm.index]++;
     for (i = arg0->sm.index + 1; i < 3; i++) {
         arg0->sm.count[i] = 0;
@@ -2196,7 +2195,7 @@ extern "C" void MatchLooks_LoadMatchEndFace(SeqHost153368 *arg0) {
     s32 idx = arg0->slot;
     void *p = arg0->people[idx];
     if (p != 0) {
-        ModelFiles_LoadCrewFace(ModelFiles_Get(), Look_GetFaceModel(p), idx);
+        ModelFiles_LoadCrewFace(ModelFiles_Get(), (s32 *)Look_GetFaceModel(p), idx);
     } else {
         arg0->slot = 0;
         arg0->sm.count[arg0->sm.index]++;

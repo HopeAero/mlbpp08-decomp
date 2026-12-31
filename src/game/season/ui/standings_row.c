@@ -651,12 +651,12 @@ extern u8 PackedPlayer_GetStamina(void *);  /* stamina 0x3D6/8 */
 #pragma use_lmw_stmw reset
 
 extern s32 Team_GetLeague();
-extern s32 Team_GetDivision(s32);
+extern s32 Team_GetDivision(void *);
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline s32 id5FE890(s32 self) {
     s32 a = Team_GetLeague(self);
-    s32 b = Team_GetDivision(self);
+    s32 b = Team_GetDivision((void *)self);
     s32 r = 0x2C;
     if (a == 0) {
         if (b == 0) r = Postseason_GetQualifierNow(0);

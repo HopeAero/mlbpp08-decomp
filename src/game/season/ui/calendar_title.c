@@ -21,6 +21,7 @@
 #include "engine/2d/picture_group.h"
 #include "game/season/season_dates.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/life/life_talk_day.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -196,7 +197,6 @@ void *MonthIconHolder_Destroy(int *, int);
 void *NumberTextHolder_Destroy(void *, s32);
 extern u8 lbl_1_data_155C10[136];
 void fn_1_62867C(void *, s32, s32);
-s32 fn_1_46AA04(void *);
 void fn_1_628670(void *, u32);
 void *fn_1_628688();
 void fn_1_628698(s32 *);
@@ -763,7 +763,7 @@ static inline void showPart6162D8(void *p, s32 a) { ((Part6162D8 *)p)->v2(a); }
 #pragma optimization_level reset
 
 void *TeamList_Create(void *);
-int TeamList_Add();
+void TeamList_Add(void *, void *);
 void TeamList_Clear(void *);
 #pragma use_lmw_stmw on
 #pragma inline_depth(8)
@@ -1614,7 +1614,7 @@ s32 ScheduleMaker_CalcDay(u32 arg0, s32 arg1, s32 arg2) {
     return r;
 }
 
-extern s32 Season_IsAnyTeamPlace(s32);
+extern s32 Season_IsAnyTeamPlace(void *);
 s32 ScheduleMaker_GetDivisionIndex(s32 arg0, s32 arg1) {
     return arg1 + arg0 * 3;
 }
@@ -1624,7 +1624,7 @@ s32 ScheduleMaker_ComparePair(s32 arg0, s32 arg1) {
     if (arg0 == arg1) {
         return 2;
     }
-    if (Season_IsAnyTeamPlace(arg0) != 0 && Season_IsAnyTeamPlace(arg1) != 0) {
+    if (Season_IsAnyTeamPlace((void *)arg0) != 0 && Season_IsAnyTeamPlace((void *)arg1) != 0) {
         return 0;
     }
     return 1;
@@ -1713,8 +1713,6 @@ void TeamList_AddAll(void *arg0, void *arg1) {
     }
 }
 
-void *fn_1_46A96C(void *);
-void *fn_1_46A9A8(void *, s32);
 void fn_1_46AA00(void *, s32 *);
 void GameList_CopyGame(void *, void *);
 int fn_1_62858C(void *, s32);
@@ -1817,13 +1815,12 @@ void fn_1_62867C(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma dont_inline reset
 
-extern void *fn_1_46D79C(void *, void *);
 void *fn_1_628688();
 void *fn_1_628688(void *arg0) {
     register void *base = arg0;
     register void *field = *(void **)((u8 *)arg0 + 4);
     register void *value = *(void **)base;
-    return fn_1_46D79C(field, value);
+    return (void *)fn_1_46D79C(field, (u32)value);
 }
 
 void fn_1_628698(s32 *arg0) {

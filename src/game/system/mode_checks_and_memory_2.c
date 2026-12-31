@@ -5,6 +5,8 @@
 #include "game/match/field/fielder_speed_and_look.h"
 #include "engine/gfx/random.h"
 #include "game/success/success_congrats.h"
+#include "engine/system/engine.h"
+#include "game/replay/replay_mix.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState lbl_1_bss_EAE0;
 #define MS_I (lbl_1_bss_EAE0.i)
@@ -46,7 +48,6 @@ static inline void ClearWork_29509C(void) {
 #pragma pop
 extern void Vec_Add(void *, void *, void *);
 extern u8 *gGameState;
-extern s32 Engine_GetPad(void);
 #pragma cplusplus on
 struct VObjF {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -321,7 +322,7 @@ s32 fn_1_294FF0(s32 arg0) {
 
 #pragma cplusplus on
 extern "C" s32 fn_1_294FFC(s32 arg0, s32 arg1, s32 arg2) {
-    VObjF *o = PadManager_GetMergedPad(Engine_GetPad(), arg0);
+    VObjF *o = PadManager_GetMergedPad((s32)Engine_GetPad(), arg0);
     if (arg2 != 0) {
         if (o->vf48(arg1) != 0) return 1;
     } else {
@@ -419,12 +420,10 @@ typedef struct {
 typedef struct { u8 pad0[0x68]; u8 x68; } Q295304;
 extern "C" {
 extern void ReplayCamera_RunShots(void *);
-extern void Replay_GetManPlace(void *, void *);
-extern void Replay_GetObjectPlace(void *, void *);
 extern s32 fn_1_295210(f32 *, s8);
 extern void Camera_SetFov(void *, f32);
 extern void Camera_SetEye(void *, void *);
-extern void Camera_SetTarget(void *, void *);
+extern void Camera_SetTarget(void *, f32 *);
 extern void Vec_Subtract(void *, void *, void *);
 extern void Vec_Add(void *, void *, void *);
 
@@ -442,7 +441,7 @@ static inline void Follow295304(S295304 *self, V295304 &goal) {
         step.z *= 0.1f;
     }
     V295304 next = ((V295304 (*)(const V295304 &, const V295304 &))Vec_Add)(self->x60->pos60, step);
-    Camera_SetTarget(self->x60, &next);
+    Camera_SetTarget(self->x60, (f32 *)&next);
 }
 void fn_1_295304(S295304 *self, u8 *data, Q295304 *q) {
     View295304 view;
@@ -454,7 +453,7 @@ void fn_1_295304(S295304 *self, u8 *data, Q295304 *q) {
     if (q->x68 != 0) {
         Replay_GetManPlace(data + (q->x68 - 1) * 0x12 + 0xE, &view.at);
     } else {
-        Replay_GetObjectPlace(data + 0x15E, &view.at);
+        Replay_GetObjectPlace((s16 *)(data + 0x15E), (f32 *)&view.at);
     }
     if (self->x176 != q->x68 && q->x68 != 0) {
         self->x16c++;
@@ -535,7 +534,7 @@ void fn_1_295304(S295304 *self, u8 *data, Q295304 *q) {
     view.eye = target;
     Camera_SetEye(self->x60, &view.eye);
     if (self->x148 - ((G295304 *)(self->x48 + 0x30000))->x36052 < 3) {
-        Camera_SetTarget(self->x60, &view.at);
+        Camera_SetTarget(self->x60, (f32 *)&view.at);
     } else {
         Follow295304(self, view.at);
     }

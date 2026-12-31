@@ -48,6 +48,8 @@
 #include "game/season/ui/roster_panel.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/glyph_text.h"
+#include "engine/gfx/texture_scroll.h"
+#include "game/season/draft_prospects.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -1462,10 +1464,10 @@ public:
 #pragma function_align 4
 
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void *RosterPanel_New(void *);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern "C" void YesNoWindow_SetText(void *, s32, s32, s32, s32);
+extern "C" void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 
 #pragma cplusplus reset
 
@@ -1508,8 +1510,6 @@ extern void Pane_SetPos(void *, void *);
 #pragma cplusplus reset
 
 extern void *lbl_1_data_156EB8[];
-extern void *PieceMesh_Init(void *);
-extern void *PieceMesh_Destroy(void *, s32);
 extern void *ModelNode_Init(void *);
 
 static const s32 screenFiles644[4] = { 0x369, 0x2A0, 0xFB4, 0 };
@@ -1576,7 +1576,6 @@ void *DraftProspectMenu_Create(void *arg0) {
 
 /* Cleans up the draft prospect selection screen when it closes. */
 void *DraftProspectMenu_Destroy(void *arg0, s32 arg1) {
-    extern void *PieceMesh_Destroy(void *, s32);
     extern void *ListCursor_Destroy(void *, s32);
     if (arg0 != 0) {
         __destroy_arr((u8 *)arg0 + 0x2D30, ModelNode_Destroy, 0x110, 10);
@@ -1722,7 +1721,6 @@ extern "C" s32 CandidateList_GetSelectedIndex(void *);
 extern "C" u8 fn_1_644D90(u8 *arg0, s32 arg1);
 extern "C" void *Draft_GetBoard(void);
 extern "C" void *Draft_Get(void);
-extern "C" u16 *Draft_GetProspect(void *, s32);
 extern "C" void MessageWindow_SetText(void *, void *, s32);
 struct W644A8C {
     virtual s32 vf08();
@@ -1780,7 +1778,7 @@ extern "C" void DraftProspectMenu_HandleProspectInput(void *self_) {
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
                     return;
                 }
-                void *prospect = ((void *(*)(s32))PlayerTable_GetById)(*(u16 *)Draft_GetProspect(((void *(*)(void *))Draft_GetBoard)(Draft_Get()), idx));
+                void *prospect = ((void *(*)(s32))PlayerTable_GetById)(*(u16 *)Draft_GetProspect((u8 *)(((void *(*)(void *))Draft_GetBoard)(Draft_Get())), idx));
                 s32 r = Draft_CheckRoom(Roster_GetManager(), (s32)Season_GetUserTeam(), PackedPlayer_GetMainPosition(prospect));
                 if (r == 2) {
                     ((void (*)(void *, s32, s32))MessageWindow_SetText)(self->m37fc, Text_GetSeasonText(0x18, 4), 1);
@@ -1814,7 +1812,6 @@ u8 fn_1_644D90(u8 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void Draft_CommitPick(void *, s32, void *);
 extern "C" void Draft_RemoveProspect(void *, s32);
 extern "C" void SeasonSceneQueue_Clear();
 extern "C" void SeasonSceneQueue_QueueOfficeReturn();
@@ -1839,13 +1836,13 @@ extern "C" void DraftMenu_ConfirmPick(u8 *arg0) {
                 s32 idx = CandidateList_GetSelectedIndex(*(void **)(arg0 + 0x2C2C));
                 u16 *entry;
                 Draft_Get();
-                entry = Draft_GetProspect(Draft_GetBoard(), idx);
+                entry = (u16 *)Draft_GetProspect((u8 *)Draft_GetBoard(), idx);
                 Draft_Get();
-                Draft_CommitPick(Draft_GetBoard(), *entry, team);
+                Draft_CommitPick((u8 *)Draft_GetBoard(), (s32)*entry, (s32)team);
                 Draft_RemoveProspect(Draft_Get(), *entry);
             } else {
                 Draft_Get();
-                Draft_CommitPick(Draft_GetBoard(), 0, team);
+                Draft_CommitPick((u8 *)Draft_GetBoard(), 0, (s32)team);
             }
             SeasonModeTask_Get();
             SeasonModeTask_GetSceneQueue();
@@ -1908,7 +1905,7 @@ extern "C" void DraftMenu_DrawProspect(u8 *arg0, s32 arg1) {
     if (arg1 != 0) {
         idx = CandidateList_GetSelectedIndex(*(void **)(arg0 + 0x2C2C));
         Draft_Get();
-        entry = Draft_GetProspect(Draft_GetBoard(), idx);
+        entry = (u16 *)Draft_GetProspect((u8 *)Draft_GetBoard(), idx);
         rec = PlayerTable_GetById((void *)entry[0]);
         NumberText_SetValue(*(void **)(arg0 + 0x37EC), ((RetirePlayerDb *)Season_GetMode())->vf10(rec), 1, 0);
         if (PackedPlayer_GetThrowingHand(rec) == 0 && PackedPlayer_GetBattingSide(rec) == 0) {
@@ -2030,7 +2027,6 @@ extern "C" s32 DraftProspectMenu_CalcAbilityChartRadius(void *self, void *player
 }
 #pragma cplusplus reset
 extern void *Math_SetVec4(void *, f32, f32, f32);
-extern void *PieceMesh_GetPiece(void *, s32);
 extern void MeshVertex_Init(void *);
 extern void MeshVertex_SetColor(void *, void *);
 extern s32 MeshPiece_AddVertex(void *, void *);
@@ -2054,8 +2050,8 @@ void DraftProspectMenu_DrawAbilityChartSegment(void *self, s32 side, s32 from, s
     Math_ClearVec4(&outerB);
     Math_ClearVec4(&innerA);
     Math_ClearVec4(&innerB);
-    wedge = PieceMesh_GetPiece((u8 *)self + side * 0x18 + 0x2C3C, 0);
-    border = PieceMesh_GetPiece((u8 *)self + (side + 5) * 0x18 + 0x2C3C, 0);
+    wedge = (void *)PieceMesh_GetPiece((u8 *)self + side * 0x18 + 0x2C3C, 0);
+    border = (void *)PieceMesh_GetPiece((u8 *)self + (side + 5) * 0x18 + 0x2C3C, 0);
     angleA = 3.1415927f * (corners[side % 5] + 180) / 180.0f;
     angleB = 3.1415927f * (corners[(side + 1) % 5] + 180) / 180.0f;
     {
@@ -2152,7 +2148,6 @@ void DraftProspectMenu_CalcChartCorner(f32 *arg0, s32 arg1, s32 arg2, f32 arg3) 
 #pragma cplusplus on
 extern "C" f32 Math_GetRectWidth(f32 *);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
-extern "C" s32 Draft_GetRound(u8 *);
 extern "C" void CandidateList_SetPlateMark(u8 *, s32, u8);
 extern "C" void CandidateList_AddPlayer(u8 *, u16, s32);
 struct Vec646354 { f32 x, y, z, w; } __attribute__((aligned(16)));
@@ -2167,7 +2162,6 @@ extern "C" void *CandidateList_New(void *, void *, void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 extern "C" void ModelNode_SetShader(void *, void *);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
-extern "C" s32 PieceMesh_SetPieceCount(void *, s32);
 extern "C" void Camera_SetMode(void *, s32);
 struct Place645D { f32 x, y, z, w; } __attribute__((aligned(16)));
 class Widget645D {
@@ -2203,16 +2197,16 @@ struct Screen645D {
 /* Builds the June draft screen: the list of prospects, the selected one's data, the ability chart and the windows. */
 extern "C" void DraftProspectMenu_BuildProspectPicker(Screen645D *self) {
     Place645D barPlace, listPlace, windowPlace, windowEnd, windowEnd2, positionPlace, namePlace, agePlace, starPlace;
-    self->listFrame = (Widget645D *)Picture_AddFromFile(Screen_GetLayer(self, 9), 0x369, frameTex644, 0);
-    self->scrollBar = (Widget645D *)RosterPanel_New(Screen_GetLayer(self, 9));
+    self->listFrame = (Widget645D *)Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x369, frameTex644, 0);
+    self->scrollBar = (Widget645D *)RosterPanel_New((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->scrollBar, 0);
     SeasonLayout_GetPicturePosition(&barPlace, 0x369, scrollBarPos644);
     Pane_SetPos(self->scrollBar, &barPlace);
     RosterPanel_SetMode(self->scrollBar, 0);
-    self->list = (Widget645D *)CandidateList_New(self, Screen_GetLayer(self, 9), (void *)1);
+    self->list = (Widget645D *)CandidateList_New(self, (void *)Screen_GetLayer(self, 9), (void *)1);
     SeasonLayout_GetPicturePosition(&listPlace, 0x369, listPos644);
     self->list->moveTo(&listPlace);
-    self->window = (Widget645D *)Screen_CreatePanel(Screen_GetLayer(self, 9), 1);
+    self->window = (Widget645D *)Screen_CreatePanel((void *)Screen_GetLayer(self, 9), 1);
     Pane_SetRoot(self->window, 0);
     SeasonLayout_GetPicturePosition(&windowPlace, 0x369, windowPos644[0]);
     Pane_SetPos(self->window, &windowPlace);
@@ -2220,32 +2214,32 @@ extern "C" void DraftProspectMenu_BuildProspectPicker(Screen645D *self) {
     self->window->setWidth(Rect_GetWidth(&windowEnd));
     SeasonLayout_GetIntegerBounds(&windowEnd2, 0x369, windowPos644[0], windowPos644[1]);
     self->window->setHeight(Rect_GetHeight(&windowEnd2));
-    self->texts = (Widget645D *)Window_New(Screen_GetLayer(self, 9));
+    self->texts = (Widget645D *)Window_New((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->texts, 0);
     Window_AddText(self->texts, 0x369, textIds644, 0, 0);
-    self->position = (Widget645D *)Picture_AddEmpty(Screen_GetLayer(self, 9));
+    self->position = (Widget645D *)Picture_AddEmpty((void *)Screen_GetLayer(self, 9));
     Picture_Load(self->position, 0x369, positionTex644[0]);
     SeasonLayout_GetPicturePosition(&positionPlace, 0x369, positionPos644);
     Pane_SetPos(self->position, &positionPlace);
-    self->name = (Widget645D *)DraftHelpBox_New(Screen_GetLayer(self, 0xB));
+    self->name = (Widget645D *)DraftHelpBox_New((void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self->name, 0);
     HelpBox_SetLines(self->name, 2);
     SeasonLayout_GetPicturePosition(&namePlace, 0x369, namePos644);
     Pane_SetPos(self->name, &namePlace);
-    self->age = (Widget645D *)NumberText_Create(Screen_GetLayer(self, 9), 0, 0x10);
+    self->age = (Widget645D *)NumberText_Create((void *)Screen_GetLayer(self, 9), 0, 0x10);
     Pane_SetRoot(self->age, 0);
     NumberText_SetAlign(self->age, 1);
     NumberText_SetColor(self->age, 3);
     SeasonLayout_GetPicturePosition(&agePlace, 0x369, agePos644);
     Pane_SetPos(self->age, &agePlace);
-    self->hands = (Widget645D *)Picture_AddEmpty(Screen_GetLayer(self, 9));
+    self->hands = (Widget645D *)Picture_AddEmpty((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->hands, 0);
     {
         void *node = Memory_New(0x100);
         if (node) node = Scene_Init(node);
         self->chartNode = node;
     }
-    Screen_AttachNode(self->chartNode, Screen_GetLayer(self, 9));
+    Screen_AttachNode(self->chartNode, (void *)Screen_GetLayer(self, 9));
     {
         void *camera = Memory_New(0x2C0);
         if (camera) camera = Camera_Create(camera);
@@ -2271,7 +2265,7 @@ extern "C" void DraftProspectMenu_BuildProspectPicker(Screen645D *self) {
             Screen_AttachNode(&self->shapes[i], self->chartNode);
             ModelNode_SetShader(&self->shapes[i], &self->lines[i]);
             ModelNode_SetTextureSet(&self->shapes[i], material);
-            mesh = PieceMesh_GetPiece(&self->lines[i], 0);
+            mesh = (void *)PieceMesh_GetPiece(&self->lines[i], 0);
             MeshPiece_SetTexture(mesh, -1);
             if (i < 5) {
                 MeshPiece_AllocVertices(mesh, 1, 0x1E);
@@ -2286,22 +2280,22 @@ extern "C" void DraftProspectMenu_BuildProspectPicker(Screen645D *self) {
         if (material) material->release();
         if (state) state->release();
     }
-    self->skin = (Widget645D *)Picture_AddEmpty(Screen_GetLayer(self, 9));
+    self->skin = (Widget645D *)Picture_AddEmpty((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->skin, 0);
     for (s32 i = 0; i < 5; i++) {
-        self->stars[i] = (Widget645D *)Picture_AddFromFile(Screen_GetLayer(self, 9), 0x369, starTex644, 0);
+        self->stars[i] = (Widget645D *)Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x369, starTex644, 0);
         Pane_SetRoot(self->stars[i], 0);
         self->stars[i]->show(0);
         SeasonLayout_GetPicturePosition(&starPlace, 0x369, starPos644);
         Pane_SetPos(self->stars[i], &starPlace);
         Pane_AddX(self->stars[i], i * 24);
     }
-    self->cursor = (Widget645D *)CursorFrame_New(Screen_GetLayer(self, 9), 0);
+    self->cursor = (Widget645D *)CursorFrame_New((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(self->cursor, 0);
-    self->confirm = (Widget645D *)YesNoWindow_Add(Screen_GetLayer(self, 0xD), 1, 5, 0, 0);
+    self->confirm = (Widget645D *)YesNoWindow_Add((void *)Screen_GetLayer(self, 0xD), 1, 5, 0, 0);
     fn_1_4C488(self->confirm, 0);
-    YesNoWindow_SetText(self->confirm, Text_GetSeasonText(0x18, 1), 1, 0, 0x19);
-    self->message = (Widget645D *)MessageWindow_New(Screen_GetLayer(self, 0xD), 1, 5);
+    YesNoWindow_SetText(self->confirm, (void *)Text_GetSeasonText(0x18, 1), 1, 0, 0x19);
+    self->message = (Widget645D *)MessageWindow_New((void *)Screen_GetLayer(self, 0xD), 1, 5);
     Pane_SetRoot(self->message, 0);
 }
 #pragma cplusplus reset
@@ -2314,7 +2308,7 @@ void DraftMenu_FillList(void * self_) {
     u16 *p;
     s32 id;
     for (i = 0; i < 0x46; i++) {
-        p = Draft_GetProspect(((void *(*)(void *))Draft_GetBoard)(Draft_Get()), i);
+        p = (u16 *)Draft_GetProspect((u8 *)(((void *(*)(void *))Draft_GetBoard)(Draft_Get())), i);
         id = *p;
         ((void (*)(void *, s32, s32))CandidateList_AddPlayer)(self->f2c2c, id, ((s32 *)p)[1]);
         ((void (*)(void *, s32, s32))CandidateList_SetPlateMark)(self->f2c2c, i, ((s32 *)p)[1] != 0x20);

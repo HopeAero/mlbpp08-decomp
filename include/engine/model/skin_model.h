@@ -18,6 +18,7 @@ void SkinModel_LoadMatrix(void *);
 s32 Clock_GetDate(void *);
 s32 Motion_GetLength(void *);
 void SkinModel_CalcPose(void *, void *, f32);
+void DeferredFree_Add(void *);
 
 #ifdef __cplusplus
 }

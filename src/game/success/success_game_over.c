@@ -14,6 +14,7 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "engine/gfx/file_loader.h"
+#include "game/screen.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -82,7 +83,6 @@ struct fn_1_1BB2E8_cls {
 };
 #pragma cplusplus reset
 
-void Screen_AttachNode(void *, s32);
 extern void *lbl_1_data_45568[];
 extern void TableSlide_InitPart(void *);
 extern void Slide_SetForgetsAtEnd(void *, s32);
@@ -595,7 +595,7 @@ void ScrollBar_Build(void *arg0) {
         o = ((void *(*)(void *))Pane_Create)(o);
     }
     p->page = (s32)o;
-    Screen_AttachNode(o, p->font);
+    Screen_AttachNode(o, (void *)p->font);
     Pane_SetRoot(p->page, 0);
     p->tex = (s32)((s32 (*)())FileData_LoadTexture)(0x1F, 0x400893E0);
     p->pal[0] = (s32)FileData_LoadPalette(0x1F, 0x4008B620);
@@ -609,7 +609,7 @@ void ScrollBar_Build(void *arg0) {
         o = ((void *(*)(void *))Picture_Create)(o);
     }
     p->barw = (s32)o;
-    Screen_AttachNode(o, p->page);
+    Screen_AttachNode(o, (void *)p->page);
     Pane_SetRoot(p->barw, 0);
     ((s32 (*)())Picture_SetData)(p->barw, p->bar + 0x1C);
     p->knob = (u8 *)Surf_Create(1, &p->tex, 2, p->pal, 1);
@@ -621,7 +621,7 @@ void ScrollBar_Build(void *arg0) {
         o = ((void *(*)(void *))Picture_Create)(o);
     }
     p->knobw = (s32)o;
-    Screen_AttachNode(o, p->page);
+    Screen_AttachNode(o, (void *)p->page);
     Pane_SetRoot(p->knobw, 0);
     ((s32 (*)())Picture_SetData)(p->knobw, p->knob + 0x1C);
     for (i = 0; i < 2; i++) {

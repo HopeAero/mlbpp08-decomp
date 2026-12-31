@@ -23,6 +23,8 @@
 #include "engine/2d/picture_group.h"
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/menu/keyboard.h"
+#include "game/success/success_game_over.h"
 #pragma cplusplus on
 class V2412A8 {
 public:
@@ -49,7 +51,6 @@ struct Obj2412A8 {
 extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
 extern u32 Traits_GetPitcherRole(void *);
-extern void Slide_SetForgetsAtEnd(void *, s32);
 extern void *TeamPicker_CreateList(void *);
 extern void TeamPicker_ClearPlace(void *);
 extern int fn_1_240050(void *);
@@ -118,8 +119,6 @@ static inline u32 FindOrAdd23CAFC(void *arg0, s32 key) {
     return i;
 }
 extern void *StretchFrame_New(void *, s32);
-extern void StretchFrame_SetSize(void *, f32, f32);
-extern void fn_1_CC7C0(void *, s32);
 extern void fn_1_243070(void *);
 void fn_1_242BF4(u8 *arg0, u8 arg1);
 void TeamPicker_SetFrameColor(u8 *arg0, s32 arg1);
@@ -2010,7 +2009,6 @@ extern "C" void TeamPicker_DrawStrips(void *);
 /* Goes back to the previous place of the list of a bar. */
 extern "C" void TeamPicker_GoPreviousPlace(s32 *arg0) { *arg0 = *arg0 - 1; }
 
-extern "C" void StretchFrame_SetStill(void *, s32);
 /* Turns off the frame and the buttons of a bar of teams while something else is used, or on again. */
 extern "C" void TeamPicker_SetInactive(u8 *arg0, s32 arg1) {
     u8 *p;
@@ -2414,7 +2412,7 @@ extern "C" void TeamPicker_BuildFrame(void *arg0) {
     u8 v[16] __attribute__((aligned(16)));
     *(void **)((u8 *)arg0 + 0x6EC) = StretchFrame_New(*(void **)((u8 *)arg0 + 0x688), 2);
     StretchFrame_SetSize(*(void **)((u8 *)arg0 + 0x6EC), 38.0f, 38.0f);
-    fn_1_CC7C0(*(void **)((u8 *)arg0 + 0x6EC), 1);
+    fn_1_CC7C0((u8 *)(*(void **)((u8 *)arg0 + 0x6EC)), 1);
     fn_1_243070(v);
     StretchFrame_SetPosVector(*(void **)((u8 *)arg0 + 0x6EC), v);
     Pane_SetRoot(*(void **)((u8 *)arg0 + 0x6EC), 0);

@@ -166,7 +166,7 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) B6984A0;
 typedef struct { u8 pad[0xe0]; void *e0[16]; void *x120[16]; } S6984A0;
 /* Creates the headings, amounts and line items for the financial report. */
 extern "C" void FinanceDisplay_Build(void *self_) {
-    extern void Window_AddPanelByIds(void *, s32, u32, u32, s32, s32);
+    extern void Window_AddPanelByIds(void *, s32, s32, s32, s32, void *);
     extern void Window_AddPanelByPair(void *, s32, void *, s32, void *);
     extern void Window_AddTextArray(void *, s32, u32 *, u32, s32, s32);
     extern void NumberText_SetSymbol(void *, s32);
@@ -188,7 +188,7 @@ extern "C" void FinanceDisplay_Build(void *self_) {
     *(void **)(self + 0xdc) = (void *)Window_New(self);
     Pane_SetRoot(*(void **)(self + 0xdc), 0);
     type = *(s32 *)(self + 0x160);
-    Window_AddPanelByIds(*(void **)(self + 0xdc), 0x949, pa[type][0], pa[type][1], 0, n[type]);
+    Window_AddPanelByIds(*(void **)(self + 0xdc), 0x949, (u32)pa[type][0], (u32)pa[type][1], 0, (void *)n[type]);
     if (*(s32 *)(self + 0x160) == 2) Window_AddPanelByPair(*(void **)(self + 0xdc), 0x949, q3, 1, 0);
     Window_AddTextArray(*(void **)(self + 0xdc), 0x949, pb[*(s32 *)(self + 0x160)], m[*(s32 *)(self + 0x160)], 0, 0);
     w = SeasonLayout_GetMarkerHeight(0x949, 0x400000e0, 0x400000e4);

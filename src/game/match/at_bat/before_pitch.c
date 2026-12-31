@@ -19,6 +19,7 @@
 #include "game/profile/profile_match.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/credits_screen.h"
+#include "engine/math/vec.h"
 u8 fn_1_73594C(void);
 void AtBat_NotifyPitcher(void *arg0);
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
@@ -851,9 +852,7 @@ void Pitcher_GetBallHandPos(BatVec *out, void *obj) {
     struct Mtx735E34 { f32 m[3][4]; } __attribute__((aligned(16)));
     extern void Model_GetRightHandTransform(struct Mtx735E34 *, void *);
     extern void Model_GetLeftHandTransform(struct Mtx735E34 *, void *);
-    extern void Vec4_Set(void *, f32, f32, f32, f32);
     extern void Vec_Subtract(void *, void *, void *);
-    extern void Vec_SetLength(BatVec *, f32);
     extern void Vec_Add(void *, void *, void *);
     struct Mtx735E34 m;
     struct Mtx735E34 t1;
@@ -880,7 +879,7 @@ void Pitcher_GetBallHandPos(BatVec *out, void *obj) {
     Vec4_Set(&a, m.m[0][3], m.m[1][3], m.m[2][3], lbl_1_rodata_47A3C[0]);
     Vec_Subtract(&d, out, &a);
     Math_CopyVec4_F118(&b, &d);
-    Vec_SetLength(&b, 2.5f);
+    Vec_SetLength((f32 *)&b, 2.5f);
     Vec_Add(&s, &a, &b);
     Math_CopyVec4_F118(out, &s);
 }

@@ -22,6 +22,9 @@
 #include "game/ui/stretch_frame.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/system/task.h"
+#include "game/life/life_career_card.h"
+#include "game/life/life_condition_gauge.h"
 
 #pragma cplusplus on
 class VObj417998 {
@@ -38,7 +41,6 @@ struct D890C_Holder {
 };
 #pragma cplusplus reset
 
-void Task_Start(void *, s32, s32);
 void *LifePastPlayerMenu_Create(u8 *);
 /* Creates the menu of a finished career, with eight things to see. */
 void *LifePastPlayerMenu_New(s32 arg0) {
@@ -49,12 +51,12 @@ void *LifePastPlayerMenu_New(s32 arg0) {
     if (p == 0) {
         return 0;
     }
-    Task_Start(p, arg0, -1);
+    Task_Start(p, (void *)arg0, -1);
     return p;
 }
 
 extern void *lbl_1_data_134808[];
-void LifeCareerCardHolder_Init(void *, s32);
+void LifeCareerCardHolder_Init(s32 *, s32);
 void LifeCareerFrameHolder_Init(int *, int);
 /* Starts the menu of a finished career. */
 void *LifePastPlayerMenu_Create(u8 *arg0) {
@@ -72,7 +74,7 @@ void *LifePastPlayerMenu_Create(u8 *arg0) {
     *(s32 *)(arg0 + 0x2C90) = 0;
     *(s32 *)(arg0 + 0x2C94) = 0;
     *(s32 *)(arg0 + 0x2C98) = 0;
-    LifeCareerCardHolder_Init(arg0 + 0x2C9C, 0);
+    LifeCareerCardHolder_Init((s32 *)(arg0 + 0x2C9C), 0);
     LifeCareerFrameHolder_Init((int *)(arg0 + 0x2CA0), 0);
     return arg0;
 }
@@ -337,7 +339,7 @@ void LifePastPlayerMenu_BuildParts(void *arg0) {
     LifePastPlayerMenu_BuildHelpText(arg0);
 }
 
-void *Screen_GetLayer(void *, s32);
+s32 Screen_GetLayer(void *, s32);
 void Pane_SetPos(void *, void *);
 void CursorFrame_SetSize(void *, f32, f32);
 #pragma cplusplus on
@@ -352,13 +354,11 @@ private:
 extern u32 lbl_1_data_13479C;
 extern u32 lbl_1_data_1347A0;
 extern "C" void *LifeData_GetPastPlayer(void *, u8);
-extern "C" void *LifeCareerCard_New(void *, u16);
 extern "C" void LifeCareerCardHolder_Set(void *, void *);
 extern "C" VObj417998 *LifeCareerCardHolder_Get(void *);
-extern "C" void LifeCareerCard_ShowCareer(void *, u16, void *, s32);
 /* Adds the title of the menu of a finished career. */
 extern "C" void LifePastPlayerMenu_BuildTitle(void *arg0) {
-    void *obj = Picture_AddEmpty(Screen_GetLayer(arg0, 0xC));
+    void *obj = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
     *(void **)((u8 *)arg0 + 0x2C98) = obj;
     Picture_Load(obj, lbl_1_data_134750[0], lbl_1_data_13479C);
     (*(VObj417998 **)((u8 *)arg0 + 0x2C98))->vf10(1);
@@ -377,11 +377,11 @@ extern "C" void LifePastPlayerMenu_BuildCard(void *arg0) {
     a = LifeAlbumMenu_GetChosen();
     r30 = LifeData_GetPastPlayer(LifeData_Get(), a);
     b = (u16)LifeAlbumMenu_GetChosen();
-    LifeCareerCardHolder_Set((u8 *)arg0 + 0x2C9C, LifeCareerCard_New(Screen_GetLayer(arg0, 8), b));
+    LifeCareerCardHolder_Set((u8 *)arg0 + 0x2C9C, LifeCareerCard_New((void *)Screen_GetLayer(arg0, 8), (void *)b));
     Pane_SetPos(LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C9C), buf);
     LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C9C)->vf10(1);
     c = (u16)LifeAlbumMenu_GetChosen();
-    LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C9C), c, r30, 0);
+    LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C9C), (u16)c, (u8 *)r30, 0);
 }
 #pragma dont_inline reset
 /* Adds the frame with the pictures of the eight options. */
@@ -389,14 +389,14 @@ extern "C" void LifePastPlayerMenu_BuildOptions(void *arg0) {
     u8 buf[16] __attribute__((aligned(16)));
     Math_ClearVec4(buf);
     Layout_LoadPoint(buf, lbl_1_data_134750[0], lbl_1_data_1347A8[0]);
-    LifeCareerFrameHolder_Set((u8 *)arg0 + 0x2CA0, LifePastPlayerOptions_New(Screen_GetLayer(arg0, 8)));
+    LifeCareerFrameHolder_Set((u8 *)arg0 + 0x2CA0, LifePastPlayerOptions_New((void *)Screen_GetLayer(arg0, 8)));
     Pane_SetPos(LifeCareerFrameHolder_Get((u8 *)arg0 + 0x2CA0), buf);
     LifeCareerFrameHolder_Get((u8 *)arg0 + 0x2CA0)->vf10(1);
 }
 
 /* Adds the cursor of the eight options. */
 extern "C" void LifePastPlayerMenu_BuildCursor(void *arg0) {
-    VObj417998 *obj = (VObj417998 *)CursorFrame_New(Screen_GetLayer(arg0, 0xD), 0);
+    VObj417998 *obj = (VObj417998 *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
     M2C_FIELD(arg0, VObj417998 **, 0x2C90) = obj;
     Pane_SetRoot(obj, 0);
     Pane_SetPos(M2C_FIELD(arg0, VObj417998 **, 0x2C90), (u8 *)arg0 + 0x2C10);
@@ -433,7 +433,7 @@ extern "C" void LifePastPlayerMenu_BuildHelpText(void *arg0) {
     Math_ClearVec4(b);
     Layout_LoadPoint(a, lbl_1_data_134750[0], lbl_1_data_1347B0[0]);
     Layout_LoadPoint(b, lbl_1_data_134750[0], lbl_1_data_1347B0[1]);
-    obj = LifeTextFrame_New(Screen_GetLayer(arg0, 0xB), 0, 0x100, 0x40);
+    obj = LifeTextFrame_New((void *)Screen_GetLayer(arg0, 0xB), 0, 0x100, 0x40);
     M2C_FIELD(arg0, void **, 0x2C94) = obj;
     Pane_SetRoot(obj, 0);
     M2C_FIELD(arg0, VObj418458 **, 0x2C94)->vf3C(b[0] - a[0], b[1] - a[1]);

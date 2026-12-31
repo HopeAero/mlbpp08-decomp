@@ -1303,7 +1303,7 @@ void Fielder_PlayCatchMotion(s32 player, s32 mode, s32 arg2) {
     extern s32 Fielder_IsBackTurnedCatch(s32);
     extern s32 Catcher_IsInHighCatch(s32);
     extern s32 Catcher_IsInChestCatch(s32);
-    extern s32 Fielder_IsInFirstHopCatch(s32);
+    extern s32 Fielder_IsInFirstHopCatch(void *);
     extern s32 Pitcher_IsInLowCatchBehind(s32);
     extern s32 Pitcher_IsInFallingCatch(s32);
     extern s32 Fielder_IsInRelayMotion(s32);
@@ -1709,7 +1709,7 @@ void Fielder_PlayCatchMotion(s32 player, s32 mode, s32 arg2) {
         M2C_FIELD(gField, u8 *, 0x31FE) == 1 && M2C_FIELD(gField, u8 *, 0x1FF) && M2C_FIELD(gField, f32 *, 0x3218) > 0.3f &&
         (catchAngle368D38 < 120 || (catchAngle368D38 > 340 && !(CATCH_PLAYER(s16, 0x2F4) & 0x20)) ||
         catchAngle368D38 < 20 || (catchAngle368D38 > 250 && (CATCH_PLAYER(s16, 0x2F4) & 0x20))) &&
-        M2C_FIELD(gField, u16 *, 0x2) < 35) || Fielder_IsInFirstHopCatch(player)) {
+        M2C_FIELD(gField, u16 *, 0x2) < 35) || Fielder_IsInFirstHopCatch((void *)player)) {
         action = catchAction368D38;
         for (i = 0; i < 3; i++, action++) {
             for (j = 0; j < 9; j++) {

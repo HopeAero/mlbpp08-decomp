@@ -8,6 +8,9 @@
 #include "engine/file/disc_queue.h"
 #include "engine/math/vec.h"
 #include "engine/system/task.h"
+#include "engine/gfx/gfx.h"
+#include "engine/system/frame_heap.h"
+#include "engine/system/tex_set.h"
 
 extern void** gCurrentModelRender;
 extern void* lbl_8031AFC4;
@@ -41,9 +44,6 @@ extern s32 lbl_8031A064;
 
 extern void *DefaultRender_Destroy(void *, s32);
 void fn_8000E650(void**);
-void Gfx_SetLighting(s32, s32);
-s32 Gfx_IsLightingOn(s32);
-void Texture_SetCacheRegion(s32, void*);
 void GXInitTexObj(void*, void*, u16, u16, s32, s32, s32, u8);
 void GXLoadTexObj(void*, s32);
 extern u8 lbl_8031AA90[8];
@@ -99,15 +99,15 @@ extern "C" void fn_8000E2B4(VObj80060B68 *arg0, const Arg8000E2B4 &arg1) {
 
     gCurrentModelRender = (void **)arg0;
     lbl_8031AFC4 = (void *)&arg1;
-    previous = Gfx_IsLightingOn(gGraphics);
-    Gfx_SetLighting(gGraphics, 0);
+    previous = Gfx_IsLightingOn((void *)gGraphics);
+    Gfx_SetLighting((void *)gGraphics, 0);
     GXInitTexObj(texObj, lbl_801462A0[0].unk8, lbl_801462A0[0].unk2, lbl_801462A0[0].unk0, lbl_801462A0[0].unk4, 0, 0, 0);
     Texture_SetCacheRegion(1, texObj);
     GXLoadTexObj(texObj, 1);
     fn_8000E650((void **)arg0);
     lbl_8031A060 = -1;
     arg0->vf24(arg1.b);
-    Gfx_SetLighting(gGraphics, previous);
+    Gfx_SetLighting((void *)gGraphics, previous);
     gCurrentModelRender = 0;
 }
 #pragma cplusplus reset
@@ -116,26 +116,12 @@ void* fn_8000E390(void* arg0, int arg1) {
  if (arg0 != 0) { DefaultRender_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
-extern void Gfx_SetTextureWrap(s32, s32, s32);
-extern void Gfx_ResetTexCoords(s32);
-extern void Gfx_ResetTexMaps(s32);
-extern s32 Gfx_GetTextures(s32);
-extern void TexSet_Reload(s32, s32);
-extern void Gfx_AddTexMap(s32);
-extern void Gfx_SetTextured(s32, s32);
-extern void fn_800451D8(s32);
-extern void Gfx_ResetTevStages(s32);
-extern void Gfx_AddTextureStage(s32);
-extern void Gfx_AddVertexColorStage(s32);
-extern s32 Gfx_AddTexCoord(s32);
 extern void GXSetTexCoordGen2(s32, s32, s32, s32, s32, s32);
-extern s32 Gfx_AddTevStage(s32);
 extern void GXSetTevOrder(s32, s32, s32, s32);
 extern void GXSetTevColorOp(s32, s32, s32, s32, s32, s32);
 extern void GXSetTevColorIn(s32, s32, s32, s32, s32);
 extern void GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);
 extern void GXSetTevAlphaIn(s32, s32, s32, s32, s32);
-extern void Gfx_AddTevColorStage(s32);
 #pragma cplusplus on
 extern "C" void fn_8000E3E8(void* self, const Unk8000E3E8Item* item) {
     if (item->unk2 >= 0) {
@@ -151,42 +137,42 @@ extern "C" void fn_8000E3E8(void* self, const Unk8000E3E8Item* item) {
         if (entry->unk1E > 1) {
             second = 1;
         }
-        Gfx_SetTextureWrap(gGraphics, first, second);
-        Gfx_ResetTexCoords(gGraphics);
-        Gfx_ResetTexMaps(gGraphics);
-        TexSet_Reload(Gfx_GetTextures(gGraphics), id);
-        Gfx_AddTexMap(gGraphics);
-        Gfx_SetTextured(gGraphics, 1);
+        Gfx_SetTextureWrap((void *)gGraphics, first, second);
+        Gfx_ResetTexCoords((void *)gGraphics);
+        Gfx_ResetTexMaps((void *)gGraphics);
+        TexSet_Reload((void *)Gfx_GetTextures(gGraphics), id);
+        Gfx_AddTexMap((void *)gGraphics);
+        Gfx_SetTextured((void *)gGraphics, 1);
         if (lbl_8031A060 != 0) {
-            fn_800451D8(gGraphics);
-            Gfx_ResetTevStages(gGraphics);
-            Gfx_AddTextureStage(gGraphics);
-            GXSetTexCoordGen2(Gfx_AddTexCoord(gGraphics), 1, 1, lbl_8031A064, 0, 0x7D);
-            stage = Gfx_AddTevStage(gGraphics);
+            fn_800451D8((void *)gGraphics);
+            Gfx_ResetTevStages((void *)gGraphics);
+            Gfx_AddTextureStage((void *)gGraphics);
+            GXSetTexCoordGen2(Gfx_AddTexCoord((void *)gGraphics), 1, 1, lbl_8031A064, 0, 0x7D);
+            stage = Gfx_AddTevStage((void *)gGraphics);
             GXSetTevOrder(stage, 1, 1, 0xFF);
             GXSetTevColorOp(stage, 1, 0, 0, 1, 0);
             GXSetTevColorIn(stage, 0xF, 8, 0xC, 0);
             GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             GXSetTevAlphaIn(stage, 7, 7, 7, 0);
-            Gfx_AddTevColorStage(gGraphics);
+            Gfx_AddTevColorStage((void *)gGraphics);
             lbl_8031A060 = 0;
         }
     } else {
-        Gfx_SetTextured(gGraphics, 0);
+        Gfx_SetTextured((void *)gGraphics, 0);
         if (lbl_8031A060 != 1) {
             s32 stage;
 
-            fn_800451D8(gGraphics);
-            Gfx_ResetTevStages(gGraphics);
-            Gfx_AddVertexColorStage(gGraphics);
-            GXSetTexCoordGen2(Gfx_AddTexCoord(gGraphics), 1, 1, lbl_8031A064, 0, 0x7D);
-            stage = Gfx_AddTevStage(gGraphics);
+            fn_800451D8((void *)gGraphics);
+            Gfx_ResetTevStages((void *)gGraphics);
+            Gfx_AddVertexColorStage((void *)gGraphics);
+            GXSetTexCoordGen2(Gfx_AddTexCoord((void *)gGraphics), 1, 1, lbl_8031A064, 0, 0x7D);
+            stage = Gfx_AddTevStage((void *)gGraphics);
             GXSetTevOrder(stage, 1, 1, 0xFF);
             GXSetTevColorOp(stage, 1, 0, 0, 1, 0);
             GXSetTevColorIn(stage, 0xF, 8, 0xC, 0);
             GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             GXSetTevAlphaIn(stage, 7, 7, 7, 0);
-            Gfx_AddTevColorStage(gGraphics);
+            Gfx_AddTevColorStage((void *)gGraphics);
             lbl_8031A060 = 1;
         }
     }
@@ -206,12 +192,9 @@ typedef struct ToonHandler_8000E650 {
     Vec4_8000E650 lightDir;
 } ToonHandler_8000E650;
 extern Vec4_8000E650 gColorBlack;
-extern void *Gfx_GetLightDir(s32, s32);
-extern void Gfx_GetBoneMatrices(s32, Mtx34_8000E650 **, s32 *);
 extern void Mtx_Concat3(Mtx34_8000E650 *, Mtx34_8000E650 *, Mtx34_8000E650 *);
 extern void Mtx_Invert(Mtx34_8000E650 *, Mtx34_8000E650 *);
 extern void *Mtx_MakeRotationY(void *, f32);
-extern Mtx24_8000E650 *FrameHeap_Alloc(s32);
 extern void Vec_Scale(void *, void *, f32);
 extern void Vec_Subtract(void *, void *, void *);
 extern void GXSetArray(s32, void *, s32);
@@ -238,7 +221,7 @@ void fn_8000E650(void **arg0) {
     s32 bones;
     s32 i;
 
-    Vec_Subtract(&dir, &gColorBlack, Gfx_GetLightDir(gGraphics, 0));
+    Vec_Subtract(&dir, &gColorBlack, Gfx_GetLightDir((u8 *)gGraphics, 0));
     self->lightDir.x = dir.x;
     self->lightDir.y = dir.y;
     self->lightDir.z = dir.z;
@@ -248,7 +231,7 @@ void fn_8000E650(void **arg0) {
     self->lightDir.y = unit.y;
     self->lightDir.z = unit.z;
     self->lightDir.w = unit.w;
-    Gfx_GetBoneMatrices(gGraphics, &palette, &bones);
+    Gfx_GetBoneMatrices((void *)gGraphics, &palette, &bones);
     view = ((Renderer_8000E650 *)gGraphics)->modelView;
     Mtx_Invert(&viewInverse, &view);
     view = viewInverse;
@@ -274,7 +257,7 @@ void fn_8000E650(void **arg0) {
         }
     } else {
         Mtx24_8000E650 *out;
-        Mtx24_8000E650 *matrices = FrameHeap_Alloc(bones * sizeof(Mtx24_8000E650));
+        Mtx24_8000E650 *matrices = (Mtx24_8000E650 *)FrameHeap_Alloc(bones * sizeof(Mtx24_8000E650));
         for (i = 0; i < bones; i++) {
             out = &matrices[i];
             Mtx_Concat3(&boneProduct, &texture, &palette[i]);

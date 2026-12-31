@@ -28,6 +28,8 @@
 #include "game/match/field/play_calls.h"
 #include "game/quick_play/quick_play_screen.h"
 #include "game/season/player_generator.h"
+#include "game/match/announcer.h"
+#include "game/roster/player_code.h"
 #pragma dont_reuse_strings on
 void MatchState_ReleaseClubData(void);
 void MatchState_RequestBallpark(void);
@@ -156,13 +158,10 @@ void *SeasonMatchState_Create(void *);
 extern void MatchState_ChooseAfterMatch(void *);
 void SeasonMatchState_SetLevelStep(s32 *, s32, s32);
 extern void MatchState_ResetForReturn(void *);
-void *Stadium_Get(void);
 extern void Fade_CoverWith(int, int, int, int);
-s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
-extern void Announcer_CallMatchEnd(void *);
 extern __declspec(section ".data") u32 lbl_1_bss_11F30;
 
 extern __declspec(section ".data") u32 lbl_1_bss_11F14;
@@ -989,9 +988,8 @@ void SeasonMatchState_WaitPanels(u8 *arg0)
 
 /* Creates the cut-in pictures (Season). */
 void SeasonMatchState_CreateCutIns(u8 *arg0) {
-    extern s8 *Text_GetLanguage(void);
     extern void CutIn_New(void *, s32);
-    if (*Text_GetLanguage() == 0) {
+    if (*(s8 *)Text_GetLanguage() == 0) {
         CutIn_New(arg0, 0);
     } else {
         CutIn_New(arg0, 1);
@@ -1656,7 +1654,6 @@ void SeasonMatchState_UpdateQuickPlay(u8 *arg0) {
 
 /* Creates the ballpark, the models and the comments to go from quick play to the field (Season). */
 void SeasonMatchState_RecreateField(u8 *arg0) {
-    extern void Announcer_CallSideChange(void *);
     extern void MatchState_CreateClubData(void *);
     Match_KeepOnlyHudFiles();
     MatchState_CreateStadium(arg0);
@@ -1830,7 +1827,6 @@ void SeasonMatchState_WaitCelebrationFiles(u8 *arg0)
 typedef union { u64 v; f32 f[2]; } U308BD0;
 /* Tells the celebration who won, which title and which year, and starts it (Season). */
 void SeasonMatchState_StartCelebration(u8 *self) {
-    s32 Fade_UncoverFrom(void *, s32, s32, s32);
     s32 Ballpark_GetDugoutSpot();
     s32 kind;
     u8 *team;

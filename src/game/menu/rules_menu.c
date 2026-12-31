@@ -28,6 +28,8 @@
 #include "game/ui/text_picture.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/menu/keyboard.h"
+#include "engine/2d/picture.h"
+#include "game/edit/looks_editor.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -46,7 +48,6 @@ void fn_1_758334(void *);
 #ifdef __cplusplus
 }
 #endif
-extern void Screen_SetState(void *, s32);
 extern void MainSavePort_StartWrite();
 extern int SavePort_IsBusy();
 extern void fn_1_757A50();
@@ -113,8 +114,6 @@ typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 
-extern void *Picture_Create(void *);
-extern void Picture_Load(void *, s32, void *);
 
 #pragma dont_inline on
 
@@ -208,7 +207,6 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 #pragma dont_inline reset
 
-extern void Screen_SetState(void *, s32);
 
 
 #pragma dont_inline on
@@ -386,8 +384,6 @@ void *fn_1_755F3C(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-extern void *Picture_Create(void *);
-extern void *Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void ListCursor_SetScrollByLine(void *, s32);
 extern u8 *gGameState;
@@ -659,7 +655,6 @@ extern "C" void *fn_1_755FAC(void *arg0) {
 #pragma use_lmw_stmw on
 extern "C" void *fn_1_7565D0(void *arg0, s32 arg1) {
     extern void *lbl_1_data_168DB4[];
-    extern void *Picture_Destroy(void *, s32);
     extern void __destroy_arr(void *, void *, s32, s32);
     s32 off;
     s32 i;
@@ -737,7 +732,6 @@ extern s32 ListCursor_MoveUp(void *);
 extern s32 ListCursor_MoveDown(void *);
 extern s32 ListCursor_GetVisibleRows(void *);
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void Picture_SetPalettes(void *, void *);
 extern void HelpBox_SetText(void *, void *);
 extern void fn_1_757964(u8 *arg0);
@@ -754,7 +748,7 @@ static inline void setPlace_755FAC(void *part, f32 x, f32 y) {
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(part, x, y);
 }
 static inline void setText_755FAC(void *part, s32 file, s32 text) {
-    Picture_Load(part, file, (void *)text);
+    Picture_Load(part, file, (s32)text);
 }
 static inline u8 isEnabled_755FAC(RuleScreen_755FAC *self, s32 row) {
     s32 index = self->mode;
@@ -775,17 +769,6 @@ extern "C" void Screen_UpdateLeave(void *);
 extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
-extern "C" void *fn_1_10CA0(void *);
-extern "C" void fn_1_1431C(void);
-extern "C" s32 fn_1_14320(void *);
-extern "C" s32 fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
 extern "C" void fn_1_75709C(char *arg0);
 const s32 s_textures_755FAC[2] = { 214, 0 };
 
@@ -991,15 +974,10 @@ void fn_1_75709C(char *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-extern void Screen_AddHelpButtonPicture(void *, s32, s32);
+extern void Screen_AddHelpButtonPicture(void *, s32, void *);
 extern void Screen_AddHelpButton(void *, s32, s32);
-extern void *Screen_GetLayer(void *, s32);
-extern s16 *Layout_GetArea(s32, s32);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_SetData(void *, void *);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, f32, s32, s32);
-extern void *fn_1_10D1C(void *);
 extern void ScrollBar_Show(void *, s32);
 extern void *HelpBox_New(void *, s32, s32);
 extern void CursorFrame_SetKind(void *, s32);
@@ -1024,10 +1002,10 @@ extern "C" void RulesMenu_Build(void *arg0) {
     Screen_AddHelpItem(self, 4);
     Screen_AddHelpButtonPicture(self, 4, 0);
     Screen_AddHelpButton(self, 5, 5);
-    Screen_AttachNode(self->title, Screen_GetLayer(self, 7));
+    Screen_AttachNode(self->title, (void *)Screen_GetLayer(self, 7));
     Pane_SetRoot(self->title, 0);
     setText_755FAC(self->title, 0xD6, 0x4028A76C);
-    Screen_AttachNode(self->clip, Screen_GetLayer(self, 10));
+    Screen_AttachNode(self->clip, (void *)Screen_GetLayer(self, 10));
     Pane_SetRoot(self->clip, 0);
     Pane_SetClipping(self->clip, 1);
     Pane_SetRectTransformed(self->clip, 1);
@@ -1096,19 +1074,19 @@ extern "C" void RulesMenu_Build(void *arg0) {
         place = Layout_GetPlace(0xD6, s_markPlaces_755FAC[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->marks[i], place[0], place[1]);
     }
-    self->scrollBar = ScrollBar_Add(self, Screen_GetLayer(self, 4), ListCursor_CountRows(self->cursor, 0), ListCursor_GetVisibleRows(self->cursor), 0, 0xF9, 0.125f, 0, 0);
+    self->scrollBar = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 4), ListCursor_CountRows(self->cursor, 0), ListCursor_GetVisibleRows(self->cursor), 0, 0xF9, 0.125f, 0, 0);
     Pane_SetRoot(fn_1_10D1C(self->scrollBar), 0);
     place = Layout_GetPlace(0xD6, 0x40288010);
     ScrollBar_SetPos(self->scrollBar, place[0], place[1]);
     ScrollBar_SetPosition(self->scrollBar, ListCursor_GetFirstRow(self->cursor) + ListCursor_GetVisibleRows(self->cursor) - 1, 0);
     ScrollBar_Show(self->scrollBar, 1);
-    self->help = (Part_755FAC *)HelpBox_New(Screen_GetLayer(self, 10), 0x80, 0x32);
+    self->help = (Part_755FAC *)HelpBox_New((void *)Screen_GetLayer(self, 10), 0x80, 0x32);
     Pane_SetRoot(self->help, 0);
     HelpBox_SetLines(self->help, 2);
     place = Layout_GetPlace(0xD6, 0x40287F84);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->help, place[0], place[1]);
     HelpBox_SetText(self->help, Text_GetMatchSetupText(0x19));
-    self->frame = (Part_755FAC *)CursorFrame_New(Screen_GetLayer(self, 10), 0);
+    self->frame = (Part_755FAC *)CursorFrame_New((void *)Screen_GetLayer(self, 10), 0);
     CursorFrame_SetKind(self->frame, 0);
     CursorFrame_FitPictureFromFile(self->frame, 0xD6, 0x4028A76C, 1);
     self->frame->show(0);

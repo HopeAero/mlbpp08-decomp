@@ -7,6 +7,7 @@
 #include "game/profile/profile_match.h"
 #include "game/ui/window_box.h"
 #include "game/anim/anim.h"
+#include "game/model/model.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -791,34 +792,31 @@ void CharacterViewAnim_SetModel(void *arg0, void *arg1) {
 }
 #pragma dont_inline reset
 
-extern s32 CharacterView_GetPoseRow(void *);
 /* Chooses which of the 42 poses of the menus the character takes. */
 void CharacterViewAnim_SetPose(void *arg0, void *arg1) {
     M2C_FIELD(arg0, u8 *, 0x38) = 0;
     M2C_FIELD(arg0, void **, 0x10) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x14) = CharacterView_GetPoseRow(arg1);
+    M2C_FIELD(arg0, s32 *, 0x14) = (s32)CharacterView_GetPoseRow(arg1);
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
 }
 
-extern s32 MotionFiles_GetBattingForm(void *, s32);
 /* Asks for the motions of a batting form to show it in a menu. */
 void CharacterViewAnim_SetBattingForm(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x18) = MotionFiles_GetBattingForm(MotionFiles_Get(), M2C_FIELD(arg0, s32 *, 0x1C));
+    M2C_FIELD(arg0, s32 *, 0x18) = (s32)MotionFiles_GetBattingForm(MotionFiles_Get(), M2C_FIELD(arg0, s32 *, 0x1C));
     M2C_FIELD(arg0, u8 *, 0x20) = 0;
     MotionFiles_LoadBattingForm(MotionFiles_Get(), arg1, M2C_FIELD(arg0, s32 *, 0x1C));
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
 }
 
-extern s32 MotionFiles_GetPitchingForm(void *, s32);
 /* Asks for the motions of a pitching form to show it in a menu. */
 void CharacterViewAnim_SetPitchingForm(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0x28) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x24) = MotionFiles_GetPitchingForm(MotionFiles_Get(), M2C_FIELD(arg0, s32 *, 0x28));
+    M2C_FIELD(arg0, s32 *, 0x24) = (s32)MotionFiles_GetPitchingForm(MotionFiles_Get(), M2C_FIELD(arg0, s32 *, 0x28));
     M2C_FIELD(arg0, u8 *, 0x2C) = 0;
     MotionFiles_LoadPitchingForm(MotionFiles_Get(), arg1, M2C_FIELD(arg0, s32 *, 0x28));
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
@@ -1438,7 +1436,6 @@ extern "C" void CharacterViewAnim_LoopLongPoseChange(Counter40 *arg0) {
     }
 }
 #pragma cplusplus on
-extern "C" void CharacterViewModel_PlaceBat(s32);
 extern "C" void CharacterViewAnim_WaitBattingForm(struct SeqHost117F04 *);
 extern "C" void CharacterViewAnim_BeginBatting(struct SeqHost1180A4 *);
 extern "C" void CharacterViewAnim_StartSettle(struct Counter118224 *);
@@ -1553,7 +1550,7 @@ extern "C" void CharacterViewAnim_RunBatting(StepRunner_114CA4 *arg0) {
     if (arg0->battingReady) {
         Anim_UpdateBlend(arg0->anim, 1);
     }
-    CharacterViewModel_PlaceBat(arg0->model);
+    CharacterViewModel_PlaceBat((void *)arg0->model);
 }
 #pragma function_align reset
 #pragma use_lmw_stmw reset

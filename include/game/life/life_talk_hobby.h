@@ -18,6 +18,7 @@ void LifeTalk_DriveAlone(void);
 void LifeTalk_ListenMusicAlone(void);
 void LifeTalk_PlayGameAlone(void);
 void LifeTalk_ReadBookAlone(void);
+void LifeTalk_TellFreeAgentWeek(void);
 
 #ifdef __cplusplus
 }

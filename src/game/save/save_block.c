@@ -8,12 +8,12 @@
 #include "engine/file/surf.h"
 #include "game/arrange/arrange_teams_menu.h"
 #include "game/roster/pitch_chart.h"
+#include "engine/file/file_data.h"
 
 extern void *lbl_1_data_64A0[];
 extern void *lbl_1_data_64E0[22];
-extern void *Picture_ResolveData(s32, void *);
+extern void *Picture_ResolveData(s32, u32);
 void *WarmUpGauge_Create(void *);
-extern s32 FileData_LoadPalette(s32, s32);
 #pragma cplusplus on
 class V5C340_Node {
 public:
@@ -132,7 +132,6 @@ extern "C" void Pane_Draw(void *);
 
 #pragma cplusplus reset
 
-extern s32 FileData_LoadPalette(s32, s32);
 #pragma scheduling on
 
 #pragma use_lmw_stmw on
@@ -443,7 +442,6 @@ extern "C" void WarmUpGauge_Draw(void *self_) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-extern "C" s32 FileData_LoadTexture(s32, s32);
 extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
 extern "C" void Surf_SetQuadArea(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 /* Makes the pictures of the gauge of how warm a pitcher is. */
@@ -451,12 +449,12 @@ extern "C" void WarmUpGauge_Build(u8 *arg0) {
     Screen_AttachNode(arg0 + 0xE0, arg0);
     Pane_SetRoot(arg0 + 0xE0, 0);
     Picture_Load(arg0 + 0xE0, 0x1F, 0x400E6B40);
-    *(s32 *)(arg0 + 0x1E0) = FileData_LoadTexture(0x1F, 0x400E6C00);
-    *(s32 *)(arg0 + 0x1E4) = FileData_LoadPalette(0x1F, 0x400E7860);
-    *(s32 *)(arg0 + 0x1E8) = FileData_LoadPalette(0x1F, 0x400E7CA0);
-    *(s32 *)(arg0 + 0x1EC) = FileData_LoadPalette(0x1F, 0x400E7A80);
-    *(s32 *)(arg0 + 0x1F0) = FileData_LoadPalette(0x1F, 0x400E7EC0);
-    *(s32 *)(arg0 + 0x1F4) = FileData_LoadPalette(0x1F, 0x400E7640);
+    *(s32 *)(arg0 + 0x1E0) = (s32)FileData_LoadTexture(0x1F, 0x400E6C00);
+    *(s32 *)(arg0 + 0x1E4) = (s32)FileData_LoadPalette(0x1F, 0x400E7860);
+    *(s32 *)(arg0 + 0x1E8) = (s32)FileData_LoadPalette(0x1F, 0x400E7CA0);
+    *(s32 *)(arg0 + 0x1EC) = (s32)FileData_LoadPalette(0x1F, 0x400E7A80);
+    *(s32 *)(arg0 + 0x1F0) = (s32)FileData_LoadPalette(0x1F, 0x400E7EC0);
+    *(s32 *)(arg0 + 0x1F4) = (s32)FileData_LoadPalette(0x1F, 0x400E7640);
     *(void **)(arg0 + 0x1F8) = Surf_Create(1, arg0 + 0x1E0, 5, arg0 + 0x1E4, 1);
     Surf_SetQuadArea(*(void **)(arg0 + 0x1F8), 0, 2, 3, 0x18, 0, 0x14, 0x14, 0);
     Screen_AttachNode(arg0 + 0x200, arg0 + 0xE0);
@@ -467,7 +465,7 @@ extern "C" void WarmUpGauge_Build(u8 *arg0) {
 #pragma scheduling on
 /* Gives the picture of one of the ready made helps, such as OK or BACK. */
 extern "C" void *ButtonBar_GetHelpPicture(s32 arg0) {
-    return Picture_ResolveData(0x1F, lbl_1_data_64E0[arg0]);
+    return Picture_ResolveData(0x1F, (u32)lbl_1_data_64E0[arg0]);
 }
 
 #pragma dont_inline on
@@ -492,7 +490,7 @@ extern "C" void *ButtonBar_GetHelpPicture(s32 arg0) {
 
 #pragma scheduling on
 
-extern void *Picture_ResolveData(s32, void *);
+extern void *Picture_ResolveData(s32, u32);
 
 #pragma scheduling reset
 #pragma opt_common_subs off

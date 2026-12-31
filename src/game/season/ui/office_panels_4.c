@@ -14,6 +14,8 @@
 #include "game/ui/panel.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/day_simulator.h"
+#include "game/season/menu/season_options_menu.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -67,7 +69,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma dont_inline reset
 
 #pragma optimize_for_size reset
-extern s32 Season_GetUserTeam();
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 
@@ -395,7 +396,7 @@ void OfficeDivisionStandings_RefreshRows(void * self_) {
         if (e->a != 0) {
             SeasonTeamLogo_SetTeam(e->a, ((s32( *)(void))StandingsRow_GetTeam)(), 0);
             ((A695524 *)e->a)->m2(1);
-            if (q->x0 >> 24 == Season_GetUserTeam()) {
+            if (q->x0 >> 24 == (s32)Season_GetUserTeam()) {
                 OfficeDivisionStandings_GetHighlightPosition((f32 *)&va, i);
                 ((void( *)(void *, void *))Pane_SetPos)(*(void * *)(self + 0xe4), &va);
             }
@@ -842,7 +843,6 @@ extern "C" int OfficeStandingsValueList_Clear(void *arg0) {
 }
 #pragma cplusplus reset
 
-void OfficeMenu_InitDivisionStandingRow(void *);
 /* Allocates and links another block of standings value records. */
 int OfficeStandingsValueList_AddBlock(void *arg0) {
     void *node = Memory_NewInHeap(0x30c, 1);
@@ -872,7 +872,7 @@ void *OfficeStandingsValueList_InitBlock(void *arg0) {
     char *p = (char *)arg0 + 0xC;
     *(void **)arg0 = ((u8 *)lbl_1_data_15F3E0);
     do {
-        OfficeMenu_InitDivisionStandingRow(p);
+        OfficeMenu_InitDivisionStandingRow((s32)p);
         p += 0xC;
     } while (p < (char *)arg0 + 0x30C);
     *(void **)((char *)arg0 + 8) = arg0;

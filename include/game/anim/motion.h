@@ -25,6 +25,7 @@ s32 Pitcher_IsInComebackerCatch(u8);
 s32 Catcher_IsInHighCatch(s32);
 s32 Fielder_IsInDoublePlayThrowEnd(u8);
 s32 Fielder_IsSideShuffling(s32);
+s32 Fielder_IsInFirstHopCatch(void *);
 
 #ifdef __cplusplus
 }

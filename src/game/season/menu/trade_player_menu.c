@@ -28,6 +28,9 @@
 #include "game/ui/stretch_frame.h"
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/season/trade.h"
+#include "game/ui/page_scroll_list.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -57,7 +60,6 @@ typedef struct OptionsTab {
 /* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
 extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-extern int ScrollListBase_GetIndex();
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 struct VObj670C34 {
@@ -82,8 +84,6 @@ struct Ptr68105CA { Del68105CA *p; inline ~Ptr68105CA() { if (p != 0) delete p; 
 struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete p; } };
 #pragma cplusplus reset
 
-extern u32 Player_GetConditionData(u32);
-extern s32 TradeOffer_HasPlayer(void *);
 extern s32 SeasonTradeState_HasPlayer(void *, void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsDataPressed(void *);
@@ -175,7 +175,7 @@ extern void CursorFrame_SetSizeKind(void *, int);
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus on
 
@@ -321,7 +321,6 @@ void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 s32 Rect_GetWidth(void *);
 s32 Rect_GetHeight(void *);
 void ScrollList_Init(void *, void *, void *, void *, s32, s32, s32);
-void ScrollListBase_AddRowNode(void *, s32, s32);
 void ScrollListBase_AddScrollBarByIds(void *, s32, s32 *, s32);
 
 #pragma pop
@@ -352,7 +351,7 @@ void SeasonScreen_Refresh(void *);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -420,7 +419,7 @@ extern "C" u32 fn_1_107A00(void *, s32, s32);
 
 #pragma dont_inline reset
 
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 
 #pragma dont_inline on
 
@@ -535,12 +534,12 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
 
-extern void *Screen_GetLayer(void *, int);
+extern s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus reset
 
@@ -877,7 +876,6 @@ static inline void vC0661980(void *p, s32 a) { ((W661980 *)p)->fC0(a, 0); }
 
 #pragma dont_inline on
 
-extern int ScrollListBase_GetIndex();
 
 #pragma cplusplus on
 struct Buf6621EC { u8 b[16]; } __attribute__((aligned(16)));
@@ -934,7 +932,7 @@ typedef struct RosterItem664 {
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -1385,7 +1383,7 @@ void TradePlayerMenu_InstallStepMethod(void *__restrict arg0, void *__restrict a
 
 #pragma dont_inline off
 void TradePlayerMenu_SelectPlayer(u8 *arg0) {
-    s32 row = ScrollListBase_GetIndex(*(void **)(arg0 + 0x2C08));
+    s32 row = (s32)ScrollListBase_GetIndex(*(void **)(arg0 + 0x2C08));
     u16 id = *(u16 *)(arg0 + row * 2 + 0x2BA8);
     fn670C34_v4C(*(void **)(arg0 + 0x2C08));
     if (fn670C34_v4C(*(void **)(arg0 + 0x2C08)) == 1) {
@@ -1416,9 +1414,7 @@ struct S670D90 { u8 pad0[0x2BA8]; u16 m2BA8[0x2C]; void *m2C00; void *m2C04; voi
 extern "C" void PlayerNameCard_SetMarkVisible(void *, u8);
 extern "C" void PlayerNameCard_ShowPlayer(void *, void *);
 extern "C" void *SeasonPlayerCard_New(void *, void *, s32, s32, s32);
-extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
-extern "C" void ScrollListBase_GetRootNode(void *);
 extern "C" void *ScrollList_New(void *, void *, s32);
 extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, void *);
 typedef struct { f32 x, y, z, w; } V670D90 __attribute__((aligned(16)));
@@ -1436,10 +1432,10 @@ extern "C" void TradePlayerMenu_BuildControls(S670D90 *self) {
     s32 tB[2] __attribute__((aligned(8))) = { 0x40083E48, 0x40083E4C };
     s32 tC[3] = { 0x40083E28, 0x40083E2C, 0x40083E30 };
     V670D90 a, b, w, p, q, r, u, t, s, x, y;
-    self->m2C04 = ((void *(*)(void *))Window_New)(Screen_GetLayer(self, 9));
+    self->m2C04 = ((void *(*)(void *))Window_New)((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->m2C04, 0);
     ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(self->m2C04, 0x368, tA, 0, 0);
-    self->m2C08 = ((void *(*)(void *, void *, s32))ScrollList_New)(self, Screen_GetLayer(self, 9), 0);
+    self->m2C08 = ((void *(*)(void *, void *, s32))ScrollList_New)(self, (void *)Screen_GetLayer(self, 9), 0);
     self->m2C00 = CursorFrame_New(((void *(*)(void *))ScrollListBase_GetRootNode)(self->m2C08), 0);
     Pane_SetRoot(self->m2C00, 0);
     CursorFrame_SetSizeKind(self->m2C00, 1);
@@ -1467,13 +1463,13 @@ extern "C" void TradePlayerMenu_BuildControls(S670D90 *self) {
         Pane_SetRoot(self->m2C10[i], 0);
         ((O670D90 *)self->m2C10[i])->v10(0);
         PlayerNameCard_PlacePartsAt(self->m2C10[i], (u8 *)&c, &v1);
-        ScrollListBase_AddRowNode(self->m2C08, (s32)self->m2CC4[i], 0);
+        ScrollListBase_AddRowNode(self->m2C08, (void *)self->m2CC4[i], 0);
     }
-    self->m2CC0 = ((void *(*)(void *, void *, s32, s32, s32))SeasonPlayerCard_New)(self, Screen_GetLayer(self, 9), 1, 0, 0);
+    self->m2CC0 = ((void *(*)(void *, void *, s32, s32, s32))SeasonPlayerCard_New)(self, (void *)Screen_GetLayer(self, 9), 1, 0, 0);
     Pane_SetRoot(((void *(*)(void *))PlayerCard_GetNode)(self->m2CC0), 0);
     SeasonLayout_GetPicturePosition(&x, 0x368, k2);
     Pane_SetPos(((void *(*)(void *))PlayerCard_GetNode)(self->m2CC0), &x);
-    self->m2C0C = ((void *(*)(void *, s32))SeasonTeamLogo_New)(Screen_GetLayer(self, 9), 2);
+    self->m2C0C = ((void *(*)(void *, s32))SeasonTeamLogo_New)((void *)Screen_GetLayer(self, 9), 2);
     Pane_SetRoot(self->m2C0C, 0);
     SeasonLayout_GetPicturePosition(&y, 0x368, k3);
     Pane_SetPos(self->m2C0C, &y);
@@ -1491,9 +1487,9 @@ extern "C" void TradePlayerMenu_BuildControls(S670D90 *self) {
         ((O670D90 *)self->m2C10[j])->v10(1);
         if (SeasonTradeState_HasPlayer(SeasonTradeState_Get(), (void *)self->m2BA8[j]))
             ((void (*)(void *, s32))PlayerNameCard_SetMarkVisible)(self->m2C10[j], 1);
-        if (((s32 (*)(s32))Condition_IsMoveLocked)(Player_GetConditionData(self->m2BA8[j])))
+        if (((s32 (*)(s32))Condition_IsMoveLocked)((u32)Player_GetConditionData(self->m2BA8[j])))
             ((void (*)(void *, s32))PlayerNameCard_SetMarkVisible)(self->m2C10[j], 1);
-        if (TradeOffer_HasPlayer((void *)self->m2BA8[j]))
+        if (TradeOffer_HasPlayer((s32)self->m2BA8[j]))
             ((void (*)(void *, s32))PlayerNameCard_SetMarkVisible)(self->m2C10[j], 1);
     }
     SeasonPlayerCard_ShowById(self->m2CC0, self->m2BA8[0]);

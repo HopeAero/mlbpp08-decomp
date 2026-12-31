@@ -28,13 +28,15 @@
 #include "game/roster/player_code.h"
 #include "game/success/training_cards.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/system/task.h"
+#include "game/edit/voice_player_menu.h"
+#include "game/screen.h"
 extern s16 lbl_1_bss_93F0;
 extern s16 lbl_1_bss_93EE;
 extern u8 gSuccessTrainingTable[];
 extern s32 SuccessTraining_CalcInjuryRate(s32);
 s32 SuccessTraining_CanGetHurt(void);
 extern u8 lbl_1_bss_BA58[];
-extern void Task_Kill(s32);
 extern void *gSuccessSettings;
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
@@ -58,14 +60,12 @@ int SuccessSettings_WasSaveCancelled(void);
 
 extern u8 lbl_1_bss_E850[4];
 extern void *gSuccessCongrats[];
-extern void *Task_Start(void *, void *, s32);
 extern void *PictureGroup_FindPicture(void *, s32, s32);
-extern void *Button_GetPictures(void *);
+extern s32 Button_GetPictures(void *);
 extern u8 lbl_1_bss_BA58[];
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
 typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
 
-void Screen_AttachNode(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
@@ -200,7 +200,7 @@ static inline void *createTextInline(void *arg0, void *arg1, s16 *color) {
     if (p != 0) {
         p = ((void *(*)(void *))Picture_Create)(p);
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     Pane_SetRoot(p, 0);
     Picture_SetData(p, arg1);
     if (color != 0) {
@@ -290,7 +290,7 @@ static inline fn_1_1B8454_font *fn_1_1B8454_attach(fn_1_1B8454_self *self, void 
     }
     Pane_SetScaleXY(icon, layout->scale, layout->scale);
     fn_1_1B8454_font *font = self->lines[line]->font;
-    Screen_AttachNode(icon, (s32)font);
+    Screen_AttachNode(icon, (void *)font);
     return font;
 }
 static inline void fn_1_1B8454_place(fn_1_1B8454_self *self, fn_1_1B8454_layout *layout, void *icon, s32 pos, s32 row) {
@@ -1079,7 +1079,7 @@ extern "C" void *Button_Create(void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void *StretchFrame_New(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" void *Color_Copy(void *, void *);
+extern "C" void Color_Copy(f32 *, f32 *);
 extern "C" void *Color_SetAlpha(void *, f32);
 extern "C" s32 SuccessSettings_Slide(u8 *);
 extern "C" void SuccessSettings_InitCursor(u8 *);
@@ -1100,7 +1100,7 @@ extern "C" void SuccessSettings_Build(Screen1C7904 *p) {
         layer = ((void *(*)(void *))Pane_Create)(layer);
     }
     p->layer = (Part1C7904 *)layer;
-    Screen_AttachNode(p->layer, p->parent);
+    Screen_AttachNode(p->layer, (void *)p->parent);
     Pane_SetRoot(p->layer, 1);
     p->res = SurfBuilder_Create(0x40);
     mgr = SuccessStage_Get();
@@ -1170,15 +1170,15 @@ extern "C" void SuccessSettings_Build(Screen1C7904 *p) {
     SuccessSettings_DrawHelp((u8 *)p);
     SuccessSettings_DrawValues((u8 *)p);
 
-    Screen_AttachNode(p->fade, (s32)p->layer);
+    Screen_AttachNode(p->fade, (void *)p->layer);
     Quad_SetRect(p->fade, (f32 *)Math_SetRect(rect.v, 0.0f, 0.0f, 512.0f, 448.0f));
-    Color_Copy(c1.v, Math_SetFourFloats(k1.v, 0.0f, 0.0f, 0.0f, 1.0f));
+    Color_Copy((f32 *)c1.v, (f32 *)Math_SetFourFloats(k1.v, 0.0f, 0.0f, 0.0f, 1.0f));
     Quad_SetCornerColor(p->fade, 0, (f32 *)Color_SetAlpha(c1.v, 1.0f));
-    Color_Copy(c2.v, Math_SetFourFloats(k2.v, 0.0f, 0.0f, 0.0f, 1.0f));
+    Color_Copy((f32 *)c2.v, (f32 *)Math_SetFourFloats(k2.v, 0.0f, 0.0f, 0.0f, 1.0f));
     Quad_SetCornerColor(p->fade, 1, (f32 *)Color_SetAlpha(c2.v, 1.0f));
-    Color_Copy(c3.v, Math_SetFourFloats(k3.v, 0.0f, 0.0f, 0.0f, 1.0f));
+    Color_Copy((f32 *)c3.v, (f32 *)Math_SetFourFloats(k3.v, 0.0f, 0.0f, 0.0f, 1.0f));
     Quad_SetCornerColor(p->fade, 2, (f32 *)Color_SetAlpha(c3.v, 1.0f));
-    Color_Copy(c4.v, Math_SetFourFloats(k4.v, 0.0f, 0.0f, 0.0f, 1.0f));
+    Color_Copy((f32 *)c4.v, (f32 *)Math_SetFourFloats(k4.v, 0.0f, 0.0f, 0.0f, 1.0f));
     Quad_SetCornerColor(p->fade, 3, (f32 *)Color_SetAlpha(c4.v, 1.0f));
     Node_SetAlpha(p->fade, 0.0f);
     p->fadeLevel = 0;
@@ -1521,7 +1521,7 @@ void SuccessSettings_PlaceCursor(void *arg0_) {
     if (n < 3) {
         a = 101.0f;
         b = 44.0f;
-        Math_CopyVec4_F118(v, Pane_GetPos(PictureGroup_FindPicture(Button_GetPictures(*(void **)(arg0 + 0x58)), 0x1088, titlePos47140[n])));
+        Math_CopyVec4_F118(v, Pane_GetPos(PictureGroup_FindPicture((void *)Button_GetPictures(*(void **)(arg0 + 0x58)), 0x1088, titlePos47140[n])));
     } else {
         a = 224.0f;
         b = 32.0f;
@@ -1797,8 +1797,6 @@ s32 SuccessSettings_RunControls(u8 * arg0_) {
 /* Opens the choice of the player's voice and keeps the one chosen. */
 s32 SuccessSettings_RunVoice(u8 *arg0) {
     extern s32 VoiceMenu_New(void *, s32);
-    extern void VoiceMenu_OpenWithDefault(s32, s32, s32);
-    extern s32 VoiceMenu_GetVoice(s32);
     if (*(s32 *)(arg0 + 0x1A8) == 0) {
         FileList_Load((void *)scenes178A8);
         *(s32 *)(arg0 + 0x1A8) += 1;
@@ -1807,17 +1805,17 @@ s32 SuccessSettings_RunVoice(u8 *arg0) {
             return 0;
         }
         *(s32 *)(arg0 + 0x40) = VoiceMenu_New(arg0, *(s32 *)(arg0 + 0x38));
-        VoiceMenu_OpenWithDefault(*(s32 *)(arg0 + 0x40), *(s32 *)(arg0 + 0x1C4), *(s32 *)(arg0 + 0x1C4));
+        VoiceMenu_OpenWithDefault((void *)(*(s32 *)(arg0 + 0x40)), *(s32 *)(arg0 + 0x1C4), *(s32 *)(arg0 + 0x1C4));
         *(s8 *)(arg0 + 0x1C0) = 1;
         *(s32 *)(arg0 + 0x1A8) += 1;
     } else if (*(s32 *)(arg0 + 0x1A8) == 2) {
         *(s32 *)(arg0 + 0x1A8) += 1;
     } else if (*(s32 *)(arg0 + 0x1A8) == 3) {
         if (((s32 (*)(s32))VoiceMenu_IsOpen)(*(s32 *)(arg0 + 0x40)) == 0) {
-            *(s32 *)(arg0 + 0x1C4) = VoiceMenu_GetVoice(*(s32 *)(arg0 + 0x40));
+            *(s32 *)(arg0 + 0x1C4) = VoiceMenu_GetVoice((void *)(*(s32 *)(arg0 + 0x40)));
             Player_SetVoiceKey(lbl_1_bss_BA58, *(s32 *)(arg0 + 0x1C4));
             if (*(s32 *)(arg0 + 0x40) != 0) {
-                Task_Kill(*(s32 *)(arg0 + 0x40));
+                Task_Kill((void *)(*(s32 *)(arg0 + 0x40)));
                 *(s32 *)(arg0 + 0x40) = 0;
             }
             SuccessSettings_RefreshHelp(arg0);
@@ -1954,7 +1952,7 @@ u32 SuccessTraining_Play(void *arg0) {
 /* Closes the window of the points. */
 void SuccessTraining_Release(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
-        Task_Kill(M2C_FIELD(arg0, s32 *, 0x38));
+        Task_Kill((void *)M2C_FIELD(arg0, s32 *, 0x38));
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
     gSuccessTraining[0] = 0;

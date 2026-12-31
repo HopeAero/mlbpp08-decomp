@@ -19,6 +19,12 @@
 #include "game/ui/stretch_frame.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "engine/2d/update_task.h"
+#include "engine/file/surf_builder.h"
+#include "game/match/hud/count_panel.h"
+#include "game/match/hud/inning_break_board.h"
+#include "game/ui/panel.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -34,7 +40,6 @@ typedef struct { s32 a, b, c; } Unk51421C;
 #pragma cplusplus on
 struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 extern "C" {
-void InningBoard_Show(void *, s32);
 }
 #pragma cplusplus reset
 typedef struct {
@@ -74,7 +79,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 }
 extern u8 *gMatch;
 extern void *memset(void *, int, u32);
-extern void *UpdateTask_Destroy(void *, s32);
 #pragma cplusplus on
 class VObj502128 {
 public:
@@ -87,7 +91,7 @@ class VCls501FE8 { public: virtual void vf08(s32); };
 extern void *ListCursor_Destroy(void *, s32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Show(void *, s32, void *);
+extern s32 PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
     u8 pad0[0x38];
@@ -121,7 +125,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Screen_CreatePanel(s32, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -391,7 +394,6 @@ typedef struct NumberLayout4EA854 {
     u8 decimals;
 } NumberLayout4EA854;
 
-void Picture_SetData(void *, s32);
 
 #pragma cplusplus on
 
@@ -570,7 +572,6 @@ extern s32 Input_IsRightPressed(s32);
 
 #pragma use_lmw_stmw reset
 
-extern s32 UpdateTask_OnMessage(void *, void *);
 
 #pragma scheduling on
 
@@ -776,7 +777,6 @@ struct LineupBoard_511864 {
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 
-extern "C" void *SurfBuilder_Create(s32);
 extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
@@ -800,7 +800,6 @@ typedef struct {
 
 #pragma cplusplus on
 
-extern "C" void *UpdateTask_Create(void *);
 extern void *lbl_1_data_144300[];
 
 void *QuickPauseMenu_Create(void *arg0) {
@@ -950,7 +949,6 @@ void QuickPauseMenu_CopyStep(void *__restrict arg0, Unk51421C arg1) {
     dst[2] = src[2];
 }
 
-extern s32 CursorFrame_IsBlinking(s32);
 extern s32 ListCursor_MoveUp(void *);
 extern s32 ListCursor_MoveDown(void *);
 extern s32 ListCursor_MoveLeft(void *);
@@ -959,7 +957,7 @@ extern void ListCursor_SetIndex(void *, s32);
 extern void QuickPauseMenu_RefreshCursor(void *);
 void QuickPauseMenu_UpdateInput(u8 *arg0) {
     s32 n;
-    if (CursorFrame_IsBlinking(*(s32 *)(arg0 + 0xC8))) {
+    if (CursorFrame_IsBlinking((u8 *)(*(s32 *)(arg0 + 0xC8)))) {
         if (Input_IsUpPressed(0)) {
             if (ListCursor_MoveUp(arg0 + 0x48)) {
                 QuickPauseMenu_RefreshCursor(arg0);
@@ -1140,19 +1138,14 @@ struct Board51474C {
 extern "C" {
 void *Picture_AddFromFile(void *, s32, s32, s32);
 void *InningBoard_Add(void *, void *, f32, f32);
-void fn_1_1B332C(void *, s32);
-void fn_1_A52D0(void *, s32);
-void *CountPanel_Add(void *, s32);
 void *QuickPauseDetail_New(void *);
 void *PlayerPlate_New(void *, s32);
 void *FormIcon_New(void *, void *);
 void *ButtonBar_New(void *, s32);
-void ButtonBar_Finish(void *);
 }
 enum Kind51474C { TEAM_VISITOR_51474C = 2, TEAM_HOME_51474C = 3 };
 #pragma fp_contract off
 extern "C" void QuickPauseMenu_Build(Board51474C *self, void **parts);
-extern "C" s32 UpdateTask_TryCast(s32, void *, s32 *);
 const Head51474C sHead51474C[4] = {
     { 0, 2, 99.0f, 253.0f },
     { 2, 0, 201.0f, 296.0f },
@@ -1170,7 +1163,7 @@ extern "C" void QuickPauseMenu_Build(Board51474C *self, void **parts) {
         Vec51474C at;
         Math_ClearVec4(&at);
         Layout_LoadPoint(&at, 0x344, sHeadPosition[i]);
-        self->head[i] = (Part51474C *)Screen_CreatePanel((s32)parts[sHead51474C[i].part], sHead51474C[i].id);
+        self->head[i] = (Part51474C *)Screen_CreatePanel((void *)((s32)parts[sHead51474C[i].part]), sHead51474C[i].id);
         Pane_SetRoot(self->head[i], 0);
         Pane_SetPos(self->head[i], &at);
         self->head[i]->setLeft(sHead51474C[i].left);
@@ -1205,7 +1198,7 @@ extern "C" void QuickPauseMenu_Build(Board51474C *self, void **parts) {
         Layout_LoadPoint(&at, 0x344, sCountPosition[0]);
         self->count = InningBoard_Add(self, parts[1], at.x, at.y);
         fn_1_1B332C(self->count, 0);
-        fn_1_A52D0(self->count, 1);
+        fn_1_A52D0((u8 *)self->count, 1);
         Layout_LoadPoint(&at, 0x344, sCountPosition[1]);
         self->balls = CountPanel_Add(parts[1], 0);
         Pane_SetRoot(self->balls, 0);
@@ -1260,20 +1253,11 @@ void ListCursor_SetOrientation(void *, s32);
 void fn_1_8216C(void *, s32);
 void ListCursor_SetColumns(void *, s32);
 void ListCursor_SetCount(void *, s32);
-void SurfBuilder_Clear(void *);
-void SurfBuilder_AddGroup(void *, s32, s32);
 u8 Match_GetBattingSide(void);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
-s32 SurfBuilder_Build(void *, s32);
 u8 Match_GetNextSpot(s32);
 void NumberText_SetSymbol(void *, s32);
 u8 Match_GetRowForm(void *, s32);
 s32 Match_GetRowPosition(void *, s32);
-void CountPanel_SetStrikes(void *, s32);
-void CountPanel_SetBalls(void *, s32);
-void CountPanel_SetOuts(void *, s32);
-void CountPanel_SetTime(void *, s32);
 u16 Match_EstimateLength(void);
 }
 enum Batting514D30 { WAITS_514D30, BATS_514D30 };
@@ -1310,7 +1294,7 @@ extern "C" void QuickPauseMenu_Open(void *self) {
     if (Season_IsAllStarDay() != 0) {
         SurfBuilder_AddGroupAt(BOARD_514D30->text, 0x344, sExtraText, first.x, first.y + lbl_1_rodata_35F18 * (second.y - first.y));
     }
-    Picture_SetData(BOARD_514D30->image, SurfBuilder_Build(BOARD_514D30->text, 1));
+    Picture_SetData(BOARD_514D30->image, (void *)SurfBuilder_Build(BOARD_514D30->text, 1));
     if (Match_GetBattingSide()) {
         BOARD_514D30->side[0]->setVisible(0);
         BOARD_514D30->side[1]->setVisible(1);
@@ -1337,10 +1321,10 @@ extern "C" void QuickPauseMenu_Open(void *self) {
         }
     }
     InningBoard_Refresh(BOARD_514D30->count);
-    CountPanel_SetStrikes(BOARD_514D30->balls, gMatch[0x1A]);
-    CountPanel_SetBalls(BOARD_514D30->balls, gMatch[0x1B]);
-    CountPanel_SetOuts(BOARD_514D30->balls, gMatch[0x1C]);
-    CountPanel_SetTime(BOARD_514D30->balls, Match_EstimateLength());
+    CountPanel_SetStrikes((u8 *)BOARD_514D30->balls, (s32)gMatch[0x1A]);
+    CountPanel_SetBalls((u8 *)BOARD_514D30->balls, (s32)gMatch[0x1B]);
+    CountPanel_SetOuts((u8 *)BOARD_514D30->balls, (s32)gMatch[0x1C]);
+    CountPanel_SetTime((u8 *)BOARD_514D30->balls, (void *)Match_EstimateLength());
     ListCursor_SetIndex(BOARD_514D30->list, BOARD_514D30->players);
     CursorFrame_SetStill(BOARD_514D30->cursor, 0);
     QuickPauseMenu_RefreshCursor(self);

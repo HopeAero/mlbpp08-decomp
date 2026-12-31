@@ -11,13 +11,14 @@
 #include "engine/math/mtx.h"
 #include "engine/system/task.h"
 #include "engine/system/tex_set.h"
+#include "engine/gfx/gfx.h"
+#include "engine/memory.h"
 
 extern void *lbl_801468D0[];
 extern void *Camera_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *(*)(void *, s32), s32, s32);
 extern u8 lbl_80145FF0[];
 extern u8 lbl_80146008[];
-extern void Memory_Delete(void *);
 
 
 #pragma opt_common_subs off
@@ -92,7 +93,6 @@ extern "C" void TextureScroll_Apply(void *arg0, void *arg1);
 extern "C" void TextureScroll_Apply(void *arg0, void *arg1) {
     extern s32 gGraphics;
     extern void TexSet_SetMatrix(void *, s32, s32 *);
-    extern void *Gfx_GetTextures(s32);
     Scroll_80018310 *self = (Scroll_80018310 *)arg0;
     s32 i = 0;
     Slot_80018310 *slot = (Slot_80018310 *)arg1;
@@ -118,7 +118,7 @@ extern "C" void TextureScroll_Apply(void *arg0, void *arg1) {
             Mtx_SetIdentity(&m);
             m.m[0][3] = u;
             m.m[1][3] = v;
-            TexSet_SetMatrix(Gfx_GetTextures(gGraphics), i, (s32 *)&m);
+            TexSet_SetMatrix((void *)Gfx_GetTextures(gGraphics), i, (s32 *)&m);
         }
     }
 }
@@ -158,7 +158,6 @@ void *PieceMesh_Destroy(void *arg0, s32 arg1) {
 }
 
 s32 PieceMesh_SetPieceCount(void *arg0, s32 arg1) {
-    s32 Memory_NewArray(s32);
     s32 __construct_new_array(s32, void *, void *, s32, s32);
     void __destroy_new_array(s32, void *);
     extern u8 MeshPiece_Init[];
@@ -172,7 +171,7 @@ s32 PieceMesh_SetPieceCount(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
     }
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    array = __construct_new_array(Memory_NewArray(arg1 * 0x30 + 0x10), MeshPiece_Init, MeshPiece_Destroy, 0x30, arg1);
+    array = __construct_new_array((s32)Memory_NewArray((s32)(arg1 * 0x30 + 0x10)), MeshPiece_Init, MeshPiece_Destroy, 0x30, arg1);
     M2C_FIELD(arg0, s32 *, 0x14) = array;
     if (array == 0) return 0;
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;
@@ -215,7 +214,6 @@ static inline void SetVertexFormat_80018628(s32 flags) {
     extern s32 gModelRenderVertexFlags;
     extern s32 lbl_8031AFE0;
     extern u8 lbl_8031AFE4;
-    extern M2C_UNK Gfx_SetVertexColor(s32, u8);
     extern void GXSetVtxDesc(s32, s32);
     extern void GXClearVtxDesc(void);
     extern void GXSetVtxAttrFmt(s32, s32, s32, s32, s32);
@@ -230,7 +228,7 @@ static inline void SetVertexFormat_80018628(s32 flags) {
     if (flags & 0x10) {
         GXSetVtxDesc(11, 1);
         GXSetVtxAttrFmt(0, 11, 1, 5, 0);
-        Gfx_SetVertexColor(gGraphics, 1);
+        Gfx_SetVertexColor((void *)gGraphics, 1);
     }
     if (flags & 0x20) {
         gModelRenderTexCoordCount = 1;
@@ -247,20 +245,14 @@ void PieceMesh_Draw(void *arg0) {
     extern s32 MeshPiece_GetDisplayList(s32);
     extern void *DisplayListBuffer_GetReadyList(s32);
     extern s32 DisplayListBuffer_GetReadySize(s32);
-    extern void *Gfx_GetTextures(s32);
-    extern M2C_UNK Gfx_SetTextured(s32, u8);
-    extern s32 Gfx_IsTextured(s32);
-    extern void Gfx_SetTextureWrap(s32, s32, s32);
-    extern s32 Gfx_GetTextureWrapS(s32);
-    extern s32 Gfx_GetTextureWrapT(s32);
     extern void TexSet_LoadImage(void *, void *, s32);
     extern void GXCallDisplayList(void *, u32);
     extern s32 gGraphics;
     PieceMesh_80018628 *self = arg0;
     if (self->count != 0) {
-        s32 textured = Gfx_IsTextured(gGraphics);
-        s32 wrapS = Gfx_GetTextureWrapS(gGraphics);
-        s32 wrapT = Gfx_GetTextureWrapT(gGraphics);
+        s32 textured = Gfx_IsTextured((void *)gGraphics);
+        s32 wrapS = Gfx_GetTextureWrapS((void *)gGraphics);
+        s32 wrapT = Gfx_GetTextureWrapT((void *)gGraphics);
         s32 i;
         for (i = 0; i < self->count; i++) {
             void *list = DisplayListBuffer_GetReadyList(MeshPiece_GetDisplayList((s32)&self->pieces[i]));
@@ -274,8 +266,8 @@ void PieceMesh_Draw(void *arg0) {
                     flags |= 0x20;
                 }
                 SetVertexFormat_80018628(flags);
-                Gfx_SetTextured(gGraphics, hasTexture);
-                TexSet_Reset(Gfx_GetTextures(gGraphics));
+                Gfx_SetTextured((void *)gGraphics, (u8)hasTexture);
+                TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
                 if (hasTexture) {
                     u32 id = MeshPiece_GetTexture(&self->pieces[i]);
                     if (TextureCount_80018628() > id) {
@@ -284,18 +276,18 @@ void PieceMesh_Draw(void *arg0) {
                         if (palette != 0) {
                             Gfx_GetTextures(gGraphics);
                             if (Texture_IsBadPalette(palette) == 0) {
-                                TexSet_LoadPalette(Gfx_GetTextures(gGraphics), palette, 0);
+                                TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), palette, 0);
                             }
                         }
                         if (texture != 0) {
-                            TexSet_LoadImage(Gfx_GetTextures(gGraphics), texture, 0);
+                            TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), texture, 0);
                         }
                     }
                 }
                 GXCallDisplayList(list, size);
             }
         }
-        Gfx_SetTextureWrap(gGraphics, wrapS, wrapT);
+        Gfx_SetTextureWrap((void *)gGraphics, wrapS, wrapT);
         ((M2C_UNK (*)(s32, s32))Gfx_SetTextured)(gGraphics, textured);
     }
 }
@@ -411,7 +403,6 @@ void PackFile_Init(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-extern void Memory_Delete(void *);
 void *PackFile_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) {
@@ -468,9 +459,6 @@ s32 MeshPiece_GetDisplayList(s32 arg0);
 #pragma push
 #pragma cplusplus on
 extern "C" {
-s32 Gfx_IsTextured(s32);
-M2C_UNK Gfx_SetTextured(s32, u8);
-M2C_UNK Gfx_SetVertexColor(s32, u8);
 extern s32 gGraphics;
 extern s32 ModelRender_QueryType(s32, void *, s32 *);
 extern void ModelRender_BeginPass(s32, s32);

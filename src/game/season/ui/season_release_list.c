@@ -17,6 +17,8 @@
 #include "engine/2d/picture_group.h"
 #include "game/season/menu/season_team_voice_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/ui/stats_row_list.h"
+#include "game/ui/page_scroll_list.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -73,14 +75,12 @@ extern void *Window_New(void *);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
 static inline void T163130_copy(T163130Dst *d, T163130Src *s) { d->a = s->a; d->b = s->b; d->c = s->c; }
-extern s32 ScrollListBase_GetIndex(u8 *);
 unsigned int Node_IsVisible(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern void Pane_SetPos(void *, void *);
 extern s32 lbl_1_data_162240[2];
 extern void *lbl_1_data_162248[4];
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 extern void TabbedRowList_DrawVisibleRows(void *);
 extern void *ScrollList_BuildVisibleRange(void *);
 extern void ScrollRangeList_Begin(void *, void *);
@@ -252,7 +252,6 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" s32 Rect_GetHeight(void *);
 extern "C" void *TabbedRowList_SetDisplay(void *, void *);
-extern "C" void TabbedRowList_BuildRows(void *, void *);
 extern "C" void *TabbedRowList_GetPanel(void *);
 extern "C" void *Window_New(void *);
 extern "C" void Pane_SetPos(void *, void *);
@@ -261,7 +260,7 @@ extern "C" s32 TabbedRowList_GetRow(void *, u32);
 extern "C" void *SeasonRosterNameRow_New(void *, s32);
 extern "C" void Window_AddText(void *, s32, void *, s32, void *);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void ScrollListBase_ShowPageCounter(void *, void *, void *);
+extern "C" void ScrollListBase_ShowPageCounter(void *, s32, void *);
 s32 lbl_1_data_162210[6] = { 0x40020948, 0x40020870, 0x400209D8, 0x40020900, 0x40020990, 0x400208B8 };
 s32 lbl_1_data_162228 = 0x400203B4;
 s32 lbl_1_data_16222C = 0x4002065C;
@@ -345,7 +344,7 @@ extern "C" void ReleaseList_Build(S6C3A14 *self, void *arg) {
         SeasonLayout_GetPicturePosition(&j, 0xc1f, (void *)lbl_1_data_162230[3]);
         Pane_SetPos(row->n[3], &j);
     }
-    ScrollListBase_ShowPageCounter((u8 *)self, (void *)0xc1f, lbl_1_data_16224C);
+    ScrollListBase_ShowPageCounter((u8 *)self, 0xc1f, lbl_1_data_16224C);
     StatsListDisplay_ReleaseParts(&o, -1);
 }
 #pragma cplusplus reset
@@ -361,7 +360,7 @@ extern "C" void ReleaseList_ClearRows(u8 *arg0) {
 }
 
 extern "C" s32 ReleaseList_GetSelectedRow(u8 *arg0) {
-    return *(s32 *)(arg0 + ScrollListBase_GetIndex(arg0) * 4 + 0xE14);
+    return *(s32 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 4 + 0xE14);
 }
 
 extern "C" s32 ReleaseList_GetRow(u8 *arg0, s32 arg1) {
@@ -423,12 +422,6 @@ extern "C" void *OfferDialog_New(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return q;
 }
 
-extern "C" void ScrollListBase_ClearCustomSteps(void *);
-extern "C" void ScrollListBase_Init(u8 *, void *, s32);
-extern "C" void ScrollListBase_InitClip(u8 *, s32);
-extern "C" u8 ScrollListBase_IsActive(void *);
-extern "C" void ScrollListBase_SetPosition(void *, void *);
-extern "C" void ScrollListBase_SetVisible(void *, void *);
 extern "C" s32 ScrollList_IsCursorActive(const void *);
 extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
 extern "C" s32 ScrollList_IsSliding(void *);

@@ -77,6 +77,9 @@ s32 StatKind_GetCurrentValue(s32, void *);
 u8 *TabbedRowList_Create(void *);
 u8 *TabbedRowList_Destroy(void *, s32);
 u32 SeasonPitching_GetWalks(void *);
+s32 Player_CalcSeasonHomeRunsPerNine(void *);
+s32 Player_CalcSeasonWalksPerNine(void *);
+s32 Player_CalcSeasonAverageAgainst(void *);
 
 #ifdef __cplusplus
 }

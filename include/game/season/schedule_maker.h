@@ -77,6 +77,10 @@ s32 Player_Has3030Season(u16);
 s32 Player_Has4040Season(u16);
 void MonthlyAward_IsWinner(void *, s32, s32, u16);
 s32 LeaderBoard_HasPlayer(void *, u16, s32, u8);
+void ScheduleMaker_CopyDayGames(void *, void *, void *);
+void fn_1_60AA08(void *, void *);
+s32 fn_1_60B3EC(s32, void *);
+void MonthlyAward_IsRookieWinner(s32, s32, void *);
 
 #ifdef __cplusplus
 }

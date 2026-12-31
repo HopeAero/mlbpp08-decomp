@@ -10,7 +10,6 @@
 #include "engine/2d/pane.h"
 #include "engine/file/file_data.h"
 #include "game/life/life_birth_date_picker.h"
-#include "game/life/life_command_bar.h"
 #include "game/life/life_player_box.h"
 #include "game/life/life_position_panel.h"
 #include "game/roster/pitch_chart.h"
@@ -19,6 +18,16 @@
 #include "game/edit/pitch_name_keyboard.h"
 #include "game/life/life_practice_menu_list.h"
 #include "game/match/hud/zone_grid.h"
+#include "game/life/life_career.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *LifeCommandBar_Create(void *);
+s32 LifeCommandBar_GetLevel(void *);
+void *LifePlayerBox_New(void *, void *);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -43,7 +52,6 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 /* packed date: year since 1900, then the month */
 typedef struct { u32 year : 8; u32 month : 4; u32 rest : 20; } PackedDate;
 #pragma use_lmw_stmw on
-extern u16 *Life_GetEquippedItem(s32);
 
 typedef struct Blob70 { s32 w[27]; } Blob70;
 typedef struct V3I485 { s32 x, y, z; } V3I485;
@@ -66,8 +74,6 @@ struct Obj48AEAC {
     virtual void vf28(s32); virtual void vf2C(s32); virtual void vf30(s32);
 };
 #pragma cplusplus reset
-extern u16 Life_GetHistoryCount(void);
-extern void *Life_GetHistoryEntry(s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #include "unk8003E330.h"
@@ -250,8 +256,6 @@ extern "C" s32 ListCursor_MoveRight(void *);
 
 #pragma dont_inline reset
 
-extern u16 Life_GetRumorCount(void);
-extern void *Life_GetRumorEntry(s32);
 #pragma use_lmw_stmw off
 static inline s32 fn_1_489C70_Has(s32 arg0, u32 arg1) {
     s32 n = Life_GetRumorCount();
@@ -358,9 +362,6 @@ struct L490130 {
     Node490130 *last;
 };
 extern "C" {
-extern u16 *Life_GetHomeItem(s32);
-extern u16 *Life_GetEquippedItem(s32);
-extern s32 Life_CountHomeItems(void);
 extern u32 lbl_1_data_13A84C[];
 }
 static inline int Grow490130(L490130 *list) {
@@ -403,7 +404,7 @@ static inline void A(L490130 *list) {
 static inline void B(L490130 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0xac) if ((s32)*e <= 0xb0) {
                 Push490130(list, e);
             }
@@ -475,7 +476,7 @@ static inline void A(L490340 *list) {
 static inline void B(L490340 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0xB1) if ((s32)*e <= 0xB4) {
                 Push490340(list, e);
             }
@@ -547,7 +548,7 @@ static inline void A(L490B94 *list) {
 static inline void B(L490B94 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0x3C) if ((s32)*e <= 0x40) {
                 Push490B94(list, e);
             }
@@ -619,7 +620,7 @@ static inline void A(L490DA4 *list) {
 static inline void B(L490DA4 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0xB5) if ((s32)*e <= 0xB9) {
                 Push490DA4(list, e);
             }
@@ -702,7 +703,6 @@ extern "C" {
 }
 #pragma cplusplus reset
 
-extern u16 *Life_GetHomeItem(s32);
 
 #pragma optimize_for_size on
 
@@ -983,7 +983,8 @@ void LifeCommandBar_MoveRight(u8 *arg0) {
 }
 
 /* Puts the cursor on a given option of the main row. */
-void LifeCommandBar_SelectOption(u8 *arg0, int arg1) {
+void LifeCommandBar_SelectOption(u8 *arg0, void *arg1_) {
+    int arg1 = (int)arg1_;
     u8 *p = arg0;
     int i;
     for (i = 0; i < 7; i++) {
@@ -1001,7 +1002,7 @@ s32 LifeCommandBar_GetLevel(void *arg0) {
 }
 
 /* Tells the option chosen in the present row. */
-int LifeCommandBar_GetChosen(u8 *arg0) {
+u32 LifeCommandBar_GetChosen(u8 *arg0) {
     int n = ListCursor_GetIndex(arg0 + *(s32 *)(arg0 + 0xDC) * 0x6c + 0xE4);
     return *(s32 *)((u32)(arg0 + *(s32 *)(arg0 + 0xDC) * 0x38) + n * 8 + 0x1BC);
 }

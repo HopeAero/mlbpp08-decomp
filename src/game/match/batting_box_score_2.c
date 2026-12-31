@@ -18,6 +18,7 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "engine/2d/picture_group.h"
+#include "game/success/success_game_over.h"
 
 extern void *NumberPaneList_DestroyLink(void*, int);
 void *BoxScoreTable_CreateNumber(s32 arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5);
@@ -158,11 +159,8 @@ extern s32 BoxScore_GetScrollBar(u8 *, s32);
 extern void Pane_SetRect(void *, void *);
 inline void Math_ClearVec4(f32 *);
 extern s16 PlayerPlate_GetWidth(void);
-extern void TableRow_AddNumber(void *, void *);
 extern void *Picture_AddFromFile(void *, s32, u32, u32);
 extern void *PlayerPlate_New(void *, s32);
-extern void ScrollBar_SetPageRows(s32, s32);
-extern void ScrollBar_SetCount(s32, s32);
 extern void *BattingBoxScore_CreateStat(Obj1A283C *, void *, u8 *, s32, s32, f32, f32);
 extern void *BattingBoxScore_CreateTotal(Obj1A283C *, void *, u8 *, s32, f32, f32);
 extern u16 *Match_GetPlayerSeasonBatting(void *, s32);
@@ -309,10 +307,10 @@ extern "C" void BattingBoxScore_BuildTable(Obj1A283C *arg0) {
     void *dummyName = PlayerPlate_New(BoxScore_GetSlidePane((u8 *)arg0, 1), 1);
     ((VObj1A32E4Sub *)((u8 *)arg0 + 0x3780))->vf10(dummyName);
 
-    ScrollBar_SetPageRows(BoxScore_GetScrollBar((u8 *)arg0, 1), 8);
-    ScrollBar_SetPageRows(BoxScore_GetScrollBar((u8 *)arg0, 0), 10);
-    ScrollBar_SetCount(BoxScore_GetScrollBar((u8 *)arg0, 1), *(s32 *)((u8 *)arg0 + 0x2cf8));
-    ScrollBar_SetCount(BoxScore_GetScrollBar((u8 *)arg0, 0), *(s32 *)((u8 *)arg0 + 0x2cfc));
+    ScrollBar_SetPageRows((void *)(BoxScore_GetScrollBar((u8 *)arg0, 1)), 8);
+    ScrollBar_SetPageRows((void *)(BoxScore_GetScrollBar((u8 *)arg0, 0)), 10);
+    ScrollBar_SetCount((void *)(BoxScore_GetScrollBar((u8 *)arg0, 1)), *(s32 *)((u8 *)arg0 + 0x2cf8));
+    ScrollBar_SetCount((void *)(BoxScore_GetScrollBar((u8 *)arg0, 0)), *(s32 *)((u8 *)arg0 + 0x2cfc));
 }
 
 extern "C" f32 lbl_1_rodata_108;

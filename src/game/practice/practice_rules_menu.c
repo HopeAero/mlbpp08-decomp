@@ -20,6 +20,9 @@
 #include "game/ui/stretch_frame.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/roster/player_sheet.h"
+#include "engine/2d/picture.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/player_code.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState lbl_1_bss_EAE0;
 #define MS_I (lbl_1_bss_EAE0.i)
@@ -44,17 +47,11 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
         s->tbl[k].b = -1;
     }
 }
-extern void ListCursor_SetCount(void *, s32);
 #pragma cplusplus on
 struct VObj296FE0 { virtual void vf08(s32 flag); };
 #pragma cplusplus reset
 extern void *lbl_1_data_6E610[];
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
-#pragma cplusplus on
-extern "C" void Screen_SetState(void *, s32);
-#pragma cplusplus reset
-extern void ListCursor_SetIndex(void *, s32);
-s8 *Match_GetPracticeOptions(s32);
 void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
@@ -89,7 +86,6 @@ static inline void ClearWork_29509C(void) {
     memset(gMiniMatch + 0xCA0, 0, 2);
 }
 #pragma pop
-extern void Picture_Load(void *, s32, s32);
 extern u8 *gGameState;
 #pragma cplusplus on
 extern "C" {
@@ -106,10 +102,8 @@ typedef struct Bits297E7C {
     u32 e : 2;
     u32 pad4 : 3;
 } Bits297E7C;
-extern s32 ListCursor_GetIndex(void *);
-extern void Screen_AddHelpButtonPicture(void *, s32, s32);
+extern void Screen_AddHelpButtonPicture(void *, s32, void *);
 extern void Screen_AddHelpButton(void *, s32, s32);
-
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -406,7 +400,6 @@ static inline s32 Is296158(void) {
 
 #pragma pop
 
-
 typedef struct { u8 pad0[0xd]; u8 mode; u8 pad1[0x12a]; u16 sub; } G296390;
 #pragma push
 #pragma dont_inline off
@@ -472,12 +465,7 @@ static u8 *B296;
 #pragma use_lmw_stmw reset
 
 void *PracticeRulesMenu_Create(void *arg0) {
-    extern void *ListCursor_Create(void *);
     extern void __construct_array(void *, void *, void *, s32, s32);
-    extern void *Picture_Create(void *);
-    extern void *Picture_Destroy(void *, s32);
-    extern u8 *Match_GetPracticeSettings(void);
-    extern void ListCursor_SetOrientation(void *, s32);
     u8 *self = (u8 *)arg0;
     u8 *p;
 
@@ -504,7 +492,7 @@ void *PracticeRulesMenu_Create(void *arg0) {
     *(s32 *)(self + 0x3640) = 0;
     *(s32 *)(self + 0x3644) = 0;
     *(s32 *)(self + 0x3648) = 0;
-    p = Match_GetPracticeSettings();
+    p = (u8 *)Match_GetPracticeSettings();
     *(s32 *)(self + 0x3674) = (s8)p[0xF];
     *(s32 *)(self + 0x3678) = (s8)p[0x11];
     *(s32 *)(self + 0x367C) = (s8)p[0x10];
@@ -522,8 +510,6 @@ void *PracticeRulesMenu_Create(void *arg0) {
 #pragma use_lmw_stmw on
 extern "C" void *PracticeRulesMenu_Destroy(void *arg0, s32 arg1) {
     extern void __destroy_arr(void *, void *, s32, s32);
-    extern void *Picture_Destroy(void *, s32);
-    extern void *ListCursor_Destroy(void *, s32);
     u8 *self = (u8 *)arg0;
     u32 off;
     s32 i;
@@ -677,18 +663,9 @@ extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-extern s32 ListCursor_GetIndex(void *);
 extern s32 ListCursor_MoveUp(void *);
 extern s32 ListCursor_MoveDown(void *);
-extern void ListCursor_SetIndex(void *, s32);
-extern u8 *Match_GetPracticeSettings(void);
-extern void *Match_GetRules(void);
-extern s8 *Match_GetPracticeOptions(s32);
-extern void Screen_SetState(void *, s32);
-extern Pos297234 *Layout_GetPlace(s32, u32);
 extern void HelpBox_SetText(void *, void *);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 extern void Picture_SetPalettes(void *, void *);
 }
 s32 optionCount_6E480[6] = { 5, 2, 2, 2, 3, -1 };
@@ -818,7 +795,7 @@ extern "C" void PracticeRulesMenu_Update(S297234 *self) {
         moved = 1;
     }
     if (moved) {
-        Pos297234 *pos = Layout_GetPlace(0x495, cursorCells[ListCursor_GetIndex(self->x2938)]);
+        Pos297234 *pos = (Pos297234 *)Layout_GetPlace(0x495, (u32)cursorCells[ListCursor_GetIndex(self->x2938)]);
         Pane_SetPosXY(self->x29a4, pos->x, pos->y);
         HelpBox_SetText(self->x3688, PracticeHelp_GetText(helpLines[ListCursor_GetIndex(self->x2938)]));
     }
@@ -836,8 +813,6 @@ void PracticeRulesMenu_Refresh(void) {
 }
 
 void Screen_UpdateLeave(void);
-u8 *Match_GetPracticeSettings(void);
-void *Match_GetRules(void);
 void PracticeRulesMenu_StartLeave(void) {
 }
 
@@ -867,12 +842,10 @@ typedef struct {
     s32 x3674[5];
     void *x3688;
 } S297930;
-extern void *Screen_GetLayer(void *, s32);
 extern void *HelpBox_New(void *, s32, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void Screen_AddHelpButtonPicture(void *, s32, s32);
+extern void Screen_AddHelpButtonPicture(void *, s32, void *);
 extern void Screen_AddHelpButton(void *, s32, s32);
-extern void Picture_SetData(void *, void *);
 }
 extern "C" void PracticeRulesMenu_BuildParts(S297930 *self) {
     Rect297930 rect;
@@ -889,15 +862,15 @@ extern "C" void PracticeRulesMenu_BuildParts(S297930 *self) {
     Screen_AddHelpButton(self, 0x10, 4);
     Screen_AddHelpButtonPicture(self, 4, 0);
     Screen_AddHelpButton(self, 5, 5);
-    self->x29a8 = Screen_CreatePanel(Screen_GetLayer(self, 8), 0);
+    self->x29a8 = Screen_CreatePanel((void *)Screen_GetLayer(self, 8), 0);
     Pane_SetRoot(self->x29a8, 0);
     ((V297930 *)self->x29a8)->v13(295.0f, 255.0f);
-    p = Layout_GetPlace(0x495, 0x4004D298);
+    p = (Pos297234 *)Layout_GetPlace(0x495, 0x4004D298);
     Pane_SetPosXY(self->x29a8, p->x, p->y);
-    self->x29ac = Screen_CreatePanel(Screen_GetLayer(self, 8), 1);
+    self->x29ac = Screen_CreatePanel((void *)Screen_GetLayer(self, 8), 1);
     Pane_SetRoot(self->x29ac, 0);
     ((V297930 *)self->x29ac)->v13(263.0f, 231.0f);
-    p = Layout_GetPlace(0x495, 0x4004D29C);
+    p = (Pos297234 *)Layout_GetPlace(0x495, 0x4004D29C);
     Pane_SetPosXY(self->x29ac, p->x, p->y);
     for (i = 0; i < 6; i++) {
         self->x2fb0[i] = SurfBuilder_Create(0x40);
@@ -906,7 +879,7 @@ extern "C" void PracticeRulesMenu_BuildParts(S297930 *self) {
                 SurfBuilder_AddFromFile(self->x2fb0[i], 0x495, rowPictures_6E5B0[i][j]);
             }
         }
-        Screen_AttachNode(self->x29b0[i], Screen_GetLayer(self, 8));
+        Screen_AttachNode(self->x29b0[i], (void *)Screen_GetLayer(self, 8));
         Pane_SetRoot(self->x29b0[i], 0);
         Picture_SetData(self->x29b0[i], SurfBuilder_Build(self->x2fb0[i], 1));
     }
@@ -915,14 +888,14 @@ extern "C" void PracticeRulesMenu_BuildParts(S297930 *self) {
         self->x364c[i].n = 1;
         self->x364c[i].p = &self->x3638[i];
     }
-    Screen_AttachNode(self->x2fd0, Screen_GetLayer(self, 8));
+    Screen_AttachNode(self->x2fd0, (void *)Screen_GetLayer(self, 8));
     Pane_SetRoot(self->x2fd0, 0);
     Pane_SetClipping(self->x2fd0, 1);
     Pane_SetRectTransformed(self->x2fd0, 1);
-    p = Layout_GetPlace(0x495, 0x4004D2CC);
+    p = (Pos297234 *)Layout_GetPlace(0x495, 0x4004D2CC);
     x0 = p->x;
     y0 = p->y;
-    q = Layout_GetPlace(0x495, 0x4004D2D0);
+    q = (Pos297234 *)Layout_GetPlace(0x495, 0x4004D2D0);
     x1 = q->x;
     Pane_SetTreeRect(self->x2fd0, Math_SetRect(&rect, x0, y0, x1, q->y));
     self->x3634 = x1 - x0;
@@ -930,26 +903,26 @@ extern "C" void PracticeRulesMenu_BuildParts(S297930 *self) {
         Screen_AttachNode(self->x30b0[j], self->x2fd0);
         Picture_Load(self->x30b0[j], 0x495, rowTexts_6E4D8[j][self->x3674[j]]);
         Pane_SetRoot(self->x30b0[j], 0);
-        p = Layout_GetPlace(0x495, rowCells_6E580[j]);
+        p = (Pos297234 *)Layout_GetPlace(0x495, (u32)rowCells_6E580[j]);
         Pane_SetPosXY(self->x30b0[j], p->x, p->y);
         Picture_SetPalettes(self->x30b0[j], &self->x364c[rowColours[j][self->x3674[j]]]);
     }
-    self->x3688 = HelpBox_New(Screen_GetLayer(self, 0xb), 0x100, 0x30);
+    self->x3688 = HelpBox_New((void *)Screen_GetLayer(self, 0xb), 0x100, 0x30);
     Pane_SetRoot(self->x3688, 0);
     HelpBox_SetLines(self->x3688, 2);
-    p = Layout_GetPlace(0x495, 0x4004D290);
+    p = (Pos297234 *)Layout_GetPlace(0x495, 0x4004D290);
     Pane_SetPosXY(self->x3688, p->x, p->y);
     HelpBox_SetText(self->x3688, PracticeHelp_GetText(helpLines[ListCursor_GetIndex(self->x2938)]));
-    self->x29a4 = CursorFrame_New(Screen_GetLayer(self, 8), 0);
+    self->x29a4 = CursorFrame_New((void *)Screen_GetLayer(self, 8), 0);
     Pane_SetRoot(self->x29a4, 0);
     CursorFrame_SetSize(self->x29a4, 239.0f, 33.0f);
-    p = Layout_GetPlace(0x495, cursorCells[ListCursor_GetIndex(self->x2938)]);
+    p = (Pos297234 *)Layout_GetPlace(0x495, (u32)cursorCells[ListCursor_GetIndex(self->x2938)]);
     Pane_SetPosXY(self->x29a4, p->x, p->y);
 }
 #pragma pop
 
 void PracticeRulesMenu_ResetSettings(void) {
-    u8 *p = Match_GetPracticeSettings();
+    u8 *p = (u8 *)Match_GetPracticeSettings();
     Bits297E7C *q;
     p[0xF] = 1;
     p[0x11] = 1;
@@ -975,17 +948,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 void *lbl_1_data_6E610[56] = {
     0, 0, (void *)PracticeRulesMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)PracticeRulesMenu_LoadFiles,

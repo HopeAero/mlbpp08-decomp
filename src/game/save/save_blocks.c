@@ -14,12 +14,10 @@ extern s32 lbl_1_bss_7340[];
 extern void *MainSaveLayout_Create(void *);
 s32 MainSaveLayout_Destroy(s32, int);
 extern void *FileSaveBlock_Destroy(void *, s32);
-extern void SaveBlock_CalcChecksum(void *, s32, s32, void *);
 
 extern void *lbl_1_data_6E50[];
 extern void *memset(void *, int, unsigned long);
 void *MainSaveBlock_Get(void *);
-extern s32 SaveBlock_IsChecksumGood(void *, s32, s32, s32);
 extern void *lbl_1_data_6D90[];
 void *MainSaveBlock_Create(void *arg0) {
     FileSaveBlock_Create(arg0);
@@ -62,9 +60,9 @@ struct Obj63F14 {
     Obj63F14Sub unk110;
     u8 pad218[0x318 - 0x218];
     s32 unk318;
-    void set(s32 idx, s32 a, s32 b) { SaveBlock_CalcChecksum(this, a, b, &unkC8[idx]); }
-    s32 check(s32 idx, s32 a, s32 b) { return SaveBlock_IsChecksumGood(this, unk8 + a, b, unkC8[idx]); }
-    s32 checkr(s32 idx, s32 *r) { return SaveBlock_IsChecksumGood(this, unk8 + r[0], r[1], unkC8[idx]); }
+    void set(s32 idx, s32 a, s32 b) { SaveBlock_CalcChecksum(this, (u8 *)a, b, &unkC8[idx]); }
+    s32 check(s32 idx, s32 a, s32 b) { return SaveBlock_IsChecksumGood(this, (u8 *)(unk8 + a), b, unkC8[idx]); }
+    s32 checkr(s32 idx, s32 *r) { return SaveBlock_IsChecksumGood(this, (u8 *)(unk8 + r[0]), r[1], unkC8[idx]); }
 };
 extern "C" void MainSaveBlock_CalcChecksums(Obj63F14 *arg0) {
     s32 idx = arg0->unk318;
@@ -88,14 +86,14 @@ extern "C" s32 MainSaveBlock_AreChecksumsGood(Obj63F14 *arg0) {
             s32 *r = arg0->unk110.vf0C(i);
             s32 off = r[0];
             s32 len = r[1];
-            if (SaveBlock_IsChecksumGood(arg0, arg0->unk8 + off, len, *(s32 *)((u8 *)arg0 + i * 4 + 0xC8)) == 0) {
+            if (SaveBlock_IsChecksumGood(arg0, (u8 *)(arg0->unk8 + off), len, *(s32 *)((u8 *)arg0 + i * 4 + 0xC8)) == 0) {
                 return 0;
             }
         }
         return 1;
     } else {
         s32 len = SaveBlock_GetSizeOfSection(arg0, arg0->unk318);
-        return SaveBlock_IsChecksumGood(arg0, arg0->unk8, len, arg0->unkC8[arg0->unk318]);
+        return SaveBlock_IsChecksumGood(arg0, (u8 *)arg0->unk8, len, arg0->unkC8[arg0->unk318]);
     }
 }
 #pragma ppc_iro_level reset
@@ -111,7 +109,8 @@ void MainSaveBlock_FindMissingKinds(char *arg0) {
     }
 }
 
-int MainSaveBlock_SetRead(void *arg0, s32 arg1, s32 arg2) {
+int MainSaveBlock_SetRead(void *arg0, s32 arg1, void *arg2_, s32 arg3) {
+    s32 arg2 = (s32)arg2_;
     int ok;
     if (arg1 >= 0x10) {
         ok = 0;
@@ -128,7 +127,8 @@ int MainSaveBlock_SetRead(void *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-int MainSaveBlock_SetQuietRead(void *arg0, s32 arg1, s32 arg2) {
+int MainSaveBlock_SetQuietRead(void *arg0, s32 arg1, void *arg2_, s32 arg3) {
+    s32 arg2 = (s32)arg2_;
     int ok;
     if (arg1 >= 0x10) {
         ok = 0;
@@ -153,7 +153,8 @@ int MainSaveBlock_SetPastRead(void *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-int MainSaveBlock_SetWrite(void *arg0, s32 arg1, s32 arg2) {
+int MainSaveBlock_SetWrite(void *arg0, s32 arg1, void *arg2_, s32 arg3) {
+    s32 arg2 = (s32)arg2_;
     if (arg1 < 0x10) {
         M2C_FIELD(arg0, s32 *, 0x31C) = 4;
         SaveBlock_BeginRequest(arg0);
@@ -163,7 +164,8 @@ int MainSaveBlock_SetWrite(void *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-int MainSaveBlock_SetDirectWrite(void *arg0, s32 arg1, s32 arg2) {
+int MainSaveBlock_SetDirectWrite(void *arg0, s32 arg1, void *arg2_, s32 arg3) {
+    s32 arg2 = (s32)arg2_;
     if (arg1 < 0x10) {
         M2C_FIELD(arg0, s32 *, 0x31C) = 5;
         SaveBlock_BeginRequest(arg0);
@@ -213,7 +215,8 @@ s32 MainSaveBlock_GetSection(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x318);
 }
 
-void *SlotSaveBlock_Create(u8 *arg0, s32 arg1) {
+void *SlotSaveBlock_Create(u8 *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     void *p;
     FileSaveBlock_Create(arg0);
     *(void **)(arg0 + 0x38) = ((u8 *)lbl_1_data_6D18);
@@ -254,7 +257,6 @@ void *SlotSaveBlock_Create(u8 *arg0, s32 arg1) {
 extern void *lbl_1_data_6D18[];
 extern s32 lbl_1_bss_7340[];
 extern void *FileSaveBlock_Destroy(void *, s32);
-extern void SaveBlock_CalcChecksum(void *, s32, s32, void *);
 #pragma cplusplus on
 struct Obj644AC {
     u8 pad[0x104];
@@ -266,7 +268,7 @@ struct Obj64564 {
     virtual void vf18(); virtual void vf1C(); virtual s32 vf20();
     u8 pad3C[0xC8 - 0x3C];
     struct { s32 v; } unkC8[2];
-    void set(s32 idx, s32 a, s32 b) { SaveBlock_CalcChecksum(this, a, b, &unkC8[idx]); }
+    void set(s32 idx, s32 a, s32 b) { SaveBlock_CalcChecksum(this, (u8 *)a, b, &unkC8[idx]); }
 };
 extern "C" void *SlotSaveBlock_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
@@ -419,7 +421,7 @@ s32 SlotSaveBlock_GetOwnLayout(char *arg0) { return *(s32 *)(arg0 + 0x110); }
 extern "C" void SlotSaveBlock_IsChecksumGood(Obj64564 *arg0) {
     s32 a = SaveBlock_GetSizeOfSection(arg0, *(s32 *)((u8 *)arg0 + 0x114));
     s32 b = arg0->vf20();
-    SaveBlock_IsChecksumGood(arg0, b, a, arg0->unkC8[*(s32 *)((u8 *)arg0 + 0x114)].v);
+    SaveBlock_IsChecksumGood(arg0, (u8 *)b, a, arg0->unkC8[*(s32 *)((u8 *)arg0 + 0x114)].v);
 }
 #pragma cplusplus reset
 
@@ -583,11 +585,11 @@ int RemoteAddress_IsSet(u8 *arg0) {
 }
 
 void RemoteSaveBlock_IsChecksumGood(void *arg0) {
-    SaveBlock_IsChecksumGood(arg0, M2C_FIELD(arg0, s32 *, 8), SaveBlock_GetSizeOfSection(arg0, M2C_FIELD(arg0, s32 *, 0xB4)), M2C_FIELD(arg0, s32 *, 0xB8));
+    SaveBlock_IsChecksumGood(arg0, (u8 *)M2C_FIELD(arg0, s32 *, 8), SaveBlock_GetSizeOfSection(arg0, M2C_FIELD(arg0, s32 *, 0xB4)), M2C_FIELD(arg0, s32 *, 0xB8));
 }
 
 void RemoteSaveBlock_CalcChecksum(char *arg0) {
-    SaveBlock_CalcChecksum(arg0, *(s32 *)(arg0 + 8), SaveBlock_GetSizeOfSection(arg0, *(s32 *)(arg0 + 0xB4)), arg0 + 0xB8);
+    SaveBlock_CalcChecksum(arg0, (u8 *)(*(s32 *)(arg0 + 8)), SaveBlock_GetSizeOfSection(arg0, *(s32 *)(arg0 + 0xB4)), arg0 + 0xB8);
 }
 
 int RemoteSaveBlock_HasSection(char *arg0) { return *(s32 *)(arg0 + 0xB4) == *(s32 *)(arg0 + 0x1D4); }
@@ -610,7 +612,6 @@ void *FileSaveLayout_Create(void *arg0) {
 }
 #pragma dont_inline reset
 
-extern void SaveLayout_Destroy(void *, int);
 s32 FileSaveLayout_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         SaveLayout_Destroy((void *)arg0, 0);
@@ -722,7 +723,6 @@ u8 *MainSaveLayout_GetFileInfo(void) {
 s32 MainSaveLayout_GetSectionCount(void) { return 0x10; }
 
 char *MainSaveLayout_BuildPath(char *arg0) {
-    extern void SaveLayout_ClearPath(void *);
     extern int sprintf(char *, const char *, ...);
     extern char lbl_1_data_6ED8[];
     u8 *p = Save_GetMainFileInfo();

@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 #include "engine/sound/sound_heap.h"
+#include "game/match/match_task.h"
 
 #define HEAP_MAGIC 0x50414548
 
@@ -14,7 +15,6 @@ typedef struct HeapBlock {
 } HeapBlock;
 
 extern void *memset(void *, int, u32);
-extern void __register_global_object(void *, void *, void *);
 
 extern void *lbl_80154188[];
 extern u8 gSoundHeapBuffer[];

@@ -14,6 +14,10 @@
 #include "game/ui/number_text.h"
 #include "game/ui/team_logo.h"
 #include "engine/2d/picture_group.h"
+#include "engine/2d/picture.h"
+#include "engine/file/file_data.h"
+#include "game/match/hud/runner_boxes.h"
+#include "game/ui/glyph_text.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -58,8 +62,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern void *memset(void *, int, u32);
-extern void Picture_SetAutoPos(void *, s32);
-extern void Picture_Load(void *, s32, s32);
 typedef struct { u32 p0; u32 p1; u32 p2; u32 f0C; } Ent141E20;
 extern Ent141E20 *gCardPhotos[32];
 extern u8 gCardPhotoCounts[32];
@@ -80,7 +82,7 @@ class VCls4E9A00 { public:
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Show(void *, s32, void *);
+extern s32 PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
     u8 pad0[0x38];
@@ -114,9 +116,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern s16 *Layout_GetPlace(s32, s32);
-extern void *Picture_Create(void *);
-extern void *Picture_Destroy(void *, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -407,7 +406,6 @@ void *AlbumCard_Create(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void *lbl_1_data_141D88[];
-extern "C" void *Picture_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 extern "C" void *AlbumCard_Destroy(void *arg0, s32 arg1) {
     struct Obj4E9C0C { virtual void vf08(s32) = 0; };
@@ -553,7 +551,6 @@ extern "C" void NumberText_SetSymbol(void *, s32);
 extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
 extern "C" void Surf_SetQuad(void *, s32, u8, u8, s32, s32, s32, s32, s32, s32, s32);
 extern "C" void Node_SetAlphaTree(void *, f32);
-extern "C" void Picture_SetData(void *, s32);
 extern "C" void CardText_SetRoot(void *, s32);
 extern "C" void CardText_SetPosXY(void *, f32, f32);
 s32 framePiece_4E9EB8 = 0x40001A28;
@@ -640,7 +637,7 @@ extern "C" void AlbumCard_Build(PlayerCard_4E9EB8 *self) {
     Pane_SetRoot(self->frame, 0);
     self->frameImage = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->frameImage, 0x3E0, framePiece_4E9EB8);
-    Picture_SetData(self->frame, (s32)SurfBuilder_Build(self->frameImage, 1));
+    Picture_SetData(self->frame, (void *)SurfBuilder_Build(self->frameImage, 1));
 
     self->face = TeamLogo_CreateIn(self);
     Pane_SetRoot(self->face, 0);
@@ -655,7 +652,7 @@ extern "C" void AlbumCard_Build(PlayerCard_4E9EB8 *self) {
     self->badgeImage = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->badgeImage, 0x3E0, badgePieces_4E9EB8[0]);
     SurfBuilder_AddGroup(self->badgeImage, 0x3E0, badgePieces_4E9EB8[1]);
-    Picture_SetData(self->badge, (s32)SurfBuilder_Build(self->badgeImage, 1));
+    Picture_SetData(self->badge, (void *)SurfBuilder_Build(self->badgeImage, 1));
 
     self->labelImage = SurfBuilder_Create(0x40);
     Screen_AttachNode(self->labels, self);
@@ -874,27 +871,20 @@ void fn_1_4EA9AC(void *arg0, u32 arg1) {
     AlbumCard_SetText(arg0, 4, arg1);
 }
 
-s32 FileData_LoadTexture(s32, s32);
-s32 FileData_LoadPalette(s32, s32);
-s32 fn_1_B9BC8(s32);
-void Picture_SetData(void *, s32);
 void AlbumCard_SetPhoto(char *arg0, s32 arg1, u16 arg2) {
     s32 *e = AlbumCard_FindPhoto(arg1, arg2);
     if (e == 0) {
         Picture_Load(arg0 + 0x290, 0x3e0, 0x4000181c);
     } else {
-        *(s32 *)(arg0 + 0x394) = FileData_LoadTexture(e[2], e[0]);
-        *(s32 *)(arg0 + 0x398) = FileData_LoadPalette(e[2], e[1]);
-        Picture_SetData(arg0 + 0x290, fn_1_B9BC8(*(s32 *)(arg0 + 0x390)));
+        *(s32 *)(arg0 + 0x394) = (s32)FileData_LoadTexture(e[2], e[0]);
+        *(s32 *)(arg0 + 0x398) = (s32)FileData_LoadPalette(e[2], e[1]);
+        Picture_SetData(arg0 + 0x290, (void *)((s32)fn_1_B9BC8((void *)(*(s32 *)(arg0 + 0x390)))));
     }
 }
 #pragma cplusplus on
 extern "C" void AlbumCard_PlaceNumber(void *, NumberLayout4EA854, s32);
 extern "C" void NumberText_SetEra(void *, u16, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-extern "C" void *GlyphText_Create(void *);
-extern "C" void *GlyphText_Destroy(void *, s32);
-extern "C" u16 *GlyphText_GetString(Obj4E3F3C *);
 #pragma dont_inline off
 /* The value and the number of the n-th place of the card. */
 static inline s32 valueAt_4EAA4C(PlayerCard_4E9EB8 *self, s32 n) {
@@ -1103,7 +1093,7 @@ extern "C" void AlbumCard_Refresh(void *arg0) {
     if (self->texts[4][0] == 0xFFFF) {
         SurfBuilder_AddFromFile(self->labelImage, 0x3E0, 0x400AC65C);
     }
-    Picture_SetData(self->labels, (s32)SurfBuilder_Build(self->labelImage, 1));
+    Picture_SetData(self->labels, (void *)SurfBuilder_Build(self->labelImage, 1));
 
     {
         Obj4E3F3C name;
@@ -1112,7 +1102,7 @@ extern "C" void AlbumCard_Refresh(void *arg0) {
         GlyphText_AddString(&name, self->texts[0]);
         GlyphText_AddString(&name, space);
         GlyphText_AddString(&name, self->texts[1]);
-        self->textBoxes[0]->setText(GlyphText_GetString(&name));
+        self->textBoxes[0]->setText((u16 *)GlyphText_GetString(&name));
         self->textBoxes[0]->show(1);
         GlyphText_Destroy(&name, -1);
     }
@@ -1121,7 +1111,7 @@ extern "C" void AlbumCard_Refresh(void *arg0) {
         GlyphText_Create(&team);
         Text_SetColor(self->texts[4], 0x6000);
         GlyphText_AddString(&team, self->texts[4]);
-        self->textBoxes[1]->setText(GlyphText_GetString(&team));
+        self->textBoxes[1]->setText((u16 *)GlyphText_GetString(&team));
         self->textBoxes[1]->show(1);
         GlyphText_Destroy(&team, -1);
     }
@@ -1131,7 +1121,6 @@ extern "C" void AlbumCard_Refresh(void *arg0) {
 #pragma cplusplus reset
 
 void *GlyphText_AddString(void *arg0, u16 *arg1) {
-    void GlyphText_AppendString(void *, void *);
     GlyphText_AppendString(arg0, arg1);
     return arg0;
 }

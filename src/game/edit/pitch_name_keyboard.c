@@ -19,6 +19,9 @@
 #include "engine/gfx/file_loader.h"
 #include "game/match/game_root.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "game/screen.h"
+#include "game/ui/big_text.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -80,12 +83,10 @@ extern void __destroy_arr(void *, void *, s32, s32);
 extern void Pane_SetPosXY();
 extern u32 gFrameCount;
 extern void Pane_Draw(void *);
-extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *SlideGroup_Create(void *);
-extern void FileLoader_Request(void *, s32);
+extern s32 FileLoader_Request(void *, s32);
 extern void *lbl_1_data_196A0[];
-extern void Screen_AttachNode(void *, s32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 unk30; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -222,9 +223,7 @@ struct SeqVecRef {
 class VObjFFCA4 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(s32); };
 #pragma cplusplus reset
 extern void Pane_SetRoot(void *, s32);
-extern void *Picture_Destroy(void *, s32);
 extern void *Pane_Destroy(void *, s32);
-extern void Picture_Load(void*, s32, s32);
 
 typedef struct Unk1_bss_23118 {
     u8 pad0[0x13A];
@@ -245,7 +244,6 @@ extern Unk1_bss_23118* gGameState;
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-void Screen_AttachNode(void *, s32);
 
 }
 #pragma cplusplus reset
@@ -356,7 +354,6 @@ void PitchNameKeyboard_OnChildEvent(void *arg0, void *arg1) {
 /* Destroys the pitch-name popup keyboard and frees its UI parts. */
 void *PitchNameKeyboard_Destroy(void *arg0, int arg1) {
     extern void *Pane_Destroy(void *, s32);
-    extern void *Picture_Destroy(void *, s32);
     extern void __destroy_arr(void *, void *, s32, s32);
     if (arg0 != 0) {
         SlideGroup_Destroy((u8 *)arg0 + 0x560, -1);
@@ -371,20 +368,17 @@ void *PitchNameKeyboard_Destroy(void *arg0, int arg1) {
 }
 #pragma cplusplus on
 typedef struct { s16 x, y; } PFF258;
-extern "C" PFF258 *Layout_GetPlace(s32, s32);
-extern "C" void Screen_DetachNode(void *);
 typedef struct { f32 d[4]; } __attribute__((aligned(16))) VecFE250;
 extern "C" {
 extern const s32 lbl_1_rodata_14CE8;
 void *Math_SetRect(void *, f32, f32, f32, f32);
 void Quad_SetRect(void *, void *);
 void Quad_SetCornerColor(void *, s32, void *);
-void *BigText_Add(void *, s32, s32, s32, s32);
 }
 /* Builds the background, panels, blinking cursors, and text display for the pitch-name keyboard. */
 extern "C" void PitchNameKeyboard_Build(u8 *self) {
     s32 i;
-    Screen_AttachNode(self + 0x480, *(s32 *)(self + 0x470));
+    Screen_AttachNode(self + 0x480, (void *)(*(s32 *)(self + 0x470)));
     for (i = 0; i < 4; i++) {
         Screen_DetachNode(self + 0x50 + i * 0x100);
         *(s32 *)(self + i * 4 + 0x38) = 0;
@@ -395,7 +389,7 @@ extern "C" void PitchNameKeyboard_Build(u8 *self) {
             p = Quad_Create(p);
         }
         *(void **)(self + 0x468) = p;
-        Screen_AttachNode(p, (s32)(self + 0x480));
+        Screen_AttachNode(p, (void *)((self + 0x480)));
     }
     {
         VecFE250 t;
@@ -425,7 +419,7 @@ extern "C" void PitchNameKeyboard_Build(u8 *self) {
         ((void (*)(void *, void *))Color_Copy)(&c, Math_SetFourFloats(&t, 0.0f, 0.0f, 0.0f, 1.0f));
         Quad_SetCornerColor(*(void **)(self + 0x468), 3, ((void *(*)(void *, f32))Color_SetAlpha)(&c, 0.0f));
     }
-    Screen_AttachNode(self + 0x50, (s32)(self + 0x480));
+    Screen_AttachNode(self + 0x50, (void *)((self + 0x480)));
     *(void **)(self + 0x38) = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(*(void **)(self + 0x38), 0x6AE, 0x40040470);
     SurfBuilder_AddGroup(*(void **)(self + 0x38), 0x6AE, 0x40000CC4);
@@ -435,7 +429,7 @@ extern "C" void PitchNameKeyboard_Build(u8 *self) {
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x50, 0);
     switch (((u8 *)gGameState)[0x2B8]) {
     case 1:
-            Screen_AttachNode(self + 0x150, (s32)(self + 0x480));
+            Screen_AttachNode(self + 0x150, (void *)((self + 0x480)));
             *(void **)(self + 0x3C) = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(*(void **)(self + 0x3C), 0x6AE, 0x40027658);
             Picture_Load(self + 0x150, 0x6AE, (s32)SurfBuilder_Build(*(void **)(self + 0x3C), 1));
@@ -444,7 +438,7 @@ extern "C" void PitchNameKeyboard_Build(u8 *self) {
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x150, (f32)q[0], (f32)q[1]);
             }
             ((void (*)(void *, s32))Pane_SetRoot)(self + 0x150, 0);
-            Screen_AttachNode(self + 0x250, (s32)(self + 0x480));
+            Screen_AttachNode(self + 0x250, (void *)((self + 0x480)));
             *(void **)(self + 0x40) = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(*(void **)(self + 0x40), 0x6AE, 0x400276C4);
             Picture_Load(self + 0x250, 0x6AE, (s32)SurfBuilder_Build(*(void **)(self + 0x40), 1));
@@ -455,7 +449,7 @@ extern "C" void PitchNameKeyboard_Build(u8 *self) {
             ((void (*)(void *, s32))Pane_SetRoot)(self + 0x250, 0);
         break;
     case 2:
-            Screen_AttachNode(self + 0x150, (s32)(self + 0x480));
+            Screen_AttachNode(self + 0x150, (void *)((self + 0x480)));
             *(void **)(self + 0x3C) = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(*(void **)(self + 0x3C), 0x6AE, 0x40032A74);
             Picture_Load(self + 0x150, 0x6AE, (s32)SurfBuilder_Build(*(void **)(self + 0x3C), 1));
@@ -464,7 +458,7 @@ extern "C" void PitchNameKeyboard_Build(u8 *self) {
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x150, (f32)q[0], (f32)q[1]);
             }
             ((void (*)(void *, s32))Pane_SetRoot)(self + 0x150, 0);
-            Screen_AttachNode(self + 0x250, (s32)(self + 0x480));
+            Screen_AttachNode(self + 0x250, (void *)((self + 0x480)));
             *(void **)(self + 0x40) = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(*(void **)(self + 0x40), 0x6AE, 0x40032AE0);
             Picture_Load(self + 0x250, 0x6AE, (s32)SurfBuilder_Build(*(void **)(self + 0x40), 1));
@@ -475,7 +469,7 @@ extern "C" void PitchNameKeyboard_Build(u8 *self) {
             ((void (*)(void *, s32))Pane_SetRoot)(self + 0x250, 0);
         break;
     case 3:
-            Screen_AttachNode(self + 0x150, (s32)(self + 0x480));
+            Screen_AttachNode(self + 0x150, (void *)((self + 0x480)));
             *(void **)(self + 0x3C) = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(*(void **)(self + 0x3C), 0x6AE, 0x4003B74C);
             Picture_Load(self + 0x150, 0x6AE, (s32)SurfBuilder_Build(*(void **)(self + 0x3C), 1));
@@ -484,7 +478,7 @@ extern "C" void PitchNameKeyboard_Build(u8 *self) {
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x150, (f32)q[0], (f32)q[1]);
             }
             ((void (*)(void *, s32))Pane_SetRoot)(self + 0x150, 0);
-            Screen_AttachNode(self + 0x250, (s32)(self + 0x480));
+            Screen_AttachNode(self + 0x250, (void *)((self + 0x480)));
             *(void **)(self + 0x40) = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(*(void **)(self + 0x40), 0x6AE, 0x4003B7B8);
             Picture_Load(self + 0x250, 0x6AE, (s32)SurfBuilder_Build(*(void **)(self + 0x40), 1));
@@ -512,7 +506,7 @@ extern "C" void PitchNameKeyboard_Build(u8 *self) {
         *(void **)(self + 0x454) = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, f32, f32))BlinkPicture_New)(self, self + 0x480, 0x6AE, 0x40005B08, 0x40005A9C, 8, 0, (f32)q[0], (f32)q[1]);
     }
     *(void **)(self + 0x45C) = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, f32, f32))BlinkPicture_New)(self, self + 0x480, 0x6AE, 0x4000610C, 0x40005E8C, 8, 0, 0.0f, 0.0f);
-    *(void **)(self + 0x450) = BigText_Add(self + 0x480, 0x80, (u16)lbl_1_rodata_14CE8, 0, 0);
+    *(void **)(self + 0x450) = BigText_Add((s32)(self + 0x480), 0x80, (u16)lbl_1_rodata_14CE8, 0, 0);
     ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(self + 0x450), 0);
     Text_SetLetterSpacing(*(void **)(self + 0x450), -4);
     {
@@ -786,11 +780,11 @@ extern "C" void PitchNameKeyboard_UpdateCursors(SFF258 *self)
     VFF258 v;
     PFF258 *p[5];
     Math_ClearVec4(&v);
-    p[0] = Layout_GetPlace(0x6ae, 0x400056d0);
-    p[1] = Layout_GetPlace(0x6ae, 0x400056d4);
-    p[2] = Layout_GetPlace(0x6ae, 0x400056d8);
-    p[3] = Layout_GetPlace(0x6ae, 0x400056dc);
-    p[4] = Layout_GetPlace(0x6ae, 0x400000b0);
+    p[0] = (PFF258 *)Layout_GetPlace(0x6ae, 0x400056d0);
+    p[1] = (PFF258 *)Layout_GetPlace(0x6ae, 0x400056d4);
+    p[2] = (PFF258 *)Layout_GetPlace(0x6ae, 0x400056d8);
+    p[3] = (PFF258 *)Layout_GetPlace(0x6ae, 0x400056dc);
+    p[4] = (PFF258 *)Layout_GetPlace(0x6ae, 0x400000b0);
     v.x = p[0]->x + (self->n % 5) * (p[1]->x - p[0]->x) + (self->n / 5) * (p[3]->x - p[0]->x);
     v.y = p[0]->y + self->m * (p[2]->y - p[0]->y);
     switch (self->mode) {
@@ -1033,7 +1027,7 @@ extern void *lbl_1_data_19738[];
 extern void *lbl_1_data_19778[];
 extern void *lbl_1_data_197B8[];
 extern void *PageCounter_Create(void *);
-extern void PaletteAnim_Load(void *, s32, s32);
+extern void PaletteAnim_Load(void *, s32, void *);
 extern void PaletteAnim_SetPicture(void *, void *);
 extern void PaletteAnim_SetPart(void *, void *);
 typedef struct Obj1FFF20 { void *vt; u8 pad4[0x31]; u8 paletteCount; u8 pad36[2]; void *picture; u8 enabled; u8 pad3D[3]; s32 bindCount; void *currentPalette; void *palettes; } Obj1FFF20;
@@ -1147,7 +1141,7 @@ extern "C" void *PageCounter_New(void *arg0, s32 arg1) {
         obj = (VObjFFCA4 *)PageCounter_Create(obj);
     }
     if (obj != NULL) {
-        Screen_AttachNode(obj, (s32)arg0);
+        Screen_AttachNode(obj, (void *)arg0);
         obj->vf3C(arg1);
     }
     return obj;
@@ -1180,7 +1174,7 @@ extern "C" void *AnimatedSprite_Destroy(void *arg0, s32 arg1) {
 /* Assigns the picture and animation data played by an animated picture widget. */
 void AnimatedSprite_SetData(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Picture_Load(*(void **)(arg0 + 0xDC), arg1, arg2);
-    PaletteAnim_Load(*(void **)(arg0 + 0xE0), arg3, arg4);
+    PaletteAnim_Load(*(void **)(arg0 + 0xE0), arg3, (void *)arg4);
     PaletteAnim_SetPicture(*(void **)(arg0 + 0xE0), *(void **)(arg0 + 0xDC));
     {
         u8 *p = (u8 *)Picture_ResolveData(arg1, arg2);
@@ -1204,13 +1198,13 @@ void *AnimatedSprite_New(void *arg0, s32 arg1) {
     }
     if (p != NULL) {
         void *q;
-        Screen_AttachNode(p, arg1);
+        Screen_AttachNode(p, (void *)arg1);
         q = Memory_NewInHeap(0x100, 1);
         if (q != NULL) {
             q = Picture_Create(q);
         }
         M2C_FIELD(p, void **, 0xDC) = q;
-        Screen_AttachNode(q, (s32)p);
+        Screen_AttachNode(q, (void *)p);
         ((s32 (*)(void *, int))Pane_SetRoot)(M2C_FIELD(p, void **, 0xDC), 0);
         M2C_FIELD(p, void **, 0xE0) = PaletteAnim_New(arg0);
         PaletteAnim_SetLoop(M2C_FIELD(p, void **, 0xE0), 1);

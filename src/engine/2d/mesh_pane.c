@@ -4,6 +4,9 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "engine/file/depth_clear.h"
+#include "engine/gfx/gfx.h"
+#include "engine/gfx/render_state.h"
+#include "engine/system/engine.h"
 extern void *lbl_801469D0[];
 extern s32 gMeshPaneCount;
 
@@ -157,16 +160,9 @@ struct Renderer8001CBD4 {
 static inline Mtx44_8001CBD4 *Projection_8001CBD4(Renderer8001CBD4 *r) { return &r->projection; }
 extern "C" void MeshPane_Draw(Model8001CBD4 *self) {
     extern s32 gGraphics;
-    extern void Gfx_SetVirtualScreenCamera(s32);
-    extern void fn_80046030(s32, void *);
-    extern void fn_80045DF8(s32, Mtx34_8001CBD4 *);
-    extern void Gfx_SetProjection(s32, Mtx44_8001CBD4 *);
     extern s32 Model_GetMatrixCount(void *);
     extern void Gfx_SetMatrixArray(s32, void *, s32);
-    extern void *Node_GetColor(void *);
-    extern s32 Engine_GetGraphics(void);
-    extern void Gfx_SetTevColor(s32, void *);
-    extern void RenderState_Use(void *);
+    extern s32 Node_GetColor(void *);
     extern void *memcpy(void *, const void *, u32);
     Mtx34_8001CBD4 modelView;
     Mtx44_8001CBD4 projection;
@@ -183,15 +179,15 @@ extern "C" void MeshPane_Draw(Model8001CBD4 *self) {
     modelView = ((Renderer8001CBD4 *)gGraphics)->modelView;
     memcpy(&projection, Projection_8001CBD4((Renderer8001CBD4 *)gGraphics), 0x40);
     view = ((Renderer8001CBD4 *)gGraphics)->view;
-    Gfx_SetVirtualScreenCamera(gGraphics);
-    fn_80046030(gGraphics, self->matrix);
+    Gfx_SetVirtualScreenCamera((void *)gGraphics);
+    fn_80046030((void *)gGraphics, self->matrix);
     handle = 0;
     if (self->texture != 0 && self->texture->image != 0) {
         handle = Model_GetMatrixCount(self->texture->image);
     }
     Gfx_SetMatrixArray(gGraphics, 0, handle);
-    Gfx_SetTevColor(Engine_GetGraphics(), Node_GetColor(self));
-    RenderState_Use(self->renderState);
+    Gfx_SetTevColor((void *)Engine_GetGraphics(), (f32 *)((void *)Node_GetColor(self)));
+    RenderState_Use((void * *)self->renderState);
     self->material->begin(texture);
     self->material->setMatrix(self->matrix);
     n = self->mesh->count();
@@ -201,9 +197,9 @@ extern "C" void MeshPane_Draw(Model8001CBD4 *self) {
         self->mesh->draw();
     }
     self->material->end();
-    fn_80046030(gGraphics, &view);
-    fn_80045DF8(gGraphics, &modelView);
-    Gfx_SetProjection(gGraphics, &projection);
+    fn_80046030((void *)gGraphics, &view);
+    fn_80045DF8((void *)gGraphics, &modelView);
+    Gfx_SetProjection((void *)gGraphics, &projection);
 }
 #pragma pop
 

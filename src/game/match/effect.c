@@ -15,6 +15,7 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/quick_play/mini_match.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/file/file_data.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -863,7 +864,6 @@ static inline void CopySortEntry(SortEntry *dst, const SortEntry *src) {
 
 #pragma pop
 
-extern void *FileData_GetAddress(void *, void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1092,13 +1092,13 @@ void *Effect_CreateSet(void *arg0) {
     }
     self->obj38 = p;
     Screen_AttachNode(self->obj38, GameRoot_GetWorldLayer());
-    ids = (ResPair31A354 *)FileData_GetAddress((void *)0x461, (void *)0x4001A9F8);
+    ids = (ResPair31A354 *)FileData_GetAddress(0x461, 0x4001A9F8);
     for (i = 0; i < 7; i++) {
         if (ids[i].a != 0) {
-            SetResA31A354(self, i, FileData_GetAddress((void *)0x461, ids[i].a));
+            SetResA31A354(self, i, FileData_GetAddress(0x461, (s32)ids[i].a));
         }
         if (ids[i].b != 0) {
-            SetResB31A354(self, i, FileData_GetAddress((void *)0x461, ids[i].b));
+            SetResB31A354(self, i, FileData_GetAddress(0x461, (s32)ids[i].b));
         }
     }
     return self;

@@ -7,6 +7,7 @@
 #include "unk8003E330.h"
 #include "game/roster/pitch_chart.h"
 #include "game/season/player_generator.h"
+#include "game/league/league_flow.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -534,7 +535,6 @@ extern "C" void AllStarHeading_SetPosition(void *arg0, s32 arg1) {
 }
 
 extern void *lbl_1_data_150348[16];
-extern "C" void PictureHolder_InitNull(void *);
 extern "C" void Pane_Draw(void *);
 extern "C" void *AllStarHeader_Destroy(VObjE4 *arg0, s32 arg1) {
     if (arg0 != 0) {

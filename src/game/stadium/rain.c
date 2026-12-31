@@ -5,6 +5,11 @@
 #include "engine/gfx/mesh_piece.h"
 #include "engine/model/model_node.h"
 #include "game/stadium/comerica_park.h"
+#include "engine/gfx/render_state.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/memory.h"
+#include "engine/system/model_textures.h"
+#include "engine/system/task.h"
 
 #pragma cplusplus on
 struct VObj08 {
@@ -27,7 +32,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 #pragma cplusplus reset
 
 extern u32 Random_GetBelow_8005F600(s32);
-extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -41,10 +45,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
-void *PieceMesh_Destroy(void *, s32);
-void *Task_Destroy(void *, s32);
 #pragma cplusplus on
 struct V700D2C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14();
@@ -100,7 +100,6 @@ static inline void fn_1_6FBB60_release(s32 *slot) {
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void *PieceMesh_Init(void *);
 extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
@@ -210,7 +209,7 @@ struct T6FFDDC {
     u8 f3F0;
     u8 pad3F1[0xF];
 
-    static void *operator new(unsigned long size) { return (void *)Memory_New(size); }
+    static void *operator new(unsigned long size) { return (void *)Memory_New((s32)size); }
     T6FFDDC(s32 a0, s32 a1) : f0(a1), f4(a0), f8(0), f394(0), f3F0(0) {}
 };
 
@@ -317,23 +316,13 @@ struct Vec706480 {
 typedef Vec706480 AVec706480 __attribute__((aligned(16)));
 struct VT706480 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" void Node3D_SetPosition(void *, const AVec706480 &);
-extern "C" void RenderState_SetDepthWrite(void *, s32);
-extern "C" void RenderState_SetDepthCompare(void *, s32);
-extern "C" void RenderState_SetLighting(void *, s32);
-extern "C" void RenderState_SetCulling(void *, s32);
-extern "C" void RenderState_SetBlend(void *, s32);
-extern "C" void RenderState_SetBlendMode(void *, s32);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 extern "C" void Vec_NormalizeSelf(void *);
 extern "C" void Vec_ScaleSelf(void *, f32);
 extern "C" void Vec_Add(void *, void *, void *);
 extern "C" u32 Random_GetBelow_8005F600(s32);
-extern "C" s32 PieceMesh_SetPieceCount(void *, s32);
 extern "C" void ModelNode_SetShader(void *, void *);
-extern "C" VT706480 *NullTextures_Get(void);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
-extern "C" VT706480 *PieceMesh_GetPiece(void *, s32);
-extern "C" VT706480 *RenderState_Create(void);
 extern "C" void MeshVertex_Init(void *);
 extern "C" s32 MeshPiece_AddVertex(void *, void *);
 /* one falling piece: which of the 13 shapes, and where it goes */
@@ -375,7 +364,7 @@ extern "C" void Rain_SetSlant(Fall706480 *self, s32 team, s32 grade);
 
 /* Creates the rain, still without falling. */
 extern "C" s32 Rain_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x830);
+    s32 result = (s32)Memory_New(0x830);
     if (result != 0) {
         f32 *q;
         Task_Init((void *)result);
@@ -394,7 +383,7 @@ extern "C" s32 Rain_Open(s32 arg0, s32 arg1, s32 arg2) {
         *(u32 *)(result + 0x38) = 0;
     }
     if (result != 0) {
-        result = Task_Start(result, arg0, arg2);
+        result = (s32)Task_Start((void *)result, (void *)arg0, arg2);
     }
     return result;
 }
@@ -438,16 +427,16 @@ extern "C" s32 Rain_Build(Fall706480 *self) {
     Screen_AttachNode(self->model, self->group);
     Node3D_SetPosition(self->model, AVec706480(-360.0f, 240.0f, 0.0f, 1.0f));
     ModelNode_SetShader(self->model, self->geometry);
-    VT706480 *a = NullTextures_Get();
+    VT706480 *a = (VT706480 *)NullTextures_Get();
     ModelNode_SetTextureSet(self->model, a);
     if (a != 0) {
         a->v08();
     }
-    void *draw = PieceMesh_GetPiece(self->geometry, 0);
+    void *draw = (VT706480 *)PieceMesh_GetPiece(self->geometry, 0);
     MeshPiece_SetTexture(draw, -1);
     MeshPiece_AllocVertices(draw, 0, 0x78);
     (*(VT706480 *)self->model).v10(1);
-    VT706480 *b = RenderState_Create();
+    VT706480 *b = (VT706480 *)RenderState_Create();
     RenderState_SetDepthWrite(b, 0);
     RenderState_SetDepthCompare(b, 3);
     RenderState_SetLighting(b, 0);
@@ -502,7 +491,7 @@ extern "C" void Rain_Release(u8 *arg0) {
 /* Makes the drops fall one frame and sends back up the ones that end. */
 extern "C" s32 Rain_Update(Fall706480 *self) {
     if (self->strength != 0) {
-        void *draw = PieceMesh_GetPiece(self->geometry, 0);
+        void *draw = (VT706480 *)PieceMesh_GetPiece(self->geometry, 0);
         MeshPiece_Reset(draw);
         for (s32 i = 0; i < 30; i++) {
             Leaf706480 *p = &self->leaf[i];
@@ -605,7 +594,6 @@ extern "C" void Rain_SetSlant(Fall706480 *self, s32 team, s32 grade) {
 
 #pragma use_lmw_stmw on
 
-extern "C" s32 Task_QueryType(s32, void *, s32 *);
 void *lbl_1_data_166CC0[8] = {
     0, 0, (void *)Rain_Destroy, (void *)Task_QueryType, (void *)Rain_RunStep, (void *)Rain_Build, (void *)Rain_Update,
     (void *)Rain_Release

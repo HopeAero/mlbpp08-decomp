@@ -1,6 +1,7 @@
 /* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/roster/player_code.h"
 
 #pragma cplusplus on
 class VObj231524 {
@@ -286,7 +287,6 @@ void *ClippedParts_DestroyLink(void *arg0, int arg1) {
     return arg0;
 }
 
-extern u8 *Text_GetLanguage(void);
 extern void *Text_GetAbilityHelpByNumber(s32);
 /* Gives the text that explains a special ability at its level. */
 void *Text_GetAbilityHelp(s32 arg0, u8 arg1) {
@@ -324,13 +324,13 @@ void *Text_GetAbilityHelp(s32 arg0, u8 arg1) {
     };
     s32 id;
     if (arg0 < 0x12) {
-        if ((s32)*Text_GetLanguage() == 1 && arg0 == 0xE) {
+        if ((s32)*(u8 *)Text_GetLanguage() == 1 && arg0 == 0xE) {
             id = line14Ids[arg1];
         } else {
             id = lineIds[(u32)(arg0 - 1)][arg1];
         }
     } else {
-        if ((s32)*Text_GetLanguage() == 1 && arg0 == 0x48) {
+        if ((s32)*(u8 *)Text_GetLanguage() == 1 && arg0 == 0x48) {
             id = 0x6E;
         } else {
             id = otherIds[(u32)(arg0 - 0x12)];

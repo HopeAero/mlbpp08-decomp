@@ -26,6 +26,7 @@
 #include "engine/2d/picture_group.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/looks_editor.h"
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
@@ -35,9 +36,6 @@ extern void VoicePlayerMenu_BuildPanels(void *);
 extern void VoicePlayerMenu_DrawVoice(void *);
 extern void Screen_AddHelpButton(void *, s32, s32);
 extern s32 lbl_1_data_65D90;
-extern void *Screen_GetLayer(void *, s32);
-extern void fn_1_17308(void *);
-extern void Screen_SetState(void *, s32);
 extern u8 *gAtBat;
 __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
     f32 *v = (f32 *)arg;
@@ -248,7 +246,7 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 #pragma function_align reset
 
 extern void *fn_1_CC724(void *);
-extern void Screen_AddHelpButtonPicture(void *, s32, s32);
+extern void Screen_AddHelpButtonPicture(void *, s32, void *);
 extern void Screen_AddHelpLabel(void *, s32, s32, s32);
 extern void Screen_Update(void *);
 
@@ -263,7 +261,6 @@ extern "C" {  }
 
 #pragma cplusplus reset
 
-void MenuScreen_Refresh(void *);
 
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
@@ -396,7 +393,6 @@ s32 Input_IsLeftPressed(s32);
 
 #pragma cplusplus on
 extern "C" {
-  void *Screen_GetLayer(void *, s32);
 void Panel_SetPalette(void *, s32);  
 void *Label_Add(void *, void *, void *); 
 extern const s32 lbl_1_rodata_14CE8;
@@ -409,7 +405,7 @@ void VoicePreview_Play(void *, s32);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 
-void CursorFrame_SetStill(s32, s32);
+void CursorFrame_SetStill(void *, s32);
 
 extern const s32 lbl_1_rodata_14CE8;
 struct Vec275804 { f32 x, y; } __attribute__((aligned(16)));
@@ -579,7 +575,6 @@ void VoicePlayerMenu_Refresh(void *arg0) {
     VoicePlayerMenu_RefreshCursor(arg0);
 }
 
-extern void fn_1_17308(void *);
 #pragma cplusplus on
 extern "C" void VoicePlayerMenu_StartLeave(u8 *arg0) {
     fn_1_17308(arg0);
@@ -730,13 +725,13 @@ extern "C" void VoicePlayerMenu_BuildPanels(void *selfv) {
     V2_277B90 pos;
     Math_ClearVec4(&pos);
     Layout_LoadPoint(&pos, 0xBD1, 0x400000B4);
-    PX(0x2BB0) = Screen_CreatePanel(Screen_GetLayer(self, 5), 0);
+    PX(0x2BB0) = Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 0);
     Pane_SetRoot(PX(0x2BB0), 0);
     OBX(0x2BB0)->vf3C(320.0f, 89.0f);
     Pane_SetPosXY(PX(0x2BB0), pos.x, pos.y);
     Panel_SetPalette(PX(0x2BB0), 3);
     Layout_LoadPoint(&pos, 0xBD1, 0x400000B8);
-    PX(0x2BB4) = Screen_CreatePanel(Screen_GetLayer(self, 5), 0);
+    PX(0x2BB4) = Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 0);
     Pane_SetRoot(PX(0x2BB4), 0);
     OBX(0x2BB4)->vf3C(484.0f, 157.0f);
     Pane_SetPosXY(PX(0x2BB4), pos.x, pos.y);
@@ -744,13 +739,13 @@ extern "C" void VoicePlayerMenu_BuildPanels(void *selfv) {
     s32 ids[2] = { 0x40006D34, 0x40006CEC };
     s32 i;
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&((S277B90 *)self)->e[i], Screen_GetLayer(self, 0xC));
+        Screen_AttachNode(&((S277B90 *)self)->e[i], (void *)Screen_GetLayer(self, 0xC));
         Picture_Load(&((S277B90 *)self)->e[i], 0xBD1, ids[i]);
         Pane_SetPosXY(&((S277B90 *)self)->e[i], (f32)(i * 0x46 + 0x140), 15.0f);
         Pane_SetRoot(&((S277B90 *)self)->e[i], 0);
     }
     ((O277B90 *)(self + 0x3200))->vf10(0);
-    PX(0x31F0) = CursorFrame_New(Screen_GetLayer(self, 0xC), 0);
+    PX(0x31F0) = CursorFrame_New((void *)Screen_GetLayer(self, 0xC), 0);
     CursorFrame_SetKind(PX(0x31F0), 0);
     CursorFrame_SetSize(PX(0x31F0), 65.0f, 45.0f);
     Pane_SetRoot(PX(0x31F0), 0);
@@ -764,21 +759,21 @@ extern "C" void VoicePlayerMenu_BuildPanels(void *selfv) {
     Screen_AddTitle(self, 0xBD1, 0x40006DF0);
     Screen_AddPicture(self, 0xBD1, 0x40006EF4, 0xC);
     Screen_AddPicture(self, 0xBD1, 0x40007184, 0xC);
-    Screen_AttachNode(self + 0x29B0, Screen_GetLayer(self, 0xC));
+    Screen_AttachNode(self + 0x29B0, (void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self + 0x29B0, 0);
     ((O277B90 *)(self + 0x29B0))->vf10(0);
     Layout_LoadPoint(&pos, 0xBD1, 0x400000EC);
-    PX(0x2BBC) = Label_Add(Screen_GetLayer(self, 0xC), (void *)0x20, (void *)(u32)(u16)lbl_1_rodata_14CE8);
+    PX(0x2BBC) = Label_Add((void *)Screen_GetLayer(self, 0xC), (void *)0x20, (void *)(u32)(u16)lbl_1_rodata_14CE8);
     Pane_SetRoot(PX(0x2BBC), 0);
     Pane_SetPosXY(PX(0x2BBC), pos.x, pos.y);
     OBX(0x2BBC)->vf10(0);
     VoicePlayerMenu_BuildOptions(self);
     Layout_LoadPoint(&pos, 0xBD1, 0x400000F8);
-    PX(0x2BB8) = HelpBox_New(Screen_GetLayer(self, 4), 0x100, 0x30);
+    PX(0x2BB8) = HelpBox_New((void *)Screen_GetLayer(self, 4), 0x100, 0x30);
     Pane_SetRoot(PX(0x2BB8), 0);
     Pane_SetPosXY(PX(0x2BB8), pos.x, pos.y);
     HelpBox_SetLines(PX(0x2BB8), 2);
-    PX(0x293C) = CursorFrame_New(Screen_GetLayer(self, 0xD), 6);
+    PX(0x293C) = CursorFrame_New((void *)Screen_GetLayer(self, 0xD), 6);
     Pane_SetRoot(PX(0x293C), 0);
     OBX(0x293C)->vf10(0);
     CursorFrame_SetSize(PX(0x293C), 75.0f, 45.0f);
@@ -800,13 +795,13 @@ extern "C" void VoicePlayerMenu_BuildOptions(u8 *self) {
     s32 ids[4] = { 0x40007064, 0x400070AC, 0x4000713C, 0x400070F4 };
     s32 i;
     for (i = 0; i < 4; i++) {
-        Screen_AttachNode(&((S277FB8 *)self)->e[i], Screen_GetLayer(self, 0xC));
+        Screen_AttachNode(&((S277FB8 *)self)->e[i], (void *)Screen_GetLayer(self, 0xC));
         Pane_SetRoot(&((S277FB8 *)self)->e[i], 0);
         Picture_Load(&((S277FB8 *)self)->e[i], 0xBD1, ids[i]);
     }
     *(void **)(self + 0x2BC0) = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(*(void **)(self + 0x2BC0), 0xBD1, 0x40000D98);
-    Screen_AttachNode(self + 0x2BD0, Screen_GetLayer(self, 0xC));
+    Screen_AttachNode(self + 0x2BD0, (void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self + 0x2BD0, 0);
     Picture_SetData(self + 0x2BD0, SurfBuilder_Build(*(void **)(self + 0x2BC0), 1));
     ((O277FB8 *)(self + 0x2BD0))->Show(0);
@@ -814,7 +809,7 @@ extern "C" void VoicePlayerMenu_BuildOptions(u8 *self) {
     V2_277FB8 v;
     Pane_GetWorldPos((f32 *)&v, self + 0x2FD0);
     Math_CopyVec4_F118(&pos, &v);
-    Screen_AttachNode(self + 0x2CD0, Screen_GetLayer(self, 0xC));
+    Screen_AttachNode(self + 0x2CD0, (void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self + 0x2CD0, 0);
     Picture_SetData(self + 0x2CD0, SurfBuilder_Build(*(void **)(self + 0x2BC0), 1));
     ((O277FB8 *)(self + 0x2CD0))->Show(0);
@@ -860,20 +855,20 @@ extern "C" void VoicePlayerMenu_DrawVoice(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void VoicePlayerMenu_RefreshCursor(void *p) {
-    extern void CursorFrame_SetStill(s32, s32);
+    extern void CursorFrame_SetStill(void *, s32);
     extern void VoicePlayerMenu_ShowHelp(u8 *, s32);
     u8 *arg0 = (u8 *)p;
     f32 pos[2] __attribute__((aligned(16)));
     switch (*(s32 *)(arg0 + 0x3400)) {
     case 0:
-        CursorFrame_SetStill(*(s32 *)(arg0 + 0x31F0), 0);
+        CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x31F0)), 0);
         (*(VObj2777 **)(arg0 + 0x31F0))->vf10(1);
         (*(VObj2777 **)(arg0 + 0x293C))->vf10(0);
         (*(VObj2777 **)(arg0 + 0x2BB8))->vf10(1);
         VoicePlayerMenu_ShowHelp(arg0, ListCursor_GetIndex(arg0 + 0x2940));
         break;
     case 1:
-        CursorFrame_SetStill(*(s32 *)(arg0 + 0x31F0), 1);
+        CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x31F0)), 1);
         (*(VObj2777 **)(arg0 + 0x31F0))->vf10(0);
         Pane_GetWorldPos((f32 *)pos, arg0 + ListCursor_GetIndex(arg0 + 0x2940) * 0x100 + 0x2DD0);
         Pane_SetPosXY(*(void **)(arg0 + 0x293C), pos[0], pos[1]);
@@ -980,7 +975,8 @@ void VoiceMenu_Update(void *arg0) {
     VoiceMenu_RunStep(arg0);
 }
 
-void VoiceMenu_Open(void *arg0, s32 arg1) {
+void VoiceMenu_Open(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     VoiceMenu_OpenWithDefault(arg0, arg1, arg1);
 }
 
@@ -1283,16 +1279,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 const s32 lbl_1_rodata_22170[2] = { 0, 1 };
 const s32 lbl_1_rodata_22178[2] = { 2, 0 };
 s32 lbl_1_data_65D88 = 0x40006f3c;

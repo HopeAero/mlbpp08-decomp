@@ -28,6 +28,7 @@ void *OfficeStadiumPicture_Create(void *);
 void OfficeStadiumPicture_ShowCurrent(void *);
 void OfficeStadiumPicture_Draw(void *, void *);
 void OfficeStadiumPicture_BuildWindow(void *);
+u8 *ExpansionTeams_GetTeam(void *, u8 *);
 
 #ifdef __cplusplus
 }

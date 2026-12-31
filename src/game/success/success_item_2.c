@@ -8,6 +8,9 @@
 #include "game/success/success_shop.h"
 #include "game/success/success_window.h"
 #include "game/ui/label_and_slides.h"
+#include "engine/2d/picture.h"
+#include "engine/file/surf_builder.h"
+#include "game/success/success_stage.h"
 
 /* a picture and the place where it is drawn */
 
@@ -39,13 +42,7 @@ public:
 extern void SuccessEquipList_UpdateDiscard(void *);
 extern void SuccessEquipList_DrawSelected(void *);
 extern void SuccessEquipList_RefreshOthers(void);
-extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
-extern s32 SurfBuilder_Build(s32, s32);
-extern void Picture_SetData(void *, s32);
 
-extern s32 SuccessStage_Get(void);
-extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern s32 lbl_1_data_50370[];
 extern s32 lbl_1_data_50394[];
 extern u8 lbl_1_data_50478[];
@@ -68,7 +65,6 @@ public:
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void *SurfBuilder_Create(s32);
 #pragma cplusplus on
 class Obj1E951 {
 public:
@@ -184,7 +180,7 @@ extern "C" int Input_IsAcceptPressed(int);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void SuccessWindow_SetHelpBox(s32, void *, void *, s32, s32, s32);
+extern "C" void SuccessWindow_SetHelpBox(void *, void *, void *, s32, s32, s32);
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -489,7 +485,7 @@ extern "C" void SuccessEquipList_DrawEntries(void *arg) {
     }
     for (slot = 2; slot < 3; slot++) {
         if (menu->used & (1 << slot)) {
-            Picture_SetData(menu->window[slot], SurfBuilder_Build((s32)menu->text[slot], 1));
+            Picture_SetData(menu->window[slot], (void *)((s32)SurfBuilder_Build((void *)menu->text[slot], 1)));
             menu->window[slot]->vf10(1);
         }
     }
@@ -521,7 +517,7 @@ extern "C" void SuccessEquipList_DrawSelected(void *arg) {
     SuccessEquipList_DrawDetails(menu, 1);
     for (i = 3; i < 4; i++) {
         if (menu->used & (1 << i)) {
-            Picture_SetData(menu->window[i], SurfBuilder_Build((s32)menu->text[i], 1));
+            Picture_SetData(menu->window[i], (void *)((s32)SurfBuilder_Build((void *)menu->text[i], 1)));
             menu->window[i]->vf10(1);
         }
     }
@@ -604,21 +600,20 @@ extern "C" void SuccessEquipList_DrawDetails(void *arg0, s32 page) {
 
 /* Draws one picture of the common set on a layer of the list of gear. */
 void SuccessEquipList_DrawFramePicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddGroupAt(*(s32 *)(arg0 + 0x70 + arg1 * 4), 0xEF5, lbl_1_data_50394[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x70 + arg1 * 4)), 0xEF5, lbl_1_data_50394[arg2], arg3, arg4);
     *(u16 *)(arg0 + 0x90) = *(u16 *)(arg0 + 0x90) | (1 << arg1);
 }
 
 /* Draws one picture of its own set on a layer of the list of gear. */
 void SuccessEquipList_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddGroupAt(*(s32 *)(arg0 + 0x70 + arg1 * 4), 0x10F1, lbl_1_data_50370[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x70 + arg1 * 4)), 0x10F1, lbl_1_data_50370[arg2], arg3, arg4);
     *(u16 *)(arg0 + 0x90) = *(u16 *)(arg0 + 0x90) | (1 << arg1);
 }
 
 /* Draws a number or a small sign on a layer of the list of gear. */
 void SuccessEquipList_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
     u16 *flags = (u16 *)(arg0 + 0x90);
-    SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + 0x70 + arg1 * 4), 0x10F1, lbl_1_data_503B8[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x70 + arg1 * 4)), 0x10F1, lbl_1_data_503B8[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 #pragma use_lmw_stmw on
@@ -725,21 +720,20 @@ extern "C" void SuccessEquipList_DrawCursor(u8 *arg0) {
     }
     *(void **)(arg0 + 0x38) = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(*(void **)(arg0 + 0x38), 0xEF5, lbl_1_data_50394[(s8)arg0[0x42]]);
-    Picture_SetData(*(void **)(arg0 + 0x3C), SurfBuilder_Build(*(s32 *)(arg0 + 0x38), 1));
+    Picture_SetData(*(void **)(arg0 + 0x3C), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x38)), 1)));
     Pane_SetPosXY(*(void **)(arg0 + 0x3C), (f32)((s8)arg0[0x40] * 0x2C + 0x27), 168.0f);
     (*(Obj1EBD04 **)(arg0 + 0x3C))->vf10(1);
 }
 
 #pragma cplusplus on
-extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
 /* Builds the hidden window that asks whether to discard. */
 extern "C" void SuccessEquipList_BuildDiscardWindow(u8 *arg0) {
     s32 mgr;
     *(void **)(arg0 + 0xD4) = Picture_AddEmpty(*(void **)(arg0 + 0x80));
     *(void **)(arg0 + 0xD0) = SurfBuilder_Create(0x40);
-    mgr = SuccessStage_Get();
+    mgr = (s32)SuccessStage_Get();
     if (mgr != 0) {
-        SuccessWindow_SetHelpBox(mgr, *(void **)(arg0 + 0xD4), *(void **)(arg0 + 0xD0), 0, 0xE, 5);
+        SuccessWindow_SetHelpBox((void *)mgr, *(void **)(arg0 + 0xD4), *(void **)(arg0 + 0xD0), 0, 0xE, 5);
     }
     (*(Obj1EBD04 **)(arg0 + 0xD4))->vf10(0);
     *(void **)(arg0 + 0xE0) = SuccessWindow_CreateText(*(void **)(arg0 + 0xD4), 0x1A, 0x1A, 0);
@@ -749,7 +743,7 @@ extern "C" void SuccessEquipList_BuildDiscardWindow(u8 *arg0) {
     *(void **)(arg0 + 0xD8) = SurfBuilder_Create(0x40);
     *(void **)(arg0 + 0xDC) = Picture_AddEmpty(*(void **)(arg0 + 0x80));
     SurfBuilder_AddFromFile(*(void **)(arg0 + 0xD8), 0xEF5, 0x4000C704);
-    Picture_SetData(*(void **)(arg0 + 0xDC), SurfBuilder_Build(*(s32 *)(arg0 + 0xD8), 1));
+    Picture_SetData(*(void **)(arg0 + 0xDC), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0xD8)), 1)));
     (*(Obj1EBD04 **)(arg0 + 0xDC))->vf10(0);
     arg0[0xE4] = 0;
 }

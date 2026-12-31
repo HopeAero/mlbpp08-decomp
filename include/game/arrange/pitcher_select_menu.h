@@ -26,6 +26,8 @@ void *SaveTeamMenu_New(void *);
 s32 SaveTeamMenu_Destroy(s32, s32);
 void SaveTeamMenu_Init(void *);
 void SaveTeamMenu_Release(void *);
+void Uniform_BuildEdited(void *);
+void PositionBoard_SetCount(void *, s32, s32);
 
 #ifdef __cplusplus
 }

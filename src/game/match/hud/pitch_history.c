@@ -15,6 +15,7 @@
 #include "game/roster/player_sheet.h"
 #include "game/save/save_block.h"
 #include "game/ui/number_text.h"
+#include "game/screen.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -82,7 +83,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern u8 *gMatch;
@@ -524,7 +524,7 @@ extern "C" void PitchHistory_Build(void *self_) {
 //END
     S9F604 *self = (S9F604 *)self_;
 
-    Screen_AttachNode(self->x40, self->x38);
+    Screen_AttachNode(self->x40, (void *)self->x38);
     ((V9F604 *)self->x40)->vf10(0);
     pos = Layout_GetPlace(0x78, 0x400DC800);
     x0 = pos[0];
@@ -535,7 +535,7 @@ extern "C" void PitchHistory_Build(void *self_) {
     dy = pos[1] - y0;
     for (i = 0; i < 9; i++) {
         u8 n;
-        Screen_AttachNode(&self->a[i], (s32)self->x40);
+        Screen_AttachNode(&self->a[i], (void *)self->x40);
         Pane_SetRoot(&self->a[i], 0);
         Picture_Load(&self->a[i], 0x78, 0x400DD2B8);
         Picture_SetAutoPos(&self->a[i], 0);
@@ -547,7 +547,7 @@ extern "C" void PitchHistory_Build(void *self_) {
     for (p = chartImages; *p != 0; p++) {
         SurfBuilder_AddGroup(self->xA30, 0x78, *p);
     }
-    Screen_AttachNode(self->xA40, (s32)self->x40);
+    Screen_AttachNode(self->xA40, (void *)self->x40);
     Pane_SetRoot(self->xA40, 0);
     Picture_SetData(self->xA40, SurfBuilder_Build(self->xA30, 1));
     self->xB40 = NumberText_Create(self->x40, 0, 0x10);
@@ -575,7 +575,7 @@ extern "C" void PitchHistory_Build(void *self_) {
         }
     }
     for (j = 0; j < 99; j++) {
-        Screen_AttachNode(&self->b[j], (s32)self->x40);
+        Screen_AttachNode(&self->b[j], (void *)self->x40);
         Pane_SetRoot(&self->b[j], 0);
         ((V9F604 *)&self->b[j])->vf10(0);
         self->x7060[j] = NumberText_Create(&self->b[j], 1, 0x10);
@@ -589,7 +589,7 @@ extern "C" void PitchHistory_Build(void *self_) {
     pos = Layout_GetPlace(0x78, 0x400DC7FC);
     self->x72E4 = pos[0];
     self->x72EC = pos[1];
-    Screen_AttachNode(self->x71F0, (s32)self->x40);
+    Screen_AttachNode(self->x71F0, (void *)self->x40);
     Pane_SetRoot(self->x71F0, 0);
     ((V9F604 *)self->x71F0)->vf10(0);
     for (k = 0; k < 2; k++) {

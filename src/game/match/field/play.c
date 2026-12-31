@@ -28,6 +28,9 @@
 #include "game/quick_play/mini_match.h"
 #include "game/roster/player_card.h"
 #include "game/stadium/collision_geometry.h"
+#include "engine/math/buttons.h"
+#include "game/match/field/runner.h"
+#include "game/match/walked_in_run_scene.h"
 /* Speed grade (0-15) of a man to one of the five classes used below. */
 static u8 s_speedClass[16] = { 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4 };
 /* Factor of the seconds a fielder needs, by speed grade. */
@@ -161,11 +164,8 @@ u8 Anim_MirrorDir(u8);
 extern f32 gBasePositions[][2];
 extern void Bases_ScoreRunner(u8);
 extern void Ball_StartPlay(s32);
-extern void Runner_InitBatterRun(void);
 extern void Defense_CalcMeetingPoints(void);
 extern void fn_1_23483C();
-extern void Runner_InitBatterOffPlate(void);
-extern void Runner_InitPracticeRunner(u8);
 /* Index of the first of the four records whose counter has run out, or -1. */
 #pragma push
 #pragma dont_inline off
@@ -205,8 +205,7 @@ extern void Play_ClearMemory(void);
 extern s32 Play_TrySkipHomeRun(void);
 extern void Hud_StartRunsCard(void);
 extern void Announcer_CallRunsCard(void *);
-extern u8 *Ballpark_GetStadium(void);
-extern void Bases_Update(void);
+extern void *Ballpark_GetStadium(void);
 extern void Play_UpdateCallText(void);
 #pragma cplusplus on
 struct Obj38DEEC {
@@ -1508,7 +1507,6 @@ void HomeRun_UpdatePlay(void) {
                                             : (s32)Math_GetDistance(0.0f, 0.0f, *(f32 *)(gField + 0x3210), *(f32 *)(gField + 0x3214)));
 }
 #pragma pop
-void Runner_InitBatterAtPlate(void);
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline on
@@ -1538,7 +1536,7 @@ void HomeRun_StartPlay(void) {
     Ball_StartPlay(0);
     Runner_InitBatterAtPlate();
     Umpire_InitForPlay();
-    PlayCamera_Start(Ballpark_GetStadium() + 0x40, gField[0x5C]);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, gField[0x5C]);
     for (i = 0; i < 7; i++) {
         gField[0x55E + i * 0x150] = 0;
     }
@@ -1553,7 +1551,7 @@ void HomeRun_UpdateFlight(void) {
     (*(u16 *)(gField + 2))++;
     Play_UpdateCallText();
     Ball_Update();
-    PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+    PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
     Defense_UpdateFielders();
     if ((s8)gField[9] != 0 && gField[0x31FE] != 0) {
         Play_StartOverFence();
@@ -1591,7 +1589,7 @@ void HomeRun_UpdateFoul(void) {
     (*(u16 *)(gField + 2))++;
     Play_UpdateCallText();
     Ball_Update();
-    PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+    PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
     if (--*(u16 *)(gField + 0x1E) == 0) {
         gMatch[0x2C] = 1;
         if (*(s8 *)(gField + 9) == 0 && gField[0x54] == 0) {
@@ -1618,7 +1616,7 @@ void HomeRun_StartOverFence(void) {
     Sound_PlayEffect(Engine_GetSound(), 0x20CE);
     (*(u16 *)(gField + 2))++;
     Ball_Update();
-    PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+    PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
     Defense_UpdateFielders();
     Bases_Update();
     Umpire_Update();
@@ -1640,7 +1638,7 @@ void HomeRun_StartOverFence(void) {
 void HomeRun_WaitOverFence(void) {
     (*(u16 *)(gField + 2))++;
     Ball_Update();
-    PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+    PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
     Defense_UpdateFielders();
     Bases_Update();
     Umpire_Update();
@@ -2761,9 +2759,9 @@ void Play_StartHit(void) {
         Play_StartOverFence();
         gField[0] = 3;
         gField[1] = 0;
-        PlayCamera_Start(Ballpark_GetStadium() + 0x40, 0xB);
+        PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, 0xB);
         Ballpark_SetHomeRunShow(gStadium, 1);
-        PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+        PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
     } else {
         Defense_InitFielders();
         Defense_PrepareForHit();
@@ -2775,7 +2773,7 @@ void Play_StartHit(void) {
         Hud_StartFielderName();
         Runner_InitBatterRun();
         Umpire_InitForPlay();
-        PlayCamera_Start(Ballpark_GetStadium() + 0x40, gField[0x5C]);
+        PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, gField[0x5C]);
         Bat_StartLoose();
         if (CommentaryTask_Get() != 0) {
             CommentaryTask_CallHit(CommentaryTask_Get());
@@ -2797,10 +2795,7 @@ void Play_StartHit(void) {
 void Play_StartSteal(void) {
     extern void Ball_StartPlay(s32);
     extern void Defense_GiveStealOrders(void);
-    extern void Runner_AwardNextBase(u8);
-    extern void Runner_InitBatterRun(void);
-    extern void Runner_InitBatterAtPlate(void);
-    extern u8 *Ballpark_GetStadium(void);
+    extern void *Ballpark_GetStadium(void);
     u32 i;
     *(s8 *)(gField + 0x56) = -1;
     Ball_StartPlay(0);
@@ -2812,18 +2807,18 @@ void Play_StartSteal(void) {
         *(u16 *)(gField + 0x1E) = 0x168;
         Runner_InitBatterRun();
         for (i = (u8)((s32)gField[0x230A] != 3 ? 0 : ((s32)gField[0x23B6] != 5 ? 1 : ((s8)gField[0x2462] != 7 ? 2 : 3))); i < 4; i--) {
-            Runner_AwardNextBase(i);
+            Runner_AwardNextBase((u8)i);
         }
     }
     Umpire_InitForPlay();
-    PlayCamera_Start(Ballpark_GetStadium() + 0x40, gField[0x5C]);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, gField[0x5C]);
     Hud_StartFielderName();
     gField[0x31FC] = 1;
     gCurrentFielder = gField + gField[0x31FC] * 0x150 + 0x2B0;
     gCurrentFielder[0xC] = 5;
     gCurrentFielder[0xD] = 0;
     Ball_GiveToFielder();
-    PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+    PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
     *(u16 *)(gField + 2) = 0x50;
     gField[0xA] = 1;
     gField[0x3202] = 1;
@@ -2838,8 +2833,7 @@ void Play_StartPickoff(void) {
     extern void Pitcher_PlayPickoffMotion(u8);
     extern void Ball_StartPlay(s32);
     extern void Defense_GivePickoffOrders(void);
-    extern void Runner_InitBatterAtPlate(void);
-    extern u8 *Ballpark_GetStadium(void);
+    extern void *Ballpark_GetStadium(void);
     extern u8 *gAtBat;
     s32 i;
     *(s8 *)(gField + 0x56) = -1;
@@ -2850,7 +2844,7 @@ void Play_StartPickoff(void) {
     Defense_GivePickoffOrders();
     Runner_InitBatterAtPlate();
     Umpire_InitForPlay();
-    PlayCamera_Start(Ballpark_GetStadium() + 0x40, gField[0x5C]);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, gField[0x5C]);
     Hud_StartFielderName();
     gField[0x31FC] = 0;
     gCurrentFielder = gField + gField[0x31FC] * 0x150 + 0x2B0;
@@ -2880,10 +2874,7 @@ void Play_StartPickoff(void) {
 /* Starts the play of a wild pitch. */
 void Play_StartWildPitch(void) {
     extern void Ball_StartPlay(s32);
-    extern void Runner_AwardNextBase(u8);
-    extern void Runner_InitBatterRun(void);
-    extern void Runner_InitBatterAtPlate(void);
-    extern u8 *Ballpark_GetStadium(void);
+    extern void *Ballpark_GetStadium(void);
     u32 i;
     *(s8 *)(gField + 0x56) = -1;
     Ball_LaunchFromBat(0);
@@ -2896,11 +2887,11 @@ void Play_StartWildPitch(void) {
         *(u16 *)(gField + 0x1E) = 0x168;
         Runner_InitBatterRun();
         for (i = (u8)((s32)gField[0x230A] != 3 ? 0 : ((s32)gField[0x23B6] != 5 ? 1 : ((s8)gField[0x2462] != 7 ? 2 : 3))); i < 4; i--) {
-            Runner_AwardNextBase(i);
+            Runner_AwardNextBase((u8)i);
         }
     }
     Umpire_InitForPlay();
-    PlayCamera_Start(Ballpark_GetStadium() + 0x40, gField[0x5C]);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, gField[0x5C]);
     Hud_StartFielderName();
     gField[0xA] = 1;
     gField[0x3202] = 1;
@@ -2920,7 +2911,7 @@ void Play_StartBunt(void) {
     Ball_StartPlay(0);
     Runner_InitBatterRun();
     Umpire_InitForPlay();
-    PlayCamera_Start(Ballpark_GetStadium() + 0x40, gField[0x5C]);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, gField[0x5C]);
     Bat_StartLoose();
     if (CommentaryTask_Get() != 0) {
         CommentaryTask_CallBunt(CommentaryTask_Get());
@@ -2939,7 +2930,7 @@ void Play_StartStrikeoutWildPitch(void) {
     Defense_GiveWildPitchOrders();
     Runner_InitBatterRun();
     Umpire_InitForPlay();
-    PlayCamera_Start(Ballpark_GetStadium() + 0x40, gField[0x5C]);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, gField[0x5C]);
     Hud_StartFielderName();
     gField[0x39] = gField[0x3204];
     gField[0xB0] = 1;
@@ -2947,8 +2938,6 @@ void Play_StartStrikeoutWildPitch(void) {
     *(u16 *)(gField + 6) = 1;
 }
 
-extern void Runner_InitBatterAtPlate(void);
-extern void Runner_AwardNextBase(u8);
 #pragma dont_inline on
 /* Starts the play when the catcher lets the ball go by. */
 void Play_StartPassedBall(void) {
@@ -2964,11 +2953,11 @@ void Play_StartPassedBall(void) {
         Runner_InitBatterRun();
         i = (u8)((s32)gField[0x230A] != 3 ? 0 : (s32)gField[0x23B6] != 5 ? 1 : *(s8 *)(gField + 0x2462) != 7 ? 2 : 3);
         for (; i < 4; i--) {
-            Runner_AwardNextBase(i);
+            Runner_AwardNextBase((u8)i);
         }
     }
     Umpire_InitForPlay();
-    PlayCamera_Start(Ballpark_GetStadium() + 0x40, gField[0x5C]);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, gField[0x5C]);
     Hud_StartFielderName();
     gField[0xA] = 1;
     gField[0x3202] = 1;
@@ -2988,7 +2977,7 @@ void Play_StartStrikeoutPassedBall(void) {
     Defense_GivePassedBallOrders();
     Runner_InitBatterRun();
     Umpire_InitForPlay();
-    PlayCamera_Start(Ballpark_GetStadium() + 0x40, gField[0x5C]);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, gField[0x5C]);
     Hud_StartFielderName();
     gField[0x39] = gField[0x3204];
     gField[0xB0] = 1;
@@ -3017,7 +3006,7 @@ void Practice_StartBaserunning(void) {
     ((s8 *)gField)[0x56] = -1;
     gField[0x5C] = 6;
     Runner_InitPracticeRunner(0);
-    PlayCamera_Start(Ballpark_GetStadium() + 0x40, 6);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, 6);
     *(u16 *)(gField + 2) = 0;
     gField[0xA] = 1;
     gField[0x3202] = 1;
@@ -3061,9 +3050,7 @@ void Play_RecordResult(void);
 void Play_StartOverFence(void);
 extern void Hud_HideRunnerMarkers(void);
 extern void Hud_HideWindPanel(void);
-extern void Play_RecordBatterBases(void);
-extern u32 Buttons_Get(void);
-extern u32 Buttons_GetPressed(u32, s32, s32);
+extern u32 Buttons_GetPressed(void *, s32, s32);
 extern u8 *gReplay;
 static inline void setStep3DA600(u8 s) {
     gField[0] = s;
@@ -3144,7 +3131,7 @@ void Play_UpdateLive(void) {
     Hud_UpdateFielderName();
     Hud_UpdateScorePanel();
     Ball_Update();
-    PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+    PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
     Defense_UpdateFielders();
     Bases_Update();
     Umpire_Update();
@@ -3181,7 +3168,7 @@ void Play_UpdateLive(void) {
     }
     if (Match_IsPracticeMode() && *(u16 *)(gGameState + 0x138) == 2) {
         gMatch[0x1C] = 0;
-        if (Buttons_GetPressed(Buttons_Get(), 0, 0) & 1) {
+        if (Buttons_GetPressed((void *)((u32)Buttons_Get()), 0, 0) & 1) {
             gMatch[0x2C] = 1;
         }
         if (gField[0x3200] || gField[8]) {
@@ -3439,7 +3426,7 @@ void Play_UpdateFoul(void) {
     Hud_UpdateFielderName();
     Hud_UpdateScorePanel();
     Ball_Update();
-    PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+    PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
     Defense_UpdateFielders();
     Bases_Update();
     Umpire_Update();
@@ -3458,7 +3445,6 @@ void Play_UpdateOverFence(void) {
     extern void (*gOverFenceSteps[])(void);
     gOverFenceSteps[gField[1]]();
 }
-void Bases_Update(void);
 void Play_UpdateCallText(void);
 #pragma dont_inline off
 #pragma auto_inline on
@@ -3477,7 +3463,7 @@ void Play_ShowOverFence(void) {
     s32 k;
     (*(u16 *)(gField + 2))++;
     Ball_Update();
-    PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+    PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
     Defense_UpdateFielders();
     Bases_Update();
     Umpire_Update();
@@ -3548,7 +3534,7 @@ void Play_ScoreGroundRuleDouble();
 void Play_WaitOverFence(void) {
     (*(u16 *)(gField + 2))++;
     Ball_Update();
-    PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+    PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
     Defense_UpdateFielders();
     Bases_Update();
     Umpire_Update();
@@ -3568,8 +3554,8 @@ void Play_WaitOverFence(void) {
             } else {
                 *(s32 *)(gMatch + 8) = 4;
             }
-            PlayCamera_Start(Ballpark_GetStadium() + 0x40, 11);
-            PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+            PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, 11);
+            PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
             Ballpark_SetCrowdLevel(gStadium, 0);
             Ballpark_SetFieldView(gStadium, 0);
             Ball_Hide();
@@ -3579,7 +3565,6 @@ void Play_WaitOverFence(void) {
     }
 }
 
-extern u8 *Input_GetPad(s32 idx);
 extern int QuickPlay_IsActive(void);
 extern void CommentaryTask_StopHomeRunCall(void *p);
 extern void Play_ScoreGroundRuleDouble();
@@ -3589,9 +3574,9 @@ extern void Play_ScoreHomeRun();
 s32 Play_TrySkipHomeRun(void) {
     s32 flag = 0;
 
-    if (((*(u32 *)(Input_GetPad(0) + 0x14) & 1) || (*(u32 *)(Input_GetPad(1) + 0x14) & 1)) && *(s8 *)(gField + 9) != 0) {
+    if (((*(u32 *)((u8 *)Input_GetPad(0) + 0x14) & 1) || (*(u32 *)((u8 *)Input_GetPad(1) + 0x14) & 1)) && *(s8 *)(gField + 9) != 0) {
         flag = 1;
-    } else if (Play_IsGameEndingHomeRun() != 0 && Ballpark_GetStadium() != 0 && PlayCamera_IsRunning(Ballpark_GetStadium() + 0x40) == 0) {
+    } else if (Play_IsGameEndingHomeRun() != 0 && (u8 *)Ballpark_GetStadium() != 0 && PlayCamera_IsRunning((u8 *)Ballpark_GetStadium() + 0x40) == 0) {
         flag = 1;
     }
     if (flag != 0) {
@@ -3636,7 +3621,7 @@ void Play_UpdateHomeRunTrot(void) {
     u8 *base;
     (*(u16 *)(gField + 2))++;
     Ball_Update();
-    PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+    PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
     Defense_UpdateFielders();
     Bases_Update();
     Umpire_Update();
@@ -3667,14 +3652,14 @@ void Play_FinishHomeRunTrot(void) {
     extern void Play_ScoreHomeRun(void);
     (*(u16 *)(gField + 2))++;
     Ball_Update();
-    PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+    PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
     Defense_UpdateFielders();
     Bases_Update();
     Umpire_Update();
     if (Play_TrySkipHomeRun() != 0) {
         return;
     }
-    if (Ballpark_GetStadium() != NULL && PlayCamera_IsRunning(Ballpark_GetStadium() + 0x40) != 0) {
+    if ((u8 *)Ballpark_GetStadium() != NULL && PlayCamera_IsRunning((u8 *)Ballpark_GetStadium() + 0x40) != 0) {
         return;
     }
     Ballpark_SetHomeRunShow(gStadium, 0);
@@ -3795,7 +3780,7 @@ void Injury_MarkAllPending(void) {
 void Play_UpdateLeaveField(void) {
     Play_UpdateCallText();
     Ball_Update();
-    PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+    PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
     Defense_UpdateFielders();
     Bases_Update();
     Umpire_Update();
@@ -3854,9 +3839,9 @@ void Practice_UpdateBaserunning(void) {
     }
     (*(u16 *)(gField + 2))++;
     Hud_UpdateRunnerName();
-    PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+    PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
     Bases_Update();
-    buttons = Buttons_GetPressed(Buttons_Get(), 0, 0);
+    buttons = Buttons_GetPressed((void *)((u32)Buttons_Get()), 0, 0);
     if (buttons & 1) {
         gMatch[0x2C] = 1;
     } else if (gMatch[0x22] == 0 && (buttons & 2)) {
@@ -3876,7 +3861,7 @@ void fn_1_3DC3C4(void) {
     Hud_UpdateFielderName();
     Hud_UpdateScorePanel();
     Ball_Update();
-    PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+    PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
     Defense_UpdateFielders();
     Bases_Update();
     Umpire_Update();
@@ -3893,7 +3878,7 @@ void fn_1_3DC3C4(void) {
 void Play_UpdateFinished(void) {
     *(u16 *)(gField + 2) += 1;
     Ball_Update();
-    PlayCamera_Update(Ballpark_GetStadium() + 0x40);
+    PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
     Defense_UpdateFielders();
     Bases_Update();
     Umpire_Update();

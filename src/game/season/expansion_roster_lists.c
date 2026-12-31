@@ -14,6 +14,8 @@
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/season/arrange_export_task.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/roster_work.h"
+#include "game/season/season_setup_and_calendar.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -131,7 +133,6 @@ typedef struct AbilityReview {
     s32 highRank;
 } AbilityReview;
 
-void* SeasonMessage_GetQueue(void);
 
 #define N_COLOR(n) (*(s32 *)((n) + 0x148))
 #define N_PAR(n) (*(u8 **)((n) + 0x14C))
@@ -695,7 +696,6 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 
 
 
-int Season_GetClubId();
 #pragma cplusplus on
 struct V661980 { virtual void v08(s32, s32); };
 class W661980 {
@@ -1705,14 +1705,12 @@ void SeasonExpansionRoster_PickPresetClubs(void) {
 
 u8 *Season_GetArrangeRecord(s32);
 int Season_IsTeamCountChanged(void);
-int Season_GetClubId(void *);
-void Roster_ReplanTeam(void *);
 int ExpansionPositionList_AddBlock(void *);
 void fn_1_6842E4(void *arg0) {
     u8 *a = Season_GetArrangeRecord(0x1e);
     u8 *b = Season_GetArrangeRecord(0x1f);
     if (Season_IsTeamCountChanged()) {
-        if (Season_GetClubId(Season_GetUserTeam()) == 0x41) {
+        if (Season_GetClubId((u32)Season_GetUserTeam()) == 0x41) {
             Roster_ReplanTeam(Season_GetUserTeam());
         }
     } else {
@@ -2213,7 +2211,8 @@ void Growth_CreateRecord(Obj685244 *self)
     }
 }
 
-int Growth_DestroyRecord(int arg0, int arg1) {
+int Growth_DestroyRecord(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);

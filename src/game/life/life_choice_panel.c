@@ -19,6 +19,7 @@
 #include "game/season/message_queue.h"
 #include "game/season/ui/talk_panel.h"
 #include "game/ui/talk_log.h"
+#include "game/life/life_menu.h"
 extern u8 lbl_1_bss_1D770;
 #pragma cplusplus on
 class VObj46065C {
@@ -56,12 +57,8 @@ extern void __destroy_arr(void *, void *, s32, s32);
 extern void TalkPanel_Create(void*);
 extern void *lbl_1_data_13AA38[];
 typedef struct Obj460878 { u8 pad[0x19C]; u8 sub; } Obj460878;
-extern void LifeChoiceListHolder_Init(void *, int);
-extern void *LifeChoiceListHolder_Destroy(void *, s32);
 extern u8 *TalkPanel_GetKind(void *);
 extern void *LifeChoiceList_New(void *, void *, void *);
-extern void LifeChoiceListHolder_Set(void *, void *);
-extern void *LifeChoiceListHolder_Get(void *);
 extern void *LifeChoicePanel_Create(void *, int, int);
 extern void InsertPanel_LoadFiles(void*, void*);
 
@@ -127,7 +124,6 @@ void *LifeGrowthPanel_New(void *arg0, int arg1, int arg2) {
     return p;
 }
 
-extern void LifeGrowthChart_SetPlayer(void *, void *, void *);
 void LifeAbilityExp_Copy(u16 *dst, u16 *src);
 #pragma dont_inline reset
 
@@ -237,25 +233,21 @@ s32 LifeMessageQueue_Destroy(s32 arg0, int arg1) {
 
 /* Queues a talk of the first file of MLB Life events. */
 s32 LifeMessageQueue_AddFirstPack(void *arg0, void *arg1, void *arg2) {
-    s32 MessageQueue_Add(void *, void *, s32, void *);
     return MessageQueue_Add(arg0, arg1, 0, arg2);
 }
 
 /* Queues a talk of the second file of MLB Life events. */
 s32 LifeMessageQueue_AddSecondPack(void *arg0, void *arg1, void *arg2) {
-    s32 MessageQueue_Add(void *, void *, s32, void *);
     return MessageQueue_Add(arg0, arg1, 1, arg2);
 }
 
 /* Queues a talk of the third file of MLB Life events. */
 s32 LifeMessageQueue_AddThirdPack(void *arg0, void *arg1, void *arg2) {
-    s32 MessageQueue_Add(void *, void *, s32, void *);
     return MessageQueue_Add(arg0, arg1, 2, arg2);
 }
 
 void *SeasonMessageList_GetFront(void *);
 s32 SeasonMessageList_IsEmpty(void *);
-s32 MessageQueue_Add(void *, void *, s32, void *);
 /* Queues a talk of the fourth file of MLB Life events. */
 s32 LifeMessageQueue_AddFourthPack(void *arg0, void *arg1, void *arg2) {
     return MessageQueue_Add(arg0, arg1, 3, arg2);
@@ -432,7 +424,7 @@ s32 LifeMessage_Destroy(s32 arg0, int arg1) {
 void *LifeChoicePanel_Create(void *arg0, int arg1, int arg2) {
     TalkPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13AA38);
-    LifeChoiceListHolder_Init((u8 *)arg0 + 0x19C, 0);
+    LifeChoiceListHolder_Init((s32 *)((u8 *)arg0 + 0x19C), 0);
     return arg0;
 }
 
@@ -476,9 +468,9 @@ extern s32 LifeChoiceList_UpdateScroll(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
-extern void LifeChoiceList_MoveUp(void *);
-extern void LifeChoiceList_MoveDown(void *);
-extern void LifeChoiceList_Accept(void *);
+extern void LifeChoiceList_MoveUp(u8 *);
+extern void LifeChoiceList_MoveDown(u8 *);
+extern void LifeChoiceList_Accept(u8 *);
 #pragma cplusplus on
 class Obj460934 {
 public:
@@ -500,11 +492,11 @@ extern "C" void LifeChoicePanel_UpdateOpen(u8 *arg0) {
         return;
     }
     if (Input_IsUpPressed(0) != 0) {
-        LifeChoiceList_MoveUp(LifeChoiceListHolder_Get(arg0 + 0x19C));
+        LifeChoiceList_MoveUp((u8 *)LifeChoiceListHolder_Get(arg0 + 0x19C));
     } else if (Input_IsDownPressed(0) != 0) {
-        LifeChoiceList_MoveDown(LifeChoiceListHolder_Get(arg0 + 0x19C));
+        LifeChoiceList_MoveDown((u8 *)LifeChoiceListHolder_Get(arg0 + 0x19C));
     } else if (Input_IsAcceptPressed(0) != 0) {
-        LifeChoiceList_Accept(LifeChoiceListHolder_Get(arg0 + 0x19C));
+        LifeChoiceList_Accept((u8 *)LifeChoiceListHolder_Get(arg0 + 0x19C));
         ((Obj460934 *)arg0)->vf60();
         InsertPanel_SetStepDone(arg0, 1);
     }

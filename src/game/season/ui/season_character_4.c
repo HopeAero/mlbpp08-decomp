@@ -97,7 +97,7 @@ extern s32 lbl_1_data_1461E8[3];
 extern void Pane_Draw(void *);
 #pragma pack(push, 2)
 #pragma pack(pop)
-extern void *Player_GetTeam(s32);
+extern void *Player_GetTeam(void *);
 extern s32 Roster_CountPlayers(void *);
 extern void *Roster_GetSlot(void *, s32);
 extern u8 Roster_GetSlotPitcherRole(void *);
@@ -1267,7 +1267,7 @@ extern "C" s32 TeamRoles_CheckEntry(void *arg0, Ent53E60C *arg1) {
         if (arg1 != 0 && arg1->id == 0) {
             return 2;
         }
-        s32 v = (s32)Player_GetTeam(arg1->id);
+        s32 v = (s32)Player_GetTeam((void *)arg1->id);
         if (v != *(s32 *)((u8 *)arg0 + 0x1AE4)) {
             return 3;
         }

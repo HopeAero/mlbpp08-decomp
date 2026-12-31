@@ -25,6 +25,7 @@
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
 #include "game/roster/player_table.h"
+#include "game/life/life_trait_panel.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -1334,7 +1335,6 @@ extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" void SeasonPracticeGaugeHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6BB9A8;
 extern "C" void NodeHolder_Set(void *, void *);
-extern "C" void PlayerPlate_SetBack(void *, s32);
 extern "C" void PictureHolder_Set(void *, void *);
 extern "C" void CursorFrameHolder_Set(void *, void *);
 extern s32 lbl_1_data_161BA0;
@@ -1402,9 +1402,8 @@ extern "C" void SeasonPracticePlayerRow_SetNumberVisible(u8 *arg0, void *arg1) {
     PlayerPlate_SetNumberVisible(PlayerPlateHolder_Access(arg0 + 0xF0), arg1);
 }
 
-extern "C" void PlayerPlate_SetNumber(void *, void *);
 extern "C" void SeasonPracticePlayerRow_SetNumber(u8 *arg0, void *arg1) {
-    PlayerPlate_SetNumber(PlayerPlateHolder_Access(arg0 + 0xF0), arg1);
+    PlayerPlate_SetNumber(PlayerPlateHolder_Access(arg0 + 0xF0), (s32)arg1);
 }
 
 extern "C" void SeasonPracticePlayerRow_SetPicked(u8 *arg0, s32 arg1) {

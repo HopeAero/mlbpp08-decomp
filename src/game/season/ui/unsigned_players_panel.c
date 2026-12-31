@@ -206,7 +206,7 @@ extern void *MessageQueue_GetDetails();
 extern void *WindowHolder_Access(void *);
 extern void *SeasonMessageExtraList_GetAt(void *, int);
 extern void *PlayerRowHolder_Get(void *);
-extern void PlayerNameCard_ShowPlayer(void *, int);
+extern void PlayerNameCard_ShowPlayer(void *, void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void UnsignedPlayersPanel_ShowPage(Unk5E61F4 *arg0) {
@@ -223,7 +223,7 @@ extern "C" void UnsignedPlayersPanel_ShowPage(Unk5E61F4 *arg0) {
         void *t;
         ((Unk38EC88Cls *)WindowHolder_Access(&arg0->a[i]))->vf10(1);
         t = SeasonMessageExtraList_GetAt(q, idx);
-        PlayerNameCard_ShowPlayer(PlayerRowHolder_Get(&arg0->b[i]), *(u16 *)((char *)t + 0x1E));
+        PlayerNameCard_ShowPlayer(PlayerRowHolder_Get(&arg0->b[i]), (void *)(*(u16 *)((char *)t + 0x1E)));
     }
     for (; i < 15; i++) {
         ((Unk38EC88Cls *)WindowHolder_Access(&arg0->a[i]))->vf10(0);

@@ -51,7 +51,7 @@ struct V5EE6E4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 
 struct V5EE9B4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); };
 #pragma cplusplus reset
-extern f32 TimedValue_GetProgress(void *);
+extern f32 TimedValue_GetProgress(u8 *);
 extern void *lbl_1_data_153980[16];
 extern f32 lbl_1_data_153978[];
 extern const s32 gSeasonPictureTitles[];
@@ -186,10 +186,10 @@ extern "C" int SeasonPictureTitle_UpdateOpen(u8 *arg0) {
     ((void (*)(void *, f32))Pane_SetScaleY)(p, ((f32 (*)(void *))TimedValue_GetCurrentValue)(*(void **)(arg0 + 0xE0)));
     if (arg0[0xE4] != 0) {
         p = *(void **)(arg0 + 0xDC);
-        Node_SetAlphaTree(p, 1.0f - TimedValue_GetProgress(*(void **)(arg0 + 0xE0)));
+        Node_SetAlphaTree(p, 1.0f - TimedValue_GetProgress((u8 *)(*(void **)(arg0 + 0xE0))));
     } else {
         p = *(void **)(arg0 + 0xDC);
-        Node_SetAlphaTree(p, TimedValue_GetProgress(*(void **)(arg0 + 0xE0)));
+        Node_SetAlphaTree(p, TimedValue_GetProgress((u8 *)(*(void **)(arg0 + 0xE0))));
     }
     return ((V5EE6E4 *)*(void **)(arg0 + 0xE0))->vf14();
 }

@@ -18,6 +18,7 @@ void FadeScreen_StartUncover(void *);
 void FadeScreen_StartCover(void *);
 u8 FadeScreen_IsRunning(void *);
 void FadeScreen_SetColor(void *, void *);
+void FadeScreen_SetFrames(void *, void *);
 
 #ifdef __cplusplus
 }

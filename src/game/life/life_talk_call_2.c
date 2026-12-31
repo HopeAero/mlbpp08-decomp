@@ -23,6 +23,12 @@
 #include "game/ui/label_and_slides.h"
 #include "game/season/season_dates.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/life/life_player.h"
+#include "game/life/life_school_panel.h"
+#include "game/life/life_shop_menu.h"
+#include "game/season/message_queue.h"
+#include "game/season/roster_plan.h"
+#include "game/season/season_setup_and_calendar.h"
 
 #pragma cplusplus on
 struct LifeMsg4599DC {
@@ -50,9 +56,6 @@ public:
 };
 #pragma cplusplus reset
 extern void fn_1_5E7784(void *);
-extern void *SeasonMessage_GetQueue(void);
-extern u8 *MessageQueue_GetDetails(void *);
-extern u16 *LifeText_FormatDollars(u32);
 extern __declspec(section ".data") u32 gLifeTalkCallContact;
 void *LifeItemList_Init(void *);
 void LifeTalkOtherCall_SetNumber(void *, s32);
@@ -60,7 +63,6 @@ void LifeTalkGirlCall_SetNumber(void *, s32);
 extern void *lbl_1_data_13A810[];
 void *LifeTalk_GetOutcome(void);
 void Life_AddEnergy(s32);
-s32 Life_IsPitcher(void);
 
 typedef struct Unk8003E330 {
  void* unk0;
@@ -149,32 +151,23 @@ const u16 lbl_1_rodata_2B298[0x18] = {
     0x00D1, 0x00D2, 0x00D3, 0x00D4, 0xFFFF, 0x0000, 0x0000, 0x0000,
 };
 extern s32 Season_GetToday(void);
-extern int Life_HasItem(int, int, int);
 extern void fn_1_4A39CC(u32);
 extern void Life_SetFiancee(s32);
-extern s32 Life_RemoveItem(s32);
-extern u16 *LifeText_GetName(s32, s32);
 extern void Life_StartDating(s32);
 extern u32 *LifePerson_GetBirthDate(s32);
-extern void *Season_GetCalendar(void);
 extern s32 Season_GetMonth(void *);
 extern u32 fn_1_4A3AC0(void);
 extern void fn_1_4A3AD4(s32);
 extern s32 Life_IsBabyExpected(void);
 extern u32 Life_GetBabyDueDay(void);
-extern s32 Life_GetPlayerTeam(void);
-extern s32 Schedule_FindTeamGame(s32, s32);
-extern s32 Schedule_HasTeamGame(s32, s32);
-extern s32 Schedule_IsNightGame(s32);
-extern s32 Life_IsPlayerInMajors(void);
+extern s32 Schedule_HasTeamGame(void *, s32);
+extern s32 Schedule_IsNightGame(void *);
 extern u16 Life_GetPlayerId(void);
-extern s32 Player_GetAbsence(u16);
 extern void fn_1_4A3AA8(s32);
 extern void Life_SetMatchGuest(s32);
 extern void Life_AddFatigue(s8);
-extern u32 Life_GetMonthExpenses(void);
+extern void *Life_GetMonthExpenses(void);
 extern u32 Life_GetMonthIncome(void);
-extern u32 Life_CalcLivingCosts(void);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 /* Does what the lines of a talk with a girl or his wife ask: propose, ask her out, cook, massage, money. */
@@ -257,7 +250,7 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
             LifeContact_AddTrust(p, 8);
             msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DD, 1);
-            str = LifeText_GetName(2, id - 6);
+            str = (u16 *)LifeText_GetName(2, id - 6);
             for (i = 0; i < 40; i++) {
                 msg->text[i] = str[i];
                 if (str[i] == 0xFFFF) break;
@@ -268,7 +261,7 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
             LifeContact_AddTrust(p, 8);
             msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DD, 1);
-            str = LifeText_GetName(2, id - 6);
+            str = (u16 *)LifeText_GetName(2, id - 6);
             for (i = 0; i < 40; i++) {
                 msg->text[i] = str[i];
                 if (str[i] == 0xFFFF) break;
@@ -279,7 +272,7 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
             LifeContact_AddTrust(p, 8);
             msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DD, 1);
-            str = LifeText_GetName(2, id - 6);
+            str = (u16 *)LifeText_GetName(2, id - 6);
             for (i = 0; i < 40; i++) {
                 msg->text[i] = str[i];
                 if (str[i] == 0xFFFF) break;
@@ -294,7 +287,7 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
                 ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
                 LifeContact_AddTrust(p, 8);
                 msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DD, 1);
-                str = LifeText_GetName(2, id - 6);
+                str = (u16 *)LifeText_GetName(2, id - 6);
                 for (i = 0; i < 40; i++) {
                     msg->text[i] = str[i];
                     if (str[i] == 0xFFFF) break;
@@ -314,7 +307,7 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
                 ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
                 LifeContact_AddTrust(p, 5);
                 msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DD, 1);
-                str = LifeText_GetName(2, id - 6);
+                str = (u16 *)LifeText_GetName(2, id - 6);
                 for (i = 0; i < 40; i++) {
                     msg->text[i] = str[i];
                     if (str[i] == 0xFFFF) break;
@@ -325,7 +318,7 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
                 break;
             case 2:
                 msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
-                str = LifeText_GetName(2, id - 6);
+                str = (u16 *)LifeText_GetName(2, id - 6);
                 for (i = 0; i < 40; i++) {
                     msg->text[i] = str[i];
                     if (str[i] == 0xFFFF) break;
@@ -370,10 +363,10 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
                 ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
                 a = Season_GetToday();
                 b = Life_GetPlayerTeam();
-                c = Schedule_FindTeamGame(a, b);
-                d = Schedule_HasTeamGame(a, b);
-                if (!LifeSeason_GetDayPart() && d && !Season_IsTiebreakerTime(Season_GetCalendar()) && Schedule_IsNightGame(c) == 1 &&
-                    Life_IsPlayerInMajors() && Player_GetAbsence(Life_GetPlayerId()) != 1) {
+                c = (s32)Schedule_FindTeamGame((void *)a, b);
+                d = Schedule_HasTeamGame((void *)a, b);
+                if (!LifeSeason_GetDayPart() && d && !Season_IsTiebreakerTime(Season_GetCalendar()) && Schedule_IsNightGame((void *)c) == 1 &&
+                    Life_IsPlayerInMajors() && Player_GetAbsence((void *)Life_GetPlayerId()) != 1) {
                     if (Life_IsPitcher()) {
                         if (Life_HasNextStart()) {
                             if (!Life_GetDaysToStart(1)) {
@@ -448,18 +441,18 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x43) {
         s32 c0[7] = {0x1E2, 0x1E4, 0x1E6, 0x1E8, 0x1EA, 0x1EC, 0x1EE};
         s32 c1[7] = {0x1E1, 0x1E3, 0x1E5, 0x1E7, 0x1E9, 0x1EB, 0x1ED};
-        u32 d1 = Life_GetMonthExpenses() - Life_CalcLivingCosts();
+        u32 d1 = (u32)Life_GetMonthExpenses() - Life_CalcLivingCosts();
         u32 d2 = Life_GetMonthIncome() - Life_CalcLivingCosts();
         if (d1 < d2) {
             msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(c0[sub], 1);
             msg->value = d2 * 100;
-            str = LifeText_FormatDollars(msg->value);
+            str = (u16 *)LifeText_FormatDollars((u32)msg->value);
             for (i = 0; i < 40; i++) {
                 msg->text[i] = str[i];
                 if (str[i] == 0xFFFF) break;
             }
             msg->value2 = d1 * 100;
-            LifeText_FormatDollars(msg->value2);
+            LifeText_FormatDollars((u32)msg->value2);
             for (i = 0; i < 40; i++) {
                 msg->text2[i] = str[i];
                 if (str[i] == 0xFFFF) break;
@@ -467,13 +460,13 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
         } else {
             msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(c1[sub], 1);
             msg->value = d2 * 100;
-            str = LifeText_FormatDollars(msg->value);
+            str = (u16 *)LifeText_FormatDollars((u32)msg->value);
             for (i = 0; i < 40; i++) {
                 msg->text[i] = str[i];
                 if (str[i] == 0xFFFF) break;
             }
             msg->value2 = d1 * 100;
-            LifeText_FormatDollars(msg->value2);
+            LifeText_FormatDollars((u32)msg->value2);
             for (i = 0; i < 40; i++) {
                 msg->text2[i] = str[i];
                 if (str[i] == 0xFFFF) break;
@@ -576,18 +569,13 @@ void LifeTalkOtherCall_SetNumber(void *arg0, s32 arg1) {
 }
 
 void *LifeItemList_Create(void *);
-void *Life_IsAtHome(void);
-void LifeRest_ListItems(void *, void *);
 void *LifeItemList_Destroy(void *, s32);
 void Life_SetPledgeKind(s32);
-s32 Life_CalcPledgeAmount(s32);
 void Life_SetPledgeAmount(u16);
 void Life_AddMoney(s32);
 void Life_AddDonation(s32);
 void fn_1_4A39F8(s32);
-void *SeasonMessage_GetQueue(void);
 void fn_1_4A3D7C(u32);
-void *Life_GetPlayerRecord(void);
 void *IdList_Create(void *);
 int List_AddPlayerId(void *, u16 *);
 s32 fn_1_873A4(void *);
@@ -608,7 +596,7 @@ extern "C" void LifeTalkCall_RunOthers(void *arg0) {
     if (*(s32 *)((u8 *)arg0 + 0x38) == 9) {
         u8 obj1[0x120];
         LifeItemList_Create(obj1);
-        LifeRest_ListItems(obj1, Life_IsAtHome());
+        LifeRest_ListItems(obj1, (void *)Life_IsAtHome());
         LifeRest_Apply(obj1);
         LifeItemList_Destroy(obj1, -1);
     }
@@ -658,7 +646,7 @@ extern "C" void LifeTalkCall_RunOthers(void *arg0) {
         fn_1_4A39F8(1);
     }
     if (*(s32 *)((u8 *)arg0 + 0x38) >= 0x32 && *(s32 *)((u8 *)arg0 + 0x38) <= 0x35) {
-        Life_AddMoney(-((s32 *)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x18))[*(s32 *)((u8 *)arg0 + 0x38) - 0x32] / 100);
+        Life_AddMoney(-((s32 *)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x18))[*(s32 *)((u8 *)arg0 + 0x38) - 0x32] / 100);
     }
     if (*(s32 *)((u8 *)arg0 + 0x38) == 0x3D) {
         fn_1_4A3D7C(1);
@@ -886,7 +874,6 @@ public:
     virtual void vf08();
     virtual void vf0C(int, int);
 };
-extern "C" void *SeasonMessage_GetQueue(void);
 /* Brings in the picture of the computer after a talk. */
 extern "C" void LifeTalkComputerCall_Run(void *arg0) {
     fn_1_5E7784(arg0);

@@ -22,6 +22,12 @@
 #include "game/roster/player_sheet.h"
 #include "game/season/injuries_and_player_worth.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/arrange_team.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/screen.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 struct V1A3AC {
@@ -36,7 +42,7 @@ struct V1A3AC {
 #pragma cplusplus reset
 void RoleMenu_DrawCursor(void *);
 void PlayerCard_SetPlayer(void *, void *);
-void PlayerCard_SetInjury(void *, s32);
+void PlayerCard_SetInjury(void *, void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 #pragma cplusplus on
 class Obj2 {
@@ -64,7 +70,6 @@ struct MarkList198B0 {
 };
 extern "C" s32 Traits_HasDefensiveLiability(void *);
 #pragma cplusplus reset
-void ScrollBar_SetPosition(s32, s32, s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsDataPressed(void *);
 s32 Match_IsLifeMode(void);
@@ -136,14 +141,9 @@ s32 Scene_GetCurrent(void *);
 void Scene_SaveCursor(void *, s32, s32);
 void Screen_AddHelpButton(void *, s32, s32);
 void RoleMenu_BuildParts(void *);
-s32 Arrange_GetHelpText(s32);
-void HelpBox_SetText(void *, s32);
+void HelpBox_SetText(void *, void *);
 typedef struct Rod4B4 { s32 v[3]; } Rod4B4;
-u8 *Arrange_GetEditedSlot(void);
-void Screen_AttachNode(void *, s32);
 
-void *CursorFrame_New(s32, s32);
-s32 Screen_CreatePanel(s32, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 
 #pragma cplusplus on
@@ -960,28 +960,28 @@ extern "C" void FielderRoleMenu_BuildParts(SearchScreen18CB8 *self) {
     s32 i, j;
     f32 left, top, stepX, stepY, nameLeft, nameTop, nameStep;
 
-    Pane_SetRoot(self->emblem = (Sprite18CB8 *)Screen_CreatePanel(Screen_GetLayer(self, 3), 0), 0);
+    Pane_SetRoot(self->emblem = (Sprite18CB8 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0), 0);
     self->emblem->setSize(144.0f, 144.0f);
     pos = Layout_GetPlace(0x9D4, emblemPlace);
     Pane_SetPosXY(self->emblem, pos[0], pos[1]);
-    Screen_AttachNode(&self->title, Screen_GetLayer(self, 3));
+    Screen_AttachNode(&self->title, (void *)Screen_GetLayer(self, 3));
     Pane_SetRoot(&self->title, 0);
     Picture_Load(&self->title, 0x9D4, titlePicture);
 
-    Pane_SetRoot(self->sortPanel = (Sprite18CB8 *)Screen_CreatePanel(Screen_GetLayer(self, 5), 0), 0);
+    Pane_SetRoot(self->sortPanel = (Sprite18CB8 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 0), 0);
     self->sortPanel->setSize(161.0f, 64.0f);
     pos = Layout_GetPlace(0x9D4, 0x40000384);
     Pane_SetPosXY(self->sortPanel, pos[0], pos[1]);
     Pane_SetRoot(self->sort = Button_Create(self, (void *)Screen_GetLayer(self, 5)), 0);
     Button_SetPicture(self->sort, 0x9D4, sortPicture);
-    CursorFrame_SetSize(self->cursors[0] = (Sprite18CB8 *)CursorFrame_New(Screen_GetLayer(self, 5), 0), 65.0f, 45.0f);
+    CursorFrame_SetSize(self->cursors[0] = (Sprite18CB8 *)CursorFrame_New((void *)Screen_GetLayer(self, 5), 0), 65.0f, 45.0f);
     Pane_SetRoot(self->cursors[0], 0);
     self->cursors[0]->setVisible(0);
     self->cursorX[0] = 29.0f;
     self->cursorY[0] = 15.0f;
     self->cursorStepX[0] = 70.0f;
     self->cursorStepY[0] = 0.0f;
-    Screen_AttachNode(&self->sortText, Screen_GetLayer(self, 5));
+    Screen_AttachNode(&self->sortText, (void *)Screen_GetLayer(self, 5));
     Pane_SetRoot(&self->sortText, 0);
     Picture_Load(&self->sortText, 0x9D4, 0x40005510);
     ((Sprite18CB8 *)&self->sortText)->setVisible(0);
@@ -989,16 +989,16 @@ extern "C" void FielderRoleMenu_BuildParts(SearchScreen18CB8 *self) {
     pos = Layout_GetPlace(0x9D4, 0x4005E520);
     Pane_SetRoot(self->team = Button_Create(self, (void *)Screen_GetLayer(self, 8)), 0);
     Button_SetPicture(self->team, 0x9D4, 0x40004454);
-    Screen_AttachNode(&self->teamText, Screen_GetLayer(self, 8));
+    Screen_AttachNode(&self->teamText, (void *)Screen_GetLayer(self, 8));
     Pane_SetRoot(&self->teamText, 0);
     Picture_Load(&self->teamText, 0x9D4, teamPicture);
-    Screen_AttachNode(&self->help, Screen_GetLayer(self, 8));
+    Screen_AttachNode(&self->help, (void *)Screen_GetLayer(self, 8));
     Pane_SetRoot(&self->help, 0);
     Picture_Load(&self->help, 0x9D4, helpPictures[0]);
     Pane_SetPosXY(&self->help, pos[0], pos[1]);
     Picture_SetAutoPos(&self->help, 0);
 
-    Pane_SetRoot(self->panel = (Sprite18CB8 *)Screen_CreatePanel(Screen_GetLayer(self, 2), 0), 0);
+    Pane_SetRoot(self->panel = (Sprite18CB8 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 2), 0), 0);
     self->panel->setSize(320.0f, 410.0f);
     pos = Layout_GetPlace(0x9D4, 0x4000038C);
     Pane_SetPosXY(self->panel, pos[0], pos[1]);
@@ -1014,7 +1014,7 @@ extern "C" void FielderRoleMenu_BuildParts(SearchScreen18CB8 *self) {
     nameTop = pos[1];
     pos = Layout_GetPlace(0x9D4, 0x400003CC);
     nameStep = pos[1] - nameTop;
-    Screen_AttachNode(self->window, Screen_GetLayer(self, 2));
+    Screen_AttachNode(self->window, (void *)Screen_GetLayer(self, 2));
     Pane_SetRoot(self->window, 0);
     Pane_SetClipping(self->window, 1);
     Pane_SetRectTransformed(self->window, 1);
@@ -1022,14 +1022,14 @@ extern "C" void FielderRoleMenu_BuildParts(SearchScreen18CB8 *self) {
         f32 clip[4];
         Pane_SetTreeRect(self->window, ((void *(*)(void *, f32, f32, f32, f32))Math_SetRect)(clip, nameLeft, nameTop, left + 4.0f * stepX, top + 12.0f * stepY));
     }
-    Screen_AttachNode(self->rows, (s32)self->window);
+    Screen_AttachNode(self->rows, (void *)self->window);
     Pane_SetRoot(self->rows, 0);
 
     self->headerCanvas = SurfBuilder_Create(0x40);
     for (i = 0; i < 4; i++) {
         SurfBuilder_AddFromFile(self->headerCanvas, 0x9D4, headerPictures[i]);
     }
-    Screen_AttachNode(&self->header, Screen_GetLayer(self, 2));
+    Screen_AttachNode(&self->header, (void *)Screen_GetLayer(self, 2));
     Pane_SetRoot(&self->header, 0);
     Picture_SetData(&self->header, SurfBuilder_Build(self->headerCanvas, 1));
     self->rowCanvas = SurfBuilder_Create(0x40);
@@ -1043,14 +1043,14 @@ extern "C" void FielderRoleMenu_BuildParts(SearchScreen18CB8 *self) {
         Pane_SetRoot(self->names[i] = (Sprite18CB8 *)PlayerPlate_New(self->rows, 1), 0);
         self->names[i]->setPlayer(self->players[i]);
         Pane_SetPosXY(self->names[i], nameLeft, nameTop + nameStep * (f32)i);
-        Screen_AttachNode(&self->lines[i], (s32)self->rows);
+        Screen_AttachNode(&self->lines[i], (void *)self->rows);
         Pane_SetRoot(&self->lines[i], 0);
         Picture_SetData(&self->lines[i], line);
         Pane_SetPosXY(&self->lines[i], left, top + stepY * (f32)i);
     }
     for (i = 0; i < self->count; i++) {
         for (j = 0; j < 4; j++) {
-            Screen_AttachNode(&self->marks[i].cells[j], (s32)self->rows);
+            Screen_AttachNode(&self->marks[i].cells[j], (void *)self->rows);
             Pane_SetRoot(&self->marks[i].cells[j], 0);
             Picture_Load(&self->marks[i].cells[j], 0x9D4, markPictures[j]);
             Pane_SetPosXY(&self->marks[i].cells[j], left + stepX * (f32)j, top + stepY * (f32)i);
@@ -1058,7 +1058,7 @@ extern "C" void FielderRoleMenu_BuildParts(SearchScreen18CB8 *self) {
     }
     self->refresh();
 
-    CursorFrame_SetSize(self->cursors[1] = (Sprite18CB8 *)CursorFrame_New(Screen_GetLayer(self, 3), 0), 48.0f, 28.0f);
+    CursorFrame_SetSize(self->cursors[1] = (Sprite18CB8 *)CursorFrame_New((void *)Screen_GetLayer(self, 3), 0), 48.0f, 28.0f);
     Pane_SetRoot(self->cursors[1], 0);
     self->cursors[1]->setVisible(0);
     self->cursorX[1] = left;
@@ -1198,10 +1198,10 @@ class V19B2C { public: virtual void v08(); virtual void v0C(); virtual void v10(
 typedef struct W19B2C { u8 b[0x6c]; } W19B2C;
 typedef struct S19B2C { u8 p0[0x2938]; s32 sel; V19B2C *obj[2]; W19B2C w[2]; u8 p1[0x2a1c - 0x2a1c]; f32 x0[2]; f32 y0[2]; f32 dx[2]; f32 dy[2]; } S19B2C;
 extern "C" {
-s32 ListCursor_GetVisibleRows(void *); s32 ListCursor_GetFirstRow(void *); void ScrollBar_SetPosition(s32, s32, s32); 
+s32 ListCursor_GetVisibleRows(void *); s32 ListCursor_GetFirstRow(void *);  
 void PlayerCard_SetPlayer(void *, void *);  void PlayerCard_SetInputLocked(void *, bool); int Match_IsLeagueMode(void); int Match_IsSeasonMode(void);
-s32 Match_IsLifeMode(void);  int Contract_GetYearsWithTeam(u16);  void PlayerCard_SetFilled(void *, int);
- void PlayerSheet_ShowPlayer(void *, void *);  void PlayerCard_SetInjury(void *, s32); void PlayerSheet_SetInjury(void *, u8);
+s32 Match_IsLifeMode(void);  s32 Contract_GetYearsWithTeam(void *);  void PlayerCard_SetFilled(void *, int);
+ void PlayerSheet_ShowPlayer(void *, void *);  void PlayerCard_SetInjury(void *, void *); void PlayerSheet_SetInjury(void *, u8);
 }
 #pragma fp_contract off
 /* Puts the cursor in its place and shows the player it is on. */
@@ -1221,7 +1221,7 @@ extern "C" void FielderRoleMenu_DrawCursor(u8 *self) {
     }
     if (ListCursor_GetCount(self + 0x29b0) > 0x30) {
         
-        ScrollBar_SetPosition(*(s32 *)(self + 0x3030), ListCursor_GetFirstRow(self + 0x29b0) + ListCursor_GetVisibleRows(self + 0x29b0) - 1, 0);
+        ScrollBar_SetPosition((void *)(*(s32 *)(self + 0x3030)), ListCursor_GetFirstRow(self + 0x29b0) + ListCursor_GetVisibleRows(self + 0x29b0) - 1, 0);
     }
     if (s->sel == 1) {
         s32 n = ListCursor_GetRow(self + 0x29b0);
@@ -1234,7 +1234,7 @@ extern "C" void FielderRoleMenu_DrawCursor(u8 *self) {
             if (Player_GetConditionData(((u16 *)(self + 0x3314))[n])) extra = ((int (*)(void))Condition_GetInjury)();
         }
         if (Match_IsSeasonMode()) {
-            int m = Contract_GetYearsWithTeam(((u16 *)(self + 0x3314))[n]);
+            int m = Contract_GetYearsWithTeam((void *)(((u16 *)(self + 0x3314))[n]));
             SeasonPlayerCard_SetPlayer(*(void **)(self + 0x30c4), ((void **)(self + 0x31d4))[n]);
             PlayerCard_SetFilled(*(void **)(self + 0x30c4), 1);
             PlayerCard_SetVisible(*(void **)(self + 0x30c4), 1);
@@ -1245,7 +1245,7 @@ extern "C" void FielderRoleMenu_DrawCursor(u8 *self) {
             PlayerCard_SetVisible(*(void **)(self + 0x30c4), 1);
             PlayerSheet_ShowPlayer(fn_1_E4E08(self), ((void **)(self + 0x31d4))[n]);
         }
-        PlayerCard_SetInjury(*(void **)(self + 0x30c4), (u8)extra);
+        PlayerCard_SetInjury(*(void **)(self + 0x30c4), (void *)((u8)extra));
         PlayerSheet_SetInjury(fn_1_E4E08(self), extra);
     } else {
         PlayerCard_SetVisible(*(void **)(self + 0x30c4), 0);
@@ -1259,7 +1259,7 @@ extern "C" void FielderRoleMenu_DrawCursor(u8 *self) {
 u32 Condition_GetInjury(u32 *arg0) { return *arg0 >> 28; }
 
 /* Gives the forty players of the edited team. */
-u8 *FielderRoleMenu_GetPlayers(void) { return Arrange_GetEditedSlot() + 0x7C; }
+u8 *FielderRoleMenu_GetPlayers(void) { return (u8 *)Arrange_GetEditedSlot() + 0x7C; }
 
 int Player_IsUsed(void *);
 /* Tells how many players are looked at: forty. */
@@ -1473,7 +1473,7 @@ extern "C" void RoleMenu_BuildParts(void *arg0) {
     }
     Screen_AddPictureGroup(arg0, 0x956, res[1], 0xB);
     RoleMenu_BuildHelp(arg0);
-    M2C_FIELD(arg0, void **, 0x2938) = CursorFrame_New(Screen_GetLayer(arg0, 0xB), 6);
+    M2C_FIELD(arg0, void **, 0x2938) = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xB), 6);
     Pane_SetRoot(M2C_FIELD(arg0, void **, 0x2938), 0);
     M2C_FIELD(arg0, Obj2 **, 0x2938)->vf10(0);
     CursorFrame_SetSize(M2C_FIELD(arg0, void **, 0x2938), 147.0f, 214.0f);
@@ -1531,7 +1531,7 @@ __declspec(section ".rodata") static Rod4B4 lbl_1_rodata_4B4 = { { 37, 38, 39 } 
 /* Changes the text that explains the chosen option. */
 void RoleMenu_DrawHelp(void *arg0, s32 arg1) {
     Rod4B4 s = lbl_1_rodata_4B4;
-    HelpBox_SetText(M2C_FIELD(arg0, void **, 0x29A8), Arrange_GetHelpText(s.v[arg1]));
+    HelpBox_SetText(M2C_FIELD(arg0, void **, 0x29A8), (void *)Arrange_GetHelpText(s.v[arg1]));
 }
 
 void * lbl_1_data_2230[66] = {

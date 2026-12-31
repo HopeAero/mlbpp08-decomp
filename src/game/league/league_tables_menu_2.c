@@ -19,11 +19,11 @@
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/edit/looks_editor.h"
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
 extern void Pane_SetPos(void *, void *);
-extern void fn_1_14348(void);
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
 struct Obj38DEEC {
@@ -49,9 +49,6 @@ extern __declspec(section ".data") u32 gLeagueTeamSize[2];
 
 extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
-
-extern void fn_1_17308(void *);
-void *Screen_GetLayer(s32, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
 
@@ -138,8 +135,6 @@ extern void *lbl_1_data_12BD58[];
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void fn_1_14348(void);
 
 #pragma dont_inline on
 
@@ -277,12 +272,6 @@ extern void fn_1_14348(void);
 #pragma optimize_for_size reset
 
 extern void SeasonScreen_Refresh(void *);
-extern void fn_1_17308(void *);
-
-#pragma cplusplus on
-extern "C" void fn_1_17308(void *);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -391,8 +380,6 @@ class D397EEC { public: virtual ~D397EEC(); };
 
 #pragma optimize_for_size reset
 
-void fn_1_14348(void);
-
 #define Q ((void *)((u8 *)self + 0x2bb4))
 #define SE() Sound_PlayEffect(Engine_GetSound(), 0x1000)
 
@@ -453,7 +440,6 @@ extern "C" {
 
 #pragma cplusplus on
 extern "C" {
-extern void *Screen_GetLayer(s32, s32);
 }
 
 extern "C" void Screen_EndSheet(void *);
@@ -465,16 +451,6 @@ extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
-extern "C" void *fn_1_10CA0(void *);
-extern "C" void fn_1_1431C(void);
-extern "C" s32 fn_1_14320(void *);
-extern "C" s32 fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
 extern "C" s32 LeagueModeStandingsMenu_Destroy(register s32 arg0, register int arg1);
 extern "C" void LeagueModeStandingsMenu_Init(void *arg0);
 extern "C" void LeagueModeStandingsMenu_Release(u8 *arg0);
@@ -678,7 +654,6 @@ void LeagueModeStandingsMenu_AddTitle(void *arg0) {
 
 #pragma dont_inline reset
 #pragma cplusplus  on
-extern "C" void *Screen_GetLayer(s32, s32);
 extern "C" s32 StandingsRow_GetTeam(void *);
 extern "C" void LeagueTableCell_SetBack(void *, s32);
 class C3A5300 { public:
@@ -708,7 +683,7 @@ void LeagueModeStandingsMenu_BuildTable(void * arg_) {
     f32 v1[4] __attribute__((aligned(16)));
     f32 v2[4] __attribute__((aligned(16)));
     self = arg;
-    m = (void *)Screen_GetLayer((s32)self, 0xb);
+    m = (void *)Screen_GetLayer((void *)self, 0xb);
     list = (s32 *)((s32 (*)(void))League_GetStandings)();
     LeagueTableMenu_GetPartPosition(v0, (s32)self, 2);
     LeagueTableMenu_GetPartPosition(v1, (s32)self, 3);

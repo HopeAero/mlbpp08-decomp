@@ -43,7 +43,6 @@ struct Obj52B510 : Tgt52B510 {
     u8 pad2[0x158 - 0x64];
     s32 idx;
 };
-extern "C" void CameraDirector_UseCamera(void *, void *);
 extern "C" void *gStadium;
 struct Pos527B60 { f32 v[4][2]; };
 static inline void copyPos527B60(Pos527B60 &dst, const Pos527B60 &src) {
@@ -298,7 +297,9 @@ extern "C" void ReplayCamera_PickShots(ReplayCamera_52B240 *self) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void ReplayCamera_Update(Obj52B510 *arg0, s32 arg1, s32 arg2) {
+extern "C" void ReplayCamera_Update(Obj52B510 *arg0, u8 *arg1_, void *arg2_) {
+    s32 arg1 = (s32)arg1_;
+    s32 arg2 = (s32)arg2_;
     (arg0->*(void (Tgt52B510::*)(s32, s32))((Row52B510 *)gReplayCameraSteps)[arg0->idx].fn)(arg1, arg2);
     CameraDirector_UseCamera(gStadium, arg0->p60);
 }

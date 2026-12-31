@@ -9,6 +9,10 @@
 #include "engine/scene/node3d.h"
 #include "engine/system/scene.h"
 #include "engine/math/math.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/file_loader.h"
+#include "engine/gfx/render_state.h"
+#include "engine/system/engine.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -207,8 +211,6 @@ struct Screen_8000FA94 {
 };
 extern "C" {
 void Node_Attach(void *, void *);
-void *FileData_LoadTexture(s32, void *);
-void *FileData_LoadPalette(s32, void *);
 void LoadingSign_BuildLetters(void *);
 void Node_SetAlpha(void *, f32);
 void Node3D_SetX(void *, f32);
@@ -244,8 +246,8 @@ extern "C" void LoadingSign_Build(void *arg0) {
     self->camera.vf18();
     Node_Attach(self->pictures, self->scene);
     Node_Attach(self->origin, self->scene);
-    self->texture = FileData_LoadTexture(0, lbl_8020A8C0);
-    self->palette = FileData_LoadPalette(0, lbl_8020A8A0);
+    self->texture = FileData_LoadTexture(0, (s32)lbl_8020A8C0);
+    self->palette = FileData_LoadPalette(0, (s32)lbl_8020A8A0);
     Node_Attach(self->lettersNode, self->origin);
     Node3D_SetX(self->lettersNode, -296.0f);
     Node3D_SetY(self->lettersNode, 224.0f);
@@ -288,8 +290,6 @@ struct LoadingScreen_8000FD3C {
 };
 extern "C" {
 void Node3D_SetChanged(void *, s32);
-void RenderState_SetBlend(s32, s32);
-void RenderState_SetBlendMode(s32, s32);
 s32 TexQuad_GetRenderState(void *);
 extern struct LetterRect_8000FD3C lbl_80146350[];
 extern f32 lbl_80236660[10];
@@ -319,8 +319,8 @@ extern "C" void LoadingSign_BuildLetters(void *arg0) {
         TexQuad_SetTexelRect(self->shadows[(s8)i], lbl_80146350[(s8)i].x, lbl_80146350[(s8)i].y, lbl_80146350[(s8)i].x + lbl_80146350[(s8)i].width, lbl_80146350[(s8)i].y + lbl_80146350[(s8)i].height);
         TexQuad_SetSize(self->shadows[(s8)i], lbl_80146350[(s8)i].width, lbl_80146350[(s8)i].height);
         Node_SetAlpha(self->shadows[(s8)i]->node, 1.0f);
-        RenderState_SetBlend(TexQuad_GetRenderState(self->shadows[(s8)i]), 1);
-        RenderState_SetBlendMode(TexQuad_GetRenderState(self->shadows[(s8)i]), 1);
+        RenderState_SetBlend((void *)(TexQuad_GetRenderState(self->shadows[(s8)i])), 1);
+        RenderState_SetBlendMode((void *)(TexQuad_GetRenderState(self->shadows[(s8)i])), 1);
         SetX_8000FD3C(self->shadows[(s8)i], 78.0f + lbl_80236660[(s8)i]);
         SetY_8000FD3C(self->shadows[(s8)i], -407.0f);
     }
@@ -330,8 +330,6 @@ extern "C" void LoadingSign_BuildLetters(void *arg0) {
 
 #pragma cplusplus on
 struct V10208 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-extern "C" s32 Engine_GetFiles(void);
-extern "C" s32 FileLoader_IsLoaded(s32, s32);
 extern "C" void Node3D_SetX(void *, f32);
 extern "C" void LoadingSign_Reset(u8 *);
 typedef struct { u8 rest0 : 1; u8 b : 1; u8 rest : 6; } F10208;
@@ -342,7 +340,7 @@ const T2_10208 lbl_8031BA10 = { { 0x40000390, 0x400003D8 } };
 extern "C" void LoadingSign_Start(u8 *self) {
     extern const T6_10208 lbl_80129F50;
 
-    if (FileLoader_IsLoaded(Engine_GetFiles(), 0x202)) {
+    if (FileLoader_IsLoaded((void *)Engine_GetFiles(), 0x202)) {
         self[0xAB0] = 1;
     }
     if (self[0xAB0]) {

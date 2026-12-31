@@ -24,6 +24,10 @@
 #include "game/save/save_blocks.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/system/popup.h"
+#include "engine/2d/picture.h"
+#include "engine/math/buttons.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/player_table.h"
 typedef struct { u8 pad[0x38]; u16 v[16]; } S2C7204;
 typedef struct { u8 pad[0xC]; s32 unkC; s32 unk10; u32 count; u16 v[16]; } S2C712C;
 
@@ -53,8 +57,6 @@ struct VCls2D4A68 {
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void Screen_SetState(void *, s32);
-extern void *Picture_Create(void *);
 extern void *__construct_array(void *, void *, void *, s32, s32);
 extern void SavePort_SelectChannel();
 typedef struct Grid2C8 {
@@ -195,9 +197,7 @@ extern "C" s32 DataMenu_SelectItem(V2C48A8 *self, s32 i) {
 #pragma cplusplus reset
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *Picture_Destroy(void *, s32);
 extern void *DataMenu_Create(void *);
-extern void Blowfish_Destroy(void *, s32);
 extern void SavedPlayersStore_SetMode(void *, s32);
 extern s32 MenuSavePort_New(void *, s32);
 extern s32 lbl_1_data_73108[];
@@ -248,7 +248,6 @@ void *DataMenu_GetItemHelp(u8 *arg0, u16 arg1) {
 /* Checks whether a custom player record contains a valid name, handedness, and position. */
 s32 Player_IsValidSaved(void *arg0) {
     extern u16 Player_GetSavedNameLetter(void *, s32);
-    extern u8 fn_1_16EA4(void *);
     extern u8 Player_GetMainPosition(void *);
     s16 sum;
     s32 i;
@@ -310,7 +309,6 @@ __declspec(weak) void Math_ClearVec4(f32 *v) {
 void * DataMenu_Create(void * s_) {
     void ListCursor_SetIndex(void *, s32);
     u32 Input_GetControllerType(s32);
-    u8 *MyDataSession_Get(void);
     s32 Scene_LoadCursor(void *, s32, s32);
     extern u8 *gMatch;
     void ListCursor_InitGrid(void *, s32, s32, s32, s32);
@@ -416,7 +414,6 @@ void fn_1_2C50B8(void *arg0) {
 
 extern u16 ListCursor_GetIndex(void *);
 extern void Scene_SaveCursor(void *, s32, s32);
-extern u8 *MyDataSession_Get(void);
 /* Saves the My Data menu cursor positions and releases its cursor and help box widgets. */
 void DataMenu_Cleanup(void *arg0) {
     u8 *p = arg0;
@@ -426,9 +423,9 @@ void DataMenu_Cleanup(void *arg0) {
     if (Scene_GetManager() != 0) {
         Scene_SaveCursor(Scene_GetManager(), 0x37, ListCursor_GetIndex(p + 0x59A4));
         v = ListCursor_GetIndex(p + 0x5A10);
-        *(s32 *)(MyDataSession_Get() + 0x10) = v;
+        *(s32 *)((u8 *)MyDataSession_Get() + 0x10) = v;
         v = ListCursor_GetIndex(p + 0x5A7C);
-        *(s32 *)(MyDataSession_Get() + 0x14) = v;
+        *(s32 *)((u8 *)MyDataSession_Get() + 0x14) = v;
     }
     fn_1_E4D1C(p);
 }
@@ -743,7 +740,6 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void Screen_SetState(void *, s32);
 
 }
 /* Handles cursor movement, option selection, and page-back navigation in the My Data menu. */
@@ -914,12 +910,9 @@ void DataMenu_WaitSaveCheck(void *arg0) {
 #pragma ppc_iro_level 1
 #pragma cplusplus on
 extern "C" {
-void *Screen_GetLayer(void *, s32);
 void *DataMenu_GetItemTexture(s32, s32);
-void Picture_Load(void *, s32, void *);
 void CursorFrame_SetSize(void *, f32, f32);
 void CursorFrame_SetKind(void *, s32);
-s16 *Layout_GetPlace(s32, s32);
 void *HelpBox_New(void *, s32, s32);
 void *Label_Add(void *, u16, u16);
 void *MainSavePort_New(void *, s32);
@@ -934,22 +927,22 @@ extern "C" void DataMenu_Build(Scene2C5F18 *self) {
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
-    Screen_AttachNode(&self->sources[0], Screen_GetLayer(self, 0xA));
+    Screen_AttachNode(&self->sources[0], (void *)Screen_GetLayer(self, 0xA));
     Pane_SetRoot(&self->sources[0], 0);
     self->sources[0].show(0);
-    Screen_AttachNode(&self->sources[1], Screen_GetLayer(self, 9));
+    Screen_AttachNode(&self->sources[1], (void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(&self->sources[1], 0);
     self->sources[1].show(0);
-    Screen_AttachNode(&self->sources[2], Screen_GetLayer(self, 0xA));
+    Screen_AttachNode(&self->sources[2], (void *)Screen_GetLayer(self, 0xA));
     Pane_SetRoot(&self->sources[2], 0);
     self->sources[2].show(0);
-    Screen_AttachNode(&self->sources[3], Screen_GetLayer(self, 9));
+    Screen_AttachNode(&self->sources[3], (void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(&self->sources[3], 0);
     self->sources[3].show(0);
-    Screen_AttachNode(&self->sources[4], Screen_GetLayer(self, 0xA));
+    Screen_AttachNode(&self->sources[4], (void *)Screen_GetLayer(self, 0xA));
     Pane_SetRoot(&self->sources[4], 0);
     self->sources[4].show(0);
-    Screen_AttachNode(&self->sources[5], Screen_GetLayer(self, 9));
+    Screen_AttachNode(&self->sources[5], (void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(&self->sources[5], 0);
     self->sources[5].show(0);
     for (i = 0; i < 10; i++) {
@@ -962,7 +955,7 @@ extern "C" void DataMenu_Build(Scene2C5F18 *self) {
         Pane_SetRoot(&self->icons[i], 0);
         tex = DataMenu_GetItemTexture((s32)self, i);
         if (tex != 0) {
-            Picture_Load(&self->icons[i], 0x45E, tex);
+            Picture_Load(&self->icons[i], 0x45E, (s32)tex);
         }
         Pane_SetPosXY(&self->icons[i], i / 5 * 0xF4 + 0xA, i % 5 * 0x32 + 0x41);
         self->icons[i].show(1);
@@ -979,7 +972,7 @@ extern "C" void DataMenu_Build(Scene2C5F18 *self) {
             Pane_SetRoot(&self->icons[i], 0);
             tex = DataMenu_GetItemTexture((s32)self, i);
             if (tex != 0) {
-                Picture_Load(&self->icons[i], 0x45E, tex);
+                Picture_Load(&self->icons[i], 0x45E, (s32)tex);
             }
             Pane_SetPosXY(&self->icons[i], pageStart_2C4774[1] + (i - pageStart_2C4774[1]) * 0xF4, row * 0x32 + 0xA5);
             self->icons[i].show(1);
@@ -997,7 +990,7 @@ extern "C" void DataMenu_Build(Scene2C5F18 *self) {
             Pane_SetRoot(&self->icons[i], 0);
             tex = DataMenu_GetItemTexture((s32)self, i);
             if (tex != 0) {
-                Picture_Load(&self->icons[i], 0x45E, tex);
+                Picture_Load(&self->icons[i], 0x45E, (s32)tex);
             }
             Pane_SetPosXY(&self->icons[i], pageStart_2C4774[2] + (i - pageStart_2C4774[2]) * 0xF4, row * 0x32 + 0xA5);
             self->icons[i].show(1);
@@ -1009,7 +1002,7 @@ extern "C" void DataMenu_Build(Scene2C5F18 *self) {
         } else {
             Screen_AttachNode(&self->marks[i], &self->sources[1]);
         }
-        Picture_Load(&self->marks[i], 0x45E, (void *)0x4000093C);
+        Picture_Load(&self->marks[i], 0x45E, 0x4000093C);
         Pane_SetPosXY(&self->marks[i], Pane_GetX(&self->icons[i]), Pane_GetY(&self->icons[i]));
         Pane_SetRoot(&self->marks[i], 0);
         if (self->enabled[i] != 0) {
@@ -1018,7 +1011,7 @@ extern "C" void DataMenu_Build(Scene2C5F18 *self) {
             self->marks[i].show(0);
         }
     }
-    self->cursor = (Widget2C5F18 *)CursorFrame_New(Screen_GetLayer(self, 0xD), 0);
+    self->cursor = (Widget2C5F18 *)CursorFrame_New((void *)Screen_GetLayer(self, 0xD), 0);
     CursorFrame_SetSize(self->cursor, 233.0f, 40.0f);
     Pane_SetRoot(self->cursor, 0);
     CursorFrame_SetKind(self->cursor, 3);
@@ -1032,7 +1025,7 @@ extern "C" void DataMenu_Build(Scene2C5F18 *self) {
         f32 y = Pane_GetY(&self->icons[n]);
         Pane_SetPosXY(self->cursor, x + self->cursorX, y + self->cursorY);
     }
-    self->label = HelpBox_New(Screen_GetLayer(self, 0xB), 0x100, 0x30);
+    self->label = HelpBox_New((void *)Screen_GetLayer(self, 0xB), 0x100, 0x30);
     Pane_SetRoot(self->label, 0);
     HelpBox_SetLines(self->label, 2);
     pos = Layout_GetPlace(0x45E, lbl_1_data_73100[0]);
@@ -2011,18 +2004,7 @@ extern void Screen_EndSheet(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_Suspend(void *);
 extern void Screen_Resume(void *);
-extern void fn_1_14348(void);
-extern void fn_1_14344(void);
-extern void fn_1_14340(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14338(void);
-extern void fn_1_14334(void);
-extern void fn_1_14330(void);
-extern s32 fn_1_14328(void);
-extern s32 fn_1_14320(void *);
 extern void Screen_GoToNextScene(void *);
-extern void fn_1_1431C(void);
-extern void *fn_1_10CA0(void *);
 void * lbl_1_data_73224[57] = {
     0, 0, (void *)DataMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)DataMenu_Cleanup, (void *)fn_1_2C50B8, (void *)Screen_AreFilesReady, (void *)DataMenu_LoadFiles,

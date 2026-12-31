@@ -56,6 +56,8 @@ void OptionRow_SetOption(void *, s32, void *, s32);
 void OptionRow_SetValue(void *, void *);
 void SeasonSetup_GetTeam(void *, s32);
 void PostMatchIncome_RecordGameEarnings(void *, s32, s32, u8);
+void YearTitle_Show(void *, s32);
+void *PostMatchIncome_SummarizeMatchEvents(void *, void *, void *);
 
 #ifdef __cplusplus
 }

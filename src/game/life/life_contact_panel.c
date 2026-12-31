@@ -23,6 +23,10 @@
 #include "game/model/character_view.h"
 #include "game/roster/player_sheet.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/model/model_set.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/ui/stretch_frame.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -39,7 +43,7 @@ void LifeContactPanel_SetFullRows(void *, void *);
 #ifdef __cplusplus
 }
 #endif
-extern int Season_IsInPeriod(int, int, int);
+extern s32 Season_IsInPeriod(void *, s32, s32);
 extern s32 Season_GetToday(void);
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -59,13 +63,10 @@ extern s32 PlayerTable_GetById(u16);
 #pragma use_lmw_stmw on
 extern s32 *LifeContactGroup_FindEntry(void *, u32);
 extern int LifeContactTabList_Append();
-extern void *CharacterViews_GetView(void *, s32);
 
 extern s32 CharacterViews_WaitFiles(void *);
 extern void LifeContactSteps_Next(void *);
 typedef struct V3I485 { s32 x, y, z; } V3I485;
-extern void *CharacterViews_Create(void *, s32);
-extern void CharacterViews_LoadFiles(void *);
 extern void LifeContactSteps_Run(void *, void *, s32);
 extern void LifeContactSteps_NextOuter(void *);
 s32 ListCursor_MoveUp(void *);
@@ -89,7 +90,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 
 typedef struct S371C { int pad; int a[3]; int n; } S371C;
 
-extern s32 Season_GetCalendar(void);
 #pragma cplusplus on
 struct VObj488 { virtual ~VObj488(); };
 #pragma cplusplus reset
@@ -476,15 +476,11 @@ extern "C" {
 V4809E0 Vec_Subtract(const V4809E0 *, const V4809E0 *);
 void LifeContactPanel_SortContacts(u8 *);
 s32 Pane_SetRoot(void *, s32);
-Picture484690 *SeasonHelpArrows_New(void *);
-void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);
-void SeasonHelpArrows_SetButtonPair(void *, s32);
 void LifeContactPanel_BuildTabs(void *);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 s32 Pane_SetPosXY(void *, f32, f32);
 void Picture_Load(void *, s32, s32);
 int NumberText_SetAlign(void *, s32);
-Picture484690 *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 void LifeContactSteps_SetOwner(int *, int);
 void LifeContactPanel_ShowTab(u8 *);
@@ -500,7 +496,7 @@ extern "C" void LifeContactPanel_Build(Screen484690 *self, void *parent) {
     LifeContactPanel_SortContacts((u8 *)self);
     Screen_AttachNode(self->window, parent);
     Pane_SetRoot(self->window, 0);
-    self->board = SeasonHelpArrows_New(self->window);
+    self->board = (Picture484690 *)SeasonHelpArrows_New(self->window);
     self->board->layer(2);
     PageArrows_MoveIconsToLayout(self->board, 0x1098, boardPictures_13B7B0);
     SeasonHelpArrows_SetButtonPositions(self->board, 0x1098, boardPlaces);
@@ -527,7 +523,7 @@ extern "C" void LifeContactPanel_Build(Screen484690 *self, void *parent) {
     Math_CopyVec4_F118(&at, &SeasonLayout_GetPicturePosition(0x1098, 0x40000184));
     Pane_SetPosXY(self->arrows, at.x, at.y);
     NumberText_SetAlign(self->arrows, 1);
-    self->cursor = CursorFrame_New(self->window, 0);
+    self->cursor = (Picture484690 *)CursorFrame_New(self->window, 0);
     Pane_SetRoot(self->cursor, 0);
     Math_CopyVec4_F118(&at, &SeasonLayout_GetPicturePosition(0x1098, 0x4006673C));
     Math_CopyVec4_F118(&to, &SeasonLayout_GetPicturePosition(0x1098, 0x40066740));
@@ -718,7 +714,7 @@ void LifeContactPanel_ShowFace(u8 *self, void *obj, s32 idx) {
     s32 LifeContact_GetKind(void *);
     void *Player_Destroy(void *, s32);
     s32 Roster_IsPlayerInMajors(void *);
-    s32 Player_GetTeam(u16);
+    void *Player_GetTeam(void *);
     void Player_SetSkinColor(void *, u32);
     void Player_SetRecordTeam(void *, u8);
     void Player_Unpack(void *, void *);
@@ -924,7 +920,7 @@ extern "C" void LifeContactPanel_PlaceCursor(u8 *arg0) {
 }
 
 extern "C" s32 LifeContact_GetKind(void *);
-extern "C" s32 Player_GetTeam(u16);
+extern "C" void *Player_GetTeam(void *);
 #pragma optimization_level 1
 /* Tells if a contact cannot be called: children, the staff in winter or of the other level, and retired players. */
 extern "C" bool LifeContactPanel_CannotCall(void *self, void *obj) {
@@ -944,7 +940,7 @@ extern "C" bool LifeContactPanel_CannotCall(void *self, void *obj) {
         }
     }
     if (12 <= kind && kind <= 15) {
-        if (Season_IsInPeriod(Season_GetCalendar(), 5, Season_GetToday()) != 0) {
+        if (Season_IsInPeriod((void *)Season_GetCalendar(), 5, Season_GetToday()) != 0) {
             result = true;
         }
         if (Life_IsPlayerInMajors() != 0) {
@@ -956,7 +952,7 @@ extern "C" bool LifeContactPanel_CannotCall(void *self, void *obj) {
         }
     }
     if (mode == 1) {
-        if (Player_GetTeam(LifeContact_GetId(obj)) == 0x20) {
+        if ((s32)Player_GetTeam((void *)LifeContact_GetId(obj)) == 0x20) {
             result = true;
         }
     }
@@ -1141,8 +1137,6 @@ int LifeContactGroup_GetCount(int *);
 s32 *LifeContactGroup_GetAt(void *, u32);
 void LifeContactPanel_ShowFace(u8 *, void *, s32);
 void LifeContactPanel_SortContacts(u8 *);
-void CharacterViews_CreateAll(void *, void *);
-void *CharacterViews_GetView(void *, s32);
 void CharacterView_SetFrameKind(void *, s32);
 void CharacterView_SetPlace(void *, f32, f32);
 void LifeContactSteps_Next(void *);
@@ -1157,7 +1151,7 @@ extern "C" void LifeContactPanel_StepPlaceFaces(u8 *arg0) {
     s32 first;
     s32 total;
     u8 kind;
-    CharacterViews_CreateAll(self->faces, self->window);
+    CharacterViews_CreateAll(self->faces, (s32)self->window);
     V4809E0 face0, board, row, move;
     Math_ClearVec4(&face0);
     Math_ClearVec4(&board);

@@ -30,6 +30,10 @@
 #include "engine/2d/picture_group.h"
 #include "game/save/data_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/looks_editor.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/match/hud/formation_menu.h"
+#include "game/save/save_jobs.h"
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -50,11 +54,8 @@ struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
 
 extern void VoiceTeamMenu_RefreshPage(void *);
-extern void *Screen_GetLayer(void *, s32);
 extern s32 lbl_1_data_65C0C;
 extern s32 lbl_1_data_65C08;
-extern void fn_1_17308(void *);
-extern void Screen_SetState(void *, s32);
 extern u8 *gAtBat;
 extern u8 *gMatch;
 typedef struct {
@@ -290,7 +291,7 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 
 #pragma function_align reset
 
-extern void Screen_AddHelpButtonPicture(void *, s32, s32);
+extern void Screen_AddHelpButtonPicture(void *, s32, void *);
 extern void Screen_AddHelpLabel(void *, s32, s32, s32);
 
 
@@ -310,7 +311,6 @@ extern "C" { }
 
 #pragma cplusplus reset
 
-void MenuScreen_Refresh(void *);
 
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
@@ -464,10 +464,9 @@ s32 Input_IsLeftPressed(s32);
 
 #pragma cplusplus on
 extern "C" {
-  void *Screen_GetLayer(void *, s32);
 void Panel_SetPalette(void *, s32);  
 void *Label_Add(void *, void *, void *); void *PlayerPlate_New(void *, s32); void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
-void *Input_GetButtonPicture(s32, s32); void *PageCounter_New(void *, s32);  
+void *Input_GetButtonPicture(s32, s32);   
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);   
 extern const s32 lbl_1_rodata_14CE8;
 }
@@ -516,7 +515,6 @@ void *VoiceTeamMenu_NewForLeague(void *arg0) {
     return p;
 }
 
-extern void *NodeGroup_Create(void *);
 void *VoiceTeamMenu_Create(void *arg0, int arg1) {
     LineupMenu_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_65C1C);
@@ -598,7 +596,6 @@ void *VoiceChoiceList_Destroy(register void *arg0, register int arg1) {
     return arg0;
 }
 
-extern void *NodeGroup_Destroy(void *, s32);
 void *VoiceTeamMenu_Destroy(void *arg0, s32 arg1) {
     extern void __destroy_arr(void *, void *, s32, s32);
     if (arg0 != 0) {
@@ -922,7 +919,6 @@ s32 *PlayerPointerList_FindEntry(void *arg0, u32 arg1);
 
 void VoiceTeamMenu_StartSave(void *arg0) {
     extern void *memset(void *, int, u32);
-    void MainSavePort_StartWrite(s32, s32, void *, u32);
     struct {
         u8 pad[0x2B38];
         s32 unk2B38;
@@ -933,7 +929,7 @@ void VoiceTeamMenu_StartSave(void *arg0) {
     p->unk2B38 = 4;
     memset(p->unk336C, 0, sizeof(p->unk336C));
     SavedPlayers_PackAllFromMatch(p->unk336C);
-    MainSavePort_StartWrite(p->unk3368, 9, p->unk336C, sizeof(p->unk336C));
+    MainSavePort_StartWrite((void *)p->unk3368, 9, p->unk336C, (u32)sizeof(p->unk336C));
 }
 
 u32 VoiceTeamMenu_CountPlayers(void *arg0);
@@ -947,12 +943,11 @@ extern "C" void PackedPlayer_Copy(Look2753C4 *, const Look2753C4 *);
 #pragma cplusplus reset
 s32 Roster_GetPlayerIdAt(void *, s32, s32);
 void *PlayerTable_GetById(u16);
-s32 SavePort_IsBusy(s32);
-void CursorFrame_SetStill(s32, s32);
+void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
 extern "C" void VoiceTeamMenu_WaitSave(void *arg0) {
     s32 x = *(s32 *)((u8 *)arg0 + 0x3368);
-    if (x == 0 || SavePort_IsBusy(x) == 0) {
+    if (x == 0 || SavePort_IsBusy((void *)x) == 0) {
         if (((VObj270154 *)arg0)->vfB8(0) != 0) {
             Screen_SetState(arg0, 7);
         }
@@ -963,7 +958,7 @@ extern "C" void VoiceTeamMenu_Confirm(u8 *arg0) {
     ((VObj270154 *)arg0)->vfF0();
     if (*(s32 *)(arg0 + 0x2B34) == 0) {
         *(s32 *)(arg0 + 0x2B38) = 3;
-        CursorFrame_SetStill(*(s32 *)(arg0 + 0x2B40), 1);
+        CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x2B40)), 1);
     } else if (((VObj270154 *)arg0)->vfB8(0) != 0) {
         Screen_SetState(arg0, 7);
     }
@@ -1008,13 +1003,12 @@ void *PlayerPointerList_GetAt(void *arg0, s32 arg1) {
 }
 
 s32 *PlayerPointerList_FindEntry(void *arg0, u32 arg1);
-u8 *RosterList_GetPlayers(void *arg0);
 s32 LeagueTeamRoster_GetCount(void *arg0) {
     return RosterList_GetCount(arg0);
 }
 
 u8 *LeagueTeamRoster_GetPlayers(void *arg0) {
-    return RosterList_GetPlayers(arg0);
+    return (u8 *)RosterList_GetPlayers(arg0);
 }
 #pragma cplusplus on
 #pragma dont_inline off
@@ -1107,13 +1101,13 @@ extern "C" void VoiceTeamMenu_BuildParts(void *selfv) { u8 *self = (u8 *)selfv;
     Vec275804 v70, v60, v50, v40, v30, v20, v10;
     Math_ClearVec4(&v90);
     Layout_LoadPoint(&v90, 0xBD1, 0x400000B4);
-    P(0x2DF0) = Screen_CreatePanel(Screen_GetLayer(self, 3), 0);
+    P(0x2DF0) = Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0);
     Pane_SetRoot(P(0x2DF0), 0);
     OB(0x2DF0)->vf3C(320.0f, 89.0f);
     Pane_SetPosXY(P(0x2DF0), v90.x, v90.y);
     Panel_SetPalette(P(0x2DF0), 3);
     Layout_LoadPoint(&v90, 0xBD1, 0x400000B8);
-    P(0x2DF4) = Screen_CreatePanel(Screen_GetLayer(self, 3), 0);
+    P(0x2DF4) = Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0);
     Pane_SetRoot(P(0x2DF4), 0);
     OB(0x2DF4)->vf3C(320.0f, 256.0f);
     Pane_SetPosXY(P(0x2DF4), v90.x, v90.y);
@@ -1122,12 +1116,12 @@ extern "C" void VoiceTeamMenu_BuildParts(void *selfv) { u8 *self = (u8 *)selfv;
     Screen_AddTitle(self, 0xBD1, 0x40006DF0);
     Screen_AddPicture(self, 0xBD1, 0x40006EF4, 0xA);
     Screen_AddPicture(self, 0xBD1, 0x40006FF8, 0xA);
-    Screen_AttachNode(self + 0x2BF0, Screen_GetLayer(self, 0xA));
+    Screen_AttachNode(self + 0x2BF0, (void *)Screen_GetLayer(self, 0xA));
     Pane_SetRoot(self + 0x2BF0, 0);
     Picture_Load(self + 0x2BF0, 0xBD1, lbl_1_data_65C10);
     ((O275804 *)(self + 0x2BF0))->vf10(0);
     Layout_LoadPoint(&v90, 0xBD1, 0x400000EC);
-    P(0x2DF8) = Label_Add(Screen_GetLayer(self, 0xA), (void *)0x20, (void *)(u32)(u16)lbl_1_rodata_14CE8);
+    P(0x2DF8) = Label_Add((void *)Screen_GetLayer(self, 0xA), (void *)0x20, (void *)(u32)(u16)lbl_1_rodata_14CE8);
     Pane_SetRoot(P(0x2DF8), 0);
     Pane_SetPosXY(P(0x2DF8), v90.x, v90.y);
     tbl = tbl_275804;
@@ -1149,21 +1143,21 @@ extern "C" void VoiceTeamMenu_BuildParts(void *selfv) { u8 *self = (u8 *)selfv;
         for (i = 0; i < 0xE; i++) {
             f32 x = v70.x + dx * (i % 2);
             f32 y = v70.y + dy * (i / 2);
-            void *o = PlayerPlate_New(Screen_GetLayer(self, 0xA), 1);
+            void *o = PlayerPlate_New((void *)Screen_GetLayer(self, 0xA), 1);
             Pane_SetRoot(o, 0);
             Pane_SetPosXY(o, x, y);
             ((L275804 *)(self + 0x2BB0))->vf10(o);
-            ((L275804 *)(self + 0x2BCC))->vf10(Picture_AddFromFileAt(Screen_GetLayer(self, 0xA), 0xBD1, 0x40000C64, x + dx2, y));
+            ((L275804 *)(self + 0x2BCC))->vf10(Picture_AddFromFileAt((void *)Screen_GetLayer(self, 0xA), 0xBD1, 0x40000C64, x + dx2, y));
         }
     }
-    P(0x2B40) = CursorFrame_New(Screen_GetLayer(self, 0xD), 6);
+    P(0x2B40) = CursorFrame_New((void *)Screen_GetLayer(self, 0xD), 6);
     Pane_SetRoot(P(0x2B40), 0);
     OB(0x2B40)->vf10(0);
     Math_ClearVec4(&v30);
     Layout_LoadPoint(&v30, 0xBD1, 0x40000080);
     Pane_SetPosXY(LineupMenu_GetCardSlot(self, 0), v30.x, v30.y);
     {
-        Screen_AttachNode(LineupMenu_GetCardSlot(self, 0), Screen_GetLayer(self, 9));
+        Screen_AttachNode(LineupMenu_GetCardSlot(self, 0), (void *)Screen_GetLayer(self, 9));
     }
     Math_ClearVec4(&v20);
     Math_ClearVec4(&v10);
@@ -1174,11 +1168,11 @@ extern "C" void VoiceTeamMenu_BuildParts(void *selfv) { u8 *self = (u8 *)selfv;
         Layout_LoadPoint(&v20, 0xBD1, 0x4000008C);
         Layout_LoadPoint(&v10, 0xBD1, 0x40000090);
     }
-    P(0x2E08) = Screen_CreateButtonIcon(Screen_GetLayer(self, 0xA), 0);
+    P(0x2E08) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xA), 0);
     Pane_SetRoot(P(0x2E08), 0);
     Pane_SetPosXY(P(0x2E08), v20.x, v20.y);
     OB(0x2E08)->vf10(0);
-    P(0x2E0C) = Screen_CreateButtonIcon(Screen_GetLayer(self, 0xA), 1);
+    P(0x2E0C) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xA), 1);
     Pane_SetRoot(P(0x2E0C), 0);
     Pane_SetPosXY(P(0x2E0C), v10.x, v10.y);
     OB(0x2E0C)->vf10(0);
@@ -1189,17 +1183,17 @@ extern "C" void VoiceTeamMenu_BuildParts(void *selfv) { u8 *self = (u8 *)selfv;
         Layout_LoadPoint(&v20, 0xBD1, 0x40000084);
         Layout_LoadPoint(&v10, 0xBD1, 0x40000088);
     }
-    Screen_AttachNode(self + 0x2E10, Screen_GetLayer(self, 0xA));
+    Screen_AttachNode(self + 0x2E10, (void *)Screen_GetLayer(self, 0xA));
     Pane_SetRoot(self + 0x2E10, 0);
     Picture_Load(self + 0x2E10, 0xBD1, (s32)Input_GetButtonPicture(4, 0));
     Pane_SetPosXY(self + 0x2E10, v20.x, v20.y);
     ((O275804 *)(self + 0x2E10))->vf10(0);
-    Screen_AttachNode(self + 0x2F10, Screen_GetLayer(self, 0xA));
+    Screen_AttachNode(self + 0x2F10, (void *)Screen_GetLayer(self, 0xA));
     Pane_SetRoot(self + 0x2F10, 0);
     Picture_Load(self + 0x2F10, 0xBD1, (s32)Input_GetButtonPicture(5, 0));
     Pane_SetPosXY(self + 0x2F10, v10.x, v10.y);
     ((O275804 *)(self + 0x2F10))->vf10(0);
-    P(0x2E00) = PageCounter_New(Screen_GetLayer(self, 0xA), 2);
+    P(0x2E00) = PageCounter_New((void *)Screen_GetLayer(self, 0xA), 2);
     Pane_SetRoot(P(0x2E00), 0);
     OB(0x2E00)->vf10(0);
     ((S275804 *)self)->vfE8();
@@ -1209,7 +1203,7 @@ extern "C" void VoiceTeamMenu_BuildParts(void *selfv) { u8 *self = (u8 *)selfv;
     ListCursor_SetVerticalMode(self + 0x2B44, 0);
     ListCursor_SetHorizontalMode(self + 0x2B44, 2);
     ListCursor_SetIndex(self + 0x2B44, 0);
-    P(0x2E04) = YesNoWindow_Add(Screen_GetLayer(self, 0xD), 1, 5, 0, 0);
+    P(0x2E04) = YesNoWindow_Add((void *)Screen_GetLayer(self, 0xD), 1, 5, 0, 0);
     fn_1_4C488(P(0x2E04), 0);
     Screen_SetNodePos(P(0x2E04), (f32)(Layout_GetWidth() / 2), (f32)(Layout_GetHeight() / 2));
     YesNoWindow_SetText(P(0x2E04), VoiceMenu_GetHelpText(0), 1, 1, 0x19);
@@ -1227,7 +1221,7 @@ extern "C" __declspec(weak) void Math_ClearVec4(void *arg0) {
 #pragma fp_contract reset
 
 void VoiceTeamMenu_BuildButton(u8 *arg0) {
-    Screen_AttachNode(arg0 + 0x2CF0, Screen_GetLayer(arg0, 0xC));
+    Screen_AttachNode(arg0 + 0x2CF0, (void *)Screen_GetLayer(arg0, 0xC));
     Pane_SetRoot(arg0 + 0x2CF0, 0);
     if (*(s32 *)(arg0 + 0x2B34) == 0) {
         Picture_Load(arg0 + 0x2CF0, 0xBD1, lbl_1_data_65C0C);
@@ -1447,9 +1441,6 @@ void VoiceTeamMenu_DrawPage(void * a_) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void PageCounter_SetPartPos(void *, s32, f32, f32);
-extern "C" void PageCounter_SetPage(void *, s32);
-extern "C" void PageCounter_SetTotal(void *, s32);
 __declspec(section ".rodata") static PageNumberCells lbl_1_rodata_220F0 = {
     { 0x400000bc, 0x400000c0, 0x400000c4, 0x400000c8, 0x400000cc, 0x400000d0 }
 };
@@ -1474,7 +1465,7 @@ extern "C" void VoiceTeamMenu_DrawPageNumbers(void *arg0, s32 page, s32 count) {
         Layout_LoadPoint(pos, 0xBD1, cells.cell[3]);
     }
     PageCounter_SetPartPos(*(void **)((u8 *)arg0 + 0x2E00), 0, pos[0], pos[1]);
-    PageCounter_SetPage(*(void **)((u8 *)arg0 + 0x2E00), page);
+    PageCounter_SetPage((u8 *)(*(void **)((u8 *)arg0 + 0x2E00)), page);
 }
 #pragma cplusplus reset
 
@@ -1809,14 +1800,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 s32 lbl_1_data_65C08 = 0x40006cec;
 s32 lbl_1_data_65C0C = 0x40006d7c;
 s32 lbl_1_data_65C10 = 0x40006f3c;

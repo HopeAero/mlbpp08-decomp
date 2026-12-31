@@ -33,6 +33,9 @@
 #include "game/roster/player_pack.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/player_plate_name.h"
+#include "game/life/life_player.h"
+#include "game/season/season_dates.h"
+#include "game/season/season_setup_and_calendar.h"
 
 extern void *fn_1_4DF194(u8 *);
 extern void *fn_1_4DF2E8(void *);
@@ -142,7 +145,6 @@ extern __declspec(section ".data") u32 gLifeStats;
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern void *Season_GetCalendar(void);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -535,8 +537,6 @@ void *PostseasonData_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void TeamEntry_Clear(void *);
-extern void *League_Init(void *);
 void ScheduleGame_Create(void *);
 void *fn_1_4DF848(void *);
 void *fn_1_4DF8B8(u8 *);
@@ -652,8 +652,6 @@ void *AllStarData_Clear(u8 *arg0) {
 
 extern void *PostseasonData_Destroy(void *, int);
 extern void SeasonState_Clear(void *);
-extern void LifeSettings_Create(void *);
-extern void *LifeTeamState_Create(void *);
 extern void LifeDifficulty_ClearRecord(void *);
 /* Leaves empty a place in a team of the All-Star Game. */
 void *AllStarPlayer_Clear(void *arg0) {
@@ -857,7 +855,6 @@ extern "C" void *LifeData_New(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void *Season_GetModeData(void);
 /* Gives the data of MLB Life. */
 void *LifeData_Get(void) {
     return Season_GetModeData();
@@ -1035,7 +1032,6 @@ extern void LifeDayFlags_Clear(void);
 extern void Life_RecheckDayEvents(void);
 extern void Life_SetPlayerData(u32);
 extern void LifeStats_SetData(u32);
-extern void Life_UsePastPlayerRecord(void);
 extern void LifeData_AfterLoad(void *);
 /* Puts a saved career in use. */
 void LifeData_TakeSave(u8 *self, u8 *src) {
@@ -1044,12 +1040,7 @@ void LifeData_TakeSave(u8 *self, u8 *src) {
 }
 
 extern void LifeData_StoreContacts(void *);
-extern s32 Season_GetYear(void *);
 extern s32 Season_GetMonth(void *);
-extern s32 Season_GetDayOfMonth(void *);
-extern void *Life_GetPlayerRecord(void);
-extern void *Life_GetPlayerTeam(void);
-extern s32 Season_GetClubId(void *);
 /* Puts in the saved game of MLB Life the date, the player and his team. */
 void Life_FillSaveSummary(u8 *self, u8 *dst) {
     struct {
@@ -1087,13 +1078,13 @@ void Life_FillSaveSummary(u8 *self, u8 *dst) {
     info.hour = date.hour;
     info.minute = date.minute;
     info.second = date.second;
-    info.a = Season_GetYear(Season_GetCalendar());
+    info.a = (s32)Season_GetYear(Season_GetCalendar());
     info.b = Season_GetMonth(Season_GetCalendar());
     info.c = Season_GetDayOfMonth(Season_GetCalendar());
     memcpy(info.data, Life_GetPlayerRecord(), 0xB0);
     info.d = LifeSeason_GetStartKind();
     info.e = LifeSettings_GetAutoDifficulty(LifeSeason_GetSettings());
-    info.g = Season_GetClubId(Life_GetPlayerTeam());
+    info.g = Season_GetClubId((u32)((void *)Life_GetPlayerTeam()));
     info.f = LifeSeason_GetDayPart();
     memcpy(dst, &info, 0xBC);
     memcpy(dst + 0xBC, self + 0x50, 0xF21A8);
@@ -1219,7 +1210,6 @@ typedef struct {
     u32 last;
 } Obj4E10A4;
 extern void LifeData_CopyPlayerStats(void *, void *);
-extern void Life_UseCurrentPlayerRecord(void);
 /* Makes the screens read the present player again. */
 void LifeData_UseCurrentPlayer(u8 *self) {
     Life_SetPlayerData((u32)(self + 0x47EC0));

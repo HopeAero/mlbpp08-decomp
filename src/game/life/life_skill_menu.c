@@ -23,9 +23,11 @@
 #include "engine/file/file_data.h"
 #include "game/season/ui/season_gauge.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/panel.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
-extern "C" void fn_1_14348(void);
 extern "C" void SeasonScreen_Refresh(void *);
 struct VObj4129D4 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -69,14 +71,11 @@ void SeasonScreen_Init(void);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_134238[];
-void *Screen_GetLayer(void *, s32);
 
 struct Rod29D90Ent { s32 unk0; s32 unk4; s32 unk8; };
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void LifeSkillGrid_NextPlace(f32 *arg0, u8 arg1, f32 *arg2, u8 *arg3, u8 *arg4, f32 arg5, f32 arg6);
 void Pane_SetPos(void *, void *);
-void fn_1_17308(void *);
-void Screen_SetState(void *, s32);
 extern void Screen_Update(void *);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
@@ -113,7 +112,7 @@ void SeasonScreen_Refresh(void *);
 struct Vec41142C { f32 v[4]; } __attribute__((aligned(16)));
 extern "C" {
 s32 Input_IsCancelPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32);  
-void Screen_SetState(void *, s32); void Pane_SetPos(void *, void *);
+ void Pane_SetPos(void *, void *);
 }
 
 #pragma cplusplus reset
@@ -295,20 +294,19 @@ void LifeSkillMenu_Update(u8 *arg0) {
 /* Places the sheet that holds the screen of hobbies. */
 void LifeSkillMenu_BuildRoot(u8 *arg0) {
     struct Vec16 pos;
-    Screen_AttachNode(arg0 + 0x2CB0, Screen_GetLayer(arg0, 0xB));
+    Screen_AttachNode(arg0 + 0x2CB0, (void *)Screen_GetLayer(arg0, 0xB));
     Pane_SetRoot(arg0 + 0x2CB0, 0);
     Math_ClearVec4(&pos);
     Layout_LoadPoint(&pos, 0xF7D, 0x40000060);
     Pane_SetPosXY(arg0 + 0x2CB0, pos.x, pos.y);
 }
 
-extern void *Screen_CreatePanel(void *, void *);
 #pragma cplusplus on
 /* Adds a frame between two marks of the screen of hobbies. */
 extern "C" void *LifeSkillMenu_AddFrame(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
-    VObj4129D4 *obj = (VObj4129D4 *)Screen_CreatePanel(arg1, arg2);
+    VObj4129D4 *obj = (VObj4129D4 *)Screen_CreatePanel(arg1, (s32)arg2);
     Math_ClearVec4(a);
     Math_ClearVec4(b);
     Layout_LoadPoint(a, arg3, arg4);
@@ -526,7 +524,7 @@ void LifeSkillMenu_AddButtonPictures(void *arg0) {
     const struct Rod29D90Ent *e;
     u32 i;
     u8 *p = (u8 *)arg0;
-    Screen_AttachNode(p + 0x36D0, Screen_GetLayer(p, 0xC));
+    Screen_AttachNode(p + 0x36D0, (void *)Screen_GetLayer(p, 0xC));
     Pane_SetRoot(p + 0x36D0, 0);
     for (i = 0; i < 3; i++) {
         struct Vec16 v;
@@ -655,7 +653,6 @@ void LifeSkillMenu_DrawSkillNames(void *arg0) {
 void LifeSkillMenu_DrawSkillLevels(void *arg0) {
     void *LifeSkillGrid_Init(void *arg0);
     s32 Life_GetSkillLevel(u8);
-    s32 GradeIcon_GetPicture(s32);
     void SurfBuilder_AddSurfAt(void *, s32, s16, s16);
     u32 i;
     u32 t[8];
@@ -664,7 +661,7 @@ void LifeSkillMenu_DrawSkillLevels(void *arg0) {
     u8 a;
     u8 b;
     for (i = 0; i < 7; i++) {
-        t[(u8)i] = GradeIcon_GetPicture(0xc - Life_GetSkillLevel(abilityLabels412324[(u8)i].id));
+        t[(u8)i] = (s32)GradeIcon_GetPicture((s32)(0xc - Life_GetSkillLevel(abilityLabels412324[(u8)i].id)));
     }
     t[(u8)i] = 0;
     LifeSkillGrid_Init(v);
@@ -791,16 +788,6 @@ extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
 void *lbl_1_data_134238[60] = {
     0, 0, (void *)LifeSkillMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifeSkillMenu_Release, (void *)LifeSkillMenu_Init, (void *)SeasonScreen_AreFilesReady,

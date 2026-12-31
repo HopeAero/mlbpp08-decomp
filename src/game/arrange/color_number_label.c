@@ -7,8 +7,7 @@
 #include "game/ui/number_text.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
-extern void Memory_Delete(void *);
-extern s32 Memory_New(s32);
+#include "engine/memory.h"
 
 #pragma cplusplus on
 class VObj {
@@ -20,7 +19,6 @@ public:
     virtual void vf18();
 };
 #pragma cplusplus reset
-extern void Memory_Delete(void*);
 extern const u32 lbl_1_rodata_688[2];
 #pragma cplusplus on
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
@@ -178,7 +176,7 @@ void *ColorNumberLabel_Init(void *);
 
 /* Creates the label that says which colour is chosen, COLOR and its number. */
 void *ColorNumberLabel_Create(void *arg0) {
-    s32 obj = Memory_New(0x1F0);
+    s32 obj = (s32)Memory_New(0x1F0);
     if (obj != 0) {
         obj = (s32)ColorNumberLabel_Init((void *)obj);
     }
@@ -264,7 +262,7 @@ void MarkNameLabel_SetMark(void *arg0, s32 arg1);
 
 /* Creates the label with the name of a team mark, such as LION or DOG. */
 void *MarkNameLabel_Create(void *arg0, s32 arg1) {
-    s32 obj = Memory_New(0x100);
+    s32 obj = (s32)Memory_New(0x100);
     if (obj != 0) {
         obj = (s32)MarkNameLabel_Init((void *)obj);
     }

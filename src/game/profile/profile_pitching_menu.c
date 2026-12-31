@@ -15,7 +15,8 @@
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
 #include "engine/gfx/file_loader.h"
-void Screen_SetState(void *, s32);
+#include "engine/2d/picture.h"
+#include "game/edit/looks_editor.h"
 /* The files of this page. */
 const s32 gProfilePitchingFiles[4] = { 0x1F, 0x647, 0xD36, 0 };
 #pragma cplusplus on
@@ -23,14 +24,10 @@ class Fn51F124Del { public: virtual ~Fn51F124Del(); };
 #pragma cplusplus reset
 void __destroy_arr(void *, void *, s32, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-void MenuScreen_Refresh(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void *Picture_Create(void *);
-void *Picture_Destroy(void *, s32);
 
 extern void *lbl_1_data_1447FC[];
 extern void *lbl_1_data_144690[];
-s16 *Layout_GetPlace(s32, void *);
 
 #pragma use_lmw_stmw on
 
@@ -198,12 +195,10 @@ struct SurveyPanel {
 extern "C" void ProfilePitchingMenu_PlaceAt(void *, void *, s32);
 extern "C" void ProfilePitchingMenu_PlaceAtOffset(s32, void *, s32, s32, s32);
 extern "C" void ProfilePitchingMenu_ShowStats(void *);
-extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 #define SURVEY_FILE 0xD36
-#define PLACE(n) Layout_GetPlace(SURVEY_FILE, lbl_1_data_144690[n])
+#define PLACE(n) Layout_GetPlace(SURVEY_FILE, (s32)lbl_1_data_144690[n])
 #define NUMBER_BY(n, label, place) \
     ProfilePitchingMenu_PlaceAtOffset((s32)self, self->numbers[n], place, (s32)Pane_GetX(label), (s32)Pane_GetY(label))
 #define NUMBER_AT(n, x, y) ProfilePitchingMenu_PlaceAtOffset((s32)self, self->numbers[n], 13, x, y)
@@ -230,7 +225,7 @@ extern "C" void ProfilePitchingMenu_Build(void *arg0) {
     {
     s32 i;
     s32 width;
-    self->windowPage = (WindowView *)Screen_CreatePanel(Screen_GetLayer(self, 7), 0);
+    self->windowPage = (WindowView *)Screen_CreatePanel((void *)Screen_GetLayer(self, 7), 0);
     Pane_SetRoot(self->windowPage, 0);
     v = PLACE(0);
     width = v[0];
@@ -243,7 +238,7 @@ extern "C" void ProfilePitchingMenu_Build(void *arg0) {
     for (i = 0; i < 14; i++) {
         Pane_SetRoot(self->labelsPage[i], 0);
         Picture_Load(self->labelsPage[i], SURVEY_FILE, lbl_1_data_1446F0[i]);
-        Screen_AttachNode(self->labelsPage[i], Screen_GetLayer(self, 7));
+        Screen_AttachNode(self->labelsPage[i], (void *)Screen_GetLayer(self, 7));
     }
     }
     {
@@ -265,7 +260,7 @@ extern "C" void ProfilePitchingMenu_Build(void *arg0) {
     }
     {
     s16 *v;
-    self->windowGroup = (WindowView *)Screen_CreatePanel(Screen_GetLayer(self, 6), 0);
+    self->windowGroup = (WindowView *)Screen_CreatePanel((void *)Screen_GetLayer(self, 6), 0);
     Pane_SetRoot(self->windowGroup, 0);
     v = PLACE(4);
     dx = v[0];
@@ -278,7 +273,7 @@ extern "C" void ProfilePitchingMenu_Build(void *arg0) {
     for (i = 0; i < 53; i++) {
         Pane_SetRoot(self->labelsGroup[i], 0);
         Picture_Load(self->labelsGroup[i], SURVEY_FILE, lbl_1_data_144728[i]);
-        Screen_AttachNode(self->labelsGroup[i], Screen_GetLayer(self, 6));
+        Screen_AttachNode(self->labelsGroup[i], (void *)Screen_GetLayer(self, 6));
     }
     }
     ProfilePitchingMenu_PlaceAt(self, self->labelsGroup[7], 6);
@@ -290,10 +285,10 @@ extern "C" void ProfilePitchingMenu_Build(void *arg0) {
     ProfilePitchingMenu_PlaceAt(self, self->labelsGroup[14], 12);
 
     for (i = 0; i <= 6; i++) {
-        self->numbers[i] = NumberText_Create(Screen_GetLayer(self, 7), 2, 3);
+        self->numbers[i] = NumberText_Create((void *)Screen_GetLayer(self, 7), 2, 3);
     }
     for (; i < 45; i++) {
-        self->numbers[i] = NumberText_Create(Screen_GetLayer(self, 6), 1, 3);
+        self->numbers[i] = NumberText_Create((void *)Screen_GetLayer(self, 6), 1, 3);
     }
     for (i = 0; i < 45; i++) {
         Pane_SetRoot(self->numbers[i], 0);
@@ -357,11 +352,11 @@ extern "C" void ProfilePitchingMenu_Build(void *arg0) {
     }
     self->page = 0;
     self->group = 15;
-    self->cursorPage = CursorFrame_New(Screen_GetLayer(self, 7), 0);
+    self->cursorPage = CursorFrame_New((void *)Screen_GetLayer(self, 7), 0);
     Pane_SetRoot(self->cursorPage, 0);
     CursorFrame_SetSize(self->cursorPage, 66.0f, 70.0f);
     Pane_SetPosXY(self->cursorPage, Pane_GetX(self->labelsPage[0]), Pane_GetY(self->labelsPage[0]));
-    self->cursorGroup = CursorFrame_New(Screen_GetLayer(self, 6), 0);
+    self->cursorGroup = CursorFrame_New((void *)Screen_GetLayer(self, 6), 0);
     Pane_SetRoot(self->cursorGroup, 0);
     CursorFrame_SetSize(self->cursorGroup, 98.0f, 28.0f);
     Pane_SetPosXY(self->cursorGroup, Pane_GetX(self->labelsGroup[15]), Pane_GetY(self->labelsGroup[15]));
@@ -415,12 +410,12 @@ void ProfilePitchingMenu_Update(void *p) {
 }
 
 void ProfilePitchingMenu_PlaceAt(void *arg0, void *arg1, s32 arg2) {
-    s16 *v = Layout_GetPlace(0xD36, lbl_1_data_144690[arg2]);
+    s16 *v = Layout_GetPlace(0xD36, (s32)lbl_1_data_144690[arg2]);
     Pane_SetPosXY(arg1, v[0], v[1]);
 }
 
 void ProfilePitchingMenu_PlaceAtOffset(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s16 *v = Layout_GetPlace(0xD36, lbl_1_data_144690[arg2]);
+    s16 *v = Layout_GetPlace(0xD36, (s32)lbl_1_data_144690[arg2]);
     Pane_SetPosXY(arg1, (f32)(v[0] + arg3), (f32)(v[1] + arg4));
 }
 
@@ -572,18 +567,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 void *lbl_1_data_1447FC[55] = {
     0, 0, (void *)ProfilePitchingMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)ProfilePitchingMenu_AreFilesReady, (void *)ProfilePitchingMenu_RequestFiles, (void *)Screen_WaitFiles,

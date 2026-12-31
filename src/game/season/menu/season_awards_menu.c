@@ -29,7 +29,7 @@ extern "C" void Screen_Update(void *);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 extern void SeasonScreen_Init(void *);
-extern void *Screen_GetLayer();
+extern s32 Screen_GetLayer(void *, s32);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_14348(void *);
@@ -281,7 +281,7 @@ extern "C" s32 PlayerSearchResultsMenu_SelectOption(Unk55D030 *arg0) {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" s32 ScrollListBase_GetIndex(void);
-extern "C" s32 PlayerSearch_GetResultCount(void *);
+extern "C" s32 PlayerSearch_GetResultCount(u8 *);
 extern "C" s32 PlayerSearch_GetResult(void *, s32);
 extern "C" void ScrollList_SetCount(void *, s32, s32);
 /* Fills the player list with the current search results. */
@@ -292,7 +292,7 @@ extern "C" void PlayerSearchResultsMenu_FillResults(void *arg0) {
     a = ScrollListBase_GetIndex();
     SearchSession_SortResults(SearchSession_Get(), a, *(u8 *)(self + 0x2BA8));
     ((Unk55D030 *)*(void **)(self + 0x2BAC))->vf7C();
-    n = PlayerSearch_GetResultCount(SearchSession_Get());
+    n = PlayerSearch_GetResultCount((u8 *)SearchSession_Get());
     for (i = 0; i < n; i++) {
         v = PlayerSearch_GetResult(SearchSession_Get(), i);
         PlayerSearchResultList_AppendPlayerRow(*(void **)(self + 0x2BAC), (u16)v, ((VtObj55D080 *)arg0)->vfF0((u16)v));
@@ -313,7 +313,7 @@ __declspec(section ".rodata") static TexId55D164 lbl_1_rodata_37C04 = { 0x400000
 extern "C" void PlayerSearchResultsMenu_BuildResultList(void *arg0) {
     f32 pos[4] __attribute__((aligned(16)));
     TexId55D164 id = lbl_1_rodata_37C04;
-    *(void **)((u8 *)arg0 + 0x2BAC) = PlayerSearchResultList_New(arg0, Screen_GetLayer(arg0, 9));
+    *(void **)((u8 *)arg0 + 0x2BAC) = PlayerSearchResultList_New(arg0, (void *)Screen_GetLayer(arg0, 9));
     SeasonLayout_GetPicturePosition(pos, (void *)0x279, id.v);
     (*(Unk55D030 **)((u8 *)arg0 + 0x2BAC))->vf70(pos);
     ((Unk55D030 *)StatsRowList_GetCursor(*(s32 *)((u8 *)arg0 + 0x2BAC), 0))->vf10(1);

@@ -29,6 +29,12 @@
 #include "game/life/life_trait_panel.h"
 #include "game/roster/player_list_sort.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/pane.h"
+#include "game/arrange/edit_team.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/arrange/strength_chart.h"
+#include "game/arrange/team_strength.h"
+#include "game/save/save_jobs.h"
 s32 TeamCounts_GetAll(void *);
 s32 TeamCounts_GetMinors(void *);
 s32 TeamCounts_GetAllFielders(void *);
@@ -37,8 +43,6 @@ void *Player_CreateCopy(void *, void *);
 u8 fn_1_16EA4(void *);
 void EditTeam_SetPlayer(void *, void *, void *);
 void *Player_Destroy(void *, int);
-void *PlayerPickMenu_GetEmptyPlayer(void *);
-void PickSide_AddPlayer(void *, void *, s32);
 #pragma cplusplus on
 class VObjDel30620 {
 public:
@@ -79,8 +83,6 @@ void KeptTeam_AddPlayer(u8 *, void *);
 void EditTeam_CopyOrderBlock(void *, void *);
 extern void *lbl_1_data_3028[];
 extern void *TeamListsMenu_Create(void *);
-extern void *StrengthTable_Create(void *);
-extern void *Pane_Create(void *);
 extern void Arrange_MarkIfChanged(void);
 extern void *memcpy(void *, const void *, u32);
 extern void *memset(void *, int, u32);
@@ -88,7 +90,6 @@ extern void *lbl_1_data_2E98[];
 extern void *ArrangeRosterMenu_Create(void*);
 extern void* Player_GetUniformNumber(void*);
 extern int PlayerList_FreeBlocks(void*);
-extern void PlayerPickMenu_BuildOptions(void*);
 extern u32 gArrangeNeedsSave[];
 int Arrange_IsChanged(void);
 void ArrangeMenu_RequestSave(void* arg0);
@@ -97,9 +98,6 @@ s32 PickHold_GetSide(void *arg0);
 int PickHold_GetIndex(int* arg0);
 s32 TeamCounts_GetFielders(void *arg0);
 void* EditTeam_CountGroups(void* arg0);
-extern void *PickSide_GetPlayer(void *, s32);
-int PlayerPickMenu_IsPlaceFree(void *, void *);
-s32 PlayerPickMenu_GetCursorIndex(u8 *arg0);
 
 void fn_1_2E088(void *arg0) {
     ((u8 *)arg0)[4] = 0;
@@ -270,7 +268,6 @@ void LongNameFilter_Clear(void *arg0) {
 void SaveJob_SetSection(void *arg0, s32 arg1);
 void SaveJob_SetBuffer(void *arg0, s32 arg1, s32 arg2);
 extern void *EditTeam_GetPlayer(void *);
-extern void EditTeam_MoveToEnd(void *, s32);
 void Player_SetLevel(void *arg0, u32 arg1);
 /* Sets the last or first name a filter of the player search asks for, from a copy. */
 void LongNameFilter_SetFrom(void *arg0, void *arg1, u8 arg2) {
@@ -603,12 +600,11 @@ s32 SaveJob_GetBufferSize(void *arg0) {
 
 #pragma dont_inline on
 void fn_1_2E978(void *arg0) {
-    extern void MainSavePort_StartWrite(s32, s32, s32, s32);
     s32 b;
     s32 c;
     c = SaveJob_GetBufferSize(arg0);
     b = SaveJob_GetBuffer(arg0);
-    MainSavePort_StartWrite(M2C_FIELD(arg0, s32 *, 0x38), SaveJob_GetSection(arg0), b, c);
+    MainSavePort_StartWrite((void *)M2C_FIELD(arg0, s32 *, 0x38), SaveJob_GetSection(arg0), (void *)b, c);
 }
 #pragma dont_inline reset
 
@@ -692,7 +688,6 @@ s32 FielderSelectMenu_Destroy(s32 arg0, int arg1) {
 
 /* Gets the Fielder Select screen ready before its files load. */
 void FielderSelectMenu_Init(void *arg0) {
-    void PlayerPickMenu_Init(void *);
     void *fn_1_1B450(void *);
     PlayerPickMenu_Init(arg0);
     fn_1_1B460(fn_1_1B450(arg0), 0);
@@ -700,13 +695,11 @@ void FielderSelectMenu_Init(void *arg0) {
 
 /* Frees the parts of the Fielder Select screen when it closes. */
 void FielderSelectMenu_Release(void *arg0) {
-    void PlayerPickMenu_Release(void *);
     PlayerPickMenu_Release(arg0);
 }
 
 /* One frame of the Fielder Select screen. */
 void FielderSelectMenu_Update(void *arg0) {
-    void PlayerPickMenu_Update(void *);
     PlayerPickMenu_Update(arg0);
 }
 
@@ -747,14 +740,12 @@ extern "C" void FielderSelectMenu_BuildOptions(u8 *arg0) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void PickPage_SetShade(void *, s32);
 extern "C" void* PlayerPickMenu_GetPlaceNumber(void* arg0, void* arg1);
 extern "C" s32 FielderSelectMenu_AddMinorsPlace(void *arg0, void *arg1);
 extern "C" s32 FielderSelectMenu_AddMajorsPlace(void *arg0, void *arg1);
 extern "C" u8 Player_GetMainPosition(void *);
 extern "C" void *EditTeam_GetPlayerAt(void *arg0);
 extern "C" void *EditTeam_GetPlayerCount(void *arg0);
-extern "C" void PickPage_Clear(void *);
 extern "C" int PlayerList_Empty(void* arg0);
 extern "C" void* PlayerPickMenu_GetSide(u8* arg0, s32 arg1);
 #pragma dont_inline on
@@ -925,7 +916,6 @@ typedef struct Rec_2EF00 {
     u8 mDD;
     u32 mE0;
 } Rec_2EF00;
-s32 Traits_Copy(s32 arg0, void *arg1);
 /* Makes a copy of a player. */
 void *Player_CreateCopy(void *arg0, void *arg1) {
     ((Rec_2EF00 *)arg0)->m0 = ((Rec_2EF00 *)arg1)->m0;
@@ -969,7 +959,7 @@ void *Player_CreateCopy(void *arg0, void *arg1) {
     ((Rec_2EF00 *)arg0)->m78 = ((Rec_2EF00 *)arg1)->m78;
     ((Rec_2EF00 *)arg0)->m79 = ((Rec_2EF00 *)arg1)->m79;
     ((Rec_2EF00 *)arg0)->m7A = ((Rec_2EF00 *)arg1)->m7A;
-    Traits_Copy((s32)&((Rec_2EF00 *)arg0)->m7C, &((Rec_2EF00 *)arg1)->m7C);
+    Traits_Copy((void *)((s32)&((Rec_2EF00 *)arg0)->m7C), &((Rec_2EF00 *)arg1)->m7C);
     ((Rec_2EF00 *)arg0)->m90 = ((Rec_2EF00 *)arg1)->m90;
     ((Rec_2EF00 *)arg0)->m91 = ((Rec_2EF00 *)arg1)->m91;
     ((Rec_2EF00 *)arg0)->m92 = ((Rec_2EF00 *)arg1)->m92;
@@ -1029,12 +1019,8 @@ public:
 extern "C" {
 void *PlayerPickMenu_GetSide(u8 *, s32);
 int PlayerList_Empty(void *);
-void PickPage_Clear(void *);
 void *fn_1_16EAC(void *);
-int EditTeam_HasPlayer(u8 *, void *);
 void PlayerPlate_SetMarkVisible(void *, s32);
-void *PlayerPickMenu_GetEmptyPlayer(void *);
-void PickPage_SetShade(void *, s32);
 void *PlayerList_Create(void *);
 void *PlayerList_Destroy(void *, s32);
 void *fn_1_16CE8(void *);
@@ -1130,7 +1116,6 @@ extern "C" void FielderSelectMenu_FillFreePlayers(u8 *self, s32 side, u8 *table,
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" int EditTeam_HasPlayer(u8 *, void *);
 extern "C" u8 Player_GetMainPosition(void *);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -1138,7 +1123,6 @@ struct Item2F84C { virtual void v08(); virtual void v0C(); virtual void v10(s32)
 struct List2F84C { virtual void v08(); virtual void v0C(); virtual void v10(); virtual Item2F84C *v14(s32); };
 struct A2F84C { u8 pad[0x1C0]; List2F84C list; u8 pad2[0x1E8 - 0x1C4]; s32 count; s32 pages; };
 extern "C" void *PlayerPickMenu_GetSide(u8 *, s32);
-extern "C" void PickPage_Clear(void *);
 extern "C" void *PlayerTable_GetById(u16);
 extern "C" void *Roster_GetTeamSlot(u8, s16);
 extern "C" void *Player_Create(void *);
@@ -1147,7 +1131,6 @@ extern "C" void Player_Unpack(void *, void *);
 extern "C" void Player_ReadRosterEntry(void *, void *);
 extern "C" void *fn_1_16EAC(void *);
 extern "C" void PlayerPlate_SetMarkVisible(void *, s32);
-extern "C" void PickPage_SetShade(void *, s32);
 /* Fills the table with the fielders of a club, greying the ones already in the team. */
 extern "C" void FielderSelectMenu_FillClub(u8 *self, s32 arg1, A2F84C *a, s32 team) {
     u8 buf[0xE4];
@@ -1216,7 +1199,6 @@ s32 FielderSelectMenu_CanExchange(u8 *arg0) {
 }
 
 void ArrangeRosterMenu_OpenSearch(void *);
-void SearchedPlayers_SetPosition(u32 arg0);
 #pragma cplusplus on
 class VObj2FBE4 {
 public:
@@ -1246,7 +1228,6 @@ public:
     virtual void vf178(); virtual void vf17C();
 };
 #pragma cplusplus reset
-extern void PlayerPickMenu_StartRemoving(void *);
 void Screen_SetState(void *, s32);
 s32 TeamCounts_GetMinorFielders(void *arg0);
 void ArrangeRosterMenu_KeepTeam(u8 *);
@@ -1509,8 +1490,6 @@ void FielderSelectMenu_FillFreePage(void *arg0, s32 arg1, void *arg2) {
 #pragma use_lmw_stmw on
 /* Fills a list with a page of 22 fielders found with the search. */
 void FielderSelectMenu_FillSearchPage(void *arg0, s32 arg1, void *arg2) {
-    extern s32 SearchedPlayers_GetCount(void);
-    extern s32 SearchedPlayers_GetPlayer(s32);
     extern u8 Player_GetMainPosition(void *);
     extern void *fn_1_16EAC();
     extern void *fn_1_16DF4(void *);
@@ -1519,7 +1498,7 @@ void FielderSelectMenu_FillSearchPage(void *arg0, s32 arg1, void *arg2) {
     s32 count = 0;
     s32 i;
     for (i = 0; i < n; i++) {
-        s32 id = SearchedPlayers_GetPlayer(i);
+        s32 id = (s32)SearchedPlayers_GetPlayer(i);
         if (Player_GetMainPosition((void *)id) != 1) {
             if (count >= start) {
                 fn_1_16EAC(arg2, id);
@@ -1560,8 +1539,6 @@ void FielderSelectMenu_AddFreePages(void *arg0) {
 #pragma use_lmw_stmw reset
 void *ArrangeMenu_Create(void *);
 void TeamListsMenu_Init(void *);
-void *StrengthTable_Destroy(void *, s32);
-void *Pane_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void *TeamListsMenu_Destroy(void *, s32);
 /* Creates the Arrange menu of a team. */
@@ -1808,7 +1785,6 @@ extern "C" void ArrangeMenu_WaitSave(void *arg0) {
 extern "C" int ArrangeMenu_IsOptionActive(void *arg0, s32 arg1);
 extern "C" void Arrange_MarkChanged(void);
 extern "C" void Arrange_KeepRecord(s32);
-extern "C" void SearchedPlayers_Clear(void);
 extern "C" void Scene_SaveCursor(void *, s32, s32);
 /* Opens the screen of the option chosen in the Arrange menu. */
 extern "C" int ArrangeMenu_SelectOption(void *arg0, s32 arg1) {
@@ -1885,9 +1861,7 @@ void ArrangeMenu_RequestSave(void* arg0) {
 }
 
 extern const f32 lbl_1_rodata_B00[];
-extern void *Screen_GetLayer(void *, s32);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
+extern s32 Screen_GetLayer(void *, s32);
 extern void ArrangeMenu_BuildOptions(void *);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
@@ -1901,16 +1875,16 @@ extern "C" void ArrangeMenu_BuildParts(void *arg0) {
     const f32 *c = lbl_1_rodata_B00;
     Math_ClearVec4(v);
     Layout_LoadPoint(v, 0xA99, 0x400000E0);
-    *(void **)(p + 0x3380) = Screen_CreatePanel(Screen_GetLayer(arg0, 0xC), 0);
+    *(void **)(p + 0x3380) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 0xC), 0);
     Pane_SetRoot(*(void **)(p + 0x3380), 0);
     ((Obj30DE0 *)*(void **)(p + 0x3380))->vf3C(c[0], c[1]);
     Pane_SetPosXY(*(void **)(p + 0x3380), v[0], v[1]);
     ArrangeMenu_BuildOptions(arg0);
-    *(void **)(p + 0x337C) = CursorFrame_New(Screen_GetLayer(arg0, 0xC), 6);
+    *(void **)(p + 0x337C) = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xC), 6);
     Pane_SetRoot(*(void **)(p + 0x337C), 0);
     ((Obj30DE0 *)*(void **)(p + 0x337C))->vf10(0);
     CursorFrame_SetSize(*(void **)(p + 0x337C), c[2], c[3]);
-    *(void **)(p + 0x4190) = YesNoWindow_Add(Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
+    *(void **)(p + 0x4190) = YesNoWindow_Add((void *)Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
     YesNoWindow_SetText(*(void **)(p + 0x4190), Arrange_GetHelpText(2), 1, 1, 0x19);
     ArrangeMenu_BuildStrength(arg0);
 }
@@ -1921,8 +1895,6 @@ class Unk30F2CSub {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
 };
-extern "C" void Pane_GetWorldPos(f32 *, void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 /* Puts the cursor of the Arrange menu on the chosen option. */
 extern "C" void ArrangeMenu_DrawCursor(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
@@ -1939,10 +1911,8 @@ extern "C" void ArrangeMenu_DrawCursor(void *arg0) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 struct O30FC0 { u8 x[0x100]; };
-extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" s32 Pane_GetPos(void *);
-extern "C" void Pane_SetPos(void *, s32);
+extern "C" s32 Screen_GetLayer(void *, s32);
+extern "C" void Pane_SetPos(void *, void *);
 typedef struct { s32 v[7]; } Table30FC0;
 
 const f32 lbl_1_rodata_B00[4] = { 504.0f, 78.0f, 65.0f, 54.0f };
@@ -1962,15 +1932,15 @@ void ArrangeMenu_BuildOptions(void *arg0) {
 
     Table30FC0 ids = lbl_1_rodata_B18;
     for (s32 i = 0; i < 7; i++) {
-        Screen_AttachNode(&self->label[i], Screen_GetLayer(arg0, 0xC));
+        Screen_AttachNode(&self->label[i], (void *)Screen_GetLayer(arg0, 0xC));
         Pane_SetRoot(&self->label[i], 0);
         Picture_Load(&self->label[i], 0xA99, ids.v[i]);
     }
     for (s32 i = 0; i < 7; i++) {
-        Screen_AttachNode(&self->mark[i], Screen_GetLayer(arg0, 0xC));
+        Screen_AttachNode(&self->mark[i], (void *)Screen_GetLayer(arg0, 0xC));
         Pane_SetRoot(&self->mark[i], 0);
         Picture_Load(&self->mark[i], 0xA99, 0x40000EA4);
-        Pane_SetPos(&self->mark[i], Pane_GetPos(&self->label[i]));
+        Pane_SetPos(&self->mark[i], (void *)Pane_GetPos(&self->label[i]));
         ((Obj2FDA4 *)(&self->mark[i]))->vf10(0);
     }
     if (Team_IsAllStar(((u8 *(*)(void))Arrange_GetEditedSlot)()[2]) != 0) {
@@ -1996,18 +1966,8 @@ extern "C" s32 TeamStrength_GetPlayerCount(s32 *arg0, s32 arg1);
 extern "C" int StrengthTable_GetTeamCount(int *arg0);
 #pragma dont_inline on
 typedef struct { f32 x, y; } __attribute__((aligned(16))) V31170;
-extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void *StrengthChart_CreateIn(void *);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void StrengthTable_Fill(void *);
-extern "C" u8 *StrengthTable_FindTeam(u8 *, s32);
-extern "C" s32 StrengthTable_GetRank(u8 *, s32, s32);
-extern "C" void StrengthChart_SetValue(void *, u32, f32);
-extern "C" s32 TeamStrength_GetScore(void *, s32);
-extern "C" void StrengthChart_SetBar(void *, s32, f32);
-extern "C" void StrengthChart_SetRank(void *, s32, u32);
-extern "C" void StrengthChart_SetCount(void *, s32, u32);
 struct Scene31170 {
     u8 pad0[0x41A0];
     u8 panel[0xE0];
@@ -2021,7 +1981,7 @@ void ArrangeMenu_BuildStrength(void *self) {
     s32 kind;
     void *info;
     s32 j;
-    Screen_AttachNode(((Scene31170 *)self)->panel, Screen_GetLayer(self, 0xB));
+    Screen_AttachNode(((Scene31170 *)self)->panel, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(((Scene31170 *)self)->panel, 0);
     Math_ClearVec4(&v);
     Layout_LoadPoint(&v, 0xA99, 0x4000010C);
@@ -2042,8 +2002,8 @@ void ArrangeMenu_BuildStrength(void *self) {
     }
     for (j = 0; j < 20; j++) {
         StrengthChart_SetValue(((Scene31170 *)self)->chart, j, ((f32 (*)(void *, s32))TeamStrength_GetValue)(info, j));
-        s32 rate = TeamStrength_GetScore(info, j);
-        StrengthChart_SetBar(((Scene31170 *)self)->chart, j, rate);
+        s32 rate = TeamStrength_GetScore((u8 *)info, j);
+        StrengthChart_SetBar((u8 *)(((Scene31170 *)self)->chart), (s32)j, rate);
         StrengthChart_SetRank(((Scene31170 *)self)->chart, StrengthTable_GetRank(((Scene31170 *)self)->data, kind, j), j);
     }
 }
@@ -2076,7 +2036,6 @@ f32 TeamStrength_GetValue(f32 *arg0, s32 arg1) {
     return arg0[arg1 + 8];
 }
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern const f32 lbl_1_rodata_B10[];
 /* Changes between seeing the players and the strength figure of the team. */
 void ArrangeMenu_SwapView(void * self_) {
@@ -2111,7 +2070,6 @@ int StrengthTable_GetCountField(int* arg0) { return arg0[1]; }
 void *ArrangeRosterMenu_Create(void *arg0) {
     extern void *lbl_1_data_3118[];
     void PlayerPickMenu_Create(void *);
-    void *EditTeam_Create(void *);
     void *Arrange_GetEditedSlot(void);
     void Arrange_SortPlayers(void);
     void ArrangeRosterMenu_ReadTeam(void *);
@@ -2126,7 +2084,6 @@ void *ArrangeRosterMenu_Create(void *arg0) {
 
 /* Frees the base of Pitcher Select and Fielder Select. */
 void *ArrangeRosterMenu_Destroy(void *arg0, int arg1) {
-    extern void *EditTeam_Destroy(void *, int);
     extern void PlayerPickMenu_Destroy(void *, int);
     if (arg0 != 0) {
         EditTeam_Destroy((char *)arg0 + 0xA9D0, -1);
@@ -2138,11 +2095,9 @@ void *ArrangeRosterMenu_Destroy(void *arg0, int arg1) {
 
 /* Tells whether there are players kept from the search. */
 s32 ArrangeRosterMenu_HasSearched(void) {
-    s32 SearchedPlayers_GetCount(void);
     return SearchedPlayers_GetCount() != 0;
 }
 #pragma cplusplus on
-extern "C" void *PickSide_GetPage(void*);
 struct Scene315F0 {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
@@ -2160,10 +2115,8 @@ struct Scene315F0 {
     virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14C(); virtual void v150(); virtual void v154();
     virtual void v158(); virtual void v15C(); virtual void v160(); virtual void setRow(s32, void *, s32); virtual void refresh(); virtual void setColumn(s32, void *, s32);
 };
-extern "C" void fn_1_4F524(void *);
 extern "C" s32 Team_GetByListPlace(s32);
 extern "C" void *TeamPicker_SetTeam(void *, s32);
-extern "C" void PlayerPickMenu_ShowTeam(void *, s32, s32);
 /* Fills the bar of teams: the clubs by division, free players, made ones and the ones searched. */
 extern "C" void ArrangeRosterMenu_FillTeamBar(u8 *self) {
     fn_1_4F524(self);
@@ -2198,12 +2151,11 @@ void fn_1_31858(void) {
 }
 
 #pragma cplusplus on
-extern "C" s32 PlayerPickMenu_IsSpecialList(void *, s32);
 /* Fills a table with my team, a club or one of the other lists. */
 extern "C" void ArrangeRosterMenu_FillTable(VObj2FBE4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (Team_IsArrange(arg3) != 0) {
         arg0->vf16C(arg1, arg2, 0);
-    } else if (PlayerPickMenu_IsSpecialList(arg0, arg3) != 0) {
+    } else if ((s32)PlayerPickMenu_IsSpecialList(arg0, (void *)arg3) != 0) {
         arg0->vf170(arg1, arg2, arg3);
     } else {
         arg0->vf174(arg1, arg2, arg3);
@@ -2221,8 +2173,6 @@ u8 *Arrange_GetSlot(u32);
 void Arrange_SetEditedSlot(u32);
 u8 Arrange_CountPlayers(void);
 u8 *Arrange_GetEditedPlayer(s32);
-void EditTeam_CopyOrders(void *, void *);
-void EditTeam_ReadOrders(u8 *, u8 *);
 s32 EditTeam_ClearPlayers(void *);
 void *EditTeam_AddPlayer(void *);
 #pragma use_lmw_stmw on
@@ -2363,7 +2313,6 @@ struct V31A64 {
     virtual void vf184(u8, void *);
     virtual void vf188(s32, void *, void *);
 };
-extern "C" void EditTeam_SwapPlayers(void *, s32, s32);
 /* Exchanges two players, or brings one from another list into the team, or changes his squad. */
 extern "C" s32 ArrangeRosterMenu_Exchange(u8 *self) {
     void *a;
@@ -2469,11 +2418,7 @@ s32 ArrangeRosterMenu_RemovePlayer(void *arg0) {
 }
 #pragma opt_common_subs reset
 void* PlayerPickMenu_GetSide(u8* arg0, s32 arg1);
-extern void *PickSide_GetPage(void*);
 void *PlayerPickMenu_GetSidePage(u8 *arg0, s32 arg1);
-int EditTeam_CountPosition(u8 *, u32);
-int EditTeam_HasPlayer(u8 *, void *);
-void PositionBoard_SetCount(void *, s32, s32);
 void PlayerPlate_SetMarkVisible(void *, s32);
 #pragma dont_inline on
 #pragma opt_common_subs off
@@ -2538,7 +2483,6 @@ typedef struct {
 } D320EC;
 typedef struct { T320EC a[9]; T320EC b[9]; u8 order[40]; u8 flag; } S320EC;
 extern void Player_SetRecordTeam(void *, u8);
-extern void OrderEntry_Copy(void *, void *);
 extern void *EditTeam_GetPlayerCount(void *);
 extern void *EditTeam_GetPlayerAt(void *);
 extern void Player_SetSavedNameLetter(u16 *, s32, u16);
@@ -2569,8 +2513,8 @@ void ArrangeRosterMenu_KeepTeam(u8 *self) {
     }
     src = (S320EC *)EditTeam_GetOrders(self + 0xA9D0);
     for (j = 0; j < 9; j++) {
-        OrderEntry_Copy(&d->a[j], &src->a[j]);
-        OrderEntry_Copy(&d->b[j], &src->b[j]);
+        OrderEntry_Copy(&d->a[j], (u8 *)&src->a[j]);
+        OrderEntry_Copy(&d->b[j], (u8 *)&src->b[j]);
     }
     d->flag = src->flag;
     for (k = 0; k < 40; k++) {
@@ -2636,7 +2580,6 @@ void EditTeam_CopyOrderBlock(void *__restrict arg0, void * src_) {
 }
 #pragma pop
 
-extern void SearchedPlayers_ClearOnLeave(void);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *Player_Create(void *);
 extern void *Player_Destroy(void *, int);
@@ -3079,9 +3022,7 @@ extern void SaveJob_Open();
 extern void SaveJob_OpenForCheck();
 extern void Screen_ForgetChild(void *, void *);
 extern void Screen_RunState(void *);
-extern void PlayerPickMenu_LoadFiles(void *);
 extern void Screen_WaitFiles(void *);
-extern void PlayerPickMenu_Build(void *);
 extern void Screen_UpdateLeave(void *);
 extern void LineupMenu_UpdateSheet(void *);
 extern void Screen_EndSheet(void *);
@@ -3090,10 +3031,8 @@ extern void Screen_Suspend(void *);
 extern void Screen_Resume(void *);
 extern void fn_1_14348(void);
 extern void fn_1_14344(void);
-extern void PlayerPickMenu_Refresh(void *);
 extern void fn_1_14340(void);
 extern void fn_1_1433C(void);
-extern void PlayerPickMenu_EndEnter(void *);
 extern void fn_1_14338(void);
 extern void fn_1_14334(void);
 extern void fn_1_14330(void);
@@ -3102,38 +3041,12 @@ extern void Screen_GoToNextScene(void *);
 extern void *fn_1_10CA0(void *);
 extern void LineupMenu_BuildParts(void *);
 extern u8 LineupMenu_GetTeam(void *);
-extern void PlayerPickMenu_BuildParts(void *);
-extern void PlayerPickMenu_AddHelp(void *);
-extern void PlayerPickMenu_DrawCursor(u8 *);
-extern void PlayerPickMenu_DrawCards(void *);
-extern void PlayerPickMenu_UpdateOptions(void *);
-extern void PlayerPickMenu_UpdateTable(void *);
-extern void PlayerPickMenu_WaitAnswer(void *);
-extern void PlayerPickMenu_WaitNotice(u8 *);
-extern void PlayerPickMenu_EnterFromRight(void *);
-extern void PlayerPickMenu_EnterFromLeft(void *);
-extern void PlayerPickMenu_CancelOptions(void *);
-extern void PlayerPickMenu_MoveUp(void *);
-extern void PlayerPickMenu_MoveDown(void *);
-extern void PlayerPickMenu_MoveLeft(void *);
-extern void PlayerPickMenu_MoveRight(void *);
-extern void PlayerPickMenu_Accept(u8 *);
-extern void PlayerPickMenu_Cancel(void *);
-extern void PlayerPickMenu_ShowPrevTeam(u8 *);
-extern void PlayerPickMenu_ShowNextTeam(u8 *);
-extern void PlayerPickMenu_ShowPrevGroup(u8 *);
-extern void PlayerPickMenu_ShowNextGroup(u8 *);
-extern void PlayerPickMenu_EndTeamSlide(u8 *);
-extern void PlayerPickMenu_EndPageSlide(void *);
 extern void TeamListsMenu_LoadFiles(void *);
 extern void Screen_UpdateSheet(void *);
 extern void fn_1_17308(void *);
 extern void fn_1_1431C(void);
 extern void TeamListsMenu_BuildLogo(void *);
 extern void TeamListsMenu_FillLists(void *, void *, void *);
-extern void PlayerPickMenu_Release(void *);
-extern void PlayerPickMenu_Init(void *);
-extern void PlayerPickMenu_Update(void *);
 extern s32 fn_1_14328(void);
 
 void *lbl_1_data_2E18[32] = {

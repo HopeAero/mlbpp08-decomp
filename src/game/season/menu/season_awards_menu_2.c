@@ -55,7 +55,7 @@ struct Obj56562C {
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
 #pragma cplusplus reset
-extern void *Screen_GetLayer();
+extern s32 Screen_GetLayer(void *, s32);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_14348(void *);
@@ -403,8 +403,8 @@ extern "C" void SeasonAwardsMenu_UpdatePageFade(Screen55D *self) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void ScrollPageCounter_SetCurrent(void *, s32);
-extern "C" void Awards_GetWinner(Player55D *, s32, s32);
+extern "C" void ScrollPageCounter_SetCurrent(void *, u8 *);
+extern "C" void Awards_GetWinner(void *, s32, void *);
 extern "C" void PlayerNameCard_ShowRecord(void *, void *);
 /* shows the parts of a page and fades them in or out */
 extern "C" void SeasonAwardsMenu_DrawAwardPage(Screen55D *self, s32 page, f32 alpha) {
@@ -440,7 +440,7 @@ extern "C" void SeasonAwardsMenu_DrawAwardPage(Screen55D *self, s32 page, f32 al
     } else {
         league = 1;
     }
-    ScrollPageCounter_SetCurrent(self->pageMarks, page + 1);
+    ScrollPageCounter_SetCurrent(self->pageMarks, (u8 *)(page + 1));
     for (i = 0; i < 17; i++) {
         if (i < 5) {
             switch (i) {
@@ -454,7 +454,7 @@ extern "C" void SeasonAwardsMenu_DrawAwardPage(Screen55D *self, s32 page, f32 al
             Node_SetAlphaTree(self->name[i], alpha);
             {
                 Player55D player;
-                Awards_GetWinner(&player, who, league);
+                Awards_GetWinner(&player, who, (void *)league);
                 PlayerNameCard_ShowRecord(self->name[i], &player);
             }
         } else if (i < 15) {
@@ -501,7 +501,7 @@ extern "C" void SeasonAwardsMenu_DrawAwardPage(Screen55D *self, s32 page, f32 al
                 self->name[i]->show(2 <= page && page <= 5);
                 Node_SetAlphaTree(self->name[i], alpha);
                 Player55D player;
-                Awards_GetWinner(&player, who, league);
+                Awards_GetWinner(&player, who, (void *)league);
                 PlayerNameCard_ShowRecord(self->name[i], &player);
             }
         } else if (i == 15) {
@@ -585,21 +585,21 @@ extern "C" void SeasonAwardsMenu_BuildAwardPages(Screen55D *self) {
     V55D step;
     s32 i;
 
-    self->title = (Picture55D *)Picture_AddFromFile(Screen_GetLayer(self, 12), 0xBDE, titleTex55D, 0);
+    self->title = (Picture55D *)Picture_AddFromFile((void *)Screen_GetLayer(self, 12), 0xBDE, titleTex55D, 0);
     Pane_SetRoot(self->title, 0);
-    self->subtitle = (Picture55D *)Picture_AddFromFile(Screen_GetLayer(self, 12), 0xBDE, subtitleTex55D, 0);
+    self->subtitle = (Picture55D *)Picture_AddFromFile((void *)Screen_GetLayer(self, 12), 0xBDE, subtitleTex55D, 0);
     Pane_SetRoot(self->subtitle, 0);
-    self->help = (Picture55D *)Picture_AddFromFile(Screen_GetLayer(self, 12), 0xBDE, helpTex55D, 0);
+    self->help = (Picture55D *)Picture_AddFromFile((void *)Screen_GetLayer(self, 12), 0xBDE, helpTex55D, 0);
     Pane_SetRoot(self->help, 0);
-    self->arrows = (Picture55D *)SeasonHelpArrows_New(Screen_GetLayer(self, 12));
+    self->arrows = (Picture55D *)SeasonHelpArrows_New((void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(self->arrows, 0);
     PageArrows_MoveIconsToLayout(self->arrows, 0xBDE, arrowPos55D);
     SeasonHelpArrows_SetButtonPositions(self->arrows, 0xBDE, barPos55D);
-    self->pageMarks = ScrollPageCounter_New(Screen_GetLayer(self, 12));
+    self->pageMarks = ScrollPageCounter_New((void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(self->pageMarks, 0);
     ScrollPageCounter_SetPositions(self->pageMarks, 0xBDE, markPos55D);
     ScrollPageCounter_SetTotal(self->pageMarks, 7);
-    self->panel = (Picture55D *)Window_New(Screen_GetLayer(self, 4));
+    self->panel = (Picture55D *)Window_New((void *)Screen_GetLayer(self, 4));
     Pane_SetRoot(self->panel, 0);
     {
         V55D at;

@@ -10,6 +10,7 @@
 #include "game/arrange/arrange_teams_menu.h"
 #include "game/roster/pitch_chart.h"
 #include "game/save/save_states.h"
+#include "game/save/save_jobs.h"
 extern void *lbl_1_data_68C8[];
 typedef struct L607_Inner { s32 unk_0; u8 pad[8]; u8 unk_C; } L607_Inner;
 typedef struct L607_Obj { u8 pad[8]; s32 *unk_8; L607_Inner *unk_C; } L607_Obj;
@@ -21,11 +22,11 @@ typedef struct L62010_Entry {
     s32 unk8;
 } L62010_Entry;
 
-extern void *Picture_ResolveData(s32, void *);
+extern void *Picture_ResolveData(s32, u32);
 extern void *lbl_1_data_6784[];
 extern void* Match_GetMenuSide(void);
-extern void* Input_GetSidePort(void*);
-extern void* Input_GetControllerType(void*);
+extern s32 Input_GetSidePort(s32);
+extern u32 Input_GetControllerType(s32);
 void* Input_FindButtonPicture(void*, void*, void*);
 extern void SaveBlock_SetFileState(void *, int);
 #pragma cplusplus on
@@ -146,9 +147,6 @@ public:
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(void *);
 };
-extern "C" void SaveWindow_Update(void *);
-extern "C" s32 SaveWindow_TakeClosed(void *);
-extern "C" void *SaveWindow_GetMessage(void *);
 class L61830_Dev { public: s32 unk0; u8 pad4[8]; u8 unkC; };
 class L61830_A { public: u8 pad0[0xC]; virtual ~L61830_A(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); };
 class L61830_B { public: u8 pad0[0xC]; L61830_Dev *unkC; virtual ~L61830_B(); };
@@ -230,7 +228,7 @@ extern "C" {
 class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
-void Input_GetButtonPicture(void* arg0, void* arg1);
+void Input_GetButtonPicture(s32, void *);
 #define F(o) (*(f32 *)(tbl + (o)))
 #define OB(o) (*(C58FF8 **)(p + (o)))
 
@@ -488,7 +486,7 @@ extern "C" void Pane_Draw(void *);
 #pragma scheduling on
 
 
-extern "C" void Input_GetButtonPicture(void* arg0, void* arg1);
+extern "C" void Input_GetButtonPicture(s32, void *);
 
 
 #pragma dont_inline on
@@ -513,7 +511,7 @@ extern "C" void *ButtonPicture_New(void *arg0) {
         Screen_AttachNode(p, arg0);
         saved = Picture_IsAutoPos(p);
         Picture_SetAutoPos(p, 0);
-        Picture_SetData(p, Input_FindButtonPicture(0, Input_GetControllerType(Input_GetSidePort(Match_GetMenuSide())), 0));
+        Picture_SetData(p, Input_FindButtonPicture(0, (void *)Input_GetControllerType((s32)((void *)Input_GetSidePort((s32)Match_GetMenuSide()))), 0));
         Picture_SetAutoPos(p, saved);
     }
     return p;
@@ -531,8 +529,8 @@ extern "C" void *ButtonPicture_New(void *arg0) {
 
 extern void *lbl_1_data_6784[];
 extern void* Match_GetMenuSide(void);
-extern void* Input_GetSidePort(void*);
-extern void* Input_GetControllerType(void*);
+extern s32 Input_GetSidePort(s32);
+extern u32 Input_GetControllerType(s32);
 void* Input_FindButtonPicture(void*, void*, void*);
 
 /* Puts away a picture of a button. */
@@ -554,16 +552,19 @@ typedef struct L5F930_Obj {
 } L5F930_Obj;
 #pragma scheduling on
 /* Changes which button the picture shows. */
-void ButtonPicture_SetButton(void* arg0, void* arg1, void* arg2) {
+void ButtonPicture_SetButton(void* arg0, s32 arg1_, s32 arg2_) {
+    void* arg1 = (void*)arg1_;
+    void* arg2 = (void*)arg2_;
     s32 saved = Picture_IsAutoPos(arg0);
     Picture_SetAutoPos(arg0, 0);
-    Picture_SetData(arg0, Input_FindButtonPicture(arg1, Input_GetControllerType(Input_GetSidePort(Match_GetMenuSide())), arg2));
+    Picture_SetData(arg0, Input_FindButtonPicture(arg1, (void *)Input_GetControllerType((s32)((void *)Input_GetSidePort((s32)Match_GetMenuSide()))), arg2));
     Picture_SetAutoPos(arg0, saved);
 }
 
 /* Gives the picture of a button for the controller in use. */
-void Input_GetButtonPicture(void* arg0, void* arg1) {
-    Input_FindButtonPicture(arg0, Input_GetControllerType(Input_GetSidePort(Match_GetMenuSide())), arg1);
+void Input_GetButtonPicture(s32 arg0_, void* arg1) {
+    void* arg0 = (void*)arg0_;
+    Input_FindButtonPicture(arg0, (void *)Input_GetControllerType((s32)((void *)Input_GetSidePort((s32)Match_GetMenuSide()))), arg1);
 }
 
 extern void Pane_Update(void *);
@@ -572,7 +573,7 @@ s32 lbl_1_data_65C8[23] = {0x400a83e8,0x400a8430,0x400a8478,0x400a84c0,0x400a82c
 static s32 t5F78C_1[23] = {0x400a8e84,0x400a8ecc,0x400a8f14,0x400a8fec,0x400a8df4,0x400a8e3c,0x400a8df4,0x400a8e3c,0x400a8f5c,0x400a8fa4,0x400a8df4,0x400a8e3c,0x400a8b24,0x400a8b6c,0x400a8d1c,0x400a8d64,0x400a8dac,0x400a8c8c,0x400a8fec,0x400a8f5c,0x400a8df4,0x400a8e3c,0x400a8b6c};
 static s32 t5F78C_2[23] = {0x400a8a94,0x400a89bc,0x400a9304,0x400a92bc,0x400a910c,0x400a9154,0x400a910c,0x400a9154,0x400a907c,0x400a90c4,0x00000000,0x00000000,0x400a8b24,0x400a8b6c,0x00000000,0x00000000,0x00000000,0x400a8cd4,0x400a92bc,0x400a8a4c,0x400a8a04,0x400a8bb4,0x400a8b6c};
 static s32 t5F78C_3[23] = {0x400a8a94,0x400a89bc,0x400a9274,0x400a922c,0x400a919c,0x400a91e4,0x400a919c,0x400a91e4,0x00000000,0x00000000,0x00000000,0x00000000,0x400a8b24,0x400a8b6c,0x400a8d1c,0x400a8d64,0x400a8dac,0x400a8cd4,0x400a922c,0x400a8a94,0x400a8a94,0x400a8bb4,0x400a8b6c};
-extern void *Picture_ResolveData(s32, void *);
+extern void *Picture_ResolveData(s32, u32);
 /* Gives the picture of a button for a given kind of controller. */
 void *Input_FindButtonPicture(void *a0, void *a1, void *a2) {
     s32 i = (s32)a0;
@@ -590,24 +591,24 @@ void *Input_FindButtonPicture(void *a0, void *a1, void *a2) {
     p = tbl[i];
     if (p != 0) {
         if (a2 != 0 && mode == 0) {
-            if (i == 2) return Picture_ResolveData(0x1f, (void *)0x400a8b24);
-            if (i == 3 || i == 0x12) return Picture_ResolveData(0x1f, (void *)0x400a8b6c);
-            if (i == 4 || i == 6) return Picture_ResolveData(0x1f, (void *)0x400a8bb4);
-            if (i == 5 || i == 7) return Picture_ResolveData(0x1f, (void *)0x400a8bfc);
-            return Picture_ResolveData(0x1f, (void *)p);
+            if (i == 2) return Picture_ResolveData(0x1f, 0x400a8b24);
+            if (i == 3 || i == 0x12) return Picture_ResolveData(0x1f, 0x400a8b6c);
+            if (i == 4 || i == 6) return Picture_ResolveData(0x1f, 0x400a8bb4);
+            if (i == 5 || i == 7) return Picture_ResolveData(0x1f, 0x400a8bfc);
+            return Picture_ResolveData(0x1f, (u32)((void *)p));
         }
         if (a2 != 0 && mode == 1) {
             switch ((u32)i) {
-            case 2: return Picture_ResolveData(0x1f, (void *)0x400a8a04);
-            case 3: case 18: return Picture_ResolveData(0x1f, (void *)0x400a8a4c);
-            case 4: case 6: return Picture_ResolveData(0x1f, (void *)0x400a94d0);
-            case 5: case 7: return Picture_ResolveData(0x1f, (void *)0x400a9440);
-            case 8: return Picture_ResolveData(0x1f, (void *)0x400a9488);
-            case 9: return Picture_ResolveData(0x1f, (void *)0x400a9034);
-            default: return Picture_ResolveData(0x1f, (void *)p);
+            case 2: return Picture_ResolveData(0x1f, 0x400a8a04);
+            case 3: case 18: return Picture_ResolveData(0x1f, 0x400a8a4c);
+            case 4: case 6: return Picture_ResolveData(0x1f, 0x400a94d0);
+            case 5: case 7: return Picture_ResolveData(0x1f, 0x400a9440);
+            case 8: return Picture_ResolveData(0x1f, 0x400a9488);
+            case 9: return Picture_ResolveData(0x1f, 0x400a9034);
+            default: return Picture_ResolveData(0x1f, (u32)((void *)p));
             }
         }
-        return Picture_ResolveData(0x1f, (void *)p);
+        return Picture_ResolveData(0x1f, (u32)((void *)p));
     }
     return 0;
 }
@@ -663,7 +664,6 @@ void SaveFile_ReadResult(s32 *p) {
 
 
 extern void NandFile_StartCheck(void*);
-extern void NandFile_StartWrite(void*, s32, s32, s32, s32);
 extern void *lbl_1_data_6808[];
 extern void* lbl_1_bss_7318[];
 void SaveFile_StartCheck(void* arg0) {
@@ -690,12 +690,11 @@ void SaveFile_StartDelete(void* arg0) {
 }
 
 void SaveFile_StartWrite(void* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    NandFile_StartWrite((char*)arg0 + 8, arg4, arg1, arg2, arg3);
+    NandFile_StartWrite((char*)arg0 + 8, arg4, (void *)arg1, arg2, arg3);
 }
 
-extern void NandFile_StartRead(void*, s32, s32, s32, s32);
 void SaveFile_StartRead(void* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    NandFile_StartRead((char*)arg0 + 8, arg4, arg1, arg2, arg3);
+    NandFile_StartRead((char*)arg0 + 8, arg4, (void *)arg1, arg2, arg3);
 }
 
 extern void NandFile_StartOpenCheck(void*);
@@ -1093,7 +1092,8 @@ void *SaveHandler_Create(void *arg0) {
     return arg0;
 }
 
-int SaveHandler_Destroy(int arg0, int arg1) {
+int SaveHandler_Destroy(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);
@@ -1176,7 +1176,8 @@ void *SaveLayout_Create(void *arg0) {
     return arg0;
 }
 
-int SaveLayout_Destroy(int arg0, int arg1) {
+int SaveLayout_Destroy(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);
@@ -1197,7 +1198,8 @@ void **FileStates_Create(void **arg0) {
     return arg0;
 }
 
-int FileStates_Destroy(int arg0, int arg1) {
+int FileStates_Destroy(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);
@@ -1256,7 +1258,7 @@ extern "C" void SaveStep_Update(L60D60_Obj *arg0) {
         return;
     }
     if (SaveWindow_TakeClosed(arg0->unk8[1]) != 0) {
-        arg0->vf24(SaveWindow_GetMessage(arg0->unk8[1]));
+        arg0->vf24((void *)SaveWindow_GetMessage(arg0->unk8[1]));
     } else {
         switch (arg0->unk0) {
             case 0:
@@ -1579,7 +1581,7 @@ void *ReadStep_Create(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void MessageStep_Start(L612F0_Obj *arg0) {
-    arg0->vf44(SaveWindow_GetMessage(arg0->unk8->unk4));
+    arg0->vf44((void *)SaveWindow_GetMessage(arg0->unk8->unk4));
 }
 #pragma cplusplus reset
 

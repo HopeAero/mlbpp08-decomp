@@ -191,7 +191,8 @@ extern "C" void SpeechBalloon_SetKind(Obj5A7008 *arg0, u32 arg1) {
 }
 #pragma cplusplus reset
 
-void SpeechBalloon_SetMessage(void *arg0, s32 arg1) {
+void SpeechBalloon_SetMessage(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0xF0) = arg1;
 }
 

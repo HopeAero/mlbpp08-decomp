@@ -12,6 +12,9 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "engine/math/vec.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/ui/blinker.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -459,7 +462,6 @@ static inline void Copy105310(A105310 *dst, A105310 *s, B105310 *q) {
 
 #pragma scheduling reset
 extern void *lbl_1_data_19A58[];
-extern u32 Engine_GetFrameCount(void);
 #pragma scheduling on
 #pragma cplusplus on
 
@@ -493,7 +495,7 @@ extern "C" void *RotationBadge_Destroy(void *arg0, s32 arg1) {
 }
 
 extern "C" void RotationBadge_Draw(void *arg0) {
-    if (Engine_GetFrameCount() % 5 == 0) {
+    if ((u32)Engine_GetFrameCount() % 5 == 0) {
         (*((u8 *)arg0 + 0xF8))++;
         if (*((u8 *)arg0 + 0xF8) > 9) {
             *((u8 *)arg0 + 0xF8) = 0;
@@ -629,11 +631,8 @@ struct V105B10 { virtual void v08(); virtual void v0C(); virtual void v10(s32); 
 struct Vec105B10 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct S105B10 : public V105B10 { u8 p0[0x14C - 4]; s32 x14c; u8 p1[0x180 - 0x150]; Vec105B10 x180; Vec105B10 x190; s32 x1a0; void *x1a4; V105B10 *x1a8; void *x1ac; };
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern "C" void SeasonLayout_GetPictureSpan(void *, s32, s32, s32);
-extern "C" void Vec_Divide(void *, void *, f32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" V105B10 *Label_Add(void *, s32, s32);
-extern "C" void AcceptPrompt_SetPos(void *, void *);
 extern s32 lbl_1_rodata_14CE8;
 extern const f32 lbl_1_rodata_EEC8[];
 extern "C" s32 SkipMessageWindow_Build(S105B10 *self, void *arg1) {
@@ -647,7 +646,7 @@ extern "C" s32 SkipMessageWindow_Build(S105B10 *self, void *arg1) {
     self->x180.z = v50.z;
     self->x180.w = v50.w;
     Vec105B10 v40;
-    SeasonLayout_GetPictureSpan(&v40, lbl_1_rodata_EEB8[self->x1a0], lbl_1_data_19AA8[self->x1a0][0], lbl_1_data_19AA8[self->x1a0][1]);
+    SeasonLayout_GetPictureSpan(&v40, (void *)lbl_1_rodata_EEB8[self->x1a0], lbl_1_data_19AA8[self->x1a0][0], lbl_1_data_19AA8[self->x1a0][1]);
     self->x190.x = v40.x;
     self->x190.y = v40.y;
     self->x190.z = v40.z;
@@ -656,7 +655,7 @@ extern "C" s32 SkipMessageWindow_Build(S105B10 *self, void *arg1) {
     self->v3C(self->x190.x, self->x190.y);
     self->x1a4 = Node_AddChild(self);
     Vec105B10 v30;
-    Vec_Divide(&v30, &self->x190, lbl_1_rodata_EEC8[0]);
+    Vec_Divide((f32 *)&v30, &self->x190, lbl_1_rodata_EEC8[0]);
     Pane_SetPos(self->x1a4, &v30);
     self->x1a8 = Label_Add(self->x1a4, 0x80, (u16)lbl_1_rodata_14CE8);
     ((void (*)(void *, s32))Pane_SetRoot)(self->x1a8, 0);

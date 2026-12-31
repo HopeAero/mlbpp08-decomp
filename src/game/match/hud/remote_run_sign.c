@@ -8,6 +8,7 @@
 #include "engine/file/file_data.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/system/mode_loader.h"
+#include "game/screen.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -57,7 +58,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gMatch;
 extern void *lbl_1_data_EC48[];
 extern void RemoteRunSign_Build(void *, s32);
@@ -560,22 +560,22 @@ extern "C" void RemoteRunSign_Build(void *arg0, s32 parent)
     u8 first = gMatch[3] ^ gMatch[2];
     for (i = 0; i < 2; i++) {
         s16 *p;
-        Screen_AttachNode(&self->a[i], parent);
-        Screen_AttachNode(&self->b[i], (s32)&self->a[i]);
+        Screen_AttachNode(&self->a[i], (void *)parent);
+        Screen_AttachNode(&self->b[i], (void *)&self->a[i]);
         Pane_SetRoot(&self->b[i], 0);
-        Screen_AttachNode(&self->c[i], (s32)&self->a[i]);
+        Screen_AttachNode(&self->c[i], (void *)&self->a[i]);
         Pane_SetRoot(&self->c[i], 0);
         Picture_Load(&self->c[i], 0xDAF, 0x400366B4);
-        Screen_AttachNode(&self->d[i], (s32)&self->b[i]);
+        Screen_AttachNode(&self->d[i], (void *)&self->b[i]);
         Pane_SetRoot(&self->d[i], 0);
         Picture_Load(&self->d[i], 0xDAF, 0x40036624);
-        Screen_AttachNode(&self->e[i], (s32)&self->b[i]);
+        Screen_AttachNode(&self->e[i], (void *)&self->b[i]);
         Pane_SetRoot(&self->e[i], 0);
         Picture_Load(&self->e[i], 0xDAF, 0x4003666C);
-        Screen_AttachNode(&self->f[i], (s32)&self->b[i]);
+        Screen_AttachNode(&self->f[i], (void *)&self->b[i]);
         Pane_SetRoot(&self->f[i], 0);
         Picture_Load(&self->f[i], 0xDAF, lbl_1_data_EC30[first != i]);
-        Screen_AttachNode(&self->g[i], (s32)&self->a[i]);
+        Screen_AttachNode(&self->g[i], (void *)&self->a[i]);
         Pane_SetRoot(&self->g[i], 0);
         Picture_Load(&self->g[i], 0xDAF, lbl_1_data_EC38[i]);
         if (gGameState[0xE] == 1) {

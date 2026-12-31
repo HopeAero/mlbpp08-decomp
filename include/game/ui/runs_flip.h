@@ -12,6 +12,7 @@ void RunsFlip_SetVisible(void *, s32);
 void *RunsFlip_IsVisible(u8 *);
 void RunsFlip_Update(void *);
 void RunsFlip_Start(void *, u8);
+void *RunsFlip_Create(void *, void *);
 
 #ifdef __cplusplus
 }

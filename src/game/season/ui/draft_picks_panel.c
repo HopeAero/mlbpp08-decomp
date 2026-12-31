@@ -105,7 +105,7 @@ void *DraftPicksPanel_Create(void *arg0, int arg1, int arg2);
 extern void *MessageQueue_GetDetails();
 extern void *WindowHolder_Access(void *);
 extern void *PlayerRowHolder_Get(void *);
-extern void PlayerNameCard_ShowPlayer(void *, int);
+extern void PlayerNameCard_ShowPlayer(void *, void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -247,16 +247,16 @@ extern "C" void DraftPicksPanel_Build(S5E73AC *self) {
     SeasonMessage_GetQueue();
     D5E73AC *p = (D5E73AC *)MessageQueue_GetDetails();
     if (p->b8) {
-        PlayerNameCard_ShowPlayer(PlayerRowHolder_Get(&self->b[0]), p->m4);
+        PlayerNameCard_ShowPlayer(PlayerRowHolder_Get(&self->b[0]), (void *)p->m4);
         ((O5E73AC *)PictureHolder_Access(&self->a[0]))->v10(0);
     } else {
         ((O5E73AC *)PlayerRowHolder_Get(&self->b[0]))->v10(0);
     }
     if (p->b9) {
         if ((p->b8 && !p->b9) || (!p->b8 && p->b9)) {
-            PlayerNameCard_ShowPlayer(PlayerRowHolder_Get(&self->b[1]), p->m4);
+            PlayerNameCard_ShowPlayer(PlayerRowHolder_Get(&self->b[1]), (void *)p->m4);
         } else {
-            PlayerNameCard_ShowPlayer(PlayerRowHolder_Get(&self->b[1]), p->m6);
+            PlayerNameCard_ShowPlayer(PlayerRowHolder_Get(&self->b[1]), (void *)p->m6);
         }
         ((O5E73AC *)PictureHolder_Access(&self->a[1]))->v10(0);
     } else {

@@ -10,6 +10,9 @@
 #include "game/stadium/stadium.h"
 #include "game/match/camera_planes.h"
 #include "game/season/season_dates.h"
+#include "engine/memory.h"
+#include "engine/model/skin_model.h"
+#include "engine/system/task.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -30,9 +33,6 @@ void *fn_1_71327C(void *, s32);
 static const f32 slideGoal[2] = { 1104.885f, 513.9f };
 static const f32 slideStep = 0.368295f;
 
-extern s32 Memory_New(s32);
-extern s32 Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void Node3D_SetChanged(void *, s32);
 struct TextImage711110;
 extern void *TextPicture_Destroy(struct TextImage711110 *, s32);
@@ -50,13 +50,10 @@ typedef struct {
     s32 *unk838;
     s32 unk83C;
 } Obj710F20;
-extern void Memory_DeleteArray(void *);
 extern u8 lbl_1_bss_25780[8];
 extern void StadiumMesh_MarkInView(void *, s32);
 extern void Stadium_MarkVisibleParts(void *, s32, s32);
-extern void *Memory_NewArray(u32);
 extern void *memset(void *, int, u32);
-extern void Memory_Free(void *);
 
 #pragma function_align 4
 
@@ -97,7 +94,6 @@ extern void Stadium_RequestFiles(void *);
 
 #pragma use_lmw_stmw reset
 
-extern void DeferredFree_Add(void *);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -269,7 +265,6 @@ public:
 
 #pragma dont_inline on
 
-extern void Memory_DeleteArray(void *);
 
 #pragma cplusplus on
 
@@ -291,7 +286,7 @@ extern void Memory_DeleteArray(void *);
 s32 RogersCentre_Open(s32 arg0, s32 arg1, s32 arg2) {
     extern void *lbl_1_data_167438[];
     f32 v[4] __attribute__((aligned(16)));
-    s32 result = Memory_New(0x860);
+    s32 result = (s32)Memory_New(0x860);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         *(u32 *)result = (u32)((u8 *)lbl_1_data_167438);
@@ -312,7 +307,7 @@ s32 RogersCentre_Open(s32 arg0, s32 arg1, s32 arg2) {
         *(f32 *)(result + 0x1EC) = v[3];
         *(u8 *)(result + 0x797) = 0;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -667,7 +662,8 @@ void StadiumTree_Load(void *self, s32 arg1, s32 arg2) {
 }
 
 /* Marks which pieces of the stadium the camera may see and gives the marks. */
-void *StadiumTree_FindVisible(u32 *arg0, s32 arg1) {
+void *StadiumTree_FindVisible(u32 *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     memset((void *)arg0[2], -1, arg0[3]);
     if (lbl_1_bss_25780[0] != 0) {
         arg0[4] = arg1;
@@ -775,14 +771,14 @@ void StadiumMesh_MarkInView(void *self, s32 index) {
 
 /* Creates RFK Stadium (Washington) when that stadium is chosen. */
 s32 RfkStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x840);
+    s32 result = (s32)Memory_New(0x840);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         *(u32 *)result = (u32)((u8 *)lbl_1_data_1674E8);
         *(u32 *)(result + 0x40) = (u32)((u8 *)lbl_1_data_1674E8) + 0x1C;
         *(s32 *)(result + 0x83C) = -1;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -889,7 +885,6 @@ extern DeferredFree711110 *lbl_8031AAE0;
 extern s32 lbl_8031AAE4;
 extern s32 lbl_8031AAE8;
 extern void *lbl_1_data_167598[];
-extern void DeferredFree_Add(void *);
 typedef struct TextImage711110 {
     u32 flags;
     u32 cellWidth;

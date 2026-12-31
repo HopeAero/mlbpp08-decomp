@@ -97,6 +97,15 @@ s32 RangeFilter_IsUsed(void *);
 s32 GradeFilter_IsUsed(void *);
 void fn_1_2E4B0(void *, s32, u8);
 s32 fn_1_2E4E4(void *);
+void fn_1_2E088(void *);
+void PositionFilter_Clear(void *);
+void RangeFilter_Clear(void *);
+void ShortNameFilter_Clear(void *);
+void LongNameFilter_Clear(void *);
+void GradeFilter_Clear(void *);
+void fn_1_2E460(void *);
+void fn_1_2E4EC(void *);
+void AbilityFilter_Clear(void *);
 
 #ifdef __cplusplus
 }

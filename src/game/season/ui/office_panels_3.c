@@ -9,6 +9,7 @@
 #include "game/roster/pitch_chart.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/file/surf_builder.h"
 typedef struct D8008_Node {
     u8 pad0[0x8];
     s32 unk8;
@@ -205,7 +206,6 @@ void OfficeCalendarActionIcons_SetPanelPosition(u8 *arg0, void *arg1) {
 }
 
 int OfficeCalendarActionIcons_BuildIconArtwork(u8 *arg0);
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 /* Rebuilds and applies the artwork for the active calendar actions. */
 void OfficeCalendarActionIcons_RefreshArtwork(u8 *arg0) {
     if (*(void **)(arg0 + 0xE0) != 0) {
@@ -214,8 +214,6 @@ void OfficeCalendarActionIcons_RefreshArtwork(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" int SurfBuilder_Build(void *, s32);
 extern "C" void OfficeCalendarActionMap_CursorBegin(void *, void *);
 extern "C" void OfficeCalendarActionMap_CursorEnd(void *);
 extern "C" int OfficeCalendarActionMap_CursorNotEqual(void);
@@ -241,7 +239,7 @@ extern "C" int OfficeCalendarActionIcons_BuildIconArtwork(u8 *arg0) {
         SurfBuilder_AddFromFileAt(*(void **)(arg0 + 0xE4), 0x7A, lbl_1_data_15F2D0[*(s32 *)OfficeCalendarActionMap_CursorGet(&it)], 0, i * OfficeCalendarActionIcons_GetIconSpacing());
         i++;
     }
-    return SurfBuilder_Build(*(void **)(arg0 + 0xE4), 1);
+    return (s32)SurfBuilder_Build(*(void **)(arg0 + 0xE4), 1);
 }
 #pragma cplusplus reset
 /* Tests whether two cursors point to different entries. */

@@ -21,12 +21,14 @@
 #include "game/ui/page_scroll_list.h"
 #include "engine/model/skin_model.h"
 #include "game/season/expansion_roster_lists.h"
+#include "game/season/day_simulator.h"
+#include "game/season/season_dates.h"
+#include "game/season/ui/office_panels.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
 static inline void Call6D2448(Tbl6D2448 *t, s32 i) { t->fn[i](); }
 static inline void RunPlayer6D2448(s32 team, int *entry, Tbl6D2448 *t, s32 i) { if (entry[3] == team) Call6D2448(t, i); }
-extern s32 Season_GetUserTeam(void);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 /* torn down by SeasonRegisterHeader_Release: it owns every VObjDel44E4D4 it points to */
@@ -103,7 +105,6 @@ extern s32 SeasonWork_StepWaitGenerator(u8 *);
 extern s32 SeasonWork_StepGeneratePlayers(u8 *);
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
 
-s32 Season_GetUserTeam(void);
 extern s32 Finance_GetMoney(void);
 
 extern s32 Roster_CountPlayers(void);
@@ -613,27 +614,22 @@ typedef struct SlotSummary6D2B38 {
     u32 unk24_pad : 11;
     u8 unk28[0x38];
 } SlotSummary6D2B38;
-extern void Season_GetUserPlace(s32 *, s32 *);
-extern void Roster_CountByLevel(s32, s32 *, s32 *);
 extern s32 Season_IsArrangePlace(s32);
-extern void *Season_GetArrangeRecord(s32);
 extern s32 Arrange_IsTeamUnedited();
 extern s32 Season_GetClubId(u32);
 extern void *Season_GetCalendar(void);
-extern u32 Season_GetYear(void *);
 extern s32 Season_GetMonth(void *);
-extern s32 Season_GetDayOfMonth(void *);
 void SeasonWork_FillSave(u8 *arg0, u8 *arg1) {
     SlotDate6D2B38 date;
     SlotSummary6D2B38 sum;
-    s32 team = Season_GetUserTeam();
+    s32 team = (s32)Season_GetUserTeam();
     void *teamData;
     Clock_GetDate(&date);
     SeasonSaveSummary_Clear(&sum);
     Season_GetUserPlace(&sum.league, &sum.division);
-    Roster_CountByLevel(team, &sum.unk10, &sum.unk14);
+    Roster_CountByLevel((void *)team, &sum.unk10, &sum.unk14);
     if (Season_IsArrangePlace(team) != 0) {
-        teamData = Season_GetArrangeRecord(team);
+        teamData = (void *)Season_GetArrangeRecord((void *)team);
         if (Arrange_IsTeamUnedited() != 0) {
             sum.clubId = Season_GetClubId(team);
         } else {
@@ -644,7 +640,7 @@ void SeasonWork_FillSave(u8 *arg0, u8 *arg1) {
         sum.clubId = Season_GetClubId(team);
         memset(sum.unk28, 0, 0x38);
     }
-    sum.unkC_a = Season_GetYear(Season_GetCalendar());
+    sum.unkC_a = (u32)Season_GetYear(Season_GetCalendar());
     sum.unkC_b = Season_GetMonth(Season_GetCalendar());
     sum.unkC_c = Season_GetDayOfMonth(Season_GetCalendar());
     sum.money = ((s32 (*)(void))Finance_GetMoney)();
@@ -722,7 +718,7 @@ void fn_1_6D2E70(void) {
     s32 a, n, i;
     SeasonPracticeManager_Load(SeasonPracticeManager_Get(), 1);
     SeasonAutoPractice_Open();
-    a = Season_GetUserTeam();
+    a = (s32)Season_GetUserTeam();
     n = Roster_CountPlayers();
     for (i = 0; i < n; i++) {
         SeasonPractice_SetupNewPlayer(fn_1_107A00(a, i, 0x2c));

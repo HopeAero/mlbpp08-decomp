@@ -8,6 +8,8 @@
 #include "game/season/roster_plan.h"
 #include "game/season/ui/passing_picture.h"
 #include "game/season/ui/season_echo_effect.h"
+#include "game/season/performance_score.h"
+#include "game/season/ui/season_screen.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
@@ -37,7 +39,6 @@ typedef struct Unk5C15B0 {
     u32 absence : 4;
     u32 unk8_4 : 28;
 } Unk5C15B0;
-extern s32 SeasonTuning_GetValue(s32, s32);
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -56,7 +57,7 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-s32 MatchTeam_GetSeasonTeam(s32);
+s32 MatchTeam_GetSeasonTeam(u8 *);
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma dont_inline on
@@ -426,14 +427,13 @@ void TirednessRules_RefillAllEnergy(void) {
     int c;
     ConditionMap_CreateSnapshot(a);
     for (ConditionMap_GetFirst(&b, a); ConditionMap_ArePositionsDifferent(&b, (ConditionMap_GetEnd(&c, a), &c)); ConditionMap_AdvancePosition(&b)) {
-        s32 m = SeasonTuning_GetValue(0, 0);
+        s32 m = (s32)SeasonTuning_GetValue(0, 0);
         Condition_SetEnergy((Unk5C15B0 *)(*(u8 **)(ConditionMap_GetEntryAtPosition(&b) + 4) + 4), m);
     }
     ConditionMap_Destroy(a, -1);
 }
 
 #pragma cplusplus on
-extern "C" s32 Roster_IsPlayerInMinors(u16);
 extern "C" void TirednessRules_RecoverAll(Obj5BEFD4 *arg0) {
     int a[4];
     s32 m;
@@ -442,13 +442,13 @@ extern "C" void TirednessRules_RecoverAll(Obj5BEFD4 *arg0) {
     s32 m3;
     u8 *p;
     u16 id;
-    m = SeasonTuning_GetValue(0, 1);
+    m = (s32)SeasonTuning_GetValue(0, 1);
     m3 = m * 3;
     arg0->vf0C(&m);
     ConditionMap_CreateSnapshot(a);
     for (ConditionMap_GetFirst(&b, a); ConditionMap_ArePositionsDifferent(&b, (ConditionMap_GetEnd(&c, a), &c)); ConditionMap_AdvancePosition(&b)) {
         p = *(u8 **)(ConditionMap_GetEntryAtPosition(&b) + 4) + 4;
-        if (Roster_IsPlayerInMinors(*(u16 *)ConditionMap_GetEntryAtPosition(&b)) != 0) {
+        if (Roster_IsPlayerInMinors((void *)(*(u16 *)ConditionMap_GetEntryAtPosition(&b))) != 0) {
             if (arg0->vf18() != 0) {
                 Condition_AddEnergy((Unk5C15B0 *)p, m);
             }
@@ -475,15 +475,14 @@ public:
     virtual void v2();
     virtual s32 v3(s32 a);
 };
-extern "C" s32 MatchTeam_GetSeasonTeam(s32);
-extern "C" s32 SeasonTuning_GetValue(s32, s32);
+extern "C" s32 MatchTeam_GetSeasonTeam(u8 *);
 extern "C" void Player_AddEnergy(void *, s32);
 extern "C" void TirednessRules_TakeMatchEnergy(void *arg0, u8 *p) {
     u16 id;
     s32 i;
 
     if (((A5BF104 *)arg0)->v3() != 0) {
-        MatchTeam_GetSeasonTeam((s32)p);
+        MatchTeam_GetSeasonTeam((u8 *)((s32)p));
         for (i = 0; i < 40; i++, p += 0x2C) {
             id = *(u16 *)(p + 0xF8);
             u8 *a;
@@ -507,11 +506,11 @@ extern "C" void TirednessRules_TakeMatchEnergy(void *arg0, u8 *p) {
             }
             v = ((B5BF104 *(*)(void))Season_GetMode)()->v3(*(s32 *)(p + 0x104));
             x = 0;
-            y = SeasonTuning_GetValue(1, 0);
-            z = SeasonTuning_GetValue(1, 1);
-            w = SeasonTuning_GetValue(1, 2);
+            y = (s32)SeasonTuning_GetValue(1, 0);
+            z = (s32)SeasonTuning_GetValue(1, 1);
+            w = (s32)SeasonTuning_GetValue(1, 2);
             {
-                s32 u = SeasonTuning_GetValue(1, 3);
+                s32 u = (s32)SeasonTuning_GetValue(1, 3);
                 if (v <= w) {
                     x = y;
                 } else if (v < u) {
@@ -565,7 +564,7 @@ typedef struct { u8 pad0[0x6D8]; Team5BF31C teams[2]; } G5BF31C;
 typedef struct { u8 v0; u8 pad[3]; u16 v4; } Q5BF31C;
 typedef struct { u8 pad0[0xC]; void *p0C; u8 pad1[8]; Q5BF31C *p18; } P5BF31C;
 extern G5BF31C *gMatch;
-extern void MatchTeam_LoadFatigue(void *);
+extern void MatchTeam_LoadFatigue(u8 *);
 extern s32 Player_GetMainPosition(void *);
 static inline Team5BF31C *Get5BF31C(s32 i) { return &gMatch->teams[i]; }
 void TirednessRules_AddMatchFatigue(void *self) {
@@ -576,7 +575,7 @@ void TirednessRules_AddMatchFatigue(void *self) {
         s32 j;
         s32 m;
         s32 k;
-        MatchTeam_LoadFatigue(Get5BF31C(i));
+        MatchTeam_LoadFatigue((u8 *)Get5BF31C(i));
         {
             s32 a[40] = {0};
             total = 0;

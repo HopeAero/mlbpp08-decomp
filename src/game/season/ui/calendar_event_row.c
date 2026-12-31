@@ -20,6 +20,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
 #include "game/season/season_dates.h"
+#include "game/season/ui/weekly_award_row.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -1456,7 +1457,7 @@ extern "C" void CalendarEventRow_Build(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void *WindowHolder_Access(void *);
 extern "C" void *MonthIconHolder_Access(void *);
-extern "C" void MonthIcon_SetMonth(void *, void *);
+extern "C" void MonthIcon_SetMonth(void *, s32);
 extern "C" void Window_AddPicture(void *, s32, s32, s32, s32);
 extern "C" void CalendarEventRow_ShowNumbers(void *, void *);
 extern "C" s32 lbl_1_data_155BE8[];
@@ -1466,7 +1467,7 @@ extern "C" void CalendarEventRow_ShowMonth(u8 *arg0, void *arg1, s32 arg2, void 
     Window_Clear(WindowHolder_Access(arg0 + 0xEC));
     Window_AddPicture(WindowHolder_Access(arg0 + 0xEC), 0x6A0, lbl_1_data_155BF4, 0x6A0, lbl_1_data_155BFC[0]);
     Window_AddPicture(WindowHolder_Access(arg0 + 0xEC), 0x6A0, lbl_1_data_155BE8[arg2], 0x6A0, lbl_1_data_155C00);
-    MonthIcon_SetMonth(MonthIconHolder_Access(arg0 + 0xFC), arg1);
+    MonthIcon_SetMonth(MonthIconHolder_Access(arg0 + 0xFC), (s32)arg1);
     ((VObj625740 *)MonthIconHolder_Access(arg0 + 0xFC))->vf10(1);
     Window_FlushBatch(WindowHolder_Access(arg0 + 0xEC));
     CalendarListRow_ShowNote(arg0);
@@ -1478,8 +1479,6 @@ extern "C" void CalendarEventRow_ShowMonth(u8 *arg0, void *arg1, s32 arg2, void 
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 WeekdayPicture_GetPictureId(s32, s32);
-extern "C" s32 WeekdayPicture_GetFile(void);
 extern "C" s32 lbl_1_data_155BF8;
 #pragma dont_inline on
 extern "C" void CalendarEventRow_ShowDate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -1488,7 +1487,7 @@ extern "C" void CalendarEventRow_ShowDate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3
     Window_Clear(WindowHolder_Access(arg0 + 0xEC));
     NumberText_SetValue(NumberTextHolder_Access(arg0 + 0xF0), arg1, 1, 0);
     NumberText_SetValue(NumberTextHolder_Access(arg0 + 0xF8), arg2, 1, 0);
-    a = WeekdayPicture_GetPictureId(2, arg3);
+    a = (s32)WeekdayPicture_GetPictureId(2, arg3);
     b = WeekdayPicture_GetFile();
     Window_AddPicture(WindowHolder_Access(arg0 + 0xEC), b, a, 0x6A0, lbl_1_data_155BF8);
     Window_FlushBatch(WindowHolder_Access(arg0 + 0xEC));

@@ -57,6 +57,11 @@
 #include "game/season/player_generator.h"
 #include "game/system/step_stack.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "game/match/hud/inning_break_board.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/ui/blinker.h"
+#include "game/ui/number_text.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -87,7 +92,6 @@ struct V4F0F40 {
     virtual void vf44(void *);
 };
 extern "C" {
-void InningBoard_Show(void *, s32);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -148,7 +152,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 extern u8 *gMatch;
 extern void QuickPlayScreen_RefreshResult(void *);
 extern int Match_IsSuccessMode(void);
-extern void Picture_Load(void *, s32, s32);
 extern void *PlayerTable_GetById(u16);
 #pragma cplusplus on
 class VCls5097CC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -158,13 +161,11 @@ public:
 };
 #pragma cplusplus reset
 extern void QuickPlay_CopyView(void);
-extern void MenuBackground_GetColor(f32 *);
-extern void *MenuBackground_New(void *, void *);
 extern u8 *gGameState;
 extern s32 fn_1_233064(void *, s32, void *, void *);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Show(void *, s32, void *);
+extern s32 PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
     u8 pad0[0x38];
@@ -207,7 +208,6 @@ public:
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void *Picture_Create(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -243,7 +243,7 @@ extern __declspec(section ".data") u32 gLifeStats;
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern s32 Player_GetTeam(u16);
+extern void *Player_GetTeam(void *);
 
 
 #pragma cplusplus on
@@ -483,7 +483,6 @@ typedef struct NumberLayout4EA854 {
     u8 decimals;
 } NumberLayout4EA854;
 
-void Picture_SetData(void *, s32);
 
 #pragma cplusplus on
 
@@ -596,7 +595,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 
 #pragma cplusplus reset
 
-void *Picture_Create(void *);
 
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsDataPressed(void *);
@@ -633,7 +631,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #define C780(a, b) ((void (*)(void *, s32, s32, s32))TeamPicker_AddTeam)(*(void **)(o + 0x2C00), a, b, ((s32 (*)(s32))Team_GetByListPlace)(i))
 
-extern void *Picture_Create(void *);
 
 #pragma dont_inline off
 #pragma optimize_for_size on
@@ -1023,9 +1020,7 @@ void QuickPlayScreen_WaitFiles(u8 *arg0) {
 State_5065C8 state1438B8 = { 0, -1, (s32)QuickPlayScreen_StartPlaying };
 State_5065C8 state1438C4 = { 0, -1, (s32)QuickPlayScreen_UpdatePlayBall };
 #pragma cplusplus on
-extern "C" void *Picture_Create(void *);
 extern "C" void *PictureAnim_New(void *);
-extern "C" void PictureAnim_SetPicture(void *, void *);
 extern "C" void *MiniMan_Create(void *, void *, s32, f32, f32);
 extern "C" void *BatterPanel_New(void *, void *);
 extern "C" void BatterPanel_SetVisible(void *, s32);
@@ -1036,11 +1031,7 @@ extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *PitchName_New(void *, s32);
 extern "C" void *PitchSpeed_New(void *);
 extern "C" void *CallText_Create(void *, void *);
-extern "C" void *RunsFlip_Create(void *, void *);
-extern "C" void *NoticeCard_Create(void *, void *);
 extern "C" void *InningBoard_Add(void *, void *, f32, f32);
-extern "C" void fn_1_1B332C(void *, s32);
-extern "C" void InningBoard_Show(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void QuickPlayScreen_RefreshScoreboard(u8 *);
 extern "C" void QuickPlayScreen_RefreshSpeed(u8 *);
@@ -1049,7 +1040,6 @@ extern "C" void QuickPlayScreen_RefreshButtons(void *);
 extern "C" void QuickPlayScreen_SortDepth(void *);
 extern "C" void QuickPlayScreen_RefreshOrders(Hud_5065C8 *, s32);
 extern "C" void *QuickPauseMenu_New(void *, void **);
-extern "C" void *PlayerSheet_GetNode(void *);
 extern "C" void PlayerSheet_SetInputLocked(void *, s32);
 /* Math_ClearVec4 fills a new point through the pointer a function returning a struct gets */
 struct Point_5065C8 { f32 x, y, z, w; Point_5065C8(); } __attribute__((aligned(16)));
@@ -1270,7 +1260,7 @@ extern "C" void QuickPlayScreen_Build(Obj507160 *arg0) {
         SHOW_5065C8(self->layers[9], 0);
         self->unk230 = MenuBackground_New(self, self->camera);
         self->card = PlayerSheet_CreateIn(self, self->layers[10]);
-        Pane_SetY(PlayerSheet_GetNode(self->card), 32.0f);
+        Pane_SetY((void *)PlayerSheet_GetNode(self->card), 32.0f);
         PlayerSheet_SetInputLocked(self->card, 1);
         SHOW_5065C8(self->layers[10], 0);
     }
@@ -1374,13 +1364,11 @@ extern "C" s32 QuickPlay_CanHandOver(void);
 extern "C" s32 Match_CheckHandOver(void *);
 extern "C" s32 fn_1_50BC38(void);
 extern "C" void QuickPlay_FinishHalfInningStart(void);
-extern "C" void fn_1_A52D0(void *, s32);
 extern "C" void Match_ApplyPlaySettings(void);
 extern "C" void QuickPlayScreen_RefreshLifePanel(u8 *);
 extern "C" void QuickPlayScreen_NoteRuns(void);
 extern "C" u8 QuickPlay_RunPlateAppearance(void);
 extern "C" void fn_1_50E938(void);
-extern "C" void InningBoard_Show(void *, s32);
 extern "C" void QuickPlayScreen_ShowRunnersAtOnce(void *);
 extern "C" void QuickPlayScreen_CountCall(void);
 extern "C" void fn_1_50B648(void);
@@ -1463,7 +1451,7 @@ extern "C" void QuickPlayScreen_UpdatePlay(u8 *arg0) {
             }
             if (Match_IsSuccessMode() || Match_IsLifeMode()) {
                 if (self->window != 0) {
-                    fn_1_A52D0(self->window, 1);
+                    fn_1_A52D0((u8 *)self->window, 1);
                 }
             }
             if (Match_IsLifeMode()) {
@@ -1514,7 +1502,7 @@ extern "C" void QuickPlayScreen_UpdatePlay(u8 *arg0) {
         if (self->window != 0) {
             InningBoard_Refresh(self->window);
             InningBoard_Show(self->window, 1);
-            fn_1_A52D0(self->window, 0);
+            fn_1_A52D0((u8 *)self->window, 0);
         }
         if (self->callText != 0) {
             CallText_Show(self->callText, 0);
@@ -1698,10 +1686,8 @@ extern "C" u16 QuickPauseMenu_GetPlayerId(void *);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" s32 Contract_GetYearsWithTeam(u16);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
-extern "C" s32 Player_GetConditionData(u16);
 extern "C" u8 Condition_GetInjury(void);
 extern "C" void PlayerSheet_SetInjury(void *, u8);
-extern "C" void InningBoard_Show(void *, s32);
 extern "C" s32 fn_1_509314(u8 *);
 #define WINDOW_508DAC(self) ((void *)fn_1_509314((u8 *)(self)->pauseMenu))
 /* the pause menu: runs the chosen line, shows a player's card, or folds the four windows away */
@@ -1788,7 +1774,7 @@ extern "C" void QuickPlayScreen_UpdatePause(u8 *arg0) {
             } else {
                 PlayerSheet_ShowPlayer(self->card, player);
             }
-            if (Player_GetConditionData(id) != 0) {
+            if ((s32)Player_GetConditionData((u16)id) != 0) {
                 PlayerSheet_SetInjury(self->card, Condition_GetInjury());
             }
             PlayerSheet_SetInputLocked(self->card, 0);
@@ -1952,7 +1938,7 @@ extern "C" void QuickPlayScreen_UpdateTurnMenu(u8 *self) {
             ((void (*)(void *, s32))PlayerSheet_SetInputLocked)(*(void **)(self + 0x22C), 0);
             ((void (*)(void *, s32))QuickTurnMenu_SetStill)(*(void **)(self + 0x238), 1);
             self[0x28D] = 0;
-            s32 a = Player_GetTeam((u16)id);
+            s32 a = (s32)Player_GetTeam((void *)((u16)id));
             void *b = ((void *(*)(s32))PlayerTable_GetById)((u16)id);
             s32 c = ((s32 (*)(s32, s32))Roster_GetSlot)(a, ((s32 (*)(s32, s32))Roster_FindPlayer)(a, (u16)id));
             ((void (*)(void *, void *, s32, s32))PlayerSheet_SetPlayer)(*(void **)(self + 0x22C), b, c, (u8)((s32 (*)(s32))Contract_GetYearsWithTeam)((u16)id));
@@ -2054,7 +2040,6 @@ extern "C" void QuickPlayScreen_CheckPauseButton(u8 *);
 extern "C" void QuickPlayScreen_RefreshOrders(Hud_5065C8 *, s32);
 extern "C" void QuickPlayScreen_SetCall(void *, u8);
 extern "C" void QuickPlayScreen_HideRunsFlip(u8 *);
-extern "C" void InningBoard_Show(void *, s32);
 extern "C" void fn_1_509E24(void *, s32);
 extern "C" void QuickPlayScreen_NoteRuns(void);
 extern "C" void QuickPlayScreen_RefreshSpeed(u8 *);
@@ -2089,7 +2074,7 @@ extern "C" void QuickPlayScreen_UpdateBreak(u8 *arg0) {
                 gMatch[0x5F] = 1;
                 InningBoard_Show(self->window, 1);
                 InningBoard_Refresh(self->window);
-                fn_1_A52D0(self->window, 0);
+                fn_1_A52D0((u8 *)self->window, 0);
             }
             if (self->unk220 != 0) {
                 SpeedPanel_SetVisible(self->unk220, 0);
@@ -2634,7 +2619,7 @@ void QuickPlayScreen_DrawMarks(void *arg0) {
             C50A(o->obj[(u8)i], 0);
         } else {
             C50A(o->obj[(u8)i], 1);
-            Picture_SetData(o->obj[(u8)i], ((E50ADEC *)(GB + 0xA70 + off))->pic);
+            Picture_SetData(o->obj[(u8)i], (void *)(((E50ADEC *)(GB + 0xA70 + off))->pic));
             e = (E50ADEC *)(GB + 0xA70 + off);
             if ((s32)e->f1 != 1) {
                 MiniMatch_FieldToScreen(&x, &y, &z, e->x, e->y, e->z);
@@ -3516,17 +3501,14 @@ u8 QuickPlayScreen_GetController(void) {
     return gGameState[0x2B8];
 }
 #pragma cplusplus on
-extern "C" s32 Engine_GetFrameCount(void);
-extern "C" void *Picture_ResolveData(s32, void *);
+extern "C" void *Picture_ResolveData(s32, u32);
 extern "C" u8 QuickPlayScreen_GetController(void);
 extern "C" void QuickPlayScreen_SetStopButton(u8 *, s32);
 extern "C" void QuickPlayScreen_ResetButtons(u8 *);
-extern "C" void PictureAnim_SetData(void *, void *);
-extern "C" void InningBoard_Show(void *, s32);
 extern "C" u8 lbl_1_bss_1E74C;
 /* the plates over the field: each one is a part of the match file that can be shown with another picture */
 #define PLATE_5065C8(i, on) PictureGroup_Show(self->plates[i], on, 0)
-#define PLATE_PIC_5065C8(i, on, pic) PictureGroup_Show(self->plates[i], on, Picture_ResolveData(0x2A4, (void *)(pic)))
+#define PLATE_PIC_5065C8(i, on, pic) PictureGroup_Show(self->plates[i], on, Picture_ResolveData(0x2A4, (u32)((void *)(pic))))
 /* the picture of the button that calls a function of the play */
 #define BUTTON_5065C8(kind) ((s32 (*)(void *, s32))Picture_ResolveData)(QuickPlay_GetButtonFile(), QuickPlay_GetButtonPicture(kind))
 /* lights one mark: a sprite of its own with three buttons, a picture of a plate with one or two */
@@ -3559,11 +3541,11 @@ extern "C" void QuickPlayScreen_RefreshOrders(Hud_5065C8 *self, s32 first) {
             SHOW_5065C8(self->sprites[41], 0);
         }
         lbl_1_bss_1E74C = 0;
-        if (Engine_GetFrameCount() & 8) {
-            Picture_SetData(self->sprites[38], BUTTON_5065C8(0));
+        if ((s32)Engine_GetFrameCount() & 8) {
+            Picture_SetData(self->sprites[38], (void *)BUTTON_5065C8(0));
             held = 1;
         } else {
-            Picture_SetData(self->sprites[38], BUTTON_5065C8(1));
+            Picture_SetData(self->sprites[38], (void *)BUTTON_5065C8(1));
             held = 0;
         }
         QuickPlayScreen_ResetButtons((u8 *)self);
@@ -3573,7 +3555,7 @@ extern "C" void QuickPlayScreen_RefreshOrders(Hud_5065C8 *self, s32 first) {
         PLATE_PIC_5065C8(12, held == 0, 0x40039570);
         QuickPlayScreen_SetStopButton((u8 *)self, 1);
     } else {
-        Picture_SetData(self->sprites[38], BUTTON_5065C8(2));
+        Picture_SetData(self->sprites[38], (void *)BUTTON_5065C8(2));
         if (((u8 *)gMiniMatch)[0x52] == 1) {
             ((u8 *)gMiniMatch)[0x52] = 2;
             PictureAnim_SetData(self->touchList, PictureAnim_ResolveData(0xD41, 0x4001F1D0));
@@ -3752,7 +3734,7 @@ extern "C" void QuickPlayScreen_RefreshOrders(Hud_5065C8 *self, s32 first) {
 }
 #pragma cplusplus reset
 
-extern void *Picture_ResolveData(s32, void *);
+extern void *Picture_ResolveData(s32, u32);
 extern u8 QuickPlayScreen_GetController(void);
 /* Lights or turns off the drawing of the button that stops the match. */
 void QuickPlayScreen_SetStopButton(u8 *arg0, s32 arg1) {
@@ -3764,28 +3746,28 @@ void QuickPlayScreen_SetStopButton(u8 *arg0, s32 arg1) {
         PictureGroup_Show(*(void **)(arg0 + 0x15C), arg1, 0);
         break;
     case 1:
-        PictureGroup_Show(*(void **)(arg0 + 0x164), arg1, Picture_ResolveData(0x2A4, (void *)0x400385AC));
+        PictureGroup_Show(*(void **)(arg0 + 0x164), arg1, Picture_ResolveData(0x2A4, 0x400385AC));
         break;
     case 2:
-        PictureGroup_Show(*(void **)(arg0 + 0x160), arg1, Picture_ResolveData(0x2A4, (void *)0x40038A28));
+        PictureGroup_Show(*(void **)(arg0 + 0x160), arg1, Picture_ResolveData(0x2A4, 0x40038A28));
         break;
     }
 }
 
 /* The same for the small button seen when the help is closed. */
 void QuickPlayScreen_SetSmallStopButton(u8 *arg0, s32 arg1) {
-    PictureGroup_Show(*(void **)(arg0 + 0x14C), 0, Picture_ResolveData(0x2A4, (void *)0x40000D18));
-    PictureGroup_Show(*(void **)(arg0 + 0x14C), 0, Picture_ResolveData(0x2A4, (void *)0x40000C88));
-    PictureGroup_Show(*(void **)(arg0 + 0x14C), 0, Picture_ResolveData(0x2A4, (void *)0x40000CD0));
+    PictureGroup_Show(*(void **)(arg0 + 0x14C), 0, Picture_ResolveData(0x2A4, 0x40000D18));
+    PictureGroup_Show(*(void **)(arg0 + 0x14C), 0, Picture_ResolveData(0x2A4, 0x40000C88));
+    PictureGroup_Show(*(void **)(arg0 + 0x14C), 0, Picture_ResolveData(0x2A4, 0x40000CD0));
     switch (((u8 (*)(void *))QuickPlayScreen_GetController)(arg0)) {
     case 3:
-        PictureGroup_Show(*(void **)(arg0 + 0x14C), arg1, Picture_ResolveData(0x2A4, (void *)0x40000D18));
+        PictureGroup_Show(*(void **)(arg0 + 0x14C), arg1, Picture_ResolveData(0x2A4, 0x40000D18));
         break;
     case 1:
-        PictureGroup_Show(*(void **)(arg0 + 0x14C), arg1, Picture_ResolveData(0x2A4, (void *)0x40000C88));
+        PictureGroup_Show(*(void **)(arg0 + 0x14C), arg1, Picture_ResolveData(0x2A4, 0x40000C88));
         break;
     case 2:
-        PictureGroup_Show(*(void **)(arg0 + 0x14C), arg1, Picture_ResolveData(0x2A4, (void *)0x40000CD0));
+        PictureGroup_Show(*(void **)(arg0 + 0x14C), arg1, Picture_ResolveData(0x2A4, 0x40000CD0));
         break;
     }
 }
@@ -3875,7 +3857,6 @@ void QuickPlayScreen_ResetButtons(u8 *self) {
 #pragma cplusplus on
 extern "C" void QuickPlayScreen_NoteRuns(void);
 extern "C" void QuickPlayScreen_HideRunsFlip(u8 *);
-extern "C" void InningBoard_Show(void *, s32);
 /* Shows the small button, or the whole help, by the speed and by what the user has open. */
 extern "C" void QuickPlayScreen_RefreshButtons(void *arg0) {
     Hud_5065C8 *self = (Hud_5065C8 *)arg0;
@@ -3899,12 +3880,12 @@ extern "C" void QuickPlayScreen_RefreshButtons(void *arg0) {
         shown = 1;
         if (((u8 *)gMiniMatch)[0x51] != 0) {
             s32 held;
-            if (Engine_GetFrameCount() & 8) {
+            if ((s32)Engine_GetFrameCount() & 8) {
                 held = 1;
-                Picture_SetData(self->sprites[40], BUTTON_5065C8(0));
+                Picture_SetData(self->sprites[40], (void *)BUTTON_5065C8(0));
             } else {
                 held = 0;
-                Picture_SetData(self->sprites[40], BUTTON_5065C8(1));
+                Picture_SetData(self->sprites[40], (void *)BUTTON_5065C8(1));
             }
             QuickPlayScreen_ResetButtons((u8 *)self);
             PLATE_5065C8(8, 1);
@@ -3914,7 +3895,7 @@ extern "C" void QuickPlayScreen_RefreshButtons(void *arg0) {
             PLATE_PIC_5065C8(10, held == 0, 0x40000BA8);
             QuickPlayScreen_SetSmallStopButton((u8 *)self, 1);
         } else {
-            Picture_SetData(self->sprites[40], BUTTON_5065C8(2));
+            Picture_SetData(self->sprites[40], (void *)BUTTON_5065C8(2));
             PLATE_5065C8(8, 1);
             PLATE_5065C8(9, 1);
             QuickPlayScreen_ResetButtons((u8 *)self);

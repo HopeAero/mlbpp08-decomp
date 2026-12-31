@@ -1,11 +1,22 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
-#include "game/match/match_intro_camera.h"
 #include "game/match/recorded_camera.h"
 #include "engine/math/mtx.h"
 #include "engine/gfx/camera.h"
 #include "engine/math/vec.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *MatchIntroCamera_Create(u8 *);
+void MatchIntroCamera_StartLineupView(void *);
+void *MatchIntroCamera_StartMoundView(void *);
+void MatchIntroCamera_StartOpening(void *);
+void MatchIntroCamera_StartSecondView(void *);
+s32 MatchIntroCamera_Update(void *, void *);
+#ifdef __cplusplus
+}
+#endif
 
 #pragma cplusplus on
 struct Base302304 {};
@@ -670,7 +681,7 @@ extern void *Vec_AddSelf(void *, void *);
 extern void *MatchIntroCamera_Destroy(void *, s32);
 
 void RecordedCamera_Create(void *);
-void RecordedCamera_Load(void *, void *, void *);
+void RecordedCamera_Load(void *, s32, s32);
 
 void *MatchIntroCamera_Create(u8 *arg0) {
     f32 *p = (f32 *)arg0;
@@ -710,7 +721,7 @@ void MatchIntroCamera_StartOpening(void *p) {
     *(s32 *)((u8 *)p + 0xC8) = 0;
     *(s32 *)((u8 *)p + 0xCC) = 600;
     *(Tri323960 *)((u8 *)p + 0xD0) = (*(Tri323960 *)lbl_1_data_125A30);
-    RecordedCamera_Load(p, (void *)0xB82, (void *)0x40032DE0);
+    RecordedCamera_Load(p, 0xB82, 0x40032DE0);
 }
 
 #pragma cplusplus on

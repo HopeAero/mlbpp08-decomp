@@ -4,6 +4,7 @@
 #include "engine/model/shadow.h"
 #include "engine/file/disc_queue.h"
 #include "engine/gfx/gfx.h"
+#include "engine/system/tex_set.h"
 
 s32 TextureSource_GetCurrent(void) {
     extern s32 gCurrentTextureSource;
@@ -70,12 +71,11 @@ void fn_8005F454(void *arg0, f32 farg0) {
 }
 
 void TextureSource_AddImages(void *arg0, s32 arg1, s32 arg2) {
-    void Gfx_SetLinearFilter(s32, s32);
-    void TexSet_AddImages(s32, u32, s32);
+    void Gfx_SetLinearFilter(void *, s32);
     extern s32 gGraphics;
     if (arg1 > 0U) {
-        Gfx_SetLinearFilter(gGraphics, (M2C_FIELD(arg0, u8 *, 0x10) >> 7) & 1);
-        TexSet_AddImages(Gfx_GetTextures(gGraphics), arg1, arg2);
+        Gfx_SetLinearFilter((void *)gGraphics, (M2C_FIELD(arg0, u8 *, 0x10) >> 7) & 1);
+        TexSet_AddImages((void *)Gfx_GetTextures(gGraphics), (void *)arg1, (void *)arg2);
     }
 }
 

@@ -6,6 +6,7 @@
 #include "game/season/all_star_data.h"
 #include "game/season/team_score_list.h"
 #include "game/season/trade.h"
+#include "game/season/season_dates.h"
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 extern const u8 lbl_1_rodata_2B928[];
 #pragma cplusplus on
@@ -61,7 +62,7 @@ extern void LifeNews_TellOwnTeam(void);
 extern void LifeTalk_QueueNews(s32, s32);
 extern void LifeItemEntry_Create(void *);
 void *LifeDivisionWinnerBlock_Create(void *);
-s32 *TeamIdStore_GetAt(void *, u32);
+void *TeamIdStore_GetAt(void *, void *);
 int LifeDivisionWinnerBlocks_Clear(void *);
 
 extern void LifeTalk_QueueStory(s32, s32);
@@ -175,7 +176,7 @@ extern void fn_1_4649B0(s32, u16);
 #pragma use_lmw_stmw reset
 int Schedule_HasGame(void *a);
 
-s32 Team_GetLeague(s32);
+s32 Team_GetLeague(void *);
 
 s32 Season_GetLastSeasonIndex(void *);
 void *fn_1_62B6A4(void);
@@ -282,23 +283,20 @@ void LifeNews_AddHeading(void) {
         LifeTalk_QueueNews(1, 0);
     }
 }
-s32 Season_GetLastSeasonYear(void *);
-u32 Season_CalcOffsetDate(void *, s32);
 s32 Season_IsEventDay(void *, s32, u32);
-s32 Season_IsRuleDay(void *, s32, u32);
 s32 Life_FindClubIndex(u8);
-void *Schedule_GetAllStarGame(void);
+s32 Schedule_GetAllStarGame(void);
 u8 Schedule_GetScore(u8 *, s32);
-u32 TeamRecord_GetWins(s32);
+s32 TeamRecord_GetWins(void *);
 u32 Team_GetDivisionPlace(s32);
-s32 Team_IsLastInDivision(s32);
+s32 Team_IsLastInDivision(void *);
 s32 Postseason_IsWildCard(s32, s32);
 u32 TeamMonth_GetWins(s32, u8);
 u32 TeamMonth_GetLosses(s32, u8);
-u8 *MonthlyAward_GetPlayer(u8, s32, s32);
-u8 *MonthlyAward_GetRookie(u8, s32);
-u8 *MonthlyAward_GetReliever(u8);
-u8 *WeeklyAward_Get(s32, u8, s32);
+void *MonthlyAward_GetPlayer(void *, s32, s32);
+void *MonthlyAward_GetRookie(void *, s32);
+void *MonthlyAward_GetReliever(void *);
+s32 WeeklyAward_Get(s32, s32, s32);
 s32 AwardEntry_IsPlayer(void *, u16);
 void *Season_GetLeagueData(void);
 s32 Season_GetTeamEntry(void *, u32);
@@ -382,7 +380,7 @@ void LifeNews_TellDay(void *arg0) {
         LifeTalk_QueueNews(5, 0);
         LifeTalk_SetNumber(0, year);
     }
-    if (today == Season_CalcOffsetDate(Season_GetCalendar(), 0)) {
+    if (today == Season_CalcOffsetDate((s32)Season_GetCalendar(), 0)) {
         LifeNews_AddHeading();
         LifeTalk_QueueNews(0xE, 0);
     }
@@ -391,19 +389,19 @@ void LifeNews_TellDay(void *arg0) {
         RoundDays lastDays = lastRoundDays;
         u8 i;
         for (i = 0; i < 5; i++) {
-            if (today == Season_CalcOffsetDate(Season_GetCalendar(), firstDays.day[i])) {
+            if (today == Season_CalcOffsetDate((s32)Season_GetCalendar(), firstDays.day[i])) {
                 LifeNews_AddHeading();
                 LifeTalk_QueueNews(0xF, 0);
                 LifeTalk_SetNumber(0, i + 1);
             }
-            if (today == Season_CalcOffsetDate(Season_GetCalendar(), lastDays.day[i])) {
+            if (today == Season_CalcOffsetDate((s32)Season_GetCalendar(), lastDays.day[i])) {
                 LifeNews_AddHeading();
                 LifeTalk_QueueNews(0x10, 0);
                 LifeTalk_SetNumber(0, i + 1);
             }
         }
     }
-    if (today == Season_CalcOffsetDate(Season_GetCalendar(), 12)) {
+    if (today == Season_CalcOffsetDate((s32)Season_GetCalendar(), 12)) {
         LifeNews_AddHeading();
         LifeTalk_QueueNews(0x11, 0);
         if (AllStar_IsVoteWinner(Life_GetPlayerId())) {
@@ -419,7 +417,7 @@ void LifeNews_TellDay(void *arg0) {
         u16 player;
         LifeNews_AddHeading();
         LifeTalk_QueueNews(0x35, 0);
-        game = Schedule_GetAllStarGame();
+        game = (void *)Schedule_GetAllStarGame();
         LifeTalk_SetNumber(0, Schedule_GetScore(game, 0));
         LifeTalk_SetNumber(1, Schedule_GetScore(game, 1));
         player = AllStar_GetMvpId();
@@ -442,15 +440,15 @@ void LifeNews_TellDay(void *arg0) {
         u32 place;
         s32 team;
         LifeNews_AddHeading();
-        wins = TeamRecord_GetWins(Life_GetPlayerTeam());
+        wins = TeamRecord_GetWins((void *)Life_GetPlayerTeam());
         losses = TeamRecord_GetLosses(Life_GetPlayerTeam());
         place = Team_GetDivisionPlace(Life_GetPlayerTeam());
         team = Life_GetPlayerTeam();
         if (place == 1) {
             LifeTalk_QueueNews(0x1E, 0);
-        } else if (Team_IsLastInDivision(Life_GetPlayerTeam())) {
+        } else if (Team_IsLastInDivision((void *)Life_GetPlayerTeam())) {
             LifeTalk_QueueNews(0x1F, 0);
-        } else if (Postseason_IsWildCard(Team_GetLeague(team), team)) {
+        } else if (Postseason_IsWildCard(Team_GetLeague((void *)team), team)) {
             LifeTalk_QueueNews(0x20, 0);
         } else {
             LifeTalk_QueueNews(0x21, 0);
@@ -518,7 +516,7 @@ void LifeNews_TellDay(void *arg0) {
                 RoundNews news;
                 LifeRoundNews_Init((s32 *)&news);
                 news.round = i + 1;
-                if (Team_GetLeague(Life_GetPlayerTeam()) == 0) {
+                if (Team_GetLeague((void *)Life_GetPlayerTeam()) == 0) {
                     news.series[0] = 0;
                     news.series[1] = 1;
                 } else {
@@ -589,7 +587,7 @@ void LifeNews_TellDay(void *arg0) {
             }
         }
     }
-    if (Season_IsRuleDay(Season_GetCalendar(), 4, today)) {
+    if (Season_IsRuleDay((s32)Season_GetCalendar(), 4, today)) {
         LifeNews_AddHeading();
         if (yearsPlayed == 0) {
             LifeTalk_QueueNews(0x46, 0);
@@ -597,7 +595,7 @@ void LifeNews_TellDay(void *arg0) {
             LifeTalk_QueueNews(0x47, 0);
         }
     }
-    if (Season_IsRuleDay(Season_GetCalendar(), 5, today)) {
+    if (Season_IsRuleDay((s32)Season_GetCalendar(), 5, today)) {
         LifeNews_AddHeading();
         LifeTalk_QueueNews(0x48, 0);
     }
@@ -692,17 +690,17 @@ void LifeNews_TellDay(void *arg0) {
                 LifeNews_AddHeading();
                 LifeTalk_QueueNews(6, 0);
                 pitcher = !Life_IsPitcher();
-                prize = MonthlyAward_GetPlayer(i, pitcher, Life_GetPlayerLeague());
+                prize = (u8 *)MonthlyAward_GetPlayer((void *)i, pitcher, Life_GetPlayerLeague());
                 me = Life_GetPlayerId();
                 if (AwardEntry_IsPlayer(prize, me)) {
                     gap_05_0001D781_bss = 1;
                 }
-                prize = MonthlyAward_GetReliever(i);
+                prize = (u8 *)MonthlyAward_GetReliever((void *)i);
                 me = Life_GetPlayerId();
                 if (AwardEntry_IsPlayer(prize, me)) {
                     lbl_1_bss_1D782 = 1;
                 }
-                prize = MonthlyAward_GetRookie(i, Life_GetPlayerLeague());
+                prize = (u8 *)MonthlyAward_GetRookie((void *)i, Life_GetPlayerLeague());
                 me = Life_GetPlayerId();
                 if (AwardEntry_IsPlayer(prize, me)) {
                     lbl_1_bss_1D783 = 1;
@@ -717,7 +715,7 @@ void LifeNews_TellDay(void *arg0) {
         LifeNews_AddHeading();
         LifeTalk_QueueNews(7, 0);
         for (i = 0; i < 2; i++) {
-            prize = WeeklyAward_Get(WeeklyAward_GetWeekNumber(), i, Life_GetPlayerLeague());
+            prize = (u8 *)WeeklyAward_Get(WeeklyAward_GetWeekNumber(), (u8)i, Life_GetPlayerLeague());
             me = Life_GetPlayerId();
             if (AwardEntry_IsPlayer(prize, me)) {
                 lbl_1_bss_1D780 = 1;
@@ -725,19 +723,19 @@ void LifeNews_TellDay(void *arg0) {
             }
         }
     }
-    if (Season_IsRuleDay(Season_GetCalendar(), 8, today)) {
+    if (Season_IsRuleDay((s32)Season_GetCalendar(), 8, today)) {
         LifeNews_AddHeading();
         LifeTalk_QueueNews(8, 0);
     }
-    if (Season_IsRuleDay(Season_GetCalendar(), 9, today)) {
+    if (Season_IsRuleDay((s32)Season_GetCalendar(), 9, today)) {
         LifeNews_AddHeading();
         LifeTalk_QueueNews(9, 0);
     }
-    if (Season_IsRuleDay(Season_GetCalendar(), 10, today)) {
+    if (Season_IsRuleDay((s32)Season_GetCalendar(), 10, today)) {
         LifeNews_AddHeading();
         LifeTalk_QueueNews(10, 0);
     }
-    if (Season_IsRuleDay(Season_GetCalendar(), 11, today)) {
+    if (Season_IsRuleDay((s32)Season_GetCalendar(), 11, today)) {
         LifeNews_AddHeading();
         LifeTalk_QueueNews(11, 0);
     }
@@ -778,7 +776,7 @@ int fn_1_476F4C(void *);
 s32 Postseason_FindSeriesGame(s32, s32);
 s32 Postseason_GetSeriesEndDay(s32);
 s32 Postseason_GetSeriesWinner(s32);
-u8 *Postseason_GetMvp(void);
+void *Postseason_GetMvp(void);
 s32 Postseason_IsMvp(u16);
 typedef struct TeamList { void *vtbl; s32 count; s32 nodes; s32 used; void *nodeVtbl; void *next; void *prev; s32 value[64]; } __attribute__((aligned(8))) TeamList;
 #pragma use_lmw_stmw on
@@ -829,7 +827,7 @@ void LifeNews_TellSeries(RoundNews *news) {
     } else if (TeamIdList_GetCount(&winners) == 1) {
         LifeTalk_QueueNews(news->oneText, 0);
         LifeTalk_SetTeam(0, *fn_1_476F74(&winners, 0));
-        fn_1_4649B0(0, *(u16 *)(Postseason_GetMvp() + 0x1E));
+        fn_1_4649B0(0, *(u16 *)((u8 *)Postseason_GetMvp() + 0x1E));
         if (Postseason_IsMvp(Life_GetPlayerId())) {
             gLifeNewsIsSeriesMvp = 1;
         }
@@ -980,7 +978,8 @@ extern s32 *LifeWildCardBlocks_GetAt(void *, u32);
 s32 *fn_1_477DDC(void *, u32);
 s32 *fn_1_476F74(void *list, u32 index) { return fn_1_477DDC(list, index); }
 
-void LifeNews_AddDivisionWinner(s32 arg0) {
+void LifeNews_AddDivisionWinner(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     s32 v = arg0;
     LifeDivisionWinnerList_PushBack((u8 *)&gLifeNewsDivisionWinners, &v);
     gLifeNewsDivisionWinnersDay = Season_GetToday();
@@ -988,12 +987,13 @@ void LifeNews_AddDivisionWinner(s32 arg0) {
 
 void LifeDivisionWinnerList_PushBack(u8 *a, s32 *b) { LifeDivisionWinnerBlocks_PushBack(a, b); }
 
-void LifeNews_AddWildCard(s32 arg0) {
+void LifeNews_AddWildCard(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     s32 v = arg0;
     LifeWildCardList_PushBack((u8 *)&gLifeNewsWildCards, &v);
     gLifeNewsWildCardsDay = Season_GetToday();
 }
-s32 Postseason_IsQualifierAt(s32, s32, s32);
+s32 Postseason_IsQualifierAt(void *, void *, s32);
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
 /* What the news say about the player's own team. */
@@ -1054,7 +1054,7 @@ void LifeNews_TellOwnTeam(void) {
         }
     }
 
-    if (Season_IsInPeriod(Season_GetCalendar(), 2, today) && Postseason_IsQualifierAt(league, division, team)) {
+    if (Season_IsInPeriod(Season_GetCalendar(), 2, today) && Postseason_IsQualifierAt((void *)league, (void *)division, team)) {
         s32 games[5] = { 0, 1, 2, 3, 4 };
         if (Postseason_CheckSeriesOnDay(team, today, games, 5, &won, &lost)) {
             if (won == 3) {
@@ -1247,7 +1247,7 @@ int LifeDivisionWinnerBlocks_AddBlock(void *arg0) {
 }
 
 s32 *fn_1_477DDC(void *list, u32 index) {
-    return TeamIdStore_GetAt(list, index);
+    return (s32 *)TeamIdStore_GetAt(list, (void *)index);
 }
 
 extern void *lbl_1_data_13AE94[];

@@ -19,6 +19,7 @@ void Password_SetText(void *, void *);
 void Password_CopyPlayerOut(void *, void *);
 void StaminaBar_SetFatigue(u8 *, s32);
 void StaminaBar_SetPercent(void *, u8);
+void PasswordGrid_ShowPlayer(void *, void *);
 
 #ifdef __cplusplus
 }

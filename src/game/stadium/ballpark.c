@@ -30,6 +30,9 @@
 #include "game/ui/text_picture.h"
 #include "engine/gfx/camera.h"
 #include "game/match/hud/score_card.h"
+#include "engine/2d/update_task.h"
+#include "engine/memory.h"
+#include "game/stadium/chase_field.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -99,10 +102,8 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
     }
 }
 #pragma cplusplus reset
-extern void Crowd_SetMood(void *, s32);
 
 extern u8 *gMatch;
-extern s32 Memory_New(s32);
 extern void* gStadium[];
 #pragma cplusplus on
 struct FieldVec {
@@ -117,7 +118,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern void *Stadium_GetDugoutSpot(void *, s32);
 extern void Stadium_Show(void *);
 extern void Stadium_SetVideoBoardParent(void *);
 extern void Stadium_GetOnDeckSpot(s32);
@@ -200,7 +200,6 @@ typedef struct O6FBC80 O6FBC80;
 #pragma use_lmw_stmw reset
 
 extern void *ModelNode_Init(void *);
-extern void UpdateTask_Create(s32);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
     s32 i;
@@ -325,7 +324,7 @@ struct T6FFDDC {
     u8 f3F0;
     u8 pad3F1[0xF];
 
-    static void *operator new(unsigned long size) { return (void *)Memory_New(size); }
+    static void *operator new(unsigned long size) { return (void *)Memory_New((s32)size); }
     T6FFDDC(s32 a0, s32 a1) : f0(a1), f4(a0), f8(0), f394(0), f3F0(0) {}
 };
 
@@ -354,9 +353,9 @@ s32 Ballpark_Create(s32 arg0, s32 arg1, s32 arg2) {
     if (gStadium[0] != 0) {
         return (s32)gStadium[0];
     }
-    p = Memory_New(0x58);
+    p = (s32)Memory_New(0x58);
     if (p != 0) {
-        UpdateTask_Create(p);
+        UpdateTask_Create((void *)p);
         ((u32 *)p)[0] = (u32)((u8 *)lbl_1_data_165FB8);
         ((s32 *)p)[0x38 / 4] = arg1;
         ((s32 *)p)[0x3C / 4] = 0;
@@ -479,10 +478,6 @@ extern u8 gGameState[];
 typedef struct { u8 pad[0x3c]; void *x3c; s32 x40; s32 x44; s32 x48; u8 pad4c[4]; u8 x50; } S701FB4;
 extern const s32 gStadiumSettingToFiles[43] ;
 extern f32 gStadiumGravity[43][2] ;
-extern "C" s32 CamdenYards_Open(s32, s32, s32);
-extern "C" s32 ChaseField_Open(s32, s32, s32);
-extern "C" s32 TurnerField_Open(s32, s32, s32);
-extern "C" s32 UpdateTask_TryCast(s32, void *, s32 *);
 const s32 gStadiumSettingToFiles[43] = {
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
     30, 31, 32, 33, 34, 36, 35, 37, 36, 35, 38, 39, 40
@@ -731,7 +726,7 @@ void *Ballpark_SetCrowdMood(void *arg0, s32 arg1) {
         if (p == NULL) {
             return p;
         }
-        Crowd_SetMood(p, arg1);
+        Crowd_SetMood((s32)p, arg1);
     }
 }
 

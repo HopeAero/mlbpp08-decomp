@@ -92,6 +92,7 @@ void ScrollListBase_SetAllowTrigger(void *, s32);
 void ScrollListBase_SetBlockShoulder(void *, s32);
 void PlayerScoreEntry_Init(void *, u16, void *);
 void *PageScrollList_Destroy(void *, s32);
+void ScrollListBase_SetClipRect(void *, void *, s32);
 
 #ifdef __cplusplus
 }

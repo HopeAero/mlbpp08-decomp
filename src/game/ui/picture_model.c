@@ -14,8 +14,8 @@
 #include "game/sound/commentary.h"
 #include "game/sound/commentary_queue.h"
 #include "game/ui/panel.h"
-extern void *ModelNode_Destroy(void *, s32);
-extern void *PieceMesh_Destroy(void *, s32);
+#include "engine/gfx/texture_scroll.h"
+#include "engine/model/model_node.h"
 extern void *lbl_1_data_3F4D0[];
 
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
@@ -410,7 +410,6 @@ struct Arr19E2DC { V19E2DC v[4]; };
 struct Self19E2DC { void *vt; u8 pad4[0xF0 - 4]; s32 unkF0; void *unkF4; void *unkF8; u16 unkFC, unkFE, unk100; u8 pad102[6]; s32 unk108, unk10C; u8 unk110[0x18]; s32 unk128; u8 pad12C[4]; u8 unk130[0x110]; s32 unk240; u8 pad244[0x250 - 0x244]; Arr19E2DC arr; f32 unk290, unk294; u8 pad298[8]; };
 inline void *operator new(unsigned long, void *p) { return p; }
 extern "C" {
-extern void *PieceMesh_Init(void *);
 extern void *ModelNode_Init(void *);
 extern void *lbl_1_data_3F4D0[];
 }
@@ -527,9 +526,9 @@ extern "C" Self19E5F4 *PictureModel_Destroy(Self19E5F4 *self, s32 arg1) {
 #pragma dont_inline off
 extern "C" {
  void *memset(void *, int, u32);
- void TextureTable_SetTextures(void *, void *); void TextureTable_SetPalettes(void *, void *); s32 PieceMesh_SetPieceCount(void *, s32);
+ s32 TextureTable_SetTextures(void *, void *); s32 TextureTable_SetPalettes(void *, void *); 
   void Node3D_SetPosition(void *, void *); void ModelNode_SetShader(void *, void *); void ModelNode_SetTextureSet(void *, void *);
-void *PieceMesh_GetPiece(void *, s32); void PictureModel_BuildPiece(void *, void *, void *, void *, void *, s32, f32, f32, f32, f32);
+ void PictureModel_BuildPiece(void *, void *, void *, void *, void *, s32, f32, f32, f32, f32);
 s32 MeshPiece_AddVertex(void *, void *);  void Node3D_SetChanged(void *, s32);
 void ModelNode_SetRenderState(void *, void *); void Node3D_SetScale(void *, void *);
 }
@@ -617,7 +616,7 @@ n2++;
     }
     if (((S19E748 *)self_)->a) {
         for (i = 0; i < ((S19E748 *)self_)->a->x16; i++) {
-            void *obj = PieceMesh_GetPiece(((S19E748 *)self_)->o110, i);
+            void *obj = (void *)PieceMesh_GetPiece(((S19E748 *)self_)->o110, i);
                 void *shape = ((S19E748 *)self_)->a->x18;
             PictureModel_BuildPiece(self_, obj, ((S19E748 *)self_)->tex[i], shape, ((S19E748 *)self_)->x250, 0, ((S19E748 *)self_)->a->xC, ((S19E748 *)self_)->a->xE, ((S19E748 *)self_)->a->x10, ((S19E748 *)self_)->a->x12);
         }
@@ -630,7 +629,7 @@ n2++;
         for (i = 0; i < ((S19E748 *)self_)->b->n; i++) {
             a = ((S19E748 *)self_)->b->list[i];
             for (j = 0; j < a->x16; j++) {
-                void *obj = PieceMesh_GetPiece(((S19E748 *)self_)->o110, n);
+                void *obj = (void *)PieceMesh_GetPiece(((S19E748 *)self_)->o110, n);
                 void *shape = a->x18;
                 PictureModel_BuildPiece(self_, obj, ((S19E748 *)self_)->tex[(u32)n], shape, ((S19E748 *)self_)->x250, ofs, a->xC, a->xE, a->x10, a->x12);
                 n++;
@@ -639,7 +638,7 @@ n2++;
         }
     }
     for (i = 0; i < ((S19E748 *)self_)->xFC; i++) {
-        void *obj = PieceMesh_GetPiece(((S19E748 *)self_)->o110, i);
+        void *obj = (void *)PieceMesh_GetPiece(((S19E748 *)self_)->o110, i);
         MeshPiece_AddVertex(obj, ((S19E748 *)self_)->tex[i]);
         MeshPiece_AddVertex(obj, (u8 *)((S19E748 *)self_)->tex[i] + 0x40);
         MeshPiece_AddVertex(obj, (u8 *)((S19E748 *)self_)->tex[i] + 0x80);
@@ -745,13 +744,12 @@ void PictureModel_BuildPiece(void *self, void *tex, void *vtx, void *spr, void *
 #pragma pop
 
 extern void Node_SetColorTree(void);
-extern void *ModelNode_GetRenderState(void *);
 void PictureModel_SetColor(void) {
     Node_SetColorTree();
 }
 
 void PictureModel_UseSecondBlend(void *arg0) {
-    RenderState_SetBlendMode(ModelNode_GetRenderState((u8 *)arg0 + 0x130), 1);
+    RenderState_SetBlendMode((void *)ModelNode_GetRenderState((u8 *)arg0 + 0x130), 1);
 }
 
 int fn_1_19F1C4(u16 arg0, u8 arg1) {

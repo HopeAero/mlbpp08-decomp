@@ -8,7 +8,6 @@
 #include "game/roster/player_card.h"
 #include "game/season/player_stat_records.h"
 #include "game/season/ui/row_widgets.h"
-#include "game/season/ui/stats_row_list.h"
 #include "game/season/ui/team_player_stats_list.h"
 #include "game/ui/grid_scroll_list.h"
 #include "game/ui/label_and_slides.h"
@@ -16,12 +15,24 @@
 #include "game/life/life_stats_cells.h"
 #include "game/season/ui/player_search_result_list.h"
 #include "game/ui/batter_grade_row.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *CellStripList_CreateBase(void *);
+void *CellStripList_DestroyBase(void *, s32);
+s32 *CellStripList_FindEntry(void *, u32);
+void StatsRowList_BuildColumns(void *, void *);
+void StatsRowList_DrawVisibleRows(void *);
+void StatsRowList_Update(void *);
+#ifdef __cplusplus
+}
+#endif
 struct Pair8 { s32 a, b; };
 #pragma cplusplus on
 struct VObj5AFD30;
 extern "C" {
     void ScrollNodeList_Begin(void *, void *);
-    VObj5AFD30 **ScrollNodeListIter_Deref(void *);
+    void *ScrollNodeListIter_Deref(void *);
     void ScrollNodeListIter_Next(void *);
     void ScrollNodeList_End(void *, void *);
     int ScrollNodeListIter_NotEqual(void *, void *);
@@ -272,8 +283,7 @@ struct S5AF294 {
 extern "C" {
  void *ScrollListBase_GetContentNode(void *);  void Pane_SetPos(void *, void *);
 void ScrollNodeList_Push(void *, void *); void *ScrollListBase_GetBackNode(void *);  void CellStrip_AddCellsFrom(void *, void *, s32);
-   void RowWidget_AddCells(void *, s32, void *, s32);
-void RowWidget_Flush(void *, s32); void *ScrollListBase_GetRootNode(void *);  void CursorFrame_SetSizeKind(void *, s32);
+ void *ScrollListBase_GetRootNode(void *);  void CursorFrame_SetSizeKind(void *, s32);
 void TabbedScrollList_Build(void *, s32); void ScrollList_Init(void *, void *, void *, void *, s32, s32, s32);
 void ScrollListBase_AddRowNode(void *, void *, s32); void ScrollListBase_AddScrollBar(void *, s32); void *ScrollListBase_GetScrollBarNode(void *);
 void *CellSpec_Init(void *); void *ScrollNodeList_Get(void *); s32 *StatsListAttachment_Get(void *, u32); void *RowWidgetList_Push(void *); f32 *ColumnWidthList_GetAt(void *, s32);
@@ -289,7 +299,8 @@ static inline s32 First5AF294(s32 j) {
     return first;
 }
 const s32 lbl_1_rodata_3C600[8] = { 1, 2, 3, 4, 6, 5, 8, 7 };
-extern "C" void TabbedRowList_BuildRows(S5AF294 *self, s32 arg1) {
+extern "C" void TabbedRowList_BuildRows(S5AF294 *self, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     void *q;
     void *p;
     V5AF294 v;
@@ -584,9 +595,9 @@ extern "C" void StatsRowList_Release(Obj5AFD30 *arg0) {
 
     ScrollNodeList_Begin(&it1, arg0->mBF0);
     while (ScrollNodeList_End(&end1, arg0->mBF0), ScrollNodeListIter_NotEqual(&it1, &end1)) {
-        if (*ScrollNodeListIter_Deref(&it1) != 0) {
-            delete *ScrollNodeListIter_Deref(&it1);
-            *ScrollNodeListIter_Deref(&it1) = 0;
+        if (*(VObj5AFD30 * *)ScrollNodeListIter_Deref(&it1) != 0) {
+            delete *(VObj5AFD30 * *)ScrollNodeListIter_Deref(&it1);
+            *(VObj5AFD30 * *)ScrollNodeListIter_Deref(&it1) = 0;
         }
         ScrollNodeListIter_Next(&it1);
     }

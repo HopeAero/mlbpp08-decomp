@@ -31,6 +31,12 @@
 #include "game/match/hud/pitching_practice_panel.h"
 #include "game/roster/player_code.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_career.h"
+#include "game/life/life_start_days.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/ui/panel.h"
 extern void LifeTalkScreen_Update(void);
 extern u8 lbl_1_bss_1D580[8];
 extern s32 lbl_1_bss_1D550[12];
@@ -46,12 +52,9 @@ typedef struct Unk8003E330 {
  void* unk74;
 } Unk8003E330;
 
-void Screen_SetState(void *, s32);
 #pragma cplusplus on
 struct V43F95C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(s32); };
 #pragma cplusplus reset
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
 class VObj445428;
@@ -84,10 +87,8 @@ public:
 #pragma cplusplus reset
 void Pane_SetPos(void *, void *);
 
-extern u8 *Life_GetRetirementData(void);
 extern s32 Season_GetYearIndex(void);
 extern void LifeCareerSheetMenu_BuildStep(void *);
-extern void *Screen_GetLayer(void *, s32);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
 extern void *lbl_1_data_136300[1];
 #pragma cplusplus on
@@ -98,7 +99,6 @@ public:
     virtual void v08(); virtual void v0C(); virtual void v10(s32);
 };
 #endif
-extern "C" void Picture_Load(void *, void *, void *);
 class V43A200 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -116,7 +116,7 @@ void Screen_Update(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern s32 PageArrows_GetIndex(s32);
+extern s32 PageArrows_GetIndex(void *);
 extern s32 PageArrows_GetPreviousIndex(s32);
 extern void LifeCareerSheetMenu_Update(void);
 extern s32 Input_IsNextTabPressed(s32);
@@ -133,7 +133,6 @@ void SeasonScreen_Build(void *);
 
 extern "C" void SeasonScreen_Refresh(void *);
 
-extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus reset
 
@@ -163,7 +162,7 @@ extern void *lbl_1_data_136560[];
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern s32 PageArrows_GetIndex(s32);
+extern s32 PageArrows_GetIndex(void *);
 
 #pragma cplusplus reset
 
@@ -177,9 +176,7 @@ void LifeGoalsMenu_RequestFiles(void *arg0) {
 /* Builds the screen with the goals of each year when its files are in. */
 void LifeGoalsMenu_BuildStep(u8 *arg0) {
     extern void LifeCareerSheetMenu_BuildStep(void *);
-    extern u8 *Life_GetRetirementData(void);
     extern s32 Season_GetYearIndex(void);
-    extern u16 Life_GetGoalCount(void);
     extern void LifeGoalsMenu_Build(void *);
     LifeCareerSheetMenu_BuildStep(arg0);
     if (Scene_GetCurrent(Scene_GetManager()) == 0x18B) {
@@ -200,13 +197,13 @@ extern "C" void LifeGoalsMenu_ShowText(void *, s32);
 /* Handles the screen of goals: change year and move along the list. */
 extern "C" void LifeGoalsMenu_Update(u8 *self) {
     if (self[0x334C] != 0) {
-        s32 index = PageArrows_GetIndex(*(s32 *)(self + 0x2BC4));
+        s32 index = PageArrows_GetIndex((void *)(*(s32 *)(self + 0x2BC4)));
         LifeGoalsMenu_SlideYear(self, PageArrows_GetPreviousIndex(*(s32 *)(self + 0x2BC4)), index);
     } else {
         LifeCareerSheetMenu_Update();
         if (Input_IsNextTabPressed(0) != 0) {
             if ((*(Obj43B55C **)(self + 0x2BC4))->vf48() != 0) {
-                Picture_Load(*(void **)(self + 0x2BC0), (void *)0x10BD, lbl_1_data_1364B0[PageArrows_GetIndex(*(s32 *)(self + 0x2BC4))]);
+                Picture_Load(*(void **)(self + 0x2BC0), 0x10BD, (s32)lbl_1_data_1364B0[PageArrows_GetIndex((void *)(*(s32 *)(self + 0x2BC4)))]);
                 Pane_SetPos(*(void **)(self + 0x2BC0), self + 0x2FA0);
                 *(s32 *)(self + 0x2BB8) = 0;
                 self[0x334C] = 1;
@@ -214,14 +211,14 @@ extern "C" void LifeGoalsMenu_Update(u8 *self) {
             }
         } else if (Input_IsPreviousTabPressed(0) != 0) {
             if ((*(Obj43B55C **)(self + 0x2BC4))->vf44() != 0) {
-                Picture_Load(*(void **)(self + 0x2BC0), (void *)0x10BD, lbl_1_data_1364B0[PageArrows_GetIndex(*(s32 *)(self + 0x2BC4))]);
+                Picture_Load(*(void **)(self + 0x2BC0), 0x10BD, (s32)lbl_1_data_1364B0[PageArrows_GetIndex((void *)(*(s32 *)(self + 0x2BC4)))]);
                 Pane_SetPos(*(void **)(self + 0x2BC0), self + 0x2FA0);
                 *(s32 *)(self + 0x2BB8) = 1;
                 self[0x334C] = 1;
                 *(s32 *)(self + 0x3350) = 0;
             }
         }
-        LifeGoalsMenu_ShowText(self, PageArrows_GetIndex(*(s32 *)(self + 0x2BC4)));
+        LifeGoalsMenu_ShowText(self, PageArrows_GetIndex((void *)(*(s32 *)(self + 0x2BC4))));
     }
 }
 
@@ -278,24 +275,19 @@ extern "C" s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 extern "C" void Window_SetImmediateDraw(void *, s32);
 extern "C" void Window_AddText(void *, s32, s32, s32, s32);
 extern "C" void Window_AddPicture(void *, s32, s32, s32, s32);
-extern "C" V43F95C *SeasonHelpArrows_New(void *);
-extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);
-extern "C" void SeasonHelpArrows_SetButtonPair(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
-extern "C" V43A200 *Screen_CreatePanel(void *, s32);
 extern "C" s32 Rect_GetHeight(void *);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" void LifeTextFrame_SetLine(void *, void *, s32);
-extern "C" s32 ScrollListBase_GetIndex(void *);
+extern "C" void *ScrollListBase_GetIndex(void *);
 extern "C" V43A200 *ScrollList_New(void *, void *, s32);
 extern "C" void *ScrollListBase_GetRootNode(void *);
 extern "C" void CursorFrame_SetSizeVector(void *, V16S_43A200 *);
-extern "C" u32 *Life_GetGoalEntry(s32);
 extern "C" void ScrollListBase_AddRowNode(void *, void *, s32);
 extern "C" void ScrollList_Init(void *, void *, void *, void *, s32, s32, s32);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 extern "C" void ScrollListBase_SetClipRect(void *, void *, s32);
-extern "C" s32 PageArrows_GetIndex(s32);
+extern "C" s32 PageArrows_GetIndex(void *);
 #pragma cplusplus on
 s32 basePos43A200 = 0x40000078;
 s32 windowTex43A200 = 0x400005D4;
@@ -343,7 +335,7 @@ extern "C" void LifeGoalsMenu_Build(u8 *arg0) {
     s32 idx;
 
     SeasonLayout_GetPicturePosition(base, 0x1052, basePos43A200);
-    p = Window_New(Screen_GetLayer(arg0, 0xC));
+    p = Window_New((void *)Screen_GetLayer(arg0, 0xC));
     *(void **)(arg0 + 0x2BBC) = p;
     Pane_SetRoot(p, 0);
     Window_SetImmediateDraw(*(void **)(arg0 + 0x2BBC), 0);
@@ -351,7 +343,7 @@ extern "C" void LifeGoalsMenu_Build(u8 *arg0) {
     Window_FlushBatch(*(void **)(arg0 + 0x2BBC));
     Pane_SetPos(*(void **)(arg0 + 0x2BBC), base);
 
-    sel = SeasonHelpArrows_New(Screen_GetLayer(arg0, 0xC));
+    sel = (V43F95C *)SeasonHelpArrows_New((void *)Screen_GetLayer(arg0, 0xC));
     *(V43F95C **)(arg0 + 0x2BC4) = sel;
     sel->vf3c(*(u32 *)(arg0 + 0x2F90));
     PageArrows_MoveIconsToLayout(*(void **)(arg0 + 0x2BC4), 0x10BD, &lbl_1_data_136508[0]);
@@ -362,20 +354,20 @@ extern "C" void LifeGoalsMenu_Build(u8 *arg0) {
     SeasonLayout_GetPicturePosition(v90, 0x10BD, lbl_1_data_136500[0]);
     Vec_Add(a0, v90, base);
     Math_CopyVec4_F118(arg0 + 0x2FA0, a0);
-    p = Picture_AddFromFile(Screen_GetLayer(arg0, 0xC), 0x10BD, nameTex43A200[0], 0);
+    p = Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xC), 0x10BD, nameTex43A200[0], 0);
     *(void **)(arg0 + 0x2BC0) = p;
     Pane_SetRoot(p, 0);
     Pane_SetPos(*(void **)(arg0 + 0x2BC0), arg0 + 0x2FA0);
 
     SeasonLayout_GetIntegerBoundsByPair(size, 0x10BD, &d70_43A200[0]);
-    obj = Screen_CreatePanel(Screen_GetLayer(arg0, 0xB), 0);
+    obj = (V43A200 *)Screen_CreatePanel((void *)Screen_GetLayer(arg0, 0xB), 0);
     *(V43A200 **)(arg0 + 0x2BC8) = obj;
     Pane_SetRoot(obj, 0);
     (*(V43A200 **)(arg0 + 0x2BC8))->v3C(Rect_GetWidth(size), Rect_GetHeight(size));
     Pane_SetPosXY(*(void **)(arg0 + 0x2BC8), size[0], size[1]);
     Pane_AddPos(*(void **)(arg0 + 0x2BC8), base);
 
-    p = LifeTextFrame_New(Screen_GetLayer(arg0, 4), 0, 0x100, 0x40);
+    p = LifeTextFrame_New((void *)Screen_GetLayer(arg0, 4), 0, 0x100, 0x40);
     *(void **)(arg0 + 0x2BCC) = p;
     Pane_SetRoot(p, 0);
     LifeTextFrame_SetLineCount(*(void **)(arg0 + 0x2BCC), 2);
@@ -384,7 +376,7 @@ extern "C" void LifeGoalsMenu_Build(u8 *arg0) {
     Pane_AddPos(*(void **)(arg0 + 0x2BCC), base);
 
     for (i = 0; i < *(u32 *)(arg0 + 0x2F90); i++) {
-        ((V43A200 **)(arg0 + 0x2BD0))[i] = ScrollList_New(arg0, Screen_GetLayer(arg0, 0xB), 0);
+        ((V43A200 **)(arg0 + 0x2BD0))[i] = ScrollList_New(arg0, (void *)Screen_GetLayer(arg0, 0xB), 0);
         SeasonLayout_GetPicturePosition(v70, 0x10BD, lbl_1_data_136520[0]);
         Pane_SetPos(ScrollListBase_GetLayerNode(((V43A200 **)(arg0 + 0x2BD0))[i], 3), v70);
         Pane_AddPos(ScrollListBase_GetLayerNode(((V43A200 **)(arg0 + 0x2BD0))[i], 3), base);
@@ -401,7 +393,7 @@ extern "C" void LifeGoalsMenu_Build(u8 *arg0) {
 
     add = SeasonLayout_GetMarkerHeightByPair(0x10BD, &lbl_1_data_136520[0]);
     for (i = 0; i < *(u16 *)(arg0 + 0x2FB0); i++) {
-        info = Life_GetGoalEntry(i);
+        info = (u32 *)Life_GetGoalEntry(i);
         ((u32 **)(arg0 + 0x302C))[i] = (u32 *)info;
         kind = ((const u16 *)info)[3];
         idx = (info[0] >> 24) - 0x6C;
@@ -461,11 +453,11 @@ extern "C" void LifeGoalsMenu_Build(u8 *arg0) {
             ((V43A200 **)(arg0 + 0x2BD0))[i]->v30(0);
         }
     }
-    if (((u16 *)(arg0 + 0x2FB2))[PageArrows_GetIndex(*(s32 *)(arg0 + 0x2BC4))] != 0) {
-        ((V43A200 **)(arg0 + 0x2BD0))[PageArrows_GetIndex(*(s32 *)(arg0 + 0x2BC4))]->v2C(1);
-        ((V43A200 **)(arg0 + 0x2BD0))[PageArrows_GetIndex(*(s32 *)(arg0 + 0x2BC4))]->v30(1);
+    if (((u16 *)(arg0 + 0x2FB2))[PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2BC4)))] != 0) {
+        ((V43A200 **)(arg0 + 0x2BD0))[PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2BC4)))]->v2C(1);
+        ((V43A200 **)(arg0 + 0x2BD0))[PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2BC4)))]->v30(1);
     }
-    *(s32 *)(arg0 + 0x3354) = Pane_GetX(ScrollListBase_GetLayerNode(((V43A200 **)(arg0 + 0x2BD0))[PageArrows_GetIndex(*(s32 *)(arg0 + 0x2BC4))], 3));
+    *(s32 *)(arg0 + 0x3354) = Pane_GetX(ScrollListBase_GetLayerNode(((V43A200 **)(arg0 + 0x2BD0))[PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2BC4)))], 3));
 }
 
 /* Writes the text of the goal under the cursor. */
@@ -477,7 +469,7 @@ extern "C" void LifeGoalsMenu_ShowText(void *arg0, s32 arg1) {
     s32 i;
     s32 index;
     if (((Menu *)arg0)->counts[arg1] != 0) {
-        index = ScrollListBase_GetIndex(((Menu *)arg0)->lists[arg1]);
+        index = (s32)ScrollListBase_GetIndex(((Menu *)arg0)->lists[arg1]);
         for (i = 0; i < arg1; i++) {
             index += ((Menu *)arg0)->counts[i];
         }
@@ -542,8 +534,6 @@ struct Obj43AD20 {
     s32 (Obj43AD20::*pmf)();
 };
 #pragma cplusplus reset
-extern s32 Life_PlanToday(void *);
-extern s32 LifePlan_IsSplit(void *);
 /* Builds the screen where the day goes by when its files are in. */
 void LifeDayChangeScreen_BuildStep(u8 *arg0) {
     s32 buf[4];
@@ -640,7 +630,6 @@ void LifeNightTalkScreen_Init(void *arg0) {
 }
 
 void LifeTalkScreen_Release(void *);
-void fn_1_4C7988(void *);
 /* Frees everything the talks that come after the day goes by built. */
 void LifeNightTalkScreen_Release(void *arg0) {
     fn_1_4C7988(arg0);
@@ -751,16 +740,6 @@ extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
 extern void LifeTalkScreen_CreateCalls(void *);
 extern void LifeTalkScreen_CreateInserts(void *);
 extern void *fn_1_41AF28(void *);

@@ -22,6 +22,7 @@
 #include "game/arrange/home_stadium_menu.h"
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/life/life_practice_list.h"
+#include "engine/file/file_data.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -172,7 +173,6 @@ struct B4045A4 { f32 v[4]; } __attribute__((aligned(16)));
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
-extern "C" s32 FileData_LoadPalette(s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -398,7 +398,7 @@ extern "C" void LifePracticeList_Build(List4068 *self, void *parent) {
         Pane_SetClipping(self->window, 1);
     }
     for (i = 0; i < 4; i++) {
-        self->color[i] = FileData_LoadPalette(0x10B8, groupTex4068[i]);
+        self->color[i] = (s32)FileData_LoadPalette(0x10B8, groupTex4068[i]);
         self->colors[i].count = 1;
         self->colors[i].list = &self->color[i];
     }

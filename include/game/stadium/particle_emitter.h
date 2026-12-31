@@ -20,6 +20,7 @@ void ParticleEmitter_Release(void *);
 s32 ParticleEmitter_AddParticle(void *, void *);
 s32 RecordWatch_GetValueToBeat(void *, s32);
 void ParticleEmitter_SetVisible(void *, s32);
+void *ParticleEmitter_Create(void *, void *, u32, u32, u32);
 
 #ifdef __cplusplus
 }

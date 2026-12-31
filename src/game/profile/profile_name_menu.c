@@ -19,6 +19,9 @@
 #include "game/season/ui/travel_map.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/menu/keyboard.h"
+#include "game/profile/profile_table.h"
+#include "game/ui/panel.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -68,7 +71,6 @@ public:
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(f32, f32);
 };
-extern "C" void *Screen_CreatePanel(s32, s32);
 #pragma cplusplus reset
 typedef struct { s32 a, b, c; } Tri53FAD0;
 typedef struct { s32 *ptr; s32 w4; s32 w8; u8 bC; } Entry53FD44;
@@ -92,7 +94,6 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
 #pragma cplusplus reset
 #pragma pack(push, 2)
 #pragma pack(pop)
-extern void *ProfileTable_GetSelectedRecord(void);
 extern s32 ProfileRecord_IsUsed(void *);
 extern void ProfileRecord_SetUsed(void *, s32);
 extern void ProfileRecord_SetName(void *, u16 *);
@@ -146,7 +147,6 @@ struct ObjVtB8 {
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void *ProfileTable_GetSelectedRecord(void);
 extern "C" void Screen_AddHelpItem(void *, s32);
 
 #pragma cplusplus reset
@@ -182,7 +182,7 @@ class O525424 { public: virtual void f8(); virtual void fC(); virtual void f10(s
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *ProfileRecord_GetName(s32);
+extern "C" void *ProfileRecord_GetName(void *);
 
 #pragma cplusplus reset
 
@@ -294,12 +294,10 @@ void ProfileNameMenu_Build(void *arg0) {
 
 extern s32 *TextField_GetChars(void *);
 extern void fn_1_E4000(void *, void *);
-extern void ProfileTable_SetDirty(s32);
 extern void *ProfileRecord_GetSlot(void);
-extern void ProfileTable_SetSideSlot(s32, void *);
-extern void *ProfileRecord_GetName(s32);
+extern void *ProfileRecord_GetName(void *);
 extern void *ProfileNameMenu_ShowCard(void *);
-extern s32 TextField_TypeChar(void *, s32);
+extern s32 TextField_TypeChar(void *, u16 *);
 extern s32 Keyboard_IsShowingVariants(void *);
 extern void Keyboard_SetLetterSet(void *, s32);
 extern void *Picture_AddFromFile();
@@ -345,14 +343,8 @@ extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" void Keyboard_GoToFirstColumn(void *);
-extern "C" void Keyboard_GoToLastColumn(void *);
 extern "C" void ProfileNameMenu_SaveName(void *);
-extern "C" s32 ProfileTable_GetSideRecord(s32);
-extern "C" void *ProfileTable_GetSelectedRecord(void);
 extern "C" void YesNoWindow_Open(void *, s32, s32);
-extern "C" s32 ProfileTable_GetSelectedSlot(void);
-extern "C" void ProfileTable_ClearSlot(s32);
 extern "C" s32 ListCursor_MoveUp(void *);
 extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" void ProfileNameMenu_UpdateList(void *);
@@ -399,7 +391,7 @@ extern "C" void ProfileNameMenu_UpdateList(void *arg0) {
         case 0x100:
         case 0x101:
             ProfileNameMenu_SetFocus(self, 1);
-            Keyboard_GoToFirstColumn(fn_1_CA6F4(self));
+            Keyboard_GoToFirstColumn((u8 *)fn_1_CA6F4(self));
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             break;
         case 1:
@@ -442,7 +434,7 @@ extern "C" void ProfileNameMenu_UpdateList(void *arg0) {
         case 0x101:
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             ProfileNameMenu_SetFocus(self, 1);
-            Keyboard_GoToLastColumn(fn_1_CA6F4(self));
+            Keyboard_GoToLastColumn((u8 *)fn_1_CA6F4(self));
             break;
         }
     } else if (Input_IsRightPressed(0) != 0) {
@@ -453,7 +445,7 @@ extern "C" void ProfileNameMenu_UpdateList(void *arg0) {
         case 0x101:
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             ProfileNameMenu_SetFocus(self, 1);
-            Keyboard_GoToFirstColumn(fn_1_CA6F4(self));
+            Keyboard_GoToFirstColumn((u8 *)fn_1_CA6F4(self));
             break;
         }
     } else if (Input_IsUpPressed(0) != 0) {
@@ -474,7 +466,7 @@ void ProfileNameMenu_UpdateQuestion(u8 *arg0) {
     if (YesNoWindow_IsWaiting(*(void **)(arg0 + 0x2BC8)) == 0) {
         if (YesNoWindow_ReadAnswer(*(void **)(arg0 + 0x2BC8)) != 0) {
             ProfileTable_GetSelectedRecord();
-            ProfileTable_SetSideSlot(0, ProfileRecord_GetSlot());
+            ProfileTable_SetSideSlot(0, (s32)ProfileRecord_GetSlot());
         }
         Screen_SetState(arg0, 7);
     }
@@ -525,7 +517,7 @@ extern "C" void ProfileNameMenu_BuildParts(void *arg0) {
 void ProfileNameMenu_ShowProfile(void *arg0) {
     void *p = ProfileTable_GetSelectedRecord();
     ProfileNameMenu_ShowCard(arg0);
-    fn_1_E4000(fn_1_CA6FC(arg0), ProfileRecord_GetName((s32)p));
+    fn_1_E4000(fn_1_CA6FC(arg0), ProfileRecord_GetName((void *)p));
 }
 
 #pragma cplusplus on
@@ -558,7 +550,7 @@ extern "C" void ProfileNameMenu_BuildCard(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
     Layout_LoadPoint(v, 0xC5D, tbl[2]);
-    *(void **)(self + 0x2BC0) = Screen_CreatePanel(Screen_GetLayer(arg0, 0xC), 0);
+    *(void **)(self + 0x2BC0) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 0xC), 0);
     Pane_SetRoot(*(void **)(self + 0x2BC0), 0);
     ((VObj527224 *)*(void **)(self + 0x2BC0))->vf3C(450.0f, 79.0f);
     Pane_SetPosXY(*(void **)(self + 0x2BC0), v[0], v[1]);
@@ -605,14 +597,11 @@ extern "C" void ProfileNameMenu_BuildButtons(u8 *arg0) {
     ListCursor_InitLine(arg0 + 0x2B50, 3, 0, 0);
 }
 #pragma cplusplus reset
-extern void *ProfileCard_Show(void *, void *);
-extern s32 ProfileTable_GetSideRecord(s32);
 extern void ProfileCard_SetPrompt(void *, s32, s32);
-extern void ProfileCard_SetName(void *, void *);
 extern void Keyboard_SetLetterSet(void *, s32);
 void *ProfileNameMenu_ShowCard(void *arg0) {
     ProfileTable_GetSelectedRecord();
-    ProfileCard_Show(M2C_FIELD(arg0, void **, 0x2BC4), ProfileRecord_GetSlot());
+    ProfileCard_Show(M2C_FIELD(arg0, void **, 0x2BC4), (s32)ProfileRecord_GetSlot());
     if (ProfileTable_GetSideRecord(0) != 0) {
         ProfileCard_SetPrompt(M2C_FIELD(arg0, void **, 0x2BC4), 1, 0);
     }
@@ -664,7 +653,7 @@ extern "C" void ProfileNameMenu_DrawCursor(void *arg0) {
 #pragma cplusplus reset
 
 void ProfileNameMenu_TypeLetter(u8 *arg0, s32 arg1) {
-    if (TextField_TypeChar(fn_1_CA6FC(arg0), arg1) != 0) {
+    if (TextField_TypeChar(fn_1_CA6FC(arg0), (u16 *)arg1) != 0) {
         ListCursor_SetIndex(arg0 + 0x2B50, 2);
         ProfileNameMenu_DrawCursor(arg0);
         ProfileNameMenu_SetFocus(arg0, 0);
@@ -685,7 +674,6 @@ void ProfileNameMenu_LeaveLetters(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void TextField_EraseAt(void *, s32);
-extern "C" void ProfileCard_SetName(void *, void *);
 extern "C" void ProfileNameMenu_DeleteLetter(void *arg0) {
     u16 v = *(u16 *)TextField_GetChars(fn_1_CA6FC(arg0));
     s32 n = TextField_GetCursor(fn_1_CA6FC(arg0));

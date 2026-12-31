@@ -9,6 +9,8 @@ extern "C" {
 #endif
 
 void fn_1_25B288(u8 *);
+void fn_1_25B084(void *, void *, s32);
+u8 *LineupMenu_CreateFielder(void *, void *, void *, void *, s32);
 
 #ifdef __cplusplus
 }

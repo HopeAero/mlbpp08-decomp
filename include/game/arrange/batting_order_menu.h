@@ -53,6 +53,7 @@ void *SecondOrderMenu_Create(void *);
 void SecondOrderMenu_LoadOrder(void *);
 void SecondOrderMenu_DrawAll(void *);
 void SecondOrderMenu_CopyOrder(void *);
+void OrderEntry_Copy(void *, u8 *);
 
 #ifdef __cplusplus
 }

@@ -17,6 +17,8 @@
 #include "game/sound/commentary.h"
 #include "game/ui/credits_build.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/sound/sound_director.h"
+#include "game/anim/anim.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -97,9 +99,6 @@ typedef struct Unk28FA58 {
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
-void Anim_SetMotion(void *, int, void *, int, int);
-void Anim_SetMirrored(void *, int);
-void Anim_UpdateBlend(void *, int);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
@@ -890,7 +889,7 @@ f32 Math_SinFloat_2BFD3C(f32 x) {
 void CreditsScreen_StartBatterMotion(u8 *arg0, int arg1, float arg2) {
     *(float *)(arg0 + 0x55694) = arg2;
     *(void **)(arg0 + 0x55680) = fn_1_B9BD0(arg0 + 0x533B0);
-    Anim_SetMotion(*(void **)(arg0 + 0x55680), 0x9d5, *(void **)(arg0 + 0x55684 + arg1 * 4), 0, 2);
+    Anim_SetMotion(*(void **)(arg0 + 0x55680), 0x9d5, (s32)(*(void **)(arg0 + 0x55684 + arg1 * 4)), 0, 2);
     Anim_SetMirrored(*(void **)(arg0 + 0x55680), 1);
     Anim_UpdateBlend(*(void **)(arg0 + 0x55680), 0);
     MenuBatterModel_PlaceBat(arg0 + 0x533B0);
@@ -1658,7 +1657,6 @@ void CreditsHoldMove_Copy(S2C23C8 *__restrict arg0, S2C23C8 *__restrict arg1);
 s32 CreditsScreen_FadeItemAtSides(void *arg0, u8 *arg1);
 void CreditsScreen_PopItem(void *arg0, u8 *arg1);
 extern f32 *Node3D_GetPosition(void *);
-extern void TexQuad_SetColor(void *, f32, f32, f32, f32);
 /* one step of a script: its kind, the movement that goes with it, and up to four points */
 typedef struct Step2C1A28 {
     /* 00 */ s32 kind;

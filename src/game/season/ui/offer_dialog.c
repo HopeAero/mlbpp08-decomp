@@ -19,6 +19,14 @@
 #include "game/ui/panel.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/stretch_frame.h"
+#include "game/life/life_birth_date_picker.h"
+#include "game/match/hud/intro_card.h"
+#include "game/season/search_session_and_feats.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/season_number_spinner.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -72,18 +80,14 @@ struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
-extern void *Node_AddChild(void *);
 extern void Window_SetImmediateDraw(void *, s32);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
 static inline void T163130_copy(T163130Dst *d, T163130Src *s) { d->a = s->a; d->b = s->b; d->c = s->c; }
-extern void *NumberSpinner_GetValue(void *);
 typedef struct { s32 x, y, z; } Tri32;
 typedef struct { Tri32 e[3]; } Tri3Tbl;
 extern void *lbl_1_rodata_44590[];
 void OfferDialog_InstallStepMethod(void *, Tri32);
-void SeasonNumberSpinner_SetValueRange(void *, s32, s32);
-void SeasonNumberSpinner_RefreshDigitCursor(void *);
 void OfferDialog_SetStep(u8 *, s32);
 void CursorFrame_SetStill(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
@@ -100,7 +104,6 @@ extern int memset();
 
 #pragma dont_inline reset
 
-void NumberText_SetColor(void *, s32);
 
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
@@ -341,7 +344,7 @@ void OfferDialog_GetSalary(u8 *arg0) {
 }
 
 void *OfferDialog_GetYears(u8 *arg0) {
-    return NumberSpinner_GetValue(*(void **)(arg0 + 0x144));
+    return (void *)NumberSpinner_GetValue(*(void **)(arg0 + 0x144));
 }
 
 #pragma inline_depth (0)
@@ -406,13 +409,10 @@ static void *s6C_titles[2] = { (void *)0x40051568, (void *)0x4005156c };
 static void *s6C_spinNames[2] = { (void *)0x40051588, (void *)0x40051590 };
 static void *s6C_digits[4] = { (void *)0x4005159c, (void *)0x400515a0, (void *)0x400515a4, (void *)0x00000000 };
 #pragma cplusplus on
-extern "C" void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 extern "C" void PositionBadge_SetPosition(void *, u8);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, void *, void *);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" s32 Rect_GetHeight(void *);
-extern "C" void NumberSpinner_SetValue(void *, void *);
-extern "C" void NumberText_SetAverage(void *, u16, s32);
 extern "C" void NumberText_SetEra(void *, u16, s32);
 class W6C4890 {
 public:
@@ -533,8 +533,8 @@ extern "C" void OfferDialog_FillPlayerInfo(void *self_, void *data_, void *src) 
         }
         ((W6C4890 *)self->titleMarks[n + 5])->vf10(v != 0);
     }
-    NumberSpinner_SetValue(self->spins[0], data[1]);
-    NumberSpinner_SetValue(self->spins[1], data[2]);
+    NumberSpinner_SetValue(self->spins[0], (s32)data[1]);
+    NumberSpinner_SetValue(self->spins[1], (s32)data[2]);
     ListCursor_SetIndex(self->sel, 0);
     OfferDialog_PlaceCursor(self);
 }
@@ -546,14 +546,10 @@ extern "C" void Window_AddText(void *, s32, void *, s32, void *);
 extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 extern "C" void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
 extern "C" void *SeasonRosterNameRow_New(void *, s32);
-extern "C" Wgt6C4E80 *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);
-extern "C" Wgt6C4E80 *Picture_AddEmpty(void *);
 extern "C" void *NumberSpinner_New(void *, void *, s32, s32, s32);
-extern "C" void *NumberSpinner_GetNode(void *);
 extern "C" void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
-extern "C" Wgt6C4E80 *SeasonTeamCell_New(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -608,7 +604,7 @@ extern "C" void OfferDialog_Build(Dlg6C4E80 *self, void *parent, s32 mode, u8 fl
     Pane_SetPos(self->positionBadge, &subBuf);
 
     for (i = 0; i < 12; i++) {
-        self->stats[i] = NumberText_Create(self->root, 2, 0x10);
+        self->stats[i] = (Wgt6C4E80 *)NumberText_Create(self->root, 2, 0x10);
         Pane_SetRoot(self->stats[i], 0);
         self->stats[i]->vf10(0);
         if (self->mode == 0 && i % 6 < 2) {
@@ -631,7 +627,7 @@ extern "C" void OfferDialog_Build(Dlg6C4E80 *self, void *parent, s32 mode, u8 fl
     }
 
     for (i = 0; i < 10; i++) {
-        self->titleMarks[i] = Picture_AddEmpty(self->root);
+        self->titleMarks[i] = (Wgt6C4E80 *)Picture_AddEmpty(self->root);
         self->titleMarks[i]->vf10(0);
     }
     self->cursor = CursorFrame_New(self->root, 0);
@@ -641,12 +637,12 @@ extern "C" void OfferDialog_Build(Dlg6C4E80 *self, void *parent, s32 mode, u8 fl
     for (i = 0; i < 2; i++) {
         self->spins[i] = NumberSpinner_New(self, self->root, i != 0 ? 1 : 5, 0, 0);
         SeasonLayout_GetPicturePosition(&spinBuf, 0x8E1, s6C_spinNames[i]);
-        Pane_SetPos(NumberSpinner_GetNode(self->spins[i]), &spinBuf);
+        Pane_SetPos((void *)NumberSpinner_GetNode(self->spins[i]), &spinBuf);
     }
 
     for (i = 0; i < 32; i++) {
         SeasonLayout_GetGridCellPosition(&numBuf, 0x8E1, s6C_digits, i, 10);
-        self->teamMarks[i] = SeasonTeamCell_New(self->root, 0, 0);
+        self->teamMarks[i] = (Wgt6C4E80 *)SeasonTeamCell_New(self->root, 0, 0);
         Pane_SetRoot(self->teamMarks[i], 0);
         self->teamMarks[i]->vf10(0);
         Pane_SetPos(self->teamMarks[i], &numBuf);
@@ -658,12 +654,9 @@ extern "C" void OfferDialog_Build(Dlg6C4E80 *self, void *parent, s32 mode, u8 fl
 #pragma cplusplus reset
 
 extern "C" u8 PackedPlayer_GetMainPosition(void);
-extern "C" s32 Player_GetLastTitlePlace(s32, s32);
-extern "C" s32 Player_GetTitlePlace(s32, s32);
-extern "C" s32 Player_GetSeasonAverage(s32);
-extern "C" s32 Player_GetSeasonHomeRuns(s32);
-extern "C" s32 Player_GetSeasonRunsBattedIn(s32);
-extern "C" s32 Player_GetSeasonSteals(s32);
+extern "C" u32 Player_GetSeasonAverage(void *);
+extern "C" u32 Player_GetSeasonHomeRuns(void *);
+extern "C" u32 Player_GetSeasonRunsBattedIn(void *);
 extern "C" s32 Player_GetSeasonWins(s32);
 extern "C" s32 Player_GetSeasonLosses(s32);
 extern "C" s32 Player_GetSeasonEra(s32);
@@ -691,20 +684,20 @@ extern "C" void OfferDialog_ShowPlayer(void *arg0, void *arg1) {
         info.a[2] = LastSeason_GetRunsBattedIn(id);
         info.a[3] = LastSeason_GetSteals(id);
         info.a[4] = -1;
-        info.c[0] = Player_GetLastTitlePlace(id, 0);
-        info.c[1] = Player_GetLastTitlePlace(id, 1);
-        info.c[2] = Player_GetLastTitlePlace(id, 2);
-        info.c[3] = Player_GetLastTitlePlace(id, 3);
+        info.c[0] = Player_GetLastTitlePlace((void *)id, 0);
+        info.c[1] = Player_GetLastTitlePlace((void *)id, 1);
+        info.c[2] = Player_GetLastTitlePlace((void *)id, 2);
+        info.c[3] = Player_GetLastTitlePlace((void *)id, 3);
         info.c[4] = 0;
-        info.b[0] = Player_GetSeasonAverage(id);
-        info.b[1] = Player_GetSeasonHomeRuns(id);
-        info.b[2] = Player_GetSeasonRunsBattedIn(id);
-        info.b[3] = Player_GetSeasonSteals(id);
+        info.b[0] = Player_GetSeasonAverage((void *)id);
+        info.b[1] = Player_GetSeasonHomeRuns((void *)id);
+        info.b[2] = Player_GetSeasonRunsBattedIn((void *)id);
+        info.b[3] = Player_GetSeasonSteals((void *)id);
         info.b[4] = -1;
-        info.d[0] = Player_GetTitlePlace(id, 0);
-        info.d[1] = Player_GetTitlePlace(id, 1);
-        info.d[2] = Player_GetTitlePlace(id, 2);
-        info.d[3] = Player_GetTitlePlace(id, 3);
+        info.d[0] = Player_GetTitlePlace((void *)id, 0);
+        info.d[1] = Player_GetTitlePlace((void *)id, 1);
+        info.d[2] = Player_GetTitlePlace((void *)id, 2);
+        info.d[3] = Player_GetTitlePlace((void *)id, 3);
         info.d[4] = 0;
     } else {
         info.a[0] = LastSeason_GetWins(id);
@@ -712,21 +705,21 @@ extern "C" void OfferDialog_ShowPlayer(void *arg0, void *arg1) {
         info.a[2] = LastSeason_GetEra(id);
         info.a[3] = LastSeason_GetSaves(id);
         info.a[4] = LastSeason_GetStrikeouts(id);
-        info.c[0] = Player_GetLastTitlePlace(id, 4);
+        info.c[0] = Player_GetLastTitlePlace((void *)id, 4);
         info.c[1] = 0;
-        info.c[2] = Player_GetLastTitlePlace(id, 6);
-        info.c[3] = Player_GetLastTitlePlace(id, 7);
-        info.c[4] = Player_GetLastTitlePlace(id, 8);
+        info.c[2] = Player_GetLastTitlePlace((void *)id, 6);
+        info.c[3] = Player_GetLastTitlePlace((void *)id, 7);
+        info.c[4] = Player_GetLastTitlePlace((void *)id, 8);
         info.b[0] = Player_GetSeasonWins(id);
         info.b[1] = Player_GetSeasonLosses(id);
         info.b[2] = Player_GetSeasonEra(id);
         info.b[3] = Player_GetSeasonSaves(id);
         info.b[4] = Player_GetSeasonStrikeouts(id);
-        info.d[0] = Player_GetTitlePlace(id, 4);
+        info.d[0] = Player_GetTitlePlace((void *)id, 4);
         info.d[1] = 0;
-        info.d[2] = Player_GetTitlePlace(id, 6);
-        info.d[3] = Player_GetTitlePlace(id, 7);
-        info.d[4] = Player_GetTitlePlace(id, 8);
+        info.d[2] = Player_GetTitlePlace((void *)id, 6);
+        info.d[3] = Player_GetTitlePlace((void *)id, 7);
+        info.d[4] = Player_GetTitlePlace((void *)id, 8);
     }
     OfferDialog_FillPlayerInfo(arg0, &info, arg1);
 }
@@ -736,8 +729,6 @@ extern "C" void OfferDialog_ShowPlayer(void *arg0, void *arg1) {
 
 #pragma cplusplus reset
 
-extern void SearchSession_Open(void);
-extern s32 SearchSession_Get(void);
 void SeasonTradeState_Open(void) {
     void *p;
     SearchSession_Open();
@@ -753,7 +744,6 @@ class Obj6C5630 {
 public:
     virtual ~Obj6C5630();
 };
-extern "C" void SearchSession_Close(void);
 extern "C" void SeasonTradeState_Close(void) {
     SearchSession_Close();
     Obj6C5630 *p = (Obj6C5630 *)gSeasonTradeState[0];
@@ -767,7 +757,7 @@ extern "C" void SeasonTradeState_Close(void) {
 void* SeasonTradeState_Get(void) { return gSeasonTradeState[0]; }
 
 s32 SeasonTradeState_GetSearch(void) {
-    return SearchSession_Get();
+    return (s32)SearchSession_Get();
 }
 
 void *lbl_1_data_162730[26] = {

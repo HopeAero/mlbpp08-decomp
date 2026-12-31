@@ -32,6 +32,7 @@
 #include "game/ui/stretch_frame.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/sound/commentary_task.h"
+#include "game/edit/looks_editor.h"
 extern u32 lbl_1_data_12A150[];
 extern void *Window_New();
 extern void Window_SetImmediateDraw(void *, s32);
@@ -171,7 +172,7 @@ class Obj3A1048 { public: virtual void vf08(); virtual void vf0C(); virtual void
 extern u8 gLeagueSetupEnabled[36];
 typedef struct Rod28590 { s32 v[2][3]; } Rod28590;
 extern const Rod28590 lbl_1_rodata_28590;
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 extern s32 LeagueSetupMenu_GetLastOfGroup(void *, s32);
 extern s32 LeagueSetupMenu_GetFirstOfGroup(void *, s32);
 extern s32 LeagueSetupMenu_IsBetween(s32, s32, s32);
@@ -200,7 +201,6 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 
 extern s32 LeagueSetupMenu_GetMode(void *);
 extern void Pane_SetPos(void *, void *);
-extern void fn_1_14348(void);
 extern void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
 class Obj38BB { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); };
@@ -240,9 +240,6 @@ public:
 };
 #pragma cplusplus reset
 extern void SeasonScreen_Init(void *);
-#pragma cplusplus on
-extern "C" void Screen_SetState(void *, s32);
-#pragma cplusplus reset
 #pragma cplusplus on
 class Obj38C4D4 {
 public:
@@ -291,8 +288,6 @@ extern __declspec(section ".data") u32 gTeamRecords;
 extern __declspec(section ".data") u32 gTeamRecordSize[2];
 
 void Screen_Update(void *);
-void Screen_SetState(void *, s32);
-void *Screen_GetLayer(s32, s32);
 void CursorFrame_SetKind(void *, s32);
 
 typedef struct Unk3DD330 {
@@ -435,11 +430,6 @@ public:
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-extern "C" void Screen_SetState(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -559,13 +549,7 @@ extern "C" s32 Input_IsDownPressed(s32);
 
 #pragma dont_inline on
 
-#pragma cplusplus on
-extern "C" void Screen_SetState(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -574,11 +558,6 @@ extern "C" void Screen_SetState(void *, s32);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" void Screen_SetState(void *, s32);
-
-#pragma cplusplus reset
 
 extern void *League_GetSettings(void);
 
@@ -864,7 +843,6 @@ static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
 #pragma cplusplus on
 extern "C" {
 extern void CursorFrame_SetStill(void *, s32);
-extern void Screen_SetState(void *, s32);
 }
 
 #pragma cplusplus reset
@@ -874,7 +852,6 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 
 #pragma cplusplus on
 extern "C" {
-extern void *Screen_GetLayer(s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 }
 struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
@@ -978,7 +955,6 @@ extern s32 Input_IsCancelPressed(s32);
 
 #pragma dont_inline reset
 #pragma cplusplus  on
-extern "C" void *Screen_GetLayer(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1495,15 +1471,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
 s32 picturePos3AC[18] = {
     0x4000007c, 0x40000070, 0x40000074, 0x40000078, 0x4000007c, 0x400000b8, 0x400000bc, 0x400000c0, 0x400000c4,
     0x400000c8, 0x400000cc, 0x400000e8, 0x400000d0, 0x400000d4, 0x400000d8, 0x400000dc, 0x400000e0, 0x400000e4
@@ -1812,8 +1779,8 @@ extern "C" void LeagueSetupMenu_PressCancel(void *arg0) {
 void LeagueSetupMenu_BuildCursors(Screen3AC *self) {
     void *parent[2];
     s32 i;
-    parent[0] = Screen_GetLayer((s32)self, 0xC);
-    parent[1] = Screen_GetLayer((s32)self, 0xB);
+    parent[0] = (void *)Screen_GetLayer((void *)self, 0xC);
+    parent[1] = (void *)Screen_GetLayer((void *)self, 0xB);
     {
         s32 ids[2] = { 0, 1 };
         for (i = 0; i < 2; i++) {
@@ -1898,8 +1865,8 @@ const f32 lbl_1_rodata_2857C = 0.0f;
 const f32 lbl_1_rodata_28580 = 1.0f;
 extern "C" void LeagueSetupMenu_BuildParts(Screen3AC *self) {
     Point3AD6F8_e v;
-    void *back = Screen_GetLayer((s32)self, 0xC);
-    void *front = Screen_GetLayer((s32)self, 0xB);
+    void *back = (void *)Screen_GetLayer((void *)self, 0xC);
+    void *front = (void *)Screen_GetLayer((void *)self, 0xB);
     s32 n;
     Screen_AddTitle(self, 0x957, screenLayout3AC);
     self->window = Screen_CreatePanel(front, 0);
@@ -1958,7 +1925,7 @@ extern "C" void LeagueSetupMenu_BuildParts(Screen3AC *self) {
 
 void LeagueSetupMenu_BuildExtraButtons(u8 *arg0) {
     if (LeagueSetupMenu_GetMode(arg0) != 0) {
-        Screen_GetLayer((s32)arg0, 0xB);
+        Screen_GetLayer((void *)arg0, 0xB);
         *(void **)(arg0 + 0x2BBC) = Window_New();
         Window_SetImmediateDraw(*(void **)(arg0 + 0x2BBC), 0);
         Pane_SetRoot(*(void **)(arg0 + 0x2BBC), 0);
@@ -1974,7 +1941,7 @@ void LeagueSetupMenu_BuildOptions(Screen3AC *self) {
     struct Point3ADA0C b;
     void *front;
     s32 i;
-    front = Screen_GetLayer((s32)self, 0xB);
+    front = (void *)Screen_GetLayer((void *)self, 0xB);
     self->cursor = NumberText_Create(front, 0, 0x10);
     Pane_SetRoot(self->cursor, 0);
     SeasonLayout_GetPicturePosition(&a, 0x957, cursorPos3AC[1]);
@@ -1995,12 +1962,11 @@ void LeagueSetupOption_SetKind(void *arg0, s32 arg1) {
 
 #pragma dont_inline on
 void LeagueSetupMenu_BuildGamesInput(void *arg0) {
-    extern void *Screen_GetLayer(s32, s32);
     extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
     extern void Pane_SetPos(void *, void *);
     extern void *LeagueNumberInput_GetPane(void *);
     f32 v[4] __attribute__((aligned(16)));
-    M2C_FIELD(arg0, void **, 0x2BD8) = LeagueNumberInput_New(arg0, (s32)Screen_GetLayer((s32)arg0, 0xB));
+    M2C_FIELD(arg0, void **, 0x2BD8) = LeagueNumberInput_New(arg0, (s32)Screen_GetLayer((void *)arg0, 0xB));
     Pane_SetRoot(LeagueNumberInput_GetPane(M2C_FIELD(arg0, void **, 0x2BD8)), 0);
     SeasonLayout_GetPicturePosition(v, 0x957, cursorPos3AC[0]);
     Pane_SetPos(LeagueNumberInput_GetPane(M2C_FIELD(arg0, void **, 0x2BD8)), v);
@@ -2050,7 +2016,7 @@ s32 LeagueSetupOption_GetFirstValue(void *arg0) {
 }
 
 void LeagueSetupMenu_RefreshGameCount(void *arg0) {
-    extern void NumberText_SetValue(s32, s32, s32, s32);
+    extern void NumberText_SetValue(void *, s32, s32, s32);
     s32 var;
     switch (LeagueSetupMenu_GetMode(arg0)) {
     case 0:
@@ -2062,7 +2028,7 @@ void LeagueSetupMenu_RefreshGameCount(void *arg0) {
     default:
         return;
     }
-    NumberText_SetValue(*(s32 *)((u8 *)arg0 + 0x2BE8), (var - 1) * LeagueSetupMenu_GetGames(arg0), 1, 0);
+    NumberText_SetValue((void *)(*(s32 *)((u8 *)arg0 + 0x2BE8)), (var - 1) * LeagueSetupMenu_GetGames(arg0), 1, 0);
 }
 
 void LeagueSetupMenu_RoundGames(void *arg0) {
@@ -2089,7 +2055,7 @@ void *LeagueSetupMenu_GetOption(void *arg0, s32 arg1) {
 void LeagueSetupMenu_BuildHelp(void *arg0) {
     extern void Pane_SetPos(void *, void *);
     f32 v[4] __attribute__((aligned(16)));
-    void *p = HelpBox_New(Screen_GetLayer((s32)arg0, 0xB), 0x100, 0x30);
+    void *p = HelpBox_New((void *)Screen_GetLayer((void *)arg0, 0xB), 0x100, 0x30);
     *(void **)((u8 *)arg0 + 0x2BDC) = p;
     Pane_SetRoot(p, 0);
     HelpBox_SetLines(*(void **)((u8 *)arg0 + 0x2BDC), 2);
@@ -2102,7 +2068,7 @@ void LeagueSetupMenu_RefreshHelp(void *arg0) {
 }
 
 void LeagueSetupMenu_BuildQuitWindow(u8 *arg0) {
-    void *p = YesNoWindow_Add(Screen_GetLayer((s32)arg0, 0xD), 1, 5, 0, 0);
+    void *p = YesNoWindow_Add((void *)Screen_GetLayer((void *)arg0, 0xD), 1, 5, 0, 0);
     *(void **)(arg0 + 0x2C1C) = p;
     YesNoWindow_SetText(*(void **)(arg0 + 0x2C1C), Text_GetSeasonText(0x28, 0), 1, 1, 0x19);
 }

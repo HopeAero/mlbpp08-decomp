@@ -4,6 +4,7 @@
 #include "engine/2d/pane.h"
 #include "game/success/success_ability_learn.h"
 #include "game/success/success_ability_list.h"
+#include "game/roster/player_card.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -280,16 +281,14 @@ void SuccessAbilityList_DrawTacticPlates(void *arg0) {
     }
 }
 
-extern s32 Traits_HasPinchRunnerRole(void *);
 /* Tells whether the player is a good pinch runner. */
 s8 Player_HasPinchRunnerTrait(void *arg0) {
-    return Traits_HasPinchRunnerRole((u8 *)arg0 + 0x7C);
+    return Traits_HasPinchRunnerRole((u32 *)((u8 *)arg0 + 0x7C));
 }
 
-extern s32 Traits_HasDefensiveSubRole(void *);
 /* Tells whether the player is a good defensive replacement. */
 s8 Player_HasDefensiveSubTrait(void *arg0) {
-    return Traits_HasDefensiveSubRole((u8 *)arg0 + 0x7C);
+    return Traits_HasDefensiveSubRole((u32 *)((u8 *)arg0 + 0x7C));
 }
 
 extern s32 Traits_HasDefensiveLiability(void *);
@@ -298,7 +297,6 @@ s8 Player_HasDefensiveLiabilityTrait(void *arg0) {
     return Traits_HasDefensiveLiability((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasPopularPitcher(void *);
 /* Tells whether the pitcher is a favourite of the fans. */
 s8 Player_HasPopularPitcherTrait(void *arg0) {
     return Traits_HasPopularPitcher((u8 *)arg0 + 0x7C);
@@ -310,25 +308,21 @@ s8 Player_GetSwingTrait(void *arg0) {
     return Traits_GetSwing((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_GetPatience(void *);
 /* Tells whether the player swings from the first pitch or waits for his pitch. */
 s8 Player_GetPatienceTrait(void *arg0) {
     return Traits_GetPatience((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_GetStealTactic(void *);
 /* Tells whether the player steals often or seldom. */
 s8 Player_GetStealTacticTrait(void *arg0) {
     return Traits_GetStealTactic((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasAggressiveRunning(void *);
 /* Tells whether the player runs the bases aggressively. */
 s8 Player_HasAggressiveRunningTrait(void *arg0) {
     return Traits_HasAggressiveRunning((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasAggressiveFielding(void *);
 /* Tells whether the player fields aggressively. */
 s8 Player_HasAggressiveFieldingTrait(void *arg0) {
     return Traits_HasAggressiveFielding((u8 *)arg0 + 0x7C);
@@ -340,19 +334,16 @@ s8 Player_GetPitchMixTrait(void *arg0) {
     return Traits_GetPitchMix((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasQuickTempo(void *);
 /* Tells whether the pitcher works at a quick tempo. */
 s8 Player_HasQuickTempoTrait(void *arg0) {
     return Traits_HasQuickTempo((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasMoodMaker(void *);
 /* Tells whether the player's batting changes the mood of the team. */
 s8 Player_HasMoodMakerTrait(void *arg0) {
     return Traits_HasMoodMaker((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_GetTeamMorale(void *);
 /* Tells whether the player lifts or lowers the morale of the team. */
 s8 Player_GetTeamMoraleTrait(void *arg0) {
     return Traits_GetTeamMorale((u8 *)arg0 + 0x7C);
@@ -485,73 +476,61 @@ void SuccessAbilityList_DrawPitchingPage(void *arg0) {
     }
 }
 
-extern s32 Traits_GetPinchPitching(void *);
 /* Tells how the pitcher does with runners in scoring position. */
 s8 Player_GetPinchPitchingTrait(void *arg0) {
     return Traits_GetPinchPitching((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_GetVersusLeftyBatter(void *);
 /* Tells how the pitcher does against left-handed batters. */
 s8 Player_GetVersusLeftyBatterTrait(void *arg0) {
     return Traits_GetVersusLeftyBatter((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasPoorSetPosition(void *);
 /* Tells whether the pitcher does badly with runners on base. */
 s8 Player_HasPoorSetPositionTrait(void *arg0) {
     return Traits_HasPoorSetPosition((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_GetQuickRelease(void *);
 /* Tells how quick the pitcher delivers with runners on. */
 s8 Player_GetQuickReleaseTrait(void *arg0) {
     return Traits_GetQuickRelease((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_GetRecovery(void *);
 /* Tells how fast the pitcher recovers from being tired. */
 s8 Player_GetRecoveryTrait(void *arg0) {
     return Traits_GetRecovery((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_GetPitcherConsistency(void *);
 /* Tells how much the condition changes what the pitcher does. */
 s8 Player_GetPitcherConsistencyTrait(void *arg0) {
     return Traits_GetPitcherConsistency((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasLowPitch(void *);
 /* Tells whether the pitcher controls low pitches well. */
 s8 Player_HasLowPitchTrait(void *arg0) {
     return Traits_HasLowPitch((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_GetHeavyBall(void *);
 /* Tells whether a pitcher throws a heavy ball, hard to hit far, or a light one. */
 s8 Player_GetHeavyBallTrait(void *arg0) {
     return Traits_GetHeavyBall((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_GetSafePitch(void *);
 /* Tells whether a badly thrown pitch tends to miss the middle or go right there. */
 s8 Player_GetSafePitchTrait(void *arg0) {
     return Traits_GetSafePitch((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasPoorCloser(void *);
 /* Tells whether the pitcher does badly when closing out a game. */
 s8 Player_HasPoorCloserTrait(void *arg0) {
     return Traits_HasPoorCloser((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasWild(void *);
 /* Tells whether the pitcher walks many batters. */
 s8 Player_HasWildTrait(void *arg0) {
     return Traits_HasWild((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasStrongFinisher(void *);
 /* Tells whether the pitcher does well in the late innings. */
 s8 Player_HasStrongFinisherTrait(void *arg0) {
     return Traits_HasStrongFinisher((u8 *)arg0 + 0x7C);
@@ -563,55 +542,46 @@ s8 Player_HasSlowStarterTrait(void *arg0) {
     return Traits_HasSlowStarter((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasDrK(void *);
 /* Tells whether the pitcher does well with two strikes. */
 s8 Player_HasDrKTrait(void *arg0) {
     return Traits_HasDrK((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasPickoff(void *);
 /* Tells whether a pitcher is good at throwing to the bases. */
 s8 Player_HasPickoffTrait(void *arg0) {
     return Traits_HasPickoff((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasSameDelivery(void *);
 /* Tells whether the pitcher's motion hides what he throws. */
 s8 Player_HasSameDeliveryTrait(void *arg0) {
     return Traits_HasSameDelivery((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasReflexes(void *);
 /* Tells whether the pitcher fields well the balls hit back to him. */
 s8 Player_HasReflexesTrait(void *arg0) {
     return Traits_HasReflexes((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_GetLuck(void *);
 /* Tells whether the pitcher tends to win or to lose games by luck. */
 s8 Player_GetLuckTrait(void *arg0) {
     return Traits_GetLuck((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasIntimidatingPitcher(void *);
 /* Tells whether the pitcher makes batters nervous. */
 s8 Player_HasIntimidatingPitcherTrait(void *arg0) {
     return Traits_HasIntimidatingPitcher((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasGyroball(void *);
 /* Tells whether the pitcher's ball spins like a gyroscope. */
 s8 Player_HasGyroballTrait(void *arg0) {
     return Traits_HasGyroball((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasNaturalCut(void *);
 /* Tells whether the pitcher's fastball sometimes turns inside or outside. */
 s8 Player_HasNaturalCutTrait(void *arg0) {
     return Traits_HasNaturalCut((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasCareless(void *);
 /* Tells whether the pitcher relaxes too much against weak batters. */
 s8 Player_HasCarelessTrait(void *arg0) {
     return Traits_HasCareless((u8 *)arg0 + 0x7C);

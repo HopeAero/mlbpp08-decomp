@@ -25,6 +25,7 @@ void Camera_Copy(void *, void *);
 void Camera_SetClearsColor(void *, s32);
 void Camera_SetClearColor(void *, f32 *);
 void Camera_SetClearsDepth(void *, s32);
+s32 Camera_GetOffset(void *);
 
 #ifdef __cplusplus
 }

@@ -63,7 +63,7 @@ public:
 #pragma cplusplus reset
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Show(void *, s32, void *);
+extern s32 PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
     u8 pad0[0x38];
@@ -101,7 +101,7 @@ void *EditFormMenu_Create(void *);
 extern void FormMenu_Update(void);
 extern void Player_SetPitchingForm(void *, s32);
 extern void Player_SetBattingForm(void *, s32);
-extern u32 ShopItem_GetPitchingForm(void *);
+extern u32 ShopItem_GetPitchingForm(s32);
 extern u32 ShopItem_GetBattingForm(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -630,7 +630,7 @@ void EditFormMenu_Build(S4FBDD4 *self) {
                     if (ShopItem_Get(i) != 0) {
                         p->p = ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(i)));
                     }
-                    ShopItem_GetPitchingForm((void *)i);
+                    ShopItem_GetPitchingForm((s32)i);
                     p->id = i;
                 }
             }
@@ -652,7 +652,7 @@ void EditFormMenu_Build(S4FBDD4 *self) {
                     if (ShopItem_Get(i) != 0) {
                         p->p = ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(i)));
                     }
-                    ShopItem_GetPitchingForm((void *)i);
+                    ShopItem_GetPitchingForm((s32)i);
                     p->id = i;
                 }
             }
@@ -674,7 +674,7 @@ void EditFormMenu_Build(S4FBDD4 *self) {
                     if (ShopItem_Get(i) != 0) {
                         p->p = ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(i)));
                     }
-                    ShopItem_GetPitchingForm((void *)i);
+                    ShopItem_GetPitchingForm((s32)i);
                     p->id = i;
                 }
             }
@@ -696,7 +696,7 @@ void EditFormMenu_Build(S4FBDD4 *self) {
                     if (ShopItem_Get(i) != 0) {
                         p->p = ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(i)));
                     }
-                    ShopItem_GetPitchingForm((void *)i);
+                    ShopItem_GetPitchingForm((s32)i);
                     p->id = i;
                 }
             }
@@ -719,7 +719,7 @@ void EditFormMenu_Build(S4FBDD4 *self) {
                     if (ShopItem_Get(i) != 0) {
                         p->p = ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(i)));
                     }
-                    ShopItem_GetPitchingForm((void *)i);
+                    ShopItem_GetPitchingForm((s32)i);
                     p->id = i;
                 }
             }
@@ -869,7 +869,7 @@ extern "C" void EditFormMenu_Update(void *arg0) {
     if (fn_1_1310C(arg0) == 7) {
         if (*(s32 *)((u8 *)arg0 + 0x2AC8) != 0) {
             if (*(s32 *)((u8 *)EditSession_Get() + 4) == 2) {
-                key = ShopItem_GetPitchingForm(*(void **)((u8 *)arg0 + 0x2AD0));
+                key = ShopItem_GetPitchingForm((s32)(*(void **)((u8 *)arg0 + 0x2AD0)));
                 Player_SetPitchingForm((u8 *)EditSession_Get() + 0x24, key);
             } else {
                 key = ShopItem_GetBattingForm(*(void **)((u8 *)arg0 + 0x2AD0));

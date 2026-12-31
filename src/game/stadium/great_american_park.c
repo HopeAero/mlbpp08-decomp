@@ -8,8 +8,10 @@
 #include "game/stadium/smoke_emitter.h"
 #include "game/stadium/stadium.h"
 #include "game/stadium/particle_emitter.h"
+#include "engine/file/file_data.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 
-extern void Task_Kill(void *);
 extern void GreatAmericanPark_StartSmoke(void *);
 typedef struct { u32 w0, w1, w2; } W6F6068;
 extern u32 lbl_1_data_165430[3];
@@ -17,15 +19,12 @@ extern u32 __ptmf_null[4];
 
 extern void *lbl_1_data_165468[];
 extern u8 *gMatch;
-extern s32 Memory_New(s32);
 static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[0] = a;
     p[1] = a;
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
@@ -55,7 +54,7 @@ extern void Stadium_SetFieldView(void *);
 
 /* Creates Great American Ball Park (Cincinnati) when that stadium is chosen. */
 s32 GreatAmericanPark_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x850);
+    s32 result = (s32)Memory_New(0x850);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_165468);
@@ -64,7 +63,7 @@ s32 GreatAmericanPark_Open(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD((void *)result, s32 *, 0x83C) = 0;
         M2C_FIELD((void *)result, s32 *, 0x840) = 0;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -200,9 +199,6 @@ extern "C" void SmokeSettings_SetSize(void *, Vector6F63F0, Vector6F63F0);
 extern "C" void SmokeSettings_SetGrowth(void *, Vector6F63F0, Vector6F63F0);
 extern "C" void SmokeSettings_SetGrowthAcceleration(void *, Vector6F63F0, Vector6F63F0);
 extern "C" void SmokeSettings_SetPosition(void *, Vector6F63F0, Vector6F63F0);
-extern "C" s32 FileData_LoadTexture(s32, s32);
-extern "C" s32 FileData_LoadPalette(s32, s32);
-extern "C" void *SmokeEmitter_New(void *self, void *a, void *p, s32 d);
 extern "C" s32 GreatAmericanPark_Destroy(s32 arg0, int arg1);
 extern "C" void Stadium_RequestFiles(void);
 extern "C" void fn_1_6F6984(void *arg0, s32 arg1);
@@ -268,8 +264,8 @@ extern "C" void GreatAmericanPark_StartSmoke(void *arg0) {
     SmokeSettings_SetGrowthAcceleration(&cfg, Vector6F63F0(0.3f, 0.3f, 0.0f, 1.0f), Vector6F63F0(0.1f, 0.1f, 0.0f, 1.0f));
     cfg.x10 = 3;
     cfg.x14 = 0.1f;
-    cfg.x4 = FileData_LoadTexture(0x461, 0x40003500);
-    cfg.x8 = FileData_LoadPalette(0x461, 0x40000080);
+    cfg.x4 = (s32)FileData_LoadTexture(0x461, 0x40003500);
+    cfg.x8 = (s32)FileData_LoadPalette(0x461, 0x40000080);
     Vector6F63F0 pos[2];
     pos[0] = Vector6F63F0(324.5741f, 265.0f, -1311.0258f, 1.0f);
     pos[1] = Vector6F63F0(230.61263f, 265.0f, -1351.2333f, 1.0f);

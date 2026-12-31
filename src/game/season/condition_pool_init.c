@@ -3,8 +3,8 @@
 #include "common.h"
 #include "game/season/condition_and_rotation.h"
 #include "game/season/condition_pool.h"
+#include "game/match/match_task.h"
 
-extern void __register_global_object(void *, void *, void *);
 #pragma cplusplus on
 static u8 lbl_1_bss_1EDC0[16];
 static u8 gPlayerConditions[16];

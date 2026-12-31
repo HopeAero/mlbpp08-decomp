@@ -16,6 +16,9 @@
 #include "game/season/ui/season_character.h"
 #include "game/season/ui/season_screen.h"
 #include "game/season/team_growth_sources.h"
+#include "game/season/day_simulator.h"
+#include "game/season/season_dates.h"
+#include "game/season/season_mode_tools.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 #pragma cplusplus reset
@@ -78,7 +81,6 @@ extern void *FinanceDisplay_Create(void *, void *);
 #pragma dont_inline reset
 
 #pragma optimize_for_size reset
-extern s32 Season_GetUserTeam();
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
@@ -213,9 +215,7 @@ void SeasonSceneFiles_AddSharedFiles(void *arg0) {
     SeasonSceneFiles_AddSeasonEndFiles(arg0);
 }
 
-extern void SeasonFileList_AddFileId(void *, void *);
 extern void *Season_GetTeamStadium(void *);
-extern void *OfficeStadiumPicture_GetStadiumFile(void *);
 static const s32 weekFiles697[6] = { 0x7A, 0x919, 0x84, 0xBD4, 0x1039, 0 };
 static const s32 talkFiles697[3] = { 0xADF, 0xED7, 0 };
 static const s32 endFiles697[6] = { 0xF2E, 0xF2D, 0xA69, 0x6A4, 0xED7, 0 };
@@ -232,7 +232,7 @@ void SeasonSceneFiles_AddOfficeAndWeekFiles(void *arg0) {
             SeasonFileList_AddFileIds(arg0, SeasonScreen_GetCommonFileList());
             SeasonFileList_AddFileId(arg0, SeasonCharacter_GetFile(3));
             if (SeasonDataBase_IsReady(Season_GetModeData()) != 0) {
-                SeasonFileList_AddFileId(arg0, OfficeStadiumPicture_GetStadiumFile(Season_GetTeamStadium((void *)Season_GetUserTeam())));
+                SeasonFileList_AddFileId(arg0, (void *)OfficeStadiumPicture_GetStadiumFile((u32)(Season_GetTeamStadium((void *)Season_GetUserTeam()))));
             }
             SeasonFileList_AddFileIds(arg0, (void *)endFiles697);
         }
@@ -394,9 +394,8 @@ extern "C" void SeasonSceneQueue_QueuePointsThenTarget(u8 *arg0, void *arg1) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 Season_GetPhaseAt(void *, s32);
-extern "C" s32 Season_IsRuleDay(void *, s32, s32);
 extern "C" s32 Postseason_IsQualified(void *);
-extern "C" s32 Season_IsAnyTeamPlace(s32);
+extern "C" s32 Season_IsAnyTeamPlace(void *);
 extern "C" s32 Postseason_GetGamesToday(void);
 extern "C" u32 Season_GetPlayStyle(void);
 extern "C" s32 SeasonWeeklyPlan_ChooseNextScene(s32 arg0, s32 arg1);
@@ -411,13 +410,13 @@ extern "C" void Season_PlanWeeklyScenes(u8 *arg0) {
         case 0:
         case 1:
         case 7:
-            if (Season_IsRuleDay(Season_GetCalendar(), 1, date) != 0) {
+            if (Season_IsRuleDay((s32)Season_GetCalendar(), 1, (s32)date) != 0) {
                 ((PushId697)SceneList_Add)(arg0 + 4, SeasonWeeklyPlan_ChooseNextScene((s32)arg0, 0));
                 ((PushId697)SceneList_Add)(arg0 + 4, 227);
             } else {
                 s32 team = 0x2C;
                 s32 place = 2;
-                Schedule_FindRival(date, Season_GetUserTeam(), &team, &place);
+                Schedule_FindRival(date, (s32)Season_GetUserTeam(), &team, &place);
                 if (place != 2) {
                     ((PushId697)SceneList_Add)(arg0 + 4, SeasonWeeklyPlan_ChooseNextScene((s32)arg0, 0));
                     ((PushId697)SceneList_Add)(arg0 + 4, 227);
@@ -437,8 +436,8 @@ extern "C" void Season_PlanWeeklyScenes(u8 *arg0) {
             if (Postseason_IsQualified((void *)Season_GetUserTeam()) != 0) {
                 s32 team = 0x2C;
                 s32 place = 2;
-                Schedule_FindRival(date, Season_GetUserTeam(), &team, &place);
-                if (Season_IsAnyTeamPlace(team) != 0) {
+                Schedule_FindRival(date, (s32)Season_GetUserTeam(), &team, &place);
+                if (Season_IsAnyTeamPlace((void *)team) != 0) {
                     ((PushId697)SceneList_Add)(arg0 + 4, SeasonWeeklyPlan_ChooseNextScene((s32)arg0, 1));
                     ((PushId697)SceneList_Add)(arg0 + 4, 227);
                     ((PushId697)SceneList_Add)(arg0 + 4, 228);
@@ -554,7 +553,8 @@ void fn_1_697BF4(u8 arg0) { ((fn_1_5FF500_flags104 *)((u8 *)Season_GetState() + 
 
 u32 fn_1_697C2C(void) { return (((u8 *)Season_GetState())[0x104] >> 7) & 1; }
 
-void fn_1_697C54(s32 arg0) {
+void fn_1_697C54(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     s32 idx = arg0 / 32;
     u32 *p = (u32 *)((u8 *)Season_GetState() + idx * 4);
     p[0x10 / 4] |= 1 << (arg0 - idx * 32);
@@ -574,7 +574,8 @@ void SeasonMessage_MarkDisplayed(s32 arg0, s32 arg1) {
 }
 
 /* Checks whether a season message code was marked as displayed. */
-s32 SeasonMessage_WasDisplayed(s32 arg0) {
+s32 SeasonMessage_WasDisplayed(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     s32 idx = arg0 / 32;
     u8 *base = (u8 *)Season_GetState();
     return ((1 << (arg0 - idx * 32)) & *(u32 *)(base + idx * 4 + 0x88)) != 0;

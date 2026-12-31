@@ -16,6 +16,7 @@
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
+#include "game/life/life_club_offers_panel.h"
 typedef struct UnkBits_1_538 {
     u32 unk0_0 : 12;
     u32 unk0_12 : 1;
@@ -109,13 +110,12 @@ s32 fn_1_44E8EC(void) { return 0; }
 s32 fn_1_44E8F4(void) { return 0; }
 
 extern s32 Season_GetToday(void);
-extern void *LifeDay_GetFlags(void);
 u32 LifeDayFlags_WasTraded(UnkBits_1_538 *arg0);
 #pragma dont_inline on
 /* Tells whether the days that go by must stop today because the player is needed. */
 s32 LifeDay_MustStopSkipping(void) {
     s32 id = Season_GetToday();
-    if (LifeDayFlags_WasTraded(LifeDay_GetFlags()) || LifeDayFlags_IsBabyBorn(LifeDay_GetFlags()) || id == Life_GetDebutDay()) {
+    if (LifeDayFlags_WasTraded((void *)LifeDay_GetFlags()) || LifeDayFlags_IsBabyBorn((void *)LifeDay_GetFlags()) || id == Life_GetDebutDay()) {
         return 1;
     }
     return 0;

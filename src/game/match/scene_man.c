@@ -3,7 +3,6 @@
 #include "engine/scene/node.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
-#include "game/match/scene_man.h"
 #include "engine/math/mtx.h"
 #include "game/anim/anim.h"
 #include "game/mii/mii_team.h"
@@ -13,6 +12,17 @@
 #include "game/roster/pitch_chart.h"
 #include "game/stadium/collision_geometry.h"
 #include "game/stadium/stadium_mesh.h"
+#include "game/match/field/play_scene.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *DressedFieldModel_Create(void *);
+void *DressedFieldModel_New(void *, s32);
+void *SceneMan_Destroy(void *, s32);
+void SceneMan_WalkToDugout(void *, s32, s32, s32);
+#ifdef __cplusplus
+}
+#endif
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -1608,7 +1618,6 @@ extern "C" void SceneMan_TurnTo(void *arg0, const Vec_317E8C *__restrict goal) {
 #pragma cplusplus reset
 /* Shows the model only while its feet are on the screen (with some margin). */
 #pragma cplusplus on
-extern "C" void Camera_ProjectToScreen(const void *, void *);
 #pragma dont_inline off
 /* Shows a model only if it falls inside the picture, with a margin. */
 extern "C" void SceneMan_ClipModel(void *arg0, void *arg1) {
@@ -1619,7 +1628,7 @@ extern "C" void SceneMan_ClipModel(void *arg0, void *arg1) {
     Vec_317E8C screen;
     pos = *(Vec_317E8C *)Model_GetPosition(model);
     pos.y = 0.0f;
-    Camera_ProjectToScreen(&pos, &screen);
+    Camera_ProjectToScreen((const f32 *)&pos, (f32 *)&screen);
     if (screen.z < 0.0f) {
         model->show(0);
     } else if (-75.0f <= screen.x && screen.x <= 75.0f + width && -20.0f <= screen.y && screen.y <= 150.0f + height) {

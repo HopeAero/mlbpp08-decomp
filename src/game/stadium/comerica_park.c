@@ -9,6 +9,8 @@
 #include "game/replay/replay_mix.h"
 #include "game/stadium/chase_field.h"
 #include "game/stadium/comerica_park.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -29,7 +31,6 @@ extern void Stadium_HideUnseenParts(void *);
 extern u8 *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern s32 Stadium_IsHomeTeamBatting(void *);
-extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -43,17 +44,14 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
 extern void *Stadium_Create(void *, s32);
 extern void Stadium_Build();
 extern void *Stadium_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
 extern f32 PlayCamera_GetDistance(void *);
 extern void PlayCamera_Approach(void *, f32);
-extern void Memory_DeleteArray(void *);
 extern void Stadium_Release(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
@@ -66,7 +64,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Fountains_Build(void *, void *, void *, void *, void *);
 extern const f32 lbl_1_rodata_455C8[];
 extern const f32 lbl_1_rodata_455C4;
-extern void *Memory_NewArray(u32);
 
 #pragma function_align 4
 
@@ -104,7 +101,7 @@ extern void *lbl_1_data_165780[];
 
 /* Creates Comerica Park (Detroit) when that stadium is chosen. */
 s32 ComericaPark_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x850);
+    s32 result = (s32)Memory_New(0x850);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_165780);
@@ -113,7 +110,7 @@ s32 ComericaPark_Open(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD((void *)result, u8 *, 0x840) = 0;
         M2C_FIELD((void *)result, u8 *, 0x841) = 0;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -297,7 +294,7 @@ s32 DolphinStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
     extern void *lbl_1_data_165838[];
     f32 v[4] __attribute__((aligned(16)));
     const f32 *p = lbl_1_rodata_455B8;
-    s32 result = Memory_New(0x840);
+    s32 result = (s32)Memory_New(0x840);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         *(u32 *)result = (u32)((u8 *)lbl_1_data_165838);
@@ -311,7 +308,7 @@ s32 DolphinStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
         *(f32 *)(result + 0x1E8) = v[2];
         *(f32 *)(result + 0x1EC) = v[3];
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 

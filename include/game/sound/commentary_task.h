@@ -200,6 +200,12 @@ void CommentaryTask_NoteMenBeforeChange(void *);
 void CommentaryTask_SetBigMoment(void *);
 void CommentaryTask_ClearBigMoment(void *);
 void CommentaryTask_AskReset(void *);
+void *CommentaryFacts_GetTeamVoice(void *, void *);
+s32 CommentaryFacts_IsFirstYearPlayer(void *, void *);
+s32 CommentaryFacts_CalcFielderRunAngle(void *, void *);
+void CommentaryTask_CallInjury(void *, void *);
+void CommentaryTask_CallInjuredLeaves(void *, void *);
+void CommentaryTask_CallStartingFielder(void *, void *, s32);
 
 #ifdef __cplusplus
 }

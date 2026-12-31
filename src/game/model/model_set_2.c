@@ -27,7 +27,6 @@ extern void Vec_AddSelf(void *, void *);
 extern void Model_TurnLimbs(void *);
 typedef f32 Vec177C88[4] __attribute__((aligned(16)));
 extern f32 lbl_802B59B0[];
-extern void Quat_Destroy(void *, s32);
 extern void Vec_Scale(void *, void *, f32);
 extern f32 Vec_Dot2(void *, void *);
 extern void Vec_Add(void *, void *, void *);
@@ -785,7 +784,8 @@ void SwingReach_Apply(void *arg0, s32 arg1) {
 #pragma dont_inline reset
 
 /* Tells how far to one side the swing has to reach and how much each leg goes along. */
-void SwingReach_SetAim(void *arg0, u8 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+void SwingReach_SetAim(void *arg0, void *arg1_, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+    u8 arg1 = (u8)arg1_;
     M2C_FIELD(arg0, u8 *, 0xC) = arg1;
     M2C_FIELD(arg0, f32 *, 0x10) = farg0;
     M2C_FIELD(arg0, f32 *, 0x14) = farg1;

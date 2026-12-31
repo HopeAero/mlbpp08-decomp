@@ -19,6 +19,8 @@ void *LifeWildCardBlock_Create(void *);
 void *LifeWildCardBlock_Destroy(void *, s32);
 void LifeNews_TellDay(void *);
 void LifeNews_TellOwnPrizes(void *);
+void LifeNews_AddDivisionWinner(void *);
+void LifeNews_AddWildCard(void *);
 
 #ifdef __cplusplus
 }

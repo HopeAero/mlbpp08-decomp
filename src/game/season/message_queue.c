@@ -163,7 +163,7 @@ public:
 extern void *MessageQueue_GetDetails();
 extern void *WindowHolder_Access(void *);
 extern void *PlayerRowHolder_Get(void *);
-extern void PlayerNameCard_ShowPlayer(void *, int);
+extern void PlayerNameCard_ShowPlayer(void *, void *);
 #pragma cplusplus on
 class Unk5E7DF8Lookup {
 public:
@@ -369,7 +369,7 @@ extern "C" void FreeAgentSigningsPanel_ShowPage(Unk5E7DF8 *arg0) {
         void *t;
         ((Unk38EC88Cls *)WindowHolder_Access(&arg0->a[i]))->vf10(1);
         t = SeasonMessageExtraList_GetAt(q, idx);
-        PlayerNameCard_ShowPlayer(PlayerRowHolder_Get(&arg0->b[i]), *(u16 *)((char *)t + 0x1E));
+        PlayerNameCard_ShowPlayer(PlayerRowHolder_Get(&arg0->b[i]), (void *)(*(u16 *)((char *)t + 0x1E)));
         t = SeasonMessageExtraList_GetAt(q, idx);
         SeasonTeamCell_SetTeam(SeasonTeamCellHolder_Access(&arg0->c[i].x), *(s32 *)((char *)t + 0x18), 2, 0);
         t = SeasonMessageExtraList_GetAt(q, idx);
@@ -520,7 +520,8 @@ s32 SpeechFileList_GetCount(void *arg0);
 void SpeechFileList_PopFront(void *arg0);
 void SpeechFiles_AreLoaded(void *arg0) { Scene_AreFilesLoaded(Scene_GetManager()); }
 
-void SpeechFiles_Request(s32 arg0, u32 *arg1) {
+void SpeechFiles_Request(void *arg0_, u32 *arg1) {
+    s32 arg0 = (s32)arg0_;
     s32 it;
     s32 end;
     u32 v;
@@ -782,7 +783,7 @@ void *SeasonMessageList_Destroy(void *arg0, int arg1) {
 
 void MessageQueue_Clear(void *);
 void *SeasonMessage_DestroyDetails(void *, s32);
-void *SeasonMessageList_GetCount(void *);
+s32 SeasonMessageList_GetCount(void *);
 void *SeasonMessageList_Destroy(void *, int);
 void SeasonMessageList_Clear(void *);
 void SeasonMessageList_PopBack(void *);
@@ -848,7 +849,7 @@ int MessageQueue_HasMessages(void *arg0) {
 }
 
 s32 MessageQueue_HasNext(void *arg0) {
-    return SeasonMessageList_GetCount((char *)arg0 + 4) != 0;
+    return (void *)SeasonMessageList_GetCount((char *)arg0 + 4) != 0;
 }
 
 #pragma dont_inline reset
@@ -857,7 +858,9 @@ typedef struct Unk5E8Entry { u32 unk0, unk4, unk8; } Unk5E8Entry;
 
 #pragma cplusplus on
 extern "C" void SeasonMessageList_PushBack(void *, const Unk5E8Entry *);
-extern "C" s32 MessageQueue_Add(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" s32 MessageQueue_Add(void *arg0, void *arg1_, s32 arg2, void *arg3_) {
+    s32 arg1 = (s32)arg1_;
+    s32 arg3 = (s32)arg3_;
     s32 entry[3];
     s32 result;
     entry[0] = arg1;
@@ -1033,7 +1036,6 @@ void *MessageQueue_GetDetails(u8 *arg0) {
     return r;
 }
 
-extern void SortTable_SetEntry(void *, u32, s32, void *);
 extern void *SortTable_GetEntryValue(void *, u32);
 void QueuedMessage_Copy(s32 *arg0, const s32 *arg1);
 #pragma use_lmw_stmw on
@@ -1110,7 +1112,7 @@ extern "C" int MessageQueue_GetFirstKind(V5E936C *arg0) {
 #pragma cplusplus reset
 int QueuedMessage_GetKind(int* arg0) { return arg0[1]; }
 
-void *MessageQueue_GetCount(void *arg0) { extern void *SeasonMessageList_GetCount(void *); return SeasonMessageList_GetCount((char *)arg0 + 4); }
+void *MessageQueue_GetCount(void *arg0) { extern s32 SeasonMessageList_GetCount(void *); return (void *)SeasonMessageList_GetCount((char *)arg0 + 4); }
 
 extern u8 lbl_1_data_13A9EC[12];
 void *SeasonMessageExtraList_Init(void *);

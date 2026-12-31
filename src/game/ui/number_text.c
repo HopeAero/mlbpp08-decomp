@@ -13,6 +13,8 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/text_field.h"
 #include "game/arrange/fielder_select_menu.h"
+#include "game/screen.h"
+#include "game/ui/blinker.h"
 
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
@@ -89,7 +91,6 @@ void MenuScreen_InitMarks(u8 *arg0);
 #pragma dont_inline reset
 
 
-extern void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus reset
 
@@ -223,10 +224,9 @@ struct V_E39AC { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct T_E39AC { s32 v[4]; };
 __declspec(section ".rodata") static T_E39AC lbl_1_rodata_E470 = { { 0x40002BCC, 0x40002C38, 0x40002BCC, 0x40002F2C } };
 __declspec(section ".rodata") static T_E39AC s_E39AC_b = { { 0x40002E54, 0x40002EC0, 0x40002E54, 0x40003004 } };
-extern "C" void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
+extern "C" void *Picture_AddFromFileAt(void *, s32, void *, f32, f32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void Quad_SetRect(void *, void *);
-extern "C" void *KeyboardText_New(void *, s32);
 /* Makes the text box of a keyboard screen: a cell for each letter, the text and the cursor. */
 extern "C" void TextField_Build(S_E39AC *self) {
     T_E39AC a = lbl_1_rodata_E470;
@@ -238,14 +238,14 @@ extern "C" void TextField_Build(S_E39AC *self) {
         f32 x = (f32)(i * e->x0);
         f32 z = 0.0f;
         if (e->xc != 0) {
-            self->x1f8.v10(Picture_AddFromFileAt(self, 0x203, a.v[self->x1f4], x, z));
+            self->x1f8.v10(Picture_AddFromFileAt(self, 0x203, (void *)a.v[self->x1f4], x, z));
         }
-        p = Picture_AddFromFileAt(self, 0x203, b.v[self->x1f4], 1.0f + x, 2.0f + z);
+        p = Picture_AddFromFileAt(self, 0x203, (void *)b.v[self->x1f4], 1.0f + x, 2.0f + z);
         Node_SetAlpha(p, 0.5f);
         ((O_E39AC *)p)->v10(0);
         self->x214.v10(p);
     }
-    Screen_AttachNode(self->xf0, (s32)self);
+    Screen_AttachNode(self->xf0, (void *)self);
     Pane_SetRoot(self->xf0, 0);
     Pane_SetPosXY(self->xf0, 1.0f, 2.0f);
     V_E39AC r;
@@ -256,7 +256,7 @@ extern "C" void TextField_Build(S_E39AC *self) {
         Quad_SetCornerColor(self->xf0, k, Math_SetFourFloats(&c, 1.0f, 1.0f, 0.0f, 1.0f));
     }
     s32 flag = self->x1f4 == 2;
-    self->xe0 = KeyboardText_New(self, flag);
+    self->xe0 = KeyboardText_New(self, (void *)flag);
     Pane_SetRoot(self->xe0, 0);
     if (!flag) {
         fn_1_E3D58(self->xe0, 0x1A);
@@ -483,7 +483,6 @@ void TextField_PlaceCursor(void *arg0) {
     Pane_SetX((u8 *)arg0 + 0xF0, (f32)(M2C_FIELD(arg0, s32 *, 0x1F0) * a + 1));
 }
 
-extern u32 Engine_GetFrameCount(void);
 extern void Math_CopyFourFloats(void *, void *);
 extern void Quad_SetCornerColor(void *, s32, void *);
 extern void Pane_Draw(void *);
@@ -494,7 +493,7 @@ void TextField_Draw(u8 *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     s32 i;
     Math_SetFourOnes(m);
-    if (((Engine_GetFrameCount() & 0xF) << 1) < 0x10) {
+    if ((((u32)Engine_GetFrameCount() & 0xF) << 1) < 0x10) {
         Math_CopyFourFloats(m, Math_SetFourFloats(b, 1.0f, 1.0f, 0.0f, 1.0f));
     } else {
         Math_CopyFourFloats(m, Math_SetFourFloats(a, 1.0f, 1.0f, 1.0f, 1.0f));
@@ -588,7 +587,7 @@ extern "C" void *TextField_New(s32 arg0, s32 arg1, s32 arg2) {
         p = TextField_Create(p, arg1, arg2);
     }
     if (p != NULL) {
-        Screen_AttachNode(p, arg0);
+        Screen_AttachNode(p, (void *)arg0);
         ((E78E4_Obj *)p)->vf40();
     }
     return p;

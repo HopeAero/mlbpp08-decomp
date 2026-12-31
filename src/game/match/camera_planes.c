@@ -9,6 +9,7 @@
 #include "engine/system/scene.h"
 #include "engine/math/math.h"
 #include "game/stadium/collision_geometry.h"
+#include "game/stadium/ballpark.h"
 typedef struct V4_7556B4 { f32 x, y, z, w; } V4_7556B4;
 
 #pragma cplusplus on
@@ -20,7 +21,6 @@ static inline int Ready7537B4(u8 *p) {
     s32 b = CelebrationCast_Update(p + 0x1ab0);
     return a && b;
 }
-extern void CameraDirector_UseCamera(void *, s32);
 
 #pragma cplusplus on
 class V77499C {
@@ -269,14 +269,13 @@ struct Self7531F4 {
 };
 extern "C" {
 void RecordedCamera_Apply(void *, void *);
-void CameraDirector_UseCamera(void *, s32);
 extern void *gStadium;
 }
 static inline void Notify7531F4(Self7531F4 *self) {
     RecordedCamera_Apply(self->f1A30, Scene_GetCamera(self->f54, 0));
     void *p = gStadium;
     if (p != 0) {
-        CameraDirector_UseCamera(p, (s32)Scene_GetCamera(self->f54, 0));
+        CameraDirector_UseCamera(p, (void *)Scene_GetCamera(self->f54, 0));
     }
 }
 
@@ -360,7 +359,8 @@ void fn_1_7557C8(u8 *arg0, u8 arg1) {
     arg0[4] = 1;
 }
 
-void fn_1_7557D8(s32 *arg0, s32 arg1) {
+void fn_1_7557D8(s32 *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     *arg0 = arg1;
     ((u8 *)arg0)[4] = 1;
 ((void (*)(void))Camera_CalcViewCorners)();

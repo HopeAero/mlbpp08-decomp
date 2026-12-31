@@ -18,6 +18,7 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/system/task.h"
 #pragma cplusplus on
 struct Ptmf550B68 {
     u8 pad[0x2B98];
@@ -27,7 +28,7 @@ extern "C" void Screen_Update(void *);
 class Del55AC9C { public: virtual ~Del55AC9C(); };
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 #pragma cplusplus reset
 extern void *lbl_1_data_146F50[];
@@ -41,7 +42,6 @@ typedef struct Unk435214Tbl {
     Unk435214 e[2];
 } Unk435214Tbl;
 
-extern void Task_Start(void *, s32, s32);
 void *SeasonItemCountsMenu_Create(void *);
 void SeasonItemCountsMenu_SetStep(void *, s32);
 #pragma cplusplus on
@@ -145,7 +145,7 @@ void SeasonItemCountsMenu_New(void *arg0) {
     void *p = Memory_New(0x2C70);
     void *q = p ? SeasonItemCountsMenu_Create(p) : p;
     if (q != 0) {
-        Task_Start(q, (s32)arg0, -1);
+        Task_Start(q, (void *)arg0, -1);
     }
 }
 
@@ -394,7 +394,7 @@ class Panel550 {
 public:
     virtual void release(); virtual void v0C(); virtual void show(s32);
 };
-extern "C" void ScrollPageCounter_SetCurrent(void *, s32);
+extern "C" void ScrollPageCounter_SetCurrent(void *, u8 *);
 extern "C" void SeasonItemCountsMenu_HidePreviousPage(u8 *, s32);
 extern "C" void SeasonItemCountsMenu_GetItemCursorPosition(void *, char *);
 #define PANEL550(p) ((Panel550 *)(p))
@@ -425,7 +425,7 @@ extern "C" void SeasonItemCountsMenu_UpdatePageFade(Screen550 *self) {
     }
     self->timer++;
     Picture_Load(self->title, 0xc12, pageTitleTex550[self->page]);
-    ScrollPageCounter_SetCurrent(self->dots, self->page + 1);
+    ScrollPageCounter_SetCurrent(self->dots, (u8 *)(self->page + 1));
     if (r >= 1.0f) {
         self->item = 0;
         ((void (*)(void *, void *))SeasonItemCountsMenu_GetItemCursorPosition)(&v, self);
@@ -546,7 +546,7 @@ void SeasonItemCountsMenu_GetItemCursorPosition(void *arg0, char *arg1) {
 }
 #pragma cplusplus on
 extern "C" {
-void *Screen_GetLayer(void *, s32);
+s32 Screen_GetLayer(void *, s32);
 void NumberText_SetAlign(void *, s32);
 void *Window_New(void *);
 void Window_AddText(void *, s32, s32, s32, s32);
@@ -560,7 +560,7 @@ void *Picture_AddFromFile(void *, s32, s32, s32);
 #pragma use_lmw_stmw on
 /* Creates the six pages, page counter and selection controls. */
 extern "C" void SeasonItemCountsMenu_BuildPageControls(Screen550 *self) {
-    self->frame = Window_New(Screen_GetLayer(self, 0xC));
+    self->frame = Window_New((void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self->frame, 0);
     Window_AddText(self->frame, 0xC12, frameLayout550, 0, 0);
     self->title = Picture_AddFromFile(self->frame, 0xC12, pageTitleTex550[0], 0x40000070);
@@ -570,7 +570,7 @@ extern "C" void SeasonItemCountsMenu_BuildPageControls(Screen550 *self) {
     Pane_SetRoot(self->dots, 0);
     ScrollPageCounter_SetPositions(self->dots, 0xC12, dotTex550);
     ScrollPageCounter_SetTotal(self->dots, 6);
-    ScrollPageCounter_SetCurrent(self->dots, self->page + 1);
+    ScrollPageCounter_SetCurrent(self->dots, (u8 *)(self->page + 1));
     self->arrows = SeasonHelpArrows_New(self->frame);
     Pane_SetRoot(self->arrows, 0);
     PageArrows_MoveIconsToLayout(self->arrows, 0xC12, arrowPos550);
@@ -578,7 +578,7 @@ extern "C" void SeasonItemCountsMenu_BuildPageControls(Screen550 *self) {
     Pos550 pos;
     SeasonLayout_GetPicturePosition(&pos, 0xC12, listPos550);
     Math_CopyVec4_F118(self->listPos, &pos);
-    self->list = Window_New(Screen_GetLayer(self, 1));
+    self->list = Window_New((void *)Screen_GetLayer(self, 1));
     Pane_SetRoot(self->list, 0);
     Window_AddText(self->list, 0xC12, listLayout550, 0, 0);
     Pane_SetPos(self->list, self->listPos);
@@ -627,7 +627,7 @@ extern "C" void SeasonItemCountsMenu_BuildPageControls(Screen550 *self) {
         Pane_SetRoot(self->name[i], 0);
         PANEL550(self->name[i])->show(0);
     }
-    self->help = SeasonMessagePanel_New(self, Screen_GetLayer(self, 0xB));
+    self->help = SeasonMessagePanel_New(self, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self->help, 0);
     Pos550 helpPos;
     SeasonLayout_GetPicturePosition(&helpPos, 0xC12, helpPos550);

@@ -22,6 +22,7 @@ void fn_1_B8EA0(void *);
 void fn_1_B8EB8(void);
 s32 fn_1_B84E0(void *);
 void *RunnerBoxes_Destroy(void *, s32);
+void *RunnerBoxes_New(void *, void *, void *, void *, void *);
 
 #ifdef __cplusplus
 }

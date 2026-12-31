@@ -14,6 +14,7 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/season_setup_and_calendar.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 #pragma cplusplus on
 struct VDel5ED620 { virtual ~VDel5ED620(); };
@@ -94,7 +95,7 @@ class V5EDD34 { public:
 #pragma cplusplus reset
 extern s32 Node_SetDrawPassTree(void *, int);
 extern void fn_1_5EBCA8(void *);
-extern void SeasonPicturePanel_SetKind(void *, void *);
+extern void SeasonPicturePanel_SetKind(u8 *, s32);
 extern void SeasonPictureLogo_SetKind(u8 *, u32);
 void SeasonPictureFigure_SetTeam(void *arg0, void *arg1);
 #pragma cplusplus on
@@ -190,7 +191,7 @@ typedef struct {
 extern "C" void *lbl_1_data_153910[];
 extern "C" void *SeasonPictureFrame_Create(void *);
 extern "C" void *SeasonPicturePanel_New(void *);
-extern "C" void *fn_1_5EB4CC(void *);
+extern "C" s32 fn_1_5EB4CC(void *);
 extern "C" void fn_1_5EB884(void *, void *);
 extern "C" void SeasonPictureFrame_BuildSides(void *, void *);
 extern "C" void *SeasonPictureLogo_New(void *);
@@ -236,7 +237,7 @@ extern "C" void *SeasonPicture_New(void *a, void *b) {
     S5ED744 *self = mk5ED744();
     if (self != 0) {
         Task_Start(self, a, -1);
-        SeasonPictureFrame_BuildSides(self, fn_1_5EB4CC(rst5ED744(self->x5C, SeasonPicturePanel_New(rst5ED744(self->x58, ((void *(*)(void *))Node_AddChild)(b))))));
+        SeasonPictureFrame_BuildSides(self, (void *)fn_1_5EB4CC(rst5ED744(self->x5C, SeasonPicturePanel_New(rst5ED744(self->x58, ((void *(*)(void *))Node_AddChild)(b))))));
         fn_1_5EB884(self, self->x58);
         rst5ED744(self->x60, SeasonPictureTitle_New(self->x58));
         rst5ED744(self->x64, SeasonPictureLogo_New(self->x58));
@@ -271,7 +272,7 @@ u32 SeasonPicture_GetFile(s32 arg0) { return SeasonPictureKind_GetFile(arg0); }
 
 void SeasonPicture_SetKind(u8 *arg0, void *arg1, void *arg2) {
     fn_1_5EBCA8(arg0);
-    SeasonPicturePanel_SetKind(*(void **)(arg0 + 0x5c), arg1);
+    SeasonPicturePanel_SetKind((u8 *)(*(void **)(arg0 + 0x5c)), (s32)arg1);
     SeasonPictureTitle_SetKind(*(u8 **)(arg0 + 0x60), (s32)arg1);
     SeasonPictureLogo_SetKind(*(u8 **)(arg0 + 0x64), (u32)arg1);
     SeasonPictureFigure_SetTeam(*(void **)(arg0 + 0x5c), arg2);
@@ -480,7 +481,7 @@ extern "C" s32 SeasonPictureKind_HasFigure(void *, s32);
 extern "C" s32 SeasonPictureColors_Has(s32, s32);
 extern "C" u32 SeasonPictureKind_GetPartPicture(void *, s32, s32);
 extern "C" void Window_AddPicture(void *, u32, s32, s32, s32);
-extern "C" s32 SeasonPictureColors_Get(s32, s32);
+extern "C" void *SeasonPictureColors_Get(s32, s32);
 extern "C" void PaletteWindow_SetPalette(void *, s32, s32);
 extern "C" u32 fn_1_5EC94C(void *, s32);
 extern "C" void Window_AddText(void *, u32, s32, s32, s32);
@@ -495,7 +496,7 @@ extern "C" void SeasonPictureFigure_DrawPart(void *arg0, s32 arg1, s32 arg2) {
                 void **p = &self->slots[arg1];
                 Window_Clear(PaletteWindowHolder_Access(p));
                 Window_AddPicture(PaletteWindowHolder_Access(p), SeasonPictureKind_GetFile(self->type), SeasonPictureKind_GetPartPicture(arg0, self->type, arg1), 0, 0);
-                PaletteWindow_SetPalette(PaletteWindowHolder_Access(p), 0xB7E, SeasonPictureColors_Get(arg1, arg2));
+                PaletteWindow_SetPalette(PaletteWindowHolder_Access(p), 0xB7E, (s32)SeasonPictureColors_Get(arg1, arg2));
             } else {
                 Window_Clear(PaletteWindowHolder_Access(&self->slots[arg1]));
             }
@@ -516,7 +517,6 @@ extern "C" void SeasonPictureFigure_DrawPart(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma dont_inline reset
 
-extern s32 Season_GetClubId(void *);
 typedef struct { u8 unk0, unk1, unk2, unk3, unk4, unk5, unk6, unk7; } Unk5EE3C4;
 extern void SeasonPictureFigure_DrawArrangeUniform(void *, void *);
 extern void SeasonPictureFigure_DrawPart(void *, s32, s32);
@@ -525,7 +525,7 @@ void SeasonPictureFigure_SetTeam(void *arg0, void *arg1) {
     if (Season_HasArrangeUniform(arg1)) {
         SeasonPictureFigure_DrawArrangeUniform(arg0, (u8 *)Season_GetArrangeRecord(arg1) + 0x1C);
     } else {
-        SeasonPictureFigure_DrawClub(arg0, Season_GetClubId(arg1) - 1);
+        SeasonPictureFigure_DrawClub(arg0, Season_GetClubId((u32)arg1) - 1);
     }
 }
 

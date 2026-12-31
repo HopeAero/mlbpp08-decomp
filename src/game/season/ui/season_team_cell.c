@@ -9,6 +9,10 @@
 #include "game/season/menu/season_team_voice_menu.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "game/arrange/team_mark.h"
+#include "game/menu/keyboard.h"
+#include "game/season/day_simulator.h"
+#include "game/season/season_setup_and_calendar.h"
 
 #pragma cplusplus on
 class Obj5B94A4 {
@@ -19,10 +23,6 @@ public:
     virtual void vf38(); virtual void vf3C(s32); virtual void vf40(); virtual void vf44();
     virtual void vf48(s32, s32);
 };
-extern "C" s32 Team_GetLeague(s32);
-extern "C" s32 Season_GetArrangeRecord(s32);
-extern "C" s32 Arrange_IsTeamUnedited(s32);
-extern "C" void fn_1_CC9F0(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -164,20 +164,22 @@ extern "C" void SeasonTeamCell_SetPanelVisible(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void SeasonTeamCell_ShowTeam(void *, s32, s32, s32);
-extern void Vec_Add(void *, s32, void *);
-void SeasonTeamCell_PlaceAt(void *arg0, s32 arg1) {
+extern void Vec_Add(void *, void *, void *);
+void SeasonTeamCell_PlaceAt(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     u8 buf[0x10] __attribute__((aligned(16)));
-    Vec_Add(buf, arg1, &lbl_1_bss_20440);
+    Vec_Add(buf, (void *)arg1, &lbl_1_bss_20440);
     Pane_SetPos(arg0, buf);
 }
 
 s32 Match_IsSeasonMode(void);
 s32 Match_IsLeagueMode(void);
 s32 Match_IsLifeMode(void);
-s32 MatchTeam_GetSeasonTeam(s32);
-void SeasonTeamCell_SetMatchTeam(void *arg0, s32 arg1) {
+s32 MatchTeam_GetSeasonTeam(u8 *);
+void SeasonTeamCell_SetMatchTeam(void *arg0, u8 *arg1_) {
+    s32 arg1 = (s32)arg1_;
     if (Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsLifeMode()) {
-        SeasonTeamCell_ShowTeam(arg0, MatchTeam_GetSeasonTeam(arg1), 2, 2);
+        SeasonTeamCell_ShowTeam(arg0, MatchTeam_GetSeasonTeam((u8 *)arg1), 2, 2);
     }
 }
 
@@ -193,18 +195,18 @@ extern "C" void SeasonTeamCell_ShowTeam(void *arg0, s32 arg1, s32 arg2, s32 arg3
         b = 2;
         a = Season_GetShownTeam(arg1, 1, arg3);
         if (arg1 != 0x2C) {
-            b = Team_GetLeague(arg1);
+            b = Team_GetLeague((void *)arg1);
         }
         if (arg2 != 2) {
             b = arg2;
         }
         self->vf48(a, b);
-        c = Season_GetArrangeRecord(arg1);
-        if (c != 0 && Arrange_IsTeamUnedited(c) == 0) {
+        c = Season_GetArrangeRecord((void *)arg1);
+        if (c != 0 && Arrange_IsTeamUnedited((u8 *)c) == 0) {
             self->vf3C(c);
         }
     } else if (Match_IsLeagueMode()) {
-        fn_1_CC9F0(arg0, arg1);
+        fn_1_CC9F0(arg0, (void *)arg1);
     }
 }
 #pragma use_lmw_stmw reset
@@ -241,7 +243,6 @@ public:
 };
 
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-extern "C" void fn_1_CC8C8(void *, s32);
 #pragma use_lmw_stmw on
 /* Shows a team's logo in Season or MLB Life, with a number beside it if there is one. */
 extern "C" void SeasonTeamCell_ShowTeamWithNumber(Obj5B962C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -256,7 +257,7 @@ extern "C" void SeasonTeamCell_ShowTeamWithNumber(Obj5B962C *arg0, s32 arg1, s32
             arg0->unkFC->vf10(0);
         }
     } else if (Match_IsLeagueMode()) {
-        fn_1_CC8C8(arg0, arg1);
+        fn_1_CC8C8(arg0, (void *)arg1);
     }
 }
 #pragma use_lmw_stmw reset

@@ -27,6 +27,9 @@ void fn_1_46A420(void);
 void fn_1_46A42C(void);
 void fn_1_46A43C(void);
 u32 LifeDayFlags_IsTrustRaised(void *);
+void LifeTalk_PracticeAlone(void);
+void LifeTalk_Rest(void);
+void LifeTalk_CheckMedicineSickness(void);
 
 #ifdef __cplusplus
 }

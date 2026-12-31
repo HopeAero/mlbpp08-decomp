@@ -474,12 +474,14 @@ f32 SeasonPractice_GetMoundHeight(void) {
     return lbl_1_data_161218[0];
 }
 
-void* SeasonPracticeView_GetFirstJogPlace(s32 arg0) {
+void* SeasonPracticeView_GetFirstJogPlace(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     extern f32 lbl_1_data_161538[];
     return ((u8 *)lbl_1_data_161538) + arg0 * 24;
 }
 
-void* SeasonPracticeView_GetSecondJogPlace(s32 arg0) {
+void* SeasonPracticeView_GetSecondJogPlace(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     extern f32 lbl_1_data_161568[];
     return ((u8 *)lbl_1_data_161568) + arg0 * 24;
 }

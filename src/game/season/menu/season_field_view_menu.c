@@ -31,6 +31,10 @@
 #include "game/ui/scroll_window.h"
 #include "game/season/menu/season_team_voice_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_menu.h"
+#include "game/stadium/ballpark.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -82,13 +86,11 @@ struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete 
 #pragma cplusplus reset
 
 extern void *SeasonOptionsTabHolder_Destroy(void *, int);
-extern void *YesNoWindowHolder_Destroy(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsDataPressed(void *);
 extern s32 SeasonPracticeRoster_GetOpenPlaces(u8 *, s32);
 extern s32 SeasonPracticeRoster_CountPicked(u8 *);
 extern void SeasonFieldViewStatus_SetNumbers(u8 *, s32, s32);
-extern void Screen_SetState(void *, int);
 extern void __construct_array(void *, void *, void *, int, int);
 typedef struct { s32 a; s32 b; } Unk8_6617B0;
 /* lbl_1_data_15DF18 is six variables: start scale, end scale and frames of two animations */
@@ -160,7 +162,6 @@ extern void *SeasonRosterCheckMenu_Create(void *);
 extern void *lbl_1_data_15A720[];
 extern void *lbl_1_data_15A6E0[];
 extern void SeasonScreen_Init(void *);
-extern void fn_1_16070(void *, s32);
 extern void fn_1_CC7C8(void *, s32);
 extern void *Season_GetCalendar(void);
 #pragma cplusplus on
@@ -211,10 +212,7 @@ void SeasonFieldViewMenu_SavePractice(void *);
 void SeasonFieldViewMenu_FillPracticeRoster(void *);
 void SeasonPracticeBoard_Reset(void *);
 void *SeasonPracticePlayerList_GetScene(u8 *);
-s32 YesNoWindow_IsWaiting(s32);
-s32 YesNoWindow_ReadAnswer(s32);
 extern void TalkLog_SetEnabled(void *, s32);
-extern void Screen_SetState(void *, int);
 void SeasonScreen_Build(void *);
 extern s32 YesNoWindow_Add(void *, s32, s32, s32, s32);
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
@@ -232,7 +230,6 @@ extern void OfficeMenu_ChangePanel(void *);
 extern void OfficeMenu_SetStep(void *, s32);
 
 extern s32 Season_IsPreseason(void *);
-extern void YesNoWindowHolder_Init(void *, int);
 extern void SeasonOptionsTabHolder_Init(int *, int);
 extern void *NumberTextHolder_Destroy(void *, s32);
 extern void *WindowHolder_Destroy(void *, s32);
@@ -243,8 +240,6 @@ extern void SeasonDataBase_RunSetup(void *, int);
 extern s32 Season_CountTeams();
 void* SeasonMessage_GetQueue(void);
 void SeasonScreen_Refresh(void *);
-void fn_1_14348(void);
-void fn_1_17308(void *);
 
 #define N_COLOR(n) (*(s32 *)((n) + 0x148))
 #define N_PAR(n) (*(u8 **)((n) + 0x14C))
@@ -263,7 +258,6 @@ typedef struct Unk8003E330 {
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
-void *Screen_GetLayer(void *, int);
 
 #pragma cplusplus on
 
@@ -372,7 +366,6 @@ extern void YesNoWindow_Open(void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern void *YesNoWindowHolder_Get(void *);
 void SeasonScreen_Build(void *);
 #pragma cplusplus on
 /* The options list cursor (scene 0x12D, +0x2DF0): vf38 says whether the row under it changed. */
@@ -409,7 +402,6 @@ extern s32 lbl_1_data_158288[4][17];
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
-void YesNoWindowHolder_Set(void *, s32);
 
 #pragma pop
 
@@ -432,7 +424,6 @@ void YesNoWindowHolder_Set(void *, s32);
 
 extern void NodeHolder_Init(void *, s32);
 
-extern void *Memory_DestroyHolder(void *, s32);
 
 #pragma cplusplus on
 extern "C" void SeasonScreen_Init(void *);
@@ -441,7 +432,6 @@ extern "C" void SeasonScreen_Init(void *);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void *NodeHolder_Access(void *);
 extern "C" void *NodeHolder_Get(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -515,7 +505,6 @@ extern "C" u32 fn_1_107A00(void *, s32, s32);
 
 #pragma dont_inline reset
 
-void *Screen_GetLayer(void *, int);
 
 #pragma dont_inline on
 
@@ -566,7 +555,6 @@ extern s32 Input_IsDeletePressed(s32);
 extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void Screen_SetState(void *, int);
 extern void OfficeMenu_UpdateHelp(u8 *);
 extern void *OfficeActions_GetRootNode(u8 *);
 extern u8 OfficeActions_IsSubmenuMoving(u8 *);
@@ -638,12 +626,10 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
 
-extern void *Screen_GetLayer(void *, int);
 
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void *Season_GetCalendar(void);
 
 #pragma cplusplus reset
@@ -686,7 +672,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 #pragma cplusplus on
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
-extern "C" void Screen_SetState(void *, int);
 
 #pragma cplusplus reset
 
@@ -713,9 +698,7 @@ struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-extern void fn_1_14340(void);
 
-extern void fn_1_14330(void);
 
 #pragma use_lmw_stmw on
 
@@ -997,7 +980,6 @@ void SeasonFieldViewMenu_Build(u8 *self) {
     void SeasonFieldViewOptionsHolder_Replace(VObjDel649A74 **arg0, VObjDel649A74 *arg1);
     void SeasonFieldViewStatusHolder_Replace(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
     s32 SeasonFieldMenu_GetCamera();
-    void CameraDirector_UseCamera(void *, void *);
     s32 SeasonPracticeBoard_SetPlayerCard();
     s32 SeasonPracticePlayerCard_SetMenu();
     s32 SeasonPracticePlayerCard_SetPos();
@@ -1023,9 +1005,9 @@ void SeasonFieldViewMenu_Build(u8 *self) {
     Pane_SetRoot(NodeHolder_Access(self + 0x2BB4), 1);
     Pane_SetClipping(NodeHolder_Access(self + 0x2BB4), 1);
     SeasonPracticeBallparkHolder_Set((void *)(self + 0x2BC0), (void *)((void *(*)(void *))SeasonPracticeBallpark_New)((void *)SeasonFieldMenu_GetViews(self)));
-    NodeHolder_Set(self + 0x2BBC, Node_AddChild(Screen_GetLayer(self, 1)));
+    NodeHolder_Set(self + 0x2BBC, Node_AddChild((void *)Screen_GetLayer(self, 1)));
     Pane_SetClipping(NodeHolder_Access(self + 0x2BBC), 1);
-    NodeHolder_Set(self + 0x2BB8, Node_AddChild(Screen_GetLayer(self, 5)));
+    NodeHolder_Set(self + 0x2BB8, Node_AddChild((void *)Screen_GetLayer(self, 5)));
     Pane_SetClipping(NodeHolder_Access(self + 0x2BB8), 1);
     WindowHolder_Set(self + 0x2BC4, ((void *(*)(void *))Window_New)(NodeHolder_Get(self + 0x2BB4)));
     Pane_SetRoot(WindowHolder_Access(self + 0x2BC4), 0);
@@ -1057,7 +1039,7 @@ void SeasonFieldViewMenu_Build(u8 *self) {
     ((void (*)(void *, void *))SeasonPracticePlayerCard_SetPos)(*(void **)(self + 0x2BDC), &v3);
     ((void (*)(void *, int))SeasonPracticePlayerCard_SetMenu)(*(void **)(self + 0x2BDC), SeasonFieldViewOptionsHolder_Access((int *)(self + 0x2BC8)));
     ((void (*)(void *, void *))SeasonPracticeBoard_SetPlayerCard)(*(void **)(self + 0x2BD8), *(void **)(self + 0x2BDC));
-    YesNoWindowHolder_Set(self + 0x2BCC, YesNoWindow_Add(Screen_GetLayer(self, 0xD), 1, 5, 0, 0));
+    YesNoWindowHolder_Set(self + 0x2BCC, (void *)(YesNoWindow_Add((void *)Screen_GetLayer(self, 0xD), 1, 5, 0, 0)));
     YesNoWindow_SetText(YesNoWindowHolder_Get(self + 0x2BCC), Text_GetSeasonText(4, 0), 0, 0, 0x19);
     SeasonFieldViewMenu_FillPracticeRoster(self);
     ((void (*)(void *, void *))CameraDirector_UseCamera)(Stadium_Get(), ((void *(*)(void *, int))SeasonFieldMenu_GetCamera)(self, 3));
@@ -1082,7 +1064,7 @@ extern "C" void SeasonFieldViewMenu_Update(Obj65FC00 *arg0) {
     SeasonFieldMenu_Update(arg0);
     ScrollList_SetInputEnabled(arg0->m2BD8, 1);
     (arg0->*((Obj65FC00Fn *)lbl_1_data_15A4C4)[arg0->m2BB0])();
-    if (YesNoWindow_IsWaiting((s32)YesNoWindowHolder_Get(arg0->m2BCC)) == 0 && Input_IsHelpPressed() != 0) {
+    if (YesNoWindow_IsWaiting((void *)YesNoWindowHolder_Get(arg0->m2BCC)) == 0 && Input_IsHelpPressed() != 0) {
         SeasonScreen_OpenHelpOverlay(arg0);
     }
 }
@@ -1139,20 +1121,20 @@ extern "C" void SeasonFieldViewMenu_MovePracticeCursor(u8 *arg0) {
 #pragma cplusplus reset
 
 extern s32 Input_IsPressed(void *, s32);
-extern void SeasonPracticeKindGrid_ToggleLevels(int);
-extern void SeasonPracticeBoard_ToggleGauges(s32);
+extern void SeasonPracticeKindGrid_ToggleLevels(void *);
+extern void SeasonPracticeBoard_ToggleGauges(void *);
 void fn_1_65FEAC(u8 *arg0) {
     if (Input_IsPressed(0, 0xC) != 0) {
-        SeasonPracticeKindGrid_ToggleLevels(SeasonFieldViewOptionsHolder_Get((int *)(arg0 + 0x2BC8)));
-        SeasonPracticeBoard_ToggleGauges(*(s32 *)(arg0 + 0x2BD8));
+        SeasonPracticeKindGrid_ToggleLevels((void *)(SeasonFieldViewOptionsHolder_Get((int *)(arg0 + 0x2BC8))));
+        SeasonPracticeBoard_ToggleGauges((void *)(*(s32 *)(arg0 + 0x2BD8)));
     }
 }
 
 #pragma cplusplus on
-extern "C" int SeasonPracticeKindGrid_HasMoved(int);
+extern "C" s32 SeasonPracticeKindGrid_HasMoved(void *);
 extern "C" void SeasonFieldViewMenu_SaveAndHide(u8 *);
-extern "C" s32 SeasonPracticeKindGrid_GetOpenCell(int);
-extern "C" void SeasonPracticeBoard_SetKind(void *, s32, s32);
+extern "C" s32 SeasonPracticeKindGrid_GetOpenCell(u8 *);
+extern "C" void SeasonPracticeBoard_SetKind(u8 *, s32, s32);
 extern "C" void fn_1_6A7BF4(void *, s32);
 extern "C" void SeasonPracticePlayerCard_StartSlide(void *, s32);
 /* Handles confirming a field option or leaving the field view. */
@@ -1172,7 +1154,7 @@ extern "C" void SeasonFieldViewMenu_HandlePracticeOptions(u8 *arg0) {
     };
     if ((*(Window **)(arg0 + 0x2BD8))->vf3C() == 0) {
         SeasonFieldViewMenu_MovePracticeCursor(arg0);
-        if (SeasonPracticeKindGrid_HasMoved(SeasonFieldViewOptionsHolder_Get(arg0 + 0x2BC8)) != 0) {
+        if (SeasonPracticeKindGrid_HasMoved((void *)SeasonFieldViewOptionsHolder_Get(arg0 + 0x2BC8)) != 0) {
             SeasonFieldViewMenu_RefreshPracticeList(arg0, 0, 1);
         }
         if (Input_IsCancelPressed(0) != 0) {
@@ -1184,7 +1166,7 @@ extern "C" void SeasonFieldViewMenu_HandlePracticeOptions(u8 *arg0) {
             }
         }
         if (Input_IsAcceptPressed(0) != 0) {
-            switch (SeasonPracticeKindGrid_GetOpenCell(SeasonFieldViewOptionsHolder_Get(arg0 + 0x2BC8))) {
+            switch (SeasonPracticeKindGrid_GetOpenCell((u8 *)SeasonFieldViewOptionsHolder_Get(arg0 + 0x2BC8))) {
             case 0xE:
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
                 break;
@@ -1197,7 +1179,7 @@ extern "C" void SeasonFieldViewMenu_HandlePracticeOptions(u8 *arg0) {
                 SeasonFieldViewMenu_SetPracticeStep(arg0, 0xB);
                 break;
             default:
-                SeasonPracticeBoard_SetKind(*(void **)(arg0 + 0x2BD8), SeasonPracticeKindGrid_GetKind(SeasonFieldViewOptionsHolder_Get(arg0 + 0x2BC8)), 1);
+                SeasonPracticeBoard_SetKind((u8 *)(*(void **)(arg0 + 0x2BD8)), SeasonPracticeKindGrid_GetKind(SeasonFieldViewOptionsHolder_Get(arg0 + 0x2BC8)), 1);
                 fn_1_6A7BF4(*(void **)(arg0 + 0x2BD8), 0);
                 SeasonFieldViewMenu_RefreshPracticeList(arg0, 0, 1);
                 SeasonPracticePlayerCard_StartSlide(*(void **)(arg0 + 0x2BDC), 0);
@@ -1516,7 +1498,7 @@ void SeasonFieldViewMenu_HandlePlayerPracticeOptions(u8 *self) {
         ((void (*)(s32))SeasonPracticeMenu_HideKindIcons)(SeasonFieldViewOptionsHolder_Get(self + 0x2BC8));
     }
     SeasonFieldViewMenu_MovePracticeCursor(self);
-    if (SeasonPracticeKindGrid_HasMoved(SeasonFieldViewOptionsHolder_Get(self + 0x2BC8))) {
+    if (SeasonPracticeKindGrid_HasMoved((void *)SeasonFieldViewOptionsHolder_Get(self + 0x2BC8))) {
         SeasonFieldViewMenu_RefreshPracticeList(self, ((s32 (*)(s32))SeasonPracticeMenu_IsKindOpen)(SeasonFieldViewOptionsHolder_Get(self + 0x2BC8)), 1);
         kind = SeasonPracticeKindGrid_GetKind(SeasonFieldViewOptionsHolder_Get(self + 0x2BC8));
         if (((s32 (*)(u8 *, s32, s32))SeasonPracticeRoster_IsOverLimit)(*(u8 **)(self + 0x2BD8) + 0x9DC, kind, SeasonPracticeRoster_CountPicked(*(u8 **)(self + 0x2BD8) + 0x9DC)) && kind != 0xB) {
@@ -1532,7 +1514,7 @@ void SeasonFieldViewMenu_HandlePlayerPracticeOptions(u8 *self) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
         SeasonFieldViewMenu_ClosePlayerPracticeOptions(self);
     } else if (Input_IsAcceptPressed(0)) {
-        switch (SeasonPracticeKindGrid_GetOpenCell(SeasonFieldViewOptionsHolder_Get(self + 0x2BC8))) {
+        switch (SeasonPracticeKindGrid_GetOpenCell((u8 *)SeasonFieldViewOptionsHolder_Get(self + 0x2BC8))) {
         case 0xE:
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
             break;
@@ -1666,7 +1648,7 @@ void SeasonFieldViewMenu_FillPracticeRoster(void *arg0) {
     extern s32 SeasonPracticeRecord_IsGroupLeader(void *);
     extern void SeasonPracticeRoster_SetEntry(void *, s32, u16, s32, s32, u8, u8, s32, s32);
     extern void SeasonPracticeRoster_BuildLists(void *);
-    extern void SeasonPracticeKindGrid_SetCellMasked(s32, s32, s32);
+    extern void SeasonPracticeKindGrid_SetCellMasked(u8 *, s32, s32);
     extern void SeasonPracticeBoard_ShowKind(void *, s32, s32, s32, s32);
     void *team;
     s32 count;
@@ -1688,7 +1670,7 @@ void SeasonFieldViewMenu_FillPracticeRoster(void *arg0) {
         SeasonPracticeRoster_SetEntry(*(u8 **)((u8 *)arg0 + 0x2BD8) + 0x9DC, i, id, a, kind, b, c, d, SeasonPracticeRecord_IsGroupLeader(info));
     }
     SeasonPracticeRoster_BuildLists(*(u8 **)((u8 *)arg0 + 0x2BD8) + 0x9DC);
-    SeasonPracticeKindGrid_SetCellMasked(SeasonFieldViewOptionsHolder_Get((int *)((u8 *)arg0 + 0x2BC8)), 7, 1);
+    SeasonPracticeKindGrid_SetCellMasked((u8 *)(SeasonFieldViewOptionsHolder_Get((int *)((u8 *)arg0 + 0x2BC8))), 7, 1);
     SeasonPracticeBoard_ShowKind(*(void **)((u8 *)arg0 + 0x2BD8), 0xC, 0x72, 0, 1);
 }
 
@@ -1709,8 +1691,8 @@ void SeasonFieldViewMenu_SetPracticeStep(void *arg0, s32 arg1) {
 
 /* Handles the answer to the field view’s confirmation. */
 void SeasonFieldViewMenu_FinishPracticePrompt(u8 *arg0) {
-    if (YesNoWindow_IsWaiting((s32)YesNoWindowHolder_Get(arg0 + 0x2BCC)) == 0) {
-        if (YesNoWindow_ReadAnswer((s32)YesNoWindowHolder_Get(arg0 + 0x2BCC)) != 0) {
+    if (YesNoWindow_IsWaiting((void *)YesNoWindowHolder_Get(arg0 + 0x2BCC)) == 0) {
+        if (YesNoWindow_ReadAnswer((void *)YesNoWindowHolder_Get(arg0 + 0x2BCC)) != 0) {
             SeasonPracticeBoard_Reset(*(void **)(arg0 + 0x2BD8));
             SeasonFieldViewMenu_FillPracticeRoster(arg0);
         }
@@ -1720,8 +1702,8 @@ void SeasonFieldViewMenu_FinishPracticePrompt(u8 *arg0) {
 
 /* Handles confirmation while the field list’s detail view is active. */
 void SeasonFieldViewMenu_FinishDetailPrompt(u8 *arg0) {
-    if (YesNoWindow_IsWaiting((s32)YesNoWindowHolder_Get(arg0 + 0x2BCC)) == 0) {
-        if (YesNoWindow_ReadAnswer((s32)YesNoWindowHolder_Get(arg0 + 0x2BCC)) != 0) {
+    if (YesNoWindow_IsWaiting((void *)YesNoWindowHolder_Get(arg0 + 0x2BCC)) == 0) {
+        if (YesNoWindow_ReadAnswer((void *)YesNoWindowHolder_Get(arg0 + 0x2BCC)) != 0) {
             SeasonPracticeBoard_Reset(*(void **)(arg0 + 0x2BD8));
             SeasonFieldViewMenu_FillPracticeRoster(arg0);
             SeasonFieldViewStatus_ShowMessage(SeasonFieldViewStatusHolder_Get(arg0 + 0x2BD0), 4);
@@ -1734,7 +1716,7 @@ void SeasonFieldViewMenu_FinishDetailPrompt(u8 *arg0) {
     }
 }
 extern s32 SeasonPractice_GetKind(s32);
-extern void SeasonPracticeKindGrid_SetCellMasked(s32, s32, s32);
+extern void SeasonPracticeKindGrid_SetCellMasked(u8 *, s32, s32);
 extern void *SeasonPracticeManager_Get(void);
 extern u8 *SeasonPracticeManager_GetRecord(void *, u16);
 extern s32 SeasonPracticeRecord_GetGroup(void *);
@@ -1768,12 +1750,12 @@ int SeasonFieldViewMenu_RefreshResetButton(void *arg0) {
         slot = (u8)SeasonPracticeManager_GetChosenForm(SeasonPracticeManager_Get(), id);
         used = cnt[kind];
         if (((s32 (*)(u8 *, s32, u16, s32, s32, u8, s32, u8, s32))SeasonPracticeRoster_HasChanged)(*(u8 **)((u8 *)arg0 + 0x2BD8) + 0x9DC, i, id, kind, type, order, slot, used, *(s32 *)(p + 0x48))) {
-            SeasonPracticeKindGrid_SetCellMasked(SeasonFieldViewOptionsHolder_Get((int *)((u8 *)arg0 + 0x2BC8)), 7, 0);
+            SeasonPracticeKindGrid_SetCellMasked((u8 *)(SeasonFieldViewOptionsHolder_Get((int *)((u8 *)arg0 + 0x2BC8))), 7, 0);
             return 1;
         }
         cnt[kind]++;
     }
-    SeasonPracticeKindGrid_SetCellMasked(SeasonFieldViewOptionsHolder_Get((int *)((u8 *)arg0 + 0x2BC8)), 7, 1);
+    SeasonPracticeKindGrid_SetCellMasked((u8 *)(SeasonFieldViewOptionsHolder_Get((int *)((u8 *)arg0 + 0x2BC8))), 7, 1);
     return 0;
 }
 #pragma use_lmw_stmw reset
@@ -1994,9 +1976,7 @@ void SeasonRosterCheckMenu_StartRosterCheck(void *arg0) {
     *(struct Rod12 *)((u8 *)arg0 + 0x2B9C) = (*(struct Rod12 *)lbl_1_data_15A6F8);
 }
 
-extern void Screen_SetState(void *, int);
 void SeasonRosterCheckMenu_Leave(void* arg0) {
-    extern void Screen_SetState(void*, int);
     Screen_SetState(arg0, 7);
 }
 
@@ -2007,7 +1987,7 @@ void SeasonRosterCheckMenu_WaitForRosterCheck(void *arg0) {
     }
 }
 s32 Season_GetClubId(u32);
-s32 Season_CountClubsInDivision(s32);
+s32 Season_CountClubsInDivision(void *);
 s32 Season_IsArrangePlace(s32);
 s32 SeasonSceneQueue_QueueOfficeIntroduction(void *);
 typedef struct { s32 a, b, c; } T661980;
@@ -2094,7 +2074,7 @@ void SeasonRosterCheckMenu_QueueOpeningMessages(void *arg0) {
     } else if (Season_IsArrangePlace(x) == 0) {
         a = Season_GetClubId(x);
         b = Season_GetClubPlaceInDivision(a);
-        c = Season_CountClubsInDivision(a);
+        c = Season_CountClubsInDivision((void *)a);
         if (b >= 5) {
             G(0x76);
         } else if (b >= 3) {
@@ -2205,14 +2185,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14344(void);
 void *lbl_1_data_15A4C4[39] = {
     0, (void *)0xffffffff, (void *)SeasonFieldViewMenu_HandlePracticeOptions, 0, (void *)0xffffffff,
     (void *)SeasonFieldViewMenu_OpenPlayerSelection, 0, (void *)0xffffffff,

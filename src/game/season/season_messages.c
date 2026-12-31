@@ -28,6 +28,10 @@
 #include "game/season/ui/trade_panel.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/page_scroll_list.h"
+#include "game/season/finance_display.h"
+#include "game/season/menu/season_awards_menu.h"
+#include "game/season/season_match_bonus.h"
+#include "game/season/team_score_list.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 s32 sMsg66A9A4[2] = { 0x40000078, 0x4000007C };
@@ -107,7 +111,7 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 typedef struct { char b[0x20]; } Blk20;
-extern void Awards_GetWinner(Blk20 *, int, int);
+extern void Awards_GetWinner(void *, s32, void *);
 extern void *Text_GetSeasonText(s32, s32);
 s32 Season_GetMonth(void);
 s32 Season_GetYearIndex(void);
@@ -1361,7 +1365,6 @@ void Season_QueueFreeAgentRumors(void);
 
 extern void *FinanceDisplayHolder_Access(void *);
 void SeasonPreviousMonthFinance_SetProfitColor(void *, int);
-extern s32 Finance_CalcMonthProfit(s32);
 
 #pragma dont_inline on
 
@@ -1377,7 +1380,7 @@ typedef struct EventMessageTable {
 } EventMessageTable;
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" s32 Team_GetLeague(...);
+extern "C" s32 Team_GetLeague(void *);
 struct Q67F580 { virtual u8 *vf08(s32, s32); };
 struct Pairs67F580 { struct { s32 a, b; } e[4]; };
 struct Tri67F580 { struct { s32 a, b, c; } e[10]; };
@@ -1386,9 +1389,9 @@ s32 Team_GetDivision(void *);
 s32 Season_GetEventDate(void *, s32);
 s32 Season_GetInterleagueDay(void);
 s32 Postseason_GetTeamWinsNow(void *, s32);
-s32 Season_IsOffsetDay(void *, s32, s32);
+s32 Season_IsOffsetDay(void *, s32, void *);
 u8 *AllStar_GetVoteCandidate(void *, s32, s32);
-s32 AllStar_GetHostLeague(s32);
+s32 AllStar_GetHostLeague(void *);
 }
 #define MSG(n) ((Q67F580 *)SeasonMessage_GetQueue())->vf08(n, 0)
 #define F68(a, b) ((s32 (*)(void *, s32, s32))Season_IsEventDay)(Season_GetCalendar(), a, b)
@@ -1437,12 +1440,12 @@ extern "C" void Season_QueueDayMessages(void) {
     }
     Tri67F580 tri = lbl_1_rodata_41010;
     for (s32 i = 0; i < 10; i++) {
-        if (Season_IsOffsetDay(Season_GetCalendar(), tri.e[i].a, num)) {
+        if (Season_IsOffsetDay(Season_GetCalendar(), tri.e[i].a, (void *)num)) {
             u8 *p = MSG(tri.e[i].c);
             *(s32 *)(p + 0x18) = tri.e[i].b;
         }
     }
-    if (Season_IsOffsetDay(Season_GetCalendar(), 0xc, num)) {
+    if (Season_IsOffsetDay(Season_GetCalendar(), 0xc, (void *)num)) {
         s32 count = 0;
         for (s32 j = 0; j < 8; j++) {
             if (j == 7) continue;
@@ -1456,7 +1459,7 @@ extern "C" void Season_QueueDayMessages(void) {
             }
         }
         s32 max = 8;
-        if (AllStar_GetHostLeague(Season_GetYearIndex()) == 0 && Season_GetUserLeague() == 0) max = 9;
+        if (AllStar_GetHostLeague((void *)Season_GetYearIndex()) == 0 && Season_GetUserLeague() == 0) max = 9;
         if (count == 0) {
             MSG(0x29);
         } else if (count == max) {
@@ -1518,15 +1521,14 @@ extern "C" void Season_QueueDayMessages(void) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void SeasonAwardsMenu_CopyAwardDisplayRecord(void *, void *);
-int LeaderBoard_CountTeamPlaces(int, int);
+s32 LeaderBoard_CountTeamPlaces(void *, s32);
 
 extern const EventMessageTable lbl_1_rodata_41088;
 
 #pragma cplusplus on
 extern "C" s32 Season_IsStartOfMonth(void *game, s32 event, s32 mgr);
-extern "C" s32 SpringCamp_GetLeague(void *team);
-extern "C" s32 Team_GetDivisionPlace(void *team);
+extern "C" s32 SpringCamp_GetLeague(s32);
+extern "C" s32 Team_GetDivisionPlace(s32);
 extern "C" s32 Team_IsLastInDivision(void *team);
 #pragma function_align 4
 
@@ -1543,14 +1545,14 @@ extern "C" void SeasonMessage_QueueMonthlyNotices(void) {
         }
     }
     if (Season_IsStartOfMonth(Season_GetCalendar(), 3, mgr) != 0) {
-        if (SpringCamp_GetLeague(team) == 1) {
+        if (SpringCamp_GetLeague((s32)team) == 1) {
             ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x41, 0);
         } else {
             ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x42, 0);
         }
     }
     if (Season_IsStartOfMonth(Season_GetCalendar(), 5, mgr) != 0) {
-        if (Team_GetDivisionPlace(team) <= 2) {
+        if (Team_GetDivisionPlace((s32)team) <= 2) {
             ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x35, 0);
         } else if (Team_IsLastInDivision(team) != 0) {
             ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x37, 0);
@@ -1676,8 +1678,7 @@ extern "C" void SeasonMessage_QueueDraftPicks(void) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s32 TeamRecord_GetWins(void *);
-extern "C" s32 TeamRecord_GetLosses(void *);
-extern "C" s32 Schedule_GetDayWinner(s32, void *);
+extern "C" s32 Schedule_GetDayWinner(void *, s32);
 extern "C" void SeasonMessage_QueueWinLossMilestone(void) {
     s32 n;
     void *obj;
@@ -1696,7 +1697,7 @@ extern "C" void SeasonMessage_QueueWinLossMilestone(void) {
     Schedule_FindScheduledRival(n, obj, &a, &b);
     if (a == 0x2C) return;
     r30 = TeamRecord_GetWins(obj);
-    r31 = Schedule_GetDayWinner(n, obj);
+    r31 = Schedule_GetDayWinner((void *)n, (s32)obj);
     if (r31 == 2) return;
     a = 0x2C;
     c = 2;
@@ -1705,15 +1706,13 @@ extern "C" void SeasonMessage_QueueWinLossMilestone(void) {
     if (r31 == c && r30 == 0x52) {
         ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(0xB, 0);
     }
-    x = TeamRecord_GetLosses(obj);
+    x = TeamRecord_GetLosses((s32)obj);
     if (r31 != c && x == 0x52) {
         ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(0xC, 0);
     }
 }
 
 extern int Season_IsRegularSeason(void *);
-extern "C" s32 TeamRecord_GetWinStreak(void *);
-extern "C" s32 TeamRecord_GetLossStreak(void *);
 extern void Schedule_FindScheduledRival(u32, void *, s32 *, s32 *);
 #pragma cplusplus on
 /* Queues regular-season notices for five- or ten-game winning and losing streaks. */
@@ -1829,13 +1828,12 @@ void SeasonMessages_QueueRivalSeriesNews(void) {
 #pragma cplusplus off
 #pragma cplusplus on
 #pragma cplusplus off
-extern int LeaderBoard_CountTeamPlaces(int, int);
+extern s32 LeaderBoard_CountTeamPlaces(void *, s32);
 extern void NumberMap_Clear(void *);
 extern void NumberMap_End(void *, void *);
 extern void NumberMap_Find(void *, void *, void *);
 extern int NumberMap_AreDifferent(void *, void *);
 extern int NumberMap_AreSame(void *, void *);
-extern void SeasonAwardsMenu_CopyAwardDisplayRecord(void *, void *);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 /* Queues news about the user club’s places among the statistical leaders. */
@@ -1852,7 +1850,7 @@ extern "C" void SeasonMessages_QueueTeamLeadersNews(void) {
     LeaderBoard_Fill(1, 0);
     id = (int)Season_GetUserTeam();
     team = Season_GetUserLeague();
-    LeaderBoard_CountTeamPlaces(team, id);
+    LeaderBoard_CountTeamPlaces((void *)team, id);
     base = LeaderBoard_CountPlayers(team, id, 0);
     NumberMap_Create(set);
     NumberMap_Clear(set);
@@ -1860,7 +1858,7 @@ extern "C" void SeasonMessages_QueueTeamLeadersNews(void) {
     count = 0;
     for (i = 0; i <= 24; i++) {
         Blk20 player;
-        Awards_GetWinner(&player, i, team);
+        Awards_GetWinner(&player, i, (void *)team);
         if (*(int *)(player.b + 0x18) == id) {
             int found;
             int end;
@@ -1875,7 +1873,7 @@ extern "C" void SeasonMessages_QueueTeamLeadersNews(void) {
     }
     {
         Blk20 player;
-        SeasonAwardsMenu_CopyAwardDisplayRecord(&player, Postseason_GetMvp());
+        SeasonAwardsMenu_CopyAwardDisplayRecord((u8 *)&player, (u8 *)Postseason_GetMvp());
         if (*(int *)(player.b + 0x18) == id) {
             int found;
             int end;
@@ -1902,8 +1900,6 @@ extern "C" void SeasonMessages_QueueTeamLeadersNews(void) {
 
 #pragma function_align reset
 #pragma cplusplus on
-extern "C" int Finance_CalcYearProfit(int idx);
-extern "C" s32 Finance_CalcMonthProfit(s32);
 extern "C" s32 Season_IsStartOfMonth(void *game, s32 n, s32 team);
 /* Queues the monthly or yearly budget news at the calendar checkpoint. */
 extern "C" void SeasonMessages_QueueFinanceSummary(void) {
@@ -1928,7 +1924,7 @@ extern "C" void SeasonMessages_QueueFinanceSummary(void) {
                 rest = 1;
             }
             if (n == 1) {
-                s32 r = Finance_CalcYearProfit(prev);
+                s32 r = Finance_CalcYearProfit((void *)prev);
 
                 if (r < 0) {
                     ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x31, 0);
@@ -1938,7 +1934,7 @@ extern "C" void SeasonMessages_QueueFinanceSummary(void) {
                     ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x32, 0);
                 }
             } else {
-                s32 r = Finance_CalcMonthProfit(rest);
+                s32 r = Finance_CalcMonthProfit((void *)rest);
 
                 if (r < 0) {
                     ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x2E, 0);
@@ -2122,8 +2118,6 @@ void* SeasonPreviousYearFinance_Destroy(void* arg0, int arg1) {
 
 extern void *SeasonPreviousYearFinance_Init();
 extern void SeasonPreviousMonthFinance_Build(void *);
-extern void FinanceDisplay_FillYearlyLedger(void *, int);
-extern int Finance_CalcYearProfit(int);
 /* Allocates and attaches the previous-year finance panel. */
 void *SeasonPreviousYearFinance_Create(void *arg0, int arg1, int arg2) {
     void *p = Memory_New(0x1AC);
@@ -2152,10 +2146,10 @@ void SeasonPreviousYearFinance_FillLedger(u8 *arg0) {
     }
     p = arg0 + 0x19C;
     for (i = 0; i < 2; i++) {
-        FinanceDisplay_FillYearlyLedger(FinanceDisplayHolder_Access(p), idx);
+        FinanceDisplay_FillYearlyLedger(FinanceDisplayHolder_Access(p), (void *)idx);
         p += 4;
     }
-    v = Finance_CalcYearProfit(idx);
+    v = Finance_CalcYearProfit((void *)idx);
     NumberText_SetValue(NumberTextHolder_Access(arg0 + 0x1A8), v, 1, 0);
     SeasonPreviousMonthFinance_SetProfitColor(arg0, v);
 }

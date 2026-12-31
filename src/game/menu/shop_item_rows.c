@@ -11,7 +11,6 @@
 #include "game/arrange/fielder_select_menu.h"
 #include "game/edit/form_menu.h"
 #include "game/edit/looks_editor.h"
-#include "game/menu/shop_item_rows.h"
 #include "game/practice/batting_practice_mode.h"
 #include "game/roster/pitch_chart.h"
 #include "game/roster/player_card.h"
@@ -19,12 +18,34 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
 #include "game/match/hud/zone_grid.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/menu/team_picker.h"
+#include "game/screen.h"
+#include "game/season/condition_and_rotation.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+void ShopCardList_AddCard(s32, s32, s32);
+void ShopCardList_Clear(s32);
+s32 ShopCardList_IsScrolling(void *);
+s32 ShopCardList_IsTeamMoving(void *);
+void *ShopCardList_New(s32);
+void ShopCardList_ScrollDown(void *);
+void ShopCardList_ScrollUp(void *);
+s32 ShopCardList_ShowNextTeam(void *);
+s32 ShopCardList_ShowPreviousTeam(void *);
+void *ShopItemRow_Create(void *);
+void *ShopItemRow_New(s32);
+s32 ShopItem_FindByBattingForm(s32);
+s32 ShopItem_FindByPitchingForm(s32);
+#ifdef __cplusplus
+}
+#endif
 extern void *lbl_1_data_163870[];
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 void ShopCardList_StartScroll(void *);
-void ScrollBar_SetPosition(s32, s32, s32);
-void Screen_AttachNode(void *, s32);
+void ScrollBar_SetPosition(void *, s32, s32);
 #pragma cplusplus on
 struct fn_1_4071D8_cls {
     virtual void vf08(int a);
@@ -50,14 +71,11 @@ public:
     virtual void vf20(); virtual void vf24(); virtual void vf28();
 };
 extern const f32 lbl_1_rodata_44CE0[];
-extern "C" s32 TeamPicker_GetTeam(s32);
-extern "C" s32 TeamPicker_IsMoving(s32);
 extern "C" void ShopCardList_ShowTeam(struct S6D8E18 *);
 #pragma cplusplus reset
 
 void *ShopCardList_Create(void *);
 void ShopCardList_Build(void *);
-void Screen_AttachNode(void *, s32);
 
 extern void *ShopNotices_Get(void);
 
@@ -226,7 +244,7 @@ void *ShopCardList_New(s32 arg0) {
         p = ShopCardList_Create(p);
     }
     if (p != 0 && arg0 != 0) {
-        Screen_AttachNode(p, arg0);
+        Screen_AttachNode(p, (void *)arg0);
     }
         ShopCardList_Build(p);
     return p;
@@ -236,10 +254,7 @@ extern "C" int ShopNotices_GetScreen(int *);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void *TeamPicker_CreateIn(s32, void *, s32);
 extern "C" void *Math_SetPoint(void *, f32, f32);
-extern "C" void TeamPicker_SetPos(void *, void *);
 extern "C" s32 Team_GetByListPlace(s32);
-extern "C" void TeamPicker_AddTeam(void *, s32, s32, s32);
-extern "C" void TeamPicker_SetIndex(void *, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *ScrollBar_Add(s32, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void ScrollBar_SetPos(void *, f32, f32);
@@ -296,13 +311,13 @@ extern "C" void ShopCardList_Build(void *arg0) {
     pos = Layout_GetPlace(0x680, 0x40000218);
     self->iconX = pos[0] - self->left;
 
-    Screen_AttachNode(self->window, (s32)self);
+    Screen_AttachNode(self->window, (void *)self);
     Pane_SetRoot(self->window, 0);
     Pane_SetClipping(self->window, 1);
     Pane_SetRectTransformed(self->window, 1);
     Pane_SetTreeRect(self->window, Math_SetRect(&clip, self->left, self->top, self->left + (self->columnWidth << 1) - 1,
                                          self->top + (self->rowHeight << 3) - 1));
-    Screen_AttachNode(self->rows, (s32)self->window);
+    Screen_AttachNode(self->rows, (void *)self->window);
     Pane_SetRoot(self->rows, 0);
 
     self->teamTabs = TeamPicker_CreateIn(ShopNotices_GetScreen((int *)ShopNotices_Get()), self, 15);
@@ -389,12 +404,12 @@ typedef struct S6D8E18 {
 } S6D8E18;
 void PositionBadge_SetPosition(void *, u8);  s32 fn_1_16DF4(); void fn_1_16EAC();  
 void ScrollBar_SetCount(); void Player_Unpack(void *, void *); void *PlayerTable_GetById(); s32 Player_GetMainPosition(); s32 IdListIter_NotEqual(); void IdList_Begin();
-u16 *IdListIter_Get(); void IdListIter_Next(void *); void IdList_End(void *, void *);   s32 fn_1_873A4(void *);
+ void IdListIter_Next(void *);    s32 fn_1_873A4(void *);
 void ShopCardList_ShowTeam(S6D8E18 *self) {
     s32 n;
     u8 *list;
     s32 i;
-    n = TeamPicker_GetTeam(self->id);
+    n = TeamPicker_GetTeam((void *)self->id);
     PlayerList_Empty(self->team);
     list = (u8 *)&((struct { u8 p[0x3A00]; struct { u8 b[0xA0]; } l[1]; } *)self)->l[n - 1];
     if (fn_1_873A4(list)) {
@@ -406,7 +421,7 @@ void ShopCardList_ShowTeam(S6D8E18 *self) {
         for (IdListIter_Copy(&it, &t); (IdList_End(&end, list), IdListIter_NotEqual(&it, &end)); IdListIter_Next(&it)) {
             E6D8E18 e;
             Player_Create(&e);
-            Player_Unpack(&e, PlayerTable_GetById(*IdListIter_Get(&it)));
+            Player_Unpack(&e, PlayerTable_GetById(*(u16 *)IdListIter_Get(&it)));
             fn_1_16EAC(self->team, &e);
             Player_Destroy(&e, -1);
         }
@@ -429,7 +444,7 @@ void ShopCardList_ShowTeam(S6D8E18 *self) {
     self->last = (self->count + 1) / 2 - 8;
     if (self->last < 0) self->last = 0;
     ScrollBar_SetCount(self->bar, (self->count + 1) / 2);
-    if (self->last != 0) ScrollBar_SetPosition(self->bar, 0, 0);
+    if (self->last != 0) ScrollBar_SetPosition((void *)self->bar, 0, 0);
     Pane_SetY(self->title, lbl_1_rodata_44CE0[0]);
     for (i = 0; i < self->count; i++) {
         Pane_ShowIfOnScreen(self->a[i], lbl_1_rodata_44CE0[0]);
@@ -460,8 +475,8 @@ extern "C" void ShopCardList_Draw(u8 *p) {
                 q += 4;
             }
         }
-    } else if (TeamPicker_IsMoving(*(s32 *)(p + 0x4E90)) == 0) {
-        if (*(s32 *)(p + 0x4CC0) != TeamPicker_GetTeam(*(s32 *)(p + 0x4E90))) {
+    } else if (TeamPicker_IsMoving((void *)(*(s32 *)(p + 0x4E90))) == 0) {
+        if (*(s32 *)(p + 0x4CC0) != TeamPicker_GetTeam((void *)(*(s32 *)(p + 0x4E90)))) {
             ShopCardList_ShowTeam((struct S6D8E18 *)p);
         }
     }
@@ -476,7 +491,7 @@ void ShopCardList_ScrollDown(void *arg0) {
         if (M2C_FIELD(arg0, s16 *, 0x4E9A) > limit) {
             M2C_FIELD(arg0, s16 *, 0x4E9A) = 0;
         }
-        ScrollBar_SetPosition(M2C_FIELD(arg0, s32 *, 0x4E94), M2C_FIELD(arg0, s16 *, 0x4E9A) + 7, 0);
+        ScrollBar_SetPosition((void *)M2C_FIELD(arg0, s32 *, 0x4E94), M2C_FIELD(arg0, s16 *, 0x4E9A) + 7, 0);
     }
     if (old != M2C_FIELD(arg0, s16 *, 0x4E9A)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -519,7 +534,7 @@ void ShopCardList_ScrollUp(void *arg0) {
         if (M2C_FIELD(arg0, s16 *, 0x4E9A) < 0) {
             M2C_FIELD(arg0, s16 *, 0x4E9A) = limit;
         }
-        ScrollBar_SetPosition(M2C_FIELD(arg0, s32 *, 0x4E94), M2C_FIELD(arg0, s16 *, 0x4E9A) + 7, 0);
+        ScrollBar_SetPosition((void *)M2C_FIELD(arg0, s32 *, 0x4E94), M2C_FIELD(arg0, s16 *, 0x4E9A) + 7, 0);
     }
     if (old != M2C_FIELD(arg0, s16 *, 0x4E9A)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -540,16 +555,15 @@ s32 ShopCardList_ShowPreviousTeam(void *arg0) {
     return TeamPicker_StartBack(M2C_FIELD(arg0, s32 *, 0x4E90));
 }
 
-s32 TeamPicker_IsMoving(s32);
 s32 ShopCardList_IsTeamMoving(void *arg0) {
-    return TeamPicker_IsMoving(M2C_FIELD(arg0, s32 *, 0x4E90));
+    return TeamPicker_IsMoving((void *)M2C_FIELD(arg0, s32 *, 0x4E90));
 }
 
 #pragma function_align 4
 #pragma push
 #pragma scheduling 7400
 #pragma scheduling once
-s32 ShopItem_GetPitchingForm(s32 key) {
+u32 ShopItem_GetPitchingForm(s32 key) {
     u32 i;
     for (i = 0; i < 119; i++) {
         if (key == gPitchingFormPrizes[i].key) {
@@ -560,7 +574,8 @@ s32 ShopItem_GetPitchingForm(s32 key) {
 }
 #pragma scheduling reset
 #pragma pop
-s32 ShopItem_GetBattingForm(s32 key) {
+u32 ShopItem_GetBattingForm(void *key_) {
+    s32 key = (s32)key_;
     s32 i;
     for (i = 0; i < 116; i++) {
         if (key == gBattingFormPrizes[i].key) {
@@ -580,8 +595,7 @@ s32 ShopItem_FindByPitchingForm(s32 value) {
     return -1;
 }
 
-void Screen_AttachNode(void *, s32);
-void ScrollBar_SetPosition(s32, s32, s32);
+void ScrollBar_SetPosition(void *, s32, s32);
 void ShopCardList_StartScroll(void *);
 s32 ShopItem_FindByBattingForm(s32 value) {
     s32 i;
@@ -608,7 +622,7 @@ extern "C" void *ShopItemRow_New(s32 arg0) {
         obj = ShopItemRow_Create(obj);
     }
     if (obj != 0) {
-        Screen_AttachNode(obj, arg0);
+        Screen_AttachNode(obj, (void *)arg0);
         ((D954CObj *)obj)->vf48();
     }
     return obj;
@@ -625,7 +639,6 @@ public:
 #pragma dont_inline off
 static inline void Show6D9854(void *o, s32 x) { ((V6D9854 *)o)->v10(x); }
 #pragma cplusplus reset
-void Screen_AttachNode(); 
 #pragma dont_inline reset
 #pragma cplusplus on
 struct V6D9AD8 {

@@ -17,6 +17,7 @@ void StatsRowList_Update(void *);
 void StatsRowList_DrawVisibleRows(void *);
 void *StatsRowList_SetDisplay(void *, void *);
 void StatsRowList_BuildColumns(void *, void *);
+void TabbedRowList_BuildRows(void *, void *);
 
 #ifdef __cplusplus
 }

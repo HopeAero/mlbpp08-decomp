@@ -22,6 +22,11 @@
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/menu/minor_fielder_menu.h"
 #include "game/roster/player_sheet.h"
+#include "engine/system/engine.h"
+#include "game/model/model.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_pack.h"
+#include "game/screen.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -73,9 +78,7 @@ static inline void advance115034(S115034 *p) {
 }
 extern void *lbl_1_data_19B20[];
 extern void DirectionalLight_Destroy(void *);
-extern void *BatModel_Create(void *);
 extern void *ModelSet_Create(void *);
-extern void *MenuBatterModel_Create(void *);
 /* where each view looks at: x turn, y turn, z, and how far it swings */
 const f32 views_EED0[11][4] = {
     { 7.0f, 140.0f, 0.0f, 180.0f },
@@ -98,18 +101,14 @@ extern void *ModelFiles_HasMemory(void);
 extern void ModelFiles_ReleaseMemory(void);
 extern void ModelFiles_ReleaseList(void *, int);
 extern void *MenuBatterModel_Destroy(void *, s32);
-extern void *BatModel_Destroy(void *, s32);
 extern void AmbientLight_Destroy(void *, int);
 extern void Camera_Destroy(void *, int);
 extern void *ModelSet_Destroy(void *, s32);
 extern void Anim_SetMoverMirrored(void *, s32);
-extern void MenuBatterModel_SetSide(void *, s32);
-extern void Model_SetFace(void *, s32);
 extern u16 Roster_GetTeamPlayerIdAt(u8, s32);
 extern s32 PlayerTable_GetId(u16);
 extern void Pane_Draw(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Screen_AttachNode(void *, s32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 unk30; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -179,7 +178,6 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
     return 1;
 }
 extern void *ModelFiles_Get(void);
-extern void Model_SetNumber(void *, s32, s32, s32);
 extern u32 lbl_1_data_19B60[][3];
 extern void *lbl_1_data_19B78[];
 extern void *Picture_ResolveData(s32, u32);
@@ -636,16 +634,18 @@ static inline V4_1069A0 *Set1069A0(V4_1069A0 *v, f32 x, f32 y, f32 z, f32 w) {
     return v;
 }
 /* Puts the player's model on its page and sets up its camera. */
-extern "C" void LookPreview_Attach(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" void LookPreview_Attach(u8 *arg0, void *arg1_, void *arg2_, s32 arg3) {
+    s32 arg1 = (s32)arg1_;
+    s32 arg2 = (s32)arg2_;
     V4_1069A0 a __attribute__((aligned(16)));
     V4_1069A0 b __attribute__((aligned(16)));
     V4_1069A0 c __attribute__((aligned(16)));
     *(s32 *)(arg0 + 0x6BB0) = arg2;
     *(s32 *)(arg0 + 0x6BA0) = arg3;
     *(s32 *)(arg0 + 0x6BB4) = arg1;
-    Screen_AttachNode(arg0, arg1);
+    Screen_AttachNode(arg0, (void *)arg1);
     ((void (*)(void *, s32))Pane_SetRoot)(arg0, 0);
-    Screen_AttachNode(arg0 + 0xE0, (s32)arg0);
+    Screen_AttachNode(arg0 + 0xE0, (void *)arg0);
     *(f32 *)(arg0 + 0x6BD0) = 0.0f;
     *(f32 *)(arg0 + 0x6BD4) = 7.25f;
     *(f32 *)(arg0 + 0x6BD8) = 0.0f;
@@ -653,7 +653,7 @@ extern "C" void LookPreview_Attach(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     *(f32 *)(arg0 + 0x6BE4) = 30.0f;
     *(f32 *)(arg0 + 0x6BE8) = 0.0f;
     *(f32 *)(arg0 + 0x6BF0) = 75.0f;
-    Screen_AttachNode(arg0 + 0x1E0, (s32)(arg0 + 0xE0));
+    Screen_AttachNode(arg0 + 0x1E0, (void *)((arg0 + 0xE0)));
     Camera_SetMode(arg0 + 0x1E0, 1);
     Camera_SetEye(arg0 + 0x1E0, (f32 *)Set1069A0(&a, 15.0f, 15.0f, 75.0f, 1.0f));
     Camera_SetTarget(arg0 + 0x1E0, (f32 *)Set1069A0(&b, 0.0f, 7.25f, 0.0f, 1.0f));
@@ -700,24 +700,16 @@ extern "C" s32 ModelSet_Init(void *, void *, void *);
 extern "C" void Model_SetFieldRole(void *, s32);
 extern "C" void Model_SetLoadsOwnFiles(void *, s32);
 extern "C" void Model_SetPosition(void *, void *);
-extern "C" int Model_AreFacesOn(void);
 extern "C" void Model_SetExpression(void *, s32);
 extern "C" void Model_SetSkinColor(void *, s32);
-extern "C" int Uniform_GetClubUniform(u32, s32);
-extern "C" int Look_GetSpecialUniform(u32, s32);
+extern "C" u8 *Uniform_GetClubUniform(s32, s32);
+extern "C" u8 *Look_GetSpecialUniform(s32, s32);
 extern "C" int Model_SetSpecialCharacter(void *, s32);
 extern "C" void Model_SetGloveColor(void *, s32);
 extern "C" void Model_SetAccessory1(void *, s32);
 extern "C" void Model_SetAccessory2(void *, s32);
-extern "C" void Model_SetGlassesColor(void *, s32);
-extern "C" void Model_SetEarringColor(void *, s32);
-extern "C" void Model_SetHairColor(void *, s32);
-extern "C" void Model_SetBeardColor(void *, s32);
-extern "C" void Model_SetEarringSide(void *, s32);
-extern "C" void Model_SetHairStyle(void *, s32);
-extern "C" void Model_SetBeard(void *, s32);
 extern "C" void Model_SetGlasses(void *, s32);
-extern "C" int Model_SetUniform(void *, s32);
+extern "C" void Model_SetUniform(void *, void *);
 #define P(o) (*(u8 **)(self + (o)))
 #define S32(o) (*(s32 *)(self + (o)))
 #define U8(o) (*(u8 *)(self + (o)))
@@ -732,10 +724,10 @@ extern "C" void LookPreview_BuildModel(u8 *self) {
     V4_1069A0 b __attribute__((aligned(16)));
     V4_1069A0 c __attribute__((aligned(16)));
     m = (u8 *)FileData_GetAddress(0xbff, 0x40000020);
-    Screen_AttachNode(self + 0x4a0, (s32)(self + 0xe0));
+    Screen_AttachNode(self + 0x4a0, (void *)((self + 0xe0)));
     Node_SetColor(self + 0x4a0, Set1069A0(&a, *(f32 *)(m + 0xc34), *(f32 *)(m + 0xc38), *(f32 *)(m + 0xc3c), 1.0f));
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&((H106264 *)self)->it[i], (s32)(self + 0xe0));
+        Screen_AttachNode(&((H106264 *)self)->it[i], (void *)((self + 0xe0)));
         Node_SetColor(&((H106264 *)self)->it[i], Set1069A0(&b, *(f32 *)(m + 0xc40), *(f32 *)(m + 0xc44), *(f32 *)(m + 0xc48), 1.0f));
         Vec4_Set(((u8 *)&((H106264 *)self)->it[i]) + 0x40, *(f32 *)(m + 0xc4c), *(f32 *)(m + 0xc50), *(f32 *)(m + 0xc54), 1.0f);
         Vec_NormalizeSelf(((u8 *)&((H106264 *)self)->it[i]) + 0x40);
@@ -792,10 +784,10 @@ extern "C" void LookPreview_BuildModel(u8 *self) {
         u32 n = D(0x54);
         if (n < 1) goto zz;
         if (n > 0x1e) goto zz;
-        Model_SetUniform(OB, Uniform_GetClubUniform(n - 1, 0));
+        Model_SetUniform(OB, (void *)((s32)Uniform_GetClubUniform((u32)(n - 1), 0)));
         goto done;
     zz:
-        if (n == 0) Model_SetUniform(OB, Look_GetSpecialUniform(2, 0));
+        if (n == 0) Model_SetUniform(OB, (void *)Look_GetSpecialUniform(2, 0));
     done:;
     }
     {
@@ -900,7 +892,6 @@ extern "C" void LookPreview_WaitReady(u8 *arg0) {
 struct Mtx1069A0 { f32 m[3][4]; };
 struct V3_1069A0 { f32 x, y, z; };
 extern "C" {
-u8 *Engine_GetGraphics(void);
 void Pane_SetRect(void *, void *);
 void Camera_SetEye(void *, void *);
 void Camera_SetTarget(void *, f32 *);
@@ -908,9 +899,9 @@ void Camera_SetTarget(void *, f32 *);
 /* Turns the camera round the player, brings it to the part being chosen and moves his form on. */
 extern "C" void LookPreview_UpdateView(u8 *self) {
     s32 w;
-    w = *(s32 *)(Engine_GetGraphics() + 0x1ECC);
+    w = *(s32 *)((u8 *)Engine_GetGraphics() + 0x1ECC);
     f32 sx = (f32)Layout_GetWidth() / (f32)w;
-    w = *(s32 *)(Engine_GetGraphics() + 0x1ED0);
+    w = *(s32 *)((u8 *)Engine_GetGraphics() + 0x1ED0);
     f32 sy = (f32)Layout_GetHeight() / (f32)w;
     f32 x = (f32)*(s16 *)(self + 0x6BB8) + Pane_GetWorldX(*(void **)(self + 0x6BB4));
     f32 y = (f32)*(s16 *)(self + 0x6BBA) + Pane_GetWorldY(*(void **)(self + 0x6BB4));
@@ -1098,10 +1089,7 @@ extern "C" void LookPreview_SetHeldBat(u8 *arg0, s32 arg1) {
 extern "C" {
 void *ModelSet_GetPreviewBatLayer(void *);
 void *ModelSet_GetShadowLayer(void *);
-void BatModel_Attach(void *, void *, void *, s32);
-void BatModel_SetSide(void *, s32);
 void BatModel_SetType(void *, u8);
-void BatModel_SetTransform(void *, void *);
 Mtx1069A0 Model_GetBoneTransform(void *, s32);
 Mtx1069A0 Mtx_Concat3(const Mtx1069A0 *, const Mtx1069A0 *);
 }
@@ -1113,7 +1101,7 @@ extern "C" void LookPreview_PlaceHeldBat(u8 *self) {
         Mtx1069A0 m __attribute__((aligned(16)));
         V4_1069A0 pos __attribute__((aligned(16)));
         V4_1069A0 v __attribute__((aligned(16)));
-        BatModel_Attach(self + 0x5A0, ModelSet_GetPreviewBatLayer(self + 0xC10), ModelSet_GetShadowLayer(self + 0xC10), 0);
+        BatModel_Attach(self + 0x5A0, (s32)ModelSet_GetPreviewBatLayer(self + 0xC10), (s32)ModelSet_GetShadowLayer(self + 0xC10), 0);
         BatModel_SetType(self + 0x5A0, self[0x6BCD]);
         if ((*(u8 **)(self + 0x6BB0))[0x6F] == 1) {
             BatModel_SetSide(self + 0x5A0, 1);
@@ -1233,7 +1221,7 @@ extern "C" void *ControlTag_Create(void *arg0, s32 arg1, s32 arg2) {
         *(s32 *)((u8 *)p + 0xF4) = 0;
         *(s32 *)((u8 *)p + 0xF8) = 0;
     }
-    Screen_AttachNode(p, (s32)arg0);
+    Screen_AttachNode(p, (void *)arg0);
     *(s32 *)((u8 *)p + 0xF8) = arg2;
     p->vf3C();
     *(s32 *)((u8 *)p + 0xF4) = arg1;
@@ -1248,7 +1236,6 @@ void *ControlTag_GetPicture(s32 arg0, s32 arg1) {
     return Picture_ResolveData(0x647, lbl_1_data_19B60[arg1][arg0]);
 }
 
-u8 *Match_GetPracticeSettings(void);
 /* Tells who plays with a team: 0 the first person, 1 the second, 2 the machine. */
 s32 ControlTag_PickOwner(s32 arg0, s32 arg1, s32 arg2) {
     u8 *p;
@@ -1268,7 +1255,7 @@ s32 ControlTag_PickOwner(s32 arg0, s32 arg1, s32 arg2) {
         return ret;
     }
     if (arg0 == 3) {
-        p = Match_GetPracticeSettings();
+        p = (u8 *)Match_GetPracticeSettings();
         if (*(u16 *)(p + 6) == 0 && ((s8)p[8] == 9 || ((s8)p[8] == 1 && (s32)p[9] == 9))) {
             return arg2 != 0;
         }
@@ -1487,7 +1474,6 @@ void* RosterList_Destroy(void* arg0, int arg1) {
 
 #pragma cplusplus on
 extern "C" void *memset(void *, int, unsigned long);
-extern "C" void Player_UnpackWithRosterEntry(void *, void *, s32);
 static inline u8 *Unk107CD4_Skip4(u8 *x) { return x + 4; }
 #pragma use_lmw_stmw on
 /* Fills the list with the players of a team, one by one. */
@@ -1512,7 +1498,7 @@ extern "C" void RosterList_Fill(Unk107CD4 *self, s32 arg1) {
         s32 c = self->vf1C((u16)a);
         p = &list->entries[i];
         memset(p, 0, sizeof(Entry));
-        Player_UnpackWithRosterEntry((u8 *)p, b, c);
+        Player_UnpackWithRosterEntry((u8 *)p, b, (void *)c);
         list->ids[i] = Roster_GetSlotPlayerId(b);
         list->count++;
     }
@@ -1542,7 +1528,8 @@ void* fn_1_107E2C(void* arg0, void* arg1) {
 #pragma scheduling reset
 
 /* Gives the unpacked players of the list. */
-s32 RosterList_GetPlayers(s32 arg0) {
+s32 RosterList_GetPlayers(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     return arg0 + 4;
 }
 

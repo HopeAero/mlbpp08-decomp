@@ -3,6 +3,7 @@
 #include "engine/model/shadow.h"
 #include "engine/file/disc_queue.h"
 #include "engine/gfx/gfx.h"
+#include "engine/memory.h"
 
 #pragma cplusplus on
 struct Obj80017768 {
@@ -10,7 +11,6 @@ struct Obj80017768 {
 };
 extern "C" {
     s32 TextureTable_Alloc(void *, s32);
-    void *Memory_New(u32);
     void TextureSource_Init(void *);
     extern void *lbl_80146810[];
 }
@@ -75,9 +75,9 @@ s32 TextureTable_GetPalette(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0x24) + (arg1 * 8);
 }
 
-s32 TextureTable_SetTextures(void *arg0, s32 arg1) {
+s32 TextureTable_SetTextures(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     s32 TextureTable_Alloc(void *, s32);
-    void Memory_DeleteArray(s32);
     s32 PairList_Count(s32);
     s32 temp_r3;
 
@@ -86,19 +86,19 @@ s32 TextureTable_SetTextures(void *arg0, s32 arg1) {
         temp_r3 = PairList_Count(arg1);
         if (temp_r3 != M2C_FIELD(arg0, s32 *, 0x1C)) {
             if (M2C_FIELD(arg0, s32 *, 0x28) != 0) {
-                Memory_DeleteArray(M2C_FIELD(arg0, s32 *, 0x28));
+                Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x28));
                 M2C_FIELD(arg0, s32 *, 0x28) = 0;
             }
             if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
-                Memory_DeleteArray(M2C_FIELD(arg0, s32 *, 0x2C));
+                Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x2C));
                 M2C_FIELD(arg0, s32 *, 0x2C) = 0;
             }
             if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
-                Memory_DeleteArray(M2C_FIELD(arg0, s32 *, 0x30));
+                Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x30));
                 M2C_FIELD(arg0, s32 *, 0x30) = 0;
             }
             if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
-                Memory_DeleteArray(M2C_FIELD(arg0, s32 *, 0x34));
+                Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x34));
                 M2C_FIELD(arg0, s32 *, 0x34) = 0;
             }
             if (TextureTable_Alloc(arg0, temp_r3) == 0) {
@@ -111,9 +111,9 @@ s32 TextureTable_SetTextures(void *arg0, s32 arg1) {
     return 1;
 }
 
-s32 TextureTable_SetPalettes(void *arg0, s32 arg1) {
+s32 TextureTable_SetPalettes(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     s32 PairList_Count2(s32);
-    void Memory_DeleteArray(s32);
     s32 TextureTable_Alloc(void *, s32);
     s32 temp_r3;
 
@@ -122,19 +122,19 @@ s32 TextureTable_SetPalettes(void *arg0, s32 arg1) {
         temp_r3 = PairList_Count2(arg1);
         if (temp_r3 != M2C_FIELD(arg0, s32 *, 0x1C)) {
             if (M2C_FIELD(arg0, s32 *, 0x28) != 0) {
-                Memory_DeleteArray(M2C_FIELD(arg0, s32 *, 0x28));
+                Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x28));
                 M2C_FIELD(arg0, s32 *, 0x28) = 0;
             }
             if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
-                Memory_DeleteArray(M2C_FIELD(arg0, s32 *, 0x2C));
+                Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x2C));
                 M2C_FIELD(arg0, s32 *, 0x2C) = 0;
             }
             if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
-                Memory_DeleteArray(M2C_FIELD(arg0, s32 *, 0x30));
+                Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x30));
                 M2C_FIELD(arg0, s32 *, 0x30) = 0;
             }
             if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
-                Memory_DeleteArray(M2C_FIELD(arg0, s32 *, 0x34));
+                Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x34));
                 M2C_FIELD(arg0, s32 *, 0x34) = 0;
             }
             if (TextureTable_Alloc(arg0, temp_r3) == 0) {
@@ -149,25 +149,23 @@ s32 TextureTable_SetPalettes(void *arg0, s32 arg1) {
 
 void *TextureTable_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_80146810[];
-    void Memory_DeleteArray(s32);
     void TextureSource_Destroy(void *, s32);
-    void Memory_Delete(void *);
     if (arg0 != 0) {
         M2C_FIELD(arg0, u32 **, 0) = ((u32 *)lbl_80146810);
         if (M2C_FIELD(arg0, s32 *, 0x28) != 0) {
-            Memory_DeleteArray(M2C_FIELD(arg0, s32 *, 0x28));
+            Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x28));
             M2C_FIELD(arg0, s32 *, 0x28) = 0;
         }
         if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
-            Memory_DeleteArray(M2C_FIELD(arg0, s32 *, 0x2C));
+            Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x2C));
             M2C_FIELD(arg0, s32 *, 0x2C) = 0;
         }
         if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
-            Memory_DeleteArray(M2C_FIELD(arg0, s32 *, 0x30));
+            Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x30));
             M2C_FIELD(arg0, s32 *, 0x30) = 0;
         }
         if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
-            Memory_DeleteArray(M2C_FIELD(arg0, s32 *, 0x34));
+            Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x34));
             M2C_FIELD(arg0, s32 *, 0x34) = 0;
         }
         TextureSource_Destroy(arg0, 0);
@@ -179,7 +177,6 @@ void *TextureTable_Destroy(void *arg0, s32 arg1) {
 }
 
 s32 TextureTable_Alloc(void *arg0, s32 arg1) {
-    s32 Memory_NewArray(s32);
     void *memset(void *, int, u32);
     s32 size;
     s32 size2;
@@ -190,23 +187,23 @@ s32 TextureTable_Alloc(void *arg0, s32 arg1) {
     s32 buffer4;
 
     size = (arg1 + 1) * 8;
-    buffer = Memory_NewArray(size);
+    buffer = (s32)Memory_NewArray((s32)size);
     M2C_FIELD(arg0, s32 *, 0x28) = buffer;
     if (buffer == 0) return 0;
     memset((void *)buffer, 0, size);
     M2C_FIELD(arg0, s32 *, 0x20) = M2C_FIELD(arg0, s32 *, 0x28);
-    buffer2 = Memory_NewArray(size);
+    buffer2 = (s32)Memory_NewArray((s32)size);
     M2C_FIELD(arg0, s32 *, 0x2C) = buffer2;
     if (buffer2 == 0) return 0;
     memset((void *)buffer2, 0, size);
     size2 = arg1 * 0x34;
     M2C_FIELD(arg0, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0x2C);
-    buffer3 = Memory_NewArray(size2);
+    buffer3 = (s32)Memory_NewArray((s32)size2);
     M2C_FIELD(arg0, s32 *, 0x30) = buffer3;
     if (buffer3 == 0) return 0;
     memset((void *)buffer3, 0, size2);
     size3 = arg1 * 0x4C;
-    buffer4 = Memory_NewArray(size3);
+    buffer4 = (s32)Memory_NewArray((s32)size3);
     M2C_FIELD(arg0, s32 *, 0x34) = buffer4;
     if (buffer4 == 0) return 0;
     memset((void *)buffer4, 0, size3);

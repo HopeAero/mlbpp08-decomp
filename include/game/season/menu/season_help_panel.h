@@ -15,6 +15,8 @@ s32 SeasonHelpPanel_GetSelectedMessage(void *);
 void SeasonHelpPanel_KeepPlace(void *);
 void SeasonHelpPanel_RestorePlace(void *);
 void *SeasonHelpPanel_GetList(void *);
+void *HelpText_GetTitle(void *, s32);
+void *HelpText_GetBody(void *, s32);
 
 #ifdef __cplusplus
 }

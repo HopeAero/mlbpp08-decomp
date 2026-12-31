@@ -26,6 +26,8 @@
 #include "game/ui/panel.h"
 #include "engine/2d/picture_group.h"
 #include "game/menu/fielder_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/ui/stretch_frame.h"
 
 extern u8 *gGameState;
 
@@ -212,7 +214,6 @@ void *MatchPitchersMenu_Destroy(void *arg0, s32 arg1) {
 extern "C" void *Match_GetRules(void);
 extern "C" void *fn_1_1B450(void *);
 extern "C" void LineupMenuFlags_SetHeader(void *, s32);
-extern "C" void fn_1_10C98(void *, s32);
 /* Configures shared lineup header, pitcher cards, and player sheet on the pitchers overview screen. */
 extern "C" void MatchPitchersMenu_Init(Unk257F30 *arg0) {
     struct Flags { u32 a : 25; u32 b : 1; u32 c : 6; };
@@ -251,7 +252,6 @@ extern "C" void MatchPitchersMenu_Release(u8 *self) {
 }
 #pragma cplusplus reset
 
-void Screen_SetState(void *, s32);
 s32 Match_GetGameMode(void);
 /* the files the screen needs */
 const s32 s_files_2581B0[12] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6B0, 0x7C5, 0x134, 0x689, 0x29F, 0x7BF, 0x219, 0 };
@@ -533,7 +533,6 @@ struct Pitcher_25ACA0;
 extern "C" void PitcherStatsPanel_Fill(struct Panel_25ACA0 *, const struct Pitcher_25ACA0 *);
 extern "C" u8 MatchPitchersMenu_GetFocusedRow(void *);
 extern "C" s32 MatchPitchersMenu_CanLeave(void);
-extern "C" void MenuScreen_Refresh(void *);
 extern "C" s32 SuccessMatch_GetOccasion(void);
 extern "C" s32 Input_IsDataPressed(void *);
 extern "C" void MatchPitchersMenu_MoveUp(Unk2593B8 *);
@@ -782,7 +781,7 @@ extern "C" {
 void Math_CopyVec4_F118(void *, void *);
 void CursorFrame_SetSize(void *, f32, f32);
 void CursorFrame_SetSizeKind(void *, s32);
-void *PlayerRow_GetPlate(void *);
+s32 PlayerRow_GetPlate(void *);
 void MatchPitchersMenu_UpdateCards(void *);
 void MatchPitchersMenu_UpdateStatsPanel(Unk2593B8 *);
 }
@@ -804,15 +803,15 @@ extern "C" void MatchPitchersMenu_DrawCursor(void *arg0) {
         Side_258E44 *side = &self->sides[MatchPitchersMenu_GetActiveSide(self)];
         if (side->area == 0) {
             Point_258E44 p;
-            Pane_GetWorldPos((f32 *)&p, PlayerRow_GetPlate(side->starter));
+            Pane_GetWorldPos((f32 *)&p, (void *)PlayerRow_GetPlate(side->starter));
             Math_CopyVec4_F118(&place, &p);
         } else if (side->area == 1) {
             Point_258E44 p;
-            Pane_GetWorldPos((f32 *)&p, PlayerRow_GetPlate(side->closers[self->closer]));
+            Pane_GetWorldPos((f32 *)&p, (void *)PlayerRow_GetPlate(side->closers[self->closer]));
             Math_CopyVec4_F118(&place, &p);
         } else {
             Point_258E44 p;
-            Pane_GetWorldPos((f32 *)&p, PlayerRow_GetPlate(side->list.get(self->row + side->top)));
+            Pane_GetWorldPos((f32 *)&p, (void *)PlayerRow_GetPlate(side->list.get(self->row + side->top)));
             Math_CopyVec4_F118(&place, &p);
         }
         CursorFrame_SetSizeKind(self->cursor, 4);
@@ -988,15 +987,6 @@ extern "C" void Screen_Suspend(void *);
 extern "C" void Screen_UpdateLeave(void *);
 extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_WaitFiles(void *);
-extern "C" void *fn_1_10CA0(void *);
-extern "C" s32 fn_1_14320(void *);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
 extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateHelpOverlay(void *);
 extern "C" void ScreenBase_UpdateExtraState(void);
@@ -1013,8 +1003,6 @@ u32 L259414_icon4[2] = { 0, 0x400001D8 };
 extern "C" void MatchPitchersMenu_BuildTeamHeaders(void *);
 extern "C" void MatchPitchersMenu_BuildStatsPanel(void *);
 extern "C" void MatchPitchersMenu_BuildSideLists(void *);
-extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" Unk2593B8Sub *CursorFrame_New(void *, s32);
 extern "C" void Math_ClearVec4(f32 *);
 #pragma dont_inline on
 /* Builds all panels, team banners, pitching stats box, dual pitcher lists, and cursor for the pitchers overview. */
@@ -1031,7 +1019,7 @@ extern "C" void MatchPitchersMenu_BuildParts(Unk2593B8 *arg0) {
     MatchPitchersMenu_BuildTeamHeaders(arg0);
     MatchPitchersMenu_BuildStatsPanel(arg0);
     MatchPitchersMenu_BuildSideLists(arg0);
-    *(Unk2593B8Sub **)((u8 *)arg0 + 0x35C0) = CursorFrame_New(Screen_GetLayer(arg0, 0xC), 6);
+    *(Unk2593B8Sub **)((u8 *)arg0 + 0x35C0) = (Unk2593B8Sub *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xC), 6);
     Pane_SetRoot(*(Unk2593B8Sub **)((u8 *)arg0 + 0x35C0), 0);
     (*(Unk2593B8Sub **)((u8 *)arg0 + 0x35C0))->unk10(0);
     Math_ClearVec4(v);
@@ -1100,7 +1088,7 @@ extern "C" void MatchPitchersMenu_BuildTopButtons(void *arg0) {
     }
     for (i = 0; i < 5; i++) {
         void *picture;
-        Screen_AttachNode(&self->icons[i], Screen_GetLayer(self, 12));
+        Screen_AttachNode(&self->icons[i], (void *)Screen_GetLayer(self, 12));
         Pane_SetRoot(&self->icons[i], 0);
         picture = PauseLineup_GetButtonPicture(pictures[i]);
         if (picture != 0) {
@@ -1109,7 +1097,7 @@ extern "C" void MatchPitchersMenu_BuildTopButtons(void *arg0) {
         } else {
             self->icons[i].show(0);
         }
-        Screen_AttachNode(&self->iconsOff[i], Screen_GetLayer(self, 12));
+        Screen_AttachNode(&self->iconsOff[i], (void *)Screen_GetLayer(self, 12));
         Pane_SetRoot(&self->iconsOff[i], 0);
         Picture_SetData(&self->iconsOff[i], PauseLineup_GetButtonPicture(10));
         Pane_SetPosXY(&self->iconsOff[i], places[i].x, places[i].y);
@@ -1133,7 +1121,6 @@ extern "C" void MatchPitchersMenu_BuildTopButtons(void *arg0) {
 extern "C" {
 void *TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
 s32 Match_GetControlMode(void);
-void Screen_AddLoadedPictureAt(void *, void *, s32, f32, f32);
 void Vec_AddSelf(void *, void *);
 }
 /* the emblem and the name of the two teams */
@@ -1147,7 +1134,7 @@ extern "C" void MatchPitchersMenu_BuildTeamHeaders(void *arg0) {
     } else {
         Layout_LoadPoint((f32 *)&away, 0x7C5, L259414_logo1B);
     }
-    self->logos[1] = TeamCell_CreateForMatch(Screen_GetLayer(self, 12), *(u8 *)Match_GetSide(1), 1, 2, away.x, away.y);
+    self->logos[1] = TeamCell_CreateForMatch((void *)Screen_GetLayer(self, 12), *(u8 *)Match_GetSide(1), 1, 2, away.x, away.y);
     name = ControlTag_PickOwner(Match_GetGameMode(), Match_GetControlMode(), 1);
     if (!((ScreenFlags_259548 *)Match_GetRules())->wide) {
         Layout_LoadPoint((f32 *)&away, 0x7C5, lbl_1_data_64F54);
@@ -1167,7 +1154,7 @@ extern "C" void MatchPitchersMenu_BuildTeamHeaders(void *arg0) {
     } else {
         Layout_LoadPoint((f32 *)&home, 0x7C5, L259414_logo0);
     }
-    self->logos[0] = TeamCell_CreateForMatch(Screen_GetLayer(self, 12), *(u8 *)Match_GetSide(0), 0, 2, home.x, home.y);
+    self->logos[0] = TeamCell_CreateForMatch((void *)Screen_GetLayer(self, 12), *(u8 *)Match_GetSide(0), 0, 2, home.x, home.y);
     name = ControlTag_PickOwner(Match_GetGameMode(), Match_GetControlMode(), 0);
     if (!((ScreenFlags_259548 *)Match_GetRules())->wide) {
         Layout_LoadPoint((f32 *)&origin, 0x69B, 0x40019660);
@@ -1190,7 +1177,7 @@ void NumberText_SetAlign(void *, s32);
 extern "C" void MatchPitchersMenu_BuildStatsPanel(void *arg0) {
     s32 i;
     Screen_258E44 *self = (Screen_258E44 *)arg0;
-    Screen_AttachNode(&self->panel, Screen_GetLayer(self, 1));
+    Screen_AttachNode(&self->panel, (void *)Screen_GetLayer(self, 1));
     Pane_SetRoot(&self->panel, 0);
     Point_258E44 place;
     Math_ClearVec4((f32 *)&place);
@@ -1199,7 +1186,7 @@ extern "C" void MatchPitchersMenu_BuildStatsPanel(void *arg0) {
     Pane_SetRoot(self->panelBack, 0);
     self->panelBack->setSize(170.0f, 140.0f);
     Pane_SetPosXY(self->panelBack, place.x, place.y);
-    Screen_AttachNode(&self->panelText, Screen_GetLayer(self, 13));
+    Screen_AttachNode(&self->panelText, (void *)Screen_GetLayer(self, 13));
     Pane_SetRoot(&self->panelText, 0);
     self->panelText.show(0);
     s32 numberIds[10] = {
@@ -1237,7 +1224,6 @@ void Pane_SetRect(void *, void *);
 void *PlayerRow_New(void *, void *, s32, s32);
 s16 PlayerPlate_GetHeight(void);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void *fn_1_10D1C(void *);
 }
 /* the list of pitchers of each side, with its scroll bar */
 extern "C" void MatchPitchersMenu_BuildSideLists(void *arg0) {
@@ -1255,8 +1241,8 @@ extern "C" void MatchPitchersMenu_BuildSideLists(void *arg0) {
     s32 rowCount;
     void *row;
     Screen_258E44 *self = (Screen_258E44 *)arg0;
-    Screen_AttachNode(&self->sides[0].clip, Screen_GetLayer(self, 3));
-    Screen_AttachNode(&self->sides[1].clip, Screen_GetLayer(self, 2));
+    Screen_AttachNode(&self->sides[0].clip, (void *)Screen_GetLayer(self, 3));
+    Screen_AttachNode(&self->sides[1].clip, (void *)Screen_GetLayer(self, 2));
     for (i = 0; i < 2; i++) {
         Point_258E44 place;
         Math_ClearVec4((f32 *)&place);
@@ -1339,10 +1325,10 @@ u8 Match_GetRelieverRow(u8 *, u8);
 u8 Match_GetRowMark(u8 *, u16);
 void MatchPitchersMenu_CollectSideRelievers(u8 *, s32);
 void MatchPitchersMenu_FillRow(void *, s32, Unk2593B8Sub *, u8, s32);
-void *PlayerRow_GetPlate(void *);
+s32 PlayerRow_GetPlate(void *);
 Unk2593B8Sub *PlayerRow_GetFormIcon(void *);
 Unk2593B8Sub *PlayerRow_GetRoleIcon(void *);
-u8 *Match_GetRowPlayer(void *, u8);
+void *Match_GetRowPlayer(void *, u8);
 }
 /* fills the lists of the two sides with the pitchers of their teams */
 extern "C" void MatchPitchersMenu_FillLists(void *arg0) {
@@ -1357,9 +1343,9 @@ extern "C" void MatchPitchersMenu_FillLists(void *arg0) {
             noName[0] = lbl_1_rodata_14CF4;
             for (j = 0; j < 2; j++) {
                 side->closerIds[j] = 0xFF;
-                PlayerPlate_SetName(PlayerRow_GetPlate(side->closers[j]), noName);
-                PlayerPlate_SetBack(PlayerRow_GetPlate(side->closers[j]), 15);
-                PlayerPlate_SetForm(PlayerRow_GetPlate(side->closers[j]), 6);
+                PlayerPlate_SetName((void *)PlayerRow_GetPlate(side->closers[j]), noName);
+                PlayerPlate_SetBack((void *)PlayerRow_GetPlate(side->closers[j]), 15);
+                PlayerPlate_SetForm((void *)PlayerRow_GetPlate(side->closers[j]), 6);
                 PlayerRow_GetRoleIcon(side->closers[j])->unk10(0);
                 PlayerRow_GetFormIcon(side->closers[j])->unk10(0);
             }
@@ -1394,9 +1380,9 @@ extern "C" void MatchPitchersMenu_FillLists(void *arg0) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void *Match_MakeRowDisplayPlayer(void *, u8);
-extern "C" u8 *Match_GetRowPlayer(void *, u8);
+extern "C" void *Match_GetRowPlayer(void *, u8);
 extern "C" u8 Match_GetRowForm(void *, u8);
-extern "C" void *PlayerRow_GetPlate(void *);
+extern "C" s32 PlayerRow_GetPlate(void *);
 extern "C" Unk2593B8Sub *PlayerRow_GetFormIcon(void *);
 extern "C" Unk2593B8Sub *PlayerRow_GetRoleIcon(void *);
 extern "C" void PlayerRow_SetRolePicture(void *, void *);
@@ -1405,7 +1391,7 @@ extern "C" void PlayerPlate_SetMarkVisible(void *, s32);
 extern "C" void MatchPitchersMenu_FillRow(void *arg0, s32 arg1, Unk2593B8Sub *arg2, u8 arg3, s32 arg4) {
     void *p = Match_GetSide(arg1);
     void *b = Match_MakeRowDisplayPlayer(p, arg3);
-    u8 *entry = Match_GetRowPlayer(p, arg3);
+    u8 *entry = (u8 *)Match_GetRowPlayer(p, arg3);
     s32 c = Match_GetRowForm(p, arg3);
     arg2->unk10(1);
     ((Unk25DB90Sub *)PlayerRow_GetPlate(arg2))->vf44(b);
@@ -1414,7 +1400,7 @@ extern "C" void MatchPitchersMenu_FillRow(void *arg0, s32 arg1, Unk2593B8Sub *ar
     PlayerRow_SetRolePicture(arg2, GradeIcon_GetPicture(GradeIcon_GetPlayerPicture(*(void **)(entry + 0xC), 11)));
     PlayerRow_GetRoleIcon(arg2)->unk10(1);
     if (arg4 != 0) {
-        PlayerPlate_SetMarkVisible(PlayerRow_GetPlate(arg2), 1);
+        PlayerPlate_SetMarkVisible((void *)PlayerRow_GetPlate(arg2), 1);
     }
 }
 #pragma use_lmw_stmw reset
@@ -1425,7 +1411,7 @@ extern "C" void MatchPitchersMenu_FillRow(void *arg0, s32 arg1, Unk2593B8Sub *ar
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 u8 *Match_GetSide(s32);
-u8 *Match_GetLineupGroups(s32);
+s8 *Match_GetLineupGroups(s32);
 u8 Match_FindPitcherRow(s32);
 u8 Match_GetStarterCount(s32);
 u8 Match_GetRelieverRow(u8 *, u8);
@@ -1451,7 +1437,7 @@ void MatchPitchersMenu_CollectSideRelievers(u8 *self, s32 idx) {
     s32 last;
     e = &((S25A5EC *)self)->el[idx];
     p = Match_GetSide(idx);
-    t = Match_GetLineupGroups(idx);
+    t = (u8 *)Match_GetLineupGroups(idx);
     fav = Match_FindPitcherRow(idx);
     first = Match_GetStarterCount(idx);
     n = 0;
@@ -1713,8 +1699,8 @@ extern "C" void PitcherStatsPanel_Fill(Panel_25ACA0 *self, const Pitcher_25ACA0 
 
 /* Sets one numeric stat value in the pitching statistics panel. */
 void PitcherStatsPanel_SetValue(u8* arg0, s32 arg1, s32 arg2) {
-    extern void NumberText_SetValue(s32, s32, s32, s32);
-    NumberText_SetValue(*(s32*)(arg0 + arg1 * 4 + 0x2D0), arg2, 1, 0);
+    extern void NumberText_SetValue(void *, s32, s32, s32);
+    NumberText_SetValue((void *)(*(s32*)(arg0 + arg1 * 4 + 0x2D0)), arg2, 1, 0);
 }
 
 const f32 lbl_1_rodata_206F8[6] = { 14.0f, 171.0f, 488.0f, 395.0f, 260.0f, 400.0f };

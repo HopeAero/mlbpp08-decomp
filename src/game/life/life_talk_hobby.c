@@ -14,6 +14,9 @@
 #include "game/life/life_talk_match.h"
 #include "game/life/life_talk_stage.h"
 #include "game/season/season_dates.h"
+#include "game/life/life_choice_list.h"
+#include "game/life/life_school_panel.h"
+#include "game/season/roster_plan.h"
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 const u16 lbl_1_rodata_2BB28[] = { 79, 0xFFFF };
 const u16 lbl_1_rodata_2BB2C[] = { 416, 450, 0xFFFF };
@@ -59,10 +62,8 @@ static inline void *Obj46CD30_vf14(void *p) {
 #pragma cplusplus reset
 #pragma pack(push, 1)
 #pragma pack(pop)
-extern s32 LifeText_GetName(s32, s32);
 
 
-extern s32 LifeChoiceList_GetChoice(s32);
 extern void LifeTalk_SeeMovieAlone(void);
 extern void LifeTalk_PlayChessAlone(void);
 extern s32 Life_GetSkillLevel(s32);
@@ -134,11 +135,10 @@ s32 Season_GetMonth(void *);
 
 s32 Season_GetToday(void);
 void *Schedule_FindTeamGame();
-s32 Schedule_HasTeamGame(s32, void *);
+s32 Schedule_HasTeamGame(void *, s32);
 
 void *PlayerTable_GetById(u16);
 s32 Life_GetPlayerId(void);
-s32 Player_GetAbsence(u16);
 s32 Season_IsInPeriod(void *, s32, s32);
 void Life_AddMoney(s32);
 
@@ -157,7 +157,7 @@ s32 LifeContact_GetKind(void *);
 u32 *LifePerson_GetBirthDate(u16);
 u32 fn_1_107A00(s32, s32, s32);
 u32 LifeContact_GetId(void *);
-s32 Player_GetTeam(u16);
+void *Player_GetTeam(void *);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 #pragma cplusplus on
@@ -191,14 +191,13 @@ s32 Player_GetTeam(u16);
 
 extern s32 Life_CountCars(void);
 extern u8 *Life_GetCar(s32);
-extern u8 LifeCar_GetTripCost(s32);
 extern s32 Schedule_IsNightGame(void *);
 extern void Life_SetMatchGuest(s32);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 extern s32 Roster_GetTeamSize(void);
 extern s32 Season_IsPeriodStart(void *, s32, s32);
-extern u16 *Life_GetEquippedItem(u8);
+extern void *Life_GetEquippedItem(s32);
 extern s32 Life_CountHomeItems(void);
 extern u16 *Life_GetHomeItem(s32);
 extern s32 Life_GetAgent(void);
@@ -261,7 +260,7 @@ u16 *LifeHobby_FindBestItem(s32 kind) {
     {
         u32 i;
         for (i = 5; i <= 8; i++) {
-                u16 *item = Life_GetEquippedItem(i);
+                u16 *item = (u16 *)Life_GetEquippedItem((u8)i);
                 if (item) {
                     u16 id = *item;
                     if (first <= id && id <= last) {
@@ -300,7 +299,7 @@ void LifeTalk_GoOut(void) {
 
     Life_GetPlayerTeam();
     player = Life_GetPlayerId();
-    kind = LifeChoiceList_GetChoice(0);
+    kind = (s32)LifeChoiceList_GetChoice(0);
     entry = LifePhoneMenu_GetCalled();
     if (entry) {
         if (LifeContact_GetKind(entry) == 1) {
@@ -330,13 +329,13 @@ void LifeTalk_GoOut(void) {
                     guest = 0;
                     LifeTalk_QueueGirlTalk(0xE7, 0);
                     { s32 id = LifeContact_GetId(entry); fn_1_4649B0(0, id); }
-                    LifeTalk_SetText(0, LifeText_GetName(9, kind - 1));
+                    LifeTalk_SetText(0, (s32)LifeText_GetName(9, kind - 1));
                     item = LifeHobby_FindBestItem(1);
                     before = (u8)Life_GetSkillLevel(0);
                     if (LifeHobby_GetGolfOptions() & 2) result = LifeHobby_PlayGolfTogether(item, 2);
                     else result = LifeHobby_PlayGolfTogether(item, 1);
                     after = (u8)Life_GetSkillLevel(0);
-                    team = Player_GetTeam((u16)LifeContact_GetId(entry));
+                    team = (s32)Player_GetTeam((void *)((u16)LifeContact_GetId(entry)));
                     count = ((s32 (*)(s32, s32))Roster_GetTeamSize)(team, 44);
                     if (count > 0 && Random_GetRange(0, 10) <= 3) {
                         guest = fn_1_107A00(team, Random_GetRange(0, count), 44);
@@ -403,7 +402,7 @@ void LifeTalk_GoOut(void) {
                     if (result[1]) LifeTalk_QueueGirlTalk(0x8, 0);
                     if (after > before) {
                         LifeTalk_QueueGirlTalk(0x57, 0);
-                        LifeTalk_SetText(0, LifeText_GetName(10, 0));
+                        LifeTalk_SetText(0, (s32)LifeText_GetName(10, 0));
                     }
                     LifeTalk_QueueStory(0xCD, 0);
                     LifeTalk_QueueStory(0xD8, 0);
@@ -432,7 +431,7 @@ void LifeTalk_GoOut(void) {
                     u8 *result;
                     LifeTalk_QueueGirlTalk(0xE8, 0);
                     { s32 id = LifeContact_GetId(entry); fn_1_4649B0(0, id); }
-                    LifeTalk_SetText(0, LifeText_GetName(9, kind - 1));
+                    LifeTalk_SetText(0, (s32)LifeText_GetName(9, kind - 1));
                     item = LifeHobby_FindBestItem(7);
                     before = (u8)Life_GetSkillLevel(4);
                     result = LifeHobby_PlayDartsTogether(item, 1);
@@ -467,7 +466,7 @@ void LifeTalk_GoOut(void) {
                     if (result[1]) LifeTalk_QueueGirlTalk(0x39, 0);
                     if (after > before) {
                         LifeTalk_QueueGirlTalk(0x57, 0);
-                        LifeTalk_SetText(0, LifeText_GetName(10, 4));
+                        LifeTalk_SetText(0, (s32)LifeText_GetName(10, 4));
                     }
                     LifeTalk_QueueStory(0xCD, 0);
                     LifeTalk_QueueStory(0xD8, 0);
@@ -480,7 +479,7 @@ void LifeTalk_GoOut(void) {
                     s32 result;
                     LifeTalk_QueueGirlTalk(0xE4, 0);
                     { s32 id = LifeContact_GetId(entry); fn_1_4649B0(0, id); }
-                    LifeTalk_SetText(0, LifeText_GetName(9, kind - 1));
+                    LifeTalk_SetText(0, (s32)LifeText_GetName(9, kind - 1));
                     before = (u8)Life_GetSkillLevel(5);
                     result = LifeHobby_PlayChess(1);
                     after = (u8)Life_GetSkillLevel(5);
@@ -497,13 +496,13 @@ void LifeTalk_GoOut(void) {
                     }
                     if (after > before) {
                         LifeTalk_QueueGirlTalk(0x57, 0);
-                        LifeTalk_SetText(0, LifeText_GetName(10, 5));
+                        LifeTalk_SetText(0, (s32)LifeText_GetName(10, 5));
                     }
                     LifeTalk_QueueStory(0xCD, 0);
                 } else {
                     LifeTalk_QueueGirlTalk(0xE4, 0);
                     { s32 id = LifeContact_GetId(entry); fn_1_4649B0(0, id); }
-                    LifeTalk_SetText(0, LifeText_GetName(9, kind - 1));
+                    LifeTalk_SetText(0, (s32)LifeText_GetName(9, kind - 1));
                     if (kind == 9) {
                         u8 *item = 0;
                         if (Life_CountCars() > 0) item = Life_GetCar(0);
@@ -528,10 +527,10 @@ void LifeTalk_GoOut(void) {
                         else if (result == 3) LifeTalk_QueueGirlTalk(0x14, 0);
                         else if (result == 4) LifeTalk_QueueGirlTalk(0x15, 0);
                         else if (result == 5) LifeTalk_QueueGirlTalk(0x16, 0);
-                        LifeTalk_SetText(0, LifeText_GetName(6, itemId));
+                        LifeTalk_SetText(0, (s32)LifeText_GetName(6, itemId));
                         if (after > before) {
                             LifeTalk_QueueGirlTalk(0x57, 0);
-                            LifeTalk_SetText(0, LifeText_GetName(10, 1));
+                            LifeTalk_SetText(0, (s32)LifeText_GetName(10, 1));
                         }
                         LifeTalk_QueueStory(0xD8, 0);
                         LifeTalk_SetText(0, LifeText_FormatDollars(800));
@@ -544,7 +543,7 @@ void LifeTalk_GoOut(void) {
                         LifeHobby_WatchMovie(choice, 1);
                         if ((u32)(u8)Life_GetSkillLevel(2) > before) {
                             LifeTalk_QueueGirlTalk(0x57, 0);
-                            LifeTalk_SetText(0, LifeText_GetName(10, 2));
+                            LifeTalk_SetText(0, (s32)LifeText_GetName(10, 2));
                         }
                         LifeTalk_QueueStory(0xD8, 0);
                         LifeTalk_SetText(0, LifeText_FormatDollars(200));
@@ -557,7 +556,7 @@ void LifeTalk_GoOut(void) {
                         LifeHobby_PlayVideoGame(item, 1);
                         if ((u32)(u8)Life_GetSkillLevel(3) > before) {
                             LifeTalk_QueueGirlTalk(0x57, 0);
-                            LifeTalk_SetText(0, LifeText_GetName(10, 3));
+                            LifeTalk_SetText(0, (s32)LifeText_GetName(10, 3));
                         }
                         LifeTalk_QueueStory(0xCD, 0);
                     }
@@ -586,7 +585,7 @@ void LifeTalk_GoOut(void) {
             u16 slot = team - 1;
             s32 date = Season_GetToday();
             s32 today = Life_GetPlayerTeam();
-            s32 hasCard = Schedule_HasTeamGame(date, (void *)today);
+            s32 hasCard = Schedule_HasTeamGame((void *)date, (s32)today);
             void *card = Schedule_FindTeamGame(date, today);
             s32 opening[10] = { 0, 12, 4, 76, 8, 2, 36, 10, 6, 30 };
             s32 closing[10] = { 0, 13, 5, 77, 9, 3, 37, 11, 7, 31 };
@@ -611,8 +610,8 @@ void LifeTalk_GoOut(void) {
                     u8 after;
                     u8 *result;
                     LifeTalk_QueueGirlTalk(0xE5, 0);
-                    LifeTalk_SetText(0, LifeText_GetName(3, slot));
-                    LifeTalk_SetText(1, LifeText_GetName(9, kind - 1));
+                    LifeTalk_SetText(0, (s32)LifeText_GetName(3, slot));
+                    LifeTalk_SetText(1, (s32)LifeText_GetName(9, kind - 1));
                     item = LifeHobby_FindBestItem(1);
                     before = (u8)Life_GetSkillLevel(0);
                     if (LifeHobby_GetGolfOptions() & 2) result = LifeHobby_PlayGolfTogether(item, 2);
@@ -621,7 +620,7 @@ void LifeTalk_GoOut(void) {
                     if (result[1]) LifeTalk_QueueGirlTalk(0x8, 0);
                     if (after > before) {
                         LifeTalk_QueueGirlTalk(0x57, 0);
-                        LifeTalk_SetText(0, LifeText_GetName(10, 0));
+                        LifeTalk_SetText(0, (s32)LifeText_GetName(10, 0));
                     }
                     LifeTalk_QueueStory(0xD8, 0);
                     LifeTalk_SetText(0, LifeText_FormatDollars(800));
@@ -633,8 +632,8 @@ void LifeTalk_GoOut(void) {
                     u8 after;
                     u8 *result;
                     LifeTalk_QueueGirlTalk(0xE5, 0);
-                    LifeTalk_SetText(0, LifeText_GetName(3, slot));
-                    LifeTalk_SetText(1, LifeText_GetName(9, kind - 1));
+                    LifeTalk_SetText(0, (s32)LifeText_GetName(3, slot));
+                    LifeTalk_SetText(1, (s32)LifeText_GetName(9, kind - 1));
                     item = LifeHobby_FindBestItem(7);
                     before = (u8)Life_GetSkillLevel(4);
                     result = LifeHobby_PlayDartsTogether(item, 1);
@@ -642,7 +641,7 @@ void LifeTalk_GoOut(void) {
                     if (result[1]) LifeTalk_QueueGirlTalk(0x39, 0);
                     if (after > before) {
                         LifeTalk_QueueGirlTalk(0x57, 0);
-                        LifeTalk_SetText(0, LifeText_GetName(10, 4));
+                        LifeTalk_SetText(0, (s32)LifeText_GetName(10, 4));
                     }
                     LifeTalk_QueueStory(0xD8, 0);
                     LifeTalk_SetText(0, LifeText_FormatDollars(300));
@@ -651,19 +650,19 @@ void LifeTalk_GoOut(void) {
                 } else if (kind == 8) {
                     u8 before;
                     LifeTalk_QueueGirlTalk(0xE5, 0);
-                    LifeTalk_SetText(0, LifeText_GetName(3, slot));
-                    LifeTalk_SetText(1, LifeText_GetName(9, kind - 1));
+                    LifeTalk_SetText(0, (s32)LifeText_GetName(3, slot));
+                    LifeTalk_SetText(1, (s32)LifeText_GetName(9, kind - 1));
                     before = (u8)Life_GetSkillLevel(5);
                     LifeHobby_PlayChess(1);
                     if ((u32)(u8)Life_GetSkillLevel(5) > before) {
                         LifeTalk_QueueGirlTalk(0x57, 0);
-                        LifeTalk_SetText(0, LifeText_GetName(10, 5));
+                        LifeTalk_SetText(0, (s32)LifeText_GetName(10, 5));
                     }
                 } else {
                     u8 before;
                     LifeTalk_QueueGirlTalk(0xE5, 0);
-                    LifeTalk_SetText(0, LifeText_GetName(3, slot));
-                    LifeTalk_SetText(1, LifeText_GetName(9, kind - 1));
+                    LifeTalk_SetText(0, (s32)LifeText_GetName(3, slot));
+                    LifeTalk_SetText(1, (s32)LifeText_GetName(9, kind - 1));
                     if (kind == 9) {
                         u8 *item = 0;
                         if (Life_CountCars() > 0) item = Life_GetCar(0);
@@ -677,7 +676,7 @@ void LifeTalk_GoOut(void) {
                         LifeHobby_GoFishing(item, 1);
                         if ((u32)(u8)Life_GetSkillLevel(1) > before) {
                             LifeTalk_QueueGirlTalk(0x57, 0);
-                            LifeTalk_SetText(0, LifeText_GetName(10, 1));
+                            LifeTalk_SetText(0, (s32)LifeText_GetName(10, 1));
                         }
                         LifeTalk_QueueStory(0xD8, 0);
                         LifeTalk_SetText(0, LifeText_FormatDollars(800));
@@ -689,7 +688,7 @@ void LifeTalk_GoOut(void) {
                         LifeHobby_WatchMovie(choice, 1);
                         if ((u32)(u8)Life_GetSkillLevel(2) > before) {
                             LifeTalk_QueueGirlTalk(0x57, 0);
-                            LifeTalk_SetText(0, LifeText_GetName(10, 2));
+                            LifeTalk_SetText(0, (s32)LifeText_GetName(10, 2));
                         }
                         LifeTalk_QueueStory(0xD8, 0);
                         LifeTalk_SetNumber(0, 200);
@@ -701,13 +700,13 @@ void LifeTalk_GoOut(void) {
                         LifeHobby_PlayVideoGame(item, 1);
                         if ((u32)(u8)Life_GetSkillLevel(3) > before) {
                             LifeTalk_QueueGirlTalk(0x57, 0);
-                            LifeTalk_SetText(0, LifeText_GetName(10, 3));
+                            LifeTalk_SetText(0, (s32)LifeText_GetName(10, 3));
                         }
                     }
                 }
                 LifeTalk_QueueStory(0xCD, 0);
                 LifeTalk_QueueGirlTalk(0xDD, 0);
-                LifeTalk_SetText(0, LifeText_GetName(3, slot));
+                LifeTalk_SetText(0, (s32)LifeText_GetName(3, slot));
                 LifeContact_AddTrust(entry, 5);
                 LifeTalk_QueueLine(closing[kind], 0);
             } else {
@@ -732,8 +731,8 @@ void LifeTalk_GoOut(void) {
                     if (useKind) {
                         LifeTalk_QueueLine(opening[kind], 0);
                         LifeTalk_QueueGirlTalk(0xE5, 0);
-                        LifeTalk_SetText(0, LifeText_GetName(2, club));
-                        LifeTalk_SetText(1, LifeText_GetName(9, kind - 1));
+                        LifeTalk_SetText(0, (s32)LifeText_GetName(2, club));
+                        LifeTalk_SetText(1, (s32)LifeText_GetName(9, kind - 1));
                         if (kind == 1) {
                             u16 *item = LifeHobby_FindBestItem(1);
                             u32 before = (u8)Life_GetSkillLevel(0);
@@ -742,14 +741,14 @@ void LifeTalk_GoOut(void) {
                             result = LifeHobby_PlayGolf(item, 1);
                             if (result == 0) {
                                 LifeTalk_QueueGirlTalk(0x8, 0);
-                                LifeTalk_SetText(0, LifeText_GetName(6, *item));
+                                LifeTalk_SetText(0, (s32)LifeText_GetName(6, *item));
                                 LifeTalk_SetOutcome(2);
                             } else if (result == 1 || result == 2) LifeTalk_SetOutcome(2);
                             else if (result == 3 || result == 4) LifeTalk_SetOutcome(1);
                             else if (result == 5) LifeTalk_SetOutcome(0);
                             if ((u32)(u8)Life_GetSkillLevel(0) > before) {
                                 LifeTalk_QueueGirlTalk(0x57, 0);
-                                LifeTalk_SetText(0, LifeText_GetName(10, 0));
+                                LifeTalk_SetText(0, (s32)LifeText_GetName(10, 0));
                             }
                             LifeTalk_QueueStory(0xD8, 0);
                             LifeTalk_SetNumber(0, 800);
@@ -768,13 +767,13 @@ void LifeTalk_GoOut(void) {
                             after = (u8)Life_GetSkillLevel(4);
                             if (result[1]) {
                                 LifeTalk_QueueGirlTalk(0x39, 0);
-                                LifeTalk_SetText(0, LifeText_GetName(6, itemId));
+                                LifeTalk_SetText(0, (s32)LifeText_GetName(6, itemId));
                             }
                             if (result[0]) LifeTalk_SetOutcome(0);
                             else LifeTalk_SetOutcome(1);
                             if (after > before) {
                                 LifeTalk_QueueGirlTalk(0x57, 0);
-                                LifeTalk_SetText(0, LifeText_GetName(10, 4));
+                                LifeTalk_SetText(0, (s32)LifeText_GetName(10, 4));
                             }
                             LifeTalk_QueueStory(0xD8, 0);
                             LifeTalk_SetNumber(0, 300);
@@ -788,7 +787,7 @@ void LifeTalk_GoOut(void) {
                             else LifeTalk_SetOutcome(1);
                             if (after > before) {
                                 LifeTalk_QueueGirlTalk(0x57, 0);
-                                LifeTalk_SetText(0, LifeText_GetName(10, 5));
+                                LifeTalk_SetText(0, (s32)LifeText_GetName(10, 5));
                             }
                         } else if (kind == 9) {
                             u8 *item = 0;
@@ -806,10 +805,10 @@ void LifeTalk_GoOut(void) {
                             u32 itemId = *item;
                             u32 before = (u8)Life_GetSkillLevel(1);
                             LifeTalk_QueueGirlTalk(gloveText[club], 0);
-                            LifeTalk_SetText(0, LifeText_GetName(6, itemId));
+                            LifeTalk_SetText(0, (s32)LifeText_GetName(6, itemId));
                             if ((u32)(u8)Life_GetSkillLevel(1) > before) {
                                 LifeTalk_QueueGirlTalk(0x57, 0);
-                                LifeTalk_SetText(0, LifeText_GetName(10, 1));
+                                LifeTalk_SetText(0, (s32)LifeText_GetName(10, 1));
                             }
                             LifeTalk_QueueStory(0xD8, 0);
                             LifeTalk_SetNumber(0, 500);
@@ -825,7 +824,7 @@ void LifeTalk_GoOut(void) {
                             else if (result == 1) LifeTalk_SetOutcome(0);
                             if (after > before) {
                                 LifeTalk_QueueGirlTalk(0x57, 0);
-                                LifeTalk_SetText(0, LifeText_GetName(10, 2));
+                                LifeTalk_SetText(0, (s32)LifeText_GetName(10, 2));
                             }
                             LifeTalk_QueueStory(0xD8, 0);
                             LifeTalk_SetNumber(0, 200);
@@ -847,14 +846,14 @@ void LifeTalk_GoOut(void) {
                             }
                             if (after > before) {
                                 LifeTalk_QueueGirlTalk(0x57, 0);
-                                LifeTalk_SetText(0, LifeText_GetName(10, 3));
+                                LifeTalk_SetText(0, (s32)LifeText_GetName(10, 3));
                             }
                         }
                         LifeTalk_QueueStory(0xCD, 0);
                         LifeTalk_QueueGirlTalk(0x2DF, 0);
                         LifeTalk_QueueGirlTalk(wonText[club], 0);
                     } else {
-                        if (!LifeSeason_GetDayPart() && hasCard && Schedule_IsNightGame(card) == 1 && Life_IsPlayerInMajors() && Player_GetAbsence((u16)Life_GetPlayerId()) != 1) {
+                        if (!LifeSeason_GetDayPart() && hasCard && Schedule_IsNightGame(card) == 1 && Life_IsPlayerInMajors() && Player_GetAbsence((void *)((u16)Life_GetPlayerId())) != 1) {
                             if (Life_IsPitcher()) {
                                 if (Life_HasNextStart()) {
                                     if (!Life_GetDaysToStart(1)) {
@@ -920,7 +919,7 @@ void LifeTalk_GoOut(void) {
 
 /* Asks which article to use for a hobby alone, or plays chess or sees the movie. */
 void LifeTalk_StartHobbyAlone(void) {
-    switch (LifeChoiceList_GetChoice(0xB)) {
+    switch ((s32)LifeChoiceList_GetChoice(0xB)) {
     case 1:
         LifeTalk_QueueGirlTalk(0x86, 0);
         break;
@@ -953,7 +952,6 @@ void LifeTalk_StartHobbyAlone(void) {
 
 /* Practises golf alone and tells it. */
 void LifeTalk_PlayGolfAlone(void) {
-    extern void *LifeChoiceList_GetChosenItem(s32);
     u16 *p = LifeChoiceList_GetChosenItem(4);
     u16 id = *p;
     s32 a = Life_GetSkillLevel(0);
@@ -976,7 +974,7 @@ void LifeTalk_PlayGolfAlone(void) {
     } else if ((u32)(kind - 4) <= 1) {
         LifeTalk_QueueGirlTalk(7, 0);
     }
-    LifeTalk_SetText(0, LifeText_GetName(6, id));
+    LifeTalk_SetText(0, (s32)LifeText_GetName(6, id));
     if (b > a) {
         if (b == 1) {
             LifeTalk_QueueGirlTalk(0xb, 0);
@@ -994,7 +992,6 @@ void LifeTalk_PlayGolfAlone(void) {
 
 /* Plays darts alone and tells it. */
 void LifeTalk_PlayDartsAlone(void) {
-    extern void *LifeChoiceList_GetChosenItem(s32);
     extern s32 LifeHobby_PlayDarts(u16 *, s32);
     u16 *p = LifeChoiceList_GetChosenItem(5);
     u16 id = *p;
@@ -1008,7 +1005,7 @@ void LifeTalk_PlayDartsAlone(void) {
     } else if ((u32)(kind - 4) <= 1) {
         LifeTalk_QueueGirlTalk(0x3b, 0);
     }
-    LifeTalk_SetText(0, LifeText_GetName(6, id));
+    LifeTalk_SetText(0, (s32)LifeText_GetName(6, id));
     if (b > a) {
         if (b == 1) {
             LifeTalk_QueueGirlTalk(0x3e, 0);
@@ -1023,8 +1020,6 @@ void LifeTalk_PlayDartsAlone(void) {
     LifeTalk_SetText(0, LifeText_FormatDollars(0xc8));
     LifeTalk_QueueStory(0xcd, 0);
 }
-s32 LifeText_GetName(s32, s32);
-void *LifeChoiceList_GetChosenItem(s32);
 void Life_AddMoney(s32);
 s32 Life_GetSkillLevel(s32);
 /* Goes fishing alone and tells it. */
@@ -1055,7 +1050,7 @@ void LifeTalk_GoFishingAlone(void) {
     } else if (n == 5) {
         LifeTalk_QueueGirlTalk(0x16, 0);
     }
-    LifeTalk_SetText(0, LifeText_GetName(6, id));
+    LifeTalk_SetText(0, (s32)LifeText_GetName(6, id));
     if (b > a) {
         if (b == 1) {
             LifeTalk_QueueGirlTalk(0x19, 0);
@@ -1070,7 +1065,6 @@ void LifeTalk_GoFishingAlone(void) {
     LifeTalk_SetText(0, LifeText_FormatDollars(0x1F4));
     LifeTalk_QueueStory(0xCD, 0);
 }
-u8 LifeCar_GetTripCost(s32);
 s32 Season_IsInPeriod(void *, s32, s32);
 s32 Season_GetToday(void);
 void *Season_GetCalendar(void);
@@ -1111,7 +1105,6 @@ void LifeTalk_DriveAlone(void) {
 
 /* Listens to a CD and tells it. */
 void LifeTalk_ListenMusicAlone(void) {
-    extern void *LifeChoiceList_GetChosenItem(s32);
     extern s32 LifeHobby_ListenToMusic(u16 *, s32);
     u16 *p = LifeChoiceList_GetChosenItem(8);
     u16 id = *p;
@@ -1129,7 +1122,7 @@ void LifeTalk_ListenMusicAlone(void) {
     } else if (kind == 5) {
         LifeTalk_QueueGirlTalk(0x29, 0);
     }
-    LifeTalk_SetText(0, LifeText_GetName(6, id));
+    LifeTalk_SetText(0, (s32)LifeText_GetName(6, id));
     if (b > a) {
         LifeTalk_QueueGirlTalk(0x2b, 0);
     } else {
@@ -1139,7 +1132,6 @@ void LifeTalk_ListenMusicAlone(void) {
 
 /* Plays a video game and tells it. */
 void LifeTalk_PlayGameAlone(void) {
-    extern void *LifeChoiceList_GetChosenItem(s32);
     u16 *p = LifeChoiceList_GetChosenItem(9);
     s32 id = *p;
     s32 a = Life_GetSkillLevel(3);
@@ -1147,7 +1139,7 @@ void LifeTalk_PlayGameAlone(void) {
     s32 b = Life_GetSkillLevel(3);
     if ((u8)kind == 0) {
         LifeTalk_QueueGirlTalk(0x2f, 0);
-        LifeTalk_SetText(0, LifeText_GetName(6, id));
+        LifeTalk_SetText(0, (s32)LifeText_GetName(6, id));
     } else if ((u8)kind != 0 && (u8)kind < 0xf) {
         if (id == 0x3c || id == 0x3f) {
             LifeTalk_QueueGirlTalk(0x30, 0);
@@ -1156,10 +1148,10 @@ void LifeTalk_PlayGameAlone(void) {
         } else {
             LifeTalk_QueueGirlTalk(0x32, 0);
         }
-        LifeTalk_SetText(0, LifeText_GetName(6, id));
+        LifeTalk_SetText(0, (s32)LifeText_GetName(6, id));
     } else {
         LifeTalk_QueueGirlTalk(0x34, 0);
-        LifeTalk_SetText(0, LifeText_GetName(6, id));
+        LifeTalk_SetText(0, (s32)LifeText_GetName(6, id));
     }
     if (b > a) {
         LifeTalk_QueueGirlTalk(0x37, 0);
@@ -1171,7 +1163,6 @@ void LifeTalk_PlayGameAlone(void) {
 
 /* Reads a book and tells it. */
 void LifeTalk_ReadBookAlone(void) {
-    extern void *LifeChoiceList_GetChosenItem(s32);
     extern s32 LifeHobby_ReadBook(u16 *, s32);
     u16 *p = LifeChoiceList_GetChosenItem(10);
     s32 id = *p;
@@ -1203,7 +1194,7 @@ void LifeTalk_ReadBookAlone(void) {
             LifeTalk_QueueGirlTalk(0x1D, 0);
         }
     }
-    LifeTalk_SetText(0, LifeText_GetName(6, id));
+    LifeTalk_SetText(0, (s32)LifeText_GetName(6, id));
     if (b > a) {
         LifeTalk_QueueGirlTalk(0x23, 0);
     } else {
@@ -1234,7 +1225,7 @@ void LifeTalk_SeeMovieAlone(void) {
     s32 v = Random_GetRange(0, 0xd);
     LifeHobby_WatchMovie(v, 1);
     LifeTalk_QueueGirlTalk(0x2c, 0);
-    LifeTalk_SetText(0, LifeText_GetName(0x12, v));
+    LifeTalk_SetText(0, (s32)LifeText_GetName(0x12, v));
     LifeTalk_SetNumber(0, 0xc8);
     Life_AddMoney(-2);
     LifeTalk_SetText(1, LifeText_FormatDollars(0xc8));

@@ -46,6 +46,7 @@ void ShortBag_RemoveAt(void *, void *, void *);
 void SuccessMatch_ListFreeNumbers(void *, void *, s32);
 void SuccessPage_Update(void *);
 void SuccessPage_Release(void *);
+void *SuccessPage_Create(void *, void *, void *);
 
 #ifdef __cplusplus
 }

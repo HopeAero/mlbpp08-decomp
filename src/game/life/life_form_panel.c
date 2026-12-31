@@ -545,7 +545,7 @@ extern "C" void LifeFormPanel_Update(u8 *self)
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void **PanelPictureList_At(void *, u32);
+extern void **PanelPictureList_At(void *, void *);
 
 /* Gives one of the groups of forms shown. */
 s32 *LifeFormPanel_GetGroup(void *arg0, u32 arg1) {
@@ -592,7 +592,7 @@ class C4809E0 { public: virtual void v08(); virtual void v0C(); virtual void v10
 extern "C" {  }
 extern "C" { u32 PanelPictureList_GetSize(void *); void ScrollBar_Show(void *, s32); }
 #define NB(p) (((u32 (*)(void *))LifeFormGroupList_GetCount)(p))
-#define OBJ(off, i) (*PanelPictureList_At((u8 *)self + off, i))
+#define OBJ(off, i) (*PanelPictureList_At((u8 *)self + off, (void *)i))
 #pragma dont_inline on
 /* Shows the groups of forms: standard, open, side arm and the like. */
 extern "C" void LifeFormPanel_ShowGroups(void *self)
@@ -694,7 +694,7 @@ void ListCursor_SetScrollByLine(void *, s32);
 struct Raw480F44 { f32 x, y, z, w; };
 typedef Raw480F44 Point480F44 __attribute__((aligned(16)));
 struct Player480F44 { u16 id; s32 nameTex; s32 rank; };
-#define ITEM480F44(list, i) (*PanelPictureList_At(self->list, i))
+#define ITEM480F44(list, i) (*PanelPictureList_At(self->list, (void *)i))
 #define LIST480F44 self->players[lbl_1_bss_1D810]
 #define MOVE480F44(p, x, y) ((void (*)(void *, f32, f32))Pane_SetPosXY)(p, x, y)
 #define ADOPT480F44(p, q) ((void (*)(void *, void *))Screen_AttachNode)(p, q)
@@ -813,14 +813,14 @@ extern "C" void LifeFormPanel_ShowVisibleForms(u8 *arg0) {
     }
     if (arg0[0x2901] != 0) {
         for (i = 0; i < *(u32 *)(arg0 + 0x3D0); i++) {
-            (*(Obj48AEAC **)PanelPictureList_At(arg0 + 0x2B0, i))->vf10(1);
+            (*(Obj48AEAC **)PanelPictureList_At(arg0 + 0x2B0, (void *)i))->vf10(1);
         }
     } else {
         for (i = 0; i < *(u32 *)(arg0 + 0x3D0); i++) {
-            (*(Obj48AEAC **)PanelPictureList_At(arg0 + 0x2B0, i))->vf10(0);
+            (*(Obj48AEAC **)PanelPictureList_At(arg0 + 0x2B0, (void *)i))->vf10(0);
         }
         for (; first <= last; first++) {
-            (*(Obj48AEAC **)PanelPictureList_At(arg0 + 0x2B0, first))->vf10(1);
+            (*(Obj48AEAC **)PanelPictureList_At(arg0 + 0x2B0, (void *)first))->vf10(1);
         }
     }
 }

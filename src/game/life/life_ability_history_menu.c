@@ -26,6 +26,8 @@
 #include "game/ui/stretch_frame.h"
 #include "game/life/life_zone_chart.h"
 #include "game/roster/player_pack.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_career.h"
 /* The background. */
 u32 titleText_133F90 = 0x400002AC;
 /* The three tabs. */
@@ -69,17 +71,13 @@ static u32 fielderChart = 0x40000104;
 static u32 pitcherChart = 0x40000114;
 
 #pragma cplusplus on
-extern "C" void fn_1_14348(void);
 extern "C" void SeasonScreen_Refresh(void *);
 #pragma cplusplus reset
 void SeasonScreen_Build(void *);
 void SeasonScreen_Init(void *);
-void *Screen_GetLayer(void *, s32);
 
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void Pane_SetPos(void *, void *);
-void fn_1_17308(void *);
-void Screen_SetState(void *, s32);
 extern void Screen_Update(void *);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
@@ -227,8 +225,6 @@ void LifeAbilityHistoryMenu_RequestFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-u8 *Life_GetRetirementData(void);
-s32 Life_GetYearRecord(u32);
 void LifeAbilityHistoryMenu_Build(void *);
 u8 LifeRetirement_GetYearIndex(u8 *);
 #pragma cplusplus on
@@ -244,7 +240,7 @@ extern "C" void LifeAbilityHistoryMenu_BuildStep(u8 *arg0) {
         *(u32 *)(arg0 + 0x2BF4) = Season_GetYearIndex() + 1;
     }
     for (i = 0, p = arg0; i < *(u32 *)(arg0 + 0x2BF4); p += 4, i++) {
-        *(s32 *)(p + 0x2B9C) = Life_GetYearRecord(i);
+        *(s32 *)(p + 0x2B9C) = (s32)Life_GetYearRecord((u32)i);
     }
     ((void **)(arg0 + 0x2B9C))[*(u32 *)(arg0 + 0x2BF4)] = Life_GetPlayerRecord();
     LifeAbilityHistoryMenu_Build(arg0);
@@ -308,7 +304,7 @@ class V41142C { public:
 struct Vec41142C { f32 v[4]; } __attribute__((aligned(16)));
 extern "C" {
 s32 Input_IsCancelPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32);  
-void Screen_SetState(void *, s32); void SeasonLayout_GetPicturePosition(void *, s32, s32); void Pane_SetPos(void *, void *);
+ void SeasonLayout_GetPicturePosition(void *, s32, s32); void Pane_SetPos(void *, void *);
 }
 extern "C" void LifeAbilityHistoryMenu_Update(u8 *self) {
     Screen_Update(self);
@@ -396,7 +392,6 @@ typedef struct {
 extern "C" {
     void SeasonLayout_GetIntegerBoundsByPair(void *, s32, void *);
     s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
-    void *Screen_GetLayer(void *, s32);
     void Panel_SetPalette(void *, s32);
     void *Picture_AddFromFile(void *, s32, s32, s32);
     void NumberText_SetAlign(void *, s32);
@@ -439,16 +434,6 @@ extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
-extern "C" void *fn_1_10CA0(void *);
-extern "C" void fn_1_1431C(void);
-extern "C" s32 fn_1_14320(void *);
-extern "C" s32 fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
 const s32 lbl_1_rodata_29B98[10] = { 3982, 3965, 3964, 4005, 1671, 3037, 308, 671, 0, 0 };
 
 /* Builds the page of the team list: the three tabs, and for every man a row with his number, name, icon and the statistics of
@@ -468,23 +453,23 @@ extern "C" void LifeAbilityHistoryMenu_Build(void *self_) {
     if (!self->flag) {
         self->sel = 2;
         for (n = 0; n < 3; n++) {
-            self->title[n] = (Obj41166C *)Picture_AddFromFile(Screen_GetLayer(self, 0xC), 0xF7D, tabText[n], 0);
+            self->title[n] = (Obj41166C *)Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0xF7D, tabText[n], 0);
             Pane_SetRoot(self->title[n], 0);
             Pos41166C(self->title[n], 0xF7D, tabPlace[n]);
             self->title[n]->show(1);
         }
-        self->head = (Obj41166C *)Picture_AddFromFile(Screen_GetLayer(self, 0xC), 0xF7D, shownText, 0);
+        self->head = (Obj41166C *)Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0xF7D, shownText, 0);
         Pane_SetRoot(self->head, 0);
         Pos41166C(self->head, 0xF7D, tabPlace[self->sel]);
         self->head->show(1);
-        self->frame = (Obj41166C *)CursorFrame_New(Screen_GetLayer(self, 0xC), 0);
+        self->frame = (Obj41166C *)CursorFrame_New((void *)Screen_GetLayer(self, 0xC), 0);
         Pane_SetRoot(self->frame, 0);
         CursorFrame_FitPictureFromFile(self->frame, 0xF7D, tabText[0], 1);
         self->frame->show(1);
         Pane_SetPos(self->frame, Pane_GetPos(self->head));
     }
     SeasonLayout_GetPicturePosition(&title, 0xF7D, listRow[0]);
-    self->list = PageScrollList_New(self, Screen_GetLayer(self, 0xB), 0);
+    self->list = PageScrollList_New(self, (void *)Screen_GetLayer(self, 0xB), 0);
     PageScrollList_InitByIds(self->list, 2, self->count + 1, 0xF7D, listRow);
     ScrollListBase_AddScrollBarByIds(self->list, 0xF7D, listArrow, 1);
     Pane_SetPos(ScrollListBase_GetLayerNode(self->list, 2), &title);

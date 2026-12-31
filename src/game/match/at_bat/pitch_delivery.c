@@ -222,7 +222,6 @@ f32 Math_Square(f32 x) {
     return x * x;
 }
 #pragma fp_contract off
-extern s8 Player_GetCatcherTrait(void *);
 extern s32 Trait_CalcFieldingMorale(void);
 static const f32 s_formBonus[5] = { -0.03f, -0.005f, 0.0f, 0.005f, 0.015f };
 f32 Pitch_CalcControlChance(void) {

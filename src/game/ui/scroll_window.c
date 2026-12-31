@@ -15,13 +15,12 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/stretch_frame.h"
 #include "game/life/life_trait_panel.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/ui/page_scroll_list.h"
 extern void *PlayerTable_GetById(u16);
 
 #define HAVE_S549738
 typedef struct S549738 { u16 a; s32 b; u8 c; u8 d; u8 e; } S549738;
-#pragma cplusplus on
-extern "C" int ScrollListBase_GetCount(void *);
-#pragma cplusplus reset
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -72,8 +71,6 @@ extern void *lbl_1_data_146408[];
 extern s32 lbl_1_data_15A78[];
 extern s32 lbl_1_data_15A84[];
 extern void *RosterScrollList_Create(void *, int);
-extern int ScrollListBase_GetCount(void *);
-extern int ScrollListBase_GetIndex();
 extern void ScrollList_SetIndex(void *, int, int, int);
 void PlayerRowCellHolder_Init(int *arg0, int arg1);
 extern void FormIconHolder_Init(s32 *, s32);
@@ -181,15 +178,12 @@ void *RosterScrollList_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 #pragma cplusplus on
-extern "C" void ScrollListBase_GetRootNode(void *);
-extern "C" void ScrollListBase_AddRowNode(void *, void *, s32);
 extern "C" void PictureHolder_Set(void *, void *);
 extern "C" void FormIconHolder_Set(void *, void *);
 extern "C" s32 FormIcon_New(...);
 extern "C" void *SeasonRosterNameRow_New(void *, void *);
 extern "C" s32 NodeHolder_Get(...);
 extern "C" void NodeHolder_Set(void *, void *);
-extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 extern "C" s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
 extern "C" void Window_FlushBatch(void *arg0);
@@ -199,7 +193,6 @@ extern "C" void Window_SetImmediateDraw(void *, s32);
 extern "C" s32 WindowHolder_Access(...);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *Window_New(void *arg0);
-extern "C" void ScrollListBase_GetBackNode(void *);
 class VCell540D94;
 class VObjDel44E4D4;
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
@@ -224,12 +217,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) P5408DC;
 
 extern "C" void RosterScrollList_Build(u8 *self);
 extern "C" void RosterScrollList_ClearEntries(s32 *arg0);
-extern "C" void ScrollListBase_ClearCustomSteps(void *);
-extern "C" void ScrollListBase_Init(u8 *, void *, s32);
-extern "C" void ScrollListBase_InitClip(u8 *, s32);
-extern "C" u8 ScrollListBase_IsActive(void *);
-extern "C" void ScrollListBase_SetPosition(void *, void *);
-extern "C" void ScrollListBase_SetVisible(void *, void *);
 extern "C" int ScrollList_GetMovedFlag(void *arg0);
 extern "C" int ScrollList_IsCursorActive(const void *arg0);
 extern "C" s32 ScrollList_IsFocusedObject(void *, void *);
@@ -310,17 +297,15 @@ extern "C" void RosterScrollList_Build(u8 *self) {
 
 /* Checks whether the highlight is on the first player in the column. */
 int RosterScrollList_IsAtTop(void *arg0) {
-    return !ScrollListBase_GetIndex(arg0);
+    return !(s32)ScrollListBase_GetIndex(arg0);
 }
 
 extern void *RosterScrollList_Create(void *, int);
-extern int ScrollListBase_GetCount(void *);
-extern int ScrollListBase_GetIndex(void *);
 extern void ScrollList_SetIndex(void *, int, int, int);
 /* Checks whether the highlight is on the last player in the column. */
 int RosterScrollList_IsAtBottom(void *arg0) {
     int a = ScrollListBase_GetCount(arg0) - 1;
-    int b = ScrollListBase_GetIndex(arg0);
+    int b = (s32)ScrollListBase_GetIndex(arg0);
     return a - b == 0;
 }
 #pragma dont_inline reset
@@ -347,7 +332,7 @@ void RosterScrollList_ClearEntries(s32 *arg0) {
 
 /* Gets the player entry currently highlighted in the column. */
 s32 RosterScrollList_GetSelectedEntry(u8 *arg0) {
-    return *(s32 *)(arg0 + ScrollListBase_GetIndex(arg0) * 4 + 0x8B0);
+    return *(s32 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 4 + 0x8B0);
 }
 
 extern s32 lbl_1_data_1462A0[];
@@ -360,7 +345,6 @@ extern "C" void PlayerPlate_SetNumberVisible(void *, bool);
 #pragma cplusplus reset
 extern void PlayerPlate_SetMarkVisible(void *, s32);
 extern void *PlayerTable_GetById(u16);
-extern UnkBits_1_328 *Player_GetConditionData(u16);
 u32 Condition_IsMoveLocked(UnkBits_1_328 *);
 int PlayerRowCellHolder_Access(int *);
 #pragma cplusplus on
@@ -389,7 +373,7 @@ extern "C" void RosterScrollList_RefreshRows(u8 *arg0, s32 arg1, u8 arg2) {
                 ((VCell540D94 *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]))->vf48(rec);
                 PlayerPlate_SetNumberVisible((void *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]), false);
                 if (*(u32 *)(arg0 + 0x964) <= 1) {
-                    u32 locked = Condition_IsMoveLocked(Player_GetConditionData(row->a));
+                    u32 locked = Condition_IsMoveLocked((UnkBits_1_328 *)Player_GetConditionData((u16)row->a));
                     PlayerPlate_SetMarkVisible((void *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]), locked != 0);
                     FormIcon_SetForm(FormIconHolder_Access(&((void **)(arg0 + 0xACC))[i]), row->b);
                     FormIconHolder_Access(&((void **)(arg0 + 0xACC))[i])->vf10(1);
@@ -917,14 +901,12 @@ void ScrollList_Relayout(void *arg0);
 
 #pragma cplusplus on
 extern "C" void *ScrollListBase_GetSlide(void *);
-extern "C" int ScrollListBase_GetIndex(void *);
 extern "C" void ScrollList_SetIndex(void *, int, int, int);
 #pragma cplusplus reset
 
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus on
-extern "C" void ScrollListBase_GetScrollPos(void *);
 #pragma opt_lifetimes off
 #pragma peephole off
 #pragma opt_common_subs off

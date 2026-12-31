@@ -11,6 +11,8 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/number_text.h"
 #include "engine/scene/node3d.h"
+#include "engine/model/model_node.h"
+#include "game/screen.h"
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -61,13 +63,10 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern s32 Input_GetControllerType(s32);
-extern void *FileData_LoadModel(void *, void *);
 extern void *ModelNode_SetModel(void *, void *);
-extern void *ModelNode_Destroy(void *, s32);
 extern void PitchingPracticePanel_FreeParts(void *);
 extern void *PitchingPracticePanel_Create(void *, void *, void *);
 extern void PitchingPracticePanel_Update(void *);
@@ -336,7 +335,7 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
     }
     SurfBuilder_AddFromFile(self->images, 0x1C9, 0x40001268);
     SurfBuilder_AddFromFile(self->images, 0x1C9, 0x400012B0);
-    Screen_AttachNode(&self->base, self->parent);
+    Screen_AttachNode(&self->base, (void *)self->parent);
     Picture_SetData(&self->base, SurfBuilder_Build(self->images, 1));
     for (s32 i = 0; i < 3; i++) {
         self->number[i] = NumberText_Create((void *)self->parent, 7, 2);
@@ -356,7 +355,7 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
     self->frameImages = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroupAtPlace(self->frameImages, 0x1C9, 0x40000F18, 0x1C9, 0x400000A4);
     SurfBuilder_AddFromFileAtPlace(self->frameImages, 0x1C9, 0x40001468, 0x1C9, 0x400000B8);
-    Screen_AttachNode(&self->frame, self->parent);
+    Screen_AttachNode(&self->frame, (void *)self->parent);
     Picture_SetData(&self->frame, SurfBuilder_Build(self->frameImages, 1));
     if (Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice()) {
         self->frame.vf10(0);
@@ -365,14 +364,14 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
     pos = Layout_GetPlace(0x1C9, 0x400000BC);
     PitchName_SetPos(self->count, (f32)pos[0], (f32)pos[1]);
     PitchName_SetVisible(self->count, 0);
-    Screen_AttachNode(&self->hand, self->parent);
+    Screen_AttachNode(&self->hand, (void *)self->parent);
     Picture_SetAutoPos(&self->hand, 0);
     pos = Layout_GetPlace(0x1C9, 0x400000B4);
     Pane_SetPosXY(&self->hand, (f32)pos[0], (f32)pos[1]);
     if (Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice()) {
         self->hand.vf10(0);
     }
-    Screen_AttachNode(&self->arrow, self->parent);
+    Screen_AttachNode(&self->arrow, (void *)self->parent);
     Picture_Load(&self->arrow, 0x1C9, 0x40001420);
     if (Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice()) {
         self->arrow.vf10(0);
@@ -384,7 +383,7 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
             self->arrowY[i] = (f32)pos[1];
         }
     }
-    Screen_AttachNode(&self->pitch, self->parent);
+    Screen_AttachNode(&self->pitch, (void *)self->parent);
     if (Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice()) {
         self->pitch.vf10(0);
     }
@@ -394,7 +393,7 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
         self->pitchY[i] = (f32)pos[1];
     }
 
-    Screen_AttachNode(&self->ball, self->textParent);
+    Screen_AttachNode(&self->ball, (void *)self->textParent);
     SceneObject_SetShape(&self->ball, (void *)0xC, (void *)0x4000E6C0);
     Node3D_SetX(&self->ball, 0.0f);
     Node3D_SetY(&self->ball, 5.2764115f);
@@ -411,7 +410,7 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
         fade->release();
     }
 
-    Screen_AttachNode(&self->mark, self->textParent);
+    Screen_AttachNode(&self->mark, (void *)self->textParent);
     SceneObject_SetShape(&self->mark, (void *)0xC, (void *)0x40000020);
     self->mark.vf10(0);
     Node3D_SetX(&self->mark, 0.0f);
@@ -431,7 +430,7 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
 
 /* Gives a 3D object of a scene its shape, taken from a file of the game. */
 void *SceneObject_SetShape(void *arg0, void *arg1, void *arg2) {
-    return ModelNode_SetModel(arg0, FileData_LoadModel(arg1, arg2));
+    return ModelNode_SetModel(arg0, FileData_LoadModel((s32)arg1, (s32)arg2));
 }
 
 #pragma cplusplus on

@@ -55,7 +55,7 @@ struct VObj55AE30 {
     virtual void vf10(int);
 };
 #pragma cplusplus reset
-extern void *PageArrows_GetIndex(void *);
+extern s32 PageArrows_GetIndex(void *);
 extern s32 ListCursor_GetIndex(void *);
 void *memcpy(void *, const void *, unsigned long);
 
@@ -110,7 +110,7 @@ extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 #pragma cplusplus reset
 
 extern s32 AbilityPlate_Show(s32, s32, s32, s32, s32);
-extern void Menu_SetButtonDisabled(s32, s32);
+extern void Menu_SetButtonDisabled(void *, s32);
 
 #pragma dont_inline on
 
@@ -454,7 +454,7 @@ extern "C" s32 AbilitySearchMenu_TryCyclePairedAbility(void *self, Key554B14 *p)
 #pragma cplusplus on
 struct E55471C { s32 type; s32 val; bool flag; };
 extern "C" s32 AbilityPlate_Show(s32, s32, s32, s32, s32);
-extern "C" void *PageArrows_GetIndex(void *);
+extern "C" s32 PageArrows_GetIndex(void *);
 extern "C" s32 AbilitySearchMenu_IsGradedAbility(s32 arg0, s32 arg1, s32 arg2);
 extern "C" void AbilitySearchMenu_RefreshFilterButtons(void *self);
 extern "C" s32 ListCursor_GetIndex(void *);
@@ -540,7 +540,7 @@ extern "C" s32 AbilitySearchMenu_IsGradedAbility(s32 arg0, s32 arg1, s32 arg2);
 /* Moves the cursor to a usable ability when the group changes. */
 extern "C" void AbilitySearchMenu_KeepAbilityCursorInRange(u8 *self, s32 arg1) {
     s32 n = ListCursor_GetIndex(self + 0x31F0);
-    void *p = PageArrows_GetIndex(*(void **)(self + 0x3270));
+    void *p = (void *)PageArrows_GetIndex(*(void **)(self + 0x3270));
     if (AbilitySearchMenu_IsGradedAbility((s32)self, (s32)p, n) != 0 && ListCursor_GetIndex(self + 0x31F0) % 5 == 4) {
         if ((u32)arg1 <= 2) {
             ListCursor_SetIndex(self + 0x31F0, ListCursor_GetIndex(self + 0x31F0) - 1);
@@ -631,7 +631,7 @@ void AbilitySearchMenu_RefreshFilterButtons(void *self) {
             }
         }
     }
-    Menu_SetButtonDisabled(*(s32 *)((u8 *)self + 0x326C), ok);
+    Menu_SetButtonDisabled((void *)(*(s32 *)((u8 *)self + 0x326C)), ok);
 }
 
 #pragma use_lmw_stmw on
@@ -659,7 +659,7 @@ void AbilitySearchMenu_ResetAbilityFilters(u8 *arg0) {
         q += 0x12C;
         r += 0x64;
     }
-    Menu_SetButtonDisabled(*(s32 *)(arg0 + 0x326C), 1);
+    Menu_SetButtonDisabled((void *)(*(s32 *)(arg0 + 0x326C)), 1);
 }
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes off

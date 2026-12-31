@@ -19,6 +19,8 @@
 #include "game/edit/look_preview.h"
 #include "game/match/hud/pause_stats.h"
 #include "game/roster/player_table.h"
+#include "game/menu/boot_scene.h"
+#include "game/season/player_stat_records.h"
 typedef struct S3AEEF4 {
     u8 b00, b01, b02, pad03;
     u16 h04, h06, h08, h0A, h0C, h0E, h10, h12, h14, h16, h18, h1A, h1C, h1E;
@@ -232,7 +234,6 @@ extern s32 LeagueTeam_IsCpu(s32);
 
 #pragma dont_inline reset
 
-extern void LeagueTeamRoster_Fill(void *, s32);
 
 #pragma use_lmw_stmw on
 
@@ -483,8 +484,6 @@ void LeagueTeam_SetCpu(void *arg0, u8 arg1);
 extern void League_StoreMatchResult(void *, void *, s32);
 extern void League_LoadTeamStats(void *, s32);
 
-s32 Team_IsMlb(void *);
-s32 Team_IsArrange(void *);
 
 #pragma dont_inline on
 
@@ -865,14 +864,11 @@ s32 LeagueTeam_GetBackdropPicture(void *arg0) {
     return *(s32 *)(gLeagueBackdrops + LeagueTeam_GetBackdropStadium(arg0) * 0xc + 4);
 }
 
-extern void SeasonStats_LoadRegular(u8 *);
-extern s32 Team_IsAllStar(s32);
 s32 LeagueTeam_GetChampionPicture(void *arg0) {
     return *(s32 *)(gLeagueBackdrops + LeagueTeam_GetBackdropStadium(arg0) * 0xc + 8);
 }
 
 s32 LeagueTeam_GetBackdropStadium(void *arg0) {
-    extern s32 Team_IsAllStar(s32);
     s32 v = ((s32 (*)(void *))LeagueTeam_GetTeamId)(arg0);
     if (((s32 (*)(void))Team_IsArrange)()) {
         return ((u8 *(*)(void *))League_GetTeamSlot)(arg0)[0x1e];
@@ -889,8 +885,6 @@ void League_LoadTeamStats(void *arg0, s32 arg1) {
 
 extern s32 LeagueTeam_ClearStreak(s32);
 extern void League_StoreMatchRuns(u8 *, u8 *, s32);
-extern void SeasonStats_StoreTeam(void *);
-extern void TeamRecord_StoreMatch(void *, void *, s32);
 void League_StoreMatchResult(void *a0, void *a1, s32 a2) {
     switch (League_GetKind()) {
     case 0:
@@ -908,7 +902,7 @@ void League_StoreMatchResult(void *a0, void *a1, s32 a2) {
             League_StoreMatchRuns(a0, a1, a2);
             SeasonStats_StoreTeam(a0);
             SeasonStats_StoreTeam(a1);
-            TeamRecord_StoreMatch(a0, a1, a2);
+            TeamRecord_StoreMatch((u8 *)a0, (u8 *)a1, (void *)a2);
             League_UpdateTeamBests(a0, a1);
         }
         League_UpdateStandings();
@@ -951,8 +945,6 @@ s32 *LeagueTeam_Get(s32 arg0) {
 }
 
 s32 LeagueTeam_GetStadium(void *arg0) {
-    extern s32 Team_IsClub(s32);
-    extern s32 Team_IsAllStar(s32);
     s32 v = ((s32 (*)(void *))LeagueTeam_GetTeamId)(arg0);
     if (Team_IsClub(v)) {
         return v;
@@ -1184,7 +1176,7 @@ void LeagueTeam_SetupLineups(void *p) {
     s32 Lineup_GetTeamOrders();
     s32 kind;
     kind = ((s32 (*)(void *))LeagueTeam_GetTeamId)(p);
-    if (Team_IsMlb((void *)kind)) {
+    if (Team_IsMlb((s32)kind)) {
         u8 buf[8];
         u8 *tbl;
         s32 count;
@@ -1224,7 +1216,7 @@ void LeagueTeam_SetupLineups(void *p) {
                 }
             }
         }
-    } else if (Team_IsArrange((void *)kind)) {
+    } else if (Team_IsArrange((s32)kind)) {
         u8 *d = (u8 *)((u32 (*)(u32))Arrange_GetTeam)(kind);
         s32 i;
         E3AF120 e;
@@ -1286,7 +1278,7 @@ void LeagueTeam_SetupRotation(void *arg0)
         }
         if (cnt == 0) {
             ((void (*)(void *))LeagueTeamRoster_Create)(buf);
-            LeagueTeamRoster_Fill(buf, (s32)arg0);
+            LeagueTeamRoster_Fill(buf, (void *)arg0);
             ((void (*)(void *))PlayerNumberList_Create)(list);
             ((void (*)(void *, u8, void *))Roster_ListStarters)(LeagueTeamRoster_GetPlayers(buf), LeagueTeamRoster_GetCount(buf), list);
             cnt = ((s32 (*)(void *))PlayerNumberList_GetCount)(list);
@@ -1324,16 +1316,16 @@ s32 League_GetTeamLogoFile(s32 arg_) {
     s32 a[32] = { 0x000000e0,0x000000e4,0x000000e5,0x000000e6,0x000000e7,0x000000e8,0x000000e9,0x000000ea,0x000000eb,0x000000ec,0x000000ed,0x000000ee,0x000000ef,0x000000f0,0x000000f1,0x000000f2,0x000000f3,0x000000f4,0x000000f5,0x000000f6,0x000000f7,0x000000f8,0x000000f9,0x000000fa,0x000000fb,0x000000fc,0x000000fd,0x000000fe,0x000000ff,0x00000100,0x00000101,0x00000102 };
     s32 b[38] = { 0x00000158,0x00000159,0x0000015a,0x0000015b,0x0000015c,0x0000015d,0x0000015e,0x0000015f,0x00000160,0x00000161,0x00000162,0x00000163,0x00000164,0x00000165,0x00000166,0x00000167,0x00000168,0x00000169,0x0000016a,0x0000016b,0x0000016c,0x0000016d,0x0000016e,0x0000016f,0x00000f05,0x00000f06,0x00000f07,0x00000f08,0x00000f09,0x00000f0a,0x00000f0b,0x00000f0c,0x00000f0d,0x00000f0e,0x00000f0f,0x00000f10,0x00000f11,0x00000f12 };
     n = ((s32 (*)(u8 *))LeagueTeam_GetTeamId)(self);
-    if (Team_IsArrange((void *)n) != 0) {
+    if (Team_IsArrange((s32)n) != 0) {
         u8 *p = ((u8 *(*)(u8 *))League_GetTeamSlot)(self);
         if (p[0x1f] & 2) {
             u8 id = p[0x1b];
             if (id < 0x26) return b[id];
         } else {
             n = p[1];
-            if (Team_IsMlb((void *)n) != 0) { k = n - 1; return a[k]; }
+            if (Team_IsMlb((s32)n) != 0) { k = n - 1; return a[k]; }
         }
-    } else if (Team_IsMlb((void *)n) != 0) {
+    } else if (Team_IsMlb((s32)n) != 0) {
         { k = n - 1; return a[k]; }
     }
     return 0;

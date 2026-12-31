@@ -1,6 +1,9 @@
 /* Functions from 0x80051474 to 0x80053924. */
 #include "common.h"
 #include "engine/system/engine.h"
+#include "engine/memory.h"
+#include "engine/model/shape.h"
+#include "engine/model/skin_model.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -130,7 +133,6 @@ extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
 
-s32 Memory_Free(s32);
 
 typedef struct Unk8020B920 {
     u8 unk0[0x14];
@@ -166,7 +168,6 @@ typedef struct Unk80052628Table {
 } Unk80052628Table;
 extern void *gRemoteDataSteps[];
 s32 WPADGetGameTitleUtf16(s32, s32 *);
-extern s32 Heap_AllocFromTail(void *, u32, s32);
 void ENCConvertStringUtf16ToUtf8(void *, s32 *, s32, s32 *);
 void *memcpy(void *, const void *, unsigned long);
 void *memset(void *, int, unsigned long);
@@ -177,7 +178,6 @@ extern void *gRemoteData;
 
 extern void* memset(void*, int, u32);
 
-extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
@@ -341,7 +341,6 @@ extern "C" { extern u8 gMem1Heap[]; }
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
-s32 Memory_Free(s32);
 
 #pragma cplusplus on
 
@@ -434,8 +433,6 @@ typedef struct File_80051474 { u8 pad0[0x34]; u32 length; u8 pad38[8]; } File_80
 /* Loads entry `index` of gModuleTable from the disc, links it (OSLink) and runs its prolog; if it is already loaded it only counts one more use. */
 s32 Module_Load(void *arg0, s32 index) {
     s32 DVDOpen(char *, File_80051474 *);
-    void *Heap_Alloc(void *, s32, s32);
-    s32 Memory_Free(s32);
     s32 DVDReadPrio(File_80051474 *, void *, u32, s32, s32);
     void DVDClose(File_80051474 *);
     void OSLink(void *, void *);
@@ -465,7 +462,7 @@ s32 Module_Load(void *arg0, s32 index) {
     if (DVDReadPrio(&file, module, size, 0, 2) < 0) {
         DVDClose(&file);
         if (module != 0) {
-            Memory_Free((s32)module);
+            Memory_Free((void *)module);
         }
         return 0;
     }
@@ -473,7 +470,7 @@ s32 Module_Load(void *arg0, s32 index) {
     bss = (void *)Heap_Alloc(gMem1Heap, module->info[8], 32);
     if (bss == 0) {
         if (module != 0) {
-            Memory_Free((s32)module);
+            Memory_Free((void *)module);
         }
         return 0;
     }
@@ -540,11 +537,11 @@ void Module_Unload(s32 arg0, s32 arg1) {
             (*(void (**)(void))((u8 *)object + 0x38))();
             OSUnlink(object);
             if (*(s32 *)((u8 *)entry + 0x1C) != 0) {
-                Memory_Free(*(s32 *)((u8 *)entry + 0x1C));
+                Memory_Free((void *)(*(s32 *)((u8 *)entry + 0x1C)));
                 *(s32 *)((u8 *)entry + 0x1C) = 0;
             }
             if (entry->module != 0) {
-                Memory_Free(entry->module);
+                Memory_Free((void *)entry->module);
                 entry->module = 0;
             }
         }
@@ -563,7 +560,6 @@ Unk80051828 *ModuleThread_Create(Unk80051828 *arg0) {
 }
 
 Unk80051828 *ModuleThread_Destroy(Unk80051828 *arg0, s32 arg1) {
-    void Memory_Delete(void *);
     if (arg0 != 0) {
         arg0->vtbl = ((u8 *)lbl_80156310);
         if (arg0->running != 0) {
@@ -595,12 +591,11 @@ s32 ModuleThread_IsDone(void *arg0) {
 
 /* Thread body: tries to load module 1 until it works, raises gModuleThreadDone and then only waits. */
 void ModuleThread_Run(void *arg0) {
-    extern void *Engine_GetModules(void);
     extern void OSYieldThread(void);
     extern u8 gModuleThreadDone;
     M2C_UNK VIWaitForRetrace(void);
     for (;;) {
-        if (Module_LoadThunk(Engine_GetModules(), 1) != 0) {
+        if (Module_LoadThunk((void *)Engine_GetModules(), 1) != 0) {
             break;
         }
         OSYieldThread();
@@ -621,7 +616,6 @@ Unk80051828 *ArchiveThread_Create(Unk80051828 *arg0) {
 }
 
 Unk80051828 *ArchiveThread_Destroy(Unk80051828 *arg0, s32 arg1) {
-    void Memory_Delete(void *);
     if (arg0 != 0) {
         arg0->vtbl = ((u8 *)lbl_80156320);
         if (arg0->running != 0) {
@@ -784,7 +778,7 @@ s32 RemoteData_StartWrite(void *arg0, s32 arg1, u32 arg2, s16 arg3) {
         M2C_FIELD(arg0, u16 *, 0x28) = arg2;
         M2C_FIELD(arg0, s32 *, 0x18) = 0;
         M2C_FIELD(arg0, s16 *, 0x2A) = arg3;
-        M2C_FIELD(arg0, s32 *, 0x20) = Heap_AllocFromTail(&gMem2Heap, (u16)arg2, 0);
+        M2C_FIELD(arg0, s32 *, 0x20) = (s32)Heap_AllocFromTail(&gMem2Heap, (u16)arg2, 0);
         memset(M2C_FIELD(arg0, void **, 0x20), 0, M2C_FIELD(arg0, u16 *, 0x28));
         if (M2C_FIELD(arg0, s32 *, 0x20) == 0) {
             return 0;
@@ -1025,7 +1019,7 @@ extern "C" void RemoteData_UpdateWrite(void *arg0) {
     case 2: {
         Unk80052628Table table;
         if (M2C_FIELD(p, s32 *, 0x20) != 0) {
-            Memory_Free(M2C_FIELD(p, s32 *, 0x20));
+            Memory_Free((void *)M2C_FIELD(p, s32 *, 0x20));
             M2C_FIELD(p, s32 *, 0x20) = 0;
         }
         table = (*(Unk80052628Table *)gRemoteDataSteps);

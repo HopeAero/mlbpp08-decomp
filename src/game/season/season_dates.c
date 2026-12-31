@@ -574,7 +574,8 @@ void **Calendar_Create(void **arg0) {
     return arg0;
 }
 
-int Calendar_Destroy(int arg0, int arg1) {
+int Calendar_Destroy(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);
@@ -1032,7 +1033,8 @@ static inline s32 offsetDate_5D6144(Obj5D64D4 *calendar, s32 which) {
     return date;
 }
 /* Tells whether a day is that of an event counted from the All-Star Game. */
-extern "C" s32 Season_IsOffsetDay(Obj5D64D4 *arg0, s32 which, s32 date) {
+extern "C" s32 Season_IsOffsetDay(Obj5D64D4 *arg0, s32 which, void *date_) {
+    s32 date = (s32)date_;
     return offsetDate_5D6144(arg0, which) == date;
 }
 #pragma cplusplus reset

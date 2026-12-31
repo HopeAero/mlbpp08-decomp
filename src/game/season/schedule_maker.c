@@ -10,6 +10,8 @@
 #include "game/roster/pitch_chart.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_character.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -448,8 +450,6 @@ extern "C" void *StandingsHeading_New(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void StandingsHelpPrompt_Build(void *);
-extern "C" void PageArrows_MoveIconsToLayout(void *, s32, void *);
-extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, void *);
 extern "C" void StandingsHelpPrompt_SetPromptVisible(void *, s32);
 extern "C" void StandingsHelpPrompt_UpdatePrompt(void *, f32);
 /* Builds the heading of the standings with its two pictures and its frame. */
@@ -457,8 +457,8 @@ extern "C" void StandingsHeading_Build(u8 *arg0) {
     void *p;
     s32 size[4];
     StandingsHelpPrompt_Build(arg0);
-    PageArrows_MoveIconsToLayout(arg0, 0xD2F, lbl_1_data_154C88);
-    SeasonHelpArrows_SetButtonPositions(arg0, 0xD2F, lbl_1_data_154C90);
+    PageArrows_MoveIconsToLayout(arg0, 0xD2F, (s32 *)lbl_1_data_154C88);
+    SeasonHelpArrows_SetButtonPositions(arg0, 0xD2F, (s32 *)lbl_1_data_154C90);
     StandingsHelpPrompt_SetPromptVisible(arg0, 1);
     p = Memory_New(0x100);
     if (p != 0) {
@@ -567,12 +567,8 @@ void ScheduleMaker_Init(void *);
 #pragma peephole reset
 #pragma cplusplus reset
 
-extern void SeasonHelpArrows_PlayTabSound(void);
-extern void *SeasonHelpArrows_SyncIconVisibility(void *);
 extern void PageArrows_MoveLeft(void);
 extern void PageArrows_MoveRight(void);
-extern void PageArrows_SetIndex(void *, s32);
-extern void SeasonHelpArrows_InitCount(void *, s32);
 extern void Pane_Update(void *);
 extern void Pane_Draw(void *);
 extern void Pane_UpdateMatrix(void *);

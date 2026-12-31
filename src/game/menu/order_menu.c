@@ -22,6 +22,9 @@
 #include "game/ui/stretch_frame.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/file/surf_builder.h"
+#include "game/edit/looks_editor.h"
+#include "game/edit/pitch_name_keyboard.h"
 
 extern const s32 lbl_1_rodata_EBB0[];
 s32 Match_GetGameMode(void);
@@ -39,7 +42,7 @@ void *OrderMenuTab_Destroy(void *, s32);
 void *OrderMenuTab_Create(void *);
 extern void *lbl_1_data_18AF0[];
 void OrderMenu_InitFlags(u8 *);
-u32 *Match_GetRules(void);
+void *Match_GetRules(void);
 #pragma cplusplus on
 class FnF324CDel { public: virtual ~FnF324CDel(); };
 #pragma cplusplus reset
@@ -61,7 +64,7 @@ virtual void m5(); virtual void m6(); virtual void m7(); virtual void m8(); virt
 virtual void m10(); virtual void m11(); virtual void m12(); virtual void m13(); virtual void m14();
 virtual void vf44(void *);
 };
-extern "C" s32 Match_GetSide(s32);
+extern "C" u8 *Match_GetSide(s32);
 extern "C" void *Match_GetPlayerRecord(s32, void *);
 extern "C" s32 Match_GetPlayerForm(s32, void *);
 extern "C" UnkF5FE8Sub *PlayerRow_GetPlate(void *);
@@ -72,7 +75,6 @@ s32 Match_IsLifeMode(void);
 u32 Input_GetControllerType(s32);
 s32 Match_GetMenuSide(void);
 void Match_SwitchMenuSide(void);
-void MenuScreen_Refresh(void *);
 void fn_1_F63C8(void *arg0);
 extern s16 PlayerPlate_GetHeight(void);
 #pragma cplusplus on
@@ -88,7 +90,6 @@ struct UnkF61C0 {
 };
 #pragma cplusplus reset
 void Match_SetMenuSide(s32);
-void Screen_SetState(void *, s32);
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -161,7 +162,7 @@ public:
 #pragma opt_dead_assignments reset
 
 #pragma cplusplus on
-extern "C" u8 Lineup_CountStarters(s32);
+extern "C" u8 Lineup_CountStarters(u8 *);
 extern "C" void *Match_GetRowPlayerRecord(s32, u8);
 extern "C" s32 Match_GetRowPosition(s32, u8);
 extern "C" s32 Match_GetRowForm(s32, u8);
@@ -209,7 +210,7 @@ void *OrderMenu_Create(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x3CAC) = 0;
     *(s32 *)((u8 *)arg0 + 0x3CB0) = 0;
     *(s32 *)((u8 *)arg0 + 0x3CB4) = 0;
-    *((u8 *)arg0 + 0x4038) = (*Match_GetRules() >> 5) & 1;
+    *((u8 *)arg0 + 0x4038) = (*(u32 *)Match_GetRules() >> 5) & 1;
     return arg0;
 }
 
@@ -334,8 +335,6 @@ void OrderMenu_LoadFiles(void *arg0) {
 extern "C" s32 OrderMenu_IsMinorsTabVisible(u8 *arg0);
 extern "C" void LineupMenu_BuildParts(void *);
 extern "C" void Screen_GoToNextScene(void *);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14340(void);
 extern "C" void Screen_ForgetChild(void *, void *);
 extern "C" void Screen_RunState(void *);
 extern "C" void Screen_WaitFiles(void *);
@@ -345,14 +344,6 @@ extern "C" void Screen_EndSheet(void *);
 extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_Suspend(void *);
 extern "C" void Screen_Resume(void *);
-extern "C" void fn_1_14348(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_17308(void *);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_14330(void);
-extern "C" s32 fn_1_14320(void *);
-extern "C" void *fn_1_10CA0(void *);
 extern "C" u8 LineupMenu_GetTeam(void *);
 /* Pictures and layouts of this screen. */
 u32 backPicture_18AD0 = 0x40028CF8;
@@ -581,7 +572,6 @@ extern "C" s32 OrderMenu_GoBack(UnkF523C *arg0) {
     return 1;
 }
 #pragma cplusplus reset
-s32 LineupMenu_GetButtonPicture();
 void ListCursor_InitLine(void *, s32, s32, s32);
 #pragma cplusplus on
 
@@ -621,24 +611,18 @@ struct DF52F4 {
     u8 menu[1];
 };
 extern "C" {
-void *Screen_GetLayer(void *, s32);
 void *LineupColumn_New(void *, void *, s32, s32);
 s32 Match_IsDhUsed(void);
 s32 Input_GetButtonPicture(s32, s32);
 s32 Input_IsWiiRemote(s32);
 u8 OrderMenu_IsPitcherLocked(u8 *);
 u8 OrderMenu_IsFielderLocked(u8 *);
-u8 Match_CountTeamBench(s32);
-u8 Match_CountTeamRelievers(s32);
+u8 Match_CountTeamBench(u8 *);
+u8 Match_CountTeamRelievers(u8 *);
 u8 Match_CountTeamMinorFielders(s32);
 u8 Match_CountTeamMinorPitchers(s32);
 void *PlayerRow_New(void *, void *, s32, s32);
 void Pane_SetRect(void *, void *);
-s32 SurfBuilder_Build(void *, s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Create(s32);
-void *fn_1_10D1C(void *);
 void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);
 extern u8 lbl_1_bss_8248[];
 }
@@ -657,7 +641,7 @@ extern "C" void OrderMenu_BuildParts(void *arg0) {
     u8 *self = (u8 *)arg0;
     s32 h[2];
     DF52F4 *me = (DF52F4 *)arg0;
-    s32 t = Match_GetSide(((SF52F4 *)self)->activeTeam());
+    s32 t = (s32)Match_GetSide(((SF52F4 *)self)->activeTeam());
     VF52F4 a;
     s32 m;
     Math_ClearVec4(&a);
@@ -666,7 +650,7 @@ extern "C" void OrderMenu_BuildParts(void *arg0) {
     Layout_LoadPoint(&a, 0x33, 0x4000011c);
     Layout_LoadPoint(&b, 0x33, 0x40000120);
     for (s32 i = 0; i < 2; i++) {
-        ((void( *)(void *, void *))Screen_AttachNode)(me->team[i].back, Screen_GetLayer(self, 9));
+        ((void( *)(void *, void *))Screen_AttachNode)(me->team[i].back, (void *)Screen_GetLayer(self, 9));
         Pane_SetRoot(me->team[i].back, 0);
         ((void( *)(void *, void *))Screen_AttachNode)(&me->team[i].title, me->team[i].back);
         Pane_SetRoot(&me->team[i].title, 0);
@@ -687,10 +671,10 @@ extern "C" void OrderMenu_BuildParts(void *arg0) {
     }
     SurfBuilder_AddGroup(me->tabLayout[0], 0x33, tabPart0);
     SurfBuilder_AddGroup(me->tabLayout[1], 0x33, tabPart1);
-    for (k = 0; k < 2; h[k] = SurfBuilder_Build(me->tabLayout[k], 1), k++) {
+    for (k = 0; k < 2; h[k] = (s32)SurfBuilder_Build(me->tabLayout[k], 1), k++) {
     }
     for (m = 0; m < 2; m++) {
-        ((void( *)(void *, s32))Picture_SetData)(&me->team[m].title, SurfBuilder_Build(me->layout[m], 1));
+        ((void( *)(void *, s32))Picture_SetData)(&me->team[m].title, (s32)SurfBuilder_Build(me->layout[m], 1));
         const s32 &off = m * 0x5b0;
         for (s32 j = 0; j < 2; j++) {
             ((void( *)(void *, void *))Screen_AttachNode)(self + off + 0x2ee0 + 0x100 * j, self + (off + 0x2b40));
@@ -708,11 +692,11 @@ extern "C" void OrderMenu_BuildParts(void *arg0) {
     VF52F4 c;
     Math_ClearVec4(&c);
     Layout_LoadPoint(&c, 0x33, 0x40000124);
-    me->photo = LineupColumn_New(Screen_GetLayer(self, 0xa), self, (s32)Match_IsDhUsed(), 0);
+    me->photo = LineupColumn_New((void *)Screen_GetLayer(self, 0xa), self, (s32)Match_IsDhUsed(), 0);
     Pane_SetRoot(me->photo, 0);
     Pane_SetPosXY(me->photo, c.x, c.y);
-    s32 n1 = Match_CountTeamBench(t);
-    int n2 = Match_CountTeamRelievers(t);
+    s32 n1 = Match_CountTeamBench((u8 *)t);
+    int n2 = Match_CountTeamRelievers((u8 *)t);
     u8 *src = me->team[0].rows;
     for (s32 i = 0; i < n1; i++) {
         void *p = PlayerRow_New(src, self, 0, 1);
@@ -748,13 +732,13 @@ extern "C" void OrderMenu_BuildParts(void *arg0) {
     Layout_LoadPoint(&v[2], 0x33, 0x400000e8);
     TF52F4 tbl = order52F4;
     for (m = 0; m < 3; m++) {
-        ((void( *)(void *, void *))Screen_AttachNode)(&me->mark[m], Screen_GetLayer(self, 0xc));
+        ((void( *)(void *, void *))Screen_AttachNode)(&me->mark[m], (void *)Screen_GetLayer(self, 0xc));
         Pane_SetRoot(&me->mark[m], 0);
-        ((void( *)(void *, s32))Picture_SetData)(me->mark + m, LineupMenu_GetButtonPicture(tbl.a[m]));
+        ((void( *)(void *, s32))Picture_SetData)(me->mark + m, (s32)LineupMenu_GetButtonPicture(tbl.a[m]));
         Pane_SetPosXY(&me->mark[m], v[m].x, v[m].y);
-        ((void( *)(void *, void *))Screen_AttachNode)(&me->light[m], Screen_GetLayer(self, 0xc));
+        ((void( *)(void *, void *))Screen_AttachNode)(&me->light[m], (void *)Screen_GetLayer(self, 0xc));
         Pane_SetRoot(&me->light[m], 0);
-        ((void( *)(void *, s32))Picture_SetData)(&me->light[m], LineupMenu_GetButtonPicture(0xa));
+        ((void( *)(void *, s32))Picture_SetData)(&me->light[m], (s32)LineupMenu_GetButtonPicture(0xa));
         Pane_SetPosXY(&me->light[m], v[m].x, v[m].y);
         me->light[m].show(0);
     }
@@ -764,7 +748,7 @@ extern "C" void OrderMenu_BuildParts(void *arg0) {
     if (((s32( *)(void *))OrderMenu_IsPitcherLocked)(OrderMenu_GetFlags(self)) != 0) {
         me->light[2].show(1);
     }
-    me->cursor = (MF52F4 *)CursorFrame_New(Screen_GetLayer(self, 0xc), 6);
+    me->cursor = (MF52F4 *)CursorFrame_New((void *)Screen_GetLayer(self, 0xc), 6);
     Pane_SetRoot(me->cursor, 0);
     me->cursor->show(0);
     if (OrderMenu_IsMinorsTabVisible((u8 *)OrderMenu_GetFlags(self)) != 0) {
@@ -787,16 +771,16 @@ extern "C" void OrderMenu_BuildParts(void *arg0) {
             Layout_LoadPoint(&k, 0x33, 0x400000ec);
             Layout_LoadPoint(&l, 0x33, 0x400000f0);
         }
-        ((void( *)(void *, void *))Screen_AttachNode)(&me->page[0], Screen_GetLayer(self, 9));
+        ((void( *)(void *, void *))Screen_AttachNode)(&me->page[0], (void *)Screen_GetLayer(self, 9));
         Pane_SetRoot(&me->page[0], 0);
         ((void( *)(void *, s32))Picture_SetData)(&me->page[0], Input_GetButtonPicture(4, 0));
         Pane_SetPosXY(&me->page[0], g.x, g.y);
-        ((void( *)(void *, void *))Screen_AttachNode)(&me->page[1], Screen_GetLayer(self, 9));
+        ((void( *)(void *, void *))Screen_AttachNode)(&me->page[1], (void *)Screen_GetLayer(self, 9));
         Pane_SetRoot(&me->page[1], 0);
         ((void( *)(void *, s32))Picture_SetData)(&me->page[1], Input_GetButtonPicture(5, 0));
         Pane_SetPosXY(&me->page[1], q.x, q.y);
-        me->arrow[0] = Screen_CreateButtonIcon(Screen_GetLayer(self, 9), 0);
-        me->arrow[1] = Screen_CreateButtonIcon(Screen_GetLayer(self, 9), 1);
+        me->arrow[0] = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 9), 0);
+        me->arrow[1] = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 9), 1);
         Pane_SetRoot(me->arrow[0], 0);
         Pane_SetRoot(me->arrow[1], 0);
         Pane_SetPosXY(me->arrow[0], k.x, k.y);
@@ -835,8 +819,8 @@ typedef struct { f32 v[4]; } VF5C1C __attribute__((aligned(16)));
 extern "C" {
 s32 Match_GetBenchPlayerIndex(s32, s32);
 s32 Match_GetRelieverIndex(s32, s32);
-s32 Match_GetMinorFielderIndex(s32, s32);
-s32 Match_GetMinorPitcherIndex(s32, s32);
+u32 Match_GetMinorFielderIndex(u8 *, s32);
+s32 Match_GetMinorPitcherIndex(u8 *, s32);
 void OrderMenu_FillReserveRow(UnkF5FE8Obj *arg0, f32 arg1, f32 arg2, void *arg3, void *arg4);
 void OrderMenu_SetTab(u8 *self, int mode);
 }
@@ -887,8 +871,8 @@ extern "C" void OrderMenu_FillLists(void *arg0) {
     s32 team;
     f32 d;
     
-    team = Match_GetSide(((SceneF5C1C *)arg0)->activeTeam());
-    s32 count = Lineup_CountStarters(team);
+    team = (s32)Match_GetSide(((SceneF5C1C *)arg0)->activeTeam());
+    s32 count = Lineup_CountStarters((u8 *)team);
     for (s32 i = 0; i < count; i++) {
         void *name = Match_GetRowPlayerRecord(team, i);
         s32 q = Match_GetRowPosition(team, i);
@@ -907,8 +891,8 @@ extern "C" void OrderMenu_FillLists(void *arg0) {
     Layout_LoadPoint(b.v, 0x33, 0x40000114);
     Layout_LoadPoint(c.v, 0x33, 0x40000118);
     d = c.v[1] - a.v[1];
-    s32 n = Match_CountTeamBench(team) & 0xFF;
-    s32 n2 = Match_CountTeamRelievers(team) & 0xFF;
+    s32 n = Match_CountTeamBench((u8 *)team) & 0xFF;
+    s32 n2 = Match_CountTeamRelievers((u8 *)team) & 0xFF;
     for (s32 i = 0; i < n; i++) {
         k = Match_GetBenchPlayerIndex(team, i);
         OrderMenu_FillReserveRow((UnkF5FE8Obj *)arg0, a.v[0], a.v[1] + d * (f32)i, self->hitters.row(i), (void *)(u8)k);
@@ -922,11 +906,11 @@ extern "C" void OrderMenu_FillLists(void *arg0) {
         n = Match_CountTeamMinorFielders(team) & 0xFF;
         n2 = Match_CountTeamMinorPitchers(team) & 0xFF;
         for (s32 i = 0; i < n; i++) {
-            k = Match_GetMinorFielderIndex(team, i);
+            k = Match_GetMinorFielderIndex((u8 *)team, i);
             OrderMenu_FillReserveRow((UnkF5FE8Obj *)arg0, a.v[0], a.v[1] + d * (f32)i, self->hitters2.row(i), (void *)(u8)k);
         }
         for (s32 i = 0; i < n2; i++) {
-            k = Match_GetMinorPitcherIndex(team, i);
+            k = Match_GetMinorPitcherIndex((u8 *)team, i);
             OrderMenu_FillReserveRow((UnkF5FE8Obj *)arg0, b.v[0], b.v[1] + d * (f32)i, self->pitchers2.row(i), (void *)(u8)k);
         }
         self->rows1 = n > n2 ? n : n2;
@@ -941,7 +925,7 @@ extern "C" void OrderMenu_FillLists(void *arg0) {
 #pragma cplusplus on
 /* Positions and fills a reserve player's name and condition icon in a list row. */
 extern "C" void OrderMenu_FillReserveRow(UnkF5FE8Obj *arg0, f32 arg1, f32 arg2, void *arg3, void *arg4) {
-    s32 p = Match_GetSide(arg0->vDC());
+    s32 p = (s32)Match_GetSide(arg0->vDC());
     Pane_SetPosXY(arg3, arg1, arg2);
     void *b = Match_GetPlayerRecord(p, arg4);
     PlayerRow_GetPlate(arg3)->vf44(b);
@@ -1116,17 +1100,7 @@ extern void Screen_EndSheet(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_Suspend(void *);
 extern void Screen_Resume(void *);
-extern void fn_1_14348(void);
-extern void fn_1_14344(void);
-extern void fn_1_14340(void);
-extern void fn_1_1433C(void);
-extern void fn_1_17308(void *);
-extern void fn_1_14338(void);
-extern void fn_1_14334(void);
-extern void fn_1_14330(void);
-extern s32 fn_1_14320(void *);
 extern void Screen_GoToNextScene(void *);
-extern void *fn_1_10CA0(void *);
 extern void LineupMenu_BuildParts(void *);
 extern u8 LineupMenu_GetTeam(void *);
 

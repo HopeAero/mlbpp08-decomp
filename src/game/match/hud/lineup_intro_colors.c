@@ -2,7 +2,7 @@
 #include "common.h"
 #include "game/menu/boot_scene.h"
 
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -27,7 +27,7 @@ extern void NumberText_SetValue(s32, s32, s32, s32);
 extern u8 gGameState[];
 #pragma dont_inline on
 #pragma cplusplus  on
-extern "C" void NumberText_SetValue(s32, s32, s32, s32);
+extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);
 
 #pragma cplusplus reset
@@ -72,7 +72,7 @@ extern "C" {
 
 #pragma scheduling off
 
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma scheduling reset
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -154,7 +154,7 @@ extern "C" void LineupIntro_DrawPlayers(char *self_) {
                 if (mode == 1 && i == 0) {
                     NumberText_SetSymbol(self->number[i], 10);
                 } else {
-                    NumberText_SetValue((s32)self->number[i], j + 1, 1, 0);
+                    NumberText_SetValue((void *)self->number[i], j + 1, 1, 0);
                 }
                 self->part[i]->setPlayer(player);
                 PositionBadge_SetPosition(self->mark[i], self->team->slot[j].place);

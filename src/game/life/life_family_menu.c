@@ -22,6 +22,8 @@
 #include "game/ui/number_text.h"
 #include "game/ui/stretch_frame.h"
 #include "engine/2d/picture_group.h"
+#include "game/life/life_career.h"
+#include "game/roster/player_code.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -61,10 +63,10 @@ void *LifeFamilyMenu_Create(void *);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
+extern "C" s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus reset
-void *Screen_GetLayer(void *, s32);
+s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus on
 #pragma function_align 4
@@ -213,10 +215,7 @@ extern void *LifeFamilyCardHolder_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *LifeFacePickerHolder_Destroy(void *, int);
 extern void *LifeDateFrameHolder_Destroy(void *, int);
-extern void *ListCursor_Destroy(void *, s32);
 extern void SeasonScreen_Init(void *);
-extern s32 NamePool_New(void *);
-extern s32 Life_GetFamilyMember(u16);
 extern void LifeFamilyMenu_CountChildren(void *);
 extern void *LifeFamilyMenu_Create(void *);
 /* Leaves empty the place for the card of a person of the family. */
@@ -245,7 +244,7 @@ void LifeFamilyMenu_Init(u8 *arg0) {
     u32 i;
     SeasonScreen_Init(arg0);
     if (*(s32 *)(arg0 + 0x3110) == 0) {
-        *(s32 *)(arg0 + 0x3110) = NamePool_New(arg0);
+        *(s32 *)(arg0 + 0x3110) = (s32)NamePool_New(arg0);
         arg0[0x2BBC] = 0;
         arg0[0x2BBD] = 1;
         arg0[0x2BBE] = 0;
@@ -253,7 +252,7 @@ void LifeFamilyMenu_Init(u8 *arg0) {
         arg0[0x2BC0] = 0;
         arg0[0x2BC1] = 0;
         for (i = 0; i < 6; i++) {
-            *(s32 *)(arg0 + 0x2B98 + (u16)i * 4) = Life_GetFamilyMember(i);
+            *(s32 *)(arg0 + 0x2B98 + (u16)i * 4) = (s32)Life_GetFamilyMember((u16)i);
         }
         LifeFamilyMenu_CountChildren(arg0);
     }
@@ -315,7 +314,6 @@ s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
-void ListCursor_SetIndex(void *, s32);
 void CursorFrame_SetStill(void *, s32);
 void LifeFamilyMenu_ShowDateNumbers(void *, s32);
 extern u16 lbl_1_bss_1D588;
@@ -404,12 +402,12 @@ void LifeFamilyMenu_CountChildren(void *arg0) {
     *(u16 *)(p + 0x2BB4) = 0;
     *(u16 *)(p + 0x2BB6) = 0;
     for (i = 0; i < 6; i++) {
-        if (*(s32 *)Life_GetFamilyMember(i) == 2) {
+        if (*(s32 *)Life_GetFamilyMember((u16)i) == 2) {
             (*(u16 *)(p + 0x2BB6))++;
         }
     }
     for (i = 0; i < 6; i++) {
-        if (*(s32 *)Life_GetFamilyMember(i) == 1) {
+        if (*(s32 *)Life_GetFamilyMember((u16)i) == 1) {
             (*(u16 *)(p + 0x2BB4))++;
         }
     }
@@ -634,9 +632,6 @@ extern "C" void LifeFamilyMenu_CalcPlaces(u8 *self)
 /* Copies a date kept in a few bits. */
 void PackedDate_Copy(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
-extern void ListCursor_SetOrientation(void *, s32);
-extern void ListCursor_SetCount(void *, s32);
-extern void ListCursor_SetColumns(void *, s32);
 #pragma scheduling on
 /* Prepares the four choices: the wife's row, the faces, the children's rows and the digits of a date. */
 void LifeFamilyMenu_InitCursors(void *arg0) {
@@ -700,7 +695,7 @@ void LifeFamilyMenu_BuildParts(void *arg0) {
 #pragma cplusplus on
 /* Adds the picture behind the screen of the family. */
 extern "C" void LifeFamilyMenu_BuildBack(void *arg0) {
-    Unk41DDA0Cls *obj = (Unk41DDA0Cls *)Picture_AddEmpty(Screen_GetLayer(arg0, 8));
+    Unk41DDA0Cls *obj = (Unk41DDA0Cls *)Picture_AddEmpty((void *)Screen_GetLayer(arg0, 8));
     *(Unk41DDA0Cls **)((u8 *)arg0 + 0x312C) = obj;
     Picture_Load(obj, mainFile41D, backTex41D);
     (*(Unk41DDA0Cls **)((u8 *)arg0 + 0x312C))->vf10(1);
@@ -709,14 +704,14 @@ extern "C" void LifeFamilyMenu_BuildBack(void *arg0) {
 extern "C" void Pane_SetPos(void *, void *);
 /* Adds the button that accepts the family. */
 extern "C" void LifeFamilyMenu_BuildOkButton(void *arg0) {
-    Unk41DDA0Cls *obj = (Unk41DDA0Cls *)Picture_AddEmpty(Screen_GetLayer(arg0, 8));
+    Unk41DDA0Cls *obj = (Unk41DDA0Cls *)Picture_AddEmpty((void *)Screen_GetLayer(arg0, 8));
     *(Unk41DDA0Cls **)((u8 *)arg0 + 0x3130) = obj;
     Picture_Load(obj, frameFile41D, frameTex41D);
     Pane_SetPos(*(void **)((u8 *)arg0 + 0x3130), (u8 *)arg0 + 0x2BD0);
     (*(Unk41DDA0Cls **)((u8 *)arg0 + 0x3130))->vf10(1);
 }
 
-extern "C" void *LifeFamilyCard_New(void *, s32);
+extern "C" void *LifeFamilyCard_New(void *, void *);
 extern "C" void LifeFamilyCardHolder_Set(void *, void *);
 extern "C" void *LifeFamilyCardHolder_Get(void *);
 #pragma cplusplus on
@@ -727,7 +722,7 @@ extern "C" void LifeFamilyMenu_BuildCards(void *arg0) {
     u8 *base = (u8 *)arg0;
     for (i = 0; i < *(u16 *)(base + 0x2BB0); i++) {
         slot = base + 0x313C + i * 4;
-        LifeFamilyCardHolder_Set(slot, LifeFamilyCard_New(Screen_GetLayer(arg0, 8), *(s32 *)(base + 0x2B98 + i * 4)));
+        LifeFamilyCardHolder_Set(slot, LifeFamilyCard_New((void *)Screen_GetLayer(arg0, 8), (void *)(*(s32 *)(base + 0x2B98 + i * 4))));
         Pane_SetPos(LifeFamilyCardHolder_Get(slot), base + 0x2BF0 + i * 0x10);
         ((Unk41DDA0Cls *)LifeFamilyCardHolder_Get(slot))->vf10(1);
     }
@@ -755,28 +750,28 @@ extern "C" void LifeFamilyMenu_BuildDateNumbers(void *self_) {
     Date41EB28 date;
     ((void (*)(Date41EB28 *))PackedDate_Clear)(&date);
     ((void (*)(Date41EB28 *, void *))PackedDate_Copy)(&date, *(u8 **)(self + 0x2B98) + 0x18);
-    *(s32 *)(self + 0x3114) = ((s32 (*)(void *, void *, s32, s32, s32))NumberSpinner_New)(self, Screen_GetLayer(self, 0xD), 4, 0, 0);
+    *(s32 *)(self + 0x3114) = ((s32 (*)(void *, void *, s32, s32, s32))NumberSpinner_New)(self, (void *)Screen_GetLayer(self, 0xD), 4, 0, 0);
     Pane_SetRoot((void *)((s32 (*)(s32))NumberSpinner_GetNode)(*(s32 *)(self + 0x3114)), 0);
     Pane_SetPos((void *)((s32 (*)(s32))NumberSpinner_GetNode)(*(s32 *)(self + 0x3114)), self + 0x2E10);
     ((Obj41EB28 *)((s32 (*)(s32))NumberSpinner_GetNode)(*(s32 *)(self + 0x3114)))->vf10(0);
     ((void (*)(s32, s32))fn_1_404828)(*(s32 *)(self + 0x3114), 1);
     ((void (*)(s32, s32, s32))SeasonNumberSpinner_SetValueRange)(*(s32 *)(self + 0x3114), 0x7D7, 0x76C);
     ((void (*)(s32, s32))NumberSpinner_SetValue)(*(s32 *)(self + 0x3114), date.year + 0x76C);
-    *(s32 *)(self + 0x3118) = ((s32 (*)(void *, void *, s32, s32, s32))NumberSpinner_New)(self, Screen_GetLayer(self, 0xD), 2, 0, 0);
+    *(s32 *)(self + 0x3118) = ((s32 (*)(void *, void *, s32, s32, s32))NumberSpinner_New)(self, (void *)Screen_GetLayer(self, 0xD), 2, 0, 0);
     Pane_SetRoot((void *)((s32 (*)(s32))NumberSpinner_GetNode)(*(s32 *)(self + 0x3118)), 0);
     Pane_SetPos((void *)((s32 (*)(s32))NumberSpinner_GetNode)(*(s32 *)(self + 0x3118)), self + 0x2E00);
     ((Obj41EB28 *)((s32 (*)(s32))NumberSpinner_GetNode)(*(s32 *)(self + 0x3118)))->vf10(0);
     ((void (*)(s32, s32, s32))SeasonNumberSpinner_SetValueRange)(*(s32 *)(self + 0x3118), 0xC, 1);
     ((void (*)(s32, s32))NumberSpinner_SetValue)(*(s32 *)(self + 0x3118), date.month);
     ((void (*)(s32, s32))fn_1_404828)(*(s32 *)(self + 0x3118), 1);
-    *(s32 *)(self + 0x311C) = ((s32 (*)(void *, void *, s32, s32, s32))NumberSpinner_New)(self, Screen_GetLayer(self, 0xD), 2, 0, 0);
+    *(s32 *)(self + 0x311C) = ((s32 (*)(void *, void *, s32, s32, s32))NumberSpinner_New)(self, (void *)Screen_GetLayer(self, 0xD), 2, 0, 0);
     Pane_SetRoot((void *)((s32 (*)(s32))NumberSpinner_GetNode)(*(s32 *)(self + 0x311C)), 0);
     Pane_SetPos((void *)((s32 (*)(s32))NumberSpinner_GetNode)(*(s32 *)(self + 0x311C)), self + 0x2DF0);
     ((Obj41EB28 *)((s32 (*)(s32))NumberSpinner_GetNode)(*(s32 *)(self + 0x311C)))->vf10(0);
     ((void (*)(s32, s32, s32))SeasonNumberSpinner_SetValueRange)(*(s32 *)(self + 0x311C), 0x1F, 1);
     ((void (*)(s32, s32))NumberSpinner_SetValue)(*(s32 *)(self + 0x311C), date.day);
     ((void (*)(s32, s32))fn_1_404828)(*(s32 *)(self + 0x311C), 1);
-    *(s32 *)(self + 0x3120) = ((s32 (*)(void *, void *, s32, s32, s32))NumberSpinner_New)(self, Screen_GetLayer(self, 0xD), 2, 0, 0);
+    *(s32 *)(self + 0x3120) = ((s32 (*)(void *, void *, s32, s32, s32))NumberSpinner_New)(self, (void *)Screen_GetLayer(self, 0xD), 2, 0, 0);
     Pane_SetRoot((void *)((s32 (*)(s32))NumberSpinner_GetNode)(*(s32 *)(self + 0x3120)), 0);
     Pane_SetPos((void *)((s32 (*)(s32))NumberSpinner_GetNode)(*(s32 *)(self + 0x3120)), self + 0x2DE0);
     ((Obj41EB28 *)((s32 (*)(s32))NumberSpinner_GetNode)(*(s32 *)(self + 0x3120)))->vf10(0);
@@ -801,13 +796,13 @@ extern "C" void LifeFamilyMenu_BuildFacePicker(void *arg0) {
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 /* Adds the cursor of the rows and the one of the faces. */
 extern "C" void LifeFamilyMenu_BuildCursors(void *arg0) {
-    Unk41DDA0Cls *obj = (Unk41DDA0Cls *)CursorFrame_New(Screen_GetLayer(arg0, 0xC), 0);
+    Unk41DDA0Cls *obj = (Unk41DDA0Cls *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xC), 0);
     *(Unk41DDA0Cls **)((u8 *)arg0 + 0x3124) = obj;
     Pane_SetRoot(obj, 0);
     Pane_SetPos(*(void **)((u8 *)arg0 + 0x3124), (u8 *)arg0 + 0x2C50);
     CursorFrame_SetSize(*(void **)((u8 *)arg0 + 0x3124), 46.0f, 46.0f);
     (*(Unk41DDA0Cls **)((u8 *)arg0 + 0x3124))->vf10(1);
-    obj = (Unk41DDA0Cls *)CursorFrame_New(Screen_GetLayer(arg0, 0xC), 0);
+    obj = (Unk41DDA0Cls *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xC), 0);
     *(Unk41DDA0Cls **)((u8 *)arg0 + 0x3128) = obj;
     Pane_SetRoot(obj, 0);
     Pane_SetPos(*(void **)((u8 *)arg0 + 0x3128), (u8 *)arg0 + 0x2D20);
@@ -828,7 +823,6 @@ extern "C" void LifeFamilyMenu_BuildCursors(void *arg0) {
 class V41EEE4 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 /* Puts the cursors in place, with the size of what is chosen. */
 extern "C" void LifeFamilyMenu_PlaceCursors(u8 *self) {
-    extern s32 ListCursor_GetIndex(void *);
     extern void CursorFrame_SetSize(void *, f32, f32);
     if (self[0x2bbd] != 0) {
         Pane_SetPos(*(void **)(self + 0x3124), self + ListCursor_GetIndex(self + 0x2f60) * 0x10 + 0x2c50);
@@ -922,7 +916,6 @@ extern "C" void LifeFamilyMenu_UpdateOk(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 ListCursor_GetIndex(void *);
 /* Handles the wife's row: her face, her name and her birthday. */
 extern "C" void LifeFamilyMenu_UpdateWifeRow(void *arg0) {
     u8 *p = (u8 *)arg0;
@@ -1054,9 +1047,6 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void ListCursor_SetIndex(void *, s32);
-s32 ListCursor_GetIndex(void *);
-s32 ListCursor_GetPreviousIndex(void *);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 s32 ListCursor_MoveLeft(void *);
@@ -1405,7 +1395,6 @@ void LifeFamilyMenu_UpdateDateDigit(void *arg0) {
 #pragma ppc_iro_level 0
 typedef struct { u32 year : 8, month : 4, day : 5, rest : 15; } D420644;
 extern s32 LifeFamilyDate_CalcAge(D420644);
-extern u8 *Life_GetNewPlayer(void);
 extern u16 PackedPlayer_GetBirthYear(void *);
 extern s32 PackedPlayer_GetBirthMonth(void *);
 extern s32 PackedPlayer_GetBirthDay(void *);

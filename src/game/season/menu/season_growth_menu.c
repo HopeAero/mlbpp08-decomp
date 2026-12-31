@@ -116,7 +116,7 @@ static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
 extern void *lbl_1_data_157CB0[];
 extern void *GrowthPanel_New(void);
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 #pragma cplusplus on
 struct VObj64D0 { virtual ~VObj64D0(); };
 struct VObj64C0 {
@@ -335,7 +335,7 @@ extern "C" void SeasonGrowthMenu_Build(u8 *self) {
     d = lbl_1_rodata_3FE10;
     e = lbl_1_rodata_3FE18;
     Screen_AddTitle(self, 0xc06, 0x40042E64);
-    obj = TeamPlayerScrollList_New(self, Screen_GetLayer(self, 3), 0);
+    obj = TeamPlayerScrollList_New(self, (void *)Screen_GetLayer(self, 3), 0);
     *(void **)(self + 0x2b9c) = obj;
     TeamPlayerScrollList_Fill(obj, 0xc06, &a, 0xb, 1);
     ScrollListBase_AddScrollBarByIds(*(void **)(self + 0x2b9c), 0xc06, &b, 1);

@@ -12,6 +12,7 @@
 #include "game/season/ui/season_practice_panels.h"
 #include "game/ui/label_and_slides.h"
 #include "engine/2d/picture_group.h"
+#include "engine/2d/picture.h"
 extern void *lbl_1_data_15E9B4[];
 extern void *lbl_1_data_15E9C0[];
 typedef struct Link68D8A4 { s32 unk0; s32 unk4; } Link68D8A4;
@@ -90,7 +91,6 @@ extern void SeasonLayout_GetPictureSpanByPair(void *, s32, void *);
 void Pane_SetPos(void *, void *);
 void SeasonLayout_GetPicturePosition(void *, s32, u32);
 
-void Picture_Load(void *, s32, void *);
 
 #pragma use_lmw_stmw on
 
@@ -489,7 +489,6 @@ struct Obj68DECC_Out;
 extern "C" s32 GrowthRowGroup_BuildRow(Obj68DECC *self, Obj68DECC_Out *out, s32 kind, s32 flag);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern void *lbl_1_data_15E9C0[];
 struct Place_68DC84 {
     f32 x, y, z, w;
@@ -590,9 +589,9 @@ extern "C" void GrowthRowGroup_AddPracticeRow(void *arg0, s32 kind, s32 value, s
     }
     Pane_AddPosXY(part, -self->centre.x, -self->centre.y);
     if (side == 1) {
-        Picture_Load(part, 0xC06, (void *)sideOn_68D748);
+        Picture_Load(part, 0xC06, (s32)sideOn_68D748);
     } else {
-        Picture_Load(part, 0xC06, (void *)sideOff_68D748);
+        Picture_Load(part, 0xC06, (s32)sideOff_68D748);
     }
     self->add(line);
 }
@@ -614,7 +613,7 @@ extern "C" s32 GrowthRowGroup_BuildRow(Obj68DECC *self, Obj68DECC_Out *out, s32 
     Pane_SetPos(out->unk0, v1);
 
     out->unk20 = Picture_AddEmpty(out->unk0);
-    Picture_Load(out->unk20, 0xC06, (void *)back_68D748);
+    Picture_Load(out->unk20, 0xC06, (s32)back_68D748);
     Pane_AddPosXY(out->unk20, -self->unk210[0], -self->unk210[1]);
 
     if (self->unkDC == 0) {
@@ -629,7 +628,7 @@ extern "C" s32 GrowthRowGroup_BuildRow(Obj68DECC *self, Obj68DECC_Out *out, s32 
     {
         s32 off = kind * 4;
         u8 *p = (u8 *)titles_68D748;
-        Picture_Load(out->unk4, 0xC06, *(void **)(p + off));
+        Picture_Load(out->unk4, 0xC06, (s32)(*(void **)(p + off)));
     }
     SeasonLayout_GetPicturePosition(v3, 0xC06, titlePlace_68D748);
     Pane_SetPos(out->unk4, v3);
@@ -643,9 +642,9 @@ extern "C" s32 GrowthRowGroup_BuildRow(Obj68DECC *self, Obj68DECC_Out *out, s32 
         u32 id;
         out->unk10 = Picture_AddEmpty(out->unk0);
         if (flag != 0) {
-            Picture_Load(out->unk10, 0xC06, (void *)circleOn_68D748);
+            Picture_Load(out->unk10, 0xC06, (s32)circleOn_68D748);
         } else {
-            Picture_Load(out->unk10, 0xC06, (void *)circleOff_68D748);
+            Picture_Load(out->unk10, 0xC06, (s32)circleOff_68D748);
         }
         id = circlePlace_68D748;
         if (kind == 0xB) {
@@ -673,9 +672,9 @@ extern "C" void GrowthRowGroup_AddAbilityRow(void *arg0, s32 kind, s32 side, s32
     BUILD_68DC84(line, kind, 1);
     part = line->mark = Picture_AddEmpty(line->root);
     if (side == 1) {
-        Picture_Load(part, 0xC06, (void *)sideOn_68D748);
+        Picture_Load(part, 0xC06, (s32)sideOn_68D748);
     } else {
-        Picture_Load(part, 0xC06, (void *)sideOff_68D748);
+        Picture_Load(part, 0xC06, (s32)sideOff_68D748);
     }
     if (rank == 0) {
         Layout_LoadPoint(&place, 0xC06, sidePlace_68D748);
@@ -710,7 +709,7 @@ extern "C" void fn_1_68E37C(void *arg0, s32 kind, u8 icon, s32 flag) {
     void *part;
     BUILD_68DC84(line, kind, flag);
     part = line->icon = Picture_AddEmpty(line->root);
-    Picture_Load(part, 0xC06, (void *)icons_68D748[icon]);
+    Picture_Load(part, 0xC06, (s32)icons_68D748[icon]);
     Layout_LoadPoint(&place, 0xC06, iconPlace_68D748);
     Pane_SetPos(part, &place);
     Pane_AddPosXY(part, -self->centre.x, -self->centre.y);
@@ -732,7 +731,7 @@ extern "C" void GrowthRowGroup_AddGradeRow(void *arg0, s32 kind, s32 first, s32 
         return;
     }
     line->mark = Picture_AddEmpty(line->root);
-    Picture_Load(line->mark, 0xC06, (void *)dash_68D748);
+    Picture_Load(line->mark, 0xC06, (s32)dash_68D748);
     Layout_LoadPoint(&place, 0xC06, dashPlace_68D748);
     Pane_SetPos(line->mark, &place);
     Pane_AddPosXY(line->mark, -self->centre.x, -self->centre.y);
@@ -759,7 +758,8 @@ s32 GrowthRowGroup_GetRowCount(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" int GrowthRowGroup_SetPlayer(O68E848 *arg0, int arg1) {
+extern "C" int GrowthRowGroup_SetPlayer(O68E848 *arg0, void *arg1_) {
+    int arg1 = (int)arg1_;
     VCls40 *obj = arg0->unkDC;
     arg0->unk220 = arg1;
     if (obj == 0) {

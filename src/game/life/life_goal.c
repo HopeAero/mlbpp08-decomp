@@ -324,7 +324,7 @@ struct Vec4D0774 {
     f32 x, y, z, w;
 } __attribute__((aligned(16)));
 
-extern "C" void Life_GetSeasonStat(void *, void *);
+extern "C" void Life_GetSeasonStat(s32, void *);
 
 #pragma cplusplus reset
 
@@ -674,7 +674,8 @@ extern "C" {
 
 void LifeSettings_Reset(Bits4D84DC *);
 
-s32 LifeSettings_Create(s32 arg0) {
+s32 LifeSettings_Create(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     LifeSettings_Reset((Bits4D84DC *)arg0);
     return arg0;
 }
@@ -1303,7 +1304,7 @@ typedef struct Unk4D9E20 {
     u16 state;
     u16 count;
 } Unk4D9E20;
-s32 Season_GetYear(void *);
+void *Season_GetYear(void *);
 s32 Season_GetMonth(void *);
 s32 Season_GetDayOfMonth(void *);
 u16 Life_GetGoalCount(void);
@@ -1366,7 +1367,7 @@ s32 LifeGoal_Has(s32 arg0, u32 arg1) {
     s32 i;
     for (i = 0; i < n; i++) {
         Unk4D9E20 *e = Life_GetGoalEntry(i);
-        if ((*(u32 *)e >> 24) == Season_GetYear(Season_GetCalendar()) - 1900 && e->kind == arg0 && e->count == arg1) {
+        if ((*(u32 *)e >> 24) == (s32)Season_GetYear(Season_GetCalendar()) - 1900 && e->kind == arg0 && e->count == arg1) {
             return 1;
         }
     }
@@ -1374,7 +1375,7 @@ s32 LifeGoal_Has(s32 arg0, u32 arg1) {
 }
 #pragma use_lmw_stmw reset
 void LifeGoalEntry_SetToday(Unk4D9E20 *arg0) {
-    arg0->year = Season_GetYear(Season_GetCalendar()) - 1900;
+    arg0->year = (s32)Season_GetYear(Season_GetCalendar()) - 1900;
     arg0->month = Season_GetMonth(Season_GetCalendar());
     arg0->day = Season_GetDayOfMonth(Season_GetCalendar());
 }
@@ -1429,7 +1430,7 @@ void LifeGoal_Check(u16 *arg0) {
     }
 }
 
-extern s32 Season_IsEventDay(void *, s32, void *);
+extern s32 Season_IsEventDay(void *, s32, u32);
 void *Season_GetToday(void);
 /* Looks if a goal about a prize was reached. */
 void LifeGoal_CheckAward(void *arg0) {
@@ -1437,7 +1438,7 @@ void LifeGoal_CheckAward(void *arg0) {
     s32 v = p[2];
     s32 found;
     s32 i;
-    if (Season_IsEventDay(Season_GetCalendar(), 0x17, Season_GetToday()) != 0) {
+    if (Season_IsEventDay(Season_GetCalendar(), 0x17, (u32)Season_GetToday()) != 0) {
         found = 0;
         switch (v) {
         case 0x11:
@@ -1484,7 +1485,7 @@ void LifeGoal_CheckLeader(void *arg0) {
     u16 *p = arg0;
     s32 v = p[2];
     s32 type;
-    if (Season_IsEventDay(Season_GetCalendar(), 0x17, Season_GetToday()) != 0) {
+    if (Season_IsEventDay(Season_GetCalendar(), 0x17, (u32)Season_GetToday()) != 0) {
         if (v == 0x3D) {
             if (Leaders_IsPlayerIn(0, Life_GetPlayerLeague(), Life_GetPlayerId()) != 0 &&
                 Leaders_IsPlayerIn(1, Life_GetPlayerLeague(), Life_GetPlayerId()) != 0 &&
@@ -1540,11 +1541,11 @@ void LifeGoal_CheckProgress(void *arg0) {
     s32 Season_IsRegularSeason(void *);
     int Season_IsRuleDay();
     s32 Season_GetLastSpringDay(void);
-    s32 MonthlyAward_GetPlayer();
+    void *MonthlyAward_GetPlayer(void *, s32, s32);
     u16 kind = *(u16 *)((u8 *)arg0 + 4);
     u8 *a = (u8 *)((s32 (*)(void))Life_GetDayPitching)();
     u8 *b = (u8 *)((s32 (*)(void))Life_GetDayBatting)();
-    u32 team = Season_GetYear(Season_GetCalendar());
+    u32 team = (s32)Season_GetYear(Season_GetCalendar());
     s32 r = 0;
     u16 id = Season_GetYearIndex();
 
@@ -1764,7 +1765,7 @@ void LifeGoal_CheckSeasonEnd(void *self_) {
     v = *(u16 *)(self + 4);
     t = Season_GetToday();
 
-    if (Season_IsEventDay(Season_GetCalendar(), 0x13, t)) {
+    if (Season_IsEventDay(Season_GetCalendar(), 0x13, (u32)t)) {
         s32 flag = 0;
         u16 y = Season_GetYearIndex();
 

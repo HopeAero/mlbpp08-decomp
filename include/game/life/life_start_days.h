@@ -10,6 +10,10 @@ extern "C" {
 
 s32 Life_GetDaysToStart(s32);
 s32 Life_HasNextStart(void);
+void fn_1_4C7988(void *);
+s32 LifePlan_GetAct(void *, s32);
+s32 LifePlan_IsSplit(void *);
+s32 Life_PlanToday(void *);
 
 #ifdef __cplusplus
 }

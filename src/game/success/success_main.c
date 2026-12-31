@@ -21,6 +21,7 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/label_and_slides.h"
 #include "engine/2d/picture_group.h"
+#include "engine/file/file_data.h"
 extern const f32 lbl_1_rodata_17840;
 extern void SuccessMain_UpdateFigure(void *);
 extern void SuccessMain_UpdateWaitingSign(void *);
@@ -71,7 +72,6 @@ struct V1B2C8C { virtual void vf08(); virtual void vf0C(); virtual void vf10(int
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 struct Flags1BC { u8 pad : 1; u8 b1 : 1; u8 rest : 6; };
-extern u32 FileData_LoadPalette(int, u32);
 extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
 extern void Pane_SetPos(void *, void *);
@@ -2778,7 +2778,7 @@ extern "C" void SuccessMain_BuildWeekPicture(void *arg0, s32 arg1) {
     p->x184[arg1] = (V *)Picture_AddFromImage(g, (void *)SurfBuilder_Build(p->x17C[arg1], 1), 0);
     if (arg1 != 0) {
         s32 k = Player_GetSkinColor(lbl_1_bss_BA58) % 6;
-        p->ids[0] = FileData_LoadPalette(((Res1C710C *)lbl_1_rodata_17878)[p->no].id, anims46C68[p->no][k]);
+        p->ids[0] = (u32)FileData_LoadPalette(((Res1C710C *)lbl_1_rodata_17878)[p->no].id, (u32)anims46C68[p->no][k]);
         p->bind.count = 1;
         p->bind.list = p->ids;
         Picture_SetPalettes(p->x184[arg1], &p->bind);

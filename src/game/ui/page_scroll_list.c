@@ -8,19 +8,18 @@
 #include "engine/2d/pane.h"
 #include "game/roster/player_sheet.h"
 #include "game/success/success_game_over.h"
+#include "game/roster/player_code.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/success/success_window.h"
+#include "game/ui/batter_grade_row.h"
+#include "game/ui/scroll_window.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
-extern void **ScrollNodeListIter_Deref(void *);
-extern void ScrollNodeListIter_Next(void *);
-extern void ScrollNodeList_End(void *, void *);
-extern int ScrollNodeListIter_NotEqual(void *, void *);
 
 extern void Pane_SetPos(void *, void *);
 
 void *ScrollListBase_GetIndex(void *arg0);
-extern s32 ListCursor_GetCount(void *);
 extern s32 ScrollListBase_GetVisibleItems(u8 *);
-extern void Math_ClearVec4(void *);
 extern void ScrollListBase_CalcOffset(void *, s32, void *);
 extern s32 ScrollListBase_GetCount(void *);
 
@@ -69,18 +68,13 @@ public:
 struct VObj59A548 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
 
-extern void SeasonLayout_GetPictureSpanByPair(void *, s32, s32);
 extern void ScrollListBase_InitClip(u8 *, s32);
-extern void Math_CopyRect(void *, void *);
 extern void ScrollListBase_Build(u8 *, void *);
-extern void Slide_SetForgetsAtEnd(int, s32);
-extern void ListCursor_SetIndex(void *, s32);
 
 void PageScrollList_SetEdgeFade(void *, s32);
 void PageScrollList_SetInputEnabled(void *, s32);
 extern void Pane_SetPos(void *, void *);
 void *ScrollListBase_GetContentNode(void *);
-void ListCursor_SetOrientation(void *, s32);
 
 #pragma cplusplus on
 
@@ -136,11 +130,8 @@ extern void ScrollListBase_GetStepAt(u8 *, void *, void *);
 extern void PageScrollList_SetClipRect(s32, s32);
 extern int ScrollListBase_GetSlide(u8 *);
 extern void ScrollListBase_SetExtraRows(void *, s32);
-extern void ListCursor_SetColumns(void *, s32);
-extern void ListCursor_SetCount(void *, s32);
 
 void Node_SetAlphaTree(void *);
-extern void *ListCursor_GetIndex(void *);
 
 extern int Input_IsHeld(void *, int);
 
@@ -324,7 +315,7 @@ extern "C" void *PageScrollList_New(void *arg0, void *arg1, void *arg2) {
 /* Builds the child layers of a smooth-scrolling list pane and configures its cursor orientation. */
 void PageScrollList_Build(u8 *arg0, void *arg1) {
     ScrollListBase_Build(arg0, arg1);
-    Slide_SetForgetsAtEnd(ScrollListBase_GetSlide(arg0), 1);
+    Slide_SetForgetsAtEnd((void *)ScrollListBase_GetSlide(arg0), 1);
     if (*(s32 *)(arg0 + 0xA4) == 0) {
         ListCursor_SetOrientation(arg0 + 0x38, 0);
     } else {
@@ -359,15 +350,14 @@ void PageScrollList_InitClip(u8 *arg0) {
 }
 
 /* Sets up a smooth-scrolling list's row spacing and counts from layout coordinates. */
-void PageScrollList_InitByIds(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void PageScrollList_InitByIds(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4_) {
+    s32 arg4 = (s32)arg4_;
     u8 buf[16] __attribute__((aligned(16)));
-    SeasonLayout_GetPictureSpanByPair(buf, arg3, arg4);
+    SeasonLayout_GetPictureSpanByPair(buf, (void *)arg3, (void *)arg4);
     PageScrollList_Init(arg0, arg1, arg2, (s32)buf);
 }
 
 #pragma cplusplus on
-extern "C" void ListCursor_SetColumns(void *, s32);
-extern "C" void ListCursor_SetCount(void *, s32);
 extern "C" s32 ScrollListBase_CountLines(void *, s32);
 /* Configures the visible rows, total rows, spacing, and clipping of a smooth-scrolling list. */
 extern "C" void PageScrollList_Init(Unk599498 *self, s32 arg1, s32 arg2, s32 arg3) {
@@ -380,10 +370,10 @@ extern "C" void PageScrollList_Init(Unk599498 *self, s32 arg1, s32 arg2, s32 arg
 #pragma cplusplus reset
 
 extern void* ScrollListBase_GetClipNode(void *);
-extern void Pane_SetRect(void*, s32);
+extern void Pane_SetRect(void *, void *);
 /* Sets the visible clipping rectangle of a smooth-scrolling list. */
 void PageScrollList_SetClipRect(s32 arg0, s32 arg1) {
-    Pane_SetRect(ScrollListBase_GetClipNode((void *)arg0), arg1);
+    Pane_SetRect(ScrollListBase_GetClipNode((void *)arg0), (void *)arg1);
 }
 
 extern void ScrollListBase_ClearCustomSteps(void *);
@@ -494,7 +484,7 @@ s32 PageScrollList_ScrollBackward(u8 *self) {
 
 /* Checks whether the list's scroll index stayed the same as before. */
 int PageScrollList_IsIndexUnchanged(void *arg0, void *arg1) {
-    return arg1 == ListCursor_GetIndex((u8 *)arg0 + 0x38);
+    return arg1 == (void *)ListCursor_GetIndex((u8 *)arg0 + 0x38);
 }
 #pragma cplusplus on
 typedef struct { f32 x; f32 y; } V599224 __attribute__((aligned(16)));
@@ -628,9 +618,9 @@ extern "C" void PageScrollList_UpdateVisibleRows(u8 *arg0, f32 arg1) {
     for (i = 0; ScrollNodeList_End(end, arg0 + 0xAC), ScrollNodeListIter_NotEqual(it, end); ScrollNodeListIter_Next(it), i++) {
         if (i >= first && i <= last && i < n) {
             (*(VObj59A548 **)ScrollNodeListIter_Deref(it))->vf10(1);
-            PageScrollList_SetRowAlpha(arg0, *ScrollNodeListIter_Deref(it), 1, arg1);
+            PageScrollList_SetRowAlpha(arg0, *(void * *)ScrollNodeListIter_Deref(it), 1, arg1);
         } else {
-            PageScrollList_SetRowAlpha(arg0, *ScrollNodeListIter_Deref(it), 0, 1.0f);
+            PageScrollList_SetRowAlpha(arg0, *(void * *)ScrollNodeListIter_Deref(it), 0, 1.0f);
             (*(VObj59A548 **)ScrollNodeListIter_Deref(it))->vf10(0);
         }
     }
@@ -644,8 +634,6 @@ struct V599780 { f32 x, y; } __attribute__((aligned(16)));
 extern "C" void PageScrollList_CullRowsByClip(u8 *self) {
     extern void PageScrollList_SetRowAlpha(u8 *, void *, s32, f32);
     extern s32 PageScrollList_CalcScrollDistance(u8 *, s32);
-    extern s32 ListCursor_GetCount(void *);
-    extern void Math_CopyRect(void *, void *);
     extern s32 Pane_IsRectTransformed(void *);
     extern s32 ScrollListBase_GetCullAxes(void *);
     s32 it[2];
@@ -677,8 +665,8 @@ extern "C" void PageScrollList_CullRowsByClip(u8 *self) {
     rect.b += margin;
     scale = ((self[0x668] >> 1) & 1) ? 0.5f : 1.0f;
     for (i = 0; (ScrollNodeList_End(end, self + 0xac), ScrollNodeListIter_NotEqual(it, end)) && i < n; ScrollNodeListIter_Next(it), i++) {
-        x = (s32)Pane_GetWorldX(*ScrollNodeListIter_Deref(it));
-        y = (s32)Pane_GetWorldY(*ScrollNodeListIter_Deref(it));
+        x = (s32)Pane_GetWorldX(*(void * *)ScrollNodeListIter_Deref(it));
+        y = (s32)Pane_GetWorldY(*(void * *)ScrollNodeListIter_Deref(it));
         s32 visible = 1;
         if (ScrollListBase_GetCullAxes(self) & 2) {
             if ((f32)x < rect.l || (f32)x > rect.r) {
@@ -692,9 +680,9 @@ extern "C" void PageScrollList_CullRowsByClip(u8 *self) {
         }
         if (visible) {
             (*(VObj59A548 **)ScrollNodeListIter_Deref(it))->vf10(1);
-            PageScrollList_SetRowAlpha(self, *ScrollNodeListIter_Deref(it), 1, scale);
+            PageScrollList_SetRowAlpha(self, *(void * *)ScrollNodeListIter_Deref(it), 1, scale);
         } else {
-            PageScrollList_SetRowAlpha(self, *ScrollNodeListIter_Deref(it), 1, 1.0f);
+            PageScrollList_SetRowAlpha(self, *(void * *)ScrollNodeListIter_Deref(it), 1, 1.0f);
             (*(VObj59A548 **)ScrollNodeListIter_Deref(it))->vf10(0);
         }
     }
@@ -787,7 +775,6 @@ extern "C" s32 PageScrollList_CalcScrollDistance(u8 *arg0, s32 arg1) {
 extern "C" void PageScrollList_CullRowsByClip(u8 *);
 extern "C" void PageScrollList_UpdateEdgeFade(u8 *);
 extern "C" void PageScrollList_UpdateVisibleRows(u8 *, f32);
-extern "C" s32 ScrollBar_IsAnimating(void *);
 /* Updates row culling or edge fading while the list or scroll bar is sliding. */
 extern "C" s32 PageScrollList_UpdateSlide(u8 *arg0) {
     struct S { u8 pad[0x668]; u8 a : 1; u8 b : 1; u8 c : 6; } *p = (struct S *)arg0;
@@ -814,8 +801,6 @@ extern "C" s32 PageScrollList_UpdateSlide(u8 *arg0) {
 #pragma fp_contract off
 /* Gradually fades the edge rows in and out as the list slides. */
 extern "C" void PageScrollList_UpdateEdgeFade(u8 *self) {
-    extern void *ScrollNodeList_GetAt(void *, s32);
-    extern int ScrollNodeList_IsEmpty(void *);
     extern f32 Slide_GetProgress(u8 *);
     extern s32 ScrollListBase_GetVisibleItems(u8 *);
     f32 a;
@@ -842,12 +827,12 @@ extern "C" void PageScrollList_UpdateEdgeFade(u8 *self) {
     next = i + 1;
     n = ListCursor_GetCount(self + 0x38);
     if ((u32)i < n) {
-        (*(VObj59A548 **)ScrollNodeList_GetAt(self + 0xac, i))->vf10(1);
-        ((void (*)(void *, f32))Node_SetAlphaTree)(*(void **)ScrollNodeList_GetAt(self + 0xac, i), a);
+        (*(VObj59A548 **)ScrollNodeList_GetAt(self + 0xac, (void *)i))->vf10(1);
+        ((void (*)(void *, f32))Node_SetAlphaTree)(*(void **)ScrollNodeList_GetAt(self + 0xac, (void *)i), a);
     }
     if ((u32)next < n) {
-        (*(VObj59A548 **)ScrollNodeList_GetAt(self + 0xac, next))->vf10(1);
-        ((void (*)(void *, f32))Node_SetAlphaTree)(*(void **)ScrollNodeList_GetAt(self + 0xac, next), b);
+        (*(VObj59A548 **)ScrollNodeList_GetAt(self + 0xac, (void *)next))->vf10(1);
+        ((void (*)(void *, f32))Node_SetAlphaTree)(*(void **)ScrollNodeList_GetAt(self + 0xac, (void *)next), b);
     }
     }
 }
@@ -975,10 +960,8 @@ extern "C" void fn_1_59AF60(void);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-extern int ScrollNodeList_IsEmpty(void *);
 
 #pragma fp_contract off
-void *ScrollNodeList_GetAt(void *, s32);
 void *ScrollListBase_GetClipNode(void *arg0);
 void *ScrollListBase_GetContentNode(void *arg0);
 /* Calculates and enables the clipping rectangle from the first row and visible line count. */
@@ -1005,7 +988,6 @@ int ScrollListBase_GetSlide(u8 *arg0);
 /* Gets the slide animator of a read-only scrolling list. */
 int ScrollListBase_GetSlideConst(u8 *arg0);
 
-extern void ListCursor_SetColumns(void *, s32);
 extern s32 ScrollListBase_CountLines(void *, s32);
 
 /* Gets the clipping layer node of a scrolling list. */
@@ -1029,7 +1011,6 @@ extern s32 ListCursor_MoveDown(void *);
 extern s32 ListCursor_MoveDown(void *);
 extern s32 ListCursor_MoveRight(void *);
 
-extern s32 ListCursor_GetCount(void *);
 /* Translates a logical list direction into up, down, left, or right based on list orientation. */
 s32 ScrollListBase_MapDirection(u8 *arg0, s32 arg1);
 

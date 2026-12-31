@@ -28,13 +28,16 @@
 #include "game/ui/stretch_frame.h"
 #include "game/ui/text_window.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "engine/2d/picture_group.h"
+#include "game/life/life_team_role.h"
+#include "game/season/season_save.h"
+#include "game/ui/label_and_slides.h"
 struct T555A84 { s32 a, b, c; };
 struct TT555A84 { struct T555A84 t[4]; };
 extern struct TT555A84 lbl_1_rodata_2AE28;
 void LifeSaveMenu_SetHandler(void *, struct T555A84 *);
 extern void *lbl_1_data_137E70[];
-void *SeasonSaveReader_Get(void);
-void SeasonSaveReader_StartCheck(void *, s32);
 #pragma cplusplus on
 class VDel444870 {
 public:
@@ -79,12 +82,9 @@ public:
     virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(int, int);
 };
-extern "C" int SeasonSaveReader_IsOpen(void);
 extern "C" int SeasonSaveReader_IsDone(void *);
 extern "C" int SeasonSaveReader_HasSucceeded(void *);
 extern "C" int SeasonSaveReader_WasRefused(void *);
-extern "C" int SeasonSaveReader_GetLifeBlock(void *);
-extern "C" void LifeSaveCard_SetSave(void *, int, int, int);
 #pragma cplusplus reset
 extern void *lbl_1_data_1380A8[];
 extern void *lbl_1_data_138110[2];
@@ -100,7 +100,6 @@ typedef struct {
     u16 id;
 } DatedEntry4443C0;
 extern const u16 lbl_1_rodata_2AE10[4];
-void Layout_LoadPoint(void *, void *, void *);
 void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 class VObj44522C {
@@ -113,7 +112,7 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *LifeTitlesMenu_Create(void *);
 extern void LifeTitlesMenu_Build(void *);
-extern void *Screen_GetLayer(void *, s32);
+extern s32 Screen_GetLayer(void *, s32);
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
 extern u8 *gMatch;
 #pragma cplusplus on
@@ -124,8 +123,6 @@ public:
     virtual void v08(); virtual void v0C(); virtual void v10(s32);
 };
 #endif
-extern "C" VObj445428 *Picture_AddEmpty(void *);
-extern "C" void Picture_Load(void *, void *, void *);
 #pragma cplusplus reset
 typedef struct { s32 a, b, c, d; } V16S_43A200;
 void Screen_Update(void *);
@@ -146,7 +143,7 @@ s32 ListCursor_MoveRight(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern s32 PageArrows_GetIndex(s32);
+extern s32 PageArrows_GetIndex(void *);
 extern void Input_IsNextTabPressed(void *);
 extern void Input_IsPreviousTabPressed(void *);
 
@@ -251,7 +248,7 @@ extern void CursorFrame_SetSize(void *, f32, f32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern s32 PageArrows_GetIndex(s32);
+extern s32 PageArrows_GetIndex(void *);
 
 #pragma cplusplus reset
 
@@ -262,7 +259,7 @@ extern "C" void Window_SetImmediateDraw(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void LifeTextFrame_SetLine(void *, void *, s32);
 extern "C" void CursorFrame_SetSizeVector(void *, V16S_43A200 *);
-extern "C" s32 PageArrows_GetIndex(s32);
+extern "C" s32 PageArrows_GetIndex(void *);
 #pragma cplusplus on
 
 #pragma cplusplus off
@@ -810,35 +807,35 @@ extern "C" void LifeTitlesMenu_Build(void *self_) {
     n = Life_GetTitleCount(self);
     *(s32 *)(self + 0x2ccc) = n;
     *(s32 *)(self + 0x2cd0) = n == 0 ? 1 : (n - 1) / 40 + 1;
-    *(void **)(self + 0x2b98) = Picture_AddFromFile(Screen_GetLayer(self, 0xb), 0x1046, leftTex443, 0);
-    *(void **)(self + 0x2b9c) = Picture_AddFromFile(Screen_GetLayer(self, 0xc), 0x1046, rightTex443, 0);
-    *(V443D6C **)(self + 0x2ba0) = ((V443D6C *(*)(void *))SeasonHelpArrows_New)(Screen_GetLayer(self, 0xc));
+    *(void **)(self + 0x2b98) = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xb), 0x1046, leftTex443, 0);
+    *(void **)(self + 0x2b9c) = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xc), 0x1046, rightTex443, 0);
+    *(V443D6C **)(self + 0x2ba0) = ((V443D6C *(*)(void *))SeasonHelpArrows_New)((void *)Screen_GetLayer(self, 0xc));
     (*(V443D6C **)(self + 0x2ba0))->v3C(*(s32 *)(self + 0x2cd0));
     PageArrows_MoveIconsToLayout(*(void **)(self + 0x2ba0), 0x1046, arrowPos443);
     SeasonHelpArrows_SetButtonPositions(*(void **)(self + 0x2ba0), 0x1046, barPos443);
     SeasonHelpArrows_SetButtonPair(*(void **)(self + 0x2ba0), 0);
     for (i = 0, slot = self, ids = pagePos443; i < 3; i++, slot += 4, ids++) {
-        *(void **)(slot + 0x2ba4) = NumberText_Create(Screen_GetLayer(self, 0xc), 0, 0x10);
+        *(void **)(slot + 0x2ba4) = NumberText_Create((void *)Screen_GetLayer(self, 0xc), 0, 0x10);
         Pane_SetRoot(*(void **)(slot + 0x2ba4), 0);
         SeasonLayout_GetPicturePosition(&v, 0x1046, *ids);
         Pane_SetPos(*(void **)(slot + 0x2ba4), &v);
         NumberText_SetAlign(*(void **)(slot + 0x2ba4), 1);
     }
-    NumberText_SetValue(*(void **)(self + 0x2ba4), PageArrows_GetIndex(*(s32 *)(self + 0x2ba0)) + 1, 1, 0);
+    NumberText_SetValue(*(void **)(self + 0x2ba4), PageArrows_GetIndex((void *)(*(s32 *)(self + 0x2ba0))) + 1, 1, 0);
     NumberText_SetSymbol(*(void **)(self + 0x2ba8), 0xd);
     NumberText_SetValue(*(void **)(self + 0x2bac), *(s32 *)(self + 0x2cd0), 1, 0);
     if (*(s32 *)(self + 0x2cd0) > 9) {
         NumberText_GetDigitSize(*(void **)(self + 0x2bac), &a, &b);
         Pane_AddX(*(void **)(self + 0x2bac), (f32)a);
     }
-    *(void **)(self + 0x2bb0) = LifeTextFrame_New(Screen_GetLayer(self, 4), 0, 0x100, 0x40);
+    *(void **)(self + 0x2bb0) = LifeTextFrame_New((void *)Screen_GetLayer(self, 4), 0, 0x100, 0x40);
     Pane_SetRoot(*(void **)(self + 0x2bb0), 0);
     SeasonLayout_GetPicturePosition(&w, 0x1046, namePos443[0]);
     Pane_SetPos(*(void **)(self + 0x2bb0), &w);
     LifeTextFrame_SetLineCount(*(void **)(self + 0x2bb0), 2);
     LifeTextFrame_SetLineY(*(void **)(self + 0x2bb0), 8, 0);
     LifeTextFrame_SetLineSpacing(*(void **)(self + 0x2bb0), -4, 0);
-    *(void **)(self + 0x2bb4) = CursorFrame_New(Screen_GetLayer(self, 0xb), 0);
+    *(void **)(self + 0x2bb4) = CursorFrame_New((void *)Screen_GetLayer(self, 0xb), 0);
     Pane_SetRoot(*(void **)(self + 0x2bb4), 0);
     SeasonLayout_GetPictureSpanByPair(&d, 0x1046, cursorArea443);
     c = d;
@@ -847,7 +844,7 @@ extern "C" void LifeTitlesMenu_Build(void *self_) {
     SeasonLayout_GetPicturePosition(&e, 0x1046, cursorPos443[0]);
     Pane_SetPos(*(void **)(self + 0x2bb4), &e);
     ListCursor_InitGrid(self + 0x2bb8, 0x28, 0xa, 1, 0);
-    *(void **)(self + 0x2c24) = Window_New(Screen_GetLayer(self, 0xb));
+    *(void **)(self + 0x2c24) = Window_New((void *)Screen_GetLayer(self, 0xb));
     LifeTitlesMenu_ShowPage(self);
 }
 #pragma dont_inline reset
@@ -864,7 +861,7 @@ extern "C" void LifeTitlesMenu_ShowPage(u8 *arg0) {
     s32 i;
 
     if (*(s32 *)(arg0 + 0x2CCC) != 0) {
-        sel = PageArrows_GetIndex(*(s32 *)(arg0 + 0x2BA0));
+        sel = PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2BA0)));
         LifeTitlesMenu_ReadPage(arg0, sel);
         NumberText_SetValue(*(void **)(arg0 + 0x2BA4), sel + 1, 1, 0);
         Window_ClearDrawLists(*(void **)(arg0 + 0x2C24));
@@ -954,9 +951,7 @@ extern "C" void LifeTitlesMenu_ReadPage(void *arg0, s32 arg1) {
 }
 
 extern "C" const u16 lbl_1_rodata_14CF2;
-extern "C" void LifeTextFrame_ShowLine(void *, s32, s32);
 extern "C" void LifeTextFrame_SetLine(void *, void *, s32);
-extern "C" void *Text_Append(void *, void *);
 extern "C" void *Text_FormatNumber(s32);
 /* Writes the title under the cursor and the day he won it. */
 extern "C" void LifeTitlesMenu_ShowText(u8 *arg0, s32 arg1) {
@@ -973,15 +968,15 @@ extern "C" void LifeTitlesMenu_ShowText(u8 *arg0, s32 arg1) {
         Text_Copy(buf, LifeText_Get(0x2B, id));
         sep[1] = lbl_1_rodata_2AE10[1];
         sep[0] = lbl_1_rodata_14CF2;
-        Text_Append(buf, sep);
+        Text_Append((u16 *)buf, (u16 *)sep);
         year = M2C_FIELD(slot, DatedEntry4443C0 **, 0x2C28)->year + 1900;
         month = M2C_FIELD(slot, DatedEntry4443C0 **, 0x2C28)->month;
         day = M2C_FIELD(slot, DatedEntry4443C0 **, 0x2C28)->day;
-        Text_Append(buf, Text_FormatNumber(month));
-        Text_Append(buf, LifeText_Get(0x2C, 1));
-        Text_Append(buf, Text_FormatNumber(day));
-        Text_Append(buf, LifeText_Get(0x2C, 2));
-        Text_Append(buf, Text_FormatNumber(year));
+        Text_Append((u16 *)buf, (u16 *)Text_FormatNumber(month));
+        Text_Append((u16 *)buf, (u16 *)LifeText_Get(0x2C, 1));
+        Text_Append((u16 *)buf, (u16 *)Text_FormatNumber(day));
+        Text_Append((u16 *)buf, (u16 *)LifeText_Get(0x2C, 2));
+        Text_Append((u16 *)buf, (u16 *)Text_FormatNumber(year));
         LifeTextFrame_SetLine(M2C_FIELD(arg0, void **, 0x2BB0), buf, 0);
     } else {
         LifeTextFrame_ShowLine(M2C_FIELD(arg0, void **, 0x2BB0), 0, 0);
@@ -1035,7 +1030,7 @@ void LifeRecordBookMenu_Update(void) { SeasonRecordBookMenu_Update(); }
 
 /* Adds the page tabs of the record book. */
 void LifeRecordBookMenu_AddPages(void *arg0) {
-    void *r = HelpPane_New(arg0, Screen_GetLayer(arg0, 0xB), 1);
+    void *r = HelpPane_New(arg0, (void *)Screen_GetLayer(arg0, 0xB), 1);
     M2C_FIELD(arg0, void **, 0x2B98) = r;
 }
 
@@ -1097,7 +1092,6 @@ void LifeSaveMenu_Init(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void SeasonSaveReader_Forget(void);
 /* Frees everything the screen that saves the MLB Life game built. */
 extern "C" void LifeSaveMenu_Release(void *arg0) {
     if (M2C_FIELD(arg0, VDel444870 **, 0x2C54) != 0) {
@@ -1208,8 +1202,8 @@ extern "C" void LifeSaveMenu_SetHandler(void *__restrict arg0, struct T555A84 *_
 
 #pragma cplusplus on
 extern "C" int SeasonSaveReader_IsSlotUsable(void *, int);
-extern "C" int SeasonSaveReader_GetLifeSummary(void *, int);
-extern "C" int SeasonSaveReader_GetLastSlot(void *);
+extern "C" u8 *SeasonSaveReader_GetLifeSummary(void *, s32);
+extern "C" void *SeasonSaveReader_GetLastSlot(void *);
 extern "C" void LifeSaveMenu_PlaceCursor(void *);
 /* Waits until the saved games are read and shows them on the three cards. */
 extern "C" void LifeSaveMenu_WaitRead(void *self) {
@@ -1224,13 +1218,13 @@ extern "C" void LifeSaveMenu_WaitRead(void *self) {
             p = SeasonSaveReader_Get();
             if (SeasonSaveReader_HasSucceeded(p) != 0) {
                 a0 = SeasonSaveReader_IsSlotUsable(p, 0);
-                b0 = SeasonSaveReader_GetLifeSummary(p, 0);
-                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(arg0 + 0x2C68), 0, b0, a0);
+                b0 = (s32)SeasonSaveReader_GetLifeSummary(p, 0);
+                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(arg0 + 0x2C68), 0, (void *)b0, a0);
                 a1 = SeasonSaveReader_IsSlotUsable(p, 1);
-                b1 = SeasonSaveReader_GetLifeSummary(p, 1);
-                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(arg0 + 0x2C6C), 1, b1, a1);
-                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(arg0 + 0x2C70), 2, SeasonSaveReader_GetLifeSummary(p, 2), SeasonSaveReader_IsSlotUsable(p, 2));
-                v = SeasonSaveReader_GetLastSlot(p);
+                b1 = (s32)SeasonSaveReader_GetLifeSummary(p, 1);
+                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(arg0 + 0x2C6C), 1, (void *)b1, a1);
+                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(arg0 + 0x2C70), 2, (void *)SeasonSaveReader_GetLifeSummary(p, 2), SeasonSaveReader_IsSlotUsable(p, 2));
+                v = (s32)SeasonSaveReader_GetLastSlot(p);
                 if (v != -1) {
                     ListCursor_SetIndex(arg0 + 0x2BE8, v);
                 }
@@ -1243,8 +1237,7 @@ extern "C" void LifeSaveMenu_WaitRead(void *self) {
 #pragma cplusplus reset
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 extern "C" void *LifeText_Get(s32, s32);
-extern "C" s32 YesNoWindow_SetText(...);
-extern "C" void SeasonSaveReader_StartSave(u8 *, s32);
+extern "C" void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 extern "C" s32 SeasonSaveReader_MustReload(void *);
 void LifeSaveMenu_PlaceCursor(void *arg0);
 void LifeSaveMenu_SetState(void *arg0, s32 arg1);
@@ -1366,7 +1359,7 @@ extern "C" void LifeSaveMenu_WaitSave(Obj445038 *arg0) {
         if (SeasonSaveReader_IsDone(SeasonSaveReader_Get()) != 0) {
             if (SeasonSaveReader_HasSucceeded(SeasonSaveReader_Get()) != 0) {
                 LifeSaveCard_SetSave(LifeSaveCardHolder_Get(p + 0x2C68 + ListCursor_GetIndex(p + 0x2BE8) * 4),
-                              (u16)ListCursor_GetIndex(p + 0x2BE8), SeasonSaveReader_GetLifeBlock(SeasonSaveReader_Get()), 1);
+                              (u16)ListCursor_GetIndex(p + 0x2BE8), (void *)((s32)SeasonSaveReader_GetLifeBlock(SeasonSaveReader_Get())), 1);
                 if (mode == 0x14F) {
                     arg0->vfC0(5, 0);
                     Screen_SetState(arg0, 7);
@@ -1427,8 +1420,8 @@ struct Obj445344 { u8 pad[0x2BB0]; f32 m2BB0[4]; f32 m2BC0[4]; f32 m2BD0[2]; };
 extern "C" void LifeSaveMenu_CalcPlaces(void *self) {
     Obj445344 *arg0 = (Obj445344 *)self;
     f32 t;
-    Layout_LoadPoint(arg0->m2BB0, lbl_1_data_1380A8[0], lbl_1_data_138110[0]);
-    Layout_LoadPoint(arg0->m2BC0, lbl_1_data_1380A8[0], lbl_1_data_138110[1]);
+    Layout_LoadPoint(arg0->m2BB0, (s32)lbl_1_data_1380A8[0], (s32)lbl_1_data_138110[0]);
+    Layout_LoadPoint(arg0->m2BC0, (s32)lbl_1_data_1380A8[0], (s32)lbl_1_data_138110[1]);
     arg0->m2BD0[0] = arg0->m2BB0[0];
     t = (*(const f32 *)lbl_1_rodata_2AE58) * arg0->m2BC0[1];
     arg0->m2BD0[1] = t - arg0->m2BB0[1];
@@ -1446,11 +1439,9 @@ public:
 };
 #endif
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern "C" void *LifeSaveCard_New(u32, void *);
 extern "C" void LifeSaveCardHolder_Set(void *, void *);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void Layout_LoadPoint(void *, void *, void *);
-extern "C" void *Screen_GetLayer(void *, s32);
+extern "C" s32 Screen_GetLayer(void *, s32);
 #pragma cplusplus reset
 void LifeSaveMenu_InitCursor(void *);
 extern void LifeSaveMenu_CalcPlaces(void *);
@@ -1474,9 +1465,9 @@ void LifeSaveMenu_BuildParts(void *arg0) {
 /* Adds the title of the screen that saves the game. */
 extern "C" void LifeSaveMenu_BuildTitle(void *arg0) {
     VObj445428 *obj;
-    obj = Picture_AddEmpty(Screen_GetLayer(arg0, 0xC));
+    obj = (VObj445428 *)Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
     M2C_FIELD(arg0, VObj445428 **, 0x2C5C) = obj;
-    Picture_Load(obj, lbl_1_data_1380A8[0], lbl_1_data_138100);
+    Picture_Load(obj, (s32)lbl_1_data_1380A8[0], (s32)lbl_1_data_138100);
     M2C_FIELD(arg0, VObj445428 **, 0x2C5C)->v10(1);
 }
 
@@ -1487,10 +1478,10 @@ extern "C" void LifeSaveMenu_BuildExitButton(void *arg0) {
     void **tbl = lbl_1_data_1380A8;
     VObj445428 *obj;
     Math_ClearVec4(buf);
-    Layout_LoadPoint(buf, tbl[0], tbl[24]);
-    obj = Picture_AddEmpty(Screen_GetLayer(arg0, 0xC));
+    Layout_LoadPoint(buf, (s32)tbl[0], (s32)tbl[24]);
+    obj = (VObj445428 *)Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
     M2C_FIELD(arg0, VObj445428 **, 0x2C60) = obj;
-    Picture_Load(obj, tbl[6], tbl[23]);
+    Picture_Load(obj, (s32)tbl[6], (s32)tbl[23]);
     Pane_SetPos(M2C_FIELD(arg0, VObj445428 **, 0x2C60), buf);
     M2C_FIELD(arg0, VObj445428 **, 0x2C60)->v10(1);
 }
@@ -1499,7 +1490,7 @@ extern "C" void LifeSaveMenu_BuildExitButton(void *arg0) {
 /* Adds the yes or no window of the screen that saves. */
 extern "C" void LifeSaveMenu_BuildQuestion(void *arg0) {
     void *obj;
-    obj = YesNoWindow_Add(Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
+    obj = YesNoWindow_Add((void *)Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
     M2C_FIELD(arg0, void **, 0x2C64) = obj;
     fn_1_4C488(obj, 0);
 }
@@ -1511,7 +1502,7 @@ extern "C" void LifeSaveMenu_BuildCards(u8 *arg0) {
     u8 i;
     for (i = 0; i < 3; i++) {
         p = arg0 + 0x2C68 + i * 4;
-        LifeSaveCardHolder_Set(p, LifeSaveCard_New(i, Screen_GetLayer(arg0, 8)));
+        LifeSaveCardHolder_Set(p, LifeSaveCard_New((void *)i, (void *)Screen_GetLayer(arg0, 8)));
         Pane_SetPos(LifeSaveCardHolder_Get(p), arg0 + 0x2BB0 + i * 0x10);
         LifeSaveCardHolder_Get(p)->v10(1);
     }
@@ -1523,15 +1514,15 @@ extern "C" void LifeSaveMenu_BuildCursors(void *arg0) {
     const f32 *k = lbl_1_rodata_2AE20;
     VObj44522C *obj;
     Math_ClearVec4(buf);
-    obj = (VObj44522C *)CursorFrame_New(Screen_GetLayer(arg0, 0xD), 0);
+    obj = (VObj44522C *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
     M2C_FIELD(arg0, VObj44522C **, 0x2C54) = obj;
     Pane_SetRoot(obj, 0);
     Pane_SetPos(M2C_FIELD(arg0, VObj44522C **, 0x2C54), (u8 *)arg0 + ListCursor_GetIndex((u8 *)arg0 + 0x2BE8) * 16 + 0x2BB0);
     CursorFrame_SetSize(M2C_FIELD(arg0, VObj44522C **, 0x2C54), k[15], k[16]);
     CursorFrame_SetStill(M2C_FIELD(arg0, VObj44522C **, 0x2C54), 1);
     M2C_FIELD(arg0, VObj44522C **, 0x2C54)->v10(1);
-    Layout_LoadPoint(buf, lbl_1_data_1380A8[0], lbl_1_data_138108);
-    obj = (VObj44522C *)CursorFrame_New(Screen_GetLayer(arg0, 0xD), 0);
+    Layout_LoadPoint(buf, (s32)lbl_1_data_1380A8[0], (s32)lbl_1_data_138108);
+    obj = (VObj44522C *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
     M2C_FIELD(arg0, VObj44522C **, 0x2C58) = obj;
     Pane_SetRoot(obj, 0);
     Pane_SetPos(M2C_FIELD(arg0, VObj44522C **, 0x2C58), buf);

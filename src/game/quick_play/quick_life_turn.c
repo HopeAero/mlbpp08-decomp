@@ -22,6 +22,11 @@
 #include "game/ui/number_text.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "engine/file/file_data.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/match/match_load.h"
+#include "game/ui/panel.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -89,7 +94,7 @@ class VCls501FE8 { public: virtual void vf08(s32); };
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Show(void *, s32, void *);
+extern s32 PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
     u8 pad0[0x38];
@@ -123,8 +128,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Screen_CreatePanel(s32, s32);
-extern s16 *Layout_GetPlace(s32, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -259,7 +262,6 @@ typedef struct Entry4E2724 {
 
 #pragma dont_inline reset
 
-extern void *FileData_GetAddress(int, void *);
 
 #pragma function_align 4
 
@@ -392,8 +394,6 @@ typedef struct NumberLayout4EA854 {
     u8 decimals;
 } NumberLayout4EA854;
 
-s32 FileData_LoadPalette(s32, s32);
-void Picture_SetData(void *, s32);
 
 
 #pragma cplusplus on
@@ -920,7 +920,6 @@ u8 fn_1_7DAA8(void *);
 u8 Match_FindTeamPitcherRow(void *);
 void *Match_GetRowPlayerRecord(void *, u8);
 u8 Match_GetRowPosition(void *, u8);
-void *Screen_CreatePanel(s32, s32);
 void Pane_SetPos(void *, void *);
 u8 Match_GetInning(void);
 u8 Match_GetHalfInning(void);
@@ -928,14 +927,13 @@ Record_512624 *Match_GetRowBattingRecord(void *, u8);
 Pitching_512624 *Match_GetRowPitchingRecord(void *, u8);
 Pitching_512624 *Match_GetPitchingRecord(void *, u8);
 void Picture_SetPalettes(void *, void *);
-u16 *Text_GetPlateResultWord(u8);
 u16 Match_GetRowPlayerId(void *, u8);
 u16 Match_GetPlayerId(void *, u8);
 void PlayerRowList_Create(void *);
 void PlayerRowList_Clear(void *);
 u8 PlayerRowList_GetCount(void *);
 u8 PlayerRowList_GetAt(void *, u8);
-void *Match_GetSideOf(void *);
+s32 Match_GetSideOf(void *);
 void Match_ListPitchersUsed(void *, void *);
 extern const u16 lbl_1_rodata_14CF4;
 }
@@ -972,14 +970,14 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
     for (i = 0; i < 3; i++) {
         SurfBuilder_AddGroup(self->frameImages, 0x1040, frameIds_512624[i]);
     }
-    Picture_SetData(self->frame, (s32)SurfBuilder_Build(self->frameImages, 1));
+    Picture_SetData(self->frame, (void *)SurfBuilder_Build(self->frameImages, 1));
     {
         Point_512624 topLeft, bottomRight;
         Math_ClearVec4(&topLeft);
         Math_ClearVec4(&bottomRight);
         Layout_LoadPoint(&topLeft, 0x1040, cornerIds_512624[0]);
         Layout_LoadPoint(&bottomRight, 0x1040, cornerIds_512624[1]);
-        self->box = Screen_CreatePanel((s32)self->frame, 1);
+        self->box = Screen_CreatePanel((void *)self->frame, 1);
         Pane_SetRoot(self->box, 0);
         Pane_SetPos(self->box, &topLeft);
         ((Sprite_512624 *)self->box)->vf40(bottomRight.x - topLeft.x);
@@ -1017,7 +1015,7 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
             SurfBuilder_AddFromFileAt(self->fieldImages, 0x1040, runnerId_512624, place[0], place[1]);
         }
     }
-    Picture_SetData(self->field, (s32)SurfBuilder_Build(self->fieldImages, 1));
+    Picture_SetData(self->field, (void *)SurfBuilder_Build(self->fieldImages, 1));
     ((Sprite_512624 *)self->line)->vf10(pitcher != 1);
     SurfBuilder_Clear(self->textImages);
 
@@ -1057,7 +1055,7 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
         } else {
             Layout_LoadPoint(&at, 0x1040, battingPlaceIds_512624[0]);
         }
-        self->unit = FileData_LoadPalette(0x1040, 0x4001E440);
+        self->unit = (s32)FileData_LoadPalette(0x1040, 0x4001E440);
         self->unitArgs.count = 1;
         self->unitArgs.ids = &self->unit;
         NumberText_SetKind(self->numbers[1], 4);
@@ -1126,7 +1124,7 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
         }
         ((Text_512624 *)self->line)->vf40(text);
         ((Sprite_512624 *)self->line)->vf10(1);
-        Picture_SetData(self->texts, (s32)SurfBuilder_Build(self->textImages, 1));
+        Picture_SetData(self->texts, (void *)SurfBuilder_Build(self->textImages, 1));
     } else {
         Pitching_512624 *pitching;
     u8 half;
@@ -1142,7 +1140,7 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
         } else {
             Layout_LoadPoint(&at, 0x1040, countPlaceIds_512624[0]);
         }
-        self->unit = FileData_LoadPalette(0x1040, 0x4001E440);
+        self->unit = (s32)FileData_LoadPalette(0x1040, 0x4001E440);
         self->unitArgs.count = 1;
         self->unitArgs.ids = &self->unit;
         NumberText_SetKind(self->numbers[1], 4);
@@ -1188,7 +1186,7 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
             u8 list[0x30];
             PlayerRowList_Create(list);
             PlayerRowList_Clear(list);
-            Match_ListPitchersUsed(Match_GetSideOf(team), list);
+            Match_ListPitchersUsed((void *)Match_GetSideOf(team), list);
             for (k = 0; k < PlayerRowList_GetCount(list); k++) {
                 if (Life_GetPlayerId() == Match_GetPlayerId(team, PlayerRowList_GetAt(list, k))) {
                     pitching = Match_GetPitchingRecord(team, PlayerRowList_GetAt(list, k));
@@ -1202,7 +1200,7 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
         NumberText_SetValue(self->numbers[3], pitching->strikeouts, 1, 0);
         NumberText_SetValue(self->numbers[4], pitching->hits, 1, 0);
         NumberText_SetValue(self->numbers[5], pitching->walks + pitching->hitBatters, 1, 0);
-        Picture_SetData(self->texts, (s32)SurfBuilder_Build(self->textImages, 1));
+        Picture_SetData(self->texts, (void *)SurfBuilder_Build(self->textImages, 1));
         ((Sprite_512624 *)self->numbers[0])->vf10(0);
     }
 }
@@ -1255,7 +1253,7 @@ void MiniMan_GetBodyPalette(int arg0) {
     if (Team_IsClub(arg0) == 0) {
         arg0 = 1;
     }
-    FileData_GetAddress(MiniMan_GetUniformFile(arg0), gMiniManBodyPalettes[arg0 - 1]);
+    FileData_GetAddress(MiniMan_GetUniformFile(arg0), (s32)gMiniManBodyPalettes[arg0 - 1]);
 }
 
 extern void *gMiniManCapPalettes[];
@@ -1263,7 +1261,7 @@ void MiniMan_GetCapPalette(int arg0) {
     if (Team_IsClub(arg0) == 0) {
         arg0 = 1;
     }
-    FileData_GetAddress(MiniMan_GetUniformFile(arg0), gMiniManCapPalettes[arg0 - 1]);
+    FileData_GetAddress(MiniMan_GetUniformFile(arg0), (s32)gMiniManCapPalettes[arg0 - 1]);
 }
 typedef struct { u8 pad[0x894]; u8 *p894; } O513904;
 extern void Pane_Update(void *);
@@ -1335,8 +1333,6 @@ typedef struct {
     void *pitcher;
 } Match_513AD0;
 extern void *lbl_1_bss_12068;
-void PitcherPanel_SetData(void *, s32, void *, u8, u16, u8, u8, u8);
-void *MatchLoad_Get(void);
 void *MatchLoad_IsOnField(s32 *);
 u16 Match_GetPlayerEra(void *, s32);
 #pragma use_lmw_stmw on
@@ -1353,7 +1349,7 @@ void QuickPlayScreen_FillPitcherPanel(void *panel, s32 kind) {
     }
     PitcherPanel_ShowPlayerName(panel, 0);
     if ((u32)kind == 2) {
-        if (MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
+        if (MatchLoad_IsOnField((void *)MatchLoad_Get()) != 0) {
             PitcherPanel_ShowPlayerName(panel, 1);
         }
         return;
@@ -1371,7 +1367,7 @@ void QuickPlayScreen_FillPitcherPanel(void *panel, s32 kind) {
     if (batter != 0 && state != 0 && pitcher != 0) {
         mark = PlayerPlate_ChooseBack(Player_GetMainPosition(batter), Player_GetAptitude(batter, 1), Player_GetAptitude(batter, 2), Player_GetAptitude(batter, 3), Player_GetAptitude(batter, 4),
                                Player_GetAptitude(batter, 5), Player_GetAptitude(batter, 6), Player_GetAptitude(batter, 7), Player_GetAptitude(batter, 8), Player_GetAptitude(batter, 9));
-        PitcherPanel_SetData(panel, 0, Player_GetSavedName(batter), mark, Match_GetPlayerEra(pitcher, hand), (*(u8 **)(state + 0x14))[0x10], gAtBat[0x375D8], Player_GetOriginIcon(batter));
+        PitcherPanel_SetData(panel, 0, Player_GetSavedName(batter), (u8)mark, Match_GetPlayerEra(pitcher, hand), (u8)((*(u8 **)(state + 0x14))[0x10]), (u8)gAtBat[0x375D8], (u8)Player_GetOriginIcon(batter));
     }
 }
 #pragma use_lmw_stmw reset

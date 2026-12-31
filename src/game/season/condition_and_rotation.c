@@ -16,6 +16,7 @@
 #include "game/season/team_score_list.h"
 #include "game/ui/scroll_window.h"
 #include "game/season/player_search.h"
+#include "engine/file/file_data.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -69,7 +70,6 @@ static inline void *Q57C96C_At(const Q57C96C_It *it) {
 static inline int Q57C96C_EqVal(const Q57C96C_It *a, u8 *cont, u32 idx) {
     return a->cont == cont && a->idx == idx;
 }
-extern s32 FileData_LoadPalette(s32, s32);
 extern void Picture_LoadPalettes(void *, s32, void *);
 void **ModeMatch_InitBase(void **arg0);
 extern u8 *gMatch;
@@ -143,7 +143,7 @@ void *lbl_1_data_14B6A0[15] = {
 void *lbl_1_data_14B6DC[3] = { 0, 0, (void *)ModeMatch_DestroyBase };
 extern void *lbl_1_data_14BB30[];
 
-extern s32 MatchTeam_GetSeasonTeam(void *);
+extern s32 MatchTeam_GetSeasonTeam(u8 *);
 
 void *gLineupFiller[2];
 extern void *lbl_1_data_14B650[];
@@ -330,7 +330,7 @@ void PaletteWindow_OnAttach(void *arg0) {
 void PaletteWindow_SetPalette(u8 *self, s32 arg1, s32 arg2) {
     Q57C96C_It it;
     u8 *cont;
-    *(s32 *)(self + 0x448) = FileData_LoadPalette(arg1, arg2);
+    *(s32 *)(self + 0x448) = (s32)FileData_LoadPalette(arg1, arg2);
     *(u8 **)(self + 0x444) = self + 0x448;
     cont = (u8 *)Window_GetPictureList(self);
     it.idx = 0;
@@ -341,12 +341,11 @@ void PaletteWindow_SetPalette(u8 *self, s32 arg1, s32 arg2) {
     }
 }
 
-extern void *FileData_GetAddress(s32, void *);
 /* Gives one of the written texts of Season and MLB Life by its group and number. */
 void Text_GetSeasonText(s32 arg0, s32 arg1) {
-    s32 *p = FileData_GetAddress(0xadf, (void *)(0x40010000 - 0x1660));
-    p = FileData_GetAddress(0xadf, (void *)p[arg0]);
-    FileData_GetAddress(0xadf, (void *)p[arg1]);
+    s32 *p = FileData_GetAddress(0xadf, (s32)((0x40010000 - 0x1660)));
+    p = FileData_GetAddress(0xadf, (s32)p[arg0]);
+    FileData_GetAddress(0xadf, (s32)p[arg1]);
 }
 
 void *ModeMatch_Create(u8 *arg0) {
@@ -433,7 +432,7 @@ void ModeMatch_StoreMatchResult(u8 *arg0) {
             p = base + 0x6D8;
             q = base + 0xF74;
         }
-        if (a == MatchTeam_GetSeasonTeam(p)) {
+        if (a == MatchTeam_GetSeasonTeam((u8 *)p)) {
             ModeMatch_StoreResult(arg0, p, q, 0);
         } else {
             ModeMatch_StoreResult(arg0, p, q, 1);
@@ -487,11 +486,11 @@ void ModeMatch_GetTeamsBySide(void *arg0, s32 *arg1, s32 *arg2) {
     extern u8 *gGameState;
     u16 v = *(u16 *)(gGameState + 4);
     if (v == 0) {
-        *arg2 = MatchTeam_GetSeasonTeam(gMatch + 0x6D8);
-        *arg1 = MatchTeam_GetSeasonTeam(gMatch + 0xF74);
+        *arg2 = MatchTeam_GetSeasonTeam((u8 *)(gMatch + 0x6D8));
+        *arg1 = MatchTeam_GetSeasonTeam((u8 *)(gMatch + 0xF74));
     } else if (v == 1) {
-        *arg1 = MatchTeam_GetSeasonTeam(gMatch + 0x6D8);
-        *arg2 = MatchTeam_GetSeasonTeam(gMatch + 0xF74);
+        *arg1 = MatchTeam_GetSeasonTeam((u8 *)(gMatch + 0x6D8));
+        *arg2 = MatchTeam_GetSeasonTeam((u8 *)(gMatch + 0xF74));
     }
 }
 #pragma cplusplus on
@@ -524,8 +523,8 @@ extern "C" void ModeMatch_StoreResult(void *self, void *home, void *visitor, s32
         TirednessRules_TakeMatchEnergy(TirednessRules_Get(), home);
         TirednessRules_TakeMatchEnergy(TirednessRules_Get(), visitor);
         if (ModeMatch_UsesSeasonStats((s32 *)ModeMatch_Get()) != 0) {
-            Rotation_AdvanceTurn((void *)MatchTeam_GetSeasonTeam(home));
-            Rotation_AdvanceTurn((void *)MatchTeam_GetSeasonTeam(visitor));
+            Rotation_AdvanceTurn((void *)MatchTeam_GetSeasonTeam((u8 *)home));
+            Rotation_AdvanceTurn((void *)MatchTeam_GetSeasonTeam((u8 *)visitor));
         }
     }
     if (mode == 2) {
@@ -541,8 +540,8 @@ extern "C" void ModeMatch_StoreResult(void *self, void *home, void *visitor, s32
         ((Game57CF80 *)self)->skip(home, visitor, mode);
     }
     if (((Game57CF80 *)self)->counts() != 0 && ModeMatch_UsesSeasonStats((s32 *)ModeMatch_Get()) != 0) {
-        ((Game57CF80 *)self)->finishTeam(MatchTeam_GetSeasonTeam(home));
-        ((Game57CF80 *)self)->finishTeam(MatchTeam_GetSeasonTeam(visitor));
+        ((Game57CF80 *)self)->finishTeam(MatchTeam_GetSeasonTeam((u8 *)home));
+        ((Game57CF80 *)self)->finishTeam(MatchTeam_GetSeasonTeam((u8 *)visitor));
         if (((Game57CF80 *)self)->v28() != 0) {
             SeasonFeats_StoreMatch();
         }
@@ -587,7 +586,7 @@ s32 Match_GetFirstScoringTeam(void) {
     if (idx > 1) {
         return 0x2C;
     }
-    return MatchTeam_GetSeasonTeam(gMatch + idx * 0x89C + 0x6D8);
+    return MatchTeam_GetSeasonTeam((u8 *)(gMatch + idx * 0x89C + 0x6D8));
 }
 
 s32 Match_GetGoAheadTeam(void) {
@@ -595,7 +594,7 @@ s32 Match_GetGoAheadTeam(void) {
     if (idx > 1) {
         return 0x2C;
     }
-    return MatchTeam_GetSeasonTeam(gMatch + idx * 0x89C + 0x6D8);
+    return MatchTeam_GetSeasonTeam((u8 *)(gMatch + idx * 0x89C + 0x6D8));
 }
 
 s32 Match_GetOvertakenTeam(void) {
@@ -603,7 +602,7 @@ s32 Match_GetOvertakenTeam(void) {
     if (idx > 1) {
         return 0x2C;
     }
-    return MatchTeam_GetSeasonTeam(gMatch + idx * 0x89C + 0x6D8);
+    return MatchTeam_GetSeasonTeam((u8 *)(gMatch + idx * 0x89C + 0x6D8));
 }
 
 u8 fn_1_57D320(void *arg0, s32 arg1) { return 0; }

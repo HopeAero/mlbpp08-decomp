@@ -3,6 +3,7 @@
 #include "unk8003E330.h"
 #include "engine/gfx/random.h"
 #include "game/ui/page_scroll_list.h"
+#include "game/season/ui/season_screen.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -77,7 +78,6 @@ typedef struct Unk5C16D0 {
     s32 form : 6;
     u32 unk4_14 : 18;
 } Unk5C16D0;
-extern s32 SeasonTuning_GetValue(s32, s32);
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -259,10 +259,7 @@ static const s32 d_5BEDF0[30] = { 3, 2, 17, 18, 11, 25, 30, 20, 13, 15, 28, 22, 
 void Condition_SetEnergy(Unk5C15B0 *arg0, s32 arg1);
 
 #pragma dont_inline on
-#pragma cplusplus  on
-extern "C" s32 SeasonTuning_GetValue(s32, s32);
 
-#pragma cplusplus reset
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -345,7 +342,7 @@ void Condition_Init(Bf5C133C *arg0) {
 void Condition_Reset(Unk5C15B0 *arg0) {
     arg0->unk4_24 = 0;
     arg0->fatigue = 0;
-    arg0->energy = SeasonTuning_GetValue(0, 0);
+    arg0->energy = (s32)SeasonTuning_GetValue(0, 0);
     arg0->form = Random_GetRange(1, 4);
     if (arg0->fatigue <= 0) {
         if (arg0->absence == 2) {
@@ -355,13 +352,13 @@ void Condition_Reset(Unk5C15B0 *arg0) {
 }
 
 void Condition_SetEnergy(Unk5C15B0 *arg0, s32 arg1) {
-    s32 m = SeasonTuning_GetValue(0, 0);
+    s32 m = (s32)SeasonTuning_GetValue(0, 0);
     arg0->energy = arg1 < m ? arg1 : m;
 }
 
 void Condition_AddEnergy(Unk5C15B0 *arg0, s32 arg1) {
     s32 v = arg0->energy + arg1;
-    s32 m = SeasonTuning_GetValue(0, 0);
+    s32 m = (s32)SeasonTuning_GetValue(0, 0);
     if (m < v) {
         v = m;
     }
@@ -374,17 +371,17 @@ void *Condition_GetEnergy(void *arg0) {
 
 void Condition_SetFatigue(Unk5C15B0 *arg0, s32 arg1, s32 arg2) {
     int value = arg1;
-    int base = SeasonTuning_GetValue(3, 7);
-    int max = base + SeasonTuning_GetValue(3, 0);
+    int base = (s32)SeasonTuning_GetValue(3, 7);
+    int max = base + (s32)SeasonTuning_GetValue(3, 0);
     int limit;
     if (value < max) {
         max = value;
     }
     arg0->fatigue = max;
     if (arg2) {
-        limit = SeasonTuning_GetValue(3, 2);
+        limit = (s32)SeasonTuning_GetValue(3, 2);
     } else {
-        limit = SeasonTuning_GetValue(3, 3);
+        limit = (s32)SeasonTuning_GetValue(3, 3);
     }
     if (arg0->absence != 1) {
         if (arg0->fatigue - base >= limit) {
@@ -405,9 +402,9 @@ s32 Condition_GetFatigue_5C15BC(Unk5C15B0 *arg0) {
 
 void Condition_LowerFatigue(Unk5C15B0 *arg0, s32 arg1) {
     if (arg0->fatigue != 0) {
-        s32 v = arg0->fatigue - SeasonTuning_GetValue(3, 7);
+        s32 v = arg0->fatigue - (s32)SeasonTuning_GetValue(3, 7);
         arg0->fatigue = v & ~(v >> 31);
-        if (arg0->fatigue <= SeasonTuning_GetValue(3, 0) - arg1) {
+        if (arg0->fatigue <= (s32)SeasonTuning_GetValue(3, 0) - arg1) {
             if (arg0->absence == 2) {
                 arg0->absence = 0;
             }

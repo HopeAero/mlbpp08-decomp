@@ -55,6 +55,7 @@ void Stadium_GetViewPlane(f32 *, void *, s32);
 void Stadium_LoadLightSets(void *);
 void Stadium_LoadTurfDetail(void *);
 s32 Stadium_IsHomeTeamBatting(void *);
+void *Stadium_GetDugoutSpot(void *, s32);
 
 #ifdef __cplusplus
 }

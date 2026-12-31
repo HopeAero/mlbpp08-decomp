@@ -14,11 +14,11 @@
 #include "engine/file/disc_queue.h"
 #include "game/arrange/uniform_editor.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/file/file_data.h"
 extern void DividerLine_Build();
 extern void DividerPieceList_FreeLink(void *);
 
-extern void *Picture_ResolveData(s32, void *);
-extern s32 FileData_LoadPalette(s32, s32);
+extern void *Picture_ResolveData(s32, u32);
 #pragma cplusplus on
 class V5C510_Obj {
 public:
@@ -185,7 +185,7 @@ static inline void SetFrame_5A84C(u8 *arg0, s32 arg1) {
         p = (u8 *)ButtonIcon_GetKindData(*(u32 *)(arg0 + 0x1E0));
         if ((u32)arg1 < p[4]) {
             arg0[0x1E4] = arg1;
-            *(s32 *)(arg0 + 0x1F8) = FileData_LoadPalette(*(s32 *)p, ((s32 *)(p + 0xC))[(u8)arg1]);
+            *(s32 *)(arg0 + 0x1F8) = (s32)FileData_LoadPalette(*(s32 *)p, ((s32 *)(p + 0xC))[(u8)arg1]);
         }
     }
 }
@@ -722,7 +722,7 @@ void DividerLine_Build(u8 *obj) {
         u32 id[10] = { 0x400703B4, 0x40070324, 0x4007036C, 0x400702DC, 0x400703FC,
                        0x40070444, 0x4007048C, 0x400704D4, 0x4007051C, 0x40070564 };
         for (i = 0; i < 10; i++) {
-            u8 *tex = (u8 *)Picture_ResolveData(0x647, (void *)id[i]);
+            u8 *tex = (u8 *)Picture_ResolveData(0x647, (u32)((void *)id[i]));
             s16 *r;
             *(void **)(obj + i * 4 + 0xE4) = tex;
             r = *(s16 **)(tex + 0x18);

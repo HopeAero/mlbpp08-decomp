@@ -29,6 +29,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/team_logo.h"
 #include "game/arrange/arrange_team.h"
+#include "game/season/arrange_export_task.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -77,7 +78,7 @@ static inline s32 WeekEndDay(s32 week) {
 struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidates */
 struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 vf10(void *); };   /* 0x81049DDC: +0xC age of a player id, +0x10 a number of a record (draft row; probably its age) */
 #pragma cplusplus reset
-void SeasonTeamCell_SetTeam(void *, void *, s32, s32);
+void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 #pragma cplusplus on
 struct Ptmf640300 {
     u8 pad[0x2B98];
@@ -159,7 +160,6 @@ extern void *lbl_1_data_156B04[];
 extern void *lbl_1_data_156B28[];
 extern void *lbl_1_data_156B34[];
 extern void *SeasonModeTask_GetArrangeExport(void);
-extern int ArrangeExportTask_WasSaved(void *);
 extern void TeamGrid_SetCursorInUse(void *, s32);
 extern void TeamGrid_RefreshArrangeTeams(void *);
 extern int fn_1_64071C(u8 *arg0);
@@ -214,7 +214,7 @@ static inline void *L612A14_Init(void *p) {
     *(s32 *)((u8 *)p + 0xE0) = 0;
     return p;
 }
-extern void MenuButtonHolder_Init(void *, int);
+extern void MenuButtonHolder_Init(s32 *, s32);
 extern void SeasonTeamCellHolder_Init(void *, int);
 extern void *YesNoWindowHolder_Destroy(void *, s32);
 extern void *MenuButtonHolder_Destroy(void *, s32);
@@ -1826,7 +1826,7 @@ void *SeasonArrangeSaveMenu_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_156B40);
     *(L63F_Trip *)((u8 *)arg0 + 0x2B98) = *(L63F_Trip *)((u8 *)lbl_1_data_156AF8);
     CursorFrameHolder_Init((u8 *)arg0 + 0x2BA8, 0);
-    MenuButtonHolder_Init((u8 *)arg0 + 0x2BAC, 0);
+    MenuButtonHolder_Init((s32 *)((u8 *)arg0 + 0x2BAC), 0);
     WindowHolder_Init((u8 *)arg0 + 0x2BB0, 0);
     SeasonTeamCellHolder_Init((u8 *)arg0 + 0x2BB4, 0);
     __construct_array((u8 *)arg0 + 0x2BB8, YesNoWindowHolder_InitNull, YesNoWindowHolder_Destroy, 4, 2);
@@ -2064,15 +2064,12 @@ extern "C" void SeasonArrangeSaveMenu_FinishSavePrompt(u8 *arg0) {
 }
 
 extern "C" void *SeasonModeTask_GetArrangeExport(void);
-extern "C" int ArrangeExportTask_WasSaved(void *);
 extern "C" void TeamGrid_SetCursorInUse(void *, s32);
 extern "C" void TeamGrid_RefreshArrangeTeams(void *);
 extern "C" void *SeasonTeamCellHolder_Access(void *);
-extern "C" void SeasonTeamCell_SetTeam(void *, void *, s32, s32);
+extern "C" void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 extern "C" s32 Arrange_GetTeam(s32);
 extern "C" void *SeasonArrangeSaveMenu_CopyTeamForExport(void *, s32);
-extern "C" void ArrangeExport_BuildTeam(void *, s32);
-extern "C" void ArrangeExportTask_SaveTeam(void *);
 extern "C" int fn_1_64071C(u8 *arg0);
 extern void *lbl_1_data_156B28[];
 extern void *lbl_1_data_156B34[];
@@ -2083,7 +2080,7 @@ extern "C" int fn_1_64071C(u8 *arg0) {
 /* Shows the current Season club on the Arrange save screen. */
 extern "C" void SeasonArrangeSaveMenu_ShowUserTeam(u8 *arg0) {
     void *p = Season_GetUserTeam();
-    SeasonTeamCell_SetTeam(SeasonTeamCellHolder_Access(arg0 + 0x2BB4), p, 2, 0);
+    SeasonTeamCell_SetTeam(SeasonTeamCellHolder_Access(arg0 + 0x2BB4), (s32)p, 2, 0);
 }
 
 /* Prepares the selected team slot for saving the Season club. */
@@ -2092,7 +2089,7 @@ extern "C" void SeasonArrangeSaveMenu_PrepareTeamExport(u8 *arg0) {
     SeasonArrangeSaveMenu_CopyTeamForExport(arg0 + 0x2BC8, Arrange_GetTeam(*(s32 *)(arg0 + 0x2BC4)));
     SeasonModeTask_Get();
     q = SeasonModeTask_GetArrangeExport();
-    ArrangeExport_BuildTeam(q, *(s32 *)(arg0 + 0x2BC4) - 0x21);
+    ArrangeExport_BuildTeam(q, (void *)(*(s32 *)(arg0 + 0x2BC4) - 0x21));
     ArrangeExportTask_SaveTeam(q);
 }
 #pragma cplusplus off

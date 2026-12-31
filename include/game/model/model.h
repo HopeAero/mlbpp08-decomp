@@ -227,6 +227,11 @@ s32 PlatePitcherModel_Init(void *, void *);
 s32 PlateUmpireModel_Init(void *, void *);
 void PlateBatterModel_SetBatType(void *, s32);
 void PlateCatcherModel_SetSide(void *, s32);
+void FieldBat_SetType(void *, void *);
+void FieldBat_SetTransform(void *, void *);
+s32 BodyModel_Init(void *, void *, s32, s32, void *);
+s32 PieceModel_Init(void *, void *, s32, s32, s32, void *);
+void MenuBall_SetTransform(void *, void *);
 
 #ifdef __cplusplus
 }

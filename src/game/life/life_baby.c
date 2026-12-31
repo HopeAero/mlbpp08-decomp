@@ -148,7 +148,7 @@ s32 Life_TryBaby(void) {
 extern s32 lbl_1_data_13B2E8[2];
 extern void Pane_SetPos(void *, void *);
 void __destroy_arr(void *, void *, s32, s32);
-u8 *Life_GetFamilyMember(s32);
+s32 *Life_GetFamilyMember(s32);
 s32 LifeGirl_GetLook(s32);
 int Life_IsBabyExpected(void *arg0) {
     extern s32 Life_GetBabyDueDay(void *);
@@ -201,7 +201,7 @@ u8 Life_GetSpouseLook(s32 arg0) {
     u8 *p;
     if (100 <= arg0 && arg0 <= 106) {
         for (i = 0; i < 6; i++) {
-            p = Life_GetFamilyMember(i);
+            p = (u8 *)Life_GetFamilyMember(i);
             if (*(s32 *)p == 3) {
                 return p[0x1C];
             }

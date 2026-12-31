@@ -12,6 +12,8 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/window_box.h"
 #include "game/match/at_bat/broken_bat.h"
+#include "engine/2d/picture.h"
+#include "game/roster/player_code.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -50,7 +52,6 @@ static inline void advance115034(S115034 *p) {
     }
 }
 extern void Pane_Draw(void *);
-extern void *Picture_Create(void *);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 unk30; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -153,8 +154,6 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
     if (Unk153C98_changed(a) || Unk153C98_level(a, a->index + 1) != step) return 0;
     return 1;
 }
-extern s8 *Text_GetLanguage(void);
-extern s32 Picture_IsAutoPos(void *);
 extern s32 lbl_1_data_19EB0[];
 extern void *lbl_1_data_19F10[];
 extern void *Picture_ResolveData(s32, u32);
@@ -224,9 +223,6 @@ struct SeqVecRef {
 };
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern void *Picture_Destroy(void *, s32);
-extern void Picture_SetAutoPos(void*, s32);
-extern void Picture_SetData(void*, s32);
 
 typedef struct Unk1_bss_23118 {
     u8 pad0[0x13A];
@@ -412,7 +408,6 @@ static inline f32 *Vec4f_SetX101808(f32 *v, f32 x, const f32 *k) {
 #pragma opt_common_subs reset
 
 #pragma cplusplus on
-extern "C" void *Picture_Destroy(void *, s32);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -584,17 +579,16 @@ void *PositionBadge_New(void *arg0) {
         *(void **)p = ((u8 *)lbl_1_data_19F10);
     }
     Screen_AttachNode(p, (void *)arg0);
-    flag = *Text_GetLanguage() != 0;
+    flag = *(s8 *)Text_GetLanguage() != 0;
     sp = Picture_IsAutoPos(p);
     Picture_SetAutoPos(p, 0);
-    Picture_SetData(p, (s32)Picture_ResolveData(0x1F, lbl_1_data_19EB0[flag * 12]));
+    Picture_SetData(p, (void *)Picture_ResolveData(0x1F, lbl_1_data_19EB0[flag * 12]));
     Picture_SetAutoPos(p, sp);
     return p;
 }
 
 #pragma scheduling reset
 
-extern void *Picture_Destroy(void *, s32);
 /* Destroys a fielding position badge icon. */
 void* PositionBadge_Destroy(void* arg0, int arg1) {
     void* object = arg0;
@@ -611,12 +605,12 @@ void* PositionBadge_Destroy(void* arg0, int arg1) {
 void PositionBadge_SetPosition(void *arg0, u8 arg1) {
     u32 flag;
     s32 sp;
-    s8 b = *Text_GetLanguage();
+    s8 b = *(s8 *)Text_GetLanguage();
     s32 v = b;
     flag = (u32)(-v | v) >> 31;
     sp = Picture_IsAutoPos(arg0);
     Picture_SetAutoPos(arg0, 0);
-    Picture_SetData(arg0, (s32)Picture_ResolveData(0x1F, *(s32 *)((u8 *)((s32 (*)[12])lbl_1_data_19EB0)[flag] + ((arg1 - 1) << 2))));
+    Picture_SetData(arg0, (void *)((s32)Picture_ResolveData(0x1F, *(s32 *)((u8 *)((s32 (*)[12])lbl_1_data_19EB0)[flag] + ((arg1 - 1) << 2)))));
     Picture_SetAutoPos(arg0, sp);
 }
 #pragma opt_propagation reset
@@ -931,9 +925,7 @@ void fn_1_10C978(void) {
 
 extern "C" void Pane_Update(void *);
 extern "C" void Pane_UpdateMatrix(void *);
-extern "C" s32 Picture_TryCast(s32, void *, s32 *);
 extern "C" void Picture_GetLocalRect(void);
-extern "C" void Picture_Draw(void *);
 s32 lbl_1_data_19EB0[24] = {
     0x400c1234, 0x400c1114, 0x400c10cc, 0x400c0ff4, 0x400c1084, 0x400c103c, 0x400c0f64, 0x400c0fac, 0x400c0f1c,
     0x400c115c, 0x400c11ec, 0x400c11a4, 0x400c1234, 0x400c1114, 0x400c10cc, 0x400c0ff4, 0x400c1084, 0x400c103c,

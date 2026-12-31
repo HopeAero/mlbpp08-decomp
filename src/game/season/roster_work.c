@@ -11,6 +11,8 @@
 #include "game/season/roster_plan.h"
 #include "game/season/performance_score.h"
 #include "game/season/season_dates.h"
+#include "game/menu/boot_scene.h"
+#include "game/ui/scroll_window.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -23,7 +25,7 @@ struct CObj53EA30 { virtual void vf08(); virtual void vf0C(); virtual s32 vf10(s
 struct Obj5C7114;
 extern void RosterWork_ListByDraftOrder(struct Obj5C7114 *);
 extern void RosterWork_ListShuffled(struct Obj5C7114 *);
-extern s32 Season_GetCalendar(void);
+extern void *Season_GetCalendar(void);
 extern void RosterWork_PlanPostseason(void *);
 extern void RosterWork_PlanSeries(void *, int);
 extern s32 lbl_1_data_150420;
@@ -60,7 +62,7 @@ struct Obj5DAE4C {
 };
 typedef void (Obj5DAE4C::*Obj5DAE4CFn)();
 #pragma cplusplus reset
-extern s32 Season_IsEventDay(s32, s32, u32);
+extern s32 Season_IsEventDay(void *, s32, u32);
 #pragma cplusplus on
 extern "C" s32 Season_GetNextDay(void *, s32);
 #pragma cplusplus reset
@@ -70,7 +72,7 @@ extern void *lbl_1_data_1509F0[];
 extern void *TeamIdList_Create(void *);
 extern void TeamIdListIter_Init(void *);
 
-extern u32 *TeamIdStore_GetAt(void *, int);
+extern void *TeamIdStore_GetAt(void *, void *);
 extern u32 TeamIdList_GetCount(void *);
 static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
     return (a > b) ? b : a;
@@ -134,13 +136,12 @@ extern void *TeamIdList_Destroy(void *, int);
 extern void fn_1_32EB0(void *);
 void UpdateTask_End_4B1C(void *);
 extern void *TeamIdListIter_GetItem(void *);
-extern void RosterPlan_LoadTeam(void *, s32, s32);
+extern void RosterPlan_LoadTeam(void *, void *, s32);
 extern void *lbl_1_data_15099C[];
 extern void *lbl_1_data_1509A8[];
 extern void TeamIdList_End(void *, void *);
 extern void TeamIdListIter_Next(void *);
 extern void TeamRoles_ApplyPlan();
-extern void Roster_RefreshTeam(int, int);
 extern void *MajorsPicker_Create(void *);
 #pragma dont_inline on
 
@@ -600,13 +601,14 @@ s32 RosterWork_IsTeamMarked(u8 *arg0, s32 arg1) {
     return (*(u32 *)(arg0 + 0x1C60) & (1 << arg1)) != 0;
 }
 
-void Roster_ReplanTeam(s32 arg0) {
+void Roster_ReplanTeam(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     u8 buf[0x1B90];
-    RosterPlan_LoadTeam(RosterPlan_GetShared(), arg0, 1);
+    RosterPlan_LoadTeam(RosterPlan_GetShared(), (void *)arg0, 1);
     MajorsPicker_Create(buf);
     MajorsPicker_Run(buf);
     TeamRoles_ApplyPlan();
-    Roster_RefreshTeam(1, arg0);
+    Roster_RefreshTeam(1, (void *)arg0);
     RosterPlan_DestroyShared();
     MajorsPicker_Destroy(buf, -1);
 }
@@ -648,7 +650,6 @@ void RosterWork_PlanPostseason(void *arg0) {
 }
 
 extern int *Postseason_GetSeries(int);
-extern int Season_IsTeamPlace(int);
 extern void *PlayerFilter_Get(void);
 extern int CpuTeam_SignFreeAgents(void);
 extern void RosterWork_PlanTeam(void *, int);
@@ -668,9 +669,9 @@ void RosterWork_PlanSeries(void *arg0, int arg1) {
 
 void RosterWork_PlanTeam(void *arg0, int arg1) {
     u8 buf[0x1B90];
-    if (Season_IsTeamPlace(arg1) != 0) {
+    if (Season_IsTeamPlace((void *)arg1) != 0) {
         if (((struct CObj53EA30 *)PlayerFilter_Get())->vf10(arg1) != 0) {
-            RosterPlan_LoadTeam(RosterPlan_GetShared(), arg1, 0);
+            RosterPlan_LoadTeam(RosterPlan_GetShared(), (void *)arg1, 0);
             MajorsPicker_Create(buf);
             MajorsPicker_Run(buf);
             TeamRoles_ApplyPlan();
@@ -719,7 +720,6 @@ void TeamIdList_Swap(void *arg0, int a, int b) {
     TeamIdList_SwapEntries(arg0, a, b);
 }
 
-extern void Roster_FixIfInvalid(s32);
 #pragma cplusplus on
 class CObj634520 {
 public:
@@ -728,12 +728,12 @@ public:
 };
 extern "C" void RosterWork_StepTeam(Obj5C7114 *arg0) {
     s32 id = *(s32 *)TeamIdListIter_GetItem(arg0->teamIter);
-    Roster_FixIfInvalid(id);
+    Roster_FixIfInvalid((void *)id);
     if (((CObj634520 *)CpuTrade_Get())->vf24() == 0) {
         arg0->vec38 = *(fn_1_1B812C_vec *)&next5D42C0_1;
     } else if (((struct CObj53EA30 *)PlayerFilter_Get())->vf10(id) != 0) {
         M2C_FIELD(arg0, u8 *, 0x1C69) = 0;
-        RosterPlan_LoadTeam(RosterPlan_GetShared(), id, 0);
+        RosterPlan_LoadTeam(RosterPlan_GetShared(), (void *)id, 0);
         arg0->vec38 = *(fn_1_1B812C_vec *)&next5D42C0_2;
     } else {
         arg0->vec38 = *(fn_1_1B812C_vec *)&next5D42C0_3;
@@ -808,10 +808,9 @@ void RosterWork_StepNextTeam(Obj5C7114 *arg0) {
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void RosterWork_StepCheckRoster(Obj5C7114 *arg0) {
-    extern s32 Roster_CheckValidity(s32);
     s32 id = *(s32 *)TeamIdListIter_GetItem(arg0->teamIter);
     PlayerFilter_Get();
-    s32 flag = Roster_CheckValidity(id);
+    s32 flag = Roster_CheckValidity((void *)id);
     s32 ret = ((struct CObj53EA30 *)PlayerFilter_Get())->vf10(id);
     if (flag != 0) {
         ret = 1;
@@ -822,7 +821,7 @@ extern "C" void RosterWork_StepCheckRoster(Obj5C7114 *arg0) {
         }
         u32 v = Season_GetToday();
         s32 n = Season_GetNextDay((void *)Season_GetCalendar(), v);
-        if (Season_IsEventDay(Season_GetCalendar(), 0x3a, n) != 0 || Season_IsEventDay(Season_GetCalendar(), 0x3a, v) != 0) {
+        if (Season_IsEventDay((void *)Season_GetCalendar(), 0x3a, n) != 0 || Season_IsEventDay((void *)Season_GetCalendar(), 0x3a, v) != 0) {
             ret = 1;
         }
         if (((struct CObj53EA30 *)PlayerFilter_Get())->vf10(id) != 0 && Random_GetBelow(10) == 0) {
@@ -830,7 +829,7 @@ extern "C" void RosterWork_StepCheckRoster(Obj5C7114 *arg0) {
         }
     }
     if (ret != 0) {
-        RosterPlan_LoadTeam(RosterPlan_GetShared(), id, 1);
+        RosterPlan_LoadTeam(RosterPlan_GetShared(), (void *)id, 1);
         arg0->vec38 = *(fn_1_1B812C_vec *)&next5D462C_1;
     } else {
         arg0->vec38 = *(fn_1_1B812C_vec *)&next5D462C_2;
@@ -861,11 +860,10 @@ void RosterWork_StepStore(Obj5C7114 *arg0) {
 }
 
 void RosterWork_StepNextRoster(Obj5C7114 *arg0) {
-    extern void Roster_RefreshTeam(int, int);
     extern int TeamIdListIter_IsSame(void *, void *);
     extern void RosterWork_AddProgress(u8 *);
     s32 tmp[4];
-    Roster_RefreshTeam(3, *(s32 *)TeamIdListIter_GetItem(arg0->teamIter));
+    Roster_RefreshTeam(3, (void *)(*(s32 *)TeamIdListIter_GetItem(arg0->teamIter)));
     TeamIdListIter_Next(arg0->teamIter);
     RosterWork_AddProgress((u8 *)arg0);
     TeamIdList_End(tmp, arg0->list44);
@@ -928,10 +926,10 @@ void fn_1_5D4AFC(void) {
 #pragma use_lmw_stmw on
 void TeamIdList_SwapEntries(void *arg0, int a, int b) {
     u32 y, x;
-    x = *TeamIdStore_GetAt(arg0, a);
-    y = *TeamIdStore_GetAt(arg0, b);
-    *TeamIdStore_GetAt(arg0, a) = y;
-    *TeamIdStore_GetAt(arg0, b) = x;
+    x = *(u32 *)TeamIdStore_GetAt(arg0, (void *)a);
+    y = *(u32 *)TeamIdStore_GetAt(arg0, (void *)b);
+    *(u32 *)TeamIdStore_GetAt(arg0, (void *)a) = y;
+    *(u32 *)TeamIdStore_GetAt(arg0, (void *)b) = x;
 }
 #pragma use_lmw_stmw reset
 void FrameBudget_Create(u32 *arg0);

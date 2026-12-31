@@ -16,6 +16,7 @@
 #include "game/season/player_generator.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/season_change_gauge.h"
+#include "engine/file/file_data.h"
 #pragma cplusplus on
 class VObj4D7978 {
 public:
@@ -201,7 +202,7 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
 struct V4C7F20 { virtual s32 vf08(); virtual s32 vf0C(); virtual s32 vf10(u16 id); };
 extern "C" s32 Season_IsInPeriod(void *, s32, s32);
-extern "C" s32 Schedule_HasTeamGame(s32, s32);
+extern "C" s32 Schedule_HasTeamGame(void *, s32);
 extern "C" s32 Season_GetNextDay(void *, s32);
 extern "C" V4C7F20 *fn_1_CD824(void);
 #pragma push
@@ -220,7 +221,7 @@ static inline s32 L4C7F20_CountDays(void) {
             if (Season_IsInPeriod(Season_GetCalendar(), 8, day) == 0) {
                 return -1;
             }
-            if (day >= limit && Schedule_HasTeamGame(day, team) != 0) {
+            if (day >= limit && Schedule_HasTeamGame((void *)day, team) != 0) {
                 return count;
             }
             count++;
@@ -372,7 +373,7 @@ extern "C" void *LifeAbilityPlate_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 extern void SeasonGauge_SetValue(void*);
-extern s32 SeasonLayout_GetMarkerWidthByPair();
+extern s32 SeasonLayout_GetMarkerWidthByPair(s32, void *);
 extern s32 SeasonLayout_GetMarkerHeightByPair();
 extern void SeasonGauge_SetWidthByPictures();
 extern void AbilityPlate_Show();
@@ -486,7 +487,6 @@ void LifeAbilityPlate_SetSpecialLevel(void *arg0, s32 arg1) {
 }
 #pragma cplusplus on
 extern "C" void Picture_SetPalettes(void *, void *);
-extern "C" s32 FileData_LoadPalette(s32, s32);
 typedef struct { f32 v[4]; } Vec4CE938 __attribute__((aligned(16)));
 class Part4CE938 {
 public:
@@ -530,7 +530,7 @@ extern "C" void LifeAbilityPlate_ShowPitch(Skill4CE938 *self, u8 kind, u8 a, s32
     if (kind == 0 || b == 0) {
         self->rankMark.show(0);
         self->levelMark.show(0);
-        self->layout = FileData_LoadPalette(0x7bf, lineLayout);
+        self->layout = (s32)FileData_LoadPalette(0x7bf, lineLayout);
         self->layouts = &self->layout;
         self->layoutCount = 1;
         Picture_SetPalettes(&self->back, &self->layoutCount);

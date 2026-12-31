@@ -18,8 +18,10 @@
 #include "game/ui/stretch_frame.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
+#include "game/edit/looks_editor.h"
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -41,7 +43,6 @@ s32 StrategyOption_GetValue(void *);
 extern void *lbl_1_data_2A78[];
 void *StrategyOption_Create(void *);
 int StrategyOption_Destroy(int, int);
-extern void fn_1_16070(void *, s32);
 #pragma cplusplus on
 class VObjD0 {
 public:
@@ -62,8 +63,6 @@ public:
 };
 #pragma cplusplus reset
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern s32 Memory_New(s32);
-extern void Task_Start(s32, s32, s32);
 extern s32 StrategyMenu_Create(s32);
 
 #pragma cplusplus on
@@ -109,12 +108,9 @@ public:
 #pragma cplusplus reset
 extern void StrategyMenu_BuildParts(void *);
 extern void StrategyMenu_LoadSettings(void *);
-extern void Screen_SetState(void *, s32);
 extern void StrategyMenu_BuildButtons(void *);
 extern void StrategyMenu_BuildOptions(void *);
 extern void StrategyMenu_BuildHelp(void *);
-extern void *Screen_GetLayer(void *, s32);
-extern void Memory_Delete(void*);
 extern const u32 lbl_1_rodata_688[2];
 extern void HelpBox_SetText(void *, void *);
 extern void *HelpBox_New(void *, s32, s32);
@@ -200,11 +196,11 @@ typedef struct Obj2495C {
 
 /* Creates the Arrange screen of the team's strategy when the machine plays. */
 s32 StrategyMenu_New(s32 arg0) {
-    s32 result = Memory_New(0x36B0);
+    s32 result = (s32)Memory_New(0x36B0);
     if (result != 0) {
         result = StrategyMenu_Create(result);
     }
-    Task_Start(result, arg0, -1);
+    Task_Start((void *)result, (void *)arg0, -1);
     return result;
 }
 
@@ -307,7 +303,6 @@ void StrategyMenu_Build(void *arg0) {
 }
 
 void StrategyMenu_DrawCursor(void *);
-void MenuScreen_Refresh(void *);
 /* Draws the cursor of the strategy screen again. */
 void StrategyMenu_Refresh(void *arg0) {
     MenuScreen_Refresh(arg0);
@@ -527,7 +522,7 @@ extern "C" void StrategyMenu_BuildParts(void *arg0) {
     StrategyMenu_BuildButtons(arg0);
     StrategyMenu_BuildOptions(arg0);
     StrategyMenu_BuildHelp(arg0);
-    obj = (VObj *)CursorFrame_New(Screen_GetLayer(arg0, 10), 6);
+    obj = (VObj *)CursorFrame_New((void *)Screen_GetLayer(arg0, 10), 6);
     *(VObj **)((char *)arg0 + 0x2938) = obj;
     Pane_SetRoot(obj, 0);
     obj = *(VObj **)((char *)arg0 + 0x2938);
@@ -627,17 +622,17 @@ extern "C" void StrategyMenu_BuildButtons(void *a0) {
     Obj2495C *arg0 = (Obj2495C *)a0;
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x95A, 0x400000A0);
-    arg0->unk2940 = Screen_CreatePanel(Screen_GetLayer(arg0, 3), 0);
+    arg0->unk2940 = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 3), 0);
     Pane_SetRoot(arg0->unk2940, 0);
     ((VObj2495C *)arg0->unk2940)->v3C(87.0f, 127.0f);
     Pane_SetPosXY(arg0->unk2940, pos[0], pos[1]);
     u32 ids[2] = { 0x40031BCC, 0x40031C14 };
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(arg0->items[i], Screen_GetLayer(arg0, 10));
+        Screen_AttachNode(arg0->items[i], (void *)Screen_GetLayer(arg0, 10));
         Pane_SetRoot(arg0->items[i], 0);
         Picture_Load(arg0->items[i], 0x95A, ids[i]);
     }
-    Screen_AttachNode(arg0->unk2C20, Screen_GetLayer(arg0, 10));
+    Screen_AttachNode(arg0->unk2C20, (void *)Screen_GetLayer(arg0, 10));
     Pane_SetRoot(arg0->unk2C20, 0);
     Picture_Load(arg0->unk2C20, 0x95A, 0x40001020);
 }
@@ -715,7 +710,7 @@ extern "C" void StrategyMenu_BuildOptions(void *arg0) {
         Screen_AddPictureAt(arg0, 0x95A, s_captions_24ABC[i], 2, x + captionPlace.x, y + captionPlace.y);
         Math_ClearVec4(&valuePlace);
         Layout_LoadPoint(&valuePlace, 0x95A, row->valuePlace);
-        Screen_AttachNode(self->values[i], Screen_GetLayer(arg0, 9));
+        Screen_AttachNode(self->values[i], (void *)Screen_GetLayer(arg0, 9));
         Pane_SetRoot(self->values[i], 0);
         Pane_SetPosXY(self->values[i], x + valuePlace.x, y + valuePlace.y);
         Math_ClearVec4(&cursor);
@@ -735,7 +730,7 @@ void StrategyMenu_BuildHelp(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x95A, 0x400000D4);
-    *(void **)((u8 *)arg0 + 0x293C) = HelpBox_New(Screen_GetLayer(arg0, 4), 0x100, 0x30);
+    *(void **)((u8 *)arg0 + 0x293C) = HelpBox_New((void *)Screen_GetLayer(arg0, 4), 0x100, 0x30);
     Pane_SetRoot(*(void **)((u8 *)arg0 + 0x293C), 0);
     Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x293C), pos[0], pos[1]);
     HelpBox_SetLines(*(void **)((u8 *)arg0 + 0x293C), 2);
@@ -818,17 +813,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 u32 s_captions_24ABC[8] = {
     0x40031c84, 0x40031ccc, 0x40031d14, 0x40031d5c, 0x40031da4, 0x40031dec, 0x40031e34, 0x40031e7c
 };

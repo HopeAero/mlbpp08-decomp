@@ -22,6 +22,9 @@
 #include "engine/2d/picture_group.h"
 #include "game/arrange/home_stadium_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/season/season_save.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -90,16 +93,13 @@ struct Obj6813 {
 typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 
-s32 YesNoWindow_IsWaiting(s32);
-s32 YesNoWindow_ReadAnswer(s32);
-void CursorFrame_SetStill(s32, s32);
+void CursorFrame_SetStill(void *, s32);
 s32 ListCursor_GetIndex(void *);
 extern void TalkLog_SetEnabled(void *, s32);
 extern void Screen_SetState(void *, int);
 void SeasonScreen_RequestCommonFiles(void *);
 void SeasonScreen_Build(void *);
 extern s32 YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern void fn_1_4C488(s32, s32);
 
 #pragma cplusplus on
 struct VObj64B {
@@ -119,7 +119,7 @@ void fn_1_17308(void *);
 #define N_R(n) (*(u8 **)((n) + 0x154))
 
 extern void Screen_Update(void *);
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 
 
 #pragma cplusplus reset
@@ -215,7 +215,6 @@ void SeasonScreen_Build(void *);
 #pragma push
 #pragma dont_inline on
 
-void fn_1_4C488(s32, s32);
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
@@ -244,7 +243,7 @@ extern "C" void SeasonScreen_Init(void *);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -290,7 +289,7 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 
 #pragma dont_inline on
 
@@ -299,21 +298,16 @@ void *Screen_GetLayer(void *, int);
 
 void *ListCursor_Destroy(void *, s32);
 void *ListCursor_Create(void *);
-void *SeasonSaveReader_Get(void);
 void SeasonScreen_Build(void *);
-void SeasonSaveReader_StartCheck(void *, int);
 void Screen_AddTitleAt(void *, f32, f32, int, int);
 void ListCursor_InitLine(void *, int, int, int);
 void SeasonSaveReader_Create(void *, int, int);
-extern int SeasonSaveReader_IsOpen(void);
 extern s32 SeasonSaveReader_IsSlotUsable(void *, s32);
-extern s32 SeasonSaveReader_GetSeasonSummary(void *, s32);
-extern s32 SeasonSaveReader_GetLastSlot(void *);
-extern void SeasonSaveCard_Show(void *, s32, s32);
+extern void *SeasonSaveReader_GetLastSlot(void *);
+extern void SeasonSaveCard_Show(void *, void *, s32);
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 
-void SeasonSaveReader_Forget(void);
 
 #pragma dont_inline reset
 
@@ -325,8 +319,7 @@ void SeasonScreen_RequestCommonFiles(void *);
 
 
 #pragma cplusplus on
-extern "C" int SeasonSaveReader_IsOpen(void);
-extern "C" void SeasonSaveCard_Show(void *, s32, s32);
+extern "C" void SeasonSaveCard_Show(void *, void *, s32);
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -425,12 +418,12 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-extern void *Screen_GetLayer(void *, int);
+extern s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus reset
 
@@ -447,9 +440,7 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 
 #pragma dont_inline reset
 
-extern void SeasonSaveReader_Forget(void);
 
-extern int SeasonSaveReader_IsOpen(void);
 
 #pragma cplusplus on
 extern "C" s32 Input_IsLeftPressed(s32);
@@ -846,16 +837,16 @@ void SeasonSystemMenu_WaitSlotInfo(void *self) {
     s32 a;
     if (SeasonSaveReader_IsOpen() != 0) {
         if (SeasonSaveReader_IsDone(SeasonSaveReader_Get()) != 0) {
-            CursorFrame_SetStill(*(s32 *)(arg0 + 0x2C18), 0);
+            CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x2C18)), 0);
             p = SeasonSaveReader_Get();
             if (SeasonSaveReader_HasSucceeded(p) != 0) {
                 a = SeasonSaveReader_IsSlotUsable(p, 0);
-                SeasonSaveCard_Show(*(void **)(arg0 + 0x2C28), SeasonSaveReader_GetSeasonSummary(p, 0), a);
+                SeasonSaveCard_Show(*(void **)(arg0 + 0x2C28), (void *)SeasonSaveReader_GetSeasonSummary(p, 0), a);
                 a = SeasonSaveReader_IsSlotUsable(p, 1);
-                SeasonSaveCard_Show(*(void **)(arg0 + 0x2C2C), SeasonSaveReader_GetSeasonSummary(p, 1), a);
+                SeasonSaveCard_Show(*(void **)(arg0 + 0x2C2C), (void *)SeasonSaveReader_GetSeasonSummary(p, 1), a);
                 a = SeasonSaveReader_IsSlotUsable(p, 2);
-                SeasonSaveCard_Show(*(void **)(arg0 + 0x2C30), SeasonSaveReader_GetSeasonSummary(p, 2), a);
-                v = SeasonSaveReader_GetLastSlot(p);
+                SeasonSaveCard_Show(*(void **)(arg0 + 0x2C30), (void *)SeasonSaveReader_GetSeasonSummary(p, 2), a);
+                v = (s32)SeasonSaveReader_GetLastSlot(p);
                 if (v != -1) {
                     ListCursor_SetIndex(arg0 + 0x2BA8, v);
                 }
@@ -866,14 +857,13 @@ void SeasonSystemMenu_WaitSlotInfo(void *self) {
     }
 }
 
-extern void SeasonSaveReader_StartSave(u8 *, s32);
 void SeasonSystemMenu_HandleSlotList(u8 *arg0) {
     s32 idx;
     if (SeasonSaveReader_MustReload(SeasonSaveReader_Get()) != 0) {
         SeasonSaveCard_Show(*(void **)(arg0 + 0x2C28), 0, 1);
         SeasonSaveCard_Show(*(void **)(arg0 + 0x2C2C), 0, 1);
         SeasonSaveCard_Show(*(void **)(arg0 + 0x2C30), 0, 1);
-        CursorFrame_SetStill(*(s32 *)(arg0 + 0x2C18), 1);
+        CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x2C18)), 1);
         SeasonSystemMenu_SetStep(arg0, 0);
     } else if (Input_IsUpPressed(0)) {
         ListCursor_MoveUp(arg0 + 0x2BA8);
@@ -886,7 +876,7 @@ void SeasonSystemMenu_HandleSlotList(u8 *arg0) {
     } else if (Input_IsAcceptPressed(0)) {
         idx = ListCursor_GetIndex(arg0 + 0x2BA8);
         SeasonSaveReader_StartSave(SeasonSaveReader_Get(), idx);
-        CursorFrame_SetStill(*(s32 *)(arg0 + 0x2C18), 1);
+        CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x2C18)), 1);
         SeasonSystemMenu_SetStep(arg0, 3);
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     } else if (Input_IsCancelPressed(0)) {
@@ -904,7 +894,7 @@ extern "C" void SeasonSystemMenu_HandleMainMenuButton(u8 *arg0) {
         SeasonSaveCard_Show(*(void **)(arg0 + 0x2C28), 0, 1);
         SeasonSaveCard_Show(*(void **)(arg0 + 0x2C2C), 0, 1);
         SeasonSaveCard_Show(*(void **)(arg0 + 0x2C30), 0, 1);
-        CursorFrame_SetStill(*(s32 *)(arg0 + 0x2C18), 1);
+        CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x2C18)), 1);
         SeasonSystemMenu_SetStep(arg0, 0);
     } else if (Input_IsUpPressed(0)) {
         ListCursor_SetIndex(arg0 + 0x2BA8, 2);
@@ -918,7 +908,7 @@ extern "C" void SeasonSystemMenu_HandleMainMenuButton(u8 *arg0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsAcceptPressed(0)) {
         SeasonSystemMenu_SetStep(arg0, 4);
-        CursorFrame_SetStill(*(s32 *)(arg0 + 0x2C18), 1);
+        CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x2C18)), 1);
         YesNoWindow_SetText(*(void **)(arg0 + 0x2C34), Text_GetSeasonText(0x14, 0), 1, 0, 0x19);
         YesNoWindow_Open(*(void **)(arg0 + 0x2C34), 1, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -933,21 +923,20 @@ extern "C" void SeasonSystemMenu_HandleMainMenuButton(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern s32 SeasonSaveReader_GetSeasonBlock(void *);
-extern void SeasonSaveCard_Show(void *, s32, s32);
+extern void SeasonSaveCard_Show(void *, void *, s32);
 /* Updates which Season system choices are available. */
 void SeasonSystemMenu_RefreshSystemChoices(u8 *arg0) {
     if (SeasonSaveReader_IsOpen() != 0) {
         if (SeasonSaveReader_IsDone(SeasonSaveReader_Get()) != 0) {
             if (SeasonSaveReader_HasSucceeded(SeasonSaveReader_Get()) != 0) {
-                s32 v = SeasonSaveReader_GetSeasonBlock(SeasonSaveReader_Get());
-                SeasonSaveCard_Show(((void **)(arg0 + 0x2C28))[ListCursor_GetIndex(arg0 + 0x2BA8)], v, 1);
+                s32 v = (s32)SeasonSaveReader_GetSeasonBlock(SeasonSaveReader_Get());
+                SeasonSaveCard_Show(((void **)(arg0 + 0x2C28))[ListCursor_GetIndex(arg0 + 0x2BA8)], (void *)v, 1);
             } else if (SeasonSaveReader_WasRefused(SeasonSaveReader_Get()) == 0) {
                 SeasonSaveCard_Show(*(void **)(arg0 + 0x2C28), 0, 1);
                 SeasonSaveCard_Show(*(void **)(arg0 + 0x2C2C), 0, 1);
                 SeasonSaveCard_Show(*(void **)(arg0 + 0x2C30), 0, 1);
             }
-            CursorFrame_SetStill(*(s32 *)(arg0 + 0x2C18), 0);
+            CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x2C18)), 0);
             SeasonSystemMenu_SetStep(arg0, 1);
         }
     }
@@ -956,8 +945,8 @@ void SeasonSystemMenu_RefreshSystemChoices(u8 *arg0) {
 #pragma cplusplus on
 /* Returns to the main menu if the player confirms. */
 extern "C" void SeasonSystemMenu_FinishMainMenuPrompt(u8 *arg0) {
-    if (YesNoWindow_IsWaiting(*(s32 *)(arg0 + 0x2C34)) == 0) {
-        if (YesNoWindow_ReadAnswer(*(s32 *)(arg0 + 0x2C34)) != 0) {
+    if (YesNoWindow_IsWaiting((void *)(*(s32 *)(arg0 + 0x2C34))) == 0) {
+        if (YesNoWindow_ReadAnswer((void *)(*(s32 *)(arg0 + 0x2C34))) != 0) {
             ((Obj64996C *)arg0)->vC0(5, 0);
             Screen_SetState(arg0, 7);
         } else {
@@ -1011,13 +1000,13 @@ extern "C" void fn_1_14344(void);
 extern "C" void SeasonSystemMenu_BuildSystemOptions(void *self_) {
     s32 i;
     S6635A8 *self = (S6635A8 *)self_;
-    self->m2C14 = Picture_AddFromFile(Screen_GetLayer(self, 0xC), 0x848, lbl_1_data_15AAA4, 0);
-    self->m2C18 = CursorFrame_New(Screen_GetLayer(self, 9), 0);
+    self->m2C14 = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0x848, lbl_1_data_15AAA4, 0);
+    self->m2C18 = CursorFrame_New((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(self->m2C18, 0);
-    CursorFrame_SetStill((s32)self->m2C18, 1);
+    CursorFrame_SetStill((void *)self->m2C18, 1);
     for (i = 0; i < 3; i++) {
         V6635A8 a, b, c, d;
-        self->m2C1C[i] = (O6635A8 *)Screen_CreatePanel(Screen_GetLayer(self, 9), 0);
+        self->m2C1C[i] = (O6635A8 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 9), 0);
         Pane_SetRoot(self->m2C1C[i], 0);
         SeasonLayout_GetPicturePosition(&a, 0x848, sOptionPictures[i]);
         Pane_SetPos(self->m2C1C[i], &a);
@@ -1025,13 +1014,13 @@ extern "C" void SeasonSystemMenu_BuildSystemOptions(void *self_) {
         self->m2C1C[i]->v40((f32)Rect_GetWidth(&b));
         SeasonLayout_GetIntegerBounds(&c, 0x848, 0x40040604, 0x40040608);
         self->m2C1C[i]->v44((f32)Rect_GetHeight(&c));
-        self->m2C28[i] = (O6635A8 *)((s32 (*)(s32, s32, s32))fn_1_686708)((s32)(Screen_GetLayer(self, 9)), (s32)(i), (s32)(0));
+        self->m2C28[i] = (O6635A8 *)((s32 (*)(s32, s32, s32))fn_1_686708)((s32)((void *)Screen_GetLayer(self, 9)), (s32)(i), (s32)(0));
         Pane_SetRoot(self->m2C28[i], 0);
         SeasonLayout_GetPicturePosition(&d, 0x848, sOptionPictures[i]);
         Pane_SetPos(self->m2C28[i], &d);
     }
-    self->m2C34 = YesNoWindow_Add(Screen_GetLayer(self, 0xC), 1, 5, 0, 0);
-    fn_1_4C488(self->m2C34, 0);
+    self->m2C34 = YesNoWindow_Add((void *)Screen_GetLayer(self, 0xC), 1, 5, 0, 0);
+    fn_1_4C488((void *)self->m2C34, 0);
     YesNoWindow_SetText((void *)self->m2C34, Text_GetSeasonText(0x14, 0), 1, 0, 0x19);
 }
 #pragma cplusplus reset

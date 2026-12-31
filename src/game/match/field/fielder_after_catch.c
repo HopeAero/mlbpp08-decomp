@@ -843,7 +843,6 @@ typedef struct Match_35A750 {
 #define MAN_35A750 ((Fielder_35A750 *)gCurrentFielder)
 #define MATCH_35A750 ((Match_35A750 *)gMatch)
 extern s32 Fielder_IsBackTurnedCatch(u8);
-extern s32 Fielder_IsInFirstHopCatch(u8);
 extern void Fielder_SetHeadDir(u8, u16);
 extern s16 Math_WrapWholeDegrees(s16);
 extern int Traits_HasPivotMan();
@@ -892,7 +891,7 @@ void Fielder_WaitAfterCatch(void) {
         MAN_35A750->goal = MAN_35A750->way;
         MAN_35A750->dir = Math_GetEighth(MAN_35A750->way);
     }
-    if (Fielder_IsInFirstHopCatch(PLAY_35A750->now) != 0) {
+    if (Fielder_IsInFirstHopCatch((void *)PLAY_35A750->now) != 0) {
         if (Play_IsFielderMotionDone(PLAY_35A750->now) == 0) {
             return;
         }

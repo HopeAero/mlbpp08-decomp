@@ -12,6 +12,7 @@ void *MatchTask_New(void *, s32, u32);
 void MatchTask_NewSeason(void *, u32);
 void MatchTask_NewLeague(void *, u32);
 void MatchTask_NewLife(void *, u32);
+void __register_global_object(void *, void *, void *);
 
 #ifdef __cplusplus
 }

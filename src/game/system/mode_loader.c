@@ -8,6 +8,7 @@
 #include "game/mii/mii.h"
 #include "game/roster/player_card.h"
 #include "game/system/step_stack.h"
+#include "engine/system/module.h"
 #pragma dont_reuse_strings on   /* every empty name of the step tables is its own object */
 typedef struct ADDA0S { s32 pad0; s32 a[5]; s32 n; } ADDA0S;
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -355,7 +356,6 @@ extern s8 lbl_1_bss_78F9;
 extern s8 lbl_1_bss_78F3;
 extern s8 lbl_1_bss_78EC;
 extern s8 lbl_1_bss_78ED;
-void Module_Load(s32, s32);
 extern s8 lbl_1_bss_78FA;
 extern s8 lbl_1_bss_78FB;
 extern s8 lbl_1_bss_78EE;
@@ -366,7 +366,6 @@ extern s8 lbl_1_bss_78FC;
 extern s8 lbl_1_bss_78F6;
 extern s8 lbl_1_bss_78F7;
 extern void *lbl_1_data_D208[];
-void Module_Unload(s32, s32);
 void StepStack_Create(void *);
 int StepStack_Destroy(int, int);
 void fn_1_ADB60(int *, int);
@@ -1562,19 +1561,17 @@ void ModeLoader_LoadModule(void * arg0_) {
 #pragma pop
 /* Asks for the file of a part of the program. */
 void ModeLoader_StartLoad(u8 *arg0) {
-    Module_Load(Engine_GetModules(), *(s32 *)(arg0 + 0x3C));
+    Module_Load((void *)Engine_GetModules(), *(s32 *)(arg0 + 0x3C));
     StepStack_GoNext(arg0 + 0x9C);
 }
 
 extern s8 lbl_1_bss_78FF;
 void StepStack_GoNextOuter(void *);
-s32 Module_IsLoaded(s32, s32);
-void Module_Unload(s32, s32);
 /* Waits until a part of the program is in memory. */
 void ModeLoader_WaitLoad(u8 *arg0)
 {
     s32 r = Engine_GetModules();
-    if (Module_IsLoaded(r, *(s32 *)(arg0 + 0x3C)) != 0) {
+    if (Module_IsLoaded((void *)r, *(s32 *)(arg0 + 0x3C)) != 0) {
         StepStack_GoNext(arg0 + 0x9C);
     }
 }

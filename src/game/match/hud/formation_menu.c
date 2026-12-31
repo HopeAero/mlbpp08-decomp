@@ -22,6 +22,10 @@
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
 #include "game/save/save_jobs.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/ui/blinker.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -115,7 +119,7 @@ extern void ListCursor_EnableAllEntries(void *);
 extern void ListCursor_DisableEntry(void *, u16);
 extern void ListCursor_SetVisiblePlace(void *, u8, u8);
 extern void *Match_GetMenuSide(void);
-extern u8 *Match_GetSide(void *);
+extern u8 *Match_GetSide(s32);
 extern s32 ListCursor_GetIndex(void *);
 extern void Defense_ResetCustomFormations(u8 *);
 extern u8 *gGameState;
@@ -146,7 +150,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 }
 #pragma cplusplus reset
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void PositionBadge_SetPosition(void *, void *);
+extern void PositionBadge_SetPosition(void *, u8);
 extern u8 *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void SlideGroup_Update(void *);
@@ -177,7 +181,6 @@ extern void Screen_UpdateLeave(void *);
 
 #pragma cplusplus on
 
-extern "C" f32 Math_SinFloat(f32);
 extern "C" unsigned int Node_IsVisible(void *);
 
 #pragma cplusplus reset
@@ -915,7 +918,7 @@ typedef struct {
     u8 pad4[0x5CA0 - 0x2ACC]; P97EE0 out[2][2][7];
 } S97EE0;
 int Screen_SetState();
-void Defense_SetCustomFormationStep(void *, u8, s32, s32, P97EE0 *);
+void Defense_SetCustomFormationStep(void *, u8, s32, s32, u8 *);
 P97EE0 *Defense_GetCustomFormation(void *, u8, s32);
 s32 SavePort_IsBusy(s32 *);
 #pragma opt_optimizecontrolflow off
@@ -940,16 +943,16 @@ c0:
         if (diff) {
             for (i = 0; i < 7; i++) {
                 a.p = self->cur[0][i];
-                Defense_SetCustomFormationStep(gGameState + 0x176, self->f2955, 0, i, &a.p);
+                Defense_SetCustomFormationStep(gGameState + 0x176, self->f2955, 0, i, (u8 *)&a.p);
                 b.p = self->cur[1][i];
-                Defense_SetCustomFormationStep(gGameState + 0x176, self->f2955, 1, i, &b.p);
+                Defense_SetCustomFormationStep(gGameState + 0x176, self->f2955, 1, i, (u8 *)&b.p);
             }
             if (self->f2954 && Match_IsExhibitionMode()) {
                 for (i = 0; i < 7; i++) {
                     c.p = self->cur[0][i];
-                    Defense_SetCustomFormationStep(gGameState + 0x1AE, self->f2955, 0, i, &c.p);
+                    Defense_SetCustomFormationStep(gGameState + 0x1AE, self->f2955, 0, i, (u8 *)&c.p);
                     d.p = self->cur[1][i];
-                    Defense_SetCustomFormationStep(gGameState + 0x1AE, self->f2955, 1, i, &d.p);
+                    Defense_SetCustomFormationStep(gGameState + 0x1AE, self->f2955, 1, i, (u8 *)&d.p);
                 }
                 for (i = 0; i < 2; i++) {
                     for (j = 0; j < 7; j++) {
@@ -1604,8 +1607,6 @@ extern "C" void FormationMenu_SlideMenuOut(S994D8 *arg0) {
 class Screen995E8 { public: virtual void v008(); virtual void v00C(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01C(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02C(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03C(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04C(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05C(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06C(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07C(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08C(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09C(); virtual void v0A0(); virtual void v0A4(); virtual void v0A8(); virtual void v0AC(); virtual void v0B0(); virtual void v0B4(); virtual void v0B8(); virtual void v0BC(); virtual void v0C0(); virtual void v0C4(); virtual void v0C8(); virtual void v0CC(); virtual void v0D0(); virtual void v0D4(); virtual void v0D8(); virtual u8 *v0DC(u8); virtual u8 *v0E0(u8); };
 extern "C" {
 void ListCursor_InitGrid(void *, s32, s32, s32, s32);
-void ListCursor_SetHorizontalMode(void *, s32);
-void ListCursor_SetVerticalMode(void *, s32);
 void fn_1_82174(void *, s32);
 void ListCursor_DisableEntry(void *, u16);
 void ListCursor_SetVisiblePlace(void *, u8, u8);
@@ -1651,9 +1652,9 @@ extern "C" void FormationMenu_LoadFormations(void *arg0) {
 #pragma fp_contract off
 extern "C" {
 void Screen_AddHelpButton(void *, s32, s32);
-void Screen_AddHelpButtonPicture(void *, s32, s32);
+void Screen_AddHelpButtonPicture(void *, s32, void *);
 void Screen_AddHelpLabel(void *, s32, s32, s32);
-void *Screen_GetLayer(void *, s32);
+s32 Screen_GetLayer(void *, s32);
 void *TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
 s32 Match_GetControlMode(void);
 void *fn_1_9A84C(void *);
@@ -1661,18 +1662,12 @@ s32 FormationMenu_GetTeamId(void *);
 u8 *Picture_GetData(void *);
 void Picture_SetPalettes(void *, void *);
 void *FormIcon_New(void *, void *);
-void *GradeIcon_CreateIn(void *);
-void GradeIcon_ShowValue(void *, s16, s32);
-void GradeIcon_ShowPlayerValue(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
-u8 Player_GetTrajectory(void *);
 u8 Player_GetRunSpeed(void *);
-u8 Player_GetArmStrength(void *);
 u8 Player_GetFielding(void *);
-u8 Player_GetErrorResistance(void *);
 void *Match_GetMenuSide(void);
-u8 *Match_GetSide(void *);
-u8 Lineup_CountStarters(void *);
+u8 *Match_GetSide(s32);
+u8 Lineup_CountStarters(u8 *);
 void *Match_GetRowPlayerRecord(void *, u8);
 u8 Match_GetRowPosition(void *, u8);
 u8 Match_GetRowForm(void *, u8);
@@ -1702,7 +1697,7 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
         }
     }
     s16 *pos = Layout_GetPlace(0xF2C, 0x40000230);
-    self->header = (Widget974AC *)TeamCell_CreateForMatch(Screen_GetLayer(self, 7), FormationMenu_GetTeamId(self), (s32)fn_1_9A84C(self), 2, (f32)pos[0], (f32)pos[1]);
+    self->header = (Widget974AC *)TeamCell_CreateForMatch((void *)Screen_GetLayer(self, 7), FormationMenu_GetTeamId(self), (s32)fn_1_9A84C(self), 2, (f32)pos[0], (f32)pos[1]);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpButton(self, 0x10, 4);
@@ -1861,8 +1856,8 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
         s16 speed = 0;
         s16 arm = 0;
         s16 glove = 0;
-        void *lineup = Match_GetSide(Match_GetMenuSide());
-        s32 count = Lineup_CountStarters(lineup);
+        void *lineup = Match_GetSide((s32)Match_GetMenuSide());
+        s32 count = Lineup_CountStarters((u8 *)lineup);
         for (s32 i = 0; i < count; i++) {
             void *player = Match_GetRowPlayerRecord(lineup, i);
             u8 spot = Match_GetRowPosition(lineup, i);
@@ -1870,18 +1865,18 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
             switch (spot) {
             case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9:
                 power += Player_GetRunSpeed(player);
-                speed += Player_GetArmStrength(player);
+                speed += Player_GetArmStrength((u8 *)player);
                 arm += Player_GetFielding(player);
-                glove += Player_GetErrorResistance(player);
+                glove += Player_GetErrorResistance((u8 *)player);
                 break;
             }
         }
-        GradeIcon_ShowValue(self->plate[1].letter[0], power / 9, 2);
-        GradeIcon_ShowValue(self->plate[1].letter[1], speed / 9, 3);
-        GradeIcon_ShowValue(self->plate[1].letter[2], arm / 9, 4);
-        GradeIcon_ShowValue(self->plate[1].letter[3], glove / 9, 5);
+        GradeIcon_ShowValue(self->plate[1].letter[0], (s16)(power / 9), 2);
+        GradeIcon_ShowValue(self->plate[1].letter[1], (s16)(speed / 9), 3);
+        GradeIcon_ShowValue(self->plate[1].letter[2], (s16)(arm / 9), 4);
+        GradeIcon_ShowValue(self->plate[1].letter[3], (s16)(glove / 9), 5);
     } else {
-        u8 *lineup = Match_GetSide((void *)(Match_GetMenuSide() == 0));
+        u8 *lineup = Match_GetSide((s32)((Match_GetMenuSide() == 0)));
         void *player = Match_GetRowPlayerRecord(lineup, lineup[5]);
         u8 spot = Match_GetRowPosition(lineup, lineup[5]);
         s32 skill = Match_GetRowForm(lineup, lineup[5]);
@@ -1891,13 +1886,13 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
         self->plate[1].name->vf44(player);
         ((void (*)(void *, u8))PositionBadge_SetPosition)(self->plate[1].hand, spot);
         FormIcon_SetForm(self->plate[1].position, skill);
-        GradeIcon_ShowPlayerValue(self->plate[1].letter[0], (s32)player, 12);
-        GradeIcon_ShowPlayerValue(self->plate[1].letter[1], (s32)player, 1);
-        GradeIcon_ShowPlayerValue(self->plate[1].letter[2], (s32)player, 0);
-        GradeIcon_ShowPlayerValue(self->plate[1].letter[3], (s32)player, 2);
-        NumberText_SetValue(self->plate[1].speed, Player_GetTrajectory(player) + 1, 1, 0);
+        GradeIcon_ShowPlayerValue(self->plate[1].letter[0], (void *)player, 12);
+        GradeIcon_ShowPlayerValue(self->plate[1].letter[1], (void *)player, 1);
+        GradeIcon_ShowPlayerValue(self->plate[1].letter[2], (void *)player, 0);
+        GradeIcon_ShowPlayerValue(self->plate[1].letter[3], (void *)player, 2);
+        NumberText_SetValue(self->plate[1].speed, Player_GetTrajectory((u8 *)player) + 1, 1, 0);
     }
-    self->help = (Widget974AC *)CursorFrame_New(Screen_GetLayer(self, 10), 0);
+    self->help = (Widget974AC *)CursorFrame_New((void *)Screen_GetLayer(self, 10), 0);
     CursorFrame_SetKind(self->help, 0);
     CursorFrame_FitPictureFromFile(self->help, 0xF2C, tabText974AC[0][0], 1);
     self->help->vf10(0);
@@ -1915,7 +1910,7 @@ void Defense_ResetAllFormations(void) {
 void *memcpy(void *, const void *, u32);
 typedef struct { Spot974AC v[2][2][7]; } Alignments974AC;
 typedef union { Spot974AC at; s32 word; } SpotArg974AC;
-#define SetSpot974AC(set, team, half, i, at) Defense_SetCustomFormationStep(gGameState + (set), (team), (half), (i), (P97EE0 *)(at))
+#define SetSpot974AC(set, team, half, i, at) Defense_SetCustomFormationStep(gGameState + (set), (team), (half), (i), (u8 *)((P97EE0 *)(at)))
 /* Takes the own formations from the saved game. */
 void Defense_RestoreFormations(void *arg0) {
     SpotArg974AC t1, t2, t3, t4;
@@ -1946,7 +1941,7 @@ void *fn_1_9A84C(void *self) {
 
 /* Tells which club is changing its formations. */
 s32 FormationMenu_GetTeamId(void *self) {
-    return *Match_GetSide(fn_1_9A84C(self));
+    return *Match_GetSide((s32)fn_1_9A84C(self));
 }
 
 /* Tells which of the seven fielders is marked in the menu. */
@@ -2132,8 +2127,8 @@ extern "C" {
 /* the seven fielders of the line-up in use: player, position and skill at it */
 extern "C" void FormationMenu_FindFielders(void *arg0) {
     FieldScreen974AC *self = (FieldScreen974AC *)arg0;
-    void *lineup = Match_GetSide(Match_GetMenuSide());
-    s32 count = Lineup_CountStarters(lineup);
+    void *lineup = Match_GetSide((s32)Match_GetMenuSide());
+    s32 count = Lineup_CountStarters((u8 *)lineup);
     s32 i;
 
     for (i = 0; i < count; i++) {
@@ -2415,8 +2410,7 @@ void FormationMenu_SortMen(u8 *self) {
 #pragma push
 #pragma inline_depth(8)
 s32 ListCursor_GetIndex(void *);
-void GradeIcon_ShowPlayerValue(void *, s32, s32);
-void PositionBadge_SetPosition(void *, void *);
+void PositionBadge_SetPosition(void *, u8);
 #pragma opt_optimizecontrolflow off
 #pragma cplusplus on
 class V9BBF0 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); };
@@ -2471,19 +2465,18 @@ int FormationMenu_RefreshCards(u8 *self) {
     }
 done:
     V44_9BBF0(*(void **)(self + 0x55F0), ((s32 *)(self + 0x5C60))[i]);
-    PositionBadge_SetPosition(*(void **)(self + 0x55F8), (void *)(u32)(self + 0x5C7C)[i]);
+    PositionBadge_SetPosition(*(void **)(self + 0x55F8), (u8)((void *)(u32)(self + 0x5C7C)[i]));
     FormIcon_SetForm(*(void **)(self + 0x55F4), ((s32 *)(self + 0x5C84))[i]);
-    GradeIcon_ShowPlayerValue(*(void **)(self + 0x5700), ((s32 *)(self + 0x5C60))[i], 2);
-    GradeIcon_ShowPlayerValue(*(void **)(self + 0x5704), ((s32 *)(self + 0x5C60))[i], 3);
-    GradeIcon_ShowPlayerValue(*(void **)(self + 0x5708), ((s32 *)(self + 0x5C60))[i], 4);
-    GradeIcon_ShowPlayerValue(*(void **)(self + 0x570C), ((s32 *)(self + 0x5C60))[i], 5);
+    GradeIcon_ShowPlayerValue(*(void **)(self + 0x5700), (void *)(((s32 *)(self + 0x5C60))[i]), 2);
+    GradeIcon_ShowPlayerValue(*(void **)(self + 0x5704), (void *)(((s32 *)(self + 0x5C60))[i]), 3);
+    GradeIcon_ShowPlayerValue(*(void **)(self + 0x5708), (void *)(((s32 *)(self + 0x5C60))[i]), 4);
+    GradeIcon_ShowPlayerValue(*(void **)(self + 0x570C), (void *)(((s32 *)(self + 0x5C60))[i]), 5);
 }
 #pragma opt_optimizecontrolflow reset
 
 #pragma pop
 
 #pragma cplusplus on
-extern "C" u32 Engine_GetFrameCount(void);
 /* Keeps the blinking mark over the chosen fielder. */
 extern "C" void FormationMenu_UpdateMark(u8 *arg0) {
     u8 *slot;
@@ -2504,7 +2497,7 @@ extern "C" void FormationMenu_UpdateMark(u8 *arg0) {
     slot = (arg0 + 0x41E0) + FormationMenu_GetChosenMan(arg0) * 0xE0;
     Pane_SetPosXY(arg0 + 0x5220, Pane_GetX(slot), Pane_GetY(slot));
     if (show != 0) {
-        u32 t = Engine_GetFrameCount();
+        u32 t = (u32)Engine_GetFrameCount();
         if ((t % 8) == 0) {
             *(u32 **)(arg0 + 0x5208) = (u32 *)(arg0 + 0x520C) + ((t / 8) % 2);
         }

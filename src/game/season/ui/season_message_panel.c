@@ -16,6 +16,11 @@
 #include "game/season/ui/match_display_counter.h"
 #include "game/ui/number_text.h"
 #include "game/ui/scroll_window.h"
+#include "engine/system/task.h"
+#include "game/life/life_day_plan.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/speech_balloon.h"
+#include "game/ui/text_window.h"
 extern void *lbl_1_data_14B238[];
 #define L57B958_DEFINED
 #pragma cplusplus on
@@ -78,7 +83,6 @@ extern void *SeasonMessagePanel_DestroyDetailHolder(void *, s32);
 extern void *SeasonMessagePanel_DestroyPromptHolder(void *, s32);
 extern void *WindowHolder_Destroy(void *, s32);
 extern void *fn_1_D89B4(void *, s32);
-extern void *Task_Start(void *, s32, s32);
 #pragma cplusplus on
 struct V3C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(); };
 #pragma cplusplus reset
@@ -89,8 +93,6 @@ struct V3C2 { virtual void v0(); virtual void v1(); virtual void v2(); virtual v
 extern void *fn_1_D8A7C(void *);
 extern void *SeasonMessagePanel_Create(void *);
 extern void *SeasonMessagePanel_GetCharacter(void *);
-extern void SeasonCharacter_SetKindAndFace(void *, void *, s32);
-extern void SeasonCharacter_SetFace(void *, void *);
 extern u32 lbl_1_data_14B278[];
 extern u32 lbl_1_data_14B2A8[];
 extern void *lbl_1_data_14B2B0[];
@@ -317,16 +319,12 @@ s32 listPos578864 = 0x40020E04;
 s32 listEnd578864 = 0x40020E08;
 s32 cursorPos578864 = 0x40000078;
  extern "C" s32 Slide_New(void);
- extern "C" void fn_1_D8AA4(void *, s32);
+ extern "C" void fn_1_D8AA4(void *, void *);
  extern "C" void NodeHolder_Set(void *, void *);
  extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, void *);
- extern "C" void *SeasonCharacter_New(void *);
- extern "C" void SeasonCharacter_ResetPosition(void *);
  extern "C" void Pane_SetRect(void *, void *);
  extern "C" void *SeasonMessage_Add(void *, void *, s32, s32, s32);
- extern "C" void TextWindow_SetPos(void *, void *);
  extern "C" void TextWindow_SetWaitMarkEnabled(void *, s32);
- extern "C" void SpeechBalloon_SetMessage(void *, void *);
 
 extern "C" void *SeasonMessagePanel_GetCharacter(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -346,7 +344,7 @@ extern "C" void SeasonMessagePanel_Build(void *arg0, void *arg1) {
 
     Pane_SetRoot(self, 0);
     *(f32 *)(self + 0x100) = Layout_GetWidth();
-    fn_1_D8AA4(self + 0xEC, Slide_New());
+    fn_1_D8AA4(self + 0xEC, (void *)Slide_New());
     NodeHolder_Set(self + 0xE8, (void *)Node_AddChild(self));
     WindowHolder_Set(self + 0xF0, (void *)Window_New((void *)NodeHolder_Get(self + 0xE8)));
     Pane_SetRoot((void *)WindowHolder_Access(self + 0xF0), 0);
@@ -366,7 +364,7 @@ extern "C" void SeasonMessagePanel_Build(void *arg0, void *arg1) {
     Pane_SetRoot((void *)SeasonMessagePanel_GetDetailWidget((s32 *)(self + 0xF8)), 0);
     c_578864((void *)SeasonMessagePanel_GetDetailWidget((s32 *)(self + 0xF8)), 3);
     *(void **)(self + 0xFC) = SeasonMessage_Add(arg1, (void *)NodeHolder_Get(self + 0xE8), 2, 1, 0);
-    TextWindow_SetPos(*(void **)(self + 0xFC), &((V578864 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xA69, cursorPos578864));
+    TextWindow_SetPos(*(void **)(self + 0xFC), (f32 *)(&((V578864 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xA69, cursorPos578864)));
     TextWindow_SetWaitMarkEnabled(*(void **)(self + 0xFC), 0);
     SpeechBalloon_SetMessage((void *)SeasonMessagePanel_GetDetailWidget((s32 *)(self + 0xF8)), *(void **)(self + 0xFC));
     SeasonMessagePanel_SetChildVisibilityMode((u8 *)self, 0);
@@ -443,13 +441,14 @@ extern "C" void SeasonMessagePanel_IsMoving(u8 *arg0) {
 }
 
 /* Changes the character of the message panel. */
-extern "C" void SeasonMessagePanel_SetCharacter(u8 *arg0, void *arg1) {
+extern "C" void SeasonMessagePanel_SetCharacter(u8 *arg0, s32 arg1_) {
+    void *arg1 = (void *)arg1_;
     SeasonCharacter_SetKindAndFace(SeasonMessagePanel_GetCharacter(arg0 + 0xF4), arg1, 0);
 }
 
 /* Updates the selection in the message panel. */
 extern "C" void SeasonMessagePanel_SetCharacterFace(u8 *arg0, void *arg1) {
-    SeasonCharacter_SetFace(SeasonMessagePanel_GetCharacter(arg0 + 0xF4), arg1);
+    SeasonCharacter_SetFace(SeasonMessagePanel_GetCharacter(arg0 + 0xF4), (s32)arg1);
 }
 
 /* Sets the text in the sliding message panel. */
@@ -541,10 +540,7 @@ extern "C" void SeasonMessagePanel_ReplaceCharacter(VObjDel44E4D4 **arg0, VObjDe
 #pragma cplusplus reset
 
 extern void *NumberTextHolder_Destroy(void *, s32);
-extern void *NumberRollHolder_Destroy(void *, s32);
-extern void NumberRollHolder_Init(void *, s32);
 extern void NumberTextHolder_Init(void *, s32);
-extern void *NumberRollHolder_Access(void *);
 #pragma cplusplus on
 struct V5794F0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 #pragma cplusplus reset
@@ -553,7 +549,7 @@ extern void *lbl_1_data_14B1B8[];
 O3A *SeasonValueDisplay_Create(O3A *arg0) {
     Pane_Create(arg0);
     arg0->vt = (u32 *)((u8 *)lbl_1_data_14B1B8);
-    NumberRollHolder_Init((u8 *)arg0 + 0xDC, 0);
+    NumberRollHolder_Init((s32 *)((u8 *)arg0 + 0xDC), 0);
     NumberTextHolder_Init((u8 *)arg0 + 0xE0, 0);
     WindowHolder_Init((u8 *)arg0 + 0xE4, 0);
     arg0->f_e8 = 0;
@@ -575,7 +571,6 @@ u8 *SeasonValueDisplay_Destroy(u8 *arg0, s32 arg1) {
 extern void WindowHolder_Set(void *, void *);
 extern void NumberTextHolder_Set(void *, void *);
 extern void NumberText_SetAlign(void *, s32);
-extern void NumberRollHolder_Set(void *, void *);
 extern s32 NumberTextHolder_Get(void *);
 extern void *WindowHolder_Access(void *);
 extern void *NumberTextHolder_Access(void *);
@@ -583,7 +578,7 @@ extern void *NumberTextHolder_Access(void *);
 struct V578A;
 extern "C" void *MatchDisplayCounter_Create(void);
 #pragma cplusplus reset
-void MatchDisplayCounter_SetNumberText(void *arg0, s32 arg1);
+void MatchDisplayCounter_SetNumberText(void *, void *);
 void SeasonValueDisplay_SetTargetValue(O3A *arg0, void *arg1);
 #pragma dont_inline on
 #pragma cplusplus on
@@ -611,7 +606,7 @@ extern "C" void SeasonValueDisplay_Build(void *arg0) {
     Pane_SetRoot(NumberTextHolder_Access(p + 0xE0), 0);
     NumberText_SetAlign(NumberTextHolder_Access(p + 0xE0), 1);
     NumberRollHolder_Set(p + 0xDC, MatchDisplayCounter_Create());
-    MatchDisplayCounter_SetNumberText(NumberRollHolder_Access(p + 0xDC), NumberTextHolder_Get(p + 0xE0));
+    MatchDisplayCounter_SetNumberText(NumberRollHolder_Access(p + 0xDC), (void *)NumberTextHolder_Get(p + 0xE0));
     MatchDisplayCounter_SetColors(NumberRollHolder_Access(p + 0xDC), 4, 1);
     SeasonValueDisplay_SetTargetValue((O3A *)arg0, 0);
 }
@@ -764,7 +759,7 @@ extern "C" void *MonthlyAwardsTabs_New(void *arg0, void *arg1) {
         }
     }
     if (p != 0) {
-        Task_Start(p, (s32)arg0, -1);
+        Task_Start(p, (void *)arg0, -1);
         w = (u8 *)p;
         for (i = 0; i < 6; i++) {
             o = (V57958C *)SeasonMatchNumberGrid_Create(arg1);

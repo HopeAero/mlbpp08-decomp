@@ -372,6 +372,12 @@ s32 fn_1_81B84(void *, void *);
 void ListCursor_SetVisiblePlace(void *, u8, u8);
 s32 Fade_SetSeconds(f32);
 s32 Fade_StartTo(f32);
+s8 Player_GetCatcherTrait(void *);
+void *RosterRowList_Get(void *, u32);
+void *NumberTree_Find(void *, void *);
+s32 NamePool_GetName(void *, s32, u32, void *, void *, void *);
+void Match_ListPitchersUsed(void *, void *);
+s32 Fade_UncoverFrom(s32, s32, s32, s32);
 
 #ifdef __cplusplus
 }

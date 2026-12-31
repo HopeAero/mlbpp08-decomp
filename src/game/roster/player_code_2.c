@@ -23,6 +23,8 @@
 #include "game/arrange/home_stadium_menu.h"
 #include "game/match/state/exhibition_match_state.h"
 #include "game/season/ui/season_change_gauge.h"
+#include "game/edit/looks_editor.h"
+#include "game/match/match_task.h"
 typedef struct Ent4F58 { u16 *str; s32 val; } Ent4F58;
 typedef struct Rec860C4 { u8 pad0[4]; u8 a[0x14]; u8 b[0x1C]; s32 v; } Rec860C4;
 extern u8 *gAtBat;
@@ -271,26 +273,15 @@ u8 fn_1_762E0(u8 *arg0);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 u16 Player_GetUniformNumber(void *);
-u8 Player_GetSkinColor(void *);
 u8 Player_GetAptitude(void *, s32);
 u8 Player_GetThrowingHand(void *);
 u8 Player_GetBattingSide(void *);
 u8 Player_GetPower(void *);
 u8 Player_GetPitchSpeed(void *);
 s32 Player_GetPitchType();
-u32 Player_GetHairStyle(void *);
-u32 Player_GetHairColor(void *);
-u32 Player_GetBeard(void *);
-u32 Player_GetBeardColor(void *);
-u32 Player_GetEarringSide(void *);
-u32 Player_GetEarringColor(void *);
-u32 Player_GetGlasses(void *);
-u32 Player_GetGlassesColor(void *);
-u32 Player_GetFace();
 s32 Player_IsUsed(void *);
 u16 Player_GetSavedNameLetter(void *, s32);
 void Traits_Destroy();
-u8 fn_1_16EA4(void *);
 s32 Player_GetMainPosition();
 s32 Player_HasInvalidData(void *p);
 u8 fn_1_762D8(u8 *arg0);
@@ -466,10 +457,10 @@ void (Player_WriteCode)(u8 *self, u8 *d)
     d[0xd4] = Player_GetEarringColor((void *)self);
     d[0xd5] = Player_GetGlasses((void *)self);
     d[0xd6] = Player_GetGlassesColor((void *)self);
-    d[0xd7] = Player_GetFace((void *)self) >>24;
-    d[0xd8] = Player_GetFace((void *)self) >>16;
-    d[0xd9] = Player_GetFace((void *)self) >>8;
-    d[0xda] = Player_GetFace((void *)self);
+    d[0xd7] = (u32)Player_GetFace((void *)self) >>24;
+    d[0xd8] = (u32)Player_GetFace((void *)self) >>16;
+    d[0xd9] = (u32)Player_GetFace((void *)self) >>8;
+    d[0xda] = (u32)Player_GetFace((void *)self);
     }
 }
 #pragma dont_inline reset
@@ -929,7 +920,6 @@ typedef struct Rec7DDD8 {
     Rec7DDD8 &operator=(const Rec7DDD8 &o) { name = o.name; h12 = o.h12; b = o.b; h2E = o.h2E; c = o.c; h4A = o.h4A; h4C = o.h4C; b4E = o.b4E; b4F = o.b4F; b50 = o.b50; b51 = o.b51; h52 = o.h52; b54 = o.b54; b55 = o.b55; b56 = o.b56; b57 = o.b57; b58 = o.b58; b59 = o.b59; b5A = o.b5A; b5B = o.b5B; h5C = o.h5C; h5E = o.h5E; b60 = o.b60; b61 = o.b61; b62 = o.b62; a63 = o.a63; b6C = o.b6C; b6D = o.b6D; b6E = o.b6E; b6F = o.b6F; b70 = o.b70; b71 = o.b71; b72 = o.b72; b73 = o.b73; b74 = o.b74; b75 = o.b75; b76 = o.b76; b77 = o.b77; b78 = o.b78; b79 = o.b79; b7A = o.b7A; state = o.state; b90 = o.b90; b91 = o.b91; b92 = o.b92; b93 = o.b93; b94 = o.b94; b95 = o.b95; b96 = o.b96; b97 = o.b97; b98 = o.b98; b99 = o.b99; h9A = o.h9A; h9C = o.h9C; h9E = o.h9E; hA0 = o.hA0; wA4 = o.wA4; bA8 = o.bA8; aA9 = o.aA9; bB2 = o.bB2; bB3 = o.bB3; bB4 = o.bB4; aB5 = o.aB5; bBE = o.bBE; bBF = o.bBF; bC0 = o.bC0; bC1 = o.bC1; bC2 = o.bC2; bC3 = o.bC3; aC4 = o.aC4; aCD = o.aCD; bD6 = o.bD6; bD7 = o.bD7; bD8 = o.bD8; bD9 = o.bD9; bDA = o.bDA; bDB = o.bDB; bDC = o.bDC; bDD = o.bDD; wE0 = o.wE0; return *this; }
 } Rec7DDD8;
 s8 guard7DDD8; static u32 chain7DDD8[3]; static Rec7DDD8 lbl_1_bss_7430;
-extern "C" void __register_global_object(void *, void *, void *);
 static inline u8 *ById7DDD8(u8 *team, u8 id)
 {
     s32 act = MatchLoad_Get() != 0;
@@ -1029,7 +1019,8 @@ u8 Match_GetDecisionPitcher(s32 arg0) {
 }
 
 /* Lists the pitchers a side has used, in order. */
-void Match_ListPitchersUsed(s32 arg0, u8 *arg1) {
+void Match_ListPitchersUsed(void *arg0_, u8 *arg1) {
+    s32 arg0 = (s32)arg0_;
     struct TeamStorage {
         u8 pad[0x6D8];
         u8 teams[2][0x89C];
@@ -1140,12 +1131,14 @@ u8 *Match_GetPitchTypeStats(s32 team, u32 id, s32 type, s32 kind, s32 row, s32 c
 }
 
 /* Gives one pitch from the log of the match. */
-u8 *Match_GetPitchLogEntry(s32 arg0, s32 arg1) {
+u8 *Match_GetPitchLogEntry(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     return gAtBat + 0x34FE0 + arg0 * 0x12C4 + arg1 * 0x10;
 }
 
 /* Tells how many pitches are in the log of a side, 298 at most. */
-u16 Match_CountPitchLog(s32 arg0) {
+u16 Match_CountPitchLog(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     s32 v = *(s32 *)(gAtBat + 0x362A0 + arg0 * 0x12C4);
     return v < 0x12B ? (u16)v : 0x12A;
 }
@@ -4435,7 +4428,8 @@ s32 Fade_IsRunning(void) {
 }
 
 /* Covers the picture with a colour and uncovers it in some frames. */
-s32 Fade_UncoverFrom(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 Fade_UncoverFrom(s32 arg0_, s32 arg1, s32 arg2, s32 arg3) {
+    void *arg0 = (void *)arg0_;
     f32 vec[4] __attribute__((aligned(16)));
     vec[3] = 1.0f;
     vec[2] = 1.0f;

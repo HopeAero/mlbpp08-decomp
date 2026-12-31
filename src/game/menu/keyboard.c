@@ -31,6 +31,10 @@
 #include "game/match/hud/wind_panel.h"
 #include "game/season/ui/season_echo_effect.h"
 #include "game/ui/text_picture.h"
+#include "game/league/league_match_card.h"
+#include "game/league/league_options_menu.h"
+#include "game/league/league_schedule.h"
+#include "game/season/injuries_and_player_worth.h"
 
 typedef struct { s32 v[9]; } TblC594;
 extern TblC594 lbl_1_rodata_C594;
@@ -48,7 +52,7 @@ s32 fn_1_CD310(void *arg0);
 void League_GetNextMatch(int a, int b);
 
 extern void *memset(void *, int, u32);
-extern unsigned char *fn_1_C4074(void);
+extern void *fn_1_C4074(void);
 
 extern u8 *gMatch;
 extern void *League_GetFirstTeam(void);
@@ -59,7 +63,7 @@ extern s32 LeagueTeam_GetTeamId(void *);
 extern s32 Team_IsArrange();
 extern s32 fn_1_CCBD8(void *);
 extern s32 League_IsSetupScene(void *);
-extern void TeamWordmark_ShowArrangeTeam(void *, s32, s32, s32);
+extern void TeamWordmark_ShowArrangeTeam(void *, u8 *, s32, s32);
 extern void TeamWordmark_SetTeam(void *, s32);
 
 #pragma cplusplus on
@@ -155,7 +159,7 @@ struct SCC42C {
 extern void StretchFrame_SetWidth(void *arg0, f32 arg1);
 extern void StretchFrame_SetHeight(void *arg0, f32 arg1);
 void fn_1_CC7C0(u8* arg0, u8 arg1);
-extern void TeamLogo_ShowArrangeTeam(void *, s32);
+extern s32 TeamLogo_ShowArrangeTeam(void *, void *);
 extern s32 Arrange_GetTeam(void *);
 #pragma cplusplus on
 struct UnkCC8C8Cls {
@@ -192,7 +196,6 @@ extern "C" void *fn_1_CD824(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern s32 League_IsSkipping(void);
 extern void *LeagueTeam_GetOptions(s32);
 extern s32 LeagueTeam_IsCpu(s32);
 #pragma dont_inline on
@@ -1297,7 +1300,7 @@ void TeamLogo_ShowLeagueTeam(void *arg0, void *arg1) {
         TeamLogo_SetTeam(arg0, v);
         if (((s32 (*)(s32))Team_IsArrange)(v)) {
             u8 *q = League_GetTeamSlot(arg1);
-            TeamLogo_ShowArrangeTeam(arg0, Arrange_BuildWorkTeam(1, q[0], q[1], q[2], q + 4));
+            TeamLogo_ShowArrangeTeam(arg0, (void *)Arrange_BuildWorkTeam(1, q[0], q[1], q[2], q + 4));
         }
     }
 }
@@ -1327,7 +1330,7 @@ void TeamWordmark_ShowLeagueTeam(void *arg0, void *arg1) {
         v = LeagueTeam_GetTeamId(arg1);
         if (Team_IsArrange()) {
             u8 *q = League_GetTeamSlot(arg1);
-            TeamWordmark_ShowArrangeTeam(arg0, Arrange_BuildWorkTeam(1, q[0], q[1], q[2], q + 4), 2, 3);
+            TeamWordmark_ShowArrangeTeam(arg0, (u8 *)Arrange_BuildWorkTeam(1, q[0], q[1], q[2], q + 4), 2, 3);
         } else {
             TeamWordmark_SetTeam(arg0, v);
         }
@@ -1486,12 +1489,11 @@ typedef struct {
 } EntCCEC0;
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; u8 pad[4]; } HeadCCEC0;
 SrcCCEC0 *Lineup_GetSavedWithoutDh(s32);
-SrcCCEC0 *Lineup_GetSavedWithDh(s32);
+u16 *Lineup_GetSavedWithDh(void *);
 void *Roster_GetSlot(s32, s32);
 u8 Roster_GetSlotLevel(void *);
-s32 Player_IsConditionLocked(u16);
 s32 PlayerTable_GetById(u16);
-s32 PlayerTable_IsPitcher(u16);
+s32 PlayerTable_IsPitcher(void *);
 void Match_BuildTeamFromList(s32, void *, u8, void *);
 #pragma function_align 4
 /* Builds a team for a League match: its players with their form and the line-up kept. */
@@ -1523,12 +1525,12 @@ void League_BuildMatchTeam(void * self_, void * team, s32 arg2) {
     cap = ((s32(*)(s32))fn_1_CD1D4)((s32)team);
     src = 0;
     if (!LeagueTeam_IsCpu((s32)team)) {
-        src = self[6] == 0 ? Lineup_GetSavedWithoutDh((s32)team) : Lineup_GetSavedWithDh((s32)team);
+        src = self[6] == 0 ? Lineup_GetSavedWithoutDh((s32)team) : (SrcCCEC0 *)Lineup_GetSavedWithDh((void *)team);
     }
     for (count = 0, i = 0; (u32)i < n; i++) {
         id = ((s32(*)(s32, s32, s32))Roster_GetPlayerIdAt)((s32)team, i, 1);
         p = Roster_GetSlot((s32)team, i);
-        if ((u8)Roster_GetSlotLevel(p) == 1 && !Player_IsConditionLocked(id)) {
+        if ((u8)Roster_GetSlotLevel(p) == 1 && !Player_IsConditionLocked((u16)id)) {
             list[(u8)count].ptr = p;
             list[(u8)count].val = PlayerTable_GetById(id);
             list[(u8)count].b1 = 1;
@@ -1549,7 +1551,7 @@ void League_BuildMatchTeam(void * self_, void * team, s32 arg2) {
             }
             if (src) {
                 for (k = 0; (u32)k < 9; k++) {
-                    if (!PlayerTable_IsPitcher(Roster_GetSlotPlayerId(p)) && src[k].id == Roster_GetSlotPlayerId(p)) {
+                    if (!PlayerTable_IsPitcher((void *)Roster_GetSlotPlayerId(p)) && src[k].id == Roster_GetSlotPlayerId(p)) {
                         list[(u8)count].b2 = 1;
                         list[(u8)count].b3 = 1;
                         list[(u8)count].pos = k + 1;
@@ -1710,8 +1712,6 @@ typedef struct { u8 p0[0x10]; u8 x10; u8 p11; u8 x12; u8 p13[0x1F - 0x13]; u8 x1
 void League_SetMatchRules(void *arg0) {
     unsigned char LeagueSettings_GetInjuries(unsigned char *p);
     unsigned char LeagueSettings_GetPitchSpeed(unsigned char *p);
-    void *League_GetDay(void);
-    void *League_GetMatchIndex(void);
     u8 LeagueSettings_GetReplayAmount(void *arg0);
     u8 LeagueSettings_GetErrors(u8 *arg0);
     u8 LeagueSettings_GetWind(void *arg0);
@@ -1764,7 +1764,7 @@ void League_SetMatchRules(void *arg0) {
 
 #pragma use_lmw_stmw on
 /* Gives the settings of the league being played. */
-unsigned char *League_GetSettings(void) { return fn_1_C4074() + 0x3de4; }
+unsigned char *League_GetSettings(void) { return (unsigned char *)fn_1_C4074() + 0x3de4; }
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
@@ -1790,11 +1790,6 @@ u8 LeagueSettings_GetReplayAmount(void *arg0) {
 }
 
 int League_GetKind(void);
-void *League_GetMatchIndex(void);
-void *League_GetDay(void);
-void League_GetMatchTeams(void *, void *, int, int);
-void LeaguePlayoff_GetCurrentMatch(int *, int *);
-void LeaguePlayoff_GetMatchTeams(int, int, int, int);
 unsigned char LeagueSettings_GetPitchSpeed(unsigned char *p) { return p[0xc]; }
 
 unsigned char LeagueSettings_GetInjuries(unsigned char *p) { return p[9]; }
@@ -1804,11 +1799,11 @@ void League_GetNextMatch(int a, int b) {
     int x, y;
     switch (League_GetKind()) {
     case 0:
-        League_GetMatchTeams(League_GetDay(), League_GetMatchIndex(), a, b);
+        League_GetMatchTeams((s32)League_GetDay(), (s32)League_GetMatchIndex(), (s32 *)a, (s32 *)b);
         break;
     case 1:
-        LeaguePlayoff_GetCurrentMatch(&x, &y);
-        LeaguePlayoff_GetMatchTeams(x, y, a, b);
+        LeaguePlayoff_GetCurrentMatch((u32 *)&x, (void * *)&y);
+        LeaguePlayoff_GetMatchTeams((void *)x, (void *)y, (u32 *)a, (u32 *)b);
         break;
     }
 }

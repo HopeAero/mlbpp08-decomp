@@ -5,6 +5,7 @@
 #include "engine/sound/sound_heap.h"
 #include "engine/sound/sound_voice.h"
 #include "engine/sound/kss_stream.h"
+#include "engine/sound/sound_work.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -653,11 +654,9 @@ void SoundLoad_LoadResident(s32 mode) {
         u8 pad34[0x1048 - 0x34];
         VoiceSeqEntry ents[0xB4];
     } VoiceSeqHeader;
-    s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
     void DiscQueue_CancelRequest(s32 *, s32);
     void SoundEngine_WaitTick(s32);
     void *SoundWork_GetTail(s32);
-    void *SoundWork_Alloc(s32);
     void *SoundWork_GetReadBuffer(void);
     void SoundEngine_RunFrame(void);
     void Sound_SwapByteOrder(s32 *, s32, s32);
@@ -736,7 +735,7 @@ void SoundLoad_LoadResident(s32 mode) {
                         bodySize = 0;
                     }
                     alloc = (bodySize + 0x7FF) & ~0x7FF;
-                    body = lbl_8031AD60 = SoundWork_Alloc(alloc);
+                    body = lbl_8031AD60 = (void *)SoundWork_Alloc(alloc);
                     if (body != NULL && alloc != 0) {
                         if (DiscQueue_StartRead(DiscQueue_Get(), handle, off + 0x800, bodySize, body, path, 0x20000, gSoundDataFiles[2].entrynum, 0, 0)) {
                             while (DiscQueue_GetRequestState(DiscQueue_Get(), handle)) {
@@ -763,7 +762,7 @@ void SoundLoad_LoadResident(s32 mode) {
                         SoundEngine_WaitTick(5);
                     }
                     tableSize = head->tableSize;
-                    tableData = lbl_8031AD5C = SoundWork_Alloc(tableSize);
+                    tableData = lbl_8031AD5C = (void *)SoundWork_Alloc(tableSize);
                     if (tableData != NULL && tableSize != 0) {
                         dataPos = sequenceOffset;
                         dataPos += 0x2000;
@@ -773,7 +772,7 @@ void SoundLoad_LoadResident(s32 mode) {
                             }
                             SoundBank_ReadWaveTable(head);
                             dataSize = head->dataSize;
-                            data = lbl_8031AD64 = SoundWork_Alloc(dataSize);
+                            data = lbl_8031AD64 = (void *)SoundWork_Alloc(dataSize);
                             if (data != NULL) {
                                 dataPos += head->tableSize;
                                 DiscQueue_StartRead(DiscQueue_Get(), handle, dataPos, dataSize, data, path, 0x20000, gSoundDataFiles[0].entrynum, 0, 0);
@@ -798,7 +797,7 @@ void SoundLoad_LoadResident(s32 mode) {
             indexOffset = 0;
         }
         if (indexOffset >= 0) {
-            indexHeader = SoundWork_Alloc(0x800);
+            indexHeader = (void *)SoundWork_Alloc(0x800);
             if (indexHeader != NULL) {
                 indexName = gSoundDataFiles[1].name;
                 VoicePath(path, indexName, gSoundDirIndex);
@@ -846,7 +845,7 @@ void SoundLoad_LoadResident(s32 mode) {
                             gStreamFiles[bank].flags |= 1;
                             lbl_8029BF80[bank].count = hdr.count;
                             size = hdr.count * 0x10;
-                            p = SoundWork_Alloc((size + 0x7FF) & ~0x7FF);
+                            p = (void *)SoundWork_Alloc((size + 0x7FF) & ~0x7FF);
                             if (p != NULL) {
                                 pos = off + hdr.extOffset;
                                 if (DiscQueue_StartRead(DiscQueue_Get(), handle, pos, size, p, path, 0x20000, bankEntry80032F2C(bank), 0, 0)) {
@@ -860,7 +859,7 @@ void SoundLoad_LoadResident(s32 mode) {
                             }
                         } else {
                             size = (hdr.size + 0x7FF) & ~0x7FF;
-                            p = SoundWork_Alloc(size);
+                            p = (void *)SoundWork_Alloc(size);
                             if (p != NULL) {
                                 lbl_8029BF80[bank].count = hdr.count;
                                 pos = off + hdr.sector;
@@ -898,10 +897,8 @@ void SoundLoad_LoadVoiceHeaders(s32 folder) {
         s32 extOffset;
         s32 unk98;
     } VoiceBankHeader;
-    s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
     void DiscQueue_CancelRequest(s32 *, s32);
     void SoundEngine_WaitTick(s32);
-    void *SoundWork_Alloc(s32);
     void *SoundWork_GetReadBuffer(void);
     void SoundEngine_RunFrame(void);
     void Sound_SwapByteOrder(s32 *, s32, s32);
@@ -954,7 +951,7 @@ void SoundLoad_LoadVoiceHeaders(s32 folder) {
                             size = hdr.size;
                             if (hdr.hasTimes != 0 && fn_8002672C(i) == 0) size -= hdr.count * 2;
                             alloc = (size + 0x7FF) & ~0x7FF;
-                            p = SoundWork_Alloc(alloc);
+                            p = (void *)SoundWork_Alloc(alloc);
                             if (p != NULL) {
                                 pos = off + hdr.sector;
                                 if (DiscQueue_StartRead(DiscQueue_Get(), handle, pos << 11, alloc, p, path, 0x20000, SoundFile_GetVoiceEntry(i), 0, 0)) {
@@ -1057,7 +1054,6 @@ static inline void SndPath(char *path, char *name, s32 folder) {
     }
     strcpy(path + strlen(path), name);
 }
-s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
 
 #pragma push
 #pragma opt_common_subs off
@@ -1178,7 +1174,6 @@ void SoundLoad_UpdateSampleBank(SndBankLoad *load) {
 #pragma push
 #pragma use_lmw_stmw on
 s32 SoundLoad_RequestWaveBank(s32 mode, s32 index, s32 dest) {
-    s32 Sound_GetWaveMemory(void);
     SndSeqLoad *load;
     s32 size;
     s32 slot;
@@ -1502,7 +1497,6 @@ static inline void PhraseSplitR(s32 id, s32 *local, s32 *cat) {
 }
 
 extern s32 gSoundPaused;
-s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
 
 #pragma push
 #pragma use_lmw_stmw on

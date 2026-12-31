@@ -121,6 +121,10 @@ s32 Gfx_IsTextured(void *);
 void Gfx_SetLightColor(void *, u32, void *);
 void *Gfx_GetLightColor(u8 *, u32);
 s32 Gfx_GetLinearFilter(void *);
+s32 Remote_GetDeviceKind(void *);
+void Gfx_ClearBuffers(void *, s32, s32, f32 *, s32, f32);
+u8 Gfx_GetCopyVertFilter(void *);
+void DisplayListBuffer_EndWrite(void *, void *);
 
 #ifdef __cplusplus
 }

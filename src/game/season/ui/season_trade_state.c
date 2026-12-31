@@ -5,15 +5,14 @@
 #include "game/season/contract_offers.h"
 #include "game/season/ui/season_trade_state.h"
 #include "game/roster/player_code.h"
+#include "game/season/day_simulator.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
-extern s32 Season_GetUserTeam(void);
 #pragma cplusplus on
 struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
 
-s32 Season_GetUserTeam(void);
 
 extern int memset();
 
@@ -67,7 +66,7 @@ extern int memset();
 
 #pragma cplusplus reset
 
-extern s32 SearchSession_Get(void);
+extern void *SearchSession_Get(void);
 
 extern void *lbl_1_data_162798[];
 
@@ -98,7 +97,6 @@ void *SeasonTradeState_Create(void *arg0) {
     return arg0;
 }
 
-extern s32 Season_GetUserTeam(void);
 int SeasonTradeState_Destroy(int arg0, int arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) {
@@ -143,18 +141,18 @@ s32 SeasonTradeState_HasPlayer(u8 *arg0, u16 arg1) {
 #pragma pop
 s32 SeasonTradeState_GetSelectedTeam(u8 *arg0) {
     u8 *p = arg0 + 0x10000;
-    return (*(s32 *)(p + 0x34b8) / 4 != 0) ? *(s32 *)(p + 0x34b4) : Season_GetUserTeam();
+    return (*(s32 *)(p + 0x34b8) / 4 != 0) ? *(s32 *)(p + 0x34b4) : (s32)Season_GetUserTeam();
 }
 
 void SeasonTradeState_TakeSearchResult(u8 *arg0, u16 arg1) {
-    extern void SearchSession_SetChosenPlayer(s32, u16);
+    extern void SearchSession_SetChosenPlayer(void *, u16);
     extern s32 PlayerSearch_GetMode(void);
-    extern s32 Player_GetTeam(u16);
+    extern void *Player_GetTeam(void *);
     s32 v;
-    SearchSession_SetChosenPlayer(SearchSession_Get(), arg1);
-    if (SearchSession_Get(), PlayerSearch_GetMode() == 1) {
-        v = Player_GetTeam(arg1);
-        if (v == Season_GetUserTeam()) {
+    SearchSession_SetChosenPlayer((void *)SearchSession_Get(), arg1);
+    if ((s32)SearchSession_Get(), PlayerSearch_GetMode() == 1) {
+        v = (s32)Player_GetTeam((void *)arg1);
+        if (v == (s32)Season_GetUserTeam()) {
             *(s32 *)(arg0 + 0x134b8) = 0;
         } else {
             *(s32 *)(arg0 + 0x134b8) = 4;
@@ -185,7 +183,7 @@ s32 SeasonTradeState_SearchPlayers(u8 *arg0) {
                 NumberMap_Insert(out, list, &v, &v);
             }
         }
-        mode = SearchSession_RunAmong(SearchSession_Get(), list);
+        mode = SearchSession_RunAmong((s32)SearchSession_Get(), list);
         NumberMap_Destroy(list, -1);
         return mode;
     } else if (mode == 4) {
@@ -198,11 +196,11 @@ s32 SeasonTradeState_SearchPlayers(u8 *arg0) {
             v = *(u16 *)(arg0 + i * 2 + 4);
             NumberMap_Insert(out, list, &v, &v);
         }
-        mode = SearchSession_RunAmong(SearchSession_Get(), list);
+        mode = SearchSession_RunAmong((s32)SearchSession_Get(), list);
         NumberMap_Destroy(list, -1);
         return mode;
     }
-    return SearchSession_Run(SearchSession_Get());
+    return SearchSession_Run((s32)SearchSession_Get());
 }
 
 #pragma dont_inline on

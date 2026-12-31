@@ -20,6 +20,7 @@
 #include "game/mii/mii_teams.h"
 #include "game/profile/profile_match.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/season_practice_views.h"
 
 typedef struct Vec6B472C { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6B472C;
 /* One of the four people of the scene, with the ball and the trail that belong to him. */
@@ -56,7 +57,6 @@ extern u32 lbl_1_data_161830[];
 extern void __destroy_arr(void *, void *, int, int);
 extern void SeasonPracticeMan_Update(Scene6B34F4 *, int);
 extern void SeasonPracticeMen_StartMotion(void *, void *, int);
-extern int SeasonPracticeMotion_GetData(int);
 extern void Anim_StartMotion(void *, int, int, int, int);
 extern void SeasonPracticeModel_SetCoachFieldDisplay(void *);
 extern void SeasonPracticeModel_SetRoleAndBall(void *, int);
@@ -83,7 +83,7 @@ extern void *SeasonPracticeMen_Create(void *);
 extern void *SeasonPracticeView_GetCamera(void *);
 extern void *SeasonPracticeView_GetLight(void *);
 extern void Camera_SetEye(void *, void *);
-extern void Camera_SetTarget(void *, void *);
+extern void Camera_SetTarget(void *, f32 *);
 extern void Camera_SetFov(void *, f32);
 extern void Node_SetColor(void *, void *);
 extern void *fn_1_6A086C(void *);
@@ -296,7 +296,7 @@ extern "C" void SeasonPracticeMen_SetView(u8 *arg0) {
     u8 *e;
     s32 i;
     Camera_SetEye(*(void **)(arg0 + 0x50), b);
-    Camera_SetTarget(*(void **)(arg0 + 0x50), b + 0x10);
+    Camera_SetTarget(*(void **)(arg0 + 0x50), (f32 *)(b + 0x10));
     Camera_SetFov(*(void **)(arg0 + 0x50), *(f32 *)(b + 0x20));
     d = (u8 *)FieldViews_GetAmbientLight(FieldViews_Get(), 3);
     e = (u8 *)FieldViews_GetDirectionalLight(FieldViews_Get(), 3);
@@ -342,8 +342,6 @@ extern "C" void SeasonPracticeMen_PlaceMan(void *arg0, int arg1, int arg2, int a
 }
 #pragma cplusplus reset
 
-extern "C" f32 *SeasonPracticeView_GetFirstJogPlace(void *);
-extern "C" f32 *SeasonPracticeView_GetSecondJogPlace(void *);
 extern "C" void Model_SetPosition(void *, void *);
 extern "C" void Model_SetRotation(void *, void *);
 /* Puts someone who jogs at the start of one of the two ways he crosses the screen. */
@@ -438,7 +436,7 @@ extern "C" void SeasonPracticeMen_SetFirstMan(u8 *arg0, int arg1) {
 /* Starts one of the 21 motions of the season's practices on a character. */
 void SeasonPracticeMen_StartMotion(void *arg0, void *arg1, int arg2) {
     void *obj = fn_1_B9BD0(arg1);
-    Anim_StartMotion(obj, 0x49C, SeasonPracticeMotion_GetData(arg2), 0, 2);
+    Anim_StartMotion(obj, 0x49C, (s32)SeasonPracticeMotion_GetData(arg2), 0, 2);
     Anim_UpdateBlend(obj, 0);
 }
 #pragma dont_inline reset
@@ -456,9 +454,8 @@ extern "C" void SeasonPracticeMen_SetThrower(u8 *arg0, int arg1, int *arg2) {
     }
 }
 
-extern "C" f32 SeasonPractice_GetMoundHeight(void);
 extern "C" void SeasonPracticeModel_SetBallDisplay(void *, int);
-extern "C" void SeasonPracticeModel_AttachBallToHand(void *);
+extern "C" void SeasonPracticeModel_AttachBallToHand(u8 *);
 #pragma use_lmw_stmw on
 /* Readies a player to pitch from a mound. */
 extern "C" void SeasonPracticeMen_SetPitcher(u8 *arg0, int arg1, int *arg2) {
@@ -479,7 +476,7 @@ extern "C" void SeasonPracticeMen_SetPitcher(u8 *arg0, int arg1, int *arg2) {
         if ((u32)arg1 <= 1) {
             SeasonPracticeModel_SetBallDisplay(obj, 2);
         }
-        SeasonPracticeModel_AttachBallToHand(obj);
+        SeasonPracticeModel_AttachBallToHand((u8 *)obj);
         *(u8 *)(arg0 + off + 0x170) = 0;
     }
 }
@@ -963,7 +960,7 @@ extern "C" void SeasonPracticeMan_Update(Scene6B34F4 *scene, int index) {
     }
     Anim_Advance(fn_1_B9BD0(obj), loop, 0, 2, scene->slot[index].speed);
     Anim_UpdateBlend(fn_1_B9BD0(obj), 0);
-    SeasonPracticeModel_AttachBallToHand(obj);
+    SeasonPracticeModel_AttachBallToHand((u8 *)obj);
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -1016,7 +1013,7 @@ static Vec6B472C throwStartA;
 static Vec6B472C throwStartB;
 extern f32 lbl_1_data_1617A0; /* speed */
 extern s32 lbl_1_data_1617A4; /* frames in the hand */
-extern "C" void SeasonPracticeModel_SetBallPosition(void *, const Vec6B472C *);
+extern "C" void SeasonPracticeModel_SetBallPosition(void *, s32);
 extern "C" void SeasonPracticeModel_MoveBall(void *, const Vec6B472C &);
 extern "C" Vec6B472C Vec_Scale(const Vec6B472C &, f32);
 extern "C" void Vec_Add(Vec6B472C *, const Vec6B472C &, const Vec6B472C &);
@@ -1031,12 +1028,12 @@ extern "C" void SeasonPracticeMan_UpdateBatting(Scene6B34F4 *scene, s32 index) {
     MenuBatterAnim_Update(effect);
     switch (scene->slot[index].throwState) {
     case 0:
-        SeasonPracticeModel_SetBallPosition(obj, &throwStartB);
+        SeasonPracticeModel_SetBallPosition(obj, (s32)&throwStartB);
         if (MenuBatterAnim_IsFramesToContact(effect, lbl_1_data_1617A4) != 0) {
             if (scene->slot[index].motion == 7) {
-                SeasonPracticeModel_SetBallPosition(obj, &throwStartA);
+                SeasonPracticeModel_SetBallPosition(obj, (s32)&throwStartA);
             } else {
-                SeasonPracticeModel_SetBallPosition(obj, &throwStartB);
+                SeasonPracticeModel_SetBallPosition(obj, (s32)&throwStartB);
             }
             scene->slot[index].throwState = 1;
         }
@@ -1085,9 +1082,9 @@ extern "C" void SeasonPracticeMan_UpdateBatting(Scene6B34F4 *scene, s32 index) {
     if (MenuBatterAnim_IsHittingOver(effect) != 0) {
         MenuBatterAnim_StartHitting(effect);
         if (scene->slot[index].motion == 7) {
-            SeasonPracticeModel_SetBallPosition(obj, &throwStartA);
+            SeasonPracticeModel_SetBallPosition(obj, (s32)&throwStartA);
         } else {
-            SeasonPracticeModel_SetBallPosition(obj, &throwStartB);
+            SeasonPracticeModel_SetBallPosition(obj, (s32)&throwStartB);
         }
         scene->slot[index].throwState = 0;
     }
@@ -1097,8 +1094,8 @@ extern "C" void SeasonPracticeMan_UpdateBatting(Scene6B34F4 *scene, s32 index) {
 #pragma cplusplus on
 extern f32 lbl_1_data_1617A8[4]; /* height by the player's build */
 extern "C" s32 SeasonPracticeModel_GetBallDisplayMode(void *, s32);
-extern "C" void SeasonPracticeModel_SetBallRotation(void *, const Vec6B472C *);
-extern "C" void SeasonPracticeModel_RotateBall(void *, const Vec6B472C *);
+extern "C" void SeasonPracticeModel_SetBallRotation(void *, void *);
+extern "C" void SeasonPracticeModel_RotateBall(void *, void *);
 extern "C" s32 PitchingForm_GetKind(void *);
 static inline u8 *GetTrail(Scene6B34F4 *scene, s32 index) {
     return scene->slot[index].trail;
@@ -1142,7 +1139,7 @@ extern "C" void SeasonPracticeMan_UpdatePitching(Scene6B34F4 *scene, s32 index) 
         MenuBall_SetShadowHeight(fn_1_6A086C(obj), 0.0f);
     }
     MenuPitcherAnim_Update(effect);
-    SeasonPracticeModel_AttachBallToHand(scene->slot[index].model);
+    SeasonPracticeModel_AttachBallToHand((u8 *)scene->slot[index].model);
     if (MenuPitcherAnim_IsThrowingOver(effect) != 0) {
         MenuPitcherAnim_StartThrowing(effect);
         scene->slot[index].delay = 0x32;

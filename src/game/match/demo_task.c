@@ -11,6 +11,8 @@
 #include "game/roster/player_code.h"
 #include "engine/2d/palette_anim.h"
 #include "game/match/hud/edge_marks.h"
+#include "engine/system/task.h"
+#include "game/profile/profile_table.h"
 #pragma dont_reuse_strings on
 /* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
 typedef struct { s32 d, v; void (*fn)(); } Pmf12;
@@ -66,8 +68,6 @@ struct V17B4B4 : V17B4B0 {
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
-void Task_Kill(s32);
-extern void *Task_Start(void *, void *, s32);
 void DemoTask_SetLevelStep(s32 *, s32, s32);
 extern u8 *gGameState;
 extern void *gAtBat[];
@@ -193,7 +193,6 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 #pragma dont_inline reset
 
-void *ProfileTable_GetSideRecord(s32);
 
 #pragma dont_inline on
 
@@ -445,10 +444,10 @@ static inline void Obj758954_SetupSide(Obj758954 *self, u32 i) {
     } else {
         self->f294C[i] = 1;
     }
-    if (ProfileTable_GetSideRecord(i) != 0) {
-        if (ProfileRecord_IsUsed(ProfileTable_GetSideRecord(i)) != 0) {
+    if ((void *)ProfileTable_GetSideRecord(i) != 0) {
+        if (ProfileRecord_IsUsed((void *)ProfileTable_GetSideRecord(i)) != 0) {
             s32 &kind = self->f2A34[i];
-            kind = ProfileRecord_GetSlot(ProfileTable_GetSideRecord(i));
+            kind = ProfileRecord_GetSlot((void *)ProfileTable_GetSideRecord(i));
             ListCursor_SetIndex(&self->slot[i], kind);
         } else {
             self->f2A34[i] = 0xFF;
@@ -623,7 +622,7 @@ extern "C" void *DemoTask_New(void *arg0, s32 arg1) {
     if (p != 0) {
         if (p->vf1C() == 0) {
             if (p != 0) {
-                Task_Kill((s32)p);
+                Task_Kill((void *)p);
             }
             return 0;
         }
@@ -733,10 +732,10 @@ void DemoTask_OpenMatch(u8 *arg0) {
 }
 
 void DemoTask_WaitMatch(u8 *arg0) {
-    s32 MatchLoad_GetEnd(s32);
-    if (MatchLoad_GetEnd(*(s32 *)(arg0 + 0x38)) == 1) {
+    s32 MatchLoad_GetEnd(void *);
+    if (MatchLoad_GetEnd((void *)(*(s32 *)(arg0 + 0x38))) == 1) {
         if (*(void **)(arg0 + 0x38) != 0) {
-            Task_Kill(*(s32 *)(arg0 + 0x38));
+            Task_Kill((void *)(*(s32 *)(arg0 + 0x38)));
             *(void **)(arg0 + 0x38) = 0;
         }
         DemoTask_SetLevelStep((s32 *)(arg0 + 0x3C), 0, 2);

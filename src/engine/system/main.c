@@ -6,6 +6,7 @@
 #include "engine/file/depth_clear.h"
 #include "engine/math/vec.h"
 #include "engine/sound/sound_director.h"
+#include "engine/gfx/gfx.h"
 
 
 extern void *lbl_801688B0[];
@@ -55,7 +56,6 @@ void *AmbientLight_Init(void *arg0) {
 extern u32 gCurrentCamera;
 extern void *lbl_801688B0[];
 extern void *lbl_80168878[];
-extern void Gfx_SetAmbientColor(void *, void *);
 s32 AmbientLight_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         fn_8005DF20_base((void *)arg0);
@@ -79,7 +79,7 @@ extern "C" void AmbientLight_AddToDrawList(VObj8005DF7C *arg0) {
 }
 #pragma cplusplus reset
 void AmbientLight_Draw(u8 *arg0) {
-    Gfx_SetAmbientColor(Engine_GetGraphics(), arg0 + 0x30);
+    Gfx_SetAmbientColor(Engine_GetGraphics(), (f32 *)(arg0 + 0x30));
 }
 
 extern void *lbl_80168838[];
@@ -140,7 +140,6 @@ extern "C" void DirectionalLight_AddToDrawList(VObj8005E150 *arg0) {
 extern void Vec_Scale(void *, void *, f32);
 extern void Vec_Subtract(void *, void *, void *);
 extern void Mtx_MultVec4(f32 *, void *, void *);
-extern void Gfx_SetLight(void *, s32, f32 *, void *);
 #pragma optimization_level 3
 #pragma opt_optimizecontrolflow off
 void DirectionalLight_Draw(u8 *arg0) {

@@ -8,6 +8,7 @@
 #include "engine/system/model_textures.h"
 #include "game/menu/name_keyboard.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "engine/gfx/texture_scroll.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -440,7 +441,6 @@ typedef struct {
 extern Unk23483C *gMatch;
 extern u8 *gGameState;
 extern u8 *gAtBat;
-extern void *PieceMesh_Init(void *);
 extern void StrikeZone_DrawFrame(void *, void *, s32);
 
 #pragma use_lmw_stmw on
@@ -484,7 +484,10 @@ static inline void *Elem234CEC(void *p, s32 i) {
 
 #pragma function_align reset
 
-void *fn_1_2359B4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void *fn_1_2359B4(u8 *arg0, void *arg1_, void *arg2_, void *arg3_) {
+    s32 arg1 = (s32)arg1_;
+    s32 arg2 = (s32)arg2_;
+    s32 arg3 = (s32)arg3_;
     *(s32 *)(arg0 + 0x0) = arg1;
     *(s32 *)(arg0 + 0x4) = arg2;
     PieceMesh_Init(arg0 + 0x8);
@@ -499,7 +502,6 @@ void *fn_1_2359B4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-extern void *PieceMesh_Destroy(void *, s32);
 void *fn_1_235A30(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         ModelNode_Destroy((char *)arg0 + 0x150, -1);
@@ -511,10 +513,10 @@ void *fn_1_235A30(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void Node3D_SetPosition(void *, s32);
+extern void Node3D_SetPosition(void *, void *);
 void fn_1_235AB0(void *arg0, s32 arg1) {
-    Node3D_SetPosition((char *)arg0 + 0x20, arg1);
-    Node3D_SetPosition((char *)arg0 + 0x150, arg1);
+    Node3D_SetPosition((char *)arg0 + 0x20, (void *)arg1);
+    Node3D_SetPosition((char *)arg0 + 0x150, (void *)arg1);
 }
 
 #pragma cplusplus on
@@ -631,10 +633,8 @@ extern "C" void fn_1_235C4C(u8 *arg0, u32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" s32 PieceMesh_SetPieceCount(void *, s32);
-extern "C" void Node3D_SetPosition(void *, s32);
+extern "C" void Node3D_SetPosition(void *, void *);
 extern "C" void ModelNode_SetShader(void *, void *);
-extern "C" void *PieceMesh_GetPiece(void *, s32);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
 #pragma cplusplus on
 extern "C" void fn_1_235D00(u8 *arg0) {
@@ -650,9 +650,9 @@ extern "C" void fn_1_235D00(u8 *arg0) {
     color[1] = 0.0f;
     color[2] = 0.0f;
     color[3] = 1.0f;
-    Node3D_SetPosition(arg0 + 0x150, (s32)color);
+    Node3D_SetPosition(arg0 + 0x150, (void *)color);
     ModelNode_SetShader(arg0 + 0x150, arg0 + 0x130);
-    node = PieceMesh_GetPiece(arg0 + 0x130, 0);
+    node = (void *)PieceMesh_GetPiece(arg0 + 0x130, 0);
     MeshPiece_SetTexture(node, 0);
     MeshPiece_AllocVertices(node, 0, 0x14);
     MeshPiece_SetTexture(node, -1);
@@ -664,9 +664,9 @@ extern "C" void fn_1_235D00(u8 *arg0) {
     color[1] = 0.0f;
     color[2] = 0.0f;
     color[3] = 1.0f;
-    Node3D_SetPosition(arg0 + 0x20, (s32)color);
+    Node3D_SetPosition(arg0 + 0x20, (void *)color);
     ModelNode_SetShader(arg0 + 0x20, arg0 + 0x8);
-    node = PieceMesh_GetPiece(arg0 + 0x8, 0);
+    node = (void *)PieceMesh_GetPiece(arg0 + 0x8, 0);
     MeshPiece_SetTexture(node, 0);
     MeshPiece_AllocVertices(node, 0, 0x38);
     MeshPiece_SetTexture(node, -1);
@@ -721,7 +721,7 @@ extern "C" void StrikeZone_DrawFrame(void *arg0, void *arg1, s32 kind) {
         borders_235EE4[3][2] = 0.17f;
         borders_235EE4[3][3] = 0.17f;
     }
-    void *shape = PieceMesh_GetPiece((u8 *)arg0 + 0x130, 0);
+    void *shape = (void *)PieceMesh_GetPiece((u8 *)arg0 + 0x130, 0);
     MeshPiece_Reset(shape);
     f32 width = borders_235EE4[kind][3] + (box[0].x - box[2].x + borders_235EE4[kind][2]);
     f32 height = borders_235EE4[kind][1] + (box[0].y - box[2].y + borders_235EE4[kind][0]);
@@ -762,7 +762,7 @@ extern "C" s32 MeshPiece_AddVertex(void *, void *);
 /* draws the nine cells of the zone: the lines between them, then the hot and the cold ones */
 extern "C" void fn_1_23630C(void *arg0, void *arg1, f32 gap) {
     Vec_235EE4 *box = (Vec_235EE4 *)arg1;
-    void *shape = PieceMesh_GetPiece((u8 *)arg0 + 8, 0);
+    void *shape = (void *)PieceMesh_GetPiece((u8 *)arg0 + 8, 0);
     MeshPiece_Reset(shape);
     f32 width = (box[0].x - box[2].x - 2.0f * gap) / 3.0f;
     f32 height = (box[0].y - box[2].y - 2.0f * gap) / 3.0f;

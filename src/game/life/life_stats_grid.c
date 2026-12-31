@@ -22,6 +22,16 @@
 #include "game/life/life_ability_history_menu.h"
 #include "game/life/life_contact_plate.h"
 #include "game/system/file_set.h"
+#include "game/arrange/uniform_editor.h"
+#include "game/life/life_batting_stats_menu.h"
+#include "game/life/life_pitching_stats_menu.h"
+#include "game/life/life_real_player_menu.h"
+#include "game/life/life_stat_readers.h"
+#include "game/roster/player_code.h"
+#include "game/screen.h"
+#include "game/success/success_window.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/stretch_frame.h"
 
 const D7CF0_Pair lbl_1_rodata_2F750[30] = {
     { 2, 0x40000AC8 }, { 3, 0x40000B10 }, { 5, 0x40000BA0 },
@@ -83,7 +93,6 @@ static inline s32 getStat4D63C0(s32 mode, s32 idx) {
     return mode == 3 ? b : 0;
 }
 extern void LifeStatsKeeper_ReviewDay(void *arg0, void *arg1, void *arg2, void *arg3, s32 arg4);
-extern void LifeTrust_JudgeSpring(void);
 s32 Life_IsPitcher(void);
 #pragma cplusplus on
 class Unk4CE03C {
@@ -207,7 +216,6 @@ struct Self4D1E38 {
     u8 f994;
 };
 extern "C" void fn_1_32EB0(void *);
-extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
 extern void *Pane_Create(void *);
@@ -289,14 +297,13 @@ extern s32 Pane_SetPosXY(void*);
 
 extern s32 Pane_SetPos(void*);
 
-extern s32 Pane_GetPos(void*);
+extern void *Pane_GetPos(void *);
 
 extern f32 Pane_GetX(void *);
 
 extern f32 Pane_GetY(void *);
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma cplusplus reset
@@ -812,8 +819,6 @@ extern "C" int LifeStatsGrid_IsMoving(void *arg0) {
     return 0;
 }
 
-extern "C" s32 LifePitchingStatsMenu_GetReturnScene(void);
-extern "C" s32 LifeBattingStatsMenu_GetReturnScene(void);
 extern "C" s32 Season_GetLastSeasonIndex(void *);
 extern "C" u8 *Life_GetRetirementData(void);
 extern "C" void LifeStatsGrid_FillClubs(void *, s16);
@@ -872,13 +877,13 @@ struct Lookup4D0774 : VCls1C_4CC {
     virtual void *vf24(u16);
 };
 
-extern "C" Unk4CF644 *PageScrollList_New(void *, void *, int);
+extern "C" void *PageScrollList_New(void *, void *, void *);
 extern "C" s32 LifeStatsGrid_CanScroll(void *);
 extern "C" void PageScrollList_Init(void *, int, u32, void *);
 extern "C" void ScrollListBase_SetExtraRows(void *, int);
 extern "C" void ScrollListBase_AddScrollBar(void *, int);
 extern "C" void *ScrollListBase_GetLayerNode(void *, int);
-extern "C" void ScrollListBase_SetScrollBarVisible(void *, int);
+extern "C" void ScrollListBase_SetScrollBarVisible(void *, void *);
 extern "C" void PageScrollList_SetWrapFade(void *, int);
 extern "C" void *ScrollStepList_GetPoint(void *, void *);
 extern "C" int ColumnWidthList_Add(void *, f32 *);
@@ -894,7 +899,6 @@ extern "C" void ColumnWidthList_ClearAll(void *);
 extern "C" void ColumnStyleList_ClearAll(void *);
 extern "C" void ColumnWidthList_GetAt(void *, s32);
 extern "C" void Pane_SetClipping(void *, int);
-extern "C" Obj4CD330 *CursorFrame_New(void *, int);
 extern "C" void CursorFrame_SetKind(void *, int);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void ScrollList_Init(void *, void *, void *, void *, u8, u32, int);
@@ -902,28 +906,25 @@ extern "C" void ScrollList_SetCursorStill(void *, int);
 extern "C" void ScrollList_SetAutoRefresh(void *, int);
 extern "C" void ScrollListBase_SetClipRect(void *, void *, int);
 extern "C" void ScrollList_ShowScrollBar(void *, int);
-extern "C" void *Picture_AddEmpty(s32);
 extern "C" s32 *LifeStatsClubList_GetAt(void *, u32);
 extern "C" void PanelPictureList_Append(void *, void **);
 extern "C" int LifeStatsClubList_GetCount(int *);
 extern "C" u16 *fn_1_87ED4(void *, u32);
 extern "C" u16 *LifeStats_GetVersusPlayer(u16);
-extern "C" void PlayerNameCard_ShowPlayer(void *, u16);
-extern "C" void PlayerNameCard_ShowTeam(void *, void *);
+extern "C" void PlayerNameCard_ShowPlayer(void *, void *);
+extern "C" void PlayerNameCard_ShowTeam(void *, s32);
 extern "C" void PlayerNameCard_PlaceParts(void *, int, s32 *);
 extern "C" void LifeStatsIconList_Add(void);
 extern "C" s32 fn_1_873A4(void *);
-extern "C" u8 *PlayerNumberList_GetSlot(void *, u32);
 extern "C" int PlayerNumberList_GetCount(int *);
 extern "C" s32 LifeStatsGrid_HasTotalRow(void *);
 extern "C" s32 LifeStatsGrid_HasCareerRow(void *);
 extern "C" void *LifeStatsGrid_GetColumn(void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
-extern "C" void Math_CopyPoint(void *, s32);
 extern "C" void Pane_AddPosXY(void *, f32, f32);
 extern "C" void NumberText_SetAlign(void *, int);
-extern "C" void Life_GetSeasonStat(void *, void *);
-extern "C" void *Life_FindClubIndex(u8);
+extern "C" void Life_GetSeasonStat(s32, void *);
+extern "C" s32 Life_FindClubIndex(u8);
 extern "C" void LifeStatsTable_WriteNumber(void *, s32, s32);
 extern "C" void NumberTextList_Add(void);
 extern "C" void RowWidget_PlaceNumber(void *, u32, void *, u8);
@@ -951,9 +952,9 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
     Unk4D1F98 *p = &self->params;
 
     if (Life_IsPitcher()) {
-        mode = LifePitchingStatsMenu_GetReturnScene();
+        mode = (s32)LifePitchingStatsMenu_GetReturnScene();
     } else {
-        mode = LifeBattingStatsMenu_GetReturnScene();
+        mode = (s32)LifeBattingStatsMenu_GetReturnScene();
     }
     if (mode == 0x14F) {
         count = Season_GetLastSeasonIndex(Season_GetCalendar()) + 1;
@@ -991,11 +992,11 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
             ScrollStepList_Add(list, &point);
         }
     }
-    Screen_AttachNode(self->root, arg1);
+    Screen_AttachNode(self->root, (void *)arg1);
     ((SetNode4D0774)Pane_SetRoot)(self->root, 0);
 
     /* The fixed column and scrolling columns share the same row spacing. */
-    self->first = PageScrollList_New(self, self->root, 0);
+    self->first = (Unk4CF644 *)PageScrollList_New(self, self->root, 0);
     self->first->vf50(((GetMode4D0774)LifeStatsGrid_CanScroll)(self), 1);
     {
         Vec4D0774 tmp;
@@ -1004,7 +1005,7 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
     ScrollListBase_SetExtraRows(self->first, 1);
     ScrollListBase_AddScrollBar(self->first, (int)(*(f32 *)&p->k - *(f32 *)&p->i));
     ((SetPosition4D0774)Pane_SetPosXY)(ScrollListBase_GetLayerNode(self->first, 6), *(f32 *)&p->h, *(f32 *)&p->i);
-    ScrollListBase_SetScrollBarVisible(self->first, ((GetMode4D0774)LifeStatsGrid_CanScroll)(self));
+    ScrollListBase_SetScrollBarVisible(self->first, (void *)(((GetMode4D0774)LifeStatsGrid_CanScroll)(self)));
     PageScrollList_SetWrapFade(self->first, 0);
 
     config.columns = 1;
@@ -1026,7 +1027,7 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
     }
     if (((GetMode4D0774)LifeStatsGrid_CanScroll)(self)) {
         self->left = LifeStatsCells_New(ScrollListBase_GetLayerNode(self->first, 3), &config);
-        Screen_AttachNode(LifeStatsCells_GetHeader(self->left), (s32)self->root);
+        Screen_AttachNode(LifeStatsCells_GetHeader(self->left), (void *)self->root);
     } else {
         self->left = LifeStatsCells_New(self->root, &config);
     }
@@ -1049,7 +1050,7 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
 
     self->scroll = ScrollList_New(self, self->root, 1);
     ((SetNode4D0774)Pane_SetRoot)(ScrollListBase_GetLayerNode(self->scroll, 3), 0);
-    self->second = PageScrollList_New(self, ScrollListBase_GetLayerNode(self->scroll, 3), 0);
+    self->second = (Unk4CF644 *)PageScrollList_New(self, ScrollListBase_GetLayerNode(self->scroll, 3), 0);
     self->second->vf50(((GetMode4D0774)LifeStatsGrid_CanScroll)(self), 1);
     {
         Vec4D0774 tmp;
@@ -1078,7 +1079,7 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
     }
     if (((GetMode4D0774)LifeStatsGrid_CanScroll)(self)) {
         self->right = LifeStatsCells_New(ScrollListBase_GetLayerNode(self->second, 3), &config);
-        Screen_AttachNode(LifeStatsCells_GetHeader(self->right), (s32)ScrollListBase_GetLayerNode(self->scroll, 3));
+        Screen_AttachNode(LifeStatsCells_GetHeader(self->right), (void *)ScrollListBase_GetLayerNode(self->scroll, 3));
         ((SetPosition4D0774)Pane_SetPosXY)(LifeStatsCells_GetHeader(self->right),
             *((ColumnWidth4D0774)ColumnWidthList_GetAt)((u8 *)fn_1_4D7970(self->left) + 0xC, 0), lbl_1_rodata_2F840[0]);
     } else {
@@ -1101,7 +1102,7 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
     Pane_SetClipping(ScrollListBase_GetLayerNode(self->second, 2), 0);
     PageScrollList_UpdateVisibleRows(self->second, 1.0f);
 
-    self->cursor = CursorFrame_New(ScrollListBase_GetLayerNode(self->scroll, 0), 0);
+    self->cursor = (Obj4CD330 *)CursorFrame_New(ScrollListBase_GetLayerNode(self->scroll, 0), 0);
     ((SetNode4D0774)Pane_SetRoot)(self->cursor, 0);
     CursorFrame_SetKind(self->cursor, 2);
     CursorFrame_SetSize(self->cursor,
@@ -1139,7 +1140,7 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
     if (p->a == 3 || p->a == 12 || p->a == 4 || p->a == 13) {
         for (u8 i = 0; i < (u32)LifeStatsClubList_GetCount((int *)self->entries); i++) {
             Vec4D0774 tmp;
-            void *label = Picture_AddEmpty((s32)LifeStatsCells_GetRow(self->left, i));
+            void *label = Picture_AddEmpty((void *)LifeStatsCells_GetRow(self->left, i));
             ((SetNode4D0774)Pane_SetRoot)(label, 0);
             Picture_Load(label, 0xF67, (*(s32 **)LifeStatsClubList_GetAt(self->entries, i))[1]);
             SeasonLayout_GetPicturePosition(&tmp, 0xF67, s_table4D0774_position_13F0E0);
@@ -1153,8 +1154,8 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
             u16 id = LifeStats_GetVersusPlayer(*fn_1_87ED4(items, i))[4];
             void *icon = PlayerNameCard_New(LifeStatsCells_GetRow(self->left, i));
             ((SetNode4D0774)Pane_SetRoot)(icon, 0);
-            PlayerNameCard_ShowPlayer(icon, id);
-            PlayerNameCard_ShowTeam(icon, ((Lookup4D0774 *)Season_GetMode())->vf24(id));
+            PlayerNameCard_ShowPlayer(icon, (void *)id);
+            PlayerNameCard_ShowTeam(icon, (s32)(((Lookup4D0774 *)Season_GetMode())->vf24(id)));
             PlayerNameCard_PlaceParts(icon, 0xF67, s_table4D0774_icon_13F0E4);
             ((void (*)(void *, void **))LifeStatsIconList_Add)(self->icons, &icon);
         }
@@ -1162,9 +1163,9 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
     } else {
         for (u8 i = 0; i < (u32)PlayerNumberList_GetCount((int *)self->indices); i++) {
             Vec4D0774 tmp;
-            void *label = Picture_AddEmpty((s32)LifeStatsCells_GetRow(self->left, i));
+            void *label = Picture_AddEmpty((void *)LifeStatsCells_GetRow(self->left, i));
             ((SetNode4D0774)Pane_SetRoot)(label, 0);
-            Picture_Load(label, 0xF67, lbl_1_data_13F088[*PlayerNumberList_GetSlot(self->indices, i)]);
+            Picture_Load(label, 0xF67, lbl_1_data_13F088[*(u8 *)PlayerNumberList_GetSlot(self->indices, (u32)i)]);
             SeasonLayout_GetPicturePosition(&tmp, 0xF67, s_table4D0774_position_13F0E0);
             ((CopyPoint4D0774)Math_CopyVec4_F118)(&point, &tmp);
             ((void (*)(void *, void *))Pane_SetPos)(label, &point);
@@ -1173,7 +1174,7 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
     }
     if (LifeStatsGrid_HasTotalRow(self)) {
         Vec4D0774 tmp;
-        void *label = Picture_AddEmpty((s32)LifeStatsCells_GetRow(self->left, self->rows - LifeStatsGrid_HasTotalRow(self) - LifeStatsGrid_HasCareerRow(self)));
+        void *label = Picture_AddEmpty((void *)((s32)LifeStatsCells_GetRow(self->left, self->rows - LifeStatsGrid_HasTotalRow(self) - LifeStatsGrid_HasCareerRow(self))));
         ((SetNode4D0774)Pane_SetRoot)(label, 0);
         Picture_Load(label, 0xF67, s_table4D0774_extraA_13F0D8);
         SeasonLayout_GetPicturePosition(&tmp, 0xF67, s_table4D0774_position_13F0E0);
@@ -1183,7 +1184,7 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
     }
     if (LifeStatsGrid_HasCareerRow(self)) {
         Vec4D0774 tmp;
-        void *label = Picture_AddEmpty((s32)LifeStatsCells_GetRow(self->left, self->rows - LifeStatsGrid_HasCareerRow(self)));
+        void *label = Picture_AddEmpty((void *)((s32)LifeStatsCells_GetRow(self->left, self->rows - LifeStatsGrid_HasCareerRow(self))));
         ((SetNode4D0774)Pane_SetRoot)(label, 0);
         Picture_Load(label, 0xF67, s_table4D0774_extraB_13F0DC);
         SeasonLayout_GetPicturePosition(&tmp, 0xF67, s_table4D0774_position_13F0E0);
@@ -1196,9 +1197,9 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
     for (u8 i = 0; i < LifeStatsGrid_GetColumnCount(p->a); i++) {
         void *heading;
         if (((GetMode4D0774)LifeStatsGrid_CanScroll)(self)) {
-            heading = Picture_AddEmpty((s32)ScrollListBase_GetLayerNode(self->scroll, 3));
+            heading = Picture_AddEmpty((void *)ScrollListBase_GetLayerNode(self->scroll, 3));
         } else {
-            heading = Picture_AddEmpty((s32)LifeStatsCells_GetHeader(self->right));
+            heading = Picture_AddEmpty((void *)LifeStatsCells_GetHeader(self->right));
         }
         ((SetNode4D0774)Pane_SetRoot)(heading, 0);
         Picture_Load(heading, 0xF67, ((Field4D0774 *)LifeStatsGrid_GetColumn((void *)p->a, (void *)i))->label);
@@ -1224,7 +1225,7 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
             ((SetPosition4D0774)Pane_SetPosXY)(heading, x + left, point.y);
         }
         if (!((GetMode4D0774)LifeStatsGrid_CanScroll)(self)) {
-            Math_CopyPoint(&pos, Pane_GetPos(self->right));
+            Math_CopyPoint(&pos, (void *)Pane_GetPos(self->right));
             Pane_AddPosXY(heading, -pos.x, -pos.y);
         }
         PanelPictureList_Append(self->headings, &heading);
@@ -1260,10 +1261,10 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
                         value = LifeStats_GetScoringRunnersStatUpTo(field->key, count - 1);
                     }
                 } else if (p->a == 3 || p->a == 12) {
-                    void *entry = Life_FindClubIndex(**(u32 **)LifeStatsClubList_GetAt(self->entries, row));
+                    void *entry = (void *)Life_FindClubIndex(**(u32 **)LifeStatsClubList_GetAt(self->entries, row));
                     value = LifeStats_GetVersusClubStat(field->key, (void *)(s16)(count - 1), entry);
                 } else if (p->a == 4 || p->a == 13) {
-                    void *entry = Life_FindClubIndex(**(u32 **)LifeStatsClubList_GetAt(self->entries, row));
+                    void *entry = (void *)Life_FindClubIndex(**(u32 **)LifeStatsClubList_GetAt(self->entries, row));
                     value = LifeStats_GetVersusClubStatUpTo(field->key, (void *)(s16)count, entry);
                 } else if (p->a == 5 || p->a == 6 || p->a == 14 || p->a == 15) {
                     LifeStats_CopyMatchupList(values, p->a);
@@ -1565,10 +1566,9 @@ extern "C" {
 static inline void Vis4D2130(void **o, s32 v) { ((V4D2130 *)*o)->v10(v); }
 extern "C" void *ScrollListBase_GetIndex(void *);
 extern "C" void *ScrollListBase_GetPrevIndex(void *arg0);
-extern "C" s32 ScrollList_GetVisibleSlot(void *arg0);
-extern "C" void Math_CopyRect(f32 *__restrict arg0, f32 *__restrict arg1);
+extern "C" s32 ScrollList_GetVisibleSlot(s32 *);
 extern "C" void ScrollListBase_GetClipRect(void *arg0);
-extern "C" s32 PageScrollList_CalcScrollDistance(void *arg0, s32 arg1);
+extern "C" s32 PageScrollList_CalcScrollDistance(u8 *, s32);
 extern "C" int NumberTextList_GetSize(void *arg0);
 extern "C" void **PanelPictureList_At(void *, void *);
 /* Shows only the numbers that are in view and hides the others, to save work. */
@@ -1697,7 +1697,7 @@ void NumberTextList_GetAt(void *arg0) {
 #pragma opt_loop_invariants off
 /* Finds the clubs he has numbers against, in this season or in any. */
 extern "C" void LifeStatsGrid_FillClubs(void *self, s16 count) {
-    void *Life_FindClubIndex(u8);
+    s32 Life_FindClubIndex(u8);
     void *LifeStats_GetVersusClub(s32, void *);
     void LifeStatsClubList_Add(void *);
     s32 last = count - 1;
@@ -1708,14 +1708,14 @@ extern "C" void LifeStatsGrid_FillClubs(void *self, s16 count) {
 
     for (i = 0; i < 30; i++) {
         if (*(s32 *)((u8 *)self + 0x998) == 3 || *(s32 *)((u8 *)self + 0x998) == 0xC) {
-            if (LifeStatLine_IsPlayed(LifeStats_GetVersusClub(last, Life_FindClubIndex(lbl_1_rodata_2F750[(u8)i].unk0))) != 0) {
+            if (LifeStatLine_IsPlayed(LifeStats_GetVersusClub(last, (void *)Life_FindClubIndex(lbl_1_rodata_2F750[(u8)i].unk0))) != 0) {
                 const D7CF0_Pair *entry = &lbl_1_rodata_2F750[(u8)i];
                 ((void (*)(void *, const D7CF0_Pair **))LifeStatsClubList_Add)((u8 *)self + 0x7EC, &entry);
             }
         } else {
             k = (u8)i * sizeof(D7CF0_Pair);
             for (j = 0; j < count; j++) {
-                if (LifeStatLine_IsPlayed(LifeStats_GetVersusClub(j, Life_FindClubIndex(*(s32 *)((u8 *)lbl_1_rodata_2F750 + k)))) != 0) {
+                if (LifeStatLine_IsPlayed(LifeStats_GetVersusClub(j, (void *)Life_FindClubIndex(*(s32 *)((u8 *)lbl_1_rodata_2F750 + k)))) != 0) {
                     found = 1;
                 }
             }
@@ -2400,17 +2400,16 @@ int AtBatResult_IsStrikeout(u8 arg0) {
 }
 
 s32 Match_GetSideOf(void *);
-s32 Match_GetSide(s32);
 /* Gives the other team of a match. */
 s32 LifeStatsKeeper_GetRivalSide(void *arg0) {
-    return Match_GetSide(Match_GetSideOf(arg0) != 1);
+    return (s32)Match_GetSide(Match_GetSideOf(arg0) != 1);
 }
 
 extern s32 Season_GetYearIndex(void);
 void LifeStatsKeeper_AddPitching(void *, char *, void *, s32);
 void LifeStatsKeeper_AddBatting(void *, char *, const u8 *, s32);
 s32 Life_GetSeasonStats(void);
-void LifeStats_SetSeason(s32, s32);
+void LifeStats_SetSeason(s32, void *);
 #pragma use_lmw_stmw on
 /* Notes a match of the regular season: his numbers, the club, the rivals, the difficulty and his streaks. */
 void LifeStatsKeeper_StoreRegular(void *arg0, char *arg1) {
@@ -2424,7 +2423,7 @@ void LifeStatsKeeper_StoreRegular(void *arg0, char *arg1) {
             } else {
                 LifeStatsKeeper_AddBatting(arg0, arg1, *(void **)(p + 0x14), i);
             }
-            LifeStats_SetSeason(Season_GetYearIndex(), Life_GetSeasonStats());
+            LifeStats_SetSeason(Season_GetYearIndex(), (void *)Life_GetSeasonStats());
             if (LifeSeason_IsSkipping() == 0) {
                 LifeDifficulty_AddMatch(arg0, *(u8 **)(p + 0x14), *(u8 **)(p + 0x18));
             }
@@ -2466,7 +2465,6 @@ extern "C" void *LifeStatsClubList_DestroyBlock(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern s32 LifeStatPair_Create(s32 arg0);
 extern void LifeStats_SetAllStar(s32, void *);
 void LifeStatLine_Load(void *arg0, void *arg1);
 void LifeStatLine_AddPitchingCounts(void *arg0, void *arg1, const Unk4D42DC *arg2);
@@ -2552,7 +2550,7 @@ void LifeStatsKeeper_StorePostseason(void *arg0, char *arg1) {
     }
 }
 
-extern void *MatchTeam_GetSeasonTeam(void *);
+extern s32 MatchTeam_GetSeasonTeam(u8 *);
 extern s32 Player_IsUsed(void *);
 extern void *LifeStats_GetMinors(void);
 extern void SeasonStats_StorePlayer(void *, void *);
@@ -2560,13 +2558,10 @@ extern void LifeStats_SetMinors(void *);
 extern void Life_AddMinorsMatches(s32);
 extern void *LifeStats_GetVersusClub(s32, void *);
 extern void LifeStats_SetVersusClub(s32, void *, void *);
-extern void LifeStatPair_Clear(void *);
 extern void LifeStats_AddRecentMatch(void *);
 extern u16 *Match_GetPlayer(s32, s32);
 extern u8 *LifeStats_FindVersusPlayer(u32);
 extern void LifeStatsKeeper_AddOwnTurn(void *, void *, int, int);
-extern s32 Match_CountPlateAppearances(s32);
-extern u8 *Match_GetPlateAppearance(s32, s32);
 void LifeStatsKeeper_AddRivalTurn(void *arg0, void *arg1, int arg2);
 #pragma use_lmw_stmw on
 /* Notes a match in the minors, without touching the numbers of the majors. */
@@ -2576,7 +2571,7 @@ void LifeStatsKeeper_StoreMinors(void *arg0, char *arg1) {
     char *p;
     void *id;
     s32 i;
-    id = MatchTeam_GetSeasonTeam(arg1);
+    id = (void *)MatchTeam_GetSeasonTeam((u8 *)arg1);
     q = arg1;
     p = arg1 + 0xF8;
     for (i = 0; i < 0x28; i++, q += 0x2C, p += 0x2C) {
@@ -2603,12 +2598,12 @@ void LifeStatsKeeper_AddPitching(void *arg0, char *arg1, void *arg2, s32 arg3) {
     s32 side;
 
     LifeStatPair_Create((s32)&buf);
-    team = MatchTeam_GetSeasonTeam((void *)LifeStatsKeeper_GetRivalSide(arg1));
+    team = (void *)MatchTeam_GetSeasonTeam((u8 *)((void *)LifeStatsKeeper_GetRivalSide(arg1)));
     id = Season_GetYearIndex();
     LifeStatLine_Load(&buf, LifeStats_GetVersusClub(id, team));
     LifeStatLine_AddPitchingResult(arg0, &buf, arg2);
     LifeStats_SetVersusClub(id, team, &buf);
-    LifeStatPair_Clear(&buf);
+    LifeStatPair_Clear((u32 *)&buf);
     LifeStatLine_AddPitchingResult(arg0, &buf, arg2);
     LifeStats_AddRecentMatch(&buf);
     side = Match_GetSideOf(arg1) != 1;
@@ -2626,7 +2621,7 @@ void LifeStatsKeeper_AddPitching(void *arg0, char *arg1, void *arg2, s32 arg3) {
         if (slot[1] != arg3) {
             continue;
         }
-        player = Match_GetPlayer(Match_GetSide(side), slot[0]);
+        player = Match_GetPlayer((s32)Match_GetSide(side), slot[0]);
         entry = LifeStats_FindVersusPlayer(*player);
         if (entry != NULL) {
             LifeStatsKeeper_AddRivalTurn(arg0, entry, slot[5]);
@@ -2645,12 +2640,12 @@ void LifeStatsKeeper_AddBatting(void *arg0, char *arg1, const u8 *arg2, s32 arg3
     s32 side;
 
     LifeStatPair_Create((s32)&buf);
-    team = MatchTeam_GetSeasonTeam((void *)LifeStatsKeeper_GetRivalSide(arg1));
+    team = (void *)MatchTeam_GetSeasonTeam((u8 *)((void *)LifeStatsKeeper_GetRivalSide(arg1)));
     id = Season_GetYearIndex();
     LifeStatLine_Load(&buf, LifeStats_GetVersusClub(id, team));
     LifeStatLine_AddBatting(arg0, &buf, arg2);
     LifeStats_SetVersusClub(id, team, &buf);
-    LifeStatPair_Clear(&buf);
+    LifeStatPair_Clear((u32 *)&buf);
     LifeStatLine_AddBatting(arg0, &buf, arg2);
     LifeStats_AddRecentMatch(&buf);
     side = Match_GetSideOf(arg1) != 1;
@@ -2661,7 +2656,7 @@ void LifeStatsKeeper_AddBatting(void *arg0, char *arg1, const u8 *arg2, s32 arg3
         if (no == 0xFF) {
             break;
         }
-        player = Match_GetPlayer(Match_GetSide(side), no);
+        player = Match_GetPlayer((s32)Match_GetSide(side), no);
         entry = LifeStats_FindVersusPlayer(*player);
         if (entry != NULL) {
             LifeStatsKeeper_AddOwnTurn(arg0, entry, (arg2 + i)[0x42], (arg2 + i)[0x4A]);

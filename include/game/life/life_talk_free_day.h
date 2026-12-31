@@ -13,6 +13,7 @@ void LifeContact_SetTrust(void *, s32);
 void LifeTalk_ShowFreeDayCall(void);
 void fn_1_479AA0(void);
 void fn_1_47B350(void);
+void LifeTalk_TellWedding(void);
 
 #ifdef __cplusplus
 }

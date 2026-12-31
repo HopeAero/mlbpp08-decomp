@@ -26,6 +26,9 @@
 #include "game/success/success_versus.h"
 #include "engine/2d/palette_anim.h"
 #include "game/match/game_root.h"
+#include "engine/system/task.h"
+#include "game/edit/looks_editor.h"
+#include "game/screen.h"
 extern void SuccessModel_ReadLooks(u8 *);
 extern void SuccessModel_RunLoading(void *);
 extern void SuccessModel_Build(u8 *);
@@ -57,14 +60,12 @@ static MethodConst sStateB0 = { 0, -1, (void (*)(void *))SuccessModel_LoadFiles 
 static MethodConst sStateB1 = { 0, -1, (void (*)(void *))SuccessModel_WaitFiles };
 static MethodConst sStateB2 = { 0, -1, (void (*)(void *))SuccessModel_EndLoading };
 #pragma dont_reuse_strings reset
-extern s32 Player_GetFace();
 typedef struct { char pad[0x6500]; int arr[3]; int idx; } Fn1D2270S;
 extern void FileList_Load(void *);
 extern u8 lbl_1_bss_BA58[];
 extern void *lbl_1_data_48D20[];
 extern void SuccessWindow_Create(void *, void *);
 extern void SuccessEndMenu_Init(void *);
-extern void Task_Kill(s32);
 #pragma cplusplus on
 struct V1CE0EC { virtual ~V1CE0EC(); };
 #pragma cplusplus reset
@@ -105,13 +106,10 @@ struct fn_1_1D379C_cls2 {
     char pad[0x25C];
     fn_1_1D379C_obj *child;
 };
-extern "C" void Screen_DetachNode(void *);
 #pragma cplusplus reset
 
-extern void *Task_Start(void *, void *, s32);
 extern u8 lbl_1_bss_BA58[232];
 
-void Screen_AttachNode(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsUpPressed(s32);
@@ -328,7 +326,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma cplusplus on
 
-extern "C" void Player_SetFace(void *, s32);
 extern "C" void Player_SetBatType(u8 *, s32);
 extern "C" void Player_SetRecordTeam(void *, u8);
 
@@ -908,7 +905,7 @@ extern "C" void Model_SetExpression(void *, s32);
 extern "C" void Model_SetGlasses(void *, s32);
 extern "C" u8 *Uniform_GetSuccessUniform(s32, s32);
 extern "C" u8 *Uniform_GetClubUniform(s32, s32);
-extern "C" void Model_SetUniform(void *, u8 *);
+extern "C" void Model_SetUniform(void *, void *);
 extern "C" void Model_SetAccessory2(void *, s32);
 extern "C" void Model_SetAccessory1(void *, s32);
 extern "C" void MenuBatterModel_SetBatType(void *, s32);
@@ -936,24 +933,24 @@ extern "C" void SuccessModel_Build(u8 *arg0) {
     s32 n;
 
     *(f32 *)(arg0 + 0x64F8) = 30.0f;
-    Screen_AttachNode(arg0 + 0x50, *(s32 *)(arg0 + 0x38));
-    Screen_AttachNode(arg0 + 0x150, (s32)(arg0 + 0x50));
+    Screen_AttachNode(arg0 + 0x50, (void *)(*(s32 *)(arg0 + 0x38)));
+    Screen_AttachNode(arg0 + 0x150, (void *)((arg0 + 0x50)));
     Camera_SetMode(arg0 + 0x150, 1);
     Camera_SetEye(arg0 + 0x150, setVec1D2390(eye, sPlace1D2390[*(s32 *)(arg0 + 0x3C)][0], 2.0f + sPlace1D2390[*(s32 *)(arg0 + 0x3C)][1], 120.0f, 1.0f));
     Camera_SetTarget(arg0 + 0x150, setVec1D2390(at, 0.0f, 10.0f, 0.0f, 1.0f));
     Camera_SetUp(arg0 + 0x150, setVec1D2390(up, 0.0f, 1.0f, 0.0f, 1.0f));
     Camera_SetFov(arg0 + 0x150, 0.38397247f);
-    Screen_AttachNode(arg0 + 0x410, (s32)(arg0 + 0x50));
+    Screen_AttachNode(arg0 + 0x410, (void *)((arg0 + 0x50)));
     Node_SetColor(arg0 + 0x410, setVec1D2390(ambient, 0.63f, 0.63f, 0.63f, 1.0f));
-    Screen_AttachNode(arg0 + 0x450, (s32)(arg0 + 0x50));
+    Screen_AttachNode(arg0 + 0x450, (void *)((arg0 + 0x50)));
     Node_SetColor(arg0 + 0x450, setVec1D2390(color0, 0.4f, 0.4f, 0.4f, 1.0f));
     Vec4_Set(arg0 + 0x490, -0.37f, -0.81f, -0.46f, 1.0f);
     Vec_NormalizeSelf(arg0 + 0x490);
-    Screen_AttachNode(arg0 + 0x4B0, (s32)(arg0 + 0x50));
+    Screen_AttachNode(arg0 + 0x4B0, (void *)((arg0 + 0x50)));
     Node_SetColor(arg0 + 0x4B0, setVec1D2390(color1, 0.35f, 0.35f, 0.35f, 1.0f));
     Vec4_Set(arg0 + 0x4F0, -0.23f, -0.4f, -0.89f, 1.0f);
     Vec_NormalizeSelf(arg0 + 0x4F0);
-    Screen_AttachNode(arg0 + 0x510, (s32)(arg0 + 0x50));
+    Screen_AttachNode(arg0 + 0x510, (void *)((arg0 + 0x50)));
     ModelSet_Init(arg0 + 0x550, arg0 + 0x510, 0);
 
     ((Actor1D2390 *)(arg0 + 0x1EE0))->vf58(arg0 + 0x550);
@@ -1297,12 +1294,12 @@ void *BlinkPicture_CreateFromPictures(u8 *arg0, void *parent, s32 arg2, s32 arg3
     *(f32 *)(arg0 + 0x23C) = y;
     arg0[0x24C] = arg8;
     if (parent == 0) {
-        Screen_AttachNode(arg0 + 0x40, (s32)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+        Screen_AttachNode(arg0 + 0x40, (void *)((*(u8 **)(gMatch + 0x1A0AC) + 0x380)));
     } else {
-        Screen_AttachNode(arg0 + 0x40, (s32)parent);
+        Screen_AttachNode(arg0 + 0x40, (void *)parent);
     }
     Pane_SetRoot(arg0 + 0x40, 0);
-    Screen_AttachNode(arg0 + 0x130, (s32)(arg0 + 0x40));
+    Screen_AttachNode(arg0 + 0x130, (void *)((arg0 + 0x40)));
     Pane_SetRoot(arg0 + 0x130, 0);
     Picture_Load(arg0 + 0x130, arg2, arg3);
     if (arg0[0x24C] != 0) {
@@ -1333,12 +1330,12 @@ void *BlinkPicture_CreateFromLayouts(u8 *arg0, void *parent, s32 arg2, s32 arg3,
     *(f32 *)(arg0 + 0x23C) = y;
     arg0[0x24C] = arg8;
     if (parent == 0) {
-        Screen_AttachNode(arg0 + 0x40, (s32)(*(u8 **)(gMatch + 0x1A0AC) + 0x380));
+        Screen_AttachNode(arg0 + 0x40, (void *)((*(u8 **)(gMatch + 0x1A0AC) + 0x380)));
     } else {
-        Screen_AttachNode(arg0 + 0x40, (s32)parent);
+        Screen_AttachNode(arg0 + 0x40, (void *)parent);
     }
     Pane_SetRoot(arg0 + 0x40, 0);
-    Screen_AttachNode(arg0 + 0x130, (s32)(arg0 + 0x40));
+    Screen_AttachNode(arg0 + 0x130, (void *)((arg0 + 0x40)));
     *(void **)(arg0 + 0x25C) = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(*(void **)(arg0 + 0x25C), arg2, arg3);
     Picture_Load(arg0 + 0x130, arg2, (s32)SurfBuilder_Build(*(void **)(arg0 + 0x25C), 1));
@@ -1503,7 +1500,7 @@ void *SuccessEndMenu_Destroy(void *arg0, int arg1) {
         *(void **)arg0 = ((u8 *)lbl_1_data_48D20);
         gSuccessEndMenu[0] = 0;
         if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
-            Task_Kill(M2C_FIELD(arg0, s32 *, 0x60));
+            Task_Kill((void *)M2C_FIELD(arg0, s32 *, 0x60));
             M2C_FIELD(arg0, s32 *, 0x60) = 0;
         }
         SuccessWindow_Destroy(arg0, 0);
@@ -2116,7 +2113,7 @@ extern "C" s32 SuccessEndMenu_Select(void *arg0) {
         ((void (*)(void *, u16))Player_SetBirthMonth)(lbl_1_bss_BA58, *(s8 *)(p + 0x147));
         ((void (*)(void *, u16))Player_SetBirthDay)(lbl_1_bss_BA58, *(s8 *)(p + 0x148));
         ((void (*)(void *, u8))Player_SetProYears)(lbl_1_bss_BA58, *(s16 *)(p + 0x14A));
-        if (Player_GetFace(lbl_1_bss_BA58) == 0xF6u) {
+        if ((s32)Player_GetFace(lbl_1_bss_BA58) == 0xF6u) {
             ((s32 (*)(s32, s32))Player_SetId)((s32)(lbl_1_bss_BA58), (s32)(0xFA1));
         } else {
             ((s32 (*)(s32, s32))Player_SetId)((s32)(lbl_1_bss_BA58), (s32)(0x1068));
@@ -2318,7 +2315,7 @@ s32 SuccessEndMenu_RunLooks(u8 *p) {
                 *(s32 *)(p + 0x60) = 0;
             }
             ((s32 (*)())SuccessEndMenu_DestroyParts)(p);
-            n = Player_GetFace(lbl_1_bss_BA58);
+            n = (s32)Player_GetFace(lbl_1_bss_BA58);
             if (n >= 0xF7) {
                 n = 0;
             }

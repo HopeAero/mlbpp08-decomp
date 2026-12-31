@@ -19,6 +19,7 @@
 #include "game/season/team_score_list.h"
 #include "game/season/ui/weekly_award_row.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/day_simulator.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -537,8 +538,6 @@ void OfficeHeader_GetEmblemPosition(f32 *arg0) {
 }
 
 #pragma optimize_for_size reset
-extern void Season_GetUserPlace(s32 *, s32 *);
-extern s32 Season_GetUserTeam();
 extern s32 Season_GetDayOfMonth();
 extern u8 Season_GetShortYear();
 /* Puts today's team, standing, date, money, payroll and players on the strip of the Season menu. */
@@ -546,7 +545,7 @@ void OfficeHeader_Refresh(u8 *arg0) {
     s32 a, b, c, d;
     u8 y, x;
     Season_GetUserPlace(&a, &b);
-    OfficeHeader_SetClub(arg0, Season_GetUserTeam());
+    OfficeHeader_SetClub(arg0, (s32)Season_GetUserTeam());
     OfficeHeader_SetStatusPicture(arg0, a, b);
     Season_GetCalendar();
     x = Season_GetDayOfMonth();

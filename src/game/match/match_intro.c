@@ -39,6 +39,9 @@
 #include "game/match/hud/lineup_intro_colors.h"
 #include "game/mii/mii_teams.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/file/file_data.h"
+#include "game/match/bench_players.h"
+#include "game/model/field_model.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -963,7 +966,6 @@ static inline void CopySortEntry(SortEntry *dst, const SortEntry *src) {
 
 #pragma pop
 
-extern void *FileData_GetAddress(void *, void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1079,7 +1081,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V31C858;
 #pragma optimize_for_size on
 extern "C" void Model_GetBoneTransform(void *, void *, s32);
 
-extern "C" void fn_1_319FE8(u8 *arg0, s32 arg1);
 
 #pragma optimize_for_size reset
 
@@ -1256,7 +1257,7 @@ void CameraDirector_UseCamera(void *, void *);
 void MatchIntro_PlaceMen(void *);
 void *IntroModels_Construct(void *);
 void IntroModels_Load(void *, void *);
-void *MatchTeam_GetSeasonTeam(s32);
+s32 MatchTeam_GetSeasonTeam(u8 *);
 Ob322A08 *ModeMatch_Get(void);
 }
 /* Builds the opening scene: men, ball, rosin bag, camera and, in special matches, their sign. */
@@ -1328,8 +1329,8 @@ extern "C" void MatchIntro_Build(void *arg0) {
     showMatchup = 0;
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
         if (gMatch[0x16] == 0) {
-            kind = ModeMatch_Get()->vf18(MatchTeam_GetSeasonTeam(*(s32 *)(gMatch + 0x19EFC)), MatchTeam_GetSeasonTeam(*(s32 *)(gMatch + 0x19EF8)));
-            special = ModeMatch_Get()->vf1C(kind, MatchTeam_GetSeasonTeam(*(s32 *)(gMatch + 0x19EFC)), MatchTeam_GetSeasonTeam(*(s32 *)(gMatch + 0x19EF8)));
+            kind = ModeMatch_Get()->vf18((void *)MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x19EFC))), (void *)MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x19EF8))));
+            special = ModeMatch_Get()->vf1C(kind, (void *)MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x19EFC))), (void *)MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x19EF8))));
             if (kind == 0 || kind == 1 || (kind == 5 && special == 1)) showMatchup = 1;
         }
     }
@@ -1390,15 +1391,13 @@ struct Actor_320E6C {
     virtual void v5C(s32);
 };
 extern "C" {
-void *FieldScene_FindFielder(void *, s32, s32);
 Spot_320E6C *FieldScene_GetSpot(s32);
-void SceneMan_SetSpot(void *, void *, s32);
 void SceneMan_SetPosition(void *, void *, s32);
 void SceneMan_FacePlace(void *, void *);
 void SceneMan_SkipRandomFrames(void *);
 void SceneMan_SetVisible(void *, s32);
-void fn_1_2AAA20(void *);
-void *fn_1_2AA894(void *);
+void fn_1_2AAA20(s32 *);
+s32 fn_1_2AA894(void *);
 void Vec_Scale(void *, void *, f32);
 void Vec_Add(void *, void *, void *);
 void Vec_Subtract(void *, void *, void *);
@@ -1433,7 +1432,7 @@ extern "C" void MatchIntro_PlaceMen(void *arg0) {
     look = *(Pair_320E6C *)Ballpark_GetFieldingDugout(Stadium_Get());
     Math_SetVec4(target, 10.26739f * look.x, 0.0f, 10.26739f * look.z);
     for (i = 0; i < 9; i++) {
-        id = FieldScene_FindFielder(self, *(s32 *)(gMatch + 0x19EFC), i);
+        id = FieldScene_FindFielder(self, (void *)(*(s32 *)(gMatch + 0x19EFC)), i);
         SceneMan_Dress((u8 *)self->players[i], roles[i], *(s32 *)(gMatch + 0x19EFC), (s32)id);
         spot = *FieldScene_GetSpot(i);
         Math_SetVec4(pos, spot.x, 0.0f, spot.z);
@@ -1450,7 +1449,7 @@ extern "C" void MatchIntro_PlaceMen(void *arg0) {
         SceneMan_SetPosition(self->players[i], target, 1);
         SceneMan_WalkTo(self->players[i], pos, mode, 1);
         SceneMan_SkipRandomFrames(self->players[i]);
-        fn_1_2AAA20(self->players[i]);
+        fn_1_2AAA20((s32 *)self->players[i]);
         ((Actor_320E6C *)fn_1_2AA894(self->players[i]))->v5C(0);
         SceneMan_SetVisible(self->players[i], 0);
     }
@@ -1465,7 +1464,7 @@ extern "C" void MatchIntro_PlaceMen(void *arg0) {
         SceneMan_Dress((u8 *)self->players[i], roles[i], *(s32 *)(gMatch + 0x19EF8), (s32)ids[i - 9]);
         SceneMan_SetSpot(self->players[i], FieldScene_GetSpot(i), 1);
         SceneMan_FacePlace(self->players[i], Math_SetVec4(turn, 10.26739f * turns[i - 9][0], 0.0f, 10.26739f * turns[i - 9][1]));
-        fn_1_2AAA20(self->players[i]);
+        fn_1_2AAA20((s32 *)self->players[i]);
         SceneMan_SetVisible(self->players[i], 1);
     }
 }
@@ -1473,9 +1472,8 @@ extern "C" void MatchIntro_PlaceMen(void *arg0) {
 
 extern s32 MatchIntro_ShouldEnd(u8 *);
 extern s32 fn_1_2AB34C(void *);
-extern s32 fn_1_2AB354(void *);
+extern s32 fn_1_2AB354(s32 *);
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
-extern void SceneMan_TurnTo(void *, f32 *);
 extern void SceneMan_Update(void *);
 extern s32 MatchIntro_IsShotOver(u8 *);
 extern void IntroBoard_CloseTitle(u8 *);
@@ -1541,7 +1539,7 @@ void MatchIntro_UpdateRunOut(u8 *arg0) {
         p = arg0;
         for (i = 0; i < 9; i++, p += 4) {
             if (fn_1_2AB34C(*(void **)(p + 0x1A10)) == 1 &&
-                fn_1_2AB354(*(void **)(p + 0x1A10)) == 0) {
+                fn_1_2AB354((s32 *)(*(void **)(p + 0x1A10))) == 0) {
                 SceneMan_TurnTo(*(void **)(p + 0x1A10),
                             Math_SetVec4(vec, 0.0f, 0.0f, 0.0f));
             }
@@ -1595,7 +1593,7 @@ void MatchIntro_UpdateSecondView(u8 *arg0) {
     }
     for (i = 0; i < 15; i++, arg0 += 4) {
         if (fn_1_2AB34C(*(void **)(arg0 + 0x1A10)) == 1 &&
-            fn_1_2AB354(*(void **)(arg0 + 0x1A10)) == 0) {
+            fn_1_2AB354((s32 *)(*(void **)(arg0 + 0x1A10))) == 0) {
             SceneMan_TurnTo(*(void **)(arg0 + 0x1A10),
                         Math_SetVec4(vec, 0.0f, 0.0f, 0.0f));
         }
@@ -1651,7 +1649,7 @@ void MatchIntro_UpdateLineupView(u8 *arg0) {
     }
     for (i = 0; i < 15; i++, arg0 += 4) {
         if (fn_1_2AB34C(*(void **)(arg0 + 0x1A10)) == 1 &&
-            fn_1_2AB354(*(void **)(arg0 + 0x1A10)) == 0) {
+            fn_1_2AB354((s32 *)(*(void **)(arg0 + 0x1A10))) == 0) {
             SceneMan_TurnTo(*(void **)(arg0 + 0x1A10),
                         Math_SetVec4(vec, 0.0f, 0.0f, 0.0f));
         }
@@ -1667,9 +1665,6 @@ void MatchIntroCamera_StartRecorded(void *, s32, V16A);
 void fn_1_2AACAC(void *, u8);
 void SceneMan_GetPosition(f32 *, void *);
 void SceneMan_StartClip(void *, s32, s32, s32);
-void MatchIntroCamera_Apply(void *, void *);
-void SceneMan_UpdateClipping(void *);
-void CommentaryTask_CallStartingFielder(void *, void *, s32);
 void MatchIntro_PickShot(u8 *, s32);
 void MatchIntro_ShowPlayerName(u8 *);
 void fn_1_321E84(void *__restrict, V16A *__restrict);
@@ -1693,7 +1688,7 @@ extern "C" void MatchIntro_ShowFielder(void *arg0) {
 
     self->phase = 3;
     if (self->shots == 0) MatchIntro_ShowPlayerName((u8 *)self);
-    player = FieldScene_FindFielder(self, *(s32 *)(gMatch + 0x19EFC), self->order);
+    player = FieldScene_FindFielder(self, (void *)(*(s32 *)(gMatch + 0x19EFC)), self->order);
     MatchIntro_PickShot((u8 *)self, self->order);
     self->timer = 0;
     MatchIntroCamera_StartRecorded(self->camera, self->shot.camera, *(V16A *)makeVec_321840(self->shot.x, 0.0f, self->shot.z));
@@ -1708,13 +1703,13 @@ extern "C" void MatchIntro_ShowFielder(void *arg0) {
         Vec_Subtract(dir, makeVec_321840(0.0f, 0.0f, 0.0f), &placeOf_321840(self->players[self->order]));
         angle = Angle_Wrap(Angle_Wrap(Math_Atan2(dir[0], dir[2])));
         lookAt_321840(self->camera, placeOf_321840(self->players[self->order]));
-        Model_SetRotation(fn_1_2AA894(self->players[self->order]), makeVec_321840(0.0f, angle, 0.0f));
+        Model_SetRotation((void *)fn_1_2AA894(self->players[self->order]), makeVec_321840(0.0f, angle, 0.0f));
         fn_1_321ED8(self->camera, -Angle_Wrap(angle));
         self->prop->show(0);
         self->propShadow->show(0);
     } else {
         SceneMan_SetPosition(self->players[self->order], makeVec_321840(self->shot.x, 0.0f, self->shot.z), 1);
-        Model_SetRotation(fn_1_2AA894(self->players[self->order]), makeVec_321840(0.0f, 3.1415927f * self->shot.angle / 180.0f, 0.0f));
+        Model_SetRotation((void *)fn_1_2AA894(self->players[self->order]), makeVec_321840(0.0f, 3.1415927f * self->shot.angle / 180.0f, 0.0f));
         lookAt_321840(self->camera, *(V16A *)makeVec_321840(self->shot.x, 0.0f, self->shot.z));
         fn_1_321ED8(self->camera, -(3.1415927f * self->shot.angle / 180.0f));
         self->prop->show(1);
@@ -1780,7 +1775,7 @@ void MatchIntro_UpdateFielders(u8 *arg0) {
     extern void MatchIntro_ShowPlayerName(u8 *);
     extern void IntroCard_Hide(void *);
     extern int Node_IsVisible(void *);
-    extern void *fn_1_2AA894(void *);
+    extern s32 fn_1_2AA894(void *);
     extern void Model_GetBoneTransform(void *, void *, s32);
     extern void Mtx_ScaleColumnsXYZ(void *, f32, f32, f32);
     extern void Node3D_SetLocalMatrix(void *, void *);
@@ -1807,10 +1802,10 @@ void MatchIntro_UpdateFielders(u8 *arg0) {
         SceneMan_Update(*(void **)(p + 0x1A10));
     }
     if (Node_IsVisible(*(void **)(arg0 + 0x1A4C)) != 0) {
-        Model_GetBoneTransform(mtx, fn_1_2AA894(*(void **)(arg0 + *(s32 *)(arg0 + 0x1B58) * 4 + 0x1A10)), 0x12);
+        Model_GetBoneTransform(mtx, (void *)fn_1_2AA894(*(void **)(arg0 + *(s32 *)(arg0 + 0x1B58) * 4 + 0x1A10)), 0x12);
         Mtx_ScaleColumnsXYZ(mtx, 0.87f, 0.87f, 0.87f);
         Node3D_SetLocalMatrix(*(void **)(arg0 + 0x1A4C), mtx);
-        Model_GetBonePosition(vec, fn_1_2AA894(*(void **)(arg0 + *(s32 *)(arg0 + 0x1B58) * 4 + 0x1A10)), 0x12);
+        Model_GetBonePosition(vec, (void *)fn_1_2AA894(*(void **)(arg0 + *(s32 *)(arg0 + 0x1B58) * 4 + 0x1A10)), 0x12);
         vec[1] = 0.05f;
         Node3D_SetPosition(*(void **)(arg0 + 0x1A50), vec);
     }
@@ -1833,9 +1828,6 @@ void MatchIntro_UpdateMoundView(u8 *arg0) {
 #pragma cplusplus on
 #pragma dont_inline off
 extern "C" {
-void *MotionFiles_GetPitchingForm(void *, s32);
-s32 PitchingForm_GetMotion(void *, s32);
-s32 PitchingForm_GetFile(void *);
 void fn_1_2AE26C(void *, f32 *);
 void fn_1_2AE274(void *, f32);
 void fn_1_2AE27C(void *, u8);
@@ -1878,7 +1870,7 @@ extern "C" void MatchIntro_StartWarmUp(void *arg0) {
         RecordedModel_Start(self->effect, 0);
     }
     SceneMan_WalkTo(self->players[5], &sum_3220C8(&placeOf_321840(self->players[5]), makeVec_321840(-200.0f, 0.0f, 100.0f)), 0, 1);
-    if (Player_GetThrowingHand(FieldScene_FindFielder(self, *(s32 *)(gMatch + 0x19EFC), self->order)) == 1) {
+    if (Player_GetThrowingHand(FieldScene_FindFielder(self, (void *)(*(s32 *)(gMatch + 0x19EFC)), self->order)) == 1) {
         fn_1_319FE8((u8 *)fn_1_2AA894(self->players[self->order]), 1);
         fn_1_2AE27C(self->effect, 1);
     } else {
@@ -1905,8 +1897,7 @@ extern "C" void MatchIntro_StartWarmUp(void *arg0) {
 /* Keeps the last shot moving: the man on show goes through his poses while he handles the prop. */
 #pragma cplusplus on
 extern "C" {
-void FieldScene_FindFielderSlot(void *, s32, s32);
-s32 fn_1_2AB354(void *);
+s32 fn_1_2AB354(s32 *);
 void Node3D_SetUniformScale(void *, f32);
 void Model_GetBoneTransform(void *, void *, s32);
 void Mtx_ScaleColumnsXYZ(void *, f32, f32, f32);
@@ -1928,25 +1919,25 @@ extern "C" void MatchIntro_UpdateWarmUp(u8 *arg0) {
     s32 inHand;
     f32 frame;
 
-    FieldScene_FindFielderSlot(self, *(s32 *)(gMatch + 0x19EFC), self->order);
+    FieldScene_FindFielderSlot(self, (u8 *)(*(s32 *)(gMatch + 0x19EFC)), self->order);
     if (MatchIntro_IsShotOver(self->camera) != 0) {
         self->phase = 6;
         self->timer = 0;
     }
     SceneMan_Update(self->players[5]);
     SceneMan_Update(self->players[self->order]);
-    if (fn_1_2AB354(self->players[self->order]) == 0) {
+    if (fn_1_2AB354((s32 *)self->players[self->order]) == 0) {
         if (self->poseStep == 0) {
             data = MotionFiles_GetPitchingForm(MotionFiles_Get(), 0);
             SceneMan_StartClip(self->players[self->order], PitchingForm_GetFile(data), PitchingForm_GetMotion(data, 1), 0);
             self->poseStep = 1;
         } else if (self->poseStep == 2) {
-            motions = (s32 *)FileData_GetAddress((void *)0xB82, (void *)0x40033D4C);
+            motions = (s32 *)FileData_GetAddress(0xB82, 0x40033D4C);
             hold = PitchingForm_GetWarmUpFinishClip(PitchingForm_GetNumber(MotionFiles_GetPitchingForm(MotionFiles_Get(), 0)));
             SceneMan_StartClip(self->players[self->order], 0xB82, motions[hold], 0);
             self->poseStep = 3;
         } else if (self->poseStep == 3) {
-            motions = (s32 *)FileData_GetAddress((void *)0xB82, (void *)0x40033D5C);
+            motions = (s32 *)FileData_GetAddress(0xB82, 0x40033D5C);
             hold = PitchingForm_GetWarmUpReturnClip(PitchingForm_GetNumber(MotionFiles_GetPitchingForm(MotionFiles_Get(), 0)));
             SceneMan_StartClip(self->players[self->order], 0xB82, motions[hold], 0);
             self->poseStep = 4;
@@ -1960,8 +1951,8 @@ extern "C" void MatchIntro_UpdateWarmUp(u8 *arg0) {
     inHand = 1;
     if (self->poseStep == 1) {
         frame = PitchingForm_GetReleaseFrame(PitchingForm_GetNumber(MotionFiles_GetPitchingForm(MotionFiles_Get(), 0)));
-        if (Anim_GetFrame(fn_1_B9BD0(fn_1_2AA894(self->players[self->order])), 0, 2) >= frame) {
-            Model_GetBonePosition(hand, fn_1_2AA894(self->players[self->order]), 0x12);
+        if (Anim_GetFrame(fn_1_B9BD0((void *)fn_1_2AA894(self->players[self->order])), 0, 2) >= frame) {
+            Model_GetBonePosition(hand, (void *)fn_1_2AA894(self->players[self->order]), 0x12);
             Node3D_SetPosition(self->prop, hand);
             Node3D_SetUniformScale(self->prop, 0.87f);
             self->poseStep++;
@@ -1977,10 +1968,10 @@ extern "C" void MatchIntro_UpdateWarmUp(u8 *arg0) {
         Node3D_SetChanged(self->propShadow, 1);
     }
     if (Node_IsVisible(self->prop) != 0 && inHand) {
-        Model_GetBoneTransform(mtx, fn_1_2AA894(self->players[self->order]), 0x12);
+        Model_GetBoneTransform(mtx, (void *)fn_1_2AA894(self->players[self->order]), 0x12);
         Mtx_ScaleColumnsXYZ(mtx, 0.87f, 0.87f, 0.87f);
         Node3D_SetLocalMatrix(self->prop, mtx);
-        Model_GetBonePosition(below, fn_1_2AA894(self->players[self->order]), 0x12);
+        Model_GetBonePosition(below, (void *)fn_1_2AA894(self->players[self->order]), 0x12);
         below[1] = 0.05f;
         Node3D_SetPosition(self->propShadow, below);
     }
@@ -2009,10 +2000,10 @@ extern s32 rand(void);
 
 /* Opening scene: picks the next fielder to show: two at random, or all of them in special matches. */
 extern "C" s32 MatchIntro_PickNextFielder(u8 *self) {
-    extern void *MatchTeam_GetSeasonTeam(s32);
+    extern s32 MatchTeam_GetSeasonTeam(u8 *);
     extern Ob322A08 *ModeMatch_Get(void);
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-        if (ModeMatch_Get()->vf18(MatchTeam_GetSeasonTeam(*(s32 *)(gMatch + 0x19EFC)), MatchTeam_GetSeasonTeam(*(s32 *)(gMatch + 0x19EF8))) == 1) self[0x1b78] = 1;
+        if (ModeMatch_Get()->vf18((void *)MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x19EFC))), (void *)MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x19EF8)))) == 1) self[0x1b78] = 1;
     }
     if (self[0x1b78] == 0) {
         s32 m, r;
@@ -2048,8 +2039,8 @@ void MatchIntro_PickShot(u8 *arg0, s32 arg1) {
     S322D3C *table;
 
     if (arg0[0x1B78] != 0) {
-        s32 *order = (s32 *)FileData_GetAddress((void *)0xB82, (void *)0x40033D80);
-        table = (S322D3C *)FileData_GetAddress((void *)0xB82, (void *)0x40033B80);
+        s32 *order = (s32 *)FileData_GetAddress(0xB82, 0x40033D80);
+        table = (S322D3C *)FileData_GetAddress(0xB82, 0x40033B80);
         MatchIntro_CopyShot((S322D3C *)(arg0 + 0x1B60), &table[order[arg1 - 1]]);
     } else {
         count = 2;
@@ -2090,7 +2081,7 @@ void MatchIntro_PickShot(u8 *arg0, s32 arg1) {
         if (variant != 0 && (arg1 == 2 || arg1 == 3) && (u32)Random_GetBelow_8005F600(100) < 0x50) {
             variant = 0;
         }
-        table = (S322D3C *)FileData_GetAddress((void *)0xB82, (void *)0x40033B80);
+        table = (S322D3C *)FileData_GetAddress(0xB82, 0x40033B80);
         if (*(u32 *)(arg0 + 0x1B60) == *(u32 *)&table[base + variant]) {
             variant++;
             if (variant >= count) {
@@ -2188,7 +2179,6 @@ void MatchIntro_Cut(u8 *arg0) {
 }
 #pragma dont_inline reset
 
-extern void *MatchIntroCamera_Destroy(void *, int);
 extern void *FieldScene_Destroy(void *, int);
 /* Destroys the scene that opens a match. */
 void *MatchIntro_Destroy(void *arg0, s32 arg1) {

@@ -24,6 +24,8 @@
 #include "game/season/ui/player_search_result_list.h"
 #include "game/sound/commentary.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/match/hud/intro_card.h"
+#include "game/season/ui/row_widgets.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -60,7 +62,7 @@ struct V5AECAC {
 struct VObj5AFD30;
 extern "C" {
     void ScrollNodeList_Begin(void *, void *);
-    VObj5AFD30 **ScrollNodeListIter_Deref(void *);
+    void *ScrollNodeListIter_Deref(void *);
     void ScrollNodeListIter_Next(void *);
     void ScrollNodeList_End(void *, void *);
     int ScrollNodeListIter_NotEqual(void *, void *);
@@ -79,11 +81,10 @@ unsigned int Player_GetSeasonDoublePlays(u16);
 unsigned int Player_GetSeasonCaughtStealing(u16);
 unsigned int fn_1_5AC2B8(u16);
 unsigned int fn_1_5AC2EC(u16);
-unsigned int Player_GetSeasonHits(u16);
-unsigned int Player_GetSeasonDoubles(u16);
-unsigned int Player_GetSeasonTriples(u16);
-unsigned int Player_GetSeasonSacrificeBunts(u16);
-unsigned int Player_GetSeasonSteals(u16);
+u32 Player_GetSeasonHits(void *);
+u32 Player_GetSeasonDoubles(void *);
+u32 Player_GetSeasonTriples(void *);
+u32 Player_GetSeasonSacrificeBunts(void *);
 unsigned int fn_1_1919F0(u16);
 unsigned int Player_GetSeasonHitlessRun(u16);
 unsigned int Player_GetSeasonLongestHitlessRun(u16);
@@ -110,7 +111,7 @@ unsigned int Player_GetSeasonOutRun(u16);
 unsigned int Player_GetSeasonLongestOutRun(u16);
 void MatchTeam_LoadRunStreaks(u8 *);
 extern const f32 lbl_1_rodata_3C620;
-extern void *MatchTeam_GetSeasonTeam(void *);
+extern s32 MatchTeam_GetSeasonTeam(u8 *);
 extern void SeasonStats_StorePlayer(void *, void *);
 void *ScrollNodeList_GetSlot(void *);
 extern void StatsListDisplay_Destroy(void *, int);
@@ -124,8 +125,8 @@ u8 MatchTeam_FindPlayerSlot(void *, void *);
 void *Match_FindPlayerEntry(void *);
 void *Player_GetTeam(void *);
 s32 Season_GetMonth(void);
-s32 TeamMonth_GetLosses(void *, u8);
-s32 TeamMonth_GetWins(void *, u8);
+u32 TeamMonth_GetLosses(s32, u8);
+u32 TeamMonth_GetWins(s32, u8);
 s32 TeamWeek_GetLosses(void);
 s32 TeamWeek_GetWins(void *);
 
@@ -226,7 +227,7 @@ void SeasonStats_StoreTeam(void *arg0) {
     u32 i;
     for (i = 0; i < 40; i++) {
         if (Player_IsUsed(*(void **)(q + 0x104))) {
-            SeasonStats_StorePlayer(p, MatchTeam_GetSeasonTeam(arg0));
+            SeasonStats_StorePlayer(p, (void *)MatchTeam_GetSeasonTeam((u8 *)arg0));
         }
         q += 0x2C;
         p += 0x2C;
@@ -1086,7 +1087,7 @@ void TeamRecord_AddHomeRoadResult(int arg0, void *arg1, void *arg2) {
 void SeasonStats_LoadRegular(u8 *arg0) {
     u16 v;
     u32 i;
-    if ((s32)MatchTeam_GetSeasonTeam(arg0) != 0x2C) {
+    if ((s32)MatchTeam_GetSeasonTeam((u8 *)arg0) != 0x2C) {
         for (i = 0; i < 40; i++) {
             v = *(u16 *)(arg0 + 0xF8);
             if (v != 0) {
@@ -1130,20 +1131,20 @@ void MatchTeam_LoadRunStreaks(u8 *arg0) {
 void SeasonStats_FillBattingLine(u16 arg0, s32 arg1) {
     u8 *stats = (u8 *)arg1;
     *(u16 *)(stats + 0x0) = Player_GetSeasonPlateAppearances(arg0);
-    *(u16 *)(stats + 0x2) = Player_GetSeasonHits(arg0);
-    *(u16 *)(stats + 0x4) = Player_GetSeasonDoubles(arg0);
-    *(u16 *)(stats + 0x6) = Player_GetSeasonTriples(arg0);
+    *(u16 *)(stats + 0x2) = Player_GetSeasonHits((void *)arg0);
+    *(u16 *)(stats + 0x4) = Player_GetSeasonDoubles((void *)arg0);
+    *(u16 *)(stats + 0x6) = Player_GetSeasonTriples((void *)arg0);
     *(u16 *)(stats + 0x8) = Player_GetSeasonHomeRuns((void *)arg0);
     *(u16 *)(stats + 0xA) = Player_GetSeasonRunsBattedIn((void *)arg0);
-    *(u16 *)(stats + 0xE) = Player_GetSeasonSacrificeBunts(arg0);
+    *(u16 *)(stats + 0xE) = Player_GetSeasonSacrificeBunts((void *)arg0);
     *(u16 *)(stats + 0x10) = Player_GetSeasonSacrificeFlies(arg0);
     *(u16 *)(stats + 0x12) = Player_GetSeasonWalks(arg0);
     *(u16 *)(stats + 0x14) = Player_GetSeasonHitByPitch(arg0);
     *(u16 *)(stats + 0x16) = Player_GetSeasonBatterStrikeouts(arg0);
-    *(u16 *)(stats + 0x18) = Player_GetSeasonSteals(arg0);
+    *(u16 *)(stats + 0x18) = Player_GetSeasonSteals((void *)arg0);
     *(u16 *)(stats + 0x1C) = fn_1_1919F0(arg0);
     *(u16 *)(stats + 0x1E) = Player_GetSeasonDoublePlays(arg0);
-    *(u16 *)(stats + 0x2A) = Player_GetSeasonSteals(arg0) + Player_GetSeasonCaughtStealing(arg0);
+    *(u16 *)(stats + 0x2A) = Player_GetSeasonSteals((void *)arg0) + Player_GetSeasonCaughtStealing(arg0);
     *(u16 *)(stats + 0x3C) = fn_1_5AC2B8(arg0);
     *(u16 *)(stats + 0x3E) = fn_1_5AC2EC(arg0);
     *(u16 *)(stats + 0x4E) = Player_GetSeasonHitlessRun(arg0);
@@ -1155,14 +1156,14 @@ void SeasonStats_FillBattingLine(u16 arg0, s32 arg1) {
 unsigned int SeasonStats_GetPlateAppearances(unsigned int* arg0);
 unsigned int Player_GetSeasonPlateAppearances(u16 id) { return SeasonStats_GetPlateAppearances((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
 
-unsigned int SeasonStats_GetSacrificeFlies(unsigned int* arg0);
-unsigned int Player_GetSeasonSacrificeFlies(u16 id) { return SeasonStats_GetSacrificeFlies((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
+u32 SeasonStats_GetSacrificeFlies(u32 *);
+unsigned int Player_GetSeasonSacrificeFlies(u16 id) { return SeasonStats_GetSacrificeFlies((u32 *)((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40))); }
 
 unsigned int fn_1_BE5D4(unsigned int* arg0);
 unsigned int Player_GetSeasonWalks(u16 id) { return fn_1_BE5D4((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
 
-unsigned int fn_1_BE5E0(unsigned int* arg0);
-unsigned int Player_GetSeasonHitByPitch(u16 id) { return fn_1_BE5E0((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
+u32 fn_1_BE5E0(u32 *);
+unsigned int Player_GetSeasonHitByPitch(u16 id) { return fn_1_BE5E0((u32 *)((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40))); }
 
 unsigned int SeasonStats_GetStrikeouts(unsigned int* arg0);
 unsigned int Player_GetSeasonBatterStrikeouts(u16 id) { return SeasonStats_GetStrikeouts((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
@@ -1401,10 +1402,6 @@ int Player_IsSeasonPitchingQualified(void *arg0) {
     return 0;
 }
 
-int MonthStats_GetGames(void *);
-int MonthStats_GetOuts(void *);
-int WeekStats_GetGames(void *);
-int WeekStats_GetOuts(void *);
 
 int Player_IsMonthPitchingQualified(void *arg0) {
     u8 v = Player_GetTeamMonthGames(arg0);
@@ -1444,8 +1441,8 @@ int Player_GetTeamMonthGames(void *arg0) {
     p = Player_GetTeam(arg0);
     Season_GetCalendar();
     c = Season_GetMonth();
-    a = TeamMonth_GetLosses(p, c);
-    b = TeamMonth_GetWins(p, c);
+    a = TeamMonth_GetLosses((s32)p, c);
+    b = TeamMonth_GetWins((s32)p, c);
     return b + a;
 }
 
@@ -1720,7 +1717,8 @@ int Player_HasSeasonPitchingGames(void *arg0) {
     return StatKind_GetSeasonValue(0x24, arg0) != 0;
 }
 
-int Player_CalcSeasonHomeRunsPerNine(u32 arg0) {
+int Player_CalcSeasonHomeRunsPerNine(void *arg0_) {
+    u32 arg0 = (u32)arg0_;
     s32 diff = arg0 - gPlayerSeasonStatsFirstId;
     u32 *p;
     if (diff < 0) {
@@ -1733,7 +1731,8 @@ int Player_CalcSeasonHomeRunsPerNine(u32 arg0) {
     return 0;
 }
 
-int Player_CalcSeasonWalksPerNine(u32 arg0) {
+int Player_CalcSeasonWalksPerNine(void *arg0_) {
+    u32 arg0 = (u32)arg0_;
     s32 diff = arg0 - gPlayerSeasonStatsFirstId;
     u32 *p;
     if (diff < 0) {
@@ -1804,7 +1803,8 @@ u32 Player_GetSeasonGamesFinished(u32 arg0) {
     return p[4] >> 22;
 }
 
-int Player_CalcSeasonAverageAgainst(u32 arg0) {
+int Player_CalcSeasonAverageAgainst(void *arg0_) {
+    u32 arg0 = (u32)arg0_;
     s32 diff = arg0 - gPlayerSeasonStatsFirstId;
     u32 *p;
     if (diff < 0) {
@@ -2556,7 +2556,6 @@ extern "C" void ScrollRangeListIter_Next(void *);
 extern "C" void ScrollRangeList_End(void *, void *);
 extern "C" s32 ScrollRangeListIter_NotEqual(void *, void *);
 extern "C" void ScrollList_AttachRowWidget(void *, void *, void *);
-extern "C" void RowWidget_ShowStrip(void *, s32, s32);
 extern "C" void TabbedRowList_Update(V5AEF20Self *arg0) {
     ScrollListBase_GetLayerNode(arg0, 0);
     if (Node_IsVisible() != 0) {
@@ -2873,9 +2872,9 @@ extern "C" void StatsRowList_Release(Obj5AFD30 *arg0) {
 
     ScrollNodeList_Begin(&it1, arg0->mBF0);
     while (ScrollNodeList_End(&end1, arg0->mBF0), ScrollNodeListIter_NotEqual(&it1, &end1)) {
-        if (*ScrollNodeListIter_Deref(&it1) != 0) {
-            delete *ScrollNodeListIter_Deref(&it1);
-            *ScrollNodeListIter_Deref(&it1) = 0;
+        if (*(VObj5AFD30 * *)ScrollNodeListIter_Deref(&it1) != 0) {
+            delete *(VObj5AFD30 * *)ScrollNodeListIter_Deref(&it1);
+            *(VObj5AFD30 * *)ScrollNodeListIter_Deref(&it1) = 0;
         }
         ScrollNodeListIter_Next(&it1);
     }
@@ -2973,7 +2972,6 @@ extern "C" s32 TabbedScrollList_IsBusy(void *);
 extern "C" void TabbedScrollList_SetEnabled(void *, s32);
 extern "C" void TabbedScrollList_ShowHeaderCursor(u8 *);
 extern "C" void fn_1_5449E4(void *);
-extern "C" void TabbedRowList_BuildRows(void);
 
 extern "C" s32 Player_GetCareerDoubles(u16);
 extern "C" s32 Player_GetCareerHits(u16);
@@ -2982,7 +2980,6 @@ extern "C" s32 Player_GetCareerRunsBattedIn(u16);
 extern "C" s32 Player_GetCareerSacrificeBunts(u16);
 extern "C" s32 Player_GetCareerTriples(u16);
 extern "C" u32 Player_GetSeasonAtBats(void *);
-extern "C" void WeekStats_GetEra(void);
 extern "C" void fn_1_18C2E0(void);
 extern "C" void fn_1_58E230(void);
 extern "C" u32 Player_GetSeasonOps(void *);

@@ -750,7 +750,7 @@ public:
 };
 
 extern "C" s32 ScrollList_IsSliding(void *);
-extern "C" void TabbedScrollList_ShowHeaderCursor(void *);
+extern "C" void TabbedScrollList_ShowHeaderCursor(u8 *);
 extern "C" void TabbedScrollList_EnterHeader(void *);
 extern "C" s32 ScrollList_ResetToTop(void *, s32);
 extern "C" void fn_1_547984(void *);
@@ -819,7 +819,7 @@ extern "C" void GridScrollList_IsSliding(void *arg0) {
 #pragma cplusplus on
 extern "C" void GridScrollList_ShowHeaderCursor(void *arg0) {
     if ((*(Vt570A34 **)((u8 *)arg0 + 0x954))->vf3C() == 0) {
-        TabbedScrollList_ShowHeaderCursor(arg0);
+        TabbedScrollList_ShowHeaderCursor((u8 *)arg0);
     }
 }
 #pragma cplusplus reset

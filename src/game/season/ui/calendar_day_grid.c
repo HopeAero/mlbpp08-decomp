@@ -18,6 +18,7 @@
 #include "game/ui/scroll_window.h"
 #include "engine/2d/picture_group.h"
 #include "game/season/player_generator.h"
+#include "game/season/ui/weekly_award_row.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -1228,8 +1229,6 @@ s32 backY622458 = 0x40072E34;
 s32 origin622458 = 0x40072E80;
 s32 right622458 = 0x40072E84;
 s32 down622458 = 0x40072E88;
-s32 WeekdayPicture_GetFile(void);
-s32 WeekdayPicture_GetPictureId(s32, s32);
 void Window_AddPicture(void *, s32, s32, s32, s32);
 void Window_AddPanelByIds(void *, s32, s32, s32, s32, void *);
 #pragma dont_inline off
@@ -1254,7 +1253,7 @@ void CalendarDayGrid_Build(struct S622458 *self) {
     Window_AddPanelByIds(self->dc, 0x6A0, backX622458, backY622458, 0, 0);
     Window_AddTextArray(self->dc, 0x6A0, icons622458, 3, 0, 0);
     for (n = 0; n < 7; n++) {
-        Window_AddPicture(self->dc, WeekdayPicture_GetFile(), WeekdayPicture_GetPictureId(3, n), 0x6A0, teams622458[n]);
+        Window_AddPicture(self->dc, WeekdayPicture_GetFile(), (s32)WeekdayPicture_GetPictureId(3, n), 0x6A0, teams622458[n]);
     }
     k = 0;
     Layout_LoadPoint(&v, 0x6A0, origin622458);

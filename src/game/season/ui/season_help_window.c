@@ -13,6 +13,10 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/page_scroll_list.h"
 #include "game/ui/text_window.h"
+#include "game/life/life_history.h"
+#include "game/season/menu/season_help_panel.h"
+#include "game/system/file_set.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -76,7 +80,6 @@ extern __declspec(section ".data") u32 gSeasonSettings;
 
 extern void **LifeHelpTextWindow_Create(void **);
 extern void *ListCursorHolder_Access_5C1204(void *);
-extern void HelpText_GetTitle(void *, s32);
 extern void SeasonHelpWindow_Build(void *, void *);
 s32 SeasonHelpWindow_GetPage(char *arg0);
 Unk8003E330* HelpTextWindow_Create(Unk8003E330* arg0);
@@ -89,10 +92,8 @@ void ListCursorHolder_Init(int *, int);
 extern void *ButtonBarHolder_Destroy(void *, s32);
 extern void *ListCursorHolder_Destroy(void *, s32);
 extern void NodeHolder_Init(void *, s32);
-extern void fn_1_D87DC(void *, s32);
 extern void PictureHolder_Init(void *, s32);
 extern void *PictureHolder_Destroy(void *, s32);
-extern void *fn_1_D881C(void *, s32);
 extern void *WindowHolder_Destroy(void *, s32);
 
 void WindowHolder_Init(void *, int);
@@ -112,7 +113,6 @@ void WindowHolder_Init(void *, int);
 
 #pragma cplusplus on
 extern "C" {
-void *Window_New(void *);
 void WindowHolder_Set(void *, void *);
 }
 
@@ -303,7 +303,7 @@ void *SeasonHelpWindow_Create(void *arg0) {
     NodeHolder_Init((u8 *)arg0 + 0x3C, 0);
     WindowHolder_Init((u8 *)arg0 + 0x40, 0);
     ListCursorHolder_Init((int *)((u8 *)arg0 + 0x44), 0);
-    fn_1_D87DC((u8 *)arg0 + 0x48, 0);
+    fn_1_D87DC((s32 *)((u8 *)arg0 + 0x48), 0);
     PictureHolder_Init((u8 *)arg0 + 0x4C, 0);
     ButtonBarHolder_Init((int *)((u8 *)arg0 + 0x50), 0);
     return arg0;
@@ -330,7 +330,7 @@ int NodeHolder_Get(int *);
 void Window_AddText(void *, void *, s32, void *, s32);
 void *fn_1_D88E0(void *);
 void *ButtonBarHolder_Access(void *);
-  void NodeHolder_Set(void *, void *);     void TextWindow_SetWaitMarkEnabled(void *, s32);  void WindowHolder_Get(); void PictureHolder_Set(void *, void *); void *ScrollPageCounter_New(void *); void ScrollPageCounter_SetAlign(void *, s32, s32); void ScrollPageCounter_SetPositions(void *, void *, s32 *); void ScrollPageCounter_SetColor(void *, s32); void *ButtonBar_New(void *, void *); void ButtonBar_SetPos(u8 *, f32, f32);   void fn_1_D890C(void *, void *);
+  void NodeHolder_Set(void *, void *);     void TextWindow_SetWaitMarkEnabled(void *, s32);  void WindowHolder_Get(); void PictureHolder_Set(void *, void *);     void *ButtonBar_New(void *, void *); void ButtonBar_SetPos(u8 *, f32, f32);   
 typedef struct VObjDel44E4D4 VObjDel44E4D4;
 void ButtonBarHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
 void ListCursorHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
@@ -440,8 +440,7 @@ public:
     virtual s32 vf2C();
 };
 #pragma cplusplus reset
-extern void TextWindow_SetText(void *, s32, s32, s32, s32);
-extern void ScrollPageCounter_SetCurrent(void *, s32);
+extern void TextWindow_SetText(void *, u16 *, s32, s32, s32);
 extern void *ButtonBarHolder_Access(void *);
 int ListCursorHolder_Access(int *);
 extern void ButtonBar_Clear(void *);
@@ -450,7 +449,6 @@ extern void ButtonBar_AddPicture(void *, s32, s32);
 extern void ButtonBar_AddLabel(void *, s32, s32, s32);
 extern void ButtonBar_Finish(void *);
 extern void SeasonHelpWindow_ShowPage(void *, s32);
-extern void ScrollPageCounter_SetTotal(void *, s32);
 void fn_1_5C0B60(void) {
 }
 
@@ -511,10 +509,10 @@ extern "C" void SeasonHelpWindow_ShowPage(void *arg0, s32 arg1) {
         TextWindow_SetSpeed(*(void **)((u8 *)arg0 + i * 4 + 0x54), 3);
     }
     if (arg1 != 0) {
-        TextWindow_SetText(*(void **)((u8 *)arg0 + 0x54), ((VCls5C0B *)arg0)->vf28(), 0x21, 1, 1);
+        TextWindow_SetText(*(void **)((u8 *)arg0 + 0x54), (u16 *)(((VCls5C0B *)arg0)->vf28()), 0x21, 1, 1);
     }
-    TextWindow_SetText(*(void **)((u8 *)arg0 + 0x58), ((VCls5C0B *)arg0)->vf2C(), 0x21, 1, 1);
-    ScrollPageCounter_SetCurrent(fn_1_D88E0((u8 *)arg0 + 0x48), SeasonHelpWindow_GetPage((char *)arg0) + 1);
+    TextWindow_SetText(*(void **)((u8 *)arg0 + 0x58), (u16 *)(((VCls5C0B *)arg0)->vf2C()), 0x21, 1, 1);
+    ScrollPageCounter_SetCurrent(fn_1_D88E0((u8 *)arg0 + 0x48), (u8 *)(SeasonHelpWindow_GetPage((char *)arg0) + 1));
 }
 #pragma cplusplus reset
 
@@ -559,7 +557,6 @@ void HelpTextWindow_GetTitle(char *arg0) {
     HelpText_GetTitle(*(void **)(arg0 + 0x38), SeasonHelpWindow_GetPage(arg0));
 }
 
-extern void HelpText_GetBody(void *, s32);
 void HelpTextWindow_GetBody(char *arg0) {
     HelpText_GetBody(*(void **)(arg0 + 0x38), SeasonHelpWindow_GetPage(arg0));
 }
@@ -593,12 +590,10 @@ void LifeHelpTextWindow_CountPages(void *arg0) {
     LifeHelpText_CountPages(M2C_FIELD(arg0, s32 *, 0x38));
 }
 
-extern void LifeHelpText_GetTitle(void *, s32);
 void LifeHelpTextWindow_GetTitle(char *arg0) {
     LifeHelpText_GetTitle(*(void **)(arg0 + 0x38), SeasonHelpWindow_GetPage(arg0));
 }
 
-extern void LifeHelpText_GetBody(void *, s32);
 void LifeHelpTextWindow_GetBody(char *arg0) {
     LifeHelpText_GetBody(*(void **)(arg0 + 0x38), SeasonHelpWindow_GetPage(arg0));
 }

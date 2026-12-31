@@ -65,7 +65,7 @@ public:
 #pragma cplusplus reset
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Show(void *, s32, void *);
+extern s32 PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
     u8 pad0[0x38];
@@ -723,7 +723,8 @@ void RunsFlip_Start(void *arg0, u8 arg1) {
 }
 
 /* Prepares the big runs of both teams. */
-void *RunsFlip_Create(void *arg0, s32 arg1) {
+void *RunsFlip_Create(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     *(void **)arg0 = lbl_1_data_143E28;
     *(s32 *)((char *)arg0 + 4) = arg1;
     *(s32 *)((char *)arg0 + 8) = 0;

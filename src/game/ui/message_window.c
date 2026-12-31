@@ -11,6 +11,12 @@
 #include "game/ui/window_box.h"
 #include "engine/file/disc_queue.h"
 #include "game/ui/big_text.h"
+#include "engine/2d/pane.h"
+#include "engine/2d/picture.h"
+#include "engine/file/surf_builder.h"
+#include "game/arrange/arrange_search_mode.h"
+#include "game/ui/glyph_text.h"
+#include "game/ui/screen_shade.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -62,7 +68,6 @@ static inline void advance115034(S115034 *p) {
     }
 }
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 class VObj108114 {
 public:
@@ -83,7 +88,6 @@ struct Obj108114 {
 };
 #pragma cplusplus reset
 extern void Pane_Draw(void *);
-extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_19C90[];
 extern void *lbl_1_data_19C84[];
@@ -178,7 +182,6 @@ static inline void S115E10_call(S115E10 *p) {
 }
 #pragma cplusplus reset
 
-extern void *Pane_Create(void *);
 #pragma cplusplus on
 class VObjFDA2C { public: virtual void vf08(s32); };
 class VObj109180 {
@@ -251,11 +254,6 @@ struct Window_108A38;
 extern "C" void MessageWindow_LayoutText(Window_108A38 *, u16 *, s32);
 extern "C" void MessageWindow_UpdateStrips(Window_108A38 *);
 #pragma cplusplus reset
-extern void Pane_MeasureTreeBox(void *, s32);
-extern void Pane_SetRoot(void *, s32);
-extern void *Picture_Destroy(void *, s32);
-extern void *Pane_Destroy(void *, s32);
-extern void Picture_SetData(void*, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -281,7 +279,6 @@ extern void Picture_SetData(void*, s32);
 #pragma scheduling on
 
 #pragma scheduling off
-extern void *Pane_Destroy(void *, s32);
 extern void* Picture_ResolveData(s32, u32);
 
 #pragma scheduling on
@@ -382,7 +379,6 @@ static inline f32 *Vec4f_SetX101808(f32 *v, f32 x, const f32 *k) {
 
 #pragma cplusplus reset
 
-extern void *Pane_Destroy(void *, s32);
 #pragma scheduling on
 
 #pragma scheduling reset
@@ -429,8 +425,6 @@ extern void *Pane_Destroy(void *, s32);
 #pragma opt_common_subs reset
 
 #pragma cplusplus on
-extern "C" void *Picture_Destroy(void *, s32);
-extern "C" void *Pane_Destroy(void *, s32);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -770,11 +764,7 @@ typedef struct {
     u8 p4[0x460 - 0x458];
     u8 b460;
 } S10853C;
-extern "C" Vc10853C *ScreenShade_Add(void *);
-extern "C" void *Pane_Create(void *);
 extern "C" void MessageWindow_BuildContent(u8 *);
-extern "C" s32 Layout_GetHeight(void);
-extern "C" s32 Layout_GetWidth(void);
 extern "C" void *Picture_ResolveData(s32, u32);
 /* Creates the screen shade, expanding box, content nodes, and strips for a message window. */
 extern "C" void MessageWindow_Build(S10853C *self)
@@ -784,7 +774,7 @@ extern "C" void MessageWindow_Build(S10853C *self)
     s32 i;
 
     u8 *o;
-    self->x248 = ScreenShade_Add(self);
+    self->x248 = (Vc10853C *)ScreenShade_Add(self);
     self->x248->v10(0);
     self->b24c = 0;
     self->x248->v10(0);
@@ -969,8 +959,6 @@ extern "C" void MessageWindow_Cleanup(Window_108A38 *self) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-void SurfBuilder_Clear(void *);
-s32 SurfBuilder_Build(void *, s32);
 void Pane_SetPos(void *, void *);
 }
 /* makes the box big enough for what it holds plus the margins */
@@ -993,7 +981,7 @@ extern "C" void MessageWindow_SetPicture(Window_108A38 *self, s32 id) {
     case 0: {
         SurfBuilder_Clear(self->image);
         SurfBuilder_AddSurf(self->image, id);
-        Picture_SetData(self->picture, SurfBuilder_Build(self->image, 1));
+        Picture_SetData(self->picture, (void *)SurfBuilder_Build(self->image, 1));
         Vec4_108A38 zero(0.0f, 0.0f, 0.0f, 1.0f);
         Vec4_108A38 least;
         Vec4_108A38 want;
@@ -1069,16 +1057,13 @@ extern "C" void MessageWindow_OpenQuietly(u8 *arg0, s32 arg1, s32 arg2) {
 /* Measures the content bounds of a message window so the box can be sized to fit. */
 extern "C" void MessageWindow_Measure(u8 *arg0) {
     s32 a, b;
-    Pane_MeasureTreeBox(arg0 + 0x22c, *(s32 *)(arg0 + 0x100));
+    Pane_MeasureTreeBox(arg0 + 0x22c, (void *)(*(s32 *)(arg0 + 0x100)));
     b = *(s32 *)(arg0 + 0x230) - *(s32 *)(arg0 + 0x238);
     a = *(s32 *)(arg0 + 0x234) - *(s32 *)(arg0 + 0x22c);
     Vec4_Set(arg0 + 0xf0, (f32)(a < 0 ? -a : a), (f32)(b < 0 ? -b : b), 0.0f, 1.0f);
 }
 
 #pragma cplusplus on
-extern "C" f32 Pane_GetY(void *);
-extern "C" f32 Pane_GetX(void *);
-extern "C" void Pane_AddPosXY(void *, f32, f32);
 /* Centers the text or picture content inside a message window. */
 extern "C" void MessageWindow_CenterContent(u8 *arg0) {
     s32 rect[4];
@@ -1090,7 +1075,7 @@ extern "C" void MessageWindow_CenterContent(u8 *arg0) {
     rect[1] = 0;
     rect[2] = 0;
     rect[3] = 0;
-    Pane_MeasureTreeBox(rect, *(s32 *)(arg0 + 0x100));
+    Pane_MeasureTreeBox(rect, (void *)(*(s32 *)(arg0 + 0x100)));
     width = rect[2] - rect[0];
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(arg0 + 0x100), -((width < 0 ? -width : width) / 2), -(*(f32 *)(arg0 + 0xF4) / 2.0f));
     y = -(rect[1] - Pane_GetY(arg0));
@@ -1167,7 +1152,6 @@ extern "C" void MessageWindow_Cancel(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern "C" void *SurfBuilder_Create(s32);
 extern "C" void *Label_Add(void *, s32, s32);
 #pragma use_lmw_stmw on
 /* Creates either the picture sprite or the 12 text line labels inside a message window. */
@@ -1240,12 +1224,6 @@ struct Text_1094C0 {
 };
 extern "C" {
 extern const u16 lbl_1_rodata_14CF2;   /* new line */
-void *GlyphText_Create(void *);
-void *GlyphText_Destroy(void *, s32);
-void GlyphText_Clear(void *);
-u16 *GlyphText_GetString(Text_1094C0 *);
-void GlyphText_AppendGlyph(void *, s32);
-void Pane_AddX(void *, f32);
 }
 /* where a walk through the lines is */
 struct Place_1094C0 {
@@ -1306,7 +1284,7 @@ extern "C" void MessageWindow_LayoutText(Window_108A38 *self, u16 *chars, s32 ce
         while (it.differs(&LinePlace_1094C0(self->lines.count, &self->lines))) {
             if ((*chars & 0x1FFF) == lbl_1_rodata_14CF2 || *chars == 0xFFFF) {
                 Letter_108A38 *line = it.line();
-                line->setText(GlyphText_GetString(&text));
+                line->setText((u16 *)GlyphText_GetString(&text));
                 line->show(1);
                 GlyphText_Clear(&text);
                 rows++;
@@ -1351,9 +1329,7 @@ extern "C" void MessageWindow_LayoutText(Window_108A38 *self, u16 *chars, s32 ce
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-Vec4_108A38 *Pane_GetPos(void *);
 void Panel_GetCornerSizes(Vec4_108A38 *, Vec4_108A38 *, s32);
-void Pane_SetScaleX(void *, f32);
 }
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -1369,7 +1345,7 @@ extern "C" void MessageWindow_UpdateStrips(Window_108A38 *self) {
         open.clear();
         top.clear();
         bottom.clear();
-        place = *Pane_GetPos(self);
+        place = *(Vec4_108A38 *)Pane_GetPos(self);
         WindowBox_GetCurrentSize(self->box, &open);
         Panel_GetCornerSizes(&top, &bottom, self->box->kind);
         Vec4_108A38 at;
@@ -1446,13 +1422,8 @@ extern "C" void *WindowLineNode_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern s32 Pane_TryCast(s32, void *, s32 *);
-extern void Pane_GetLocalRect(f32 *);
 extern void Pane_Update(void *);
 extern void Pane_UpdateMatrix(void *);
-extern void Pane_ClearChanged(void *);
-extern void Pane_StartClip(void *);
-extern void Pane_EndClip(void *);
 void *lbl_1_data_19C20[22] = {
     0, 0, (void *)MessageWindow_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)MessageWindow_Update,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,

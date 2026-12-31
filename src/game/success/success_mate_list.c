@@ -14,8 +14,9 @@
 #include "engine/2d/palette_anim.h"
 #include "game/edit/pitch_name_keyboard.h"
 #include "game/match/game_root.h"
+#include "engine/file/surf_builder.h"
+#include "game/success/success_window.h"
 
-extern void SurfBuilder_Clear(void *);
 #pragma cplusplus on
 struct VObj214AF8a { virtual void v08(int); virtual void v0C(); virtual void v10(int); };
 #pragma cplusplus reset
@@ -30,9 +31,7 @@ extern void SuccessMateList_Init(void *);
 extern void SuccessMateList_SetState(void *, s32);
 extern void *lbl_1_data_53010[];
 
-extern int SurfBuilder_Create(int);
-extern void SurfBuilder_AddGroup(int, int, int);
-extern int Picture_AddFromImage(int, int, int);
+extern void *Picture_AddFromImage(void *, void *, s16 *);
 
 #pragma cplusplus on
 struct V1FAE0C {
@@ -48,10 +47,8 @@ struct V1FAE0C {
     s32 f244;
 };
 #pragma cplusplus reset
-extern s32 SurfBuilder_Build(s32, s32);
 
 #include "item_data.h"
-extern void SuccessWindow_DrawButton(s32, void *, s32, s32);
 extern u32 SuccessMate_IsUsed(void *);
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
@@ -63,7 +60,8 @@ extern const f32 lbl_1_rodata_184B0[];
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
 extern void Pane_SetRect(void *, void *);
 /* Opens the list of team mates. */
-void *SuccessMateList_Open(void *arg0, s32 arg1) {
+void *SuccessMateList_Open(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     extern void *gSuccessMateList[];
     extern void *SuccessMateList_Create(void *, s32);
     void *obj;
@@ -228,10 +226,10 @@ extern "C" int SuccessMateList_Build(void *arg0) {
     }
     p->unk3C = m;
     Screen_AttachNode(p->unk3C, p->unk38);
-    p->unk40 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(p->unk40, 0x10AE, ((s32 (*)[2])((u8 *)lbl_1_data_52FF0))[p->unk140][0]);
-    SurfBuilder_AddGroup(p->unk40, 0x10AE, ((s32 (*)[2])((u8 *)lbl_1_data_52FF0))[p->unk140][1]);
-    p->unk44 = (void *)Picture_AddFromImage((s32)p->unk3C, SurfBuilder_Build(p->unk40, 1), 0);
+    p->unk40 = (s32)SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup((void *)p->unk40, 0x10AE, ((s32 (*)[2])((u8 *)lbl_1_data_52FF0))[p->unk140][0]);
+    SurfBuilder_AddGroup((void *)p->unk40, 0x10AE, ((s32 (*)[2])((u8 *)lbl_1_data_52FF0))[p->unk140][1]);
+    p->unk44 = (void *)Picture_AddFromImage((void *)p->unk3C, (void *)((s32)SurfBuilder_Build((void *)p->unk40, 1)), 0);
     p->unk150 = 0;
     for (i = 0; i < 2; i++) {
         p->unk50[i] = (void *)Picture_AddEmpty(p->unk3C);
@@ -241,15 +239,15 @@ extern "C" int SuccessMateList_Build(void *arg0) {
     Pane_SetPosXY(p->unk50[0], 487.0f, 121.0f);
     Picture_Load(p->unk50[1], 0x10AF, 0x4000DD40);
     Pane_SetPosXY(p->unk50[1], 487.0f, 121.0f);
-    p->unk48 = SurfBuilder_Create(0x40);
+    p->unk48 = (s32)SurfBuilder_Create(0x40);
     if (gGameState[0x2B8] <= 1) {
-        SuccessWindow_DrawButton(0, (void *)p->unk48, 0x12, 0x44);
-        SuccessWindow_DrawButton(1, (void *)p->unk48, 0x1CF, 0x44);
+        SuccessWindow_DrawButton(0, (s32)p->unk48, 0x12, 0x44);
+        SuccessWindow_DrawButton(1, (s32)p->unk48, 0x1CF, 0x44);
     } else {
-        SuccessWindow_DrawButton(0, (void *)p->unk48, 0x15, 0x44);
-        SuccessWindow_DrawButton(1, (void *)p->unk48, 0x1CD, 0x44);
+        SuccessWindow_DrawButton(0, (s32)p->unk48, 0x15, 0x44);
+        SuccessWindow_DrawButton(1, (s32)p->unk48, 0x1CD, 0x44);
     }
-    p->unk4C = (void *)Picture_AddFromImage((s32)p->unk3C, SurfBuilder_Build(p->unk48, 1), 0);
+    p->unk4C = (void *)Picture_AddFromImage((void *)p->unk3C, (void *)((s32)SurfBuilder_Build((void *)p->unk48, 1)), 0);
     for (i = 0; i < 40; i++) {
         if (SuccessMate_IsUsed(((Record *)(lbl_1_bss_BA58 + 0x17C))[i]) != 0) {
             found = i;

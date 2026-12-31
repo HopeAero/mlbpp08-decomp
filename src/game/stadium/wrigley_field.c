@@ -8,6 +8,8 @@
 #include "game/stadium/stadium.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/stadium/stadium_mesh.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 
 #pragma cplusplus on
 struct VObj10 {
@@ -18,15 +20,12 @@ struct VObj10 {
 extern u8 *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
-extern s32 Memory_New(s32);
 static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[0] = a;
     p[1] = a;
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void Node3D_SetChanged(void *, s32);
 extern void Stadium_SetAtBatView(void *);
 extern void *WrigleyField_Create(void *, s32);
@@ -96,11 +95,11 @@ extern "C" void *WrigleyField_Create(void *s_, s32 arg1) {
 
 /* Creates Wrigley Field (Chicago) when that stadium is chosen. */
 s32 WrigleyField_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x930);
+    s32 result = (s32)Memory_New(0x930);
     if (result != 0) {
         result = (s32)WrigleyField_Create((void *)result, arg1);
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 

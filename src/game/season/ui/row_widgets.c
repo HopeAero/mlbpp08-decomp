@@ -13,6 +13,7 @@
 #include "game/ui/number_text.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/team_score_list.h"
 
 extern void SeasonLayout_GetPicturePosition();
 extern void Pane_SetPos(void *, void *);
@@ -35,11 +36,11 @@ extern void RankNumber_SetRank(void *, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void *lbl_1_data_14CDC0[];
 extern s32 Standings_GetRowPlace(void *);
-extern void *StandingsRow_GetTeam(void *);
+extern s32 StandingsRow_GetTeam(void *);
 extern s32 TeamRecord_GetWins(void *);
 extern void *StretchBar_New();
 float CellBox_GetWidth(u8 *);
-extern void *SeasonAnimatedPicture_GetTimer();
+extern s32 SeasonAnimatedPicture_GetTimer(void *);
 extern void StretchBar_SetHeight(void *);
 extern s32 __cvt_fp2unsigned(f32);
 extern const f32 lbl_1_rodata_3BFA4[];
@@ -243,7 +244,6 @@ int StandingsCalc_CompareQualifiedMarks(s32 *a, s32 *b) {
     return 0;
 }
 
-extern f32 TeamRecord_CalcGamesBehind(void *, void *);
 int StandingsCalc_CompareGamesBehind(f32 *a, f32 *b) {
     if (a[3] > b[3]) {
         return 1;
@@ -260,8 +260,8 @@ void StandingsCalc_CalcGamesBehind(void *arg0, void *arg1, u8 *arg2, u32 arg3) {
     u8 *p = arg2;
     u32 i;
     for (i = 0; i < arg3; i++) {
-        t = StandingsRow_GetTeam(p);
-        *(f32 *)(p + 0xC) = TeamRecord_CalcGamesBehind(StandingsRow_GetTeam(arg1), t);
+        t = (void *)StandingsRow_GetTeam(p);
+        *(f32 *)(p + 0xC) = TeamRecord_CalcGamesBehind((s32)StandingsRow_GetTeam(arg1), (s32)t);
         p += 0x18;
     }
 }
@@ -288,7 +288,8 @@ void StandingsCalc_AssignRanks(void *arg0, u8 *p, u32 n) {
 #pragma optimize_for_size reset
 #pragma opt_propagation reset
 
-void RowWidget_AddCells(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void RowWidget_AddCells(u8 *arg0, s32 arg1, void *arg2_, s32 arg3) {
+    s32 arg2 = (s32)arg2_;
     CellStrip_AddCellsFrom(((void **)(arg0 + 0xDC))[arg1], arg2, arg3);
 }
 
@@ -540,7 +541,6 @@ void CellStrip_Flush(void *arg0) {
     Window_FlushBatch(*(void **)((u8 *)arg0 + 0x1FC));
 }
 
-extern void SeasonLayout_CalcNumberOverlayPosition(void *, void *, void *, void *);
 void CellStrip_PlaceNumber(void *arg0, s32 arg1, void *arg2, void *arg3) {
     f32 v[4] __attribute__((aligned(16)));
     s32 i;
@@ -843,13 +843,13 @@ extern "C" void SeasonStretchEffect_Update(Unk595968 *arg0) {
     SeasonAnimatedPicture_Update(arg0);
     ((V5959 *)SeasonAnimatedPicture_GetTimer(arg0))->vf10();
     (arg0->*(arg0->cb))();
-    TimedValue_GetCurrentValue(SeasonAnimatedPicture_GetTimer(arg0));
+    TimedValue_GetCurrentValue((void *)SeasonAnimatedPicture_GetTimer(arg0));
     StretchBar_SetHeight(*(void **)((u8 *)arg0 + 0x108));
 }
 
 #pragma cplusplus on
 extern "C" void SeasonStretchEffect_StepGrow(void *arg0) {
-    f32 f = TimedValue_GetElapsed(SeasonAnimatedPicture_GetTimer(arg0));
+    f32 f = TimedValue_GetElapsed((void *)SeasonAnimatedPicture_GetTimer(arg0));
     if (lbl_1_rodata_3BFA4[0] <= f) {
         s32 r = __cvt_fp2unsigned(lbl_1_bss_1EBF0);
         SeasonAnimatedPicture_GetFader(arg0)->vf0C(r, (*(f32 *)lbl_1_rodata_3BFA8));
@@ -923,7 +923,7 @@ extern "C" int StandingsCalc_FindTeamWithMostWins(V5945E4 *arg0, u8 *arg1, s32 a
         return 0x2c;
     }
     for (i = 0; i < arg2; i++) {
-        int v = arg0->vf14(StandingsRow_GetTeam(arg1));
+        int v = arg0->vf14((void *)StandingsRow_GetTeam(arg1));
         if (v > best) {
             best = v;
             ret = (int)StandingsRow_GetTeam(arg1);
@@ -948,13 +948,13 @@ extern "C" int StandingsCalc_CalcMagicNumber(V5945E4 *arg0, u8 *arg1, s32 arg2) 
     p = arg1 + 4;
     best = 0;
     for (i = 1; i < arg2; i++) {
-        int v = arg0->vf14(StandingsRow_GetTeam(p));
+        int v = arg0->vf14((void *)StandingsRow_GetTeam(p));
         if (v > best) {
             best = v;
         }
         p += 4;
     }
-    d = best - TeamRecord_GetWins(StandingsRow_GetTeam(arg1)) + 1;
+    d = best - TeamRecord_GetWins((void *)StandingsRow_GetTeam(arg1)) + 1;
     if (d <= 0) {
         return 0;
     }

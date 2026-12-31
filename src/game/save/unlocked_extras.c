@@ -709,7 +709,8 @@ void ShopGroup_GetItemRange(s32 *a, s32 *b, s32 sel) {
 
 void fn_1_6D5410(void) {}
 
-void Save_UnpackUnlockedExtras(int arg0) { UnlockedExtras_Unpack(Save_GetUnlockedExtras(), arg0); }
+void Save_UnpackUnlockedExtras(void *arg0_) {
+    int arg0 = (int)arg0_; UnlockedExtras_Unpack(Save_GetUnlockedExtras(), arg0); }
 
 extern void UnlockedExtras_Unpack(void *, int);
 u8 *Save_GetUnlockedExtras(void) {

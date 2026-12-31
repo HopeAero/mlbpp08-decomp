@@ -22,7 +22,6 @@
 #include "game/season/season_dates.h"
 #include "game/season/season_match_bonus.h"
 #include "game/season/season_messages.h"
-#include "game/season/season_mode_data.h"
 #include "game/season/season_scenes.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/team_score_list.h"
@@ -34,10 +33,22 @@
 #include "game/ui/number_text.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/season_practice.h"
+#include "game/season/ui/stats_row_list.h"
+#include "game/ui/page_scroll_list.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+void DayWork_ResetAdvanceChoices(void);
+void RenewalPlayerList_AppendRow(u8 *, void *);
+void *SeasonModeData_Create(void *);
+void *SeasonRosterWork_New(void *);
+#ifdef __cplusplus
+}
+#endif
 #pragma cplusplus on
 struct V63F218 { virtual void vf08(s32, s32); };
 #pragma cplusplus reset
-extern void Season_SaveTeamLevel(s32);
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -201,8 +212,8 @@ extern void ModeData_CopyToGame(void *);
 extern void SeasonModeData_CopySourcePlayerRecords(void *);
 extern s32 Player_GetSourceId(u16);
 extern void Season_ListTeamsAndFree(void *, void *);
-extern s32 ModeData_GetPlayerIndex(void *, u16);
-extern s32 ModeData_GetSourceIndex(void *, u16);
+extern s32 ModeData_GetPlayerIndex(void *, void *);
+extern s32 ModeData_GetSourceIndex(void *, void *);
 extern u8 *ModeData_GetFileCareerStats(void);
 extern void SeasonModeData_CopyDefaultTables(void *);
 extern void SeasonModeData_CopyClubDefaults(void *);
@@ -270,7 +281,6 @@ static inline u8 *fn_1_slotGet(u8 slot, s32 a, s32 b) { u8 s = slot; return Stan
 static inline void fn_1_62B924_u8(u8 k, s32 a) { Standings_GetLeagueRow((void *)k, a); }
 extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
-s32 ScrollListBase_GetIndex(void *);
 #pragma cplusplus on
 class VCls58 {
 public:
@@ -2059,7 +2069,6 @@ extern "C" s32 Rect_GetHeight(void *);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" void StatsListAttachment_Add(void *, s32 *);
 extern "C" void *TabbedRowList_SetDisplay(void *, void *);
-extern "C" void TabbedRowList_BuildRows(void *, s32);
 extern "C" void *TabbedRowList_GetPanel(void *);
 extern "C" void *TabbedRowList_GetRow(void *, s32);
 extern "C" void *SeasonRosterNameRow_New(void *, s32);
@@ -2133,7 +2142,7 @@ extern "C" void RenewalPlayerList_Build(u8 *self, s32 mode) {
     obj.x258 = Width63E528(cornerTexts.a[0], cornerTexts.a[1]);
     Math_CopyVec4_F118(&obj.x260, &v);
     TabbedRowList_SetDisplay(self, &obj);
-    TabbedRowList_BuildRows(self, mode);
+    TabbedRowList_BuildRows(self, (void *)mode);
     s->ec8 = ((void *(*)(void *))Window_New)(TabbedRowList_GetPanel(self));
     Pane_SetRoot(s->ec8, 0);
     Window_AddPictureArray(s->ec8, 0x8e1, headTexts.a, 5, 0, 0);
@@ -2224,7 +2233,7 @@ void RenewalPlayerList_ClearRows(u8 *arg0) {
 /* Finds the player highlighted in the renewal list. */
 u16 RenewalPlayerList_GetSelectedPlayer(u8 *arg0) {
     if (*(s32 *)(arg0 + 0xE14) != 0) {
-        return **(u16 **)(arg0 + ScrollListBase_GetIndex(arg0) * 4 + 0xE18);
+        return **(u16 **)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 4 + 0xE18);
     }
     return 0;
 }
@@ -2325,7 +2334,7 @@ Unk8003E330* SeasonCalendar_Create(Unk8003E330* arg0) {
     Calendar_Create(arg0); arg0->unk0 = ((u8 *)lbl_1_data_156A48); return arg0;
 }
 
-extern void Calendar_Destroy(void *, int);
+extern s32 Calendar_Destroy(void *, s32);
 /* Cleans up the Season calendar. */
 s32 SeasonCalendar_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -2437,12 +2446,12 @@ s32 DayWork_FinishWeek(void) {
 }
 
 extern s32 Season_ProcessMonthEnd(void);
-extern void SeasonTrophies_AddMonthlyAwards(s32);
-extern void SeasonMessages_QueueMonthlyAwards(s32);
+extern void SeasonTrophies_AddMonthlyAwards(void *);
+extern void SeasonMessages_QueueMonthlyAwards(void *);
 extern void SeasonTrophies_AddYearAwards(void);
 extern void Finance_AddStandingsIncome(void);
 extern s32 Finance_CalcPayroll(void);
-extern void Finance_SetYearPayroll(s32, s32);
+extern void Finance_SetYearPayroll(void *, s32);
 extern void Finance_PayLuxuryTax(void);
 #pragma opt_propagation off
 #pragma cplusplus on
@@ -2462,11 +2471,11 @@ extern "C" s32 DayWork_FinishMonth(void)
   {
     n = 4;
     n = month - n;
-    Season_SaveTeamLevel(n + 1);
+    Season_SaveTeamLevel((void *)(n + 1));
     if (month < 10)
     {
-      SeasonTrophies_AddMonthlyAwards(n);
-      SeasonMessages_QueueMonthlyAwards(month - 4);
+      SeasonTrophies_AddMonthlyAwards((void *)n);
+      SeasonMessages_QueueMonthlyAwards((void *)(month - 4));
     }
   }
   switch (month)
@@ -2485,7 +2494,7 @@ extern "C" s32 DayWork_FinishMonth(void)
       ((V63F218 *) SeasonMessage_GetQueue())->vf08(0x2C, 0);
       Finance_AddStandingsIncome();
       n = Finance_CalcPayroll();
-      Finance_SetYearPayroll(Season_GetYearIndex(), n);
+      Finance_SetYearPayroll((void *)Season_GetYearIndex(), n);
       break;
 
     case 1:
@@ -2710,9 +2719,9 @@ void SeasonModeData_CopySourcePlayerRecords(void *arg0) {
             if (fn_1_63C580(PlayerTable_GetById((u16)id)) != 0) {
                 pid = ((u16 (*)(u16))Player_GetSourceId)((u16)id);
                 if (pid != 0) {
-                    id = ModeData_GetPlayerIndex(arg0, (u16)id) * 0x84;
+                    id = ModeData_GetPlayerIndex(arg0, (void *)((u16)id)) * 0x84;
                     id = (u32)(fn_1_63F638(arg0) + 0xE0000 + id);
-                    memcpy((u8 *)id + 0x32DC, ModeData_GetFileCareerStats() + (ModeData_GetSourceIndex(arg0, pid) << 6), 0x40);
+                    memcpy((u8 *)id + 0x32DC, ModeData_GetFileCareerStats() + (ModeData_GetSourceIndex(arg0, (void *)pid) << 6), 0x40);
                 }
             }
         }
@@ -2784,12 +2793,6 @@ extern "C" void RenewalPlayerList_SetRenewalChoice(VCls58 *, int, u8);
 
 extern void *DayWork_ClosePeriods(void *, s32);
 extern void DayWork_ProcessDay(void *);
-extern void ScrollListBase_ClearCustomSteps(void *);
-extern void ScrollListBase_Init(u8 *, void *, s32);
-extern void ScrollListBase_InitClip(u8 *, s32);
-extern u8 ScrollListBase_IsActive(void *);
-extern void ScrollListBase_SetPosition(void *, void *);
-extern void ScrollListBase_SetVisible(void *, void *);
 extern s32 ScrollList_IsCursorActive(const void *);
 extern s32 ScrollList_IsFocusedObject(void *, void *);
 extern s32 ScrollList_IsSliding(void *);

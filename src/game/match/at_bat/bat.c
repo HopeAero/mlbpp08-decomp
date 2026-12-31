@@ -33,6 +33,7 @@
 #include "game/sound/commentary.h"
 #include "game/ui/points_screen.h"
 #include "game/arrange/uniform_editor.h"
+#include "game/success/success_ability_learn.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -129,7 +130,6 @@ extern void *PadManager_GetMergedPad(void *, s32);
 
 extern u8 fn_1_17C268(void);
 extern s32 Match_GetBattingPlayer(void);
-extern s8 Player_GetHeavyBallTrait(s32);
 extern s32 Match_GetFieldingLead(void);
 s32 Match_IsHomeRunMode(void);
 extern s32 Match_IsBattingDrill(void);
@@ -166,7 +166,6 @@ extern void Vec_AddSelf(void *, void *);
 extern f32 Vec_GetLength(void *);
 extern void *(*gBatterStates[])(void);
 extern s8 Player_GetBuntTrait(void *);
-extern s8 Player_GetSafePitchTrait(s32);
 extern f32 Pitch_GetHitSpeedBonus(u8, u8);
 extern void Bat_SetCursorColor(void *, s32);
 extern f32 Rand_AroundZero(f32);
@@ -2212,11 +2211,11 @@ s32 Bat_ResolveSwing(void) {
     if (gameState->swingHelp == 1) power -= 2.0f;
     else if (gameState->swingHelp == 2) power -= 1.0f + (s8)gameState->swingHelpLevel;
     power += Rand_Range(20);
-    if (Player_GetHeavyBallTrait((s32)gameState->pitcher) > 0) power -= 10.0f;
-    else if (Player_GetHeavyBallTrait((s32)gameState->pitcher) < 0 && !(playState->pitchFlags & 0x20)) power += 10.0f;
+    if (Player_GetHeavyBallTrait((void *)gameState->pitcher) > 0) power -= 10.0f;
+    else if (Player_GetHeavyBallTrait((void *)gameState->pitcher) < 0 && !(playState->pitchFlags & 0x20)) power += 10.0f;
     else if (Player_GetMainPosition(gameState->pitcher) != 1) power += 10.0f;
     else if (Trait_IsBattlerActive()) power -= 3.0f;
-    if (Player_GetSafePitchTrait((s32)gameState->pitcher) < 0) power += 5.0f;
+    if (Player_GetSafePitchTrait((void *)gameState->pitcher) < 0) power += 5.0f;
     if (playState->x37731) power += 15.0f;
     if (Trait_IsHotZone((u8)zone, 1)) power += 5.0f;
     else if (Trait_IsHotZone((u8)zone, 0)) power += -5.0f;
@@ -2764,7 +2763,7 @@ s32 Bat_RollBreak(f32 where) {
     u32 bat = (u8)Player_GetBatType(batter);
     f32 chance = 0.001f;
     chance += 2e-6f * (playState->speed - 80.0f) * (playState->speed - 80.0f);
-    chance += 0.005f * Player_GetHeavyBallTrait((s32)pitcher);
+    chance += 0.005f * Player_GetHeavyBallTrait((void *)pitcher);
     chance += -0.0005f * Player_GetContact(batter);
     if (Match_GetFieldingLead() < -4) {
         chance += 0.005f;

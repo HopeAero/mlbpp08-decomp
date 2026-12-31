@@ -33,6 +33,7 @@ s32 LineupPick_GetColumn(void *);
 s32 LineupPick_GetIndex(void *);
 void FielderMenu_RefreshCards(void *);
 s32 LineupPick_IsActive(u8 *);
+void *MatchOptionsMenu_GetWidgetDesc(void *, s32);
 
 #ifdef __cplusplus
 }

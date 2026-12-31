@@ -218,7 +218,8 @@ void SeasonFeats_ClearPitcherLeaderRow(s32 arg0, s32 arg1) {
     memset(((u8 (*)[0x7C])(gSeasonFeats + (arg0 == 2 ? 0 : arg0) * 0x158C + 0x174))[arg1], 0, 0x7C);
 }
 
-void SeasonFeats_SetBattingFeat(s32 arg0, s32 arg1, s32 arg2, S58837C *__restrict arg3) {
+void SeasonFeats_SetBattingFeat(void *arg0_, s32 arg1, s32 arg2, S58837C *__restrict arg3) {
+    s32 arg0 = (s32)arg0_;
     S58837C *p = &((T58837C *)gSeasonFeats)[arg0 == 2 ? 0 : arg0].rows[arg1].r[arg2];
     p->a[0] = arg3->a[0];
     p->a[1] = arg3->a[1];
@@ -246,15 +247,18 @@ u8 *SeasonFeats_GetBattingFeatRow(s32 arg0, s32 arg1) {
     return gSeasonFeats + (arg0 == 2 ? 0 : arg0) * 0x158C + 0x26C + arg1 * 0x88;
 }
 
-u8 *SeasonFeats_GetBattingFeat(s32 arg0, s32 arg1, s32 arg2) {
+u8 *SeasonFeats_GetBattingFeat(void *arg0_, s32 arg1, s32 arg2) {
+    s32 arg0 = (s32)arg0_;
     return gSeasonFeats + (arg0 == 2 ? 0 : arg0) * 0x158C + 0x26C + arg1 * 0x88 + arg2 * 0x2C;
 }
 
-void SeasonFeats_SetBattingFeatCount(s32 arg0, s32 arg1, u8 arg2) {
+void SeasonFeats_SetBattingFeatCount(void *arg0_, s32 arg1, s32 arg2) {
+    s32 arg0 = (s32)arg0_;
     (gSeasonFeats + (arg0 == 2 ? 0 : arg0) * 0x158C + arg1 * 0x88)[0x2F0] = arg2;
 }
 
-void SeasonFeats_AddBattingFeatCount(s32 arg0, s32 arg1) {
+void SeasonFeats_AddBattingFeatCount(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     R58837C *p = &((T58837C *)gSeasonFeats)[arg0 == 2 ? 0 : arg0].rows[arg1];
     u8 v = p->n;
     p->n = v < 0xFF ? v + 1 : 0xFF;
@@ -264,11 +268,13 @@ u8 SeasonFeats_GetBattingFeatCount(s32 arg0, s32 arg1) {
     return (gSeasonFeats + (arg0 == 2 ? 0 : arg0) * 0x158C + arg1 * 0x88)[0x2F0];
 }
 
-void *SeasonFeats_ClearBattingFeatRow(s32 arg0, s32 arg1) {
+void *SeasonFeats_ClearBattingFeatRow(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     return memset(gSeasonFeats + (arg0 == 2 ? 0 : arg0) * 0x158C + 0x26C + arg1 * 0x88, 0, 0x88);
 }
 
-void SeasonFeats_SetPitchingFeat(s32 arg0, s32 arg1, s32 arg2, S58837C *__restrict arg3) {
+void SeasonFeats_SetPitchingFeat(void *arg0_, s32 arg1, s32 arg2, S58837C *__restrict arg3) {
+    s32 arg0 = (s32)arg0_;
     S58837C *p = &((T5885C8 *)gSeasonFeats)[arg0 == 2 ? 0 : arg0].rows[arg1].r[arg2];
     p->a[0] = arg3->a[0];
     p->a[1] = arg3->a[1];
@@ -296,15 +302,18 @@ u8 *SeasonFeats_GetPitchingFeatRow(s32 arg0, s32 arg1) {
     return gSeasonFeats + (arg0 == 2 ? 0 : arg0) * 0x158C + 0xE1C + arg1 * 0x88;
 }
 
-u8 *SeasonFeats_GetPitchingFeat(s32 arg0, s32 arg1, s32 arg2) {
+u8 *SeasonFeats_GetPitchingFeat(void *arg0_, s32 arg1, s32 arg2) {
+    s32 arg0 = (s32)arg0_;
     return gSeasonFeats + (arg0 == 2 ? 0 : arg0) * 0x158C + 0xE1C + arg1 * 0x88 + arg2 * 0x2C;
 }
 
-void SeasonFeats_SetPitchingFeatCount(s32 arg0, s32 arg1, u8 arg2) {
+void SeasonFeats_SetPitchingFeatCount(void *arg0_, s32 arg1, s32 arg2) {
+    s32 arg0 = (s32)arg0_;
     (gSeasonFeats + (arg0 == 2 ? 0 : arg0) * 0x158C + arg1 * 0x88)[0xEA0] = arg2;
 }
 
-void SeasonFeats_AddPitchingFeatCount(s32 arg0, s32 arg1) {
+void SeasonFeats_AddPitchingFeatCount(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     s32 a = arg0 == 2 ? 0 : arg0;
     u8 *p = gSeasonFeats + a * 0x158C;
     u8 v = p[arg1 * 0x88 + 0xEA0];
@@ -315,7 +324,8 @@ u8 SeasonFeats_GetPitchingFeatCount(s32 arg0, s32 arg1) {
     return (gSeasonFeats + (arg0 == 2 ? 0 : arg0) * 0x158C + arg1 * 0x88)[0xEA0];
 }
 
-void SeasonFeats_ClearPitchingFeatRow(s32 arg0, s32 arg1) {
+void SeasonFeats_ClearPitchingFeatRow(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     s32 idx = arg0 & ~-(arg0 == 2);
     u8 *p = gSeasonFeats + idx * 0x158C;
     memset(p + 0xE1C + arg1 * 0x88, 0, 0x88);
@@ -398,8 +408,8 @@ void PlayerSearch_ClearFilters(u8 *self) {
     void fn_1_2E53C(void *, s32, u8);
     void AbilityFilter_SetValue(void *, s32, u8);
     void fn_1_2E4B0(void *arg0, s32 arg1, u8 arg2);
-    void LongNameFilter_SetFrom(void *arg0, s32 arg1, u8 arg2);
-    void ShortNameFilter_SetFrom(void *arg0, s32 arg1, u8 arg2);
+    void LongNameFilter_SetFrom(void *, void *, u8);
+    void ShortNameFilter_SetFrom(void *, void *, u8);
     void PositionFilter_SetValue(void *arg0, s32 arg1, u8 arg2);
     void RangeFilter_SetPair(void *arg0, s32 arg1, s32 arg2, u8 arg3);
     u8 *a[6];
@@ -505,18 +515,21 @@ void PlayerSearch_SetYearsWithTeamRange(u8 *arg0, s32 arg1, s32 arg2) {
     RangeFilter_SetPair(arg0 + 0x1584, arg1, arg2, 1);
 }
 
-extern void ShortNameFilter_SetFrom(void *arg0, s32 arg1, u8 arg2);
-extern void LongNameFilter_SetFrom(void *arg0, s32 arg1, u8 arg2);
-void PlayerSearch_SetSavedNameFilter(u8 *arg0, s32 arg1) {
-    ShortNameFilter_SetFrom(arg0 + 0x159C, arg1, 1);
+extern void ShortNameFilter_SetFrom(void *, void *, u8);
+extern void LongNameFilter_SetFrom(void *, void *, u8);
+void PlayerSearch_SetSavedNameFilter(u8 *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
+    ShortNameFilter_SetFrom(arg0 + 0x159C, (void *)arg1, 1);
 }
 
-void PlayerSearch_SetLastNameFilter(u8 *arg0, s32 arg1) {
-    LongNameFilter_SetFrom(arg0 + 0x15B2, arg1, 1);
+void PlayerSearch_SetLastNameFilter(u8 *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
+    LongNameFilter_SetFrom(arg0 + 0x15B2, (void *)arg1, 1);
 }
 
-void PlayerSearch_SetFirstNameFilter(u8 *arg0, s32 arg1) {
-    LongNameFilter_SetFrom(arg0 + 0x15D0, arg1, 1);
+void PlayerSearch_SetFirstNameFilter(u8 *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
+    LongNameFilter_SetFrom(arg0 + 0x15D0, (void *)arg1, 1);
 }
 
 void PlayerSearch_SetTrajectoryRange(u8 *arg0, s32 arg1, s32 arg2) {
@@ -1227,11 +1240,10 @@ void NumberMap_EraseAt(u8 *arg0, int *arg1)
     NumberTree_Erase(arg0 + 4, NumberMapIter_GetNode(arg1));
 }
 
-extern D8008_Node *NumberTree_Find(void *, int);
 D8008_Node *NumberTree_GetPrevNode(D8008_Node *node);
 void NumberTree_Erase(void *arg0, int arg1) {
     D8008_Tree *tree = arg0;
-    D8008_Node *node = NumberTree_Find(arg0, arg1);
+    D8008_Node *node = (D8008_Node *)NumberTree_Find(arg0, (void *)arg1);
     D8008_Node *succ;
     D8008_Node *parent;
     if (node == 0) {

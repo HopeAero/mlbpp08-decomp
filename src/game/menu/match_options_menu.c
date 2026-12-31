@@ -24,6 +24,10 @@
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
 #include "engine/2d/picture_group.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "game/edit/look_preview.h"
+#include "game/edit/looks_editor.h"
 void MatchOptions_CopyBlock();
 #pragma cplusplus on
 struct VEAD8C {
@@ -61,13 +65,11 @@ struct VEA834Obj {
 };
 extern "C" void MatchOptionsPane_Release(void *);
 #pragma cplusplus reset
-extern void *OptionList_Find(void *, void *);
 extern int MatchOptionsMenu_GetItemValue(void *, int);
 
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
-extern void *Picture_Create(void *);
 #pragma cplusplus on
 struct fn_1_EB824_Sub {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
@@ -97,8 +99,6 @@ struct E78E4_Obj {
 #pragma cplusplus reset
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_169AC[];
-extern void Screen_SetState(void *, int);
-
 
 #pragma scheduling off
 
@@ -180,8 +180,6 @@ class DA1B4_Cls { public: virtual void vf08(); virtual void vf0C(); virtual void
 
 #pragma use_lmw_stmw reset
 
-extern s32 Engine_GetPad(void);
-
 #pragma opt_dead_assignments off
 
 #pragma opt_dead_assignments reset
@@ -221,7 +219,6 @@ extern void __destroy_arr(void *, void *, int, int);
 #pragma opt_propagation reset
 
 #pragma cplusplus on
-extern "C" void *Picture_Destroy(void *, s32);
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -313,11 +310,6 @@ extern void Pane_Draw(void *);
 
 #pragma optimize_for_size reset
 
-#pragma cplusplus on
-extern "C" void fn_1_16070(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -336,7 +328,6 @@ extern "C" void fn_1_16070(void *, s32);
 
 #pragma cplusplus on
 extern "C" {
-void *Screen_GetLayer(void *, s32);
 }
 #pragma dont_inline on
 
@@ -364,8 +355,6 @@ void *Screen_GetLayer(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void Picture_SetData(void *, void *);
 
 #pragma dont_inline on
 
@@ -580,7 +569,6 @@ void *MatchOptionsMenu_Create(void *arg0) {
 /* Destroys one side's option list panel on the match options screen. */
 void *MatchOptionsPane_Destroy(void *arg0, s32 arg1) {
     extern void OptionList_Destroy(void *, s32);
-    extern void *Picture_Destroy(void *, s32);
     if (arg0 != 0) {
         OptionList_Destroy((u8 *)arg0 + 0x380, -1);
         Slide_Destroy((u8 *)arg0 + 0x300, -1);
@@ -624,7 +612,7 @@ extern "C" void MatchOptionsMenu_Init(E78E4_Obj *arg0) {
 
 extern "C" s32 Match_GetGameMode(void);
 extern "C" s32 Match_GetControlMode(void);
-extern "C" u8 *Match_GetPracticeSettings(void);
+extern "C" s8 *Match_GetPracticeSettings(void);
 /* Chooses which option layout to show based on game mode and control mode. */
 extern "C" void MatchOptionsMenu_ChooseLayoutMode(u8 *arg0) {
     u8 *p;
@@ -652,7 +640,7 @@ extern "C" void MatchOptionsMenu_ChooseLayoutMode(u8 *arg0) {
             *(s32 *)(arg0 + 0x3098) = 3;
         }
     } else if (Match_GetGameMode() == 3) {
-        p = Match_GetPracticeSettings();
+        p = (u8 *)Match_GetPracticeSettings();
         if (*(u16 *)(p + 6) == 0 && (*(s8 *)(p + 8) == 9 || *(s8 *)(p + 8) == 1)) {
             *(s32 *)(arg0 + 0x3098) = 5;
             return;
@@ -709,8 +697,6 @@ void MatchOptionsMenu_LoadFiles(void *arg0) {
 #pragma dont_inline reset
 s32 Match_GetGameMode(void);
 void Screen_StartBuild(void);
-void MenuScreen_Refresh(void *);
-void fn_1_17308(void *);
 void *MatchOptionsMenu_GetSidePane(void *, s32);
 void Fade_CoverWith(s32, s32, s32, s32);
 #pragma cplusplus on
@@ -767,7 +753,6 @@ class E7D44_Cls { public:
     virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
     virtual void vfD8(); virtual void vfDC(); virtual void vfE0(); virtual void vfE4(s32);
 };
-extern "C" void MenuScreen_Refresh(void *);
 #pragma cplusplus reset
 /* Begins building the match options screen and hides the loading icon. */
 void MatchOptionsMenu_StartBuild(void) {
@@ -883,7 +868,6 @@ extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void *Engine_GetSound(void);
 extern "C" s32 OptionWidget_GetId(void *);
 extern "C" s32 OptionList_GetCurrent(void *);
 extern "C" s32 MatchOptionsMenu_CheckFinished(E81C4_Cls *);
@@ -1607,7 +1591,6 @@ extern "C" void MatchOptionsMenu_TestRumble(void *arg0, s32 arg1) {
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-extern void *Screen_GetLayer(void *, s32);
 extern void MatchOptionsMenu_BuildSidePanes(void *);
 extern void MatchOptionsMenu_BuildItems(void *);
 #pragma cplusplus on
@@ -1718,7 +1701,7 @@ extern "C" void MatchOptionsMenu_BuildParts(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
     Layout_LoadPoint(v, 0xA9, 0x40000080);
-    M2C_FIELD(arg0, void **, 0x2938) = Screen_CreatePanel(Screen_GetLayer(arg0, 1), 0);
+    M2C_FIELD(arg0, void **, 0x2938) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 1), 0);
     Pane_SetRoot(M2C_FIELD(arg0, void **, 0x2938), 0);
     ((fn_1_E94B0_Obj *)M2C_FIELD(arg0, void **, 0x2938))->vf3C(500.0f, 410.0f);
     Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x2938), v[0], v[1]);
@@ -1747,16 +1730,11 @@ public:
 extern "C" {
 extern void Math_ClearVec4(f32 *);
 extern void *MatchOptionsMenu_GetHelpPicture(s32);
-extern void Picture_Load(void *, int, void *);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern void *fn_1_10D1C(void *);
 extern s32 Match_GetGameMode(void);
 extern s32 Match_GetControlMode(void);
 extern u8 *Match_GetSide(s32);
 extern void *TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
-extern s32 ControlTag_PickOwner(s32, s32, s32);
-extern s32 ControlTag_GetPicture(s32, s32);
-extern s32 Screen_AddLoadedPictureAt(s32, s32, s32, f32, f32);
 extern void *StretchFrame_New(void *, s32);
 extern void Pane_SetRect(void *, void *);
 extern void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
@@ -1814,19 +1792,19 @@ extern "C" void MatchOptionsMenu_BuildSidePanes(void *self_) {
         s = &((SelfE95B0 *)self)->side[i];
         row = ids[i];
         if (i == 0) {
-            p = Screen_GetLayer(self, 10);
+            p = (void *)Screen_GetLayer(self, 10);
         } else {
-            p = Screen_GetLayer(self, 9);
+            p = (void *)Screen_GetLayer(self, 9);
         }
         Layout_LoadPoint(v70.v, 0xA9, row[0]);
-        s->back = Screen_CreatePanel(Screen_GetLayer(self, 8), 1);
+        s->back = Screen_CreatePanel((void *)Screen_GetLayer(self, 8), 1);
         Pane_SetRoot(s->back, 0);
         ((VE95B0 *)s->back)->v3C(243.0f, 264.0f);
         Pane_SetPosXY(s->back, v70.v[0], v70.v[1]);
         Layout_LoadPoint(v70.v, 0xA9, row[2]);
         Screen_AttachNode(s->title, (void *)p);
         Pane_SetRoot(s->title, 0);
-        Picture_Load(s->title, 0xA9, MatchOptionsMenu_GetHelpPicture(0));
+        Picture_Load(s->title, 0xA9, (s32)MatchOptionsMenu_GetHelpPicture(0));
         Pane_SetPosXY(s->title, v70.v[0], v70.v[1]);
         ((VE95B0 *)s->title)->v10(0);
         Math_ClearVec4(v60.v);
@@ -1839,7 +1817,7 @@ extern "C" void MatchOptionsMenu_BuildSidePanes(void *self_) {
         if (Match_GetGameMode() != 3) {
             Layout_LoadPoint(v70.v, 0xA9, row[1]);
             n = *Match_GetSide(i);
-            s->team = TeamCell_CreateForMatch(Screen_GetLayer(self, 13), n, i, 2, v70.v[0], v70.v[1]);
+            s->team = TeamCell_CreateForMatch((void *)Screen_GetLayer(self, 13), n, i, 2, v70.v[0], v70.v[1]);
         }
         if (Match_GetGameMode() == 3) {
             Layout_LoadPoint(v70.v, 0xA9, row[7]);
@@ -1850,9 +1828,9 @@ extern "C" void MatchOptionsMenu_BuildSidePanes(void *self_) {
         }
         {
             n = Match_GetControlMode();
-            Screen_AddLoadedPictureAt((s32)self, ControlTag_GetPicture(ControlTag_PickOwner(Match_GetGameMode(), n, i), 0), 0xD, v70.v[0], v70.v[1]);
+            Screen_AddLoadedPictureAt((void *)self, (void *)((s32)ControlTag_GetPicture(ControlTag_PickOwner(Match_GetGameMode(), n, i), 0)), 0xD, v70.v[0], v70.v[1]);
         }
-        s->cursor = StretchFrame_New(Screen_GetLayer(self, 13), 0);
+        s->cursor = StretchFrame_New((void *)Screen_GetLayer(self, 13), 0);
         Pane_SetRoot(s->cursor, 0);
         ((VE95B0 *)s->cursor)->v10(0);
         Screen_AttachNode(s->clip, (void *)p);
@@ -1897,7 +1875,6 @@ typedef struct { s32 a, b, c; } TE9B1C;
 extern "C" {
 void *Picture_AddFromImage(void *, void *, s16 *);
 void *fn_1_CC724(void *);
-void *MatchOptionsMenu_GetWidgetDesc(void *, s32);
 }
 class ObE9B1C { public:
  virtual void m0();
@@ -2328,7 +2305,6 @@ struct SEA614 {
     void *tex0;
     void *tex1;
 };
-extern "C" void Picture_SetData(void *, void *);
 #pragma dont_inline on
 /* Enables or dims option rows depending on whether the Custom preset is selected. */
 extern "C" void MatchOptionsMenu_UpdateRowLocks(SEA614 *self, s32 side) {
@@ -2373,7 +2349,6 @@ extern "C" void MatchOptionsMenu_UpdateRowLocks(SEA614 *self, s32 side) {
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" long Engine_GetPad(void);
 extern "C" int PadManager_IsMotorEnabled(long);
 extern "C" s32 Input_GetControllerType(s32);
 extern "C" void *MatchOptionsMenu_GetSidePane(void *, s32);
@@ -2399,7 +2374,7 @@ extern "C" void MatchOptionsMenu_UpdateRumbleLock(void *arg0, int arg1) {
     if (Input_GetControllerType(arg1) == 2) {
         ((VEA834Btn **)((u8 *)arg0 + 0x309C))[idx]->vf10(1);
         obj->vf80(0);
-    } else if (state == 0 && PadManager_IsMotorEnabled(Engine_GetPad()) != 0) {
+    } else if (state == 0 && PadManager_IsMotorEnabled((long)Engine_GetPad()) != 0) {
         ((VEA834Btn **)((u8 *)arg0 + 0x309C))[idx]->vf10(0);
         obj->vf80(1);
     } else {
@@ -2756,7 +2731,6 @@ void MatchOptionsMenu_ApplySettings(void *arg0) {
 #pragma pop
 
 #pragma pop
-extern void *Picture_Create(void *);
 /* Initializes one side's option panel structure. */
 void *MatchOptionsPane_Create(void *arg0) {
     Picture_Create((u8 *)arg0 + 0x20);
@@ -2812,15 +2786,13 @@ extern "C" void MatchOptionsPane_Release(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Picture_SetAutoPos(void *, int);
-extern void Picture_Load(void *, int, void *);
 #pragma cplusplus on
 #pragma dont_inline on
 /* Displays the selected option's help graphic in a side's help box. */
 extern "C" void MatchOptionsPane_SetHelpPicture(char *arg0, int arg1) {
     ((fn_1_EB824_Sub *)(arg0 + 0x20))->vf10(1);
     Picture_SetAutoPos(arg0 + 0x20, 0);
-    Picture_Load(arg0 + 0x20, 0xA9, MatchOptionsMenu_GetHelpPicture(arg1));
+    Picture_Load(arg0 + 0x20, 0xA9, (s32)MatchOptionsMenu_GetHelpPicture(arg1));
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -2947,16 +2919,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_UpdateExtraState(void);

@@ -17,6 +17,7 @@
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/life/life_club_offers_panel.h"
 #include "game/season/season_dates.h"
+#include "game/life/life_choice_list.h"
 
 #pragma cplusplus on
 extern "C" inline void *LifeStatsGrid_InitSetup(void *);
@@ -288,7 +289,7 @@ struct Vec4D0774 {
 } __attribute__((aligned(16)));
 
 extern "C" void ColumnWidthList_GetAt(void *, s32);
-extern "C" void Life_GetSeasonStat(void *, void *);
+extern "C" void Life_GetSeasonStat(s32, void *);
 extern "C" void LifeStats_GetTotalUpTo(void *, void *);
 extern "C" void Life_GetMinorsStat(void *);
 extern "C" s32 LifeStats_GetScoringRunnersStat(s32, s32);
@@ -922,7 +923,6 @@ void Life_FillCareerLine(void *arg0, void *arg1) {
 }
 #pragma use_lmw_stmw reset
 
-extern void fn_1_49307C(void *, int);
 s32 fn_1_4D5EE4(s32 arg0, int arg1) {
     if (arg0 != 0) {
         fn_1_49307C((void *)arg0, 0);
@@ -932,7 +932,8 @@ s32 fn_1_4D5EE4(s32 arg0, int arg1) {
 }
 
 /* Gives one of the MLB Life player's numbers for a given season. */
-void Life_GetSeasonStat(void *arg0, void *arg1) {
+void Life_GetSeasonStat(s32 arg0_, void *arg1) {
+    void *arg0 = (void *)arg0_;
     LifeStats_GetReaders(arg0).f0(arg1);
 }
 

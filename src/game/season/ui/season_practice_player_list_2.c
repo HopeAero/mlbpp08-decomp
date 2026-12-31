@@ -13,6 +13,8 @@
 #include "game/stadium/ballpark.h"
 #include "engine/math/vec.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/menu/card_album_menu.h"
+#include "game/ui/page_scroll_list.h"
 extern void Pane_SetPos(void *, void *);
 extern void Vec_Subtract(void *, void *, void *);
 extern void Vec_ScaleSelf(f32 *, f32);
@@ -20,20 +22,12 @@ extern s32 lbl_1_data_161C70;
 extern void *lbl_1_data_161BF8[];
 extern void *SeasonPracticeView_GetCamera(void *);
 extern void Camera_SetEye(void *, void *);
-extern void Camera_SetTarget(void *, void *);
+extern void Camera_SetTarget(void *, f32 *);
 extern void Camera_SetFov(void *, f32);
-extern void CameraDirector_UseCamera(void *, void *);
 extern void *ScrollList_Create(void *);
-extern void *CardEntryList_Create(void *);
 extern void *gStadium;
 extern const f32 lbl_1_rodata_443A0[];
 
-extern void ScrollListBase_ClearCustomSteps(void *);
-extern void ScrollListBase_Init(u8 *, void *, s32);
-extern void ScrollListBase_InitClip(u8 *, s32);
-extern u8 ScrollListBase_IsActive(void *);
-extern void ScrollListBase_SetPosition(void *, void *);
-extern void ScrollListBase_SetVisible(void *, void *);
 extern s32 ScrollList_GetMovedFlag(void *);
 extern s32 ScrollList_IsCursorActive(const void *);
 extern s32 ScrollList_IsFocusedObject(void *, void *);
@@ -332,7 +326,7 @@ void SeasonPracticeCamera_UseView(u8 *arg0, void *arg1) {
     void *p = SeasonPracticeView_GetCamera(arg1);
     if (p != 0) {
         Camera_SetEye(*(void **)(arg0 + 4), p);
-        Camera_SetTarget(*(void **)(arg0 + 4), (u8 *)p + 0x10);
+        Camera_SetTarget(*(void **)(arg0 + 4), (f32 *)((u8 *)p + 0x10));
         Camera_SetFov(*(void **)(arg0 + 4), *(f32 *)((u8 *)p + 0x20));
         CameraDirector_UseCamera(Stadium_Get(), *(void **)(arg0 + 4));
     }
@@ -345,9 +339,7 @@ void *SeasonPracticeScrollList_Create(void *arg0) {
     return arg0;
 }
 
-extern void *CardEntryList_Destroy(void *, s32);
 extern void *ScrollList_Destroy(void *, s32);
-extern void CardEntryList_Add(void *, void *);
 void *SeasonPracticeScrollList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         CardEntryList_Destroy((u8 *)arg0 + 0x8B0, -1);
@@ -362,7 +354,6 @@ void *SeasonPracticeScrollList_Destroy(void *arg0, s32 arg1) {
 extern void ScrollList_Build(void *);
 extern void ScrollList_Update(void *);
 extern void fn_1_547984(void *);
-extern void CardEntryList_Clear(void *);
 void SeasonPracticeScrollList_Build(void *arg0) { ScrollList_Build(arg0); }
 
 void SeasonPracticeScrollList_Update(void *arg0) { ScrollList_Update(arg0); }
@@ -371,7 +362,6 @@ void SeasonPracticeScrollList_Release(void *arg0) { fn_1_547984(arg0); }
 
 void SeasonPracticeScrollList_ClearHeaders(void *arg0) { CardEntryList_Clear((u8 *)arg0 + 0x8b0); }
 
-extern s32 ScrollListBase_GetIndex(void *);
 void SeasonPracticeHeaderList_Begin(void *, s32);
 void *SeasonPracticeHeaderIter_Get();
 void SeasonPracticeHeaderIter_Next(s32 *);
@@ -379,12 +369,12 @@ void SeasonPracticeHeaderList_End(void *, void *);
 int SeasonPracticeHeaderIter_NotEqual();
 void SeasonPracticeScrollList_AddHeader(void *arg0, int arg1) {
     int local = arg1;
-    CardEntryList_Add((u8 *)arg0 + 0x8B0, &local);
+    CardEntryList_Add((u8 *)arg0 + 0x8B0, (u32)&local);
 }
 
 void SeasonPracticeScrollList_LocateCursor(void *self) {
     u8 *arg0 = self;
-    s32 target = ScrollListBase_GetIndex(arg0);
+    s32 target = (s32)ScrollListBase_GetIndex(arg0);
     s32 it[2];
     s32 end[2];
     *(s32 *)(arg0 + 0x9D4) = 0;
@@ -425,20 +415,18 @@ void SeasonPracticeHeaderIter_Set(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 4) = arg2;
 }
 
-extern void *CardEntryList_FindEntry(void *, void *);
 void *SeasonPracticeHeaderIter_Get();
 void *SeasonPracticeHeaderIter_Get(void *arg0) {
     register void *base = arg0;
     register void *field = *(void **)((u8 *)arg0 + 4);
     register void *value = *(void **)base;
-    return CardEntryList_FindEntry(field, value);
+    return (void *)CardEntryList_FindEntry(field, (u32)value);
 }
 
 void SeasonPracticeHeaderIter_Next(s32 *arg0) {
     *arg0 += 1;
 }
 
-extern s32 CardEntryList_GetCount(s32 *);
 void SeasonPracticeHeaderList_End(void *, void *);
 void SeasonPracticeHeaderList_End(void *arg0, void *arg1) {
     SeasonPracticeHeaderIter_Set(arg0, CardEntryList_GetCount(arg1), (s32)arg1);
@@ -460,7 +448,7 @@ s32 SeasonPracticeScrollList_GetPlayerIndex(u8 *arg0) {
 
 s32 SeasonPracticeScrollList_GetSelected(u8 *arg0) {
     SeasonPracticeScrollList_LocateCursor(arg0);
-    return ScrollListBase_GetIndex(arg0) - *(s32 *)(arg0 + 0x9D4);
+    return (s32)ScrollListBase_GetIndex(arg0) - *(s32 *)(arg0 + 0x9D4);
 }
 
 s32 *SeasonPracticeBallpark_Destroy(s32 *arg0, s32 arg1) {
@@ -518,7 +506,7 @@ void SeasonPracticeBallpark_Init(void *arg0) {
     b[1] = k[2];
     b[2] = k[2];
     b[3] = k[1];
-    Camera_SetTarget(p, a);
+    Camera_SetTarget(p, (f32 *)a);
     Camera_SetEye(p, b);
     o = gStadium;
     CameraDirector_UseCamera(o, Scene_GetCamera(*(void **)(*(u8 **)((u8 *)arg0 + 4) + 0xC), 0));

@@ -23,6 +23,10 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "engine/2d/picture.h"
+#include "engine/file/surf_builder.h"
+#include "game/match/hud/pitching_practice_panel.h"
+#include "game/roster/player_code.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -33,12 +37,7 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 extern s32 SuccessMatchReview_GetAbilityMessage(void *, u32);
 
 
-extern void *SurfBuilder_Create(s32);
 
-extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
-extern s16 *Layout_GetPlace(s32, s32);
-extern s32 SurfBuilder_Build(s32, s32);
-extern void Picture_SetData(s32, s32);
 
 extern u8 lbl_1_bss_E850[];
 #include "item_data.h"
@@ -55,7 +54,6 @@ extern void Quad_SetCornerColor(void *, s32, void *);
 extern void Quad_SetRect(void *, void *);
 extern f32 *Color_SetAlpha(f32 *, f32);
 extern void Color_Copy(f32 *, f32 *);
-extern f32 *Math_SetFourFloats(f32 *, f32, f32, f32, f32);
 extern void *PlayerPlate_New(void *, s32);
 extern void *FormIcon_New(void *, void *);
 extern void SuccessOrderBoard_FillRow(void *, s32);
@@ -174,7 +172,6 @@ extern "C" u8 Player_GetAptitude(void *, s32);
 
 #pragma dont_inline reset
 
-extern s8 Player_GetCatcherTrait(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -439,13 +436,13 @@ extern "C" void SuccessOrderBoard_Build(void *arg0) {
     C4 rect, b0, a0, b1, a1, b2, a2, b3, a3;
     Screen_AttachNode(p->x140, (void *)p->xEC);
     Quad_SetRect(p->x140, Math_SetRect(rect.v, 0.0f, 0.0f, 512.0f, 448.0f));
-    Color_Copy(b0.v, Math_SetFourFloats(a0.v, 0.0f, 0.0f, 0.0f, 1.0f));
+    Color_Copy(b0.v, (f32 *)Math_SetFourFloats(a0.v, 0.0f, 0.0f, 0.0f, 1.0f));
     Quad_SetCornerColor(p->x140, 0, Color_SetAlpha(b0.v, 1.0f));
-    Color_Copy(b1.v, Math_SetFourFloats(a1.v, 0.0f, 0.0f, 0.0f, 1.0f));
+    Color_Copy(b1.v, (f32 *)Math_SetFourFloats(a1.v, 0.0f, 0.0f, 0.0f, 1.0f));
     Quad_SetCornerColor(p->x140, 1, Color_SetAlpha(b1.v, 1.0f));
-    Color_Copy(b2.v, Math_SetFourFloats(a2.v, 0.0f, 0.0f, 0.0f, 1.0f));
+    Color_Copy(b2.v, (f32 *)Math_SetFourFloats(a2.v, 0.0f, 0.0f, 0.0f, 1.0f));
     Quad_SetCornerColor(p->x140, 2, Color_SetAlpha(b2.v, 1.0f));
-    Color_Copy(b3.v, Math_SetFourFloats(a3.v, 0.0f, 0.0f, 0.0f, 1.0f));
+    Color_Copy(b3.v, (f32 *)Math_SetFourFloats(a3.v, 0.0f, 0.0f, 0.0f, 1.0f));
     Quad_SetCornerColor(p->x140, 3, Color_SetAlpha(b3.v, 1.0f));
     Node_SetAlpha(p->x140, 0.0f);
     p->x4D6 = 0;
@@ -478,14 +475,14 @@ extern "C" void SuccessOrderBoard_Build(void *arg0) {
         p->xF8[m] = (s32)SurfBuilder_Create(0x40);
         pos = Layout_GetPlace(0xBE1, lbl_1_data_5A9B8[i]);
         x = pos[0];
-        SurfBuilder_AddGroupAt(p->xF8[m], 0xBE1, lbl_1_data_5A9A8[i], x, pos[1] + 0x1C);
+        SurfBuilder_AddGroupAt((void *)p->xF8[m], 0xBE1, lbl_1_data_5A9A8[i], x, pos[1] + 0x1C);
         if (i == 1) {
             if (p->x502 < 9) {
                 x += 12;
             }
-            SurfBuilder_AddGroupAt(p->xF8[m], 0xBE1, lbl_1_data_5A9A8[2], x, pos[1] + 0x1C);
+            SurfBuilder_AddGroupAt((void *)p->xF8[m], 0xBE1, lbl_1_data_5A9A8[2], x, pos[1] + 0x1C);
         }
-        Picture_SetData((s32)p->x10C[m], SurfBuilder_Build(p->xF8[m], 1));
+        Picture_SetData((void *)p->x10C[m], (void *)((s32)SurfBuilder_Build((void *)p->xF8[m], 1)));
     }
     if (p->x502 >= 9) {
         p->x134 = ScrollBar_Add(p, p->x10C[1], p->x502, 8, p->x502 - 1, 0xE1, 0, 0, 0.125f);
@@ -501,8 +498,8 @@ extern "C" void SuccessOrderBoard_Build(void *arg0) {
     if (g != 0) {
         SuccessWindow_AddTitleBar(g, (void *)p->x108);
     }
-    SurfBuilder_AddGroupAt(p->x108, 0xBE1, lbl_1_data_5A9A8[3], 0, 0);
-    Picture_SetData((s32)p->x11C, SurfBuilder_Build(p->x108, 1));
+    SurfBuilder_AddGroupAt((void *)p->x108, 0xBE1, lbl_1_data_5A9A8[3], 0, 0);
+    Picture_SetData((void *)p->x11C, (void *)((s32)SurfBuilder_Build((void *)p->x108, 1)));
 }
 #pragma cplusplus reset
 
@@ -743,7 +740,8 @@ void *SuccessMatchReview_Create(void *arg0, s32 arg1) {
 }
 
 /* Ends the review of the match. */
-int SuccessMatchReview_Destroy(int arg0, int arg1) {
+int SuccessMatchReview_Destroy(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);
@@ -1410,15 +1408,6 @@ s32 SuccessMatchReview_GetAbilityMessage(void *arg0, u32 id) {
     }
     return r;
 }
-extern s32 Player_GetZoneUpIn(void *);
-extern s32 Player_GetZoneUp(void *);
-extern s32 Player_GetZoneUpAway(void *);
-extern s32 Player_GetZoneIn(void *);
-extern s32 Player_GetZoneMiddle(void *);
-extern s32 Player_GetZoneAway(void *);
-extern s32 Player_GetZoneDownIn(void *);
-extern s32 Player_GetZoneDown(void *);
-extern s32 Player_GetZoneDownAway(void *);
 typedef struct H21ADA0 { u8 pad[0x2C34]; s16 h[9]; } H21ADA0;
 #pragma use_lmw_stmw on
 /* Changes the nine hitting zones by where the player hit well or badly. */
@@ -1460,15 +1449,15 @@ s32 SuccessMatchReview_UpdateHittingZones(void *arg0) {
         ((H21ADA0 *)lbl_1_bss_BA58)->h[i] = v;
         if (dir != 0) {
             switch (i) {
-            case 0: default: cur = Player_GetZoneUpIn(lbl_1_bss_BA58); break;
-            case 1: cur = Player_GetZoneUp(lbl_1_bss_BA58); break;
-            case 2: cur = Player_GetZoneUpAway(lbl_1_bss_BA58); break;
-            case 3: cur = Player_GetZoneIn(lbl_1_bss_BA58); break;
-            case 4: cur = Player_GetZoneMiddle(lbl_1_bss_BA58); break;
-            case 5: cur = Player_GetZoneAway(lbl_1_bss_BA58); break;
-            case 6: cur = Player_GetZoneDownIn(lbl_1_bss_BA58); break;
-            case 7: cur = Player_GetZoneDown(lbl_1_bss_BA58); break;
-            case 8: cur = Player_GetZoneDownAway(lbl_1_bss_BA58); break;
+            case 0: default: cur = Player_GetZoneUpIn((s8 *)lbl_1_bss_BA58); break;
+            case 1: cur = Player_GetZoneUp((s8 *)lbl_1_bss_BA58); break;
+            case 2: cur = Player_GetZoneUpAway((s8 *)lbl_1_bss_BA58); break;
+            case 3: cur = Player_GetZoneIn((s8 *)lbl_1_bss_BA58); break;
+            case 4: cur = Player_GetZoneMiddle((s8 *)lbl_1_bss_BA58); break;
+            case 5: cur = Player_GetZoneAway((s8 *)lbl_1_bss_BA58); break;
+            case 6: cur = Player_GetZoneDownIn((s8 *)lbl_1_bss_BA58); break;
+            case 7: cur = Player_GetZoneDown((s8 *)lbl_1_bss_BA58); break;
+            case 8: cur = Player_GetZoneDownAway((s8 *)lbl_1_bss_BA58); break;
             }
             dir += cur;
             if (dir < -1) {

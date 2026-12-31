@@ -159,7 +159,7 @@ extern void CursorFrame_SetSizeKind(void *, int);
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus on
 
@@ -330,7 +330,7 @@ extern "C" void SeasonScreen_Init(void *);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -393,7 +393,7 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 
 #pragma dont_inline on
 
@@ -505,12 +505,12 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-extern void *Screen_GetLayer(void *, int);
+extern s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus reset
 
@@ -902,7 +902,7 @@ typedef struct RosterItem664 {
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -1380,7 +1380,6 @@ void (fn_1_66B5F4)(u8 *p) {
 
 void TeamEntryMenu_PlaceTeam(Screen66BA1C *self);
 extern void fn_1_244AE8(void *, s32);
-extern void TeamName_Show(void *, s32, s32, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 /* Lets the player move around the club grid and place the selected team. */
@@ -1476,7 +1475,7 @@ void TeamEntryMenu_RestoreDefaultTeams(u8 *arg0) {
 /* Enters the chosen arrange teams in the season. */
 void TeamEntryMenu_Confirm(u8 *arg0) {
     extern void SeasonSetup_WriteTeamEntry(u8 *, s32, s32, s32, s32);
-    extern void SeasonSetup_SetArrangeTeam(void *, s32, u8 *, s32, s32, s32, s32);
+    extern void SeasonSetup_SetArrangeTeam(void *, void *, s32, s32, s32, s32, u8);
     Screen66BA1C *self = (Screen66BA1C *)arg0;
     s32 n = ((s32 (*)())SeasonSetup_GetTeamCount)(SeasonSetup_Get());
     s32 i;
@@ -1514,7 +1513,7 @@ void TeamEntryMenu_Confirm(u8 *arg0) {
                         SeasonSetup_WriteTeamEntry(SeasonSetup_Get(), k, id + 0x21, ent->value, ent->unkC);
                     }
                     p = ((u8 **)self->pad2D00)[id];
-                    SeasonSetup_SetArrangeTeam(SeasonSetup_Get(), k, p + 0x42, p[2], seq, p[1] + 1, flag);
+                    SeasonSetup_SetArrangeTeam(SeasonSetup_Get(), (void *)k, (s32)(p + 0x42), p[2], seq, p[1] + 1, (s32)flag);
                 }
             }
         }
@@ -1559,9 +1558,9 @@ extern "C" void TeamEntryMenu_PlaceSelectionCursor(void *self, s32 arg1) {
         CursorFrame_SetSizeKind(s->cursorFrame, 8);
         Pane_SetPos(s->cursorFrame, ((void *(*)(void *))Pane_GetPos)(s->teamLogos[idx]));
         if (s->entries[idx].player != 0 && Arrange_IsTeamUnedited(s->entries[idx].player) != 0) {
-            TeamName_Show(s->teamName, s->entries[idx].altKind, s->entries[idx].value, (s32)s->entries[idx].player);
+            TeamName_Show(s->teamName, (void *)s->entries[idx].altKind, s->entries[idx].value, (s32)s->entries[idx].player);
         } else {
-            TeamName_Show(s->teamName, s->entries[idx].kind, s->entries[idx].value, (s32)s->entries[idx].player);
+            TeamName_Show(s->teamName, (void *)s->entries[idx].kind, s->entries[idx].value, (s32)s->entries[idx].player);
         }
         s->teamName->vf10(1);
     }
@@ -1593,29 +1592,29 @@ extern "C" void TeamEntryMenu_BuildClubGrid(S66BEC4 *self) {
     s32 flag;
     if (n == 0x20) flag = 0; else flag = 1;
     for (s32 i = 0; i < 2; i++) {
-        self->buttons[i] = SeasonButton_New(Screen_GetLayer(self, 0xC), i);
+        self->buttons[i] = SeasonButton_New((void *)Screen_GetLayer(self, 0xC), i);
         Pane_SetRoot(self->buttons[i], 0);
         SeasonLayout_GetPicturePosition(&v1, 0x8BB, t20[i]);
         Pane_SetPos(self->buttons[i], &v1);
     }
-    self->m3218 = ((void *(*)(void *))Window_New)(Screen_GetLayer(self, 9));
+    self->m3218 = ((void *(*)(void *))Window_New)((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->m3218, 0);
     Window_SetImmediateDraw(self->m3218, 0);
     Window_AddPictureArray(self->m3218, 0x8BB, a8, 3, 0, 0);
     Window_FlushBatch(self->m3218);
-    self->m3208 = Screen_CreatePanel(Screen_GetLayer(self, 9), 0);
+    self->m3208 = Screen_CreatePanel((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(self->m3208, 0);
     SeasonLayout_GetPicturePosition(&v2, 0x8BB, t18[0]);
     Pane_SetPos(self->m3208, &v2);
     ((O66BEC4 *)self->m3208)->v40((f32)SeasonLayout_GetMarkerWidth(0x8BB, t18[0], t18[1]));
     ((O66BEC4 *)self->m3208)->v44((f32)SeasonLayout_GetMarkerHeight(0x8BB, t18[0], t18[1]));
-    self->m320C = Screen_CreatePanel(Screen_GetLayer(self, 9), 1);
+    self->m320C = Screen_CreatePanel((void *)Screen_GetLayer(self, 9), 1);
     Pane_SetRoot(self->m320C, 0);
     SeasonLayout_GetPicturePosition(&v3, 0x8BB, t90[!flag]);
     Pane_SetPos(self->m320C, &v3);
     ((O66BEC4 *)self->m320C)->v40((f32)SeasonLayout_GetMarkerWidth(0x8BB, t90[!flag], t90[2]));
     ((O66BEC4 *)self->m320C)->v44((f32)SeasonLayout_GetMarkerHeight(0x8BB, t90[!flag], t90[2]));
-    self->teamName = ((void *(*)(void *, s32, s32))TeamName_Create)(Screen_GetLayer(self, 9), 1, 1);
+    self->teamName = ((void *(*)(void *, s32, s32))TeamName_Create)((void *)Screen_GetLayer(self, 9), 1, 1);
     Pane_SetRoot(self->teamName, 0);
     SeasonLayout_GetPicturePosition(&v4, 0x8BB, t10[!flag]);
     Pane_SetPos(self->teamName, &v4);
@@ -1628,19 +1627,19 @@ extern "C" void TeamEntryMenu_BuildClubGrid(S66BEC4 *self) {
         void *p = SeasonSetup_GetShownTeam(SeasonSetup_Get(), q);
         s32 ix = w.x + sx * (i % 10);
         s32 iy = w.y + sy * (i / 10);
-        self->teamLogos[i] = ((void *(*)(void *, s32, s32))SeasonTeamCell_New)(Screen_GetLayer(self, 9), 1, 0);
+        self->teamLogos[i] = ((void *(*)(void *, s32, s32))SeasonTeamCell_New)((void *)Screen_GetLayer(self, 9), 1, 0);
         Pane_SetRoot(self->teamLogos[i], 0);
         Pane_SetPosXY(self->teamLogos[i], (f32)ix, (f32)iy);
         SeasonTeamCell_ShowTeamWithNumber(self->teamLogos[i], p, q->x8, q->x10, q->x14);
         memcpy(&self->entries[i], q, 0x24);
         self->numbers[i] = self->entries[i].x18;
     }
-    self->arrangeGrid = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, s32, f32))TeamGrid_New)(self, Screen_GetLayer(self, 0xA), 4, 0xA, 3, 0x92, 0, 1, 0.0f);
+    self->arrangeGrid = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, s32, f32))TeamGrid_New)(self, (void *)Screen_GetLayer(self, 0xA), 4, 0xA, 3, 0x92, 0, 1, 0.0f);
     ((void (*)(void *, s32))fn_1_3EAEC)(self->arrangeGrid, 0);
     SeasonLayout_GetPicturePosition(&v5, 0x8BB, 0x4000005C);
     Pane_SetPos(TeamGrid_GetRoot(self->arrangeGrid), &v5);
     fn_1_244AE8(self->arrangeGrid, 0);
-    self->cursorFrame = CursorFrame_New(Screen_GetLayer(self, 0xA), 0);
+    self->cursorFrame = CursorFrame_New((void *)Screen_GetLayer(self, 0xA), 0);
     Pane_SetRoot(self->cursorFrame, 0);
     for (s32 k = 0; k < 32; k++) {
         if (Arrange_IsSlotUsed(k)) {

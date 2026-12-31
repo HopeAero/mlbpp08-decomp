@@ -371,7 +371,8 @@ void LifeBackdrop_SetPicture(u8 *arg0, s32 arg1) {
 
 extern void *lbl_1_data_1329D8[];
 /* Tells which background picture goes with a house, by day or by night. */
-int LifeBackdrop_FindHouse(int arg0, int arg1) {
+int LifeBackdrop_FindHouse(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 == 0) { if (arg1 == 0) return 4; return 10; }
     if (arg0 == 1) { if (arg1 == 0) return 5; return 11; }
     if (arg0 == 2) { if (arg1 == 0) return 6; return 12; }

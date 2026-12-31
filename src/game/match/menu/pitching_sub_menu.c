@@ -23,6 +23,11 @@
 #include "game/arrange/uniform_editor.h"
 #include "game/match/announcer.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/lineup_menu.h"
+#include "game/save/password.h"
+#include "game/success/success_game_over.h"
 
 #pragma cplusplus on
 class VObj255F8Cv {
@@ -109,22 +114,18 @@ static const f32 lbl_1_bss_EA00 = (f32)PlayerPlate_GetHeight();
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 ScrollBar_SetCount(void *, s32);
 #ifdef __cplusplus
 }
 #endif
 
-void Picture_SetAutoPos(void *, s32);
-void Picture_SetData(void *, s32);
 static inline void fn_1_254354_set(void *arg0, s32 arg1) {
     Picture_SetAutoPos(arg0, 0);
-    Picture_SetData(arg0, arg1);
+    Picture_SetData(arg0, (void *)arg1);
 }
 
 #pragma cplusplus on
 
 extern "C" {
-extern void *Screen_GetLayer(void *, s32);
 }
 #pragma cplusplus on
 
@@ -211,8 +212,6 @@ typedef struct V2539B8 { f32 x, y, z, w; } V2539B8 __attribute__((aligned(16)));
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void Picture_SetAutoPos(void *, s32);
-void Picture_SetData(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -253,9 +252,7 @@ struct P254D1C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 struct M254D1C { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 struct L254D1C { virtual void vf08(); virtual void vf0C(); virtual void vf10(void *); virtual void *vf14(int); virtual void vf18(); virtual void vf1C(int); };
 extern "C" {
-void *fn_1_10D1C(void *);
 void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);
-void ScrollBar_SetPos(void *, f32, f32);
 void Pane_SetRect(void *, void *);
 void *LineupColumn_New(void *, void *, s32, u8);
 void PlayerPlate_SetName(void *, void *);
@@ -265,7 +262,6 @@ s16 PlayerPlate_GetWidth(void);
 void *FormIcon_New(void *, void *);
 void *PlayerRow_New(void *, void *, s32, s32);
 void CursorFrame_SetStill(void *, s32);
-void *LineupMenu_GetTeamLogo(void *);
 }
 s32 lbl_1_data_64D28 = 0x40012E30;
 s32 lbl_1_data_64D2C = 0x40012FCC;
@@ -304,7 +300,7 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
     V254D1C c;
     Math_ClearVec4(&c);
     Layout_LoadPoint(&c, 0x6af, 0x40010bb8);
-    Screen_AttachNode(self + 0x2ef0, Screen_GetLayer(self, 2));
+    Screen_AttachNode(self + 0x2ef0, (void *)Screen_GetLayer(self, 2));
     Pane_SetRoot(self + 0x2ef0, 0);
     *(void **)(self + 0x3190) = Screen_CreatePanel(self + 0x2ef0, 0);
     Pane_SetRoot(*(void **)(self + 0x3190), 0);
@@ -327,7 +323,7 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
     V254D1C d;
     Math_ClearVec4(&d);
     Layout_LoadPoint(&d, 0x6af, 0x40010bb4);
-    *(void **)(self + 0x2b34) = LineupColumn_New(Screen_GetLayer(self, 0xa), self, Match_IsDhUsed(), self[0x3b82]);
+    *(void **)(self + 0x2b34) = LineupColumn_New((void *)Screen_GetLayer(self, 0xa), self, Match_IsDhUsed(), self[0x3b82]);
     Pane_SetRoot(*(void **)(self + 0x2b34), 0);
     Pane_SetPosXY(*(void **)(self + 0x2b34), d.x, d.y);
     ((M254D1C *)LineupColumn_GetSecondPicture(*(void **)(self + 0x2b34)))->vf10(0);
@@ -338,7 +334,7 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
         Layout_LoadPoint(&e, 0x6af, 0x40010bbc);
         e.y -= (f32)PlayerPlate_GetHeight();
         for (s32 i = 0; i < 2; i++) {
-            Screen_AttachNode(me->b[i].s, Screen_GetLayer(self, 9));
+            Screen_AttachNode(me->b[i].s, (void *)Screen_GetLayer(self, 9));
             Pane_SetRoot(me->b[i].s, 0);
             Pane_SetPosXY(me->b[i].s, e.x, e.y + (f32)(i * PlayerPlate_GetHeight()));
             me->b[i].p0 = PlayerPlate_New(me->b[i].s, 1);
@@ -390,12 +386,12 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
         me->a[i].p = p;
         Screen_AttachNode(me->a[i].s, self + 0x30b0);
         Pane_SetRoot(me->a[i].s, 0);
-        Picture_SetData(me->a[i].s, (s32)SurfBuilder_Build(p, 1));
+        Picture_SetData(me->a[i].s, (void *)SurfBuilder_Build(p, 1));
     }
     ((S254D1C *)self)->vfF4();
     Tb254D1C k = { { 6, 1, 1, 2, 2 } };
     for (s32 i = 0; i < 5; i++) {
-        void *q = CursorFrame_New(Screen_GetLayer(self, 0xc), k.a[i]);
+        void *q = CursorFrame_New((void *)Screen_GetLayer(self, 0xc), k.a[i]);
         Pane_SetRoot(q, 0);
         ((L254D1C *)(self + 0x2e5c))->vf10(q);
     }
@@ -403,7 +399,7 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
     CursorFrame_SetStill(((L254D1C *)(self + 0x2e5c))->vf14(3), 1);
     ((L254D1C *)(self + 0x2e5c))->vf1C(0);
     if (self[0x3b80]) {
-        void *w = LineupMenu_GetTeamLogo(self);
+        void *w = (void *)LineupMenu_GetTeamLogo(self);
         V254D1C g;
         Math_ClearVec4(&g);
         Layout_LoadPoint(&g, 0x6af, 0x40010bf0);
@@ -460,19 +456,19 @@ extern "C" void PitchingSubMenu_BuildTopButtons(void *arg0) {
     }
     for (i = 0; i < 6; i++) {
         void *image;
-        Screen_AttachNode(self + 0x3260 + i * 0x100, Screen_GetLayer(arg0, 0xC));
+        Screen_AttachNode(self + 0x3260 + i * 0x100, (void *)Screen_GetLayer(arg0, 0xC));
         Pane_SetRoot(self + 0x3260 + i * 0x100, 0);
         image = PauseLineup_GetButtonPicture(ids[i]);
         if (image != 0) {
-            Picture_SetData(self + 0x3260 + i * 0x100, (s32)image);
+            Picture_SetData(self + 0x3260 + i * 0x100, (void *)image);
             Pane_SetPosXY(self + 0x3260 + i * 0x100, pos[i][0], pos[i][1]);
         } else {
             ((VObj2543C8 *)(self + 0x3260 + i * 0x100))->v10(0);
         }
     }
-    Screen_AttachNode(self + 0x3860, Screen_GetLayer(arg0, 0xC));
+    Screen_AttachNode(self + 0x3860, (void *)Screen_GetLayer(arg0, 0xC));
     Pane_SetRoot(self + 0x3860, 0);
-    Picture_SetData(self + 0x3860, (s32)PauseLineup_GetButtonPicture(0xA));
+    Picture_SetData(self + 0x3860, (void *)PauseLineup_GetButtonPicture(0xA));
     Pane_SetPosXY(self + 0x3860, pos[5][0], pos[5][1]);
     if (Match_GetChangeState()[0xA5] != 0 || Match_GetChangeState()[0xA6] != 0) {
         DefenseSubMenu_SetResetEnabled(arg0, 1);
@@ -502,7 +498,6 @@ extern "C" {
 
 void PitchingSubMenu_PlaceGroupHeaders(u8 *arg0);
 void PitchingSubMenu_ApplyGaugeMode(void *arg0, s32 arg1);
-void ScrollBar_SetPosition(s32, s32, s32);
 void PitchingSubMenu_FillRelieverRow(u8 *arg0, VObj255F8Cv *arg1, u8 arg2, f32 farg0);
 }
 #define I(o) (*(s32 *)(self + (o)))
@@ -661,7 +656,7 @@ extern "C" void PitchingSubMenu_FillLists(u8 *self_) {
     if (self->top > 0 && total - self->top < self->visible) {
         self->top--;
         Pane_AddY(self->cursor, PlayerPlate_GetHeight());
-        ScrollBar_SetPosition(self->scroll, self->top + self->visible - 1, 0);
+        ScrollBar_SetPosition((void *)self->scroll, self->top + self->visible - 1, 0);
     }
     PitchingSubMenu_PlaceGroupHeaders(self_);
     PitchingSubMenu_ApplyGaugeMode(self, self->mode);
@@ -716,7 +711,6 @@ extern "C" s32 PlayerRow_GetStaminaBar(void *);
 extern "C" s32 Match_GetRowForm(void *, void *);
 extern "C" u8 Match_GetRowPlayerIndex(void *, u8);
 extern "C" void WarmUpGauge_SetValue(s32, s32);
-extern "C" void StaminaBar_SetFatigue(s32, s32);
 /* Fills one reliever list row with player name, condition icon, warm-up gauge, and optional stamina bar. */
 extern "C" void PitchingSubMenu_FillRelieverRow(u8 *arg0, VObj255F8Cv *arg1, u8 arg2, f32 farg0) {
     u8 *p = (u8 *)Match_GetFieldingTeam();
@@ -733,7 +727,7 @@ extern "C" void PitchingSubMenu_FillRelieverRow(u8 *arg0, VObj255F8Cv *arg1, u8 
     }
     if (arg0[0x3B80] != 0) {
         u8 d = Match_GetRowPlayerIndex(p, arg2);
-        StaminaBar_SetFatigue(PlayerRow_GetStaminaBar(arg1), **(u8 **)(p + d * 0x2C + 0x110));
+        StaminaBar_SetFatigue((u8 *)PlayerRow_GetStaminaBar(arg1), **(u8 **)(p + d * 0x2C + 0x110));
     }
 }
 
@@ -1100,7 +1094,6 @@ s32 PitchingSubMenu_GetPickedPlayer(void *arg0) {
 }
 
 extern s16 PlayerPlate_GetHeight(void);
-extern void ScrollBar_SetPosition(s32, s32, s32);
 #pragma cplusplus on
 /* Scrolls the pitching change reliever list up by one row. */
 extern "C" void PitchingSubMenu_ScrollUp(Obj256F9C *self) {
@@ -1109,7 +1102,7 @@ extern "C" void PitchingSubMenu_ScrollUp(Obj256F9C *self) {
     self->sub.vf10(8, lbl_1_rodata_205E0[0], v);
     self->sub.vf18(self->unk30B0);
     self->unk3198--;
-    ScrollBar_SetPosition(self->unk3194, self->unk3198 + self->unk3B84 - 1, 0);
+    ScrollBar_SetPosition((void *)self->unk3194, self->unk3198 + self->unk3B84 - 1, 0);
     self->unk31A0 = 2;
 }
 
@@ -1120,7 +1113,7 @@ extern "C" void PitchingSubMenu_ScrollDown(Obj256F9C *self) {
     self->sub.vf10(8, lbl_1_rodata_205E0[0], v);
     self->sub.vf18(self->unk30B0);
     self->unk3198++;
-    ScrollBar_SetPosition(self->unk3194, self->unk3198 + self->unk3B84 - 1, 0);
+    ScrollBar_SetPosition((void *)self->unk3194, self->unk3198 + self->unk3B84 - 1, 0);
     self->unk31A0 = 2;
 }
 
@@ -1258,9 +1251,9 @@ extern "C" void PitchingSubMenu_ScrollDownExtra(Obj256F9C *self, s32 arg1) {
     self->sub.vf18(self->unk30B0);
     n = ++self->unk3198 + self->unk3B84;
     if (n <= ScrollBar_GetCount((void *)self->unk3194) - 1) {
-        ScrollBar_SetPosition(self->unk3194, self->unk3198 + self->unk3B84 - 1, 0);
+        ScrollBar_SetPosition((void *)self->unk3194, self->unk3198 + self->unk3B84 - 1, 0);
     } else {
-        ScrollBar_SetPosition(self->unk3194, ScrollBar_GetCount((void *)self->unk3194) - 1, 0);
+        ScrollBar_SetPosition((void *)self->unk3194, ScrollBar_GetCount((void *)self->unk3194) - 1, 0);
     }
     self->unk31A0 = 2;
 }
@@ -1340,7 +1333,6 @@ extern void FielderMenu_ClampBenchRow(void *);
 extern void FielderMenu_EndScroll(void *);
 extern void FielderMenu_UpdateList(void *);
 extern void LineupMenu_BuildParts(void *);
-extern void LineupMenu_GetSide(void);
 extern u8 LineupMenu_GetTeam(void *);
 extern void LineupMenu_UpdateSheet(void *);
 extern void Screen_EndSheet(void *);
@@ -1352,15 +1344,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_F68F0(void);
 void *lbl_1_data_64D48[110] = {
     0, 0, (void *)PitchingSubMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)PitchingSubMenu_Release, (void *)PitchingSubMenu_Init, (void *)Screen_AreFilesReady,

@@ -15,6 +15,10 @@
 #include "engine/math/math.h"
 #include "game/arrange/arrange_team.h"
 #include "game/menu/boot_scene.h"
+#include "game/match/game_root.h"
+#include "game/screen.h"
+#include "game/season/menu/season_team_picker.h"
+#include "game/ui/team_wordmark.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -78,7 +82,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gMatch;
 extern void *gScoreCard[2];
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -228,7 +231,6 @@ void *ScoreCard_Create(void *p) {
     ((u8 *)p)[0xE5B] = 0;
     return p;
 }
-int GameRoot_GetCardLayer();
 void ScoreCard_BuildLogos(void *card);
 void ScoreCard_BuildEffects(void *card);
 /* Starts the card that shows the score before and after the runs just scored. */
@@ -244,8 +246,8 @@ void ScoreCard_Start(u8 *self, s32 a, s32 b) {
     *(s32 *)(self + 0x60C) = 0;
     *(s32 *)(self + 0x7F8) = 0;
     *(s32 *)(self + 0x7FC) = 0;
-    Screen_AttachNode(self + 0x40, GameRoot_GetCardLayer());
-    Screen_AttachNode(self + 0x140, (s32)(self + 0x40));
+    Screen_AttachNode(self + 0x40, (void *)GameRoot_GetCardLayer());
+    Screen_AttachNode(self + 0x140, (void *)((self + 0x40)));
     *(u8 **)(self + 0x400) = self + 0x40;
     *(s32 *)(self + 0xE38) = **(u8 **)((u8 *)lbl_1_bss_12068 + 8);
     *(s32 *)(self + 0xE3C) = **(u8 **)((u8 *)lbl_1_bss_12068 + 0xC);
@@ -800,7 +802,7 @@ void ScoreCard_BuildEffects(void *card) {
     }
     Node_SetAlpha(self->flash + 0x160, 0.0f);
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->spark[i], (s32)self->heap);
+        Screen_AttachNode(&self->spark[i], (void *)self->heap);
         x = i == 0 ? -166.0f : 166.0f;
         Node3D_SetX(&self->spark[i], x);
         Node3D_SetY(&self->spark[i], 51.0f);
@@ -824,7 +826,7 @@ void ScoreCard_BuildEffects(void *card) {
         Node_SetAlphaTree(&self->spark[i], 0.0f);
     }
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->ring[i], (s32)self->heap);
+        Screen_AttachNode(&self->ring[i], (void *)self->heap);
         x = i == 0 ? -166.0f : 166.0f;
         Node3D_SetX(&self->ring[i], x);
         Node3D_SetY(&self->ring[i], 51.0f);
@@ -865,7 +867,7 @@ void ScoreCard_BuildEffects(void *card) {
         Node_SetAlphaTree(&self->ring[i], 0.0f);
     }
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&self->before[i], (s32)self->heap);
+        Screen_AttachNode(&self->before[i], (void *)self->heap);
         x = i == 0 ? -166.0f : 166.0f;
         Node3D_SetX(&self->before[i], x);
         Node3D_SetY(&self->before[i], 51.0f);
@@ -1004,7 +1006,6 @@ typedef struct {
 void ScoreCard_SetOldScore(void *card, u16 first, u16 second) {
     extern void Node3D_SetX(void *, f32);
     extern void Node3D_SetY(void *, f32);
-    extern void TexQuad_Show(void *, s32);
     extern void TexQuad_SetSize(void *, f32, f32);
     extern void TexQuad_SetUV(void *, f32, f32, f32, f32);
     s32 i;
@@ -1135,7 +1136,6 @@ typedef struct {
 void ScoreCard_SetNewScore(void *card, u16 first, u16 second) {
     extern void Node3D_SetX(void *, f32);
     extern void Node3D_SetY(void *, f32);
-    extern void TexQuad_Show(void *, s32);
     extern void TexQuad_SetSize(void *, f32, f32);
     extern void TexQuad_SetUV(void *, f32, f32, f32, f32);
     s32 i;
@@ -1156,7 +1156,7 @@ void ScoreCard_SetNewScore(void *card, u16 first, u16 second) {
         s32 ones;
         s32 tens;
         f32 x;
-        Screen_AttachNode(&self->after[i], (s32)self->heap);
+        Screen_AttachNode(&self->after[i], (void *)self->heap);
         x = i == 0 ? -166.0f : 166.0f;
         Node3D_SetX(&self->after[i], x);
         Node3D_SetY(&self->after[i], 51.0f);
@@ -1245,9 +1245,7 @@ void ScoreCard_BuildLogos(void *card) {
     extern void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
     extern void *TexQuad_GetRenderState(void *);
     extern void *TeamWordmark_CreateIn(void *, s32, s32);
-    extern void TeamWordmark_RefreshArrangeTeam(void *, s32);
     extern void TeamWordmark_SetTeam(void *, s32);
-    extern void TeamWordmark_ShowMatchTeam(void *, u8 *);
     Card90DF0 *self = card;
     s32 i;
     s32 j;
@@ -1264,11 +1262,11 @@ void ScoreCard_BuildLogos(void *card) {
         if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) {
             TeamWordmark_ShowMatchTeam(self->logo[i], self->teamData[i]);
         } else if (((s32 (*)(s32))Team_IsArrange)(self->team[i]) != 0) {
-            TeamWordmark_RefreshArrangeTeam(self->logo[i], Arrange_BuildMatchTeam(self->teamData[i]));
+            TeamWordmark_RefreshArrangeTeam(self->logo[i], (void *)Arrange_BuildMatchTeam(self->teamData[i]));
         } else {
             TeamWordmark_SetTeam(self->logo[i], self->team[i]);
         }
-        Screen_AttachNode(&self->logoPlace[i], (s32)self->heap);
+        Screen_AttachNode(&self->logoPlace[i], (void *)self->heap);
         x = i == 0 ? -166.0f : 166.0f;
         Node3D_SetX(&self->logoPlace[i], x);
         Node3D_SetY(&self->logoPlace[i], -130.0f);

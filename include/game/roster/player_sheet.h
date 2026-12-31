@@ -42,6 +42,7 @@ void PlayerSheet_SetController(void *, s32);
 void PlayerSheet_ShowPlayerWithYears(void *, void *, u8);
 void PlayerSheet_SetPlayer(void *, void *, void *, u8);
 void *PlayerSheet_SetPos(void *, f32, f32);
+void *PlayerSheet_GetAbilityHelp(void *);
 
 #ifdef __cplusplus
 }

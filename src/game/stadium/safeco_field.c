@@ -14,6 +14,8 @@
 #include "game/ui/text_picture.h"
 #include "game/match/camera_planes.h"
 #include "game/match/field/play_scene.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -32,7 +34,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 extern u8 *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
-extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -47,19 +48,15 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
-extern void Memory_DeleteArray(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
         *slot = 0;
     }
 }
-extern void *Memory_NewArray(u32);
 
 #pragma function_align 4
 
@@ -216,7 +213,7 @@ struct T6FFDDC {
     u8 f3F0;
     u8 pad3F1[0xF];
 
-    static void *operator new(unsigned long size) { return (void *)Memory_New(size); }
+    static void *operator new(unsigned long size) { return (void *)Memory_New((s32)size); }
     T6FFDDC(s32 a0, s32 a1) : f0(a1), f4(a0), f8(0), f394(0), f3F0(0) {}
 };
 
@@ -360,13 +357,13 @@ extern void *lbl_1_data_166D00[];
 
 /* Creates PETCO Park (San Diego) when that stadium is chosen. */
 s32 PetcoPark_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x840);
+    s32 result = (s32)Memory_New(0x840);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_166D00);
         M2C_FIELD((void *)result, u32 *, 0x40) = (u32)((u8 *)lbl_1_data_166D00) + 0x1C;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -412,7 +409,7 @@ s32 fn_1_70CFF4(s32 arg0, s32 arg1) {
 extern void *lbl_1_data_166DB0[];
 /* Creates Safeco Field (Seattle) when that stadium is chosen. */
 s32 SafecoField_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x860);
+    s32 result = (s32)Memory_New(0x860);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         *(u32 *)result = (u32)((u8 *)lbl_1_data_166DB0);
@@ -426,7 +423,7 @@ s32 SafecoField_Open(s32 arg0, s32 arg1, s32 arg2) {
         *(f32 *)(result + 0x85C) = 1.0f;
         *(u8 *)(result + 0x797) = 0;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -478,7 +475,6 @@ struct S70D138 {
 #pragma inline_depth(8)
 /* Prepares Safeco Field (Seattle) once its files are loaded and finds the pieces of its roof. */
 extern "C" void SafecoField_Build(void *arg0) {
-    extern void *Memory_NewArray(u32);
     extern void Node_SetColor(void *, const FieldVec &);
     extern void Plane_MakeFromPoints(void *, void *, void *, const FieldVec &);
     s32 i;
@@ -907,7 +903,7 @@ void *fn_1_70DED8(void *arg0, s32 arg1) {
 extern void *lbl_1_data_166E60[];
 /* Creates the small field seen behind the Season screens when that stadium is chosen. */
 s32 SeasonStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x840);
+    s32 result = (s32)Memory_New(0x840);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_166E60);
@@ -915,7 +911,7 @@ s32 SeasonStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD((void *)result, u8 *, 0x796) = 0;
         M2C_FIELD((void *)result, u8 *, 0x797) = 0;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -977,7 +973,7 @@ s32 AttPark_Open(s32 arg0, s32 arg1, s32 arg2) {
     extern void *lbl_1_data_166F10[];
     f32 v[4] __attribute__((aligned(16)));
     const f32 *p = lbl_1_rodata_45D58;
-    s32 result = Memory_New(0x840);
+    s32 result = (s32)Memory_New(0x840);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         *(u32 *)result = (u32)((u8 *)lbl_1_data_166F10);
@@ -991,7 +987,7 @@ s32 AttPark_Open(s32 arg0, s32 arg1, s32 arg2) {
         *(f32 *)(result + 0x1E8) = v[2];
         *(f32 *)(result + 0x1EC) = v[3];
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 

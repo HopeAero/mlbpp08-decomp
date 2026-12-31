@@ -7,6 +7,8 @@
 #include "game/replay/replay_mix.h"
 #include "game/stadium/chase_field.h"
 #include "game/stadium/comerica_park.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 
 typedef struct { u32 w0, w1, w2; } W6F6068;
 
@@ -29,7 +31,6 @@ extern u8 *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
 extern s32 Stadium_IsHomeTeamBatting(void *);
-extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -43,12 +44,10 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
 extern void *Stadium_Create(void *, s32);
 extern void *lbl_1_data_166240[];
 extern void Stadium_Build();
 extern void *Stadium_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
@@ -273,7 +272,7 @@ struct T6FFDDC {
     u8 f3F0;
     u8 pad3F1[0xF];
 
-    static void *operator new(unsigned long size) { return (void *)Memory_New(size); }
+    static void *operator new(unsigned long size) { return (void *)Memory_New((s32)size); }
     T6FFDDC(s32 a0, s32 a1) : f0(a1), f4(a0), f8(0), f394(0), f3F0(0) {}
 };
 
@@ -320,7 +319,7 @@ extern "C" void Stadium_Update(void *);
 
 /* Creates Shea Stadium (New York) when that stadium is chosen. */
 s32 SheaStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x850);
+    s32 result = (s32)Memory_New(0x850);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_166240);
@@ -328,7 +327,7 @@ s32 SheaStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD((void *)result, u8 *, 0x83C) = 0;
         M2C_FIELD((void *)result, s32 *, 0x840) = -1;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -490,13 +489,13 @@ void *fn_1_703EB8(void *arg0, s32 arg1) {
 extern void *lbl_1_data_1662F8[];
 /* Creates Yankee Stadium (New York) when that stadium is chosen. */
 s32 YankeeStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x840);
+    s32 result = (s32)Memory_New(0x840);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_1662F8);
         M2C_FIELD((void *)result, u32 *, 0x40) = (u32)((u8 *)lbl_1_data_1662F8) + 0x1C;
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 

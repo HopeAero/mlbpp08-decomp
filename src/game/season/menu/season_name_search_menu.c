@@ -96,7 +96,6 @@ void SeasonNameSearchMenu_AddTitle(void *arg0) {
 }
 
 extern void KeyboardScreen_ReceiveKey(void *, void *);
-extern void NameKeyboard_Init(void *);
 extern void Screen_EndSheet(void *);
 extern void Screen_GoToNextScene(void *);
 extern void Screen_Resume(void *);

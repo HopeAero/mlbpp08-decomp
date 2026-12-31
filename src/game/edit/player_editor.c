@@ -33,6 +33,10 @@
 #include "engine/2d/picture_group.h"
 #include "engine/gfx/file_loader.h"
 #include "game/match/at_bat/broken_bat.h"
+#include "engine/file/file_data.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/player_table.h"
+#include "game/ui/panel.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -71,7 +75,6 @@ extern void Player_Unpack(void *, void *);
 extern void ScreenBase_UpdateDone(void *);
 extern void Screen_UpdateLeave(void *);
 extern void LookPreview_Update(void *);
-extern s32 fn_1_1430C(void *);
 void *Player_GetFirstName(void *);
 void EditNameMenu_FillMissing(void *);
 typedef struct S4FF0A8_14 { u8 b[0x14]; } S4FF0A8_14;
@@ -84,11 +87,9 @@ public:
 };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Screen_SetState(void *, s32);
-extern void fn_1_10C98(void *, s32);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Show(void *, s32, void *);
+extern s32 PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
     u8 pad0[0x38];
@@ -123,7 +124,6 @@ static inline void initLayer507160(void **slot, void **parent) {
     }
 }
 extern void *SlideGroup_Create(void *);
-extern void *Screen_CreatePanel(s32, s32);
 void **EditNameMenu_Create(void **);
 #pragma cplusplus on
 class V4FDA24 {
@@ -134,7 +134,7 @@ public:
 };
 #pragma cplusplus reset
 extern void *PlayerEditor_Create(void *);
-extern u32 ShopItem_GetPitchingForm(void *);
+extern u32 ShopItem_GetPitchingForm(s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -145,7 +145,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 
 u8 Player_GetMainPosition();
-void *Screen_GetLayer(void *, s32);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsAcceptPressed(s32);
@@ -160,7 +159,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-extern void fn_1_17308(void *);
 
 #pragma dont_inline on
 
@@ -328,7 +326,6 @@ static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; 
 
 #pragma dont_inline reset
 
-extern s32 Roster_CountTeamPlayers(u8);
 #pragma cplusplus on
 
 extern u8 gCardStates[];
@@ -406,10 +403,8 @@ typedef struct NumberLayout4EA854 {
     u8 decimals;
 } NumberLayout4EA854;
 
-s32 FileData_LoadPalette(s32, s32);
 
 #pragma cplusplus on
-extern "C" void fn_1_17308(void *);
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size off
@@ -606,23 +601,13 @@ void *PlayerEditor_Create(void *arg0) {
     return self;
 }
 
-extern s32 Player_GetFace(void *);
 extern void LookPreview_SetFace(void *, s32);
-extern u32 Player_GetHairStyle(void *);
-extern u32 Player_GetBeard(void *);
-extern u32 Player_GetGlasses(void *);
 extern void Model_SetGlasses(void *, s32);
-extern u32 Player_GetEarringSide(void *);
 extern void Model_SetGloveColor(void *, s32);
 extern void Model_SetAccessory1(void *, s32);
 extern void Model_SetAccessory2(void *, s32);
-extern u32 Player_GetHairColor(void *);
-extern u32 Player_GetBeardColor(void *);
-extern u32 Player_GetGlassesColor(void *);
-extern u32 Player_GetEarringColor(void *);
 extern u16 Player_GetUniformNumber(void *);
 extern void LookPreview_SetHeldBat(void *, u8);
-extern u8 Player_GetSkinColor(void *);
 extern void Model_SetSkinColor(void *, s32);
 extern void PositionBadge_SetPosition(void *, u8);
 extern s32 Input_IsDataPressed(void *);
@@ -706,7 +691,6 @@ extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsHeld(void *, s32);
 extern s32 PitchingForm_GetKind(s32);
 extern s32 PlayerEditor_HasBattingForms(void *, s32);
-extern void **MyDataSession_Get(void);
 extern s32 PlayerEditor_FindPitchingGroup(void *, s32, u16 *);
 extern s32 PlayerEditor_FindBattingGroup(void *, s32, u16 *);
 /* the files the player editor needs, ended by 0 */
@@ -800,8 +784,6 @@ struct Scene_4FC760 {
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
 extern "C" {
-void fn_1_10C98(void *, s32);
-void *Screen_GetLayer(void *, s32);
 void *PlayerPlate_New(void *, s32);
 void *NumberText_CreateWithStyle(void *, void *, s32);
 void NumberText_SetAlign(void *, s32);
@@ -830,13 +812,13 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 3);
     Screen_AddHelpItem(self, 4);
-    Screen_AttachNode(self->windows[0], Screen_GetLayer(self, 3));
-    Screen_AttachNode(self->windows[1], Screen_GetLayer(self, 2));
+    Screen_AttachNode(self->windows[0], (void *)Screen_GetLayer(self, 3));
+    Screen_AttachNode(self->windows[1], (void *)Screen_GetLayer(self, 2));
     Pane_SetRoot(self->windows[0], 0);
     Pane_SetRoot(self->windows[1], 0);
 
     pos = Layout_GetPlace(0xBAE, 0x40008B50);
-    self->menu = Screen_CreatePanel((s32)self->windows[0], 0);
+    self->menu = Screen_CreatePanel((void *)self->windows[0], 0);
     Pane_SetRoot(self->menu, 0);
     ((Screen_4FC760 *)self->menu)->vf3C(150.0f, 319.0f);
     Pane_SetPosXY(self->menu, pos[0], pos[1]);
@@ -858,7 +840,7 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     for (; i < 12; i++) {
         Pane_SetRoot(self->menuTexts[i], 0);
         Picture_Load(self->menuTexts[i], 0xBAE, menuIds_4FC760[i]);
-        Screen_AttachNode(self->menuTexts[i], Screen_GetLayer(self, 7));
+        Screen_AttachNode(self->menuTexts[i], (void *)Screen_GetLayer(self, 7));
     }
 
     lineY = y;
@@ -908,19 +890,19 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     self->itemTexts = self->menuTexts[0];
 
     pos = Layout_GetPlace(0xBAE, 0x40008B54);
-    self->card = Screen_CreatePanel((s32)self->windows[1], 0);
+    self->card = Screen_CreatePanel((void *)self->windows[1], 0);
     Pane_SetRoot(self->card, 0);
     ((Screen_4FC760 *)self->card)->vf3C(331.0f, 345.0f);
     Pane_SetPosXY(self->card, pos[0], pos[1]);
 
     pos = Layout_GetPlace(0xBAE, 0x40008B5C);
-    self->plate = Screen_CreatePanel((s32)self->card, 1);
+    self->plate = Screen_CreatePanel((void *)self->card, 1);
     Pane_SetRoot(self->plate, 0);
     ((Screen_4FC760 *)self->plate)->vf3C(308.0f, 42.0f);
     Pane_SetPosXY(self->plate, pos[0] - Pane_GetX(self->card), pos[1] - Pane_GetY(self->card));
 
     pos = Layout_GetPlace(0xBAE, 0x40008B64);
-    self->face = Screen_CreatePanel((s32)self->card, 4);
+    self->face = Screen_CreatePanel((void *)self->card, 4);
     Pane_SetRoot(self->face, 0);
     ((Screen_4FC760 *)self->face)->vf3C(78.0f, 65.0f);
     Pane_SetPosXY(self->face, pos[0] - Pane_GetX(self->card), pos[1] - Pane_GetY(self->card));
@@ -993,7 +975,7 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     Pane_SetPosXY(self->infoTexts[5], Pane_GetX(self->infoTexts[9]), Pane_GetY(self->infoTexts[9]));
     Pane_SetPosXY(self->infoTexts[6], Pane_GetX(self->infoTexts[10]), Pane_GetY(self->infoTexts[10]));
 
-    self->infoIds[0] = FileData_LoadPalette(0xBAE, batIds_4FC760[Player_GetBatType(PLAYER_4FC760)]);
+    self->infoIds[0] = (s32)FileData_LoadPalette(0xBAE, batIds_4FC760[Player_GetBatType(PLAYER_4FC760)]);
     self->infoArgs[0].count = 1;
     self->infoArgs[0].ids = &self->infoIds[0];
     Picture_SetPalettes(self->infoTexts[3], &self->infoArgs[0]);
@@ -1001,9 +983,9 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     if (Player_GetMainPosition(PLAYER_4FC760) == 2) {
         Picture_Load(self->infoTexts[4], 0xBAE, catcherTextId_4FC760);
         Pane_SetPosXY(self->infoTexts[4], Pane_GetX(self->infoTexts[8]), Pane_GetY(self->infoTexts[8]));
-        self->infoIds[1] = FileData_LoadPalette(0xBAE, mittIds_4FC760[Player_GetGloveColor(PLAYER_4FC760)]);
+        self->infoIds[1] = (s32)FileData_LoadPalette(0xBAE, mittIds_4FC760[Player_GetGloveColor(PLAYER_4FC760)]);
     } else {
-        self->infoIds[1] = FileData_LoadPalette(0xBAE, gloveIds_4FC760[Player_GetGloveColor(PLAYER_4FC760)]);
+        self->infoIds[1] = (s32)FileData_LoadPalette(0xBAE, gloveIds_4FC760[Player_GetGloveColor(PLAYER_4FC760)]);
     }
     self->infoArgs[1].count = 1;
     self->infoArgs[1].ids = &self->infoIds[1];
@@ -1012,7 +994,7 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     if (Player_GetAccessory1(PLAYER_4FC760) == 0) {
         ((Screen_4FC760 *)self->infoTexts[5])->vf10(0);
     } else {
-        self->infoIds[2] = FileData_LoadPalette(0xBAE, bandIds_4FC760[Player_GetAccessory1(PLAYER_4FC760)]);
+        self->infoIds[2] = (s32)FileData_LoadPalette(0xBAE, bandIds_4FC760[Player_GetAccessory1(PLAYER_4FC760)]);
         self->infoArgs[2].count = 1;
         self->infoArgs[2].ids = &self->infoIds[2];
         Picture_SetPalettes(self->infoTexts[5], &self->infoArgs[2]);
@@ -1020,7 +1002,7 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     if (Player_GetAccessory2(PLAYER_4FC760) == 0) {
         ((Screen_4FC760 *)self->infoTexts[6])->vf10(0);
     } else {
-        self->infoIds[3] = FileData_LoadPalette(0xBAE, bandIds_4FC760[Player_GetAccessory2(PLAYER_4FC760)]);
+        self->infoIds[3] = (s32)FileData_LoadPalette(0xBAE, bandIds_4FC760[Player_GetAccessory2(PLAYER_4FC760)]);
         self->infoArgs[3].count = 1;
         self->infoArgs[3].ids = &self->infoIds[3];
         Picture_SetPalettes(self->infoTexts[6], &self->infoArgs[3]);
@@ -1133,8 +1115,8 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                         u16 key;
                         *(s32 *)(arg0 + 0xC684) = *(s32 *)(arg0 + 0xC680);
                         key = Player_GetPitchingForm(((u8 *)EditSession_Get() + 0x24));
-                        if (key == (s32)ShopItem_GetPitchingForm((void *)0xA8) || key == (s32)ShopItem_GetPitchingForm((void *)0xAB) ||
-                            key == (s32)ShopItem_GetPitchingForm((void *)0xA9) || key == (s32)ShopItem_GetPitchingForm((void *)0xAA)) {
+                        if (key == (s32)ShopItem_GetPitchingForm(0xA8) || key == (s32)ShopItem_GetPitchingForm(0xAB) ||
+                            key == (s32)ShopItem_GetPitchingForm(0xA9) || key == (s32)ShopItem_GetPitchingForm(0xAA)) {
                             *(s32 *)(arg0 + 0xC680) = 4;
                         } else {
                             *(s32 *)(arg0 + 0xC680) = PitchingForm_GetKind(key);
@@ -1209,7 +1191,7 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                     case 8:
                         ((V4FBBE4 *)arg0)->vfC0(0x44, 0);
                         Screen_SetState(arg0, 7);
-                        *MyDataSession_Get() = ((u8 *)EditSession_Get() + 0x24);
+                        *(void * *)MyDataSession_Get() = ((u8 *)EditSession_Get() + 0x24);
                         (*(V4FDA24 **)(arg0 + 0x5A20))->vf10(0);
                         return;
                     case 9: {
@@ -1218,7 +1200,7 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                         player = ((u8 *)EditSession_Get() + 0x24);
                         *(u32 *)((u8 *)EditSession_Get() + 0x20) = Player_GetVoiceKey(((u8 *)EditSession_Get() + 0x24));
                         if (Model_AreFacesOn()) {
-                            LookPreview_SetFace(arg0 + 0x5A40, Player_GetFace(player));
+                            LookPreview_SetFace(arg0 + 0x5A40, (s32)Player_GetFace(player));
                             Model_SetHairStyle(*(void **)(arg0 + 0xC500), Player_GetHairStyle(player) - 1);
                             Model_SetBeard(*(void **)(arg0 + 0xC500), Player_GetBeard(player) - 1);
                             Model_SetGlasses(*(void **)(arg0 + 0xC500), Player_GetGlasses(player) - 1);
@@ -1243,23 +1225,23 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                         (*(V4FDA4CPreview **)(arg0 + 0x5A14))->vf44(player);
                         PositionBadge_SetPosition(*(void **)(arg0 + 0x5A18), Player_GetMainPosition(player));
                         NumberText_SetUniformNumber(*(void **)(arg0 + 0x5A1C), Player_GetUniformNumber(player), 0);
-                        *(s32 *)(arg0 + 0xC650) = FileData_LoadPalette(0xBAE, batIds_4FC760[Player_GetBatType(player)]);
+                        *(s32 *)(arg0 + 0xC650) = (s32)FileData_LoadPalette(0xBAE, batIds_4FC760[Player_GetBatType(player)]);
                         if (Player_GetMainPosition(((u8 *)EditSession_Get() + 0x24)) == 2) {
-                            *(s32 *)(arg0 + 0xC654) = FileData_LoadPalette(0xBAE, mittIds_4FC760[Player_GetGloveColor(player)]);
+                            *(s32 *)(arg0 + 0xC654) = (s32)FileData_LoadPalette(0xBAE, mittIds_4FC760[Player_GetGloveColor(player)]);
                         } else {
-                            *(s32 *)(arg0 + 0xC654) = FileData_LoadPalette(0xBAE, gloveIds_4FC760[Player_GetGloveColor(player)]);
+                            *(s32 *)(arg0 + 0xC654) = (s32)FileData_LoadPalette(0xBAE, gloveIds_4FC760[Player_GetGloveColor(player)]);
                         }
                         if (Player_GetAccessory1(((u8 *)EditSession_Get() + 0x24)) == 0) {
                             ((V4FDA24 *)(arg0 + 0x4E00))->vf10(0);
                         } else {
                             ((V4FDA24 *)(arg0 + 0x4E00))->vf10(1);
-                            *(s32 *)(arg0 + 0xC658) = FileData_LoadPalette(0xBAE, bandIds_4FC760[Player_GetAccessory1(player)]);
+                            *(s32 *)(arg0 + 0xC658) = (s32)FileData_LoadPalette(0xBAE, bandIds_4FC760[Player_GetAccessory1(player)]);
                         }
                         if (Player_GetAccessory2(((u8 *)EditSession_Get() + 0x24)) == 0) {
                             ((V4FDA24 *)(arg0 + 0x4F00))->vf10(0);
                         } else {
                             ((V4FDA24 *)(arg0 + 0x4F00))->vf10(1);
-                            *(s32 *)(arg0 + 0xC65C) = FileData_LoadPalette(0xBAE, bandIds_4FC760[Player_GetAccessory2(player)]);
+                            *(s32 *)(arg0 + 0xC65C) = (s32)FileData_LoadPalette(0xBAE, bandIds_4FC760[Player_GetAccessory2(player)]);
                         }
                         break;
                     }
@@ -1327,7 +1309,7 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                 ((V4FBBE4 *)arg0)->vf64();
             }
             if (*(s32 *)(arg0 + 0xC68C) == 0 && *(s32 *)(arg0 + 0xC680) >= 9) {
-                Screen_AttachNode(*(void **)(arg0 + 0x5A20), Screen_GetLayer(arg0, 7));
+                Screen_AttachNode(*(void **)(arg0 + 0x5A20), (void *)Screen_GetLayer(arg0, 7));
                 CursorFrame_SetSize(*(void **)(arg0 + 0x5A20), 65.0f, 45.0f);
             } else {
                 Screen_AttachNode(*(void **)(arg0 + 0x5A20), *(void **)(arg0 + 0x5A00));
@@ -1611,18 +1593,16 @@ void EditNameMenu_FillMissing(void *arg0) {
     }
 }
 
-extern s32 Roster_GetTeamPlayerIdAt(u8, s16);
-extern void Player_ReadRosterEntry(void *, s32);
+extern void Player_ReadRosterEntry(void *, void *);
 /* Picks a major league player at random. */
 void EditNameMenu_PickRealPlayer(void *arg0, void *arg1) {
     s32 a = Random_GetBelow(0x1E) + 1;
     s32 b = Random_GetBelow(Roster_CountTeamPlayers(a));
     Player_Unpack(arg1, PlayerTable_GetById(Roster_GetTeamPlayerIdAt(a, (s16)b)));
-    Player_ReadRosterEntry(arg1, Roster_GetTeamSlot(a, (s16)b));
+    Player_ReadRosterEntry(arg1, (void *)(Roster_GetTeamSlot(a, (s16)b)));
 }
 
 extern void KeyboardScreen_ReceiveKey(void *, void *);
-extern void NameKeyboard_Init(void *);
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);
 extern void Screen_GoToNextScene(void *);
@@ -1633,17 +1613,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);

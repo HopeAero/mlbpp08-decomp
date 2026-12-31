@@ -26,6 +26,7 @@
 #include "game/season/decline.h"
 #include "game/season/season_dates.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/day_simulator.h"
 #pragma cplusplus on
 struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -115,7 +116,6 @@ extern void *OfficeActionList_Destroy(void *, int);
 #pragma dont_inline reset
 
 #pragma optimize_for_size reset
-extern s32 Season_GetUserTeam();
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 
@@ -591,7 +591,7 @@ s32 OfficeActions_BuildDailyChoices(u8 *arg0, s32 arg1, s32 arg2) {
     s32 off;
 
     day = Season_GetToday();
-    Schedule_FindRival(day, Season_GetUserTeam(), &rival, &kind);
+    Schedule_FindRival(day, (s32)Season_GetUserTeam(), &rival, &kind);
     hasGame = rival != 0x2C;
     off = arg2 * 0x120;
     list = (List693548 *)((u8 *)((Menu693548 *)arg0)->lists + off);

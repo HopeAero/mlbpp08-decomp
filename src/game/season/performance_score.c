@@ -13,6 +13,9 @@
 #include "game/season/ui/award_display.h"
 #include "game/season/ui/season_change_gauge.h"
 #include "game/quick_play/mini_match_pitch.h"
+#include "game/match/hud/pause_stats.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/team_news.h"
 #pragma pack(push, 2)
 #pragma pack(pop)
 #pragma pack(push, 2)
@@ -204,7 +207,6 @@ s32 PlayerTable_HasStarterAndRelieverAptitude();
 s32 PlayerTable_HasPitch(void *, int);
 u8 PlayerTable_GetStamina(void *);
 
-extern s32 Player_IsSeasonBattingQualified(void *);
 
 #pragma dont_inline on
 
@@ -255,7 +257,8 @@ void *LeagueBests_Init(void *arg0) {
     return arg0;
 }
 
-int PerformanceScore_Destroy(int arg0, int arg1) {
+int PerformanceScore_Destroy(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);
@@ -413,19 +416,19 @@ extern "C" u32 LastSeason_CalcBatterScore(s32 arg0, s32 arg1, s32 arg2) {
     return r + PerformanceScore_CalcPoints(400, 250, LastSeason_GetAverage(arg1), 100);
 }
 
-extern "C" s32 Player_GetSeasonHits(s32);
-extern "C" s32 Player_GetSeasonHomeRuns(s32);
-extern "C" s32 Player_GetSeasonRunsBattedIn(s32);
-extern "C" s32 Player_GetSeasonAverage(s32);
+extern "C" u32 Player_GetSeasonHits(void *);
+extern "C" u32 Player_GetSeasonHomeRuns(void *);
+extern "C" u32 Player_GetSeasonRunsBattedIn(void *);
+extern "C" u32 Player_GetSeasonAverage(void *);
 extern "C" s32 LeagueBests_GetValue(s32 *, s32);
 extern "C" u32 Player_GetSeasonOps(void *);
 #pragma use_lmw_stmw on
 extern "C" u32 LeagueBests_CalcRawBatterScore(s32 *arg0, s32 arg1, s32 arg2) {
-    u32 r = PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 0), 100, Player_GetSeasonHits(arg1), 100);
+    u32 r = PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 0), 100, Player_GetSeasonHits((void *)arg1), 100);
     u32 s;
-    r += PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 1), 0, Player_GetSeasonHomeRuns(arg1), 100);
-    r += PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 2), 20, Player_GetSeasonRunsBattedIn(arg1), 100);
-    s = PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 4), 250, Player_GetSeasonAverage(arg1), 100);
+    r += PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 1), 0, Player_GetSeasonHomeRuns((void *)arg1), 100);
+    r += PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 2), 20, Player_GetSeasonRunsBattedIn((void *)arg1), 100);
+    s = PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 4), 250, Player_GetSeasonAverage((void *)arg1), 100);
     s += PerformanceScore_CalcPoints(LeagueBests_GetValue(arg0, 5), 600, ((s32 (*)(s32))Player_GetSeasonOps)(arg1), 100);
     return r + s;
 }
@@ -448,11 +451,8 @@ extern s32 SeasonStats_CalcTotalBases(void *);
 extern s32 SeasonStats_CalcOnBasePercentage(void *);
 extern s32 SeasonStats_CalcSlugging(void *);
 extern s32 SeasonStats_GetHits(void *);
-extern u32 fn_1_BE5E0(u32 *);
 extern s32 fn_1_BE5D4(void *);
-extern u32 SeasonStats_GetSacrificeFlies(u32 *);
 extern s32 SeasonStats_GetAtBats(void *);
-extern s32 Stats_CalcRate(s32, s32);
 s32 SeasonStats_CalcOps(void *arg0) {
     extern s32 SeasonStats_CalcSlugging(void *);
     s32 temp = SeasonStats_CalcSlugging(arg0);
@@ -502,10 +502,10 @@ extern "C" u32 LeagueBests_CalcBatterScore(void *arg0, s32 arg1, s32 arg2) {
     u32 s;
     LeagueBests_Init(buf);
     LeagueBests_GetValue((s32 *)buf, 0);
-    r = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 0), 100, Player_GetSeasonHits(arg1), 100);
-    r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 1), 0, Player_GetSeasonHomeRuns(arg1), 100);
-    r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 2), 20, Player_GetSeasonRunsBattedIn(arg1), 100);
-    s = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 4), 250, Player_GetSeasonAverage(arg1), 100);
+    r = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 0), 100, Player_GetSeasonHits((void *)arg1), 100);
+    r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 1), 0, Player_GetSeasonHomeRuns((void *)arg1), 100);
+    r += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 2), 20, Player_GetSeasonRunsBattedIn((void *)arg1), 100);
+    s = PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 4), 250, Player_GetSeasonAverage((void *)arg1), 100);
     s += PerformanceScore_CalcPoints(LeagueBests_GetValue((s32 *)arg0, 5), 600, ((s32 (*)(s32))Player_GetSeasonOps)(arg1), 100);
     return r + PerformanceScore_ScaleByAtBats((void *)arg1, s);
 }
@@ -516,8 +516,6 @@ extern "C" u32 LeagueBests_CalcBatterScore(void *arg0, s32 arg1, s32 arg2) {
 extern s32 fn_1_5904D4(void *);
 extern s32 fn_1_590478(void *);
 extern void Player_GetSeasonStrikeoutsPerNine(void);
-extern void Player_GetSeasonEra(void);
-extern int Player_IsSeasonPitchingQualified(void* arg0);
 extern void Player_GetSeasonSaves(u16);
 extern void fn_1_59031C(void);
 extern void Player_GetSeasonWins(u16);
@@ -568,9 +566,7 @@ extern unsigned int SeasonPitching_GetGamesStarted(unsigned int*);
 void Player_GetSeasonGamesStarted(void) { SeasonPitching_GetGamesStarted(Player_GetSeasonStatsById()); }
 
 extern int SeasonPitching_GetGames(void);
-extern void *SeasonPitching_GetOuts(void *);
 extern int SeasonPitching_GetStrikeouts(void *);
-extern int Stats_CalcPerNine(int, void *);
 unsigned int SeasonPitching_GetGamesStarted(unsigned int* arg0) {
     return arg0[1] >> 22;
 }
@@ -587,8 +583,8 @@ void Player_GetSeasonStrikeoutsPerNine(void) { SeasonPitching_CalcStrikeoutsPerN
 
 int SeasonPitching_CalcStrikeoutsPerNine(void *arg0) {
     if (SeasonPitching_GetGames() != 0) {
-        void *v = SeasonPitching_GetOuts(arg0);
-        return Stats_CalcPerNine(SeasonPitching_GetStrikeouts(arg0) * 3, v);
+        void *v = (void *)SeasonPitching_GetOuts(arg0);
+        return Stats_CalcPerNine(SeasonPitching_GetStrikeouts(arg0) * 3, (s32)v);
     }
     return 0;
 }
@@ -1165,12 +1161,8 @@ int Roster_IsMajorsFielder(void *arg0) {
     return ret;
 }
 
-extern s32 TeamNews_HasLevelMove(void *, void *);
-extern void TeamNews_AddLevelMove(void *, void *);
 void Roster_SetSlotLevel(void *arg0, int arg1);
 #pragma cplusplus on
-extern "C" s32 TeamNews_HasLevelMove(void *, void *);
-extern "C" void TeamNews_AddLevelMove(void *, void *);
 extern "C" void Roster_SetSlotLevel(void *arg0, int arg1);
 extern "C" int Roster_IsPlayerInMajors(void *arg0);
 /* Moves a player between the majors and the minors and, if wanted, writes it down as a transaction. */
@@ -1218,7 +1210,7 @@ u8 Roster_CountPitchers(void *arg0) {
 }
 
 extern s32 Roster_CountMajorsPlayers(void *);
-extern u32 *Player_GetConditionData(void *);
+extern u8 *Player_GetConditionData(u32);
 extern s32 Roster_CountFitFielders(void *);
 extern s32 Player_IsMoveLocked(void *);
 s32 Roster_CountMajorsPlayers(void *arg0) {
@@ -1277,7 +1269,7 @@ u8 Roster_CountMajorsPitchers(void *arg0) {
 
 typedef struct { u32 a : 8; u32 b : 8; u32 c : 16; } Bits591B18;
 s32 fn_1_591B18(void *arg0) {
-    Bits591B18 *p = (Bits591B18 *)Player_GetConditionData(arg0);
+    Bits591B18 *p = (Bits591B18 *)Player_GetConditionData((u32)arg0);
     if (p) {
         BOOL ret = FALSE;
         if (p->b != 0 || Player_IsMoveLocked(arg0)) ret = TRUE;

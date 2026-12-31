@@ -12,6 +12,11 @@
 #include "game/roster/pitch_chart.h"
 #include "game/roster/player_code.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/life/life_school_panel.h"
+#include "game/season/season_dates.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -111,10 +116,7 @@ typedef struct Unk4A2BC4Msg {
     s16 unk8;
     s16 unkA;
 } Unk4A2BC4Msg;
-extern s32 Season_GetCalendar(void);
-extern s32 Season_GetYear(s32);
-extern s32 Season_GetMonth(s32);
-extern s32 Season_GetDayOfMonth(s32);
+extern s32 Season_GetMonth(void *);
 extern void Life_AddHistoryEntry(void *);
 static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
 {
@@ -129,7 +131,6 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
     return 0;
 }
 s32 Life_GetSpouse(void);
-extern u16 *LifeText_GetName(int, int);
 extern void Screen_AttachNode();
 
 
@@ -342,11 +343,13 @@ s32 LifeHelpText_CountPages(s32 arg0) {
     return lbl_1_data_13BF88[arg0]->unkC;
 }
 
-void *LifeHelpText_GetTitle(s32 arg0, s32 arg1) {
+void *LifeHelpText_GetTitle(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     return FileData_GetAddress(0xF3C, lbl_1_data_13BF88[arg0]->unk4[arg1]);
 }
 
-void *LifeHelpText_GetBody(s32 arg0, s32 arg1) {
+void *LifeHelpText_GetBody(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     return FileData_GetAddress(0xF3C, lbl_1_data_13BF88[arg0]->unk8[arg1]);
 }
 
@@ -413,7 +416,6 @@ extern "C" {
 extern void *memset(void *, int, unsigned long);
 extern TextBox48CA30 *Label_Add(void *, s32, s32);
 extern void LifeHistory_GetKindText(u8 *);
-extern s32 Season_GetClubId(u32);
 extern u16 lbl_1_bss_1D878[46];
 }
 #define message48CA30(group, index) ((u16 *(*)(s32, s32))LifeText_Get)(group, index)
@@ -482,7 +484,7 @@ extern "C" void LifeHistoryLine_WriteText(void *arg0, void *parent, s32 arg2, s3
         first = asText48CA30(fn48DC50_48CA30(event));
         second = asText48CA30(message48CA30(0x24, event->what));
         {
-            u16 *position = asText48CA30(LifeText_GetName(0, Season_GetClubId(event->extra) - 1));
+            u16 *position = asText48CA30((u16 *)LifeText_GetName(0, Season_GetClubId(event->extra) - 1));
             copyText48CA30(lbl_1_bss_1D878, first);
             addText48CA30(lbl_1_bss_1D878, position);
         }
@@ -492,7 +494,7 @@ extern "C" void LifeHistoryLine_WriteText(void *arg0, void *parent, s32 arg2, s3
         memset(lbl_1_bss_1D878, 0xFFFF, 0x5C);
         first = asText48CA30(fn48DC50_48CA30(event));
         {
-            u16 *position = asText48CA30(LifeText_GetName(0, Season_GetClubId(event->what) - 1));
+            u16 *position = asText48CA30((u16 *)LifeText_GetName(0, Season_GetClubId(event->what) - 1));
             copyText48CA30(lbl_1_bss_1D878, first);
             addText48CA30(lbl_1_bss_1D878, position);
         }
@@ -501,7 +503,7 @@ extern "C" void LifeHistoryLine_WriteText(void *arg0, void *parent, s32 arg2, s3
     case 5:
         memset(lbl_1_bss_1D878, 0xFFFF, 0x5C);
         second = asText48CA30(fn48DC50_48CA30(event));
-        first = asText48CA30(LifeText_GetName(0, Season_GetClubId(event->what) - 1));
+        first = asText48CA30((u16 *)LifeText_GetName(0, Season_GetClubId(event->what) - 1));
         copyText48CA30(lbl_1_bss_1D878, message48CA30(0x2A, 2));
         addText48CA30(lbl_1_bss_1D878, first);
         addText48CA30(lbl_1_bss_1D878, second);
@@ -572,9 +574,9 @@ void Life_AddHistoryEvent(s16 arg0, s16 arg1) {
     msg.unk6 = 0;
     msg.unk8 = 0;
     msg.unkA = 0;
-    msg.year = Season_GetYear(Season_GetCalendar()) - 1900;
-    msg.month = Season_GetMonth(Season_GetCalendar());
-    msg.day = Season_GetDayOfMonth(Season_GetCalendar());
+    msg.year = (s32)Season_GetYear((void *)Season_GetCalendar()) - 1900;
+    msg.month = Season_GetMonth((void *)Season_GetCalendar());
+    msg.day = Season_GetDayOfMonth((void *)Season_GetCalendar());
     msg.unk4 = arg0;
     msg.unk6 = arg1;
     Life_AddHistoryEntry(&msg);
@@ -591,9 +593,9 @@ void Life_AddHistoryEventOnce(s32 arg0, u32 arg1) {
         msg.unk6 = 0;
         msg.unk8 = 0;
         msg.unkA = 0;
-        msg.year = Season_GetYear(Season_GetCalendar()) - 1900;
-        msg.month = Season_GetMonth(Season_GetCalendar());
-        msg.day = Season_GetDayOfMonth(Season_GetCalendar());
+        msg.year = (s32)Season_GetYear((void *)Season_GetCalendar()) - 1900;
+        msg.month = Season_GetMonth((void *)Season_GetCalendar());
+        msg.day = Season_GetDayOfMonth((void *)Season_GetCalendar());
         msg.unk4 = arg0;
         msg.unk6 = arg1;
         Life_AddHistoryEntry(&msg);
@@ -610,9 +612,9 @@ void Life_AddMeetingToHistory(s16 arg0) {
     msg.unk6 = 0;
     msg.unk8 = 0;
     msg.unkA = 0;
-    msg.year = Season_GetYear(Season_GetCalendar()) - 1900;
-    msg.month = Season_GetMonth(Season_GetCalendar());
-    msg.day = Season_GetDayOfMonth(Season_GetCalendar());
+    msg.year = (s32)Season_GetYear((void *)Season_GetCalendar()) - 1900;
+    msg.month = Season_GetMonth((void *)Season_GetCalendar());
+    msg.day = Season_GetDayOfMonth((void *)Season_GetCalendar());
     msg.unk4 = 8;
     msg.unk6 = arg0;
     Life_AddHistoryEntry(&msg);
@@ -628,9 +630,9 @@ void Life_AddTitleToHistory(s32 arg0) {
     msg.unk6 = 0;
     msg.unk8 = 0;
     msg.unkA = 0;
-    msg.year = Season_GetYear(Season_GetCalendar()) - 1900;
-    msg.month = Season_GetMonth(Season_GetCalendar());
-    msg.day = Season_GetDayOfMonth(Season_GetCalendar());
+    msg.year = (s32)Season_GetYear((void *)Season_GetCalendar()) - 1900;
+    msg.month = Season_GetMonth((void *)Season_GetCalendar());
+    msg.day = Season_GetDayOfMonth((void *)Season_GetCalendar());
     msg.unk4 = 1;
     msg.unk6 = arg0;
     Life_AddHistoryEntry(&msg);
@@ -673,9 +675,9 @@ void Life_AddTransferToHistory(s32 arg0, u16 arg1) {
     msg.unk6 = 0;
     msg.unk8 = 0;
     msg.unkA = 0;
-    msg.year = Season_GetYear(Season_GetCalendar()) - 1900;
-    msg.month = Season_GetMonth(Season_GetCalendar());
-    msg.day = Season_GetDayOfMonth(Season_GetCalendar());
+    msg.year = (s32)Season_GetYear((void *)Season_GetCalendar()) - 1900;
+    msg.month = Season_GetMonth((void *)Season_GetCalendar());
+    msg.day = Season_GetDayOfMonth((void *)Season_GetCalendar());
     msg.unk4 = 3;
     msg.unk6 = arg0;
     msg.unk8 = arg1;
@@ -692,9 +694,9 @@ void Life_AddSigningToHistory(s32 arg0, s32 arg1) {
     msg.unk6 = 0;
     msg.unk8 = 0;
     msg.unkA = 0;
-    msg.year = Season_GetYear(Season_GetCalendar()) - 1900;
-    msg.month = Season_GetMonth(Season_GetCalendar());
-    msg.day = Season_GetDayOfMonth(Season_GetCalendar());
+    msg.year = (s32)Season_GetYear((void *)Season_GetCalendar()) - 1900;
+    msg.month = Season_GetMonth((void *)Season_GetCalendar());
+    msg.day = Season_GetDayOfMonth((void *)Season_GetCalendar());
     msg.unk4 = 5;
     msg.unk6 = arg0;
     msg.unk8 = arg1;
@@ -711,9 +713,9 @@ void Life_AddChildToHistory(s16 arg0) {
     msg.unk6 = 0;
     msg.unk8 = 0;
     msg.unkA = 0;
-    msg.year = Season_GetYear(Season_GetCalendar()) - 1900;
-    msg.month = Season_GetMonth(Season_GetCalendar());
-    msg.day = Season_GetDayOfMonth(Season_GetCalendar());
+    msg.year = (s32)Season_GetYear((void *)Season_GetCalendar()) - 1900;
+    msg.month = Season_GetMonth((void *)Season_GetCalendar());
+    msg.day = Season_GetDayOfMonth((void *)Season_GetCalendar());
     msg.unk4 = 10;
     msg.unk6 = arg0;
     Life_AddHistoryEntry(&msg);
@@ -838,17 +840,14 @@ typedef struct {
 } Self48DE8C;
 extern void LifeInputPanel_Build(void *);
 extern void *LifeInputPanel_GetGroup(void *);
-extern Vc48DE8C *Screen_CreatePanel(void *, s32);
 extern V48DE8C SeasonLayout_GetPicturePosition(s32, s32);
 extern s32 __cvt_fp2unsigned(f32);
-extern Vc48DE8C *CursorFrame_New(void *, s32);
-extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern s32 lbl_1_data_13C020[];
 void LifeHobbyPanel_Build(Self48DE8C *self)
 {
     u32 i;
     LifeInputPanel_Build(self);
-    self->x134 = Screen_CreatePanel(LifeInputPanel_GetGroup(self), 1);
+    self->x134 = (Vc48DE8C *)Screen_CreatePanel(LifeInputPanel_GetGroup(self), 1);
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(self->x134), (s32)(0));
     const V48DE8C &a = SeasonLayout_GetPicturePosition(0xfa3, 0x401b8724);
     const V48DE8C &b = SeasonLayout_GetPicturePosition(0xfa3, 0x401b8728);
@@ -869,7 +868,7 @@ void LifeHobbyPanel_Build(Self48DE8C *self)
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->items[(u8)i], self->xbb0.x + (f32)(self->xbc0 * m), self->xbb0.y + (f32)(self->xbc4 * r));
     }
     ListCursor_InitGrid(self->xb44, 9, 3, 1, 0);
-    self->xb40 = CursorFrame_New(LifeInputPanel_GetGroup(self), 0);
+    self->xb40 = (Vc48DE8C *)CursorFrame_New(LifeInputPanel_GetGroup(self), 0);
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(self->xb40), (s32)(0));
     CursorFrame_FitPictureFromFile(self->xb40, 0xfa3, 0x401b8a7c, 1);
     self->xb40->v10(0);

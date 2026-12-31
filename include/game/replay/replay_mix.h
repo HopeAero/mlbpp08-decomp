@@ -46,6 +46,11 @@ void Replay_RestoreLooseBat(void *, void *);
 void Replay_ReadKey(u8 *, u8 *, u16, s32);
 void fn_1_537B38(void *, void *);
 void Replay_RestoreOnDeckLook(void *, void *, void *);
+void Replay_RestorePitcherMotion(u8 *, void *, void *);
+void Replay_RestorePlateUmpireMotion(void *, void *, void *);
+void Replay_RestoreBatterMotion(void *, void *, void *, void *, void *);
+void Replay_RestoreCatcherMotion(void *, void *, void *);
+void Replay_StoreFielderLook(void *, void *);
 
 #ifdef __cplusplus
 }

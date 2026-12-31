@@ -33,6 +33,7 @@ void Anim_SetFourWayCross(void *, f32);
 f32 Anim_GetFourWayShare(void *);
 f32 Anim_GetFourWayCross(void *);
 void Anim_SetPoseOn(void *, s32);
+void Anim_SetPoseChange(void *, void *);
 
 #ifdef __cplusplus
 }

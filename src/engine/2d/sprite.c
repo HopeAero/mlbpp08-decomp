@@ -5,6 +5,9 @@
 #include "engine/2d/pane.h"
 #include "engine/file/depth_clear.h"
 #include "engine/system/tex_set.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/gfx.h"
+#include "engine/gfx/render_state.h"
 
 #pragma cplusplus on
 struct VObj8001CF04 {
@@ -115,23 +118,19 @@ extern "C" void *Sprite_Destroy(Owner8001D140 *arg0, s32 arg1) {
 
 /* Takes picture number arg2 of a loaded file, fixes its image and palette pointers and shows it. */
 void Sprite_LoadImage(s32 arg0, s32 arg1, s32 arg2) {
-    void *FileData_GetAddress(s32, s32);
-    s32 FileData_LoadTexture(s32, s32);
-    s32 FileData_LoadPalette(s32, s32);
     void Sprite_SetImage(s32, s32 *);
     s32 *entry;
     s32 present;
     entry = FileData_GetAddress(arg1, arg2);
     present = entry != NULL;
     if (present) {
-        entry[2] = FileData_LoadTexture(arg1, entry[2]);
-        entry[3] = FileData_LoadPalette(arg1, entry[3]);
+        entry[2] = (s32)FileData_LoadTexture(arg1, entry[2]);
+        entry[3] = (s32)FileData_LoadPalette(arg1, entry[3]);
     }
     Sprite_SetImage(arg0, entry);
 }
 
 #pragma cplusplus on
-extern "C" Res8001D25C *RenderState_GetOverlay(void);
 extern "C" f64 pow(f64, f64);
 extern "C" u32 __cvt_fp2unsigned(f32);
 #pragma optimize_for_size on
@@ -194,7 +193,7 @@ extern "C" s32 Sprite_SetImage(u8 *arg0, u8 *arg1) {
                 (*slot)->vf08();
                 *slot = 0;
             }
-            res = RenderState_GetOverlay();
+            res = (Res8001D25C *)RenderState_GetOverlay();
             if (res != 0) {
                 res->refCount++;
                 *slot = res;
@@ -251,18 +250,8 @@ static inline Mtx44_8001D4CC *Projection_8001D4CC(void *r) { return &((Renderer_
 #pragma fp_contract off
 void Sprite_Draw(void *arg0) {
     extern s32 gGraphics;
-    extern void RenderState_Use(void **);
-    extern void *Gfx_GetTextures(s32);
-    extern void Gfx_SetTextured(s32, s32);
-    extern void Gfx_SetViewport(s32, Viewport_8001D4CC *);
-    extern Viewport_8001D4CC *Gfx_GetViewport(s32);
-    extern void fn_80045DF8(s32, Mtx34_8001D4CC *);
-    extern void Gfx_SetProjection(s32, Mtx44_8001D4CC *);
-    extern void fn_80046030(s32, Mtx34_8001D4CC *);
-    extern void Gfx_SetVirtualScreenCamera(s32);
-    extern void Gfx_DrawTexturedRect(s32, Vec4_8001D4CC *, Vec4_8001D4CC *, f32 *, s32, f32);
     extern void TexSet_LoadImage(void *, void *, s32);
-    extern void Mtx_MultVec4(Vec4_8001D4CC *, Mtx34_8001D4CC *, Vec4_8001D4CC *);
+    extern void Mtx_MultVec4(f32 *, void *, void *);
     extern void *memcpy(void *, const void *, u32);
     PictureRect_8001D4CC *self = arg0;
     Mtx44_8001D4CC projection;
@@ -283,30 +272,30 @@ void Sprite_Draw(void *arg0) {
         return;
     }
     RenderState_Use(self->renderState);
-    TexSet_Reset(Gfx_GetTextures(gGraphics));
+    TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
     if (self->picture->image != 0) {
-        TexSet_LoadImage(Gfx_GetTextures(gGraphics), self->picture->image, 0);
+        TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), self->picture->image, 0);
         if (self->picture->palette != 0) {
             Gfx_GetTextures(gGraphics);
             if (((s32 (*)(void *))(u32)Texture_IsBadPalette)(self->picture->palette) == 0) {
-                TexSet_LoadPalette(Gfx_GetTextures(gGraphics), self->picture->palette, 0);
+                TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), self->picture->palette, 0);
             }
         }
-        Gfx_SetTextured(gGraphics, 1);
+        Gfx_SetTextured((void *)gGraphics, 1);
     } else {
-        Gfx_SetTextured(gGraphics, 0);
+        Gfx_SetTextured((void *)gGraphics, 0);
     }
     Pane_SetScissor(self);
     SetVec4_8001D4CC(&corners, 0.0f, 0.0f, 0.0f, 0.0f);
     SetVec4_8001D4CC(&first, self->rect.left, self->rect.top, 0.0f, 1.0f);
     SetVec4_8001D4CC(&unused, 0.0f, 0.0f, 0.0f, 0.0f);
     SetVec4_8001D4CC(&second, self->rect.right, self->rect.bottom, 0.0f, 1.0f);
-    Mtx_MultVec4(&firstPlaced, &self->placement, &first);
+    Mtx_MultVec4((f32 *)&firstPlaced, &self->placement, &first);
     first.x = firstPlaced.x;
     first.y = firstPlaced.y;
     first.z = firstPlaced.z;
     first.w = firstPlaced.w;
-    Mtx_MultVec4(&secondPlaced, &self->placement, &second);
+    Mtx_MultVec4((f32 *)&secondPlaced, &self->placement, &second);
     second.x = secondPlaced.x;
     second.y = secondPlaced.y;
     second.z = secondPlaced.z;
@@ -319,8 +308,8 @@ void Sprite_Draw(void *arg0) {
     memcpy(&projection, Projection_8001D4CC((void *)gGraphics), 0x40);
     modelView = ((Renderer_8001D4CC *)gGraphics)->modelView;
     view = ((Renderer_8001D4CC *)gGraphics)->view;
-    viewport = *Gfx_GetViewport(gGraphics);
-    Gfx_SetVirtualScreenCamera(gGraphics);
+    viewport = *(Viewport_8001D4CC *)Gfx_GetViewport(gGraphics);
+    Gfx_SetVirtualScreenCamera((void *)gGraphics);
     uv.x = self->uv.left;
     uv.y = self->uv.top;
     uv.z = self->uv.right;
@@ -342,11 +331,11 @@ void Sprite_Draw(void *arg0) {
         uv.z = texelWidth * (uv.z * (f32)image->width - self->inset);
         uv.w = texelHeight * (uv.w * (f32)self->picture->image->height - self->inset);
     }
-    Gfx_DrawTexturedRect(gGraphics, &corners, &uv, self->tint, 1, z);
-    Gfx_SetProjection(gGraphics, &projection);
-    fn_80045DF8(gGraphics, &modelView);
-    fn_80046030(gGraphics, &view);
-    Gfx_SetViewport(gGraphics, &viewport);
+    Gfx_DrawTexturedRect((void *)gGraphics, (f32 *)&corners, (f32 *)&uv, self->tint, 1, z);
+    Gfx_SetProjection((void *)gGraphics, &projection);
+    fn_80045DF8((void *)gGraphics, &modelView);
+    fn_80046030((void *)gGraphics, &view);
+    Gfx_SetViewport((void *)gGraphics, &viewport);
 }
 #pragma pop
 

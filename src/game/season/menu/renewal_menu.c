@@ -36,6 +36,7 @@
 #include "game/season/ui/roster_panel.h"
 #include "game/ui/batter_grade_row.h"
 #include "game/ui/scroll_window.h"
+#include "game/ui/page_scroll_list.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -227,7 +228,6 @@ static inline void fn_1_62B924_u8(u8 k, s32 a) { Standings_GetLeagueRow((void *)
 extern s32 Roster_GetTeamSize(s32, s32);
 extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
-s32 ScrollListBase_GetIndex(void *);
 #pragma cplusplus on
 class VCls58 {
 public:
@@ -2156,7 +2156,7 @@ extern "C" void RenewalMenu_HandleRenewalInput(S64135C *arg0) {
             RosterPanel_ShowNextPage(arg0->m32dc);
         } else if (arg0->list->vf38() != 0) {
             if (arg0->count != 0) {
-                arg0->cursor = ScrollListBase_GetIndex(arg0->list);
+                arg0->cursor = (s32)ScrollListBase_GetIndex(arg0->list);
                 if (Input_IsAcceptPressed(0) != 0) {
                     CursorFrame_SetStill(TabbedRowList_GetCursor(arg0->list), 1);
                     RenewalMenu_ShowSelectedOffer(arg0, arg0->cursor);
@@ -2341,7 +2341,7 @@ extern "C" void RenewalMenu_FinishOfferSlide(void *arg0) {
 
 #pragma cplusplus on
 extern "C" s32 OfferDialog_GetSalary(void *);
-extern "C" s32 OfferDialog_GetYears(void *);
+extern "C" void *OfferDialog_GetYears(void *);
 extern "C" void RenewalMenu_RefreshProjectedRoster(void *);
 extern "C" s32 RenewalMenu_AreOffersUnchanged(void *);
 extern "C" void *TabbedRowList_GetCursor(void *);
@@ -2350,7 +2350,7 @@ extern "C" void RenewalMenu_TakeAnswer(void *arg0) {
     s32 r = OfferDialog_GetChoice(*(void **)((u8 *)arg0 + *(u8 *)((u8 *)arg0 + 0x2ba8) * 4 + 0x32d0));
     if (r == 2) {
         *(s32 *)((u8 *)arg0 + *(s32 *)((u8 *)arg0 + 0x2bac) * 4 + 0x2bb0) = OfferDialog_GetSalary(*(void **)((u8 *)arg0 + *(u8 *)((u8 *)arg0 + 0x2ba8) * 4 + 0x32d0));
-        *(s32 *)((u8 *)arg0 + *(s32 *)((u8 *)arg0 + 0x2bac) * 4 + 0x2c60) = OfferDialog_GetYears(*(void **)((u8 *)arg0 + *(u8 *)((u8 *)arg0 + 0x2ba8) * 4 + 0x32d0));
+        *(s32 *)((u8 *)arg0 + *(s32 *)((u8 *)arg0 + 0x2bac) * 4 + 0x2c60) = (s32)OfferDialog_GetYears(*(void **)((u8 *)arg0 + *(u8 *)((u8 *)arg0 + 0x2ba8) * 4 + 0x32d0));
         *(u8 *)((u8 *)arg0 + *(s32 *)((u8 *)arg0 + 0x2bac) + 0x2e78) = 0;
         RenewalPlayerList_SetSalaryFigures((VCls58 *)*(void **)((u8 *)arg0 + 0x32d8), *(s32 *)((u8 *)arg0 + 0x2bac),
                     *(s32 *)((u8 *)arg0 + *(s32 *)((u8 *)arg0 + 0x2bac) * 4 + 0x2bb0),
@@ -2463,11 +2463,11 @@ s32 RenewalMenu_AreOffersUnchanged(void *arg0) {
 
 #pragma cplusplus on
 extern "C" u32 lbl_1_data_156C38[2];
-extern "C" void *Screen_GetLayer(void *, s32);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void *RosterPanel_New(void *);
 extern "C" void *OfferDialog_New(void *, void *, s32, s32);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern "C" void YesNoWindow_SetText(void *, s32, s32, s32, s32);
+extern "C" void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 /* Creates the renewal controls and confirmation window. */
 extern "C" void RenewalMenu_BuildRenewalControls(void *arg0) {
     u8 *p;
@@ -2482,36 +2482,36 @@ extern "C" void RenewalMenu_BuildRenewalControls(void *arg0) {
     src = lbl_1_data_156C38;
     p = self;
     for (i = 0; i < 2; i++) {
-        *(void **)(p + 0x32C8) = SeasonButton_New(Screen_GetLayer(self, 0xC), i);
+        *(void **)(p + 0x32C8) = SeasonButton_New((void *)Screen_GetLayer(self, 0xC), i);
         Pane_SetRoot(*(void **)(p + 0x32C8), 0);
         SeasonLayout_GetPicturePosition(pos0, 0x8E1, *src);
         Pane_SetPos(*(void **)(p + 0x32C8), pos0);
         p += 4;
         src++;
     }
-    *(void **)(self + 0x32DC) = RosterPanel_New(Screen_GetLayer(self, 9));
+    *(void **)(self + 0x32DC) = RosterPanel_New((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(*(void **)(self + 0x32DC), 0);
     SeasonLayout_GetPicturePosition(pos1, 0x8E1, 0x40000074);
     Pane_SetPos(*(void **)(self + 0x32DC), pos1);
     RosterPanel_SetMode(*(void **)(self + 0x32DC), 2);
-    *(void **)(self + 0x32D8) = RenewalPlayerList_New(self, Screen_GetLayer(self, 9));
+    *(void **)(self + 0x32D8) = RenewalPlayerList_New(self, (void *)Screen_GetLayer(self, 9));
     SeasonLayout_GetPicturePosition(pos2, 0x8E1, 0x4000007C);
     (*(VObj641C90 **)(self + 0x32D8))->vf28(pos2);
     p = self;
     for (i = 0; i < 2; i++) {
-        *(void **)(p + 0x32D0) = OfferDialog_New(self, Screen_GetLayer(self, 9), i != 0, 0);
+        *(void **)(p + 0x32D0) = OfferDialog_New(self, (void *)Screen_GetLayer(self, 9), i != 0, 0);
         SeasonLayout_GetPicturePosition(pos3, 0x8E1, 0x40000080);
         Pane_SetPos(OfferDialog_GetRoot(*(void **)(p + 0x32D0)), pos3);
         ((VObj64160C *)OfferDialog_GetRoot(*(void **)(p + 0x32D0)))->vf10(0);
         p += 4;
     }
-    *(void **)(self + 0x32C4) = CursorFrame_New(Screen_GetLayer(self, 9), 0);
+    *(void **)(self + 0x32C4) = CursorFrame_New((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(*(void **)(self + 0x32C4), 0);
-    *(void **)(self + 0x32E0) = YesNoWindow_Add(Screen_GetLayer(self, 0xD), 1, 5, 0, 1);
+    *(void **)(self + 0x32E0) = YesNoWindow_Add((void *)Screen_GetLayer(self, 0xD), 1, 5, 0, 1);
     fn_1_4C488(*(void **)(self + 0x32E0), 0);
     {
         s32 r = Text_GetSeasonText(0x16, 0);
-        YesNoWindow_SetText(*(void **)(self + 0x32E0), r, 1, 0, 0x19);
+        YesNoWindow_SetText(*(void **)(self + 0x32E0), (void *)r, 1, 0, 0x19);
     }
 }
 #pragma cplusplus reset

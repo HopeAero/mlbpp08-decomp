@@ -21,6 +21,11 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/panel.h"
 #include "engine/2d/picture_group.h"
+#include "engine/file/file_data.h"
+#include "game/arrange/arrange_team.h"
+#include "game/menu/boot_scene.h"
+#include "game/menu/keyboard.h"
+#include "game/ui/team_logo.h"
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -39,7 +44,6 @@ struct VObjC0 {
 };
 #pragma cplusplus reset
 
-extern s32 FileData_LoadPalette(s32, s32);
 extern void Math_ClearVec4(f32 *);
 extern void *Screen_GetLayer(void *, s32);
 typedef struct { s32 a[4]; } Tbl3368;
@@ -110,7 +114,6 @@ extern void *lbl_1_data_4920[62];
 void MenuScreen_Refresh(void *);
 void Screen_AddHelpItem(void *, s32);
 void Screen_SetState(void *, s32);
-extern u8 *Arrange_GetEditedSlot(void);
 extern void *memcpy(void *, const void *, u32);
 
 
@@ -213,7 +216,6 @@ void TeamMark_BuildInitial(u8 *arg0) {
     Pane_SetPos(*(void **)(arg0 + 0x4EC), v);
 }
 
-extern void TeamLogo_SetKind(void *, s32);
 /* Creates the place of the MLB logo in the icon of a team. */
 void TeamMark_BuildLogo(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
@@ -273,7 +275,7 @@ void TeamMark_SetState(void *arg0, u32 arg1) {
     }
     M2C_FIELD(arg0, u32 *, 0x1E0) = arg1;
     ids = lbl_1_rodata_3020;
-    M2C_FIELD(arg0, s32 *, 0x3D8) = FileData_LoadPalette(0x219, ids.v[TeamMark_GetState(arg0)]);
+    M2C_FIELD(arg0, s32 *, 0x3D8) = (s32)FileData_LoadPalette(0x219, ids.v[TeamMark_GetState(arg0)]);
 }
 #pragma opt_common_subs reset
 
@@ -308,7 +310,7 @@ void TeamMark_ShowState(void *arg0, u8 *arg1) {
 }
 #pragma dont_inline reset
 
-void NumberText_SetValue(void *, void *, s32, s32);
+void NumberText_SetValue(void *, s32, s32, s32);
 void TeamMark_SetMode(void *, s32);
 typedef struct Ids49964 { s32 v[38]; } Ids49964;
 static const Ids49964 lbl_1_rodata_3030 = { {
@@ -322,7 +324,7 @@ static const Ids49964 lbl_1_rodata_3030 = { {
 } };
 /* Writes the number of the team in its icon. */
 void TeamMark_SetNumber(void *arg0, void *arg1) {
-    NumberText_SetValue(M2C_FIELD(arg0, void **, 0x4F0), arg1, 1, 0);
+    NumberText_SetValue(M2C_FIELD(arg0, void **, 0x4F0), (s32)arg1, 1, 0);
 }
 
 #pragma opt_common_subs off
@@ -386,7 +388,7 @@ extern "C" void TeamMark_SetColor(void *a, s32 b) {
         s32 t37[4] = {0x40016900, 0x40016900, 0x40016900, 0x40016900};
         s32 *list[38] = {t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19, t20, t21, t22, t23, t24, t25, t26, t27, t28, t29, t30, t31, t32, t33, t34, t35, t36, t37};
         ((void (*)(void *, void *))Picture_SetPalettes)(p + 0x3E0, p + 0x4E0);
-        *(s32 *)(p + 0x4E8) = FileData_LoadPalette(0x219, list[*(s32 *)(p + 0x4F4)][*(s32 *)(p + 0x4F8)]);
+        *(s32 *)(p + 0x4E8) = (s32)FileData_LoadPalette(0x219, list[*(s32 *)(p + 0x4F4)][*(s32 *)(p + 0x4F8)]);
     }
 }
 #pragma use_lmw_stmw reset
@@ -398,14 +400,12 @@ s32 TeamMark_GetMode(void *arg0) {
 }
 
 extern void TeamMark_SetMode(void *, s32);
-extern s32 Team_IsMlb(void *);
-extern void TeamLogo_SetTeam(void *, void *);
 extern void TeamInitial_SetLetter(void *);
 extern void TeamMark_SetNumber(void *, void *);
 /* Shows the logo of a club in the icon. */
 void TeamMark_ShowClubLogo(void *arg0, void *arg1) {
-    if (Team_IsMlb(arg1) != 0) {
-        TeamLogo_SetTeam(M2C_FIELD(arg0, void **, 0x4FC), arg1);
+    if (Team_IsMlb((s32)arg1) != 0) {
+        TeamLogo_SetTeam(M2C_FIELD(arg0, void **, 0x4FC), (s32)arg1);
         TeamMark_SetMode(arg0, 1);
     }
 }
@@ -550,7 +550,7 @@ void *TeamNameMenu_Create(u8 *arg0) {
     *(s32 *)(arg0 + 0x2B54) = 0;
     *(s32 *)(arg0 + 0x2B58) = 0;
     *(s32 *)(arg0 + 0x2BC8) = 0;
-    memcpy(arg0 + 0x2CF0, Arrange_GetEditedSlot() + 0x42, 0x14);
+    memcpy(arg0 + 0x2CF0, (u8 *)Arrange_GetEditedSlot() + 0x42, 0x14);
     *(u16 *)(arg0 + 0x2D04) = 0xFFFF;
     return arg0;
 }
@@ -622,7 +622,7 @@ void TeamPanel_SetInitial(void *, s32);
 void TeamPanel_SetInitialColor(void *, s32);
 void fn_1_E4000(void *, void *);
 void Keyboard_SetLetterSet(void *, s32);
-s32 TextField_TypeChar(void *, s32);
+s32 TextField_TypeChar(void *, u16 *);
 void TextField_EraseAt(void *, s32);
 void TextField_CursorLeft(void *);
 
@@ -771,8 +771,6 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
-s32 Keyboard_GoToFirstColumn(void *);
-s32 Keyboard_GoToLastColumn(void *);
 void fn_1_E4000(void *, void *);
 void * TextField_GetChars(void *);
 void TeamPanel_SetName(void *, void *);
@@ -788,7 +786,7 @@ void TeamNameMenu_UpdateButtons(void * self_) {
         return;
     c0:
         (TeamNameMenu_SetOnKeyboard)(self, 1);
-        Keyboard_GoToFirstColumn(fn_1_CA6F4(self));
+        Keyboard_GoToFirstColumn((u8 *)fn_1_CA6F4(self));
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         return;
     c1:
@@ -826,13 +824,13 @@ void TeamNameMenu_UpdateButtons(void * self_) {
         if (ListCursor_GetIndex(self + 0x2B5C) == 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             (TeamNameMenu_SetOnKeyboard)(self, 1);
-            Keyboard_GoToLastColumn(fn_1_CA6F4(self));
+            Keyboard_GoToLastColumn((u8 *)fn_1_CA6F4(self));
         }
     } else if (Input_IsRightPressed(0)) {
         if (ListCursor_GetIndex(self + 0x2B5C) == 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             (TeamNameMenu_SetOnKeyboard)(self, 1);
-            Keyboard_GoToFirstColumn(fn_1_CA6F4(self));
+            Keyboard_GoToFirstColumn((u8 *)fn_1_CA6F4(self));
         }
     } else if (Input_IsUpPressed(0)) {
         ListCursor_MoveUp(self + 0x2B5C);
@@ -857,7 +855,7 @@ extern "C" int TeamNameMenu_SelectOption(void *arg0) {
 #pragma cplusplus on
 /* Adds a letter to the name of the team. */
 extern "C" void TeamNameMenu_TypeLetter(VObj48DB4 *arg0, s32 arg1) {
-    if (TextField_TypeChar(fn_1_CA6FC(arg0), arg1) != 0) {
+    if (TextField_TypeChar(fn_1_CA6FC(arg0), (u16 *)arg1) != 0) {
         ListCursor_SetIndex((u8 *)arg0 + 0x2B5C, 3);
         arg0->vF0();
         TeamNameMenu_SetOnKeyboard(arg0, 0);
@@ -908,7 +906,7 @@ extern "C" void TeamNameMenu_DeleteLetter(void *arg0) {
 #pragma dont_inline on
 /* Saves the name written for the arrange team. */
 void Arrange_ConfirmTeamName(void *arg0) {
-    u8 *p = Arrange_GetEditedSlot();
+    u8 *p = (u8 *)Arrange_GetEditedSlot();
     s32 i;
     memcpy(p + 0x42, TextField_GetChars(fn_1_CA6FC(arg0)), 0x14);
     for (i = 9; i >= 0; i--) {
@@ -969,7 +967,7 @@ void TeamNameMenu_BuildParts(u8 *p) {
 
 /* Shows the name, initial and city the team has now. */
 void TeamNameMenu_Start(void *arg0) {
-    u8 *p = Arrange_GetEditedSlot() + 0x42;
+    u8 *p = (u8 *)Arrange_GetEditedSlot() + 0x42;
     TeamPanel_SetName(M2C_FIELD(arg0, void **, 0x2BCC), p);
     TeamPanel_SetInitial(M2C_FIELD(arg0, void **, 0x2BCC), p[0x15]);
     TeamPanel_SetInitialColor(M2C_FIELD(arg0, void **, 0x2BCC), p[0x1C]);

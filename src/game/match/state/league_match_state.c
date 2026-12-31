@@ -16,6 +16,7 @@
 #include "game/season/team_news.h"
 #include "game/sound/commentary_task.h"
 #include "game/quick_play/quick_play_screen.h"
+#include "game/roster/player_code.h"
 #pragma dont_reuse_strings on
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
@@ -138,7 +139,6 @@ extern void *fn_1_506554(s32, void *, void *, s32);
 void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
 extern void MatchState_ResetForReturn(void *);
-s32 Fade_IsRunning(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
@@ -801,9 +801,8 @@ void LeagueMatchState_WaitPanels(u8 *arg0)
 
 /* Creates the cut-in pictures (League). */
 void LeagueMatchState_CreateCutIns(u8 *arg0) {
-    extern s8 *Text_GetLanguage(void);
     extern void CutIn_New(void *, s32);
-    if (*Text_GetLanguage() == 0) {
+    if (*(s8 *)Text_GetLanguage() == 0) {
         CutIn_New(arg0, 0);
     } else {
         CutIn_New(arg0, 1);

@@ -25,6 +25,7 @@
 #include "game/arrange/uniform_editor.h"
 #include "game/league/league_options_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/day_simulator.h"
 #pragma cplusplus on
 struct Ptmf56E6D4 {
     u8 pad[0x2B98];
@@ -68,8 +69,7 @@ struct Obj56562C {
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
 #pragma cplusplus reset
-extern void *Screen_GetLayer();
-extern void *Season_GetUserLeague(void);
+extern s32 Screen_GetLayer(void *, s32);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_14348(void *);
@@ -343,7 +343,7 @@ void SeasonLeadersMenu_Build(void *arg0) {
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
         r = 1;
     }
-    *(void **)((u8 *)arg0 + 0x2BD0) = r != 0 ? Season_GetUserLeague() : 0;
+    *(void **)((u8 *)arg0 + 0x2BD0) = r != 0 ? (void *)Season_GetUserLeague() : 0;
     SeasonLeadersMenu_BuildLeaderRows(arg0);
     SeasonLeadersMenu_SetLeaderStep(arg0, 0);
 }
@@ -484,7 +484,7 @@ extern "C" void SeasonLeadersMenu_UpdateLeaderSlide(u8 *self) {
 extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8]; s32 rest[8]; } lbl_1_data_148238;
 extern void PlayerRanking_FillFromTeam(void *, s32);
 extern u32 Leaders_GetCount(s32, s32);
-extern void Leaders_GetPlayer(void *, s32, s32, s32);
+extern void Leaders_GetPlayer(void *, s32, void *, s32);
 extern u16 PlayerRanking_GetPlayer(void *, s32);
 extern void PlayerNameCard_ShowRecord(void *, void *);
 extern void PlayerNameCard_ShowPlayer(void *, void *);
@@ -493,7 +493,7 @@ void *SeasonLeadersMenu_InitLeaderEntries(void *);
 #pragma cplusplus on
 extern void PlayerRanking_FillFromTeam(void *, s32);
 extern u32 Leaders_GetCount(s32, s32);
-extern void Leaders_GetPlayer(void *, s32, s32, s32);
+extern void Leaders_GetPlayer(void *, s32, void *, s32);
 extern u16 PlayerRanking_GetPlayer(void *, s32);
 extern void PlayerNameCard_ShowRecord(void *, void *);
 extern void Vec_AddSelf(void *, void *);
@@ -537,7 +537,7 @@ extern "C" void SeasonLeadersMenu_FillLeaderRows(Screen55F *self) {
                 for (s32 j = 0; j < 3 && j < count; j++) {
                     {
                         Player55F found;
-                        Leaders_GetPlayer(&found, categoryStat55F[(u32)i], self->league, j);
+                        Leaders_GetPlayer(&found, categoryStat55F[(u32)i], (void *)self->league, j);
                         AwardEntry_CopyPlayerEntry(&player, &found);
                     }
                     leaders.value = player.id;
@@ -659,11 +659,10 @@ void *SeasonLeadersMenu_InitLeaderEntries(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
-extern "C" void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
+extern "C" void *Picture_AddFromFileAt(void *, s32, void *, f32, f32);
 extern "C" void Window_AddText(void *, s32, s32, s32, s32);
 extern "C" s32 Match_IsLeagueMode(void);
 extern "C" void *LeagueTeamPicker_New(void *, void *, s32);
-extern "C" void LeagueTeamPicker_AddTeam(void *, s32);
 extern "C" s32 League_GetTeamCount(void);
 extern "C" s32 SeasonLayout_GetMarkerHeightByPair(s32, s32 *);
 extern "C" s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
@@ -713,23 +712,23 @@ extern "C" void SeasonLeadersMenu_BuildLeaderRows(Screen55F *self) {
     s32 i;
 
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-        self->frame = (Picture55F *)Window_New(Screen_GetLayer(self, 12));
+        self->frame = (Picture55F *)Window_New((void *)Screen_GetLayer(self, 12));
         Pane_SetRoot(self->frame, 0);
         Window_AddText(self->frame, 0xBDE, frameTex55F, 0, 0);
-        self->leagueTitle = (Picture55F *)Picture_AddFromFile(Screen_GetLayer(self, 12), 0xBDE, leagueTitleTex55F, 0);
+        self->leagueTitle = (Picture55F *)Picture_AddFromFile((void *)Screen_GetLayer(self, 12), 0xBDE, leagueTitleTex55F, 0);
         Pane_SetRoot(self->leagueTitle, 0);
         SeasonLayout_GetPicturePosition(&leagueAt, (void *)0xBDE, leaguePos55F);
-        self->leagueLabel = (Picture55F *)Picture_AddFromFileAt(Screen_GetLayer(self, 12), 0xBDE, leagueTex55F[self->league], leagueAt.x, leagueAt.y);
+        self->leagueLabel = (Picture55F *)Picture_AddFromFileAt((void *)Screen_GetLayer(self, 12), 0xBDE, (void *)leagueTex55F[self->league], leagueAt.x, leagueAt.y);
         Pane_SetRoot(self->leagueLabel, 0);
         Picture_SetAutoPos(self->leagueLabel, 0);
-        self->arrows = (Picture55F *)SeasonHelpArrows_New(Screen_GetLayer(self, 12));
+        self->arrows = (Picture55F *)SeasonHelpArrows_New((void *)Screen_GetLayer(self, 12));
         Pane_SetRoot(self->arrows, 0);
         PageArrows_MoveIconsToLayout(self->arrows, 0xBDE, arrowPos55F);
         SeasonHelpArrows_SetButtonPositions(self->arrows, 0xBDE, barPos55F);
     } else if (Match_IsLeagueMode() != 0) {
-        self->title = (Picture55F *)Picture_AddFromFile(Screen_GetLayer(self, 12), 0xBDE, titleTex55F, 0);
+        self->title = (Picture55F *)Picture_AddFromFile((void *)Screen_GetLayer(self, 12), 0xBDE, titleTex55F, 0);
         Pane_SetRoot(self->title, 0);
-        self->picker = (Picture55F *)LeagueTeamPicker_New(self, Screen_GetLayer(self, 12), 15);
+        self->picker = (Picture55F *)LeagueTeamPicker_New(self, (void *)Screen_GetLayer(self, 12), 15);
         {
             V55F at;
             SeasonLayout_GetPicturePosition(&at, (void *)0xBDE, pickerPos55F);
@@ -737,7 +736,7 @@ extern "C" void SeasonLeadersMenu_BuildLeaderRows(Screen55F *self) {
         }
         s32 team;
         for (team = 0; team < League_GetTeamCount(); team++) {
-            LeagueTeamPicker_AddTeam(self->picker, team);
+            LeagueTeamPicker_AddTeam(self->picker, (void *)team);
         }
         TeamPicker_AddToLeague(self->picker, 2, 155);
         TeamPicker_SetIndex(self->picker, team);
@@ -795,7 +794,7 @@ extern "C" void SeasonLeadersMenu_BuildLeaderRows(Screen55F *self) {
     self->height[1] = SeasonLayout_GetMarkerHeight(0xBDE, rowPos55F[0], heightPos55F[0]);
     self->height[2] = SeasonLayout_GetMarkerHeight(0xBDE, rowPos55F[0], heightPos55F[1]);
     self->height[3] = SeasonLayout_GetMarkerHeight(0xBDE, rowPos55F[0], heightPos55F[2]);
-    self->list = (Picture55F *)PageScrollList_New(self, Screen_GetLayer(self, 4), 0);
+    self->list = (Picture55F *)PageScrollList_New(self, (void *)Screen_GetLayer(self, 4), 0);
     PageScrollList_Init(self->list, 1, 8, &step);
     ScrollListBase_SetExtraRows(self->list, 6);
     ScrollListBase_AddScrollBarByIds(self->list, 0xBDE, cursorPos55F, 1);
@@ -810,7 +809,7 @@ extern "C" void SeasonLeadersMenu_BuildLeaderRows(Screen55F *self) {
             Pane_SetPos(self->row.item[i], &at);
         }
         Window_AddText(self->row.item[i], 0xBDE, rowTex55F[0], 0, 0);
-        self->category.item[i] = (Picture55F *)Picture_AddFromFileAt(self->row.item[i], 0xBDE, categoryTex55F[i], categoryAt.x, categoryAt.y);
+        self->category.item[i] = (Picture55F *)Picture_AddFromFileAt(self->row.item[i], 0xBDE, (void *)categoryTex55F[i], categoryAt.x, categoryAt.y);
         Pane_SetRoot(self->category.item[i], 0);
         self->name.item[i] = (Picture55F *)PlayerNameCard_New(self->row.item[i]);
         Pane_SetRoot(self->name.item[i], 0);
@@ -832,7 +831,7 @@ extern "C" void SeasonLeadersMenu_BuildLeaderRows(Screen55F *self) {
         case 4: unitTex = unit4Tex55F; break;
         }
         if (unitTex != 0) {
-            self->unit.item[i] = (Picture55F *)Picture_AddFromFileAt(self->row.item[i], 0xBDE, unitTex, unitAt.x, unitAt.y);
+            self->unit.item[i] = (Picture55F *)Picture_AddFromFileAt(self->row.item[i], 0xBDE, (void *)unitTex, unitAt.x, unitAt.y);
             Pane_SetRoot(self->unit.item[i], 0);
         }
         self->other[i].second = (Picture55F *)Window_New(self->row.item[i]);
@@ -851,7 +850,7 @@ extern "C" void SeasonLeadersMenu_BuildLeaderRows(Screen55F *self) {
         self->otherName[i][1] = (Picture55F *)PlayerNameCard_New(self->other[i].third);
         Pane_SetRoot(self->otherName[i][1], 0);
         PlayerNameCard_PlacePartsAt(self->otherName[i][1], nameKinds.v, otherPart);
-        self->more.item[i] = (Picture55F *)Picture_AddFromFileAt(self->row.item[i], 0xBDE, moreTex55F[0], moreAt.x, moreAt.y);
+        self->more.item[i] = (Picture55F *)Picture_AddFromFileAt(self->row.item[i], 0xBDE, (void *)moreTex55F[0], moreAt.x, moreAt.y);
         Pane_SetRoot(self->more.item[i], 0);
         Picture_SetAutoPos(self->more.item[i], 0);
         self->more.item[i]->show(0);

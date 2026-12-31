@@ -27,6 +27,7 @@
 #include "game/stadium/stadium.h"
 #include "engine/gfx/camera.h"
 #include "game/anim/anim.h"
+#include "game/league/league_info_menus.h"
 extern void *InningBoard_Add(void *arg0, s32 arg1, f32 arg2, f32 arg3);
 
 typedef struct { s32 a, b, c; } Src302304;
@@ -989,7 +990,6 @@ static inline void SetResB31A354(ResObj31A354 *self, u32 i, void *res) {
 
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
 
-extern void CameraDirector_UseCamera(void *, void *);
 
 #pragma dont_inline on
 
@@ -1081,7 +1081,6 @@ static inline void SetSlotFromOrder(u8 *dst, u8 *team, s32 order) {
 
 extern s32 Match_IsLeagueMode(void);
 extern s32 Season_IsAllStarDay(void *);
-extern s32 *League_GetSaveData(void);
 extern u8 *gMatchSeasonTotals;
 
 static inline s32 IsOffline32BA68(void) {
@@ -1099,7 +1098,7 @@ static inline s32 HasBonus32BA68(void) {
         return 1;
     }
     if (Match_IsLeagueMode()) {
-        if (*League_GetSaveData() == 1) {
+        if (*(s32 *)League_GetSaveData() == 1) {
             return 0;
         }
         return 1;
@@ -1118,7 +1117,7 @@ static inline s32 Flag32B2D4(void) {
         if (Season_IsAllStarDay(Season_GetCalendar()) != 0) return 0;
         return 1;
     } else if (Match_IsLeagueMode() != 0) {
-        if (*League_GetSaveData() == 1) return 0;
+        if (*(s32 *)League_GetSaveData() == 1) return 0;
         return 1;
     }
     return 0;
@@ -1137,7 +1136,7 @@ static inline s32 Flag32B464(void) {
         if (Season_IsAllStarDay(Season_GetCalendar()) != 0) return 0;
         return 1;
     } else if (Match_IsLeagueMode() != 0) {
-        if (*League_GetSaveData() == 1) return 0;
+        if (*(s32 *)League_GetSaveData() == 1) return 0;
         return 1;
     }
     return 0;
@@ -1155,7 +1154,6 @@ static inline s32 Flag32B464(void) {
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsLifeMode(void);
-extern s32 *League_GetSaveData(void);
 extern s32 Season_IsAllStarDay(void *);
 typedef struct { u8 pad0[8]; u16 v; u8 padA[0x48]; } Player_32BBE0;
 typedef struct { Player_32BBE0 p[0x2C]; } Team_32BBE0;
@@ -1170,7 +1168,7 @@ static inline s32 IsBonus_32BBE0(void) {
         return 1;
     }
     if (Match_IsLeagueMode()) {
-        if (*League_GetSaveData() == 1) return 0;
+        if (*(s32 *)League_GetSaveData() == 1) return 0;
         return 1;
     }
     return 0;
@@ -1183,7 +1181,6 @@ static inline s32 IsBonus_32BBE0(void) {
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsLifeMode(void);
-extern s32 *League_GetSaveData(void);
 extern s32 Season_IsAllStarDay(void *);
 typedef struct { u8 pad0[0xA]; u16 v; u8 padC[0x46]; } Player_32BDB8;
 typedef struct { Player_32BDB8 p[0x2C]; } Team_32BDB8;
@@ -1198,7 +1195,7 @@ static inline s32 IsBonus_32BDB8(void) {
         return 1;
     }
     if (Match_IsLeagueMode()) {
-        if (*League_GetSaveData() == 1) return 0;
+        if (*(s32 *)League_GetSaveData() == 1) return 0;
         return 1;
     }
     return 0;
@@ -1394,11 +1391,10 @@ typedef struct { u8 pad[0x1A0C]; void *list[6]; } S32D2FC;
 void ResultScene_ShowHeroes(void * arg0_) {
     u8 * arg0 = (u8 *)arg0_;
     extern R32D2FC Ballpark_GetDugoutSpot(void *, s32);
-    extern void ModelSet_Init(void *, s32, s32);
+    extern s32 ModelSet_Init(void *, void *, void *);
     extern void *HeroModel_New(void *);
     extern void ResultScene_PlaceSingleHero(u8 *);
     extern void ResultScene_PlaceTwoHeroes(u8 *);
-    extern void Fade_UncoverFrom(int, int, int, int);
     R32D2FC r;
     s32 i;
     r = Ballpark_GetDugoutSpot(Stadium_Get(), 0);
@@ -1412,7 +1408,7 @@ void ResultScene_ShowHeroes(void * arg0_) {
             arg0[0x1A2C] = 1;
         }
     }
-    ModelSet_Init(arg0 + 0x70, *(s32 *)(arg0 + 0x48), 0);
+    ModelSet_Init(arg0 + 0x70, (void *)(*(s32 *)(arg0 + 0x48)), 0);
     for (i = 0; i < *(s32 *)(arg0 + 0x1A28); i++) {
         ((S32D2FC *)arg0)->list[i] = HeroModel_New(arg0 + 0x70);
         if (arg0[0x1A2C] != 0) {

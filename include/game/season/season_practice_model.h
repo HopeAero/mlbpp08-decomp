@@ -27,6 +27,8 @@ void SeasonPracticeModel_MoveBall(void *, s32);
 s32 SeasonPracticeUniform_IsIdle(void *);
 void SeasonPractice_IsBatterFormReady(void *);
 void SeasonPractice_IsPitcherFormReady(void *);
+void SeasonPracticeModel_SetBallRotation(void *, void *);
+void SeasonPracticeModel_RotateBall(void *, void *);
 
 #ifdef __cplusplus
 }

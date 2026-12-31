@@ -6,6 +6,7 @@
 #include "engine/gfx/render_state.h"
 #include "engine/math/mtx.h"
 #include "engine/model/model_node.h"
+#include "engine/file/file_data.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -1189,7 +1190,6 @@ static inline s32 InBullpen315554(u8 player, u8 *plan, u16 id) {
 
 #pragma inline_depth(smart)
 
-extern void *FileData_GetAddress(void *, void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1337,7 +1337,7 @@ extern "C" void *RecordedModel_SetVisible(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void *ModelNode_SetModel(void *obj, void *res);
+extern "C" void ModelNode_SetModel(void *, void *);
 extern "C" void ModelNode_SetRenderState(void *obj, void *state);
 #pragma cplusplus on
 #pragma push
@@ -1359,11 +1359,11 @@ extern "C" void RecordedModel_Load(u8 *self, s32 arg1, s32 arg2, void *arg3, voi
     }
     *(void **)(self + 0x4) = arg3;
     *(s32 *)(self + 0x44) = arg5;
-    *(void **)(self + 0x8) = FileData_GetAddress(arg3, arg4);
+    *(void **)(self + 0x8) = FileData_GetAddress((s32)arg3, (s32)arg4);
     for (i = 0; i < arg5; i++) {
         for (j = 0; j < 9; j++) {
             *(void **)(*(u8 **)(self + 0x8) + i * 0x30 + j * 4) =
-                FileData_GetAddress(*(void **)(self + 0x4), *(void **)(*(u8 **)(self + 0x8) + i * 0x30 + j * 4));
+                FileData_GetAddress((s32)(*(void **)(self + 0x4)), (s32)(*(void **)(*(u8 **)(self + 0x8) + i * 0x30 + j * 4)));
         }
     }
     *(s32 *)(self + 0x40) = (*(u8 **)(self + 0x8))[0x26];

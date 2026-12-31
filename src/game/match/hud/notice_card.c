@@ -14,6 +14,7 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
 #include "engine/2d/picture_group.h"
+#include "game/season/ui/season_team_cell.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -72,7 +73,7 @@ public:
 #pragma cplusplus reset
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Show(void *, s32, void *);
+extern s32 PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
     u8 pad0[0x38];
@@ -792,7 +793,8 @@ extern void *lbl_1_data_143E80[4];
 extern void NoticeCard_Build(void *arg0);
 
 /* Prepares the card of the notices. */
-void *NoticeCard_Create(void *arg0, s32 arg1) {
+void *NoticeCard_Create(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     *(void **)arg0 = lbl_1_data_143E80;
     *(s32 *)((char *)arg0 + 4) = arg1;
     *(s32 *)((char *)arg0 + 8) = 0;
@@ -917,7 +919,6 @@ extern "C" void NoticeCard_Build(void *arg0) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void SeasonTeamCell_SetMatchTeam(void *, s32);
 /* one of the changes the match has just made */
 typedef struct {
     u8 *team;
@@ -936,7 +937,7 @@ typedef struct { u8 pad0[0x1A070]; Change_50FB50 in; Change_50FB50 out; } Match_
 #pragma dont_inline off
 static inline void setTeam_50FB50(Card_50F440 *self, void *team) {
     if (team != 0 && (Match_IsSeasonMode() || Match_IsLeagueMode())) {
-        SeasonTeamCell_SetMatchTeam(self->teamLogo, (s32)team);
+        SeasonTeamCell_SetMatchTeam(self->teamLogo, (u8 *)((s32)team));
     }
 }
 /* whether the name of the second change has to be shown too */

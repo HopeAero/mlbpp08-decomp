@@ -250,7 +250,7 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 #pragma function_align reset
 
 extern void *fn_1_CC724(void *);
-extern void Screen_AddHelpButtonPicture(void *, s32, s32);
+extern void Screen_AddHelpButtonPicture(void *, s32, void *);
 extern void Screen_AddHelpLabel(void *, s32, s32, s32);
 extern void Screen_Update(void *);
 

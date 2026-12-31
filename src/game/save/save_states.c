@@ -57,7 +57,6 @@ extern int SaveStates_Get(void *, int, int);
 #define RET_6B374 void *
 #define RETV_6B374 return arg0;
 #pragma cplusplus on
-extern "C" void SaveLayout_ClearPath(s32);
 extern "C" int sprintf(char *, const char *, ...);
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -118,8 +117,6 @@ typedef struct Unk65AD8 {
     void *unk20;
 } Unk65AD8;
 
-extern void FileStates_Destroy(Unk8003E330*, int);
-extern void SaveLayout_Destroy(void *, int);
 extern void* lbl_1_bss_7350[];
 extern void * const lbl_1_rodata_3C08[];
 #pragma scheduling off
@@ -156,9 +153,8 @@ char *lbl_1_data_7068 = lbl_1_data_7058;
 char lbl_1_data_706C[] = "%s";
 char lbl_1_data_7070[] = "%s";
 char *RemoteSaveLayout_BuildPath(s32 arg0) {
-    extern void SaveLayout_ClearPath(s32);
     extern int sprintf(char *, const char *, ...);
-    SaveLayout_ClearPath(arg0);
+    SaveLayout_ClearPath((void *)arg0);
     sprintf((char *)(arg0 + 4), lbl_1_data_706C, lbl_1_data_7068);
     sprintf((char *)(arg0 + 4), lbl_1_data_7070, lbl_1_data_7068);
     return (char *)(arg0 + 4);

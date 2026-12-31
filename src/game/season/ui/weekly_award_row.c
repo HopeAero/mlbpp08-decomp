@@ -859,7 +859,8 @@ void* fn_1_5C21C0(void) {
     return lbl_1_bss_204F0[0];
 }
 
-void SeasonSettings_SetData(u32 arg0) {
+void SeasonSettings_SetData(u8 *arg0_) {
+    u32 arg0 = (u32)arg0_;
     gSeasonSettings = arg0;
 }
 
@@ -899,7 +900,8 @@ u32 TeamRecord_Get_5C2220(s32 arg0) {
     return gTeamRecords + gTeamRecordSize[0] * arg0;
 }
 
-void TeamHistory_SetTable(u32 arg0, u32 arg1) {
+void TeamHistory_SetTable(u8 *arg0_, s32 arg1) {
+    u32 arg0 = (u32)arg0_;
     gTeamHistory = arg0;
     gTeamHistorySize[0] = arg1;
 }
@@ -912,7 +914,8 @@ u32 TeamNews_Get(s32 arg0) {
     return gTeamNews + gTeamNewsSize[0] * arg0;
 }
 
-void TradeOffer_SetTable(u32 arg0, u32 arg1) {
+void TradeOffer_SetTable(u8 *arg0_, s32 arg1) {
+    u32 arg0 = (u32)arg0_;
     gTradeOffers = arg0;
     gTradeOfferSize[0] = arg1;
 }

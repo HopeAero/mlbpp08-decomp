@@ -41,6 +41,8 @@ void TalkLog_Free(void);
 void SpeechFiles_FreeOldest(void *);
 s32 MessageQueue_GetFirstId(void *);
 s32 MessageQueue_GetFirstKind(void *);
+void SpeechFiles_Request(void *, u32 *);
+s32 MessageQueue_Add(void *, void *, s32, void *);
 
 #ifdef __cplusplus
 }

@@ -11,6 +11,11 @@
 #include "game/stadium/smoke_emitter.h"
 #include "game/stadium/stadium.h"
 #include "game/match/camera_planes.h"
+#include "engine/file/file_data.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
+#include "game/match/announcer.h"
+#include "game/stadium/particle_emitter.h"
 
 #pragma cplusplus on
 struct VObj10 {
@@ -41,7 +46,6 @@ struct V6FD964 {
 };
 #pragma cplusplus reset
 
-extern void Task_Kill(void *);
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -59,7 +63,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 extern u32 __ptmf_null[4];
 
 extern u8 *gMatch;
-extern s32 Memory_New(s32);
 typedef struct { f32 x, y, z, w; } Q6FBA00;
 #pragma cplusplus on
 struct FieldVec {
@@ -84,8 +87,6 @@ typedef struct {
     s32 trainParts[2];
     Q6FBA00 trainStarts[2];
 } O6FDBDC;
-extern s32 Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
 extern Unk13648 *gField;
@@ -243,11 +244,11 @@ void *MinuteMaidPark_Create(void *arg0, s32 arg1) {
 
 /* Creates Minute Maid Park (Houston) when that stadium is chosen. */
 s32 MinuteMaidPark_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x8C0);
+    s32 result = (s32)Memory_New(0x8C0);
     if (result != 0) {
         result = (s32)MinuteMaidPark_Create((void *)result, arg1);
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 
@@ -519,11 +520,7 @@ s32 MinuteMaidPark_GetHomeRunShow(void *arg0) {
 extern "C" {
 Vec_6FD7D4 Vec_Add(const Vec_6FD7D4 &, const Vec_6FD7D4 &);
 Vec_6FD7D4 *Node3D_GetPosition(void *);
-void Announcer_PlayTrainStart(void *);
-void Announcer_PlayTrainEnd(void *);
-void SmokeEmitter_MoveTo(s32, Vec_6FD7D4 *);
 void MinuteMaidPark_StartTrainSmoke(Stadium_6FD7D4 *);
-void Task_Kill(void *);
 }
 extern Method_6FD7D4 lampsMethod_6FDCE0;
 static inline s32 isOn_6FDCE0(u8 *rain) { return rain[0x3CC] != 0; }
@@ -541,7 +538,7 @@ extern "C" void MinuteMaidPark_RunHomeRunShow(Stadium_6FD7D4 *self, s32 step) {
             car->update();
         }
         Vec_6FD7D4 place = Vec_Add(*Node3D_GetPosition(self->parts[self->trainParts[0]]), move);
-        SmokeEmitter_MoveTo(self->smoke, &place);
+        SmokeEmitter_MoveTo((u8 *)self->smoke, &place);
     } else if (step == 0) {
         if (self->getHomeRunShow() == 1) {
             self->trainOn = 1;
@@ -549,7 +546,7 @@ extern "C" void MinuteMaidPark_RunHomeRunShow(Stadium_6FD7D4 *self, s32 step) {
             Announcer_PlayTrainStart(Announcer_Get());
             MinuteMaidPark_StartTrainSmoke(self);
             Vec_6FD7D4 place(self->trainStarts[0]);
-            SmokeEmitter_MoveTo(self->smoke, &place);
+            SmokeEmitter_MoveTo((u8 *)self->smoke, &place);
             if (self->rain == 0 || !isOn_6FDCE0(self->rain)) {
                 self->fireworks = Fireworks_Open((s32)self, self->standsLayer, (s32)Scene_GetCamera(self->thirdLayer, 0));
                 Vec_6FD7D4 from(-400.0f, 400.0f, -1500.0f);
@@ -806,10 +803,6 @@ void SmokeSettings_SetAcceleration(SmokeSettings_6FE7E8 *, Range_6FE7E8, Range_6
 void SmokeSettings_SetSize(SmokeSettings_6FE7E8 *, Range_6FE7E8, Range_6FE7E8);
 void SmokeSettings_SetGrowth(SmokeSettings_6FE7E8 *, Range_6FE7E8, Range_6FE7E8);
 void SmokeSettings_SetGrowthAcceleration(SmokeSettings_6FE7E8 *, Range_6FE7E8, Range_6FE7E8);
-s32 SmokeEmitter_New(Stadium_6FD7D4 *, s32, SmokeSettings_6FE7E8 *, s32);
-void ParticleEmitter_SetVisible(s32, s32);
-s32 FileData_LoadTexture(s32, s32);
-s32 FileData_LoadPalette(s32, s32);
 }
 struct SmokeSettings_6FE7E8 {
     s32 count;
@@ -856,11 +849,11 @@ extern "C" void MinuteMaidPark_StartTrainSmoke(Stadium_6FD7D4 *self) {
         SmokeSettings_SetColor(&settings, colour);
         settings.mode = 3;
         settings.rate = 0.01f;
-        settings.model = FileData_LoadTexture(0x461, 0x40003500);
-        settings.palette = FileData_LoadPalette(0x461, 0x40000080);
+        settings.model = (s32)FileData_LoadTexture(0x461, 0x40003500);
+        settings.palette = (s32)FileData_LoadPalette(0x461, 0x40000080);
         SmokeSettings_SetPosition(&settings, Range_6FE7E8(0.0f, 0.0f, -0.0f), Range_6FE7E8(1.0f, 2.0f, 1.0f));
-        self->smoke = SmokeEmitter_New(self, self->standsLayer, &settings, -1);
-        ParticleEmitter_SetVisible(self->smoke, 1);
+        self->smoke = (s32)SmokeEmitter_New(self, (void *)self->standsLayer, &settings, -1);
+        ParticleEmitter_SetVisible((void *)self->smoke, 1);
     }
 }
 #pragma dont_inline reset

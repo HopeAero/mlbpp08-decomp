@@ -3,6 +3,7 @@
 #include "engine/memory.h"
 #include "game/life/life_day_plan.h"
 #include "game/life/life_school_panel.h"
+#include "game/life/life_start_days.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -33,7 +34,7 @@ struct Item_48EB94;
 extern s32 LifeHobby_PlayDarts(struct Item_48EB94 *, s32);
 extern u8 lbl_1_bss_1D930[3];
 extern u32 Random_GetBelow(s32);
-extern u16 *Life_GetEquippedItem(s32);
+extern void *Life_GetEquippedItem(s32);
 extern s32 LifeHobby_PlayGolf();
 
 typedef struct V3I485 { s32 x, y, z; } V3I485;
@@ -48,8 +49,6 @@ typedef struct Unk4A2CB4 {
     u16 unk6;
 } Unk4A2CB4;
 
-extern s32 Life_PlanToday(void *);
-extern s32 LifePlan_IsSplit(void *);
 extern u16 Life_GetHistoryCount(void);
 extern void *Life_GetHistoryEntry(s32);
 #include "unk8003E330.h"
@@ -192,7 +191,6 @@ struct It483C3C {
 
 extern s32 Life_IsPitcher(void);
 
-extern s32 LifePlan_GetAct(void *, s32);
 
 #pragma dont_inline on
 
@@ -277,9 +275,6 @@ extern u32 lbl_1_data_13A84C[];
 s32 Life_IsAtHome(void);
 s32 Life_HasItem(s32, s32, s32);
 u8 *Life_GetCar(s32);
-s32 Life_PlanToday(void *);
-s32 LifePlan_IsSplit(void *);
-s32 LifePlan_GetAct(void *, s32);
 void LifeHobby_ListGolfClubs(struct L490130 *, s32);
 void LifeHobby_ListFishingRods(struct L490340 *, s32);
 void LifeHobby_ListBooks(struct L490550 *, s32);
@@ -1291,7 +1286,7 @@ struct L490130 {
 };
 extern "C" {
 extern u16 *Life_GetHomeItem(s32);
-extern u16 *Life_GetEquippedItem(s32);
+extern void *Life_GetEquippedItem(s32);
 extern s32 Life_CountHomeItems(void);
 }
 static inline int Grow490130(L490130 *list) {
@@ -1334,7 +1329,7 @@ static inline void A(L490130 *list) {
 static inline void B(L490130 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0xac) if ((s32)*e <= 0xb0) {
                 Push490130(list, e);
             }
@@ -1472,7 +1467,7 @@ static inline void A(L490340 *list) {
 static inline void B(L490340 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0xB1) if ((s32)*e <= 0xB4) {
                 Push490340(list, e);
             }
@@ -1565,7 +1560,7 @@ static inline void A(L490B94 *list) {
 static inline void B(L490B94 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0x3C) if ((s32)*e <= 0x40) {
                 Push490B94(list, e);
             }
@@ -1594,7 +1589,7 @@ struct L490900 {
 };
 extern "C" {
 extern u16 *Life_GetHomeItem(s32);
-extern u16 *Life_GetEquippedItem(s32);
+extern void *Life_GetEquippedItem(s32);
 extern s32 Life_CountHomeItems(void);
 extern s32 Life_HasItem(s32, s32, s32);
 extern u32 lbl_1_data_13A84C[];
@@ -1639,7 +1634,7 @@ static inline void addOwned_490900(L490900 *list) {
 static inline void addWorn_490900(L490900 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0xBE) if ((s32)*e <= 0xC3) {
                 Push490900(list, e);
             }
@@ -1729,7 +1724,7 @@ extern "C" void LifeHobby_ListBooks(L490550 *list, s32 fill) {
         }
     }
     for (i = 5; i <= 8; i++) {
-        u16 *e = Life_GetEquippedItem(i);
+        u16 *e = (u16 *)Life_GetEquippedItem(i);
         if (isToolItem_490550(e)) Push490550(list, e);
     }
 }
@@ -1849,7 +1844,7 @@ static inline void A(L490DA4 *list) {
 static inline void B(L490DA4 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0xB5) if ((s32)*e <= 0xB9) {
                 Push490DA4(list, e);
             }

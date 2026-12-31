@@ -9,6 +9,11 @@
 #include "game/stadium/comerica_park.h"
 #include "game/stadium/sky.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "engine/gfx/render_state.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/memory.h"
+#include "engine/system/model_textures.h"
+#include "engine/system/task.h"
 
 #pragma cplusplus on
 struct V70F2A0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -35,7 +40,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 #pragma cplusplus reset
 
 extern u8 *gMatch;
-extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -49,10 +53,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
-extern void Memory_Delete(void *);
-void *PieceMesh_Destroy(void *, s32);
-void *Task_Destroy(void *, s32);
 #pragma cplusplus on
 struct V700D2C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14();
@@ -111,7 +111,6 @@ extern u8 *gMatch;
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void *PieceMesh_Init(void *);
 extern void *ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
@@ -221,7 +220,7 @@ struct T6FFDDC {
     u8 f3F0;
     u8 pad3F1[0xF];
 
-    static void *operator new(unsigned long size) { return (void *)Memory_New(size); }
+    static void *operator new(unsigned long size) { return (void *)Memory_New((s32)size); }
     T6FFDDC(s32 a0, s32 a1) : f0(a1), f4(a0), f8(0), f394(0), f3F0(0) {}
 };
 
@@ -364,7 +363,7 @@ extern void *lbl_1_data_1671E8[];
 #pragma use_lmw_stmw on
 /* Creates the sky for the weather and the hour. */
 s32 Sky_Open(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
-    s32 result = Memory_New(0xAC);
+    s32 result = (s32)Memory_New(0xAC);
     if (result != 0) {
         Task_Init((void *)result);
         *(u32 *)result = (u32)((u8 *)lbl_1_data_1671E8);
@@ -381,7 +380,7 @@ s32 Sky_Open(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
         *(s32 *)(result + 0x60) = 0;
     }
     if (result != 0) {
-        Task_Start(result, arg0, arg4);
+        Task_Start((void *)result, (void *)arg0, arg4);
     }
     return result;
 }
@@ -443,18 +442,11 @@ struct Band_70E574 {
     Colour_70E574 colours[3];       /* 0x7C */
 };
 extern "C" {
-s32 PieceMesh_SetPieceCount(void *, s32);
-void *PieceMesh_GetPiece(void *, s32);
 void MeshVertex_Init(void *);
 s32 MeshPiece_AddVertex(void *, void *);
 void ModelNode_SetShader(void *, void *);
-Widget_70E574 *NullTextures_Get(void);
 void ModelNode_SetTextureSet(void *, void *);
 void Node3D_SetChanged(void *, s32);
-Widget_70E574 *RenderState_Create(void);
-void RenderState_SetDepthWrite(void *, s32);
-void RenderState_SetDepthCompare(void *, s32);
-void RenderState_SetLighting(void *, s32);
 void ModelNode_SetRenderState(void *, void *);
 }
 struct Points_70E574 { Point_70E574 p[8]; };
@@ -493,7 +485,7 @@ static inline void draw_70E574(Band_70E574 *self, void *strip) {
 extern "C" s32 Sky_BuildGradient(V700D2C *arg0) {
     Band_70E574 *self = (Band_70E574 *)arg0;
     PieceMesh_SetPieceCount(self->shape, 1);
-    void *strip = PieceMesh_GetPiece(self->shape, 0);
+    void *strip = (void *)PieceMesh_GetPiece(self->shape, 0);
     MeshPiece_SetTexture(strip, -1);
     MeshPiece_AllocVertices(strip, 0, 8);
     self->middle = 0.0f;
@@ -507,12 +499,12 @@ extern "C" s32 Sky_BuildGradient(V700D2C *arg0) {
     self->pane = (Widget_70E574 *)p;
     Screen_AttachNode(self->pane, self->parent);
     ModelNode_SetShader(self->pane, self->shape);
-    Widget_70E574 *a = NullTextures_Get();
+    Widget_70E574 *a = (Widget_70E574 *)NullTextures_Get();
     ModelNode_SetTextureSet(self->pane, a);
     if (a != 0) {
         a->v08();
     }
-    Widget_70E574 *b = RenderState_Create();
+    Widget_70E574 *b = (Widget_70E574 *)RenderState_Create();
     Node3D_SetIgnoreParent(self->pane, 1);
     Node3D_SetChanged(self->pane, 0);
     RenderState_SetDepthWrite(b, 0);
@@ -532,8 +524,6 @@ extern "C" s32 Sky_BuildGradient(V700D2C *arg0) {
 #pragma use_lmw_stmw on
 extern "C" {
 void ModelNode_SetModel(void *, void *);
-void RenderState_SetBlend(void *, s32);
-void RenderState_SetBlendMode(void *, s32);
 }
 struct Text_70E880 { s32 file; s32 id[2]; };
 struct Texts_70E880 { Text_70E880 group[4]; };
@@ -559,7 +549,7 @@ extern "C" s32 Sky_LoadModels(V700D2C *arg0) {
         Widget_70E574 *label = self->labels[i];
         ModelNode_SetModel(label, FileData_LoadModel(texts.group[self->group].file, texts.group[self->group].id[i]));
     }
-    Widget_70E574 *b = RenderState_Create();
+    Widget_70E574 *b = (Widget_70E574 *)RenderState_Create();
     RenderState_SetDepthWrite(b, 0);
     RenderState_SetDepthCompare(b, 1);
     RenderState_SetLighting(b, 1);
@@ -684,7 +674,7 @@ extern "C" void Sky_TiltGradient(void *arg0, s32 arg1) {
         self->middle = 120.0f + 480.0f * Vec_Dot2(&dir, &down);
         self->top = self->middle <= 0.0f ? 240.0f : 240.0f + self->middle;
         self->bottom = self->middle >= 0.0f ? -240.0f : self->middle - 240.0f;
-        void *strip = PieceMesh_GetPiece(self->shape, 0);
+        void *strip = (void *)PieceMesh_GetPiece(self->shape, 0);
         MeshPiece_Reset(strip);
         draw_70E574(self, strip);
     }
@@ -696,7 +686,7 @@ extern "C" void Sky_TiltGradient(void *arg0, s32 arg1) {
 extern "C" void Sky_SetColours(void *arg0, s32 kind) {
     setColours_70EB34(((Band_70E574 *)arg0), kind);
     if (((Band_70E574 *)arg0)->pane != 0) {
-        void *strip = PieceMesh_GetPiece(((Band_70E574 *)arg0)->shape, 0);
+        void *strip = (void *)PieceMesh_GetPiece(((Band_70E574 *)arg0)->shape, 0);
         MeshPiece_Reset(strip);
         Points_70E574 points = corners_70E574;
         AVertex_70E574 v;
@@ -889,7 +879,6 @@ void Sky_SetAtBatView(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern s32 Task_QueryType(s32, void *, s32 *);
 u8 gSkyGradientColours[312] = {
     47, 47, 70, 94, 142, 199, 208, 255, 235, 54, 66, 66, 90, 90, 90, 161, 161, 141, 194, 196, 200, 201, 204, 204,
     211, 211, 208, 47, 47, 70, 94, 142, 199, 208, 255, 235, 50, 54, 77, 105, 142, 188, 212, 238, 209, 54, 62, 84,

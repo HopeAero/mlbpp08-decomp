@@ -21,6 +21,10 @@
 #include "game/ui/label_and_slides.h"
 #include "game/ui/panel.h"
 #include "game/season/condition.h"
+#include "game/life/life_day_plan.h"
+#include "game/season/day_simulator.h"
+#include "game/season/performance_score.h"
+#include "game/season/roster_plan.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -76,17 +80,14 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-extern void CpuTrade_Destroy(void *, int);
+extern s32 CpuTrade_Destroy(s32, s32);
 extern void *lbl_1_data_1410F0[];
 extern void *CpuTrade_Create(void *);
 extern void CpuTrade_Set(void *, void *);
 extern u16 Life_GetPlayerId(void);
-extern u32 *LifeSeason_GetMoveRules(void);
 extern s32 CpuTrade_CanGivePlayer(s32, u32, s32, s32, s32);
 extern void fn_1_635D68(void *);
 u32 LifeMoveRules_CanBeTraded(u32 *arg0);
-extern s32 Season_GetUserTeam(void);
-extern void *LifeSeason_GetTeamState(void);
 s32 Life_IsTeammate(s32 arg0, s32 arg1);
 #pragma cplusplus on
 class VObj4DCEDC {
@@ -114,7 +115,7 @@ void *LifeTrade_Create(void *arg0) {
 /* Deletes the trades between clubs in MLB Life and what it holds. */
 s32 LifeTrade_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
-        CpuTrade_Destroy((void *)arg0, 0);
+        CpuTrade_Destroy((s32)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
@@ -136,7 +137,7 @@ void *LifeTrade_New(void) {
 #pragma use_lmw_stmw on
 /* Does not let the clubs trade the MLB Life player when he cannot be traded today. */
 s32 LifeTrade_CanOfferPlayer(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    if (arg1 == Life_GetPlayerId() && LifeMoveRules_CanBeTraded(LifeSeason_GetMoveRules()) == 0) {
+    if (arg1 == Life_GetPlayerId() && LifeMoveRules_CanBeTraded((u32 *)LifeSeason_GetMoveRules()) == 0) {
         return 0;
     }
     return CpuTrade_CanGivePlayer(arg0, arg1, arg2, arg3, arg4);
@@ -186,7 +187,7 @@ void LifeMoveRules_SetOffered(u32 *arg0);
 void LifeTrade_NoteOffer(s32 arg0, void *arg1, s32 arg2) {
     u32 id = Life_GetPlayerId();
     if (id == arg2) {
-        LifeMoveRules_SetOffered(LifeSeason_GetMoveRules());
+        LifeMoveRules_SetOffered((u32 *)LifeSeason_GetMoveRules());
     }
 }
 
@@ -197,7 +198,7 @@ void LifeMoveRules_SetOffered(u32 *arg0) {
 
 typedef struct { u32 pad; u32 a : 4; u32 flag : 1; u32 val : 8; u32 rest : 19; } Bits4DC6C4;
 s32 LifeTrade_IsPlayerInTrade(s32);
-extern s32 Player_GetTeam(u16);
+extern void *Player_GetTeam(void *);
 void LifeMoveRules_SetTradedTo(u32 *, s32);
 #pragma cplusplus on
 class VObj4DC618 {
@@ -215,8 +216,8 @@ extern "C" void LifeTrade_NoteTrade(s32 arg0, s32 arg1) {
     s32 b;
     u8 *obj;
     if (LifeTrade_IsPlayerInTrade(arg0)) {
-        p = LifeSeason_GetMoveRules();
-        if (arg0 == Player_GetTeam(Life_GetPlayerId())) {
+        p = (u32 *)LifeSeason_GetMoveRules();
+        if (arg0 == (s32)Player_GetTeam((void *)Life_GetPlayerId())) {
             a = arg1;
             b = arg0;
         } else {
@@ -244,7 +245,7 @@ extern void fn_1_40A990(void *);
 extern s32 Season_GetYearIndex(void);
 extern s32 Season_IsOffSeason(void);
 extern s32 CpuTrade_IsNeededToday(void *);
-extern s32 Trade_FindStar(void *, s32, s32, void *);
+extern s32 Trade_FindStar(void *, s32, s32, u16 *);
 extern void TradeNotice_SetPlayers(void *, void *, s32);
 #pragma cplusplus on
 struct Cls4DC6E0 {
@@ -266,7 +267,7 @@ extern "C" void LifeTrade_NewsOfTrade(u8 *arg0, s32 arg1, s32 arg2) {
     s32 i = 0;
     sp8 = 0;
     do {
-        if (Trade_FindStar(arg0, i, arg2, &sp8) != 0) {
+        if (Trade_FindStar(arg0, i, arg2, (u16 *)&sp8) != 0) {
             found = 1;
         }
         i++;
@@ -489,7 +490,8 @@ void LifeTextFrame_SetLineSpacing(u8 *arg0, s32 arg1, s32 arg2) {
 
 #pragma cplusplus on
 /* Shows or hides one of the lines of the frame. */
-extern "C" void LifeTextFrame_ShowLine(C4DCEDC *arg0, void *arg1, s32 arg2) {
+extern "C" void LifeTextFrame_ShowLine(C4DCEDC *arg0, s32 arg1_, s32 arg2) {
+    void *arg1 = (void *)arg1_;
     switch (arg2) {
     default:
         return;
@@ -506,7 +508,7 @@ extern "C" void LifeTextFrame_ShowLine(C4DCEDC *arg0, void *arg1, s32 arg2) {
 #pragma dont_inline on
 /* Tells if a player is on the MLB Life player's team, without counting himself. */
 s32 Life_IsTeammate(s32 arg0, s32 arg1) {
-    if (Season_GetUserTeam() != ((s32 (*)(s32))Player_GetTeam)(arg1)) {
+    if ((s32)Season_GetUserTeam() != ((s32 (*)(s32))Player_GetTeam)(arg1)) {
         return 0;
     }
     return (u16)Life_GetPlayerId() != arg1;
@@ -519,7 +521,7 @@ s32 LifeMood_GetFormRise(s32 arg0, s32 arg1) {
     if (Life_IsTeammate(arg0, arg1) == 0) {
         return 0;
     }
-    v = LifeSeason_GetTeamMood(LifeSeason_GetTeamState());
+    v = LifeSeason_GetTeamMood((void *)LifeSeason_GetTeamState());
     if (v > 0x32) {
         return Math_ClampIntInRange(0, (v - 0x32) / 50, 100);
     }
@@ -532,7 +534,7 @@ s32 LifeMood_GetFormFall(s32 arg0, s32 arg1) {
     if (Life_IsTeammate(arg0, arg1) == 0) {
         return 0;
     }
-    v = LifeSeason_GetTeamMood(LifeSeason_GetTeamState());
+    v = LifeSeason_GetTeamMood((void *)LifeSeason_GetTeamState());
     if (v < 0x32) {
         return Math_ClampIntInRange(0, v / 50, 100);
     }
@@ -547,7 +549,7 @@ int fn_1_4DD068(void) {
 u32 LifeMoveRules_CanBeHurt(u32 *arg0);
 /* Does not let the MLB Life player get hurt when the rules of the day forbid it. */
 int LifeInjury_CanHappen(s32 arg0, u32 arg1) {
-    if (arg1 == Life_GetPlayerId() && LifeMoveRules_CanBeHurt(LifeSeason_GetMoveRules()) == 0) {
+    if (arg1 == Life_GetPlayerId() && LifeMoveRules_CanBeHurt((u32 *)LifeSeason_GetMoveRules()) == 0) {
         return 0;
     }
     return SeasonInjury_CanHappen(arg0, arg1);
@@ -617,8 +619,6 @@ int LifeInjury_HealsFaster(s32 arg0, u32 arg1) {
 
 extern int Rotation_GetStarter(void *, void *);
 extern int Season_IsSpringTraining(void);
-extern int PlayerTable_IsRelieverRole(int);
-extern int PlayerTable_IsCloserRole(int);
 extern s32 Rotation_GetDaysToStart(void *, u32);
 /* Tells who starts: the MLB Life pitcher if it is his turn. */
 int LifeRotation_GetStarter(void *arg0, void *arg1) {
@@ -633,7 +633,7 @@ int LifeRotation_GetDaysToStart(void *arg0, u16 arg1) {
     if (id == arg1) {
         Season_GetCalendar();
         if (Season_IsSpringTraining() != 0 && Life_IsPlayerInMajors() != 0 && Life_IsPitcher() != 0) {
-            if (PlayerTable_IsRelieverRole(id) != 0 || PlayerTable_IsCloserRole(id) != 0) {
+            if (PlayerTable_IsRelieverRole((void *)id) != 0 || PlayerTable_IsCloserRole((void *)id) != 0) {
                 return -1;
             }
             return 0;
@@ -642,13 +642,12 @@ int LifeRotation_GetDaysToStart(void *arg0, u16 arg1) {
     return Rotation_GetDaysToStart(arg0, arg1);
 }
 
-extern u8 *Player_FindConditionEntry(u16);
 extern void LifeRest_EndEarly(u16, void *);
 extern void *lbl_1_data_141228[];
 /* Ends early the rest of the MLB Life player, if he has to pitch. */
 void LifeRest_EndOwnEarly(void) {
     u16 id = Life_GetPlayerId();
-    LifeRest_EndEarly(id, Player_FindConditionEntry(id) + 4);
+    LifeRest_EndEarly(id, Player_FindConditionEntry((void *)id) + 4);
 }
 
 extern s32 Season_GetToday(void);

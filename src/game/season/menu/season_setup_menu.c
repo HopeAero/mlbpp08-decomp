@@ -24,6 +24,7 @@
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/roster/player_sheet.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/season_setup_and_calendar.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 s32 sMsg66A9A4_15B7B8[2] = { 0x40000078, 0x4000007C };
@@ -185,7 +186,6 @@ typedef struct AbilityReview {
 
 extern s32 SeasonDataBase_IsReady(void);
 extern void SeasonDataBase_RunSetup(void *, int);
-extern void *Season_CountTeams(void);
 extern const s32 lbl_1_rodata_40930[2];
 #pragma cplusplus on
 struct VObj64B {
@@ -194,7 +194,6 @@ struct VObj64B {
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-void* SeasonMessage_GetQueue(void);
 void SeasonScreen_Refresh(void *);
 void fn_1_14348(void *);
 extern void *memset(void *, int, unsigned long);
@@ -210,7 +209,7 @@ extern void CursorFrame_SetSizeKind(void *, int);
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 
 extern void *SeasonScreen_Destroy(void *, s32);
 int SeasonScreen_AreFilesReady(void);
@@ -383,7 +382,7 @@ extern "C" void SeasonScreen_Init(void *);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -446,7 +445,7 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 
 #pragma dont_inline on
 
@@ -562,12 +561,12 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 
 extern s32 Roster_CountPlayers(void *);
 
-extern void *Screen_GetLayer(void *, int);
+extern s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus reset
 
@@ -952,7 +951,7 @@ typedef struct RosterItem664 {
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -1203,7 +1202,7 @@ void SeasonSetupMenu_RequestFiles(void *arg0) {
         *(void **)((u8 *)arg0 + 0x2c1c) = 0;
     } else {
         SeasonDataBase_RunSetup(Season_GetData(), 4);
-        *(void **)((u8 *)arg0 + 0x2c1c) = Season_CountTeams();
+        *(void **)((u8 *)arg0 + 0x2c1c) = (void *)Season_CountTeams();
     }
 }
 
@@ -1380,7 +1379,7 @@ struct Self66AB04 {
     void *f2C38;
 };
 extern "C" {
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 void *Picture_AddFromFile(void *, s32, s32, s32);
 void *HelpBox_New(void *, s32, s32);
 void *Window_New(void);
@@ -1397,7 +1396,7 @@ __declspec(section ".rodata") static Two66AB04 lbl_1_rodata_40958 = { 0x4000033C
 __declspec(section ".rodata") static Two66AB04 lbl_1_rodata_40960 = { 0x40000084, 0x40000088 };
 extern "C" void SeasonSetupMenu_BuildSetupRows(Self66AB04 *self) {
     Two66AB04 a = lbl_1_rodata_40958; Two66AB04 b = lbl_1_rodata_40960;
-    self->f2C38 = SeasonButton_New(Screen_GetLayer(self, 0xC), 0);
+    self->f2C38 = SeasonButton_New((void *)Screen_GetLayer(self, 0xC), 0);
     Pane_SetRoot(self->f2C38, 0);
     f32 p[4] __attribute__((aligned(16)));
     SeasonLayout_GetPicturePosition(p, 0x7C3, 0x40000074);
@@ -1420,18 +1419,18 @@ extern "C" void SeasonSetupMenu_BuildSetupRows(Self66AB04 *self) {
             Window_AddPicture(*(void **)(w + 0x2C28), 0x7C3, sTitle66A9A4_15B7C8[0], 0x7C3, *d);
             Window_AddPicture(*(void **)(w + 0x2C28), 0x7C3, *pa, 0x7C3, *pb);
             Window_FlushBatch(*(void **)(w + 0x2C28));
-            *(void **)(w + 0x2C30) = Picture_AddFromFile(Screen_GetLayer(self, 9), 0x7C3, 0x400003F4, *d);
+            *(void **)(w + 0x2C30) = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x7C3, 0x400003F4, *d);
             (*(Obj66AB04 **)(w + 0x2C30))->v10(0);
              w += 4; d++; pb++; pa++;
         }
     }
-    self->f2C24 = HelpBox_New(Screen_GetLayer(self, 0xA), 0x100, 0x30);
+    self->f2C24 = HelpBox_New((void *)Screen_GetLayer(self, 0xA), 0x100, 0x30);
     Pane_SetRoot(self->f2C24, 0);
     HelpBox_SetLines(self->f2C24, 2);
     f32 q[4] __attribute__((aligned(16)));
     SeasonLayout_GetPicturePosition(q, 0x7C3, 0x40000070);
     Pane_SetPos(self->f2C24, q);
-    self->f2C20 = CursorFrame_New(Screen_GetLayer(self, 9), 0);
+    self->f2C20 = CursorFrame_New((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(self->f2C20, 0);
     if (Roster_CountPlayers(Season_GetUserTeam()) > 0x2C || (s32)((s32 (*)(u8 *))SeasonSetup_IsDreamDraftDone)((u8 *)SeasonSetup_Get()) != 0) {
         self->f2C34->v10(1);

@@ -16,6 +16,7 @@
 #include "game/ui/accept_prompt.h"
 #include "game/ui/number_text.h"
 #include "game/roster/player_table.h"
+#include "game/season/injuries_and_player_worth.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -1256,7 +1257,6 @@ extern "C" void TextWindow_TypeLetters(S280EB4 *self)
 #pragma dont_inline reset
 #pragma cplusplus reset
 static inline f32 U2815F8(u32 x) { return x; }
-extern void AcceptPrompt_SetPosXY(void *, f32, f32);
 extern s32 Label_GetWidth(void *);
 void TextWindow_ShowWaitMark(void *p_, s32 unused1) {
     s32 side;
@@ -1354,13 +1354,12 @@ void *TextWindow_GetPlayerName(void *arg0, void *arg1) {
     return PlayerTable_GetSavedName(arg1);
 }
 
-extern u32 *Player_GetConditionData(u32);
 void *TextWindow_GetInjuryName(void *arg0, s32 arg1) {
     s32 n;
     if (arg1 == 0) {
         return (void *)lbl_1_rodata_230DC;
     }
-    n = Condition_GetInjuryType(Player_GetConditionData(arg1)) - 1;
+    n = Condition_GetInjuryType((u32 *)Player_GetConditionData(arg1)) - 1;
     if (n < 0) {
         n = 0;
     }
@@ -1404,7 +1403,7 @@ void TextWindow_SetColor(u8 *arg0, s32 arg1) {
 typedef struct { u8 pad0[0xF0]; u8 f0; u8 pad1[0x20A - 0xF1]; u16 text[(0x1A80A - 0x20A) / 2]; u16 count; } S281A30;
 extern u16 lbl_1_rodata_14CEC;
 extern u16 lbl_1_rodata_14CF0;
-u16 *Text_GetShortenedName(u16 *);
+s32 Text_GetShortenedName(u16 *);
 void TextWindow_ColorLetter(u8 *arg0, u16 *arg1);
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -1417,7 +1416,7 @@ void TextWindow_WritePlayerName(void *arg0, u16 *str, s32 *idx) {
     u16 m; u16 m2; u16 *q; u32 len; u8 save; u32 i; u16 c;
     len = 0;
 
-    q = Text_GetShortenedName(str);
+    q = (u16 *)Text_GetShortenedName(str);
 
     if (q == 0) {
         q = str;

@@ -10,6 +10,7 @@
 #include "game/match/match_load.h"
 #include "game/profile/profile_match.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/arrange/arrange_teams_menu.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -147,7 +148,7 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_common_subs off
 #pragma inline_depth(smart)
 #pragma cplusplus on
-extern "C" s32 MatchLoad_IsOnField(u32);
+extern "C" void *MatchLoad_IsOnField(s32 *);
 #pragma cplusplus reset
 
 #pragma opt_common_subs reset
@@ -215,7 +216,6 @@ struct Player_8CBC8 {
     u8 skills[8];               /* 0x42: 0x8D and 0xFF = no more */
     u8 skill(s32 n) const { return skills[n]; }
 };
-extern "C" u16 *Text_GetPlateResultWord(u8);
 extern "C" int QuickPlay_GetSpeed(void);
 extern "C" void SkillStrip_SetVisible(void *, s32);
 #define SHOWN_8CBC8 (*(Player_8CBC8 **)(gAtBat + 0x37C64))
@@ -283,7 +283,7 @@ extern "C" void SkillStrip_Refresh(Strip_8CBC8 *self, u32 type) {
             SkillStrip_SetVisible(self, 1);
             first = 0;
             total = 0;
-            if (MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
+            if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
                 if (gAtBat[0x375D8] == 1) {
                     limit = 165;
                 } else {
@@ -405,7 +405,7 @@ extern "C" void SkillStrip_Build(void *arg0, void *parent) {
     Strip_8D1E4 *self = (Strip_8D1E4 *)arg0;
     s16 *pos;
     Screen_AttachNode(self->all, (void *)parent);
-    if (MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
+    if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         if (gAtBat[0x375D8] == 1) {
             self->texture = SurfBuilder_Create(0x40);
             SurfBuilder_AddGroup(self->texture, 0x7EE, 0x400105F4);

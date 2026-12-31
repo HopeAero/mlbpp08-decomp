@@ -23,6 +23,15 @@
 #include "game/match/announcer.h"
 #include "game/match/field/play_scene.h"
 #include "game/mii/mii_teams.h"
+#include "engine/gfx/render_state.h"
+#include "game/match/field_scene.h"
+#include "game/match/hud/change_board.h"
+#include "game/match/match_load.h"
+#include "game/match/scene_man.h"
+#include "game/model/field_model.h"
+#include "game/model/model.h"
+#include "game/model/model_set.h"
+#include "game/sound/commentary_queue.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -70,10 +79,8 @@ static inline void h2A0138(int a, u8 *p) {
 extern u8 *gMiniMatch;
 extern void Vec_Scale(void *, f32, void *);
 extern void Vec_Add(void *, void *, void *);
-extern u8 fn_1_AB514(u8 *);
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
 extern void Node3D_SetPosition(void *, void *);
-extern s32 MatchLoad_Get();
 extern u8 *gGameState;
 #pragma cplusplus on
 struct VObjF {
@@ -312,15 +319,12 @@ extern void SceneMan_SkipRandomFrames(void *);
 extern void SceneMan_SetVisible(void *, s32);
 void fn_1_2AAA20(int *);
 
-extern s32 MatchCrew_GetFirstCoach(void *);
+extern void *MatchCrew_GetFirstCoach(void *);
 extern void SceneMan_Dress(void *, s32, void *, s32);
 
 extern void Math_CopyVec4_F118();
 
-extern void FieldScene_Update(void *);
-extern s32 BatModel_IsVisible(void *);
 extern void Model_GetBoneTransform(void *, void *, s32);
-extern void BatModel_SetTransform(void *, void *);
 
 extern int fn_1_2AB354(int *);
 extern void SceneMan_Update(void *);
@@ -454,10 +458,6 @@ extern void fn_1_2AACB4(void *, Vec4_2ADBE4);
 extern void fn_1_2AACBC(u8 *, u8);
 extern void RecordedCamera_Load(void *, s32, s32);
 extern void *Ballpark_GetStadium(void);
-extern void *MotionFiles_Get(void);
-extern void *MotionFiles_GetPitchingForm(void *, s32);
-extern s32 PitchingForm_GetMotion(void *, s32);
-extern s32 PitchingForm_GetFile(void *);
 extern void SceneMan_StartClip(void *, s32, s32, s32);
 extern void *RecordedModel_Create(void *);
 extern void RecordedModel_Load(void *, s32, s32, s32, s32, s32);
@@ -467,19 +467,11 @@ extern s32 RecordedModel_Start(void *, s32);
 extern void *SceneMan_Create(void *);
 extern s32 SceneMan_CreateModel(void *, void *, s32);
 extern Vec4_2ADBE4 *FieldScene_GetSpot(s32);
-extern s32 ChangeList_GetEntering(void *, u8);
-extern void fn_1_319FE8(void *, s32);
 extern u8 lbl_1_bss_EB04;
 extern u8 lbl_1_bss_EB05;
-extern s32 FieldScene_FindFielder(void *, void *, s32);
-extern void SceneMan_SetSpot(void *, void *, s32);
 extern void SceneMan_FacePlace(void *, void *);
-extern void *MatchLoad_GetCrew(s32);
-extern s32 MatchCrew_GetFirstUmpire(void *);
+extern void *MatchCrew_GetFirstUmpire(void *);
 extern void SceneObject_SetShape(void *, s32, s32);
-extern Object_2ADBE4 *RenderState_Create(void);
-extern void RenderState_SetLighting(void *, s32);
-extern void RenderState_SetCulling(void *, s32);
 extern void ModelNode_SetRenderState(void *, void *);
 extern void Node3D_SetChanged(void *, s32);
 }
@@ -522,7 +514,7 @@ extern "C" void PlayerChangeScene_ShowNewPitcher(void *arg0) {
         self->models[i] = model;
     }
     SceneMan_Dress(self->models[0], 2, MATCH_2ADBE4->fielding, ChangeList_GetEntering(&self->changes, 0));
-    SceneMan_Dress(self->models[1], 5, MATCH_2ADBE4->fielding, FieldScene_FindFielder(self, MATCH_2ADBE4->fielding, 2));
+    SceneMan_Dress(self->models[1], 5, MATCH_2ADBE4->fielding, (s32)FieldScene_FindFielder(self, MATCH_2ADBE4->fielding, 2));
     SceneMan_SetSpot(self->models[1], FieldScene_GetSpot(2), 1);
     SceneMan_FacePlace(self->models[1], Math_SetVec4((f32 *)&tmp1, 0.0f, 0.0f, 0.0f));
     if (MATCH_2ADBE4->bases[0].slot != 0xFF && MATCH_2ADBE4->bases[0].player != 0) {
@@ -532,11 +524,11 @@ extern "C" void PlayerChangeScene_ShowNewPitcher(void *arg0) {
     } else {
         SceneMan_SetVisible(self->models[2], 0);
     }
-    coach = MatchLoad_GetCrew(MatchLoad_Get());
-    SceneMan_Dress(self->models[3], 8, MATCH_2ADBE4->batting, MatchCrew_GetFirstCoach(coach));
+    coach = MatchLoad_GetCrew((void *)MatchLoad_Get());
+    SceneMan_Dress(self->models[3], 8, MATCH_2ADBE4->batting, (s32)MatchCrew_GetFirstCoach(coach));
     SceneMan_SetSpot(self->models[3], FieldScene_GetSpot(9), 1);
     SceneMan_FacePlace(self->models[3], Math_SetVec4((f32 *)&tmp3, 0.0f, 0.0f, -199.18736f));
-    SceneMan_Dress(self->models[4], 7, MATCH_2ADBE4->batting, MatchCrew_GetFirstUmpire(coach));
+    SceneMan_Dress(self->models[4], 7, MATCH_2ADBE4->batting, (s32)MatchCrew_GetFirstUmpire(coach));
     SceneMan_SetSpot(self->models[4], FieldScene_GetSpot(12), 1);
     SceneMan_FacePlace(self->models[4], Math_SetVec4((f32 *)&tmp4, 0.0f, 0.0f, 0.0f));
 
@@ -548,7 +540,7 @@ extern "C" void PlayerChangeScene_ShowNewPitcher(void *arg0) {
     Screen_AttachNode(self->ball, self->unk4C);
     SceneObject_SetShape(self->ball, 12, 0x40000020);
     self->ball->setVisible(0);
-    material = RenderState_Create();
+    material = (Object_2ADBE4 *)RenderState_Create();
     RenderState_SetLighting(material, 0);
     RenderState_SetCulling(material, 1);
     ModelNode_SetRenderState(self->ball, material);
@@ -608,11 +600,11 @@ extern "C" void PlayerChangeScene_ShowNewPitcher(void *arg0) {
     }
     player = ChangeList_GetEntering(&self->changes, 0);
     if (lbl_1_bss_EB04 != 0 || Player_GetThrowingHand((void *)player) == 1) {
-        fn_1_319FE8((void *)fn_1_2AA894(self->models[0]), 1);
+        fn_1_319FE8((u8 *)((void *)fn_1_2AA894(self->models[0])), 1);
         fn_1_2AE27C(self->unk1B08, 1);
         fn_1_2AACBC(self->view, lbl_1_bss_EB05);
     } else {
-        fn_1_319FE8((void *)fn_1_2AA894(self->models[0]), 0);
+        fn_1_319FE8((u8 *)((void *)fn_1_2AA894(self->models[0])), 0);
         fn_1_2AE27C(self->unk1B08, 0);
         fn_1_2AACBC(self->view, 0);
     }
@@ -628,13 +620,6 @@ extern "C" void PlayerChangeScene_ShowNewPitcher(void *arg0) {
 #pragma dont_inline off
 #pragma fp_contract off
 extern "C" {
-extern void *PitchingForm_GetNumber(void *);
-extern s32 PitchingForm_GetWarmUpFinishClip(void *);
-extern s32 PitchingForm_GetWarmUpSetFinishClip(void *);
-extern s32 PitchingForm_GetWarmUpReturnClip(void *);
-extern s32 PitchingForm_GetWarmUpSetReturnClip(void *);
-extern f32 PitchingForm_GetReleaseFrame(void *);
-extern f32 PitchingForm_GetSetReleaseFrame(void *);
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Mtx_ScaleColumnsXYZ(void *, f32, f32, f32);
 extern void Node3D_SetLocalMatrix(void *, void *);
@@ -669,18 +654,18 @@ extern "C" void PlayerChangeScene_UpdateWarmUp(void *arg0) {
         } else if (self->step == 2) {
             forms = (s32 *)FileData_GetAddress(0xBF3, 0x40013A00);
             pitcher = MotionFiles_GetPitchingForm(MotionFiles_Get(), 0);
-            index = PitchingForm_GetWarmUpFinishClip(PitchingForm_GetNumber(pitcher));
+            index = PitchingForm_GetWarmUpFinishClip((s32)PitchingForm_GetNumber(pitcher));
             if (self->runnersOn) {
-                index = PitchingForm_GetWarmUpSetFinishClip(PitchingForm_GetNumber(pitcher));
+                index = PitchingForm_GetWarmUpSetFinishClip((void *)PitchingForm_GetNumber(pitcher));
             }
             SceneMan_StartClip(self->models[0], 0xBF3, forms[index], 0);
             self->step = 3;
         } else if (self->step == 3) {
             forms = (s32 *)FileData_GetAddress(0xBF3, 0x40013A10);
             pitcher = MotionFiles_GetPitchingForm(MotionFiles_Get(), 0);
-            index = PitchingForm_GetWarmUpReturnClip(PitchingForm_GetNumber(pitcher));
+            index = PitchingForm_GetWarmUpReturnClip((s32)PitchingForm_GetNumber(pitcher));
             if (self->runnersOn) {
-                index = PitchingForm_GetWarmUpSetReturnClip(PitchingForm_GetNumber(pitcher));
+                index = PitchingForm_GetWarmUpSetReturnClip((void *)PitchingForm_GetNumber(pitcher));
             }
             SceneMan_StartClip(self->models[0], 0xBF3, forms[index], 0);
             self->step = 4;
@@ -698,10 +683,10 @@ extern "C" void PlayerChangeScene_UpdateWarmUp(void *arg0) {
     inHand = 1;
     if (self->step == 1) {
         void *thrower = MotionFiles_GetPitchingForm(MotionFiles_Get(), 0);
-        release = PitchingForm_GetReleaseFrame(PitchingForm_GetNumber(thrower));
+        release = PitchingForm_GetReleaseFrame((s32)PitchingForm_GetNumber(thrower));
         frame = Anim_GetFrame(fn_1_B9BD0((void *)fn_1_2AA894(self->models[0])), 0, 2);
         if (self->runnersOn) {
-            release = PitchingForm_GetSetReleaseFrame(PitchingForm_GetNumber(thrower));
+            release = PitchingForm_GetSetReleaseFrame((s32)PitchingForm_GetNumber(thrower));
         }
         if (frame >= release) {
             Model_GetBonePosition(&hand, (void *)fn_1_2AA894(self->models[0]), 0x12);
@@ -736,17 +721,11 @@ extern "C" void PlayerChangeScene_UpdateWarmUp(void *arg0) {
 #pragma dont_inline off
 #pragma fp_contract off
 extern "C" {
-extern Object_2ADBE4 *DressedFieldModel_New(void *, s32);
 extern s32 Random_GetBelow_8005F600(s32);
-extern void DressedFieldModel_SetClip(void *, s32, s32);
 extern Point_2ADBE4 *Ballpark_GetBattingOnDeckSpot(void *);
 extern void *Vec_NormalizeSelf(void *);
 extern void Model_SetPosition(void *, void *);
 extern void Model_SetRotation(void *, void *);
-extern void Model_SetSide(void *, s32);
-extern void *BatModel_Create(void *);
-extern void *ModelSet_GetScene(void *);
-extern void BatModel_Attach(void *, void *, void *, s32);
 extern void BatModel_SetType(void *, s32);
 extern void BenchPlayers_Build(void *, void *, void *, s32, s32);
 }
@@ -765,15 +744,15 @@ extern "C" void PlayerChangeScene_WalkNewBatter(void *arg0, void *batter) {
     Point_2ADBE4 place __attribute__((aligned(16)));
     void *object;
 
-    player = DressedFieldModel_New(self->unk70, 1);
+    player = (Object_2ADBE4 *)DressedFieldModel_New(self->unk70, 1);
     player->setVisible(1);
     if (Random_GetBelow_8005F600(2) == 0) {
         RecordedCamera_Load(self->view, 0xBF4, 0x400093D8);
-        DressedFieldModel_SetClip(player, 0xBF4, 0x40004444);
+        DressedFieldModel_SetClip((u8 *)player, 0xBF4, 0x40004444);
         RecordedCamera_SetFrame(self->view, 0, 0);
     } else {
         RecordedCamera_Load(self->view, 0xBF4, 0x400093D8);
-        DressedFieldModel_SetClip(player, 0xBF4, 0x40001244);
+        DressedFieldModel_SetClip((u8 *)player, 0xBF4, 0x40001244);
         RecordedCamera_SetFrame(self->view, 1, 0);
         object = Memory_New(0x80);
         if (object != 0) {
@@ -807,7 +786,7 @@ extern "C" void PlayerChangeScene_WalkNewBatter(void *arg0, void *batter) {
     }
     player->setPlayer(1, MATCH_2ADBE4->batting, batter);
     if (MATCH_2ADBE4->unk18 != 0) {
-        fn_1_319FE8(player, 1);
+        fn_1_319FE8((u8 *)player, 1);
         fn_1_2AACBC(self->view, 1);
         Model_SetSide(player, 1);
     }
@@ -816,7 +795,7 @@ extern "C" void PlayerChangeScene_WalkNewBatter(void *arg0, void *batter) {
         object = BatModel_Create(object);
     }
     self->unk1AF0 = (Object_2ADBE4 *)object;
-    BatModel_Attach(self->unk1AF0, ModelSet_GetScene(self->unk70), ModelSet_GetScene(self->unk70), 1);
+    BatModel_Attach(self->unk1AF0, (s32)ModelSet_GetScene(self->unk70), (s32)ModelSet_GetScene(self->unk70), 1);
     BatModel_SetType(self->unk1AF0, Player_GetBatType(batter));
     self->unk1AF0->setVisible(1);
     player->play(1);
@@ -831,7 +810,6 @@ extern "C" void PlayerChangeScene_WalkNewBatter(void *arg0, void *batter) {
 #pragma fp_contract off
 extern "C" {
 extern Point_2ADBE4 *Ballpark_GetBattingDugout(void *);
-extern s32 ChangeList_GetKind(void *, u8);
 extern s32 fn_1_2AB80C(void *);
 void Camera_SetNearPlane(u8 *, f32);
 void PlayerChangeScene_CopyPoint(f32 *__restrict, f32 *__restrict);
@@ -974,7 +952,6 @@ extern "C" void PlayerChangeScene_SpreadFielders(u8 *arg0, f32 *place, f32 *angl
 #pragma fp_contract off
 extern "C" {
 extern Point_2ADBE4 *Ballpark_GetFieldingDugout(void *);
-extern u8 ChangeList_GetNewPosition(void *, u8);
 s32 fn_1_2AF534(s32);
 }
 
@@ -1017,12 +994,12 @@ extern "C" void PlayerChangeScene_ShowNewFielders(void *arg0) {
                 model = SceneMan_Create(model);
             }
             SceneMan_CreateModel(model, self->unk70, 1);
-            copyVec_2ADBE4(&spot, FieldScene_GetSpot(ChangeList_GetNewPosition(&self->changes, i) - 1));
+            copyVec_2ADBE4(&spot, FieldScene_GetSpot(ChangeList_GetNewPosition((u8 *)&self->changes, (u8)i) - 1));
             Math_SetVec4((f32 *)&look, spot.x, 0.0f, spot.y);
             SceneMan_SetPosition(model, &base, 1);
             SceneMan_WalkTo(model, &look, 2, 1);
             kind = 5;
-            if (ChangeList_GetNewPosition(&self->changes, i) == 2) {
+            if (ChangeList_GetNewPosition((u8 *)&self->changes, (u8)i) == 2) {
                 kind = 3;
             }
             SceneMan_SkipRandomFrames(model);
@@ -1089,7 +1066,6 @@ void PlayerChangeScene_ShowFieldView(u8 *arg0) {
 #pragma fp_contract off
 extern "C" {
 extern s32 ChangeBoard_New(void *, void *, Changes_2ADBE4, s32);
-extern s32 DressedFieldModel_AdvanceMotion(void *, s32, f32);
 }
 
 /* One frame of the scene, by its kind: 0 batter, 1 and 3 a group of players, 2 pitcher, 4 only the camera. */
@@ -1104,7 +1080,7 @@ extern "C" void PlayerChangeScene_Update(void *arg0) {
 
     if (self->unk38 == 5) {
         done = 0;
-        FieldScene_Update(self);
+        FieldScene_Update((u8 *)self);
         if (self->unk1B24 == 0) {
             self->unk1B24 = ChangeBoard_New(self, self->unk50, self->changes, self->unk1BCC);
         }
@@ -1120,7 +1096,7 @@ extern "C" void PlayerChangeScene_Update(void *arg0) {
         }
         if (self->kind == 0) {
             RecordedCamera_Advance(self->view);
-            if (DressedFieldModel_AdvanceMotion(self->player, 0, 1.0f) != 0) {
+            if (DressedFieldModel_AdvanceMotion((u8 *)self->player, 0, 1.0f) != 0) {
                 done = 1;
             }
             self->player->play(0);

@@ -203,7 +203,6 @@ typedef struct SeqHost11B3B8 {
     SeqSm sm;
 } SeqHost11B3B8;
 extern "C" void Anim_SetFrame(void *, s32, s32, f32);
-extern "C" s32 BattingForm_GetFile(void *);
 extern "C" void Anim_FadeToLegsAndTrunk(void *, s32, s32, s32, s32, f32);
 typedef struct SeqHost11BE6C {
     u8 pad0[4];
@@ -692,7 +691,6 @@ static inline void clr_11353C(List11353C *l) { s32 i; l->n = 0; for (i = 0; i < 
 
 #pragma dont_inline reset
 
-extern s32 MotionFiles_GetBattingForm(void *, s32);
 
 #pragma dont_inline on
 
@@ -827,7 +825,7 @@ void MenuBatterAnim_SetModel(void *arg0, void *arg1) {
 /* Asks for the motions of a batting form to show it in a menu. */
 void MenuBatterAnim_SetForm(void *arg0, s32 arg1, s32 arg2) {
     *(s32 *)((u8 *)arg0 + 0x14) = arg2;
-    *(s32 *)((u8 *)arg0 + 0x10) = MotionFiles_GetBattingForm(MotionFiles_Get(), *(s32 *)((u8 *)arg0 + 0x14));
+    *(s32 *)((u8 *)arg0 + 0x10) = (s32)MotionFiles_GetBattingForm(MotionFiles_Get(), *(s32 *)((u8 *)arg0 + 0x14));
     *(u8 *)((u8 *)arg0 + 0x18) = 0;
     MotionFiles_LoadBattingForm(MotionFiles_Get(), arg1, *(s32 *)((u8 *)arg0 + 0x14));
     *(s32 *)((u8 *)arg0 + 0x38) = 0;

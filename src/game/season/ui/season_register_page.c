@@ -12,6 +12,7 @@
 #include "game/season/ui/season_register_panel.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/life/life_trait_panel.h"
 typedef struct Flags6C0F58 {
     u8 hi : 8;
     u8 b : 1;
@@ -279,7 +280,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6BB9A8;
 extern void PlayerPlate_SetNumberVisible(void *, void *);
 #pragma cplusplus on
 
-extern "C" void PlayerPlate_SetNumber(void *, void *);
 
 #pragma cplusplus on
 
@@ -512,7 +512,7 @@ extern "C" void SeasonRegisterPage_ShowRoom(void *arg0, u16 arg1, s32 arg2, s32 
     (*slot)->v4C(arg2, arg3, 6);
     ((void (*)(void *, s32))PlayerPlate_SetMarkVisible)(*slot, arg4);
     ((void (*)(void *, s32))PlayerPlate_SetNumberVisible)(*slot, 1);
-    PlayerPlate_SetNumber(*slot, arg5);
+    PlayerPlate_SetNumber(*slot, (s32)arg5);
 }
 
 extern "C" void SeasonRegisterPage_SetNameVisible(void *arg0, u32 arg1, void *arg2) {

@@ -14,10 +14,11 @@
 #include "game/life/life_day_plan.h"
 #include "game/life/life_item.h"
 #include "game/season/player_generator.h"
+#include "game/life/life_command_bar.h"
 
 extern void *lbl_1_data_13B018[24];
 extern void TalkPanel_Create(void*);
-extern int TalkPanel_GetKind(void *);
+extern u8 *TalkPanel_GetKind(void *);
 
 typedef struct Unk16_47C82C { s32 a; s32 b; s32 c; s32 d; } Unk16_47C82C;
 extern Unk16_47C82C lbl_1_rodata_2C0F8;
@@ -57,13 +58,11 @@ void LifeTourPanel_Build(u8 *self) {
     extern void LifeDayPlan_SetPlan(void *, Msg47C534);
     extern void LifeCommandBarHolder_Set(void *, void *);
     extern void *LifeCommandBarHolder_Get(void *);
-    extern void LifeCommandBar_FillMain(void *, s32);
     extern void LifeCommandBar_SetMarkVisible(void *, s32);
-    extern void LifeCommandBar_Draw(void *);
     s16 *p;
     Msg47C534 msg;
     TalkPanel_Build(self);
-    switch (TalkPanel_GetKind(self)) {
+    switch ((s32)TalkPanel_GetKind(self)) {
     case 0:
         LifeDayPlanHolder_Set(self + 0x19c, LifeDayPlan_New(TalkPanel_GetContent(self)));
         msg = lbl_1_rodata_2C0C8;

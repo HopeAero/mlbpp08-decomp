@@ -12,8 +12,9 @@
 #include "game/ui/team_logo.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/memory.h"
+#include "game/arrange/team_name_mark_menu.h"
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Memory_Delete(void *);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -39,7 +40,6 @@ public:
 extern void *lbl_1_data_2D38[];
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_2CF8[];
-extern s32 Memory_New(s32);
 
 #pragma cplusplus on
 class VObj {
@@ -51,7 +51,6 @@ public:
     virtual void vf18();
 };
 #pragma cplusplus reset
-extern void Memory_Delete(void*);
 #pragma cplusplus on
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
@@ -313,9 +312,7 @@ public:
     virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
     virtual void v38(); virtual void v3C(f32, f32);
 };
-extern "C" s32 Memory_New(s32);
 extern u32 lbl_1_rodata_14CE8;
-extern "C" void *TeamNameText_CreateIn(void *, s32, u16);
 extern "C" void NameText_SetPos(void *, f32, f32);
 extern "C" void *CityLabel_CreateIn(void *);
 extern "C" void CityLabel_SetCity(void *, s32);
@@ -367,7 +364,7 @@ extern "C" void TeamPanel_Build(u8 *self, s32 mode) {
     {
         z = 0.0f;
         Layout_LoadPoint(&v, 0x93b, 0x40005e5c);
-        *(void **)(self + 0xe0) = TeamNameText_CreateIn(self, 0, lbl_1_rodata_14CE8);
+        *(void **)(self + 0xe0) = TeamNameText_CreateIn(self, 0, (u16)lbl_1_rodata_14CE8);
         fn_1_25CF0(*(void **)(self + 0xe0), 0);
         NameText_SetPos(*(void **)(self + 0xe0), v.x, v.y + z);
         NameText_SetColor(*(void **)(self + 0xe0), 2);
@@ -389,7 +386,7 @@ extern "C" void TeamPanel_Build(u8 *self, s32 mode) {
         } else if (*(s32 *)(self + 0xdc) == 1) {
             s32 obj;
             Layout_LoadPoint(&v, 0x93b, 0x40005e64);
-            obj = Memory_New(0x100);
+            obj = (s32)Memory_New(0x100);
             if (obj != 0) {
                 obj = (s32)((void *(*)(void *))Picture_Create)((void *)obj);
             }
@@ -510,7 +507,7 @@ extern "C" void *TeamPanel_CreateIn(void *arg0, s32 arg1, s32 arg2) {
 void *CityLabel_Create(void *arg0);
 /* Creates the label with the name of the city and hangs it from a panel. */
 void *CityLabel_CreateIn(void *arg0) {
-    s32 obj = Memory_New(0x100);
+    s32 obj = (s32)Memory_New(0x100);
     if (obj != 0) {
         obj = (s32)CityLabel_Create((void *)obj);
     }

@@ -4,6 +4,7 @@
 #include "engine/model/projected_shadow_shader.h"
 #include "engine/file/disc_queue.h"
 #include "engine/system/task.h"
+#include "engine/memory.h"
 
 extern void **gCurrentModelRender;
 extern void *lbl_8031AFC4;
@@ -12,7 +13,6 @@ extern void *lbl_80168A08[];
 extern u8 gDefaultRenderTypeTag[4];
 int ModelRender_QueryType(int, void*, int*);
 void *DefaultRender_Get(void) {
-    s32 Memory_New(M2C_UNK);
     extern void *gDefaultRender;
     s32 temp_r3;
 
@@ -20,7 +20,7 @@ void *DefaultRender_Get(void) {
         M2C_FIELD(gDefaultRender, s32 *, 8) += 1;
         return gDefaultRender;
     }
-    temp_r3 = Memory_New(0x10);
+    temp_r3 = (s32)Memory_New(0x10);
     if (temp_r3 != 0) {
         ModelRender_Init((void *)temp_r3);
         M2C_FIELD(temp_r3, void **, 0) = ((u8 *)lbl_80168A08);
@@ -61,7 +61,6 @@ Unk8003E330* DefaultRender_Init(register Unk8003E330* arg0) {
 }
 
 void *DefaultRender_Destroy(void *arg0, s32 arg1) {
-    void Memory_Delete(void *);
     void ModelRender_Destroy(void *, s32);
     extern void *gDefaultRender;
 

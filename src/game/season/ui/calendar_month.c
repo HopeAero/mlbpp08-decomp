@@ -28,6 +28,7 @@
 #include "game/season/season_dates.h"
 #include "game/season/team_score_list.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/ui/season_team_cell.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -104,7 +105,6 @@ s32 Life_GetDebutDay(void);
 struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidates */
 struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 vf10(void *); };   /* 0x81049DDC: +0xC age of a player id, +0x10 a number of a record (draft row; probably its age) */
 #pragma cplusplus reset
-void SeasonTeamCell_SetTeam(void *, void *, s32, s32);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -232,7 +232,7 @@ static inline void L60F_AddCap(s32 diff, s32 off, s32 add) {
 extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 extern s32 Season_GetYearIndex(void);
-extern s32 Season_IsInPeriod(void *, s32, void *);
+extern s32 Season_IsInPeriod(void *, s32, s32);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
     *(void **)p = lbl_1_data_155190;
@@ -612,7 +612,6 @@ extern s32 (*fn_1_613134(void))[8];
 #pragma use_lmw_stmw on
 struct V613D8C { s32 v[4]; } __attribute__((aligned(16)));
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void *SeasonTeamCell_New(void *arg0, s32 arg1, u8 arg2);
 
 #pragma pop
 #pragma cplusplus reset
@@ -1442,7 +1441,6 @@ class V625A48 { public:
 };
 extern "C" {
 extern void Vec_Subtract(void *, void *, void *);
-extern void *SeasonTeamCell_New(void *, s32, u8);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 }
@@ -1541,7 +1539,7 @@ extern "C" void CalendarDay_SetGame(s32 a0, void *a1, s32 arg2, s32 arg3) {
     ((L62E_VObj *)*(void **)(arg0 + 0xE8))->vf10(1);
     NumberText_SetValue(*(void **)(arg0 + 0xE8), arg1, 1, 0);
     if (arg3 != 0x2C) {
-        SeasonTeamCell_SetTeam(*(void **)(arg0 + 0xE4), (void *)arg3, 2, 0);
+        SeasonTeamCell_SetTeam(*(void **)(arg0 + 0xE4), (s32)arg3, 2, 0);
         ((L62E_VObj *)*(void **)(arg0 + 0xE4))->vf10(1);
     } else {
         ((L62E_VObj *)*(void **)(arg0 + 0xE4))->vf10(0);
@@ -1568,7 +1566,7 @@ extern "C" void CalendarDay_SetLabel(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
     (*(L625D6C_Vf **)(arg0 + arg1 * 4 + 0xF4))->vf10(1);
     if (arg2 != 0x2c) {
-        SeasonTeamCell_SetTeam(*(void **)(arg0 + 0xE4), (void *)arg2, 2, 0);
+        SeasonTeamCell_SetTeam(*(void **)(arg0 + 0xE4), (s32)arg2, 2, 0);
     }
     if (arg3 != 0) {
         Picture_Load(*(void **)(arg0 + 0xDC), 0x6A0, titlePictures_1559E8[1]);
@@ -1908,7 +1906,7 @@ void CalendarMonth_ShowDayInfo(void *arg0) {
     side = 2;
     opponent = 0x2C;
     w = Season_GetUserTeam();
-    if (CalendarMonth_IsCursorOnDay(self, 0) != 0 && Season_IsInPeriod(Season_GetCalendar(), 0x10, (void *)date) != 0) {
+    if (CalendarMonth_IsCursorOnDay(self, 0) != 0 && Season_IsInPeriod(Season_GetCalendar(), 0x10, (s32)date) != 0) {
         Schedule_FindScheduledRival(date, Season_GetUserTeam(), &opponent, &side);
     }
     for (i = 0; i < 19; i++) {
@@ -1956,7 +1954,7 @@ s32 CalendarMonth_CanSkipToChosenDay(u8 *arg0) {
     day = cur - first + 1;
     today = Season_GetDayOfMonth(Season_GetCalendar());
     id = Season_GetDateOf(Season_GetCalendar(), month, day);
-    if (Season_IsInPeriod(Season_GetCalendar(), 0x1D, (void *)id) == 0) {
+    if (Season_IsInPeriod(Season_GetCalendar(), 0x1D, (s32)id) == 0) {
         return 0;
     }
     if (Season_IsOffSeasonAt(Season_GetCalendar(), id) != 0 || id < Season_GetLastSpringDay()) {
@@ -2115,7 +2113,7 @@ void CalendarMonth_MarkPlayoffDay(void *arg0, u32 arg1) {
 
 #pragma dont_inline reset
 s32 CalendarMonth_IsInterleagueGame(void *arg0, void *arg1, void *arg2) {
-    if (Season_IsInPeriod(Season_GetCalendar(), 0xe, arg1) == 0 && Season_IsInPeriod(Season_GetCalendar(), 7, arg1) == 0 && Season_AreInterleague((s32)Season_GetUserTeam(), (s32)arg2) != 0) {
+    if (Season_IsInPeriod(Season_GetCalendar(), 0xe, (s32)arg1) == 0 && Season_IsInPeriod(Season_GetCalendar(), 7, (s32)arg1) == 0 && Season_AreInterleague((s32)Season_GetUserTeam(), (s32)arg2) != 0) {
         return 1;
     }
     return 0;

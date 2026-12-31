@@ -13,6 +13,10 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/roster/player_code.h"
+#include "game/save/save_block.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/season/message_queue.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -31,13 +35,11 @@ extern void Pane_SetPos(void *, void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_45518[];
 extern void *TextWindow_GetTeamName(void *, u32);
-extern void *TextWindow_GetPlayerName(void *, int);
-extern void TextWindow_WritePlayerName(void *, void *, int);
+extern void *TextWindow_GetPlayerName(void *, void *);
+extern void TextWindow_WritePlayerName(void *, void *, s32 *);
 
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void TextWindow_TypeLetters();
-extern u8* MessageQueue_GetDetails(void*);
-extern void* Text_GetEnglishWord(s32, s32);
 extern void TextWindow_WriteText(void *, void *, void *);
 extern void** IconHolder_Access(void*);
 extern void TextWindow_StartPage(void*);
@@ -225,7 +227,8 @@ void *Picture_AddFromFile(void *arg0, void *arg1, void *arg2, s16 *arg3) {
 }
 #pragma dont_inline reset
 /* Makes a picture from a file and puts it at a given place. */
-void *Picture_AddFromFileAt(void *arg0, void *arg1, void *arg2, f32 arg3, f32 arg4) {
+void *Picture_AddFromFileAt(void *arg0, s32 arg1_, void *arg2, f32 arg3, f32 arg4) {
+    void *arg1 = (void *)arg1_;
     void *q = Picture_ResolveData(arg1, arg2);
     void *p = Memory_NewInHeap(0x100, 1);
     if (p != 0) {
@@ -320,7 +323,6 @@ extern "C" void NodeHolder_Set(VObjDel44E4D4 **, VObjDel44E4D4 *);
 extern "C" void IconHolder_Set(VObjDel44E4D4 **, VObjDel44E4D4 *);
 extern "C" int NodeHolder_Access(int *);
 extern "C" int NodeHolder_Get(int *);
-extern "C" VObjDel44E4D4 *ButtonPicture_New(void *);
 extern "C" s32 lbl_1_data_44FF8;
 extern "C" s32 lbl_1_data_44FFC;
 #pragma cplusplus reset
@@ -379,7 +381,7 @@ extern "C" void SeasonMessage_Build(void *self, void *parent) {
     Pane_SetPosXY((void *)NodeHolder_Access((int *)(arg0 + 0x1A844)), (f32)lbl_1_data_44FF8, (f32)lbl_1_data_44FFC);
     p = arg0 + 0x1A848;
     for (i = 0; i < 10; i++, p += 4) {
-        IconHolder_Set((VObjDel44E4D4 **)p, ButtonPicture_New((void *)NodeHolder_Get((int *)(arg0 + 0x1A844))));
+        IconHolder_Set((VObjDel44E4D4 **)p, (VObjDel44E4D4 *)ButtonPicture_New((void *)NodeHolder_Get((int *)(arg0 + 0x1A844))));
         ((fn_1_1B7F64_cls *)IconHolder_Access(p))->vf10(0);
         Pane_SetRoot(IconHolder_Access(p), 0);
         Picture_SetLinearFilter(IconHolder_Access(p), 1);
@@ -410,7 +412,7 @@ extern "C" void SeasonMessage_StartPage(u8 *arg0) {
     TextWindow_StartPage(arg0);
 }
 
-extern "C" void TextWindow_StartText(void*);
+extern "C" void TextWindow_StartText(u8 *);
 /* Hides the icons and starts another message. */
 extern "C" void SeasonMessage_StartText(u8 *arg0) {
     u8 *base = arg0 + 0x20000;
@@ -421,7 +423,7 @@ extern "C" void SeasonMessage_StartText(u8 *arg0) {
         ((fn_1_1B7F64_cls *)IconHolder_Access(p))->vf10(0);
         p += 4;
     }
-    TextWindow_StartText(arg0);
+    TextWindow_StartText((u8 *)arg0);
 }
 
 struct fn_1_1B8064_cls {};
@@ -493,10 +495,10 @@ s32 SeasonMessage_WriteWordForNumber(u8 *arg0, s32 *arg1, s32 arg2) {
         var_r30 = 0;
     }
     var_r29 = 1;
-    if (*(u32 *)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + var_r30 * 4 + 0x18) > 1) {
+    if (*(u32 *)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + var_r30 * 4 + 0x18) > 1) {
         var_r29 = 2;
     }
-    TextWindow_WriteText(arg0, Text_GetEnglishWord(var_r29, var_r31), arg1);
+    TextWindow_WriteText(arg0, (void *)Text_GetEnglishWord(var_r29, var_r31), arg1);
     return 0;
 }
 
@@ -630,68 +632,68 @@ s32 fn_1_1B8614(void *arg0, s32 *arg1) {
 }
 
 /* Writes the first text the message carries. */
-void SeasonMessage_WriteText1(void* arg0, void* arg1) { TextWindow_WriteText(arg0, MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x28, arg1); }
+void SeasonMessage_WriteText1(void* arg0, void* arg1) { TextWindow_WriteText(arg0, (u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x28, arg1); }
 
 /* Writes the second text the message carries. */
-void SeasonMessage_WriteText2(void* arg0, void* arg1) { TextWindow_WriteText(arg0, MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x78, arg1); }
+void SeasonMessage_WriteText2(void* arg0, void* arg1) { TextWindow_WriteText(arg0, (u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x78, arg1); }
 
 /* Writes the third text the message carries. */
-void SeasonMessage_WriteText3(void* arg0, void* arg1) { TextWindow_WriteText(arg0, MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0xc8, arg1); }
+void SeasonMessage_WriteText3(void* arg0, void* arg1) { TextWindow_WriteText(arg0, (u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0xc8, arg1); }
 
 /* Writes the fourth text the message carries. */
-void SeasonMessage_WriteText4(void* arg0, void* arg1) { TextWindow_WriteText(arg0, MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x118, arg1); }
+void SeasonMessage_WriteText4(void* arg0, void* arg1) { TextWindow_WriteText(arg0, (u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x118, arg1); }
 
 extern void TextWindow_WriteNumber(u8 *, u32, s32 *);
 /* Writes the first number the message carries. */
-void SeasonMessage_WriteNumber1(void* arg0, void* arg1) { TextWindow_WriteNumber(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x18), arg1); }
+void SeasonMessage_WriteNumber1(void* arg0, void* arg1) { TextWindow_WriteNumber(arg0, *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x18), arg1); }
 
 /* Writes the second number the message carries. */
-void SeasonMessage_WriteNumber2(void* arg0, void* arg1) { TextWindow_WriteNumber(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x1c), arg1); }
+void SeasonMessage_WriteNumber2(void* arg0, void* arg1) { TextWindow_WriteNumber(arg0, *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x1c), arg1); }
 
 /* Writes the third number the message carries. */
-void SeasonMessage_WriteNumber3(void* arg0, void* arg1) { TextWindow_WriteNumber(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x20), arg1); }
+void SeasonMessage_WriteNumber3(void* arg0, void* arg1) { TextWindow_WriteNumber(arg0, *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x20), arg1); }
 
 /* Writes the fourth number the message carries. */
-void SeasonMessage_WriteNumber4(void* arg0, void* arg1) { TextWindow_WriteNumber(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x24), arg1); }
+void SeasonMessage_WriteNumber4(void* arg0, void* arg1) { TextWindow_WriteNumber(arg0, *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x24), arg1); }
 
 extern void TextWindow_WriteOrdinal(void *, u32, void *);
 /* Writes the first number as a position: 1st, 2nd, 3rd. */
-void SeasonMessage_WriteOrdinal1(void* arg0, void* arg1) { TextWindow_WriteOrdinal(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x18), arg1); }
+void SeasonMessage_WriteOrdinal1(void* arg0, void* arg1) { TextWindow_WriteOrdinal(arg0, *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x18), arg1); }
 
 /* Writes the second number as a position. */
-void SeasonMessage_WriteOrdinal2(void* arg0, void* arg1) { TextWindow_WriteOrdinal(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x1c), arg1); }
+void SeasonMessage_WriteOrdinal2(void* arg0, void* arg1) { TextWindow_WriteOrdinal(arg0, *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x1c), arg1); }
 
 /* Writes the third number as a position. */
-void SeasonMessage_WriteOrdinal3(void* arg0, void* arg1) { TextWindow_WriteOrdinal(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x20), arg1); }
+void SeasonMessage_WriteOrdinal3(void* arg0, void* arg1) { TextWindow_WriteOrdinal(arg0, *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x20), arg1); }
 
 /* Writes the fourth number as a position. */
-void SeasonMessage_WriteOrdinal4(void* arg0, void* arg1) { TextWindow_WriteOrdinal(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x24), arg1); }
+void SeasonMessage_WriteOrdinal4(void* arg0, void* arg1) { TextWindow_WriteOrdinal(arg0, *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x24), arg1); }
 
 extern void TextWindow_WriteInnings(void *, u32, void *);
 /* Writes the first number as innings pitched, with thirds. */
-void SeasonMessage_WriteInnings1(void* arg0, void* arg1) { TextWindow_WriteInnings(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x18), arg1); }
+void SeasonMessage_WriteInnings1(void* arg0, void* arg1) { TextWindow_WriteInnings(arg0, *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x18), arg1); }
 
 /* Writes the second number as innings pitched, with thirds. */
-void SeasonMessage_WriteInnings2(void* arg0, void* arg1) { TextWindow_WriteInnings(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x1c), arg1); }
+void SeasonMessage_WriteInnings2(void* arg0, void* arg1) { TextWindow_WriteInnings(arg0, *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x1c), arg1); }
 
 /* Writes the third number as innings pitched, with thirds. */
-void SeasonMessage_WriteInnings3(void* arg0, void* arg1) { TextWindow_WriteInnings(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x20), arg1); }
+void SeasonMessage_WriteInnings3(void* arg0, void* arg1) { TextWindow_WriteInnings(arg0, *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x20), arg1); }
 
 /* Writes the fourth number as innings pitched, with thirds. */
-void SeasonMessage_WriteInnings4(void* arg0, void* arg1) { TextWindow_WriteInnings(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x24), arg1); }
+void SeasonMessage_WriteInnings4(void* arg0, void* arg1) { TextWindow_WriteInnings(arg0, *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x24), arg1); }
 
 extern void TextWindow_WriteMonth(void *, u32, void *);
 /* Writes the first number as the name of a month. */
-void SeasonMessage_WriteMonth1(void* arg0, void* arg1) { TextWindow_WriteMonth(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x18), arg1); }
+void SeasonMessage_WriteMonth1(void* arg0, void* arg1) { TextWindow_WriteMonth(arg0, *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x18), arg1); }
 
 /* Writes the second number as the name of a month. */
-void SeasonMessage_WriteMonth2(void* arg0, void* arg1) { TextWindow_WriteMonth(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x1c), arg1); }
+void SeasonMessage_WriteMonth2(void* arg0, void* arg1) { TextWindow_WriteMonth(arg0, *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x1c), arg1); }
 
 /* Writes the third number as the name of a month. */
-void SeasonMessage_WriteMonth3(void* arg0, void* arg1) { TextWindow_WriteMonth(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x20), arg1); }
+void SeasonMessage_WriteMonth3(void* arg0, void* arg1) { TextWindow_WriteMonth(arg0, *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x20), arg1); }
 
 /* Writes the fourth number as the name of a month. */
-void SeasonMessage_WriteMonth4(void* arg0, void* arg1) { TextWindow_WriteMonth(arg0, *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x24), arg1); }
+void SeasonMessage_WriteMonth4(void* arg0, void* arg1) { TextWindow_WriteMonth(arg0, *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x24), arg1); }
 
 /* Writes the name of the user's team. */
 void SeasonMessage_WriteUserTeam(void *arg0, int arg1) {
@@ -702,63 +704,63 @@ void SeasonMessage_WriteUserTeam(void *arg0, int arg1) {
 /* Writes the name of the first team of the message. */
 void SeasonMessage_WriteTeam1(void *arg0, int arg1) {
     TextWindow_SetColor(arg0, 0xD02D);
-    TextWindow_WriteText(arg0, TextWindow_GetTeamName(arg0, *(u32 *)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x10)), (void *)arg1);
+    TextWindow_WriteText(arg0, TextWindow_GetTeamName(arg0, *(u32 *)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x10)), (void *)arg1);
 }
 
 /* Writes the name of the second team of the message. */
 void SeasonMessage_WriteTeam2(void *arg0, int arg1) {
     TextWindow_SetColor(arg0, 0xD02D);
-    TextWindow_WriteText(arg0, TextWindow_GetTeamName(arg0, *(u32 *)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x14)), (void *)arg1);
+    TextWindow_WriteText(arg0, TextWindow_GetTeamName(arg0, *(u32 *)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x14)), (void *)arg1);
 }
 
 /* Writes the name of the MLB Life player. */
 void SeasonMessage_WriteLifePlayer(void *arg0, int arg1) {
     u16 id = Life_GetPlayerId();
-    TextWindow_WritePlayerName(arg0, TextWindow_GetPlayerName(arg0, id), arg1);
+    TextWindow_WritePlayerName(arg0, TextWindow_GetPlayerName(arg0, (void *)id), (s32 *)arg1);
 }
 
 /* Writes the name of the first player of the message. */
 void SeasonMessage_WritePlayer1(void *arg0, int arg1) {
-    u16 *p = (u16 *)MessageQueue_GetDetails(SeasonMessage_GetQueue());
-    TextWindow_WritePlayerName(arg0, TextWindow_GetPlayerName(arg0, p[2]), arg1);
+    u16 *p = (u16 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue());
+    TextWindow_WritePlayerName(arg0, TextWindow_GetPlayerName(arg0, (void *)p[2]), (s32 *)arg1);
 }
 
 /* Writes the name of the second player of the message. */
 void SeasonMessage_WritePlayer2(void *arg0, int arg1) {
-    u16 *p = (u16 *)MessageQueue_GetDetails(SeasonMessage_GetQueue());
-    TextWindow_WritePlayerName(arg0, TextWindow_GetPlayerName(arg0, p[3]), arg1);
+    u16 *p = (u16 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue());
+    TextWindow_WritePlayerName(arg0, TextWindow_GetPlayerName(arg0, (void *)p[3]), (s32 *)arg1);
 }
 
 /* Writes the name of the third player of the message. */
 void SeasonMessage_WritePlayer3(void *arg0, int arg1) {
-    u16 *p = (u16 *)MessageQueue_GetDetails(SeasonMessage_GetQueue());
-    TextWindow_WritePlayerName(arg0, TextWindow_GetPlayerName(arg0, p[4]), arg1);
+    u16 *p = (u16 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue());
+    TextWindow_WritePlayerName(arg0, TextWindow_GetPlayerName(arg0, (void *)p[4]), (s32 *)arg1);
 }
 
 extern void **SlideList_CreateNodeBase(void **);
 extern void *SlideList_InitEntry(u8 *);
 /* Writes the name of the fourth player of the message. */
 void SeasonMessage_WritePlayer4(void *arg0, int arg1) {
-    u16 *p = (u16 *)MessageQueue_GetDetails(SeasonMessage_GetQueue());
-    TextWindow_WritePlayerName(arg0, TextWindow_GetPlayerName(arg0, p[5]), arg1);
+    u16 *p = (u16 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue());
+    TextWindow_WritePlayerName(arg0, TextWindow_GetPlayerName(arg0, (void *)p[5]), (s32 *)arg1);
 }
 
 /* Writes the name of the fifth player of the message. */
 void SeasonMessage_WritePlayer5(void *arg0, int arg1) {
-    u16 *p = (u16 *)MessageQueue_GetDetails(SeasonMessage_GetQueue());
-    TextWindow_WritePlayerName(arg0, TextWindow_GetPlayerName(arg0, p[6]), arg1);
+    u16 *p = (u16 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue());
+    TextWindow_WritePlayerName(arg0, TextWindow_GetPlayerName(arg0, (void *)p[6]), (s32 *)arg1);
 }
 
 /* Writes the name of the sixth player of the message. */
 void SeasonMessage_WritePlayer6(void *arg0, int arg1) {
-    u16 *p = (u16 *)MessageQueue_GetDetails(SeasonMessage_GetQueue());
-    TextWindow_WritePlayerName(arg0, TextWindow_GetPlayerName(arg0, p[7]), arg1);
+    u16 *p = (u16 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue());
+    TextWindow_WritePlayerName(arg0, TextWindow_GetPlayerName(arg0, (void *)p[7]), (s32 *)arg1);
 }
 
 extern void TextWindow_WriteAverage(void *, s32, s32, u32, void *);
 /* Writes the first number as a batting average, with three decimals. */
 void SeasonMessage_WriteAverage(void* arg0, void* arg1) {
-    u32 v = *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x18);
+    u32 v = *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x18);
     if (v == 0x3E8) {
         TextWindow_WriteAverage(arg0, 1, 3, 0x64, arg1);
     } else {
@@ -767,44 +769,43 @@ void SeasonMessage_WriteAverage(void* arg0, void* arg1) {
 }
 
 void fn_1_1B9090(void* arg0, void* arg1) {
-    u32 v = *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x1c);
+    u32 v = *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x1c);
     TextWindow_WriteNumber(arg0, v, arg1);
 }
 
 void fn_1_1B90DC(void* arg0, void* arg1) {
-    u32 v = *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x20);
+    u32 v = *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x20);
     TextWindow_WriteNumber(arg0, v, arg1);
 }
 
 void fn_1_1B9128(void* arg0, void* arg1) {
-    u32 v = *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x18);
+    u32 v = *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x18);
     TextWindow_WriteNumber(arg0, v, arg1);
 }
 
 void fn_1_1B9174(void* arg0, void* arg1) {
-    u32 v = *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x1c);
+    u32 v = *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x1c);
     TextWindow_WriteNumber(arg0, v, arg1);
 }
 
 extern void TextWindow_WriteEarnedRunAverage(void *, u32, void *);
 extern void *TextWindow_GetInjuryName(void *, int);
-extern u32 *Player_GetConditionData(int);
 int IconHolder_Get(int *);
 int NodeHolder_Get(int *);
 /* Writes the third number as an earned run average. */
 void SeasonMessage_WriteEarnedRunAverage(void* arg0, void* arg1) {
-    u32 v = *(u32*)(MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0x20);
+    u32 v = *(u32*)((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()) + 0x20);
     TextWindow_WriteEarnedRunAverage(arg0, v, arg1);
 }
 
 void fn_1_1B920C(void *arg0, int arg1) {
-    u16 *p = (u16 *)MessageQueue_GetDetails(SeasonMessage_GetQueue());
+    u16 *p = (u16 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue());
     TextWindow_WriteText(arg0, TextWindow_GetInjuryName(arg0, p[2]), (void *)arg1);
 }
 
 void fn_1_1B9268(void *arg0, void *arg1) {
-    u16 *p = (u16 *)MessageQueue_GetDetails(SeasonMessage_GetQueue());
-    u32 v = *Player_GetConditionData(p[2]);
+    u16 *p = (u16 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue());
+    u32 v = *(u32 *)Player_GetConditionData((s32)p[2]);
     TextWindow_WriteNumber(arg0, (v >> 16) & 0xFF, arg1);
 }
 

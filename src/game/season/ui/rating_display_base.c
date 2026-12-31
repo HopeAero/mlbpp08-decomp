@@ -89,7 +89,7 @@ struct Unk68105C { char pad[0xDC]; Ptr68105CB m_DC; Ptr68105CB m_E0; Ptr68105CB 
 
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
-extern f32 TimedValue_GetProgress(void *);
+extern f32 TimedValue_GetProgress(u8 *);
 #pragma cplusplus on
 class Obj68143C_A { public: virtual void v08(); virtual void v0C(); virtual int v10(); };
 class Obj68143C_B { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -1517,7 +1517,7 @@ extern "C" void RatingDisplayBase_StepGlowOut(u8 *arg0) {
     part = self->m0E4;
     Pane_SetScaleXY(part, TimedValue_GetCurrentValue(anim), TimedValue_GetCurrentValue(anim));
     part = self->m0E4;
-    Node_SetAlphaTree(part, 1.0f - TimedValue_GetProgress(self->m0E8));
+    Node_SetAlphaTree(part, 1.0f - TimedValue_GetProgress((u8 *)self->m0E8));
 }
 
 #pragma fp_contract off
@@ -1532,7 +1532,7 @@ static void startPulse(PulsePart *self) {
     self->m0E8->v08(lbl_1_data_15DF18_0C, lbl_1_data_15DF18_10, (f32)lbl_1_data_15DF18_14);
 }
 static inline void drawPulse(PulsePart *self) {
-    f32 phase = 3.1415927f + 6.2831855f * TimedValue_GetProgress(self->m0E8);
+    f32 phase = 3.1415927f + 6.2831855f * TimedValue_GetProgress((u8 *)self->m0E8);
     f32 alpha = 0.5f + 0.5f * (f32)cos(phase);
     Pane_SetScaleXY(self->m0E4, 1.0f, 1.0f);
     Node_SetAlphaTree(self->m0E4, alpha);

@@ -9,11 +9,10 @@
 #include "game/match/hud/count_panel.h"
 #include "game/match/hud/inning_board.h"
 #include "game/roster/pitch_chart.h"
-extern void *SurfBuilder_Create(s32);
-extern void *SurfBuilder_Build(void *, s32);
+#include "engine/2d/picture.h"
+#include "engine/file/surf_builder.h"
+#include "game/ui/number_text.h"
 extern u8 lbl_1_data_40EF8[];
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 struct V1CE0EC { virtual ~V1CE0EC(); };
 #pragma cplusplus reset
@@ -24,12 +23,9 @@ struct V1B2C8C { virtual void vf08(); virtual void vf0C(); virtual void vf10(int
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 extern u8 *gGameState;
-extern void Picture_SetData(void *, void *);
 
 extern u8 *gMatch;
-extern void *Picture_Destroy(void *, s32);
 
-extern void *Picture_Create(void *);
 
 #pragma dont_inline on
 
@@ -72,12 +68,7 @@ E1B226C lbl_1_data_40E18[3] = { {0x400006BC,0x40000104}, {0x400006BC,0x40000108}
 E1B226C lbl_1_data_40E30[6] = { {0x400006BC,0x40000104}, {0x400006BC,0x40000108}, {0,0}, {0x400006BC,0x40000124}, {0x400006BC,0x40000128}, {0,0} };
 E1B226C lbl_1_data_40E60[3] = { {0x400006BC,0x40000124}, {0x400006BC,0x40000128}, {0,0} };
 E1B226C *lbl_1_data_40E78[2][2] = { { lbl_1_data_40E30, lbl_1_data_40E60 }, { lbl_1_data_40E30, lbl_1_data_40E60 } };
-extern "C" void SurfBuilder_AddGroupAtPlace(void *, s32, s32, s32, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void NumberText_SetColor(void *, s32);
-extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 typedef struct S1B226C { u8 pad0[0xDC]; s32 xDC; void *xE0; u8 pad1[0xC]; u8 xF0[0x100]; u8 x1F0[0x200]; u8 x3F0[0x300]; u8 x6F0[0x200]; void *x8F0; } S1B226C;

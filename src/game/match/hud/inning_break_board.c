@@ -12,6 +12,9 @@
 #include "game/roster/player_card.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
+#include "game/match/hud/inning_board.h"
+#include "game/screen.h"
+#include "game/season/ui/season_team_cell.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -93,7 +96,6 @@ public:
 extern "C" s32 Match_GetPlayerForm(void *, s32);
 extern "C" void FormIcon_SetPicture(void *, u8);
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern u8 *gMatch;
 extern void InningBreakBoard_SetVisible(void *, s32);
@@ -603,7 +605,6 @@ void InningBreakBoard_UpdateSlideIn(void *self_) {
     s32 ok;
     u32 hit;
     s32 i;
-    void InningBoard_Show(void *, s32);
     if (*(s32 *)(self + 0x650) == 0) goto start;
     if (*(s32 *)(self + 0x650) == 1) goto move;
     goto restart;
@@ -678,7 +679,6 @@ void InningBreakBoard_UpdateSlideOut(void *self_) {
     s32 ok;
     u32 hit;
     s32 i;
-    void InningBoard_Show(void *, s32);
     if (*(s32 *)(self + 0x650) == 0) goto start;
     if (*(s32 *)(self + 0x650) == 1) goto move;
     goto restart;
@@ -765,7 +765,6 @@ typedef struct {
     f32 x658[3];
     f32 x664;
 } SA4E7C;
-void InningBoard_Show(void *, s32);
 void *InningBoard_Add(void *, void *, f32, f32);
 void *FormIcon_New(void *, void *);
 
@@ -778,8 +777,8 @@ void InningBreakBoard_Build(void *self_) {
     IA4E7C ids;
     SA4E7C *self = (SA4E7C *)self_;
 
-    Screen_AttachNode(self->x40, self->x38);
-    Screen_AttachNode(self->x120, (s32)self->x40);
+    Screen_AttachNode(self->x40, (void *)self->x38);
+    Screen_AttachNode(self->x120, (void *)self->x40);
     Pane_SetRoot(self->x120, 0);
     visA4E7C(self->x120, 0);
     self->x200 = SurfBuilder_Create(0x40);
@@ -787,7 +786,7 @@ void InningBreakBoard_Build(void *self_) {
     SurfBuilder_AddFromFile(self->x200, 0x78, 0x40043E6C);
     SurfBuilder_AddFromFile(self->x200, 0x78, 0x40043EB4);
     SurfBuilder_AddFromFile(self->x200, 0x78, 0x40043DDC);
-    Screen_AttachNode(self->x210, (s32)self->x120);
+    Screen_AttachNode(self->x210, (void *)self->x120);
     Pane_SetRoot(self->x210, 0);
     Picture_SetData(self->x210, SurfBuilder_Build(self->x200, 1));
     self->x310 = (void *)Screen_CreatePanel(self->x120, 4);
@@ -803,7 +802,7 @@ void InningBreakBoard_Build(void *self_) {
     self->x318 = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->x318, 0x78, 0x40043DA0);
     for (i = 0; i < 3; i++) {
-        Screen_AttachNode(&self->x320[i], (s32)self->x40);
+        Screen_AttachNode(&self->x320[i], (void *)self->x40);
         Pane_SetRoot(&self->x320[i], 0);
         Picture_SetData(&self->x320[i], SurfBuilder_Build(self->x318, 1));
         pos = Layout_GetPlace(0x78, ids.v[i]);
@@ -852,7 +851,6 @@ extern "C" void InningBreakBoard_SetVisible(void *arg0, s32 arg1) {
 extern "C" s32 Match_IsSeasonMode(void);
 extern "C" s32 Match_IsLeagueMode(void);
 extern "C" s32 Match_IsLifeMode(void);
-extern "C" void SeasonTeamCell_SetMatchTeam(void *, u8 *);
 class VCallObjA52E8 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();

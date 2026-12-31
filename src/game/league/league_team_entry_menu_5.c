@@ -956,19 +956,19 @@ start:
     }
 }
 
-extern void *TeamRecord_Get(int);
+extern u32 TeamRecord_Get(s32);
 void LeagueTeam_ClearRecords(void) {
-    memset(TeamRecord_Get(0), 0, 0xA8);
+    memset((void *)TeamRecord_Get(0), 0, 0xA8);
 }
 
 void LeagueTeamBests_Clear(void) {
     memset(gLeagueTeamBests[0], 0, 0x228);
 }
 
-extern u32 TeamRecord_GetGamesPlayed(void *);
-extern u32 TeamRecord_GetWins(void *);
+extern u32 TeamRecord_GetGamesPlayed(s32);
+extern s32 TeamRecord_GetWins(void *);
 int LeagueTeam_GetGamesPlayed(void *arg0) {
-    return TeamRecord_GetGamesPlayed(arg0);
+    return TeamRecord_GetGamesPlayed((s32)arg0);
 }
 
 int LeagueTeam_GetWins(void *arg0) {

@@ -39,7 +39,7 @@ extern void WindowHolder_Set(void *, void *);
 extern void *WindowHolder_Access(void *);
 void *PictureHolder_Access(void *);
 typedef struct { char b[0x20]; } Blk20;
-extern void Awards_GetWinner(Blk20 *, int, int);
+extern void Awards_GetWinner(void *, s32, void *);
 extern void *PlayerRowHolder_Get(void *);
 extern void PlayerNameCard_ShowRecord(void *, void *);
 extern void *Text_GetSeasonText(s32, s32);
@@ -1012,7 +1012,7 @@ extern "C" void SeasonTextRollAwardsPanel_Fill(u8 *arg0, int arg1) {
     p = arg0 + 0x144;
     for (i = 0; i < 25; i++) {
         Blk20 tmp;
-        Awards_GetWinner(&tmp, i, arg1);
+        Awards_GetWinner(&tmp, i, (void *)arg1);
         PlayerNameCard_ShowRecord(PlayerRowHolder_Get(p), &tmp);
         p += 4;
     }

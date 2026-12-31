@@ -17,6 +17,11 @@
 #include "game/roster/player_pack.h"
 #include "game/roster/player_ranking.h"
 #include "game/sound/commentary.h"
+#include "game/life/life_items_menu.h"
+#include "game/life/life_player.h"
+#include "game/life/life_school_panel.h"
+#include "game/season/roster_plan.h"
+#include "game/season/team_score_list.h"
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 const u16 lbl_1_rodata_2B5B8[] = { 79, 0xFFFF };
 const u16 lbl_1_rodata_2B5BC[] = { 416, 450, 0xFFFF };
@@ -76,10 +81,8 @@ extern void LifeTalk_QueueLine(s32, s32);
 extern u8 lbl_1_bss_1D774[4];
 extern void *lbl_1_bss_1D778;
 extern void LifeTalk_QueueNews(s32, s32);
-extern s32 LifeText_GetName(s32, s32);
 extern const u32 lbl_1_rodata_2B920[];
 int LifeTalk_IsDouble(int);
-u8 *Life_GetDayStats(void);
 
 typedef struct UnkBits_1_1E8 {
     u32 unk0_0 : 14;
@@ -121,9 +124,6 @@ extern void LifeTalk_QueueGirlTalk(int, int);
 
 extern void LifeTalk_QueueStory(s32, s32);
 
-#pragma cplusplus on
-extern "C" void LifeItemEntry_Copy(void *, s32);
-#pragma cplusplus reset
 void *Season_GetCalendar(void);
 s32 Season_GetYear(void);
 s32 Life_GetSeasonStat(s32, s16);
@@ -131,11 +131,10 @@ void LifeTalk_QueueUnderTitle(s32, s32, s32);
 void LifeTalk_SetNumber(s32, u32);
 s32 Season_GetMonth(void);
 s32 Season_GetDayOfMonth(void);
-s32 LifeStats_GetBestSeason(s32, s16);
+s32 LifeStats_GetBestSeason(void *, s16);
 
 #pragma dont_inline on
 
-extern void *Life_GetPlayerRecord(void);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
@@ -195,7 +194,6 @@ extern void *Life_GetPlayerRecord(void);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 __declspec(section ".rodata") Blk10 noticeText_2B5E8 = { { 64, 84, 60, 58 } };
 /* Queues a line of dialogue, with the opening line of its subject the first time. */
@@ -250,7 +248,7 @@ extern "C" void LifeTalk_QueueStory(s32 a, s32 b) {
 /* Puts a number in the line of dialogue just queued. */
 extern "C" void LifeTalk_SetNumber(s32 a, u32 b) { *(u32 *)((char *)lbl_1_bss_1D778 + a * 4 + 0x18) = b; }
 
-extern "C" void fn_1_46499C(s32 a) { LifeItemEntry_Copy((char *)lbl_1_bss_1D778 + 0xadc, a); }
+extern "C" void fn_1_46499C(s32 a) { LifeItemEntry_Copy((char *)lbl_1_bss_1D778 + 0xadc, (void *)a); }
 
 extern "C" void fn_1_4649B0(s32 a, u16 b) { *(s16 *)((char *)lbl_1_bss_1D778 + a * 2 + 4) = b; }
 
@@ -363,9 +361,9 @@ extern void LifeTalk_SetNumber(s32, u32);
 s32 Season_GetToday(void);
 void *Schedule_FindTeamGame();
 s32 Schedule_GetGameKind(void);
-void *Match_GetGoAheadTeam(void);
+s32 Match_GetGoAheadTeam(void);
 void fn_1_46A438(void);
-s32 Schedule_HasTeamGame(s32, void *);
+s32 Schedule_HasTeamGame(void *, s32);
 s32 Schedule_GetWinnerTeam(void *);
 
 #pragma cplusplus on
@@ -383,7 +381,7 @@ extern "C" int LifeTalk_CountWinStreak(int arg) {
     void *x;
     s32 count = 0;
     for (i = i - 1; i >= 0; i--) {
-        if (Schedule_HasTeamGame(i, (void *)a) == 0) continue;
+        if (Schedule_HasTeamGame((void *)i, (s32)a) == 0) continue;
         x = Schedule_FindTeamGame((void *)i, (void *)a);
         if (x == 0) break;
         if (Schedule_GetGameKind() != 0) continue;
@@ -407,7 +405,7 @@ extern "C" int LifeTalk_CountLossStreak(int arg) {
     void *x;
     s32 count = 0;
     for (i = i - 1; i >= 0; i--) {
-        if (Schedule_HasTeamGame(i, (void *)a) == 0) continue;
+        if (Schedule_HasTeamGame((void *)i, (s32)a) == 0) continue;
         x = Schedule_FindTeamGame((void *)i, (void *)a);
         if (x == 0) break;
         if (Schedule_GetGameKind() != 0) continue;
@@ -507,7 +505,7 @@ void LifeTalk_TellSeasonRecord(s32 arg0, u32 *__restrict arg1_) {
     s32 v, w;
     if (lo != 0) {
         v = Life_GetSeasonStat(arg1->h, (s16)arg0);
-        w = LifeStats_GetBestSeason(arg1->h, (s16)(arg0 - 1));
+        w = LifeStats_GetBestSeason((void *)arg1->h, (s16)(arg0 - 1));
         if (w != 0 && (u32)v >= (u32)w && (u32)(v - lo) <= (u32)w) {
             if ((u32)v == (u32)w) LifeTalk_QueueUnderTitle(2, arg1->a, 0);
             else LifeTalk_QueueUnderTitle(2, arg1->b, 0);
@@ -581,7 +579,7 @@ void LifeTalk_TellYearsInRow(s32 id, u32 *__restrict entry) {
             hit = 1;
         }
         if (hit) {
-            s32 before = LifeStats_GetBestSeason(entry[0], id - 1);
+            s32 before = LifeStats_GetBestSeason((void *)entry[0], id - 1);
 
             index = start + index * interval;
             if (before < index) {
@@ -603,7 +601,7 @@ void LifeTalk_TellYearsInRow(s32 id, u32 *__restrict entry) {
 /* Looks for the place of the player in a table of leaders and who is next to him. */
 s32 LifeTalk_IsHomeRunLeader(s32 arg0, s32 arg1) {
     extern u16 PlayerRanking_GetPlayer(void *, s32);
-    extern void Leaders_GetPlayer(void *, s32, s32, s32);
+    extern void Leaders_GetPlayer(void *, s32, void *, s32);
     u8 sorter[0x1AE0];
     u16 stats[16];
     s32 best;
@@ -613,7 +611,7 @@ s32 LifeTalk_IsHomeRunLeader(s32 arg0, s32 arg1) {
     PlayerRanking_FillFromLeague(sorter, arg1);
     PlayerRanking_SortByStat(sorter, 6, 0, 0);
     best = PlayerRanking_GetScore(sorter, 0);
-    Leaders_GetPlayer(stats, 1, arg1, 0);
+    Leaders_GetPlayer(stats, 1, (void *)arg1, 0);
     if (stats[14] >= arg0) {
         PlayerRanking_Destroy(sorter, -1);
         return 0;
@@ -637,7 +635,7 @@ s32 LifeTalk_IsHomeRunLeader(s32 arg0, s32 arg1) {
 
 s32 LifeTalk_IsWinsLeader(s32 arg0, s32 arg1) {
     extern u16 PlayerRanking_GetPlayer(void *, s32);
-    extern void Leaders_GetPlayer(void *, s32, s32, s32);
+    extern void Leaders_GetPlayer(void *, s32, void *, s32);
     u8 sorter[0x1AE0];
     u16 stats[16];
     s32 best;
@@ -647,7 +645,7 @@ s32 LifeTalk_IsWinsLeader(s32 arg0, s32 arg1) {
     PlayerRanking_FillFromLeague(sorter, arg1);
     PlayerRanking_SortByStat(sorter, 0x21, 0, 0);
     best = PlayerRanking_GetScore(sorter, 0);
-    Leaders_GetPlayer(stats, 4, arg1, 0);
+    Leaders_GetPlayer(stats, 4, (void *)arg1, 0);
     if (stats[14] >= arg0) {
         PlayerRanking_Destroy(sorter, -1);
         return 0;
@@ -688,15 +686,15 @@ extern "C" s32 fn_1_465894(void) {
     void *p;
     Season_GetToday();
     p = ((VObj_465894 *)Season_GetMode())->vf28();
-    return p == Match_GetGoAheadTeam();
+    return p == (void *)Match_GetGoAheadTeam();
 }
 
-extern "C" void *Match_GetOvertakenTeam(void);
+extern "C" s32 Match_GetOvertakenTeam(void);
 extern "C" s32 fn_1_4658E4(void) {
     void *p;
     Season_GetToday();
     p = ((VObj_465894 *)Season_GetMode())->vf28();
-    return p == Match_GetOvertakenTeam();
+    return p == (void *)Match_GetOvertakenTeam();
 }
 
 #pragma cplusplus reset
@@ -706,19 +704,13 @@ void fn_1_465934(void) {
 }
 
 void fn_1_469C08(s32);
-u8 *Life_GetDayBatting(void);
-u8 *Life_GetDayPitching(void);
-u32 *LifeStats_GetStreaks(void);
 void *PlayerTable_GetById(u16);
 u32 PackedPlayer_GetBirthDay(void *);
 u32 PackedPlayer_GetBirthMonth(void *);
 s32 LifeTalk_IsDateToday(s32, s32, s32);
-s32 Life_IsPitcher(void);
 s32 Season_GetYearIndex(void);
-s32 Life_IsPlayerInMajors(void);
 s32 LifeTalk_CountDoubles(void *);
 s32 LifeTalk_CountTriples(void *);
-s32 Player_GetAbsence(u16);
 s32 Season_IsTiebreakerTime(void *);
 s32 Season_IsAllStarDay(void *);
 void LifeTalk_QueueStory(s32, s32);
@@ -738,16 +730,9 @@ typedef struct { Record465938 v[6]; } Records6_465938;
 s32 Season_GetShortYear(void);
 s32 LifeSeason_GetStartKind(void);
 void LifeTalk_TellYearsInRow(s32, u32 *);
-s32 Life_GetPlayerLeague(void);
 s32 LifeTalk_IsHomeRunLeader(s32, s32);
 s32 LifeTalk_IsWinsLeader(s32, s32);
 s32 Match_IsWalkOff(void *);
-u32 TeamRecord_GetWalkOffWins(void *);
-u32 TeamRecord_GetComebackWins(void *);
-u32 TeamRecord_GetWinStreak(void *);
-u32 TeamRecord_GetWalkOffLosses(void *);
-u32 TeamRecord_GetComebackLosses(void *);
-u32 TeamRecord_GetLossStreak(void *);
 u32 LifeDayFlags_IsTrustRaised(UnkBits_1_740 *);
 u32 LifeDayFlags_IsTrustLowered(u32 *);
 u32 fn_1_469C34(u32 *);
@@ -763,10 +748,10 @@ u32 LifeDayFlags_IsTeamMoodLowered(u32 *);
 u32 Season_GetStopDate(void *, s32);
 s32 Life_IsPlayerImportant(void);
 u8 PackedPlayer_GetMainPosition(void *);
-u8 *LifeSeason_GetDifficultyRecord(void);
+void *LifeSeason_GetDifficultyRecord(void);
 s32 LifeSeason_HasNoOakley(void);
 s32 LifeSeason_GetOakley(void);
-s32 Roster_IsPlayerInMajors(u16);
+s32 Roster_IsPlayerInMajors(void *);
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -831,7 +816,7 @@ extern "C" void LifeTalk_ReviewMatch(void) {
     id = Season_GetYearIndex();
     other = Season_GetToday();
     active = Life_IsPlayerInMajors();
-    stats = LifeStats_GetStreaks();
+    stats = (u32 *)LifeStats_GetStreaks();
     u32 c;
     u32 hits, runs, walks;
     u32 d, e, n;
@@ -854,7 +839,7 @@ extern "C" void LifeTalk_ReviewMatch(void) {
     context = Life_WasEverCalledUp();
     flag20 = ((Flags465938 *)(b + 1))->b5;
     fn_1_469C08(0);
-    if (Player_GetAbsence((u16)Life_GetPlayerId()) == 1) {
+    if (Player_GetAbsence((void *)((u16)Life_GetPlayerId())) == 1) {
         if (mode) { if ((b[1] >> 7) & 1) LifeTalk_QueueStory(0xda, 0); }
         else if (a[0x36]) LifeTalk_QueueStory(0xda, 0);
         goto final_notifications;
@@ -1547,7 +1532,7 @@ final_notifications:
         LifeTalk_QueueLine(0x34, 0); LifeTalk_QueueStory(0x12, 0); LifeTalk_QueueLine(0x35, 0);
     }
     {
-        register u8 *record = LifeSeason_GetDifficultyRecord();
+        register u8 *record = (u8 *)LifeSeason_GetDifficultyRecord();
         if (LifeDayFlags_IsDifficultyUp((UnkFlags40A9 *)LifeDay_GetFlags())) {
             if (LifeDifficulty_GetLevel(record) == 5) LifeTalk_QueueLine(0x6b, 0);
             else LifeTalk_QueueLine(0x6a, 0);
@@ -1563,11 +1548,11 @@ final_notifications:
         if (LifeSeason_HasNoOakley()) fn_1_4A3EC4(1);
         else {
             s32 record = LifeSeason_GetOakley();
-            if ((Life_IsPlayerInMajors() || LifeDayFlags_IsCallUpAsked((UnkBits_1_120 *)LifeDay_GetFlags())) && !Roster_IsPlayerInMajors((u16)record) && !LifeDayFlags_IsSendDownAsked((UnkBits_1_1E8 *)LifeDay_GetFlags())) {
+            if ((Life_IsPlayerInMajors() || LifeDayFlags_IsCallUpAsked((UnkBits_1_120 *)LifeDay_GetFlags())) && !Roster_IsPlayerInMajors((void *)((u16)record)) && !LifeDayFlags_IsSendDownAsked((UnkBits_1_1E8 *)LifeDay_GetFlags())) {
                 LifeTalk_QueueGirlTalk(0x11e, 0); LifeTalk_SetPlayer(0, (u16)record); LifeTalk_SetNumber(0, 1000); LifeTalk_SetText(0, LifeText_FormatDollars(1000)); Life_AddMoney(10); fn_1_4A3EC4(1);
-            } else if (!Life_IsPlayerInMajors() && Roster_IsPlayerInMajors((u16)record) && !LifeDayFlags_IsCallUpAsked((UnkBits_1_120 *)LifeDay_GetFlags())) {
+            } else if (!Life_IsPlayerInMajors() && Roster_IsPlayerInMajors((void *)((u16)record)) && !LifeDayFlags_IsCallUpAsked((UnkBits_1_120 *)LifeDay_GetFlags())) {
                 LifeTalk_QueueGirlTalk(0x11d, 0); LifeTalk_SetPlayer(0, (u16)record); LifeTalk_SetNumber(0, 1000); LifeTalk_SetText(0, LifeText_FormatDollars(1000)); Life_AddMoney(-10); fn_1_4A3EC4(1);
-            } else if (Life_IsPlayerInMajors() && Roster_IsPlayerInMajors((u16)record)) {
+            } else if (Life_IsPlayerInMajors() && Roster_IsPlayerInMajors((void *)((u16)record))) {
                 LifeTalk_QueueGirlTalk(0x11f, 0); fn_1_4A3EC4(1);
             }
         }
@@ -1637,9 +1622,7 @@ u32 LifeDayFlags_IsTeamMoodLowered(u32 *arg0) {
 #pragma opt_optimizecontrolflow off
 /* Tells the trip with the team by plane or bus, and how tired he got. */
 void LifeTalk_TellTrip(void) {
-    s32 Life_HasItem(s32, s32, s32);
     s32 Life_TravelWithTeam();
-    s32 Life_GetPlayerTeam(void);
     s32 Travel_GetFromTo();
     s32 b;
     s32 a;
@@ -1662,20 +1645,20 @@ void LifeTalk_TellTrip(void) {
         if (f) {
             LifeTalk_QueueStory(0xD5, 0);
             if (b == 38) {
-                LifeTalk_SetText(0, LifeText_GetName(12, 30));
+                LifeTalk_SetText(0, (s32)LifeText_GetName(12, 30));
             } else if (b == 39) {
-                LifeTalk_SetText(0, LifeText_GetName(12, 31));
+                LifeTalk_SetText(0, (s32)LifeText_GetName(12, 31));
             } else if (b >= 1 && b <= 30) {
-                LifeTalk_SetText(0, LifeText_GetName(12, (u16)(b - 1)));
+                LifeTalk_SetText(0, (s32)LifeText_GetName(12, (u16)(b - 1)));
             }
         } else {
             LifeTalk_QueueStory(0xD6, 0);
             if (b == 38) {
-                LifeTalk_SetText(0, LifeText_GetName(12, 30));
+                LifeTalk_SetText(0, (s32)LifeText_GetName(12, 30));
             } else if (b == 39) {
-                LifeTalk_SetText(0, LifeText_GetName(12, 31));
+                LifeTalk_SetText(0, (s32)LifeText_GetName(12, 31));
             } else if (b >= 1 && b <= 30) {
-                LifeTalk_SetText(0, LifeText_GetName(12, (u16)(b - 1)));
+                LifeTalk_SetText(0, (s32)LifeText_GetName(12, (u16)(b - 1)));
             }
         }
         if ((s8)t > 0) {
@@ -1692,7 +1675,6 @@ void LifeTalk_TellTrip(void) {
 }
 #pragma opt_optimizecontrolflow reset
 
-s32 Life_IsAtHome(void);
 void LifeTalk_QueueLine(s32, s32);
 s32 fn_1_469FD0(void *);
 /* Does Practice Alone and tells it. */
@@ -1725,36 +1707,35 @@ extern const T469FD4 lbl_1_rodata_2B8FC;
 void LifeTalk_PracticeWithTeam(s32 x) {
     s32 Life_ArePitchesAtLimit();
     s32 LifePractice_GetDrillAbility();
-    s32 Life_IsAbilityAtLimit(s32);
     if (x == 0) {
         LifeTalk_QueueLine(0x42, 0);
         LifeTalk_QueueStory(0xcc, 0);
-        LifeTalk_SetText(0, LifeText_GetName(0x11, x));
+        LifeTalk_SetText(0, (s32)LifeText_GetName(0x11, x));
         LifeTalk_QueueStory(0xcd, 0);
         LifeTalk_QueueLine(0x43, 0);
     } else if (x == 6 || (9 <= x && x <= 32)) {
         LifeTalk_QueueLine(0x44, 0);
         LifeTalk_QueueStory(0xcc, 0);
         if (9 <= x && x <= 32) {
-            LifeTalk_SetText(0, LifeText_GetName(0x11, 9));
+            LifeTalk_SetText(0, (s32)LifeText_GetName(0x11, 9));
         } else {
-            LifeTalk_SetText(0, LifeText_GetName(0x11, x));
+            LifeTalk_SetText(0, (s32)LifeText_GetName(0x11, x));
         }
         LifeTalk_QueueStory(0xcd, 0);
         LifeTalk_QueueLine(0x45, 0);
     } else if (x == 3) {
         LifeTalk_QueueLine(0x46, 0);
         LifeTalk_QueueStory(0xcc, 0);
-        LifeTalk_SetText(0, LifeText_GetName(0x11, x));
+        LifeTalk_SetText(0, (s32)LifeText_GetName(0x11, x));
         LifeTalk_QueueStory(0xcd, 0);
         LifeTalk_QueueLine(0x47, 0);
     } else if (x >= 33) {
         LifeTalk_QueueLine(0x40, 0);
         LifeTalk_QueueStory(0xcc, 0);
         if (x == 35) {
-            LifeTalk_SetText(0, LifeText_GetName(0x11, 0xb));
+            LifeTalk_SetText(0, (s32)LifeText_GetName(0x11, 0xb));
         } else {
-            LifeTalk_SetText(0, LifeText_GetName(0x11, 0xa));
+            LifeTalk_SetText(0, (s32)LifeText_GetName(0x11, 0xa));
         }
         if (x != 35) {
             LifeTalk_QueueStory(0xcd, 0);
@@ -1763,7 +1744,7 @@ void LifeTalk_PracticeWithTeam(s32 x) {
     } else {
         LifeTalk_QueueLine(0x32, 0);
         LifeTalk_QueueStory(0xcc, 0);
-        LifeTalk_SetText(0, LifeText_GetName(0x11, x));
+        LifeTalk_SetText(0, (s32)LifeText_GetName(0x11, x));
         LifeTalk_QueueStory(0xcd, 0);
         LifeTalk_QueueLine(0x33, 0);
     }
@@ -1787,7 +1768,6 @@ void LifeTalk_PracticeWithTeam(s32 x) {
 
 s32 fn_1_469FD0(void *arg0) { return fn_1_46A640(arg0); }
 
-void LifeRest_ListItems(void *, s32);
 void LifeTalk_QueueLine(s32, s32);
 s32 fn_1_469FD0(void *);
 void Life_AddEnergy(s32);
@@ -1795,7 +1775,7 @@ void Life_AddEnergy(s32);
 void LifeTalk_Rest(void) {
     u8 buf[0x128];
     LifeItemList_Create(buf);
-    LifeRest_ListItems(buf, Life_IsAtHome());
+    LifeRest_ListItems(buf, (void *)Life_IsAtHome());
     LifeTalk_QueueLine(0x10, 0);
     if (fn_1_469FD0(buf)) {
         LifeTalk_QueueStory(0xc9, 0);

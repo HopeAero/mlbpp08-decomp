@@ -11,6 +11,10 @@
 #include "game/season/menu/shared_screens.h"
 #include "game/season/menu/skip_days_menu.h"
 #include "game/season/performance_score.h"
+#include "engine/system/task.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/season_change_gauge.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -39,7 +43,6 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 #pragma cplusplus reset
 typedef struct { s32 a; s32 b; } Unk5E30Entry;
-extern void *Season_GetCalendar(void);
 #pragma cplusplus on
 struct Obj5DAE4C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -99,7 +102,7 @@ void InsertList_Clear(void *);
 void InsertListNode_Free(void *);
 s32 InsertListNode_Destroy(s32, int);
 void *Scene_GetManager(void);
-extern void Scene_AddFile(void *, void *);
+extern void Scene_AddFile(void *, s32);
 #pragma cplusplus on
 class Obj5D3D7C;
 typedef void (Obj5D3D7C::*Obj5D3D7CFn)();
@@ -121,9 +124,7 @@ typedef struct Unk3DD330 {
     s32 unk8;
 } Unk3DD330;
 
-extern s32 Season_CountTeams();
 extern void TeamIdList_Add(void *, void *);
-extern void Task_Start(void *, s32, s32);
 extern void *TeamIdList_Destroy(void *, int);
 extern void fn_1_32EB0(void *);
 #pragma cplusplus on
@@ -508,7 +509,6 @@ extern s32 fn_1_873A4(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-s32 Roster_GetManager(void);
 
 #pragma dont_inline on
 
@@ -731,7 +731,6 @@ public:
 };
 typedef void (Cls5E00F0::*Fn5E00F0)();
 extern "C" {
-void *Season_GetCalendar(void);
 }
 
 #pragma cplusplus reset
@@ -778,8 +777,6 @@ extern unsigned short Roster_RegisterCreatedPlayer(int, void *, void *);
 extern void Roster_PutPlayerInTeam(int, int, unsigned short, void *, int);
 extern unsigned short PackedPlayer_GetBirthYear(void *);
 extern int Draft_RollPotential(void *, int);
-extern void PlayerTable_SetPitcherStars(unsigned short, int);
-extern void PlayerTable_SetBatterStars(unsigned short, int);
 extern unsigned char Draft_GetProspectPosition(int, int, int, unsigned int);
 const f32 sRatio5E10F4[4] = { 45.0f, 10.0f, 25.0f, 20.0f };
 static const f32 sTier5E10F4[20][5] = {
@@ -843,15 +840,15 @@ void Draft_CreateProspects(void *mgr, s32 n) {
             if ((u32)Random_GetBelow(70) == 1) {
                 Draft_MakeSpecialist(mgr, buf);
             }
-            *(unsigned short *)(entry + 0xc) = Roster_RegisterCreatedPlayer(Roster_GetManager(), tmp, buf);
-            Roster_PutPlayerInTeam(Roster_GetManager(), *(int *)(entry + 0x10), *(unsigned short *)(entry + 0xc), tmp, 1);
+            *(unsigned short *)(entry + 0xc) = Roster_RegisterCreatedPlayer((s32)Roster_GetManager(), tmp, buf);
+            Roster_PutPlayerInTeam((s32)Roster_GetManager(), *(int *)(entry + 0x10), *(unsigned short *)(entry + 0xc), tmp, 1);
             Season_GetCalendar();
             year = (int)Season_GetYear();
             rank = Draft_RollPotential(mgr, year - PackedPlayer_GetBirthYear(buf));
             if (p.flag == 1) {
-                PlayerTable_SetPitcherStars(*(unsigned short *)(entry + 0xc), rank);
+                PlayerTable_SetPitcherStars((void *)(*(unsigned short *)(entry + 0xc)), rank);
             } else {
-                PlayerTable_SetBatterStars(*(unsigned short *)(entry + 0xc), rank);
+                PlayerTable_SetBatterStars((void *)(*(unsigned short *)(entry + 0xc)), rank);
             }
             entry += 8;
             inCat++;
@@ -1097,7 +1094,6 @@ u16 Draft_GetPick(u8 *arg0, s32 arg1) {
 
 /* Season draft pick: the prospect leaves the free-agent pool (team 0x20)
    at level 2 for the drafting team, with no 44-player roster check. */
-extern s32 Roster_FindPlayerSlotIndex(u16);
 extern void Trade_SwapPlayers(s32, s32, u16, s32, u16, s32);
 /* Gives a prospect to the team that chose him and writes the pick down. */
 s32 Draft_CommitPick(u8 *arg0, u16 id, s32 team) {
@@ -1105,9 +1101,9 @@ s32 Draft_CommitPick(u8 *arg0, u16 id, s32 team) {
     if (id != 0) {
         extern void *Roster_GetSlot(void *, s32);
         s32 count = Roster_GetTeamSize(team, 0x2c);
-        s32 poolSlot = Roster_FindPlayerSlotIndex(id);
+        s32 poolSlot = Roster_FindPlayerSlotIndex((void *)id);
         Roster_SetSlotLevel(Roster_GetSlot((void *)0x20, poolSlot), 2);
-        Trade_SwapPlayers(Roster_GetManager(), team, count, 0x20, poolSlot, 1);
+        Trade_SwapPlayers((s32)Roster_GetManager(), team, count, 0x20, poolSlot, 1);
         for (i = 0; i < 70; i++) {
             if (id == *(u16 *)(arg0 + i * 8 + 0xc)) {
                 *(s32 *)(arg0 + i * 8 + 0x10) = team;
@@ -1252,7 +1248,7 @@ void *Season_CreateLevelTask(void *arg0) {
         p = LevelTask_Init(p);
     }
     if (p != 0) {
-        Task_Start(p, (s32)arg0, -1);
+        Task_Start(p, (void *)arg0, -1);
     }
     return p;
 }
@@ -1328,9 +1324,8 @@ void LevelTask_StepIdle(void) {
 
 extern void IdList_End(void *, void *);
 extern s32 IdListIter_Equal(void *, void *);
-extern u16 *IdListIter_Get(void *);
+extern void *IdListIter_Get(void *);
 extern void IdListIter_Next(void *);
-extern s32 PlayerWorth_Calc(u16, s32, s32);
 extern void fn_1_5FF624(void);
 extern u32 LevelTask_CalcAverage(u8 *);
 extern void *lbl_1_data_151F14[];
@@ -1347,7 +1342,7 @@ void LevelTask_StepSum(u8 *arg0) {
             fn_1_5FF624();
             return;
         }
-        *(s32 *)(arg0 + 0xEC) += PlayerWorth_Calc(*IdListIter_Get(arg0 + 0xE4), 0, 1);
+        *(s32 *)(arg0 + 0xEC) += PlayerWorth_Calc((void *)(*(u16 *)IdListIter_Get(arg0 + 0xE4)), 0, 1);
         IdListIter_Next(arg0 + 0xE4);
     }
 }
@@ -1453,7 +1448,7 @@ void InsertPanel_LoadFiles(u8 *arg0, void **arg1) {
         if (Scene_IsFileLoaded(Scene_GetManager(), item) == 0) {
             ((void (*)(void *, void *))IntList_Add)(arg0 + 0x44, arg1);
         }
-        Scene_AddFile(Scene_GetManager(), *arg1);
+        Scene_AddFile(Scene_GetManager(), (s32)*arg1);
         arg1++;
     }
 }
@@ -1730,7 +1725,6 @@ typedef struct Unk5E2F60 {
 } Unk5E2F60;
 
 void *InsertHost_GetTop(void *);
-void Task_Kill(void *);
 void InsertList_Last(int *, void *);
 void **InsertListIter_Get(int *);
 void InsertEntry_Init(void *);

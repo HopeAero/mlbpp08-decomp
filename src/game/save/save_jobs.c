@@ -10,6 +10,8 @@
 #include "game/save/season_save_layout.h"
 #include "game/system/popup.h"
 #include "engine/gfx/file_loader.h"
+#include "engine/system/task.h"
+#include "game/save/file_save_block.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -103,7 +105,6 @@ extern void *FileCheckJob_Create(void *);
 extern ScreenCallback lbl_1_data_7CF8[];
 extern void *CheckSaveHandler_Create(void *);
 extern void SaveStepsJob_Begin(void *, void *, void *, void *);
-extern int FileSaveBlock_NextFile(void *);
 extern u8 lbl_1_bss_7328[];
 extern ScreenCallback lbl_1_data_8320[];
 #pragma cplusplus on
@@ -297,7 +298,7 @@ struct V6E0F0 {
     virtual void v0C(); virtual void v10(); virtual void v14();
     virtual void v18(); virtual s32 v1C();
 };
-extern "C" void SaveLayout_ClearPath(s32);
+extern "C" void SaveLayout_ClearPath(void *);
 extern "C" int sprintf(char *, const char *, ...);
 #pragma cplusplus reset
 extern char lbl_1_data_8798[];
@@ -396,7 +397,6 @@ struct C6AB1C : B6B2A8 {
 #pragma cplusplus reset
 extern ScreenCallback lbl_1_data_7D30[];
 extern ScreenCallback lbl_1_data_7DA0[];
-extern void *Task_Start(void *, s32, s32);
 extern void *BannerCheckStep_Create(void *);
 extern void SaveStep_OnDone(void *, s32);
 extern void *FileSaveLayout_GetBannerPath(void *);
@@ -531,7 +531,7 @@ void SectionWriteStep_ShowSaving(void *);
 void SaveWindow_ShowProgress(void *, int, void *, int);
 void WriteStep_Start(void *);
 extern s32 fn_1_64350(void *);
-extern s32 MainSaveBlock_Get(void *);
+extern void *MainSaveBlock_Get(void *);
 extern s32 SaveWindow_IsYes(void *, s32);
 extern void SaveWindow_ShowMessage(void *, s32);
 extern void SaveAskStep_OnMessage(void *, s32);
@@ -541,7 +541,7 @@ extern void SaveHandler_OnMessageClosed(void *, s32);
 extern void SaveStep_SetStatus(void *, int);
 extern void SaveStep_OnMessage(void *, s32);
 extern s32 SaveMessage_PickCorrupted(void *);
-extern s32 RemoteSaveBlock_Get(void *);
+extern void *RemoteSaveBlock_Get(void *);
 #pragma scheduling off
 #pragma scheduling on
 
@@ -588,7 +588,7 @@ void *SilentSaveHandler_Create(void *arg0) {
     return arg0;
 }
 
-extern void SaveHandler_Destroy(void*, int);
+extern s32 SaveHandler_Destroy(void *, s32);
 #pragma scheduling 750
 void* SilentSaveHandler_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -632,7 +632,7 @@ void* SuccessSaveHandler_Destroy(void* arg0, int arg1) {
 #pragma pop
 void FileSaveHandler_Init(void *);
 void SuccessSaveHandler_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x18) = MainSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x18) = (s32)MainSaveBlock_Get(arg0);
     FileSaveHandler_Init(arg0);
 }
 
@@ -666,7 +666,6 @@ typedef struct { s32 v[4]; } Results66200;
 __declspec(section ".rodata") static Results66200 greetings66200 = { { 0x70, 0x71, 0x72, -1 } };
 __declspec(section ".rodata") static Voices66200 wins66200 = { { 0x8A, 0x8B, 0x8C } };
 __declspec(section ".rodata") static Voices66200 losses66200 = { { 0x8D, 0x8E, 0x8F } };
-s32 FileSaveBlock_Get(void *);
 s32 SaveMessage_PickCorrupted(void *arg0) {
     Voices66200 a = wins66200;
     Voices66200 b = losses66200;
@@ -692,8 +691,7 @@ static inline s32 greeting66200(void) {
 #pragma scheduling reset
 #pragma scheduling reset
 void FileSaveHandler_Init(void *arg0) {
-    extern s32 FileSaveBlock_Get(void *);
-    M2C_FIELD(arg0, s32 *, 0x14) = FileSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x14) = (s32)FileSaveBlock_Get(arg0);
 }
 
 #pragma cplusplus on
@@ -1192,7 +1190,6 @@ extern "C" void FileSaveHandler_ShowTooManyFiles(void *arg0) {
 static inline s32 get_state_665F8(void) {
     extern const T3 lbl_1_rodata_3C90;
     extern const T3 lbl_1_rodata_3C9C;
-    extern s32 FileSaveBlock_Get(void *);
     T3 a = lbl_1_rodata_3C90;
     T3 b = lbl_1_rodata_3C9C;
     s32 result = -1;
@@ -1489,8 +1486,8 @@ void* RemoteSaveHandler_Destroy(register void* arg0, register int arg1) {
 }
 
 void RemoteSaveHandler_Init(void *arg0) {
-    extern s32 RemoteSaveBlock_Get(void *);
-    M2C_FIELD(arg0, s32 *, 0x14) = RemoteSaveBlock_Get(arg0);
+    extern void *RemoteSaveBlock_Get(void *);
+    M2C_FIELD(arg0, s32 *, 0x14) = (s32)RemoteSaveBlock_Get(arg0);
 }
 
 void RemoteSaveHandler_OnMessageClosed(void *arg0, s32 arg1) {
@@ -1547,7 +1544,7 @@ void* MainSaveAskStep_Destroy(void* arg0, int arg1) {
     return arg0;
 }
 #pragma pop
-extern s32 MainSaveBlock_Get(void *);
+extern void *MainSaveBlock_Get(void *);
 extern s32 SaveWindow_IsYes(void *, s32);
 extern void SaveWindow_ShowMessage(void *, s32);
 extern void SaveAskStep_OnMessage(void *, s32);
@@ -1556,7 +1553,7 @@ extern void SaveHandler_Fail(void *, s32);
 extern void SaveHandler_OnMessageClosed(void *, s32);
 extern void SaveStep_SetStatus(void *, int);
 void MainSaveAskStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = MainSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x10) = (s32)MainSaveBlock_Get(arg0);
 }
 
 #pragma scheduling on
@@ -1637,7 +1634,7 @@ void* PastReadStep_Destroy(void* arg0, int arg1) {
 }
 #pragma pop
 void PastReadStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = MainSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x10) = (s32)MainSaveBlock_Get(arg0);
 }
 
 void PastReadStep_OnGood(void *arg0) {
@@ -1669,7 +1666,7 @@ void *SuccessReadStep_Destroy(void *arg0, int arg1) {
 }
 #pragma scheduling reset
 void SuccessReadStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = MainSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x10) = (s32)MainSaveBlock_Get(arg0);
 }
 
 #pragma cplusplus on
@@ -1706,7 +1703,7 @@ void* SuccessWriteStep_Destroy(void* arg0, int arg1) {
 #pragma scheduling reset
 
 void SuccessWriteStep_TakeBlock(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x20) = MainSaveBlock_Get(arg0);
+    *(s32 *)((u8 *)arg0 + 0x20) = (s32)MainSaveBlock_Get(arg0);
 }
 
 void SuccessWriteStep_Start(void *arg0) {
@@ -1798,9 +1795,8 @@ void* BannerCheckStep_Destroy(void* arg0, int arg1) {
     }
     return arg0;
 }
-extern s32 FileSaveBlock_Get(void *);
 void BannerCheckStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = FileSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x10) = (s32)FileSaveBlock_Get(arg0);
 }
 
 #pragma scheduling on
@@ -1852,7 +1848,7 @@ void* SpaceCheckStep_Destroy(register void* arg0, register int arg1) {
 }
 
 void SpaceCheckStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = FileSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x10) = (s32)FileSaveBlock_Get(arg0);
 }
 
 extern void *NandFile_SizeToBlocks(s32);
@@ -1982,7 +1978,7 @@ s32 SaveResetStep_Destroy(s32 arg0, int arg1) {
 }
 #pragma scheduling reset
 void SaveResetStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = FileSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x10) = (s32)FileSaveBlock_Get(arg0);
 }
 
 #pragma scheduling on
@@ -2058,7 +2054,7 @@ s32 FileCheckStep_Destroy(s32 arg0, int arg1) {
 }
 #pragma scheduling reset
 void FileCheckStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = FileSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x10) = (s32)FileSaveBlock_Get(arg0);
 }
 
 #pragma scheduling on
@@ -2108,7 +2104,7 @@ void *WriteCheckStep_Destroy(void *arg0, int arg1) {
 #pragma scheduling reset
 
 void WriteCheckStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = FileSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x10) = (s32)FileSaveBlock_Get(arg0);
 }
 
 #pragma scheduling on
@@ -2217,7 +2213,7 @@ s32 QuietHeaderStep_Destroy(s32 arg0, int arg1) {
 }
 #pragma scheduling reset
 void QuietHeaderStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = FileSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x10) = (s32)FileSaveBlock_Get(arg0);
 }
 
 #pragma scheduling on
@@ -2261,7 +2257,7 @@ s32 SuccessHeaderStep_Destroy(s32 arg0, int arg1) {
 
 #pragma scheduling on
 void SuccessHeaderStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x14) = MainSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x14) = (s32)MainSaveBlock_Get(arg0);
     WriteCheckStep_TakeBlock(arg0);
 }
 
@@ -2418,8 +2414,7 @@ s32 BannerWriteStep_Destroy(s32 arg0, int arg1) {
 }
 #pragma scheduling reset
 void BannerWriteStep_TakeBlock(void *arg0) {
-    extern s32 FileSaveBlock_Get(void *);
-    M2C_FIELD(arg0, s32 *, 0xF0C0) = FileSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0xF0C0) = (s32)FileSaveBlock_Get(arg0);
 }
 #pragma opt_strength_reduction off
 #pragma dont_inline off
@@ -2534,7 +2529,7 @@ void *FileCreateStep_Destroy(void *arg0, s32 arg1) {
 #pragma scheduling reset
 
 void FileCreateStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = FileSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x10) = (s32)FileSaveBlock_Get(arg0);
 }
 
 #pragma scheduling on
@@ -2870,7 +2865,7 @@ s32 SummaryReadStep_Destroy(s32 arg0, int arg1) {
 }
 
 void SummaryReadStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = FileSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x10) = (s32)FileSaveBlock_Get(arg0);
 }
 
 void SummaryReadStep_OnMessage(void *arg0, s32 arg1) {
@@ -4657,7 +4652,7 @@ void* RemoteHeaderStep_Destroy(void* arg0, int arg1) {
 }
 
 void RemoteHeaderStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = RemoteSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x10) = (s32)RemoteSaveBlock_Get(arg0);
 }
 
 void RemoteHeaderStep_OnMessage(void *arg0, s32 arg1) {
@@ -4919,7 +4914,7 @@ s32 RemoteAddressStep_Destroy(s32 arg0, int arg1) {
 }
 
 void RemoteAddressStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = RemoteSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x10) = (s32)RemoteSaveBlock_Get(arg0);
 }
 
 #pragma cplusplus on
@@ -5001,7 +4996,7 @@ s32 RemoteTitleStep_Destroy(s32 arg0, int arg1) {
 }
 
 void RemoteTitleStep_TakeBlock(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = RemoteSaveBlock_Get(arg0);
+    M2C_FIELD(arg0, s32 *, 0x10) = (s32)RemoteSaveBlock_Get(arg0);
 }
 
 extern void *SaveBlock_BuildPath(void *);
@@ -5426,7 +5421,7 @@ extern "C" void *MainSavePort_New(s32 arg0, void *arg1) {
         lbl_1_bss_7380[0] = p;
     }
     if (p != 0) {
-        p = (V6E0F0 *)Task_Start(p, arg0, -1);
+        p = (V6E0F0 *)Task_Start(p, (void *)arg0, -1);
         if (p->v1C() == 0) {
             if (p != 0) {
                 delete p;
@@ -5531,7 +5526,7 @@ extern "C" void *BootSavePort_New(s32 arg0, void *arg1) {
         lbl_1_bss_7388[0] = (s32)p;
     }
     if (p != 0) {
-        p = (V6E0F0 *)Task_Start(p, arg0, -1);
+        p = (V6E0F0 *)Task_Start(p, (void *)arg0, -1);
         if (p->v1C() == 0) {
             if (p != 0) {
                 delete p;
@@ -5614,7 +5609,7 @@ extern "C" void *MenuSavePort_New(s32 arg0, void *arg1) {
         lbl_1_bss_7390[0] = (s32)p;
     }
     if (p != 0) {
-        p = (V6E0F0 *)Task_Start(p, arg0, -1);
+        p = (V6E0F0 *)Task_Start(p, (void *)arg0, -1);
         if (p->v1C() == 0) {
             if (p != 0) {
                 delete p;
@@ -5678,7 +5673,7 @@ extern "C" void *PastSavePort_New(s32 arg0, void *arg1) {
         lbl_1_bss_7398[0] = (s32)p;
     }
     if (p != 0) {
-        p = (V6E0F0 *)Task_Start(p, arg0, -1);
+        p = (V6E0F0 *)Task_Start(p, (void *)arg0, -1);
         if (p->v1C() == 0) {
             if (p != 0) {
                 delete p;
@@ -5693,7 +5688,8 @@ extern "C" void *PastSavePort_New(s32 arg0, void *arg1) {
 void PastSavePort_Close(void) { MainSavePort_Close(); }
 
 #pragma cplusplus on
-extern "C" int PastSavePort_StartRead(W6DE2C *arg0, s32 arg1, s32 arg2) {
+extern "C" int PastSavePort_StartRead(W6DE2C *arg0, void *arg1_, s32 arg2) {
+    s32 arg1 = (s32)arg1_;
     int r = 0;
     if (arg0->i38 != 4 || lbl_1_bss_7328[0] != 0) {
         r = 1;
@@ -5745,7 +5741,7 @@ extern "C" void *SuccessSavePort_New(s32 arg0, void *arg1) {
         lbl_1_bss_73A0[0] = (s32)p;
     }
     if (p != 0) {
-        p = (V6E0F0 *)Task_Start(p, arg0, -1);
+        p = (V6E0F0 *)Task_Start(p, (void *)arg0, -1);
         if (p->v1C() == 0) {
             if (p != 0) {
                 delete p;
@@ -5834,7 +5830,7 @@ void *SlotSavePort_Destroy(void *arg0, int arg1) {
 }
 
 extern ScreenCallback lbl_1_data_8688[];
-extern void SlotSaveBlock_Create(void *, void *);
+extern void *SlotSaveBlock_Create(void *, void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -5851,7 +5847,7 @@ extern "C" void *SlotSavePort_New(s32 arg0, void *arg1, void *arg2) {
         lbl_1_bss_73A8[0] = p;
     }
     if (p != 0) {
-        p = (V6E0F0 *)Task_Start(p, arg0, -1);
+        p = (V6E0F0 *)Task_Start(p, (void *)arg0, -1);
         if (p->v1C() == 0) {
             if (p != 0) {
                 delete p;
@@ -6055,7 +6051,7 @@ extern "C" void *RemoteSavePort_New(s32 arg0, void *arg1) {
         ((O6F08C *)p)->sub.v18(arg1);
     }
     if (p != 0) {
-        p = (V6E0F0 *)Task_Start(p, arg0, -1);
+        p = (V6E0F0 *)Task_Start(p, (void *)arg0, -1);
         if (p->v1C() == 0) {
             if (p != 0) {
                 delete p;
@@ -6269,7 +6265,8 @@ void SaveWindow_FinishProgress(void *arg0) {
 
 #pragma cplusplus reset
 
-int SaveWindow_Destroy(int arg0, int arg1) {
+int SaveWindow_Destroy(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);
@@ -6557,7 +6554,7 @@ int SlotSaveLayout_GetSectionCount(void) { return 3; }
 extern "C" char *SlotSaveLayout_BuildPath(Obj7016C *arg0) {
     u8 *p2;
     u8 *p1;
-    SaveLayout_ClearPath((s32)arg0);
+    SaveLayout_ClearPath((void *)arg0);
     p2 = arg0->v34();
     p1 = arg0->v34();
     sprintf(arg0->buf, lbl_1_data_8798, *(char **)(p1 + 0x1c), arg0->f0, *(char **)(p2 + 0x20));
@@ -6579,7 +6576,7 @@ void *PracticeHelp_GetText(s32 arg0) {
     return lbl_1_data_87D8[arg0];
 }
 
-extern u8 *Match_GetPracticeOptions(s32);
+extern s8 *Match_GetPracticeOptions(s32);
 typedef struct { u8 b[25]; } Rec70248;
 void PracticeOptions_Unpack(void *self) {
     Rec70248 *arg0 = self;
@@ -6589,7 +6586,7 @@ void PracticeOptions_Unpack(void *self) {
     u8 *p;
     u8 *dst;
     for (i = 0; i < 2; i++) {
-        dst = Match_GetPracticeOptions(i);
+        dst = (u8 *)Match_GetPracticeOptions(i);
         for (j = 0; j < 25; j++) dst[j] = arg0[i].b[j];
     }
     p = Match_GetPracticeSettings();
@@ -6648,7 +6645,7 @@ void *ButtonCodeTask_New(s32 arg0, s32 arg1) {
     if (p != 0) {
         p = ButtonCodeTask_Create(p, arg1);
     }
-    Task_Start(p, arg0, -1);
+    Task_Start(p, (void *)arg0, -1);
     return p;
 }
 #pragma cplusplus on

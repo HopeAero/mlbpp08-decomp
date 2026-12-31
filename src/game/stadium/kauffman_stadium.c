@@ -8,6 +8,8 @@
 #include "game/replay/replay_mix.h"
 #include "game/stadium/chase_field.h"
 #include "game/stadium/comerica_park.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -24,7 +26,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 #pragma cplusplus reset
 
 extern void Stadium_HideUnseenParts(void *);
-extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -38,11 +39,9 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[2] = a;
     p[3] = b;
 }
-extern s32 Task_Start(s32, s32, s32);
 extern void *Stadium_Create(void *, s32);
 extern void Stadium_Build();
 extern void *Stadium_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 extern void Stadium_Release(void *);
 static inline void fn_1_6FBB60_release(s32 *slot) {
@@ -205,7 +204,7 @@ extern void *lbl_1_data_165AC8[];
 
 /* Creates Kauffman Stadium (Kansas City) when that stadium is chosen. */
 s32 KauffmanStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = Memory_New(0x8D0);
+    s32 result = (s32)Memory_New(0x8D0);
     if (result != 0) {
         Stadium_Create((void *)result, arg1);
         M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_165AC8);
@@ -216,7 +215,7 @@ s32 KauffmanStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD((void *)result, s32 *, 0x844) = -1;
         __construct_array((u8 *)result + 0x850, TextureScroll_Init, TextureScroll_Destroy, 0x40, 2);
     }
-    if (result != 0) Task_Start(result, arg0, arg2);
+    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, arg2);
     return result;
 }
 

@@ -36,7 +36,7 @@ extern void NumberText_SetDecimalOrBlank();
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
 #pragma cplusplus reset
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
@@ -918,7 +918,7 @@ extern "C" void LeagueTableNumberCell_SetHighlight(O3A *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void LeagueTableNumberCell_SetValue(O3A *arg0, s32 arg1) {
-    NumberText_SetValue((s32)arg0->f_e0, arg1, 1, 0);
+    NumberText_SetValue((void *)arg0->f_e0, arg1, 1, 0);
 }
 
 void NumberText_SetAverage(void *, u16, s32);
@@ -1030,8 +1030,8 @@ extern "C" void LeagueTableRecordCell_Build(O3A *arg0) {
 #pragma cplusplus reset
 
 void LeagueTableRecordCell_SetRecord(O3A *arg0, s32 arg1, s32 arg2) {
-    NumberText_SetValue((s32)arg0->f_e4, arg1, 1, 0);
-    NumberText_SetValue((s32)arg0->f_e8, arg2, 1, 0);
+    NumberText_SetValue((void *)arg0->f_e4, arg1, 1, 0);
+    NumberText_SetValue((void *)arg0->f_e8, arg2, 1, 0);
 }
 
 O3A *LeagueTableGapCell_Create(O3A *arg0) {
@@ -1123,7 +1123,7 @@ void LeagueTableGapCell_SetGamesBehind(u8 *arg0) {
 
 void LeagueTableGapCell_SetMagicNumber(u8 *arg0, s32 arg1) {
     if (*(s32 *)(arg0 + 0xE0) == 1) {
-        NumberText_SetValue(*(s32 *)(arg0 + 0xE8), arg1, 1, 0);
+        NumberText_SetValue((void *)(*(s32 *)(arg0 + 0xE8)), arg1, 1, 0);
     }
 }
 

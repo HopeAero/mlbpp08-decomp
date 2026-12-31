@@ -87,6 +87,7 @@ void Lineup_SendDownPitcher(u8, s16);
 void Lineup_CallUpPitcher(u8, s16);
 u8 Lineup_GetFirstSubstitute(u8);
 s32 Trait_IsHotZone(u8, s32);
+void Lineup_SetTeam(s32, u8 *, u8 *, s32);
 
 #ifdef __cplusplus
 }

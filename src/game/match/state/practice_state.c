@@ -23,6 +23,8 @@
 #include "game/match/at_bat/at_bat.h"
 #include "game/match/lineup_sort.h"
 #include "game/match/match_heroes_and_sides.h"
+#include "engine/gfx/file_loader.h"
+#include "game/match/at_bat/at_bat_scene.h"
 #pragma dont_reuse_strings on
 void MatchState_RequestBallpark(void);
 
@@ -48,8 +50,6 @@ typedef struct SeqSm41D334 {
     s32 mode[3];
 } SeqSm41D334;
 #pragma cplusplus reset
-extern s32 FileLoader_IsLoaded(void *, s32);
-extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
 #pragma cplusplus on
 struct VObj2F4F00 {
@@ -167,7 +167,6 @@ public:
 extern "C" Vt327B3C *PadManager_GetRemote(void *, s32);
 #pragma cplusplus reset
 extern u8 Player_GetBattingSide(void *);
-extern void *AtBatScene_Get(void);
 extern s32 lbl_1_bss_1E138[2];
 extern __declspec(section ".data") u32 lbl_1_bss_11F30;
 
@@ -758,10 +757,10 @@ void PracticeState_WaitPanels(u8 *arg0)
 
 /* Creates the cut-in pictures (practice). */
 void PracticeState_CreateCutIns(u8 *arg0) {
-    extern s8 *Text_GetLanguage(void);
+    extern void *Text_GetLanguage(void);
     extern void CutIn_New(void *, s32);
     extern void PracticeState_NextStep(void *);
-    if (*Text_GetLanguage() == 0) {
+    if (*(s8 *)Text_GetLanguage() == 0) {
         CutIn_New(arg0, 0);
     } else {
         CutIn_New(arg0, 1);
@@ -1296,7 +1295,7 @@ void PracticeState_StartFieldingPlay(u8 *arg0)
 /* Fielding practice: uncovers the picture and starts the play. */
 void PracticeState_FadeInFieldingPlay(u8 *arg0)
 {
-    void Fade_UncoverFrom(int, int, int, int);
+    s32 Fade_UncoverFrom(s32, s32, s32, s32);
     void PracticeState_RunNextStep(void *);
     Fade_UncoverFrom(1, 0, 0, 0);
     PracticeState_RunNextStep(arg0 + 0x3AA8);
@@ -1350,7 +1349,7 @@ void PracticeState_HoldFieldingView(u8 *arg0)
 void PracticeState_PrepareNextFielding(u8 *arg0)
 {
     u8 AtBat_RunPreparation(void);
-    void Fade_UncoverFrom(int, int, int, int);
+    s32 Fade_UncoverFrom(s32, s32, s32, s32);
     void PracticeState_SetStep(s32 *, s32);
     if (AtBat_RunPreparation() != 0) {
         Fade_UncoverFrom(0xc, 0, 0, 0);
@@ -1438,7 +1437,7 @@ void PracticeState_StartFullPlay(u8 *arg0)
 /* Full practice: uncovers the picture and starts the play. */
 void PracticeState_FadeInFullPlay(u8 *arg0)
 {
-    void Fade_UncoverFrom(int, int, int, int);
+    s32 Fade_UncoverFrom(s32, s32, s32, s32);
     void PracticeState_RunNextStep(void *);
     Fade_UncoverFrom(1, 0, 0, 0);
     PracticeState_RunNextStep(arg0 + 0x3AA8);
@@ -1493,7 +1492,7 @@ void PracticeState_PrepareNextFullAtBat(u8 *arg0)
 {
     extern u8 *gMatch;
     u8 AtBat_RunPreparation(void);
-    void Fade_UncoverFrom(int, int, int, int);
+    s32 Fade_UncoverFrom(s32, s32, s32, s32);
     void PracticeState_SetStep(s32 *, s32);
     if (AtBat_RunPreparation() != 0) {
         Fade_UncoverFrom(0xc, 0, 0, 0);
@@ -1716,8 +1715,6 @@ void PracticeState_OpenPauseMenu(u8 *arg0)
 }
 
 #pragma cplusplus on
-extern "C" void AtBatScene_HideBuntMark(void *);
-extern "C" void AtBatScene_SwitchBatterSide(void *);
 /* Pause of a practice: waits for the choice and lets a switch hitter change sides. */
 extern "C" void PracticeState_SwitchBatterSide(u8 *arg0) {
     extern s8 *gGameState;
@@ -1786,7 +1783,7 @@ extern "C" void PracticeState_SwitchBatterSide(u8 *arg0) {
         }
     }
     if (changed != 0 && AtBatScene_Get() != 0) {
-        AtBatScene_HideBuntMark(AtBatScene_Get());
+        AtBatScene_HideBuntMark((u8 *)AtBatScene_Get());
         AtBatScene_SwitchBatterSide(AtBatScene_Get());
     }
 }
@@ -1899,7 +1896,6 @@ void PracticeState_RequestPauseFiles(u8 *arg0)
 
 /* Waits until the shared files are loaded (practice). */
 void PracticeState_WaitPauseFiles(u8 *arg0) {
-    extern s32 FileLoader_IsLoaded(void *, s32);
     extern void PracticeState_NextStep(void *);
     if (FileLoader_IsLoaded(Engine_GetFiles(), 0x460) != 0) {
         PracticeState_NextStep(arg0 + 0x3AA8);
@@ -1924,10 +1920,10 @@ void PracticeState_WaitPausePanels(u8 *arg0)
 
 /* Creates the cut-in pictures again (practice). */
 void PracticeState_CreatePauseCutIns(u8 *arg0) {
-    extern s8 *Text_GetLanguage(void);
+    extern void *Text_GetLanguage(void);
     extern void CutIn_New(void *, s32);
     extern void PracticeState_NextStep(void *);
-    if (*Text_GetLanguage() == 0) {
+    if (*(s8 *)Text_GetLanguage() == 0) {
         CutIn_New(arg0, 0);
     } else {
         CutIn_New(arg0, 1);
@@ -1961,7 +1957,7 @@ void PracticeState_RequestPauseLastFiles(u8 *arg0)
 /* Waits until that list is loaded (practice). */
 void PracticeState_WaitPauseLastFiles(u8 *arg0)
 {
-    if (FileLoader_AreLoaded(Engine_GetFiles(), *(s32 *)(arg0 + 0x3C)) != 0) {
+    if (FileLoader_AreLoaded(Engine_GetFiles(), (void *)(*(s32 *)(arg0 + 0x3C))) != 0) {
         PracticeState_NextStep(arg0 + 0x3AA8);
     }
 }

@@ -22,6 +22,7 @@
 #include "game/match/match_plate_appearance.h"
 #include "game/match/match_setup.h"
 #include "game/match/play_camera.h"
+#include "game/match/field/play_scene.h"
 /* the play: fielders and runners (same layout as in fn_1_3F137C's file) */
 struct Fielder_3DFF54;
 typedef struct Runner_3DFF54 {
@@ -389,7 +390,6 @@ extern u8 *gAtBat;
 extern u8 *gField;
 extern float lbl_1_rodata_28958;
 extern void Runner_SetOut(u32);
-extern void Play_DressPracticeRunner(u8);
 #pragma cplusplus on
 extern "C" {
 /* Message and texture ids of the two result windows (LeagueMatchCard_SetState to LeagueScheduleMatchCard_BuildParts): they start
@@ -416,10 +416,7 @@ extern void Coach_LookAtBatter(void);
 extern void (*gRunnerOnBaseSteps[])(void);
 extern void Runner_TouchHome();
 extern s32 PlayScene_IsRunnerMotionDone(void *, s32);
-extern s32 PlayScene_IsHomeArrivalDone(void *);
 extern void PlayScene_PrepareHomeRunScene(void *, s32);
-extern void PlayScene_SetRunnerMotion(void *, s32, s32);
-extern void PlayScene_SetCoachMotion(void *, s32, s32);
 extern f32 gBasePositions[][2];
 extern void (*gBatterRunSteps[4])(void);
 extern void (*gRunnerAdvanceSteps[4])(void);
@@ -461,7 +458,7 @@ class Obj3FD0C4 { public: virtual void vf08(s32); };
 static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
 #pragma cplusplus reset
 s16 Math_WrapWholeDegrees(s16 x);
-extern u8 *Ballpark_GetStadium(void);
+extern void *Ballpark_GetStadium(void);
 #pragma cplusplus on
 struct Obj38DEEC {
     char pad[0x2ba4];
@@ -1826,7 +1823,6 @@ void Runner_LeaveBase(void) {
 
 /* A runner going forward brakes and turns round to go back to the base behind. */
 void Runner_TurnToReturn(void) {
-    extern void Runner_RaiseStopDust(f32, f32);
     extern void Runner_AddTurnDelay(void);
     *(s16 *)(gCurrentRunner + 0x1C) = Math_GetDirTo(*(f32 *)(gCurrentRunner + 4), *(f32 *)(gCurrentRunner + 8), gBasePositions[(s8)gCurrentRunner[0x2E] >> 1][0], gBasePositions[(s8)gCurrentRunner[0x2E] >> 1][1]);
     if (gMatch[0x3B] == 1 && *(u16 *)(gField + 2) < 0x96) {
@@ -1892,7 +1888,6 @@ void Runner_StartReturn(void) {
 void Runner_TurnToAdvance(void) {
     extern s32 Math_GetDirTo(f32, f32, f32, f32);
     extern void Runner_AddTurnDelay(void);
-    extern void Runner_RaiseStopDust(f32, f32);
     runner_3DFF54->goal = Math_GetDirTo(runner_3DFF54->x, runner_3DFF54->z, gBasePositions[(runner_3DFF54->from >> 1) + 1][0], gBasePositions[(runner_3DFF54->from >> 1) + 1][1]);
     switch (runner_3DFF54->startLevel) {
     case 3:
@@ -1972,7 +1967,6 @@ void Runner_UpdateBatterRun(void) {
     gBatterRunSteps[gCurrentRunner[1]]();
 }
 extern void Runner_CalcSpeed(u8);
-extern void Runner_RaiseRunDust(f32, f32);
 #pragma dont_inline off
 static inline f32 gap_3E0DA4(void) {
     return Math_GetDistance(runner_3DFF54->x, runner_3DFF54->z, gBasePositions[(runner_3DFF54->from + 1) >> 1][0], gBasePositions[(runner_3DFF54->from + 1) >> 1][1]);
@@ -2280,7 +2274,6 @@ void Runner_UpdateAdvanceRun(void) {
     extern s32 Traits_HasBreakup(void *);
     extern s32 Bases_IsRunnerAtStep(s32);
     extern void Runner_PlayTakeoutSlideMotion(s32);
-    extern void Fielder_ShowTroubleMark(u8);
     extern void Runner_PlaySlideMotion(u32);
     extern void Sound_PlayForBatter(s32);
     extern s32 Rand_RangeFromMatch(s32);
@@ -2368,7 +2361,7 @@ void Runner_UpdateAdvanceRun(void) {
                         Runner_PlayTakeoutSlideMotion(field_3DFF54->nowRunner);
                         for (i = 0; i < 9; i++) {
                             if (field_3DFF54->fielder[i].base == 2) {
-                                Fielder_ShowTroubleMark(i);
+                                Fielder_ShowTroubleMark((u8)i);
                                 field_3DFF54->fielder[i].troubleTime = 120;
                                 field_3DFF54->fielder[i].troubleKind = 2;
                                 break;
@@ -2461,7 +2454,6 @@ void Runner_UpdateSlide(void) {
 void Runner_UpdateRunIntoBase(void) {
     extern u8 Bases_IsPointOnBase(u8, f32, f32);
     extern s32 Traits_HasTackle(void *);
-    extern void Runner_RaiseStopDust(f32, f32);
     extern void Runner_UpdateRun(void);
 
     if (Bases_IsPointOnBase((*(s8 *)(gCurrentRunner + 0x2E) >> 1) + 1, *(f32 *)(gCurrentRunner + 4), *(f32 *)(gCurrentRunner + 8))) {
@@ -2542,15 +2534,15 @@ static inline s8 state_3E29D0(void) {
 }
 /* Asks for a special camera when a runner is about to reach a base or score. */
 void Runner_RequestCamera(void) {
-    extern u8 *Ballpark_GetStadium(void);
+    extern void *Ballpark_GetStadium(void);
     u8 first = first_3E29D0();
     if (first == 0 && field_3DFF54->nowRunner == 0 && field_3DFF54->bounces != 0 && field_3DFF54->bounces != field_3DFF54->unk31FF && field_3DFF54->unk6 != 0 && field_3DFF54->chosen >= 7) {
-        PlayCamera_RequestShot(Ballpark_GetStadium() + 0x40, 4);
+        PlayCamera_RequestShot((u8 *)Ballpark_GetStadium() + 0x40, 4);
     } else if (first == field_3DFF54->nowRunner && runner_3DFF54->from > 4 && field_3DFF54->bounces != 0 && field_3DFF54->unk6 != 0 && field_3DFF54->unkD == 0) {
         if ((field_3DFF54->unk3A >= 7 || (field_3DFF54->unkB0 != 0 && (field_3DFF54->unk48 >= 7 || field_3DFF54->unk39 >= 7))) && runner_3DFF54->from == 7 && state_3E29D0() <= 0 && field_3DFF54->unk3205 != 4) {
-            PlayCamera_RequestShot(Ballpark_GetStadium() + 0x40, 5);
+            PlayCamera_RequestShot((u8 *)Ballpark_GetStadium() + 0x40, 5);
         } else if (field_3DFF54->unk3200 == 0 && (field_3DFF54->chosen >= 7 || (field_3DFF54->unk3205 < 0 && (field_3DFF54->unk48 >= 7 || field_3DFF54->unk39 >= 7))) && field_3DFF54->unk3205 != 4) {
-            PlayCamera_RequestShot(Ballpark_GetStadium() + 0x40, 3);
+            PlayCamera_RequestShot((u8 *)Ballpark_GetStadium() + 0x40, 3);
         }
     }
 }
@@ -2875,7 +2867,6 @@ void Runner_UpdateSlideBack(void) {
 extern u8 Bases_IsPointOnBase(u8, f32, f32);
 extern void Runner_TouchPreviousBase(void);
 extern s32 Traits_HasTackle(void *);
-extern void Runner_RaiseStopDust(f32, f32);
 extern void Runner_UpdateRun(void);
 /* A runner gets back to his base on his feet. */
 void Runner_UpdateRunBackIntoBase(void) {
@@ -3050,7 +3041,6 @@ void Runner_FollowRunnerHome(void) {
         Runner_CalcSpeed(field_3DFF54->nowRunner);
     }
 }
-extern void Announcer_CallReachedBase(void *);
 #pragma dont_inline off
 /* what is said when a runner gets to his base */
 static inline void tell_3E45B0(void) {
@@ -3431,7 +3421,7 @@ void Runner_UpdateOverrunFirst(void) {
     }
 }
 
-extern void Runner_ShowHurtMark(s32);   f32 Math_GetAbsolute(f32);
+   f32 Math_GetAbsolute(f32);
 /* A runner stays on the ground a moment after a head-first slide or a fall. */
 void Runner_UpdateLieAfterSlide(void) {
     s32 flag = 1;
@@ -3539,7 +3529,6 @@ void Runner_UpdatePauseAfterSlide(void) {
     extern s32 Runner_IsFallingAfterTackle(u8);
     extern f32 Math_GetDistance(f32, f32, f32, f32);
     extern s32 Traits_HasTackle(void *);
-    extern void Runner_ShowHurtMark(s32);
     if (Runner_IsFallingAfterTackle(field_3DFF54->nowRunner) != 0 && Math_GetDistance(runner_3DFF54->x, runner_3DFF54->z, 0.0f, 0.0f) < 5.0f && Traits_HasTackle(runner_3DFF54->action) != 0) {
         runner_3DFF54->x += 0.03f;
         runner_3DFF54->z += 0.03f;
@@ -3817,7 +3806,6 @@ static inline void mark_3E69C4(void) {
 /* a runner falls while running in the direction arg0 (eighths of a turn) */
 void Runner_StartFall(u8 arg0) {
     extern void Sound_PlayForBatter(s32);
-    extern void Runner_ShowHurtMark(s32);
     extern void Runner_SetDir(u32, u32);
     extern void Runner_SetHeadDir(s32, u32);
     extern void Runner_CalcSpeed(u8);
@@ -4676,7 +4664,6 @@ extern void Runner_SetLeadAverage(u8);
 extern void Runner_SetLeadSlow(u8);
 extern void Runner_LookAtBall(s32);
 extern void Runner_FaceNextBase(s32);
-extern void Runner_ShowTroubleMark(s32);
 #pragma dont_inline off
 typedef struct Game_3EAA94 {
     u8 pad0[0x3776F];
@@ -5640,7 +5627,6 @@ static inline void close_3EC2B4(void) {
 void Runner_SetOut(u32 arg0) {
     extern void Umpire_ShowOutSign(s32);
     extern void Play_RecordPutout(void);
-    extern void Announcer_CallOuts(void *);
     extern s32 Play_AnnounceBuntOut(u32);
     extern void CommentaryTask_CallForceOut(void *);
     extern void CommentaryTask_CallBatterOutByRule(void *);
@@ -6170,7 +6156,6 @@ static inline f32 slow_3EDAD4(void) {
 /* moves the runner in turn one step at the pace of what he is doing */
 void Runner_UpdateRun(void) {
     extern void Runner_UpdateStartLevel(s32);
-    extern void Runner_RaiseRunDust(f32, f32);
     extern void Runner_Move(f32);
     f32 pace;
     s32 ahead;
@@ -6256,7 +6241,7 @@ void Runner_UpdateRun(void) {
 #pragma dont_inline off
 /* the ball is in play: the runners who are forced have to go on */
 void Bases_UpdateForces(void) {
-    extern u8 *Ballpark_GetStadium(void);
+    extern void *Ballpark_GetStadium(void);
     extern void Play_DecideHitOrError(void);
     u32 i;
     if (field_3DFF54->unkA != 0) {
@@ -6275,7 +6260,7 @@ void Bases_UpdateForces(void) {
         return;
     }
     if (field_3DFF54->chosen >= 7 && first_3E29D0() == 0 && field_3DFF54->runner[0].from >= 2) {
-        PlayCamera_RequestShot(Ballpark_GetStadium() + 0x40, 4);
+        PlayCamera_RequestShot((u8 *)Ballpark_GetStadium() + 0x40, 4);
     }
     for (i = 0; i < 4; i++) {
         Runner_3DFF54 *r = &field_3DFF54->runner[i];
@@ -6435,7 +6420,6 @@ void Runner_StartHomeRunTrot(void *arg0) {
     extern void PlayScene_PrepareHomeRunScene(void *, s32);
     extern s32 Play_GetHomeRunImportance(void);
     extern s32 Random_GetBelow_8005F600(s32);
-    extern void PlayScene_SetRunnerMotion(void *, s32, s32);
     s32 i;
     s32 kind;
     if (Play_GetScene() != 0) {
@@ -6497,7 +6481,6 @@ static inline void vacate_3EE8C8(u8 i) {
 /* Next part of the home run scene: the batter meets the third-base coach. */
 void Runner_StartHomeRunThirdBase(void *arg0) {
     extern void PlayScene_PrepareHomeRunScene(void *, s32);
-    extern void PlayScene_SetRunnerMotion(void *, s32, s32);
     s32 i;
     if (Play_GetScene() != 0) {
         field_3DFF54->runner[0].state = 10;
@@ -6591,7 +6574,6 @@ static inline s32 isB_3EEB40(u16 id, u8 kind) {
 void Runner_StartHomeArrival(void) {
     extern void *Ballpark_GetBattingDugout(void *);
     extern void PlayScene_PrepareHomeRunScene(void *, s32);
-    extern void PlayScene_SetRunnerMotion(void *, s32, s32);
     extern s32 Play_GetHomeRunImportance(void);
     extern s32 Random_GetBelow_8005F600(s32);
     extern void CommentaryTask_CallHomeRunArrival(void *);
@@ -6640,7 +6622,6 @@ void Runner_StartHomeArrival(void) {
     }
 }
 #pragma dont_inline reset
-extern void PlayScene_SetRunnerMotion(void *, s32, s32);
 #pragma dont_inline off
 #pragma function_align 4
 static inline void show_3EEE00(void) {

@@ -42,6 +42,7 @@ void fn_1_CC8C8(void *, void *);
 void fn_1_CC9F0(void *, void *);
 void TeamWordmark_ShowLeagueTeam(void *, void *);
 s32 fn_1_CD800(void);
+void Team_CopyTactics(void *, void *);
 
 #ifdef __cplusplus
 }

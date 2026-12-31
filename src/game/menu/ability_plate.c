@@ -7,6 +7,7 @@
 #include "engine/2d/pane.h"
 #include "engine/file/file_data.h"
 #include "game/roster/pitch_chart.h"
+#include "engine/file/surf.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -34,8 +35,6 @@ typedef struct {
 extern Data60AB0 lbl_1_data_60AB0[40];
 extern MenuCallback lbl_1_data_61218[];
 extern void *Picture_ResolveData(s32, u32);
-extern u32 Picture_ResolveTextures(s32, u32);
-extern u32 Picture_ResolvePalettes(s32, u32);
 
 void Pane_Draw(void *);
 #pragma cplusplus on
@@ -412,8 +411,8 @@ u32 *Layout_ResolveRows(s32 arg0, u32 arg1) {
     if (res != NULL) {
         while (p[0] != 0xFF000000) {
             if (p[0] == 0xFE000000) {
-                p[1] = Picture_ResolveTextures(arg0, p[1]);
-                p[2] = Picture_ResolvePalettes(arg0, p[2]);
+                p[1] = (u32)Picture_ResolveTextures(arg0, p[1]);
+                p[2] = (u32)Picture_ResolvePalettes(arg0, p[2]);
                 p += 4;
             } else {
                 p[0] = (u32)Picture_ResolveData(arg0, p[0]);
@@ -439,7 +438,10 @@ public:
 };
 #pragma cplusplus reset
 s32 Layout_CreatePictures(s32, s32, s32, s32, s32);
-void fn_1_233064(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void fn_1_233064(void *arg0_, s32 arg1, void *arg2_, void *arg3_) {
+    s32 arg0 = (s32)arg0_;
+    s32 arg2 = (s32)arg2_;
+    s32 arg3 = (s32)arg3_;
     Layout_CreatePictures(arg0, arg1, arg2, arg3, 1);
 }
 
@@ -714,9 +716,6 @@ typedef struct {
     u8 sprite[0x100];
 } Obj233868;
 extern Picture233868 lbl_1_data_60DB8[40];
-extern void Surf_SetTextures(void *, u32, void *);
-extern void Surf_SetPalettes(void *, u32, void *);
-extern void Surf_SetQuadUv(void *, s32, s16, s16, s16, s16);
 extern void Surf_SetQuadRect(void *, u32, s16, s16, s16, s16);
 
 #pragma cplusplus on
@@ -792,8 +791,8 @@ extern "C" void StadiumPicture_Show(Obj233868 *obj, s32 kind, s32 id) {
         obj->image = (u16 *)FileData_LoadTexture(lbl_1_data_60DB8[index].file, lbl_1_data_60DB8[index].largeImage);
         obj->palette = FileData_LoadPalette(lbl_1_data_60DB8[index].file, lbl_1_data_60DB8[index].largePalette);
     }
-    Surf_SetTextures(obj->mesh, 1, &obj->image);
-    Surf_SetPalettes(obj->mesh, 1, &obj->palette);
+    Surf_SetTextures((u32 *)obj->mesh, 1, (u32)&obj->image);
+    Surf_SetPalettes((u32 *)obj->mesh, 1, (u32)&obj->palette);
     obj->mesh->items[0].unk18 = 0;
     obj->mesh->items[0].unk18 = 0;
     width = obj->image[1];

@@ -16,6 +16,11 @@
 #include "game/season/ui/draft_picks_panel.h"
 #include "game/life/life_items_menu.h"
 #include "game/life/life_people.h"
+#include "game/life/life_school_panel.h"
+#include "game/life/life_shop_menu.h"
+#include "game/season/message_queue.h"
+#include "game/season/player_generator.h"
+#include "game/season/season_dates.h"
 
 #pragma cplusplus on
 struct LifeMsg4599DC {
@@ -46,8 +51,6 @@ public:
 };
 #pragma cplusplus reset
 extern void fn_1_5E7784(void *);
-extern u8 *MessageQueue_GetDetails(void *);
-extern u16 *LifeText_FormatDollars(u32);
 extern void *fn_1_483C3C(void *, u16);
 extern void LifeItemEntry_Create(void *);
 extern __declspec(section ".data") u32 gLifeTalkCallContact;
@@ -55,7 +58,6 @@ void LifeTalkFriendCall_SetNumber(void *, s32);
 void Life_AddEnergy(s32);
 s32 LifeContact_GetKind(void *);
 BOOL LifeContact_HasTaught(void *);
-u16 *LifeText_GetName(s32, s32);
 void Life_AddFatigue(s8);
 void Life_StartDating(s32);
 void Life_AddMoney(s32);
@@ -66,11 +68,7 @@ void *PlayerTable_GetById(u16);
 u32 PackedPlayer_GetProYears(void);
 void Life_SetDebutPlanned(s32);
 s32 Life_GetDebutDay(void);
-u32 Season_GetMonthAt(void *, u16);
-u32 Season_GetDayOfMonthAt(void *, u16);
-void Schedule_FindRival(u16, s32, s32 *, s32 *);
 u8 Life_GetFatigue(void);
-void Life_SetWantedOrder(s32);
 s32 Life_GetGrowthType(void);
 u8 LifeGrowth_GetPhase(u8, s32);
 u32 fn_1_4A3EB0(void);
@@ -137,7 +135,8 @@ void LifeTalkFriendCall_SetNumber(void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 
-void LifeTalkCall_SetContact(u32 arg0) {
+void LifeTalkCall_SetContact(void *arg0_) {
+    u32 arg0 = (u32)arg0_;
     gLifeTalkCallContact = arg0;
 }
 
@@ -163,7 +162,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             msg->id = LifeSeason_GetOakley();
             msg->unkAE4 = LifeSeason_GetOakley();
             msg->value = 300;
-            str = LifeText_FormatDollars(msg->value);
+            str = (u16 *)LifeText_FormatDollars((u32)msg->value);
             for (s32 i = 0; i < 40; i++) {
                 msg->text[i] = str[i];
                 if (str[i] == 0xFFFF) break;
@@ -173,7 +172,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xEC, 1);
             msg->id = LifeSeason_GetOakley();
             msg->value = 300;
-            str = LifeText_FormatDollars(msg->value);
+            str = (u16 *)LifeText_FormatDollars((u32)msg->value);
             for (s32 i = 0; i < 40; i++) {
                 msg->text[i] = str[i];
                 if (str[i] == 0xFFFF) break;
@@ -190,7 +189,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         if (gLifeTalkCallContact) LifeContact_AddTrust((void *)gLifeTalkCallContact, -5);
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x10) {
-        u16 id = M2C_FIELD(MessageQueue_GetDetails(SeasonMessage_GetQueue()), u16 *, 4);
+        u16 id = M2C_FIELD((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()), u16 *, 4);
         void *p = fn_1_483C3C(LifeContactBook_Get(), id);
         if (!p) {
             LifeContact_AddPlayer(id, 5);
@@ -201,7 +200,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         }
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x11) {
-        u16 id = M2C_FIELD(MessageQueue_GetDetails(SeasonMessage_GetQueue()), u16 *, 6);
+        u16 id = M2C_FIELD((u8 *)MessageQueue_GetDetails((u8 *)SeasonMessage_GetQueue()), u16 *, 6);
         void *p = fn_1_483C3C(LifeContactBook_Get(), id);
         if (!p) {
             LifeContact_AddPlayer(id, 5);
@@ -236,7 +235,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         }
         LifeItemEntry_Copy(&msg->item, &s);
         msg->value = LifeItem_GetPrice(0x44) * 100;
-        str = LifeText_FormatDollars(msg->value);
+        str = (u16 *)LifeText_FormatDollars((u32)msg->value);
         for (s32 i = 0; i < 40; i++) {
             msg->text[i] = str[i];
             if (str[i] == 0xFFFF) break;
@@ -262,7 +261,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         s.b = M2C_FIELD(arg0, s32 *, 0x38) - 0x1A;
         LifeItemEntry_Copy(&msg->item, &s);
         msg->value = LifeItem_GetPrice(0x45) * 100;
-        str = LifeText_FormatDollars(msg->value);
+        str = (u16 *)LifeText_FormatDollars((u32)msg->value);
         for (s32 i = 0; i < 40; i++) {
             msg->text[i] = str[i];
             if (str[i] == 0xFFFF) break;
@@ -288,7 +287,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         s.b = M2C_FIELD(arg0, s32 *, 0x38) - 0x21;
         LifeItemEntry_Copy(&msg->item, &s);
         msg->value = LifeItem_GetPrice(0x50) * 100;
-        str = LifeText_FormatDollars(msg->value);
+        str = (u16 *)LifeText_FormatDollars((u32)msg->value);
         for (s32 i = 0; i < 40; i++) {
             msg->text[i] = str[i];
             if (str[i] == 0xFFFF) break;
@@ -325,7 +324,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             s.c = 0xF;
             LifeItemEntry_Copy(&msg->item, &s);
             msg->value = LifeItem_GetPrice(0x46) * 100;
-            str = LifeText_FormatDollars(msg->value);
+            str = (u16 *)LifeText_FormatDollars((u32)msg->value);
             for (s32 i = 0; i < 40; i++) {
                 msg->text[i] = str[i];
                 if (str[i] == 0xFFFF) break;
@@ -351,7 +350,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
                     u16 *str;
                     msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(ids[sel], 1);
                     msg->unkAE4 = LifeContact_GetId((void *)gLifeTalkCallContact);
-                    str = LifeText_GetName(0x13, n);
+                    str = (u16 *)LifeText_GetName(0x13, n);
                     for (s32 i = 0; i < 40; i++) {
                         msg->text[i] = str[i];
                         if (str[i] == 0xFFFF) break;
@@ -365,7 +364,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
                     u16 *str;
                     msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(ids[sel], 1);
                     msg->unkAE4 = LifeContact_GetId((void *)gLifeTalkCallContact);
-                    str = LifeText_GetName(0x13, 10);
+                    str = (u16 *)LifeText_GetName(0x13, 10);
                     for (s32 i = 0; i < 40; i++) {
                         msg->text[i] = str[i];
                         if (str[i] == 0xFFFF) break;
@@ -385,9 +384,9 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         Life_SetDebutPlanned(1);
         Life_FindDebutDay();
         day = Life_GetDebutDay();
-        v1 = Season_GetMonthAt(Season_GetCalendar(), day);
-        v2 = Season_GetDayOfMonthAt(Season_GetCalendar(), day);
-        Schedule_FindRival(day, Life_GetPlayerTeam(), &a, &b);
+        v1 = Season_GetMonthAt(Season_GetCalendar(), (u16)day);
+        v2 = Season_GetDayOfMonthAt(Season_GetCalendar(), (u16)day);
+        Schedule_FindRival((u16)day, Life_GetPlayerTeam(), &a, &b);
         msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xF8, 1);
         msg->value = v1;
         msg->value2 = v2;
@@ -417,19 +416,19 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             s.a = 0x84;
             s.c = 0xF;
             LifeItemEntry_Copy(&msg->item, &s);
-            str = LifeText_GetName(6, 0x84);
+            str = (u16 *)LifeText_GetName(6, 0x84);
             for (s32 i = 0; i < 40; i++) {
                 msg->text[i] = str[i];
                 if (str[i] == 0xFFFF) break;
             }
             msg->value = 5000;
             Life_AddMoney(-50);
-            str = LifeText_FormatDollars(5000);
+            str = (u16 *)LifeText_FormatDollars(5000);
             for (s32 i = 0; i < 40; i++) {
                 msg->text3[i] = str[i];
                 if (str[i] == 0xFFFF) break;
             }
-            str = LifeText_GetName(5, 5);
+            str = (u16 *)LifeText_GetName(5, 5);
             for (s32 i = 0; i < 40; i++) {
                 msg->text2[i] = str[i];
                 if (str[i] == 0xFFFF) break;
@@ -448,18 +447,18 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             s.a = 0x85;
             s.c = 0xF;
             LifeItemEntry_Copy(&msg->item, &s);
-            str = LifeText_GetName(6, 0x85);
+            str = (u16 *)LifeText_GetName(6, 0x85);
             for (s32 i = 0; i < 40; i++) {
                 msg->text[i] = str[i];
                 if (str[i] == 0xFFFF) break;
             }
             msg->value = 10000;
-            str = LifeText_FormatDollars(10000);
+            str = (u16 *)LifeText_FormatDollars(10000);
             for (s32 i = 0; i < 40; i++) {
                 msg->text3[i] = str[i];
                 if (str[i] == 0xFFFF) break;
             }
-            str = LifeText_GetName(5, 5);
+            str = (u16 *)LifeText_GetName(5, 5);
             for (s32 i = 0; i < 40; i++) {
                 msg->text2[i] = str[i];
                 if (str[i] == 0xFFFF) break;
@@ -525,7 +524,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         LifeMsg4599DC *msg;
         u16 *str;
         msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xDD, 1);
-        str = LifeText_GetName(3, 0);
+        str = (u16 *)LifeText_GetName(3, 0);
         for (s32 i = 0; i < 40; i++) {
             msg->text[i] = str[i];
             if (str[i] == 0xFFFF) break;

@@ -11,6 +11,9 @@
 #include "game/ui/label_and_slides.h"
 #include "engine/2d/palette_anim.h"
 #include "game/match/game_root.h"
+#include "engine/file/surf_builder.h"
+#include "game/success/success_match.h"
+#include "game/success/success_stage.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -118,14 +121,9 @@ public:
 };
 #pragma cplusplus reset
 extern u8 Player_GetMainPosition(void *);
-extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
-extern s32 SurfBuilder_Build(s32, s32);
 
-extern s32 SuccessStage_Get(void);
-extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 typedef struct { u8 hi : 2; u8 f26 : 1; u8 lo : 5; } Flags2C2D;
 typedef struct { u8 hi : 1; u8 f25 : 1; u8 lo : 6; } Flags13A_1ED358;
-extern void *SurfBuilder_Create(s32);
 
 #pragma cplusplus on
 
@@ -313,7 +311,6 @@ extern int Input_IsLeftPressed(int);
 #pragma cplusplus reset
 
 extern void *Picture_AddFromImage(void *, void *, s16 *);
-extern s32 SuccessStatusPanel_Get();
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -398,7 +395,6 @@ extern int Input_IsDownPressed(int);
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
 
-s32 SuccessStatusPanel_Get(void);
 M2C_UNK SuccessStatusPanel_Refresh(s32 manager);
 
 #pragma cplusplus on
@@ -1361,7 +1357,6 @@ s32 SuccessItem_FindBonusPlace(void *arg0, u8 *arg1, s32 arg2) {
 s32 SuccessItem_ImproveGear(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 index;
     s32 manager;
-    s32 SuccessStatusPanel_Get();
     M2C_UNK SuccessStatusPanel_Refresh();
 
     if ((((u8 *)arg1)[0] & 0x7F) == 1 || (((u8 *)arg1)[0] & 0x7F) == 12 || (((u8 *)arg1)[0] & 0x7F) == 24) {
@@ -1378,7 +1373,7 @@ s32 SuccessItem_ImproveGear(void *arg0, void *arg1, s32 arg2, s32 arg3) {
             record[5] = 99;
         }
     }
-    manager = SuccessStatusPanel_Get();
+    manager = (s32)SuccessStatusPanel_Get();
     if (manager != 0) {
         SuccessStatusPanel_Refresh(manager);
     }
@@ -1625,20 +1620,20 @@ extern "C" void SuccessItemMenu_Build(void *arg0) {
     s32 m;
     S *p = (S *)arg0;
     p->text = (s32)SurfBuilder_Create(0x40);
-    m = SuccessStage_Get();
+    m = (s32)SuccessStage_Get();
     if (m != 0) {
         ((s32 (*)(s32, s32))SuccessWindow_AddTitleBar)((s32)(m), (s32)(p->text));
     }
-    SurfBuilder_AddFromFileAt(p->text, 0x10E8, 0x40009430, 0, 0);
-    SurfBuilder_AddGroupAt(p->text, 0x10E8, 0x40000C08, 0, 0);
-    p->w[0] = ((s32 (*)(s32, s32, s32))Picture_AddFromImage)((s32)(p->font), (s32)(SurfBuilder_Build(p->text, 1)), (s32)(0));
+    SurfBuilder_AddFromFileAt((void *)p->text, 0x10E8, 0x40009430, 0, 0);
+    SurfBuilder_AddGroupAt((void *)p->text, 0x10E8, 0x40000C08, 0, 0);
+    p->w[0] = ((s32 (*)(s32, s32, s32))Picture_AddFromImage)((s32)(p->font), (s32)((s32)SurfBuilder_Build((void *)p->text, 1)), (s32)(0));
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(p->w[0]), (s32)(1));
     p->text2 = (s32)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroupAt(p->text2, 0x10E8, 0x40001134, 0, 0);
+    SurfBuilder_AddGroupAt((void *)p->text2, 0x10E8, 0x40001134, 0, 0);
     SuccessWindow_DrawButton(2, p->text2, 0x139, 0x93);
-    SurfBuilder_AddGroupAt(p->text2, 0x10E8, 0x40001134, 0, 0);
+    SurfBuilder_AddGroupAt((void *)p->text2, 0x10E8, 0x40001134, 0, 0);
     SuccessWindow_DrawButton(5, p->text2, 0x189, 0x93);
-    p->pic = ((s32 (*)(s32, s32, s32))Picture_AddFromImage)((s32)(p->w[0]), (s32)(SurfBuilder_Build(p->text2, 1)), (s32)(0));
+    p->pic = ((s32 (*)(s32, s32, s32))Picture_AddFromImage)((s32)(p->w[0]), (s32)((s32)SurfBuilder_Build((void *)p->text2, 1)), (s32)(0));
     for (i = 1; i <= 3; i++) {
         p->w[i] = ((s32 (*)(s32))Picture_AddEmpty)((s32)(p->w[0]));
     }

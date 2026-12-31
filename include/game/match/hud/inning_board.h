@@ -32,6 +32,8 @@ s32 ScreenShade_Destroy(s32, s32);
 void StepTask_Resume(void *);
 void fn_1_1B3FF8(void *, void *);
 void StepTask_Suspend(void *);
+void InningBoard_Show(void *, s32);
+void fn_1_1B332C(void *, s32);
 
 #ifdef __cplusplus
 }

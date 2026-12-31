@@ -20,6 +20,7 @@
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/match/hud/zone_grid.h"
 #include "game/profile/profile_record.h"
+#include "engine/2d/picture.h"
 static u32 cellTexts[9] = { 0x4010BF8C, 0x4010BFD4, 0x4010C01C, 0x4010C37C, 0x4010C2EC, 0x4010C334, 0x4010C49C, 0x4010C40C, 0x4010C454 };
 u32 cellFrames_144E1C[3] = { 0x400C1D7C, 0x400C1E80, 0x400C1F84 };
 u32 titleText_144E28 = 0x400005B0;
@@ -58,10 +59,7 @@ struct V518CCC {
 extern void NumberText_SetValue(void *, s32, s32, s32);
 void MenuScreen_Refresh(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void *Picture_Create(void *);
-void *Picture_Destroy(void *, s32);
 
-s16 *Layout_GetPlace(s32, void *);
 
 #pragma use_lmw_stmw on
 
@@ -103,8 +101,6 @@ extern "C" {
 #pragma cplusplus on
 extern "C" {
 extern void *lbl_1_data_144E64[];
-void *Picture_Create(void *);
-void *Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void *Fader_Create(void *);
 void *Fader_Destroy(void *, s32);
@@ -566,18 +562,16 @@ extern "C" s32 ProfilePitcherRecordMenu_GoBack(V518CCC *arg0) {
 #pragma cplusplus on
 struct Rect_520664 { f32 left, top, right, bottom; };
 extern "C" {
-void *Screen_GetLayer(void *, s32);
-void TableSlide_SetPart(void *, void *, s32);
+s32 Screen_GetLayer(void *, s32);
+void TableSlide_SetPart(void *, s32, s32);
 void ProfilePitcherRecordMenu_SetBar(void *, void *, s32, f32);
-void Picture_Load(void *, s32, s32);
-void Picture_SetData(void *, void *);
 void NumberText_SetAlign(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void *fn_1_10D1C(void *);
 void ScrollBar_SetPos(void *, f32, f32);
 void ProfilePitcherRecordMenu_ShowStat(void *, void *, u32, s32);
 }
-#define PLACE_520664(code) Layout_GetPlace(0xD37, (void *)(code))
+#define PLACE_520664(code) Layout_GetPlace(0xD37, (s32)((code)))
 static inline f32 gap_520664(u32 far, u32 near, s16 **from) {
     f32 gap = PLACE_520664(far)[1];
     *from = PLACE_520664(near);
@@ -593,7 +587,7 @@ extern "C" void ProfilePitcherRecordMenu_BuildTable(Page_5203B4 *self) {
     s32 k6;
     f32 barWidth, height, width;
     Point_5203B4 nameAt, backAt, headAt, cellAt, numberAt, footAt, sumAt;
-    Screen_AttachNode(&self->root, Screen_GetLayer(self, 8));
+    Screen_AttachNode(&self->root, (void *)Screen_GetLayer(self, 8));
     Pane_SetRoot(&self->root, 0);
     p = PLACE_520664(0x40000070);
     Pane_SetPosXY(&self->root, p[0], p[1]);
@@ -604,12 +598,12 @@ extern "C" void ProfilePitcherRecordMenu_BuildTable(Page_5203B4 *self) {
         Screen_AttachNode(&self->moved[j], &self->window[j]);
         Pane_SetRoot(&self->moved[j], 0);
     }
-    TableSlide_SetPart(self->scroll, &self->moved[0], 0);
-    TableSlide_SetPart(self->scroll, &self->moved[1], 1);
-    TableSlide_SetPart(self->scroll, &self->moved[2], 2);
-    TableSlide_SetPart(self->scroll, &self->moved[3], 3);
-    TableSlide_SetPart(self->scroll, &self->moved[4], 4);
-    TableSlide_SetPart(self->scroll, &self->moved[5], 5);
+    TableSlide_SetPart(self->scroll, (s32)&self->moved[0], 0);
+    TableSlide_SetPart(self->scroll, (s32)&self->moved[1], 1);
+    TableSlide_SetPart(self->scroll, (s32)&self->moved[2], 2);
+    TableSlide_SetPart(self->scroll, (s32)&self->moved[3], 3);
+    TableSlide_SetPart(self->scroll, (s32)&self->moved[4], 4);
+    TableSlide_SetPart(self->scroll, (s32)&self->moved[5], 5);
     self->corner = StretchBar_New(&self->moved[0]);
     Pane_SetRoot(self->corner, 0);
     width = PLACE_520664(0x400C1184)[0];

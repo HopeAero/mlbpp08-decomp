@@ -89,7 +89,8 @@ extern void* gModeFormations[];
 typedef struct { u8 b[0x28]; } Ent5A6190;
 typedef struct { Ent5A6190 e[30]; u8 p[0xD98 - 0x4B0]; s32 n; } List5A6190;
 #pragma opt_strength_reduction off
-s32 TeamNews_AddInjury(s32 arg0, void *arg1) {
+s32 TeamNews_AddInjury(void *arg0_, void *arg1) {
+    s32 arg0 = (s32)arg0_;
     s32 i;
     Ent5A6190 *d;
     List5A6190 *l;
@@ -159,7 +160,8 @@ typedef struct { u8 b[0x24]; } Rec5A63E0;
 
 #pragma push
 #pragma opt_strength_reduction off
-void TeamNews_AddLevelMove(s32 arg0, void *arg1) {
+void TeamNews_AddLevelMove(void *arg0_, void *arg1) {
+    s32 arg0 = (s32)arg0_;
     s32 i;
     Rec5A63E0 *q;
     Rec5A63E0 *d;
@@ -212,7 +214,8 @@ void TeamNews_ClearLevelMoves(void) {
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
-s32 TeamNews_HasLevelMove(s32 arg0, void *arg1) {
+s32 TeamNews_HasLevelMove(void *arg0_, void *arg1) {
+    s32 arg0 = (s32)arg0_;
     s32 off;
     s32 size = gTeamNewsSize[0];
     u8 *p = (u8 *)(gTeamNews + size * arg0);

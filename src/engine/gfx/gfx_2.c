@@ -6,6 +6,9 @@
 #include "engine/system/tex_set.h"
 #include "engine/gfx/camera.h"
 #include "engine/math/vec.h"
+#include "engine/memory.h"
+#include "engine/model/skin_model.h"
+#include "engine/system/frame_heap.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -280,7 +283,6 @@ s32 GXSetVtxAttrFmt(s32, s32, s32, s32, s32);
 
 extern void* memset(void*, int, u32);
 
-extern void Memory_Delete(void*);
 
 #pragma cplusplus on
 #pragma push
@@ -505,7 +507,6 @@ void *Gfx_Destroy(void *arg0, s32 arg1) {
     extern void *gGfx;
     void *MtxStack_Destroy(void *arg0, int arg1);
     s32 *TexSet_Destroy(s32 *arg0, s32 arg1);
-    void Memory_Delete(void *);
     if (arg0 != 0) {
         gGfx = 0;
         MtxStack_Destroy((u8 *)arg0 + 0x1E14, -1);
@@ -701,12 +702,11 @@ static inline void GfxSetViewScale_800443E0(Renderer_800443E0 *__restrict p, Vec
 
 static inline void GfxAllocFrameBuffers_800443E0(Renderer_800443E0 *p) {
     void DCFlushRange(void *, u32);
-    int Heap_Alloc();
     extern u8 gMem1Heap[];
     s32 i;
     s32 fbSize;
     fbSize = ((p->rmode.fbWidth + 15) & 0xFFF0) * p->rmode.xfbHeight << 1;
-    p->frameBuffer[0] = Heap_Alloc(gMem1Heap, fbSize, 0x20);
+    p->frameBuffer[0] = (s32)Heap_Alloc(gMem1Heap, fbSize, 0x20);
     memset((void *)p->frameBuffer[0], 0, fbSize);
     DCFlushRange((void *)p->frameBuffer[0], fbSize);
     for (i = 1; i < 1; i++) {
@@ -753,7 +753,6 @@ s32 Gfx_Init(GfxState *gfx, s32 arg1) {
     void Gfx_SetProgressiveVideo(void);
     M2C_UNK GXSetChanCtrl(s32, s32, s32, s32, s32, s32, s32);
     int MtxStack_Alloc(void *, int);
-    int Heap_Alloc();
     void VISetPreRetraceCallback(void (*)(void));
     void VISetPostRetraceCallback(void (*)(s32));
     void VIInit(void);
@@ -792,7 +791,7 @@ s32 Gfx_Init(GfxState *gfx, s32 arg1) {
     VISetPreRetraceCallback(Gfx_OnPreRetrace);
     VISetPostRetraceCallback(Gfx_OnPostRetrace);
     p->unk1EA8 = 1;
-    if ((p->copyBuffer = Heap_Alloc(&gMem2Heap, 0x12C000, 0x20)) == 0) {
+    if ((p->copyBuffer = (s32)Heap_Alloc(&gMem2Heap, 0x12C000, 0x20)) == 0) {
         return 0;
     }
     MtxStack_Alloc((u8 *)p + 0x1E14, 0x100);
@@ -1541,7 +1540,6 @@ static inline void GfxFillSlots_80046198(GfxState *p, s32 n) {
 /* Loads the bone matrices of a model (or only the view when there are none) and their rotation part. */
 void Gfx_SetMatrixArray(GfxState *p, GfxMtx34 *mtx, s32 n) {
     void DCFlushRange(void *, u32);
-    void *FrameHeap_Alloc(u32);
     s32 FrameHeap_Contains(void *);
     void GXSetArray(s32, s32, s32);
     s32 nrmSize;
@@ -1560,7 +1558,7 @@ void Gfx_SetMatrixArray(GfxState *p, GfxMtx34 *mtx, s32 n) {
     if (FrameHeap_Contains(mtx) != 0) {
         pos = mtx - 1;
         nrmSize = (n + 1) * sizeof(f32[3][3]);
-        nrm = FrameHeap_Alloc(nrmSize);
+        nrm = (void *)FrameHeap_Alloc((u32)nrmSize);
         if (nrm == NULL) {
             Gfx_SetMatrixArray(p, NULL, n + 1);
             return;
@@ -1577,9 +1575,9 @@ void Gfx_SetMatrixArray(GfxState *p, GfxMtx34 *mtx, s32 n) {
             nrm[i][2][2] = pos[i].m[2][2];
         }
     } else {
-        pos = FrameHeap_Alloc((n + 1) * sizeof(GfxMtx34));
+        pos = (void *)FrameHeap_Alloc((u32)((n + 1) * sizeof(GfxMtx34)));
         nrmSize = (n + 1) * sizeof(f32[3][3]);
-        nrm = FrameHeap_Alloc(nrmSize);
+        nrm = (void *)FrameHeap_Alloc((u32)nrmSize);
         if (pos == NULL || nrm == NULL) {
             Gfx_SetMatrixArray(p, NULL, n + 1);
             return;
@@ -1930,8 +1928,6 @@ M2C_UNK Gfx_CopyDisplay(void *arg0) {
 
 int Gfx_InitFifo(u8 *arg0) {
     extern u8 gMem1Heap[];
-    s32 Memory_New(M2C_UNK);
-    int Heap_Alloc();
     M2C_UNK GXSetDrawDone(void);
     M2C_UNK GXSetBreakPtCallback(void *);
     M2C_UNK GXSetDrawSync(u16);
@@ -1943,12 +1939,12 @@ int Gfx_InitFifo(u8 *arg0) {
     s32 fifo;
     s32 buf;
     GXSetDrawDone();
-    fifo = Memory_New(0x80);
+    fifo = (s32)Memory_New(0x80);
     if (fifo == 0) {
         return 0;
     }
     memset((void *)fifo, 0, 0x80);
-    buf = Heap_Alloc(gMem1Heap, 0xD0000, 0x20);
+    buf = (s32)Heap_Alloc(gMem1Heap, 0xD0000, 0x20);
     if (buf == 0) {
         return 0;
     }
@@ -3392,8 +3388,6 @@ static inline void SetCorner_8004B3E8(Renderer_8004B3E8 *p, u32 n, u32 x, u32 y)
 }
 /* Builds the quads that cover the whole screen (1 row of 10 strips of 64 x 480) as a display list, used to clear the picture. */
 s32 Gfx_CreateClearQuads(Renderer_8004B3E8 *p) {
-    void DeferredFree_Add(s32);
-    int Heap_Alloc();
     void DCFlushRange(void *, u32);
     extern u8 gMem1Heap[];
     u32 i;
@@ -3406,11 +3400,11 @@ s32 Gfx_CreateClearQuads(Renderer_8004B3E8 *p) {
     u32 size = (count * 2 + 3 + 31) & ~31;
 
     if (p->quadList != 0) {
-        DeferredFree_Add((s32)p->quadList);
+        DeferredFree_Add((void *)p->quadList);
         p->quadList = 0;
     }
     if (p->quadVertices != 0) {
-        DeferredFree_Add((s32)p->quadVertices);
+        DeferredFree_Add((void *)p->quadVertices);
         p->quadVertices = 0;
     }
     p->quadListSize = 0;
@@ -3870,7 +3864,6 @@ extern "C" {  extern u8 gMem1Heap[]; }
 #pragma opt_propagation off
 #pragma opt_propagation reset
 
-s32 Memory_New(M2C_UNK);
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off

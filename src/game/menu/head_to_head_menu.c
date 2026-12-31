@@ -23,6 +23,9 @@ typedef struct Obj541 { void **vt; } Obj541;
 #include "game/season/day_simulator.h"
 #include "game/season/player_generator.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/pane.h"
+#include "game/season/menu/season_player_edit.h"
+#include "game/season/ui/row_widgets.h"
 extern void *PlayerTable_GetById(u16);
 
 #define HAVE_S549738
@@ -41,7 +44,7 @@ public:
 };
 typedef void (VtObj_1_5449E8::*PMF_1_5449E8)();
 #pragma cplusplus reset
-extern void *Screen_GetLayer(void *, s32);
+extern s32 Screen_GetLayer(void *, s32);
 void SeasonLayout_GetPictureSpanByPair(void *, void *, void *);
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
@@ -176,7 +179,6 @@ extern void fn_1_14348(void);
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void Pane_SetRoot(void *, int);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) P5408DC;
 
@@ -188,7 +190,6 @@ extern void *PlayerTable_GetById(u16);
 
 #pragma dont_inline reset
 
-extern void Pane_SetRoot(void *, int);
 
 #pragma use_lmw_stmw on
 
@@ -409,7 +410,6 @@ extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
 
-extern void *Pane_GetPos(int);
 
 #pragma use_lmw_stmw on
 
@@ -423,8 +423,7 @@ void SeasonScreen_RequestCommonFiles(void *);
 
 #pragma dont_inline off
 #pragma inline_depth(8)
-int SeasonPlayerEdit_GetSession();
-static inline s32 get54BA60(void) { return SeasonPlayerEdit_GetSession(); }
+static inline s32 get54BA60(void) { return (s32)SeasonPlayerEdit_GetSession(); }
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -777,7 +776,6 @@ void HeadToHeadMenu_HandleTableInput(u8 *arg0) {
     }
 }
 
-s32 SeasonTeamPicker_GetTeam(void *);
 void HeadToHeadMenu_FillResults(void *);
 void HeadToHeadMenu_SetTableStep(void *, s32);
 /* Refreshes the results after the team selector stops moving. */
@@ -850,8 +848,6 @@ void HeadToHeadMenu_FillResults(void *arg0) {
     s32 Season_CountDivisionTeams();
     s32 *Season_GetDivisionTeams();
     s32 *Season_GetLeagueTeams(s32);
-    void CellBox_SetPictures(void *, s32, s32);
-    void *Pane_GetPos(int);
     void Vec_Add(void *, void *, void *);
     void Pane_SetPos(void *, void *);
     u8 *HeadToHead_Get();
@@ -893,18 +889,18 @@ void HeadToHeadMenu_FillResults(void *arg0) {
                 v10_54F064(self->d[self->team][r][j], 1);
                 if (list[r] == ids[j]) {
 
-                    CellBox_SetPictures(self->d[self->team][r][j], 0, 0xe);
+                    CellBox_SetPictures((u8 *)self->d[self->team][r][j], 0, 0xe);
                     v10_54F064(self->a[self->team][r][j], 0);
                     v10_54F064(self->b[self->team][r][j], 0);
                     v10_54F064(self->c[self->team][r][j], 0);
                     v10_54F064(self->f[self->team][j], 1);
-                    Vec_Add(&tmp, Pane_GetPos((int)self->d[self->team][r][j]), &self->x2c10);
+                    Vec_Add(&tmp, Pane_GetPos((void *)((int)self->d[self->team][r][j])), &self->x2c10);
                     Pane_SetPos(self->f[self->team][j], &tmp);
                 } else {
 
                     u8 *p;
                     Math_ClearVec4(&v1);
-                    CellBox_SetPictures(self->d[self->team][r][j], 0, kind);
+                    CellBox_SetPictures((u8 *)self->d[self->team][r][j], 0, kind);
                     p = HeadToHead_Get(list[r], ids[j]);
                     v10_54F064(self->a[self->team][r][j], 1);
                     Math_CopyVec4_F118(&v1, p[0] > 9 ? &self->x2be0 : &self->x2bd0);
@@ -1030,14 +1026,12 @@ void SeasonLayout_GetPictureSpan(void *, s32, s32, s32);
 s32 SeasonLayout_GetMarkerWidthByPair(s32, void *);
 s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 void SeasonScreen_RegisterDisplayPicture(void *, void *, int);
-void *CellBox_New(void *);
 void *PageScrollList_New(void *, void *, s32);
 void PageScrollList_Init(void *, s32, s32, void *);
 void PageScrollList_SetClipRect(void *, void *);
 void ScrollListBase_SetExtraRows(void *, s32);
 s32 Season_CountLeagueTeams(s32);
 s32 *Season_GetLeagueTeams(s32);
-void CellBox_SetPictures(void *, s32, s32);
 void CellBox_SetWidth(void *, f32);
 void TeamName_ShowTeam(void *, s32);
 void Vec_Scale(void *, void *, f32);
@@ -1127,7 +1121,7 @@ extern "C" void HeadToHeadMenu_BuildResultsGrid(void *arg0) {
     Point54E start, headCentre, rowCentre, otherPos, smallPos, rowOrigin, rowStep, dashPos, window, place;
     Point54E menuPos, markPos, gridStart, columnStep, otherStep, win1, win2, loss1, loss2, rowPlace, rowOffset, cellPlace, cellOffset;
     f32 teamWidth, rowHeight, columnWidth, headHeight, otherWidth;
-    self->menu = (Widget54FA *)SeasonTeamPicker_New(self, Screen_GetLayer(self, 0xC), 0xF);
+    self->menu = (Widget54FA *)SeasonTeamPicker_New(self, (void *)Screen_GetLayer(self, 0xC), 0xF);
     SeasonLayout_GetPicturePosition(&menuPos, (void *)0x6A7, menuPos54E);
     TeamPicker_SetPos(self->menu, &menuPos);
     SeasonTeamPicker_AddToLeague(self->menu, 0, 0x22);
@@ -1163,9 +1157,9 @@ extern "C" void HeadToHeadMenu_BuildResultsGrid(void *arg0) {
     Math_CopyVec4_F118(&self->lossPos[0], &loss1);
     SeasonLayout_GetPictureSpan(&loss2, 0x6A7, cell54E, scorePos54E[3]);
     Math_CopyVec4_F118(&self->lossPos[1], &loss2);
-    self->corner = (Widget54FA *)CellBox_New(Screen_GetLayer(self, 0xB));
+    self->corner = (Widget54FA *)CellBox_New((void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self->corner, 0);
-    CellBox_SetPictures(self->corner, 0, 0);
+    CellBox_SetPictures((u8 *)self->corner, 0, 0);
     CellBox_SetWidth(self->corner, teamWidth);
     Pane_SetPos(self->corner, &start);
     self->pictures[0][0] = (Widget54FA *)Picture_AddFromFile(self->corner, 0x6A7, blockTex54E[0], 0);
@@ -1173,7 +1167,7 @@ extern "C" void HeadToHeadMenu_BuildResultsGrid(void *arg0) {
     for (row = 0; row < 7; row++) {
         self->rowCells[row] = (Widget54FA *)CellBox_New(self->corner);
         Pane_SetRoot(self->rowCells[row], 0);
-        CellBox_SetPictures(self->rowCells[row], 0, 0xE);
+        CellBox_SetPictures((u8 *)self->rowCells[row], 0, 0xE);
         CellBox_SetWidth(self->rowCells[row], teamWidth);
         Vec_Scale(&rowOffset, &rowStep, row);
         Vec_Add(&rowPlace, &rowOrigin, &rowOffset);
@@ -1188,7 +1182,7 @@ extern "C" void HeadToHeadMenu_BuildResultsGrid(void *arg0) {
         s32 *ids;
         self->teamCount[league] = Season_CountLeagueTeams(league);
         ids = Season_GetLeagueTeams(league);
-        self->list[league] = (Widget54FA *)PageScrollList_New(self, Screen_GetLayer(self, 0xB), 1);
+        self->list[league] = (Widget54FA *)PageScrollList_New(self, (void *)Screen_GetLayer(self, 0xB), 1);
         PageScrollList_Init(self->list[league], 3, self->teamCount[league] + 6, &self->otherStep);
         ScrollListBase_SetExtraRows(self->list[league], 3);
         ScrollListBase_AddScrollBarByIds(self->list[league], 0x6A7, cursorPos54E, 1);
@@ -1196,7 +1190,7 @@ extern "C" void HeadToHeadMenu_BuildResultsGrid(void *arg0) {
         for (i = 0; i < self->teamCount[league]; i++) {
             self->headCells[league][i] = (Widget54FA *)CellBox_New(ScrollListBase_GetContentNode(self->list[league]));
             Pane_SetRoot(self->headCells[league][i], 0);
-            CellBox_SetPictures(self->headCells[league][i], 0, 0);
+            CellBox_SetPictures((u8 *)self->headCells[league][i], 0, 0);
             CellBox_SetWidth(self->headCells[league][i], columnWidth);
             Pane_SetPos(self->headCells[league][i], &place);
             Vec_AddSelf(&place, &self->columnStep);
@@ -1210,7 +1204,7 @@ extern "C" void HeadToHeadMenu_BuildResultsGrid(void *arg0) {
         for (i = 0; i < 6; i++) {
             self->otherCells[league][i] = (Widget54FA *)CellBox_New(ScrollListBase_GetContentNode(self->list[league]));
             Pane_SetRoot(self->otherCells[league][i], 0);
-            CellBox_SetPictures(self->otherCells[league][i], 0, 0);
+            CellBox_SetPictures((u8 *)self->otherCells[league][i], 0, 0);
             CellBox_SetWidth(self->otherCells[league][i], otherWidth);
             Pane_SetPos(self->otherCells[league][i], &place);
             Vec_AddSelf(&place, &self->otherStep);
@@ -1249,7 +1243,7 @@ extern "C" void HeadToHeadMenu_BuildResultsGrid(void *arg0) {
                     self->cells[league][i][column] = (Widget54FA *)CellBox_New(self->otherCells[league][column - self->teamCount[league]]);
                 }
                 Pane_SetRoot(self->cells[league][i][column], 0);
-                CellBox_SetPictures(self->cells[league][i][column], 0, color);
+                CellBox_SetPictures((u8 *)self->cells[league][i][column], 0, color);
                 CellBox_SetWidth(self->cells[league][i][column], width);
                 Vec_Scale(&cellOffset, &rowStep, i);
                 Vec_Add(&cellPlace, &rowOrigin, &cellOffset);

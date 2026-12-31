@@ -4,6 +4,7 @@
 #include "game/match/match_queries.h"
 #include "engine/math/mtx.h"
 #include "engine/gfx/camera.h"
+#include "engine/file/file_data.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -1205,21 +1206,22 @@ void *RecordedCamera_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void *FileData_GetAddress(void *, void *);
 extern void Camera_SetFov(void *, f32);
 #pragma use_lmw_stmw on
-void RecordedCamera_Load(u8 *self, void *arg1, void *arg2) {
+void RecordedCamera_Load(u8 *self, s32 arg1_, s32 arg2_) {
+    void *arg1 = (void *)arg1_;
+    void *arg2 = (void *)arg2_;
     u8 *res;
     int i, j;
     *(void **)(self + 0x0) = arg1;
-    res = FileData_GetAddress(arg1, arg2);
-    *(void **)(self + 0x4) = FileData_GetAddress(*(void **)(self + 0x0), *(void **)res);
+    res = FileData_GetAddress((s32)arg1, (s32)arg2);
+    *(void **)(self + 0x4) = FileData_GetAddress((s32)(*(void **)(self + 0x0)), (s32)(*(void **)res));
     *(s32 *)(self + 0x38) = *(s32 *)(res + 4);
     *(s32 *)(self + 0x34) = *(s32 *)(res + 8);
     for (i = 0; i < *(s32 *)(self + 0x38); i++) {
         for (j = 0; j < 7; j++) {
             *(void **)(*(u8 **)(self + 4) + i * 0x28 + j * 4) =
-                FileData_GetAddress(*(void **)(self + 0), *(void **)(*(u8 **)(self + 4) + i * 0x28 + j * 4));
+                FileData_GetAddress((s32)(*(void **)(self + 0)), (s32)(*(void **)(*(u8 **)(self + 4) + i * 0x28 + j * 4)));
         }
     }
 }

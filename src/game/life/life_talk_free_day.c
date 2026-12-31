@@ -13,6 +13,15 @@
 #include "game/life/life_talk_call.h"
 #include "game/life/life_talk_free_day.h"
 #include "game/roster/player_card.h"
+#include "game/edit/form_menu.h"
+#include "game/life/life_choice_list.h"
+#include "game/life/life_menu.h"
+#include "game/life/life_shop_menu.h"
+#include "game/roster/player_table.h"
+#include "game/season/performance_score.h"
+#include "game/season/roster_plan.h"
+#include "game/season/season_dates.h"
+#include "game/season/season_setup_and_calendar.h"
 /* tables of the shared money and number texts (16-bit codes that end in 0xFFFF) */
 typedef struct { u16 code[2]; } Sign_477F8C;
 typedef struct { u16 code[3]; } Unit_477F8C;
@@ -51,28 +60,22 @@ void LifeTalk_TellOpening(void) {
 #pragma dont_inline on
 s32 LifePerson_IsBirthdayToday(s32 unused) {
     u32 *LifePerson_GetBirthDate(void);
-    s32 Season_GetCalendar(void);
-    u32 Season_GetMonth(s32);
-    u32 Season_GetDayOfMonth(s32);
+    s32 Season_GetMonth(void *);
     u32 *p = LifePerson_GetBirthDate();
-    if (Season_GetMonth(Season_GetCalendar()) == ((*p >> 20) & 0xF) &&
-        Season_GetDayOfMonth(Season_GetCalendar()) == ((*p >> 15) & 0x1F)) {
+    if (Season_GetMonth((void *)Season_GetCalendar()) == ((*p >> 20) & 0xF) &&
+        Season_GetDayOfMonth((void *)Season_GetCalendar()) == ((*p >> 15) & 0x1F)) {
         return 1;
     }
     return 0;
 }
 
 #pragma dont_inline reset
-extern void *IdList_Create(void *);
-extern void *IdList_Destroy(void *, int);
 extern s32 Roster_GetTeamSize(s32, s32);
 extern u16 fn_1_107A00(s32, s32, s32);
 extern void *PlayerTable_GetById(u16);
-extern s32 Roster_IsPlayerInMinors(u16);
-extern s32 Roster_IsPlayerInMajors(u16);
+extern s32 Roster_IsPlayerInMajors(void *);
 extern s32 fn_1_873A4(void *);
 extern s32 Random_GetBelow(s32);
-extern u16 *fn_1_87FE8(void *, u32);
 #pragma use_lmw_stmw on
 s32 LifeTalk_PickRandomTeammate(s32 team, u32 exclude, s32 byRecord, s32 filter, s32 checkNumber, u16 *out) {
     u8 list[0xA0];
@@ -95,10 +98,10 @@ s32 LifeTalk_PickRandomTeammate(s32 team, u32 exclude, s32 byRecord, s32 filter,
             }
         }
         if (filter) {
-            if (byRecord && Roster_IsPlayerInMinors(id)) {
+            if (byRecord && Roster_IsPlayerInMinors((void *)id)) {
                 ok = 0;
             }
-            if (!byRecord && Roster_IsPlayerInMajors(id)) {
+            if (!byRecord && Roster_IsPlayerInMajors((void *)id)) {
                 ok = 0;
             }
         }
@@ -110,7 +113,7 @@ s32 LifeTalk_PickRandomTeammate(s32 team, u32 exclude, s32 byRecord, s32 filter,
         IdList_Destroy(list, -1);
         return 0;
     }
-    *out = *fn_1_87FE8(list, Random_GetBelow(fn_1_873A4(list)));
+    *out = *(u16 *)fn_1_87FE8(list, Random_GetBelow(fn_1_873A4(list)));
     IdList_Destroy(list, -1);
     return 1;
 }
@@ -124,18 +127,16 @@ extern s32 fn_1_46AA04(void *);
 extern s32 *fn_1_46AA08(List4784B8 *, u16);
 extern void *LifeContactBook_GetAt(void *, s32);
 extern s32 LifeContact_GetKind(void *);
-extern u8 PlayerTable_GetRecordTeam(u16);
 extern s32 Life_FindClubIndex(u8);
 extern u16 Life_GetPlayerId(void);
 extern u8 LifeContact_GetTrust(void *);
-extern u16 *LifeText_FormatDollars(s32);
 extern void LifeTalk_QueueLine(s32, s32);
 extern void LifeTalk_QueueGirlTalk(s32, s32);
 extern void LifeTalk_QueueNews(s32, s32);
 extern void LifeTalk_SetNumber(s32, u32);
 extern void fn_1_4649B0(s32, u16);
 extern void LifeTalk_SetPlayer(s32, u16);
-extern void LifeTalk_SetText(s32, u16 *);
+extern void LifeTalk_SetText(s32, s32);
 extern void LifeContact_SetDaysSinceTalk(void *, s16);
 extern void LifeTalkCall_SetContact(void *);
 extern s32 Life_GetSpouse(void);
@@ -157,7 +158,7 @@ s32 LifeTalk_PickFriendOnTeam(u16 *player, u8 *kind, s32 team) {
         void *member = LifeContactBook_GetAt(LifeContactBook_Get(), i);
         if (LifeContact_GetKind(member) == 1) {
             u16 id = LifeContact_GetId(member);
-            if (team == Life_FindClubIndex(PlayerTable_GetRecordTeam(id))) {
+            if (team == Life_FindClubIndex(PlayerTable_GetRecordTeam((void *)id))) {
                 s32 value = id;
                 fn_1_46AA00(&list, &value);
             }
@@ -187,7 +188,6 @@ extern u32 fn_1_4A3A3C(void);
 extern void fn_1_4A3A24(u32);
 extern s32 fn_1_4A3D54(void);
 extern u32 fn_1_4A3D68(void);
-extern u32 LifeDayFlags_IsWeddingDay(void *);
 extern s32 Life_GetFiancee(void);
 extern void Life_SetSpouse(s32);
 extern void Life_AddMoney(s32);
@@ -245,7 +245,7 @@ void LifeTalk_TellWedding(void) {
         Life_AddFans(20000);
         return;
     }
-    if (LifeDayFlags_IsWeddingDay(LifeDay_GetFlags()) == 0) {
+    if (LifeDayFlags_IsWeddingDay((u32 *)LifeDay_GetFlags()) == 0) {
         return;
     }
     Life_AddHistoryEventOnce(9, 0);
@@ -273,7 +273,7 @@ void LifeTalk_TellWedding(void) {
             break;
         default:
             LifeTalk_QueueGirlTalk(0x18F, 0);
-            LifeTalk_SetText(0, LifeText_GetName(2, which));
+            LifeTalk_SetText(0, (s32)LifeText_GetName(2, which));
             break;
         }
     } else {
@@ -286,7 +286,7 @@ void LifeTalk_TellWedding(void) {
             break;
         default:
             LifeTalk_QueueGirlTalk(0x18B, 0);
-            LifeTalk_SetText(0, LifeText_GetName(2, which));
+            LifeTalk_SetText(0, (s32)LifeText_GetName(2, which));
             break;
         }
     }
@@ -368,7 +368,7 @@ void LifeTalk_TellWedding(void) {
     }
     cost += talked * 10;
     LifeTalk_SetNumber(0, cost * 100);
-    LifeTalk_SetText(0, LifeText_FormatDollars(cost * 100));
+    LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(cost * 100)));
     Life_AddMoney(-cost);
     fn_1_4A39CC(0);
 }
@@ -391,18 +391,14 @@ extern s32 fn_1_46E358(s32 *);
 extern u8 PackedPlayer_GetMainPosition(void *);
 extern u32 Season_GetToday(void);
 extern s32 Season_GetYearIndex(void);
-extern s32 Schedule_FindTeamGame(u32, s32);
-extern s32 Schedule_HasTeamGame(u32, s32);
+extern s32 Schedule_HasTeamGame(void *, s32);
 extern u8 Life_GetEnergy(void);
 extern s32 Life_IsDebutPlanned(void);
-extern s32 Season_GetCalendar(void);
-extern u32 Season_GetMonthEnd(s32, s32);
 extern void Life_StartDating(s32);
 extern u32 Random_GetRange(s32, s32);
 extern void Life_AddEnergy(s32);
 extern void LifeContact_AddTrust(void *, s32);
-extern s32 Schedule_IsNightGame(s32);
-extern s32 Player_GetAbsence(u16);
+extern s32 Schedule_IsNightGame(void *);
 extern void fn_1_4A3AA8(s32);
 extern void fn_1_4A3AD4(s32);
 extern void Life_SetMatchGuest(s32);
@@ -445,12 +441,12 @@ void LifeTalk_ShowFreeDayCall(void) {
         today = Season_GetToday();
         day = Season_GetYearIndex();
         team = Life_GetPlayerTeam();
-        place = Schedule_FindTeamGame(today, team);
-        home = Schedule_HasTeamGame(today, team);
+        place = (s32)Schedule_FindTeamGame((void *)today, team);
+        home = Schedule_HasTeamGame((void *)today, team);
         mood = Life_GetEnergy();
         if (type == 2 && (id == 12 || id == 14)) {
             LifeTalk_QueueGirlTalk(0xE3, 0);
-            if (Life_IsDebutPlanned() == 0 && day >= 1 && today <= Season_GetMonthEnd(Season_GetCalendar(), 7)) {
+            if (Life_IsDebutPlanned() == 0 && day >= 1 && today <= Season_GetMonthEnd((void *)Season_GetCalendar(), 7)) {
                 LifeTalk_QueueGirlTalk(0xF9, 0);
             } else {
                 LifeTalk_QueueGirlTalk(0xFA, 0);
@@ -471,14 +467,14 @@ void LifeTalk_ShowFreeDayCall(void) {
             LifeTalk_QueueNews(0x62, 0);
             LifeTalkCall_SetContact(caller);
             LifeTalk_SetNumber(0, 500);
-            LifeTalk_SetText(0, LifeText_FormatDollars(500));
+            LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(500)));
             LifeContact_SetDaysSinceTalk(caller, 0);
         }
         if (type == 2 && id == 2) {
             LifeTalk_QueueGirlTalk(0xE3, 0);
             LifeTalk_QueueNews(0x76, 0);
             LifeTalk_SetNumber(0, 500);
-            LifeTalk_SetText(0, LifeText_FormatDollars(500));
+            LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(500)));
             LifeTalkCall_SetContact(caller);
             LifeContact_SetDaysSinceTalk(caller, 0);
         }
@@ -486,7 +482,7 @@ void LifeTalk_ShowFreeDayCall(void) {
             LifeTalk_QueueGirlTalk(0xE3, 0);
             LifeTalk_QueueNews(0x9A, 0);
             LifeTalk_SetNumber(0, 500);
-            LifeTalk_SetText(0, LifeText_FormatDollars(500));
+            LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(500)));
             LifeTalkCall_SetContact(caller);
             LifeContact_SetDaysSinceTalk(caller, 0);
         }
@@ -494,7 +490,7 @@ void LifeTalk_ShowFreeDayCall(void) {
             LifeTalk_QueueGirlTalk(0xE3, 0);
             LifeTalk_QueueNews(0xAB, 0);
             LifeTalk_SetNumber(0, 500);
-            LifeTalk_SetText(0, LifeText_FormatDollars(500));
+            LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(500)));
             LifeTalkCall_SetContact(caller);
             LifeContact_SetDaysSinceTalk(caller, 0);
         }
@@ -506,7 +502,7 @@ void LifeTalk_ShowFreeDayCall(void) {
                 LifeTalk_QueueNews(0xD1, 0);
             }
             LifeTalk_SetNumber(0, 500);
-            LifeTalk_SetText(0, LifeText_FormatDollars(500));
+            LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(500)));
             LifeTalkCall_SetContact(caller);
             LifeContact_SetDaysSinceTalk(caller, 0);
         }
@@ -516,15 +512,15 @@ void LifeTalk_ShowFreeDayCall(void) {
             if (role == 2) {
                 PitchCopy_478E34 name;
                 name.of = pitchText_478E34;
-                LifeTalk_SetText(0, name.of.code);
+                LifeTalk_SetText(0, (s32)name.of.code);
             } else if (role == 3) {
                 ReliefCopy_478E34 name;
                 name.of = reliefText_478E34;
-                LifeTalk_SetText(0, name.of.code);
+                LifeTalk_SetText(0, (s32)name.of.code);
             } else {
                 BatCopy_478E34 name;
                 name.of = batText_478E34;
-                LifeTalk_SetText(0, name.of.code);
+                LifeTalk_SetText(0, (s32)name.of.code);
             }
             LifeTalkCall_SetContact(caller);
             LifeContact_SetDaysSinceTalk(caller, 0);
@@ -532,9 +528,9 @@ void LifeTalk_ShowFreeDayCall(void) {
         if (type == 2 && id == 21) {
             LifeTalk_QueueGirlTalk(0xE3, 0);
             LifeTalk_QueueGirlTalk(0x118, 0);
-            LifeTalk_SetText(0, LifeText_GetName(5, 5));
+            LifeTalk_SetText(0, (s32)LifeText_GetName(5, 5));
             LifeTalk_SetNumber(0, 300);
-            LifeTalk_SetText(1, LifeText_FormatDollars(300));
+            LifeTalk_SetText(1, (s32)((u16 *)LifeText_FormatDollars(300)));
             LifeTalkCall_SetContact(caller);
         }
         if (type == 1) {
@@ -544,7 +540,7 @@ void LifeTalk_ShowFreeDayCall(void) {
                 LifeTalk_SetPlayer(0, LifeSeason_GetOakley());
                 fn_1_4649B0(0, LifeSeason_GetOakley());
                 LifeTalk_SetNumber(0, 300);
-                LifeTalk_SetText(0, LifeText_FormatDollars(300));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(300)));
                 LifeTalkCall_SetContact(caller);
             } else {
                 if (PackedPlayer_GetProYears(player) <= PackedPlayer_GetProYears(PlayerTable_GetById(LifeContact_GetId(caller)))) {
@@ -553,7 +549,7 @@ void LifeTalk_ShowFreeDayCall(void) {
                     LifeTalk_QueueGirlTalk(0xF6, 0);
                 }
                 LifeTalk_SetNumber(0, 300);
-                LifeTalk_SetText(0, LifeText_FormatDollars(300));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(300)));
                 LifeTalk_SetPlayer(0, LifeContact_GetId(caller));
                 fn_1_4649B0(0, LifeContact_GetId(caller));
                 LifeTalkCall_SetContact(caller);
@@ -622,7 +618,7 @@ void LifeTalk_ShowFreeDayCall(void) {
                         LifeTalk_QueueGirlTalk(0x156, 0);
                         LifeTalk_QueueGirlTalk(0x2DF, 0);
                         LifeTalk_QueueGirlTalk(0xDD, 0);
-                        LifeTalk_SetText(0, LifeText_GetName(2, id - 6));
+                        LifeTalk_SetText(0, (s32)LifeText_GetName(2, id - 6));
                         LifeContact_AddTrust(caller, 5);
                     }
                 } else {
@@ -636,8 +632,8 @@ void LifeTalk_ShowFreeDayCall(void) {
                         LifeTalk_QueueGirlTalk(0x153, 0);
                     }
                     LifeTalk_QueueGirlTalk(0x156, 0);
-                    if (LifeGirl_WouldDate(id) != 0 && LifeSeason_GetDayPart() == 0 && home != 0 && Schedule_IsNightGame(place) == 1 &&
-                        Life_IsPlayerInMajors() != 0 && Player_GetAbsence(Life_GetPlayerId()) != 1) {
+                    if (LifeGirl_WouldDate(id) != 0 && LifeSeason_GetDayPart() == 0 && home != 0 && Schedule_IsNightGame((void *)place) == 1 &&
+                        Life_IsPlayerInMajors() != 0 && Player_GetAbsence((void *)Life_GetPlayerId()) != 1) {
                         if (Life_IsPitcher() != 0) {
                             if (Life_HasNextStart() != 0) {
                                 if (Life_GetDaysToStart(1) == 0 && Life_GetSpouse() == 0) {
@@ -661,7 +657,7 @@ void LifeTalk_ShowFreeDayCall(void) {
                     }
                     LifeTalk_QueueGirlTalk(0x2DF, 0);
                     LifeTalk_QueueGirlTalk(0xDD, 0);
-                    LifeTalk_SetText(0, LifeText_GetName(2, id - 6));
+                    LifeTalk_SetText(0, (s32)LifeText_GetName(2, id - 6));
                     LifeContact_AddTrust(caller, 5);
                 }
                 LifeContact_SetDaysSinceTalk(caller, 0);
@@ -711,9 +707,7 @@ void LifeTalk_ShowFreeDayCall(void) {
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-extern s32 LifeChoiceList_GetChoice(s32);
 extern void LifeTalk_SetOutcome(void);
-extern s32 Season_IsTiebreakerTime(s32);
 typedef struct { u8 v[10]; } Costs479AA0;
 typedef struct { s32 v[6]; } Talks479AA0;
 typedef struct { Talks479AA0 of; } __attribute__((aligned(8))) TalksCopy479AA0;
@@ -745,7 +739,7 @@ void fn_1_479AA0(void) {
         } else if (type == 2) {
             id = LifeContact_GetPersonId((void *)obj);
         }
-        idx = LifeChoiceList_GetChoice(1);
+        idx = (s32)LifeChoiceList_GetChoice(1);
         pts = dateCosts_479AA0;
         if (LifeSeason_GetDayPart() == 0) {
             obj = LifeGirl_RateDate(id, idx);
@@ -757,8 +751,8 @@ void fn_1_479AA0(void) {
         PackedPlayer_GetMainPosition(PlayerTable_GetById(Life_GetPlayerId()));
         a = Season_GetToday();
         b = Life_GetPlayerTeam();
-        flag = Schedule_HasTeamGame(a, b);
-        place = Schedule_FindTeamGame(a, b);
+        flag = Schedule_HasTeamGame((void *)a, b);
+        place = (s32)Schedule_FindTeamGame((void *)a, b);
         Life_GetEnergy();
         msgs.of = dateTalks_479AA0;
         switch (id) {
@@ -772,9 +766,9 @@ void fn_1_479AA0(void) {
                 m = v * 100;
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
-                if (LifeSeason_GetDayPart() == 0 && flag != 0 && Season_IsTiebreakerTime(Season_GetCalendar()) == 0 &&
-                    Schedule_IsNightGame(place) == 1 && Life_IsPlayerInMajors() != 0 && Player_GetAbsence(Life_GetPlayerId()) != 1) {
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
+                if (LifeSeason_GetDayPart() == 0 && flag != 0 && Season_IsTiebreakerTime((void *)Season_GetCalendar()) == 0 &&
+                    Schedule_IsNightGame((void *)place) == 1 && Life_IsPlayerInMajors() != 0 && Player_GetAbsence((void *)Life_GetPlayerId()) != 1) {
                     if (Life_IsPitcher() != 0) {
                         if (Life_HasNextStart() != 0) {
                             if (Life_GetDaysToStart(1) == 0 && Life_GetSpouse() == 0) {
@@ -802,7 +796,7 @@ void fn_1_479AA0(void) {
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetNumber(0, m);
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(0x2EE, 1);
             } else if (obj == 2) {
@@ -812,7 +806,7 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(0x2EF, 1);
@@ -823,7 +817,7 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(0x2F0, 1);
@@ -837,11 +831,11 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                if (LifeSeason_GetDayPart() == 0 && flag != 0 && Season_IsTiebreakerTime(Season_GetCalendar()) == 0 &&
-                    Schedule_IsNightGame(place) == 1 && Life_IsPlayerInMajors() != 0 && Player_GetAbsence(Life_GetPlayerId()) != 1) {
+                if (LifeSeason_GetDayPart() == 0 && flag != 0 && Season_IsTiebreakerTime((void *)Season_GetCalendar()) == 0 &&
+                    Schedule_IsNightGame((void *)place) == 1 && Life_IsPlayerInMajors() != 0 && Player_GetAbsence((void *)Life_GetPlayerId()) != 1) {
                     if (Life_IsPitcher() != 0) {
                         if (Life_HasNextStart() != 0) {
                             if (Life_GetDaysToStart(1) == 0 && Life_GetSpouse() == 0) {
@@ -868,7 +862,7 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(0x2F2, 1);
@@ -879,7 +873,7 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(0x2F3, 1);
@@ -890,7 +884,7 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(0x2F4, 1);
@@ -904,11 +898,11 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                if (LifeSeason_GetDayPart() == 0 && flag != 0 && Season_IsTiebreakerTime(Season_GetCalendar()) == 0 &&
-                    Schedule_IsNightGame(place) == 1 && Life_IsPlayerInMajors() != 0 && Player_GetAbsence(Life_GetPlayerId()) != 1) {
+                if (LifeSeason_GetDayPart() == 0 && flag != 0 && Season_IsTiebreakerTime((void *)Season_GetCalendar()) == 0 &&
+                    Schedule_IsNightGame((void *)place) == 1 && Life_IsPlayerInMajors() != 0 && Player_GetAbsence((void *)Life_GetPlayerId()) != 1) {
                     if (Life_IsPitcher() != 0) {
                         if (Life_HasNextStart() != 0) {
                             if (Life_GetDaysToStart(1) == 0 && Life_GetSpouse() == 0) {
@@ -935,7 +929,7 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(0x2F6, 1);
@@ -944,7 +938,7 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
@@ -957,7 +951,7 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(0x2F8, 1);
@@ -971,11 +965,11 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                if (LifeSeason_GetDayPart() == 0 && flag != 0 && Season_IsTiebreakerTime(Season_GetCalendar()) == 0 &&
-                    Schedule_IsNightGame(place) == 1 && Life_IsPlayerInMajors() != 0 && Player_GetAbsence(Life_GetPlayerId()) != 1) {
+                if (LifeSeason_GetDayPart() == 0 && flag != 0 && Season_IsTiebreakerTime((void *)Season_GetCalendar()) == 0 &&
+                    Schedule_IsNightGame((void *)place) == 1 && Life_IsPlayerInMajors() != 0 && Player_GetAbsence((void *)Life_GetPlayerId()) != 1) {
                     if (Life_IsPitcher() != 0) {
                         if (Life_HasNextStart() != 0) {
                             if (Life_GetDaysToStart(1) == 0 && Life_GetSpouse() == 0) {
@@ -1002,7 +996,7 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(0x2FA, 1);
@@ -1013,7 +1007,7 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(0x2FB, 1);
@@ -1024,7 +1018,7 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(0x2FC, 1);
@@ -1038,11 +1032,11 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                if (LifeSeason_GetDayPart() == 0 && flag != 0 && Season_IsTiebreakerTime(Season_GetCalendar()) == 0 &&
-                    Schedule_IsNightGame(place) == 1 && Life_IsPlayerInMajors() != 0 && Player_GetAbsence(Life_GetPlayerId()) != 1) {
+                if (LifeSeason_GetDayPart() == 0 && flag != 0 && Season_IsTiebreakerTime((void *)Season_GetCalendar()) == 0 &&
+                    Schedule_IsNightGame((void *)place) == 1 && Life_IsPlayerInMajors() != 0 && Player_GetAbsence((void *)Life_GetPlayerId()) != 1) {
                     if (Life_IsPitcher() != 0) {
                         if (Life_HasNextStart() != 0) {
                             if (Life_GetDaysToStart(1) == 0 && Life_GetSpouse() == 0) {
@@ -1071,7 +1065,7 @@ void fn_1_479AA0(void) {
                 m = v * 100;
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_QueueGirlTalk(0x2FE, 1);
             } else if (obj == 2) {
                 LifeTalk_QueueGirlTalk(0x36D, 1);
@@ -1080,7 +1074,7 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(0x2FF, 1);
@@ -1091,7 +1085,7 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(0x300, 1);
@@ -1105,11 +1099,11 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                if (LifeSeason_GetDayPart() == 0 && flag != 0 && Season_IsTiebreakerTime(Season_GetCalendar()) == 0 &&
-                    Schedule_IsNightGame(place) == 1 && Life_IsPlayerInMajors() != 0 && Player_GetAbsence(Life_GetPlayerId()) != 1) {
+                if (LifeSeason_GetDayPart() == 0 && flag != 0 && Season_IsTiebreakerTime((void *)Season_GetCalendar()) == 0 &&
+                    Schedule_IsNightGame((void *)place) == 1 && Life_IsPlayerInMajors() != 0 && Player_GetAbsence((void *)Life_GetPlayerId()) != 1) {
                     if (Life_IsPitcher() != 0) {
                         if (Life_HasNextStart() != 0) {
                             if (Life_GetDaysToStart(1) == 0 && Life_GetSpouse() == 0) {
@@ -1214,7 +1208,7 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(0x302, 1);
@@ -1225,7 +1219,7 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(0x303, 1);
@@ -1236,7 +1230,7 @@ void fn_1_479AA0(void) {
                 LifeTalk_QueueStory(0xD8, 1);
                 v = pts.v[idx];
                 m = v * 100;
-                LifeTalk_SetText(0, LifeText_FormatDollars(m));
+                LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(0x305, 1);

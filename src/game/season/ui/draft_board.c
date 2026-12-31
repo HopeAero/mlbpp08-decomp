@@ -18,7 +18,6 @@
 #include "game/season/menu/team_entry_menu.h"
 #include "game/season/message_queue.h"
 #include "game/season/season_setup_and_calendar.h"
-#include "game/season/ui/draft_board.h"
 #include "game/season/ui/season_team_cell.h"
 #include "game/season/ui/season_text_roll_panels.h"
 #include "game/ui/label_and_slides.h"
@@ -28,6 +27,18 @@
 #include "game/life/life_real_player_menu.h"
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/ui/batter_grade_row.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+void DraftBoard_SetPromptPressed(void *, s32);
+void *DraftHelpBox_New(void *);
+void DreamDraftTeam_AddPick(u8 *, u16);
+s32 DreamDraftTeam_CalcPayroll(u8 *);
+u16 DreamDraftTeam_GetPickPlayer(u8 *, u8);
+void *SeasonTextRollAwardsPanel_New(void *);
+#ifdef __cplusplus
+}
+#endif
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -1462,7 +1473,8 @@ s32 lbl_1_data_15D440[2] = { 0x40040980, 0x40041940 };
 #pragma inline_depth(8)
 static inline void *At679AF0(u8 *base, s32 offset) { return *(void **)(base + offset + 0x1EC); }
 /* Writes on the draft board the player taken in a pick, or that the team passed. */
-extern "C" void DraftBoard_ShowPick(u8 *arg0, s32 idx, s32 arg2) {
+extern "C" void DraftBoard_ShowPick(u8 *arg0, s32 idx, void *arg2_) {
+    s32 arg2 = (s32)arg2_;
     char buf[0x10] __attribute__((aligned(16)));
     u8 *p;
     s32 off;

@@ -17,6 +17,7 @@
 #include "game/season/player_search.h"
 #include "game/season/roster_and_period_stats.h"
 #include "game/ui/label_and_slides.h"
+#include "game/season/season_setup_and_calendar.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -85,7 +86,6 @@ class VObj5D1604 { public:
     virtual void vf18(); virtual void vf1C(s32, s32);
 };
 #pragma cplusplus reset
-extern void BracketPiece_SetLit(void *, void *);
 extern s32 FreeAgentMap_GetCount(void *);
 extern void FreeAgentMap_Clear(void *);
 extern void FreeAgentMap_Insert(void *, void *, void *, void *);
@@ -126,7 +126,7 @@ void FreeAgentTree_Init(void *);
 void FreeAgentMap_Clear(void *);
 s32 FreeAgentTree_Destroy(s32, int);
 
-extern s32 Player_GetTeam(s32);
+extern void *Player_GetTeam(void *);
 #pragma cplusplus on
 class Obj5D3D7C;
 typedef void (Obj5D3D7C::*Obj5D3D7CFn)();
@@ -140,8 +140,7 @@ public:
 #pragma cplusplus reset
 
 
-extern s32 Season_CountTeams();
-extern void RosterPlan_LoadTeam(void *, s32, s32);
+extern void RosterPlan_LoadTeam(void *, void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -149,7 +148,7 @@ extern void RosterPlan_LoadTeam(void *, s32, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern u16 Contract_GetNextSalary(void *);
+extern u16 Contract_GetNextSalary(u16);
 
 int Contract_GetSeasonsTo3Years(void *arg0);
 
@@ -624,13 +623,12 @@ void RosterRowIter_Copy(void *arg0, void *arg1) {
     *(D7CF0_Pair *)arg0 = *(D7CF0_Pair *)arg1;
 }
 
-extern void *RosterRowList_Get(void *, void *);
 void *RosterRowIter_Get();
 void *RosterRowIter_Get(void *arg0) {
     register void *base = arg0;
     register void *field = *(void **)((u8 *)arg0 + 4);
     register void *value = *(void **)base;
-    return RosterRowList_Get(field, value);
+    return RosterRowList_Get(field, (u32)value);
 }
 
 #pragma scheduling reset
@@ -695,7 +693,7 @@ void *FreeAgentMarket_GetPlayerOffers(u8 *self, u32 id) {
         a[i] = (u8)((s32 (*)())Roster_CountFielders)(i);
         b[i] = (u8)((s32 (*)())Roster_CountPitchers)(i);
     }
-    me = Player_GetTeam(id);
+    me = (s32)Player_GetTeam((void *)id);
     flag = 0;
     if (PlayerTable_IsPitcher((void *)id)) {
         if (b[me] <= 1) flag = 1;
@@ -742,9 +740,8 @@ extern void FreeAgentMarket_PlanTeamOffers(void *);
 #pragma use_lmw_stmw on
 void FreeAgentMarket_MakeOffers(u8 *arg0) {
     extern void FreeAgentMarket_AddNewFreeAgents(u8 *);
-    extern s32 **Season_GetTeamList();
     extern int PlayerSearch_SetCandidates();
-    extern void RosterPlan_LoadTeam(void *, s32, s32);
+    extern void RosterPlan_LoadTeam(void *, void *, s32);
     u8 a[16];
     u8 b[16];
     int it;
@@ -770,12 +767,12 @@ void FreeAgentMarket_MakeOffers(u8 *arg0) {
             }
         }
     }
-    teams = Season_GetTeamList();
+    teams = (s32 * *)Season_GetTeamList();
     mgr = RosterPlan_GetShared();
     for (i = 0; i < 0x20; i++) {
         s32 team = (s32)teams[i];
         if (team != 0x2c && wantsTeam5CACD0(team) != 0) {
-            RosterPlan_LoadTeam(mgr, team, 0);
+            RosterPlan_LoadTeam(mgr, (void *)team, 0);
             PlayerSearch_SetCandidates(arg0 + 0x5D44, a, 0, 1);
             PlayerSearch_SetCandidates(arg0 + 0x7820, b, 0, 1);
             FreeAgentMarket_PlanTeamOffers(arg0);
@@ -805,7 +802,6 @@ s32 Contract_WillBeFreeAgent(void *arg0, s32 arg1) {
 #pragma dont_inline reset
 
 void *NumberMap_Assign(u8 *, void *);
-extern int Contract_GetYears(void *);
 extern s32 FreeAgentMarket_PickFielder(u8 *, void *);
 extern void FreeAgentMarket_PickPitcher(void *, void *);
 s32 FreeAgentMarket_HasYearRoom(void *arg0, s32 arg1) {
@@ -839,7 +835,6 @@ s32 Contract_PickYears(void *arg0, void *arg1) {
    how many players reach free agency within y years (plus the free-agent
    pool, team 0x20, for y > 0) and keeps only the new ones per year:
    these are the per-length quotas that FreeAgentMarket_HasYearRoom compares with 500. */
-extern s32 **Season_GetTeamList();
 extern s32 Roster_GetTeamSize(s32, s32);
 void *FreeAgentNeeds_Copy(void *, void *);
 #pragma dont_inline on
@@ -869,7 +864,7 @@ void Contract_CountFutureFreeAgents(u8 *arg0) {
     ((s32 *)(arg0 + 0x92FC))[3] = 0;
     ((s32 *)(arg0 + 0x92FC))[4] = 0;
     ((s32 *)(arg0 + 0x92FC))[5] = 0;
-    teams = Season_GetTeamList();
+    teams = (s32 * *)Season_GetTeamList();
     *(s32 *)(arg0 + 0x9314) = lbl_1_bss_2096C - (Season_GetYearIndex() + 1);
     if (*(s32 *)(arg0 + 0x9314) > 5) {
         *(s32 *)(arg0 + 0x9314) = 5;
@@ -925,12 +920,11 @@ s32 Contract_WillBeFreeAgent(void *arg0, s32 arg1);
    requested salary and a CPU contract length (Contract_PickYears). */
 #pragma use_lmw_stmw on
 void FreeAgentMarket_AddNewFreeAgents(u8 *arg0) {
-    extern s32 **Season_GetTeamList();
     extern void *Roster_GetSlot(void *, s32);
     extern void RosterRow_CreateWithValues(void *, s32, s32, s32, s32, s32, s32);
     extern s32 Roster_GetTeamSize(s32, s32);
     s32 n = Season_CountTeams();
-    s32 **p = Season_GetTeamList();
+    s32 **p = (s32 * *)Season_GetTeamList();
     s32 i;
     for (i = 0; i < n; i++) {
         s32 *team = p[i];
@@ -941,8 +935,8 @@ void FreeAgentMarket_AddNewFreeAgents(u8 *arg0) {
             if (Contract_WillBeFreeAgent((void *)id, 0) != 0) {
                 u8 row[0x4C];
                 s32 end;
-                Player_GetTeam(id);
-                RosterRow_CreateWithValues(row, Contract_GetNextSalary((void *)id), Contract_PickYears(arg0, (void *)id), id, (s32)team, 0x2c,
+                Player_GetTeam((void *)id);
+                RosterRow_CreateWithValues(row, Contract_GetNextSalary((u16)((void *)id)), Contract_PickYears(arg0, (void *)id), id, (s32)team, 0x2c,
                             (s32)Roster_GetSlot(team, j));
                 FreeAgentMap_Insert(&end, arg0 + 0x5D24, &id, row);
             }
@@ -961,7 +955,7 @@ void FreeAgentMap_End(int *, void *);
 void FreeAgentMap_Find(int *arg0, void *arg1, void *arg2);
 int FreeAgentMapIter_AreDifferent(void *, void *);
 int FreeAgentMapIter_GetNode(int *);
-s32 Player_GetTeam(s32);
+void *Player_GetTeam(void *);
 s32 RosterIdList_Add(void *, u16 *);
 u16 *RosterIdList_GetAt(void *, s32);
 int *FreeAgentMapIter_Next(int *);
@@ -992,7 +986,7 @@ extern "C" void FreeAgentMarket_PlanTeamOffers(void *self_) {
     team = (s32)RosterPlan_GetTeam();
     for (FreeAgentMap_Begin(&it, self->players); FreeAgentMap_End(&end, self->players), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
         id = *(u16 *)(FreeAgentMapIter_GetNode(&it) + 0x10);
-        if (team == Player_GetTeam(id) && *(s32 *)(FreeAgentMapIter_GetNode(&it) + 0x18) == 44) {
+        if (team == (s32)Player_GetTeam((void *)id) && *(s32 *)(FreeAgentMapIter_GetNode(&it) + 0x18) == 44) {
             RosterIdList_Add(self->sides[team].list, &id);
         }
     }

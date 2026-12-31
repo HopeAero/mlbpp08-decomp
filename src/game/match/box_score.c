@@ -16,6 +16,7 @@
 #include "game/success/success_game_over.h"
 #include "game/ui/number_text.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/screen.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -65,7 +66,6 @@ void *ResultNumber_Create(void *);
 
 void fn_1_14348(void *);
 s32 Screen_GetLayer(void *, s32);
-void Screen_AttachNode(void *, s32);
 extern void MenuScreen_Refresh(void *);
 #pragma cplusplus on
 class Obj1B0E9C {
@@ -187,9 +187,9 @@ extern "C" void BoxScore_Build(Obj1B03AC *arg0) {
 void BoxScore_PlaceTable(void *arg0) {
     fn_1_14348(arg0);
     if (M2C_FIELD(arg0, u8 *, 0x2B3C) != 0) {
-        Screen_AttachNode((char *)arg0 + 0x2B40, Screen_GetLayer(arg0, 9));
+        Screen_AttachNode((char *)arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 9));
     } else {
-        Screen_AttachNode((char *)arg0 + 0x2B40, Screen_GetLayer(arg0, 11));
+        Screen_AttachNode((char *)arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 11));
     }
 }
 
@@ -255,9 +255,9 @@ void fn_1_17308(void *);
 void BoxScore_PlaceTableForExit(void *arg0) {
     fn_1_17308(arg0);
     if (M2C_FIELD(arg0, u8 *, 0x2B3C) != 0) {
-        Screen_AttachNode((char *)arg0 + 0x2B40, Screen_GetLayer(arg0, 9));
+        Screen_AttachNode((char *)arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 9));
     } else {
-        Screen_AttachNode((char *)arg0 + 0x2B40, Screen_GetLayer(arg0, 11));
+        Screen_AttachNode((char *)arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 11));
     }
 }
 
@@ -279,14 +279,14 @@ void BoxScore_BuildColumns(void *arg0) {
     char *p;
     char *q;
     s32 i;
-    Screen_AttachNode(o->m2B40, Screen_GetLayer(arg0, 0xB));
+    Screen_AttachNode(o->m2B40, (void *)Screen_GetLayer(arg0, 0xB));
     Pane_SetRoot(o->m2B40, 0);
     p = o->m3240;
     q = o->m2D00;
     for (i = 0; i < 6; i++, p += 0xE0, q += 0xE0) {
-        Screen_AttachNode(p, (s32)o->m2B40);
+        Screen_AttachNode(p, (void *)o->m2B40);
         Pane_SetRoot(p, 0);
-        Screen_AttachNode(q, (s32)p);
+        Screen_AttachNode(q, (void *)p);
         Pane_SetRoot(q, 0);
         TableSlide_SetPart(o->m2C30, (s32)q, i);
     }
@@ -304,8 +304,8 @@ void *MatchResult_Open(void *arg0) {
 
 extern u8 lbl_1_data_40AE8[256];
 extern void *ListCursor_Create(void *);
-extern u8 *Match_GetHomeTeam(void);
-extern u8 *Match_GetAwayTeam(void);
+extern void *Match_GetHomeTeam(void);
+extern void *Match_GetAwayTeam(void);
 extern void Match_SetMenuSide(s32);
 /* Sets up the final score screen: cursor, the two sides and their teams. */
 void *MatchResult_Create(void *arg0) {
@@ -324,8 +324,8 @@ void *MatchResult_Create(void *arg0) {
     ResultNumber_Create(end);
     *(s32 *)((u8 *)arg0 + 0x2B40) = 0;
     *(s32 *)((u8 *)arg0 + 0x2B44) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2CA8) = *Match_GetHomeTeam();
-    *(s32 *)((u8 *)arg0 + 0x2F98) = *Match_GetAwayTeam();
+    *(s32 *)((u8 *)arg0 + 0x2CA8) = *(u8 *)Match_GetHomeTeam();
+    *(s32 *)((u8 *)arg0 + 0x2F98) = *(u8 *)Match_GetAwayTeam();
     Match_SetMenuSide(0);
     return arg0;
 }

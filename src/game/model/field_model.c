@@ -1,6 +1,7 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/model/model.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -901,11 +902,8 @@ extern s32 DressedFieldModel_GetMotionLength(u8 *arg0);
 extern s32 DressedFieldModel_AdvanceMotion(u8 *arg0, int arg1, f32 arg2);
 
 #pragma cplusplus on
-extern "C" int Model_Init(void *);
 extern "C" void Model_SetLoadsOwnFiles(void *, s32);
-extern "C" void Model_SetDetail(void *, s32);
 extern "C" void Model_SetShadowMode(void *, s32);
-extern "C" void Model_DressPlayer(void *);
 
 /* Readies a character of the scenes with a round shadow and dresses him as a player. */
 extern "C" int DressedFieldModel_Init(void *arg0, int arg1, int arg2) {
@@ -914,14 +912,14 @@ extern "C" int DressedFieldModel_Init(void *arg0, int arg1, int arg2) {
     Model_SetDetail(arg0, arg2);
     Model_SetShadowMode(arg0, 1);
     ((V32029C *)arg0)->v44(0.0f);
-    Model_DressPlayer(arg0);
+    Model_DressPlayer((u8 *)arg0);
     return 1;
 }
 
 /* Dresses again a player of the field after a change of role. */
 extern "C" void FieldModel_Refresh(void *arg0) {
     ((V3303DC *)arg0)->v64();
-    Model_DressPlayer(arg0);
+    Model_DressPlayer((u8 *)arg0);
     Model_SetShadowMode(arg0, 1);
 }
 #pragma cplusplus reset
@@ -939,7 +937,6 @@ static inline void Digits319D1C(s32 *digits, u8 *p) {
 }
 /* Gives a figure of the field its player: role, look, hand, gear and number. */
 void FieldModel_SetPlayer(void *o, s32 n, s32 a, u8 *p) {
-    void Model_SetRoleAndGear(void *, s32);
     ((void (*)(void *, s32))Model_SetRoleAndGear)(o, n);
     if (n == 9) {
         Look_DressCameraman(o);

@@ -17,6 +17,9 @@
 #include "engine/2d/palette_anim.h"
 #include "game/match/game_root.h"
 #include "game/success/success_faces.h"
+#include "engine/system/task.h"
+#include "game/match/hud/wind_panel.h"
+#include "game/screen.h"
 extern void SuccessCharMake_ListFormGroups(u8 *arg0);
 extern void *SuccessPage_CreateButton(void *, void *, void *, void *, void *);
 extern void SuccessCharMake_OpenPage(void *);
@@ -28,7 +31,6 @@ struct VObj1C068C {
 };
 #pragma cplusplus reset
 extern u8 lbl_1_bss_BA58[];
-extern void Task_Kill(s32);
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -37,7 +39,7 @@ extern s32 gSuccessPhase;
 extern s32 gSuccessCharMake[2];
 extern void *lbl_1_data_458D0[];
 extern void *SuccessCharMake_Create(void *, void *);
-extern u32 ShopItem_GetPitchingForm(void *);
+extern u32 ShopItem_GetPitchingForm(s32);
 extern u32 ShopItem_GetBattingForm(void *);
 extern void Player_SetPitchingForm(void *, s32);
 extern void Player_SetBattingForm(void *, s32);
@@ -56,8 +58,6 @@ struct MenuStateObj {
 };
 #pragma cplusplus reset
 
-extern void SuccessPage_Create(void *, void *, void *);
-extern void *Task_Start(void *, void *, s32);
 extern s32 gSuccessGameOver[2];
 extern s32 lbl_1_data_45658[];
 extern void *lbl_1_data_456C8[];
@@ -65,7 +65,6 @@ extern void *lbl_1_data_456C8[];
 void SuccessGameOver_SetStep(void *arg0, s32 arg1);
 void SuccessGameOver_SetPicture(void *arg0, s32 arg1);
 
-void Screen_AttachNode(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsUpPressed(s32);
@@ -369,7 +368,6 @@ s32 SuccessGameOver_Update(void *arg0) {
 extern "C" s32 Fade_StartTo(f32);
 extern "C" void Fade_SetFrames(s32);
 extern "C" s32 Fade_StartCover(void);
-extern "C" void Button_SetPicture(void *, s32, void *);
 extern u32 lbl_1_data_45698[];
 #pragma cplusplus reset
 
@@ -398,7 +396,7 @@ extern "C" int SuccessGameOver_PlayPictures(void *arg0) {
         break;
     case 1:
         if (p->timer == 0) {
-            Button_SetPicture(p->x60, ((s32 *)((u8 *)lbl_1_data_45658))[0], (void *)0x400B8D48);
+            Button_SetPicture(p->x60, (void *)(((s32 *)((u8 *)lbl_1_data_45658))[0]), (void *)0x400B8D48);
             Picture_Load(p->x64, ((s32 *)((u8 *)lbl_1_data_45658))[1], ((s32 (*)[6])((u8 *)lbl_1_data_45698))[p->no][Player_GetSkinColor(lbl_1_bss_BA58) % 6]);
             p->timer++;
         } else if (++p->timer > 60) {
@@ -486,14 +484,14 @@ extern "C" void SuccessGameOver_Build(void *arg0) {
         o = ((void *(*)(void *))Pane_Create)(o);
     }
     p->x44 = o;
-    Screen_AttachNode(p->x44, SuccessPage_GetLayer(p));
+    Screen_AttachNode(p->x44, (void *)SuccessPage_GetLayer(p));
     Pane_SetRoot(p->x44, 1);
     o2 = (void *)Memory_New(0xE0);
     if (o2 != 0) {
         o2 = ((void *(*)(void *))Pane_Create)(o2);
     }
     p->x48 = o2;
-    Screen_AttachNode(p->x48, SuccessPage_GetLayer(p));
+    Screen_AttachNode(p->x48, (void *)SuccessPage_GetLayer(p));
     Pane_SetRoot(p->x48, 1);
     p->x4C = (void *)SurfBuilder_Create(0x40);
     ((s32 (*)(s32, s32, s32, s32, s32))SuccessPage_AddPicture)((s32)(p), (s32)(((s32 *)((u8 *)lbl_1_data_45658))[0]), (s32)(p->x4C), (s32)(0x40000114), (s32)(0));
@@ -710,7 +708,7 @@ void *SuccessCharMake_Destroy(void *arg0, int arg1) {
         *(void **)arg0 = &(*(void * *)lbl_1_data_458D0);
         gSuccessCharMake[0] = 0;
         if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
-            Task_Kill(M2C_FIELD(arg0, s32 *, 0x60));
+            Task_Kill((void *)M2C_FIELD(arg0, s32 *, 0x60));
             M2C_FIELD(arg0, s32 *, 0x60) = 0;
         }
         ((struct Flags1BC *)&lbl_1_bss_BA58[0x138])->b1 = 0;
@@ -1028,7 +1026,7 @@ void SuccessCharMake_TryPitchingForm(s8 *arg0, s32 arg1) {
     s32 k = a + 4;
     s32 b = (arg0 + k)[0x180];
     s32 c = (arg0 + b)[0x1C4];
-    s32 v = ShopItem_GetPitchingForm((void *)(c + *(u16 *)((u8 *)lbl_1_data_45728 + SuccessCharMake_GetFormGroup((s32)arg0, k) * 6)));
+    s32 v = ShopItem_GetPitchingForm((s32)((c + *(u16 *)((u8 *)lbl_1_data_45728 + SuccessCharMake_GetFormGroup((s32)arg0, k) * 6))));
     if (v >= 0x7F) {
         v = 0;
     } else if (v < 0) {

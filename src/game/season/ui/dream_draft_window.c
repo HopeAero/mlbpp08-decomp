@@ -11,6 +11,7 @@
 #include "game/season/ui/season_team_cell.h"
 #include "game/season/ui/team_player_info_list.h"
 #include "game/ui/panel.h"
+#include "engine/math/vec.h"
 #pragma cplusplus on
 class Vt570318 {
 public:
@@ -413,7 +414,6 @@ struct Vec570F48 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct B570F48 { u8 a, b, c; };
 struct S570F48 : public V570F48 { u8 pad[0x148]; s32 x14c; u8 pad150[0x30]; void *x180; void *x184; V570F48 *x188; V570F48 *x18c; };
 extern "C" s32 WindowBox_Init(void *);
-extern "C" void Vec_Divide(void *, void *, f32);
 extern "C" void Vec_Add(void *, void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
@@ -429,7 +429,7 @@ extern "C" s32 DreamDraftWindow_Build(S570F48 *self) {
     Vec570F48 vA0;
     Vec570F48 v90;
     Vec570F48 v80;
-    Vec_Divide(&v80, &vB0, 2.0f);
+    Vec_Divide((f32 *)&v80, &vB0, 2.0f);
     SeasonLayout_GetPicturePosition(&v90, (void *)0xD4B, lbl_1_data_149F58);
     Vec_Add(&vA0, &v90, &v80);
     Pane_SetPosXY(self, vA0.x, vA0.y);
@@ -456,7 +456,7 @@ extern "C" s32 DreamDraftWindow_Build(S570F48 *self) {
     Vec570F48 v70;
     Vec570F48 v60;
     Vec570F48 v50;
-    Vec_Divide(&v50, &vB0, 2.0f);
+    Vec_Divide((f32 *)&v50, &vB0, 2.0f);
     SeasonLayout_GetPicturePosition(&v60, (void *)0xD4B, lbl_1_data_149F64);
     Vec_Subtract(&v70, &v60, &v50);
     c[0].x = v70.x;
@@ -472,7 +472,7 @@ extern "C" s32 DreamDraftWindow_Build(S570F48 *self) {
     Vec570F48 v40;
     Vec570F48 v30;
     Vec570F48 v20;
-    Vec_Divide(&v20, &vB0, 2.0f);
+    Vec_Divide((f32 *)&v20, &vB0, 2.0f);
     SeasonLayout_GetPicturePosition(&v30, (void *)0xD4B, lbl_1_data_149F60);
     Vec_Subtract(&v40, &v30, &v20);
     Pane_SetPos(self->x184, &v40);

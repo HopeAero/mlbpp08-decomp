@@ -22,6 +22,7 @@
 #include "game/match/match_load.h"
 #include "game/match/menu/match_sub_menu.h"
 #include "game/save/save_jobs.h"
+#include "game/ui/blinker.h"
 /* Texts loaded before the page opens, 0 ends the list. */
 const u32 pageTexts_44EA0[2] = { 0x946, 0 };
 /* Pictures of the two plates, 0 ends each list. */
@@ -201,8 +202,6 @@ public:
 
 typedef struct { s32 v[11]; } A6E2FF0;
 void *SoundMenu_Create(void *self_, s32 flag_) {
-    void *Blinker_Destroy(void *, s32);
-    extern void *Blinker_Create(void *);
     u8 *self = (u8 *)self_;
     u8 flag = flag_;
     MenuScreen_Create(self);
@@ -261,7 +260,6 @@ void *SoundMenu_Create(void *self_, s32 flag_) {
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *arr, void *dtor, s32 size, s32 count);
-extern "C" void *Blinker_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 extern "C" void *SoundMenu_Destroy(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
@@ -669,13 +667,12 @@ struct S6E4AFC {
     U6E4AFC x5954[5];
 };
 extern "C" {
-void Blinker_Update(void *);
 }
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma fp_contract off
 extern "C" {
-void *Screen_GetLayer(void *, s32);
+s32 Screen_GetLayer(void *, s32);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 void Blinker_Add(void *, void *, s32, s32);
 void CursorFrame_SetSizeKind(void *, s32);
@@ -692,7 +689,7 @@ extern "C" void SoundMenu_BuildParts(void *arg0) {
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
-    Screen_AttachNode(&self->title, Screen_GetLayer(self, 7));
+    Screen_AttachNode(&self->title, (void *)Screen_GetLayer(self, 7));
     Pane_SetRoot(&self->title, 0);
     Picture_Load(&self->title, 0x946, 0x40002604);
     self->color = FileData_LoadPalette(0x946, 0x40042C60);
@@ -703,7 +700,7 @@ extern "C" void SoundMenu_BuildParts(void *arg0) {
     self->cursorY = t->y;
     t = (Place6E4194 *)Layout_GetPlace(0x946, 0x4000016C);
     self->rowHeight = t->y - self->cursorY;
-    Screen_AttachNode(&self->plate, Screen_GetLayer(self, 4));
+    Screen_AttachNode(&self->plate, (void *)Screen_GetLayer(self, 4));
     Pane_SetRoot(&self->plate, 0);
     Pane_SetY(&self->plate, -self->rowHeight);
     self->titlePicture = SurfBuilder_Create(0x40);
@@ -793,14 +790,14 @@ extern "C" void SoundMenu_BuildParts(void *arg0) {
     self->cursorY = t->y;
     t = (Place6E4194 *)Layout_GetPlace(0x946, 0x4000016C);
     self->rowHeight = t->y - self->cursorY;
-    self->cursor = (Label6E3620 *)CursorFrame_New(Screen_GetLayer(self, 11), 6);
+    self->cursor = (Label6E3620 *)CursorFrame_New((void *)Screen_GetLayer(self, 11), 6);
     CursorFrame_SetSizeKind(self->cursor, 6);
     CursorFrame_FitPictureFromFile(self->cursor, 0x946, 0x40002604, 1);
     self->cursor->show(0);
     {
         s32 side[2] = { 2, 3 };
         for (i = 0; i < 12; i++) {
-            self->arrow[i] = Screen_CreateButtonIcon(Screen_GetLayer(self, 11), side[i % 2]);
+            self->arrow[i] = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 11), side[i % 2]);
             Pane_SetRoot(self->arrow[i], 0);
             t = (Place6E4194 *)Layout_GetPlace(0x946, arrowPlaces[i]);
             Pane_SetPosXY(self->arrow[i], t->x, t->y);
@@ -836,7 +833,7 @@ void SoundMenu_RefreshRows(void * self_, s32 arg1) {
         if (v == 0) {
             s->x5410[i].f10(0);
         } else if (arg1 == i + 1) {
-            Blinker_Update(&s->x5954[i]);
+            Blinker_Update((s32)&s->x5954[i]);
         } else {
             s->x5410[i].f10(1);
         }

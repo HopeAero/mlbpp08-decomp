@@ -112,7 +112,7 @@ extern void *lbl_1_bss_13434;
 extern void *lbl_1_bss_1343C;
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Show(void *, s32, void *);
+extern s32 PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
     u8 pad0[0x38];
@@ -1187,7 +1187,7 @@ struct Settings50518C {
     s16 markTop;
 };
 extern "C" {
-void Traits_Assign(void *, void *);
+s32 Traits_Assign(s32, void *);
 int Traits_Destroy(int, int);
 void CursorFrame_SetSize(void *, f32, f32);
 void *Text_GetAbilityHelp(s32, s32);
@@ -1199,7 +1199,7 @@ extern const u16 lbl_1_rodata_14CF4;
 static inline void assign50518C(String50518C *to, void *from) {
     String50518C copy;
     Traits_CopyFromPlayer(&copy, from);
-    Traits_Assign(to, &copy);
+    Traits_Assign((s32)to, &copy);
     Traits_Destroy((int)&copy, -1);
 }
 #pragma opt_common_subs off
@@ -1380,7 +1380,7 @@ s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPress
 static inline void assign505804(V505804 *to, void *from) {
     V505804 copy;
     Traits_CopyFromPlayer(&copy, from);
-    Traits_Assign(to, &copy);
+    Traits_Assign((s32)to, &copy);
     Traits_Destroy((int)&copy, -1);
 }
 /* One frame of the special ability editor: moves through the five pages, turns abilities on and off and opens the

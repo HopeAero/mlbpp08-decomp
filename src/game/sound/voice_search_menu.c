@@ -28,6 +28,8 @@
 #include "game/ui/stretch_frame.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/logo_text_menu.h"
+#include "game/edit/looks_editor.h"
 extern u16 VoiceSearchMenu_GetKeyAt(void *, int, int);
 
 extern void *MenuScreen_Destroy(void *, s32);
@@ -36,11 +38,8 @@ extern void *VoiceSearchMenu_GetCursorIndex(u8 *);
 extern u32 VoiceSearchMenu_GetCursorKey(u8 *);
 extern void MessageWindow_SetText(void *, void *, s32);
 typedef struct { s32 a[2]; } Pair2710D4;
-extern void *Screen_GetLayer(void *, s32);
 extern void *Picture_ResolveData(s32, u32);
 extern void YesNoWindow_SetPicture(void *, void *, s32, s32);
-extern void fn_1_17308(void *);
-extern void Screen_SetState(void *, s32);
 extern u8 *gAtBat;
 extern u8 *gMatch;
 
@@ -261,7 +260,7 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 extern void MenuScreen_Build(void *);
 extern void *fn_1_CC724(void *);
 extern void Screen_AddHelpItem(void *, s32);
-extern void Screen_AddHelpButtonPicture(void *, s32, s32);
+extern void Screen_AddHelpButtonPicture(void *, s32, void *);
 extern void Screen_AddHelpLabel(void *, s32, s32, s32);
 extern void Screen_Update(void *);
 extern void VoiceSearchMenu_BuildParts(void *);
@@ -304,16 +303,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 extern void *VoicePreview_Destroy(void *arg0, s32 arg1);
 extern void *VoiceSearchMenu_Destroy(void *arg0, s32 arg1);
 extern void VoiceSearchMenu_Init(void);
@@ -506,7 +495,6 @@ void VoiceSearchMenu_Build(void *arg0) {
 }
 
 void VoiceSearchMenu_RefreshStep(void *);
-void MenuScreen_Refresh(void *);
 void VoiceSearchMenu_Refresh(void *arg0) {
     MenuScreen_Refresh(arg0);
     VoiceSearchMenu_RefreshStep(arg0);
@@ -1084,7 +1072,7 @@ extern "C" {
 extern const u32 lbl_1_rodata_14CE8;   /* the usual style of a text */
 void Panel_SetPalette(void *, s32);
 void Screen_AddTitle(void *, s32, s32);
-void *TextField_New(void *, s32, s32);
+void *TextField_New(s32, s32, s32);
 void TextField_ShowCursor(void *, s32);
 void *StretchFrame_New(void *, s32);
 void VoiceSearchMenu_BuildKeys(Screen_27064C *);
@@ -1112,7 +1100,7 @@ extern "C" void VoiceSearchMenu_BuildParts(void *screen) {
     Pos_27064C at;
     Math_ClearVec4(&at);
     Layout_LoadPoint(&at, 0xBD1, 0x40005AD0);
-    self->namePanel = NEW_PANEL_27064C(Screen_GetLayer(self, 0xC), 0);
+    self->namePanel = NEW_PANEL_27064C((void *)Screen_GetLayer(self, 0xC), 0);
     Pane_SetRoot(self->namePanel, 0);
     self->namePanel->setSize(484.0f, 82.0f);
     Pane_SetPosXY(self->namePanel, at.x, at.y);
@@ -1129,10 +1117,10 @@ extern "C" void VoiceSearchMenu_BuildParts(void *screen) {
     } else if (kind == 2) {
         SurfBuilder_AddFromFile(self->image, 0xBD1, s_kindB_27064C);
     }
-    Screen_AttachNode(&self->imageNode, Screen_GetLayer(self, 0xC));
+    Screen_AttachNode(&self->imageNode, (void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(&self->imageNode, 0);
     Picture_SetData(&self->imageNode, SurfBuilder_Build(self->image, 1));
-    Screen_AttachNode(&self->letters, Screen_GetLayer(self, 0xB));
+    Screen_AttachNode(&self->letters, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(&self->letters, 0);
     Layout_LoadPoint(&at, 0xBD1, 0x40005B20);
     self->lettersPanel = NEW_PANEL_27064C(&self->letters, 0);
@@ -1146,11 +1134,11 @@ extern "C" void VoiceSearchMenu_BuildParts(void *screen) {
     Pane_SetPosXY(self->keysPanel, at.x, at.y);
     Screen_AddTitle(self, 0xBD1, 0x40006DF0);
     Layout_LoadPoint(&at, 0xBD1, 0x40005B04);
-    self->title = NEW_TEXT_27064C(Screen_GetLayer(self, 0xC), 0x20, lbl_1_rodata_14CE8);
+    self->title = NEW_TEXT_27064C((void *)Screen_GetLayer(self, 0xC), 0x20, lbl_1_rodata_14CE8);
     Pane_SetRoot(self->title, 0);
     Pane_SetPosXY(self->title, at.x, at.y);
     Layout_LoadPoint(&at, 0xBD1, 0x40005B0C);
-    self->field = TextField_New(Screen_GetLayer(self, 0xC), 0x14, 2);
+    self->field = TextField_New((s32)Screen_GetLayer(self, 0xC), 0x14, 2);
     Pane_SetRoot(self->field, 0);
     Pane_SetPosXY(self->field, at.x, at.y);
     TextField_ShowCursor(self->field, 0);
@@ -1158,10 +1146,10 @@ extern "C" void VoiceSearchMenu_BuildParts(void *screen) {
     VoiceSearchMenu_BuildKeys(self);
     VoiceSearchMenu_BuildList(self);
     VoiceSearchMenu_BuildQuestion(self);
-    self->hand = (Node_27064C *)StretchFrame_New(Screen_GetLayer(self, 0xD), 0);
+    self->hand = (Node_27064C *)StretchFrame_New((void *)Screen_GetLayer(self, 0xD), 0);
     Pane_SetRoot(self->hand, 0);
     self->hand->show(0);
-    self->caret = NEW_TEXT_27064C(Screen_GetLayer(self, 0xD), 0x10, lbl_1_rodata_14CE8);
+    self->caret = NEW_TEXT_27064C((void *)Screen_GetLayer(self, 0xD), 0x10, lbl_1_rodata_14CE8);
     Pane_SetRoot(self->caret, 0);
     self->caret->show(0);
     {
@@ -1208,8 +1196,7 @@ struct List270F6C {
 struct List270F6C;
 extern "C" {
 void VoiceSearchMenu_DrawList(List270F6C *);
-void TextField_GetChars(int);
-int TextField_GetCursor(int);
+void TextField_GetChars(void *);
 }
 #pragma ppc_iro_level 1
 #pragma opt_optimizecontrolflow off
@@ -1270,7 +1257,7 @@ extern "C" void VoiceSearchMenu_RefreshStep(void *screen) {
         break;
     }
     Layout_LoadPoint(&at, 0xBD1, 0x40005B0C);
-    TextField_GetCursor((s32)self->field);
+    TextField_GetCursor((void *)self->field);
     u16 *name = ((u16 *(*)(int))TextField_GetChars)((s32)self->field);
     s32 width = 0;
     for (s32 i = 0; name[i] != 0xFFFF; i++) {
@@ -1382,7 +1369,6 @@ void NumberText_SetSpacing(void *, s32);
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void *fn_1_10D1C(void *);
 }
 /* what an empty line shows until it is filled */
 struct Sample_2713EC { u16 text[8]; };
@@ -1398,7 +1384,7 @@ extern "C" void VoiceSearchMenu_BuildList(Screen_27064C *self) {
     Math_ClearVec4(&textAt);
     Math_ClearVec4(&lineAt);
     Math_ClearVec4(&at);
-    Screen_AttachNode(&self->list, Screen_GetLayer(self, 0xB));
+    Screen_AttachNode(&self->list, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(&self->list, 0);
     Screen_AttachNode(&self->listTop, &self->list);
     Pane_SetRoot(&self->listTop, 0);
@@ -1473,7 +1459,7 @@ extern "C" void VoiceSearchMenu_BuildQuestion(void *p) {
     u8 *arg0 = (u8 *)p;
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Screen_AttachNode(arg0 + 0x3740, Screen_GetLayer(arg0, 0xB));
+    Screen_AttachNode(arg0 + 0x3740, (void *)Screen_GetLayer(arg0, 0xB));
     Pane_SetRoot(arg0 + 0x3740, 0);
     ((VObj2777 *)(arg0 + 0x3740))->vf10(0);
     Layout_LoadPoint(pos, 0xBD1, 0x40005AE0);
@@ -1517,7 +1503,7 @@ void MessageWindow_SetKeepsOpen(u8 *arg0, u8 arg1) {
 
 void VoiceSearchMenu_BuildNotFoundMessage(u8 *arg0) {
     s32 half = Layout_GetWidth() / 2;
-    void *p = MessageWindow_New(Screen_GetLayer(arg0, 0xD), 1, 5);
+    void *p = MessageWindow_New((void *)Screen_GetLayer(arg0, 0xD), 1, 5);
     *(void **)(arg0 + 0x3104) = p;
     Pane_SetRoot(p, 0);
     Pane_SetPosXY(*(void **)(arg0 + 0x3104), (f32)half, 240.0f);
@@ -1556,11 +1542,10 @@ extern u16 s_typed_27064C[];
 u16 VoiceSearchMenu_GetKeyAt(void *arg0, int arg1, int arg2);
 u16 VoiceSearchMenu_GetCursorKeyLetter(void *arg0);
 void TextField_TypeChar(int);
-int TextField_GetCursor(int);
-void TextField_GetChars(int);
+void TextField_GetChars(void *);
 int Text_GetEndLength(void);
-void TextField_EraseAt(int, int);
-void TextField_CursorLeft(int);
+void TextField_EraseAt(void *, s32);
+void TextField_CursorLeft(void *);
 u16 VoiceSearchMenu_GetKeyAt(void *arg0, int arg1, int arg2) {
     return s_rows_27064C[arg2][arg1];
 }
@@ -1575,14 +1560,14 @@ void VoiceSearchMenu_TypeKey(void *arg0) {
 }
 
 void VoiceSearchMenu_EraseLetter(void *arg0) {
-    int n = TextField_GetCursor(*(int *)((char *)arg0 + 0x2bf8));
+    int n = TextField_GetCursor((void *)(*(int *)((char *)arg0 + 0x2bf8)));
     if (n > 0) {
-        TextField_GetChars(*(int *)((char *)arg0 + 0x2bf8));
+        TextField_GetChars((void *)(*(int *)((char *)arg0 + 0x2bf8)));
         if (Text_GetEndLength() == 0x14) {
-            TextField_EraseAt(*(int *)((char *)arg0 + 0x2bf8), n);
+            TextField_EraseAt((void *)(*(int *)((char *)arg0 + 0x2bf8)), n);
         } else {
-            TextField_EraseAt(*(int *)((char *)arg0 + 0x2bf8), n);
-            TextField_CursorLeft(*(int *)((char *)arg0 + 0x2bf8));
+            TextField_EraseAt((void *)(*(int *)((char *)arg0 + 0x2bf8)), n);
+            TextField_CursorLeft((void *)(*(int *)((char *)arg0 + 0x2bf8)));
         }
         VoiceSearchMenu_RefreshStep(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
@@ -1591,7 +1576,7 @@ void VoiceSearchMenu_EraseLetter(void *arg0) {
 }
 
 int VoiceSearchMenu_IsFieldEmpty(void *__restrict arg0) {
-    return !TextField_GetCursor(*(int *)((char *)arg0 + 0x2bf8));
+    return !TextField_GetCursor((void *)(*(int *)((char *)arg0 + 0x2bf8)));
 }
 #pragma use_lmw_stmw on
 #pragma function_align 4
@@ -1743,7 +1728,7 @@ u16 VoiceSearchMenu_GetLastMatch(void *__restrict arg0) {
 }
 #pragma optimize_for_size reset
 void VoiceSearchMenu_FindFirstMatch(void *arg0) {
-    TextField_GetChars(*(int *)((char *)arg0 + 0x2bf8));
+    TextField_GetChars((void *)(*(int *)((char *)arg0 + 0x2bf8)));
     VoiceSearchMenu_GetFirstMatch(arg0);
 }
 

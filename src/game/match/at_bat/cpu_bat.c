@@ -25,6 +25,7 @@
 #include "game/success/success_ability_learn.h"
 #include "game/success/success_ability_list.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/ui/blinker.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -700,7 +701,6 @@ extern u8 Player_GetMainPosition(void *);
 extern u8 Player_GetPower(void *);
 extern u8 Player_GetRunSpeed(void *);
 extern u8 Player_GetFielding(void *);
-extern u32 Engine_GetFrameCount(void);
 extern s32 Pitch_GetStrength(s32);
 extern s32 Pitcher_IsFielderPitching(void);
 extern f32 CpuBat_RollPitchReadError(s32 type);
@@ -2432,7 +2432,7 @@ void CpuBat_HoldBunt(void) {
             cpuBat->padPressed |= 0xE00;
         }
         if (cpuBat->phase == 0) {
-            if (Engine_GetFrameCount() % 180 == 0) {
+            if ((u32)Engine_GetFrameCount() % 180 == 0) {
                 if (cpuBat->buntTilt > 0) {
                     cpuBat->buntTilt = -10 - Rand_Range(15);
                 } else {

@@ -26,6 +26,8 @@
 #include "game/ui/stretch_frame.h"
 #include "game/season/season_dates.h"
 #include "game/season/ui/award_display.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/roster_and_period_stats.h"
 #pragma cplusplus on
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
@@ -53,7 +55,7 @@ struct VObj562D68 {
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void *Screen_GetLayer();
+extern s32 Screen_GetLayer(void *, s32);
 extern void *lbl_1_data_148F68[];
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
@@ -752,21 +754,7 @@ void Window_AddText(void *, s32, s32, s32, s32);
 void Window_AddPicture(void *, s32, s32, s32, s32);
 void Window_SetImmediateDraw(void *, s32);
 s32 StatText_Get(s32, s32);
-Entry_563880 *Record_GetCareerBatting(s32, s32);
-Entry_563880 *Record_GetCareerPitching(s32, s32);
-Entry_563880 *Record_GetMatchFeatBatter(s32, s32);
-Entry_563880 *Record_GetMatchFeatPitcher(s32, s32);
-Entry_563880 *Record_GetYearFeatBatter(s32, s32);
-Entry_563880 *Record_GetYearFeatPitcher(s32, s32);
-s32 Record_IsRetired(void *);
-s32 Record_IsEmpty(void *);
-s32 Record_IsActive(void *);
-s32 fn_1_61B2EC(void *);
-s32 Record_GetTeam(void *);
-void Record_GetDate(void *, u16 *, u8 *, u8 *);
-u16 Record_GetYear(void *);
 void NumberText_SetFloat(void *, s32, f32, s32, s32);
-void TeamName_Show(void *, s32, s32, s32);
 void TeamName_ShowTeam(void *, s32);
 void PageScrollList_SetCount(void *, s32);
 }
@@ -824,7 +812,7 @@ extern "C" void CareerRecordBookMenu_FillRecordCategory(Screen_563880 *self) {
             s32 kind = yearKinds563880[self->cursor];
             if (0 <= kind && kind <= 18) {
                 Pane_SetPos(self->teams[i], &self->namePlace);
-                entry = Record_GetCareerBatting(kind, i + 1);
+                entry = (Entry_563880 *)Record_GetCareerBatting(kind, i + 1);
                 if (Record_IsActive(entry) != 0) {
                     self->ranks[i]->show(1);
                     NumberText_SetValue(self->ranks[i], entry->rank, 1, 0);
@@ -858,7 +846,7 @@ extern "C" void CareerRecordBookMenu_FillRecordCategory(Screen_563880 *self) {
                 u16 wins;
                 u8 draws;
                 Pane_SetPos(self->teams[i], &self->teamPlace);
-                entry = Record_GetMatchFeatBatter(kind, i + 1);
+                entry = (Entry_563880 *)Record_GetMatchFeatBatter((void *)kind, i + 1);
                 Record_GetDate(entry, &wins, &losses, &draws);
                 NumberText_SetValue(self->numbers[i][0], wins, 1, 0);
                 NumberText_SetValue(self->numbers[i][1], losses, 1, 0);
@@ -872,9 +860,9 @@ extern "C" void CareerRecordBookMenu_FillRecordCategory(Screen_563880 *self) {
                 self->scores[i]->show(0);
             } else if (26 <= kind && kind <= 28) {
                 Pane_SetPos(self->teams[i], &self->teamPlace);
-                entry = Record_GetYearFeatBatter(kind, i + 1);
+                entry = (Entry_563880 *)Record_GetYearFeatBatter(kind, i + 1);
                 self->numbers[i][0]->show(1);
-                NumberText_SetValue(self->numbers[i][0], Record_GetYear(entry), 1, 0);
+                NumberText_SetValue(self->numbers[i][0], Record_GetYear((u8 *)entry), 1, 0);
                 self->numbers[i][1]->show(0);
                 self->numbers[i][2]->show(0);
                 self->rowMarks[i][1]->show(0);
@@ -901,7 +889,7 @@ extern "C" void CareerRecordBookMenu_FillRecordCategory(Screen_563880 *self) {
             case 13:
             case 14:
                 Pane_SetPos(self->teams[i], &self->namePlace);
-                Entry_563880 *found = Record_GetCareerPitching(kind, i + 1);
+                Entry_563880 *found = (Entry_563880 *)Record_GetCareerPitching(kind, i + 1);
                 entry = found;
                 if (Record_IsActive(entry) != 0) {
                     self->ranks[i]->show(1);
@@ -944,7 +932,7 @@ extern "C" void CareerRecordBookMenu_FillRecordCategory(Screen_563880 *self) {
                     u8 draws;
                     u16 wins;
                     Pane_SetPos(self->teams[i], &self->teamPlace);
-                    entry = Record_GetMatchFeatPitcher(kind, i + 1);
+                    entry = (Entry_563880 *)Record_GetMatchFeatPitcher((void *)kind, i + 1);
                     Record_GetDate(entry, &wins, &losses, &draws);
                     NumberText_SetValue(self->numbers[i][0], wins, 1, 0);
                     NumberText_SetValue(self->numbers[i][1], losses, 1, 0);
@@ -960,9 +948,9 @@ extern "C" void CareerRecordBookMenu_FillRecordCategory(Screen_563880 *self) {
                 }
             case 17:
                 Pane_SetPos(self->teams[i], &self->teamPlace);
-                entry = Record_GetYearFeatPitcher(kind, i + 1);
+                entry = (Entry_563880 *)Record_GetYearFeatPitcher(kind, i + 1);
                 self->numbers[i][0]->show(1);
-                NumberText_SetValue(self->numbers[i][0], Record_GetYear(entry), 1, 0);
+                NumberText_SetValue(self->numbers[i][0], Record_GetYear((u8 *)entry), 1, 0);
                 self->numbers[i][1]->show(0);
                 self->numbers[i][2]->show(0);
                 self->rowMarks[i][1]->show(0);
@@ -978,7 +966,7 @@ extern "C" void CareerRecordBookMenu_FillRecordCategory(Screen_563880 *self) {
             shown++;
             RecordPlayerFace_ShowRecordHolder(self->faces[i], entry);
             if (Record_IsRetired(entry) != 0) {
-                TeamName_Show(self->teams[i], fn_1_61B2EC(entry), 2, 0);
+                TeamName_Show(self->teams[i], (void *)fn_1_61B2EC(entry), 2, 0);
             } else {
                 TeamName_ShowTeam(self->teams[i], Record_GetTeam(entry));
             }
@@ -1000,7 +988,7 @@ extern "C" void CareerRecordBookMenu_FillRecordCategory(Screen_563880 *self) {
 #pragma cplusplus on
 extern "C" {
 void *Picture_AddFromFile(void *, s32, s32, s32);
-void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
+void *Picture_AddFromFileAt(void *, s32, void *, f32, f32);
 void *ScrollList_New(void *, void *, s32);
 void *ScrollListBase_GetRootNode(void *);
 void CursorFrame_SetKind(void *, s32);
@@ -1021,18 +1009,18 @@ void *SeasonRosterNameRow_New(void *, s32);
 /* builds the page */
 extern "C" void CareerRecordBookMenu_BuildRecordBook(Screen_563880 *self) {
     s32 i;
-    self->back = (Part_563880 *)Picture_AddFromFile(Screen_GetLayer(self, 12), 0xBDE, lbl_1_data_148930[0], 0);
+    self->back = (Part_563880 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 12), 0xBDE, lbl_1_data_148930[0], 0);
     Pane_SetRoot(self->back, 0);
     Place_563880 place = SeasonLayout_GetPicturePosition(0xBDE, titlePlace563880);
-    self->title = (Part_563880 *)Picture_AddFromFileAt(Screen_GetLayer(self, 12), 0xBDE, s_titleIds[self->list], place.x, place.y);
+    self->title = (Part_563880 *)Picture_AddFromFileAt((void *)Screen_GetLayer(self, 12), 0xBDE, (void *)s_titleIds[self->list], place.x, place.y);
     Pane_SetRoot(self->title, 0);
     Picture_SetAutoPos(self->title, 0);
-    self->tabs = (Part_563880 *)SeasonHelpArrows_New(Screen_GetLayer(self, 12));
+    self->tabs = (Part_563880 *)SeasonHelpArrows_New((void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(self->tabs, 0);
     PageArrows_MoveIconsToLayout(self->tabs, 0xBDE, tabPlaces563880);
     SeasonHelpArrows_SetButtonPositions(self->tabs, 0xBDE, tabTexts563880);
     self->listPlace = SeasonLayout_GetPicturePosition(0xBDE, listPlace563880);
-    self->names = (Part_563880 *)ScrollList_New(self, Screen_GetLayer(self, 9), 0);
+    self->names = (Part_563880 *)ScrollList_New(self, (void *)Screen_GetLayer(self, 9), 0);
     self->names->place(&self->listPlace);
     self->cursorPart = (Part_563880 *)CursorFrame_New(ScrollListBase_GetRootNode(self->names), 0);
     Pane_SetRoot(self->cursorPart, 0);
@@ -1048,11 +1036,11 @@ extern "C" void CareerRecordBookMenu_BuildRecordBook(Screen_563880 *self) {
     Place_563880 cell;
     for (s32 i = 0; i < 30; i++) {
         cell = SeasonLayout_GetGridCellPosition(0xBDE, iconPlaces563880, i, 2);
-        self->icons[i] = (Part_563880 *)Picture_AddFromFileAt(ScrollListBase_GetContentNode(self->names), 0xBDE, s_iconIds[0], cell.x, cell.y);
+        self->icons[i] = (Part_563880 *)Picture_AddFromFileAt(ScrollListBase_GetContentNode(self->names), 0xBDE, (void *)s_iconIds[0], cell.x, cell.y);
         Pane_SetRoot(self->icons[i], 0);
         Picture_SetAutoPos(self->icons[i], 0);
         cell = SeasonLayout_GetGridCellPosition(0xBDE, namePlaces563880, i, 2);
-        self->texts[i] = (Part_563880 *)Picture_AddFromFileAt(ScrollListBase_GetContentNode(self->names), 0xBDE, s_nameIds[0][0], cell.x, cell.y);
+        self->texts[i] = (Part_563880 *)Picture_AddFromFileAt(ScrollListBase_GetContentNode(self->names), 0xBDE, (void *)s_nameIds[0][0], cell.x, cell.y);
         Pane_SetRoot(self->texts[i], 0);
         Picture_SetAutoPos(self->texts[i], 0);
         ScrollListBase_AddRowNode(self->names, self->icons[i], 0);
@@ -1060,7 +1048,7 @@ extern "C" void CareerRecordBookMenu_BuildRecordBook(Screen_563880 *self) {
     SeasonScreen_RegisterDisplayPicture(self, self->names, 0);
     CareerRecordBookMenu_FillCategoryChoices((Self5634F0 *)self);
     place = SeasonLayout_GetPicturePosition(0xBDE, headPlace563880);
-    self->head = (Part_563880 *)Window_New(Screen_GetLayer(self, 12));
+    self->head = (Part_563880 *)Window_New((void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(self->head, 0);
     Pane_SetPos(self->head, &place);
     self->head->show(0);
@@ -1070,21 +1058,21 @@ extern "C" void CareerRecordBookMenu_BuildRecordBook(Screen_563880 *self) {
     u32 day = Season_GetDayOfMonth(Season_GetCalendar());
     Place_563880 numberPlace;
     numberPlace = Vec_Add(SeasonLayout_GetPicturePosition(0xBDE, datePlaces563880[0]), place);
-    self->year = (Part_563880 *)NumberText_Create(Screen_GetLayer(self, 12), 8, 0x10);
+    self->year = (Part_563880 *)NumberText_Create((void *)Screen_GetLayer(self, 12), 8, 0x10);
     Pane_SetRoot(self->year, 0);
     NumberText_SetAlign(self->year, 1);
     NumberText_SetValue(self->year, year, 1, 0);
     Pane_SetPos(self->year, &numberPlace);
     self->year->show(0);
     numberPlace = Vec_Add(SeasonLayout_GetPicturePosition(0xBDE, datePlaces563880[month > 9 ? 2 : 1]), place);
-    self->month = (Part_563880 *)NumberText_Create(Screen_GetLayer(self, 12), 8, 0x10);
+    self->month = (Part_563880 *)NumberText_Create((void *)Screen_GetLayer(self, 12), 8, 0x10);
     Pane_SetRoot(self->month, 0);
     NumberText_SetAlign(self->month, 1);
     NumberText_SetValue(self->month, month, 1, 0);
     Pane_SetPos(self->month, &numberPlace);
     self->month->show(0);
     numberPlace = Vec_Add(SeasonLayout_GetPicturePosition(0xBDE, datePlaces563880[day > 9 ? 4 : 3]), place);
-    self->day = (Part_563880 *)NumberText_Create(Screen_GetLayer(self, 12), 8, 0x10);
+    self->day = (Part_563880 *)NumberText_Create((void *)Screen_GetLayer(self, 12), 8, 0x10);
     Pane_SetRoot(self->day, 0);
     NumberText_SetAlign(self->day, 1);
     NumberText_SetValue(self->day, day, 1, 0);
@@ -1102,7 +1090,7 @@ extern "C" void CareerRecordBookMenu_BuildRecordBook(Screen_563880 *self) {
     self->namePlace = SeasonLayout_GetPicturePosition(0xBDE, teamPlaces563880[1]);
     self->scorePlace = SeasonLayout_GetPicturePosition(0xBDE, scorePlaces563880[0]);
     self->wholePlace = SeasonLayout_GetPicturePosition(0xBDE, scorePlaces563880[1]);
-    self->table = (Part_563880 *)PageScrollList_New(self, Screen_GetLayer(self, 4), 0);
+    self->table = (Part_563880 *)PageScrollList_New(self, (void *)Screen_GetLayer(self, 4), 0);
     PageScrollList_Init(self->table, 6, 10, &rowStep);
     ScrollListBase_AddScrollBarByIds(self->table, 0xBDE, pageArrows563880, 1);
     Place_563880 topLeft = SeasonLayout_GetPicturePosition(0xBDE, pageFrame563880[0]);
@@ -1163,7 +1151,7 @@ extern "C" void CareerRecordBookMenu_BuildRecordBook(Screen_563880 *self) {
     ((Part_563880 *)ScrollListBase_GetContentNode(self->table))->show(0);
     ((Part_563880 *)ScrollListBase_GetScrollBarNode(self->table))->show(0);
     self->table->open(0, 1);
-    self->help = (Part_563880 *)HelpPane_New(self, Screen_GetLayer(self, 11), 0);
+    self->help = (Part_563880 *)HelpPane_New(self, (void *)Screen_GetLayer(self, 11), 0);
     Pane_SetRoot(self->help, 0);
     self->help->show(0);
     Pane_SetPos(self->help, &SeasonLayout_GetPicturePosition(0xBDE, helpPlace563880));
@@ -1214,7 +1202,6 @@ void *lbl_1_data_148CF0[96] = {
 };
 
 extern void KeyboardScreen_ReceiveKey(void *, void *);
-extern void NameKeyboard_Init(void *);
 extern void Screen_UpdateLeave(void *);
 const s32 lbl_1_rodata_37EC0[4] = { 31, 3025, 515, 0 };
 void *const  lbl_1_rodata_37ED0[4] = { 0, (void *)0xffffffff, (void *)SeasonPlayerVoiceMenu_FinishVoiceSelection, 0 };

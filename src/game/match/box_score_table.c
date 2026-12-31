@@ -30,7 +30,6 @@ extern void *lbl_1_data_40690[];
 extern unsigned char lbl_1_data_3F988[24];
 void *TableRowList_CreateEnd(void *);
 extern void *lbl_1_data_40550[];
-void *Fader_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void *TableRowList_Destroy(void *, int);

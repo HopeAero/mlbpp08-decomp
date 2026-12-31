@@ -14,6 +14,7 @@
 #include "game/model/model_set.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "engine/2d/picture_anim.h"
+#include "engine/gfx/file_loader.h"
 #pragma dont_reuse_strings on   /* every empty name of the step tables is its own object */
 
 typedef struct { s32 a, b, c; } Src302304;
@@ -38,8 +39,6 @@ typedef struct SeqSm41D334 {
     s32 mode[3];
 } SeqSm41D334;
 #pragma cplusplus reset
-extern s32 FileLoader_IsLoaded(void *, s32);
-extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
 #pragma cplusplus on
 struct VObj2F4F00 {
@@ -659,7 +658,6 @@ void *MatchLoad_Destroy(void *arg0, s32 arg1) {
 
 extern void fn_1_DA874(void);
 extern BOOL MatchFiles_IsRequested(s32 *);
-extern void ModelFiles_ReleaseList(void *, s32);
 /* One frame of the match loader. */
 void MatchLoad_Update(u8 *arg0) {
     MatchLoad_RunStates(arg0);
@@ -956,7 +954,6 @@ void MatchLoad_RunModelFiles(u8 *arg0) {
 
 /* Asks for the pieces of the player models; Success has its own. */
 void MatchLoad_RequestModelFiles(u8 *arg0) {
-    extern void Model_LoadFiles(void *, s32);
     extern void MatchLoad_NextStep(void *);
     if (Match_IsSuccessMode() != 0) {
         *(s32 *)(arg0 + 0x48) = 2;
@@ -1095,7 +1092,7 @@ void MatchLoad_RequestHudFiles(u8 *arg0) {
 void MatchLoad_WaitHudFiles(u8 *arg0)
 {
     extern void MatchLoad_NextStep(void *);
-    if (FileLoader_AreLoaded(Engine_GetFiles(), (s32)screenFiles301C) != 0) {
+    if (FileLoader_AreLoaded(Engine_GetFiles(), (void *)screenFiles301C) != 0) {
         MatchLoad_NextStep(arg0 + 0x8BC);
     }
 }

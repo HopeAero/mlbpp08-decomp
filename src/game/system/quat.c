@@ -43,7 +43,8 @@ void Quat_Create(void *arg0) {
 }
 
 /* Puts away a turn. */
-int Quat_Destroy(int arg0, int arg1) {
+int Quat_Destroy(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete();

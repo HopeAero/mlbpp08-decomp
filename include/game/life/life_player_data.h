@@ -21,6 +21,7 @@ void LifeStats_CopyAwards(s32 *, s32 *);
 void LifePastFile_StartLoad(void *, s32);
 void LifePastFile_Update(void *);
 s32 LifeMode_IsBusy(void *);
+void *LifePastFile_GetCareer(void *, s32);
 
 #ifdef __cplusplus
 }

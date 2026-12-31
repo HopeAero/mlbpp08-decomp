@@ -12,6 +12,7 @@
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "engine/system/sound.h"
+#include "game/sound/commentary_task.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -1023,7 +1024,6 @@ void Runner_FaceNextBeforePitch(void) {
 
 /* The runner turns towards the next base; the crowd and the announcer notice that he goes. */
 void Runner_TurnToNextBeforePitch(void) {
-    extern s32 CommentaryTask_Get();
     extern void CommentaryTask_CallRunnerGoing(s32);
     extern u8 *gMatch;
     extern u8 Runner_TurnBeforePitch(void);
@@ -1033,8 +1033,8 @@ void Runner_TurnToNextBeforePitch(void) {
         *(u8 *)(((s32 *)gAtBat)[0] + 0x37779) = 1;
     }
     if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37650) >= 1) {
-        if (CommentaryTask_Get() != 0 && *(u8 *)(((s32 *)gAtBat)[0] + 0x37779) == 1) {
-            CommentaryTask_CallRunnerGoing(CommentaryTask_Get());
+        if ((s32)CommentaryTask_Get() != 0 && *(u8 *)(((s32 *)gAtBat)[0] + 0x37779) == 1) {
+            CommentaryTask_CallRunnerGoing((s32)CommentaryTask_Get());
         }
         if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37779) == 1) {
             if (Match_CountsForStats() != 0) {
@@ -1080,7 +1080,6 @@ typedef struct { u8 a; u8 state; u8 pad[0x26]; } Row7402B8;
 /* The runner runs towards the next base while the pitch goes; stops with ball four or three outs. */
 void Runner_RunWithPitch(void) {
     void CommentaryTask_CallRunnerGoing(s32);
-    s32 CommentaryTask_Get();
     if ((G->mode == 0x17 && (gRunnerBeforePitch != 1 || G->state[0] != 0)) || G->mode == 0x29) {
         ((Row7402B8 *)((u8 *)G + 0x37B92 - 1))[gRunnerBeforePitch].state = 8;
         Runner_PlayMotionBeforePitch(gRunnerBeforePitch, 1);

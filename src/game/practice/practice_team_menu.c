@@ -16,6 +16,7 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/menu/ability_plate.h"
+#include "game/edit/looks_editor.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -43,9 +44,6 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
     }
 }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
-#pragma cplusplus on
-extern "C" void Screen_SetState(void *, s32);
-#pragma cplusplus reset
 void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
@@ -252,7 +250,6 @@ void *Match_GetRules(void);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" s32 Match_GetTeam(s32);
 extern "C" s32 Arrange_GetTeam(s32);
 
@@ -384,8 +381,8 @@ void Lineup_InitRequest(void *);
 void fn_1_3FE010(s32, u8, void *);
 s32 Lineup_GetMinorPitcherCount(u8);
 s32 Lineup_GetActiveCount(u8);
-s32 Lineup_GetMinorFielderCount(u8);
-u8 *Lineup_GetPlayer(u8, s16);
+u8 Lineup_GetMinorFielderCount(s32);
+void *Lineup_GetPlayer(u8, s16);
 void fn_1_77A10(void *, u8);
 }
 struct TeamChoice_2A90D0 : public VObj2A11C0 {
@@ -552,10 +549,10 @@ extern "C" void PracticeTeamMenu_Update(TeamChoice_2A90D0 *self) {
         for (s32 i = 0; i < 2; i++) {
             s32 pitchers = Lineup_GetMinorPitcherCount(i);
             s32 batters = Lineup_GetActiveCount(i);
-            u8 count = (Lineup_GetMinorFielderCount(i) + (batters + pitchers));
+            u8 count = (Lineup_GetMinorFielderCount((u8)i) + (batters + pitchers));
             s32 j;
             for (j = 0; j < count; j++) {
-                void *card = *(void **)(Lineup_GetPlayer(i, j) + 0xC);
+                void *card = *(void **)((u8 *)Lineup_GetPlayer(i, j) + 0xC);
                 s32 mark = Match_GetUniformKind(i);
                 fn_1_77A10(card, mark);
             }
@@ -631,7 +628,7 @@ extern "C" void PracticeTeamMenu_BuildParts(void *arg0) {
     if (mode != 4 && mode != 5) sides = 1;
     self->sides = sides;
     for (i = 0; i < sides; i++) {
-        self->logo[i] = TeamWordmark_CreateIn(Screen_GetLayer(self, 1), 0, 0);
+        self->logo[i] = TeamWordmark_CreateIn((void *)Screen_GetLayer(self, 1), 0, 0);
     }
     if (sides == 1) {
         at = Layout_GetPlace(0x495, logoPlaces_2A90D0[0]);
@@ -643,7 +640,7 @@ extern "C" void PracticeTeamMenu_BuildParts(void *arg0) {
             Pane_SetPosXY(self->logo[i], at[0], at[1]);
         }
     }
-    self->grid = TeamGrid_New(self, Screen_GetLayer(self, 4), 3, 10, 4, 0x92, 0, 0, 0.0f);
+    self->grid = TeamGrid_New(self, (void *)Screen_GetLayer(self, 4), 3, 10, 4, 0x92, 0, 0, 0.0f);
     fn_1_3EAEC(self->grid, 0);
     at = Layout_GetPlace(0x495, 0x4009332C);
     TeamGrid_SetPos(self->grid, at[0], at[1]);
@@ -675,17 +672,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 void *lbl_1_data_6F168[56] = {
     0, 0, (void *)PracticeTeamMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)PracticeTeamMenu_Release, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)PracticeTeamMenu_LoadFiles,

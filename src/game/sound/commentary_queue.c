@@ -5,10 +5,13 @@
 #include "game/ui/points_screen.h"
 #include "engine/sound/kss_stream.h"
 #include "game/match/game_root.h"
+#include "engine/sound/sound.h"
+#include "engine/system/engine.h"
+#include "game/roster/player_sheet.h"
 extern u8 fn_1_2B8E28(void);
 extern const f32 lbl_1_rodata_13290[];
-f32 CommentaryFacts_GetRightFieldMetres(void *a, int b);
-f32 CommentaryFacts_GetLeftFieldMetres(void *a, int b);
+f32 CommentaryFacts_GetRightFieldMetres(void *, void *);
+f32 CommentaryFacts_GetLeftFieldMetres(void *, void *);
 f32 Commentary_GetLandingX(void);
 int Commentary_GetStadium(void);
 void *Commentary_GetFacts(u8 *arg0);
@@ -45,18 +48,15 @@ u16 Commentary_CountFreeEntries(void *arg0);
 void Commentary_QueuePhrase(void *arg0, s32 arg1);
 void Commentary_QueueFullVoiceThenPhrase(void *arg0, s32 arg1, s32 arg2);
 void Commentary_QueueLifeVoiceThenPhrase(void *arg0, s32 arg1, s32 arg2);
-s32 Player_GetVoiceKey(s32 arg0);
 int CommentaryFacts_IsLifeMode(void *arg0);
 extern s32 Voice_GetExcitedName(s32 arg0);
 extern void Commentary_CancelQueue(void *);
-extern void Sound_PlayEffect(s32, s32);
 extern void Commentary_QueueLine(void *, u32);
 void Commentary_QueuePhraseThenLifeVoice(void *arg0, s32 arg1, s32 arg2);
 void Commentary_QueuePhraseThenFullVoice(void *arg0, s32 arg1, s32 arg2);
 extern s32 Commentary_GetPlayerName(void *arg0, s32 arg1, s32 arg2);
 s32 Commentary_GetTeamName(void *arg0, s32 arg1, s32 arg2);
 
-extern s32 Engine_GetSound(void);
 
 extern void Memory_Delete(void);
 extern s32 *FileData_GetAddress(s32, s32);
@@ -283,7 +283,8 @@ s32 PitchingForm_GetWarmUpReturnClip(s32 arg0) {
     return gPitchingForms[arg0].unk_0x8;
 }
 
-s32 PitchingForm_GetWarmUpSetReturnClip(s32 arg0) {
+s32 PitchingForm_GetWarmUpSetReturnClip(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     return gPitchingForms[arg0].unk_0xC;
 }
 
@@ -291,7 +292,8 @@ s32 PitchingForm_GetWarmUpFinishClip(s32 arg0) {
     return gPitchingForms[arg0].unk_0x10;
 }
 
-s32 PitchingForm_GetWarmUpSetFinishClip(s32 arg0) {
+s32 PitchingForm_GetWarmUpSetFinishClip(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     return gPitchingForms[arg0].unk_0x14;
 }
 
@@ -395,9 +397,9 @@ int Commentary_LandsNearFence(u8 *arg0, f32 arg1) {
     int r = 0;
     f32 v;
     if (Commentary_GetLandingX() > k[2]) {
-        v = CommentaryFacts_GetRightFieldMetres(Commentary_GetFacts(arg0), Commentary_GetStadium());
+        v = CommentaryFacts_GetRightFieldMetres(Commentary_GetFacts(arg0), (void *)Commentary_GetStadium());
     } else {
-        v = CommentaryFacts_GetLeftFieldMetres(Commentary_GetFacts(arg0), Commentary_GetStadium());
+        v = CommentaryFacts_GetLeftFieldMetres(Commentary_GetFacts(arg0), (void *)Commentary_GetStadium());
     }
     if (v - k[3] > arg1 && v - k[4] < arg1) {
         r = 1;
@@ -427,9 +429,9 @@ int Commentary_LandsPastFence(u8 *arg0, f32 arg1) {
     int r = 0;
     f32 v;
     if (Commentary_GetLandingX() > lbl_1_rodata_13298) {
-        v = CommentaryFacts_GetRightFieldMetres(Commentary_GetFacts(arg0), Commentary_GetStadium());
+        v = CommentaryFacts_GetRightFieldMetres(Commentary_GetFacts(arg0), (void *)Commentary_GetStadium());
     } else {
-        v = CommentaryFacts_GetLeftFieldMetres(Commentary_GetFacts(arg0), Commentary_GetStadium());
+        v = CommentaryFacts_GetLeftFieldMetres(Commentary_GetFacts(arg0), (void *)Commentary_GetStadium());
     }
     if (v < arg1) {
         r = 1;
@@ -463,8 +465,8 @@ void *Commentary_Create(void *arg0) {
     *(void **)arg0 = lbl_1_data_3E080;
     *(Entry3AFD0 *)((u8 *)arg0 + 0x218) = (*(Entry3AFD0 *)lbl_1_data_3D7E8);
     *(s32 *)((u8 *)arg0 + 0x214) = 0;
-    Sound_PlayEffect(Engine_GetSound(), 0x413);
-    Sound_PlayEffect(Engine_GetSound(), 0x412);
+    Sound_PlayEffect((void *)Engine_GetSound(), 0x413);
+    Sound_PlayEffect((void *)Engine_GetSound(), 0x412);
     Commentary_Reset(arg0);
     tmp = (*(Entry3AFD0 *)lbl_1_data_3D7F4);
     Commentary_SetStep(arg0, &tmp);
@@ -496,7 +498,7 @@ void Commentary_Update(u8 *arg0) {
     if (Commentary_IsNextReady(arg0) != 0 && Commentary_CanSendPhrase(arg0) != 0) {
         v = Commentary_TakeNext(arg0);
         if (((u8 *)&v)[6] != 4) {
-            Sound_PlayEffect(Engine_GetSound(), *(s32 *)&v);
+            Sound_PlayEffect((void *)Engine_GetSound(), *(s32 *)&v);
         }
     }
     *(s32 *)(arg0 + 0x334) = 0;
@@ -1399,8 +1401,8 @@ void *Commentary_Destroy(void *arg0, s32 arg1) {
             }
         }
         *(s32 *)((u8 *)arg0 + 0x214) = 0;
-        Sound_PlayEffect(Engine_GetSound(), 0x413);
-        Sound_PlayEffect(Engine_GetSound(), 0x412);
+        Sound_PlayEffect((void *)Engine_GetSound(), 0x413);
+        Sound_PlayEffect((void *)Engine_GetSound(), 0x412);
         Task_Destroy(arg0, 0);
         if (arg1 > 0) ((void (*)(void *))Memory_Delete)(arg0);
     }
@@ -1545,14 +1547,14 @@ s32 Commentary_GetPlayerName(void *arg0, s32 arg1, s32 arg2) {
     if (arg1 != 0) {
         if (Commentary_UsesFirstVoice(arg0) != 0) {
             if ((u32)arg2 == 1) {
-                ret = Voice_GetExcitedName(Player_GetVoiceKey(arg1));
+                ret = Voice_GetExcitedName(Player_GetVoiceKey((void *)arg1));
             } else {
-                ret = Player_GetVoiceKey(arg1);
+                ret = Player_GetVoiceKey((void *)arg1);
             }
         } else if ((u32)arg2 == 1) {
-            ret = Voice_GetExcitedName(Voice_GetMainName(Player_GetVoiceKey(arg1)));
+            ret = Voice_GetExcitedName(Voice_GetMainName(Player_GetVoiceKey((void *)arg1)));
         } else {
-            ret = Voice_GetMainName(Player_GetVoiceKey(arg1));
+            ret = Voice_GetMainName(Player_GetVoiceKey((void *)arg1));
         }
     }
     return ret;
@@ -1687,9 +1689,9 @@ void Commentary_QueuePhraseThenKeptTeam(u8 *arg0, s32 arg1) {
 void Commentary_QueueFullPlayerThenPhrase(u8 *arg0, s32 arg1, s32 arg2) {
     if (Commentary_CountFreeEntries(arg0) >= 2 && arg1 != 0) {
         if (CommentaryFacts_IsLifeMode(Commentary_GetFacts(arg0))) {
-            Commentary_QueueLifeVoiceThenPhrase(arg0, Player_GetVoiceKey(arg1), arg2);
+            Commentary_QueueLifeVoiceThenPhrase(arg0, Player_GetVoiceKey((void *)arg1), arg2);
         } else {
-            Commentary_QueueFullVoiceThenPhrase(arg0, Player_GetVoiceKey(arg1), arg2);
+            Commentary_QueueFullVoiceThenPhrase(arg0, Player_GetVoiceKey((void *)arg1), arg2);
         }
     }
 }
@@ -1761,9 +1763,9 @@ void Commentary_QueueLifeVoiceThenPhrase(void *arg0, s32 arg1, s32 arg2) {
 void Commentary_QueuePhraseThenFullPlayer(u8 *arg0, s32 arg1, s32 arg2) {
     if (Commentary_CountFreeEntries(arg0) >= 2 && arg1 != 0) {
         if (CommentaryFacts_IsLifeMode(Commentary_GetFacts(arg0))) {
-            Commentary_QueuePhraseThenLifeVoice(arg0, Player_GetVoiceKey(arg1), arg2);
+            Commentary_QueuePhraseThenLifeVoice(arg0, Player_GetVoiceKey((void *)arg1), arg2);
         } else {
-            Commentary_QueuePhraseThenFullVoice(arg0, Player_GetVoiceKey(arg1), arg2);
+            Commentary_QueuePhraseThenFullVoice(arg0, Player_GetVoiceKey((void *)arg1), arg2);
         }
     }
 }
@@ -1881,7 +1883,7 @@ void *Commentary_Say(void *arg0, void *arg1) {
     case 0x413:
     case 0x1021:
         Commentary_CancelQueue(arg0);
-        Sound_PlayEffect(Engine_GetSound(), v);
+        Sound_PlayEffect((void *)Engine_GetSound(), v);
         return;
     default:
         ((void (*)(void))Commentary_QueueLine)();
@@ -2086,8 +2088,8 @@ u32 Commentary_GetKeptName(void *arg0, u32 arg1) {
     return ret;
 }
 extern void *lbl_1_data_3D7E8[];
-s32 CommentaryFacts_GetMemberId(void *, void *); s32 CommentaryFacts_GetWinningHomeRuns(void *, u16); s32 CommentaryFacts_GetMonthHomeRuns(void *, u16);
-s32 CommentaryFacts_GetHomeRunRank(void *, u16, u32); s32 CommentaryFacts_GetAverageRank(void *, u16, u32); s32 CommentaryFacts_GetRunsBattedInRank(void *, u16, u32); s32 CommentaryFacts_CountRookieOfMonthRun(void *, u16); s32 CommentaryFacts_GetMonth(void *); s32 CommentaryFacts_CountMonthlyAwardRun(void *, u16); s32 CommentaryFacts_CountMonthsAwardedInBothLeagues(void *, u16); s32 CommentaryFacts_GetWinningHits(void *, u16); s32 CommentaryFacts_GetGrandSlams(void *, void *); s32 CommentaryFacts_GetProYears(void *, s32);
+s32 CommentaryFacts_GetMemberId(void *, void *); u16 CommentaryFacts_GetWinningHomeRuns(void *, s32); s32 CommentaryFacts_GetMonthHomeRuns(void *, u16);
+s32 CommentaryFacts_GetHomeRunRank(void *, u16, u32); s32 CommentaryFacts_GetAverageRank(void *, u16, u32); s32 CommentaryFacts_GetRunsBattedInRank(void *, u16, u32); s32 CommentaryFacts_CountRookieOfMonthRun(void *, u16); s32 CommentaryFacts_GetMonth(void *); s32 CommentaryFacts_CountMonthlyAwardRun(void *, u16); s32 CommentaryFacts_CountMonthsAwardedInBothLeagues(void *, u16); s32 CommentaryFacts_GetWinningHits(void *, u16); u16 CommentaryFacts_GetGrandSlams(void *, u16 *); s32 CommentaryFacts_GetProYears(void *, void *);
 s32 CommentaryFacts_IsHitsLeader(void *, u16, u32); s32 CommentaryFacts_IsMajorsHitsLeader(void *, u16, u32); u32 CommentaryFacts_GetDayOfMonth(void *); u32 CommentaryFacts_GetAtBats(void *, u16); s32 CommentaryFacts_WonRookieOfMonth(void *, u16, s32, s32); s32 CommentaryFacts_WonMonthlyAward(void *, u16, u32, u32);
 s32 CommentaryFacts_WonMvp(void *, u16);
 s32 CommentaryFacts_WonBestPitcherAward(void *, u16);
@@ -2237,7 +2239,7 @@ void Commentary_SayStartingFielder(void *arg0, s32 arg1_, s32 arg2) {
                 n = CommentaryFacts_GetTeamLeague(Commentary_GetFacts(arg0), Commentary_GetHomeTeam());
             }
             v = CommentaryFacts_GetMemberId(Commentary_GetFacts(arg0), p);
-            a = (u16)CommentaryFacts_GetWinningHomeRuns(Commentary_GetFacts(arg0), v);
+            a = (u16)CommentaryFacts_GetWinningHomeRuns(Commentary_GetFacts(arg0), (u16)v);
             b = *(u8 *)(*(u8 **)(p + 0x14) + 0xA) + CommentaryFacts_GetMonthHomeRuns(Commentary_GetFacts(arg0), v);
             c = CommentaryFacts_GetHomeRunRank(Commentary_GetFacts(arg0), v, n);
             d = CommentaryFacts_GetAverageRank(Commentary_GetFacts(arg0), v, n);
@@ -2247,8 +2249,8 @@ void Commentary_SayStartingFielder(void *arg0, s32 arg1_, s32 arg2) {
             h = CommentaryFacts_CountMonthlyAwardRun(Commentary_GetFacts(arg0), v);
             i = CommentaryFacts_CountMonthsAwardedInBothLeagues(Commentary_GetFacts(arg0), v);
             j = (u16)CommentaryFacts_GetWinningHits(Commentary_GetFacts(arg0), v);
-            k = (u16)CommentaryFacts_GetGrandSlams(Commentary_GetFacts(arg0), p);
-            arg1 = CommentaryFacts_GetProYears(Commentary_GetFacts(arg0), arg1);
+            k = (u16)CommentaryFacts_GetGrandSlams(Commentary_GetFacts(arg0), (u16 *)p);
+            arg1 = CommentaryFacts_GetProYears(Commentary_GetFacts(arg0), (void *)arg1);
             if (2 <= a && a <= 5) {
                 Commentary_Say(arg0, (void *)Commentary_GetPhraseOfList(arg0, (u32 *)T5248(0x168), a));
                 return;

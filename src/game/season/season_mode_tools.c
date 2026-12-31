@@ -27,6 +27,10 @@
 #include "game/season/season_practice_model.h"
 #include "game/season/ui/growth_panel.h"
 #include "game/season/ui/season_shop_list.h"
+#include "engine/2d/picture.h"
+#include "engine/file/file_data.h"
+#include "game/season/player_generator.h"
+#include "game/season/schedule_maker.h"
 #pragma cplusplus on
 class VObj68D8A4 {
 public:
@@ -34,8 +38,7 @@ public:
 };
 #pragma cplusplus reset
 extern void Season_AddArrangeTeam(void *, u32, void *);
-extern void ArrangeImport_KeepClub(void *, u32);
-extern void Season_SetTeamInfo(void *, void *, int, int, int);
+extern void ArrangeImport_KeepClub(void *, void *);
 extern void Season_SetArrangeRecord(void *, s32);
 extern int SpringCamp_GetSite_631194(int);
 extern void Season_SetCampSite(int, int);
@@ -69,7 +72,6 @@ void Pane_SetPos(void *, void *);
 void SeasonLayout_GetPicturePosition(void *, s32, u32);
 void __destroy_arr(void *, void *, int, int);
 
-void* SeasonTeamFilter_Init(void*);
 extern void* gPlayerFilter[];
 extern void CleanupList_Add(void *, void (*)(void));
 typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
@@ -119,9 +121,7 @@ typedef struct Obj69032C {
     void *unk108;
 } Obj69032C;
 extern void *lbl_1_data_15EF78[];
-void Picture_Load(void *, s32, void *);
 void Picture_SetPalettes(void *, void *);
-void *ClubSetup_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void *memset(void *, int, u32);
 typedef struct O6905F8 {
@@ -347,8 +347,6 @@ extern "C" void *SeasonHelpRow_New(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *FileData_LoadPalette(s32, void *);
-extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void *Label_Add(void *, s32, u16);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" const u32 lbl_1_rodata_14CE8;
@@ -367,7 +365,7 @@ extern "C" void SeasonHelpRow_Build(Obj69032C *arg0) {
     u32 i;
     for (i = 0; i < 3; i++) {
         slotObj->unkE8[0].unk0 = 1;
-        texObj->unkDC[0] = FileData_LoadPalette(0x844, *src);
+        texObj->unkDC[0] = FileData_LoadPalette(0x844, (s32)*src);
         slotObj->unkE8[0].unk4 = tex;
         src++;
         slotObj = (Obj69032C *)((u8 *)slotObj + sizeof(Slot69032C));
@@ -384,7 +382,7 @@ extern "C" void SeasonHelpRow_Build(Obj69032C *arg0) {
     Pane_SetPos(arg0->unk104, diff);
     arg0->unk108 = Picture_AddEmpty(arg0);
     Picture_SetAutoPos(arg0->unk108, 0);
-    Picture_Load(arg0->unk108, 0x844, res->unk0[2]);
+    Picture_Load(arg0->unk108, 0x844, (s32)res->unk0[2]);
     SeasonLayout_GetPicturePosition(pos, 0x844, res->unk20);
     Pane_SetPos(arg0->unk108, pos);
     SeasonLayout_GetPicturePixelSize(size, 0x844, (u32)res->unk0[2]);
@@ -408,7 +406,6 @@ void SeasonHelpRow_AnimateMark(u8 *self) {
     Pane_SetScaleY(*(void **)(self + 0x108), *(f32 *)(self + 0x10C));
 }
 
-void *ClubSetup_Destroy(void *, int);
 #pragma cplusplus on
 extern "C" void SeasonHelpRow_ResetMark(S69051C *arg0) {
     arg0->u10C = 1.0f;
@@ -417,7 +414,7 @@ extern "C" void SeasonHelpRow_ResetMark(S69051C *arg0) {
 }
 #pragma cplusplus reset
 void SeasonHelpRow_SetBackground(void *arg0, int arg1, int arg2) {
-    Picture_Load(M2C_FIELD(arg0, void **, 0x100), 0x844, (void *)lbl_1_data_15EF10[arg1]);
+    Picture_Load(M2C_FIELD(arg0, void **, 0x100), 0x844, (s32)lbl_1_data_15EF10[arg1]);
     Picture_SetPalettes(M2C_FIELD(arg0, void **, 0x100), (char *)arg0 + arg2 * 8 + 0xE8);
 }
 
@@ -449,7 +446,7 @@ O6905F8 *ExpansionTeams_Create(O6905F8 *arg0) {
 void *ExpansionTeams_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         __destroy_arr((u8 *)arg0 + 8, fn_1_2CF18, 0x2448, 2);
-        ClubSetup_Destroy(arg0, 0);
+        ClubSetup_Destroy((s32)arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -484,17 +481,18 @@ extern "C" void ExpansionTeams_Free(void) {
 }
 #pragma cplusplus reset
 
-void *Season_GetArrangeRecord(s32 arg0);
+s32 Season_GetArrangeRecord(void *);
 void ExpansionTeams_Init(void *arg0) {
     u8 *p = (u8 *)arg0 + 0x4A;
     s32 i;
     for (i = 0; i < 2; i++) {
-        Arrange_CopyRecord(p, Season_GetArrangeRecord(i + 0x1E));
+        Arrange_CopyRecord(p, (void *)Season_GetArrangeRecord((void *)(i + 0x1E)));
         p += 0x2448;
     }
 }
 
-u8 *ExpansionTeams_GetTeam(u8 *arg0, s32 arg1) {
+u8 *ExpansionTeams_GetTeam(u8 *arg0, u8 *arg1_) {
+    s32 arg1 = (s32)arg1_;
     return arg0 + (arg1 - 0x1e) * 0x2448 + 8;
 }
 
@@ -526,7 +524,7 @@ void Season_PlaceTeam(s32 *arg0, int arg1, u32 arg2, int arg3, int arg4) {
         ExpansionTeams_StorePlace((u8 *)arg0, player);
         kind = 0x41;
     } else if (arg2 - 1 <= 0x1d) {
-        ArrangeImport_KeepClub(ArrangeImport_Get(), arg2);
+        ArrangeImport_KeepClub(ArrangeImport_Get(), (void *)arg2);
         kind = arg2;
     }
     Season_SetTeamInfo(Season_GetLeagueData(), (void *)player, kind, arg3, arg4);
@@ -534,14 +532,12 @@ void Season_PlaceTeam(s32 *arg0, int arg1, u32 arg2, int arg3, int arg4) {
 }
 
 extern void *lbl_1_data_15EF88[];
-extern void *fn_1_5FC5C8(void *);
 Unk8003E330* SeasonModeTools_Create(register Unk8003E330* arg0) {
     fn_1_5FC5C8(arg0);
     arg0->unk0 = ((u8 *)lbl_1_data_15EF88);
     return arg0;
 }
 
-extern void *fn_1_5FC604(void *, s32);
 void* SeasonModeTools_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { fn_1_5FC604(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
@@ -574,13 +570,11 @@ void* SeasonModeTools_NewData(void* arg0, void* arg1) {
 
 void* SeasonDayWork_Create(void*);
 void* SeasonGameRecorder_Create(void*);
-void* SeasonCalendar_Create(void*);
 #pragma cplusplus on
 struct VObj690B24 {
     virtual void vf08(void *);
 };
 #pragma cplusplus reset
-void fn_1_60AA08(void*, void*);
 #pragma cplusplus on
 struct VObj5C {
     virtual void vf08();
@@ -607,7 +601,6 @@ struct VObj5C {
     virtual void *vf5C();
 };
 #pragma cplusplus reset
-void* fn_1_687C7C(void*);
 void* fn_1_690A64(void) {
     void* p = Memory_New(4);
     if (p != 0) {
@@ -846,13 +839,6 @@ void *lbl_1_data_15EF78[4] = {
     0, 0, (void *)ExpansionTeams_Destroy, (void *)ExpansionTeams_Init
 };
 
-extern void fn_1_5FC65C(void);
-extern void fn_1_5FC6E4(void);
-extern void fn_1_5FC7A8(void);
-extern void fn_1_5FC830(void);
-extern void fn_1_5FC8F4(void);
-extern void fn_1_5FC918(void);
-extern void fn_1_5FC9A0(void);
 void *lbl_1_data_15EF88[32] = {
     0, 0, (void *)fn_1_5FC65C, (void *)fn_1_5FC6E4, (void *)fn_1_5FC7A8, (void *)fn_1_5FC830, (void *)fn_1_5FC8F4,
     (void *)fn_1_5FC918, (void *)fn_1_5FC9A0, (void *)SeasonModeTools_CreatePlayerFilter, (void *)SeasonModeTools_CreateMatch, (void *)fn_1_690A50, (void

@@ -19,6 +19,7 @@
 #include "game/season/ui/travel_map.h"
 #include "game/ui/number_text.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture_group.h"
 #pragma cplusplus on
 struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 #pragma cplusplus reset
@@ -73,7 +74,6 @@ struct ObjVt14P {
 };
 #pragma cplusplus reset
 
-extern void Layout_LoadPoint(void *, s32, void *);
 extern s32 PitchResult_GetTypePicture(s32);
 extern void PitchTypeCounter_ShowCount(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -241,7 +241,7 @@ extern "C" void PitchZoneResult_BuildParts(u8 *self) {
     Picture_SetData(self + 0x3240, SurfBuilder_Build(*(void **)(self + 0x3340), 1));
     Vec1A6BBC v;
     Math_ClearVec4(&v);
-    Layout_LoadPoint(&v, 0x8DE, (void *)0x4000018C);
+    Layout_LoadPoint(&v, 0x8DE, 0x4000018C);
     for (i = 0; i < 5; i++) {
         for (j = 0; j < 5; j++) {
             f32 x = v.x + ((i << 5) - i);
@@ -439,7 +439,7 @@ void PitchZoneResult_SetZoneCount(void *arg0, u8 arg1, u8 arg2, s32 arg3) {
         arg3 = 999;
     }
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x8DE, (void *)0x4000018C);
+    Layout_LoadPoint(pos, 0x8DE, 0x4000018C);
     x = pos[0] + (f32)(arg1 * 31) + (f32)PitchZoneResult_GetNumberOffset(arg3);
     y = pos[1] + (f32)(arg2 * 33);
     obj = PitchZoneResult_GetZoneNumber(arg0, (u8 *)arg1, arg2);
@@ -454,7 +454,7 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec7678;
 struct Tbl7678 { s32 a, b, c, d, e, f; };
 struct Slot7678 { s32 x0; u8 pad4[0xC]; u8 sub[0xE0]; void *f0; void *f4; void *f8; void *fc; void *f100; struct { void *a; void *b; } pair[2]; u8 pad114[0xC]; };
 struct Self7678 { u8 pad[0x3360]; Slot7678 slot[8]; };
-extern "C" void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
+extern "C" void *Picture_AddFromFileAt(void *, s32, void *, f32, f32);
 extern "C" void PitchZoneResult_BuildCounters(void *self_) {
     s32 *ids = (s32 *)((u8 *)lbl_1_data_3FDF0);
     s32 i;
@@ -501,7 +501,7 @@ extern "C" void PitchZoneResult_BuildCounters(void *self_) {
         p = NumberText_Create(s->f0, 1, 0x10);
         NumberText_SetColor(p, 0);
         NumberText_SetAlign(p, 1);
-        Layout_LoadPoint(&pos, 0x8DE, sub);
+        Layout_LoadPoint(&pos, 0x8DE, (s32)sub);
         Pane_SetPosXY(p, pos.x, pos.y);
         Pane_SetRoot(p, 0);
         NumberText_SetValue(p, 0, 1, 0);
@@ -510,13 +510,13 @@ extern "C" void PitchZoneResult_BuildCounters(void *self_) {
         Math_ClearVec4(&b[1]);
         Math_ClearVec4(&a[0]);
         Math_ClearVec4(&a[1]);
-        Layout_LoadPoint(&b[0], 0x8DE, (void *)0x40000218);
-        Layout_LoadPoint(&b[1], 0x8DE, (void *)0x40000220);
-        Layout_LoadPoint(&a[0], 0x8DE, (void *)ids[3]);
-        Layout_LoadPoint(&a[1], 0x8DE, (void *)ids[4]);
+        Layout_LoadPoint(&b[0], 0x8DE, 0x40000218);
+        Layout_LoadPoint(&b[1], 0x8DE, 0x40000220);
+        Layout_LoadPoint(&a[0], 0x8DE, (s32)ids[3]);
+        Layout_LoadPoint(&a[1], 0x8DE, (s32)ids[4]);
         for (s32 j = 0; j < 2; j++) {
             void *q;
-            s->pair[j].a = Picture_AddFromFileAt(s->f4, 0x8DE, t->b, ((f32 (*)[4])a)[j][0], ((f32 (*)[4])a)[j][1]);
+            s->pair[j].a = Picture_AddFromFileAt(s->f4, 0x8DE, (void *)t->b, ((f32 (*)[4])a)[j][0], ((f32 (*)[4])a)[j][1]);
             q = NumberText_Create(s->f4, 1, 0x10);
             NumberText_SetColor(q, 0);
             NumberText_SetAlign(q, 1);
@@ -590,9 +590,9 @@ extern "C" void PitchTypeCounter_ShowCount(void *arg0, s32 arg1) {
     (*(VObj1A7BD8 **)(p + 0xF4))->v08(0);
     Math_ClearVec4(pos);
     if (*(s32 *)p == 0) {
-        Layout_LoadPoint(pos, 0x8DE, (void *)0x40000200);
+        Layout_LoadPoint(pos, 0x8DE, 0x40000200);
     } else {
-        Layout_LoadPoint(pos, 0x8DE, (void *)0x4000020C);
+        Layout_LoadPoint(pos, 0x8DE, 0x4000020C);
         pos[0] = pos[0] + (f32)PitchZoneResult_GetNumberOffset(arg1);
     }
     NumberText_SetValue(*(void **)(p + 0x100), arg1, 1, 0);
@@ -612,11 +612,11 @@ extern "C" void PitchTypeCounter_ShowTwoTypes(void *arg0, s32 arg1, s32 arg2, s3
     (*(VObj1A7BD8 **)(p + 0xF0))->v08(0);
     (*(VObj1A7BD8 **)(p + 0xF4))->v08(1);
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x8DE, (void *)0x40000218);
+    Layout_LoadPoint(pos, 0x8DE, 0x40000218);
     Picture_SetAutoPos(*(void **)(p + 0x104), 0);
     Picture_Load(*(void **)(p + 0x104), 0x8DE, PitchResult_GetTypePicture(arg1));
     NumberText_SetValue(*(void **)(p + 0x108), arg2, 1, 0);
-    Layout_LoadPoint(pos, 0x8DE, (void *)0x40000220);
+    Layout_LoadPoint(pos, 0x8DE, 0x40000220);
     Picture_SetAutoPos(*(void **)(p + 0x10C), 0);
     Picture_Load(*(void **)(p + 0x10C), 0x8DE, PitchResult_GetTypePicture(arg3));
     NumberText_SetValue(*(void **)(p + 0x110), arg4, 1, 0);

@@ -34,6 +34,11 @@
 #include "game/arrange/home_stadium_menu.h"
 #include "game/season/menu/season_team_setup_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/life/life_birth_date_picker.h"
+#include "game/season/menu/player_search_menu.h"
+#include "game/season/ui/season_team_cell.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -97,7 +102,7 @@ extern s32 Input_IsDataPressed(void *);
 extern void ListCursor_SetIndex(void *, s32);
 extern void Screen_SetState(void *, int);
 extern void __construct_array(void *, void *, void *, int, int);
-extern s32 SeasonMessagePanel_SetMessageText(void *, s32);
+extern void *SeasonMessagePanel_SetMessageText(void *, void *);
 /* lbl_1_data_15DF18 is six variables: start scale, end scale and frames of two animations */
 extern double cos(double);
 typedef struct { s32 a[160]; } B66F330;
@@ -147,23 +152,20 @@ typedef void (Obj6813::*Obj6813Fn)();
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
 void *OutgoingTradeMenu_Create(void *);
-void TradeOffer_SetPending(s32, s32);
+void TradeOffer_SetPending(void *, s32);
 void SeasonTradeState_SetRosterSelection(void *, s32);
 void SeasonTradeState_SetRosterSnapshot(void *, void *);
-s32 YesNoWindow_IsWaiting(s32);
-s32 YesNoWindow_ReadAnswer(s32);
-void CursorFrame_SetStill(s32, s32);
+void CursorFrame_SetStill(void *, s32);
 void TradeProposalMenu_SetStep(void *, s32);
 s32 ListCursor_GetIndex(void *);
 s32 TradeProposalMenu_IsPlayerOfferSlot(void *, s32);
-s32 PageArrows_GetIndex(s32);
+s32 PageArrows_GetIndex(void *);
 extern void TalkLog_SetEnabled(void *, s32);
 extern void Screen_SetState(void *, int);
 void SeasonScreen_RequestExtraFile(void *, s32);
 void SeasonScreen_RequestCommonFiles(void *);
 void SeasonScreen_Build(void *);
 extern s32 YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern void fn_1_4C488(s32, s32);
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
 typedef struct AbilityReview {
     s32 score;
@@ -199,7 +201,7 @@ extern void Screen_Update(void *);
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus on
 
@@ -344,7 +346,6 @@ extern s32 lbl_1_data_158288[4][17];
 #pragma dont_inline on
 
 void CursorFrame_SetKind(void *, s32);
-void fn_1_4C488(s32, s32);
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
@@ -358,7 +359,7 @@ s32 Rect_GetWidth(void *);
 
 #pragma pop
 
-extern u16 TradeOffer_GetPlayer(s32, s32, s32);
+extern u16 TradeOffer_GetPlayer(s32, void *, s32);
 extern void TradeOffer_Cancel(void *);
 
 #pragma dont_inline on
@@ -382,7 +383,7 @@ void SeasonScreen_Refresh(void *);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -445,7 +446,7 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 
 #pragma dont_inline on
 
@@ -557,13 +558,13 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-extern void *Screen_GetLayer(void *, int);
+extern s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Screen_GetLayer(void *, int);
-extern "C" s32 Season_CountDivisionTeams(s32, s32);
+extern "C" s32 Screen_GetLayer(void *, s32);
+extern "C" s32 Season_CountDivisionTeams(void *, s32);
 
 #pragma cplusplus reset
 
@@ -956,7 +957,7 @@ typedef struct RosterItem664 {
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void SeasonMessagePanel_SetCharacter(void *, s32);
@@ -1243,11 +1244,10 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern "C" s32 Rect_GetWidth(void *);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void *Screen_GetLayer(void *, int);
+extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void Window_AddPicture(void *, int, s32, int, s32);
 extern "C" void Window_SetImmediateDraw(void *, int);
-extern "C" void *SeasonTeamCell_New(void *, s32, u8);
 typedef struct { s32 a[4]; } V66D360 __attribute__((aligned(16)));
 typedef struct { f32 x, y, z, w; } F66D360 __attribute__((aligned(16)));
 
@@ -1533,7 +1533,7 @@ extern "C" void TradeProposalMenu_HandleOfferEditor(u8 *arg0) {
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
         if (((V66E0C4 *)arg0)->vfF8() != 0) {
-            CursorFrame_SetStill(*(s32 *)(arg0 + 0x3008), 1);
+            CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x3008)), 1);
             YesNoWindow_Open(*(void **)(arg0 + 0x300C), 1, 1);
             TradeProposalMenu_SetStep(arg0, 3);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -1729,7 +1729,7 @@ class S66E500 { public:
     virtual void vC0(s32, s32);
 };
 extern "C" {
-s32 PageArrows_GetIndex(s32);
+s32 PageArrows_GetIndex(void *);
 void SeasonScreen_OpenHelpOverlay(void *);
 void TradeProposalMenu_SetStep(void *arg0, s32 arg1);
 void SeasonTradeState_SetRosterSelection(void *arg0, s32 arg1);
@@ -1800,7 +1800,7 @@ extern "C" void TradeProposalMenu_HandleTradeRosterInput(u8 *self)
         n = ListCursor_GetIndex(self + 0x2C14);
         row = n / 4;
         idx = n % 4;
-        v = ((s32 *)(self + 0x2F04))[PageArrows_GetIndex(*(s32 *)(self + 0x2FBC))];
+        v = ((s32 *)(self + 0x2F04))[PageArrows_GetIndex((void *)(*(s32 *)(self + 0x2FBC)))];
         if (TradeProposalMenu_IsPlayerOfferSlot(self, n) != 0) {
             u16 *e = &((A66E500 *)self)->a[row][idx][v];
             if (*e != 0) {
@@ -1831,7 +1831,7 @@ extern "C" void TradeProposalMenu_HandleTradeRosterInput(u8 *self)
             idx = idx / 4;
             SeasonNumberSpinner_RefreshDigitCursor(((void **)(self + 0x3000))[idx]);
             other = idx;
-            idx = ((s32 *)(self + 0x2F04))[PageArrows_GetIndex(*(s32 *)(self + 0x2FBC))];
+            idx = ((s32 *)(self + 0x2F04))[PageArrows_GetIndex((void *)(*(s32 *)(self + 0x2FBC)))];
             other = !other;
             NumberSpinner_SetValue(*(void **)(self + other * 4 + 0x3000), 0);
             *(s32 *)(self + 0x2E00 + other * 0x80 + idx * 4) = 0;
@@ -1858,16 +1858,14 @@ s32 TradeProposalMenu_IsPlayerOfferSlot(void *arg0, s32 arg1) {
 /* Updates the selected trade roster column and refreshes the current offer. */
 void TradeProposalMenu_RefreshRosterSelection(void *arg0) {
     s32 ListCursor_GetIndex(void *);
-    s32 SeasonNumberSpinner_GetEditResult(s32);
-    s32 PageArrows_GetIndex(s32);
-    s32 NumberSpinner_GetValue(s32);
+    s32 PageArrows_GetIndex(void *);
     void TradeProposalMenu_RefreshOffer(void *);
     void TradeProposalMenu_SetStep(void *, s32);
     s32 i = ListCursor_GetIndex((u8 *)arg0 + 0x2C14) / 4;
     s32 j;
-    if (SeasonNumberSpinner_GetEditResult(((s32 *)((u8 *)arg0 + 0x3000))[i]) != 0) {
-        j = ((s32 *)((u8 *)arg0 + 0x2F04))[PageArrows_GetIndex(M2C_FIELD(arg0, s32 *, 0x2FBC))];
-        ((s32 (*)[32])((u8 *)arg0 + 0x2E00))[i][j] = NumberSpinner_GetValue(((s32 *)((u8 *)arg0 + 0x3000))[i]);
+    if (SeasonNumberSpinner_GetEditResult((void *)(((s32 *)((u8 *)arg0 + 0x3000))[i])) != 0) {
+        j = ((s32 *)((u8 *)arg0 + 0x2F04))[PageArrows_GetIndex((void *)M2C_FIELD(arg0, s32 *, 0x2FBC))];
+        ((s32 (*)[32])((u8 *)arg0 + 0x2E00))[i][j] = NumberSpinner_GetValue((void *)(((s32 *)((u8 *)arg0 + 0x3000))[i]));
         TradeProposalMenu_RefreshOffer(arg0);
         TradeProposalMenu_SetStep(arg0, 1);
     }
@@ -1898,12 +1896,12 @@ struct VObj66EA {
 };
 /* Withdraws the pending offer if the player confirms. */
 extern "C" void TradeProposalMenu_FinishWithdrawPrompt(VObj66EA *arg0) {
-    if (YesNoWindow_IsWaiting(*(s32 *)((u8 *)arg0 + 0x300C)) == 0) {
-        if (YesNoWindow_ReadAnswer(*(s32 *)((u8 *)arg0 + 0x300C)) != 0) {
+    if (YesNoWindow_IsWaiting((void *)(*(s32 *)((u8 *)arg0 + 0x300C))) == 0) {
+        if (YesNoWindow_ReadAnswer((void *)(*(s32 *)((u8 *)arg0 + 0x300C))) != 0) {
             arg0->vf100();
             TradeProposalMenu_ReturnToTeamPicker(arg0);
         } else {
-            CursorFrame_SetStill(*(s32 *)((u8 *)arg0 + 0x3008), 0);
+            CursorFrame_SetStill((void *)(*(s32 *)((u8 *)arg0 + 0x3008)), 0);
             TradeProposalMenu_SetStep(arg0, 0);
         }
     }
@@ -1921,7 +1919,7 @@ extern "C" void TradeProposalMenu_ReturnToTeamPicker(VObj66EA *arg0) {
 
 /* Marks the user’s offer as waiting for an answer. */
 void TradeProposalMenu_MarkOfferPending(void) {
-    TradeOffer_SetPending((s32)Season_GetUserTeam(), 1);
+    TradeOffer_SetPending((void *)Season_GetUserTeam(), 1);
 }
 
 /* Gets the player selected in the current trade roster column. */
@@ -1929,7 +1927,7 @@ u16 TradeProposalMenu_GetSelectedRosterPlayer(u8 *arg0) {
     s32 i = ListCursor_GetIndex(arg0 + 0x2C14);
     s32 j;
     if (TradeProposalMenu_IsPlayerOfferSlot(arg0, i) != 0) {
-        j = ((s32 *)(arg0 + 0x2F04))[PageArrows_GetIndex(*(s32 *)(arg0 + 0x2FBC))];
+        j = ((s32 *)(arg0 + 0x2F04))[PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2FBC)))];
         return ((u16 (*)[3][32])(arg0 + 0x2C80))[i / 4][i % 4][j];
     }
     return 0;
@@ -1956,21 +1954,19 @@ typedef struct Scene_66EBDC {
     void *counters[2];
 } Scene_66EBDC;
 extern "C" {
-void SeasonTeamCell_SetTeam(void *, void *, s32, s32);
 void SeasonTradeState_SetPartnerTeam(u8 *, s32);
 void NumberText_SetSymbol(void *, s32);
 void PlayerNameCard_ShowPlayer(void *, void *);
 s32 Contract_GetSalary(u32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void TradeOffer_ClearPlayers(void *);
-void RosterPlan_LoadTeam(void *, s32, s32);
+void RosterPlan_LoadTeam(void *, void *, s32);
 void TradeOffer_SetPlayer(s32, void *, s32, s32);
 void TradeOffer_SetMoney(s32, void *, s32, s32);
 s32 Trade_CalcAcceptChance(void *);
 }
 #pragma cplusplus on
 extern "C" {
-void SeasonTeamCell_SetTeam(void *, void *, s32, s32);
 void SeasonTradeState_SetPartnerTeam(u8 *, s32);
 }
 /* Updates the displayed offer and checks whether both teams can make the trade. */
@@ -1989,8 +1985,8 @@ extern "C" void TradeProposalMenu_RefreshOffer(void *self_) {
 
     self = (Scene_66EBDC *)self_;
     game = Season_GetUserTeam();
-    id = self->listed[PageArrows_GetIndex(self->grid)];
-    SeasonTeamCell_SetTeam(self->panels[1], (void *)id, 2, 0);
+    id = self->listed[PageArrows_GetIndex((void *)self->grid)];
+    SeasonTeamCell_SetTeam(self->panels[1], (s32)id, 2, 0);
     SeasonTradeState_SetPartnerTeam((u8 *)SeasonTradeState_Get(), id);
     for (i = 0; i < 3; i++) {
         if (self->plays[0][i][id] == 0) {
@@ -2018,7 +2014,7 @@ extern "C" void TradeProposalMenu_RefreshOffer(void *self_) {
         }
     } else {
         TradeOffer_ClearPlayers(game);
-        RosterPlan_LoadTeam(RosterPlan_GetShared(), id, 0);
+        RosterPlan_LoadTeam(RosterPlan_GetShared(), (void *)id, 0);
         for (i = 0; i < 3; i++) {
             if (self->plays[0][i][id] != 0) {
                 TradeOffer_SetPlayer(sides[0], game, n0, self->plays[0][i][id]);
@@ -2101,8 +2097,8 @@ int fn_1_66F148(arg0, arg1)
 u8 *arg0;
 s32 arg1;
 {
-    extern s32 SeasonMessagePanel_SetMessageText(void *, s32);
-    SeasonMessagePanel_SetMessageText(*(void **)(arg0 + 0x2FC0), ((s32 (*)(s32))Text_GetSeasonText)(0x19));
+    extern void *SeasonMessagePanel_SetMessageText(void *, void *);
+    SeasonMessagePanel_SetMessageText(*(void **)(arg0 + 0x2FC0), (void *)(((s32 (*)(s32))Text_GetSeasonText)(0x19)));
 }
 
 #pragma use_lmw_stmw on
@@ -2112,7 +2108,7 @@ void TradeProposalMenu_LoadPartnerTeams(arg0)
 u8 *arg0;
 {
     extern s32 *Season_GetDivisionTeams(s32, s32);
-    extern s32 Season_CountDivisionTeams(s32, s32);
+    extern s32 Season_CountDivisionTeams(void *, s32);
     B66F330 buf;
     s32 i;
     s32 team;
@@ -2132,7 +2128,7 @@ u8 *arg0;
         for (team = 0; team < 2; team++) {
             for (i = 0; i < 3; i++) {
                 list = Season_GetDivisionTeams(team, i);
-                num = Season_CountDivisionTeams(team, i);
+                num = Season_CountDivisionTeams((void *)team, i);
                 for (k = 0; k < num; k++) {
                     id = list[k];
                     if (TradeOffer_IsToUser((void *)id) == 0 && id != (s32)Season_GetUserTeam()) {
@@ -2173,7 +2169,7 @@ void TradeProposalMenu_LockOfferPartner(void *arg0, int arg1, int arg2, void *ar
     *(s32 *)(p + 0x2F88) = 0;
     *(s32 *)(p + 0x2F00) = arg1;
 }
-s32 TradeOffer_GetMoney(s32, s32);
+s32 TradeOffer_GetMoney(s32, void *);
 typedef struct { u8 pad[0x2C80]; u16 a[3][0x20]; u16 b[3][0x20]; s32 c[0x20]; s32 d[0x20]; } S66F37C;
 /* Loads the players and cash offered by each team. */
 void TradeProposalMenu_LoadOfferPlayersAndCash(void * p_, void * id_, void * idx_, int flag_) {
@@ -2183,23 +2179,23 @@ void TradeProposalMenu_LoadOfferPlayersAndCash(void * p_, void * id_, void * idx
     s32 flag = (s32)flag_;
     S66F37C *s = (S66F37C *)p;
     if (flag != 0) {
-        s->b[0][idx] = TradeOffer_GetPlayer(1, id, 0);
-        s->b[1][idx] = TradeOffer_GetPlayer(1, id, 1);
-        s->b[2][idx] = TradeOffer_GetPlayer(1, id, 2);
-        s->a[0][idx] = TradeOffer_GetPlayer(0, id, 0);
-        s->a[1][idx] = TradeOffer_GetPlayer(0, id, 1);
-        s->a[2][idx] = TradeOffer_GetPlayer(0, id, 2);
-        s->d[idx] = TradeOffer_GetMoney(1, id);
-        s->c[idx] = TradeOffer_GetMoney(0, id);
+        s->b[0][idx] = TradeOffer_GetPlayer(1, (void *)id, 0);
+        s->b[1][idx] = TradeOffer_GetPlayer(1, (void *)id, 1);
+        s->b[2][idx] = TradeOffer_GetPlayer(1, (void *)id, 2);
+        s->a[0][idx] = TradeOffer_GetPlayer(0, (void *)id, 0);
+        s->a[1][idx] = TradeOffer_GetPlayer(0, (void *)id, 1);
+        s->a[2][idx] = TradeOffer_GetPlayer(0, (void *)id, 2);
+        s->d[idx] = TradeOffer_GetMoney(1, (void *)id);
+        s->c[idx] = TradeOffer_GetMoney(0, (void *)id);
     } else {
-        s->b[0][idx] = TradeOffer_GetPlayer(0, id, 0);
-        s->b[1][idx] = TradeOffer_GetPlayer(0, id, 1);
-        s->b[2][idx] = TradeOffer_GetPlayer(0, id, 2);
-        s->a[0][idx] = TradeOffer_GetPlayer(1, id, 0);
-        s->a[1][idx] = TradeOffer_GetPlayer(1, id, 1);
-        s->a[2][idx] = TradeOffer_GetPlayer(1, id, 2);
-        s->d[idx] = TradeOffer_GetMoney(0, id);
-        s->c[idx] = TradeOffer_GetMoney(1, id);
+        s->b[0][idx] = TradeOffer_GetPlayer(0, (void *)id, 0);
+        s->b[1][idx] = TradeOffer_GetPlayer(0, (void *)id, 1);
+        s->b[2][idx] = TradeOffer_GetPlayer(0, (void *)id, 2);
+        s->a[0][idx] = TradeOffer_GetPlayer(1, (void *)id, 0);
+        s->a[1][idx] = TradeOffer_GetPlayer(1, (void *)id, 1);
+        s->a[2][idx] = TradeOffer_GetPlayer(1, (void *)id, 2);
+        s->d[idx] = TradeOffer_GetMoney(0, (void *)id);
+        s->c[idx] = TradeOffer_GetMoney(1, (void *)id);
     }
 }
 
@@ -2254,7 +2250,7 @@ typedef struct Scene_66F580 {
     s32 sound;
 } Scene_66F580;
 extern "C" {
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 void Window_SetImmediateDraw(void *, int);
 void Window_AddPanelByPair(void *, s32, s32 *, s32, s32);
 void Window_AddTextArray(void *, void *, void *, s32, void *, s32 *);
@@ -2266,14 +2262,11 @@ void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void SeasonLayout_GetColumnFirstCellPosition(void *, s32, s32 *, s32, s32);
 void Pane_SetPos(void *, void *);
 void NumberText_SetAlign(void *, s32);
-void *SeasonTeamCell_New(void *, s32, u8);
 void SeasonTeamCell_PlaceAt(void *, void *);
 void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 void SeasonMessagePanel_SetCharacter(void *, s32);
 void *NumberSpinner_New(void *, void *, s32, s32, s32);
-void *NumberSpinner_GetNode(void *);
 s32 YesNoWindow_Add(void *, s32, s32, s32, s32);
-void fn_1_4C488(s32, s32);
 }
 typedef struct { s32 id[2]; } __attribute__((aligned(8))) Pair_66F580;
 typedef struct { s32 id[4]; } __attribute__((aligned(8))) Quad_66F580;
@@ -2303,7 +2296,7 @@ extern "C" void TradeProposalMenu_BuildTradePanels(void *self_) {
     Pair_66F580 starPos = { { 0x40062168, 0x4006216C } };
     s32 helpPos = 0x4006221C;
     Scene_66F580 *self = (Scene_66F580 *)self_;
-    self->window = ((WindowFn_66F580)Window_New)(Screen_GetLayer(self, 9));
+    self->window = ((WindowFn_66F580)Window_New)((void *)Screen_GetLayer(self, 9));
     Window_SetImmediateDraw(self->window, 0);
     Pane_SetRoot(self->window, 0);
     Window_AddPanelByPair(self->window, 0x368, cornerA.id, 0, 2);
@@ -2321,17 +2314,17 @@ extern "C" void TradeProposalMenu_BuildTradePanels(void *self_) {
     Window_FlushBatch(self->window);
     for (s32 i = 0; i < self->iconCount; i++) {
         if (self->mode == 0) {
-            self->icons[i] = Picture_AddFromFile(Screen_GetLayer(self, 0xC), 0x368, iconPicsA_66D984[i], iconPos.id[i]);
+            self->icons[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0x368, iconPicsA_66D984[i], iconPos.id[i]);
         } else if (self->mode == 1) {
-            self->icons[i] = Picture_AddFromFile(Screen_GetLayer(self, 0xC), 0x368, iconPicsB_66D984[i], iconPos.id[1]);
+            self->icons[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0x368, iconPicsB_66D984[i], iconPos.id[1]);
         } else if (self->mode == 2) {
-            self->icons[i] = Picture_AddFromFile(Screen_GetLayer(self, 0xC), 0x368, iconPicsC_66D984[i], iconPos.id[i]);
+            self->icons[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0x368, iconPicsC_66D984[i], iconPos.id[i]);
         }
     }
     if (self->mode == 0) {
-        self->bar = (Item_66F580 *)Picture_AddFromFile(Screen_GetLayer(self, 0xC), 0x368, barPic_66D984[0], iconPos.id[1]);
+        self->bar = (Item_66F580 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0x368, barPic_66D984[0], iconPos.id[1]);
     } else {
-        self->bar = (Item_66F580 *)Picture_AddFromFile(Screen_GetLayer(self, 0xC), 0x368, barPic_66D984[0], iconPos.id[0]);
+        self->bar = (Item_66F580 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0x368, barPic_66D984[0], iconPos.id[0]);
     }
     self->bar->show(0);
     Point_66F580 pos;
@@ -2340,12 +2333,12 @@ extern "C" void TradeProposalMenu_BuildTradePanels(void *self_) {
     f32 step = (f32)Rect_GetWidth(&placeA);
     for (s32 i = 0; i < 5; i++) {
         SeasonLayout_GetPicturePosition(&pos, 0x368, starPos.id[0]);
-        self->stars[i] = (Item_66F580 *)Picture_AddFromFile(Screen_GetLayer(self, 9), 0x368, starPic, 0);
+        self->stars[i] = (Item_66F580 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x368, starPic, 0);
         pos.x += step * (f32)i;
         self->stars[i]->show(0);
         Pane_SetPos(self->stars[i], &pos);
     }
-    self->title = NumberText_Create(Screen_GetLayer(self, 9), 0, 0x10);
+    self->title = NumberText_Create((void *)Screen_GetLayer(self, 9), 0, 0x10);
     Pane_SetRoot(self->title, 0);
     Place_66F580 placeB;
     SeasonLayout_GetPicturePosition(&placeB, 0x368, namePos[2]);
@@ -2353,7 +2346,7 @@ extern "C" void TradeProposalMenu_BuildTradePanels(void *self_) {
     NumberText_SetAlign(self->title, 1);
     NumberText_SetColor(self->title, 3);
     for (s32 i = 0; i < 2; i++) {
-        self->names[i] = NumberText_Create(Screen_GetLayer(self, 9), 0, 0x10);
+        self->names[i] = NumberText_Create((void *)Screen_GetLayer(self, 9), 0, 0x10);
         Pane_SetRoot(self->names[i], 0);
         Place_66F580 placeC;
         SeasonLayout_GetPicturePosition(&placeC, 0x368, namePos[i]);
@@ -2362,7 +2355,7 @@ extern "C" void TradeProposalMenu_BuildTradePanels(void *self_) {
         NumberText_SetColor(self->names[i], 4);
     }
     for (s32 i = 0; i < 2; i++) {
-        self->panels[i] = SeasonTeamCell_New(Screen_GetLayer(self, 9), 2, 1);
+        self->panels[i] = SeasonTeamCell_New((void *)Screen_GetLayer(self, 9), 2, 1);
         Pane_SetRoot(self->panels[i], 0);
         Place_66F580 placeD;
         SeasonLayout_GetPicturePosition(&placeD, 0x368, panelPos.id[i]);
@@ -2380,10 +2373,10 @@ extern "C" void TradeProposalMenu_BuildTradePanels(void *self_) {
             Place_66F580 placeF;
             SeasonLayout_GetColumnFirstCellPosition(&placeF, 0x368, slotStep, j + i * 3, 3);
             Math_CopyVec4_F118(&area[2], &placeF);
-            self->slots[i][j] = PlayerNameCard_New(Screen_GetLayer(self, 9));
+            self->slots[i][j] = PlayerNameCard_New((void *)Screen_GetLayer(self, 9));
             Pane_SetRoot(self->slots[i][j], 0);
             PlayerNameCard_PlacePartsAt(self->slots[i][j], &flags.a, &area[0]);
-            self->labels[i][j] = NumberText_Create(Screen_GetLayer(self, 9), 0, 0x10);
+            self->labels[i][j] = NumberText_Create((void *)Screen_GetLayer(self, 9), 0, 0x10);
             Pane_SetRoot(self->labels[i][j], 0);
             Place_66F580 placeG;
             SeasonLayout_GetColumnFirstCellPosition(&placeG, 0x368, labelPos, j + i * 3, 3);
@@ -2391,13 +2384,13 @@ extern "C" void TradeProposalMenu_BuildTradePanels(void *self_) {
             NumberText_SetAlign(self->labels[i][j], 1);
         }
     }
-    self->grid = SeasonHelpArrows_New(Screen_GetLayer(self, 9));
+    self->grid = SeasonHelpArrows_New((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->grid, 0);
     PageArrows_MoveIconsToLayout(self->grid, 0x368, gridArea.id);
     SeasonHelpArrows_SetButtonPositions(self->grid, 0x368, gridCells.id);
-    self->cursor = CursorFrame_New(Screen_GetLayer(self, 9), 0);
+    self->cursor = CursorFrame_New((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(self->cursor, 0);
-    self->help = SeasonMessagePanel_New(self, Screen_GetLayer(self, 9));
+    self->help = SeasonMessagePanel_New(self, (void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->help, 0);
     Place_66F580 placeH;
     SeasonLayout_GetPicturePosition(&placeH, 0x368, helpPos);
@@ -2405,13 +2398,13 @@ extern "C" void TradeProposalMenu_BuildTradePanels(void *self_) {
     SeasonMessagePanel_SetCharacter(self->help, 3);
     for (s32 i = 0; i < 2; i++) {
         s32 digits = Math_CountDecimalDigits(9999999);
-        self->counters[i] = NumberSpinner_New(self, Screen_GetLayer(self, 9), digits - 1, 0, 0);
+        self->counters[i] = NumberSpinner_New(self, (void *)Screen_GetLayer(self, 9), digits - 1, 0, 0);
         Place_66F580 placeI;
         SeasonLayout_GetPicturePosition(&placeI, 0x368, counterPos.id[i]);
-        Pane_SetPos(NumberSpinner_GetNode(self->counters[i]), &placeI);
+        Pane_SetPos((void *)NumberSpinner_GetNode(self->counters[i]), &placeI);
     }
-    self->sound = YesNoWindow_Add(Screen_GetLayer(self, 0xD), 1, 5, 0, 0);
-    fn_1_4C488(self->sound, 0);
+    self->sound = YesNoWindow_Add((void *)Screen_GetLayer(self, 0xD), 1, 5, 0, 0);
+    fn_1_4C488((void *)self->sound, 0);
 }
 #pragma cplusplus reset
 #pragma fp_contract reset
@@ -2428,7 +2421,6 @@ extern "C" void *SeasonTradeState_GetRosterSelection(u8 *arg0);
 
 struct V66FF18 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void b0(); virtual void b1(); virtual void b2(); virtual void vf3C(s32); virtual void vf40(s32); };
 struct V66FF18b { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15(); virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19(); virtual void a20(); virtual void a21(); virtual void a22(); virtual void a23(); virtual void a24(); virtual void a25(); virtual void a26(); virtual void a27(); virtual void a28(); virtual void a29(); virtual void a30(); virtual void a31(); virtual void a32(); virtual void a33(); virtual void a34(); virtual void a35(); virtual void a36(); virtual void a37(); virtual void a38(); virtual void a39(); virtual void a40(); virtual void a41(); virtual void a42(); virtual void a43(); virtual void a44(); virtual void a45(); virtual void a46(); virtual void a47(); virtual void a48(); virtual void a49(); virtual void a50(); virtual void a51(); virtual void a52(); virtual void a53(); virtual void a54(); virtual void a55(); virtual void a56(); virtual void a57(); virtual void vfF0(); };
-extern "C" void SeasonTeamCell_SetTeam(void *, void *, s32, s32);
 /* Prepares the proposal’s button and player selection cursors. */
 extern "C" void TradeProposalMenu_InitTradeSelectors(void *p_) {
 
@@ -2457,8 +2449,8 @@ extern "C" void TradeProposalMenu_InitTradeSelectors(void *p_) {
     NumberText_SetValue(*(void **)(p + 0x2FCC), Finance_CalcPayroll(), 1, 0);
     SeasonNumberSpinner_SetValueRange(*(void **)(p + 0x3000), n > 0 ? n : 0, 0);
     SeasonNumberSpinner_SetValueRange(*(void **)(p + 0x3004), 999999, 0);
-    SeasonTeamCell_SetTeam(*(void **)(p + 0x2FB4), team, 2, 0);
-    SeasonTeamCell_SetTeam(*(void **)(p + 0x2FB8), (void *)item, 2, 0);
+    SeasonTeamCell_SetTeam(*(void **)(p + 0x2FB4), (s32)team, 2, 0);
+    SeasonTeamCell_SetTeam(*(void **)(p + 0x2FB8), (s32)item, 2, 0);
     ((V66FF18b *)p)->vfF0();
     TradeProposalMenu_RefreshOffer(p);
     r = (s32)SeasonTradeState_GetRosterSelection((u8 *)SeasonTradeState_Get());
@@ -2529,7 +2521,7 @@ void OutgoingTradeMenu_WithdrawOffer(void *arg0) {
 }
 
 void *TradeOffer_GetDaysLeft(void);
-void Trade_Make(void *);
+void Trade_Make(s32);
 s32 IncomingTradeMenu_GetSelectedButton(void *);
 void *IncomingTradeMenu_GetBlockedTradeMark(u8 *arg0);
 void *OutgoingTradeMenu_GetDaysDisplay(u8 *arg0);
@@ -2610,7 +2602,7 @@ void IncomingTradeMenu_AcceptOffer(void *arg0) {
     a = SeasonTradeState_GetPartnerTeam();
     r = IncomingTradeMenu_GetSelectedButton(arg0);
     if (r == 0) {
-        Trade_Make(a);
+        Trade_Make((s32)a);
         TradeProposalMenu_ClearOfferPlayersAndCash(arg0, a);
     } else if (r == 1) {
         TradeOffer_Cancel(a);

@@ -103,6 +103,11 @@ s32 BatterExtraMotions_GetFile(void *);
 s32 CatcherMotions_GetFile(void *);
 s32 UmpireMotions_GetFile(void *);
 void *Commentary_New(void *, s32);
+s32 BattingForm_GetFile(void *);
+s32 PitchingForm_GetFile(void *);
+s32 PitchingForm_GetMotion(void *, s32);
+s32 PitchingForm_GetWarmUpSetReturnClip(void *);
+s32 PitchingForm_GetWarmUpSetFinishClip(void *);
 
 #ifdef __cplusplus
 }

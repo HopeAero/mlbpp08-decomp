@@ -15,6 +15,7 @@ void *FieldScene_FindFielderSlot(void *, u8 *, s32);
 void BenchPlayers_SeatFromReplay(void *, s32, void *);
 void BenchPlayers_UpdateClipping(void *);
 void BenchPlayers_SetVisible(void *, s32);
+void *FieldScene_FindFielder(void *, void *, s32);
 
 #ifdef __cplusplus
 }

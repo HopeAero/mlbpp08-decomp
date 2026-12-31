@@ -12,6 +12,12 @@
 #include "game/ui/stretch_frame.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/look_preview.h"
+#include "game/match/state/exhibition_match_state.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/screen.h"
+#include "game/season/injuries_and_player_worth.h"
 
 extern void Memory_Delete();
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -173,7 +179,6 @@ struct ObjF6EF4 {
 extern "C" void *fn_1_1B450(void *);
 extern "C" void MenuScreen_BuildParts(void *);
 extern "C" void LineupMenu_BuildCards(void *);
-extern "C" void PlayerSheet_SetController(void *, s32);
 extern "C" u8 LineupMenuFlags_HasHeader(u8 *arg0);
 extern "C" u8 LineupMenuFlags_HasTeamBanner(u8 *arg0);
 extern "C" u8 LineupMenuFlags_HasControlTag(u8 *arg0);
@@ -185,9 +190,8 @@ extern "C" void LineupMenu_BuildTeamLogo(void *arg0, void *arg1);
 extern "C" s32 fn_1_E4F78(void);
 extern "C" void *fn_1_E4E08(void *);
 extern "C" void LineupMenu_BuildControlTag(ObjF6EF4 *arg0);
-extern "C" s32 Match_GetSide(s32);
+extern "C" u8 *Match_GetSide(s32);
 extern "C" s32 fn_1_E4DE8(void *);
-extern "C" void Task_Update(s32);
 extern "C" s32 Input_GetSidePort(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
@@ -199,7 +203,7 @@ extern "C" u8 LineupMenu_GetTeam(ObjF6EF4 *arg0) {
 /* Updates the full player sheet overlay and closes it when pressing A or B. */
 extern "C" void LineupMenu_UpdateSheet(ObjF6EF4 *arg0) {
     s32 p;
-    Task_Update(fn_1_E4DE8(arg0));
+    Task_Update((void *)fn_1_E4DE8(arg0));
     p = Input_GetSidePort(arg0->vfDC());
     if (Input_IsAcceptPressed(p) != 0 || Input_IsCancelPressed(p) != 0) {
         arg0->vf6C();
@@ -292,11 +296,10 @@ extern "C" void LineupMenu_BuildHeader(void *arg0) {
     Screen_AddPictureGroupAt(arg0, 0x69B, 0x4001981C, 7, a[0], a[1]);
 }
 
-extern "C" s32 TeamLogo_CreateForMatch(void *, s32, s32, s32, f32, f32);
 /* Creates the background team logo widget for the active lineup side. */
 extern "C" void LineupMenu_CreateTeamLogo(ObjF6EF4 *arg0, void *arg1, f32 x, f32 y) {
     s32 a = arg0->vfDC();
-    *(s32 *)((u8 *)arg0 + 0x2948) = TeamLogo_CreateForMatch(arg1, arg0->vfE0(), 2, a, x, y);
+    *(s32 *)((u8 *)arg0 + 0x2948) = (s32)TeamLogo_CreateForMatch(arg1, arg0->vfE0(), 2, a, x, y);
 }
 #pragma cplusplus reset
 
@@ -335,9 +338,6 @@ s32 LineupMenu_GetTeamLogo(void *arg0) {
 #pragma cplusplus on
 extern "C" void *Match_GetControlMode(void);
 extern "C" void *Match_GetGameMode(void);
-extern "C" void *ControlTag_PickOwner(void *, void *, s32);
-extern "C" void *ControlTag_GetPicture(void *, s32);
-extern "C" void Screen_AddLoadedPictureAt(void *, void *, s32, f32, f32);
 struct SlotF70AC {
     u8 pad00[0xE0];
     void *window;
@@ -348,9 +348,8 @@ struct MenuF70AC {
     u8 pad00[0x2950];
     SlotF70AC slots[2];
 };
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
-extern "C" void *PlayerCard_GetNode(void *);
+extern "C" s32 PlayerCard_GetNode(void *);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" BOOL LineupMenuFlags_IsPitcherCard(u8 *arg0);
 extern "C" void PlayerCard_SetController(void *arg0, s32 arg1);
@@ -364,7 +363,7 @@ extern "C" void LineupMenu_BuildControlTag(ObjF6EF4 *arg0) {
     Layout_LoadPoint(a, 0x69B, 0x40019660);
     Layout_LoadPoint(b, 0x69B, 0x40019668);
     Vec_AddSelf(b, a);
-    Screen_AddLoadedPictureAt(arg0, ControlTag_GetPicture(ControlTag_PickOwner(Match_GetGameMode(), Match_GetControlMode(), arg0->vfDC()), 0), 7, b[0], b[1]);
+    Screen_AddLoadedPictureAt(arg0, ControlTag_GetPicture((s32)((void *)ControlTag_PickOwner((s32)Match_GetGameMode(), (s32)Match_GetControlMode(), arg0->vfDC())), 0), 7, b[0], b[1]);
 }
 
 #pragma cplusplus on
@@ -379,11 +378,11 @@ extern "C" void LineupMenu_BuildCards(void *arg0) {
 
     for (i = 0; i < 2; i++) {
         SlotF70AC *slot = &menu->slots[i];
-        Screen_AttachNode(slot, Screen_GetLayer(arg0, 0xD));
+        Screen_AttachNode(slot, (void *)Screen_GetLayer(arg0, 0xD));
         Pane_SetRoot(slot, 0);
         window = PlayerCard_CreateIn(arg0, slot, single, noData, 0);
         PlayerCard_SetController(window, Input_GetSidePort(((ObjF6EF4 *)arg0)->vfDC()));
-        Pane_SetRoot(PlayerCard_GetNode(window), 0);
+        Pane_SetRoot((void *)PlayerCard_GetNode(window), 0);
         cursor = CursorFrame_New(slot, 7);
         Pane_SetRoot(cursor, 0);
         menu->slots[i].window = window;
@@ -448,16 +447,14 @@ extern "C" void LineupMenu_SetCardVisible(u8 *arg0, s32 arg1, s32 arg2) {
 
 u8 Condition_GetInjuryType(u32 *arg0);
 s32 PlayerCard_GetPage(void *arg0);
-s32 Match_GetSide(s32);
+u8 *Match_GetSide(s32);
 void *Match_GetGameMode(void);
 void *Match_GetPlayer(s32, s32);
 u8 Contract_GetYearsWithTeam(u16);
-extern u32 *Player_GetConditionData(u16);
 extern u16 Contract_GetSalary(u16);
 extern void PlayerCard_SetPlayerWithContract(s32, s32, s32, u8, u16);
 extern void PlayerCard_SetInjury(s32, u8);
-extern void PlayerCard_SetPlayer(s32, s32);
-extern void PlayerCard_SetPage(s32, s32);
+extern void PlayerCard_SetPlayer(void *, void *);
 extern u8 Condition_GetInjury(u32 *);
 #pragma cplusplus on
 struct MgrF72F8 {
@@ -480,7 +477,7 @@ extern "C" void LineupMenu_ShowSideCardPlayer(void *arg0, s32 arg1, s32 arg2, u8
     s32 e;
 
     obj = LineupMenu_GetCard((u8 *)arg0, arg1);
-    p = (u8 *)Match_GetPlayer(Match_GetSide(arg2), arg3);
+    p = (u8 *)Match_GetPlayer((s32)Match_GetSide(arg2), arg3);
     a = 0;
     b = 0;
     if (p != NULL) {
@@ -489,7 +486,7 @@ extern "C" void LineupMenu_ShowSideCardPlayer(void *arg0, s32 arg1, s32 arg2, u8
     }
     if ((s32)Match_GetGameMode() == 1) {
         id = *(u16 *)p;
-        rec = Player_GetConditionData(id);
+        rec = (u32 *)Player_GetConditionData((u16)id);
         c = ((MgrF72F8 *)Season_GetMode())->vf14(a);
         d = Contract_GetYearsWithTeam(id);
         e = Contract_GetSalary(id);
@@ -498,11 +495,11 @@ extern "C" void LineupMenu_ShowSideCardPlayer(void *arg0, s32 arg1, s32 arg2, u8
             PlayerCard_SetInjury(obj, Condition_GetInjury(rec));
         }
     } else {
-        PlayerCard_SetPlayer(obj, a);
+        PlayerCard_SetPlayer((void *)obj, (void *)a);
     }
     PlayerCard_SetInjury(obj, b);
     if (arg1 == 1) {
-        PlayerCard_SetPage(obj, PlayerCard_GetPage((void *)LineupMenu_GetCard((u8 *)arg0, 0)));
+        PlayerCard_SetPage((void *)obj, PlayerCard_GetPage((void *)LineupMenu_GetCard((u8 *)arg0, 0)));
     }
 }
 #pragma use_lmw_stmw reset
@@ -597,16 +594,15 @@ public:
 #pragma cplusplus reset
 u8 *LineupBackup_GetEntry(u8 *arg0, s32 arg1);
 u8 *LineupBackup_GetGroups(u8 *arg0);
-extern void Lineup_SetEntry(u8, s16, s32);
-extern void Lineup_SetGroups(s32, s32);
+extern void Lineup_SetGroups(s32, void *);
 extern void LineupMenu_ShowSideCardPlayer(void *, s32, s32, u8);
 extern void LineupMenu_ShowSideSheetPlayer(void *, s32, u8);
 extern void *LineupBackup_Init(void *);
 extern void LineupBackup_SetEntry(u8 *, s32, s32);
 extern void Lineup_BackupGroups(u8 *, s32);
 void LineupGroups_Copy(u8 *dst, u8 *__restrict src);
-extern s32 Lineup_GetRow(u8, s16);
-extern s32 Match_GetLineupGroups(s32);
+extern u8 *Lineup_GetRow(s32, s16);
+extern s8 *Match_GetLineupGroups(s32);
 extern void *Memory_New(u32);
 /* Gets the currently displayed page index of a player card. */
 s32 PlayerCard_GetPage(void *arg0) {
@@ -626,9 +622,8 @@ extern "C" void LineupMenu_ShowSheetPlayer(F77F4Obj *arg0, u8 arg1) {
 
 extern "C" void *Match_GetPlayer(s32, s32);
 extern "C" u8 Contract_GetYearsWithTeam(u16);
-extern "C" void PlayerSheet_ShowPlayerWithYears(void *, s32, s32);
-extern "C" void PlayerSheet_ShowPlayer(void *, s32);
-extern "C" void PlayerSheet_SetInjury(void *, s32);
+extern "C" void PlayerSheet_ShowPlayer(void *, void *);
+extern "C" void PlayerSheet_SetInjury(void *, void *);
 /* Fills the full player sheet with a player from a given team side, including Season years and injury. */
 void LineupMenu_ShowSideSheetPlayer(void *self, s32 arg1, u8 arg2) {
     u8 *p;
@@ -636,7 +631,7 @@ void LineupMenu_ShowSideSheetPlayer(void *self, s32 arg1, u8 arg2) {
     s32 b;
     ((ObjF6EF4 *)self)->vfD0();
     if (fn_1_E4F78() != 0) {
-        p = (u8 *)Match_GetPlayer(Match_GetSide(arg1), arg2);
+        p = (u8 *)Match_GetPlayer((s32)Match_GetSide(arg1), arg2);
         a = 0;
         b = 0;
         if (p != 0) {
@@ -645,11 +640,11 @@ void LineupMenu_ShowSideSheetPlayer(void *self, s32 arg1, u8 arg2) {
         }
         if ((s32)Match_GetGameMode() == 1) {
             p = (u8 *)(u32)Contract_GetYearsWithTeam(*(u16 *)p);
-            PlayerSheet_ShowPlayerWithYears(fn_1_E4E08(self), a, (s32)p);
+            PlayerSheet_ShowPlayerWithYears(fn_1_E4E08(self), (void *)a, (s32)p);
         } else {
-            PlayerSheet_ShowPlayer(fn_1_E4E08(self), a);
+            PlayerSheet_ShowPlayer(fn_1_E4E08(self), (void *)a);
         }
-        PlayerSheet_SetInjury(fn_1_E4E08(self), b);
+        PlayerSheet_SetInjury(fn_1_E4E08(self), (void *)b);
     }
 }
 
@@ -665,9 +660,9 @@ extern "C" void LineupMenu_SaveBackup(F77F4Obj *arg0) {
         arg0->unk2B30 = (u8 *)p;
     }
     for (i = 0; i < 40; i++) {
-        LineupBackup_SetEntry(arg0->unk2B30, (u8)i, Lineup_GetRow((u8)arg0->vfD4(), (s16)i));
+        LineupBackup_SetEntry(arg0->unk2B30, (u8)i, (s32)Lineup_GetRow((u8)((u8)arg0->vfD4()), (s16)i));
     }
-    Lineup_BackupGroups(arg0->unk2B30, Match_GetLineupGroups(arg0->vfD4()));
+    Lineup_BackupGroups(arg0->unk2B30, (s32)Match_GetLineupGroups(arg0->vfD4()));
 }
 
 /* Clears a lineup backup buffer before storing roster entries and group counts. */
@@ -731,10 +726,10 @@ extern "C" void LineupMenu_RestoreBackup(F77F4Obj *arg0) {
     if (arg0->unk2B30 != 0) {
         for (i = 0; i < 40; i++) {
             p = LineupBackup_GetEntry(arg0->unk2B30, (u8)i);
-            Lineup_SetEntry((u8)arg0->vfD4(), (s16)i, (s32)p);
+            Lineup_SetEntry((u8)arg0->vfD4(), (s16)i, (void *)p);
         }
         p = LineupBackup_GetGroups(arg0->unk2B30);
-        Lineup_SetGroups(arg0->vfD4(), (s32)p);
+        Lineup_SetGroups(arg0->vfD4(), (void *)p);
     }
 }
 #pragma cplusplus reset

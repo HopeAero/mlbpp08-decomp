@@ -24,6 +24,7 @@
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/season/schedule_maker.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/menu/season_awards_menu.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -91,7 +92,7 @@ extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 InsertPanel_GetParent(void *);
 typedef struct { char b[0x20]; } Blk20;
-extern void Awards_GetWinner(Blk20 *, int, int);
+extern void Awards_GetWinner(void *, s32, void *);
 extern void *Text_GetSeasonText(s32, s32);
 #pragma cplusplus on
 struct VObj6555C0 { virtual ~VObj6555C0(); };
@@ -1423,8 +1424,7 @@ void PaperEffect_Stop(void *arg0) {
     *((u8 *)arg0 + 0x5BA) = 1;
 }
 
-void SeasonAwardsMenu_CopyAwardDisplayRecord(void *, void *);
-int LeaderBoard_CountTeamPlaces(int, int);
+s32 LeaderBoard_CountTeamPlaces(void *, s32);
 void* SeasonMessage_PayReward(void* kind_) {
     s32 kind = (s32)kind_;
     switch (kind) {
@@ -1457,17 +1457,17 @@ void* SeasonMessage_PayReward(void* kind_) {
         u32 i;
         ((s32 (*)())LeaderBoard_New)();
         ((s32 (*)())LeaderBoard_Fill)(1, 0);
-        count = LeaderBoard_CountTeamPlaces(Season_GetUserLeague(), (int)Season_GetUserTeam());
+        count = LeaderBoard_CountTeamPlaces((void *)Season_GetUserLeague(), (int)Season_GetUserTeam());
         id = (s32)Season_GetUserTeam();
         team = Season_GetUserLeague();
         for (i = 0; i <= 0x18; i++) {
             Blk20 one;
-            Awards_GetWinner(&one, i, team);
+            Awards_GetWinner(&one, i, (void *)team);
             if (*(s32 *)(one.b + 0x18) == id) count++;
         }
         {
             Blk20 two;
-            SeasonAwardsMenu_CopyAwardDisplayRecord(&two, Postseason_GetMvp());
+            SeasonAwardsMenu_CopyAwardDisplayRecord((u8 *)&two, (u8 *)Postseason_GetMvp());
             if (*(s32 *)(two.b + 0x18) == id) count++;
         }
         Finance_AddIncome(1, count * 1000);

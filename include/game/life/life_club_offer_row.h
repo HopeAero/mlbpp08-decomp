@@ -16,6 +16,7 @@ s32 LifeClubOfferRow_GetTeam(void *);
 s32 TeamLogo_GetTeam(void *);
 void LifeClubOfferRow_SetSigningTeam(void *, s32);
 void *LifeFamilyPanel_New(void *);
+void *LifeFamilyCard_New(void *, void *);
 
 #ifdef __cplusplus
 }

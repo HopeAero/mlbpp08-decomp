@@ -24,12 +24,14 @@
 #include "game/match/hud/wind_panel.h"
 #include "game/success/success_match.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture_group.h"
+#include "engine/file/file_data.h"
+#include "engine/file/surf_builder.h"
 #pragma merge_float_consts on
 
 const volatile s16 lbl_1_rodata_1ABF8 = 8;
 const volatile s16 lbl_1_rodata_1ABFA = 8;
 
-extern void Layout_LoadPoint(f32 *, void *, void *);
 extern void Pane_SetPos(void *, void *);
 extern s32 lbl_1_bss_BA40[];
 void SuccessBackground_ReleaseSlot(void *, u8);
@@ -123,10 +125,6 @@ namespace qBA58 { extern "C" StateBA58 lbl_1_bss_BA58; }
 
 #pragma cplusplus on
 extern "C" {
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(int, int, int);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Layout_LoadPoint(f32 *, void *, void *);
 extern void Vec_Subtract(void *, void *, void *);
 extern void Pane_SetPos(void *, void *);
 extern u8 lbl_1_bss_BA58[];
@@ -142,7 +140,6 @@ extern u8 lbl_1_bss_BA58[];
 
 #pragma cplusplus on
 #pragma cplusplus on
-extern "C" void SurfBuilder_Clear(void *);
 
 #pragma cplusplus reset
 
@@ -750,9 +747,6 @@ extern "C" f32 TrainingCards_MeasureGauge(void *);
 extern "C" s32 TrainingCards_HasBonus(u8 *);
 extern "C" void TrainingCards_LoadPalette(void *, s32 *, s32);
 extern "C" u8 Player_GetMainPosition(void *);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Pane_SetRect(void *, void *);
 extern "C" void Picture_SetPalettes(void *, void *);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
@@ -800,18 +794,18 @@ extern "C" void TrainingCards_Build(u8 *self_) {
         self->iconAnim = SurfBuilder_Create(0x40);
         if (self->iconCount == 1) {
             TrainingCards_AddPicture(self, (s32)self->iconAnim, iconPlates_227468[1], 0);
-            Layout_LoadPoint(&pos.x, (void *)sceneFiles_227468_5FB30[0], (void *)iconJoints_227468[1]);
+            Layout_LoadPoint(&pos.x, (s32)sceneFiles_227468_5FB30[0], (s32)iconJoints_227468[1]);
             pos.y -= 3.0f;
-            SurfBuilder_AddGroupAt((s32)self->iconAnim, sceneFiles_227468_5FB30[0], iconPictures_227468[self->iconKind[0]], (s16)pos.x, (s16)pos.y);
+            SurfBuilder_AddGroupAt((void *)self->iconAnim, sceneFiles_227468_5FB30[0], iconPictures_227468[self->iconKind[0]], (s16)pos.x, (s16)pos.y);
         } else {
             if (self->iconCount > 3) {
                 self->iconCount = 3;
             }
             for (i = self->iconCount - 1; i >= 0; i--) {
                 TrainingCards_AddPicture(self, (s32)self->iconAnim, iconPlates_227468[i], 0);
-                Layout_LoadPoint(&pos.x, (void *)sceneFiles_227468_5FB30[0], (void *)iconJoints_227468[i]);
+                Layout_LoadPoint(&pos.x, (s32)sceneFiles_227468_5FB30[0], (s32)iconJoints_227468[i]);
                 pos.y -= (f32)(i * 3);
-                SurfBuilder_AddGroupAt((s32)self->iconAnim, sceneFiles_227468_5FB30[0], iconPictures_227468[self->iconKind[i]], (s16)pos.x, (s16)pos.y);
+                SurfBuilder_AddGroupAt((void *)self->iconAnim, sceneFiles_227468_5FB30[0], iconPictures_227468[self->iconKind[i]], (s16)pos.x, (s16)pos.y);
             }
         }
         self->icons = Picture_AddFromImage(self->root, SurfBuilder_Build(self->iconAnim, 1), 0);
@@ -840,7 +834,7 @@ extern "C" void TrainingCards_Build(u8 *self_) {
             TrainingCards_AddPicture(self, (s32)self->rows[i].scoreAnimB, 0x40064584, (void *)scoreJoints_227468[i]);
             self->rows[i].scoreB = Picture_AddFromImage(self->root, SurfBuilder_Build(self->rows[i].scoreAnimB, 1), 0);
             Pane_SetRoot(self->rows[i].scoreB, 0);
-            Layout_LoadPoint(&a.x, (void *)sceneFiles_227468_5FB30[0], (void *)0x40064400);
+            Layout_LoadPoint(&a.x, (s32)sceneFiles_227468_5FB30[0], 0x40064400);
             Pane_SetRect(self->rows[i].scoreA, Math_SetRect(&boxA, a.x, 0.0f, a.x, 448.0f));
             Pane_SetRect(self->rows[i].scoreB, Math_SetRect(&boxB, a.x, 0.0f, a.x, 448.0f));
             self->x1D8 = a.x;
@@ -865,12 +859,12 @@ extern "C" void TrainingCards_Build(u8 *self_) {
             ((Part_228110 *)self->icons)->show(0);
         }
     }
-    Layout_LoadPoint(&a.x, (void *)sceneFiles_227468_5FB30[0], (void *)0x40066C80);
-    Layout_LoadPoint(&b.x, (void *)sceneFiles_227468_5FB30[0], (void *)0x40066C84);
+    Layout_LoadPoint(&a.x, (s32)sceneFiles_227468_5FB30[0], 0x40066C80);
+    Layout_LoadPoint(&b.x, (s32)sceneFiles_227468_5FB30[0], 0x40066C84);
     TrainingCards_GetOffset(self, &step.x, &b.x, &a.x);
     self->x13C = SurfBuilder_Create(0x40);
     for (i = 0; i < 17; i++) {
-        SurfBuilder_AddGroupAt((s32)self->x13C, sceneFiles_227468_5FB30[0], 0x40066E68, (s16)(a.x + (f32)i * step.x), (s16)(a.y + (f32)i * step.y));
+        SurfBuilder_AddGroupAt((void *)self->x13C, sceneFiles_227468_5FB30[0], 0x40066E68, (s16)(a.x + (f32)i * step.x), (s16)(a.y + (f32)i * step.y));
     }
     self->x140 = Picture_AddFromImage(self->root, SurfBuilder_Build(self->x13C, 1), 0);
     Node_SetAlpha(self->x140, 0.9f);
@@ -957,29 +951,26 @@ extern "C" void TrainingCards_UpdateBonusSign(u8 *self) {
 #pragma cplusplus reset
 
 extern void *Button_Create(void);
-extern void Layout_LoadPoint(f32 *, void *, void *);
 void *TrainingCards_CreateButton(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 v[2] __attribute__((aligned(16)));
     void *r = Button_Create();
     Button_SetPicture(r, *(void **)sceneFiles_227468_5FB30, arg2);
     if (arg3 != 0) {
         Math_ClearVec4(v);
-        Layout_LoadPoint(v, *(void **)sceneFiles_227468_5FB30, arg3);
+        Layout_LoadPoint(v, (s32)(*(void **)sceneFiles_227468_5FB30), (s32)arg3);
         Pane_SetPosXY(r, v[0], v[1]);
     }
     return r;
 }
 
-extern void SurfBuilder_AddGroup(int, int, int);
-extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 void TrainingCards_AddPicture(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     f32 v[2] __attribute__((aligned(16)));
     if (arg3 != 0) {
         Math_ClearVec4(v);
-        Layout_LoadPoint(v, *(void **)sceneFiles_227468_5FB30, arg3);
-        SurfBuilder_AddGroupAt(arg1, *(s32 *)sceneFiles_227468_5FB30, arg2, (s16)v[0], (s16)v[1]);
+        Layout_LoadPoint(v, (s32)(*(void **)sceneFiles_227468_5FB30), (s32)arg3);
+        SurfBuilder_AddGroupAt((void *)arg1, *(s32 *)sceneFiles_227468_5FB30, arg2, (s16)v[0], (s16)v[1]);
     } else {
-        SurfBuilder_AddGroup(arg1, *(s32 *)sceneFiles_227468_5FB30, arg2);
+        SurfBuilder_AddGroup((void *)arg1, *(s32 *)sceneFiles_227468_5FB30, arg2);
     }
 }
 
@@ -1073,8 +1064,6 @@ extern "C" void TrainingCards_SetNumbersVisible(void *arg0, s32 arg1) {
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 extern "C" void TrainingCards_LoadPalette(void *, s32 *, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void *SurfBuilder_Create(s32);
 extern "C" void TrainingCards_DrawPoints(Scene_227468 *self, u8 num, s32 idx) {
     s32 n;
     u8 hundreds;
@@ -1216,7 +1205,7 @@ extern "C" void TrainingCards_CreateCards(u8 *arg0) {
     for (i = 0; i < 5; i++, p += 4, tbl++) {
         arg0[0x1B4] = i;
         arg0[0x1B7] = *(s32 *)(p + 0x1A0) != 0;
-        Layout_LoadPoint(v, *(void **)sceneFiles_227468_5FB30, *tbl);
+        Layout_LoadPoint(v, (s32)(*(void **)sceneFiles_227468_5FB30), (s32)*tbl);
         *(void **)(p + 0x38) = TrainingCard_New(*(void **)(arg0 + 0x50), arg0 + 0x1B4);
         Pane_SetPos(*(void **)(p + 0x38), v);
     }
@@ -1236,7 +1225,7 @@ void TrainingCards_FinishCards(u8 *arg0) {
     p = arg0;
     for (i = 0; i < 5; i++, p += 4, tbl++) {
         if (*(void **)(p + 0x38) != 0) {
-            Layout_LoadPoint(v, *(void **)sceneFiles_227468_5FB30, *tbl);
+            Layout_LoadPoint(v, (s32)(*(void **)sceneFiles_227468_5FB30), (s32)*tbl);
             Pane_SetPos(*(void **)(p + 0x38), v);
             Pane_SetScaleXY(*(void **)(p + 0x38), 1.0f, 1.0f);
             if (arg0[0x1CC] != 0 && i == 4) {
@@ -1256,8 +1245,8 @@ f32 TrainingCards_MeasureCard(void *arg0) {
     Math_ClearVec4(out);
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, *(void **)sceneFiles_227468_5FB30, (void *)0x40043CA0);
-    Layout_LoadPoint(b, *(void **)sceneFiles_227468_5FB30, (void *)0x40043CA4);
+    Layout_LoadPoint(a, (s32)(*(void **)sceneFiles_227468_5FB30), 0x40043CA0);
+    Layout_LoadPoint(b, (s32)(*(void **)sceneFiles_227468_5FB30), 0x40043CA4);
     TrainingCards_GetOffset(arg0, out, b, a);
     return out[0];
 }
@@ -1269,8 +1258,8 @@ f32 TrainingCards_MeasureGauge(void *arg0) {
     Math_ClearVec4(out);
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, *(void **)sceneFiles_227468_5FB30, (void *)0x40064400);
-    Layout_LoadPoint(b, *(void **)sceneFiles_227468_5FB30, (void *)0x40064404);
+    Layout_LoadPoint(a, (s32)(*(void **)sceneFiles_227468_5FB30), 0x40064400);
+    Layout_LoadPoint(b, (s32)(*(void **)sceneFiles_227468_5FB30), 0x40064404);
     TrainingCards_GetOffset(arg0, out, b, a);
     return out[0];
 }
@@ -1295,7 +1284,7 @@ s32 TrainingCards_WidenCard(u8 *arg0, s32 arg1, f32 arg2) {
     if (t >= 1.0f) {
         *(f32 *)(arg0 + 0x1DC) = 0.0f;
         Pane_SetScaleX(*(void **)(p + 0x38), 1.0f);
-        Layout_LoadPoint(v, *(void **)sceneFiles_227468_5FB30, *(void **)((u8 *)ballJoints_227468_5FC78 + off));
+        Layout_LoadPoint(v, (s32)(*(void **)sceneFiles_227468_5FB30), (s32)(*(void **)((u8 *)ballJoints_227468_5FC78 + off)));
         Pane_SetPos(*(void **)(p + 0x38), v);
         if (TrainingCard_IsSuccessShown(*(s32 *)(p + 0x38)) != 0) {
             Sound_Post(0x23BA);
@@ -1626,7 +1615,7 @@ void TrainingCards_CalcLastCardPath(u8 *arg0) {
     f32 v2[4] __attribute__((aligned(16)));
     f32 f;
 
-    Layout_LoadPoint((f32 *)(arg0 + 0x220), *(void **)sceneFiles_227468_5FB30, ballJoints_227468_5FC78[4]);
+    Layout_LoadPoint((f32 *)(arg0 + 0x220), (s32)(*(void **)sceneFiles_227468_5FB30), (s32)ballJoints_227468_5FC78[4]);
     f = 2.0f * *(f32 *)(arg0 + 0x1D0);
     f *= 0.5f;
     *(f32 *)(arg0 + 0x230) = 10.0f + (256.0f - f);
@@ -1877,11 +1866,9 @@ s32 TrainingCards_HasBonus(u8 *arg0) {
     return 0;
 }
 
-extern s32 FileData_LoadPalette(void *, s32);
-extern s32 FileLoader_RequestInto(void *, s32, s32, s32);
 extern void FileLoader_Release(void *, s32);
 void TrainingCards_LoadPalette(void *arg0, s32 *arg1, s32 arg2) {
-    arg1[0] = FileData_LoadPalette(*(void **)sceneFiles_227468_5FB30, arg2);
+    arg1[0] = (s32)FileData_LoadPalette((s32)(*(void **)sceneFiles_227468_5FB30), arg2);
     arg1[1] = 1;
     arg1[2] = (s32)arg1;
 }
@@ -1916,8 +1903,8 @@ s32 SuccessBackground_Request(void *arg0, s32 arg1, u8 arg2) {
         if (*slot != 0) {
             SuccessBackground_ReleaseSlot(arg0, arg2);
         }
-        r = FileLoader_RequestInto(Engine_GetFiles(), lbl_1_data_5FD58[arg1 * 2], lbl_1_bss_BA38[arg2],
-                        FileLoader_GetFileSize(Engine_GetFiles(), lbl_1_data_5FD58[arg1 * 2]));
+        r = FileLoader_RequestInto(Engine_GetFiles(), lbl_1_data_5FD58[arg1 * 2], (void *)lbl_1_bss_BA38[arg2],
+                        (void *)(FileLoader_GetFileSize(Engine_GetFiles(), lbl_1_data_5FD58[arg1 * 2])));
         *(s32 *)((u8 *)arg0 + 0x38) = lbl_1_bss_BA38[arg2];
         *slot = arg1;
         *((u8 *)arg0 + 0x44) = 1;

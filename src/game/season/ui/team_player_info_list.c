@@ -23,6 +23,9 @@
 #include "game/ui/number_text.h"
 #include "game/season/ui/stats_row_list.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/life/life_talk_call.h"
+#include "game/season/ui/award_display.h"
+#include "game/ui/label_and_slides.h"
 /* Pictures and places of the page (pack 0xC1E). */
 static s32 pagePictures[2] = { 0x400206B8, 0x40020700 };
 s32 titlePicture_14C360[1] = { 0x40020D3C };
@@ -74,7 +77,6 @@ extern void TeamIdListIter_Next(void *);
 extern s32 TeamIdListIter_AreDifferent(void *, void *);
 extern u32 Roster_GetTeamSize(void *, s32);
 extern s16 fn_1_107A00(void *, u32, s32);
-extern void List_AddPlayerId(void *, void *);
 #pragma cplusplus on
 extern "C" void *PlayerNameCard_New(void *arg0);
 class VObj586D98 {
@@ -640,7 +642,6 @@ void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
 void Window_FlushBatch(void *);
 void Window_AddText(void *, s32, s32, s32, s32);
 void *StatsRowList_GetRowWidget(void *, s32, s32);
-s32 Picture_AddEmpty(void *);
 void *FormIcon_New(void *, void *);
 void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 void NumberText_SetAlign(void *, s32);
@@ -744,7 +745,7 @@ extern "C" void TeamPlayerInfoList_BuildColumns(Self585E84 *self, void *arg1) {
         V585E84 h;
         obj = StatsRowList_GetRowWidget(self, 0, i);
         Pane_SetRoot(obj, 0);
-        self->x1174[i * 2] = Picture_AddEmpty(obj);
+        self->x1174[i * 2] = (s32)Picture_AddEmpty(obj);
         self->a1014[i] = SeasonRosterNameRow_New(obj, 1);
         Pane_SetRoot(self->a1014[i], 0);
         SeasonLayout_GetPicturePosition(&e, 0xC1E, iconPlaces_14C37C[0]);
@@ -768,7 +769,7 @@ extern "C" void TeamPlayerInfoList_BuildColumns(Self585E84 *self, void *arg1) {
             SeasonLayout_GetPicturePosition(&g, 0xC1E, numberPlaces_14C394[j]);
             Pane_SetPos(self->a1098[k], &g);
         }
-        self->x1174[i * 2 + 1] = Picture_AddEmpty(obj);
+        self->x1174[i * 2 + 1] = (s32)Picture_AddEmpty(obj);
         self->a11CC[i] = SeasonEnergyBar_New(obj);
         Pane_SetRoot(self->a11CC[i], 0);
         SeasonLayout_GetPicturePosition(&h, 0xC1E, notePlace[0]);
@@ -857,7 +858,8 @@ extern s32 Match_IsLeagueMode(void);
 extern void PlayerPool_FillSeason(void *);
 extern void PlayerPool_FillLeagueMode(void *);
 void PlayerPool_Fill(s32 *arg0);
-void PlayerPool_SetLeague(s32 *arg0, s32 arg1) {
+void PlayerPool_SetLeague(s32 *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     arg0[1] = 1;
     arg0[2] = arg1;
     arg0[3] = 3;
@@ -885,7 +887,6 @@ void PlayerPool_Fill(s32 *arg0) {
 
 extern void *TeamIdList_Destroy(void *, int);
 extern void TeamIdList_Add(void *, void *);
-extern void Season_CollectDivisionTeams(void *, s32, s32);
 extern void PlayerPool_AddTeams(u8 *, void *);
 extern s32 lbl_1_data_14C510;
 void PlayerPool_FillSeason(void *arg0) {
@@ -904,7 +905,7 @@ void PlayerPool_FillSeason(void *arg0) {
         PlayerPool_AddTeams(arg0, buf);
         break;
     case 2:
-        Season_CollectDivisionTeams(buf, ((s32 *)arg0)[2], ((s32 *)arg0)[3]);
+        Season_CollectDivisionTeams(buf, (void *)(((s32 *)arg0)[2]), ((s32 *)arg0)[3]);
         PlayerPool_AddTeams(arg0, buf);
         break;
     case 3:
@@ -936,7 +937,7 @@ void PlayerPool_AddTeams(u8 *arg0, void *arg1) {
         n = Roster_GetTeamSize(obj, 0x2c);
         for (i = 0; i < n; i++) {
             val = fn_1_107A00(obj, i, 0x2c);
-            List_AddPlayerId(arg0 + 0x18, &val);
+            List_AddPlayerId(arg0 + 0x18, (u16 *)&val);
         }
     }
 }
@@ -954,7 +955,7 @@ void PlayerPool_AddLeagueModeTeams(s32 *a0, s32 a1) {
         n = Roster_CountPlayers(*(void **)(arg0 + 0x10));
         for (i = 0; i < n; i++) {
             val = Roster_GetPlayerIdAt(*(void **)(arg0 + 0x10), i, 1);
-            List_AddPlayerId(arg0 + 0x18, &val);
+            List_AddPlayerId(arg0 + 0x18, (u16 *)&val);
         }
     } else {
         s16 val;
@@ -962,7 +963,7 @@ void PlayerPool_AddLeagueModeTeams(s32 *a0, s32 a1) {
             n = Roster_CountPlayers(i);
             for (j = 0; j < n; j++) {
                 val = Roster_GetPlayerIdAt(i, j, 1);
-                List_AddPlayerId(arg0 + 0x18, &val);
+                List_AddPlayerId(arg0 + 0x18, (u16 *)&val);
             }
         }
     }
@@ -1152,9 +1153,8 @@ extern "C" void PlayerNameCard_ShowTeam(u8 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void SeasonRosterNameRow_ShowEmptyRow(s32);
 void PlayerNameCard_ShowEmpty(u8 *arg0) {
-    SeasonRosterNameRow_ShowEmptyRow(*(s32 *)(arg0 + 0xdc));
+    SeasonRosterNameRow_ShowEmptyRow((void *)(*(s32 *)(arg0 + 0xdc)));
 }
 
 extern void PlayerPlate_SetMarkVisible(s32);

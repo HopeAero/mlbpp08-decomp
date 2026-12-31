@@ -3,10 +3,10 @@
 #include "common.h"
 #include "game/arrange/arrange_roster.h"
 #include "game/roster/player_card.h"
+#include "game/match/match_task.h"
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 
-extern void __register_global_object(void *, void *, void *);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on

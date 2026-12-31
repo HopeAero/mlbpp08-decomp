@@ -6,10 +6,13 @@
 #include "engine/memory.h"
 #include "game/roster/player_card.h"
 #include "game/quick_play/mini_match_pitch.h"
+#include "engine/2d/picture.h"
+#include "engine/file/file_data.h"
+#include "engine/file/surf_builder.h"
+#include "game/roster/player_code.h"
 
 extern void *lbl_1_data_460[];
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *Picture_Destroy(void *, s32);
 #pragma cplusplus on
 class Obj5024Cls {
 public:
@@ -22,14 +25,8 @@ typedef struct Ids5FAC {
 } Ids5FAC;
 extern Ids5FAC lbl_1_data_480;
 
-s32 SurfBuilder_Build(s32 arg0, s32 arg1);
-void Picture_SetData(void* arg0, s32 arg1);
 extern void* Picture_GetData(void* arg0);
-extern s32 FileData_LoadPalette(s32 arg0, s32 arg1);
 void Pane_SetRoot(void *arg0, s32 arg1);
-void *SurfBuilder_Create(s32);
-void Picture_Load(void *, s32, s32);
-void Picture_SetAutoPos(void *, s32);
 #pragma cplusplus on
 struct UnkA2FCCls {
     virtual void vf08(int);
@@ -100,7 +97,6 @@ void PitchChart_AttachTo(void *, s32);
 
 #pragma dont_inline reset
 
-s16 *Layout_GetPlace(s32, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -204,8 +200,6 @@ void *PitchChart_CreateIn(void *arg0, void *arg1) {
     PitchChart_Build(p, arg1);
     return p;
 }
-extern void *Picture_Create(void *);
-extern void *Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 typedef struct { u8 state : 5; u8 kind : 3; } Mark4D7C;
 typedef struct {
@@ -383,7 +377,7 @@ void PitchChart_Build(void *arg0, void *arg1) {
             Screen_AttachNode(self + 0xF90 + i * 0x100, (void *)(self + 0x60));
             Pane_SetRoot(self + 0xF90 + i * 0x100, 0);
             Picture_SetAutoPos(self + 0xF90 + i * 0x100, 0);
-            *(s32 *)(self + 0xF88) = FileData_LoadPalette(0x134, 0x40019CC0);
+            *(s32 *)(self + 0xF88) = (s32)FileData_LoadPalette(0x134, 0x40019CC0);
             *(s32 *)(self + 0xF80) = 1;
             *(void **)(self + 0xF84) = self + 0xF88;
         }
@@ -486,7 +480,7 @@ void PitchChart_SetPlayer(void *arg0, D_55D4 *d) {
             SurfBuilder_AddGroup(self->x240, 0x134, lbl_1_data_3A0[1][i]);
         }
     }
-    Picture_SetData(self->x250, SurfBuilder_Build((s32)self->x240, 1));
+    Picture_SetData(self->x250, (void *)((s32)SurfBuilder_Build((void *)self->x240, 1)));
     for (i = 0; i < 12; i++) {
         if (i != 0) {
             u16 *r;
@@ -505,7 +499,7 @@ void PitchChart_SetPlayer(void *arg0, D_55D4 *d) {
             } else {
                 SurfBuilder_AddGroup(self->x350[i], 0x134, lbl_1_data_3E8[i]);
             }
-            Picture_SetData(&self->x380[i], SurfBuilder_Build((s32)self->x350[i], 1));
+            Picture_SetData(&self->x380[i], (void *)((s32)SurfBuilder_Build((void *)self->x350[i], 1)));
             r = (u16 *)Picture_GetData(&self->x380[i]);
             r[0xb] = self->s[i].b;
             show_55D4(&self->x380[i], self->s[i].a != 0);
@@ -574,7 +568,6 @@ void *GradeIcon_Create(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s8 *Text_GetLanguage(void);
 extern "C" void *Picture_ResolveData(s32, u32);
 /* Frees the badge. */
 extern "C" void *GradeIcon_Destroy(void *arg0, int arg1) {
@@ -626,14 +619,13 @@ extern "C" void GradeIcon_SetPicture(void *arg0, s32 arg1) {
             result = 0;
         } else {
             Ids5FAC ids = lbl_1_data_480;
-            result = Picture_ResolveData(0x689, ids.v[*Text_GetLanguage()][arg1]);
+            result = Picture_ResolveData(0x689, ids.v[*(s8 *)Text_GetLanguage()][arg1]);
         }
-        Picture_SetData(*(void **)((u8 *)arg0 + 0xDC), (s32)result);
+        Picture_SetData(*(void **)((u8 *)arg0 + 0xDC), (void *)result);
         (*(UnkA2FCCls **)((u8 *)arg0 + 0xDC))->vf10(1);
     }
 }
 
-extern s8 *Text_GetLanguage(void);
 extern void *Picture_ResolveData(s32, u32);
 #pragma optimize_for_size on
 /* Gives one of the 36 pictures of the badges, in the language of the game. */
@@ -643,7 +635,7 @@ extern "C" void *GradeIcon_GetPicture(u32 arg0) {
         return 0;
     }
     ids = lbl_1_data_480;
-    return Picture_ResolveData(0x689, ids.v[*Text_GetLanguage()][arg0]);
+    return Picture_ResolveData(0x689, ids.v[*(s8 *)Text_GetLanguage()][arg0]);
 }
 #pragma optimize_for_size reset
 
@@ -662,9 +654,9 @@ extern "C" void GradeIcon_ShowPlayerValue(void *arg0, void *arg1, s32 arg2) {
             result = 0;
         } else {
             Ids5FAC ids = lbl_1_data_480;
-            result = Picture_ResolveData(0x689, ids.v[*Text_GetLanguage()][id]);
+            result = Picture_ResolveData(0x689, ids.v[*(s8 *)Text_GetLanguage()][id]);
         }
-        Picture_SetData(*(void **)((u8 *)arg0 + 0xDC), (s32)result);
+        Picture_SetData(*(void **)((u8 *)arg0 + 0xDC), (void *)result);
         (*(UnkA2FCCls **)((u8 *)arg0 + 0xDC))->vf10(1);
     }
 }
@@ -729,9 +721,9 @@ extern "C" void GradeIcon_ShowPackedValue(void *arg0, Obj612C *obj, s32 kind) {
             result = 0;
         } else {
             Ids5FAC ids = lbl_1_data_480;
-            result = Picture_ResolveData(0x689, ids.v[*Text_GetLanguage()][id]);
+            result = Picture_ResolveData(0x689, ids.v[*(s8 *)Text_GetLanguage()][id]);
         }
-        Picture_SetData(*(void **)((u8 *)arg0 + 0xDC), (s32)result);
+        Picture_SetData(*(void **)((u8 *)arg0 + 0xDC), (void *)result);
         (*(UnkA2FCCls **)((u8 *)arg0 + 0xDC))->vf10(1);
     }
 }
@@ -760,9 +752,9 @@ extern "C" void GradeIcon_ShowValue(void *arg0, s32 v, s32 kind) {
             result = 0;
         } else {
             Ids5FAC ids = lbl_1_data_480;
-            result = Picture_ResolveData(0x689, ids.v[*Text_GetLanguage()][id]);
+            result = Picture_ResolveData(0x689, ids.v[*(s8 *)Text_GetLanguage()][id]);
         }
-        Picture_SetData(*(void **)((u8 *)arg0 + 0xDC), (s32)result);
+        Picture_SetData(*(void **)((u8 *)arg0 + 0xDC), (void *)result);
         (*(UnkA2FCCls **)((u8 *)arg0 + 0xDC))->vf10(1);
     }
 }

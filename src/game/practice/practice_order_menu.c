@@ -27,6 +27,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
+#include "game/edit/looks_editor.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -81,7 +82,6 @@ struct ObjA8F60 {
     u8 pad[0x2A20 - 4];
     VObjA8F60 *obj;
 };
-extern "C" void Screen_SetState(void *, s32);
 class VObj2A50DC {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -98,7 +98,6 @@ public:
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
-extern "C" void fn_1_10C98(void *, s32);
 #pragma cplusplus reset
 extern s32 ListCursor_GetColumn(void *);
 extern void ListCursor_SetIndex(void *, s32);
@@ -135,7 +134,7 @@ struct VDelObj {
 extern s32 ListCursor_GetIndex(void *);
 extern s32 ListCursor_GetCount(void *);
 extern s32 ListCursor_GetVisibleRows(void *);
-extern void PlayerCard_SetPlayer(void *, s32);
+extern void PlayerCard_SetPlayer(void *, void *);
 
 
 typedef struct Unk28FA58Elem {
@@ -326,7 +325,6 @@ extern void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void ListCursor_SetOrientation(void *, s32);
@@ -338,10 +336,9 @@ extern "C" void ListCursor_SetVisibleRows(void *, s32);
 extern "C" void ListCursor_SetScrollByLine(void *, s32);
 extern "C" s32 ListCursor_CountRows(void *, s32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern "C" void *fn_1_10D1C(void *);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
-extern "C" void *PlayerCard_GetNode(void *);
+extern "C" s32 PlayerCard_GetNode(void *);
 extern "C" void *PlayerCard_SetPos(void *, f32, f32);
 extern "C" s32 ListCursor_GetVisibleRow(void *);
 extern "C" s32 ListCursor_GetVisibleColumn(void *);
@@ -982,7 +979,7 @@ void PracticeOrderMenu_Update(u8 *p) {
             CursorFrame_SetStill(((void **)(p + 0x364C))[(*(s32 *)(p + 0x3A28))], 1);
             obj = p + 0x36BC + (*(s32 *)(p + 0x3A28)) * 0x1B0 + (*(s32 *)(p + 0x3A20)) * 0x6C;
             i = PracticeOrderMenu_GetLineupRow(p, (*(s32 *)(p + 0x3A20)), ListCursor_GetIndex(obj));
-            PlayerCard_SetPlayer((*(void * *)(p + 0x363C)), PracticeOrderMenu_GetPlayerData(p, i));
+            PlayerCard_SetPlayer((*(void * *)(p + 0x363C)), (void *)PracticeOrderMenu_GetPlayerData(p, i));
             PlayerCard_SetSideByPosition((*(void * *)(p + 0x363C)));
             (*(s32 *)(p + 0x3A28)) = 1;
             ((struct VDelObj *)((void **)(p + 0x364C))[(*(s32 *)(p + 0x3A28))])->vf10(1);
@@ -1040,14 +1037,14 @@ void PracticeOrderMenu_Update(u8 *p) {
         Pane_SetY(((void **)(p + 0x364C))[(*(s32 *)(p + 0x3A28))], ((f32 *)(p + 0x3A3C))[*(s32 *)(p + 0x3A20)] + (f32)(((f32 *)(p + 0x3A5C))[*(s32 *)(p + 0x3A20)] * ListCursor_GetRow(obj)));
         CursorFrame_SetSizeKind(((void **)(p + 0x364C))[(*(s32 *)(p + 0x3A28))], 1);
         i = PracticeOrderMenu_GetLineupRow(p, (*(s32 *)(p + 0x3A20)), ListCursor_GetIndex(obj));
-        PlayerCard_SetPlayer((*(void * *)(p + 0x3640)), PracticeOrderMenu_GetPlayerData(p, i));
+        PlayerCard_SetPlayer((*(void * *)(p + 0x3640)), (void *)PracticeOrderMenu_GetPlayerData(p, i));
         PlayerCard_SetSideByPosition((*(void * *)(p + 0x3640)));
     } else if ((*(s32 *)(p + 0x3A20)) == 2) {
         Pane_SetX(((void **)(p + 0x364C))[(*(s32 *)(p + 0x3A28))], ((f32 *)(p + 0x3A2C))[*(s32 *)(p + 0x3A20)] + (f32)(((f32 *)(p + 0x3A4C))[*(s32 *)(p + 0x3A20)] * ListCursor_GetVisibleColumn(obj)));
         Pane_SetY(((void **)(p + 0x364C))[(*(s32 *)(p + 0x3A28))], ((f32 *)(p + 0x3A3C))[*(s32 *)(p + 0x3A20)] + (f32)(((f32 *)(p + 0x3A5C))[*(s32 *)(p + 0x3A20)] * ListCursor_GetVisibleRow(obj)));
         CursorFrame_SetSizeKind(((void **)(p + 0x364C))[(*(s32 *)(p + 0x3A28))], 1);
         i = PracticeOrderMenu_GetLineupRow(p, (*(s32 *)(p + 0x3A20)), ListCursor_GetIndex(obj));
-        PlayerCard_SetPlayer((*(void * *)(p + 0x3640)), PracticeOrderMenu_GetPlayerData(p, i));
+        PlayerCard_SetPlayer((*(void * *)(p + 0x3640)), (void *)PracticeOrderMenu_GetPlayerData(p, i));
         PlayerCard_SetSideByPosition((*(void * *)(p + 0x3640)));
         if (ListCursor_GetCount(obj) > 15)
             ScrollBar_SetPosition((*(void * *)(p + 0x3624)), ListCursor_GetFirstRow(obj) + ListCursor_GetVisibleRows(obj) - 1, 0);
@@ -1056,7 +1053,7 @@ void PracticeOrderMenu_Update(u8 *p) {
         Pane_SetY(((void **)(p + 0x364C))[(*(s32 *)(p + 0x3A28))], ((f32 *)(p + 0x3A3C))[*(s32 *)(p + 0x3A20)] + (f32)(((f32 *)(p + 0x3A5C))[*(s32 *)(p + 0x3A20)] * ListCursor_GetVisibleRow(obj)));
         CursorFrame_SetSizeKind(((void **)(p + 0x364C))[(*(s32 *)(p + 0x3A28))], 1);
         i = PracticeOrderMenu_GetLineupRow(p, (*(s32 *)(p + 0x3A20)), ListCursor_GetIndex(obj));
-        PlayerCard_SetPlayer((*(void * *)(p + 0x3640)), PracticeOrderMenu_GetPlayerData(p, i));
+        PlayerCard_SetPlayer((*(void * *)(p + 0x3640)), (void *)PracticeOrderMenu_GetPlayerData(p, i));
         PlayerCard_SetSideByPosition((*(void * *)(p + 0x3640)));
         if (ListCursor_GetCount(obj) > 15)
             ScrollBar_SetPosition((*(void * *)(p + 0x3628)), ListCursor_GetFirstRow(obj) + ListCursor_GetVisibleRows(obj) - 1, 0);
@@ -1126,7 +1123,6 @@ typedef struct Bits2A8078 {
 #pragma fp_contract off
 extern "C" {
 s8 *Match_GetPracticeSettings(void);
-void *Screen_GetLayer(void *, s32);
 s32 Match_GetTeam(s32);
 s32 Arrange_GetTeam(s32);
 void *PlayerPlate_New(void *, s32);
@@ -1137,11 +1133,10 @@ void NumberText_SetAlign(void *, s32);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 s32 ListCursor_CountRows(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void *fn_1_10D1C(void *);
 void ButtonPicture_SetButton(void *, s32, s32);
 s32 Input_IsWiiRemote(s32);
 void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
-void *PlayerCard_GetNode(void *);
+s32 PlayerCard_GetNode(void *);
 void *PlayerCard_SetPos(void *, f32, f32);
 void CursorFrame_SetStill(void *, s32);
 void CursorFrame_SetSizeKind(void *, s32);
@@ -1168,12 +1163,12 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
         Screen_AddTitle(self, 0x495, 0x400E68CC);
         Screen_AddTitle(self, 0x495, 0x400E6914);
     }
-    self->title = (Part_2A45AC *)Screen_CreatePanel(Screen_GetLayer(self, 12), 4);
+    self->title = (Part_2A45AC *)Screen_CreatePanel((void *)Screen_GetLayer(self, 12), 4);
     Pane_SetRoot(self->title, 0);
     self->title->setSize(78.0f, 65.0f);
     pos = Layout_GetPlace(0x495, 0x400E5310);
     Pane_SetPosXY(self->title, pos[0], pos[1]);
-    self->logo = (Part_2A45AC *)TeamCell_Create(Screen_GetLayer(self, 12), Match_GetTeam(0), 2);
+    self->logo = (Part_2A45AC *)TeamCell_Create((void *)Screen_GetLayer(self, 12), Match_GetTeam(0), 2);
     if (Team_IsArrange(Match_GetTeam(0))) self->logo->setTeam(Arrange_GetTeam(Match_GetTeam(0)));
     {
         f32 x = pos[0];
@@ -1182,7 +1177,7 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
         Pane_SetPosXY(self->logo, x + shift[0], y + shift[1]);
     }
     Pane_SetRoot(self->logo, 0);
-    Screen_AttachNode(&self->back, Screen_GetLayer(self, 12));
+    Screen_AttachNode(&self->back, (void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(&self->back, 0);
     Picture_Load(&self->back, 0x495, 0x400E673C);
     Screen_AddHelpItem(self, 0);
@@ -1196,14 +1191,14 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
     self->y[1] = pos[1];
     self->stepX[1] = (s16)PlayerPlate_GetWidth();
     self->stepY[1] = (s16)PlayerPlate_GetHeight();
-    self->header = (Part_2A45AC *)Screen_CreatePanel(Screen_GetLayer(self, 10), 0);
+    self->header = (Part_2A45AC *)Screen_CreatePanel((void *)Screen_GetLayer(self, 10), 0);
     Pane_SetRoot(self->header, 0);
     self->header->setSize(144.0f, 312.0f);
     pos = Layout_GetPlace(0x495, 0x400E5314);
     Pane_SetPosXY(self->header, pos[0], pos[1]);
     pos = Layout_GetPlace(0x495, 0x400E5318);
     for (i = 0; i < 9; i++) {
-        self->number[i] = (Part_2A45AC *)NumberText_Create(Screen_GetLayer(self, 10), 6, 16);
+        self->number[i] = (Part_2A45AC *)NumberText_Create((void *)Screen_GetLayer(self, 10), 6, 16);
         Pane_SetRoot(self->number[i], 0);
         Pane_SetPosXY(self->number[i], pos[0], pos[1] + i * (s16)PlayerPlate_GetHeight());
         NumberText_SetValue(self->number[i], i + 1, 1, 0);
@@ -1212,7 +1207,7 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
     for (i = 0; i < self->starters; i++) {
         id = PracticeOrderMenu_GetLineupRow((u8 *)self, 1, i);
         player = (void *)PracticeOrderMenu_GetPlayerData(self, id);
-        self->starterCard[i] = (Part_2A45AC *)PlayerPlate_New(Screen_GetLayer(self, 10), 1);
+        self->starterCard[i] = (Part_2A45AC *)PlayerPlate_New((void *)Screen_GetLayer(self, 10), 1);
         Pane_SetRoot(self->starterCard[i], 0);
         self->starterCard[i]->setPlayer(player);
         Pane_SetX(self->starterCard[i], self->x[1]);
@@ -1230,7 +1225,7 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
     self->stepY[3] = self->stepY[2];
 
     /* the bench */
-    Screen_AttachNode(&self->page0, Screen_GetLayer(self, 9));
+    Screen_AttachNode(&self->page0, (void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(&self->page0, 0);
     self->texture[0] = (Part_2A45AC *)SurfBuilder_Create(0x40);
     for (i = 0; i < 15; i++) {
@@ -1265,7 +1260,7 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
     ScrollBar_SetPos(self->benchBar, pos[0], pos[1]);
 
     /* the pitchers */
-    Screen_AttachNode(&self->page1, Screen_GetLayer(self, 10));
+    Screen_AttachNode(&self->page1, (void *)Screen_GetLayer(self, 10));
     Pane_SetRoot(&self->page1, 0);
     self->texture[1] = (Part_2A45AC *)SurfBuilder_Create(0x40);
     for (i = 0; i < 15; i++) {
@@ -1323,12 +1318,12 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
 
     /* the two player details and the cursors */
     for (side = 0; side < 2; side++) {
-        self->detail[side] = PlayerCard_CreateIn(self, Screen_GetLayer(self, 13), 0, 0, 0);
-        Pane_SetRoot(PlayerCard_GetNode(self->detail[side]), 0);
+        self->detail[side] = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 13), 0, 0, 0);
+        Pane_SetRoot((void *)PlayerCard_GetNode(self->detail[side]), 0);
         pos = Layout_GetPlace(0x495, detailPos_2A6BC0[side]);
         PlayerCard_SetPos(self->detail[side], pos[0], pos[1]);
         PlayerCard_SetVisible(self->detail[side], 0);
-        self->detailFrame[side] = (Part_2A45AC *)CursorFrame_New(PlayerCard_GetNode(self->detail[side]), 0);
+        self->detailFrame[side] = (Part_2A45AC *)CursorFrame_New((void *)PlayerCard_GetNode(self->detail[side]), 0);
         Pane_SetRoot(self->detailFrame[side], 0);
         CursorFrame_SetSizeKind(self->detailFrame[side], 7);
         CursorFrame_SetStill(self->detailFrame[side], side == 0);
@@ -1337,7 +1332,7 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
     self->y[0] = Pane_GetY(&self->back);
     self->stepX[0] = 65.0f;
     self->stepY[0] = 45.0f;
-    Screen_AttachNode(&self->cursorClip, Screen_GetLayer(self, 13));
+    Screen_AttachNode(&self->cursorClip, (void *)Screen_GetLayer(self, 13));
     Pane_SetRoot(&self->cursorClip, 0);
     Pane_SetClipping(&self->cursorClip, 0);
     Pane_SetRectTransformed(&self->cursorClip, 1);
@@ -1351,7 +1346,7 @@ extern "C" void PracticeOrderMenu_Build(void *arg0) {
     self->cursor[0] = (Part_2A45AC *)CursorFrame_New(&self->cursorRoot, 0);
     Pane_SetRoot(self->cursor[0], 0);
     self->cursor[0]->show(0);
-    self->cursor[1] = (Part_2A45AC *)CursorFrame_New(Screen_GetLayer(self, 13), 0);
+    self->cursor[1] = (Part_2A45AC *)CursorFrame_New((void *)Screen_GetLayer(self, 13), 0);
     Pane_SetRoot(self->cursor[1], 0);
     self->cursor[1]->show(0);
 
@@ -1452,17 +1447,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 void *lbl_1_data_6EE64[55] = {
     0, 0, (void *)PracticeOrderMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)fn_1_E4D1C, (void *)PracticeOrderMenu_Init, (void *)Screen_AreFilesReady,

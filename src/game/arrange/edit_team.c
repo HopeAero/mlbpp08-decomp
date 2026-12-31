@@ -4,6 +4,7 @@
 #include "game/roster/player_card.h"
 #include "game/roster/player_table.h"
 #include "game/roster/player_pack.h"
+#include "game/match/match_task.h"
 extern void *lbl_1_data_3970[];
 extern u8 lbl_1_data_2078[16];
 extern u8 lbl_1_data_21D0[12];
@@ -47,7 +48,6 @@ struct O363DC {
 extern void *EditTeam_Destroy(void *arg0, s32 arg1);
 s32 lbl_1_bss_6F68[4];
 u8 lbl_1_bss_6F78[0x10] = {0};
-extern void __register_global_object(void *, void *, void *);
 extern void *memset(void *, int, u32);
 extern u8 *PlayerTable_GetById(u16);
 extern u16 *Roster_GetTeamSlot(u32, s16);

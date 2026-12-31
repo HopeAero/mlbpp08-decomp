@@ -8,6 +8,7 @@
 #include "engine/model/model_node.h"
 #include "game/menu/team_select_figure.h"
 #include "game/model/model_set.h"
+#include "game/model/model.h"
 
 #pragma cplusplus on
 struct Ptmf22B770 {
@@ -19,11 +20,8 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void *BatModel_Destroy(void *, s32);
 extern void BatModel_SetType(void *, s32);
-extern void BatModel_SetSide(void *, s32);
 extern void Model_GetBoneTransform(void *, void *, s32);
-extern void BatModel_SetTransform(void *, void *);
 extern void Node3D_SetLocalMatrix(void *, void *);
 typedef struct { s32 kind; s32 column; } PanelSlot1B748;
 /* lbl_1_rodata_1B748: the slots, then the floats their screen uses (+0x70) */
@@ -55,7 +53,6 @@ extern "C" void Node3D_SetChanged(void *, s32);
 
 #pragma dont_inline reset
 
-extern void *BatModel_Create(void *);
 extern void *ModelNode_Init(void *);
 extern void *lbl_1_data_600C0[];
 extern const f32 lbl_1_rodata_1AC98[];
@@ -105,15 +102,13 @@ extern "C" void *TeamSelectBat_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern "C" void BatModel_Attach(void *, void *, s32, s32);
-extern "C" void BatModel_SetShadow(void *, s32);
 extern "C" void ModelNode_SetModel(void *, void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 /* Readies the bat and two other objects held by the player shown while choosing teams. */
 extern "C" void TeamSelectBat_Build(u8 *arg0, void *arg1, void *arg2, s32 arg3) {
     VObj22FCAC *anim;
     *(void **)(arg0 + 8) = arg2;
-    BatModel_Attach(arg0 + 0x20, ModelSet_GetBatLayer(arg1), arg3, 1);
+    BatModel_Attach(arg0 + 0x20, (s32)ModelSet_GetBatLayer(arg1), arg3, 1);
     BatModel_SetShadow(arg0 + 0x20, 0);
 
     Screen_AttachNode(arg0 + 0x680, ModelSet_GetBatLayer(arg1));
@@ -193,7 +188,6 @@ void TeamSelectBat_Start(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void BatModel_SetOpacity(void *, f32);
 extern "C" s32 lbl_1_data_60058[];
 extern "C" void TeamSelectBat_ShowTeam(u8 *arg0, s32 arg1, s32 arg2, u32 arg3) {
     u8 *base;
@@ -488,7 +482,6 @@ extern "C" void TeamSelectBat_UpdateFade(u8 *arg0) {
 void fn_1_22CD74(void) {
 }
 
-extern void BatModel_SetOpacity(void *, f32);
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" void TeamSelectBat_UpdateOpacity(u8 *arg0, s32 arg1) {

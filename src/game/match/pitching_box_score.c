@@ -19,13 +19,15 @@
 #include "game/success/success_game_over.h"
 #include "game/ui/number_text.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture_group.h"
+#include "game/match/batting_box_score.h"
+#include "game/roster/player_code.h"
 #pragma cplusplus on
 struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 class Item1AC33C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
 #pragma cplusplus reset
 
 extern void BoxScoreTable_Update(void);
-extern s32 Match_GetSide(s32);
 extern void BoxScoreTable_Release(void);
 #pragma cplusplus on
 struct Obj7FC4 {
@@ -72,7 +74,6 @@ struct ObjVt14 {
 };
 #pragma cplusplus reset
 
-extern void Layout_LoadPoint(void *, s32, void *);
 extern u8 LineupMenu_GetTeam(void *);
 extern void LineupMenu_UpdateSheet(void *);
 extern void Screen_EndSheet(void *);
@@ -84,8 +85,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_WaitFiles(void *);
-extern void BoxScore_OnNextTab(void);
-extern void BoxScore_OnPreviousTab(void);
 extern void* InningFractionList_DestroyEnd(void* arg0, int arg1);
 extern void *InningFractionList_DestroyItems(void *arg0, int arg1);
 extern void *InningFractionList_Destroy(void *arg0, int arg1);
@@ -122,7 +121,6 @@ static inline void SetPosFC(void *p, f32 x, f32 y) {
     M2C_FIELD(p, f32 *, 0xFC) = x;
     M2C_FIELD(p, f32 *, 0x100) = y;
 }
-extern void Match_SwitchMenuSide(void);
 
 extern void __destroy_arr(void *, void *, int, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -214,7 +212,6 @@ extern "C" inline void Math_ClearVec4(void *arg0) {
 #pragma cplusplus on
 struct Vb1A88E8 { f32 x, y, z, w; };
 typedef Vb1A88E8 V1A88E8 __attribute__((aligned(16)));
-extern "C" void Layout_LoadPoint(void *, s32, void *);
 extern "C" void *PlayerPlate_New(void *, s32);
 
 #pragma cplusplus reset
@@ -248,7 +245,6 @@ static inline void HideItems_1A94E0(void *arg0) {
 #pragma cplusplus on
 struct VS1A965C { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17(); virtual void p18(); virtual void p19(); virtual void p20(); virtual void p21(); virtual void p22(); virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26(); virtual void p27(); virtual void p28(); virtual void p29(); virtual void p30(); virtual void p31(); virtual void p32(); virtual void p33(); virtual void p34(); virtual void p35(); virtual void p36(); virtual void p37(); virtual void p38(); virtual void p39(); virtual void p40(); virtual void p41(); virtual void p42(); virtual void p43(); virtual void p44(); virtual void p45(); virtual void p46(); virtual void p47(); virtual void p48(); virtual void p49(); virtual void p50(); virtual void p51(); virtual void p52(); virtual s32 vDC(); };
 struct VM1A965C { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13(); virtual void p14(); virtual void v44(void *); };
-extern "C" s32 Match_GetSide(s32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void call803C_r1A965C(void *w, s32 k, s32 r) { PitchMark_SetType(w, (u8)k, (u8)r); }
@@ -284,11 +280,9 @@ static inline u8 addB(u8 x, u8 y) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern void Layout_LoadPoint(void *, s32, void *);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" s32 Match_GetSide(s32);
 static inline void call368(void *w, s32 k, s32 r) {
     ((void (*)(void *, s32, s32))PitchTypeRow_SetMark)(w, (u8)k, (u8)r);
 }
@@ -309,7 +303,6 @@ static inline void call368(void *w, s32 k, s32 r) {
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" s32 Match_GetSide(s32);
 #pragma dont_inline off
 static inline void call803C(void *w, s32 k, s32 r) {
     PitchMark_SetType(w, (u8)k, (u8)r);
@@ -321,7 +314,6 @@ static inline void call803C(void *w, s32 k, s32 r) {
 #pragma fp_contract off
 
 #pragma fp_contract reset
-extern s32 Match_GetSide(s32);
 
 extern void *lbl_1_data_403A8[];
 extern void *BoxScoreTable_Create(void *);
@@ -572,22 +564,14 @@ static const Area1AB3FC cellArea_1AB3FC(129.0f, 108.0f, 640.0f, 108.0f + tableHe
 static const Area1AB3FC nameArea_1AB3FC(129.0f, 76.0f, 640.0f, 480.0f);
 extern s32 lbl_1_data_40310;
 extern "C" void BoxScoreTable_BuildFrame(void *);
-extern "C" s32 Match_GetSide(s32);
 extern "C" void PlayerRowList_Create(void *);
-extern "C" void Match_ListPitchersUsed(s32, void *);
-extern "C" u8 *BoxScore_GetClipPane(u8 *, s32);
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void Layout_LoadPoint(void *, s32, void *);
-extern "C" u8 *BoxScore_GetSlidePane(u8 *, s32);
 extern "C" s16 PlayerPlate_GetWidth(void);
 extern "C" u8 PlayerRowList_GetCount(void *);
 extern "C" u8 PlayerRowList_GetAt(void *, s32);
-extern "C" u8 *Match_GetPitchingStats(s32, s32);
 extern "C" s32 Match_GetPlayerRecord(s32, u8);
 extern "C" void *PitchingBoxScore_CreateDecisionMark(void *, void *, u32, u8 *, f32, f32);
-extern "C" void TableRow_AddNumber(void *, s32);
 extern "C" void *PitchingBoxScore_CreateInningFraction(void *, void *, s32, s32, f32, f32);
-extern "C" void *BoxScore_GetScrollBar(void *, s32);
 extern "C" f32 ScrollBar_GetPosY(void *);
 extern "C" f32 ScrollBar_SetPosY(void *, f32);
 enum Row1AB3FC { ROW_EVEN = 1, ROW_ODD = 2 };
@@ -598,11 +582,11 @@ extern "C" void PitchingBoxScore_BuildTable(u8 *self) {
     f32 x = 0.0f;
     f32 y = 0.0f;
     BoxScoreTable_BuildFrame(self);
-    s32 team = Match_GetSide(((S1AB3FC *)self)->vDC());
+    s32 team = (s32)Match_GetSide(((S1AB3FC *)self)->vDC());
     Screen_AddPicture(self, 0x7cb, lbl_1_data_40310, 0xc);
     L1AB3FC list;
     PlayerRowList_Create(&list);
-    Match_ListPitchersUsed(((S1AB3FC *)self)->vDC(), &list);
+    Match_ListPitchersUsed((void *)(((S1AB3FC *)self)->vDC()), &list);
     Pane_SetRect(BoxScore_GetClipPane(self, 1), (void *)&headArea_1AB3FC);
     Pane_SetRect(BoxScore_GetClipPane(self, 3), (void *)&nameArea_1AB3FC);
     Pane_SetRect(BoxScore_GetClipPane(self, 4), (void *)&cellArea_1AB3FC);
@@ -618,8 +602,8 @@ extern "C" void PitchingBoxScore_BuildTable(u8 *self) {
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
     Math_ClearVec4(&c);
-    Layout_LoadPoint(&a, 0x847, (void *)0x40000050);
-    Layout_LoadPoint(&b, 0x847, (void *)0x40000068);
+    Layout_LoadPoint(&a, 0x847, 0x40000050);
+    Layout_LoadPoint(&b, 0x847, 0x40000068);
     void *p = TableRow_New(BoxScore_GetSlidePane(self, 0));
     Pane_SetRoot(p, 0);
     TableRow_AddCell(p, 0, PlayerPlate_GetWidth(), a.x, a.y);
@@ -641,7 +625,7 @@ extern "C" void PitchingBoxScore_BuildTable(u8 *self) {
         x += rec->w;
     }
     s32 n = PlayerRowList_GetCount(&list);
-    Layout_LoadPoint(&c, 0x847, (void *)0x40000054);
+    Layout_LoadPoint(&c, 0x847, 0x40000054);
     for (s32 i = 0; i < n; i++) {
         u8 id = PlayerRowList_GetAt(&list, i);
         H1AB3FC *h = (H1AB3FC *)Match_GetPitchingStats(((S1AB3FC *)self)->vDC(), id);
@@ -667,7 +651,7 @@ extern "C" void PitchingBoxScore_BuildTable(u8 *self) {
             TableRow_AddCell(p, (i & 1) ? ROW_ODD : ROW_EVEN, rec->w, x, y);
             f32 x2 = x + rec->w - rec->pad;
             f32 y2 = y + rowHeight_1AB3FC - 3.0f;
-            TableRow_AddNumber(p, ((s32 (*)(void *, void *, u8 *, s32, s32, f32, f32))PitchingBoxScore_CreateStat)(self, p, (u8 *)h, id, k, x2, y2));
+            TableRow_AddNumber(p, (void *)(((s32 (*)(void *, void *, u8 *, s32, s32, f32, f32))PitchingBoxScore_CreateStat)(self, p, (u8 *)h, id, k, x2, y2)));
             if (k == 0) {
                 d.x = x2;
                 d.y = y2;
@@ -689,12 +673,12 @@ extern "C" void PitchingBoxScore_BuildTable(u8 *self) {
     ((O1AB3FC *)end)->v10(0);
     ((E1AB3FC *)(self + 0x379c))->v10(end);
     ((E1AB3FC *)(self + 0x3780))->v10(PlayerPlate_New(BoxScore_GetSlidePane(self, 1), 1));
-    y = rowHeight_1AB3FC + ScrollBar_GetPosY(BoxScore_GetScrollBar(self, 1));
-    ScrollBar_SetPosY(BoxScore_GetScrollBar(self, 1), y);
-    ScrollBar_SetPageRows(BoxScore_GetScrollBar(self, 1), 8);
-    ScrollBar_SetPageRows(BoxScore_GetScrollBar(self, 0), 0xb);
-    ScrollBar_SetCount(BoxScore_GetScrollBar(self, 1), *(s32 *)(self + 0x2cf8));
-    ScrollBar_SetCount(BoxScore_GetScrollBar(self, 0), *(s32 *)(self + 0x2cfc));
+    y = rowHeight_1AB3FC + ScrollBar_GetPosY((void *)BoxScore_GetScrollBar((u8 *)self, 1));
+    ScrollBar_SetPosY((void *)BoxScore_GetScrollBar((u8 *)self, 1), y);
+    ScrollBar_SetPageRows((void *)BoxScore_GetScrollBar((u8 *)self, 1), 8);
+    ScrollBar_SetPageRows((void *)BoxScore_GetScrollBar((u8 *)self, 0), 0xb);
+    ScrollBar_SetCount((void *)BoxScore_GetScrollBar((u8 *)self, 1), *(s32 *)(self + 0x2cf8));
+    ScrollBar_SetCount((void *)BoxScore_GetScrollBar((u8 *)self, 0), *(s32 *)(self + 0x2cfc));
 }
 #pragma pop
 #pragma cplusplus reset
@@ -738,13 +722,12 @@ void *InningFractionList_CreateLink(void *arg0, void *arg1) {
 #pragma cplusplus on
 extern "C" void *PitchingBoxScore_CreateEra(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4);
 extern "C" void *BoxScoreTable_CreateNumber(s32 arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5);
-extern "C" s32 ResultScreen_ShowsSeasonStats(void *);
 extern "C" u16 *Match_GetPlayerSeasonPitching(s32, s32);
 extern "C" s32 Stats_CalcEra(s32, s32);
 s32 lbl_1_data_40310 = 0x4000048c;
 
 extern "C" void PitchingBoxScore_CreateStat(void *self, void *parent, u8 *rec, s32 idx, s32 type, f32 x, f32 y) {
-    s32 n = Match_GetSide((s32)((ObjVtE4 *)self)->vfDC());
+    s32 n = (s32)Match_GetSide((s32)((ObjVtE4 *)self)->vfDC());
     s32 v = 0;
     switch (type) {
     case 0:
@@ -846,15 +829,12 @@ void *PitchingBoxScore_CreateInningFraction(void *self, void *parent, s32 idx, s
 #pragma cplusplus on
 struct Vec1AC06C { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct B1AC06C { u8 a : 1; u8 f : 1; u8 r : 6; };
-extern "C" u32 Match_GetWinner(void);
-extern "C" u32 Match_GetLoser(void);
-extern "C" u8 Match_GetDecisionPitcher(s32);
 extern s32 lbl_1_data_40398[];
 extern "C" void *PitchingBoxScore_CreateDecisionMark(void *self, void *parent, u32 idx, u8 *rec, f32 x, f32 y) {
-    s32 n = Match_GetSide((s32)((ObjVtE4 *)self)->vfDC());
+    s32 n = (s32)Match_GetSide((s32)((ObjVtE4 *)self)->vfDC());
     s32 res = 0;
     void *obj;
-    if (n == Match_GetWinner()) {
+    if (n == (u32)Match_GetWinner()) {
         if (idx == (u8)Match_GetDecisionPitcher(0)) {
             res = lbl_1_data_40398[0];
         }
@@ -864,13 +844,13 @@ extern "C" void *PitchingBoxScore_CreateDecisionMark(void *self, void *parent, u
             res = lbl_1_data_40398[2];
             Math_ClearVec4(&a);
             Math_ClearVec4(&b);
-            Layout_LoadPoint(&a, 0x847, (void *)0x40009138);
-            Layout_LoadPoint(&b, 0x847, (void *)0x40009134);
+            Layout_LoadPoint(&a, 0x847, 0x40009138);
+            Layout_LoadPoint(&b, 0x847, 0x40009134);
             x += a.x - b.x;
         } else if (((struct B1AC06C *)(rec + 2))->f) {
             res = lbl_1_data_40398[3];
         }
-    } else if (n == Match_GetLoser()) {
+    } else if (n == (u32)Match_GetLoser()) {
         if (idx == (u8)Match_GetDecisionPitcher(1)) {
             res = lbl_1_data_40398[1];
         }

@@ -28,6 +28,10 @@
 #include "game/success/success_ability_learn.h"
 #include "game/anim/motion.h"
 #include "game/match/injury_scene.h"
+#include "game/edit/looks_editor.h"
+#include "game/match/announcer.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
 s32 Fielder_TagRunnersMidMotion(void);
 extern void Fielder_StartThrow(void);
 s8 Bases_FindClosePlayRunner(s8);
@@ -36,7 +40,6 @@ extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern u8 Fielder_HasArrivedAtBase(u8, f32, f32);
 extern void Defense_SetBaseFielder(u8);
 extern u8 Umpire_FindNearestToBall(void);
-extern void Announcer_CallSafe(void *);
 extern void CommentaryTask_CallSafe(void *);
 extern void Fielder_ChooseLook(void);
 extern void fn_1_357BFC();
@@ -328,7 +331,6 @@ void Fielder_RampPadStick(void *arg0) {
     M2C_FIELD(pad, s16 *, 0x14A) = M2C_FIELD(pad, s16 *, 0x146);
 }
 
-extern f32 Math_SinFloat(f32);
 
 /* Chooses how well the machine fields by the score: better when its team is far behind, worse when it is far
    ahead. */
@@ -2532,7 +2534,6 @@ extern void CommentaryTask_CallDivingCatch(void);
 extern void CommentaryTask_CallWallLeapCatch(void);
 extern void CommentaryTask_CallSlidingCatch(void);
 extern void CommentaryTask_CallLungingCatch(void);
-extern void Announcer_CallGreatCatch(void *);
 /* Tells the announcer about a special catch and marks the good play. */
 void Fielder_AnnounceGreatCatch(u32 arg0) {
     if (M2C_FIELD(gField, u8 *, 0x8) == 0) {
@@ -3195,13 +3196,9 @@ static inline void placeTrace_3577B0(u32 i) {
     PLAY_352254->fielder[i].z = TRACE_3577B0(i).z;
 }
 #pragma dont_inline on
-extern s32 Traits_Assign(void *, void *);
 extern void Traits_Destroy(void *, s32);
-extern u8 fn_1_762E0(void *);
 extern u8 Player_GetThrowingHand(void *);
-extern u8 Player_GetErrorResistance(void *);
 extern u8 Player_GetFielding(void *);
-extern u8 Player_GetArmStrength(void *);
 extern u8 Player_GetRunSpeed(void *);
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLeagueMode(void);
@@ -3241,9 +3238,9 @@ void Fielder_InitForPlay(u8 i) {
     }
     PLAY_352254->fielder[i].number = i + 1;
     Traits_CopyFromPlayer(item, PLAY_352254->fielder[i].player);
-    Traits_Assign(PLAY_352254->fielder[i].action, item);
+    Traits_Assign((s32)PLAY_352254->fielder[i].action, item);
     Traits_Destroy(item, -1);
-    PLAY_352254->fielder[i].action[0x14] = fn_1_762E0(PLAY_352254->fielder[i].player);
+    PLAY_352254->fielder[i].action[0x14] = fn_1_762E0((u8 *)PLAY_352254->fielder[i].player);
     Fielder_PlaceForPlay(i);
     Fielder_InitFacing(i);
     PLAY_352254->fielder[i].goal = PLAY_352254->fielder[i].way;
@@ -3254,7 +3251,7 @@ void Fielder_InitForPlay(u8 i) {
     PLAY_352254->fielder[i].reach = 9999.0f;
     PLAY_352254->fielder[i].lastReach = 9999.0f;
     PLAY_352254->fielder[i].unkEE = 0;
-    delay = (15 - Player_GetErrorResistance(PLAY_352254->fielder[i].player)) & 15;
+    delay = (15 - Player_GetErrorResistance((u8 *)PLAY_352254->fielder[i].player)) & 15;
     delay++;
     if (Player_GetMainPosition(PLAY_352254->fielder[0].player) == 1) {
         if (Player_GetLuckTrait(MAN_357064(0)->player) > 0) {
@@ -3282,7 +3279,7 @@ void Fielder_InitForPlay(u8 i) {
     }
     PLAY_352254->fielder[i].clumsy = delay;
     PLAY_352254->fielder[i].fielding = Player_GetFielding(PLAY_352254->fielder[i].player);
-    PLAY_352254->fielder[i].arm = Player_GetArmStrength(PLAY_352254->fielder[i].player);
+    PLAY_352254->fielder[i].arm = Player_GetArmStrength((u8 *)PLAY_352254->fielder[i].player);
     PLAY_352254->fielder[i].legs = Player_GetRunSpeed(PLAY_352254->fielder[i].player);
     PLAY_352254->fielder[i].reachPoint = 0xFFFF;
     Fielder_ApplyPositionPenalty(i);
@@ -4069,7 +4066,6 @@ void Fielder_PutOutRunner(u8 arg0) {
 }
 #pragma ppc_iro_level reset
 extern u8 Umpire_FindNearestToBall(void);
-extern void Announcer_CallSafe(void *);
 extern void CommentaryTask_CallSafe(void *);
 /* Tells which fielder is on a base. */
 s32 Defense_GetBaseFielder(u8 arg0) {

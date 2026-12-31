@@ -15,12 +15,13 @@
 #include "game/edit/pitch_name_keyboard.h"
 #include "game/season/ui/stats_row_list.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/season/player_stat_records.h"
 #pragma cplusplus on
 extern "C" {
 extern void *Window_New(void *);
-extern void NumberTextList_Begin(void *, void *);
+extern void NumberTextList_Begin(void *, u32);
 extern void *NumberTextIter_Get(void *);
-extern void NumberTextIter_Next(void *);
+extern void NumberTextIter_Next(s32 *);
 extern void NumberTextList_End(void *, void *);
 extern int NumberTextIter_NotEqual(void *, void *);
 extern void *NumberTextList_Destroy(void *, s32);
@@ -456,7 +457,7 @@ extern "C" void *PlayerRankingList_Destroy(void *arg0, s32 arg1) {
         Q57C96C_It it;
         Q57C96C_It end;
         *(void **)self = ((u8 *)lbl_1_data_14C608);
-        for (NumberTextList_Begin(&it, self + 0x12E0); NumberTextList_End(&end, self + 0x12E0), NumberTextIter_NotEqual(&it, &end); NumberTextIter_Next(&it)) {
+        for (NumberTextList_Begin(&it, (u32)(self + 0x12E0)); NumberTextList_End(&end, self + 0x12E0), NumberTextIter_NotEqual(&it, &end); NumberTextIter_Next((s32 *)&it)) {
             if (*(Part5871A8 **)NumberTextIter_Get(&it) != 0) {
                 delete *(Part5871A8 **)NumberTextIter_Get(&it);
                 *(Part5871A8 **)NumberTextIter_Get(&it) = 0;
@@ -583,9 +584,6 @@ void **NumberTextList_GetAt(void *, s32);
 void RowWidget_PlaceNumber(void *, s32, void *, s32);
 void PlayerNameCard_ShowPlayer(void *, void *);
 void PlayerNameCard_ShowTeam(void *, s32);
-u32 StatKind_GetCareerValue(void *, u16);
-u32 StatKind_GetLastSeasonValue(void *, u16);
-u32 StatKind_GetSeasonValue(void *, u16);
 void Node_SetColor(void *, void *);
 void PlayerRankingList_WriteNumber(void *self, void *obj, s32 kind, u32 x);
 void NumberText_SetValue(void *, s32, s32, s32);
@@ -799,11 +797,11 @@ extern "C" void PlayerRankingList_DrawVisibleRows(Page58735C *self) {
                     info = (Column58735C *)RankingColumn_Get(self->kind, i);
                     number = *(Shape58735C **)NumberTextList_GetAt(self->numbers, i + row * (columns + 1));
                     if (self->kind == 3 || self->kind == 4) {
-                        value = StatKind_GetCareerValue(info->source, entry.id);
+                        value = StatKind_GetCareerValue((s32)info->source, (void *)entry.id);
                     } else if (self->kind == 9 || self->kind == 10) {
-                        value = StatKind_GetLastSeasonValue(info->source, entry.id);
+                        value = StatKind_GetLastSeasonValue((s32)info->source, (void *)entry.id);
                     } else {
-                        value = StatKind_GetSeasonValue(info->source, entry.id);
+                        value = StatKind_GetSeasonValue((s32)info->source, (void *)entry.id);
                     }
                     if (ScrollRangeListIter_Deref(it)[0] >= self->ranked) {
                         state = 2;

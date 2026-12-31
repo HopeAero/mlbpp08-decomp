@@ -29,6 +29,11 @@
 #include "game/life/life_growth_extra.h"
 #include "game/match/hud/zone_grid.h"
 #include "game/season/roster_and_period_stats.h"
+#include "game/league/league_flow.h"
+#include "game/life/life_career.h"
+#include "game/life/life_position_panel.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/ui/number_text.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -57,7 +62,6 @@ extern void *memset(void *, int, unsigned long);
 /* packed date: year since 1900, then the month */
 typedef struct { u32 year : 8; u32 month : 4; u32 rest : 20; } PackedDate;
 #pragma use_lmw_stmw on
-extern u16 *Life_GetEquippedItem(s32);
 
 typedef struct Blob70 { s32 w[27]; } Blob70;
 typedef struct V3I485 { s32 x, y, z; } V3I485;
@@ -115,25 +119,17 @@ extern s32 LifeChoiceList_GetPictureFile(s32);
 typedef struct { s32 a[12]; } Tbl492B44;
 extern const Tbl492B44 lbl_1_rodata_2CC70;
 extern f32 Pane_GetY(void*);
-extern void *LifeClinchNews_Create(void *);
 extern void *fn_1_492ED8(void *);
 extern void CleanupList_Add(void *, void (*)(void));
-extern void PlayerFilter_Free(void);
-extern void ModeMatch_Free(void);
-extern void ConditionRules_Free(void);
 void *LifeMood_Create(void *);
 extern void *gPlayerFilter;
 extern void *LifeItem_GetData(s32);
-extern void LifeText_Get(s32, s32);
-extern u16 Life_GetHistoryCount(void);
-extern void *Life_GetHistoryEntry(s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *Pane_Create(void *);
 extern void *ListCursor_Create(void *);
 extern void *LifeChoiceEntryList_Create(void *);
 extern void LabelHolder_InitNull(void *);
 extern void PanelHolder_Init(void *, s32);
-extern void PanelHolder_InitNull(s32 *);
 extern void *PanelHolder_Destroy(void *, s32);
 extern void CursorFrameHolder_Init(void *, s32);
 extern void *LabelHolder_Destroy(void *, s32);
@@ -179,8 +175,6 @@ static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
     }
     return 0;
 }
-s32 Life_CountCars(void);
-extern u16 *Text_Append(u16 *, u16 *);
 extern u16 lbl_1_bss_1D998[0x40];
 #pragma cplusplus on
 struct VObj5C {
@@ -309,7 +303,6 @@ extern void CursorFrameHolder_Access(void *);
 
 #pragma cplusplus on
 
-extern "C" u16 Life_GetPlayerId(void);
 #pragma opt_optimizecontrolflow off
 
 #pragma opt_optimizecontrolflow reset
@@ -322,9 +315,8 @@ extern "C" u16 Life_GetPlayerId(void);
 
 #pragma opt_optimizecontrolflow reset
 
-extern u16 Life_GetPlayerId(void);
 
-extern s32 PlayerTable_IsPitcher(u16);
+extern s32 PlayerTable_IsPitcher(void *);
 
 #pragma dont_inline on
 
@@ -347,8 +339,6 @@ extern s32 PlayerTable_IsPitcher(u16);
 
 #pragma dont_inline reset
 
-extern u16 Life_GetRumorCount(void);
-extern void *Life_GetRumorEntry(s32);
 #pragma use_lmw_stmw off
 static inline s32 fn_1_489C70_Has(s32 arg0, u32 arg1) {
     s32 n = Life_GetRumorCount();
@@ -459,9 +449,6 @@ struct L490130 {
     Node490130 *last;
 };
 extern "C" {
-extern u16 *Life_GetHomeItem(s32);
-extern u16 *Life_GetEquippedItem(s32);
-extern s32 Life_CountHomeItems(void);
 extern u32 lbl_1_data_13A84C[];
 }
 static inline int Grow490130(L490130 *list) {
@@ -504,7 +491,7 @@ static inline void A(L490130 *list) {
 static inline void B(L490130 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0xac) if ((s32)*e <= 0xb0) {
                 Push490130(list, e);
             }
@@ -576,7 +563,7 @@ static inline void A(L490340 *list) {
 static inline void B(L490340 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0xB1) if ((s32)*e <= 0xB4) {
                 Push490340(list, e);
             }
@@ -648,7 +635,7 @@ static inline void A(L490B94 *list) {
 static inline void B(L490B94 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0x3C) if ((s32)*e <= 0x40) {
                 Push490B94(list, e);
             }
@@ -720,7 +707,7 @@ static inline void A(L490DA4 *list) {
 static inline void B(L490DA4 *list) {
     s32 j;
         for (j = 5; j <= 8; j++) {
-            u16 *e = Life_GetEquippedItem(j);
+            u16 *e = (u16 *)Life_GetEquippedItem(j);
             if ((s32)*e >= 0xB5) if ((s32)*e <= 0xB9) {
                 Push490DA4(list, e);
             }
@@ -758,12 +745,14 @@ u32 LifeHouse_GetGarageSize(s32 arg0) {
 }
 
 /* Tells how many articles fit in a house. */
-u32 LifeHouse_GetStorageSize(s32 arg0) {
+u32 LifeHouse_GetStorageSize(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     return ((u8 *)&gLifeHouses[arg0 * 5])[0x11];
 }
 
 /* Tells how much more energy a house gives each day. */
-u32 LifeHouse_GetEnergyBonus(s32 arg0) {
+s32 LifeHouse_GetEnergyBonus(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     return ((u8 *)&gLifeHouses[arg0 * 5])[0x12];
 }
 
@@ -988,7 +977,6 @@ void ListCursor_SetOrientation(void *, s32);
 void ListCursor_SetColumns(void *, s32);
 void PanelHolder_Set(void *, void *);
 void *PanelHolder_Access(void *);
-void *PanelHolder_Get(void *);
 void CursorFrameHolder_Set(void *, void *);
 void Pane_SetRectTransformed(void *, s32);
 void Pane_SetRect(void *, void *);
@@ -1052,7 +1040,7 @@ extern "C" void LifeChoiceList_Build(u8 *self, void *parent)
         ((void (*)(void *, s32))Pane_SetRoot)(PanelHolder_Access(self + 0x3B4 + i * 4), 0);
         ((O4915C8 *)PanelHolder_Access(self + 0x3B4 + i * 4))->v3C(dx, *(s32 *)(self + 0x1E4));
         ((O4915C8 *)PanelHolder_Access(self + 0x3B4 + i * 4))->v10(0);
-        ((void (*)(void *, void *))Screen_AttachNode)(self + 0x3D0 + i * 0x100, PanelHolder_Get(self + 0x3B4 + i * 4));
+        ((void (*)(void *, void *))Screen_AttachNode)(self + 0x3D0 + i * 0x100, (void *)PanelHolder_Get((s32 *)(self + 0x3B4 + i * 4)));
         ((void (*)(void *, s32))Pane_SetRoot)(self + 0x3D0 + i * 0x100, 0);
         LabelHolder_Set(self + 0x8D0 + i * 4, Label_Add(self + 0x1F0, 0x30, x));
         ((void (*)(void *, s32))Pane_SetRoot)(((void * (*)(void *))LabelHolder_Access)(self + 0x8D0 + i * 4), 0);
@@ -1187,7 +1175,6 @@ u32 lbl_1_data_13C1B0[10] = { 0, 0, 1, 2, 3, 4, 5, 6, 7, 8 };
 static u32 tblB491E1C[10] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
 static u32 tblC491E1C[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
 typedef struct { s32 id; s32 v; u16 name[48]; void *p; } Ev491E1C;
-extern s32 LifeItem_GetPicture(s32);
 typedef struct { u8 d[0x120]; } Vec491E1C;
 
 #define LIST491E1C(FILL) \
@@ -1197,7 +1184,7 @@ typedef struct { u8 d[0x120]; } Vec491E1C;
         FILL(&v, Life_IsAtHome()); \
         for (k = 0; k < fn_1_469FD0(&v); k++) { \
             ev.id = *(u16 *)*((void **(*)(void *, u32))LifeItemList_GetAt)(&v, k); \
-            ev.v = LifeItem_GetPicture(ev.id); \
+            ev.v = (s32)LifeItem_GetPicture(ev.id); \
             ev.p = *((void **(*)(void *, u32))LifeItemList_GetAt)(&v, k); \
             LifeChoiceList_CopyName((int)self, ev.name, ((u16 *(*)(s32))LifeItem_GetName)(*(u16 *)*((void **(*)(void *, u32))LifeItemList_GetAt)(&v, k))); \
             LifeChoiceEntryList_PushBack(self + 0x154, (Blob70 *)&ev); \
@@ -1213,7 +1200,6 @@ void LifeChoiceList_Fill(void * self_, void * n_) {
     void LifeChoiceList_PlaceCursor(char *arg0);
     void* LifeChoiceEntryList_GetCount(char* arg0);
     void LifeChoiceEntryList_PushBack(void *arg0, Blob70 *arg1);
-    u8 *Life_GetCar(s32);
     void LifeItem_GetName(int arg0);
     void LifeItemList_GetAt(void);
     u8 * self = (u8 *)self_;
@@ -1638,7 +1624,8 @@ void fn_1_49306C(void *arg0) {
     *(void **)arg0 = lbl_1_data_156268;
 }
 
-int fn_1_49307C(int arg0, int arg1) {
+int fn_1_49307C(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);
@@ -1650,7 +1637,6 @@ int fn_1_49307C(int arg0, int arg1) {
 void* DayEvents_Create(void*);
 void* SkipTarget_Init(void*);
 void* fn_1_493330();
-void fn_1_60AA08(void*, void*);
 void* LifeModeTools_NewMessageQueue(void) {
     void* p = Memory_New(0xB20);
     if (p != 0) {
@@ -1675,8 +1661,6 @@ void* fn_1_49311C(void) {
     return p;
 }
 
-extern void FatigueRules_Free(void);
-extern void InjuryRules_Free(void);
 void* fn_1_4931D4(void*);
 void* LifeInjury_Create(void*);
 extern void* fn_1_493170(void*);
@@ -1696,7 +1680,6 @@ void *fn_1_493170(void *arg0) {
 }
 
 extern void *lbl_1_data_13C318[];
-extern void *FatigueRules_Create(void *);
 void* fn_1_4931D4(void* arg0) {
     register void* result = arg0;
     FatigueRules_Create(result);
@@ -1763,7 +1746,6 @@ void *LifeMood_New(void *arg0) {
     return lbl_1_bss_1ED08[0];
 }
 
-extern void Rotation_Free(void);
 extern Unk8003E330 *fn_1_493458(Unk8003E330 *);
 extern Unk8003E330 *LifeRotation_Create(Unk8003E330 *);
 extern u8 lbl_1_data_1411F8[32];
@@ -1774,7 +1756,6 @@ void *LifeMood_Create(void *arg0) {
 }
 
 extern u8 lbl_1_data_1563F0[104];
-extern void *ConditionRules_Create(void *);
 Unk8003E330* fn_1_493458(Unk8003E330* arg0) { ConditionRules_Create(arg0); arg0->unk0 = lbl_1_data_1563F0; return arg0; }
 
 extern void ConditionRules_Destroy(void*, int);
@@ -1807,12 +1788,10 @@ Unk8003E330* LifeRotation_Create(Unk8003E330* arg0) {
 }
 
 extern u8 lbl_1_data_1563D4[28];
-extern void *Rotation_CreateBase(void *);
 Unk8003E330* Rotation_Create(Unk8003E330* arg0) { Rotation_CreateBase(arg0); arg0->unk0 = lbl_1_data_1563D4; return arg0; }
 
-extern void Rotation_DestroyBase(void*, int);
 void* Rotation_Destroy(void* arg0, int arg1) {
- if (arg0 != 0) { Rotation_DestroyBase(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
+ if (arg0 != 0) { Rotation_DestroyBase((s32)arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
 s32 LifeModeTools_GetPlayerCapacity(void) {
@@ -1834,9 +1813,8 @@ int LifeModeTools_GetMaxYears(void) {
 void fn_1_493664(void) {
 }
 
-extern void FatigueRules_Destroy(void*, int);
 void* fn_1_493668(void* arg0, int arg1) {
- if (arg0 != 0) { FatigueRules_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
+ if (arg0 != 0) { FatigueRules_Destroy((s32)arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
 void LifeItem_GetName(int arg0) {
@@ -1916,7 +1894,7 @@ u16 *LifeItem_GetNameWithArticle(s32 arg0, s32 arg1) {
 /* Gives the text that explains an article, different for pitchers in some. */
 void LifeItem_GetDescription(s32 a)
 {
-    if (PlayerTable_IsPitcher((u16)Life_GetPlayerId()) != 0) {
+    if (PlayerTable_IsPitcher((void *)((u16)Life_GetPlayerId())) != 0) {
         switch (a) {
         case 0x51: case 0x52: case 0x53: case 0x54: case 0x55:
         case 0x6D: case 0x6E:

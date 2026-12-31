@@ -22,6 +22,7 @@
 #include "game/sound/commentary_task.h"
 #include "game/match/hud/intro_card.h"
 #include "game/season/ui/season_character.h"
+#include "engine/system/task.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -40,8 +41,8 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct Obj5C7114;
 extern s32 lbl_1_data_150420;
 extern s32 lbl_1_data_150424;
-extern s32 LastSeason_GetHomeRuns(void *);
-extern s32 LastSeason_GetRunsBattedIn(void *);
+extern u32 LastSeason_GetHomeRuns(s32);
+extern u32 LastSeason_GetRunsBattedIn(s32);
 extern u32 Player_GetSeasonHomeRuns(void *);
 extern u32 Player_GetSeasonRunsBattedIn(void *);
 extern s32 Contract_GradeIncrease(u32, u32, s32, s32);
@@ -77,10 +78,10 @@ struct Obj5DAE4C {
 };
 typedef void (Obj5DAE4C::*Obj5DAE4CFn)();
 #pragma cplusplus reset
-extern s32 LastSeason_GetAtBats(void *);
-extern s32 LastSeason_GetHits(void *);
+extern u32 LastSeason_GetAtBats(s32);
+extern u32 LastSeason_GetHits(s32);
 extern u32 Player_GetSeasonHits(void *);
-extern s32 Team_GetLeague(s32);
+extern s32 Team_GetLeague(void *);
 u32 Player_GetSeasonAtBats(void *);
 unsigned int Player_GetTeamGamesPlayed(void* arg0);
 u32 Player_GetSeasonDoublePlays(void *);
@@ -124,10 +125,10 @@ class VObj5C9930 { public: virtual void vf08(); virtual void vf0C(); virtual voi
 #pragma cplusplus reset
 
 
-extern void *Season_GetClubId(s32);
+extern s32 Season_GetClubId(u32);
 extern s32 fn_1_5BEDF0(void *);
 extern void Team_GetLeagueAndDivision(u32, s32 *, s32 *);
-extern void Contract_SetSalary(s32, u16);
+extern void Contract_SetSalary(void *, u16);
 #pragma cplusplus on
 class Obj5E0628 {
 public:
@@ -172,7 +173,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern void AskingSalaryBase_Destroy(void *, int);
 extern void *lbl_1_data_1504B0[];
 extern s32 Season_CountTeams();
 extern void TeamIdList_Add(void *, void *);
@@ -183,7 +183,6 @@ extern void ContractRenewal_Reset();
 extern void *lbl_1_data_1503F8[];
 extern void *lbl_1_bss_20688[];
 void *AskingSalary_Create(void *);
-extern void Task_Start(void *, s32, s32);
 extern void *TeamIdList_Destroy(void *, int);
 extern void *lbl_1_data_150398[];
 extern void *lbl_1_data_150404[];
@@ -197,7 +196,7 @@ public:
 };
 #pragma cplusplus reset
 void UpdateTask_End_4B1C(void *);
-extern void RosterPlan_LoadTeam(void *, s32, s32);
+extern void RosterPlan_LoadTeam(void *, void *, s32);
 extern void ContractRenewal_PrepareTeam(void *, s32);
 extern void *lbl_1_data_1503A4[];
 extern void *lbl_1_data_1503B0[];
@@ -239,7 +238,7 @@ void *Contract_CreateRenewalTask(void *arg0) {
     void *p = Memory_New(0x170);
     if (p != 0) p = ContractRenewalTask_Create(p);
     if (p != 0) {
-        Task_Start(p, (s32)arg0, -1);
+        Task_Start(p, (void *)arg0, -1);
         fn_1_5C6E4C(p);
     }
     return p;
@@ -264,12 +263,12 @@ void fn_1_5C6E90(void) {
 void ContractRenewalTask_LoadTeam(Obj5C7114 *arg0) {
     s32 r31 = *(s32 *)TeamIdListIter_GetItem(arg0->teamIter);
     if (r31 == (s32)Season_GetUserTeam()) {
-        RosterPlan_LoadTeam(RosterPlan_GetShared(), r31, 0);
+        RosterPlan_LoadTeam(RosterPlan_GetShared(), (void *)r31, 0);
         r31 = (s32)TeamIdListIter_GetItem(arg0->teamIter);
         ContractRenewal_PrepareTeam(ContractRenewal_Get(), *(s32 *)r31);
         arg0->vec38 = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_1503A4);
     } else {
-        RosterPlan_LoadTeam(RosterPlan_GetShared(), r31, 0);
+        RosterPlan_LoadTeam(RosterPlan_GetShared(), (void *)r31, 0);
         arg0->vec38 = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_1503B0);
     }
 }
@@ -413,7 +412,7 @@ extern void Contract_SetTeamDays(void *, int);
 extern int Contract_GetSeasonsToServiceDays(void *, int);
 /* Puts the new salary of a player in force. */
 void Contract_ApplyNextSalary(void *arg0) {
-    Contract_SetSalary((s32)arg0, Contract_GetNextSalary(arg0));
+    Contract_SetSalary((void *)arg0, Contract_GetNextSalary(arg0));
     Contract_SetTeamDays(arg0, 0);
 }
 
@@ -658,7 +657,7 @@ s16 Contract_CalcPitcherRaise(void *arg0) {
 }
 
 s8 Contract_GradeAtBats(void *arg0) {
-    s32 a = LastSeason_GetAtBats(arg0);
+    s32 a = LastSeason_GetAtBats((s32)arg0);
     u32 b = Player_GetSeasonAtBats(arg0);
     s8 r = Contract_GradeIncrease(a, b, (s16)lbl_1_data_150420, (s16)lbl_1_data_150424);
     if (Player_IsSeasonBattingQualified(arg0) != 0) {
@@ -668,7 +667,7 @@ s8 Contract_GradeAtBats(void *arg0) {
 }
 
 s8 Contract_GradeHits(void *arg0) {
-    s32 a = LastSeason_GetHits(arg0);
+    s32 a = LastSeason_GetHits((s32)arg0);
     u32 b = Player_GetSeasonHits(arg0);
     s8 r = Contract_GradeIncrease(a, b, (s16)lbl_1_data_150420, (s16)lbl_1_data_150424);
     if (b >= 190) {
@@ -678,7 +677,7 @@ s8 Contract_GradeHits(void *arg0) {
 }
 
 s8 Contract_GradeHomeRuns(void *arg0) {
-    s32 a = LastSeason_GetHomeRuns(arg0);
+    s32 a = LastSeason_GetHomeRuns((s32)arg0);
     u32 b = Player_GetSeasonHomeRuns(arg0);
     s8 r = Contract_GradeIncrease(a, b, (s16)lbl_1_data_150420, (s16)lbl_1_data_150424);
     if (b >= 40) {
@@ -688,7 +687,7 @@ s8 Contract_GradeHomeRuns(void *arg0) {
 }
 
 s8 Contract_GradeRunsBattedIn(void *arg0) {
-    s32 a = LastSeason_GetRunsBattedIn(arg0);
+    s32 a = LastSeason_GetRunsBattedIn((s32)arg0);
     u32 b = Player_GetSeasonRunsBattedIn(arg0);
     s8 r = Contract_GradeIncrease(a, b, (s16)lbl_1_data_150420, (s16)lbl_1_data_150424);
     if (b >= 110) {
@@ -697,13 +696,13 @@ s8 Contract_GradeRunsBattedIn(void *arg0) {
     return r;
 }
 
-s32 LastSeason_GetAverage(void *);
+s32 LastSeason_GetAverage(s32);
 u32 Player_GetSeasonAverage(void *);
 s32 Contract_GradeDifference(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 static const u8 raiseRate5C7E00[5] = { 90, 95, 100, 105, 110 };
 static const u8 cutRate5C7E00[5] = { 110, 105, 100, 95, 90 };
 s8 Contract_GradeAverage(void *arg0) {
-    s32 a = LastSeason_GetAverage(arg0);
+    s32 a = LastSeason_GetAverage((s32)arg0);
     u32 b = Player_GetSeasonAverage(arg0);
     s8 r;
     if (b == 0) {
@@ -857,9 +856,6 @@ s32 Contract_ScaleByAtBats(void *arg0, s32 arg1) {
     }
     return arg1;
 }
-s32 Player_CalcSeasonWalksPerNine(void *);
-s32 Player_CalcSeasonAverageAgainst(void *);
-s32 Player_CalcSeasonHomeRunsPerNine(void *);
 s32 Player_GetSeasonStrikeoutsPerNine(void *);
 s16 Contract_ScaleByInnings(void *arg0, s32 arg1);
 s32 Contract_CalcTeamRate(void *arg0, s16 arg1);
@@ -1199,7 +1195,7 @@ s32 Contract_GradeIncrease(u32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     return arg2;
 }
 #pragma dont_inline reset
-extern s32 Player_GetTitlePlace(s32, s32);
+extern s32 Player_GetTitlePlace(void *, s32);
 extern s32 Awards_IsWinner(s32, s32, s32);
 s32 Contract_GradeDifference(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 != 0) {
@@ -1272,7 +1268,7 @@ extern "C" s32 Contract_CalcTeamRate(void *arg0, s16 arg1) {
     Team_GetLeagueAndDivision(id, &a, &b);
     Season_GetYearIndex();
     if (arg1 > 0) {
-        n = raiseRate5C7E00[fn_1_5BEDF0(Season_GetClubId(id))];
+        n = raiseRate5C7E00[fn_1_5BEDF0((void *)Season_GetClubId((s32)id))];
         if (Postseason_WonDivision(a, b, id) != 0) {
             n += 5;
         }
@@ -1284,7 +1280,7 @@ extern "C" s32 Contract_CalcTeamRate(void *arg0, s16 arg1) {
             result += 5;
         }
     } else {
-        n = cutRate5C7E00[fn_1_5BEDF0(Season_GetClubId(id))];
+        n = cutRate5C7E00[fn_1_5BEDF0((void *)Season_GetClubId((s32)id))];
         if (Postseason_WonDivision(a, b, id) != 0) {
             n -= 5;
         }
@@ -1304,7 +1300,7 @@ extern "C" s32 Contract_CalcTeamRate(void *arg0, s16 arg1) {
 extern "C" s32 Postseason_IsMvp(s32);
 extern "C" u8 Contract_CalcAwardBonus(void *a) {
     u8 n = 0;
-    s32 v = Team_GetLeague(((VCls_5D0190 *)Season_GetMode())->vf24((s32)a));
+    s32 v = Team_GetLeague((void *)(((VCls_5D0190 *)Season_GetMode())->vf24((s32)a)));
     u32 i, j;
     if (Postseason_IsMvp((s32)a) != 0) {
         n = 0x32;
@@ -1334,17 +1330,17 @@ extern "C" u8 Contract_CalcAwardBonus(void *a) {
 #pragma cplusplus on
 extern "C" u8 Contract_CalcBatterTitleBonus(s32 arg0) {
     u8 n = 0;
-    s32 v = Team_GetLeague(((VCls_5D0190 *)Season_GetMode())->vf24(arg0));
-    if (Player_GetTitlePlace(arg0, 0) == 1) {
+    s32 v = Team_GetLeague((void *)(((VCls_5D0190 *)Season_GetMode())->vf24(arg0)));
+    if (Player_GetTitlePlace((void *)arg0, 0) == 1) {
         n = 0x14;
     }
-    if (Player_GetTitlePlace(arg0, 1) == 1) {
+    if (Player_GetTitlePlace((void *)arg0, 1) == 1) {
         n += 0x14;
     }
-    if (Player_GetTitlePlace(arg0, 2) == 1) {
+    if (Player_GetTitlePlace((void *)arg0, 2) == 1) {
         n += 0x14;
     }
-    if (Player_GetTitlePlace(arg0, 3) == 1) {
+    if (Player_GetTitlePlace((void *)arg0, 3) == 1) {
         n += 0x14;
     }
     if (Awards_IsWinner(2, v, arg0) != 0) {
@@ -1355,17 +1351,17 @@ extern "C" u8 Contract_CalcBatterTitleBonus(s32 arg0) {
 
 extern "C" u8 Contract_CalcPitcherTitleBonus(void *a) {
     u8 n = 0;
-    s32 v = Team_GetLeague(((VCls_5D0190 *)Season_GetMode())->vf24((s32)a));
-    if (Player_GetTitlePlace((s32)a, 4) == 1) {
+    s32 v = Team_GetLeague((void *)(((VCls_5D0190 *)Season_GetMode())->vf24((s32)a)));
+    if (Player_GetTitlePlace((void *)a, 4) == 1) {
         n = 0x14;
     }
-    if (Player_GetTitlePlace((s32)a, 6) == 1) {
+    if (Player_GetTitlePlace((void *)a, 6) == 1) {
         n += 0x14;
     }
-    if (Player_GetTitlePlace((s32)a, 8) == 1) {
+    if (Player_GetTitlePlace((void *)a, 8) == 1) {
         n += 0x14;
     }
-    if (Player_GetTitlePlace((s32)a, 7) == 1) {
+    if (Player_GetTitlePlace((void *)a, 7) == 1) {
         n += 0x14;
     }
     if (Awards_IsWinner(1, v, (s32)a) != 0) {

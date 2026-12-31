@@ -48,7 +48,6 @@ extern void Player_SetRunSpeed(u8 *, u8);
 extern void Player_SetContact(u8 *, u8);
 extern void Player_SetTrajectory(u8 *, u8);
 extern s8 lbl_1_bss_B978[];
-extern s8 Player_GetCatcherTrait(void *);
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
 
@@ -142,7 +141,6 @@ extern "C" u8 Player_GetAptitude(void *, s32);
 
 extern s8 Player_GetClutchTrait(void *);
 extern s8 Player_GetVersusLeftyTrait(void *);
-extern s8 Player_GetCatcherTrait(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset

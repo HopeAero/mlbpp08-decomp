@@ -19,6 +19,7 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/match/at_bat/pitch_flight.h"
 #include "game/match/match_plate_appearance.h"
+#include "game/roster/player_card.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -611,7 +612,6 @@ void PitchingPractice_PrepareThrow(void) {
     s32 PitchingPractice_SetTargetSize(void);
     extern void PlateGroup_PlacePitcher(void);
     extern void CpuPitch_PickDecoySpot(void);
-    extern s32 Player_GetPitchingForm(s32);
 
     ((void (*)(void))AtBat_RestoreCamera)();
     AtBat_RefreshForPitch();
@@ -640,7 +640,7 @@ void PitchingPractice_PrepareThrow(void) {
     *(f32 *)(P727D2C + 0x75FC) = 0.0f;
     *(f32 *)(P727D2C + 0x7C50) = 0.0f;
     *(f32 *)(P727D2C + 0x7C54) = 0.0f;
-    *(u16 *)(gMatch + 0x9E) = Player_GetPitchingForm(*(s32 *)(gMatch + 0x19FA0));
+    *(u16 *)(gMatch + 0x9E) = Player_GetPitchingForm((void *)(*(s32 *)(gMatch + 0x19FA0)));
     Pitch_SelectHeldSlot();
     AtBat_NextState();
 }

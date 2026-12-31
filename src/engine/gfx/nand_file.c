@@ -2,6 +2,8 @@
 #include "common.h"
 #include "unk8003E330.h"
 #include "engine/system/exit.h"
+#include "engine/memory.h"
+#include "engine/model/shape.h"
 
 #pragma cplusplus on
 struct Vec4_42730 {
@@ -63,9 +65,7 @@ extern "C" MethodData lbl_80155F9C;
 
 #pragma cplusplus reset
 
-s32 Memory_Free(s32);
 
-extern s32 Heap_AllocFromTail(void *, u32, s32);
 void *memcpy(void *, const void *, unsigned long);
 void *memset(void *, int, unsigned long);
 
@@ -73,7 +73,6 @@ extern struct { u8 unk0[32]; } gMem2Heap;
 
 extern void* memset(void*, int, u32);
 
-extern void Memory_Delete(void*);
 
 #pragma cplusplus on
 #pragma push
@@ -213,11 +212,11 @@ void *NandFile_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_801560F0);
         if (*(int *)((char *)arg0 + 0x184) != 0) {
-            Memory_Free(*(int *)((char *)arg0 + 0x184));
+            Memory_Free((void *)(*(int *)((char *)arg0 + 0x184)));
             *(int *)((char *)arg0 + 0x184) = 0;
         }
         if (*(int *)((char *)arg0 + 0x168) != 0) {
-            Memory_Free(*(int *)((char *)arg0 + 0x168));
+            Memory_Free((void *)(*(int *)((char *)arg0 + 0x168)));
             *(int *)((char *)arg0 + 0x168) = 0;
         }
         Exit_SetBlocked(0);
@@ -229,45 +228,43 @@ void *NandFile_Destroy(void *arg0, int arg1) {
 
 s32 NandFile_AllocBuffers(void *arg0) {
     void DCFlushRange(void *, u32);
-    s32 Memory_Free(s32);
-    s32 Heap_AllocFromTail(void *, u32, s32);
     s32 temp_r0;
     s32 temp_r3;
     s32 temp_r3_2;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x184);
     if (temp_r0 != 0) {
-        Memory_Free(temp_r0);
+        Memory_Free((void *)temp_r0);
         M2C_FIELD(arg0, s32 *, 0x184) = 0;
     }
     if (M2C_FIELD(arg0, s32 *, 0x168) != 0) {
-        Memory_Free(M2C_FIELD(arg0, s32 *, 0x168));
+        Memory_Free((void *)M2C_FIELD(arg0, s32 *, 0x168));
         M2C_FIELD(arg0, s32 *, 0x168) = 0;
     }
-    temp_r3 = Heap_AllocFromTail(&gMem2Heap, 0x4000, 0x40);
+    temp_r3 = (s32)Heap_AllocFromTail(&gMem2Heap, 0x4000, 0x40);
     M2C_FIELD(arg0, s32 *, 0x168) = temp_r3;
     if (temp_r3 == 0) {
         if (M2C_FIELD(arg0, s32 *, 0x184) != 0) {
-            Memory_Free(M2C_FIELD(arg0, s32 *, 0x184));
+            Memory_Free((void *)M2C_FIELD(arg0, s32 *, 0x184));
             M2C_FIELD(arg0, s32 *, 0x184) = 0;
         }
         if (M2C_FIELD(arg0, s32 *, 0x168) != 0) {
-            Memory_Free(M2C_FIELD(arg0, s32 *, 0x168));
+            Memory_Free((void *)M2C_FIELD(arg0, s32 *, 0x168));
             M2C_FIELD(arg0, s32 *, 0x168) = 0;
         }
         return 0;
     }
     memset((void *)temp_r3, 0, 0x4000);
     DCFlushRange((void *)M2C_FIELD(arg0, s32 *, 0x168), 0x4000);
-    temp_r3_2 = Heap_AllocFromTail(&gMem2Heap, 0x4000, 0x40);
+    temp_r3_2 = (s32)Heap_AllocFromTail(&gMem2Heap, 0x4000, 0x40);
     M2C_FIELD(arg0, s32 *, 0x184) = temp_r3_2;
     if (temp_r3_2 == 0) {
         if (M2C_FIELD(arg0, s32 *, 0x184) != 0) {
-            Memory_Free(M2C_FIELD(arg0, s32 *, 0x184));
+            Memory_Free((void *)M2C_FIELD(arg0, s32 *, 0x184));
             M2C_FIELD(arg0, s32 *, 0x184) = 0;
         }
         if (M2C_FIELD(arg0, s32 *, 0x168) != 0) {
-            Memory_Free(M2C_FIELD(arg0, s32 *, 0x168));
+            Memory_Free((void *)M2C_FIELD(arg0, s32 *, 0x168));
             M2C_FIELD(arg0, s32 *, 0x168) = 0;
         }
         return 0;

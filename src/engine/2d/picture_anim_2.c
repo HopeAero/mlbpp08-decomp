@@ -2,6 +2,8 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
+#include "engine/memory.h"
+#include "engine/system/task.h"
 
 typedef struct Unk80020820 {
     u8 unk0[0x3C];
@@ -14,8 +16,6 @@ typedef struct Unk80020820 {
     u8 unk40_5 : 3;
 } Unk80020820;
 
-s32 Memory_New(s32);
-s32 Task_Start(s32, s32, s32);
 
 #pragma fp_contract off
 extern void* PictureAnim_Destroy(void* arg0, int arg1);
@@ -26,7 +26,7 @@ extern void PictureAnim_Update(Unk80020820 *arg0);
 
 s32 PictureAnim_New(s32 arg0) {
     extern void *lbl_8014EB30[];
-    s32 p = Memory_New(0x4C);
+    s32 p = (s32)Memory_New(0x4C);
     if (p != 0) {
         UpdateTask_Create((struct Unk80022380 *)p);
         M2C_FIELD(p, void ***, 0) = lbl_8014EB30;
@@ -37,7 +37,7 @@ s32 PictureAnim_New(s32 arg0) {
         M2C_FIELD(p, f32 *, 0x48) = 0.0f;
     }
     if (p != 0) {
-        p = Task_Start(p, arg0, -1);
+        p = (s32)Task_Start((void *)p, (void *)arg0, -1);
     }
     return p;
 }
@@ -45,7 +45,7 @@ s32 PictureAnim_New(s32 arg0) {
 #pragma use_lmw_stmw on
 void PictureAnim_Load(u8 *arg0, s32 arg1, void *arg2) {
     extern M2C_UNK FileData_GetAddress();
-    extern s32 Picture_ResolveData(s32, s32);
+    extern void *Picture_ResolveData(s32, u32);
     extern M2C_UNK PictureAnim_Step();
     u8 *obj = (u8 *)FileData_GetAddress(arg1, arg2);
     u32 i;
@@ -56,7 +56,7 @@ void PictureAnim_Load(u8 *arg0, s32 arg1, void *arg2) {
         i = 0;
         off = 0;
         for (; i < obj[0xE]; i++) {
-            *(s32 *)(*(u8 **)(obj + 0x10) + off) = Picture_ResolveData(arg1, *(s32 *)(*(u8 **)(obj + 0x10) + off));
+            *(s32 *)(*(u8 **)(obj + 0x10) + off) = (s32)Picture_ResolveData(arg1, (s32)(*(s32 *)(*(u8 **)(obj + 0x10) + off)));
             off += 4;
         }
         *(s32 *)(obj + 0x14) = FileData_GetAddress(arg1, *(s32 *)(obj + 0x14));
@@ -69,7 +69,8 @@ void PictureAnim_Load(u8 *arg0, s32 arg1, void *arg2) {
     }
 }
 #pragma use_lmw_stmw reset
-void PictureAnim_SetData(void *arg0, s32 arg1) {
+void PictureAnim_SetData(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     M2C_UNK PictureAnim_Step();
     M2C_FIELD(arg0, s32 *, 0x38) = arg1;
     if (arg1 != 0) {
@@ -80,7 +81,8 @@ void PictureAnim_SetData(void *arg0, s32 arg1) {
 }
 
 /* The animated picture is drawn with useOffset on; the old one gets back its own setting. */
-void PictureAnim_SetPicture(Unk80020820 *arg0, s32 arg1) {
+void PictureAnim_SetPicture(Unk80020820 *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     M2C_UNK Picture_SetUseOffset(s32, s32);
     s32 Picture_IsUseOffset(s32);
     s32 old = arg0->picture;
@@ -202,7 +204,6 @@ s32 PictureAnim_Step(void *arg0) {
 }
 #pragma pop
 
-extern void Memory_Delete(void*);
 void* PictureAnim_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { UpdateTask_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
@@ -257,13 +258,10 @@ struct Color_8002183C {
 #pragma cplusplus reset
 #pragma pop
 
-s32 Memory_New(s32);
-s32 Task_Start(s32, s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-extern void Memory_Delete(void *);
 
 #pragma function_align 4
 #pragma function_align reset

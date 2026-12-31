@@ -9,6 +9,9 @@
 #include "engine/math/skin.h"
 #include "engine/math/vec.h"
 #include "engine/system/frame_heap.h"
+#include "engine/file/disc_queue.h"
+#include "engine/memory.h"
+#include "engine/scene/node.h"
 
 typedef struct Unk80011Entry {
     void **vtbl;
@@ -45,7 +48,6 @@ extern s32 gRootNode;
 extern s32 gRootTask;
 extern s32 gSkinModelCount;
 extern void *lbl_801465B8[];
-void *Memory_New(u32);
 s32 Gfx_Create(void);
 s32 PadManager_Create(void);
 s32 FileLoader_Create(void);
@@ -53,15 +55,10 @@ s32 fn_8005145C(void);
 s32 Sound_Create(void);
 extern s32 gGraphics;
 extern s32 gPad;
-s32 Node_Init(void *);
-void Node_Attach(s32, s32);
-void fn_80051468(s32, s32);
-void Sound_LoadOutputMode(s32);
+s32 fn_80051468(s32 *, s32);
+s32 Sound_LoadOutputMode(void *);
 void fn_80010FA4(void);
 void *ModelNode_Init(void *);
-void Memory_Delete(void *);
-void Memory_DeleteArray(s32);
-void Memory_Free(s32);
 int ModelNode_QueryType(int, void *, int *);
 void *ModelNode_Destroy(void *, s32);
 #pragma cplusplus on
@@ -134,16 +131,16 @@ s32 Engine_InitManagers(void) {
     }
     p = (s32)Memory_New(0x40);
     if (p != 0) {
-        p = Node_Init((void *)p);
+        p = (s32)Node_Init((void *)p);
     }
     gRootNode = p;
     if (p == 0) {
         return 0;
     }
-    Node_Attach(gRootNode, Display_GetNode());
-    fn_80051468(gModules, gFiles);
+    Node_Attach((void *)gRootNode, (void *)Display_GetNode());
+    fn_80051468((s32 *)gModules, gFiles);
     fn_8002250C();
-    Sound_LoadOutputMode(gSound);
+    Sound_LoadOutputMode((void *)gSound);
     fn_80010FA4();
     Random_Init();
     return 1;
@@ -193,8 +190,6 @@ void fn_80010FA4(void) {
 
 }
 
-void Memory_DeleteArray(s32);
-void Memory_Free(s32);
 void memset(void *, int, int);
 s64 OSGetTime(void);
 void OSTicksToCalendarTime(s64, s32 *);
@@ -212,7 +207,6 @@ s32 Clock_GetDate(u16 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *Memory_NewArray(u32);
 extern "C" Unk80011Entry *__construct_new_array(void *, void *, void *, s32, s32);
 extern "C" void __destroy_new_array(void *, void *);
 extern "C" void fn_8001111C(Unk80011Entry *);
@@ -254,12 +248,12 @@ void fn_800111A8(Unk80011Entry *arg0) {
     if (arg0->unk4 != 0) {
         if (arg0->unk8_1) {
             if (arg0->unk8_0) {
-                Memory_DeleteArray(arg0->unk4);
+                Memory_DeleteArray((void *)arg0->unk4);
             } else {
                 Memory_Delete((void *)arg0->unk4);
             }
         } else {
-            Memory_Free(arg0->unk4);
+            Memory_Free((void *)arg0->unk4);
         }
         arg0->unk4 = 0;
         arg0->unk8_0 = 0;
@@ -290,7 +284,8 @@ extern "C" void DeferredFree_Flush(void) {
 }
 #pragma cplusplus reset
 
-void DeferredFree_Add(s32 arg0) {
+void DeferredFree_Add(void *arg0_) {
+    s32 arg0 = (s32)arg0_;
     Unk80011Entry *p;
     if (arg0 != 0 && (s32)lbl_8031AAE0 != 0 && lbl_8031AAE8 < lbl_8031AAE4) {
         p = &lbl_8031AAE0[lbl_8031AAE8];
@@ -308,12 +303,12 @@ void fn_800112F8(Unk80011Entry *arg0) {
     if (arg0->unk4 != 0) {
         if (arg0->unk8_1) {
             if (arg0->unk8_0) {
-                Memory_DeleteArray(arg0->unk4);
+                Memory_DeleteArray((void *)arg0->unk4);
             } else {
                 Memory_Delete((void *)arg0->unk4);
             }
         } else {
-            Memory_Free(arg0->unk4);
+            Memory_Free((void *)arg0->unk4);
         }
         arg0->unk4 = 0;
         arg0->unk8_0 = 0;
@@ -354,7 +349,6 @@ typedef struct { u8 *a; u8 *b; u8 *c; } Set11418;
 s32 SkinModel_InitWorkspace(void) {
     extern u8 *lbl_8031AAF8;
     extern u8 gMem1Heap[];
-    void *Heap_Alloc(void *, s32, s32);
     void Vec4_FillZeroW1(void *, s32);
     Set11418 *set;
 
@@ -402,7 +396,6 @@ static inline s32 HasMap11550(Obj11550 *self, Node11550 *node) {
 #pragma push
 #pragma ppc_iro_level 1
 void SkinModel_CalcPose(void *arg0, void *arg1, f32 time) {
-    void *Memory_NewArray(u32);
     void Vec4_CopyArray(void *, void *, s32);
     void Motion_CalcPose(void *, void *, void *, void *, f32);
     void BoneTree_Start(void *, void *, void *, void *, void *);
@@ -471,7 +464,7 @@ void *SkinModel_Destroy(u8 *arg0, s32 arg1) {
         if (--gSkinModelCount == 0) {
             p = lbl_8031AB04;
             if (p != 0) {
-                if (p != 0) Memory_Free(p);
+                if (p != 0) Memory_Free((void *)p);
                 lbl_8031AB04 = 0;
                 lbl_8031AB08 = 0;
                 lbl_8031AB0C = 0;
@@ -479,13 +472,13 @@ void *SkinModel_Destroy(u8 *arg0, s32 arg1) {
         }
         entry = *(void **)(arg0 + 0x110);
         if (entry != NULL) {
-p = *(s32 *)((u8 *)entry + 8); if (p != 0) { if ((void*)p != 0) { Memory_DeleteArray(p); *(s32 *)((u8 *)*(void **)(arg0 + 0x110) + 8) = 0; } }
+p = *(s32 *)((u8 *)entry + 8); if (p != 0) { if ((void*)p != 0) { Memory_DeleteArray((void *)p); *(s32 *)((u8 *)*(void **)(arg0 + 0x110) + 8) = 0; } }
         }
         p = *(s32 *)(arg0 + 0x10C);
         if (p != 0) {
             *(s32 *)(arg0 + 0x110) = 0;
             if (p != 0) {
-                Memory_Free(p);
+                Memory_Free((void *)p);
                 *(s32 *)(arg0 + 0x10C) = 0;
             }
         }
@@ -503,11 +496,9 @@ typedef struct { u8 pad0[0xF0]; Owner118A8 *owner; u8 padF4[0x14]; u16 count; u1
 #pragma use_lmw_stmw on
 s32 SkinModel_CreateBones(Obj118A8 *self) {
     s32 SkinModel_InitWorkspace(void);
-    void *Heap_Alloc(void *, s32, s32);
     void Vec4_SetZero(void *);
     void Vec4_SetZeroW1(void *);
     void Vec4_CopyArray(void *, void *, s32);
-    void *Memory_NewArray(u32);
     s32 Model_GetMaxMatrixCount(void *, void *);
     extern s32 lbl_8031AAF0[2];
     extern u8 gMem1Heap[];
@@ -637,9 +628,6 @@ s32 SkinModel_LoadBoneMatrices(void *arg0, s32 arg1, s32 *__restrict arg2, s32 a
 
 
 
-extern void Node_SetVisible(void *, s32);
-extern void Node_DrawEntry(void *);
-extern void Node_DrawChildren(void *);
 extern void Node3D_Update(void *);
 extern void Node3D_Draw(void *);
 extern void Node3D_CalcMatrix(void *);

@@ -25,6 +25,11 @@
 #include "engine/2d/picture_group.h"
 #include "game/ui/big_text.h"
 #include "game/ui/text_window.h"
+#include "engine/file/file_data.h"
+#include "game/edit/looks_editor.h"
+#include "game/sound/voice_team_menu.h"
+#include "game/ui/panel.h"
+#include "game/ui/team_logo.h"
 
 extern void *lbl_1_data_141874[];
 struct T4E671C { u32 w[15]; };
@@ -110,9 +115,6 @@ struct Scene4E62E4 {
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Screen_SetState(void *, s32);
-extern void fn_1_16070(void *, s32);
-extern void fn_1_10C98(void *, s32);
 extern void PlayerTable_SetMainTable(void *, s32, s32);
 extern void Roster_SetTeamTable(void *, s32, s32, s32);
 extern void Roster_SetFreeAgentTable(void *, s32);
@@ -122,7 +124,7 @@ extern void *lbl_1_bss_1343C;
 typedef struct Tbl2FC78 { s32 v[30]; } Tbl2FC78;
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
-extern void PictureGroup_Show(void *, s32, void *);
+extern s32 PictureGroup_Show(void *, s32, void *);
 
 typedef struct Obj507160 {
     u8 pad0[0x38];
@@ -157,7 +159,6 @@ static inline void initLayer507160(void **slot, void **parent) {
     }
 }
 extern void *SlideGroup_Create(void *);
-extern void *Screen_CreatePanel(s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -167,7 +168,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 
-void *Screen_GetLayer(void *, s32);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsCancelPressed(s32);
@@ -181,7 +181,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-extern void fn_1_17308(void *);
 extern void Scene_SaveCursor(void *, s32, s32);
 extern s32 Scene_LoadCursor(void *, s32, s32);
 
@@ -298,7 +297,6 @@ typedef struct Entry4E2724 {
 
 #pragma dont_inline reset
 
-extern void *FileData_GetAddress(int, void *);
 
 #pragma function_align 4
 
@@ -340,7 +338,6 @@ static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; 
 #pragma cplusplus reset
 
 extern void *CardEntryList_Create(void *);
-extern void *PlayerPointerList_Create(void *);
 extern void CardEntryList_Clear(void *);
 extern void fn_1_4E62E0(void *);
 
@@ -394,7 +391,6 @@ void *CardEntryList_Destroy(register void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 PlayerPointerList_FreeBlocks(void *);
 void *CardAlbumMenu_Create(void *);
 void CardEntryList_Clear(void *arg0) {
     CardEntryList_FreeBlocks(arg0);
@@ -405,7 +401,6 @@ void fn_1_4E62E0(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *PlayerPointerList_Destroy(void *, s32);
 #pragma cplusplus on
 /* a figure and its month and day, as a date or a place in a table */
 struct Dated_4E62E4 { s16 value; s8 month; s8 day; };
@@ -604,7 +599,6 @@ s32 CardAlbumMenu_GetCommentFile(void *arg0, s32 arg1) {
     return 0;
 }
 
-extern u32 TeamLogo_GetFile(s32);
 extern s32 CardAlbumMenu_GetDataFile(void *, s32);
 extern s32 CardAlbumMenu_GetCommentFile(void *, s32);
 /* the files the screen loads; some depend on the team */
@@ -619,7 +613,7 @@ void CardAlbumMenu_RequestFiles(u8 *arg0) {
     struct T4E671C buf;
     *(s32 *)(arg0 + 0x293C) = Scene_LoadCursor(Scene_GetManager(), 0x3E, 0);
     buf = screenFiles_4E671C;
-    buf.w[7] = TeamLogo_GetFile(*(s32 *)(arg0 + 0x293C));
+    buf.w[7] = (u32)TeamLogo_GetFile(*(s32 *)(arg0 + 0x293C));
     buf.w[11] = CardCollection_GetTeamFile(*(s32 *)(arg0 + 0x293C));
     buf.w[12] = CardAlbumMenu_GetDataFile(arg0, *(s32 *)(arg0 + 0x293C));
     buf.w[13] = CardAlbumMenu_GetCommentFile(arg0, *(s32 *)(arg0 + 0x293C));
@@ -632,8 +626,7 @@ void CardAlbumMenu_RequestFiles(u8 *arg0) {
 
 #pragma optimize_for_size reset
 #pragma cplusplus on
-extern "C" void Screen_AddHelpLabel(void *, s32, s32, void *);
-extern "C" void *FileData_GetAddress(int, void *);
+extern "C" void Screen_AddHelpLabel(void *, s32, s32, s32);
 extern "C" void PlayerTable_SetMainTable(void *, s32, s32);
 extern "C" void Roster_SetTeamTable(void *, s32, s32, s32);
 extern "C" void Roster_SetFreeAgentTable(void *, s32);
@@ -677,9 +670,9 @@ extern "C" void CardAlbumMenu_Build(Album_4E62E4 *self) {
     s32 i;
 
     MenuScreen_Build(self);
-    self->panelFile = FileData_GetAddress(0x609, (void *)0x40000020);
-    self->panelLayout = FileData_GetAddress(0x609, (void *)0x400416A0);
-    self->panelColors = FileData_GetAddress(0x609, (void *)0x40041060);
+    self->panelFile = FileData_GetAddress(0x609, 0x40000020);
+    self->panelLayout = FileData_GetAddress(0x609, 0x400416A0);
+    self->panelColors = FileData_GetAddress(0x609, 0x40041060);
     PlayerTable_SetMainTable(self->panelFile, 0xB0, 0);
     Roster_SetTeamTable(self->panelLayout, 8, 0x28, 0);
     Roster_SetFreeAgentTable(self->panelColors, 0xC8);
@@ -839,8 +832,8 @@ extern "C" void CardAlbumMenu_Build(Album_4E62E4 *self) {
     }
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 3);
-    Screen_AddHelpLabel(self, 2, 0x3E0, (void *)0x400AE2E0);
-    Screen_AddHelpLabel(self, 15, 0x3E0, (void *)0x400AE298);
+    Screen_AddHelpLabel(self, 2, 0x3E0, 0x400AE2E0);
+    Screen_AddHelpLabel(self, 15, 0x3E0, 0x400AE298);
     CardAlbumMenu_BuildParts(self);
     Screen_SetState(self, 5);
 }
@@ -848,7 +841,6 @@ extern "C" void CardAlbumMenu_Build(Album_4E62E4 *self) {
 #pragma cplusplus reset
 
 void CardFile_SwapShort(u16 *arg0);
-void MenuScreen_Refresh(void *);
 void CardFile_SwapWord(u32 *arg0) {
     u32 v = *arg0;
     *arg0 = (v << 24) | ((v & 0xFF00) << 8) | ((v >> 8) & 0xFF00) | (v >> 24);
@@ -1071,14 +1063,11 @@ extern "C" s32 CardAlbumMenu_GoBack(Obj4E7CC8 *arg0) {
     return 1;
 }
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" s32 Scene_LoadCursor(void *, s32, s32);
 extern "C" void *Lineup_GetPlayerInRow(s32, s16);
 extern "C" void *CardEntryList_Add(void *, u32);
-extern "C" void PlayerPointerList_Add(void *, void *);
-extern "C" void *Screen_CreatePanel(s32, s32);
 #pragma dont_inline on
 /* builds the album: two cards, two pages of 22 lines and the arrows, and the list of the players with a card */
 extern "C" void CardAlbumMenu_BuildParts(Album_4E62E4 *self) {
@@ -1088,9 +1077,9 @@ extern "C" void CardAlbumMenu_BuildParts(Album_4E62E4 *self) {
     s32 last;
     s16 *pos;
 
-    self->card = (Card_4E62E4 *)AlbumCard_New(Screen_GetLayer(self, 12));
+    self->card = (Card_4E62E4 *)AlbumCard_New((void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(self->card, 0);
-    self->nextCard = (Card_4E62E4 *)AlbumCard_New(Screen_GetLayer(self, 12));
+    self->nextCard = (Card_4E62E4 *)AlbumCard_New((void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(self->nextCard, 0);
     self->nextCard->show(0);
 
@@ -1105,7 +1094,7 @@ extern "C" void CardAlbumMenu_BuildParts(Album_4E62E4 *self) {
         if (entry >= 0) {
             if (CardCollection_GetState(self->team, entry) & 1) {
                 CardEntryList_Add(self->entries, (u32)&entry);
-                PlayerPointerList_Add(self->players, &player);
+                PlayerPointerList_Add(self->players, (s32 *)&player);
             }
             if (i == last) {
                 self->current = CardEntryList_GetCount((int *)self->entries) - 1;
@@ -1113,13 +1102,13 @@ extern "C" void CardAlbumMenu_BuildParts(Album_4E62E4 *self) {
         }
     }
 
-    Screen_AttachNode(&self->group, Screen_GetLayer(self, 12));
+    Screen_AttachNode(&self->group, (void *)Screen_GetLayer(self, 12));
     Pane_SetRoot(&self->group, 0);
     self->window = ScreenShade_Add(&self->group);
 
     Screen_AttachNode(&self->page, &self->group);
     Pane_SetRoot(&self->page, 0);
-    self->pageBoard = (Part_4E62E4 *)Screen_CreatePanel((s32)&self->page, 3);
+    self->pageBoard = (Part_4E62E4 *)Screen_CreatePanel((void *)&self->page, 3);
     Pane_SetRoot(self->pageBoard, 0);
     self->pageBoard->setSize(496.0f, 328.0f);
     pos = Layout_GetPlace(0x3E0, 0x40114B70);
@@ -1133,7 +1122,7 @@ extern "C" void CardAlbumMenu_BuildParts(Album_4E62E4 *self) {
 
     Screen_AttachNode(&self->nextPage, &self->group);
     Pane_SetRoot(&self->nextPage, 0);
-    self->nextPageBoard = (Part_4E62E4 *)Screen_CreatePanel((s32)&self->nextPage, 3);
+    self->nextPageBoard = (Part_4E62E4 *)Screen_CreatePanel((void *)&self->nextPage, 3);
     Pane_SetRoot(self->nextPageBoard, 0);
     self->nextPageBoard->setSize(496.0f, 328.0f);
     pos = Layout_GetPlace(0x3E0, 0x40114B70);
@@ -1150,7 +1139,7 @@ extern "C" void CardAlbumMenu_BuildParts(Album_4E62E4 *self) {
         s32 places[2] = { 0x400001B0, 0x400001B4 };
         s32 kinds[2] = { 2, 3 };
         for (i = 0; i < 2; i++) {
-            self->arrows[i] = (Part_4E62E4 *)Screen_CreateButtonIcon(Screen_GetLayer(self, 13), kinds[i]);
+            self->arrows[i] = (Part_4E62E4 *)Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 13), kinds[i]);
             Pane_SetRoot(self->arrows[i], 0);
             pos = Layout_GetPlace(0x3E0, places[i]);
             Pane_SetPosXY(self->arrows[i], pos[0], pos[1]);
@@ -1168,7 +1157,7 @@ extern "C" void CardAlbumMenu_BuildParts(Album_4E62E4 *self) {
         self->arrows[1]->show(1);
     }
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(self->arrows[i], Screen_GetLayer(self, 13));
+        Screen_AttachNode(self->arrows[i], (void *)Screen_GetLayer(self, 13));
     }
     self->group.show(self->textShown);
     CardAlbumMenu_FillCard(self, self->card, *CardEntryList_GetAt(self->entries, self->current));
@@ -1390,7 +1379,7 @@ extern "C" void CardAlbumMenu_TogglePage(u8 *arg0) {
         arg0[0x554E] = 0;
         arg0[0x554F] = 1;
         for (i = 0; i < 2; i++) {
-            Screen_AttachNode(*(void **)(arg0 + i * 4 + 0x5640), Screen_GetLayer(arg0, 0xD));
+            Screen_AttachNode(*(void **)(arg0 + i * 4 + 0x5640), (void *)Screen_GetLayer(arg0, 0xD));
         }
         ScreenShade_Fade(*(void **)(arg0 + 0x5550), 8, 0.5f, 0.0f);
     } else {
@@ -1406,7 +1395,7 @@ extern "C" void CardAlbumMenu_TogglePage(u8 *arg0) {
             (*(VCls5097CC **)(arg0 + 0x5644))->vf10(1);
         }
         for (i = 0; i < 2; i++) {
-            Screen_AttachNode(*(void **)(arg0 + i * 4 + 0x5640), Screen_GetLayer(arg0, 0xD));
+            Screen_AttachNode(*(void **)(arg0 + i * 4 + 0x5640), (void *)Screen_GetLayer(arg0, 0xD));
         }
         arg0[0x554E] = 1;
         arg0[0x554F] = 1;
@@ -1651,16 +1640,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 const u8 lbl_1_rodata_2FE14[4] = { 0, 70, 0, 0 };
 void *lbl_1_data_141874[55] = {
     0, 0, (void *)CardAlbumMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

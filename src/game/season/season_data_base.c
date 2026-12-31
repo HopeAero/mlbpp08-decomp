@@ -36,6 +36,10 @@
 #include "game/season/player_stat_records.h"
 #include "game/season/ui/weekly_award_row.h"
 #include "game/ui/picture_model.h"
+#include "game/edit/form_menu.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/roster_plan.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -129,8 +133,6 @@ public:
 };
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
-extern void *IdList_Create(void *);
-extern void *IdList_Destroy(void *, s32);
 extern s32 BracketLine_IsTeam(void *, s32);
 extern u32 lbl_1_data_156E48[2];
 extern u8 lbl_1_data_155190[];
@@ -175,7 +177,6 @@ struct D8008_Tree;
 extern s32 Roster_CountPlayers();
 void ClubSet_Clear(void *arg0);
 extern void *lbl_1_data_1565F8[];
-extern void Condition_ClearAll(void);
 extern void UpdateTask_End_4B1C(void *);
 extern void *ClubSet_Destroy(void *, s32);
 extern void *ImportPlaceList_Init(void *);
@@ -186,15 +187,12 @@ extern void *lbl_1_data_156920[];
 extern void fn_1_32EB0(void *);
 typedef struct L63C6_Dst { u16 id; u16 a : 4; u16 b : 1; u16 rest : 11; } L63C6_Dst;
 extern void ArrangeImport_ConvertLineupRow(char *, L63C6_Dst *, u8 *, int);
-extern void Lineup_SetSavedRowWithoutDh(void *, int, void *);
-extern void Lineup_SetSavedRowWithDh(void *, int, void *);
 extern int ImportRotationMap_GetNodeAtPosition(int *);
 extern void *lbl_1_data_156954[];
 void ImportRotationTree_Init(void *arg0);
 void ImportRotationMap_Clear(void *arg0);
 void ImportRotationMap_SetPosition(int *, int);
 s32 ImportRotationTree_Destroy(s32 arg0, int arg1);
-extern u16 *fn_1_87FE8(void *, int);
 struct D8008_Tree;
 extern void *ImportRotationTree_Insert(struct D8008_Tree *, s32 *, s32 *);
 #pragma cplusplus on
@@ -256,7 +254,7 @@ extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
 typedef struct L632_Stat { u32 pad[9]; u32 u0:7; u32 x:7; u32 y:10; u32 rest:8; } L632_Stat;
 extern void TeamIdList_Add(void*, void*);
-extern s32 Season_IsInPeriod(void *, s32, void *);
+extern s32 Season_IsInPeriod(void *, s32, s32);
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
     *(void **)p = lbl_1_data_155190;
@@ -1962,8 +1960,6 @@ static inline s32 isAtLeast(u32 value, u32 min) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 extern "C" {
-void *IdList_Create(void *);
-void *IdList_Destroy(void *, s32);
 }
 struct It2_638704 {
     It2_638704() {}
@@ -2186,34 +2182,28 @@ extern "C" void SeasonDataBase_DescribeParts(Cls63AF24 *self) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void SeasonFeats_SetTable(u8 *);
 extern "C" void SeasonSettings_SetData(u8 *);
-extern "C" void SavedTeams_SetTable(u8 *, int);
-extern "C" void SavedConditions_SetTable(u8 *, int);
-extern "C" void TeamRecord_SetTable(u8 *, int);
 extern "C" void TeamHistory_SetTable(u8 *, int);
-extern "C" void TeamNews_SetTable(u8 *, int);
 extern "C" void TradeOffer_SetTable(u8 *, int);
 extern "C" void SeasonDataBase_ConnectTables(VCls58 *arg0) {
     u8 *p = (u8 *)arg0->vf54();
-    SeasonFeats_SetTable(p);
+    SeasonFeats_SetTable((u32)p);
     PlaceRecord_SetTable(p + 0x1F198);
     Postseason_SetData(p + 0x280D8);
     LeagueData_SetData(p + 0x29010);
     Record_SetTable(p + 0x3EA00);
     SeasonSettings_SetData(p + 0x47D80);
-    SavedTeams_SetTable(p + 0x25F98, 0xAA);
-    SavedConditions_SetTable(p + 0x1F198, 0x14);
-    TeamRecord_SetTable(p + 0x2B18, 0x1C);
+    SavedTeams_SetTable((u32)(p + 0x25F98), 0xAA);
+    SavedConditions_SetTable((u32)(p + 0x1F198), 0x14);
+    TeamRecord_SetTable((u32)(p + 0x2B18), 0x1C);
     TeamHistory_SetTable(p + 0x2E98, 0x74);
-    TeamNews_SetTable(p + 0x3D18, 0xDA4);
+    TeamNews_SetTable((u32)(p + 0x3D18), 0xDA4);
     TradeOffer_SetTable(p + 0x27C58, 0x24);
 }
 #pragma cplusplus reset
 extern void DayWork_StartSeason(void);
 extern void SeasonDataBase_AssignPlayerTeams(void *);
 extern void Season_ClearTeamsPlayed(void);
-extern void ModeMatch_Reset(void *);
 #pragma cplusplus on
 extern "C" void SeasonStats_ClearAll(void *);
 extern "C" void Season_ClearClubRecords(void *, s32);
@@ -2313,8 +2303,6 @@ extern "C" void SeasonDataBase_AssignPlayerTeams(void *arg0) {
 extern "C" void Roster_DeleteLostPlayers(void *);
 extern "C" void Lineup_BuildAllTeams(void);
 extern "C" void Rotation_BuildAllTeams(void *);
-extern "C" void Condition_RollStartForms(void);
-extern "C" void Condition_ClearAllFatigue(void);
 extern "C" void SpringCamp_PlaceTeams(void);
 extern "C" void Season_UpdateRookies(void);
 extern "C" void fn_1_63B6A4(void *);
@@ -2336,8 +2324,6 @@ extern "C" void Season_SetupLeague(L63AD_Obj *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Rotation_Build(s32);
-extern void Team_SetTactics(s32, void *);
 extern void SeasonFileLoader_Unload(void *);
 /* Makes the order of the starting pitchers of every team and leaves their tactics as they come. */
 void Rotation_BuildAllTeams(void *arg0) {
@@ -2348,8 +2334,8 @@ void Rotation_BuildAllTeams(void *arg0) {
     buf[1] = 0;
     n = Season_CountTeams();
     for (i = 0; i < n; i++) {
-        Rotation_Build(i);
-        Team_SetTactics(i, buf);
+        Rotation_Build((void *)i);
+        Team_SetTactics((void *)i, buf);
     }
 }
 
@@ -2618,12 +2604,13 @@ extern "C" void ArrangeImport_Free(void) {
 #pragma cplusplus reset
 
 /* Puts a team made in Arrange in a place of a new season. */
-void Season_AddArrangeTeam(void *arg0, s32 arg1, s32 arg2) {
+void Season_AddArrangeTeam(void *arg0, u32 arg1, void *arg2_) {
+    s32 arg2 = (s32)arg2_;
     s32 p;
     if ((u32)(arg1 - 0x21) <= 0x1f) {
         p = Arrange_GetTeam(arg1);
         Season_SetArrangeFlag(arg2, 1);
-        Team_SetTactics(arg2, (void *)(p + 0x39));
+        Team_SetTactics((void *)arg2, (void *)(p + 0x39));
         Season_SetArrangeRecord((void *)arg2, p + 0x42);
         if ((u32)(arg2 - 0x1e) <= 1) {
             ArrangeImport_AddExpansionPlace(arg0, (void *)arg2);
@@ -2793,12 +2780,10 @@ typedef struct ArrangeLoader {
 /* Set of slot indices (ImportRotationMap_Create / ImportRotationMap_Destroy): vtable + tree. */
 typedef struct IdSet { void *vtable; D8008_Tree tree; } IdSet;
 extern SeasonData *Season_GetData(void);
-extern s32 fn_1_86644(void *);
 extern u16 Player_GetSavedNameLetter(void *, s32);
 extern void Player_Pack(void *, void *);
 extern void Player_GetRoleSettings(void *, void *);
-extern s32 Contract_CalcSalaryByValue(u16, s32);
-extern void Rotation_SetPitcher(s32, u16, s32);
+extern s32 Contract_CalcSalaryByValue(void *, s32);
 extern s32 lbl_1_data_156918[];
 void *ImportRotationMap_Create(void *);
 void *ImportRotationMap_Destroy(void *, int);
@@ -2885,16 +2870,16 @@ void ArrangeImport_CopyPlayers(ArrangeLoader *arg0, s32 arg1, s32 team) {
         PackedPlayer_SetOrigin(pl, Player_GetOrigin(src));
         if (fn_1_63C530(src) == 0) {
             Player_ClearSeasonData((void *)id);
-            Contract_SetSalary((void *)id, Contract_CalcSalaryByValue(id, 0));
+            Contract_SetSalary((void *)id, Contract_CalcSalaryByValue((void *)id, 0));
             Contract_SetYears((void *)id, (u8)(Random_GetBelow(4) + 1));
         }
         Player_SetSourceId((void *)id, Player_GetId(src));
-        *fn_1_87FE8(arg0->ids, i) = id;
+        *(u16 *)fn_1_87FE8(arg0->ids, (s32)i) = id;
         if (ImportRotationMap_IsEmpty(&set) == 0) {
             ImportRotationMap_Find(&it, &set, &i);
             ImportRotationMap_GetEnd(&end, &set);
             if (ImportRotationMap_ArePositionsDifferent(&it, &end) != 0) {
-                Rotation_SetPitcher(team, id, order++);
+                Rotation_SetPitcher((void *)team, id, order++);
                 ImportRotationMap_RemoveAt((u8 *)&set, ImportRotationMap_CopyPosition(&copy, &it));
             }
         }
@@ -2965,7 +2950,7 @@ void ArrangeImport_ConvertLineupRow(char *arg0, L63C6_Dst *arg1, u8 *__restrict 
     if (arg3 == 0 && arg2[1] == 1) {
         id = 0;
     } else {
-        id = *(u16 *)fn_1_87FE8(arg0 + 0x154, arg2[0]);
+        id = *(u16 *)fn_1_87FE8(arg0 + 0x154, (s32)arg2[0]);
     }
     arg1->a = arg2[1]; arg1->b = arg2[2]; arg1->id = id;
 }
@@ -3824,27 +3809,39 @@ void SeasonCheer_Try(u8 *arg0, s32 arg1, s32 *arg2) {
     }
 }
 
-s32 SeasonCheer_GetCharacter(s32 arg0, s32 arg1) {
+s32 SeasonCheer_GetCharacter(void *arg0_, void *arg1_) {
+    s32 arg0 = (s32)arg0_;
+    s32 arg1 = (s32)arg1_;
     return gSeasonCheers[arg1].f0;
 }
 
-s32 SeasonCheer_GetPose(s32 arg0, s32 arg1) {
+s32 SeasonCheer_GetPose(void *arg0_, void *arg1_) {
+    s32 arg0 = (s32)arg0_;
+    s32 arg1 = (s32)arg1_;
     return gSeasonCheers[arg1].f4;
 }
 
-s32 SeasonCheer_GetMotion(s32 arg0, s32 arg1) {
+s32 SeasonCheer_GetMotion(void *arg0_, void *arg1_) {
+    s32 arg0 = (s32)arg0_;
+    s32 arg1 = (s32)arg1_;
     return gSeasonCheers[arg1].f8;
 }
 
-void *SeasonCheer_GetText(s32 arg0, s32 arg1) {
+void *SeasonCheer_GetText(void *arg0_, void *arg1_) {
+    s32 arg0 = (s32)arg0_;
+    s32 arg1 = (s32)arg1_;
     return PawaCode_GetText(1, gSeasonCheers[arg1].fC);
 }
 
-f32 SeasonCheer_GetMotionSpeed(s32 arg0, s32 arg1) {
+f32 SeasonCheer_GetMotionSpeed(void *arg0_, void *arg1_) {
+    s32 arg0 = (s32)arg0_;
+    s32 arg1 = (s32)arg1_;
     return *(f32 *)&gSeasonCheers[arg1].f10;
 }
 
-s32 SeasonCheer_GetWaitTime(s32 arg0, s32 arg1) {
+s32 SeasonCheer_GetWaitTime(void *arg0_, void *arg1_) {
+    s32 arg0 = (s32)arg0_;
+    s32 arg1 = (s32)arg1_;
     return gSeasonCheers[arg1].f14;
 }
 
@@ -3854,12 +3851,12 @@ void SeasonCheer_RollDay(void) {
     u32 a = Season_GetToday();
     s32 b;
     s32 c;
-    if (Season_IsInPeriod(Season_GetCalendar(), 0, (void *)a) != 0 && Team_IsFirstGame(Season_GetUserTeam(), a) != 0) {
+    if (Season_IsInPeriod(Season_GetCalendar(), 0, (s32)a) != 0 && Team_IsFirstGame(Season_GetUserTeam(), a) != 0) {
         fn_1_697BBC(1);
         return;
     }
     fn_1_697BBC(0);
-    if (Season_IsInPeriod(Season_GetCalendar(), 0, (void *)a) == 0) {
+    if (Season_IsInPeriod(Season_GetCalendar(), 0, (s32)a) == 0) {
         return;
     }
     if (Schedule_HasTeamGame((void *)a, (s32)Season_GetUserTeam()) == 0) {

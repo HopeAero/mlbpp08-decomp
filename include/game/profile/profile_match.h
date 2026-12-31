@@ -27,6 +27,9 @@ f32 Anim_GetControllerFrame(void *);
 void Profile_SetSavedSide(s32);
 s32 ProfileMatch_IsCounted(void *);
 void ProfileCard_SetEmptyMark(void *, s32);
+void ProfileCard_Show(void *, s32);
+void ProfileMatch_AddResult(void *);
+void ProfileCard_SetName(void *, void *);
 
 #ifdef __cplusplus
 }

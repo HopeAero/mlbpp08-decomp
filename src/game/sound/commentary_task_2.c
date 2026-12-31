@@ -13,6 +13,12 @@
 #include "engine/file/file_data.h"
 #include "engine/gfx/file_loader.h"
 #include "game/match/game_root.h"
+#include "game/league/league_match_card.h"
+#include "game/menu/ability_plate.h"
+#include "game/menu/boot_scene.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/team_score_list.h"
+#include "game/season/trade.h"
 
 extern void *gFirstCommentator;
 extern void *gSecondCommentator;
@@ -37,7 +43,6 @@ extern u8 *gGameState;
 s32 fn_1_268A50(void *arg0);
 int League_IsSeasonKind(void);
 extern s32 Commentary_GetFirstTeam(void);
-extern u32 TeamRecord_GetGamesPlayed(s32);
 extern s32 League_GetDay(void);
 extern s32 League_IsSeasonOver(void);
 s32 CommentaryFacts_IsSeasonMode(void *);
@@ -64,14 +69,12 @@ s32 Season_IsPostseason(void *);
 s32 CommentaryFacts_IsStatLeader(void *, void *, s32, void *);
 s32 CommentaryFacts_IsMajorsStatLeader(void *, void *, s32, void *);
 u32 CommentaryFacts_GetRankedValue(void *, void *, s32, s32);
-extern u16 Stadium_GetRightFieldDistance(void *, s32);
 extern s32 fn_1_295A40(void *, s32);
 extern u8 *gMatch;
 extern u8 **lbl_1_bss_12068;
 extern u32 Schedule_CountSeriesGames(u8, u8);
 extern void *League_GetSettings(void);
 extern s32 CommentaryFacts_IsRegularSeasonGame(void *);
-extern s32 StatKind_GetCurrentValue(s32, s32);
 extern u16 Player_GetSeasonWins(u16 arg0);
 u8 *CommentaryFacts_FindPitcher(int, u8 *);
 s32 CommentaryFacts_IsStatLeader(void *, void *, s32, void *);
@@ -79,8 +82,8 @@ s32 CommentaryFacts_IsTiedForStatLead(void *, void *, s32, void *);
 void *LeaderSnapshot_Get(void);
 s32 LeaderSnapshot_GetRankedValue();
 extern s32 CommentaryFacts_GetProYears(void *, void *);
-extern void *TeamRecord_GetWins(u8);
-extern void *LeagueTeam_GetWins(u8);
+extern s32 TeamRecord_GetWins(void *);
+extern s32 LeagueTeam_GetWins(void *);
 
 #pragma cplusplus on
 
@@ -101,9 +104,8 @@ extern "C" u32 __cvt_fp2unsigned(f32);
 
 #pragma cplusplus reset
 
-void* SeasonMatch_GetChampionClincher(void);
 
-extern void Season_GetClubId(void*);
+extern s32 Season_GetClubId(u32);
 void* Player_GetSeasonStatsById(void);
 extern u32 SeasonPitching_GetGames(void*);
 
@@ -181,13 +183,12 @@ extern s32 Player_GetPitchSpeed(void *);
 #pragma fp_contract reset
 
 f32 CommentaryFacts_GetRightFieldMetres(void *arg0, void *arg1) {
-    u16 v = Stadium_GetRightFieldDistance(arg1, 0);
+    u16 v = Stadium_GetRightFieldDistance((s32)arg1, 0);
     return 0.3048f * (v / 10.0f);
 }
 
-extern u16 Stadium_GetLeftFieldDistance(void *, s32);
 f32 CommentaryFacts_GetLeftFieldMetres(void *arg0, void *arg1) {
-    u16 v = Stadium_GetLeftFieldDistance(arg1, 0);
+    u16 v = Stadium_GetLeftFieldDistance((s32)arg1, 0);
     return 0.3048f * (v / 10.0f);
 }
 
@@ -241,7 +242,7 @@ s32 CommentaryFacts_IsInterleagueGame(void *arg0) {
 }
 
 s32 CommentaryFacts_IsFirstMeeting(void *arg0) {
-    extern s32 HeadToHead_GetWins(s32, s32);
+    extern s32 HeadToHead_GetWins(void *, s32);
     extern u8 LeagueHeadToHead_GetWins(s32, s32);
     s32 ret = 0;
     u8 b;
@@ -253,9 +254,9 @@ s32 CommentaryFacts_IsFirstMeeting(void *arg0) {
     }
     if (CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) {
         b = Commentary_GetFieldingTeam()[3];
-        if (HeadToHead_GetWins(Commentary_GetBattingTeam()[3], b) == 0) {
+        if (HeadToHead_GetWins((void *)(Commentary_GetBattingTeam()[3]), b) == 0) {
             b = Commentary_GetBattingTeam()[3];
-            if (HeadToHead_GetWins(Commentary_GetFieldingTeam()[3], b) == 0) {
+            if (HeadToHead_GetWins((void *)(Commentary_GetFieldingTeam()[3]), b) == 0) {
                 ret = 1;
             }
         }
@@ -894,9 +895,7 @@ s32 CommentaryFacts_IsThreeGameSeries(void *arg0) {
 s32 Awards_IsWinner(s32, s32, void *);
 s32 Schedule_CountSeriesWins(u8);
 s32 Season_GetSeriesGamesPlayed(void);
-s32 League_GetMatchIndex(void);
 s32 League_GetDay(void);
-s32 League_GetSeriesGameNumber(s32, s32);
 s32 CommentaryFacts_IsSeasonMode(void *);
 s32 CommentaryFacts_IsLeagueMode(void *);
 s32 CommentaryFacts_IsLifeMode(void *);
@@ -926,7 +925,7 @@ s32 CommentaryFacts_GetSeriesGameNumber(void *arg0, u32 arg1) {
             ret = 0;
         }
     } else if (CommentaryFacts_IsLeagueMode(arg0) != 0) {
-        ret = League_GetSeriesGameNumber(League_GetDay(), League_GetMatchIndex());
+        ret = League_GetSeriesGameNumber(League_GetDay(), (s32)League_GetMatchIndex());
     }
     return ret;
 }
@@ -1049,7 +1048,6 @@ s32 CommentaryFacts_IsStrikeoutLeader(void *arg0, void *arg1, void *arg2) {
     return CommentaryFacts_IsStatLeader(arg0, arg1, 0x31, arg2);
 }
 
-extern s32 StatKind_GetSeasonValue(s32, void *);
 #pragma use_lmw_stmw on
 s32 CommentaryFacts_IsTiedForStatLead(void *arg0, void *arg1, s32 arg2, void *arg3) {
     s32 result = 0;
@@ -1197,12 +1195,12 @@ extern void *Postseason_GetSeriesOfYear(u8, s32);
 
 s32 CommentaryFacts_IsSeasonMode(void *);
 s32 CommentaryFacts_IsLifeMode(void *);
-extern s32 Team_GetLeague(u8);
-extern s32 Team_GetDivision(u8);
+extern s32 Team_GetLeague(void *);
+extern s32 Team_GetDivision(void *);
 s32 CommentaryFacts_GetTeamLeague(void *arg0, u8 *arg1) {
     s32 ret = 2;
     if (arg1 != 0 && (CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0)) {
-        ret = Team_GetLeague(arg1[3]);
+        ret = Team_GetLeague((void *)arg1[3]);
     }
     return ret;
 }
@@ -1210,7 +1208,7 @@ s32 CommentaryFacts_GetTeamLeague(void *arg0, u8 *arg1) {
 u32 CommentaryFacts_GetTeamDivision(void *arg0, u8 *arg1) {
     s32 ret = 3;
     if (arg1 != 0 && (CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0)) {
-        ret = Team_GetDivision(arg1[3]);
+        ret = Team_GetDivision((void *)arg1[3]);
     }
     return ret;
 }
@@ -1367,19 +1365,17 @@ s32 fn_1_26A020(void *arg0, void *arg1) {
     return ret;
 }
 
-void CommentaryFacts_GetDivisionClincher(void *arg0, void *arg1, void *arg2) { Season_GetClubId(SeasonMatch_GetDivisionClincher(arg1, arg2)); }
+void CommentaryFacts_GetDivisionClincher(void *arg0, void *arg1, void *arg2) { Season_GetClubId((u32)SeasonMatch_GetDivisionClincher(arg1, arg2)); }
 
 extern s32 Postseason_GetQualifierNow(s32);
 extern void *SeasonMatch_GetFirstRoundClincher(void *);
 extern void *SeasonMatch_GetPennantClincher(void *);
-extern s32 TeamHistory_CountWorldSeriesRun(u8);
-extern s32 TeamHistory_GetLastWorldSeries(u8);
-extern s32 Season_GetYear(void *);
-void CommentaryFacts_GetFirstRoundClincher(void *arg0, void *arg1) { Season_GetClubId(SeasonMatch_GetFirstRoundClincher(arg1)); }
+extern void *Season_GetYear(void *);
+void CommentaryFacts_GetFirstRoundClincher(void *arg0, void *arg1) { Season_GetClubId((u32)SeasonMatch_GetFirstRoundClincher(arg1)); }
 
-void CommentaryFacts_GetPennantClincher(void *arg0, void *arg1) { Season_GetClubId(SeasonMatch_GetPennantClincher(arg1)); }
+void CommentaryFacts_GetPennantClincher(void *arg0, void *arg1) { Season_GetClubId((u32)SeasonMatch_GetPennantClincher(arg1)); }
 
-void CommentaryFacts_GetChampionClincher(void *arg0) { Season_GetClubId(SeasonMatch_GetChampionClincher()); }
+void CommentaryFacts_GetChampionClincher(void *arg0) { Season_GetClubId((u32)((void *)SeasonMatch_GetChampionClincher())); }
 
 s32 CommentaryFacts_CountWorldSeriesRun(void *arg0, u8 *arg1) {
     s32 ret = 0;
@@ -1394,7 +1390,7 @@ s32 CommentaryFacts_CountYearsSinceWorldSeries(void *arg0, u8 *arg1) {
     if ((CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) && arg1 != 0) {
         ret = TeamHistory_GetLastWorldSeries(arg1[3]);
         if (ret != 0) {
-            ret = Season_GetYear(Season_GetCalendar()) - ret;
+            ret = (s32)Season_GetYear(Season_GetCalendar()) - ret;
         }
     }
     return ret;
@@ -1450,7 +1446,6 @@ s32 CommentaryFacts_IsWildCardTeam(void *arg0, u8 *arg1) {
     return ret;
 }
 
-extern s32 TeamHistory_CountPennantRun(u8);
 s32 CommentaryFacts_CountPennantRun(void *arg0, u8 *arg1) {
     s32 ret = 0;
     if ((CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) && arg1 != 0) {
@@ -1459,19 +1454,17 @@ s32 CommentaryFacts_CountPennantRun(void *arg0, u8 *arg1) {
     return ret;
 }
 
-extern s32 TeamHistory_GetLastPennant(u8);
 s32 CommentaryFacts_CountYearsSincePennant(void *arg0, u8 *arg1) {
     s32 ret = 0;
     if ((CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) && arg1 != 0) {
         ret = TeamHistory_GetLastPennant(arg1[3]);
         if (ret != 0) {
-            ret = Season_GetYear(Season_GetCalendar()) - ret;
+            ret = (s32)Season_GetYear(Season_GetCalendar()) - ret;
         }
     }
     return ret;
 }
 
-extern s32 TeamHistory_CountChampionshipRun(u8);
 s32 CommentaryFacts_CountChampionshipRun(void *arg0, u8 *arg1) {
     s32 ret = 0;
     if ((CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) && arg1 != 0) {
@@ -1480,13 +1473,12 @@ s32 CommentaryFacts_CountChampionshipRun(void *arg0, u8 *arg1) {
     return ret;
 }
 
-extern s32 TeamHistory_GetLastChampionship(u8);
 s32 CommentaryFacts_CountYearsSinceChampionship(void *arg0, u8 *arg1) {
     s32 ret = 0;
     if ((CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) && arg1 != 0) {
         ret = TeamHistory_GetLastChampionship(arg1[3]);
         if (ret != 0) {
-            ret = Season_GetYear(Season_GetCalendar()) - ret;
+            ret = (s32)Season_GetYear(Season_GetCalendar()) - ret;
         }
     }
     return ret;
@@ -1533,8 +1525,8 @@ s32 CommentaryFacts_GetLossStreak(void *arg0, u8 *arg1, s32 arg2) {
 }
 
 extern s32 *Standings_GetLeagueRow(u8, s32);
-extern s32 Standings_HasMagicNumber(s32, s32);
-extern u8 Standings_GetMagicNumber(s32, s32);
+extern s32 Standings_HasMagicNumber(void *, s32);
+extern u8 Standings_GetMagicNumber(u8 *, s32);
 extern s32 League_GetTeamPlace(s32);
 extern s32 League_GetMagicNumber(void);
 s32 CommentaryFacts_GetMagicNumber(void *arg0, u8 *arg1) {
@@ -1548,9 +1540,9 @@ s32 CommentaryFacts_GetMagicNumber(void *arg0, u8 *arg1) {
             a = *Standings_GetLeagueRow(CommentaryFacts_GetYearIndex(arg0), a) >> 24;
             if (arg1[3] == a) {
                 b = CommentaryFacts_GetTeamDivision(arg0, arg1);
-                if (Standings_HasMagicNumber(CommentaryFacts_GetTeamLeague(arg0, arg1), b) != 0) {
+                if (Standings_HasMagicNumber((void *)CommentaryFacts_GetTeamLeague(arg0, arg1), b) != 0) {
                     b = CommentaryFacts_GetTeamDivision(arg0, arg1);
-                    result = Standings_GetMagicNumber(CommentaryFacts_GetTeamLeague(arg0, arg1), b);
+                    result = Standings_GetMagicNumber((u8 *)CommentaryFacts_GetTeamLeague(arg0, arg1), b);
                 }
             }
         }
@@ -1570,7 +1562,6 @@ s32 CommentaryFacts_IsHomeClub(void *arg0, s32 arg1) {
     return ret;
 }
 
-extern s32 TeamHistory_CountPostseasonRun(u8);
 s32 CommentaryFacts_CountPostseasonRun(void *arg0, u8 *arg1) {
     s32 ret = 0;
     if ((CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) && arg1 != 0) {
@@ -1579,13 +1570,12 @@ s32 CommentaryFacts_CountPostseasonRun(void *arg0, u8 *arg1) {
     return ret;
 }
 
-extern s32 TeamHistory_GetLastPostseason(u8);
 s32 CommentaryFacts_CountYearsSincePostseason(void *arg0, u8 *arg1) {
     s32 ret = 0;
     if ((CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) && arg1 != 0) {
         ret = TeamHistory_GetLastPostseason(arg1[3]);
         if (ret != 0) {
-            ret = Season_GetYear(Season_GetCalendar()) - ret;
+            ret = (s32)Season_GetYear(Season_GetCalendar()) - ret;
         }
     }
     return ret;
@@ -1622,7 +1612,6 @@ s32 CommentaryFacts_GetDivisionPlace(void *arg0, void *arg1) {
 #pragma use_lmw_stmw reset
 
 extern s32 CommentaryFacts_GetDivisionPlace(void *, void *);
-extern f32 TeamRecord_CalcGamesBehind(s32, s32);
 s32 StandingsRow_GetTeam(s32 *arg0) {
     return *arg0 >> 24;
 }
@@ -1678,24 +1667,23 @@ void *CommentaryFacts_GetTeamWins(void *arg0, u8 *arg1) {
     void *ret = 0;
     if (arg1 != 0 && (CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0)) {
         if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0) {
-            ret = TeamRecord_GetWins(arg1[3]);
+            ret = (void *)TeamRecord_GetWins((void *)arg1[3]);
         }
     } else if (arg1 != 0 && CommentaryFacts_IsLeagueMode(arg0) != 0) {
-        ret = LeagueTeam_GetWins(arg1[3]);
+        ret = (void *)LeagueTeam_GetWins((void *)arg1[3]);
     }
     return ret;
 }
 
-extern void *TeamRecord_GetLosses(u8);
-extern void *LeagueTeam_GetLosses(u8);
+extern u32 LeagueTeam_GetLosses(s32);
 void *CommentaryFacts_GetTeamLosses(void *arg0, u8 *arg1) {
     void *ret = 0;
     if (arg1 != 0 && (CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0)) {
         if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0) {
-            ret = TeamRecord_GetLosses(arg1[3]);
+            ret = (void *)TeamRecord_GetLosses((u8)arg1[3]);
         }
     } else if (arg1 != 0 && CommentaryFacts_IsLeagueMode(arg0) != 0) {
-        ret = LeagueTeam_GetLosses(arg1[3]);
+        ret = (void *)LeagueTeam_GetLosses((u8)arg1[3]);
     }
     return ret;
 }
@@ -1708,9 +1696,8 @@ s32 CommentaryFacts_IsMajorsHitsLeader(void *arg0, void *arg1, void *arg2) {
     return CommentaryFacts_IsMajorsStatLeader(arg0, arg1, 3, arg2);
 }
 
-extern void* Team_GetVoiceNumber(void*);
 void* CommentaryFacts_GetTeamVoice(void* arg0, void* arg1) {
-    return Team_GetVoiceNumber(arg1);
+    return (void *)Team_GetVoiceNumber(arg1);
 }
 
 extern f32 fn_1_189A8C(int);
@@ -1725,7 +1712,8 @@ extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(void *arg0) 
     v[3] = 1.0f;
 }
 #pragma cplusplus reset
-s32 CommentaryFacts_CalcFielderRunAngle(void *arg0, int arg1) {
+s32 CommentaryFacts_CalcFielderRunAngle(void *arg0, void *arg1_) {
+    int arg1 = (int)arg1_;
     f32 a[3] __attribute__((aligned(16)));
     f32 b[3] __attribute__((aligned(16)));
     s32 ret;
@@ -1816,7 +1804,7 @@ int fn_1_26B284(void) {
 u16 CommentaryFacts_GetAverage(void *arg0, u16 arg1) {
     u16 ret = 0;
     if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0 && arg1 != 0) {
-        ret = StatKind_GetCurrentValue(0xF, arg1);
+        ret = StatKind_GetCurrentValue(0xF, (void *)arg1);
     }
     return ret;
 }
@@ -1824,7 +1812,7 @@ u16 CommentaryFacts_GetAverage(void *arg0, u16 arg1) {
 s32 CommentaryFacts_GetRunsBattedIn(void *arg0, u16 arg1) {
     s32 ret = 0;
     if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0 && arg1 != 0) {
-        ret = StatKind_GetCurrentValue(7, arg1);
+        ret = StatKind_GetCurrentValue(7, (void *)arg1);
     }
     return ret;
 }
@@ -1832,7 +1820,7 @@ s32 CommentaryFacts_GetRunsBattedIn(void *arg0, u16 arg1) {
 u32 CommentaryFacts_GetHomeRuns(void *arg0, u16 arg1) {
     s32 ret = 0;
     if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0 && arg1 != 0) {
-        ret = StatKind_GetCurrentValue(6, arg1);
+        ret = StatKind_GetCurrentValue(6, (void *)arg1);
     }
     return ret;
 }
@@ -1840,7 +1828,7 @@ u32 CommentaryFacts_GetHomeRuns(void *arg0, u16 arg1) {
 s32 CommentaryFacts_GetAtBats(void *arg0, s32 arg1) {
     s32 ret = 0xFFFF;
     if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0 && arg1 != 0) {
-        ret = StatKind_GetCurrentValue(1, arg1);
+        ret = StatKind_GetCurrentValue(1, (void *)arg1);
     }
     return ret;
 }
@@ -1848,7 +1836,7 @@ s32 CommentaryFacts_GetAtBats(void *arg0, s32 arg1) {
 s32 CommentaryFacts_GetPlateAppearances(void *arg0, u16 arg1) {
     s32 ret = 0xFFFF;
     if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0 && arg1 != 0) {
-        ret = StatKind_GetCurrentValue(21, arg1);
+        ret = StatKind_GetCurrentValue(21, (void *)arg1);
     }
     return ret;
 }
@@ -1856,7 +1844,7 @@ s32 CommentaryFacts_GetPlateAppearances(void *arg0, u16 arg1) {
 s32 CommentaryFacts_GetHits(void *arg0, s32 arg1) {
     s32 ret = 0;
     if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0 && arg1 != 0) {
-        ret = StatKind_GetCurrentValue(3, arg1);
+        ret = StatKind_GetCurrentValue(3, (void *)arg1);
     }
     return ret;
 }
@@ -1864,7 +1852,7 @@ s32 CommentaryFacts_GetHits(void *arg0, s32 arg1) {
 s32 CommentaryFacts_GetDoubles(void *arg0, s32 arg1) {
     s32 ret = 0;
     if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0 && arg1 != 0) {
-        ret = StatKind_GetCurrentValue(4, arg1);
+        ret = StatKind_GetCurrentValue(4, (void *)arg1);
     }
     return ret;
 }
@@ -1872,7 +1860,7 @@ s32 CommentaryFacts_GetDoubles(void *arg0, s32 arg1) {
 s32 CommentaryFacts_GetTriples(void *arg0, s32 arg1) {
     s32 ret = 0;
     if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0 && arg1 != 0) {
-        ret = StatKind_GetCurrentValue(5, arg1);
+        ret = StatKind_GetCurrentValue(5, (void *)arg1);
     }
     return ret;
 }
@@ -1880,7 +1868,7 @@ s32 CommentaryFacts_GetTriples(void *arg0, s32 arg1) {
 s32 CommentaryFacts_GetBatterStrikeouts(void *arg0, s32 arg1) {
     s32 ret = 0;
     if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0 && arg1 != 0) {
-        ret = StatKind_GetCurrentValue(10, arg1);
+        ret = StatKind_GetCurrentValue(10, (void *)arg1);
     }
     return ret;
 }
@@ -1888,7 +1876,7 @@ s32 CommentaryFacts_GetBatterStrikeouts(void *arg0, s32 arg1) {
 s32 CommentaryFacts_GetSacrificeBunts(void *arg0, s32 arg1) {
     s32 ret = 0;
     if (CommentaryFacts_IsRegularSeasonGame(arg0) != 0 && arg1 != 0) {
-        ret = StatKind_GetCurrentValue(0x11, arg1);
+        ret = StatKind_GetCurrentValue(0x11, (void *)arg1);
     }
     return ret;
 }
@@ -1902,7 +1890,6 @@ s32 CommentaryFacts_GetRankedHomeRuns(void *arg0, s32 arg1, s32 arg2) {
 }
 
 extern u16 MatchMember_GetId();
-extern s32 StatKind_GetCurrentValue(s32, s32);
 s32 CommentaryFacts_GetPitchSpeed(void *arg0, void *arg1) {
     s32 ret = 0;
     if (arg1 != 0) {
@@ -1918,7 +1905,7 @@ s32 CommentaryFacts_GetPitcherHitBatters(void *arg0, void *arg1) {
         CommentaryFacts_FindPitcher((int)arg0, (u8 *)arg1);
         v = MatchMember_GetId();
         if (v != 0) {
-            ret = StatKind_GetCurrentValue(0x2f, v);
+            ret = StatKind_GetCurrentValue(0x2f, (void *)v);
         }
     }
     return ret;
@@ -2229,11 +2216,11 @@ s32 CommentaryFacts_AreTeamsNextInDivision(void *arg0) {
     return r;
 }
 
-s32 WeeklyAward_WonLastWeek(s32);
+s32 WeeklyAward_WonLastWeek(void *);
 s32 CommentaryFacts_WonWeeklyAward(void *arg0, u16 arg1) {
     s32 ret = 0;
     if ((CommentaryFacts_IsSeasonMode(arg0) != 0 || CommentaryFacts_IsLifeMode(arg0) != 0) && CommentaryFacts_IsRegularSeasonGame(arg0) != 0) {
-        ret = WeeklyAward_WonLastWeek(arg1);
+        ret = WeeklyAward_WonLastWeek((void *)arg1);
     }
     return ret;
 }
@@ -3146,7 +3133,7 @@ void Commentary_StartConditions(u8 *arg0) {
 void *Commentary_GetTeamNameLine(u8 *arg0);
 extern void Commentary_CopyTeamName(void *, void *);
 extern u32 Commentary_GetKeptName(void *, u32);
-extern void Commentary_AddVoiceName(void *, u32);
+extern void Commentary_AddVoiceName(void *, void *);
 extern void *fn_1_188724(void *);
 extern void fn_1_18872C(void *, void *);
 void CommentaryTask_RunScript(u8 *arg0, s32 arg1) {
@@ -3162,7 +3149,7 @@ void CommentaryTask_RunScript(u8 *arg0, s32 arg1) {
         if (arg0[0x320] != 0) {
             Commentary_CopyTeamName(gSecondCommentator, Commentary_GetTeamNameLine(gFirstCommentator));
             for (i = 0; i < 4; i++) {
-                Commentary_AddVoiceName(gSecondCommentator, Commentary_GetKeptName(gFirstCommentator, i));
+                Commentary_AddVoiceName(gSecondCommentator, (void *)Commentary_GetKeptName(gFirstCommentator, i));
             }
             fn_1_18872C(gSecondCommentator, fn_1_188724(gFirstCommentator));
         } else if (((void **)(arg0 + 0xB0))[arg1] != 0) {
@@ -3468,17 +3455,20 @@ void CommentaryTask_CallSecondRunnerSafeOnTag(void *arg0) { CommentaryTask_AddEv
 
 void CommentaryTask_CallThirdRunnerSafeOnTag(void *arg0) { CommentaryTask_AddEvent(arg0, 0x2b); }
 
-void CommentaryTask_CallInjury(void *arg0, int arg1) {
+void CommentaryTask_CallInjury(void *arg0, void *arg1_) {
+    int arg1 = (int)arg1_;
     *(int *)((char *)arg0 + 0x5c) = arg1;
     CommentaryTask_AddEvent(arg0, 0x4e);
 }
 
-void CommentaryTask_CallInjuredLeaves(void *arg0, int arg1) {
+void CommentaryTask_CallInjuredLeaves(void *arg0, void *arg1_) {
+    int arg1 = (int)arg1_;
     *(int *)((char *)arg0 + 0x5c) = arg1;
     CommentaryTask_AddEvent(arg0, 0x4f);
 }
 
-void CommentaryTask_CallInjuredStays(void *arg0, int arg1) {
+void CommentaryTask_CallInjuredStays(void *arg0, void *arg1_) {
+    int arg1 = (int)arg1_;
     *(int *)((char *)arg0 + 0x5c) = arg1;
     CommentaryTask_AddEvent(arg0, 0x50);
 }
@@ -3621,7 +3611,8 @@ void CommentaryTask_CallSecondLineup(void *arg0) { CommentaryTask_AddEvent(arg0,
 
 void CommentaryTask_CallFirstLineup(void *arg0) { CommentaryTask_AddEvent(arg0, 0x76); }
 
-void CommentaryTask_CallStartingFielder(u8 *arg0, s32 arg1, s32 arg2) {
+void CommentaryTask_CallStartingFielder(u8 *arg0, void *arg1_, s32 arg2) {
+    s32 arg1 = (s32)arg1_;
     *(s32 *)(arg0 + 0x60) = arg1;
     *(s32 *)(arg0 + 0x64) = arg2;
     CommentaryTask_AddEvent(arg0, 0x73);

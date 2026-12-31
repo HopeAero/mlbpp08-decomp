@@ -6,6 +6,8 @@
 #include "engine/gfx/gfx.h"
 #include "engine/model/shape.h"
 #include "engine/2d/sprite.h"
+#include "engine/memory.h"
+#include "engine/system/engine.h"
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
 typedef struct { f32 m[3][4]; } GfxMtx34;
@@ -133,20 +135,16 @@ extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
 
-s32 Memory_Free(s32);
 
 void *memset(void *, int, unsigned long);
 
-extern s32 Engine_GetGraphics(void);
 
 extern struct { u8 unk0[32]; } gMem2Heap;
 extern void *lbl_80155DE0[];
 extern void *gFileLoader;
 
-extern void *Memory_NewArray(u32);
 extern void* memset(void*, int, u32);
 
-extern void Memory_Delete(void*);
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -184,7 +182,7 @@ extern "C" s32 DiscErrorScreen_Init(u8 *arg0) {
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" { void *Engine_GetRootNode(void);    void PADControlMotor(s32, s32); }
+extern "C" {     void PADControlMotor(s32, s32); }
 /* Modes 0 to 4 show a message picture, any other value hides it; a new message stops every rumble motor. */
 extern "C" void DiscErrorScreen_SetMessage(u8 *arg0, s32 arg1) {
     extern u8 lbl_80135DC0[];
@@ -333,10 +331,9 @@ static inline void Push_80042FC8(Pool_80042FC8 *p, Node_80042FC8 *n) {
     }
 }
 static inline void Free_80042FC8(Node_80042FC8 *n) {
-    s32 Memory_Free(s32);
     if (n->flags.b7) {
         if (n->buffer != 0) {
-            Memory_Free((s32)n->buffer);
+            Memory_Free((void *)n->buffer);
             n->buffer = 0;
         }
         n->flags.b7 = 0;
@@ -584,7 +581,8 @@ s32 FileLoader_IsBusy(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC) != 0;
 }
 
-s32 FileLoader_Request(s32 arg0, s32 arg1) {
+s32 FileLoader_Request(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     extern s32 FileLoader_RequestOnHeap(s32, s32, s32);
     return FileLoader_RequestOnHeap(arg0, arg1, 0);
 }
@@ -820,7 +818,8 @@ static inline void Queue_80043718(Loader_80043718 *p, Request_80043718 *n) {
     }
 }
 /* Asks for a file by id, to be read into the caller's buffer. */
-s32 FileLoader_RequestInto(void *arg0, u32 id, void *buffer, u32 size) {
+s32 FileLoader_RequestInto(void *arg0, s32 id, void *buffer, void *size_) {
+    u32 size = (u32)size_;
     s32 Project_GetEntry(u32);
     s32 Project_IsPacked(void);
     s32 Project_GetPath(void);
@@ -949,7 +948,7 @@ static inline void Release_80043AA4(Loader_80043AA4 *p, Request_80043AA4 *n) {
 static inline void FreeBuffer_80043AA4(Request_80043AA4 *n) {
     if (n->flags.ownsBuffer) {
         if (n->buffer != 0) {
-            Memory_Free((s32)n->buffer);
+            Memory_Free((void *)n->buffer);
             n->buffer = 0;
         }
         n->flags.ownsBuffer = 0;
@@ -972,7 +971,7 @@ void FileLoader_Release(s32 arg0, s32 arg1) {
             n->refs--;
         } else {
             n->refs = 0;
-            TexSet_InvalidateBuffer(Gfx_GetTextures(Engine_GetGraphics()), n->buffer, n->bufferSize);
+            TexSet_InvalidateBuffer(Gfx_GetTextures((s32)Engine_GetGraphics()), n->buffer, n->bufferSize);
             if (p->queued == n) {
                 Unlink_80043AA4(p, n);
                 Cancel_80043AA4(p, n);
@@ -1184,7 +1183,7 @@ extern "C" {
 #pragma opt_propagation off
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" { s32 Engine_GetGraphics(void); extern u8 gMem1Heap[]; }
+extern "C" {  extern u8 gMem1Heap[]; }
 #pragma cplusplus reset
 #pragma pop
 

@@ -16,6 +16,7 @@
 #include "game/ui/panel.h"
 #include "engine/2d/picture_group.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/save/unlocked_extras.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -393,7 +394,6 @@ u16 PackedPlayer_GetPitchingForm(void *);
 u16 PackedPlayer_GetBirthYear(void *);
 u16 PackedPlayer_GetBirthMonth(void *);
 u16 PackedPlayer_GetBirthDay(void *);
-s32 ShopItem_GetNamePicture(s32);
 void *ShopItem_Get(u32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetSymbol(void *, s32);
@@ -437,9 +437,9 @@ extern "C" void LifeProfileFrame_BuildData(void *arg0) {
     Pane_SetRoot(&self->form, 0);
     Screen_AttachNode(&self->form, self);
     if (PackedPlayer_GetMainPosition(player) == 1) {
-        Picture_Load(&self->form, formPack_49D90C, ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(ShopItem_FindByPitchingForm(PackedPlayer_GetPitchingForm(player))))));
+        Picture_Load(&self->form, formPack_49D90C, (s32)ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(ShopItem_FindByPitchingForm(PackedPlayer_GetPitchingForm(player))))));
     } else {
-        Picture_Load(&self->form, formPack_49D90C, ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(ShopItem_FindByBattingForm(PackedPlayer_GetBattingForm(player))))));
+        Picture_Load(&self->form, formPack_49D90C, (s32)ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(ShopItem_FindByBattingForm(PackedPlayer_GetBattingForm(player))))));
     }
     Pane_SetPos(&self->form, &pos);
     self->form.vf10(1);

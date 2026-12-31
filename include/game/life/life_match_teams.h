@@ -46,6 +46,10 @@ void *OptionList_Create(void *);
 void OptionList_Add(void *, void *);
 void OptionList_Select(void *, s32);
 void *PictureOption_New(void *, void *);
+void *KeyboardText_New(void *, void *);
+void Match_BuildTeamFromList(u8, void *, u16, void *);
+void *OptionList_Find(void *, void *);
+void LifeMatch_SetupGame(void *, void *, void *, void *);
 
 #ifdef __cplusplus
 }

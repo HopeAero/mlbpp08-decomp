@@ -3,6 +3,7 @@
 #include "engine/model/shape.h"
 #include "engine/system/main_state.h"
 #include "engine/memory.h"
+#include "game/match/match_task.h"
 
 extern u32 OSGetArenaHi(void);
 extern u32 OSGetArenaLo(void);
@@ -741,7 +742,6 @@ u8 lbl_802B57D8[12] = { 0 };
 s32 gHeapReady = 0;
 u8 lbl_8031AF04[4] = { 0 };
 
-void __register_global_object(void *object, void *destructor, void *node);
 
 #pragma pool_data on
 void Memory_InitStatics(void) {

@@ -29,6 +29,9 @@
 #include "game/arrange/home_stadium_menu.h"
 #include "game/arrange/pitcher_role_menu.h"
 #include "game/match/hud/zone_grid.h"
+#include "game/league/league_flow.h"
+#include "game/season/ui/season_change_gauge.h"
+#include "game/success/success_game_over.h"
 #pragma cplusplus on
 class Obj464214 {
 public:
@@ -52,7 +55,6 @@ extern void InsertPanel_SetNeedsAccept(void *, int);
 extern void InsertPanel_Update(void);
 extern u8 lbl_1_bss_1D774[4];
 void *LifeTeammateListNode_Create(void *, void *);
-extern void ScrollBar_SetPosition(void *, void *, s32);
 extern s32 ListCursor_GetFirstRow(void *);
 extern unsigned int lbl_1_data_13AC88[6];
 extern void *lbl_1_data_13AC70[];
@@ -108,7 +110,7 @@ extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
 #pragma cplusplus on
-extern "C" void PanelHolder_Destroy(void *, int);
+extern "C" void *PanelHolder_Destroy(void *, s32);
 
 #pragma cplusplus reset
 
@@ -150,7 +152,7 @@ struct O461614 {
 extern "C" {
 void PanelHolder_Set(void *, void *); void *PanelHolder_Access(void *);  
  void Pane_SetRect(void *, void *); 
-    void ListCursor_SetScrollByLine(void *, s32); s32 ListCursor_GetVisibleRows(void *); void *ScrollBar_Add(void *, void *, void *, f32, s32, s32, s32, s32, s32); void *fn_1_10D1C(void); void ScrollBar_SetPos(void *, f32, f32);
+    void ListCursor_SetScrollByLine(void *, s32); s32 ListCursor_GetVisibleRows(void *); void *ScrollBar_Add(void *, void *, void *, f32, s32, s32, s32, s32, s32); void *fn_1_10D1C(void); 
  void CursorFrameHolder_Set(void *, void *); }
 #define V(o) ((O461614 *)(o))
 #pragma cplusplus reset
@@ -332,7 +334,7 @@ int LifeTeammateListIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 
 
 extern void *NodeGroup_Destroy(void *, s32);
 extern void *CursorFrameHolder_Destroy(void *, s32);
-extern void PanelHolder_Destroy(void *, int);
+extern void *PanelHolder_Destroy(void *, s32);
 #pragma dont_inline on
 /* Deletes the panel with the players who came to the team this year and what it holds. */
 void *LifeNewTeammatesPanel_Destroy(void *arg0, s32 arg1) {
@@ -396,9 +398,8 @@ struct R463880 { u8 pad0[0x1E]; u16 x1E; u8 x20; u8 pad21[3]; s32 x24; };
 struct B463880 { f32 a, b, c, d; };
 struct Str463880 { u8 pad[0xE8]; };
 extern "C" {
- s32 Player_GetTeam(u16); void *PlayerTable_GetById(u16); void Player_Unpack(void *, void *); s32 Roster_GetPlayerSlot(u16);
-void Player_ReadRosterEntry(void *, s32); 
-void *PanelHolder_Get(void *);  
+ void *Player_GetTeam(void *); void *PlayerTable_GetById(u16); void Player_Unpack(void *, void *); 
+void Player_ReadRosterEntry(void *, void *); 
 s16 PlayerPlate_GetWidth(void); 
 void *PlayerPlate_New(void *, s32); 
 void *PlayerCard_CreateIn(void *, void *, s32, s32, s32); void *PlayerCard_GetNode(void);
@@ -429,12 +430,12 @@ extern "C" void LifeNewTeammatesPanel_Build(u8 *self) {
         n = TeamNews_GetTradeCount(team);
         for (i = 0; i < n; i++) {
             TradeMove_Copy((u8 *)&r, (u8 *)TeamNews_GetTrade(team, i));
-            if (r.x1E != 0 && r.x20 == Season_GetShortYear() && r.x24 == 0x2B && team == Player_GetTeam(r.x1E)) {
+            if (r.x1E != 0 && r.x20 == Season_GetShortYear() && r.x24 == 0x2B && team == (s32)Player_GetTeam((void *)r.x1E)) {
                 Str463880 s;
                 o = PlayerTable_GetById(r.x1E);
                 Player_Create(&s);
                 Player_Unpack(&s, o);
-                Player_ReadRosterEntry(&s, Roster_GetPlayerSlot(r.x1E));
+                Player_ReadRosterEntry(&s, (void *)((s32)Roster_GetPlayerSlot((void *)r.x1E)));
                 LifeTeammateList_PushBack(self + 0x518, &s);
                 Player_Destroy(&s, -1);
             }
@@ -457,7 +458,7 @@ extern "C" void LifeNewTeammatesPanel_Build(u8 *self) {
     q = Layout_GetPlace(0x10AD, 0x40000038);
     ((O463880 *)PanelHolder_Access(self + 0x4E0))->vf3C(x, y);
     Pane_SetPosXY(PanelHolder_Access(self + 0x4E0), q[0], q[1]);
-    PanelHolder_Set(self + 0x4E4, ((void *(*)(void *, s32))Screen_CreatePanel)(PanelHolder_Get(self + 0x4E0), 1));
+    PanelHolder_Set(self + 0x4E4, ((void *(*)(void *, s32))Screen_CreatePanel)((void *)PanelHolder_Get((s32 *)(self + 0x4E0)), 1));
     Pane_SetRoot(PanelHolder_Access(self + 0x4E4), 0);
     p = Layout_GetPlace(0x10F0, 0x4000004C);
     x2 = p[0];
@@ -467,10 +468,10 @@ extern "C" void LifeNewTeammatesPanel_Build(u8 *self) {
     y2 -= q[1];
     ((O463880 *)PanelHolder_Access(self + 0x4E4))->vf3C(x2, y2);
     Pane_SetPosXY(PanelHolder_Access(self + 0x4E4), q[0], q[1]);
-    Screen_AttachNode(self + 0x220, PanelHolder_Get(self + 0x4E0));
+    Screen_AttachNode(self + 0x220, (void *)PanelHolder_Get((s32 *)(self + 0x4E0)));
     Pane_SetRoot(self + 0x220, 0);
     Picture_Load(self + 0x220, 0x10F0, 0x40000108);
-    Screen_AttachNode(self + 0x320, PanelHolder_Get(self + 0x4E0));
+    Screen_AttachNode(self + 0x320, (void *)PanelHolder_Get((s32 *)(self + 0x4E0)));
     Pane_SetRoot(self + 0x320, 0);
     {
         B463880 rc;
@@ -499,7 +500,7 @@ extern "C" void LifeNewTeammatesPanel_Build(u8 *self) {
     }
     ((O463880 *)(self + 0x4F4))->vf1C(1);
     {
-        *(void **)(self + 0x4EC) = ScrollBar_Add(self, PanelHolder_Get(self + 0x4E0), (void *)LifeTeammateList_GetCount(self + 0x518), 0.125f, 5, 0, *(s32 *)(self + 0x514) * 5, 0, 1);
+        *(void **)(self + 0x4EC) = ScrollBar_Add(self, (void *)PanelHolder_Get((s32 *)(self + 0x4E0)), (void *)LifeTeammateList_GetCount(self + 0x518), 0.125f, 5, 0, *(s32 *)(self + 0x514) * 5, 0, 1);
     }
     Pane_SetRoot(fn_1_10D1C(), 0);
     p = Layout_GetPlace(0x10F0, 0x4000005C);
@@ -508,15 +509,15 @@ extern "C" void LifeNewTeammatesPanel_Build(u8 *self) {
         s32 h = ListCursor_GetVisibleRows(self + 0x1A8);
         s32 last = ListCursor_GetFirstRow(self + 0x1A8);
         last += h - 1;
-        ScrollBar_SetPosition(*(void **)(self + 0x4EC), (void *)last, 0);
+        ScrollBar_SetPosition(*(void **)(self + 0x4EC), (s32)last, 0);
     }
-    *(void **)(self + 0x4F0) = PlayerCard_CreateIn(self, PanelHolder_Get(self + 0x4E0), 0, 0, 0);
+    *(void **)(self + 0x4F0) = PlayerCard_CreateIn(self, (void *)PanelHolder_Get((s32 *)(self + 0x4E0)), 0, 0, 0);
     Pane_SetRoot(PlayerCard_GetNode(), 0);
     PlayerCard_SetPlayer(*(void **)(self + 0x4F0), LifeTeammateList_GetAt(self + 0x518, ListCursor_GetIndex(self + 0x1A8)));
     PlayerCard_SetSideByPosition(*(void **)(self + 0x4F0));
     p = Layout_GetPlace(0x10F0, 0x40000050);
     PlayerCard_SetPos(*(void **)(self + 0x4F0), p[0], p[1]);
-    CursorFrameHolder_Set(self + 0x4E8, CursorFrame_New(PanelHolder_Get(self + 0x4E0), 1));
+    CursorFrameHolder_Set(self + 0x4E8, CursorFrame_New((void *)PanelHolder_Get((s32 *)(self + 0x4E0)), 1));
     Pane_SetRoot(CursorFrameHolder_Access(self + 0x4E8), 0);
     LifeNewTeammatesPanel_ShowChosen((char *)self);
     InsertPanel_SetNeedsAccept(self, 0);

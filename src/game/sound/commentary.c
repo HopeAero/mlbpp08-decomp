@@ -12,6 +12,10 @@
 #include "game/stadium/ballpark.h"
 #include "game/ui/points_screen.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/life/life_player.h"
+#include "game/match/at_bat/broken_bat.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
 extern s32 CommentaryFacts_WonPlayerOfMonth(void *, u16, u32, u32);
 f32 fn_1_18AC10(void);
 f32 Commentary_GetLandingX(void);
@@ -81,9 +85,9 @@ extern u32 CommentaryFacts_GetTeamLeague(void *, void *);
 extern u32 CommentaryFacts_GetTeamDivision(void *, void *);
 extern u8 fn_1_188E44(void);
 extern s32 CommentaryFacts_GetDivisionClincher(void *, u32, u32);
-extern s32 CommentaryFacts_IsMajorsHomeRunLeader(void *, u16, u32);
+extern s32 CommentaryFacts_IsMajorsHomeRunLeader(void *, void *, void *);
 extern s32 CommentaryFacts_GetHomeRunRank(void *, u16, u32);
-extern s32 CommentaryFacts_GetMonthHomeRuns(void *, u16);
+extern s32 CommentaryFacts_GetMonthHomeRuns(void *, void *);
 void *Commentary_PickPhraseOfList(void *arg0, void *arg1);
 void *Commentary_Say(void *arg0, void *arg1);
 extern s32 Commentary_GetPhraseOfList(void *arg0, u32 *arg1, s32 arg2);
@@ -91,7 +95,6 @@ extern s32 labs(s32 arg0);
 extern u8 *gAtBat;
 extern s8 Player_GetBuntTrait();
 s8 Player_HasPopularBatterTrait(void *arg0);
-s32 Player_GetVoiceKey(s32 arg0);
 int CommentaryFacts_IsLifeMode(void *arg0);
 s32 fn_1_18DB98(s32 arg0);
 extern void Commentary_CancelQueue(void *);
@@ -466,7 +469,7 @@ void fn_1_1871F0(void *arg0, s32 arg1) {
 }
 void fn_1_187AC0(void *self, s32 id, s32 kind) {
     u8 Commentary_GetEntryInning(void *arg0, s32 arg1);
-    s32 CommentaryFacts_GetTeamVoice(void *, s32);
+    void *CommentaryFacts_GetTeamVoice(void *, void *);
     s32 fn_1_195460(u8 *arg0, s32 arg1);
     s32 fn_1_18AD4C(void *arg0);
     void fn_1_188880(void *arg0, s32 *arg1);
@@ -782,8 +785,8 @@ extern void *Commentary_KeepNames(void *, s32);
 extern void fn_1_187AC0(void *, s32, s32);
 extern void fn_1_1871F0(void *, s32);
 void *Commentary_FindTeamPitcher(void *arg0, u8 *arg1);
-extern s32 CommentaryFacts_IsTiedForWinsLead(void *, u16, u32);
-extern s32 CommentaryFacts_IsWinsLeader(void *, u16, u32);
+extern s32 CommentaryFacts_IsTiedForWinsLead(void *, void *, void *);
+extern s32 CommentaryFacts_IsWinsLeader(void *, void *, void *);
 typedef struct S6_18872C { s32 w[6]; } S6_18872C;
 typedef struct T_18872C { s32 w[24]; s32 f60; s32 f64; S6_18872C sub; s32 f80; } T_18872C;
 u8 *fn_1_188724(u8 *arg0) {
@@ -858,8 +861,8 @@ s32 fn_1_188920(u8 *arg0) {
     Commentary_FindTeamPitcher(arg0, (u8 *)Commentary_GetFieldingTeam());
     a = MatchMember_GetId();
     ret = 0;
-    if (CommentaryFacts_IsWinsLeader(Commentary_GetFacts(arg0), a, CommentaryFacts_GetTeamLeague(Commentary_GetFacts(arg0), Commentary_GetFieldingTeam())) != 0) {
-        if (CommentaryFacts_IsTiedForWinsLead(Commentary_GetFacts(arg0), a, CommentaryFacts_GetTeamLeague(Commentary_GetFacts(arg0), Commentary_GetFieldingTeam())) == 0) {
+    if (CommentaryFacts_IsWinsLeader(Commentary_GetFacts(arg0), (void *)a, (void *)(CommentaryFacts_GetTeamLeague(Commentary_GetFacts(arg0), Commentary_GetFieldingTeam()))) != 0) {
+        if (CommentaryFacts_IsTiedForWinsLead(Commentary_GetFacts(arg0), (void *)a, (void *)(CommentaryFacts_GetTeamLeague(Commentary_GetFacts(arg0), Commentary_GetFieldingTeam()))) == 0) {
             ret = 1;
         }
     }
@@ -872,7 +875,7 @@ s32 fn_1_1889F4(void *arg0) {
     p = Commentary_FindTeamPitcher(arg0, (u8 *)Commentary_GetFieldingTeam());
     a = MatchMember_GetId();
     c = CommentaryFacts_GetTeamLeague(Commentary_GetFacts(arg0), Commentary_GetFieldingTeam());
-    return CommentaryFacts_IsTiedForWinsLead(Commentary_GetFacts(arg0), a, c);
+    return CommentaryFacts_IsTiedForWinsLead(Commentary_GetFacts(arg0), (void *)a, (void *)c);
 }
 
 #pragma dont_inline on
@@ -1209,7 +1212,7 @@ s32 fn_1_1895AC(void *arg0) {
 
 s32 fn_1_189608(void) {
     s32 ret = 0;
-    if (Commentary_GetChaserNumber() != 0 && Commentary_GetFielder((u32)Commentary_GetChaserNumber()) != 0 && Player_GetVoiceKey((s32)Commentary_GetFielder((u32)Commentary_GetChaserNumber())) != 0) {
+    if (Commentary_GetChaserNumber() != 0 && Commentary_GetFielder((u32)Commentary_GetChaserNumber()) != 0 && Player_GetVoiceKey((void *)((s32)Commentary_GetFielder((u32)Commentary_GetChaserNumber()))) != 0) {
         ret = 1;
     }
     return ret;
@@ -1856,7 +1859,7 @@ s32 fn_1_18AF98(u8 *arg0) {
     void *p = Commentary_GetBattingTeam();
     c = CommentaryFacts_GetTeamLeague(Commentary_GetFacts(arg0), p);
     a = CommentaryFacts_GetBatterId();
-    return CommentaryFacts_IsMajorsHomeRunLeader(Commentary_GetFacts(arg0), a, c);
+    return CommentaryFacts_IsMajorsHomeRunLeader(Commentary_GetFacts(arg0), (void *)a, (void *)c);
 }
 
 s32 fn_1_18B008(u8 *arg0) {
@@ -1869,7 +1872,7 @@ s32 fn_1_18B008(u8 *arg0) {
 s32 fn_1_18B084(u8 *arg0) {
     u16 a = CommentaryFacts_GetBatterId();
     s32 b = fn_1_18B0E0();
-    s32 r = CommentaryFacts_GetMonthHomeRuns(Commentary_GetFacts(arg0), a);
+    s32 r = CommentaryFacts_GetMonthHomeRuns(Commentary_GetFacts(arg0), (void *)a);
     return r + b;
 }
 
@@ -2481,10 +2484,10 @@ int fn_1_18CACC(u32 arg0) {
 
 int fn_1_18CAF8(void *arg0) {
     extern s32 Commentary_GetRunner(void *);
-    extern u8 Player_GetRunSpeed(s32);
+    extern u8 Player_GetRunSpeed(void *);
     s32 ret = 0;
     if (Commentary_GetRunner(arg0) != 0) {
-        ret = Player_GetRunSpeed(Commentary_GetRunner(arg0));
+        ret = Player_GetRunSpeed((void *)Commentary_GetRunner(arg0));
     }
     return ret;
 }
@@ -3085,8 +3088,8 @@ s32 fn_1_18DEF0(void) {
 }
 
 extern u32 CommentaryFacts_GetTeamLeague(void *, void *);
-extern s32 CommentaryFacts_IsMajorsWinsLeader(void *, u16, u32);
-extern s32 CommentaryFacts_IsTiedForMajorsWinsLead(void *, u16, u32);
+extern s32 CommentaryFacts_IsMajorsWinsLeader(void *, void *, void *);
+extern s32 CommentaryFacts_IsTiedForMajorsWinsLead(void *, void *, void *);
 extern u16 fn_1_18CC88(void);
 u32 fn_1_18DF90(u32 arg0, u32 arg1) {
     u8 var_r0 = 0;
@@ -3128,23 +3131,23 @@ s32 fn_1_18E0F8(u8 *arg0) {
     void *b = Commentary_GetWinningTeam();
     u32 c = CommentaryFacts_GetTeamLeague(Commentary_GetFacts(arg0), b);
     s32 ret = 0;
-    if (CommentaryFacts_IsMajorsWinsLeader(Commentary_GetFacts(arg0), a, c) != 0) {
-        if (CommentaryFacts_IsTiedForMajorsWinsLead(Commentary_GetFacts(arg0), a, c) == 0) {
+    if (CommentaryFacts_IsMajorsWinsLeader(Commentary_GetFacts(arg0), (void *)a, (void *)c) != 0) {
+        if (CommentaryFacts_IsTiedForMajorsWinsLead(Commentary_GetFacts(arg0), (void *)a, (void *)c) == 0) {
             ret = 1;
         }
     }
     return ret;
 }
 
-extern s32 CommentaryFacts_IsWinsLeader(void *, u16, u32);
-extern s32 CommentaryFacts_IsTiedForWinsLead(void *, u16, u32);
+extern s32 CommentaryFacts_IsWinsLeader(void *, void *, void *);
+extern s32 CommentaryFacts_IsTiedForWinsLead(void *, void *, void *);
 s32 fn_1_18E1A0(u8 *arg0) {
     u16 a = fn_1_18CC88();
     void *b = Commentary_GetWinningTeam();
     u32 c = CommentaryFacts_GetTeamLeague(Commentary_GetFacts(arg0), b);
     s32 ret = 0;
-    if (CommentaryFacts_IsWinsLeader(Commentary_GetFacts(arg0), a, c) != 0) {
-        if (CommentaryFacts_IsTiedForWinsLead(Commentary_GetFacts(arg0), a, c) == 0) {
+    if (CommentaryFacts_IsWinsLeader(Commentary_GetFacts(arg0), (void *)a, (void *)c) != 0) {
+        if (CommentaryFacts_IsTiedForWinsLead(Commentary_GetFacts(arg0), (void *)a, (void *)c) == 0) {
             ret = 1;
         }
     }
@@ -3205,12 +3208,11 @@ int fn_1_18E2A8(void *arg0) {
     return fn_1_18E2B0(arg0, 0xd);
 }
 
-extern s32 LifeStats_GetSeasonAwards(s32);
 int fn_1_18E314(void *arg0, int arg1);
 int fn_1_18E2B0(void *arg0, int arg1) {
     int ret = 0;
     s32 p;
-    if (Season_GetYearIndex() != 0 && (p = LifeStats_GetSeasonAwards(Season_GetYearIndex() - 1)) != 0) {
+    if (Season_GetYearIndex() != 0 && (p = (s32)LifeStats_GetSeasonAwards(Season_GetYearIndex() - 1)) != 0) {
         ret = fn_1_18E314((void *)p, arg1);
     }
     return ret;
@@ -3245,7 +3247,7 @@ s32 fn_1_18E3C4(void) {
 
 s32 Commentary_IsPlayerAgainstCpu(void);
 s32 fn_1_1921AC(void);
-s32 CommentaryFacts_GetTeamVoice(void *, s32);
+void *CommentaryFacts_GetTeamVoice(void *, void *);
 s32 CommentaryFacts_IsExhibitionMode(void *arg0);
 s32 CommentaryFacts_IsPostseason(void *arg0);
 s32 CommentaryFacts_IsSuccessMode(void *arg0);
@@ -4446,8 +4448,8 @@ s32 Commentary_CheckCondition(void *arg0, u32 arg1) {
         break;
     case 10:
         {
-            s32 first = CommentaryFacts_GetTeamVoice(Commentary_GetFacts(arg0), (s32)Commentary_GetHomeTeam());
-            s32 second = CommentaryFacts_GetTeamVoice(Commentary_GetFacts(arg0), (s32)Commentary_GetVisitorTeam());
+            s32 first = (s32)CommentaryFacts_GetTeamVoice(Commentary_GetFacts(arg0), (void *)Commentary_GetHomeTeam());
+            s32 second = (s32)CommentaryFacts_GetTeamVoice(Commentary_GetFacts(arg0), (void *)Commentary_GetVisitorTeam());
             result = second == first;
             break;
         }
@@ -5136,11 +5138,11 @@ s32 fn_1_191A90(void) {
     return var_r31;
 }
 
-extern u8 Player_GetPower(s32);
+extern u8 Player_GetPower(void *);
 int fn_1_191AE0(void) {
     s32 ret = 0;
     if (Commentary_GetBatter() != 0) {
-        ret = Player_GetPower(Commentary_GetBatter());
+        ret = Player_GetPower((void *)Commentary_GetBatter());
     }
     return ret;
 }
@@ -5165,7 +5167,6 @@ s32 fn_1_191BE0(void) { s32 ret = 0; if (gAtBat[0x37770] == 3) { ret = 1; } retu
 
 s32 fn_1_191C04(void) { s32 ret = 0; if (gAtBat[0x37771] == 2) { ret = 1; } return ret; }
 
-extern u8 fn_1_ECBC(void *arg0);
 s32 fn_1_191C28(void) { s32 ret = 0; if (gAtBat[0x37771] == 3) { ret = 1; } return ret; }
 
 s32 fn_1_191C4C(void) { s32 ret = 0; if (gAtBat[0x37772] == 2) { ret = 1; } return ret; }
@@ -5236,10 +5237,9 @@ s8 Player_HasPopularBatterTrait(void *arg0) {
     return Traits_HasPopularBatter((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_HasPinchHitterRole(void *);
 /* Tells whether the player is used as a pinch hitter. */
 s8 Player_HasPinchHitterRole(void *arg0) {
-    return Traits_HasPinchHitterRole((u8 *)arg0 + 0x7C);
+    return Traits_HasPinchHitterRole((u32 *)((u8 *)arg0 + 0x7C));
 }
 
 extern s32 Traits_HasPinchHitter(void *);
@@ -5329,7 +5329,6 @@ u8 fn_1_1921E0(u32 arg0) {
 
 s32 fn_1_19223C(void) { return ((u8 *)gField)[0x18] != 0; }
 
-extern s32 Traits_HasPokerFace(void *);
 /* Tells whether the player shows no tiredness or feelings. */
 s8 Player_HasPokerFaceTrait(void *arg0) {
     return Traits_HasPokerFace((u8 *)arg0 + 0x7C);
@@ -5513,17 +5512,17 @@ u8 fn_1_194AF8(void);
 u8 fn_1_194B0C(void);
 u8 fn_1_194B20(void);
 extern u32 CommentaryFacts_GetDivisionPlace(void *, s32);
-extern s32 CommentaryFacts_GetGapToTeamAbove(void *, s32);
-extern s32 CommentaryFacts_GetLeadOverNextTeam(void *, s32);
+extern s32 CommentaryFacts_GetGapToTeamAbove(void *, u8 *);
+extern s32 CommentaryFacts_GetLeadOverNextTeam(void *, u8 *);
 extern s32 fn_1_18B9B8(void *);
 u8 fn_1_194BB4(void);
 u8 fn_1_194BC8(void);
 extern u8 Pitch_KmhToMph(u8);
 int fn_1_194BDC(void);
-extern s32 CommentaryFacts_GetProYears(void *, s32);
+extern s32 CommentaryFacts_GetProYears(void *, void *);
 u8 Commentary_GetBatterLastRunCode(void *);
 u16 Commentary_GetSwitchHitterChange(void *);
-extern s8 Player_GetClutchTrait(s32);
+extern s8 Player_GetClutchTrait(void *);
 u32 Commentary_GetHomeRunHittersCode(void *);
 u8 Commentary_CountHundredRunsIn(u8 *, u8 *);
 extern s32 CommentaryFacts_GetRunsBattedIn(void *, u16);
@@ -5560,11 +5559,10 @@ u8 fn_1_194E10(void *);
 s8 Player_GetFastballLifeTrait(void *);
 s8 Player_GetBreakingSpinTrait(void *);
 u8 fn_1_194ED0(void);
-extern u8 Player_GetPitchLevel(s32, u8);
 s32 fn_1_195770(void);
 u32 Commentary_GetPitcherHitBatters(void *);
 extern u16 Player_GetEarnedRunAverage(s32);
-extern u16 Player_GetBattingAverage(s32);
+extern u16 Player_GetBattingAverage(void *);
 extern u32 LifeStats_GetScoringRunnersStat(s32, s16);
 extern int Play_GetHomeRunKind(void);
 #pragma fp_contract off
@@ -5835,9 +5833,9 @@ f32 fn_1_1926D0(void *arg0, u32 selector) {
     case 0x1FB:
         return CommentaryFacts_GetDivisionPlace(Commentary_GetFacts(arg0), Commentary_GetFirstTeam());
     case 0x1FC:
-        return CommentaryFacts_GetGapToTeamAbove(Commentary_GetFacts(arg0), Commentary_GetFirstTeam());
+        return CommentaryFacts_GetGapToTeamAbove(Commentary_GetFacts(arg0), (u8 *)Commentary_GetFirstTeam());
     case 0x1FD:
-        return CommentaryFacts_GetLeadOverNextTeam(Commentary_GetFacts(arg0), Commentary_GetFirstTeam());
+        return CommentaryFacts_GetLeadOverNextTeam(Commentary_GetFacts(arg0), (u8 *)Commentary_GetFirstTeam());
     case 0x1E9:
         return fn_1_18CCF4(arg0);
     case 0x1DC:
@@ -5883,7 +5881,7 @@ f32 fn_1_1926D0(void *arg0, u32 selector) {
     case 0x292:
         return fn_1_18CA2C(arg0, 3);
     case 0x293:
-        return CommentaryFacts_GetProYears(Commentary_GetFacts(arg0), Commentary_GetBatter());
+        return CommentaryFacts_GetProYears(Commentary_GetFacts(arg0), (void *)Commentary_GetBatter());
     case 0x294:
         return Commentary_GetBatterLastRunCode(arg0);
     case 0x295:
@@ -5891,7 +5889,7 @@ f32 fn_1_1926D0(void *arg0, u32 selector) {
     case 0x296:
         return fn_1_19263C(fn_1_191B24());
     case 0x297:
-        return (u32)(Commentary_GetBatter() && Player_GetClutchTrait(Commentary_GetBatter()));
+        return (u32)(Commentary_GetBatter() && Player_GetClutchTrait((void *)Commentary_GetBatter()));
     case 0x2CE:
         return originCoord[0];
     case 0x298:
@@ -5929,7 +5927,7 @@ f32 fn_1_1926D0(void *arg0, u32 selector) {
     case 0x29E:
         return Ability_GetLetter(1, (u16)fn_1_194C58());
     case 0x29F:
-        return Ability_GetLetter(0, Player_GetPower(Commentary_GetPreviousBatter((s32)arg0, Commentary_GetBattingTeam(), (u8)fn_1_191B24())));
+        return Ability_GetLetter(0, Player_GetPower((void *)(Commentary_GetPreviousBatter((s32)arg0, Commentary_GetBattingTeam(), (u8)fn_1_191B24()))));
     case 0x2A0:
         return Commentary_GetMissingCycleHit(arg0);
     case 0x2BE:
@@ -6011,7 +6009,7 @@ f32 fn_1_1926D0(void *arg0, u32 selector) {
     case 0x2C8:
         return CommentaryFacts_CountRookieOfMonthAwards(Commentary_GetFacts(arg0), ((u16 (*)(void *))MatchMember_GetId)(Commentary_FindTeamPitcher(arg0, Commentary_GetFieldingTeam())));
     case 0x2C9:
-        return CommentaryFacts_GetProYears(Commentary_GetFacts(arg0), CommentaryFacts_GetPitcher(Commentary_GetFacts(arg0), Commentary_GetFieldingTeam()));
+        return CommentaryFacts_GetProYears(Commentary_GetFacts(arg0), (void *)(CommentaryFacts_GetPitcher(Commentary_GetFacts(arg0), Commentary_GetFieldingTeam())));
     case 0x2CA:
         return CommentaryFacts_GetPitcherWins(Commentary_GetFacts(arg0), Commentary_GetFieldingTeam());
     case 0x23E:
@@ -6043,7 +6041,7 @@ f32 fn_1_1926D0(void *arg0, u32 selector) {
     case 0x2B2:
         return Player_GetBreakingSpinTrait((void *)Commentary_GetPitcher());
     case 0x2B3:
-        return Player_GetPitchLevel(Commentary_GetPitcher(), fn_1_194ED0());
+        return Player_GetPitchLevel((void *)Commentary_GetPitcher(), fn_1_194ED0());
     case 0x2B4:
         return (s32)fn_1_18DEE0((u32)arg0);
     case 0x2B5:
@@ -6061,7 +6059,7 @@ f32 fn_1_1926D0(void *arg0, u32 selector) {
     case 0x2D1:
         return Player_GetEarnedRunAverage(Commentary_GetPitcher());
     case 0x2D2:
-        return Player_GetBattingAverage(Commentary_GetBatter());
+        return Player_GetBattingAverage((void *)Commentary_GetBatter());
     case 0x2D3:
         return fn_1_18E334(arg0);
     case 0x2D4:
@@ -6301,11 +6299,10 @@ u8 fn_1_194BB4(void) { return gAtBat[0x37584]; }
 
 u8 fn_1_194BC8(void) { return gAtBat[0x375CF]; }
 
-extern u8 Player_GetContact(s32);
 int fn_1_194BDC(void) {
     s32 ret = 0;
     if (Commentary_GetBatter() != 0) {
-        ret = Player_GetContact(Commentary_GetBatter());
+        ret = Player_GetContact((u8 *)Commentary_GetBatter());
     }
     return ret;
 }
@@ -6317,11 +6314,11 @@ int fn_1_194C20(void) {
     return 0;
 }
 
-extern u8 Player_GetRunSpeed(s32);
+extern u8 Player_GetRunSpeed(void *);
 int fn_1_194C58(void) {
     s32 ret = 0;
     if (Commentary_GetBatter() != 0) {
-        ret = Player_GetRunSpeed(Commentary_GetBatter());
+        ret = Player_GetRunSpeed((void *)Commentary_GetBatter());
     }
     return ret;
 }
@@ -6373,13 +6370,11 @@ u8 fn_1_194E10(void *arg0) {
     return var_r31;
 }
 
-extern s32 Traits_GetFastballLife(void *);
 /* Tells how much life the pitcher's fastball has. */
 s8 Player_GetFastballLifeTrait(void *arg0) {
     return Traits_GetFastballLife((u8 *)arg0 + 0x7C);
 }
 
-extern s32 Traits_GetBreakingSpin(void *);
 /* Tells how much spin the pitcher's breaking balls have. */
 s8 Player_GetBreakingSpinTrait(void *arg0) {
     return Traits_GetBreakingSpin((u8 *)arg0 + 0x7C);

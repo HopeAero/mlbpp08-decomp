@@ -20,6 +20,7 @@
 #include "game/success/success_mates.h"
 #include "game/arrange/fielder_select_menu.h"
 #include "game/ui/glyph_text.h"
+#include "game/season/schedule_maker.h"
 extern s32 SeasonAutoPractice_Choose(void *, s32, s32);
 extern void *SeasonPracticeManager_GetRecord(void *, u32);
 typedef struct { s32 id; s32 val; } Pair6BE8C0;
@@ -307,7 +308,7 @@ void *SeasonRegisterListIter_Next(void *);
 
 extern s32 Roster_CountPlayers();
 extern s32 SeasonPractice_IsInGroupAt(s32);
-extern s32 SeasonPractice_HasPlayerAt(s32);
+extern s32 SeasonPractice_HasPlayerAt(void *);
 extern s32 SeasonPractice_GetPlayerAt(s32);
 extern s32 SeasonPractice_GetGroupAt(s32);
 extern void Friendship_AddPoints(s32, s32, s32);
@@ -341,7 +342,7 @@ void Friendship_RaiseInGroups(void) {
     Season_GetUserTeam();
     Roster_CountPlayers();
     for (i = 0; i < 0x2c; i++) {
-        if (SeasonPractice_IsInGroupAt(i) != 0 && SeasonPractice_HasPlayerAt(i) != 0) {
+        if (SeasonPractice_IsInGroupAt(i) != 0 && SeasonPractice_HasPlayerAt((void *)i) != 0) {
             a = SeasonPractice_GetPlayerAt(i);
             b = SeasonPractice_GetGroupAt(i);
             for (j = 0; j < 0x2c; j++) {
@@ -1124,7 +1125,8 @@ void SeasonRegisterRoster_Clear(u8 *arg0) {
     *(int *)(arg0 + 0x31C) = 0;
 }
 
-void SeasonRegisterRoster_SetRoom(u8 *arg0, s32 arg1) {
+void SeasonRegisterRoster_SetRoom(u8 *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     s32 it;
     s32 end;
     *(s32 *)(arg0 + 0x31c) = arg1;
@@ -1140,8 +1142,7 @@ void SeasonRegisterRoster_SetRoom(u8 *arg0, s32 arg1) {
 extern void PackedPlayer_SetRookie(void *, s8);
 extern u16 Roster_RegisterPlayer(void *, void *, void *, s32);
 extern void PackedPlayer_SetId(void *, u16);
-extern s32 Contract_CalcSalaryByValue(u16, s32);
-extern void Contract_SetSalary(u16, u16);
+extern void Contract_SetSalary(void *, u16);
 extern void Roster_PutPlayerInTeam(void *, s32, u16, void *, s32);
 extern s32 Contract_CalcExpansionSalary(u16);
 #pragma cplusplus on
@@ -1188,7 +1189,7 @@ void SeasonRegisterRoster_SaveToFreeAgents(u8 *arg0) {
             fn_1_2B8110(rec, 0x14);
             id = Roster_RegisterPlayer(Roster_GetManager(), &slot, rec, 1);
             PackedPlayer_SetId((u16 *)rec, id);
-            Contract_SetSalary(id, Contract_CalcSalaryByValue(id, 0));
+            Contract_SetSalary((void *)id, Contract_CalcSalaryByValue((void *)id, 0));
             Roster_PutPlayerInTeam(Roster_GetManager(), 0x20, id, &slot, 1);
         }
         SeasonRegisterListIter_Next(&it);
@@ -1220,7 +1221,7 @@ extern "C" void SeasonRegisterRoster_SaveToTeam(u8 *arg0, s32 team) {
             fn_1_2B8110(rec, 0x14);
             id = Roster_RegisterPlayer(Roster_GetManager(), &slot, rec, 1);
             PackedPlayer_SetId((u16 *)rec, id);
-            Contract_SetSalary(id, Contract_CalcExpansionSalary(id));
+            Contract_SetSalary((void *)id, Contract_CalcExpansionSalary(id));
             Roster_PutPlayerInTeam(Roster_GetManager(), team, id, &slot, 1);
             Season_GetMode()->vf3C(team, id);
         }

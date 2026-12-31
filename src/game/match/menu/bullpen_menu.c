@@ -34,6 +34,7 @@
 #include "game/arrange/home_stadium_menu.h"
 #include "game/roster/player_card.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/pitcher_role_menu.h"
 
 #pragma cplusplus on
 class V24A0B4 { public:
@@ -446,7 +447,7 @@ void *BullpenListPane_Create(void *arg0);
 void *BullpenWarmupPane_Create(void *arg0);
 void *BullpenStatsPane_Create(void *arg0);
 void BullpenRowEntry_Init(void *arg0);
-void *Match_GetSide(void *);
+u8 *Match_GetSide(s32);
 /* Initializes the in-match bullpen warm-up menu object. */
 void *BullpenMenu_Create(void *arg0) {
     u8 *p;
@@ -480,7 +481,7 @@ void *BullpenMenu_Create(void *arg0) {
         self->unk4B04[i] = 0;
         self->unk4BA4[i] = 0;
     }
-    self->unk4BD0 = Match_GetSide(((struct VObj24657C *)self)->vfDC());
+    self->unk4BD0 = (void *)Match_GetSide((s32)(((struct VObj24657C *)self)->vfDC()));
     return self;
 }
 
@@ -1015,7 +1016,7 @@ class C2477C4x { public: virtual void a0(); virtual void a1(); virtual void a2()
 #undef W
 #define W(o) (*(s32 *)(self + (o)))
 #define PB (*(u8 **)(self + 0x4BD0))
-extern "C" { s32 Input_GetSidePort(void); s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(s32); s32 Input_IsDeletePressed(s32);  }
+extern "C" { s32 Input_GetSidePort(void); s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(void *); s32 Input_IsDeletePressed(s32);  }
 #pragma dont_inline off
 /* Handles controller input while browsing the bullpen reliever list to pick or remove a pitcher. */
 void BullpenMenu_UpdateRelieverList(void * self_) {
@@ -1110,7 +1111,7 @@ void BullpenMenu_UpdateRelieverList(void * self_) {
         BullpenMenu_FillStatsPanel(self);
         SELF->vEC();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-    } else if (Input_IsDataPressed(a)) {
+    } else if (Input_IsDataPressed((void *)a)) {
         if (BullpenMenu_GetSelectedPlayer(self)) SELF->v64();
     } else if (Input_IsDeletePressed(a)) {
         u8 *p = PB;
@@ -1231,7 +1232,7 @@ extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
         BullpenMenu_FillStatsPanel(self);
         SELF->vEC();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-    } else if (Input_IsDataPressed(a)) {
+    } else if (Input_IsDataPressed((void *)a)) {
         if (BullpenMenu_GetSelectedPlayer(self)) SELF->v64();
     } else if (Input_IsDeletePressed(a)) {
         if ((PB + ListCursor_GetIndex(self + 0x3318))[0x801] != 0xFF) {
@@ -1479,7 +1480,6 @@ extern "C" s32 Match_GetRowMark(...);
 extern "C" u32 Match_CountTeamRelievers(void *);
 extern "C" u32 Match_GetRelieverRow(void *, int);
 extern "C" void *Match_GetRowPlayer(void *, u8);
-extern "C" u32 Player_GetPitcherRole(s32);
 extern "C" void ListCursor_EnableAllEntries(void *);
 struct Row248890 { s32 a; s32 b; };
 struct Self248890 {
@@ -1508,7 +1508,7 @@ extern "C" void BullpenMenu_CollectRelievers(void * self_) {
         s32 h = Match_GetRelieverRow(self->p4bd0, i);
         if (!(((s32 (*)(s32, s32))Match_GetRowMark)((s32)(self->p4bd0), (s32)((u8)h)) & 1) && !(((s32 (*)(s32, s32))Match_GetRowMark)((s32)(self->p4bd0), (s32)((u8)h)) & 2)) {
             pl = Match_GetRowPlayer(self->p4bd0, (u8)h);
-            u8 pos = Player_GetPitcherRole(*(s32 *)((u8 *)pl + 0xc));
+            u8 pos = Player_GetPitcherRole((void *)(*(s32 *)((u8 *)pl + 0xc)));
             s32 k = count[pos]; list[pos][k] = pl; ids[pos][k] = self->p4bd0[(u8)h * 6 + 8]; count[pos]++;
         }
     }

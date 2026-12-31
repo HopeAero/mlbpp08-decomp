@@ -18,6 +18,7 @@
 #include "game/mii/mii_teams.h"
 #include "game/model/model_set.h"
 #include "game/system/quat.h"
+#include "game/screen.h"
 #pragma cplusplus on
 extern "C" void Vec_AddSelf(void *, void *);
 #pragma cplusplus reset
@@ -63,7 +64,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 extern void AmbientLight_Destroy(void *, int);
 extern void Camera_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Screen_AttachNode(void *, s32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { V3_11AA64 v; s32 pad; V3_11AA64 w; s32 pad2[7]; } Pair_11AA64;
@@ -862,7 +862,6 @@ void *CharacterView_Construct(void *arg0) {
     return p;
 }
 
-extern int Quat_Destroy(void *, int);
 /* Destroys the scene that shows a single character. */
 void *CharacterView_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -957,27 +956,27 @@ extern "C" void CharacterView_Build(void *arg0) {
     f32 g[4] __attribute__((aligned(16)));
     f32 *set;
     Actor14CB60 *state;
-    Screen_AttachNode(p + 0x40, *(s32 *)(p + 0x38));
-    Screen_AttachNode(p + 0x140, (s32)(p + 0x40));
+    Screen_AttachNode(p + 0x40, (void *)(*(s32 *)(p + 0x38)));
+    Screen_AttachNode(p + 0x140, (void *)((p + 0x40)));
     Camera_SetMode(p + 0x140, 1);
     Camera_SetEye(p + 0x140, setVec14CB60(a, 0.0f, 10.0f, 100.0f, 1.0f));
     Camera_SetTarget(p + 0x140, setVec14CB60(b, 0.0f, 10.0f, 0.0f, 1.0f));
     Camera_SetUp(p + 0x140, setVec14CB60(c, 0.0f, 1.0f, 0.0f, 1.0f));
     Camera_SetFov(p + 0x140, 0.38397247f);
-    Screen_AttachNode(p + 0x400, (s32)(p + 0x40));
+    Screen_AttachNode(p + 0x400, (void *)((p + 0x40)));
     set = (f32 *)((u8 *)FileData_GetAddress(0xBFF, 0x40000020) + 0xC70);
     Node_SetColor(p + 0x400, setVec14CB60(d, set[0], set[1], set[2], 1.0f));
-    Screen_AttachNode(p + 0x440, (s32)(p + 0x40));
+    Screen_AttachNode(p + 0x440, (void *)((p + 0x40)));
     Node_SetColor(p + 0x440, setVec14CB60(e, set[3], set[4], set[5], 1.0f));
     Vec4_Set(p + 0x480, set[6], set[7], set[8], 1.0f);
     Vec_NormalizeSelf(p + 0x480);
     Node_SetColor(p + 0x4A0, setVec14CB60(g, set[9], set[10], set[11], 1.0f));
     Vec4_Set(p + 0x4E0, set[12], set[13], set[14], 1.0f);
     Vec_NormalizeSelf(p + 0x4E0);
-    Screen_AttachNode(p + 0x500, (s32)(p + 0x40));
+    Screen_AttachNode(p + 0x500, (void *)((p + 0x40)));
     ((Actor14CB60 *)(p + 0x500))->vf10(0);
     ModelSet_Init(p + 0x5E0, p + 0x500, 0);
-    Screen_AttachNode(p + 0x4200, (s32)(p + 0x500));
+    Screen_AttachNode(p + 0x4200, (void *)((p + 0x500)));
     ((Actor14CB60 *)(p + 0x1F70))->vf58(p + 0x5E0);
     Model_SetLoadsOwnFiles(p + 0x1F70, 1);
     state = (Actor14CB60 *)RenderState_Create();

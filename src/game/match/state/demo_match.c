@@ -29,6 +29,12 @@
 #include "game/match/hud/edge_marks.h"
 #include "game/menu/ability_plate.h"
 #include "game/menu/name_keyboard.h"
+#include "engine/2d/picture.h"
+#include "engine/file/surf_builder.h"
+#include "engine/gfx/gfx.h"
+#include "game/life/life_match_teams.h"
+#include "game/match/state/exhibition_match_state.h"
+#include "game/ui/blinker.h"
 #pragma cplusplus on
 struct V716F34 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14(s32); };
 #pragma cplusplus reset
@@ -113,9 +119,7 @@ extern s32 Fade_StartTo(f32);
 extern s32 fn_1_8B374(void *);
 
 
-extern void *Picture_Create(void *);
-extern void Picture_Load(void *, s32, void *);
-extern void Fade_UncoverFrom(s32, s32, s32, s32);
+extern s32 Fade_UncoverFrom(s32, s32, s32, s32);
 extern s32 Input_IsFinishPressed(s32);
 extern void Fade_CoverWith(s32, s32, s32, s32);
 
@@ -187,7 +191,6 @@ struct Title_7150A0 {
     Text_7150A0 *message;       /* 0x1240 */
 };
 extern "C" {
-void *Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void Fade_SetColor(s32, s32, s32);
 s32 Fade_StartTo(f32);
@@ -336,7 +339,7 @@ void fn_1_71552C(void) { Scene_AreFilesLoaded(Scene_GetManager()); }
 
 void fn_1_715550(u8 *arg0) {
     extern void *Math_SetVec4(f32 *, f32, f32, f32);
-    extern void Fade_UncoverFrom(s32, s32, s32, s32);
+    extern s32 Fade_UncoverFrom(s32, s32, s32, s32);
     extern void Camera_SetFov(void *, f32);
     extern void TitleScreen_BuildParts(void *);
     extern void fn_1_717030(void *);
@@ -375,11 +378,9 @@ void *PadManager_GetMergedPad(void *, s32);
 void *PadManager_GetRemote(void *, s32);
 void ***PadManager_GetGcPad(void *, s32);
 s32 MergedPad_IsGcPadConnected(void *);
-s32 Remote_GetDeviceKind(void *);
 void *ModeLoader_Get(void);
 void fn_1_AC040(void);
 void fn_1_AC050(void);
-u32 Engine_GetFrameCount(void);
 void Fade_CoverWith(s32, s32, s32, s32);
 }
 #define PAD_715698 ((Pad_715698 *)PadManager_GetGcPad(Engine_GetPad(), 0))
@@ -505,7 +506,7 @@ extern "C" void fn_1_715698(Title_7150A0 *self) {
         break;
     case 7:
         fn_1_717030(self);
-        alpha = Math_SinFloat(3.1415927f * (Engine_GetFrameCount() % 60) / 60.0f);
+        alpha = Math_SinFloat(3.1415927f * ((u32)Engine_GetFrameCount() % 60) / 60.0f);
         for (i = 0; i < 4; i++) {
             Node_SetAlpha(&self->pads[i], alpha);
         }
@@ -562,20 +563,13 @@ void fn_1_715D44(u8 *arg0) {
 #pragma cplusplus on
 typedef struct Vec4_715DE0 { f32 x, y, z, w; } Vec4_715DE0 __attribute__((aligned(16)));
 extern "C" {
-void Picture_Load(void *, s32, void *);
 Node_7150A0 *PictureModel_New(void *, s32, s32, f32, f32, s32);
 void Node3D_SetX(void *, f32);
 void Node3D_SetY(void *, f32);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 void Quad_SetRect(void *, void *);
 void Quad_SetCornerColor(void *, s32, void *);
-Node_7150A0 *SurfBuilder_Create(s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void Picture_SetData(void *, void *);
 Text_7150A0 *Label_Add(void *, s32, s32);
-s16 *Layout_GetPlace(s32, s32);
 void fn_1_716D50(u8 *);
 }
 #define PLACE_715DE0(p, x, y) ((void (*)(void *, f32, f32))Pane_SetPosXY)(p, x, y)
@@ -588,9 +582,9 @@ extern "C" void TitleScreen_BuildParts(void *arg0) {
     Vec4_715DE0 noticeSize, noticeCorner0, noticeCorner1, noticeCorner2, noticeCorner3;
     Vec4_715DE0 helpSize, helpCorner0, helpCorner1, helpCorner2, helpCorner3;
     Screen_AttachNode(&self->back, self->camera);
-    Picture_Load(&self->back, 0x69C, (void *)0x40000330);
+    Picture_Load(&self->back, 0x69C, 0x40000330);
     Screen_AttachNode(&self->pressStart, self->camera);
-    Picture_Load(&self->pressStart, 0x69C, (void *)0x4000039C);
+    Picture_Load(&self->pressStart, 0x69C, 0x4000039C);
     self->pressStart.setVisible(0);
     Screen_AttachNode(&self->logo, self->camera);
     self->parts[0] = PictureModel_New(&self->logo, 0x69C, 0x40000408, 1.0f, 1.0f, 0);
@@ -619,7 +613,7 @@ extern "C" void TitleScreen_BuildParts(void *arg0) {
     self->noticeShade.setVisible(0);
     Screen_AttachNode(&self->noticeLayer, self->camera);
     self->noticeLayer.setVisible(0);
-    self->noticeText = SurfBuilder_Create(0x40);
+    self->noticeText = (Node_7150A0 *)SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(self->noticeText, 0x69C, 0x40078350);
     SurfBuilder_AddFromFile(self->noticeText, 0x69C, 0x40078398);
     Screen_AttachNode(&self->notice, &self->noticeLayer);
@@ -634,7 +628,7 @@ extern "C" void TitleScreen_BuildParts(void *arg0) {
     self->helpShade.setVisible(0);
     Screen_AttachNode(&self->helpLayer, self->camera);
     self->helpLayer.setVisible(0);
-    self->helpText = SurfBuilder_Create(0x40);
+    self->helpText = (Node_7150A0 *)SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->helpText, 0x69C, 0x40077C58);
     SurfBuilder_AddGroup(self->helpText, 0x69C, 0x40077DA8);
     SurfBuilder_AddGroup(self->helpText, 0x69C, 0x400781C4);
@@ -647,11 +641,11 @@ extern "C" void TitleScreen_BuildParts(void *arg0) {
         Pane_SetRoot(pad, 0);
         pad->setVisible(0);
     }
-    Picture_Load(&self->pads[0], 0x69C, (void *)0x40078200);
-    Picture_Load(&self->pads[1], 0x69C, (void *)0x40078248);
-    Picture_Load(&self->pads[2], 0x69C, (void *)0x40078290);
-    Picture_Load(&self->pads[3], 0x69C, (void *)0x400782D8);
-    self->padText = SurfBuilder_Create(0x40);
+    Picture_Load(&self->pads[0], 0x69C, 0x40078200);
+    Picture_Load(&self->pads[1], 0x69C, 0x40078248);
+    Picture_Load(&self->pads[2], 0x69C, 0x40078290);
+    Picture_Load(&self->pads[3], 0x69C, 0x400782D8);
+    self->padText = (Node_7150A0 *)SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->padText, 0x69C, 0x40077EF8);
     Screen_AttachNode(&self->padHelp, &self->helpLayer);
     Pane_SetRoot(&self->padHelp, 0);
@@ -702,13 +696,9 @@ struct Play_71649C {
     Side_71649C side[2];    /* 0x6D8 */
 };
 extern "C" {
-u8 *Text_GetLanguage(void);
-void Match_BuildMlbTeam(s32, s32);
-s32 Lineup_GetMinorPitcherCount(u8);
+void *Text_GetLanguage(void);
 s32 Lineup_GetActiveCount(u8);
-s32 Lineup_GetMinorFielderCount(u8);
-u8 *Lineup_GetPlayer(u8, s16);
-void fn_1_77A10(s32, s32);
+void fn_1_77A10(void *, u8);
 extern u8 *gGameState;
 }
 #define SETUP_71649C (*(Setup_71649C **)&gGameState)
@@ -736,7 +726,7 @@ extern "C" void DemoMatch_Setup(void *) {
     SETUP_71649C->b14 = 0;
     SETUP_71649C->b19 = 0;
     SETUP_71649C->b24 = 1;
-    *Text_GetLanguage() = 1;
+    *(u8 *)Text_GetLanguage() = 1;
     if (SETUP_71649C->mode == 0x80) {
         PLAY_71649C->side[0].team = Random_GetBelow(30) + 1;
         PLAY_71649C->side[1].team = Random_GetBelow(30) + 1;
@@ -756,14 +746,14 @@ extern "C" void DemoMatch_Setup(void *) {
         PLAY_71649C->side[1].unk894 = 0;
         SETUP_71649C->park = Team_GetHomeStadium(PLAY_71649C->side[1].shown);
         PLAY_71649C->park = SETUP_71649C->park;
-        Match_BuildMlbTeam(0, SETUP_71649C->teams[0]);
-        Match_BuildMlbTeam(1, SETUP_71649C->teams[1]);
+        Match_BuildMlbTeam(0, (void *)SETUP_71649C->teams[0]);
+        Match_BuildMlbTeam(1, (void *)SETUP_71649C->teams[1]);
         SETUP_71649C->unk18[0] = 1;
         SETUP_71649C->unk18[1] = 0;
         for (side = 0; side < 2; side++) {
-            u8 n = Lineup_GetActiveCount(side) + Lineup_GetMinorPitcherCount(side) + Lineup_GetMinorFielderCount(side);
+            u8 n = Lineup_GetActiveCount(side) + Lineup_GetMinorPitcherCount((u8)side) + Lineup_GetMinorFielderCount((u8)side);
             for (s32 i = 0; i < n; i++) {
-                fn_1_77A10(*(s32 *)(Lineup_GetPlayer(side, i) + 0xC), SETUP_71649C->unk18[side]);
+                fn_1_77A10((void *)(*(s32 *)((u8 *)Lineup_GetPlayer(side, i) + 0xC)), (s32)SETUP_71649C->unk18[side]);
             }
         }
         PLAY_71649C->demo = 1;
@@ -949,7 +939,6 @@ extern void *PadManager_GetMergedPad(void *, s32);
 extern s32 MergedPad_IsGcPadConnected(void *);
 extern void ***PadManager_GetGcPad(void *, s32);
 extern void *PadManager_GetRemote(void *, s32);
-extern s32 Remote_GetDeviceKind(void *);
 extern void Input_SetControllerType(s32, s32);
 #pragma cplusplus on
 extern "C" void fn_1_716F34(void *arg0) {
@@ -980,7 +969,6 @@ extern "C" void fn_1_716F34(void *arg0) {
 extern "C" void *PadManager_GetMergedPad(void *, s32);
 extern "C" s32 MergedPad_IsGcPadConnected(void *);
 extern "C" void *PadManager_GetRemote(void *, s32);
-extern "C" s32 Remote_GetDeviceKind(void *);
 extern "C" void fn_1_717030(void *arg0) {
     u8 *a = (u8 *)arg0;
     if (Remote_GetDeviceKind(PadManager_GetRemote(Engine_GetPad(), 0)) == 1) {

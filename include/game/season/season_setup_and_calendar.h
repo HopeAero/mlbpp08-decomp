@@ -141,6 +141,10 @@ void Team_IsInDivision(s32, s32, s32);
 void AllStar_AddPlayer(void *, void *);
 void AllStar_DropPlayer(s32, u16);
 s32 fn_1_62DA9C(void *);
+void Season_CollectDivisionTeams(void *, void *, s32);
+void AllStar_SetMvp(void *);
+void Season_SetTeamInfo(void *, void *, s32, s32, s32);
+void AllStar_StoreCandidate(void *, s32, void *, void *);
 
 #ifdef __cplusplus
 }

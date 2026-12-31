@@ -128,6 +128,23 @@ s32 TeamHistory_CountChampionshipRun(u8);
 s32 TeamHistory_GetLastPostseason(u8);
 s32 TeamHistory_CountPostseasonRun(u8);
 void CpuTrade_Free(void *);
+s32 TradeOffer_HasPlayer(s32);
+s32 TeamStats_GetWinsVsEast(void *);
+s32 TeamStats_GetLossesVsEast(void *);
+s32 TeamStats_GetWinsVsCentral(void *);
+s32 TeamStats_GetLossesVsCentral(void *);
+s32 TeamStats_GetWinsVsWest(void *);
+s32 TeamStats_GetLossesVsWest(void *);
+s32 TeamStats_GetWinsVsNational(void *);
+s32 TeamStats_GetLossesVsNational(void *);
+s32 TeamStats_GetWinsVsAmerican(void *);
+s32 TeamStats_GetLossesVsAmerican(void *);
+s32 TeamWeek_GetWins(void *);
+void *TeamHistory_GetMostHits(void *);
+void *TeamHistory_GetMostHomeRuns(void *);
+void *TeamHistory_GetMostRuns(void *);
+void *TeamHistory_GetMostRunsAllowed(void *);
+void *fn_1_632CD0(void *);
 
 #ifdef __cplusplus
 }

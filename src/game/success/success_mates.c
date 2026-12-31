@@ -78,7 +78,7 @@ void Player_SetPower(void *, u8);
 void Player_SetContact(void *, u8);
 void Player_SetRunSpeed(void *, u8);
 void Player_SetFielding(void *, u8);
-void Player_SetPitchLevel(void *, u8, u8);
+void Player_SetPitchLevel(void *, u32, u32);
 void SuccessMate_Grow(void * arg0_) {
     u8 * arg0 = (u8 *)arg0_;
     s32 i;
@@ -116,7 +116,7 @@ void SuccessMate_Grow(void * arg0_) {
         if (Player_GetMainPosition(self) == 1) {
             for (i = 0; i < 0xC; i++) {
                 if (Player_GetPitchLevel(self, i) != 0) {
-                    Player_SetPitchLevel(self, i, (u8)SuccessMate_GrowValue(Player_GetPitchLevel(self, i), 7));
+                    Player_SetPitchLevel(self, (u8)i, (u8)((u8)SuccessMate_GrowValue(Player_GetPitchLevel(self, i), 7)));
                 }
             }
         }
@@ -189,11 +189,10 @@ void Player_SetPitchingForm(void *, s32);
 void Player_SetBattingForm(void *, s32);
 void Player_SetAptitude(void *, u32, u32);
 void Player_SetSkinColor(void *, u32);
-u8 Player_GetAptitude(void *, u8);
+u8 Player_GetAptitude(void *, s32);
 void Player_SetErrorResistance(void *, s32);
 void Player_SetBatType(void *, u8);
-void Player_SetGloveColor(void *, u8);
-s32 NamePool_GetName(s32, s32, s32, void *, void *, void *);
+void Player_SetGloveColor(void *, u32);
 
 #pragma use_lmw_stmw on
 s32 SuccessMates_RollPlayer(void *self, s32 id, u32 num, s32 a, s32 b, s32 c) {
@@ -209,7 +208,7 @@ s32 SuccessMates_RollPlayer(void *self, s32 id, u32 num, s32 a, s32 b, s32 c) {
     ((s32 (*)())Player_SetId)(self, b);
     memset(buf28, 0, 0x14);
     memset(bufC, 0, 0x1C);
-    if (NamePool_GetName(*(s32 *)(*(u8 **)(gMatch + 0x1A0AC) + 0x9F4), 0, c, buf28, bufC, &x8) >= 0) {
+    if (NamePool_GetName((void *)(*(s32 *)(*(u8 **)(gMatch + 0x1A0AC) + 0x9F4)), 0, (s32)c, buf28, bufC, &x8) >= 0) {
         Player_SetSavedName(self, buf28);
         Player_SetLastName(self, bufC);
         Player_SetVoiceKey(self, x8);
@@ -268,7 +267,7 @@ s32 SuccessMates_RollPlayer(void *self, s32 id, u32 num, s32 a, s32 b, s32 c) {
     {
         s32 j;
         for (j = 1; j <= 9; j++) {
-            if (Player_GetMainPosition(self) >= 7 && j >= 7 && Player_GetAptitude(self, j) < 5) {
+            if (Player_GetMainPosition(self) >= 7 && j >= 7 && Player_GetAptitude(self, (u8)j) < 5) {
                 Player_SetAptitude(self, (u8)j, 5);
             }
         }
@@ -298,22 +297,22 @@ s32 SuccessMates_RollPlayer(void *self, s32 id, u32 num, s32 a, s32 b, s32 c) {
         break;
     }
     count = 0;
-    Player_SetPitchLevel(self, 2, ((s16 (*)(s16, s16, s32))Rand_RangeCapped)(lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][18], lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][19], 7));
+    Player_SetPitchLevel(self, 2, (u8)(((s16 (*)(s16, s16, s32))Rand_RangeCapped)(lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][18], lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][19], 7)));
     if (Player_GetPitchLevel(self, 2)) { Player_SetPitchType(self, 2, 3); count++; }
     if (count < id) {
-        Player_SetPitchLevel(self, 3, ((s16 (*)(s16, s16, s32))Rand_RangeCapped)(lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][20], lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][21], 7));
+        Player_SetPitchLevel(self, 3, (u8)(((s16 (*)(s16, s16, s32))Rand_RangeCapped)(lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][20], lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][21], 7)));
     }
     if (Player_GetPitchLevel(self, 3)) { Player_SetPitchType(self, 3, 6); count++; }
     if (count < id) {
-        Player_SetPitchLevel(self, 4, ((s16 (*)(s16, s16, s32))Rand_RangeCapped)(lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][22], lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][23], 7));
+        Player_SetPitchLevel(self, 4, (u8)(((s16 (*)(s16, s16, s32))Rand_RangeCapped)(lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][22], lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][23], 7)));
     }
     if (Player_GetPitchLevel(self, 4)) { Player_SetPitchType(self, 4, 0xe); count++; }
     if (count < id) {
-        Player_SetPitchLevel(self, 5, ((s16 (*)(s16, s16, s32))Rand_RangeCapped)(lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][24], lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][25], 7));
+        Player_SetPitchLevel(self, 5, (u8)(((s16 (*)(s16, s16, s32))Rand_RangeCapped)(lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][24], lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][25], 7)));
     }
     if (Player_GetPitchLevel(self, 5)) { Player_SetPitchType(self, 5, 0x14); count++; }
     if (count < id) {
-        Player_SetPitchLevel(self, 6, ((s16 (*)(s16, s16, s32))Rand_RangeCapped)(lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][26], lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][27], 7));
+        Player_SetPitchLevel(self, 6, (u8)(((s16 (*)(s16, s16, s32))Rand_RangeCapped)(lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][26], lbl_1_data_473E8[pos][Player_GetMainPosition(self) - 1][27], 7)));
     }
     if (Player_GetPitchLevel(self, 6)) { Player_SetPitchType(self, 6, 0x19); count++; }
     if (Player_GetMainPosition(self) == 1 && id > 1 && count == 0) {
@@ -336,7 +335,7 @@ s32 SuccessMates_RollPlayer(void *self, s32 id, u32 num, s32 a, s32 b, s32 c) {
         Player_SetCatcherTrait(self, 2);
     }
     Player_SetBatType(self, Rand_Range(6));
-    Player_SetGloveColor(self, Rand_Range(5));
+    Player_SetGloveColor(self, (u8)Rand_Range(5));
     switch (Player_GetMainPosition(self)) {
     case 1:
         if (Rand_Range(5) == 0) {

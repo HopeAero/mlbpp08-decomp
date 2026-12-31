@@ -4,6 +4,8 @@
 #include "engine/2d/pane.h"
 #include "game/roster/player_card.h"
 #include "game/edit/looks_editor.h"
+#include "engine/2d/picture.h"
+#include "engine/file/surf_builder.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -19,8 +21,6 @@ typedef struct Vec4f {
     f32 w;
 } Vec4f;
 
-s32 SurfBuilder_Build(s32 arg0, s32 arg1);
-void Picture_SetData(void* arg0, s32 arg1);
 
 extern void* lbl_1_data_16E8[];
 s8 Injury_GetLoweredBatterAbilities(void *);
@@ -221,7 +221,7 @@ void Math_CopyVec4_F118(f32* arg0, f32* arg1) {
     arg0[3] = d;
 }
 #pragma scheduling reset/* from text_0000F4C4 */
-extern int SurfBuilder_AddSurfAt(...);
+extern void SurfBuilder_AddSurfAt(void *, void *, s32, s32);
 #pragma cplusplus off
 #pragma dont_inline on
 
@@ -269,7 +269,7 @@ void BatterGradeRow_SetPlayer(u8 *self, void *arg1, void *arg2) {
             ((void (*)(void *, s32, s16, s16))SurfBuilder_AddSurfAt)(*(void **)(self + 0xe0), t, v[0], v[1]);
         }
     }
-    Picture_SetData(*(void **)(self + 0xdc), SurfBuilder_Build(*(s32 *)(self + 0xe0), 1));
+    Picture_SetData(*(void **)(self + 0xdc), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(self + 0xe0)), 1)));
     {
     s32 j;
     for (j = 0; j < 4; j++) {

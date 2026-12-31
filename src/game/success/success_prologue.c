@@ -19,6 +19,9 @@
 #include "game/match/game_root.h"
 #include "game/match/hud/wind_panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/2d/picture_group.h"
+#include "engine/file/surf_builder.h"
+#include "game/match/hud/pitching_practice_panel.h"
 
 extern int Input_IsCancelPressed(int);
 #pragma cplusplus on
@@ -39,12 +42,8 @@ extern void* gSuccessAssessmentPage[];
 extern void Fade_SetFrames(int);
 extern void *Pane_Create(void *);
 
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(int, int, int);
 extern void *Picture_AddFromImage(void *, void *, s16 *);
 
-extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
-extern s32 SurfBuilder_Build(s32, s32);
 
 #include "item_data.h"
 static u32 s5A210[4] = {
@@ -77,7 +76,6 @@ extern void Quad_SetCornerColor(void *, s32, void *);
 extern void Quad_SetRect(void *, void *);
 extern f32 *Color_SetAlpha(f32 *, f32);
 extern void Color_Copy(f32 *, f32 *);
-extern f32 *Math_SetFourFloats(f32 *, f32, f32, f32, f32);
 extern u8 lbl_1_bss_BA58[];
 extern s32 Fade_StartTo(f32);
 extern f32 Fade_GetOpacity(void);
@@ -684,7 +682,6 @@ void SuccessPrologue_Release(void *arg0) {
 #pragma cplusplus on
 extern "C" void *SuccessPrologue_CreateButton(void *arg0, void *arg1, void *arg2, void *arg3);
 extern "C" void SuccessPrologue_AddPicture(void *arg0, s32 arg1, s32 arg2, void *arg3);
-extern "C" void Layout_LoadPoint(f32 *, void *, void *);
 #pragma fp_contract off
 /* Builds the four pages of the opening scene, with the player's skin colour. */
 extern "C" void SuccessPrologue_Build(void *arg0) {
@@ -725,10 +722,10 @@ extern "C" void SuccessPrologue_Build(void *arg0) {
     for (i = 0; i < 4; i++) {
         p->x54[i] = (s32)SurfBuilder_Create(0x40);
     }
-    Layout_LoadPoint(a, (void *)s5A210[0], (void *)lbl_1_data_5A260[0]);
+    Layout_LoadPoint(a, (s32)s5A210[0], (s32)lbl_1_data_5A260[0]);
     SuccessPrologue_AddPicture(p, p->x54[0], 0x400000CC, (void *)0);
     SuccessPrologue_AddPicture(p, p->x54[0], 0x400D2088, (void *)0);
-    p->x64[0] = ((void *(*)(s32, s32, s32))Picture_AddFromImage)((s32)p->x40[0], SurfBuilder_Build(p->x54[0], 1), 0);
+    p->x64[0] = ((void *(*)(s32, s32, s32))Picture_AddFromImage)((s32)p->x40[0], (s32)SurfBuilder_Build((void *)p->x54[0], 1), 0);
     Pane_SetRoot(p->x64[0], 0);
     p->x88[0] = (void *)Picture_AddEmpty(p->x40[0]);
     Pane_SetRoot(p->x88[0], 0);
@@ -736,16 +733,16 @@ extern "C" void SuccessPrologue_Build(void *arg0) {
     p->x74 = (s32)SurfBuilder_Create(0x40);
     SuccessPrologue_AddPicture(p, p->x74, 0x400A0DA4, (void *)0);
     for (i = 0; i < 4; i++) {
-        SurfBuilder_AddGroupAt(p->x74, s5A210[0], lbl_1_data_5A220[i], a[0], a[1] + 24.0f * (f32)i);
+        SurfBuilder_AddGroupAt((void *)p->x74, s5A210[0], lbl_1_data_5A220[i], a[0], a[1] + 24.0f * (f32)i);
     }
-    p->x78 = ((void *(*)(s32, s32, s32))Picture_AddFromImage)((s32)p->x40[0], SurfBuilder_Build(p->x74, 1), 0);
+    p->x78 = ((void *(*)(s32, s32, s32))Picture_AddFromImage)((s32)p->x40[0], (s32)SurfBuilder_Build((void *)p->x74, 1), 0);
     Pane_SetRoot(p->x78, 0);
     SuccessPrologue_AddPicture(p, p->x54[1], 0x4002040C, (void *)0);
     SuccessPrologue_AddPicture(p, p->x54[1], 0x400E23A8, (void *)0);
     for (i = 0; i < 4; i++) {
-        SurfBuilder_AddGroupAt(p->x54[1], s5A210[0], lbl_1_data_5A230[i], a[0], a[1] + 24.0f * (f32)i);
+        SurfBuilder_AddGroupAt((void *)p->x54[1], s5A210[0], lbl_1_data_5A230[i], a[0], a[1] + 24.0f * (f32)i);
     }
-    p->x64[1] = ((void *(*)(s32, s32, s32))Picture_AddFromImage)((s32)p->x40[1], SurfBuilder_Build(p->x54[1], 1), 0);
+    p->x64[1] = ((void *(*)(s32, s32, s32))Picture_AddFromImage)((s32)p->x40[1], (s32)SurfBuilder_Build((void *)p->x54[1], 1), 0);
     Pane_SetRoot(p->x64[1], 0);
     p->x88[1] = (void *)Picture_AddEmpty(p->x40[1]);
     Pane_SetRoot(p->x88[1], 0);
@@ -753,16 +750,16 @@ extern "C" void SuccessPrologue_Build(void *arg0) {
     SuccessPrologue_AddPicture(p, p->x54[2], 0x4004074C, (void *)0);
     SuccessPrologue_AddPicture(p, p->x54[2], 0x400F26C8, (void *)0);
     for (i = 0; i < 5; i++) {
-        SurfBuilder_AddGroupAt(p->x54[2], s5A210[0], lbl_1_data_5A240[i], a[0], a[1] + 24.0f * (f32)i);
+        SurfBuilder_AddGroupAt((void *)p->x54[2], s5A210[0], lbl_1_data_5A240[i], a[0], a[1] + 24.0f * (f32)i);
     }
-    p->x64[2] = ((void *(*)(s32, s32, s32))Picture_AddFromImage)((s32)p->x40[2], SurfBuilder_Build(p->x54[2], 1), 0);
+    p->x64[2] = ((void *(*)(s32, s32, s32))Picture_AddFromImage)((s32)p->x40[2], (s32)SurfBuilder_Build((void *)p->x54[2], 1), 0);
     Pane_SetRoot(p->x64[2], 0);
     p->x88[2] = (void *)Picture_AddEmpty(p->x40[2]);
     Pane_SetRoot(p->x88[2], 0);
     Picture_Load(p->x88[2], s5A210[1], lbl_1_data_5A280[2][(u8)Player_GetSkinColor(lbl_1_bss_BA58) % 6]);
     SuccessPrologue_AddPicture(p, p->x54[3], 0x40060A8C, (void *)0);
     SuccessPrologue_AddPicture(p, p->x54[3], 0x401129E8, (void *)0);
-    p->x64[3] = ((void *(*)(s32, s32, s32))Picture_AddFromImage)((s32)p->x40[3], SurfBuilder_Build(p->x54[3], 1), 0);
+    p->x64[3] = ((void *(*)(s32, s32, s32))Picture_AddFromImage)((s32)p->x40[3], (s32)SurfBuilder_Build((void *)p->x54[3], 1), 0);
     Pane_SetRoot(p->x64[3], 0);
     p->x88[3] = (void *)Picture_AddEmpty(p->x40[3]);
     Pane_SetRoot(p->x88[3], 0);
@@ -772,13 +769,13 @@ extern "C" void SuccessPrologue_Build(void *arg0) {
     p->x84 = SuccessPrologue_CreateButton(p, p->x40[3], (void *)lbl_1_data_5A254[2], (void *)lbl_1_data_5A260[7]);
     Screen_AttachNode(p->xA0, (void *)p->x3C);
     Quad_SetRect(p->xA0, Math_SetRect(rect.v, 0.0f, 0.0f, 512.0f, 448.0f));
-    Color_Copy(b0.v, Math_SetFourFloats(a0.v, 0.0f, 0.0f, 0.0f, 1.0f));
+    Color_Copy(b0.v, (f32 *)Math_SetFourFloats(a0.v, 0.0f, 0.0f, 0.0f, 1.0f));
     Quad_SetCornerColor(p->xA0, 0, Color_SetAlpha(b0.v, 1.0f));
-    Color_Copy(b1.v, Math_SetFourFloats(a1.v, 0.0f, 0.0f, 0.0f, 1.0f));
+    Color_Copy(b1.v, (f32 *)Math_SetFourFloats(a1.v, 0.0f, 0.0f, 0.0f, 1.0f));
     Quad_SetCornerColor(p->xA0, 1, Color_SetAlpha(b1.v, 1.0f));
-    Color_Copy(b2.v, Math_SetFourFloats(a2.v, 0.0f, 0.0f, 0.0f, 1.0f));
+    Color_Copy(b2.v, (f32 *)Math_SetFourFloats(a2.v, 0.0f, 0.0f, 0.0f, 1.0f));
     Quad_SetCornerColor(p->xA0, 2, Color_SetAlpha(b2.v, 1.0f));
-    Color_Copy(b3.v, Math_SetFourFloats(a3.v, 0.0f, 0.0f, 0.0f, 1.0f));
+    Color_Copy(b3.v, (f32 *)Math_SetFourFloats(a3.v, 0.0f, 0.0f, 0.0f, 1.0f));
     Quad_SetCornerColor(p->xA0, 3, Color_SetAlpha(b3.v, 1.0f));
     Node_SetAlphaTree(p->x64[0], 0.0f);
     Node_SetAlphaTree(p->x88[0], 0.0f);
@@ -800,7 +797,6 @@ extern "C" void SuccessPrologue_Build(void *arg0) {
 extern s32 Layout_GetHeight(void);
 extern void Pane_SetPosXY(void *, f32, f32);
 extern void *Button_Create(void);
-extern void Layout_LoadPoint(f32 *, void *, void *);
 /* Gives half the height of the screen. */
 s32 Screen_GetHalfHeight(void) {
     return (s32)(0.5f * (f32)Layout_GetHeight());
@@ -813,7 +809,7 @@ void *SuccessPrologue_CreateButton(void *arg0, void *arg1, void *arg2, void *arg
     Button_SetPicture(r, *(void **)lbl_1_data_5A210, arg2);
     if (arg3 != 0) {
         Math_ClearVec4(v);
-        Layout_LoadPoint(v, *(void **)lbl_1_data_5A210, arg3);
+        Layout_LoadPoint(v, (s32)(*(void **)lbl_1_data_5A210), (s32)arg3);
         Pane_SetPosXY(r, v[0], v[1]);
     }
     return r;
@@ -824,10 +820,10 @@ void SuccessPrologue_AddPicture(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     f32 v[2] __attribute__((aligned(16)));
     if (arg3 != 0) {
         Math_ClearVec4(v);
-        Layout_LoadPoint(v, *(void **)lbl_1_data_5A210, arg3);
-        SurfBuilder_AddGroupAt(arg1, *(s32 *)lbl_1_data_5A210, arg2, (s16)v[0], (s16)v[1]);
+        Layout_LoadPoint(v, (s32)(*(void **)lbl_1_data_5A210), (s32)arg3);
+        SurfBuilder_AddGroupAt((void *)arg1, *(s32 *)lbl_1_data_5A210, arg2, (s16)v[0], (s16)v[1]);
     } else {
-        SurfBuilder_AddGroup(arg1, *(s32 *)lbl_1_data_5A210, arg2);
+        SurfBuilder_AddGroup((void *)arg1, *(s32 *)lbl_1_data_5A210, arg2);
     }
 }
 

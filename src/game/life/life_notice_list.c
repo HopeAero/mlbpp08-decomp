@@ -6,6 +6,7 @@
 #include "game/life/life_talk_screen.h"
 #include "game/life/life_talk_stage.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/life/life_day_plan.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -28,13 +29,11 @@ extern void *lbl_1_data_13DD68[3];
 extern s32 Schedule_CountGamesByTime(s32, s32);
 extern void DayAdvance_StartRecordsOnly(void *);
 typedef struct L4BDAC8_Tri { int x, y, z; } L4BDAC8_Tri;
-extern void LifeSeason_SetSkipping(void *);
 extern s32 DayAdvance_StepFinish(u8 *);
 extern void DayAdvance_Start(void);
 extern void MessageQueue_Clear(void);
 extern void fn_1_4A3A50(int);
 extern void DayAdvance_MoveDate(void);
-extern void LifeSeason_SetDayPart(int);
 extern void *lbl_1_data_13DD74[7];
 extern void *lbl_1_data_13DD38[3];
 extern void *lbl_1_data_13DD44[3];
@@ -117,25 +116,22 @@ void LifeDayAdvance_Start(void *arg0, void *arg1, void *arg2) {
     }
 }
 
-void* LifeSeason_IsSkipping(void);
 extern void fn_1_60456C(void);
 /* Ends the day, and when days are being skipped applies what he learned. */
 void LifeDayAdvance_EndDay(void) {
     void *p;
     fn_1_60456C();
-    p = LifeSeason_IsSkipping();
+    p = (void *)LifeSeason_IsSkipping();
     if (p != 0) {
         LifeGrowth_ApplyDayExp(p);
     }
 }
 
-extern void LifeSeason_SetSkipping(void *);
 extern s32 DayAdvance_StepFinish(u8 *);
 extern void DayAdvance_Start(void);
 extern void MessageQueue_Clear(void);
 extern void fn_1_4A3A50(int);
 extern void DayAdvance_MoveDate(void);
-extern void LifeSeason_SetDayPart(int);
 extern void *lbl_1_data_13DD74[7];
 /* Ends the change of day. */
 void LifeDayAdvance_Finish(void *arg0) {

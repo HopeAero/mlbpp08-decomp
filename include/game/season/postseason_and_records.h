@@ -117,6 +117,8 @@ void Postseason_IsWildCard(void *, s32);
 void Postseason_StartFirstRound(void *);
 void Postseason_StartChampionships(void *);
 void Postseason_StartWorldSeries(void *);
+void BracketScreen_AddSimulatorMarks(void *, void *);
+s32 PostseasonCheck_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

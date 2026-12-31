@@ -7,12 +7,14 @@
 #include "engine/2d/quad.h"
 #include "engine/file/disc_queue.h"
 #include "engine/math/math.h"
+#include "engine/gfx/camera.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
 
 extern void Scene_Init(void *, void *);
 extern void *Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Task_Start(void *, s32, s32);
 struct Screen_80062D24; extern void OpeningScreen_InitSprites(struct Screen_80062D24 *);
 extern void *lbl_8020FDB8[];
 extern s32 gOpeningScreenTimer;
@@ -65,7 +67,7 @@ void *OpeningScreen_Create(s32 arg0) {
     if (p == 0) {
         return 0;
     }
-    Task_Start(p, arg0, -1);
+    Task_Start(p, (void *)arg0, -1);
     OpeningScreen_InitSprites((struct Screen_80062D24 *)p);
     return p;
 }
@@ -74,7 +76,6 @@ void *OpeningScreen_Create(s32 arg0) {
 #pragma cplusplus on
 struct Sprite62A28 { virtual void vf08(); virtual void vf0C(); virtual void vf10(bool); u8 pad4[0x20]; u8 b0 : 1; u8 shown : 1; u8 rest : 6; };
 struct Pad62A28 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14(s32); };
-extern "C" s32 Engine_GetPad(void);
 extern "C" Pad62A28 *PadManager_GetMergedPad(s32, s32);
 /* Fades in, waits for a button (after 1 s) or 20 s while two sprite groups switch on/off every 5 s (three times), fades out; state 3 = done. */
 extern "C" void OpeningScreen_Update(void *arg0) {
@@ -100,7 +101,7 @@ extern "C" void OpeningScreen_Update(void *arg0) {
             ((Sprite62A28 *)(self + 0xAD0))->vf10(((Sprite62A28 *)(self + 0xAD0))->shown ^ 1);
         }
         if (gOpeningScreenTimer > 60) {
-            if (PadManager_GetMergedPad(Engine_GetPad(), 0)->vf14(4) || PadManager_GetMergedPad(Engine_GetPad(), 0)->vf14(5) || PadManager_GetMergedPad(Engine_GetPad(), 0)->vf14(6) || PadManager_GetMergedPad(Engine_GetPad(), 0)->vf14(7)) {
+            if (PadManager_GetMergedPad((s32)Engine_GetPad(), 0)->vf14(4) || PadManager_GetMergedPad((s32)Engine_GetPad(), 0)->vf14(5) || PadManager_GetMergedPad((s32)Engine_GetPad(), 0)->vf14(6) || PadManager_GetMergedPad((s32)Engine_GetPad(), 0)->vf14(7)) {
                 gOpeningScreenTimer = 0;
                 *(s32 *)(self + 0x400) = 2;
             }
@@ -157,10 +158,6 @@ struct Group_80062D24 {
 };
 extern "C" u8 SCGetLanguage(void);
 extern "C" u8 SCGetAspectRatio(void); /* SCGetAspectRatio */
-extern "C" void *Engine_GetRootNode(void);
-extern "C" void Camera_SetClearsColor(void *, s32);
-extern "C" void Color_SetFromInts(void *, s32, s32, s32, s32);
-extern "C" void Camera_SetClearColor(void *, void *);
 extern "C" void Picture_SetData(void *, void *);
 extern "C" void Picture_SetLinearFilter(void *, s32);
 extern "C" void Quad_SetRect(void *, void *);
@@ -206,8 +203,8 @@ extern "C" void OpeningScreen_InitSprites(struct Screen_80062D24 *self) {
     Node_Attach(self->camera, self->base);
     Camera_SetClearsColor(self->camera, 1);
     color.x = color.y = color.z = color.w = 1.0f;
-    Color_SetFromInts(&color, 255, 255, 255, 128);
-    Camera_SetClearColor(self->camera, &color);
+    Color_SetFromInts((f32 *)&color, 255, 255, 255, 128);
+    Camera_SetClearColor(self->camera, (f32 *)&color);
     Node_Attach(self->root, self->camera);
     for (i = 0; i < 3; i++) {
         Node_Attach(self->logos[i].body, self->root);

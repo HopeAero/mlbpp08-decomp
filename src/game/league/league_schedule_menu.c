@@ -22,6 +22,8 @@
 #include "game/ui/number_text.h"
 #include "game/league/league_match_card.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/file/file_data.h"
+#include "game/success/success_game_over.h"
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
@@ -145,8 +147,7 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 extern s32 Input_GetControllerType(s32);
 extern void Picture_SetPalettes(void *, void *);
-extern void Slide_SetForgetsAtEnd(void *, s32);
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 
 extern f32 lbl_1_rodata_28DD8[];
 extern const f32 lbl_1_rodata_28DDC[];
@@ -730,7 +731,7 @@ extern void Window_AddPicture(void *, s32, u32, s32, u32);
 #pragma dont_inline reset
 
 extern void *lbl_1_data_12C398[];
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -752,7 +753,7 @@ extern void NumberText_SetValue(s32, s32, s32, s32);
 #pragma fp_contract reset
 
 #pragma cplusplus on
-extern "C" { void *fn_1_CD830(void *, s32);  void Slide_SetForgetsAtEnd(void *, s32); }
+extern "C" { void *fn_1_CD830(void *, s32);   }
 
 #pragma cplusplus reset
 
@@ -864,7 +865,7 @@ extern void Screen_SetState(void *, s32);
 #pragma cplusplus reset
 
 #pragma opt_strength_reduction_strict on
-void NumberText_SetValue(s32, s32, s32, s32);
+void NumberText_SetValue(void *, s32, s32, s32);
 typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 
 #pragma cplusplus on
@@ -886,7 +887,6 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 
 #pragma cplusplus on
 
-extern "C" s32 FileData_LoadPalette(s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
@@ -1069,7 +1069,7 @@ typedef V3A7844 W3A7844 __attribute__((aligned(16)));
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void *NumberText_CreateWithStyle(void *, void *, s32);
-extern "C" void NumberText_SetValue(s32, s32, s32, s32);
+extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 struct V3A7994 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma dont_inline on
@@ -1172,7 +1172,7 @@ void LeagueScheduleRow_SetToday(u8 *arg0, s32 arg1) {
 }
 
 void LeagueScheduleRow_SetDay(u8 *arg0, s32 arg1) {
-    NumberText_SetValue(*(s32 *)(arg0 + 0xEC), arg1, 1, 0);
+    NumberText_SetValue((void *)(*(s32 *)(arg0 + 0xEC)), arg1, 1, 0);
 }
 
 #pragma cplusplus on
@@ -1242,10 +1242,10 @@ void LeagueScheduleRow_BuildMatches(u8 *arg0) {
 void LeagueScheduleRow_LoadPalettes(u8 *arg0) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        ((s32 *)arg0)[i + 0x43] = FileData_LoadPalette(0x1F, lbl_1_data_12C380[i]);
+        ((s32 *)arg0)[i + 0x43] = (s32)FileData_LoadPalette(0x1F, lbl_1_data_12C380[i]);
         *(s32 **)(arg0 + i * 8 + 0x100) = (s32 *)(arg0 + 0x10C) + i;
         *(s32 *)(arg0 + i * 8 + 0xFC) = 1;
-        ((s32 *)arg0)[i + 0x49] = FileData_LoadPalette(0x945, signs_3A81[i]);
+        ((s32 *)arg0)[i + 0x49] = (s32)FileData_LoadPalette(0x945, signs_3A81[i]);
         *(s32 **)(arg0 + i * 8 + 0x118) = (s32 *)(arg0 + 0x124) + i;
         *(s32 *)(arg0 + i * 8 + 0x114) = 1;
     }

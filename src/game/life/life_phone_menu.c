@@ -19,6 +19,7 @@
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/edit/looks_editor.h"
 #pragma cplusplus on
 class VObj454994 {
 public:
@@ -39,9 +40,7 @@ typedef struct Unk8003E330 {
 extern const s32 gLifePhoneFiles[];
 extern void* gLifeCalledContact[];
 extern u8 lbl_1_data_138BE8[240];
-extern void Screen_SetState(void *, s32);
 extern void fn_1_E4D1C(void);
-extern void fn_1_17308(void *);
 extern void LifeContactPanel_ShowCursor(void *, s32);
 extern void SeasonScreen_Refresh(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -241,7 +240,6 @@ void LifePhoneMenu_Update(void *p) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" VObj454778 *LifeContactPanel_New(void *, void *, s32);
 extern "C" void LifePhoneMenu_Build(void *arg0) {
     u8 *self = (u8 *)arg0;
@@ -249,7 +247,7 @@ extern "C" void LifePhoneMenu_Build(void *arg0) {
     f32 b[2] __attribute__((aligned(16)));
     VObj454778 *obj;
     Math_ClearVec4(a);
-    Screen_AttachNode(self + 0x2BA0, Screen_GetLayer(self, 0xB));
+    Screen_AttachNode(self + 0x2BA0, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self + 0x2BA0, 0);
     obj = LifeContactPanel_New(self, self + 0x2BA0, 1);
     *(VObj454778 **)(self + 0x2E60) = obj;
@@ -257,7 +255,7 @@ extern "C" void LifePhoneMenu_Build(void *arg0) {
     SeasonLayout_GetPicturePosition(b, 0xF9E, 0x4000009C);
     Math_CopyVec4_F118(a, b);
     (*(VObj454778 **)(self + 0x2E60))->vf28(a[0], a[1]);
-    Screen_AttachNode(self + 0x2C80, Screen_GetLayer(self, 0xC));
+    Screen_AttachNode(self + 0x2C80, (void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self + 0x2C80, 0);
     Pane_SetPosXY(self + 0x2C80, a[0], a[1]);
     Screen_AttachNode(self + 0x2D60, self + 0x2C80);
@@ -373,17 +371,6 @@ extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 const s32 gLifePhoneFiles[4] = { 3998, 4248, 4053, 0 };
 void *lbl_1_data_138A98[60] = {
     0, 0, (void *)LifePhoneMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

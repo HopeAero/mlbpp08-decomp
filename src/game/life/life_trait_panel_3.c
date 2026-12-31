@@ -13,6 +13,9 @@
 #include "game/ui/stretch_frame.h"
 #include "game/system/file_set.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/roster/player_code.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/panel.h"
 
 #pragma cplusplus on
 class VDel4FB554 { public: virtual void vf08(s32); };
@@ -37,9 +40,7 @@ class VCls4DDBF0 { public:
 };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *ListCursor_Destroy(void *, s32);
 
-extern void *Screen_CreatePanel(s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -111,15 +112,12 @@ extern s32 lbl_1_data_14112C[];
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void *Slide_Destroy(void *, s32);
 extern void *LifeInputPanel_Destroy(void *, s32);
 
 #pragma cplusplus on
 
 extern "C" void *LifeInputPanel_Create(void *);
 extern "C" void *PanelPictureList_Create(void *);
-extern "C" void *Slide_Create(void *);
-extern "C" void *ListCursor_Create(void *);
 extern void *lbl_1_data_1412D8[];
 /* Gives the panel that asks one more trait of the new player its starting values. */
 void *LifeTraitPanel_Create(void *arg0) {
@@ -263,8 +261,6 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-s32 ListCursor_GetIndex(void *);
-s32 ListCursor_GetLastVisibleRow(void *);
 s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 s32 ListCursor_MoveLeft(void *);
@@ -339,7 +335,6 @@ void LifeTraitPanel_Close(void *arg0) {
 
 /* Gives the new player the extra trait under the cursor. */
 void LifeTraitPanel_KeepChoice(u8 *arg0) {
-    extern s32 ListCursor_GetIndex(void *);
     LifeInputPanel_KeepChoice(arg0);
     Life_SetLastTrait(0, LifeTraitPanel_GetTrait(arg0, ListCursor_GetIndex(arg0 + 0x7ac)));
 }
@@ -371,12 +366,7 @@ V4DDFC8 SeasonLayout_GetPicturePosition(s32, s32);
 V4DDFC8 *Math_SetRect(V4DDFC8 *, f32, f32, f32, f32);
 void Pane_SetRect(void *, void *);
 V4DDFC8 Vec_Subtract(const V4DDFC8 *, const V4DDFC8 *);
-void *Picture_AddEmpty(void *);
 void PanelPictureList_Append(void *, void **);
-void ListCursor_SetOrientation(void *, s32);
-void ListCursor_SetCount(void *, s32);
-void ListCursor_SetColumns(void *, s32);
-void ListCursor_SetVisibleRows(void *, s32);
 void ListCursor_SetScrollByLine(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 }
@@ -389,7 +379,7 @@ static inline u8 *Panel4DDFC8(u8 *self, u8 i) { return self + 0x520 + i * 0x100;
 extern "C" void LifeTraitPanel_Build(u8 *self) {
     LifeInputPanel_Build(self);
     self[0x818] = 0x11;
-    *(void **)(self + 0x134) = Screen_CreatePanel((s32)LifeInputPanel_GetGroup(self), 1);
+    *(void **)(self + 0x134) = Screen_CreatePanel((void *)LifeInputPanel_GetGroup(self), 1);
     Pane_SetRoot(*(void **)(self + 0x134), 0);
     const V4DDFC8 &p0 = SeasonLayout_GetPicturePosition(0xFA3, 0x40177468);
     const V4DDFC8 &p1 = SeasonLayout_GetPicturePosition(0xFA3, 0x4017746C);
@@ -457,8 +447,6 @@ extern "C" void LifeTraitPanel_Build(u8 *self) {
 
 #pragma opt_common_subs reset
 
-extern s32 ListCursor_GetVisibleRow(void *);
-extern s32 ListCursor_GetColumn(void *);
 extern u8 *Life_GetNewPlayer(void);
 extern u8 PackedPlayer_GetMainPosition(void *);
 #pragma cplusplus on
@@ -474,7 +462,6 @@ void LifeTraitPanel_PlaceCursor(u8 *arg0) {
     Pane_SetPosXY(*(void **)(arg0 + 0x7A8), (f32)(*(u16 *)(arg0 + 0x81A) + *(u16 *)(arg0 + 0x81E) * ListCursor_GetColumn(arg0 + 0x7AC)), a);
 }
 #pragma cplusplus on
-extern "C" s32 ListCursor_GetRow(void *);
 extern "C" void Math_SetPoint(void *, f32, f32);
 struct ScrollPos4DE6C8 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4DE6C8 { f32 v[4]; EmptyPos4DE6C8() {} } __attribute__((aligned(16)));
@@ -486,8 +473,6 @@ struct ScrollMove4DE6C8 {
 #pragma dont_inline off
 extern "C" u8 Life_GetLastTrait(s32 arg0);
 extern "C" u8 LifeTraitPanel_FindOption(void *arg0, s32 v);
-extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" s32 ListCursor_GetCount(void *arg0);
 
 /* Puts the cursor and the list at the extra trait the player has. */
 void LifeTraitPanel_StartAtChoice(void * self_) {

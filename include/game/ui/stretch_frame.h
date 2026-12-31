@@ -26,6 +26,7 @@ void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void StretchFrame_SetPosVector(void *, void *);
 void CursorFrame_AddWidth(void *, f32);
 void CursorFrame_AddHeight(void *, f32);
+s32 CursorFrame_IsBlinking(u8 *);
 
 #ifdef __cplusplus
 }

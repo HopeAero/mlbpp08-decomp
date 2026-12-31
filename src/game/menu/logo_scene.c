@@ -164,7 +164,6 @@ void LogoScene_LoadFiles(void *arg0) {
 
 void LogoScene_AreFilesReady(void) { Scene_AreFilesLoaded(Scene_GetManager()); }
 
-extern void Color_SetFromInts(f32 *, s32, s32, s32, s32);
 void LogoScene_BuildPicture(u8 *arg0);
 extern void *ModelFiles_Get(void);
 extern void ModelFiles_RequestBasics(void);
@@ -258,8 +257,7 @@ void LogoScene_GoToMovie(void) {
 }
 
 extern void *Picture_Create(void);
-extern void Picture_Load(void *, s32, void *);
-extern void Fade_UncoverFrom(s32, s32, s32, s32);
+extern void Picture_Load(void *, s32, s32);
 extern s32 Input_IsFinishPressed(s32);
 extern void Fade_CoverWith(s32, s32, s32, s32);
 extern void *lbl_1_data_1679D0[];
@@ -273,7 +271,7 @@ void LogoScene_BuildPicture(u8 *arg0) {
 }
 
 s32 LogoScene_ShowLogo(u8 *arg0, s32 arg1) {
-    Picture_Load(*(void **)(arg0 + 0x50), 0x2f, lbl_1_data_1679D0[arg1]);
+    Picture_Load(*(void **)(arg0 + 0x50), 0x2f, (s32)lbl_1_data_1679D0[arg1]);
     Fade_UncoverFrom(0x40, 0, 0, 0);
     return 1;
 }

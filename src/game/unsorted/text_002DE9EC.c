@@ -2,10 +2,10 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 #include "game/roster/player_card.h"
+#include "game/match/match_task.h"
 
 extern u32 lbl_1_bss_F97C[];
 extern u32 lbl_1_bss_F970[];
-extern void __register_global_object(void *, void *, void *);
 void fn_1_2DE9EC(void) {
     Player_Create(((u8 *)lbl_1_bss_F97C));
     __register_global_object(((u8 *)lbl_1_bss_F97C), Player_Destroy, ((u8 *)lbl_1_bss_F970));

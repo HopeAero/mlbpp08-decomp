@@ -33,6 +33,10 @@
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/batter_grade_row.h"
+#include "engine/file/file_data.h"
+#include "engine/system/engine.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/pitch_list.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
@@ -63,7 +67,6 @@ extern void ListCursor_SetCount(void *, s32);
 extern s32 ListCursor_GetCount(void *);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
 #pragma cplusplus on
-extern "C" void Screen_SetState(void *, s32);
 class VObj2A50DC {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -80,7 +83,6 @@ public:
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
-extern "C" void fn_1_10C98(void *, s32);
 #pragma cplusplus reset
 extern void ListCursor_SetIndex(void *, s32);
 extern void PlayerSheet_ShowPlayer(void *, void *);
@@ -120,7 +122,6 @@ static inline void ClearWork_29509C(void) {
 }
 #pragma pop
 extern u8 *gGameState;
-extern s32 Engine_GetPad(void);
 #pragma cplusplus on
 struct VObjF {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -142,13 +143,12 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern void *Engine_GetSound(void);
 extern s32 ListCursor_GetIndex(void *);
 extern void PracticePitcherMenu_RefreshPitchIcons(void *, s32);
 extern s32 ListCursor_GetCount(void *);
 extern s32 ListCursor_GetVisibleRows(void *);
-extern void PlayerCard_SetPlayer(void *, s32);
-extern void Screen_AddHelpButtonPicture(void *, s32, s32);
+extern void PlayerCard_SetPlayer(void *, void *);
+extern void Screen_AddHelpButtonPicture(void *, s32, void *);
 extern void Screen_AddHelpButton(void *, s32, s32);
 
 
@@ -178,7 +178,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
 }
-void *Engine_GetSound(void);
 
 #pragma use_lmw_stmw on
 
@@ -268,7 +267,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void *Engine_GetSound(void);
 
 #pragma cplusplus reset
 
@@ -550,8 +548,6 @@ extern void fn_1_8216C(void *, s32);
 extern void ListCursor_SetColumns(void *, s32);
 extern void ListCursor_SetVisibleColumns(void *, s32);
 extern void ListCursor_SetVisibleRows(void *, s32);
-extern void PitchSlot_SetType(void *, s32);
-extern void PitchSlot_SetLevel(void *, s32);
 extern void *lbl_1_data_6E874[];
 /* Files this screen loads (0 ends the list). */
 const u32 lbl_1_rodata_23758[15] = { 0x1f, 0x647, 0x495, 0x687, 0xbdd, 0x134, 0x689, 0x29f, 0x7bf, 0x687, 0xbdd, 0x219, 0x1084, 0xd96, 0x0 };
@@ -662,21 +658,21 @@ extern "C" void *PracticePitcherMenu_Create(void *arg0) {
     ListCursor_SetVisibleColumns(self->menus[2], 3);
     ListCursor_SetVisibleRows(self->menus[2], 5);
     ListCursor_SetIndex(self->menus[2], 0);
-    PitchSlot_SetType(&self->marks[0], 1);
-    PitchSlot_SetLevel(&self->marks[0], 3);
-    PitchSlot_SetType(&self->marks[1], 3);
-    PitchSlot_SetLevel(&self->marks[1], 3);
-    PitchSlot_SetType(&self->marks[2], 6);
-    PitchSlot_SetLevel(&self->marks[2], 3);
-    PitchSlot_SetType(&self->marks[3], 12);
-    PitchSlot_SetLevel(&self->marks[3], 3);
-    PitchSlot_SetType(&self->marks[4], 20);
-    PitchSlot_SetLevel(&self->marks[4], 3);
-    PitchSlot_SetType(&self->marks[5], 23);
-    PitchSlot_SetLevel(&self->marks[5], 3);
+    PitchSlot_SetType((u8 *)&self->marks[0], 1);
+    PitchSlot_SetLevel((u8 *)&self->marks[0], 3);
+    PitchSlot_SetType((u8 *)&self->marks[1], 3);
+    PitchSlot_SetLevel((u8 *)&self->marks[1], 3);
+    PitchSlot_SetType((u8 *)&self->marks[2], 6);
+    PitchSlot_SetLevel((u8 *)&self->marks[2], 3);
+    PitchSlot_SetType((u8 *)&self->marks[3], 12);
+    PitchSlot_SetLevel((u8 *)&self->marks[3], 3);
+    PitchSlot_SetType((u8 *)&self->marks[4], 20);
+    PitchSlot_SetLevel((u8 *)&self->marks[4], 3);
+    PitchSlot_SetType((u8 *)&self->marks[5], 23);
+    PitchSlot_SetLevel((u8 *)&self->marks[5], 3);
     for (i = 6; i < 12; i++) {
-        PitchSlot_SetType(&self->marks[i], 0);
-        PitchSlot_SetLevel(&self->marks[i], 0);
+        PitchSlot_SetType((u8 *)&self->marks[i], 0);
+        PitchSlot_SetLevel((u8 *)&self->marks[i], 0);
     }
     if ((*(bool *)&self->f62F8 = Match_GetPracticeSettings()[0xA] == 0)) {
         self->step = 1;
@@ -868,7 +864,6 @@ struct V2989 {
     virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC();
     virtual void vfC0(s32, s32);
 };
-extern "C" void ControllerPrompt_Show(void *, s32, s32, s32, s32);
 extern "C" s32 MergedPad_IsGcPadConnected(void *);
 extern "C" s32 MergedPad_GetDeviceKind(void *);
 extern "C" V2989 *PadManager_GetGcPad(s32, s32);
@@ -900,10 +895,10 @@ extern "C" void PracticePitcherMenu_UpdateControllerJoin(Screen2980 *self) {
     case 2:
         if (Input_IsAcceptPressed(1) != 0) {
             Sound_Post(0x1001);
-            if (MergedPad_IsGcPadConnected(PadManager_GetMergedPad(Engine_GetPad(), 1)) != 0 && PadManager_GetGcPad(Engine_GetPad(), 1)->vf14(6) != 0) {
+            if (MergedPad_IsGcPadConnected(PadManager_GetMergedPad((s32)Engine_GetPad(), 1)) != 0 && PadManager_GetGcPad((s32)Engine_GetPad(), 1)->vf14(6) != 0) {
                 self->answer = 3;
             } else {
-                switch (MergedPad_GetDeviceKind(PadManager_GetMergedPad(Engine_GetPad(), 1))) {
+                switch (MergedPad_GetDeviceKind(PadManager_GetMergedPad((s32)Engine_GetPad(), 1))) {
                 case 1:
                     self->answer = 0;
                     break;
@@ -1024,7 +1019,6 @@ extern "C" void PracticePitcherMenu_AddHelpItems(u8 *arg0, u32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *TeamPicker_CreateIn(void *, void *, s32);
 extern "C" s32 Team_GetByListPlace(s32);
 extern "C" void TeamPicker_SetTeam(void *, s32);
@@ -1040,12 +1034,11 @@ extern "C" void ListCursor_SetVisibleRows(void *, s32);
 extern "C" void ListCursor_SetScrollByLine(void *, s32);
 extern "C" s32 ListCursor_CountRows(void *, s32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern "C" void *fn_1_10D1C(void *);
 extern "C" f32 ScrollBar_SetPosX(void *, f32);
 extern "C" f32 ScrollBar_SetPosY(void *, f32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
-extern "C" void *PlayerCard_GetNode(void *);
+extern "C" s32 PlayerCard_GetNode(void *);
 extern "C" void *PlayerCard_SetPos(void *, f32, f32);
 extern "C" void PlayerCard_SetSide(void *, s32);
 extern "C" void PracticePitcherMenu_UpdatePlayerCard(u8 *);
@@ -1053,8 +1046,6 @@ extern "C" void PlayerCard_SetInputLocked(void *, s32);
 extern "C" void *FormIcon_New(void *, void *);
 extern "C" void *Button_Create(void *, void *);
 extern "C" void Button_SetPicture(void *, s32, u32);
-extern "C" u32 FileData_LoadPalette(int, u32);
-extern "C" void *Engine_GetRootNode(void);
 extern "C" void Quad_SetRect(void *, void *);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
 extern "C" u32 Input_GetControllerType(s32);
@@ -1073,7 +1064,7 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
     f32 x, y, dx, dy;
     s16 *origin;
     Screen_AddTitle(self, 0x495, 0x400BAF44);
-    Screen_AttachNode(self + 0x2CC0, Screen_GetLayer(self, 3));
+    Screen_AttachNode(self + 0x2CC0, (void *)Screen_GetLayer(self, 3));
     Pane_SetRoot(self + 0x2CC0, 0);
     *(void **)(self + 0x61FC) = Screen_CreatePanel(self + 0x2CC0, 0);
     (*(Panel298F54 **)(self + 0x61FC))->vf3C(339.0f, 83.0f);
@@ -1123,7 +1114,7 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
     *(f32 *)(self + 0x62C0) = dx;
     *(f32 *)(self + 0x62CC) = dy;
 
-    Screen_AttachNode(self + 0x2A20, Screen_GetLayer(self, 3));
+    Screen_AttachNode(self + 0x2A20, (void *)Screen_GetLayer(self, 3));
     Pane_SetRoot(self + 0x2A20, 0);
     *(void **)(self + 0x3B98) = Screen_CreatePanel(self + 0x2A20, 0);
     Pane_SetRoot(*(void **)(self + 0x3B98), 0);
@@ -1172,8 +1163,8 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
     (*(VDelObj **)(self + 0x61EC))->vf10(0);
     Pane_SetPosXY(*(void **)(self + 0x61EC), x, y);
 
-    *(void **)(self + 0x60A4) = PlayerCard_CreateIn(self, Screen_GetLayer(self, 2), 0, 0, 0);
-    Pane_SetRoot(PlayerCard_GetNode(*(void **)(self + 0x60A4)), 0);
+    *(void **)(self + 0x60A4) = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 2), 0, 0, 0);
+    Pane_SetRoot((void *)PlayerCard_GetNode(*(void **)(self + 0x60A4)), 0);
     pos = Layout_GetPlace(0x495, 0x400BADF0);
     PlayerCard_SetPos(*(void **)(self + 0x60A4), pos[0], pos[1]);
     PlayerCard_SetSide(*(void **)(self + 0x60A4), 0);
@@ -1181,7 +1172,7 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
     if (!self[0x62F8])
         PlayerCard_SetInputLocked(*(void **)(self + 0x60A4), 1);
 
-    Screen_AttachNode(self + 0x2BE0, Screen_GetLayer(self, 10));
+    Screen_AttachNode(self + 0x2BE0, (void *)Screen_GetLayer(self, 10));
     Pane_SetRoot(self + 0x2BE0, 0);
     *(void **)(self + 0x3B9C) = Screen_CreatePanel(self + 0x2BE0, 0);
     Pane_SetRoot(*(void **)(self + 0x3B9C), 0);
@@ -1224,7 +1215,7 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
     Pane_SetPosXY(*(void **)(self + 0x61F0), pos[0], pos[1]);
     (*(VDelObj **)(self + 0x61F0))->vf10(0);
 
-    Screen_AttachNode(self + 0x2DA0, Screen_GetLayer(self, 3));
+    Screen_AttachNode(self + 0x2DA0, (void *)Screen_GetLayer(self, 3));
     Pane_SetRoot(self + 0x2DA0, 0);
     *(void **)(self + 0x3BA0) = Screen_CreatePanel(self + 0x2DA0, 0);
     Pane_SetRoot(*(void **)(self + 0x3BA0), 0);
@@ -1262,10 +1253,10 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
             Pane_SetY(((Layout298F54A *)self)->items[i], y2 + (dy2 * (order298F54_6E790[1][i - 6] / 3)));
         }
     }
-    *(u32 *)(self + 0x3B80) = FileData_LoadPalette(0x495, 0x400E5200);
+    *(u32 *)(self + 0x3B80) = (u32)FileData_LoadPalette(0x495, 0x400E5200);
     *(s32 *)(self + 0x3B84) = 1;
     *(void **)(self + 0x3B88) = self + 0x3B80;
-    *(u32 *)(self + 0x3B8C) = FileData_LoadPalette(0x495, 0x400E4FE0);
+    *(u32 *)(self + 0x3B8C) = (u32)FileData_LoadPalette(0x495, 0x400E4FE0);
     *(s32 *)(self + 0x3B90) = 1;
     *(void **)(self + 0x3B94) = self + 0x3B8C;
     *(void **)(self + 0x61F4) = CursorFrame_New(*(void **)(self + 0x3BA0), 0);
@@ -1316,12 +1307,12 @@ extern "C" void PracticePitcherMenu_Build(u8 *self) {
     }
     ControllerPrompt_Show(*(void **)(self + 0x64F0), 0, Input_GetControllerType(0), 1, 0);
     Input_SetControllerType(1, 5);
-    *(void **)(self + 0x6204) = Screen_CreatePanel(Screen_GetLayer(self, 12), 4);
+    *(void **)(self + 0x6204) = Screen_CreatePanel((void *)Screen_GetLayer(self, 12), 4);
     Pane_SetRoot(*(void **)(self + 0x6204), 0);
     (*(Panel298F54 **)(self + 0x6204))->vf3C(78.0f, 65.0f);
     origin = Layout_GetPlace(0x1084, 0x40000050);
     Pane_SetPosXY(*(void **)(self + 0x6204), origin[0], origin[1]);
-    *(void **)(self + 0x6200) = TeamCell_Create(Screen_GetLayer(self, 12), Match_GetTeam(0), 2);
+    *(void **)(self + 0x6200) = TeamCell_Create((void *)Screen_GetLayer(self, 12), Match_GetTeam(0), 2);
     if (Team_IsArrange(Match_GetTeam(0)))
         (*(VObjF **)(self + 0x6200))->vf40(Arrange_GetTeam(Match_GetTeam(0)));
     pos = Layout_GetPlace(0x687, 0x40068980);
@@ -1360,7 +1351,7 @@ extern "C" void PracticePitcherMenu_UpdatePlayerCard(u8 *arg0) {
         p = *(s32 *)(arg0 + (ListCursor_GetIndex(arg0 + 0x60A8) << 2) + 0x3C64);
         if (p != 0) {
             PlayerCard_SetVisible(*(void **)(arg0 + 0x60A4), 1);
-            PlayerCard_SetPlayer(*(void **)(arg0 + 0x60A4), p);
+            PlayerCard_SetPlayer(*(void **)(arg0 + 0x60A4), (void *)p);
         } else {
             PlayerCard_SetVisible(*(void **)(arg0 + 0x60A4), 0);
         }
@@ -1371,9 +1362,7 @@ extern "C" void PracticePitcherMenu_UpdatePlayerCard(u8 *arg0) {
 struct Mark29A538 { u8 v; };
 extern "C" Mark29A538 Player_GetPitchSlot(void *, u8);
 extern "C" void Pitch_CopySlot(void *, void *);
-extern "C" u8 PitchSlot_GetType(u8 *);
-extern "C" u8 PitchSlot_GetLevel(u8 *);
-extern "C" s8 *Text_GetLanguage(void);
+extern "C" void *Text_GetLanguage(void);
 extern "C" void Picture_SetPalettes(void *, void *);
 /* Shows the marks of a player (or the screen's own ones) in the order of the grid. */
 extern "C" void PracticePitcherMenu_RefreshPitchIcons(void *screen, s32 player) {
@@ -1414,32 +1403,32 @@ extern "C" void PracticePitcherMenu_RefreshPitchIcons(void *screen, s32 player) 
         second = &self->shown[n];
         if (PitchSlot_GetType(first) != 0 && PitchSlot_GetLevel(first) != 0) {
             if (PitchSlot_GetLevel(first) > 7) {
-                PitchSlot_SetLevel(first, 7);
+                PitchSlot_SetLevel((u8 *)first, 7);
             }
         } else if ((PitchSlot_GetType(first) != 0 && PitchSlot_GetLevel(first) == 0) || (PitchSlot_GetType(first) == 0 && PitchSlot_GetLevel(first) != 0)) {
-            PitchSlot_SetType(first, 0);
-            PitchSlot_SetLevel(first, 0);
+            PitchSlot_SetType((u8 *)first, 0);
+            PitchSlot_SetLevel((u8 *)first, 0);
         }
         if (PitchSlot_GetType(second) != 0 && PitchSlot_GetLevel(second) != 0) {
             if (n == 6) {
                 if (PitchSlot_GetLevel(second) > 3) {
-                    PitchSlot_SetLevel(second, 3);
+                    PitchSlot_SetLevel((u8 *)second, 3);
                 }
             } else if (PitchSlot_GetType(first) == 0) {
-                PitchSlot_SetType(second, 0);
-                PitchSlot_SetLevel(second, 0);
+                PitchSlot_SetType((u8 *)second, 0);
+                PitchSlot_SetLevel((u8 *)second, 0);
             } else if (PitchSlot_GetLevel(second) > 7) {
-                PitchSlot_SetLevel(second, 7);
+                PitchSlot_SetLevel((u8 *)second, 7);
             }
         } else if ((PitchSlot_GetType(first) != 0 && PitchSlot_GetLevel(first) == 0) || (PitchSlot_GetType(first) == 0 && PitchSlot_GetLevel(first) != 0)) {
-            PitchSlot_SetType(second, 0);
-            PitchSlot_SetLevel(second, 0);
+            PitchSlot_SetType((u8 *)second, 0);
+            PitchSlot_SetLevel((u8 *)second, 0);
         }
     }
     for (k = 0; k < 12; k++) {
         cell = &self->shown[self->slot[k]];
         if (PitchSlot_GetType(cell) != 0) {
-            if (PitchSlot_GetType(cell) == 1 && *Text_GetLanguage() == 1) {
+            if (PitchSlot_GetType(cell) == 1 && *(s8 *)Text_GetLanguage() == 1) {
                 Picture_Load(self->items[k], 0x495, lbl_1_data_6E718[29]);
             } else {
                 Picture_Load(self->items[k], 0x495, lbl_1_data_6E718[PitchSlot_GetType(cell)]);
@@ -1546,7 +1535,7 @@ extern "C" void PracticePitcherMenu_UpdatePitcherPick(Screen2980 *self) {
                     self->y[menu] + self->dy[menu] * ListCursor_GetVisibleRow(self->menus[menu]));
                 void *player = self->players[ListCursor_GetIndex(self->menus[0])];
                 if (player != 0) {
-                    PlayerCard_SetPlayer(self->card, (s32)player);
+                    PlayerCard_SetPlayer(self->card, (void *)player);
                 }
             }
         } else if (self->slideTime < 2.0f) {
@@ -1677,7 +1666,6 @@ extern "C" void PracticePitcherMenu_WaitConditionSlideIn(u8 *arg0) {
 }
 #pragma cplusplus on
 struct V29B3DC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-extern "C" void *Engine_GetSound(void);
 extern "C" void CursorFrame_SetStill(void *, s32);
 /* Handles choosing the pitcher's condition face or backing out to the pitcher list. */
 extern "C" void PracticePitcherMenu_UpdateConditionPick(u8 *p) {
@@ -1782,10 +1770,10 @@ extern "C" void PracticePitcherMenu_UpdatePitchPick(Screen2980 *self) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             side = Player_GetThrowingHand(Lineup_FindPlayerByPosition(1, 1)->card);
             if (lbl_1_data_6E830[ListCursor_GetIndex(self->menus[2])][side] == 9) {
-                if (MergedPad_IsGcPadConnected(PadManager_GetMergedPad(Engine_GetPad(), 0)) != 0 && PadManager_GetGcPad(Engine_GetPad(), 0)->vf14(6) != 0) {
+                if (MergedPad_IsGcPadConnected(PadManager_GetMergedPad((s32)Engine_GetPad(), 0)) != 0 && PadManager_GetGcPad((s32)Engine_GetPad(), 0)->vf14(6) != 0) {
                     self->answer = 3;
                 } else {
-                    switch (MergedPad_GetDeviceKind(PadManager_GetMergedPad(Engine_GetPad(), 0))) {
+                    switch (MergedPad_GetDeviceKind(PadManager_GetMergedPad((s32)Engine_GetPad(), 0))) {
                     case 1:
                         self->answer = 0;
                         break;
@@ -1849,7 +1837,7 @@ extern "C" void Player_SetControl(void *, u8);
 extern "C" void Player_SetStamina(void *, u8);
 extern "C" void Player_SetPitchSlot(u8 *, u32, Mark29C0C8);
 extern "C" u8 *Match_GetSide(s32);
-extern "C" Batter29C0C8 *Lineup_GetPlayerInRow(s32, s16);
+extern "C" void *Lineup_GetPlayerInRow(s32, s16);
 extern "C" void Player_SetRecordTeam(void *, u8);
 extern "C" u8 Match_GetUniformKind(s32);
 extern "C" void fn_1_77A10(void *, u8);
@@ -1981,26 +1969,26 @@ extern "C" void PracticePitcherMenu_ApplyChoice(Screen2980 *self) {
         Player_SetPitchSpeed(card, 150);
         Player_SetControl(card, 200);
         Player_SetStamina(card, 200);
-        PitchSlot_SetType(&mark, 1);
-        PitchSlot_SetLevel(&mark, 1);
+        PitchSlot_SetType((u8 *)&mark, 1);
+        PitchSlot_SetLevel((u8 *)&mark, 1);
         Player_SetPitchSlot((u8 *)card, 1, mark);
-        PitchSlot_SetType(&mark, 3);
-        PitchSlot_SetLevel(&mark, 4);
+        PitchSlot_SetType((u8 *)&mark, 3);
+        PitchSlot_SetLevel((u8 *)&mark, 4);
         Player_SetPitchSlot((u8 *)card, 2, mark);
-        PitchSlot_SetType(&mark, 6);
-        PitchSlot_SetLevel(&mark, 4);
+        PitchSlot_SetType((u8 *)&mark, 6);
+        PitchSlot_SetLevel((u8 *)&mark, 4);
         Player_SetPitchSlot((u8 *)card, 3, mark);
-        PitchSlot_SetType(&mark, 12);
-        PitchSlot_SetLevel(&mark, 4);
+        PitchSlot_SetType((u8 *)&mark, 12);
+        PitchSlot_SetLevel((u8 *)&mark, 4);
         Player_SetPitchSlot((u8 *)card, 4, mark);
-        PitchSlot_SetType(&mark, 20);
-        PitchSlot_SetLevel(&mark, 4);
+        PitchSlot_SetType((u8 *)&mark, 20);
+        PitchSlot_SetLevel((u8 *)&mark, 4);
         Player_SetPitchSlot((u8 *)card, 5, mark);
-        PitchSlot_SetType(&mark, 23);
-        PitchSlot_SetLevel(&mark, 4);
+        PitchSlot_SetType((u8 *)&mark, 23);
+        PitchSlot_SetLevel((u8 *)&mark, 4);
         Player_SetPitchSlot((u8 *)card, 6, mark);
-        PitchSlot_SetType(&mark, 2);
-        PitchSlot_SetLevel(&mark, 2);
+        PitchSlot_SetType((u8 *)&mark, 2);
+        PitchSlot_SetLevel((u8 *)&mark, 2);
         Player_SetPitchSlot((u8 *)card, 7, mark);
         number = 0;
         if (Team_IsArrange(*Match_GetSide(1)) != 0) {
@@ -2023,13 +2011,13 @@ extern "C" void PracticePitcherMenu_ApplyChoice(Screen2980 *self) {
         setName29C0C8(0);
     }
     for (i = 0; i < Lineup_GetSubstituteCount(1); i++) {
-        Batter29C0C8 *batter = Lineup_GetPlayerInRow(1, i);
+        Batter29C0C8 *batter = (Batter29C0C8 *)Lineup_GetPlayerInRow(1, i);
         batter->at = batter->order = ListCursor_GetIndex(self->menus[1]);
         Player_SetRecordTeam(batter->card, number);
         fn_1_77A10(batter->card, Match_GetUniformKind(1));
     }
     for (i = 0; i < Lineup_GetSubstituteCount(0); i++) {
-        Batter29C0C8 *batter = Lineup_GetPlayerInRow(0, i);
+        Batter29C0C8 *batter = (Batter29C0C8 *)Lineup_GetPlayerInRow(0, i);
         batter->at = batter->order = 0;
         fn_1_77A10(batter->card, Match_GetUniformKind(0));
     }
@@ -2076,17 +2064,6 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 void *lbl_1_data_6E874[55] = {
     0, 0, (void *)PracticePitcherMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)fn_1_E4D1C, (void *)PracticePitcherMenu_Init, (void *)Screen_AreFilesReady,

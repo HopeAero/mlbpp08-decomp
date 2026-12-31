@@ -365,7 +365,8 @@ void *TextureSwap_Destroy(void *arg0, s32 arg1) {
 }
 
 /* Gives the pictures a simple object has to use. */
-void TextureSwap_SetPictures(void *arg0, s32 arg1, s32 arg2) {
+void TextureSwap_SetPictures(void *arg0, void *arg1_, s32 arg2) {
+    s32 arg1 = (s32)arg1_;
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;
     M2C_FIELD(arg0, s32 *, 0x14) = arg2;
 }

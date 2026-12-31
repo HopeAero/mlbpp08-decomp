@@ -560,7 +560,7 @@ class O3FE58 { public: virtual void v08(); virtual void v0C(); virtual void v10(
 #define P(off) (*(void **)((u8 *)arg0 + off))
 extern "C" void CityMenu_BuildLists(void *);
 extern "C" void Panel_SetPalette(void *arg0, s32 arg1);
-extern "C" void Input_GetButtonPicture(void* arg0, void* arg1);
+extern "C" void Input_GetButtonPicture(s32, void *);
 extern "C" void TeamPanel_SetName(void *, void *);
 extern "C" void TeamPanel_SetInitial(void *, s32);
 extern "C" void TeamPanel_SetInitialColor(void *, s32);
@@ -654,7 +654,7 @@ typedef Vb40298 V40298 __attribute__((aligned(16)));
 class O40298 { public: virtual void v08(); virtual void v0C(); virtual void v10(void *); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 typedef struct R40298 { s32 a0, a1, a2, a3, a4, a5, a6, a7; } R40298;
 extern "C" u8 lbl_1_bss_7150[16];
-extern "C" void *Picture_AddFromFileAt(void *arg0, void *arg1, void *arg2, f32 arg3, f32 arg4);
+extern "C" void *Picture_AddFromFileAt(void *, s32, void *, f32, f32);
 #pragma push
 #pragma fp_contract off
 /* Creates the three lists of cities: 47, 5 and 47 names. */

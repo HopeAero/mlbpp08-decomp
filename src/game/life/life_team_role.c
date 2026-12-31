@@ -27,6 +27,8 @@
 #include "game/season/player_stat_records.h"
 #include "game/season/season_dates.h"
 #include "game/ui/page_scroll_list.h"
+#include "game/life/life_player.h"
+#include "game/ui/scroll_window.h"
 extern u32 Roster_GetSlotPitcherRole(void *p);
 extern s32 Season_GetMonth(void *arg0);
 extern s32 PlayerRanking_GetPlayer(void *, s32);
@@ -41,10 +43,7 @@ extern unsigned int LifeStatLine_GetRunsBattedIn(unsigned int* arg0);
 typedef struct { s32 v[9]; } Tbl4C5184;
 extern const Tbl4C5184 lbl_1_rodata_2EEFC;
 extern u32 Life_RatePositionRival(void);
-s32 Life_IsPitcher(void);
-extern void *Life_GetPlayerSlot(void);
 extern void Roster_SetSlotPitcherRole(void *, void *);
-extern void Roster_RefreshTeam(int, s32);
 #pragma cplusplus on
 class Unk4CE03C {
 public:
@@ -191,7 +190,6 @@ extern u16 Life_GetPlayerId(void);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-extern s32 Life_GetPlayerTeam(void);
 
 #pragma dont_inline reset
 
@@ -247,12 +245,11 @@ u8 *LifeDebutScene_Delete(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
-extern s32 Life_IsFielder(void);
 extern void Life_StoreWantedOrder(void *);
-extern void *Life_GetPlayerRecord(void);
 extern u8 PackedPlayer_GetRoleAptitude(void *, u8);
 /* Notes where in the order the fielder of MLB Life asked the coach to bat. */
-void Life_SetWantedOrder(void *arg0) {
+void Life_SetWantedOrder(s32 arg0_) {
+    void *arg0 = (void *)arg0_;
     if (Life_IsFielder() != 0) {
         Life_StoreWantedOrder(arg0);
     }
@@ -286,8 +283,8 @@ u8 Life_FindBestPitcherRole(void) {
 /* Gives the MLB Life pitcher another role in his team. */
 void Life_ChangeTeamRole(void *arg0) {
     if (Life_IsPitcher() != 0) {
-        Roster_SetSlotPitcherRole(Life_GetPlayerSlot(), arg0);
-        Roster_RefreshTeam(8, Life_GetPlayerTeam());
+        Roster_SetSlotPitcherRole((void *)Life_GetPlayerSlot(), arg0);
+        Roster_RefreshTeam(8, (void *)Life_GetPlayerTeam());
     }
 }
 typedef struct { u8 v; s32 th; } E4C4830;

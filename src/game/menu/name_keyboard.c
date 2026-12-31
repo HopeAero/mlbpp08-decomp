@@ -23,6 +23,9 @@
 #include "engine/2d/picture_group.h"
 #include "game/life/life_trait_panel.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/arrange/logo_text_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/keyboard.h"
 extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);
 #pragma cplusplus on
@@ -62,17 +65,15 @@ void NameKeyboard_BuildTabs(u8 *);
 void NameKeyboard_BuildPanel(void *);
 void NameKeyboard_BuildNameList(void *);
 void NameKeyboard_BuildSideButtons(void *);
-void *Screen_GetLayer(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 s32 fn_1_22FA40(void *);
 s32 NameKeyboard_GetTextField(void *);
-void TextField_TypeChar(s32, s32);
+s32 TextField_TypeChar(void *, u16 *);
 s32 fn_1_E44F8(s32);
 void NameKeyboard_DrawCursor(void *);
 void NameKeyboard_ShowSidePreview(void *);
 void fn_1_22FB2C(void *);
 void NameKeyboard_SetFocus(void *, s32);
-s32 TextField_GetCursor(s32);
 void NameKeyboard_ShowText(void *);
 void *TextField_GetChars(s32);
 
@@ -159,12 +160,11 @@ extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsDeletePressed(s32);
 extern "C" s32 Input_IsFinishPressed(s32);
-extern "C" void TextField_CursorLeft(s32);
-extern "C" void TextField_CursorRight(s32);
+extern "C" void TextField_CursorLeft(void *);
+extern "C" void TextField_CursorRight(void *);
 extern "C" void NameKeyboard_DeleteLetter(void *);
 extern "C" s32 NameKeyboard_CanFinish(u8 *);
 extern "C" void NameKeyboard_Store(VObj22E1A8 *);
-extern "C" void Screen_SetState(void *, s32);
 struct VObj231348 {
     virtual ~VObj231348();
 };
@@ -198,10 +198,9 @@ public:
 };
 #pragma cplusplus reset
 extern const u16 *lbl_1_data_600D0[37];
-extern void Screen_SetState(void *, s32);
 
 extern void Screen_AddHelpItem(void *, s32);
-extern void Screen_AddHelpButtonPicture(void *, s32, s32);
+extern void Screen_AddHelpButtonPicture(void *, s32, void *);
 extern void Screen_AddHelpPicture(void *, s32, s32);
 extern void NameKeyboard_BuildParts(void *);
 extern void NameKeyboard_Start(void *);
@@ -324,7 +323,6 @@ void *NameKeyboard_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void fn_1_16070(void *, s32);
 #pragma cplusplus on
 class VObj22D118 {
 public:
@@ -461,7 +459,6 @@ void NameKeyboard_Build(void *arg0) {
 }
 
 void NameKeyboard_DrawCursor(void *);
-void MenuScreen_Refresh(void *);
 /* When the screen of the names is in, draws its cursor. */
 void NameKeyboard_Refresh(void *arg0) {
     MenuScreen_Refresh(arg0);
@@ -493,10 +490,10 @@ extern "C" void NameKeyboard_Update(u8 *arg0) {
     }
     if (*(s32 *)(arg0 + 0x2C34) == 1 || *(s32 *)(arg0 + 0x2C34) == 2) {
         if (Input_IsPreviousTabPressed(0) != 0) {
-            TextField_CursorLeft(NameKeyboard_GetTextField(arg0));
+            TextField_CursorLeft((void *)NameKeyboard_GetTextField(arg0));
             Sound_PlayEffect(Engine_GetSound(), 0x1004);
         } else if (Input_IsNextTabPressed(0) != 0) {
-            TextField_CursorRight(NameKeyboard_GetTextField(arg0));
+            TextField_CursorRight((void *)NameKeyboard_GetTextField(arg0));
             Sound_PlayEffect(Engine_GetSound(), 0x1004);
         } else if (Input_IsDeletePressed(0) != 0) {
             NameKeyboard_DeleteLetter(arg0);
@@ -575,12 +572,10 @@ extern "C" void NameKeyboard_UpdateSideButtons(void *arg0) {
     s32 Input_IsLeftPressed(s32);
     void NameList_GoToStart(void *);
     void NameList_GoToRight(void *);
-    void Keyboard_GoToFirstColumn(void *);
-    void Keyboard_GoToLastColumn(void *);
     void fn_1_E4000(void *, void *);
-    void TextField_Clear(s32);
-    void TextField_MarkCells(void *, s32, s32);
-    void TextField_UnmarkCells(void *);
+    void TextField_Clear(void *);
+    void TextField_MarkCells(u8 *, s32, s32);
+    void TextField_UnmarkCells(u8 *);
     void TextField_SetLimit(void *, s32);
     s32 sel = ListCursor_GetIndex((u8 *)arg0 + 0x2BC8);
 
@@ -592,7 +587,7 @@ extern "C" void NameKeyboard_UpdateSideButtons(void *arg0) {
         case 0:
             if (NameKeyboard_IsSideButtonEnabled((u8 *)arg0, sel) != 0) {
                 NameKeyboard_SetFocus(arg0, 2);
-                Keyboard_GoToFirstColumn(fn_1_CA6F4(arg0));
+                Keyboard_GoToFirstColumn((u8 *)fn_1_CA6F4(arg0));
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
@@ -625,17 +620,17 @@ extern "C" void NameKeyboard_UpdateSideButtons(void *arg0) {
                 NameKeyboard_SetListName((u8 *)arg0, 0);
             }
             if (Text_IsAllIcons((u16 *)((u8 *)arg0 + 0x2CC2)) != 0) {
-                TextField_Clear(NameKeyboard_GetTextField(arg0));
+                TextField_Clear((void *)NameKeyboard_GetTextField(arg0));
                 NameKeyboard_SetListName((u8 *)arg0, (u8 *)arg0 + 0x2CC2);
             } else {
                 if (M2C_FIELD(arg0, s32 *, 0x2C38) == 2) {
                     void *input = M2C_FIELD(arg0, void **, 0x2C98);
                     if (Text_HasSmallSymbols((u16 *)((u8 *)arg0 + 0x2CC2)) != 0 || Text_HasSpecialLetters((u16 *)((u8 *)arg0 + 0x2CC2)) != 0) {
                         TextField_SetLimit(input, 6);
-                        TextField_MarkCells(input, 6, 4);
+                        TextField_MarkCells((u8 *)input, 6, 4);
                     } else {
                         TextField_SetLimit(input, 10);
-                        TextField_UnmarkCells(input);
+                        TextField_UnmarkCells((u8 *)input);
                     }
                 }
                 fn_1_E4000((void *)NameKeyboard_GetTextField(arg0), (u8 *)arg0 + 0x2CC2);
@@ -663,7 +658,7 @@ extern "C" void NameKeyboard_UpdateSideButtons(void *arg0) {
             if (NameKeyboard_IsSideButtonEnabled((u8 *)arg0, sel) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 NameKeyboard_SetFocus(arg0, 2);
-                Keyboard_GoToLastColumn(fn_1_CA6F4(arg0));
+                Keyboard_GoToLastColumn((u8 *)fn_1_CA6F4(arg0));
             }
             break;
         case 1:
@@ -684,7 +679,7 @@ extern "C" void NameKeyboard_UpdateSideButtons(void *arg0) {
             if (NameKeyboard_IsSideButtonEnabled((u8 *)arg0, sel) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 NameKeyboard_SetFocus(arg0, 2);
-                Keyboard_GoToFirstColumn(fn_1_CA6F4(arg0));
+                Keyboard_GoToFirstColumn((u8 *)fn_1_CA6F4(arg0));
             }
             break;
         case 1:
@@ -745,7 +740,7 @@ s32 Text_HasSpecialLetters(u16 *arg0) {
 extern "C" s32 NameKeyboard_UpdateNameList(void *arg0) {
     s32 Input_IsRightPressed(s32);
     s32 Input_IsLeftPressed(s32);
-    void TextField_Clear(s32);
+    void TextField_Clear(void *);
     void NameKeyboard_FillNameList(void *);
     s32 done = 0;
 
@@ -789,7 +784,7 @@ extern "C" s32 NameKeyboard_UpdateNameList(void *arg0) {
             void *text = (void *)lbl_1_data_600D0[index];
             M2C_FIELD(arg0, VObj22F034 **, 0x2CA8)->vf4C(text, 0, 6);
             NameKeyboard_SetListName((u8 *)arg0, text);
-            TextField_Clear(NameKeyboard_GetTextField(arg0));
+            TextField_Clear((void *)NameKeyboard_GetTextField(arg0));
             ListCursor_SetIndex((u8 *)arg0 + 0x2BC8, 3);
             NameKeyboard_DrawCursor(arg0);
             NameKeyboard_ShowSidePreview(arg0);
@@ -819,11 +814,11 @@ extern "C" int NameKeyboard_GoBack(void *arg0) {
 
 /* Writes the chosen letter; when the text is full passes to the side buttons. */
 void NameKeyboard_TypeLetter(void *arg0, s32 arg1) {
-    s32 a = TextField_GetCursor(NameKeyboard_GetTextField(arg0));
+    s32 a = TextField_GetCursor((void *)NameKeyboard_GetTextField(arg0));
     s32 b;
-    TextField_TypeChar(NameKeyboard_GetTextField(arg0), arg1);
+    TextField_TypeChar((void *)NameKeyboard_GetTextField(arg0), (u16 *)arg1);
     fn_1_22FB2C(arg0);
-    b = TextField_GetCursor(NameKeyboard_GetTextField(arg0));
+    b = TextField_GetCursor((void *)NameKeyboard_GetTextField(arg0));
     if (b == fn_1_E44F8(NameKeyboard_GetTextField(arg0)) - 1 && b == a) {
         ListCursor_SetIndex((char *)arg0 + 0x2BC8, 3);
         NameKeyboard_DrawCursor(arg0);
@@ -845,16 +840,16 @@ void NameKeyboard_LeaveLetters(void *arg0) {
     }
 }
 
-extern void TextField_EraseAt(s32, s32);
-extern void TextField_CursorLeft(s32);
+extern void TextField_EraseAt(void *, s32);
+extern void TextField_CursorLeft(void *);
 extern void NameKeyboard_ShowText(void *);
 /* Erases the letter under the cursor and steps back. */
 void NameKeyboard_DeleteLetter(void *arg0) {
     u16 v = *(u16 *)TextField_GetChars(NameKeyboard_GetTextField(arg0));
-    s32 n = TextField_GetCursor(NameKeyboard_GetTextField(arg0));
-    TextField_EraseAt(NameKeyboard_GetTextField(arg0), n);
+    s32 n = TextField_GetCursor((void *)NameKeyboard_GetTextField(arg0));
+    TextField_EraseAt((void *)NameKeyboard_GetTextField(arg0), n);
     if (n > 0) {
-        TextField_CursorLeft(NameKeyboard_GetTextField(arg0));
+        TextField_CursorLeft((void *)NameKeyboard_GetTextField(arg0));
         Sound_PlayEffect(Engine_GetSound(), 0x1005);
     } else if (n == 0 && v != 0xFFFF && v != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1005);
@@ -892,12 +887,12 @@ extern "C" void NameKeyboard_BuildParts(void *self) {
     NameKeyboard_BuildNameList(arg0);
     NameKeyboard_BuildTabs(arg0);
     NameKeyboard_BuildSideButtons(arg0);
-    o = CursorFrame_New(Screen_GetLayer(arg0, 0xB), 6);
+    o = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xB), 6);
     *(void **)(arg0 + 0x2B54) = o;
     Pane_SetRoot(o, 0);
     CursorFrame_SetSize(*(void **)(arg0 + 0x2B54), 95.0f, 27.0f);
     (*(VObj22E214 **)(arg0 + 0x2B54))->vf10(0);
-    o = CursorFrame_New(Screen_GetLayer(arg0, 0xC), 6);
+    o = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xC), 6);
     *(void **)(arg0 + 0x2B50) = o;
     Pane_SetRoot(o, 0);
     CursorFrame_SetSize(*(void **)(arg0 + 0x2B50), 147.0f, 27.0f);
@@ -939,7 +934,7 @@ extern "C" void NameKeyboard_BuildPanel(void *self) {
 
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x36B, 0x400000B0);
-    *(void **)(arg0 + 0x2B58) = Screen_CreatePanel(Screen_GetLayer(arg0, 5), 0);
+    *(void **)(arg0 + 0x2B58) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     Pane_SetRoot(*(void **)(arg0 + 0x2B58), 0);
     (*(VObj22E37C **)(arg0 + 0x2B58))->vf3C(446.0f, 120.0f);
     Pane_SetPosXY(*(void **)(arg0 + 0x2B58), pos[0], pos[1]);
@@ -948,16 +943,16 @@ extern "C" void NameKeyboard_BuildPanel(void *self) {
     Screen_AddPicture(arg0, 0x36B, 0x40000BB4, 0xC);
 
     Layout_LoadPoint(pos, 0x36B, 0x400000BC);
-    *(void **)(arg0 + 0x2C9C) = Label_Add(Screen_GetLayer(arg0, 0xC), 0xF, lbl_1_rodata_14CE8);
+    *(void **)(arg0 + 0x2C9C) = Label_Add((void *)Screen_GetLayer(arg0, 0xC), 0xF, lbl_1_rodata_14CE8);
     Pane_SetRoot(*(void **)(arg0 + 0x2C9C), 0);
     Pane_SetPosXY(*(void **)(arg0 + 0x2C9C), pos[0], (-5.0f) + pos[1]);
 
     Layout_LoadPoint(pos, 0x36B, 0x400000C4);
-    *(void **)(arg0 + 0x2CA0) = Label_Add(Screen_GetLayer(arg0, 0xC), 0xF, lbl_1_rodata_14CE8);
+    *(void **)(arg0 + 0x2CA0) = Label_Add((void *)Screen_GetLayer(arg0, 0xC), 0xF, lbl_1_rodata_14CE8);
     Pane_SetRoot(*(void **)(arg0 + 0x2CA0), 0);
     Pane_SetPosXY(*(void **)(arg0 + 0x2CA0), pos[0], (-5.0f) + pos[1]);
 
-    *(void **)(arg0 + 0x2CA8) = PlayerPlate_New(Screen_GetLayer(arg0, 0xC), 1);
+    *(void **)(arg0 + 0x2CA8) = PlayerPlate_New((void *)Screen_GetLayer(arg0, 0xC), 1);
     Pane_SetRoot(*(void **)(arg0 + 0x2CA8), 0);
     Pane_SetPosXY(*(void **)(arg0 + 0x2CA8), 199.0f, 125.0f);
     PlayerPlate_SetBackVisible(*(void **)(arg0 + 0x2CA8), 0);
@@ -972,7 +967,7 @@ extern "C" void NameKeyboard_BuildTabs(u8 *arg0) {
     s32 tbl[4] = { 0x4002BA68, 0x4002BAB0, 0x4002BAF8, 0x4002BB40 };
     s32 i;
     for (i = 0; i < 4; i++) {
-        ((VObj22FCAC *)(arg0 + 0x2C74))->vf10((s32)Picture_AddFromFile(Screen_GetLayer(arg0, 0xC), 0x36B, tbl[i], 0));
+        ((VObj22FCAC *)(arg0 + 0x2C74))->vf10((s32)Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xC), 0x36B, tbl[i], 0));
     }
     ListCursor_InitLine(arg0 + 0x2B5C, 4, 0, 0);
 }
@@ -992,11 +987,11 @@ extern "C" void NameKeyboard_BuildSideButtons(void *self) {
     SurfBuilder_AddGroup(*(void **)(arg0 + 0x2CA4), 0x36B, 0x40000ED0);
     tex = SurfBuilder_Build(*(void **)(arg0 + 0x2CA4), 1);
     for (i = 0; i < 4; i++) {
-        icon = (VObj22FCAC *)Picture_AddFromFile(Screen_GetLayer(arg0, 0xB), 0x36B, tbl[i], 0);
+        icon = (VObj22FCAC *)Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xB), 0x36B, tbl[i], 0);
         ((VObj22FCAC *)(arg0 + 0x2C3C))->vf10((s32)icon);
         h = Pane_GetY(icon);
         w = Pane_GetX(icon);
-        label = (VObj22FCAC *)Picture_AddFromImageAt(Screen_GetLayer(arg0, 0xB), tex, w, h);
+        label = (VObj22FCAC *)Picture_AddFromImageAt((void *)Screen_GetLayer(arg0, 0xB), tex, w, h);
         label->vf10(0);
         ((VObj22FCAC *)(arg0 + 0x2C58))->vf10((s32)label);
     }
@@ -1015,7 +1010,7 @@ extern "C" void NameKeyboard_BuildTexts(void *arg0) {
     s32 i;
 
     Math_ClearVec4(pos);
-    p = Screen_GetLayer(arg0, 4);
+    p = (void *)Screen_GetLayer(arg0, 4);
     KeyboardScreen_CreatePanels(arg0, p, 0);
     KeyboardScreen_CreateKeyboard(arg0, p, 0);
     KeyboardScreen_CreateCursorIcons(arg0, p, 0xE);
@@ -1031,7 +1026,6 @@ extern "C" void NameKeyboard_BuildTexts(void *arg0) {
 }
 
 extern "C" void CursorFrame_SetKind(void *, s32);
-extern "C" void *fn_1_10D1C(void *);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 #pragma fp_contract off
 /* Makes the list of ready made short names with its scroll bar. */
@@ -1055,7 +1049,7 @@ extern "C" void NameKeyboard_BuildNameList(void *self) {
     dx = right[0] - origin[0];
     dy = below[1] - origin[1];
 
-    Screen_AttachNode(arg0 + 0x2CE0, Screen_GetLayer(arg0, 4));
+    Screen_AttachNode(arg0 + 0x2CE0, (void *)Screen_GetLayer(arg0, 4));
     Pane_SetRoot(arg0 + 0x2CE0, 0);
     ((VObj22FCAC *)(arg0 + 0x2CE0))->vf10(0);
     list = arg0 + 0x2CE0;
@@ -1199,8 +1193,8 @@ extern "C" void NameKeyboard_ShowText(void *arg0) {
 extern "C" void Keyboard_ShowFrame(void *, s32);
 extern "C" void fn_1_CC690(void *, s32);
 extern "C" void Keyboard_ShowCursors(void *, s32);
-extern "C" void TextField_ShowCursor(s32, s32);
-extern "C" void fn_1_E4188(s32, s32);
+extern "C" void TextField_ShowCursor(void *, s32);
+extern "C" void fn_1_E4188(void *, s32);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" void NameList_ShowCursor(fn_1_22FC58_Holder *);
 /* Passes the cursor to the tabs, the side buttons, the keyboard or the list of names. */
@@ -1211,17 +1205,17 @@ extern "C" void NameKeyboard_SetFocus(void *p, s32 arg1) {
         Keyboard_ShowFrame(fn_1_CA6F4(arg0), 1);
         fn_1_CC690(fn_1_CA6F4(arg0), 1);
         Keyboard_ShowCursors(fn_1_CA6F4(arg0), 1);
-        TextField_ShowCursor(NameKeyboard_GetTextField(arg0), 1);
+        TextField_ShowCursor((void *)NameKeyboard_GetTextField(arg0), 1);
     } else if (arg1 == 1) {
         Keyboard_ShowFrame(fn_1_CA6F4(arg0), 0);
-        TextField_ShowCursor(NameKeyboard_GetTextField(arg0), 1);
+        TextField_ShowCursor((void *)NameKeyboard_GetTextField(arg0), 1);
         NameKeyboard_ShowSidePreview(arg0);
     } else if (arg1 == 0) {
         Keyboard_ShowFrame(fn_1_CA6F4(arg0), 0);
         fn_1_CC690(fn_1_CA6F4(arg0), 0);
         Keyboard_ShowCursors(fn_1_CA6F4(arg0), 0);
-        TextField_ShowCursor(NameKeyboard_GetTextField(arg0), 0);
-        fn_1_E4188(NameKeyboard_GetTextField(arg0), 0);
+        TextField_ShowCursor((void *)NameKeyboard_GetTextField(arg0), 0);
+        fn_1_E4188((void *)NameKeyboard_GetTextField(arg0), 0);
         NameKeyboard_EnableSideButton(arg0, 0xFF, 1);
         NameKeyboard_EnableSideButton(arg0, 0x101, 1);
         NameKeyboard_EnableSideButton(arg0, 1, 1);
@@ -1231,7 +1225,7 @@ extern "C" void NameKeyboard_SetFocus(void *p, s32 arg1) {
         Keyboard_ShowCursors(fn_1_CA6F4(arg0), 0);
         (*(VObj22FCAC **)(arg0 + 0x2B54))->vf10(1);
         CursorFrame_SetStill(*(void **)(arg0 + 0x2B54), 1);
-        TextField_ShowCursor(NameKeyboard_GetTextField(arg0), 0);
+        TextField_ShowCursor((void *)NameKeyboard_GetTextField(arg0), 0);
         NameList_ShowCursor((fn_1_22FC58_Holder *)(arg0 + 0x2CE0));
     }
     NameKeyboard_DrawCursor(arg0);
@@ -1485,10 +1479,8 @@ void NameKeyboard_KeepText(u8 *arg0) {
 #pragma cplusplus on
 class V22FB8C { public: virtual void vf08(int); };
 #pragma cplusplus reset
-extern void *NodeGroup_Destroy(void *, s32);
 void fn_1_22FB2C(void *arg0) {
 }
-void *NodeGroup_Create(void *);
 /* Prepares the list of ready made short names. */
 u8 *NameList_Create(u8 *arg0) {
     Pane_Create(arg0);
@@ -1854,17 +1846,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void *);
 extern void fn_1_230DD0(void *arg0);
 void * lbl_1_data_60170[62] = {
     0, 0, (void *)NameKeyboard_Destroy, (void *)UpdateTask_TryCast, (void *)KeyboardScreen_ReceiveKey,

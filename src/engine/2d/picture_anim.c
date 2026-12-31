@@ -5,6 +5,7 @@
 #include "engine/system/sound.h"
 #include "engine/sound/kss_stream.h"
 #include "engine/sound/sound_engine.h"
+#include "engine/file/file_data.h"
 
 extern void *lbl_8014EB20[];
 
@@ -193,18 +194,17 @@ void Sound_UpdateMusic(void *self) {
 }
 #pragma fp_contract reset
 void *PictureAnim_ResolveData(s32 arg0, u32 arg1) {
-    M2C_UNK FileData_GetAddress();
-    s32 Picture_ResolveData(s32, s32);
+    void *Picture_ResolveData(s32, u32);
     s32 off;
     u32 i;
     void *p = (void *)FileData_GetAddress(arg0, arg1);
     if (p != NULL) {
-        M2C_FIELD(p, s32 *, 8) = FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 8));
-        M2C_FIELD(p, s32 *, 0x10) = FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x10));
+        M2C_FIELD(p, s32 *, 8) = (M2C_UNK)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 8));
+        M2C_FIELD(p, s32 *, 0x10) = (M2C_UNK)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x10));
         for (i = 0, off = 0; i < M2C_FIELD(p, u8 *, 0xE); i++, off += 4) {
-            *(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off) = Picture_ResolveData(arg0, *(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off));
+            *(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off) = (s32)Picture_ResolveData(arg0, (s32)(*(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off)));
         }
-        M2C_FIELD(p, s32 *, 0x14) = FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x14));
+        M2C_FIELD(p, s32 *, 0x14) = (M2C_UNK)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x14));
     }
     return p;
 }

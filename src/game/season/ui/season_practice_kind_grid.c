@@ -251,7 +251,7 @@ extern void CursorFrameHolder_Init(void *, s32);
 #pragma cplusplus on
 struct Vec6A5D78 { f32 v[4]; } __attribute__((aligned(16)));
 extern "C" {
-void CursorFrameHolder_Set(void *, s32); 
+void CursorFrameHolder_Set(void *, void *); 
 }
 #pragma opt_lifetimes off
 
@@ -436,7 +436,7 @@ extern "C" void SeasonPracticeKindGrid_Build(u8 *self) {
         }
     }
     NodeHolder_Set(self + 0x14c, Node_AddChild(self));
-    CursorFrameHolder_Set(self + 0x150, (s32)CursorFrame_New(NodeHolder_Get(self + 0x14c), 0));
+    CursorFrameHolder_Set(self + 0x150, (void *)((s32)CursorFrame_New(NodeHolder_Get(self + 0x14c), 0)));
     CursorFrame_SetKind(CursorFrameHolder_Access(self + 0x150), 0);
     Pane_SetRoot(CursorFrameHolder_Access(self + 0x150), 0);
     SeasonLayout_GetPictureSpanByPair(&w, 0x13a, cursorPlaces_6A89C0);
@@ -456,7 +456,6 @@ extern "C" void SeasonPracticeKindGrid_Build(u8 *self) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern s32 CursorFrame_IsBlinking(u8 *);
 void SeasonPracticeKindGrid_Update(void *arg0) {
     Pane_Draw(arg0);
 }

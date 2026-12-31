@@ -126,7 +126,7 @@ extern void Screen_Update(void *);
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
-void *Screen_GetLayer(void *, int);
+s32 Screen_GetLayer(void *, s32);
 
 #pragma cplusplus on
 
@@ -411,7 +411,7 @@ void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
     s32 j;
     S647ED4 *self;
     self = (S647ED4 *)self_;
-    self->summaryWindow = ((void *(*)(void *))Window_New)(Screen_GetLayer(self, 9));
+    self->summaryWindow = ((void *(*)(void *))Window_New)((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->summaryWindow, 0);
     Window_AddPanelByPair(self->summaryWindow, 0xd4b, framePos647[0], 0, 0);
     Window_AddPanelByPair(self->summaryWindow, 0xd4b, framePos647[1], 0, 0);
@@ -420,7 +420,7 @@ void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
     for (i = 0; labels647[i] != 0; i++) {
         Window_AddPicture(self->summaryWindow, 0xd4b, labels647[i], 0, 0);
     }
-    self->teamLogo = SeasonTeamCell_New(Screen_GetLayer(self, 9), 2, 0);
+    self->teamLogo = SeasonTeamCell_New((void *)Screen_GetLayer(self, 9), 2, 0);
     Pane_SetRoot(self->teamLogo, 0);
     {
         B647ED4 b;
@@ -428,7 +428,7 @@ void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
         Pane_SetPos(self->teamLogo, &b);
     }
     SeasonTeamCell_SetTeam(self->teamLogo, self->userTeam, 2, 0);
-    self->teamName = TeamName_Create(Screen_GetLayer(self, 9), 1, 1);
+    self->teamName = TeamName_Create((void *)Screen_GetLayer(self, 9), 1, 1);
     Pane_SetRoot(self->teamName, 0);
     {
         B647ED4 b;
@@ -438,7 +438,7 @@ void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
     TeamName_ShowTeam(self->teamName, self->userTeam);
     for (i = 0; i < 9; i++) {
         B647ED4 b;
-        self->positionBadges[i] = PositionBadge_New(Screen_GetLayer(self, 9));
+        self->positionBadges[i] = PositionBadge_New((void *)Screen_GetLayer(self, 9));
         Pane_SetRoot(self->positionBadges[i], 0);
         SeasonLayout_GetPicturePosition(&b, 0xd4b, orderPos647[i]);
         Pane_SetPos(self->positionBadges[i], &b);
@@ -446,7 +446,7 @@ void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
     }
     for (i = 0; i < 8; i++) {
         B647ED4 b;
-        self->batterCounts[i] = NumberText_Create(Screen_GetLayer(self, 9), 2, 0x10);
+        self->batterCounts[i] = NumberText_Create((void *)Screen_GetLayer(self, 9), 2, 0x10);
         Pane_SetRoot(self->batterCounts[i], 0);
         SeasonLayout_GetPicturePosition(&b, 0xd4b, winPos647[i]);
         Pane_SetPos(self->batterCounts[i], &b);
@@ -456,7 +456,7 @@ void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
     }
     for (i = 0; i < 7; i++) {
         B647ED4 b;
-        self->pitcherCounts[i] = NumberText_Create(Screen_GetLayer(self, 9), 2, 0x10);
+        self->pitcherCounts[i] = NumberText_Create((void *)Screen_GetLayer(self, 9), 2, 0x10);
         Pane_SetRoot(self->pitcherCounts[i], 0);
         SeasonLayout_GetPicturePosition(&b, 0xd4b, streakPos647[i]);
         Pane_SetPos(self->pitcherCounts[i], &b);
@@ -466,7 +466,7 @@ void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
     }
     for (i = 0; i < 9; i++) {
         B647ED4 b;
-        self->positionCounts[i] = NumberText_Create(Screen_GetLayer(self, 9), 2, 0x10);
+        self->positionCounts[i] = NumberText_Create((void *)Screen_GetLayer(self, 9), 2, 0x10);
         Pane_SetRoot(self->positionCounts[i], 0);
         SeasonLayout_GetPicturePosition(&b, 0xd4b, teamPos647[i]);
         Pane_SetPos(self->positionCounts[i], &b);
@@ -476,7 +476,7 @@ void DraftRosterSummaryMenu_BuildSummaryControls(void *self_) {
     }
     for (j = 0; j < 9; j++) {
         B647ED4 b;
-        self->subPositionCounts[j] = NumberText_Create(Screen_GetLayer(self, 9), 2, 0x10);
+        self->subPositionCounts[j] = NumberText_Create((void *)Screen_GetLayer(self, 9), 2, 0x10);
         Pane_SetRoot(self->subPositionCounts[j], 0);
         SeasonLayout_GetPicturePosition(&b, 0xd4b, totalPos647[j]);
         Pane_SetPos(self->subPositionCounts[j], &b);

@@ -49,7 +49,7 @@ extern u32 lbl_1_data_12A170[2];
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
 #pragma cplusplus reset
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
@@ -337,7 +337,7 @@ extern u8 lbl_1_bss_13610[8];
 #pragma dont_inline on
 extern "C" {
 void LeagueTeamNamePlate_SetBackByIndex(void *, s32); void LeagueTeamNamePlate_SetTeam(void *, s32);
- void NumberText_SetValue(s32, s32, s32, s32);
+ void NumberText_SetValue(void *, s32, s32, s32);
 }
 #define P(o) (*(void **)(self + (o)))
 
@@ -664,7 +664,7 @@ s32 LeagueMatchCard_GetState(void *arg0) {
 extern void StandingsNumber_StyleEqualValue(void *);
 extern void Node_SetColor(void *, void *);
 void LeagueMatchCard_SetScore(u8 *arg0, s32 arg1, s32 arg2) {
-    NumberText_SetValue(((s32 *)(arg0 + 0xF4))[arg1], arg2, 1, 0);
+    NumberText_SetValue((void *)(((s32 *)(arg0 + 0xF4))[arg1]), arg2, 1, 0);
 }
 
 void LeagueMatchCard_SetWinner(u8 *arg0, s32 arg1) {
@@ -797,7 +797,7 @@ void LeagueMainMatchCard_Build(void *arg0) {
 
 extern void LeagueMatchCard_SetMatch();
 void LeagueMainMatchCard_SetGameNumber(u8 *arg0, s32 arg1) {
-    NumberText_SetValue(*(s32 *)(arg0 + 0x114), arg1, 1, 0);
+    NumberText_SetValue((void *)(*(s32 *)(arg0 + 0x114)), arg1, 1, 0);
 }
 
 void LeagueMainMatchCard_SetWins(void *arg0, s32 arg1, s32 arg2) {
@@ -805,7 +805,7 @@ void LeagueMainMatchCard_SetWins(void *arg0, s32 arg1, s32 arg2) {
     if (arg1 == 0) {
         idx = 1;
     }
-    NumberText_SetValue(*(s32 *)((u8 *)arg0 + idx * 4 + 0x114), arg2, 1, 0);
+    NumberText_SetValue((void *)(*(s32 *)((u8 *)arg0 + idx * 4 + 0x114)), arg2, 1, 0);
 }
 
 void LeagueMainMatchCard_SetMatch(void *arg0, u8 *arg1) {

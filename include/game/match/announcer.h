@@ -21,6 +21,19 @@ void *LineupColumn_GetSecondPicture(void *);
 void Announcer_UpdateMatchSetup(void *);
 s32 fn_1_234828(void *);
 void StretchBar_SetPalette(void *, s32, u32);
+void Announcer_CallMatchEnd(void *);
+void Announcer_CallOverFence(void *);
+void Announcer_PlayTrainStart(void *);
+void Announcer_PlayTrainEnd(void *);
+void Announcer_CallHitSign(void *);
+void Announcer_CallGreatCatch(void *);
+void Announcer_CallSafe(void *);
+void Announcer_CallSideChange(void *);
+void Announcer_CallRunsCard(void *);
+void Announcer_CallOuts(void *);
+void Announcer_CallReachedBase(void *);
+void Announcer_CallForcedRun(void *);
+void Announcer_CallInjuredLeaving(void *);
 
 #ifdef __cplusplus
 }

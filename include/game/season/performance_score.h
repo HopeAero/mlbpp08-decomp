@@ -73,6 +73,8 @@ void PlayerTable_SetPinchRunnerRole(u16);
 void PlayerTable_SetDefensiveSubRole(u16);
 void PlayerTable_SetDefensiveLiabilityRole(u16);
 s32 Roster_CountMajorsAtPosition(void *, u8);
+s32 fn_1_59161C(void *);
+s32 PerformanceScore_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

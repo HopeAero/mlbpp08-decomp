@@ -16,11 +16,12 @@
 #include "game/ui/label_and_slides.h"
 #include "engine/2d/palette_anim.h"
 #include "engine/gfx/file_loader.h"
-extern void Picture_Load(void *, s32, s32);
+#include "engine/2d/picture.h"
+#include "engine/file/surf_builder.h"
 extern void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void *lbl_1_data_52AB0[];
 extern u8 lbl_1_bss_BA58[];
-extern void FileLoader_Request(void *, void *);
+extern s32 FileLoader_Request(void *, s32);
 extern void FileLoader_Release(void *, void *);
 #pragma cplusplus on
 class Obj1F01B0 {
@@ -43,9 +44,6 @@ public:
 };
 #pragma cplusplus reset
 extern void *SuccessWindow_Create(void *);
-extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
-extern s32 SurfBuilder_Build(s32, s32);
-extern void Picture_SetData(void *, s32);
 extern u8 *Picture_GetData(void *);
 
 extern s32 SuccessWindow_GetButtonPicture();
@@ -80,7 +78,6 @@ struct L1EFCA8_List { u8 pad[0x16]; u16 count; L1EFCA8_Ent *ents; };
 #pragma cplusplus reset
 typedef struct LayoutEntry { s32 id; f32 x; f32 y; } LayoutEntry;
 extern void *Label_Add(void *, s32, u16);
-extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern s32 SuccessWindow_FadeShade(s32, void *, s32, s32, f32);
 extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 
@@ -439,8 +436,6 @@ extern "C" s32 Text_CountLetters(const u16 *);
 
 #pragma cplusplus on
 
-extern "C" void Picture_Load(void *, s32, s32);
-extern "C" void Picture_SetPaletteOffset(void *, u8);
 const u8 sBlinkColor[4][3] = { { 0x80, 0, 0 }, { 0, 0x80, 0 }, { 0, 0, 0x80 }, { 0, 0, 0 } };
 extern "C" const f32 lbl_1_rodata_1846C;
 
@@ -690,12 +685,11 @@ void FileList_Load(void *arg0)
         if (*p == 0) {
             break;
         }
-        FileLoader_Request(Engine_GetFiles(), (void *)*p++);
+        FileLoader_Request(Engine_GetFiles(), (s32)((void *)*p++));
     }
 }
 
-extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
-extern void FileLoader_Request(void *, void *);
+extern s32 FileLoader_Request(void *, s32);
 /* Tells whether every file of a list has arrived. */
 int FileList_IsLoaded(void *arg0) { return FileLoader_AreLoaded(Engine_GetFiles(), arg0); }
 
@@ -715,7 +709,7 @@ void FileList_Release(void *arg0)
 void fn_1_1F044C(s32 arg0, s32 arg1, struct { s32 id; f32 x; f32 y; } *arg2)
 {
     while (*(s32 *)arg2 != 0) {
-        SurfBuilder_AddFromFileAt(arg0, arg1, arg2->id, (s16)arg2->x, (s16)arg2->y);
+        SurfBuilder_AddFromFileAt((void *)arg0, arg1, arg2->id, (s16)arg2->x, (s16)arg2->y);
         arg2++;
     }
 }
@@ -724,15 +718,12 @@ void fn_1_1F044C(s32 arg0, s32 arg1, struct { s32 id; f32 x; f32 y; } *arg2)
 void SuccessWindow_DrawPictureList(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     LayoutEntry *entry = arg3;
     while (*(s32 *)entry != 0) {
-        SurfBuilder_AddGroupAt(arg1, arg2, entry->id, (s16)entry->x, (s16)entry->y);
+        SurfBuilder_AddGroupAt((void *)arg1, arg2, entry->id, (s16)entry->x, (s16)entry->y);
         entry++;
     }
-    Picture_SetData(arg0, SurfBuilder_Build(arg1, 1));
+    Picture_SetData(arg0, (void *)((s32)SurfBuilder_Build((void *)arg1, 1)));
 }
 
-extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
-extern s32 SurfBuilder_Build(s32, s32);
-extern void Picture_SetData(void *, s32);
 extern u8 *Picture_GetData(void *);
 #pragma optimize_for_size on
 /* Sets how see-through a whole picture is. */
@@ -895,7 +886,7 @@ s32 SuccessWindow_GetButtonPicture(s32 arg0) {
 
 /* Draws the picture of a button at a place. */
 void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SurfBuilder_AddFromFileAt(arg1, 0x10E5, SuccessWindow_GetButtonPicture(arg0), (s16)arg2, (s16)arg3);
+    SurfBuilder_AddFromFileAt((void *)arg1, 0x10E5, SuccessWindow_GetButtonPicture(arg0), (s16)arg2, (s16)arg3);
 }
 
 #pragma cplusplus on
@@ -1193,7 +1184,9 @@ s32 SuccessMatch_GetSeriesGame(void) {
 }
 
 /* Prepares the base of a Success page that loads its own files. */
-void *SuccessPage_Create(void *arg0, s32 arg1, s32 arg2) {
+void *SuccessPage_Create(void *arg0, void *arg1_, void *arg2_) {
+    s32 arg1 = (s32)arg1_;
+    s32 arg2 = (s32)arg2_;
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_52B68);
     *(s32 *)((u8 *)arg0 + 0x38) = arg1;

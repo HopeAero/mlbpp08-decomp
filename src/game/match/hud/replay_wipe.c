@@ -20,6 +20,8 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/system/mode_loader.h"
 #include "engine/gfx/camera.h"
+#include "engine/file/surf_builder.h"
+#include "game/match/hud/pitching_practice_panel.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -166,12 +168,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
-#pragma cplusplus reset
-
-extern void *SurfBuilder_Build(void *, s32);
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Create(s32);
-
 #pragma cplusplus reset
 
 extern void Camera_Destroy(void *, s32);
@@ -327,7 +323,6 @@ extern "C" void Node3D_SetChanged(void *, s32);
 
 #pragma cplusplus reset
 
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -378,8 +373,6 @@ extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void *SurfBuilder_Build(void *, s32);
 
 #pragma dont_inline on
 
@@ -486,11 +479,6 @@ extern void *SurfBuilder_Build(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void *SurfBuilder_Build(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -753,7 +741,6 @@ Made_B61B8 madeEmblems_B61B8[38] = {
     { 0xf11, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
     { 0xf12, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
 };
-extern "C" Color_B61B8 *Math_SetFourFloats(Color_B61B8 *, f32, f32, f32, f32);
 extern "C" Color_B61B8 *Math_SetVec4(Color_B61B8 *, f32, f32, f32);
 extern "C" Color_B61B8 *Math_SetRect(Color_B61B8 *, f32, f32, f32, f32);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
@@ -874,10 +861,10 @@ extern "C" void ReplayWipe_Update(Presentation_B61B8 *self) {
     self->fading = 0;
     if (self->finished == 0 && self->time <= 120.0f) {
         f32 alpha1 = ReplayWipe_GetProgress(self, 0.0f, 30.0f);
-        { Color_B61B8 color; Quad_SetCornerColor(&self->back, 0, Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, alpha1)); }
-        { Color_B61B8 color; Quad_SetCornerColor(&self->back, 1, Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, alpha1)); }
-        { Color_B61B8 color; Quad_SetCornerColor(&self->back, 2, Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, alpha1)); }
-        { Color_B61B8 color; Quad_SetCornerColor(&self->back, 3, Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, alpha1)); }
+        { Color_B61B8 color; Quad_SetCornerColor(&self->back, 0, (Color_B61B8 *)Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, alpha1)); }
+        { Color_B61B8 color; Quad_SetCornerColor(&self->back, 1, (Color_B61B8 *)Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, alpha1)); }
+        { Color_B61B8 color; Quad_SetCornerColor(&self->back, 2, (Color_B61B8 *)Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, alpha1)); }
+        { Color_B61B8 color; Quad_SetCornerColor(&self->back, 3, (Color_B61B8 *)Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, alpha1)); }
         Node_SetAlpha(&self->title, alpha1);
         Node_SetAlpha(&self->upper, alpha1);
         Node_SetAlpha(&self->lower, alpha1);
@@ -971,10 +958,10 @@ extern "C" void ReplayWipe_Update(Presentation_B61B8 *self) {
         f32 done10 = ReplayWipe_GetProgress(self, 90.0f, 120.0f);
         if (0.0f != done10) {
             value = 1.0f - done10;
-            { Color_B61B8 color; Quad_SetCornerColor(&self->back, 0, Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, value)); }
-            { Color_B61B8 color; Quad_SetCornerColor(&self->back, 1, Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, value)); }
-            { Color_B61B8 color; Quad_SetCornerColor(&self->back, 2, Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, value)); }
-            { Color_B61B8 color; Quad_SetCornerColor(&self->back, 3, Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, value)); }
+            { Color_B61B8 color; Quad_SetCornerColor(&self->back, 0, (Color_B61B8 *)Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, value)); }
+            { Color_B61B8 color; Quad_SetCornerColor(&self->back, 1, (Color_B61B8 *)Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, value)); }
+            { Color_B61B8 color; Quad_SetCornerColor(&self->back, 2, (Color_B61B8 *)Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, value)); }
+            { Color_B61B8 color; Quad_SetCornerColor(&self->back, 3, (Color_B61B8 *)Math_SetFourFloats(&color, 0.0f, 0.2f, 0.4f, value)); }
             Node_SetAlpha(&self->title, value);
             Node_SetAlpha(&self->upper, value);
             Node_SetAlpha(&self->lower, value);
@@ -1058,10 +1045,10 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
     self->camera.show(0);
     Screen_AttachNode(&self->back, (void *)&self->camera);
     Quad_SetRect(&self->back, Math_SetRect(&rect, 0.0f, 0.0f, 512.0f, 448.0f));
-    Quad_SetCornerColor(&self->back, 0, Math_SetFourFloats(&back0, 0.0f, 0.2f, 0.4f, 1.0f));
-    Quad_SetCornerColor(&self->back, 1, Math_SetFourFloats(&back1, 0.0f, 0.2f, 0.4f, 1.0f));
-    Quad_SetCornerColor(&self->back, 2, Math_SetFourFloats(&back2, 0.0f, 0.2f, 0.4f, 1.0f));
-    Quad_SetCornerColor(&self->back, 3, Math_SetFourFloats(&back3, 0.0f, 0.2f, 0.4f, 1.0f));
+    Quad_SetCornerColor(&self->back, 0, (Color_B61B8 *)Math_SetFourFloats(&back0, 0.0f, 0.2f, 0.4f, 1.0f));
+    Quad_SetCornerColor(&self->back, 1, (Color_B61B8 *)Math_SetFourFloats(&back1, 0.0f, 0.2f, 0.4f, 1.0f));
+    Quad_SetCornerColor(&self->back, 2, (Color_B61B8 *)Math_SetFourFloats(&back2, 0.0f, 0.2f, 0.4f, 1.0f));
+    Quad_SetCornerColor(&self->back, 3, (Color_B61B8 *)Math_SetFourFloats(&back3, 0.0f, 0.2f, 0.4f, 1.0f));
     self->titleImage = (Image_B61B8 *)SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->titleImage, 0x84F, 0x40000948);
     SurfBuilder_AddGroup(self->titleImage, 0x84F, 0x40000BC8);
@@ -1081,10 +1068,10 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(&self->ray[i], (void *)&self->camera);
         for (j = 0; j < 4; j++) {
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(Color_B61B8 *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(Color_B61B8 *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(Color_B61B8 *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(Color_B61B8 *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             self->rayQuad[i][j] = (Image_B61B8 *)TexQuad_New(&self->ray[i], image, palette, 0x22, &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetIgnoreParent(self->rayQuad[i][j], 0);
             TexQuad_SetSize(self->rayQuad[i][j], 10.0f, 128.0f);
@@ -1101,10 +1088,10 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
         Screen_AttachNode(&self->ring[i], (void *)&self->camera);
         for (j = 0; j < 4; j++) {
             Color_B61B8 d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(Color_B61B8 *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(Color_B61B8 *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(Color_B61B8 *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(Color_B61B8 *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             self->ringQuad[i][j] = (Image_B61B8 *)TexQuad_New(&self->ring[i], image, palette, 0x24, &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetIgnoreParent(self->ringQuad[i][j], 0);
             TexQuad_SetSize(self->ringQuad[i][j], 108.0f, 108.0f);
@@ -1122,10 +1109,10 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
         Screen_AttachNode(&self->plate[i], (void *)&self->camera);
         for (s32 j = 0; j < 3; j++) {
             Color_B61B8 d, c, b, a;
-            cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-            cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerA = *(Color_B61B8 *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerB = *(Color_B61B8 *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerC = *(Color_B61B8 *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+            cornerD = *(Color_B61B8 *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
             self->plateQuad[i][j] = (Image_B61B8 *)TexQuad_New(&self->plate[i], image, palette, 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetIgnoreParent(self->plateQuad[i][j], 0);
             TexQuad_SetSize(self->plateQuad[i][j], size[j][0], size[j][1]);
@@ -1158,10 +1145,10 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
             palette = FileData_LoadPalette(madeEmblems_B61B8[12].file, madeEmblems_B61B8[12].palette[away]);
             {
                 Color_B61B8 d, c, b, a;
-                cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerA = *(Color_B61B8 *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerB = *(Color_B61B8 *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerC = *(Color_B61B8 *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerD = *(Color_B61B8 *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
                 self->emblemQuad[i] = (Image_B61B8 *)TexQuad_New(&self->emblem[i], image, palette, 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
                 TexQuad_SetIgnoreParent(self->emblemQuad[i], 0);
                 TexQuad_SetSize(self->emblemQuad[i], emblemSize_B61B8[0], emblemSize_B61B8[1]);
@@ -1173,10 +1160,10 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
             palette = FileData_LoadPalette(entry->file, entry->palette);
             {
                 Color_B61B8 d, c, b, a;
-                cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerA = *(Color_B61B8 *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerB = *(Color_B61B8 *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerC = *(Color_B61B8 *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerD = *(Color_B61B8 *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
                 self->emblemQuad[i] = (Image_B61B8 *)TexQuad_New(&self->emblem[i], image, palette, 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
                 TexQuad_SetIgnoreParent(self->emblemQuad[i], 0);
                 TexQuad_SetSize(self->emblemQuad[i], emblemSize_B61B8[0], emblemSize_B61B8[1]);
@@ -1189,10 +1176,10 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
             palette = FileData_LoadPalette(entry->file, entry->palette[color]);
             {
                 Color_B61B8 d, c, b, a;
-                cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerA = *(Color_B61B8 *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerB = *(Color_B61B8 *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerC = *(Color_B61B8 *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerD = *(Color_B61B8 *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
                 self->emblemQuad[i] = (Image_B61B8 *)TexQuad_New(&self->emblem[i], image, palette, 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
                 TexQuad_SetIgnoreParent(self->emblemQuad[i], 0);
                 TexQuad_SetSize(self->emblemQuad[i], emblemSize_B61B8[0], emblemSize_B61B8[1]);
@@ -1210,10 +1197,10 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
             }
             {
                 Color_B61B8 d, c, b, a;
-                cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-                cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerA = *(Color_B61B8 *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerB = *(Color_B61B8 *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerC = *(Color_B61B8 *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+                cornerD = *(Color_B61B8 *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
                 self->emblemQuad[i] = (Image_B61B8 *)TexQuad_New(&self->emblem[i], image, palette, 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
                 TexQuad_SetIgnoreParent(self->emblemQuad[i], 0);
                 TexQuad_SetSize(self->emblemQuad[i], emblemSize_B61B8[0], emblemSize_B61B8[1]);
@@ -1226,10 +1213,10 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
     Screen_AttachNode(&self->leaf, (void *)&self->camera);
     for (s32 i = 0; i < 9; i++) {
         Color_B61B8 d, c, b, a;
-        cornerA = *Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerB = *Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerC = *Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
-        cornerD = *Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerA = *(Color_B61B8 *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerB = *(Color_B61B8 *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerC = *(Color_B61B8 *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
+        cornerD = *(Color_B61B8 *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
         self->leafQuad[i] = (Image_B61B8 *)TexQuad_New(&self->leaf, leafImage, leafPalette, 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
         TexQuad_SetIgnoreParent(self->leafQuad[i], 0);
         TexQuad_SetSize(self->leafQuad[i], leaves_B61B8[i].width, leaves_B61B8[i].height);

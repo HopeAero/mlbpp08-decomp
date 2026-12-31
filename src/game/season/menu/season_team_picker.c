@@ -14,6 +14,11 @@
 #include "game/season/ui/team_player_info_list.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/team_logo.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/menu/boot_scene.h"
+#include "game/menu/keyboard.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/text_picture.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -21,7 +26,6 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 
 extern void TeamPicker_Add(void *, s32, s32, s32, s32, s32, void *);
 extern s32 TeamPicker_GetLeagueGroup(s32);
-extern void *ScrollListBase_GetContentNode(void *);
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16S;
 extern void TeamPicker_StepBack(void *, void *, int);
 extern s32 Input_IsTeamRightPressed(s32);
@@ -36,7 +40,6 @@ extern void TeamPicker_StartPreviousGroup(void *);
 typedef struct { u8 pad0[0x38]; s32 f38[2]; u8 pad40[0x658 - 0x40]; s32 f658[2]; void *f660[7]; } Unk5BB3D0;
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 /* list screen refreshed by TradeReportList_DrawVisibleRows: eleven visible rows over up to 30 entries */
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 #pragma cplusplus on
 struct Unk5C2F8C;
 typedef int (Unk5C2F8C::*Unk5C2F8CFn)();
@@ -92,7 +95,7 @@ void *SeasonTeamWordmark_Create(void *, void *, void *, void *);
 extern void *fn_1_23EFAC(void *, s32);
 extern void *lbl_1_data_14F740[];
 extern void __destroy_arr(void *, void *, int, int);
-extern void PlayerNameCard_PlaceParts(void *, void *, void *);
+extern void PlayerNameCard_PlaceParts(void *, s32, s32 *);
 extern void *WindowHolder_Access(void *);
 extern void Window_Clear(void *);
 extern void Window_AddPanelByPair(void *, void *, void *, int, int);
@@ -167,7 +170,6 @@ public:
 };
 #pragma cplusplus reset
 
-s32 ScrollListBase_GetIndex(u8 *);
 extern void *WindowHolder_Destroy(void *, s32);
 
 extern void *lbl_1_data_14F7F0[];
@@ -188,8 +190,8 @@ void PlayerRowHolder_InitNull(void *arg0);
 void *RosterIdList_Create(void *arg0);
 s32 Match_IsSeasonMode(void);
 s32 Match_IsLifeMode(void);
-extern void *Season_GetShownTeam(void *, s32, s32);
-s32 MatchTeam_GetSeasonTeam(s32);
+extern s32 Season_GetShownTeam(s32, s32, s32);
+s32 MatchTeam_GetSeasonTeam(u8 *);
 void TeamWordmark_ShowSeasonTeam(void *, s32, s32);
 extern void *CursorFrameHolder_Destroy(void *, s32);
 extern void *ScrollList_Destroy(void *, s32);
@@ -259,20 +261,20 @@ extern "C" void *SeasonTeamWordmark_New(void *arg0, void *arg1, void *arg2) {
 void fn_1_5B9E8C(void) {
 }
 
-void TeamWordmark_ShowMatchTeam(void *arg0, s32 arg1) {
+void TeamWordmark_ShowMatchTeam(void *arg0, u8 *arg1_) {
+    s32 arg1 = (s32)arg1_;
     if (Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsLifeMode()) {
-        TeamWordmark_ShowSeasonTeam(arg0, MatchTeam_GetSeasonTeam(arg1), 2);
+        TeamWordmark_ShowSeasonTeam(arg0, MatchTeam_GetSeasonTeam((u8 *)arg1), 2);
     }
 }
 
 extern s32 Season_IsArrangePlace(void *);
 extern s32 fn_1_9CFF0(void);
 extern u32 TeamWordmark_GetFile(s32);
-extern s32 TeamWordmark_GetLeagueFile(void *);
 s32 TeamWordmark_GetSeasonFile(void *arg0, s32 arg1) {
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
         s32 v = 0;
-        s32 t = (s32)Season_GetShownTeam(arg0, 4, arg1);
+        s32 t = (s32)Season_GetShownTeam((s32)arg0, 4, arg1);
         if (Season_IsArrangePlace(arg0) != 0) {
             v = Season_GetArrangeRecord(arg0);
             if (fn_1_9CFF0() == 0) {
@@ -290,28 +292,25 @@ s32 TeamWordmark_GetSeasonFile(void *arg0, s32 arg1) {
     return 0;
 }
 
-extern s32 fn_1_CCBD8(s32);
-extern void Arrange_CopyRecord(u8 *, s32);
 extern void TeamWordmark_ShowArrangeTeam(void *, u8 *, s32, s32);
 extern void fn_1_23FABC(void *, s32, s32, s32);
-extern void TeamWordmark_ShowLeagueTeam(void *, s32);
 #pragma use_lmw_stmw on
 void TeamWordmark_ShowSeasonTeam(void *arg0, s32 arg1, s32 arg2) {
-    extern s32 Team_GetLeague(s32);
-    extern s32 Team_GetDivision(s32);
+    extern s32 Team_GetLeague(void *);
+    extern s32 Team_GetDivision(void *);
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
         s32 a;
         s32 b;
         s32 kind;
         s32 player;
 
-        kind = (s32)Season_GetShownTeam((void *)arg1, 4, arg2);
-        a = Team_GetLeague(arg1);
-        b = Team_GetDivision(arg1);
+        kind = (s32)Season_GetShownTeam((s32)arg1, 4, arg2);
+        a = Team_GetLeague((void *)arg1);
+        b = Team_GetDivision((void *)arg1);
         player = 0;
         if (Season_IsArrangePlace((void *)arg1) != 0) {
             player = Season_GetArrangeRecord((void *)arg1);
-            if (fn_1_9CFF0() == 0 && fn_1_CCBD8(player) == 0) {
+            if (fn_1_9CFF0() == 0 && fn_1_CCBD8((void *)player) == 0) {
                 player = 0;
             }
         }
@@ -320,7 +319,7 @@ void TeamWordmark_ShowSeasonTeam(void *arg0, s32 arg1, s32 arg2) {
 
             ArrangeTeam_CreatePlayers(rec);
             memset(rec, 0, sizeof(rec));
-            Arrange_CopyRecord(rec + 0x42, player);
+            Arrange_CopyRecord(rec + 0x42, (void *)player);
             rec[0] = 1;
             rec[2] = kind;
             TeamWordmark_ShowArrangeTeam(arg0, rec, a, b);
@@ -329,7 +328,7 @@ void TeamWordmark_ShowSeasonTeam(void *arg0, s32 arg1, s32 arg2) {
             fn_1_23FABC(arg0, kind, a, b);
         }
     } else if (Match_IsLeagueMode() != 0) {
-        TeamWordmark_ShowLeagueTeam(arg0, arg1);
+        TeamWordmark_ShowLeagueTeam(arg0, (void *)arg1);
     }
 }
 #pragma use_lmw_stmw reset
@@ -419,13 +418,12 @@ extern "C" void TeamPlayerScrollList_Build(u8 *arg0, void *arg1) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void *CursorFrameHolder_Get_38AA84(void *);
-extern "C" void ScrollList_InitByIds(void *, void *, s32, s32, s32, s32, s32);
+extern "C" void ScrollList_InitByIds(void *, s32, void *, s32 *, s32, s32, s32);
 extern "C" void RosterSort_SortIdsByLevel(u16 *, s32, void *);
 extern "C" int RosterIdList_Add(void *, u16 *);
 extern "C" void RosterIdList_GetAt(void *);
 extern "C" int PlayerRowHolder_Access(int *);
-extern "C" void PlayerNameCard_ShowPlayer(int, u16);
-extern "C" void ScrollListBase_AddRowNode(void *, int, int);
+extern "C" void PlayerNameCard_ShowPlayer(void *, void *);
 extern "C" void ScrollList_UpdateVisibleNodes(void *, int);
 extern "C" void TeamPlayerScrollList_Fill(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *team = (void *)Season_GetMode()->vf28();
@@ -433,7 +431,7 @@ extern "C" void TeamPlayerScrollList_Fill(u8 *arg0, s32 arg1, s32 arg2, s32 arg3
     s32 n = Roster_CountPlayers(team);
     u16 *buf;
 
-    ScrollList_InitByIds(arg0, CursorFrameHolder_Get_38AA84(arg0 + 0x960), arg1, arg2, arg3, n, arg4);
+    ScrollList_InitByIds(arg0, (s32)CursorFrameHolder_Get_38AA84(arg0 + 0x960), (void *)arg1, (s32 *)arg2, arg3, n, arg4);
     buf = (u16 *)Memory_NewArray(n * 2);
     for (i = 0; i < n; i++) {
         buf[i] = fn_1_107A00(team, i, 0x2C);
@@ -442,8 +440,8 @@ extern "C" void TeamPlayerScrollList_Fill(u8 *arg0, s32 arg1, s32 arg2, s32 arg3
     for (s32 j = 0; j < n; j++) {
         RosterIdList_Add(arg0 + 0x968, &buf[j]);
         u16 *id = ((u16 *(*)(void *, s32))RosterIdList_GetAt)(arg0 + 0x968, j);
-        PlayerNameCard_ShowPlayer(PlayerRowHolder_Get((int *)(arg0 + 0x8B0) + j), *id);
-        ScrollListBase_AddRowNode(arg0, PlayerRowHolder_Access((int *)(arg0 + 0x8B0) + j), 1);
+        PlayerNameCard_ShowPlayer((void *)(PlayerRowHolder_Get((int *)(arg0 + 0x8B0) + j)), (void *)*id);
+        ScrollListBase_AddRowNode(arg0, (void *)(PlayerRowHolder_Access((int *)(arg0 + 0x8B0) + j)), 1);
     }
     if (buf != 0) {
         Memory_DeleteArray(buf);
@@ -468,7 +466,7 @@ void TeamPlayerScrollList_LayoutRows(u8 *arg0, void *arg1, void *arg2) {
     int *p = (int *)(arg0 + 0x8B0);
     int i;
     for (i = 0; i < 0x2C; i++) {
-        PlayerNameCard_PlaceParts((void *)PlayerRowHolder_Get(p), arg1, arg2);
+        PlayerNameCard_PlaceParts((void *)PlayerRowHolder_Get(p), (s32)arg1, (s32 *)arg2);
         p++;
     }
 }
@@ -498,8 +496,7 @@ void *TeamPlayerScrollList_GetIdList(void *arg0) {
 
 s32 TeamPlayerScrollList_GetSelectedPlayer(u8 *arg0) {
     extern s32 TeamPlayerScrollList_GetPlayerAt(u8 *, s32);
-    s32 ScrollListBase_GetIndex(u8 *);
-    return TeamPlayerScrollList_GetPlayerAt(arg0, ScrollListBase_GetIndex(arg0));
+    return TeamPlayerScrollList_GetPlayerAt(arg0, (s32)ScrollListBase_GetIndex(arg0));
 }
 
 extern void ScrollList_Update(void *);
@@ -695,13 +692,7 @@ s32 SeasonTeamPicker_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 void SeasonTeamPicker_AddToLeague(void *arg0, s32 arg1, s32 arg2);
-extern s32 Team_IsLeagueLogo(s32);
-extern s32 Team_IsAllStar(s32);
 extern s32 TeamPicker_GetGroup(s32, s32, s32);
-void Team_IsArrange(void *);
-extern s32 Team_IsClubOrExpansion(s32);
-extern s32 Team_IsFreePlayerPage(s32);
-extern s32 Team_IsNone(s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 void SeasonTeamPicker_AddTeam(void *self, int mode, s32 kind, u32 id) {
@@ -711,7 +702,7 @@ void SeasonTeamPicker_AddTeam(void *self, int mode, s32 kind, u32 id) {
         SeasonTeamPicker_AddToLeague(self, mode, (s32)id);
         return;
     }
-    n = (s32)Season_GetShownTeam((void *)id, 1, 0);
+    n = (s32)Season_GetShownTeam((s32)id, 1, 0);
     if (Season_IsArrangePlace((void *)id) != 0 && n == 0x92) {
         n = 0x21;
     }
@@ -768,19 +759,17 @@ void SeasonTeamPicker_AddToLeague(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma dont_inline reset
 
-extern s32 Team_IsMlb(void *);
-extern s32 Team_GetMlbLeague(void *);
 void SeasonTeamPicker_AddSeasonTeam(void *arg0, void *arg1) {
-    void *p = Season_GetShownTeam(arg1, 1, 0);
+    void *p = (void *)Season_GetShownTeam((s32)arg1, 1, 0);
     s32 v;
-    if (Team_IsMlb(p) != 0) {
-        switch (Team_GetMlbLeague(p)) {
+    if (Team_IsMlb((s32)p) != 0) {
+        switch (Team_GetMlbLeague((s32)p)) {
         case 0: v = 0; break;
         case 1: v = 1; break;
         default: v = 2; break;
         }
     } else {
-        Team_IsArrange(p);
+        Team_IsArrange((s32)p);
         v = 2;
     }
     TeamPicker_Add(arg0, 0, 0, v, 4, 1, arg1);
@@ -942,12 +931,6 @@ s32 SeasonTeamPicker_GetPreviousGroupTeam(u8 *arg0) {
 
 extern s32 Team_IsInLeague(s32, s32);
 extern s32 Team_IsInDivision(s32, s32, s32);
-extern void ScrollListBase_ClearCustomSteps(void *);
-extern void ScrollListBase_Init(u8 *, void *, s32);
-extern void ScrollListBase_InitClip(u8 *, s32);
-extern u8 ScrollListBase_IsActive(void *);
-extern void ScrollListBase_SetPosition(void *, void *);
-extern void ScrollListBase_SetVisible(void *, void *);
 extern s32 ScrollList_GetMovedFlag(void *);
 extern s32 ScrollList_IsCursorActive(const void *);
 extern s32 ScrollList_IsFocusedObject(void *, void *);
@@ -1105,14 +1088,14 @@ extern "C" void SeasonTeamPicker_AddTeamsAndGroups(void *arg0) {
 #pragma cplusplus reset
 
 extern s32 *Season_GetDivisionTeams(s32, s32);
-extern s32 Season_CountDivisionTeams(s32, s32);
+extern s32 Season_CountDivisionTeams(void *, s32);
 extern void SeasonTeamPicker_AddTeam(void *, int, s32, u32);
 #pragma use_lmw_stmw on
 void SeasonTeamPicker_AddLeagueTeams(void *arg0, s32 arg1) {
     s32 i;
     for (i = 0; i < 3; i++) {
         s32 *p = Season_GetDivisionTeams(arg1, i);
-        s32 n = Season_CountDivisionTeams(arg1, i);
+        s32 n = Season_CountDivisionTeams((void *)arg1, i);
         s32 j;
         for (j = 0; j < n; j++) {
             SeasonTeamPicker_AddTeam(arg0, arg1, i, *p);

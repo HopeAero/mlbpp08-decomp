@@ -18,6 +18,7 @@
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/match/game_root.h"
+#include "engine/file/file_data.h"
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
@@ -128,7 +129,7 @@ class Obj3A1048 { public: virtual void vf08(); virtual void vf0C(); virtual void
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
 #pragma cplusplus reset
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 
 extern f32 lbl_1_rodata_28DD8[];
 extern const f32 lbl_1_rodata_28DDC[];
@@ -1002,7 +1003,6 @@ extern "C" void LeagueRankRow_Build(u8 *self) {
 #pragma dont_inline reset
 
 extern s32 lbl_1_data_12B378[6];
-extern "C" s32 FileData_LoadPalette(s32, s32);
 #pragma use_lmw_stmw on
 extern "C" void LeagueRankRow_LoadPalettes(u8 *arg0) {
     s32 *a = (s32 *)arg0;
@@ -1010,7 +1010,7 @@ extern "C" void LeagueRankRow_LoadPalettes(u8 *arg0) {
     u8 *q = arg0;
     s32 i;
     for (i = 0; i < 6; i++) {
-        a[0x4A] = FileData_LoadPalette(0x945, lbl_1_data_12B378[i]);
+        a[0x4A] = (s32)FileData_LoadPalette(0x945, lbl_1_data_12B378[i]);
         a++;
         *(s32 **)(q + 0xFC) = b;
         b++;
@@ -1046,7 +1046,7 @@ extern "C" void LeagueRankRow_ShowGamesBehind(char *arg0, f32 arg1) {
 extern "C" void LeagueRankRow_ShowMagicNumber(char *arg0, s32 arg1) {
     (*(Obj3A1048 **)(arg0 + 0xf4))->vf10(1);
     (*(Obj3A1048 **)(arg0 + 0xe8))->vf10(1);
-    NumberText_SetValue(*(s32 *)(arg0 + 0xf4), arg1, 1, 0);
+    NumberText_SetValue((void *)(*(s32 *)(arg0 + 0xf4)), arg1, 1, 0);
     (*(Obj3A1048 **)(arg0 + 0xec))->vf10(0);
 }
 #pragma cplusplus reset

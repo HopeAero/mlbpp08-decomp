@@ -21,6 +21,8 @@
 #include "game/match/hud/formation_menu.h"
 #include "game/save/save_jobs.h"
 #include "game/save/save_port.h"
+#include "engine/file/surf_builder.h"
+#include "game/success/success_window.h"
 
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
@@ -45,7 +47,6 @@ extern u32 lbl_1_data_5F730[];
 
 extern void SuccessItem_ShowIconAt(void *, s32, s32, s32, s32);
 extern s32 lbl_1_data_5B860[];
-extern void SurfBuilder_AddFromFile(s32, s32, s32);
 extern void *lbl_1_data_5B808[];
 extern void __destroy_arr(void *, void (*)(void *, int), u32, u32);
 extern void Picture_Load(void *, s32, s32);
@@ -64,11 +65,8 @@ public:
 #pragma cplusplus reset
 extern s32 SuccessItem_FindGearSlot(void *, s32, s32);
 
-extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
 
 extern u32 SuccessShop_Slide(void*, int);
-extern int SurfBuilder_Create(int);
-extern void SurfBuilder_AddGroup(int, int, int);
 
 #pragma cplusplus on
 struct V21DA9C {
@@ -76,12 +74,7 @@ struct V21DA9C {
     virtual void vf10(int); virtual void vf14();
 };
 #pragma cplusplus reset
-extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
-extern void SuccessWindow_ShowText(void *, s32, s32, s32);
-extern s32 SuccessWindow_FadeShade(s32, void *, s32, s32, f32);
-extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
-extern s32 SurfBuilder_Build(s32, s32);
-extern void Picture_SetData(s32, s32);
+extern void Picture_SetData(void *, void *);
 
 typedef struct ItemPair221F54 {
     u8 a;
@@ -130,15 +123,12 @@ extern void SuccessShop_FillSellPage(void *, int);
 #include "item_data.h"
 const s16 sTable1A4C0[4] = { 0xDD, 0x110, 0x114, -1 };
 const s16 sTable1A4C8[5] = { 0xEE, 0x100, 0x107, 0x107, -1 };
-extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
 extern void SuccessShop_DrawBonus(void *, s32, s32, s32, s32, s32);
 extern s16 *Layout_GetArea(s32, s32);
 extern u8 lbl_1_bss_E854[];
 extern s16 lbl_1_data_5B298[];
 extern s16 lbl_1_data_5B288[];
-extern void SuccessWindow_DrawPictureList(void *, s32, s32, void *);
 extern void SuccessShop_DrawLine(void *, s32);
-extern void SuccessWindow_DrawButton(s32, void *, s32, s32);
 extern s32 Player_IsUsed(void *);
 extern s32 lbl_1_bss_93B8;
 extern s32 gSuccessFreeBatters;
@@ -264,7 +254,6 @@ extern "C" void __construct_array(void *, s32 (*)(s32), void *(*)(void *, int), 
 struct S1FC120Obj {
     virtual ~S1FC120Obj();
 };
-extern "C" s32 Text_CountLetters(const u16 *);
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -279,7 +268,6 @@ extern "C" s32 Text_CountLetters(const u16 *);
 
 #pragma cplusplus on
 
-extern "C" void Picture_SetClipSides(void *, s32, s32, s32, s32);
 
 extern "C" {
 }
@@ -294,7 +282,6 @@ extern "C" {
 
 #pragma use_lmw_stmw on
 
-extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void SuccessTabButtons_Place(void *, s32, void *, s32, s32, s32, s32);
 
@@ -335,7 +322,6 @@ extern u8 lbl_1_bss_E854[4];
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void SuccessWindow_SetupShade(void *, void *, s32, s32);
 
 #pragma cplusplus on
 
@@ -673,8 +659,8 @@ extern "C" void SuccessShop_Refresh(void *arg0, s32 mode) {
         if (g != 0) {
             SuccessWindow_AddTitleBar(g, (void *)p->x74[0]);
         }
-        SuccessWindow_DrawButton(0, (void *)p->x74[0], 0x1E, 0x4C);
-        SuccessWindow_DrawButton(1, (void *)p->x74[0], 0x1CA, 0x4C);
+        SuccessWindow_DrawButton(0, (s32)p->x74[0], 0x1E, 0x4C);
+        SuccessWindow_DrawButton(1, (s32)p->x74[0], 0x1CA, 0x4C);
         SuccessWindow_DrawPictureList(p->x94[0], p->x74[0], 0x10F3, sTable5AEB0);
         SuccessWindow_DrawPictureList(p->x94[1], p->x74[1], 0x10F3, sTable5B000[p->x107]);
         SuccessWindow_DrawPictureList(p->x94[2], p->x74[2], 0x10F3, sTable5AFAC);
@@ -699,7 +685,7 @@ extern "C" void SuccessShop_Refresh(void *arg0, s32 mode) {
     ((void (*)(void *, s32, s32, s32, s32))SuccessShop_DrawMoney)(p, 4, p->x11C, 0x166, 0x77);
     for (l = 3; l < 6; l++) {
         if (p->xB4 & (1 << l)) {
-            Picture_SetData((s32)p->x94[l], SurfBuilder_Build(p->x74[l], 1));
+            Picture_SetData((void *)p->x94[l], (void *)((s32)SurfBuilder_Build((void *)p->x74[l], 1)));
             p->x94[l]->v10(1);
         }
     }
@@ -711,21 +697,21 @@ extern u32 lbl_1_data_5B154[];
 /* Draws one picture of its own set on a layer of the shop. */
 void SuccessShop_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     u16 *flags = (u16 *)(arg0 + 0xB4);
-    SurfBuilder_AddGroupAt(*(s32 *)(arg0 + 0x74 + arg1 * 4), 0x10F3, lbl_1_data_5B120[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x74 + arg1 * 4)), 0x10F3, lbl_1_data_5B120[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
 /* Draws a digit or small sign on a layer of the shop. */
 void SuccessShop_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     u16 *flags = (u16 *)(arg0 + 0xB4);
-    SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + 0x74 + arg1 * 4), 0x10F3, lbl_1_data_5B178[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x74 + arg1 * 4)), 0x10F3, lbl_1_data_5B178[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
 /* Draws one picture of the common set on a layer of the shop. */
 void SuccessShop_DrawFramePicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     u16 *flags = (u16 *)(arg0 + 0xB4);
-    SurfBuilder_AddGroupAt(*(s32 *)(arg0 + 0x74 + arg1 * 4), 0xEF5, lbl_1_data_5B154[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x74 + arg1 * 4)), 0xEF5, lbl_1_data_5B154[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
@@ -741,7 +727,7 @@ extern "C" void SuccessShop_DrawButtons(u8 *arg0) {
         delete obj;
         *(S1FC120Obj **)(arg0 + 0x8C) = 0;
     }
-    *(s32 *)(arg0 + 0x8C) = SurfBuilder_Create(0x40);
+    *(s32 *)(arg0 + 0x8C) = (s32)SurfBuilder_Create(0x40);
     if (*(s32 *)(arg0 + 0x6C) == 0) {
         base = 0;
         x = 0x2F;
@@ -757,7 +743,7 @@ extern "C" void SuccessShop_DrawButtons(u8 *arg0) {
     }
     SuccessShop_DrawPicture(arg0, 6, 6, 0, 0);
     SuccessShop_DrawPicture(arg0, 6, 7, 0, 0);
-    Picture_SetData(*(s32 *)(arg0 + 0xAC), SurfBuilder_Build(*(s32 *)(arg0 + 0x8C), 1));
+    Picture_SetData((void *)(*(s32 *)(arg0 + 0xAC)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x8C)), 1)));
     (*(V21DA9C **)(arg0 + 0xAC))->vf10(1);
 }
 #pragma dont_inline reset
@@ -854,7 +840,7 @@ extern "C" void SuccessShop_DrawDescription(void *arg0) {
             }
             SuccessShop_DrawBonus(arg0, i, r->kind[i], v, 0x80, 0x178);
         }
-        Picture_SetData((s32)((S *)arg0)->xB0, SurfBuilder_Build(((S *)arg0)->x90, 1));
+        Picture_SetData((void *)((s32)((S *)arg0)->xB0), (void *)((s32)SurfBuilder_Build((void *)(((S *)arg0)->x90), 1)));
         ((S *)arg0)->xB0->v10(1);
     }
 }
@@ -864,7 +850,7 @@ extern "C" void SuccessShop_DrawDescription(void *arg0) {
 #pragma dont_inline on
 /* Writes a text in the box below. */
 extern "C" void SuccessShop_ShowHelp(u8 *arg0, s32 arg1) {
-    SuccessWindow_ShowText(*(void **)(arg0 + 0xE0), arg1, 0x23, 0x167);
+    SuccessWindow_ShowText(*(void **)(arg0 + 0xE0), (void *)arg1, 0x23, 0x167);
     (*(V21DA9C **)(arg0 + 0xB0))->vf10(0);
 }
 
@@ -1100,7 +1086,7 @@ extern "C" void SuccessShop_DrawLine(void *arg0, s32 i) {
         c = 3;
     }
     ((s32 (*)(s32, s32, s32, s32, s32))SuccessShop_DrawFramePicture)((s32)(arg0), (s32)(3), (s32)(c), (s32)(0x84), (s32)(y + 0xA7));
-    SuccessWindow_ShowText(w->b, t, 0x91, (y + 0xAF));
+    SuccessWindow_ShowText(w->b, (void *)t, 0x91, (y + 0xAF));
     ((s32 (*)(s32, s32, s32, s32, s32))SuccessShop_DrawPicture)((s32)(arg0), (s32)(3), (s32)(0xC), (s32)(0), (s32)(y));
     if (p->x6C == 0) {
         c = SuccessShop_GetBuyPrice(arg0, id);
@@ -1191,7 +1177,7 @@ extern "C" void SuccessItem_AddIcon(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         a = 0xC13;
         b = lbl_1_data_5F538[(u32)(arg0 - 0x29)];
     }
-    SurfBuilder_AddFromFileAt(arg1, a, b, arg2, arg3);
+    SurfBuilder_AddFromFileAt((void *)arg1, a, b, arg2, arg3);
 }
 
 extern "C" void SuccessShop_DrawMoneyDigit(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
@@ -1227,7 +1213,7 @@ extern "C" void SuccessShop_DrawMoney(u8 *p, s32 slot, s32 v, s32 x, s32 y) {
 
 /* Draws one digit or sign of an amount of money. */
 extern "C" void SuccessShop_DrawMoneyDigit(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + arg1 * 4 + 0x74), 0x109B, lbl_1_data_5B860[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x74)), 0x109B, lbl_1_data_5B860[arg2], arg3, arg4);
 }
 
 /* Builds the arrows and the scroll bar of the shop. */
@@ -1335,8 +1321,8 @@ extern "C" void SuccessShop_DrawCursor(void *arg0) {
             p->x38 = 0;
         }
         p->x38 = (s32)SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(p->x38, 0x10F3, lbl_1_data_5B120[a]);
-        Picture_SetData((s32)p->x3C, SurfBuilder_Build(p->x38, 1));
+        SurfBuilder_AddGroup((void *)p->x38, 0x10F3, lbl_1_data_5B120[a]);
+        Picture_SetData((void *)p->x3C, (void *)((s32)SurfBuilder_Build((void *)p->x38, 1)));
         Pane_SetPosXY(p->x3C, (f32)lbl_1_data_5B268[p->x40][0], (f32)lbl_1_data_5B268[p->x40][1]);
         a = 1;
     } else {
@@ -1350,9 +1336,9 @@ extern "C" void SuccessShop_DrawCursor(void *arg0) {
 /* Builds the mark for yes or no in the shop's questions. */
 extern "C" void SuccessShop_BuildAnswerMark(u8 *arg0) {
     *(void **)(arg0 + 0xF4) = Picture_AddEmpty(*(void **)(arg0 + 0x94));
-    *(s32 *)(arg0 + 0xF0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(*(s32 *)(arg0 + 0xF0), 0xEF5, 0x4000C704);
-    Picture_SetData(*(s32 *)(arg0 + 0xF4), SurfBuilder_Build(*(s32 *)(arg0 + 0xF0), 1));
+    *(s32 *)(arg0 + 0xF0) = (s32)SurfBuilder_Create(0x40);
+    SurfBuilder_AddFromFile((void *)(*(s32 *)(arg0 + 0xF0)), 0xEF5, 0x4000C704);
+    Picture_SetData((void *)(*(s32 *)(arg0 + 0xF4)), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0xF0)), 1)));
     (*(V21DA9C **)(arg0 + 0xF4))->vf10(0);
     arg0[0xF8] = 0;
     arg0[0xFB] = 0;

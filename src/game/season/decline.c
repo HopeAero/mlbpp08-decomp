@@ -16,11 +16,12 @@
 #include "game/season/ui/weekly_award_row.h"
 #include "game/season/player_search.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/season/contract_offers.h"
+#include "game/season/player_generator.h"
+#include "game/season/player_stat_records.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
-extern void TraitRule_CompareValue(void *, void *, s32, s32);
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
-extern s32 TraitRule_GetArgCount(s32);
 #pragma cplusplus on
 struct Unk5C2F8C;
 typedef int (Unk5C2F8C::*Unk5C2F8CFn)();
@@ -176,10 +177,7 @@ void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-#pragma cplusplus  on
-extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 
-#pragma cplusplus reset
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
@@ -249,8 +247,6 @@ extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 
 #pragma dont_inline reset
 
-extern s32 StatKind_GetSeasonValue(s32, u16);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -261,7 +257,6 @@ extern s32 StatKind_GetSeasonValue(s32, u16);
 
 #pragma use_lmw_stmw on
 
-extern s32 StatKind_GetSeasonValue(s32, u16);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -461,9 +456,7 @@ void Decline_InitRanking(void *arg0) {
 
 #pragma cplusplus on
 extern "C" s32 PlayerRanking_GetPlayer(void *, s32);
-extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 extern "C" void Decline_LowerByStats(void *, u16);
-extern "C" void Decline_RemoveTraits(u16);
 #pragma cplusplus on
 const s32 lbl_1_rodata_3CC08[21] = { 35, 40, 0, 41, 42, 1, 42, 43, 2, 43, 45, 3, 45, 50, 4, 50, 55, 5, 55, 100, 6 };
 const s32 lbl_1_rodata_3CC5C[21] = { 35, 42, 0, 42, 44, 1, 44, 45, 2, 45, 47, 3, 47, 50, 4, 50, 55, 5, 55, 100, 6 };
@@ -485,7 +478,7 @@ extern "C" void Decline_RunYear(Obj5C29B0 *arg0) {
             s32 best = 0;
             s32 j;
             for (j = 0; j < 3; j++) {
-                s32 v = StatKind_GetSeasonValue(ids.id[j], (u16)id);
+                s32 v = StatKind_GetSeasonValue(ids.id[j], (void *)((u16)id));
                 if (v > best) {
                     best = v;
                 }
@@ -495,7 +488,7 @@ extern "C" void Decline_RunYear(Obj5C29B0 *arg0) {
             } else {
                 Decline_LowerByStats(arg0, (u16)id);
             }
-            Decline_RemoveTraits((u16)id);
+            Decline_RemoveTraits((void *)((u16)id));
         }
     }
 }
@@ -553,7 +546,7 @@ void Decline_LowerByStats(void *p0, u16 p1_) {
     for (i = 0; i < 8; i++, e++) {
         cur = Player_GetValueByKey(e->x0, (s32)p1_);
         if (cur > e->x18) {
-            a = StatKind_GetSeasonValue(e->x4, (s32)p1_);
+            a = StatKind_GetSeasonValue(e->x4, (void *)p1_);
             a = Decline_CalcTargetValue((Unk5C2E14 *)e, a, ((s32(*)(s32))PlayerValue_GetMax)(e->x0));
             {
                 id = e->x1d != 0 ? a - Decline_CalcAgeLoss(p0, (void *)e->x0, v, (s32 *)lbl_1_rodata_3CC08, 7) : a - Decline_CalcAgeLoss(p0, (void *)e->x0, v, (s32 *)lbl_1_rodata_3CC5C, 7);
@@ -629,8 +622,6 @@ s32 Decline_CalcTargetValue(Unk5C2E14 *arg0, s32 arg1, s32 arg2) {
     return (d > arg0->min) ? d : arg0->min;
 }
 
-extern void *TraitRuleCheck_Create(void *);
-extern s32 Decline_HasTrait(void *, s32);
 extern void *DeclineTraitCheck_RunRules(void *, void *, s32, s32);
 extern void *AllStarPanel_Destroy(void *, s32);
 extern void *lbl_1_data_14FFD4[];
@@ -643,7 +634,6 @@ void *DeclineTraitCheck_Create(void *arg0) {
     return arg0;
 }
 
-extern void TraitRuleCheck_Destroy(void *, int);
 s32 DeclineTraitCheck_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         TraitRuleCheck_Destroy((void *)arg0, 0);
@@ -653,7 +643,7 @@ s32 DeclineTraitCheck_Destroy(s32 arg0, int arg1) {
 }
 
 void *DeclineTraitCheck_CheckTrait(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (Decline_HasTrait((void *)arg1, arg2) != 0) {
+    if (Decline_HasTrait((void *)arg1, (void *)arg2) != 0) {
         return DeclineTraitCheck_RunRules(arg0, DeclineTraitCheck_GetRules(arg1), arg2, arg3);
     }
     return 0;
@@ -669,7 +659,7 @@ extern "C" void *DeclineTraitCheck_RunRules(void *arg0, void *arg1, s32 arg2, s3
     ((Unk5C2F8C *)arg0)->unk8 = 0;
     for (i = 0; i < ((Unk5C2F8C *)arg0)->unk4->count; i++) {
         s32 idx = ((Unk5C2F8C *)arg0)->unk4->list[((Unk5C2F8C *)arg0)->unk8];
-        s32 n = TraitRule_GetArgCount(idx);
+        s32 n = (s32)TraitRule_GetArgCount(idx);
         ((Unk5C2F8C *)arg0)->unk8++;
         if (!(((Unk5C2F8C *)arg0)->*((Unk5C2F8CFn *)lbl_1_data_14FFB0)[idx])()) {
             ret = 0;
@@ -728,8 +718,6 @@ void* DeclineTraitCheck_GetRules(s32 arg0) {
     return ((u8 *)gDeclineTraitRules) + arg0 * 8;
 }
 
-extern int TraitRule_RollChance(u32);
-extern int TraitRule_CheckAbility(void *, s32, s32);
 extern void *AllStarPanel_Create(void *);
 extern void *AllStarGroupPlayers_Create(void *);
 extern void *AllStarGroupPlayers_Destroy(void *, int);

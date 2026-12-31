@@ -7,6 +7,7 @@
 #include "engine/2d/pane.h"
 #include "engine/file/file_data.h"
 #include "game/roster/pitch_chart.h"
+#include "engine/file/surf.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -863,8 +864,6 @@ extern "C" void *Picture_ResolveData(s32, u32);
 extern "C" void *Surf_Create(s32, s32, s32, s32, s32);
 extern "C" void *StretchFrame_GetColorStep(void *, s32);
 typedef struct { u8 pad[0x18]; s16 *rect; s32 *c; s32 *d; } Window722D8;
-extern "C" void Surf_SetTextures(void *, s32, s32);
-extern "C" void Surf_SetPalettes(void *, s32, s32);
 extern "C" void Surf_SetQuadArea(void *, s32, s16, s16, s16, s16, s16, s16, s32);
 static inline s32 outside722D8(u32 i) {
     s32 bad = 1;
@@ -887,13 +886,13 @@ static inline void loadWindow722D8(u8 *self) {
             q = StretchFrame_GetKindInfo(*(s32 *)(self + 0xE8));
             part = q ? partOf722D8(q, i, 8) : 0;
         }
-        Surf_SetTextures(*(void **)(self + 0xE0), part->c[0], part->c[1]);
-        Surf_SetPalettes(*(void **)(self + 0xE0), part->d[0], part->d[1]);
+        Surf_SetTextures((u32 *)(*(void **)(self + 0xE0)), (s32)part->c[0], (s32)part->c[1]);
+        Surf_SetPalettes((u32 *)(*(void **)(self + 0xE0)), (s32)part->d[0], (s32)part->d[1]);
         s16 *r = part->rect;
         Surf_SetQuadArea(*(void **)(self + 0xE0), i, r[2], r[3], r[6], r[7], r[8] - r[6], r[9] - r[7], 0);
     }
     Picture_SetData(*(void **)(self + 0xDC), *(u8 **)(self + 0xE0) + 0x1C);
-    Surf_SetPalettes(*(void **)(self + 0xE0), 1, (s32)(self + 0xE4));
+    Surf_SetPalettes((u32 *)(*(void **)(self + 0xE0)), 1, (s32)((self + 0xE4)));
 }
 static inline void setWindow722D8(u8 *self, s32 mode) {
     *(s32 *)(self + 0xE8) = mode;

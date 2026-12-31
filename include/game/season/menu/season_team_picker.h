@@ -34,6 +34,8 @@ s32 SeasonTeamPicker_GetNextTeam(u8 *);
 s32 SeasonTeamPicker_GetPreviousTeam(void *);
 s32 SeasonTeamPicker_GetNextGroupTeam(u8 *);
 s32 SeasonTeamPicker_GetPreviousGroupTeam(u8 *);
+s32 SeasonTeamPicker_GetTeam(void *);
+void TeamWordmark_ShowMatchTeam(void *, u8 *);
 
 #ifdef __cplusplus
 }

@@ -18,11 +18,14 @@
 #include "game/season/season_dates.h"
 #include "game/season/ui/team_player_info_list.h"
 #include "game/sound/commentary.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_ranking.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 void *AwardEntry_CopyExtendedEntry_5A5700(u8 *dst, u8 *src);
 int PlayerPool_GetCount(u8 *arg0);
 void *IdList_Get_5A56B0(void *arg0, int arg1);
-void PlayerRanking_SetTieBreakByPosition(void *, int);
-void PlayerSearch_SetCandidates(void *, void *, int, int);
 s32 SearchSession_ApplyCriteria(void *);
 #pragma cplusplus on
 struct fn_1_5A3604_cls {
@@ -70,7 +73,6 @@ int SearchRowPictureList_AddBlock(void *);
 int SearchRowPictureList_Append(s32 *, s32 *);
 typedef struct { int v[7]; } Tbl7;
 typedef struct { int v[20]; } Tbl20;
-void PlayerList_SortByKey(void *, s32, s32);
 s16 PlayerRanking_GetPlayer(void *, s32);
 
 #pragma cplusplus on
@@ -458,21 +460,20 @@ extern "C" u16 Contract_GetSalary(s32);
 extern "C" u8 Contract_GetYears(s32);
 extern "C" u8 Contract_GetYearsWithTeam(s32);
 extern "C" u8 PlayerTable_GetThrowingHand(s32);
-extern "C" u8 PlayerTable_GetPitchSpeed(s32);
+extern "C" s32 PlayerTable_GetPitchSpeed(void *);
 extern "C" u8 Pitch_KmhToMph(u8);
-extern "C" u8 PlayerTable_GetControl(s32);
-extern "C" u8 PlayerTable_GetStamina(s32);
+extern "C" u8 PlayerTable_GetControl(void *);
+extern "C" u8 PlayerTable_GetStamina(void *);
 extern "C" s32 Ability_GetLetter(s32, u8);
-extern "C" void GradeIcon_SetPicture(void *, s32);
 extern "C" u8 PlayerTable_GetRoleAptitude(s32, s32);
 extern "C" u8 PlayerTable_GetBattingSide(s32);
-extern "C" u8 PlayerTable_GetTrajectory(s32);
-extern "C" u8 PlayerTable_GetContact(s32);
-extern "C" u8 PlayerTable_GetPower(s32);
-extern "C" u8 PlayerTable_GetRunSpeed(s32);
-extern "C" u8 PlayerTable_GetArmStrength(s32);
-extern "C" u8 PlayerTable_GetFielding(s32);
-extern "C" u8 PlayerTable_GetErrorResistance(s32);
+extern "C" u8 PlayerTable_GetTrajectory(void *);
+extern "C" u8 PlayerTable_GetContact(void *);
+extern "C" u8 PlayerTable_GetPower(void *);
+extern "C" u8 PlayerTable_GetRunSpeed(void *);
+extern "C" u8 PlayerTable_GetArmStrength(void *);
+extern "C" u8 PlayerTable_GetFielding(void *);
+extern "C" u8 PlayerTable_GetErrorResistance(void *);
 extern "C" u8 PlayerTable_GetMainPosition(s32);
 extern "C" u8 PackedPlayer_GetOtherPosition(void *, s32);
 typedef struct Tmp_5A0E38 { u8 b[0x8c]; } Tmp_5A0E38;
@@ -503,11 +504,11 @@ extern "C" void SearchResultRow_ShowPlayer(u8 *self, s32 arg1) {
     NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)6), Contract_GetYearsWithTeam(arg1), 1, 0);
     Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)7), 0x279, yesNoPictures5A0E38[PlayerTable_GetThrowingHand(arg1)]);
     Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)8), 0x279, labelPictures5A0E38[3]);
-    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)8), Pitch_KmhToMph(PlayerTable_GetPitchSpeed(arg1)), 1, 0);
-    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)9), rankIcons5A0E38[Ability_GetLetter(3, PlayerTable_GetControl(arg1))]);
-    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)9), PlayerTable_GetControl(arg1), 1, 0);
-    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)10), rankIcons5A0E38[Ability_GetLetter(4, PlayerTable_GetStamina(arg1))]);
-    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)10), PlayerTable_GetStamina(arg1), 1, 0);
+    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)8), Pitch_KmhToMph(PlayerTable_GetPitchSpeed((void *)arg1)), 1, 0);
+    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)9), rankIcons5A0E38[Ability_GetLetter(3, PlayerTable_GetControl((void *)arg1))]);
+    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)9), PlayerTable_GetControl((void *)arg1), 1, 0);
+    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)10), rankIcons5A0E38[Ability_GetLetter(4, PlayerTable_GetStamina((void *)arg1))]);
+    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)10), PlayerTable_GetStamina((void *)arg1), 1, 0);
     if (PlayerTable_GetRoleAptitude(arg1, 0)) {
         Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)13), 0x279, stylePictures5A0E38[0]);
     } else if (PlayerTable_GetRoleAptitude(arg1, 1)) {
@@ -518,20 +519,20 @@ extern "C" void SearchResultRow_ShowPlayer(u8 *self, s32 arg1) {
         Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)13), 0x279, stylePictures5A0E38[3]);
     }
     Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)14), 0x279, formPictures5A0E38[PlayerTable_GetBattingSide(arg1)]);
-    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)15), levelIcons5A0E38[PlayerTable_GetTrajectory(arg1)]);
-    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)15), PlayerTable_GetTrajectory(arg1) + 1, 1, 0);
-    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)16), rankIcons5A0E38[Ability_GetLetter(2, PlayerTable_GetContact(arg1))]);
-    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)16), PlayerTable_GetContact(arg1), 1, 0);
-    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)17), rankIcons5A0E38[Ability_GetLetter(0, PlayerTable_GetPower(arg1))]);
-    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)17), PlayerTable_GetPower(arg1), 1, 0);
-    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)18), rankIcons5A0E38[Ability_GetLetter(1, PlayerTable_GetRunSpeed(arg1))]);
-    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)18), PlayerTable_GetRunSpeed(arg1), 1, 0);
-    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)19), rankIcons5A0E38[Ability_GetLetter(1, PlayerTable_GetArmStrength(arg1))]);
-    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)19), PlayerTable_GetArmStrength(arg1), 1, 0);
-    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)20), rankIcons5A0E38[Ability_GetLetter(1, PlayerTable_GetFielding(arg1))]);
-    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)20), PlayerTable_GetFielding(arg1), 1, 0);
-    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)21), rankIcons5A0E38[Ability_GetLetter(1, PlayerTable_GetErrorResistance(arg1))]);
-    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)21), PlayerTable_GetErrorResistance(arg1), 1, 0);
+    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)15), levelIcons5A0E38[PlayerTable_GetTrajectory((void *)arg1)]);
+    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)15), PlayerTable_GetTrajectory((void *)arg1) + 1, 1, 0);
+    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)16), rankIcons5A0E38[Ability_GetLetter(2, PlayerTable_GetContact((void *)arg1))]);
+    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)16), PlayerTable_GetContact((void *)arg1), 1, 0);
+    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)17), rankIcons5A0E38[Ability_GetLetter(0, PlayerTable_GetPower((void *)arg1))]);
+    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)17), PlayerTable_GetPower((void *)arg1), 1, 0);
+    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)18), rankIcons5A0E38[Ability_GetLetter(1, PlayerTable_GetRunSpeed((void *)arg1))]);
+    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)18), PlayerTable_GetRunSpeed((void *)arg1), 1, 0);
+    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)19), rankIcons5A0E38[Ability_GetLetter(1, PlayerTable_GetArmStrength((void *)arg1))]);
+    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)19), PlayerTable_GetArmStrength((void *)arg1), 1, 0);
+    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)20), rankIcons5A0E38[Ability_GetLetter(1, PlayerTable_GetFielding((void *)arg1))]);
+    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)20), PlayerTable_GetFielding((void *)arg1), 1, 0);
+    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)21), rankIcons5A0E38[Ability_GetLetter(1, PlayerTable_GetErrorResistance((void *)arg1))]);
+    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)21), PlayerTable_GetErrorResistance((void *)arg1), 1, 0);
     v = PlayerTable_GetMainPosition(arg1);
     if (v) {
         GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)1), mainSkillIcons5A0E38[v]);
@@ -779,11 +780,7 @@ extern "C" void SearchResultRow_ShowColumns(u8 *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" Obj5A1F68 *Picture_AddEmpty(void *);
-extern "C" Obj5A1F68 *GradeIcon_CreateIn(void *);
-extern "C" Obj5A1F68 *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void NumberText_SetColor(void *, s32);
 extern "C" int SearchRowPictureList_Add(void *, void *);
 extern "C" void SearchRowGradeList_Add(void *, void *);
 extern "C" void SearchRowNumberList_Add(void *, void *);
@@ -791,14 +788,14 @@ extern "C" void SearchRowNumberList_Add(void *, void *);
 extern "C" void SearchResultRow_Build(void *arg0) {
     s32 i;
     for (i = 0; i < 27; i++) {
-        Obj5A1F68 *a = Picture_AddEmpty(arg0);
+        Obj5A1F68 *a = (Obj5A1F68 *)Picture_AddEmpty(arg0);
         a->vf10(0);
         SearchRowPictureList_Add((u8 *)arg0 + 0xDC, &a);
-        Obj5A1F68 *b = GradeIcon_CreateIn(arg0);
+        Obj5A1F68 *b = (Obj5A1F68 *)GradeIcon_CreateIn(arg0);
         Pane_SetRoot(b, 0);
         b->vf10(0);
         SearchRowGradeList_Add((u8 *)arg0 + 0x1F4, &b);
-        Obj5A1F68 *c = NumberText_Create(arg0, 0, 0x10);
+        Obj5A1F68 *c = (Obj5A1F68 *)NumberText_Create(arg0, 0, 0x10);
         c->vf10(0);
         Pane_SetRoot(c, 0);
         NumberText_SetAlign(c, 1);
@@ -1316,8 +1313,6 @@ void *SearchSession_Create(void *);
 void* SearchSession_Get(void) { return gSearchSession[0]; }
 
 extern void *lbl_1_data_14DD78[];
-void *PlayerRanking_Create(void *);
-void *PlayerRanking_Destroy(void *, s32);
 void *memset(void *, int, unsigned long);
 void *SearchSession_Create(void *arg0) {
     u8 *self = arg0;
@@ -1403,9 +1398,7 @@ void SearchSession_SetChosenPlayer(u8 *arg0, u16 arg1) {
     *(s16 *)(arg0 + 0xAF0) = arg1;
 }
 #pragma cplusplus on
-extern "C" void PlayerSearch_FillFromAllTeams(void *, s32, u8, u8, u8, u8);
 extern "C" s32 PlayerList_FillFromTeam(...);
-extern "C" void PlayerSearch_FillFromDivision(void *, s32, s32, s32, u8, u8, u8);
 class V5A34EC { public: virtual void m0(); virtual void m1(); };
 extern "C" void SearchSession_Run(u8 *self) {
     s32 x;
@@ -1457,7 +1450,7 @@ extern "C" void SearchSession_RunAmong(u8 *arg0, void *arg1) {
     } else {
         v = 6;
     }
-    PlayerSearch_SetCandidates(arg0 + 0xAF8, arg1, v, 1);
+    PlayerSearch_SetCandidates((u8 *)(arg0 + 0xAF8), (s32)arg1, v, 1);
     SearchSession_ApplyCriteria(arg0);
 }
 #pragma cplusplus reset
@@ -1473,9 +1466,6 @@ typedef struct { u8 pad[0x704]; s32 n; u16 x708[100]; } S5A3694;
 extern "C" {
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-extern void PlayerSearch_SetSavedNameFilter(void *, void *);
-extern void PlayerSearch_SetLastNameFilter(void *, void *);
-extern void PlayerSearch_SetFirstNameFilter(void *, void *);
 extern void PlayerSearch_SetAbilityFilter(void *, int);
 extern int PlayerSearch_GetResultId(void *, int);
 int SearchSession_ToAbilityGrade(void *arg0, int arg1);
@@ -1619,8 +1609,6 @@ void SeasonFeats_UpdateLeaders(void) {
     }
 }
 
-void PlayerRanking_FillFromLeagueModeTeams(void *);
-void PlayerRanking_FillFromLeague(void *, s32);
 void SeasonFeats_FindBatterLeaders(s32, void *, u8 *);
 u8 *StreakLeaders_GetEntry(u8 *arg0, s32 arg1);
 void SeasonFeats_FindPitcherLeaders(s32, void *, u8 *);
@@ -1691,9 +1679,6 @@ struct Entry5A4608 {
     u16 unk26;
 };
 extern "C" void *memset(void *, int, unsigned long);
-extern "C" void PlayerRanking_SortByStat(void *, s32, s32, s32);
-extern "C" s32 PlayerRanking_GetRankedCount(void *);
-extern "C" s32 PlayerRanking_GetScore(void *, s32);
 extern "C" VObj5A4608 *Season_GetMode(void);
 extern "C" void SeasonPlayerRecord_LoadIdentity(void *, u16);
 extern "C" u32 Player_GetSeasonHitlessRun(u16);
@@ -1935,7 +1920,6 @@ u32 SeasonPitching_GetLongestSaveStreak(void *arg0) {
 
 extern u8 MatchTeam_GetSeasonTeam(u8 *);
 extern void *fn_1_7132E8(void);
-extern void PlayerPool_SetLeague(void *, void *);
 extern void SeasonFeats_CheckTeam(char *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void PlayerPool_Clear(u8 *arg0);
 typedef struct { u8 b[0xB8]; } Lbl1EC50;
@@ -2004,18 +1988,12 @@ unsigned int Player_SetLastMatchErrors(void *arg0, int arg1);
 int SeasonFeats_HitTwoHomersInInning(void *arg0, u32 arg1);
 void Player_HasBattingFeat(void *arg0, int arg1);
 void Player_SetBattingFeat(void *arg0, s32 arg1, s32 arg2);
-void *SeasonFeats_GetBattingFeat(void *, s32, s32);
 s32 SeasonFeats_FindBattingFeat(void *arg0, s32 arg1, u32 arg2);
 void FeatEntry_Set(u8 *arg0, u16 *arg1, u16 arg2, u32 arg3, u32 arg4);
 void *FeatEntry_Copy(u8 *arg0, u8 *arg1);
 u16 PlayerPool_GetPlayer(u8 *arg0, int arg1);
 #pragma use_lmw_stmw on
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } F5A4AAC;
-extern void SeasonFeats_SetBattingFeat(void *, s32, s32, void *);
-extern void SeasonFeats_SetBattingFeatCount(void *, s32, s32);
-extern void SeasonFeats_AddBattingFeatCount(void *, s32);
-extern void SeasonFeats_ClearBattingFeatRow(void *, s32);
-extern void *Screen_AttachNodeAt(void *, void *, s32);
 extern void Pane_Update(void *);
 extern void Pane_Draw(void *);
 extern void Pane_UpdateMatrix(void *);
@@ -2351,7 +2329,6 @@ void *AwardEntry_CopyExtendedEntry_5A5700(u8 *dst, u8 *src) {
 #pragma dont_inline reset
 void Player_HasPitchingFeat(s32 arg0, s32 arg1);
 void Player_SetPitchingFeat(void *arg0, s32 arg1, s32 arg2);
-void *SeasonFeats_GetPitchingFeat(void *, s32, s32);
 s32 SeasonFeats_FindPitchingFeat(void *arg0, s32 arg1, u32 arg2);
 void FeatEntry_Set(u8 *arg0, u16 *arg1, u16 arg2, u32 arg3, u32 arg4);
 void *FeatEntry_Copy(u8 *arg0, u8 *arg1);
@@ -2359,10 +2336,6 @@ u16 PlayerPool_GetPlayer(u8 *arg0, int arg1);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } F5A5754;
-extern void SeasonFeats_SetPitchingFeat(void *, s32, s32, void *);
-extern void SeasonFeats_SetPitchingFeatCount(void *, s32, s32);
-extern void SeasonFeats_AddPitchingFeatCount(void *, s32);
-extern void SeasonFeats_ClearPitchingFeatRow(void *, s32);
 void SeasonFeats_CheckPitchingFeat(void *p, s32 kind, const Team5A4AAC *team, u8 idx, s32 a, s32 b, s32 c) {
     u8 t1[0x2c];
     u8 t2[0x2c];
@@ -2552,8 +2525,6 @@ s32 SeasonFeats_FindPitchingFeat(void *arg0, s32 arg1, u32 arg2) {
     return -1;
 }
 
-extern s32 Match_GetSide(s32);
-extern u8 *Match_GetPlateAppearance(s32, s32);
 extern s32 Match_GetHitBases(s32);
 #pragma use_lmw_stmw on
 int SeasonFeats_HitTwoHomersInInning(void *arg0, u32 arg1) {
@@ -2562,7 +2533,7 @@ int SeasonFeats_HitTwoHomersInInning(void *arg0, u32 arg1) {
     int prev;
     int count;
     int i;
-    flag = Match_GetSide(0) != (s32)arg0;
+    flag = (s32)Match_GetSide(0) != (s32)arg0;
     info = *(u8 **)((u8 *)arg0 + arg1 * 0x2c + 0x10c);
     prev = 0;
     count = 0;

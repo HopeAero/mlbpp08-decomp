@@ -66,7 +66,7 @@ public:
 #pragma cplusplus reset
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void PositionBadge_SetPosition(void *, void *);
+extern void PositionBadge_SetPosition(void *, u8);
 extern u8 *gMatch;
 void PitchChart_AttachTo(void *, void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
@@ -504,7 +504,7 @@ extern "C" s32 Match_IsLeagueMode(void);
 extern "C" s32 Match_IsLifeMode(void);
 extern "C" s32 Practice_IsBatting(void);
 extern "C" s32 Practice_IsFullBatting(void);
-extern "C" s32 MatchLoad_IsOnField(u32);
+extern "C" void *MatchLoad_IsOnField(s32 *);
 extern "C" u16 Match_GetPlayerAverage(void *, u8);
 extern "C" u16 Match_GetPlayerHomeRuns(void *, u8);
 extern "C" u16 Match_GetPlayerRunsBattedIn(void *, u8);
@@ -568,7 +568,7 @@ extern "C" void BatterPanel_SetData(Board_8AD48 *self, u8 side, u8 orderNumber, 
             name->setText(self->text, self->textStyle, 6);
             PlayerPlate_SetForm(self->name, self->colour);
         }
-        if (self->mark != 0 && MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
+        if (self->mark != 0 && (s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
             FormIcon_SetPicture(self->mark, self->markValue);
         }
     }
@@ -581,7 +581,7 @@ extern "C" void BatterPanel_SetData(Board_8AD48 *self, u8 side, u8 orderNumber, 
         }
     }
     if (self->position != 0) {
-        PositionBadge_SetPosition(self->position, (void *)(u8)(self->positionValue % 13));
+        PositionBadge_SetPosition(self->position, (u8)((void *)(u8)(self->positionValue % 13)));
         self->position->show(1);
         if (Match_IsHomeRunMode() != 0) {
             self->position->show(0);
@@ -679,7 +679,7 @@ extern "C" void BatterPanel_Build(void *arg0) {
     /* the record */
     Screen_AttachNode(&self->recordNode, (void *)&self->all);
     Pane_SetRoot(&self->recordNode, 0);
-    if (MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
+    if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         if (gAtBat[0x375D8] == 1) {
             pos = Layout_GetPlace(0x78, 0x40048974);
             self->places[0].x = pos[0];
@@ -710,7 +710,7 @@ extern "C" void BatterPanel_Build(void *arg0) {
     }
     Pane_SetPosXY(&self->recordNode, self->places[0].x, self->places[0].y);
     self->recordTexture = SurfBuilder_Create(0x40);
-    if (MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
+    if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         SurfBuilder_AddGroup(self->recordTexture, 0x78, 0x40009434);
         SurfBuilder_AddGroup(self->recordTexture, 0x78, 0x400097B8);
     } else {
@@ -738,9 +738,9 @@ extern "C" void BatterPanel_Build(void *arg0) {
     NumberText_SetColor(self->runsBatted, 3);
     pos = Layout_GetPlace(0x78, 0x400065B0);
     Pane_SetPosXY(self->runsBatted, pos[0], pos[1]);
-    if (MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
+    if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         self->position = (Part_8AD48 *)PositionBadge_New(&self->recordNode);
-        PositionBadge_SetPosition(self->position, (void *)10);
+        PositionBadge_SetPosition(self->position, 10);
         Pane_SetRoot(self->position, 0);
         pos = Layout_GetPlace(0x78, 0x400065A4);
         Pane_SetPosXY(self->position, pos[0], pos[1]);
@@ -749,7 +749,7 @@ extern "C" void BatterPanel_Build(void *arg0) {
     /* the name */
     Screen_AttachNode(&self->nameNode, (void *)&self->all);
     Pane_SetRoot(&self->nameNode, 0);
-    if (MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
+    if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         if (gAtBat[0x375D8] == 1) {
             pos = Layout_GetPlace(0x78, 0x40048970);
             self->places[2].x = pos[0];
@@ -780,7 +780,7 @@ extern "C" void BatterPanel_Build(void *arg0) {
     }
     Pane_SetPosXY(&self->nameNode, self->places[2].x, self->places[2].y);
     self->nameTexture = SurfBuilder_Create(0x40);
-    if (MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
+    if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         SurfBuilder_AddGroup(self->nameTexture, 0x78, 0x40008D78);
     } else {
         SurfBuilder_AddGroup(self->nameTexture, 0x78, 0x40008E7C);
@@ -799,7 +799,7 @@ extern "C" void BatterPanel_Build(void *arg0) {
     self->name->setText(letters, 7, 6);
     pos = Layout_GetPlace(0x78, 0x40006588);
     Pane_SetPosXY(self->name, pos[0], pos[1]);
-    if (MatchLoad_IsOnField(MatchLoad_Get()) != 0) {
+    if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         self->mark = (Part_8AD48 *)FormIcon_New(&self->nameNode, self->owner);
         Pane_SetRoot(self->mark, 0);
         pos = Layout_GetPlace(0x78, 0x4000658C);

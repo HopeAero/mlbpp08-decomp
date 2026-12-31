@@ -13,6 +13,7 @@
 #include "game/model/model_files.h"
 #include "game/roster/player_card.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/screen.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -72,7 +73,6 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10();
 };
 #pragma cplusplus reset
-extern void Screen_AttachNode(void *, s32);
 extern u8 *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_94F0[];
@@ -280,7 +280,7 @@ void RunnerMarkers_Build(void * p_, void * arg1_) {
 
     p->x38 = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(p->x38, 0x78, 0x40044274);
-    Screen_AttachNode(p->x40, arg1);
+    Screen_AttachNode(p->x40, (void *)arg1);
     Picture_SetData(p->x40, SurfBuilder_Build(p->x38, 1));
     r = Layout_GetPlace(0x78, 0x40041db0);
     Pane_SetPosXY(p->x40, r[0], r[1]);
@@ -293,12 +293,12 @@ void RunnerMarkers_Build(void * p_, void * arg1_) {
         p->x1c0[i].b.p = p->x140;
     }
     for (i = 0; i < 4; i++) {
-        Screen_AttachNode(&p->x200[i].a, (s32)p->x40);
+        Screen_AttachNode(&p->x200[i].a, (void *)p->x40);
         Picture_SetAutoPos(&p->x200[i].a, 0);
         Pane_SetRoot(&p->x200[i].a, 0);
         ((void (*)(void *, void *))Picture_SetPalettes)(&p->x200[i].a, &p->x1c0[i].a);
         ((C8A494 *)&p->x200[i].a)->v2(0);
-        Screen_AttachNode(&p->x200[i].b, (s32)p->x40);
+        Screen_AttachNode(&p->x200[i].b, (void *)p->x40);
         Picture_SetAutoPos(&p->x200[i].b, 0);
         Pane_SetRoot(&p->x200[i].b, 0);
         ((void (*)(void *, void *))Picture_SetPalettes)(&p->x200[i].b, &p->x1c0[i].b);

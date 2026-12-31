@@ -23,6 +23,7 @@ s32 BatterAnim_IsContactFrame(void *);
 void *CatcherAnim_Create(void *);
 s32 BatterAnim_Start(void *, s32);
 void BatterAnim_SetSeeThrough(void *, s32, s32);
+void BatterAnim_SetModel(void *, void *, s32, s32, s32, void *);
 
 #ifdef __cplusplus
 }

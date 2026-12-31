@@ -7,6 +7,7 @@
 #include "pair.h"
 #include "game/roster/pitch_chart.h"
 #include "game/season/ui/season_own_part_panel.h"
+#include "game/season/day_simulator.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -20,7 +21,6 @@ void OfficeStadiumPicture_ShowCurrent(void *);
 #ifdef __cplusplus
 }
 #endif
-s32 Season_GetUserTeam(void);
 extern void *Window_New(void);
 extern void Window_AddPicture(void *, s32, u32, s32, s32);
 
@@ -213,7 +213,6 @@ typedef struct Info691160 {
 void Window_Clear(void *);
 void Window_SetImmediateDraw(void *, s32);
 void Window_FlushBatch(void *);
-s32 Season_GetUserTeam(void);
 s32 Season_GetTeamStadium(s32);
 u32 OfficeStadiumPicture_GetStadiumFile(u32 arg0) {
     u32 i = arg0 - 1;
@@ -270,7 +269,7 @@ void OfficeStadiumPicture_ShowCurrent(void *arg0) {
         u8 unkB;
     } info;
     info.unk0 = Finance_GetBalanceTier();
-    info.unk4 = Season_GetTeamStadium(Season_GetUserTeam());
+    info.unk4 = Season_GetTeamStadium((s32)Season_GetUserTeam());
     info.unk8 = SeasonTrophies_GetDivisionTitles() != 0;
     info.unk9 = SeasonTrophies_GetDivisionSeries() != 0;
     info.unkA = SeasonTrophies_GetPennants() != 0;

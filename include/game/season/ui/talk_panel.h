@@ -32,6 +32,7 @@ void *SpeechWindows_New(void *);
 s32 SpeechWindows_IsEmpty(void *);
 u8 SpeechWindows_MustLeave(void *);
 void TradePanel_New(void *, void *, void *);
+void SpeechWindows_SetScreen(void *, void *, s32);
 
 #ifdef __cplusplus
 }

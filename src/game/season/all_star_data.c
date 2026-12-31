@@ -38,11 +38,11 @@ extern void *AllStar_GetCandidate(void);
 extern void *Player_GetTeam(void);
 extern void *Team_GetLeague(void);
 extern void AllStarPlayer_SetFigures(void *, s32, void *);
-extern void AllStar_SetVotes(void *, void *);
+extern void AllStar_SetVotes(void *, s32);
 extern void AllStar_StoreCandidate(void *, s32, void *, void *);
 extern const unsigned char gAllStarVotePositions[];
 #pragma use_lmw_stmw on
-extern void AllStar_CountPlayers(void *);
+extern s32 AllStar_CountPlayers(s32);
 extern void *PlayerTable_GetById(void *);
 extern void AllStar_AddPlayer(void *, void *);
 void *AllStarPlayer_InitWithVotes(void *arg0, void *arg1);
@@ -99,7 +99,7 @@ void AllStar_GetSides(void *arg0, s32 *arg1, s32 *arg2) {
 }
 
 void AllStar_CountLeaguePlayers(void *arg0) {
-    AllStar_CountPlayers(arg0);
+    AllStar_CountPlayers((s32)arg0);
 }
 
 void AllStar_AddPlayerEntry(void *arg0, void *arg1, void *arg2) {
@@ -117,10 +117,10 @@ void *AllStarPlayer_InitWithVotes(void *arg0, void *arg1) {
     return arg0;
 }
 
-extern void *AllStar_GetPlayerEntry(void *, s32);
+extern u8 *AllStar_GetPlayerEntry(s32 *, s32);
 #pragma dont_inline on
 u16 AllStar_GetPlayerId(void *arg0, s32 arg1) {
-    return *(u16 *)((char *)AllStar_GetPlayerEntry(&arg0, arg1) + 0x1c);
+    return *(u16 *)((char *)AllStar_GetPlayerEntry((s32 *)&arg0, arg1) + 0x1c);
 }
 
 extern void AwardEntry_SetPlayer(void *, void *);
@@ -153,7 +153,7 @@ void AllStar_StoreVoteCandidate(void *arg0, s32 arg1, void *arg2, void *arg3, vo
         }
         AllStarPlayer_SetFigures(arg2, flag, buf);
         *(void **)(buf + 0x28) = arg4;
-        AllStar_SetVotes(arg2, arg4);
+        AllStar_SetVotes(arg2, (s32)arg4);
         AllStar_StoreCandidate(arg0, arg1, arg3, buf);
     }
 }
@@ -262,7 +262,8 @@ void **AskingSalaryBase_Init(void **arg0) {
     return arg0;
 }
 
-int AskingSalaryBase_Destroy(int arg0, int arg1) {
+int AskingSalaryBase_Destroy(void *arg0_, int arg1) {
+    int arg0 = (int)arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete();

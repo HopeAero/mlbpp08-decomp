@@ -2,8 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 #include "game/edit/form_menu.h"
+#include "game/match/match_task.h"
 
-extern void __register_global_object(void *, void *, void *);
 static u8 reg0[0x10], obj0[0xA0];
 static u8 reg1[0x10], obj1[0xA0];
 static u8 reg2[0x10], obj2[0xA0];

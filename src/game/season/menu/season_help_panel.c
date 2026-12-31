@@ -12,6 +12,12 @@
 #include "game/season/season_mode_tools.h"
 #include "game/season/ui/bonus_mark_effect.h"
 #include "game/ui/stretch_frame.h"
+#include "engine/2d/pane.h"
+#include "game/season/season_scenes.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_character.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/scroll_window.h"
 typedef struct Tbl13BF88 { s32 unk0; s32 *unk4; s32 *unk8; s32 unkC; } Tbl13BF88;
 typedef struct S69051C { char pad[0x108]; void *u108; f32 u10C; f32 u110; } S69051C;
 void *SeasonHelpTopicList_Free(void *, int);
@@ -48,7 +54,6 @@ struct VObj08 {
 };
 #pragma cplusplus reset
 __declspec(weak) void Math_ClearVec4(void *point) { f32 *v = (f32 *)point; v[0] = v[1] = v[2] = 0.0f; v[3] = 1.0f; }
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 extern void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 void Pane_SetPos(void *, void *);
 void SeasonLayout_GetPicturePosition(void *, s32, u32);
@@ -165,10 +170,7 @@ extern "C" {
 
 #pragma dont_inline reset
 
-extern void *ScrollListBase_GetLayerNode(void *, s32);
-extern void Pane_SetRoot(void *, s32);
 
-extern void ScrollListBase_AddRowNode(void *, void *, s32);
 
 #pragma dont_inline on
 
@@ -230,13 +232,15 @@ s32 HelpText_CountPages(s32 arg0) {
 }
 
 /* Gives the title of a page of the Season help. */
-void *HelpText_GetTitle(s32 arg0, s32 arg1) {
+void *HelpText_GetTitle(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     return FileData_GetAddress(0xF2D, lbl_1_data_15ED20[arg0]->unk4[arg1]);
 }
 
 extern void *lbl_1_data_15EE18[];
 /* Gives the text of a page of the Season help. */
-void *HelpText_GetBody(s32 arg0, s32 arg1) {
+void *HelpText_GetBody(void *arg0_, s32 arg1) {
+    s32 arg0 = (s32)arg0_;
     return FileData_GetAddress(0xF2D, lbl_1_data_15ED20[arg0]->unk8[arg1]);
 }
 
@@ -320,18 +324,12 @@ typedef struct Arg68F208 {
 } Arg68F208;
 #pragma cplusplus on
 extern "C" void *TabPanel_New(void *, s32, s32);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void TabPanel_SetTabPictures(void *, s32, s32 *, s32);
-extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, void *);
-extern "C" void PageArrows_MoveIconsToLayout(void *, s32, void *);
 extern "C" s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 extern "C" void *ScrollList_New(void *, void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
-extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void *ScrollListBase_GetLayerNode(void *, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
-extern "C" s32 Pane_GetPos(void *);
 extern "C" void ScrollList_Init(void *, void *, void *, s32, s32, s32, s32);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 extern "C" s32 lbl_1_data_15EDE8;
@@ -353,8 +351,8 @@ extern "C" void SeasonHelpPanel_Build(void *arg0, void *arg1) {
     for (i = 0; i < 3; i++) {
         TabPanel_SetTabPictures(*(void **)(self + 0x50), 0x844, tbl[i], 0xf);
     }
-    SeasonHelpArrows_SetButtonPositions(*(void **)(self + 0x50), 0x844, data + 0x10);
-    PageArrows_MoveIconsToLayout(*(void **)(self + 0x50), 0x844, data + 0x18);
+    SeasonHelpArrows_SetButtonPositions(*(void **)(self + 0x50), 0x844, (s32 *)(data + 0x10));
+    PageArrows_MoveIconsToLayout(*(void **)(self + 0x50), 0x844, (s32 *)(data + 0x18));
     *(void **)(self + 0x26FC) = PaletteWindow_New(arg1);
     Pane_SetRoot(*(void **)(self + 0x26FC), 0);
     (*(O68ECEC **)(self + 0x26FC))->v10(0);
@@ -368,7 +366,7 @@ extern "C" void SeasonHelpPanel_Build(void *arg0, void *arg1) {
     SeasonLayout_GetPicturePosition(&pos2, 0x844, *(s32 *)(data + 0x20));
     Pane_SetPos(*(void **)(self + 0x26F8), &pos2);
     {
-        s32 r = Pane_GetPos(*(void **)(self + 0x26F8));
+        s32 r = (s32)Pane_GetPos(*(void **)(self + 0x26F8));
         ScrollList_Init(*(void **)(self + 0x26F4), *(void **)(self + 0x26F8), self + 0x40, r, 8, 8, -1);
     }
     ScrollListBase_AddScrollBarByIds(*(void **)(self + 0x26F4), 0x844, data + 0x28, 1);
@@ -382,7 +380,7 @@ s32 SeasonHelpRowList_GetSize(void *);
 int SeasonHelpTopicList_IsEmpty(int *);
 void SeasonHelpRowList_Append(void *, void *);
 int SeasonHelpTopicList_Add(void *, int);
-extern void CursorFrame_FitPicture(void *, s32, int);
+extern void CursorFrame_FitPicture(void *, void *, s32);
 void SeasonHelpPanel_AddTopic(u8 *arg0, int arg1, s32 arg2, s32 arg3, int arg4) {
     void *obj;
     Arg68F208 s;
@@ -394,7 +392,7 @@ void SeasonHelpPanel_AddTopic(u8 *arg0, int arg1, s32 arg2, s32 arg3, int arg4) 
             Pane_SetRoot(obj, 0);
             SeasonHelpRow_SetBackground(obj, 0, 0);
             if (SeasonHelpTopicList_IsEmpty(q) != 0) {
-                CursorFrame_FitPicture(*(void **)(arg0 + 0x26F8), SeasonHelpRow_GetPicture(obj), 0);
+                CursorFrame_FitPicture(*(void **)(arg0 + 0x26F8), (void *)SeasonHelpRow_GetPicture(obj), 0);
             }
             SeasonHelpRowList_Append(arg0 + 0x25D4, &obj);
         }
@@ -414,7 +412,6 @@ s32 SeasonHelpRowList_GetSize(void *arg0) {
 }
 
 #pragma dont_inline on
-s32 ScrollListBase_GetIndex(void *);
 s32 PageArrows_GetIndex(void *);
 int SeasonHelpTopicList_IsEmpty(int *arg0) {
     return !SeasonHelpTopicList_GetSize(arg0);
@@ -434,7 +431,6 @@ extern "C" void SeasonHelpRowIter_Next(s32 *arg0);
 extern "C" int SeasonHelpRowIter_NotEqual(void);
 extern "C" void SeasonHelpRowList_End(void *arg0, void *arg1);
 extern "C" void SeasonHelpRowList_Begin(void *arg0, s32 arg1);
-extern "C" void ScrollListBase_ClearRows(void *);
 #pragma dont_inline off
 #pragma auto_inline on
 typedef struct { void *p; } __attribute__((aligned(8))) I68F20C;
@@ -448,12 +444,9 @@ static inline void c50_68F20C(void *o, int a, int b) { ((C68F20C *)o)->v50(a, b)
 static inline void c40_68F20C(void *o, int a) { ((C68F20C *)o)->v40(a); }
 extern s32 lbl_1_data_15EDE8;
 extern s32 lbl_1_data_15EDEC[];
-extern "C" void Window_Clear(void *);
 extern "C" void Window_AddText(void *, s32, s32, s32, s32);
-extern "C" void ScrollList_UpdateVisibleNodes(void *, s32);
 extern "C" void ScrollList_SetCount(void *, s32, s32);
 extern "C" void PaletteWindow_SetPalette(void *, s32, s32);
-extern "C" s32 SeasonMessage_WasDisplayed(void *);
 
 extern "C" void SeasonHelpPanel_ShowTab(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
@@ -692,7 +685,6 @@ extern "C" void SeasonHelpPanel_Release(u8 *arg0) {
 
 int SeasonHelpRowList_Reset(void *arg0);
 int SeasonHelpTopicList_Reset(void *arg0);
-void ScrollListBase_ClearRows(void *);
 #pragma cplusplus on
 extern "C" void SeasonHelpPanel_Clear(u8 *arg0) {
     s32 it[2];
@@ -744,7 +736,6 @@ int SeasonHelpPanel_GetSelectedMessage(void *arg0) {
 extern s32 gSeasonHelpLastTab;
 extern s32 gSeasonHelpLastRow;
 void SeasonHelpPanel_ShowTab(void *, s32);
-void ScrollList_SetIndex(void *, int, int, int);
 
 void SeasonHelpPanel_RefreshTab(void *arg0) {
     Sound_PlayEffect(Engine_GetSound(), 0x1004);
@@ -752,7 +743,7 @@ void SeasonHelpPanel_RefreshTab(void *arg0) {
 }
 
 void SeasonHelpPanel_KeepPlace(void *arg0) {
-    gSeasonHelpLastRow = ScrollListBase_GetIndex(M2C_FIELD(arg0, void **, 0x26F4));
+    gSeasonHelpLastRow = (s32)ScrollListBase_GetIndex(M2C_FIELD(arg0, void **, 0x26F4));
     gSeasonHelpLastTab = PageArrows_GetIndex(M2C_FIELD(arg0, void **, 0x50));
 }
 

@@ -24,6 +24,11 @@
 #include "game/match/batting_box_score.h"
 #include "game/match/hud/line_score.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/team_setup_scene.h"
+#include "game/screen.h"
+#include "game/sound/commentary_facts.h"
+#include "game/ui/panel.h"
 #pragma cplusplus on
 class Item1AFD38 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
 struct VObj1AE548 {
@@ -47,9 +52,7 @@ struct Obj1AD6EC {
     virtual void vf38(); virtual void vf3C(s32, s32, s32, s32, s32);
 };
 extern "C" void *HomeRunRow_Create(void *);
-extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void *Screen_CreatePanel(s32 parent, s32 kind);
 extern "C" void NumberText_SetAlign(void *obj, s32);
 extern "C" void NumberText_SetValue(void *obj, s32, s32, s32);
 struct Obj1AFACC {
@@ -83,9 +86,8 @@ struct Obj1AF8B0 {
 };
 struct V1ADD54 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 #pragma cplusplus reset
-extern u8 *Match_GetHomeTeam(void);
-extern u8 *Match_GetAwayTeam(void);
-extern s32 TeamLogo_CreateForMatch(s32, s32, s32, s32, f32, f32);
+extern void *Match_GetHomeTeam(void);
+extern void *Match_GetAwayTeam(void);
 extern void *lbl_1_data_407A0[];
 void *MatchHomeRunList_Init(void *);
 extern void *lbl_1_data_40790[];
@@ -116,7 +118,7 @@ extern "C" void *HomeRunRow_New(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     if (p != 0) {
         p = (Obj1AD6EC *)HomeRunRow_Create(p);
     }
-    Screen_AttachNode(p, arg0);
+    Screen_AttachNode(p, (void *)arg0);
     p->vf3C(arg1, arg2, arg3, arg4, arg5);
     return p;
 }
@@ -150,11 +152,11 @@ extern "C" void HomeRunRow_Build(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
     *(void **)(arg0 + 0xDC) = p;
     Pane_SetRoot(p, 0);
     (*(VName **)(arg0 + 0xDC))->vf44(arg2);
-    p = (void *)TeamLogo_CreateForMatch((s32)arg0, arg3, 3, arg4, 107.0f, 0.0f);
+    p = (void *)TeamLogo_CreateForMatch((void *)arg0, arg3, 3, arg4, 107.0f, 0.0f);
     *(void **)(arg0 + 0xE0) = p;
     Pane_SetRoot(p, 0);
     if (arg1 == 1) {
-        p = Screen_CreatePanel((s32)arg0, 1);
+        p = Screen_CreatePanel((void *)arg0, 1);
         *(void **)(arg0 + 0xE4) = p;
         Pane_SetRoot(p, 0);
         (*(VName **)(arg0 + 0xE4))->vf3C(92.0f, 34.0f);
@@ -312,7 +314,6 @@ extern "C" void *HomeRunRowList_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Screen_DetachNode(void *);
 extern "C" void HomeRunRowList_ClearPlace(s32 *);
 extern "C" void HomeRunRowList_SetPlace(s32 *, s32 *);
 extern "C" void HomeRunRowList_Clear(s32 arg0) {
@@ -499,7 +500,6 @@ struct Obj1AF790 {
 extern void *gStadiumNamePictures[40];
 void Screen_AddHelpButton(void *, s32, s32);
 s32 Match_GetStadium(void);
-void Screen_AddPictureAt(void *, s32, void *, s32, f32, f32);
 
 void Screen_StartBuild(void);
 void GameSummary_StartBuild(void) {
@@ -597,9 +597,6 @@ extern "C" int GameSummary_GoBack(VObj1AE548 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *Screen_CreatePanel(s32, s32);
-extern "C" void *LineScore_Add(s32 a, s32 b, s32 c, f32 x, f32 y);
-extern "C" void Screen_AddPicture(void *, s32, s32, s32);
 extern "C" void GameSummary_BuildHeadToHead(void *);
 extern "C" void GameSummary_BuildMatchLength(void *);
 extern "C" void GameSummary_BuildStadiumName(void *);
@@ -664,7 +661,7 @@ extern "C" void GameSummary_BuildParts(u8 *arg0) {
 
     Math_ClearVec4(a);
     Layout_LoadPoint(a, 0xB6, 0x40000134);
-    p = Screen_CreatePanel(Screen_GetLayer(arg0, 5), 0);
+    p = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     *(void **)(arg0 + 0x2B40) = p;
     Pane_SetRoot(p, 0);
     (*(VPos **)(arg0 + 0x2B40))->vf3C(495.0f, 86.0f);
@@ -677,7 +674,7 @@ extern "C" void GameSummary_BuildParts(u8 *arg0) {
     ((VSelf *)arg0)->vfEC();
     Math_ClearVec4(b);
     Layout_LoadPoint(b, 0xB6, 0x400000F4);
-    p = LineScore_Add(Screen_GetLayer(arg0, 8), 1, 0, b[0], b[1]);
+    p = LineScore_Add((void *)Screen_GetLayer(arg0, 8), 1, 0, b[0], b[1]);
     *(void **)(arg0 + 0x2B4C) = p;
     Pane_SetRoot(p, 0);
     Math_ClearVec4(c);
@@ -685,17 +682,17 @@ extern "C" void GameSummary_BuildParts(u8 *arg0) {
     Layout_LoadPoint(c, 0xB6, 0x4000013C);
     Layout_LoadPoint(d, 0xB6, 0x40000140);
     Layout_LoadPoint(a, 0xB6, 0x40000138);
-    p = Screen_CreatePanel(Screen_GetLayer(arg0, 4), 0);
+    p = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 4), 0);
     *(void **)(arg0 + 0x2D40) = p;
     Pane_SetRoot(p, 0);
     (*(VPos **)(arg0 + 0x2D40))->vf3C(495.0f, 165.0f);
     Pane_SetPosXY(*(void **)(arg0 + 0x2D40), a[0], a[1]);
-    Screen_AttachNode(arg0 + 0x2B80, Screen_GetLayer(arg0, 0xB));
+    Screen_AttachNode(arg0 + 0x2B80, (void *)Screen_GetLayer(arg0, 0xB));
     Pane_SetRoot(arg0 + 0x2B80, 0);
     Pane_SetRect(arg0 + 0x2B80, &lbl_1_bss_9350);
     Pane_SetRectTransformed(arg0 + 0x2B80, 1);
     Pane_SetClipping(arg0 + 0x2B80, 1);
-    Screen_AttachNode(arg0 + 0x2C60, (s32)(arg0 + 0x2B80));
+    Screen_AttachNode(arg0 + 0x2C60, (void *)((arg0 + 0x2B80)));
     Pane_SetRoot(arg0 + 0x2C60, 0);
     p = ScrollBar_Add(arg0, Screen_GetLayer(arg0, 0xB), 0x44, 4, 3, (s32)(d[1] - c[1]), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(p), 0);
@@ -730,12 +727,12 @@ extern "C" void GameSummary_BuildTeamLogos(void *arg0) {
 
     a[0] = p[0];
     a[1] = p[1];
-    b[0] = *Match_GetHomeTeam();
-    b[1] = *Match_GetAwayTeam();
+    b[0] = *(u8 *)Match_GetHomeTeam();
+    b[1] = *(u8 *)Match_GetAwayTeam();
     for (i = 0; i < 2; i++) {
         Math_ClearVec4(pos);
         Layout_LoadPoint(pos, 0xB6, a[i]);
-        r = (void *)TeamLogo_CreateForMatch(Screen_GetLayer(arg0, 0xC), b[i], 3, ResultScreen_GetTeamSide(arg0, i), pos[0], pos[1]);
+        r = (void *)TeamLogo_CreateForMatch((void *)Screen_GetLayer(arg0, 0xC), b[i], 3, ResultScreen_GetTeamSide(arg0, i), pos[0], pos[1]);
         *(void **)((u8 *)arg0 + i * 4 + 0x2B44) = r;
         Pane_SetRoot(r, 0);
     }
@@ -779,7 +776,6 @@ extern "C" void GameSummary_BuildHeadToHead(void *arg0) {
 #pragma cplusplus reset
 s32 Match_EstimateLength(void);
 s32 Match_GetFramesPlayed(void);
-void Screen_AddPictureGroup(void *, s32, s32, s32);
 /* p0 is title_1AE580 and frame_1AE580 */
 /* m2: with the others, above */
 /* m3 */
@@ -842,11 +838,10 @@ extern "C" {
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
 extern u8 *Match_GetSide(void);
 extern u8 Match_GetDecisionPitcher(s32);
-extern u8 *Match_GetLoser(void);
-extern u8 *Match_GetWinner(void);
+extern void *Match_GetLoser(void);
+extern void *Match_GetWinner(void);
 extern void *PlayerPlate_New(void *, s32);
-extern void *Screen_CreatePanel(s32, s32);
-extern void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
+extern void *Picture_AddFromFileAt(void *, s32, void *, f32, f32);
 extern void *GameSummary_CreateNumber(void *, void *, s32, s32, f32, f32);
 }
 typedef struct { f32 v[4] __attribute__((aligned(16))); } V1AED;
@@ -909,9 +904,9 @@ extern "C" void GameSummary_BuildDecisionPitchers(void *self_) {
                 if (order[n] != 0xFF) {
                     { u8 *sn = self + n * 0x2C; s = (S1AED *)(sn + 0x2E10); }
                                         if (n == 2) {
-                        p = Match_GetLoser();
+                        p = (u8 *)Match_GetLoser();
                     } else {
-                        p = Match_GetWinner();
+                        p = (u8 *)Match_GetWinner();
                     }
                     if (p != 0) {
                         num = *(s32 *)(p + order[n] * 0x2C + 0x104);
@@ -945,14 +940,14 @@ extern "C" void GameSummary_BuildDecisionPitchers(void *self_) {
                                     V1AED v20;
                                     Math_ClearVec4(&v20);
                                     Layout_LoadPoint(&v20, 0xB6, ids4[j]);
-                                    o = Screen_CreatePanel((s32)sub, 1);
+                                    o = Screen_CreatePanel((void *)sub, 1);
                                     Pane_SetRoot(o, 0);
                                     ((V1AED00 *)o)->v3C(pos[j], 34.0f);
                                     Pane_SetPosXY(o, v20.v[0], y);
                                     s->x20[j] = o;
                                 }
                                 for (k = 0; k < 3; k++) {
-                                    s->x14[k] = Picture_AddFromFileAt(sub, 0xB6, ids3[k], v60.v[0] + w[k].v[0], y + w[k].v[1]);
+                                    s->x14[k] = Picture_AddFromFileAt(sub, 0xB6, (void *)ids3[k], v60.v[0] + w[k].v[0], y + w[k].v[1]);
                                     s->x8[k] = GameSummary_CreateNumber(self, sub, tri[k], 1, v60.v[0] + vd[k].v[0], y + vd[k].v[1]);
                                 }
                             }
@@ -1099,7 +1094,7 @@ void GameSummary_BuildStadiumName(void *arg0) {
     s32 idx = Match_GetStadium();
     Math_ClearVec4(a);
     Layout_LoadPoint(a, 0xB6, 0x400000A0);
-    Screen_AddPictureAt(arg0, 0xB6, gStadiumNamePictures[idx], 0xC, a[0], a[1]);
+    Screen_AddPictureAt(arg0, 0xB6, (s32)gStadiumNamePictures[idx], 0xC, a[0], a[1]);
 }
 
 int MatchHomeRunList_Add(void *, int);
@@ -1485,25 +1480,15 @@ void HeadToHeadNumbers_Release(Obj1AFACC ** arg0_) {
 
 extern u8 LineupMenu_GetTeam(void *);
 extern void LineupMenu_UpdateSheet(void *);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);
 extern void Screen_GoToNextScene(void *);
-extern s32 Screen_IsEnterOver(u8 *);
-extern s32 Screen_IsLeaveOver(u8 *);
 extern void Screen_Resume(void *);
 extern void Screen_RunState(void *);
-extern void Screen_SetNextScene(void *, s32, s32);
-extern void Screen_ShowMainLayers(u8 *);
-extern void Screen_StartSlideIn(u8 *);
-extern void Screen_StartSlideOut(void *);
 extern void Screen_Suspend(void *);
-extern void Screen_UpdateEnter(void *);
-extern void Screen_UpdateHide(void *);
 extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_WaitFiles(void *);
-extern void fn_1_230DD0(void *);
 extern void ScreenBase_UpdateDone(void);
 extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_UpdateExtraState(void);

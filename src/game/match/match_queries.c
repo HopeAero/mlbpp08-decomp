@@ -10,6 +10,7 @@
 #include "game/sound/commentary.h"
 #include "game/success/success_ability_learn.h"
 #include "game/system/mode_checks_and_memory.h"
+#include "game/sound/commentary_task.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -906,8 +907,6 @@ typedef struct { void *player; s32 unk4; u8 *name; u8 pad[0xC]; } E745C90;
 #pragma dont_inline on
 
 #pragma dont_inline reset
-s32 CommentaryTask_Get(void);
-void CommentaryTask_CallStrike(s32);
 u8 Bases_HasScoringRunner(void);
 extern const s32 lbl_1_rodata_47E58[];
 /* Makes the umpire and the stadium call the strike by its number. */
@@ -941,7 +940,7 @@ void Voice_CallStrike(void) {
         if (Match_IsHomeRunMode() == 0) Sound_Post(lbl_1_rodata_47E58[gMatch[0x1A] - 1]);
         else Sound_Post(0x203A);
     }
-    if (CommentaryTask_Get() != 0) CommentaryTask_CallStrike(CommentaryTask_Get());
+    if ((s32)CommentaryTask_Get() != 0) CommentaryTask_CallStrike((void *)CommentaryTask_Get());
 }
 
 extern const s32 lbl_1_rodata_47E88[];

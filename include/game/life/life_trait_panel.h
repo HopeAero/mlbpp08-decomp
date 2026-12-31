@@ -66,6 +66,7 @@ void PlayerPlate_SetForm(void *, s32);
 void PlayerPlate_SetNumber(void *, s32);
 void LifeData_UsePastPlayer(void *, u8);
 void PlayerPlate_SetBackVisible(void *, s32);
+void LifeTextFrame_ShowLine(void *, s32, s32);
 
 #ifdef __cplusplus
 }

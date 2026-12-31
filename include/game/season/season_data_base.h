@@ -54,6 +54,12 @@ s32 Growth_GetTraitGrade(u8, void *, s32);
 s32 Growth_GiveTrait(u8, void *, s32);
 s32 Growth_PickRandomTrait(u16);
 s32 fn_1_63BACC(u8);
+s32 SeasonCheer_GetCharacter(void *, void *);
+s32 SeasonCheer_GetPose(void *, void *);
+s32 SeasonCheer_GetMotion(void *, void *);
+void *SeasonCheer_GetText(void *, void *);
+f32 SeasonCheer_GetMotionSpeed(void *, void *);
+s32 SeasonCheer_GetWaitTime(void *, void *);
 
 #ifdef __cplusplus
 }

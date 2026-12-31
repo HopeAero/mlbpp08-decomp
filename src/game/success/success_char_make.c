@@ -21,8 +21,9 @@
 #include "engine/2d/palette_anim.h"
 #include "game/match/game_root.h"
 #include "game/success/success_mate_list.h"
+#include "engine/system/task.h"
+#include "game/success/success_match.h"
 extern void SuccessCharMake_DrawOptions(void *arg0, s32 arg1);
-extern u32 SuccessAbilityList_SetFocus(void *, s32);
 extern void SuccessCharMake_ShowPosition(void *, s32);
 #pragma cplusplus on
 struct VObj1C068C {
@@ -32,7 +33,6 @@ struct VObj1C068C {
 };
 #pragma cplusplus reset
 extern u8 lbl_1_bss_BA58[];
-extern void Task_Kill(s32);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -69,7 +69,6 @@ struct MenuStateObj {
 };
 #pragma cplusplus reset
 
-extern void *Task_Start(void *, void *, s32);
 extern u8 lbl_1_bss_BA58[];
 #pragma cplusplus on
 struct fn_1_1B9E18_cls {
@@ -2160,7 +2159,6 @@ extern int SuccessDataMenu_ChangePage(void*);
 extern int SuccessDataMenu_ReadButtons(void*);
 extern void SuccessDataMenu_ClosePage(void*);
 extern void SuccessDataMenu_SlideMates(void*);
-extern int SuccessAbilityList_IsReady(void*);
 
 /* First step of the View data screen, with nothing to load. */
 int SuccessDataMenu_StartFiles(void *arg0) { return 1; }
@@ -2370,9 +2368,7 @@ int SuccessDataMenu_ChangePage(void *arg0) {
     return 1;
 }
 
-extern void *SuccessAbilityList_Open(void *, void *);
 extern void *SuccessMateList_Open(void *, void *);
-extern s32 SuccessStatusPanel_Get();
 M2C_UNK SuccessStatusPanel_Close();
 /* Opens one of the four pages. */
 void SuccessDataMenu_OpenPage(void *arg0) {
@@ -2388,7 +2384,7 @@ void SuccessDataMenu_OpenPage(void *arg0) {
         M2C_FIELD(arg0, void **, 0xF8) = SuccessLovePage_Open(arg0, M2C_FIELD(arg0, void **, 0xEC));
     }
     if (M2C_FIELD(arg0, u8 *, 0x11C) == 1) {
-        if (SuccessStatusPanel_Get() != 0) {
+        if ((s32)SuccessStatusPanel_Get() != 0) {
             SuccessStatusPanel_Close();
         }
     }
@@ -2396,11 +2392,8 @@ void SuccessDataMenu_OpenPage(void *arg0) {
 
 /* Closes the page that is open. */
 void SuccessDataMenu_ClosePage(void *arg0) {
-    extern u32 SuccessAbilityList_SetFocus(void *, s32);
     extern void SuccessAssessmentPage_Close(void *, s32);
     extern void SuccessLovePage_Close(void *, s32);
-    extern s32 SuccessStatusPanel_Get();
-    extern s32 SuccessStatusPanel_Open(void *);
     extern void SuccessStatusPanel_Show(void);
     u8 state = M2C_FIELD(arg0, u8 *, 0x11C);
     if (state == 0 && M2C_FIELD(arg0, void **, 0xF0) != 0) {
@@ -2416,9 +2409,9 @@ void SuccessDataMenu_ClosePage(void *arg0) {
         M2C_FIELD(arg0, void **, 0xF8) = 0;
     }
     if (M2C_FIELD(arg0, u8 *, 0x11C) == 1) {
-        s32 result = SuccessStatusPanel_Get();
+        s32 result = (s32)SuccessStatusPanel_Get();
         if (result == 0) {
-            result = SuccessStatusPanel_Open(SuccessStage_Get());
+            result = (s32)SuccessStatusPanel_Open(SuccessStage_Get());
         }
         if (result != 0) {
             SuccessStatusPanel_Show();
@@ -2460,7 +2453,7 @@ extern "C" void SuccessDataMenu_SlideMates(void *p) {
         } else if (mode == -1) {
             if ((s16)v <= -0x200) {
                 if (*(void **)(arg0 + 0xFC) != 0) {
-                    Task_Kill(*(s32 *)(arg0 + 0xFC));
+                    Task_Kill((void *)(*(s32 *)(arg0 + 0xFC)));
                     *(void **)(arg0 + 0xFC) = 0;
                 }
                 *(void **)(arg0 + 0xFC) = 0;
@@ -2577,7 +2570,6 @@ namespace q1C19D0 { extern "C" struct G1C19D0 lbl_1_bss_BA58; }
 
 #pragma cplusplus reset
 
-extern s32 SuccessStatusPanel_Open(void *);
 extern void SuccessStatusPanel_Show(void);
 extern u8 lbl_1_bss_BA58[232];
 

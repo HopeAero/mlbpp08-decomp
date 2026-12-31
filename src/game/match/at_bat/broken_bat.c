@@ -11,6 +11,7 @@
 #include "game/system/mode_checks_and_memory.h"
 #include "game/match/field/fielder_motion.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/match/field/play_scene.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -1104,7 +1105,6 @@ void Bat_StartLoose(void) {
     F(0x302C) = Rand_Range(0x167);
 }
 #pragma fp_contract off
-void Fielder_ShowTroubleMark(u8);
 #define C gField
 #define F(o) (*(f32 *)(C + (o)))
 #define H (*(u16 *)(C + 0x305A))
@@ -1177,7 +1177,7 @@ void Bat_MoveBrokenPiece(void) {
                         *(f32 *)(C + (u8)i * 0x150 + 0x2D4) = 0.0f;
                         *(f32 *)(C + (u8)i * 0x150 + 0x2D8) = 0.0f;
                         *(s16 *)(C + (u8)i * 0x150 + 0x2F8) = 100;
-                        Fielder_ShowTroubleMark(i);
+                        Fielder_ShowTroubleMark((u8)i);
                         Fielder_PlayHitByBatMotion(i);
                     }
                 }

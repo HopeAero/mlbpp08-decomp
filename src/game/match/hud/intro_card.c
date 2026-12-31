@@ -14,8 +14,11 @@
 #include "game/season/roster_and_period_stats.h"
 #include "game/ui/number_text.h"
 #include "game/match/hud/intro_card.h"
+#include "game/season/season_dates.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/form_icon.h"
 
-extern void NumberText_SetValue(s32, s32, s32, s32);
+extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 
 extern void PitchChart_AttachTo(void *, void *);
@@ -61,8 +64,7 @@ static s32 *t10A10[8] = { b0, lbl_1_data_109B8, lbl_1_data_109C4, lbl_1_data_109
 
 #pragma dont_inline on
 #pragma cplusplus  on
-extern "C" void FormIcon_SetPicture(void *, u8);
-extern "C" void NumberText_SetValue(s32, s32, s32, s32);
+extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);
 
 #pragma cplusplus reset
@@ -173,7 +175,6 @@ void *IntroCard_Create(void *self, void *arg1) {
 #pragma cplusplus on
 class VDBF55C { public: virtual ~VDBF55C(); };
 extern "C" {
-void *Fader_Destroy(void *, s32);
 extern void *lbl_1_data_10B18[];
 }
 /* Frees the card of the opening. */
@@ -593,9 +594,7 @@ extern "C" void IntroCard_Build(void *arg0) {
 /* fills the board of the player who comes in: the pitcher's (position 1) or the batter's */
 #pragma cplusplus on
 extern "C" s32 Match_GetPlayerForm(void *, u8);
-extern "C" s32 Season_GetCalendar(void);
-extern "C" s32 Season_IsSpringTraining(s32);
-extern "C" s32 Season_IsPostseason(s32);
+extern "C" s32 Season_IsSpringTraining(void *);
 extern "C" s32 Season_IsTiebreakerGame(void);
 extern "C" s32 Match_IsLeagueMode(void);
 extern "C" void PositionBadge_SetPosition(void *, u8);
@@ -604,8 +603,8 @@ extern "C" u16 Match_GetPlayerEra(void *, u8);
 extern "C" u16 Match_GetPlayerAverage(void *, u8);
 extern "C" u16 Match_GetPlayerHomeRuns(void *, u8);
 extern "C" u16 Match_GetPlayerRunsBattedIn(void *, u8);
-extern "C" u32 Player_GetSeasonHomeRuns(u16);
-extern "C" u32 Player_GetSeasonRunsBattedIn(u16);
+extern "C" u32 Player_GetSeasonHomeRuns(void *);
+extern "C" u32 Player_GetSeasonRunsBattedIn(void *);
 extern "C" u32 Player_GetSeasonStrikeouts(u16);
 extern "C" u32 Player_GetSeasonAverage(void *);
 extern "C" void Player_GetSeasonWins(u16);
@@ -641,28 +640,28 @@ extern "C" void IntroCard_SetPlayer(VC1228 *arg0, void *team, u8 player) {
     mark = Match_GetPlayerForm(team, order[8]);
     if (order[9] == 1) {
         self->pitcherName->setPlayer(name);
-        FormIcon_SetPicture(self->pitcherMark, mark);
+        FormIcon_SetPicture(self->pitcherMark, (u8)mark);
         if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-            if (Season_IsSpringTraining(Season_GetCalendar()) != 0 || Season_IsTiebreakerGame() != 0) {
+            if (Season_IsSpringTraining((void *)Season_GetCalendar()) != 0 || Season_IsTiebreakerGame() != 0) {
                 NumberText_SetEra(self->average, 0x3FFF, 1);
-                NumberText_SetValue((s32)self->games, 0, 1, 0);
-                NumberText_SetValue((s32)self->wins, 0, 1, 0);
-                NumberText_SetValue((s32)self->losses, 0, 1, 0);
-                NumberText_SetValue((s32)self->saves, 0, 1, 0);
-            } else if (Season_IsPostseason(Season_GetCalendar()) != 0) {
+                NumberText_SetValue((void *)self->games, 0, 1, 0);
+                NumberText_SetValue((void *)self->wins, 0, 1, 0);
+                NumberText_SetValue((void *)self->losses, 0, 1, 0);
+                NumberText_SetValue((void *)self->saves, 0, 1, 0);
+            } else if (Season_IsPostseason((void *)Season_GetCalendar()) != 0) {
                 value = MonthStats_GetEra(record->id);
                 if (value != 0) {
                     NumberText_SetEra(self->average, value, 0);
                 } else {
                     NumberText_SetEra(self->average, 0x3FFF, 1);
                 }
-                NumberText_SetValue((s32)self->games, (u16)MonthStats_GetStrikeouts(record->id), 1, 0);
+                NumberText_SetValue((void *)self->games, (u16)MonthStats_GetStrikeouts(record->id), 1, 0);
                 total = MonthStats_GetWins(record->id);
-                NumberText_SetValue((s32)self->wins, ATMOST_C097C(total, 99), 1, 0);
+                NumberText_SetValue((void *)self->wins, ATMOST_C097C(total, 99), 1, 0);
                 total = MonthStats_GetLosses(record->id);
-                NumberText_SetValue((s32)self->losses, ATMOST_C097C(total, 99), 1, 0);
+                NumberText_SetValue((void *)self->losses, ATMOST_C097C(total, 99), 1, 0);
                 total = MonthStats_GetSaves(record->id);
-                NumberText_SetValue((s32)self->saves, ATMOST_C097C(total, 999), 1, 0);
+                NumberText_SetValue((void *)self->saves, ATMOST_C097C(total, 999), 1, 0);
             } else {
                 value = RECORD_C097C(Player_GetSeasonEra)(record->id);
                 if (value != 0) {
@@ -670,31 +669,31 @@ extern "C" void IntroCard_SetPlayer(VC1228 *arg0, void *team, u8 player) {
                 } else {
                     NumberText_SetEra(self->average, 0x3FFF, 1);
                 }
-                NumberText_SetValue((s32)self->games, (u16)Player_GetSeasonStrikeouts(record->id), 1, 0);
+                NumberText_SetValue((void *)self->games, (u16)Player_GetSeasonStrikeouts(record->id), 1, 0);
                 total = RECORD_C097C(Player_GetSeasonWins)(record->id);
-                NumberText_SetValue((s32)self->wins, ATMOST_C097C(total, 99), 1, 0);
+                NumberText_SetValue((void *)self->wins, ATMOST_C097C(total, 99), 1, 0);
                 total = RECORD_C097C(Player_GetSeasonLosses)(record->id);
-                NumberText_SetValue((s32)self->losses, ATMOST_C097C(total, 99), 1, 0);
+                NumberText_SetValue((void *)self->losses, ATMOST_C097C(total, 99), 1, 0);
                 total = RECORD_C097C(Player_GetSeasonSaves)(record->id);
-                NumberText_SetValue((s32)self->saves, ATMOST_C097C(total, 999), 1, 0);
+                NumberText_SetValue((void *)self->saves, ATMOST_C097C(total, 999), 1, 0);
             }
         } else {
             NumberText_SetEra(self->average, Match_GetPlayerEra(team, player), 0);
-            NumberText_SetValue((s32)self->games, (record->log)[0x10], 1, 0);
+            NumberText_SetValue((void *)self->games, (record->log)[0x10], 1, 0);
         }
         self->numbers = &self->pitching;
         self->player = &self->pitcher;
     } else {
-        NumberText_SetValue((s32)self->batterNumber, player + 1, 1, 0);
+        NumberText_SetValue((void *)self->batterNumber, player + 1, 1, 0);
         self->batterName->setPlayer(name);
-        FormIcon_SetPicture(self->batterMark, mark);
+        FormIcon_SetPicture(self->batterMark, (u8)mark);
         if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-            if (Season_IsSpringTraining(Season_GetCalendar()) != 0 || Season_IsTiebreakerGame() != 0) {
+            if (Season_IsSpringTraining((void *)Season_GetCalendar()) != 0 || Season_IsTiebreakerGame() != 0) {
                 NumberText_SetAverage(self->battingAverage, 0, 0);
-                NumberText_SetValue((s32)self->homeRuns, 0, 1, 0);
-                NumberText_SetValue((s32)self->runsBattedIn, 0, 1, 0);
-                NumberText_SetValue((s32)self->steals, 0, 1, 0);
-            } else if (Season_IsPostseason(Season_GetCalendar()) != 0) {
+                NumberText_SetValue((void *)self->homeRuns, 0, 1, 0);
+                NumberText_SetValue((void *)self->runsBattedIn, 0, 1, 0);
+                NumberText_SetValue((void *)self->steals, 0, 1, 0);
+            } else if (Season_IsPostseason((void *)Season_GetCalendar()) != 0) {
                 value = MonthStats_GetAverage(record->id);
                 if (value != 0) {
                     NumberText_SetAverage(self->battingAverage, value, 0);
@@ -702,11 +701,11 @@ extern "C" void IntroCard_SetPlayer(VC1228 *arg0, void *team, u8 player) {
                     NumberText_SetAverage(self->battingAverage, 0x3FF, 1);
                 }
                 value = MonthStats_GetHomeRuns(record->id);
-                NumberText_SetValue((s32)self->homeRuns, (u16)ATMOST_C097C(value, 999), 1, 0);
+                NumberText_SetValue((void *)self->homeRuns, (u16)ATMOST_C097C(value, 999), 1, 0);
                 value = MonthStats_GetRunsBattedIn(record->id);
-                NumberText_SetValue((s32)self->runsBattedIn, (u16)ATMOST_C097C(value, 999), 1, 0);
+                NumberText_SetValue((void *)self->runsBattedIn, (u16)ATMOST_C097C(value, 999), 1, 0);
                 total = MonthStats_GetSteals(record->id);
-                NumberText_SetValue((s32)self->steals, ATMOST_C097C(total, 999), 1, 0);
+                NumberText_SetValue((void *)self->steals, ATMOST_C097C(total, 999), 1, 0);
             } else {
                 value = RECORD_C097C(Player_GetSeasonAverage)(record->id);
                 if (value != 0) {
@@ -714,27 +713,27 @@ extern "C" void IntroCard_SetPlayer(VC1228 *arg0, void *team, u8 player) {
                 } else {
                     NumberText_SetAverage(self->battingAverage, 0x3FF, 1);
                 }
-                value = Player_GetSeasonHomeRuns(record->id);
-                NumberText_SetValue((s32)self->homeRuns, (u16)ATMOST_C097C(value, 999), 1, 0);
-                value = Player_GetSeasonRunsBattedIn(record->id);
-                NumberText_SetValue((s32)self->runsBattedIn, (u16)ATMOST_C097C(value, 999), 1, 0);
+                value = Player_GetSeasonHomeRuns((void *)record->id);
+                NumberText_SetValue((void *)self->homeRuns, (u16)ATMOST_C097C(value, 999), 1, 0);
+                value = Player_GetSeasonRunsBattedIn((void *)record->id);
+                NumberText_SetValue((void *)self->runsBattedIn, (u16)ATMOST_C097C(value, 999), 1, 0);
                 total = RECORD_C097C(Player_GetSeasonSteals)(record->id);
-                NumberText_SetValue((s32)self->steals, ATMOST_C097C(total, 999), 1, 0);
+                NumberText_SetValue((void *)self->steals, ATMOST_C097C(total, 999), 1, 0);
             }
             PositionBadge_SetPosition(self->position, order[9]);
         } else {
             NumberText_SetAverage(self->battingAverage, Match_GetPlayerAverage(team, player), 0);
             homeRuns = Match_GetPlayerHomeRuns(team, player);
             if (homeRuns == 0x3FF && Match_IsSeasonMode() == 0 && Match_IsLeagueMode() == 0 && Match_IsLifeMode() == 0) {
-                NumberText_SetValue((s32)self->homeRuns, 999, 1, 1);
+                NumberText_SetValue((void *)self->homeRuns, 999, 1, 1);
             } else {
-                NumberText_SetValue((s32)self->homeRuns, (u16)ATMOST_C097C(homeRuns, 999), 1, 0);
+                NumberText_SetValue((void *)self->homeRuns, (u16)ATMOST_C097C(homeRuns, 999), 1, 0);
             }
             runs = Match_GetPlayerRunsBattedIn(team, player);
             if (runs == 0x3FF && Match_IsSeasonMode() == 0 && Match_IsLeagueMode() == 0 && Match_IsLifeMode() == 0) {
-                NumberText_SetValue((s32)self->runsBattedIn, 999, 1, 1);
+                NumberText_SetValue((void *)self->runsBattedIn, 999, 1, 1);
             } else {
-                NumberText_SetValue((s32)self->runsBattedIn, (u16)ATMOST_C097C(runs, 999), 1, 0);
+                NumberText_SetValue((void *)self->runsBattedIn, (u16)ATMOST_C097C(runs, 999), 1, 0);
             }
             PositionBadge_SetPosition(self->position, order[9]);
         }

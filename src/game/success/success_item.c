@@ -15,6 +15,12 @@
 #include "game/ui/label_and_slides.h"
 #include "engine/2d/palette_anim.h"
 #include "game/match/game_root.h"
+#include "engine/2d/picture.h"
+#include "engine/file/surf_builder.h"
+#include "game/success/success_log.h"
+#include "game/success/success_match.h"
+#include "game/success/success_stage.h"
+#include "game/success/success_status_panel.h"
 
 /* a picture and the place where it is drawn */
 typedef struct PictureAt { u32 picture; f32 x; f32 y; } PictureAt;
@@ -79,11 +85,7 @@ extern void SuccessEquipList_RefreshOthers(void);
 extern void SuccessEquipList_Init(void *);
 extern u8 Player_GetMainPosition(void *);
 extern MenuCallback lbl_1_data_50278[];
-extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
-extern s32 SurfBuilder_Build(s32, s32);
-extern void Picture_SetData(void *, s32);
 
-extern s32 SuccessStage_Get(void);
 #pragma cplusplus on
 class L1EFCA8_Obj {
 public:
@@ -112,10 +114,7 @@ public:
     void *icon[3];
 };
 #pragma cplusplus reset
-extern s16 *Layout_GetPlace(s32, s32);
-extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern s32 lbl_1_data_50174[];
-extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern s32 lbl_1_data_50190[];
 #pragma cplusplus on
 class Obj1EBD04 {
@@ -126,7 +125,6 @@ public:
 };
 #pragma cplusplus reset
 extern void *gSuccessEquipList[];
-extern void *SurfBuilder_Create(s32);
 void SuccessEquipMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
 #pragma cplusplus on
 extern "C" void *SuccessEquipList_Create(Obj1EA *, void *, s32, s32);
@@ -359,7 +357,6 @@ extern int Input_IsLeftPressed(int);
 
 #pragma cplusplus reset
 
-extern s32 SuccessStatusPanel_Get();
 
 #pragma cplusplus on
 extern "C" void SuccessMate_SetCondition(void *arg0, u8 arg1);
@@ -1448,7 +1445,6 @@ void SuccessItem_GetResalePrice(void *arg0, void *arg1, s32 arg2) {
 /* At the start of each week shortens the effects of the items used and lets the Recovery Necklace give a little
    vitality. */
 void SuccessItem_CountDownEffects(void *arg0) {
-    M2C_UNK SuccessStatusPanel_Refresh();
     typedef struct { u32 z : 16; u32 a : 3; u32 b : 3; u32 c : 3; u32 d : 3; u32 e : 3; u32 y : 1; } Left;
     typedef struct { u32 f : 3; u32 g : 3; u32 h : 3; u32 i : 3; u32 j : 3; u32 x : 17; } Left2;
     void *m;
@@ -1757,17 +1753,15 @@ void SuccessEquipMenu_Init(void *p) {
     arg0[0x40] = 0;
 }
 
-s32 SuccessStatusPanel_Get(void);
-M2C_UNK SuccessStatusPanel_Refresh(s32 manager);
 
 #pragma cplusplus on
 /* Deletes the windows, icons and texts of the equipment screen. */
 extern "C" void SuccessEquipMenu_DestroyParts(u8 *arg0) {
     s32 i;
     if (*(s32 *)(arg0 + 0x80) != 0) {
-        s32 manager = SuccessStatusPanel_Get();
+        s32 manager = (s32)SuccessStatusPanel_Get();
         if (manager != 0) {
-            SuccessStatusPanel_Refresh(manager);
+            SuccessStatusPanel_Refresh((void *)manager);
         }
         ((L1EFCA8_Obj *)arg0)->vf2C();
         for (i = 0; i < 3; i++) {
@@ -1798,9 +1792,7 @@ extern "C" void SuccessEquipMenu_DestroyParts(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void SuccessWindow_AddTitleBar(s32, void *);
 extern "C" void SuccessEquipMenu_Refresh(void *);
-extern "C" void SuccessStatusPanel_SetView(s32, s32);
 extern "C" PictureAt lbl_1_data_500D8[13];
 /* Builds the windows, icons and texts of the equipment screen. */
 extern "C" void SuccessEquipMenu_Build(Menu1E92EC *self) {
@@ -1814,9 +1806,9 @@ extern "C" void SuccessEquipMenu_Build(Menu1E92EC *self) {
         }
     }
     self->text = SurfBuilder_Create(0x40);
-    s32 mgr = SuccessStage_Get();
+    s32 mgr = (s32)SuccessStage_Get();
     if (mgr != 0) {
-        SuccessWindow_AddTitleBar(mgr, self->text);
+        SuccessWindow_AddTitleBar((void *)mgr, self->text);
     }
     SuccessWindow_DrawPictureList(self->window[0], (s32)self->text, 0x10F1, ((u8 *)lbl_1_data_500D8));
     self->sel = 0;
@@ -1829,9 +1821,9 @@ extern "C" void SuccessEquipMenu_Build(Menu1E92EC *self) {
     }
     SuccessEquipMenu_Refresh(self);
     self->vf20(self->window[0], self->sel);
-    s32 p = SuccessStatusPanel_Get();
+    s32 p = (s32)SuccessStatusPanel_Get();
     if (p != 0) {
-        SuccessStatusPanel_SetView(p, 3);
+        SuccessStatusPanel_SetView((void *)p, 3);
     }
 }
 #pragma cplusplus reset
@@ -1865,7 +1857,7 @@ extern "C" void SuccessEquipMenu_DrawTab(u8 *arg0) {
     }
     *(void **)(arg0 + 0x70) = SurfBuilder_Create(0x40);
     ((void (*)(void *, s32, s32, s32, s32))SuccessEquipMenu_DrawPicture)(arg0, 1, 2, ((s8)arg0[0x40]) * 0x58 + 0x24, 0x117);
-    Picture_SetData(*(void **)(arg0 + 0x84), SurfBuilder_Build(*(s32 *)(arg0 + 0x70), 1));
+    Picture_SetData(*(void **)(arg0 + 0x84), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x70)), 1)));
 }
 
 extern "C" void SuccessEquipMenu_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
@@ -1956,7 +1948,7 @@ extern "C" void SuccessEquipMenu_Refresh(void *arg0) {
     SuccessEquipMenu_DrawRow(menu, 2, lbl_1_bss_BA58[0x2A58]);
     for (i = 3; i < 5; i++) {
         if (menu->used & (1 << i)) {
-            Picture_SetData(menu->window[i], SurfBuilder_Build((s32)menu->text[i], 1));
+            Picture_SetData(menu->window[i], (void *)((s32)SurfBuilder_Build((void *)menu->text[i], 1)));
             menu->window[i]->vf10(1);
         }
     }
@@ -2021,23 +2013,22 @@ extern "C" void SuccessEquipMenu_DrawRow(void *arg0, s32 row, s32 id) {
 /* Draws one picture of the common set on a layer of the equipment screen. */
 void SuccessEquipMenu_DrawFramePicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     u16 *flags = (u16 *)(arg0 + 0x94);
-    SurfBuilder_AddGroupAt(*(s32 *)(arg0 + 0x6C + arg1 * 4), 0xEF5, lbl_1_data_50190[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), 0xEF5, lbl_1_data_50190[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
 /* Draws one picture of its own set on a layer of the equipment screen. */
 void SuccessEquipMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     u16 *flags = (u16 *)(arg0 + 0x94);
-    SurfBuilder_AddGroupAt(*(s32 *)(arg0 + 0x6C + arg1 * 4), 0x10F1, lbl_1_data_50174[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), 0x10F1, lbl_1_data_50174[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
 /* Draws a number or a small sign on a layer of the equipment screen. */
 void SuccessEquipMenu_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     extern s32 lbl_1_data_501B4[];
-    extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
     u16 *flags = (u16 *)(arg0 + 0x94);
-    SurfBuilder_AddFromFileAt(*(s32 *)(arg0 + 0x6C + arg1 * 4), 0x10F1, lbl_1_data_501B4[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), 0x10F1, lbl_1_data_501B4[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 #pragma use_lmw_stmw on
@@ -2164,7 +2155,7 @@ extern "C" void SuccessEquipMenu_DrawCursor(u8 *arg0) {
     }
     *(void **)(arg0 + 0x38) = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(*(void **)(arg0 + 0x38), 0x10F1, lbl_1_data_50174[(s8)arg0[0x42]]);
-    Picture_SetData(*(void **)(arg0 + 0x3C), SurfBuilder_Build(*(s32 *)(arg0 + 0x38), 1));
+    Picture_SetData(*(void **)(arg0 + 0x3C), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x38)), 1)));
     Pane_SetPosXY(*(void **)(arg0 + 0x3C), 28.0f, (f32)((s8)arg0[0x40] * 64 + 0x55));
     (*(Obj1EBD04 **)(arg0 + 0x3C))->vf10(1);
 }
@@ -2423,20 +2414,17 @@ s32 SuccessEquipList_EquipSelected(u8 *arg0) {
 
 #pragma cplusplus reset
 extern void SuccessEquipMenu_Refresh(void *);
-extern void SuccessStatusPanel_SetView(s32, s32);
 /* Refreshes the equipment screen and the ability panel after a change of gear. */
 void SuccessEquipList_RefreshOthers(void) {
-    s32 SuccessStatusPanel_Get();
-    void SuccessStatusPanel_SetView(s32, s32);
     void *SuccessEquipMenu_Get(void);
     s32 p;
     void *m = SuccessEquipMenu_Get();
     if (m != 0) {
         SuccessEquipMenu_Refresh(m);
     }
-    p = SuccessStatusPanel_Get();
+    p = (s32)SuccessStatusPanel_Get();
     if (p != 0) {
-        SuccessStatusPanel_SetView(p, 0);
+        SuccessStatusPanel_SetView((void *)p, 0);
     }
 }
 

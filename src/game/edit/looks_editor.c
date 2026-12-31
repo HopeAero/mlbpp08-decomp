@@ -13,10 +13,14 @@
 #include "game/model/model.h"
 #include "game/roster/player_card.h"
 #include "game/roster/player_sheet.h"
+#include "game/screen.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 #pragma cplusplus reset
-extern void *fn_1_E4E08(void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 #pragma cplusplus on
 class Obj2 {
@@ -102,7 +106,6 @@ struct Menu10D54 {
 #pragma cplusplus reset
 s32 fn_1_1310C(void *);
 s32 fn_1_1434C(void *);
-void ScrollBar_SetPosition(s32, s32, s32);
 s32 LooksEditor_DrawList(void *, s32);
 s32 LooksEditor_MoveInGrid(void *, s32);
 void LooksEditor_OpenGearList(void *, s32, s32, void *);
@@ -303,18 +306,10 @@ public:
 };
 #pragma cplusplus reset
 void ScreenBase_UpdateDone(void *);
-void *MenuScreen_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void fn_1_E4D1C(void *);
-void MenuScreen_Build(void *);
 s32 Screen_GetLayer(void *, s32);
-void Screen_AttachNode(void *, s32);
-void Screen_AddHelpItem(void *, s32);
 
-void fn_1_E5030(void *, s32, s32);
-void *CursorFrame_New(s32, s32);
-s32 Screen_CreatePanel(s32, s32);
-void LookPreview_Attach(void *, s32, void *, s32);
+void LookPreview_Attach(void *, void *, void *, s32);
 void LookPreview_SetClip(void *, s32, s32, s32, s32);
 void LookPreview_SetCenter(void *, s32, s32);
 void LookPreview_SetHeldBat(void *, s32);
@@ -322,9 +317,7 @@ void fn_1_10C98(void *, s32);
 void *Player_GetFace(void *);
 void *fn_1_10D1C(void *);
 void Picture_SetPalettes(void *, void *);
-void *NumberText_Create(s32, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void NumberText_SetColor(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void Panel_SetPalette(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
@@ -378,7 +371,6 @@ void *LooksEditor_Create(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void *MenuScreen_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -479,9 +471,9 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     for (s32 i = 0; i < 2; i++, ids++) {
         Pane_SetRoot(&m->choices[i], 0);
         Picture_Load(&m->choices[i], 0xBD0, *ids);
-        Screen_AttachNode(&m->choices[i], Screen_GetLayer(m, 7));
+        Screen_AttachNode(&m->choices[i], (void *)Screen_GetLayer(m, 7));
     }
-    m->cursorFrame = CursorFrame_New(Screen_GetLayer(m, 7), 0);
+    m->cursorFrame = CursorFrame_New((void *)Screen_GetLayer(m, 7), 0);
     Pane_SetRoot(m->cursorFrame, 0);
     CursorFrame_SetSize(m->cursorFrame, menuPanelX, menuPanelY);
     Pane_SetPosXY(m->cursorFrame, Pane_GetX(&m->choices[0]), Pane_GetY(&m->choices[0]));
@@ -492,7 +484,7 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     pos = Layout_GetPlace(0xBD0, menuPositions[0]);
     dx -= pos[0];
     dy -= pos[1];
-    m->menuPanel = Screen_CreatePanel(Screen_GetLayer(m, 3), 0);
+    m->menuPanel = (s32)Screen_CreatePanel((void *)Screen_GetLayer(m, 3), 0);
     Pane_SetRoot((void *)m->menuPanel, 0);
     ((PanelFCB4 *)m->menuPanel)->vf3C(dx, dy);
     Pane_SetPosXY((void *)m->menuPanel, pos[0], pos[1]);
@@ -508,14 +500,14 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     for (i = 0; i < 10; i++) {
         Pane_SetRoot(&m->entries[i], 0);
         Picture_Load(&m->entries[i], 0xBD0, menuLabels[i]);
-        Screen_AttachNode(&m->entries[i], m->menuPanel);
+        Screen_AttachNode(&m->entries[i], (void *)m->menuPanel);
         Pane_SetPosXY(&m->entries[i], x, y);
         x += dx;
         y += dy;
     }
     Pane_SetRoot(&m->marker, 0);
     Picture_Load(&m->marker, 0xBD0, menuMarker[0]);
-    Screen_AttachNode(&m->marker, m->menuPanel);
+    Screen_AttachNode(&m->marker, (void *)m->menuPanel);
     Pane_SetPosXY(&m->marker, Pane_GetX(&m->entries[3]), Pane_GetY(&m->entries[3]));
     current = (u32)Player_GetFace(m->player);
     if (current <= 188) {
@@ -532,7 +524,7 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     pos = Layout_GetPlace(0xBD0, menuPositions[2]);
     dx -= pos[0];
     dy -= pos[1];
-    m->previewPanel = Screen_CreatePanel(Screen_GetLayer(m, 2), 0);
+    m->previewPanel = (s32)Screen_CreatePanel((void *)Screen_GetLayer(m, 2), 0);
     Pane_SetRoot((void *)m->previewPanel, 0);
     ((PanelFCB4 *)m->previewPanel)->vf3C(dx, dy);
     Pane_SetPosXY((void *)m->previewPanel, pos[0], pos[1]);
@@ -543,7 +535,7 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     pos = Layout_GetPlace(0xBD0, menuPositions[8]);
     dx -= pos[0];
     dy -= pos[1];
-    m->unk168F0 = Screen_CreatePanel(m->previewPanel, 1);
+    m->unk168F0 = (s32)Screen_CreatePanel((void *)m->previewPanel, 1);
     Pane_SetRoot((void *)m->unk168F0, 0);
     ((PanelFCB4 *)m->unk168F0)->vf3C(dx, dy);
     Pane_SetPosXY((void *)m->unk168F0, pos[0], pos[1]);
@@ -552,9 +544,9 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     for (index = 0; index < 3; index++, ids++) {
         Pane_SetRoot(&m->decorations[index], 0);
         Picture_Load(&m->decorations[index], 0xBD0, *ids);
-        Screen_AttachNode(&m->decorations[index], m->previewPanel);
+        Screen_AttachNode(&m->decorations[index], (void *)m->previewPanel);
     }
-    LookPreview_Attach(m->lookPreview, m->previewPanel, m->player, 1);
+    LookPreview_Attach(m->lookPreview, (void *)m->previewPanel, m->player, 1);
     LookPreview_SetClip(m->lookPreview, 187, 88, 476, 222);
     LookPreview_SetCenter(m->lookPreview, 331, 155);
     {
@@ -564,7 +556,7 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     ((Obj2 *)m->lookPreview)->vf10(0);
     Pane_SetRoot(&m->label, 0);
     Picture_Load(&m->label, 0xBD0, menuLabel);
-    Screen_AttachNode(&m->label, m->previewPanel);
+    Screen_AttachNode(&m->label, (void *)m->previewPanel);
 
     pos = Layout_GetPlace(0xBD0, menuPositions[13]);
     dy = pos[1];
@@ -585,7 +577,7 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
         } else if (i == 4) {
             Picture_Load(&m->icons[i], 0xBD0, menuIcons[4]);
         }
-        Screen_AttachNode(&m->icons[i], m->previewPanel);
+        Screen_AttachNode(&m->icons[i], (void *)m->previewPanel);
         Pane_SetPosXY(&m->icons[i], pos[0], y);
         Picture_SetPalettes(&m->icons[i], m->bindings);
         y += dy;
@@ -596,7 +588,7 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     y = pos[1];
     dy -= y;
     for (i = 0; i < 10; i++) {
-        m->numbers[i] = NumberText_Create(m->previewPanel, 1, 3);
+        m->numbers[i] = NumberText_Create((void *)m->previewPanel, 1, 3);
         Pane_SetRoot(m->numbers[i], 0);
         NumberText_SetAlign(m->numbers[i], 1);
         Pane_SetPosXY(m->numbers[i], pos[0], y);
@@ -613,7 +605,7 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     pos = Layout_GetPlace(0xBD0, menuPositions[4]);
     stepX -= pos[0];
     stepY -= pos[1];
-    m->panels[0] = (Obj2 *)Screen_CreatePanel(Screen_GetLayer(m, 2), 0);
+    m->panels[0] = (Obj2 *)Screen_CreatePanel((void *)Screen_GetLayer(m, 2), 0);
     Pane_SetRoot(m->panels[0], 0);
     ((PanelFCB4 *)m->panels[0])->vf3C(stepX, stepY);
     Pane_SetPosXY(m->panels[0], pos[0], pos[1]);
@@ -622,7 +614,7 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     SlideGroup_Add(m->timer, m->panels[0]);
     m->state = 0;
     for (i = 1; i < 5; i++) {
-        m->panels[i] = (Obj2 *)Screen_CreatePanel((s32)m->panels[0], 0);
+        m->panels[i] = (Obj2 *)Screen_CreatePanel((void *)m->panels[0], 0);
         Pane_SetRoot(m->panels[i], 0);
         ((PanelFCB4 *)m->panels[i])->vf3C(stepX, stepY);
         Pane_SetPosXY(m->panels[i], menuPanelZero, menuPanelZero);
@@ -632,12 +624,12 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     for (i = 0; i < 11; i++) {
         Pane_SetRoot(&m->items[i], 0);
         Picture_Load(&m->items[i], 0xBD0, menuItems[i]);
-        Screen_AttachNode(&m->items[i], (s32)m->panels[0]);
+        Screen_AttachNode(&m->items[i], (void *)m->panels[0]);
         m->items[i].vf10(0);
     }
     m->scrollBar = ScrollBar_Add(m, m->panels[0], 3, 2, 1, 100, 0, 0, menuPanelStep);
     Pane_SetRoot(fn_1_10D1C(m->scrollBar), 0);
-    m->cursor = (Obj2 *)CursorFrame_New((s32)m->panels[0], 0);
+    m->cursor = (Obj2 *)CursorFrame_New((void *)m->panels[0], 0);
     Pane_SetRoot(m->cursor, 0);
     m->cursor->vf10(0);
 
@@ -647,7 +639,7 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     pos = Layout_GetPlace(0xBD0, menuPositions[14]);
     dx -= pos[0];
     dy -= pos[1];
-    m->unk16908 = Screen_CreatePanel((s32)m->panels[1], 1);
+    m->unk16908 = (s32)Screen_CreatePanel((void *)m->panels[1], 1);
     Pane_SetRoot((void *)m->unk16908, 0);
     ((PanelFCB4 *)m->unk16908)->vf3C(dx, dy);
     Pane_SetPosXY((void *)m->unk16908, pos[0], pos[1]);
@@ -658,16 +650,16 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     pos = Layout_GetPlace(0xBD0, menuPositions[29]);
     dx -= pos[0];
     dy -= pos[1];
-    m->unk1690C = Screen_CreatePanel((s32)m->panels[4], 1);
+    m->unk1690C = (s32)Screen_CreatePanel((void *)m->panels[4], 1);
     Pane_SetRoot((void *)m->unk1690C, 0);
     ((PanelFCB4 *)m->unk1690C)->vf3C(dx, dy);
     Pane_SetPosXY((void *)m->unk1690C, pos[0], pos[1]);
 
     for (i = 0; i < 10; i++) {
         Pane_SetRoot(&m->rows[i], 0);
-        Screen_AttachNode(&m->rows[i], (s32)m->panels[1]);
+        Screen_AttachNode(&m->rows[i], (void *)m->panels[1]);
         Pane_SetRoot(&m->slots[i], 0);
-        Screen_AttachNode(&m->slots[i], (s32)m->panels[1]);
+        Screen_AttachNode(&m->slots[i], (void *)m->panels[1]);
         Picture_Load(&m->slots[i], 0xBD0, lbl_1_data_1E60[4]);
     }
 
@@ -685,11 +677,11 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     column = 0;
     for (index = 0; index < 74; index++) {
         Pane_SetRoot(&m->options2[index], 0);
-        Screen_AttachNode(&m->options2[index], (s32)m->panels[2]);
+        Screen_AttachNode(&m->options2[index], (void *)m->panels[2]);
         Picture_Load(&m->options2[index], 0xBD0, lbl_1_data_1E60[5]);
         Pane_SetPosXY(&m->options2[index], gridX, gridY);
         Pane_SetRoot(&m->optionLabels[index], 0);
-        Screen_AttachNode(&m->optionLabels[index], (s32)&m->options2[index]);
+        Screen_AttachNode(&m->optionLabels[index], (void *)&m->options2[index]);
         if ((u32)index <= 31) {
             Picture_Load(&m->optionLabels[index], 0xBD0, lbl_1_data_1E60[6]);
         } else if (index >= 39 && index <= 51) {
@@ -708,7 +700,7 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
         }
     }
     LookPreview_ShowPart(m->lookPreview, menuHelpIds[m->row]);
-    Screen_AttachNode(m->cursorFrame, m->menuPanel);
+    Screen_AttachNode(m->cursorFrame, (void *)m->menuPanel);
     Pane_SetPosXY(m->cursorFrame, Pane_GetX(&m->entries[m->row]), Pane_GetY(&m->entries[m->row]));
     CursorFrame_SetSize(m->cursorFrame, menuPanelAltX, menuPanelAltY);
 }
@@ -836,16 +828,16 @@ extern "C" void LooksEditor_Update(Menu10D54 *m) {
                     if (m->page == 1) {
                         CursorFrame_SetSize(m->cursor, 42.0f, menuPanelY);
                         for (i = 0; i < 10; i++) {
-                            Screen_AttachNode(&m->rows[i], (s32)m->panels[1]);
+                            Screen_AttachNode(&m->rows[i], (void *)m->panels[1]);
                         }
                     } else {
                         CursorFrame_SetSize(m->cursor, 52.0f, 57.0f);
                         for (i = 0; i < 10; i++) {
-                            Screen_AttachNode(&m->rows[i], (s32)m->panels[3]);
+                            Screen_AttachNode(&m->rows[i], (void *)m->panels[3]);
                         }
                     }
                 }
-                Screen_AttachNode(m->cursor, (s32)m->panels[m->page]);
+                Screen_AttachNode(m->cursor, (void *)m->panels[m->page]);
                 m->prev = -1;
             }
         } else {
@@ -1022,11 +1014,11 @@ extern "C" void LooksEditor_Update(Menu10D54 *m) {
                     ((Obj18C80 *)m)->vf64();
                 }
                 if (m->row < 10) {
-                    Screen_AttachNode(m->cursorFrame, m->menuPanel);
+                    Screen_AttachNode(m->cursorFrame, (void *)m->menuPanel);
                     Pane_SetPosXY(m->cursorFrame, Pane_GetX(&m->entries[m->row]), Pane_GetY(&m->entries[m->row]));
                     CursorFrame_SetSize(m->cursorFrame, menuPanelAltX, menuPanelAltY);
                 } else {
-                    Screen_AttachNode(m->cursorFrame, Screen_GetLayer(m, 7));
+                    Screen_AttachNode(m->cursorFrame, (void *)Screen_GetLayer(m, 7));
                     Pane_SetPosXY(m->cursorFrame, Pane_GetX(&m->choices[m->choice]), Pane_GetY(&m->choices[m->choice]));
                     CursorFrame_SetSize(m->cursorFrame, menuPanelX, menuPanelY);
                 }
@@ -1641,9 +1633,6 @@ void Player_SetFace(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xE0) = arg1;
 }
 
-s32 ScrollBar_SetCount(void *, s32);
-void ScrollBar_SetLength(void *, s32);
-void ScrollBar_SetPos(void *, f32, f32);
 
 #pragma cplusplus on
 /* Opens a list of coloured pieces, such as bats or gloves, on the appearance screen. */
@@ -1732,7 +1721,7 @@ extern "C" s32 LooksEditor_DrawList(void *arg0, s32 value) {
     if (row >= m->gridRows) {
         row = m->gridRows - 1;
     }
-    ScrollBar_SetPosition((s32)m->scrollBar, row, 1);
+    ScrollBar_SetPosition((void *)m->scrollBar, row, 1);
 
     first = m->gridCursor * 5;
     x = m->gridOrigin[0];
@@ -1757,7 +1746,7 @@ extern "C" s32 LooksEditor_DrawList(void *arg0, s32 value) {
         Pane_SetPosXY(&m->slots[i], x, y);
         m->slots[i].vf10(m->gridDirty);
         if (m->gridDirty) {
-            Screen_AttachNode(&m->slots[i], fn_1_1434C(&m->rows[i]));
+            Screen_AttachNode(&m->slots[i], (void *)fn_1_1434C(&m->rows[i]));
         }
         if (i % 5 == 4) {
             x = m->gridOrigin[0];
@@ -2081,13 +2070,6 @@ extern "C" void *Memory_DestroyHolder(void *arg0, int arg1) {
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void MenuScreen_BuildBackground(void *);
-extern void MenuScreen_BuildParts(void *);
-extern void MenuScreen_CompilePictures(void *);
-extern void MenuScreen_HideSheet(void *);
-extern void MenuScreen_Init(void *);
-extern void MenuScreen_OpenSheet(void *);
-extern void MenuScreen_ShowSheet(void *);
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);
 extern void Screen_GoToNextScene(void *);
@@ -2119,7 +2101,6 @@ extern void ScreenBase_OnResume(void);
 #pragma dont_inline reset
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *MenuScreen_Destroy(void *, s32);
 
 #pragma cplusplus on
 

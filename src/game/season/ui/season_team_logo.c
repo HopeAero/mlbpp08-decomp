@@ -9,6 +9,9 @@
 #include "game/season/menu/season_team_voice_menu.h"
 #include "game/ui/number_text.h"
 #include "game/ui/team_logo.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/season/day_simulator.h"
 
 #pragma cplusplus on
 struct VObj5B979C {
@@ -43,18 +46,15 @@ void *SeasonTeamLogo_Create(void *, void *, s32);
 s32 Match_IsSeasonMode(void);
 s32 Match_IsLeagueMode(void);
 s32 Match_IsLifeMode(void);
-s32 MatchTeam_GetSeasonTeam(s32);
+s32 MatchTeam_GetSeasonTeam(u8 *);
 void SeasonTeamLogo_ShowTeam(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void Pane_SetPos(void *, void *);
 s32 Season_IsArrangePlace(s32);
-u8 *Season_GetArrangeRecord(s32);
 s32 fn_1_9CE74(void);
-void *League_GetTeamLogoFile(s32);
 void *Season_GetTeamLogoFile(s32, s32);
 s32 TeamLogo_GetKind(void *);
 s32 Arrange_IsTeamUnedited(void);
-void TeamLogo_ShowLeagueTeam(void *, s32);
 
 #pragma dont_inline on
 void *SeasonTeamLogo_Create(void *arg0, void *arg1, s32 arg2) {
@@ -100,9 +100,10 @@ extern "C" void *SeasonTeamLogo_New(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-void SeasonTeamLogo_SetMatchTeam(void *arg0, s32 arg1) {
+void SeasonTeamLogo_SetMatchTeam(void *arg0, void *arg1_) {
+    s32 arg1 = (s32)arg1_;
     if (Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsLifeMode()) {
-        SeasonTeamLogo_ShowTeam(arg0, MatchTeam_GetSeasonTeam(arg1), 2);
+        SeasonTeamLogo_ShowTeam(arg0, MatchTeam_GetSeasonTeam((u8 *)arg1), 2);
     }
 }
 
@@ -115,7 +116,7 @@ void SeasonTeamLogo_ShowTeam(void *arg0, s32 arg1, s32 arg2) {
             mode = 2;
         }
         TeamLogo_SetTeam(arg0, Season_GetShownTeam(arg1, mode, arg2));
-        p = Season_GetArrangeRecord(arg1);
+        p = (u8 *)Season_GetArrangeRecord((void *)arg1);
         if (x) {
             if (p && fn_1_9CE74()) {
                 TeamLogo_ShowRecord(arg0, p);
@@ -126,7 +127,7 @@ void SeasonTeamLogo_ShowTeam(void *arg0, s32 arg1, s32 arg2) {
             }
         }
     } else if (Match_IsLeagueMode()) {
-        TeamLogo_ShowLeagueTeam(arg0, arg1);
+        TeamLogo_ShowLeagueTeam(arg0, (void *)arg1);
     }
 }
 
@@ -160,14 +161,14 @@ void SeasonTeamLogo_SetTeam(void *arg0, s32 arg1, s32 arg2) {
 void *Season_GetTeamLogoFile(s32 arg0, s32 arg1) {
     if (Match_IsSeasonMode() || Match_IsLifeMode()) {
         if (Season_IsArrangePlace(arg0)) {
-            u8 *p = Season_GetArrangeRecord(arg0);
+            u8 *p = (u8 *)Season_GetArrangeRecord((void *)arg0);
             if (fn_1_9CE74()) {
                 return TeamMarkPicture_GetFile(p[0x17]);
             }
         }
         return TeamLogo_GetFile(Season_GetShownTeam(arg0, 2, arg1));
     } else if (Match_IsLeagueMode()) {
-        return League_GetTeamLogoFile(arg0);
+        return (void *)League_GetTeamLogoFile(arg0);
     }
     return 0;
 }
@@ -175,7 +176,7 @@ void *Season_GetTeamLogoFile(s32 arg0, s32 arg1) {
 
 void *Season_GetMatchTeamLogoFile(s32 arg0) {
     if (Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsLifeMode()) {
-        return Season_GetTeamLogoFile(MatchTeam_GetSeasonTeam(arg0), 2);
+        return Season_GetTeamLogoFile(MatchTeam_GetSeasonTeam((u8 *)arg0), 2);
     }
     return 0;
 }

@@ -21,6 +21,9 @@
 #include "game/ui/panel.h"
 #include "game/ui/scroll_window.h"
 #include "game/match/hud/zone_grid.h"
+#include "game/league/league_flow.h"
+#include "game/season/schedule_maker.h"
+#include "game/season/ui/award_display.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
@@ -55,7 +58,6 @@ extern void *MonthlyAwardDisplayHolder_Destroy(void *, int);
 struct S5E9A90 { u8 pad[0x1A0]; Obj5E85Del *obj; };
 #pragma cplusplus reset
 extern void EventPanel_Destroy(void *, int);
-extern void *AwardEntry_InitPlayerEntry(void *);
 
 #pragma dont_inline on
 
@@ -204,13 +206,9 @@ __declspec(section ".rodata") static C5E9BF4 k10 = { { { 0x40000080, 0x40000084 
 __declspec(section ".rodata") static D5E9BF4 k30 = { { 0x40000070, 0x40000074, 0x40000078, 0x4000007C } };
 extern "C" void Window_AddPanelByIds(void *, s32, s32, s32, s32, void *);
 extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
-extern "C" void *MonthlyAwardDisplay_New(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" s32 Season_GetMonth(void *);
-extern "C" void MonthlyAwardDisplay_ShowLeagueWinner(void *, s32, s32, s32);
-extern "C" void MonthlyAwardDisplay_ShowRookie(void *, s32, s32);
-extern "C" void MonthlyAwardDisplay_ShowReliever(void *, s32, s32);
 static inline void Set5E9BF4(void *o, s32 id) { V5E9BF4 v; SeasonLayout_GetPicturePosition(&v, 0xd58, id); Pane_SetPos(o, &v); }
 extern "C" void MonthlyAwardPanel_Build(S5E9BF4 *self) {
     s32 i;
@@ -242,18 +240,16 @@ extern "C" void MonthlyAwardPanel_Build(S5E9BF4 *self) {
     if (n < 0) {
         n = 0;
     }
-    MonthlyAwardDisplay_ShowLeagueWinner(self->m1a4[1], n, 0, self->m19c);
-    MonthlyAwardDisplay_ShowLeagueWinner(self->m1a4[0], n, 1, self->m19c);
-    MonthlyAwardDisplay_ShowRookie(self->m1a4[2], n, self->m19c);
-    MonthlyAwardDisplay_ShowReliever(self->m1a4[3], n, self->m19c);
+    MonthlyAwardDisplay_ShowLeagueWinner(self->m1a4[1], (void *)n, 0, self->m19c);
+    MonthlyAwardDisplay_ShowLeagueWinner(self->m1a4[0], (void *)n, 1, self->m19c);
+    MonthlyAwardDisplay_ShowRookie(self->m1a4[2], (void *)n, self->m19c);
+    MonthlyAwardDisplay_ShowReliever(self->m1a4[3], (void *)n, self->m19c);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 extern void *lbl_1_data_152D00[];
-extern void NumberTextHolder_InitNull(s32 *);
 extern void *NumberTextHolder_Destroy(void *, s32);
-extern void PanelHolder_InitNull(s32 *);
 extern void PanelHolder_Init(void *, s32);
 extern void *PanelHolder_Destroy(void *, s32);
 struct Unk12 { s32 a; s32 b; s32 c; };
@@ -344,15 +340,13 @@ struct S5EA170 {
 extern "C" {
 extern s32 gTitleLeadersCategories[][4];
 extern s32 lbl_1_data_152CA8[];
- void PanelHolder_Set(void *, void *); void *PanelHolder_Access(void *); void *PanelHolder_Get(void *);
+ void PanelHolder_Set(void *, void *); void *PanelHolder_Access(void *); 
    void *ComposedPictureHolder_Get(void *);
- s32 TalkPanel_GetKind(void *); 
- void PlayerRowHolder_Set(void *, void *); void PlayerNameCard_PlaceParts(void *, s32, void *);
+ u8 *TalkPanel_GetKind(void *); 
+ void PlayerRowHolder_Set(void *, void *); void PlayerNameCard_PlaceParts(void *, s32, s32 *);
  void NumberTextHolder_Set(void *, void *); void *NumberTextHolder_Access(void *); void NumberText_SetAlign(void *, s32);
- void *LeaderBoard_New(void); void LeaderBoard_Fill(s32, s32); s32 LeaderBoard_GetCount(s32, s32);
-Q5EA170 *LeaderBoard_GetEntry(s32, s32, s32); void NumberText_SetValue(void *, s32, s32, s32); void LeaderEntry_CopyTo(void *, void *);
+ void NumberText_SetValue(void *, s32, s32, s32); 
 void PlayerNameCard_ShowRecord(void *, void *); void TitleLeadersPanel_DrawFigure(void *, s32, s32, s32); 
- void LeaderBoard_Free(void);
 }
 __declspec(section ".rodata") static T5EA170 lbl_1_rodata_3DA70 = { { 0x40000070, 0x40000078, 0 } };
 extern "C" void TitleLeadersPanel_Build(S5EA170 *self) {
@@ -385,7 +379,7 @@ extern "C" void TitleLeadersPanel_Build(S5EA170 *self) {
     c_0->step.y = Layout_GetPlace(0x111F, 0x4000009C)[1];
     c_0->step.x -= c_0->pos.x;
     for (c_0->step.y -= c_0->pos.y, i = 0; i < 4; i++) {
-        PanelHolder_Set(&c_0->slot4[i], Screen_CreatePanel(PanelHolder_Get(&c_0->slot), 1));
+        PanelHolder_Set(&c_0->slot4[i], Screen_CreatePanel((void *)PanelHolder_Get((s32 *)&c_0->slot), 1));
         Pane_SetRoot(PanelHolder_Access(&c_0->slot4[i]), 0);
         ((V5EA170 *)PanelHolder_Access(c_0->slot4 + i))->vf3C(a, j);
         Pane_SetPosXY(PanelHolder_Access(&c_0->slot4[i]), i % 2 * c_0->step.x + c_0->pos.x, i / 2 * c_0->step.y + c_0->pos.y);
@@ -394,8 +388,8 @@ extern "C" void TitleLeadersPanel_Build(S5EA170 *self) {
         ComposedPictureHolder_Set(&c_0->a210[i], SurfBuilder_Create(0x40));
         SurfBuilder_AddGroup((void *)ComposedPictureHolder_Get(&c_0->a210[i]), 0x111F, 0x40000A38);
         SurfBuilder_AddGroup((void *)ComposedPictureHolder_Get(&c_0->a210[i]), 0x111F, 0x40000DBC);
-        SurfBuilder_AddFromFile((void *)ComposedPictureHolder_Get(&c_0->a210[i]), 0x111F, lbl_1_data_152CA8[gTitleLeadersCategories[TalkPanel_GetKind(c_0)][i]]);
-        Screen_AttachNode(c_0->a250[i], PanelHolder_Get(c_0->slot4 + i));
+        SurfBuilder_AddFromFile((void *)ComposedPictureHolder_Get(&c_0->a210[i]), 0x111F, lbl_1_data_152CA8[gTitleLeadersCategories[(s32)TalkPanel_GetKind(c_0)][i]]);
+        Screen_AttachNode(c_0->a250[i], (void *)PanelHolder_Get((s32 *)(c_0->slot4 + i)));
         Pane_SetRoot(c_0->a250[i], 0);
     }
     T5EA170 t = lbl_1_rodata_3DA70;
@@ -404,9 +398,9 @@ extern "C" void TitleLeadersPanel_Build(S5EA170 *self) {
     for (h -= p[1], i_0 = 0; i_0 < 4; i_0++) {
         for (s32 j_0 = 0; j_0 < 3; j_0++) {
             w = &c_0->a19c[j_0 + i_0 * 3];
-            PlayerRowHolder_Set(w, PlayerNameCard_New(PanelHolder_Get(&c_0->slot4[i_0])));
+            PlayerRowHolder_Set(w, PlayerNameCard_New((void *)PanelHolder_Get((s32 *)&c_0->slot4[i_0])));
             Pane_SetRoot(PlayerRowHolder_Get(w), 0);
-            PlayerNameCard_PlaceParts(PlayerRowHolder_Get(w), 0x111F, &t);
+            PlayerNameCard_PlaceParts(PlayerRowHolder_Get(w), 0x111F, (s32 *)&t);
             Pane_SetPosXY(PlayerRowHolder_Get(w), 0.0f, j_0 * h);
         }
     }
@@ -417,7 +411,7 @@ extern "C" void TitleLeadersPanel_Build(S5EA170 *self) {
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 3; ++j) {
             s32 n = j + i * 3;
-            NumberTextHolder_Set(&c_0->a1cc[n], NumberText_Create(PanelHolder_Get(&c_0->slot4[i]), 6, 0x10));
+            NumberTextHolder_Set(&c_0->a1cc[n], NumberText_Create((void *)PanelHolder_Get((s32 *)&c_0->slot4[i]), 6, 0x10));
             Pane_SetRoot(NumberTextHolder_Access(&c_0->a1cc[n]), 0);
             NumberText_SetAlign(NumberTextHolder_Access(&c_0->a1cc[n]), 1);
             Pane_SetPosXY(NumberTextHolder_Access(&c_0->a1cc[n]), p[0], p[1] + j * h2);
@@ -433,20 +427,20 @@ extern "C" void TitleLeadersPanel_Build(S5EA170 *self) {
     LeaderBoard_New();
     LeaderBoard_Fill(0, 1);
     s8 flag = 0;
-    if (TalkPanel_GetKind(c_0) == 2 || TalkPanel_GetKind(c_0) == 3) {
+    if ((s32)TalkPanel_GetKind(c_0) == 2 || (s32)TalkPanel_GetKind(c_0) == 3) {
         flag = 1;
     }
     for (i = 0; i < 4; i++) {
-        for (h = gTitleLeadersCategories[TalkPanel_GetKind(c_0)][i], j = 0; j < 3; j += 1) {
+        for (h = gTitleLeadersCategories[(s32)TalkPanel_GetKind(c_0)][i], j = 0; j < 3; j += 1) {
             s32 n = j + i * 3;
-            if (j < LeaderBoard_GetCount(flag, h)) {
-                Q5EA170 *q = LeaderBoard_GetEntry(flag, h, j);
+            if (j < LeaderBoard_GetCount((void *)flag, h)) {
+                Q5EA170 *q = (Q5EA170 *)LeaderBoard_GetEntry((void *)flag, h, j);
                 NumberText_SetValue(NumberTextHolder_Access(c_0->a1cc + n), q->x14, 1, 0);
                 AwardEntry_InitPlayerEntry(buf);
                 LeaderEntry_CopyTo(q, buf);
                 PlayerNameCard_ShowRecord(PlayerRowHolder_Get(n + c_0->a19c), buf);
                 c_0->a220[n] = q->x10;
-                TitleLeadersPanel_DrawFigure(c_0, i, j, gTitleLeadersCategories[TalkPanel_GetKind(c_0)][i]);
+                TitleLeadersPanel_DrawFigure(c_0, i, j, gTitleLeadersCategories[(s32)TalkPanel_GetKind(c_0)][i]);
             }
         }
         Picture_SetData(c_0->a250[i], SurfBuilder_Build((void *)ComposedPictureHolder_Get(&c_0->a210[i]), 1));

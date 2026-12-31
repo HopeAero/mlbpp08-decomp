@@ -32,6 +32,11 @@
 #include "engine/2d/palette_anim.h"
 #include "game/match/game_root.h"
 #include "game/success/success_versus.h"
+#include "engine/system/engine.h"
+#include "game/life/life_match_teams.h"
+#include "game/match/match_task.h"
+#include "game/match/state/exhibition_match_state.h"
+#include "game/success/success_auto_boost.h"
 
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
@@ -82,11 +87,8 @@ extern void *SuccessState_Destroy(void *arg0, int arg1);
 extern void SuccessMatch_SetPlayerControl(u8 *p);
 extern void SuccessMatch_SetupRivals(void);
 extern void *SuccessState_Copy(void *, void *);
-extern void SuccessParam_ApplyGear(void *, void *);
 extern s32 Player_IsUsed(void *);
-extern void *Lineup_FindPlayerByPosition(s32, s16);
 extern void *Lineup_GetPlayerInRow(s32, s16);
-extern void Match_BuildTeamFromList(s32, void *, u16, void *);
 extern void Lineup_InitRequest(void *);
 extern u8 lbl_1_bss_E854[];
 extern void SuccessAbilityList_MoveCursor(void *, s32);
@@ -660,7 +662,7 @@ extern "C" void SuccessMatch_SetupTeams(void) {
     }
     SuccessState_Create((s32)&tmp);
     SuccessState_Copy(&tmp, lbl_1_bss_BA58);
-    SuccessParam_ApplyGear(lbl_1_bss_E854, &tmp);
+    SuccessParam_ApplyGear(lbl_1_bss_E854, (u8 *)&tmp);
     recs[n].who = &tmp;
     recs[n].lv = SuccessMate_GetCondition(lbl_1_bss_BA58);
     recs[n].on = 1;
@@ -715,7 +717,7 @@ extern "C" void SuccessMatch_SetupTeams(void) {
         }
     }
     for (i = 1; i <= 9; i++) {
-        slot = (Slot1F7400 *)Lineup_FindPlayerByPosition(0, i);
+        slot = (Slot1F7400 *)Lineup_FindPlayerByPosition(0, (s16)i);
         if (((u16 (*)(void *))Player_GetId)(slot->xC) == 0xFA1) {
             ((Career1F7400 *)lbl_1_bss_BA58)->x170[i] = 0;
         } else {
@@ -969,7 +971,6 @@ extern "C" void *SuccessState_Copy(void *dst, void *src) {
 
 #pragma legacy_struct_alignment reset
 #pragma cplusplus on
-extern "C" void __register_global_object(void *, void *, void *);
 extern "C" void SuccessMatch_DestroyRivals(void);
 extern "C" void SuccessMatch_RollStats(u8 *);
 extern "C" void Player_SetSkinColor(void *, u32);
@@ -977,7 +978,7 @@ extern "C" s32 Player_GetSkinColor(void *);
 extern "C" void Player_SetMainPosition(void *, u32);
 extern "C" u8 PackedPlayer_GetMainPosition(void *);
 extern "C" void Player_Unpack(void *, void *);
-extern "C" void Player_SetId(void *, u16);
+extern "C" void Player_SetId(void *, void *);
 extern "C" s32 NamePool_CountNames(s32, s32);
 extern "C" void SuccessMates_ListFreeNames(void *, s32, s32);
 extern "C" void SuccessMatch_ListFreeNumbers(void *, void *, s32);
@@ -1059,7 +1060,7 @@ extern "C" void SuccessMatch_SetupRivals(void) {
             if (Player_IsUsed(p2) == 0 && (u8)Player_GetMainPosition(p2) == (u8)PackedPlayer_GetMainPosition(presets)) {
                 Player_Unpack(&sSquad[i2], q);
                 if (((u16 (*)(void *))Player_GetId)(&sSquad[i2]) >= 0xFD9) {
-                    Player_SetId(&sSquad[i2], (u16)(j + 0xFDA));
+                    Player_SetId(&sSquad[i2], (void *)((u16)(j + 0xFDA)));
                 }
                 break;
             }
@@ -1203,7 +1204,6 @@ extern "C" void SuccessMatch_SetPlayerControl(u8 *p) {
 }
 extern "C" s32 SuccessMatch_IsAtHome(void);
 extern "C" s32 PadManager_IsMotorEnabled(s32);
-extern "C" s32 Engine_GetPad(void);
 #pragma opt_propagation off
 typedef struct { u32 a : 15; u32 b15 : 1; u32 c : 3; u32 d : 5; u32 b24 : 1; u32 b25 : 1; u32 b26 : 1; u32 e : 5; } Flags1F8F20;
 #define P (gGameState[0])
@@ -1329,7 +1329,7 @@ extern "C" void SuccessMatch_SetupRules(void) {
     if (P[0x2B8] == 2) {
         lbl_1_bss_E7B0[6] = 0;
         lbl_1_bss_E7B0[7] = 0;
-    } else if (PadManager_IsMotorEnabled(Engine_GetPad()) == 0) {
+    } else if (PadManager_IsMotorEnabled((s32)Engine_GetPad()) == 0) {
         lbl_1_bss_E7B0[6] = 0;
         lbl_1_bss_E7B0[7] = 0;
     }
@@ -1681,7 +1681,6 @@ void fn_1_1F9DE4(void *arg0) {
 }
 
 extern void MenuScreen_Refresh(void);
-extern void *Engine_GetSound(void);
 void fn_1_1F9E48(void) {
     MenuScreen_Refresh();
     if (fn_1_1CBA60() != 0 || fn_1_1CBA58() != 0) {
@@ -2320,7 +2319,6 @@ void SuccessStatusPanel_ReadButtons(void *arg0) {
 /* Tells whether the panel can change side now. */
 s32 SuccessStatusPanel_CanFlip(void *arg0) {
     extern s32 Input_IsMinusPressed(s32);
-    extern void *SuccessBoostMenu_Get(void);
     if (Input_IsMinusPressed(0) == 0) {
         return 0;
     }

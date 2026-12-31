@@ -20,6 +20,11 @@
 #include "game/ui/stretch_frame.h"
 #include "game/season/menu/season_team_voice_menu.h"
 #include "game/ui/batter_grade_row.h"
+#include "game/menu/team_picker.h"
+#include "game/season/team_news.h"
+#include "game/season/ui/injury_report_list.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/trade_report_list.h"
 #pragma cplusplus on
 struct Ptmf56E6D4 {
     u8 pad[0x2B98];
@@ -27,7 +32,6 @@ struct Ptmf56E6D4 {
 };
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 extern "C" void Screen_Update(void *);
@@ -38,7 +42,6 @@ struct T56E710 { s32 a, b, c; };
 struct TT56E710 { struct T56E710 t[5]; };
 void SeasonRosterNewsMenu_InstallStepMethod(void *, void *);
 
-extern void *SeasonScreen_Create(void *);
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
 struct VObj56EB34 {
@@ -80,7 +83,6 @@ void fn_1_230268(void *);
 extern void Screen_Update(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-extern s32 SeasonTeamPicker_GetTeam(void *);
 #pragma cplusplus on
 class Unk56093C {
 public:
@@ -102,12 +104,10 @@ public:
 #pragma cplusplus reset
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
-extern void *SeasonScreen_Destroy(void *, s32);
 
 #pragma cplusplus on
 extern "C" s32 Input_IsDataPressed(void *);
 extern "C" s32 Input_IsHelpPressed(void);
-extern "C" s32 PlayerCard_ShowById(void *, u16);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 
 #pragma cplusplus reset
@@ -229,7 +229,6 @@ extern "C" void Screen_UpdateReturn(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -584,8 +583,6 @@ extern "C" void SeasonRosterNewsMenu_FinishTeamChange(u8 *arg0) {
 extern "C" void *Picture_AddFromFile(void *, s32, u32, s32);
 struct V56EBA4 { virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(void *); };
 struct Vec56EBA4 { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern "C" void TeamPicker_SetPos(void *, void *);
-extern "C" void *InjuryReportList_New(void *, void *);
 extern "C" void *RosterEventList_New(void *, void *, s32);
 extern s32 teamPos56E;
 extern s32 listPos56E;
@@ -697,32 +694,22 @@ extern "C" void SeasonRosterNewsMenu_ShowCurrentTab(void *arg0) {
 
 #pragma cplusplus reset
 
-extern void CursorFrame_SetStill(void *, void *);
+extern void CursorFrame_SetStill(void *, s32);
 extern void *TabbedRowList_GetCursor(void *);
-extern void TeamPicker_SetInactive(void *, void *);
 /* Changes focus between the roster news list and the team selector. */
 void SeasonRosterNewsMenu_SetNewsListFocus(char *arg0, void *arg1) {
     char *p = arg0;
     s32 i = 0;
     for (; i < 3; i++) {
-        CursorFrame_SetStill(TabbedRowList_GetCursor(*(void **)(p + 0x2BC4)), arg1);
-        CursorFrame_SetStill(*(void **)(p + 0x2BAC), arg1);
+        CursorFrame_SetStill(TabbedRowList_GetCursor(*(void **)(p + 0x2BC4)), (s32)arg1);
+        CursorFrame_SetStill(*(void **)(p + 0x2BAC), (s32)arg1);
         p += 4;
     }
-    TeamPicker_SetInactive(*(void **)(arg0 + 0x2BD0), arg1);
+    TeamPicker_SetInactive(*(void **)(arg0 + 0x2BD0), (s32)arg1);
 }
 
 #pragma cplusplus on
 extern "C" s32 SeasonTeamPicker_MatchesTeam(void *, s32, s32);
-extern "C" s32 TeamNews_GetTradeCount(s32);
-extern "C" s32 TeamNews_GetLevelMoveCount(s32);
-extern "C" s32 TeamNews_GetInjuryCount(s32);
-extern "C" s32 TeamNews_GetTrade(s32, s32);
-extern "C" s32 TeamNews_GetLevelMove(s32, s32);
-extern "C" s32 TeamNews_GetInjury(s32, s32);
-extern "C" void TradeReportList_AppendReportEntry(void *, s32, s32);
-extern "C" void RosterEventList_AppendEvent(void *, s32, s32);
-extern "C" void InjuryReportList_AppendReportEntry(void *, s32, s32);
 #pragma use_lmw_stmw on
 /* Lists roster events matching the selected team, division or league. */
 extern "C" void SeasonRosterNewsMenu_FillEventList(u8 *arg0, s32 arg1) {
@@ -747,11 +734,11 @@ extern "C" void SeasonRosterNewsMenu_FillEventList(u8 *arg0, s32 arg1) {
             total += n;
             for (j = 0; j < n; j++) {
                 if (*(s32 *)(arg0 + 0x2BA8) == 0) {
-                    TradeReportList_AppendReportEntry(*(void **)(arg0 + *(s32 *)(arg0 + 0x2BA8) * 4 + 0x2BC4), TeamNews_GetTrade(i, j), i);
+                    TradeReportList_AppendReportEntry(*(void **)(arg0 + *(s32 *)(arg0 + 0x2BA8) * 4 + 0x2BC4), (void *)TeamNews_GetTrade(i, j), i);
                 } else if (*(s32 *)(arg0 + 0x2BA8) == 2) {
-                    RosterEventList_AppendEvent(*(void **)(arg0 + *(s32 *)(arg0 + 0x2BA8) * 4 + 0x2BC4), TeamNews_GetLevelMove(i, j), i);
+                    RosterEventList_AppendEvent(*(void **)(arg0 + *(s32 *)(arg0 + 0x2BA8) * 4 + 0x2BC4), (void *)TeamNews_GetLevelMove(i, j), i);
                 } else if (*(s32 *)(arg0 + 0x2BA8) == 1) {
-                    InjuryReportList_AppendReportEntry(*(void **)(arg0 + *(s32 *)(arg0 + 0x2BA8) * 4 + 0x2BC4), TeamNews_GetInjury(i, j), i);
+                    InjuryReportList_AppendReportEntry(*(void **)(arg0 + *(s32 *)(arg0 + 0x2BA8) * 4 + 0x2BC4), (void *)TeamNews_GetInjury(i, j), i);
                 }
                 if (++count >= 30) {
                     i = 31;
@@ -789,12 +776,7 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateEnter(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern s32 SeasonScreen_AreFilesReady(void *);
-extern void SeasonScreen_BuildSceneHelp(void *);
-extern void SeasonScreen_FinishPictureBuild(u8 *);
-extern s32 SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void SeasonScreen_UpdateLeave(u8 *);
 extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
 extern s32 fn_1_14320(void *);
@@ -805,8 +787,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
 u32 header56E = 0x40000228;
 s32 teamPos56E = 0x4000007c;
 s32 listPos56E = 0x40000080;

@@ -62,6 +62,7 @@ void SeasonPracticeBoard_Update(void *);
 u16 SeasonPracticeBoard_GetSelectedPlayer(void *);
 void fn_1_6A7BF4(void *, s32);
 void SeasonPracticeBoard_Release(void *);
+void MatchBonusRow_SetText(void *, void *);
 
 #ifdef __cplusplus
 }

@@ -1050,7 +1050,7 @@ void Runner_PlayOnDeckMotion(void *arg0)
 #pragma fp_contract off
 extern s32 Fielder_IsInChaseCatch(s32);
 extern s32 Fielder_GetBallTilt(s32);
-extern u16 Fielder_CalcLook(u16, u16, u16);
+extern s16 Fielder_CalcLook(s32, s32, u32);
 extern s32 lbl_1_bss_13450;
 static inline f32 side_33D420(s16 v) {
     s16 d = v + 180;
@@ -1126,7 +1126,7 @@ void Fielder_TurnLookToBall(s32 arg0, f32 arg1, f32 arg2) {
     }
     side_33D420(Fielder_GetBallAngle(arg0));
     f = field_33BB5C;
-    field_33BB5C->fielder[arg0].look = Fielder_CalcLook(Math_GetDirTo(f->fielder[arg0].x, f->fielder[arg0].z, f->ballX, f->ballZ), f->fielder[arg0].way, f->fielder[arg0].head);
+    field_33BB5C->fielder[arg0].look = Fielder_CalcLook((u16)Math_GetDirTo(f->fielder[arg0].x, f->fielder[arg0].z, f->ballX, f->ballZ), (u16)f->fielder[arg0].way, (u16)f->fielder[arg0].head);
     k = arg2;
     still = 0;
     if (Fielder_IsInChaseCatch(arg0) != 0 && lbl_1_bss_13450 != 0) {
@@ -1178,7 +1178,7 @@ void Fielder_SnapLookToBall(s32 arg0, f32 arg1, f32 arg2) {
     }
     side_33D420(Fielder_GetBallAngle(arg0));
     f = field_33BB5C;
-    field_33BB5C->fielder[arg0].look = Fielder_CalcLook(Math_GetDirTo(f->fielder[arg0].x, f->fielder[arg0].z, f->ballX, f->ballZ), f->fielder[arg0].way, f->fielder[arg0].head);
+    field_33BB5C->fielder[arg0].look = Fielder_CalcLook((u16)Math_GetDirTo(f->fielder[arg0].x, f->fielder[arg0].z, f->ballX, f->ballZ), (u16)f->fielder[arg0].way, (u16)f->fielder[arg0].head);
     turn = -180 + field_33BB5C->fielder[arg0].look;
     /* turns the look by arg2; what does not fall in a quarter is only scaled by arg2 */
     t = turn;

@@ -432,7 +432,7 @@ static inline void rel_2E8DCC(void *o) { if (o) ((R2E8DCC *)o)->release(); }
 #pragma cplusplus reset
 extern void *RecordedModel_Create(void *);
 extern s32 RecordedModel_Start(void *, s32);
-extern void RecordedModel_AttachTo(void *, s32);
+extern s32 RecordedModel_AttachTo(void *, void *);
 extern void *RecordedModel_SetVisible(void *, s32);
 extern void RecordedModel_Load(void *, s32, s32, s32, s32, s32);
 extern void ModelNode_SetRenderState(void *, void *);
@@ -467,7 +467,7 @@ void IntroModels_Load(S2E8DCC *self, s32 arg1) {
         RenderState_SetAlphaReference(o, 0.5f);
         ModelNode_SetRenderState(p->x0, o);
         rel_2E8DCC(o);
-        RecordedModel_AttachTo(p, arg1);
+        RecordedModel_AttachTo(p, (void *)arg1);
         RecordedModel_Start(p, 0);
         RecordedModel_SetVisible(p, 1);
         p->x70 = 0.0f;

@@ -8,6 +8,7 @@
 #include "engine/sound/sound_load.h"
 #include "engine/sound/sound_sequence.h"
 #include "engine/sound/sound_voice.h"
+#include "engine/sound/sound_work.h"
 struct VoiceBankDesc;
 extern char gSoundDir[];
 extern char *strcpy(char *, const char *);
@@ -752,7 +753,6 @@ void PhraseStream_StartFadeOut(u32 arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 void *PhraseStream_Create(u32 index, s32 voice, s32 arg2, void *work) {
-    extern void *SoundWork_Alloc(s32);
     struct Stream {
         u8 pad0[0x800];
         s32 index;
@@ -783,7 +783,7 @@ void *PhraseStream_Create(u32 index, s32 voice, s32 arg2, void *work) {
     if (work != NULL) {
         stream = work;
     } else {
-        stream = SoundWork_Alloc(sizeof(struct Stream));
+        stream = (void *)SoundWork_Alloc(sizeof(struct Stream));
     }
     if (stream == NULL) return NULL;
     memset(stream, 0, sizeof(struct Stream));
@@ -797,13 +797,13 @@ void *PhraseStream_Create(u32 index, s32 voice, s32 arg2, void *work) {
     stream->magicHead = 0x5A5A5A5A;
     stream->magicTail = 0x8A8A8A8A;
 
-    stream->buffer[0] = SoundWork_Alloc(0x40000);
+    stream->buffer[0] = (void *)SoundWork_Alloc(0x40000);
     if (stream->buffer[0] == NULL) return NULL;
     stream->buffer[1] = stream->buffer[0] + 0x10000;
     stream->buffer[2] = stream->buffer[1] + 0x10000;
     stream->buffer[3] = stream->buffer[2] + 0x10000;
 
-    stream->decoded[0] = SoundWork_Alloc(0x2000);
+    stream->decoded[0] = (void *)SoundWork_Alloc(0x2000);
     if (stream->decoded[0] == NULL) return NULL;
     stream->decoded[1] = stream->decoded[0] + 0x800;
     stream->decoded[2] = stream->decoded[0] + 0x1000;
@@ -931,7 +931,6 @@ extern s32 gSoundPaused;
 M2C_UNK fn_80026A20(s32, s32 *);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 void PhraseStream_LoadTableHeader(void *);
-s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
 extern void PhraseStream_Update(PhraseStream *);
 extern s32 gPhraseStreamTick;
 s32 PhraseStream_FillVoiceBuffers(PhraseStream *, s32);

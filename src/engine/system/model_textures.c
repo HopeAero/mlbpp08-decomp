@@ -104,12 +104,12 @@ int ModelTextures_QueryType(int arg0, void *arg1, int *arg2) {
 void ModelTextures_Apply(s32 arg0, void *arg1) {
     M2C_UNK TexSet_Reset();
     M2C_UNK TextureSource_Apply();
-    M2C_UNK TextureSource_AddImages(s32, s32, s32);
+    void TextureSource_AddImages(void *, s32, s32);
     extern s32 gGraphics;
     TextureSource_Apply();
     Gfx_GetTextures(gGraphics);
     TexSet_Reset();
-    TextureSource_AddImages(arg0, M2C_FIELD(arg1, s32 *, 8), M2C_FIELD(arg1, s32 *, 0xC));
+    TextureSource_AddImages((void *)arg0, M2C_FIELD(arg1, s32 *, 8), M2C_FIELD(arg1, s32 *, 0xC));
 }
 
 void TextureSource_AfterDraw(void *);

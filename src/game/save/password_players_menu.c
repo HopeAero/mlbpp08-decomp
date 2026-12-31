@@ -28,6 +28,10 @@
 #include "game/match/at_bat/broken_bat.h"
 #include "game/match/menu/batter_stats_panel.h"
 #include "game/roster/player_table.h"
+#include "engine/file/file_data.h"
+#include "game/edit/looks_editor.h"
+#include "game/save/data_menu.h"
+#include "game/ui/number_text.h"
 void *memset(void *, int, u32);
 extern u8 Player_GetPositionGroups(void *);
 
@@ -43,7 +47,6 @@ struct VDelObj2C4F78 { virtual void vf08(s32 arg); };
 #pragma cplusplus reset
 typedef struct VDelObj2C4F78 VDelObj2C4F78;
 extern void *Player_Copy(void *, void *);
-extern void *SavedPlayersStore_GetPlayer(void *, s32, s32);
 typedef struct { u8 pad0[0x10]; s8 guard; u8 pad1[3]; u8 reg[0xc]; u8 obj[0xe4]; } S2D2208;
 extern S2D2208 lbl_1_bss_F868;
 extern void SlideGroup_Update(void *);
@@ -51,8 +54,7 @@ extern void PlayerSheet_SetAllowPageSwitch(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 void PlayerSheet_SetFilled(void *, s32);
-void PlayerSheet_ShowPlayer(void *, s32);
-extern void fn_1_E4D1C(void *);
+void PlayerSheet_ShowPlayer(void *, void *);
 
 extern void *lbl_1_bss_F96C;
 #pragma cplusplus on
@@ -62,7 +64,6 @@ struct VCls2D4A68 {
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void Screen_SetState(void *, s32);
 extern void PlayerSheet_SetInputLocked(void *, int);
 #pragma cplusplus on
 struct VItem2D0A70 {
@@ -95,13 +96,9 @@ typedef struct { u32 a; u32 b; } Pair2D;
 void PasswordPlayerEntry_Copy(Pair2D *, Pair2D *);
 extern void *__construct_array(void *, void *, void *, s32, s32);
 
-extern void MenuScreen_Build(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void MenuScreen_Init(void *);
-void *DataMenu_GetText(s32 arg0);
 
 extern void *ListCursor_Destroy(void *, s32);
-extern void *MenuScreen_Destroy(void *, s32);
 static inline void del2C4F78(VDelObj2C4F78 **pp) {
     if (*pp != 0) {
         if (*pp != 0) {
@@ -159,7 +156,6 @@ struct S2C54CC { u8 pad[0x4860]; N2C54CC n[8]; };
 
 #pragma optimization_level reset
 
-extern void fn_1_16070(void *, s32);
 
 #pragma dont_inline on
 
@@ -226,8 +222,6 @@ u8 *PasswordPlayersMenu_New(void *arg0) {
 extern void *lbl_1_data_73870[];
 extern void ListCursor_SetIndex(void *, s32);
 extern void ListCursor_SetCount(void *, s32);
-extern void *MenuScreen_Create(void *);
-extern void *SavedPlayersStore_Create(void *);
 extern void *ListCursor_Create(void *);
 extern void ListCursor_SetOrientation(void *, s32);
 extern void fn_1_8216C(void *, s32);
@@ -357,9 +351,7 @@ void *PasswordPlayersMenu_Create(void *arg0) {
 class D2CD834 { public: virtual ~D2CD834(); };
 extern "C" {
 extern void *lbl_1_data_73870[];
-void *SavedPlayersStore_Destroy(void *, s32);
 void *ListCursor_Destroy(void *, s32);
-void *MenuScreen_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 /* Destroys the saved custom players browser and password display screen. */
 void *PasswordPlayersMenu_Destroy(u8 *self, s32 flag) {
@@ -409,8 +401,6 @@ void *PasswordPlayersMenu_Destroy(u8 *self, s32 flag) {
 #pragma pop
 
 #pragma cplusplus on
-extern "C" void MenuScreen_Init(void *);
-extern "C" void fn_1_16070(void *, s32);
 /* Initializes the saved custom players screen and clears screen flags. */
 extern "C" void PasswordPlayersMenu_Init(VObj2CDC34 *arg0) {
     MenuScreen_Init(arg0);
@@ -431,7 +421,6 @@ void PasswordPlayersMenu_LoadFiles(void *arg0) {
 extern "C" s32 Input_GetControllerType(s32);
 extern "C" void *ButtonCodeTask_New(void *, s32);
 extern "C" void PasswordPlayersMenu_Build(void *);
-extern "C" void SavedPlayersStore_Init(s32 *arg0, void *arg1, s32 arg2);
 #pragma dont_inline on
 #pragma legacy_struct_alignment on
 /* Builds the saved custom players screen, initializes its player store, and registers the hidden MLB-mode button
@@ -461,9 +450,6 @@ void fn_1_2CDDDC(void) {
 void fn_1_2CDDE0(void) {
 }
 #pragma cplusplus on
-extern "C" void SavedPlayersStore_SetPaused(u8 *arg0, u8 arg1);
-extern "C" s32 SavedPlayersStore_IsJobBusy(void **arg0);
-extern "C" s32 SavedPlayersStore_IsBusy(u8 *arg0);
 class V2CDDE4 {
 public:
     virtual void p0();
@@ -537,7 +523,6 @@ public:
 };
 /* Updates the active state of the saved custom players screen and reloads when save data changes. */
 extern "C" void PasswordPlayersMenu_Update(u8 *self) {
-    extern s32 SavedPlayersStore_PollStatus(u8 *);
     s32 r;
     Screen_Update(self);
     switch (*(u32 *)(self + 0x5620)) {
@@ -585,27 +570,21 @@ typedef struct { u16 v[6]; } T2CE080;
 typedef struct { u8 pad[0x2938]; void *items[32]; } W2CE080;
 extern "C" {
 s32 Input_GetControllerType(s32);
-void *Screen_GetLayer(void *, s32);
 void *Math_SetRect(void *, f32, f32, f32, f32);
-s16 *FileData_GetAddress(s32, s32);
 void *PlayerPlate_New(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, f32, s32, s32, s32);
-void *fn_1_10D1C(void *);
 void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetText(void *, void *);
-void *DataMenu_GetText(s32);
-void PlayerSheet_ShowPlayer(void *, s32);
+void PlayerSheet_ShowPlayer(void *, void *);
 void PlayerSheet_SetFilled(void *, s32);
 void PlayerSheet_SetInputLocked(void *, int);
 void PlayerSheet_SetAllowPageSwitch(void *, s32);
-void *PlayerSheet_GetNode(void *);
 void fn_1_DB74(void *, s32);
 s32 Input_GetButtonPicture(s32, s32);
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 void CursorFrame_SetKind(void *, s32);
-void Screen_AddHelpItem(void *, s32);
 }
 extern f32 lbl_1_bss_F860;
 #pragma legacy_struct_alignment on
@@ -624,17 +603,17 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     u8 *q;
     s32 *id;
     mode = Input_GetControllerType(0);
-    Screen_AttachNode(self + 0x29C0, Screen_GetLayer(self, 7));
+    Screen_AttachNode(self + 0x29C0, (void *)Screen_GetLayer(self, 7));
     Pane_SetRoot(self + 0x29C0, 0);
-    Screen_AttachNode(self + 0x54F0, Screen_GetLayer(self, 5));
+    Screen_AttachNode(self + 0x54F0, (void *)Screen_GetLayer(self, 5));
     Pane_SetRoot(self + 0x54F0, 1);
     ((V2CE080 *)(self + 0x54F0))->vf10(0);
-    Screen_AttachNode(self + 0x2AA0, Screen_GetLayer(self, 0xB));
+    Screen_AttachNode(self + 0x2AA0, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self + 0x2AA0, 0);
-    Screen_AttachNode(self + 0x2B80, Screen_GetLayer(self, 0xB));
+    Screen_AttachNode(self + 0x2B80, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self + 0x2B80, 1);
     ((V2CE080 *)(self + 0x2B80))->vf10(0);
-    Screen_AttachNode(self + 0x2C60, Screen_GetLayer(self, 0xB));
+    Screen_AttachNode(self + 0x2C60, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self + 0x2C60, 1);
     ((V2CE080 *)(self + 0x2C60))->vf10(0);
     Pane_SetRoot(*(void **)(self + 0x3230) = PasswordGrid_New(self + 0x54F0), 0);
@@ -650,12 +629,12 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     Cam2CE080(self);
     Screen_AttachNode(self + 0x5350, self + 0x5270);
     Pane_SetRoot(self + 0x5350, 0);
-    p = FileData_GetAddress(0x60E, 0x4001D0FC);
+    p = (s16 *)FileData_GetAddress(0x60E, 0x4001D0FC);
     *(f32 *)(self + 0x1A058) = p[0];
     *(f32 *)(self + 0x1A05C) = p[1];
-    p = FileData_GetAddress(0x60E, 0x4001D100);
+    p = (s16 *)FileData_GetAddress(0x60E, 0x4001D100);
     *(f32 *)(self + 0x1A060) = (f32)p[0] - *(f32 *)(self + 0x1A058);
-    p = FileData_GetAddress(0x60E, 0x4001D104);
+    p = (s16 *)FileData_GetAddress(0x60E, 0x4001D104);
     *(f32 *)(self + 0x1A064) = (f32)p[1] - *(f32 *)(self + 0x1A05C);
     Pane_SetY(self + 0x5350, -*(f32 *)(self + 0x1A064));
     {
@@ -713,13 +692,13 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     HelpBox_SetText(*(void **)(self + 0x54D4), DataMenu_GetText(1));
     *(void **)(self + 0x29B8) = PlayerSheet_CreateIn(self, self + 0x29C0);
     if (*(s32 *)(self + 0x25288) != 0) {
-        PlayerSheet_ShowPlayer(*(void **)(self + 0x29B8), *(s32 *)(self + 0x25288));
+        PlayerSheet_ShowPlayer(*(void **)(self + 0x29B8), (void *)(*(s32 *)(self + 0x25288)));
     } else {
         PlayerSheet_SetFilled(*(void **)(self + 0x29B8), 0);
     }
     PlayerSheet_SetInputLocked(*(void **)(self + 0x29B8), 1);
     PlayerSheet_SetAllowPageSwitch(*(void **)(self + 0x29B8), 1);
-    Pane_SetRoot(PlayerSheet_GetNode(*(void **)(self + 0x29B8)), 0);
+    Pane_SetRoot((void *)PlayerSheet_GetNode(*(void **)(self + 0x29B8)), 0);
     PlayerSheet_SetVisible(*(void **)(self + 0x29B8), 1);
     fn_1_DB74(*(void **)(self + 0x29B8), 0);
     *(void **)(self + 0x5040) = SurfBuilder_Create(0x40);
@@ -741,7 +720,7 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     (*(V2CE080 **)(self + 0x5264))->vf10(0);
     {
         for (q = self + 0x3240, id = cardParts2CE080; *id != 0; q += 0x100, id++) {
-            Screen_AttachNode(q, Screen_GetLayer(self, 0xB));
+            Screen_AttachNode(q, (void *)Screen_GetLayer(self, 0xB));
             Picture_Load(q, 0x60E, *id);
             Pane_SetRoot(q, 0);
             ((V2CE080 *)q)->vf10(0);
@@ -829,7 +808,6 @@ s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPress
 s32 Input_IsMinusPressed(s32); s32 Input_IsGroupRightPressed(void *); s32 Input_IsGroupLeftPressed(void *);
 s32 ListCursor_MoveRight(void *); s32 ListCursor_MoveLeft(void *); s32 ListCursor_MoveUp(void *); s32 ListCursor_MoveDown(void *); s32 ListCursor_GetPreviousIndex(void *);
 s32 ListCursor_IsAtBottom(void *);
-void Screen_SetState(void *, s32);
 }
 #pragma fp_contract off
 /* Handles grid navigation, sorting, hidden MLB-team browsing, selection, and exit on the saved players list. */
@@ -1133,9 +1111,6 @@ extern "C" void PasswordPlayersMenu_SlideListOut(u8 *arg0) {
     }
 }
 
-extern "C" void Screen_ClearHelpBar(void *);
-extern "C" void Screen_AddHelpItem(void *, s32);
-extern "C" void Screen_FinishHelpBar(void *);
 #pragma cplusplus on
 /* Slides in the three-option action bar for inspecting abilities, viewing the password, or deleting a player. */
 extern "C" void PasswordPlayersMenu_SlideActionsIn(u8 *arg0) {
@@ -1283,7 +1258,6 @@ void PlayerSheet_SetAbilityCursorEnabled(void *arg0, u8 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void *PlayerSheet_GetAbilityHelp(void *);
 /* Displays help text for the highlighted ability on the player detail sheet until the user cancels. */
 extern "C" void PasswordPlayersMenu_UpdateAbilityHelp(u8 *arg0) {
     Popup_Get(arg0);
@@ -1327,7 +1301,6 @@ extern "C" void PasswordPlayersMenu_SlideAbilityHelpOut(u8 *arg0) {
     }
 }
 #pragma dont_inline reset
-extern "C" void PasswordGrid_ShowPlayer(void *, void *);
 struct V2D010C { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 /* Shows the password of the chosen player. */
 extern "C" void PasswordPlayersMenu_ShowPassword(u8 *self) {
@@ -1412,9 +1385,6 @@ extern "C" void PasswordPlayersMenu_SyncToMatch(void *);
 #pragma dont_inline on
 struct P2D0498 { s32 a, b; };
 struct V2D0498 { virtual void v0(); virtual void v1(); virtual void v2(s32); };
-extern "C" s32 SavedPlayersStore_IsBusy(u8 *arg0);
-extern "C" s32 SavedPlayersStore_IsJobBusy(void **arg0);
-extern "C" s32 SavedPlayersStore_DeletePlayer(u8 *arg0, u32 arg1, s32 arg2);
 /* Confirms deletion of the selected custom player, erases them from storage, and refreshes the list. */
 extern "C" void PasswordPlayersMenu_UpdateDelete(u8 *self) {
     s32 st = *(s32 *)(self + 0x5624);
@@ -1489,8 +1459,6 @@ extern "C" void PasswordPlayersMenu_UpdateDelete(u8 *self) {
 #pragma pop
 
 #pragma cplusplus on
-extern "C" s32 SavedPlayersStore_ReadSlot(u8 *arg0, u32 arg1, s32 arg2);
-extern "C" void SavedPlayersStore_GetLastResult(void **arg0);
 #pragma dont_inline on
 /* Reads the saved custom players from storage and populates or clears the on-screen list. */
 extern "C" void PasswordPlayersMenu_UpdateLoad(u8 *arg0) {
@@ -1566,7 +1534,6 @@ extern "C" void PasswordPlayersMenu_SyncToMatch(void *self) {
 #pragma opt_loop_invariants reset
 
 extern "C" void PasswordPlayersMenu_SyncToMatch(void *);
-extern "C" u8 SavedPlayersStore_HasSlot0(u8 *arg0);
 /* Synchronizes custom players to match memory if needed and starts exiting the screen. */
 extern "C" void PasswordPlayersMenu_UpdateExit(u8 *arg0) {
     switch (*(s32 *)(arg0 + 0x5624)) {
@@ -1671,7 +1638,7 @@ void PasswordPlayersMenu_ShowSelected(u8 *arg0, s32 arg1) {
         PlayerSheet_SetFilled(*(void **)(arg0 + 0x29B8), 0);
     } else {
         PlayerSheet_SetFilled(*(void **)(arg0 + 0x29B8), 1);
-        PlayerSheet_ShowPlayer(*(void **)(arg0 + 0x29B8), *(s32 *)(e + 0x5288));
+        PlayerSheet_ShowPlayer(*(void **)(arg0 + 0x29B8), (void *)(*(s32 *)(e + 0x5288)));
     }
 }
 typedef struct { u8 b[0xe4]; } R2D0CDC;
@@ -2035,12 +2002,6 @@ u32 PasswordPlayersMenu_GetPositionOrder(void *unused, void *item) {
 
 #pragma dont_inline on
 
-extern void MenuScreen_BuildBackground(void *);
-extern void MenuScreen_BuildParts(void *);
-extern void MenuScreen_CompilePictures(void *);
-extern void MenuScreen_HideSheet(void *);
-extern void MenuScreen_OpenSheet(void *);
-extern void MenuScreen_ShowSheet(void *);
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);
 extern void Screen_GoToNextScene(void *);
@@ -2051,17 +2012,6 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void *fn_1_10CA0(void *);
-extern void fn_1_1431C(void);
-extern s32 fn_1_14320(void *);
-extern s32 fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
 void *lbl_1_data_73870[70] = {
     0, 0, (void *)PasswordPlayersMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)fn_1_2CDC7C, (void *)PasswordPlayersMenu_Init, (void *)Screen_AreFilesReady,
