@@ -7,27 +7,35 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pause_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_career.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_menu.h"
+#include "game/life/life_past_player_menu.h"
+#include "game/life/life_player.h"
+#include "game/life/life_profile_frame.h"
+#include "game/life/life_profile_sheet.h"
+#include "game/life/life_trait_panel.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/save/unlocked_extras.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 class VDel437404 {
 public:
     virtual ~VDel437404();
 };
 #pragma cplusplus reset
-extern u16 LifePrizes_CountTimes(void *);
-void *Life_GetPlayerRecord(void);
-extern s32 ListCursor_GetIndex(void *);
-void LifeCareerSheetMenu_Create(void *);
-void SeasonScreen_Create(void *);
-void ListCursor_Create(void *);
 
 
-void* Scene_GetManager(void);
-void Scene_SetFiles(void *, const void *, s32);
 void Screen_SetState(void *, s32);
 extern void fn_1_14348(void *);
 extern void fn_1_17308(void *);
 extern void CharacterViews_LoadFiles(void *);
-extern void ShopItem_LoadTable(void);
 extern void LifeProfileMenu_BuildParts(void *);
 extern void SeasonScreen_Init(void *);
 extern s32 Scene_GetPrevious(void *);
@@ -71,11 +79,9 @@ extern void *lbl_1_data_136388[];
 extern void Slide_Create(void *);
 extern void LifeProfileSheetHolder_Init(int *, int);
 extern void LifeProfileFrameHolder_Init(int *, int);
-extern void SeasonScreen_Destroy(void*, int);
 extern void *LifeProfileSheetHolder_Destroy(void *, int);
 extern void *LifeProfileFrameHolder_Destroy(void *, int);
 extern void Slide_Destroy(void *, s32);
-extern void ListCursor_Destroy(void *, s32);
 extern void Math_ClearVec4(void *);
 extern void LifeCareerSheetMenu_Destroy(void*, int);
 extern void *Screen_GetLayer(void *, s32);
@@ -122,7 +128,6 @@ void LifeProfileMenu_PlaceCursor(u8 *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void LifeCareerSheetMenu_Release(u8 *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -183,7 +188,6 @@ class VDel438544 {
 public:
     virtual ~VDel438544();
 };
-extern "C" void fn_1_E4D1C(void *);
 /* Frees everything the screen with the player's profile built. */
 extern "C" void LifeProfileMenu_Release(u8 *arg0) {
     u8 i;
@@ -259,10 +263,6 @@ extern "C" void LifeProfileMenu_OnLeave(u8 *arg0) {
 
 #pragma cplusplus reset
 
-extern void ListCursor_SetOrientation(void *, s32);
-extern void ListCursor_SetCount(void *, s32);
-extern void ListCursor_SetColumns(void *, s32);
-extern void ListCursor_SetIndex(void *, s32);
 extern void LifeProfileMenu_CountRows(void *);
 extern void LifeProfileMenu_CalcPlaces(void *);
 extern void LifeProfileMenu_BuildTitle(void *);
@@ -273,7 +273,6 @@ extern void LifeProfileMenu_BuildCursor(u8 *);
 extern void LifeProfileMenu_BuildList(void *);
 extern void LifeProfileMenu_BuildSheet(void *);
 extern s32 LifeProfileMenu_CountAllPrizeRows(void *);
-extern u8 Life_GetCareerClubCount(void);
 struct Sub438BB0 { s32 x; };
 struct Obj438BB0 { u8 pad[0x2BF4]; struct Sub438BB0 m2BF4; };
 /* Asks for the files of the screen with the player's profile. */
@@ -474,7 +473,6 @@ public:
 };
 extern "C" void LifeProfileFrameHolder_Set(void *, void *);
 extern "C" VObj445428 *LifeProfileFrameHolder_Get(void *);
-extern "C" void *LifeProfileFrame_New(void *);
 extern "C" VObj438E4C *LifePortrait_New(void *, void *);
 extern "C" void Vec_AddSelf(void *, void *);
 /* Adds the frame and the portrait of the player. */
@@ -583,7 +581,6 @@ extern "C" void LifeProfileMenu_BuildList(void *arg0) {
 
 #pragma cplusplus reset
 
-extern void *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 #pragma cplusplus on
 /* Adds the cursor of the four buttons. */
@@ -646,10 +643,7 @@ s32 LifeProfileMenu_CountAllPrizeRows(void *arg0) {
 
 extern s32 LifePortrait_IsFaceReady(void *);
 extern void LifePortrait_SetFaceVisible(void *, s32);
-extern s32 LifeAlbumMenu_GetChosen(void);
-extern void *LifeData_Get(void);
 extern s32 *LifeData_GetPastPlayer(void *, u8);
-extern s32 LifeSeason_GetStartKind(void);
 /* Hides the face of the portrait before leaving. */
 void LifeProfileMenu_HideFace(void *arg0) {
     if (LifePortrait_IsFaceReady(*(void **)((char *)arg0 + 0x2B98)) != 0) {
@@ -881,7 +875,6 @@ extern "C" void LifeGoalsMenu_Release(u8 *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void LifeCareerSheetMenu_EndEnter(void *);
 #pragma cplusplus on
 /* Shows the cursor of the goals when the screen is in, if that year had any. */
 extern "C" void LifeGoalsMenu_EndEnter(u8 *arg0) {
@@ -891,7 +884,6 @@ extern "C" void LifeGoalsMenu_EndEnter(u8 *arg0) {
     }
 }
 
-extern "C" void LifeCareerSheetMenu_OnLeave(void *);
 /* Hides the cursors of all the years when the screen of goals leaves. */
 extern "C" void LifeGoalsMenu_OnLeave(u8 *arg0) {
     u16 *flags;
@@ -912,36 +904,16 @@ extern "C" void LifeGoalsMenu_OnLeave(u8 *arg0) {
 
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -952,14 +924,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_136388[72] = {
     0, 0, (void *)LifeProfileMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifeProfileMenu_Release, (void *)LifeProfileMenu_Init, (void *)SeasonScreen_AreFilesReady,

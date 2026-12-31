@@ -7,6 +7,15 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "engine/math/math.h"
+#include "engine/system/scene.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
+#include "game/system/popup.h"
+#include "game/system/popup_text.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/panel.h"
+#include "game/ui/window_box.h"
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
 #pragma cplusplus reset
@@ -22,7 +31,6 @@ extern u8 *gAtBat;
 extern u8 *gMatch;
 
 extern void Pane_Create(void *);
-extern s32 Font_GetLetterWidth(s32, s32);
 #pragma cplusplus on
 
 struct P25E {
@@ -440,8 +448,6 @@ static inline s32 isForm27903Cb(u16 code, const u16 *forms) {
 
 #pragma cplusplus on
 extern "C" void ScreenBase_Create(void *);
-extern "C" void Scene_Init(void *);
-extern "C" void Camera_Create(void *);
 extern "C" void Pane_Create(void *);
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
 extern "C" void *lbl_1_data_6DB10[];
@@ -505,7 +511,6 @@ extern "C" void *Popup_Create(void *arg0) {
 extern void* gPopup[];
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Camera_Destroy(void *, s32);
-extern void Scene_Destroy(void *, s32);
 extern void ScreenBase_Destroy(void *, s32);
 void *Popup_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -536,7 +541,6 @@ void *Popup_New(void *arg0) {
     return p;
 }
 
-void* Popup_Get(void);
 void* Popup_Get(void) { return gPopup[0]; }
 
 #pragma cplusplus on
@@ -639,8 +643,6 @@ extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void *Picture_ResolveData(s32, s32);
 extern "C" void ScreenBase_Build(void *);
 extern "C" Vc27A2C4 *ScreenShade_Add(void *);
-extern "C" u8 *WindowBox_New(void *, s32);
-extern "C" void Panel_PlacePieces(void *);
 extern "C" Vc27A2C4 *Screen_CreateButtonIcon(void *, s32);
 extern "C" void HomeMenu_SetBlocked(s32);
 extern "C" void Popup_Build(S27A2C4 *self)
@@ -701,8 +703,6 @@ struct VecBase_27A51C {
 };
 typedef VecBase_27A51C Vec_27A51C __attribute__((aligned(16)));
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
-extern "C" void WindowBox_SetScale(void *, f32, f32);
-extern "C" void Screen_InsertNode(void *, void *, s32);
 /* anything drawn on the screen: a picture, a text line or a window */
 class Sprite_27A51C {
 public:
@@ -761,8 +761,6 @@ public:
 };
 /* the message window: up to 16 lines, a yes/no question, a number or up to 3 options */
 extern "C" {
-void Screen_InsertNode(void *, void *, s32);
-void *Label_SetFont(void *, s32);
 void Quad_SetCornerColor(void *, s32, void *);
 Vec_27A51C *Pane_GetPos(void *);
 void Pane_SetPos(void *, void *);
@@ -832,7 +830,6 @@ extern "C" {
 void ScreenBase_Update(void *);
 void Popup_UpdateInput(Popup_27A51C *);
 void Popup_PlaceEdges(Popup_27A51C *);
-void Popup_DrawProgress(u8 *, s32);
 }
 inline f32 atLeast_27A51C(f32 a, f32 b) { return a < b ? b : a; }
 inline f32 atMost_27A51C(f32 a, f32 b) { return a > b ? b : a; }
@@ -924,7 +921,6 @@ s32 Popup_Open(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 void Popup_Close(void *arg0) {
-    extern void WindowBox_SetScale(void *, f32, f32);
     void *p = M2C_FIELD(arg0, void **, 0x500);
     M2C_FIELD(p, u8 *, 0x17D) = 1;
     WindowBox_SetScale(p, 1.0f, 1.0f);
@@ -978,7 +974,6 @@ s32 Input_IsRightPressed(s32 pad);
 s32 Input_IsLeftPressed(s32 pad);
 s32 Input_IsAcceptPressed(s32 pad);
 s32 Input_IsCancelPressed(s32 pad);
-void WindowBox_SetScale(void *, f32, f32);
 }
 /* the buttons: left and right for the yes/no question, up and down for the options, A and B to close */
 extern "C" void Popup_UpdateInput(Popup_27A51C *self) {
@@ -1153,16 +1148,11 @@ struct LineSource_27B42C {
 };
 extern "C" {
 void *memset(void *, int, u32);
-s32 Font_GetLetterWidth(s32, s32);
 void *GlyphText_GetString(void *);
-void *Popup_GetMessageLines(s32);
-void *Popup_GetLineSource(s32);
-void Popup_SetSlotLetter(u16 *, u32);
 s32 PopupLine_Create(s32);
 void *PopupLine_Destroy(void *, int);
 void Popup_SetButtonWords(void *, u16 *, void *);
 void Popup_SetRemoteNumber(void *, u16 *, u32);
-void Popup_FillCodes(void *, u16 *);
 void Popup_OpenWindow(Popup_27A51C *, Vec_27A51C *, s32, s32, s32);
 void Pane_AddX(void *, f32);
 }
@@ -1439,7 +1429,6 @@ __declspec(section ".rodata") static Sign27C208 lbl_1_rodata_23088 = { { 0x1B, 0
 extern u16 gNumberText[];
 void GlyphText_Clear(void *);
 void GlyphText_AppendString(void *, u16 *);
-void *Popup_Get(void);
 int sprintf(char *, const char *, ...);
 #pragma legacy_struct_alignment on
 #pragma dont_inline off

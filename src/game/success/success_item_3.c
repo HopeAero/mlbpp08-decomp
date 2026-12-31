@@ -3,6 +3,13 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/system/sound.h"
+#include "game/success/success_auto_boost.h"
+#include "game/success/success_item.h"
+#include "game/success/success_log.h"
+#include "game/success/success_window.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/label_and_slides.h"
 
 /* a picture and the place where it is drawn */
 
@@ -48,10 +55,8 @@ extern void SuccessItem_UseGloveWax(u8 *arg0);
 extern void SuccessItem_UseSpikesWax(void *arg0);
 extern s32 SuccessItem_UseActiveDrink(void *arg0);
 extern s32 SuccessItem_UseCarryoverChocolate(void *arg0);
-extern void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern u8 lbl_1_bss_BA58[];
 extern u8 lbl_1_bss_E854[4];
-extern s32 SuccessParam_AddVitality(void *, s32);
 typedef struct { u32 high : 19; u32 state : 3; u32 state2 : 3; u32 low : 7; } Flags1ED404;
 typedef struct { u32 high : 3; u32 state : 3; u32 low : 26; } Flags1ED7B0;
 typedef struct { u32 high : 12; u32 state : 3; u32 low : 17; } Flags1EDE44;
@@ -59,11 +64,6 @@ typedef struct { u32 high : 9; u32 state : 3; u32 low : 20; } Flags1EDA18;
 typedef struct { u32 high : 6; u32 state : 3; u32 low : 23; } Flags1EDA84;
 typedef struct { u8 a : 3; u8 f27 : 1; u8 f28 : 1; u8 f29 : 1; u8 b : 2; } Flags13A;
 typedef struct { u32 hi : 16; u32 st : 3; u32 lo : 13; } Flags2C2C_1ED000;
-#pragma cplusplus on
-extern "C" void SuccessItemMenu_AskDiscard(u8 *);
-#pragma cplusplus reset
-extern void SuccessItem_RemoveBagPlace(void *, s32);
-extern s32 SuccessParam_AddMotivation(void *, s32);
 extern ItemData5EB70 gSuccessItemTable[];
 extern s32 SuccessItem_ImproveGear(void *, void *, s32, s32);
 #pragma cplusplus on
@@ -90,17 +90,12 @@ public:
     virtual void vf28();
 };
 #pragma cplusplus reset
-extern void Sound_Post(s32);
-extern void *SuccessWindow_Create(void *);
 extern u8 Player_GetMainPosition(void *);
 extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 
-extern void *Picture_AddEmpty(void *);
-extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern s32 SuccessStage_Get(void);
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
-extern s32 Rand_Range(s32);
 typedef struct { u8 hi : 2; u8 f26 : 1; u8 lo : 5; } Flags2C2D;
 typedef struct { u8 hi : 1; u8 f25 : 1; u8 lo : 6; } Flags13A_1ED358;
 extern void *SurfBuilder_Create(s32);
@@ -157,11 +152,6 @@ extern void *SurfBuilder_Create(s32);
 
 #pragma cplusplus on
 extern "C" void SuccessWindow_BlinkCursor(void);
-extern "C" void SuccessWindow_CreateCursor(void);
-extern "C" void SuccessWindow_DestroyCursor(void);
-extern "C" void SuccessWindow_SetState(void);
-extern "C" void SuccessWindow_StartSlide(void);
-extern "C" void SuccessWindow_UpdateSlides(void);
 
 #pragma cplusplus reset
 
@@ -252,7 +242,6 @@ extern u8 lbl_1_bss_E850[];
 #pragma dont_inline reset
 extern u8 lbl_1_bss_BA58[];
 extern u8 lbl_1_bss_E850[];
-s32 SuccessItem_CountInBag(void*, s32);
 
 #pragma dont_inline on
 
@@ -269,8 +258,6 @@ s32 SuccessItem_CountInBag(void*, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern s32 SuccessItem_CanAdd(void *, s32);
 
 #pragma dont_inline on
 
@@ -346,35 +333,27 @@ struct G1E6D1C {
     Left1E6D1C left;
 };
 namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
-extern "C" s32 SuccessItem_Add(void *, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline on
 /* Gives the player an item of any kind. */
-s32 SuccessItem_Add(void *arg0, s32 id);
 #pragma dont_inline off
 
-extern s32 SuccessItem_RemoveFromBag(void *, s32);
 #pragma dont_inline on
 
 #pragma function_align 4
 
 /* Takes out the item at one place of the bag and closes the gap. */
-void SuccessItem_RemoveBagPlace(void *arg0, s32 n);
 
 #pragma function_align reset
 
 /* Takes one item out of the bag. */
-s32 SuccessItem_RemoveFromBag(void *arg0, s32 arg1);
 
 /* Counts how many things are in the bag. */
-s32 SuccessItem_CountBag(void *arg0);
 
 /* Counts how many of one item are in the bag. */
-s32 SuccessItem_CountInBag(void *arg0, s32 x);
 
 /* Tells whether one more of an item fits: there is room and it is not over its limit. */
-s32 SuccessItem_CanAdd(void *arg0, s32 id);
 
 #pragma dont_inline on
 
@@ -386,19 +365,12 @@ s32 SuccessItem_CanAdd(void *arg0, s32 id);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void *SuccessWindow_Destroy(void*, int);
-
 extern int Input_IsAcceptPressed(int);
 extern int Input_IsCancelPressed(int);
 extern int Input_IsUpPressed(int);
 extern int Input_IsDownPressed(int);
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
-#pragma cplusplus on
-
-extern "C" void SuccessItemMenu_DrawDescription(void *);
-
-#pragma cplusplus reset
 
 s32 SuccessStatusPanel_Get(void);
 M2C_UNK SuccessStatusPanel_Refresh(s32 manager);
@@ -406,7 +378,6 @@ M2C_UNK SuccessStatusPanel_Refresh(s32 manager);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void SuccessWindow_AddTitleBar(s32, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -467,19 +438,11 @@ extern "C" void *SuccessItemMenu_Create(Obj1EA *obj, void *arg1, s32 arg2);
 
 extern void* gSuccessItemMenu[];
 
-extern u32 SuccessItemMenu_Slide(void*, int);
 extern void SuccessItemMenu_Build(void *);
 extern s32 SuccessItemMenu_ReadButtons(void *);
-extern void SuccessItemMenu_UpdateIconJump(void *);
-extern void SuccessItemMenu_UpdateDiscard(void *);
-extern void SuccessItemMenu_UpdateMessage(void *);
 extern void SuccessItemMenu_Init(void *);
-extern s32 SuccessItem_TestUse(void *, s32);
 extern s32 SuccessItem_Use(void *, s32, s32);
-extern s32 SuccessItem_IsPresent(void *, s32);
 extern s32 SuccessItemMenu_DiscardSelected(u8 *, s32);
-extern void SuccessItemMenu_StartIconJump(void *);
-extern void SuccessItemMenu_ShowMessage(void *, s32);
 extern MenuCallback lbl_1_data_50598[];
 #pragma cplusplus on
 /* Prepares the bag screen for one use: use items, make room, or choose a present. */
@@ -755,8 +718,6 @@ extern "C" s32 SuccessItemMenu_UseSelected(u8 *arg0) {
 
 #pragma cplusplus reset
 
-extern void SuccessItemMenu_AskDiscard(u8 *);
-extern void SuccessItem_RemoveBagPlace(void *, s32);
 /* Takes the item being pointed at out of the bag, asking first when it is thrown away. */
 s32 SuccessItemMenu_DiscardSelected(u8 *arg0, s32 arg1) {
     if (*(f32 *)(arg0 + 0xD0) || (arg0 + (s8)arg0[0x40])[0xD8] == 0) {
@@ -1006,8 +967,6 @@ s32 SuccessItem_UseShuffleWhistle(void) { return 0; }
 
 /* Legendary Players of Baseball: teaches one great ability to a pitcher or a batter. */
 s32 SuccessItem_UseLegendaryPlayers(u8 *arg0) {
-    extern s32 SuccessParam_HasAbility(s32, s32, s32);
-    extern s32 SuccessParam_SetAbility(s32, s32, s32);
     s32 ret = 1;
     if (arg0[0xF2] == 1) {
         if (*(s32 *)(arg0 + 0x60) == 1) {
@@ -1108,8 +1067,6 @@ s32 SuccessItem_UseRecoverySupplement(void) { return 0; }
 
 extern const u8 lbl_1_rodata_1802C[11];
 extern const u8 lbl_1_rodata_1800C[30];
-extern s32 SuccessParam_HasAbility(s32, s32, s32);
-extern s32 SuccessParam_SetAbility(s32, s32, s32);
 extern const u8 lbl_1_rodata_17FFC[15];
 #pragma push
 #pragma use_lmw_stmw on
@@ -1228,8 +1185,6 @@ extern const u8 lbl_1_rodata_18038[47];
 /* Gives a random object from the surprise bag that the player does not have yet. */
 s32 Success_OpenSurpriseBag(u8 *arg0) {
     extern u8 lbl_1_bss_E850[];
-    extern s32 SuccessItem_CanAdd(void *, s32);
-    extern s32 SuccessItem_CountInBag(void *, s32);
     s32 id;
     s32 i;
     s32 index = Rand_Range(0x2D);
@@ -1633,10 +1588,6 @@ extern "C" void SuccessItemMenu_DestroyParts(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void SuccessItemMenu_BuildMessage(u8 *arg0);
-extern "C" void SuccessItemMenu_Refresh(void *p);
-extern "C" void SuccessItemMenu_BuildDiscardWindow(u8 *arg0);
-extern "C" void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 /* Builds the windows, icons and texts of the bag screen. */
 extern "C" void SuccessItemMenu_Build(void *arg0) {
     class V {
@@ -1682,11 +1633,9 @@ extern "C" void SuccessItemMenu_Build(void *arg0) {
 
 #pragma cplusplus on
 /* Slides the bag screen in or out. */
-extern "C" u32 SuccessItemMenu_Slide(void *arg0, int arg1);
 
 #pragma cplusplus on
 /* Fills the twelve places of the bag and draws them. */
-extern "C" void SuccessItemMenu_Refresh(void *p);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -1695,38 +1644,29 @@ extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
 
 /* Starts the jump of the icon of the item just used. */
-void SuccessItemMenu_StartIconJump(void *arg0);
 
 #pragma fp_contract off
 /* Makes the icon of the used item bounce, then refreshes the bag. */
-void SuccessItemMenu_UpdateIconJump(void *self);
 #pragma fp_contract reset
 #pragma cplusplus on
-extern "C" void SuccessItemMenu_Refresh(void *);
-extern "C" void SuccessItemMenu_DrawDescription(void *);
 
 #pragma cplusplus on
 /* Draws icon, name and description of the item being pointed at. */
-extern "C" void SuccessItemMenu_DrawDescription(void *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus on
 /* Draws the cursor of the bag screen. */
-extern "C" void SuccessItemMenu_DrawCursor(u8 *arg0);
 
 #pragma cplusplus on
 /* Builds the hidden window that asks whether to discard. */
-extern "C" void SuccessItemMenu_BuildDiscardWindow(u8 *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 /* Asks whether to throw away the item. */
-extern "C" void SuccessItemMenu_AskDiscard(u8 *arg0);
 
 #pragma cplusplus on
 /* Moves the discard question in and out and waits for the answer. */
-extern "C" void SuccessItemMenu_UpdateDiscard(void *p);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -1734,22 +1674,17 @@ extern "C" void SuccessItemMenu_UpdateDiscard(void *p);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void SuccessItemMenu_Refresh(void *);
-extern "C" void SuccessItemMenu_DrawDescription(void *);
 #pragma cplusplus reset
 
 /* Builds the hidden message that tells what an item did. */
-extern "C" void SuccessItemMenu_BuildMessage(u8 *arg0);
 
 #pragma cplusplus on
 #pragma opt_propagation off
 /* Shows what the item did, or that it cannot be used now. */
-extern "C" void SuccessItemMenu_ShowMessage(void *p, s32 result);
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
 /* Slides the message in, waits for a button or a second and a half, and slides it out. */
-void SuccessItemMenu_UpdateMessage(void * p_);
 
 #pragma cplusplus reset
 

@@ -1,6 +1,12 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/life/life_baby.h"
+#include "game/life/life_contact_panel.h"
+#include "game/life/life_options_menu.h"
+#include "game/life/life_place_picture.h"
+#include "game/life/life_player.h"
+#include "game/life/life_talk_match.h"
 typedef struct UnkBits_1_3A0 {
     u32 unk0;
     u32 unk4_0 : 12;
@@ -17,7 +23,6 @@ typedef struct UnkBits_1_47B72C {
     u32 unk0_8 : 24;
 } UnkBits_1_47B72C;
 
-void LifeTalk_QueueStory(s32, s32);
 extern void *LifeDay_GetFlags(void);
 int LifeDayFlags_IsFormHeld(void *);
 void LifeDayFlags_SetFormHeld(void *, int);
@@ -42,8 +47,6 @@ u16 LifeContact_GetId(s32);
 s32 LifeContact_GetPersonId(s32);
 s32 Life_GetPlayerId(void);
 s32 Season_GetToday(void);
-void LifeTalk_QueueGirlTalk(s32, s32);
-void LifeTalk_SetNumber(s32, s32);
 s32 Life_GetSpouse(void);
 static inline u16 fn_1_479AA0_GetId(s32 obj) {
     s32 kind;
@@ -81,9 +84,6 @@ void LifeDayFlags_SetFormHeld(void *arg0, int arg1) {
     p->b8 = arg1;
 }
 typedef struct { u8 data[0x120]; } List47B3B4;
-extern void *LifeContactBook_Get(void);
-extern void *LifeContactBook_FindPerson(void *, s32);
-extern void LifeTalk_QueueLine(s32, s32);
 extern void Life_AddFans(s32);
 extern s32 Season_GetCalendar(void);
 extern u32 LifeDayFlags_IsRecovered(UnkBits_1_3A0 *);
@@ -91,17 +91,13 @@ extern void LifeDayFlags_SetRecovered(UnkBits_1_3A0 *, u32);
 extern void LifeDayFlags_SetBabyBorn(UnkBits_1_47B72C *, u32);
 extern u32 LifeDayFlags_IsBabyExpected(u32 *);
 extern void LifeDayFlags_SetBabyExpected(UnkBits_1_47B72C *, u32);
-extern u32 LifeDayFlags_IsBabyBorn(void *);
-extern s32 *Life_AddBaby(void);
 extern void LifeContact_AddPerson(s32, s32, s32, s32);
-extern void *LifeSceneQueue_Get(void);
 extern void LifeSceneQueue_Add(void *, s32);
 extern void *Life_GetBabyDueDay(void);
 extern s32 Season_GetMonthAt(s32, void *);
 extern s32 Season_GetDayOfMonthAt(s32, void *);
 extern s32 Season_IsStopDay(s32, s32, u32);
 extern s32 Awards_IsWinner(u8, s32, u16);
-extern s32 Life_GetPlayerLeague(void);
 extern void Life_AddRankPoints(s32);
 extern void *LifeAwardLineList_Create(void *);
 extern void *LifeAwardLineList_Destroy(void *, int);

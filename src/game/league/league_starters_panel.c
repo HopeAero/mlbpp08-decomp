@@ -9,6 +9,16 @@
 #include "engine/2d/pane.h"
 #include "pair.h"
 #include "game/match/announcer.h"
+#include "game/league/league_info_menus.h"
+#include "game/league/league_options_menu.h"
+#include "game/league/league_schedule.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/save/password.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/panel.h"
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
@@ -111,7 +121,6 @@ struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 extern void Vec_Add(void *, void *, void *);
 extern void Math_ClearVec4(void *);
-extern void *Screen_CreatePanel(void *, s32);
 extern void NumberText_SetValue(s32, s32, s32, s32);
 
 extern f32 lbl_1_rodata_28DD8[];
@@ -137,8 +146,6 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 #pragma pop
 
 extern s32 Pane_SetPos();
-extern s32 League_GetDay(void);
-u8 League_GetDayCount(void *);
 #pragma cplusplus on
 class Obj38BB { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); };
 static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
@@ -164,7 +171,6 @@ struct Obj38DEEC {
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 
-extern void *Picture_AddEmpty(void);
 static inline u32 read12BE48(u8 *table, s32 offset) {
     return *(u32 *)(table + offset);
 }
@@ -267,10 +273,6 @@ public:
     virtual void *v18(void *, u8);
     u8 pad4[0x27BC];
 };
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void LeagueTeam_GetRotationTurn(void);
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -499,8 +501,6 @@ extern "C" {
 
 #pragma cplusplus on
 
-extern "C" s32 Player_GetCondition(u16);
-
 extern "C" void *Math_SetPoint(void *, f32, f32);
 
 #pragma cplusplus reset
@@ -510,8 +510,6 @@ extern "C" void *Math_SetPoint(void *, f32, f32);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
-void* League_GetSaveData(void);
 
 #pragma cplusplus on
 #define DEL3957E8(p) if (p) { delete p; p = 0; }
@@ -660,7 +658,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma peephole reset
 
-extern s32 LeaguePlayoff_HasMatch(s32, s32, s32);
 static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
     s32 j;
     for (j = 0; j < 2; j++) {
@@ -723,7 +720,6 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 extern "C" {
 extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
-extern void *Picture_AddEmpty(void);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 }
 struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
@@ -788,8 +784,6 @@ extern void Panel_SetPalette(void *, s32);
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-extern void *Picture_AddEmpty(void);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -1024,9 +1018,7 @@ extern "C" void LeagueStartersPanel_Start(Obj3A76 *arg0, s32 arg1) {
     LeagueStartersPanel_BuildRows(arg0);
 }
 #pragma cplusplus reset
-s32 Player_GetFatigue(u16, s32);
 s32 SeasonTuning_GetValue(s32, s32);
-s32 Player_GetCondition(u16);
 s32 PackedPlayer_GetSavedName(void *);
 typedef struct Obj3A76D4 {
     u8 pad0[0xE0];
@@ -1094,7 +1086,6 @@ void LeagueStartersPanel_LoadDays(void *arg0)
 }
 #pragma cplusplus  on
 
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
@@ -1133,16 +1124,12 @@ extern "C" __declspec(weak) void Math_ClearVec4(void *p) { f32 *v = (f32 *)p; v[
 #pragma cplusplus reset
 #pragma cplusplus  on
 #pragma ppc_iro_level 1
-extern "C" void *StaminaBar_New(void *);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void PlayerPlate_SetBack(void *, s32);
 extern "C" void PlayerPlate_SetName(void *, s32);
 extern "C" void StaminaBar_SetPercent(void *, u8);
 extern "C" void *FormIcon_New(void *, void *);
-extern "C" void FormIcon_SetForm(void *, s32);
-extern "C" void *Picture_AddEmpty(void);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" u8 League_GetDayCount(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void *NumberText_CreateWithStyle(void *, void *, s32);
 extern "C" void NumberText_SetValue(s32, s32, s32, s32);
@@ -1218,7 +1205,6 @@ extern "C" void LeagueStartersPanel_BuildRows(void *arg) {
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

@@ -6,6 +6,15 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/random.h"
+#include "game/life/life_choice_list.h"
+#include "game/life/life_command_bar.h"
+#include "game/life/life_player.h"
+#include "game/life/life_shop.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -37,9 +46,6 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 typedef struct { u32 year : 8; u32 month : 4; u32 rest : 20; } PackedDate;
 extern void *lbl_1_data_13C494[];
 #pragma use_lmw_stmw on
-extern u32 Random_GetBelow(s32);
-extern u8 *Life_GetDayBatting(void);
-extern u8 *Life_GetDayStats(void);
 extern u16 *Life_GetEquippedItem(s32);
 extern void Life_ClearEquippedItem(s32);
 
@@ -752,8 +758,6 @@ extern "C" void *LifeItemIcon_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern "C" void *Picture_AddEmpty(void *);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 #pragma cplusplus on
 /* Prepares the parts of the picture of an article: colour layer, number of uses and frame. */
@@ -803,15 +807,12 @@ extern s32 LifeItem_GetWristbandColorLayer(void);
 extern s32 LifeItem_GetBatPalette(s32);
 extern s32 LifeItem_GetGlovePalette(s32);
 extern s32 LifeItem_GetWristbandPalette(s32);
-extern s32 FileData_LoadPalette();
 extern void Picture_SetPalettes(void *, P493FB8 *);
 extern void LifeItemIcon_SetUses(u8 *, s32);
 extern void LifeItemIcon_SetUsesVisible(u8 *, u8);
-extern int LifeItem_GetFlags(void *);
 extern int LifeItem_ShowsUses(void *);
 extern void *fn_1_493FB0(void *);
 extern void LifeItemIcon_SetFrameVisible(u8 *);
-extern s32 LifeShop_CanBuyItem(s32);
 /* Shows an article of the MLB Life shop in its icon. */
 void LifeItemIcon_SetItem(S493C9C *self, s32 d)
 {
@@ -863,7 +864,6 @@ void LifeItemIcon_SetItem(S493C9C *self, s32 d)
 }
 #pragma cplusplus reset
 
-int LifeItem_GetFlags(void *arg0);
 /* Tells if the picture of an article carries the number of uses left, as the bats do. */
 int LifeItem_ShowsUses(void *arg0) {
     return (LifeItem_GetFlags(arg0) >> 8) & 1;
@@ -875,7 +875,6 @@ void *fn_1_493FB0(void *arg0) {
 #pragma cplusplus on
 extern "C" void LifeItemIcon_SetUses(u8 *arg0, s32 arg1);
 extern "C" void LifeItemIcon_SetUsesVisible(u8 *arg0, u8 arg1);
-extern "C" s32 FileData_LoadPalette();
 extern "C" {
 struct Vc493FB8 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 typedef struct { u16 h0; u8 b2; u8 b3; } D493FB8;
@@ -933,7 +932,6 @@ void LifeItemIcon_SetOwnItem(S493FB8 *self, D493FB8 *d)
 }
 #pragma cplusplus reset
 
-extern int LifeItem_GetFlags(void *arg0);
 extern void *Life_GetHomeItem(s32);
 extern void Life_SetHomeItem(s32, void *);
 #pragma cplusplus on
@@ -1233,7 +1231,6 @@ s32 LifeEquipment_RollSpikesBreak(void) {
 }
 
 #pragma cplusplus on
-extern "C" void *LifeCommandBar_Create(void *);
 /* Creates the row of options of the home screen of MLB Life. */
 extern "C" void *LifeCommandBar_New(void *arg0, void *arg1) {
     void *obj = Memory_New(0x550);
@@ -1248,7 +1245,6 @@ extern "C" void *LifeCommandBar_New(void *arg0, void *arg1) {
     return obj;
 }
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

@@ -1,12 +1,11 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/arrange/arrange_roster.h"
+#include "game/roster/player_card.h"
 
-extern void *Player_Create(void *);
-extern void *Player_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 
-extern void fn_1_2CF18(void *, int);
 extern void __register_global_object(void *, void *, void *);
 
 #pragma use_lmw_stmw on

@@ -5,6 +5,7 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/roster/pitch_chart.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -96,7 +97,6 @@ void TeamGrid_Show(u8 *arg0);
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
-extern void Screen_AttachNodeAt(void);
 extern void *QuickPlayResult_Destroy(void *arg0, s32 arg1);
 extern void Pane_Update(void);
 extern s32 Pane_Draw(...);

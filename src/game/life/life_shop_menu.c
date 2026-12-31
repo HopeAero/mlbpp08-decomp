@@ -10,6 +10,26 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_amount_input.h"
+#include "game/life/life_player.h"
+#include "game/life/life_rank.h"
+#include "game/life/life_school_panel.h"
+#include "game/life/life_shop.h"
+#include "game/life/life_shop_cars.h"
+#include "game/life/life_trait_panel.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
+#include "game/ui/text_window.h"
 /* 16-bit codes of the money texts, ending in 0xFFFF */
 typedef struct { u16 code[11]; } Digits_446370;
 typedef struct { u16 code[2]; } Sign_446370;
@@ -41,7 +61,6 @@ u32 pointPlaces_446370[3] = { 0x40000168, 0x40000160, 0x40000164 };
 extern void *memset(void *, int, unsigned long);
 void SeasonScreen_Build(void);
 void LifeShop_FillStock(void *);
-void LifeShop_PickCars(void *);
 void LifeShop_Build(void *);
 void LifeShop_Open(void *);
 s32 ListCursor_GetIndex(void *);
@@ -77,7 +96,6 @@ struct VObj4491D0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 extern void ScrollBar_Show(void *, s32);
-extern s32 ListCursor_GetFirstRow(void *);
 extern void *ListCursor_GetLastVisibleRow(void *);
 extern void ScrollBar_SetPosition(void *, void *, s32);
 extern void LifeTextFrame_ShowLine(void *, void *, s32);
@@ -93,7 +111,6 @@ void *LifeShopItemList_Init(void *);
 void *NumberTextList_Init(void *);
 void *LifeShopIconList_Init(void *);
 void *LifeShopCarList_Init(void *);
-void *Scene_GetManager(void);
 void Screen_SetState(void *, s32);
 extern s32 Input_IsPreviousTabPressed(s32);
 extern s32 Input_IsNextTabPressed(s32);
@@ -134,8 +151,6 @@ void Life_GetHouseMonthsLeft(void *);
 void LifeShop_DrawHousePage(void *);
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
-void *LifeTextFrame_New(void *, s32, s32, s32);
-void LifeTextFrame_SetLineCount(void *, s32);
 
 
 extern s32 ListCursor_GetRow(void *);
@@ -185,7 +200,6 @@ void * LifeShop_Create(void * self_) {
     s32 __construct_array();
     s32 Slide_Create();
     s32 ListCursor_Create();
-    s32 SeasonScreen_Create();
     u8 * self = (u8 *)self_;
     s32 a[2], b[2], d[2], e[2];
     ((void (*)(void *))SeasonScreen_Create)(self);
@@ -475,7 +489,6 @@ void *LifeShop_Destroy(void *arg0, s32 arg1) {
     void *LifeMoneyBoxHolder_Destroy(struct VObjDel44E4D4 **, int);
     void __destroy_arr(void *, void *, s32, s32);
     void Slide_Destroy(void *, s32);
-    void SeasonScreen_Destroy(void *, s32);
     if (arg0 != 0) {
         Pane_Destroy((u8 *)arg0 + 0x4920, -1);
         Pane_Destroy((u8 *)arg0 + 0x4840, -1);
@@ -511,8 +524,6 @@ void LifeShop_Init(void *arg0) { SeasonScreen_Init(arg0); }
 
 #pragma scheduling reset
 typedef struct { s32 v[2]; } Pos_446B20;
-extern void Life_UpdateLookGear(void);
-extern void fn_1_E4D1C(void *);
 void LifeShopTab_Release(void *arg0);
 int LifeShopIconIter_NotEqual(void);
 int NumberTextIter_NotEqual(void);
@@ -680,7 +691,6 @@ int LifeShopIconList_GetSize(int *arg0) {
     return LifeShopIconList_GetCount(arg0);
 }
 
-void Scene_SetFiles(void *, void *, s32);
 /* Asks for the files of the shop of MLB Life. */
 void LifeShop_RequestFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)menuFiles_446370, 1);
@@ -794,7 +804,6 @@ extern u8 lbl_1_bss_1D618[16];
 extern void Pane_SetRect(void *, void *);
 /* builds everything the menu shows */
 void LifeShop_Build(void *self) {
-    void Screen_AddTitle(void *, s32, s32);
     void ListCursor_InitLine(void *, s32, s32, s32);
     void *Screen_CreatePanel(void *, s32);
     void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
@@ -802,9 +811,7 @@ void LifeShop_Build(void *self) {
     void ScrollBar_SetPos(void *, f32, f32);
     s32 Input_IsWiiRemote(s32);
     s32 Input_GetButtonPicture(s32, s32);
-    void Screen_AddPictureAt(void *, s32, s32, s32, f32, f32);
     void *Screen_CreateButtonIcon(void *, s32);
-    void *CursorFrame_New(void *, s32);
     void *LifeMoneyBox_New(void *);
     void LifeMoneyBox_SetPictures(void *, s32, void *, void *);
     void *YesNoWindow_Add(void *, s32, s32, s32, s32);
@@ -1037,7 +1044,6 @@ void LifeShop_AddMoney(void *arg0, s32 arg1) {
 /* Puts one icon per article in the shop of MLB Life, seven per row. */
 int LifeShop_BuildItems(u8 *self) {
     s32 ListCursor_SetVisibleRows();
-    s32 ListCursor_SetScrollByLine();
     s32 ListCursor_InitGrid();
     void LifeShopIconList_Append(void *arg0);
     void *LifeShopItemIter_Get(void *arg0);
@@ -1152,15 +1158,9 @@ extern u8 LifeHouse_GetStorageSize(s32);
 extern void *LifeText_Get(s32, s32);
 extern void MessageWindow_SetText(void *, void *, s32);
 extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-extern s32 YesNoWindow_IsWaiting(void *);
-extern s32 YesNoWindow_ReadAnswer(void *);
-extern s32 Window_IsMoving(void *);
-extern s32 LifeShop_CanBuyItem(s32);
-extern void LifeShop_TakeMedicine(s32);
 extern u32 LifeItem_GetFlags(s32);
 extern s32 Life_CountHomeItems(void);
 extern void Life_AddShopSpending(s32);
-extern void LifeRank_AddLuxuryBuy(s32);
 typedef struct { u16 item; u8 used; u8 count; } Slot_4481F0;
 typedef struct { s32 v[2]; } __attribute__((aligned(8))) Pair_4481F0;
 extern Slot_4481F0 *Life_GetEquippedItem(s32);
@@ -1419,7 +1419,6 @@ void *LifeShop_GetIcon(void *arg0, void *arg1) {
 extern "C" s32 ScrollBar_SetPageRows(...);
 extern "C" s32 ScrollBar_SetCount(...);
 extern "C" s32 LifeItem_GetPicture(...);
-extern "C" s32 CursorFrame_FitPictureFromFile(...);
 struct V448B6C { virtual void p0(); virtual void p1(); virtual void v10(s32); };
 struct P448B6C { s16 x; s16 y; };
 struct I448B6C { s32 a; s32 b; };
@@ -1500,7 +1499,6 @@ extern u16 lbl_1_bss_1D6A8[32];
 extern int sprintf(char *, const char *, ...);
 extern char *strcpy(char *, const char *);
 extern unsigned long strlen(const char *);
-extern u16 *Text_AppendLetters(u16 *, u16 *, s32);
 extern char lbl_1_data_138624[];
 extern s32 lbl_1_data_138620[];
 /* writes an amount of money as 16-bit game text: the sign, and a comma every three digits */
@@ -1662,11 +1660,9 @@ typedef struct {
 #pragma legacy_struct_alignment on
 extern s32 Life_CountCars(void);
 extern u8 LifeHouse_GetGarageSize(s32);
-extern void *Season_GetCalendar(void);
 extern s32 Season_GetYear(void *);
 extern s32 Season_GetMonth(void *);
 extern s32 Season_GetDayOfMonth(void *);
-extern void LifeRank_AddCarBuy(s32);
 /* the page of goods: moving over them, buying one and the two messages */
 void LifeShop_UpdateCars(void *arg0) {
     void MessageWindow_OpenQuietly(void *, s32, s32);
@@ -1674,8 +1670,6 @@ void LifeShop_UpdateCars(void *arg0) {
     void Life_AddCar(Purchase_449568 *);
     void *LifeCarEntry_Create(u8 *);
     void LifeShopCarIter_Skip(s32 *, s32);
-    extern void *LifeCar_GetName(s32);
-    extern s32 LifeCar_GetPrice(s32);
     u8 *self = arg0;
     u8 text[0x80];
     Purchase_449568 bought;
@@ -1833,8 +1827,6 @@ void LifeShop_PlaceCarCursor(void *p) {
     LifeShop_ShowCarText(arg0);
 }
 
-extern void *LifeCar_GetName(s32);
-extern s32 LifeCar_GetPrice(s32);
 extern void *LifeShop_FormatDollars(void *, s32);
 #pragma legacy_struct_alignment on
 /* the name of the goods under the cursor and their price */
@@ -1885,12 +1877,6 @@ typedef struct { u16 code[128]; } __attribute__((aligned(8))) Text_449E58;
 extern s32 Life_HasMovedThisMonth(void);
 extern s32 LifeHouse_IsRental(s32);
 extern void *Text_FormatNumber(u8);
-extern void LifeRank_AddHouseBuy(s32);
-extern void LifeRank_TakeHouseSale(s32, s32);
-extern void Life_MoveHouse(s32, s32);
-extern s32 Life_CanAffordHouse(s32, s32);
-extern s32 Life_CanPayOffHouse(void);
-extern void Life_PayOffHouse(void);
 /* the page of places: choosing one, its two offers, the question and the messages */
 void LifeShop_UpdateHouses(void *arg0) {
     void MessageWindow_OpenQuietly(void *, s32, s32);
@@ -2262,7 +2248,6 @@ typedef struct {
     s16 cellX, cellY;               /* 0x463C */
 } Menu_44ACD4;
 #define PLACE_44ACD4(n) ((Place_44ACD4 *(*)(s32, s32))Layout_GetPlace)(0xF2B, n)
-extern void ListCursor_SetVerticalMode(void *, s32);
 extern s32 LifeHouse_GetPicture(s32);
 extern s32 LifeHouse_GetPrice(s32);
 extern s32 LifeHouse_GetResale(s32);
@@ -2747,7 +2732,6 @@ void *LifeShop_FormatDollars(void *self, s32 amount) {
 #pragma function_align 4
 typedef struct { u16 code[7]; } Limit_44CAFC;
 typedef struct { Digits_446370 table; } __attribute__((aligned(4))) DigitBox_44CAFC;
-extern s32 Text_GetEndLength(u16 *);
 __declspec(section ".rodata") static Sign_446370 lbl_1_rodata_2AFA0 = { { 0x4F, 0xFFFF } };
 __declspec(section ".rodata") static Unit_446370 lbl_1_rodata_2AFA4 = { { 0x1A0, 0x1C2, 0xFFFF } };
 __declspec(section ".rodata") static Sign_446370 lbl_1_rodata_2AFAC = { { 3, 0xFFFF } };
@@ -2796,9 +2780,7 @@ void *LifeShop_FormatMonthlyPayment(void *self, s32 amount) {
 #pragma use_lmw_stmw reset
 #pragma function_align reset
 #pragma fp_contract off
-extern void *Math_SetRect(void *, f32, f32, f32, f32);
 extern void *LifeAmountInput_New(void *, void *, s32, s32, s32);
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void fn_1_A433C(void *, s16);
 extern void *MatchDisplayCounter_Create(void);
@@ -2911,8 +2893,6 @@ typedef struct {
     void *counters[3];              /* 0x4A0C */
 } Menu_44D1BC;
 extern void LifeAmountInput_SetLimits(void *, s32, s32);
-extern void LifeAmountInput_SetValue(void *, s32);
-extern void LifeAmountInput_Open(void *);
 extern s32 Life_GetCareerDonations(void);
 extern void Life_AddDonation(s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -3585,36 +3565,16 @@ extern "C" void *LifeShopCarChunk_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -3626,14 +3586,6 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const f32 lbl_1_rodata_2AFF8[4] = { 34.0f, 512.0f, 306.0f, 0.0f };
 char lbl_1_data_138484[3] = "%d";
 #pragma explicit_zero_data on

@@ -1,0 +1,23 @@
+/* Functions of src/engine/gfx/movie.c that other files use. */
+#ifndef ENGINE_GFX_MOVIE_H
+#define ENGINE_GFX_MOVIE_H
+
+#include "common.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void Movie_Create(void *);
+void *Movie_Destroy(void *, s32);
+void Movie_Release(void *);
+void Movie_SetPlay(void *, s32);
+s32 Movie_IsAnyPlaying(void);
+void *MovieView_Create(void *);
+void fn_8005145C(s32 *);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

@@ -4,15 +4,19 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/life/life_birth_date_picker.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_card.h"
+#include "game/season/menu/season_team_picker.h"
+#include "game/season/player_generator.h"
+#include "game/season/ui/talk_panel.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
 /* Layout ids (file 0x714) of the gauge set up by BracketSegment_PlaceFirst and BracketSegment_Place: start/end pairs, then positions per kind. */
 extern void *AllStarVotesPanel_Create(void *, void *, void *);
-extern void PlayerRowHolder_Destroy();
 extern void NumberTextHolder_Destroy();
 extern void PanelHolder_Destroy();
-extern void ComposedPictureHolder_Destroy();
 extern void Picture_Destroy();
 #pragma cplusplus on
 struct Obj5DAE4C {
@@ -46,7 +50,6 @@ struct Obj5DAE4C {
 };
 typedef void (Obj5DAE4C::*Obj5DAE4CFn)();
 #pragma cplusplus reset
-s32 Season_GetYearIndex(void);
 int AllStar_GetHostLeague(s32);
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
@@ -63,9 +66,7 @@ public:
 };
 #pragma cplusplus reset
 
-
 extern void Task_Start(void *, s32, s32);
-void UpdateTask_End_4B1C(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -91,7 +92,6 @@ void UpdateTask_End_4B1C(void *);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -219,8 +219,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
-s32 Season_GetYearIndex(void);
 
 #pragma opt_propagation off
 #pragma dont_inline on
@@ -375,11 +373,6 @@ s32 Season_GetYearIndex(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" s32 Season_GetYearIndex(void);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -682,7 +675,6 @@ typedef void (Cls5E00F0::*Fn5E00F0)();
 #pragma opt_lifetimes reset
 #pragma function_align reset
 
-extern void fn_1_457928(void);
 extern void InsertPanel_Update(void *arg0);
 extern void InsertPanel_StepNone(void);
 extern void InsertPanel_StepDone(void);
@@ -693,14 +685,7 @@ extern void AllStarVotesPanel_Build(u8 *self_);
 extern void AllStarVotesPanel_RequestFiles(void *arg0);
 extern void AllStarVotesPanel_ShowPage(u8 *self);
 extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_UpdateOpen(void);
-extern void TalkPanel_StepLeave(void);
-extern void TalkPanel_StartEnter(void);
-extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
-extern void TalkPanel_HasMorePages(void);
-extern void TalkPanel_NeedsAccept(void);
-extern void EventPanel_LoadFiles();
 
 #pragma function_align 4
 #pragma function_align reset
@@ -759,7 +744,6 @@ typedef void (Obj5E2E7C::*Obj5E2E7CFn)();
 
 extern void EventPanel_Create(void *);
 extern void PanelHolder_Init(void *, s32);
-extern void PlayerRowHolder_InitNull();
 extern void NumberTextHolder_InitNull();
 extern void PanelHolder_InitNull();
 extern void ComposedPictureHolder_InitNull();
@@ -778,10 +762,8 @@ void *AllStarVotesPanel_Create(void *arg0, void *arg1, void *arg2) {
 }
 
 extern void Picture_Destroy();
-extern void ComposedPictureHolder_Destroy();
 extern void PanelHolder_Destroy();
 extern void NumberTextHolder_Destroy();
-extern void PlayerRowHolder_Destroy();
 extern void EventPanel_Destroy();
 void *AllStarVotesPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -920,7 +902,6 @@ void AllStarVotesPanel_Build(u8 *self_) {
 }
 #pragma dont_inline reset
 
-extern void EventPanel_LoadFiles();
 struct Unk8 { s32 a; s32 b; };
 extern struct Unk8 lbl_1_rodata_3D820;
 void AllStarVotesPanel_RequestFiles(void *arg0) {
@@ -1012,8 +993,6 @@ void ScriptValue_Read(void **arg0) {
 void ScriptCompare_GetTest(fn_1_1B812C_vec *arg0, fn_1_1B812C_vec *arg1) {
     *arg0 = *arg1;
 }
-
-extern void EventPanel_LoadFiles(void *, void *);
 
 #pragma cplusplus on
 struct Cls5E44BC {};

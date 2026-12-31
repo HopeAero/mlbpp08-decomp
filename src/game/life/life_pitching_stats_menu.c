@@ -7,24 +7,25 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern s32 ListCursor_GetIndex(void *);
-void SeasonScreen_Create(void *);
-void ListCursor_Create(void *);
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_batting_stats_menu.h"
+#include "game/life/life_pitching_stats_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
-
-void* Scene_GetManager(void);
-void Scene_SetFiles(void *, const void *, s32);
 void Screen_SetState(void *, s32);
 extern void fn_1_14348(void *);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Init(void *);
 
-extern void SeasonScreen_Destroy(void*, int);
-extern void ListCursor_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Math_ClearVec4(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *LifePitchingStatsMenu_Create(void *);
 extern void *Screen_GetLayer(void *, s32);
 #pragma cplusplus on
 #ifndef VOBJ445428_DEFINED
@@ -44,11 +45,6 @@ s32 ListCursor_MoveRight(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
-
 #pragma cplusplus reset
 
 void Screen_SetState(void *, s32);
@@ -78,14 +74,11 @@ void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus on
 
-
 #pragma cplusplus on
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern void *CursorFrame_New(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -98,18 +91,13 @@ extern void *CursorFrame_New(void *, s32);
 #pragma cplusplus on
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Math_CopyVec4_F118(void *, void *);
-extern "C" void *CursorFrame_New(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus off
 
-extern void SeasonScreen_Destroy(void*, int);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void fn_1_E4D1C(void *);
 
 extern void Screen_Update(void *);
 
@@ -156,7 +144,6 @@ extern void Screen_Update(void *);
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma opt_common_subs off
-extern "C" void Screen_AddTitle(void *, s32, s32);
 
 #pragma opt_common_subs reset
 #pragma fp_contract on
@@ -166,17 +153,12 @@ extern "C" void Screen_AddTitle(void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern void fn_1_E4D1C(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-void *LifePitcherStatsMenu_Create(void *arg0);
-
 extern void Picture_Destroy(void *, int);
 extern void Picture_Create(void *);
-void *LifePitcherStatsMenu_Create(void *arg0);
 extern void *lbl_1_data_136D78[];
 
 /* Starts the second page of a pitcher's statistics. */
@@ -194,9 +176,7 @@ void *LifePitcherStatsMenu_Create(void *arg0) {
     return arg0;
 }
 
-extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void SeasonScreen_Destroy(void *, int);
 /* Deletes the second page of a pitcher's statistics. */
 void *LifePitcherStatsMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -210,7 +190,6 @@ void *LifePitcherStatsMenu_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
 class Obj43D0BC {
 public:
@@ -246,7 +225,6 @@ void LifePitcherStatsMenu_RequestFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-extern void Screen_AddTitle(void *, s32, s32);
 extern void LifePitcherStatsMenu_Build(u8 *self);
 /* Builds the second page of a pitcher's statistics when its files are in. */
 void LifePitcherStatsMenu_BuildStep(void *arg0) {
@@ -257,7 +235,6 @@ void LifePitcherStatsMenu_BuildStep(void *arg0) {
 }
 #pragma dont_inline on
 void LifePitcherStatsMenu_PlaceCursor(u8 *arg0);
-void *LifePitchingStatsMenu_GetReturnScene(void);
 void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
 class Self43D240 { public:
@@ -376,11 +353,8 @@ extern "C" void LifePitcherStatsMenu_Update(u8 *self) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern "C" void *LifeStatsList_New(void *, s32, void *);
 extern "C" void *Math_SetPoint(void *, f32, f32);
-extern "C" void *Vec2_InitZero(void *arg0);
-extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" void Vec_Subtract(void *, void *, void *);
 #pragma fp_contract off
 #pragma opt_common_subs off
@@ -389,36 +363,16 @@ class O43D4A0 { public: virtual void v08(); virtual void v0C(); virtual void v10
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V43D4A0;
 extern s32 lbl_1_data_136D68[4] ;
 typedef struct { u8 pad[0x2C80]; u8 part[3][0x100]; } W43D4A0;
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_AreFilesReady(void);
-extern "C" void SeasonScreen_BuildSceneHelp(void);
-extern "C" void SeasonScreen_FinishPictureBuild(void);
-extern "C" void SeasonScreen_HasSceneHelpMode(void);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonScreen_UpdateLeave(void);
 extern "C" void fn_1_10CA0(void);
 extern "C" void fn_1_1431C(void);
 extern "C" void fn_1_14320(void);
@@ -429,14 +383,6 @@ extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void fn_1_34748(void);
-extern "C" void SeasonScreen_UpdateSceneAudio(void);
-extern "C" void SeasonScreen_GetSceneHelpMode(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 const s32 screenFiles43D1A4[4] = { 3943, 4004, 0, 0 };
 
 /* Builds the second page of a pitcher's statistics: three buttons and the table. */
@@ -494,7 +440,6 @@ extern "C" void LifePitcherStatsMenu_Build(u8 *self)
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-extern s32 ListCursor_GetIndex(void *);
 /* Puts the cursor of the second page of a pitcher's statistics on the chosen option. */
 void LifePitcherStatsMenu_PlaceCursor(u8 *arg0) {
     f32 ofs = *(f32 *)(arg0 + 0x30A0) * (f32)ListCursor_GetIndex(arg0 + 0x30B4);
@@ -512,9 +457,6 @@ void *LifePitchingStatsMenu_New(void *arg0) {
 }
 
 /* Starts the screen of pitching statistics. */
-void *LifePitchingStatsMenu_Create(void *arg0);
-
-extern void *LifePitchingStatsMenu_Create(void *);
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -530,11 +472,7 @@ extern void *LifePitchingStatsMenu_Create(void *);
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-void* LifePitchingStatsMenu_GetReturnScene(void);
 /* Tells which screen the pitching statistics were opened from. */
-void* LifePitchingStatsMenu_GetReturnScene(void);
-
-void* Scene_GetManager(void);
 
 s32 lbl_1_data_136D68[4] = { 0x40021d78, 0x40021dc0, 0x40021e08, 0 };
 void *lbl_1_data_136D78[60] = {

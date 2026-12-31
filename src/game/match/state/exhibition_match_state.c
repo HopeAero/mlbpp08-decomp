@@ -11,6 +11,9 @@
 #include "game/match/match_setup.h"
 #include "game/match/remote_shake.h"
 #include "game/match/state/match_state.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/life/life_match_teams.h"
+#include "game/system/mode_checks_and_memory.h"
 
 #pragma cplusplus on
 struct Base302304 {};
@@ -54,7 +57,6 @@ void ExhibitionMatchState_SetStep(s32 *, s32);
 s8 Traits_GetLuck(u8 *);
 s32 Traits_GetWalkOff(u8 *);
 void ExhibitionMatchState_SetLevelStep(s32 *, s32, s32);
-void Uniform_BuildForMatch(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 class Vt327B3C {
@@ -97,7 +99,6 @@ extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma always_inline reset
 #pragma cplusplus reset
 extern u8 *gMatch;
-extern s32 Match_IsHomeRunMode(void);
 extern s8 Traits_GetPinchPitching(void *);
 extern s8 Traits_HasSlowStarter(void *);
 extern s8 Traits_HasSameDelivery(void *);
@@ -438,7 +439,6 @@ extern u8 *gAtBat;
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-void Match_CopyTeamsToLineups(void);
 void MatchCrew_Generate(s32);
 
 #pragma dont_inline on
@@ -698,7 +698,6 @@ void ExhibitionMatchState_RunScreen(void *p) {
 void ExhibitionMatchState_NextStep(void *arg0);
 /* Prepares the two teams, the coaches and the umpires of an exhibition match. */
 void ExhibitionMatchState_Setup(u8 *arg0) {
-    void Match_CopyTeamsToLineups(void);
     void MatchCrew_Generate(s32);
     void ExhibitionMatchState_NextStep(void *);
     Match_CopyTeamsToLineups();

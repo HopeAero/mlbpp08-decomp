@@ -9,6 +9,22 @@
 #include "engine/2d/pane.h"
 #include "game/match/hud/pause_menu.h"
 #include "game/match/hud/runner_boxes.h"
+#include "engine/file/file_data.h"
+#include "engine/file/surf.h"
+#include "engine/gfx/random.h"
+#include "engine/math/math.h"
+#include "engine/scene/node3d.h"
+#include "engine/sound/sound_director.h"
+#include "engine/system/scene.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/save_jobs.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
 typedef struct {
     void *pad[2];
@@ -31,7 +47,6 @@ static inline void D890C_Delete(D890C_Object *obj) {
 
 extern void fn_800224E4(void *, s32);
 extern s32 MainSavePort_New(void *, s32);
-extern void PitchChart_Detach(void *);
 extern void *lbl_1_data_14B80[];
 extern void *lbl_1_data_14C38[];
 #pragma cplusplus on
@@ -215,8 +230,6 @@ typedef struct {
 } D3B24_State;
 extern void *TexQuad_New(void *, void *, void *, s32, D3B24_Color *, D3B24_Color *, D3B24_Color *, D3B24_Color *);
 extern void Camera_SetLookAt(void *, f32 *, f32 *, f32 *);
-extern void *FileData_LoadTexture(s32, u32);
-extern void *FileData_LoadPalette(s32, u32);
 extern void TexQuad_SetSize(void *, f32, f32);
 extern void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
 extern void Quad_SetX(void *, f32);
@@ -230,22 +243,13 @@ extern void TexQuad_SetMode(void *, s32);
 extern void Screen_SetQuadAlpha(void *, f32);
 extern void Node3D_SetY(void *, f32);
 extern void TexQuad_SetIgnoreParent(void *, s32);
-extern void ListCursor_SetOrientation(void *, s32);
 extern void ListCursor_SetScrollByLine(void *, s32);
-extern void ListCursor_SetCount(void *, s32);
-extern void ListCursor_SetColumns(void *, s32);
-extern void ListCursor_SetVisibleColumns(void *, s32);
-extern void ListCursor_SetVisibleRows(void *, s32);
-extern void *Screen_CreatePanel(void *, s32);
 extern f32 *Math_SetRect(f32 *, f32, f32, f32, f32);
 extern void *Surf_Create(s32, void *, s32, void *, s32);
 void Surf_SetQuadTexture(void *, int, u8);
-extern void Surf_SetQuadUv(void *, s32, s16, s16, s16, s16);
 extern void Surf_SetQuadRect(void *, s32, s16, s16, s16, s16);
 extern void Surf_SetQuadCount(void *, s32);
 extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern void ScrollBar_SetPos(void *, f32, f32);
-extern void *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetKind(void *, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 s32 TravelMap_ReadTestButton(void *);
@@ -327,28 +331,16 @@ typedef struct {
     f32 digitsTimer;
 } DayMap;
 extern "C" {
-extern s32 Random_GetRange(s32, s32);
-extern f32 Random_GetFloatRange(f32, f32);
 void Screen_SetQuadDepthScale(void *, f32);
 f32 Quad_GetX(void *);
 f32 Screen_GetQuadHeight(void *);
 extern void *lbl_1_data_14B3C[];
-extern void Scene_Init(void *);
-extern void Camera_Create(void *);
-extern void Node3D_Init(void *);
-extern void ListCursor_Create(void *);
 f32 TravelMap_GetPlaceX(void *, s32);
 f32 TravelMap_GetPlaceY(void *, s32);
-extern void ListCursor_SetIndex(void *, s32);
 void TravelMap_ScrollList(DayMap *, f32);
-extern s32 ListCursor_GetLastVisibleRow(void *);
-extern void ScrollBar_SetPosition(void *, s32, s32);
 f32 Math_Sqrt(f32);
 
-extern void ListCursor_Destroy(void *, s32);
-extern void Node3D_Destroy(void *, s32);
 extern void Camera_Destroy(void *, s32);
-extern void Scene_Destroy(void *, s32);
 void TravelMap_GoToPlace(DayMap *, s32, s32);
 void TravelMap_UpdateName(void *, void *, s32);
 void TravelMap_SetCamera(void *, f32, f32);
@@ -358,12 +350,7 @@ extern s32 Input_IsDeletePressed(s32);
 extern void *Engine_GetSound(void);
 extern void ListCursor_MoveUp(void *);
 extern void ListCursor_MoveDown(void *);
-extern s32 ListCursor_GetIndex(void *);
-extern s32 ListCursor_GetCount(void *);
-extern s32 ListCursor_GetVisibleRow(void *);
-extern f32 Math_SinFloat(f32);
 void TravelMap_PickNextTrip(DayMap *);
-extern s32 TexQuad_IsVisible(void *);
 f32 Quad_GetScaleX(void *);
 void TravelMap_UpdateMark(DayMap *);
 void TravelMap_UpdateRings(DayMap *, f32, f32);
@@ -1717,12 +1704,10 @@ struct V5BC0 : public D5DE0_Obj {
     virtual void v70();
     virtual void v74();
 };
-extern "C" void MainSavePort_StartRead(void *, s32, s32, s32);
 extern u8 lbl_1_bss_7328[];
 static inline int Busy5BC0(V5BC0 *p) {
     int busy = 0; if ((*(X38D5BC0 **)((u8 *)p + 0x38))->x38 != 4 || lbl_1_bss_7328[0] != 0) busy = 1; return busy;
 }
-extern "C" void UpdateTask_End_4B1C(void);
 extern u8 lbl_1_rodata_C6F0[];
 extern u8 lbl_1_rodata_C760[];
 extern u8 lbl_1_rodata_C7C8[];
@@ -2164,15 +2149,6 @@ extern "C" void Screen_RunState(D67CC_Obj *arg0);
 extern "C" void Screen_StartBuild(void *arg0);
 extern "C" void Screen_Suspend(D67CC_Obj *arg0);
 extern "C" void Screen_WaitFiles(D67CC_Obj *arg0);
-extern "C" void fn_1_2E978(void);
-extern "C" void fn_1_2EA00(void);
-extern "C" void fn_1_2EA04(void);
-extern "C" void fn_1_2EA08(void);
-extern "C" void fn_1_2EA0C(void);
-extern "C" void fn_1_2EA14(void);
-extern "C" void fn_1_2EA44(void);
-extern "C" void fn_1_2EA54(void);
-extern "C" void fn_1_2EA5C(void);
 extern "C" void ScreenBase_CompilePictures(void);
 extern "C" void ScreenBase_UpdateHide(void);
 extern "C" void ScreenBase_ShowHiddenPage(void);

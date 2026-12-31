@@ -1,6 +1,8 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/season/ui/match_display_counter.h"
+#include "game/season/ui/season_number_spinner.h"
 #define L57B958_DEFINED
 #pragma cplusplus on
 class VObj57979C {
@@ -19,7 +21,6 @@ typedef struct S57B4F8 { char pad[0x18]; void *f18; void *f1c; void *f20; s32 f2
 #pragma cplusplus on
 class V57B5B8 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void vf1c(s32); };
 #pragma cplusplus reset
-extern void *SeasonNumberSpinner_Create(void *, s32, s32, s32);
 extern s32 TimedValue_Advance(void *);
 extern void NumberText_SetWithCommas(void *, s32, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -207,7 +208,6 @@ static inline BOOL List576CD8_IsEnd(List576CD8 *list, u32 i) {
 
 #pragma cplusplus reset
 
-extern void MatchDisplayCounter_StartCount(void *, void *, void *, s32);
 
 #pragma dont_inline on
 

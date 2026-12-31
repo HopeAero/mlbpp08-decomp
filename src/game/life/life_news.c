@@ -1,6 +1,11 @@
 /* Functions from 0x0045FD20 to 0x00477F28 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/life/life_choice_list.h"
+#include "game/life/life_player.h"
+#include "game/season/all_star_data.h"
+#include "game/season/team_score_list.h"
+#include "game/season/trade.h"
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 extern const u8 lbl_1_rodata_2B928[];
 #pragma cplusplus on
@@ -130,22 +135,17 @@ s32 Season_GetToday(void);
 void *Schedule_FindTeamGame();
 s32 Schedule_GetWinnerTeam(void *);
 
-s32 Life_IsPitcher(void);
 s32 Season_GetYearIndex(void);
-s32 Life_IsPlayerInMajors(void);
 s32 Life_GetPlayerId(void);
 s32 Season_IsInPeriod(void *, s32, s32);
 
-s32 Life_GetPlayerLeague(void);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-s32 Life_GetPlayerTeam(void);
 s32 Schedule_GetGameTeam(void *, s32);
 s32 Postseason_GetSeriesTeam(s32, s32);
-int Life_HasItem(int, int, int);
 u32 Season_CalcEventDate(void *, s32, s32);
 u32 Season_GetEventDate(void *, s32);
 #pragma use_lmw_stmw on
@@ -173,7 +173,6 @@ u32 Season_GetEventDate(void *, s32);
 extern void fn_1_4649B0(s32, u16);
 
 #pragma use_lmw_stmw reset
-int Life_HasItem(int a, int b, int c);
 int Schedule_HasGame(void *a);
 
 s32 Team_GetLeague(s32);
@@ -288,12 +287,9 @@ u32 Season_CalcOffsetDate(void *, s32);
 s32 Season_IsEventDay(void *, s32, u32);
 s32 Season_IsRuleDay(void *, s32, u32);
 s32 Life_FindClubIndex(s32);
-s32 AllStar_IsVoteWinner(u16);
-u16 AllStar_GetMvpId(void);
 void *Schedule_GetAllStarGame(void);
 u8 Schedule_GetScore(void *, s32);
 u32 TeamRecord_GetWins(s32);
-u32 TeamRecord_GetLosses(s32);
 u32 Team_GetDivisionPlace(s32);
 s32 Team_IsLastInDivision(s32);
 s32 Postseason_IsWildCard(s32, s32);
@@ -304,8 +300,6 @@ u8 *MonthlyAward_GetRookie(u8, s32);
 u8 *MonthlyAward_GetReliever(u8);
 u8 *WeeklyAward_Get(s32, u8, s32);
 s32 AwardEntry_IsPlayer(void *, u16);
-s32 WeeklyAward_IsToday(void);
-s32 WeeklyAward_GetWeekNumber(void);
 void *Season_GetLeagueData(void);
 s32 Season_GetTeamEntry(void *, u32);
 s32 TeamEntry_GetLeague(s32);
@@ -872,8 +866,6 @@ static inline void fn_1_477_push(void *self, s32 v) {
 /* A text shown with its colour. */
 typedef struct NewsText { u16 id; u8 unk2; u8 colour; } NewsText;
 void fn_1_46499C(NewsText);
-u16 *LifeItem_GetNameWithArticle(s32, s32);
-s32 WeeklyAward_GetLastWeek(void);
 /* The award news: the monthly prizes, the records and the yearly ones the player won. */
 #pragma use_lmw_stmw on
 /* Tells the prizes he won himself and gives their reward: rank points, fans and an article. */
@@ -1001,7 +993,6 @@ void LifeNews_AddWildCard(s32 arg0) {
     LifeWildCardList_PushBack((u8 *)&gLifeNewsWildCards, &v);
     gLifeNewsWildCardsDay = Season_GetToday();
 }
-s32 Life_GetPlayerDivision(void);
 s32 Postseason_IsQualifierAt(s32, s32, s32);
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off

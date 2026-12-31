@@ -4,20 +4,16 @@
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
+#include "game/life/life_family_card.h"
+#include "game/life/life_position_panel.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/panel.h"
 
-extern void *Screen_CreatePanel(void *, s32);
 extern void Pane_SetRoot(void *, s32);
 extern void Panel_SetPalette(void *, s32);
 
 extern void *Pane_Create(void *);
 extern void Math_ClearVec4(void *);
-extern void *LifeFamilyCard_Create(void *);
-extern void LifeFamilyCard_BuildPanel(void *, void *);
-extern void LifeFamilyCard_BuildFrame(void *);
-extern void LifeFamilyCard_BuildName(void *, void *);
-extern void LifeFamilyCard_BuildBirthDate(void *, void *);
-extern void LifeFamilyCard_BuildKind(void *, void *);
-extern void LifeFamilyCard_BuildFace(void *, void *);
 typedef struct UnkDate_47E300 {
     u32 year : 8;
     u32 month : 4;
@@ -109,7 +105,6 @@ extern void *NumberText_Create(void *, s32, s32);
 #pragma cplusplus reset
 
 extern void Layout_LoadPoint(f32 *, s32, s32);
-extern void *Screen_CreatePanel(void *, s32);
 extern void Pane_SetRoot(void *, s32);
 extern void Pane_SetPos(void *, f32 *);
 #pragma cplusplus on
@@ -199,7 +194,6 @@ static s32 s34_47D[5] = { 0x40000948, 0x40000990, 0x400009D8, 0x40000A20, 0x4000
 static s32 s48_47D[5] = { 0x40000AB0, 0x40000AF8, 0x40000B40, 0x40000B88, 0x40000BD0 };
 extern s32 lbl_1_data_13B184[1] ;
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_TryCast(void);
 extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);
@@ -335,13 +329,6 @@ struct D47DC08 {
     u8 x1c; u8 x1d;
 };
 extern "C" {
-s32 LifeFace_GetWife(u8);
-s32 LifeFace_GetBaby(u8);
-s32 LifeFace_GetChild(u8);
-s32 LifeFace_GetSon(u8);
-s32 LifeFace_GetDaughter(u8);
-s32 LifeFace_GetAdultSon(u8);
-s32 LifeFace_GetAdultDaughter(u8);
 }
 
 extern "C" void LifeFamilyCard_BuildFace(void *selfv, void *dv) {

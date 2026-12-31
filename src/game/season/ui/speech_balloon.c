@@ -2,6 +2,9 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/2d/pane.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/team_news.h"
+#include "game/ui/text_window.h"
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -22,7 +25,6 @@ extern void *lbl_1_data_14DEC8[];
 extern void *lbl_1_data_14DEE0[];
 extern f32 lbl_1_data_14DEB8[4];
 extern f32 lbl_1_data_14DEB4;
-extern int TextWindow_IsInState(void *, int);
 #pragma cplusplus on
 struct VObj5A6F90 {
     virtual void vf08();
@@ -200,8 +202,6 @@ void SpeechBalloon_SetPulseSpeed(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
-extern "C" void SpeechBalloon_Destroy(void);
 extern "C" void SpeechBalloon_Build(void);
 extern "C" void SpeechBalloon_Update(void);
 extern "C" void Pane_Update(void);

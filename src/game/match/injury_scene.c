@@ -9,11 +9,16 @@
 #include "game/match/injury_scene.h"
 #include "game/match/recorded_camera.h"
 #include "game/match/scene_man.h"
+#include "engine/math/mtx.h"
+#include "engine/scene/node3d.h"
+#include "game/menu/ability_plate.h"
+#include "game/model/model.h"
+#include "game/sound/commentary_task.h"
+#include "game/stadium/stadium.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void *gInjuryScene[];
 extern void FileList_AddFile(void *, s32);
-extern void FileList_SetLoading(void *, s32);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
 extern void ModelSet_Destroy(void *, int);
@@ -29,7 +34,6 @@ static inline s32 fn_1_368894_chk(s32 i) {
     return M2C_FIELD((u8 *)gField + i * 0xAC, s16 *, 0x2262) & 0x8000;
 }
 extern void *gStadium;
-extern void *Announcer_Get(void);
 extern void Camera_SetFov(void *, f32);
 extern void CameraDirector_UseCamera(void *, void *);
 extern s32 Rand_Range(s32);
@@ -300,9 +304,7 @@ extern u8 *gAtBat;
 extern void InjuryScene_ShowInjuredMan(Scene_339BD4 *, u8 *, u32, Team_339BD4 *);
 extern s32 FieldScene_CreateNodes(void *, s32);
 extern void Stadium_SetHighView(void *, s32);
-extern void Stadium_SetCrowdLevel(void *, s32);
 extern void Ballpark_SetFieldView(void *, s32);
-extern void Stadium_ShowOutside(void *);
 extern void RecordedCamera_Load(void *, s32, s32);
 extern void ModelSet_Init(void *, void *, s32);
 extern void *SceneMan_Create(void *);
@@ -426,11 +428,9 @@ void InjuryScene_ShowWholeField(void *arg0) {
 }
 extern u8 lbl_1_bss_1344C;
 extern void SceneMan_Dress(void *, s32, void *, void *);
-extern void Model_SetSide(void *, s32);
 extern void Model_SetCatcherGear(void *, s32);
 extern void SceneMan_StartClip(void *, s32, s32, s32);
 extern void SceneMan_Update(void *);
-extern void *CommentaryTask_Get(void);
 extern void CommentaryTask_CallInjury(void *, void *);
 s32 InjuryScene_ChooseMotion(void *, u32, u8);
 void InjuryScene_PlaceGroup(Scene_339BD4 *, Vec4_339BD4 *);
@@ -838,7 +838,6 @@ void InjuryScene_FindNearestMen(Scene_339BD4 *self) {
 extern "C" void *Plane_MakeFromPoints(Vec4_339BD4 *, const Point_33AB18 &, const Point_33AB18 &, const Point_33AB18 &);
 extern "C" f32 Plane_GetDistance(Vec4_339BD4 *, Vec4_339BD4 *);
 extern "C" f64 atan2(f64, f64);
-extern "C" f32 Angle_Wrap(f32);
 static inline void clearVec_33B39C(Vec4_339BD4 *v) {
     v->x = v->y = v->z = 0.0f;
     v->w = 1.0f;

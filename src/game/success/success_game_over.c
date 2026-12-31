@@ -5,10 +5,18 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "engine/file/file_data.h"
+#include "engine/file/surf.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
-extern void *Slide_Create(void *);
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -26,22 +34,17 @@ struct O1BB438 { u8 pad0[4]; E1BB438 e[6]; u8 pad34[12]; V1BB438 sub; };
 #pragma cplusplus reset
 extern const f32 lbl_1_rodata_14DD0[2];
 extern u32 __cvt_fp2unsigned(f32);
-extern u32 FileData_LoadPalette(int, u32);
 extern void Pane_SetRoot();
-extern void TableSlide_SetPart(void *, s32, s32);
 
 extern const s32 lbl_1_rodata_14DD8[];
-extern void Screen_SetState(void *, int);
 extern void FileLoader_RequestList(void *, void *);
 extern void FileLoader_ReleaseList(void *, void *);
 extern void LooksEditor_Destroy(void *, int);
 extern void LooksEditor_Build(void *);
 extern void Pane_Create(void *);
 extern void *lbl_1_data_45578[];
-extern void LooksEditor_Create(void*);
 
 extern s32 gSuccessGameOver[2];
-void *SuccessGameOver_Create(void *arg0, void *arg1);
 #pragma cplusplus on
 struct fn_1_1BB2E8_sub {
     virtual void vf08();
@@ -61,17 +64,13 @@ struct fn_1_1BB2E8_cls {
 };
 #pragma cplusplus reset
 
-void fn_1_14348(void *);
 void Screen_AttachNode(void *, s32);
-extern void *TableSlide_Destroy(void *, s32);
-extern void *TableSlide_Create(void *);
 extern void *lbl_1_data_45568[];
 extern void TableSlide_InitPart(void *);
 extern void Slide_SetForgetsAtEnd(void *, u8);
 extern void TableSlide_SetFixedAcross(u8 *, int, u8);
 extern void TableSlide_SetFixedDown(u8 *, int, u8);
 
-extern void TableSlide_SetPart(void *, s32, s32);
 
 #pragma dont_inline on
 
@@ -137,7 +136,6 @@ extern void TableSlide_SetPart(void *, s32, s32);
 
 #pragma ppc_iro_level reset
 
-extern "C" s32 FileData_LoadTexture();
 
 #pragma fp_contract off
 
@@ -219,7 +217,6 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma dont_inline reset
 
-extern void *ScrollBar_Create(void *, f32, void *, void *, void *, void *, void *, void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -266,7 +263,6 @@ extern void *ScrollBar_Create(void *, f32, void *, void *, void *, void *, void 
 
 #pragma dont_inline reset
 
-extern void *ScrollBar_Create(void *, f32, void *, void *, void *, void *, void *, void *, void *);
 extern void *lbl_1_data_45548[];
 void ScrollBar_Build(void *arg0);
 #pragma use_lmw_stmw on
@@ -525,8 +521,6 @@ void ScrollBar_SetLength(u8 *arg0, s32 arg1) {
 
 extern void ButtonIcon_SetFrame(void *, s32);
 extern void ButtonIcon_SetGrey(void *);
-extern void Player_CreateCopy(void *, void *);
-extern void Surf_SetQuadUv(void *, s32, s16, s16, s16, s16);
 extern void Surf_SetQuadRect(void *, s32, s16, s16, s16, s16);
 
 f32 Pane_SetX(void *);
@@ -574,7 +568,6 @@ void ScrollBar_EnableArrows(u8 *arg0, s32 arg1) {
 
 /* Creates the bar, the grip and the two arrows. */
 void ScrollBar_Build(void *arg0) {
-    s32 FileData_LoadTexture();
     typedef struct { u8 a[0x38]; s32 font; u8 b[0x10]; s32 dir; u8 c[0x14]; s32 page; s32 tex; s32 pal[2]; u8 *bar; u8 *knob; s32 barw; s32 knobw; s32 arrow[2]; } S;
     s32 i;
     S *p = (S *)arg0;
@@ -785,7 +778,6 @@ void TableSlide_InitPart(void *arg0) {
     M2C_FIELD(arg0, u8 *, 5) = 0;
 }
 
-void *Slide_Destroy(void *, s32);
 /* Sets whether the slide forgets its drawings when it ends. */
 void Slide_SetForgetsAtEnd(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, u8 *, 0x2C) = arg1;
@@ -859,7 +851,6 @@ void TableSlide_SetFixedDown(u8 *arg0, int idx, u8 val) {
 }
 
 void *SuccessLooksEditor_Create(void *);
-int fn_1_1310C(void *);
 /* Opens the appearance screen for the player of Success. */
 void *SuccessLooksEditor_Open(void *arg0) {
     void *p = Memory_New(0x16A10);
@@ -927,7 +918,6 @@ int SuccessLooksEditor_GetResult(void *arg0) {
 }
 
 extern u8 Player_Copy(void *);
-u8 SuccessLooksEditor_LoadPlayer(void *arg0);
 /* Gives the appearance screen the player to change. */
 u8 SuccessLooksEditor_LoadPlayer(void *arg0) {
     return Player_Copy((u8 *)arg0 + 0x293C);
@@ -961,55 +951,19 @@ void *SuccessGameOver_Open(void *arg0, void *arg1) {
 extern void LooksEditor_HidePreview(void);
 extern void LooksEditor_ShowPreview(void);
 extern void LooksEditor_WaitFiles(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_Init(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14314(void);
-extern void fn_1_14318(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_E4D1C(void);
 const f32 lbl_1_rodata_14DD0[2] = { 0.0f, 0.0f };
 const s32 lbl_1_rodata_14DD8[8] = { 31, 1607, 671, 1983, 1673, 3024, 0, 0 };
 
 /* Sets up the Game Over scene, with the uniform of the team he plays in. */
-void *SuccessGameOver_Create(void *arg0, void *arg1);
 
-void *SuccessGameOver_Create(void *arg0, void *arg1);
 
 #pragma dont_inline on
 #pragma dont_inline reset

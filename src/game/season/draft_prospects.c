@@ -2,6 +2,15 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
+#include "engine/gfx/random.h"
+#include "game/edit/form_menu.h"
+#include "game/league/league_stats_menu.h"
+#include "game/life/life_talk_call.h"
+#include "game/life/life_talk_stage.h"
+#include "game/season/day_simulator.h"
+#include "game/season/menu/shared_screens.h"
+#include "game/season/menu/skip_days_menu.h"
+#include "game/season/performance_score.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -73,12 +82,10 @@ extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
-extern void TeamIdList_Create(void *);
 
 extern void *lbl_1_data_152058[];
 extern void *lbl_1_data_152068[];
 extern s32 lbl_1_data_152080[];
-extern void IdList_Create(void *);
 extern void *lbl_1_data_151F20[];
 extern void *lbl_1_data_151EF8[];
 extern s32 lbl_1_data_151F4C[];
@@ -91,7 +98,6 @@ void InsertEntry_Init(void *);
 void InsertList_Clear(void *);
 void InsertListNode_Free(void *);
 s32 InsertListNode_Destroy(s32, int);
-extern void *Season_GetUserTeam(void);
 void *Scene_GetManager(void);
 extern void Scene_AddFile(void *, void *);
 #pragma cplusplus on
@@ -107,8 +113,6 @@ public:
 #pragma cplusplus reset
 
 
-extern s32 *IntListIter_Get(void **);
-void IntListIter_Set(void *, s32, s32);
 extern s32 Scene_AreFilesLoaded(void *);
 
 typedef struct Unk3DD330 {
@@ -119,8 +123,6 @@ typedef struct Unk3DD330 {
 
 extern s32 Season_CountTeams(void);
 extern void TeamIdList_Add(void *, s32 *);
-extern void TeamIdList_Begin(void *, void *);
-extern int Random_GetRange(s32, s32);
 extern void Task_Start(void *, s32, s32);
 extern void *TeamIdList_Destroy(void *, int);
 extern void fn_1_32EB0(void *);
@@ -132,8 +134,6 @@ public:
 };
 #pragma cplusplus reset
 void UpdateTask_End_4B1C(void *);
-extern void *TeamIdListIter_GetItem(void *);
-extern void TeamIdList_End(void *, void *);
 extern void *TeamIdListIter_Next(void *);
 extern int TeamIdListIter_AreDifferent(void *, void *);
 #pragma dont_inline on
@@ -380,7 +380,6 @@ extern u32 fn_1_873A4(void *);
 
 #pragma dont_inline reset
 
-int Random_GetBelow();
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma opt_common_subs off
@@ -643,7 +642,6 @@ void InsertHost_RemoveTopNow(s32);
 
 #pragma dont_inline reset
 
-void *IntList_Create(void *);
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -703,7 +701,6 @@ void *IntList_Create(void *);
 
 #pragma cplusplus reset
 
-void IntList_End(void *, void *);
 
 #pragma cplusplus on
 struct Obj5DECAC {
@@ -1046,7 +1043,6 @@ void Draft_SplitByWeights(void *mgr, int *out, int total, int n, void *wv) {
 #pragma function_align reset
 
 extern s32 rand(void);
-extern void fn_1_457928(void);
 extern void LevelTask_StepIdle(void);
 extern void LevelTask_StepSum(u8 *arg0);
 extern void *InsertPanel_Destroy(void *arg0, s32 arg1);
@@ -1102,7 +1098,6 @@ u16 Draft_GetPick(u8 *arg0, s32 arg1) {
 /* Season draft pick: the prospect leaves the free-agent pool (team 0x20)
    at level 2 for the drafting team, with no 44-player roster check. */
 extern s32 Roster_FindPlayerSlotIndex(u16);
-extern void Roster_SetSlotLevel(void *, s32);
 extern void Trade_SwapPlayers(s32, s32, u16, s32, u16, s32);
 /* Gives a prospect to the team that chose him and writes the pick down. */
 s32 Draft_CommitPick(u8 *arg0, u16 id, s32 team) {
@@ -1241,7 +1236,6 @@ void IdListIter_InitNull(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-extern void *IdList_Destroy(void *, int);
 void *LevelTask_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         IdList_Destroy((u8 *)arg0 + 0x44, -1);
@@ -1286,8 +1280,6 @@ void LevelTask_End(void *arg0) {
 
 extern s32 lbl_1_data_151F04;
 extern void *lbl_1_data_151F08[];
-extern void fn_1_86644(void *);
-extern void List_AddPlayerId(void *, u16 *);
 extern void IdList_Begin(void *, void *);
 extern void IdListIter_Copy(void *, void *);
 void LevelTask_Start(Obj5E2474 *arg0) {
@@ -1455,7 +1447,6 @@ int InsertPanel_AreFilesLoaded(u8 *arg0) {
     return 1;
 }
 
-void IntList_Add(void *arg0);
 void InsertPanel_LoadFiles(u8 *arg0, void **arg1) {
     void *item;
     while ((item = *arg1) != 0) {

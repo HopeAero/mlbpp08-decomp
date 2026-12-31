@@ -6,12 +6,11 @@
 #include "game/match/at_bat/pitch_delivery.h"
 #include "game/match/hud/pitching_practice_panel.h"
 #include "game/match/remote_shake.h"
+#include "game/model/plate_group.h"
 
 extern u8 *gAtBat;
 extern const f32 lbl_1_rodata_211C8[];
 extern const u32 lbl_1_rodata_212D0[];
-extern f32 PitcherAnim_GetReleaseFrame(void *);
-extern void *PlateGroup_GetPitcherAnim(void *);
 extern f32 Anim_GetControllerFrame(void *);
 extern u8 *gGameState;
 extern u8 *gMatch;

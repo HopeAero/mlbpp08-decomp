@@ -6,6 +6,10 @@
 #include "engine/2d/picture.h"
 #include "engine/system/engine.h"
 #include "engine/2d/pane.h"
+#include "engine/system/sound.h"
+#include "game/menu/keyboard.h"
+#include "game/success/success_shop.h"
+#include "game/system/popup.h"
 
 extern int Input_IsCancelPressed(int);
 extern s32 gSuccessPhase;
@@ -30,7 +34,6 @@ extern void *lbl_1_data_5F87C[];
 extern u8 lbl_1_bss_E7B0[];
 extern void SurfBuilder_AddFromFile(s32, s32, s32);
 extern int Input_IsAcceptPressed(int);
-extern void Sound_Post(int);
 
 extern int SurfBuilder_Create(int);
 extern void SurfBuilder_AddGroup(int, int, int);
@@ -39,12 +42,9 @@ extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 
 #include "item_data.h"
-extern void Popup_Open(s32, s32, s32, s32, s32);
-extern s32 Popup_Get(void);
 extern s32 SavePort_GetResult(void *);
 extern s32 SavePort_IsBusy(void *);
 extern s32 SuccessResume_Get(void);
-extern void Memory_Clear(void *, u32);
 extern u32 strlen(const char *);
 extern int sprintf(char *, const char *, ...);
 extern s32 gSuccessFreePitchers;
@@ -269,7 +269,6 @@ extern "C" {
 }
 #pragma cplusplus reset
 
-extern void Sound_Post(int);
 
 extern int Input_IsCancelPressed(int);
 extern int Input_IsUpPressed(int);
@@ -298,7 +297,6 @@ extern int Input_IsDownPressed(int);
 #pragma dont_inline reset
 
 extern int Input_IsAcceptPressed(int);
-extern void Sound_Post(int);
 
 #pragma dont_inline on
 
@@ -392,7 +390,6 @@ extern "C" {
 
 extern "C" int Input_IsAcceptPressed(int);
 extern "C" int Input_IsCancelPressed(int);
-extern "C" void Sound_Post(int);
 
 #pragma cplusplus reset
 
@@ -555,8 +552,6 @@ u8 *fn_1_2239F0(u8 *arg0) {
 void SuccessStart_ShowMark(u8 *arg0) {
     arg0[0x244] = 1;
 }
-extern void SuccessStart_LoadFiles();
-extern void SuccessStart_StepWaitFiles(u8 *);
 void SuccessStart_Build(u8 *);
 void SuccessStart_StepDrawFreePlaces(u8 *);
 void SuccessStart_StepIntro(u8 *);
@@ -880,7 +875,6 @@ void SuccessStart_StepWaitNotice(u8 *arg0) {
     extern u8 *gMatch;
     s32 fn_1_B8908(void);
     s32 SavePort_IsBusy(void *);
-    s32 Popup_Get(void);
     struct Unk12 s;
     Popup_Get();
     if (fn_1_B8908() == 0 && SavePort_IsBusy(*(void **)(*(u8 **)(gMatch + 0x20000 - 0x5F54) + 0x9F8)) == 0) {
@@ -985,7 +979,6 @@ void SuccessStart_StepResume(void *arg0) {
 
 /* Erases the saved story to start a new one. */
 void SuccessStart_StepEraseSave(u8 *arg0) {
-    extern void Memory_Clear(void *, u32);
     extern void SuccessSavePort_StartWrite(void *, s32, void *, s32);
     struct Unk12 params;
 
@@ -1026,9 +1019,6 @@ extern "C" void SuccessStart_Update(Obj224B80 *self) {
 #pragma function_align reset
 #pragma use_lmw_stmw reset
 
-extern void SuccessStart_Destroy(void);
-extern void SuccessStart_ForgetChild(void);
-extern void SuccessStart_Release(void);
 void *lbl_1_data_5F864[3] = { 0, (void *)0xffffffff, (void *)SuccessStart_StepWaitErase };
 void *lbl_1_data_5F870[3] = { 0, (void *)0xffffffff, (void *)SuccessStart_StepDrawFreePlaces };
 void *lbl_1_data_5F87C[7] = {

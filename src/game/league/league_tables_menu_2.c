@@ -7,15 +7,22 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/league/league_schedule.h"
+#include "game/league/league_stats_menu.h"
+#include "game/league/league_table_header.h"
+#include "game/league/league_tables_menu.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/name_keyboard.h"
+#include "game/season/menu/season_team_stats_menu.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
 extern s32 Pane_SetPos();
-extern s32 League_GetTeamCount(void *);
-extern int League_GetGamesPerTeam(void *);
-extern int LeagueTeam_GetGamesPlayed(void *);
-extern int LeagueTeam_GetWins(void *);
-extern int League_GetStandings(void);
 extern void fn_1_14348(void *);
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
@@ -26,7 +33,6 @@ struct Obj38DEEC {
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 
-u8 League_GetMagicNumber(void *arg0);
 extern s32 StandingsRow_GetTeam(void *);
 typedef struct O3A { u32 *vt; u8 pad[0xDC - 4]; void *f_dc; void *f_e0; void *f_e4; void *f_e8; } O3A;
 extern __declspec(section ".data") u32 gSavedTeams;
@@ -53,10 +59,7 @@ extern __declspec(section ".data") u32 gModeFormations;
 
 extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
-extern void *LeagueTableMenu_Create(void*);
 extern void *lbl_1_data_12BD58[];
-extern void SeasonTeamStatsMenu_Create(void*);
-
 
 #pragma dont_inline on
 
@@ -153,8 +156,6 @@ extern void fn_1_14348(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern s32 League_GetTeamCount();
 
 #pragma dont_inline on
 
@@ -314,12 +315,6 @@ extern void Screen_GoToNextScene(void *);
 
 #pragma use_lmw_stmw on
 
-#pragma cplusplus on
-extern "C" s32 LeagueTeam_CalcGamesBehind(s32 arg0);
-
-
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
@@ -461,39 +456,16 @@ extern "C" {
 extern void *Screen_GetLayer(s32, s32);
 }
 
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_AreFilesReady(void);
-extern "C" void SeasonScreen_BuildSceneHelp(void);
-extern "C" void SeasonScreen_FinishPictureBuild(void);
-extern "C" void SeasonScreen_HasSceneHelpMode(void);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonScreen_UpdateLeave(void);
-extern "C" void SeasonTeamStatsMenu_Build(void);
 extern "C" void SeasonTeamStatsMenu_Release(void);
-extern "C" void SeasonTeamStatsMenu_StartEnter(void);
-extern "C" void SeasonTeamStatsMenu_StartLeave(void);
 extern "C" void SeasonTeamStatsMenu_Update(void);
 extern "C" void fn_1_10CA0(void);
 extern "C" void fn_1_1431C(void);
@@ -505,24 +477,12 @@ extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void fn_1_34748(void);
-extern "C" void LeagueTableMenu_RequestFiles(void);
-extern "C" void LeagueTableMenu_Update(void);
 extern "C" s32 LeagueModeStandingsMenu_Destroy(register s32 arg0, register int arg1);
 extern "C" void LeagueModeStandingsMenu_Init(void *arg0);
 extern "C" void LeagueModeStandingsMenu_Release(u8 *arg0);
 extern "C" void LeagueModeStandingsMenu_Build(void *arg0);
 extern "C" s32 LeagueTeamStatsMenu_Destroy(s32 arg0, int arg1);
 extern "C" void LeagueTeamStatsMenu_RequestFiles(void *arg0);
-extern "C" void SeasonTeamStatsMenu_Refresh(void);
-extern "C" void SeasonScreen_UpdateSceneAudio(void);
-extern "C" void SeasonScreen_GetSceneHelpMode(void);
-extern "C" void fn_1_CD8D8(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 
 struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 
@@ -540,7 +500,6 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 
 #pragma cplusplus on
 #pragma dont_inline off
-extern "C" void *LeagueTeam_GetWinRate(s32);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -583,15 +542,9 @@ struct VDel3A4 {
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void *LeagueTableRowHead_New(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void LeagueTableMenu_Release(void *arg0);
 #pragma optimize_for_size on
 #pragma scheduling once
 #pragma use_lmw_stmw on
@@ -600,13 +553,8 @@ extern "C" void LeagueTableMenu_Release(void *arg0);
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
-void LeagueTableMenu_Build(void *);
-
 #pragma dont_inline reset
 extern void LeagueTableCell_SetBack(struct O3A *, s32);
-extern void *LeagueTableCell_New(s32);
-extern void *LeagueTableHeader_New(s32, s32, s32);
-extern void LeagueTableMenu_GetPartPosition(void *, s32, s32);
 #pragma ppc_iro_level 1
 #pragma ppc_iro_level reset
 
@@ -726,7 +674,6 @@ void LeagueModeStandingsMenu_Build(void *arg0) {
 }
 
 void LeagueModeStandingsMenu_AddTitle(void *arg0) {
-    extern void Screen_AddTitle(void *, s32, u32);
     extern f32 lbl_1_data_12BC60[];
     Screen_AddTitle(arg0, 0xBF9, (*(u32 *)lbl_1_data_12BC60));
 }
@@ -735,16 +682,7 @@ void LeagueModeStandingsMenu_AddTitle(void *arg0) {
 #pragma cplusplus  on
 extern "C" void *Screen_GetLayer(s32, s32);
 extern "C" s32 StandingsRow_GetTeam(void *);
-extern "C" void LeagueTableMenu_GetPartPosition(void *, s32, s32);
-extern "C" void *LeagueTableCell_New(s32);
 extern "C" void LeagueTableCell_SetBack(struct O3A *, s32);
-extern "C" void *LeagueTableNumberCell_New(s32);
-extern "C" void *LeagueTableGapCell_New(s32, s32);
-extern "C" void *LeagueTableHeader_New(s32, s32, s32);
-extern "C" void *LeagueTableRowHead_New(s32, s32, s32, s32);
-extern "C" u8 League_GetMagicNumber(void *);
-extern "C" u32 LeagueTeam_GetLosses(s32);
-extern "C" s32 LeagueTeam_CalcGamesBehind(s32);
 class C3A5300 { public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
     virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
@@ -850,7 +788,6 @@ s32 LeagueTeamStatsMenu_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern void SeasonTeamStatsMenu_RequestFiles(void *);
 #pragma dont_inline on
 void *LeagueTeamStatsMenu_New(void *arg0) {
     void *p = Memory_New(0x2DD0);

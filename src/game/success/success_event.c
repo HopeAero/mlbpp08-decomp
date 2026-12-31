@@ -6,21 +6,31 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/system/sound.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/success/success_char_make.h"
+#include "game/success/success_event.h"
+#include "game/success/success_item.h"
+#include "game/success/success_log.h"
+#include "game/success/success_match_review.h"
+#include "game/success/success_place_steps.h"
+#include "game/success/success_window.h"
+#include "game/success/training_cards.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/label_and_slides.h"
 
 typedef void (*ScreenCallback)(void);
 
 #include "item_data.h"
 extern s32 SuccessMain_GetWeekPictureStep(void);
-extern void *SuccessMain_Get(void);
-extern s32 SuccessBackground_Change(void *, s32);
 extern void *PadManager_GetMergedPad(void *, s32);
 extern s32 SuccessStreaks_Set(void *, s32, s32);
-extern s32 SuccessItem_CanAdd(void *, s32);
 extern s32 SuccessParam_GetAbility(void *arg0, s32 arg1);
 extern s32 SuccessStreaks_IsOpening(void *);
 extern s32 SuccessFaces_AreLoading(void *);
 extern s32 SuccessBackground_IsChanging(void *);
-extern s32 SuccessLog_IsOpen(void *);
 extern void SuccessScript_ChangeVariable(void *, s32, s32, s32);
 extern void SuccessScript_SetOverride(u16 *);
 extern void SuccessTalk_StartBanner(u8 *, u8);
@@ -77,7 +87,6 @@ extern void SuccessScript_JumpToChoice(u8 *, s32);
 extern s32 SuccessScript_TellChanges(u8 *);
 extern s32 Success_GetEventScript(void *, s32);
 extern s32 SuccessEvent_SetFlag(s32);
-extern s32 SuccessEvent_IsFlagSet(s32);
 extern s32 SuccessEvent_ClearFlag(s32);
 extern void SuccessStatusPanel_SetHeight(s32, s32);
 extern void Picture_Load(void *, s32, s32);
@@ -129,13 +138,10 @@ extern const f32 lbl_1_rodata_17DF8;
 extern const f32 lbl_1_rodata_17DFC;
 extern s32 lbl_1_data_495A8[6];
 extern u32 SuccessFaces_AreMoving(void *);
-extern void SuccessTalk_DrawTail(void *, s32, s32);
 typedef struct { u8 a : 3; u8 f27 : 1; u8 f28 : 1; u8 f29 : 1; u8 b : 2; } Flags13A;
 extern ScreenCallback lbl_1_data_50030[];
-extern s32 SuccessItem_GetPrice(void *, s32, s32);
 extern s32 SuccessGift_PickBat();
 extern s32 SuccessGift_PickFieldingSpikes();
-extern s32 SuccessEvent_IsFlagSet(s32);
 extern s32 SuccessEvent_SetFlag(s32);
 extern u16 lbl_1_bss_93EE;
 extern s16 lbl_1_bss_94D4;
@@ -164,18 +170,14 @@ public:
     virtual void vf28();
 };
 #pragma cplusplus reset
-extern void Sound_Post(s32);
 extern u8 Player_GetMainPosition(void *);
 extern u8 lbl_1_bss_93E0[2];
 extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(void *, s32);
 
-void* SuccessTalk_Get(void);
 extern u8 *gGameState;
 extern void* gSuccessTalk[];
-extern void *SuccessBlinkWindow_Destroy(void *, int);
-extern void *Picture_AddEmpty(void *);
 extern s32 SuccessStage_Get(void);
 #pragma cplusplus on
 class Obj1EF804 {
@@ -207,7 +209,6 @@ void SuccessMark_Start(void *arg0, s32 arg1, u16 arg2);
 void SuccessFaces_Load(void *arg0, s32 arg1, u16 arg2);
 void SuccessFaces_BringToFront(void *arg0, s32 arg1);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern s32 Rand_Range(s32);
 #pragma cplusplus on
 class Obj1EBD04 {
 public:
@@ -432,7 +433,6 @@ void SuccessTalk_Init(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 SuccessStage_EndEvent(...);
 /* Deletes the boxes and texts of the conversation window. */
 extern "C" void SuccessTalk_DestroyParts(void *arg0) {
     class V {
@@ -531,10 +531,8 @@ extern "C" void SuccessTalk_DestroyParts(void *arg0) {
 #pragma cplusplus on
 extern "C" void SuccessTalk_HideCursor(void *arg0);
 extern "C" s32 SuccessStage_GetWindowLayer(...);
-extern "C" s32 Text_SetLineSpacing(...);
 extern "C" s32 SuccessStage_GetMessageLayer(...);
 extern "C" s32 SuccessStage_GetFaceLayer(...);
-extern "C" s32 SuccessStage_StartEvent(...);
 #pragma use_lmw_stmw on
 /* Builds the conversation window: box, tails, four lines and ten choices. */
 extern "C" void SuccessTalk_Build(void *arg0) {
@@ -701,7 +699,6 @@ extern "C" void SuccessTalk_ShowCursor(void *arg0, s32 arg1, s32 arg2, s32 arg3)
     ((Obj1EF804 *)obj)->vf24();
 }
 extern "C" void Picture_SetAlpha(void *arg0, u8 arg1);
-extern "C" s32 Math_SinFloat(...);
 #pragma fp_contract off
 /* Makes the waiting mark or the choice mark throb. */
 extern "C" void SuccessTalk_UpdateCursor(void *arg0) {
@@ -904,7 +901,6 @@ extern "C" void SuccessTalk_DrawBox(void *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void SuccessTalk_DrawTail(void *, s32, s32);
 #pragma use_lmw_stmw on
 /* Puts the tails of the box back to pointing at nobody. */
 extern "C" void SuccessTalk_ResetTails(void *arg0) {
@@ -1088,19 +1084,8 @@ extern "C" s32 SuccessTalk_AddLetter(void *arg0, s32 arg1) {
 }
 
 #pragma dont_inline on
-extern "C" void SuccessBlinkWindow_BlinkCursor(void);
-extern "C" void SuccessBlinkWindow_CreateCursor(void);
-extern "C" void SuccessBlinkWindow_DestroyCursor(void);
 extern "C" void SuccessBlinkWindow_InitBlinks(void);
-extern "C" void SuccessBlinkWindow_IsBlinkOn(void);
-extern "C" void SuccessBlinkWindow_SetBlinkGroup(void);
-extern "C" void SuccessBlinkWindow_SetBlinkOn(void);
-extern "C" void SuccessBlinkWindow_SetState(void);
-extern "C" void SuccessBlinkWindow_StartBlink(void);
-extern "C" void SuccessBlinkWindow_StartSlide(void);
 extern "C" void SuccessBlinkWindow_StopBlink(void);
-extern "C" void SuccessBlinkWindow_UpdateBlinks(void);
-extern "C" void SuccessBlinkWindow_UpdateSlides(void);
 extern "C" void SuccessEvent_AutoBoost(void);
 extern "C" void SuccessEvent_CanBenSpy(void);
 extern "C" void SuccessEvent_CanDoctorNotice(void);
@@ -1144,7 +1129,6 @@ extern "C" void SuccessGift_PickMedium(void);
 extern "C" void SuccessGift_PickSmall(void);
 extern "C" void SuccessGift_PickSpikes(void *arg0);
 extern "C" void SuccessMatch_ShuffleRivals(void);
-extern "C" void SuccessMates_CreateSecondTeam(void);
 extern "C" void SuccessMates_RemoveSittch(void);
 extern "C" void *SuccessResume_Destroy(void *arg0, int arg1);
 extern "C" void SuccessResume_DrawCursor(u8 *arg0);
@@ -1159,7 +1143,6 @@ extern "C" void *SuccessTalk_Destroy(void *arg0, int arg1);
 extern "C" void SuccessTalk_ForgetChild(void *arg0, void *arg1);
 extern "C" void SuccessTalk_Release(void *arg0);
 extern "C" void SuccessTalk_Update(void *arg0);
-extern "C" void Success_PlayMusic(void);
 extern "C" s32 fn_1_1DFE38(void);
 extern "C" void fn_1_1E5668(void *arg0, void *arg1);
 extern s16 lbl_1_bss_93F4;
@@ -1577,7 +1560,6 @@ extern "C" void SuccessTalk_WriteNumber(void *p, s32 n) {
 #pragma cplusplus reset
 
 typedef struct { u8 pad[0x15C]; u16 hi : 2; u16 flag : 1; u16 rest : 13; } Bits1D9AB0;
-extern void SuccessLog_AddLine(void *, u16 *, s32);
 
 /* Goes to the next line, scrolling when there are four. */
 void SuccessTalk_NewLine(u8 *arg0) {
@@ -1669,7 +1651,6 @@ extern "C" void SuccessTalk_ClearText(void *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern "C" s32 Font_GetLetterWidth(s32, s32);
 
 #pragma use_lmw_stmw on
 /* Places the mark after the last letter or beside the choice. */
@@ -2071,28 +2052,20 @@ void SuccessTalk_SetSpeakerSpeed(u8 *arg0, s32 arg1) {
     SuccessFaces_SetSpeed(*(void **)(arg0 + 0xEC), *(u16 *)(arg0 + 0x8B8), arg1);
 }
 #pragma cplusplus on
-extern "C" u8 Player_GetControl(void *);
-extern "C" u8 Player_GetArmStrength(u8 *);
-extern "C" u8 Player_GetStamina(void *);
 extern "C" u8 Player_GetRunSpeed(void *);
 extern "C" u8 Player_GetPower(void *);
 extern "C" s32 SuccessParam_RollAilment(u8 *arg0, s32 arg1, s32 arg2, s16 arg3);
-extern "C" s32 SuccessItem_Count(void *arg0, s32 id);
 extern u8 lbl_1_bss_E850[];
 extern "C" s32 SuccessParam_AddAndNote(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern "C" void Player_SetTrajectory(u8 *, u8);
 extern "C" void Player_SetContact(u8 *, u8);
-extern "C" void Player_SetPower(u8 *, u8);
 extern "C" void Player_SetRunSpeed(u8 *, u8);
 extern "C" void Player_SetArmStrength(u8 *, u8);
 extern "C" void Player_SetFielding(u8 *, u8);
 extern "C" void Player_SetErrorResistance(u8 *, u8);
 extern "C" void Player_SetControl(u8 *, u8);
 extern "C" void Player_SetStamina(u8 *, u8);
-extern "C" s32 Player_GetTrajectory(u8 *);
-extern "C" s32 Player_GetContact(u8 *);
 extern "C" s32 Player_GetFielding(u8 *);
-extern "C" s32 Player_GetErrorResistance(u8 *);
 extern "C" f32 SuccessParam_GetTopSpeed(void *, u8 *);
 extern "C" void SuccessParam_SetTopSpeed(void *, u8 *, f32);
 extern "C" s32 SuccessParam_ScaleByMotivation(void *, s32);
@@ -2345,9 +2318,6 @@ s32 SuccessParam_RollAilment(u8 *arg0, s32 arg1, s32 arg2, s16 arg3) {
 s32 SuccessParam_GetByNumber(void *arg0, s32 k) {
     u8 Player_GetPower(void *);
     u8 Player_GetRunSpeed(void *);
-    u8 Player_GetStamina(void *);
-    u8 Player_GetArmStrength(u8 *);
-    u8 Player_GetControl(void *);
     f32 SuccessParam_GetTopSpeed(void *, u8 *);
     typedef struct { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } B;
     s32 r;
@@ -3191,8 +3161,6 @@ s32 SuccessParam_GetAbilityNumber(void *arg0, s32 c) {
 /* Gives or takes some units of an item by an event and notes it to tell it later. */
 void SuccessItem_AddByEvent(u8 *arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_1_bss_E850[];
-    extern s32 SuccessItem_Add(void *, s32);
-    extern s32 SuccessItem_Remove();
     s32 i;
     u8 *p;
 
@@ -4511,7 +4479,6 @@ void *SuccessTalk_Open(void *arg0, void *arg1) {
 void* SuccessTalk_Get(void) { return gSuccessTalk[0]; }
 
 extern ScreenCallback lbl_1_data_4AFF0[];
-extern void *SuccessBlinkWindow_Create(void *);
 extern void SuccessTalk_Init(void *);
 #pragma cplusplus on
 /* Prepares the conversation of an event. */
@@ -4592,7 +4559,6 @@ extern "C" void SuccessTalk_Update(void *arg0) {
 
 /* When the stage is ready builds the window and starts the event. */
 extern "C" long SuccessTalk_StartEntry(unsigned char *arg0) {
-    extern long SuccessStage_GetFade(void *);
     extern void SuccessTalk_Build(void *);
     extern long Success_StartEvent(unsigned char *);
     if (SuccessStage_GetFade(*(void **)(arg0 + 0xEC)) != 0) {
@@ -4744,7 +4710,6 @@ void SuccessEvent_UseCoupon(void) {
 }
 
 void SuccessEvent_AddAilment(s16 arg0);
-u8 *TrainingCards_Get(void);
 s32 SuccessMate_IsUsed(u8 *arg0);
 /* Lists what the player suffers from, for the doctor's question. */
 void SuccessEvent_ListAilments(void)
@@ -4856,8 +4821,6 @@ void SuccessEvent_UnlockScreen(void) {
 /* Decides whether the ball thrown at the thief hits him, by the arm of the player. */
 void SuccessEvent_RollThiefThrow(void) {
     extern f32 SuccessParam_GetTopSpeed(void *, u8 *);
-    extern u8 Player_GetControl(void *);
-    extern u8 Player_GetArmStrength(u8 *);
     extern const f32 lbl_1_rodata_17E18[];
     s32 prob;
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
@@ -4877,9 +4840,7 @@ void SuccessEvent_RollThiefThrow(void) {
 
 /* Decides whether the player catches the glove thief running, by his legs. */
 void SuccessEvent_RollThiefChase(void) {
-    extern u8 Player_GetStamina(void *);
     extern u8 Player_GetRunSpeed(void *);
-    extern s32 SuccessItem_CanAdd(void *, s32);
     extern u8 lbl_1_bss_E850[];
     s32 prob;
     lbl_1_bss_93EE = 0;
@@ -4926,8 +4887,6 @@ void SuccessEvent_MakeRoomInBag(void) {
     extern s16 lbl_1_bss_93E2;
     extern u8 lbl_1_bss_BA58[];
     extern u8* gMatch;
-    void* SuccessItemMenu_Open(void*, void*, s32);
-    void* SuccessItemMenu_Get(void);
     if (lbl_1_bss_93E2 == 0) {
         u8* p;
         ((struct Flags138*)(lbl_1_bss_BA58 + 0x138))->b6 = 1;
@@ -4944,8 +4903,6 @@ extern s16 lbl_1_bss_93E2;
 extern u8* gMatch;
 extern u8 lbl_1_bss_E850[];
 void SuccessDate_Draw(s32, s32);
-void* SuccessItemMenu_Open(void*, void*, s32);
-s32 SuccessItem_CountInBag(void*, s32);
 /* Tells whether the player has a discount coupon he has not used yet. */
 s32 SuccessEvent_CanUseCoupon(void) {
     if (((lbl_1_bss_BA58[0x2c2d] >> 4) & 1) == 0 && SuccessItem_CountInBag(lbl_1_bss_E850, 0x3b) != 0) {
@@ -5001,13 +4958,10 @@ void SuccessEvent_ShowOrderBoard(void) {
 }
 
 extern s16 lbl_1_bss_93F2;
-void* SuccessMatchReview_Create(void*, s32);
 void SuccessMatchReview_Destroy(void*, s32);
 void* SuccessAutoBoost_Create(void*);
 void SuccessAutoBoost_Run(void*);
 void SuccessAutoBoost_Destroy(void*, s32);
-void SuccessPlaceMenu_Open(void*);
-s32 SuccessPlaceMenu_Get(void);
 /* Works out what the player earned in the match for the scene that follows. */
 void SuccessEvent_ReviewMatch(void) {
     void* p;
@@ -5346,7 +5300,6 @@ void SuccessMatch_ShuffleRivals(void) {
 
 /* Picks a bat the player can still carry as a present. */
 s32 SuccessGift_PickBat(void) {
-    s32 SuccessItem_CanAdd(void *, s32);
     s32 ok = 0;
     s32 i;
     for (i = 0; i < 10; i++) {
@@ -5407,7 +5360,6 @@ s32 SuccessGift_PickBat(void) {
 #pragma dont_inline on
 /* Picks spikes for a fielder as a present. */
 s32 SuccessGift_PickFieldingSpikes(void) {
-    extern s32 SuccessItem_CanAdd(void *, s32);
     extern u8 lbl_1_bss_E850[];
     s32 result = 0;
     s32 i;
@@ -5644,7 +5596,6 @@ u8 lbl_1_data_4B0E8[32] = {
 
 /* Picks a glove or spikes for a pitcher as a present. */
 void SuccessGift_PickForPitcher(void) {
-    s32 SuccessItem_CanAdd(void *, s32);
     s32 ok = 0;
     s32 i;
     for (i = 0; i < 10; i++) {
@@ -5739,7 +5690,6 @@ void SuccessGift_PickForFielder(void) {
     }
 }
 
-extern s32 SuccessItem_CanAdd(void *, s32);
 /* Picks a present for a catcher: his mitt, spikes, or else a drink. */
 void SuccessGift_PickForCatcher(void) {
     extern u8 lbl_1_bss_E850[];
@@ -5768,7 +5718,6 @@ void SuccessGift_PickSpikes(void *arg0) {
 void SuccessGift_PickMedium(void);
 /* Picks the small present of a girlfriend, by the player's position. */
 void SuccessGift_PickSmall(void) {
-    extern s32 SuccessItem_CanAdd(void *, s32);
     extern u8 lbl_1_bss_E850[];
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 0x12) != 0) {
@@ -5808,7 +5757,6 @@ void SuccessGift_PickSmall(void) {
 void SuccessGift_PickLarge(void);
 /* Picks the medium present of a girlfriend, by the player's position. */
 void SuccessGift_PickMedium(void) {
-    extern s32 SuccessItem_CanAdd(void *, s32);
     extern u8 lbl_1_bss_E850[];
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 0x11) != 0) {
@@ -5839,7 +5787,6 @@ void SuccessGift_PickMedium(void) {
 
 /* Picks the best present of a girlfriend, by the player's position. */
 void SuccessGift_PickLarge(void) {
-    extern s32 SuccessItem_CanAdd(void *, s32);
     extern u8 lbl_1_bss_E850[];
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
         if (SuccessItem_CanAdd(lbl_1_bss_E850, 0xE) != 0) {
@@ -7118,7 +7065,6 @@ void *SuccessResume_Open(void *arg0, void *arg1) {
     return gSuccessResume[0];
 }
 
-void* SuccessResume_Get(void);
 extern void* gSuccessResume[];
 /* Gives the screen of the story in progress if it is open. */
 void* SuccessResume_Get(void) { return gSuccessResume[0]; }
@@ -7204,17 +7150,14 @@ extern "C" void SuccessResume_Update(void *arg0) {
 
 #pragma cplusplus reset
 
-extern void FileList_Load(void*);
 /* Asks for the files of the screen. */
 s32 SuccessResume_LoadFiles(void *arg0) {
-    extern void FileList_Load(void *);
     extern const s32 lbl_1_rodata_17E20[];
     FileList_Load(((u8 *)lbl_1_rodata_17E20));
     return 1;
 }
 
 extern u32 SuccessResume_Slide(void*, int);
-extern int FileList_IsLoaded(void *);
 extern void SuccessResume_Build(void *);
 /* Builds the screen when the files are in and starts sliding it in. */
 int SuccessResume_StartEntry(void *arg0) {
@@ -7269,7 +7212,6 @@ extern s32 SuccessResume_Accept(u8 *);
 extern "C" void SuccessResume_MoveCursor(Obj1EA *, s32);
 #pragma cplusplus reset
 extern void SuccessResume_DestroyParts(void *);
-extern void FileList_Release(void *);
 /* Frees what the screen made and its files. */
 void SuccessResume_Release(void *arg0) {
     extern const s32 lbl_1_rodata_17E20[];
@@ -7332,7 +7274,6 @@ extern "C" void SuccessResume_MoveCursor(Obj1EA *obj, s32 arg1) {
 /* Takes the answer: go on, or ask whether to start over. */
 s32 SuccessResume_Accept(u8 *arg0) {
     extern void *lbl_1_bss_94DC[];
-    extern s32 SuccessResume_SetQuestion(void *, s32);
     s32 next;
 
     Sound_Post(0x1001);
@@ -7381,7 +7322,6 @@ s32 SuccessResume_SetQuestion(void *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 
-void* SuccessResume_GetAnswer(void);
 /* Gives the answer about the story in progress. */
 void* SuccessResume_GetAnswer(void) { return lbl_1_bss_94DC[0]; }
 
@@ -7546,7 +7486,6 @@ extern s32 SuccessStatusPanel_Open(void *);
 extern void SuccessStatusPanel_ShowAtOnce(s32);
 extern void SuccessStatusPanel_SetHeight(s32, s32);
 extern void SuccessResume_BuildGauge(void *);
-extern void SuccessWindow_DrawPictureList(void *, s32, s32, void *);
 extern u32 lbl_1_data_4B188[];
 #pragma cplusplus on
 extern "C" void SuccessResume_DrawQuestion(u8 *);
@@ -7612,7 +7551,6 @@ extern "C" void SuccessResume_DrawQuestion(u8 *arg0) {
 
 #pragma cplusplus on
 extern u32 lbl_1_data_4B220[];
-extern "C" void Picture_SetClipSides(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 /* Builds the gauge of the points carried over. */
 extern "C" void SuccessResume_BuildGauge(void *arg0) {
     class V {

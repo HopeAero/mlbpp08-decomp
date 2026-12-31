@@ -1,5 +1,6 @@
 /* Functions from 0x8005F984 to 0x80060A40. */
 #include "common.h"
+#include "engine/math/mtx.h"
 
 
 typedef struct Mtx34 {
@@ -7,7 +8,6 @@ typedef struct Mtx34 {
 } Mtx34;
 
 #pragma dont_inline on
-void Vec_NormalizeXYZ(f32 *arg0, f32 *arg1, f32 *arg2);
 
 #pragma dont_inline reset
 

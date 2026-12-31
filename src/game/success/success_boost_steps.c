@@ -4,6 +4,11 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/system/sound.h"
+#include "game/success/success_boost_menu.h"
+#include "game/success/success_boost_steps.h"
+#include "game/success/success_gamble.h"
+#include "game/success/success_prologue.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -37,7 +42,6 @@ static const s16 s211CCC_tbl5[11][2] = {
 };
 extern u8 gSuccessBoostTable[];
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void Sound_Post(int);
 #pragma cplusplus on
 class V1FC75C {
 public:
@@ -47,11 +51,7 @@ public:
 #pragma cplusplus reset
 
 #include "item_data.h"
-extern void SuccessBoostMenu_PlaceGridCursor(u8 *arg0);
 extern void Quad_Create(void *, void *);
-
-extern s32 SuccessBoostMenu_GetAbility(void *, s32);
-extern void SuccessBoostMenu_Refresh(void *, s32);
 
 #pragma dont_inline on
 
@@ -97,7 +97,6 @@ extern void SuccessBoostMenu_Refresh(void *, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -158,11 +157,6 @@ extern void CursorFrame_SetSize(void *, f32, f32);
 
 #pragma dont_inline on
 
-#pragma cplusplus on
-extern "C" void SuccessBoostMenu_MoveOnGrid(u8 *arg0, s32 arg1);
-
-#pragma cplusplus reset
-
 #pragma dont_inline reset
 
 #pragma cplusplus on
@@ -193,8 +187,6 @@ extern "C" void SuccessBoostMenu_MoveOnGrid(u8 *arg0, s32 arg1);
 
 #pragma dont_inline reset
 
-extern void Sound_Post(int);
-
 extern u8 gSuccessBoostTable[];
 
 #pragma opt_loop_invariants off
@@ -204,11 +196,6 @@ extern u8 gSuccessBoostTable[];
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" s16 SuccessBoostMenu_GetGridPos(u8 *arg0, s32 arg1, s32 arg2);
-
-#pragma cplusplus reset
 
 /* Gives the place of a plate on the page shown. */
 s16 SuccessBoostMenu_GetGridPos(u8 *arg0, s32 arg1, s32 arg2) {
@@ -227,7 +214,6 @@ s16 SuccessBoostMenu_GetGridPos(u8 *arg0, s32 arg1, s32 arg2) {
 void SuccessBoostMenu_MoveOnPitchingGrid(u8 *arg0, s32 arg1);
 void SuccessBoostMenu_MoveOnBattingGrid(u8 *arg0, s32 arg1);
 void SuccessBoostMenu_MoveOnFieldingGrid(u8 *arg0, s32 arg1);
-void SuccessBoostMenu_PlaceGridCursor(u8 *arg0);
 #pragma dont_inline on
 /* Moves the cursor over the plates of a page. */
 void SuccessBoostMenu_MoveOnGrid(u8 *arg0, s32 arg1) {
@@ -445,8 +431,6 @@ extern void* gSuccessPrologue[];
 void* SuccessPrologue_Get(void) { return gSuccessPrologue[0]; }
 
 extern void *lbl_1_data_5A30C[];
-extern void SuccessPrologue_ResetFadeIn(void *);
-extern void SuccessPrologue_ResetFadeOut(void *);
 /* Prepares the opening scene. */
 void *SuccessPrologue_Create(void *arg0, void *arg1) {
     u8 *p = (u8 *)arg0;

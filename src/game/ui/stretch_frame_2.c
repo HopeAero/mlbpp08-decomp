@@ -1,6 +1,8 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/file/file_data.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct S6F7C8 {
     s32 state;
@@ -710,7 +712,6 @@ extern "C" void *memset(void *, int, u32);
 
 
 #pragma cplusplus on
-extern "C" void StretchFrame_AddUser(void);
 #pragma cplusplus reset
 
 
@@ -729,14 +730,11 @@ extern u8 lbl_1_data_8998[][0x30];
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" void StretchFrame_LoadColors(s32);
-extern "C" u8 *StretchFrame_GetKindInfo(u32);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 #pragma dont_inline off
-u8 *StretchFrame_GetKindInfo(u32);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
@@ -799,14 +797,10 @@ struct V72CE0 {
 
 
 #pragma cplusplus on
-extern "C" void *fn_1_73C2C(u32, s32);
 #pragma dont_inline off
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *fn_1_73C2C(u32, s32);
-extern "C" u8 *fn_1_73BF0(u32);
-extern "C" void *FileData_LoadPalette(s32, s32);
 #pragma dont_inline off
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -872,7 +866,6 @@ static inline s32 gget73A24(G73A24 *g, s32 i) { return valid73A24(g, i) ? g->idx
 static inline s32 iget73A24(I73A24 *it, u32 i) { return i < it->count ? it->idx[i] : -1; }
 typedef struct S73A24 { s32 a; void *b; } S73A24;
 extern void **lbl_1_bss_73F4;
-extern void *FileData_LoadPalette(s32, s32);
 /* Finds in the files the colours that a kind of frame needs. */
 void StretchFrame_LoadColors(s32 id) {
     E73A24 *e;

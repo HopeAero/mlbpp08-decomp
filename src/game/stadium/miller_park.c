@@ -4,6 +4,15 @@
 #include "engine/system/engine.h"
 #include "game/match/field/ball.h"
 #include "game/match/play_camera.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/model/texture_source.h"
+#include "engine/system/model_textures.h"
+#include "engine/system/tex_set.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/lamp_glare.h"
+#include "game/stadium/stadium.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -20,7 +29,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 #pragma cplusplus reset
 extern void Angle_WrapVec3(void *);
 
-extern void Stadium_HideUnseenParts(void *);
 extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
@@ -36,15 +44,10 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
-extern void Stadium_Build();
-extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 extern void PlayCamera_StartHomeRunTrot(void *);
 extern void PlayCamera_UpdateHomeRunTrot(void *);
-extern void Stadium_Release(void *);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -58,7 +61,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
@@ -122,7 +124,6 @@ typedef struct O6FBC80 O6FBC80;
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void PieceMesh_Init(void *);
 extern void ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
@@ -302,7 +303,6 @@ void fn_1_702744(void *arg0, s32 arg1) {
 
 extern void ModelTextures_Apply(void *);
 extern void *Gfx_GetTextures(void *);
-extern void TexSet_Reset(void *);
 extern void TextureSource_AddImages(void *, s32, s32);
 /* Gives the picture of the flag to the drawing. */
 void FlagPicture_Load(void *arg0) {
@@ -402,8 +402,6 @@ public:
     virtual void vA0(); virtual void vAC(s32 a);
 };
 #endif
-extern "C" void Stadium_HideUnseenParts(void *);
-extern "C" void Stadium_Update(void *);
 /* Moves Miller Park (Milwaukee) one frame, and its roof while it is closing. */
 extern "C" void MillerPark_Update(void *arg0) {
     Stadium_Update(arg0);
@@ -653,7 +651,6 @@ class VSelf703284 { public:
 };
 struct Self703284 : public VSelf703284 { u8 pad4[0x5F0 - 4]; Spr703284 **list; u8 pad5F4[0x69C - 0x5F4]; void *lampGlare; u8 pad6A0[0x7D8 - 0x6A0]; u8 showFloodlights; u8 showHaloes; u8 showShadows; u8 showGlow; u8 pad7DC[0x83C - 0x7DC]; s32 state; s32 roofFrame; s32 idx[5]; s32 flag[5]; };
 extern "C" {
-extern void LampGlare_Show(void *, s32);
 }
 /* Puts the roof of Miller Park (Milwaukee) as it was at a given moment, for the replays. */
 extern "C" void MillerPark_SetRoofFrame(Self703284 *self, s32 mode) {
@@ -742,8 +739,6 @@ s32 MillerPark_Destroy(s32 arg0, int arg1) {
 
 extern void *lbl_1_data_1660C8[];
 extern void StadiumView_SetLight(void *, s32);
-extern void LampGlare_Show(void *, s32);
-extern void Stadium_ShowLampPieces(void *);
 #pragma dont_inline on
 s32 fn_1_7035A8(s32 arg0, int arg1) {
     return MillerPark_Destroy(arg0 - 0x40, arg1);
@@ -827,33 +822,9 @@ void *fn_1_703860(void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 
-extern void Stadium_ChangeWind(void);
-extern void Stadium_CreateCrowd(void);
-extern void Stadium_CreateVideoBoard(void);
 extern void Stadium_RunStep(void);
-extern void Stadium_SetClosedRoofLights(void);
-extern void Stadium_SetFloodlightsByTime(void);
-extern void Stadium_SetLampGlowByTime(void);
-extern void Stadium_SetPieceDrawMode(void);
-extern void Stadium_SetShadowsByTime(void);
-extern void Stadium_TintBySky(void);
-extern void Stadium_UpdateScoreboard(void);
 extern void Stadium_WaitFiles(void);
-extern void fn_1_537C5C(void);
-extern void fn_1_6E5AC4(void);
-extern void fn_1_6E5ACC(void);
-extern void fn_1_6E5CE8(void);
-extern void fn_1_6E5CEC(void);
-extern void fn_1_6E82F4(void);
 extern void RefObject_Release_701F8(void);
-extern void ModelTextures_QueryType(void);
-extern void ModelTextures_AfterDraw(void);
-extern void TextureSource_GetCount(void);
-extern void TextureSource_GetTexture(void);
-extern void TextureSource_GetPalette(void);
-extern void TextureSource_SetLinearFilter(void);
-extern void fn_8005F444(void);
-extern void fn_8005F454(void);
 void *lbl_1_data_165FD8[14] = {
     0, 0, (void *)RefObject_Release_701F8, (void *)ModelTextures_QueryType, (void *)FlagPicture_Destroy, (void *)FlagPicture_Load,
     (void *)ModelTextures_AfterDraw, (void *)TextureSource_GetCount, (void *)TextureSource_GetTexture, (void *)TextureSource_GetPalette, (void *)TextureSource_SetLinearFilter,

@@ -14,6 +14,11 @@
 #include "game/match/match_heroes_and_sides.h"
 #include "game/match/result_scene.h"
 #include "game/match/walked_in_run_scene.h"
+#include "engine/system/sound.h"
+#include "game/menu/ability_plate.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/season_setup_and_calendar.h"
 extern s32 Lineup_IsRealPitcherIn(u8 *);
 
 typedef struct { u8 a[13]; u8 m[4][9]; u8 b[14]; } Clr32C940;
@@ -126,14 +131,11 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-extern void Sound_Post(int);
-extern void *Announcer_Get(void);
 extern u8 gMem1Heap[];
 extern void *lbl_1_data_125BF8[];
 extern void Match_ClearAll(void);
 extern void *ResultScene_Create(u8 *);
 extern void *FieldScene_Create(void *, s32);
-void *Stadium_Get(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 class Vt327B3C {
@@ -1828,7 +1830,6 @@ void Match_RollWeather(void) {
     extern s32 Rand_Range(s32);
     extern s32 Ballpark_IsRoofClosed(void *);
     extern s32 Ballpark_SetRain(void *, s32, s32, s32);
-    extern void *Stadium_Get(void);
     s32 mode = ((F329B0C *)(gGameState + 0x14C))->mode;
     u8 *p;
     if (fn_1_329AD8() != 0) {
@@ -1896,7 +1897,6 @@ void Match_ChangeWeather(void) {
     }
 }
 
-extern void Math_SwapInts(s32 *, s32 *);
 extern s32 Practice_IsFielding(void);
 /* Tells each team whether a person or the machine plays it, by the number of players. */
 void Match_AssignPlayers(void) {
@@ -2129,7 +2129,6 @@ void Match_Start(void) {
     extern void Announcer_UpdateMatchSetup(void *);
     extern void Match_Setup(void);
     extern void AtBat_ResetStates(void);
-    extern void Match_InitPitcherStamina(void);
     Match_Setup();
     AtBat_ResetStates();
     Match_InitPitcherStamina();
@@ -2166,8 +2165,6 @@ void Match_RefreshBatter(void) {
 extern void Announcer_UpdateMatchSetup(void *);
 extern void Match_Setup(void);
 extern void AtBat_ResetStates(void);
-extern void Match_InitPitcherStamina(void);
-extern u8 Player_GetRecordTeam(void *);
 extern void Match_FillSlot(u8 *dst, u8 *src, u8 idx);
 /* Tells the spot of the batting order after a given one. */
 s32 Lineup_GetNextSpot(s32 arg0) {
@@ -2396,7 +2393,6 @@ void Sound_PlayForPitcher(u32 arg0) {
 }
 
 extern s32 Match_IsLeagueMode(void);
-extern void *Season_GetCalendar(void);
 extern s32 Season_IsAllStarDay(void *);
 extern s32 *League_GetSaveData(void);
 extern u8 *gMatchSeasonTotals;
@@ -2720,7 +2716,6 @@ extern s32 Match_IsSuccessMode(void);
 extern s32 Match_IsLifeMode(void);
 extern s32 *League_GetSaveData(void);
 extern void fn_1_4E282C(u8 *, s32, u8);
-extern void *Season_GetCalendar(void);
 extern s32 Season_IsAllStarDay(void *);
 typedef struct { u8 pad0[8]; u16 v; u8 padA[0x48]; } Player_32BBE0;
 typedef struct { Player_32BBE0 p[0x2C]; } Team_32BBE0;
@@ -2771,7 +2766,6 @@ extern s32 Match_IsSuccessMode(void);
 extern s32 Match_IsLifeMode(void);
 extern s32 *League_GetSaveData(void);
 extern void fn_1_4E282C(u8 *, s32, u8);
-extern void *Season_GetCalendar(void);
 extern s32 Season_IsAllStarDay(void *);
 typedef struct { u8 pad0[0xA]; u16 v; u8 padC[0x46]; } Player_32BDB8;
 typedef struct { Player_32BDB8 p[0x2C]; } Team_32BDB8;

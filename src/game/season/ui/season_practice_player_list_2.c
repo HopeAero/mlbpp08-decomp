@@ -5,7 +5,12 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
-extern void *SeasonPracticeIconHolder_Access();
+#include "engine/gfx/random.h"
+#include "engine/system/scene.h"
+#include "game/roster/player_code.h"
+#include "game/season/season_practice_data.h"
+#include "game/season/ui/season_practice_menu.h"
+#include "game/stadium/ballpark.h"
 extern void Pane_SetPos(void *, void *);
 extern void Vec_Subtract(f32 *, void *, void *);
 extern void Vec_Divide(f32 *, void *, f32);
@@ -17,14 +22,11 @@ extern void *SeasonPracticeView_GetCamera(void *);
 extern void Camera_SetEye(void *, void *);
 extern void Camera_SetTarget(void *, void *);
 extern void Camera_SetFov(void *, f32);
-extern void *Stadium_Get(void);
 extern void CameraDirector_UseCamera(void *, void *);
 extern void *ScrollList_Create(void *);
 extern void CardEntryList_Create(void *);
 extern void *gStadium;
 extern const f32 lbl_1_rodata_443A0[];
-extern void Ballpark_IsReady(void *, void *);
-extern void *Scene_GetCamera(void *, s32);
 
 extern void ScrollListBase_ClearCustomSteps(void);
 extern void ScrollListBase_Init(void);
@@ -229,7 +231,6 @@ typedef struct { u8 pad[8]; u8 l1[12][0x18]; u8 l2[0x2c][0x18]; } S6B8148;
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-s32 SeasonPractice_GetKind(s32);
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
@@ -294,7 +295,6 @@ s32 SeasonPractice_GetKind(s32);
 #pragma dont_inline on
 
 extern s32 SeasonPractice_GetView(s32);
-extern s32 Random_GetBelow(s32);
 void SeasonPracticeCamera_UseView(u8 *arg0, void *arg1);
 extern u8 PackedPlayer_GetBattingSide(void *);
 extern u8 PackedPlayer_GetThrowingHand(void *);
@@ -605,8 +605,6 @@ void SeasonPracticeIconSlide_Start(u8 *arg0, s32 arg1, s32 arg2, void *arg3, s32
         }
     }
 }
-u8 SeasonPracticeIconSlide_IsMoving(void *arg0);
-void *SeasonPracticeIconHolder_Access();
 typedef struct { u8 pad[0x228]; u8 a; u8 c; u8 b; } R6BC9AC;
 void SeasonPracticeIconSlide_Update(void * self_) {
     u8 * self = (u8 *)self_;

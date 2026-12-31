@@ -3,6 +3,7 @@
 #include "engine/memory.h"
 #include "game/match/game_root.h"
 #include "game/match/hud/scoreboard.h"
+#include "game/system/mode_loader.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -440,7 +441,6 @@ void StepStack_Run(void *, AC738_Entry *, int);
 #pragma pop
 
 /* Steps of this scene; the first call fills in their member pointers. */
-void ModeLoader_FreeModule(u8 *arg0);
 
 #pragma cplusplus on
 

@@ -3,6 +3,11 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/season/search_session_and_feats.h"
+#include "game/season/ui/team_player_info_list.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/grid_scroll_list.h"
+#include "game/ui/page_scroll_list.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 extern void StatsRowList_DrawVisibleRows(void *);
@@ -22,12 +27,9 @@ static inline void push59B9D4(int *s, int v) {
     s[3]++;
 }
 
-void *ScrollListBase_GetIndex(void *arg0);
 extern void Math_ClearVec4(void *);
 
-extern void ScrollListBase_InitClip(u8 *, s32);
 extern void *PlayerSearchResultList_Create(u8 *);
-extern s32 Match_IsLeagueMode(void);
 extern s32 Season_GetCalendar(void);
 
 void Math_CopyVec4_F118(void *, void *);
@@ -243,9 +245,7 @@ void Window_SetImmediateDraw(void *, s32);
 void Window_AddPictureAtXY(void *, s32, s32, s16, s16);
 void Window_FlushBatch(void *);
 void *StatsRowList_GetRowWidget(void *, s32, s32);
-void *PlayerNameCard_New(void *);
 void PlayerNameCard_PlacePartsAt(void *, void *, void *);
-void *SearchResultRow_New(void *);
 void ScrollListBase_ShowPageCounter(u8 *, void *, void *);
 }
 #pragma dont_inline on
@@ -339,7 +339,6 @@ extern "C" void StatsListAttachment_Add(void *arg0, const s32 &arg1) {
 
 extern void *StatsRowList_GetCursor(void *, s32);
 extern void StatsRowList_Update(void *);
-extern void *GridScrollList_GetColumnList(void *);
 extern void SearchResultRow_ShowColumns(void *, u32, u32);
 void ScrollRangeList_Last(void *arg0, void *arg1);
 void PlayerSearchResultList_Update(u8 *arg0) {
@@ -462,11 +461,6 @@ u32 Roster_GetMajorsLimit(void) {
     return Season_HasLargeRosters(Season_GetCalendar()) ? 40 : 25;
 }
 
-extern void ScrollListBase_ClearCustomSteps(void);
-extern void ScrollListBase_Init(void);
-extern void ScrollListBase_IsActive(void);
-extern void ScrollListBase_SetPosition(void);
-extern void ScrollListBase_SetVisible(void);
 extern void ScrollList_IsCursorActive(void);
 extern void ScrollList_IsFocusedObject(void);
 extern void ScrollList_Relayout(void);
@@ -477,12 +471,6 @@ extern void TabbedScrollList_GetEvent(void);
 extern void TabbedScrollList_IsBusy(void);
 extern void TabbedScrollList_SetEnabled(void);
 extern void fn_1_5449E4(void);
-extern void GridScrollList_IsSliding(void);
-extern void GridScrollList_ShowHeaderCursor(void);
-extern void GridScrollList_EnterHeader(void);
-extern void GridScrollList_WaitEnterHeader(void);
-extern void GridScrollList_SetPosition(void);
-extern void GridScrollList_SetVisible(void);
 extern void StatsRowList_Release(void);
 const u8 lbl_1_rodata_3C148[8] = { 63, 128, 0, 0, 0, 0, 2, 121 };
 void *lbl_1_data_14D0B0[32] = {

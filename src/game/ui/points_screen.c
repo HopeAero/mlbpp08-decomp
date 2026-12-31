@@ -9,9 +9,15 @@
 #include "engine/2d/pane.h"
 #include "game/match/game_root.h"
 #include "game/match/hud/pitching_practice_panel.h"
-#pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
-#pragma cplusplus reset
+#include "engine/gfx/render_state.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/shop_menu_lists.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/travel_map.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 
 typedef struct DD6A8Slot {
     u8 flags : 5;
@@ -48,7 +54,6 @@ struct VObjD9998 {
 extern void FileLoader_ReleaseList(void *, s32);
 const u32 lbl_1_rodata_E3D0[] = { 31, 1607, 1636, 0 };
 void *PointsScreen_Create(void *);
-s32 Match_IsExhibitionMode(void);
 extern void Screen_SetState(void *, int);
 typedef struct E3564_Entry {
     void *unk0;
@@ -72,8 +77,6 @@ static inline int fn_1_E740C_valid(u32 idx) {
     }
     return 1;
 }
-
-void* Scene_GetManager(void);
 
 #pragma scheduling off
 
@@ -100,8 +103,6 @@ void* Scene_GetManager(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
 
 #pragma cplusplus reset
 
@@ -469,7 +470,6 @@ struct Points_E0D88 {
 extern "C" {
 void SlideGroup_Create(void *);
 void Math_ClearVec4(f32 *);
-void *MenuScreen_Create(void *);
 void Picture_Create(void *);
 }
 extern void *lbl_1_data_16080[];
@@ -557,9 +557,7 @@ extern "C" void *PointsScreen_Create(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *MenuScreen_Destroy(void *, int);
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" void SlideGroup_Destroy(void *, s32);
 extern void *lbl_1_data_16080[];
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
@@ -719,11 +717,6 @@ extern "C" void PointsScreen_GoToNextScene(fn_1_E14A0_Obj *arg0) {
 #pragma dont_inline on
 /* Builds the screen of the points over the usual background. */
 extern "C" void PointsScreen_Build(void *arg0) {
-    extern s32 Match_IsSuccessMode(void);
-    extern void *Scene_GetManager(void);
-    extern s32 fn_1_DA32C(void *);
-    extern void Scene_ShowBackground(void *);
-    extern void MenuScreen_Build(void *);
     extern void PointsScreen_BuildParts(void *);
     if (Match_IsSuccessMode() == 0) {
         if (fn_1_DA32C(Scene_GetManager()) == 0) {
@@ -742,19 +735,13 @@ extern "C" {
 void Screen_Update(void *);
 void Picture_Load(void *, int, void *);
 void Shop_EarnPoints(s32);
-void SlideGroup_Reset(void *);
-void SlideGroup_Add(void *, void *);
 void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 void SlideGroup_Update(void *);
-s32 SlideGroup_IsOver(void *);
 s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s16 *Layout_GetPlace(s32, s32);
-void *ExtrasSave_Get(void);
-void fn_1_6E0D14(void *);
-void ButtonIcon_SetPressed(void *, s32);
 void Screen_SetState(void *, int);
 void PointsScreen_UpdateDigits(Points_E0D88 *);
 void PointsScreen_UpdateParty(Points_E0D88 *);
@@ -945,16 +932,11 @@ void fn_1_E1C94(void) {
 typedef struct Colour_E1C98 { f32 r, g, b, a; } __attribute__((aligned(16))) Colour_E1C98;
 #pragma cplusplus on
 extern "C" {
-void fn_1_E5030(void *, s32, s32);
-void Screen_AddHelpItem(void *, s32);
 void *Screen_GetLayer(void *, s32);
 Colour_E1C98 *Math_SetRect(Colour_E1C98 *, f32, f32, f32, f32);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetValue(u8 *, u32, u32, s32);
 void NumberText_SetAlign(void *, s32);
-void *Screen_CreatePanel(void *, s32);
 void Picture_SetData(void *, void *);
-void *Screen_CreateButtonIcon(void *, s32);
 void *TexQuad_NewFromFile(void *, s32, s32, s32, s32, Colour_E1C98 *, Colour_E1C98 *, Colour_E1C98 *, Colour_E1C98 *);
 void TexQuad_Show(void *, s32);
 }
@@ -1072,7 +1054,6 @@ void PointsScreen_MovePaperX(u8 *, f32);
 void PointsScreen_MovePaperY(u8 *, f32);
 f32 fn_1_E2C10(u8 *);
 f32 fn_1_CF020(void *);
-f32 Quad_GetX(void *);
 void Screen_SetQuadTiltY(void *, f32);
 void Quad_SetScaleX(void *, f32);
 void Quad_SetScaleY(void *, f32);
@@ -1211,7 +1192,6 @@ void Quad_SetY(void *, f32);
 void Quad_SetAngle(void *, f32);
 void Math_CopyVec4_F118(void *, void *);
 void *TexQuad_GetRenderState(void *);
-void RenderState_SetBlendMode(void *, s32);
 }
 /* throws one piece of paper: where it starts, its size, its turn, its speed and how long it lasts */
 extern "C" s32 PointsScreen_ThrowPaper(Points_E0D88 *self, f32 x, f32 y, f32 size, f32 angle, Vec4_E0D88 *speed, s8 life) {
@@ -1529,29 +1509,12 @@ void FilePool_IsReady(u8 *arg0, s32 arg1) {
     FileLoader_IsLoaded(Engine_GetFiles(), *(s32 *)(arg0 + arg1 * 4 + 0x194));
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_Init(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -1567,12 +1530,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 struct SparkPlan_E0D88 s_sparkPlan_E0D88[20] = {
     { 110.0f, 120.0f, 1.0f, 0.0f, 119 },
     { 220.0f, 100.0f, 0.5f, 0.0f, 115 },

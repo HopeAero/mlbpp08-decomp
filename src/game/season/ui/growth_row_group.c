@@ -6,6 +6,11 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/menu/ability_plate.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/growth_row_group.h"
+#include "game/season/ui/season_practice_panels.h"
+#include "game/ui/label_and_slides.h"
 extern void *lbl_1_data_15E9B4[];
 extern void *lbl_1_data_15E9C0[];
 typedef struct Link68D8A4 { s32 unk0; s32 unk4; } Link68D8A4;
@@ -195,11 +200,9 @@ extern "C" {
 
 #pragma dont_inline reset
 
-extern void *GrowthRowGroup_New(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
 extern void *lbl_1_data_15E99C[];
 
-extern s32 GrowthRowGroup_GetRowCount(void *);
 
 #pragma dont_inline on
 
@@ -473,7 +476,6 @@ struct Obj68DECC_Out {
     void *unk20;
 };
 extern "C" {
-    void *Picture_AddEmpty(void *);
     void Vec_Scale(void *, void *, f32);
     void Vec_Add(void *, void *, void *);
     void Pane_SetPos(void *, void *);
@@ -486,12 +488,9 @@ extern "C" {
 struct Obj68DECC;
 struct Obj68DECC_Out;
 extern "C" s32 GrowthRowGroup_BuildRow(Obj68DECC *self, Obj68DECC_Out *out, s32 kind, s32 flag);
-extern "C" void *Picture_AddEmpty(void *);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern "C" void Layout_LoadPoint(void *, s32, u32);
-extern "C" void *SeasonPracticeIcon_New(void *arg0);
-extern "C" void SeasonPracticeIcon_ShowPractice(u8 *arg0, int arg1);
 extern "C" void Picture_SetAutoPos(void *, s32);
 extern void *lbl_1_data_15E9C0[];
 struct Place_68DC84 {
@@ -666,7 +665,6 @@ extern "C" s32 GrowthRowGroup_BuildRow(Obj68DECC *self, Obj68DECC_Out *out, s32 
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma opt_dead_assignments off
-extern "C" void *AbilityPlate_New(void *arg0);
 extern "C" void AbilityPlate_Show(void *self, s32 id, s32 rank, u32 framed, u32 marked);
 /* adds a line with one of the two marks and a rank */
 extern "C" void GrowthRowGroup_AddAbilityRow(void *arg0, s32 kind, s32 side, s32 id, s32 rank) {
@@ -726,8 +724,6 @@ extern "C" void fn_1_68E37C(void *arg0, s32 kind, u8 icon, s32 flag) {
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma opt_dead_assignments off
-extern "C" void *GradeIcon_CreateIn(void *arg0);
-extern "C" void GradeIcon_SetPicture(void *arg0, s32 arg1);
 /* adds a line with two numbers and what goes between them */
 extern "C" void GrowthRowGroup_AddGradeRow(void *arg0, s32 kind, s32 first, s32 second, s32 flag) {
     List_68DC84 *self = (List_68DC84 *)arg0;
@@ -824,7 +820,6 @@ extern "C" void *GrowthRowList_DestroyBlock(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

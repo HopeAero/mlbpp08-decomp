@@ -9,6 +9,14 @@
 #include "pair.h"
 #include "game/match/announcer.h"
 #include "game/match/pitch_result.h"
+#include "game/league/league_info_menus.h"
+#include "game/league/league_options_menu.h"
+#include "game/league/league_rank_board.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
@@ -105,7 +113,6 @@ static inline BOOL InRange1B1C(s32 v) {
     return 0;
 }
 extern u8 *gField;
-extern void *SeasonTeamCell_New(void *, s32, u8);
 #pragma cplusplus on
 extern "C" {
 /* Message and texture ids of the two result windows (LeagueMatchCard_SetState to LeagueScheduleMatchCard_BuildParts): they start
@@ -114,14 +121,12 @@ extern u32 lbl_1_data_12A150[3];
 }
 #pragma cplusplus reset
 extern void Picture_SetPalettes(void *, void *);
-extern void NumberText_SetDecimalOrBlank();
 #pragma cplusplus on
 class Obj3A1048 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
 #pragma cplusplus reset
-extern void *Screen_CreatePanel(void *, s32);
 extern void NumberText_SetValue(s32, s32, s32, s32);
 
 extern f32 lbl_1_rodata_28DD8[];
@@ -176,7 +181,6 @@ struct Obj38DEEC {
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 
-extern void *Picture_AddEmpty(void);
 static inline u32 read12BE48(u8 *table, s32 offset) {
     return *(u32 *)(table + offset);
 }
@@ -194,7 +198,6 @@ class Obj3A09 { public: virtual void v08(); virtual void v0C(); virtual void v10
 void LeagueRankBoard_BuildParts(void *);
 int LeagueRankRowStore_Push();
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern __declspec(section ".data") u32 gSavedTeams;
 extern __declspec(section ".data") u32 gSavedTeamSize[2];
@@ -225,7 +228,6 @@ extern __declspec(section ".data") u32 gModeFormations;
 
 extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
-extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 
 #pragma push
 #pragma optimize_for_size on
@@ -515,7 +517,6 @@ extern "C" {
 
 #pragma cplusplus on
 
-extern "C" void NumberText_SetSpacing(void *obj, s32 value);
 
 #pragma cplusplus reset
 
@@ -525,7 +526,6 @@ extern "C" void NumberText_SetSpacing(void *obj, s32 value);
 
 #pragma dont_inline reset
 
-void* League_GetSaveData(void);
 
 #pragma cplusplus on
 #define DEL3957E8(p) if (p) { delete p; p = 0; }
@@ -541,17 +541,11 @@ extern "C" { }
 
 #pragma use_lmw_stmw on
 
-extern void NumberText_SetSpacing(void *, s32);
 
 #pragma cplusplus on
-extern "C" void LeagueRankBoard_AddRow(void *arg0, void *arg1);
 extern "C" void LeagueRankRow_ShowGamesBehind(char *arg0, f32 arg1);
 extern "C" void LeagueRankRow_ShowMagicNumber(char *arg0, s32 arg1);
 extern "C" void LeagueRankRow_ShowClinched(char *arg0);
-extern "C" void LeagueRankRow_SetTeam(u8 *arg0, s32 arg1);
-extern "C" void LeagueRankRow_SetPlace(u8 *arg0, s32 arg1);
-extern "C" void *LeagueRankRow_New(s32 arg0);
-extern "C" void *LeagueRankBoard_New(s32 arg0);
 
 
 #pragma cplusplus reset
@@ -687,7 +681,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma peephole reset
 
-extern s32 LeaguePlayoff_HasMatch(s32, s32, s32);
 static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
     s32 j;
     for (j = 0; j < 2; j++) {
@@ -748,10 +741,7 @@ typedef struct B39FB78 { u8 s[16]; } __attribute__((aligned(16))) B39FB78;
 #pragma cplusplus on
 extern "C" {
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void *Picture_AddEmpty(void);
-extern void *SeasonTeamCell_New(void *, s32, u8);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 }
 struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 
@@ -970,14 +960,12 @@ extern "C" void *LeagueRankRow_New(s32 arg0) {
 #pragma dont_inline on
 extern "C" {
 void NumberText_SetAlign(void *, s32); void LeagueRankRow_LoadPalettes(u8 *); 
-void *NumberText_Create(void *, s32, s32); void NumberText_SetSpacing(void *, s32);
 }
 #define P(o) (*(void **)(self + (o)))
 #pragma dont_inline on
 extern "C" {
- void *Picture_AddFromFile(void *, s32, u32, s32); void *Picture_AddEmpty(void);
+ void *Picture_AddFromFile(void *, s32, u32, s32); 
 void NumberText_SetAlign(void *, s32); void LeagueRankRow_LoadPalettes(u8 *); void SeasonLayout_GetPicturePosition(void *, s32, s32);
-void *SeasonTeamCell_New(void *, s32, u8); void *NumberText_Create(void *, s32, s32); void NumberText_SetSpacing(void *, s32);
 }
 #define P(o) (*(void **)(self + (o)))
 extern "C" void LeagueRankRow_Build(u8 *self) {
@@ -1175,7 +1163,6 @@ extern "C" void *LeagueRankRowChunk_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

@@ -1,6 +1,7 @@
 /* Functions from 0x007114D8 to 0x00713520 of ovl_main. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/ui/text_picture.h"
 
 extern s32 Match_GetGameMode_6D3988(void);
 extern s32 Team_GetLeague(s32);
@@ -233,7 +234,6 @@ extern "C" u8 gMem1Heap[];
 extern "C" void *fn_1_71311C(void *arg0, s32 arg1);
 extern "C" void fn_1_713184(Unk713184 *arg0);
 extern "C" void fn_1_713200(Unk713184 *arg0);
-extern "C" void *fn_1_71327C(void *arg0, s32 arg1);
 
 #pragma cplusplus reset
 

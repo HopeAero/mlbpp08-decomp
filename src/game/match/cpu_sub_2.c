@@ -4,11 +4,9 @@
 #include "game/match/cpu_sub_fielders.h"
 #include "game/match/cpu_sub_pinch_hitter.h"
 #include "game/match/cpu_sub_team.h"
+#include "game/roster/player_card.h"
+#include "game/system/mode_checks_and_memory.h"
 
-extern u32 Traits_HasPinchHitterRole(u32 *);
-extern u32 Traits_HasDefensiveSubRole(u32 *);
-extern u32 Traits_HasPinchRunnerRole(u32 *);
-extern u32 Bases_GetMask(void);
 extern const u8 lbl_1_rodata_1EF90[];
 extern u8 *gMatch;
 
@@ -138,7 +136,6 @@ extern Unk23BF58 gClubRanks[];
 #pragma dont_inline reset
 
 /* By the computer's level, three steps each. */
-extern s32 Match_GetFieldingLead(void);
 
 static inline s32 hasFieldersLeft(void) {
     return CpuSub_CountFieldersLeft() != 0;

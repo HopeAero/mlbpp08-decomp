@@ -1,5 +1,13 @@
 /* Functions from 0x8002BB5C to 0x80041738, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/disc_queue.h"
+#include "engine/model/shape.h"
+#include "engine/sound/kss_stream.h"
+#include "engine/sound/sound_director.h"
+#include "engine/sound/sound_engine.h"
+#include "engine/sound/sound_load.h"
+#include "engine/sound/sound_sequence.h"
+#include "engine/sound/sound_voice.h"
 extern const f32 lbl_8031BCD8[1], lbl_8031BCDC[1], lbl_8031BCE0[1];
 struct VoiceBankDesc;
 extern char gSoundDir[];
@@ -12,12 +20,7 @@ extern void SoundChannel_ResetVoice(s32);
 extern s32 gSoundFxCurrent;
 extern s32 gSoundFxUsed;
 extern s32 gSoundVoiceOrderCount;
-s32 SoundLoad_IsBusy(void);
 extern s32 gSoundStopFlags;
-extern void SoundLevels_Reset(void);
-extern s32 SoundEngine_GetMusic(s32);
-extern s32 KssStream_IsAnyActive(void);
-extern s32 KssStream_GetMostQueued(void);
 extern s32 gSoundFxChangeCount;
 typedef struct Pair16 { s16 a; s16 b; } Pair16;
 typedef struct Rec1C { u16 kind; s16 id; u32 val; f32 f; u8 pad[0x10]; } Rec1C;
@@ -137,7 +140,6 @@ extern u8 gRemoteSpeakerAlarm[];
 typedef struct Obj80030470 { u8 pad0[8]; s32 id; u8 padC[0x18]; u8 *volatile code; } Obj80030470;
 extern u8 lbl_80154600[44];
 extern s16 gSoundVolumeDb[];
-s32 SoundChannel_HandleVoice(s32, s32);
 void MIXSetAuxA(s32, s32);
 void MIXUpdateSettings(void);
 void MIXSetSPan(s32, s32);
@@ -313,7 +315,6 @@ void SoundFx_Free(void) {
 
 }
 void AXFXSetHooks(s32 (*)(s32), void (*)(void));
-void *Heap_AllocFromTail(void *, s32, s32);
 s32 AXFXReverbHiInit(FxReverb *);
 s32 AXFXChorusInit(FxChorus *);
 s32 AXFXDelayInit(FxDelay *);
@@ -509,7 +510,6 @@ void SoundChannel_ResetVoice(s32 index) {
 
 extern s32 gSoundMasterVolume;
 extern void SoundEnvelope_StartRelease(s32);
-void SoundChannel_SetVolume(s32, s32);
 static inline s32 fn_8002C7CC_get(s32 i) {
     if (i < 0x37) {
         return ((u8 *)gSoundEnvelopes)[i << 5];
@@ -528,7 +528,6 @@ s32 SoundChannel_HandleVoice(s32 index, s32 mode) {
     void AXSetVoicePriority(s32, u32);
     void MIXReleaseChannel(s32);
     void AXFreeVoice(s32);
-    void fn_8002EE34(s32, u32 *);
     u32 prio = 0x10;
     u8 *ch;
 
@@ -580,13 +579,11 @@ void Sound_SetMasterVolume(s32 arg0) {
 #pragma dont_inline reset
 
 void SoundVoice_UpdateFrame(void) {
-    s32 SoundChannel_HandleVoice(s32, s32);
     void SoundChannel_ApplyOrders(void);
     void SoundEnvelope_UpdateAll(void);
     void SoundFx_ApplyChanges(void);
     void SoundEnvelope_StartAttack(s32);
     void Sound_UpdateStop(void);
-    void RemoteSpeaker_SetActive(s32, s32);
     void AXSetVoiceState(s32, s32);
     void AXSetVoiceRmtOn(s32, s32);
     s32 index;
@@ -1008,10 +1005,6 @@ u32 SoundChannel_IsAnyPlaying(void) {
     return flags;
 }
 
-extern void SoundLevels_Reset(void);
-extern s32 SoundEngine_GetMusic(s32);
-extern s32 KssStream_IsAnyActive(void);
-extern s32 KssStream_GetMostQueued(void);
 u32 SoundChannel_IsValid(s32 arg0) {
     s32 limit = 0x37;
     return arg0 < limit;
@@ -1029,7 +1022,6 @@ void SoundChannel_ApplyOrders(void) {
     void SoundChannel_ApplyStreamPiece(s32, s32, u32 *);
     void AXSetVoiceType(s32, s32);
     void AXSetVoiceAdpcmLoop(s32, void *);
-    s32 SoundBank_GetWaveAddress(s32, s32);
     void AXSetVoiceAddr(s32, Addr *);
     void AXSetVoiceEndAddr(s32, s32);
     void AXSetVoiceLoop(s32, s32);
@@ -1222,7 +1214,6 @@ void SoundChannel_ApplyOrders(void) {
 void AXSetVoiceAddr(s32, Addr *);
 void AXSetVoiceAdpcm(s32, void *);
 void AXSetVoiceAdpcmLoop(s32, void *);
-s32 SoundBank_GetWaveAddress(s32, s32);
 extern s32 gSoundZeroBuffer;
 /* Points the voice of a channel at a wave (bank in the high half); every address steps over the header of its ADPCM frame. */
 void SoundChannel_ApplyWave(s32 index, s32 code) {
@@ -1798,7 +1789,6 @@ void MIXSetAuxA(s32, s32);
 void MIXUpdateSettings(void);
 void MIXSetSPan(s32, s32);
 void MIXSetPan(s32, s32);
-void SoundEngine_PostOrder(s32, s32, s32, s32);
 /* Used before the console shuts down or goes back to the menu. */
 void Sound_StopAll(void) {
     extern s32 gSoundStopFlags;
@@ -1891,9 +1881,7 @@ extern u8 gRemoteSpeakerAlarm[0x30] ;
 
 #pragma use_lmw_stmw on
 
-extern void Sound_SetMasterVolume(s32);
 
-void RemoteSpeaker_SetActive(s32 arg0, s32 arg1);
 
 #pragma use_lmw_stmw reset
 
@@ -2034,7 +2022,6 @@ void SoundFx_ApplyChanges(void) {
     }
 }
 #pragma pop
-s32 Sound_GetChannelOwner(void *);
 void MIXSetFader(s32, s32);
 static inline s32 mixed8002DE1C(SndVoice *voice) {
     if (voice == NULL) {
@@ -2079,7 +2066,6 @@ void SoundChannel_SetVolume(s32 index, s32 value) {
     MIXUpdateSettings();
 }
 
-void SoundChannel_SetVolume(s32, s32);
 #pragma dont_inline on
 void SoundChannel_SetPan(s32 index, s32 value) {
     s32 level;
@@ -2114,7 +2100,6 @@ void SoundChannel_SetSurroundPan(s32 index, s32 value) {
 #pragma use_lmw_stmw reset
 
 #pragma inline_depth(smart)
-s32 Sound_GetChannelOwner(void *arg0);
 
 #pragma dont_inline on
 
@@ -2126,7 +2111,6 @@ s32 Sound_GetChannelOwner(void *arg0);
 
 #pragma pop
 
-extern void SoundEnvelope_SetHold(s32, s32);
 
 #pragma push
 #pragma optimization_level 1
@@ -2135,7 +2119,6 @@ extern void SoundEnvelope_SetHold(s32, s32);
 
 #pragma pop
 
-extern void SoundFx_RequestChange(u16, u8, u8, u8, u8);
 
 #pragma dont_inline on
 
@@ -2156,7 +2139,6 @@ extern char gSoundDirAlt[];
 extern char *strcpy(char *, const char *);
 extern u32 strlen(const char *);
 
-s32 SoundLoad_IsBusy(void);
 
 extern char gSoundDir[];
 extern char gSoundDirAlt[];
@@ -2248,7 +2230,6 @@ static inline void VoiceWorkPath(VoiceWork *w, char *buf, char *name, s32 alt) {
 
 #pragma pop
 
-s32 SoundBank_GetWaveAddress(s32 arg0, s32 arg1);
 
 #pragma optimize_for_size on
 
@@ -2354,7 +2335,6 @@ static inline void PhraseSplitR(s32 id, s32 *local, s32 *cat) {
 
 extern s32 gSoundPaused;
 M2C_UNK SoundChannel_SetPitch(s32, u32);
-s32 *DiscQueue_Get(void);
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -2367,14 +2347,9 @@ void DCFlushRange(void *, u32);
 
 #pragma pop
 
-void SoundChannel_Start(s32);
 M2C_UNK SoundEnvelope_SetHoldRelease(s32, M2C_UNK, M2C_UNK);
-void SoundChannel_SetStreamPiece(s32, s32, u8 *, s32);
-void SoundChannel_SetType(s32, s32);
-void SoundChannel_SetAdpcmLoop(s32, s32);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 
-s32 KssStream_GetMostQueued(void);
 
 s32 Ring_GetDistance(s32 *, s32 *, s32);
 
@@ -2420,7 +2395,6 @@ typedef struct KssStream {
    stores the sector into the bank's index table and hands the data on. Inlined into KssStream_StartPhrase. */
 typedef struct KssIndexEntry { s32 a; s32 b; } KssIndexEntry;
 static inline s32 KssStream_IndexReadBusy(KssStream *s) {
-    s32 *DiscQueue_Get(void);
     s32 DiscQueue_GetRequestState(s32 *, s32);
     void DiscQueue_CancelHandle(s32 *, void *);
     void KssStream_LoadIndexHeader(KssStream *, KssIndexEntry *);

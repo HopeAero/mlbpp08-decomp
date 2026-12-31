@@ -2,6 +2,8 @@
 #include "common.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/life/life_contact_panel.h"
+#include "game/life/life_form_panel.h"
 typedef struct Link483D20 { s32 unk0; s32 unk4; } Link483D20;
 #pragma cplusplus on
 class VObj483D20 {
@@ -28,8 +30,6 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 
 #pragma use_lmw_stmw on
 
-extern void *LifeContactBook_FindPerson(void *, s32);
-extern void LifeContactBook_Remove(void *, void *);
 
 #pragma cplusplus on
 struct Obj482E8C {
@@ -59,7 +59,6 @@ typedef struct Ev487 {
     u8 d;
     u8 e;
 } Ev487;
-extern void *LifeContactBook_Get(void);
 typedef struct Node4827C4 { s32 a, b; s16 c; s16 pad; u32 hi:17; u32 lo:15; s16 d; u8 e, f; } Node4827C4;
 typedef struct Pool4827C4 {
     void *vt0; void *vt4; s32 cnt; s32 one; s32 z10; void *vt14; Node4827C4 *head18; Node4827C4 *tail1c;
@@ -88,7 +87,6 @@ class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10
 extern void **PanelPictureList_At(void *, u32);
 
 #pragma cplusplus on
-extern "C" void LifeFormGroupList_GetCount(void);
 #pragma ppc_iro_level 1
 #define NB(p) (((u32 (*)(void *))LifeFormGroupList_GetCount)(p))
 #define OBJ(off, i) (*PanelPictureList_At((u8 *)self + off, i))
@@ -759,8 +757,6 @@ extern "C" void *LifeContactStore_DestroyBlock(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-void *LifeContactPanel_Create(void *);
-void LifeContactPanel_SetFullRows(void *, void *);
 #pragma cplusplus on
 class Obj483E98 {
 public:
@@ -780,7 +776,6 @@ extern "C" Obj483E98 *LifeContactPanel_New(void *arg0, void *arg1, void *arg2) {
 }
 
 /* Gives the panel with the tabs of contacts its starting values. */
-void *LifeContactPanel_Create(void *arg0);
 
 #pragma cplusplus reset
 
@@ -827,7 +822,6 @@ void *lbl_1_data_13B784[3] = { 0, 0, (void *)LifeContactStore_DestroyBlock };
 #pragma cplusplus reset
 
 /* Chooses if the cursor goes over each of the four rows or the list moves whole. */
-void LifeContactPanel_SetFullRows(void *arg0, void *arg1);
 
 #pragma cplusplus on
 

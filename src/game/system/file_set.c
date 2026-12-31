@@ -4,6 +4,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/match_load.h"
+#include "game/life/life_place_picture.h"
+#include "game/season/season_scenes.h"
 typedef struct { void *a; void *b; } Unk5E30Entry;
 
 typedef struct {
@@ -303,9 +305,7 @@ const s32 successFilesD6B18[10] = {0x29, 0x84C, 0x689, 0x29F, 0x7BF, 0xECF, 0xAD
 const s32 careerFilesD6B18[10] = {0x29, 0x84C, 0x689, 0x29F, 0x7BF, 0xED7, 0x1039, 0x10B0, 0x1120, 0};
 const s32 arrangeFilesD6B18[8] = {0x945, 0x689, 0x29F, 0x7BF, 0xADF, 0xFA4, 0, 0};
 typedef struct { u8 b[0x14]; } L_D6B18;
-void SeasonSceneFiles_AddSharedFiles(void *);
 void FileMap_Insert(int *arg0, void *arg1, int *arg2, int *arg3);
-void FileList_AddLifeFiles(void *);
 #define INS(t, p) FileMap_Insert(&t, &list, (int *)(p), (int *)(p))
 void fn_1_D6F14(int* arg0, int arg1);
 void FileMap_SetPlace(s32 *arg0, s32 *arg1);

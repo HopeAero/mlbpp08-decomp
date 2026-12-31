@@ -10,6 +10,21 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pause_menu.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/strength_chart.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/password.h"
+#include "game/save/password_players_menu.h"
+#include "game/save/save_jobs.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/stretch_frame.h"
 void *memset(void *, int, u32);
 extern u8 Player_GetPositionGroups(void *);
 
@@ -28,20 +43,13 @@ extern void Player_Copy(void *, void *);
 extern void *SavedPlayersStore_GetPlayer(void *, s32, s32);
 typedef struct { u8 pad0[0x10]; s8 guard; u8 pad1[3]; u8 reg[0xc]; u8 obj[0xe4]; } S2D2208;
 extern S2D2208 lbl_1_bss_F868;
-extern s32 YesNoWindow_IsWaiting(void *);
-extern s32 YesNoWindow_ReadAnswer(void *);
-extern void *Screen_GetTransitions(void *);
 extern void SlideGroup_Update(void *);
-extern s32 SlideGroup_IsOver(void *);
-extern void SlideGroup_Clear(void *);
-extern void PlayerSheet_SetVisible(void *, s32);
 extern void PlayerSheet_SetAllowPageSwitch(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 void PlayerSheet_SetFilled(void *, s32);
 void PlayerSheet_ShowPlayer(void *, s32);
 extern void fn_1_E4D1C(void *);
-extern void *PasswordPlayersMenu_Create(void *);
 
 extern void *lbl_1_bss_F96C;
 #pragma cplusplus on
@@ -83,13 +91,9 @@ public:
 typedef struct { u32 a; u32 b; } Pair2D;
 void PasswordPlayerEntry_Copy(Pair2D *, Pair2D *);
 extern void *__construct_array(void *, void *, void *, s32, s32);
-extern void Player_Create(void *);
 
 extern void MenuScreen_Build(void *);
-extern void Player_Destroy(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 extern void MenuScreen_Init(void *);
 void *DataMenu_GetText(s32 arg0);
 
@@ -118,8 +122,6 @@ extern void Screen_Update(void *);
 extern u8 *gMatch;
 
 #pragma cplusplus on
-extern "C" void SlideGroup_Start(void *mgr, void *node, s32 a, s32 b, s32 c, s32 d);
-extern "C" void SlideGroup_Add(void *mgr, void *node);
 struct V2C54CC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 struct N2C54CC : V2C54CC { u8 pad[0xdc]; };
 struct S2C54CC { u8 pad[0x4860]; N2C54CC n[8]; };
@@ -160,8 +162,6 @@ extern void fn_1_16070(void *, s32);
 
 #pragma dont_inline reset
 
-extern s32 fn_1_DA32C(void *);
-extern void Scene_ShowBackground(void *);
 
 #pragma function_align 4
 
@@ -173,11 +173,7 @@ extern void YesNoWindow_Open(void *, s32, s32);
 
 #pragma dont_inline on
 
-extern "C" void SlideGroup_Add(void *mgr, void *node);
-extern "C" void SlideGroup_Start(void *mgr, void *node, s32 a, s32 b, s32 c, s32 d);
 
-extern "C" void SlideGroup_Add(void *, void *);
-extern "C" void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -232,8 +228,6 @@ extern void SavedPlayersStore_Create(void *);
 extern void ListCursor_Create(void *);
 extern void ListCursor_SetOrientation(void *, s32);
 extern void fn_1_8216C(void *, s32);
-extern void ListCursor_SetVerticalMode(void *, s32);
-extern void ListCursor_SetHorizontalMode(void *, s32);
 extern void ListCursor_SetColumns(void *, s32);
 typedef struct { s32 a, b; } Pair2CD444;
 typedef struct {
@@ -360,7 +354,6 @@ void *PasswordPlayersMenu_Create(void *arg0) {
 class D2CD834 { public: virtual ~D2CD834(); };
 extern "C" {
 extern void *lbl_1_data_73870[];
-void Player_Destroy(void *);
 void SavedPlayersStore_Destroy(void *, s32);
 void ListCursor_Destroy(void *);
 void MenuScreen_Destroy(void *, s32);
@@ -434,7 +427,6 @@ void PasswordPlayersMenu_LoadFiles(void *arg0) {
 #pragma cplusplus on
 extern "C" s32 Input_GetControllerType(s32);
 extern "C" void *ButtonCodeTask_New(void *, s32);
-extern "C" void ButtonCodeTask_SetCode(void *, s32, u8 *);
 extern "C" void PasswordPlayersMenu_Build(void *);
 extern "C" void SavedPlayersStore_Init(s32 *arg0, void *arg1, s32 arg2);
 #pragma dont_inline on
@@ -463,7 +455,6 @@ extern "C" void PasswordPlayersMenu_BuildStep(void *arg0) {
 void fn_1_2CDDDC(void) {
 }
 
-extern void *PasswordPlayersMenu_Create(void *);
 void fn_1_2CDDE0(void) {
 }
 #pragma cplusplus on
@@ -592,31 +583,24 @@ typedef struct { u8 pad[0x2938]; void *items[32]; } W2CE080;
 extern "C" {
 s32 Input_GetControllerType(s32);
 void *Screen_GetLayer(void *, s32);
-void *PasswordGrid_New(void *);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 s16 *FileData_GetAddress(s32, s32);
 void *PlayerPlate_New(void *, s32);
-void *Screen_CreateButtonIcon(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, f32, s32, s32, s32);
 void *fn_1_10D1C(void *);
-void ScrollBar_SetPos(void *, f32, f32);
 void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetLines(void *, s32);
 void HelpBox_SetText(void *, void *);
 void *DataMenu_GetText(s32);
-void *PlayerSheet_CreateIn(void *, void *);
 void PlayerSheet_ShowPlayer(void *, s32);
 void PlayerSheet_SetFilled(void *, s32);
 void PlayerSheet_SetInputLocked(void *, int);
 void PlayerSheet_SetAllowPageSwitch(void *, s32);
 void *PlayerSheet_GetNode(void *);
-void PlayerSheet_SetVisible(void *, s32);
 void fn_1_DB74(void *, s32);
 s32 Input_GetButtonPicture(s32, s32);
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-void fn_1_4C488(void *, s32);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 void CursorFrame_SetKind(void *, s32);
 void Screen_AddHelpItem(void *, s32);
@@ -832,10 +816,6 @@ s32 ListCursor_GetCount(void *);
 u16 ListCursor_GetIndex(void *);
 s32 ListCursor_GetColumn(void *);
 void ListCursor_SetIndex(void *, s32);
-void ScrollBar_SetCount(void *, s32);
-void ScrollBar_SetPageRows(void *, s32);
-void ScrollBar_SetPosition(void *, s32, s32);
-f32 Math_GetAbsoluteFloat(f32);
 void PasswordPlayersMenu_RefreshPlates(u8 *);
 void PasswordPlayersMenu_ShowSelected(u8 *, s32);
 void PasswordPlayersMenu_ClearList(u8 *);
@@ -1293,7 +1273,6 @@ extern "C" void PasswordPlayersMenu_SlideAbilityHelpIn(u8 *arg0) {
 
 #pragma cplusplus reset
 
-extern void PasswordGrid_Clear(u8 *);
 extern void Popup_Get(void *);
 extern s32 fn_1_B8908(void);
 /* Enables or disables the interactive ability inspection cursor on a player detail sheet. */
@@ -1900,7 +1879,6 @@ void PasswordPlayersMenu_SortByPosition(struct S2D1618 *self) {
     void Memory_SwapBytes(u8 *arg0, u8 *arg1);
     s32 Player_GetUniformNumber();
     s32 fn_1_32BF90();
-    s32 Player_GetRoleAptitude();
     s32 Player_GetMainPosition();
 
     u8 flags[200];
@@ -2065,23 +2043,12 @@ extern void MenuScreen_CompilePictures(void);
 extern void MenuScreen_HideSheet(void);
 extern void MenuScreen_OpenSheet(void);
 extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -2097,12 +2064,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_73870[70] = {
     0, 0, (void *)PasswordPlayersMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)fn_1_2CDC7C, (void *)PasswordPlayersMenu_Init, (void *)Screen_AreFilesReady,

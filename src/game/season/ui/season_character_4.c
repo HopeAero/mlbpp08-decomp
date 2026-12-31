@@ -6,6 +6,24 @@
 #include "engine/2d/picture.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "engine/gfx/random.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/league/league_team_menus.h"
+#include "game/life/life_team_role.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_ranking.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/roster_plan.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/row_widgets.h"
+#include "game/season/ui/season_animated_picture.h"
+#include "game/season/ui/season_echo_effect.h"
+#include "game/season/ui/season_float_effect.h"
+#include "game/season/ui/season_spin_effect.h"
+#include "game/season/ui/stats_row_list.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -75,11 +93,9 @@ extern void * const gSeasonCharacterFiles[];
 extern s32 lbl_1_data_1461DC[3];
 extern s32 lbl_1_data_1461E8[3];
 extern void Pane_Draw(void *);
-extern s32 Random_GetRange(s32, s32);
 #pragma pack(push, 2)
 #pragma pack(pop)
 extern void *Player_GetTeam(s32);
-extern void *Season_GetMode(void);
 extern s32 Roster_CountPlayers(void *);
 extern void *Roster_GetSlot(void *, s32);
 extern u8 Roster_GetSlotPitcherRole(void *);
@@ -125,7 +141,6 @@ extern void *ButtonIconHolder_Access(void *);
 typedef struct { u16 a; u16 kind : 4; u16 rest : 12; } fn_1_53E7F4_ent;
 extern void ButtonIconHolder_Init(int *, int);
 extern void ButtonIconHolder_Set(void *, void *);
-extern void *Screen_CreateButtonIcon(void *, s32);
 extern u16 *TeamRoles_FindDhEntry(void *, void *);
 extern s32 TeamRoles_IsEntryValid(void *, void *);
 extern u8 PlayerTable_GetMainPosition(u16);
@@ -133,7 +148,6 @@ extern void TeamRoles_FillEntry();
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_AddPos(void *, void *);
 extern void Pane_SetX(void *, f32);
-void ListCursor_Create(void *);
 
 extern s32 gSeasonCharacterPlaces[5];
 extern s32 CharacterEffects_Play(void *, s32);
@@ -145,9 +159,6 @@ extern s32 lbl_1_data_145B08[2];
 extern f32 TimedValue_GetCurrentValue(void);
 extern void Pane_SetScaleXY(f32, f32);
 extern void *lbl_1_data_145BFC[];
-extern void PlayerRanking_Create(void *);
-extern void PlayerSearch_ExcludeLifePlayer(void *);
-extern void PlayerRanking_Destroy(void *, s32);
 s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
 typedef struct { void *vt; s32 a; u8 sub[0x1ADC]; s32 f1AE4, f1AE8, f1AEC; } Obj53CFB4;
 void __construct_array(void *, void *, void *, s32, s32);
@@ -167,18 +178,6 @@ void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus reset
 
 extern void *Picture_AddFromFile();
-extern void ListCursor_InitLine(void *, s32, s32, s32);
-extern void ListCursor_SetIndex(void *, s32);
-
-#pragma cplusplus on
-extern "C" s32 ListCursor_GetIndex(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" s32 ListCursor_GetIndex(void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -298,8 +297,6 @@ extern void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
-extern void Screen_AttachNodeAt(void);
-extern void SeasonAnimatedBanner_New(void);
 extern void *SeasonPulseEffect_New(void *arg0);
 extern void SeasonPulseEffect_StepIdle(void);
 extern void SeasonPulseEffect_StepGrow(void *arg0);
@@ -310,13 +307,6 @@ extern void *TeamRoles_Destroy(void *arg0, s32 arg1);
 extern void *SeasonButton_Destroy(void *arg0, s32 arg1);
 extern void *CharacterEffects_Destroy(void *arg0, s32 arg1);
 extern void CharacterEffects_Build(void *arg0);
-extern void SeasonEchoEffect_New(void);
-extern void SeasonFloatEffect_New(void);
-extern void fn_1_57AD3C(void);
-extern void SeasonSpinEffect_New(void);
-extern void SeasonStretchEffect_New(void);
-extern void SeasonOtherSpinEffect_New(void);
-extern void SeasonSlideEffect_New(void);
 extern void Pane_TryCast(void);
 extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);
@@ -353,7 +343,6 @@ extern void Pane_EndClip(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-int ListCursor_Destroy(void *, s32);
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_strength_reduction reset
@@ -452,12 +441,10 @@ void SeasonPulseEffect_Build(void *arg0) {
     SeasonAnimatedPicture_BuildDefault(arg0);
 }
 
-extern void SeasonAnimatedPicture_UpdateIdle(void *);
 void SeasonPulseEffect_UpdateIdle(void *arg0) {
     SeasonAnimatedPicture_UpdateIdle(arg0);
 }
 
-extern void SeasonAnimatedPicture_Update(void *);
 #pragma cplusplus on
 struct Ptmf53CB14 {
     u8 pad[0xFC];
@@ -633,7 +620,6 @@ extern "C" void TeamRoles_Close(void) {
 }
 
 #pragma cplusplus on
-extern "C" void *RosterPlan_GetShared(void);
 extern "C" void RosterPlan_AssignRoles(void *, s32, s32);
 extern "C" s32 fn_1_591BB0(void *, s32);
 extern "C" void PlayerTable_ResetTeamRoles(u16);
@@ -711,12 +697,9 @@ extern void TeamRoles_FixLineup(void *, s32);
 extern void TeamRoles_Close(void);
 #pragma cplusplus on
 extern "C" {
-void PlayerScoreList_Create(void *);
-void PlayerScoreList_Add(void *, void *);
 void PlayerScoreList_Destroy(void *, s32);
 void *PlayerScoreEntry_Init(void *, u16, s32);
 void PlayerRanking_SetPlayers(void *, void *);
-void PlayerList_SortByKey(void *, s32, s32);
 s32 PlayerRanking_GetPlayer(void *, s32);
 void TeamRoles_SetStarterRole(s32, s32);
 s32 PlayerSearch_GetResultId(void *, s32);
@@ -787,19 +770,14 @@ int PlayerScoreList_GetCount(int* arg0) { return PlayerScoreList_CountEntries(ar
 #pragma pop
 
 #pragma cplusplus on
-extern "C" void PlayerScoreList_Create(void *);
-extern "C" void PlayerScoreList_Add(void *, void *);
 extern "C" void PlayerScoreList_Destroy(void *, s32);
 extern "C" u32 fn_1_107A00(void *, s32, s32);
 extern "C" void *PlayerScoreEntry_Init(void *, u16, s32);
 extern "C" void PlayerRanking_SetPlayers(void *, void *);
-extern "C" void PlayerList_SortByKey(void *, s32, s32);
 extern "C" void fn_1_58015C(void *);
 extern "C" s32 PlayerRanking_GetPlayer(void *, s32);
-extern "C" s32 PlayerRanking_GetRankedCount(void *);
 extern "C" void Rotation_SetPitcher(void *, u16, s32);
 extern "C" void TeamRoles_SetStarterRole(s32, s32);
-extern "C" void Rotation_SetCount(void *, s32);
 static inline void *makeEntry53D4F0(void *entry, u32 id) {
     return PlayerScoreEntry_Init(entry, id, 0);
 }
@@ -911,7 +889,6 @@ u16 PlayerScoreEntry_GetPlayerId(void *p) {
     return *(u16 *)((u8 *)p + 8);
 }
 #pragma cplusplus on
-extern "C" s32 Player_HasAbility(void *, s32, s32);
 extern "C" int Ability_IsLetterInRange(int, int, int, int);
 extern "C" u8 PlayerTable_GetStamina(u16);
 extern "C" void PlayerTable_SetPitcherRole(s32, s32);
@@ -1062,7 +1039,6 @@ void *lbl_1_data_145B4C[3] = { 0, (void *)0xffffffff, (void *)SeasonPulseEffect_
 void *lbl_1_data_145B58[3] = { 0, (void *)0xffffffff, (void *)SeasonPulseEffect_StepGrow };
 
 extern "C" void SeasonAnimatedPicture_Draw(void);
-extern "C" void SeasonAnimatedPicture_IsPlaying(void);
 extern "C" void SeasonAnimatedPicture_Build(void);
 void *lbl_1_data_145B64[23] = {
     0, 0, (void *)SeasonPulseEffect_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)SeasonAnimatedPicture_Draw, (void *)Pane_Update,
@@ -1184,7 +1160,6 @@ void TeamRoles_AddFielderRolesByAbility(void *p) {
 }
 
 extern void PlayerTable_SetPitcherRole(s32, s32);
-extern s32 Player_HasAbility(void *, s32, s32);
 extern void *PlayerFilter_Get(void);
 extern void PlayerSearch_FillFromTeam(void *, s32, s32, s32, s32, s32);
 extern void PlayerSearch_FillFromLeagueModeTeam(void *, s32, s32, s32);
@@ -1513,11 +1488,6 @@ public:
 extern "C" {
 extern s32 ListCursor_MoveLeft(void *);
 extern s32 ListCursor_MoveRight(void *);
-extern void ListCursor_SetCount(void *, s32);
-extern void ListCursor_SetColumns(void *, s32);
-extern void ListCursor_SetVisibleColumns(void *, s32);
-extern void ListCursor_InitLine(void *, s32, s32, s32);
-extern void ListCursor_SetHorizontalMode(void *, s32);
 
 void PageArrows_InitCount(Unk53EDObj *arg0, s32 arg1) {
     ListCursor_InitLine(arg0->unkE4, arg1, 1, 0);
@@ -1561,7 +1531,6 @@ extern void *lbl_1_data_145CF0[];
 extern void *Node_AddChild(void);
 typedef struct Unk53F518Ent { void *(*fn)(void *); s32 unk4; } Unk53F518Ent;
 extern Unk53F518Ent gCharacterEffects[9];
-extern void ButtonIcon_SetPressed(void *, s32);
 #pragma cplusplus on
 class Cls53F5A0 {
 public:
@@ -1574,10 +1543,6 @@ public:
     u8 unkF8;
 };
 #pragma cplusplus reset
-extern void SeasonAnimatedPicture_Stop(void *);
-extern s32 ListCursor_GetCount(void *);
-extern s32 ListCursor_GetIndex(void *);
-extern s32 ListCursor_GetPreviousIndex(void *);
 
 #pragma cplusplus on
 struct V53EF60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -1990,7 +1955,6 @@ extern "C" void SeasonCharacter_WaitBlink(void *arg0) {
 
 #pragma cplusplus on
 extern void Pane_Draw(void *);
-extern s32 Random_GetRange(s32, s32);
 extern "C" void SeasonCharacter_EndBlink(void *arg0) {
     s32 *p = (s32 *)arg0;
     if (--p[0x114 / 4] <= 0) {

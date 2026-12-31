@@ -5,6 +5,14 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/life/life_player.h"
+#include "game/life/life_position_panel.h"
+#include "game/life/life_stats_cells.h"
+#include "game/life/life_stats_panel.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/ui/row_widgets.h"
+#include "game/ui/label_and_slides.h"
 
 #pragma cplusplus on
 extern "C" inline void *LifeStatsGrid_InitSetup(void *);
@@ -31,8 +39,6 @@ struct Obj4D7978 {
 extern void *lbl_1_data_140870[];
 extern void *lbl_1_data_14087C[];
 extern void *lbl_1_data_140888[];
-extern void *LifeStats_GetSeason(s32);
-extern s32 Stats_CalcRate(s32, s32);
 static inline s32 getStat4D63C0(s32 mode, s32 idx) {
     u32 a = *(u32 *)((u8 *)LifeStats_GetSeason(idx) + 0x60) >> 22;
     u32 b = (*(u32 *)((u8 *)LifeStats_GetSeason(idx) + 0x60) >> 12) & 0x3FF;
@@ -100,7 +106,6 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 #pragma cplusplus reset
 
 extern void *lbl_1_data_140894[];
-extern void *LifeStatsPanel_Create(void *);
 #pragma cplusplus on
 struct Unk4D7C68 {
     virtual void vf08();
@@ -122,7 +127,6 @@ struct Unk4D7C68 {
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
-void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
@@ -313,8 +317,6 @@ extern "C" inline void *LifeStatsGrid_InitSetup(void *arg0) {
 
 #pragma dont_inline reset
 
-extern void *LifeStatsCells_GetHeader(void *);
-extern void *LifeStatsCells_GetRow(void *, u8);
 
 #pragma cplusplus on
 
@@ -333,7 +335,6 @@ struct Layout4D0774 {
 };
 
 extern "C" u8 *LifeStatsCells_New(void *, Layout4D0774 *);
-extern "C" void *fn_1_4D7970(u8 *);
 
 #pragma cplusplus reset
 
@@ -735,14 +736,10 @@ static inline void *at_4D78E4(Texts4D78E4 *list, u32 index) {
 #pragma inline_max_size(2000)
 #pragma inline_max_total_size(10000)
 #pragma cplusplus on
-extern "C" void *Node_AddChild(void *);
-extern "C" void *RowWidget_New(void *);
 extern "C" void RowWidget_AddCells(void *, s32, void *, s32);
 extern "C" void RowWidget_Flush(void *, s32);
 extern "C" void RowWidget_ShowStrip(void *, s32, s32);
-extern "C" void *CellStrip_New(void *);
 extern "C" void CellStrip_AddCellsFrom(void *, void *, s32);
-extern "C" void CellStrip_Flush(void *);
 /* a cell: what it holds, its colour and its width */
 struct Point4D73E0 {
     Vec4D6674 v;
@@ -950,7 +947,6 @@ extern "C" void *LifeStatsPanel_New(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

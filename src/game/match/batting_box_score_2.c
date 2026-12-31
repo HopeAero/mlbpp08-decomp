@@ -8,10 +8,18 @@
 #include "game/match/match_setup.h"
 #include "game/match/pitch_plot_result.h"
 #include "game/match/pitch_result.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 
 extern void *NumberPaneList_DestroyLink(void*, int);
 void *BoxScoreTable_CreateNumber(s32 arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5);
-void NumberText_SetAverage(void *arg0, u16 arg1, s32 arg2);
 extern void *lbl_1_data_3F958[];
 void *NumberPaneList_DestroyEnd(void *, int);
 void NumberPaneList_InitLink(void *);
@@ -140,7 +148,6 @@ public:
 extern "C" {
 extern u32 lbl_1_data_3F780;
 extern u32 lbl_1_data_3F784;
-extern void Screen_AddPicture(void *, s32, u32, s32);
 extern s32 PlayerRowList_Create(s32);
 extern void Match_ListBattersByOrder(s32, void *, s32);
 extern u8 *BoxScore_GetClipPane(u8 *, s32);
@@ -160,14 +167,9 @@ extern void ScrollBar_SetPageRows(s32, s32);
 extern void ScrollBar_SetCount(s32, s32);
 extern void *BattingBoxScore_CreateStat(Obj1A283C *, void *, u8 *, s32, s32, f32, f32);
 extern void *BattingBoxScore_CreateTotal(Obj1A283C *, void *, u8 *, s32, f32, f32);
-extern void *Match_GetSide(s32);
 extern u16 *Match_GetPlayerSeasonBatting(void *, s32);
 extern void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
 extern u8 *Match_GetBattingStats(s32, u8);
-extern void *ModeMatch_Get(void);
-extern s32 Roster_SumSeasonAtBats(s32);
-extern s32 Roster_SumSeasonHits(s32);
-extern s32 Roster_SumSeasonHomeRuns(s32);
 }
 
 #pragma dont_inline on
@@ -176,7 +178,6 @@ extern s32 Roster_SumSeasonHomeRuns(s32);
 
 #pragma cplusplus on
 extern "C" s16 PlayerPlate_GetHeight(void);
-extern "C" void Math_SetRect(void *, f32, f32, f32, f32);
 /* the height of a line, of the table, and its three areas: set by the start-up code that the compiler writes (1A3DA4) */
 struct Area1A3DA4 {
     f32 left, top, right, bottom;
@@ -406,41 +407,17 @@ extern "C" void *BattingBoxScore_CreateAverage(s32, s32, f32, f32, f32);
 extern "C" void BoxScore_Accept(void);
 extern "C" void BoxScore_Build(void);
 extern "C" void BoxScore_Cancel(void);
-extern "C" void LineupMenu_GetSide(void);
 extern "C" void LineupMenu_GetTeam(void);
 extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
 extern "C" void NumberPaneList_DestroyItems(void);
 extern "C" void NumberPaneList_Clear(void);
 extern "C" void BattingBoxScore_Destroy(void);
@@ -471,13 +448,6 @@ extern "C" void BoxScoreTable_ScrollUp(void);
 extern "C" void BoxScoreTable_ScrollDown(void);
 extern "C" void BoxScoreTable_ScrollRight(void);
 extern "C" void BoxScoreTable_ScrollLeft(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
-extern "C" void fn_1_F68F0(void);
 u32 lbl_1_data_3F780 = 0x40000444;
 u32 lbl_1_data_3F784 = 0x40009c60;
 
@@ -724,7 +694,6 @@ s32 BattingBoxScore_CanScrollRight(u8* arg0) {
 
 s32 NumberPaneList_CountLinks(void *arg0);
 void *BoxScoreTable_CreateNumber(s32 arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5);
-void NumberText_SetAverage(void *arg0, u16 arg1, s32 arg2);
 s32 NumberPaneList_GetCount(void *arg0) {
     return NumberPaneList_CountLinks((char *)arg0 + 4);
 }

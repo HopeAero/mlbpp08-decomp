@@ -5,6 +5,10 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 
 #pragma cplusplus on
 class Obj5B94A4 {
@@ -15,7 +19,6 @@ public:
     virtual void vf38(); virtual void vf3C(s32); virtual void vf40(); virtual void vf44();
     virtual void vf48(s32, s32);
 };
-extern "C" s32 Season_GetShownTeam(s32, s32, s32);
 extern "C" s32 Team_GetLeague(s32);
 extern "C" s32 Season_GetArrangeRecord(s32);
 extern "C" s32 Arrange_IsTeamUnedited(s32);
@@ -132,9 +135,7 @@ static Size5B9710 lbl_1_bss_20440(10.0f, 4.0f);
 static Size5B9710 lbl_1_bss_20450(50.0f, 46.0f);
 static Size5B9710 lbl_1_bss_20460(40.0f, 40.0f);
 static Size5B9710 lbl_1_bss_20470(26.0f, 26.0f);
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void SeasonTeamCell_SetPanelVisible(void *, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void SeasonTeamCell_Build(void *arg0) {
@@ -261,7 +262,6 @@ extern "C" void SeasonTeamCell_ShowTeamWithNumber(Obj5B962C *arg0, s32 arg1, s32
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-extern void Screen_AttachNodeAt(void);
 extern void TeamCell_SetTeam(void);
 extern void TeamCell_ShowBackground(void);
 extern void Pane_Update(void);

@@ -1,6 +1,10 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/menu/ability_plate.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/firework_burst.h"
+#include "game/stadium/fireworks.h"
 
 #pragma cplusplus on
 struct VObj08 {
@@ -37,7 +41,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern s32 Task_Start(s32, s32, s32);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -62,15 +65,6 @@ static inline void fn_1_6FBB60_release(s32 *slot) {
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
-#pragma cplusplus on
-extern "C" s32 Fireworks_Open(s32 arg0, s32 arg1, s32 arg2);
-extern "C" void Fireworks_SetArea(void *arg0, f32 *arg1, f32 *arg2);
-extern "C" void Fireworks_SetSize(void *arg0, f32 arg1, f32 arg2);
-extern "C" void Fireworks_SetPace(void *arg0, s32 arg1, s32 arg2);
-extern "C" void Fireworks_SetOn(u8 *arg0, s32 arg1);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -120,8 +114,6 @@ typedef struct O6FBC80 O6FBC80;
 extern void UpdateTask_Create(s32);
 extern void *lbl_1_data_1659B8[];
 
-s32 fn_1_6FC8C0(u8 *arg0);
-s32 FireworkBurst_Open(s32 arg0, s32 arg1);
 static inline s32 fn_1_6FCECC_init(u8 *p) {
     s32 i;
     s32 j = 4;
@@ -204,7 +196,6 @@ done:
     return (s32)p;
 }
 #pragma cplusplus reset
-extern s32 FireworkBurst_Destroy(s32, s32);
 /* Frees the twenty-five bursts. */
 void Fireworks_Release(void *arg0) {
     void **p = (void **)arg0;
@@ -267,7 +258,6 @@ typedef struct V6FD148 { f32 x, y, z, w; } __attribute__((aligned(16))) V6FD148;
 typedef struct { u32 a, b, c, d; } __attribute__((aligned(16))) W6FD148;
 extern "C" {
     void Vec_Add(void *, void *, void *);
-    void Announcer_Get(void);
     void Announcer_PlayFireworks(void);
     void FireworkBurst_Update(void *);
     u32 Buttons_Get(void);
@@ -338,7 +328,6 @@ extern "C" void Fireworks_Update(void *arg0) {
 
 #pragma optimize_for_size on
 
-extern void Fireworks_Destroy(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 void *lbl_1_data_1659B8[8] = {

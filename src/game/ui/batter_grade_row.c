@@ -2,6 +2,8 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/2d/pane.h"
+#include "game/roster/player_card.h"
+#include "game/ui/batter_grade_row.h"
 typedef struct Vec4f {
     f32 x;
     f32 y;
@@ -13,7 +15,6 @@ s32 SurfBuilder_Build(s32 arg0, s32 arg1);
 void Picture_SetData(void* arg0, s32 arg1);
 
 extern void* lbl_1_data_16E8[];
-void* ModeMatch_Get(void);
 s8 Injury_GetLoweredBatterAbilities(void *);
 void NumberText_SetValue(void *, s32, s32, s32);
 #pragma push
@@ -341,7 +342,6 @@ void fn_1_F4C4(void) {
 __declspec(section ".ctors") static void (*const fn_1_F4C4_ctor)(void) = fn_1_F4C4;
 
 extern void Screen_AttachNodeAt(void);
-extern void BatterGradeRow_Destroy(void);
 extern void BatterGradeRow_Build(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);

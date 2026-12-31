@@ -7,6 +7,20 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/edit/form_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_player_sheet_menu.h"
+#include "game/life/life_talk_call.h"
+#include "game/menu/display_style_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/shop_item_rows.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/unlocked_extras.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -38,17 +52,12 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
     return *(u16 *)(node + 0xC + off * 2);
 }
-extern u8 Player_GetOrigin(void *);
-void *EditSession_Get(void);
 #pragma cplusplus on
 class VObj502128 {
 public:
     virtual ~VObj502128();
 };
 #pragma cplusplus reset
-extern void Screen_SetState(void *, s32);
-extern int MenuScreen_Init(void *);
-extern void fn_1_E4D1C(void *);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_Load(void *, s32, u32);
@@ -112,7 +121,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-extern void *Scene_GetManager(void);
 
 #pragma dont_inline on
 
@@ -255,7 +263,6 @@ static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; 
 
 #pragma optimize_for_size on
 
-extern void Scene_SetFiles(void *, void *, s32);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size off
 #pragma dont_inline on
@@ -474,7 +481,6 @@ void *EditLooksEditor_New(void *arg0) {
 }
 
 extern void *lbl_1_data_142C60[];
-extern void LooksEditor_Create(void*);
 /* Starts the appearance screen of the player editor. */
 void* EditLooksEditor_Create(void** arg0) {
     LooksEditor_Create(arg0);
@@ -499,14 +505,12 @@ void EditLooksEditor_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-extern void Scene_AreFilesLoaded(void*);
 /* Tells whether the files of the appearance screen of the player editor are loaded. */
 void EditLooksEditor_AreFilesReady(void) { Scene_AreFilesLoaded(Scene_GetManager()); }
 
 extern void Player_Copy(void *, void *);
 extern void LooksEditor_Build(void *);
 extern void LooksEditor_Update(void *);
-extern s32 fn_1_1310C(void *);
 /* Builds the appearance screen with the player being edited. */
 void EditLooksEditor_Build(void *arg0) {
     Player_Copy((u8 *)arg0 + 0x293C, (u8 *)EditSession_Get() + 0x24);
@@ -556,7 +560,6 @@ extern "C" void *EditFormMenu_New(void *arg0) {
 #pragma cplusplus reset
 
 extern void *lbl_1_data_142D40[];
-extern void FormMenu_Create(void*);
 /* Prepares the screen that chooses a form. */
 void* EditFormMenu_Create(void* arg0) {
     FormMenu_Create(arg0);
@@ -587,17 +590,6 @@ void EditFormMenu_AreFilesReady(void) {
 }
 typedef struct E4FBDD4 { void *p; u32 id; } E4FBDD4;
 extern void *ShopItem_Get(u32);
-extern void *ShopItem_GetNameIndex(void *);
-extern void *ShopItem_GetNamePicture(void *);
-extern void ShopItem_LoadTable(void);
-extern u8 fn_1_ECBC(void *);
-extern u8 fn_1_762D8(void *);
-extern void fn_1_86644(void *);
-extern void FormMenu_Build(void *);
-extern void List_AddPlayerId(void *, u16 *);
-extern s32 Save_IsUnlocked(s32);
-extern s32 ShopItem_FindByPitchingForm(s32);
-extern s32 ShopItem_FindByBattingForm(s32);
 extern u16 Player_GetPitchingForm(void *);
 extern u16 Player_GetBattingForm(void *);
 extern E4FBDD4 lbl_1_bss_7548[];
@@ -892,56 +884,18 @@ extern "C" void EditFormMenu_Update(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void FormMenu_HidePlayer(void);
-extern void FormMenu_ShowPlayer(void);
-extern void FormMenu_UpdateEnter(void);
 extern void LooksEditor_HidePreview(void);
 extern void LooksEditor_ShowPreview(void);
 extern void LooksEditor_WaitFiles(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14314(void);
-extern void fn_1_14318(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_87F20(void);
-extern void fn_1_87F24(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_34860[8] = { 31, 1607, 671, 1983, 1673, 3024, 0, 0 };
 const s32 lbl_1_rodata_34880[10] = { 31, 1607, 671, 1983, 1673, 3019, 4174, 3418, 0, 0 };
 void *lbl_1_data_142C60[56] = {

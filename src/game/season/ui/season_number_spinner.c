@@ -6,6 +6,14 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/life/life_amount_input.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/points_screen.h"
 #define L57B958_DEFINED
 typedef struct L57B958_Ptmf { int this_delta; int vtbl_offset; void (*func)(void *); } L57B958_Ptmf;
 typedef struct L57B958_Tbl { L57B958_Ptmf e[2]; } L57B958_Tbl;
@@ -155,7 +163,6 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma dont_inline reset
 
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -191,7 +198,6 @@ extern void NumberText_SetAlign(void *, s32);
 
 #pragma use_lmw_stmw reset
 
-extern void *Node_AddChild(void *);
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -343,7 +349,6 @@ void SeasonNumberSpinner_StartEditing(void *arg0) {
     SeasonNumberSpinner_SetStep(arg0, 1);
 }
 
-f64 Math_SinOfFrame(s32 arg0);
 extern void Node_SetColor(void *, void *);
 extern int ListCursor_GetIndex(void *);
 extern int Input_IsUpPressed(int);
@@ -461,7 +466,6 @@ void SeasonNumberSpinner_PlaceDigitCursor(void *self_) {
 #pragma auto_inline reset
 #pragma dont_inline reset
 
-extern s32 Math_IntPower(s32, s32);
 /* Changes the selected digit and wraps at the configured limits. */
 int SeasonNumberSpinner_StepSelectedDigit(void *p, int cur, int arg, int inc) {
     u8 *self = p;
@@ -534,7 +538,6 @@ extern "C" void SeasonNumberSpinner_FinishEditing(void *arg0, int arg1) {
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern "C" void GradeIcon_SetPicture(void *, s32);
 /* Puts a number in a box with arrows, kept between its lowest and highest. */
 void NumberSpinner_SetValue(void *arg0, int arg1) {
     u8 *p = (u8 *)arg0;
@@ -581,7 +584,6 @@ void SeasonNumberSpinner_SetDigitSpacing(u8 *arg0, s32 arg1) {
 }
 
 void ListCursor_InitLine(void *, s32, s32, s32);
-void ListCursor_SetHorizontalMode(void *, s32);
 void SeasonNumberSpinner_BuildNumberDisplay(void *, void *);
 
 /* Resets the selected digit and refreshes the cursor position. */
@@ -601,16 +603,11 @@ void SeasonNumberSpinner_InitDigitCursor(u8 *arg0) {
 #pragma fp_contract reset// x
 #pragma cplusplus on
 extern "C" {
-void *Node_AddChild(void *);
 void *Picture_AddFromFile(void *, s32, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void Math_CopyPoint(void *, void *);
 void SeasonNumberSpinner_SetValueRange(void *, int, int);
 void SeasonNumberSpinner_SetDigitSpacing(u8 *, s32);
-void *Screen_CreateButtonIcon(void *, s32);
-void *GradeIcon_CreateIn(void *);
-s32 Math_IntPower(s32, s32);
-void *NumberText_Create(void *, s32, s32);
 void Math_ClearVec4(void *);
 void Pane_SetPos(void *, void *);
 }
@@ -687,7 +684,6 @@ void fn_1_57C3AC(void) {
 }
 __declspec(section ".ctors") static void (*const fn_1_57C3AC_ctor)(void) = fn_1_57C3AC;
 
-extern void UpdateTask_End_4B1C(void);
 void *lbl_1_data_14B630[8] = {
     0, 0, (void *)SeasonNumberSpinner_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage,
     (void *)SeasonNumberSpinner_Update, (void *)UpdateTask_End_4B1C, (void *)SeasonNumberSpinner_InitDigitCursor

@@ -6,6 +6,11 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "engine/file/surf.h"
+#include "engine/gfx/random.h"
+#include "game/success/success_congrats.h"
+#include "game/system/mode_checks_and_memory.h"
 
 extern u8 *gMatch;
 
@@ -29,8 +34,6 @@ struct ObjC6084 {
 extern void PitchHint_Build(void *, void *);
 extern void Surf_SetQuad(void *, s32, u8, u8, s32, s32, s32, s32, s32, s32, s32);
 extern void Surf_SetQuadCount(void *, s32);
-extern void *FileData_LoadTexture(s32, s32);
-extern void *FileData_LoadPalette(s32, s32);
 extern void *Surf_Create(s32, void **, s32, void **, s32);
 void *PitchHint_Create(u8 *arg0, void *arg1);
 
@@ -282,15 +285,10 @@ struct Panel_C52F4 {
     }
 };
 extern "C" {
-s32 SuccessItem_HasPsychicGoggles(void);
 s32 Match_GetControlMode(void);
-s32 SuccessMatch_IsPitchingPractice(void);
 u32 Player_GetPitchType(Pitcher_C52F4 *, u32);
 u8 Player_GetPitchLevel(Pitcher_C52F4 *, u32);
 void *Text_GetLanguage(void);
-u8 *fn_1_295A28(s32);
-s32 Random_GetBelow(s32);
-void Surf_SetQuadUv(void *, s32, s32, s32, s32, s32);
 void Surf_SetQuadX(void *, s32, s16, s16);
 void Surf_SetQuadY(void *, s32, s16, s16);
 void PitchHint_DrawName(Panel_C52F4 *);

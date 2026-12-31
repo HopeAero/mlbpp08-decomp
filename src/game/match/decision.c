@@ -9,6 +9,9 @@
 #include "game/match/match_queries.h"
 #include "game/match/match_setup.h"
 #include "game/match/recorded_camera.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_learn.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -18,7 +21,6 @@ typedef struct LineupPlayer { u8 pad0[0x14]; u8 *info; u8 pad18[0x14]; } LineupP
 typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad759C[0x144]; u8 zoneCount[13]; u8 pad76ED[0xF5D]; u8 atBat[2]; } BatterSlots;
 #define batterSlots ((BatterSlots *)((u8 *)(*(void **)&gAtBat) + 0x30000))
 #define pitchView ((PitchView *)((u8 *)(*(void **)&gAtBat) + 0x30000))
-extern s32 fn_1_18A72C(void);
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -58,7 +60,6 @@ static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
 extern s32 Match_IsLifeMode(void);
-extern void *Season_GetCalendar(void);
 extern s32 Season_IsAllStarDay(void *);
 typedef struct R73F324 { u8 id; u8 pad[0xA56]; } R73F324;
 typedef struct T73F324 { R73F324 r[41]; } T73F324;
@@ -506,7 +507,6 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
 
 #pragma use_lmw_stmw reset
 
-extern s8 Player_HasWildTrait(void *);
 /* With three balls a careful pitcher may give up the strike zone. */
 static inline BOOL avoidsWalk(void) {
     return gameState->x1B == 3 && Player_HasWildTrait(gameState->x19FA0);

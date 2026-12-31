@@ -4,6 +4,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/season/ui/bonus_level_fade.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
@@ -63,7 +64,6 @@ typedef void (Obj6A041C::*Obj6A041CFn)();
 #pragma cplusplus on
 extern "C" void BonusLevelFade_AddNumber(Slot6A4250 *, Obj6A4250 *, s32);
 #pragma cplusplus reset
-extern void BonusLevelFade_Start(void *);
 #pragma cplusplus on
 class Obj6A0A98 {
 public:
@@ -171,7 +171,6 @@ static s32 t28_6A34A4[2] = { 0x40020764, 0x40020768 };
 
 #pragma opt_common_subs reset
 
-extern s32 BonusLevelFade_IsActive(void *);
 #pragma cplusplus on
 struct Panel6A43AC;
 extern "C" void BonusLevelFade_Update(Panel6A43AC *);

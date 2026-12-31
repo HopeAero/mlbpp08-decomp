@@ -1,6 +1,10 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "unk8003E330.h"
+#include "game/season/season_practice_men.h"
+#include "game/season/ui/season_practice_board.h"
+#include "game/season/ui/season_practice_panels.h"
+#include "game/season/ui/season_practice_player_card.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
@@ -39,7 +43,6 @@ public:
 };
 typedef void (Obj6A041C::*Obj6A041CFn)();
 #pragma cplusplus reset
-extern void *SeasonPracticingPanelHolder_Access(void *);
 #pragma cplusplus on
 class Obj6A0A98 {
 public:
@@ -160,10 +163,6 @@ extern "C" {
 
 #pragma dont_inline reset
 
-extern s32 *SeasonPracticeEntryList_GetEntry(void *);
-void SeasonPracticeEntryList_GetEnd(void *, void *);
-int SeasonPracticeEntryList_AreDifferent(void *, void *);
-
 #pragma cplusplus on
 struct Vec6A5D78 { f32 v[4]; } __attribute__((aligned(16)));
 extern "C" {
@@ -179,12 +178,6 @@ extern "C" {
 
 #pragma dont_inline on
 
-#pragma cplusplus on
-extern "C" s32 SeasonPracticeRoster_HasPicked(u8 *);
-
-#pragma cplusplus reset
-
-void SeasonPracticeMen_SetCount();
 int SeasonPracticeScene_GetMen(char *);
 #pragma cplusplus  on
 class V6A71B0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -587,7 +580,6 @@ f32 lbl_1_data_161538[12] = {
 f32 lbl_1_data_161568[12] = {
     -273.0f, 0.0f, 120.0f, 0.0f, -3.1415927f, 0.0f, -285.0f, 0.0f, -60.0f, 0.0f, 0.0f, 0.0f
 };
-extern "C" void fn_1_6B1C4C(void);
 SeasonPracticeView gSeasonPracticeViews[21] = {
     { &cameras_22DB0[0], &lights_22BA0[0], { &lbl_1_data_161220[0], &poses2[0], &lbl_1_data_161430[0] }, 0x40000F24 },
     { &cameras_22DB0[1], &lights_22BA0[1], { &lbl_1_data_161220[1], &poses2[1], &lbl_1_data_161430[1] }, 0x400023E4 },

@@ -1,10 +1,12 @@
 /* Functions from 0x8002250C to 0x8002BA38, found by decomp-toolkit. */
 #include "common.h"
-s32 fn_80026238(s32 *arg0);
-s32 fn_8002712C(void);
-void fn_80027128(void);
-void fn_80027188(void);
-void fn_8002718C(void);
+#include "engine/sound/kss_stream.h"
+#include "engine/sound/phrase_stream.h"
+#include "engine/sound/sound_director.h"
+#include "engine/sound/sound_engine.h"
+#include "engine/sound/sound_sequence.h"
+#include "engine/sound/sound_voice.h"
+#include "engine/sound/sound_work.h"
 extern void *lbl_801540F0[];
 extern s32 lbl_8031AC9C;
 M2C_UNK fn_800379E4(M2C_UNK, M2C_UNK);
@@ -36,22 +38,11 @@ typedef struct MemBlock {
     u8 pad14[0x2C];
 } MemBlock;
 void SoundHeap_InsertFree(MemBlock *);
-void Sound_InitLibrary(void);
-void SoundEngine_CreateStreams(void);
-void SoundLevels_Reset(void);
 void SoundLoad_Update(s32);
 void SoundEngine_RunOrders(void);
-void SoundEngine_RunChanges(void);
 void fn_80027F60(void);
 void SoundEngine_RunEvents(void);
-void Sound_UpdateTick(void);
-void KssStream_UpdateAll(void);
-void PhraseStream_UpdateAll(void);
-void SoundVoice_UpdateFrame(void);
-s32 PhraseStream_IsAnyPlaying(void);
 
-s32 SoundDirector_GetKssStream(s32 *);
-s32 PhraseStream_IsPhraseFadingOut(s32);
 M2C_UNK SoundEngine_QueueEvent(s32, s32, s32, s32);
 
 typedef struct Unk80240B68 {
@@ -81,13 +72,10 @@ extern s32 lbl_8031AC94;
 void *memset(void *, int, unsigned long);
 void SoundEngine_RunRequest(s32, Unk800283FCPacket *);
 void KssStream_StartFadeOut(s32, s32, s32, s32);
-s32 SoundEngine_GetSoundType(s32);
 void SoundEngine_FadeOutSound(u16, s16, s32);
 void SoundEngine_RampChannelParam(s32, s32, s32, s32);
-void PhraseStream_StartFadeOut(s32, s16, s32);
 
 extern s32 lbl_8031ACA8;
-s32 PhraseStream_FindCurrentPhrase(void);
 
 typedef struct Unk802418A8 {
     s32 unk0;
@@ -424,7 +412,6 @@ static inline void setUv8002370C(f32 *v, f32 s, f32 t) {
 extern const f32 lbl_8031BC74;
 
 #pragma cplusplus reset
-void PhraseStream_StartFadeOutAll(s32, s32);
 
 /* A textured quad: one vertex per corner. */
 typedef struct Quad80023C10 {
@@ -503,61 +490,40 @@ static inline s32 allowed80024618(void) {
 #pragma pop
 
 static inline s32 getFrameCounter(void) { return lbl_8031ACA0; }
-s32 SoundEngine_GetPlayState(s32);
-void SoundEngine_PostOrder(s32, s32, s32, s32);
 #pragma push
 #pragma use_lmw_stmw on
 
 #pragma pop
 
-void SoundEngine_CreateStreams(void);
 
-void SoundLevels_Reset(void);
 
 #pragma use_lmw_stmw on
 #pragma inline_depth(0)
-void SoundDirector_FilterRequest(s32 a, s32 b, s32 *p);
 
 #pragma inline_depth(1024)
 #pragma use_lmw_stmw reset
 
-void SoundDirector_AfterRequest(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 
-void SoundDirector_FilterOrder(s32 arg0, u32 *arg1);
 
-s32 fn_80026238(s32 *arg0);
 
-s32 SoundDirector_GetKssStream(s32 *arg0);
 
-int fn_80026714(void);
 
-s32 SoundDirector_GetPhraseStream(s32 *arg0);
 
 extern s32 gSoundPhraseLevel;
 
-s32 Sound_GetChannelOwner(void *);
 
 #pragma inline_depth(0)
 
 #pragma inline_depth reset
-void fn_80027124(void);
 
-void fn_80027128(void);
 
-s32 fn_8002712C(void);
 
-s32 fn_80027134(void);
 
-void fn_80027174(void);
 
-void fn_80027178(void);
 
-void fn_80027188(void);
 
-void fn_8002718C(void);
 
 void SoundEngine_Setup(void) {
-    void SoundEngine_Init(void);
     extern s32 lbl_8031ACCC;
     SoundEngine_Init();
     lbl_8031ACCC = 0x5A8AAB;
@@ -589,7 +555,6 @@ static inline void push80027A54(s32 id, s32 a, s32 b, s32 c) {
 }
 #pragma cplusplus on
 extern "C" {
-void fn_8002F15C(void);
 s32 OSCreateThread(void *, void *, void *, void *, u32, s32, u16);
 void OSInitThreadQueue(void *);
 s32 OSResumeThread(void *);
@@ -1099,13 +1064,11 @@ typedef struct Req8002873C {
     u32 flags;
 } Req8002873C;
 M2C_UNK memcpy(u8 *, s32, M2C_UNK);
-s32 SoundEngine_RunCommand(s32, u16, s32);
 #pragma cplusplus on
 struct SndRequest80028DAC;
 struct SndRecord80028DAC;
 extern "C" void SoundEngine_FillChannels(SndRequest80028DAC *, SndRecord80028DAC *, s32);
 #pragma cplusplus reset
-s32 SoundEngine_PickChannels(s32, s32, s32, u32, s32, s32);
 static inline s32 findChannel8002873C(void) {
     s32 i;
 
@@ -1136,11 +1099,7 @@ static inline s32 stream8002873C(Req8002873C *req, u32 flags) {
     return 0;
 }
 void KssStream_QueuePhrase(M2C_UNK, M2C_UNK);
-void PhraseStream_StartFadeOutPhrase(s32, s32);
-s32 fn_8003511C(u32);
-s32 PhraseStream_RequestPhrase(u32, void *);
 s32 Commentary_PickPhrase(void *);
-s32 SoundEngine_StartGroupSound(void *);
 struct Req8002873C;
 s32 SoundEngine_StartBankSound(struct Req8002873C *);
 s32 SoundEngine_ChangeSound(void *);
@@ -1304,9 +1263,6 @@ typedef struct SndRequest80028914 {
     u32 flags;
 } SndRequest80028914;
 extern u32 gSoundHeapBuffer[];
-s32 fn_80027134(void);
-s32 fn_8002712C(void);
-void fn_80027128(void);
 static inline s32 findChannel80028914(void) {
     s32 i;
 
@@ -1461,15 +1417,6 @@ s32 SoundEngine_StartGroupSound(void *arg0) {
 #pragma pop
 #pragma cplusplus on
 extern "C" {
-s32 SoundWork_GetBase(void);
-s32 SoundChannel_HandleVoice(s32, s32);
-u32 SoundChannel_IsValid(s32);
-void SoundChannel_SetAuxA(s32, s32);
-void SoundChannel_SetAuxB(s32, s32);
-void SoundChannel_SetAuxC(s32, s32);
-void SoundChannel_SetType(s32, s32);
-void SoundChannel_Mute(s32);
-void SoundChannel_SetItd(s32, s32, s32);
 extern u32 gSoundHeapBuffer[];
 /* A distance or a speed; copied as a number. */
 class SndReal80028DAC {
@@ -1719,7 +1666,6 @@ extern "C" s32 SoundEngine_ChangeSound(void *arg0) {
 }
 #pragma cplusplus reset
 #pragma pop
-void fn_80027124(void);
 /* One of the 55 channels: what matters here is what it plays and how important it is. */
 typedef struct SndChannel8002920C {
     u8 unk0[8];
@@ -1865,7 +1811,6 @@ s32 SoundEngine_PickChannels(s32 id, s32 first, s32 last, u32 flags, s32 priorit
 /* Written by the thread of the game and read by the thread of the sound. */
 extern volatile s32 lbl_8031ACC4;
 extern volatile s32 lbl_8031ACC8;
-void SoundDirector_FilterOrder(s32, u32 *);
 static inline s32 reserve800295CC(Unk8023FD68 *q, s32 at) {
     s32 n = lbl_8031ACC4++;
     q[at].unkC = 0x5A5A;
@@ -2159,14 +2104,7 @@ u16 SoundSeq_QueueGroupSound(void *arg0, s16 arg1, void *arg2, u32 arg3) {
     return *(u16 *)arg2;
 }
 #pragma optimize_for_size reset
-s32 KssStream_CalcTimeLeft(u32);
-s32 KssStream_GetMostQueued(void);
-s32 KssStream_GetQueuedCount(u32);
-s32 KssStream_IsAnyActive(void);
-s32 KssStream_IsActive(u32);
-void KssStream_ClearAllQueues(s32);
 void KssStream_ClearQueues(s32, s32);
-int fn_80026714(void);
 M2C_UNK KssStream_StartFadeOutAll(s32, M2C_UNK, M2C_UNK);
 #define speech80029E58 (*(SndSpeech *)lbl_80242878)
 static inline s32 mode80029E58(s32 id, s32 mode) {
@@ -2193,7 +2131,6 @@ typedef struct SndRequest80029C00 {
 extern u16 lbl_8020B980[];
 extern const u8 lbl_801548C4[128];
 extern s32 lbl_8031AC90;
-s32 Commentary_CanSay(s32, s32, s32, s32);
 #define speech80029C00 (*(SndSpeech *)lbl_80242868)
 /* A small change around the middle of a range, taken from the random number. */
 static inline u16 spread80029C00(u8 mode, s32 rnd) {
@@ -2382,7 +2319,6 @@ s32 SoundEngine_GetSoundType(s32 id) {
 
 #pragma optimize_for_size reset
 
-s32 PhraseStream_GetPhraseState(s32);
 /* 1 while the sound plays, -1 while it fades out, 0 when it does not play. */
 s32 SoundEngine_GetPlayState(s32 id) {
     s32 arg0 = id;
@@ -2420,7 +2356,6 @@ static inline s32 findActiveChannelId(void) {
 #pragma push
 #pragma inline_depth(4)
 s32 SoundEngine_GetMusic(s32 arg0) {
-    s32 PhraseStream_FindCurrentPhrase(void);
     s32 result;
 
     switch (arg0) {
@@ -2565,7 +2500,6 @@ void SoundEngine_FadeOutMusic(s32 arg0) {
 }
 
 void SoundEngine_StopMusic(void) {
-    M2C_UNK SoundChannel_SetVolume(u16, s32);
     Unk80236930 *p;
     s32 i;
 
@@ -2584,7 +2518,6 @@ void SoundEngine_StopMusic(void) {
 }
 
 void SoundEngine_StopGroupSounds(void) {
-    M2C_UNK SoundChannel_SetVolume(u16, s32);
     Unk80236930 *p;
     s32 i;
     s32 t;
@@ -2917,7 +2850,6 @@ void SoundCmd_FadeOutKssFast(s32 arg0) {
 }
 
 void SoundCmd_ClearKss(s32 arg0, s32 arg1) {
-    void KssStream_ClearAllQueues(s32);
     void KssStream_ClearQueues(s32, s32);
     s32 idx = arg0 & 0xF;
 
@@ -3048,7 +2980,6 @@ void fn_8002B16C(s32 arg0, s32 arg1) {
     }
 }
 
-s32 SoundWork_GetBase(void);
 
 static inline s32 WorkAlloc(s32 size) {
     extern u32 gSoundWorkUsed;
@@ -3092,7 +3023,6 @@ static inline s32 take8002B18C(s32 size) {
 #pragma push
 #pragma inline_depth(4)
 /* Takes the two work areas of the sound out of the big heap and begins to share out the first one. */
-void SoundWork_Init(void);
 
 #pragma pop
 #pragma pop

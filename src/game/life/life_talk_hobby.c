@@ -1,5 +1,18 @@
 /* Functions from 0x0045FD20 to 0x00477F28 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/gfx/random.h"
+#include "game/life/life_contact_panel.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_hobby.h"
+#include "game/life/life_items_menu.h"
+#include "game/life/life_people.h"
+#include "game/life/life_phone_menu.h"
+#include "game/life/life_player.h"
+#include "game/life/life_shop_menu.h"
+#include "game/life/life_start_days.h"
+#include "game/life/life_talk_hobby.h"
+#include "game/life/life_talk_match.h"
+#include "game/life/life_talk_stage.h"
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 const u16 lbl_1_rodata_2BB28[] = { 79, 0xFFFF };
 const u16 lbl_1_rodata_2BB2C[] = { 416, 450, 0xFFFF };
@@ -45,39 +58,20 @@ static inline void *Obj46CD30_vf14(void *p) {
 #pragma cplusplus reset
 #pragma pack(push, 1)
 #pragma pack(pop)
-extern void LifeTalk_QueueLine(s32, s32);
-extern void LifeTalk_GoOut(void);
-extern void LifeTalk_PlayGolfAlone(void);
-extern void LifeTalk_PlayDartsAlone(void);
-extern void LifeTalk_GoFishingAlone(void);
-extern void LifeTalk_DriveAlone(void);
-extern void LifeTalk_ListenMusicAlone(void);
-extern void LifeTalk_PlayGameAlone(void);
-extern void LifeTalk_ReadBookAlone(void);
-void LifeTalk_StartHobbyAlone(void);
-extern void LifeTalk_QueueNews(s32, s32);
-extern s32 Random_GetRange(s32, s32);
-extern s32 LifeHobby_WatchMovie(s32, s32);
 extern s32 LifeText_GetName(s32, s32);
-extern s32 Random_GetBelow(s32);
 
-extern void LifeTalk_QueueGirlTalk(int, int);
 
 extern s32 LifeChoiceList_GetChoice(s32);
 extern void LifeTalk_SeeMovieAlone(void);
 extern void LifeTalk_PlayChessAlone(void);
 extern s32 Life_GetSkillLevel(s32);
-extern s32 LifeHobby_PlayChess(s32);
-extern void LifeTalk_QueueStory(s32, s32);
 
 void *Season_GetCalendar(void);
-void LifeTalk_SetNumber(s32, u32);
 s32 Season_GetMonth(void);
 s32 Season_GetDayOfMonth(void);
 
 #pragma dont_inline on
 
-extern void *Life_GetPlayerRecord(void);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
@@ -143,40 +137,28 @@ void *Schedule_FindTeamGame();
 s32 Schedule_HasTeamGame(s32, void *);
 
 void *PlayerTable_GetById(u16);
-s32 Life_IsPitcher(void);
-s32 Life_IsPlayerInMajors(void);
 s32 Life_GetPlayerId(void);
 s32 Player_GetAbsence(u16);
 s32 Season_IsInPeriod(void *, s32, s32);
-s32 LifeText_FormatDollars(s32);
 void Life_AddMoney(s32);
 
-s32 LifeSeason_GetOakley(void);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-s32 Life_IsAtHome(void);
 
 u32 PackedPlayer_GetProYears(void *);
-void *LifeContactBook_Get(void);
 void *fn_1_483C3C(void *, u16);
 void LifeContact_AddPlayer(u16, u8);
-s32 Life_GetPlayerTeam(void);
 s32 Life_GetSpouse(void);
-void *LifeContactBook_FindPerson(void *, s32);
 s32 Life_IsDating(s32);
-int Life_HasItem(int, int, int);
-void LifeContact_AddTrust(void *, s32);
 void fn_1_4A3AA8(s32);
 s32 LifeContact_GetKind(void *);
-u32 LifeContact_GetPersonId(void *);
 u32 *LifePerson_GetBirthDate(u16);
 u32 fn_1_107A00(s32, s32, s32);
 u32 LifeContact_GetId(void *);
 s32 Player_GetTeam(u16);
-u32 LifeContact_GetTrust(void *);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 #pragma cplusplus on
@@ -199,10 +181,8 @@ u32 LifeContact_GetTrust(void *);
 
 #pragma use_lmw_stmw on
 
-extern void fn_1_4649B0(s32, u16);
 
 #pragma use_lmw_stmw reset
-int Life_HasItem(int a, int b, int c);
 
 s32 Season_IsPeriodEnd(void *, s32, s32);
 #pragma use_lmw_stmw on
@@ -211,11 +191,6 @@ s32 Season_IsPeriodEnd(void *, s32, s32);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void *LifePhoneMenu_GetCalled(void);
-extern u16 *LifeHobby_FindBestItem(s32);
-extern u32 LifeHobby_GetGolfOptions(void);
-extern u8 *LifeHobby_PlayGolfTogether(void *, s32);
-extern u8 *LifeHobby_PlayDartsTogether(void *, s32);
 extern s32 Life_CountCars(void);
 extern u8 *Life_GetCar(s32);
 extern s32 LifeHobby_DriveCar(void *, s32);
@@ -223,19 +198,11 @@ extern u32 LifeCar_GetTripCost(s32);
 extern s32 LifeHobby_GoFishing(void *, s32);
 extern u32 LifeHobby_PlayVideoGame(void *, s32);
 extern s32 LifeHobby_PlayGolf(void *, s32);
-extern void LifeTalk_SetOutcome(s32);
-extern s32 LifeSeason_GetDayPart(void);
 extern s32 Schedule_IsNightGame(void *);
-extern s32 Life_HasNextStart(void);
-extern s32 Life_GetDaysToStart(s32);
-extern s32 LifeGirl_AnswerProposal(s32, s32);
-extern s32 LifeGirl_WouldDate(s32);
 extern void Life_SetMatchGuest(s32);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 extern s32 Roster_GetTeamSize(void);
-extern void LifeTalk_SetPlayer(s32 a, u16 b);
-extern void LifeTalk_SetText(s32 a, s32 arg1);
 extern s32 Season_IsPeriodStart(void *, s32, s32);
 extern u16 *Life_GetEquippedItem(u8);
 extern u32 Life_CountHomeItems(void);
@@ -994,7 +961,6 @@ void LifeTalk_StartHobbyAlone(void) {
 void LifeTalk_PlayGolfAlone(void) {
     extern u16 *LifeChoiceList_GetChosenItem(s32);
     extern s32 LifeHobby_PlayGolf(void *, s32);
-    extern u32 LifeHobby_GetGolfOptions(void);
     u16 *p = LifeChoiceList_GetChosenItem(4);
     u16 id = *p;
     s32 a = Life_GetSkillLevel(0);
@@ -1065,16 +1031,10 @@ void LifeTalk_PlayDartsAlone(void) {
     LifeTalk_QueueStory(0xcd, 0);
 }
 s32 LifeText_GetName(s32, s32);
-s32 LifeText_FormatDollars(s32);
-void LifeTalk_QueueGirlTalk(int, int);
-void LifeTalk_QueueStory(s32, s32);
-void LifeTalk_SetNumber(s32, u32);
-void LifeTalk_SetText(s32 a, s32 arg1);
 s32 LifeHobby_GoFishing(void *, s32);
 u16 *LifeChoiceList_GetChosenItem(s32);
 void Life_AddMoney(s32);
 s32 Life_GetSkillLevel(s32);
-s32 Random_GetRange(s32, s32);
 /* Goes fishing alone and tells it. */
 void LifeTalk_GoFishingAlone(void) {
     u16 *p;
@@ -1119,7 +1079,6 @@ void LifeTalk_GoFishingAlone(void) {
     LifeTalk_QueueStory(0xCD, 0);
 }
 u32 LifeCar_GetTripCost(s32);
-void LifeTalk_QueueLine(s32, s32);
 s32 LifeHobby_DriveCar(void *, s32);
 s32 Season_IsInPeriod(void *, s32, s32);
 s32 Season_GetToday(void);

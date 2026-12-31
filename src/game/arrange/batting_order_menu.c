@@ -7,6 +7,16 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/text_picture.h"
 #pragma cplusplus on
 struct Sprite1E5B0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
@@ -56,11 +66,9 @@ struct V1A3AC {
 #pragma cplusplus reset
 void Layout_LoadPoint(void *, s32, s32);
 void Pane_SetRoot(void *, s32);
-void Scene_SetFiles(void *, void *, s32);
 s32 PictureList_CountLinks(void *);
 s32 CursorList_CountLinks(void *);
 void BattingOrderMenu_CopyOrder(void *);
-void MenuScreen_Refresh(void *);
 void *LineupMenu_GetCard(void *, s32);
 void PlayerCard_SetPlayer(void *, void *);
 void PlayerCard_SetInjury(void *, s32);
@@ -87,8 +95,6 @@ void SlideGroup_Update(void *);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsDataPressed(s32);
 u8 Player_GetMainPosition(void *);
-s32 SlideGroup_IsOver(void *);
-void Screen_SetState(void *, s32);
 
 void CursorFrame_SetStill(void *, s32);
 void CursorFrame_SetKind(void *, s32);
@@ -166,17 +172,10 @@ u8 KeptOrder_IsUsed(u8 *);
 extern u8 gKeptBattingOrder[];
 typedef struct ListNodeVtbl { void *unk0; void *unk4; void (*dtor)(void *, int); } ListNodeVtbl;
 typedef struct ListNode { ListNodeVtbl *vtbl; struct ListNode *next; struct ListNode *prev; } ListNode;
-void ScreenBase_UpdateDone(void *);
-extern void Slide_Destroy(void *, s32);
-void *NodeGroup_Destroy(void *, int);
-void ListCursor_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-s32 ListCursor_GetIndex(void *);
 void Math_ClearVec4(void *);
 void Math_CopyVec4_F118(void *, void *);
 void Pane_SetPosXY(void *, f32, f32);
-void *Scene_GetManager(void);
-void *NodeGroup_Create(void *);
 extern void *lbl_1_data_2478[];
 extern void *BattingOrderMenu_Create(void*);
 void BattingOrderMenu_DrawOrder(void *);
@@ -184,12 +183,9 @@ void KeptOrder_Set(u8 *, u8 *, void *, u8);
 void BenchList_Copy(u8 *, void *);
 void *SecondOrderMenu_Create(void *);
 void BattingOrderMenu_DrawCursors(void *);
-s32 Screen_GetLayer(void *, s32);
 u8 *Arrange_GetEditedSlot(void);
 void *Arrange_GetEditedPlayer(int);
 s32 Player_GetPower(void *);
-s32 Team_GetMlbLeague(s32);
-u8 fn_1_16EA4(void *);
 void Screen_AttachNode(void *, s32);
 void LineupMenu_Build(void *);
 void Screen_AddHelpItem(void *, s32);
@@ -204,12 +200,9 @@ extern void *memset(void *, int, u32);
 void fn_1_E5030(void *, s32, s32);
 void *CursorFrame_New(s32, s32);
 s32 Screen_CreatePanel(s32, s32);
-void fn_1_10C98(void *, s32);
-void *fn_1_10D1C(void *);
 void *NumberText_Create(s32, s32, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void Panel_SetPalette(void *, s32);
-void SlideGroup_Add(void *, void *);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 
 #pragma cplusplus on
@@ -267,7 +260,6 @@ void ScrollBar_SetPos(void *, f32, f32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Screen_UpdateEnter(void *);
 void Screen_UpdateLeave(void *);
 
 #pragma dont_inline on
@@ -340,7 +332,6 @@ struct T15F34Obj { virtual void vf08(); virtual void vf0C(); virtual void *vf10(
 #pragma dont_inline reset
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void ListCursor_Destroy(void *, s32);
 extern void Pane_Destroy(void *, s32);
 
 #pragma cplusplus on
@@ -351,11 +342,7 @@ extern void Pane_Destroy(void *, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" void ListCursor_InitLine(void *cursor, s32 rows, s32 cols, s32 wrap);
-extern "C" s32 Screen_CreateButtonIcon(...);
 extern "C" s32 Input_GetButtonPicture(...);
-extern "C" s32 Input_IsWiiRemote(...);
 struct S162E8 {
 #define P(o) virtual void p##o();
     P(08)P(0C)P(10)P(14)P(18)P(1C)P(20)P(24)P(28)P(2C)P(30)P(34)P(38)P(3C)P(40)P(44)P(48)P(4C)P(50)P(54)P(58)P(5C)P(60)P(64)P(68)P(6C)P(70)P(74)P(78)P(7C)P(80)P(84)P(88)P(8C)P(90)P(94)P(98)P(9C)P(A0)P(A4)P(A8)P(AC)P(B0)P(B4)P(B8)P(BC)P(C0)P(C4)P(C8)P(CC)P(D0)P(D4)P(D8)P(DC)
@@ -415,15 +402,8 @@ typedef struct Pair8 Pair8;
 #pragma pop
 
 #pragma cplusplus on
-extern "C" void Slide_Create(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" {
 void Screen_AddHelpItem(void *, s32); 
-void ListCursor_SetIndex(void *, s32); 
-void Screen_SetState(void *, s32);
 }
 #pragma use_lmw_stmw on
 
@@ -436,7 +416,6 @@ void Screen_SetState(void *, s32);
 extern "C" {
 s32 ListCursor_MoveRight(void *);
 s32 ListCursor_MoveLeft(void *);
-void ListCursor_SetIndex(void *, s32);
 s32 Input_IsDataPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsUpPressed(s32);
@@ -444,8 +423,6 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsAcceptPressed(s32);
-void Screen_SetState(void *arg0, s32 arg1);
-s32 ListCursor_GetIndex(void *);
 }
 #define B(o) (*(u8 *)((u8 *)self + (o)))
 #define S (*(s32 *)((u8 *)self + 0x2938))
@@ -486,9 +463,6 @@ void *fn_1_E4E08(void *); void PlayerSheet_ShowPlayer(void *, void *); void Play
 #pragma cplusplus on
 
 #pragma cplusplus off
-s32 Scene_GetPrevious(void *);
-void Screen_AddPictureGroup(void *menu, s32 file, s32 id, s32 layer);
-void ListCursor_InitLine(void *cursor, s32 rows, s32 cols, s32 wrap);
 #pragma cplusplus on
 
 #pragma cplusplus reset
@@ -563,7 +537,6 @@ void *BattingOrderMenu_New(void *arg0) {
 void *BattingOrderMenu_Create(void *arg0) {
     extern void *lbl_1_data_259C[];
     extern void LineupMenu_Create(void *);
-    extern void Slide_Create(void *);
     extern void *OrderRow_Create(void *);
     extern void *OrderRow_Destroy(void *, int);
     extern s32 BenchList_Create(s32);
@@ -1403,7 +1376,6 @@ extern "C" void BattingOrderMenu_ScrollBenchUp(Unk1CA08 *);
 #pragma dont_inline on
 /* Moves the cursor up in the batting order or in the bench. */
 void BattingOrderMenu_MoveUp(u8 *arg0) {
-    void ListCursor_SetIndex(void *, s32);
     s32 BattingOrderMenu_HasBenchBelow(void *);
     s32 BattingOrderMenu_HasBenchAbove(void *);
     int OrderPick_IsActive(u8 *);
@@ -1443,7 +1415,6 @@ void BattingOrderMenu_MoveUp(u8 *arg0) {
     }
 }
 
-void ListCursor_SetIndex(void *, s32);
 s32 BattingOrderMenu_HasBenchBelow(void *);
 s32 BattingOrderMenu_HasBenchAbove(void *);
 #pragma cplusplus on
@@ -1676,7 +1647,6 @@ s32 PictureList_GetAt(s32 arg0, int arg1) {
 
 /* Drops what was picked up, or goes back to the options. */
 void BattingOrderMenu_Cancel(Unk1C5F4 *arg0) {
-    void ListCursor_SetIndex(void *, s32);
     if (OrderPick_IsActive(arg0->pick)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
         OrderPick_Clear(arg0->pick);
@@ -1801,7 +1771,6 @@ u8 fn_1_1CA84(void *arg0) {
 }
 
 void *Screen_GetTransitions(void *);
-void SlideGroup_Clear(void *);
 /* Waits until the change of view ends. */
 void BattingOrderMenu_WaitSwap(void *arg0) {
     SlideGroup_Update(Screen_GetTransitions(arg0));
@@ -1818,7 +1787,6 @@ void *Screen_GetTransitions(void *arg0) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 extern "C" void BattingOrderMenu_DrawViewButton(u8 *);
 /* Changes between seeing the bench and seeing the other batting order. */
 extern "C" void BattingOrderMenu_SwapView(u8 *arg0) {
@@ -2125,9 +2093,7 @@ extern "C" void *LineupMenu_GetCardSlot(void *, s32);
 extern "C" void BattingOrderMenu_BuildOtherOrder(LineupScreen1D45C *);
 extern "C" void BattingOrderMenu_BuildBench(u8 *self);
 extern "C" s32 BattingOrderMenu_UsesDh(void *arg0);
-extern "C" void Screen_AddPicture(void *, s32, s32, s32);
 extern "C" void Screen_AddLoadedPictureAt(void *, s32, s32, f32, f32);
-extern "C" void Screen_AddPictureAt(void *, s32, s32, s32, f32, f32);
 extern "C" void Vec_AddSelf(void *, void *);
 
 typedef struct { f32 x, y, z, w; } Place1D45C __attribute__((aligned(16)));
@@ -2344,7 +2310,7 @@ typedef struct E1E06C { void *a; V1E06C *b; void *c; u8 pad[4]; u8 obj[0x100]; }
 extern "C" {
 void Layout_LoadPoint(void *, s32, s32); void Vec_AddSelf(void *, void *); s16 PlayerPlate_GetHeight(void); void *NumberText_Create(s32, s32, s32);
 void Pane_SetRoot(void *, s32); void Pane_SetPosXY(void *, f32, f32); void NumberText_SetSymbol(void *, int); void NumberText_SetValue(void *, s32, s32, s32);
-void *PositionBadge_New(void *); void PositionBadge_SetPosition(void *, u8); 
+ void PositionBadge_SetPosition(void *, u8); 
 }
 #pragma cplusplus on
 #pragma opt_propagation off
@@ -2449,7 +2415,6 @@ extern "C" void BattingOrderMenu_BuildRows(void *self, s32 arg1, void *items_, V
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 struct Sp1E304 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 struct Ls1E304 { virtual void vf08(); virtual void vf0C(); virtual void vf10(void *); };
 typedef struct Table1E304_1 { s32 v[4]; } Table1E304_1;
@@ -3082,38 +3047,14 @@ extern "C" void MenuScreen_CompilePictures(void);
 extern "C" void MenuScreen_HideSheet(void);
 extern "C" void MenuScreen_OpenSheet(void);
 extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 extern "C" void fn_1_F68F0(void);
 void *lbl_1_data_2478[73] = {
     0, 0, (void *)SecondOrderMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

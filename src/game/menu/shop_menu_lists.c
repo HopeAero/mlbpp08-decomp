@@ -4,6 +4,9 @@
 #include "engine/memory.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/menu/card_collection.h"
+#include "game/save/saved_player_browser.h"
+#include "game/season/ui/shop_notices.h"
 
 void fn_1_6E0D08(void *, s32);
 void SaveJob_SetSection(void *, s32);
@@ -89,11 +92,6 @@ static inline s32 Get6D5E38(void *arg0) {
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void CardList_ClearPlace(void *);
-extern "C" void CardList_GetFirstPlace(void *, u32);
-extern "C" void CardList_CopyPlace(void *, void *);
-extern "C" void CardList_GetEndPlace(void *, void *);
-extern "C" int CardList_HasMore(void *, void *);
 #pragma cplusplus on
 
 #pragma cplusplus reset
@@ -108,7 +106,6 @@ extern "C" int CardList_HasMore(void *, void *);
 
 #pragma scheduling reset
 
-void CardList_GetEndPlace(void *, void *);
 
 #pragma dont_inline on
 
@@ -607,8 +604,6 @@ extern "C" void fn_1_6E0D14(void *arg0) {
 extern void SaveJob_Close(void *);
 extern void Save_PackUnlockedExtras(void *);
 extern void Save_ClearUnlocksChanged(void *);
-extern void *CardCollection_Pack(void);
-extern void *SaveScreen_GetSystemBuffer(void);
 s32 fn_1_6E0E80(void *);
 void fn_1_6E0E00(void *);
 void fn_1_6E0EC8(void);

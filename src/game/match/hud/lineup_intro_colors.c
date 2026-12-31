@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/menu/boot_scene.h"
 
 extern void NumberText_SetValue(s32, s32, s32, s32);
 
@@ -177,10 +178,6 @@ extern "C" void LineupIntro_SetVisible(VHolder *arg0) {
 
 #pragma cplusplus reset
 
-extern s32 Team_IsMlb(s32);
-extern s32 Team_IsSuccess(s32);
-extern s32 Team_IsMii(s32);
-extern s32 Team_IsMinorLeague(s32);
 
 s32 lbl_1_data_114C0[14][2] = { { 5, 5 }, { 5, 5 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } };
 s32 lbl_1_data_11530[14][2] = { { 3, 3 }, { 3, 3 }, { 3, 3 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 3, 3 }, { 0, 0 } };

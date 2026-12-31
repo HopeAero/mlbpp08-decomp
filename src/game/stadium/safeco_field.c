@@ -4,6 +4,14 @@
 #include "engine/system/engine.h"
 #include "game/match/field/play_calls.h"
 #include "game/match/play_camera.h"
+#include "engine/gfx/gfx.h"
+#include "engine/gfx/texture_scroll.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/lamp_glare.h"
+#include "game/stadium/stadium.h"
+#include "game/ui/text_picture.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -19,7 +27,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 }
 #pragma cplusplus reset
 
-extern void Stadium_HideUnseenParts(void *);
 extern u8 *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
@@ -39,9 +46,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
-extern void Stadium_Build();
-extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
@@ -51,8 +55,6 @@ extern void PlayScene_HideBallShadow(void *);
 extern void PlayCamera_StartHomeRunTrot(void *);
 extern void PlayCamera_UpdateHomeRunTrot(void *);
 extern void Memory_DeleteArray(void *);
-extern void Stadium_Release(void *);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -67,7 +69,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
@@ -110,7 +111,6 @@ extern void Stadium_RequestFiles(void *);
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void PieceMesh_Init(void *);
 extern void ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
@@ -269,12 +269,9 @@ public:
     virtual void vA0(); virtual void vAC(s32 a);
 };
 #endif
-extern "C" void Stadium_HideUnseenParts(void *);
-extern "C" void Stadium_Update(void *);
 
 #pragma cplusplus reset
 
-extern void LampGlare_Show(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -305,7 +302,6 @@ extern void LampGlare_Show(void *, s32);
 
 #pragma dont_inline reset
 
-extern void Stadium_HideUnseenParts(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -334,7 +330,6 @@ public:
     virtual void vA0(); virtual void vAC(s32 a);
 };
 #endif
-extern "C" void Stadium_HideUnseenParts(void *);
 
 #pragma dont_inline on
 
@@ -569,7 +564,6 @@ void SafecoField_ChangeWind(u8 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void Stadium_Update(void *);
 /* Moves Safeco Field (Seattle) one frame, and its roof while it is closing. */
 extern "C" void SafecoField_Update(void *arg0) {
     Stadium_Update(arg0);
@@ -933,11 +927,8 @@ s32 SeasonStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
-extern void fn_80044A08(void *, s32);
 extern void Stadium_LoadLightSets(void *);
 extern void Stadium_LoadTurfDetail(void *);
-extern void Stadium_BuildPieces(void *);
-extern void StadiumTree_Load(void *, s32, s32);
 #pragma cplusplus on
 class VObj54 {
 public:
@@ -962,8 +953,6 @@ extern "C" void SeasonStadium_Build(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void Stadium_SetHighView(void *, s32);
-extern "C" void Stadium_SetDistantDrawing(void *, s32);
-extern "C" void Stadium_SetTurfDetail(void *, f32);
 /* Prepares the small field seen behind the Season screens to be seen by the camera of the Season screens. */
 extern "C" void SeasonStadium_SetAtBatView(void *arg0) {
     VObj *obj;
@@ -1064,24 +1053,8 @@ void *fn_1_70E378(void *arg0, s32 arg1) {
     return (void *)AttPark_Destroy((s32)((u8 *)arg0 - 0x40), arg1);
 }
 
-extern void Stadium_ChangeWind(void);
-extern void Stadium_CreateCrowd(void);
-extern void Stadium_CreateVideoBoard(void);
 extern void Stadium_RunStep(void);
-extern void Stadium_SetClosedRoofLights(void);
-extern void Stadium_SetFloodlightsByTime(void);
-extern void Stadium_SetLampGlowByTime(void);
-extern void Stadium_SetPieceDrawMode(void);
-extern void Stadium_SetShadowsByTime(void);
-extern void Stadium_TintBySky(void);
-extern void Stadium_UpdateScoreboard(void);
 extern void Stadium_WaitFiles(void);
-extern void fn_1_537C5C(void);
-extern void fn_1_6E5AC4(void);
-extern void fn_1_6E5ACC(void);
-extern void fn_1_6E5CE8(void);
-extern void fn_1_6E5CEC(void);
-extern void fn_1_6E82F4(void);
 const u8 lbl_1_rodata_45D54[4] = { 0, 3, 0, 0 };
 const f32 lbl_1_rodata_45D58[6] = { 0.0f, 14.0f, 5.0f, 1.0f, 2.424457e-38f, 0.0f };
 void *lbl_1_data_166D00[44] = {

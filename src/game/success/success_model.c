@@ -6,9 +6,24 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern void * SuccessModel_Open(void *, s32, s32, void *);
-extern void * SuccessLooksEditor_Open(void *);
-extern void *SuccessDataMenu_Open(void *, void *);
+#include "engine/math/math.h"
+#include "engine/math/vec.h"
+#include "engine/system/main.h"
+#include "engine/system/scene.h"
+#include "engine/system/sound.h"
+#include "game/model/model.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/success/success_auto_boost.h"
+#include "game/success/success_char_make.h"
+#include "game/success/success_end_menu.h"
+#include "game/success/success_faces.h"
+#include "game/success/success_game_over.h"
+#include "game/success/success_match.h"
+#include "game/success/success_model.h"
+#include "game/success/success_status_panel.h"
+#include "game/success/success_versus.h"
 extern void SuccessModel_ReadLooks(u8 *);
 extern void SuccessModel_RunLoading(void *);
 extern void SuccessModel_Build(u8 *);
@@ -18,7 +33,6 @@ extern void fn_1_1D32A0(void);
 extern void SuccessModel_LoadFiles(u8 *);
 extern void SuccessModel_WaitFiles(u8 *);
 extern void SuccessModel_EndLoading();
-extern void SuccessEndMenu_ShowName(void *);
 #pragma dont_reuse_strings on
 typedef struct { s32 delta; s32 vt; void (*fn)(void *); } MethodConst;
 typedef struct { MethodConst f; char *name; } StateRow;
@@ -64,11 +78,9 @@ extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 extern void SuccessWindow_Destroy(void *, int);
 extern s32 gSuccessPhase;
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern u32 SuccessEndMenu_Slide(void *, int);
 
 extern u8 *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
-void* SuccessEndMenu_Get(void);
 
 #pragma cplusplus on
 struct MenuStateObj {
@@ -302,10 +314,6 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma cplusplus reset
 
-u8 SuccessLooksEditor_LoadPlayer(void *arg0);
-
-extern void Sound_Post(s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -314,14 +322,6 @@ extern void Sound_Post(s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" s32 Player_SetBirthDay(...);
-extern "C" s32 Player_SetBirthMonth(...);
-extern "C" s32 Player_SetBirthYear(...);
-extern "C" s32 Player_SetUniformNumber(...);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -345,7 +345,6 @@ extern "C" void Player_SetRecordTeam(u8 *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void SuccessModel_SetSlide(u8 *arg0, s32 arg1);
 
 #pragma cplusplus on
 
@@ -379,16 +378,9 @@ extern "C" void SuccessModel_SetSlide(u8 *arg0, s32 arg1);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void* SuccessDataMenu_Get(void);
-
 extern int FileList_IsLoaded(void*);
 extern void fn_800224D4(void*, int);
 
-extern void Sound_Post(s32);
-
-extern s32 SuccessStatusPanel_Get();
-M2C_UNK SuccessStatusPanel_Close();
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -406,19 +398,11 @@ M2C_UNK SuccessStatusPanel_Close();
 
 #pragma dont_inline reset
 
-extern s32 SuccessStatusPanel_Open(void *);
-extern void SuccessStatusPanel_Show(void);
 extern u8 lbl_1_bss_BA58[232];
-extern void Sound_Post(s32);
 
 #pragma function_align 4
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" void Sound_Post(s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline reset
 
@@ -610,22 +594,11 @@ struct Blink1CE170 {
 
 #pragma function_align 4
 
-extern void *SuccessModel_Create(void *, s32, s32, void *);
-
 extern void *lbl_1_data_48CAC[];
-extern void Scene_Init(void *);
-extern void Camera_Create(void *);
-extern void AmbientLight_Init(void *);
-extern s32 DirectionalLight_Init(s32, int);
 extern s32 DirectionalLight_Destroy(s32, int);
 extern void ModelSet_Create(void *);
-extern void MenuBatterModel_Create(void *);
 extern void MenuBatterAnim_Create(void *);
 extern void MenuPitcherAnim_Create(void *);
-
-extern void *SuccessDataMenu_Open(void *arg0, void *arg1);
-extern void *SuccessLooksEditor_Open(void *arg0);
-extern void *SuccessModel_Open(void *arg0, s32 arg1, s32 arg2, void *arg3);
 
 #pragma push
 #pragma opt_propagation off
@@ -677,7 +650,6 @@ extern void ModelSet_Destroy(void *, s32);
 extern s32 DirectionalLight_Destroy(s32, int);
 extern s32 AmbientLight_Destroy(s32, int);
 extern s32 Camera_Destroy(s32, int);
-extern void *Scene_Destroy(void *, s32);
 /* Frees the model of the player. */
 void *SuccessModel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -925,23 +897,14 @@ extern "C" void Camera_SetTarget(void *, f32 *);
 extern "C" void Camera_SetUp(void *, f32 *);
 extern "C" void Camera_SetFov(void *, f32);
 extern "C" void Node_SetColor(void *, f32 *);
-extern "C" void Vec4_Set(void *, f32, f32, f32, f32);
 extern "C" void Vec_NormalizeSelf(void *);
 extern "C" void ModelSet_Init(void *, void *, s32);
 extern "C" void Model_SetLoadsOwnFiles(void *, s32);
 extern "C" void Model_SetPosition(void *, void *);
 extern "C" void Model_SetFieldRole(void *, s32);
 extern "C" void Model_SetSkinColor(void *, s32);
-extern "C" void Model_SetFace(void *, s32);
 extern "C" void Model_SetExpression(void *, s32);
-extern "C" void Model_SetHairStyle(void *, s32);
-extern "C" void Model_SetHairColor(void *, s32);
-extern "C" void Model_SetBeard(void *, s32);
-extern "C" void Model_SetBeardColor(void *, s32);
 extern "C" void Model_SetGlasses(void *, s32);
-extern "C" void Model_SetGlassesColor(void *, s32);
-extern "C" void Model_SetEarringSide(void *, s32);
-extern "C" void Model_SetEarringColor(void *, s32);
 extern "C" u8 *Uniform_GetSuccessUniform(s32, s32);
 extern "C" u8 *Uniform_GetClubUniform(s32, s32);
 extern "C" void Model_SetUniform(void *, u8 *);
@@ -952,7 +915,6 @@ extern "C" void Model_SetGloveColor(void *, s32);
 extern "C" void MenuBatterAnim_SetModel(void *, void *);
 extern "C" void MenuPitcherAnim_SetModel(void *, void *);
 extern "C" void Anim_SetMoverMirrored(void *, s32);
-extern "C" void MenuBatterModel_SetSide(void *, s32);
 extern "C" void MenuBatterAnim_SetForm(void *, s32, s32);
 extern "C" void MenuBatterAnim_StartDemo(void *);
 extern "C" void MenuPitcherAnim_SetForm(void *, s32, s32);
@@ -1130,7 +1092,6 @@ void SuccessModel_WaitReady(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" s32 MenuBatterAnim_IsDemoOver(void *);
-extern "C" s32 Anim_IsMoverMirrored(void *);
 extern "C" void MenuBatterAnim_RepeatOtherSide(void *);
 extern "C" void MenuBatterAnim_RepeatFromStance(void *);
 extern "C" s32 MenuPitcherAnim_IsDemoOver(void *);
@@ -1513,7 +1474,6 @@ void *SuccessEndMenu_Open(void *arg0, void *arg1) {
     return gSuccessEndMenu[0];
 }
 
-void* SuccessEndMenu_Get(void);
 extern void* gSuccessEndMenu[];
 #pragma cplusplus on
 /* Sets up the last menu of Success. */
@@ -1628,9 +1588,6 @@ s32 SuccessEndMenu_LoadFiles(void *arg0) {
 s32 SuccessEndMenu_StartEntry(void *arg0) {
     extern int FileList_IsLoaded(void *);
     extern void SuccessEndMenu_Build(void *, s32);
-    extern void *SuccessModel_Open(void *, s32, s32, void *);
-    extern u32 SuccessEndMenu_Slide(void *, int);
-    extern void Sound_Post(s32);
     extern const s32 lbl_1_rodata_17B58[];
     extern u8 lbl_1_bss_BA58[232];
     if (FileList_IsLoaded(((u8 *)lbl_1_rodata_17B58)) == 0) {
@@ -1656,10 +1613,7 @@ s32 SuccessEndMenu_WaitEntry(void *arg0) {
 }
 
 extern s32 SuccessEndMenu_ReadButtons(void *);
-extern void SuccessEndMenu_UpdateDigitCursor(void *);
 extern void SuccessEndMenu_RunOption(void *);
-extern void fn_1_1D6388(void *);
-extern void SuccessEndMenu_UpdateItemKind(void *);
 #pragma cplusplus on
 /* Runs the last menu or the option that is open. */
 extern "C" s32 SuccessEndMenu_UpdateUse(u8 *arg0) {
@@ -1730,9 +1684,7 @@ s32 SuccessEndMenu_ReadButtons(void *arg0) {
 }
 
 extern void SuccessEndMenu_EditProfile(void *, s32);
-extern void SuccessEndMenu_ShowHelp(u8 *);
 #pragma cplusplus on
-extern "C" void SuccessEndMenu_DrawProfile(void *arg);
 /* Moves the cursor among the seven options, or inside the profile. */
 extern "C" void SuccessEndMenu_MoveCursor(void *p, s32 arg1) {
     u8 *arg0 = (u8 *)p;
@@ -2008,7 +1960,6 @@ extern "C" void SuccessEndMenu_ChangeAge(void *arg0, s32 dir) {
 /* Changes the month or the day of the birthday. */
 void SuccessEndMenu_ChangeBirthday(s8 *arg0, s8 arg1) {
     s32 SuccessEndMenu_GetMonthDays(void *);
-    void SuccessEndMenu_DrawProfile(void *);
     if (arg0[0x14E] == 0) {
         s32 maxDay;
         arg0[0x147] += arg1;
@@ -2035,7 +1986,6 @@ void SuccessEndMenu_ChangeBirthday(s8 *arg0, s8 arg1) {
 }
 
 #pragma ppc_iro_level 0
-extern void SuccessEndMenu_DrawCursor(void);
 extern void SuccessWindow_BlinkCursor(void);
 extern void SuccessWindow_CreateCursor(void);
 extern void SuccessWindow_DestroyCursor(void);
@@ -2123,11 +2073,7 @@ void SuccessEndMenu_ChangeMajorYears(void *arg0, s32 dir) {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" s32 Player_SetId(...);
-extern "C" s32 Player_SetProYears(...);
-extern "C" s32 SuccessParam_ApplyGear(...);
 extern u8 lbl_1_bss_E854[];
-extern "C" s32 SuccessShop_Get(...);
-extern "C" s32 SuccessBoostMenu_Get(...);
 /* Opens the marked option, or ends and writes the profile in the player. */
 extern "C" s32 SuccessEndMenu_Select(void *arg0) {
     class V {
@@ -2191,8 +2137,6 @@ extern "C" s32 SuccessEndMenu_Select(void *arg0) {
 
 /* Goes back to the profile line before. */
 void SuccessEndMenu_GoBackField(void *arg0) {
-    extern void SuccessEndMenu_DrawProfile(void *);
-    extern void Sound_Post(s32);
     if ((s32)M2C_FIELD(arg0, u8 *, 0x40) == 5 && M2C_FIELD(arg0, s8 *, 0x14C) != 0) {
         M2C_FIELD(arg0, s8 *, 0x14C) -= 1;
         SuccessEndMenu_DrawProfile(arg0);
@@ -2360,7 +2304,6 @@ void SuccessEndMenu_RunOption(void *arg0) {
 #pragma dont_inline on
 /* Opens the appearance screen and takes the new looks. */
 s32 SuccessEndMenu_RunLooks(u8 *p) {
-    void Player_Destroy(void *, int);
     void SuccessEndMenu_Build(void *, s32);
     void SuccessEndMenu_DestroyParts(void *);
     u8 buf[0xE4];

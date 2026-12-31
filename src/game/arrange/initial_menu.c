@@ -9,13 +9,23 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/2d/sprite.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/arrange/initial_menu.h"
+#include "game/arrange/team_panel.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/keyboard_screen.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
 
-void KeyboardScreen_Build(void *);
 typedef struct { s32 a[3]; } Tbl2C94;
 extern const Tbl2C94 lbl_1_rodata_2C94;
-s32 Screen_GetLayer(void *, s32);
 void *Picture_AddFromFile(s32, s32, s32, s32);
-void ListCursor_InitLine(void *, s32, s32, s32);
 #pragma cplusplus on
 class V41E48 { public: virtual void v0(); virtual void v1(); virtual void vf10(void *); virtual void v3(); };
 class VObj41298 {
@@ -53,37 +63,22 @@ struct VObjC0 {
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32);
 };
 #pragma cplusplus reset
-void Screen_SetState(void *, s32);
 void KeyboardScreen_Init(void *);
-void MenuScreen_Refresh(void *);
-void *fn_1_CA6F4(void *);
 void KeyboardScreen_Update(void *);
 void InitialMenu_UpdateButtons(void *);
 s32 Keyboard_IsShowingVariants(void);
 void InitialMenu_SetOnKeyboard(void *, s32);
 void Screen_AddHelpItem(void *, s32);
-void ListCursor_SetIndex(void *, s32);
 void TeamPanel_SetName(void *, void *);
 void TeamPanel_SetInitial(void *, s32);
 void TeamPanel_SetInitialColor(void *, s32);
-void TeamPanel_SetCity(void *, s32);
 extern u8 *Arrange_GetEditedSlot(void);
-void *fn_1_CA6FC(void *);
 s32 TextField_GetChars(void *);
 void fn_1_E4000(void *, void *);
 void fn_1_CC690(void *, s32);
 void Keyboard_SetLetterSet(void *, s32);
 
 extern const s32 lbl_1_rodata_2C50[];
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void KeyboardScreen_Create(void *);
-void ListCursor_Create(void *);
-void PictureList_Create(void *);
-void Text_Copy(void *, u16 *);
-void PictureList_Destroy(void *, s32);
-void ListCursor_Destroy(void *, s32);
-void KeyboardScreen_Destroy(void *, s32);
 extern void *lbl_1_data_3BF8[];
 extern const u16 lbl_1_rodata_2C70[];
 void *InitialMenu_Create(void *arg0);
@@ -224,11 +219,7 @@ extern "C" void InitialMenu_Update(VObj41298 *arg0) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void TeamPanel_ShowInitial(void *, u16);
-extern "C" s32 KeyboardScreen_CompareText(u16 *a, u16 *b, s32 n);
-extern "C" s32 Keyboard_GoToLastColumn(...);
-extern "C" s32 Keyboard_GoToFirstColumn(...);
 class S41698 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
@@ -408,11 +399,8 @@ typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
-s32 Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(s32, s32);
 void Panel_SetPalette(void *, s32);
-void Screen_AddPictureGroup(void *, s32, s32, s32);
-s32 TeamPanel_CreateIn(...);
 void KeyboardScreen_BuildParts(void *, s32, s32, s32, s32);
 void InitialMenu_BuildButtons(u8 *arg0);
 void *CursorFrame_New(s32, s32);
@@ -488,7 +476,6 @@ extern "C" void InitialMenu_BuildButtons(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern s32 ListCursor_GetIndex(void *);
 void Keyboard_ShowCursors(void *, s32);
 #pragma cplusplus on
 struct VObj41F54 {
@@ -545,61 +532,28 @@ typedef struct {
 } Sprite42090;
 
 extern void *lbl_1_data_3DF0[];
-void Sprite_Create(void *);
 void TeamInitial_SetLetter(void *, s32);
 extern void KeyboardScreen_ReceiveKey(void);
-extern void KeyboardScreen_UpdateKeyboard(void);
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);
 extern void MenuScreen_CompilePictures(void);
 extern void MenuScreen_HideSheet(void);
 extern void MenuScreen_OpenSheet(void);
 extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
-extern void Screen_AttachNodeAt(void);
 extern void Screen_EndSheet(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
 extern s32 TeamInitial_Destroy(s32 arg0, int arg1);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
-extern void Sprite_TryCast(void);
 extern void Sprite_GetLocalRect(void);
-extern void Sprite_Draw(void);
 const s32 lbl_1_rodata_2C50[8] = { 31, 1671, 3037, 515, 2363, 537, 2376, 0 };
 const u16 lbl_1_rodata_2C70[18] = {
     0, 65535, 17385, 0, 16960, 0, 17326, 0, 17146, 0, 17086, 0, 16856, 0, 0, 0, 16256, 0

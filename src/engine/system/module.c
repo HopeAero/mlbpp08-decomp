@@ -1,6 +1,7 @@
 /* Functions from 0x80051474 to 0x80053924. */
 #include "common.h"
 #include "engine/system/engine.h"
+#include "engine/system/module.h"
 typedef struct { s32 a, b, c; } Rec12_E2C8;
 #include "unk8003E330.h"
 typedef struct { f32 x, y, z; } GfxVec;
@@ -502,7 +503,6 @@ s32 Module_Load(void *arg0, s32 index) {
 #pragma dont_reuse_strings reset
 #pragma pop
 
-s32 Module_Load(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline on

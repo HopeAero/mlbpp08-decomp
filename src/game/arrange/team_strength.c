@@ -2,6 +2,11 @@
 #include "common.h"
 #include "game/screen.h"
 #include "engine/memory.h"
+#include "game/arrange/edit_team.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/strength_chart.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_table.h"
 
 #pragma cplusplus on
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
@@ -49,7 +54,6 @@ extern void *lbl_1_data_39B4[];
 extern void *lbl_1_data_39C0[];
 void *TeamStrength_Create(void *);
 int TeamStrength_Destroy(int, int);
-void *StrengthChart_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
@@ -120,8 +124,8 @@ int TeamStrength_Destroy(int arg0, int arg1) {
 #pragma inline_max_total_size(40000)
 #pragma always_inline on
 struct Out3BD50;
-extern "C" {  void *Player_Create(void *); void *Player_Destroy(void *, int); void Player_ClearAbilities(void *); void Traits_Destroy(void *, s32); void EditTeam_Create(void *); void EditTeam_Destroy(void *, s32);
-s32 Roster_CountTeamPlayers(u8); u16 Roster_GetTeamPlayerIdAt(u8, s16); void *PlayerTable_GetById(u16); void *Roster_GetTeamSlot(u8, s16); u16 *Lineup_GetTeamOrders(u8, s32);
+extern "C" {     void Traits_Destroy(void *, s32);  
+  void *PlayerTable_GetById(u16); void *Roster_GetTeamSlot(u8, s16); u16 *Lineup_GetTeamOrders(u8, s32);
 void Player_Unpack(void *, void *); void Player_ReadRosterEntry(void *, void *); s32 EditTeam_FindPlayer(void *, u16); void TeamStrength_CalcAverages(struct Out3BD50 *, u8 *, u8 *, s32, u8 *, s32); extern u8 lbl_1_data_21DC[]; }
 struct Slot3ACFC { u16 id; u16 kind : 4; u16 rest : 12; };
 struct Sub3ACFC {
@@ -234,7 +238,7 @@ extern "C" void TeamStrength_CalcClub(u8 *self)
 #pragma inline_max_total_size(40000)
 #pragma always_inline on
 extern "C" {  
-void Traits_CopyFromPlayer(void *, void *); s32 Traits_GetPitcherRole(void *); u8 *Arrange_GetTeam(void *); void TeamStrength_CalcAverages(struct Out3BD50 *, u8 *, u8 *, s32, u8 *, s32); }
+ s32 Traits_GetPitcherRole(void *); u8 *Arrange_GetTeam(void *); void TeamStrength_CalcAverages(struct Out3BD50 *, u8 *, u8 *, s32, u8 *, s32); }
 struct Ent3B500 { u8 id, pos, x; };
 struct Team3B500 { u8 pad0[3]; Ent3B500 a[9]; Ent3B500 b[9]; u8 pad39[0x7C - 0x39]; Rec3ACFC players[40]; };
 static inline s32 Valid3B500(Rec3ACFC *r)

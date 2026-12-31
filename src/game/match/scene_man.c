@@ -4,6 +4,13 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "game/match/scene_man.h"
+#include "engine/math/mtx.h"
+#include "game/anim/anim.h"
+#include "game/mii/mii_team.h"
+#include "game/mii/mii_teams.h"
+#include "game/model/model.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -64,7 +71,6 @@ extern void DressedFieldModel_SetMotion();
 extern f32 *Model_GetPosition(void *);
 void DressedFieldModel_SetClip(u8 *arg0, s32 arg1, s32 arg2);
 extern double atan2(double, double);
-extern f32 Angle_Wrap(f32);
 extern void Vec_Subtract(f32 *, void *, void *);
 extern void Anim_SetFrame(void *, int, int, float);
 #pragma cplusplus on
@@ -1072,7 +1078,6 @@ void *MatchCrew_GetSecondUmpire(void *);
 void *MatchCrew_GetThirdUmpire(void *);
 f32 *FieldScene_GetSpot(s32);
 extern u8 *gField;
-s32 Anim_GetLength(void *, s32, s32);
 }
 /* Starts a motion of the common set from its first frame. */
 inline void startMotion_317E8C(Man_317E8C *self, s32 motion) {
@@ -1630,7 +1635,6 @@ extern "C" void SceneMan_ClipModel(void *arg0, void *arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void DressedModel_Create(void *);
 extern "C" void *lbl_1_data_1255F0[];
 /* Creates a character of the scenes and dresses him for a given detail. */
 extern "C" void *DressedFieldModel_New(void *arg0, s32 arg1) {
@@ -1655,7 +1659,6 @@ extern "C" void *DressedFieldModel_New(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void DressedModel_Create(void *);
 extern void *lbl_1_data_1255F0[];
 /* Prepares a character of the scenes of a match. */
 void *DressedFieldModel_Create(void *arg0) {
@@ -1666,7 +1669,6 @@ void *DressedFieldModel_Create(void *arg0) {
     return arg0;
 }
 
-extern void DressedModel_Destroy(void *, int);
 /* Destroys a character of the scenes of a match. */
 s32 DressedFieldModel_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -1679,24 +1681,11 @@ s32 DressedFieldModel_Destroy(s32 arg0, int arg1) {
 #pragma cplusplus on
 
 extern "C" void DressedFieldModel_Init(void);
-extern "C" void DressedModel_IsShadowOn(void);
-extern "C" void DressedModel_SetVisible(void);
 extern "C" void FieldModel_Refresh(void);
 extern "C" void FieldModel_SetPlayer(void);
-extern "C" void Model_GetShadowHeight(void);
-extern "C" void Model_IsShadowShown(void);
 extern "C" void Model_IsVisible(void);
-extern "C" void Model_Refresh(void);
 extern "C" void Model_SetShadowDirection(void);
-extern "C" void Model_SetShadowHeight(void);
-extern "C" void Model_SetShadowVisible(void);
-extern "C" void Model_ShowShadow(void);
-extern "C" void Screen_AttachNodeAt(void);
-extern "C" void fn_1_114574(void);
-extern "C" void fn_1_114578(void);
-extern "C" void fn_1_11457C(void);
 extern "C" void fn_1_319FC0(void);
-extern "C" void fn_1_DD6A4(void);
 extern "C" void Node_Update(void);
 const f32 lbl_1_rodata_26288[4] = { 75.0f, 150.0f, 20.0f, 0.0f };
 void *lbl_1_data_1255F0[26] = {

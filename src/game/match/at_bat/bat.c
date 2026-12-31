@@ -24,6 +24,14 @@
 #include "game/match/recorded_camera.h"
 #include "game/match/remote_shake.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/arrange/strength_chart.h"
+#include "game/quick_play/mini_match.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/ui/travel_map.h"
+#include "game/sound/commentary.h"
+#include "game/ui/points_screen.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -32,12 +40,9 @@ typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad75
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
 extern u8 Player_GetOwnPitchType(void *);
 extern void Stats_AddOne(void *);
-extern s32 fn_1_18A72C(void);
 extern s32 Match_IsPracticeMode(void);
 extern s32 SuccessMatch_IsSpecialNow(void);
-extern s32 Rand_GetUpTo(s32);
 extern u8 Player_GetPower(void *);
-extern u8 Player_GetContact(void *);
 
 extern void (*gBatterStatesAfterCall[])(void);
 
@@ -124,13 +129,10 @@ extern void *PadManager_GetMergedPad(void *, s32);
 extern u8 fn_1_17C268(void);
 extern s32 Match_GetBattingPlayer(void);
 extern s8 Player_GetHeavyBallTrait(s32);
-extern f32 Math_AtanDegrees(f32);
 extern s32 Match_GetFieldingLead(void);
 s32 Match_IsHomeRunMode(void);
 extern s32 Match_IsBattingDrill(void);
 extern void Sound_PlayForBatter(s32);
-extern f32 Math_GetAbsoluteFloat(f32);
-extern u8 Player_GetTrajectory(void *);
 extern void Math_CopyPoint(void *, void *);
 void Bat_EaseCursorSize(void);
 void Bat_ScaleCursorStep(f32 *dx, f32 *dy);
@@ -158,8 +160,6 @@ void Bat_UpdateCalm(void);
 extern void Bat_TogglePowerSwing(void);
 extern s32 Bat_RollBreak(f32);
 extern s32 AtBatScene_IsMatchupRecordShown(void *);
-extern u8 Player_GetBatType(void *);
-extern f32 Math_Sqrt(f32);
 extern void Pad_GetAcceleration(void *, void *, s32);
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Vec_ScaleSelf(void *, f32);
@@ -170,16 +170,12 @@ extern s8 Player_GetBuntTrait(void *);
 extern s8 Player_GetSafePitchTrait(s32);
 extern f32 Pitch_GetHitSpeedBonus(u8, u8);
 extern void Bat_SetCursorColor(void *, s32);
-extern f32 Math_CosDegrees(f32);
-extern f32 Math_SinDegrees(f32);
 extern f32 Rand_AroundZero(f32);
 extern s32 Trait_IsHotZone(u8, s32);
 extern u8 Player_GetMainPosition(void *);
 s32 Bat_IsZoneMemoryKept(void);
 extern void Math_CountDown(u8 *);
 extern void Bat_NoteCursorColor(s32);
-extern u8 fn_1_762E0(void *);
-extern u8 Player_GetOrigin(void *);
 #pragma auto_inline off
 /* State of the at-bat and of the game, read by offset until their layouts are known. */
 /* The alignment belongs to the struct: on the typedef it turns the optimizer off. */

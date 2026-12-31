@@ -6,6 +6,9 @@
 #include "engine/2d/picture.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/menu/match_options_menu.h"
+#include "game/mii/mii.h"
+#include "game/roster/pitch_chart.h"
 extern void *ButtonBar_New(void *, s32);
 #pragma cplusplus on
 extern "C" void fn_1_E4D1C(void *);
@@ -70,7 +73,6 @@ L5D0D0_Node *fn_1_E6480(void *arg0, L5D0D0_Node **arg1);
 extern void *NumberText_Init(void *);
 extern void *NumberText_GetKind();
 extern void *NumberText_GetStyle(void *, void *);
-extern u8 *NumberText_GetColorTable(void);
 extern void NumberText_SetStyle(void *, s32);
 extern void NumberText_SetKind(void *, s32);
 extern void NumberText_SetPlaces(void *, s32);
@@ -102,9 +104,7 @@ extern void Screen_SetState(void *, int);
 extern void NumberText_SetFloat(void *, s32, f32, s32, s32);
 extern void NumberText_SetDecimal(void *, s16, s32, s32, s32, s32);
 s32 Picture_ResolveData(s32, s32);
-void *NumberText_GetPresetStyle(u32 arg0);
 
-void* Scene_GetManager(void);
 
 #pragma scheduling off
 
@@ -428,8 +428,6 @@ void fn_1_E4E10(void* arg0) {
 }
 
 s32 fn_1_E4E64(u8 *arg0);
-extern void Scene_ShowBackground(void *);
-extern void Scene_HideBackground(void *);
 #pragma cplusplus on
 struct VObjE4E18 {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
@@ -1779,7 +1777,6 @@ void *DigitList_DestroyLink(void *arg0, int arg1) {
 extern void Pane_ClearChanged(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
-extern void Screen_AttachNodeAt(void);
 extern void Pane_UpdateMatrix(void);
 extern void Pane_EndClip(void);
 extern void Picture_GetLocalRect(void);

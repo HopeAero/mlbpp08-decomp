@@ -3,6 +3,9 @@
 #include "game/screen.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/condition_pool.h"
+#include "game/season/roster_plan.h"
 
 typedef struct { s32 a, b, c; } Words3;
 
@@ -33,7 +36,6 @@ extern u8 lbl_1_data_14F658[];
 extern Words3 lbl_1_data_14F628;
 void *DriftingTeamMark_Create(void *);
 void *ConditionPool_CreateBase(void *);
-void ConditionPool_InitBlock(void *);
 void *ConditionPool_DestroyBase(void *, int);
 extern void *lbl_1_data_14F60C[];
 void *ConditionPool_Create(void *arg0) {
@@ -53,8 +55,6 @@ void *ConditionPool_Destroy(register void *arg0, register int arg1) {
 }
 
 extern u8 lbl_1_data_14B8C8[32];
-void *ConditionMap_Create(void *);
-void *ConditionMap_InitTree(void *);
 void *ConditionMap_Create(void *arg0) {
     *(void **)arg0 = lbl_1_data_14B8C8;
     ConditionMap_InitTree((char *)arg0 + 4);
@@ -71,8 +71,6 @@ void *ConditionPool_CreateBase(void *arg0) {
     return arg0;
 }
 
-int ConditionPool_Clear(void *);
-void ConditionPool_DestroyBlock(void *, s32);
 void *ConditionPool_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_14F618);

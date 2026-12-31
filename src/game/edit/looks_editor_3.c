@@ -1,5 +1,6 @@
 /* Functions from 0x000159D0 to 0x00017D5C of ovl_main. */
 #include "common.h"
+#include "game/edit/looks_editor.h"
 
 
 #pragma cplusplus on
@@ -70,7 +71,6 @@
 #pragma dont_inline reset
 
 
-f32 Math_Mix(f32 *arg0, f32 *arg1, f32 *arg2);
 
 
  

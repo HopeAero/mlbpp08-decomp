@@ -3,6 +3,10 @@
 #pragma dont_reuse_strings on
 #include "common.h"
 #include "engine/memory.h"
+#include "game/anim/anim.h"
+#include "game/anim/catcher_anim.h"
+#include "game/profile/profile_match.h"
+#include "game/sound/commentary_queue.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -109,8 +113,6 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
     if (Unk153C98_changed(a) || Unk153C98_level(a, a->index + 1) != step) return 0;
     return 1;
 }
-extern s32 Anim_IsOnFrame(void *, f32);
-extern s32 PitchingForm_GetNumber(void *);
 extern int Anim_Advance(void *, int, int, int, float);
 typedef struct { char pad[0x30]; int arr[3]; int idx; } S139B4C;
 extern const f32 lbl_1_rodata_12BF0;
@@ -194,7 +196,6 @@ struct SeqVecRef {
 };
 #pragma cplusplus reset
 extern "C" void Anim_SetFrame(void *, int, int, float);
-extern "C" s32 Anim_GetLength(void *, s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -611,7 +612,6 @@ extern "C" s32 PitchingForm_GetFile(void *);
 
 #pragma dont_inline reset
 
-extern void *Anim_DestroyMover(void*, int);
 #pragma scheduling off
 #pragma scheduling 750
 
@@ -734,7 +734,6 @@ extern void *Anim_DestroyMover(void*, int);
 
 #pragma scheduling reset
 
-void Anim_CreateMover(void *arg0);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1606,7 +1605,6 @@ extern "C" void PitcherAnim_RunStepOff(StepRun *arg0) {
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-extern int fn_1_1824B8();
 typedef struct S13CAF4 {
     u8 p0[4]; void *anim; u8 p1[4]; void *model; void *form; s32 motion; s32 nextMotion; u8 p2[0x28 - 0x1c]; u8 fromStretch;
     u8 p3[0x30 - 0x29]; s32 x30[3]; s32 x3c;
@@ -3234,7 +3232,6 @@ s32 UmpireAnim_Destroy(s32 arg0, int arg1) {
 }
 #pragma scheduling reset
 
-extern void PitcherAnim_Destroy(void);
 const f32 lbl_1_rodata_12C08[2] = { 10.0f, 0.0f };
 void *lbl_1_data_1D220[4] = { 0, 0, (void *)PitcherAnim_Destroy, 0 };
 s8 lbl_1_bss_8362;

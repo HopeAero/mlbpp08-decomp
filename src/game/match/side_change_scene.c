@@ -11,6 +11,18 @@
 #include "game/match/recorded_camera.h"
 #include "game/match/scene_man.h"
 #include "game/match/side_change_camera.h"
+#include "engine/gfx/gfx.h"
+#include "engine/math/mtx.h"
+#include "engine/scene/node3d.h"
+#include "engine/system/scene.h"
+#include "game/menu/ability_plate.h"
+#include "game/model/match_looks.h"
+#include "game/model/model.h"
+#include "game/replay/replay.h"
+#include "game/roster/player_code.h"
+#include "game/sound/commentary_task.h"
+#include "game/stadium/stadium.h"
+#include "game/system/mode_checks_and_memory.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -72,16 +84,12 @@ struct VDelObj {
 #pragma cplusplus on
 struct VObj2809DC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 #pragma cplusplus reset
-extern void *CommentaryTask_Get(void);
 extern s32 CommentaryTask_GetFramesLeft(void *);
 extern void Fade_CoverWith(s32, s32, s32, s32);
 extern void SideChangeScene_StopSounds(void *);
-extern void *Scene_GetCamera(void *, s32);
-extern void *Stadium_Get(void);
 extern void CameraDirector_UseCamera(void *, void *);
 extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, s32);
-extern void FileList_SetLoading(void *, s32);
 extern void ModelSet_Destroy(void *, s32);
 
 typedef struct Unk28FA58Elem {
@@ -239,7 +247,6 @@ static inline s32 fn_1_290D50_ok(s32 i) {
 
 #pragma opt_unroll_loops off
 
-s32 Match_IsSuccessMode(void);
 
 #pragma dont_inline on
 
@@ -444,20 +451,14 @@ extern s32 FieldScene_CreateNodes(void *, s32);
 extern void *Ballpark_GetStadium(void);
 extern void Stadium_SetHighView(void *, s32);
 extern void Ballpark_SetFieldView(void *, s32);
-extern s32 Stadium_SetCrowdLevel();
-extern void Stadium_ShowOutside(void *);
 extern void *Ballpark_GetFieldingDugout(void *);
 extern void *Ballpark_GetBattingDugout(void *);
-extern void Replay_CloseSign(void *);
-extern s32 Rand_Range(s32);
 extern void *Ballpark_SetCrowdMood(void *, s32);
 extern void SideChangeCamera_StartHomeStands(void *);
 extern void SideChangeCamera_SetShot(void *, s32);
 extern void SideChangeCamera_StartRecorded(void *);
 extern void SideChangeCamera_StartMound(void *, f32 *);
 extern s32 SideChangeCamera_StartFollow(void *, s32, f32 *, f32);
-extern void *ModelDetail_Create(void *);
-extern void ModelDetail_SetCamera(void *, s32);
 extern void ModelDetail_SetOn(void *, s32);
 extern void SideChangeScene_OpenBoard(u8 *);
 void SideChangeScene_CopyPoint(f32 *__restrict, f32 *__restrict);
@@ -689,8 +690,6 @@ void fn_1_2AACB4(void *, void *);
 void fn_1_2AACBC(u8 *, u8);
 void SceneMan_Dress(void *, s32, void *, s32);
 void SceneMan_StartClip(void *, s32, s32, s32);
-void *BatModel_Create(void *);
-s32 BatModel_Attach(void *, s32, s32, s32);
 s32 Player_GetBatType(void *);
 void BatModel_SetType(void *, u8);
 void fn_1_319FE8(void *, s32);
@@ -857,9 +856,7 @@ extern void FieldScene_Update();
 extern void Camera_SaveProjection();
 extern void SideChangeScene_UpdateMen();
 extern void SideChangeScene_UpdateFirstInning();
-extern s32 BatModel_IsVisible();
 extern void Model_GetBoneTransform();
-extern void BatModel_SetTransform();
 /* Moves the scene of the change of sides one frame. */
 void SideChangeScene_Update(void *arg0) {
     u8 buf[0x30];
@@ -970,7 +967,6 @@ void SideChangeScene_UpdateFirstInning(S2AB578 *self) {
     u8 fn_1_2AB814(u8 *arg0);
     s32 SideChangeCamera_StartFirstInning();
     void *Ballpark_GetStadium(void);
-    s32 Stadium_SetCrowdLevel();
     s32 SideChangeWipe_IsCovering();
     s32 SideChangeWipe_Start();
     void* fn_1_2AB800(void);
@@ -1065,7 +1061,6 @@ extern "C" void fn_1_2AB81C(u8 *arg0) {
 extern f32 *Anim_GetHeadTurn(void *);
 extern void Anim_SetHeadTurn(void *, f32 *);
 extern void Math_CopyPoint(f32 *, f32 *);
-extern f32 Angle_Wrap(f32);
 #pragma fp_contract off
 /* Change of sides that follows the pitcher: he looks to one side and back while the others walk off. */
 void SideChangeScene_UpdatePitcherView(Scene_2AA25C *self) {
@@ -1121,8 +1116,6 @@ void SideChangeScene_CheckEnd(u8 *arg0) {
     }
 }
 
-extern void CommentaryTask_CallSideChange(void *);
-extern void *Announcer_Get(void);
 extern void Announcer_ForgetBatter(void *);
 extern s32 fn_1_234828(void *);
 extern void Announcer_CallHalfInning(void *);
@@ -1168,8 +1161,6 @@ void SideChangeScene_StopSounds(void *arg0) {
     }
 }
 
-extern s32 Fade_IsRunning(void);
-extern void fn_80044A08(void *, s32);
 extern void *InningBreakBoard_New(void *, s32);
 extern void *FieldScene_Destroy(void *, s32);
 #pragma cplusplus on

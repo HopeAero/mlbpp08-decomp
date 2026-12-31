@@ -4,6 +4,13 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/player_card.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
@@ -17,7 +24,6 @@ static inline void cp573174(void *dst, void *src) {
 
 extern void *PlayerTable_GetById(u32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void fn_1_14348(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 extern void Math_ClearVec4(void *);
 #pragma cplusplus on
@@ -63,12 +69,6 @@ extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8
 
 #pragma cplusplus on
 
-extern "C" void Screen_UpdateHide(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
 extern "C" void Screen_UpdateReturn(void *);
 
 #pragma cplusplus reset
@@ -104,7 +104,6 @@ extern "C" void Screen_UpdateReturn(void *);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -379,12 +378,9 @@ void SeasonLayout_GetPictureSpan(void *, void *, s32, s32);
 
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, void *, s32);
-void Math_SetRect(void *, f32, f32, f32, f32);
 s32 SeasonLayout_GetMarkerWidth(void *, s32, s32);
 s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void NumberText_SetColor(void *, s32);
 
 /* Finds where a picture belongs on a Season screen. */
 void SeasonLayout_GetPicturePosition(void *arg0, void *arg1, s32 arg2) {
@@ -501,7 +497,6 @@ s32 SeasonLayout_MeasureFirstPictureHeight(void *arg0) {
 void SeasonLayout_CalcNumberOverlayPosition(f32 *out, void *p, u8 *obj, s32 n) {
     s16 NumberText_GetSpacing(u8 *arg0);
     s32 NumberText_GetDefaultSpacing();
-    s32 NumberText_GetDigitSize();
     s16 a;
     s16 b;
     s16 hw = SeasonLayout_MeasurePictureStripWidth(p) / 2;
@@ -562,7 +557,6 @@ void SeasonLayout_GetColumnFirstCellPosition(f32 *arg0, void *arg1, s32 *arg2, s
 #pragma dont_inline on
 /* Tells whose logo or name to show for a team of the season: a club, its minor league team or an Arrange team. */
 s32 Season_GetShownTeam(s32 self, s32 bits, s32 mode) {
-    s32 ModeMatch_Get();
     s32 ModeMatch_UsesSeasonStats();
     s32 Season_GetClubId();
     s32 fn_1_CCBD8();
@@ -669,58 +663,27 @@ void SeasonTeamVoiceMenu_New(void *arg0) {
 extern void *lbl_1_data_149C48[64];
 void VoiceTeamMenu_Create(void *, s32);
 void VoiceTeamMenu_Destroy(void *, s32);
-void Player_Create(void *);
-void Player_Destroy(void *);
 extern void *SeasonTeamVoiceMenu_Destroy(void *arg0, s32 arg1);
 extern void Screen_ForgetChild(void);
 extern void Screen_RunState(void);
 extern void VoiceTeamMenu_Release(void);
 extern void VoiceTeamMenu_Init(void);
-extern void Screen_AreFilesReady(void);
 extern void VoiceTeamMenu_LoadFiles(void);
 extern void Screen_WaitFiles(void);
-extern void Screen_StartBuild(void);
 extern void VoiceTeamMenu_Build(void);
-extern void Screen_UpdateEnter(void);
 extern void VoiceTeamMenu_Update(void);
 extern void Screen_UpdateLeave(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
 extern void LineupMenu_UpdateSheet(void);
 extern void Screen_EndSheet(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
 extern void VoiceTeamMenu_UpdateHidden(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void MenuScreen_HideSheet(void);
-extern void Screen_ShowMainLayers(void);
 extern void Screen_Suspend(void);
 extern void Screen_Resume(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_14344(void);
 extern void VoiceTeamMenu_Refresh(void);
-extern void Screen_StartSlideIn(void);
-extern void fn_1_14340(void);
 extern void VoiceTeamMenu_ReturnFromVoiceMenu(void);
-extern void Screen_IsEnterOver(void);
 extern void VoiceTeamMenu_StartLeave(void);
-extern void fn_1_14338(void);
-extern void fn_1_14334(void);
-extern void Screen_StartSlideOut(void);
-extern void fn_1_14330(void);
-extern void Screen_IsLeaveOver(void);
 extern void VoiceTeamMenu_SelectOption(void);
-extern void Screen_GoBack(void);
-extern void Screen_SetNextScene(void);
-extern void fn_1_14320(void);
 extern void Screen_GoToNextScene(void);
-extern void fn_1_F68F0(void);
-extern void fn_1_10CA0(void);
-extern void MenuScreen_BuildBackground(void);
 extern void LineupMenu_BuildParts(void);
-extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
 extern void SeasonTeamVoiceMenu_LoadRosterCopies();
 extern void VoiceTeamMenu_BuildButton(void);
@@ -805,12 +768,10 @@ extern s32 Roster_FindPlayer(void *, u32);
 extern s32 Contract_GetYearsWithTeam(u32);
 extern s32 Contract_GetSalary(void *);
 extern void PlayerCard_SetPackedPlayerWithContract(void *, void *, void *, void *, u8, u16);
-extern u8 Condition_GetInjuryType(u32 *);
 extern void PlayerCard_SetInjury(void *, u8);
 extern u8 PackedPlayer_GetMainPosition(void *);
 extern void PlayerCard_SetSide(void *, s32);
 extern s32 Player_GetConditionData();
-extern u8 Condition_GetInjury();
 void *VoiceChoiceList_GetAt(void *, s32);
 /* Retrieves the voice choices stored for one player. */
 void **SeasonTeamVoiceMenu_GetPlayerVoiceChoices(void *arg0, s32 arg1) {

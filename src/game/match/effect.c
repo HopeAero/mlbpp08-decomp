@@ -7,6 +7,12 @@
 #include "engine/memory.h"
 #include "game/match/at_bat/at_bat_scene.h"
 #include "game/match/game_root.h"
+#include "engine/file/flip_sprite.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/mtx.h"
+#include "engine/math/vec.h"
+#include "game/roster/player_card.h"
+#include "game/system/mode_checks_and_memory.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -163,7 +169,6 @@ struct Outer2ED15C {
 #pragma always_inline reset
 #pragma cplusplus reset
 extern u8 *gMatch;
-extern s32 Match_IsHomeRunMode(void);
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
@@ -894,7 +899,6 @@ static inline f32 *Set3168CC(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[0] = x; v[1
 #pragma dont_inline on
 #pragma cplusplus reset
 
-extern "C" void Vec4_Set(void *, f32, f32, f32, f32);
 extern "C" void Vec_NormalizeSelf(void *);
 
 #pragma cplusplus reset
@@ -922,24 +926,13 @@ extern void Effect_ForgetMarkedFielder(void);
 extern s32 Effect_SpinRegret(void *);
 extern void *gField;
 extern u8 lbl_1_bss_11FF8[8];
-extern s32 FlipSprite_GetAge(void *);
-extern void FlipSprite_SetUpdateFunc(void *, s32);
-extern void FlipSprite_SetEndFunc(void *, s32);
 extern f32 *FlipSprite_GetWork(void *);
 extern f32 *FlipSprite_GetModelNode(void *);
-extern f32 Random_GetFloatAroundZero(f32);
-extern void *FlipSprite_Create(void *);
-extern void FlipSprite_Load(void *, s32, s32, s32, s32, s32);
 extern void FlipSprite_Show(void *, s32);
-extern void FlipSprite_SetLifetime(void *, s32);
 void Effect_SetPlace(s32 unused, f32 *out, f32 x, f32 y, f32 z);
-extern void FlipSprite_SetBillboard(void *, s32);
-extern void *RenderState_GetAlphaTested(void);
 extern void ModelNode_SetRenderState(void *, void *);
 extern f32 lbl_1_data_125658[16];
 extern f32 lbl_1_data_125698[5];
-extern s32 FlipSprite_GetFrame(void *);
-extern f32 FlipSprite_GetSpeed(void *);
 
 /* Moves a cloud of dust with the wind. */
 s32 Effect_DriftDust(void *arg0) {
@@ -2403,7 +2396,6 @@ extern "C" s16 Math_CenterWholeDegrees(s32 angle) {
 #pragma cplusplus reset
 
 extern void fn_1_32EB0(void);
-extern void UpdateTask_End_4B1C(void);
 
 f32 lbl_1_data_125658[16] = {
     0.0f, 1.0f, 0.7f, 0.7f, 1.0f, 0.0f, 0.7f, -0.7f, 0.0f, -1.0f, -0.7f, -0.7f, -1.0f, 0.0f, -0.7f, 0.7f

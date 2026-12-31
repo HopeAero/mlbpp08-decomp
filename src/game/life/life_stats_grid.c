@@ -5,6 +5,20 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "engine/math/vec.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/form_menu.h"
+#include "game/life/life_advantage_panel.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_matchups.h"
+#include "game/life/life_position_panel.h"
+#include "game/life/life_stats.h"
+#include "game/life/life_stats_cells.h"
+#include "game/life/life_team_role.h"
+#include "game/life/life_trait_panel.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/team_player_info_list.h"
+#include "game/ui/number_text.h"
 
 const D7CF0_Pair lbl_1_rodata_2F750[30] = {
     { 2, 0x40000AC8 }, { 3, 0x40000B10 }, { 5, 0x40000BA0 },
@@ -46,7 +60,6 @@ s32 s_table4D0774_headsB_13F148[6] = {
 s32 s_table4D0774_headsC_13F160[2] = { 0x400739CC, 0x400739D0 };
 s32 s_table4D0774_style_13F168 = 1;
 extern void NumberTextList_Create(void *);
-extern void PanelPictureList_Create(void *);
 extern void PlayerNumberList_Create(void *);
 #pragma cplusplus on
 extern "C" inline void *LifeStatsGrid_InitSetup(void *);
@@ -245,10 +258,8 @@ void LifeStatLine_AddEarnedRuns(void *, int);
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
-void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -305,17 +316,6 @@ static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
 extern "C" {
 }
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class Vt3474C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(void *, int);
-};
-extern "C" Vt3474C *Season_GetMode(void);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -597,13 +597,6 @@ extern "C" s32 *LifeStatsIconListIter_GetValue(void *arg0);
 extern "C" void LifeStatsIconListIter_Copy(s32 *arg0, const s32 *arg1);
 extern "C" void LifeStatsIconList_GetBegin(void *arg0, u32 arg1);
 extern "C" void LifeStatsIconListIter_InitNull(void *arg0);
-extern "C" s32 PanelPictureIter_NotEqual(...);
-extern "C" s32 PanelPictureList_End(...);
-extern "C" s32 PanelPictureIter_Next(...);
-extern "C" s32 PanelPictureIter_Get(...);
-extern "C" s32 PanelPictureIter_Copy(...);
-extern "C" s32 PanelPictureList_Begin(...);
-extern "C" s32 PanelPictureIter_Clear(...);
 extern "C" s32 NumberTextIter_NotEqual(...);
 extern "C" s32 NumberTextList_End(...);
 extern "C" s32 NumberTextIter_Next(...);
@@ -777,8 +770,6 @@ s32 LifeStatsGrid_SetPoint(void* arg0) {
     return Pane_SetPos((u8*)arg0 + 0x40);
 }
 
-extern void *LifeStatsCells_GetHeader(void *);
-extern void *LifeStatsCells_GetRow(void *, u8);
 /* Stops a table of statistics from reading the buttons. */
 void LifeStatsGrid_SetStill(void *arg0, u8 arg1) {
     *(u8 *)((char *)arg0 + 0x994) = arg1;
@@ -821,7 +812,6 @@ extern "C" int LifeStatsGrid_IsMoving(void *arg0) {
 
 extern "C" s32 LifePitchingStatsMenu_GetReturnScene(void);
 extern "C" s32 LifeBattingStatsMenu_GetReturnScene(void);
-extern "C" void *Season_GetCalendar(void);
 extern "C" s32 Season_GetLastSeasonIndex(void *);
 extern "C" void *Life_GetRetirementData(void);
 extern "C" u8 LifeRetirement_GetYearIndex(void *);
@@ -902,7 +892,6 @@ extern "C" VCls1C_4CC *ScrollList_New(void *, void *, int);
 extern "C" void ScrollListBase_SetCullAxes(void *, int);
 extern "C" void ColumnWidthList_ClearAll(void *);
 extern "C" void ColumnStyleList_ClearAll(void *);
-extern "C" void *fn_1_4D7970(u8 *);
 extern "C" void ColumnWidthList_GetAt(void *, u32);
 extern "C" void Pane_SetClipping(void *, int);
 extern "C" Obj4CD330 *CursorFrame_New(void *, int);
@@ -917,16 +906,13 @@ extern "C" void *Picture_AddEmpty(s32);
 extern "C" s32 *LifeStatsClubList_GetAt(void *, u32);
 extern "C" void PanelPictureList_Append(void *, void **);
 extern "C" int LifeStatsClubList_GetCount(int *);
-extern "C" void *LifeStats_CopyMatchupList(void *, s32);
 extern "C" u16 *fn_1_87ED4(void *, u32);
 extern "C" u16 *LifeStats_GetVersusPlayer(u16);
-extern "C" void *PlayerNameCard_New(void *);
 extern "C" void PlayerNameCard_ShowPlayer(void *, u16);
 extern "C" void PlayerNameCard_ShowTeam(void *, void *);
 extern "C" void PlayerNameCard_PlaceParts(void *, int, s32 *);
 extern "C" void LifeStatsIconList_Add(void);
 extern "C" s32 fn_1_873A4(void *);
-extern "C" void *IdList_Destroy(void *, int);
 extern "C" u8 *PlayerNumberList_GetSlot(void *, u32);
 extern "C" int PlayerNumberList_GetCount(int *);
 extern "C" s32 LifeStatsGrid_HasTotalRow(void *);
@@ -935,28 +921,12 @@ extern "C" void *LifeStatsGrid_GetColumn(void *, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void Math_CopyPoint(void *, s32);
 extern "C" void Pane_AddPosXY(void *, f32, f32);
-extern "C" void *NumberText_Create(void *, int, int);
 extern "C" void NumberText_SetAlign(void *, int);
 extern "C" void Life_GetSeasonStat(void *, void *);
-extern "C" void LifeStats_GetTotalUpTo(void *, void *);
-extern "C" s32 LifeStats_IsStatKnown(u32, int);
-extern "C" void Life_GetMinorsStat(void *);
-extern "C" s32 LifeStats_GetScoringRunnersStat(s32, s32);
-extern "C" s32 LifeStats_GetScoringRunnersStatUpTo(u32, s16);
 extern "C" void *Life_FindClubIndex(u8);
-extern "C" s32 LifeStats_GetVersusClubStat(u32, void *, void *);
-extern "C" s32 LifeStats_GetVersusClubStatUpTo(u32, void *, void *);
-extern "C" s32 LifeStats_GetVersusPlayerStat(u32, void *);
-extern "C" s32 LifeStats_GetAllStarStat(u32, void *);
-extern "C" s32 LifeStats_GetWorldSeriesStat(u32, void *);
-extern "C" s32 LifeStats_GetPostseasonStat(u32, void *);
-extern "C" s32 LifeStats_GetLastFiveStat(u32);
 extern "C" void LifeStatsTable_WriteNumber(void *, s32, s32);
 extern "C" void NumberTextList_Add(void);
 extern "C" void RowWidget_PlaceNumber(void *, u32, void *, u8);
-extern "C" void Vec_SubtractSelf(void *, void *);
-extern "C" void *LifeTextFrame_New(void *, s32, s32, s32);
-extern "C" void LifeTextFrame_SetLineCount(void *, s32);
 extern "C" void LifeStatsGrid_ShowVisibleCells(void *);
 extern "C" void LifeStatsGrid_ShowColumnHelp(void *);
 extern "C" void *TableLayout_Destroy(void *, int);
@@ -1509,9 +1479,7 @@ void LifeStatsGrid_SetLayout(void *arg0, void *arg1) {
     LifeStatsLayout_Copy((Unk4D1F98 *)((char *)arg0 + 0x998), (Unk4D1F98 *)arg1);
 }
 
-extern void *LifeStats_CopyMatchupList(void *, s32);
 extern s32 fn_1_873A4(void *);
-extern void *IdList_Destroy(void *, int);
 extern int PlayerNumberList_GetCount(int *);
 extern int LifeStatsClubList_GetCount(int *);
 /* Tells if a table ends with the total of these seasons. */
@@ -1732,7 +1700,6 @@ void NumberTextList_GetAt(void *arg0) {
 extern "C" void LifeStatsGrid_FillClubs(void *self, s16 count) {
     void *Life_FindClubIndex(u8);
     void *LifeStats_GetVersusClub(s32, void *);
-    s32 LifeStatLine_IsPlayed(void *);
     void LifeStatsClubList_Add(void *);
     s32 last = count - 1;
     u32 k;
@@ -1773,7 +1740,6 @@ void LifeStatsClubList_Add(void *arg0) {
 extern void *LifeStats_GetAllStar(s32);
 extern void *LifeStats_GetPostseason(s32);
 extern void *LifeStats_GetWorldSeries(s32);
-extern s32 LifeStatLine_IsPlayed(void *);
 /* Finds the seasons that have a row in the table. */
 void LifeStatsGrid_FillYears(void * self_, s16 n_) {
     u8 * self = (u8 *)self_;
@@ -2446,9 +2412,6 @@ void LifeStatsKeeper_AddPitching(void *, char *, void *, s32);
 void LifeStatsKeeper_AddBatting(void *, char *, const u8 *, s32);
 s32 Life_GetSeasonStats(void);
 void LifeStats_SetSeason(s32, s32);
-s32 LifeSeason_IsSkipping(void);
-void LifeDifficulty_AddMatch(void *, u8 *, u8 *);
-void LifeStats_UpdateStreaks(void *, void *, void *);
 #pragma use_lmw_stmw on
 /* Notes a match of the regular season: his numbers, the club, the rivals, the difficulty and his streaks. */
 void LifeStatsKeeper_StoreRegular(void *arg0, char *arg1) {
@@ -2887,7 +2850,6 @@ void LifeStatsKeeper_ReviewDay(void *arg0, void *arg1, void *arg2, void *arg3, s
     extern int Season_IsRuleDay();
     extern s32 Season_GetEventDate(void *, s32);
     extern void *Season_GetToday(void);
-    extern void *Season_GetCalendar(void);
     extern void Life_KeepDayStats(void *, void *, void *, void *, s32);
     extern void **LifeMatchExp_Create(void **);
     extern int LifeMatchExp_Destroy(void **, int);
@@ -2933,9 +2895,6 @@ void LifeStatsKeeper_ReviewDay(void *arg0, void *arg1, void *arg2, void *arg3, s
 }
 #pragma use_lmw_stmw reset
 
-extern void Life_FillCareerLine(void);
-extern void Life_NoteTeamMatch(void);
-extern void fn_1_4D5EE4(void);
 void *lbl_1_data_13F16C[3] = { 0, 0, (void *)fn_1_D8C84 };
 void *lbl_1_data_13F178[16] = {
     0, 0, (void *)LifeStatsGrid_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifeStatsGrid_Update,

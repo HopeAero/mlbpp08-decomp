@@ -13,6 +13,27 @@
 #include "pair.h"
 #include "game/match/game_root.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/camera.h"
+#include "engine/math/vec.h"
+#include "engine/system/scene.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/menu/card_team_menu.h"
+#include "game/menu/shop_item_rows.h"
+#include "game/menu/shop_menu.h"
+#include "game/menu/shop_menu_lists.h"
+#include "game/model/model.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/save_block.h"
+#include "game/save/unlocked_extras.h"
+#include "game/season/ui/travel_map.h"
+#include "game/sound/commentary.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
+#include "game/ui/text_window.h"
 extern void MenuPitcherAnim_Update(void *);
 extern void MenuBatterAnim_Update(void *);
 extern void ShopMenu_BuildParts(void *menu);
@@ -38,12 +59,7 @@ extern s32 ShopItem_GetTalkLine(void *arg0);
 extern s32 fn_1_6DF114(s32 arg0);
 extern int CardList_GetCount(int *arg0);
 extern s32 Shop_GetDoubles(void *arg0);
-extern void ShopCart_IsUnavailable(void);
-extern void ShopCart_GetAmount(void);
-extern void ShopCart_IsOwned(void);
-extern void *ShopSubitemRow_New(s32 arg0);
 typedef struct { s32 w[5]; } Rod6DD320;
-extern void MenuScreen_Init(void *);
 extern void fn_1_16070(void *, s32);
 #pragma cplusplus on
 struct Obj6DB3E0 {
@@ -63,7 +79,6 @@ struct Obj6DB3E0 {
 };
 #pragma cplusplus reset
 
-extern void Slide_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void ShopMenu_RefreshHelpBar(void *);
 extern s32 ShopRowList_GetCount(void *);
@@ -83,10 +98,6 @@ void ShopMenu_BuildModels(void *menu);
 void ShopMenu_WaitModels();
 void ShopMenu_UpdatePreview(void *menu);
 extern u8 lbl_1_data_1644F8[12];
-void *CardList_Init(void *);
-void *CardList_DestroyBase(void *, int);
-int CardList_FreeBlocks(void *);
-void CardList_Clear(void *);
 extern u8 gUnlockedExtras[];
 void ScrollBar_Show(s32, s32);
 void *ShopCart_GetEntry(void);
@@ -142,8 +153,6 @@ public:
     virtual int vf40();
 };
 #pragma cplusplus reset
-void *ShopRowList_Init(void *);
-void *ShopMenu_Create(void *);
 extern void *lbl_1_data_1644EC[];
 extern void NumberText_SetValue(void *, u32, u32, s32);
 #pragma cplusplus on
@@ -173,7 +182,6 @@ struct VObjC0 {
 extern void Math_ClearVec4(void *);
 extern void *ShopNotices_Get(void);
 extern void *TextWindow_New(s32, void *, s32, s32, s32);
-extern void TextWindow_SetPosXY(void *, f32, f32);
 extern void fn_1_2809D8(void *, s32);
 extern void TextWindow_SetLetterSpacing(void *, s32);
 extern void TextWindow_SetFastTextAllowed(void *, s32);
@@ -277,7 +285,6 @@ int NoticeQueue_CountEntries(void *);
 
 #pragma use_lmw_stmw on
 
-extern void Slide_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, int, int);
 
 #pragma function_align 4
@@ -303,7 +310,6 @@ public:
 
 #pragma cplusplus reset
 
-extern u8 ShopCartEntry_GetAmount(u8 *);
 
 #pragma cplusplus on
 
@@ -314,9 +320,7 @@ extern u8 ShopCartEntry_GetAmount(u8 *);
 
 #pragma cplusplus reset
 
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void NumberText_SetSpacing(void *, s32);
 
 #pragma cplusplus reset
 
@@ -327,7 +331,6 @@ extern "C" void NumberText_SetSpacing(void *, s32);
 extern void *ShopItem_Get(void *);
 extern s32 ShopItem_GetKind(void *);
 extern s32 ShopWallet_CanAfford(void *, s32);
-s32 ShopItem_GetPrice(void *);
 
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6DAA8C;
 typedef struct {
@@ -419,15 +422,12 @@ void * ShopMenu_Create(void * self_) {
     void *ShopRowList_Create(void *arg0);
     void *ShopCardDraw_Create(void *arg0);
     Menu6DAA8C * self = (Menu6DAA8C *)self_;
-    extern void *MenuScreen_Create(void *);
     extern void *GlyphText_Create(void *);
-    extern void *Scene_Init(void *);
     extern void *Camera_Create(void *);
     extern void *AmbientLight_Init(void *);
     extern void DirectionalLight_Init(void);
     extern void DirectionalLight_Destroy(void);
     extern void *ModelSet_Create(void *);
-    extern void *MenuBatterModel_Create(void *);
     extern void *MenuBatterAnim_Create(void *);
     extern void *MenuPitcherAnim_Create(void *);
     extern void *Math_SetVec4(void *, f32, f32, f32);
@@ -519,8 +519,6 @@ void * ShopMenu_Create(void * self_) {
     return self;
 }
 
-void ShopCardDraw_Clear(void *arg0);
-void *CardList_Create(void *arg0);
 void *ShopCardDraw_Create(void *arg0) {
     CardList_Create(arg0);
     ShopCardDraw_Clear(arg0);
@@ -571,7 +569,6 @@ void *ShopRowList_Create(void *arg0) {
     return arg0;
 }
 
-void *ShopRowList_DestroyBase(void *, int);
 void *ShopRowList_Destroy(register void *arg0, register int arg1) {
     if (arg0 != 0) {
         ShopRowList_DestroyBase(arg0, -1);
@@ -646,7 +643,6 @@ struct Menu6DAEEC {
     u8 batting[0x6C];
 };
 extern "C" {
-void Slide_Destroy(void *, int);
 void ShopNotices_Close(void);
 void *ShopCardDraw_Destroy(register void *arg0, register int arg1);
 void *ShopRowList_Destroy(register void *arg0, register int arg1);
@@ -656,7 +652,6 @@ void __destroy_arr(void *, void *, int, int);
 extern void *lbl_1_data_164410[];
 void ShopCart_Close(void);
 void ShopWallet_Free(void);
-void Shop_FreeCardPool(void);
 void *MenuPitcherAnim_Destroy(void *, s32);
 void *MenuBatterAnim_Destroy(void *, s32);
 void *MenuBatterModel_Destroy(void *, s32);
@@ -664,9 +659,7 @@ void *ModelSet_Destroy(void *, s32);
 void DirectionalLight_Destroy(void);
 void *AmbientLight_Destroy(void *, s32);
 void *Camera_Destroy(void *, s32);
-void *Scene_Destroy(void *, s32);
 void GlyphText_Destroy(void *, s32);
-void *MenuScreen_Destroy(void *, s32);
 }
 /* deletes the parts made by the menu, then takes down its own members; frees the menu when mode is above 0 */
 extern "C" void *ShopMenu_Destroy(Menu6DAEEC *self, s32 mode) {
@@ -782,7 +775,6 @@ void ShopMenu_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-void *FileData_GetAddress(s32, s32);
 void ShopMenu_Build(u8 *arg0) {
     MenuScreen_Build(arg0);
     ShopWallet_Load();
@@ -931,8 +923,6 @@ void ShopMenu_StartLeave(u8 *arg0);
 void ShopMenu_StartSave(void *arg0);
 void ShopMenu_FinishSave(void *arg0);
 void ShopMenu_UpdateModels(void *arg0);
-void* ExtrasSave_Get(void);
-void ExtrasSave_StartSave(void *arg0);
 void *ShopWallet_Get(void *);
 void *ShopCart_Get(void);
 s32 Input_IsUpPressed(s32);
@@ -946,8 +936,6 @@ void Screen_Update(void *);
 void TextWindow_SetVisible(void *, s32);
 s32 YesNoWindow_IsWaiting(void *);
 s32 YesNoWindow_ReadAnswer(void *);
-void CardTeamMenu_SetFromShop(s32);
-void ButtonIcon_SetPressed(void *, s32);
 void CursorFrame_SetStill(void *, u8);
 s32 ShopCardThrow_Update(void *);
 s32 ShopItem_GetSubgroup(s32);
@@ -1399,7 +1387,6 @@ extern "C" {
 void ScrollBar_Show(s32, s32);
 void NumberText_SetAlign(void *, s32);
 void *TextWindow_New(s32, void *, s32, s32, s32);
-void TextWindow_SetPosXY(void *, f32, f32);
 void TextWindow_SetLetterSpacing(void *, s32);
 void fn_1_2809D8(void *, s32);
 void TextWindow_SetFastTextAllowed(void *, s32);
@@ -1409,9 +1396,7 @@ void ShopMenu_SetCategory(u8 *arg0, u32 arg1);
 void ShopMenu_ShowVisibleRows(u8 *arg0);
 void ShopMenu_RefreshPoints(u8 *arg0);
 void ShopMenu_RefreshDoubles(u8 *arg0);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetValue(void *, u32, u32, s32);
-void NumberText_SetSpacing(void *, s32);
 void Screen_AddPicture(void *, s32, s32, s32);
 void Screen_AddPictureGroup(void *, s32, s32, s32);
 void *Screen_GetLayer(void *, s32);
@@ -1426,18 +1411,13 @@ Part6DC450 *Screen_CreatePanel(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void ScrollBar_SetPos(void *, f32, f32);
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-void *Screen_CreateButtonIcon(void *, s32);
-void *ButtonPicture_New(void *);
 void ButtonPicture_SetButton(void *, s32, s32);
 void *ShopCardThrow_New(void *);
-void Shop_FillCardPool(void);
 void ShopMenu_PlaceCursor(struct Menu6DDAC4 *);
 void ShopMenu_RefreshButtons(struct Menu6DE180 *);
 void ShopMenu_RefreshTalk(struct Menu6DED84 *);
 void fn_1_71920(void *, s16 *);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
-s32 Input_IsWiiRemote(s32);
 s16 *Picture_ResolveData(s32, s32);
 }
 /* makes every part of the menu: the main rows, the two lists with their bars and arrows, the help window and the text panels */
@@ -1668,7 +1648,6 @@ void ShopMenu_SetCategory(u8 *arg0, u32 arg1) {
     }
 }
 
-int ShopRowList_ReadCount(int *);
 s32 ShopRowList_GetCount(void *arg0) {
     return ShopRowList_ReadCount(arg0);
 }
@@ -1722,7 +1701,6 @@ extern "C" void ShopMenu_OpenGroup(u8 *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void ShopMenu_ClearItems(u8 *);
 extern "C" void ShopGroup_GetItemRange(s32 *, s32 *, s32);
-extern "C" void *ShopItemRow_New(s32);
 extern "C" s32 ShopRowList_GetCount(void *);
 extern "C" void ShopRowList_Add(void *, void *);
 extern "C" void ShopMenu_RefreshRows(void *);
@@ -1804,9 +1782,7 @@ void ShopRowIter_Clear(void *arg0) {
 }
 
 void ShopRowIter_Set(void *arg0, s32 arg1, s32 arg2);
-s32 *ShopRowList_FindEntry(void *, u32);
 s32 ShopRowList_GetCount(void *);
-int ShopRowList_FreeBlocks(void *);
 
 void ShopRowList_GetBegin(void *arg0, s32 arg1) {
     ShopRowIter_Set(arg0, 0, arg1);
@@ -1847,7 +1823,6 @@ void ShopRowList_Clear(void *arg0) {
 
 extern u8 lbl_1_bss_232A2[8];
 int fn_1_6DD9E0(void);
-extern s32 fn_1_6D585C(s32);
 #pragma cplusplus on
 extern "C" void ShopMenu_ClearSubitems(u8 *arg0);
 extern "C" void ShopMenu_FillSubitems(u8 *arg0, s32 arg1) {
@@ -2119,7 +2094,6 @@ struct Menu6DE180 {
     Part6DE180 *mark[3];
 };
 extern "C" void CursorFrame_SetStill(void *, u8);
-extern "C" void ButtonIcon_SetPressed(void *, s32);
 extern "C" void ButtonIcon_SetKind(void *, s32);
 /* shows the hand, the arrows and the marks that go with the list in use */
 extern "C" void ShopMenu_RefreshButtons(Menu6DE180 *self) {
@@ -2351,9 +2325,6 @@ s32 ShopWallet_GetCost(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 8);
 }
 
-extern void Screen_ClearHelpBar(void *);
-extern void Screen_FinishHelpBar(void *);
-extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpLabel(void *, s32, s32, s32);
 void ShopMenu_RefreshHelpBar(void *arg0) {
     s32 state;
@@ -2836,11 +2807,9 @@ void Model_SetAccessory1(void *, s32);
 void Model_SetAccessory2(void *, s32);
 void Model_SetExpression(void *, s32);
 void Model_SetSkinColor(void *, s32);
-void Model_SetFace(void *, s32);
 void Model_SetUniform(void *, void *);
 void Model_SetLoadsOwnFiles(void *, s32);
 void Model_SetFieldRole(void *, s32);
-void MenuBatterModel_SetSide(void *, s32);
 void MenuBatterModel_SetBatType(void *, s32);
 void ModelSet_Init(void *, void *, s32);
 void *Look_GetSpecialUniform(s32, s32);
@@ -2849,13 +2818,11 @@ s32 Screen_GetPixelHeight(void *);
 void *Math_SetVec4(void *, f32, f32, f32);
 void Node_SetColor(void *, void *);
 void Camera_SetFov(void *, f32);
-void Camera_SetOffset(void *, f32, f32);
 void Camera_SetScissor(void *, void *);
 void Camera_SetMode(void *, s32);
 void Camera_SetEye(void *, void *);
 void Camera_SetTarget(void *, void *);
 void Camera_SetUp(void *, void *);
-void Vec4_Set(void *, f32, f32, f32, f32);
 void Vec_NormalizeSelf(void *);
 }
 /* sets up the camera, the lights and the two players, one that throws and one that bats */
@@ -3019,7 +2986,6 @@ void ShopGroup_GetItemRange(s32 *, s32 *, s32);
 s32 ShopItem_GetPitchingForm(s32 key);
 s32 ShopItem_GetBattingForm(s32 key);
 s32 ShopMenu_GetSelectedItem(u8 *arg0);
-s32 Anim_IsMoverMirrored(void *);
 void MenuBatterAnim_Update(void *);
 void MenuBatterAnim_RepeatFromStance(void *);
 s32 MenuBatterAnim_IsDemoOver(void *);
@@ -3027,11 +2993,9 @@ void MenuPitcherAnim_Update(void *);
 s32 MenuPitcherAnim_IsDemoOver(void *);
 void Model_SetRotation(void *, void *);
 void *Uniform_GetClubUniform(s32, s32);
-f32 fn_1_18A9D0(f32);
 void *fn_1_2BDF98(void *);
 void *Math_CopyPoint(void *, void *);
 void ShopMenu_ResetPreview(u8 *self);
-f32 Math_SinFloat(f32);
 void Mtx_MultVec(void *, void *, void *);
 void *Mtx_MakeRotationY(void *, f32);
 }
@@ -3152,7 +3116,6 @@ s32 ShopNoticeValue_GetSize(void) {
     return 8;
 }
 
-void *ShopNoticeValue_Copy(void *, void *);
 void *ShopNoticeValue_Clone(void *arg0) {
     void *p = Memory_NewInHeap(8, 1);
     if (p != 0) {
@@ -3162,12 +3125,6 @@ void *ShopNoticeValue_Clone(void *arg0) {
     return p;
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
@@ -3178,7 +3135,6 @@ extern void Screen_Resume(void);
 extern void Screen_RunState(void);
 extern void Screen_SetNextScene(void);
 extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
 extern void Screen_StartSlideIn(void);
 extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
@@ -3200,11 +3156,6 @@ extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_230DD0(void);
 extern void ShopNoticeValue_GetData(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_1643E8[5] = { 0, 0, (void *)ShopNoticeValue_GetData, (void *)ShopNoticeValue_GetSize, (void *)ShopNoticeValue_Clone };
 #pragma explicit_zero_data on
 s32 lbl_1_data_1643FC[5] = { 0 };

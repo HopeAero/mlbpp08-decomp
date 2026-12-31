@@ -6,6 +6,10 @@
 #include "game/match/match_load.h"
 #include "game/match/scene_man.h"
 #include "game/match/scene_party.h"
+#include "engine/gfx/random.h"
+#include "game/model/field_model.h"
+#include "game/model/model.h"
+#include "game/model/model_set.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -33,7 +37,6 @@ struct VObj2F4F00 {
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
-void DressedFieldModel_SetClip(u8 *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus on
 struct Party31FB;
 struct Part31FB;
@@ -42,8 +45,6 @@ extern "C" void SceneParty_SetPlayers(Party31FB *, Part31FB *, s32);
 extern u8 lbl_1_data_125828[];
 extern s32 lbl_1_data_125820[2];
 extern s32 lbl_1_data_125810[4];
-extern s32 Random_GetBelow(s32);
-extern void BatModel_Destroy(void *, s32);
 #pragma cplusplus on
 struct ObjVt31F114 { virtual void vf08(int); };
 struct VObj31F598 {
@@ -939,7 +940,6 @@ static inline f32 *Set3168CC(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[0] = x; v[1
 
 #pragma cplusplus reset
 
-extern s32 DressedFieldModel_AdvanceMotion(u8 *arg0, int arg1, f32 arg2);
 
 typedef struct {
     void *a;
@@ -982,7 +982,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V31C858;
 
 #pragma use_lmw_stmw reset
 
-extern void BatModel_Create(void *);
 
 /* Makes the group of up to ten players shown in a scene between plays. */
 void *SceneParty_Create(void *arg0) {
@@ -1129,9 +1128,7 @@ extern "C" int SceneParty_StartPart(Pm31F530 *self, int idx) {
 }
 
 #pragma optimize_for_size on
-extern "C" s32 BatModel_IsVisible(void *);
 extern "C" void Model_GetBoneTransform(void *, void *, s32);
-extern "C" void BatModel_SetTransform(void *, void *);
 /* Moves the players of the scene for one frame and tells whether any is still moving. */
 extern "C" s32 SceneParty_Update(u8 *arg0) {
     u8 *p = arg0;
@@ -1353,7 +1350,6 @@ extern "C" s32 SceneParty_GetRole(void *self, u32 arg1) {
     }
     return 5;
 }
-extern "C" void fn_1_319FE8(u8 *arg0, s32 arg1);
 typedef struct { u8 id; u8 type; u8 pad[4]; } E31FE6C;
 typedef struct { u8 p[8]; E31FE6C e[10]; } B31FE6C;
 typedef struct { u8 p0[0x4c]; u16 code; u8 p1[3]; u8 x51; u8 p2[0x1d]; u8 x6f; } P31FE6C;
@@ -1376,11 +1372,8 @@ static inline void Has31FE6C(u8 kind, u16 code, s32 *flag) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma optimize_for_size off
-extern "C" void *ModelSet_GetScene(void *);
 extern "C" void Model_SetCatcherGear(void *, s32);
 extern "C" void Model_SetGloveShape(void *, s32);
-extern "C" void Model_SetSide(void *, s32);
-extern "C" void BatModel_Attach(void *, void *, void *, s32);
 extern "C" void BatModel_SetType(void *, u8);
 #pragma ppc_iro_level 1
 /* gives a player and a motion to each figure of the party */
@@ -1481,7 +1474,6 @@ extern "C" void SceneParty_ShowLastOut(S31FE6C *self) {
 #pragma dont_inline reset
 
 extern u8 lbl_1_data_125808[];
-void fn_1_319FE8(u8 *arg0, s32 arg1);
 /* End of the match, part 1: the batter of the last out. */
 extern "C" void SceneParty_ShowLastBatter(u8 *arg0) {
     SceneParty_SetPlayers((struct Party31FB *)arg0, (struct Part31FB *)lbl_1_data_125808, 1); fn_1_319FE8(*(u8 **)(arg0 + 4), 0);

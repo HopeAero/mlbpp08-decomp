@@ -4,6 +4,22 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/league/league_schedule.h"
+#include "game/league/league_stats_menu.h"
+#include "game/life/life_team_role.h"
+#include "game/life/life_trait_panel.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/season/day_simulator.h"
+#include "game/season/message_queue.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/schedule.h"
+#include "game/season/schedule_maker.h"
+#include "game/season/trade.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/calendar_month.h"
+#include "game/season/ui/season_own_part_panel.h"
+#include "game/system/mode_checks_and_memory.h"
 extern void Player_KeepLastTitles(void *);
 extern void Player_SetTitlePlace(void *, s32, s32);
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
@@ -51,7 +67,6 @@ static inline s32 WeekEndDay(s32 week) {
 extern u32 Season_GetToday(void);
 void Schedule_FindScheduledRival(u32, void *, s32 *, s32 *);
 s32 SeasonOptions_IsDraftOn(void);
-extern void *Season_GetUserTeam(void);
 s32 Team_GetLeague(void *);
 
 s32 fn_1_62AB40();
@@ -59,7 +74,6 @@ s32 fn_1_62AB40();
 struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidates */
 struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 vf10(void *); };   /* 0x81049DDC: +0xC age of a player id, +0x10 a number of a record (draft row; probably its age) */
 #pragma cplusplus reset
-extern void Awards_RemovePlayer(s32, s32);
 extern u8 *AllStar_GetCandidate(s32, s32, s32);
 extern u8 *AllStar_GetPlayerEntry(s32 *, s32);
 extern void *memset(void *, int, unsigned long);
@@ -94,7 +108,6 @@ extern s32 lbl_1_data_156970[3]; /* picture for values[0] above, equal to or bel
 extern s32 lbl_1_data_15697C[1];
 typedef struct { s32 a : 4; s32 b : 4; s32 c : 16; u32 rest : 8; } Bits62B0;
 typedef struct { u32 kind : 8; u8 val; } Slot62CF;
-extern void StandingsEntry_Copy(s32 *, s32 *);
 #pragma cplusplus on
 class Obj63999C {
 public:
@@ -114,8 +127,6 @@ extern u32 lbl_1_bss_20928;
 extern u32 lbl_1_bss_2092C;
 void CalendarList_CopyEntry(void *arg0, void *arg1);
 extern u8 lbl_1_data_155190[];
-extern void TeamList_CreateCopy(void *, void *);
-extern void TeamList_Destroy(void *, int);
 #pragma cplusplus on
 struct VObj624D54 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -147,7 +158,6 @@ typedef struct L643_Obj { char pad[0x2FD8]; L643_Ent ent[42]; L643_Ent saved[42]
 extern void MonthlyAward_StorePlayer(s32, s32, s32, void *);
 extern s32 Season_CalcOffsetDate(void *, s32);
 extern s32 Season_CalcEventDate(void *, s32, s32);
-extern s32 CalendarMonth_GetShownMonth();
 extern void *Season_GetCalendar(void);
 extern s32 Season_GetEventDate(void *, s32);
 extern u16 Player_GetSourceId();
@@ -155,7 +165,6 @@ extern void Schedule_SetGame(void *, s32, s32);
 void Schedule_ClearGame(void *arg0, s32 arg1);
 extern void *PlayerTable_GetById();
 extern s32 Season_GetClubId(u32);
-extern u32 PackedPlayer_GetProYears(void *);
 extern s32 *Season_GetTeamList();
 extern s32 Season_CountTeams();
 extern void Player_SetPlayedMark();
@@ -319,8 +328,6 @@ extern "C" void *SeasonMessage_GetQueue(void);
 extern s32 Player_WasUpBeforeSeptember(s32);
 
 extern void *Season_GetCalendar(void);
-extern void SeasonTrophies_AddAllStarMvp(void);
-extern s32 Match_IsSeasonMode(void);
 extern void *Player_GetTeam(void *);
 extern void *SeasonMessage_GetQueue(void);
 
@@ -345,7 +352,6 @@ extern void *SeasonMessage_GetQueue(void);
 
 extern "C" void AllStar_RemovePlayer(void *);
 extern "C" s32 SeasonAwardEntry_IsForPlayer(void *, int);
-extern "C" void AwardEntry_ClearPlayer(void *);
 
 #pragma use_lmw_stmw on
 
@@ -836,16 +842,11 @@ extern s32 Player_WasUpBeforeSeptember(s32);
 
 #pragma function_align reset
 
-extern int Math_LimitBottom(int, int);
 #pragma optimization_level 3
 
 #pragma optimization_level reset
 
-int TeamList_Create();
-int TeamList_Add();
-int TeamList_Clear();
 s32 Postseason_GetQualifierNow(s32 x);
-void *Postseason_BreakTie(void *arg0);
 u8* Standings_GetLeagueRow(void *arg0, s32 arg1);
 void Season_CountLeagueTeams(void);
 s32 Team_GetDivision(void *arg0);
@@ -883,7 +884,6 @@ static inline void b617C10(void *o, s32 x) { ((V617C10 *)o)->v10(x); }
 
 #pragma dont_inline reset
 
-void TieList_End(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -905,8 +905,6 @@ u8 Standings_GetMagicNumber(u8 *, s32);
 typedef struct { s32 val; s32 id; } Cand619260;
 typedef struct { s32 w[6]; } List619260;
 
-void PostseasonSeed_Copy(void *arg0, void *arg1);
-void Schedule_PlaceDivisionSeries(void);
 void Postseason_MarkDivisionSeriesSetUp(s32 arg0, s32 arg1);
 
 #pragma dont_inline on
@@ -1189,8 +1187,6 @@ extern void Leaders_SetPlayer(s32, s32, void *, s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 extern "C" {
-s32 Match_IsSeasonMode(void);
-void *Season_GetUserTeam(void);
 void *SeasonMessage_GetQueue(void);
 }
 #define B2D(p) (*(s8 *)((u8 *)(p) + 0x2d))
@@ -2048,7 +2044,6 @@ void Player_ClearTitles(void *arg0) {
         Player_SetTitlePlace(arg0, i, 0);
     }
 }
-extern void Screen_AttachNodeAt(void);
 extern int SkipTarget_Destroy(int arg0, int arg1);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
@@ -2152,7 +2147,6 @@ u16 Contract_GetNextSalary(void) {
     return *(u16 *)(Contract_GetRecord() + 4);
 }
 
-extern void *PlayerSeasonData_Clear(void *);
 /* Sets how many years of contract a player has left. */
 void Contract_SetYears(void *arg0, u32 arg1) {
     struct { u32 pad[3]; u32 a : 24; u32 b : 7; u32 c : 1; } *p = (void *)Contract_GetRecord();
@@ -2676,10 +2670,7 @@ extern "C" void Season_ConnectMode(Mode62B224 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Season_ClearPlayerTables(void);
 extern "C" s32 fn_1_4C3338(...);
-extern "C" s32 TalkLog_Free(...);
-extern "C" s32 TalkLog_Get(...);
 struct D8_62B { virtual ~D8_62B(); };
 struct DC_62B { virtual void v0(); virtual ~DC_62B(); };
 struct D10_62B { virtual void v0(); virtual void v1(); virtual ~D10_62B(); };
@@ -2688,7 +2679,6 @@ struct D28_62B { virtual void v0(); virtual void v1(); virtual void v2(); virtua
 struct G62B { s32 x0; D10_62B *x4; D10_62B *x8; D8_62B *xC; void *x10; D24_62B *x14; void *x18; DC_62B *x1C; D24_62B *x20; void *x24; D28_62B *x28; void *x2C; D8_62B *x30; s32 x34; u16 x38; u16 x3A; s32 x3C; u8 x40; };
 #define DEL62B(p) if (p) { delete p; p = 0; }
 #define G (*g)
-extern "C" s32 *DayEvents_Destroy(s32 *arg0, s32 arg1);
 /* Frees all the parts of the season: calendar, rosters, growth and the rest. */
 extern "C" void Season_FreeManagers(void) {
     G62B *g = (G62B *)lbl_1_bss_20930;
@@ -3462,7 +3452,6 @@ void AllStar_SetWinningLeague(s32 arg0) {
 }
 
 extern s32 AllStar_CountPlayers(s32);
-extern void *AllStarPlayer_Clear(void *);
 extern s32 AllStar_FindFreePlace(s32);
 extern void AllStar_CopyEntry(void *, const void *);
 u8 AllStar_GetWinningLeague(void) {

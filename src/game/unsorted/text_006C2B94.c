@@ -1,6 +1,7 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "unk8003E330.h"
+#include "game/ui/page_scroll_list.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -57,7 +58,6 @@ typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
 static inline void T163130_copy(T163130Dst *d, T163130Src *s) { d->a = s->a; d->b = s->b; d->c = s->c; }
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 
 void SeasonRegisterPanel_Destroy(u8 *arg0);
 void fn_1_6C2B94(u8 *arg0) {

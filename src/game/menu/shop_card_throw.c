@@ -7,6 +7,9 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "engine/gfx/random.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/page_scroll_list.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -69,7 +72,6 @@ struct ObjVt08 {
 #pragma cplusplus reset
 typedef struct { s32 unk_0x0; s32 unk_0x4; } Entry3B550;
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 
 #pragma cplusplus on
 class VCls44 {
@@ -567,7 +569,6 @@ extern "C" void ShopCardThrow_Build(Cards_6D3A14 *self) {
 #pragma inline_depth(8)
 #pragma cplusplus on
 extern "C" {
-s32 Random_GetRange(s32, s32);
 void Node3D_SetChanged(void *, s32);
 f64 cos(f64);
 f64 sin(f64);
@@ -852,7 +853,6 @@ extern "C" void ShopCardThrow_Start(u8 *arg0, s32 arg1, u8 arg2) {
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

@@ -9,7 +9,13 @@
 #include "game/match/celebration_cast.h"
 #include "game/match/hud/batter_panel.h"
 #include "game/match/recorded_camera.h"
-extern int Screen_SetState();
+#include "engine/math/math.h"
+#include "engine/system/scene.h"
+#include "game/edit/looks_editor.h"
+#include "game/mii/mii.h"
+#include "game/roster/pitch_list.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
 #pragma cplusplus on
 struct VDelObj75CB {
     virtual void vf08(s32 arg);
@@ -81,10 +87,7 @@ public:
 };
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
-void* Scene_GetManager(void);
-extern s32 Scene_AreFilesLoaded(void*);
 extern const s32 lbl_1_rodata_46488[];
-void Scene_SetFiles(void *, void *, s32);
 extern void *LogoScene_Create(void *);
 extern void BootScene_Destroy(void *);
 extern void *lbl_1_data_1679E0[];
@@ -105,7 +108,6 @@ void *LogoScene_New(void *arg0) {
 }
 
 void *LogoScene_Create(void *arg0) {
-    extern void *ScreenBase_Create(void *);
     extern void *lbl_1_data_1679E0[];
     u8 *p = arg0;
     ScreenBase_Create(p);
@@ -161,44 +163,23 @@ void LogoScene_LoadFiles(void *arg0) {
 
 void LogoScene_AreFilesReady(void) { Scene_AreFilesLoaded(Scene_GetManager()); }
 
-extern void Scene_Init(void *);
-extern void Camera_Create(void *);
 extern void Camera_SetClearsColor(void *, s32);
-extern void Math_SetFourOnes(f32 *);
 extern void Color_SetFromInts(f32 *, s32, s32, s32, s32);
 extern void Camera_SetClearColor(void *, f32 *);
 void LogoScene_BuildPicture(u8 *arg0);
-extern void Fade_SetColor(s32, s32, s32);
 extern void Fade_StartTo(f32);
 extern void ModelFiles_Get(void);
 extern void ModelFiles_RequestBasics(void);
 extern void ScreenBase_ForgetChild(void);
-extern void ScreenBase_Release(void);
 extern void Screen_EndSheet(void);
 extern void Screen_OpenSheet(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_StartBuild(void);
 extern void Screen_Suspend(void);
 extern void Screen_WaitFiles(void);
 extern void LogoScene_Build(u8 *arg0);
 extern void LogoScene_Update(u8 *arg0);
 extern void LogoScene_GoToMovie(void);
-extern void ScreenBase_Init(void);
-extern void ScreenBase_CompilePictures(void);
-extern void ScreenBase_UpdateHide(void);
-extern void ScreenBase_ShowHiddenPage(void);
-extern void ScreenBase_UpdateReturn(void);
-extern void ScreenBase_UpdateEnter(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateSheet(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_ShowSheetLayer(void);
-extern void ScreenBase_HideSheetLayer(void);
-extern void ScreenBase_ShowMainLayers(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_46488[2] = { 47, 0 };
 const s32 lbl_1_rodata_46490[1] = { 257 };
 

@@ -1,6 +1,6 @@
 /* Functions from 0x001795E8 to 0x00181CE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-u8 *Look_GetSpecialUniform(s32 arg0, s32 arg1);
+#include "game/model/model_files.h"
 
 static const s32 sFileList0[] = { 0x6A1, 0x685, 0x686, 0x681, 0x684, 0xBF8, 0xBFF, 0xBFD, 0xBFE, 0xC19, 0xF7B, 0 };
 static const s32 sFileList1[] = { 0x6A1, 0x685, 0x686, 0x681, 0x684, 0xBFF, 0xBFD, 0xBFE, 0 };
@@ -17,7 +17,6 @@ extern void File_InitRequest(void *);
 extern void File_DestroyRequest();
 extern void FilePool_Create(void *);
 extern void FilePool_Destroy(void *, s32);
-void ModelFiles_ReleaseAll(u8 *arg0);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_26DB0[];
@@ -37,7 +36,6 @@ static inline void wrap19(f32 *p, f32 *c) {
 #pragma fp_contract off
 
 #pragma fp_contract reset
-void* ModelFiles_Get(void);
 
 /* Gives the keeper of the files of the characters: pieces, faces and uniforms. */
 void* ModelFiles_Get(void) { return lbl_1_bss_90E0[0]; }
@@ -115,7 +113,6 @@ u8 ModelFiles_HasBasics(void *arg0) {
 void ModelFiles_ReleaseAll(u8 *arg0) {
     extern s32 File_HasRequest(void *);
     extern void File_ReleaseRequest(void *);
-    extern void ModelFiles_ReleaseMemory(u8 *);
     extern void Memory_Free(void *);
     u8 *p;
     s32 i;

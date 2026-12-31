@@ -1,6 +1,7 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/life/life_day_plan.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -48,7 +49,6 @@ typedef struct Unk4A2CB4 {
 
 extern void Life_PlanToday(void *);
 extern s32 LifePlan_IsSplit(void *);
-extern s32 LifeSeason_GetDayPart(void);
 extern s32 Life_GetHistoryCount(void);
 extern u32 *Life_GetHistoryEntry(s32);
 #include "unk8003E330.h"

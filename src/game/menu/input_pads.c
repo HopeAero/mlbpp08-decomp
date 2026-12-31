@@ -6,6 +6,7 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "game/match/walked_in_run_scene.h"
+#include "engine/math/buttons.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -235,7 +236,6 @@ typedef s32 (*Fn4E36C8)(u32);
 extern Fn4E36C8 lbl_1_data_141758[4] ;
 extern "C" VOwn4E36C8 *PadManager_GetRemote(void *, s32);
 extern "C" VOwn4E36C8 *PadManager_GetGcPad(void *, s32);
-extern "C" void *Buttons_Get();
 extern "C" s32 Buttons_GetHeld(void *, s32, s32);
 
 extern "C" s32 Input_ReadHeldButtons(s32 idx) {

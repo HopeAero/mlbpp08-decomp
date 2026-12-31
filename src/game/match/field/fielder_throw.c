@@ -11,12 +11,16 @@
 #include "game/match/field/fielder_speed_and_look.h"
 #include "game/match/field/play.h"
 #include "game/match/field/play_scene.h"
+#include "game/anim/motion.h"
+#include "game/model/model.h"
+#include "game/sound/commentary_task.h"
+#include "game/stadium/ballpark.h"
+#include "game/system/mode_checks_and_memory.h"
 extern void PlayCamera_RequestShot(void *, s32);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
-extern u8 *Ballpark_GetStadium(void *);
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
 
 extern void *gField;
@@ -29,7 +33,6 @@ extern void Fielder_SetDir(u8, u16);
 extern const f32 gLegSpeeds[];
 extern void (*gThrowEndFuncs[])(void);
 extern s16 Math_WrapWholeDegrees(s16);
-extern s32 Rand_Range(s32);
 extern void *gMatch;
 static inline s32 fn_1_339F08_noFlags(void) {
     u8 *p = (u8 *)gMatch;
@@ -119,7 +122,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma dont_inline reset
 
-extern void *CommentaryTask_Get(void);
 
 #pragma dont_inline on
 
@@ -152,7 +154,6 @@ extern u8 *gAtBat;
 
 #pragma dont_inline reset
 
-extern void CommentaryTask_CallBobbledBall(void);
 
 #pragma dont_inline reset
 
@@ -380,7 +381,6 @@ static inline u8 Chk35F5D8b(void) {
 #pragma dont_inline reset
 
 /* declarations for the block moved up for the split at CpuField_Reset: */
-extern u32 FieldModel_GetMotion(void *, s32, s32);
 
 static inline u8 Chk361488(void) {
     u32 bits;
@@ -876,7 +876,6 @@ void Fielder_UpdateThrow(void) {
 
 extern void (*gThrowStartFuncs[])(void);
 extern void Fielder_SetHeadDir(u8 a, u16 b);
-extern void CommentaryTask_CallThrow(void *p);
 void (*gThrowStepFuncs[3])(void) = {
     (void (*)(void))Fielder_TurnAndStartThrow, (void (*)(void))Fielder_UpdateThrowMotion,
     (void (*)(void))Fielder_UpdateThrowEnd
@@ -1139,8 +1138,6 @@ void Fielder_StartTurningThrow(void) {
     Fielder_StopToThrow();
 }
 
-extern void CommentaryTask_CallThrow(void *);
-extern s32 Fielder_IsInQuickThrowStep(u8);
 extern void *fn_1_348348(u8);
 extern s32 Fielder_PlayRunningThrowAfterFakeMotion(u8);
 /* Goes on with a long throw to first started at once, without setting his feet once he has turned. */

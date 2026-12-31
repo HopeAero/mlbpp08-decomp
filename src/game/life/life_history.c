@@ -7,6 +7,10 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "engine/file/file_data.h"
+#include "game/life/life_people.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -27,7 +31,6 @@ struct It483 {
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern s32 LifeContact_GetPersonName(s32);
 extern void *memset(void *, int, unsigned long);
 extern void LifeHistoryLine_WriteText(void *, void *, s32, s32);
 
@@ -49,7 +52,6 @@ typedef struct Unk4A2CB4 {
     u16 unk6;
 } Unk4A2CB4;
 void *ListCursor_MoveUp(void *);
-int ListCursor_GetIndex(void *);
 
 #pragma cplusplus on
 struct Obj47F914 {
@@ -71,14 +73,11 @@ extern u32 *Life_GetHistoryEntry(s32);
 extern void *lbl_1_data_13C048[];
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Pane_Create(void *);
-extern void ListCursor_Create(void *);
 extern void Math_ClearVec4(void *);
 typedef struct Tbl13BF88 { s32 unk0; s32 *unk4; s32 *unk8; s32 unkC; } Tbl13BF88;
 extern Tbl13BF88 *lbl_1_data_13BF88[];
 extern void *lbl_1_data_13BFE4[];
-extern void *FileData_GetAddress(s32, s32);
 extern void Pane_Destroy(void *, s32);
-extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void LifeInputPanel_Destroy(void *, s32);
 #include "unk8003E330.h"
@@ -98,7 +97,6 @@ struct Obj48E {
 #pragma cplusplus reset
 extern void LifeInputPanel_Open(void *);
 extern u8 Life_GetHobby(void);
-extern void ListCursor_SetIndex(void *, s32);
 extern void LifeInputPanel_SetState(void *, s32);
 extern void fn_1_4C05E8(void);
 extern void LifeInputPanel_KeepChoice(void *);
@@ -139,8 +137,6 @@ extern void Screen_AttachNode();
 
 #pragma dont_inline reset
 
-extern s32 ListCursor_GetRow(void *);
-extern s32 ListCursor_GetColumn(void *);
 extern s32 Pane_SetPosXY();
 
 #pragma cplusplus on
@@ -450,7 +446,6 @@ static inline void addText48CA30(u16 *to, const u16 *from) {
     }
     to[length] = 0xFFFF;
 }
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);
@@ -847,7 +842,6 @@ extern Vc48DE8C *Screen_CreatePanel(void *, s32);
 extern V48DE8C SeasonLayout_GetPicturePosition(s32, s32);
 extern void Math_CopyVec4_F118(V48DE8C *, const V48DE8C *);
 extern s32 __cvt_fp2unsigned(f32);
-extern void ListCursor_InitGrid(void *, s32, s32, s32, s32);
 extern Vc48DE8C *CursorFrame_New(void *, s32);
 extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern s32 lbl_1_data_13C020[];

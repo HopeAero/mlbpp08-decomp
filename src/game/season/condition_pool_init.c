@@ -1,10 +1,9 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/condition_pool.h"
 
-extern void ConditionMap_Create(void *);
-extern void ConditionMap_Destroy(void *, s32);
-extern void ConditionPool_Create(void *);
 extern void ConditionPool_Destroy(void *, s32);
 extern void __register_global_object(void *, void *, void *);
 #pragma cplusplus on

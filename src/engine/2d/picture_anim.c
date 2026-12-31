@@ -1,11 +1,11 @@
 /* Functions from 0x8001FFD4 to 0x80020654. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/sound/sound_load.h"
+#include "engine/system/sound.h"
 
 extern void *lbl_8014EB20[];
 
-extern void SoundLoad_RequestMode(int, int);
-extern void Sound_Post(int);
 extern void Sound_UpdateMusic();
 void Sound_Create(void *arg0) {
     M2C_FIELD(arg0, void ***, 0) = lbl_8014EB20;
@@ -71,7 +71,6 @@ void Sound_LoadGroup(int* arg0, int arg1) {
 }
 
 s32 Sound_IsLoading(void) {
-    s32 SoundLoad_IsBusy();
     return SoundLoad_IsBusy() != 0;
 }
 
@@ -109,7 +108,6 @@ void Sound_PlayMusic(void *arg0, s32 arg1, s32 arg2) {
 }
 
 void Sound_FadeOutMusic(void *arg0, s32 arg1) {
-    M2C_UNK Sound_PostOrder(s32, M2C_UNK, M2C_UNK, M2C_UNK);
     if ((u32) (arg1 - 0x407) <= 2U) {
         Sound_PostOrder(arg1, 0, 0, 0);
         M2C_FIELD(arg0, s32 *, 0xC) = 0;

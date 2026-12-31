@@ -1,5 +1,10 @@
 /* Functions from 0x8002BB5C to 0x80041738, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/disc_queue.h"
+#include "engine/sound/sound_director.h"
+#include "engine/sound/sound_heap.h"
+#include "engine/sound/sound_load.h"
+#include "engine/sound/sound_voice.h"
 struct VoiceBankDesc;
 extern char gSoundDir[];
 extern char *strcpy(char *, const char *);
@@ -10,12 +15,10 @@ extern char gDefaultStreamFiles[];
 extern char *lbl_8031A1C0;
 extern char *lbl_8031A1C4;
 extern void *memset(void *, int, u32);
-extern void SoundHeap_Init(void);
 extern volatile s32 gSoundLoadBusy;
 extern s32 gSoundModeRequests[8];
 extern s32 gSoundModeRequestArgs[8];
 
-s32 SoundLoad_IsBusy(void);
 typedef struct WaveHeader WaveHeader;
 typedef struct WaveHeaders {
     u16 count;
@@ -135,7 +138,6 @@ static inline s32 fn_8002C7CC_get(s32 i) {
 
 #pragma dont_inline reset
 
-void SoundVoice_UpdateFrame(void);
 
 #pragma optimization_level 2
 
@@ -179,7 +181,6 @@ void *memcpy(void *, const void *, u32);
 #pragma dont_inline reset
 
 /* Empty hook: SoundChannel_HandleVoice calls it with (channel, &priority) before clamping the AX voice priority. */
-void fn_8002EE34(s32 index, u32 *prio);
 
 /* defined here so fn_8002F15C reaches the three from one base */
 extern u8 gRemoteSpeakerAlarm[0x30];
@@ -201,7 +202,6 @@ extern u8 gRemoteSpeakerAlarm[0x30];
 #pragma dont_inline reset
 #pragma peephole on
 
-extern s32 SoundFile_GetDataSize(s32 arg0);
 
 #pragma inline_depth(0)
 
@@ -627,7 +627,6 @@ void SoundLoad_LoadResident(s32 mode) {
         u8 pad34[0x1048 - 0x34];
         VoiceSeqEntry ents[0xB4];
     } VoiceSeqHeader;
-    s32 *DiscQueue_Get(void);
     s32 DiscQueue_CreateRequest(s32 *);
     s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
     s32 DiscQueue_GetRequestState(s32 *, s32);
@@ -875,7 +874,6 @@ void SoundLoad_LoadVoiceHeaders(s32 folder) {
         s32 extOffset;
         s32 unk98;
     } VoiceBankHeader;
-    s32 *DiscQueue_Get(void);
     s32 DiscQueue_CreateRequest(s32 *);
     s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
     s32 DiscQueue_GetRequestState(s32 *, s32);
@@ -1016,8 +1014,6 @@ extern SndSeqEntry lbl_8023EC20[0xB4];
 extern u8 lbl_8023E940[];
 #pragma push
 extern SndBank lbl_80241938[0xB4];
-void SoundHeap_Free(void *);
-void *SoundHeap_Alloc(u32);
 
 static inline void SndBank_Free(s32 index) {
     if (index < 0xB4 && lbl_80241938[index].count != 0) {
@@ -1040,10 +1036,6 @@ static inline void SndPath(char *path, char *name, s32 folder) {
     strcpy(path + strlen(path), name);
 }
 void fn_8002729C(void *);
-void fn_8002724C(void *);
-s32 fn_800271A8(s32, s32);
-s32 SoundLoad_ClampToWaveMemory(s32, s32);
-s32 *DiscQueue_Get(void);
 s32 DiscQueue_CreateRequest(s32 *);
 s32 DiscQueue_GetRequestState(s32 *, s32);
 void DiscQueue_CancelHandle(s32 *, void *);
@@ -1492,7 +1484,6 @@ static inline void PhraseSplitR(s32 id, s32 *local, s32 *cat) {
 }
 
 extern s32 gSoundPaused;
-s32 *DiscQueue_Get(void);
 s32 DiscQueue_CreateRequest(s32 *);
 s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
 
@@ -1550,7 +1541,6 @@ typedef struct KssStream {
    stores the sector into the bank's index table and hands the data on. Inlined into KssStream_StartPhrase. */
 typedef struct KssIndexEntry { s32 a; s32 b; } KssIndexEntry;
 static inline s32 KssStream_IndexReadBusy(KssStream *s) {
-    s32 *DiscQueue_Get(void);
     s32 DiscQueue_GetRequestState(s32 *, s32);
     void DiscQueue_CancelHandle(s32 *, void *);
     void KssStream_LoadIndexHeader(KssStream *, KssIndexEntry *);

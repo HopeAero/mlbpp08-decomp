@@ -5,6 +5,9 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/surf.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/roster/pitch_chart.h"
 
 extern void *lbl_1_data_64A0[];
 extern void *lbl_1_data_64E0[22];
@@ -64,7 +67,6 @@ extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void TeamGrid_Show(u8 *arg0);
 class V589F8 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C();
@@ -90,7 +92,6 @@ extern "C" {
 class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
-void TeamGrid_Show(u8 *arg0);
 #define F(o) (*(f32 *)(tbl + (o)))
 #define OB(o) (*(C58FF8 **)(p + (o)))
 
@@ -370,7 +371,6 @@ extern "C" void *WarmUpGauge_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 #pragma cplusplus on
-extern "C" void Surf_SetQuadUv(void *, s32, s32, s32, s16, s32);
 extern "C" void Surf_SetQuadX(void *, s32, s32, s16);
 typedef struct { u8 pad[0x14]; u8 r; u8 g; u8 b; u8 pad17[2]; u8 frame; } Look5E7E4;
 typedef struct { u8 pad[0x18]; Look5E7E4 *look; } Obj5E7E4;
@@ -615,7 +615,6 @@ extern void *Picture_ResolveData(s32, void *);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 s32 lbl_1_data_6488[3] = { 255, 255, 255 };

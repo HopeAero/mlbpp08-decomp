@@ -5,6 +5,11 @@
 #include "engine/scene/node.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "engine/math/vec.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/message_window.h"
+#include "game/ui/panel.h"
+#include "game/ui/window_box.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -63,7 +68,6 @@ struct Obj108114 {
     Link108114 *link;
 };
 #pragma cplusplus reset
-extern void WindowBox_SetScale(void *, f32, f32);
 extern void Pane_Draw(void *);
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -227,16 +231,13 @@ struct SeqVecRef {
 class VObj108C00 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 class VObj10833C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); };
 #pragma cplusplus reset
-extern void MessageWindow_Open(void *, s32, s32);
 extern void WindowBox_CloseNow(s32);
 #pragma cplusplus on
 struct Window_108A38;
 extern "C" void MessageWindow_LayoutText(Window_108A38 *, u16 *, s32);
 extern "C" void MessageWindow_UpdateStrips(Window_108A38 *);
 #pragma cplusplus reset
-extern void *MessageWindow_Create(void *, s32, s32);
 extern void Pane_MeasureTreeBox(void *, s32);
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern s32 Pane_SetRoot(void *);
 extern void Picture_Destroy(void*, int);
 extern void Pane_Destroy(void*, int);
@@ -758,8 +759,6 @@ typedef struct {
     u8 b460;
 } S10853C;
 extern "C" Vc10853C *ScreenShade_Add(void *);
-extern "C" void *WindowBox_New(void *, s32);
-extern "C" void Panel_PlacePieces(void *);
 extern "C" void *Pane_Create(void *);
 extern "C" void MessageWindow_BuildContent(u8 *);
 extern "C" s32 Layout_GetHeight(void);
@@ -1439,7 +1438,6 @@ extern "C" void *WindowLineNode_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_TryCast(void);
 extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);

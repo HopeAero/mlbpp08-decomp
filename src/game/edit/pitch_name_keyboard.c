@@ -8,6 +8,14 @@
 #include "engine/memory.h"
 #include "game/match/hud/inning_board.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "engine/2d/quad.h"
+#include "engine/system/sound.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -325,7 +333,6 @@ void PitchNameKeyboard_OnChildEvent(void *arg0, void *arg1) {
 
 /* Destroys the pitch-name popup keyboard and frees its UI parts. */
 void *PitchNameKeyboard_Destroy(void *arg0, int arg1) {
-    extern void SlideGroup_Destroy(void *, int);
     extern void Pane_Destroy(void *, int);
     extern void Picture_Destroy(void *, int);
     extern void __destroy_arr(void *, void *, s32, s32);
@@ -342,11 +349,7 @@ void *PitchNameKeyboard_Destroy(void *arg0, int arg1) {
 }
 #pragma cplusplus on
 typedef struct { s16 x, y; } PFF258;
-extern "C" void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
-extern "C" void *BlinkPicture_New(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, void *arg6, f32 arg7, f32 arg8);
 extern "C" PFF258 *Layout_GetPlace(s32, s32);
-extern "C" void Color_SetAlpha(void *arg0, f32 arg1);
-extern "C" void Color_Copy(f32 *arg0, f32 *arg1);
 extern "C" void Screen_DetachNode(void *);
 typedef struct { f32 d[4]; } __attribute__((aligned(16))) VecFE250;
 extern "C" {
@@ -354,10 +357,7 @@ extern const s32 lbl_1_rodata_14CE8;
 void *Math_SetRect(void *, f32, f32, f32, f32);
 void Quad_SetRect(void *, void *);
 void Quad_SetCornerColor(void *, s32, void *);
-void *Quad_Create(void *);
 void *BigText_Add(void *, s32, s32, s32, s32);
-void Text_SetLetterSpacing(void *, s32);
-void SlideGroup_Add(void *, void *);
 }
 /* Builds the background, panels, blinking cursors, and text display for the pitch-name keyboard. */
 extern "C" void PitchNameKeyboard_Build(u8 *self) {
@@ -585,14 +585,10 @@ extern "C" {
 s32 FileLoader_IsLoaded(void *, s32);
 void PitchNameKeyboard_Build(u8 *);
 void SlideGroup_Update(void *);
-s32 SlideGroup_IsOver(void *);
 void fn_800224D4(void *, int);
 void PitchNameKeyboard_HandleConfirm(u8 *);
 void PitchNameKeyboard_HandleKeys(ObjFEE08 *);
 void PitchNameKeyboard_UpdateCursors(SFF258 *);
-void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
-void Color_SetAlpha(void *, f32);
-void Color_Copy(f32 *, f32 *);
 }
 #define SET_FEB80(i) { VecFE250 c; VecFE250 t; ((void (*)(void *, void *))Color_Copy)(&c, Math_SetFourFloats(&t, 0.0f, 0.0f, 0.0f, 1.0f)); Quad_SetCornerColor(s->obj, i, ((void *(*)(void *, f32))Color_SetAlpha)(&c, 0.5f)); }
 /* Runs the state machine that opens, updates, and closes the pitch-name keyboard. */
@@ -653,8 +649,6 @@ extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 PitchNameKeyboard_HasText(void *, u16 *);
-extern "C" void Sound_Post(s32);
-extern "C" void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 /* Handles directional movement, letter entry, deletion, and confirmation on the pitch-name keyboard. */
 extern "C" void PitchNameKeyboard_HandleKeys(ObjFEE08 *self) {
     s32 col = self->col;
@@ -723,8 +717,6 @@ void PitchNameKeyboard_HandleConfirm(u8 *arg0) {
     extern s32 Input_IsRightPressed(s32);
     extern s32 Input_IsAcceptPressed(s32);
     extern s32 Input_IsCancelPressed(s32);
-    extern void Sound_Post(s32);
-    extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
     if (Input_IsLeftPressed(0) != 0) {
         if (*(s32 *)(arg0 + 0x58C) != 0) {
             Sound_Post(0x1000);
@@ -766,9 +758,7 @@ struct SFF258 {
     u8 p3[0x5a4 - 0x58c];
     u8 mode;
 };
-extern "C" void BlinkPicture_Hide(void *);
 extern "C" void BlinkPicture_SetFrame(u8 *, s32);
-extern "C" void BlinkPicture_Show(u8 *);
 extern "C" void BlinkPicture_SetPos(u8 *, f32, f32);
 extern "C" void Math_ClearVec4(void *);
 /* Positions and shows or hides the blinking cursors and arrows of the pitch-name keyboard. */
@@ -1031,7 +1021,6 @@ extern void PaletteAnim_SetPart(void *, void *);
 typedef struct Obj1FFF20 { void *vt; u8 pad4[0x31]; u8 paletteCount; u8 pad36[2]; void *picture; u8 enabled; u8 pad3D[3]; s32 bindCount; void *currentPalette; void *palettes; } Obj1FFF20;
 extern void Pane_SetPosXY(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void NumberText_SetColor(void *, s32);
 #pragma cplusplus on
 class VObjFFA9C {
 public:
@@ -1080,7 +1069,6 @@ extern "C" void *PageCounter_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);
 /* Creates the current page, slash divider, and total page displays for a page counter. */
@@ -1271,11 +1259,9 @@ void PaletteCycler_SetPalette(u8 *arg0, s32 arg1, s32 arg2) {
     ((s32 *)*(void **)(arg0 + 0x48))[(u8)arg1] = arg2;
 }
 
-extern void Screen_AttachNodeAt(void);
 extern void StepTask_Resume(void);
 extern void StepTask_Suspend(void);
 extern void fn_1_1B3FF8(void);
-extern void UpdateTask_End_4B1C(void);
 extern void Pane_TryCast(void);
 extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);

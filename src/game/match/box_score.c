@@ -11,6 +11,11 @@
 #include "game/match/box_score.h"
 #include "game/match/pitch_plot_result.h"
 #include "game/match/pitch_result.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
 
 /* No function reads these numbers. */
 const s32 lbl_1_rodata_145A0[3] = { 359, 5, 59 };
@@ -29,7 +34,6 @@ typedef struct {
     char m2D00[0x540];
     char m3240[4];
 } fn_1_1B07EC_obj;
-extern void TableSlide_SetPart(void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 extern void Screen_SetState(void *, int);
@@ -88,7 +92,6 @@ public:
     u8 unk2B3C;
 };
 #pragma cplusplus reset
-extern void LineupMenu_Update(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsUpPressed(s32);
@@ -98,9 +101,6 @@ extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsPreviousTabPressed(s32);
 extern s32 Input_IsNextTabPressed(s32);
 extern s32 Input_IsMinusPressed_7A500(s32);
-extern void LineupMenu_Build(void *);
-extern void *TableSlide_Destroy(void *, s32);
-extern void *TableSlide_Create(void *);
 extern void *lbl_1_data_409B0[];
 /* Sets up the base of the screens with the players' numbers after a match. */
 void *BoxScore_Create(void *arg0) {
@@ -408,31 +408,14 @@ extern "C" void MatchResult_Release(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
 extern void LineupMenu_UpdateSheet(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_WaitFiles(void);
@@ -445,14 +428,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230268(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_F68F0(void);
 void *lbl_1_data_409B0[68] = {
     0, 0, (void *)BoxScore_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)BoxScore_Release, (void *)BoxScore_Init, (void *)Screen_AreFilesReady, (void *)fn_1_230268,

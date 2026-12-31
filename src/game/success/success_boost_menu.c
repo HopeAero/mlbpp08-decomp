@@ -5,6 +5,19 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/2d/quad.h"
+#include "engine/system/sound.h"
+#include "game/menu/ability_plate.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/success/success_auto_boost.h"
+#include "game/success/success_boost_steps.h"
+#include "game/success/success_gamble.h"
+#include "game/success/success_item.h"
+#include "game/success/success_stage.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/stretch_frame.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -12,8 +25,6 @@ typedef void (*VF214AF8_0)(void *);
 typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
-extern void *SuccessStage_Get(void);
-extern void *Picture_AddEmpty(void *);
 extern void CursorFrame_SetSize(void *, f32, f32);
 #pragma cplusplus on
 class V1FC75C {
@@ -43,10 +54,8 @@ struct Obj20ABB0 {
 extern const f32 lbl_1_rodata_18B38[];
 
 #include "item_data.h"
-extern void *AbilityPlate_New(void *);
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
-extern void Quad_Create(void *, void *);
 
 extern void SuccessBoostMenu_Refresh(void *, s32);
 
@@ -69,9 +78,7 @@ extern "C" s32 SuccessTabButtons_Remove(...);
 
 #pragma use_lmw_stmw on
 
-extern "C" void *AbilityPlate_New(void *);
 extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void SuccessTabButtons_Place(void *, s32, void *, s32, s32, s32, s32);
 
@@ -480,21 +487,13 @@ extern s32 lbl_1_data_598D8[];
 extern s32 lbl_1_data_59990[];
 extern void SuccessBoostMenu_DrawPlate(void *, s32, s32, s32, s32, s32);
 extern void SuccessBoostMenu_DrawNamePicture(void *, s32, s32, void *, s32, s32, s32);
-extern void *SuccessStage_Get(void);
 extern void Picture_Load(void *, s32, u32);
 extern void Picture_SetPaletteOffset(void *, u8);
 extern int Input_IsAcceptPressed(int);
-extern void *Picture_AddEmpty(void *);
-extern u8 Player_GetTrajectory(u8 *);
-extern u8 Player_GetContact(u8 *);
 extern u8 Player_GetPower(u8 *);
 extern u8 Player_GetRunSpeed(u8 *);
-extern u8 Player_GetArmStrength(u8 *);
 extern u8 Player_GetFielding(u8 *);
-extern u8 Player_GetErrorResistance(u8 *);
 extern u8 Player_GetPitchSpeed(void *);
-extern u8 Player_GetControl(void *);
-extern u8 Player_GetStamina(void *);
 void SuccessBoostMenu_DrawArrows(void *);
 void SuccessBoostMenu_DrawDigits();
 extern u8 Player_GetPitchLevel(void *, int);
@@ -506,7 +505,6 @@ extern void *lbl_1_data_599D8[];
 extern s8 lbl_1_bss_B95C[];
 extern s8 lbl_1_bss_B983;
 extern s16 gSuccessBoostCosts[];
-extern void Sound_Post(int);
 extern void AbilityPlate_Show(s32, s32, s32, s32, s32);
 #pragma cplusplus on
 
@@ -517,7 +515,6 @@ extern void SuccessBoostMenu_DrawHighlight(void *, s32);
 extern int SurfBuilder_Create(int);
 extern void SurfBuilder_AddGroup(int, int, int);
 
-extern void SuccessBlinkWindow_Create(void *);
 extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern void SuccessWindow_ShowText(void *, s32, s32, s32);
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
@@ -537,25 +534,19 @@ extern void SuccessBoostMenu_CalcBatting(void *, s32);
 extern void SuccessBoostMenu_DrawLetter(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern u8 Ability_GetLetter(s32, u16);
 extern s8 lbl_1_bss_B978[];
-extern void *AbilityPlate_New(void *);
-extern s32 SuccessGamble_UpdateWheel(void *);
 extern void SuccessWindow_DrawButton(s32, void *, s32, s32);
 extern void SuccessWindow_DrawPictureList(void *, s32, s32, void *);
 extern s32 SuccessBoostMenu_AddBonus(s32 idx, s32 a, s32 b, s32 c);
 extern u8 lbl_1_bss_B958[];
 extern u8 lbl_1_bss_B954[];
 extern u8 lbl_1_bss_B950[];
-extern u8 SuccessParam_GetTopSpeedMph(void *arg0, u8 *arg1);
 extern void SuccessBoostMenu_DrawPoints(int a, int b, int n, int base, int x, int y);
 extern void SuccessBoostMenu_PickDescription(u8 *p);
 extern void SuccessBoostMenu_DrawComparison(void *arg0);
 extern void SuccessBoostMenu_RateSelected(u8 *p);
 extern void SuccessBoostMenu_DrawLine(void *, s32, s32, s32);
-extern void SuccessBoostMenu_DrawGrid(void *arg0);
 extern void SuccessBoostMenu_DrawList(u8 *arg0);
-extern void SuccessBoostMenu_PlaceGridCursor(u8 *arg0);
 extern u8 lbl_1_data_59458[][0x9C];
-extern s32 Rand_Range(s32);
 #pragma cplusplus on
 struct Unk1FEB54 {
     virtual void vf08();
@@ -578,24 +569,16 @@ struct Unk21E318 {
 };
 #pragma cplusplus reset
 
-extern s32 SuccessBoostMenu_GetAbility(void *, s32);
 extern void SuccessBoostMenu_Refresh(void *, s32);
 
-extern void SuccessBlinkWindow_BlinkCursor(void);
-extern void SuccessBlinkWindow_CreateCursor(void);
-extern void SuccessBlinkWindow_DestroyCursor(void);
 extern void SuccessBlinkWindow_InitBlinks(void);
 extern void SuccessBlinkWindow_IsBlinkOn(void);
 extern void SuccessBlinkWindow_SetBlinkGroup(void);
 extern void SuccessBlinkWindow_SetBlinkOn(void);
-extern void SuccessBlinkWindow_SetState(void);
 extern void SuccessBlinkWindow_StartBlink(void);
-extern void SuccessBlinkWindow_StartSlide(void);
 extern void SuccessBlinkWindow_StopBlink(void);
 extern void SuccessBlinkWindow_UpdateBlinks(void);
-extern void SuccessBlinkWindow_UpdateSlides(void);
 extern void* SuccessGamble_Destroy(void* arg0, int arg1);
-extern void SuccessGamble_DrawCursor(void);
 extern void SuccessGamble_Release(void *arg0);
 extern void SuccessGamble_Update(void *arg0);
 extern void fn_1_20C78C(void *arg0, void *arg1);
@@ -634,7 +617,6 @@ s8 lbl_1_bss_B94C[2];
 
 #pragma dont_inline on
 
-extern void SuccessBlinkWindow_Destroy(void*, int);
 
 extern void fn_800224D4(void*, int);
 
@@ -677,9 +659,7 @@ extern "C" {
 
 #pragma use_lmw_stmw on
 
-extern "C" void *AbilityPlate_New(void *);
 extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void SuccessTabButtons_Place(void *, s32, void *, s32, s32, s32, s32);
 
@@ -689,7 +669,6 @@ extern "C" void AbilityPlate_Show(s32, s32, s32, s32, s32);
 
 #pragma dont_inline reset
 
-void* SuccessBoostMenu_Get(void);
 extern void* gSuccessBoostMenu[];
 
 extern u32 SuccessBoostMenu_Slide(void*, int);
@@ -839,8 +818,6 @@ extern "C" void SuccessBoostMenu_Refresh(void *self, s32 mode) {
 #pragma pop
 #pragma cplusplus reset
 
-extern "C" s32 SuccessBoostMenu_CalcChance(u8 *, s32);
-extern "C" s32 Player_GetAbilityLevel(u8 *arg0, s32 arg1);
 /* Works out the cost, the chance and the next level of the ability pointed at. */
 extern "C" void SuccessBoostMenu_RateSelected(u8 *p) {
     s32 id = SuccessBoostMenu_GetAbility(p, *(s8 *)(p + 0x1C4));
@@ -3488,7 +3465,6 @@ void SuccessBoostMenu_LoadBatting(u8 *arg0) {
 }
 #pragma pool_data on
 
-void SuccessGamble_DrawAnswers(void *);
 /* Adds the gear bonus to a value within its limits. */
 s32 SuccessBoostMenu_AddBonus(s32 idx, s32 a, s32 b, s32 c) {
     s8 v = lbl_1_bss_B978[idx];
@@ -3604,7 +3580,6 @@ extern "C" void SuccessGamble_Update(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern u32 SuccessGamble_Slide(void*, int);
 extern void SuccessGamble_Build(void *);
 /* Builds the gamble board and starts sliding it in. */
 int SuccessGamble_StartEntry(void *arg0) {
@@ -3633,10 +3608,7 @@ public:
 };
 extern "C" {
 s32 SuccessGamble_ReadButtons(u8 *);
-void SuccessGamble_UpdateLights(void *);
 u32 SuccessGamble_UpdatePlay(void *);
-void SuccessGamble_UpdateTopPicture(void *);
-u32 SuccessGamble_Slide(void *, int);
 #pragma cplusplus on
 /* One frame: choose to gamble or not, then the wheel. */
 extern "C" s32 SuccessGamble_UpdateUse(u8 *arg0) {
@@ -3663,7 +3635,6 @@ extern "C" s32 SuccessGamble_UpdateUse(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern s32 SuccessGamble_FadeMessage(void *);
 typedef struct Unk20CA1C { u8 pad[0x1EE]; s16 f1EE; } Unk20CA1C;
 /* Fades the final message and slides the board out. */
 s32 SuccessGamble_UpdateExit(struct Unk20CA1C * arg0_) {

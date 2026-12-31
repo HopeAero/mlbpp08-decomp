@@ -6,6 +6,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/success/success_log.h"
+#include "game/success/success_stage.h"
+#include "game/ui/label_and_slides.h"
 #pragma cplusplus on
 struct VObj1C0FEC {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -17,11 +20,9 @@ struct VObj1C0FEC {
 #pragma cplusplus reset
 extern void fn_1_1F044C(void *, s32, void *);
 extern u32 lbl_1_data_46250[];
-extern void SuccessWindow_AddTitleBar(void *, void *);
 void *gSuccessMain[1];
 u16 gSuccessCommand;
 extern u8 lbl_1_bss_BA58[];
-void *SuccessStage_Get(void);
 #pragma cplusplus on
 struct V1B2C8C { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
@@ -314,7 +315,6 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma cplusplus on
 
-extern "C" void *Picture_AddEmpty(void *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -323,7 +323,6 @@ extern "C" void *Picture_AddEmpty(void *arg0);
 
 #pragma dont_inline reset
 
-extern void *Picture_AddEmpty(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -399,7 +398,6 @@ extern "C" void SuccessDataMenu_Build(u8 *arg0) {
     void CursorFrame_SetKind(void *, s32);
     void SuccessDataMenu_DrawTitle(u8 *);
     void SuccessDataMenu_PlaceMark(void *, s32);
-    void *Picture_AddEmpty(void *);
     void fn_1_1F044C(void *, s32, void *);
     void *CursorFrame_New(s32, s32);
     void CursorFrame_SetSize(void *, f32, f32);

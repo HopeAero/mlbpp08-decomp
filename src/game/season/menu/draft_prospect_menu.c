@@ -9,11 +9,44 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "engine/gfx/mesh_piece.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/math.h"
+#include "engine/model/model_node.h"
+#include "engine/system/model_textures.h"
+#include "engine/system/scene.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/league/league_schedule.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/day_simulator.h"
+#include "game/season/menu/draft_prospect_menu.h"
+#include "game/season/menu/renewal_menu.h"
+#include "game/season/menu/season_lineup_menus.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/schedule.h"
+#include "game/season/schedule_maker.h"
+#include "game/season/season_mode_task.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/draft_board.h"
+#include "game/season/ui/drifting_team_mark.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_mates.h"
+#include "game/ui/credits_items.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/message_window.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/scroll_window.h"
+#include "game/ui/stretch_frame.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
 
-extern void *Season_GetUserTeam(void);
 
 #pragma cplusplus on
 struct RetirePlayerDb { virtual void vf08(); virtual s32 Age(u16); virtual s32 vf10(void *); };   /* 0x81049DDC: +0xC age of a player id, +0x10 a number of a record (draft row; probably its age) */
@@ -26,9 +59,7 @@ struct Ptmf640300 {
 };
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
-extern void *Season_GetUserTeam(void);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void NumberText_SetColor(void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma cplusplus on
 class Obj63999C {
@@ -39,8 +70,6 @@ public:
 };
 typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
-extern void *Roster_GetManager(void);
-extern s32 Window_IsMoving(void *);
 extern void CandidateList_SetCursorStill(void *, s32);
 #pragma cplusplus on
 struct Screen645D;
@@ -48,24 +77,16 @@ extern "C" void DraftProspectMenu_BuildProspectPicker(Screen645D *);
 #pragma cplusplus reset
 extern void DraftMenu_FillList(void *);
 extern void DraftProspectMenu_SetStep(void *, int);
-extern void TeamList_CreateCopy(void *, void *);
-extern void TeamList_Destroy(void *, int);
 #pragma cplusplus on
 struct VObj625740 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
 extern void Pane_SetPos(void *, void *);
-extern void *DraftProspectMenu_Create(void *);
-extern void fn_1_230268(void *);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern void Math_ClearVec4(void *);
 extern s32 Rect_GetWidth(void *);
 extern s32 Rect_GetHeight(void *);
 extern void SeasonLayout_GetIntegerBounds(void *, s32, u32, u32);
-extern void *Scene_GetManager();
-extern void Scene_SetFiles(void *, void *, s32);
 extern void SeasonScreen_RequestCommonFiles(void *);
-extern void SeasonModeTask_Get();
-extern void fn_1_E4D1C(void *);
 extern void *PlayerTable_GetById();
 #pragma cplusplus on
 class L62EB20_Obj {
@@ -90,14 +111,8 @@ extern "C" void (L62EB20_Obj::*lbl_1_data_1560E0[])();
 #pragma cplusplus reset
 extern __declspec(section ".data") u32 gTeamHistory;
 extern __declspec(section ".data") u32 gTeamHistorySize[2];
-extern void *SeasonScreen_Create(void *);
-extern void *SeasonScreen_Destroy(void *, int);
-s32 Team_GetDivision(void *);
-void *Scene_GetManager(void);
-void *Picture_AddEmpty(void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void *Window_New();
 #include "unk8003E330.h"
 #include "pair.h"
 
@@ -120,7 +135,6 @@ typedef struct Unk54CB10Tbl { Unk54CB10 e[3]; } Unk54CB10Tbl;
 #pragma dont_inline reset
 
 extern "C" s32 SeasonAwardEntry_IsForPlayer(void *, int);
-extern "C" void AwardEntry_ClearPlayer(void *);
 
 #pragma use_lmw_stmw on
 
@@ -165,8 +179,6 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma use_lmw_stmw on
 
-extern u32 PlayerTable_GetBatterStars(void *);
-extern u32 PlayerTable_GetPitcherStars(void *);
 
 #pragma use_lmw_stmw reset
 
@@ -460,7 +472,6 @@ extern s32 Postseason_IsDivisionSeriesSetUp(s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void **Season_GetMode(void);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
@@ -476,12 +487,7 @@ extern void **Season_GetMode(void);
 
 #pragma optimization_level reset
 
-int TeamList_Create();
-int TeamList_Add();
-int TeamList_Clear();
 s32 Postseason_GetQualifierNow(s32 x);
-void *Postseason_BreakTie(void *arg0);
-s32 Team_GetDivision(void *arg0);
 #pragma use_lmw_stmw on
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -511,7 +517,6 @@ s32 Team_GetDivision(void *arg0);
 
 #pragma dont_inline reset
 
-void TieList_End(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -530,8 +535,6 @@ void TieList_End(void *, void *);
 typedef struct { s32 val; s32 id; } Cand619260;
 typedef struct { s32 w[6]; } List619260;
 
-void PostseasonSeed_Copy(void *arg0, void *arg1);
-void Schedule_PlaceDivisionSeries(void);
 void Postseason_MarkDivisionSeriesSetUp(s32 arg0, s32 arg1);
 
 #pragma dont_inline on
@@ -793,7 +796,6 @@ extern "C" s32 Text_GetSeasonText(s32, s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 extern "C" {
-void *Season_GetUserTeam(void);
 }
 #define B2D(p) (*(s8 *)((u8 *)(p) + 0x2d))
 
@@ -1076,7 +1078,6 @@ extern u8 PackedPlayer_GetMainPosition(void *);
 
 #pragma dont_inline reset
 
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 #pragma cplusplus on
 
@@ -1370,7 +1371,6 @@ extern void *memset(void *, int, unsigned long);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsHelpPressed(void);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
-extern "C" void SeasonModeTask_GetSceneQueue();
 
 extern "C" s32 Input_IsAcceptPressed(s32 type);
 
@@ -1392,10 +1392,8 @@ extern void fn_1_17308(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void *Scene_GetManager(void);
 
 extern void SeasonScreen_Build(void *);
-extern void Screen_AddTitle(void *, int, s32);
 
 extern int YesNoWindow_IsWaiting(void *);
 extern int YesNoWindow_ReadAnswer(void *);
@@ -1469,10 +1467,7 @@ extern u8 PackedPlayer_GetMainPosition();
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *RosterPanel_New(void *);
-extern "C" void RosterPanel_SetMode(void *, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern "C" void fn_1_4C488(void *, s32);
 extern "C" void YesNoWindow_SetText(void *, s32, s32, s32, s32);
 
 #pragma cplusplus reset
@@ -1504,7 +1499,6 @@ extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
-extern void *DraftProspectMenu_Create(void *);
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
@@ -1522,7 +1516,6 @@ extern void *lbl_1_data_156EB8[];
 extern void PieceMesh_Init();
 extern void PieceMesh_Destroy();
 extern void ModelNode_Init();
-extern void ModelNode_Destroy();
 
 static const s32 screenFiles644[4] = { 0x369, 0x2A0, 0xFB4, 0 };
 /* The ability chart: colours of a wedge and of its border, and the point where the wedges meet. */
@@ -1588,10 +1581,8 @@ void *DraftProspectMenu_Create(void *arg0) {
 
 /* Cleans up the draft prospect selection screen when it closes. */
 void *DraftProspectMenu_Destroy(void *arg0, s32 arg1) {
-    extern void ModelNode_Destroy();
     extern void PieceMesh_Destroy();
     extern void ListCursor_Destroy(void *, s32);
-    extern void *SeasonScreen_Destroy(void *, int);
     if (arg0 != 0) {
         __destroy_arr((u8 *)arg0 + 0x2D30, ModelNode_Destroy, 0x110, 10);
         __destroy_arr((u8 *)arg0 + 0x2C3C, PieceMesh_Destroy, 0x18, 10);
@@ -1605,7 +1596,6 @@ void *DraftProspectMenu_Destroy(void *arg0, s32 arg1) {
 struct D6444C0 { virtual ~D6444C0(); };
 struct S6444C0 { u8 pad[0x37D4]; D6444C0 *a[5]; };
 #define DEL6444C0(off) if (*(D6444C0 **)(self + off)) { delete *(D6444C0 **)(self + off); *(D6444C0 **)(self + off) = 0; }
-extern "C" void fn_1_E4D1C(void *);
 /* Clears the controls and pictures from the draft prospect selection screen. */
 extern "C" void DraftProspectMenu_Release(u8 *self) {
     s32 i;
@@ -1739,7 +1729,6 @@ extern "C" void *Draft_GetBoard(void);
 extern "C" void *Draft_Get(void);
 extern "C" u16 *Draft_GetProspect(void *, s32);
 extern "C" void MessageWindow_SetText(void *arg0, s32 arg1, s32 arg2);
-extern "C" void MessageWindow_Open(void *obj, s32 flg, s32 on);
 struct W644A8C {
     virtual s32 vf08();
     virtual s32 vf0C();
@@ -1996,7 +1985,6 @@ extern "C" u8 PackedPlayer_GetArmStrength(void *);
 extern "C" u8 PackedPlayer_GetRunSpeed(void *);
 extern "C" u8 PackedPlayer_GetPower(void *);
 extern "C" u8 PackedPlayer_GetContact(void *);
-extern "C" u8 PackedPlayer_GetPitchSpeed(void *);
 extern "C" u8 Pitch_KmhToMph(u8);
 extern "C" u8 PackedPlayer_GetPitchType(void *, u8);
 extern "C" u8 PackedPlayer_GetPitchLevel(void *, u8);
@@ -2052,8 +2040,6 @@ extern void *Math_SetVec4(void *, f32, f32, f32);
 extern void *PieceMesh_GetPiece(void *, s32);
 extern void MeshVertex_Init(void *);
 extern void MeshVertex_SetColor(void *, void *);
-extern void MeshPiece_Reset(void *);
-extern void MeshPiece_Build(void *);
 extern void MeshPiece_AddVertex(void *, void *);
 extern void Vec_Add(void *, void *, void *);
 void DraftProspectMenu_CalcChartCorner(f32 *arg0, s32 arg1, s32 arg2, f32 arg3);
@@ -2154,8 +2140,6 @@ void DraftProspectMenu_DrawAbilityChartSegment(void *self, s32 side, s32 from, s
 }
 
 extern void Math_ClearVec4(void *);
-extern f32 Math_SinFloat_2BFD3C(f32);
-extern f32 Math_CosFloat_5B8FE0(f32);
 #pragma fp_contract off
 /* Computes the position of a corner of the prospect’s ability chart. */
 void DraftProspectMenu_CalcChartCorner(f32 *arg0, s32 arg1, s32 arg2, f32 arg3) {
@@ -2174,12 +2158,9 @@ void DraftProspectMenu_CalcChartCorner(f32 *arg0, s32 arg1, s32 arg2, f32 arg3) 
 }
 #pragma fp_contract reset
 #pragma cplusplus on
-extern "C" s32 fn_1_6464F8(u8 *arg0, s32 arg1);
 extern "C" s32 Math_GetRectHeight(...);
 extern "C" s32 Math_GetRectWidth(...);
 extern "C" s32 CursorFrame_SetSize(...);
-extern "C" s32 DraftScoutingText_Get(...);
-extern "C" s32 DraftScoutingText_BuildPlayerReview(...);
 extern "C" s32 Draft_GetRound(...);
 extern "C" s32 CandidateList_SetPlateMark(...);
 extern "C" s32 CandidateList_AddPlayer(...);
@@ -2190,31 +2171,14 @@ struct C646354 {
     virtual Vec646354 vf38();
 };
 #pragma cplusplus on
-extern "C" void *MessageWindow_New(void *, s32, s32);
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void HelpBox_SetLines(void *, s32);
 extern "C" void Window_AddText(void *, s32, u32, s32, u32);
 extern "C" void *CandidateList_New(void *, void *, void *);
-extern "C" void *DraftHelpBox_New(void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
 extern "C" void ModelNode_SetShader(void *, void *);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
 extern "C" void PieceMesh_SetPieceCount(void *, s32);
-extern "C" void MeshPiece_AllocVertices(void *, s32, s32);
-extern "C" void MeshPiece_SetTexture(void *, s32);
-extern "C" void *RenderState_GetOverlay(void);
-extern "C" void *RenderState_Create(void);
-extern "C" void RenderState_SetDepthTest(void *, s32);
-extern "C" void RenderState_SetDepthWrite(void *, s32);
-extern "C" void RenderState_SetBlend(void *, s32);
-extern "C" void RenderState_SetBlendMode(void *, s32);
-extern "C" void RenderState_SetAlphaTest(void *, s32);
-extern "C" void RenderState_SetLighting(void *, s32);
-extern "C" void RenderState_SetFog(void *, s32);
 extern "C" void Camera_SetMode(void *, s32);
-extern "C" void *Camera_Create(void *);
-extern "C" void *NullTextures_Get(void);
-extern "C" void *Scene_Init(void *);
 struct Place645D { f32 x, y, z, w; } __attribute__((aligned(16)));
 class Widget645D {
 public:
@@ -2396,37 +2360,17 @@ extern "C" void DraftProspectMenu_InitChartColors(void) {
 __declspec(section ".ctors") static void (*const DraftProspectMenu_InitChartColors_ctor)(void) = DraftProspectMenu_InitChartColors;
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_Init(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -2437,14 +2381,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_156EB8[96] = {
     0, 0, (void *)DraftProspectMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)DraftProspectMenu_Release, (void *)SeasonScreen_Init,

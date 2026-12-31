@@ -9,6 +9,14 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/profile/profile_match.h"
+#include "game/profile/profile_name_menu.h"
+#include "game/profile/profile_table.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 class Fn525AC0Del { public: virtual ~Fn525AC0Del(); };
 struct SeqOwner41D334 { u8 pad0; };
@@ -16,8 +24,6 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
 void __destroy_arr(void *, void *, s32, s32);
-void MenuScreen_Destroy(void *, s32);
-void Screen_SetState(void *, s32);
 s32 Input_IsCancelPressed(s32);
 /* One result to enter in the records: two values, each tried in two tables. */
 typedef struct Record52A088 {
@@ -28,7 +34,6 @@ typedef struct Record52A088 {
     s32 kindA[2];    /* +0x18 */
     s32 index[2];    /* +0x20 */
 } Record52A088;
-extern void *ProfileNameMenu_Create(void *);
 extern void Layout_LoadPoint(void *, s32, s32);
 
 #pragma cplusplus on
@@ -92,11 +97,8 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
 #pragma cplusplus reset
 #pragma pack(push, 2)
 #pragma pack(pop)
-extern void fn_1_17308(void *);
 extern void Math_ClearVec4(void *);
-extern void *ProfileTable_GetSelectedRecord(void);
 extern s32 ProfileRecord_IsUsed(void *);
-extern void *Profile_GetText(s32);
 #pragma cplusplus on
 struct Vec4A16 {
     f32 x, y, z, w;
@@ -107,11 +109,6 @@ struct Vec4A16 {
 } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
-
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_14348(void *);
-s32 Screen_GetLayer(void *, s32);
 #pragma cplusplus on
 struct ObjVtC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -129,26 +126,13 @@ struct ObjVtC0 {
 };
 #pragma cplusplus reset
 void __construct_array(void *, void *, void *, s32, s32);
-extern void MenuScreen_Create(void *);
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-#pragma cplusplus on
-extern "C" void *ProfileTable_GetSelectedRecord(void);
-extern "C" void MenuScreen_Build(void *);
-extern "C" void fn_1_E5030(void *, s32, s32);
-extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
-extern "C" void Screen_AddHelpItem(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 int NumberText_SetAlign();
-int NumberText_Create();
-int NumberText_SetColor();
 int NumberText_SetValue();
 #pragma cplusplus on
 class O525424 { public: virtual void f8(); virtual void fC(); virtual void f10(s32); };
@@ -267,11 +251,7 @@ void ProfileWinLossMenu_RequestFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-extern void MenuScreen_Build(void *);
 void ProfileWinLossMenu_Build(void *arg0) {
-    s32 fn_1_DA32C(void *);
-    void Scene_ShowBackground(void *);
-    extern void MenuScreen_Build(void *);
     void ProfileWinLossMenu_BuildParts(void *);
     if (fn_1_DA32C(Scene_GetManager()) == 0) {
         Scene_ShowBackground(Scene_GetManager());
@@ -291,9 +271,7 @@ void ProfileWinLossMenu_Update(void *arg0) {
     }
 }
 
-extern void fn_1_E5030(void *, s32, s32);
 extern void ProfileWinLossMenu_BuildRows(void *);
-extern void Screen_AddPictureGroup(void *, s32, s32, s32);
 void ProfileWinLossMenu_BuildParts(void *arg0) {
     Screen_AddHelpItem(arg0, 1);
     fn_1_E5030(arg0, *(s32 *)((u8 *)gProfileWinLossFiles), 0x400A1F2C);
@@ -311,7 +289,6 @@ struct S525DCC {
     void *p[7][5];
 };
 /*V*/extern "C" void Math_ClearRect(void *);
-extern "C" void *ProfileTable_GetSelectedRecord(void);
 extern "C" u16 *ProfileRecord_GetTotalRecord(void *);
 extern "C" u16 *ProfileRecord_GetCpuRecord(void *);
 extern "C" u16 *ProfileRecord_GetFilteredTotalRecord(void *);
@@ -448,7 +425,6 @@ extern "C" __declspec(weak) void Math_ClearRect(void *color) {
 
 #pragma cplusplus on
 extern "C" void *Label_Add(s32, s32, u16);
-extern "C" void *ProfileTable_GetRecord(s32);
 extern "C" void *ProfileRecord_GetName(s32);
 extern "C" const u32 lbl_1_rodata_14CE8;
 extern "C" void ProfileWinLossMenu_BuildProfileName(u8 *self, s32 idx) {
@@ -504,52 +480,16 @@ void *ProfileNameMenu_New(void *arg0) {
     return p;
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_Init(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_Refresh(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_E4D1C(void);
 s32 gProfileWinLossFiles[2] = { 3369, 0 };
 void *lbl_1_data_145250[56] = {
     0, 0, (void *)ProfileWinLossMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

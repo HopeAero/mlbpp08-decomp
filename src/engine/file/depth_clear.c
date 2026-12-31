@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
+#include "engine/file/disc_queue.h"
 
 
 #pragma dont_inline on
@@ -10,7 +11,6 @@
 
 struct Sprite_800083DC; 
 
-void Node_InsertAt(void *arg0, void *arg1, s32 arg2);
 
 struct Node_800083DC;
 typedef struct Head_800083DC { void *vtbl; struct Node_800083DC *next; struct Node_800083DC *prev; } Head_800083DC;

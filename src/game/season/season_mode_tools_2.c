@@ -5,6 +5,9 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/season_mode_tools.h"
+#include "game/season/ui/season_own_part_panel.h"
 s32 Season_GetUserTeam(void);
 extern void *Window_New(void);
 extern void Window_AddPicture(void *, s32, u32, s32, s32);
@@ -171,10 +174,8 @@ extern void Window_Clear(void *);
 #pragma cplusplus reset
 
 s32 Finance_GetBalanceTier(void);
-void *OfficeStadiumPicture_GetTierFile(s32);
 extern const s32 gOfficeTierFiles[];
 extern void *lbl_1_data_15F0C0[];
-void *OfficeStadiumPicture_Create(void *);
 void OfficeStadiumPicture_BuildWindow(O3A *);
 
 extern const u32 gOfficeStadiumFiles[];
@@ -202,11 +203,6 @@ void Window_SetImmediateDraw(void *, s32);
 void Window_FlushBatch(void *);
 s32 Season_GetUserTeam(void);
 s32 Season_GetTeamStadium(s32);
-s32 SeasonTrophies_GetDivisionTitles(void);
-s32 SeasonTrophies_GetDivisionSeries(void);
-s32 SeasonTrophies_GetPennants(void);
-s32 SeasonTrophies_GetWorldSeries(void);
-void OfficeStadiumPicture_Draw(void *, void *);
 u32 OfficeStadiumPicture_GetStadiumFile(u32 arg0) {
     u32 i = arg0 - 1;
     return gOfficeStadiumFiles[i];
@@ -293,7 +289,6 @@ void OfficeStadiumPicture_Draw(void *arg0, void *arg1) {
     }
     Window_FlushBatch(*(void **)(self + 0xDC));
 }
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

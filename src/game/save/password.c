@@ -4,6 +4,12 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/random.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/ui/label_and_slides.h"
 extern void *Password_Create(void *);
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
@@ -487,8 +493,6 @@ extern "C" void Password_UnpackBytes(u8 *in, u8 *out, u8 len, s32 key) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" int Random_GetBelow(int);
-extern "C" void *Player_Create(void *);
 #pragma scheduling 750
 extern void *lbl_1_data_19870[];
 typedef struct { u16 h[235]; u8 x1d6[2]; u8 x1d8; u8 a[238]; u32 x2c8; u16 x2cc; u8 x2ce; u8 pad2cf[0x3BB - 0x2CF]; u8 b[238]; u8 pad4a9[0x548 - 0x4A9]; u8 m548[0xE4]; } S102310;
@@ -517,13 +521,11 @@ extern "C" void *Password_Create(void *self_) {
 
 #pragma cplusplus reset
 
-extern "C" int Random_GetBelow(int);
 extern "C" int Password_HasValidName(void *);
 extern "C" void Password_PackPlayer(void *);
 extern "C" void Password_CodesToText(void *);
 extern "C" int Password_MatchAlphabet(void *, int);
 extern "C" int Password_UnpackByMode(void *);
-extern "C" void *Player_Destroy(void *, int);
 /* Picks at random the key that scrambles a password. */
 extern "C" void Password_PickKey(char *arg0) {
     arg0[0x2CE] = Random_GetBelow(0x40);
@@ -574,7 +576,6 @@ void Password_Reset(S102514 *self) {
 #pragma scheduling reset
 
 extern void Player_Copy(void *);
-extern void Player_CreateCopy(void *, void *);
 /* Copies the player whose password is going to be made. */
 void Password_SetPlayer(char *arg0) {
     Player_Copy(arg0 + 0x548);
@@ -651,8 +652,6 @@ int Password_Decode(void *arg0) {
     return 0;
 }
 
-extern u16 Player_GetLastNameLetter(void *, s32);
-extern u16 Player_GetFirstNameLetter(void *, s32);
 /* Checks that the player inside a password object has valid non-empty name fields. */
 int Password_HasValidName(void *arg0) {
     u8 *self = (u8 *)arg0;
@@ -726,7 +725,6 @@ typedef struct Password1029C0 {
 } Password1029C0;
 extern void Player_WriteCode(u8 *, u8 *);
 extern s32 Save_PackFields(u8 *, u8 *, u8 *);
-extern s32 Password_Compress(u8 *, u8 *, u16 *);
 extern u8 lbl_1_data_19880[8];
 
 /* Encodes the player as 6-bit values: packed record, key, length, three check sums, mixed and scrambled. */
@@ -919,8 +917,6 @@ typedef struct Password103780 {
 } Password103780;
 typedef struct CheckSums103780 { u8 sum[3]; } CheckSums103780;   /* first in the packet */
 extern u8 lbl_1_data_19880[8];
-extern void Password_ExpandNames(u8 *, u8 *);
-extern void Password_ExpandAll(u8 *, u8 *);
 
 /* Decodes the 6-bit values back into the packed record; 0 if a check sum or the length is wrong. */
 #pragma dont_inline on
@@ -1381,7 +1377,6 @@ void StaminaBar_SetFatigue(u8 *arg0, s32 arg1) {
 #pragma scheduling reset
 #pragma cplusplus on
 extern "C" void *Label_Add(void *, s32, s32);
-extern "C" void Label_SetFont(void *, s32);
 struct S104E8C {
     u8 pad0[0xE0];
     u8 cursor[0x730];
@@ -1446,7 +1441,6 @@ extern "C" void *StaminaBar_New(void *arg0) {
 
 #pragma dont_inline on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 extern "C" void Picture_TryCast(void);

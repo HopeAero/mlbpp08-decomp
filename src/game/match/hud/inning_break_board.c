@@ -7,6 +7,11 @@
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
 #include "game/match/hud/inning_break_board.h"
+#include "game/arrange/arrange_team.h"
+#include "game/menu/boot_scene.h"
+#include "game/roster/player_card.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -134,8 +139,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-extern void *NumberText_Create(void *, s32, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -426,11 +429,6 @@ static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
 
 s32 Match_IsLifeMode(void);
 
-#pragma cplusplus on
-extern "C" void *Screen_CreatePanel(void *, s32);
-
-#pragma cplusplus reset
-
 #pragma scheduling reset
 
 #pragma cplusplus on
@@ -449,8 +447,6 @@ extern "C" {
 s32 Match_IsSeasonMode(void);
 s32 Match_IsLeagueMode(void);
 s32 Match_IsLifeMode(void);
-s32 Arrange_BuildMatchTeam(u8 *);
-s32 Team_IsArrange(u8);
 }
 
 #pragma cplusplus reset
@@ -857,7 +853,6 @@ extern "C" s32 Match_IsSeasonMode(void);
 extern "C" s32 Match_IsLeagueMode(void);
 extern "C" s32 Match_IsLifeMode(void);
 extern "C" void SeasonTeamCell_SetMatchTeam(void *, u8 *);
-extern "C" s32 Team_IsArrange(u8);
 class VCallObjA52E8 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -865,7 +860,6 @@ public:
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(); virtual void vf40(s32); virtual void vf44(u8);
 };
-extern "C" s32 Arrange_BuildMatchTeam(u8 *);
 /* Puts the logo of the team that is going to bat. */
 extern "C" void InningBreakBoard_RefreshTeam(void *arg0) {
     u8 *p = *(u8 **)(gMatch + 0x19EF4);
@@ -923,7 +917,6 @@ s32 InningBreakBoard_IsMoving(s32 *arg0) {
     return r;
 }
 
-extern void UpdateTask_End_4B1C(void);
 f32 lbl_1_data_B660 = 50.0f;
 f32 lbl_1_data_B664 = 50.0f;
 void *lbl_1_data_B668[8] = {

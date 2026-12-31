@@ -3,6 +3,13 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/pitcher_menu.h"
+#include "game/menu/team_setup_scene.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/stretch_frame.h"
 
 extern void Memory_Delete();
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -11,7 +18,6 @@ extern void MenuScreen_Init(void *);
 extern void Screen_Update(void);
 extern void Match_GetMenuSide(void);
 const f32 lbl_1_rodata_EC00[2] = { 0.0f, 1.0f };
-extern s32 TeamLogo_GetMatchFile(s32, s32);
 extern s32 lbl_1_bss_8258[20];
 extern void *memset(void *, int, unsigned long);
 extern void MenuScreen_Create(void *);
@@ -129,7 +135,6 @@ int LineupSnapshot_Destroy(int arg0, int arg1) {
 }
 
 extern void MenuScreen_Build(void *);
-extern void Screen_SetState(void *, s32);
 /* Runs base menu build and advances the lineup screen to the enter state. */
 void LineupMenu_Build(void *arg0) {
     MenuScreen_Build(arg0);
@@ -165,7 +170,6 @@ struct ObjF6EF4 {
 };
 extern "C" void *fn_1_1B450(void *);
 extern "C" void MenuScreen_BuildParts(void *);
-extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void LineupMenu_BuildCards(void *);
 extern "C" void PlayerSheet_SetController(void *, s32);
 extern "C" u8 LineupMenuFlags_HasHeader(u8 *arg0);
@@ -280,7 +284,6 @@ extern "C" void LineupMenu_CreateTeamBanner(ObjF6EF4 *arg0, void *arg1, f32 x, f
     *(s32 *)((u8 *)arg0 + 0x2944) = TeamCell_CreateForMatch(arg1, arg0->vfE0(), a, 2, x, y);
 }
 
-extern "C" void Screen_AddPictureGroupAt(void *, s32, s32, s32, f32, f32);
 /* Adds the shared lineup header bar graphic to layer 7. */
 extern "C" void LineupMenu_BuildHeader(void *arg0) {
     f32 a[2] __attribute__((aligned(16)));
@@ -348,7 +351,6 @@ struct MenuF70AC {
 extern "C" void Screen_AttachNode(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_GetNode(void *);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" BOOL LineupMenuFlags_IsPitcherCard(u8 *arg0);
 extern "C" void PlayerCard_SetController(void *arg0, s32 arg1);
@@ -450,7 +452,6 @@ s32 Match_GetSide(s32);
 void *Match_GetGameMode(void);
 void *Match_GetPlayer(s32, s32);
 u8 Contract_GetYearsWithTeam(u16);
-extern void *Season_GetMode(void);
 extern u32 *Player_GetConditionData(u16);
 extern u16 Contract_GetSalary(u16);
 extern void PlayerCard_SetPlayerWithContract(s32, s32, s32, u8, u16);
@@ -742,7 +743,6 @@ u8 *LineupBackup_GetEntry(u8 *arg0, s32 arg1) {
     return arg0 + arg1 * 6;
 }
 
-extern void *PitcherMenu_Create(void *);
 u8 *LineupBackup_GetEntry(u8 *arg0, s32 arg1);
 u8 *LineupBackup_GetGroups(u8 *arg0);
 /* Gets a pointer to the saved group header block inside the lineup backup buffer. */
@@ -764,46 +764,16 @@ extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_CompilePictures(void);
 extern void MenuScreen_HideSheet(void);
 extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_Refresh(void);
 extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void);
-extern void fn_1_230268(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_EC1C[1] = { 20 };
 void *lbl_1_data_18C48[58] = {
     0, 0, (void *)LineupMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

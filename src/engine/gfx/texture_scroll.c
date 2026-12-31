@@ -1,11 +1,14 @@
 /* Functions from 0x800181E4 to 0x80018C28. */
 #include "common.h"
+#include "engine/2d/builtin_text.h"
+#include "engine/2d/quad.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/model/projected_shadow_shader.h"
+#include "engine/system/scene.h"
 
 extern void *lbl_801468D0[];
-extern void *BuiltinText_Destroy(void *, s32);
-extern void *Quad_Destroy(void *, s32);
 extern void *Camera_Destroy(void *, s32);
-extern void *Scene_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *(*)(void *, s32), s32, s32);
 extern u8 lbl_80145FF0[];
 extern u8 lbl_80146008[];
@@ -79,10 +82,7 @@ struct Header_80018310 { u16 height; u16 width; u32 W() const { return width; } 
 struct Slot_80018310 { Header_80018310 *texture; s32 unk4; };
 struct Scroll_80018310 { u8 pad0[0x10]; Header_80018310 *texture; u8 pad14[0xC]; f32 u; f32 v; };
 struct Mtx_80018310 { f32 m[3][4]; };
-extern "C" void TextureSetHook_AfterDraw(void);
 extern "C" void TextureScroll_Apply(void *arg0, void *arg1);
-extern "C" void *fn_80018960(void *arg0, s32 arg1);
-extern "C" void *PackFile_Destroy(void *arg0, s32 arg1);
 
 extern "C" void TextureScroll_Apply(void *arg0, void *arg1) {
     extern s32 gGraphics;
@@ -302,9 +302,7 @@ void PieceMesh_Draw(void *arg0) {
 
 
 void *fn_800188CC(void *arg0) {
-    void Scene_Init(void *);
     void Camera_Create(void *);
-    void Quad_Create(void *);
     void *BuiltinText_Create(void *);
     void __construct_array(void *, void *(*)(void *), void *(*)(void *, s32), s32, s32);
     *(void **)arg0 = ((u8 *)lbl_801468D0);
@@ -476,7 +474,6 @@ M2C_UNK Gfx_SetVertexColor(s32, u8);
 extern s32 gGraphics;
 extern void RefObject_Release(void);
 extern void ModelRender_QueryType(void);
-extern void fn_8000E184(void);
 extern void ModelRender_BeginPass(void);
 extern void ModelRender_EndPass(void);
 extern void ModelRender_DrawModel(void);

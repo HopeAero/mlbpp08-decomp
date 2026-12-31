@@ -8,6 +8,20 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/logo_letters.h"
+#include "game/arrange/logo_text_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/arrange/team_mark.h"
+#include "game/arrange/team_mark_picture.h"
+#include "game/arrange/team_panel.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 class V46924 {
 public:
@@ -17,11 +31,7 @@ public:
     virtual void v38(); virtual void v3C(f32, f32);
 };
 #pragma cplusplus reset
-void LogoTextMenu_SetOnKeyboard(void *, s32);
-void MenuScreen_Init(void *);
-void fn_1_16070(void *, s32);
 
-s32 Screen_GetLayer(void *, s32);
 #pragma cplusplus on
 class VObj41298 {
 public:
@@ -57,21 +67,12 @@ struct VObjC0 {
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32);
 };
 #pragma cplusplus reset
-void Screen_SetState(void *, s32);
-void MenuScreen_Refresh(void *);
-void Screen_AddHelpItem(void *, s32);
-void ListCursor_SetIndex(void *, s32);
 extern u8 *Arrange_GetEditedSlot(void);
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void ListCursor_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void ListCursor_Destroy(void *, s32);
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 ListCursor_GetIndex(void *);
 #pragma dont_inline off
 #pragma cplusplus reset
 s32 Input_IsAcceptPressed(s32);
@@ -99,18 +100,13 @@ void ListCursor_MoveDown(void *);
 typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
 void Layout_LoadPoint(void *, s32, s32);
-s32 Screen_GetLayer(void *, s32);
 void *Screen_CreatePanel(s32, s32);
-void Screen_AddPictureGroup(void *, s32, s32, s32);
-void *CursorFrame_New(s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 #define F(o) (*(f32 *)(tbl + (o)))
 
 }
 #undef F
 #pragma cplusplus reset
-
-extern s32 ListCursor_GetIndex(void *);
 
 #pragma dont_inline on
 
@@ -129,14 +125,9 @@ extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void LogoTextMenu_DeleteLetter(void *);
-#pragma cplusplus reset
-
-#pragma cplusplus on
 
 #pragma opt_optimizecontrolflow off
 extern "C" {
-extern "C" void Screen_SetState(void *, s32);
 void (LogoTextMenu_DeleteLetter)(void *arg0);
 void (LogoTextMenu_SetOnKeyboard)(void *arg0, s32 arg1);
 extern "C" s32 Input_IsUpPressed(s32);
@@ -145,8 +136,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void ListCursor_MoveUp(void *);
 extern "C" void ListCursor_MoveDown(void *);
 }
@@ -154,15 +143,12 @@ extern "C" void ListCursor_MoveDown(void *);
 
 #pragma cplusplus on
 /* Deletes the last letter of the team's logo. */
-extern "C" void LogoTextMenu_DeleteLetter(void *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 void LogoLetters_ShowRecord(void *, void *);
 void LogoLetters_SetLetters(u8 *, u8 *);
-void LogoLetters_SetColor(void *, s32);
-void LogoTextMenu_SetOnKeyboard(void *, s32);
 
 #pragma cplusplus on
 class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
@@ -170,8 +156,6 @@ typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
 void Math_ClearVec4(void *);
 void *Screen_CreatePanel(s32, s32);
-void *LogoLetters_Create(void *arg0);
-void LogoLetters_SetMode(void *arg0, s32 arg1);
 u8 *Arrange_GetEditedSlot(void);
 #define OB(o) (*(C431E4 **)(p + (o)))
 }
@@ -179,12 +163,8 @@ u8 *Arrange_GetEditedSlot(void);
 #pragma cplusplus reset
 
 /* Passes the control to the keyboard or to the side buttons of Logo Text. */
-void LogoTextMenu_SetOnKeyboard(void *arg0, s32 arg1);
-
-void *LogoColorMenu_Create(void *arg0);
 
 extern void *lbl_1_data_3F40[];
-void MenuScreen_Create(void *);
 /* Prepares the logo colour screen, with twelve colours. */
 void *LogoColorMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
@@ -215,7 +195,6 @@ void *LogoColorMenu_Create(void *arg0) {
     return arg0;
 }
 
-void MenuScreen_Destroy(void *, s32);
 /* Frees the logo colour screen. */
 void *LogoColorMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -240,7 +219,6 @@ extern "C" void LogoColorMenu_Init(VObj41298 *arg0) {
 #pragma cplusplus on
 class O43B64 { public: virtual ~O43B64(); };
 struct S43B64 { u8 a[0x35D0]; O43B64 *many[0xC]; };
-extern "C" void fn_1_E4D1C(void *);
 /* Frees the parts of the logo colour screen when it closes. */
 extern "C" void LogoColorMenu_Release(void *self) {
     u8 *s = (u8 *)self;
@@ -297,7 +275,6 @@ void LogoColorMenu_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-void MenuScreen_Build(void *);
 void LogoColorMenu_Build(void *);
 void LogoColorMenu_DrawPreview(void *arg0);
 /* The step in which the logo colour screen is built. */
@@ -348,7 +325,6 @@ void LogoColorMenu_Refresh(void *arg0) {
     LogoColorMenu_DrawCursor(arg0);
 }
 
-s32 ListCursor_GetIndex(void *);
 #pragma cplusplus on
 /* One frame of the logo colour screen: moves in the colours, accepts or goes back. */
 extern "C" void LogoColorMenu_Update(void *arg0) {
@@ -403,18 +379,6 @@ void Arrange_ConfirmLogoColor(void *arg0) {
     p[0x19] = LogoColorMenu_GetColor(arg0);
     p[0x1B] |= 0x10;
 }
-#pragma cplusplus on
-extern "C" void Screen_AddPictureAt(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1);
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void *TeamMark_CreateIn(void *arg0, s32 arg1);
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void TeamMark_ShowRecord(u8 *arg0, u8 *arg1);
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void TeamMark_ShowTeam(u8 *arg0, u8 *arg1);
-#pragma cplusplus reset
 void LogoColorMenu_BuildHelp(void *arg0);
 void LogoColorMenu_BuildPanels(u8 *arg0);
 void ColorNumberLabel_SetNumber(void *, s32);
@@ -422,60 +386,21 @@ typedef __attribute__((aligned(16))) struct { f32 x, y, z, w; } V44098;
 typedef struct Obj44098 { u8 pad[0x29d0]; u8 spr[12][0x100]; void *arr[12]; } Obj44098;
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
-int fn_1_26080();
 int ColorNumberLabel_Create();
-int ListCursor_SetOrientation();
-int ListCursor_SetCount();
-int ListCursor_SetColumns();
-int Match_IsSeasonMode();
 #pragma cplusplus on
 class O44098 { public: virtual void m0(); virtual void m1(); virtual void m2(s32); };
 #pragma dont_inline on
 #pragma fp_contract off
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
-extern "C" void fn_1_17308(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_2D60[8] = { 31, 1671, 3037, 2363, 537, 538, 2379, 0 };
 
 /* Creates the logo, the mark and the twelve colours, six per line, with the cursor on the present one. */
@@ -576,7 +501,6 @@ extern "C" void LogoColorMenu_Build(void *self_) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 ListCursor_GetIndex(void *);
 s32 LogoColorMenu_GetColor(void *arg0);
 void LogoColorMenu_DrawPreview(void *arg0);
 #pragma cplusplus on
@@ -609,7 +533,6 @@ s32 LogoColorMenu_GetColor(void *arg0) {
 void *HelpBox_New(s32, s32, s32);
 void HelpBox_SetLines(void *, s32);
 void HelpBox_SetText(void *, void *);
-void *Arrange_GetHelpText(s32);
 #pragma cplusplus on
 extern "C" void *Screen_CreatePanel(s32, s32);
 /* Creates the three panels of the logo colour screen. */

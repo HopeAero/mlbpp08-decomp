@@ -9,6 +9,15 @@
 #include "game/match/pitch_plot_result.h"
 #include "game/match/pitch_result.h"
 #include "game/match/pitching_box_score.h"
+#include "engine/2d/sprite.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct V1AC60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
 class Item1AC33C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
@@ -67,41 +76,17 @@ extern void Math_ClearVec4(void *);
 extern void BoxScore_Accept(void);
 extern void BoxScore_Build(void);
 extern void BoxScore_Cancel(void);
-extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
 extern void LineupMenu_UpdateSheet(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14320(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
 extern void BoxScore_OnNextTab(void);
 extern void BoxScore_OnPreviousTab(void);
 extern void* InningFractionList_DestroyEnd(void* arg0, int arg1);
@@ -134,13 +119,6 @@ extern void BoxScoreTable_ScrollUp(void);
 extern void BoxScoreTable_ScrollDown(void);
 extern void BoxScoreTable_ScrollRight(void);
 extern void BoxScoreTable_ScrollLeft(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_F68F0(void);
 s8 lbl_1_bss_9340;
 
 static inline void SetPosFC(void *p, f32 x, f32 y) {
@@ -151,7 +129,6 @@ extern void Match_SwitchMenuSide(void);
 
 extern void __destroy_arr(void *, void *, int, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Scene_GetManager(void);
 extern s32 Scene_GetPrevious(void);
 #pragma dont_inline on
 
@@ -160,7 +137,6 @@ extern s32 Scene_GetPrevious(void);
 #pragma cplusplus on
 #pragma ppc_iro_level 1
 struct Vec1A6BBC { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern "C" void Screen_AddPicture(void *, s32, s32, s32);
 
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
@@ -353,7 +329,6 @@ extern s32 Match_GetSide(s32);
 
 extern void *lbl_1_data_403A8[];
 extern void *BoxScoreTable_Create(void *);
-extern void PictureList_Create(void *);
 void *InningFractionList_Create(void *);
 
 void *PitchingBoxScore_Create(void *arg0) {
@@ -529,7 +504,6 @@ extern "C" void InningFractionList_MoveNext(void *arg0, void *arg1, int arg2) {
 
 void InningFractionList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
-extern void PictureList_Destroy(void *, int);
 extern void *InningFractionList_Destroy(void *, int);
 extern void BoxScoreTable_Destroy(void *, int);
 extern void BoxScoreTable_Init(void);
@@ -621,8 +595,6 @@ extern "C" void *PitchingBoxScore_CreateInningFraction(void *, void *, s32, s32,
 extern "C" void *BoxScore_GetScrollBar(void *, s32);
 extern "C" f32 ScrollBar_GetPosY(void *);
 extern "C" void ScrollBar_SetPosY(void *, f32);
-extern "C" void ScrollBar_SetPageRows(void *, s32);
-extern "C" void ScrollBar_SetCount(void *, s32);
 enum Row1AB3FC { ROW_EVEN = 1, ROW_ODD = 2 };
 extern "C" void PitchingBoxScore_CreateStat(void *self, void *parent, u8 *rec, s32 idx, s32 type, f32 x, f32 y);
 #pragma push
@@ -851,7 +823,6 @@ extern s8 lbl_1_bss_9340;
 typedef struct { u32 a; u16 b, c; u32 d, e, f; s16 x, y, w, h; } Ent1ABEDC;
 extern u16 lbl_1_data_40340[];
 extern void Sprite_LoadImage(void *, s32, void *);
-extern void *Sprite_Create(void *);
 static inline void Set1ABEDC(void *p, f32 x, f32 y, s32 w, s32 h) { Pane_SetPosXY(p, x - (f32)w, y - (f32)h); }
 void *PitchingBoxScore_CreateInningFraction(void *self, void *parent, s32 idx, s32 flag, f32 x, f32 y) {
     void *obj;

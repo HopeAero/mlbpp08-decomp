@@ -5,11 +5,22 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/arrange/save_team_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/text_picture.h"
 
 #pragma pack(push, 2)
 #pragma pack(pop)
 
-extern void Screen_AddHelpItem(void *, s32);
 void Screen_SetState(void *, s32);
 
 #pragma cplusplus on
@@ -42,7 +53,6 @@ struct Obj36170 {
 };
 #pragma cplusplus reset
 extern f32 lbl_1_rodata_29C0[];
-extern void ScrollBar_SetPosition(void *, s32, s32);
 
 #pragma dont_inline on
 
@@ -144,8 +154,6 @@ struct Vec34CA0 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma inline_depth(8)
 static inline void v3C_34CA0(void *p, f32 a, f32 b) { ((V34CA0 *)p)->v3C(a, b); }
 #pragma cplusplus reset
-extern void *Screen_CreatePanel();
-extern void *NumberText_Create();
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void Math_ClearVec4(void *);
 extern void NumberText_SetValue();
@@ -159,11 +167,8 @@ extern void NumberText_SetValue(s32, s32, s32, s32);
 
 extern void *lbl_1_data_3890[];
 extern f32 lbl_1_rodata_29C0[18];
-extern void SaveTeamRow_Release(void *);
 
 const s32 lbl_1_rodata_2998[11] = { 0x1F, 0x687, 0xBDD, 0xA68, 0x219, 0, 0x20EB20E4, 0x20EF20DE, 0x20E320E0, 0x20EDFFFF, 0 };
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 
 /* Asks for the files of the screen that saves an Arrange team. */
 void SaveTeamMenu_LoadFiles(void *arg0) {
@@ -171,7 +176,6 @@ void SaveTeamMenu_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-extern void MenuScreen_Build(void *);
 extern void SaveTeamMenu_BuildParts(void *);
 extern void SaveTeamMenu_FillTeam(void *);
 /* Builds that screen and fills it with the team. */
@@ -194,8 +198,6 @@ void SaveTeamMenu_Refresh(void *arg0) {
 }
 
 void SaveTeamMenu_WaitSave(void *);
-void *ArrangeSave_Get(void);
-void fn_1_2E9F4(void *);
 #pragma cplusplus on
 class V35594 {
 public:
@@ -318,17 +320,13 @@ extern "C" {
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
-void Screen_AddPictureGroup(void *, s32, s32, s32);
 s32 SaveTeamMenu_IsDhLeague(void);
 s16 PlayerPlate_GetHeight(void);
 void NumberText_SetSymbol(void *, s32);
 void *PlayerPlate_New(void *, s32);
-void *PositionBadge_New(void *);
 void Pane_SetRect(void *, void *);
-void *Screen_CreateButtonIcon(void *, s32);
 void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);
 void *fn_1_10D1C(void *);
-void ScrollBar_SetPos(void *, f32, f32);
 u8 *Arrange_GetEditedSlot(void);
 void *TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
 extern s32 lbl_1_data_3888;
@@ -451,7 +449,6 @@ extern "C" void SaveTeamMenu_BuildParts(void *self_) {
 #pragma ppc_iro_level reset
 
 u8 *Arrange_GetEditedSlot(void);
-s32 Team_GetMlbLeague(s32);
 /* Tells whether the team comes from the American League, which plays with a designated hitter. */
 s32 SaveTeamMenu_IsDhLeague(void) {
     return !Team_GetMlbLeague(Arrange_GetEditedSlot()[2]);
@@ -462,7 +459,7 @@ class W35D70 { public: virtual void v08(); virtual void v0C(); virtual void v10(
 struct I35D70 { W35D70 *a; W35D70 *b; W35D70 *c; };
 struct S35D70 { u8 p0[0x2938]; I35D70 it[9]; W35D70 *x29a4; W35D70 *x29a8; W35D70 *x29ac; u8 p1[0x2c20 - 0x29b0]; V35D70 list; };
 extern "C" {
-void PositionBadge_SetPosition(void *, s32); s32 ScrollBar_SetCount(void *); void *Arrange_GetEditedPlayer(s32); u8 Arrange_CountPlayers(void); s32 SaveTeamMenu_IsDhLeague(void);
+void PositionBadge_SetPosition(void *, s32);  void *Arrange_GetEditedPlayer(s32); u8 Arrange_CountPlayers(void); s32 SaveTeamMenu_IsDhLeague(void);
 extern u8 lbl_1_rodata_29B0[];
 }
 #pragma use_lmw_stmw on
@@ -572,32 +569,12 @@ extern "C" void SaveTeamRow_Release(void *arg0) {
     }
 }
 
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void SaveTeamMenu_Destroy(void);
-extern "C" void SaveTeamMenu_Init(void);
-extern "C" void SaveTeamMenu_Release(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
@@ -614,12 +591,6 @@ extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
 extern "C" void fn_1_17308(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 const f32 lbl_1_rodata_29F0[6] = { 1.0f, 182.0f, 110.0f, 480.0f, 399.0f, 0.0f };
 s32 lbl_1_data_3888 = 0x400004ac;
 s32 lbl_1_data_388C = 0x400005b0;

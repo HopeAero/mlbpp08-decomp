@@ -11,6 +11,19 @@
 #include "FCE6CWidget.h"
 #include "game/match/game_root.h"
 #include "game/match/menu/match_sub_menu.h"
+#include "engine/2d/picture_anim.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/edit/look_preview.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/pitch_chart.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 
 extern u8 *gGameState;
 
@@ -41,9 +54,7 @@ s32 fn_1_1CBA60(void);
 s32 fn_1_1CBA58(void);
 void *MatchPitchersMenu_Create(void *);
 void __destroy_arr(void *, void *, s32, s32);
-void Slide_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
-void LineupMenu_Destroy(void *, s32);
 /* Checks whether the player is allowed to jump from the pitchers overview into substitution screens. */
 s32 MatchPitchersMenu_CanEditSubs(void) {
     if (Match_IsExhibitionMode() != 0 || Match_IsLeagueMode() != 0) {
@@ -79,8 +90,6 @@ void *MatchPitchersMenu_Create(void *arg0) {
     void *MatchPitchersSide_Destroy(u8 *, s32);
     void __construct_array(void *, void *, void *, s32, s32);
     void ListCursor_Create(void *);
-    void Slide_Create(void *);
-    void LineupMenu_Create(void *);
     extern void *lbl_1_data_64F98[];
     u8 *p = (u8 *)arg0;
     LineupMenu_Create(arg0);
@@ -200,12 +209,9 @@ void *MatchPitchersMenu_Destroy(void *arg0, s32 arg1) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void LineupMenu_Init(void *);
 extern "C" void *Match_GetRules(void);
 extern "C" void *fn_1_1B450(void *);
 extern "C" void LineupMenuFlags_SetHeader(void *, s32);
-extern "C" void fn_1_1B458(void *, s32);
-extern "C" void fn_1_1B460(void *, s32);
 extern "C" void fn_1_10C98(void *, s32);
 /* Configures shared lineup header, pitcher cards, and player sheet on the pitchers overview screen. */
 extern "C" void MatchPitchersMenu_Init(Unk257F30 *arg0) {
@@ -220,7 +226,6 @@ extern "C" void MatchPitchersMenu_Init(Unk257F30 *arg0) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 LineupMenu_Release(...);
 class Obj257FB8 { public: virtual ~Obj257FB8(); };
 struct G257FB8 { Obj257FB8 *a; Obj257FB8 *x; Obj257FB8 *b; Obj257FB8 *c; Obj257FB8 *d; u8 pad[0x330 - 0x14]; };
 struct S257FB8 { u8 pad[0x3920]; Obj257FB8 *arr[10]; };
@@ -246,10 +251,6 @@ extern "C" void MatchPitchersMenu_Release(u8 *self) {
 }
 #pragma cplusplus reset
 
-s32 fn_80020318(void *);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void Scene_AddFile(void *, s32);
 void Screen_SetState(void *, s32);
 s32 Match_GetGameMode(void);
 /* the files the screen needs */
@@ -327,7 +328,6 @@ public:
 extern "C" void MatchPitchersMenu_UpdateTopButtons(Unk2593B8 *);
 #pragma cplusplus reset
 
-void LineupMenu_Update(void *);
 void MatchPitchersMenu_UpdateLists(void *);
 void MatchPitchersMenu_UpdateScroll(void *);
 /* Updates one frame of the pitchers overview screen in top-tabs, list, or scroll state. */
@@ -533,8 +533,6 @@ struct Pitcher_25ACA0;
 extern "C" void PitcherStatsPanel_Fill(struct Panel_25ACA0 *, const struct Pitcher_25ACA0 *);
 extern "C" u8 MatchPitchersMenu_GetFocusedRow(void *);
 extern "C" s32 MatchPitchersMenu_CanLeave(void);
-extern "C" void LineupMenu_Build(void *);
-extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void MenuScreen_Refresh(void *);
 extern "C" s32 SuccessMatch_GetOccasion(void);
 extern "C" s32 Input_IsDataPressed(void *);
@@ -976,32 +974,17 @@ u32 L259414_panelText = 0x400001A4;
 extern u32 L259414_leftHand;
 
 extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_GetSide(void);
 extern "C" void LineupMenu_GetTeam(void);
 extern "C" void LineupMenu_UpdateSheet(void);
 extern "C" void MatchPitchersMenu_BuildParts(Unk2593B8 *arg0);
 extern "C" void MatchPitchersMenu_BuildTopButtons(void *arg0);
 extern "C" void MatchPitchersMenu_FillLists(void *arg0);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_WaitFiles(void);
@@ -1014,13 +997,11 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
-extern "C" void fn_1_230DD0(void);
 extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void fn_1_F68F0(void);
 u32 L259414_leftHand = 0x40001cf4;
 u32 L259414_rightHand = 0x40001D3C;
 u32 L259414_icon0[2] = { 0x40000154, 0x400001C8 };
@@ -1029,7 +1010,6 @@ u32 L259414_icon2[2] = { 0x4000015C, 0x400001D0 };
 u32 L259414_icon3[2] = { 0x40000160, 0x400001D4 };
 u32 L259414_icon4[2] = { 0, 0x400001D8 };
 
-extern "C" void Screen_AddPictureGroup(void *, s32, u32, s32);
 extern "C" void MatchPitchersMenu_BuildTeamHeaders(void *);
 extern "C" void MatchPitchersMenu_BuildStatsPanel(void *);
 extern "C" void MatchPitchersMenu_BuildSideLists(void *);
@@ -1067,7 +1047,6 @@ extern "C" void MatchPitchersMenu_BuildParts(Unk2593B8 *arg0) {
 /* which of the two forms the screen has */
 struct ScreenFlags_259548 { u32 pad : 25; u32 wide : 1; u32 pad2 : 6; };
 extern "C" {
-void *PauseLineup_GetButtonPicture(s32);
 void ListCursor_InitLine(void *, s32, s32, s32);
 void fn_1_82174(void *, s32);
 void ListCursor_DisableEntry(void *, s32);
@@ -1156,10 +1135,7 @@ extern "C" void MatchPitchersMenu_BuildTopButtons(void *arg0) {
 extern "C" {
 void *TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
 s32 Match_GetControlMode(void);
-s32 ControlTag_PickOwner(s32, s32, s32);
-void *ControlTag_GetPicture(s32, s32);
 void Screen_AddLoadedPictureAt(void *, void *, s32, f32, f32);
-void Screen_AddPictureAt(void *, s32, u32, s32, f32, f32);
 void Vec_AddSelf(void *, void *);
 }
 /* the emblem and the name of the two teams */
@@ -1210,10 +1186,7 @@ extern "C" void MatchPitchersMenu_BuildTeamHeaders(void *arg0) {
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" {
-void *Screen_CreatePanel(void *, s32);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void NumberText_SetColor(void *, s32);
 }
 /* the panel with the numbers of the chosen pitcher */
 extern "C" void MatchPitchersMenu_BuildStatsPanel(void *arg0) {
@@ -1267,7 +1240,6 @@ void *PlayerRow_New(void *, void *, s32, s32);
 s16 PlayerPlate_GetHeight(void);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void *fn_1_10D1C(void *);
-void ScrollBar_SetPos(void *, f32, f32);
 }
 /* the list of pitchers of each side, with its scroll bar */
 extern "C" void MatchPitchersMenu_BuildSideLists(void *arg0) {
@@ -1367,7 +1339,6 @@ void PlayerPlate_SetForm(void *, s32);
 u8 Match_CountTeamRelievers(void *);
 u8 Match_GetRelieverRow(u8 *, u8);
 u8 Match_GetRowMark(u8 *, u16);
-void ScrollBar_SetCount(void *, s32);
 void MatchPitchersMenu_CollectSideRelievers(u8 *, s32);
 void MatchPitchersMenu_FillRow(void *, s32, Unk2593B8Sub *, u8, s32);
 void *PlayerRow_GetPlate(void *);
@@ -1430,9 +1401,6 @@ extern "C" u8 Match_GetRowForm(void *, u8);
 extern "C" void *PlayerRow_GetPlate(void *);
 extern "C" Unk2593B8Sub *PlayerRow_GetFormIcon(void *);
 extern "C" Unk2593B8Sub *PlayerRow_GetRoleIcon(void *);
-extern "C" void FormIcon_SetPicture(void *, u8);
-extern "C" s32 GradeIcon_GetPlayerPicture(void *, s32);
-extern "C" void *GradeIcon_GetPicture(u32);
 extern "C" void PlayerRow_SetRolePicture(void *, void *);
 extern "C" void PlayerPlate_SetMarkVisible(void *, s32);
 /* Fills one pitcher row with player name, condition icon, throwing grade icon, and used dimming. */
@@ -1584,7 +1552,6 @@ public:
 };
 
 extern "C" s16 PlayerPlate_GetHeight(void);
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 
 #pragma dont_inline on
 /* Scrolls the active team's reliever list up by one row. */

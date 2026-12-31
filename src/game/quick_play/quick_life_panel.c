@@ -7,6 +7,15 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "game/match/cpu_sub.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/team_setup_scene.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/quick_play/quick_life_panel.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/team_logo.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -50,7 +59,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 extern u8 *gMatch;
 extern void *memset(void *, int, u32);
 extern s32 stadiumPlaceId_511864;
-extern void *StadiumPreview_New(void *, s32, s32);
 extern s32 Match_GetStadium(void);
 extern s32 Match_IsNight(void);
 #pragma cplusplus on
@@ -62,7 +70,6 @@ public:
 #pragma cplusplus on
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
-extern void *QuickLifePanel_New(void *, void *);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_Load(void *, s32, u32);
@@ -374,7 +381,6 @@ typedef struct NumberLayout4EA854 {
     void *format;
     u8 decimals;
 } NumberLayout4EA854;
-extern void NumberText_SetColor(void *, s32);
 
 void Picture_SetData(void *, s32);
 
@@ -552,7 +558,6 @@ extern void PositionBadge_SetPosition(void *, u8);
 
 #pragma cplusplus on
 #pragma dont_inline off
-extern "C" void CallText_Move(void *, f32, f32);
 extern "C" f32 lbl_1_rodata_35918[8];
 static inline void Pos508078(void *p, s32 y) { CallText_Move(p, lbl_1_rodata_35918[0], y); }
 
@@ -617,7 +622,6 @@ static inline void C50A(void *p, s32 v) { ((V50ADEC *)p)->vf10(v); }
 
 #pragma use_lmw_stmw reset
 
-extern void QuickLifePanel_Refresh(void *);
 
 #pragma cplusplus on
 struct V50DE { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -888,18 +892,14 @@ struct Sprite_511864 {
 extern "C" {
 void *Match_GetRowPlayerRecord(void *, u8);
 void NumberText_SetAlign(void *, s32);
-void *NumberText_Create(void *, s32, s32);
 u8 *Match_GetSide(s32);
-void *Picture_AddEmpty(void *);
 void Pane_SetPos(void *, void *);
 void QuickLifePanel_BuildStadium(u8 *);
 void Math_ClearVec4(void *);
 s32 Match_IsFirstTeamHome(void);
-void TeamLogo_SetKind(void *, s32);
 void SeasonTeamLogo_SetMatchTeam(void *, void *);
 void *PlayerPlate_New(void *, s32);
 void *FormIcon_New(void *, void *);
-void *PositionBadge_New(void *);
 }
 /* puts up the board: boxes, team marks (the visitor first), logos and ten rows for each team */
 #pragma fp_contract off
@@ -996,7 +996,6 @@ u8 Match_GetStarterCount(s32);
 u8 Match_GetNextSpot(s32);
 void NumberText_SetSymbol(void *, s32);
 u8 Match_GetRowForm(void *, u8);
-void FormIcon_SetPicture(void *, s32);
 u8 Match_GetRowPosition(void *, u8);
 }
 #pragma use_lmw_stmw on
@@ -1071,7 +1070,6 @@ extern "C" void QuickLifePanel_BuildStadium(u8 *arg0) {
     Pane_SetPosXY(*(void **)(arg0 + 0xE8), (f32)p[0], (f32)p[1]);
 }
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

@@ -4,6 +4,34 @@
 #include "game/match/game_root.h"
 #include "game/match/hud/batter_panel.h"
 #include "game/match/hud/formation_menu.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/model/shape.h"
+#include "game/arrange/arrange_roster.h"
+#include "game/arrange/arrange_team.h"
+#include "game/edit/looks_editor.h"
+#include "game/home_run/home_run_menu.h"
+#include "game/menu/card_collection.h"
+#include "game/menu/display_style_menu.h"
+#include "game/menu/fielder_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/rules_menu.h"
+#include "game/menu/shop_cart.h"
+#include "game/menu/shop_menu_lists.h"
+#include "game/menu/stadium_select_menu.h"
+#include "game/menu/versus_menu.h"
+#include "game/mii/mii.h"
+#include "game/practice/practice_rules_menu.h"
+#include "game/profile/profile_save_job.h"
+#include "game/profile/profile_table.h"
+#include "game/roster/player_card.h"
+#include "game/save/data_menu.h"
+#include "game/save/save_block.h"
+#include "game/save/save_blocks.h"
+#include "game/save/save_jobs.h"
+#include "game/save/saved_player_browser.h"
+#include "game/season/ui/travel_map.h"
+#include "game/stadium/comerica_park.h"
+#include "game/system/popup.h"
 
 extern s32 Team_GetLeague(s32);
 
@@ -21,7 +49,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
 }
 extern s32 Task_Start(s32, s32, s32);
 extern void Memory_Delete(void *);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -72,7 +99,6 @@ extern void Memory_Free(void *);
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void PieceMesh_Init(void *);
 extern void ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
@@ -608,7 +634,6 @@ int fn_1_7139DC(s32 arg0) {
 #pragma cplusplus on
 class Obj7139FC { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual s32 Has(s32 x); };
 #pragma cplusplus reset
-extern void *ModeMatch_Get(void);
 #pragma cplusplus on
 /* Tells which of the eight famous rivalries between leagues two teams of the season make, or none. */
 extern "C" s32 Season_GetRivalry(s32 a, s32 b) {
@@ -1030,7 +1055,6 @@ int Team_GetVoiceNumber(unsigned char *p) {
 }
 
 extern void *lbl_1_data_167930[];
-extern void ScreenBase_Create(void *);
 extern void BootScene_ResetGame(void *);
 extern void StepState_Destroy(void *, s32);
 extern void ScreenBase_Destroy(void *, s32);
@@ -1083,22 +1107,17 @@ void *BootScene_Destroy(void *arg0, s32 arg1) {
 }
 
 extern const s32 lbl_1_rodata_46480[];
-void *Scene_GetManager(void);
-extern void Screen_SetState(void *, s32);
-void Scene_SetFiles(void *, void *, s32);
 /* Asks for the files of the first scene. */
 void BootScene_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_46480), 1);
     Screen_SetState(arg0, 2);
 }
 
-extern void Scene_AreFilesLoaded(void*);
 /* Tells whether the files of the first scene are loaded. */
 void BootScene_AreFilesLoaded(void) { Scene_AreFilesLoaded(Scene_GetManager()); }
 
 void fn_1_7148DC(void *);
 void HomeMenu_SetBlocked(s8);
-void Scene_RequestReplace(void *, s32);
 /* Gets the first scene ready to run. */
 void BootScene_Build(void *arg0) {
     fn_1_7148DC(arg0);
@@ -1108,41 +1127,15 @@ void BootScene_Build(void *arg0) {
 }
 extern u8 gMem2Heap[];
 s32 fn_1_8B374();
-void *Popup_Get();
-void *BootSavePort_New();
 s32 SavePort_IsBusy();
-void *Heap_AllocFromTail();
 s32 BootSavePort_StartReadAll();
 s32 SavePort_GetResult();
-s32 *Save_GetSection();
-s32 Memory_IsAllZero();
-void SaveScreen_UnpackExtras();
-void *SaveScreen_GetSystemBuffer();
-void CardCollection_Unpack();
 void CardCollection_Reset();
 void *Save_ResetUnlockedExtras(void);
-void Arrange_UnpackTeams();
-void Arrange_ClearSlots(void);
-void fn_1_758334();
-void SoundOptions_Load();
-void DisplayStyle_Restore();
-void *HomeRunSave_GetBuffer();
-void HomeRunSave_Unpack();
-void SavedPlayers_UnpackAllToMatch();
-void PracticeOptions_Unpack();
-void SaveScreen_UnpackMatchOptions();
-void ProfileSaveJob_UnpackAll();
-void GameData_Restore();
 #define GET(n) r = Save_GetSection(n); p = *(u8 **)(self + 0x58) + r[0];
 #define CHK ((s32 (*)(u8 *, s32))Memory_IsAllZero)(p, r[1]) == 0
 /* Starts the game: checks the memory, reads the saved game and shares out its parts. */
 void BootScene_Update(u8 *self) {
-    void ProfileTable_ClearAll(void);
-    void SaveScreen_ResetMatchOptions(void);
-    void PracticeOptions_Reset(void);
-    void DisplayStyle_ResetSaved(void);
-    void fn_1_757E9C(s32);
-    void SoundOptions_Reset(void);
     s32 *r;
     u8 *p;
     switch (((s32 (*)(void *))fn_1_8B374)(self + 0x48)) {
@@ -1276,14 +1269,6 @@ extern u8 *gHomeRunMode;
 extern void Scene_SaveCursor(void *, s32, s32);
 extern void Player_SetSavedNameLetter(void *, s32, u16);
 extern void CardCollection_Reset(void *);
-extern void SoundOptions_Reset(void);
-extern void PracticeRulesMenu_ResetSettings(void);
-extern void MatchOptions_ResetAllCustom(void);
-extern void fn_1_757E9C(s32);
-extern void DisplayStyle_ResetSaved(void);
-extern void PracticeOptions_Reset(void);
-extern void SaveScreen_ResetMatchOptions(void);
-extern void ProfileTable_ClearAll(void);
 /* Puts every part of the game at its starting values: created players, Arrange teams, settings and modes. */
 void BootScene_ResetGame(void *arg0) {
     s32 i;

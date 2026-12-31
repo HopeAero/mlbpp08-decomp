@@ -4,6 +4,15 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/anim/anim.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/team_select_figure.h"
+#include "game/mii/mii_team.h"
+#include "game/mii/mii_teams.h"
+#include "game/model/model_files.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 class VObj22E214 {
 public:
@@ -22,7 +31,6 @@ extern s32 lbl_1_data_5FFE0[];
 extern s32 lbl_1_data_5FFEC[];
 extern void Anim_FadeToMotion(void *, s32, s32, s32);
 /* lbl_1_rodata_1B748: the slots, then the floats their screen uses (+0x70) */
-void *SlidePieces_CreateEnd(void *);
 
 extern void *lbl_1_data_5FFF8[];
 typedef struct { f32 x, y, z; } Vec22B888;
@@ -83,7 +91,6 @@ extern "C" void *SeasonMessageWindow_New(void *arg0) {
 }
 
 extern "C" void *Node_AddChild(void);
-extern "C" void *Window_New(void *);
 extern "C" void Window_AddText(void *, s32, u32, s32, s32);
 extern "C" s32 Match_IsLifeMode(void);
 extern "C" void *Picture_AddFromFile(void *, s32, u32, s32);
@@ -166,7 +173,6 @@ extern void Model_SetLoadsOwnFiles();
 extern void TeamSelectFigure_SetRole();
 extern void Model_SetDetail();
 extern void Model_SetRoleAndGear();
-extern s32 Look_GetSpecialUniform();
 extern void Model_SetUniform();
 extern void Model_SetExpression();
 extern void Model_SetFace();
@@ -175,7 +181,6 @@ extern void Model_SetAccessory1();
 extern void Model_SetNumber();
 extern void Model_SetSkinColor();
 extern void Model_DressPlayer();
-extern void Model_SetShiny();
 extern void Model_SetShadowMode();
 s32 TeamSelectFigure_Init(u8 *arg0, s32 arg1, s32 arg2) {
     Model_Init(arg0, arg2);
@@ -219,11 +224,7 @@ void Model_SetAccessory1(void *, s32);
 void Model_SetAccessory2(void *, s32);
 void Model_SetGloveColor(void *, s32);
 void Model_SetMii(void *, s32);
-void *MiiTeams_GetBuilder(void);
-s32 MiiTeams_GetDefaultMii(void *, s32);
-void Anim_SetMotion(void *, s32, s32, s32, s32);
 void Anim_SetFrame(void *, s32, s32, f32);
-void Anim_SetMirrored(void *, s32);
 #pragma dont_inline on
 void TeamSelectFigure_SetLook(void *arg0, void *arg1, s32 arg2) {
     TeamSelectFigure_SetRole(arg0, lbl_1_rodata_1AC80[M2C_FIELD(arg1, s32 *, 4)]);
@@ -357,29 +358,13 @@ extern "C" void *SeasonMessageWindow_Destroy(Obj22B4A8 *self, s32 flags) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 TeamSelectFigure_IsBatter(u8 *arg0);
-extern "C" void TeamSelectFigure_SetLook(void *arg0, void *arg1, s32 arg2);
-extern "C" void TeamSelectFigure_SetMotion(void *arg0, void *arg1);
-extern "C" void TeamSelectFigure_FadeToMotion(void *arg0, void *arg1, f32 arg2);
-extern "C" void TeamSelectFigure_SetMiiLook(void *arg0, void *arg1, s32 arg2);
-extern "C" void TeamSelectFigure_UpdateMotion(u8 *arg0);
-extern "C" s32 TeamSelectFigure_HoldsBat(u8 *arg0);
 
 extern "C" void DressedModel_IsShadowOn(void);
 extern "C" void DressedModel_SetVisible(void);
-extern "C" void Model_GetShadowHeight(void);
-extern "C" void Model_IsShadowShown(void);
 extern "C" void Model_IsVisible(void);
 extern "C" void Model_Refresh(void);
 extern "C" void Model_SetShadowDirection(void);
-extern "C" void Model_SetShadowHeight(void);
 extern "C" void Model_SetShadowVisible(void);
-extern "C" void Model_ShowShadow(void);
-extern "C" void Screen_AttachNodeAt(void);
-extern "C" void fn_1_114574(void);
-extern "C" void fn_1_114578(void);
-extern "C" void fn_1_11457C(void);
-extern "C" void fn_1_DD6A4(void);
 extern "C" void Node_Update(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);

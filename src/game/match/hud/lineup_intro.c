@@ -6,16 +6,19 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
+#include "game/arrange/arrange_team.h"
+#include "game/menu/boot_scene.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(s32, s32, s32, s32);
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 
 extern u8 *gMatch;
-extern s32 Team_IsArrange();
 
 extern void PitchChart_AttachTo(void *, void *);
 extern void *SurfBuilder_Create(s32);
@@ -108,9 +111,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
-#pragma cplusplus on
-extern "C" struct MenuWidget *Screen_CreatePanel(void *, s32);
-#pragma cplusplus reset
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -122,7 +122,6 @@ extern "C" struct MenuWidget *Screen_CreatePanel(void *, s32);
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-extern s32 Team_IsArrange(void);
 
 #pragma dont_inline on
 
@@ -431,13 +430,9 @@ void *SurfBuilder_Create(s32);
 void SurfBuilder_AddFromFile(void *, s32, void *);
 void SurfBuilder_AddGroup(void *, s32, s32);
 void *SurfBuilder_Build(void *, s32);
-struct MenuWidget;
-struct MenuWidget *Screen_CreatePanel(void *, s32);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void NumberText_SetValue(s32, s32, s32, s32);
 void *PlayerPlate_New(void *, s32);
-void *PositionBadge_New(void *);
 }
 /* Creates the title and the ten places of the board of the line-up. */
 extern "C" void LineupIntro_Build(void *self_) {
@@ -495,7 +490,6 @@ extern "C" void LineupIntro_Build(void *self_) {
 
 extern s32 Match_IsLeagueMode(void);
 extern void SeasonTeamCell_SetMatchTeam(void *, u8 *);
-extern s32 Arrange_BuildMatchTeam(u8 *);
 #pragma cplusplus on
 /* Shows the team's emblem and name on the starting lineup panel. */
 extern "C" void LineupIntro_DrawTeam(char *arg0) {

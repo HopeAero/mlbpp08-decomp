@@ -8,10 +8,26 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/life/life_career.h"
+#include "game/life/life_club_offer_row.h"
+#include "game/life/life_contact_panel.h"
+#include "game/life/life_player.h"
+#include "game/life/life_talk_call.h"
+#include "game/life/life_talk_stage.h"
+#include "game/life/life_zone_chart.h"
+#include "game/season/contract.h"
+#include "game/season/contract_offers.h"
+#include "game/season/player_generator.h"
+#include "game/season/season_save.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/talk_panel.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
-extern void *SeasonMessage_GetQueue(void);
-extern void *LifeContactBook_Get(void);
-extern s32 LifeContactBook_FindPerson(void *, s32);
 extern u16 *LifeText_FormatDollars(u32);
 extern void LifeItemEntry_Create(void *);
 extern void LifeItemEntry_Copy(void *, void *);
@@ -23,19 +39,11 @@ extern void *LifeClubOfferRowList_FindEntry(void *, void *);
 extern __declspec(section ".data") u32 gLifeTalkCallContact;
 void *LifeClubOfferRowList_Init(void *);
 
-
 #pragma dont_inline on
 #pragma function_align 4
 
-extern s32 Season_GetToday(void);
-extern void *Season_GetCalendar(void);
-extern u8 LifeContact_GetTrust(void *);
-extern s32 Life_GetPlayerTeam(void);
-extern s32 Life_GetPlayerId(void);
 #pragma function_align reset
 
-void Life_AddMoney(s32);
-void *SeasonMessage_GetQueue(void);
 #pragma cplusplus on
 #pragma optimization_level 3
 static inline int fn_1_45D424_skip(u32 i) {
@@ -66,11 +74,6 @@ public:
 
 extern void *lbl_1_data_13A918[3];
 
-#pragma cplusplus on
-extern "C" void *SeasonMessage_GetQueue(void);
-
-#pragma cplusplus reset
-
 void *LifeClubOfferRowList_DestroyBase(void *, int);
 #pragma cplusplus on
 #pragma dont_inline on
@@ -84,31 +87,18 @@ struct M45DF60 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int
 struct O45DF60 { s32 a, b, c; };
 extern "C" {
 void LifeClubOffersPanel_PlaceCursor(struct Obj45F50C *);
-void Screen_CreateButtonIcon(void);
-void ScrollBar_SetPos(void);
 void ScrollBar_Add(void);
-void ListCursor_SetScrollByLine(void);
 void ListCursor_SetVisibleRows(void);
 void ListCursor_InitLine(void);
 void CursorFrame_SetSize(void *, f32, f32);
-void CursorFrame_New(void);
 void Season_IsPeriodStart(void);
 int LifeClubOfferRowList_Add(int *);
 void LifeClubOfferRow_SetOffer(void *, s32, s32);
 s32 fn_1_45E8A0(void *);
 s32 fn_1_45E898(void *);
 void fn_1_45E880(s32 *);
-void LifeOffer_GetYears(void);
-void LifeOffer_GetSalary(void);
 void RosterRow_CreateCopy(void);
-void Contract_MakeLifeFreeAgentOffer(void);
 s32 LifeClubOfferRowList_GetCount(int *);
-void LifeClubOfferRow_New(void);
-void RosterRow_IsOfferingTeam(void);
-void FreeAgentMarket_GetPlayerOffers(void);
-void fn_1_5F14D4(void);
-void *WinterFreeAgents_Get(void);
-void WinterFreeAgents_New(void);
 struct Obj45F50C;
 extern u32 lbl_1_data_13A880[3];
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -122,20 +112,12 @@ extern s32 lbl_1_data_13A888;
 #define BC(d, s) G(void (*)(void *, void *), Screen_AttachNode)(d, s)
 #define LD(v, f, id) G(void (*)(void *, s32, s32), SeasonLayout_GetPicturePosition)(&v, f, id)
 #define CP(d, s) G(void (*)(void *, void *), Math_CopyVec4_F118)(&d, &s)
-extern "C" void TalkPanel_Build(void *arg0);
-extern "C" void *TalkPanel_GetContent(void *arg0);
-extern "C" void *Screen_CreatePanel(void *arg0, s32 arg1);
 extern "C" void Panel_SetPalette(void *arg0, s32 arg1);
 extern "C" void Picture_SetData(void *, void *);
-extern "C" void *NumberText_Create(void *arg0, s32 arg1, s32 arg2);
-extern "C" void NumberText_SetColor(void *arg0, s32 arg1);
 extern "C" void NumberText_SetAlign(void *arg0, u32 arg1);
-extern "C" u32 Life_GetSalary(void);
-extern "C" void NumberText_SetWithCommas(void *arg0, s32 n, s32 a);
 extern "C" void Picture_Load(void *, s32, void *);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void Pane_SetRect(void *, void *);
-extern "C" void Math_SetRect(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 extern "C" const f32 lbl_1_rodata_2B4C0[1] = { 0.0f };
 
 /* Builds the panel with the offers of every club that wants the player as a free agent. */
@@ -316,8 +298,6 @@ int LifeClubOfferRowList_Add(int *arg0) { return LifeClubOfferRowList_Append(arg
 
 #include "pair.h"
 
-extern void *SeasonMessage_GetQueue(void);
-
 extern int LifeClubOfferRowList_ReadCount(int *);
 
 extern int LifeClubOfferRowList_Append();
@@ -330,7 +310,6 @@ void *LifeClubOfferRowList_Init(void *);
 
 #pragma function_align reset
 
-void *SeasonMessage_GetQueue(void);
 #pragma cplusplus on
 #pragma optimization_level 3
 
@@ -341,12 +320,6 @@ void *SeasonMessage_GetQueue(void);
 #pragma cplusplus reset
 
 extern void *lbl_1_data_13A918[];
-
-#pragma cplusplus on
-
-extern "C" void *SeasonMessage_GetQueue(void);
-
-#pragma cplusplus reset
 
 void *LifeClubOfferRowList_DestroyBase(void *, int);
 
@@ -364,7 +337,6 @@ public:
 struct Obj45F50C;
 struct Obj45F690;
 extern "C" {
-void ScrollBar_SetPosition(void *, s32, s32);
 s32 TalkLog_IsVisible(s32);
 s32 LifeClubOfferRowList_GetCount(int *arg0);
 void *LifeClubOfferRowList_GetAt(void *arg0, void *arg1);
@@ -488,8 +460,7 @@ struct Mgr45EC7C {
 __declspec(section ".rodata") static Tbl45EC7C lbl_1_rodata_2B4E0 = { { 0x5C, 0x83, 0xA0, 0xB1, 0xD9, 0xDA } };
 __declspec(section ".rodata") static Tbl45EC7C lbl_1_rodata_2B4F8 = { { 0x5D, 0x84, 0xA1, 0xB2, 0xDB, 0xDC } };
 extern "C" {
-s32 Life_GetAgent(void); s32 LifeClubOfferRow_GetTeam(void *); void LifeClubOfferRow_SetSigningTeam(void *, s32); void Life_SetNextSalary(s32);
-void fn_1_4BC400(s32, s32); void WinterFreeAgents_SignFromRow(void *, s32); void WinterFreeAgents_Free(void); void LifeOffer_KeepSigned(s32); void UpdateTask_End_4B1C(void *);
+ void WinterFreeAgents_SignFromRow(void *, s32);   void UpdateTask_End_4B1C(void *);
 }
 #define MGR ((Mgr45EC7C *)SeasonMessage_GetQueue())
 #define CUR (*(void **)LifeClubOfferRowList_GetAt(self + 0x490, (void *)ListCursor_GetIndex(self + 0x734)))
@@ -766,7 +737,6 @@ extern "C" void LifeClubOffersPanel_StartScroll(u8 *arg0) {
 #pragma cplusplus reset
 
 extern u32 ListCursor_GetIndex(void *);
-extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern s32 ListCursor_GetVisibleRow(void *);
 extern void CursorFrame_SetSize(void *, f32, f32);
 /* Puts the frame over the chosen offer, or over yes or no. */
@@ -981,20 +951,12 @@ u8 *LifeDay_GetFlags(void) {
 }
 
 extern void LifeClubOfferRowList_Destroy(void);
-extern void LifeClubOffersPanel_Destroy(void);
-extern void fn_1_457928(void);
 extern void InsertPanel_StepNone(void);
 extern void InsertPanel_StepDone(void);
 extern void InsertPanel_FreeFiles(void);
 extern void fn_1_5E2AC4(void);
 extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_UpdateOpen(void);
-extern void TalkPanel_StepLeave(void);
-extern void TalkPanel_StartEnter(void);
-extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
-extern void TalkPanel_HasMorePages(void);
-extern void TalkPanel_NeedsAccept(void);
 void *lbl_1_data_13A8B8[24] = {
     0, 0, (void *)LifeClubOffersPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage,
     (void *)LifeClubOffersPanel_Update, (void *)LifeClubOffersPanel_Finish, (void *)LifeClubOffersPanel_Build,

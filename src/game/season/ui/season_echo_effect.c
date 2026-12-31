@@ -5,6 +5,11 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/render_state.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/dream_draft_window.h"
+#include "game/season/ui/season_animated_picture.h"
+#include "game/ui/label_and_slides.h"
 #pragma cplusplus on
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
@@ -24,12 +29,9 @@ extern "C" void SeasonAnimatedPicture_StartAnimation(Obj57191C *);
 extern "C" void SeasonAnimatedPicture_Finish(u8 *);
 extern "C" f32 TimedValue_GetProgress(u8 *);
 #pragma cplusplus reset
-void *SeasonAnimatedPicture_Init(void *);
 extern s32 PitchingRecord_GetHitBatters(void *);
 extern s32 PitchingRecord_GetWalks(void *);
 extern s32 PitchingRecord_GetWildPitches(void *);
-extern void SeasonAnimatedPicture_PlacePicture(void *, s32, s32, s32);
-extern void *SeasonAnimatedPicture_GetLayoutId(void *);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
 extern s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
@@ -39,7 +41,6 @@ extern s32 lbl_1_data_14A7F8[2];
 extern s32 lbl_1_data_14A800[3];
 extern void (*gDerivedMatchStats[4])(void *, s32);
 typedef struct { s32 a, b, c; } Words3_5739;
-extern f32 TimedValue_GetCurrentValue(void *);
 extern void *SeasonAnimatedPicture_GetPicture(void *);
 static inline void cp573174(void *dst, void *src) {
     *(Words3_5739 *)dst = *(Words3_5739 *)src;
@@ -84,13 +85,7 @@ public:
 #pragma cplusplus reset
 
 extern void *lbl_1_data_14A868[];
-extern void *SeasonAnimatedPicture_Destroy(void *, int);
-extern void SeasonAnimatedPicture_BuildDefault(void *);
-extern void *Picture_AddEmpty(void *);
-extern void *RenderState_GetAdditive(void);
 extern void Picture_SetRenderState(void *, void *);
-extern void SeasonAnimatedPicture_UpdateIdle(void *);
-extern void SeasonAnimatedPicture_Update(void *);
 extern void *SeasonAnimatedPicture_GetTimer();
 #pragma cplusplus on
 class Unk53CD88 {
@@ -691,10 +686,7 @@ void *MatchTeam_GetPlayer(void *arg0, int arg1) {
     return (u8 *)arg0 + arg1 * 0x2C + 0xF8;
 }
 
-extern void Screen_AttachNodeAt(void);
-extern void SeasonAnimatedPicture_Build(void);
 extern void SeasonAnimatedPicture_Draw(void);
-extern void SeasonAnimatedPicture_IsPlaying(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_14A850[3] = { 0, (void *)0xffffffff, (void *)SeasonEchoEffect_StepIdle };

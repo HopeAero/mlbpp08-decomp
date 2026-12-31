@@ -8,14 +8,22 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_phone_menu.h"
+#include "game/life/life_place_picture.h"
+#include "game/life/life_talk_free_day.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
 #pragma cplusplus on
 class VObj454994 {
 public:
     virtual void v08(s32);
 };
 #pragma cplusplus reset
-extern void SeasonScreen_Destroy(void *, int);
-void *LifePhoneMenu_GetCalled(void);
 extern __declspec(section ".data") u32 lbl_1_bss_1D748;
 
 typedef struct Unk8003E330 {
@@ -28,11 +36,8 @@ typedef struct Unk8003E330 {
 } Unk8003E330;
 
 extern const s32 gLifePhoneFiles[];
-void *Scene_GetManager(void);
-Unk8003E330* SeasonScreen_Create(Unk8003E330*);
 extern void* gLifeCalledContact[];
 extern u8 lbl_1_data_138BE8[240];
-void Scene_SetFiles(void *, void *, s32);
 extern void Screen_SetState(void *, s32);
 extern void fn_1_E4D1C(void);
 extern void fn_1_17308(void *);
@@ -122,16 +127,12 @@ void LifePhoneMenu_BuildStep(void *arg0) {
     Screen_SetState(arg0, 5);
 }
 void Screen_Update();
-void LifeTalk_ShowFreeDayCall();
 void LifeContactPanel_SetFaceVisible();
 void LifeContactPanel_SetFollowsCursor();
 s32 LifeContactPanel_AreFacesReady();
 void *LifeContactPanel_GetChosen();
-void *LifeSceneQueue_Get();
 void LifeSceneQueue_Add();
 s32 Season_IsPostseason();
-void *fn_1_62B6A4();
-s32 Season_GetCalendar(void);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 void LifePhoneMenu_Update(void *p);
@@ -345,7 +346,6 @@ extern "C" void *LifeTeamSelectMenu_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 extern void SeasonScreen_Init(void *);
-extern s32 Scene_GetPrevious(void *);
 void LifeTeamSelectMenu_Init(void *arg0) {
     s32 mode;
     SeasonScreen_Init(arg0);
@@ -366,29 +366,14 @@ extern void MenuScreen_OpenSheet(void);
 extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -400,14 +385,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const s32 gLifePhoneFiles[4] = { 3998, 4248, 4053, 0 };
 void *lbl_1_data_138A98[60] = {
     0, 0, (void *)LifePhoneMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

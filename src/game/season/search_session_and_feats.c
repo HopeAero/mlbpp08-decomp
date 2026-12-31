@@ -6,6 +6,14 @@
 #include "engine/2d/pane.h"
 #include "game/match/hud/milestone_panel.h"
 #include "game/match/hud/pause_stats.h"
+#include "engine/gfx/random.h"
+#include "game/edit/form_menu.h"
+#include "game/league/league_schedule.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/season/menu/league_records_menu.h"
+#include "game/season/menu/season_awards_menu.h"
+#include "game/season/player_search.h"
+#include "game/season/team_news.h"
 void *AwardEntry_CopyExtendedEntry_5A5700(u8 *dst, u8 *src);
 int PlayerPool_GetCount(u8 *arg0);
 void *IdList_Get_5A56B0(void *arg0, int arg1);
@@ -32,7 +40,6 @@ extern u8 *gMatch;
 extern void *Season_GetCalendar(void);
 extern u8 Season_GetMonth(void *);
 extern u8 Season_GetDayOfMonth(void *);
-extern u8 League_GetDay(void);
 extern int Match_IsSeasonMode(void);
 extern int Match_IsLeagueMode(void);
 extern int Match_IsLifeMode(void);
@@ -89,7 +96,6 @@ public:
     virtual void vf28();
     virtual int vf2C();
 };
-extern "C" Obj5A3F10 *CleanupList_Create(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -1308,7 +1314,6 @@ void *SearchSession_Create(void *);
 void* SearchSession_Get(void) { return gSearchSession[0]; }
 
 extern void *lbl_1_data_14DD78[];
-void PlayerSearch_ClearCriterion(void *);
 void PlayerRanking_Create(void *);
 void PlayerRanking_Destroy(void *, s32);
 void *memset(void *, int, unsigned long);
@@ -1483,7 +1488,6 @@ extern void PlayerSearch_SetRunSpeedRange(void *, int, int);
 extern void PlayerSearch_SetArmStrengthRange(void *, int, int);
 extern void PlayerSearch_SetFieldingRange(void *, int, int);
 extern void PlayerSearch_SetErrorResistanceRange(void *, int, int);
-extern void PlayerSearch_SetBattingSideFilter(void *, int);
 extern void PlayerSearch_SetPitchSpeedRange(void *, int, int);
 extern void PlayerSearch_SetControlRange(void *, int, int);
 extern void PlayerSearch_SetStaminaRange(void *, int, int);
@@ -1634,18 +1638,13 @@ void SeasonFeats_UpdateLeaders(void) {
     }
 }
 
-void SeasonFeats_ClearBatterLeaderRow(s32, s32);
 void PlayerRanking_FillFromLeagueModeTeams(void *);
 void PlayerRanking_FillFromLeague(void *, s32);
-void FeatLeaderRow_Init(void *);
 void SeasonFeats_FindBatterLeaders(s32, void *, u8 *);
 u8 *StreakLeaders_GetEntry(u8 *arg0, s32 arg1);
 void SeasonFeats_SetBatterLeader(s32, s32, s32, u8 *);
-void SeasonFeats_SetBatterLeaderCount(s32, s32, u8);
-void SeasonFeats_ClearPitcherLeaderRow(s32, s32);
 void SeasonFeats_FindPitcherLeaders(s32, void *, u8 *);
 void SeasonFeats_SetPitcherLeader(s32, s32, s32, u8 *);
-void SeasonFeats_SetPitcherLeaderCount(s32, s32, u8);
 #pragma dont_inline on
 void SeasonFeats_UpdateLeagueLeaders(s32 arg0) {
     if ((u32)arg0 <= 1 || arg0 == 2) {
@@ -1716,7 +1715,6 @@ extern "C" void *memset(void *, int, unsigned long);
 extern "C" void PlayerRanking_SortByStat(void *, s32, s32, s32);
 extern "C" u32 PlayerRanking_GetRankedCount(void *);
 extern "C" u32 PlayerRanking_GetScore(void *, u32);
-extern "C" void FeatLeader_Init(void *);
 extern "C" VObj5A4608 *Season_GetMode(void);
 extern "C" void League_FindPlayerTeam(u16, u32 *, u32 *);
 extern "C" void SeasonPlayerRecord_LoadIdentity(void *, u16);
@@ -1980,7 +1978,6 @@ void SeasonFeats_StoreTeamMatch(void *a0, void *a1) {
     }
     PlayerPool_Clear((u8 *)&gPlayerPool);
 }
-void fn_1_86644(void *arg0);
 void PlayerPool_Clear(u8 *arg0)
 {
     fn_1_86644(arg0 + 0x18);
@@ -2038,7 +2035,6 @@ void *FeatEntry_Copy(u8 *arg0, u8 *arg1);
 u16 PlayerPool_GetPlayer(u8 *arg0, int arg1);
 #pragma use_lmw_stmw on
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } F5A4AAC;
-extern void FeatEntry_Init(void *);
 extern void SeasonFeats_SetBattingFeat(void *, s32, s32, void *);
 extern void SeasonFeats_SetBattingFeatCount(void *, s32, s32);
 extern void SeasonFeats_AddBattingFeatCount(void *, s32);
@@ -2328,7 +2324,6 @@ int SeasonStats_HasBattingFeat(unsigned int *arg0, int arg1) {
 }
 
 void SeasonStats_SetBattingFeat(void *arg0, s32 arg1, s32 arg2);
-s32 Random_Next(void);
 u32 Random_GetBelow_8005F600(u32 arg0);
 void Player_SetBattingFeat(void *arg0, s32 arg1, s32 arg2) {
     SeasonStats_SetBattingFeat((char *)Player_GetSeasonStatsById() + 0x40, arg1, arg2);
@@ -2368,7 +2363,6 @@ void *FeatEntry_Copy(u8 *arg0, u8 *arg1) {
     return arg0;
 }
 
-void *SeasonAwardsMenu_CopyAwardDisplayRecord(u8 *dst, u8 *src);
 void *AwardEntry_CopyExtendedEntry_5A5700(u8 *dst, u8 *src);
 void *AwardEntry_CopyExtendedEntry_5A5700(u8 *dst, u8 *src) {
     SeasonAwardsMenu_CopyAwardDisplayRecord(dst, src);

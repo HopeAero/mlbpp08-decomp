@@ -4,6 +4,8 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/save/team_move_menu.h"
+#include "game/stadium/particle_emitter.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -34,15 +36,10 @@ struct VObj2F4F00 {
 };
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
-extern void ParticleEmitter_Stop(void *);
-extern void ParticleEmitter_MoveParticles(void *, void *);
 extern void Node3D_SetPosition(void *, f32 *);
-extern void ParticleEmitter_UpdateParticles(void *);
-extern s32 ParticleEmitter_UpdateLife(void *);
 extern void SmokeEmitter_Emit(void *);
 extern u8 lbl_1_bss_11F40;
 typedef struct { s32 a, b, c; } Tri2E4E38;
-extern void TeamMoveMenu_ShowCursors(void *);
 extern void Vec_Subtract(f32 *, void *, void *);
 #pragma cplusplus on
 struct Pm31F530 { };
@@ -389,7 +386,6 @@ extern Tri2E4E38 lbl_1_rodata_256D0; /* non-const: the copy stays after the stat
 
 #pragma function_align reset
 
-extern void ParticleEmitter_Destroy(void *, int);
 
 s32 SmokeEmitter_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -778,7 +774,6 @@ void SmokeSettings_SetGrowthAcceleration(u8 *__restrict arg0, f32 *__restrict ar
 }
 
 extern void ParticleEmitter_RunStep(void);
-extern void ParticleEmitter_Build(void);
 extern void ParticleEmitter_Release(void);
 void *lbl_1_data_74218[8] = {
     0, 0, (void *)SmokeEmitter_Destroy, (void *)Task_QueryType, (void *)ParticleEmitter_RunStep, (void *)ParticleEmitter_Build, (void *)SmokeEmitter_Update,

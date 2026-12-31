@@ -9,6 +9,17 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_table.h"
+#include "game/save/data_menu.h"
+#include "game/season/ui/travel_map.h"
+#include "game/sound/voice_search_menu.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -43,10 +54,6 @@ inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 struct VObj2E5244 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
 extern void *Screen_GetLayer(void *, s32);
-#pragma cplusplus on
-class VObj2E22FC { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void vf3C(f32, f32); };
-extern "C" VObj2E22FC *Screen_CreatePanel(void *, s32);
-#pragma cplusplus reset
 #pragma cplusplus on
 class V32FBDC { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0(int, int); };
 #pragma cplusplus reset
@@ -187,8 +194,6 @@ static inline s32 Ovl1E8Ok(void) {
 const s32 lbl_1_rodata_255B0[11] = {
     0x1F, 0x486, 0x9D4, 0x689, 0x134, 0x647, 0xD5, 0x487, 0x5AE, 0, 0
 };
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 void *StatsEditSelectMenu_New(void *arg0) {
     extern void *StatsEditSelectMenu_Create(void *);
     void *p = Memory_New(0x10000 - 0x1430);
@@ -274,11 +279,8 @@ struct Screen2DEA34 {
 extern s32 s_listModels_2DEA34[9] ;
 extern s32 s_statModels_2DEA34[19] ;
 extern "C" {
-extern void MenuScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, u32, u32);
-extern void MenuScreen_Destroy(void *, s32);
-extern s32 Player_IsValidSaved(void *);
 extern s16 Player_GetRunsBattedIn(void *);
 extern s16 Player_GetHomeRuns(void *);
 extern s16 Player_GetBattingAverage(void *);
@@ -286,7 +288,6 @@ extern s16 Player_GetEarnedRunAverage(void *);
 extern void *lbl_1_data_73C80[];
 extern u8 *gMatch;
 void PlayerStats_Copy(u16 *__restrict arg0, u16 *__restrict arg1);
-void *MyDataSession_Get(void);
 }
 extern "C" void *StatsEditSelectMenu_Create(void *arg0) {
     s32 i;
@@ -468,7 +469,6 @@ void StatsEditSelectMenu_LoadFiles(void *arg0) {
 void StatsEditSelectMenu_Build(u8 *arg0) {
     extern void *MenuSavePort_New(void *, s32);
     extern void StatsEditSelectMenu_BuildParts(void *);
-    extern void MenuScreen_Build(void *);
     extern int Screen_SetState();
     *(void **)(arg0 + 0x2938) = MenuSavePort_New(arg0, 0);
     MenuScreen_Build(arg0);
@@ -476,7 +476,6 @@ void StatsEditSelectMenu_Build(u8 *arg0) {
     Screen_SetState(arg0, 5);
 }
 
-void* MyDataSession_Get(void);
 extern int Screen_SetState();
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
@@ -531,30 +530,20 @@ extern "C" void StatsEditSelectMenu_StartLeave(u8 *self) {
     }
 }
 
-extern "C" void fn_1_E5030(void *, s32, s32);
-extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
-extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void NumberText_SetAverage(void *, u16, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void NumberText_SetDecimal(void *, s16, s16, s32, s32, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void PlayerCard_SetPos(void *, f32, f32);
 extern "C" VObj2E5244 *PlayerCard_GetNode(void *);
-extern "C" void PlayerCard_SetVisible(void *, s32);
 extern "C" void PlayerCard_SetPlayer(void *, s32);
 extern "C" u8 Player_GetMainPosition(s32);
 extern "C" s32 Input_GetButtonPicture(s32, s32);
-extern "C" void *Screen_CreateButtonIcon(void *, s32);
 extern "C" void NumberText_SetPageOf(void *, s32, s32, s32, s32, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *StretchFrame_New(void *, s32);
-extern "C" void StretchFrame_SetSize(void *, f32, f32);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern "C" void YesNoWindow_SetPictureFromFile(void *, s32, s32, s32, s32);
-extern "C" void YesNoWindow_SetBoxSize(void *, s32, s32);
 extern "C" void StatsEditSelectMenu_RefreshPages(u8 *arg0);
 extern "C" void StatsEditSelectMenu_ShowPlayer(void *);
 static inline s32 PageDigits(s32 x) {
@@ -1217,30 +1206,12 @@ extern "C" void StatsEditSelectMenu_RefreshPages(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_Init(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -1256,12 +1227,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_E4D1C(void);
 s32 s_listModels_2DEA34[9] = {
     0x4000d030, 0x4000d078, 0x4000d0c0, 0x4000d108, 0x4000d150, 0x4000d198, 0x4000d1e0, 0x4000d228, 0x4000d270
 };

@@ -10,6 +10,15 @@
 #include "engine/2d/pane.h"
 #include "item_data.h"
 #include "game/match/game_root.h"
+#include "engine/2d/origin_node.h"
+#include "engine/math/math.h"
+#include "engine/model/shape.h"
+#include "engine/system/scene.h"
+#include "engine/system/sound.h"
+#include "game/mii/mii.h"
+#include "game/success/success.h"
+#include "game/success/success_event.h"
+#include "game/success/success_mates.h"
 extern void Success_StepWaitSystem(u8 *);
 extern void Success_StepStart(void *);
 extern void Success_StepGoToStart(void *);
@@ -54,11 +63,9 @@ extern void *lbl_1_bss_94E4;
 extern void *lbl_1_bss_94E8[6];
 extern void *lbl_1_bss_BA38[2];
 extern u8 gMem2Heap[32];
-void *Heap_AllocFromTail(void *, s32, s32);
 extern void *lbl_1_bss_94E0;
 extern u8 lbl_1_bss_BA58[];
 extern u8 lbl_1_bss_E854[4];
-extern void SuccessTalk_DrawTail(void *, s32, s32);
 struct Unk12 { s32 a; s32 b; s32 c; };
 extern void *lbl_1_data_52F94[];
 extern void *lbl_1_data_52FAC[];
@@ -71,7 +78,6 @@ extern void *lbl_1_data_52E68[];
 extern void *lbl_1_data_52E5C[];
 extern s32 gSuccessScreenToOpen;
 struct Flags138 { u8 b7 : 1; u8 b6 : 1; u8 rest : 6; };
-extern void *Scene_GetManager();
 extern void FileLoader_Request(void *, void *);
 extern void FileLoader_Release(void *, void *);
 #pragma cplusplus on
@@ -80,7 +86,6 @@ public:
     virtual ~Obj1F01B0();
 };
 #pragma cplusplus reset
-extern void Sound_Post(s32);
 
 #pragma cplusplus on
 class Obj1F0AD8 {
@@ -202,7 +207,6 @@ static inline void refreshChoiceIcon(u8 *obj, s32 index) {
 #pragma dont_inline reset
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void SuccessTalk_DrawTail(void *, s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -692,7 +696,6 @@ s32 Success_AllocateBuffers(void *arg0) {
     return 1;
 }
 
-s32 Success_LoadHeroFaces(void *arg0);
 void Success_FreeHeroFaces(void *arg0);
 
 /* Loads the data of the characters and of the rival teams. */
@@ -745,7 +748,6 @@ extern void *lbl_1_bss_94E4;
 extern void *lbl_1_bss_94E8[6];
 extern void *lbl_1_bss_BA38[2];
 extern u8 gMem2Heap[32];
-void *Heap_AllocFromTail(void *, s32, s32);
 void *FileLoader_GetFileSize(void *, s32);
 void FileLoader_RequestInto(void *, s32, void *, void *);
 
@@ -817,16 +819,11 @@ struct Record1F2030;
 extern "C" void MatchResult_Copy(Record1F2030 *, const Record1F2030 *);
 extern "C" s32 Engine_GetFrameCount();
 extern u8 gMem1Heap[];
-extern "C" void Scene_AddFile(void *, s32);
 extern "C" s32 NamePool_New(...);
 extern const f32 lbl_1_rodata_184AC[];
 extern u8 lbl_1_data_52C58[];
-extern "C" s32 Camera_Create(...);
-extern "C" s32 Scene_Init(...);
-extern "C" s32 OriginNode_Create(...);
 extern void *lbl_1_data_52FD0[];
 extern "C" void *PadManager_GetMergedPad(void *, s32);
-extern "C" void SuccessMatch_RecordResult(void);
 /* Prepares the Success game: layers, camera and memory; coming back from a match it also takes the result. */
 extern "C" void * Success_Create(void * arg0, void * mode_) {
     s32 mode = (s32)mode_;
@@ -933,7 +930,6 @@ extern "C" void MatchResult_Copy(Record1F2030 *dst, const Record1F2030 *src) {
 #pragma inline_depth(smart)
 
 extern void Camera_Destroy(void *, int);
-extern void Scene_Destroy(void *, int);
 extern void OriginNode_Destroy(void *, int);
 /* Destroys the Success game. */
 void *Success_Destroy(void *arg0, int arg1) {
@@ -966,9 +962,6 @@ void Success_SetStep(void *arg0, struct Unk12 *arg1);
 void Success_StepWaitSystem(u8 *arg0) {
     extern s32 SavePort_IsBusy(void *);
     extern s32 FileLoader_IsBusy(void *);
-    extern void *Scene_GetManager();
-    extern s32 fn_1_DA32C(void *);
-    extern void Scene_ShowBackground(void *);
     extern void Sound_LoadGroup(void *, s32);
     struct Unk12 s;
     if (SavePort_IsBusy(*(void **)(arg0 + 0x9F8)) == 0 && FileLoader_IsBusy(Engine_GetFiles()) == 0) {
@@ -1064,7 +1057,6 @@ void Success_StepFadeExit(u8 *arg0)
 void Success_StepExit(u8 *arg0)
 {
     extern s32 Sound_IsLoading();
-    extern void *Scene_GetManager();
     extern void Scene_RequestChange(void *, int);
     extern void fn_800224D4(void*, int);
     s32 v;
@@ -1367,7 +1359,6 @@ void SuccessMatch_StepPrepare(void* arg0) {
     void SuccessMatch_SetupRules(void);
     void SuccessMatch_SetupTeams(void);
     void Fade_CoverWith(s32, s32, s32, s32);
-    void Sound_Post(s32);
     void Success_SetStep(void*, struct Unk12*);
     struct Unk12 s;
     SuccessMatch_SetupRules();
@@ -1454,7 +1445,6 @@ void SuccessMatch_StepGoToField(void *arg0) {
     extern s32 lbl_1_bss_9550;
     extern u8 lbl_1_bss_9539;
     extern s32 Engine_GetFrameCount();
-    extern void *Scene_GetManager();
     extern void Scene_RequestChange();
     extern void SuccessMatchTask_Open();
     extern void fn_800224D4();
@@ -1469,7 +1459,6 @@ void SuccessMatch_StepGoToField(void *arg0) {
 /* Goes to the field for a practice against a team mate. */
 void SuccessMatch_StepGoToPractice(void *arg0) {
     extern u8 lbl_1_bss_9539;
-    extern void *Scene_GetManager();
     extern void Scene_RequestChange();
     extern s32 Engine_GetRootTask();
     extern void SuccessMatchTask_Open();
@@ -1483,7 +1472,6 @@ void SuccessMatch_StepGoToPractice(void *arg0) {
 /* Goes to the field for a one-inning challenge against a team mate. */
 void SuccessMatch_StepGoToChallenge(void *arg0) {
     extern u8 lbl_1_bss_9539;
-    extern void *Scene_GetManager();
     extern void Scene_RequestChange();
     extern s32 Engine_GetRootTask();
     extern void SuccessMatchTask_Open();

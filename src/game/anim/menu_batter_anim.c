@@ -3,6 +3,11 @@
 #pragma dont_reuse_strings on
 #include "common.h"
 #include "engine/memory.h"
+#include "game/anim/anim.h"
+#include "game/model/model_set.h"
+#include "game/profile/profile_match.h"
+#include "game/sound/commentary_queue.h"
+#include "game/ui/window_box.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -45,9 +50,7 @@ static inline void advance115034(S115034 *p) {
     }
 }
 extern void *MenuBatterAnim_Create(void *);
-extern void *MotionFiles_Get(void);
 extern void *MenuBatterAnim_Destroy(void *, int);
-extern void WindowBox_SetScale(void *, f32, f32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 extern s8 lbl_1_bss_8320;
@@ -118,7 +121,6 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
 }
 typedef struct { char pad0[4]; void *anim; char pad8[0x1C]; int timer; int framesToContact; char pad2C[8]; int arr[3]; int idx; } Fn11DCA4S;
 extern s32 MotionFiles_IsBattingFormReady(void *, s32);
-extern s32 Anim_IsOnFrame(void *, f32);
 extern int Anim_Advance(void *, int, int, int, float);
 #pragma cplusplus on
 struct S115E10Obj { void f(); };
@@ -202,10 +204,8 @@ typedef struct SeqHost11B3B8 {
     SeqSm sm;
 } SeqHost11B3B8;
 extern "C" void Anim_SetFrame(void *, int, int, float);
-extern "C" int fn_1_1821C8(void *);
 extern "C" s32 BattingForm_GetMotion(void *, s32);
 extern "C" s32 BattingForm_GetFile(void *);
-extern "C" s32 Anim_GetLength(void *, s32, s32);
 extern void Anim_FadeToLegsAndTrunk(void *, s32, s32, s32, s32, f32);
 typedef struct SeqHost11BE6C {
     u8 pad0[4];
@@ -686,9 +686,7 @@ static inline void clr_11353C(List11353C *l) { s32 i; l->n = 0; for (i = 0; i < 
 
 #pragma dont_inline on
 
-void Anim_CreateMover(void *arg0);
 
-void *Anim_DestroyMover(void *arg0, int arg1);
 
 #pragma dont_inline reset
 
@@ -730,7 +728,6 @@ typedef struct Counter11CA54 { u8 pad0[4]; void *anim; u8 pad8[8]; void *form; u
 #pragma cplusplus reset
 
 extern void *lbl_1_data_1AAAC[];
-extern void Anim_Clear(void *);
 #pragma dont_inline on
 
 /* Creates the part that shows a batting form on the character of a menu. */
@@ -766,7 +763,6 @@ void *MenuBatterAnim_Create(void *arg0) {
 }
 #pragma dont_inline reset
 
-extern void *Anim_DestroyMover(void*, int);
 #pragma scheduling off
 #pragma scheduling 750
 /* Puts away the part that shows a batting form in a menu. */
@@ -1203,7 +1199,6 @@ extern "C" void MenuBatterAnim_StartStance(SeqHost11BE6C *arg0) {
 #pragma scheduling reset
 #pragma cplusplus reset
 
-extern int fn_1_1821C8(void *);
 #pragma scheduling on
 /* Keeps the batter of the menu in his stance for two seconds. */
 void MenuBatterAnim_HoldStance(Unk11C4D8 *arg0) {

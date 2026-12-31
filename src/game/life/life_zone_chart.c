@@ -5,9 +5,11 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
-extern void *Window_New();
+#include "game/life/life_school_panel.h"
+#include "game/roster/player_card.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/ui/scroll_window.h"
 extern void Window_SetImmediateDraw(void *, s32);
-extern void Window_FlushBatch(void *);
 extern void Window_AddText(void *, s32, u32, s32, u32);
 extern void *lbl_1_data_132470[];
 void *LifeZoneChart_Create(void *arg0);
@@ -43,7 +45,6 @@ typedef struct Entry401 {
 extern s8 lbl_1_bss_13680;
 extern Date401 lbl_1_bss_13684;
 extern const u8 gLifeAgents[];
-extern void LifeText_GetName(int, int);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
 extern __declspec(section ".data") u32 gSavedTeams;
 extern __declspec(section ".data") u32 gSavedTeamSize[2];
@@ -294,9 +295,7 @@ extern __declspec(section ".data") u32 gLeagueManagedTeam;
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-extern void *Window_New();
 extern void Window_SetImmediateDraw(void *, s32);
-extern void Window_FlushBatch(void *);
 extern void Window_AddText(void *, s32, u32, s32, u32);
 
 #pragma dont_inline on
@@ -687,7 +686,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma dont_inline on
 
 #pragma dont_inline reset
-void UpdateTask_End_4B1C(void *);
 
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -801,7 +799,6 @@ s32 digitTex400ED8[10] = { 0x4002630C, 0x40026354, 0x4002639C, 0x400263E4, 0x400
 s32 arrowTex400ED8[2] = { 0x40025E84, 0x40025ECC };
 s32 messageTex400ED8 = 0x40025FB8;
 s32 iconTex400ED8[3] = { 0x400970E0, 0x40097300, 0x4002BBA0 };
-extern void *PaletteWindow_New(void *);
 
 void LifeZoneChart_Build(Panel400ED8 *self, void *arg1, void *arg2) {
     s32 i;

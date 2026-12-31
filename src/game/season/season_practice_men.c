@@ -6,6 +6,15 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "game/match/hud/runner_boxes.h"
+#include "engine/gfx/random.h"
+#include "engine/math/vec.h"
+#include "game/anim/anim.h"
+#include "game/anim/menu_batter_anim.h"
+#include "game/anim/menu_pitcher_anim.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/model/model.h"
+#include "game/roster/player_card.h"
+#include "game/season/ui/season_shop_list.h"
 
 typedef struct Vec6B472C { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6B472C;
 /* One of the four people of the scene, with the ball and the trail that belong to him. */
@@ -37,26 +46,18 @@ typedef struct Scene6B34F4 {
 } Scene6B34F4;
 extern void *SeasonPracticeMan_Destroy(void *, int);
 void SeasonPracticeMan_ResetJogSide(u8 *arg0);
-extern void MenuPitcherAnim_SetForm(void *, int, int);
 extern void MenuPitcherAnim_StartThrowing(void *);
-extern void MenuBatterAnim_SetForm(void *, int, int);
 extern void MenuBatterAnim_StartHitting(void *);
-extern void MenuPitcherAnim_Destroy(void *, int);
-extern void MenuBatterAnim_Destroy(void *, int);
 extern u32 lbl_1_data_161840[];
 extern u32 lbl_1_data_161830[];
-extern void Random_GetRange(u32, u32);
 extern void __destroy_arr(void *, void *, int, int);
 extern void SeasonPracticeMan_Update(Scene6B34F4 *, int);
 extern void SeasonPracticeMen_StartMotion(void *, void *, int);
-extern void MenuBatterAnim_SetModel(void *, void *);
-extern void MenuPitcherAnim_SetModel(void *, void *);
 extern int SeasonPracticeMotion_GetData(int);
 extern void Anim_StartMotion(void *, int, int, int, int);
 extern void Anim_UpdateBlend(void *, int);
 extern void SeasonPracticeModel_SetCoachFieldDisplay(void *);
 extern void SeasonPracticeModel_SetRoleAndBall(void *, int);
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 static void SetOrigin(f32 *v, f32 w) {
     Vec4_Set(v, 0.0f, 0.0f, 0.0f, w);
 }
@@ -74,7 +75,6 @@ extern void SeasonPracticeModel_DressWaitingCatcher(void *);
 extern void SeasonPracticeModel_SetBallVisible(void *, int);
 extern void SeasonPracticeMen_SetThrower(u8 *, int, int *);
 extern void Math_ClearVec4(void *);
-extern void MenuBatterAnim_Create(void *);
 extern void MenuPitcherAnim_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void *lbl_1_data_161850[];
@@ -85,8 +85,6 @@ extern void *SeasonPracticeView_GetLight(void *);
 extern void Camera_SetEye(void *, void *);
 extern void Camera_SetTarget(void *, void *);
 extern void Camera_SetFov(void *, f32);
-extern void *FieldViews_Get(void);
-extern void *FieldViews_GetAmbientLight(void *, int);
 extern void *FieldViews_GetDirectionalLight(void *, int);
 extern void Node_SetColor(void *, void *);
 extern void *fn_1_6A086C(void *);
@@ -349,7 +347,6 @@ extern "C" void SeasonPracticeMen_PlaceMan(void *arg0, int arg1, int arg2, int a
 
 extern "C" f32 *SeasonPracticeView_GetFirstJogPlace(void *);
 extern "C" f32 *SeasonPracticeView_GetSecondJogPlace(void *);
-extern "C" void Math_SetVec4(f32 *, f32, f32, f32);
 extern "C" void Model_SetPosition(void *, f32 *);
 extern "C" void Model_SetRotation(void *, f32 *);
 /* Puts someone who jogs at the start of one of the two ways he crosses the screen. */
@@ -703,8 +700,6 @@ extern "C" void SeasonPracticeMen_SetCoach(u8 *arg0, int arg1) {
     }
 }
 
-extern "C" s32 Anim_IsAtEnd(void *, int, int);
-extern "C" f32 Anim_GetFrame(void *, s32, s32);
 extern "C" void Anim_SetFrame(void *, int, int, f32);
 extern "C" s32 SeasonPractice_IsBatterFormReady(void *);
 extern "C" s32 SeasonPractice_IsPitcherFormReady(void *);
@@ -740,8 +735,6 @@ extern "C" void *PlayerTable_GetById(u16);
 extern "C" u8 PackedPlayer_GetThrowingHand(void *);
 extern "C" s32 Anim_Advance(void *, s32, s32, s32, f32);
 extern "C" void Anim_SetWaistUnmirrored(void *, int);
-extern "C" void Anim_SetMirrored(void *, int);
-extern "C" void MenuBall_SetShadowHeight(void *, f32);
 extern "C" void MenuBall_SetShadowOn(void *, int);
 #pragma cplusplus on
 /* Changes the scene to a kind of practice, with everybody in his place. */
@@ -1038,8 +1031,6 @@ extern "C" void SeasonPracticeModel_SetBallPosition(void *, const Vec6B472C *);
 extern "C" void SeasonPracticeModel_MoveBall(void *, const Vec6B472C &);
 extern "C" s32 MenuBatterAnim_IsFramesToContact(void *, f32);
 extern "C" s32 MenuBatterAnim_IsContactFrame(void *);
-extern "C" s32 MenuBatterAnim_IsHittingOver(void *);
-extern "C" f32 Random_GetFloat(f32);
 extern "C" Vec6B472C Vec_Scale(const Vec6B472C &, f32);
 extern "C" void Vec_Add(Vec6B472C *, const Vec6B472C &, const Vec6B472C &);
 static inline u8 *GetBall(Scene6B34F4 *scene, s32 index) {
@@ -1118,8 +1109,6 @@ extern "C" void SeasonPracticeMan_UpdateBatting(Scene6B34F4 *scene, s32 index) {
 /* A slot that falls and fades out: it goes back to its place when its effect ends. */
 #pragma cplusplus on
 extern f32 lbl_1_data_1617A8[4]; /* height by the player's build */
-extern "C" s32 MenuPitcherAnim_IsReleaseFrame(void *);
-extern "C" s32 MenuPitcherAnim_IsThrowingOver(void *);
 extern "C" s32 SeasonPracticeModel_GetBallDisplayMode(void *, s32);
 extern "C" void SeasonPracticeModel_SetBallRotation(void *, const Vec6B472C *);
 extern "C" void SeasonPracticeModel_RotateBall(void *, const Vec6B472C *);
@@ -1197,8 +1186,6 @@ extern "C" void SeasonPracticeMan_UpdateGroundBalls(Scene6B34F4 *scene, s32 inde
 
 
 
-extern s32 Anim_IsAtEnd(void *, int, int);
-extern f32 Anim_GetFrame(void *, s32, s32);
 extern void Anim_SetFrame(void *, int, int, f32);
 #pragma cplusplus on
 #pragma cplusplus on
@@ -1285,7 +1272,6 @@ int SeasonPractice_IsOwnBattingForm(int a) { return (u32)(a - 0x2a) <= 0x4a; }
 /* Tells whether a pitching form is one of those that belong to a certain player and can be taught. */
 int SeasonPractice_IsOwnPitchingForm(int a) { return (u32)(a - 0x2f) <= 0x4f; }
 
-void UpdateTask_End_4B1C(void);
 void fn_1_6B51F0(void) { UpdateTask_End_4B1C(); }
 
 

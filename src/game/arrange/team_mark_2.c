@@ -5,6 +5,12 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/arrange/arrange_team.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -68,19 +74,10 @@ extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_MoveUp(void *);
 extern void ListCursor_MoveDown(void *);
-extern s32 ListCursor_GetIndex(void *);
-void MenuScreen_Refresh(void *);
-void ListCursor_Create(void *);
-void Screen_AddHelpItem(void *, s32);
-void Screen_SetState(void *, s32);
-extern u8 *Arrange_GetEditedSlot(void);
 
-extern void fn_1_16070(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void MenuScreen_Create(void *);
 extern void *lbl_1_data_4A30[];
-extern void MenuScreen_Destroy(void *, s32);
 
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -136,12 +133,8 @@ __declspec(weak) void Math_ClearVec4(f32 *v);
 #pragma cplusplus reset
 
 
-void ListCursor_Destroy(void *, s32);
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 
-void ListCursor_SetIndex(void *, s32);
 void *TeamNameMarkMenu_Create(void *);
 void TeamNameMenu_SetOnKeyboard(void *, s32);
 
@@ -151,15 +144,12 @@ extern "C" void TeamNameMenu_DeleteLetter(void *);
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
 extern "C" {
-void Screen_SetState(void *, s32);
 void (TeamNameMenu_DeleteLetter)(void *arg0);
 void (TeamNameMenu_SetOnKeyboard)(void *arg0, s32 arg1);
 s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void ListCursor_SetIndex(void *, s32);
-s32 ListCursor_GetIndex(void *);
 void ListCursor_MoveUp(void *);
 void ListCursor_MoveDown(void *);
 }
@@ -260,7 +250,6 @@ public:
     virtual void vB8(); virtual void vBC(); virtual void vC0(); virtual void vC4();
     virtual void vC8(); virtual void vCC(); virtual void *vD0();
 };
-extern "C" void MenuScreen_Init(void *);
 /* Gets the Team Name/Mark screen ready before its files load. */
 extern "C" void TeamNameMarkMenu_Init(VRet4B8EC *arg0) {
     MenuScreen_Init(arg0);
@@ -269,7 +258,6 @@ extern "C" void TeamNameMarkMenu_Init(VRet4B8EC *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 struct D4B934 { virtual ~D4B934(); };
-extern "C" void fn_1_E4D1C(void *);
 #define DEL(o) if (*(D4B934 **)(self + o) != 0) { delete *(D4B934 **)(self + o); *(D4B934 **)(self + o) = 0; }
 /* Frees the parts of the Team Name/Mark screen when it closes. */
 extern "C" void TeamNameMarkMenu_Release(u8 *self) {
@@ -324,8 +312,6 @@ void TeamNameMarkMenu_LoadFiles(void *self) {
 #pragma dont_inline reset
 
 void Screen_AddHelpButton(void *, s32, s32);
-void MenuScreen_Build(void *);
-void TeamNameMarkMenu_Build(void *);
 /* The step in which the Team Name/Mark screen is built. */
 void TeamNameMarkMenu_BuildStep(void *arg0) {
     MenuScreen_Build(arg0);
@@ -347,8 +333,6 @@ extern "C" void TeamNameMarkMenu_RefreshStep(VObj48DB4 *arg0) {
 extern void Screen_Update(void *);
 extern void YesNoWindow_SetText(void *, const f32 *, s32, s32, s32);
 extern void YesNoWindow_Open(void *, s32, s32);
-extern s32 TeamNameMarkMenu_IsChanged(void *);
-extern s32 TeamNameMarkMenu_HasLogoText(void *);
 #pragma cplusplus on
 class O4BE40 { public:
     virtual void v0();

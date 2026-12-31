@@ -5,12 +5,13 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "game/roster/pitch_chart.h"
 
 typedef void (*MenuCallback)(void);
 
 extern void *memset(void *, int, u32);
 
-extern void *FileData_LoadPalette(s32, s32);
 #pragma cplusplus on
 class VObj231058 {
 public:
@@ -35,7 +36,6 @@ extern MenuCallback lbl_1_data_61218[];
 extern void *Picture_ResolveData(s32, u32);
 extern u32 Picture_ResolveTextures(s32, u32);
 extern u32 Picture_ResolvePalettes(s32, u32);
-extern u32 *FileData_GetAddress(s32, s32);
 
 void Pane_Draw(void *);
 #pragma cplusplus on
@@ -447,7 +447,6 @@ void fn_1_233064(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma cplusplus on
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void *StadiumPicture_Destroy(void *arg0, s32 arg1);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
@@ -718,7 +717,6 @@ typedef struct {
     u8 sprite[0x100];
 } Obj233868;
 extern Picture233868 lbl_1_data_60DB8[40];
-extern void *FileData_LoadTexture(s32, s32);
 extern void Surf_SetTextures(void *, u32, void *);
 extern void Surf_SetPalettes(void *, u32, void *);
 extern void Surf_SetQuadUv(void *, s32, s16, s16, s16, s16);

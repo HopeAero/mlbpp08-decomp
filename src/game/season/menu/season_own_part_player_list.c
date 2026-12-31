@@ -5,6 +5,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/ui/stretch_frame.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -203,7 +204,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Pos6C4E80;
 extern "C" void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
 extern "C" void Window_FlushBatch(void *);
 extern "C" void *SeasonRosterNameRow_New(void *, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
 
 #pragma use_lmw_stmw on

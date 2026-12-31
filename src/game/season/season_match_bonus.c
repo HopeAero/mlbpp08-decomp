@@ -5,11 +5,16 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/finance_display.h"
+#include "game/season/menu/season_lineup_menus.h"
+#include "game/season/season_match_bonus.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/scroll_window.h"
 typedef struct { s32 a, b, c; } V69A5F8Tab;
 #ifdef __cplusplus
 #else
 #endif
-extern void *Node_AddChild(void *);
 extern void *FinanceDisplay_New(void *, s32);
 #pragma cplusplus on
 struct F7D0V { virtual void v0(); virtual void v1(); virtual void v2(s32); virtual void v3(); virtual void v4(s32); };
@@ -19,7 +24,6 @@ extern __declspec(section ".rodata") s32 lbl_1_rodata_421E8[];
 void Pane_SetPos(void *, void *);
 
 void PostMatchIncome_DestroyCalculationContext(void);
-void* SeasonMatchBonusManager_Get(void);
 #pragma cplusplus on
 class VObj69A814 {
 public:
@@ -31,15 +35,12 @@ extern void* gPostMatchIncomeBreakdown[];
 extern void *lbl_1_data_15F730[];
 extern void SeasonMatchBonusManager_FormatLevelBonusText(void *, s32, s32, s32);
 extern void GlyphText_Create(void *);
-extern s32 Finance_GetNoBonusTextId(void);
 extern void GlyphText_AppendNumber(void *, s32, s32);
 extern void *Text_GetSeasonText(s32, s32);
 extern void GlyphText_AppendString(void *, void *);
-extern u32 fn_1_677B5C(void *);
 extern void *fn_1_55BD60(void *);
 extern void GlyphText_Destroy(void *, s32);
 extern void *memcpy(void *, const void *, u32);
-void *Finance_GetBonusLevelRule(s32);
 extern void *SeasonHelpArrows_Create(void *);
 extern void PostMatchIncome_ResetBreakdown(void *);
 typedef struct { u8 pad0[4]; u16 pitches; u8 pad6[6]; u8 xC; u8 xD; u8 xE; u8 xF; u8 x10; u8 x11; } Field_69B1EC;
@@ -47,7 +48,6 @@ typedef struct { u8 pad0[7]; u8 x7; u8 x8; u8 x9; u8 xA; u8 padB[6]; u8 x11; u8 
 typedef struct { u8 pad0[2]; u8 id; u8 pad3[0x11]; const Bat_69B1EC *bat; const Field_69B1EC *field; u8 pad1C[0x10]; } Player_69B1EC;
 typedef struct { u8 pad0[0xF8]; Player_69B1EC players[40]; u8 pad7D8[0x2B]; u8 score; u8 hits; u8 pad805; u8 innings[0x80]; u8 pitchers; } Team_69B1EC;
 extern void *PostMatchIncome_SummarizeMatchEvents(void *, const Team_69B1EC *, const Team_69B1EC *);
-extern void PostMatchIncome_CalcMatchRewards(void *, s32, s32, s32);
 extern void *Finance_PostIncomeBreakdown(void *);
 extern void Finance_SetLevelBonusState(s32, s32, s32);
 extern void *lbl_1_data_15F828[];
@@ -440,15 +440,12 @@ void SeasonMatchBonusManager_CopyEventBonusText(void *arg0, void *arg1, void *ar
     SeasonMatchBonusManager_FormatEventBonusText(arg1, arg2, arg3);
 }
 
-extern void* PostMatchIncome_GetBreakdown(void);
-extern s32 PostMatchIncome_GetCategoryEntry(void*, s32);
 #pragma dont_inline on
 /* Returns the stored result for a bonus level category. */
 void SeasonMatchBonusManager_GetLevelBonusResult(s32 arg0, s32 arg1) {
     PostMatchIncome_GetCategoryEntry(PostMatchIncome_GetBreakdown(), arg1);
 }
 
-extern s32 PostMatchIncome_GetBonusEntry(void*, s32);
 /* Returns the stored result for a match-event bonus. */
 void SeasonMatchBonusManager_GetEventBonusResult(s32 arg0, s32 arg1) {
     PostMatchIncome_GetBonusEntry(PostMatchIncome_GetBreakdown(), arg1);
@@ -509,11 +506,9 @@ extern "C" s32 lbl_1_data_15F790[];
 extern "C" void SeasonHelp_SetControllerButton(void *);
 extern "C" void PageArrows_MoveIconsToLayout(void *, s32, void *);
 extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, void *);
-extern "C" void *Window_New(void *);
 extern "C" void Window_SetImmediateDraw(void *, s32);
 extern "C" void Window_AddPicture(void *, s32, void *, s32, s32);
 extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
-extern "C" void Window_FlushBatch(void *);
 extern "C" void *PaletteWindow_New(void *);
 extern "C" void FinanceReportTitle_Build(void *arg0) {
     u8 *p = (u8 *)arg0;
@@ -550,7 +545,6 @@ extern "C" void FinanceReportTitle_Build(void *arg0) {
 #pragma cplusplus reset
 extern void *gMonthTitlePictures[];
 extern __declspec(section ".rodata") s32 gBalanceTierThresholds[];
-void Window_Clear(void *);
 void Window_AddPicture(void *, s32, void *, s32, s32);
 s32 Finance_GetMoney(void *);
 s32 Finance_GetMonthlyItem(void *, s32);
@@ -600,7 +594,6 @@ s32 Finance_CalcMonthExpenses(void *arg0) {
 
 #pragma dont_inline reset
 
-s32 Finance_CalcMonthExpenses(void *arg0);
 /* Subtracts monthly expenses from monthly income. */
 s32 Finance_CalcMonthProfit(void *arg0) {
     return Finance_CalcMonthIncome(arg0) - Finance_CalcMonthExpenses(arg0);
@@ -635,7 +628,6 @@ s32 Finance_CalcYearProfit(void *arg0) {
 #pragma dont_inline reset
 
 extern void *gPostMatchIncomeContext[];
-void *SeasonMatchBonus_Init(void *);
 
 /* Prepares the calculator for match earnings. */
 void *PostMatchIncome_CreateCalculationContext(void) {
@@ -666,7 +658,6 @@ extern "C" void PostMatchIncome_DestroyCalculationContext(void) {
 #pragma cplusplus reset
 
 /* Initializes the match bonus object and its value map. */
-void *SeasonMatchBonus_Init(void *arg0);
 
 #pragma use_lmw_stmw off
 /* Adds up the batting, pitching and fielding events for the earnings calculation. */
@@ -677,7 +668,6 @@ void *PostMatchIncome_SummarizeMatchEvents(void *self_, const Team_69B1EC *ours,
 #pragma use_lmw_stmw on
 #pragma opt_loop_invariants off
 /* Calculates the amount earned in each category and for additional rewards. */
-void PostMatchIncome_CalcMatchRewards(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_loop_invariants reset
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
@@ -685,7 +675,6 @@ void PostMatchIncome_CalcMatchRewards(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void Screen_AttachNodeAt(void);
 extern void SeasonHelpArrows_PlayTabSound(void);
 extern void SeasonHelpArrows_SyncIconVisibility(void);
 extern void PageArrows_MoveLeft(void);

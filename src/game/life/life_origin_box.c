@@ -7,6 +7,11 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/life/life_career.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_origin_box.h"
+#include "game/life/life_profile_menu.h"
+#include "game/roster/pitch_chart.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -32,7 +37,6 @@ typedef struct {
     u32 a74_0 : 1, a74_1 : 2, : 4, a74_7 : 3, a74_10 : 1, : 1, a74_12 : 2, : 18;
     u32 : 6, a78_6 : 8, a78_14 : 8, a78_22 : 8, : 2;
 } Flags4ADD94;
-extern s32 LifeSeason_GetStartKind(void);
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
 static inline u32 GetFlag70_19(Fn4A2A60Obj *p) { return PlayerFlags(p)->a70_19; }
@@ -56,7 +60,6 @@ struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void Pane_Draw(void *);
-extern void *LifeOriginBox_New(void *);
 static inline s32 get49C420(s32 *p) { return p[3]; }
 typedef struct V3_49B5D4 { s32 x, y, z; } V3_49B5D4;
 static inline void cpv3_49B5D4(V3_49B5D4 *d, const V3_49B5D4 *s) { *d = *s; }
@@ -82,7 +85,6 @@ public:
     virtual void vf34(); virtual void vf38(); virtual void vf3C(f32, f32);
 };
 #pragma cplusplus reset
-extern s32 LifeSeason_GetStartKind(void);
 
 
 #pragma use_lmw_stmw on
@@ -306,9 +308,6 @@ extern "C" void *LifeOriginBox_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-s32 LifeCareer_IsFromNewPlayer(void);
-u8 Life_GetDraftRound(void);
-u8 Life_GetSchool(void);
 }
 struct Sprite_49E95C : public VObj49D7B0 {
     u8 pad4[0xFC];
@@ -371,7 +370,6 @@ extern "C" void LifeOriginBox_Build(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_13D330[16] = {

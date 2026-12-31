@@ -1,6 +1,12 @@
 /* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/life/life_condition_gauge.h"
+#include "game/season/contract.h"
+#include "game/season/roster_work.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/season_character.h"
+#include "game/success/success_item.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -180,7 +186,6 @@ extern u16 Contract_GetPastServiceTime(void *);
 /* Pitcher raise percent: sum of the season stat grades, adjusted by
    Contract_CalcTeamRate (mirrored around 100 when the sum is negative), then
    Contract_ScaleByAtBats, bonuses, and the cap curve with rating range +-400. */
-extern s8 Contract_GradeAtBats(void *);
 
 #pragma dont_inline on
 
@@ -291,12 +296,10 @@ struct Obj5C9D58 {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void *PlayerFilter_Get(void);
 static inline void refresh5CACD0(void *self) { ((VObj5D1604 *)self)->vf10(); }
 static inline s32 wantsTeam5CACD0(s32 team) { return ((CObj53EA30 *)PlayerFilter_Get())->vf10(team); }
 #pragma cplusplus reset
 /* The list helpers are only declared, not defined, ahead of this function. */
-extern void FreeAgentMarket_PlanTeamOffers(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -313,7 +316,6 @@ extern void FreeAgentMarket_PlanTeamOffers(void *);
    how many players reach free agency within y years (plus the free-agent
    pool, team 0x20, for y > 0) and keeps only the new ones per year:
    these are the per-length quotas that FreeAgentMarket_HasYearRoom compares with 500. */
-extern s32 **Season_GetTeamList();
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -416,8 +418,6 @@ s32 Season_GetYearIndex(void);
    three groups by the percentages at lbl_1_rodata_3D338, drop one random
    player from 1..3 of the groups, and give the rest the requested salary
    and a CPU contract length (Contract_PickYears). */
-extern u32 ShortBag_GetCount(void *);
-extern void ShortBag_Add(void *, void *);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -428,8 +428,6 @@ extern void ShortBag_Add(void *, void *);
    who become free agents are kept on a list unless the team would fall below
    1 pitcher / 9 position players (ContractRenewal_CanLosePlayer); when the mode says the team
    re-signs him, the salary is applied and the CPU length from Contract_PickYears. */
-extern void ShortBag_Add(void *, void *);
-extern void *PlayerFilter_Get(void);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -542,7 +540,6 @@ extern "C" int Season_IsWorldSeriesTime(Obj5D64D4 *);
 extern "C" int Season_IsCampTime(Obj5D64D4 *);
 #pragma cplusplus reset
 
-extern void *PlayerFilter_Get(void);
 
 #pragma dont_inline reset
 
@@ -1159,8 +1156,6 @@ extern "C" s32 Season_GetDaysToOffset(Obj5D64D4 *arg0, s32 which) {
 }
 #pragma cplusplus reset
 
-extern "C" s32 Season_IsLastDayOf(u32 *, u32);
-extern "C" s32 Season_IsFirstDayOf(u32 *, u32);
 extern "C" u32 Season_GetToday(void);
 #pragma dont_inline on
 /* Tells whether a day is the last of a period of the calendar. */
@@ -1560,8 +1555,6 @@ void fn_1_5D85B4(void) {
 
 #pragma cplusplus reset
 
-extern void fn_1_40AC2C(void);
-extern void fn_1_40AC34(void);
 const u32 lbl_1_rodata_3D378[8] = { 0, 1, 2, 3, 4, 5, 6, 0 };
 const s32 lbl_1_rodata_3D398[12] = { 0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4 };
 const s32 lbl_1_rodata_3D3C8[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };

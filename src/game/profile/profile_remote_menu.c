@@ -8,49 +8,48 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/profile/profile_match.h"
+#include "game/profile/profile_save_job.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/player_move_menu.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 void Screen_SetState(void *, s32);
 extern void *lbl_1_data_145128[];
 void ProfileStepList_ClearLinks(void *);
 s32 ProfileStepList_DestroyEnd(s32, int);
-void Screen_ClearHelpBar(void *);
-void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
-void Screen_FinishHelpBar(void *);
 s32 ProfileTable_GetRecord(s32);
 s32 ProfileRecord_IsUsed(void);
-void ListCursor_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
-void MenuScreen_Destroy(void *, s32);
 #pragma cplusplus on
 struct V523694 { virtual void vf08(); virtual void vf0C(); virtual s32 vf10(); };
 struct V5236F8 { virtual void vf08(); virtual s32 vf0C(); };
 struct V52373C { virtual void vf08(int); };
 struct V522EF0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); u8 pad[0xFC]; };
 #pragma cplusplus reset
-void *Profile_GetText(s32);
-void MenuScreen_Init(void *);
-void fn_1_E4D1C(void *);
 void MenuScreen_Refresh(void *);
-void MenuScreen_Create(void *);
-void ListCursor_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void Picture_Create(void *);
 void Picture_Destroy(void *, s32);
 extern void *lbl_1_data_145030[];
 void ProfileRecord_Create(void *);
 void *ProfileStepList_CreateItems(void *);
-void Player_Create(void *);
-void Player_Destroy(void *, s32);
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 s16 *Layout_GetPlace(s32, void *);
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-extern void MenuScreen_Build(void *);
 
 #pragma use_lmw_stmw on
 
@@ -231,7 +230,6 @@ int ProfileStepList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 !
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void ProfileSaveJob_Stop(void);
 extern "C" void fn_1_DA87C(void *, s32);
 extern "C" void ProfileRecord_Destroy(void *, s32);
 const s32 helpTexts_5225FC[6] = { 0xF2F, 0x5AE, 0x687, 0xBDD, 0x219, 0 };
@@ -374,24 +372,14 @@ struct Screen_522644 {
 };
 extern "C" {
 extern const u32 lbl_1_rodata_14CE8;
-void MenuScreen_Build(void *);
-void fn_1_E5030(void *, s32, s32);
 void fn_1_71920(void *, void *);
-void Screen_AddPictureGroup(void *, s32, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void *StretchFrame_New(void *, s32);
-void StretchFrame_SetInnerSize(void *, f32, f32);
-void StretchFrame_SetPos(void *, f32, f32);
-void ListCursor_InitLine(void *, s32, s32, s32);
-void *Screen_CreatePanel(void *, s32);
 void Panel_SetPalette(void *, s32);
-void Screen_AddPicture(void *, s32, s32, s32);
 void Picture_SetData(void *, void *);
 void *Label_Add(void *, s32, u16);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 void CursorFrame_SetKind(void *, s32);
-void ProfileSaveJob_Start(void *);
 void *TransferWindow_New(void *, s32);
 void *RemoteSavePort_New(void *, s32);
 void *HelpBox_New(void *, s32, s32);
@@ -481,13 +469,9 @@ extern "C" void ProfileRemoteMenu_Build(Screen_522644 *self) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-void Screen_ClearHelpBar(void *);
-void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
-void Screen_FinishHelpBar(void *);
 s32 ProfileTable_GetRecord(s32);
 s32 ProfileRecord_IsUsed(void);
-extern void StretchFrame_SetStill(void *, s32);
 extern void *ProfileRecord_GetName(s32);
 #pragma cplusplus on
 struct V522D78 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
@@ -614,7 +598,6 @@ void ProfileStepList_AddLast(void *, void *);
 void ProfileStepList_AddFirst(void *, void *);
 s32 ProfileStepList_GetAt(void *, u32);
 void ProfileStepList_RemoveFirst(void *);
-s32 ListCursor_GetIndex(void *);
 }
 #define LAST_5231C0(step) ((void (*)(Steps_522644 *, const s32 &))ProfileStepList_AddLast)(&self->steps, step)
 #pragma dont_inline on
@@ -807,8 +790,6 @@ s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsDataPressed(s32);
-void *ProfileSaveJob_GetCurrent(void);
-void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_MoveRight(void *);
 s32 ListCursor_MoveLeft(void *);
 void Screen_SetState(void *, s32);
@@ -855,7 +836,6 @@ void *memset(void *, int, unsigned long);
 void MessageWindow_SetSize(void *, f32, f32);
 void TransferWindow_SetKind(void *, s32);
 void TransferWindow_OpenRemoteChoice(void *, s32, s32);
-s32 Window_IsMoving(void *);
 s32 TransferWindow_IsAccepted(void *);
 u16 TransferWindow_GetChoice(void *);
 void ProfileTable_SelectRecord(s32);
@@ -871,13 +851,11 @@ void TransferWindow_ShowPlayer(void *, s32, void *, u8);
 void TransferWindow_SetPanelKind(void *, s32, s32);
 void TransferWindow_PlacePanels(void *, s32, s32, s32, s32);
 void TransferWindow_OpenYesNo(void *, s32, s32);
-s32 SavePort_IsIdle(void *);
 void SavePort_SelectChannel(void *, s32);
 s32 RemoteSavePort_StartQuietRead(void *, s32, void *, s32);
 s32 RemoteSavePort_StartRead(void *, s32, void *, s32);
 s32 RemoteSavePort_StartWrite(void *, s32, void *, s32);
 s32 SavePort_IsBusy(void *);
-s32 SavePort_GetRemoteDataKind(void *);
 void ProfileSaveJob_UnpackOne(void *, void *);
 void ProfileRecord_Create(void *);
 void ProfileTable_SetRecord(void *, s32);
@@ -1290,7 +1268,6 @@ void ProfileRecord_Copy(void *dst, void *src) {
 extern void *gPlayerCodeFields;
 extern s32 Save_UnpackFields(void *, void *, void *);
 extern void Player_ReadCodeWithStats(void *, void *);
-extern u8 Player_GetOrigin(void *);
 extern void Player_SetSavedNameLetter(void *, s32, u16);
 s32 ProfileRemoteMenu_UnpackPlayer(void *arg0, void *arg1, void *arg2) {
     s32 buf[64] = {0};
@@ -1321,29 +1298,12 @@ void *ProfileStepList_DestroyLink(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -1360,11 +1320,6 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_145030[62] = {
     0, 0, (void *)ProfileRemoteMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)ProfileRemoteMenu_RequestFiles,

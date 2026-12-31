@@ -11,8 +11,26 @@
 #include "engine/2d/pane.h"
 #include "game/match/game_root.h"
 #include "game/match/menu/match_sub_menu.h"
+#include "engine/2d/picture_anim.h"
+#include "engine/scene/node3d.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/menu/fielder_menu.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/team_picker.h"
+#include "game/mii/mii.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/save_block.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
-extern void Slide_Create(void *);
 #pragma cplusplus on
 class V24A0B4 { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14();
@@ -80,23 +98,8 @@ struct T24657C {
 #pragma cplusplus reset
 
 extern s32 ListCursor_GetFirstRow(void *);
-extern void ScrollBar_SetPosition(void *, s32, s32);
-extern void *Screen_GetTransitions(void *);
-extern void SlideGroup_Add(void *, void *);
-extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 extern const u16 lbl_1_rodata_14CF4;
 
-typedef struct Unk24DEB0SubVTable {
-    u8 pad0[0x10];
-    void (*unk10)(void *, s32);
-} Unk24DEB0SubVTable;
-
-typedef struct Unk24DEB0Sub {
-    Unk24DEB0SubVTable *vtable;
-} Unk24DEB0Sub;
-
-extern void MenuScreen_ShowSheet(void *);
-extern void MenuScreen_HideSheet(void *);
 extern void fn_1_E4E10(void *, s32);
 extern s32 BullpenMenu_GetSelectedPlayer(void *);
 extern s32 BullpenMenu_CanLeave(void *);
@@ -106,11 +109,8 @@ extern void BullpenMenu_FillRelieverList(void *);
 extern void BullpenMenu_BuildWarmupPanel(void *);
 extern void BullpenMenu_FillWarmupSlots(void *);
 extern void BullpenMenu_UpdateDirtyFlag(void *);
-extern Unk24DEB0Sub *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 
-extern void Slide_Destroy(void *, s32);
-void *TeamPicker_GetEntry();
 extern void Pane_SetPos(void *);
 
 #pragma auto_inline off
@@ -289,13 +289,11 @@ extern void Pane_SetPos(void *);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma scheduling off
 
 #pragma scheduling reset
-
 
 #pragma dont_inline on
 
@@ -347,7 +345,6 @@ extern "C" void Pane_SetRect(void *, void *);
 
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
 
 extern void (Pane_SetPos)(void *);
@@ -385,17 +382,12 @@ extern "C" {
 #pragma cplusplus on
 
 extern s32 ListCursor_GetFirstRow(void *);
-extern void ScrollBar_SetPosition(void *, s32, s32);
-extern void *Screen_GetTransitions(void *);
-extern void SlideGroup_Add(void *, void *);
-extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 
 #pragma cplusplus reset
 }
 #pragma cplusplus reset
 
 extern void *BullpenMenu_Create(void *);
-extern void Node3D_Init(void *);
 
 #pragma push
 /* The next two belong right after CpuSub_RatePinchHitter, in the original file that comes before the text
@@ -448,7 +440,6 @@ void *BullpenMenu_New(void *arg0) {
 /* files this menu keeps loaded */
 const s32 menuFiles_24651C[12] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6B0, 0xF82, 0x134, 0x689, 0x29F, 0x7BF, 0x219, 0 };
 extern void *lbl_1_data_64378[];
-void LineupMenu_Create(void *);
 void ListCursor_Create(void *);
 void *BullpenListPane_Create(void *arg0);
 void *BullpenWarmupPane_Create(void *arg0);
@@ -492,7 +483,6 @@ void *BullpenMenu_Create(void *arg0) {
     return self;
 }
 
-extern void Slide_Create(void *);
 /* Initializes the scrollable reliever list pane on the bullpen screen. */
 void *BullpenListPane_Create(void *arg0) {
     s32 i;
@@ -592,7 +582,6 @@ u8 *BullpenStatsPane_Destroy(u8 *arg0, s32 arg1) {
 }
 
 extern void ListCursor_Destroy(void *, s32);
-extern void LineupMenu_Destroy(void *, s32);
 /* Destroys the in-match bullpen warm-up screen. */
 void *BullpenMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -611,12 +600,9 @@ void *BullpenMenu_Destroy(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void LineupMenu_Init(void *);
 extern "C" void *fn_1_1B450(void *);
 extern "C" void LineupMenuFlags_SetHeader(void *, s32);
-extern "C" void LineupMenuFlags_SetTeamBanner(void *, s32);
 extern "C" void LineupMenuFlags_SetControlTag(void *, s32);
-extern "C" void fn_1_10C98(void *, s32);
 /* Enables the lineup header, team banner, control tag, and player sheet on the bullpen screen. */
 extern "C" void BullpenMenu_Init(V24D870 *arg0) {
     LineupMenu_Init(arg0);
@@ -626,13 +612,7 @@ extern "C" void BullpenMenu_Init(V24D870 *arg0) {
     fn_1_10C98(arg0->vfD0(), 1);
 }
 extern "C" s32 Match_GetGameMode(void);
-extern "C" s32 fn_80020318(void *);
-extern "C" void *Scene_GetManager(void);
-extern "C" void Scene_SetFiles(void *, void *, s32);
-extern "C" void Screen_SetState(void *, s32);
 extern "C" void Screen_StartBuild(void);
-extern "C" void LineupMenu_Build(void *);
-extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void Screen_AddHelpLabel(void *, s32, s32, s32);
 extern "C" s32 BullpenStage_IsReady(void *);
 class V246FEC {
@@ -689,7 +669,7 @@ public:
     Unk2472D4Sub unk44C0;
 };
 class D246BB8 { public: virtual ~D246BB8(); };
-extern "C" { void LineupMenu_Release(void *); }
+extern "C" {  }
 typedef struct {
     u8 p0[0x3388]; D246BB8 *a; D246BB8 *b; u8 p1[0x3480 - 0x3390]; D246BB8 *c; D246BB8 *d;
     u8 p2[0x3F50 - 0x3488]; D246BB8 *x[40]; D246BB8 *y[40]; u8 p3[0x4090 - 0x3F50 - 320]; D246BB8 *z[40]; u8 p4[0x44A0 - 0x4090 - 160]; D246BB8 *m[2]; D246BB8 *n[2]; D246BB8 *o[2];
@@ -722,9 +702,7 @@ extern "C" void BullpenMenu_Release(u8 *self) {
     LineupMenu_Release(self);
 }
 
-extern "C" void MenuScreen_Refresh(void *);
 extern "C" s32 SuccessMatch_GetOccasion(void);
-extern "C" void LineupMenu_Update(void *);
 extern "C" void BullpenMenu_UpdateTopButtons(void *);
 extern "C" void BullpenMenu_UpdateRelieverList(void *);
 extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *);
@@ -825,11 +803,8 @@ public:
     virtual void vf44(void *);
 };
 
-
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void MenuScreen_Refresh(void *);
 extern "C" s32 SuccessMatch_GetOccasion(void);
-extern "C" void LineupMenu_Update(void *);
 extern "C" void BullpenMenu_UpdateTopButtons(void *);
 extern "C" void BullpenMenu_UpdateRelieverList(void *);
 extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *);
@@ -860,7 +835,6 @@ s32 ListCursor_GetIndex(void *);
 void BullpenMenu_FillStatsPanel(u8 *arg0);
 void BullpenMenu_UpdateDirtyFlag(void *arg0);
 s32 BullpenMenu_HasChanges(void *arg0);
-void Screen_SetState(void *, s32);
 void ListCursor_GetCurrentColumnBottom();
 void BullpenMenu_ResetChanges(u8 *arg0);
 #pragma cplusplus  on
@@ -1287,10 +1261,7 @@ void BullpenMenu_ResetChanges(u8 *arg0) {
     extern void ListCursor_InitLine(void *, s32, s32, s32);
     extern void ListCursor_SetVisibleColumns(void *, s32);
     extern void ListCursor_SetVisibleRows(void *, s32);
-    extern void ListCursor_SetVerticalMode(void *, s32);
-    extern void ListCursor_SetHorizontalMode(void *, s32);
     extern void ListCursor_SetScrollByLine(void *, s32);
-    extern void ScrollBar_SetCount(void *, s32);
     extern void BullpenMenu_ScrollRelieverList(void *, s32);
     ((void (*)(void *))MatchSub_UndoBullpenAndSubs)(arg0);
     BullpenMenu_SetResetEnabled(arg0, 0);
@@ -1480,7 +1451,6 @@ extern "C" s32 BullpenMenu_SelectOption(Unk248778 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 
-
 /* Validates substitutions and returns from the bullpen screen to the match. */
 extern "C" s32 BullpenMenu_GoBack(Unk248778 *arg0) {
     if (BullpenMenu_CanLeave(arg0) == 0) {
@@ -1567,8 +1537,6 @@ extern "C" void BullpenMenu_CollectRelievers(void * self_) {
 
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" s32 BullpenMenu_HasChanges(void *arg0);
-extern "C" s32 PauseLineup_GetButtonPicture(...);
-extern "C" s32 Screen_GetLayer(...);
 typedef struct T248BAC { s32 v[6]; } T248BAC;
 typedef f32 V248BAC[4] __attribute__((aligned(16)));
 __declspec(section ".rodata") static T248BAC lbl_1_rodata_203B8 = { { 6, 2, 5, 7, 9, 1 } };
@@ -1614,28 +1582,19 @@ extern "C" void BullpenMenu_BuildTopButtons(u8 *self) {
     ListCursor_InitLine(self + 0x3240, 6, 1, 0);
 }
 extern "C" {
-extern "C" void *PitchChart_CreateIn(void *, void *);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void PitchChart_SetPos(void *, f32, f32);
-extern "C" void *GradeIcon_CreateIn(void *);
 extern "C" void *Text_GetLanguage(void);
-extern "C" void *NumberText_Create(void *, s32, s32);
-extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 }
 extern "C" {
-void *Screen_CreatePanel(void *, s32);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 void Pane_SetRect(void *, void *);
 void *PlayerPlate_New(void *, s32);
-void *WarmUpGauge_New(void *);
 void *FormIcon_New(void *, void *);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void ScrollBar_SetPos(void *, f32, f32);
 void ListCursor_SetVisibleColumns(void *, s32);
 void ListCursor_SetVisibleRows(void *, s32);
-void ListCursor_SetVerticalMode(void *, s32);
-void ListCursor_SetHorizontalMode(void *, s32);
 void ListCursor_SetScrollByLine(void *, s32);
 }
 struct Panel_248E28 {
@@ -1833,7 +1792,6 @@ extern "C" {
 extern "C" s16 PlayerPlate_GetHeight(void);
 extern "C" void PlayerPlate_SetMarkVisible(void *, s32);
 extern "C" s32 WarmUpGauge_SetValue(...);
-extern "C" s32 FormIcon_SetForm(...);
 extern "C" s32 Match_GetPlayerForm(void *, u8);
 }
 class V249A90 {
@@ -1900,10 +1858,6 @@ extern "C" void BullpenMenu_FillRelieverList(void * self_) {
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
 
-extern "C" s32 FormIcon_GetFrame(...);
-extern "C" s32 FormIcon_SetFrame(...);
-extern "C" s32 FormIcon_SetForm(...);
-extern "C" s32 FormIcon_GetPicture(...);
 extern "C" s32 WarmUpGauge_SetValue(...);
 extern "C" s32 PlayerPlate_SetForm(...);
 extern "C" s32 PlayerPlate_SetBack(...);
@@ -1956,7 +1910,6 @@ extern "C" void NumberText_SetEra(void *, u16, s32);
 extern "C" u8 Player_GetPitchSpeed(void *);
 extern "C" u8 Pitch_KmhToMph(s32);
 extern "C" void NumberText_SetValue(void *, u8, s32, s32);
-extern "C" void GradeIcon_ShowPlayerValue(void *, void *, s32);
 extern "C" s32 Player_GetPitchingForm(void *);
 extern "C" s32 PitchingForm_GetKind(u16);
 extern "C" s8 Player_GetThrowingHand(void *);
@@ -2111,41 +2064,20 @@ extern "C" void BullpenMenu_UpdateDirtyFlag(void *arg0) {
 }
 
 extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_GetSide(void);
 extern "C" void LineupMenu_GetTeam(void);
 extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_OpenSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_14348(void);
-extern "C" void fn_1_230DD0(void);
 extern "C" void ScreenBase_UpdateDone(void);
 extern "C" void ScreenBase_UpdateHelpOverlay(void);
 extern "C" void ScreenBase_UpdateExtraState(void);
 extern "C" void ScreenBase_OnSuspend(void);
 extern "C" void ScreenBase_OnResume(void);
-extern "C" void fn_1_F68F0(void);
 s32 handTexts_249F58[12] = {
     0x40001288, 0x40001168, 0x40001360, 0x40001240, 0x400012d0, 0x400011b0, 0x40001318, 0x400011f8, 0, 0, 0, 0
 };
@@ -2153,7 +2085,6 @@ s32 groupTitles_248E28[8] = {
     0x40000edc, 0x40000f24, 0x40000f6c, 0x40000fb4, 0x400010d4, 0x4000108c, 0x40001044, 0x40000ffc
 };
 
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_RunState(void);
 void *lbl_1_data_64378[60] = {

@@ -9,11 +9,20 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_player.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 extern "C" void fn_1_14348(void *);
 extern "C" void SeasonScreen_Refresh(void *);
-extern "C" void fn_1_E4D1C(void *);
 struct VObj4129D4 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -52,23 +61,17 @@ struct VObj412AB8 {
 extern "C" VObj412AB8 *PlayerPlate_New(void *, s32);
 #pragma cplusplus reset
 void SeasonScreen_Build(void *);
-void SeasonScreen_Create(void *);
 void SeasonScreen_Init(void);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_134238[];
 void *Screen_GetLayer(void *, s32);
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, const void *, s32);
-extern void SeasonScreen_Destroy(void *, int);
 struct Rod29D90Ent { s32 unk0; s32 unk4; s32 unk8; };
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void LifeSkillGrid_NextPlace(f32 *arg0, u8 arg1, f32 *arg2, u8 *arg3, u8 *arg4, f32 arg5, f32 arg6);
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
-void *CursorFrame_New(void *, s32);
-void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 void Pane_SetPos(void *, void *);
 void fn_1_17308(void *);
 void Screen_SetState(void *, s32);
@@ -86,13 +89,10 @@ void LifeSkillMenu_DrawRankLetter(u8 *arg0, s32 *arg1);
 void LifeSkillMenu_DrawRankMark(void *arg0, s32 arg1);
 void LifeSkillMenu_DrawSkillNames(void *);
 void LifeSkillMenu_DrawSkillLevels(void *);
-void *PositionBadge_New(void *);
 s32 PackedPlayer_GetMainPosition(void *);
 void PositionBadge_SetPosition(void *, u8);
 
 void SeasonScreen_Refresh(void *);
-void Screen_AddTitle(void *, s32, u32);
-void *Life_GetPlayerRecord(void);
 
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
@@ -106,7 +106,6 @@ void *Life_GetPlayerRecord(void);
 
 #pragma opt_lifetimes reset
 
-s32 Scene_GetCurrent(void *);
 
 #pragma cplusplus on
 struct Vec41142C { f32 v[4]; } __attribute__((aligned(16)));
@@ -788,36 +787,16 @@ u8 *LifeSkillMenu_GetRankRow(u32 arg0) {
 }
 #pragma opt_propagation reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -828,14 +807,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_134238[60] = {
     0, 0, (void *)LifeSkillMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifeSkillMenu_Release, (void *)LifeSkillMenu_Init, (void *)SeasonScreen_AreFilesReady,

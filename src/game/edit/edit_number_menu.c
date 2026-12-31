@@ -11,11 +11,31 @@
 #include "unk8003E330.h"
 #include "game/match/hud/count_panel.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/home_run/home_run_player_menu.h"
+#include "game/life/life_amount_input.h"
+#include "game/menu/display_style_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/model/plate_group.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_pack.h"
+#include "game/roster/player_sheet.h"
+#include "game/roster/player_table.h"
+#include "game/save/save_block.h"
+#include "game/season/ui/travel_map.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_list.h"
+#include "game/success/success_game_over.h"
+#include "game/success/success_settings.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
 #pragma cplusplus on
 extern "C" {
-void ScrollBar_SetCount(void *, s32);
-void ScrollBar_SetPosition(void *, s32, s32);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -28,13 +48,8 @@ void *UsedNumberList_Create(void *);
 s32 *UsedNumberList_FindEntry(void *, u32);
 typedef struct Pair5020F4 { s32 a; u8 b; u8 pad; u16 c; } Pair5020F4;
 void *EditNumberMenu_Create(void *);
-void *EditSession_Get(void);
 extern void *lbl_1_data_143394[];
-extern void ScreenBase_UpdateDone(void *);
 extern void Screen_UpdateLeave(void *);
-extern void Screen_UpdateEnter(void *);
-extern void Player_Destroy(void *, int);
-extern u32 Player_GetVoiceKey(void *);
 #pragma cplusplus on
 class VObj502128 {
 public:
@@ -48,16 +63,11 @@ extern int fn_1_501FE0(int *arg0);
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-#pragma cplusplus on
-extern "C" void MenuScreen_Build(void *);
-#pragma cplusplus reset
 extern void Screen_SetState(void *, s32);
-extern int MenuScreen_Init(void *);
 extern void fn_1_10C98(void *, s32);
 extern void PlayerTable_SetMainTable(void *, s32, s32);
 extern void Roster_SetTeamTable(void *, s32, s32, s32);
 extern void Roster_SetFreeAgentTable(void *, s32);
-extern void fn_1_E4D1C(void *);
 extern void *lbl_1_bss_13428;
 extern void *lbl_1_bss_13434;
 extern void *lbl_1_bss_1343C;
@@ -66,12 +76,9 @@ extern s32 Player_GetDayGameTrait(void *arg0);
 extern void *Screen_CreatePanel(s32, s32);
 extern void Panel_SetPalette(void *, s32);
 extern s8 Player_HasBattlerTrait(void *);
-extern s8 Player_HasPokerFaceTrait(void *);
 extern void *EditTraitMenu_Create(void *);
 extern u8 lbl_1_data_143678[224];
-extern void MenuScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *Player_Create(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -80,8 +87,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 
-u8 Player_GetBasesLoadedTrait(void *arg0);
-s8 Player_GetBuntTrait(void *arg0);
 s8 EditTraitMenu_HasPullHitter(void *arg0);
 s8 Player_HasPoorSetPositionTrait(void *arg0);
 s8 Player_GetPinchPitchingTrait(void *arg0);
@@ -95,7 +100,6 @@ s32 Input_IsCancelPressed(s32);
 void Player_SetPopularPitcherTrait(void *arg0, s8 arg1);
 void Player_SetPopularBatterTrait(void *arg0, s8 arg1);
 s8 Player_HasPopularPitcherTrait(void *arg0);
-s8 Player_HasPopularBatterTrait(void *arg0);
 s8 Player_GetCatcherTrait(void *arg0);
 unsigned char Player_HasHeadfirstSlideTrait(void *arg0);
 extern __declspec(section ".data") u32 lbl_1_bss_204F0;
@@ -109,7 +113,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 extern __declspec(section ".data") u32 gLifeStats;
 
 extern void fn_1_17308(void *);
-extern void *Scene_GetManager(void);
 
 #pragma dont_inline on
 
@@ -232,14 +235,8 @@ extern void *FileData_GetAddress(int, void *);
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void MenuScreen_Destroy(void *p, int f);
-
-#pragma cplusplus reset
-
 #pragma optimize_for_size on
 
-extern void Scene_SetFiles(void *, void *, s32);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size off
 #pragma dont_inline on
@@ -254,9 +251,6 @@ void MenuScreen_Refresh(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern s32 Roster_CountTeamPlayers(u8);
-extern u16 Player_GetId(void *);
 
 #pragma cplusplus on
 
@@ -329,9 +323,6 @@ extern "C" void fn_1_17308(void *);
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-extern void MenuScreen_Build(void *);
-extern void Screen_AddHelpItem(void *, s32);
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -349,7 +340,6 @@ extern void Screen_AddHelpItem(void *, s32);
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void MenuScreen_Destroy(void *obj, int flag);
 static inline void SafeDelete502128(VObj502128 *&p) {
     if (p != 0) {
         delete p;
@@ -411,11 +401,7 @@ extern u16 Player_GetBattingForm(void *);
 
 extern u16 Player_GetUniformNumber(void *);
 extern void NumberText_SetUniformNumber(void *, u16, s32);
-extern u8 Player_GetRecordTeam(void *);
-extern u16 Roster_GetSlotPlayerId(void *);
-extern void Player_Pack(void *, void *);
 extern s32 Input_IsDataPressed(s32);
-extern void *fn_1_E4E08(void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern s32 Roster_GetTeamSlot(u8, s32);
@@ -593,9 +579,7 @@ struct NumberScreen_4FF6E8 {
 };
 class Screen4FF9D0 { public: virtual ~Screen4FF9D0(); };
 extern "C" {
-void Player_Destroy(void *, int);
 void *EditNumberMenu_DestroyList(register void *arg0, register int arg1);
-void MenuScreen_Destroy(void *p, int f);
 void __destroy_arr(void *, void *, s32, s32);
 void __destroy_new_array(void *, void *);
 }
@@ -745,29 +729,21 @@ struct Scene_4FF6E8 {
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
 extern "C" {
-s32 fn_1_DA32C(void *);
-void Scene_ShowBackground(void *);
-u16 PackedPlayer_GetId(void *);
 u16 PackedPlayer_GetUniformNumber(void *);
 u8 Roster_GetSlotLevel(void *);
 int fn_1_500EE4(void *);
 int fn_1_500EE8(void *, void *);
 void Team_GetRetiredNumbers(s32, s32 *);
-void *CursorFrame_New(void *, s32);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void fn_1_A433C(void *, u16);
 void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetLines(void *, s32);
 void *__construct_new_array(void *, void *, void *, s32, s32);
 s32 Input_IsWiiRemote(s32);
-void *ButtonPicture_New(void *);
 void ButtonPicture_SetButton(void *, s32, s32);
-void *Screen_CreateButtonIcon(void *, s32);
 void *PlayerPlate_New(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void *fn_1_10D1C(void *);
-void ScrollBar_SetPos(void *, f32, f32);
 void EditNumberMenu_DrawPage(u8 *);
 void EditNumberMenu_DrawList(u8 *);
 void EditNumberMenu_DrawCursor(u8 *);
@@ -1099,8 +1075,6 @@ u16 EditNumberMenu_StepDigit(void *, s32, s32, s32);
 void EditNumberMenu_CheckNumber(u8 *, u32);
 int fn_1_50188C(int *);
 s32 *fn_1_501890(void *, u32);
-void Player_SetUniformNumber(void *, u16);
-f64 Math_SinOfFrame(s32);
 void Node_SetColor(void *, void *);
 void *Text_GetSeasonText(s32, s32);
 void HelpBox_SetText(void *, void *);
@@ -1628,8 +1602,6 @@ void *EditSelectMenu_New(void *arg0) {
     return p;
 }
 
-extern void *HomeRunPlayerMenu_Create(void *);
-extern s32 Scene_GetPrevious(void *);
 extern void Player_SetSavedNameLetter(void *, s32, u16);
 int fn_1_502F74(void *arg0, void *arg1, void *arg2);
 /* Prepares the choice of a player to edit; coming back from the editor keeps the team that was shown. */
@@ -1658,8 +1630,6 @@ void *EditSelectMenu_Create(void *arg0) {
     return arg0;
 }
 
-extern u16 Player_GetId(void *);
-extern void HomeRunPlayerMenu_Destroy(void *, s32);
 extern s32 lbl_1_data_143390;
 /* Destroys the choice of a player to edit and notes the team and the player it was on. */
 void *EditSelectMenu_Destroy(void *arg0, s32 arg1) {
@@ -1718,12 +1688,8 @@ extern void fn_1_33332C(void *);
 extern "C" void HomeRunPlayerMenu_Build(void *);
 extern "C" void EditSelectMenu_BuildReset(u8 *self);
 extern "C" void fn_1_33332C(void *);
-extern "C" void *EditSession_Get(void);
-extern "C" void *Player_Create(void *);
 extern "C" int Player_IsUsed(void *obj);
 extern "C" void Player_Copy(void *, void *);
-extern "C" void Player_Destroy(void *, int);
-extern "C" u16 Player_GetId(void *);
 /* Builds the choice of a player to edit with the cursor on the last one edited. */
 extern "C" void EditSelectMenu_Build(u8 *arg0) {
     HomeRunPlayerMenu_Build(arg0);
@@ -1758,7 +1724,6 @@ extern "C" void EditSelectMenu_Build(u8 *arg0) {
 void Player_SetPoorSetPositionTrait(void *arg0, signed char arg1);
 void Player_SetPinchPitchingTrait(void *arg0, signed char arg1);
 void Player_SetHeavyBallTrait(void *arg0, int arg1);
-void *Traits_CopyFromPlayer(void *arg0, void *arg1);
 int Traits_Destroy(int arg0, int arg1);
 
 extern const s32 lbl_1_rodata_34A28[];
@@ -1884,22 +1849,16 @@ void *PlayerTable_GetById(u16);
 void Roster_SetTeamTable(void *, s32, s32, s32);
 void Roster_SetFreeAgentTable(void *, s32);
 s32 Roster_GetTeamSlot(u8, s32);
-void *EditSession_Get(void);
 void HomeRunPlayerMenu_Update(void *);
 void HomeRunPlayerMenu_FillGrid(void *);
 u16 Player_GetPitchingForm(void *);
 
-u16 Player_GetId(void *);
 void Roster_CopySlot(s32 *, const s32 *);
 void *MainSavePort_New(void *, s32);
 void MainSavePort_StartWrite(void *, s32, s32, s32);
-void StretchFrame_SetPos(void *, f32, f32);
 s32 Input_IsAcceptPressed(s32);
 s32 SavePort_IsBusy(void *);
 u16 Player_GetBattingForm(void *);
-void Memory_Clear(void *, s32);
-u16 Roster_GetSlotPlayerId(void *);
-u32 Player_GetVoiceKey(void *);
 int Player_IsUsed(void *obj);
 extern void *lbl_1_bss_13428;
 extern void *lbl_1_bss_13434;
@@ -2047,7 +2006,6 @@ typedef struct {
     u8 x2dd0; u8 x2dd1; u8 pad2[2]; Sel502D94 x2dd4;
 } S502D94;
 extern int HomeRunPlayerMenu_MoveCursor();
-extern void StretchFrame_SetInnerSize();
 /* Moves the cursor through the players and to the reset option at the foot. */
 s32 EditSelectMenu_MoveCursor(S502D94 *p) {
     s32 b;
@@ -2096,7 +2054,6 @@ s32 EditSelectMenu_MoveCursor(S502D94 *p) {
 void HomeRunPlayerMenu_ShowPlayer(void *arg0);
 int Player_IsUsed(void *arg0);
 void PlayerCard_SetSideByPosition(void *arg0);
-void PlayerCard_SetVisible(void *arg0, int arg1);
 void PlayerCard_SetInputLocked(void *arg0, int arg1);
 /* Shows the card of the player under the cursor, or hides it on the reset option. */
 void EditSelectMenu_ShowPlayer(void *arg0) {
@@ -2637,13 +2594,11 @@ s32 EditTraitMenu_GetAfterHitChoice(void *arg0) {
     return Player_GetAfterHitTrait(arg0) + 1;
 }
 
-s8 Player_GetFastballLifeTrait(void *arg0);
 /* Tells the special ability editor how much life the pitcher's fastball has. */
 s32 EditTraitMenu_GetFastballLifeChoice(void *arg0) {
     return Player_GetFastballLifeTrait(arg0) + 1;
 }
 
-s8 Player_GetBreakingSpinTrait(void *arg0);
 /* Tells the special ability editor how much spin the pitcher's breaking balls have. */
 s32 EditTraitMenu_GetBreakingSpinChoice(void *arg0) {
     return Player_GetBreakingSpinTrait(arg0) + 1;
@@ -2773,7 +2728,6 @@ s32 EditTraitMenu_GetIntimidatingPitcherChoice(void *arg0) {
     return -!Player_HasIntimidatingPitcherTrait(arg0);
 }
 
-s8 Player_GetInjuryTrait(void *arg0);
 /* Tells the special ability editor how easily the player gets hurt. */
 s32 EditTraitMenu_GetPitcherInjuryChoice(void *arg0) {
     return Player_GetInjuryTrait(arg0) + 1;
@@ -2804,7 +2758,6 @@ s32 EditTraitMenu_GetCarelessChoice(void *arg0) {
 }
 
 extern void *EditTraitMenu_Create(void *);
-extern void *Player_Create(void *);
 extern s8 Player_GetClutchTrait(void *arg0);
 /* Tells the special ability editor how the batter does with runners in scoring position, in five steps. */
 s32 EditTraitMenu_GetClutchChoice(void *arg0) {
@@ -2817,37 +2770,31 @@ s32 EditTraitMenu_GetVersusLeftyChoice(void *arg0) {
     return Player_GetVersusLeftyTrait(arg0) + 2;
 }
 
-s8 Player_HasHitForAvgTrait(void *arg0);
 /* Tells the special ability editor whether the player gets many hits. */
 s32 EditTraitMenu_GetHitForAvgChoice(void *arg0) {
     return -!Player_HasHitForAvgTrait(arg0);
 }
 
-s8 Player_HasPowerHitterTrait(void *arg0);
 /* Tells the special ability editor whether the player gets many home runs. */
 s32 EditTraitMenu_GetPowerHitterChoice(void *arg0) {
     return -!Player_HasPowerHitterTrait(arg0);
 }
 
-s8 Player_HasSprayHitterTrait(void *arg0);
 /* Tells the special ability editor whether the player hits well to all fields. */
 s32 EditTraitMenu_GetSprayHitterChoice(void *arg0) {
     return -!Player_HasSprayHitterTrait(arg0);
 }
 
-s8 Player_HasOppositeFieldTrait(void *arg0);
 /* Tells the special ability editor whether the player is good at hitting to the opposite field. */
 s32 EditTraitMenu_GetOppositeFieldChoice(void *arg0) {
     return -!Player_HasOppositeFieldTrait(arg0);
 }
 
-s8 Player_HasHotHitterTrait(void *arg0);
 /* Tells the special ability editor whether the player heats up with each hit. */
 s32 EditTraitMenu_GetHotHitterChoice(void *arg0) {
     return -!Player_HasHotHitterTrait(arg0);
 }
 
-s8 Player_HasToughOutTrait(void *arg0);
 /* Tells the special ability editor whether the player has excellent bat control. */
 s32 EditTraitMenu_GetToughOutChoice(void *arg0) {
     return -!Player_HasToughOutTrait(arg0);
@@ -2858,31 +2805,26 @@ s32 EditTraitMenu_GetBuntChoice(void *arg0) {
     return Player_GetBuntTrait(arg0) - 1;
 }
 
-s8 Player_GetInfieldHitTrait(void *arg0);
 /* Tells the special ability editor how fast the player leaves home plate: normal, fast or very fast. */
 s32 EditTraitMenu_GetInfieldHitChoice(void *arg0) {
     return Player_GetInfieldHitTrait(arg0) - 1;
 }
 
-s8 Player_HasBackToBackTrait(void *arg0);
 /* Tells the special ability editor whether the player hits well after the previous batter got a hit. */
 s32 EditTraitMenu_GetBackToBackChoice(void *arg0) {
     return -!Player_HasBackToBackTrait(arg0);
 }
 
-s8 Player_HasFirstPitchTrait(void *arg0);
 /* Tells the special ability editor whether the player is good against the first pitch. */
 s32 EditTraitMenu_GetFirstPitchChoice(void *arg0) {
     return -!Player_HasFirstPitchTrait(arg0);
 }
 
-s8 Player_HasTableSetterTrait(void *arg0);
 /* Tells the special ability editor whether the player is good at getting on base. */
 s32 EditTraitMenu_GetTableSetterChoice(void *arg0) {
     return -!Player_HasTableSetterTrait(arg0);
 }
 
-s8 Player_HasTwoStrikeWeaknessTrait(void *arg0);
 /* Tells the special ability editor whether the player bats poorly with two strikes. */
 s32 EditTraitMenu_GetTwoStrikeWeaknessChoice(void *arg0) {
     return -!Player_HasTwoStrikeWeaknessTrait(arg0);
@@ -2893,19 +2835,16 @@ s32 EditTraitMenu_GetBasesLoadedChoice(void *arg0) {
     return Player_GetBasesLoadedTrait(arg0) - 1;
 }
 
-u8 Player_GetWalkOffTrait(void *arg0);
 /* Tells the special ability editor how the player hits when he can end the game. */
 s32 EditTraitMenu_GetWalkOffChoice(void *arg0) {
     return Player_GetWalkOffTrait(arg0) - 1;
 }
 
-s8 Player_HasRallyHitterTrait(void *arg0);
 /* Tells the special ability editor whether the player hits well when his team is losing. */
 s32 EditTraitMenu_GetRallyHitterChoice(void *arg0) {
     return -!Player_HasRallyHitterTrait(arg0);
 }
 
-s8 Player_HasPinchHitterTrait(void *arg0);
 /* Tells the special ability editor whether the player is a good pinch hitter. */
 s32 EditTraitMenu_GetPinchHitterChoice(void *arg0) {
     return -!Player_HasPinchHitterTrait(arg0);
@@ -2928,7 +2867,6 @@ s8 EditTraitMenu_HasPullHitter(void *arg0) {
     return Traits_HasPullHitter((u8 *)arg0 + 0x7C);
 }
 
-s8 Player_HasRefinedTrait(void *arg0);
 /* Tells the special ability editor whether the player is a smart hitter with a great swing. */
 s32 EditTraitMenu_GetRefinedChoice(void *arg0) {
     return -!Player_HasRefinedTrait(arg0);
@@ -3163,7 +3101,6 @@ void *EditTraitMenu_Create(void *arg0) {
 #pragma optimize_for_size on
 #pragma opt_common_subs off
 #pragma cplusplus on
-extern "C" void MenuScreen_Destroy(void *self, int flag);
 struct Cls5046FC {
     void *vt;
     u8 pad0[0x5340 - 4];
@@ -3213,30 +3150,13 @@ extern "C" void *EditTraitMenu_Destroy(Cls5046FC *self, s32 arg1) {
 #pragma opt_common_subs reset
 #pragma dont_inline reset
 
-extern void HomeRunPlayerMenu_ReadPlayer(void);
-extern void HomeRunPlayerMenu_ShowCursor(void);
 extern void HomeRunPlayerMenu_SlideTeam(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -3251,14 +3171,7 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
 extern void fn_1_331350(void);
-extern void fn_1_331920(void);
-extern void fn_1_332670(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_34A28[12] = { 1671, 3037, 832, 839, 308, 671, 1673, 1983, 2988, 1545, 0, 0 };
 const f64 lbl_1_rodata_34A58[3] = { 4503601774854144.0, 43980473745408.0, 2473901704832.0 };
 void *lbl_1_data_14328C[55] = {

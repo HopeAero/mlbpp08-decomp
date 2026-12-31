@@ -4,6 +4,16 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "game/life/life_choice_list.h"
+#include "game/life/life_contact_panel.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_hobby.h"
+#include "game/life/life_player.h"
+#include "game/life/life_talk_call.h"
+#include "game/life/life_talk_stage.h"
+#include "game/life/life_team_role.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/draft_picks_panel.h"
 
 #pragma cplusplus on
 struct LifeMsg4599DC {
@@ -34,36 +44,20 @@ public:
 };
 #pragma cplusplus reset
 extern void fn_1_5E7784(void *);
-extern void *SeasonMessage_GetQueue(void);
 extern u8 *MessageQueue_GetDetails(void *);
-extern void *LifeContactBook_Get(void);
-extern s32 LifeContactBook_FindPerson(void *, s32);
-extern u16 LifeSeason_GetOakley(void);
 extern u16 *LifeText_FormatDollars(u32);
 extern void LifeContact_AddPerson(s32, s32, s32, s32);
-extern void LifeContact_AddTrust(void *, s32);
 extern void *fn_1_483C3C(void *, u16);
 extern void LifeContact_AddPlayer(u16, s32);
 extern void LifeItemEntry_Create(void *);
 extern void LifeItemEntry_Copy(void *, void *);
-extern s32 LifeItem_GetPrice(s32);
 extern __declspec(section ".data") u32 gLifeTalkCallContact;
-extern s32 LifeTalkCall_GetNumber(s32 *, s32);
 void LifeTalkFriendCall_SetNumber(void *, s32);
 void Life_AddEnergy(s32);
-s32 Life_IsPitcher(void);
-void TalkCall_SetDone(void *, u8);
 int LifeContact_GetKind(int *);
-u16 LifeContact_GetId(void *);
 BOOL LifeContact_HasTaught(void *);
-void LifeContact_SetTaught(void *, u8);
-u8 LifeContact_GetTrust(void *);
 u16 *LifeText_GetName(s32, s32);
-void *Season_GetCalendar(void);
-s32 Life_GetPlayerTeam(void);
 void Life_AddFatigue(s32);
-int Life_HasItem(int, int, int);
-s32 Life_IsPlayerInMajors(void);
 void Life_StartDating(s32);
 void Life_AddMoney(s32);
 u16 Life_GetSponsorGearCount(void);
@@ -71,25 +65,20 @@ u32 Life_GetMoney(void);
 void Life_AddSponsorGearCount(s32);
 void *PlayerTable_GetById(u16);
 u32 PackedPlayer_GetProYears(void);
-void Life_GetPlayerRecord(void);
 s32 LifeGrowth_LearnFromPlayer(void *, u8);
 s32 LifeGrowth_LearnPitchesFromPlayer(void *, u8);
 void Life_SetDebutPlanned(s32);
-void Life_FindDebutDay(void);
 s32 Life_GetDebutDay(void);
 u32 Season_GetMonthAt(void *, u16);
 u32 Season_GetDayOfMonthAt(void *, u16);
 void Schedule_FindRival(u16, s32, s32 *, s32 *);
 u8 Life_GetFatigue(void);
-void Life_SetPitcherRole(s32);
 void Life_SetWantedOrder(s32);
 s32 Life_GetGrowthType(void);
-u8 Life_GetPlayerAge(void);
 u8 LifeGrowth_GetPhase(u8, s32);
 s32 fn_1_4A3EB0(void);
 void fn_1_4A3E98(s32);
 s32 Life_GetSkillLevel(s32);
-s32 LifeHobby_PlayChess(s32);
 
 /* u16 strings every screen TU of this class carries at the head of its .rodata */
 const u16 lbl_1_rodata_2B208[] = {0x004F, 0xFFFF};
@@ -604,13 +593,6 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-extern void LifeTalkComputerCall_New(void);
-extern void LifeTalkContractCall_New(void);
-extern void LifeTalkGirlCall_New(void);
-extern void LifeTalkOtherCall_New(void);
-extern void fn_1_5E776C(void);
-extern void fn_1_5E7770(void);
-extern void TalkCall_IsDone(void);
 void *gLifeTalkActions[256] = {
     (void *)LifeTalkComputerCall_New, 0, 0, (void *)LifeTalkFriendCall_New, (void *)0x1, (void *)0x1, (void *)LifeTalkFriendCall_New,
     (void *)0x2, (void *)0x2, (void *)LifeTalkContractCall_New, (void *)0x3, (void *)0x3,

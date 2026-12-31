@@ -7,13 +7,14 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/life/life_career.h"
+#include "game/roster/pitch_chart.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void Pane_Draw(void *);
 extern void* lbl_1_data_13C8F8[68];
-s32 Life_GetSpouse(void);
 
 
 #pragma use_lmw_stmw on
@@ -163,7 +164,6 @@ void *LifePlacePicture_GetFile(s32 arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 void *lbl_1_data_13CA60[16] = {

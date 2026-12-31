@@ -2,14 +2,17 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "game/match/at_bat/pitch_controls.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/sound/commentary_task.h"
+#include "game/success/success_ability_learn.h"
 
 extern u8 *gAtBat;
 extern u8 *gGameState;
-extern void *ModeMatch_Get(void);
 extern void LeaderSnapshot_Close(void *);
-extern void LeaderSnapshot_GetOrCreate(void);
 extern u8 *gMatch;
-extern s32 CommentaryFacts_IsRegularSeasonGame(void *);
 
 #pragma cplusplus on
 
@@ -106,14 +109,11 @@ typedef struct Condition266FA8 {
 } Condition266FA8;
 #define PITCHER_266FA8 ((Pitcher266FA8 *)gAtBat)
 extern s32 Player_GetPitchSpeed(void *);
-extern u8 Player_GetControl(void *);
 extern u8 Player_GetPitchLevel(void *, u8);
-extern s8 Player_GetPitcherConsistencyTrait(void *);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 extern u8 Injury_GetLoweredPitcherAbilities(u32);
-extern s32 Math_ClampInt(s32, s32, s32);
 
 /* speed, control and pitch levels of the pitcher for this batter: his ratings, lowered by runs, pitches and fatigue */
 #pragma fp_contract off
@@ -236,7 +236,6 @@ s32 CommentaryFacts_Destroy(s32 arg0, int arg1) {
 
 #pragma inline_depth (smart)
 
-s32 CommentaryFacts_IsRegularSeasonGame(void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -293,7 +292,6 @@ s32 CommentaryFacts_IsRegularSeasonGame(void *);
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
 
-s32 CommentaryFacts_IsRegularSeasonGame(void *arg0);
 
 #pragma optimize_for_size on
 #pragma optimize_for_size reset

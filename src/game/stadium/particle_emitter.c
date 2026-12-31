@@ -3,6 +3,12 @@
 #include "game/screen.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "engine/gfx/mesh_piece.h"
+#include "engine/math/mtx.h"
+#include "game/life/life_career.h"
+#include "game/life/life_stat_readers.h"
+#include "game/season/player_generator.h"
+#include "game/stadium/particle_emitter.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -18,9 +24,6 @@ typedef struct Record52A088 {
     s32 kindA[2];    /* +0x18 */
     s32 index[2];    /* +0x20 */
 } Record52A088;
-extern s32 Season_GetYearIndex(void);
-extern void ParticleEmitter_UpdateParticles(void *);
-extern s32 ParticleEmitter_UpdateLife(void *);
 typedef struct { void **vt; u8 pad[0x30]; void *p34; u8 pad2[0x3C]; void *p74; } O527E8C;
 
 #pragma cplusplus on
@@ -244,8 +247,6 @@ extern "C" void PieceMesh_SetPieceCount(void *, s32);
 extern "C" void Node3D_SetPosition(void *, void *);
 extern "C" void ModelNode_SetShader(void *, void *);
 extern "C" VObj526550 *PieceMesh_GetPiece(void *, s32);
-extern "C" void MeshPiece_SetTexture(void *, s32);
-extern "C" void MeshPiece_AllocVertices(void *, s32, s32);
 extern "C" VObj526550 *RenderState_Create(void);
 extern "C" void RenderState_SetDepthWrite(void *, s32);
 extern "C" void RenderState_SetDepthCompare(void *, s32);
@@ -440,11 +441,8 @@ struct S52806C {
     u8 gfx[0x24];
     X52806C vtx[4];
 };
-extern "C" void MeshPiece_Reset(void *);
-extern "C" void MeshPiece_Build(void *);
 extern "C" void MeshPiece_AddVertex(void *, void *);
 extern "C" V52806C Mtx_MultVec4(M52806C *, V52806C *);
-extern "C" void Mtx_SetIdentity(M52806C *);
 extern "C" void Mtx_RotateZ(M52806C *, f32);
 extern "C" V52806C Vec_Add(V52806C *, V52806C *);
 extern "C" void Vec_AddSelf(void *, void *);
@@ -695,10 +693,6 @@ typedef struct { u8 pad0[0x18]; u8 x18; u8 pad19[0x21]; u8 x3A, x3B, x3C, x3D, x
 extern "C" {
 extern "C" s32 Match_IsSeasonMode(void);
 extern "C" s32 Match_IsLifeMode(void);
-extern "C" s32 Life_GetPlayerId(void);
-extern "C" s32 LifeStats_GetHitsUpTo(s32);
-extern "C" s32 LifeStats_GetHomeRunsUpTo(s32);
-extern "C" s32 LifeStats_GetRunsBattedInUpTo(s32);
 extern "C" s32 RecordWatch_CheckStrikeout(Entry52A2B0 *);
 extern "C" s32 RecordWatch_CheckRecord(Entry52A2B0 *, Record52A088 *);
 }
@@ -979,7 +973,6 @@ extern s32 gPlayerPostseasonStatsSize;
 extern s32 gPlayerSeasonStatsSize;
 extern u8 *gPlayerPostseasonStats;
 extern u8 *gPlayerSeasonStats;
-extern "C" s32 LifeStats_GetStrikeoutsUpTo(s32);
 extern "C" s32 RecordWatch_CheckStrikeout(Entry52A2B0 *entries) {
     u32 a;
     u32 b;

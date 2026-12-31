@@ -8,6 +8,9 @@
 #include "engine/2d/pane.h"
 #include "game/match/at_bat/bat.h"
 #include "game/match/hud/batting_practice_panel.h"
+#include "game/roster/player_card.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/number_text.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -52,9 +55,6 @@ class VCallObjA9020 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(int);
 };
-extern "C" int Match_IsSuccessMode();
-extern "C" s32 SuccessMatch_IsChallenge(void);
-extern "C" s32 SuccessMatch_IsTraining(void);
 extern "C" s32 SuccessMatch_IsBattingPractice(void);
 extern "C" s32 SuccessMatch_GetPracticeCount(void);
 extern "C" void BattingPracticePanel_Refresh(u8 *arg0);
@@ -118,7 +118,6 @@ void BattingPracticePanel_Build(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *NumberText_Create(void *, s32, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -264,8 +263,6 @@ void NumberText_SetAlign(void *, s32);
 u8 fn_1_92910(u8 *);
 void fn_1_92918(u8 *, int);
 int NumberText_CreateWithStyle(void *, void *, s32);
-void NumberText_SetColor(void *, s32);
-void NumberText_SetSpacing(void *, s32);
 }
 /* Creates the numbers, the timing bar and the words of the panel of batting practice. */
 extern "C" void BattingPracticePanel_Build(void *arg0) {
@@ -551,7 +548,6 @@ void BattingPracticePanel_RefreshDistance(u8 *arg0) {
     }
 }
 
-extern void UpdateTask_End_4B1C(void);
 void *lbl_1_data_99E8[8] = {
     0, 0, (void *)BattingPracticePanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_1_922D8,
     (void *)UpdateTask_End_4B1C, 0

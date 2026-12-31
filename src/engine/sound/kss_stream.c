@@ -1,12 +1,16 @@
 /* Functions from 0x8002BB5C to 0x80041738, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/disc_queue.h"
+#include "engine/sound/kss_stream.h"
+#include "engine/sound/sound_engine.h"
+#include "engine/sound/sound_load.h"
+#include "engine/sound/sound_sequence.h"
+#include "engine/sound/sound_voice.h"
 struct VoiceBankDesc;
 extern char gSoundDir[];
 extern char *strcpy(char *, const char *);
 extern void *memset(void *, int, u32);
 
-extern s32 KssStream_IsAnyActive(void);
-extern s32 KssStream_GetMostQueued(void);
 /* Voice bank pieces: start pointer and byte size. */
 typedef struct VoicePiece {
     u8 *ptr;
@@ -16,8 +20,6 @@ extern u8 gRemoteSpeakerAlarm[];
 
 /* code is where the channel reads its sequence; it moves while the sound plays. */
 typedef struct Obj80030470 { u8 pad0[8]; s32 id; u8 padC[0x18]; u8 *volatile code; } Obj80030470;
-s32 Sound_CalcLerp();
-s32 SoundChannel_HandleVoice(s32, s32);
 
 extern s32 gSoundPaused, gSoundTempoBoost, gSoundTempoStep;
 extern s32 lbl_8031ACB8, gSoundPhraseLevel, gSoundPhraseLevelStep;
@@ -158,7 +160,6 @@ static inline s32 CommentStream_Buffered(s32 index) {
 
 extern void *memcpy(void *, const void *, u32);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
-void SoundChannel_SetAdpcmLoop(s32, s32);
 
 /* Drops the queued phrases of the chosen rings (1 = first, 2 = second) if the owner of the stream agrees. */
 static inline void KssStream_Clear(u32 index, s32 flags) {
@@ -245,7 +246,6 @@ extern u8 lbl_80236930[];
 #pragma dont_inline reset
 
 extern u8 gSoundEnvelopes[];
-void SoundChannel_SetVolume(s32, s32);
 static inline s32 fn_8002C7CC_get(s32 i) {
     if (i < 0x37) {
         return gSoundEnvelopes[i << 5];
@@ -254,7 +254,6 @@ static inline s32 fn_8002C7CC_get(s32 i) {
 }
 
 #pragma dont_inline on
-s32 SoundChannel_HandleVoice(s32 index, s32 mode);
 
 #pragma dont_inline reset
 
@@ -267,7 +266,6 @@ s32 SoundChannel_HandleVoice(s32 index, s32 mode);
 #pragma dont_inline reset
 
 #pragma optimization_level 2
-void SoundChannel_Release(s32 arg0);
 
 #pragma optimization_level reset
 static inline u32 getVoiceAddr(s32 idx) {
@@ -291,26 +289,17 @@ static inline u32 getVoiceAddr(s32 idx) {
 }
 
 #pragma dont_inline on
-void SoundChannel_Start(s32 idx);
 
-void SoundEnvelope_SetAttackDecaySustain(s32 index, s32 a, s32 b, s32 c);
 
 s32 SoundEnvelope_SetHoldRelease(s32 index, s32 a, s32 b);
 
-void SoundChannel_SetStreamPiece(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
 
-void SoundChannel_SetType(s32 arg0, s32 arg1);
 
-void SoundChannel_SetAdpcmLoop(s32 arg0, s32 arg1);
 
-u32 SoundChannel_GetPosition(s32 arg0);
 
 M2C_UNK SoundChannel_SetPitch(s32 arg0, u32 arg1);
 
-void SoundChannel_SetItd(s32 arg0, s32 arg1, s32 arg2);
 
-extern s32 KssStream_IsAnyActive(void);
-extern s32 KssStream_GetMostQueued(void);
 
 #pragma dont_inline on
 
@@ -327,7 +316,6 @@ extern s32 KssStream_GetMostQueued(void);
 #pragma dont_inline reset
 
 /* Empty hook: SoundChannel_HandleVoice calls it with (channel, &priority) before clamping the AX voice priority. */
-void fn_8002EE34(s32 index, u32 *prio);
 
 /* defined here so fn_8002F15C reaches the three from one base */
 extern u8 gRemoteSpeakerAlarm[0x30] ;
@@ -345,12 +333,9 @@ extern u8 gRemoteSpeakerAlarm[0x30] ;
 #pragma use_lmw_stmw reset
 
 extern s32 lbl_8031ACA8;
-s32 Sound_IsSurroundMode(void);
 
 #pragma dont_inline on
-void SoundChannel_SetPan(s32 index, s32 value);
 
-void SoundChannel_SetSurroundPan(s32 index, s32 value);
 
 #pragma dont_inline reset
 #pragma peephole on
@@ -363,10 +348,8 @@ void SoundChannel_SetSurroundPan(s32 index, s32 value);
 
 #pragma inline_depth(smart)
 
-void Sound_SetChannelOwner(s32 arg0, s32 arg1);
 
 #pragma dont_inline on
-s32 Sound_CalcLerp(s32 arg0, s32 arg1, s32 arg2);
 
 #pragma dont_inline reset
 
@@ -451,7 +434,6 @@ static inline void VoicePath(char *buf, char *name, s32 alt) {
 }
 
 #pragma auto_inline off
-s32 SoundFile_GetDir(void);
 
 #pragma auto_inline reset
 
@@ -463,11 +445,9 @@ s32 SoundFile_GetDir(void);
 char* SoundFile_GetVoiceName(s32 arg0);
 
 #pragma auto_inline off
-s32 SoundFile_GetVoiceOffset(s32 arg0);
 
 #pragma auto_inline reset
 
-s32 SoundFile_GetVoiceFlags(s32 arg0);
 
 static inline s32 VoiceBankOffset(VoiceBankDesc *table, s32 i) {
     return table != NULL ? table[i].offset : 0;
@@ -501,10 +481,8 @@ char* SoundFile_GetStreamName(s32 arg0);
 
 #pragma auto_inline reset
 
-s32 SoundFile_GetVoiceEntry(s32 arg0);
 
 #pragma auto_inline off
-s32 SoundFile_GetStreamEntry(s32 arg0);
 
 #pragma auto_inline reset
 
@@ -640,7 +618,6 @@ static inline void PhraseSplitR(s32 id, s32 *local, s32 *cat) {
 extern s32 gSoundPaused;
 M2C_UNK fn_80026A20(s32, s32 *);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
-s32 *DiscQueue_Get(void);
 s32 DiscQueue_CreateRequest(s32 *);
 s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
 s32 DiscQueue_GetRequestState(s32 *, s32);
@@ -767,11 +744,7 @@ static inline s32 PhraseStream_BlockCount(PhraseStream *s) {
 #pragma pop
 
 M2C_UNK fn_80026A20(s32, s32 *);
-void SoundChannel_Start(s32);
 M2C_UNK SoundEnvelope_SetHoldRelease(s32, M2C_UNK, M2C_UNK);
-void SoundChannel_SetStreamPiece(s32, s32, u8 *, s32);
-void SoundChannel_SetType(s32, s32);
-void SoundChannel_SetAdpcmLoop(s32, s32);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 
 #pragma push
@@ -1061,8 +1034,6 @@ s32 KssStream_CalcTimeLeft(u32 arg0) {
     };
     extern void* gKssStreams[4];
     extern s32 Ring_GetDistance(volatile s32 *, volatile s32 *, s32);
-    extern s32 KssPhrase_GetBank(s32);
-    extern s32 SoundFile_GetVoiceFlags(s32);
     extern s32 KssStream_CalcPhraseTimeLeft(u32);
     extern s32 KssStream_GetPhraseDuration(s32);
     struct S* object;
@@ -1121,8 +1092,6 @@ s32 KssStream_GetPhraseDuration(s32 id) {
     typedef struct DurTable { s16 *ms; s32 count; } DurTable;
     extern DurTable lbl_8029CED8[];
     extern void* gKssStreams[4];
-    s32 KssPhrase_GetBank(s32);
-    s32 KssPhrase_GetLocalIndex(s32);
     s32 bank;
     s32 local;
     s32 i;
@@ -1314,7 +1283,6 @@ void KssStream_UpdateAll(void) {
    stores the sector into the bank's index table and hands the data on. Inlined into KssStream_StartPhrase. */
 
 static inline s32 KssStream_IndexReadBusy(KssStream *s) {
-    s32 *DiscQueue_Get(void);
     s32 DiscQueue_GetRequestState(s32 *, s32);
     void DiscQueue_CancelHandle(s32 *, void *);
     void KssStream_LoadIndexHeader(KssStream *, KssIndexEntry *);
@@ -1341,7 +1309,6 @@ static inline void KssStream_ForgetNext(KssStream *s) {
 }
 
 void KssStream_Update(KssStream *s) {
-    s32 *DiscQueue_Get(void);
     void DiscQueue_CancelHandle(s32 *, void *);
     s32 KssStream_UpdateVolume(KssStream *);
     void KssStream_PickNextCue(KssStream *);
@@ -1410,11 +1377,9 @@ void KssStream_Update(KssStream *s) {
     }
 }
 void KssStream_PickNextCue(KssStream *s) {
-    s32 *DiscQueue_Get(void);
     s32 DiscQueue_GetRequestState(s32 *, s32);
     void DiscQueue_CancelHandle(s32 *, void *);
     void KssStream_StartIndexRead(KssStream *, s32);
-    s32 KssPhrase_GetBank(s32);
     extern s32 gKssLastEndReason;
     KssCue *cue;
     s32 slot;
@@ -1485,7 +1450,6 @@ void KssStream_TryReadAhead(KssStream *s) {
     s32 fn_8002671C(s32, s32);
     s32 KssStream_StartPhraseRead(KssStream *, s32);
     void KssStream_StartIndexRead(KssStream *, s32);
-    s32 KssPhrase_GetBank(s32);
     KssIndexEntry *hint;
     s32 id;
 
@@ -1514,12 +1478,10 @@ void KssStream_TryReadAhead(KssStream *s) {
 #pragma auto_inline off
 u32 KssStream_StartPhrase(void *arg0) {
     extern void *gKssStreams[4];
-    s32 *DiscQueue_Get(void);
     void DiscQueue_CancelHandle(s32 *, void *);
     s32 fn_80026254(s32, s32 *);
     void fn_8002670C(s32, s32, s32 *);
     s32 KssStream_StartPhraseRead(KssStream *, s32);
-    s32 KssPhrase_GetBank(s32);
     KssStream *s = (KssStream *)arg0;
     KssStream *object;
     s32 result;
@@ -1586,7 +1548,6 @@ u32 KssStream_UpdateLoad(void *arg0) {
     extern void *gKssStreams[4];
     extern u16 lbl_8015462C[];
     extern char lbl_8031A1D8[5];
-    s32 *DiscQueue_Get(void);
     s32 DiscQueue_GetRequestState(s32 *, s32);
     void DiscQueue_CancelHandle(s32 *, void *);
     void fn_8002670C(s32, s32, s32 *);
@@ -1762,11 +1723,7 @@ u32 KssStream_StartVoice(void *arg0) {
 
 #pragma auto_inline reset
 u32 KssStream_UpdatePlay(KssStream *s) {
-    s32 *DiscQueue_Get(void);
     s32 DiscQueue_GetRequestState(s32 *, s32);
-    void SoundChannel_Release(s32);
-    void SoundChannel_SetAdpcmLoop(s32, s32);
-    u32 SoundChannel_GetPosition(s32);
     s32 KssStream_StartBlockRead(void *, s32, s32, s32, s32);
     s32 KssStream_UpdateVolume(KssStream *);
     u32 pos;
@@ -1814,11 +1771,9 @@ u32 KssStream_UpdatePlay(KssStream *s) {
     return 4;
 }
 void KssStream_EndPhrase(KssStream *s) {
-    s32 *DiscQueue_Get(void);
     void DiscQueue_CancelHandle(s32 *, void *);
     void fn_80026710(s32, s32);
     void fn_8002670C(s32, s32, s32 *);
-    void SoundChannel_Release(s32);
     extern s32 gKssLastEndReason;
     s32 ms;
 
@@ -1860,14 +1815,11 @@ void KssStream_EndPhrase(KssStream *s) {
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 s32 KssStream_StartPhraseRead(KssStream *s, s32 second) {
-    s32 *DiscQueue_Get(void);
     s32 DiscQueue_CreateRequest(s32 *);
     void DiscQueue_CancelHandle(s32 *, void *);
     s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
     s32 KssStream_StartBlockRead(void *, s32, s32, s32, s32);
     s32 KssStream_GetPhraseSector(s32);
-    s32 KssPhrase_GetBank(s32);
-    s32 KssPhrase_GetLocalIndex(s32);
     char path[0xC8];
     s32 base;
     s32 entry;
@@ -1915,9 +1867,7 @@ s32 KssStream_StartPhraseRead(KssStream *s, s32 second) {
 
 #pragma use_lmw_stmw on
 s32 KssStream_StartBlockRead(void *arg0, s32 id, s32 second, s32 size, s32 sectors) {
-    s32 *DiscQueue_Get(void);
     s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
-    s32 KssPhrase_GetBank(s32);
     KssStream *s = (KssStream *)arg0;
     char path[0xC0];
     s32 dest;
@@ -1959,7 +1909,6 @@ static inline s32 KssAbs(s32 value) {
 s32 KssStream_UpdateVolume(KssStream *s) {
     s32 fn_8002632C(s32);
     void SoundDirector_AdjustVoiceVolume(s32, s32, s32 *, s32 *);
-    s32 Sound_IsSurroundMode(void);
     s32 KssStream_StepFade(void *);
     extern s32 lbl_8031ACA8;
     s32 right = 0;
@@ -2072,8 +2021,6 @@ extern KssSecTable gKssSectorTables[];
 
 s32 KssStream_GetPhraseSector(s32 id) {
     extern void *gKssStreams[4];
-    s32 KssPhrase_GetBank(s32);
-    s32 KssPhrase_GetLocalIndex(s32);
     s32 bank;
     s32 local;
     s32 k;
@@ -2106,14 +2053,12 @@ s32 KssStream_GetPhraseSector(s32 id) {
 }
 
 static inline s32 KssIndex_SectorOf(s32 id) {
-    s32 KssPhrase_GetLocalIndex(s32);
     s32 local = KssPhrase_GetLocalIndex(id);
     if (local < 0) return 0;
     return (local * 8) / 0x800;
 }
 
 static inline s32 KssIndex_EntryOf(s32 id) {
-    s32 KssPhrase_GetLocalIndex(s32);
     s32 bytes;
     s32 local = KssPhrase_GetLocalIndex(id);
     if (local < 0) return 0;
@@ -2139,14 +2084,11 @@ static inline s32 KssStream_FindIndexSlot(KssStream *s, u32 key) {
 #pragma push
 #pragma use_lmw_stmw on
 void KssStream_StartIndexRead(KssStream *s, s32 id) {
-    s32 *DiscQueue_Get(void);
     s32 DiscQueue_CreateRequest(s32 *);
     void DiscQueue_CancelHandle(s32 *, void *);
     s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, char *, s32, s32, s32, s32);
     s32 DiscQueue_GetRequestState(s32 *, s32);
     void KssStream_LoadIndexHeader(KssStream *, KssIndexEntry *);
-    s32 KssPhrase_GetBank(s32);
-    s32 KssPhrase_GetLocalIndex(s32);
     char path[0xC8];
     s32 bank;
     s32 sector;
@@ -2210,7 +2152,6 @@ void KssStream_StartIndexRead(KssStream *s, s32 id) {
 #pragma pop
 #pragma pop
 void KssStream_LoadIndexHeader(KssStream *s, KssIndexEntry *entry) {
-    s32 KssPhrase_GetLocalIndex(s32);
     s32 page; s32 local; s32 i; u32 *limits;
 
     memset(s, 0, 0x800);

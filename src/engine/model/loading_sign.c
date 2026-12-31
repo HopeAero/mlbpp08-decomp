@@ -5,6 +5,10 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "draw_passes.h"
+#include "engine/gfx/random.h"
+#include "engine/model/loading_sign.h"
+#include "engine/scene/node3d.h"
+#include "engine/system/scene.h"
 
 #pragma cplusplus on
 struct VObj_80010A50 {
@@ -56,9 +60,7 @@ void *LoadingSign_Create(void *arg0, s32 arg1) {
 
 void *LoadingSign_Init(void *p, s32 arg1) {
     extern void Node_Init(void *, void *);
-    extern void Scene_Init(void *);
     extern void Camera_Create(void *);
-    extern void Node3D_Init(void *);
     extern void __construct_array(void *, void *, void *, s32, s32);
     extern void *lbl_80146400[];
     extern void *gLoadingSign;
@@ -91,9 +93,7 @@ void *LoadingSign_Init(void *p, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void Node3D_Destroy(void *, s32);
 extern "C" void Camera_Destroy(void *, s32);
-extern "C" void Scene_Destroy(void *, s32);
 extern "C" void Node_Destroy(void *, s32);
 extern void *lbl_80146400[];
 #pragma push
@@ -323,7 +323,6 @@ extern "C" void LoadingSign_BuildLetters(void *arg0) {
 struct V10208 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 extern "C" s32 Engine_GetFiles(void);
 extern "C" s32 FileLoader_IsLoaded(s32, s32);
-extern "C" s32 Random_GetSecondRange(s32, s32);
 extern "C" void Node3D_SetX(void *, f32);
 extern "C" void LoadingSign_Reset(u8 *);
 typedef struct { u8 rest0 : 1; u8 b : 1; u8 rest : 6; } F10208;
@@ -441,7 +440,6 @@ static inline void AddY_800104D4(Sprite_800104D4 *s, f32 d) { void Node3D_SetCha
 
 void LoadingSign_Animate(void *arg0) {
 extern struct LetterRect_8000FD3C lbl_80146350[];
-    s32 Random_GetSecondBelow(s32);
     f64 sin(f64);
     f64 fabs(f64);
     LoadingScreen_800104D4 *self = arg0;
@@ -540,7 +538,6 @@ extern "C" void LoadingSign_Hide(void *arg0) {
     ((VObj_80010A50 *)((u8 *)arg0 + 0x80))->vf10(0);
 }
 #pragma cplusplus reset
-void Node_Detach_80010AEC(void *arg0);
 void Node_Attach_80010A64(void *arg0, void *arg1) {
     void *var_r3;
 

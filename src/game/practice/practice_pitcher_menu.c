@@ -12,6 +12,26 @@
 #include "game/match/cpu_sub.h"
 #include "game/match/game_root.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "engine/2d/quad.h"
+#include "engine/system/sound.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/life/life_match_teams.h"
+#include "game/life/life_trait_panel.h"
+#include "game/menu/boot_scene.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/team_picker.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/roster/player_table.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/controller_prompt.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
 extern MSortState I296;
 #define MS_I (I296.i)
@@ -40,7 +60,6 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
 extern s32 Player_IsUsed(void *);
 extern void ListCursor_SetCount(void *, s32);
 extern s32 ListCursor_GetCount(void *);
-extern void *Player_Destroy(void *, s32);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
 #pragma cplusplus on
 extern "C" int Screen_SetState(void *, s32);
@@ -60,7 +79,6 @@ public:
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
-extern "C" void MenuScreen_Init(void *);
 extern "C" void fn_1_10C98(void *, s32);
 #pragma cplusplus reset
 extern void ListCursor_SetIndex(void *, s32);
@@ -70,7 +88,6 @@ static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
 extern s32 ListCursor_GetFirstRow(void *);
-extern s32 PlayerPlate_GetHeight(void);
 extern u8 *gMiniMatch;
 extern u8 gMem1Heap[];
 void *memset(void *, int, unsigned long);
@@ -101,8 +118,6 @@ static inline void ClearWork_29509C(void) {
     memset(gMiniMatch + 0xCA0, 0, 2);
 }
 #pragma pop
-extern void MenuScreen_Build(void *);
-extern void *Scene_GetManager(void);
 extern u8 *gGameState;
 extern s32 Engine_GetPad(void);
 #pragma cplusplus on
@@ -127,19 +142,14 @@ struct VDelObj {
 };
 #pragma cplusplus reset
 extern void *Engine_GetSound(void);
-extern void fn_1_E4D1C(void *);
-extern void MenuScreen_Destroy(void *, int);
 extern s32 ListCursor_GetIndex(void *);
 extern void PracticePitcherMenu_RefreshPitchIcons(void *, s32);
 extern s32 ListCursor_GetCount(void *);
 extern s32 ListCursor_GetVisibleRows(void *);
-extern void ScrollBar_SetPosition(void *, s32, s32);
 extern void PlayerCard_SetPlayer(void *, s32);
-extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern void Screen_AddHelpButton(void *, s32, s32);
 
-extern void MenuScreen_Create(void *);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -421,7 +431,6 @@ static inline void Move_292000(V3_292000 *pos, const V3_292000 *vel, f32 div)
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Scene_SetFiles(void *, void *, s32);
 
 void Screen_UpdateLeave(void);
 u8 *Match_GetPracticeSettings(void);
@@ -443,11 +452,9 @@ void *PracticePitcherMenu_New(void *arg0) {
 extern void PracticePitcherMenu_ShowPitchPanel(void *, s32);
 extern void PracticePitcherMenu_ShowConditionPanel(void *, s32);
 extern void PracticePitcherMenu_ShowTeamList(void *, s32);
-extern s32 SlideGroup_IsOver(void *);
 extern void CursorFrame_SetStill(void *, s32);
 extern void ScrollBar_Show(void *, s32);
 extern void TeamPicker_Show(void *, s32);
-extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 #pragma cplusplus on
 struct Layout298F54 {
     u8 pad0[0x2F80];
@@ -535,12 +542,9 @@ typedef struct Screen2980 {
     u8 shadeQuad[0x100];
     void *overlay[2];
 } Screen2980;
-extern void *Player_Create(void *);
 extern void *ListCursor_Create(void *);
 extern void *ListCursor_Destroy(void *, s32);
 extern void *SlideGroup_Create(void *);
-extern void *Quad_Create(void *);
-extern void Match_UseLoadedTeams(void);
 extern void ListCursor_SetOrientation(void *, s32);
 extern void fn_1_8216C(void *, s32);
 extern void ListCursor_SetColumns(void *, s32);
@@ -586,7 +590,6 @@ static u8 lbl_1_data_6E830[16][2] = { { 2, 2 }, { 0, 0 }, { 9, 9 }, { 6, 5 }, { 
 #pragma cplusplus on
 #pragma optimization_level 3
 extern "C" void __construct_array(void *, void *(*)(void *), void *(*)(void *, s32), s32, s32);
-extern "C" void MenuScreen_Create(void *);
 /* Sets up the batting practice pitcher and pitch-type screen with default machine pitches and cursors. */
 extern "C" void *PracticePitcherMenu_Create(void *arg0) {
     Screen2980 *self = (Screen2980 *)arg0;
@@ -688,8 +691,6 @@ extern "C" void *PracticePitcherMenu_Create(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void Quad_Destroy(void *, s32);
-extern "C" void SlideGroup_Destroy(void *, s32);
 /* gives back one object of the screen */
 #define FREE_298308(field) \
     obj = (VDelObj *)(field); \
@@ -868,7 +869,6 @@ struct V2989 {
     virtual void vfC0(s32, s32);
 };
 extern "C" void ControllerPrompt_Show(void *, s32, s32, s32, s32);
-extern "C" void Sound_Post(s32);
 extern "C" s32 MergedPad_IsGcPadConnected(void *);
 extern "C" s32 MergedPad_GetDeviceKind(void *);
 extern "C" V2989 *PadManager_GetGcPad(s32, s32);
@@ -1024,20 +1024,15 @@ extern "C" void PracticePitcherMenu_AddHelpItems(u8 *arg0, u32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void *TeamPicker_CreateIn(void *, void *, s32);
 extern "C" s32 Team_GetByListPlace(s32);
-extern "C" void TeamPicker_AddTeam(void *, s32, s32, s32);
 extern "C" void TeamPicker_Add(void *, s32, s32, s32, s32, s32, s32);
 extern "C" void TeamPicker_SetTeam(void *, s32);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void TeamPicker_SetPos(void *, void *);
-extern "C" s32 PlayerPlate_GetWidth(void);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" s32 TeamPicker_GetTeam(void *);
 extern "C" void PracticePitcherMenu_FillPitchers(struct Screen2980 *, s32, s32);
 extern "C" void ListCursor_SetOrientation(void *, s32);
 extern "C" void fn_1_8216C(void *, s32);
@@ -1051,7 +1046,6 @@ extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32
 extern "C" void *fn_1_10D1C(void *);
 extern "C" void ScrollBar_SetPosX(void *, f32);
 extern "C" void ScrollBar_SetPosY(void *, f32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_GetNode(void *);
@@ -1060,19 +1054,14 @@ extern "C" void PlayerCard_SetSide(void *, s32);
 extern "C" void PracticePitcherMenu_UpdatePlayerCard(u8 *);
 extern "C" void PlayerCard_SetInputLocked(void *, s32);
 extern "C" void *FormIcon_New(void *, void *);
-extern "C" void FormIcon_SetForm(void *, u8);
 extern "C" void *Button_Create(void *, void *);
 extern "C" void Button_SetPicture(void *, s32, u32);
 extern "C" u32 FileData_LoadPalette(int, u32);
-extern "C" void SlideGroup_Add(void *, void *);
-extern "C" void PlayerCard_SetVisible(void *arg0, s32 arg1);
 extern "C" void *Engine_GetRootNode(void);
 extern "C" void Quad_SetRect(void *, void *);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
-extern "C" void *ControllerPrompt_New(void *);
 extern "C" s32 Input_GetControllerType(s32);
 extern "C" s32 Match_GetTeam(s32);
-extern "C" s32 Team_IsArrange(s32);
 extern "C" s32 Arrange_GetTeam(s32);
 typedef Layout298F54 Layout298F54A __attribute__((aligned(16)));
 /* Builds the whole trade screen: boxes, team list, player grid, filters, cursors and the dimmed layer. */
@@ -1367,7 +1356,6 @@ extern "C" void PracticePitcherMenu_UpdateScrollBar(u8 *arg0) {
     }
 }
 
-extern "C" void PlayerCard_SetVisible(void *, s32);
 /* Updates the side player card to show the currently highlighted pitcher. */
 extern "C" void PracticePitcherMenu_UpdatePlayerCard(u8 *arg0) {
     s32 p;
@@ -1516,7 +1504,6 @@ extern "C" void PracticePitcherMenu_WaitTeamSlideIn(u8 *arg0) {
     }
 }
 #pragma cplusplus on
-extern "C" s32 TeamPicker_IsMoving(void *);
 extern "C" s32 Input_IsGroupLeftPressed(s32);
 extern "C" s32 Input_IsGroupRightPressed(s32);
 extern "C" s32 Input_IsTeamLeftPressed(s32);
@@ -1528,7 +1515,6 @@ extern "C" void TeamPicker_StartForward(void *);
 extern "C" s32 TeamPicker_GetPreviousGroupTeam(void *);
 extern "C" s32 TeamPicker_GetNextGroupTeam(void *);
 extern "C" s32 TeamPicker_GetPreviousTeam(void *);
-extern "C" s32 TeamPicker_GetNextTeam(void *);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsDataPressed(s32);
@@ -1536,7 +1522,6 @@ extern "C" void ListCursor_MoveUp(void *);
 extern "C" void ListCursor_MoveDown(void *);
 extern "C" void ListCursor_MoveLeft(void *);
 extern "C" void ListCursor_MoveRight(void *);
-extern "C" void *fn_1_E4E08(void *);
 #pragma push
 #pragma dont_inline off
 #pragma fp_contract off
@@ -1699,7 +1684,6 @@ extern "C" void PracticePitcherMenu_WaitConditionSlideIn(u8 *arg0) {
 #pragma cplusplus on
 struct V29B3DC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 extern "C" void *Engine_GetSound(void);
-extern "C" void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 extern "C" void CursorFrame_SetStill(void *, s32);
 /* Handles choosing the pitcher's condition face or backing out to the pitcher list. */
 extern "C" void PracticePitcherMenu_UpdateConditionPick(u8 *p) {
@@ -1871,7 +1855,6 @@ extern "C" void Player_SetControl(void *, s32);
 extern "C" void Player_SetStamina(void *, s32);
 extern "C" void Player_SetPitchSlot(u8 *, u32, Mark29C0C8);
 extern "C" u8 *Match_GetSide(s32);
-extern "C" u8 Player_GetRecordTeam(void *);
 extern "C" Batter29C0C8 *Lineup_GetPlayerInRow(s32, s16);
 extern "C" void Player_SetRecordTeam(void *, u8);
 extern "C" u8 Match_GetUniformKind(s32);
@@ -1889,17 +1872,13 @@ struct Cell29BB70 {
     virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C();
     virtual void vf40(); virtual void vf44(void *); virtual void vf48(); virtual void vf4C(s32, s32, s32);
 };
-extern "C" s32 Roster_CountTeamPlayers(u8);
-extern "C" u16 Roster_GetTeamPlayerIdAt(u8, s16);
 extern "C" void *PlayerTable_GetById(u16);
 extern "C" void *Roster_GetTeamSlot(u8, s16);
 extern "C" u8 PackedPlayer_GetMainPosition(void *);
 extern "C" void Player_Unpack(void *, void *);
 extern "C" void Player_ReadRosterEntry(void *, void *);
 extern "C" void Player_SetSavedNameLetter(void *, s32, u16);
-extern "C" void Player_CreateCopy(void *, void *);
 extern "C" void *Player_Copy(void *, void *);
-extern "C" void ScrollBar_SetCount(void *, s32);
 #define CELL_29BB70(i) ((Cell29BB70 *)self->grid[i])
 /* Fills the grid with the players of a list: a team (1 to 30), a page of the free ones or a page of the ones made in the game. */
 extern "C" void PracticePitcherMenu_FillPitchers(Screen2980 *self, s32 team, s32 line) {
@@ -2095,29 +2074,12 @@ void Player_SetPitchSlot(u8 *arg0, u32 arg1, Mark29C0C8 mark) {
     Pitch_CopySlot((u8 *)(arg1 + (u32)arg0) + 0xA8, &mark);
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -2132,11 +2094,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_6E874[55] = {
     0, 0, (void *)PracticePitcherMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)fn_1_E4D1C, (void *)PracticePitcherMenu_Init, (void *)Screen_AreFilesReady,

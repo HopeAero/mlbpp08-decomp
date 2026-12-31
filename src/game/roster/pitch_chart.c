@@ -4,6 +4,7 @@
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
+#include "game/roster/player_card.h"
 
 extern void *lbl_1_data_460[];
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -877,7 +878,6 @@ extern "C" u32 PackedPlayer_GetContact(u8 *arg0) {
 }
 
 extern "C" void *Screen_AttachNodeAt(void *arg0, void *arg1, s32 arg2);
-extern "C" void UpdateTask_End_4B1C(void);
 extern "C" void Pane_TryCast(void);
 extern "C" void Pane_GetLocalRect(void);
 extern "C" void Pane_Update(void);

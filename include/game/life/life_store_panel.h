@@ -1,0 +1,27 @@
+/* Functions of src/game/life/life_store_panel.c and src/game/life/life_store_panel_2.c and src/game/life/life_store_panel_3.c that other files use. */
+#ifndef GAME_LIFE_LIFE_STORE_PANEL_H
+#define GAME_LIFE_LIFE_STORE_PANEL_H
+
+#include "common.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void *LifeStorePanel_New(void *, void *, void *);
+void LabelHolder_Init(s32 *, s32);
+void *LabelHolder_Access(void *);
+void LifeItemIconHolder_Init(s32 *, s32);
+void *LifeItemIconHolder_Access(void *);
+void *LifeEmptyPanel_New(void *, void *, void *);
+void *LifeMoodPanel_New(void *, void *, void *);
+u8 LifeSeason_GetTeamMood(void *);
+void *LifeNewTeammatesPanel_New(void *, void *, void *);
+void *TradeMove_Copy(u8 *, u8 *);
+void LifeTalk_CloseAfterMatch(s32);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

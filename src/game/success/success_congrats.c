@@ -6,6 +6,20 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "engine/file/file_data.h"
+#include "engine/system/sound.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/pitch_list.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/success/success_item.h"
+#include "game/success/success_settings.h"
+#include "game/success/success_window.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 extern void *SuccessPage_CreateButton(void *, void *, void *, u32, s32);
 extern u8 lbl_1_bss_BA58[];
 #pragma cplusplus on
@@ -28,14 +42,12 @@ extern s32 Layout_CopyPoint(f32 *, s16 *);
 extern void Pane_SetPos(void *, f32 *);
 
 extern u8 *gMatch;
-extern void Screen_SetState(void *, int);
 
 extern s32 lbl_1_data_47248[];
 extern void *lbl_1_data_47298[];
 extern u8 lbl_1_bss_E850[4];
 extern void *gSuccessCongrats[];
 extern void SuccessPage_Create(void *, void *, void *);
-extern s32 SuccessItem_IsOwned(void *, int);
 extern void *SuccessCongrats_Create(void *, void *, u8);
 extern void SuccessCongrats_SetStep(void *, void *);
 extern u8 lbl_1_bss_BA58[];
@@ -43,7 +55,6 @@ extern u8 SuccessEvent_IsFlagSet(s32);
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
 typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
 
-void fn_1_14348(void *);
 void Screen_AttachNode(void *, s32);
 extern s32 Input_IsAcceptPressed(s32);
 
@@ -81,7 +92,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma cplusplus reset
 
-extern void *FileData_GetAddress(s32, s32);
 static inline void Clr1B4740(void **pp) {
     *pp = 0;
 }
@@ -233,7 +243,6 @@ extern "C" void fn_1_1B812C(fn_1_1B8064_pmf *out, fn_1_1B8064_entry *entry, u16 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-u16 Label_GetWidth(void *arg0);
 #pragma cplusplus on
 struct fn_1_1B8454_font {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -241,7 +250,6 @@ struct fn_1_1B8454_font {
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(); virtual void vf40(u16 *text);
 };
-extern "C" s32 Text_GetLetterSpacing(void *arg0);
 static inline s32 fn_1_1B8454_width(void *text) {
     return ((s32 (*)(void *))Label_GetWidth)(text) + Text_GetLetterSpacing(text) - Text_GetLetterSpacing(text);
 }
@@ -376,16 +384,11 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma cplusplus reset
 
-extern void Sound_Post(s32);
-extern void SuccessPage_Destroy(void*, int);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" u8 Player_GetSkinColor(void *arg0);
 extern "C" void Fade_StartTo(f32);
-extern "C" void Fade_StartCover(void);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -395,9 +398,6 @@ extern "C" void Fade_StartCover(void);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" u8 Player_GetSkinColor(void *arg0);
-extern "C" s32 SuccessPage_GetLayer(void *arg0);
-extern "C" void Fade_StartUncover(void);
 extern "C" void Fade_StartTo(f32);
 #pragma dont_inline on
 
@@ -486,8 +486,6 @@ typedef struct { f32 scale; u16 base; s16 x; s16 y; } CursorKind17188;
 
 #pragma opt_propagation reset
 
-extern void Sound_Post(s32);
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -506,7 +504,6 @@ extern void Sound_Post(s32);
 #pragma dont_inline reset
 
 extern void Fade_StartTo(f32);
-extern void Fade_StartUncover(void);
 #pragma cplusplus on
 struct Bits1C19D0 { u8 a : 1, b : 4, c : 1, d : 2; };
 struct G1C19D0 {
@@ -541,16 +538,10 @@ namespace q1C19D0 { extern "C" struct G1C19D0 lbl_1_bss_BA58; }
 #pragma cplusplus reset
 
 extern u8 lbl_1_bss_BA58[232];
-extern void Sound_Post(s32);
 
 #pragma function_align 4
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" void Sound_Post(s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline reset
 
@@ -612,7 +603,6 @@ extern u8 lbl_1_bss_BA58[];
 
 #pragma cplusplus on
 
-extern u8 Player_GetSkinColor(void *arg0);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
@@ -729,7 +719,6 @@ struct Data46C98 {
     s32 unk4D0;
 };
 /* The same tables as this menu's code uses them (.data+0x47094). */
-void SuccessSettings_DrawValues(u8 *);
 #pragma cplusplus on
 class Part1C7904 {
 public:
@@ -773,7 +762,6 @@ namespace q1C7894 { extern "C" struct G1C7894 lbl_1_bss_BA58; }
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void SuccessSettings_DrawValues(u8 *);
 
 #pragma cplusplus on
 
@@ -887,38 +875,18 @@ void* SuccessCongrats_Destroy(void* arg0, int arg1) {
 #pragma dont_inline on
 void SuccessCongrats_Show(u8 *, int);
 typedef struct { f32 r, g, b, a; } __attribute__((aligned(16))) C1CB218;
-extern s32 Fade_SetColorVector(void *arg0);
 extern s32 Fade_SetOpacity(void);
 extern s32 Fade_SetSeconds(void);
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) O1CB218;
 #define FADE(col, a, b, c, d) Math_CopyFourFloats(&o, Math_SetFourFloats(&col, a, a, a, a)); ((void (*)(void *))Fade_SetColorVector)(&o); ((void (*)(f32))Fade_SetOpacity)(b); ((void (*)(f32))Fade_SetSeconds)(c); Fade_StartTo(d);
-extern void Math_SetFourOnes(void *arg0);
 extern void ControlMenu_Build(void);
 extern void ControlMenu_Confirm(void);
 extern void ControlMenu_Update(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_Init(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -931,27 +899,10 @@ extern void* SuccessControlMenu_Destroy(void* arg0, int arg1);
 extern void SuccessControlMenu_LoadFiles(void *arg0);
 extern void SuccessPage_Release(void);
 extern void SuccessPage_Update(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
 extern void fn_1_1CB89C(void);
-extern void fn_1_1F1530(void);
-extern void fn_1_1F1700(void);
-extern void fn_1_230DD0(void);
 extern void fn_1_2B22C8(void);
 extern void fn_1_2B22CC(void);
 extern void fn_1_2B22D0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_E4D1C(void);
 s32 lbl_1_data_47248[4] = { 4173, 4177, 0, 0 };
 void * lbl_1_data_47258[6] = {
     (void *)0x40009194, (void *)0x400091f8, (void *)0x4000925c, (void *)0x400092c0, (void *)0x40009324,
@@ -1062,7 +1013,6 @@ extern "C" void SuccessCongrats_Show(u8 *arg0, int arg1) {
 
 /* Stops the music of the congratulations. */
 void SuccessCongrats_Release(void) {
-    extern void Sound_Post(s32);
     Sound_Post(0x407);
     gSuccessCongrats[0] = 0;
 }
@@ -1274,7 +1224,6 @@ u8 SuccessMatch_GetOwnScore(void) {
 
 extern u8 lbl_1_bss_BA58[];
 s32 SuccessMatch_IsAtHome(void);
-u16 Player_GetId(void *arg0);
 /* Gives the number shown in the batting and pitching practices. */
 s16 SuccessMatch_GetPracticeCount(void) {
     return *(s16 *)(lbl_1_bss_BA58 + 0x144);
@@ -1303,7 +1252,6 @@ u8 *SuccessMates_FindPlayer(u32 arg0) {
 /* Tells whether the player has the Rookie's Charm. */
 void SuccessItem_HasRookieCharm(void) {
     extern u8 lbl_1_bss_E850[4];
-    extern s32 SuccessItem_IsOwned(void *, int);
     SuccessItem_IsOwned(lbl_1_bss_E850, 0x50);
 }
 

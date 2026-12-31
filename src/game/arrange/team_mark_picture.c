@@ -5,6 +5,9 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/surf.h"
+#include "game/arrange/team_mark.h"
+#include "game/roster/pitch_chart.h"
 
 typedef struct {
     u8 pad[0xDC];
@@ -18,8 +21,6 @@ typedef struct {
 extern void *lbl_1_data_4510[68];
 extern void *FileData_LoadTexture(s32, s32);
 extern s32 FileData_LoadPalette(s32, s32);
-extern void Surf_SetTextures(u32 *, u32, u32);
-extern void Surf_SetPalettes(u32 *, u32, u32);
 
 #pragma cplusplus on
 class VObjDel4A8B4 { public: virtual void v08(s32); };
@@ -370,8 +371,6 @@ extern "C" void *TeamMark_CreateOtherIn(void *arg0, s32 arg1) {
 }
 
 
-extern "C" void Screen_AttachNodeAt(void);
-extern "C" void TeamMark_Build(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

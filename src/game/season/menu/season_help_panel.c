@@ -7,6 +7,11 @@
 #include "engine/memory.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "engine/file/file_data.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/season_mode_tools.h"
+#include "game/season/ui/bonus_mark_effect.h"
+#include "game/ui/stretch_frame.h"
 typedef struct Tbl13BF88 { s32 unk0; s32 *unk4; s32 *unk8; s32 unkC; } Tbl13BF88;
 typedef struct S69051C { char pad[0x108]; void *u108; f32 u10C; f32 u110; } S69051C;
 void *SeasonHelpTopicList_Free(void *, int);
@@ -216,7 +221,6 @@ extern "C" {
 
 #pragma cplusplus reset
 
-void *FileData_GetAddress(s32, s32);
 
 extern Tbl13BF88 *lbl_1_data_15ED20[];
 
@@ -320,19 +324,16 @@ extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void TabPanel_SetTabPictures(void *, s32, s32 *, s32);
 extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, void *);
 extern "C" void PageArrows_MoveIconsToLayout(void *, s32, void *);
-extern "C" void *PaletteWindow_New(void *);
 extern "C" s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 extern "C" void *ScrollList_New(void *, void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void *ScrollListBase_GetLayerNode(void *, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" s32 Pane_GetPos(void *);
 extern "C" void ScrollList_Init(void *, void *, void *, s32, s32, s32, s32);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
-extern "C" void *BonusMarkEffect_New(void);
 extern "C" s32 lbl_1_data_15EDE8;
 struct V68ECEC { f32 v[4]; } __attribute__((aligned(16)));
 struct O68ECEC { virtual void v08(); virtual void v0C(); virtual void v10(int); };
@@ -381,9 +382,6 @@ s32 SeasonHelpRowList_GetSize(void *);
 int SeasonHelpTopicList_IsEmpty(int *);
 void SeasonHelpRowList_Append(void *, void *);
 int SeasonHelpTopicList_Add(void *, int);
-void *SeasonHelpRow_New(void *);
-void SeasonHelpRow_SetBackground(void *, int, int);
-s32 SeasonHelpRow_GetPicture(void *);
 extern void CursorFrame_FitPicture(void *, s32, int);
 void SeasonHelpPanel_AddTopic(u8 *arg0, int arg1, s32 arg2, s32 arg3, int arg4) {
     void *obj;
@@ -429,10 +427,8 @@ void SeasonHelpRowList_Append(void *arg0, void *arg1) {
 #pragma dont_inline reset
 #pragma cplusplus on
 extern "C" void SeasonHelpRow_ResetMark(S69051C *arg0);
-extern "C" void SeasonHelpRow_SetTitle(u8 *arg0);
 extern "C" void *SeasonHelpTopicList_At(void *arg0, void *arg1);
 extern "C" void SeasonHelpRowIter_Copy(void *arg0, void *arg1);
-extern "C" void SeasonHelpRow_ShowMark(u8 *arg0, int arg1);
 extern "C" void *SeasonHelpRowIter_Get(void *arg0);
 extern "C" void SeasonHelpRowIter_Next(s32 *arg0);
 extern "C" int SeasonHelpRowIter_NotEqual(void);
@@ -623,7 +619,6 @@ struct VObj68F5A8 {
 };
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsPreviousTabPressed(s32);
-extern "C" void SeasonHelpRow_AnimateMark(u8 *);
 extern "C" void SeasonHelpPanel_RefreshTab(void *);
 extern "C" void SeasonHelpPanel_Update(u8 *arg0) {
     s32 it[2];

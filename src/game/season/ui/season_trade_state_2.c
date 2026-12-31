@@ -5,13 +5,16 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/scroll_window.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 #pragma cplusplus on
 struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
-extern void *Node_AddChild(void *);
 extern void *WindowHolder_Access(void *);
 extern void NodeHolder_Set(void *, void *);
 extern void *NodeHolder_Access(void *);
@@ -19,7 +22,6 @@ extern void *NodeHolder_Get(void *);
 extern void Vec_Scale(void *, void *, f32);
 extern void *SeasonLayout_CreateNumberAtMarker(void *, s32, void *, s32);
 extern void NumberTextHolder_Set(void *, void *);
-extern void *Window_New(void *);
 extern void WindowHolder_Set(void *, void *);
 extern void Window_SetImmediateDraw(void *, s32);
 extern void *lbl_1_data_1627BC[];
@@ -27,7 +29,6 @@ extern void *lbl_1_data_1627CC[];
 extern const f32 lbl_1_rodata_44730[];
 extern void NumberTextHolder_Destroy(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
-extern void Memory_DestroyHolder(void *, s32);
 typedef struct { s32 unk_0x0; s32 unk_0x4; } Entry3B550;
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 
@@ -102,7 +103,6 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus on
 
 extern "C" void Window_AddText(void *, s32, void *, s32, void *);
-extern "C" void Window_FlushBatch(void *);
 
 #pragma use_lmw_stmw on
 
@@ -175,10 +175,8 @@ extern const Entry3B550 gSeasonShopItemPictures[];
 #pragma cplusplus on
 extern "C" void *NumberTextHolder_Access(void *arg0);
 extern "C" void NumberText_SetValue(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern "C" void Window_ClearDrawLists(void *arg0);
 extern "C" void Window_AddPicture(void *arg0, s32 arg1, void *arg2, s32 arg3, void *arg4);
 extern "C" void Window_AddText(void *arg0, s32 arg1, void *arg2, s32 arg3, void *arg4);
-extern "C" void Window_FlushBatch(void *arg0);
 #pragma use_lmw_stmw on
 extern "C" void SeasonShopRow_ShowItem(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     NumberText_SetValue(NumberTextHolder_Access(arg0 + 0xE4), arg2, 1, 0);
@@ -209,7 +207,6 @@ s32 SeasonShopItem_GetPicture(s32 arg0) {
 
 extern void SeasonShopRow_ShowItem(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

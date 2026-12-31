@@ -7,6 +7,13 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/arrange/arrange_roster.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/day_simulator.h"
+#include "game/season/ui/season_team_logo.h"
+#include "game/season/ui/team_player_info_list.h"
+#include "game/ui/stretch_frame.h"
+#include "game/ui/team_logo.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -42,7 +49,6 @@ struct Unk5C2F8C {
 #pragma cplusplus reset
 extern void Pane_SetPos();
 void *SeasonTeamPicker_GetLogoPane(void *);
-extern void *SeasonTeamLogo_New(void *, int);
 extern void TeamPicker_GetLogoPos(void *, int);
 extern void TeamPicker_GetEndPlace(void *, void *);
 extern int TeamPicker_IsSamePlace(void *, void *);
@@ -260,7 +266,6 @@ void TeamWordmark_ShowMatchTeam(void *arg0, s32 arg1) {
 }
 
 extern s32 Season_IsArrangePlace(void *);
-extern s32 Season_GetArrangeRecord(void *);
 extern s32 fn_1_9CFF0(void);
 extern s32 TeamWordmark_GetFile(s32);
 extern s32 TeamWordmark_GetLeagueFile(void *);
@@ -286,11 +291,9 @@ s32 TeamWordmark_GetSeasonFile(void *arg0, s32 arg1) {
 }
 
 extern s32 fn_1_CCBD8(s32);
-extern void *ArrangeTeam_CreatePlayers(void *);
 extern void Arrange_CopyRecord(u8 *, s32);
 extern void TeamWordmark_ShowArrangeTeam(void *, u8 *, s32, s32);
 extern void fn_1_23FABC(void *, s32, s32, s32);
-extern void *fn_1_2CF18(void *, s32);
 extern void TeamWordmark_ShowLeagueTeam(void *, s32);
 #pragma use_lmw_stmw on
 void TeamWordmark_ShowSeasonTeam(void *arg0, s32 arg1, s32 arg2) {
@@ -394,9 +397,7 @@ extern "C" {
 void *Window_New(void);
 void WindowHolder_Set(void *, void *);
 void ScrollList_Build(void *, void *);
-void *PlayerNameCard_New(void *);
 void PlayerRowHolder_Set(int *, void *);
-void *CursorFrame_New(void *, s32);
 void CursorFrameHolder_Set(void *, void *);
 int CursorFrameHolder_Access(void *);
 }
@@ -828,7 +829,6 @@ void *SeasonTeamPicker_GetLogoPane(void *arg0) {
 
 extern void TeamPicker_DrawLogos(void *);
 extern void TeamPicker_MovePlace(void *, void *, s32);
-extern void SeasonTeamLogo_SetTeam(void *, s32, s32);
 void SeasonTeamPicker_DrawLogos(Unk5BB3D0 *arg0) {
     s32 prev[2];
     s32 next[2];
@@ -942,7 +942,6 @@ s32 SeasonTeamPicker_GetPreviousGroupTeam(u8 *arg0) {
 
 extern s32 Team_IsInLeague(s32, s32);
 extern s32 Team_IsInDivision(s32, s32, s32);
-extern void Screen_AttachNodeAt(void);
 extern void ScrollListBase_ClearCustomSteps(void);
 extern void ScrollListBase_Init(void);
 extern void ScrollListBase_InitClip(void);

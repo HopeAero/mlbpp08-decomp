@@ -9,6 +9,24 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "game/match/cpu_sub.h"
+#include "game/arrange/arrange_roster.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/league/league_flow.h"
+#include "game/menu/keyboard.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/menu/season_arrange_save_menu.h"
+#include "game/season/performance_score.h"
+#include "game/season/season_match_bonus.h"
+#include "game/season/team_score_list.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/system/file_set.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/team_logo.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 extern s32 Season_GetUserTeam(void);
 #pragma cplusplus on
@@ -22,8 +40,6 @@ int ArrangeExportMapIter_Get(int *);
 int *ArrangeExportMapIter_Next(int *);
 s32 ArrangeExportMap_GetCount(void *);
 int ArrangeExportMapIter_NotEqual(void *, void *);
-extern s32 Player_GetBirthYear(void *);
-extern void Player_SetBirthYear(void *, s32);
 extern void Player_Copy(void *, void *);
 extern void Player_SetSavedName(void *, void *);
 extern const u16 lbl_1_rodata_44A78[];
@@ -34,10 +50,8 @@ extern void __destroy_arr(void *, void *, s32, s32);
 extern void *ArrangeExportMap_Destroy(void *, int);
 extern void *ArrangeExportEntry_Destroy(void *, int);
 extern void *lbl_1_data_162C38[];
-extern void fn_1_2CF18(void *, int);
 extern void SeasonTeamCellHolder_Destroy(void *, s32);
 extern void NumberTextHolder_Destroy(void *, s32);
-void NumberTextHolder_InitNull(void);
 void SeasonTeamCellHolder_Init(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma cplusplus on
@@ -74,16 +88,12 @@ s32 ArrangeExportTree_Destroy(s32 arg0, int arg1);
 extern void *lbl_1_data_162C60[];
 void *ExportKeptTree_Insert(D8008_Tree *, void *, void *);
 void *ArrangeExportTree_Insert(D8008_Tree *, void *, void *);
-void ArrangeSave_Stop(void);
 s32 Season_GetUserTeam(void);
 void ExportKeptTree_DeleteNodes(D8008_Tree *, D8008_Node *);
 extern u32 *IntList_GetAt(void *, int);
 void IntList_SwapEntries(void *arg0, int a, int b);
 void ArrangeExportTask_StartSave(u8 *arg0, u8 *arg1);
-int fn_1_64071C(u8 *arg0);
-void ArrangeSave_Start(void *arg0);
 void Arrange_StoreTeam(int arg0, void *arg1);
-void *ArrangeSave_Get(void);
 void PlaceRecord_CopyArrange(s32, void *);
 void *fn_1_2B9FAC(s32);
 void SpringCamp_SetSite(s32, s32);
@@ -116,8 +126,6 @@ extern int memset();
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-void NumberText_SetColor(void *, s32);
 
 #pragma cplusplus on
 
@@ -158,18 +166,8 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 
-class Wgt6C4E80 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-
 extern "C" void *Picture_AddFromFile(void *, s32, void *, s32);
-extern "C" Wgt6C4E80 *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" Wgt6C4E80 *Picture_AddEmpty(void *);
-extern "C" Wgt6C4E80 *SeasonTeamCell_New(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 
@@ -342,14 +340,12 @@ extern "C" void SeasonTeamCellHolder_Set(void *, void *);
 #pragma dont_inline reset
 
 void PictureHolder_Init(void *, s32);
-void PictureHolder_InitNull(void);
 void PictureHolder_Destroy(void *, s32);
 void TeamNameHolder_Init(void *, s32);
 extern void *lbl_1_data_162BF8[];
 void *SeasonTeamDetails_Create(void *arg0);
 void *ArrangeExportTask_Create(void *);
 void *ArrangeExportEntry_Create(void *);
-extern void ArrangeTeam_CreatePlayers(void *);
 extern void *ArrangeExportMap_Create(void *);
 extern int ArrangeExportTask_Init(int *);
 #pragma cplusplus on
@@ -406,7 +402,6 @@ s32 markPos6CC8D8[3] = { 0x400108A0, 0x400108A4, 0x400108A8 };
 s32 numberPos6CC8D8[9] = { 0x400108C0, 0x400108B8, 0x400108BC, 0x400108BC, 0x400108BC, 0x400108C4, 0x400108C8, 0x400108CC, 0x400108D0 };
 void PictureHolder_Set(void *, void *);
 void *PictureHolder_Access(void *);
-void *TeamName_Create(void *, s32, s32);
 void TeamNameHolder_Set(void *, void *);
 void *TeamNameHolder_Access(void *);
 s32 Rect_GetHeight(void *);
@@ -462,7 +457,6 @@ typedef struct { u8 pad[0x20]; s32 x20; } P6CCB80;
 void SeasonTeamCell_ShowTeamWithNumber(void *, s32, s32, s32, s32);
 void TeamName_Show(void *, s32, s32, s32);
 void CardTeamMenu_ReadTeamData(s32, void *);
-void *SeasonSetup_Get(void);
 P6CCB80 *SeasonSetup_FindTeamEntryByCode(void *, s32);
 void NumberText_SetFloat(void *, s32, s32, s32, f32);
 int SeasonTeamDetails_GetRankMark(void *, int);
@@ -570,13 +564,11 @@ void *ArrangeExportTask_Create(void *arg0) {
     return arg0;
 }
 
-extern void *Player_Create(void *);
 void *ArrangeExportEntry_Create(void *arg0) {
     Player_Create((u8 *)arg0 + 0xC);
     return arg0;
 }
 
-extern void Player_Destroy(void *, int);
 void *ArrangeExportEntry_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         Player_Destroy((char *)arg0 + 0xC, -1);
@@ -641,7 +633,6 @@ void ArrangeExportTask_Reset(u8 *arg0) {
     memset(arg0 + 0x2498, 0, 0x2580);
     *(s32 *)(arg0 + 0x3c) = Season_GetUserTeam();
 }
-extern void Player_SetLevel(void *, s32);
 extern void ArrangeExportMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
 #pragma use_lmw_stmw on
 #pragma dont_inline off
@@ -649,7 +640,6 @@ extern void ArrangeExportMap_Insert(void *arg0, void *arg1, void *arg2, void *ar
 #pragma inline_depth(8)
 #pragma opt_propagation off
 extern void *Roster_GetSlot(s32, u32);
-extern u32 Roster_GetSlotPlayerId(void *);
 extern void Player_UnpackWithRosterEntry(void *, void *, s32);
 extern void Player_SetId(void *, u16);
 extern u32 Player_GetSourceId(u32);
@@ -726,7 +716,6 @@ int ArrangeExport_BuildTeam(void *arg0, void *arg1) {
 }
 
 extern u16 Player_GetSavedNameLetter(void *, s32);
-extern u8 fn_1_16EA4(void *);
 void ArrangeExportTask_LimitMinors(u8 *arg0) {
     u8 *p;
     u8 *base = arg0 + 0xBC;
@@ -955,7 +944,6 @@ int *ArrangeExportMapIter_Next(int *arg0) {
 extern s32 Rotation_GetCount(void *);
 extern u16 Rotation_GetPitcher(void *, s32);
 extern u8 Roster_GetSlotLevel(void *);
-extern void Roster_SetSlotLevel(void *, int);
 void ArrangeExportMap_Find(int *, void *, void *);
 extern u16 *Lineup_GetSavedWithoutDh(void *);
 extern u16 *Lineup_GetSavedWithDh(void *);
@@ -1324,7 +1312,6 @@ void ExportKeptTree_Clear(void *arg0) {
 
 #pragma use_lmw_stmw reset
 
-int FileTree_IsLess(void *, void *, void *);
 D8008_Node *ExportKeptTree_Find(D8008_Tree *tree, void *key) {
     D8008_Node *node = tree->root;
     while (node != 0) {
@@ -1456,7 +1443,6 @@ s32 ArrangeExportTree_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-int NumberTree_IsLess(void *, void *, void *);
 void ArrangeExportTree_Recolor(D8008_Tree *tree, D8008_Node *node);
 void ArrangeExportTree_Rebalance(D8008_Tree *tree, D8008_Node *node);
 D8008_Node *ArrangeExportTree_InitNode(D8008_Node *arg0, u16 *arg1, s32 *arg2, s32 arg3, D8008_Node *arg4, D8008_Node *arg5, D8008_Node *arg6);
@@ -1686,7 +1672,6 @@ void *ArrangeExportTree_SetPair(void *arg0, const u16 *arg1, const s32 *arg2)
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

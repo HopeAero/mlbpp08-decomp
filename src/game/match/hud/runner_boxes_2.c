@@ -1,13 +1,13 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/arrange/original_team_menu.h"
 static f32 s_arr0[3][4];
 static f32 s_arr1[3][4];
 static f32 s_v2[4];
 static f32 s_v3[4];
 
 extern const f32 lbl_1_rodata_9B18[];
-extern void Math_SetVec4(f32 *, f32, f32, f32);
 /* Prepares, when the program starts, the places where the cameras of the little windows stand and look. */
 void RunnerBoxes_InitTables(void) {
     const f32 *k = lbl_1_rodata_9B18;

@@ -8,6 +8,14 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/scroll_window.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -60,23 +68,18 @@ struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
-extern void *Window_New(void *);
 typedef struct T163130Src { s32 a, b, c; } T163130Src;
 typedef struct T163130Dst { s32 a, b, c, d; } T163130Dst;
 static inline void T163130_copy(T163130Dst *d, T163130Src *s) { d->a = s->a; d->b = s->b; d->c = s->c; }
 void *CursorFrame_SetStill(void *);
 unsigned int Node_IsVisible(void *);
-extern s32 ListCursor_GetIndex(void *);
 extern void CursorFrame_FitPictureFromFile(void *, s32, void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern void Pane_SetPos(void *, void *);
 extern void Menu_SetButtonDisabled(void *, void *);
-extern void ListCursor_Destroy(void *, s32);
-extern void MenuScreen_Destroy(void *, s32);
 extern void *lbl_1_data_162078[];
 extern void *lbl_1_data_1620A8[];
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 
 #pragma cplusplus on
 class VObj6C {
@@ -105,8 +108,6 @@ void *SeasonRegisterHeader_New(void *arg0, void *arg1) {
     return p;
 }
 
-extern void MenuScreen_Create(void *);
-extern void ListCursor_Create(void *);
 extern void *lbl_1_data_1620E8[];
 void *SeasonRegisterHeader_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
@@ -144,9 +145,6 @@ struct V6C2D50 { s32 a[4]; } __attribute__((aligned(16)));
 struct F6C2D50 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct O6C2D50 { virtual void v08(); virtual void v0C(); virtual void v10(int); };
 extern "C" void Math_ClearVec4(void *);
-struct Wgt6C4E80;
-extern "C" Wgt6C4E80 *Picture_AddEmpty(void *);
-extern "C" void *Window_New(void *);
 extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, int);
 extern "C" void *SeasonButton_New(void *, s32);
@@ -154,16 +152,8 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, void *);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void *Picture_AddFromFile(void *, s32, void *, s32);
 extern "C" void *CursorFrame_New(void *, s32);
-extern "C" Wgt6C4E80 *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-extern "C" void ListCursor_SetOrientation(void *, s32);
-extern "C" void ListCursor_SetColumns(void *, s32);
-extern "C" void ListCursor_SetCount(void *, s32);
-extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" void ListCursor_SetHorizontalMode(void *, s32);
-extern "C" void ListCursor_SetVerticalMode(void *, s32);
 extern "C" void SeasonRegisterHeader_PlaceCursor(void *);
 static s32 t0[2] = { 0x400002B8, 0x40000300 };
 s32 lbl_1_data_162080[3] = { 0x40000448, 0x400003DC, 0x40000370 };
@@ -292,9 +282,7 @@ u32 SeasonRegisterHeader_IsButtonDisabled(u8 *arg0, s32 arg1) {
     }
 }
 
-void NumberText_SetColor(void *, s32);
 void SeasonRegisterHeader_SetNumber(u8 *arg0, s32 arg1, s32 arg2) {
-    void NumberText_SetColor(void *, s32);
     void NumberText_SetValue(void *, s32, s32, s32);
     if (arg1 == 4) {
         NumberText_SetColor(*(void **)(arg0 + arg1 * 4 + 0x2a00), arg2 < 0 ? 1 : 4);
@@ -315,7 +303,6 @@ extern s32 Input_IsDownPressed(s32);
 extern s32 ListCursor_MoveUp(void *);
 extern s32 ListCursor_MoveDown(void *);
 extern void SeasonRegisterHeader_PlaceCursor(void *);
-extern void ListCursor_SetIndex(void *, s32);
 void SeasonRegisterHeader_SelectButton(u8 *arg0, s32 arg1) {
     if (arg1 < 4) {
         *(s32 *)(arg0 + 0x293C) = arg1;
@@ -362,7 +349,6 @@ public:
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
-extern "C" void MenuScreen_Init(void *);
 extern "C" void fn_1_16070(void *, int);
 extern "C" void fn_1_CC7C8(void *, int);
 extern "C" void SeasonRegisterHeader_Init(Obj6C3410 *arg0) {
@@ -389,7 +375,6 @@ extern "C" void SeasonRegisterHeader_OnClose(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
 extern "C" void SeasonRegisterHeader_Release(Obj6C3540 *self) {
     fn_1_E4D1C(self);
     if (self->root != 0) {
@@ -437,30 +422,12 @@ extern "C" void SeasonRegisterHeader_Release(Obj6C3540 *self) {
 }
 #pragma cplusplus reset
 
-extern "C" void MenuScreen_Build(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
@@ -475,13 +442,6 @@ extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
-extern "C" void fn_1_230268(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 void *lbl_1_data_1620E8[74] = {
     0, 0, (void *)SeasonRegisterHeader_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)SeasonRegisterHeader_Release, (void *)SeasonRegisterHeader_Init, (void *)Screen_AreFilesReady, (void *)fn_1_230268,

@@ -2,6 +2,9 @@
 #include "common.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
+#include "engine/gfx/mesh_piece.h"
+#include "engine/model/model_node.h"
+#include "game/stadium/comerica_park.h"
 
 #pragma cplusplus on
 struct VObj08 {
@@ -40,7 +43,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
 }
 extern s32 Task_Start(s32, s32, s32);
 extern void Memory_Delete(void *);
-extern void ModelNode_Destroy(void *, s32);
 void PieceMesh_Destroy(void *, s32);
 void Task_Destroy(void *, s32);
 #pragma cplusplus on
@@ -49,7 +51,6 @@ struct V700D2C {
     virtual s32 vf18(); virtual s32 vf1C();
 };
 #pragma cplusplus reset
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -332,12 +333,8 @@ extern "C" void ModelNode_SetShader(void *, void *);
 extern "C" VT706480 *NullTextures_Get(void);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
 extern "C" VT706480 *PieceMesh_GetPiece(void *, s32);
-extern "C" void MeshPiece_SetTexture(void *, s32);
-extern "C" void MeshPiece_AllocVertices(void *, s32, s32);
 extern "C" VT706480 *RenderState_Create(void);
 extern "C" void MeshVertex_Init(void *);
-extern "C" void MeshPiece_Reset(void *);
-extern "C" void MeshPiece_Build(void *);
 extern "C" void MeshPiece_AddVertex(void *, f32 *);
 /* one falling piece: which of the 13 shapes, and where it goes */
 struct Leaf706480 {

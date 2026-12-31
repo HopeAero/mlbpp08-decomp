@@ -9,6 +9,17 @@
 #include "unk8003E330.h"
 #include "game/match/hud/notice_card.h"
 #include "game/match/hud/pitcher_panel.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/life/life_career.h"
+#include "game/life/life_trait_panel.h"
+#include "game/menu/boot_scene.h"
+#include "game/menu/name_keyboard.h"
+#include "game/profile/profile_match.h"
+#include "game/quick_play/quick_pause_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -60,14 +71,11 @@ extern u8 *gMatch;
 extern void *memset(void *, int, u32);
 extern void *lbl_1_data_1440B0[];
 extern int Match_IsSuccessMode(void);
-extern int Team_IsClub(int);
 extern int MiniMan_GetUniformFile(int);
 extern void *gMiniManBodyPalettes[];
 extern const int gMiniManUniformFiles[];
-void *Player_GetSavedName(void *);
 #pragma cplusplus on
 class VCls513CC0 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(void *); };
-extern "C" void *QuickPauseMenu_Create(void *);
 class VObj502128 {
 public:
     virtual ~VObj502128();
@@ -136,7 +144,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-extern u16 Life_GetPlayerId(void);
 
 #pragma dont_inline on
 
@@ -151,7 +158,6 @@ extern u16 Life_GetPlayerId(void);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern void Season_GetCalendar(void);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -226,7 +232,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma cplusplus reset
 
-extern int Player_GetOriginIcon(void *);
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -236,7 +241,6 @@ extern int Player_GetOriginIcon(void *);
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
-extern s32 PlayerPlate_ChooseBack(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 
 #pragma use_lmw_stmw on
 
@@ -387,8 +391,6 @@ typedef struct NumberLayout4EA854 {
     void *format;
     u8 decimals;
 } NumberLayout4EA854;
-extern void NumberText_SetKind(void *, s32);
-extern void NumberText_SetColor(void *, s32);
 
 s32 FileData_LoadPalette(s32, s32);
 void Picture_SetData(void *, s32);
@@ -567,7 +569,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 #pragma dont_inline off
 typedef struct { s32 a, b, c; } M508078;
 extern "C" M508078 state1438D0, state1438DC;
-extern "C" void CallText_Move(void *, f32, f32);
 extern "C" f32 lbl_1_rodata_35918[8];
 static inline void Pos508078(void *p, s32 y) { CallText_Move(p, lbl_1_rodata_35918[0], y); }
 
@@ -931,7 +932,6 @@ Pitching_512624 *Match_GetRowPitchingRecord(void *, u8);
 Pitching_512624 *Match_GetPitchingRecord(void *, u8);
 void Picture_SetPalettes(void *, void *);
 u16 *Text_GetPlateResultWord(u8);
-s32 Font_GetLetterWidth(s32, s32);
 u16 Match_GetRowPlayerId(void *, u8);
 u16 Match_GetPlayerId(void *, u8);
 void PlayerRowList_Create(void *);
@@ -1212,8 +1212,6 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
 #pragma cplusplus reset
 
 extern "C" void Math_ClearVec4(void *);
-extern "C" void *Picture_AddEmpty(void *);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
@@ -1273,7 +1271,6 @@ void MiniMan_GetCapPalette(int arg0) {
     FileData_GetAddress(MiniMan_GetUniformFile(arg0), gMiniManCapPalettes[arg0 - 1]);
 }
 typedef struct { u8 pad[0x894]; u8 *p894; } O513904;
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
@@ -1301,9 +1298,7 @@ void * gMiniManCapPalettes[30] = {
 
 s32 MiniMan_HasPinstripes(void *a, s32 x, s32 a3, s32 a4) {
     extern s32 Season_IsAllStarDay(void);
-    extern void Season_GetCalendar(void);
     extern u8 *LineupPlayer_GetSeasonArrangeRecord(void *);
-    extern s32 Team_IsExpansion(s32);
     extern u8 *Arrange_GetTeam(s32);
     if (Match_IsSuccessMode() != 0 || Match_IsLifeMode() != 0) return 0;
     if (Match_IsSeasonMode() != 0) {

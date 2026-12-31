@@ -2,15 +2,18 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
+#include "engine/file/file_data.h"
+#include "game/replay/replay_mix.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/lamp_glare.h"
+#include "game/stadium/stadium.h"
+#include "game/ui/text_picture.h"
 static const f32 slideGoal[2] = { 1104.885f, 513.9f };
 static const f32 slideStep = 0.368295f;
 
-extern void Stadium_HideUnseenParts(void *);
 extern s32 Memory_New(s32);
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
-extern void Stadium_Build();
-extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Node3D_SetChanged(void *, s32);
 struct TextImage711110;
@@ -32,11 +35,9 @@ typedef struct {
 extern void PlayCamera_StartHomeRunTrot(void *);
 extern void PlayCamera_UpdateHomeRunTrot(void *);
 extern void Memory_DeleteArray(void *);
-extern void Stadium_Release(void *);
 extern u8 lbl_1_bss_25780[8];
 extern void StadiumMesh_MarkInView(void *, s32);
 extern void Stadium_MarkVisibleParts(void *, s32, s32);
-extern void *FileData_GetAddress(s32, s32);
 extern void *Memory_NewArray(s32);
 extern void *memset(void *, int, u32);
 extern void Memory_Free(void *);
@@ -48,7 +49,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
@@ -171,12 +171,9 @@ public:
     virtual void vA0(); virtual void vAC(s32 a);
 };
 #endif
-extern "C" void Stadium_HideUnseenParts(void *);
-extern "C" void Stadium_Update(void *);
 
 #pragma cplusplus reset
 
-extern void LampGlare_Show(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -197,7 +194,6 @@ extern void LampGlare_Show(void *, s32);
 
 #pragma dont_inline reset
 
-extern void Stadium_HideUnseenParts(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -226,7 +222,6 @@ public:
     virtual void vA0(); virtual void vAC(s32 a);
 };
 #endif
-extern "C" void Stadium_HideUnseenParts(void *);
 
 #pragma dont_inline on
 
@@ -263,12 +258,6 @@ extern "C" void Stadium_HideUnseenParts(void *);
 #pragma dont_inline on
 
 extern void Memory_DeleteArray(void *);
-extern void Stadium_Release(void *);
-
-#pragma cplusplus on
-extern "C" void Stadium_Update(void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -279,8 +268,6 @@ extern "C" void Stadium_Update(void *);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-extern void StadiumTree_Load(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 
@@ -479,28 +466,11 @@ extern "C" void RogersCentre_CloseRoof(u8 *arg0, s32 animate);
 extern "C" s32 RogersCentre_Destroy(s32 arg0, int arg1);
 extern "C" s32 RogersCentre_GetRoofFrame(void *arg0);
 extern "C" void RogersCentre_SetRoofFrame(u8 *arg0, s32 frame);
-extern "C" void Stadium_ChangeWind(void);
-extern "C" void Stadium_CreateCrowd(void);
-extern "C" void Stadium_CreateVideoBoard(void);
 extern "C" void Stadium_RunStep(void);
-extern "C" void Stadium_SetClosedRoofLights(void);
-extern "C" void Stadium_SetFloodlightsByTime(void);
-extern "C" void Stadium_SetLampGlowByTime(void);
-extern "C" void Stadium_SetPieceDrawMode(void);
-extern "C" void Stadium_SetShadowsByTime(void);
-extern "C" void Stadium_TintBySky(void);
-extern "C" void Stadium_UpdateScoreboard(void);
 extern "C" void Stadium_WaitFiles(void);
-extern "C" void fn_1_537C5C(void);
-extern "C" void fn_1_6E5AC4(void);
-extern "C" void fn_1_6E5ACC(void);
-extern "C" void fn_1_6E5CE8(void);
-extern "C" void fn_1_6E5CEC(void);
-extern "C" void fn_1_6E82F4(void);
 extern "C" void *fn_1_710914(void *arg0, s32 arg1);
 extern "C" void *fn_1_711108(void *arg0, s32 arg1);
 extern "C" void fn_1_713200(Unk713184 *arg0);
-extern "C" void *fn_1_71327C(void *arg0, s32 arg1);
 
 /* Opens the roof of Rogers Centre (Toronto), at once or little by little. */
 extern "C" void RogersCentre_OpenRoof(u8 *arg0, s32 animate) {
@@ -586,7 +556,6 @@ extern "C" void RogersCentre_CloseRoof(u8 *arg0, s32 animate) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void LampGlare_Show(void *, s32);
 /* Puts the roof of Rogers Centre (Toronto) as it was at a given moment, for the replays. */
 extern "C" void RogersCentre_SetRoofFrame(u8 *arg0, s32 frame) {
     Strip7103B4 *self = (Strip7103B4 *)arg0;
@@ -656,7 +625,6 @@ void *fn_1_710914(void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 
-void StadiumTree_Create(void*);
 /* Sets up the search of visible pieces, still empty. */
 void StadiumTree_Create(void* arg0) {
     *(s32*)((u8*)arg0 + 8) = 0;
@@ -811,7 +779,6 @@ s32 RfkStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
 
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
-extern void *Season_GetCalendar(void);
 extern s32 Season_GetMonth(void *);
 extern s32 Season_GetDayOfMonth(void *);
 #pragma function_align 4

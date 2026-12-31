@@ -7,6 +7,17 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "game/match/hud/inning_board.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/quick_play/quick_pause_detail.h"
+#include "game/quick_play/quick_pause_menu.h"
+#include "game/save/save_block.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
 typedef struct { s32 a, b, c; } Unk51421C;
 
@@ -14,7 +25,6 @@ typedef struct { s32 a, b, c; } Unk51421C;
 struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 extern "C" {
 void InningBoard_Show(void *, s32);
-void QuickPauseMenu_Open(void *);
 }
 #pragma cplusplus reset
 typedef struct {
@@ -56,7 +66,6 @@ extern u8 *gMatch;
 extern void *memset(void *, int, u32);
 extern void UpdateTask_Destroy(void *, int);
 #pragma cplusplus on
-extern "C" void *QuickPauseMenu_Create(void *);
 class VObj502128 {
 public:
     virtual ~VObj502128();
@@ -141,7 +150,6 @@ extern __declspec(section ".data") u32 gLifeStats;
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern void Season_GetCalendar(void);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -376,7 +384,6 @@ typedef struct NumberLayout4EA854 {
     void *format;
     u8 decimals;
 } NumberLayout4EA854;
-extern void NumberText_SetColor(void *, s32);
 
 void Picture_SetData(void *, s32);
 
@@ -566,7 +573,6 @@ extern s32 UpdateTask_OnMessage(void *, void *);
 
 #pragma cplusplus on
 #pragma dont_inline off
-extern "C" void CallText_Move(void *, f32, f32);
 extern "C" f32 lbl_1_rodata_35918[8];
 static inline void Pos508078(void *p, s32 y) { CallText_Move(p, lbl_1_rodata_35918[0], y); }
 
@@ -773,8 +779,6 @@ struct LineupBoard_511864 {
 
 extern "C" void Math_ClearVec4(void *);
 extern "C" void *SurfBuilder_Create(s32);
-extern "C" void *Picture_AddEmpty(void *);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -991,7 +995,6 @@ void QuickPauseMenu_UpdateInput(u8 *arg0) {
     }
 }
 #pragma cplusplus on
-extern "C" s32 QuickPauseDetail_ShowPlayer(...);
 extern "C" s32 CursorFrame_SetSizeKind(...);
 extern "C" s32 CursorFrame_SetKind(...);
 extern "C" s32 CursorFrame_SetSizeVector(...);
@@ -1044,7 +1047,6 @@ s32 Season_IsAllStarDay(void);
 #pragma dont_inline on
 s32 QuickPauseMenu_GetOption(u8 *arg0) {
     extern s32 ListCursor_GetIndex(void *);
-    extern void Season_GetCalendar(void);
     extern s32 Season_IsAllStarDay(void);
     s32 v;
     ListCursor_GetIndex(arg0 + 0x48);
@@ -1140,7 +1142,6 @@ struct Board51474C {
 };
 extern "C" {
 void *Picture_AddFromFile(void *, s32, s32, s32);
-void *Screen_CreateButtonIcon(void *, s32);
 void *InningBoard_Add(void *, void *, f32, f32);
 void fn_1_1B332C(void *, s32);
 void fn_1_A52D0(void *, s32);
@@ -1148,10 +1149,7 @@ void *CountPanel_Add(void *, s32);
 void *QuickPauseDetail_New(void *);
 void *PlayerPlate_New(void *, s32);
 void *FormIcon_New(void *, void *);
-void *PositionBadge_New(void *);
-void *CursorFrame_New(void *, s32);
 void *ButtonBar_New(void *, s32);
-void ButtonBar_AddItem(void *, s32);
 void ButtonBar_Finish(void *);
 }
 enum Kind51474C { TEAM_VISITOR_51474C = 2, TEAM_HOME_51474C = 3 };
@@ -1274,7 +1272,6 @@ s32 SurfBuilder_Build(void *, s32);
 u8 Match_GetNextSpot(s32);
 void NumberText_SetSymbol(void *, s32);
 u8 Match_GetRowForm(void *, s32);
-void FormIcon_SetPicture(void *, s32);
 s32 Match_GetRowPosition(void *, s32);
 void CountPanel_SetStrikes(void *, s32);
 void CountPanel_SetBalls(void *, s32);

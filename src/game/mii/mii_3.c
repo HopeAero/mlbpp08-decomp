@@ -1,6 +1,10 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/file/file_data.h"
+#include "engine/model/texture_set.h"
+#include "game/life/life_match_teams.h"
+#include "game/mii/mii_team.h"
 s32 MiiSlot_MakeHead();
 s32 MiiSlot_MakeIcon();
 s32 MiiSlot_ReadInfo();
@@ -15,15 +19,12 @@ typedef struct DBD8Pair {
 } DBD8Pair;
 extern DBD8Pair lbl_1_rodata_DBD8[];
 extern void *lbl_1_data_15B78[4];
-void PaletteCopy_SetColor(void *, s32, const u8 *);
 void MiiSlot_MakeColors(void *);
-void PaletteCopy_Init(void *);
 
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
 void MiiSlot_FreeMemory(u8 *arg0);
-extern void PaletteCopy_Destroy(void *, s32);
 extern u8 gMem2Heap[32];
 
 #pragma scheduling off
@@ -81,7 +82,6 @@ extern u8 gMem2Heap[32];
 
 #pragma dont_inline reset
 
-extern void MiiTeam_BuildPlayer(void *, s32, s32, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -93,7 +93,6 @@ extern void MiiTeam_BuildPlayer(void *, s32, s32, s32);
 
 extern u8 *gGameState;
 extern u8 *gMatch;
-extern void Match_ClearTeamPlayers(s32);
 extern void Lineup_RollConditions();
 extern void Lineup_BuildAuto();
 extern void Lineup_Sort();
@@ -221,7 +220,6 @@ int fn_1_DB798(int *arg0);
 
 __declspec(noinline) u16 fn_1_DB7A0(void *p) { return 0x8000; }
 
-extern s32 PaletteCopy_GetPalette(s32 arg0);
 /* Gives the colours of a Mii, if they are made. */
 s32 MiiSlot_GetColors(void *arg0) {
     if (*((u8 *)arg0 + 0x110) != 0) {
@@ -332,7 +330,6 @@ extern s32 fn_1_DB800(void *);
 __declspec(noinline) s32 fn_1_DB800(void *p) { return (*(u32 *)((u8 *)p + 0xE0) >> 17) & 1; }
 
 extern s32 RFLGetModelBufferSize(s32, s32);
-extern void *FileData_LoadPalette(s32, s32);
 extern void PaletteCopy_Load(void *, void *);
 #pragma scheduling reset
 /* Gets the memory for the head and the picture of a Mii. */
@@ -347,7 +344,6 @@ s32 MiiSlot_CreateMemory(void *arg0, s32 arg1, s32 arg2) {
 #pragma scheduling off
 extern s32 RFLGetAdditionalInfo(void *, s32, s32, s32);
 extern s32 RFLInitCharModel(void *, s32, s32, s32, s32, s32, s32);
-extern void PaletteCopy_Free(void *);
 #pragma scheduling 750
 /* Frees the head and the picture of a Mii. */
 void MiiSlot_FreeMemory(u8 *arg0) {

@@ -1,10 +1,10 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
 extern u32 gKeptArrangeTeam[];
 extern u32 lbl_1_bss_4B40[];
-extern void KeptTeam_Create(void *);
-extern void KeptTeam_Destroy(void);
 extern void __register_global_object(void *, void *, void *);
 
 void fn_1_328C0(void) {

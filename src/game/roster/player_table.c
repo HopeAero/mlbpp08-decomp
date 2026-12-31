@@ -5,6 +5,9 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "game/match/recorded_model.h"
+#include "engine/gfx/render_state.h"
+#include "game/menu/display_style_menu.h"
+#include "game/save/team_move_menu.h"
 void *IntroModels_Destroy(void *arg0, s32 arg1);
 
 typedef struct { u32 v[2]; } Ids2E7F7C;
@@ -39,7 +42,6 @@ struct VObj2F4F00 {
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 typedef struct { s32 a, b, c; } Tri2E4E38;
-extern void TeamMoveMenu_ShowCursors(void *);
 #pragma cplusplus on
 struct Pm31F530 { };
 typedef int (Pm31F530::*Pmf31F530)();
@@ -434,12 +436,6 @@ extern void RecordedModel_AttachTo(void *, s32);
 extern void RecordedModel_SetVisible(void *, s32);
 extern void RecordedModel_Load(void *, s32, s32, s32, s32, s32);
 extern void ModelNode_SetRenderState(void *, void *);
-extern Ref2E8DCC *RenderState_Create(void);
-extern void RenderState_SetBlend(void *, s32);
-extern void RenderState_SetAlphaTest(void *, s32);
-extern void RenderState_SetAlphaCompare(void *, s32);
-extern void RenderState_SetAlphaReference(void *, f32);
-extern void RenderState_SetCulling(void *, s32);
 
 void IntroModels_Load(S2E8DCC *self, s32 arg1) {
     f32 dx;
@@ -1543,7 +1539,6 @@ s16 Roster_FindSlotById(u8 arg0, u16 arg1) {
 }
 
 extern void *lbl_1_data_74038[];
-int DisplayStyleMenu_Create(void *, u8);
 void *DisplayStyleMenu_GetHelpText(s32 arg0) {
     return lbl_1_data_74038[arg0];
 }

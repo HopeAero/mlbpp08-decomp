@@ -2,6 +2,11 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/stadium.h"
+#include "game/system/mode_checks_and_memory.h"
 
 #pragma cplusplus on
 struct VObj10 {
@@ -9,11 +14,9 @@ struct VObj10 {
 };
 #pragma cplusplus reset
 
-extern void Stadium_HideUnseenParts(void *);
 extern u8 *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
-extern s32 Rand_Range(s32);
 extern s32 Memory_New(s32);
 static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[0] = a;
@@ -22,16 +25,11 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
-extern void Stadium_Build();
-extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Node3D_SetChanged(void *, s32);
 extern void Stadium_SetAtBatView(void *);
 extern void PlayCamera_StartHomeRunTrot(void *);
 extern void PlayCamera_UpdateHomeRunTrot(void *);
-extern void Stadium_Release(void *);
-extern s32 Fountains_Destroy(s32, s32);
 extern void *WrigleyField_Create(void *, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
@@ -187,7 +185,6 @@ void WrigleyField_ChangeWind(u8 *arg0, s32 arg1) {
 }
 #pragma cplusplus on
 #pragma dont_inline off
-extern "C" void Stadium_Update(void *);
 #pragma opt_strength_reduction off
 // x
 #pragma opt_common_subs off
@@ -304,7 +301,6 @@ s32 WrigleyField_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
@@ -313,25 +309,10 @@ s32 fn_1_6F5FB8(void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 
-extern void Stadium_CreateCrowd(void);
-extern void Stadium_CreateVideoBoard(void);
 extern void Stadium_RequestFiles(void);
 extern void Stadium_RunStep(void);
-extern void Stadium_SetClosedRoofLights(void);
-extern void Stadium_SetFloodlightsByTime(void);
-extern void Stadium_SetLampGlowByTime(void);
-extern void Stadium_SetPieceDrawMode(void);
-extern void Stadium_SetShadowsByTime(void);
 extern void Stadium_SetTimeOfDay(void);
-extern void Stadium_TintBySky(void);
-extern void Stadium_UpdateScoreboard(void);
 extern void Stadium_WaitFiles(void);
-extern void fn_1_537C5C(void);
-extern void fn_1_6E5AC4(void);
-extern void fn_1_6E5ACC(void);
-extern void fn_1_6E5CE8(void);
-extern void fn_1_6E5CEC(void);
-extern void fn_1_6E82F4(void);
 const u8 lbl_1_rodata_45448[8] = { 1, 4, 0, 0, 0, 0, 0, 0 };
 void *lbl_1_data_165380[44] = {
     0, 0, (void *)WrigleyField_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,

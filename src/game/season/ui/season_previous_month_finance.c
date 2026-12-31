@@ -6,6 +6,19 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_card.h"
+#include "game/season/draft_prospects.h"
+#include "game/season/menu/season_growth_menu.h"
+#include "game/season/menu/season_options_menu.h"
+#include "game/season/menu/team_entry_menu.h"
+#include "game/season/message_queue.h"
+#include "game/season/player_generator.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/talk_panel.h"
+#include "game/ui/number_text.h"
+#include "game/ui/scroll_window.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -58,7 +71,6 @@ struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete 
 
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
-extern void Screen_SetState(void *, int);
 extern void __construct_array(void *, void *, void *, int, int);
 /* lbl_1_data_15DF18 is six variables: start scale, end scale and frames of two animations */
 extern double cos(double);
@@ -71,14 +83,11 @@ extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern void *Window_New(void);
 extern void WindowHolder_Set(void *, void *);
 extern void *WindowHolder_Access(void *);
 extern void Pane_SetPos(void *, void *);
 extern void *Text_GetSeasonText(s32, s32);
 s32 Season_GetMonth(void);
-s32 Season_GetYearIndex(void);
-extern void *Season_GetCalendar(void);
 #pragma cplusplus on
 class VObj65D {
 public:
@@ -89,7 +98,6 @@ public:
 #pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
-extern void InsertPanel_Update(void *);
 #pragma cplusplus on
 struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 struct Obj6813 {
@@ -100,9 +108,7 @@ typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
-void *TalkLog_Get(void);
 extern void TalkLog_SetEnabled(void *, s32);
-extern void Screen_SetState(void *, int);
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
 typedef struct AbilityReview {
     s32 score;
@@ -113,8 +119,6 @@ typedef struct AbilityReview {
     s32 highStat;
     s32 highRank;
 } AbilityReview;
-extern void OfficeMenu_ChangePanel(void *);
-extern void OfficeMenu_SetStep(void *, s32);
 
 extern void *lbl_1_data_15DDD0[];
 extern void *FinanceDisplayHolder_Destroy(void *, int);
@@ -126,14 +130,12 @@ extern void EventPanel_Create(void *);
 extern void WindowHolder_Init(void *, int);
 extern void NumberTextHolder_Init(void *, int);
 extern void FinanceDisplayHolder_InitNull(void *);
-void* SeasonMessage_GetQueue(void);
 
 #define N_COLOR(n) (*(s32 *)((n) + 0x148))
 #define N_PAR(n) (*(u8 **)((n) + 0x14C))
 #define N_L(n) (*(u8 **)((n) + 0x150))
 #define N_R(n) (*(u8 **)((n) + 0x154))
 
-extern void *Season_GetCalendar(void);
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
@@ -141,7 +143,6 @@ static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus on
 
 /* split prep (SeasonOptionsMenu_Create): */
-void* SeasonGrowthMenu_Destroy(void* arg0, int arg1);
 
 #pragma cplusplus on
 
@@ -288,7 +289,6 @@ void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
 
-extern void *SeasonGrowthMenu_Destroy(void *, int);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
@@ -392,10 +392,6 @@ extern s32 Input_IsDeletePressed(s32);
 extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void Screen_SetState(void *, int);
-extern void OfficeMenu_UpdateHelp(u8 *);
-extern void *OfficeActions_GetRootNode(u8 *);
-extern u8 OfficeActions_IsSubmenuMoving(u8 *);
 void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_MoveActionUp(void *);
     extern int OfficeActions_MoveActionDown(void *);
@@ -462,7 +458,6 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657890 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Season_GetCalendar(void);
 extern "C" void Math_ClearVec4(void *);
 
 #pragma cplusplus reset
@@ -505,7 +500,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 #pragma cplusplus on
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
-extern "C" void Screen_SetState(void *, int);
 
 #pragma cplusplus reset
 
@@ -707,7 +701,6 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 #pragma dont_inline reset
 
 
-extern void Screen_SetState(void *, int);
 
 #pragma cplusplus on
 struct V661980 { virtual void v08(s32, s32); };
@@ -981,7 +974,6 @@ void *Text_GetSeasonText(s32, s32);
 
 #pragma cplusplus reset
 
-extern void TeamEntryMenu_PlaceSelectionCursor(void *, s32);
 
 extern u8 *Arrange_GetSlot(s32);
 #pragma dont_inline on
@@ -1238,7 +1230,6 @@ typedef struct LineupPair672 {
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" s32 Season_GetYearIndex(void);
 
 #pragma cplusplus reset
 
@@ -1326,8 +1317,6 @@ extern s32 fn_1_67EEBC(void *, s32);
 extern void *SeasonNoticeRule_Get(s32);
 extern s32 SeasonNoticeRule_IsInHelpTab(void *, s32);
 
-void *Season_GetCalendar(void);
-s32 Season_GetYearIndex(void);
 
 #pragma dont_inline on
 
@@ -1342,7 +1331,6 @@ s32 Season_GetYearIndex(void);
 
 #pragma use_lmw_stmw reset
 
-extern void NumberText_SetColor(void *, s32);
 extern void FinanceDisplay_FillMonthlyLedger(void *, s32, s32);
 extern void *FinanceDisplayHolder_Access(void *);
 void SeasonPreviousMonthFinance_SetProfitColor(void *, int);
@@ -1387,15 +1375,11 @@ void *SeasonPreviousMonthFinance_Create(void *arg0, int arg1, int arg2) {
 }
 #pragma cplusplus on
 extern "C" void FinanceDisplayHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
-extern "C" void EventPanel_Build(void *);
-extern "C" void *TalkPanel_GetContent(void *);
 extern "C" void *FinanceDisplay_New(void *, s32);
 extern "C" void Window_AddTextArray(void *, s32, s32 *, s32, s32, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberTextHolder_Set(void *, void *);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);
 struct VObj67EA14 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -1473,7 +1457,6 @@ void SeasonPreviousMonthFinance_SetProfitColor(void *arg0, int arg1) {
 
 struct Unk12 { s32 a; s32 b; s32 c; };
 __declspec(section ".rodata") struct Unk12 lbl_1_rodata_40F50 = { 0x949, 0xd5c, 0 };
-extern void EventPanel_LoadFiles();
 void SeasonPreviousMonthFinance_RequestFiles(void* arg0) {
     struct Unk12 s = lbl_1_rodata_40F50;
     EventPanel_LoadFiles(arg0, &s);
@@ -1551,26 +1534,12 @@ s32 SeasonNoticeRule_DependsOnOption(s32 arg0, u32 arg1) {
     return 0;
 }
 
-extern void *Season_GetCalendar(void);
 
 #pragma cplusplus on
 #pragma function_align 4
 
-extern "C" void fn_1_457928(void);
-extern "C" void InsertPanel_StepNone(void);
-extern "C" void InsertPanel_StepDone(void);
-extern "C" void InsertPanel_FreeFiles(void);
-extern "C" void InsertPanel_IsStepDone(void);
-extern "C" void fn_1_5E2AC4(void);
-extern "C" void TalkPanel_StepLeave(void);
 extern "C" void TalkPanel_TurnPage(void);
-extern "C" void UpdateTask_End_4B1C(void);
-extern "C" void TalkPanel_HasMorePages(void);
-extern "C" void TalkPanel_StartEnter(void);
-extern "C" void TalkPanel_StartLeave(void);
-extern "C" void TalkPanel_NeedsAccept(void);
 extern "C" void TalkPanel_StepEnter(void);
-extern "C" void TalkPanel_UpdateOpen(void);
 void *lbl_1_data_15DDD0[26] = {
     0, 0, (void *)SeasonPreviousMonthFinance_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)SeasonPreviousMonthFinance_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave, (void
@@ -1580,12 +1549,5 @@ void *lbl_1_data_15DDD0[26] = {
 };
 
 #pragma cplusplus reset
-extern void UpdateTask_End_4B1C(void);
-extern void TalkPanel_HasMorePages(void);
-extern void TalkPanel_StartEnter(void);
-extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
-extern void TalkPanel_NeedsAccept(void);
 extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_UpdateOpen(void);
-extern void TalkPanel_StepLeave(void);

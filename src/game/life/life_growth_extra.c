@@ -1,6 +1,8 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/life/life_career.h"
+#include "game/life/life_form_panel.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -40,8 +42,6 @@ typedef struct Unk4A2CB4 {
 
 typedef struct { u8 b[10]; } Row10;
 typedef struct { u8 b[5]; } Row5;
-extern s32 Life_GetHistoryCount(void);
-extern u32 *Life_GetHistoryEntry(s32);
 extern void *lbl_1_data_13BC70[];
 extern void GrowthPolicy_Create(void*);
 #include "unk8003E330.h"
@@ -78,7 +78,6 @@ extern "C" { }
 extern void **PanelPictureList_At(void *, u32);
 
 #pragma cplusplus on
-extern "C" void LifeFormGroupList_GetCount(void);
 #pragma ppc_iro_level 1
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4809E0;
 extern "C" { }
@@ -228,8 +227,6 @@ struct It483C3C {
 
 #pragma dont_inline reset
 
-extern u16 Life_GetRumorCount(void);
-extern Unk4A2CB4 *Life_GetRumorEntry(s32);
 #pragma use_lmw_stmw off
 static inline s32 fn_1_489C70_Has(s32 arg0, u32 arg1) {
     s32 n = Life_GetRumorCount();

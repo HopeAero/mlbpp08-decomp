@@ -1,5 +1,7 @@
 /* Functions from 0x80010C5C to 0x80010DEC. The compiler writes the last one: it starts the times that come from kEnd. */
 #include "common.h"
+#include "engine/file/flip_sprite.h"
+#include "engine/file/surf.h"
 
 #pragma cplusplus on
 
@@ -126,11 +128,6 @@ s32 fn_80010D5C(void) { return 0; }
 
 s32 fn_80010D64(void) { return 0; }
 
-extern void fn_8000AC50(void);
-extern void fn_8000AC58(void);
-extern void fn_8000AC60(void);
-extern void fn_8000AC68(void);
-extern void fn_8000AC70(void);
 void *lbl_80146530[26] = {
     0, 0, (void *)fn_80010C78, (void *)fn_80010D64, (void *)fn_80010D5C, (void *)fn_8000AC68, (void *)fn_8000AC70,
     (void *)fn_80010D3C, (void *)fn_8000AC58, (void *)fn_80010D54, (void *)fn_80010D4C, (void *)fn_80010D44,

@@ -2,11 +2,15 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/2d/pane.h"
+#include "engine/file/depth_clear.h"
+#include "engine/gfx/camera.h"
+#include "engine/gfx/gfx.h"
+#include "engine/math/mtx.h"
+#include "engine/math/vec.h"
+#include "engine/system/frame_heap.h"
 
 extern void Math_CalcLookAt(void *, void *, void *, void *);
 extern void Vec_Subtract(f32 *, void *, void *);
-extern void Mtx_MakeFromDir(void *, f32, f32, f32);
-extern void Mtx_SetIdentity(void *);
 extern f64 sin(f64);
 extern f64 cos(f64);
 static inline f32 sinf_55B84(f32 x) {
@@ -211,15 +215,11 @@ struct Camera_80055928 {
 
 extern "C" {
 Mtx34_80055928 Mtx_Invert(Mtx34_80055928 *);
-s32 Camera_IsChanged(void *);
 void Camera_SetChanged(void *, s32);
-f32 Camera_GetOrthoWidth(void);
-f32 Camera_GetOrthoHeight(void);
 f64 tan(f64);
 u8 SCGetAspectRatio(void);
 void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 void C_MTXFrustum(f32 (*)[4], f32, f32, f32, f32, f32, f32);
-void Mtx44_MakePerspective(f32 *, f32, f32, f32, f32, f32);
 extern u8 *gGraphics;
 }
 
@@ -272,7 +272,6 @@ extern "C" void Camera_UpdateMatrices(Camera_80055928 *camera) {
 
 extern f64 sin(f64);
 extern f64 cos(f64);
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void Vec_Add(f32 *, f32 *, void *);
 #pragma fp_contract off
 void Camera_UpdateByRotation(u8 *arg0) {
@@ -370,11 +369,8 @@ public:
 };
 
 extern "C" {
-s32 Gfx_LayoutToScreenX(s32);
-s32 Gfx_LayoutToScreenY(s32);
 void Gfx_SetScissor(void *, const Rect_80055DF0 *);
 void Gfx_SetProjection(void *, void *);
-void Gfx_SetViewportOffset(void *, f32, f32);
 void Gfx_SetViewport(void *, void *);
 void fn_80045DF8(void *, void *);
 void Gfx_ClearBuffers(void *, s32, s32, f32 *, s32, f32);
@@ -464,14 +460,7 @@ void Camera_GetProjection(void *__restrict camera, f32 *__restrict projection) {
 void Camera_SetWideAspect(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x2B8) = 1;
 }
-extern void Node_EndDraw(void);
-extern void Node_ClearChanged(void);
-extern void Node_UpdateMatrix(void);
-extern void Node_Insert(void);
 extern void Camera_Destroy(void);
-extern void Camera_AddToDrawList(void);
-extern void Camera_TryCast(void);
-extern void fn_80055610(void);
 
 #pragma fp_contract off
 

@@ -9,6 +9,23 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/edit_number_menu.h"
+#include "game/edit/voice_player_menu.h"
+#include "game/menu/ability_plate.h"
+#include "game/menu/display_style_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/quick_play/quick_play_screen.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/save_block.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -51,11 +68,7 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 }
 extern u8 fn_1_2B5940(void *);
 extern void *PlayerTable_GetById(u16);
-void *EditSession_Get(void);
-extern void ScreenBase_UpdateDone(void *);
 extern void Screen_UpdateLeave(void *);
-extern void Screen_UpdateEnter(void *);
-extern u32 Player_GetVoiceKey(void *);
 #pragma cplusplus on
 class VObj502128 {
 public:
@@ -81,21 +94,15 @@ class VCls506424 { public:
     void *f2938;
 };
 extern "C" void fn_1_CC7C8(void *, s32);
-extern "C" void MenuScreen_Build(void *);
 extern "C" void *VoiceMenu_New(void *, s32);
-extern "C" void VoiceMenu_OpenWithDefault(void *, s32, s32);
 extern "C" s32 VoiceMenu_IsOpen(void *);
-extern "C" s32 VoiceMenu_GetVoice(void *);
-extern "C" void Player_SetVoiceKey(void *, s32);
 #pragma cplusplus reset
 extern void Screen_SetState(void *, s32);
-extern int MenuScreen_Init(void *);
 extern void fn_1_16070(void *, s32);
 extern void fn_1_10C98(void *, s32);
 extern void PlayerTable_SetMainTable(void *, s32, s32);
 extern void Roster_SetTeamTable(void *, s32, s32, s32);
 extern void Roster_SetFreeAgentTable(void *, s32);
-extern void fn_1_E4D1C(void *);
 extern void *lbl_1_bss_13428;
 extern void *lbl_1_bss_13434;
 extern void *lbl_1_bss_1343C;
@@ -139,7 +146,6 @@ static inline void initLayer507160(void **slot, void **parent) {
 }
 extern void *Screen_CreatePanel(s32, s32);
 extern void *lbl_1_data_143678[];
-extern void MenuScreen_Create(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -165,7 +171,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 extern __declspec(section ".data") u32 gLifeStats;
 
 extern void fn_1_17308(void *);
-extern void *Scene_GetManager(void);
 
 #pragma dont_inline on
 
@@ -306,14 +311,8 @@ static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; 
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void MenuScreen_Destroy(void *p, int f);
-
-#pragma cplusplus reset
-
 #pragma optimize_for_size on
 
-extern void Scene_SetFiles(void *, void *, s32);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size off
 #pragma dont_inline on
@@ -437,9 +436,6 @@ extern "C" void fn_1_17308(void *);
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-extern void MenuScreen_Build(void *);
-extern void Screen_AddHelpItem(void *, s32);
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -465,7 +461,6 @@ extern void Screen_AddHelpItem(void *, s32);
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void MenuScreen_Destroy(void *obj, int flag);
 static inline void SafeDelete502128(VObj502128 *&p) {
     if (p != 0) {
         delete p;
@@ -530,9 +525,7 @@ extern void Player_Copy(void *, void *);
 
 #pragma use_lmw_stmw reset
 
-extern u16 Roster_GetSlotPlayerId(void *);
 extern s32 Input_IsDataPressed(s32);
-extern void *fn_1_E4E08(void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern s32 Roster_GetTeamSlot(u8, s32);
@@ -562,7 +555,6 @@ struct Entry_4FF6E8 {
     u16 number;
 };
 extern "C" {
-void MenuScreen_Destroy(void *p, int f);
 }
 /* closes the uniform number screen */
 
@@ -577,14 +569,9 @@ void MenuScreen_Destroy(void *p, int f);
 
 #pragma cplusplus on
 extern "C" {
-s32 fn_1_DA32C(void *);
-void Scene_ShowBackground(void *);
-void *CursorFrame_New(void *, s32);
 void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetLines(void *, s32);
-void *ButtonPicture_New(void *);
 void ButtonPicture_SetButton(void *, s32, s32);
-void *Screen_CreateButtonIcon(void *, s32);
 }
 
 #pragma cplusplus reset
@@ -622,11 +609,9 @@ void HelpBox_SetText(void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *EditSession_Get(void);
 extern "C" void Player_Copy(void *, void *);
 
 #pragma cplusplus reset
-void *Traits_CopyFromPlayer(void *arg0, void *arg1);
 int Traits_Destroy(int arg0, int arg1);
 
 #define C780(a, b) ((void (*)(void *, s32, s32, s32))TeamPicker_AddTeam)(*(void **)(o + 0x2C00), a, b, ((s32 (*)(s32))Team_GetByListPlace)(i))
@@ -706,12 +691,8 @@ void *PlayerTable_GetById(u16);
 void Roster_SetTeamTable(void *, s32, s32, s32);
 void Roster_SetFreeAgentTable(void *, s32);
 s32 Roster_GetTeamSlot(u8, s32);
-void *EditSession_Get(void);
 
-void Roster_CopySlot(s32 *, const s32 *);
 s32 Input_IsAcceptPressed(s32);
-u16 Roster_GetSlotPlayerId(void *);
-u32 Player_GetVoiceKey(void *);
 extern void *lbl_1_bss_13428;
 extern void *lbl_1_bss_13434;
 extern void *lbl_1_bss_1343C;
@@ -770,10 +751,7 @@ static inline u8 *find502830(s32 side, s32 id) { u8 *e = (u8 *)Roster_GetTeamSlo
 #pragma dont_inline off
 #pragma optimize_for_size on
 #pragma opt_common_subs off
-#pragma cplusplus on
-extern "C" void MenuScreen_Destroy(void *self, int flag);
 
-#pragma cplusplus reset
 #pragma optimize_for_size reset
 #pragma opt_common_subs reset
 #pragma dont_inline reset
@@ -783,168 +761,6 @@ const s32 archives_50498C[7] = { 0x1F, 0x647, 0x29F, 0x7BF, 0x689, 0xBED, 0x0 };
 typedef struct { s32 text; s32 tone; } Choice50498C;
 typedef struct { s16 kind; s16 column; s16 row; s16 count; const Choice50498C *choices; s32 (*current)(void *, void *); void (*select)(void *, void *, s32); } Row50498C;
 typedef struct { const Row50498C *rows; s32 count; } Page50498C;
-extern void EditTraitMenu_GetPinchPitchingChoice();
-extern void EditTraitMenu_ChoosePinchPitching();
-extern void EditTraitMenu_GetVersusLeftyBatterChoice();
-extern void EditTraitMenu_ChooseVersusLeftyBatter();
-extern void EditTraitMenu_GetPoorSetPositionChoice();
-extern void EditTraitMenu_ChoosePoorSetPosition();
-extern void EditTraitMenu_GetAfterHitChoice();
-extern void EditTraitMenu_ChooseAfterHit();
-extern void EditTraitMenu_GetFastballLifeChoice();
-extern void EditTraitMenu_ChooseFastballLife();
-extern void EditTraitMenu_GetBreakingSpinChoice();
-extern void EditTraitMenu_ChooseBreakingSpin();
-extern void EditTraitMenu_GetQuickReleaseChoice();
-extern void EditTraitMenu_ChooseQuickRelease();
-extern void EditTraitMenu_GetRecoveryChoice();
-extern void EditTraitMenu_ChooseRecovery();
-extern void EditTraitMenu_GetLowPitchChoice();
-extern void EditTraitMenu_ChooseLowPitch();
-extern void EditTraitMenu_GetHeavyBallChoice();
-extern void EditTraitMenu_ChooseHeavyBall();
-extern void EditTraitMenu_GetSafePitchChoice();
-extern void EditTraitMenu_ChooseSafePitch();
-extern void EditTraitMenu_GetPoorCloserChoice();
-extern void EditTraitMenu_ChoosePoorCloser();
-extern void EditTraitMenu_GetWildChoice();
-extern void EditTraitMenu_ChooseWild();
-extern void EditTraitMenu_GetStrongFinisherChoice();
-extern void EditTraitMenu_ChooseStrongFinisher();
-extern void EditTraitMenu_GetSlowStarterChoice();
-extern void EditTraitMenu_ChooseSlowStarter();
-extern void EditTraitMenu_GetDrKChoice();
-extern void EditTraitMenu_ChooseDrK();
-extern void EditTraitMenu_GetPickoffChoice();
-extern void EditTraitMenu_ChoosePickoff();
-extern void EditTraitMenu_GetSameDeliveryChoice();
-extern void EditTraitMenu_ChooseSameDelivery();
-extern void EditTraitMenu_GetReflexesChoice();
-extern void EditTraitMenu_ChooseReflexes();
-extern void EditTraitMenu_GetLuckChoice();
-extern void EditTraitMenu_ChooseLuck();
-extern void EditTraitMenu_GetShortTemperChoice();
-extern void EditTraitMenu_ChooseShortTemper();
-extern void EditTraitMenu_GetComposureChoice();
-extern void EditTraitMenu_ChooseComposure();
-extern void EditTraitMenu_GetIntimidatingPitcherChoice();
-extern void EditTraitMenu_ChooseIntimidatingPitcher();
-extern void EditTraitMenu_GetPitcherInjuryChoice();
-extern void EditTraitMenu_ChoosePitcherInjury();
-extern void EditTraitMenu_GetPitcherConsistencyChoice();
-extern void EditTraitMenu_ChoosePitcherConsistency();
-extern void EditTraitMenu_GetGyroballChoice();
-extern void EditTraitMenu_ChooseGyroball();
-extern void EditTraitMenu_GetNaturalCutChoice();
-extern void EditTraitMenu_ChooseNaturalCut();
-extern void EditTraitMenu_GetCarelessChoice();
-extern void EditTraitMenu_ChooseCareless();
-extern void EditTraitMenu_GetClutchChoice();
-extern void EditTraitMenu_ChooseClutch();
-extern void EditTraitMenu_GetVersusLeftyChoice();
-extern void EditTraitMenu_ChooseVersusLefty();
-extern void EditTraitMenu_GetHitForAvgChoice();
-extern void EditTraitMenu_ChooseHitForAvg();
-extern void EditTraitMenu_GetPowerHitterChoice();
-extern void EditTraitMenu_ChoosePowerHitter();
-extern void EditTraitMenu_GetSprayHitterChoice();
-extern void EditTraitMenu_ChooseSprayHitter();
-extern void EditTraitMenu_GetOppositeFieldChoice();
-extern void EditTraitMenu_ChooseOppositeField();
-extern void EditTraitMenu_GetHotHitterChoice();
-extern void EditTraitMenu_ChooseHotHitter();
-extern void EditTraitMenu_GetToughOutChoice();
-extern void EditTraitMenu_ChooseToughOut();
-extern void EditTraitMenu_GetBuntChoice();
-extern void EditTraitMenu_ChooseBunt();
-extern void EditTraitMenu_GetInfieldHitChoice();
-extern void EditTraitMenu_ChooseInfieldHit();
-extern void EditTraitMenu_GetBackToBackChoice();
-extern void EditTraitMenu_ChooseBackToBack();
-extern void EditTraitMenu_GetFirstPitchChoice();
-extern void EditTraitMenu_ChooseFirstPitch();
-extern void EditTraitMenu_GetTableSetterChoice();
-extern void EditTraitMenu_ChooseTableSetter();
-extern void EditTraitMenu_GetTwoStrikeWeaknessChoice();
-extern void EditTraitMenu_ChooseTwoStrikeWeakness();
-extern void EditTraitMenu_GetBasesLoadedChoice();
-extern void EditTraitMenu_ChooseBasesLoaded();
-extern void EditTraitMenu_GetWalkOffChoice();
-extern void EditTraitMenu_ChooseWalkOff();
-extern void EditTraitMenu_GetRallyHitterChoice();
-extern void EditTraitMenu_ChooseRallyHitter();
-extern void EditTraitMenu_GetPinchHitterChoice();
-extern void EditTraitMenu_ChoosePinchHitter();
-extern void EditTraitMenu_GetIntimidatingHitterChoice();
-extern void EditTraitMenu_ChooseIntimidatingHitter();
-extern void EditTraitMenu_GetPullHitterChoice();
-extern void EditTraitMenu_ChoosePullHitter();
-extern void EditTraitMenu_GetRefinedChoice();
-extern void EditTraitMenu_ChooseRefined();
-extern void EditTraitMenu_GetThrowingChoice();
-extern void EditTraitMenu_ChooseThrowing();
-extern void EditTraitMenu_GetInjuryChoice();
-extern void EditTraitMenu_ChooseInjury();
-extern void EditTraitMenu_GetConsistencyChoice();
-extern void EditTraitMenu_ChooseConsistency();
-extern void EditTraitMenu_GetStealingChoice();
-extern void EditTraitMenu_ChooseStealing();
-extern void EditTraitMenu_GetBaseRunningChoice();
-extern void EditTraitMenu_ChooseBaseRunning();
-extern void EditTraitMenu_GetGoldGloverChoice();
-extern void EditTraitMenu_ChooseGoldGlover();
-extern void EditTraitMenu_GetBarehandChoice();
-extern void EditTraitMenu_ChooseBarehand();
-extern void EditTraitMenu_GetSpiderCatchChoice();
-extern void EditTraitMenu_ChooseSpiderCatch();
-extern void EditTraitMenu_GetErrorProneChoice();
-extern void EditTraitMenu_ChooseErrorProne();
-extern void EditTraitMenu_GetLaserBeamChoice();
-extern void EditTraitMenu_ChooseLaserBeam();
-extern void EditTraitMenu_GetPivotManChoice();
-extern void EditTraitMenu_ChoosePivotMan();
-extern void EditTraitMenu_GetHeadfirstSlideChoice();
-extern void EditTraitMenu_ChooseHeadfirstSlide();
-extern void EditTraitMenu_GetTackleChoice();
-extern void EditTraitMenu_ChooseTackle();
-extern void EditTraitMenu_GetBreakupChoice();
-extern void EditTraitMenu_ChooseBreakup();
-extern void EditTraitMenu_GetTrashTalkChoice();
-extern void EditTraitMenu_ChooseTrashTalk();
-extern void EditTraitMenu_GetBlockerChoice();
-extern void EditTraitMenu_ChooseBlocker();
-extern void EditTraitMenu_GetCatcherSkillChoice();
-extern void EditTraitMenu_ChooseCatcherSkill();
-extern void EditTraitMenu_GetPopularChoice();
-extern void EditTraitMenu_ChoosePopular();
-extern void EditTraitMenu_GetSwingChoice();
-extern void EditTraitMenu_ChooseSwing();
-extern void EditTraitMenu_GetPatienceChoice();
-extern void EditTraitMenu_ChoosePatience();
-extern void EditTraitMenu_GetStealTacticChoice();
-extern void EditTraitMenu_ChooseStealTactic();
-extern void EditTraitMenu_GetAggressiveRunningChoice();
-extern void EditTraitMenu_ChooseAggressiveRunning();
-extern void EditTraitMenu_GetAggressiveFieldingChoice();
-extern void EditTraitMenu_ChooseAggressiveFielding();
-extern void EditTraitMenu_GetPitchMixChoice();
-extern void EditTraitMenu_ChoosePitchMix();
-extern void EditTraitMenu_GetQuickTempoChoice();
-extern void EditTraitMenu_ChooseQuickTempo();
-extern void EditTraitMenu_GetMoodMakerChoice();
-extern void EditTraitMenu_ChooseMoodMaker();
-extern void EditTraitMenu_GetTeamMoraleChoice();
-extern void EditTraitMenu_ChooseTeamMorale();
-extern void EditTraitMenu_GetBuntTacticChoice();
-extern void EditTraitMenu_ChooseBuntTactic();
-extern void EditTraitMenu_GetDayGameChoice();
-extern void EditTraitMenu_ChooseDayGame();
-extern void EditTraitMenu_GetNightGameChoice();
-extern void EditTraitMenu_ChooseNightGame();
-extern void EditTraitMenu_GetRainChoice();
-extern void EditTraitMenu_ChooseRain();
-extern void EditTraitMenu_GetGoodEyeChoice();
-extern void EditTraitMenu_ChooseGoodEye();
 const Choice50498C choices_34A90[3] = { { 10, 2 }, { 10, 3 }, { 10, 4 } };
 const Choice50498C lbl_1_rodata_34AA8[3] = { { 11, 2 }, { 11, 3 }, { 11, 4 } };
 const Choice50498C choices_34AC0[1] = { { 12, 2 } };
@@ -1182,13 +998,7 @@ s32 lbl_1_data_14363C[5] = {0x400035D0,0x4000363C,0x400036A8,0x40003714,0x400037
 s32 lbl_1_data_143650[9] = {0x40001C70,0x40001CB8,0x40001D00,0x40001D48,0x40001D90,0x40001DD8,0x40001E20,0x40001E68,0x40001EB0};
 s32 lbl_1_data_143674[1] = {0x40001F3C};
 extern u8 Player_GetMainPosition(void *);
-extern void *CursorFrame_New(void *, s32);
-extern void fn_1_E5030(void *, s32, s32);
-extern void *AbilityPlate_New(void *);
-extern s32 Input_GetControllerType(s32);
-extern void *ButtonPicture_New(void *);
 extern void ButtonPicture_SetButton(void *, s32, s32);
-extern void *Screen_CreateButtonIcon(void *, s32);
 extern void *HelpBox_New(void *, s32, s32);
 extern void HelpBox_SetLines(void *, s32);
 extern void EditTraitMenu_Draw(void *);
@@ -1379,7 +1189,6 @@ struct Settings50518C {
     s16 markTop;
 };
 extern "C" {
-void Player_ClearAbilities(void *);
 void Traits_Assign(void *, void *);
 int Traits_Destroy(int, int);
 void CursorFrame_SetSize(void *, f32, f32);
@@ -1563,9 +1372,8 @@ struct D505804 {
 };
 extern "C" {
 void Screen_Update(void *); 
-void *EditSession_Get(void); void Player_Copy(void *, void *); 
-void *Traits_CopyFromPlayer(void *, void *);  
- void *fn_1_E4E08(void *); void PlayerSheet_ShowPlayer(void *, void *);
+ void Player_Copy(void *, void *); 
+  void PlayerSheet_ShowPlayer(void *, void *);
 s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(s32);
 }
 #define SND(n) Sound_PlayEffect(Engine_GetSound(), n)
@@ -1831,7 +1639,6 @@ void* EditVoiceMenu_Create(void* arg0) {
     return arg0;
 }
 
-extern void MenuScreen_Destroy(void *, int);
 /* Destroys the voice screen of the player editor. */
 s32 EditVoiceMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -1881,7 +1688,6 @@ extern "C" void EditVoiceMenu_Update(VCls506424 *arg0) {
 
 #pragma cplusplus reset
 
-extern void *QuickPlayScreen_Create(void *, void *, void *);
 #pragma use_lmw_stmw on
 void *fn_1_506554(void *arg0, void *arg1, void *arg2, s32 arg3) {
     void *p = Memory_New(0x2A4);
@@ -1896,27 +1702,12 @@ void *fn_1_506554(void *arg0, void *arg1, void *arg2, s32 arg3) {
 #pragma use_lmw_stmw reset
 
 extern void EditTraitMenu_Destroy(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -1931,11 +1722,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_35900[6] = { 31, 1607, 3025, 515, 0, 0 };
 void *lbl_1_data_143678[56] = {
     0, 0, (void *)EditTraitMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

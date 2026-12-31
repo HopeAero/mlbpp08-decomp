@@ -6,6 +6,17 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/edit/looks_editor.h"
+#include "game/league/league_flow.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/all_star_data.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/row_widgets.h"
+#include "game/season/ui/team_player_info_list.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -15,7 +26,6 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16S;
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 /* list screen refreshed by TradeReportList_DrawVisibleRows: eleven visible rows over up to 30 entries */
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus on
 struct Unk5C2F8C;
@@ -28,18 +38,15 @@ struct Unk5C2F8C {
 };
 #pragma cplusplus reset
 extern void Pane_SetPos();
-extern void *Picture_AddEmpty(void);
 extern void NumberTextHolder_Init(void *, s32);
 extern void NumberTextHolder_Destroy(void *, s32);
 extern void *PlaceNumberHolder_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, int, int);
 extern void *lbl_1_data_150098[];
-extern void NumberTextHolder_InitNull(void *);
 void PlaceNumberHolder_Init(int *, int);
 void *AllStarRow_Create(void *);
 extern void PlayerNameCard_PlaceParts(void *, void *, void *);
 extern void *WindowHolder_Access(void *);
-extern void Window_Clear(void *);
 int PlayerRowHolder_Get(int *arg0);
 #pragma cplusplus on
 class VCls5B9 {
@@ -98,7 +105,6 @@ extern void NodeHolder_Init(void *, s32);
 extern void PictureHolder_Init(void *, s32);
 extern void PictureHolder_Destroy(void *, s32);
 extern void WindowHolder_Destroy(void *, s32);
-extern void Memory_DestroyHolder(void *, s32);
 
 void PlayerRowHolder_Init(int *, int);
 void *PlayerRowHolder_Destroy(void *, int);
@@ -120,9 +126,7 @@ void WindowHolder_Init(void *, int);
 
 #pragma cplusplus on
 extern "C" {
-void *Window_New(void);
 void WindowHolder_Set(void *, void *);
-void *PlayerNameCard_New(void *);
 void PlayerRowHolder_Set(int *, void *);
 }
 
@@ -494,7 +498,6 @@ public:
 static inline void show5C47E8(void *part, s32 on) { ((Part5C47E8 *)part)->setVisible(on); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } Place5C47E8 __attribute__((aligned(16)));
-void *Node_AddChild(void *);
 void NodeHolder_Set(void *, void *);
 void NumberText_SetAlign(void *, s32);
 void *NumberTextHolder_Access(void *);
@@ -502,15 +505,9 @@ void NumberTextHolder_Set(void *, void *);
 void *PictureHolder_Access(void *);
 void PictureHolder_Set(void *, void *);
 void Window_SetImmediateDraw(void *, s32);
-s32 MonthlyAwardDisplay_IsPitchingAward(void *);
 void PlayerNameCard_ShowRecordWithPosition(void *, void *);
 void PlayerNameCard_ShowRecord(void *, void *);
-void *RankNumber_New(void *);
 void RankNumber_Place(void *, s32, s32);
-void RankNumber_SetRank(void *, s32);
-void *NumberText_Create(void *, s32, s32);
-void NumberText_SetColor(void *, s32);
-void NumberText_SetAverage(void *, s32, s32);
 void NumberText_SetEra(void *, s32, s32);
 s32 PlaceNumberHolder_Access(s32 *);
 typedef struct VObjDel44E4D4 VObjDel44E4D4;
@@ -563,8 +560,6 @@ void AllStarRow_Build(void *self_) {
 }
 #pragma dont_inline reset
 
-void* AllStar_GetVoteCandidate(void);
-extern void AwardEntry_HasTeam(void*);
 void AllStarRow_HasCandidate(void) {
     AwardEntry_HasTeam(AllStar_GetVoteCandidate());
 }
@@ -583,7 +578,6 @@ extern s32 lbl_1_data_150040[];
 s32 PlaceNumberHolder_Access(s32 *);
 void AllStarRow_HasCandidate(void);
 void Window_AddPicture(void *, s32, s32, s32, s32);
-void Window_FlushBatch(void *);
 void *NodeHolder_Access(void *);
 int AllStarRow_ShowCandidate(s32 self_, void *a, s32 b, s32 c, s32 d) {
     u8 *self = (u8 *)self_;
@@ -716,7 +710,6 @@ static inline void VClsE0_call3C(void *o) { ((VClsE0 *)o)->vf3C(); }
 static inline void VCls5B9_del(void *o) { ((VCls5B9 *)o)->vf08(1); }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_150098[34] = {

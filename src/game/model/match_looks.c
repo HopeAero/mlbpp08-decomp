@@ -3,6 +3,12 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "engine/math/vec.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/model/match_looks.h"
+#include "game/model/model.h"
+#include "game/model/model_set.h"
+#include "game/sound/commentary_queue.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -40,12 +46,10 @@ static inline void advance115034(S115034 *p) {
         p->count[i] = 0;
     }
 }
-extern void *MotionFiles_Get(void);
 extern u8 lbl_1_data_24B60[];
 extern s32 gModelDetail;
 extern s32 ModelFiles_IsPlayerUniformReady(void *, s32, s32);
 
-u8 *Look_GetCameramanUniform(void);
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { V3_11AA64 v; s32 pad; V3_11AA64 w; s32 pad2[7]; } Pair_11AA64;
 typedef struct { u8 pad0[0x30]; s32 owner; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -331,7 +335,6 @@ struct SeqVecRef {
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *Look_GetTeamUniform(s32);
 extern "C" void ModelFiles_LoadCrewUniform(void *, void *, s32);
 extern "C" void ModelFiles_LoadPlayerUniform(void *, void *, s32, s32);
 #pragma cplusplus reset
@@ -342,7 +345,6 @@ typedef struct SeqHost153368 {
     u8 pad40[0x4C - 0x40];
     SeqSm sm;
 } SeqHost153368;
-extern "C" s32 Look_GetFaceModel(void *);
 extern "C" void ModelFiles_LoadCrewFace(void *, s32, s32);
 typedef struct SeqHost1517E0 {
     u8 pad0[0x38];
@@ -695,7 +697,6 @@ typedef struct BitPacker8300 {
 
 #pragma dont_inline reset
 
-extern void *MotionFiles_Get(void);
 extern void MotionFiles_LoadBattingForm(void *, s32, s32);
 
 extern void MotionFiles_LoadPitchingForm(void *, s32, s32);
@@ -957,7 +958,6 @@ extern void MotionFiles_LoadPitchingForm(void *, s32, s32);
 
 #pragma optimize_for_size reset
 
-extern void Model_SetDetail(void*, s32);
 
 #pragma dont_inline on
 
@@ -1021,7 +1021,6 @@ struct VecS14DACC { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-void* MatchLooks_Get(void);
 extern void* gMatchLooks[];
 
 /* Gives the loader of the faces, uniforms and forms of everybody in a match. */
@@ -1247,11 +1246,7 @@ extern "C" void MatchLooks_BeginForms(SeqHost *arg0) {
     arg0->sm.call();
 }
 
-extern "C" void *MotionFiles_Get();
 extern "C" void MotionFiles_LoadBattingForm(void *, s32, s32);
-extern "C" s32 PitchingForm_GetSecondForm(s32);
-extern "C" s32 PitchingForm_GetThirdForm(s32);
-extern "C" s32 PitchingForm_GetFourthForm(s32);
 /* Asks for the batting stance of the next one of the nine batters. */
 extern "C" void MatchLooks_LoadBattingForm(SeqHost153368 *arg0) {
     s32 i;
@@ -2028,7 +2023,6 @@ extern "C" void MatchLooks_WaitCelebrationFace(SeqHost *arg0) {
     }
 }
 
-extern "C" s32 Look_GetCameramanFace(void);
 /* Asks for the face of the cameraman of the celebration. */
 extern "C" void MatchLooks_LoadCameramanFace(SeqHost *arg0) {
     s32 i;
@@ -2384,7 +2378,6 @@ extern f32 lbl_1_bss_8398;
 extern f32 lbl_1_bss_839C;
 extern f32 *Camera_GetEye();
 extern void Model_GetBonePosition(void *, void *, s32);
-extern f32 Vec_GetDistance(void *, void *);
 /* Gives each character less detail the farther it is from the camera, taking the zoom into account. */
 void ModelDetail_UpdateAll(u8 *arg0) {
     s32 lvl;

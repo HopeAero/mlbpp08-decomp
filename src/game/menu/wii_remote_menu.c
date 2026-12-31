@@ -7,7 +7,20 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pitching_practice_panel.h"
-extern void Node3D_Destroy();
+#include "engine/gfx/render_state.h"
+#include "engine/math/math.h"
+#include "engine/scene/node3d.h"
+#include "engine/system/scene.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/strength_chart.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/rules_menu.h"
+#include "game/menu/wii_remote_menu.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/ui/travel_map.h"
+#include "game/sound/commentary_queue.h"
+#include "game/ui/number_text.h"
 
 extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
@@ -42,18 +55,12 @@ public:
 };
 #pragma cplusplus reset
 
-extern s32 Screen_IsEnterOver(void *);
 extern s32 Engine_GetSound(void);
 extern void Sound_PlayMusic(s32, s32, s32);
-extern void *Scene_GetManager(void);
-extern s32 fn_1_DA32C(void *);
-extern void Scene_ShowBackground(void *);
-extern void MenuScreen_Build(void *);
 
 extern void Screen_SetState(void *, s32);
 
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
-f32 Commentary_GetBallHeight(void);
 
 #pragma dont_inline on
 
@@ -165,7 +172,6 @@ f32 Commentary_GetBallHeight(void);
 
 #pragma dont_inline reset
 
-extern f32 Math_GetAbsoluteFloat(f32);
 
 #pragma push
 #pragma opt_lifetimes off
@@ -354,7 +360,6 @@ struct ModeScreen_19F254 {
 extern "C" {
 void WiiRemoteMenu_BuildParts(ModeScreen_19F254 *);
 void WiiRemoteMenu_AnimateCards(ModeScreen_19F254 *);
-void *Math_SetVec4(void *, f32, f32, f32);
 void Math_ClearVec4(void *);
 void Math_CopyVec4_F118(void *, void *);
 extern u8 *gGameState;
@@ -384,10 +389,6 @@ static s32 pulseWait_19F254 = 120;
 const u32 lbl_1_rodata_13E80[2] = { 0xB3, 0 };
 
 extern "C" {
-void MenuScreen_Create(void *);
-void Scene_Init(void *);
-void Camera_Create(void *);
-void Node3D_Init(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void Picture_ClearDescription(void *);
 extern void *lbl_1_data_3F5E4[];
@@ -459,7 +460,6 @@ extern "C" void *WiiRemoteMenu_Create(void *screen) {
 #pragma cplusplus reset
 #pragma cplusplus on
 struct Deleted_19F490 { virtual ~Deleted_19F490(); };
-extern "C" void fn_1_E4D1C(void *);
 #define RELEASE_19F490(p) \
     if (p) { \
         delete (Deleted_19F490 *)(p); \
@@ -493,10 +493,8 @@ extern "C" void WiiRemoteMenu_Release(ModeScreen_19F254 *self) {
 #undef RELEASE_19F490
 #pragma cplusplus reset
 
-extern void *WiiRemoteMenu_Create(void *);
 
 extern void fn_1_16070(void *, s32);
-extern void MenuScreen_Init(void *);
 #pragma cplusplus on
 
 extern "C" void WiiRemoteMenu_Init(Obj19F738Cls *arg0) {
@@ -505,7 +503,6 @@ extern "C" void WiiRemoteMenu_Init(Obj19F738Cls *arg0) {
 }
 #pragma cplusplus reset
 
-void Scene_SetFiles(void *, void *, s32);
 void WiiRemoteMenu_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)lbl_1_rodata_13E80, 1);
     Screen_SetState(arg0, 2);
@@ -523,7 +520,6 @@ void WiiRemoteMenu_Build(void *arg0) {
 
 void WiiRemoteMenu_FadeInCards(void *);
 
-void Screen_UpdateEnter(void *);
 void WiiRemoteMenu_UpdateEnter(void *arg0) {
     WiiRemoteMenu_AnimateCards(arg0);
     WiiRemoteMenu_FadeInCards(arg0);
@@ -538,12 +534,9 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 void Scene_SaveCursor(void *, s32, s32);
 void Match_SetGameMode(s8);
-void fn_1_7580E8(s32);
 Spot_19F254 *Layout_GetPlace(s32, u32);
-void *MainMenu_GetHelpText(s32);
 void HelpBox_SetText(void *, void *);
 void WiiRemoteMenu_SortCards(u8 *);
-f32 Math_GetAbsoluteFloat(f32);
 f32 WiiRemoteMenu_WrapAngle(f32);
 void Node3D_SetRotationY(void *, f32);
 void Screen_SetQuadAlpha(void *, f32);
@@ -708,7 +701,6 @@ s32 WiiRemoteMenu_IsEnterOver(void *arg0) {
     return 0;
 }
 
-extern s32 Screen_IsLeaveOver(void *);
 s32 WiiRemoteMenu_IsLeaveOver(void *arg0) {
     if (Screen_IsLeaveOver(arg0) && *(f32 *)((u8 *)arg0 + 0x29AC) >= 1.0f) {
         return 1;
@@ -719,7 +711,6 @@ s32 WiiRemoteMenu_IsLeaveOver(void *arg0) {
 extern "C" {
 s32 Engine_GetRootNode(void);
 void Camera_SetLookAt(void *, void *, void *, void *);
-void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
 void Picture_SetData(void *, void *);
@@ -731,13 +722,11 @@ void Node3D_SetScale(void *, void *);
 void Node3D_SetX(void *, f32);
 void Node3D_SetY(void *, f32);
 void Node3D_SetZ(void *, f32);
-void Node3D_SetIgnoreParent(void *, s32);
 void TexQuad_SetIgnoreParent(void *, s32);
 void TexQuad_SetSize(void *, f32, f32);
 void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
 void *TexQuad_GetRenderState(void *);
 void *TexQuad_GetModel(void *);
-void RenderState_SetBlend(void *, s32);
 u16 fn_1_D0824(void *);
 u16 fn_1_D082C(void *);
 u16 MainMenu_GetRectRight(void *);
@@ -930,7 +919,6 @@ extern "C" void WiiRemoteMenu_BuildParts(ModeScreen_19F254 *self) {
 #pragma cplusplus on
 extern "C" {
 void *Node3D_GetScale(void *);
-f32 Math_SinFloat(f32);
 void Node3D_SetRotationZ(void *, f32);
 Vec4_19F254 *Node3D_GetRotation(void *);
 }
@@ -1128,10 +1116,7 @@ f32 WiiRemoteMenu_WrapAngle(f32 arg0) {
 }
 
 extern void __destroy_arr();
-extern void Node3D_Destroy();
 extern void Camera_Destroy();
-extern void Scene_Destroy();
-extern void MenuScreen_Destroy();
 void *WiiRemoteMenu_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
         __destroy_arr(arg0 + 0x33A0, Node3D_Destroy, 0xF0, 8);
@@ -1150,26 +1135,12 @@ void *WiiRemoteMenu_Destroy(u8 *arg0, int arg1) {
     return arg0;
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -1184,12 +1155,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_3F5E4[55] = {
     0, 0, (void *)WiiRemoteMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)WiiRemoteMenu_Release, (void *)WiiRemoteMenu_Init, (void *)Screen_AreFilesReady, (void *)WiiRemoteMenu_LoadFiles,

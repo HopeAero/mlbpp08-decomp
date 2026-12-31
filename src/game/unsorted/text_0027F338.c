@@ -1,9 +1,9 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/ui/talk_log.h"
 extern s8 lbl_1_bss_EAD4;
 extern u32 lbl_1_bss_EA60[];
-void TalkLogLine_Clear(void *arg0);
 
 void fn_1_27F338(void) {
     if (!lbl_1_bss_EAD4) {

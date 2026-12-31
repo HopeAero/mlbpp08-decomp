@@ -5,6 +5,17 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/league/league_schedule.h"
+#include "game/season/day_simulator.h"
+#include "game/season/player_generator.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/schedule.h"
+#include "game/season/schedule_maker.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/calendar_month.h"
+#include "game/season/ui/calendar_title.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/stretch_frame.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -21,7 +32,6 @@ typedef struct RetireRule {
 typedef struct CalendarEvents4 { s32 id[4]; } CalendarEvents4; /* March exhibition events 16-19 */
 extern const u8 lbl_1_rodata_3F1A0[16];
 extern void *Season_GetCalendar(void);
-extern s32 Season_GetShortYear(void);
 extern s32 Season_GetDaysInMonth(void *, s32, s32);
 
 /* First and last day of a week of the season calendar. */
@@ -50,8 +60,6 @@ static inline s32 WeekEndDay(s32 week) {
     }
     return day + 6;
 }
-
-extern void *Season_GetUserTeam(void);
 
 #pragma cplusplus on
 struct RetirePlayerList { virtual s32 Count(); }; /* the season retire candidates */
@@ -94,8 +102,6 @@ typedef void (Obj63999C::*Obj63999CFn)();
 #pragma cplusplus reset
 extern s32 BracketLine_IsTeam(void *, s32);
 extern u8 lbl_1_data_155190[];
-extern void TeamList_CreateCopy(void *, void *);
-extern void TeamList_Destroy(void *, int);
 #pragma cplusplus on
 struct VObj624D54 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -125,7 +131,6 @@ extern void Pane_SetPos(void *, void *);
 extern s32 Season_CalcEventDate(void *, s32, s32);
 extern void fn_1_547984(void);
 extern void ScrollList_Update(void);
-extern s32 CalendarMonth_GetShownMonth();
 extern void *CursorFrameHolder_Access(void *);
 #pragma cplusplus on
 class L62EB20_Obj {
@@ -184,9 +189,6 @@ static inline u8 *fn_1_slotGet(u8 slot, s32 a, s32 b) { u8 s = slot; return Stan
 static inline void fn_1_62B924_u8(u8 k, s32 a) { Standings_GetLeagueRow((void *)k, a); }
 extern const s32 gParkPictureLayouts[38];
 extern s32 gParkPictureIds[76];
-#pragma cplusplus on
-extern "C" void *ScrollListBase_GetLayerNode(void *, int);
-#pragma cplusplus reset
 void *CalendarRowPtr_GetRow(void *);
 #pragma cplusplus on
 class VCls40 {
@@ -224,7 +226,6 @@ extern void *Window_New();
 #include "unk8003E330.h"
 #include "pair.h"
 
-
 #pragma push
 #pragma ppc_iro_level 0
 
@@ -245,7 +246,6 @@ extern void *Window_New();
 #pragma dont_inline reset
 
 extern "C" s32 SeasonAwardEntry_IsForPlayer(void *, int);
-extern "C" void AwardEntry_ClearPlayer(void *);
 
 #pragma use_lmw_stmw on
 
@@ -296,7 +296,6 @@ typedef struct RankEntry {
     s32 rank;
     s32 value;
 } RankEntry;
-
 
 #pragma dont_inline on
 
@@ -714,11 +713,7 @@ static inline void H6158DC(void *p) { ((U6158DC *)p)->vf10(1); }
 
 #pragma optimization_level reset
 
-int TeamList_Create();
-int TeamList_Add();
-int TeamList_Clear();
 s32 Postseason_GetQualifierNow(s32 x);
-void *Postseason_BreakTie(void *arg0);
 u8* Standings_GetLeagueRow(void *arg0, s32 arg1);
 s32 Team_GetDivision(void *arg0);
 #pragma use_lmw_stmw on
@@ -755,7 +750,6 @@ static inline void b617C10(void *o, s32 x) { ((V617C10 *)o)->v10(x); }
 
 #pragma dont_inline reset
 
-void TieList_End(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -775,8 +769,6 @@ void TieList_End(void *, void *);
 typedef struct { s32 val; s32 id; } Cand619260;
 typedef struct { s32 w[6]; } List619260;
 
-void PostseasonSeed_Copy(void *arg0, void *arg1);
-void Schedule_PlaceDivisionSeries(void);
 void Postseason_MarkDivisionSeriesSetUp(s32 arg0, s32 arg1);
 
 #pragma dont_inline on
@@ -1039,7 +1031,6 @@ extern u8 *Standings_GetLeagueRow(void *, s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 extern "C" {
-void *Season_GetUserTeam(void);
 }
 #define B2D(p) (*(s8 *)((u8 *)(p) + 0x2d))
 
@@ -1447,9 +1438,7 @@ struct V629068 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct O629068 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 struct S629068 { u8 pad0[0x8B0]; void *m8B0; void *m8B4; void *m8B8[31]; };
 extern "C" void CalendarList_Fill(u8 *self);
-extern "C" void ScrollListBase_AddRowNode(void *self, void *arg1, s32 flag);
 extern "C" int CalendarRowPtr_Get(int* arg0);
-extern "C" void ScrollListBase_SetPageCounterColor(u8 *arg0, void *arg1);
 extern "C" void ScrollListBase_ShowPageCounter(u8 *arg0, void *arg1, void *arg2);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *arg0, void *arg1, void *arg2, s32 arg3);
 extern "C" int CursorFrameHolder_Get_38AA84(int* arg0);
@@ -1458,12 +1447,8 @@ extern "C" s32 CursorFrame_SetSize(...);
 extern "C" void SeasonLayout_GetPictureSpanByPair(void *arg0, void *arg1, s32 *arg2);
 extern "C" void CursorFrame_SetKind(u8 *arg0, s32 arg1);
 extern "C" void CursorFrameHolder_Set(void **arg0, void *);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CalendarRowPtr_Reset(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
-extern "C" void *CalendarEventRow_New(void *arg0);
 extern "C" void Window_AddPanelByPair(void *, s32, s32 *, s32, s32);
-extern "C" void ScrollListBase_GetBackNode(void *arg0);
-extern "C" void *ScrollListBase_GetContentNode(void *arg0);
 extern "C" void ScrollList_Build(void *arg0);
 s32 lbl_1_data_155C98 = 0x40051DDC;
 s32 lbl_1_data_155CA0[2] = { 0x400000F8, 0x400000FC };
@@ -1530,12 +1515,6 @@ void CalendarList_SetEntry(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 4) = arg2;
 }
 
-extern void ScrollListBase_ClearCustomSteps(void);
-extern void ScrollListBase_Init(void);
-extern void ScrollListBase_InitClip(void);
-extern void ScrollListBase_IsActive(void);
-extern void ScrollListBase_SetPosition(void);
-extern void ScrollListBase_SetVisible(void);
 extern void ScrollList_GetMovedFlag(void);
 extern void ScrollList_IsCursorActive(void);
 extern void ScrollList_IsFocusedObject(void);

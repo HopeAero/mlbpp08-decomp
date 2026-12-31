@@ -9,7 +9,13 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
-void *SeasonSceneQueue_GetOrCreateContext(void);
+#include "game/roster/pitch_chart.h"
+#include "game/season/player_generator.h"
+#include "game/season/season_mode_task.h"
+#include "game/season/season_scenes.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 
 extern void *ArrangeExportTask_New(void);
 extern void *Season_GetData(void);
@@ -43,8 +49,6 @@ void *OfficeGameWeather_Create(void *, void *, void *);
 s32 OfficeGameWeather_Build(void *);
 #pragma optimize_for_size on
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
-extern void NumberText_SetColor(void *, s32);
 
 #pragma dont_inline on
 
@@ -139,10 +143,8 @@ void Math_ClearVec4(f32 *);
 #pragma dont_inline off
 #pragma inline_depth(8)
 typedef struct { f32 v[4]; } V6952B0 __attribute__((aligned(16)));
-void Screen_CreatePanel(void);
 void Panel_SetOpacity(void *, f32);
 void NumberText_SetAlign(void *, s32);
-void *NumberText_Create(void *, s32, s32);
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -255,7 +257,6 @@ void *SurfBuilder_Create(s32);
 void SurfBuilder_AddFromFile(void *, s32, u32);
 void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 int SurfBuilder_Build(void *, s32);
-void *SeasonTeamCell_New(void *, s32, s32);
 void Layout_LoadPoint(void *, s32, s32);
 }
 extern "C" s32 OfficeGameWeather_Build(void *self_) {
@@ -341,11 +342,9 @@ void OfficeGameWeather_GetLogoPosition(void *arg0) {
     Layout_LoadPoint(arg0, 0x7A, 0x4004F540);
 }
 
-void* SeasonModeTask_Get(void);
 extern void* gSeasonModeTask[];
 void *SeasonModeTask_Create(void *);
 s32 Season_StartMode(u8 *);
-void SeasonModeTask_Close(void);
 void *SeasonModeTask_Open(void *arg0) {
     if (gSeasonModeTask[0] != 0) {
         return gSeasonModeTask[0];
@@ -436,8 +435,6 @@ void SeasonModeTask_Release(u8 *arg0) {
     extern void MatchPlayerRecordCache_Close(void);
     extern void *TeamGrowth_Get(void);
     extern void TeamGrowth_Free(void);
-    extern void *LineupBackup_Get(void);
-    extern void LineupBackup_Free(void);
     extern void Season_ClearTeamsPlayed(void);
     extern void ModeMatch_Get(void);
     extern void ModeMatch_Reset(void);
@@ -504,7 +501,6 @@ s32 SeasonModeTask_GetArrangeExport(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x3C);
 }
 
-extern void *SeasonSceneQueue_GetContext(void);
 void *SeasonModeTask_GetSceneQueue(void) {
     return SeasonSceneQueue_GetContext();
 }
@@ -527,8 +523,6 @@ s32 SeasonUserGameTime_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern void Schedule_GetUserGameTime(void);
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

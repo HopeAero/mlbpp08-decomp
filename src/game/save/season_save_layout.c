@@ -1,9 +1,9 @@
 /* Functions from 0x000653C4 to 0x000654AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/save/save_jobs.h"
 
 extern void SlotSaveLayout_Destroy(void*, int);
-extern void SlotSaveLayout_Create(void *);
 extern u8 lbl_1_data_7010[56];
 void *SeasonSaveLayout_Create(void *arg0) {
     SlotSaveLayout_Create(arg0);

@@ -20,6 +20,13 @@
 #include "game/match/match_queries.h"
 #include "game/match/match_setup.h"
 #include "game/match/recorded_camera.h"
+#include "game/menu/ability_plate.h"
+#include "game/model/plate_group.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_learn.h"
+#include "game/system/mode_checks_and_memory.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -32,9 +39,6 @@ typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad75
 extern u8 Player_GetOwnPitchType(void *);
 extern u8 Player_GetFielding(void *);
 extern u8 Player_GetPitchType(void *, u8);
-extern s32 fn_1_18A72C(void);
-extern s32 Match_IsPracticeMode(void);
-extern s32 SuccessMatch_IsChallenge(void);
 
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -45,7 +49,6 @@ static inline int Ready7537B4(u8 *p) {
     s32 b = CelebrationCast_Update(p + 0x1ab0);
     return a && b;
 }
-extern void *Stadium_Get(void);
 
 #pragma cplusplus on
 class V77499C {
@@ -79,7 +82,6 @@ extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern u8 *gGameState;
 extern void *gAtBat[];
-extern u8 Math_ClampInt(s32, s32, s32);
 
 typedef struct V3_774C8C { s32 x, y, z; } V3_774C8C;
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
@@ -106,18 +108,11 @@ public:
 };
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
-extern s32 Rand_Range(s32);
-extern s32 Match_IsSuccessMode(void);
 
 #pragma dont_inline on
 
-extern u8 fn_1_17C268(void);
-s32 Match_IsHomeRunMode(void);
 extern void Sound_PlayForBatter(s32);
-extern s32 Match_CountsForStats(void);
 extern u8 Player_GetMainPosition(void *);
-extern u8 fn_1_762E0(void *);
-extern u8 Player_GetOrigin(void *);
 #pragma auto_inline off
 /* State of the at-bat and of the game, read by offset until their layouts are known. */
 /* The alignment belongs to the struct: on the typedef it turns the optimizer off. */
@@ -463,7 +458,6 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma dont_inline reset
 
-extern void *Announcer_Get(void);
 
 #pragma dont_inline on
 
@@ -490,7 +484,6 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
 
 #pragma use_lmw_stmw reset
 
-extern s8 Player_HasWildTrait(void *);
 /* With three balls a careful pitcher may give up the strike zone. */
 static inline BOOL avoidsWalk(void) {
     return gameState->balls == 3 && Player_HasWildTrait(gameState->pitcher);
@@ -507,8 +500,6 @@ static inline BOOL throwsStrike(s32 speed) {
     return strike;
 }
 
-extern s32 Match_IsSuccessMode();
-extern s32 Rand_Range();
 
 #pragma dont_inline on
 
@@ -608,7 +599,6 @@ extern void AtBatScene_HideBall(void *);
 
 #pragma dont_inline reset
 
-s32 Match_IsHomeRunMode(void);
 
 #pragma dont_inline on
 
@@ -827,8 +817,6 @@ typedef struct Hist735098 {
 } Hist735098;
 #pragma fp_contract off
 #pragma opt_common_subs off
-extern f32 Math_GetPointDistance(f32, f32, f32, f32);
-extern s32 Match_IsFullMatch(void);
 extern u8 Player_GetPositionFit(void *, u32);
 extern void Input_StartRumble(s32, s32, s32, s32);
 /* Rolls whether a pitch gets past the catcher, as a wild pitch or a passed ball. */
@@ -975,7 +963,6 @@ extern void AtBatScene_HideBall(void *);
 extern void CommentaryTask_CallHitByPitch(s32);
 extern u8 Bases_HasScoringRunner(void);
 extern s32 CommentaryTask_Get();
-extern void *Announcer_Get(void);
 extern void Announcer_CallForcedRun(void *);
 /* whether the pitch hits the batter: feet, body or head */
 s32 AtBat_CheckHitByPitch(void) {
@@ -1095,7 +1082,6 @@ extern s32 Trait_IsPoorCloserActive(void);
 extern s32 Trait_IsPoorSetPositionActive(void);
 extern s8 Trait_GetVersusLefty(void);
 extern s8 Trait_IsCarelessActive(void);
-extern s8 Player_HasIntimidatingHitterTrait(void *);
 static const u8 s_throwCost[8] = { 5, 3, 2, 2, 1, 0, 0, 0 };
 /* takes from the pitcher the stamina that this pitch costs */
 void Pitcher_SpendStamina(void) {
@@ -1153,7 +1139,6 @@ void Pitcher_SpendStamina(void) {
 }
 #pragma fp_contract reset
 #pragma fp_contract off
-extern s8 Player_GetPitchMixTrait(void *);
 extern s8 Trait_CalcStrongFinish(void);
 extern s8 Trait_CalcSlowStart(void);
 extern u8 Trait_IsPinchPitchingActive(void);

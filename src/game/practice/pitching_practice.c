@@ -14,6 +14,9 @@
 #include "game/match/match_queries.h"
 #include "game/match/match_setup.h"
 #include "game/match/recorded_camera.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_learn.h"
+#include "game/system/mode_checks_and_memory.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -24,8 +27,6 @@ typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad75
 #define batterSlots ((BatterSlots *)((u8 *)gAtBat[0] + 0x30000))
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
 void AtBat_LeaveForState(u8 arg0);
-extern s32 fn_1_18A72C(void);
-extern s32 Match_IsPracticeMode(void);
 extern void Input_ReadAtBat(void);
 
 #pragma cplusplus on
@@ -100,8 +101,6 @@ public:
 };
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
-extern s32 Rand_Range(s32);
-extern s32 Match_IsSuccessMode(void);
 
 #pragma dont_inline on
 
@@ -476,7 +475,6 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
 
 #pragma use_lmw_stmw reset
 
-extern s8 Player_HasWildTrait(void *);
 /* With three balls a careful pitcher may give up the strike zone. */
 static inline BOOL avoidsWalk(void) {
     return gameState->x1B == 3 && Player_HasWildTrait(gameState->x19FA0);
@@ -493,8 +491,6 @@ static inline BOOL throwsStrike(s32 speed) {
     return strike;
 }
 
-extern s32 Match_IsSuccessMode();
-extern s32 Rand_Range();
 
 #pragma dont_inline on
 
@@ -913,7 +909,6 @@ void PitchingPractice_ScoreThrow(void) {
 #define P7287F8 (*(u8 **)gAtBat + 0x30000)
 /* Pitching practice: moves the target towards its next place, faster as the practice goes on. */
 void PitchingPractice_MoveTarget(void) {
-    extern s32 Match_IsPracticeMode(void);
     extern u8 Input_IsStickChosen(s32);
     extern void CpuPitch_PickDecoySpot(void);
     f32 s;
@@ -975,7 +970,6 @@ const f32 rate728A34[10] = { 1.0f, 1.0f, 0.75f, 0.75f, 1.0f, 1.0f, 1.0f, 0.75f, 
 #define P728A34 (*(u8 **)gAtBat + 0x30000)
 /* Pitching practice: sets the size of the target for this throw and tells whether it is the small one. */
 s32 PitchingPractice_SetTargetSize(void) {
-    extern s32 Match_IsSuccessMode(void);
     *(f32 *)(P728A34 + 0x79B4) = rate728A34[(u8)(P728A34[0x7998] % 10)];
     if (Match_IsSuccessMode()) {
         if (*(s16 *)(P728A34 + 0x79A6) < 9) {

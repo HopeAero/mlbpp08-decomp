@@ -7,6 +7,21 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/game_root.h"
+#include "engine/gfx/camera.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/menu/season_growth_menu.h"
+#include "game/season/season_match_bonus.h"
+#include "game/season/team_score_list.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/scroll_window.h"
+#include "game/ui/stretch_frame.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -57,7 +72,6 @@ struct Ptmf646A48 {
     void (Ptmf646A48::*pmf)();
 };
 #pragma cplusplus reset
-extern void UniformPainter_Create(void *);
 extern void ModelFiles_CreateMemory(void *, s32, s32);
 extern void *lbl_1_data_157BC0[];
 extern void ListCursor_Create(void *);
@@ -69,21 +83,17 @@ extern void SeasonScreen_Create(void *);
 /* Screen object that owns the widgets freed by DraftRosterSummaryMenu_Release. */
 class Obj657618 { public: virtual ~Obj657618(); virtual void vf08(s32); };
 #pragma cplusplus reset
-extern void UniformPainter_Destroy(void *, int);
 void ListCursor_Destroy(void *, int);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern void *Window_New(void);
 extern void Pane_SetPos(void *, void *);
-void *SeasonSetup_Get(void);
 s32 Season_GetPlaceRecord(s32);
 extern void *Text_GetSeasonText(s32, s32);
 extern void HelpBox_SetText(void *, void *);
 extern void SeasonScreen_Init(void *);
-void* fn_1_E4D1C();
 #pragma cplusplus on
 extern "C" void SeasonScreen_Init(void *);
 #pragma cplusplus reset
@@ -135,14 +145,10 @@ struct VObj64B {
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
 void SeasonScreen_Refresh(void *);
 void fn_1_14348(void *);
 extern void *memset(void *, int, unsigned long);
 void fn_1_17308(void *);
-void UniformView_Show(void *, s32);
 void *ModelFiles_Get(void);
 void Model_LoadFiles(void *, s32);
 
@@ -163,7 +169,6 @@ int SeasonScreen_AreFilesReady(void);
 #pragma cplusplus on
 
 /* split prep (SeasonOptionsMenu_Create): */
-extern "C" void* SeasonGrowthMenu_Destroy(void* arg0, int arg1);
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -181,7 +186,6 @@ extern "C" void* SeasonGrowthMenu_Destroy(void* arg0, int arg1);
 
 #pragma cplusplus on
 extern "C" void SeasonScreen_Build(void *);
-extern "C" void Screen_AddTitle(void *, s32, u32);
 
 #pragma cplusplus on
 
@@ -550,22 +554,16 @@ extern "C" void ExpansionMenu_DrawCursor(void *self, int arg1) {
 struct V64B9A0 { f32 x, y; } __attribute__((aligned(16)));
 extern "C" {
 void *Screen_GetLayer(void *, int);
-void *SeasonButton_New(void *, s32);
-void *Screen_CreatePanel(void *, s32);
 s32 Rect_GetWidth(void *);
 s32 Rect_GetHeight(void *);
 void ExpansionMenu_BuildFigures(u8 *);
-void *Window_New(void);
 void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
-void *SeasonSetup_Get(void);
 void *SeasonSetup_FindTeamEntryByCode(void *, s32);
 void *SeasonSetup_GetShownTeam(void *, void *);
-void *TeamName_Create(void *, s32, s32);
 u8 *fn_1_2B9FAC(s32);
 s32 Season_GetPlaceRecord(s32);
 void TeamName_Show(void *, void *, s32, void *);
 void *HelpBox_New(void *, s32, s32);
-void *CursorFrame_New(void *, s32);
 }
 #pragma opt_lifetimes off
 #pragma cplusplus on
@@ -651,15 +649,12 @@ struct V64BCF8 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" {
 s32 Screen_GetPixelWidth(void *);
 s32 Screen_GetPixelHeight(void *);
-void Math_SetRect(R64BCF8 *, f32, f32, f32, f32);
 void UniformPainter_Load(void *, s32);
-void *UniformView_Create(void *);
 void *Math_SetVec4(V64BCF8 *, f32, f32, f32);
 void *UniformView_GetModel(void *);
 void Model_SetRotation(void *, void *);
 void *fn_1_46D38(void *);
 void Camera_SetEye(void *, void *);
-void Camera_SetOffset(void *, f32, f32);
 void Camera_SetScissor(void *, R64BCF8 *);
 }
 extern "C" void Uniform_BuildExpansionTeam(u8 *arg0, s32 arg1);
@@ -701,21 +696,7 @@ extern "C" void ExpansionMenu_BuildFigures(u8 *self) {
 }
 #pragma cplusplus reset
 
-extern void *UniformPainter_Get(void);
 extern u8 *fn_1_2B9FAC(s32);
-extern void UniformPainter_SetInitial(void *, s32, u8);
-extern void UniformPainter_SetCap(void *, s32, u8);
-extern void UniformPainter_SetBrim(void *, s32, u8);
-extern void UniformPainter_SetLetterColor(void *, s32, u8);
-extern void UniformPainter_SetSleeves(void *, s32, u8);
-extern void UniformPainter_SetUpper(void *, s32, u8);
-extern void UniformPainter_SetLower(void *, s32, u8);
-extern void UniformPainter_SetNumberColor(void *, s32, u8);
-extern void UniformPainter_SetNumberOutline(void *, s32, u8);
-extern void UniformPainter_SetLineColor(void *, s32, u8);
-extern void UniformPainter_SetLineType(void *, s32, u8);
-extern void UniformPainter_Paint(void *, s32);
-extern void *UniformPainter_GetUniform(void *, s32);
 extern void *UniformView_GetModel(void *);
 extern void Model_SetUniform(void *, void *);
 /* Paints the uniform of one of the two expansion teams and puts it on its figure. */
@@ -739,27 +720,12 @@ void Uniform_BuildExpansionTeam(u8 *arg0, s32 arg1) {
     Model_SetUniform(UniformView_GetModel(*(void **)(arg0 + 0x2c3c + arg1 * 4)), UniformPainter_GetUniform(mgr, arg1));
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -778,12 +744,7 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
 extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const f32 lbl_1_rodata_3FDD0[4] = { 1.0f, 118.0f, 0.13962634f, 0.0f };
 void *lbl_1_data_157BC0[60] = {
     0, 0, (void *)ExpansionMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

@@ -5,6 +5,26 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_menu.h"
+#include "game/life/life_school_panel.h"
+#include "game/life/life_stat_readers.h"
+#include "game/life/life_talk_call.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/model/model_set.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/menu/shared_screens.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 
 typedef struct FilePair41C470 { s32 file[2]; } FilePair41C470;
 typedef struct S1D550 { u8 pad0[4]; u32 unk4; u8 pad8[9]; u8 unk11; u8 pad12[0x1E]; } S1D550;
@@ -61,8 +81,6 @@ class Cls41C35C { public:
 /* the sound of every option of the page */
 static s32 optionSounds41AD[5] = { 17, 18, 19, 20, 21 };
 void LifeStepStack_Run(void *, void *, s32);
-void *CharacterViews_Create(void *, s32);
-void LifeMenu_GetBackdrop(void);
 s32 LifeBackdrop_GetFile(void);
 void LifeStepStack_GoNext(void *);
 typedef struct S41C3 { s32 a, b, c; } S41C3;
@@ -77,19 +95,13 @@ void fn_1_41CCE4(void);
 void fn_1_41CCE8(void);
 
 void TalkScreen_Release(void *);
-void Screen_StartBuild(void *);
 s32 Life_GetAgent(void *);
 s32 LifeStoryPicture_GetFile(s32);
-void fn_1_230268(void *);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 
-void fn_1_17308(void *);
 extern void LifeStepStack_GoNext(void *);
 extern void LifeStepStack_GoNextOuter(void *);
 extern void CharacterViews_LoadFiles(void *);
 extern int CharacterViews_WaitFiles(void *);
-void *LifeTalkCalls_New(void *);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -106,7 +118,6 @@ struct V41A004 { virtual void d8(); virtual void d12(); virtual void d16(); virt
 #undef CALL41A004
 #pragma cplusplus reset
 
-extern void *TalkScreen_Create(void *);
 extern void PanelHolder_Init(void *, int);
 extern void HelpBoxHolder_Init(void *, int);
 extern void LifePlayerBoxHolder_Init(void *, int);
@@ -237,7 +248,6 @@ void LifeTalkScreen_CreateCalls(void *arg0) {
 }
 
 void LifeTalkInserts_New(void *, s32, s32);
-void *SpeechWindows_New(void *);
 void SpeechWindows_SetScreen(void *, void *, s32);
 void LifeTalkScreen_CreateInserts(void *arg0) {
     LifeTalkInserts_New(arg0, M2C_FIELD(arg0, s32 *, 0x2B98), M2C_FIELD(arg0, s32 *, 0x2B9C));
@@ -293,13 +303,9 @@ s32 LifeStoryPicture_New(s32, s32);
 s32 LifePlayerBox_New(s32, void *);
 void LifePlayerBoxHolder_Set(void *, s32);
 void LifePlayerBox_SetValues(void *, I41AF70 *);
-void *LifePortraitFrame_New(void *, s32, s32);
-void *Screen_CreatePanel(void *, s32);
 void PanelHolder_Set(void *, void *);
 void *BigText_Add(void *, s32, s32, s32, s32);
 void *LifeContactPlate_New(s32, s32);
-u32 LifePortraitFrame_GetNamePlace(void *);
-u32 LifePortraitFrame_GetFacePlace(void *);
 void *LifeTalkFace_New(s32);
 }
 extern const s32 lbl_1_rodata_14CE8;
@@ -307,7 +313,6 @@ extern "C" void LifeBackdropHolder_Set(void *a0, void *a1);
 extern "C" void LifeStoryPictureHolder_Set(void *a0, void *a1);
 extern "C" s32 Life_GetPlayerId(void);
 extern "C" void *PlayerTable_GetById(u16);
-extern "C" void *Season_GetMode(void);
 extern "C" u8 Season_GetTeamOfPlayer(u16);
 extern "C" s32 Life_GetShownCondition(void);
 extern "C" u8 Life_GetConditionTrend(void);
@@ -315,7 +320,6 @@ extern "C" s32 Roster_IsPlayerInMajors(u16);
 extern "C" u8 Life_GetEnergy(void);
 extern "C" u8 Life_GetFatigue(void);
 extern "C" s32 Life_GetMoney(void);
-extern "C" void *Season_GetCalendar(void);
 extern "C" s32 Season_GetYear(void *);
 extern "C" s32 Season_GetMonth(void *);
 extern "C" s32 Season_GetDayOfMonth(void *);
@@ -423,9 +427,7 @@ typedef struct PackedPos {
     s16 y;
 } PackedPos;
 
-extern void *CharacterViews_GetView(void *, s32);
 extern void *LifePortraitFrameHolder_Get(void *);
-extern u8 Player_GetRecordTeam(void *);
 extern void Player_SetRecordTeam(void *, s32);
 
 /* Hides the figure when the screen of the talks leaves. */
@@ -460,18 +462,13 @@ class Screen41B5C4 : public Cls41C348 { public:
 };
 struct Text41B5C4 { u8 data[0xE4]; };
 extern "C" {
-void *SeasonMessage_GetQueue(void);
 void *LifeNamePlateHolder_Get(void *);
 void *LifeTalkFaceHolder_Get(void *);
 void *LifeContactInfo_Create(u8 *);
 s32 Life_GetPlayerId(void);
 void *PlayerTable_GetById(u16);
-void Player_Create(void *);
 void *Life_GetPlayerSlot(void);
 void Player_UnpackWithRosterEntry(void *, void *, void *);
-void Player_SetUniformNumber(void *, s32);
-s32 fn_1_16EA4(void *);
-void Player_Destroy(void *, s32);
 void LifeTalkFace_SetPicture(void *, s32, s32);
 s32 LifeSeason_GetOakley(void);
 s32 fn_1_4A3960(void);
@@ -933,18 +930,14 @@ void LifeTalkScreen_WaitScreenFiles(void *self) {
 
 /* Builds the figure of the player, in his major or minor league uniform. */
 void LifeTalkScreen_BuildFigure(u8 *arg0) {
-    extern void CharacterViews_CreateAll(void *, s32);
     extern void CharacterView_SetFrameKind(void *, s32);
-    extern u32 LifePortraitFrame_GetFacePlace(void *);
     extern void CharacterView_SetPlace(void *, f32, f32);
-    extern void Player_Create(void *);
     extern s32 Life_GetPlayerId(void);
     extern void *PlayerTable_GetById(u16);
     extern void *Life_GetPlayerSlot(void);
     extern void Player_UnpackWithRosterEntry(void *, void *, void *);
     extern s32 Roster_IsPlayerInMajors(u16);
     extern void CharacterView_SetPose(void *, s32, void *);
-    extern void Player_Destroy(void *, s32);
     struct {
         u16 pos[2];
         u8 text[0xE4];
@@ -983,7 +976,6 @@ void fn_1_41C888(void) {
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 typedef struct { u8 b[0xE4]; } R41C88C;
-int CharacterView_SetVisible();
 #pragma cplusplus on
 class V41C88C { public:
     virtual void p08();
@@ -1092,14 +1084,11 @@ class V41C88C { public:
     virtual void v1A4(void *, void *);
 };
 extern "C" {
-void *CharacterViews_GetView(void *, s32);
 void *PlayerTable_GetById(u16);
 void Player_Unpack(void *, void *);
 s32 Life_GetPlayerId(void);
 u8 *LifeSeason_GetTeamState(void);
 s32 Roster_IsPlayerInMajors(u16);
-u8 Player_GetRecordTeam(void *);
-void Player_SetLevel(void *, u32);
 void Player_SetRecordTeam(void *, s32);
 void CharacterView_SetPose(void *, s32, void *);
 void Player_SetSkinColor(void *, s32);
@@ -1227,7 +1216,6 @@ void fn_1_41CCE8(void) {
 }
 extern s32 Life_GetPlayerId(void);
 extern void *PlayerTable_GetById(u16);
-extern void *Season_GetMode(void);
 extern u8 Season_GetTeamOfPlayer(u16);
 extern s32 Life_GetShownCondition(void);
 extern u8 Life_GetConditionTrend(void);
@@ -1235,7 +1223,6 @@ extern s32 Roster_IsPlayerInMajors(u16);
 extern u8 Life_GetEnergy(void);
 extern u8 Life_GetFatigue(void);
 extern s32 Life_GetMoney(void);
-extern void *Season_GetCalendar(void);
 extern s32 Season_GetYear(void *);
 extern s32 Season_GetMonth(void *);
 extern s32 Season_GetDayOfMonth(void *);
@@ -1272,10 +1259,7 @@ void LifeStatus_Copy(S41CDF4 *dst, const S41CDF4 *src) {
     dst->m = src->m;
 }
 
-s32 Season_GetClubId(u32);
-u8 *Life_GetOldTeamState(void);
 void TeamStaffLook_Copy(S41CF84 *dst, const S41CF84 *src);
-void Player_SetLevel(void *, u32);
 
 /* Dresses a figure with the team the player had when his data were kept. */
 void LifeStatus_ApplyKeptTeam(void *arg0, S41CF84 *arg1) {
@@ -1661,73 +1645,19 @@ extern "C" void BigTextHolder_Set(void *a0, void *a1) {
 }
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void TalkScreen_Init(void);
-extern void TalkScreen_StartEnter(void);
-extern void TalkScreen_StepNone(void);
 extern void TalkScreen_StepShowMessage(void);
 extern void TalkScreen_StepWaitMessage(void);
 extern void TalkScreen_StepNextMessage(void);
 extern void TalkScreen_StepRepeat(void);
-extern void TalkScreen_IsShowingMessage(void);
-extern void TalkScreen_FadeIn(void);
-extern void TalkScreen_FadeOut(void);
-extern void TalkScreen_StartCall(void);
-extern void TalkScreen_EndCall(void);
-extern void TalkScreen_IsCallDone(void);
-extern void TalkScreen_PushInsert(void);
-extern void TalkScreen_CloseInsert(void);
-extern void TalkScreen_TurnInsertPage(void);
-extern void TalkScreen_IsInsertIdle(void);
-extern void TalkScreen_NeedsInsertAccept(void);
-extern void TalkScreen_HasMoreInsertPages(void);
-extern void TalkScreen_RemoveInsertNow(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_134C80[108] = {
     0, 0, (void *)LifeTalkScreen_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)LifeTalkScreen_RunFrame, (void *)LifeTalkScreen_Release, (void *)TalkScreen_Init,

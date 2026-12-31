@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 #include "engine/system/task.h"
+#include "engine/system/frame_heap.h"
 
 /* Static objects of this file, built by Task_InitMessages (its static initializer). */
 typedef struct Obj8006280C {
@@ -44,10 +45,6 @@ void Task_InitMessages(void) {
     gTaskTypeTag = 0x23D;
 }
 
-extern void TaskStartMessage_Destroy(void);
-extern void TaskUpdateMessage_Destroy(void);
-extern void TaskKillMessage_Destroy(void);
-extern void TaskKilledMessage_Destroy(void);
 extern void Task_OnMessage(void);
 extern void TaskNode_Destroy(void);
 void * lbl_8020FC30[3] = { 0, 0, (void *)TaskKilledMessage_Destroy };

@@ -12,12 +12,21 @@
 #include "game/match/cpu_sub.h"
 #include "game/match/hud/replay_overlay.h"
 #include "game/match/result_scene.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/home_run/home_run_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/blinker.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern u32 Node_IsVisible(void *);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
-extern void MenuScreen_Destroy(void *, s32);
 
 typedef struct { u32 w[12]; } Blk30_33BAD8;
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
@@ -59,12 +68,6 @@ static inline void setVisible3797F0(VObj37C *obj, int visible) {
 }
 #pragma cplusplus reset
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-extern s32 fn_1_DA32C(void *);
-extern void Scene_ShowBackground(void *);
-extern void MenuScreen_Build(void *);
-extern void Screen_SetState(void *, s32);
 /* split prep (CpuField_Reset): */
 void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
@@ -74,16 +77,13 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void MenuScreen_Init(void *);
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-extern void StretchFrame_SetPos(void *obj, f32 x, f32 y);
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" void StretchFrame_SetPos(void *obj, f32 x, f32 y);
 
 #pragma fp_contract reset
 #pragma cplusplus reset
@@ -103,11 +103,7 @@ extern "C" void StretchFrame_SetPos(void *obj, f32 x, f32 y);
 
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
-extern void StretchFrame_SetPos(void *, f32, f32);
 
-extern u8 *HomeRunMode_GetPointsRow(s32);
-extern u8 *HomeRunMode_GetClubRow(s32);
-extern u8 *HomeRunMode_GetClubPointsRow(s32);
 
 void *fn_1_337994(void *arg0) {
     void *p = Memory_NewInHeap(0x38C0, 1);
@@ -122,7 +118,6 @@ void *fn_1_337994(void *arg0) {
 }
 
 void *fn_1_337A08(void *arg0) {
-    extern void MenuScreen_Create(void *);
     extern void *lbl_1_data_126198[];
     extern void __construct_array(void *, void *, void *, s32, s32);
     MenuScreen_Create(arg0);
@@ -237,9 +232,6 @@ void fn_1_337EC4(void *arg0)
     Screen_SetState(arg0, 5);
 }
 void Screen_Update();
-u32 Engine_GetFrameCount();
-void Scene_ForgetAfter();
-void fn_1_32FC68();
 s32 Input_IsAcceptPressed();
 s32 Input_IsCancelPressed();
 #pragma cplusplus  on
@@ -345,20 +337,14 @@ void fn_1_337F38(u8 *self) {
 #pragma dont_inline reset
 #pragma cplusplus on
 extern "C" {
-void Screen_GetLayer(void);
-void Screen_CreatePanel(void);
 void NumberText_SetAlign(void);
 void PlayerPlate_New(void);
 void PlayerPlate_SetBack(void);
 void PlayerPlate_SetName(void);
 void PlayerPlate_SetForm(void);
 void StretchFrame_New(void);
-void StretchFrame_SetPos(void *obj, f32 x, f32 y);
-void StretchFrame_SetInnerSize(void);
 void fn_1_CC724(void);
-void fn_1_E5030(void);
 void Screen_AddHelpButton(void);
-void Screen_AddHelpItem(void);
 void NumberText_CreateWithStyle(void);
 void NumberText_SetValue(void);
 }
@@ -541,7 +527,6 @@ extern "C" void fn_1_3383F0(void *self_) {
 void HomeRunMode_PlaceRecord(void *arg0, s32 index, s32 type);
 void HomeRunMode_StoreTry(void);
 s32 HomeRunMode_BeatsRecord();
-u8 *HomeRunMode_GetPlayerData();
 u8 *HomeRunMode_GetSettings();
 void fn_1_338EFC(void * self_) {
     u8 * self = (u8 *)self_;
@@ -711,53 +696,16 @@ void HomeRunMode_StoreTry(void)
     *(u32 *)((u8 *)HomeRunMode_GetRankingEntry(10) + 0x20) = *HomeRunMode_GetCurrentResult();
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_Refresh(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_E4D1C(void);
 void *lbl_1_data_126198[56] = {
     0, 0, (void *)fn_1_337B2C, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)fn_1_337E7C,

@@ -9,6 +9,20 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "engine/math/vec.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/league/league_flow.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/season_scenes.h"
+#include "game/season/ui/office_panels.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/levels_menu.h"
+#include "game/ui/scroll_window.h"
+#include "game/ui/stretch_frame.h"
+#include "game/ui/window_box.h"
 #pragma cplusplus on
 struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
@@ -42,7 +56,6 @@ extern void *WindowBoxHolder_Get(void *);
 extern void Window_StartOpening(void);
 extern void Window_StartClosing(void);
 extern void *Season_GetCalendar();
-extern int Finance_GetMoney(void);
 extern void *CursorFrameHolder_Access(void *);
 extern void CursorFrame_SetStill(void *, int);
 extern void OfficeActions_SetStep(void *, int);
@@ -50,7 +63,6 @@ typedef struct { s32 x, y, z; } Tri32;
 typedef struct { Tri32 e[2]; } TriTbl;
 extern u8 lbl_1_bss_22A80[8];
 extern void OfficeActions_RefreshActionCursor(void *);
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 void WindowBox_GetShownSize(u8 *arg0, void *arg1);
 void OfficeActions_CloseActionSubmenu(void *);
 s32 *OfficeActionList_AppendAction();
@@ -78,26 +90,17 @@ public:
 };
 #pragma cplusplus reset
 extern s32 Season_GetToday(void);
-extern void *OfficeActions_Create(void *);
 extern void *lbl_1_data_15F288[];
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *ListCursor_Create(void *);
-extern void *ListCursor_Destroy(void *, int);
 void *OfficeActionList_InitStorage(void *);
 void *OfficeActionList_DestroyStorage(void *, int);
 extern void *NodeHolder_Init(void *, int);
-extern void *NodeHolder_InitNull(void *);
-extern void *Memory_DestroyHolder(void *, int);
-extern void *PictureHolder_InitNull(void *);
 extern void *PictureHolder_Destroy(void *, int);
-extern void *CursorFrameHolder_InitNull(void *);
 extern void *CursorFrameHolder_Destroy(void *, int);
 void WindowBoxHolder_InitNull(int *);
 extern void *WindowBoxHolder_Destroy(void *, int);
 void *OfficeActionList_Create(void *);
 void OfficeActionList_InitActionBlockHead(void *);
-extern void *OfficeCalendarActionIcons_Init(u8 *, void *);
-int OfficeCalendarActionIcons_Build(u8 *arg0, void *arg1);
 extern void *lbl_1_data_15F2A8[];
 extern void *OfficeActionList_Destroy(void *, int);
 #pragma optimize_for_size on
@@ -301,8 +304,6 @@ void WindowBox_GetShownSize(u8 *arg0, void *arg1) {
 }
 
 extern int Window_IsOpen(void *);
-extern int fn_1_20F14(void *);
-extern s32 ListCursor_GetIndex(void *);
 extern void OfficeActions_SetSubmenuOpen(void *, s32);
 extern s32 *OfficeActionList_GetMainAction(void *, u32);
 /* Moves the office selection up and redraws its highlight. */
@@ -490,8 +491,6 @@ extern s32 lbl_1_data_15F200[4];
 extern s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 extern s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void ListCursor_InitLine(void *, s32, s32, s32);
-extern void ListCursor_SetHorizontalMode(void *, s32);
 s32 OfficeActions_BuildDailyChoices(u8 *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus on
 class VObj693270 {
@@ -636,7 +635,6 @@ int OfficeActionList_GetStorageCount(int *arg0) {
 }
 extern void *OfficeActionList_DestroyActionBlockHead(void *, s32);
 extern void OfficeActions_BuildActionDisplay(void *arg0, void *arg1);
-extern void UpdateTask_End_4B1C(void);
 s32 lbl_1_data_15F200[4] = { 0x40029660, 0x40029664, 0x40029670, 0 };
 s32 lbl_1_data_15F210[3] = { 0x40029668, 0x4002966c, 0x4002a940 };
 
@@ -710,20 +708,14 @@ s32 *OfficeActionList_GetStoredAction_6938B0(void *arg0, s32 arg1) {
     return OfficeActionList_GetNestedAction(arg0, arg1);
 }
 
-extern void *Node_AddChild(void *);
 extern void NodeHolder_Set(void *, void *);
 extern void *NodeHolder_Get(void *);
-extern void *WindowBox_New(void *, s32);
-extern void *Picture_AddEmpty(void *);
 extern void PictureHolder_Set(void *, void *);
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
-extern void *CursorFrame_New(void *, s32);
 extern void CursorFrameHolder_Set(void *, void *);
 extern void CursorFrame_SetKind(void *, s32);
-extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern void Window_SetStyle(void *, s32);
 extern void WindowBox_OpenNow(void *);
-extern void ListCursor_SetIndex(void *, s32);
 #pragma cplusplus on
 extern "C" void WindowBoxHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
 #pragma dont_inline on
@@ -976,14 +968,12 @@ extern "C" void *OfficeCalendarActionIcons_Create(void *arg0, void *arg1) {
 }
 
 /* Initializes the icon panel and its action code map. */
-void *OfficeCalendarActionIcons_Init(u8 *arg0, void *arg1);
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 /* Creates the display child used for the calendar action artwork. */
-int OfficeCalendarActionIcons_Build(u8 *arg0, void *arg1);
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset

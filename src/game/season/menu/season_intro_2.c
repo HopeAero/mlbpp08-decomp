@@ -6,6 +6,31 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/game_root.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/league/league_team_menus.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/day_simulator.h"
+#include "game/season/menu/dream_draft_menu.h"
+#include "game/season/menu/season_arrange_save_menu.h"
+#include "game/season/menu/season_intro.h"
+#include "game/season/menu/season_system_menu.h"
+#include "game/season/menu/shared_screens.h"
+#include "game/season/season_mode_task.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/office_balloon.h"
+#include "game/season/ui/season_division_panel.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/speech_balloon.h"
+#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/trade_panel.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/credits_build.h"
+#include "game/ui/credits_screen.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/levels_menu.h"
+#include "game/ui/number_text.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -21,13 +46,9 @@ extern void Math_SetPoint();
 extern void OfficeStadiumPicture_ShowCurrent();
 extern void OfficeHeader_Refresh();
 extern void SpeechBalloon_SetMessage();
-extern void SpeechBalloon_SetPulseSpeed(void *, s32);
 extern void OfficeHeader_SetFunds(void *, s32, s32);
 extern void SeasonCharacter_SetPlace(void *, s32);
 extern void TextWindow_SetSpeed(void *, s32);
-extern void Screen_SetState(void *, int);
-extern void SeasonModeTask_Get(void);
-extern void LevelsMenu_SetExporting(void *, s32);
 extern void *SeasonMovingCharacter_New(void *);
 extern void SeasonCharacter_SetKindAndFace(void *, s32, s32);
 extern void SeasonSceneQueue_Clear();
@@ -46,14 +67,12 @@ struct VT64AA90 { virtual void vf08(); virtual void vf0C(); virtual void vf10();
 #pragma cplusplus on
 extern "C" void SeasonTextRollDivisionHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
 #pragma cplusplus reset
-void *SeasonModeTask_GetSceneQueue();
 void *SeasonSceneQueue_PopScene();
 extern s32 TalkScreen_StepNextMessage(void);
 extern void TalkScreen_StepRepeat(void);
 #pragma cplusplus on
 struct VObj64AA14 { virtual void vf08(); virtual void vf0C(int, float); virtual void vf10(); virtual void vf14(); virtual void vf18(int); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
 #pragma cplusplus reset
-extern void *Fader_Create(void *);
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 struct VObj659BE4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
@@ -83,8 +102,6 @@ struct Obj661704 : Obj661704Base {
 };
 #pragma cplusplus reset
 extern void SeasonScreen_Init(void *);
-extern void fn_1_16070(void *, s32);
-void* fn_1_E4D1C();
 #pragma cplusplus on
 struct VObj652B {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -104,7 +121,6 @@ struct VObj652B {
 extern "C" void SeasonScreen_Init(void *);
 #pragma cplusplus reset
 
-extern void SeasonScreen_UpdateSceneAudio(void *);
 void fn_1_DA864(void *, void *);
 #pragma cplusplus on
 struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -116,23 +132,14 @@ typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 s32 OfficeHeader_SetPayroll(void *arg0);
 
-void *Season_GetUserTeam(void);
 void SeasonScreen_RequestCommonFiles(void *);
 extern void *Season_GetTeamStadium(void *);
 extern s32 OfficeStadiumPicture_GetStadiumFile();
 extern s32 OfficeStadiumPicture_GetCurrentTierFile(void);
-extern void Scene_AddFile(void *, s32);
 
-void* SeasonMessage_GetQueue(void);
 extern s32 Finance_GetMoney(void);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
 void SeasonScreen_Refresh(void *);
-void fn_1_14348(void *);
-void fn_1_17308(void *);
 void SeasonCharacter_SetFace(void *, s32);
-void OfficeBalloon_SetPictureSet(void *, s32);
 s32 SeasonMovingCharacter_GetPlace(void *);
 s32 SeasonMovingCharacter_IsMoving(void *);
 void SeasonIntro_SyncMessageWithPanel(u8 *arg0, s32 arg1);
@@ -143,9 +150,7 @@ void SeasonIntro_SyncMessageWithPanel(u8 *arg0, s32 arg1);
 #define N_R(n) (*(u8 **)((n) + 0x154))
 
 extern void *lbl_1_data_157928[];
-extern void CreditsScreen_Create(void*);
 extern void *lbl_1_data_157810[];
-extern void *ArrangeExport_Create(void *);
 typedef struct Unk8003E330 {
  void* unk0;
  s32 unk4;
@@ -154,14 +159,12 @@ typedef struct Unk8003E330 {
  u8 unk18[92];
  void* unk74;
 } Unk8003E330;
-extern void TalkScreen_Create(void *);
 extern s32 SeasonCharacter_GetFileList(void);
 extern void *lbl_1_data_157A1C[];
 extern const s32 lbl_1_rodata_3FD10[];
 Unk8003E330 *fn_1_64A2B0(Unk8003E330 *);
 Unk8003E330 *SeasonIntro_Create(Unk8003E330 *);
 
-int SeasonScreen_AreFilesReady(void);
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -219,11 +222,6 @@ int SeasonScreen_AreFilesReady(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void *SeasonTextRollDivisionHolder_Get(void *);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -311,7 +309,6 @@ void SeasonAlternateSystemMenu_MarkEntered(void *arg0) {
     *(u32 *)((u8 *)arg0 + 0x47EFC) |= 0x20000000;
 }
 
-extern void* SeasonSystemMenu_Destroy(void*, int);
 /* Destroys the alternate season system menu. */
 void* SeasonAlternateSystemMenu_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { SeasonSystemMenu_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -339,11 +336,9 @@ void SeasonExportSlotMenu_New(void *arg0) {
 Unk8003E330* SeasonExportSlotMenu_Create(Unk8003E330* arg0);
 Unk8003E330* SeasonArrangeExportMenu_Create(Unk8003E330* arg0);
 extern void *lbl_1_data_157720[];
-extern void SeasonArrangeSaveMenu_Create(void*);
 /* Prepares the Arrange save slots for the Season export. */
 Unk8003E330* SeasonExportSlotMenu_Create(Unk8003E330* arg0) { SeasonArrangeSaveMenu_Create(arg0); arg0->unk0 = ((u8 *)lbl_1_data_157720); return arg0; }
 
-extern void SeasonArrangeSaveMenu_Destroy(void*, int);
 /* Cleans up the exported team’s save slot screen. */
 void* SeasonExportSlotMenu_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { SeasonArrangeSaveMenu_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -368,13 +363,11 @@ Unk8003E330* SeasonArrangeExportMenu_Create(register Unk8003E330* arg0) {
     return arg0;
 }
 
-extern void *ArrangeExport_Destroy(void*, int);
 /* Cleans up the Season team export screen. */
 void* SeasonArrangeExportMenu_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { ArrangeExport_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
-extern void ArrangeExport_BuildStep(void *);
 #pragma cplusplus on
 struct VObj661D18;
 extern "C" int ArrangeExport_SelectOption(VObj661D18 *);
@@ -455,7 +448,6 @@ void *SeasonIntro_New(void *arg0) {
     return p;
 }
 
-extern void TalkScreen_Init(void *);
 #pragma cplusplus on
 /* Initializes the office introduction’s common display flags. */
 extern "C" void SeasonIntro_Init(Obj661704 *arg0) {
@@ -517,19 +509,16 @@ void SeasonIntro_RequestFiles(void *arg0) {
 
 s32 fn_1_64A690(void) { return 0; }
 
-void *SeasonInserts_New(void *, s32, s32);
 /* Adds the flags panel to the season introduction. */
 void SeasonIntro_CreateInserts(void *arg0) {
     SeasonInserts_New(arg0, M2C_FIELD(arg0, s32 *, 0x2B98), M2C_FIELD(arg0, s32 *, 0x2B9C));
 }
 
-extern void *SeasonMessage_Add(void *, void *, void *, void *, void *);
 /* Creates the message display used by the office introduction. */
 void *SeasonIntro_AddIntroMessage(u8 *arg0) {
     return SeasonMessage_Add(arg0, *(void **)(arg0 + 0x2B9C), (void *)3, (void *)1, (void *)1);
 }
 
-void *SpeechWindows_New(void *);
 void SpeechWindows_SetScreen(void *, void *, s32);
 /* Creates the introduction message for the active setup selection. */
 void *SeasonIntro_CreateIntroMessage(void *arg0) {
@@ -538,7 +527,6 @@ void *SeasonIntro_CreateIntroMessage(void *arg0) {
     return p;
 }
 
-extern void *OfficeBalloon_New();
 /* Creates the eight characters of the office introduction and their speech balloon. */
 void SeasonIntro_BuildCharacters(char *arg0) {
     char *p = arg0;
@@ -581,7 +569,6 @@ void SeasonIntro_BuildOfficePreview(u8 *arg0) {
 
 /* Starts the office introduction with the panels set to their initial fade. */
 void SeasonIntro_StartEnter(u8 *arg0) {
-    extern void TalkScreen_StartEnter(void *);
     s32 i;
     TalkScreen_StartEnter(arg0);
     for (i = 0; i < 8; i++) {
@@ -591,7 +578,6 @@ void SeasonIntro_StartEnter(u8 *arg0) {
 }
 
 extern void TalkScreen_Update(void *);
-extern void TalkScreen_StartEnter(void *);
 #pragma cplusplus on
 struct Obj64A8B8 {
     char pad0[0x2BE8]; s32 m2BE8;
@@ -646,55 +632,20 @@ void SeasonIntro_RunNone(void) {
 }
 
 #pragma cplusplus on
-extern "C" void ArrangeExport_BuildColumns(void);
-extern "C" void ArrangeExport_ConfirmPlayers(void);
 extern "C" void ArrangeExport_FillList(void);
-extern "C" void ArrangeExport_GetColumnPos(void);
-extern "C" void ArrangeExport_SetLimits(void);
-extern "C" void ArrangeExport_ShowColumn(void);
-extern "C" void ArrangeExport_SizeCursor(void);
-extern "C" void LevelsMenu_BuildHelpBar(void);
-extern "C" void LevelsMenu_BuildPreviewCards(void);
-extern "C" void LevelsMenu_LoadFiles(void);
-extern "C" void LevelsMenu_OnAfterConfirm(void);
-extern "C" void LevelsMenu_OnEnter(void);
-extern "C" void LevelsMenu_OnLeave(void);
-extern "C" void LevelsMenu_OnOpen(void);
-extern "C" void LevelsMenu_SetPreviewPlayer(void);
 extern "C" void LevelsMenu_Update(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_Refresh(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_HideSheetLayer(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_OpenSheet(void);
-extern "C" void Screen_Release(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_ShowSheetLayer(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
 extern "C" void SeasonArrangeSaveMenu_Build(void);
-extern "C" void SeasonArrangeSaveMenu_Release(void);
-extern "C" void SeasonArrangeSaveMenu_RequestFiles(void);
 extern "C" void SeasonArrangeSaveMenu_Update(void);
 extern "C" s32 SeasonIntro_AreEffectsOver(u8 *arg0);
 extern "C" void SeasonIntro_FinishIntroFade(u8 *arg0);
@@ -706,53 +657,9 @@ extern "C" void SeasonIntro_ReturnToPlannedScene(void *arg0);
 extern "C" void SeasonIntro_SetCharacterVisible(u8 *arg0, s32 arg1, s32 arg2);
 extern "C" void SeasonIntro_StartIntroFade(void *arg0);
 extern "C" void SeasonIntro_SyncMessageWithPanels(u8 *arg0, s32 arg1);
-extern "C" void SeasonScreen_BuildSceneHelp(void);
-extern "C" void SeasonScreen_FinishPictureBuild(void);
-extern "C" void SeasonScreen_HasSceneHelpMode(void);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonScreen_UpdateLeave(void);
-extern "C" void SeasonSystemMenu_Build(void);
-extern "C" void SeasonSystemMenu_Refresh(void);
-extern "C" void SeasonSystemMenu_Release(void);
-extern "C" void SeasonSystemMenu_RequestFiles(void);
-extern "C" void SeasonSystemMenu_StartEnter(void);
-extern "C" void SeasonSystemMenu_StartLeave(void);
 extern "C" void SeasonSystemMenu_Update(void);
-extern "C" void fn_1_10CA0(void);
-extern "C" void fn_1_1431C(void);
-extern "C" void fn_1_14320(void);
-extern "C" void fn_1_14328(void);
-extern "C" void fn_1_14330(void);
-extern "C" void fn_1_14334(void);
-extern "C" void fn_1_14338(void);
-extern "C" void fn_1_1433C(void);
-extern "C" void fn_1_14340(void);
-extern "C" void fn_1_14344(void);
-extern "C" void fn_1_2301C8(void);
-extern "C" void fn_1_2304A0(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void CreditsScreen_Build(void);
-extern "C" void CreditsScreen_LoadFiles(void);
-extern "C" void CreditsScreen_AreFilesReady(void);
 extern "C" void CreditsScreen_Update(void);
-extern "C" void fn_1_34748(void);
-extern "C" void SeasonScreen_GetSceneHelpMode(void);
-extern "C" void TalkScreen_StepNone(void);
-extern "C" void TalkScreen_IsShowingMessage(void);
-extern "C" void TalkScreen_FadeIn(void);
-extern "C" void TalkScreen_FadeOut(void);
-extern "C" void TalkScreen_StartCall(void);
-extern "C" void TalkScreen_EndCall(void);
-extern "C" void TalkScreen_IsCallDone(void);
-extern "C" void TalkScreen_PushInsert(void);
-extern "C" void TalkScreen_CloseInsert(void);
-extern "C" void TalkScreen_TurnInsertPage(void);
-extern "C" void TalkScreen_IsInsertIdle(void);
-extern "C" void TalkScreen_NeedsInsertAccept(void);
-extern "C" void TalkScreen_HasMoreInsertPages(void);
-extern "C" void TalkScreen_SetPlace(void);
-extern "C" void fn_1_5DB1B4(void);
-extern "C" void fn_1_5F0FBC(void);
 extern "C" void fn_1_64AD38(u8 *arg0, s32 arg1);
 extern "C" void fn_1_64AD94(u8 *arg0, s32 arg1);
 extern "C" void SeasonIntro_SetCharacterFace(u8 *arg0, s32 arg1, s32 arg2);
@@ -765,11 +672,6 @@ extern "C" s32 SeasonIntro_FadeCharacterOut(u8 *arg0, s32 arg1);
 extern "C" void SeasonIntro_PlayCharacterEffect(u8 *arg0, s32 arg1, s32 arg2);
 extern "C" void SeasonIntro_QueueOfficeFollowUp(s32 arg0, s32 arg1);
 extern "C" int fn_1_64AF60(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 
 /* Starts fading the office introduction panel. */
 extern "C" void SeasonIntro_StartIntroFade(void *arg0) {
@@ -920,7 +822,6 @@ void SeasonIntro_SlideCharacterFast(u8 *arg0, s32 arg1, s32 arg2) {
 s32 SeasonMovingCharacter_FadeIn(void *arg0);
 s32 SeasonCharacter_IsEffectPlaying(void *arg0);
 s32 SeasonCharacter_StopEffect(void *arg0);
-void TalkScreen_RemoveInsertNow(void *arg0);
 s32 SeasonIntro_FadeCharacterIn(u8 *arg0, s32 arg1) {
     return SeasonMovingCharacter_FadeIn(*(void **)(arg0 + arg1 * 4 + 0x2BC0));
 }

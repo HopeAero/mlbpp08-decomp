@@ -3,11 +3,15 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/system/sound.h"
+#include "game/success/success_auto_boost.h"
+#include "game/success/success_shop.h"
+#include "game/success/success_window.h"
+#include "game/ui/label_and_slides.h"
 
 /* a picture and the place where it is drawn */
 
 #include "item_data.h"
-extern void SuccessItem_ShowIcon(void *, s32, s32, s32);
 extern u8 lbl_1_bss_BA58[];
 extern u8 lbl_1_bss_E854[4];
 extern ItemData5EB70 gSuccessItemTable[];
@@ -33,15 +37,12 @@ public:
 };
 #pragma cplusplus reset
 extern void SuccessEquipList_UpdateDiscard(void *);
-extern void Sound_Post(s32);
 extern void SuccessEquipList_DrawSelected(void *);
 extern void SuccessEquipList_RefreshOthers(void);
 extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(void *, s32);
 
-extern void *Picture_AddEmpty(void *);
-extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern s32 SuccessStage_Get(void);
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
@@ -58,8 +59,6 @@ struct VObj_1EB024 {
     virtual s32 vf34();
 };
 #pragma cplusplus reset
-extern s32 SuccessWindow_FadeShade(s32, void *, s32, s32, f32);
-extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 extern void SuccessEquipList_PlaceDiscardWindow(void *);
 #pragma cplusplus on
 class Obj1EBD04 {
@@ -193,7 +192,6 @@ extern "C" void SuccessWindow_SetHelpBox(s32, void *, void *, s32, s32, s32);
 
 #pragma cplusplus on
 extern u8 lbl_1_bss_E850[];
-extern "C" f32 SuccessParam_GetTopSpeed(void *, u8 *);
 
 #pragma cplusplus reset
 

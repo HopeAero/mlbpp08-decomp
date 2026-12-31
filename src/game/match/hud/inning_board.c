@@ -6,6 +6,9 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "game/match/hud/count_panel.h"
+#include "engine/2d/quad.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/roster/player_card.h"
 u32 lbl_1_data_40EC8[4] = {
     0x40000068, 0x4000006C, 0x40000070, 0x40000074,
 };
@@ -424,11 +427,6 @@ extern "C" void fn_1_1B3FF8(fn_1_1B9E18_cls *arg0, void *arg1);
 extern "C" void fn_1_1B40A0(void);
 extern "C" void fn_1_1B40A4(void);
 extern "C" void fn_1_1B40A8(void);
-extern "C" void UpdateTask_End_4B1C(void);
-extern "C" void fn_1_FFA40(void);
-extern "C" void fn_1_FFA44(void);
-extern "C" void fn_1_FFA48(void);
-extern "C" void fn_1_FFA4C(void);
 void *lbl_1_data_40EF8[8] = {
     0, 0, (void *)InningBoard_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InningBoard_Update,
     (void *)UpdateTask_End_4B1C, 0
@@ -571,7 +569,6 @@ void fn_1_1B40A4(void) {
 void fn_1_1B40A8(void) {
 }
 
-extern void Quad_Destroy(void *, int);
 /* Frees the dark sheet laid over the screen. */
 s32 ScreenShade_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {

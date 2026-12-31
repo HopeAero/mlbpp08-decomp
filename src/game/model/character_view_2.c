@@ -4,6 +4,17 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/camera.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/math.h"
+#include "engine/math/mtx.h"
+#include "engine/math/vec.h"
+#include "engine/system/main.h"
+#include "engine/system/scene.h"
+#include "game/anim/character_view_anim.h"
+#include "game/model/character_view.h"
+#include "game/model/model.h"
 #pragma cplusplus on
 extern "C" void Vec_AddSelf(void *, void *);
 #pragma cplusplus reset
@@ -45,15 +56,10 @@ static inline void advance115034(S115034 *p) {
     }
 }
 extern void DirectionalLight_Destroy(void *);
-extern void DirectionalLight_Init(void *);
-extern void Scene_Init(void *);
-extern void Camera_Create(void *);
-extern void AmbientLight_Init(void *);
 extern void ModelSet_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void AmbientLight_Destroy(void *, int);
 extern void Camera_Destroy(void *, int);
-extern void Scene_Destroy(void *, int);
 extern void ModelSet_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Screen_AttachNode(void *, s32);
@@ -185,7 +191,6 @@ struct SeqVecRef {
     s32 operator[](s32 i) const { return begin[i]; }
 };
 #pragma cplusplus reset
-extern "C" s32 CharacterViewAnim_IsMoving(void *);
 typedef struct SeqHost14D4A0 {
     u8 pad0[0x4790];
     u8 motion[0x4860 - 0x4790];
@@ -193,7 +198,6 @@ typedef struct SeqHost14D4A0 {
 } SeqHost14D4A0;
 class VObj108C00 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -784,14 +788,10 @@ typedef struct BitPacker8300 {
 
 #pragma scheduling reset
 
-void* Look_GetFaceEntry(s32 arg0);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
-extern void* CharacterView_Construct(void*);
-extern void CharacterView_Build(void*);
-extern void CharacterView_FitFrame(void*);
 
 #pragma dont_inline on
 
@@ -799,7 +799,6 @@ extern void CharacterView_FitFrame(void*);
 
 #pragma dont_inline on
 
-extern int Model_AreFacesOn(void);
 
 #pragma dont_inline reset
 
@@ -929,7 +928,6 @@ extern void Model_GetChestTransform(void *, void *);
 extern void Node3D_SetLocalMatrix(void *, void *);
 void fn_1_14CB5C(void) {
 }
-extern void *FileData_GetAddress(s32, s32);
 #pragma cplusplus on
 struct Actor14CB60 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual void vf1C();
@@ -941,11 +939,7 @@ extern "C" void Node_SetColor(void *, f32 *);
 extern "C" void Vec_NormalizeSelf(void *);
 extern "C" void ModelSet_Init(void *, void *, s32);
 extern "C" void Model_SetLoadsOwnFiles(void *, s32);
-extern "C" void *RenderState_Create(void);
-extern "C" void RenderState_SetLighting(void *, s32);
-extern "C" void RenderState_SetCulling(void *, s32);
 extern "C" void ModelNode_SetRenderState(void *, void *);
-extern "C" void CharacterViewAnim_SetModel(void *, void *);
 static inline f32 *setVec14CB60(f32 *v, f32 x, f32 y, f32 z, f32 w) {
     v[0] = x;
     v[1] = y;
@@ -1194,7 +1188,6 @@ static V3_11AA64 s_14D270_step3 = STEP(CharacterView_UpdateFlyingBat), s_14D270_
 #pragma explicit_zero_data reset
 extern "C" u8 *gGraphics;
 extern "C" void Pane_SetRect(void *, f32 *);
-extern "C" void Camera_SetOffsetPoint(void *, f32 *);
 /* Fits the scene to its frame on screen: clips to it and moves the camera so the character stays in its middle. */
 extern "C" void CharacterView_FitFrame(void *arg0) {
     u8 *p = (u8 *)arg0;
@@ -1240,7 +1233,6 @@ void fn_1_14D06C(void) {
 struct SeqStep14D070 { SeqOwnerStFn fn; const char *name; };
 static inline void run14D070(void *owner, SeqStep14D070 *step) { (((SeqOwnerSt *)owner)->*(step->fn))(); }
 extern "C" void CharacterViewAnim_Update(void *);
-extern "C" s32 CharacterViewAnim_IsMoving(void *);
 extern "C" s32 Model_IsFaceReady(void *);
 extern "C" s32 Model_IsUniformReady(void *);
 typedef struct Names14D070 { V3_11AA64 v; s32 pad; V3_11AA64 w; s32 pad2; } Names14D070;
@@ -1382,7 +1374,6 @@ extern "C" void CharacterView_StartThrow(Host14D630 *arg0) {
     }
 }
 extern "C" void Quat_Normalize(void *);
-extern "C" void Mtx_SetIdentity(void *);
 #pragma cplusplus on
 #pragma function_align 4
 extern "C" s32 CharacterViewAnim_IsReleaseFrame(void *);
@@ -1391,7 +1382,6 @@ extern "C" void *Mtx_RotateXYZVec(void *, f32 *);
 extern "C" void Mtx_MultVec4(f32 *, void *, f32 *);
 extern "C" void *Node3D_GetLocalMatrix(void *);
 extern "C" void Mtx_GetTranslation(f32 *, void *);
-extern "C" void Vec_SetLength(f32 *, f32);
 extern "C" void Quat_FromMatrix(void *, void *);
 extern "C" void *Mtx_MakeRotationY(void *, f32);
 extern "C" void Quat_FromAxisAngle(void *, f32 *, f32);
@@ -1506,11 +1496,9 @@ extern "C" void CharacterView_UpdateFlyingBat(u8 *p) {
 }
 #pragma cplusplus reset
 
-extern "C" void Mtx_SetIdentity(void *);
 extern "C" void Quat_Normalize(void *);
 extern "C" void Vec_AddSelf(void *, void *);
 #pragma cplusplus reset
-extern "C" int CharacterViewAnim_IsThrowStarting(void *);
 /* Waits for the moment of the motion in which the object is let go. */
 extern "C" void CharacterView_WaitThrowMotion(u8 *arg0) {
     s32 i;

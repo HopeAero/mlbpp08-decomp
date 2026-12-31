@@ -1,11 +1,12 @@
 /* Functions from 0x80055620 to 0x8005B210, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/model/shape.h"
+#include "engine/system/main_state.h"
 
 extern u32 OSGetArenaHi(void);
 extern u32 OSGetArenaLo(void);
 extern void OSSetArenaLo(u32); /* OSSetArenaLo */
 extern u32 OSAllocFromMEM2ArenaLo(u32, u32); /* allocate from the MEM2 arena: size, align */
-extern s32 Memory_CreateOSHeap(s32);
 struct Heap8005AE60; extern s32 Heap_Init(struct Heap8005AE60 *, u8 *, u32); /* heap, start, size */
 extern u8 __ArenaLo[];
 extern s32 gOSHeap;
@@ -195,7 +196,6 @@ void *Memory_New(u32);
 
 extern u8 gMem1Heap[16];
 extern void Memory_Free(void *);
-extern void *Heap_AllocFromTail(void *, u32, s32);
 extern void *Memory_NewArray(u32);
 extern void Memory_DeleteArray(void *);
 

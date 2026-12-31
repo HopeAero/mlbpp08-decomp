@@ -5,10 +5,14 @@
 #include "game/match/at_bat/batter_ability.h"
 #include "game/match/match_queries.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_learn.h"
+#include "game/success/success_ability_list.h"
 
 extern s32 Math_ClampBetween(s32, s32, s32);
 extern u8 *gAtBat;
-extern void *ModeMatch_Get(void);
 extern u8 *gMatch;
 extern u8 **lbl_1_bss_12068;
 
@@ -325,27 +329,13 @@ typedef struct Team265E0C {
 #define MATCH_265E0C(type, off) (*(type *)(gMatch + (off)))
 #define ADD_POWER_265E0C(n) (AT_BAT_265E0C->batPower = Math_ClampToU16(AT_BAT_265E0C->batPower + (n)))
 #define ADD_CONTACT_265E0C(n) (AT_BAT_265E0C->batContact = Math_ClampToU8(AT_BAT_265E0C->batContact + (n)))
-extern u8 Player_GetContact(void *);
 extern u8 Player_GetPower(void *);
-extern s8 Player_GetConsistencyTrait(void *);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 extern u8 Injury_GetLoweredBatterAbilities(u32);
 extern s8 Player_GetVersusLeftyTrait(void *);
 extern s8 Player_GetClutchTrait(void *);
-extern s8 Player_HasTrashTalkTrait(void *);
-extern s8 Player_HasTableSetterTrait(void *);
-extern s8 Player_HasPinchHitterTrait(void *);
-extern s8 Player_HasTwoStrikeWeaknessTrait(void *);
-extern s8 Player_HasFirstPitchTrait(void *);
-extern s8 Player_HasIntimidatingPitcherTrait(void *);
-extern s8 Player_HasToughOutTrait(void *);
-extern s8 Player_HasHotHitterTrait(void *);
-extern s8 Player_HasBackToBackTrait(void *);
-extern s8 Player_HasRallyHitterTrait(void *);
-extern u8 Player_GetWalkOffTrait(void *);
-extern u8 Player_GetBasesLoadedTrait(void *);
 extern void SuccessMatch_MarkOwnCharge(void *, s32);
 
 #pragma push

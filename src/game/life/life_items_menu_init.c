@@ -2,6 +2,13 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 #include "engine/2d/update_task.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_items_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 
 // The texture ids are separate variables; the static initialiser copies them into the list.
 u32 lbl_1_data_135AD0 = 0x10BF;
@@ -26,63 +33,18 @@ void LifeItemsMenu_InitStatics(void) {
 }
 __declspec(section ".ctors") static void (*const fn_1_432FD4_ctor)(void) = LifeItemsMenu_InitStatics;
 
-extern void LifeLoadMenu_BuildStep(void);
-extern void LifeLoadMenu_Destroy(void);
-extern void LifeLoadMenu_EndEnter(void);
 extern void LifeLoadMenu_GoBack(void);
-extern void LifeLoadMenu_OnEnter(void);
-extern void LifeLoadMenu_OnLeave(void);
-extern void LifeLoadMenu_Release(void);
-extern void LifeLoadMenu_RequestFiles(void);
 extern void LifeLoadMenu_Update(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void LifeLoadMenu_Init(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 f32 lbl_1_data_135B1C[1] = { 2.00008f };
 u32 lbl_1_data_135B20[2] = { 0x40000040, 0x40000044 };
 void *lbl_1_data_135B28[60] = {

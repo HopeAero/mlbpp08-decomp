@@ -10,10 +10,29 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "game/match/cpu_sub.h"
+#include "engine/gfx/random.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/edit/look_preview.h"
+#include "game/menu/display_style_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/keyboard_screen.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/shop_item_rows.h"
+#include "game/mii/mii.h"
+#include "game/model/model.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_pack.h"
+#include "game/roster/player_sheet.h"
+#include "game/sound/commentary_queue.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
 #pragma cplusplus on
 extern "C" {
-void SlideGroup_Add(void *, void *);
 void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 }
 #pragma cplusplus reset
@@ -46,15 +65,12 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 extern void *memset(void *, int, u32);
 extern void *PlayerTable_GetById(u16);
 extern void Player_Unpack(void *, void *);
-void *EditSession_Get(void);
 extern void ScreenBase_UpdateDone(void *);
 extern void Screen_UpdateLeave(void *);
 extern void LookPreview_Update(void *);
 extern s32 fn_1_1430C(void *);
-extern void Screen_UpdateEnter(void *);
 void *Player_GetFirstName(void *);
 void *Player_GetLastName(void *);
-void *Player_GetSavedName(void *);
 void NameKeyboard_SetText(void *, s32, void *);
 void NameKeyboard_GetText(void *, s32, void *);
 void EditNameMenu_FillMissing(void *);
@@ -62,9 +78,6 @@ typedef struct S4FF0A8_14 { u8 b[0x14]; } S4FF0A8_14;
 typedef struct S4FF0A8_1C { u8 b[0x1c]; } S4FF0A8_1C;
 extern int NameKeyboard_HasText(void *, int);
 extern int NameKeyboard_IsPlainText(void *, int);
-extern int fn_1_22FA40(void *);
-extern void Player_Destroy(void *, int);
-extern u32 Player_GetVoiceKey(void *);
 void EditNameMenu_PickRealPlayer(void *, void *);
 void Player_SetFirstName(void *, void *);
 void Player_SetLastName(void *, void *);
@@ -76,13 +89,8 @@ public:
 };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-#pragma cplusplus on
-extern "C" void MenuScreen_Build(void *);
-#pragma cplusplus reset
 extern void Screen_SetState(void *, s32);
-extern int MenuScreen_Init(void *);
 extern void fn_1_10C98(void *, s32);
-extern void fn_1_E4D1C(void *);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_Load(void *, s32, u32);
@@ -123,8 +131,6 @@ static inline void initLayer507160(void **slot, void **parent) {
 }
 extern void SlideGroup_Create(void *);
 extern void *Screen_CreatePanel(s32, s32);
-extern void SlideGroup_Reset(void *);
-extern void SlideGroup_Destroy(void *, s32);
 void **EditNameMenu_Create(void **);
 #pragma cplusplus on
 class V4FDA24 {
@@ -136,9 +142,7 @@ public:
 #pragma cplusplus reset
 extern void *PlayerEditor_Create(void *);
 extern u32 ShopItem_GetPitchingForm(void *);
-extern void MenuScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *Player_Create(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -164,7 +168,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 extern __declspec(section ".data") u32 gLifeStats;
 
 extern void fn_1_17308(void *);
-extern void *Scene_GetManager(void);
 
 #pragma dont_inline on
 
@@ -316,14 +319,8 @@ static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; 
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void MenuScreen_Destroy(void *p, int f);
-
-#pragma cplusplus reset
-
 #pragma optimize_for_size on
 
-extern void Scene_SetFiles(void *, void *, s32);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size off
 #pragma dont_inline on
@@ -339,7 +336,6 @@ extern void Scene_SetFiles(void *, void *, s32);
 #pragma dont_inline reset
 
 extern s32 Roster_CountTeamPlayers(u8);
-extern u16 Player_GetId(void *);
 #pragma cplusplus on
 
 extern u8 gCardStates[];
@@ -450,9 +446,6 @@ extern "C" void fn_1_17308(void *);
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-extern void MenuScreen_Build(void *);
-extern void Screen_AddHelpItem(void *, s32);
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -478,7 +471,6 @@ extern void Screen_AddHelpItem(void *, s32);
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void MenuScreen_Destroy(void *obj, int flag);
 static inline void SafeDelete502128(VObj502128 *&p) {
     if (p != 0) {
         delete p;
@@ -556,9 +548,6 @@ struct V4FBBE4 {
 
 #pragma cplusplus reset
 
-extern s32 Save_IsUnlocked(s32);
-extern s32 ShopItem_FindByPitchingForm(s32);
-extern s32 ShopItem_FindByBattingForm(s32);
 extern u16 Player_GetPitchingForm(void *);
 extern u16 Player_GetBattingForm(void *);
 #pragma use_lmw_stmw on
@@ -581,7 +570,6 @@ void *PlayerEditor_New(void *arg0) {
 extern void *lbl_1_data_142F8C[];
 extern void LookPreview_Create(void *);
 u8 EditSession_IsEdited(void *);
-void fn_1_779F4(void *, s32);
 /* Prepares the player editor and marks the player as edited if he differs from the original. */
 void *PlayerEditor_Create(void *arg0) {
     u8 *self = arg0;
@@ -629,45 +617,29 @@ void *PlayerEditor_Create(void *arg0) {
     return self;
 }
 
-extern s32 Model_AreFacesOn(void);
 extern s32 Player_GetFace(void *);
 extern void LookPreview_SetFace(void *, s32);
 extern s32 Player_GetHairStyle(void *);
-extern void Model_SetHairStyle(void *, s32);
 extern s32 Player_GetBeard(void *);
-extern void Model_SetBeard(void *, s32);
 extern s32 Player_GetGlasses(void *);
 extern void Model_SetGlasses(void *, s32);
 extern s32 Player_GetEarringSide(void *);
-extern void Model_SetEarringSide(void *, s32);
-extern u8 Player_GetGloveColor(void *);
 extern void Model_SetGloveColor(void *, s32);
-extern u8 Player_GetAccessory1(void *);
 extern void Model_SetAccessory1(void *, s32);
-extern u8 Player_GetAccessory2(void *);
 extern void Model_SetAccessory2(void *, s32);
 extern s32 Player_GetHairColor(void *);
-extern void Model_SetHairColor(void *, s32);
 extern s32 Player_GetBeardColor(void *);
-extern void Model_SetBeardColor(void *, s32);
 extern s32 Player_GetGlassesColor(void *);
-extern void Model_SetGlassesColor(void *, s32);
 extern s32 Player_GetEarringColor(void *);
-extern void Model_SetEarringColor(void *, s32);
 extern u16 Player_GetUniformNumber(void *);
 extern void LookPreview_SetNumber(void *, u16);
-extern u8 Player_GetBatType(void *);
 extern void LookPreview_SetHeldBat(void *, u8);
 extern u8 Player_GetSkinColor(void *);
 extern void Model_SetSkinColor(void *, s32);
 extern void PositionBadge_SetPosition(void *, u8);
 extern void NumberText_SetUniformNumber(void *, u16, s32);
-extern u8 Player_GetRecordTeam(void *);
-extern u16 Roster_GetSlotPlayerId(void *);
-extern void Player_Pack(void *, void *);
 extern void Player_GetRoleSettings(void *, void *);
 extern s32 Input_IsDataPressed(s32);
-extern void *fn_1_E4E08(void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern s32 Roster_GetTeamSlot(u8, s32);
@@ -683,7 +655,6 @@ struct V4FDA4CPreview {
 #pragma cplusplus on
 struct D4FC978 { virtual ~D4FC978(); };
 extern "C" void *lbl_1_data_142F8C[];
-extern "C" void LookPreview_Destroy(void *, s32);
 /* Destroys the player editor. */
 extern "C" u8 *PlayerEditor_Destroy(u8 *self, s32 flag) {
     if (self != 0) {
@@ -748,7 +719,6 @@ extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsHeld(s32, s32);
 extern s32 PitchingForm_GetKind(s32);
-extern s32 BattingForm_GetKind(s32);
 extern s32 PlayerEditor_HasBattingForms(void *, s32);
 extern void **MyDataSession_Get(void);
 extern s32 PlayerEditor_FindPitchingGroup(void *, s32, u16 *);
@@ -844,14 +814,9 @@ struct Scene_4FC760 {
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
 extern "C" {
-s32 fn_1_DA32C(void *);
-void Scene_ShowBackground(void *);
 void fn_1_10C98(void *, s32);
-void Screen_AddTitle(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
-void *CursorFrame_New(void *, s32);
 void *PlayerPlate_New(void *, s32);
-void *PositionBadge_New(void *);
 void *NumberText_CreateWithStyle(void *, void *, s32);
 void NumberText_SetAlign(void *, s32);
 void LookPreview_Attach(void *, void *, void *, s32);
@@ -1093,7 +1058,6 @@ extern "C" void PlayerEditor_HidePlayer(void *arg0) {
 #pragma cplusplus on
 /* One frame of the player editor: moves through the options and changes them. */
 extern "C" void PlayerEditor_Update(u8 *arg0) {
-    extern s32 SlideGroup_IsOver(void *);
     extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
     extern void SlideGroup_Update(void *);
 
@@ -1565,7 +1529,6 @@ void *EditNameMenu_New(void *arg0) {
 }
 
 extern void *lbl_1_data_143068[];
-extern void NameKeyboard_Create(void*);
 /* Prepares the screen that changes the names of a player. */
 void** EditNameMenu_Create(void** arg0) {
     NameKeyboard_Create((Unk8003E330*)arg0);
@@ -1573,7 +1536,6 @@ void** EditNameMenu_Create(void** arg0) {
     return arg0;
 }
 
-extern void NameKeyboard_Destroy(void *, int);
 /* Destroys the screen that changes the names of a player. */
 s32 EditNameMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -1663,7 +1625,6 @@ void EditNameMenu_FillMissing(void *arg0) {
     }
 }
 
-extern s32 Random_GetBelow(s32);
 extern s32 Roster_GetTeamPlayerIdAt(u8, s32);
 extern void Player_ReadRosterEntry(void *, s32);
 /* Picks a major league player at random. */
@@ -1675,39 +1636,14 @@ void EditNameMenu_PickRealPlayer(void *arg0, void *arg1) {
 }
 
 extern void KeyboardScreen_ReceiveKey(void);
-extern void KeyboardScreen_UpdateKeyboard(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void NameKeyboard_AddTitle(void);
-extern void NameKeyboard_Build(void);
-extern void NameKeyboard_GoBack(void);
 extern void NameKeyboard_Init(void);
-extern void NameKeyboard_LeaveLetters(void);
-extern void NameKeyboard_LoadFiles(void);
-extern void NameKeyboard_Refresh(void);
-extern void NameKeyboard_Release(void);
-extern void NameKeyboard_TypeLetter(void);
-extern void NameKeyboard_Update(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
 extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -1722,7 +1658,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
 extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);

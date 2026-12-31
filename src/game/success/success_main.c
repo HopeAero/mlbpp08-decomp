@@ -7,21 +7,30 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/system/sound.h"
+#include "game/edit/looks_editor.h"
+#include "game/success/success_char_make.h"
+#include "game/success/success_event.h"
+#include "game/success/success_faces.h"
+#include "game/success/success_log.h"
+#include "game/success/success_main.h"
+#include "game/success/success_mates.h"
+#include "game/success/success_settings.h"
+#include "game/success/success_stage.h"
+#include "game/success/success_window.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/label_and_slides.h"
 extern const f32 lbl_1_rodata_17840;
 extern void SuccessMain_UpdateFigure(void *);
 extern void SuccessMain_UpdateWaitingSign(void *);
 extern void SuccessMain_UpdateNameBanner(void *);
 extern const u16 lbl_1_rodata_172F0[];
-extern void SuccessMain_UpdateWeekPicture(void *);
 extern void fn_1_1F044C(void *, s32, void *);
 extern s32 SuccessMain_UpdateIcons(void *);
 extern void SuccessMain_UpdateCommandGauge(void *);
 extern void SuccessMain_UpdateMiniMap(void *);
-extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
-extern void FileList_Load(void *);
 extern s32 lbl_1_data_46880[12];
 extern s32 lbl_1_data_46830[20];
-extern void SuccessMain_Init(void *);
 typedef struct Flags1C3834 {
     u8 pad0[0x64];
     s32 w64[45];
@@ -43,21 +52,15 @@ typedef struct Flags1C3834 {
     s16 h31e;
     s16 h320;
 } Flags1C3834;
-extern s32 SuccessWipe_GetStep(s8 *);
 struct Flags31B_80 { u8 f : 1; u8 rest : 7; };
 struct Flags31B_20 { u8 a : 2; u8 f : 1; u8 b : 5; };
 extern u8 lbl_1_bss_BA58[];
-extern void SuccessEvent_MarkPlaces(void);
-extern void SuccessMain_RefreshCommandGauge(void *, s32);
-extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
-s32 SuccessStage_GetCommandLayer(void *);
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
 extern void Picture_SetAlpha(void *, s32);
 extern void Picture_SetPaletteOffset(void *, s32);
 extern void *gSuccessSettings;
-extern void *SuccessSettings_Create(void *, void *);
 #pragma cplusplus on
 struct V1BF694 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
 #pragma cplusplus reset
@@ -101,17 +104,11 @@ extern Data463E0Entry gSuccessCommandTable[32];
 extern s32 Success_GetTeamFaceSet(void *);
 extern s32 lbl_1_data_46760[52];
 extern s32 lbl_1_data_46690[52];
-extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 extern void SuccessMain_SetIconGoal(u8 *, s32, s32);
-extern s32 SuccessMain_GetMarkedCommand(u8 *);
 
-extern s32 Rand_Range(s32);
 extern u8 lbl_1_bss_BA58[];
-extern u8 SuccessEvent_IsFlagSet(s32);
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
 typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
-
-
 
 #pragma dont_inline on
 
@@ -132,7 +129,6 @@ typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA6
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -301,7 +297,6 @@ extern "C" void fn_1_1B812C(fn_1_1B8064_pmf *out, fn_1_1B8064_entry *entry, u16 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-u16 Label_GetWidth(void *arg0);
 #pragma cplusplus on
 struct fn_1_1B8454_font {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -309,7 +304,6 @@ struct fn_1_1B8454_font {
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(); virtual void vf40(u16 *text);
 };
-extern "C" s32 Text_GetLetterSpacing(void *arg0);
 static inline s32 fn_1_1B8454_width(void *text) {
     return ((s32 (*)(void *))Label_GetWidth)(text) + Text_GetLetterSpacing(text) - Text_GetLetterSpacing(text);
 }
@@ -430,9 +424,7 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma use_lmw_stmw reset
 
-
 /* pieces of the scroll bar image: [vertical, horizontal][first end, middle, last end] */
-
 
 #pragma opt_propagation off
 
@@ -446,14 +438,9 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma cplusplus reset
 
-extern void Sound_Post(s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-#pragma cplusplus on
-extern "C" u8 Player_GetSkinColor(void *arg0);
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -462,7 +449,6 @@ extern "C" u8 Player_GetSkinColor(void *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" u8 Player_GetSkinColor(void *arg0);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -492,7 +478,6 @@ extern "C" u8 Player_GetSkinColor(void *arg0);
 
 #pragma dont_inline reset
 
-extern void *Picture_AddEmpty(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -546,11 +531,6 @@ typedef struct { f32 scale; u16 base; s16 x; s16 y; } CursorKind17188;
 
 #pragma opt_propagation reset
 
-extern int FileList_IsLoaded(void*);
-
-extern void Sound_Post(s32);
-
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -568,12 +548,6 @@ extern void Sound_Post(s32);
 
 #pragma dont_inline reset
 
-extern void SuccessMap_Show(void *, s32);
-extern void SuccessDate_Show(u8 *);
-extern void SuccessMain_Build(void *);
-extern s32 SuccessStage_GetFade(void *);
-extern void SuccessDate_Hide(u8 *);
-extern s32 SuccessMain_UpdateParts(void *);
 #pragma cplusplus on
 struct Bits1C19D0 { u8 a : 1, b : 4, c : 1, d : 2; };
 struct G1C19D0 {
@@ -595,9 +569,6 @@ struct G1C19D0 {
     u8 unk2C4D;
 };
 namespace q1C19D0 { extern "C" struct G1C19D0 lbl_1_bss_BA58; }
-extern "C" s32 SuccessMain_GetWeekPictureStep(void *arg0);
-extern "C" s32 SuccessMain_StartNextWeek(void *arg0);
-extern "C" s32 SuccessMain_SpendCommand(void *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -611,23 +582,10 @@ extern "C" s32 SuccessMain_SpendCommand(void *arg0);
 #pragma cplusplus reset
 
 extern u8 lbl_1_bss_BA58[232];
-extern void Sound_Post(s32);
-extern void SuccessMain_HideCursor(void *);
-
-extern void SuccessMain_DestroyParts(void *);
 
 #pragma function_align 4
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" void Sound_Post(s32);
-extern "C" void SuccessMain_ShowCommandName(u8 *);
-extern "C" void SuccessMain_DrawInjuryPanel(void *arg0);
-
-#pragma cplusplus reset
-extern void SuccessMain_ShowCommandName(u8 *);
-extern void SuccessMain_SlideIcons(u8 *, s32);
 
 #pragma dont_inline reset
 
@@ -639,11 +597,6 @@ struct G1C306C {
     u8 kind;
 };
 namespace q1C306C { extern "C" struct G1C306C lbl_1_bss_BA58; }
-extern "C" s32 SuccessMain_GetCommandPlace(u8 *, s32);
-extern "C" void SuccessMain_HideParts(u8 *arg0);
-extern "C" void SuccessMain_ShowParts(u8 *arg0);
-extern "C" s32 SuccessMain_SpendCommand(void *arg0);
-extern "C" void *SuccessStage_GetScreenLayer(void *arg0);
 #pragma cplusplus reset
 
 extern u8 lbl_1_data_463D0[16];
@@ -757,7 +710,6 @@ s32 SuccessMain_GetCommandPlace(u8 *arg0, s32 idx) {
     return r;
 }
 #pragma opt_lifetimes reset
-void SuccessMap_Hide(void *, s32);
 /* Takes the map and the date away before opening a screen. */
 void SuccessMain_HideParts(u8 *arg0) {
     lbl_1_bss_BA58[0x138] |= 0x40;
@@ -789,12 +741,9 @@ struct G1C34F0 {
     u8 unk2C4D;
 };
 extern "C" void SuccessMain_CheckEnding(u8 *p);
-extern "C" void Success_StartWeek(void);
 extern "C" void SuccessMain_StartWeekPicture(u8 *arg0);
-extern "C" s32 SuccessMain_GetWeekPictureStep(void *arg0);
 namespace q1C34F0 { extern "C" struct G1C34F0 lbl_1_bss_BA58; }
 #pragma cplusplus reset
-extern void SuccessMain_RefreshCommandGauge(void *, s32);
 
 #pragma opt_propagation off
 #pragma cplusplus on
@@ -1353,7 +1302,6 @@ extern "C" void SuccessMain_DarkenForSubmenu(u8 *arg0) {
     (*(V1B2C8C **)(arg0 + 0x12C))->vf10(show);
 }
 
-extern u8 Player_GetSkinColor(void *arg0);
 extern "C" void SuccessMain_SetFigurePicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 lbl_1_data_463C8[];
 #pragma opt_propagation off
@@ -1498,7 +1446,6 @@ extern "C" void SuccessMain_HideFigure(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void SuccessMain_AddWaitingPicture(u8 *arg0, s32 arg1, s32 arg2);
 extern "C" s32 SuccessMain_GetWaitingPicture(s32 arg0, u32 arg1);
-extern "C" s32 SuccessMain_GetMarkedPlace(u8 *arg0);
 /* Shows the head of who is waiting at the marked place, if something will happen there. */
 extern "C" void SuccessMain_UpdateWaitingSign(void *arg0) {
     class V {
@@ -2579,7 +2526,6 @@ extern "C" void SuccessMain_BuildInjuryPanel(u8 *arg0) {
 /* Shows the level of the marked practice and the chance of an injury. */
 extern "C" void SuccessMain_DrawInjuryPanel(void *p) {
     extern void Pane_SetPosXY(void *, f32, f32);
-    extern s32 SuccessMain_GetMarkedCommand(u8 *);
     extern void SuccessTraining_UpdateInjuryRate(s32);
     extern void SuccessMain_AddInjuryPicture(u8 *, s32, s32, s32, s32);
     extern const f32 lbl_1_rodata_17840;
@@ -2664,7 +2610,6 @@ extern "C" void SuccessMain_AddInjuryPicture(u8 *arg0, s32 arg1, s32 arg2, s32 a
     }
 }
 
-extern "C" void SuccessMain_DrawInjuryPanel(void *);
 #pragma dont_inline on
 /* Shows the injury panel only when a practice is marked. */
 extern "C" void SuccessMain_UpdateInjuryPanel(u8 *arg0) {
@@ -2721,12 +2666,7 @@ s32 SuccessMain_GetWeekPictureStep(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void FileList_Release(void *);
-extern "C" s32 SuccessBackground_IsChanging(void *arg0);
-extern "C" s32 SuccessBackground_IsSetByEvent(void *arg0);
 extern const u8 lbl_1_rodata_17878[];
-extern "C" void SuccessStage_HoldFade(u8 *arg0, u8 arg1);
-extern "C" void SuccessDate_Draw(void *, s32);
 extern "C" void SuccessMain_BuildWeekPicture(void *arg0, s32 arg1);
 /* Fades the picture of the next week in, changes the date and fades it out. */
 extern "C" void SuccessMain_UpdateWeekPicture(void *arg0) {

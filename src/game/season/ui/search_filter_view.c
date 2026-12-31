@@ -3,6 +3,11 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/scroll_window.h"
 /* .rodata 0x3BFB8..0x3C030: per-level thresholds and bonuses (start of this file's .rodata) */
 extern void ScrollNodeList_Begin(void *, void *);
 
@@ -646,19 +651,13 @@ struct Page59C3B4 {
     Part59C3B4 *title;
 };
 extern "C" {
-extern void *Picture_AddEmpty(void *);
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
-extern void *GradeIcon_CreateIn(void *);
-extern int PlayerSearch_GetFilterGroup(int);
-extern int PlayerSearch_GetGroupStart(int);
 extern int SearchFilterPictureList_Add(void *, const s32 *);
 extern int SearchFilterNumberList_Add(void *, const s32 *);
 extern int SearchFilterGradeList_Add(void *, const s32 *);
 extern void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern s32 Rect_GetHeight(void *);
-extern void *Window_New(void *);
 extern void Window_AddText(void *, s32, u32, s32, s32);
 }
 #define placeOf_59C3B4(id) ((Place59C3B4 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xAFC, id)
@@ -896,7 +895,6 @@ struct Page59CFE0 {
 };
 extern "C" {
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void GradeIcon_SetPicture(void *, s32);
 extern void *SearchFilterPictureList_Get(void *, void *);
 extern void *SearchFilterNumberList_Get(void *, void *);
 extern void *SearchFilterGradeList_Get(void *, void *);
@@ -1309,7 +1307,6 @@ extern "C" void *SearchFilterPictureList_DestroyBlock(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_SetVisible(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);

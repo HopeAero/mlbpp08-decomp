@@ -9,9 +9,12 @@
 #include "engine/2d/pane.h"
 #include "game/match/hud/milestone_panel.h"
 #include "game/match/hud/pause_stats.h"
+#include "game/edit/looks_editor.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/ui/number_text.h"
 
 extern void NumberText_SetValue(s32, s32, s32, s32);
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 
 extern void PitchChart_AttachTo(void *, void *);
@@ -124,7 +127,6 @@ extern "C" void IntroCard_SetPlayer(VC1228 *arg0, void *team, u8 player);
 #pragma cplusplus reset
 
 extern void *lbl_1_data_10B18[];
-extern void Fader_Create(void *);
 /* Prepares the empty card of the opening. */
 void *IntroCard_Create(void *self, void *arg1) {
     u8 *arg0 = (u8 *)self;
@@ -396,10 +398,8 @@ struct Board_BFB3C {
     Sprite_BFB3C *numbers;       /* 0x5F8 */
     Sprite_BFB3C *player;        /* 0x5FC */
 };
-extern "C" void *PositionBadge_New(void *);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *FormIcon_New(void *, void *);
-extern "C" void NumberText_SetColor(void *, s32);
 /* Creates the parts of the card of the opening, for a pitcher and for a batter. */
 extern "C" void IntroCard_Build(void *arg0) {
     Board_BFB3C *self = (Board_BFB3C *)arg0;
@@ -598,20 +598,14 @@ extern "C" s32 Season_IsPostseason(s32);
 extern "C" s32 Season_IsTiebreakerGame(void);
 extern "C" s32 Match_IsLeagueMode(void);
 extern "C" void PositionBadge_SetPosition(void *, u8);
-extern "C" void NumberText_SetAverage(void *, u16, s32);
 extern "C" void NumberText_SetEra(void *, u16, s32);
 extern "C" u16 Match_GetPlayerEra(void *, u8);
 extern "C" u16 Match_GetPlayerAverage(void *, u8);
 extern "C" u16 Match_GetPlayerHomeRuns(void *, u8);
 extern "C" u16 Match_GetPlayerRunsBattedIn(void *, u8);
-extern "C" u32 MonthStats_GetRunsBattedIn(u16);
-extern "C" u32 MonthStats_GetHomeRuns(u16);
-extern "C" u32 MonthStats_GetSteals(u16);
-extern "C" u32 MonthStats_GetAverage(u16);
 extern "C" u32 MonthStats_GetWins(u16);
 extern "C" u32 MonthStats_GetLosses(u16);
 extern "C" u32 MonthStats_GetSaves(u16);
-extern "C" u32 MonthStats_GetEra(u16);
 extern "C" u32 MonthStats_GetStrikeouts(u16);
 extern "C" u32 Player_GetSeasonHomeRuns(u16);
 extern "C" u32 Player_GetSeasonRunsBattedIn(u16);

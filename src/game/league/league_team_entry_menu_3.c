@@ -9,11 +9,25 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "engine/math/vec.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/arrange/logo_text_menu.h"
+#include "game/league/league_flow.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/keyboard_screen.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/big_text.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/stretch_frame.h"
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
-extern void *LeagueTeamNamePlate_New(void *, s32, s32, s32);
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -31,8 +45,6 @@ struct VObjC0 {
     virtual void vfC0(void *, int);
 };
 #pragma cplusplus reset
-extern void KeyboardScreen_Create(void *);
-extern void KeyboardScreen_Destroy(void *, s32);
 extern void *lbl_1_data_12D040[];
 #pragma cplusplus on
 class Obj3B2784 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(void *, s32); };
@@ -40,7 +52,6 @@ class V3B0E1C { public: virtual void v08(); virtual void v0C(); virtual void v10
 #pragma cplusplus reset
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern void Math_ClearVec4(void *);
-extern void ListCursor_Destroy(void *, s32);
 #pragma cplusplus on
 class Obj3B2A { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual s32 v1C(s32, s32); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(s32); };
 #pragma cplusplus reset
@@ -52,9 +63,6 @@ extern void *lbl_1_data_12D134[];
 
 /* Index of the first of the four records whose counter has run out, or -1. */
 
-extern s32 LeagueSetup_CountTeams(void *);
-extern s32 LeagueSetup_GetOwnerName(void);
-extern s32 LeagueSetup_GetTeamId(void);
 extern s32 Pane_SetPos();
 extern void fn_1_14348(void *);
 extern void CursorFrame_SetStill(void *, s32);
@@ -79,7 +87,6 @@ public:
     virtual s32 vfB8(s32); virtual s32 vfBC();
 };
 #pragma cplusplus reset
-extern s32 LeagueTeamCards_GetIndex(void *);
 extern void fn_1_E4188(void *, s32);
 void *LeagueTeamNameMenu_GetChosenName(u8 *arg0);
 void LeagueTeamNameMenu_SetChosenName(void *arg0, s32 arg1);
@@ -94,15 +101,9 @@ struct Obj38DEEC {
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
 #pragma cplusplus reset
 
-extern void *Picture_AddEmpty(void);
-extern void *LeagueTeamPicker_New(void *, void *, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-void fn_1_230268(void *);
 extern void *memset(void *, int, u32);
-extern void *LeagueSetup_Get(void);
-extern void ListCursor_Create(void *);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void *LeagueTeamNamePlate_New(void *, s32, s32, s32);
 extern __declspec(section ".data") u32 gSavedTeams;
 extern __declspec(section ".data") u32 gSavedTeamSize[2];
 
@@ -135,9 +136,7 @@ struct Unk38A10C {
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(s32, s32); virtual void *vfC4();
 };
 #pragma cplusplus reset
-s32 ListCursor_GetIndex(void *);
 void *Screen_GetLayer(s32, s32);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 
 extern __declspec(section ".data") u32 gSeasonFeats;
@@ -146,10 +145,6 @@ extern __declspec(section ".data") u32 gModeFormations;
 
 extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-extern void LeagueTeamNamePlate_SetBackByIndex(void *, s32);
-extern void LeagueTeamNamePlate_SetTeam(void *, s32);
 typedef struct Unk8003E330 {
  void* unk0;
  s32 unk4;
@@ -293,11 +288,6 @@ extern void Math_CopyVec4_F118(void *, void *);
 
 #pragma dont_inline reset
 
-void LeagueTeamCards_SetCursorStill(u8 *arg0, s32 arg1);
-s32 LeagueTeamCards_MoveLeft(void *arg0);
-
-s32 LeagueTeamCards_MoveRight(void *arg0);
-
 #pragma cplusplus on
 
 #pragma dont_inline on
@@ -358,9 +348,6 @@ extern "C" void Screen_SetState(void *, s32);
 
 #pragma dont_inline reset
 
-extern void *LeagueSetup_Get(void);
-extern s32 LeagueSetup_CountTeams(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -399,8 +386,6 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern "C" void Text_Copy(void *, void *);
 
 #pragma cplusplus reset
 
@@ -444,8 +429,6 @@ extern "C" void *Math_SetPoint(void *, f32, f32);
 
 #pragma dont_inline reset
 
-extern void *LeagueTeamPicker_New(void *, void *, s32);
-
 #pragma dont_inline reset
 
 #pragma cplusplus on
@@ -454,7 +437,7 @@ extern void *LeagueTeamPicker_New(void *, void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" { void *Scene_GetManager(void); }
+extern "C" {  }
 
 #pragma cplusplus reset
 
@@ -531,16 +514,9 @@ extern void* memset(void*, int, unsigned long);
 #pragma fp_contract reset
 
 #pragma cplusplus on
-extern "C" { void ListCursor_Create(void *); void *memset(void *, int, unsigned long); }
+extern "C" {  void *memset(void *, int, unsigned long); }
 
 #pragma cplusplus reset
-
-extern void *LeagueSetup_Get(void);
-extern s32 LeagueSetup_CountTeams(void *);
-
-extern s32 LeagueTeam_GetTeamId(void);
-
-extern s32 LeagueTeam_GetShortName();
 
 #pragma opt_optimizecontrolflow off
 
@@ -576,11 +552,6 @@ extern s32 LeagueTeam_GetShortName();
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
-
-#pragma cplusplus on
-extern "C" s32 LeagueTeam_GetTeamId(void);
-
-#pragma cplusplus reset
 
 extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
@@ -623,11 +594,7 @@ extern void Math_ClearVec4(void *);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void *Screen_GetLayer(s32, s32);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void *Picture_AddEmpty(void);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void *LeagueTeamNamePlate_New(void *, s32, s32, s32);
-extern void LeagueTeamNamePlate_SetBackByIndex(void *, s32);
-extern void LeagueTeamNamePlate_SetTeam(void *, s32);
 }
 struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 
@@ -659,10 +626,6 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 
 #pragma dont_inline reset
 
-extern void Vec4_Set(void *, f32, f32, f32, f32);
-
-extern void LeagueTeamNamePlate_SetBackByIndex(void *, s32);
-
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 
@@ -681,8 +644,6 @@ extern s32 Input_IsCancelPressed(s32);
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-extern void LeagueTeamNamePlate_SetTeam(void *, s32);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -840,8 +801,6 @@ class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(
 
 #pragma dont_inline on
 
-extern s32 LeagueSetup_CountTeams(void *);
-
 #pragma dont_inline reset
 
 #pragma dont_inline off
@@ -855,10 +814,6 @@ extern s32 LeagueSetup_CountTeams(void *);
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
-s32 LeagueTeam_GetTeamId(void);
-
-s32 LeagueTeam_GetShortName(void);
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -877,10 +832,6 @@ struct VObjDel3AF7D0 { virtual void v08(s32); };
 #pragma cplusplus on
 class V3AFA68 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
-extern void LeagueTeamCards_SetShaded(u8 *arg0, s32 arg1, s32 arg2);
-extern void LeagueTeamCards_ShowTeam(u8 *arg0, s32 arg1, s32 arg2);
-extern void *LeagueTeamCards_New(void *, s32);
-extern void LeagueTeamCards_ShowCursor(void *, s32);
 
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
@@ -895,21 +846,10 @@ extern void MenuScreen_CompilePictures(void);
 extern void MenuScreen_HideSheet(void);
 extern void MenuScreen_OpenSheet(void);
 extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
-extern void Screen_AttachNodeAt(void);
 extern void Screen_EndSheet(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -942,28 +882,16 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
 extern void *LeagueTeamNamePlate_Destroy(void *arg0, s32 arg1);
 extern s32 LeagueTeamPicker_Destroy(s32 arg0, int arg1);
 extern void LeagueTeamPicker_DrawLogos(u8 *self);
 extern s32 LeagueTeamPicker_GetTeam(u8 *arg0);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
 extern void Picture_GetLocalRect(void);
 
 s32 Pane_SetPos(void *);
-
-extern void *LeagueTeamNamePlate_New(void *, s32, s32, s32);
-
-void LeagueTeamNamePlate_SetText(void *arg0, s32 arg1);
-
-void LeagueTeamNamePlate_SetBack(void *arg0, s32 arg1);
 
 void *LeagueTeamNameMenu_Create(void *a) {
     char *p;
@@ -1071,9 +999,6 @@ extern "C" void LeagueTeamNameMenu_Release(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *LeagueSetup_Get(void);
-extern "C" s32 LeagueSetup_CountTeams(void *);
-extern "C" void LeagueSetup_SetOwnerName(u8 *, s32, u16 *);
 extern "C" s32 LeagueTeamNameMenu_SelectOption(void *arg0) {
     u16 *p;
     s32 i;
@@ -1099,11 +1024,7 @@ void LeagueTeamNameMenu_PlaceCursor(void *);
 void LeagueTeamNameMenu_RefreshCursor(void *);
 extern void LeagueTeamNameMenu_PlayCursorSound(void *);
 extern void LeagueTeamNameMenu_SetButton(void *, s32);
-extern void *fn_1_CA6F4(void *);
-extern void *fn_1_CA6FC(void *);
-extern void Keyboard_GoToLastColumn(void *);
 extern void TextField_CursorLeft(void *);
-extern s32 TextField_GetCursor(void *);
 extern void TextField_EraseAt(void *, s32);
 extern const s32 lbl_1_rodata_28760[];
 void LeagueTeamNameMenu_RequestFiles(void *arg0) {
@@ -1113,7 +1034,6 @@ void LeagueTeamNameMenu_RequestFiles(void *arg0) {
 }
 
 void LeagueTeamNameMenu_Build(void *arg0) {
-    extern void KeyboardScreen_Build(void *);
     extern void Screen_AddHelpItem(void *, s32);
     extern void LeagueTeamNameMenu_BuildTitle(void *);
     extern void LeagueTeamNameMenu_BuildCards(void *);
@@ -1133,7 +1053,6 @@ void LeagueTeamNameMenu_Build(void *arg0) {
 
 #pragma cplusplus off
 extern s32 Input_IsDeletePressed(s32);
-extern s32 KeyboardScreen_UpdateKeyboard(void *, s32);
 extern s32 Keyboard_IsShowingVariants(void *);
 extern void LeagueTeamNameMenu_UpdateInput(void *);
 extern void LeagueTeamNameMenu_EraseLetter(void *);
@@ -1278,7 +1197,6 @@ void LeagueTeamNameMenu_MoveLeft(void *arg0) {
     }
 }
 
-extern void Keyboard_GoToFirstColumn(void *);
 void LeagueTeamNameMenu_MoveRight(void *arg0) {
     s32 n;
     switch (LeagueTeamNameMenu_GetFocus(arg0)) {
@@ -1336,7 +1254,6 @@ extern "C" void LeagueTeamNameMenu_ConfirmName(void *arg0);
 extern "C" void LeagueTeamNameMenu_StartEditing(void *arg0);
 struct VA3B1A64 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15(); virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19(); virtual void a20(); virtual void a21(); virtual void a22(); virtual void a23(); virtual void a24(); virtual void a25(); virtual void a26(); virtual void a27(); virtual void a28(); virtual void a29(); virtual void a30(); virtual void a31(); virtual void a32(); virtual void a33(); virtual void a34(); virtual void a35(); virtual void a36(); virtual void a37(); virtual void a38(); virtual void a39(); virtual void a40(); virtual void a41(); virtual void a42(); virtual void a43(); virtual s32 mB8(s32); };
 struct VB3B1A64 { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); virtual void b11(); virtual void b12(); virtual s32 m3C(); };
-extern "C" int Keyboard_SetCursor(...);
 extern "C" void LeagueTeamNameMenu_PressAccept(void *arg0) {
     s32 v;
     switch (LeagueTeamNameMenu_GetFocus(arg0)) {
@@ -1422,7 +1339,6 @@ const s32 lbl_1_rodata_28760[9] = { 31, 2373, 2381, 2383, 1671, 3037, 537, 515, 
 
 void LeagueTeamNameMenu_BuildCursor(void *arg0) {
     extern void Math_ClearVec4(void *);
-    extern s32 ListCursor_GetIndex(void *);
     extern s32 Pane_SetPos();
     extern void LeagueTeamNameMenu_GetButtonPosition(void *, u32, void *);
     f32 v[4] __attribute__((aligned(16)));
@@ -1512,8 +1428,6 @@ void LeagueTeamNameMenu_BuildTitle(void *arg0) {
 }
 
 void LeagueTeamNameMenu_BuildCards(void *arg0) {
-    extern void *LeagueTeamCards_New(void *, s32);
-    extern void LeagueTeamCards_ShowCursor(void *, s32);
     extern s32 Pane_SetPos();
     f32 v[4] __attribute__((aligned(16)));
     *(void **)((u8 *)arg0 + 0x2C08) = LeagueTeamCards_New(Screen_GetLayer((s32)arg0, 0xC), 0);
@@ -1539,8 +1453,6 @@ void LeagueTeamNameMenu_RefreshCards(void *arg0) {
     LeagueTeamCards_SetCursorStill(*(void **)((u8 *)arg0 + 0x2C08), f);
 }
 
-void LeagueTeamCards_SetName(void *, s32, s32);
-void Text_Copy(void *, void *);
 #pragma use_lmw_stmw on
 typedef struct { u8 pad[0x2BBC]; u8 name[6][10]; } S3B2160;
 void LeagueTeamNameMenu_SetName(void *arg0, s32 arg1, s32 arg2) {
@@ -1668,7 +1580,6 @@ extern void Keyboard_ShowCursors(void *, s32);
 extern void LeagueTeamNamePlate_Build(void *, s32, s32, s32);
 void LeagueTeamNamePlate_BuildBack(char *arg0);
 extern void LeagueTeamNamePlate_BuildText(void *, s32);
-void LeagueTeamNamePlate_SetBack(void *arg0, s32 arg1);
 void LeagueTeamNameMenu_LeaveKeyboard(void *arg0) {
     LeagueTeamNameMenu_SetFocus(arg0, 2);
 }
@@ -1742,9 +1653,6 @@ void LeagueTeamNamePlate_Build(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma cplusplus on
 extern "C" void fn_1_3B2920(char *arg0, u16 arg1, u16 arg2);
-extern "C" s32 Text_SetLetterSpacing(...);
-extern "C" s32 BigText_SetSize(...);
-extern "C" s32 BigText_Add(...);
 class Q3B2854 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void va(); virtual void vb(); virtual void vc(); virtual void vd(); virtual void set(s32 a); };
 const f32 lbl_1_rodata_28788[6] = { 27.0f, 0.0f, 1.0f, 65.0f, 45.0f, 0.0f };
 
@@ -1766,7 +1674,6 @@ void LeagueTeamNamePlate_BuildText(void * self, s32 arg1) {
 #pragma cplusplus reset
 
 extern void LeagueTeamNamePlate_BuildText(void *, s32);
-void LeagueTeamNamePlate_SetBack(void *arg0, s32 arg1);
 void fn_1_3B2920(char *arg0, u16 arg1, u16 arg2) {
     *(u16 *)(arg0 + 0x1AA) = arg1;
     *(u16 *)(arg0 + 0x1AC) = arg2;
@@ -1832,7 +1739,7 @@ s32 LeagueTeamPicker_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 extern void *lbl_1_data_12D170[];
-void TeamPicker_InitPlace(void *, void *); void TeamPicker_MovePlace(void *, void *, s32); void TeamLogo_ShowLeagueTeam(void *, void *); void TeamLogo_SetTeam(void *, void *);
+void TeamPicker_InitPlace(void *, void *); void TeamPicker_MovePlace(void *, void *, s32);  void TeamLogo_SetTeam(void *, void *);
 typedef struct A3B2B94 { s32 v[2]; } A3B2B94;
 void LeagueTeamPicker_DrawLogos(u8 *self) {
     s32 *TeamPicker_GetEntry(void *);
@@ -1895,20 +1802,8 @@ s32 LeagueTeamPicker_GetTeam(u8 *arg0) {
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void *LeagueTeamCards_New(void *arg0, s32 arg1);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
-void LeagueTeamCards_SetName(void *arg0, s32 arg1, s32 arg2);
 #pragma dont_inline reset
-
-s32 LeagueTeamCards_GetIndex(void *arg0);
-
-#pragma cplusplus on
-extern "C" void LeagueTeamCards_ShowCursor(void *arg0, s32 arg1);
-#pragma cplusplus reset
 
 void *memset(void *, int, unsigned long);
 

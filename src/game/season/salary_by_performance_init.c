@@ -1,9 +1,9 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/season/schedule_maker.h"
 
 extern u8 gSalaryByPerformance[];
-extern void SalaryCurve_SetStretch(s32 *, s32, s32, s32, s32);
 void AskingSalary_InitPerformanceCurve(void) {
     SalaryCurve_SetStretch((s32 *)gSalaryByPerformance, 0, 0x32, 0x186, 0x3E8);
     SalaryCurve_SetStretch((s32 *)(gSalaryByPerformance + 0x18), 0x32, 0x64, 0x3E8, 0x7D0);

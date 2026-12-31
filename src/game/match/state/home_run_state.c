@@ -11,6 +11,9 @@
 #include "game/match/field/play_result.h"
 #include "game/match/hud/edge_marks.h"
 #include "game/match/walked_in_run_scene.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/model/plate_group.h"
+#include "game/sound/commentary.h"
 #pragma dont_reuse_strings on
 s32 lbl_1_data_1218A0 = -1; /* the lane of the last frame */
 void MatchState_ReleaseClubData(void);
@@ -130,7 +133,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 }
 #pragma cplusplus reset
 void HomeRunState_NextStep(void *);
-void Uniform_BuildForMatch(void);
 void MatchState_SetBallparkTime(void);
 extern void Fade_SetOpacity(f32);
 void MatchState_SetPhase(void *, s32);
@@ -441,7 +443,6 @@ extern u8 *gAtBat;
 
 #pragma cplusplus on
 extern "C" void Match_ResumeFromPause(void);
-extern "C" u8 Match_GetBattingPlayer(void);
 
 #pragma cplusplus reset
 
@@ -719,8 +720,6 @@ Step16 lbl_1_data_1218B8[4] = {
 };
 s32 Player_GetPower(void *);
 s32 Player_GetTrajectory(void *);
-s8 Player_HasPowerHitterTrait(void *);
-s8 Player_HasSprayHitterTrait(void *);
 s32 *HomeRunMode_GetCurrentResult(void);
 /* Works out the points of a try in Home Run mode from the home runs and the batter's strength. */
 void HomeRunMode_CalcPoints(void * unused0) {

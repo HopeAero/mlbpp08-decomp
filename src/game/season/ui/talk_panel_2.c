@@ -8,6 +8,14 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_card.h"
+#include "game/season/script.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/season_division_panel.h"
+#include "game/season/ui/trade_panel.h"
+#include "game/season/ui/unsigned_players_panel.h"
+#include "game/ui/panel.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 #pragma cplusplus on
 class Obj4620C4 { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
@@ -152,7 +160,6 @@ static inline void Call3C_5EF468(VObj5EF468 *o, f32 a, f32 b) {
 #pragma cplusplus reset
 #define VCALL(o, off) (*(void (**)(void *, int))((u8 *)*(void **)(o) + (off)))
 
-extern void *TradePanel_Create(void *, void *, void *);
 extern void EventPanel_LoadFiles(void *, void *);
 
 #pragma cplusplus on
@@ -170,7 +177,6 @@ extern void *Node_AddChild();
 extern void InsertPanel_Create(void *);
 extern void InsertPanel_GetParent(void *);
 extern void *TalkPanel_Create();
-extern void *Screen_CreatePanel(void *, int);
 extern void Panel_SetPalette(void *, int);
 extern void *Slide_New(void);
 extern void *lbl_1_data_153AC8[];
@@ -200,7 +206,6 @@ void EventPanel_Build(void *);
 void *PlayerRowHolder_Get(void *);
 u8 *MessageQueue_GetDetails(void *);
 u32 SeasonMessageExtraList_GetCount(void *);
-void *SeasonMessage_GetQueue();
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 void *TalkPanel_GetContent(void *);
@@ -212,10 +217,8 @@ void TalkPanel_SetPageCount(void *, s32);
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-extern void *SeasonMessage_GetQueue();
 extern u8 *MessageQueue_GetDetails(void *);
 extern s32 TalkPanel_GetPage(void *);
-extern void *SeasonMessageExtraList_GetAt(void *, s32);
 extern void *PlayerRowHolder_Get(void *);
 extern void PlayerNameCard_ShowRecord(void *, void *);
 extern u32 SeasonMessageExtraList_GetCount(void *);
@@ -803,9 +806,7 @@ void fn_1_5F0408(void) {
 }
 
 extern int Match_IsLifeMode(void);
-extern void *SeasonSpeechWindow_New(void *);
 extern void *LifeSpeechWindow_New(void *);
-extern void Script_SetWindow(void *, int);
 extern void SpeechWindow_SetScreen(void *, int);
 extern void Script_Open(void *, int, int);
 void SpeechWindows_SetScreen(void *arg0, int arg1, int arg2) {
@@ -864,8 +865,6 @@ void TradePanel_New(void *owner, void *arg1, void *arg2) {
     }
 }
 
-extern void fn_1_457928(void);
-extern void UpdateTask_End_4B1C(void);
 extern void InsertPanel_Update(void);
 extern void InsertPanel_StepNone(void);
 extern void InsertPanel_StepDone(void);

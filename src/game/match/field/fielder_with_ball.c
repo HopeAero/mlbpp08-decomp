@@ -13,6 +13,9 @@
 #include "game/match/field/fielder_with_ball.h"
 #include "game/match/field/play.h"
 #include "game/match/field/play_scene.h"
+#include "game/model/model.h"
+#include "game/sound/commentary_task.h"
+#include "game/system/mode_checks_and_memory.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void (*gHoldBallFuncs[])(void);
@@ -121,7 +124,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma dont_inline reset
 
-extern void *CommentaryTask_Get(void);
 
 #pragma dont_inline on
 
@@ -155,7 +157,6 @@ extern u8 *gAtBat;
 
 #pragma dont_inline reset
 
-extern void CommentaryTask_CallBobbledBall(void);
 
 #pragma dont_inline reset
 
@@ -625,7 +626,6 @@ void Fielder_CountDownTimer(u8 arg0) {
 }
 
 /* declarations for the block moved up for the split at CpuField_Reset: */
-extern u32 FieldModel_GetMotion(void *, s32, s32);
 
 static inline u8 Chk361488(void) {
     u32 bits;
@@ -1285,7 +1285,6 @@ void Fielder_ThrowAfterStop(void) {
         M2C_FIELD(gField, u8 *, 0x2A8) = 1;
     }
 }
-extern void CommentaryTask_CallThrow(void *);
 extern void Defense_ChargeWrongThrow(void);
 
 /* The fielder throws without stopping his run. */
@@ -1525,7 +1524,6 @@ s32 Fielder_TryFeedToSecond(u32 idx) {
 }
 extern s32 Traits_HasPopularBatter(void *);
 extern s32 Traits_HasGoldGlover(void *);
-extern int Match_IsSuccessMode();
 
 /* the inning is over and the first baseman has the ball */
 static inline s32 firstBasemanAfterThird36231C(void) {
@@ -1766,7 +1764,6 @@ void Fielder_StartThrow(void) {
 
 /* The fielder throws to the base the player asked for. */
 void Fielder_ThrowToOrderedBase(void) {
-    extern int Match_IsSuccessMode();
     s32 flag = 0;
     u8 *g = (u8 *)gField;
     if (g[0xD] != 0 && g[0x3204] == 3 && Match_IsSuccessMode() == 0) {

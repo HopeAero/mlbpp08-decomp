@@ -7,6 +7,14 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/menu/boot_scene.h"
+#include "game/roster/pitch_chart.h"
+#include "game/save/save_block.h"
+#include "game/sound/commentary.h"
+#include "game/sound/commentary_queue.h"
+#include "game/ui/number_text.h"
+#include "game/ui/team_logo.h"
 s32 teamPlaces19B1EC[2][2] = { { 0x4000B7D0, 0x4000B7D4 }, { 0x4000A020, 0x4000A024 } };
 s32 inningPlaces19B1EC[2][4] = { { 0x4000B7F8, 0x4000B7FC, 0x4000B800, 0x4000B804 }, { 0x4000A048, 0x4000A04C, 0x4000A050, 0x4000A054 } };
 s32 runPlaces19B1EC[2][6] = { { 0x4000B808, 0x4000B80C, 0x4000B810, 0x4000B814, 0x4000B818, 0x4000B81C }, { 0x4000A058, 0x4000A05C, 0x4000A060, 0x4000A064, 0x4000A068, 0x4000A06C } };
@@ -16,7 +24,6 @@ extern void NumberText_AddSymbol(void *arg0, s32 arg1);
 extern u8 *gMatch;
 
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
-f32 Commentary_GetBallHeight(void);
 
 #pragma dont_inline on
 
@@ -164,9 +171,7 @@ f32 Commentary_GetBallHeight(void);
 
 #pragma optimize_for_size reset
 
-extern u32 fn_1_19263C(u32 arg0);
 
-u8 fn_1_1947C4(s32);
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -453,21 +458,15 @@ extern "C" void *LineScore_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" {
-void TeamLogo_SetKind(void *, s32);
-void TeamLogo_SetTeam(void *, u8);
 void TeamLogo_ShowArrangeTeam(void *, s32);
 s32 Match_IsSeasonMode(void);
 s32 Match_IsLeagueMode(void);
 s32 Match_IsLifeMode(void);
 void SeasonTeamLogo_SetMatchTeam(void *, Team_19B1EC *);
-s32 Team_IsArrange(s32);
 s32 Arrange_BuildMatchTeam(Team_19B1EC *);
 void *NumberText_CreateWithStyle(void *, NumberStyle_19B1EC *, s32);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void *ButtonPicture_New(void *);
 void ButtonPicture_SetButton(void *, s32, s32);
-void *Screen_CreateButtonIcon(void *, s32);
 s32 Input_GetControllerType(s32);
 }
 #define POS(id) (Pos_19B1EC *)Layout_GetPlace(0xD5, id)
@@ -886,7 +885,6 @@ s32 LineScore_HasTwoPages(void) {
     return gMatch[0] > 10;
 }
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

@@ -6,6 +6,16 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/team_mark.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/team_select_figure.h"
+#include "game/save/save_jobs.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/accept_prompt.h"
+#include "game/ui/number_text.h"
+#include "game/ui/text_window.h"
 
 typedef struct {
     void *vtbl;
@@ -67,13 +77,11 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
 }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
 extern void TextWindow_ShowWaitMark(void *, s32);
-extern void PawaCode_GetText(const void *, s32);
 typedef struct NameObj2817A0 { u8 pad0[0x1F4]; u16 name[11]; } NameObj2817A0;
 void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
-extern s32 Text_GetEndLength(u16 *);
 extern s32 Text_GetEnglishWord(s32, s32);
 extern const u16 lbl_1_rodata_14CF2;
 extern u8 *gMiniMatch;
@@ -124,7 +132,6 @@ public:
 };
 extern "C" void UpdateTask_End_4B1C(void *);
 #pragma cplusplus reset
-extern void AcceptPrompt_SetVisible(void *, s32);
 extern void TextWindow_ClearLines(void *);
 extern void *PlayerTable_GetSavedName(void *);
 extern const u8 lbl_1_rodata_230DC[];
@@ -176,7 +183,6 @@ struct Ptmf27FB88 {
     void (Ptmf27FB88::*pmf)();
 };
 #pragma cplusplus reset
-extern void *TextWindow_Create(void *, void *, void *, void *, void *);
 #pragma use_lmw_stmw on
 void *TextWindow_New(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     void *p = Memory_NewInHeap(0x20000 - 0x57BC, 1);
@@ -233,15 +239,11 @@ typedef struct {
     u8 c0, c1, c2, c3, c4, c5, c6;
 } S27F408;
 extern void TextWindow_Destroy(void);
-extern void TextWindow_Update(u8 *arg0);
-extern void TextWindow_End(u8 *arg0);
 extern void TextWindow_StepType(void *);
-extern void TextWindow_StartText(u8 *arg0);
 extern void TextWindow_TypeLetters(S280EB4 *self);
 extern s32 TextWindow_DrawCode(void);
 extern s32 TextWindow_ReadCode(void);
 extern s32 TextWindow_WriteWordForNumber(void);
-extern void TextWindow_StartPage(void *arg0);
 const f32 lbl_1_rodata_230B0[4] = { 100.0f, 400.0f, 10.0f, 200.0f };
 /* the digits 0 to 9 and the minus sign of the game's font */
 typedef struct { u16 code[11]; } Digits281F68;
@@ -347,10 +349,7 @@ public:
 };
 extern "C" {
 extern s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
-extern void *SeasonMessageWindow_New(void *);
 extern void *Node_AddChild(void *);
-extern void *AcceptPrompt_New(void *, void *);
-extern void AcceptPrompt_SetVisible(void *, s32);
 extern void *Slide_Create(void *);
 extern void *Label_Add(void *, s32, s32);
 extern void *Picture_AddFromFile(void *, s32, s32, s32);
@@ -366,8 +365,6 @@ Vec12_27F6FC lbl_1_data_6DC34 = {0, -1, (s32)TextWindow_StepStart};
 #define PTR(o) (*(void **)(self + (o)))
 #define ITEM (((Self27F6FC *)self)->rows[i].p[j])
 extern "C" u8 *TextWindowLine_Create(u8 *arg0);
-extern "C" void TextWindow_SetClipping(u8 *arg0, s32 arg1);
-extern "C" void TextWindow_SetPos(void *arg0, f32 *arg1);
 extern "C" void TextWindow_SetSpeed(u8 *arg0, s32 a1);
 extern "C" void TextWindow_SetState(u8 *arg0, s32 arg1);
 extern "C" void TextWindow_SetStep(u8 *__restrict arg0, Vec12 *__restrict arg1);
@@ -582,7 +579,6 @@ extern "C" f32 TextWindow_GetSpeed(u8 *arg0, s32 arg1);
 extern "C" s32 Label_GetWidth(void *);
 extern "C" s32 Text_GetLetterSpacing(void *);
 extern "C" void *Picture_GetData(void *);
-extern "C" s32 SeasonLayout_MeasurePictureStripWidth(void *arg0);
 extern "C" void TextWindow_StepType(void *self_) {
     u8 *self = (u8 *)self_;
     s32 i;
@@ -842,10 +838,8 @@ extern "C" void TextWindow_StartText(u8 *arg0) {
 }
 #pragma cplusplus reset
 extern void TextWindow_UpdateClipping(void *);
-extern void TextWindow_SetPosXY(void *, f32, f32);
 extern void Pane_SetRect(void *, void *);
 extern s32 Text_GetLetterSpacing(void *);
-extern void *Math_SetRect(void *, f32, f32, f32, f32);
 extern void fn_1_22B948(void *, void *);
 s32 Label_GetLetterWidth(u8 *arg0);
 s32 Label_GetLetterHeight(u8 *arg0) {
@@ -1244,7 +1238,6 @@ extern "C" void TextWindow_TypeLetters(S280EB4 *self)
 #pragma dont_inline reset
 #pragma cplusplus reset
 static inline f32 U2815F8(u32 x) { return x; }
-extern s32 AcceptPrompt_IsVisible(void *);
 extern void AcceptPrompt_SetPosXY(void *, f32, f32);
 extern s32 Label_GetWidth(void *);
 void TextWindow_ShowWaitMark(void *p_, s32 unused1) {
@@ -1306,9 +1299,7 @@ void TextWindow_ColorLetter(u8 *arg0, u16 *arg1) {
 s32 Match_IsLifeMode();
 s32 Season_IsArrangePlace();
 void *Season_GetArrangeRecord();
-s32 Arrange_IsTeamUnedited();
 void *Season_GetArrangeRecord_631078();
-s32 Season_GetClubId();
 void *TextWindow_GetTeamName(NameObj2817A0 *arg0, s32 arg1) {
     u32 n;
     s32 i;
@@ -1346,7 +1337,6 @@ void *TextWindow_GetPlayerName(void *arg0, void *arg1) {
 }
 
 extern u32 *Player_GetConditionData(u32);
-extern u8 Condition_GetInjuryType(u32 *);
 void *TextWindow_GetInjuryName(void *arg0, u32 arg1) {
     s32 n;
     if (arg1 == 0) {
@@ -1398,7 +1388,6 @@ extern u16 lbl_1_rodata_14CEC;
 extern u16 lbl_1_rodata_14CF0;
 u16 *Text_GetShortenedName(u16 *);
 void TextWindow_ColorLetter(u8 *arg0, u16 *arg1);
-void TextWindow_SetColor(u8 *arg0, s32 arg1);
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline u32 len281A30(const u16 *s) { u32 n = 0; for (;;) { if (*s == 0xFFFF) return n; s++; n++; } }
@@ -1453,7 +1442,6 @@ void TextWindow_WritePlayerName(void *arg0, u16 *str, s32 *idx) {
 
 #pragma function_align 4
 void TextWindow_WriteOrdinal(u8 *p, u32 n, s32 *c) {
-    void TextWindow_WriteNumber(u8 *arg0, u32 arg1, s32 *arg2);
     s32 d;
     s32 q;
     s32 last;
@@ -1488,7 +1476,6 @@ void TextWindow_WriteMonth(u8 *arg0, s32 arg1, s32 *arg2) {
     TextWindow_WriteText(arg0, (u16 *)Text_GetEnglishWord(3, arg1 - 1), arg2);
 }
 
-void TextWindow_WriteNumber(u8 *arg0, u32 arg1, s32 *arg2);
 void TextWindow_WriteInnings(u8 *arg0, u32 arg1, s32 *arg2) {
     u32 whole;
     s32 rem;
@@ -1556,7 +1543,6 @@ extern char numberFormatB3CD8[];
 extern char lbl_1_data_EC24[];
 /* writes a number as 16-bit game text, ending in 0xFFFF */
 u16 * Text_FormatNumber(u32 n_) {
-    u16 *Text_AppendLetters(u16 *dst, u16 *src, s32 cnt);
     s32 n = (s32)n_;
     Digits281F68 digits = digitCodes_230C0;
     Text281F68 rev;

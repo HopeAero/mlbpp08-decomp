@@ -8,6 +8,24 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/life/life_command_bar.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_item.h"
+#include "game/life/life_notice_list.h"
+#include "game/life/life_place_picture.h"
+#include "game/life/life_player.h"
+#include "game/life/life_start_days.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/message_queue.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/talk_log.h"
 typedef struct S371C { int pad; int a[3]; int n; } S371C;
 /* A screen position packed as x in the high half and y in the low half. */
 typedef struct PackedPos {
@@ -20,15 +38,11 @@ void *LifeMenu_Create(void *);
 s32 LifeMenu_GetBackdrop(void);
 void *LifeBackdrop_GetFile(s32);
 s32 LifeChoiceList_GetPictureFile(s32);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 void Screen_SetState(void *, s32);
 void *LifeCommandBarHolder_Get(void *);
-s32 LifeCommandBar_GetLevel(void *);
 void *LifeCommandBar_Draw(void *);
 void LifeMenuSteps_GoNextOuter(void *);
 extern void *lbl_1_data_135CE8[];
-void SeasonScreen_Create(void *);
 void LifeCommandBarHolder_Init(int *, int);
 void LifeStatsPanelHolder_Init(int *, int);
 void LifeDayPlanHolder_Init(int *, int);
@@ -157,7 +171,6 @@ void *LifeMenu_Create(void *arg0) {
 /* Deletes the home menu of MLB Life. */
 void *LifeMenu_Destroy(void *arg0, int arg1) {
     extern void *LifeChoiceListHolder_Destroy(void *, int);
-    extern void SlideGroup_Destroy(void *, int);
     extern void *LifeNoticeListHolder_Destroy(void *, int);
     extern void *YesNoWindowHolder_Destroy(void *, int);
     extern void *LifeDayPlanHolder_Destroy(void *, int);
@@ -165,7 +178,6 @@ void *LifeMenu_Destroy(void *arg0, int arg1) {
     extern void *LifeStatsPanelHolder_Destroy(void *, int);
     extern void LifePlayerBoxHolder_Destroy(void *, int);
     extern void *LifeCommandBarHolder_Destroy(void *, int);
-    extern void SeasonScreen_Destroy(void *, int);
     if (arg0 != 0) {
         LifeMenuSteps_Destroy((int)((u8 *)arg0 + 0x2CD8), -1);
         LifeChoiceListHolder_Destroy((u8 *)arg0 + 0x2CCC, -1);
@@ -211,11 +223,9 @@ void LifeMenu_RequestFiles(void *arg0) {
 }
 #pragma optimize_for_size reset
 
-void Screen_StartBuild(void *);
 s32 LifeChoiceList_GetPictureFile(s32);
 void *LifeBackdrop_GetFile(s32);
 void *LifeMenu_Create(void *);
-void *Season_GetMode(void);
 /* Notes that the files are in and starts building the home menu. */
 void LifeMenu_StartBuild(u8 *arg0) {
     arg0[0x2D13] = 1;
@@ -228,10 +238,7 @@ struct V434E34 {
 };
 extern "C" V434E34 *fn_1_62B6A4(void);
 #pragma cplusplus reset
-s32 fn_1_DA32C(void *);
-void Scene_ShowBackground(void *);
 void *Screen_GetLayer(void *, s32);
-void *LifePlayerBox_New(void *, void *);
 void LifePlayerBoxHolder_Set(void *, void *);
 void *LifePlayerBoxHolder_Get(void *);
 extern s32 Life_GetPlayerId(void);
@@ -259,7 +266,6 @@ s16 Season_GetYearIndex(void);
 s32 Life_GetSeasonStat(s32, s32);
 s32 Life_GetMinorsStat(s32);
 void LifeStatsPanel_SetValues(void *, void *);
-extern s32 LifeSeason_GetDayPart(void);
 void Life_PlanToday(void *);
 s32 LifePlan_GetAct(void *, s32);
 s32 LifePlan_IsSplit(void *);
@@ -269,7 +275,6 @@ u32 LifeDayFlags_IsWeddingDay(u32 *);
 u32 fn_1_434230(u32 *);
 s32 Season_GetToday(void);
 s32 Season_IsInPeriod(void *, s32, s32);
-void *LifeDayPlan_New(void *);
 void LifeDayPlanHolder_Set(void *, void *);
 s32 Season_IsAllStarDay(void *);
 s32 Season_GetTodaysRival(void);
@@ -278,7 +283,6 @@ s32 Schedule_GetWeather(s32, s32);
 s32 Travel_GetPlace(void);
 s32 LifeDayPlan_GetCityPicture(s32);
 void *LifeDayPlanHolder_Get(void *);
-void *LifeCommandBar_New(void *, void *);
 void LifeCommandBarHolder_Set(void *, void *);
 void LifeCommandBar_FillMain(void *, s32);
 s32 Scene_HasCursor(void *, s32);
@@ -288,28 +292,22 @@ void LifeCommandBar_PlaceMark(void *);
 void *LifeBackdrop_New(void *, s32);
 void LifeBackdropHolder_Set(void *, void *);
 void *LifeBackdropHolder_Get(void *);
-void *LifeNoticeList_New(void *);
 void LifeNoticeListHolder_Set(void *, void *);
 void *LifeNoticeListHolder_Get(void *);
 s32 Life_IsDebutPlanned(void);
 s32 LifeDayFlags_IsDebut(void *);
 s32 Season_IsRegularSeason(void *);
 u16 Life_GetDebutDay(void);
-s32 Life_IsPitcher(void);
-s32 Life_HasNextStart(void);
-s32 Life_GetDaysToStart(s32);
 s32 Team_IsMagicNumberLit(s32);
 s32 Team_GetMagicNumber(s32);
 u32 *Player_GetConditionData(u16);
 void fn_1_434248(void *);
 void *LifeChoiceList_New(void *, void *, s32);
 void LifeChoiceListHolder_Set(void *, void *);
-void SlideGroup_Add(void *, void *);
 void *LifeChoiceListHolder_Get(void *);
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 void YesNoWindowHolder_Set(void *, void *);
 void *YesNoWindowHolder_Get(void *);
-void fn_1_4C488(void *, s32);
 void LifeMenu_SetState(void *, int);
 extern void SeasonScreen_Build(void *);
 #pragma cplusplus on
@@ -644,13 +642,9 @@ u32 fn_1_434230(u32 *arg0) {
 void LifeMenu_LoadFigure(void *);
 void Screen_RunState(void *);
 void SeasonScreen_Refresh(void *);
-void *TalkLog_Get(void);
 void TalkLog_SetActive(void *, s32);
-s32 TalkLog_IsVisible(void *);
 void *CharacterViews_GetView(void *, s32);
-void CharacterView_SetVisible(void *, s32);
 void Screen_Update(void *);
-void fn_1_E4D1C(void *);
 
 #pragma cplusplus on
 class Obj434334 {
@@ -797,7 +791,6 @@ extern "C" void LifeMenu_UpdateCommands(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-void *LifeSceneQueue_Get(void);
 void LifeSceneQueue_Add(void *, s32);
 s32 Season_IsPostseason(void *);
 void fn_1_17308(void *);
@@ -815,8 +808,6 @@ void *LifeText_Get();
 void YesNoWindow_SetText();
 void YesNoWindow_Open();
 void TalkLog_SetEnabled();
-s32 YesNoWindow_IsWaiting();
-s32 YesNoWindow_ReadAnswer();
 void Screen_SetState(void *, s32);
 void LifeMenu_UpdateExit(void *self);
 #pragma cplusplus on
@@ -1210,7 +1201,6 @@ void LifeMenu_GoBack(u8 *arg0) {
 #pragma dont_inline reset
 void SlideGroup_Update();
 void SlideGroup_StartAll();
-s32 SlideGroup_IsOver();
 void LifeMenu_SetState(void *arg0, int arg1);
 void *LifeChoiceListHolder_Get(void *arg0);
 void LifeTalk_StartHobbyAlone();
@@ -1352,7 +1342,6 @@ void LifeMenu_UpdateHobbyList(u8 *self) {
 #pragma cplusplus reset
 
 void LifeMenu_SetHandler(void *arg0, Unk435214 arg1);
-s32 Life_IsAtHome(void);
 s32 Season_IsCampTime(void);
 void *Life_GetHouse(void);
 s32 LifeBackdrop_FindHouse(void *, s32);
@@ -1463,7 +1452,6 @@ void LifeMenu_RequestFigureFiles(u8 *arg0) {
 }
 
 void *LifeCommandBarHolder_Get(void *);
-s32 LifeCommandBar_GetLevel(void *);
 void *LifeCommandBar_Draw(void *);
 s32 CharacterViews_WaitFiles(void *);
 void CharacterViews_LoadFiles(void *);
@@ -1601,7 +1589,6 @@ extern "C" void LifeMenuSteps_Run(void *p, void *arg1, s32 arg2) {
 #pragma cplusplus reset
 
 extern u8 lbl_1_data_135E30[240];
-void SeasonScreen_Create(void *);
 void *LifeCareerSheetMenu_Create(void *);
 
 /* Keeps the list of choices in an empty place. */
@@ -1850,7 +1837,6 @@ void *LifeCareerSheetMenu_Create(void *arg0) {
     return arg0;
 }
 
-extern void SeasonScreen_Destroy(void *, int);
 /* Deletes the common part of the screens about the career: four buttons and a title. */
 s32 LifeCareerSheetMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -1896,37 +1882,16 @@ extern "C" void LifeCareerSheetMenu_Release(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -1938,14 +1903,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_135CE8[68] = {
     0, 0, (void *)LifeMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)LifeMenu_RunFrame,
     (void *)LifeMenu_Release, (void *)LifeMenu_Init, (void *)SeasonScreen_AreFilesReady,

@@ -4,6 +4,20 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/camera.h"
+#include "engine/math/math.h"
+#include "engine/math/mtx.h"
+#include "engine/math/vec.h"
+#include "engine/system/main.h"
+#include "engine/system/scene.h"
+#include "game/anim/menu_batter_anim.h"
+#include "game/anim/menu_pitcher_anim.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/keyboard.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -15,9 +29,6 @@ static inline void S104C88_clear(S104C88 *q) {
 struct V1073A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
 extern void MenuBatterModel_SetBatType(void *, s32);
-void MenuBatterAnim_SetModel(void *arg0, void *arg1);
-void MenuBatterAnim_SetForm(void *arg0, s32 arg1, s32 arg2);
-void MenuBatterAnim_StartDemo(void *arg0);
 #pragma cplusplus on
 struct V10790C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -58,14 +69,9 @@ static inline void advance115034(S115034 *p) {
 }
 extern void *lbl_1_data_19B20[];
 extern void DirectionalLight_Destroy(void *);
-extern void DirectionalLight_Init(void *);
-extern void Scene_Init(void *);
-extern void Camera_Create(void *);
-extern void AmbientLight_Init(void *);
 extern void BatModel_Create(void *);
 extern void ModelSet_Create(void *);
 extern void MenuBatterModel_Create(void *);
-extern void *MenuBatterAnim_Create(void *);
 extern void *MenuPitcherAnim_Create(s32 *);
 /* where each view looks at: x turn, y turn, z, and how far it swings */
 const f32 views_EED0[11][4] = {
@@ -92,15 +98,9 @@ extern void MenuBatterModel_Destroy(void *, int);
 extern void BatModel_Destroy(void *, int);
 extern void AmbientLight_Destroy(void *, int);
 extern void Camera_Destroy(void *, int);
-extern void Scene_Destroy(void *, int);
 extern void ModelSet_Destroy(void *, int);
-extern void *MenuPitcherAnim_Destroy(void *, int);
-extern void *MenuBatterAnim_Destroy(void *, int);
-extern void MenuPitcherAnim_SetModel(void *, void *);
 extern void Anim_SetMoverMirrored(s32 *, s32);
 extern void MenuBatterModel_SetSide(void *, s32);
-extern void MenuPitcherAnim_SetForm(void *, s32, s32);
-extern void MenuPitcherAnim_StartDemo(void *);
 extern void Model_SetFace(void *, s32);
 extern u16 Roster_GetTeamPlayerIdAt(u8, s32);
 extern s32 PlayerTable_GetId(u16);
@@ -240,8 +240,6 @@ struct SeqVecRef {
 #pragma cplusplus reset
 class VObj10833C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); };
 #pragma cplusplus reset
-extern void Vec4_Set(void *, f32, f32, f32, f32);
-extern u8 fn_1_16EA4(void *);
 extern void *memset(void *, int, u32);
 
 typedef struct Unk8003E330 {
@@ -409,14 +407,12 @@ static inline f32 *Vec4f_SetX101808(f32 *v, f32 x, const f32 *k) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void *Player_Create(void *);
 #pragma scheduling 750
 
 #pragma scheduling reset
 
 #pragma cplusplus reset
 
-extern "C" void *Player_Destroy(void *, int);
 
 #pragma cplusplus reset
 #pragma scheduling reset
@@ -696,7 +692,6 @@ public:
     virtual void f54();
     virtual void f58(void*);
 };
-extern "C" int FileData_GetAddress(s32, s32);
 extern "C" int Node_SetColor(void *, void *);
 extern "C" int Vec_NormalizeSelf(void *);
 extern "C" int ModelSet_Init(void *, void *, s32);
@@ -873,9 +868,7 @@ extern "C" s32 Model_IsFaceSet(void *);
 extern "C" s32 Model_IsUniformSet(void *);
 extern "C" void LookPreview_PlaceHeldBat(u8 *);
 extern "C" void MenuBatterAnim_Update(Unk11AA64 *);
-extern "C" u8 MenuBatterAnim_IsLoaded(u8 *);
 extern "C" void MenuPitcherAnim_Update(Unk11E548 *);
-extern "C" u8 MenuPitcherAnim_IsLoaded(u8 *);
 /* Waits until the player's face, uniform and form are loaded and then shows him. */
 extern "C" void LookPreview_WaitReady(u8 *arg0) {
     if (Model_IsFaceSet(*(void **)(arg0 + 0x6AC0)) != 0 && Model_IsUniformSet(*(void **)(arg0 + 0x6AC0)) != 0) {
@@ -909,18 +902,11 @@ struct V3_1069A0 { f32 x, y, z; };
 extern "C" {
 u8 *Engine_GetGraphics(void);
 void Pane_SetRect(void *, V4_1069A0 *);
-void Camera_SetOffset(void *, f32, f32);
-void Mtx_SetIdentity(Mtx1069A0 *);
 void Mtx_SetTranslationXYZ(Mtx1069A0 *, f32, f32, f32);
 void Mtx_RotateXYZVec(Mtx1069A0 *, V4_1069A0 *);
 void Mtx_GetTranslation(V4_1069A0 *, Mtx1069A0 *);
 void Camera_SetEye(void *, f32 *);
 void Camera_SetTarget(void *, f32 *);
-s32 MenuBatterAnim_IsDemoOver(void *);
-void MenuBatterAnim_RepeatFromStance(void *);
-void MenuBatterAnim_RepeatOtherSide(void *);
-s32 Anim_IsMoverMirrored(void *);
-s32 MenuPitcherAnim_IsDemoOver(void *);
 }
 /* Turns the camera round the player, brings it to the part being chosen and moves his form on. */
 extern "C" void LookPreview_UpdateView(u8 *self) {
@@ -1328,8 +1314,6 @@ Unk8003E330* SeasonRoster_Create(Unk8003E330* arg0) {
 }
 
 extern void* RosterList_Destroy(void*, int);
-extern void *Player_Create(void *);
-extern void *Player_Destroy(void *, int);
 #pragma scheduling on
 #pragma peephole on
 /* Puts away the list of players of a Season team. */
@@ -1338,7 +1322,6 @@ void* SeasonRoster_Destroy(void* arg0, int arg1) {
 }
 
 #pragma cplusplus on
-extern "C" u16 Roster_GetSlotPlayerId(void *);
 extern "C" u8 Roster_GetSlotPitcherRole(void *);
 extern "C" u8 Roster_GetSlotLevel(void *);
 #pragma use_lmw_stmw on
@@ -1420,7 +1403,6 @@ void LeagueRoster_FindRotation(u8 *arg0, void *arg1) {
     extern s32 LeagueTeam_GetRotationCount(void *);
     extern u16 LeagueTeam_GetRotationPitcher(void *, s32);
     extern void *Roster_GetSlot(void *, s32);
-    extern u16 Roster_GetSlotPlayerId(void *);
     extern u8 Roster_GetSlotPitcherRole(void *);
     extern u8 Roster_GetSlotLevel(void *);
     s32 n = LeagueTeam_GetRotationCount(arg1);
@@ -1625,7 +1607,6 @@ void fn_1_107F84(void) {
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 extern "C" void Picture_GetLocalRect(void);

@@ -3,6 +3,17 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/life/life_place_picture.h"
+#include "game/life/life_player.h"
+#include "game/life/life_position_panel.h"
+#include "game/mii/mii.h"
+#include "game/save/save_block.h"
+#include "game/save/save_blocks.h"
+#include "game/season/all_star_data.h"
+#include "game/season/roster_plan.h"
+#include "game/season/search_session_and_feats.h"
+#include "game/season/season_data_base.h"
+#include "game/season/season_dates.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -67,7 +78,6 @@ extern void LifePastFile_CopyStep(void *, Unk496D30 *);
 extern s32 Life_GetHistoryCount(void);
 extern u32 *Life_GetHistoryEntry(s32);
 extern void *Season_GetModeData(void);
-extern s32 SeasonDataBase_IsReady(void *);
 extern void SeasonDataBase_RunSetup(void *, s32);
 #include "unk8003E330.h"
 #include "pair.h"
@@ -644,7 +654,6 @@ static inline void B(L490DA4 *list) {
 
 #pragma optimize_for_size reset
 
-extern s32 LifeItem_GetPicture(s32);
 typedef struct { u8 d[0x120]; } Vec491E1C;
 
 #define LIST491E1C(FILL) \
@@ -696,7 +705,6 @@ void* LifeGameTime_Create(void*);
 
 #pragma cplusplus on
 extern "C" {
-extern s32 LifeItem_GetPicture(s32);
 
 }
 #pragma cplusplus reset
@@ -787,12 +795,8 @@ void LifeMode_WaitData(void *arg0) {
     }
 }
 
-extern void LifeSceneQueue_Close(void);
 extern void LifeData_CloseContacts(void);
 extern void Season_FreeManagers(void);
-extern void GameModeParts_Destroy(void);
-extern void RosterPlan_DestroyShared(void);
-extern void *Scene_GetManager(void);
 extern void Scene_RequestChange(void *, s32);
 void fn_1_4968AC(void) {
 }
@@ -829,9 +833,6 @@ void* LifeGameTime_Destroy(void* arg0, int arg1) {
 }
 
 extern int Season_DateOrToday(void *);
-extern int Life_IsPlayerInMinors(void);
-extern int Season_IsRuleDay(int, int, int);
-extern int AllStar_IsPlayerSelected(int);
 extern void Schedule_GetSlot(int, int);
 extern int Schedule_IsDayGame(void);
 extern int Schedule_GetUserGameTime(void *, int);
@@ -1413,8 +1414,6 @@ void LifePlayerData_CopyPracticeRecord(S4 *dst, const S4 *src) {
     dst->c = src->c;
 }
 
-extern s32 Save_GetSection(s32);
-extern s32 Memory_IsAllZero(void *, s32);
 /* Copies one entry of the history of the player. */
 void *LifePlayerData_CopyHistoryEntry(u16 *dst, u16 *src) {
     PackedDate_CopyFrom(dst, src);

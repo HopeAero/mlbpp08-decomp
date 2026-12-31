@@ -7,6 +7,12 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/game_root.h"
+#include "engine/math/math.h"
+#include "engine/system/scene.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/ability_plate.h"
+#include "game/mii/mii.h"
+#include "game/ui/number_text.h"
 
 #pragma cplusplus on
 class VObjC0_22 {
@@ -78,7 +84,6 @@ public:
 };
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void Screen_SetState(void *, s32);
 struct VObj231348 {
     virtual ~VObj231348();
 };
@@ -90,7 +95,6 @@ public:
 extern s32 fn_1_B84E0(void *);
 extern void ScreenBase_Release(void *);
 extern void ScreenBase_Init(void);
-extern void Screen_SetState(void *, s32);
 typedef struct L5B898_Obj { void *vtbl; int list[8]; } L5B898_Obj;
 extern s32 lbl_1_data_60510[];
 typedef struct { s32 kind; s32 column; } PanelSlot1B748;
@@ -124,8 +128,6 @@ extern void SlideGroup_Add(void *, void *);
 extern s32 Screen_GetSlideEdge(const s32 *);
 int fn_1_230680(int *);
 
-void* Scene_GetManager(void);
-extern void Scene_AreFilesLoaded(void*);
 extern void NumberText_ClearBox(void *);
 
 #pragma dont_inline on
@@ -167,7 +169,6 @@ extern void NumberText_ClearBox(void *);
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
 
-void MenuScreen_Refresh(void *);
 
 #pragma cplusplus on
 
@@ -275,17 +276,6 @@ extern void Screen_UpdateLeave(struct VObj22E1A8 *arg0);
 extern void Screen_UpdateReturn(struct VObj22E1A8 *arg0);
 extern void Screen_UpdateSheet(struct VObj230B18 *arg0);
 extern void Screen_WaitFiles(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void);
 extern void fn_1_2301C8(void);
 extern void fn_1_230268(void *arg0);
 extern void fn_1_2304A0(void *arg0);
@@ -307,11 +297,7 @@ static const f32 s_1B7C4[1] = { 1.0f };
 static const f32 s_1B7C8[2] = { 0.67334968f, 0.0f };
 extern void *lbl_1_data_60410[];
 extern void ScreenBase_Create(void *);
-extern void Scene_Init(void *);
-extern void Scene_Destroy(void *, s32);
-extern void Camera_Create(void *);
 extern void Camera_Destroy(void *, s32);
-extern void Fader_Create(void *);
 extern void *SlideGroup_Create(L5B898_Obj *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 /* Starts the base every menu screen is made on: camera, fourteen drawing layers and transitions. */
@@ -475,7 +461,6 @@ void fn_1_2304A0(void *arg0) {
 }
 
 s32 Screen_RunEnter(void *);
-s32 fn_1_1310C(void *self);
 void SlideGroup_Update(s32 self);
 void SlideGroup_Clear(void *self);
 /* One frame of a screen coming in; when it is in, it can be used. */
@@ -638,7 +623,6 @@ extern "C" s32 Screen_RunEnter(void *self) {
 }
 #pragma cplusplus reset
 
-s32 fn_1_1310C(void *self);
 void SlideGroup_Update(s32 self);
 void SlideGroup_Clear(void *self);
 void Scene_RequestChange(void *, s32);
@@ -654,7 +638,6 @@ extern "C" s32 Screen_IsEnterOver(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_1_1310C(void *self);
 extern "C" void SlideGroup_Update(s32 self);
 extern "C" void SlideGroup_Clear(void *self);
 /* Runs the going out of a screen: start, wait for the slides, end. */
@@ -764,7 +747,6 @@ void Scene_RequestNoHistory(void *arg0, s32 arg1) {
 extern "C" void ScreenBase_ShowSheetLayer(void);
 extern "C" void ScreenBase_HideSheetLayer(void);
 extern "C" void ScreenBase_ShowMainLayers(void);
-extern "C" s32 fn_1_E4DE8(void *);
 extern "C" void Task_Update(s32);
 /* While a player's sheet is open, closes it with A or B. */
 extern "C" void Screen_UpdateSheet(VObj230B18 *arg0) {
@@ -919,7 +901,6 @@ void SlidePieces_InitLink(void *arg0) {
 }
 #pragma dont_inline reset
 
-extern void *SlidePieces_DestroyLink(void*, int);
 extern void fn_1_23126C(void*);
 /* Frees the end mark of that list. */
 void* SlidePieces_DestroyEnd(register void* arg0, register int arg1) {
@@ -1176,9 +1157,6 @@ void *lbl_1_data_60410[52] = {
 void *lbl_1_data_604E0[3] = { 0, 0, (void *)SlideGroup_Destroy };
 void *lbl_1_data_604EC[3] = { 0, 0, (void *)SlidePieces_Destroy };
 
-extern void fn_1_2328A4(void);
-extern void fn_1_2328AC(void);
-extern void fn_1_2328B4(void);
 void *lbl_1_data_604F8[6] = {
     0, 0, (void *)SlidePieces_DestroyEnd, (void *)fn_1_2328A4, (void *)fn_1_2328AC, (void *)fn_1_2328B4
 };

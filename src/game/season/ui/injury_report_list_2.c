@@ -3,13 +3,17 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/random.h"
+#include "game/life/life_stats_grid.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/injury_report_list.h"
+#include "game/season/ui/team_player_stats_list.h"
 #pragma cplusplus on
 struct E575020 { s16 a; s16 b; };
 #pragma cplusplus reset
 #pragma cplusplus on
 extern const E575020 lbl_1_data_14AC08[11][5];
 #pragma cplusplus reset
-extern s32 Random_GetBelow(s32);
 typedef struct S575020 { u8 pad0[6]; u8 flags; u8 pad1[13]; u8 *p; } S575020;
 extern u8 lbl_1_data_12AD54[12];
 extern void *lbl_1_data_14ABF8[];
@@ -33,7 +37,6 @@ struct O574D20 {
 };
 #pragma cplusplus reset
 
-void *InjuryReportList_Create(void *arg0);
 u8 MatchInjury_RollPlayerFlags(u8);
 extern u8 lbl_1_bss_1344C;
 typedef struct {
@@ -200,9 +203,6 @@ extern s32 lbl_1_data_14AA88[];
 extern void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern s32 Rect_GetWidth(void *);
 extern s32 Rect_GetHeight(void *);
-extern void ColumnWidthList_Add(void *, f32 *);
-extern void StatsListDisplay_Create(void *);
-extern void StatsListDisplay_ReleaseParts(void *, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void Math_CopyVec4_F118(void *, void *);
 extern void PlayerNameCard_PlacePartsAt(void *, void *, void *);
@@ -459,7 +459,6 @@ public:
 extern void *lbl_1_data_14ABE0[];
 extern void *lbl_1_data_14ABEC[];
 extern u8 *lbl_1_bss_1EA38;
-extern "C" void AwardEntry_InitExtendedEntry(void *);
 struct E574BDC {
     u8 pad[0x24];
     u32 hi : 4;

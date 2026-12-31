@@ -8,13 +8,26 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/menu/album_card.h"
+#include "game/menu/boot_scene.h"
+#include "game/menu/card_collection.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_table.h"
+#include "game/season/performance_score.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/screen_shade.h"
 
 extern void *lbl_1_data_141874[];
 struct T4E671C { u32 w[15]; };
 
 #pragma cplusplus on
 extern "C" {
-void SlideGroup_Add(void *, void *);
 void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 }
 #pragma cplusplus reset
@@ -50,11 +63,7 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 extern void *memset(void *, int, u32);
 extern void *CardEntryList_Init(void *);
 extern void *CardAlbumMenu_Create(void *);
-extern int Team_IsClub(int);
-extern void ScreenBase_UpdateDone(void *);
 extern void Screen_UpdateLeave(void *);
-extern void Screen_UpdateEnter(void *);
-extern void Player_Destroy(void *, int);
 extern void *lbl_1_data_141950[];
 #pragma cplusplus on
 class VCls5097CC { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -98,17 +107,12 @@ struct Scene4E62E4 {
 class VCls501FE8 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 extern void __destroy_arr(void *, void *, s32, s32);
-#pragma cplusplus on
-extern "C" void MenuScreen_Build(void *);
-#pragma cplusplus reset
 extern void Screen_SetState(void *, s32);
-extern int MenuScreen_Init(void *);
 extern void fn_1_16070(void *, s32);
 extern void fn_1_10C98(void *, s32);
 extern void PlayerTable_SetMainTable(void *, s32, s32);
 extern void Roster_SetTeamTable(void *, s32, s32, s32);
 extern void Roster_SetFreeAgentTable(void *, s32);
-extern void fn_1_E4D1C(void *);
 extern void *lbl_1_bss_13428;
 extern void *lbl_1_bss_13434;
 extern void *lbl_1_bss_1343C;
@@ -153,11 +157,7 @@ static inline void initLayer507160(void **slot, void **parent) {
 }
 extern void SlideGroup_Create(void *);
 extern void *Screen_CreatePanel(s32, s32);
-extern void SlideGroup_Reset(void *);
-extern void SlideGroup_Destroy(void *, s32);
-extern void MenuScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *Player_Create(void *);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -181,8 +181,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 extern __declspec(section ".data") u32 gLifeStats;
 
 extern void fn_1_17308(void *);
-extern void *Scene_GetManager(void);
-extern s32 Scene_GetCurrent(void *);
 extern void Scene_SaveCursor(void *, s32, s32);
 extern s32 Scene_LoadCursor(void *, s32, s32);
 
@@ -407,7 +405,6 @@ void fn_1_4E62E0(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void PlayerPointerList_Destroy(void *p, s32 flag);
-extern "C" void MenuScreen_Destroy(void *p, int f);
 #pragma cplusplus on
 /* a figure and its month and day, as a date or a place in a table */
 struct Dated_4E62E4 { s16 value; s8 month; s8 day; };
@@ -507,7 +504,6 @@ struct Album_4E62E4 {
     void *panelColors;      /* 0x58DC */
 };
 extern "C" u8 CardCollection_GetState(s32, u32);
-extern "C" void *Scene_GetManager(void);
 extern "C" void *lbl_1_data_141874[];
 #define FREE_4E62E4(part) if (part != 0) { delete part; part = 0; }
 #define AT_4E62E4(offset) ((Scene4E62E4 *)((u8 *)self + (offset)))
@@ -607,9 +603,7 @@ s32 CardAlbumMenu_GetCommentFile(void *arg0, s32 arg1) {
     return 0;
 }
 
-extern void Scene_SetFiles(void *, void *, s32);
 extern u32 TeamLogo_GetFile(s32);
-extern u32 CardCollection_GetTeamFile(int);
 extern s32 CardAlbumMenu_GetDataFile(void *, s32);
 extern s32 CardAlbumMenu_GetCommentFile(void *, s32);
 /* the files the screen loads; some depend on the team */
@@ -637,7 +631,6 @@ void CardAlbumMenu_RequestFiles(u8 *arg0) {
 
 #pragma optimize_for_size reset
 #pragma cplusplus on
-extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void Screen_AddHelpLabel(void *, s32, s32, void *);
 extern "C" void *FileData_GetAddress(int, void *);
 extern "C" void PlayerTable_SetMainTable(void *, s32, s32);
@@ -893,10 +886,7 @@ void CardAlbumMenu_Refresh(void *arg0) {
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 extern "C" void SlideGroup_Update(void *);
-extern "C" void SlideGroup_Add(void *, void *);
-extern "C" void SlideGroup_Reset(void *);
 extern "C" void SlideGroup_StartAll(void *, s32, s32, s32, s32);
-extern "C" s32 SlideGroup_IsOver(void *);
 extern "C" s32 *CardEntryList_GetAt(void *, s32);
 extern "C" int CardEntryList_GetCount(int *);
 extern "C" void *fn_1_4E7CC4(void *, s32);
@@ -914,7 +904,6 @@ extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Player_IsUsed(void *);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
-extern "C" void *fn_1_E4E08(void *);
 #define SOUND_4E7768(id) Sound_PlayEffect(Engine_GetSound(), id)
 #define MOVE_4E7768(mover, part, from, to) SlideGroup_Add(mover, part); SlideGroup_StartAll(mover, from, to, 0, 5)
 /* turns the pages of the album */
@@ -1026,10 +1015,7 @@ void *fn_1_4E7CC4(void *arg0, s32 arg1) {
     return PlayerPointerList_FindInBlocks(arg0, arg1);
 }
 
-extern s32 Roster_CountTeamPlayers(u8);
 extern void *Lineup_GetPlayerInRow(s32, s16);
-extern u16 Player_GetId(void *);
-extern s32 CardCollection_FindPlayer(u32, u16);
 extern s32 *CardEntryList_GetAt(void *, s32);
 #pragma cplusplus on
 class Obj4E7CC8 {
@@ -1085,22 +1071,14 @@ extern "C" s32 CardAlbumMenu_GoBack(Obj4E7CC8 *arg0) {
 }
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void *AlbumCard_New(void *);
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void *Player_Create(void *);
-extern "C" void Player_Destroy(void *, int);
-extern "C" s32 Roster_CountTeamPlayers(u8);
 extern "C" s32 Scene_LoadCursor(void *, s32, s32);
 extern "C" void *Lineup_GetPlayerInRow(s32, s16);
-extern "C" u16 Player_GetId(void *);
-extern "C" s32 CardCollection_FindPlayer(u32, u16);
 extern "C" void *CardEntryList_Add(void *, u32);
 extern "C" void PlayerPointerList_Add(void *, void *);
-extern "C" void *ScreenShade_Add(void *);
 extern "C" s32 Label_GetLetterHeight(void *);
 extern "C" void *Screen_CreatePanel(s32, s32);
-extern "C" void *Screen_CreateButtonIcon(void *, s32);
 #pragma dont_inline on
 /* builds the album: two cards, two pages of 22 lines and the arrows, and the list of the players with a card */
 extern "C" void CardAlbumMenu_BuildParts(Album_4E62E4 *self) {
@@ -1231,7 +1209,6 @@ extern "C" void CardRecord_Copy(Record_4E62E4 *, const Record_4E62E4 *);
 extern "C" s16 CardRecord_GetUniformNumber(s16 *);
 extern "C" u8 CardCollection_GetState(s32, u32);
 extern "C" void CardCollection_AddState(void *, void *, u8);
-extern "C" s32 PlayerTable_CalcAgeOnDate(void *, s32, s32, s32);
 extern "C" u16 CardRecord_GetPlayerId(void *);
 extern "C" s32 CardRecord_GetDebut(s32);
 extern "C" s32 fn_1_4E8938(s32);
@@ -1250,8 +1227,6 @@ extern "C" u8 *fn_1_4E89B0(u8 *);
 extern "C" u8 *fn_1_4E89B8(u8 *);
 extern "C" u8 *fn_1_4E89C0(u8 *);
 extern "C" s32 fn_1_4E89C8(s32);
-extern "C" void *Scene_GetManager(void);
-extern "C" s32 Scene_GetCurrent(void *);
 extern "C" void Scene_SaveCursor(void *, s32, s32);
 #pragma legacy_struct_alignment on
 #pragma use_lmw_stmw on
@@ -1668,27 +1643,12 @@ extern "C" void *CardEntryList_DestroyBlock(void *arg0, s32 arg1) {
 
 extern u8 gCardStates[1232];
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -1702,11 +1662,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const u8 lbl_1_rodata_2FE14[4] = { 0, 70, 0, 0 };
 void *lbl_1_data_141874[55] = {
     0, 0, (void *)CardAlbumMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

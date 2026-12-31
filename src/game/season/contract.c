@@ -6,6 +6,20 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pause_stats.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/league/league_stats_menu.h"
+#include "game/league/league_team_menus.h"
+#include "game/life/life_team_role.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_ranking.h"
+#include "game/season/all_star_data.h"
+#include "game/season/day_simulator.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/season/player_generator.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/postseason_and_records.h"
+#include "game/sound/commentary_task.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -61,11 +75,9 @@ struct Obj5DAE4C {
 };
 typedef void (Obj5DAE4C::*Obj5DAE4CFn)();
 #pragma cplusplus reset
-extern s32 Player_IsSeasonBattingQualified(void *);
 extern s32 LastSeason_GetAtBats(void *);
 extern s32 LastSeason_GetHits(void *);
 extern u32 Player_GetSeasonHits(void *);
-void *Season_GetMode(void);
 extern s32 Team_GetLeague(s32);
 u32 Player_GetSeasonAtBats(void *);
 unsigned int Player_GetTeamGamesPlayed(void* arg0);
@@ -76,7 +88,6 @@ u32 Player_GetSeasonSteals(void *);
 u8 Contract_LimitGrade(u8, u8, u8);
 u32 Player_GetSeasonDoubles(void *);
 s32 Contract_LimitSignedGrade(s32, s32, s32);
-s32 Season_GetYearIndex(void);
 #pragma cplusplus on
 class VCls_5D0190 {
 public:
@@ -111,15 +122,9 @@ void TodayParksPanel_ShowCurrent(void *);
 class VObj5C9930 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); virtual void vf14(); virtual void vf18(); virtual int vf1C(); };
 #pragma cplusplus reset
 
-extern void TeamIdList_Create(void *);
-extern void TeamIdListIter_Init(void *);
 
-extern void *Season_GetUserTeam(void);
 extern void *Season_GetClubId(s32);
 extern s32 fn_1_5BEDF0(void *);
-extern s32 Postseason_WonDivision(s32, s32, s32);
-extern s32 Postseason_WonPennant(s32, s32);
-extern int Postseason_IsChampion(int);
 extern void Team_GetLeagueAndDivision(u32, s32 *, s32 *);
 extern void Contract_SetSalary(s32, u16);
 #pragma cplusplus on
@@ -169,10 +174,8 @@ public:
 extern void AskingSalaryBase_Destroy(void *, int);
 extern void AskingSalaryBase_Init(void *);
 extern void *lbl_1_data_1504B0[];
-extern void TeamIdList_Empty(void *);
 extern s32 Season_CountTeams(void);
 extern void TeamIdList_Add(void *, s32 *);
-extern void TeamIdList_Begin(void *, void *);
 extern void TeamIdListIter_Assign(void *, void *);
 extern void ContractRenewal_New(void);
 extern void *ContractRenewal_Get(void);
@@ -194,8 +197,6 @@ public:
 };
 #pragma cplusplus reset
 void UpdateTask_End_4B1C(void *);
-extern void *RosterPlan_GetShared(void);
-extern void *TeamIdListIter_GetItem(void *);
 extern void RosterPlan_LoadTeam(void *, s32, s32);
 extern void ContractRenewal_PrepareTeam(void *, s32);
 extern void *lbl_1_data_1503A4[];
@@ -203,13 +204,10 @@ extern void *lbl_1_data_1503B0[];
 extern void *lbl_1_data_1503BC[];
 extern void *lbl_1_data_1503E0[];
 extern void *lbl_1_data_1503EC[];
-extern void TeamIdList_End(void *, void *);
 extern void *TeamIdListIter_Next(void *);
 extern int TeamIdListIter_AreDifferent(void *, void *);
 extern void RosterPlan_DestroyShared(void);
 extern void ContractRenewal_Free(void);
-extern void AskingSalaryBase_Close(void);
-extern void AskingSalaryBase_Open(void);
 #pragma cplusplus on
 class Obj5C72F0 {
 public:
@@ -395,9 +393,7 @@ void fn_1_5C7344(void) {
 
 extern u16 Contract_GetSalary(void *);
 extern u8 Player_GetProYearsById(void *);
-extern s16 AskingSalary_CalcPerformanceRate(void *, void *);
 extern void Contract_SetNextSalary(void *, void *);
-extern int Math_LimitRange(int, int, int);
 /* Works out the salary a player asks for next year and stores it. */
 void Contract_CalcAskingSalary(u8 *arg0, s32 arg1) {
     *(s16 *)(arg0 + 4) = arg1;
@@ -450,7 +446,6 @@ extern u16 Contract_GetPastServiceTime(void *);
 extern s32 Contract_HasBigRaiseAt3Years(void *);
 extern s32 gSalaryRaises[];
 extern s32 lbl_1_data_150498[];
-extern s32 PlayerWorth_Interpolate(s32 *, s32 *, s32 *, s32 *, s32 *, int);
 #pragma function_align 4
 /* Makes a player's raise bigger or smaller by his time in the majors and by how much he already earns. */
 void Contract_ScaleRaise(void *arg0, s32 arg1, s16 *arg2) {
@@ -638,7 +633,6 @@ s16 Contract_CalcBatterRaise(void *arg0) {
     return Contract_CalcRaiseFromScore(Contract_GetSalary(arg0), (s16)v, 400, -400);
 }
 
-extern s32 Player_IsSeasonPitchingQualified(void *);
 extern s32 Contract_CalcStarterScore(void *);
 extern s32 RosterPlan_GetRole(void *, void *);
 extern s32 Contract_CalcRelieverScore(void *);
@@ -795,8 +789,6 @@ s8 fn_1_5C80D4(void *arg0) {
     return r;
 }
 
-extern int Player_CalcSeasonFieldingPercentage(u32);
-extern u32 Player_SumSeasonGamesAtPositions(s32);
 extern u8 PlayerTable_GetMainPosition(void *);
 __declspec(section ".rodata") static u16 limits5C8138[8] = { 0x2BF, 0x36A, 0x1B0, 0x16A, 0x276, 0xF9, 0xF9, 0xF9 };
 s8 Contract_GradeFielding(void *arg0) {
@@ -842,7 +834,6 @@ extern u32 fn_1_5C8244(void*);
 u32 fn_1_5C8244(void *arg0) { return (*(u32 *)arg0 >> 12) & 0x3FF; }
 
 s8 fn_1_5C8250(void *arg0) {
-    s32 Player_IsSeasonBattingQualified(void *);
     u32 Player_GetSeasonOps(void *);
     s8 r = 0;
     if (Player_IsSeasonBattingQualified(arg0) != 0) {
@@ -856,7 +847,6 @@ s8 fn_1_5C8250(void *arg0) {
 }
 
 s32 Contract_ScaleByAtBats(void *arg0, s32 arg1) {
-    s32 Player_IsSeasonBattingQualified(void *);
     if (arg1 > 0 && Player_IsSeasonBattingQualified(arg0) == 0) {
         u32 d = (u16)(Player_GetTeamGamesPlayed(arg0) * 31 / 10);
         u8 r = Player_GetSeasonAtBats(arg0) * 100 / d;
@@ -882,7 +872,6 @@ u8 Contract_GradeStrikeouts(u32 arg0, u32 arg1);
 #define A(f) ((s32 (*)(void *))(f))
 #define D0 ((s16)lbl_1_data_150420)
 #define D1 ((s16)lbl_1_data_150424)
-int Player_GetSeasonPitchingGames();
 extern u32 LastSeason_GetStarts(s32 arg0);
 u32 Player_GetSeasonGamesStarted(u16);
 unsigned int Player_GetSeasonOuts(void* arg0);
@@ -1393,7 +1382,6 @@ extern void *lbl_1_data_1504C0[];
 extern void *lbl_1_data_150500[];
 extern void *TodayParkStore_Create(void *);
 void *TodayParkList_Create(void *);
-extern void *Fader_Create(void *);
 extern void Fader_SetForgetsAtEnd(void *, s32);
 extern void *TodayParkPicture_New(void *);
 void *TodayParksPanel_Create(void *arg0) {
@@ -1721,7 +1709,6 @@ extern int PlayerTable_IsFielder(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
 extern "C" {
-void *RosterPlan_GetShared(void);
 }
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -1750,7 +1737,6 @@ void * lbl_1_bss_20688[2];
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

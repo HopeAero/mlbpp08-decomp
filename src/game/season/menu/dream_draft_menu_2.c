@@ -6,6 +6,41 @@
 #include "engine/system/engine.h"
 #include "engine/system/task.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/random.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/league/league_team_menus.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_ranking.h"
+#include "game/season/day_simulator.h"
+#include "game/season/menu/free_agent_menu.h"
+#include "game/season/menu/season_options_menu.h"
+#include "game/season/message_queue.h"
+#include "game/season/player_generator.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/roster_plan.h"
+#include "game/season/season_match_bonus.h"
+#include "game/season/season_practice_data.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/trade.h"
+#include "game/season/ui/draft_board.h"
+#include "game/season/ui/dream_draft_window.h"
+#include "game/season/ui/player_move_list.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/season/ui/team_player_info_list.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/message_window.h"
+#include "game/ui/number_text.h"
+#include "game/ui/screen_shade.h"
+#include "game/ui/scroll_window.h"
+#include "game/ui/stretch_frame.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -21,15 +56,12 @@ struct Ptmf655A20 {
     void (Ptmf655A20::*pmf)();
 };
 extern "C" void Screen_Update(void *);
-struct VObjDel649A74 { virtual ~VObjDel649A74(); };
 #pragma cplusplus reset
 
 extern void *Player_GetTeam(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsDataPressed(s32);
-extern s32 PlayerCard_ShowById(void *, u16);
 extern void Screen_SetState(void *, int);
-extern void SeasonScreen_Create(void *);
 extern s32 YesNoWindow_IsCancelled(s32);
 extern void *Memory_New(u32);
 #pragma cplusplus on
@@ -43,7 +75,6 @@ extern void *Picture_AddFromFile(void *, s32, s32, s32);
 extern void DreamDraftMenu_DrawRound(void *);
 extern s32 DreamDraftTeam_GetPicks(s32);
 u8 *DreamDraftMenu_GetTeamTable(void *, s32);
-extern s32 DreamDraftTeam_CalcPayroll(u8 *);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
@@ -51,13 +82,9 @@ extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern void Memory_Delete(void *);
 extern __declspec(section ".rodata") void *lbl_1_rodata_40810[];
-extern void *Window_New(void);
 extern void Pane_SetPos(void *, void *);
-void *SeasonSetup_Get(void);
 extern void *Text_GetSeasonText(s32, s32);
 extern void SeasonScreen_Init(void *);
-void* fn_1_E4D1C();
-extern void *RosterPlan_GetShared(void);
 #pragma cplusplus on
 struct VObj652B {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -79,9 +106,7 @@ extern "C" void SeasonScreen_Init(void *);
 extern void SeasonScreen_Build(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern u8 *SeasonTradeState_GetSearch(void);
-extern u16 PlayerSearch_GetChosenPlayer(u8 *);
 
-extern void SeasonScreen_UpdateSceneAudio(void *);
 #pragma cplusplus on
 struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 struct Obj6813 {
@@ -91,8 +116,6 @@ struct Obj6813 {
 typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 
-void *TalkLog_Get(void);
-void *Season_GetUserTeam(void);
 void *SeasonTradeState_Get(void);
 s32 YesNoWindow_IsWaiting(s32);
 s32 YesNoWindow_ReadAnswer(s32);
@@ -102,14 +125,8 @@ extern void Screen_SetState(void *, int);
 void SeasonScreen_RequestCommonFiles(void *);
 void SeasonScreen_Build(void *);
 extern s32 YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern void fn_1_4C488(s32, s32);
 extern s32 Roster_GetTeamSize(void *, s32);
-extern void *Roster_GetManager(void);
-extern void OfficeMenu_ChangePanel(void *);
-extern void OfficeMenu_SetStep(void *, s32);
 
-extern void **Season_GetTeamList();
-extern void *Season_CountTeams(void);
 #pragma cplusplus on
 struct VObj64B {
     virtual void vf08();
@@ -117,7 +134,6 @@ struct VObj64B {
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-void* SeasonMessage_GetQueue(void);
 typedef struct Unk6675DCEntry {
     s32 unk0;
     s32 unk4;
@@ -128,9 +144,6 @@ typedef struct Unk6675DC {
 } Unk6675DC;
 extern void *const lbl_1_rodata_40890[];
 void DreamDraftMenu_CopyStep(void *, Unk6675DCEntry *);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
 void SeasonScreen_Refresh(void *);
 void fn_1_14348(void *);
 extern void *memset(void *, int, unsigned long);
@@ -142,20 +155,15 @@ void fn_1_17308(void *);
 #define N_L(n) (*(u8 **)((n) + 0x150))
 #define N_R(n) (*(u8 **)((n) + 0x154))
 
-extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 extern void Screen_Update(void *);
 extern void CursorFrame_SetSizeKind(void *, int);
 void *Screen_GetLayer(void *, int);
 extern void *Memory_New(u32);
 
-extern void SeasonScreen_Destroy(void*, int);
-int SeasonScreen_AreFilesReady(void);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void SeasonScreen_Build(void *);
-extern "C" void Screen_AddTitle(void *, s32, u32);
 
 #pragma dont_inline on
 
@@ -168,12 +176,9 @@ extern "C" void Screen_AddTitle(void *, s32, u32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" VObjDel649A74 *ScreenShade_Add(void *);
-extern "C" void *Node_AddChild(void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 extern "C" s32 Rect_GetHeight(void *);
-extern "C" void *PlayerNameCard_New(void *);
 extern "C" void PlayerNameCard_PlacePartsAt(void *, u8 *, void *);
 
 #pragma cplusplus reset
@@ -193,7 +198,6 @@ s32 Input_IsDeletePressed(s32);
 #pragma dont_inline reset
 
 extern void *SeasonTeamPicker_GetTeam(void *);
-extern s32 TeamPicker_IsMoving(void *);
 extern void TeamPicker_SetInactive(void *, s32);
 
 #pragma dont_inline on
@@ -209,11 +213,8 @@ extern void ScrollList_SetCount(void *, s32, s32);
 
 #pragma dont_inline on
 extern void MessageWindow_SetText(void *, void *, s32);
-extern void MessageWindow_Open(void *, s32, s32);
 
 #pragma dont_inline reset
-
-extern s32 Window_IsMoving();
 
 #pragma dont_inline on
 
@@ -241,7 +242,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma dont_inline reset
 
 void SeasonScreen_Build(void *);
-void Screen_AddTitle(void *, s32, u32);
 
 #pragma dont_inline on
 
@@ -259,12 +259,10 @@ void Screen_AddTitle(void *, s32, u32);
 #pragma dont_inline on
 
 void CursorFrame_SetSizeKind(void *, int);
-void fn_1_4C488(s32, s32);
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Pane_SetPos(void *, void *);
 void SeasonLayout_GetGridCellPosition(void *, s32, s32 *, s32, s32);
-void *CursorFrame_New(void *, s32);
 void Math_CopyVec4_F118(void *, void *);
 void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
 s32 Rect_GetWidth(void *);
@@ -280,26 +278,19 @@ void ScrollListBase_AddRowNode(void *, s32, s32);
 
 #pragma dont_inline on
 
-extern void *Scene_GetManager(void);
-
 #pragma cplusplus reset
-
-extern s32 Screen_IsLeaveOver(void *);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void SeasonScreen_Init(void *);
-extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void Screen_AddTitle(void *, s32, u32);
 extern "C" void *Memory_New(u32);
 extern "C" void *Screen_GetLayer(void *, int);
-extern "C" void *Season_GetUserTeam(void);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 
@@ -322,7 +313,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 
 extern unsigned int Node_IsVisible(void *);
 extern s32 Input_IsAcceptPressed(s32);
-extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -360,7 +350,6 @@ void *Screen_GetLayer(void *, int);
 
 #pragma dont_inline reset
 
-
 void SeasonScreen_Build(void *);
 void Math_ClearVec4(void *);
 extern void *memset(void *, int, unsigned long);
@@ -385,8 +374,6 @@ struct V656008 { s32 a[4]; } __attribute__((aligned(16)));
 
 void Screen_GoToNextScene(void *);
 
-extern void SeasonScreen_BuildSceneHelp(void *);
-
 #pragma dont_inline on
 
 extern s32 Input_IsRightPressed(s32);
@@ -398,9 +385,6 @@ extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 extern void Screen_SetState(void *, int);
-extern void OfficeMenu_UpdateHelp(u8 *);
-extern void *OfficeActions_GetRootNode(u8 *);
-extern u8 OfficeActions_IsSubmenuMoving(u8 *);
 void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_MoveActionUp(void *);
     extern int OfficeActions_MoveActionDown(void *);
@@ -575,7 +559,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 Input_IsDataPressed(s32);
 extern "C" s32 Input_IsHelpPressed(void);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
-extern "C" s32 PlayerCard_ShowById(void *, u16);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -586,7 +569,6 @@ extern "C" s32 PlayerCard_ShowById(void *, u16);
 
 #pragma dont_inline reset
 
-extern s32 Window_IsMoving(void *);
 extern void ScrollList_SetCursorStill(void *, int);
 
 #pragma dont_inline on
@@ -600,7 +582,6 @@ extern void ScrollList_SetCursorStill(void *, int);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *MessageWindow_New(void *, int, int);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
@@ -673,7 +654,6 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 #pragma inline_depth(smart)
 
 extern s32 Input_IsDataPressed(s32);
-extern s32 PlayerCard_ShowById(void *, u16);
 
 #pragma cplusplus on
 
@@ -689,7 +669,6 @@ extern s32 PlayerCard_ShowById(void *, u16);
 
 #pragma dont_inline reset
 
-
 extern void Screen_SetState(void *, int);
 
 #pragma cplusplus on
@@ -704,7 +683,6 @@ static inline void v08661980(void *p, s32 a) { ((V661980 *)p)->v08(a, 0); }
 
 extern int ScrollListBase_GetIndex();
 
-extern void ScrollList_SetIndex(void *, int, int, int);
 #pragma cplusplus on
 struct Buf6621EC { u8 b[16]; } __attribute__((aligned(16)));
 
@@ -760,7 +738,6 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 #pragma cplusplus reset
 #pragma dont_inline reset
-void SeasonScreen_FinishWithSound(void *, s32, s32);
 void SeasonScreen_OpenHelpOverlay(void *);
 #define O664888 (*(void **)(arg0 + 0x2B98))
 #undef O664888
@@ -801,31 +778,14 @@ extern "C" void DreamDraftMenu_WaitExitAnswer(u8 *arg0);
 extern "C" void DreamDraftMenu_WaitNotice(u8 *arg0);
 extern "C" void DreamDraftMenu_WaitPickAnswer(u8 *arg0);
 extern "C" void DreamDraftMenu_WaitTeamChange(u8 *arg0);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
-extern "C" void Screen_IsEnterOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
-extern "C" void SeasonScreen_FinishPictureBuild(void);
-extern "C" void SeasonScreen_HasSceneHelpMode(void);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonScreen_UpdateLeave(void);
 extern "C" void fn_1_10CA0(void);
 extern "C" void fn_1_1431C(void);
 extern "C" void fn_1_14320(void);
@@ -834,13 +794,6 @@ extern "C" void fn_1_14334(void);
 extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14344(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void fn_1_34748(void);
-extern "C" void SeasonScreen_GetSceneHelpMode(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 extern struct Rod16_6646 lbl_1_rodata_40700;
 extern void * lbl_1_rodata_407FC[3];
 
@@ -1131,11 +1084,8 @@ void DreamDraftMenu_BuildParts(void *self);
 void *DreamDraftTeam_Create(void *);
 void *__construct_new_array(void *, void *, void *, s32, s32);
 void *Memory_NewArray(s32);
-void DreamDraftTeam_AddPick(u8 *, u16);
-void DreamDraftPool_New(void);
 u8 Roster_CountPitchers(s32);
 u8 Roster_CountFielders(s32);
-s32 Random_GetRange(s32, s32);
 void DreamDraftMenu_DrawTotals(u8 *arg0);
 /* the draft of a new league: players still free, round by round, and the order of the teams */
 #define INT(o) (*(s32 *)(self + (o)))
@@ -1332,7 +1282,6 @@ typedef struct { u8 p[0x402C]; void *o[4]; } S66767C;
 void DreamDraftMenu_UpdateOptions(u8 *self) {
     u8 DreamDraftTeam_GetFielderCount(void *arg0);
     void PlayerCard_SetInputLocked(void *, s32);
-    void PlayerCard_SetVisible(void *, s32);
     void DreamDraftMenu_ShowPlayer(void *arg0);
     u8 DreamDraftTeam_GetPitcherCount(void* arg0);
     s32 flag = 0;
@@ -1408,9 +1357,7 @@ typedef struct { u8 pad[0x402C]; void *a[4]; } S667A08;
 s32 DreamDraftMenu_CanPickPlayer(u8 *p);
 void DreamDraftMenu_SetStep(void *arg0, s32 arg1);
 void DreamDraftMenu_ShowPlayer(void *arg0);
-s32 ScrollList_DidSelectionChange(void *);
 s32 TeamPicker_HandleInput(void *);
-void PlayerCard_SetVisible(void *, s32);
 void PlayerCard_SetInputLocked(void *, s32);
 #pragma cplusplus on
 struct V667A08 { virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual s32 v3C(); };
@@ -1538,8 +1485,6 @@ void DreamDraftMenu_WaitNotice(u8 *arg0) {
 }
 
 extern void DreamDraftMenu_MarkPicked(void *, s32, s32, u16);
-extern void DreamDraftPool_RemovePlayer(u32);
-extern void DreamDraftTeam_AddPick(u8 *, u16);
 extern void DreamDraftMenu_DrawTotals(u8 *);
 extern void Window_StartOpening(s32);
 #pragma cplusplus on
@@ -1751,8 +1696,6 @@ class T6684B8 { public:
 };
 extern "C" {
 s32 Input_IsCancelPressed(s32);
-void *RosterPlan_GetShared(void);
-void RosterPlan_Reset(void *);
 s32 DreamDraftTeam_GetPicks(s32 arg0);
 void RosterPlan_AddPlayers(void *, s32);
 void fn_1_668920(void *arg0, s32 arg1);
@@ -1764,9 +1707,7 @@ void DreamDraftMenu_SplitPicks(u8 *arg0);
 void RosterPlan_AssignRoles(void *, s32, s32);
 s32 DreamDraftPool_PickForShortRound(s32, s32);
 s32 DreamDraftPool_PickForRound(s32, s32);
-void DreamDraftTeam_AddPick(u8 *arg0, u16 arg1);
 s32 Roster_FindPlayerSlotIndex(u16);
-void *Season_GetMode(void);
 void DreamDraftMenu_MarkPicked(void *arg0, s32 arg1, s32 arg2, u16 arg3);
 void DreamDraftMenu_FillPlayers(u8 *self, s32 mode);
 void DreamDraftWindow_ShowPickedPlayer(void *, u16);
@@ -1777,7 +1718,6 @@ void DreamDraftMenu_DrawTotals(u8 *arg0);
 void DreamDraftMenu_SetStep(void *arg0, s32 arg1);
 void *Text_GetSeasonText(s32, s32);
 void MessageWindow_SetText(void *, void *, s32);
-void MessageWindow_Open(void *, s32, s32);
 }
 
 /* Runs a round of the Dream Draft: each team picks in turn, and then the next round begins. */
@@ -1874,11 +1814,9 @@ extern void *NumberMap_Create(void *);
 extern void *NumberMap_Destroy(void *, int);
 extern void NumberMap_Insert(void *, void *, void *, void *);
 extern int PlayerTable_IsFielder(void *);
-extern void PlayerSearch_SetCandidates(u8 *, s32, s32, u8);
 extern u8 DreamDraftTeam_GetPickCount(void *);
 extern void *fn_1_668A74(u8 *);
 extern void *fn_1_668A7C(u8 *);
-extern u16 DreamDraftTeam_GetPickPlayer(u8 *, u8);
 /* Splits what a team has picked into fielders and pitchers, so that the machine knows what it lacks. */
 void DreamDraftMenu_SplitPicks(u8 *arg0) {
     u8 a[16];
@@ -1956,20 +1894,15 @@ void Roster_ReplanTeam(void *);
 void *Roster_GetSlot(void *, s32);
 u32 Roster_GetSlotPlayerId(void *);
 u32 fn_1_107A00(void *, s32, s32);
-void *SeasonPracticeManager_Get(void);
 u8 *DreamDraftMenu_GetTeamTable(void *arg0, s32 arg1);
 u8 DreamDraftTeam_GetPickCount(void *arg0);
-u16 DreamDraftTeam_GetPickPlayer(u8 *arg0, u8 arg1);
 void SeasonSetup_SetDreamDraftDone(u8 *arg0);
 void *PlayerMover_Get(void);
 void SeasonPracticeManager_RemoveAllPlayers(void *);
 void PlayerMover_TakeOut(void *, u16, void *);
 void PlayerMover_PutIn(void *, u16, s32);
-void Player_RefreshConditionList(void *);
-void Roster_RefreshPlayerTeams(void);
 void PlayerMover_Free(void);
 void Rotation_Build(void *);
-void Rotation_ResetAllTeams(void);
 #pragma cplusplus on
 struct W668B84 { u8 pad[0x34D0]; virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); };
 #define COUNT (*(u32 *)(self + 0x2BBC))
@@ -2058,7 +1991,6 @@ extern "C" void DreamDraftMenu_AssignPlayers(u8 *self) {
 
 extern void __destroy_new_array(s32, void *);
 extern void Memory_DeleteArray(s32);
-extern void DreamDraftPool_Free(void);
 /* Notes in the season being prepared that the Dream Draft has been held. */
 void SeasonSetup_SetDreamDraftDone(u8 *arg0) {
     arg0[0x112] = 1;
@@ -2133,7 +2065,6 @@ void DreamDraftMenu_FreeDraft(void) {
 void TeamPicker_Show(void *, s32);
 void PlayerNameCard_ShowPlayer(void *, u16);
 void PlayerNameCard_SetMarkVisible(void *, s32);
-void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 #pragma cplusplus  on
 class V669084 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 static inline void a669084(void *o, s32 x) { ((V669084 *)o)->v10(x); }
@@ -2277,7 +2208,6 @@ typedef struct S669520 {
     void *x4040;
 } S669520;
 extern "C" {
-void PlayerCard_GetNode(void);
 void Picture_AddFromFileAt(void);
 void TeamPicker_SetPos(void);
 void NumberText_SetAlign(void);
@@ -2285,19 +2215,14 @@ void SeasonPlayerCard_New(void);
 void Window_AddPanelByPair(void);
 void Window_AddPicture(void);
 void ScrollList_New(void);
-void DreamDraftWindow_New(void);
 void ScrollListBase_AddScrollBar(void);
 void ScrollListBase_GetRootNode(void);
 void ScrollListBase_GetContentNode(void);
 void ScrollListBase_GetScrollBarNode(void);
-void SeasonTeamCell_New(void);
-void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 void SeasonTeamPicker_New(void);
 void SeasonTeamPicker_AddSeasonTeam(void);
 void SeasonTeamPicker_SetTeam(void *, void *);
 void SeasonTeamPicker_AddAllTeams(void);
-void NumberText_Create(void);
-void NumberText_SetColor(void);
 void Vec_Add(void);
 void Vec_Subtract(void);
 }

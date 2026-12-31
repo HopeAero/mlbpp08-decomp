@@ -9,6 +9,11 @@
 #include "item_data.h"
 #include "game/match/at_bat/pitch.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/label_and_slides.h"
 extern void Picture_Load(void *, s32, s32);
 extern void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void *lbl_1_data_52AB0[];
@@ -44,7 +49,6 @@ extern u8 *Picture_GetData(void *);
 extern s32 SuccessWindow_GetButtonPicture();
 extern u8 *gGameState;
 extern s32 lbl_1_data_52AE8[][6];
-extern void *Picture_AddEmpty(void *);
 extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 #pragma cplusplus on
 class Obj1EF804 {
@@ -75,7 +79,6 @@ struct L1EFCA8_List { u8 pad[0x16]; u16 count; L1EFCA8_Ent *ents; };
 typedef struct LayoutEntry { s32 id; f32 x; f32 y; } LayoutEntry;
 extern void *Label_Add(void *, s32, u16);
 extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
-extern s32 Rand_Range(s32);
 extern s32 SuccessWindow_FadeShade(s32, void *, s32, s32, f32);
 extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 
@@ -93,7 +96,6 @@ extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 #pragma dont_inline on
 
 extern "C" void Picture_SetAlpha(void *arg0, u8 arg1);
-extern "C" s32 Math_SinFloat(...);
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -767,7 +769,6 @@ extern void fn_1_1F16FC(void);
 extern int fn_1_1F1700(void);
 extern void fn_1_1F1708(void);
 extern void fn_1_32EB0(void);
-extern void UpdateTask_End_4B1C(void);
 
 const f32 lbl_1_rodata_18480[2] = { 176.0f, -0.0f };
 
@@ -899,12 +900,6 @@ void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void Player_SetOwnPitchType(void *, u32);
-extern "C" void Player_SetOwnPitchSideBreak(void *, s8);
-extern "C" void Player_SetOwnPitchDrop(void *, s8);
-extern "C" void Player_SetOwnPitchSpeedKept(void *, s8);
-extern "C" void Player_SetOwnPitchLateness(void *, s8);
-extern "C" void Player_SetOwnPitchSpeedCut(void *, s8);
 static inline s32 clampValue(s32 value, s32 low, s32 high) {
     if (value > high) {
         value = high;
@@ -977,7 +972,6 @@ extern "C" void Player_SetOwnPitchBase(void *arg0, u32 pos, s32 form) {
 
 /* Draws one number of the list at random. */
 u16 ShortBag_PickRandom(void *arg0) {
-    extern s32 Rand_Range(s32);
     extern void ShortBag_MoveNextKeep(void *, void *, s32);
     s32 it;
     s32 tmp;

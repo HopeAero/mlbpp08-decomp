@@ -9,6 +9,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/replay_overlay.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -779,8 +781,6 @@ void HomeRunPanel_Build(void *self_) {
     SurfBuilder_AddFromFile(self->x400, 0x5A8, 0x4000033C);
 }
 
-extern void Screen_AttachNodeAt(void);
-extern void UpdateTask_End_4B1C(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

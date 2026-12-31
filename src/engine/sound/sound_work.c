@@ -1,6 +1,10 @@
 /* Functions from 0x8002250C to 0x8002BA38, found by decomp-toolkit. */
 #include "common.h"
-s32 fn_80026238(s32 *arg0);
+#include "engine/sound/phrase_stream.h"
+#include "engine/sound/sound_director.h"
+#include "engine/sound/sound_engine.h"
+#include "engine/sound/sound_sequence.h"
+#include "engine/sound/sound_work.h"
 extern u8 lbl_80153950[360], lbl_80153AC4[20];
 static const u8 lbl_80129F88[20] = { 0, 0, 64, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1 };
 static const u8 streamConfig1[20] = { 0, 0, 64, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1 };
@@ -27,13 +31,10 @@ typedef struct MemBlock {
     u8 pad14[0x2C];
 } MemBlock;
 void SoundHeap_InsertFree(MemBlock *);
-void SoundEngine_RunChanges(void);
-s32 PhraseStream_IsAnyPlaying(void);
 
 extern s32 lbl_8031AC10, lbl_8031AC14;
 extern s32 lbl_8031AC24, lbl_8031AC28;
 extern s32 lbl_8031AC34, lbl_8031AC38, lbl_8031AC3C;
-s32 PhraseStream_IsPhraseFadingOut(s32);
 
 typedef struct Unk80240B68 {
     s16 unk0;
@@ -60,11 +61,9 @@ typedef struct Unk800283FCPacket {
 } Unk800283FCPacket;
 void *memset(void *, int, unsigned long);
 void SoundEngine_RunRequest(s32, Unk800283FCPacket *);
-s32 SoundEngine_GetSoundType(s32);
 
 extern s32 gSoundVoicePanMode, lbl_8031ACA8;
 extern const f32 lbl_8031BC90, lbl_8031BC94;
-s32 PhraseStream_FindCurrentPhrase(void);
 
 extern s32 lbl_8031ACDC;
 
@@ -190,7 +189,6 @@ extern s32 gDrawListBucketCount;
 extern s32 lbl_8031ABEC;
 extern UnkListNode lbl_80236750[32];
 
-s32 Sound_GetWaveMemory(void);
 
 extern void (*lbl_802366D0[32])(void *);
 extern s32 lbl_8031ABE8;
@@ -489,7 +487,6 @@ static inline s32 allowed80024618(void) {
 extern s32 lbl_8031A190, lbl_8031A194;
 static inline s32 getFrameCounter(void) { return lbl_8031ACA0; }
 extern s32 lbl_8031AC00, lbl_8031AC04, lbl_8031AC08, lbl_8031AC18, lbl_8031AC1C, lbl_8031AC20;
-void SoundEngine_PostOrder(s32, s32, s32, s32);
 #pragma push
 #pragma use_lmw_stmw on
 
@@ -501,11 +498,9 @@ void SoundEngine_PostOrder(s32, s32, s32, s32);
 #pragma inline_depth(1024)
 #pragma use_lmw_stmw reset
 
-s32 fn_80026238(s32 *arg0);
 
 extern s32 gSoundPhraseLevel;
 
-s32 Sound_GetChannelOwner(void *);
 
 #pragma inline_depth(0)
 
@@ -547,7 +542,6 @@ typedef struct SndChannel80027588 {
     u32 magicEnd;
 } SndChannel80027588;
 /* Clears every table of the sound engine and starts its two threads: the worker and the 5 ms timer. */
-void SoundEngine_Init(void);
 
 }
 #pragma cplusplus reset
@@ -636,7 +630,6 @@ static inline s32 next80028290(void) {
 #pragma inline_depth(4)
 #pragma opt_lifetimes off
 /* Takes the volume and pitch changes out of their queue and starts them on every channel that plays the sound. */
-void SoundEngine_RunChanges(void);
 
 #pragma pop
 
@@ -663,13 +656,11 @@ typedef struct Req8002873C {
     u32 flags;
 } Req8002873C;
 M2C_UNK memcpy(u8 *, s32, M2C_UNK);
-s32 SoundEngine_RunCommand(s32, u16, s32);
 #pragma cplusplus on
 struct SndRequest80028DAC;
 struct SndRecord80028DAC;
 extern "C" void SoundEngine_FillChannels(SndRequest80028DAC *, SndRecord80028DAC *, s32);
 #pragma cplusplus reset
-s32 SoundEngine_PickChannels(s32, s32, s32, u32, s32, s32);
 static inline s32 findChannel8002873C(void) {
     s32 i;
 
@@ -700,7 +691,6 @@ static inline s32 stream8002873C(Req8002873C *req, u32 flags) {
     return 0;
 }
 void KssStream_QueuePhrase(M2C_UNK, M2C_UNK);
-s32 SoundEngine_StartGroupSound(void *);
 struct Req8002873C;
 static inline s32 findChannel800283FC(void) {
     s32 i;
@@ -803,12 +793,10 @@ static inline s32 findPlaying80028914(s32 id, s32 count) {
 #pragma function_align 4
 #pragma inline_depth(4)
 /* Starts a sound of one of the 180 groups: 0 when it starts, 1 when it cannot, 3 when it is left waiting. */
-s32 SoundEngine_StartGroupSound(void *arg0);
 
 #pragma pop
 #pragma cplusplus on
 extern "C" {
-s32 SoundWork_GetBase(void);
 extern u8 gSoundHeapBuffer[];
 /* A distance or a speed; copied as a number. */
 class SndReal80028DAC {
@@ -935,7 +923,6 @@ static inline s32 findRun8002920C(s32 id, s32 first, s32 size, s32 count) {
 #pragma use_lmw_stmw on
 #pragma inline_depth(4)
 /* Chooses the channels for a sound between `first` and `last`: free ones or, if there are none, the least important. */
-s32 SoundEngine_PickChannels(s32 id, s32 first, s32 last, u32 flags, s32 priority, s32 count);
 
 #pragma pop
 /* Written by the thread of the game and read by the thread of the sound. */
@@ -949,7 +936,6 @@ static inline s32 reserve800295CC(Unk8023FD68 *q, s32 at) {
 #pragma inline_depth(4)
 #pragma opt_common_subs off
 /* Leaves an order in the queue of the sound thread; with bit 30 set, one that moves or changes a sound. */
-void SoundEngine_PostOrder(s32 id, s32 a, s32 b, s32 c);
 
 #pragma pop
 
@@ -1018,11 +1004,9 @@ static inline void copy80029E58(SndSpeech80029E58 *to, const SndSpeech80029E58 *
 #pragma use_lmw_stmw on
 #pragma inline_depth(4)
 /* Decides if a phrase may be said now: 1 when it may, 0 when the commentator is busy. */
-s32 Commentary_CanSay(s32 id, s32 wanted, s32 arg2, s32 stream);
 
 #pragma pop
 
-s32 SoundEngine_GetSoundType(s32 id);
 
 #pragma optimize_for_size reset
 
@@ -1063,7 +1047,6 @@ static inline s32 findActiveChannelId(void) {
 
 #pragma pop
 
-s32 SoundEngine_RunCommand(s32 id, u16 a, s32 b);
 
 #pragma dont_inline on
 

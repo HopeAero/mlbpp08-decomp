@@ -2,6 +2,13 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
+#include "engine/system/scene.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/fireworks.h"
+#include "game/stadium/stadium.h"
+#include "game/system/mode_checks_and_memory.h"
 
 #pragma cplusplus on
 struct VC702330 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual s32 v6C(); };
@@ -25,11 +32,9 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 extern u32 __ptmf_null[4];
 extern u32 lbl_1_data_165698[3];
 
-extern void Stadium_HideUnseenParts(void *);
 extern u8 *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
-extern s32 Rand_Range(s32);
 extern s32 Stadium_IsHomeTeamBatting(void *);
 extern s32 Memory_New(s32);
 #pragma cplusplus on
@@ -46,10 +51,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
-extern void Stadium_Build();
-extern void *Scene_GetCamera(void *, s32);
-extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
@@ -63,8 +64,6 @@ extern void PlayCamera_UpdateHomeRunTrot(void *);
 extern s32 PlayCamera_TryCutGameEndingTrot(void *);
 extern void PlayCamera_Approach(void *, f32);
 extern void PlayCamera_StartHomeRunThirdBase(void *);
-extern void Stadium_Release(void *);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -78,7 +77,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
@@ -170,11 +168,6 @@ void CellularField_ChangeWind(u8 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" s32 Fireworks_Open(s32 arg0, s32 arg1, s32 arg2);
-extern "C" void Fireworks_SetArea(void *arg0, f32 *arg1, f32 *arg2);
-extern "C" void Fireworks_SetSize(void *arg0, f32 arg1, f32 arg2);
-extern "C" void Fireworks_SetPace(void *arg0, s32 arg1, s32 arg2);
-extern "C" void Fireworks_SetOn(u8 *arg0, s32 arg1);
 /* Starts, moves and ends the show of U.S. Cellular Field (Chicago) for a home run: fireworks over the centre
    field. */
 extern "C" void CellularField_RunHomeRunShow(void *arg0, s32 arg1) {
@@ -292,22 +285,9 @@ s32 fn_1_6FB3C0(s32 arg0, s32 arg1) {
     return CellularField_Destroy(arg0 - 0x40, arg1);
 }
 
-extern void Stadium_CreateCrowd(void);
-extern void Stadium_CreateVideoBoard(void);
 extern void Stadium_RunStep(void);
-extern void Stadium_SetClosedRoofLights(void);
-extern void Stadium_SetFloodlightsByTime(void);
-extern void Stadium_SetLampGlowByTime(void);
-extern void Stadium_SetPieceDrawMode(void);
-extern void Stadium_SetShadowsByTime(void);
 extern void Stadium_SetTimeOfDay(void);
-extern void Stadium_TintBySky(void);
-extern void Stadium_UpdateScoreboard(void);
 extern void Stadium_WaitFiles(void);
-extern void fn_1_537C5C(void);
-extern void fn_1_6E5ACC(void);
-extern void fn_1_6E5CE8(void);
-extern void fn_1_6E5CEC(void);
 const u8 lbl_1_rodata_45588[16] = { 65, 240, 0, 0, 65, 204, 0, 0, 1, 4, 0, 0, 0, 0, 0, 0 };
 u32 lbl_1_data_165698[3] = { 0, 36, 0 };
 u32 lbl_1_data_1656A4[3] = { 0, 44, 0 };

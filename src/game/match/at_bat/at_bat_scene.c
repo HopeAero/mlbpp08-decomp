@@ -21,6 +21,22 @@
 #include "game/match/hud/runner_boxes.h"
 #include "game/match/match_heroes_and_sides.h"
 #include "game/match/recorded_camera.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/math.h"
+#include "engine/math/vec.h"
+#include "engine/model/model_node.h"
+#include "engine/system/main.h"
+#include "engine/system/scene.h"
+#include "game/arrange/strength_chart.h"
+#include "game/life/life_player.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii_teams.h"
+#include "game/model/uniform_painter.h"
+#include "game/roster/batting_record_panel.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/sound/commentary_facts.h"
+#include "game/success/success_ability_learn.h"
 void *AtBatScene_ShowMatchupRecord(s32 *arg0);
 extern u8 Player_GetOwnPitchType(void *);
 int Runner_IsInReadyPose(u32 arg0);
@@ -48,7 +64,6 @@ struct VDelObj75CB {
 #pragma cplusplus reset
 extern void Model_SetExpression(void *, int);
 extern u8 Player_GetRunSpeed(void *);
-extern s8 Player_GetStealTacticTrait(void *);
 
 extern void PitchCount_Show(void *, int);
 typedef struct { s32 a, b, c; } V3_7715;
@@ -72,7 +87,6 @@ extern void Ballpark_SetAtBatView(void *, s32);
 extern void CameraDirector_UseCamera(void *, s32);
 extern s32 fn_1_9D474(void);
 
-extern void *FileData_GetAddress(s32, s32);
 extern void ModelSet_Destroy(void *, s32);
 #pragma cplusplus on
 class V77499C {
@@ -89,7 +103,6 @@ static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf4
 static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
 static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
 extern "C" void ModelNode_SetModel(void *, void *);
-extern "C" void *FileData_LoadModel(s32, s32);
 static inline void Load7535E4(void *obj, s32 a, s32 b) { ModelNode_SetModel(obj, FileData_LoadModel(a, b)); }
 struct VPad74B81C {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -116,14 +129,9 @@ extern void *Ballpark_GetNode(void *);
 extern void PlateGroup_Init(void *, void *);
 extern void PlateGroup_PlacePitcher(void);
 extern void *PlateGroup_GetPitcher(void *);
-extern void *RenderState_Create(void);
-extern void RenderState_SetLighting(void *, int);
-extern void RenderState_SetCulling(void *, int);
 extern void *ModelNode_Init(void *);
 extern void SceneObject_SetShape(void *, int, u32);
 extern void ModelNode_SetRenderState(void *, void *);
-extern void *RenderState_GetBlended(void);
-extern f32 Model_GetRoundShadowOpacity(void);
 extern void PlateGroup_PlaceBatter();
 extern void *PlateGroup_GetBatter();
 extern void FieldUmpireModel_Init(void *, void *);
@@ -143,8 +151,6 @@ extern void AtBatScene_UpdateFielder(void *, u8);
 extern void RunnerModel_Init(void *, void *);
 extern void AtBatScene_DressRunner(void *, int);
 extern void Pitch_CreateModels(void *);
-extern void *RenderState_GetUnlit(void);
-extern void *RenderState_GetBlendedDepthWrite(void);
 extern void *lbl_1_data_1684CC[];
 extern s32 Ballpark_GetLightSet(void *);
 extern void *PitchName_New(void *, int);
@@ -164,18 +170,13 @@ extern void PlayerPlate_SetBackVisible(void *, int);
 extern void *RunnerBoxes_New(void *, void *, void *, void *, void *);
 extern void *PitchCount_New(void *, void *);
 extern s32 Input_GetControllerType(s32);
-extern void *MilestonePanel_New(void *, void *);
 extern void *CheerTask_New(void *, void *, int);
 extern s32 Match_IsLifeMode(void);
-extern s32 Life_IsPlayerInMinors(void);
-extern void *Season_GetCalendar(void);
 extern s32 Season_IsRegularSeason(void *);
 extern s32 Season_IsAllStarDay(void *);
 extern s32 Match_IsExhibitionMode(void);
 extern void *BullpenPanel_New(void *, void *);
 extern void *CallText_Create(void *, void *);
-extern void CallText_SetPos(void *, f32, f32);
-extern void CallText_Show(void *, s32);
 extern void AtBatScene_HideByMode(void *);
 void Task_Kill(s32);
 extern void *Task_Start(void *, void *, s32);
@@ -348,7 +349,6 @@ void AtBatScene_RefreshBatterPanel(void*);
 
 extern void *gField;
 extern void *Math_SetVec4(f32 *, f32, f32, f32);
-extern f32 Math_Atan2(f32, f32);
 extern void Model_SetRotation(void *, void *);
 
 extern u16 Runner_GetMotionBeforePitch(int);
@@ -418,8 +418,6 @@ extern void *lbl_1_data_1684F0[];
 extern void Math_CreateQuat(void *);
 extern void ModelSet_Create(void *);
 extern void PlateGroup_Create(void *);
-extern void UniformCanvas_Create(void *);
-extern void UniformPaintNode_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void RunnerModel_Create(void);
 extern void RunnerModel_Destroy(void);
@@ -427,8 +425,6 @@ extern void FielderModel_Create(void);
 extern void FielderModel_Destroy(void);
 extern void FieldUmpireModel_Create(void);
 extern void FieldUmpireModel_Destroy(void);
-extern void *Scene_Init(void *);
-extern void *Camera_Create(void *);
 extern void Camera_SetClearsDepth(void *, s32);
 extern void Camera_SetNearPlane(void *, f32);
 void fn_1_749F8C(void *, f32, f32, f32, f32);
@@ -1105,7 +1101,6 @@ extern void Replay_CloseSign(void);
 extern f32 Fade_GetOpacity(void);
 extern s32 Practice_IsFullBatting(void);
 extern s32 Practice_IsFullPitching(void);
-extern void MilestonePanel_Refresh(void *);
 /* Moves the whole scene of the at-bat for one frame: players, ball, camera and panels. */
 void AtBatScene_Update(u8 *arg0) {
     extern void AtBatScene_SetView(void *, s32);
@@ -1961,7 +1956,6 @@ extern "C" void AtBatScene_HideBuntMark(u8 *arg0) {
     (*(VDelObj75CB **)(arg0 + 0xEC))->vf10(0);
 }
 
-extern "C" f32 Math_GetAbsoluteFloat(f32);
 /* Turns the mark of the bunt to the side the ball will go. */
 extern "C" void AtBatScene_TiltBuntMark(void *arg0) {
     *(f32 *)(*(u8 **)((u8 *)arg0 + 0xEC) + 0x50) = 0.1f + Math_GetAbsoluteFloat(*(s16 *)((u8 *)gAtBat[0] + 0x37684) / 400.0f);
@@ -2211,7 +2205,6 @@ s32 AtBatScene_SlideCamera(void *self)
 /* Turns the camera of the at-bat after the ball just hit. */
 void AtBatScene_FollowHit(u8 *arg0) {
     extern s32 Batter_GetMotionState(void);
-    extern f32 Math_GetAbsoluteFloat(f32);
     extern void Camera_SetChanged(void *, s32);
     extern void AtBatScene_UseCamera(u8 *);
     f32 ballX, speed;
@@ -2358,7 +2351,6 @@ s32 AtBatScene_Init(void *arg0) {
     extern void ModelSet_Init(void *, void *, s32);
     extern void *MatchLoad_GetLayer(void *, s32);
     extern void Camera_SetLookAt(void *, void *, void *, void *);
-    extern void Camera_SetWideAspect(void *);
     extern void Camera_SetFov(void *, f32);
     extern void Ballpark_SetVideoBoardParent(void *, s32);
     extern void AtBatScene_SetView(void *, s32);
@@ -2767,7 +2759,6 @@ void AtBatScene_UpdateUmpire(void *arg0, u8 index) {
     extern s32 Anim_IsAtEnd(void *, s32, s32);
     extern void Anim_SetFrame(f32, void *, s32, s32);
     extern void Anim_Advance(void *, s32, s32, s32, f32);
-    extern f32 Math_Atan2(f32, f32);
     extern void *gField;
     f32 pos[4] __attribute__((aligned(16)));
     f32 rot[4] __attribute__((aligned(16)));
@@ -2800,15 +2791,12 @@ void AtBatScene_UpdateUmpire(void *arg0, u8 index) {
 
 /* Hides the word of the call: strike, ball and the rest. */
 void AtBatScene_HideCall(void *arg0) {
-    void CallText_Show(void *, s32);
     CallText_Show(*(void **)((u8 *)arg0 + 0x108), 0);
 }
 
 /* Shows the word of a call. */
 void AtBatScene_ShowCall(void *arg0, s32 arg1) {
     extern s32 Match_IsPracticeMode(void);
-    extern void CallText_Show(void *, s32);
-    extern void CallText_SetCall(void *, s32);
     if (((u8 *)gAtBat[0] + 0x30000)[0x75D8] == 2 || (Match_IsPracticeMode() != 0 && *(u16 *)(gGameState + 0x138) == 3)) {
         return;
     }
@@ -3299,9 +3287,6 @@ void fn_1_750CFC(void *arg0) {
     }
 }
 
-extern void *AmbientLight_Init(void *);
-extern void *DirectionalLight_Init(void *);
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void Vec_NormalizeSelf(void *);
 static inline f32 *data_750D30(void) { return (f32 *)FileData_GetAddress(0xbff, 0x40000020); }
 /* Sets the light of the scene of the at-bat as the stadium and the hour ask. */

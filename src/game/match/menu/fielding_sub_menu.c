@@ -8,6 +8,18 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/menu/match_sub_menu.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/menu/fielder_menu.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/team_picker.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
 #pragma cplusplus on
 extern "C" s16 PlayerPlate_GetHeight(void);
@@ -34,14 +46,10 @@ typedef struct Unk24DEB0 {
     Unk24DEB0Sub unk3860;
 } Unk24DEB0;
 
-extern void MenuScreen_ShowSheet(void *);
-extern void MenuScreen_HideSheet(void *);
-extern Unk24DEB0Sub *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 
 extern void *lbl_1_data_645E4[];
 
-void *TeamPicker_GetEntry();
 extern void Pane_SetPos(void *);
 
 #pragma auto_inline off
@@ -439,7 +447,6 @@ extern "C" void *Match_MakeRowDisplayPlayer(void *, void *);
 extern "C" u8 Match_GetRowForm(void *, void *);
 extern "C" Unk24EC24Sub *PlayerRow_GetPlate(void *);
 extern "C" void *PlayerRow_GetFormIcon(void *);
-extern "C" void FormIcon_SetPicture(void *, int);
 
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" s32 DefenseSubMenu_SelectOption(Unk248778 *arg0, s32 arg1);
@@ -458,7 +465,6 @@ s32 ListCursor_GetIndex(void *);
 #pragma cplusplus on
 
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
-extern "C" s32 PauseLineup_GetButtonPicture(...);
 extern "C" s32 Screen_GetLayer(...);
 typedef f32 V248BAC[4] __attribute__((aligned(16)));
 
@@ -554,7 +560,6 @@ extern u8 Match_GetRowPosition(void *, u8);
 #pragma dont_inline reset
 
 extern void *fn_1_1B450(void *);
-extern void fn_1_1B460(void *, s32);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -588,7 +593,6 @@ void FieldingSubMenu_Init(void *arg0) {
 /* Configures shared lineup flags and sets the player cards to batter mode on the fielding sub screen. */
 void FieldingSubMenu_SetupFlags(void *arg0) {
     void *fn_1_1B450(void *);
-    void fn_1_1B460(void *, s32);
     DefenseSubMenu_SetupFlags(arg0);
     fn_1_1B460(fn_1_1B450(arg0), 0);
 }
@@ -759,12 +763,9 @@ public:
     virtual void vF4();
 };
 extern "C" void *Match_GetFieldingTeam(void);
-extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void *fn_1_10D1C(void);
-extern "C" void ScrollBar_SetPos(void *, f32, f32);
 extern "C" u8 Match_IsDhUsed(void);
 extern "C" void *LineupColumn_New(void *, void *, s32, s32);
 extern "C" void *LineupColumn_GetSecondPicture(void *);
@@ -852,7 +853,6 @@ extern "C" void FieldingSubMenu_BuildParts(u8 *self) {
 extern "C" s32 ListCursor_DisableEntry(...);
 extern "C" s32 fn_1_82174(...);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
-extern "C" s32 PauseLineup_GetButtonPicture(...);
 extern "C" s32 Screen_GetLayer(...);
 extern "C" s32 Match_GetRules(...);
 typedef f32 V24E754[4] __attribute__((aligned(16)));
@@ -977,7 +977,6 @@ extern "C" void *LineupColumn_GetFormIcon(void *, s32);
 extern "C" void *LineupColumn_GetWarmUpGauge(void *, s32);
 extern "C" void PositionBadge_SetPosition(void *, u8);
 extern "C" void FieldingSubMenu_FillBenchRow(void *, Unk2472D4Sub *, void *);
-extern "C" void ScrollBar_SetCount(void *, s32);
 /* Populates the starting fielders board and the available bench player list. */
 extern "C" void FieldingSubMenu_FillLists(S24EA60 *self) {
 
@@ -1235,7 +1234,6 @@ extern "C" void FieldingSubMenu_MoveLeft(Unk24E0DC *arg0) {
     }
 }
 extern "C" u8 Match_GetRowPosition(void *, u8);
-extern "C" void LineupPick_Clear(void *);
 class C24F7B0 {
 public:
     virtual int v8();
@@ -1340,7 +1338,6 @@ public:
     virtual int v194();
     virtual int v198();
 };
-extern "C" void LineupPick_Set(void *, s32, s32);
 /* Picks up a fielder or bench player, or completes a defensive substitution or position swap. */
 extern "C" void FieldingSubMenu_PressAccept(u8 *obj) {
     void *team = Match_GetFieldingTeam();
@@ -1530,29 +1527,15 @@ extern "C" void FieldingSubMenu_ClampBenchCursor(Unk24E0DC *arg0) {
 #pragma opt_common_subs reset
 
 extern "C" void DefenseSubMenu_UpdateTopButtons(void);
-extern "C" void FielderMenu_CanScrollDown(void);
-extern "C" void FielderMenu_CanScrollUp(void);
 extern "C" void FielderMenu_EndScroll(void);
 extern "C" void FielderMenu_UpdateList(void);
 extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_GetSide(void);
 extern "C" void LineupMenu_GetTeam(void);
 extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_OpenSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_WaitFiles(void);
@@ -1565,17 +1548,9 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
-extern "C" void fn_1_F68F0(void);
 const f32 lbl_1_rodata_204CC[5] = { 197.0f, 111.0f, 322.0f, 390.0f, 10.0f };
 s32 lbl_1_data_645E0[1] = { 0x4000062c };
 
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_RunState(void);
 void *lbl_1_data_645E4[85] = {

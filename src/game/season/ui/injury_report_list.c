@@ -5,19 +5,17 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/pitch_result.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/injury_report_list.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_character.h"
 
-extern void SeasonHelpArrows_Create(void *);
-extern void SeasonHelpArrows_Destroy(void *, s32);
 extern void *StretchBar_New(void *);
 extern void StretchBar_LoadPictures(void *, s32, s32, s32, s32);
-extern void SeasonHelp_SetControllerButton(void *);
-void *InjuryReportList_Create(void *arg0);
 extern void *lbl_1_data_14A9C0[];
 extern s32 lbl_1_data_14A9B0[];
 
-void* fn_1_573FA8(void);
 extern void* lbl_1_bss_1EC2C[];
-void StandingsHelpPrompt_UpdatePrompt(void *);
 #pragma cplusplus on
 class Obj573F3C {
 public:
@@ -138,7 +136,6 @@ extern "C" void *InjuryReportList_New(void *arg0, void *arg1) {
 #pragma cplusplus reset
 
 /* Prepares the injury report list. */
-void *InjuryReportList_Create(void *arg0);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -153,13 +150,8 @@ void *InjuryReportList_Create(void *arg0);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void Screen_AttachNodeAt(void);
-extern "C" void SeasonHelpArrows_PlayTabSound(void);
-extern "C" void SeasonHelpArrows_SyncIconVisibility(void);
 extern "C" void PageArrows_MoveLeft(void);
 extern "C" void PageArrows_MoveRight(void);
-extern "C" void PageArrows_SetIndex(void);
-extern "C" void SeasonHelpArrows_InitCount(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

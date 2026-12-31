@@ -4,6 +4,15 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/majors_picker.h"
+#include "game/season/search_session_and_feats.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/grid_scroll_list.h"
+#include "game/ui/number_text.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 struct Ptmf56E6D4 {
     u8 pad[0x2B98];
@@ -11,20 +20,16 @@ struct Ptmf56E6D4 {
 };
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
-extern void *Scene_GetManager(void);
-extern void *SeasonScreen_Create(void *);
 extern void SeasonScreen_Init(void *);
 extern void *Screen_GetLayer();
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
-extern void fn_1_E4D1C(void *);
 extern void fn_1_14348(void *);
 typedef struct Unk55CDA8 {
     s32 unk0;
@@ -35,14 +40,11 @@ extern s32 lbl_1_data_147EE0[];
 extern void *lbl_1_data_147EE8[];
 void *StatsRowList_GetCursor(s32, s32);
 void SeasonScreen_Build(void *);
-void Screen_AddTitle(void *, s32, s32);
 void PlayerSearchResultsMenu_BuildResultList(void *);
 void fn_1_55D20C(void *);
 void PlayerSearchResultsMenu_SetStep(void *, s32);
 void PlayerSearchResultsMenu_InstallStepMethod(void *, Unk55CDA8);
 void SeasonScreen_RequestCommonFiles(void *);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
 extern void Screen_Update(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
@@ -70,7 +72,6 @@ public:
     virtual void vf38();
     virtual s32 vf3C();
 };
-extern "C" void *GridScrollList_GetColumnList(void *);
 class Unk55D030 {
 public:
     virtual void vf08();
@@ -122,7 +123,6 @@ public:
     virtual void vfC0(s32, s32);
 };
 #pragma cplusplus reset
-extern void *SearchSession_Get(void);
 extern s32 SearchSession_GetReturnScene(void *);
 extern s32 PlayerSearch_GetMode(void);
 extern s32 PlayerSearchResultList_IsSelectedBlocked(void *);
@@ -130,7 +130,6 @@ extern s32 PlayerSearchResultList_GetSelectedPlayer(void *);
 extern void SearchSession_SetChosenPlayer(void *, u16);
 extern void Screen_SetState(void *, s32);
 extern void PlayerSearchResultsMenu_FillResults(void *);
-extern void *PlayerSearchResultList_New(void *, void *);
 
 /* Prepares the player search results. */
 void *PlayerSearchResultsMenu_Create(void *arg0) {
@@ -142,7 +141,6 @@ void *PlayerSearchResultsMenu_Create(void *arg0) {
     return arg0;
 }
 
-extern void SeasonScreen_Destroy(void *, int);
 /* Cleans up the player search results. */
 s32 PlayerSearchResultsMenu_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -227,11 +225,9 @@ void PlayerSearchResultsMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 
 }
 
 #pragma cplusplus on
-extern "C" s32 ScrollList_DidSelectionChange(void *);
 extern "C" s32 Input_IsDataPressed(s32);
 extern "C" s32 Input_IsDeletePressed(s32);
 extern "C" s32 Input_IsHelpPressed(void);
-extern "C" void PlayerCard_ShowById(void *, u16);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 /* Lets the player select a result, open its player card or go back. */
 extern "C" void PlayerSearchResultsMenu_HandleResultInput(u8 *arg0) {
@@ -332,36 +328,16 @@ void fn_1_55D20C(void *arg0) {
     PlayerSearchResultsMenu_FillResults(arg0);
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -371,14 +347,7 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
 extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 s32 lbl_1_data_147EE0[2] = { 0x400000C4, 0 };
 void *lbl_1_data_147EE8[62] = {
     0, 0, (void *)PlayerSearchResultsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,

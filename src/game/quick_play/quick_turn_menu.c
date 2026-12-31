@@ -8,6 +8,12 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/quick_play/quick_turn_menu.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/season_own_part_panel.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct Obj516AAC { virtual ~Obj516AAC(); };
 struct Obj2 {
@@ -17,7 +23,6 @@ struct Obj2 {
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" s32 fn_1_5097C4(void *);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
@@ -54,8 +59,6 @@ struct fn_1_515A6C_cls {
     virtual void vf1C(void *a);
 };
 #pragma cplusplus reset
-extern void ListCursor_Create(void *);
-extern void ListCursor_Destroy(void *, s32);
 extern void *QuickTurnMenu_Create(void *);
 extern void *memset(void *, int, unsigned long);
 typedef struct { s32 a, b, c; } Unk1443E8;
@@ -63,11 +66,6 @@ extern void *lbl_1_data_1443E8[];
 extern void *lbl_1_data_144400[];
 extern void QuickTurnMenu_CopyStep(void *, Unk1443E8 *);
 s32 CursorFrame_IsBlinking(void *);
-s32 SeasonOwnPartPanel_IsReleased(void *);
-s32 SeasonOwnPartPanel_HasMoved(void *);
-void QuickTurnMenu_SetButtonFocus(void *, s32);
-void ListCursor_SetIndex(void *, s32);
-s32 ListCursor_GetIndex(void *);
 void CursorFrame_SetSizeKind(void *, s32);
 void Pane_SetPos(void *, void *);
 void QuickTurnMenu_SetStep(void *, s32);
@@ -295,7 +293,7 @@ extern "C" void Layout_LoadPoint(f32 *, s32, u32);
 extern "C" void Math_ClearVec4(f32 *);
 class V5161F0 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void set(f32 x, f32 y); };
 struct Q5161F0 { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern "C" { void *Screen_CreatePanel(void *, s32); void *Picture_AddFromFile(void *, s32, u32, s32); void *Picture_AddEmpty(void *); void *SeasonOwnPartPanel_New(void *, void *); void *CursorFrame_New(void *, s32);  }
+extern "C" {  void *Picture_AddFromFile(void *, s32, u32, s32);     }
 u32 lbl_1_data_1443B0[4] = {0x40077508, 0x40077550, 0x40077598, 0x400005D8};
 u32 lbl_1_data_1443C0[1] = {0x40000644};
 u32 lbl_1_data_1443C4[3] = {0x4004A35C, 0x4004A3A4, 0x4004A3EC};

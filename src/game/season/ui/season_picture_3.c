@@ -6,6 +6,9 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/dream_draft_window.h"
+#include "game/ui/label_and_slides.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
@@ -73,12 +76,8 @@ extern void SeasonPictureBand_SetPlace(void *, s32);
 extern void SeasonPictureFigure_SetLeaving(void *, u8);
 extern void *SeasonPictureBandHolder_Destroy(void *, int);
 extern void *SeasonPictureLightsHolder_Destroy(void *, int);
-extern void TimedValue_GetCurrentValue(void *);
 void SeasonPictureLightsHolder_InitNull(s32 *arg0);
 void SeasonPictureBandHolder_InitNull(s32 *arg0);
-extern void *Picture_AddEmpty(void *);
-extern void *TimedValue_New(void);
-extern void *Node_AddChild(void *);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -572,7 +571,6 @@ extern "C" void *SeasonPictureLights_New(void *arg0);
 #pragma use_lmw_stmw on
 
 #pragma fp_contract off
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

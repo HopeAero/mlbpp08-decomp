@@ -7,6 +7,16 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/menu/card_team_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/shop_menu_lists.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/blinker.h"
+#include "game/ui/number_text.h"
 
 #pragma cplusplus on
 struct V4F0F40 {
@@ -33,9 +43,6 @@ void TeamWordmark_SetTeam(void *, void *);
 void CardTeamMenu_RefreshDivision(u8 *);
 void CardTeamMenu_LoadComment(u8 *, void *);
 void CardTeamMenu_ShowCommentLines(u8 *, void *, s32);
-void ScrollBar_SetCount(void *, s32);
-void ScrollBar_SetPosition(void *, s32, s32);
-void SlideGroup_Add(void *, void *);
 void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 }
 #pragma cplusplus reset
@@ -71,14 +78,7 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 extern void *memset(void *, int, u32);
 extern void Picture_SetAutoPos(void *, s32);
 extern void Picture_Load(void *, s32, s32);
-extern u32 CardCollection_GetTeamPlayers(u32);
-extern s32 CardCollection_GetTeamSize(s32);
-extern void ScreenBase_UpdateDone(void *);
 extern void Screen_UpdateLeave(void *);
-extern void Screen_UpdateEnter(void *);
-#pragma cplusplus on
-extern "C" void MenuScreen_Build(void *);
-#pragma cplusplus reset
 extern void Screen_SetState(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *PictureGroup_New(void *);
@@ -120,7 +120,6 @@ static inline void initLayer507160(void **slot, void **parent) {
     }
 }
 extern void *Screen_CreatePanel(s32, s32);
-extern void SlideGroup_Reset(void *);
 extern s16 *Layout_GetPlace(s32, s32);
 extern void *gCardTeamPlayers[];
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -169,13 +168,9 @@ public:
 };
 #pragma cplusplus reset
 int CardTeamMenu_IsFromShop(void);
-void CardTeamMenu_SetFromShop(u8 arg0);
 extern void fn_1_17308(void *);
-extern void *Scene_GetManager(void);
-extern s32 Scene_GetCurrent(void *);
 extern void Scene_SaveCursor(void *, s32, s32);
 extern s32 Scene_LoadCursor(void *, s32, s32);
-extern void Scene_ForgetAfter(void *, s32);
 
 #pragma dont_inline on
 
@@ -330,7 +325,6 @@ static inline u16 H4E47E4(u8 *self, u32 i) { u32 k; u8 *node; u32 off; u32 blk; 
 
 #pragma optimize_for_size on
 
-extern void Scene_SetFiles(void *, void *, s32);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size off
 #pragma dont_inline on
@@ -379,9 +373,6 @@ extern u8 gCardStates[1232];
 
 #pragma optimize_for_size reset
 
-extern u32 CardCollection_GetTeamPlayers(u32);
-extern s32 CardCollection_GetTeamSize(s32);
-
 static inline u8 *fn_1_4E9894_at(s32 x, s32 y) {
     if (y >= 1 && y <= 30 && (u32)x <= 0x28) {
         return gCardStates + (y - 1) * 41 + x;
@@ -428,7 +419,6 @@ typedef struct NumberLayout4EA854 {
     void *format;
     u8 decimals;
 } NumberLayout4EA854;
-extern void NumberText_SetColor(void *, s32);
 extern void NumberText_SetFloat(void *, f32, void *, u8, s32);
 
 void Picture_SetData(void *, s32);
@@ -483,8 +473,6 @@ extern void Math_CopyVec4_F118(void *, void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void MenuScreen_Build(void *);
-extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpLabel(void *, s32, s32, void *);
 extern void CardTeamMenu_BuildParts(void *);
 const s32 files4EF20C[39] = { 0x1F, 0x647, 0x392, 0x687, 0xBDD, 0x84, 0x83, 0x85, 0x87, 0x88, 0x89, 0x8A, 0x8B, 0x8C, 0x8D, 0x8E, 0x8F, 0x90, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x98, 0x99, 0x9A, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2, 0xBF1, 0xBEF, 0 };
@@ -531,10 +519,6 @@ extern "C" s32 TeamGrid_IsAtLeft(...);
 extern "C" s32 Input_IsLeftPressed(...);
 extern "C" s32 Input_IsDeletePressed(...);
 extern "C" void CardTeamMenu_ToggleComment(u8 *self);
-extern "C" s32 ExtrasSave_StartSave(...);
-extern "C" s32 ExtrasSave_Get(...);
-extern "C" s32 Blinker_Update(...);
-extern "C" s32 SlideGroup_IsOver(...);
 extern "C" s32 SlideGroup_Update(...);
 extern "C" s32 Screen_Update(...);
 class A4EF334 { public: virtual void v8(); virtual void vC(); virtual void v10(s32); };
@@ -734,22 +718,17 @@ void CardTeamMenu_BuildParts(void *self_) {
     u8 *self = (u8 *)self_;
     void *Screen_GetLayer(void *, s32);
     void *Screen_CreatePanel(s32, s32);
-    s32 Scene_GetCurrent(void *);
     void *Label_Add(void *, s32, s32);
     void TeamWordmark_SetTeam(void *, void *);
     void *TeamGrid_GetTeam(void *, s32);
     s32 Label_GetLetterHeight(void *);
-    void *Scene_GetManager(void);
     s32 Scene_LoadCursor(void *, s32, s32);
-    void NumberText_SetColor(void *, s32);
     void Math_ClearVec4(void *);
     void Math_CopyVec4_F118(void *, void *);
     s16 *Layout_GetPlace(s32, s32);
     void Picture_SetAutoPos(void *, s32);
     void Picture_Load(void *, s32, s32);
     void Picture_SetData(void *, s32);
-    void fn_1_E5030(void *, s32, s32);
-    void Screen_AddPicture(void *, s32, s32, s32);
     void *TeamGrid_New(void *, void *, s32, s32, s32, s32, s32, s32, f32);
     void fn_1_3EAEC(void *, s32);
     void TeamGrid_SetPos(void *, f32, f32);
@@ -758,7 +737,6 @@ void CardTeamMenu_BuildParts(void *self_) {
     void TeamGrid_SetIndex(void *, s32, s32);
     void *TeamWordmark_CreateIn(void *, s32, s32);
     void *TeamCell_Create(void *, void *, s32);
-    void *NumberText_Create(void *, s32, s32);
     void NumberText_SetAlign(void *, s32);
     void *SurfBuilder_Create(s32);
     void TeamGrid_GetTeamPos(Vec4EF980 *, void *, s32);
@@ -772,7 +750,6 @@ void CardTeamMenu_BuildParts(void *self_) {
     void Math_ClearRect(Vec4EF980 *);
     void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
     void *fn_1_10D1C(void *);
-    void ScrollBar_SetPos(void *, f32, f32);
     void *Screen_CreateButtonIcon(void *, s32);
     void *YesNoWindow_Add(void *, s32, s32, s32, s32);
     void CardTeamMenu_RefreshTeam(void *);
@@ -997,27 +974,12 @@ void CardTeamMenu_BuildParts(void *self_) {
 #pragma dont_inline reset
 
 typedef struct { u8 magic[4]; f32 x4; u32 count; } H4F0960;
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -1031,14 +993,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void CardTeamMenu_Destroy(void);
-extern void CardTeamMenu_Init(void);
-extern void CardTeamMenu_Release(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 extern const u8 lbl_1_rodata_33E20[64];
 extern const u8 lbl_1_rodata_33E60[60];
 extern const u8 lbl_1_rodata_33E9C[68];

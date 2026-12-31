@@ -9,6 +9,11 @@
 #include "game/match/field/play_calls.h"
 #include "game/match/field/play_result.h"
 #include "game/match/field/runner.h"
+#include "game/league/league_info_menus.h"
+#include "game/league/league_options_menu.h"
+#include "game/menu/ability_plate.h"
+#include "game/model/model.h"
+#include "game/sound/commentary_task.h"
 /* the play: fielders and runners (same layout as in fn_1_3F137C's file) */
 struct Fielder_3DFF54;
 typedef struct Runner_3DFF54 {
@@ -414,8 +419,6 @@ extern void (*gRunnerAdvanceSteps[4])(void);
 extern f32 Math_GetDistance(f32, f32, f32, f32);
 extern void Runner_GlanceAtBall(void);
 extern void Bases_ScoreRunner(u8);
-extern void *CommentaryTask_Get(void);
-extern void *Announcer_Get(void);
 /* Index of the first of the four records whose counter has run out, or -1. */
 #pragma push
 #pragma dont_inline off
@@ -782,7 +785,6 @@ public:
 
 #pragma dont_inline reset
 
-void* League_GetSaveData(void);
 
 /* NONMATCHING: the two-word rodata copy differs by one addi. */
 
@@ -889,7 +891,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma peephole reset
 
-extern s32 LeaguePlayoff_HasMatch(s32, s32, s32);
 static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
     s32 j;
     for (j = 0; j < 2; j++) {
@@ -1373,7 +1374,6 @@ static inline void fn_1_3D248C_Add2(float add) {
 
 #pragma dont_inline reset
 
-extern u32 FieldModel_GetMotion(void *, s32, s32);
 
 #pragma opt_optimizecontrolflow off
 static inline u32 Id3D567C(u32 i) {
@@ -1787,7 +1787,6 @@ static inline void look_3E0524(u32 base) {
 /* A runner leaves his base: it becomes free, and if the ball is waiting for him there he is caught in a rundown. */
 void Runner_LeaveBase(void) {
     extern void Runner_MarkTagUp(void);
-    extern void *CommentaryTask_Get(void);
     extern s32 CommentaryTask_CallRunnerLeavesBase(void *);
     Runner_3DFF54 *r;
     s32 base;
@@ -2043,7 +2042,6 @@ void Runner_UpdateRunToFirst(void) {
     extern void Runner_RequestCamera(void);
     extern void Runner_LowerHead(void);
     extern u32 Traits_GetHeadfirstSlide(void *);
-    extern void *CommentaryTask_Get(void);
     extern void CommentaryTask_CallHeadfirstSlide(void *);
     extern void CommentaryTask_SetBigMoment(void *);
     extern void Runner_RollInjury(s32, s32);
@@ -2263,7 +2261,6 @@ static inline void turn_3E1738(s32 i) {
 #pragma function_align 4
 /* a runner on his way to the next base */
 void Runner_UpdateAdvanceRun(void) {
-    extern void *CommentaryTask_Get(void);
     extern void CommentaryTask_UpdateAdvancingRunner(void *);
     extern void Runner_LookWhereRunning(void);
     extern void Runner_SteerToNextBase(void);
@@ -3054,9 +3051,7 @@ void Runner_FollowRunnerHome(void) {
         Runner_CalcSpeed(field_3DFF54->nowRunner);
     }
 }
-extern void fn_1_26EA84(void *);
 extern void Announcer_CallReachedBase(void *);
-extern void fn_1_26EA8C(void *);
 #pragma dont_inline off
 /* what is said when a runner gets to his base */
 static inline void tell_3E45B0(void) {
@@ -3247,7 +3242,6 @@ void Runner_UpdateStandOnBase(void) {
     extern void Runner_TurnToNextBase(void);
     extern s32 Runner_ShouldLeaveBase(void);
     extern s32 Runner_IsToldToReturn(void);
-    extern void *CommentaryTask_Get(void);
     extern void CommentaryTask_UpdateRunnerOnBase(void *);
     Runner_WatchBall();
     if (Runner_IsInSlideMotion(field_3DFF54->nowRunner) != 0 && (u8)Runner_IsMotionDone(field_3DFF54->nowRunner) != 0) {
@@ -3964,7 +3958,6 @@ void fn_1_3E6ED0(void) {
 }
 /* a runner has reached a base: counts it and has it told */
 void Runner_RecordBaseReached(s32 arg0) {
-    extern void *CommentaryTask_Get(void);
     extern void CommentaryTask_CallSqueezeSuccess(void *);
     extern void CommentaryTask_CallSacrificeSuccess(void *);
     extern void Runner_RecordStolenBase(s32);
@@ -4100,8 +4093,6 @@ static inline void out_3E7454(void) {
 void Runner_TryScore(void) {
     extern void Umpire_CallSafeAtHome(void);
     extern void Bases_ScoreRunner(u8);
-    extern void *CommentaryTask_Get(void);
-    extern void CommentaryTask_CallRunScored(void *);
     s32 i;
     if ((field_3DFF54->runner[3].forceDir | field_3DFF54->runner[2].forceDir | (field_3DFF54->runner[0].forceDir | field_3DFF54->runner[1].forceDir)) > 0) {
         if (gMatch[0x1C] != 2 && field_3DFF54->unk8 == 0) {
@@ -5474,8 +5465,6 @@ static inline void first_3EBA8C(void) {
 void Runner_ResolveAdvance(void) {
     extern void fn_1_3FB1D8(void);
     extern void Play_DecideHitOrError(void);
-    extern void *CommentaryTask_Get(void);
-    extern void CommentaryTask_CallRunScored(void *);
     Runner_3DFF54 *r = &field_3DFF54->runner[field_3DFF54->nowRunner];
     if (r->forceDir == 0) {
         r->flags &= ~0x20;
@@ -5535,7 +5524,6 @@ static inline s32 last_3EBF04(void) {
 }
 /* After an out on a bunt, tells whether the sacrifice or the squeeze worked. */
 s32 Play_AnnounceBuntOut(u32 arg0) {
-    extern void *CommentaryTask_Get(void);
     extern void CommentaryTask_CallSqueezeFailure(void *);
     extern void CommentaryTask_CallSacrificeFailure(void *);
     extern void CommentaryTask_CallSqueezeSuccess(void *);
@@ -5626,8 +5614,6 @@ void Umpire_CallRunnerOut(u32 arg0) {
     }
     Runner_SetOut(arg0);
 }
-extern void *CommentaryTask_Get(void);
-extern void CommentaryTask_CallRunScored(void *);
 #pragma dont_inline off
 /* the runners ahead of him no longer have to go on */
 static inline void check_3EC2B4(u8 i, u8 from) {
@@ -5663,7 +5649,6 @@ void Runner_SetOut(u32 arg0) {
     extern void Play_RecordPutout(void);
     extern void SuccessMatch_ChangeOwnOutCount(s32, s32);
     extern void SuccessMatch_CountOwnOut(void);
-    extern void *Announcer_Get(void);
     extern void Announcer_CallOuts(void *);
     extern void Announcer_CallSituation(void);
     extern void Pitcher_CountOut(void);
@@ -6340,7 +6325,6 @@ void Bases_UpdateForces(void) {
 }
 #pragma dont_inline reset
 
-void CommentaryTask_CallRunnersSentBack(void *);
 /* On a caught fly, the runners who had left early must go back. */
 void Bases_SendRunnersBack(void) {
     s32 i;
@@ -6623,7 +6607,6 @@ void Runner_StartHomeArrival(void) {
     extern void PlayScene_SetRunnerMotion(void *, s32, s32);
     extern s32 Play_GetHomeRunImportance(void);
     extern s32 Random_GetBelow_8005F600(s32);
-    extern void *CommentaryTask_Get(void);
     extern void CommentaryTask_CallHomeRunArrival(void *);
     u8 *who;
     u16 id;

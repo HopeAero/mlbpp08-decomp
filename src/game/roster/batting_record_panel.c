@@ -6,6 +6,11 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/milestone_panel.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/batting_record_panel.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/system/mode_loader.h"
+#include "game/ui/number_text.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -67,13 +72,9 @@ extern u8 *gMatch;
 extern char lbl_1_data_DE30[];
 void *MilestonePanel_Create(void *arg0, void *arg1);
 void *MilestonePanel_Build(void *arg0);
-extern void SlideGroup_Reset(void *);
-extern void SlideGroup_Add(void *, void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern void SlideGroup_Update(void *);
-extern s32 SlideGroup_IsOver(void *);
 extern void MilestonePanel_UpdatePlace(void *);
-extern void *RecordWatch_Get(void);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -190,7 +191,6 @@ extern "C" void *SurfBuilder_Create(s32);
 #pragma function_align reset
 
 extern void *SlideGroup_Create(void *);
-extern void SlideGroup_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -296,7 +296,6 @@ extern void SlideGroup_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma use_lmw_stmw reset
-extern "C" s32 Match_IsSeasonMode(void);
 
 #pragma use_lmw_stmw on
 
@@ -362,13 +361,7 @@ extern void SurfBuilder_AddGroup(void *, s32, s32);
 #pragma dont_inline reset
 
 extern void *SurfBuilder_Build(void *, s32);
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
-
-#pragma cplusplus on
-extern "C" s32 Match_IsSeasonMode(void);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -455,7 +448,6 @@ extern "C" s32 Match_IsSeasonMode(void);
 #pragma pop
 
 /* Steps of this scene; the first call fills in their member pointers. */
-void ModeLoader_FreeModule(u8 *arg0);
 
 #pragma use_lmw_stmw on
 
@@ -1048,7 +1040,6 @@ void *MilestonePanel_Create(void *arg0, void *arg1) {
 #pragma cplusplus on
 /* Frees the panel of the milestones. */
 extern "C" void *MilestonePanel_Destroy(void *arg0, s32 arg1) {
-    extern void SlideGroup_Destroy(void *, s32);
     if (arg0 != 0) {
         u8 *p = (u8 *)arg0;
         VCallObj89274 *a = *(VCallObj89274 **)(p + 0x220);
@@ -1078,16 +1069,12 @@ extern "C" void *MilestonePanel_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-void* Season_GetOptions(void);
 extern u32 SeasonOptions_AreMilestonesOff(void*);
 extern void MilestonePanel_UpdateHidden(void*);
 extern void MilestonePanel_UpdateSlideIn(void*);
 extern void MilestonePanel_UpdateShown(void*);
 extern void MilestonePanel_UpdateSlideOut(void*);
 extern void MilestonePanel_UpdatePaused(void*);
-extern void* fn_1_B1990(void);
-extern s32 Match_IsSeasonMode(void);
-u32 Season_AreMilestonesOff(void);
 
 /* Runs the present step of the panel of the milestones, unless Season has it turned off. */
 void MilestonePanel_Update(s32* arg0) {
@@ -1292,9 +1279,7 @@ extern "C" void MilestonePanel_UpdatePaused(void *p) {
 #pragma cplusplus on
 struct VB1F78 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void MilestonePanel_Refresh(void *);
 extern "C" void MilestonePanel_UpdatePlace(void *);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void *PictureGroup_New(void *);
 extern "C" void PictureGroup_SetParent(void *, void *);
@@ -1348,7 +1333,6 @@ void MilestonePanel_Refresh(void *p) {
     MilestonePanel_SetVisible(arg0, arg0[0x3D]);
 }
 
-void* RecordWatch_Get(void);
 extern void* gRecordWatch[];
 void* RecordWatch_Get(void) { return gRecordWatch[0]; }
 

@@ -3,6 +3,8 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "engine/file/disc_queue.h"
+#include "engine/file/flip_sprite.h"
 
 extern void *lbl_80145EE8[];
 extern s32 lbl_8031AA70;
@@ -25,9 +27,7 @@ struct Obj8000AD2C {
 
 struct Sprite_800083DC; 
 
-void Node_Detach(void *);
 
-void Node_Detach(void *arg0);
 
 struct Node_800083DC;
 typedef struct Head_800083DC { void *vtbl; struct Node_800083DC *next; struct Node_800083DC *prev; } Head_800083DC;
@@ -91,7 +91,6 @@ void UpdateTask_Update(void) {
 }
 
 #pragma cplusplus on
-extern "C" void *FlipSprite_Init(void *);
 extern "C" void ModelNode_SetRenderState(void *, VObj8000AD2C *);
 extern "C" void ModelNode_SetTextureSet(void *, VObj8000AD2C *);
 extern "C" VObj8000AD2C *RenderState_GetBlended(void);
@@ -162,7 +161,6 @@ s32 FlipSprite_GetAge(void *arg0) {
 
 #pragma push
 #pragma dont_inline on
-void *FlipSprite_Init(void *arg0);
 #pragma pop
 
 /* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */

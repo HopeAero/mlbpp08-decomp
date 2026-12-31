@@ -6,6 +6,15 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/season_scenes.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/office_panels.h"
+#include "game/season/ui/season_own_part_panel.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/ui/number_text.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -21,14 +30,10 @@ struct Virt6912E8 {
     virtual void vf20(void *, int);
 };
 #pragma cplusplus reset
-extern void *Season_GetCalendar();
 extern s32 Season_GetMonth();
-extern int Finance_GetMoney(void);
 extern u32 lbl_1_data_15F148[2];
 extern u8 lbl_1_data_15F150[];
-extern void Window_Clear(void *);
 extern void Window_SetImmediateDraw(void *, s32);
-extern void Window_FlushBatch(void *);
 void OfficeHeader_GetStatusPicturePosition(f32 *);
 extern void Window_AddPictureAtXY(void *, u32, u32, s16, s16);
 extern void Math_CopyVec4_F118(f32 *, f32 *);
@@ -36,10 +41,7 @@ void Math_ClearVec4(f32 *);
 void Layout_LoadPoint(void *, s32, s32);
 extern s32 Season_CalcWeekday(void *, s32, s32, s32);
 extern f32 Math_MinFloat(f32, f32);
-extern f32 Math_Mix(f32 *, f32 *, f32 *);
 void OfficeHeader_UpdateFundsCount(u8 *arg0);
-void OfficeHeader_SetFunds(u8 *arg0, s32 arg1, s32 arg2);
-void Roster_CountByLevel(void *arg0, s32 *arg1, s32 *arg2);
 extern s32 Pane_SetPos(void *);
 #pragma cplusplus on
 class VObj692554 {
@@ -52,7 +54,6 @@ public:
     virtual void vf1C(int);
 };
 #pragma cplusplus reset
-extern void *OfficeActions_Create(void *);
 extern int Roster_CountPlayers(void);
 extern void Roster_GetSlot(void *, int);
 extern u8 Roster_GetSlotLevel(void);
@@ -64,9 +65,7 @@ extern void OfficeHeader_DrawDate(u8 *);
 extern void OfficeHeader_DrawSignedFigure(void *, void *, s32);
 extern void OfficeHeader_DrawRosterCount(void *, void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 extern void TeamName_ShowTeam(void *, s32);
-extern void NumberText_SetColor(void *, s32);
 extern s32 OfficeHeader_Build(void *);
 extern void *OfficeHeader_InitDisplay(void *);
 extern void *lbl_1_data_15F17C[];
@@ -191,22 +190,17 @@ s32 OfficeHeader_Build(void *self_) {
     extern void OfficeHeader_GetEmblemPosition(f32 *);
     extern void Pane_SetRoot(void *, s32);
     extern void NumberText_SetAlign(void *, s32);
-    extern void NumberText_SetColor(void *, s32);
     extern void Window_AddPictureAtXY(void *, u32, u32, s16, s16);
     extern void Window_SetImmediateDraw(void *, s32);
-    extern void Window_FlushBatch(void *);
     extern void Math_ClearVec4(f32 *);
     extern void Math_CopyVec4_F118(f32 *, f32 *);
-    extern void *NumberText_Create(void *, s32, s32);
     extern u32 lbl_1_data_15F148[2];
     extern void Window_AddTextArray(void *, u32, void *, s32, s32, s32);
-    extern void *SeasonTeamCell_New(void *, s32, s32);
     extern void SeasonTeamCell_PlaceAt(void *, void *);
     extern void *TeamName_Create(void *, s32, s32);
     extern s32 Season_GetUserClubId(void);
     extern void *WeekdayPicture_New(void *, s32);
     extern void fn_1_A433C(void *, s32);
-    extern void *Window_New(void *);
     B691690 v0;
     B691690 v1;
     B691690 v2;
@@ -552,7 +546,6 @@ extern void Season_GetUserPlace(s32 *, s32 *);
 extern s32 Season_GetUserTeam();
 extern s32 Season_GetDayOfMonth();
 extern u8 Season_GetShortYear();
-extern s32 Finance_CalcPayroll();
 /* Puts today's team, standing, date, money, payroll and players on the strip of the Season menu. */
 void OfficeHeader_Refresh(u8 *arg0) {
     s32 a, b, c, d;
@@ -608,7 +601,6 @@ extern "C" void *OfficeActions_New(void *arg0, int arg1) {
 }
 
 /* Prepares the office action lists and their cursors. */
-void *OfficeActions_Create(void *arg0);
 
 #pragma cplusplus reset
 
@@ -644,7 +636,6 @@ void *OfficeActions_Create(void *arg0);
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
@@ -680,7 +671,6 @@ void *lbl_1_data_15F17C[33] = {
 #pragma inline_depth(8)
 typedef struct { f32 v[4]; } V6952B0 __attribute__((aligned(16)));
 void NumberText_SetAlign(void *, s32);
-void *NumberText_Create(void *, s32, s32);
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset

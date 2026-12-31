@@ -4,6 +4,13 @@
 #include "engine/scene/node.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "engine/math/vec.h"
+#include "engine/sound/sound_director.h"
+#include "game/model/model.h"
+#include "game/model/uniform_painter.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
+#include "game/system/quat.h"
 typedef struct Unk1326CC {
     void *vt; s32 pad4; s32 pad8; s32 unkC; s32 unk10; s32 unk14; f32 frontShare; f32 backShare;
     s32 unk20; s32 unk24; s32 unk28; u8 unk2C; u8 pad2D[3];
@@ -22,10 +29,8 @@ extern f32 lbl_802B59B0[];
 extern void Quat_Create(void *);
 extern void Quat_Destroy(void *, s32);
 extern void Quat_Multiply(void *, void *, void *);
-extern void Quat_Set(void *, f32, f32, f32, f32);
 extern void Quat_Invert(void *);
 extern void Quat_FromAxisAngle(void *, void *, f32);
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void Vec_Scale(void *, void *, f32);
 extern f32 Vec_Dot2(void *, void *);
 extern void Vec_Add(void *, void *, void *);
@@ -150,10 +155,8 @@ static s32 resourcesC19_176488[16] = {
     0x4003C114, 0x40041554, 0x40046F94, 0x4004C314,
 };
 extern s32 FileLoader_IsLoaded(void *, u32);
-extern void PieceSet_SetPiece(void *, s32, s32, s32);
 extern void *lbl_1_data_26D38[];
 extern void ModelStates_Destroy(void *, s32);
-extern void PieceSet_Destroy(void *, s32);
 #pragma cplusplus on
 class Obj1761D0 {
 public:
@@ -214,7 +217,6 @@ extern "C" void *ModelSet_Destroy(u8 *arg0, s32 arg1)
     return arg0;
 }
 
-extern "C" void *UniformCanvas_Create(void *);
 extern "C" s32 UniformCanvas_Init(void *);
 extern "C" void ModelStates_Init(void *);
 extern void ModelSet_LoadPieces(void *);
@@ -501,27 +503,6 @@ extern "C" void ModelSet_LoadPieces(ResourceSet176488 *set) {
     }
 }
 
-extern "C" void PieceSet_SetBodyShirtPlace(void *, s32, s32);
-extern "C" void PieceSet_SetBodyLifePlace(void *, s32, s32);
-extern "C" void PieceSet_SetHeadShirtPlace(void *, s32, s32);
-extern "C" void PieceSet_SetCapFrontPlace(void *, s32, s32);
-extern "C" void PieceSet_SetHelmetFrontPlace(void *, s32, s32);
-extern "C" void PieceSet_SetWristband1Place(void *, s32, s32);
-extern "C" void PieceSet_SetWristband2Place(void *, s32, s32);
-extern "C" void PieceSet_SetRightGlovePlace(void *, s32, s32);
-extern "C" void PieceSet_SetLeftGlovePlace(void *, s32, s32);
-extern "C" void PieceSet_SetHeadGearPlace(void *, s32, s32);
-extern "C" void PieceSet_SetMaskGearPlace(void *, s32, s32);
-extern "C" void PieceSet_SetChestGearPlace(void *, s32, s32);
-extern "C" void PieceSet_SetHeadFacePlace(void *, s32, s32);
-extern "C" void PieceSet_SetSpecialFacePlace(void *, s32, s32);
-extern "C" void PieceSet_SetRightSkinPlace(void *, s32, s32);
-extern "C" void PieceSet_SetLeftSkinPlace(void *, s32, s32);
-extern "C" void PieceSet_SetHairPlace(void *, s32, s32, s32);
-extern "C" void PieceSet_SetBeardPlace(void *, s32, s32);
-extern "C" void PieceSet_SetGlassesPlace(void *, s32, s32);
-extern "C" void PieceSet_SetRightEarringPlace(void *, s32, s32);
-extern "C" void PieceSet_SetLeftEarringPlace(u8 *, s32, s32);
 /* Tells how each loaded piece of gear has to be drawn. */
 extern "C" void ModelSet_SetPieceVariants(u8 *arg0) {
     PieceSet_SetBodyShirtPlace(arg0 + 0x280, 0, 0);
@@ -705,7 +686,6 @@ public:
     bool isB40() const { return b40; }
 };
 
-extern "C" void DrawList_AddNode(void *);
 /* Draws the characters of a scene with the painter of uniforms ready before and after. */
 extern "C" void ModelSet_Draw(Unk17799C *arg0) {
     if (arg0->isB40()) {
@@ -719,7 +699,6 @@ extern "C" void ModelSet_Draw(Unk17799C *arg0) {
 }
 #pragma cplusplus reset
 
-void UniformCanvas_Begin(void *);
 extern void *lbl_1_data_26D70[];
 /* Before the characters are drawn, makes the painter of uniforms start afresh. */
 void ModelSet_BeginDraw(char *arg0) {
@@ -729,7 +708,6 @@ void ModelSet_BeginDraw(char *arg0) {
     }
 }
 
-void fn_1_156C94(void *);
 /* After the characters are drawn, lets the painter of uniforms know. */
 void ModelSet_EndDraw(char *arg0) {
     void *p = *(void **)(arg0 + 0x1984);
@@ -1079,9 +1057,6 @@ void SwingReach_PlaceNextBone(void *arg0, void *arg1, void *arg2, void *arg3) {
 }
 
 
-extern void Screen_AttachNodeAt(void);
-extern void fn_1_114578(void);
-extern void fn_1_11457C(void);
 extern void Node_Update(void);
 void *lbl_1_data_26D38[14] = {
     0, 0, (void *)ModelSet_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)ModelSet_Draw,

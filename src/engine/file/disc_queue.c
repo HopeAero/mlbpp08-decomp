@@ -1,6 +1,9 @@
 /* Functions from 0x80007360 to 0x8000A594. */
 #include "common.h"
 #include "engine/2d/picture.h"
+#include "engine/2d/picture_group.h"
+#include "engine/file/disc_queue.h"
+#include "engine/file/surf.h"
 
 typedef struct Entry80233B80 {
     volatile s32 state;
@@ -108,9 +111,6 @@ typedef struct Sprite80009708 {
     Mesh80009708 *mesh;
 } Sprite80009708;
 s32 Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-void Surf_SetTextures(u32 *p, u32 a, u32 b);
-void Surf_SetPalettes(u32 *p, u32 a, u32 b);
-void Surf_SetFlags(s16 *p, s16 value);
 typedef u16 MeshCount80009708;
 void Surf_SetQuadCount(s16 *p, MeshCount80009708 value);
 void Surf_SetQuadRect(Container *p, u32 index, s16 a, s16 b, s16 c, s16 d);
@@ -163,9 +163,7 @@ static inline s32 RoundF80009708(f32 v) {
 }
 
 #pragma dont_inline on
-void Surf_SetQuadUv(void *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5);
 
-void Surf_SetQuadColor(void *arg0, s32 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5);
 #pragma dont_inline reset
 
 struct Sprite_800083DC; struct Sprite_800083DC *SurfBuilder_Init(struct Sprite_800083DC *, s32);
@@ -718,7 +716,6 @@ extern "C" void RefObject_Release(RefCounted80008134 *obj) {
 
 #pragma pop
 
-void Node_Detach(void *);
 void Node_Attach(void *arg0, void *arg1) {
     void *var_r3;
 
@@ -1211,7 +1208,6 @@ extern "C" void SurfBuilder_AddFromFileAtPlace(s32 *arg0, s32 a, s32 b, s32 c, s
 #pragma cplusplus reset
 #pragma pop
 
-extern "C" void *PictureGroup_ResolveData(s32, s32);
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
@@ -1255,7 +1251,6 @@ extern "C" void SurfBuilder_AddGroup(s32 *arg0, s32 arg1, s32 arg2) {
 #pragma always_inline on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void *PictureGroup_ResolveData(s32, s32);
 static inline void PushGroup9360(s32 *arg0, u8 *group, s16 x, s16 y) {
     s32 offset, i;
     for (i = 0, offset = 0; i < group[0xC]; offset += 4, ++i) {
@@ -1671,9 +1666,6 @@ s32 Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 void *Surf_Init(Surf8000A594 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 count);
 #pragma pop
 
-void Surf_SetTextures(u32 *p, u32 a, u32 b);
-void Surf_SetPalettes(u32 *p, u32 a, u32 b);
-void Surf_SetFlags(s16 *p, s16 value);
 void Surf_SetQuadCount(s16 *p, MeshCount80009708 value);
 void Surf_SetQuadRect(Container *p, u32 index, s16 a, s16 b, s16 c, s16 d);
 

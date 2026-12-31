@@ -8,6 +8,18 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "engine/system/scene.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/season/player_generator.h"
+#include "game/season/season_practice_men.h"
+#include "game/season/season_practice_model.h"
+#include "game/season/season_scenes.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/trade.h"
+#include "game/season/ui/season_practice_board.h"
+#include "game/season/ui/season_practice_group_row.h"
+#include "game/season/ui/season_practice_player_card.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
@@ -83,7 +95,6 @@ extern s32 SeasonLayout_GetMarkerHeightByPair(s32, void *);
 s32 SeasonShopItem_IsUnlocked(s32);
 s32 SeasonShopRule_Check(void *, s32);
 typedef struct T6B011C { s32 (*fn)(void *, void *); void *a; void *b; } T6B011C;
-extern void *SeasonPracticingPanelHolder_Access(void *);
 extern void SeasonPracticingPanel_ShowNewPractice(void *, void *);
 int SeasonPracticeModelHolder_Get(int *);
 int SeasonPracticeNodeHolder_Get(int *);
@@ -156,25 +167,6 @@ extern void Pane_SetPos(void *, void *);
 extern s32 gSeasonPracticeKindPictures[12];
 
 #pragma cplusplus on
-class Unk6A1C64 {
-public:
-    virtual void vf08(int, int);
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-};
 class VObj08 {
 public:
     virtual void vf08(int);
@@ -183,7 +175,6 @@ struct VObjE0 {
     char pad[0xDC];
     VObj08 *obj;
 };
-extern "C" Unk6A1C64 *SeasonMessage_GetQueue(void);
 #pragma cplusplus reset
 extern void WindowHolder_Init(void *, s32);
 extern void Math_ClearVec4(void *);
@@ -207,7 +198,6 @@ extern void *PlayerTable_GetById(void *);
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -274,7 +264,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -289,7 +278,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -301,10 +289,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern s32 *SeasonPracticeEntryList_GetEntry(void *);
-void SeasonPracticeEntryList_GetEnd(void *, void *);
-int SeasonPracticeEntryList_AreDifferent(void *, void *);
 
 #pragma cplusplus on
 struct Vec6A5D78 { f32 v[4]; } __attribute__((aligned(16)));
@@ -326,7 +310,6 @@ Unk6A9C4C *SeasonPracticingPanel_New(void *arg0); Unk6B078C *SeasonPracticeGearP
 
 #pragma cplusplus on
 extern "C" void SeasonPracticingPanel_SetTitleVisible(void *, s32);
-extern "C" s32 SeasonPracticeRoster_HasPicked(u8 *);
 
 #pragma cplusplus reset
 
@@ -339,7 +322,6 @@ extern "C" s32 SeasonPracticeGearPanel_ShowPractice(V6A6918 *, s32, s32);
 
 #pragma cplusplus reset
 
-void SeasonPracticeMen_SetCount();
 void SeasonPracticeScene_ShowPractice();
 int SeasonPracticeScene_GetMen(char *);
 #pragma cplusplus  on
@@ -405,7 +387,6 @@ class Obj6A92A8 {
 typedef void (Obj6A92A8::*Obj6A92A8Fn)();
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -510,7 +491,6 @@ extern s32 SeasonPractice_GetGearLevel(s32);
 extern s32 SeasonShopItem_GetBonus(void);
 extern int SeasonShopItem_IsOwned(void *);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -522,7 +502,6 @@ extern int SeasonShopItem_IsOwned(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -852,7 +831,6 @@ u32 SeasonShopRule_HasStrikeouts(u32 arg0) {
 }
 
 extern u32 Finance_GetBalanceTier(void);
-extern u8 TradeOffer_GetTradeCount(void *);
 u32 SeasonShopRule_HasBalance(u32 arg0) {
     return Finance_GetBalanceTier() >= arg0;
 }
@@ -874,13 +852,10 @@ s32 fn_1_6B05A0(void) {
     return SeasonTrophies_GetWorldSeries() != 0;
 }
 
-extern void fn_1_697C2C(void);
 void fn_1_6B05CC(void) {
     fn_1_697C2C();
 }
 
-extern u32 SeasonMatch_GetRegularGameCount(void);
-extern s32 Season_GetYearIndex(void);
 s32 fn_1_6B05D0(void) {
     s32 SeasonTrophies_GetWorldSeries();
     if ((u16)SeasonMatch_GetRegularGameCount() >= 0xA2) {
@@ -1385,14 +1360,9 @@ void *SeasonPracticeScene_Destroy(void *arg0, int arg1) {
     }
     return arg0;
 }
-extern void *SeasonPracticeModel_New(s32 arg0, s32 arg1, s32 arg2);
-extern void SeasonPracticeModel_DressStandardCoach(void *arg0);
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) V6B15C8;
 extern void *SeasonPracticeCamera_ShowPractice(void *, void *, void *);
 extern void SeasonPracticeScene_UseCamera(void *arg0);
-extern void *Scene_GetCamera(void *, s32);
-extern int SeasonPracticeMen_SetModels();
-extern int SeasonPracticeMen_New();
 extern int SeasonPracticeModelHolder_Get();
 extern int SeasonPracticeNodeHolder_Get();
 extern int SeasonPracticeNodeHolder_Access();
@@ -1454,7 +1424,6 @@ void SeasonPracticeScene_Init(u8 *self) {
 #pragma use_lmw_stmw reset
 
 extern void SeasonPracticeMen_SetView(void *);
-extern void *Stadium_Get(void);
 extern void CameraDirector_UseCamera(void *, void *);
 void SeasonPracticeScene_UseCamera(void *arg0) {
     void *p;
@@ -1511,7 +1480,6 @@ void fn_1_6B1870(void) {}
 void fn_1_6B19E4(void) {}
 
 #pragma cplusplus on
-extern "C" void SeasonPracticeModel_SetBallVisible(void *arg0, s32 arg1);
 extern "C" void SeasonPracticeScene_SetModelsVisible(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0 + 0x19F0;
     s32 i;
@@ -1592,8 +1560,6 @@ int fn_1_6B1C4C(int arg0, int arg1) {
     return arg0;
 }
 
-extern void Screen_AttachNodeAt(void);
-extern void SeasonPracticingPanel_Destroy(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_160BF0[16] = {

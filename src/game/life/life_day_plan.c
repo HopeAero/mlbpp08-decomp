@@ -7,6 +7,14 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/life/life_birth_date_picker.h"
+#include "game/life/life_practice_menu_list.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/player_generator.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -58,16 +66,12 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 typedef struct VT49A39C { u8 pad[0x10]; void (*f10)(); s32 (*f14)(); } VT49A39C;
 typedef struct V49A39C { VT49A39C *vt; } V49A39C;
 extern V49A39C *NumberRollHolder_Access(void *);
-extern void ComposedPictureHolder_Set(void *, void *);
 extern void PictureHolder_Set(void *, void *);
 extern void NumberTextHolder_Set(void *, void *);
 extern void *NumberTextHolder_Get(void *);
-extern void *NumberText_Create(void *, s32, s32);
-extern void NumberText_SetColor(void *, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void *MatchDisplayCounter_Create(void);
 extern void MatchDisplayCounter_SetNumberText(void *, void *);
-extern void MatchDisplayCounter_SetColors(void *, s32, s32);
 extern void MatchDisplayCounter_SetUsesCommas(void *, s32);
 extern void NumberRollHolder_Set(void *, void *);
 extern V49A39C *PictureHolder_Access(void *);
@@ -97,7 +101,6 @@ extern void *ComposedPictureHolder_Get(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void *NumberTextHolder_Access(void *);
 extern s32 Pane_SetPos();
-extern void *Picture_AddEmpty(void *);
 
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
@@ -122,14 +125,12 @@ extern s32 LifeSeason_GetStartKind(void);
 
 #pragma use_lmw_stmw reset
 
-extern void *Season_GetState(void);
 typedef struct { u32 pad : 26; s32 f26 : 3; u32 f29 : 1; u32 low : 2; } Fn5FF500Bits;
 typedef struct { u32 pad : 24; s32 f24 : 2; u32 low : 6; } Fn5FF500Bits24;
 extern void *lbl_1_data_13CC38[];
 extern void PictureHolder_Init(void *, s32);
 extern void PictureHolder_Destroy(void *, s32);
 extern void ComposedPictureHolder_Init(void *, s32);
-extern void ComposedPictureHolder_Destroy(void *, s32);
 extern void NumberTextHolder_Init(void *, s32);
 extern void NumberTextHolder_Destroy(void *, s32);
 extern void *NumberRollHolder_Destroy(void *, s32);
@@ -193,7 +194,6 @@ extern "C" void *LifeDayPlan_Destroy(Unk499360 *p, s32 arg1) {
 #pragma cplusplus on
 /* Prepares the box with the plan of the day. */
 extern "C" void LifeDayPlan_Build(void *arg0) {
-    extern void *SeasonTeamCell_New(void *, s32, s32);
     u8 *p = (u8 *)arg0;
     fn_1_49E8A0_child *n;
     fn_1_49E8A0_child *old;
@@ -230,7 +230,6 @@ s32 lbl_1_data_13CAA0[2] = { 0x4000192C, 0x40001660 };
 s32 lbl_1_data_13CAA8[14] = { 0x40001968, 0x40001968, 0x40001A40, 0x40001A88, 0x40001AD0, 0x40001BA8, 0x40001B60, 0x40001B18, 0x40001BF0, 0x40001C38, 0x40001C80, 0x400019B0, 0x400019F8, 0x40001CC8 };
 s32 lbl_1_data_13CAE0[3] = { 0x40001D64, 0x40001DF4, 0x40001DAC };
 s32 lbl_1_data_13CAEC[27] = { 0x40000D28, 0x40000D70, 0x40000DB8, 0x40000E00, 0x40000E48, 0x40000E90, 0x40000ED8, 0x40000F20, 0x40000F68, 0x40000FB0, 0x40000FF8, 0x40001040, 0x40001088, 0x400010D0, 0x40001118, 0x40001160, 0x400011A8, 0x400011F0, 0x40001238, 0x40001280, 0x400012C8, 0x40001310, 0x40001358, 0x400013A0, 0x400013E8, 0x40001478, 0x400014C0 };
-extern "C" void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 /* Shows what the day holds: match, rest or travel in each half, the rival, the weather and the city. */
 extern "C" void LifeDayPlan_SetPlan(u8 *self, P4995C8 *p)
 {
@@ -488,7 +487,6 @@ public:
 };
 /* Writes an amount of money, at once or rolling up or down to it. */
 extern "C" void LifeMoneyBox_SetValue(u8 *self, s32 value, s32 res, u8 *r, s32 *ids, s32 anim) {
-    s32 NumberText_SetWithCommas();
     s32 MatchDisplayCounter_StartCount();
     s16 *a;
     s16 *b;
@@ -592,7 +590,6 @@ extern "C" void NumberRollHolder_Set(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_13CBF8[16] = {

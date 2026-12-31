@@ -4,6 +4,10 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/team_wordmark.h"
 
 extern void *lbl_1_data_63850[];
 extern void *TextBase_Create(void *);
@@ -191,10 +195,7 @@ struct Fn23C1CCObj {
 };
 #pragma cplusplus reset
 
-extern void *fn_1_23ED6C(void *, s32, u8);
 
-extern void *FileData_LoadTexture(s32, s32);
-extern void *FileData_LoadPalette(s32, s32);
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -524,10 +525,8 @@ extern "C" void *TeamWordmark_CreateIn(void *arg0, s32 arg1, u8 arg2) {
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Text_Draw(void);
 extern "C" void fn_1_1B7688(void);
-extern "C" void fn_1_4D364(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

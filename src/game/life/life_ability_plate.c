@@ -8,6 +8,14 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/life/life_career.h"
+#include "game/life/life_player.h"
+#include "game/life/life_position_panel.h"
+#include "game/menu/ability_plate.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/player_generator.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/season_change_gauge.h"
 #pragma cplusplus on
 class VObj4D7978 {
 public:
@@ -57,13 +65,10 @@ extern "C" {
 struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; } };
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
-void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -82,8 +87,6 @@ void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-
 
 extern s32 Pane_SetPos(void*);
 
@@ -146,7 +149,6 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-extern u16 Life_GetPlayerId(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -156,7 +158,6 @@ extern u16 Life_GetPlayerId(void);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-extern s32 Life_GetPlayerTeam(void);
 
 #pragma dont_inline reset
 
@@ -199,18 +200,10 @@ extern s32 Life_GetPlayerTeam(void);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Season_GetToday(void);
-#pragma cplusplus reset
-#pragma cplusplus on
 struct V4C7F20 { virtual s32 vf08(); virtual s32 vf0C(); virtual s32 vf10(u16 id); };
-extern "C" s32 Life_IsPlayerInMinors(void);
-extern "C" s32 Life_GetPlayerTeam(void);
-extern "C" u16 Life_GetLastPitchDay(void);
-extern "C" void *Season_GetCalendar(void);
 extern "C" s32 Season_IsInPeriod(void *, s32, s32);
 extern "C" s32 Schedule_HasTeamGame(s32, s32);
 extern "C" s32 Season_GetNextDay(void *, s32);
-extern "C" u16 Life_GetPlayerId(void);
 extern "C" V4C7F20 *fn_1_CD824(void);
 #pragma push
 #pragma dont_inline off
@@ -239,11 +232,6 @@ static inline s32 L4C7F20_CountDays(void) {
 }
 
 #pragma pop
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" u16 Life_GetPlayerId(void);
-
 #pragma cplusplus reset
 
 #pragma function_align 4
@@ -334,7 +322,6 @@ extern "C" void *LifeAbilityPlate_New(void *arg0) {
     return p;
 }
 
-extern "C" void AbilityPlate_Create(void *);
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
 extern "C" void *lbl_1_data_13EFCC[];
 extern "C" void *LifeAbilityPlate_Create(void *arg0) {
@@ -388,7 +375,6 @@ extern "C" void *LifeAbilityPlate_Destroy(void *arg0, s32 arg1) {
 extern void SeasonGauge_SetValue(void*);
 extern s32 SeasonLayout_GetMarkerWidthByPair();
 extern s32 SeasonLayout_GetMarkerHeightByPair();
-extern void *SeasonChangeGauge_New();
 extern void SeasonGauge_SetWidthByPictures();
 extern void AbilityPlate_Show();
 
@@ -610,14 +596,12 @@ void LifeAbilityPlate_StartGauge(void* arg0) {
 }
 
 void LifeAbilityPlate_PauseGauge(void* arg0) {
-    extern void SeasonChangeGauge_Pause(void*);
     if (*((u8*)arg0 + 0xCB2) != 0) {
         SeasonChangeGauge_Pause(*(void**)((u8*)arg0 + 0xCAC));
     }
 }
 
 void LifeAbilityPlate_ResumeGauge(void *arg0) {
-    void SeasonChangeGauge_Resume(void *);
     if (*((u8 *)arg0 + 0xCB2) == 0) {
         return;
     }
@@ -659,7 +643,6 @@ void *fn_1_4CED80(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void fn_1_62FABC(void);
 extern "C" void fn_1_62FAE4(void);
 extern "C" void Pane_Update(void);

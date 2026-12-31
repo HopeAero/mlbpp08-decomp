@@ -3,9 +3,12 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/life/life_notice_list.h"
+#include "game/life/life_talk_screen.h"
+#include "game/life/life_talk_stage.h"
+#include "game/season/season_setup_and_calendar.h"
 
 extern void *LifeRosterWork_New(void);
-extern void *LifeDraftNews_New(void *);
 extern void DayAdvanceLong_Setup(void *);
 extern void DayAdvanceLong_Update(void *);
 extern void DayAdvanceLong_Release(void *);
@@ -16,18 +19,14 @@ extern void *lbl_1_data_13DD5C[3];
 extern void *lbl_1_data_13DD68[3];
 extern s32 Schedule_CountGamesByTime(s32, s32);
 extern void DayAdvance_StartRecordsOnly(void *);
-extern void *DayWork_GetManager(void);
 typedef struct L4BDAC8_Tri { int x, y, z; } L4BDAC8_Tri;
 extern void LifeSeason_SetSkipping(void *);
 extern void DayAdvance_StepFinish(void *);
 extern void DayAdvance_Start(void);
-extern void LifeStatus_Keep(void);
-extern void SeasonMessage_GetQueue(void);
 extern void MessageQueue_Clear(void);
 extern void fn_1_4A3A50(int);
 extern void DayAdvance_MoveDate(void);
 extern void LifeSeason_SetDayPart(int);
-extern void *LifeDayAdvance_New(void *);
 extern void *lbl_1_data_13DD74[7];
 extern void *lbl_1_data_13DD38[3];
 extern void *lbl_1_data_13DD44[3];
@@ -125,8 +124,6 @@ void LifeDayAdvance_EndDay(void) {
 extern void LifeSeason_SetSkipping(void *);
 extern void DayAdvance_StepFinish(void *);
 extern void DayAdvance_Start(void);
-extern void LifeStatus_Keep(void);
-extern void SeasonMessage_GetQueue(void);
 extern void MessageQueue_Clear(void);
 extern void fn_1_4A3A50(int);
 extern void DayAdvance_MoveDate(void);

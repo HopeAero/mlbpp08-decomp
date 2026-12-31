@@ -10,10 +10,18 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/menu/keyboard_screen.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);
-void Text_Copy(void *, void *);
-s32 ListCursor_GetIndex(void *);
 #pragma cplusplus on
 class VObj22E37C {
 public:
@@ -52,13 +60,11 @@ void NameKeyboard_BuildPanel(void *);
 void NameKeyboard_BuildNameList(void *);
 void NameKeyboard_BuildSideButtons(void *);
 void *Screen_GetLayer(void *, s32);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 s32 fn_1_22FA40(void *);
 s32 NameKeyboard_GetTextField(void *);
 void TextField_TypeChar(s32, s32);
 s32 fn_1_E44F8(s32);
-void ListCursor_SetIndex(void *, s32);
 void NameKeyboard_DrawCursor(void *);
 void NameKeyboard_ShowSidePreview(void *);
 void fn_1_22FB2C(void *);
@@ -68,15 +74,8 @@ void NameKeyboard_ShowText(void *);
 void *TextField_GetChars(s32);
 
 extern s32 Node_IsVisible(void *);
-extern void KeyboardScreen_PlaceCursorIcons(void *, s32);
-extern void KeyboardScreen_PlaceButtonPictures(void *, s32);
 extern const s32 lbl_1_rodata_1AD5C[3];
 extern s32 lbl_1_data_60164[3];
-extern void KeyboardScreen_CreatePanels(void *, void *, s32);
-extern void KeyboardScreen_CreateKeyboard(void *, void *, s32);
-extern void KeyboardScreen_CreateCursorIcons(void *, void *, s32);
-extern void KeyboardScreen_CreateButtonPictures(void *, void *, s32);
-extern void *KeyboardScreen_CreateTextField(void *, void *, s32, s32);
 extern s32 lbl_1_data_60268[];
 extern void Button_SetPicture(void *, s32, s32);
 #pragma cplusplus on
@@ -166,7 +165,6 @@ extern "C" void ListCursor_MoveDown(void *);
 extern "C" void NameKeyboard_SelectText(void *, s32);
 extern "C" void NameKeyboard_EnableSideButton(u8 *, s32, s32);
 extern "C" void NameKeyboard_KeepText(u8 *);
-extern "C" void *fn_1_CA6F4(void *);
 extern "C" s32 Keyboard_IsShowingVariants(void *);
 extern "C" s32 NameKeyboard_UpdateNameList(void *);
 extern "C" void NameList_HideCursor(fn_1_22FC58_Holder *);
@@ -215,8 +213,6 @@ public:
 extern const u16 *lbl_1_data_600D0[37];
 extern void Screen_SetState(void *, s32);
 
-void* Scene_GetManager(void);
-extern void KeyboardScreen_Build(void *);
 extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern void Screen_AddHelpPicture(void *, s32, s32);
@@ -224,7 +220,6 @@ extern void NameKeyboard_BuildParts(void *);
 extern void NameKeyboard_Start(void *);
 extern void Math_ClearVec4(void *);
 #pragma cplusplus on
-extern "C" void *Picture_AddFromImageAt(void *, void *, f32, f32);
 
 extern "C" void *Picture_AddFromFile(void *, s32, u32, s32);
 
@@ -296,15 +291,9 @@ void *NameKeyboard_New(void *arg0) {
 }
 
 extern void *lbl_1_data_60170[];
-extern void KeyboardScreen_Create(void *);
-extern void ListCursor_Create(void *);
-extern void PictureList_Create(void *);
 u8 *NameList_Create(u8 *);
 void NameKeyboard_SetListName(u8 *, void *);
 void *NameList_Destroy(u8 *, int);
-extern void PictureList_Destroy(void *, int);
-extern void ListCursor_Destroy(void *, int);
-extern void KeyboardScreen_Destroy(void *, int);
 
 /* Prepares the screen where a player's names are written: three texts and a list of ready made short names. */
 void *NameKeyboard_Create(void *arg0) {
@@ -409,7 +398,6 @@ extern "C" void NameKeyboard_Release(u8 *arg0) {
 
 /* the screen files of the names */
 const s32 lbl_1_rodata_1ACB8[4] = { 0x1F, 0x203, 0x36B, 0 };
-void Scene_SetFiles(void *, void *, s32);
 /* Asks for the files of the screen of the names. */
 void NameKeyboard_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)lbl_1_rodata_1ACB8, 1);
@@ -862,7 +850,6 @@ void NameKeyboard_TypeLetter(void *arg0, s32 arg1) {
     NameKeyboard_ShowText(arg0);
 }
 
-extern void *fn_1_CA6F4(void *);
 extern s32 Keyboard_IsShowingVariants(void *);
 extern void Keyboard_SetLetterSet(void *, s32);
 extern void NameKeyboard_SetFocus(void *, s32);
@@ -957,7 +944,6 @@ void NameKeyboard_AddTitle(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void Layout_LoadPoint(void *, s32, s32);
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern "C" void Screen_AddPicture(void *, s32, s32, s32);
@@ -999,7 +985,6 @@ extern "C" void NameKeyboard_BuildPanel(void *self) {
 #pragma cplusplus reset
 
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void ListCursor_InitLine(void *, s32, s32, s32);
 #pragma cplusplus on
 /* Makes the four options at the top: the three names and OK. */
 extern "C" void NameKeyboard_BuildTabs(u8 *arg0) {
@@ -1067,7 +1052,6 @@ extern "C" void NameKeyboard_BuildTexts(void *arg0) {
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void *fn_1_10D1C(void *);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern "C" void ScrollBar_SetPos(void *, f32, f32);
 #pragma fp_contract off
 /* Makes the list of ready made short names with its scroll bar. */
 extern "C" void NameKeyboard_BuildNameList(void *self) {
@@ -1144,7 +1128,6 @@ extern "C" void NameKeyboard_BuildNameList(void *self) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 /* Writes the present page of ready made short names. */
 extern "C" void NameKeyboard_FillNameList(void *arg0) {
     s32 base, i, idx;
@@ -1869,7 +1852,6 @@ const u16 lbl_1_rodata_1B6F4[] = {
 };
 
 extern void KeyboardScreen_ReceiveKey(void);
-extern void KeyboardScreen_UpdateKeyboard(void);
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);
 extern void MenuScreen_CompilePictures(void);
@@ -1886,7 +1868,6 @@ extern void Screen_Resume(void);
 extern void Screen_RunState(void);
 extern void Screen_SetNextScene(void *arg0, s32 arg1, s32 arg2);
 extern void Screen_ShowMainLayers(u8 *arg0);
-extern void Screen_StartBuild(void);
 extern void Screen_StartSlideIn(u8 *arg0);
 extern void Screen_StartSlideOut(void *self);
 extern void Screen_Suspend(void);
@@ -1908,11 +1889,6 @@ extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
 extern void fn_1_230DD0(void *arg0);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void * lbl_1_data_60170[62] = {
     0, 0, (void *)NameKeyboard_Destroy, (void *)UpdateTask_TryCast, (void *)KeyboardScreen_ReceiveKey,
     (void *)Screen_RunState, (void *)NameKeyboard_Release, (void *)NameKeyboard_Init, (void *)Screen_AreFilesReady,

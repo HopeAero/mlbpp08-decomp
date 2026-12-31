@@ -4,6 +4,15 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "engine/gfx/random.h"
+#include "engine/math/mtx.h"
+#include "engine/math/vec.h"
+#include "engine/model/shadow.h"
+#include "engine/scene/node3d.h"
+#include "engine/sound/sound_director.h"
+#include "game/mii/mii_team.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
 
 typedef struct { char pad[0x194]; int arr[3]; int idx; } Fn15B400S;
 typedef struct { char pad[0x180]; short s; char pad2[0x12]; int arr[3]; int idx; } Fn15B81CS;
@@ -489,7 +498,6 @@ void MiiTeams_Release(u8 *arg0) {
     }
 }
 extern s32 Mii_IsConsoleFavorite(void *, u16);
-extern s32 Random_GetBelow(s32);
 static inline void shuffle159F58(u16 *list, u16 count) {
     s32 i;
     for (i = 1; i < 500; i++) {
@@ -1849,12 +1857,9 @@ void *Model_CreateBody(void *);
 void *PieceModel_Create(void *);
 void *MiiFaceModel_Create(void *);
 void *ModelNode_Init(void *);
-void *Shadow_Init(void *);
-void Mtx_SetIdentity(void *);
 /* A 3x4 transform: a turn and a place. */
 typedef struct Placing { f32 m[3][4]; } Placing;
 typedef struct Point4 { f32 x, y, z, w; } Point4;
-s32 Node3D_IsChanged(void *);
 void *Node3D_GetScale(void *);
 void Mtx_MakeTRS(Placing *, void *, void *, void *);
 void Node3D_SetLocalMatrix(void *, const Placing *);
@@ -1863,7 +1868,6 @@ Placing *Node3D_GetLocalMatrix(void *);
 u8 *Anim_GetBoneMatrix(void *, s32);
 void Mtx_ConcatSelf2(Placing *, void *);
 Placing Mtx_Concat3(const Placing *, const Placing *);
-void Vec4_Set(Point4 *, f32, f32, f32, f32);
 #pragma cplusplus on
 extern "C" void Mtx_Set(Placing *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 /* A transform that is worked out when the game loads: from its numbers, or from two others. */
@@ -2548,7 +2552,6 @@ void Screen_DetachNode(void *);
 void Screen_AttachNode(void *, void *);
 s32 FileData_LoadModel(s32, s32);
 void Shadow_SetModel(void *, void *);
-void Shadow_SetProjected(void *, s32);
 void *ModelSet_GetShadowLayer(void *);
 extern f32 lbl_1_data_25F70[];
 }
@@ -2879,7 +2882,6 @@ public:
     u8 f24_rest : 5;
 };
 extern "C" void Model_PlacePieces(void *);
-extern "C" void DrawList_AddNode(void *);
 /* Works out the bones of a character and hangs its loose pieces from them. */
 extern "C" void Model_UpdateBones(Obj165880 *arg0) {
     if (arg0->v38() != 0) {
@@ -2899,9 +2901,7 @@ typedef struct GroundPoint {
     f32 x __attribute__((aligned(16)));
     f32 y, z, w;
 } GroundPoint;
-void Shadow_SetFlatten(void *, s32);
 void Shadow_SetLightDir(void *, void *);
-void Shadow_SetGroundHeight(void *, f32);
 static inline Placing joined(const Placing *a, void *b) {
     Placing both;
     both = Mtx_Concat3(a, (Placing *)b);
@@ -3101,11 +3101,6 @@ extern "C" s32 Model_RefreshShine(void *self) {
 void Model_SetMiiFaceOn(u8 *arg0, u8 arg1) {
     arg0[0x3D0] = arg1;
 }
-extern void Screen_AttachNodeAt(void);
-extern void fn_1_114574(void);
-extern void fn_1_114578(void);
-extern void fn_1_11457C(void);
-extern void fn_1_DD6A4(void);
 extern void Node_Update(void);
 void *lbl_1_data_25F54[7] = {
     0, 0, (void *)MiiTeams_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)MiiTeams_RunStep,

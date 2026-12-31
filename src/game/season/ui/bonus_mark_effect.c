@@ -5,6 +5,8 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/season/ui/bonus_mark_effect.h"
+#include "game/season/ui/match_bonus_list.h"
 const f32 cStep6A2024[2] = { 0.04f, -0.04f };
 const f32 cFall6A2024[2] = { -1.5f, -1.5f };
 const f32 cMax6A2024[2] = { 1.0f, 1.0f };
@@ -83,8 +85,6 @@ public:
 };
 typedef void (Obj6A041C::*Obj6A041CFn)();
 #pragma cplusplus reset
-void BonusMarkEffect_AddMark(void *, void *, s32);
-extern void BonusMarkEffect_Start(void *);
 #pragma cplusplus on
 class Obj6A0A98 {
 public:
@@ -121,7 +121,6 @@ public:
     virtual void v25();
     virtual void v26(s32, s32, s32);
 };
-extern "C" void *MatchBonusList_Create(void *);
 typedef void (Obj6A0A98::*Obj6A0A98Fn)();
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -134,7 +133,6 @@ typedef void (Obj6A1254::*Obj6A1254Fn)();
 typedef struct Pt6A13D8 { s32 a, b; } Pt6A13D8;
 typedef struct Rect6A13D8 { Pt6A13D8 p, q; } __attribute__((aligned(16))) Rect6A13D8;
 #pragma cplusplus reset
-extern void *MatchBonusList_Create(void *);
 
 #pragma cplusplus on
 class Obj6A597C {

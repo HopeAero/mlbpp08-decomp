@@ -1,6 +1,7 @@
 /* Functions from 0x0002CF18 to 0x0002E070 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/roster/player_card.h"
 
 typedef struct Record2CFE8 {
     u16 shortName; /* first letter only: 0xFFFF = empty place */
@@ -19,7 +20,6 @@ typedef struct Bank2CFE8 {
 } Bank2CFE8;
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Player_Destroy(void *);
 extern u8 *gGameState;
 s32 Arrange_PackTeam(void *, u8 *);
 

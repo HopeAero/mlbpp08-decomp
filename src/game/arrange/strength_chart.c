@@ -7,6 +7,15 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/strength_chart.h"
+#include "game/arrange/team_strength.h"
+#include "game/arrange/team_strength_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 
 #pragma cplusplus on
 static inline u8 *ChunkList_70_Get(u8 *list, u32 i) {
@@ -44,15 +53,8 @@ static inline Rank3D0B0 *ChunkList_70_Find(u8 *list, s32 id) {
 }
 #pragma cplusplus reset
 
-extern void fn_1_14344(void *);
-extern void *StrengthTable_Destroy(void *, s32);
-void MenuScreen_Destroy(void *, s32);
-f32 Math_GetAbsoluteFloat(f32);
 extern u8 lbl_1_data_39A8[12];
 extern u8 lbl_1_data_39C0[16];
-void *TeamStrength_Create(void *);
-int TeamStrength_Destroy(int, int);
-void *StrengthChart_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
@@ -67,8 +69,6 @@ public:
 
 extern u8 lbl_1_data_39A8[12];
 extern u8 lbl_1_data_39C0[16];
-void *TeamStrength_Create(void *arg0);
-void *StrengthChart_Create(void *);
 
 #pragma dont_inline on
 
@@ -283,10 +283,7 @@ struct Panel3D8C8 {
 };
 extern "C" {
 Node3D8C8 *Screen_CreatePanel(void *, s32);
-void *NumberText_Create(void *, s32, s32);
-void NumberText_SetColor(void *, s32);
 void NumberText_SetAlign(void *, s32);
-void NumberText_SetSpacing(void *, s32);
 void Math_ClearRect(void *);
 void Math_CopyVec4(void *, const Rect3D8C8 &);
 void NumberText_SetValue(void *, s32, s32, s32);
@@ -469,18 +466,13 @@ f32 Math_GetRectWidth(f32 *arg0) {
     return Math_GetAbsoluteFloat(arg0[2] - arg0[0]);
 }
 
-extern f64 Math_AbsDouble(f64);
 extern const f32 lbl_1_rodata_2B2C;
 extern const f32 lbl_1_rodata_2B3C[];
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetFloat(void *, f32, s32, s32, s32);
-f32 fn_1_CC854(f32);
 void Task_Start(void *, s32, s32);
 void *TeamStrengthMenu_Create(void *);
 extern void *lbl_1_data_3A30[];
-void *StrengthTable_Create(void *);
-void MenuScreen_Create(void *);
-void fn_1_E4D1C(void *);
 /* Gives a number without its sign. */
 f32 Math_GetAbsoluteFloat(f32 arg0) {
     return Math_AbsDouble(arg0);
@@ -599,8 +591,6 @@ extern "C" void *TeamStrengthMenu_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void fn_1_16070(void *, s32);
-extern void MenuScreen_Init(void *);
 #pragma cplusplus on
 class VCls3E604 {
 public:
@@ -630,57 +620,16 @@ void TeamStrengthMenu_Release(void *arg0) {
     fn_1_E4D1C(arg0);
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
-extern void Screen_AttachNodeAt(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void TeamStrengthMenu_Build(void);
-extern void TeamStrengthMenu_BuildParts(void);
-extern void TeamStrengthMenu_LoadFiles(void);
-extern void TeamStrengthMenu_Refresh(void);
-extern void TeamStrengthMenu_SelectOption(void);
-extern void TeamStrengthMenu_ShowTeam(void);
-extern void TeamStrengthMenu_Update(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

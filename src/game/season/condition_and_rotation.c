@@ -4,6 +4,18 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/league/league_options_menu.h"
+#include "game/roster/packed_player.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_ranking.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/search_session_and_feats.h"
+#include "game/season/team_score_list.h"
+#include "game/ui/scroll_window.h"
 /* Which of the numbers of a player go in the columns. */
 typedef struct Q57C96C_Node { u32 pad0; struct Q57C96C_Node *next; u32 pad8; void *items[1]; } Q57C96C_Node;
 typedef struct Q57C96C_It { u32 idx; u8 *cont; } Q57C96C_It;
@@ -22,10 +34,8 @@ static inline int Q57C96C_EqVal(const Q57C96C_It *a, u8 *cont, u32 idx) {
     return a->cont == cont && a->idx == idx;
 }
 extern s32 FileData_LoadPalette(s32, s32);
-extern void *Window_GetPictureList(void *);
 extern void Picture_LoadPalettes(void *, s32, void *);
 void **ModeMatch_InitBase(void **arg0);
-extern void NumberMap_Create(void *);
 extern u8 *gMatch;
 extern u8 *gGameState;
 extern s32 lbl_1_bss_12060;
@@ -56,9 +66,6 @@ public:
     virtual void vf7();
     virtual void vf8(void *, void *);
 };
-extern "C" void MatchTeam_LoadFatigue(u8 *arg0);
-extern "C" void MatchPlayerRecordCache_ClearForMatch(void);
-extern "C" void Match_LoadRunStreaks(void);
 class Obj57C878 {
 public:
     virtual void vf0();
@@ -78,22 +85,12 @@ public:
     virtual void vf14();
     virtual void vf15();
 };
-extern "C" void Window_Create(void *);
 extern "C" void *lbl_1_data_14B660[];
 #pragma cplusplus reset
-extern void Screen_AttachNodeAt(void);
-extern void ModeMatch_StoreTeams(void);
-extern void fn_1_39D5D4(void);
-extern void ModeMatch_CountsForStats(void);
-extern void fn_1_39D5E4(void);
 extern void *LineupFiller_Destroy(void *arg0, s32 arg1);
 extern s32 PaletteWindow_Destroy(s32 arg0, int arg1);
 extern void PaletteWindow_OnAttach(void *arg0);
 extern int ModeMatch_DestroyBase(int arg0, int arg1);
-extern void *ModeMatch_Destroy(void *arg0, s32 arg1);
-extern s32 ModeMatch_IsOwnClub(void);
-extern void* ModeMatch_RefreshTeamCards(void* arg0, void* arg1);
-extern s32 ModeMatch_ShowsMilestones(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
@@ -108,24 +105,19 @@ void *lbl_1_data_14B6A0[15] = {
     (void *)ModeMatch_CountsForStats, (void *)fn_1_39D5D4, 0, 0, (void *)ModeMatch_StoreTeams, (void *)ModeMatch_RefreshTeamCards
 };
 void *lbl_1_data_14B6DC[3] = { 0, 0, (void *)ModeMatch_DestroyBase };
-extern s32 Player_GetCondition(u16);
 extern void *lbl_1_data_14BB30[];
 
 extern s32 MatchTeam_GetSeasonTeam(void *);
 
-extern void Window_Destroy(void *, int);
-void* LineupFiller_Get(void);
 void *gLineupFiller[2];
 extern void *lbl_1_data_14B650[];
 void *LineupFiller_Create(void *);
-void *PlayerRanking_Create(void *);
 void *LineupFiller_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_14B650);
     PlayerRanking_Create((char *)arg0 + 4);
     return arg0;
 }
 
-void PlayerRanking_Destroy(void *, s32);
 void *LineupFiller_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         PlayerRanking_Destroy((char *)arg0 + 4, -1);
@@ -175,7 +167,6 @@ extern "C" void PlayerSearch_FillFromTeam(void *, void *, s32, u8, u8, u8);
 extern "C" void PlayerSearch_SetPositionFilter(void *, s32);
 extern "C" void LineupFiller_ExcludeSavedLineup(u8 *arg0, s32 arg1, s32 arg2);
 extern "C" u16 LineupFiller_PickSubstitute(u8 *arg0, void *arg1, u32 arg2);
-extern "C" s32 Player_GetCondition(u16);
 extern "C" void LineupFiller_ReplaceInjured(u8 *arg0, void *arg1, void *arg2) {
     struct Entry {
         u16 id;
@@ -315,10 +306,6 @@ void PaletteWindow_SetPalette(u8 *self, s32 arg1, s32 arg2) {
     }
 }
 
-extern void NumberMap_Clear(void *);
-extern void NumberMap_Find(void *, void *, void *);
-extern void NumberMap_End(void *, void *);
-extern s32 NumberMap_AreDifferent(void *, void *);
 extern void *FileData_GetAddress(s32, void *);
 /* Gives one of the written texts of Season and MLB Life by its group and number. */
 void Text_GetSeasonText(s32 arg0, s32 arg1) {
@@ -356,8 +343,6 @@ int ModeMatch_DestroyBase(int arg0, int arg1) {
 }
 #pragma dont_inline reset
 
-extern void NumberMap_Destroy(void *, s32);
-extern void NumberMap_Create(void *);
 extern void *lbl_1_data_14B6A0[];
 void *ModeMatch_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -393,9 +378,7 @@ void fn_1_57CC58(void *arg0, u8 arg1) {
 
 u8 fn_1_57CC60(void *arg0) { return *(u8 *)((char *)arg0 + 0x16); }
 
-extern void *ModeMatch_Get(void);
 void ModeMatch_GetTeamsBySide(void *arg0, s32 *arg1, s32 *arg2);
-void ModeMatch_StoreResult(void *, void *, void *, s32);
 #pragma opt_common_subs off
 void ModeMatch_StoreMatchResult(u8 *arg0) {
     s32 a = 0x2C;
@@ -451,7 +434,6 @@ int NumberMapIter_GetNode(int* arg0) { return *arg0; }
 
 #pragma inline_depth(0)
 void ModeMatch_AddPlayerFlags(u8 *arg0, u16 arg1, u16 arg2) {
-    extern void NumberMap_Insert(s32 *, u8 *, u16 *, u16 *);
     s32 it;
     s32 end;
     NumberMap_Find(&it, arg0 + 4, &arg1);
@@ -492,15 +474,10 @@ extern "C" {
 void *InjuryRules_Get(void);
 void *TirednessRules_Get(void);
 Season57CF80 *ConditionRules_Get(void);
-void TirednessRules_AddMatchFatigue(void *);
 void TirednessRules_TakeMatchEnergy(void *, void *);
-void SeasonFeats_StoreMatch(void);
 s32 ModeMatch_HasWinner(void *);
-void MatchTeam_StoreFatigue(u8 *arg0);
 void fn_1_57D1C0(u8 *arg0);
 void fn_1_57D1CC(u8 *arg0);
-void Rotation_AdvanceTurn(void *arg0);
-void Injury_RollAfterMatch(u8 *self, u8 *arg1);
 }
 extern "C" void ModeMatch_StoreResult(void *self, void *home, void *visitor, s32 mode) {
     if (((Game57CF80 *)self)->counts() != 0) {
@@ -641,16 +618,11 @@ extern u16 Player_GetSeasonRunsBattedIn();
 extern s32 Player_GetSeasonHomeRuns();
 extern u16 Player_GetSeasonAverage();
 extern u16 Player_GetSeasonEra();
-extern void PackedPlayer_SetRunsBattedIn();
 extern void PackedPlayer_SetHomeRuns(void *, u16);
-extern void PackedPlayer_SetBattingAverage();
-extern void PackedPlayer_SetEarnedRunAverage();
 extern u8 PackedPlayer_GetMainPosition();
-extern s32 fn_1_57D4D8(u16);
 extern s32 Roster_CountPlayers();
 extern void Roster_GetSlot(s32, s32);
 extern u16 Roster_GetSlotPlayerId();
-extern void* Season_WriteRegularSeasonCards(void*);
 void* ModeMatch_RefreshTeamCards(void* arg0, void* arg1) {
     return Season_WriteRegularSeasonCards(arg1);
 }
@@ -752,7 +724,6 @@ s32 ModeMatch_ShowsMilestones(void) { return 0; }
 #pragma use_lmw_stmw reset
 
 /* Tells a player's condition today: how well he feels, or that he is resting or injured. */
-s32 Player_GetCondition(u16 arg0);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -788,9 +759,7 @@ s32 Player_GetCondition(u16 arg0);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-void MatchTeam_StoreFatigue(u8 *arg0);
 
-void MatchTeam_LoadFatigue(u8 *arg0);
 
 #pragma cplusplus on
 // x
@@ -809,7 +778,6 @@ struct Vec57FD00 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
-void Rotation_AdvanceTurn(void *arg0);
 
 #pragma scheduling off
 

@@ -2,6 +2,8 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "unk8003E330.h"
+#include "engine/file/depth_clear.h"
+#include "engine/gfx/movie.h"
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
 typedef struct { f32 m[3][4]; } GfxMtx34;
@@ -138,10 +140,6 @@ extern void Memory_Delete(void*);
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus on
-extern "C" void Node_EndDraw(void);
-extern "C" void Node_ClearChanged(void);
-extern "C" void Node_UpdateMatrix(void);
-extern "C" void Node_Insert(void);
 extern "C" void Node_Update(void);
 extern "C" void Node_Draw(void);
 extern "C" s32 MovieView_Destroy(s32 arg0, int arg1);
@@ -276,7 +274,6 @@ extern "C" { s32 Engine_GetGraphics(void); }
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset
 
-s32 Movie_IsAnyPlaying(void);
 
 #define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
 /* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */

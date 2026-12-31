@@ -2,6 +2,9 @@
 #include "common.h"
 #include "pair.h"
 #include "game/match/match_setup.h"
+#include "game/life/life_talk_morning.h"
+#include "game/season/condition.h"
+#include "game/season/player_generator.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -32,7 +35,6 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern void Life_StepCondition(void);
 extern void *Player_FindConditionEntry(u16);
-extern void Condition_SetForm(void *, s32);
 extern void Life_SetWasInjured(u32);
 extern u8 Life_GetConditionSteps(void);
 typedef s32 Ret4A1C5C;
@@ -57,7 +59,6 @@ extern s32 Life_GetCareerDonations(void);
 extern void Life_AddCareerClub();
 extern void Life_SetNickname(s32);
 extern void Life_SetMinorsMatches(s32);
-s32 Season_GetYearIndex(void);
 void Life_KeepYearRecord(s32, void *);
 u8 *Life_GetRetirementData(void);
 u8 Life_GetPlayerAge(void);
@@ -334,7 +335,6 @@ typedef struct S4A15E8 {
 extern void Life_AddConditionDays(s8 arg0);
 /* Moves the form of the MLB Life player up or down: by how he played, by chance limits and by his fatigue. */
 void Life_StepCondition(void) {
-    void LifeDayFlags_SetFormHeld(void *, s32);
     u8 fn_1_4A1F34(void);
     void fn_1_4A1EE4(s8 arg0);
     u8 Life_GetNextConditionDays(void);
@@ -529,7 +529,6 @@ extern void Life_SetNextConditionDays(u8);
 /* Puts the form of the new MLB Life player in the middle. */
 void Life_ResetCondition(void) {
     extern void *Player_FindConditionEntry(u16);
-    extern void Condition_SetForm(void *, s32);
     extern s32 Life_GetConditionRow(s32, s32);
     Life_SetConditionSteps(2);
     Life_SetCondition(2);
@@ -2170,7 +2169,6 @@ extern void *memset(void *, int, u32);
 extern s32 LifeDay_GetFlags();
 extern void Life_SetMedicineCount(s32);
 extern void Life_StartDayCondition(void);
-extern void LifeDayFlags_SetFormHeld(void *, s32);
 
 #pragma dont_inline on
 #pragma dont_inline reset

@@ -1,12 +1,11 @@
 /* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/menu/match_options_menu.h"
 extern void *OptionList_Find(void *, void *);
 
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
-extern u8 *NumberText_GetColorTable(void);
-void *NumberText_GetPresetStyle(u32 arg0);
 
 #pragma scheduling off
 
@@ -448,7 +447,6 @@ public:
 #define OBJ(x) ((CE8A6C *)(x))
 #define B(o) (*(u8 *)(q + (o)))
 #define SB(o) (*(s8 *)(q + (o)) != 0)
-extern "C" void MatchOptionsMenu_SetItemValue(void *, s32, void *);
 #pragma opt_lifetimes off
 #pragma cplusplus on
 #pragma dont_inline on
@@ -537,7 +535,6 @@ typedef struct { f32 v[4]; } VE9B1C __attribute__((aligned(16)));
 #pragma opt_common_subs reset
 
 #pragma cplusplus on
-extern "C" void MatchOptionsMenu_SetItemValue(void *arg0, s32 arg1, void *arg2);
 #pragma dont_inline on
 #pragma always_inline on
 #pragma dont_inline reset
@@ -577,7 +574,6 @@ extern "C" void MatchOptionsMenu_SetItemValue(void *arg0, s32 arg1, void *arg2);
 
 #pragma cplusplus on
 /* Sets the value of an option item by its identifier. */
-extern "C" void MatchOptionsMenu_SetItemValue(void *arg0, s32 arg1, void *arg2);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -587,7 +583,6 @@ extern "C" void MatchOptionsMenu_SetItemValue(void *arg0, s32 arg1, void *arg2);
 #pragma dont_inline on
 #pragma push
 #pragma  cplusplus on
-extern "C" void MatchOptionsMenu_SetItemValue(void *, s32, void *);
 #pragma pop
 
 #pragma pop

@@ -9,6 +9,20 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/logo_text_menu.h"
+#include "game/life/life_career.h"
+#include "game/life/life_family_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma merge_float_consts on
 
 #pragma cplusplus on
@@ -59,16 +73,11 @@ public:
 
 extern void *lbl_1_data_13522C[];
 void KeyboardScreen_Create(void *);
-void ListCursor_Create(void *);
-void *PictureList_Create(void *);
 u8 *LifeFamilyNameList_Create(u8 *arg0);
 void LifeFamilyNameMenu_SetListName(u8 *arg0, s32 arg1);
 void *LifeFamilyNameList_Destroy(u8 *arg0, int arg1);
-void PictureList_Destroy(void *, s32);
-void ListCursor_Destroy(void *, s32);
 void KeyboardScreen_Destroy(void *, s32);
 void *LifeFamilyNameMenu_Create(void *arg0);
-s32 Text_HasOnlyIconCodes(u16 *p);
 
 #pragma dont_inline on
 /* Tells whether a name is one of the ready made ones, written with a picture. */
@@ -149,12 +158,7 @@ void Text_CopyLimited(u16 *, u16 *, s32);
 void LifeFamilyNameMenu_BuildParts(u8 *);
 void LifeFamilyNameMenu_Start(void *);
 u16 LifeFamilyMenu_GetChosenPerson(void);
-void *Life_GetFamilyMember(u16);
-void *NamePool_New(void *);
-void *Picture_AddEmpty(void *);
 extern s32 lbl_1_data_135144[];
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 extern u16 lbl_1_bss_1D588;
 void Screen_SetState(void *, s32);
 void fn_1_425768(void *);
@@ -397,20 +401,14 @@ extern "C" s32 Input_IsDownPressed(...);
 extern "C" s32 ListCursor_MoveUp(...);
 extern "C" s32 Input_IsUpPressed(...);
 extern "C" s32 Input_IsRightPressed(...);
-extern "C" s32 Keyboard_GoToLastColumn(...);
 extern "C" s32 Input_IsLeftPressed(...);
 extern "C" void LifeFamilyNameMenu_ShowSidePreview(void * self_);
-extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" s32 TextField_UnmarkCells(...);
 extern "C" s32 TextField_MarkCells(...);
 extern "C" s32 TextField_SetLimit(...);
-extern "C" s32 Text_HasSpecialLetters(...);
-extern "C" s32 Text_HasSmallSymbols(...);
 extern "C" s32 TextField_Clear(...);
-extern "C" s32 Scene_GetCurrent(...);
 extern "C" s32 Input_IsCancelPressed(...);
 extern "C" s32 LifeFamilyNameMenu_HasListName(u8 *arg0);
-extern "C" s32 Keyboard_GoToFirstColumn(...);
 extern "C" s32 LifeFamilyNameMenu_IsSideButtonEnabled(u8 *arg0, s32 arg1);
 extern "C" s32 Input_IsAcceptPressed(...);
 class V42394C { public:
@@ -461,7 +459,6 @@ class V42394C { public:
     virtual void msg(s32);
     virtual void vbc();
 };
-extern "C" s32 ListCursor_GetIndex(void *);
 #define SND(x) Sound_PlayEffect(Engine_GetSound(), x)
 #define IN(k) (((k) >= 255 && (k) <= 257) || (k) == 0)
 #define PAD(fn) (((s32 (*)(s32))fn)(0) != 0)
@@ -640,10 +637,8 @@ unsigned int Node_IsVisible(void *);
 void KeyboardScreen_PlaceCursorIcons(void *, s32);
 void KeyboardScreen_PlaceButtonPictures(void *, s32);
 void *LifeFamilyNameMenu_GetTextField(void *);
-s32 TextField_GetCursor(void *);
 void TextField_TypeChar(void *, s32);
 s32 fn_1_E44F8(void *);
-void ListCursor_SetIndex(void *, s32);
 void LifeFamilyNameMenu_ShowSidePreview(void *);
 void LifeFamilyNameMenu_SetFocus(void *, s32);
 void LifeFamilyNameMenu_ShowText(void *);
@@ -705,7 +700,6 @@ void LifeFamilyNameMenu_BuildKeyboard(void *);
 void LifeFamilyNameMenu_BuildNameList(void *);
 void LifeFamilyNameMenu_BuildSideButtons(void *);
 void *Screen_GetLayer(void *, s32);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, float, float);
 
 u8 *LifeFamilyNameList_Create(u8 *arg0);
@@ -809,7 +803,6 @@ extern "C" void LifeFamilyNameMenu_UpdateAcceptButton(u8 *);
 #pragma cplusplus on
 
 extern "C" void LifeFamilyNameMenu_ShowSidePreview(void * self_);
-extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" s32 LifeFamilyNameMenu_HasListName(u8 *arg0);
 extern "C" s32 LifeFamilyNameMenu_IsSideButtonEnabled(u8 *arg0, s32 arg1);
 
@@ -819,7 +812,6 @@ extern "C" void LifeFamilyNameMenu_FillNameList(void *arg0);
 #pragma cplusplus reset
 
 void *LifeFamilyNameMenu_GetTextField(void *);
-void ListCursor_SetIndex(void *, s32);
 void LifeFamilyNameMenu_ShowSidePreview(void *);
 void LifeFamilyNameMenu_SetFocus(void *, s32);
 void LifeFamilyNameMenu_ShowText(void *);
@@ -861,7 +853,6 @@ extern "C" void LifeFamilyNameMenu_Start(void *arg0) {
     ((Obj4231 *)arg0)->vfEC();
 }
 
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 /* Adds the title of the keyboard of the name. */
 extern "C" void LifeFamilyNameMenu_AddTitle(void *arg0) {
     void *obj = Picture_AddEmpty(Screen_GetLayer(arg0, 0xC));
@@ -964,7 +955,6 @@ struct Self424350 {
     virtual s32 * vF8();
 };
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void PlayerPlate_SetBack(void *, s32);
@@ -1023,8 +1013,6 @@ struct V4245F0 { virtual void p0(); virtual void p1(); virtual void v10(void *);
 struct Ids4245F0 { s32 v[3]; };
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
-extern "C" void *Picture_AddFromImageAt(void *, void *, f32, f32);
-extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" const f32 lbl_1_rodata_2A1EC[1] = { 0.0f };
 __declspec(section ".rodata") static Ids4245F0 lbl_1_rodata_2A1F0 = { { 0x4002BBB8, 0x4002BC48, 0x4002BC90 } };
 /* Adds the three buttons at the side of the keyboard. */
@@ -1059,7 +1047,6 @@ void LifeFamilyNameMenu_BuildSideButtons(void * arg0_) {
 #pragma opt_lifetimes reset
 
 extern "C" void Math_CopyVec4_F118(void *, void *);
-extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" void KeyboardScreen_CreateKeyboard(void *, void *, s32);
 extern "C" void KeyboardScreen_CreateCursorIcons(void *, void *, s32);
@@ -1107,7 +1094,6 @@ extern "C" void PlayerPlate_SetBackVisible(void *, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void *fn_1_10D1C(void *);
-extern "C" void ScrollBar_SetPos(void *, f32, f32);
 #pragma fp_contract off
 /* Adds the list of ready made names with its scroll bar. */
 extern "C" void LifeFamilyNameMenu_BuildNameList(void *self) {
@@ -1182,7 +1168,6 @@ extern "C" void LifeFamilyNameMenu_BuildNameList(void *self) {
 }
 #pragma fp_contract reset
 
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 #pragma use_lmw_stmw on
 /* Writes the names of the present page of the list. */
 extern "C" void LifeFamilyNameMenu_FillNameList(void *arg0) {
@@ -1616,7 +1601,6 @@ extern "C" void LifeFamilyNameMenu_KeepName(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 NamePool_IsReady(void *);
 extern "C" void NamePool_PickPitchName(void *, s32, void *);
 /* Invents a name of man or woman and writes it. */
 extern "C" void LifeFamilyNameMenu_InventName(void *arg0) {
@@ -1668,21 +1652,11 @@ extern void MenuScreen_CompilePictures(void);
 extern void MenuScreen_HideSheet(void);
 extern void MenuScreen_OpenSheet(void);
 extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -1698,12 +1672,6 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_13522C[111] = {
     0, 0, (void *)LifeFamilyNameMenu_Destroy, (void *)UpdateTask_TryCast, (void *)KeyboardScreen_ReceiveKey,
     (void *)Screen_RunState, (void *)LifeFamilyNameMenu_Release, (void *)LifeFamilyNameMenu_Init,

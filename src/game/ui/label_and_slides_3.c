@@ -6,6 +6,11 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_career.h"
+#include "game/season/day_simulator.h"
+#include "game/season/season_setup_and_calendar.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -29,12 +34,9 @@ extern void *lbl_1_data_45518[];
 extern void *TextWindow_GetTeamName(void *, u32);
 extern void *TextWindow_GetPlayerName(void *, int);
 extern void TextWindow_WritePlayerName(void *, void *, int);
-extern u16 Life_GetPlayerId(void);
-extern void *Season_GetUserTeam(void);
 
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void TextWindow_TypeLetters();
-extern void* SeasonMessage_GetQueue(void);
 extern u8* MessageQueue_GetDetails(void*);
 extern void* Text_GetEnglishWord(s32, s32);
 extern s32 TextWindow_WriteText(void*, void*, void*);
@@ -283,7 +285,6 @@ void *Picture_AddEmpty(void *arg0) {
 
 #pragma scheduling reset
 extern void *IconHolder_Destroy(struct VObjDel44E4D4 **, int);
-extern void *Memory_DestroyHolder(void *, int);
 extern void SeasonMessage_Build(void *, void *);
 extern void TextWindow_Create(void *);
 extern void *lbl_1_data_45400[];
@@ -369,7 +370,6 @@ extern "C" void Slide_Start(void);
 extern "C" void Slide_StartTo(void);
 extern "C" void Slide_TakePlaces(void);
 extern "C" void Slide_Update(void);
-extern "C" void fn_1_1CA84(void);
 
 /* Creates the ten icons that can go among the words. */
 extern "C" void SeasonMessage_Build(void *self, void *parent) {

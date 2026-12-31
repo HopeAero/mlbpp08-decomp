@@ -5,6 +5,8 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/panel.h"
 
 extern void Math_ClearVec4(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -13,7 +15,6 @@ void *LifeChildrenBox_Create(u8 *arg0);
 extern void LifeChildrenBox_BuildPanels(void *);
 extern void LifeChildrenBox_BuildChoices(void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *Screen_CreatePanel(void *, s32);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
@@ -195,7 +196,6 @@ extern "C" void LifeChildrenBox_BuildPanels(void *arg0) {
 
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

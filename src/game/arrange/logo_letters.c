@@ -6,7 +6,13 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
-void LogoTextMenu_SetOnKeyboard(void *, s32);
+#include "engine/2d/sprite.h"
+#include "game/arrange/logo_letters.h"
+#include "game/arrange/logo_text_menu.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/team_panel.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/label_and_slides.h"
 
 #pragma cplusplus on
 class VObjDel41418 { public: virtual void v08(s32); };
@@ -66,7 +72,6 @@ static inline s32 N3C_41698(void *o) { return ((N41698 *)o)->f3C(); }
 typedef struct { f32 x, y; } V41BB8 __attribute__((aligned(16)));
 extern "C" {
 void Layout_LoadPoint(void *, s32, s32);
-s32 TeamPanel_CreateIn(...);
 #define F(o) (*(f32 *)(tbl + (o)))
 
 }
@@ -77,16 +82,11 @@ void Sprite_LoadImage(void *, s32, void *);
 
 extern void Sprite_Destroy(void*, int);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void LogoTextMenu_DeleteLetter(void *);
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -107,14 +107,11 @@ extern "C" void LogoLetters_SetText(void *, const u16 *);
 
 void LogoLetters_ShowRecord(void *, const u8 *);
 void LogoLetters_SetLetters(void *, const u8 *);
-void LogoLetters_SetColor(void *, s32);
 
 #pragma cplusplus on
 class C431E4 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V431E4 __attribute__((aligned(16)));
 extern "C" {
-void *LogoLetters_Create(void *arg0);
-void LogoLetters_SetMode(void *arg0, s32 arg1);
 #define OB(o) (*(C431E4 **)(p + (o)))
 
 }
@@ -163,7 +160,6 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec44970;
 extern "C" {
 void Sprite_LoadImage(void *, s32, void *);
 void *LogoText_CreateIn(void *, s32, u16);
-void Text_SetLetterSpacing(void *, s32);
 }
 extern const s32 lbl_1_rodata_14CE8;
 /* Creates the plate and the seven letters of a written logo. */
@@ -304,9 +300,7 @@ void LogoLetters_SetMode(void *arg0, s32 arg1) {
     }
 }
 
-void Sprite_Create(void *);
 void LogoLetters_Build(void *);
-void *OriginalTeamMenu_Create(void *);
 
 /* Creates the drawing of the letters of a team logo, with its underline. */
 void *LogoLetters_Create(void *arg0) {
@@ -343,7 +337,6 @@ void *OriginalTeamMenu_New(void *arg0) {
 #pragma cplusplus on
 #pragma legacy_struct_alignment on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

@@ -1,6 +1,9 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "game/screen.h"
+#include "engine/model/texture_set.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/model/model_files.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -108,8 +111,6 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
     return 1;
 }
 typedef struct { char pad[0x14]; int a; int b; int c; int pad2; int arr[3]; int idx; } Fn1476D4S;
-extern void *ModelFiles_Get(void);
-extern s32 CharacterView_GetObjectsFile(void);
 #pragma cplusplus on
 struct S115E10Obj { void f(); };
 struct S115E10Ent { void (S115E10Obj::*fn)(); s32 pad; };
@@ -560,14 +561,6 @@ extern s32 CharacterView_GetPoseRow(void *);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-
-extern "C" s32 CharacterView_GetObjectsFile(void);
-
-extern "C" s32 CharacterView_GetObjectsFile(void);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 #pragma scheduling on
 
 #pragma cplusplus on
@@ -845,7 +838,6 @@ Pmf_144ABC s_144ABC_src1 = { 0, -1, (void (*)())UmpireAnim_StepRunGesture };
 #pragma cplusplus on
 /* What runs a list of steps: the owner, the step each level starts with, the level, and what is running at each one. */
 struct StepRun { s32 unk0; void *anim; u8 pad8[0x18]; void *owner; s32 first[3]; s32 level; s32 step[3]; void *table[3]; s32 count[3]; };
-extern "C" void UmpireAnim_RunNone(void);
 extern "C" void UmpireAnim_RunReady(struct StepRun *);
 extern "C" void UmpireAnim_RunStrike(struct StepRun *);
 extern "C" void UmpireAnim_RunBall(struct StepRun *);
@@ -877,9 +869,6 @@ static Pmf_144D10 s_144D10_src8 = { 0, -1, (void (*)())UmpireAnim_RunHomeRun };
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void UmpireAnim_StartReady(s32 *arg0);
-extern "C" void UmpireAnim_LoopReady(void *arg0);
-extern "C" void UmpireAnim_EndReady(void);
 typedef struct Pmf_144F18 { s32 delta; s32 index; void (*fn)(); } Pmf_144F18;
 typedef struct Step_144F18 { Pmf_144F18 v; const char *name; } Step_144F18;
 #pragma explicit_zero_data on
@@ -897,11 +886,8 @@ static Pmf_144F18 s_144F18_src2 = { 0, -1, (void (*)())UmpireAnim_EndReady };
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void UmpireAnim_StartStrike(s32 *arg0);
 extern "C" void UmpireAnim_WaitStrike(Counter3B *arg0);
-extern "C" void UmpireAnim_StartStrikeReturn(s32 *arg0);
 extern "C" void UmpireAnim_WaitStrikeReturn(Counter3B *arg0);
-extern "C" void UmpireAnim_EndStrike(void);
 typedef struct Pmf_145244 { s32 delta; s32 index; void (*fn)(); } Pmf_145244;
 typedef struct Step_145244 { Pmf_145244 v; const char *name; } Step_145244;
 #pragma explicit_zero_data on
@@ -925,9 +911,7 @@ static Pmf_145244 s_145244_src4 = { 0, -1, (void (*)())UmpireAnim_EndStrike };
 #pragma cplusplus on
 extern "C" void UmpireAnim_StartBall(Unk145BA0 *arg0);
 extern "C" void UmpireAnim_WaitBall(Counter3B *arg0);
-extern "C" void UmpireAnim_StartBallReturn(s32 *arg0);
 extern "C" void UmpireAnim_WaitBallReturn(Counter3B *arg0);
-extern "C" void UmpireAnim_EndBall(void);
 typedef struct Pmf_145A20 { s32 delta; s32 index; void (*fn)(); } Pmf_145A20;
 typedef struct Step_145A20 { Pmf_145A20 v; const char *name; } Step_145A20;
 #pragma explicit_zero_data on
@@ -949,9 +933,7 @@ static Pmf_145A20 s_145A20_src4 = { 0, -1, (void (*)())UmpireAnim_EndBall };
 #pragma cplusplus on
 extern "C" void UmpireAnim_StartHitByPitch(Unk145BA0 *arg0);
 extern "C" void UmpireAnim_WaitHitByPitch(Counter3B *arg0);
-extern "C" void UmpireAnim_StartHitByPitchReturn(s32 *arg0);
 extern "C" void UmpireAnim_WaitHitByPitchReturn(Counter3B *arg0);
-extern "C" void UmpireAnim_EndHitByPitch(void);
 typedef struct Pmf_1461FC { s32 delta; s32 index; void (*fn)(); } Pmf_1461FC;
 typedef struct Step_1461FC { Pmf_1461FC v; const char *name; } Step_1461FC;
 #pragma explicit_zero_data on
@@ -972,9 +954,7 @@ static Pmf_1461FC s_1461FC_src4 = { 0, -1, (void (*)())UmpireAnim_EndHitByPitch 
 
 #pragma cplusplus on
 extern "C" void UmpireAnim_HoldCloseBall(Fn1476D4S *p);
-extern "C" void UmpireAnim_StartCloseBall(s32 *arg0);
 extern "C" void UmpireAnim_WaitCloseBall(Counter3B *arg0);
-extern "C" void UmpireAnim_EndCloseBall(void);
 typedef struct Pmf_1469D8 { s32 delta; s32 index; void (*fn)(); } Pmf_1469D8;
 typedef struct Step_1469D8 { Pmf_1469D8 v; const char *name; } Step_1469D8;
 #pragma explicit_zero_data on
@@ -994,9 +974,7 @@ static Pmf_1469D8 s_1469D8_src3 = { 0, -1, (void (*)())UmpireAnim_EndCloseBall }
 
 #pragma cplusplus on
 extern "C" void UmpireAnim_HoldLastStrike(Fn1476D4S *p);
-extern "C" void UmpireAnim_StartLastStrike(s32 *arg0);
 extern "C" void UmpireAnim_WaitLastStrike(Counter3B *arg0);
-extern "C" void UmpireAnim_EndLastStrike(void);
 typedef struct Pmf_146FA4 { s32 delta; s32 index; void (*fn)(); } Pmf_146FA4;
 typedef struct Step_146FA4 { Pmf_146FA4 v; const char *name; } Step_146FA4;
 #pragma explicit_zero_data on
@@ -1016,9 +994,7 @@ static Pmf_146FA4 s_146FA4_src3 = { 0, -1, (void (*)())UmpireAnim_EndLastStrike 
 
 #pragma cplusplus on
 extern "C" void UmpireAnim_HoldFoul(Fn1476D4S *p);
-extern "C" void UmpireAnim_StartFoul(s32 *arg0);
 extern "C" void UmpireAnim_WaitFoul(Counter3B *arg0);
-extern "C" void UmpireAnim_EndFoul(void);
 typedef struct Pmf_147570 { s32 delta; s32 index; void (*fn)(); } Pmf_147570;
 typedef struct Step_147570 { Pmf_147570 v; const char *name; } Step_147570;
 #pragma explicit_zero_data on
@@ -1038,9 +1014,7 @@ static Pmf_147570 s_147570_src3 = { 0, -1, (void (*)())UmpireAnim_EndFoul };
 
 #pragma cplusplus on
 extern "C" void UmpireAnim_HoldHomeRun(Fn1476D4S *p);
-extern "C" void UmpireAnim_StartHomeRun(s32 *arg0);
 extern "C" void UmpireAnim_WaitHomeRun(Counter3B *arg0);
-extern "C" void UmpireAnim_EndHomeRun(void);
 typedef struct Pmf_147B3C { s32 delta; s32 index; void (*fn)(); } Pmf_147B3C;
 typedef struct Step_147B3C { Pmf_147B3C v; const char *name; } Step_147B3C;
 #pragma explicit_zero_data on
@@ -1076,7 +1050,6 @@ static s32 t1D898[26] = { 0x40011320, 0x40011D60, 0x400127A0, 0x400131E0, 0x4001
 
 #pragma use_lmw_stmw reset
 extern int PaletteCopy_GetColor();
-extern int PaletteCopy_SetColor();
 Col149DA4 Math_BlendColor(void *self, u8 *c1, s32 start, u8 *c2, s32 cur, s32 end);
 #pragma legacy_struct_alignment on
 #pragma dont_inline off
@@ -1237,7 +1210,6 @@ extern void Model_SetAccessory2(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Look_DressForClub(void *arg0, void *arg1, s32 arg2);
 extern "C" u32 Look_GetBatModel(void);
 extern "C" u32 Look_GetGloveModel(void);
 #pragma opt_optimizecontrolflow off

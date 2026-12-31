@@ -7,6 +7,17 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/season/team_score_list.h"
+#include "game/season/ui/dream_draft_window.h"
+#include "game/season/ui/game_score_line.h"
+#include "game/season/ui/season_picture.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/season/ui/standings_row.h"
+#include "game/success/success_mates.h"
+#include "game/ui/number_text.h"
+#include "game/ui/scroll_window.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 typedef struct MatchSetup {
     u8 pad0[4];
@@ -65,7 +76,6 @@ extern void PackedPlayer_SetRoleAptitude(void *, u8, u8); /* set a pitcher role'
 extern const s32 gMadeUpPositions[10][10]; /* [main position][position] */
 extern const s32 lbl_1_rodata_3DFF8[2];
 extern s32 Team_GetLeague();
-extern void TimedValueHolder_Destroy(void *, s32);
 extern u8 lbl_1_data_15498C[12], lbl_1_data_154998[12], lbl_1_data_1549A4[12], lbl_1_data_154980[12], lbl_1_data_1549B0[12];
 extern u8 lbl_1_data_15495C[12], lbl_1_data_154968[12];
 #pragma cplusplus on
@@ -131,7 +141,6 @@ public:
 #define VT_FN(obj, off) ((*(void ***)(obj))[(off) / 4])
 extern void NumberText_SetValue(void *, s32, s32, s32);
 
-extern void *TimedValue_New(void);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
@@ -240,8 +249,6 @@ typedef struct {
     u8 x88, x89, x8A;
 } S5ED744;
 extern "C" u8 lbl_1_data_153910[];
-extern "C" void SeasonPictureFrame_Create(void *);
-extern "C" void *TimedValue_New(void);
 static inline void *rst5ED744(V5ED744 *&m, void *q) {
     if (m != 0 && m != q) delete m;
     m = (V5ED744 *)q;
@@ -257,7 +264,6 @@ static inline void fill5ED744(S5ED744 *self) {
         rstW5ED744(self->x68[i], TimedValue_New());
     }
 }
-extern "C" void TimedValueHolder_InitNull(s32 *arg0);
 #pragma inline_depth(8)
 #pragma dont_inline off
 static inline S5ED744 *mk5ED744(void) {
@@ -283,7 +289,6 @@ static inline S5ED744 *mk5ED744(void) {
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-extern void *TimedValue_New(void);
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -304,7 +309,6 @@ extern void *TimedValue_New(void);
 #pragma scheduling reset
 
 #pragma cplusplus on
-
 
 #pragma scheduling on
 
@@ -357,12 +361,9 @@ extern void *TimedValue_New(void);
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -397,7 +398,6 @@ extern void *TimedValue_New(void);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -470,7 +470,6 @@ typedef struct Unk5F3884 {
     u8 unk11980C[0x1C];
 } Unk5F3884;
 
-
 /* Tail of the Season block: three plain words and four packed ones; only the low bits of each are kept. */
 typedef struct Unk5F3B54 {
     u32 w0;
@@ -481,7 +480,6 @@ typedef struct Unk5F3B54 {
     u32 x5 : 24; u32 v5 : 8;
     u32 x6 : 25; u32 v6 : 7;
 } Unk5F3B54;
-
 
 /* Texture and position ids of StandingsHeading_SetDivision's two pictures: they start their original file's .data. */
 #pragma cplusplus on
@@ -513,7 +511,6 @@ extern "C" {
 
 #pragma use_lmw_stmw reset
 
-extern "C" void fn_1_5F51A8(u8 *arg0, int arg1);
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void hide_5F5770(u8 *arg0) {
@@ -533,15 +530,11 @@ static inline void hide_5F5770(u8 *arg0) {
 #pragma dont_inline reset
 #pragma inline_depth reset
 
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
-extern "C" void SeasonTeamCell_SetTeam(void *, int, int, int);
-extern "C" void NumberText_SetColor(void *, int);
 
 #pragma use_lmw_stmw on
 
@@ -613,7 +606,7 @@ extern u8 PackedPlayer_GetRunSpeed(void *);  /* speed 0x368/4 */
 extern u8 PackedPlayer_GetArmStrength(void *);  /* arm 0x36C/4 */
 extern u8 PackedPlayer_GetFielding(void *);  /* fielding 0x370/4 */
 extern u8 PackedPlayer_GetErrorResistance(void *);  /* error 0x374/4 */
-extern u8 PackedPlayer_GetPitchSpeed(void *); /* pitch speed km/h 0x3C6/8 */
+ /* pitch speed km/h 0x3C6/8 */
 extern u8 PackedPlayer_GetControl(void *);  /* control 0x3CE/8 */
 extern u8 PackedPlayer_GetStamina(void *);  /* stamina 0x3D6/8 */
 extern u8 PackedPlayer_GetPitchLevel(void *, u8);      /* pitch slot level */
@@ -636,7 +629,6 @@ extern void PackedPlayer_SetContact(void *, u8);
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -658,7 +650,6 @@ extern void PackedPlayer_SetContact(void *, u8);
 
 extern s32 Team_GetLeague();
 extern s32 Team_GetDivision(s32);
-extern s32 Postseason_GetQualifierNow(s32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline s32 id5FE890(s32 self) {
@@ -750,12 +741,6 @@ static inline u8 pair605088(s8 t, u8 n) { u8 r; if (t == 0) r = 0; else { r = n 
 #pragma dont_inline reset
 #pragma opt_propagation reset
 
-#pragma cplusplus on
-extern "C" void *StandingsRow_New(void *, void *, void *);
-
-#pragma cplusplus reset
-
-void StandingsRow_SetTeam(u8 *, u8 *);
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline on
@@ -933,7 +918,6 @@ extern "C" void StandingsRow_Build(S6068D8 *self, s32 a1, s32 a2) {
 }
 #pragma dont_inline reset
 
-extern "C" void *Window_New(void *);
 extern "C" void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
 extern "C" void StandingsRow_BuildHeadings(u8 *arg0) {
     void *p = Window_New(arg0);
@@ -961,9 +945,6 @@ struct Card606AEC {
 };
 extern "C" {
 void CellStrip_PlaceNumber(void *, s32, void *, s32);
-void *SeasonTeamCell_New(void *, s32, s32);
-void *TeamName_Create(void *, s32, s32);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 }
 static inline void *newLayer606AEC() {
@@ -1060,9 +1041,7 @@ extern "C" void StandingsRow_BuildFigures(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void TeamName_ShowTeam(void *, s32);
-extern "C" void NumberText_SetPercentage(void *, u16, s32);
 extern "C" void NumberText_SetFloat(void *, s32, f32, s32, s32);
-extern "C" void NumberText_SetDecimalOrBlank(void *, s32, f32);
 extern "C" void StandingsRow_SetHighlighted(u8 *, int);
 extern "C" void StandingsRow_SetPlaceColor(u8 *, u32 *);
 extern "C" void StandingsRow_ShowBadge(u8 *, u8 *);
@@ -1141,7 +1120,6 @@ extern "C" void StandingsRow_ShowBadges(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

@@ -7,6 +7,13 @@
 #include "game/match/at_bat/pitch_delivery.h"
 #include "game/match/hud/replay_wipe.h"
 #include "game/match/menu/batter_stats_panel.h"
+#include "game/arrange/strength_chart.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_ability_learn.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/points_screen.h"
 
 extern u8 Player_GetOwnPitchType(void *);
 extern u8 *gAtBat;
@@ -86,8 +93,6 @@ static inline s32 SelectedVariant(void) {
 
 void* RemoteShake_Get(void) { return gRemoteShake[0]; }
 
-extern s32 Player_HasGyroballTrait(void *);
-extern s32 Player_HasNaturalCutTrait(void *);
 extern void Pitch_RollArrivalPoint(void);
 extern void Pitcher_SpendStamina(void);
 void Pitch_RollDelivery(void) {
@@ -116,8 +121,6 @@ void Pitch_RollDelivery(void) {
 #define PITCH_F32(off) (*(f32 *)(gAtBat + (off)))
 #define PITCHER (*(void **)(gMatch + 0x19FA0))
 extern u8 Player_GetPitchSpeed(void *);
-extern s8 Player_HasShortTemperTrait(void *);
-extern u8 fn_1_762E0(void *);
 extern u32 Trait_IsPoorCloserActive(void);
 extern u32 Trait_IsPoorSetPositionActive(void);
 extern u32 Trait_IsIntimidatingHitterNear(void);
@@ -125,7 +128,6 @@ extern s8 Trait_CalcStrongFinish(void);
 extern s8 Trait_CalcSlowStart(void);
 extern s8 Trait_GetVersusLefty(void);
 extern s8 Trait_IsCarelessActive(void);
-extern s32 Rand_GetUpTo(s32);
 /* guess: a second copy of Rand_TestChance that nobody calls; its constants are in the original file */
 static s32 rollChance(f32 chance) {
     u32 limit;
@@ -182,11 +184,6 @@ void Pitch_SetSpeed(void) {
 #pragma push
 #pragma ppc_iro_level 0
 #pragma fp_contract off
-extern s8 Player_HasLowPitchTrait(void *);
-extern s8 Player_HasWildTrait(void *);
-extern f32 Math_GetAbsoluteFloat(f32);
-extern f32 Math_Sqrt(f32);
-extern f32 Math_SinFloat(f32);
 void Pitch_ScatterTarget(f32 control) {
     f32 miss;
     f32 spread = 0.0f;
@@ -308,14 +305,8 @@ f32 Pitch_CalcControlChance(void) {
 #pragma push
 #pragma ppc_iro_level 0
 #pragma fp_contract off
-extern s32 Match_IsHomeRunMode(void);
-extern s32 Practice_IsBatting(void);
-extern s32 Practice_IsPitching(void);
-extern s8 Player_GetSafePitchTrait(void *);
 extern s32 Trait_IsLostWinActive(void);
 extern s32 Pitcher_IsFielderPitching(void);
-extern s32 Rand_Range(s32);
-extern s32 Rand_Get(void);
 extern void Pitch_InitArrivalMark(void *);
 extern f32 Pitch_CalcControlChance(void);
 void Pitch_RollArrivalPoint(void) {

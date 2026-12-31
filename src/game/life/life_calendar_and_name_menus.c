@@ -4,6 +4,21 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "engine/gfx/random.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_career.h"
+#include "game/life/life_club_offers_panel.h"
+#include "game/life/life_notice_list.h"
+#include "game/menu/keyboard_screen.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/roster/player_table.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -22,20 +37,15 @@ struct VObjC0 {
 };
 #pragma cplusplus reset
 extern void *memset(void *, int, unsigned long);
-extern int LifeDay_GetFlags(void);
 extern int LifeDayFlags_IsDebut(void);
 extern s32 Season_GetToday(void);
-extern u16 Life_GetDebutDay(void);
 extern void CalendarMenu_Create(void*);
 extern void *lbl_1_data_138208[];
 extern void SeasonScreen_Init(void *);
 void CalendarMenu_RequestFiles(void);
-void *Scene_GetManager(void);
 void fn_1_DA864(void *, void *);
-void Screen_SetState(void *, s32);
 extern void CalendarMenu_Release(void *);
 extern void CalendarMenu_Update(void *);
-extern void LifeDayAdvance_New(void *);
 typedef struct S445D30_14 { u8 b[0x14]; } S445D30_14;
 typedef struct S445D30_1C { u8 b[0x1c]; } S445D30_1C;
 extern const s32 gLifeCalendarFiles[];
@@ -135,8 +145,6 @@ s32 LifePlayerNameMenu_Destroy(s32 arg0, int arg1) {
 
 extern void NameKeyboard_LoadFiles(void);
 extern void NameKeyboard_Build(void *);
-extern void Screen_ClearHelpBar(void *);
-extern void Screen_AddHelpItem(void *, int);
 extern void Screen_AddHelpButton(void *, int, int);
 extern int Scene_GetPrevious(void);
 extern void LifePlayerNameMenu_FillMissing(void *);
@@ -145,13 +153,11 @@ extern void NameKeyboard_SetText(void *, int, void *);
 u8 lbl_1_bss_1D5C8[0x1C];
 static u8 s_445BBC_1[0x1C];
 static u8 s_445BBC_2[0x14];
-extern void *Life_GetNewPlayer(void);
 extern void PackedPlayer_SetFirstName(void *, void *);
 extern void PackedPlayer_SetLastName(void *, void *);
 extern void PackedPlayer_SetSavedName(void *, void *);
 void LifePlayerNameMenu_LoadFiles(void) { NameKeyboard_LoadFiles(); }
 
-extern void Scene_AreFilesLoaded(void*);
 void LifePlayerNameMenu_AreFilesReady(void) { Scene_AreFilesLoaded(Scene_GetManager()); }
 
 #pragma dont_inline on
@@ -209,12 +215,8 @@ int LifePlayerNameMenu_GoBack(void *arg0) {
 extern int NameKeyboard_HasText(void *, int);
 extern int NameKeyboard_IsPlainText(void *, int);
 extern int fn_1_22FA40(void *);
-extern void Player_Create(void *);
-extern void Player_Destroy(void *, int);
 extern int Player_GetFirstName(void *);
 extern int Player_GetLastName(void *);
-extern int Player_GetSavedName(void *);
-extern s16 Player_GetVoiceKey(void *);
 extern void LifePlayerNameMenu_PickRealPlayer(void *, void *);
 extern void *memcpy(void *, const void *, unsigned long);
 void LifePlayerNameMenu_FillMissing(void *arg0) {
@@ -277,9 +279,6 @@ void LifePlayerNameMenu_FillMissing(void *arg0) {
     }
 }
 
-extern s32 Random_GetBelow(s32);
-extern s32 Roster_CountTeamPlayers(u8);
-extern s32 Roster_GetTeamPlayerIdAt(u8, s32);
 extern void *PlayerTable_GetById(u16);
 extern s32 Roster_GetTeamSlot(u8, s32);
 extern void Player_Unpack(void *, void *);
@@ -292,13 +291,6 @@ void LifePlayerNameMenu_PickRealPlayer(void *arg0, void *arg1) {
 }
 
 extern void KeyboardScreen_ReceiveKey(void);
-extern void KeyboardScreen_UpdateKeyboard(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void NameKeyboard_AddTitle(void);
 extern void NameKeyboard_Init(void);
 extern void NameKeyboard_LeaveLetters(void);
@@ -316,7 +308,6 @@ extern void Screen_Resume(void);
 extern void Screen_RunState(void);
 extern void Screen_SetNextScene(void);
 extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
 extern void Screen_StartSlideIn(void);
 extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
@@ -326,35 +317,10 @@ extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_Refresh(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void);
 extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
 extern void CalendarMenu_BuildHelpBar(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const s32 gLifeCalendarFiles[10] = { 31, 1607, 671, 1983, 1696, 1688, 3037, 1671, 0, 0 };
 void *lbl_1_data_138208[68] = {
     0, 0, (void *)LifeCalendarMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

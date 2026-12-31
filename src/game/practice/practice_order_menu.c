@@ -13,6 +13,20 @@
 #include "game/match/game_root.h"
 #include "game/match/hud/pause_menu.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/life/life_match_teams.h"
+#include "game/life/life_trait_panel.h"
+#include "game/menu/boot_scene.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/save_block.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -84,7 +98,6 @@ public:
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
-extern "C" void MenuScreen_Init(void *);
 extern "C" void fn_1_10C98(void *, s32);
 #pragma cplusplus reset
 extern s32 ListCursor_GetColumn(void *);
@@ -95,7 +108,6 @@ static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
 extern s32 ListCursor_GetFirstRow(void *);
-extern s32 PlayerPlate_GetHeight(void);
 typedef struct S2A7F10 {
     u8 pad0[0x2CC0];
     u8 view[2][0xE0];        /* 0x2CC0 */
@@ -109,10 +121,6 @@ typedef struct S2A7F10 {
     f32 y[2];                /* 0x3A78 */
 } S2A7F10;
 extern u8 *gMiniMatch;
-extern void MenuScreen_Build(void *);
-extern void *Scene_GetManager(void);
-extern s32 fn_1_DA32C(void *);
-extern void Scene_ShowBackground(void *);
 #pragma cplusplus on
 extern "C" {
 }
@@ -124,16 +132,11 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern void fn_1_E4D1C(void *);
-extern void MenuScreen_Destroy(void *, int);
 extern s32 ListCursor_GetIndex(void *);
 extern s32 ListCursor_GetCount(void *);
 extern s32 ListCursor_GetVisibleRows(void *);
-extern void ScrollBar_SetPosition(void *, s32, s32);
 extern void PlayerCard_SetPlayer(void *, s32);
-extern void Screen_AddHelpItem(void *, s32);
 
-extern void MenuScreen_Create(void *);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -312,7 +315,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Scene_SetFiles(void *, void *, s32);
 
 void Screen_UpdateLeave(void);
 u8 *Match_GetPracticeSettings(void);
@@ -324,10 +326,7 @@ extern void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void *Screen_CreatePanel(void *, s32);
-extern "C" s32 PlayerPlate_GetWidth(void);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void ListCursor_SetOrientation(void *, s32);
@@ -340,21 +339,17 @@ extern "C" void ListCursor_SetScrollByLine(void *, s32);
 extern "C" s32 ListCursor_CountRows(void *, s32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void *fn_1_10D1C(void *);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_GetNode(void *);
 extern "C" void PlayerCard_SetPos(void *, f32, f32);
-extern "C" void PlayerCard_SetVisible(void *arg0, s32 arg1);
 extern "C" s32 ListCursor_GetVisibleRow(void *);
 extern "C" s32 ListCursor_GetVisibleColumn(void *);
 extern "C" s32 Match_GetTeam(s32);
-extern "C" s32 Team_IsArrange(s32);
 extern "C" s32 Arrange_GetTeam(s32);
 
 #pragma cplusplus reset
 
-extern "C" void PlayerCard_SetVisible(void *, s32);
 
 #pragma cplusplus reset
 
@@ -383,7 +378,6 @@ extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsDataPressed(s32);
 extern void PlayerCard_SetSideByPosition(void *);
 extern void ListCursor_CopyPlace(void *, void *);
-extern void *fn_1_E4E08(void *);
 
 void *PracticeOrderMenu_Create(void *);
 
@@ -409,14 +403,9 @@ void *PracticeOrderMenu_New(void *arg0) {
 extern "C" {
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void MenuScreen_Create(void *);
-extern void MenuScreen_Destroy(void *, int);
 extern void ListCursor_Destroy(void *, s32);
 extern void ListCursor_Create(void *);
 extern void *lbl_1_data_6EE64[];
-void Match_UseLoadedTeams(void);
-void ListCursor_SetVerticalMode(void *, s32);
-void ListCursor_SetHorizontalMode(void *, s32);
 void fn_1_8215C(void *, s32);
 void ListCursor_SetOrientation(void *, s32);
 void fn_1_8216C(void *, s32);
@@ -1137,35 +1126,23 @@ typedef struct Bits2A8078 {
 #pragma fp_contract off
 extern "C" {
 u8 *Match_GetPracticeSettings(void);
-void Screen_AddTitle(void *, s32, s32);
 void *Screen_GetLayer(void *, s32);
-void *Screen_CreatePanel(void *, s32);
 s32 Match_GetTeam(s32);
-s32 Team_IsArrange(s32);
 s32 Arrange_GetTeam(s32);
-void Screen_AddHelpItem(void *, s32);
-s32 PlayerPlate_GetWidth(void);
-s32 PlayerPlate_GetHeight(void);
 void *PlayerPlate_New(void *, s32);
 s32 PracticeOrderMenu_GetLineupRow(u8 *, int, int);
 s32 PracticeOrderMenu_GetPlayerData(void *, s16);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 s32 ListCursor_CountRows(void *, s32);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 void *fn_1_10D1C(void *);
-void ScrollBar_SetPos(void *, f32, f32);
-void *ButtonPicture_New(void *);
 void ButtonPicture_SetButton(void *, s32, s32);
 s32 Input_IsWiiRemote(s32);
-void *Screen_CreateButtonIcon(void *, s32);
 void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 void *PlayerCard_GetNode(void *);
 void PlayerCard_SetPos(void *, f32, f32);
-void PlayerCard_SetVisible(void *, s32);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetStill(void *, s32);
 void CursorFrame_SetSizeKind(void *, s32);
 s32 ListCursor_GetColumn(void *);
@@ -1466,29 +1443,12 @@ extern "C" void PracticeOrderMenu_StartScroll(u8 *arg0, s32 arg1, f32 arg2) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -1503,12 +1463,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_6EE64[55] = {
     0, 0, (void *)PracticeOrderMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)fn_1_E4D1C, (void *)PracticeOrderMenu_Init, (void *)Screen_AreFilesReady,

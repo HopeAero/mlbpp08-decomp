@@ -6,6 +6,8 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/roster/pitch_chart.h"
+#include "game/system/mode_checks_and_memory.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -169,8 +171,6 @@ extern "C" void *PracticeHelp_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus off
 #pragma function_align 4
-s32 Practice_IsFielding(void);
-s32 Practice_IsBaserunning(void);
 s32 Input_GetButtonPicture(s32, s32);
 /* Puts the picture of the reminder, with the button of the controller in use. */
 void PracticeHelp_Build(void *arg0) {
@@ -204,7 +204,6 @@ void PracticeHelp_Build(void *arg0) {
 
 extern void Pane_Draw(void);
 extern void Pane_Update(void);
-extern void Screen_AttachNodeAt(void);
 extern void Pane_UpdateMatrix(void);
 
 void *lbl_1_data_95E8[16] = {

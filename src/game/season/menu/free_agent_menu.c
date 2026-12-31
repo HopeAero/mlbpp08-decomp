@@ -6,6 +6,24 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/mii/mii.h"
+#include "game/season/day_simulator.h"
+#include "game/season/menu/free_agent_menu.h"
+#include "game/season/menu/season_growth_menu.h"
+#include "game/season/menu/season_options_menu.h"
+#include "game/season/menu/season_player_edit_select_menu.h"
+#include "game/season/menu/season_team_picker.h"
+#include "game/season/season_scenes.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/message_window.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
@@ -57,9 +75,7 @@ typedef struct Unk435214Tbl {
 extern void *Player_GetTeam(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsDataPressed(s32);
-extern s32 PlayerCard_ShowById(void *, u16);
 extern void Screen_SetState(void *, int);
-extern void SeasonScreen_Create(void *);
 #pragma cplusplus on
 /* Screen object that owns the widgets freed by DraftRosterSummaryMenu_Release. */
 class Obj657618 { public: virtual ~Obj657618(); virtual void vf08(s32); };
@@ -86,12 +102,9 @@ s32 Contract_GetSalary(u32);
 extern void FreeAgentMenu_CopySavedOfferRows(void *, void *);
 extern void FreeAgentMenu_RefreshTotals(void *);
 extern void RosterRow_Copy(void *, void *);
-extern void Menu_SetButtonDisabled(void *, int);
 extern void Pane_SetPos(void *, void *);
 extern void *Text_GetSeasonText(s32, s32);
-extern void *Screen_GetTransitions(void *);
 extern void SeasonScreen_Init(void *);
-void* fn_1_E4D1C();
 extern void *WinterFreeAgents_Get(void);
 extern void RosterRowList_Destroy(void *, s32);
 extern void *Season_GetCalendar(void);
@@ -121,9 +134,7 @@ extern void FreeAgentMenu_BuildRosterTabs(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Screen_AddTitleAt(void *, f32, f32, int, int);
 extern u8 *SeasonTradeState_GetSearch(void);
-extern u16 PlayerSearch_GetChosenPlayer(u8 *);
 
-extern void SeasonScreen_UpdateSceneAudio(void *);
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -150,7 +161,6 @@ struct Obj6813 {
 typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 
-void *Season_GetUserTeam(void);
 void *SeasonTradeState_Get(void);
 s32 YesNoWindow_IsWaiting(s32);
 s32 YesNoWindow_ReadAnswer(s32);
@@ -172,9 +182,6 @@ extern s32 Roster_FindPlayer(void *, u32);
 extern void SlideGroup_Update(void *);
 extern s32 SlideGroup_IsOver(void *);
 
-extern s32 Finance_GetMoney(void);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 void fn_1_230268(void *);
 void SeasonScreen_Refresh(void *);
 void fn_1_14348(void *);
@@ -186,7 +193,6 @@ void fn_1_17308(void *);
 #define N_L(n) (*(u8 **)((n) + 0x150))
 #define N_R(n) (*(u8 **)((n) + 0x154))
 
-extern void *SeasonOptionsMenu_Create(void*);
 extern void *Season_GetCalendar(void);
 extern void Screen_Update(void *);
 typedef struct Unk8003E330 {
@@ -197,7 +203,6 @@ typedef struct Unk8003E330 {
  u8 unk18[92];
  void* unk74;
 } Unk8003E330;
-extern void Menu_SetButtonDisabled(void *, int);
 #pragma cplusplus on
 static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus reset
@@ -214,12 +219,9 @@ struct VObj64CD50 {
 };
 #pragma cplusplus reset
 
-extern void SeasonScreen_Destroy(void*, int);
-int SeasonScreen_AreFilesReady(void);
 #pragma cplusplus on
 
 /* split prep (SeasonOptionsMenu_Create): */
-extern "C" void* SeasonGrowthMenu_Destroy(void* arg0, int arg1);
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -237,7 +239,6 @@ extern "C" void* SeasonGrowthMenu_Destroy(void* arg0, int arg1);
 
 #pragma cplusplus on
 extern "C" void SeasonScreen_Build(void *);
-extern "C" void Screen_AddTitle(void *, s32, u32);
 
 #pragma cplusplus on
 
@@ -354,7 +355,6 @@ extern void RosterEventReviewMenu_SetListFocus(void *, s32);
 extern void RosterEventReviewMenu_FillEventRows(void *, void *);
 extern void *TabbedRowList_GetCursor(void *);
 extern void *SeasonTeamPicker_GetTeam(void *);
-extern s32 TeamPicker_IsMoving(void *);
 extern void TeamPicker_SetInactive(void *, s32);
 
 extern void RosterRowList_Create(void *);
@@ -413,7 +413,6 @@ void RosterEventReviewMenu_InstallStepMethod(void *__restrict arg0, Unk435214 ar
 }
 
 #pragma cplusplus on
-extern "C" s32 TeamPicker_HandleInput(void *);
 /* Lets the player review entries, open cards or continue to the travel display. */
 extern "C" void RosterEventReviewMenu_HandleReviewInput(u8 *arg0) {
     s32 k;
@@ -505,13 +504,9 @@ void RosterRowList_GetRow(void *arg0) {
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) B64CD78;
 class V64CD78 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void f28(void *); };
 typedef struct { u8 pad[0xCD48]; void *x32b8; void *x32b4; V64CD78 *x32b0; void *x32ac; } S64CD78;
-extern "C" void *SeasonButton_New(void *, s32);
 extern "C" V64CD78 *PlayerMoveList_New(void *, void *);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void TabbedScrollList_InitHeader(void *, void *, void *, void *, s32, s32, s32);
-extern "C" void *SeasonTeamPicker_New(void *, void *, s32);
 extern "C" void TeamPicker_SetPos(void *, void *);
-extern "C" void SeasonTeamPicker_AddTeamsAndGroups(void *);
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void put64CD78(S64CD78 *self, B64CD78 *b3, u32 m) {
@@ -569,7 +564,6 @@ void *FreeAgentMenu_New(void *arg0) {
 /* Prepares the free agent signing screen. */
 void *FreeAgentMenu_Create(void *arg0) {
     extern void *lbl_1_data_157FC0[];
-    extern void SeasonScreen_Create(void *);
     extern void RosterRow_Create(void *);
     extern void RosterRowList_Create(void *);
     typedef struct {
@@ -759,7 +753,6 @@ extern "C" void FreeAgentMenu_Update(Ptmf64D4E8 *self) {
 #pragma dont_inline on
 u8 *FreeAgentMenu_FindHighlightedOfferRow(u8 *);
 extern void MessageWindow_SetText(void *, void *, s32);
-extern void MessageWindow_Open(void *, s32, s32);
 #pragma optimize_for_size on
 /* Selects the current signing screen step. */
 void FreeAgentMenu_SetStep(u8 *self, s32 idx) {
@@ -784,7 +777,6 @@ void FreeAgentMenu_InstallStepMethod(void *__restrict self, void *__restrict src
 extern "C" void FreeAgentMenu_SetSessionRowCount(u8 *arg0, s32 arg1);
 extern "C" void FreeAgentMenu_SaveOriginalRosterRows(void *self, void *src);
 extern "C" void FreeAgentMenu_RestoreSavedOfferRows(u8 *arg0);
-extern "C" s32 Menu_IsButtonDisabled(...);
 extern "C" void FreeAgentMenu_FinishSigning(u8 *arg0, s32 arg1);
 extern "C" s32 TabbedScrollList_GetHeaderIndex(...);
 extern "C" void FreeAgentMenu_MarkSigningCandidate(u8 *arg0);
@@ -878,7 +870,6 @@ void FreeAgentMenu_SetSessionRowCount(u8 *arg0, s32 arg1) {
 }
 
 extern s32 RosterRowList_GetCount();
-extern s32 Window_IsMoving();
 extern void FreeAgentMenu_SetStep();
 /* Restores list input after the signing message stops moving. */
 void FreeAgentMenu_FinishSigningMessage(u8 *arg0) {
@@ -1180,7 +1171,6 @@ extern "C" void SeasonPlayerCard_SetFrameStill(void *, s32);
 extern "C" s32 RosterRow_IsOfferingTeam(void *, void *);
 extern "C" void *RosterRow_CountOfferingTeams(void *);
 extern "C" void *Player_GetTeam(void *);
-extern "C" void *Season_GetUserTeam(void);
 extern "C" u8 *FreeAgentMenu_FindHighlightedOfferRow(u8 *);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);
@@ -1304,7 +1294,6 @@ u8 *FreeAgentMenu_FindHighlightedOfferRow(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void CandidateList_Clear(void *);
 extern "C" void *CandidateList_AddPlayer(void *, u16, s32);
-extern "C" void *Season_GetUserTeam(void);
 extern "C" void CandidateList_CheckRow(void *, s32, s32);
 extern "C" void *CandidateList_UpdateRowCount(void *);
 extern "C" s32 Roster_GetTeamSize(void *, s32);
@@ -1316,10 +1305,8 @@ extern "C" s32 Finance_CalcPayroll(void);
 extern "C" void *Season_GetCalendar(void);
 extern "C" void *Season_GetLastSeasonIndex(void *);
 extern "C" s32 Finance_GetTaxLimit(void *);
-extern "C" s32 Finance_GetMoney(void);
 extern "C" void FreeAgentMenu_ShowHighlightedPlayer(u8 *self);
 extern "C" void FreeAgentMenu_RefreshResetButton(u8 *arg0);
-extern "C" void Menu_SetButtonDisabled(void *, int);
 struct E64E5E8 { u8 pad0[0xC]; u16 id; u8 padE[6]; s32 kind; u8 pad18[0x4C - 0x18]; };
 struct S64E5E8 {
     virtual void v0();
@@ -1483,10 +1470,10 @@ u32 lbl_1_data_157F98 = 0x40000064;
 u32 lbl_1_data_157FA0[6] = {0x4000007C, 0x40000080, 0x40000084, 0x40000088, 0x4000008C, 0x40000090};
 u32 lbl_1_data_157FB8 = 0x4000006C;
 extern "C" {
-void *Screen_CreatePanel(void *, s32); void *CandidateList_New(void *, void *, s32); void Window_AddTextArray(void *, void *, s32, s32, s32, s32);
+ void *CandidateList_New(void *, void *, s32); void Window_AddTextArray(void *, void *, s32, s32, s32, s32);
 void *RosterPanel_New(void *); void RosterPanel_SetMode(void *, s32); void *SeasonPlayerCard_New(void *, void *, s32, s32, s32); void *PlayerCard_GetNode(void *);
-void *NumberText_Create(void *, s32, s32); void NumberText_SetAlign(void *, s32); void NumberText_SetColor(void *, s32); void *OfferDialog_New(void *, void *, s32, s32);
-s32 Rect_GetWidth(void *); void *MessageWindow_New(void *, s32, s32);
+ void NumberText_SetAlign(void *, s32);  void *OfferDialog_New(void *, void *, s32, s32);
+s32 Rect_GetWidth(void *); 
 }
 #define O(off) (*(void **)(p + 0x20000 + (off)))
 #define OI(off) (*(void **)(p + i * 4 + 0x20000 + (off)))
@@ -1494,11 +1481,6 @@ s32 Rect_GetWidth(void *); void *MessageWindow_New(void *, s32, s32);
 #define SEL(x) Pane_SetRoot(x, 0)
 #define GET(n) Screen_GetLayer(self, n)
 #pragma dont_inline on
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_GoBack(void);
@@ -1509,7 +1491,6 @@ extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
 extern "C" void Screen_SetNextScene(void);
 extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
 extern "C" void Screen_StartSlideIn(void);
 extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
@@ -1518,11 +1499,7 @@ extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_BuildSceneHelp(void);
-extern "C" void SeasonScreen_FinishPictureBuild(void);
-extern "C" void SeasonScreen_HasSceneHelpMode(void);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonScreen_UpdateLeave(void);
 extern "C" void SeasonSigningMenu_Build(void *arg0);
 extern "C" void* SeasonSigningMenu_Destroy(void* arg0, int arg1);
 extern "C" void SeasonSigningMenu_LoadFreeAgentRoster(u8 *arg0);
@@ -1539,14 +1516,9 @@ extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_230DD0(void);
 extern "C" void fn_1_34748(void);
-extern "C" void SeasonScreen_GetSceneHelpMode(void);
 extern "C" void FreeAgentMenu_LoadFreeAgentRoster(u8 *arg0);
 extern "C" void SeasonSigningMenu_ShowContract(void *arg0, u32 arg1);
 extern "C" void SeasonSigningMenu_ShowOffer(void *arg0);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_3FE20[4] = { 2372, 1671, 3037, 0 };
 __declspec(section ".rodata") void *lbl_1_rodata_3FE30[6] = {
     0, (void *)-1, (void *)RosterEventReviewMenu_HandleReviewInput, 0, (void *)-1, (void
@@ -1721,7 +1693,6 @@ extern "C" void *SeasonTradeState_Get(void);
 extern "C" u8 *SeasonTradeState_GetSearch(void);
 extern "C" void FreeAgentMenu_CopyOriginalRosterRows(void *, void *);
 extern "C" s32 FreeAgentMenu_GetSessionRowCount(u8 *);
-extern "C" u16 PlayerSearch_GetChosenPlayer(u8 *);
 extern "C" void TabbedScrollList_InitHeaderByIds(s32, s32, s32, void *, s32, s32, s32);
 extern "C" void FreeAgentMenu_RefreshTotals(void *);
 extern "C" void FreeAgentMenu_CopySavedOfferRows(void *, void *);

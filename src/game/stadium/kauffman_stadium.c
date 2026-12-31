@@ -2,6 +2,12 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/model/model_node.h"
+#include "engine/model/texture_set.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/comerica_park.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -35,14 +41,12 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
 extern s32 Task_Start(s32, s32, s32);
 extern void Stadium_Create(void *, s32);
 extern void Stadium_Build();
-extern void *Fountains_Open(void *, void *, void *, void *);
 extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 extern void PlayCamera_StartHomeRunTrot(void *);
 extern void PlayCamera_UpdateHomeRunTrot(void *);
 extern void Stadium_Release(void *);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -51,8 +55,6 @@ static inline void fn_1_6FBB60_release(s32 *slot) {
 }
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void TextureScroll_Init(void);
-extern void TextureScroll_Destroy();
 
 #pragma function_align 4
 
@@ -99,12 +101,8 @@ extern void Stadium_RequestFiles(void *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern "C" void TextureScroll_SetSpeed(void *, f32, f32);
 extern "C" s32 ModelNode_SetTextureSet(...);
 extern "C" s32 TextureSet_AddHook(...);
-extern "C" s32 ModelNode_GetModel(...);
-extern "C" s32 TextureScroll_SetTexture(...);
-extern "C" s32 TextureSet_Create(...);
 class O6FBC80 {
 public:
     virtual void f08();
@@ -124,7 +122,6 @@ typedef struct O6FBC80 O6FBC80;
 
 #pragma dont_inline reset
 
-extern void TextureScroll_SetSpeed(void *, f32, f32);
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -206,7 +203,6 @@ extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 
-extern void TextureScroll_Update(void *);
 
 extern void *lbl_1_data_165AC8[];
 
@@ -370,11 +366,6 @@ extern void Stadium_SetShadowsByTime(void);
 extern void Stadium_TintBySky(void);
 extern void Stadium_UpdateScoreboard(void);
 extern void Stadium_WaitFiles(void);
-extern void fn_1_537C5C(void);
-extern void fn_1_6E5AC4(void);
-extern void fn_1_6E5ACC(void);
-extern void fn_1_6E5CE8(void);
-extern void fn_1_6E5CEC(void);
 extern void fn_1_6E82F4(void);
 void *lbl_1_data_165AC8[44] = {
     0, 0, (void *)KauffmanStadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,

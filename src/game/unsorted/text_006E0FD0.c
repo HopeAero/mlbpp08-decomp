@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 #include "engine/2d/update_task.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/menu/shop_menu_lists.h"
 #pragma cplusplus on
 const char *lbl_1_data_164544 = "pawameja3";
 const char *lbl_1_data_164550 = ".dat";
@@ -32,23 +34,6 @@ extern void SaveJob_StartRead(void);
 extern void SaveJob_StartWrite(void);
 extern void SaveJob_Update(void);
 extern void SaveJob_UpdateCheck(void);
-extern void fn_1_2EA00(void);
-extern void fn_1_2EA08(void);
-extern void fn_1_2EA0C(void);
-extern void fn_1_2EA14(void);
-extern void fn_1_2EA44(void);
-extern void fn_1_2EA54(void);
-extern void fn_1_2EA5C(void);
-extern void ExtrasSave_Destroy(void);
-extern void ExtrasSave_Release(void);
-extern void ExtrasSave_Write(void);
-extern void ExtrasSave_Read(void);
-extern void ExtrasSave_Close(void);
-extern void ExtrasSave_PackBuffer(void);
-extern void ExtrasSave_OnWriteDone(void);
-extern void ExtrasSave_ClearBuffer(void);
-extern void ExtrasSave_UnpackBuffer(void);
-extern void ExtrasSave_QueueWrite(void);
 void *lbl_1_data_164588[30] = {
     0, 0, (void *)ExtrasSave_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SaveJob_Update,
     (void *)ExtrasSave_Release, (void *)ExtrasSave_Write, (void *)SaveJob_StartWrite, (void *)ExtrasSave_Read,

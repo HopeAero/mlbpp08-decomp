@@ -3,6 +3,7 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/depth_clear.h"
 extern void *lbl_801469D0[];
 extern s32 gMeshPaneCount;
 
@@ -208,7 +209,6 @@ extern "C" void MeshPane_Draw(Model8001CBD4 *self) {
 
 
 
-extern "C" void Node_Insert(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

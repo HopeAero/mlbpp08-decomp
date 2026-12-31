@@ -10,10 +10,19 @@
 #include "pair.h"
 #include "game/match/announcer.h"
 #include "game/match/pitch_result.h"
+#include "game/league/league_main_menu.h"
+#include "game/league/league_match_card.h"
+#include "game/league/league_options_menu.h"
+#include "game/league/league_schedule.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/scroll_window.h"
 extern u32 lbl_1_data_12A150[];
-extern void *Window_New();
 extern void Window_SetImmediateDraw(void *, s32);
-extern void Window_FlushBatch(void *);
 extern void Window_AddText(void *, s32, u32, s32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
@@ -106,8 +115,6 @@ static inline BOOL InRange1B1C(s32 v) {
 extern u8 *gField;
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern void *SeasonTeamCell_New(void *, s32, u8);
-extern void *LeagueTeamNamePlate_New(void *, s32, s32, s32);
 #pragma cplusplus on
 extern "C" {
 /* Message and texture ids of the two result windows (LeagueMatchCard_SetState to LeagueScheduleMatchCard_BuildParts): they start
@@ -145,7 +152,6 @@ struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 class Obj399564 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma cplusplus reset
 extern void Math_ClearVec4(void *);
-extern void NumberText_SetColor(void *, s32);
 extern int League_IsSeasonKind(void);
 #pragma cplusplus on
 class Obj3979C4 { public: virtual void v08(s32); };
@@ -176,7 +182,6 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 #pragma pop
 
 extern s32 Pane_SetPos();
-extern s32 League_GetDay(void);
 #pragma cplusplus on
 class Obj38BB { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); };
 static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
@@ -194,8 +199,6 @@ static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
 class Obj3FD0C4 { public: virtual void vf08(s32); };
 static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
 #pragma cplusplus reset
-extern int League_IsMatchPlayed(s32 arg0);
-extern s32 League_GetMatchesPerDay(void);
 #pragma cplusplus on
 struct VCls39890C {
     virtual void vf08();
@@ -229,11 +232,9 @@ static inline u32 read12BE48(u8 *table, s32 offset) {
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern struct Unk399118 *LeaguePlayoff_GetMatch();
 extern void *memset(void *, int, u32);
-void* ModeMatch_Get(void);
 typedef struct { s32 f00, f04, f08, f0C, f10, f14, f18; } Unk3ABC14;
 extern Unk3ABC14 League_GetMatch(s32 arg0, s32 arg1);
 extern void *Picture_AddFromFile(void *, s32, u32, s32);
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern __declspec(section ".data") u32 gSavedTeams;
 extern __declspec(section ".data") u32 gSavedTeamSize[2];
@@ -503,13 +504,6 @@ extern "C" s32 Input_IsDownPressed(s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void League_SetMatchIndex(void *arg0);
-extern "C" void League_SetMatch(s32 arg0, s32 arg1, void *arg2);
-extern "C" void* League_GetMatchIndex(void);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 extern "C" void LeaguePlayoff_SetMatch(s32, s32, const Unk399118 *);
 
 #pragma cplusplus reset
@@ -522,11 +516,6 @@ extern "C" void LeaguePlayoff_SetMatch(s32, s32, const Unk399118 *);
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-extern "C" void *ModeMatch_Get(void);
-
-#pragma cplusplus reset
-extern void League_SetMatch(s32, s32, void *);
 extern u8 LeagueSettings_GetSeriesLength(void *);
 
 #pragma dont_inline on
@@ -568,12 +557,10 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 #pragma opt_strength_reduction on
 #pragma dont_inline on
 extern "C" {
-void *Node_AddChild(void *);
 void *Picture_AddFromFile(void *, s32, u32, s32); 
 void NumberText_SetAlign(void *, s32);
-void *LeagueTeamNamePlate_New(void *, s32, s32, s32); 
-void SeasonLayout_GetPicturePosition(void *, s32, s32); void *SeasonTeamCell_New(void *, s32, u8); 
-void *NumberText_Create(void *, s32, s32); void NumberText_SetColor(void *, s32); void NumberText_SetValue(s32, s32, s32, s32);
+void SeasonLayout_GetPicturePosition(void *, s32, s32);  
+  void NumberText_SetValue(s32, s32, s32, s32);
 }
 #define P(o) (*(void **)(self + (o)))
 
@@ -662,8 +649,6 @@ inline void hideAll_3946F4(S3946F4 *s) { s32 i; u8 *p; for (i = 0, p = (u8 *)s; 
 
 #pragma cplusplus on
 
-extern "C" void NumberText_SetSpacing(void *obj, s32 value);
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -678,17 +663,13 @@ extern "C" void NumberText_SetSpacing(void *obj, s32 value);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" { int League_IsMatchPlayed(s32); void League_SetMatchIndex(void *); }
+extern "C" {   }
 
 #pragma cplusplus reset
-
-int  League_IsMatchPlayed(s32 arg0);
 
 /* NONMATCHING: the two-word rodata copy differs by one addi. */
 
 #pragma use_lmw_stmw on
-
-extern void NumberText_SetSpacing(void *, s32);
 
 #pragma use_lmw_stmw reset
 
@@ -705,7 +686,6 @@ extern void NumberText_SetSpacing(void *, s32);
 #pragma dont_inline reset
 
 extern void *lbl_1_data_12A270[];
-extern void *Node_AddChild(void *);
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -717,7 +697,6 @@ extern "C" u32 lbl_1_data_12A170[];
 #pragma cplusplus reset
 
 extern void *lbl_1_data_12A22C[];
-extern void *LeagueMatchCard_Create(void *);
 
 #pragma cplusplus on
 class D397EEC { public: virtual ~D397EEC(); };
@@ -731,11 +710,6 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-void LeagueMainMatchCard_BuildBackground(void *);
-void LeagueMatchCard_BuildLayers(void *);
-void LeagueMainMatchCard_BuildParts(void *);
-
-extern s32 League_CountHeadToHeadGames(u8, u8);
 extern void LeagueMatchCard_SetMatch();
 
 void LeagueMainMatchCard_BuildBackground(void *arg0) {
@@ -856,7 +830,6 @@ void *LeagueScheduleMatchCard_Create(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *LeagueMatchCard_Destroy(void *arg0, s32 arg1);
 #pragma push
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
@@ -943,9 +916,7 @@ void LeagueScheduleMatchCard_Build(void *arg0) {
 }
 
 extern u32 lbl_1_data_12A150[];
-extern void *Window_New();
 extern void Window_SetImmediateDraw(void *, s32);
-extern void Window_FlushBatch(void *);
 extern void Window_AddText(void *, s32, u32, s32, u32);
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 void LeagueScheduleMatchCard_BuildBackground(void *arg0) {
@@ -1025,11 +996,9 @@ void League_SetMatchIndex(void *arg0) {
 }
 #pragma dont_inline reset
 
-void* League_GetMatchIndex(void);
 void* League_GetMatchIndex(void) { return gLeagueMatchIndex[0]; }
 
 extern int fn_1_268A50(void);
-extern int League_IsMatchPlayed(s32 arg0);
 s32 fn_1_398C6C(s32 arg0, s32 arg1) {
     Unk3ABC14 tmp = League_GetMatch(arg0, arg1);
     return tmp.f18;
@@ -1043,7 +1012,6 @@ void League_GetMatchTeams(s32 arg0, s32 arg1, s32* arg2, s32* arg3) {
 
 void League_StoreMatchScore(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     extern void LeagueGame_SetScore(Unk399118 *, s32, s32);
-    extern void League_SetMatch(s32, s32, void *);
     extern void League_MarkMatchPlayed(s32);
     extern void LeagueHeadToHead_AddResult(s32, s32);
     Unk399118 sp;
@@ -1084,7 +1052,6 @@ s32 League_IsOpeningMatch(void) {
 }
 
 u8 League_GetHeadToHeadGameNumber(void) {
-    s32 League_CountHeadToHeadGames(u8, u8);
     return League_CountHeadToHeadGames(gMatch[0x6DB], gMatch[0xF77]) + 1;
 }
 
@@ -1129,7 +1096,6 @@ s32 League_GetSeriesGameNumber(s32 arg0, s32 arg1) {
 void LeaguePlayoff_StoreMatchScore(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern Unk399118 *LeaguePlayoff_GetMatch();
     extern void LeaguePlayoff_SetMatch();
-    extern void LeaguePlayoff_MarkPlayed(s32, s32);
     extern void LeagueGame_SetScore(Unk399118 *, s32, s32);
     Unk399118 sp8;
 
@@ -1176,8 +1142,6 @@ extern "C" void* LeagueNumberInput_New(void* arg0, s32 arg1) {
 
 extern void *lbl_1_data_12A300[];
 extern void* memset(void*, int, unsigned long);
-extern s32 LeagueNumberInput_GetAnswer(void*);
-void LeagueNumberInput_SetValue(void* arg0, s32 arg1);
 void* LeagueNumberInput_Create(void* arg0) {
     u8* p = arg0;
     UpdateTask_Create(p);
@@ -1257,7 +1221,6 @@ void LeagueNumberInput_StepWait(s32* arg0) {
 }
 #pragma dont_inline reset
 Unk399118 *LeaguePlayoff_GetMatch();
-void LeaguePlayoff_MarkPlayed(s32, s32);
 void LeagueGame_SetScore(Unk399118 *arg0, s32 arg1, s32 arg2);
 
 void LeagueNumberInput_StepChange(void* arg0) {
@@ -1281,7 +1244,6 @@ void LeagueNumberInput_StepChange(void* arg0) {
 }
 
 void LeagueNumberInput_ChangeValue(void* arg0, s32 arg1) {
-    extern void LeagueNumberInput_SetValue(void*, s32);
     s32 v = *(s32*)((u8*)arg0 + 0x50);
     if (arg1 != 0) {
         v += *(s32*)((u8*)arg0 + 0x54);
@@ -1318,8 +1280,6 @@ void LeagueNumberInput_SetAnswer(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" s32 LeagueNumberInput_GetAnswer(void*);
-extern "C" void LeagueNumberInput_SetValue(void*, s32);
 extern "C" void LeagueNumberInput_SetStep(void*, s32);
 extern "C" void LeagueNumberInput_Close(void* arg0, s32 arg1) {
     u8* p;
@@ -1357,7 +1317,6 @@ extern void* LeagueNumberInput_Create(void*);
 #pragma push
 #pragma dont_inline on
 void LeagueNumberInput_SetLimits(void* arg0, s32 arg1, s32 arg2) {
-    extern void LeagueNumberInput_SetValue(void*, s32);
     u8* p = arg0;
     s32 v = *(s32*)(p + 0x50);
     *(s32*)(p + 0x5C) = arg2;
@@ -1376,11 +1335,7 @@ void LeagueNumberInput_Start(void *arg0) {
 }
 
 #pragma fp_contract off
-extern void Screen_AttachNodeAt(void);
 extern void LeagueMainMatchCard_Destroy(void);
-extern void LeagueMainMatchCard_Build(void);
-extern void LeagueMainMatchCard_SetMatch(void);
-extern void UpdateTask_End_4B1C(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
@@ -1390,13 +1345,10 @@ __declspec(section ".rodata") void *lbl_1_rodata_28078[6] = {
 };
 
 void LeagueNumberInput_Build(u8 *arg0, void *arg1) {
-    extern void *Node_AddChild(void *);
-    extern void *NumberText_Create(void *, s32, s32);
     extern void Pane_SetRoot(void *, s32);
     extern void NumberText_SetAlign(void *, s32);
     extern void *Screen_CreateButtonIcon(void *, u32);
     extern void Math_ClearVec4(void *);
-    extern void NumberText_GetDigitSize(void *, s16 *, s16 *);
     extern void ButtonIcon_GetSize(void *, f32 *);
     extern void Pane_SetPosXY(void *, f32, f32);
     extern const u32 lbl_1_rodata_28070[];
@@ -1425,7 +1377,6 @@ void LeagueNumberInput_Build(u8 *arg0, void *arg1) {
 #pragma fp_contract reset
 void *LeagueOptionsMenu_NewForSetup(void *arg0) {
     void *LeagueOptionsMenu_Create(void *);
-    void LeagueOptionsMenu_SetMode(void *, s32);
     void *p = Memory_New(0x2F40);
     if (p != 0) {
         p = LeagueOptionsMenu_Create(p);
@@ -1442,7 +1393,6 @@ void LeagueOptionsMenu_SetMode(void *arg0, s32 arg1) { *(s32*)((u8*)arg0 + 0x2BA
 
 void *LeagueOptionsMenu_New(void *arg0) {
     void *LeagueOptionsMenu_Create(void *);
-    void LeagueOptionsMenu_SetMode(void *, s32);
     void *p = Memory_New(0x2F40);
     if (p != 0) {
         p = LeagueOptionsMenu_Create(p);
@@ -1455,7 +1405,7 @@ void *LeagueOptionsMenu_New(void *arg0) {
     return p;
 }
 #pragma cplusplus on
-extern "C" { void LeagueOptionsMenu_SetMode(void *, s32); void *memset(void *, int, unsigned long); }
+extern "C" {  void *memset(void *, int, unsigned long); }
 
 void *lbl_1_data_12A1E8[17] = {
     0, 0, (void *)LeagueScheduleMatchCard_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,

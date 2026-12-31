@@ -1,8 +1,10 @@
 #pragma ipa file
 /* Functions from 0x80056D6C to 0x800580E8. */
 #include "common.h"
+#include "engine/math/mtx.h"
+#include "engine/math/skin.h"
+#include "engine/model/shape.h"
 
-extern void Mtx_SetIdentity(void *);
 
 #pragma push
 #pragma cplusplus on
@@ -100,14 +102,6 @@ extern s32 fn_80057120(s32 arg0, s32 arg1);
 extern s32 fn_80057160(s32 arg0, s32 arg1);
 extern s32 SkinBase_Destroy(s32 arg0, s32 arg1);
 extern s32 Skin_Destroy(s32 arg0, s32 arg1);
-extern void fn_8005810C(void);
-extern void fn_800581AC(void);
-extern void fn_800581C0(void);
-extern void fn_8005821C(void);
-extern void fn_80058230(void);
-extern void fn_800582B8(void);
-extern void fn_800582CC(void);
-extern void fn_80058328(void);
 
 #pragma fp_contract off
 
@@ -543,8 +537,6 @@ s32 Skin_Destroy(s32 arg0, s32 arg1) {
     return arg0;
 }
 
-extern void AnimKeys_ReadColors(s32, s32, s32, u8 *, u8 *);
-extern void AnimKeys_ReadScaled(s32, s32, s32, f32 *, f32 *, f32);
 
 typedef struct Matrix_800579D0 { f32 m[3][4]; } Matrix_800579D0;
 typedef struct BoneLinks_800579D0 { s8 left, right; } BoneLinks_800579D0; /* distance to the next bone, 0 = none */

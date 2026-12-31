@@ -5,8 +5,9 @@
 #include "game/match/cpu_sub_fielders.h"
 #include "game/match/cpu_sub_pinch_hitter.h"
 #include "game/match/cpu_sub_team.h"
+#include "game/roster/player_card.h"
+#include "game/system/mode_checks_and_memory.h"
 
-extern u32 Traits_HasPinchHitterRole(u32 *);
 extern u32 Traits_HasToughOut(void *);
 extern u32 Traits_HasOppositeField(void *);
 extern u32 Traits_HasSprayHitter(void *);
@@ -17,9 +18,6 @@ extern u32 Traits_HasPinchHitter(void *);
 extern u32 Traits_HasTwoStrikeWeakness(void *);
 extern u32 Traits_HasFirstPitch(void *);
 extern s32 Traits_GetSwing(void *);
-extern u32 Traits_HasDefensiveSubRole(u32 *);
-extern u32 Traits_HasPinchRunnerRole(u32 *);
-extern u32 Bases_GetMask(void);
 /* How well each kind of pitcher (row) does each pitching job (column). */
 extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
@@ -508,7 +506,6 @@ SubstituteCondition sPinchHitPlayerConditions[16] = {
     CpuSub_AcceptAlways_2394DC, CpuSub_HasBetterContactBat, CpuSub_HasContactBatGoodBackup, CpuSub_HasContactBatFairBackup, CpuSub_HasContactBatPoorBackup, CpuSub_HasBetterPowerBat, CpuSub_HasPowerBatGoodBackup, CpuSub_HasPowerBatFairBackup,
     CpuSub_HasPowerBatPoorBackup, CpuSub_CanHitForPitcher, CpuSub_IsPitcherBattingInLastInning, CpuSub_IsTiredPitcherBatting, CpuSub_IsExhaustedPitcherBatting, fn_1_2399E4, CpuSub_IsBatterSubstitute, CpuSub_HasOverduePinchHitter
 };
-extern s32 Match_GetFieldingLead(void);
 
 static inline s32 hasFieldersLeft(void) {
     return CpuSub_CountFieldersLeft() != 0;

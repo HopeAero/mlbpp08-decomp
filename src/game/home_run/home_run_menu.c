@@ -11,6 +11,23 @@
 #include "game/match/hud/replay_overlay.h"
 #include "game/match/match_setup.h"
 #include "game/match/result_scene.h"
+#include "engine/file/file_data.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/home_run/home_run_menu.h"
+#include "game/life/life_trait_panel.h"
+#include "game/menu/display_style_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_pack.h"
+#include "game/roster/player_sheet.h"
+#include "game/roster/player_table.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/number_text.h"
 extern int fn_1_32EEF0(u8 c);
 extern int fn_1_32EEA0(u8 c);
 extern u8* gHomeRunMode[];
@@ -54,10 +71,7 @@ class V3303DC { public: virtual void v08(); virtual void v0C(); virtual void v10
 class V32FBDC { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0(int, int); };
 #pragma cplusplus reset
 extern unsigned char fn_1_33040C(unsigned char *p);
-void fn_1_32FC68(u8);
 extern void *MainSavePort_New(void *, s32);
-extern s32 fn_1_DA32C(void *);
-extern void Scene_ShowBackground(void *);
 extern void HomeRunMenu_BuildParts(void *);
 extern void *HomeRunMenu_Create(void *);
 #pragma cplusplus on
@@ -201,8 +215,6 @@ static inline s32 Ovl1E8Ok(void) {
     return 0;
 }
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 
 extern int Screen_SetState();
 #pragma cplusplus on
@@ -225,7 +237,6 @@ extern "C" s32 SavePort_IsBusy(void *);
 
 #pragma cplusplus reset
 
-extern void *Player_Create(void *);
 #pragma pool_data on
 
 #pragma pool_data reset
@@ -241,7 +252,6 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 
 #pragma cplusplus reset
 
-extern void MenuScreen_Build(void *);
 
 #pragma cplusplus on
 #pragma optimize_for_size on
@@ -295,9 +305,7 @@ extern "C" void *Screen_GetLayer(void *, s32);
 extern void *PlayerTable_GetById();
 
 void *Roster_GetTeamSlot(u32 arg0, u32 arg1);
-s32 Roster_GetTeamPlayerIdAt(u8 arg0, s16 arg1);
 
-extern void DisplayStyle_Reset(void);
 
 #pragma peephole off
 
@@ -311,8 +319,6 @@ extern void DisplayStyle_Reset(void);
 
 #pragma opt_propagation reset
 
-extern s32 Roster_CountTeamPlayers(u8);
-extern s32 Roster_GetTeamPlayerIdAt(u8, s16);
 
 extern s8 *gGameState;
 
@@ -1112,10 +1118,8 @@ static inline void SetSlotFromOrder(u8 *dst, u8 *team, s32 order) {
 #pragma inline_depth(8)
 
 #pragma pop
-extern u8 Player_GetRecordTeam(void *);
 
 extern s32 Match_IsLeagueMode(void);
-extern void *Season_GetCalendar(void);
 extern s32 Season_IsAllStarDay(void *);
 extern s32 *League_GetSaveData(void);
 extern u8 *gMatchSeasonTotals;
@@ -1192,7 +1196,6 @@ extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsLifeMode(void);
 extern s32 *League_GetSaveData(void);
-extern void *Season_GetCalendar(void);
 extern s32 Season_IsAllStarDay(void *);
 typedef struct { u8 pad0[8]; u16 v; u8 padA[0x48]; } Player_32BBE0;
 typedef struct { Player_32BBE0 p[0x2C]; } Team_32BBE0;
@@ -1221,7 +1224,6 @@ extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsLifeMode(void);
 extern s32 *League_GetSaveData(void);
-extern void *Season_GetCalendar(void);
 extern s32 Season_IsAllStarDay(void *);
 typedef struct { u8 pad0[0xA]; u16 v; u8 padC[0x46]; } Player_32BDB8;
 typedef struct { Player_32BDB8 p[0x2C]; } Team_32BDB8;
@@ -1593,8 +1595,6 @@ void fn_1_32EDD4(void) {
 }
 
 extern u8* gHomeRunMode[];
-extern s32 Input_GetControllerType(s32);
-extern u8* HomeRunMode_GetPlayerData(void);
 extern void HomeRunMode_ClearMarks(void);
 void fn_1_32EDE8(void) {
     HomeRunMode_ClearMarks();
@@ -1670,7 +1670,6 @@ void HomeRunMode_StartTry(void) {
     extern u8 *gHomeRunMode[];
     extern s8 *gGameState;
     extern u8 *gAtBat;
-    extern void DisplayStyle_Reset(void);
     u8 v; u8 on;
     Flags32EF98 *f;
     if (*(u16 *)(gHomeRunMode[0] + 0xFF0) < 0xFFFF) {
@@ -1713,19 +1712,12 @@ typedef struct {
 typedef struct { u8 d[0xB0]; } Big32F0E8;
 typedef struct { u32 a; u32 b; } Small32F0E8;
 typedef struct { u8 x0; u8 x1; u16 a[10]; u8 x16; u8 pad17; u16 x18; u8 x1a; u8 x1b; u8 pad1c[4]; s32 x20; u8 x24; } Info32F0E8;
-extern u8 *HomeRunMode_GetCurrentResult(void);
-extern u8 *HomeRunMode_GetSettings(void);
-extern u8 Player_GetRecordTeam(void *);
-extern void Player_Pack(void *, void *);
 extern void Player_GetRoleSettings(void *, void *);
 extern u8 *Lineup_GetPlayerInRow(u8, s16);
 extern s32 Lineup_GetStarterCount(u8);
 extern void Match_BuildMlbTeam(s32, u8);
 extern void Match_BuildTeamFromList(u8, void *, u16, void *);
 extern s32 Player_GetSavedNameLetter(void *, s32);
-extern s32 Player_GetOriginIcon(void *);
-extern s32 Player_GetPlateBack(void *);
-extern s32 Player_GetId(void *);
 extern s32 PackedPlayer_GetMainPosition(void *);
 extern void Player_SetRecordTeam(void *, u8);
 extern s32 Player_GetPower(void *);
@@ -1877,9 +1869,6 @@ void *HomeRunMenu_New(void *arg0) {
     return p;
 }
 #pragma cplusplus on
-extern "C" u8 *HomeRunMode_GetSettings(void);
-extern "C" s32 Scene_GetPrevious(...);
-extern "C" s32 MenuScreen_Create(...);
 extern "C" u8 lbl_1_data_125D30[];
 /* Starts the first screen of Home Run mode, with the cursor on the part he comes from. */
 void * HomeRunMenu_Create(void * self_) {
@@ -1941,7 +1930,6 @@ void * HomeRunMenu_Create(void * self_) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
-extern "C" void MenuScreen_Destroy(void *, s32);
 /* Deletes the first screen of Home Run mode. */
 extern "C" void *HomeRunMenu_Destroy(void *arg0, s32 arg1) {
     long off;
@@ -2011,7 +1999,6 @@ extern "C" void HomeRunMenu_BuildStep(V32FBDC *arg0) {
 #pragma cplusplus reset
 
 extern u8 lbl_1_bss_12080;
-void fn_1_32FC68(u8);
 void fn_1_32FC68(u8 arg0) {
     lbl_1_bss_12080 = arg0;
 }
@@ -2024,7 +2011,6 @@ class B32FC74 { public: virtual void m00(); virtual void m01(); virtual void m02
 static inline void vA32FC74(void *o, s32 a) { ((A32FC74 *)o)->m2(a); }
 static inline void vB32FC74(void *o, s32 a, s32 b) { ((B32FC74 *)o)->mC0(a, b); }
 #pragma cplusplus reset
-u8 *HomeRunMode_GetSettings(void);
 void Picture_SetPalettes(void *, void *);
 void YesNoWindow_Open(void *, s32, s32);
 u32 Engine_GetFrameCount(void);
@@ -2111,13 +2097,6 @@ void HomeRunMenu_Update(u8 *self) {
 #pragma dont_inline reset
 typedef struct V3303DC V3303DC;
 void fn_1_3303DC(V3303DC *arg0);
-u8 *HomeRunMode_GetSettings(void);
-u8 *HomeRunMode_GetPlayerData(void);
-u8 *HomeRunMode_GetPointsRow(s32);
-u8 *HomeRunMode_GetClubRow(s32);
-u8 *HomeRunMode_GetClubPointsRow(s32);
-s32 YesNoWindow_IsWaiting(void *);
-s32 YesNoWindow_ReadAnswer(void *);
 void HomeRunSave_Pack(void);
 s32 HomeRunSave_GetBuffer(void);
 void MainSavePort_StartWrite(void *, s32, s32, s32);
@@ -2254,8 +2233,8 @@ struct S330568 {
     s32 x3d60[10]; N330568 x3d88[2]; s32 x3d98[2]; void *x3da0[2];
 };
 extern "C" {
-void Screen_AddHelpItem(void *, s32); void Screen_AddHelpButton(void *, s32, s32); void Screen_AddPicture(void *, s32, s32, s32);
-void Screen_AddTitle(void *, s32, s32); void *Screen_GetLayer(void *, s32); void FileData_LoadPalette(void);
+ void Screen_AddHelpButton(void *, s32, s32); 
+ void *Screen_GetLayer(void *, s32); 
 void NumberText_SetAlign(void *, s32); void *NumberText_CreateWithStyle(void *, void *, u8); void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 }
@@ -2383,7 +2362,6 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
 }
 #pragma cplusplus reset
 
-extern "C" u8 *HomeRunMode_GetSettings(void);
 extern "C" int Node_IsVisible(void *);
 /* Darkens the options that cannot be used: save without changes and erase without records. */
 extern "C" void HomeRunMenu_ShadeOptions(u8 *arg0) {
@@ -2422,6 +2400,5 @@ V12D s_2F63B4_src2 = { 0, -1, 1 };
 V12D s_2F63B4_src3 = { 0, -1, 1 };
 V12D s_2F63B4_src4 = { 0, -1, 1 };
 V12D s_2F63B4_src5 = { 0, -1, 1 };
-extern void *Season_GetCalendar(void);
 extern s32 Season_IsAllStarDay(void *);
 extern s32 *League_GetSaveData(void);

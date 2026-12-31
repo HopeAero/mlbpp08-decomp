@@ -7,6 +7,9 @@
 #include "game/match/field/fielder_speed_and_look.h"
 #include "game/match/field/play.h"
 #include "game/match/field/umpire.h"
+#include "game/league/league_info_menus.h"
+#include "game/league/league_options_menu.h"
+#include "game/system/mode_checks_and_memory.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -478,7 +481,6 @@ public:
 
 #pragma dont_inline reset
 
-void* League_GetSaveData(void);
 
 #pragma cplusplus on
 #define DEL3957E8(p) if (p) { delete p; p = 0; }
@@ -603,7 +605,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma peephole reset
 
-extern s32 LeaguePlayoff_HasMatch(s32, s32, s32);
 static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
     s32 j;
     for (j = 0; j < 2; j++) {
@@ -2687,7 +2688,6 @@ extern f32 gDeadBallSlowdown;
 extern void Math_GetStickForDir(u16, s16 *, s16 *);
 extern u8 Fielder_IsAtGoal(u32);
 extern u8 Fielder_IsNearGoal(u32);
-extern s32 Practice_IsFielding(void);
 
 static inline void slow_3BB728(Fielder_3B7A7C *man, f32 rate) {
     man->stickX = man->stickX * rate;

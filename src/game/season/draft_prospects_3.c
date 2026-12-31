@@ -5,12 +5,17 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "engine/gfx/random.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_code.h"
+#include "game/season/day_simulator.h"
+#include "game/season/message_queue.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/text_window.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
 /* Layout ids (file 0x714) of the gauge set up by BracketSegment_PlaceFirst and BracketSegment_Place: start/end pairs, then positions per kind. */
-extern s32 Season_GetCalendar(void);
-extern void *TalkLog_Get(void);
 #pragma cplusplus on
 struct Obj5DAE4C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -233,7 +238,6 @@ extern "C" void SpeechFiles_Request(void *, s32);
 extern "C" void SpeechFiles_FreeOldest(void *);
 extern "C" void Script_Destroy(void *, s32);
 extern "C" void CardEntryList_Destroy(void *, s32);
-extern "C" void ListCursor_Destroy(void *, s32);
 class Cls5E4A04 { public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
     virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
@@ -243,7 +247,6 @@ class Cls5E4A04 { public:
 
 typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
 
-extern void *Season_GetUserTeam(void);
 #pragma cplusplus on
 class Obj5D3D7C;
 typedef void (Obj5D3D7C::*Obj5D3D7CFn)();
@@ -519,7 +522,6 @@ public:
 
 #pragma dont_inline reset
 
-int Random_GetBelow();
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma opt_common_subs off
@@ -632,7 +634,6 @@ int Random_GetBelow();
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-s32 Season_GetCalendar(void);
 
 #pragma optimize_for_size on
 #pragma dont_inline on
@@ -668,7 +669,6 @@ s32 Season_GetCalendar(void);
 
 #pragma cplusplus reset
 
-s32 Season_GetCalendar(void);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -754,7 +754,6 @@ extern s32 Input_IsAcceptPressed(s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-s32 Fade_SetColorVector(void *arg0);
 
 #pragma dont_inline on
 
@@ -869,7 +868,6 @@ public:
 };
 typedef void (Cls5E00F0::*Fn5E00F0)();
 extern "C" {
-s32 Season_GetCalendar(void);
 }
 
 #pragma cplusplus reset
@@ -980,7 +978,6 @@ void ScriptCompare_GetTest(fn_1_1B812C_vec *arg0, fn_1_1B812C_vec *arg1);
 
 extern void *Script_Create(void *);
 extern void CardEntryList_Create(void *);
-extern void ListCursor_Create(void *);
 extern void *lbl_1_data_1527F0[];
 extern void *lbl_1_data_152790[];
 void *SpeechWindow_Create(void *arg0) {
@@ -1012,7 +1009,6 @@ void *SpeechWindow_Destroy(void *arg0, s32 arg1) {
 }
 
 extern void fn_1_5E6984(void *);
-extern void *SpeechFiles_New(void *);
 void SpeechWindow_Build(void *arg0) {
     fn_1_5E6984(arg0);
     M2C_FIELD(arg0, void **, 0x68) = SpeechFiles_New(arg0);
@@ -1114,7 +1110,6 @@ void fn_1_5E466C(void) {
 
 #pragma cplusplus on
 extern "C" s32 ScriptCmd_WaitInsert(u8 *arg0) {
-    extern s32 fn_1_7A70C(void);
     s32 done;
     if ((*(Cls5E4670 **)(arg0 + 0x64))->vf14C() == 0) {
         return 0;
@@ -1176,8 +1171,6 @@ extern "C" s32 ScriptCmd_IsPlaceLoaded(u8 *arg0) {
     return 1;
 }
 
-extern "C" s32 TextWindow_SetChoiceRow(...);
-extern "C" s32 ListCursor_GetIndex(...);
 extern "C" s32 CardEntryList_Clear(...);
 #pragma cplusplus reset
 #pragma dont_inline on
@@ -1252,9 +1245,6 @@ extern "C" void fn_1_5E4A54(u8 *arg0) {
 s32 ScriptCmd_NoCheck(void) { return 0; }
 
 #pragma cplusplus on
-extern "C" s32 Input_IsLogPressed(void);
-extern "C" s32 Input_IsLogHeld(void);
-extern "C" s32 fn_1_7A70C(void);
 #pragma dont_inline off
 /* runs the current command's check; when it's done, steps past the command and its arguments */
 extern "C" void Script_UpdateCommand(Script5E4A70 *arg0) {
@@ -1510,10 +1500,6 @@ class Cls5E57A0 { public:
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 ListCursor_SetIndex(...);
-extern "C" s32 ListCursor_SetColumns(...);
-extern "C" s32 ListCursor_SetCount(...);
-extern "C" s32 ListCursor_SetOrientation(...);
 extern "C" s32 fn_1_5E6D10(...);
 extern "C" s32 CardEntryList_Add(...);
 extern "C" s32 Script_GetPosition(...);
@@ -1812,7 +1798,6 @@ void *lbl_1_data_152790[24] = {
     (void *)0xffffffff, (void *)ScriptCmp_LessEqual, (void *)0x33
 };
 
-extern void fn_1_458588(void);
 void *lbl_1_data_1527F0[18] = {
     0, 0, (void *)SpeechWindow_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SpeechWindow_Update, (void *)SpeechWindow_End,
     0, 0, (void *)SpeechWindow_Build, (void *)Script_RunCommand, (void *)Script_UpdateCommand, (void *)Script_NextCommand, (void *)fn_1_458588,

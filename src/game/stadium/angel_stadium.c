@@ -2,6 +2,16 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/model/model_node.h"
+#include "engine/model/texture_set.h"
+#include "engine/system/scene.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/firework_burst.h"
+#include "game/stadium/fireworks.h"
+#include "game/stadium/stadium.h"
 
 extern void Task_Kill(void *);
 
@@ -19,7 +29,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 }
 #pragma cplusplus reset
 
-extern void Stadium_HideUnseenParts(void *);
 extern void *lbl_1_data_165B90[];
 extern u8 *gMatch;
 extern s32 Stadium_IsHomeTeamBatting(void *);
@@ -39,12 +48,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
-extern void Stadium_Build();
-extern void *Fountains_Open(void *, void *, void *, void *);
-void Fountains_SetFlow(void *arg0, f32 arg1, f32 arg2);
-extern void *Scene_GetCamera(void *, s32);
-extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 typedef struct { u8 pad[0x272]; u8 leftStadium; u8 pad2[0x2D6F]; u8 outOfSight; } Unk13648;
@@ -56,16 +59,12 @@ extern void PlayCamera_UpdateHomeRunTrot(void *);
 extern s32 PlayCamera_TryCutGameEndingTrot(void *);
 extern void PlayCamera_Approach(void *, f32);
 extern void PlayCamera_StartHomeRunThirdBase(void *);
-extern void Stadium_Release(void *);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
         *slot = 0;
     }
 }
-extern void TextureScroll_Init(void);
-extern void TextureScroll_Destroy();
 
 #pragma function_align 4
 
@@ -73,7 +72,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
 extern void Fountains_UpdateRun();
@@ -95,15 +93,6 @@ extern void Fountains_UpdateStop();
 extern void Stadium_RequestFiles(void *);
 extern void FileList_AddFile(void *, s32);
 
-#pragma cplusplus on
-extern "C" s32 Fireworks_Open(s32 arg0, s32 arg1, s32 arg2);
-extern "C" void Fireworks_SetArea(void *arg0, f32 *arg1, f32 *arg2);
-extern "C" void Fireworks_SetSize(void *arg0, f32 arg1, f32 arg2);
-extern "C" void Fireworks_SetPace(void *arg0, s32 arg1, s32 arg2);
-extern "C" void Fireworks_SetOn(u8 *arg0, s32 arg1);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline off
@@ -122,12 +111,8 @@ extern "C" void Fireworks_SetOn(u8 *arg0, s32 arg1);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern "C" void TextureScroll_SetSpeed(void *, f32, f32);
 extern "C" s32 ModelNode_SetTextureSet(...);
 extern "C" s32 TextureSet_AddHook(...);
-extern "C" s32 ModelNode_GetModel(...);
-extern "C" s32 TextureScroll_SetTexture(...);
-extern "C" s32 TextureSet_Create(...);
 class O6FBC80 {
 public:
     virtual void f08();
@@ -146,8 +131,6 @@ static inline void F18_6FBC80(O6FBC80 *o) { o->f18(); }
 typedef struct O6FBC80 O6FBC80;
 
 #pragma dont_inline reset
-
-extern void TextureScroll_SetSpeed(void *, f32, f32);
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -230,8 +213,6 @@ extern "C" void PlayCamera_StartHomeRunTrot(void *);
 
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
-
-extern void TextureScroll_Update(void *);
 
 #pragma dont_inline off
 
@@ -528,22 +509,8 @@ void *fn_1_6FFC34(void *arg0, s32 arg1) {
     return AngelStadium_Destroy((u8 *)arg0 - 0x40, arg1);
 }
 
-extern void Stadium_ChangeWind(void);
-extern void Stadium_CreateCrowd(void);
-extern void Stadium_CreateVideoBoard(void);
 extern void Stadium_RunStep(void);
-extern void Stadium_SetClosedRoofLights(void);
-extern void Stadium_SetFloodlightsByTime(void);
-extern void Stadium_SetLampGlowByTime(void);
-extern void Stadium_SetPieceDrawMode(void);
-extern void Stadium_SetShadowsByTime(void);
-extern void Stadium_TintBySky(void);
-extern void Stadium_UpdateScoreboard(void);
 extern void Stadium_WaitFiles(void);
-extern void fn_1_537C5C(void);
-extern void fn_1_6E5ACC(void);
-extern void fn_1_6E5CE8(void);
-extern void fn_1_6E5CEC(void);
 void *lbl_1_data_165B90[46] = {
     0, 0, (void *)AngelStadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,
     (void *)AngelStadium_Release, 0, 0, (void *)fn_1_6FFC34, (void *)PlayCamera_StartInjuryView,

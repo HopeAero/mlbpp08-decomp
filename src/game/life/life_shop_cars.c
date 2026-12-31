@@ -2,6 +2,13 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "engine/gfx/random.h"
+#include "game/life/life_career.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_player.h"
+#include "game/life/life_position_panel.h"
+#include "game/season/player_generator.h"
+#include "game/season/season_setup_and_calendar.h"
 #pragma cplusplus on
 class Unk4CE03C {
 public:
@@ -31,10 +38,8 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
-void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -105,7 +110,6 @@ extern "C" {
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-extern u16 Life_GetPlayerId(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -115,7 +119,6 @@ extern u16 Life_GetPlayerId(void);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-extern s32 Life_GetPlayerTeam(void);
 
 #pragma dont_inline reset
 
@@ -166,18 +169,10 @@ extern s32 Life_GetPlayerTeam(void);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Season_GetToday(void);
-#pragma cplusplus reset
-#pragma cplusplus on
 struct V4C7F20 { virtual s32 vf08(); virtual s32 vf0C(); virtual s32 vf10(u16 id); };
-extern "C" s32 Life_IsPlayerInMinors(void);
-extern "C" s32 Life_GetPlayerTeam(void);
-extern "C" u16 Life_GetLastPitchDay(void);
-extern "C" void *Season_GetCalendar(void);
 extern "C" s32 Season_IsInPeriod(void *, s32, s32);
 extern "C" s32 Schedule_HasTeamGame(s32, s32);
 extern "C" s32 Season_GetNextDay(void *, s32);
-extern "C" u16 Life_GetPlayerId(void);
 extern "C" V4C7F20 *fn_1_CD824(void);
 #pragma push
 #pragma dont_inline off
@@ -208,11 +203,6 @@ static inline s32 L4C7F20_CountDays(void) {
 #pragma pop
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" u16 Life_GetPlayerId(void);
-
-#pragma cplusplus reset
-
 #pragma function_align 4
 
 #pragma function_align reset
@@ -228,9 +218,6 @@ extern "C" u16 Life_GetPlayerId(void);
 extern "C" u32 lbl_1_data_138588[];
 extern "C" u32 lbl_1_data_1385B8[];
 extern "C" u32 lbl_1_data_1385C4[];
-extern "C" s32 LifeSeason_GetShopSeed(void);
-extern "C" void Random_SetSecondSeed(s32);
-extern "C" s32 Random_GetSecondBelow(s32);
 /* a list of numbers kept in blocks of 64; the first block is inside the list and the others hang from it in a ring */
 struct Deleted_4CC068 { virtual void remove(s32); };
 struct Block_4CC068 {

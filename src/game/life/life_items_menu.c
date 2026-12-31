@@ -6,6 +6,22 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pause_menu.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_contact_panel.h"
+#include "game/life/life_family_name_menu.h"
+#include "game/life/life_place_picture.h"
+#include "game/life/life_player.h"
+#include "game/life/life_talk_match.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/season_save.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
+#include "game/ui/text_window.h"
 extern void *lbl_1_data_1358F0[];
 #pragma cplusplus on
 struct D6A40_Del {
@@ -64,7 +80,6 @@ extern void CursorFrame_FitPictureFromFile(void *, s32, void *, s32);
 extern void *CursorFrame_New(s32, s32);
 extern void Math_ClearVec4(void *);
 extern void *Vec_AddSelf(void *, void *);
-extern void Text_AppendLetters(void *, void *, s32);
 extern void LifeItemFocus_PlaceOnRow(void *, s32);
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } Flag0;
 extern void *CursorFrame_NewOnPicture(void *, s32, s32, void *);
@@ -74,14 +89,11 @@ extern u8 atoi(void *);
 void Picture_LoadAtMark(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern char lbl_1_data_1358EC[];
 typedef struct { u16 a, b; } Rod2A498;
-extern s32 Text_GetEndLength(void *);
 extern void *LifeText_Get();
-extern void Text_CopyLimited(void *, void *, s32);
 extern void LifeItemSlot_Empty(void *, s32);
 extern void LifeItemIcon_IsShaded(u8 *, s32);
 extern void Node_IsVisible(void *, s32);
 extern void LifeItemIcon_SetFrameVisible(void *, int);
-extern s32 Life_IsAtHome(void);
 extern void LifeItemFocus_UpdateFillHint(void *);
 extern u16 LifeItemFocus_GetEquipIndex(void *);
 extern void Life_ClearEquippedItem(u16);
@@ -107,7 +119,6 @@ extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 void Math_ClearVec4(void *);
 extern void Task_Start(void *, s32, s32);
-extern void *SeasonScreen_Create(void *);
 extern void *lbl_1_data_1359E0[];
 void *LifeItemActions_Create(void *);
 void *LifeItemButtons_Create(void *);
@@ -120,12 +131,10 @@ void LifePropertyFocus_PlaceCursor(void *, s32);
 extern void ListCursor_Create(void *);
 extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void SeasonScreen_Destroy(void *, s32);
 extern void SeasonScreen_Build(void *);
 extern void Screen_SetState(void *, s32);
 void *LifeCarPlace_Create(void *arg0);
 void *LifeCarPlace_Destroy(void *arg0, s32 arg1);
-extern void fn_1_E4D1C(void *);
 extern void *Math_SetPoint(void *, f32, f32);
 extern void Math_CopyPoint(void *, void *);
 extern void LifeItemFocus_PlaceCursor(void *, s32, void *);
@@ -223,8 +232,6 @@ void LifePropertyButtons_Build(void *p, s32 arg1);
 s32 LifePropertyButtons_GetScene(u8 *arg0);
 extern void LifePropertyMenu_BuildQuestion(void *);
 extern void LifePropertyMenu_ShowDescription(void *);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 extern void SeasonScreen_Refresh(void *);
 extern void LifeItemsMenu_BuildRoots();
 extern void LifeItemsMenu_BuildFrames();
@@ -704,8 +711,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
-extern "C" s32 YesNoWindow_IsWaiting(void *);
-extern "C" s32 YesNoWindow_ReadAnswer(void *);
 extern "C" void Screen_SetState(void *, s32);
 /* each frame: waits for the box to close, moves between the pages and answers the buttons */
 extern "C" void LifePropertyMenu_Update(void *arg0) {
@@ -962,9 +967,7 @@ void LifePropertyMenu_DrawLabels(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 /* Writes how many things there are at home and how many fit. */
 void LifePropertyMenu_BuildItemCount(void *p) {
-    extern void *NumberText_Create(void *, s32, s32);
     extern void NumberText_SetAlign(void *, s32);
-    extern void NumberText_SetColor(void *, s32);
     extern void NumberText_SetValue(void *, s32, s32, s32);
     extern void NumberText_SetSymbol(void *, s32);
     extern int Life_CountHomeItems();
@@ -1305,8 +1308,6 @@ extern "C" void LifeCarsView_RemoveCar(void *self, u8 i) {
 
 extern "C" {
 void LifePropertyMenu_ReadPlaces(void *, u32, s32);
-void *LifeContactBook_Get(void);
-s32 LifeContactBook_GetCount(void *);
 s32 *LifeContactBook_GetAt(void *, s32);
 s32 LifeContact_GetFace(void);
 void LifePropertyMenu_NextPlace(f32 *__restrict origin, u32 columns, f32 *out, u8 *column, u8 *row, f32 stepX, f32 stepY);
@@ -2073,8 +2074,6 @@ extern "C" void LifeBagSlots_Release(void *);
 extern "C" void LifeHomeItems_Release(u8 *);
 extern "C" void LifeItemActions_Release(void *);
 extern "C" void LifeItemFocus_Release(u8 *);
-extern "C" void Life_UpdateLookGear(void);
-extern "C" void fn_1_E4D1C(void *);
 struct D42B918 { virtual ~D42B918(); };
 struct H42B918 { u8 p0[0x2F38]; D42B918 *a[12]; u8 p1[0x49A8 - 0x2F68]; D42B918 *b[2]; };
 /* Frees everything the screen of the player's equipment, bag and things at home built. */
@@ -2256,7 +2255,6 @@ extern "C" void *LifeItemsMenu_New(void *arg0) {
 #pragma  cplusplus on
 struct V42BFAC { virtual void v8(); virtual void vC(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0(s32, s32); };
 typedef struct { u8 p0 : 4; u8 f8 : 1; u8 p1 : 2; u8 f1 : 1; } F42BFAC;
-extern "C" s32 Window_IsMoving(void *);
 extern "C" s32 LifeItemFocus_Move(void *, u8);
 extern "C" s32 LifeItemFocus_GetZone(void *);
 extern "C" void LifeItemsMenu_Accept(u8 *);
@@ -2587,36 +2585,16 @@ s32 LifeItemText_ReplaceMark(u16 *arg0, u16 *arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma legacy_struct_alignment on
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -2628,14 +2606,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void *);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 extern const u8 lbl_1_rodata_2A4D4[12];
 extern const u8 lbl_1_rodata_2A4E0[336];
 const s32 lbl_1_rodata_2A4C8[3] = { 3998, 0x40000084, 0 };
@@ -3353,9 +3323,7 @@ void LifeItemEntry_Copy(u16 *__restrict dst, u16 *__restrict src)
 }
 
 extern void *LifeItem_TakeMedicine(void *);
-extern void fn_1_46A420(void);
 extern void Life_SetPasswordItemUsed(s32);
-extern void *LifeSceneQueue_Get(void);
 extern void LifeSceneQueue_Add(void *, s32);
 extern void LifeItemsMenu_OpenNotice(u8 *, s32, s32, s32);
 #pragma dont_inline on
@@ -3865,7 +3833,6 @@ extern void LifeHomeItems_RefreshCount(void *);
 extern s32 Life_RemoveHomeItem(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern u8 LifeHomeItems_CountRows(void *);
-extern void ScrollBar_SetCount(void *, s32);
 /* Takes a thing out of the house. */
 void LifeHomeItems_Remove(void *arg0, u16 arg1) {
     Life_RemoveHomeItem((void *)arg1);
@@ -3965,10 +3932,8 @@ void LifeHomeItems_BuildCells(void *arg0, void *arg1, void *arg2, void * __restr
 #pragma dont_inline off
 typedef struct { s32 a, b, c; } T42F90C;
 
-extern void *NumberText_Create(void *, s32, s32);
 extern int Life_CountHomeItems();
 extern void NumberText_SetSymbol(void *, s32);
-extern void NumberText_SetColor(void *, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void Pane_SetPos(void *, void *);
 extern void Layout_LoadPoint(void *, s32, s32);
@@ -4121,7 +4086,6 @@ void LifeHomeItems_BuildWindow(s32 arg0, s32 arg1, f32 *__restrict arg2, f32 *__
 
 void *ScrollBar_Add(void *, void *, u8, s32, s32, s32, s32, s32, f32);
 void *fn_1_10D1C(void *);
-void ScrollBar_SetPos(void *, f32, f32);
 
 /* Adds the sheet that slides with the things of the house. */
 void LifeHomeItems_BuildSheet(void *arg0) {
@@ -4198,7 +4162,6 @@ void LifeHomeItems_BuildScrollBar(void *arg0, void *arg1, void *arg2) {
 
 void *ScrollBar_Add(void *, void *, u8, s32, s32, s32, s32, s32, f32);
 void *fn_1_10D1C(void *);
-void ScrollBar_SetPos(void *, f32, f32);
 
 /* Tells whether no more things fit in the house. */
 int LifeHomeItems_IsFull(u8 *arg0) {
@@ -4353,7 +4316,6 @@ void LifeItemFocus_BuildCursors(void *arg0, void *arg1) {
 #pragma cplusplus on
 extern "C" void LifeItemTextLink_Init(void *, s32);
 extern "C" void LifeItemFocus_Start(u8 *);
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 /* Joins the cursor to all the parts of the screen of items. */
 extern "C" void LifeItemFocus_Init(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, s32 arg6) {
     u8 *self = (u8 *)arg0;
@@ -4792,7 +4754,6 @@ u16 LifeItemFocus_GoRowDown(u8 *arg0) {
     return n / 6;
 }
 
-extern void ScrollBar_SetPosition(void *, s32, s32);
 /* Passes the cursor to the row above, or to the first ones. */
 u16 LifeItemFocus_GoRowUp(u8 *arg0, int arg1) {
     u8 x = 1;
@@ -4829,7 +4790,6 @@ extern "C" void LifeItemFocus_SlideUp(u8 *arg0, int arg1) {
 }
 #pragma cplusplus reset
 
-extern void ScrollBar_SetPosition(void *, s32, s32);
 #pragma cplusplus on
 /* Slides the things of the house one row down. */
 extern "C" void LifeItemFocus_SlideDown(u8 *arg0) {
@@ -5177,9 +5137,7 @@ void *LifeLoadMenu_Destroy(void *arg0, s32 arg1) {
 }
 
 extern void fn_1_14348(void *);
-extern void *SeasonSaveReader_Get(void);
 extern void SeasonSaveReader_StartCheck(void *, s32);
-extern void SeasonSaveReader_Forget(void);
 void LifeLoadMenu_Init(void *arg0) {
     SeasonScreen_Init(arg0);
 }
@@ -5273,7 +5231,6 @@ void LifeLoadMenu_SetHandler(void *arg0, Unk54CB10 arg1) {
     *(Unk54CB10 *)((u8 *)arg0 + 0x2B98) = arg1;
 }
 
-extern int SeasonSaveReader_IsOpen(void);
 int SeasonSaveReader_IsDone(void *arg0);
 int SeasonSaveReader_HasSucceeded(void *arg0);
 u8 SeasonSaveReader_IsSlotUsable(int arg0, u8 *arg1);
@@ -5395,7 +5352,6 @@ extern "C" int LifeLoadMenu_GoBack(Obj427380 *arg0) {
     return 1;
 }
 
-extern "C" int SeasonSaveReader_IsOpen(void);
 extern "C" s32 SeasonSaveReader_WasRefused(void *arg0);
 extern "C" void LifeSaveCard_SetSave(void *, int, int, int);
 #pragma dont_inline on

@@ -1,6 +1,16 @@
 /* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/gfx/random.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/form_menu.h"
+#include "game/life/life_team_role.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/roster/player_code.h"
+#include "game/season/awards.h"
+#include "game/season/contract.h"
+#include "game/season/performance_score.h"
+#include "game/season/player_generator.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -30,12 +40,8 @@ extern int PlayerRanking_SetScore();
 extern int PlayerRanking_SortByScore();
 extern void *PlayerRanking_Destroy(void *, int);
 typedef struct { u32 a, b, c; } Pmf5C9D58;
-extern void LeagueBests_Init(void *);
-extern void LeagueBests_Clear(void *);
 extern s32 LastSeason_GetManager(void);
 extern void AllStarPicker_AddElected();
-extern void AllStar_ClearVotes(void);
-extern void LeagueBests_Fill(void *, u32);
 extern s32 lbl_1_data_150420;
 extern s32 lbl_1_data_150424;
 extern u32 Player_GetSeasonHomeRuns(void *);
@@ -80,8 +86,6 @@ class VObj5D1604 { public:
 };
 #pragma cplusplus reset
 extern int PlayerTable_IsPitcher(void *);
-void *Season_GetMode(void);
-extern s32 Player_IsMoveLocked(void *);
 extern s32 Team_GetLeague(s32);
 extern s32 AllStarPositionList_GetCount();
 extern void AllStarPicker_FillPool(void *, s32, s32);
@@ -95,7 +99,6 @@ static inline void copyData5CB9E0(Obj5CB9E0Data *dst, const Obj5CB9E0Data *src) 
     dst->body = src->body;
 }
 extern u32 lbl_1_rodata_3D1F0[12];
-s32 Season_GetYearIndex(void);
 int AllStar_GetHostLeague(s32);
 void AllStarPositionList_Push(void *, void *);
 typedef struct Scene_5CDE8C { u8 pad0[0x1B4]; u8 wishes[4][0x120]; u8 list[0x1AE8]; } Scene_5CDE8C;
@@ -130,7 +133,6 @@ typedef struct { s32 a, b, c; } fn_1_1B812C_vec;
 static inline void fn_1_5D454C_set(fn_1_1B812C_vec *dst, fn_1_1B812C_vec *src) { *dst = *src; }
 void PlayerSearch_SetPositionFilter(void *, int);
 
-extern void IdList_Create(void *);
 static inline f32 fn_1_5D4A7C_min(f32 a, f32 b) {
     return (a > b) ? b : a;
 }
@@ -149,7 +151,6 @@ public:
 };
 #pragma cplusplus reset
 
-extern int Random_GetRange(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -175,7 +176,6 @@ extern u16 Contract_GetPastServiceTime(void *);
 /* Pitcher raise percent: sum of the season stat grades, adjusted by
    Contract_CalcTeamRate (mirrored around 100 when the sum is negative), then
    Contract_ScaleByAtBats, bonuses, and the cap curve with rating range +-400. */
-extern s8 Contract_GradeAtBats(void *);
 
 u32 Player_GetSeasonAverage(void *);
 
@@ -322,7 +322,6 @@ struct Obj5C9D58 {
 
 #pragma dont_inline reset
 
-void NumberMap_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 
@@ -346,7 +345,6 @@ static inline void refresh5CACD0(void *self) { ((VObj5D1604 *)self)->vf10(); }
 static inline s32 wantsTeam5CACD0(s32 team) { return ((CObj53EA30 *)PlayerFilter_Get())->vf10(team); }
 #pragma cplusplus reset
 /* The list helpers are only declared, not defined, ahead of this function. */
-extern void FreeAgentMarket_PlanTeamOffers(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -377,11 +375,9 @@ extern s32 **Season_GetTeamList();
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-extern int NumberMap_Insert();
 #pragma cplusplus on
 extern "C" {
 s32 Player_GetTeam(s32);
-int Random_GetRange(s32, s32);
 void *PlayerFilter_Get(void);
 }
 #pragma dont_inline on
@@ -431,13 +427,10 @@ extern void *AllStarPicker_Release(void *, int);
 extern void *lbl_1_data_1506F8[];
 extern void *lbl_1_data_1506E8[];
 void *AllStarPositionStore_Create(void *);
-void *fn_1_5D0CE4(void *);
-s32 fn_1_5D0D20(s32, int);
 void *TeamMap_Destroy(void *, int);
 void TeamMap_Create(void *);
 void AllStarPicker_RemoveIneligible(void *);
 void AllStarPicker_CompleteTeam(void *, s32);
-void NumberMap_Create(void *);
 void *AllStarPositionList_Create(void *);
 void *AllStarPositionList_Destroy(void *, int);
 s32 AllStarPicker_Destroy(s32 arg0, int arg1) {
@@ -530,9 +523,7 @@ void AllStar_CountFinalVotes(u8 *arg0, s32 arg1) {
 const s32 offerRates_5CC8D4[6] = { 15, 25, 35, 45, 60, 80 };
 const s32 bidRates_5CC8D4[5] = { 10, 20, 40, 55, 80 };
 static const s32 positions_5CC8D4[7] = { 2, 1, 5, 3, 4, 10, 12 };
-extern int LeagueBests_CalcPitcherScore();
 extern s32 AllStarPicker_CalcBatterScore(void *self, void *player, s32 level);
-extern int Player_HasAbility();
 extern int PlayerRanking_GetCount();
 #pragma cplusplus on
 class List_5CC8D4 { public: virtual void clear(); };
@@ -617,9 +608,7 @@ extern s32 AllStarPicker_CalcBatterScore(void *self, void *player, s32 level);
 #pragma cplusplus on
 class List_5CCB1C { public: virtual s32 count(); virtual void clear(); };
 extern "C" {
-void PlayerScoreList_Create(void *);
 void PlayerScoreList_Destroy(void *, s32);
-void PlayerScoreList_Add(void *, void *);
 void *PlayerScoreList_GetEntry(void *, s32);
 void PlayerScoreList_Empty(void *);
 void PlayerSearch_RequirePlayedPosition(void *, s32);
@@ -627,7 +616,6 @@ s32 Player_GetSeasonGamesAtPosition(u16, s32);
 void PlayerRanking_SetPlayers(void *, void *);
 void PlayerRanking_SortByStat(void *, s32, s32, s32);
 void *PlayerScoreEntry_Init(void *, u16, s32);
-s32 Season_GetYearIndex(void);
 int Season_CountLeagueTeams(s32);
 }
 #pragma dont_inline on
@@ -818,8 +806,6 @@ void AllStarPicker_FillPool(void *p, s32 arg1, s32 arg2) {
     extern void NumberMap_Begin(int *, void *);
     extern u16 *NumberMapIter_GetNode(int *);
     extern int *NumberMapIter_Next(int *);
-    extern void NumberMap_End(int *, void *);
-    extern int NumberMap_AreDifferent(int *, int *);
     u8 *arg0 = p;
     int it;
     int end;
@@ -850,12 +836,9 @@ void AllStarPicker_RemoveIneligible(void *arg0) {
     void IdList_End(void *, void *);
     void IdList_Begin(void *, void *);
     void List_AddPlayerId(void *, u16 *);
-    void fn_1_86644(void *);
-    void *IdList_Destroy(void *, int);
     s32 AllStar_GetPositionFilter(void *arg0, u32 arg1);
     s32 AllStarPicker_IsEligible(void *arg0, void *arg1, s32 arg2);
     u16 *IdListIter_Get(void *);
-    int NumberMap_Insert();
     s32 AllStar_GetPlayerId(s32, s32);
 //P
     u8 *e;
@@ -941,9 +924,6 @@ extern "C" s32 AllStarPicker_IsEligible(void *arg0, void *arg1, s32 arg2) {
 }
 #pragma cplusplus reset
 extern void AllStarPicker_FillVacantStarters(u8 *self, s32 p, s32 *list, u8 count);
-extern int NumberMap_AreSame();
-extern int NumberMap_Find();
-void NumberMap_End(int *, void *);
 extern int AllStar_GetCandidateId();
 extern int AllStar_GetPositionSlots();
 #pragma opt_strength_reduction off
@@ -1018,9 +998,7 @@ void AllStarPicker_PickReserves(void *arg0, s32 arg1) {
     AllStar_CountPlayers(arg1);
 }
 #pragma use_lmw_stmw reset
-void PlayerScoreList_Create(void *);
 void PlayerScoreList_Destroy(void *, s32);
-void PlayerScoreList_Add(void *, void *);
 void *PlayerScoreList_GetEntry(void *, s32);
 void PlayerRanking_SetPlayers(void *, void *);
 s32 PlayerRanking_GetPlayer(void *, s32);
@@ -1108,7 +1086,6 @@ extern "C" void AllStarPicker_FillVacantStarters(u8 *self, s32 p, s32 *list, u8 
 #pragma pop
 
 void AllStarPositionIter_Init(void *, s32, s32);
-extern void PerformanceScore_FillBests(void);
 extern void *AllStarPositionChunk_Destroy(void *, s32);
 void *lbl_1_data_150688[4] = { 0, 0, (void *)AllStarPicker_Destroy, (void *)PerformanceScore_FillBests };
 
@@ -1356,9 +1333,7 @@ s32 AllStarPicker_PickStartingPitcher(u8 *arg0, s32 arg1) {
     extern u16 PlayerScoreEntry_GetPlayerId(void *);
     extern u8 PlayerTable_GetPitcherRole(u16);
     extern s32 PlayerRanking_GetPlayer(void *, s32);
-    extern void PlayerScoreList_Create(void *);
     extern void *PlayerScoreEntry_Init(void *, u16, s32);
-    extern void PlayerScoreList_Add(void *, void *);
     extern void PlayerRanking_SetPlayers(void *, void *);
     extern void PlayerScoreList_Destroy(void *, s32);
     u8 players[0x520];

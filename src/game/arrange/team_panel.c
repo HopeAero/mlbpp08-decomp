@@ -4,6 +4,12 @@
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/color_number_label.h"
+#include "game/arrange/team_panel.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/team_logo.h"
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Memory_Delete(void *);
 #pragma cplusplus on
@@ -47,12 +53,9 @@ extern void Memory_Delete(void*);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
 #pragma cplusplus on
-extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 #pragma cplusplus reset
-extern void *Screen_CreatePanel(void *, s32);
 
 #pragma dont_inline on
 
@@ -194,8 +197,6 @@ extern const f32 lbl_1_rodata_6A0[2];
 extern void *lbl_1_data_2DB0[];
 
 extern void *lbl_1_data_2D74[];
-extern u32 MarkNameLabel_GetPicture(void *, s32);
-extern void MarkNameLabel_Build(void *);
 
 #pragma cplusplus on
 
@@ -220,9 +221,7 @@ extern "C" u32 MarkNameLabel_GetPicture(void *arg0, s32 arg1) {
     return table[arg1];
 }
 #pragma function_align reset
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 /* Creates the dashes that are shown while there is no mark. */
 extern "C" void MarkNameLabel_Build(void *arg0) {
@@ -315,14 +314,11 @@ public:
     virtual void v38(); virtual void v3C(f32, f32);
 };
 extern "C" void Math_ClearVec4(void *);
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Layout_LoadPoint(void *, s32, u32);
 extern "C" s32 Memory_New(s32);
 extern u32 lbl_1_rodata_14CE8;
 extern "C" void *TeamNameText_CreateIn(void *, s32, u16);
-extern "C" void fn_1_25CF0(void *, s32);
 extern "C" void NameText_SetPos(void *, f32, f32);
-extern "C" void NameText_SetColor(void *, s32);
 extern "C" void *CityLabel_CreateIn(void *);
 extern "C" void CityLabel_SetCity(void *, s32);
 extern "C" void *TeamInitial_CreateIn(void *, s32);
@@ -420,7 +416,6 @@ void NameText_SetPos(void *arg0, f32 arg1, f32 arg2) {
 }
 
 #pragma cplusplus on
-extern "C" s32 NameText_GetWidth(void *);
 extern "C" s32 NameText_GetHeight(void *);
 /* Writes the name of the team in its panel, centred. */
 extern "C" void TeamPanel_SetName(u8 *arg0) {
@@ -450,7 +445,6 @@ s32 NameText_GetHeight(void *arg0) {
 
 extern u32 lbl_1_data_2B68[];
 void CityLabel_SetCity(void *arg0, s32 arg1);
-u32 CityLabel_GetPicture(u32 arg0);
 
 /* Shows the city of the team in its panel. */
 void TeamPanel_SetCity(void *arg0, s32 arg1) {
@@ -484,7 +478,6 @@ void TeamPanel_SetInitialColor(void *arg0) {
     }
 }
 
-s32 TeamPanel_GetStadiumPicture(s32 arg0);
 /* Shows the name of the team's stadium on the original team screen. */
 void TeamPanel_DrawStadiumName(void *arg0, s32 arg1) {
     if (*(void **)((char *)arg0 + 0xE8) != 0) {
@@ -548,7 +541,6 @@ u32 CityLabel_GetPicture(u32 arg0) {
     return lbl_1_data_2B68[i];
 }
 
-s32 fn_1_26044(s32 arg0);
 
 s32 fn_1_26040(s32 arg0) {
     return fn_1_26044(arg0);
@@ -579,9 +571,6 @@ s32 TeamPanel_GetStadiumPicture(s32 arg0) {
     return table[arg0];
 }
 
-extern void ColorNumberLabel_Destroy(void);
-extern void MarkNameLabel_Destroy(void);
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

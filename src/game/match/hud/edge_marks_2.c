@@ -10,6 +10,11 @@
 #include "game/match/cpu_sub.h"
 #include "game/match/hud/pitch_history.h"
 #include "game/match/menu/match_sub_menu.h"
+#include "engine/file/file_data.h"
+#include "game/mii/mii.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/roster/player_card.h"
+#include "game/sound/commentary_task.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -25,7 +30,6 @@
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *FileData_LoadPalette(s32, u32);
 extern u8 *gGameState;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
@@ -91,11 +95,6 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void *FileData_LoadPalette(s32, u32);
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -201,8 +200,6 @@ extern u8 *gField;
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-void *Scene_GetManager(void);
 
 #pragma function_align 4
 #pragma legacy_struct_alignment on
@@ -384,7 +381,6 @@ typedef struct {
     void *x8B4;
     s8 x8B8;
 } S9DE48;
-s32 PositionBadge_New(void *);
 
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -753,7 +749,6 @@ void Match_PrepareMenuData(void) {
     Match_SetMenuTeam(1);
     MatchSub_SaveBackup();
 }
-void *CommentaryTask_Get(void);
 void CommentaryTask_NoteMenBeforeChange(void *);
 void Match_SetMenuTeam(int);
 void Scene_RequestChange(u8 *, s32);
@@ -994,7 +989,6 @@ end:
 extern u8 *gMatch;
 #pragma cplusplus on
 
-extern "C" void UpdateTask_End_4B1C(void);
 s32 edgeArrows[8] = {
     0x40043000, 0x400431b0, 0x400430d8, 0x40043288, 0x4004306c, 0x400432f4, 0x40043144, 0x4004321c
 };

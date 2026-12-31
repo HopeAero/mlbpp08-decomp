@@ -1,6 +1,9 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/gfx/random.h"
+#include "game/roster/player_card.h"
+#include "game/system/mode_checks_and_memory.h"
 const u8 lbl_1_rodata_25FC8[10] = { 2, 8, 6, 4, 5, 9, 7, 3, 10, 1 };
 const u8 lbl_1_rodata_25FD4[9] = { 3, 4, 1, 5, 2, 6, 7, 8, 9 };
 const u8 lbl_1_rodata_25FE0[8] = { 0, 1, 2, 3, 6, 7, 8, 10 };
@@ -60,7 +63,6 @@ struct VObj2F4F00 {
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 extern void *lbl_1_data_125330[];
-extern u32 Traits_HasPivotMan(u32 *);
 #pragma cplusplus on
 struct Pm31F530 { };
 typedef int (Pm31F530::*Pmf31F530)();
@@ -803,7 +805,6 @@ extern s32 Lineup_FindBestStarter(u8 *, s32, u32, u8, u8 *);
 extern s32 Traits_GetDayGame(void *);
 extern s32 Traits_GetNightGame(void *);
 extern s32 Traits_GetRain(void *);
-extern s32 Rand_Range(s32);
 /* Moves a player's form one step by chance, by how he does in day games, night games and rain. */
 void Lineup_AdjustCondition(Slot3125F4 *arg0) {
     if (arg0->unk3 < 5 && !arg0->f18) {
@@ -825,7 +826,6 @@ void Lineup_AdjustCondition(Slot3125F4 *arg0) {
     }
 }
 
-extern s32 Random_GetRange(s32, s32);
 #pragma use_lmw_stmw on
 
 /* Gives a form to some players of a team taken at random. */
@@ -1438,7 +1438,6 @@ s32 Lineup_RateDesignatedHitter(u8 *arg0) {
 }
 
 extern void *lbl_1_data_125330[];
-extern u32 Traits_HasPivotMan(u32 *);
 /* Rates a player for a position; with no position, for his main one. */
 s32 Lineup_CalcPositionRating(u8 *arg0, s32 arg1) {
     if (arg1 == 0) {

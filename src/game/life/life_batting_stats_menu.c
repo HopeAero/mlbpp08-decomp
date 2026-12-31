@@ -7,34 +7,34 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_batting_stats_menu.h"
+#include "game/life/life_player.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Math_CopyVec4_F118(void *, void *);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
-void ListCursor_InitLine(void *, s32, s32, s32);
 extern void CursorFrame_FitPictureFromFile(void *, s32, void *, s32);
 extern void *CursorFrame_New(s32, s32);
 extern void Math_ClearVec4(void *);
-extern s32 Screen_GetLayer(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 void Math_ClearVec4(void *);
 extern void Task_Start(void *, s32, s32);
-extern void *SeasonScreen_Create(void *);
-extern void ListCursor_Create(void *);
-extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void SeasonScreen_Destroy(void *, s32);
 extern void SeasonScreen_Build(void *);
-extern void Screen_AddTitle(void *, s32, s32);
 extern void LifeBatterStatsMenu_Build(void *);
-extern void Screen_SetState(void *, s32);
 void *LifeBatterStatsMenu_Create(void *arg0);
 extern void *lbl_1_data_135400[];
-extern void fn_1_E4D1C(void *);
 extern void *Math_SetPoint(void *, f32, f32);
 extern void Math_CopyPoint(void *, void *);
-extern s32 ListCursor_GetIndex(void *);
 #pragma cplusplus on
 class Obj425D84 {
 public:
@@ -52,10 +52,7 @@ void CursorFrame_SetStill(s32, s32);
 
 extern const s32 lbl_1_rodata_2A218[];
 extern void SeasonScreen_Init(void *);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 extern void SeasonScreen_Refresh(void *);
-extern void fn_1_17308(void *);
 #pragma cplusplus on
 /* Creates the second page of a batter's statistics. */
 extern "C" void *LifeBatterStatsMenu_New(s32 arg0) {
@@ -144,12 +141,9 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
-extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" void CursorFrame_SetStill(s32, s32);
-extern "C" void Screen_SetState(void *, s32);
-extern "C" void *LifeBattingStatsMenu_GetReturnScene(void);
 extern "C" void LifeBatterStatsMenu_PlaceCursor(u8 *arg0);
 struct A425EA8 { virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(s32); };
 class S425EA8 { public:
@@ -209,65 +203,23 @@ static inline void v284260B4(void *p, const f32 *v) { ((V4260B4 *)p)->v28(v[0], 
 #pragma fp_contract off
 #pragma ppc_iro_level 0
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4260B4;
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_2A218[3] = { 3943, 4004, 0 };
 const f32 lbl_1_rodata_2A224[1] = { 0.0f };
 
 /* Builds the second page of statistics: buttons above and the table. */
 void LifeBatterStatsMenu_Build(void * self_) {
-    void ListCursor_SetIndex(void *, s32);
     void Pane_SetRoot(void *, s32);
-    s32 Life_IsPitcher(void);
     void LifeBatterStatsMenu_PlaceCursor(u8 *arg0);
-    void *Vec2_InitZero(void *arg0);
     u8 * self = (u8 *)self_;
     extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
     extern void Vec_Subtract(void *, void *, void *);
@@ -348,7 +300,6 @@ void LifeBatterStatsMenu_PlaceCursor(u8 *arg0) {
     Pane_SetPosXY(*(void **)(arg0 + 0x3084), *(f32 *)(arg0 + 0x3090) + ofs, *(f32 *)(arg0 + 0x3094));
 }
 
-void *LifeBattingStatsMenu_Create(void *arg0);
 /* Creates the screen of batting statistics. */
 void *LifeBattingStatsMenu_New(s32 arg0) {
     void *p = Memory_New(0x3120);
@@ -360,9 +311,7 @@ void *LifeBattingStatsMenu_New(s32 arg0) {
 }
 
 /* Starts the screen of batting statistics. */
-void *LifeBattingStatsMenu_Create(void *arg0);
 
-extern s32 Life_IsPitcher(void);
 #pragma cplusplus on
 class O426898 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(s32); };
 class V426898 { public:
@@ -420,9 +369,7 @@ static inline void on426898(void *p, s32 v) { ((O426898 *)p)->v10(v); }
 #define PICK(m) on426898(*(void **)(self + 0x3084), 0); msg426898(self, (void *)m, 0); Screen_SetState(self, 7)
 #pragma cplusplus reset
 
-void* LifeBattingStatsMenu_GetReturnScene(void);
 /* Tells which screen the batting statistics were opened from. */
-void* LifeBattingStatsMenu_GetReturnScene(void);
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -430,8 +377,6 @@ void* LifeBattingStatsMenu_GetReturnScene(void);
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void Screen_SetState(void *, s32);
 
 #pragma cplusplus on
 extern "C" void Math_ClearVec4(void *);

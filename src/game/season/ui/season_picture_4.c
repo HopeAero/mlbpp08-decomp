@@ -5,6 +5,12 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/math/vec.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/dream_draft_window.h"
+#include "game/season/ui/season_picture.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
@@ -47,19 +53,9 @@ typedef struct Unk5EBED8 {
     u8 f110;
 } Unk5EBED8;
 extern void *lbl_1_data_152E00[];
-extern s32 SeasonPictureBand_UpdateMove(s32);
-extern void *SeasonPictureBand_New(void *);
-extern void SeasonPictureBand_SetPlace(void *, s32);
-extern void TimedValue_GetCurrentValue(void *);
 extern void TimedValue_GetProgress(void *);
-extern void Vec4_Set(void *, f32, f32, f32, f32);
-extern void *Picture_AddEmpty(void *);
-extern void *TimedValue_New(void);
-extern void *Window_New(void *);
-extern void *Node_AddChild(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
-
 
 #pragma dont_inline on
 
@@ -161,7 +157,6 @@ extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 struct V5E9BF4 { s32 a[4]; } __attribute__((aligned(16)));
-extern "C" void *Window_New(void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Pane_SetPos(void *, void *);
 #pragma use_lmw_stmw reset
@@ -179,15 +174,11 @@ extern s32 lbl_1_data_152CD0[];
 #undef DRAW_5EA834
 #pragma use_lmw_stmw reset
 
-extern void SeasonPictureBand_StartMove(s32, s32);
-
 #pragma cplusplus on
 
 #pragma cplusplus on
 
 #pragma cplusplus on
-
-extern "C" void *SeasonPictureBand_Destroy(void *arg0, s32 arg1);
 
 #pragma cplusplus reset
 
@@ -351,16 +342,11 @@ extern "C" s32 SeasonPictureBand_UpdateMove(s32 a0) {
 }
 
 #pragma cplusplus on
-extern "C" void *Window_New(void *);
-#pragma cplusplus reset
-
-#pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma ppc_iro_level 1
 #pragma ppc_iro_level reset
@@ -372,7 +358,6 @@ extern "C" void *Window_New(void *);
 #pragma use_lmw_stmw on
 
 #pragma fp_contract off
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

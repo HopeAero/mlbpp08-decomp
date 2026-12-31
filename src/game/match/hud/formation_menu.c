@@ -12,6 +12,16 @@
 #include "engine/2d/pane.h"
 #include "game/match/hud/formation_menu.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "engine/file/file_data.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/season/ui/travel_map.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -67,7 +77,6 @@ typedef struct {
     u8 pad5BC0[0x5C44 - 0x5BC0];
     u8 slide[4];
 } S994D8;
-extern void *FileData_LoadPalette(s32, u32);
 #pragma cplusplus on
 struct VObjB8094Cls {
     virtual void vf08();
@@ -98,7 +107,6 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 #pragma cplusplus on
-extern "C" int Match_IsSuccessMode();
 class VCallObjA3C48 {
 public:
     virtual void vf08(int); virtual void vf0C(); virtual void vf10(int);
@@ -118,18 +126,13 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 }
 #pragma cplusplus reset
 extern void NumberText_SetValue(void *, s32, s32, s32);
-void ScreenBase_UpdateDone(void *);
 extern void PositionBadge_SetPosition(void *, void *);
 extern u8 *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void SlideGroup_Reset(void *);
-extern void SlideGroup_Add(void *, void *);
 extern void SlideGroup_Update(void *);
-extern s32 SlideGroup_IsOver(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void MenuScreen_Destroy(void *, s32);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -137,8 +140,6 @@ extern "C" void MenuScreen_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void Screen_UpdateEnter(void *);
 
 extern void Screen_UpdateLeave(void *);
 
@@ -173,20 +174,13 @@ extern "C" unsigned int Node_IsVisible(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void *NumberText_Create(void *, s32, s32);
 extern void Node_SetColor(void *, void *);
-
-#pragma cplusplus on
-extern "C" void *FileData_LoadPalette(s32, u32);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma cplusplus reset
 
-void SlideGroup_Destroy(void *, s32);
 #pragma cplusplus on
 class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
@@ -551,7 +545,6 @@ s32 batterTex974AC[2] = { 0x40008550, 0x40008508 };
 #pragma cplusplus on
 extern "C" {
 extern void *lbl_1_data_A618[];
-void MenuScreen_Create(void *);
 void ListCursor_Create(void *);
 void ListCursor_Destroy(void *, s32);
 void *FormationCard_Create(u8 *);
@@ -849,8 +842,6 @@ extern "C" void *FormationMenu_Destroy(void *arg0, s32 arg1) {
 #pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 /* Asks for the files of the screen of the own formations. */
 void FormationMenu_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)stringPacks974AC, 1);
@@ -904,7 +895,6 @@ typedef struct {
     u8 pad4[0x5CA0 - 0x2ACC]; P97EE0 out[2][2][7];
 } S97EE0;
 int Screen_SetState();
-s32 Match_IsExhibitionMode(void);
 void MainSavePort_StartWrite(void *, s32, void *, s32);
 void Defense_SetCustomFormationStep(void *, u8, s32, s32, P97EE0 *);
 P97EE0 *Defense_GetCustomFormation(void *, u8, s32);
@@ -1546,7 +1536,6 @@ extern "C" void FormationMenu_UpdateSlide(void *self) {
 }
 #pragma cplusplus reset
 
-extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern void CursorFrame_SetStill(void *, s32);
 /* Puts the cursor of the screen of formations on the chosen option. */
 void FormationMenu_RefreshCursor(u8 *arg0) {
@@ -1566,7 +1555,6 @@ void FormationMenu_RefreshCursor(u8 *arg0) {
     }
 }
 
-extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 extern void FormationMenu_UpdateMain(void *);
 extern void FormationMenu_UpdateInfield(void *);
 extern void FormationMenu_UpdateOutfield(void *);
@@ -1643,9 +1631,6 @@ extern "C" void FormationMenu_LoadFormations(void *arg0) {
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" {
-void fn_1_E5030(void *, s32, s32);
-void Screen_AddTitle(void *, s32, s32);
-void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
 void Screen_AddHelpButtonPicture(void *, s32, s32);
 void Screen_AddHelpLabel(void *, s32, s32, s32);
@@ -1657,7 +1642,6 @@ s32 FormationMenu_GetTeamId(void *);
 u8 *Picture_GetData(void *);
 void Picture_SetPalettes(void *, void *);
 void *FormIcon_New(void *, void *);
-void FormIcon_SetForm(void *, s32);
 void *GradeIcon_CreateIn(void *);
 void GradeIcon_ShowValue(void *, s16, s32);
 void GradeIcon_ShowPlayerValue(void *, s32, s32);
@@ -1673,11 +1657,8 @@ u8 Lineup_CountStarters(void *);
 void *Match_GetRowPlayerRecord(void *, u8);
 u8 Match_GetRowPosition(void *, u8);
 u8 Match_GetRowForm(void *, u8);
-void *CursorFrame_New(void *, s32);
-void *Screen_CreatePanel(void *, s32);
 s32 ListCursor_GetColumn(void *);
 s32 ListCursor_GetRow(void *);
-s32 PositionBadge_New(void *);
 void *PlayerPlate_New(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 }
@@ -2418,7 +2399,6 @@ void FormationMenu_SortMen(u8 *self) {
 s32 ListCursor_GetIndex(void *);
 void GradeIcon_ShowPlayerValue(void *, s32, s32);
 void PositionBadge_SetPosition(void *, void *);
-void FormIcon_SetForm(void *, s32);
 #pragma opt_optimizecontrolflow off
 #pragma cplusplus on
 class V9BBF0 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(s32); };
@@ -2665,8 +2645,6 @@ s32 FormationMenu_GetFormation(u8 *arg0) {
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
 #pragma legacy_struct_alignment on
-extern s32 Match_IsSeasonMode(void);
-extern s32 Match_IsLeagueMode(void);
 /* copies the saved alignments (or the standard ones) to the set used by the game */
 void Defense_PrepareFormations(void) {
     SpotArg974AC t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18;
@@ -2783,29 +2761,12 @@ void FormationMenu_GetSecondFormation(u8 *arg0, s32 arg1) {
     }
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_Init(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -2819,11 +2780,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_E4D1C(void);
 void *lbl_1_data_A618[58] = {
     0, 0, (void *)FormationMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)Screen_AreFilesReady, (void *)FormationMenu_LoadFiles,

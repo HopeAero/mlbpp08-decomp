@@ -2,6 +2,9 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "VObj80060B68.h"
+#include "engine/math/mtx.h"
+#include "engine/model/model_render.h"
+#include "engine/model/projected_shadow_shader.h"
 
 extern void** gCurrentModelRender;
 extern void* lbl_8031AFC4;
@@ -205,7 +208,6 @@ extern void Gfx_GetBoneMatrices(s32, Mtx34_8000E650 **, s32 *);
 extern void Mtx_Concat3(Mtx34_8000E650 *, Mtx34_8000E650 *, Mtx34_8000E650 *);
 extern void Mtx_Invert(Mtx34_8000E650 *, Mtx34_8000E650 *);
 extern void Mtx_MakeRotationY(Mtx34_8000E650 *, f32);
-extern void Mtx_MakeFromDir(Mtx34_8000E650 *, f32, f32, f32);
 extern Mtx24_8000E650 *FrameHeap_Alloc(s32);
 extern void Vec_Scale(Vec4_8000E650 *, Vec4_8000E650 *, f32);
 extern void Vec_Subtract(Vec4_8000E650 *, Vec4_8000E650 *, void *);
@@ -294,9 +296,6 @@ void fn_8000EA78(void) {
 }
 
 extern void RefObject_Release(void);
-extern void fn_8000E184(void);
-extern void ModelRender_BeginPass(void);
-extern void ModelRender_EndPass(void);
 extern void ModelRender_BeginModel(void);
 extern void ModelRender_SetVertexFormat(void);
 extern void ModelRender_LoadMatrixList(void);

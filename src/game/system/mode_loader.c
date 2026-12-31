@@ -3,6 +3,10 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "engine/model/skin_model.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
 #pragma dont_reuse_strings on   /* every empty name of the step tables is its own object */
 typedef struct ADDA0S { s32 pad0; s32 a[5]; s32 n; } ADDA0S;
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
@@ -179,7 +183,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void *Scene_GetManager(void);
 
 #pragma use_lmw_stmw on
 
@@ -362,7 +365,6 @@ extern s8 lbl_1_bss_78FC;
 extern s8 lbl_1_bss_78F6;
 extern s8 lbl_1_bss_78F7;
 extern void *lbl_1_data_D208[];
-s32 Engine_GetModules(void);
 void Module_Unload(s32, s32);
 void StepStack_Create(void *);
 int StepStack_Destroy(int, int);
@@ -370,8 +372,6 @@ void fn_1_ADB60(int *, int);
 void StepStack_GoNext(void *);
 void StepStack_SetOuterStep(void *, int);
 void StepStack_Run(void *, AC738_Entry *, int);
-void UpdateTask_End_4B1C(void);
-u32 Scene_GetCurrent(void *);
 s32 Match_GetGameMode(void);
 void Match_SetGameMode(s32);
 
@@ -1568,7 +1568,6 @@ void ModeLoader_StartLoad(u8 *arg0) {
 
 extern s8 lbl_1_bss_78FF;
 void StepStack_GoNextOuter(void *);
-s32 Engine_GetModules(void);
 s32 Module_IsLoaded(s32, s32);
 void Module_Unload(s32, s32);
 /* Waits until a part of the program is in memory. */

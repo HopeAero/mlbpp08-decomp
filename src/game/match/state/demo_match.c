@@ -12,11 +12,22 @@
 #include "game/match/hud/batter_panel.h"
 #include "game/match/hud/pitching_practice_panel.h"
 #include "game/match/recorded_camera.h"
+#include "engine/2d/quad.h"
+#include "engine/gfx/random.h"
+#include "engine/math/math.h"
+#include "engine/scene/node3d.h"
+#include "engine/system/scene.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/fielder_menu.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/picture_model.h"
 #pragma cplusplus on
 struct V716F34 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14(s32); };
 #pragma cplusplus reset
 #include "FCE6CWidget.h"
-extern int Screen_SetState();
 #pragma cplusplus on
 struct VDelObj75CB {
     virtual void vf08(s32 arg);
@@ -91,12 +102,7 @@ public:
 };
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
-void* Scene_GetManager(void);
-extern s32 Scene_AreFilesLoaded(void*);
-void Scene_SetFiles(void *, void *, s32);
 
-extern void Scene_Init(void *);
-extern void Camera_Create(void *);
 extern void Fade_SetColor(s32, s32, s32);
 extern void Fade_StartTo(f32);
 
@@ -178,17 +184,11 @@ struct Title_7150A0 {
     Text_7150A0 *message;       /* 0x1240 */
 };
 extern "C" {
-void *ScreenBase_Create(void *);
-void Scene_Init(void *);
-void Camera_Create(void *);
-void Node3D_Init(void *);
-void Quad_Create(void *);
 void Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void fn_80061910(s32);
 void Fade_SetColor(s32, s32, s32);
 void Fade_StartTo(f32);
-void *Scene_GetManager(void);
 s32 Scene_GetPrevious(void *);
 void Input_SetControllerType(s32, s32);
 extern void *lbl_1_data_167B94[];
@@ -246,11 +246,8 @@ extern "C" void *fn_1_7150A0(void *arg0) {
 #pragma cplusplus on
 extern "C" {
 void __destroy_arr(void *, void *, s32, s32);
-void Quad_Destroy(void *, s32);
 void StepState_Destroy(void *, s32);
-void Node3D_Destroy(void *, s32);
 void Camera_Destroy(void *, s32);
-void Scene_Destroy(void *, s32);
 void ScreenBase_Destroy(void *, s32);
 }
 extern "C" void *fn_1_715254(Title_7150A0 *self, s32 arg1) {
@@ -383,7 +380,6 @@ void ModeLoader_Get(void);
 void fn_1_AC040(void);
 void fn_1_AC050(void);
 u32 Engine_GetFrameCount(void);
-f32 Math_SinFloat(f32);
 void Fade_CoverWith(s32, s32, s32, s32);
 }
 #define PAD_715698 ((Pad_715698 *)PadManager_GetGcPad(Engine_GetPad(), 0))
@@ -397,30 +393,15 @@ static inline void blink_715698(Title_7150A0 *self, s32 period, s32 on) {
     self->pressStart.setVisible(frame < on);
 }
 extern "C" void ScreenBase_ForgetChild(void);
-extern "C" void ScreenBase_Release(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_OpenSheet(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_StartBuild(void);
 extern "C" void Screen_Suspend(void);
 extern "C" void Screen_WaitFiles(void);
 extern "C" void fn_1_715698(Title_7150A0 *self);
 extern "C" void fn_1_715C84(Title_7150A0 *self);
 extern "C" void fn_1_715D44(u8 *arg0);
-extern "C" void ScreenBase_Init(void);
-extern "C" void ScreenBase_CompilePictures(void);
-extern "C" void ScreenBase_UpdateHide(void);
-extern "C" void ScreenBase_ShowHiddenPage(void);
-extern "C" void ScreenBase_UpdateReturn(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateSheet(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_ShowSheetLayer(void);
-extern "C" void ScreenBase_HideSheetLayer(void);
-extern "C" void ScreenBase_ShowMainLayers(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 u16 titleMessage_715DE0[130] = {
     228, 257, 0, 276, 266, 272, 0, 267, 269, 256, 257, 256, 269, 0, 272, 270, 260, 265, 258, 0, 271, 259, 256, 0,
     233, 260, 265, 271, 256, 265, 255, 266, 0, 226, 252, 264, 256, 222, 272, 253, 256, 0, 222, 266, 265, 271, 269,
@@ -567,7 +548,6 @@ extern "C" void fn_1_715C84(Title_7150A0 *self) {
 void fn_1_715D44(u8 *arg0) {
     extern u8 *gMatch;
     extern void DemoMatch_Setup(void *);
-    extern void *Scene_GetManager();
     if (Fade_IsRunning() == 0) {
         if (*(s32 *)(arg0 + 0x724) == 1) {
             *(u8 *)(gMatch + 0x3d2) = 1;
@@ -586,10 +566,8 @@ typedef struct Vec4_715DE0 { f32 x, y, z, w; } Vec4_715DE0 __attribute__((aligne
 extern "C" {
 void Picture_Load(void *, s32, void *);
 Node_7150A0 *PictureModel_New(void *, s32, s32, f32, f32, s32);
-void Node3D_SetIgnoreParent(void *, s32);
 void Node3D_SetX(void *, f32);
 void Node3D_SetY(void *, f32);
-void PictureModel_UseSecondBlend(void *);
 void *Math_SetRect(void *, f32, f32, f32, f32);
 void Quad_SetRect(void *, void *);
 void Quad_SetCornerColor(void *, s32, void *);
@@ -600,7 +578,6 @@ void *SurfBuilder_Build(void *, s32);
 void Picture_SetData(void *, void *);
 Text_7150A0 *Label_Add(void *, s32, s32);
 s16 *Layout_GetPlace(s32, s32);
-void Text_SetLineSpacing(void *, s32);
 void fn_1_716D50(u8 *);
 }
 #define PLACE_715DE0(p, x, y) ((void (*)(void *, f32, f32))Pane_SetPosXY)(p, x, y)
@@ -727,9 +704,7 @@ struct Play_71649C {
     Side_71649C side[2];    /* 0x6D8 */
 };
 extern "C" {
-void MatchOptions_InitForMatch(void);
 u8 *Text_GetLanguage(void);
-s32 Random_GetBelow(s32);
 u8 Team_GetHomeStadium(u8);
 void Match_BuildMlbTeam(s32, s32);
 s32 Lineup_GetMinorPitcherCount(u8);

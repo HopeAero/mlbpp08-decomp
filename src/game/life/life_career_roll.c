@@ -4,6 +4,16 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_career.h"
+#include "game/life/life_career_roll.h"
+#include "game/life/life_player.h"
+#include "game/life/life_portrait.h"
+#include "game/menu/name_keyboard.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/screen_shade.h"
 extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
@@ -11,11 +21,9 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 
 extern void *lbl_1_data_134A78[];
-void *SeasonScreen_Create(void *);
 typedef struct S41C2 { s32 a, b; } S41C2;
 static inline void S41C2_pick(s32 *dst, S41C2 *t, s32 i) { *dst = ((s32 *)t)[i]; }
 
-void Screen_StartBuild(void *);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 
@@ -25,13 +33,10 @@ void Screen_SetState(void *, int);
 void SeasonScreen_Build(void);
 /* the files of the page, zero at the end */
 extern const s32 pageFiles419F5C[8] ;
-void *Life_GetPlayerTeam(void);
 void *Season_GetTeamStadium(void);
 void TodayParkPicture_AddFile(void);
-u16 Life_GetHistoryCount(void);
 void LifeCareerRoll_Build(void *);
 void Scene_HideBackground(void);
-extern void SeasonScreen_Destroy(void *, int);
 #pragma cplusplus on
 struct C41Show { virtual void v0(); virtual void v1(); virtual void show(s32); };
 #pragma cplusplus reset
@@ -221,29 +226,15 @@ extern "C" void MenuScreen_OpenSheet(void);
 extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_AreFilesReady(void);
-extern "C" void SeasonScreen_BuildSceneHelp(void);
-extern "C" void SeasonScreen_FinishPictureBuild(void);
-extern "C" void SeasonScreen_HasSceneHelpMode(void);
 extern "C" void SeasonScreen_Init(void);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonScreen_UpdateLeave(void);
 extern "C" void fn_1_10CA0(void);
 extern "C" void fn_1_1431C(void);
 extern "C" void fn_1_14320(void);
@@ -255,14 +246,6 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void fn_1_34748(void);
-extern "C" void SeasonScreen_UpdateSceneAudio(void);
-extern "C" void SeasonScreen_GetSceneHelpMode(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 const s32 pageFiles419F5C[8] = { 4386, 3994, 4170, 3943, 4180, 4181, 3989, 0 };
 
 /* Makes the history go up slowly, faster while down is held, and leaves at the end. */
@@ -305,11 +288,8 @@ extern "C" void LifeCareerRoll_Update(S41A004 *self) {
 
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void *Picture_AddEmpty(void *);
 extern "C" void *TodayParkPicture_New(void *);
 extern "C" void TodayParkPicture_Show(void *, s32, s32);
-extern "C" void *ScreenShade_Add(void *);
-extern "C" void *Life_GetHistoryEntry(s32);
 extern "C" u16 LifeCareerRoll_BuildLines(void *arg0, s32 first, s32 page);
 extern "C" void LifeCareerRoll_BuildStats(u8 *);
 extern "C" void LifeCareerRoll_ShowStats(u8 *);
@@ -378,7 +358,6 @@ typedef struct {
     V41A3A8 *row[2][16];
 } Obj41A3A8;
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" u8 LifeHistoryLine_GetLineCount(u8 *arg0);
 /* Builds a block of 16 lines of the history, each with its date. */
 extern "C" u16 LifeCareerRoll_BuildLines(void *arg0, s32 first, s32 page) {
     extern void SeasonLayout_GetPicturePosition(f32 *, s32, u32);
@@ -439,8 +418,6 @@ extern "C" u16 LifeCareerRoll_BuildLines(void *arg0, s32 first, s32 page) {
 #pragma ppc_iro_level reset
 
 void *Screen_GetLayer(void *, s32);
-void *Picture_AddEmpty(void *);
-void *LifeProfileSheet_New(void *, s32);
 void SeasonLayout_GetPicturePosition(f32 *, s32, u32);
 void Math_CopyPoint(void *, void *);
 /* Tells whether a fact of the history takes one line or more. */

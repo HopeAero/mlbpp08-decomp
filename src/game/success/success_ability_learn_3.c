@@ -1,7 +1,8 @@
 /* Functions from 0x00201C1C to 0x00201F30 of ovl_main. */
 #include "common.h"
 #include "engine/2d/pane.h"
-
+#include "game/success/success_ability_learn.h"
+#include "game/success/success_ability_list.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -11,11 +12,7 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern void CursorFrame_SetSize(void *, f32, f32);
 
-
 #include "item_data.h"
-extern void SuccessAbilityList_PlaceFieldingCursor(u8 *);
-extern void SuccessAbilityList_PlacePlate(u8 *, s32, s32, s32, s16, s16);
-
 
 #pragma dont_inline on
 
@@ -27,7 +24,6 @@ extern void SuccessAbilityList_PlacePlate(u8 *, s32, s32, s32, s16, s16);
 
 #pragma fp_contract off
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -45,13 +41,10 @@ extern void SuccessAbilityList_PlacePlate(u8 *, s32, s32, s32, s16, s16);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 
@@ -63,36 +56,27 @@ extern void SuccessAbilityList_PlacePlate(u8 *, s32, s32, s32, s16, s16);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -100,49 +84,27 @@ extern void SuccessAbilityList_PlacePlate(u8 *, s32, s32, s32, s16, s16);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus reset
-
-#pragma cplusplus on
-
-extern "C" void SuccessAbilityList_PlaceFieldingCursor(u8 *);
-#pragma cplusplus reset
-
 
 #pragma dont_inline reset
-
-
-extern void SuccessAbilityList_DrawFramePicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
-
-
-extern void SuccessAbilityList_PlacePlate(u8 *, s32, s32, s32, s16, s16);
-
 
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void SuccessAbilityList_PickDescription(void *);
-
 
 extern const s16 sPos18968_18A88[23][2];
 
@@ -183,7 +145,6 @@ void SuccessAbilityList_AddFieldingPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3,
     }
     arg0[0x238]++;
 }
-
 
 /* Moves the cursor on the fielding page. */
 s32 SuccessAbilityList_MoveOnFielding(u8 *p, s32 dir) {
@@ -276,5 +237,4 @@ void SuccessAbilityList_PlaceFieldingCursor(u8 *arg0) {
     Pane_SetPosXY(*(void **)(arg0 + 0x1E0), (f32)sPos18968_18A88[i][0], (f32)sPos18968_18A88[i][1]);
     SuccessAbilityList_PickDescription(arg0);
 }
-
 

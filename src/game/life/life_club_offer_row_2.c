@@ -6,22 +6,18 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/life/life_club_offer_row.h"
+#include "game/life/life_family_card.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/contract_offers.h"
+#include "game/ui/panel.h"
 
 
-extern void *Screen_CreatePanel(void *, s32);
 
 extern void *lbl_1_data_13B098[];
-extern void RosterRow_Create(void *);
 extern void fn_1_45E880(void *);
 extern void Math_ClearVec4(void *);
 extern void *LifeClubOfferRow_Create(void *);
-extern void *LifeFamilyCard_Create(void *);
-extern void LifeFamilyCard_BuildPanel(void *, void *);
-extern void LifeFamilyCard_BuildFrame(void *);
-extern void LifeFamilyCard_BuildName(void *, void *);
-extern void LifeFamilyCard_BuildBirthDate(void *, void *);
-extern void LifeFamilyCard_BuildKind(void *, void *);
-extern void LifeFamilyCard_BuildFace(void *, void *);
 extern s32 lbl_1_data_13B0DC;
 #pragma cplusplus on
 class VObj47C9C0 {
@@ -262,7 +258,6 @@ static inline void vB47CEFC(void *p, s32 a) { ((Obj47CEFC *)p)->f40(a); }
 #pragma cplusplus reset
 #pragma opt_propagation off
 extern void *LifeFamilyPanel_Destroy(void *arg0, s32 arg1);
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
@@ -313,7 +308,6 @@ void LifeClubOffer_CopyExtra(s32 *arg0, const s32 *arg1) {
 }
 
 extern void *lbl_1_data_13B0E8[];
-s32 TeamLogo_GetTeam(void *arg0);
 void *LifeFamilyPanel_Create(void *arg0);
 /* Tells which club made the offer of a row. */
 s32 LifeClubOfferRow_GetTeam(void *arg0) {
@@ -381,7 +375,6 @@ void LifeFamilyPanel_Build(void *arg0) {
 extern s32 lbl_1_data_13B0D8;
 extern s32 lbl_1_data_13B0E0[2];
 extern void Layout_LoadPoint(f32 *, s32, s32);
-extern void *Screen_CreatePanel(void *, s32);
 extern void Pane_SetPos(void *, f32 *);
 #pragma cplusplus on
 class VObj47D2D4 {

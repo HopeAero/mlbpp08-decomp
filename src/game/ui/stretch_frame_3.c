@@ -4,6 +4,9 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct S6F7C8 {
     s32 state;
@@ -660,17 +663,11 @@ extern void Pane_Draw(void *);
 extern "C" s32 Picture_ResolveData(s32, s32);
 struct C71EAC;
 extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
-extern "C" void StretchFrame_SetInnerSize(void *, f32, f32);
 
 #pragma cplusplus reset
 
 #pragma dont_inline on
-#pragma cplusplus on
-extern "C" void StretchFrame_SetKind(void *, s32);
-extern "C" void StretchFrame_SetInnerSize(void *, f32, f32);
-extern "C" void StretchFrame_SetPos(void *, f32, f32);
 
-#pragma cplusplus reset
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -690,7 +687,6 @@ struct VObj73E20 {
     virtual void vf08(s32);
 };
 
-
 #pragma cplusplus on
 #pragma cplusplus reset
 
@@ -699,11 +695,7 @@ extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
 
 #pragma cplusplus reset
 
-void StretchFrame_SetInnerSize(void *, f32, f32);
-void StretchFrame_SetColorStep(void *, s32);
 extern void *lbl_1_data_8B14[15];
-void StretchFrame_SetKind(void *, s32);
-void StretchFrame_SetPos(void *, f32, f32);
 typedef struct Data8AA8 {
     s32 id;
     f32 x;
@@ -726,14 +718,12 @@ extern "C" s32 Picture_ResolveData(s32, s32);
 #pragma dont_inline off
 s32 Picture_ResolveData(s32, s32);
 /* Changes the picture of a frame for that of another kind. */
-void StretchFrame_SetKind(void *arg0, s32 kind);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" void StretchFrame_SetOwnPicture(u8 *self, void *src);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -758,7 +748,6 @@ struct V72AF0 {
     V72AF0(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }
 } __attribute__((aligned(16)));
 /* Puts a frame so that its inside begins at a given place. */
-extern "C" void StretchFrame_SetPos(void *self_, f32 x, f32 y);
 #pragma cplusplus reset
 #pragma inline_depth reset
 #pragma dont_inline reset
@@ -773,7 +762,6 @@ struct V72CE0 {
     V72CE0(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }
 } __attribute__((aligned(16)));
 /* Gives a frame the size of what goes inside, adding its margins. */
-extern "C" void StretchFrame_SetInnerSize(void *self_, f32 x, f32 y);
 #pragma cplusplus reset
 #pragma inline_depth reset
 #pragma dont_inline reset
@@ -792,7 +780,6 @@ extern "C" void StretchFrame_SetInnerSize(void *self_, f32 x, f32 y);
 #pragma opt_strength_reduction reset
 
 /* Puts one of the colours of the animation of a frame. */
-void StretchFrame_SetColorStep(void *arg0, s32 arg1);
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma dont_inline reset
@@ -809,7 +796,6 @@ void StretchFrame_SetColorStep(void *arg0, s32 arg1);
 #pragma dont_inline off
 #pragma inline_depth(8)
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 #pragma dont_inline reset
@@ -825,8 +811,6 @@ extern void Pane_UpdateMatrix(void);
 #pragma cplusplus on
 extern "C" s16 PlayerPlate_GetWidth(void);
 extern "C" s16 PlayerPlate_GetHeight(void);
-extern "C" s32 fn_1_10B760(void);
-extern "C" s32 fn_1_10B768(void);
 const Data8AA8 lbl_1_data_8AA8[9] = {
     { 0, 1.0f, 1.0f },
     { 0, (f32)PlayerPlate_GetWidth(), (f32)PlayerPlate_GetHeight() },
@@ -926,7 +910,6 @@ void CursorFrame_SetKind(u8 *arg0, s32 arg1) {
     *(f32 *)(arg0 + 0xE8) = y;
 }
 
-void StretchFrame_SetOwnPicture(u8 *, void *);
 /* Gives the cursor a picture of its own, keeping its size. */
 void CursorFrame_SetOwnPicture(void *self, void *source) {
     u8 *arg0 = (u8 *)self;
@@ -1075,7 +1058,6 @@ u8 CursorFrame_IsBlinking(u8 *arg0) {
     return (*(u8 **)(arg0 + 0xE0))[0x10C];
 }
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 const u8 lbl_1_rodata_4560[236] = {

@@ -7,14 +7,17 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/success/success_log.h"
+#include "game/success/success_model.h"
+#include "game/success/success_save_menu.h"
+#include "game/success/success_stage.h"
+#include "game/success/success_window.h"
+#include "game/ui/label_and_slides.h"
 extern void SuccessEndMenu_ShowName(void *);
 #pragma dont_reuse_strings on
 #pragma dont_reuse_strings reset
-extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
-extern void SuccessWindow_AddTitleBar(void *, void *);
 extern u8 lbl_1_bss_BA58[];
-extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
-void *SuccessStage_Get(void);
 extern void Picture_SetAlpha(void *, s32);
 void SuccessEndMenu_DrawAge(u8 *);
 void SuccessEndMenu_DrawMajorYears(u8 *);
@@ -37,11 +40,9 @@ struct fn_1_1C50C8_child {
 };
 #pragma cplusplus reset
 
-extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 extern void *lbl_1_data_48F50[8];
 
 extern u8 lbl_1_bss_BA58[232];
-
 
 #pragma dont_inline on
 
@@ -242,11 +243,9 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void SuccessModel_SetSlide(u8 *arg0, s32 arg1);
 
 #pragma cplusplus on
 extern "C" s32 PlayerPlate_New(...);
-extern "C" s32 SuccessWindow_DrawPictureList(...);
 
 #pragma cplusplus reset
 
@@ -256,7 +255,6 @@ extern "C" s32 SuccessWindow_DrawPictureList(...);
 
 #pragma dont_inline reset
 
-extern void *Picture_AddEmpty(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -423,11 +421,6 @@ extern u8 lbl_1_bss_BA58[];
 
 #pragma fp_contract off
 
-#pragma cplusplus on
-extern "C" void *Picture_AddEmpty(void *);
-
-#pragma cplusplus reset
-
 #pragma fp_contract reset
 
 /* A two-frame blinking sprite; five-word entries from +0x20C. */
@@ -453,7 +446,6 @@ extern void SuccessEndMenu_DrawBirthday(void *);
 extern void SuccessEndMenu_ClearPicture(u8 *, s32, s32, s16, s16);
 #pragma cplusplus on
 
-extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 #pragma push
 #pragma dont_inline on
 
@@ -473,12 +465,6 @@ extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-
-extern "C" void Picture_SetClipSides(void *, s32, s32, s32, s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline off
 
@@ -497,8 +483,6 @@ extern "C" void Picture_SetClipSides(void *, s32, s32, s32, s32);
 #pragma use_lmw_stmw reset
 
 #pragma function_align 4
-
-extern u16 *Player_GetSavedName(void *);
 
 #pragma push
 #pragma opt_propagation off
@@ -1164,7 +1148,6 @@ extern "C" void SuccessEndMenu_UpdateItemKind(void *arg0) {
 
 #pragma cplusplus reset
 
-extern void *SuccessSaveMenu_Create(void *, s32);
 /* Opens the screen to keep the player made in Success. */
 void *SuccessSaveMenu_Open(void *arg0, s32 arg1) {
     void *p = Memory_New(0x2CC0);

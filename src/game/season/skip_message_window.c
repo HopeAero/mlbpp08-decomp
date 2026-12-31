@@ -1,6 +1,8 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/2d/pane.h"
+#include "game/ui/accept_prompt.h"
+#include "game/ui/window_box.h"
 extern void *Text_GetSeasonText(s32, s32);
 #pragma cplusplus on
 struct Rect105D18 {
@@ -53,9 +55,7 @@ static inline void advance115034(S115034 *p) {
         p->count[i] = 0;
     }
 }
-extern void AcceptPrompt_SetVisible(void *, s32);
 extern const f32 lbl_1_rodata_EEC4;
-extern void WindowBox_SetScale(void *, f32, f32);
 #pragma cplusplus on
 class VObj105DE4 {
 public:
@@ -537,7 +537,6 @@ extern "C" void SkipMessageWindow_StartClosing(u8 *arg0) {
     AcceptPrompt_SetVisible(*(void **)(arg0 + 0x1AC), 0);
 }
 
-extern "C" void WindowBox_ApplySize(u8 *);
 extern "C" void WindowBox_SetInnerHeight(u8 *arg0, f32 arg1) {
     *(f32 *)(arg0 + 0x178) = arg1;
     WindowBox_ApplySize(arg0);

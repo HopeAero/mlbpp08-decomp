@@ -1,11 +1,13 @@
 /* Functions from 0x800127D0 to 0x80013318. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/file/depth_clear.h"
+#include "engine/file/disc_queue.h"
+#include "engine/sound/sound_director.h"
 
 
 extern s32 gNodeCount;
 extern void *lbl_801466D0[];
-M2C_UNK Node_Detach(void *);
 
 #pragma cplusplus on
 class Node8001305CDeletable {
@@ -452,7 +454,6 @@ extern "C" void *Node_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern M2C_UNK DrawList_AddNode(void *);
 #pragma cplusplus on
 extern "C" void Node_Draw(VObj80012F2C *arg0) {
     if (arg0->visible) {
@@ -516,10 +517,6 @@ extern "C" void *fn_80013264(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void Node_Insert(void);
-extern void Node_UpdateMatrix(void);
-extern void Node_ClearChanged(void);
-extern void Node_EndDraw(void);
 void *lbl_80146698[14] = {
     0, 0, (void *)Node_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Node_Draw, (void *)Node_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged, (void *)Node_DrawSelf,

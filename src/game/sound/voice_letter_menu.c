@@ -9,15 +9,25 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/edit/voice_player_menu.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/sound/commentary_task.h"
+#include "game/sound/voice_search_menu.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/big_text.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 
 extern void *lbl_1_data_65B1C[];
-extern void ListCursor_Destroy(void *, s32);
-extern void MenuScreen_Destroy(void *, s32);
-void VoiceMenu_RestorePhrases(void);
 extern void VoiceLetterMenu_ChooseName(u8 *);
-extern s32 Voice_GetPlayerNameText(s32);
-extern s16 Voice_GetLetterStart();
-extern void *VoiceMenu_GetHelpText(s32 arg0);
 u32 VoiceLetterMenu_CountNames(void);
 u32 VoiceLetterMenu_CanScrollDown(u8 *);
 void *VoiceLetterMenu_GetCursorIndex(u8 *);
@@ -36,11 +46,7 @@ __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
 u16 VoiceLetterMenu_GetKeyAt(void *arg0, int arg1, int arg2);
 extern u8 *gMatch;
 
-extern u32 Voice_CountPlayerNames(void);
 extern void *VoiceLetterMenu_Create(void *, s32, s32);
-extern void MenuScreen_Create(void *);
-extern void ListCursor_Create(void *);
-void VoiceMenu_LowerPhrases(void);
 #pragma cplusplus on
 
 struct P25E {
@@ -241,24 +247,20 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 
 #pragma function_align reset
 
-extern void MenuScreen_Build(void *);
 extern void *fn_1_CC724(void *);
-extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpButtonPicture(void *, s32, s32);
 extern void Screen_AddHelpLabel(void *, s32, s32, s32);
 extern void Screen_Update(void *);
 
 
-void *VoicePreview_Create(void *arg0);
 
 
-extern void MenuScreen_Init();
 #pragma cplusplus on
 struct VObj2777 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" { void fn_1_E4D1C(void *); }
+extern "C" {  }
 
 #pragma cplusplus reset
 
@@ -270,9 +272,6 @@ s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
 s32 Input_IsNextTabPressed(s32);
 s32 Input_IsPreviousTabPressed(s32);
-s32 VoicePreview_ChooseMain(void *);
-s32 VoicePreview_ChooseColor(void *);
-void VoicePreview_Reset(void *);
 
 s32 Input_IsRightPressed(s32 pad);
 s32 Input_IsLeftPressed(s32 pad);
@@ -340,10 +339,6 @@ static inline s32 c26FA7C(void *o) { return ((V26FA7C *)o)->v45(); }
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-extern s32 YesNoWindow_IsWaiting(void *);
-extern s32 YesNoWindow_ReadAnswer(void *);
-extern void *Voice_GetNameText(s32);
-extern void StretchFrame_SetStill(void *, s32);
 #pragma cplusplus on
 struct VObj270154 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -385,7 +380,6 @@ extern "C" void YesNoWindow_Open(void *, s32, s32);
 
 #pragma cplusplus on
 
-extern "C" s32 Voice_IsSet(s32);
 extern "C" void VoicePreview_Play(void *, s32);
 
 #pragma cplusplus reset
@@ -394,7 +388,6 @@ extern "C" void VoicePreview_Play(void *, s32);
 
 extern "C" void VoiceLetterMenu_RefreshStep(void *);
 extern "C" void *VoiceLetterMenu_GetCursorIndex(u8 *);
-extern "C" s32 Voice_GetPlayerNameText(s32);
 
 #pragma opt_loop_invariants off
 #pragma legacy_struct_alignment on
@@ -409,15 +402,9 @@ typedef struct { u16 a[2]; } Pair272E88;
 
 #pragma cplusplus reset
 
-extern void *Screen_CreatePanel(void *, s32);
 #pragma cplusplus on
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern "C" void fn_1_4C488(void *, s32);
-extern "C" void YesNoWindow_SetPictureFromFile(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern "C" void YesNoWindow_SetBoxSize(void *arg0, s32 arg1, s32 arg2);
-extern "C" void Screen_SetNodePos(void *, f32, f32);
-extern "C" void YesNoWindow_SetKeepsOpen(u8 *arg0, u8 arg1);
 
 #pragma cplusplus reset
 
@@ -525,13 +512,11 @@ void *VoiceLetterMenu_Destroy(void *arg0, s32 arg1) {
 }
 
 void VoiceLetterMenu_Init(void *arg0) {
-    extern void MenuScreen_Init(void *);
     MenuScreen_Init(arg0);
 }
 #pragma push
 #pragma  cplusplus on
 struct D272530 { virtual ~D272530(); };
-extern "C" void fn_1_E4D1C(void *);
 typedef struct {
     u8 p0[0x2948];
     D272530 *x2948;
@@ -815,18 +800,15 @@ extern "C" void VoiceLetterMenu_BuildQuestion(u8 *arg0);
 struct V2730C8 { virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 extern "C" {
 void Math_ClearVec4(void *); void Layout_LoadPoint(void *, s32, s32); void *Screen_GetLayer(void *, s32);
-void *Screen_CreatePanel(void *, s32);  
-void Panel_SetPalette(void *, s32); void Screen_AddTitle(void *, s32, s32);
-void Screen_AddPicture(void *, s32, s32, s32);  
+void Panel_SetPalette(void *, s32); 
 void *Label_Add(void *, void *, void *); 
-void *YesNoWindow_Add(void *, s32, s32, s32, s32); void fn_1_4C488(void *, s32); 
+void *YesNoWindow_Add(void *, s32, s32, s32, s32);  
 extern const s32 lbl_1_rodata_14CE8;
 void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetLines(void *, s32);
 void *StretchFrame_New(void *, s32);
 void VoiceLetterMenu_BuildLetters(u8 *);
 void VoiceLetterMenu_BuildList(u8 *);
-s32 Voice_GetNameList(s32);
 }
 #pragma cplusplus on
 void VoiceLetterMenu_BuildParts(void * self__) {
@@ -921,11 +903,8 @@ __declspec(section ".rodata") static P2735C0 lbl_1_rodata_2204C = { 0, 0xFFFF };
 #pragma legacy_struct_alignment on
 extern "C" {
 void Layout_LoadPoint(void *, s32, s32);
-void StretchFrame_SetSize(void *, f32, f32);
 void HelpBox_SetText(void *, void *);
-void ScrollBar_SetPosition(void *, s32, s32);
 void VoiceLetterMenu_DrawList(void *);
-void *VoiceMenu_GetHelpText(s32);
 }
 extern "C" void VoiceLetterMenu_RefreshStep(void *arg0) {
     u8 *self = (u8 *)arg0;
@@ -984,10 +963,7 @@ typedef struct { u16 v[10]; } T2738DC;
 __declspec(section ".rodata") static T2738DC lbl_1_rodata_22070 = { { 0xFFFF } };
 #pragma legacy_struct_alignment on
 struct S2738DC { u8 pad[0x2cc4]; O2738DC *o[3]; };
-extern "C" void Text_Copy(void *arg0, void *arg1);
-extern "C" void *BigText_Add(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern "C" void BigText_SetLetterWidth(void *p, s16 v);
-extern "C" void Text_SetLetterSpacing(void *arg0, s32 arg1);
 extern "C" void VoiceLetterMenu_BuildLetters(u8 *self) {
     V2738DC pos;
     s32 i;
@@ -1058,7 +1034,6 @@ static inline void addPart273C38(void *sheet, s32 file, s32 id, f32 x, f32 y) {
 }
 extern "C" void *ScrollBar_Add(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, void *arg6, void *arg7, f32 arg8);
 extern "C" void *fn_1_10D1C(void *arg0);
-extern "C" void ScrollBar_SetPos(void *arg0, f32 arg1, f32 arg2);
 extern "C" void VoiceLetterMenu_BuildList(u8 *self) {
     V273C38 a;
     Math_ClearVec4(&a);
@@ -1096,8 +1071,6 @@ extern "C" void VoiceLetterMenu_BuildList(u8 *self) {
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern void fn_1_4C488(void *, s32);
-extern void Screen_SetNodePos(void *, f32, f32);
 void VoiceLetterMenu_BuildQuestion(u8 *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
@@ -1171,8 +1144,6 @@ u32 VoiceLetterMenu_CountNames(void) {
 
 void* VoiceLetterMenu_GetCursorIndex();
 u32 VoiceLetterMenu_CountNames(void);
-s32 Voice_IsSet(s32);
-extern s32 Voice_GetPlayerNameKey(void*);
 /* Tells which recording is under the cursor of the players' list. */
 void VoiceLetterMenu_GetCursorKey(void) { Voice_GetPlayerNameKey(VoiceLetterMenu_GetCursorIndex()); }
 
@@ -1192,28 +1163,11 @@ void VoiceLetterMenu_GoToNextScene(void) {
 }
 
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -1228,12 +1182,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_65B1C[59] = {
     0, 0, (void *)VoiceLetterMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)VoiceLetterMenu_Release, (void *)VoiceLetterMenu_Init, (void *)Screen_AreFilesReady, (void *)VoiceLetterMenu_LoadFiles,

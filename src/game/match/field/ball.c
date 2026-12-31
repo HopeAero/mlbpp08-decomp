@@ -9,6 +9,10 @@
 #include "game/match/field/play_result.h"
 #include "game/match/field/runner.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/sound/commentary_task.h"
+#include "game/stadium/ballpark.h"
+#include "game/stadium/collision_geometry.h"
+#include "game/system/mode_checks_and_memory.h"
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma function_align 4
@@ -316,21 +320,15 @@ extern u8 *gAtBat;
 f64 atan2(f64, f64);
 f64 sqrt(f64);
 s16 Math_WrapWholeDegrees(s16);
-s32 Match_IsHomeRunMode(void);
-s32 Rand_Range(s32);
-s32 Rand_Get(void);
 s32 Traits_HasGoldGlover(void *);
-void *CommentaryTask_Get(void);
 }
 extern "C" {
 extern f32 gLowHitPushX;
 extern f32 gLowHitPushZ;
-f32 Math_GetLengthOfPair(f32, f32);
 void Math_GetDirVector(u32, f32 *, f32 *);
 s8 Traits_HasPowerHitter(void *);
-void CommentaryTask_UpdateBall(void *); void CommentaryTask_CallMissedBall(void *); void CommentaryTask_SetBigMoment(void *); void CommentaryTask_CallFairBall(void *); void CommentaryTask_CallBounce(void *);
-void CommentaryTask_UpdateFlyingBall(void *); void CommentaryTask_UpdateRollingBall(void *); void CommentaryTask_CallOverthrow(void *, s32);
-void Ballpark_SetCrowdMood(void *, s32);
+void CommentaryTask_UpdateBall(void *);  void CommentaryTask_SetBigMoment(void *);  
+  void CommentaryTask_CallOverthrow(void *, s32);
 void Play_RaiseDust(f32, f32);
 void Play_RecordError(u8);
 void Ball_EscapeFromCatcher(void);
@@ -344,9 +342,7 @@ void Ball_JudgeFairOrFoul(void);
 void Ball_CallFoul(void);
 void Ball_NoteUntouchedFly(void);
 void Ball_PredictNextFrames(void);
-void Ballpark_EndHighView(void *);
 void Ballpark_UpdateScoreboard(void *, s32);
-void CommentaryTask_CallFoulBall(void *);
 void StadiumMesh_MoveBall(void *, Probe *, s32);
 void StadiumMesh_MoveBallAhead(void *, Probe *);
 f32 Vec_GetLength(const Vec *);
@@ -356,9 +352,6 @@ extern void *gReplay;
 void Replay_NoteSplash(void *);
 void *memcpy(void *, const void *, u32);
 void *memset(void *, s32, u32);
-s32 Match_IsPracticeMode(void);
-s32 QuickPlay_IsActive(void);
-s32 Match_IsExhibitionMode(void);
 f32 StadiumMesh_GetWallDistance(void *, Vec *);
 void Ball_PredictWallHit(s32);
 void Ball_CalcHitCurve(void);
@@ -369,8 +362,6 @@ f32 StadiumMesh_FindWallTop(void *, Probe *, u32);
 Vec Vec_Scale(const Vec &, f32);
 void Vec_Cross(Vec *, const Vec *, const Vec *);
 extern Vec lbl_802B59B0;
-void CommentaryTask_CallWallOnFly(void *);
-void CommentaryTask_CallWallOnBounce(void *);
 void Ball_LeaveField(u32);
 s32 abs(s32);
 void Play_MoveBallToHand(void);

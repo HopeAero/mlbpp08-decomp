@@ -10,6 +10,10 @@
 #include "game/match/field/fielder_speed_and_look.h"
 #include "game/match/field/umpire.h"
 #include "game/match/hud/match_title.h"
+#include "game/league/league_info_menus.h"
+#include "game/league/league_options_menu.h"
+#include "game/league/league_schedule.h"
+#include "game/league/league_team_entry_menu.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -139,8 +143,6 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 }
 #pragma pop
 
-extern s32 League_GetDay(void);
-u8 League_GetDayCount(void *);
 #pragma cplusplus on
 class Obj38BB { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); };
 static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
@@ -536,7 +538,6 @@ void *__restrict arg1;
 
 #pragma dont_inline reset
 
-void* League_GetSaveData(void);
 
 #pragma cplusplus on
 #define DEL3957E8(p) if (p) { delete p; p = 0; }
@@ -682,7 +683,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma peephole reset
 
-extern s32 LeaguePlayoff_HasMatch(s32, s32, s32);
 static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
     s32 j;
     for (j = 0; j < 2; j++) {
@@ -943,9 +943,7 @@ static inline s32 Next3A8C80(void) {
 
 #pragma dont_inline reset
 
-u8 League_GetDayCount(void *arg0);
 
-u8 League_GetDayCount(void *);
 #pragma use_lmw_stmw on
 
 /* The score screen: a moving list of four rows. */
@@ -1035,7 +1033,6 @@ class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(
 
 #pragma cplusplus reset
 
-extern u32 LeagueTeam_GetEntry(s32);
 
 #pragma use_lmw_stmw on
 s32 *LeagueTeam_Get(arg0)
@@ -1050,7 +1047,6 @@ s32 *LeagueTeam_Get(arg0)
 
 #pragma use_lmw_stmw reset
 
-s32* LeagueTeam_Get();
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset

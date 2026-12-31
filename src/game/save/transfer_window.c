@@ -8,6 +8,11 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/save/team_move_menu.h"
+#include "game/ui/panel.h"
 typedef struct { u32 v[2]; } Pair2E6280;
 typedef struct { u32 v[3]; } Triple2E62F4;
 
@@ -46,7 +51,6 @@ void TransferPanel_SetBlockSize(u8 *arg0, u16 arg1, u16 arg2);
 extern void TransferPanel_ShowAllPlates(void *);
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
-extern void TeamMoveMenu_ShowCursors(void *);
 extern void PlayerPlate_SetMarkVisible(void *, s32);
 extern int Player_IsUsed(void *);
 void *TransferPanel_GetPlate(u8 *arg0, u16 arg1);
@@ -57,7 +61,6 @@ class V2E81DC { public: virtual void v08(); virtual void v0C(); virtual void v10
 #pragma cplusplus on
 class V3186A8 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
 class VObj2E22FC { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void vf3C(f32, f32); };
-extern "C" VObj2E22FC *Screen_CreatePanel(void *, s32);
 class V2E74E0 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(int); u8 pad[0xFC]; };
 class V2E5940 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void vf3C(void *, void *); };
 #pragma cplusplus reset
@@ -208,7 +211,6 @@ static inline s32 Ovl1E8Ok(void) {
 #pragma cplusplus on
 
 extern "C" void Panel_SetPalette(void *, s32);
-extern "C" void *Screen_CreateButtonIcon(void *, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 static inline s32 PageDigits(s32 x) {
     s32 digits = 1;
@@ -510,7 +512,6 @@ struct Panel_2E5D08 : Node_2E5D08 {
     u16 rows;              /* 0x930 */
     u16 columns;
 };
-extern "C" void Screen_AttachNodeAt(void *, void *, s32);
 extern "C" void *Label_Add(void *, s32, s32);
 extern "C" void TransferPanel_SetProfileName(u8 *arg0, s32 arg1);
 typedef struct Ids_2E5D08 { u16 v[8]; } Ids_2E5D08;
@@ -918,7 +919,6 @@ struct Menu_2E6D68 {
     Panel_2E5D08 *panels[2];   /* 0x1C3C */
 };
 extern "C" void MessageWindow_Build(void *);
-extern "C" s32 Input_GetControllerType(s32);
 extern "C" void TransferWindow_SetKind(Menu_2E6D68 *self, s32 kind);
 extern "C" void TransferWindow_PlaceCursor(void *);
 extern "C" void TransferPanel_SetTeamTitle(void *, s32);

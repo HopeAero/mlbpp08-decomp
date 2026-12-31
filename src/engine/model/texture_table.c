@@ -1,5 +1,6 @@
 /* Functions from 0x80017768 to 0x80017C48, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/model/shadow.h"
 
 #pragma cplusplus on
 struct Obj80017768 {
@@ -214,7 +215,6 @@ s32 TextureTable_Alloc(void *arg0, s32 arg1) {
 
 
 extern void RefObject_Release(void);
-extern void fn_8000F570(void);
 extern void TextureSource_AfterDraw(void);
 extern void TextureSource_SetLinearFilter(void);
 extern void fn_8005F444(void);

@@ -14,6 +14,20 @@
 #include "game/match/game_root.h"
 #include "game/match/recorded_camera.h"
 #include "game/match/scene_man.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/random.h"
+#include "engine/scene/node3d.h"
+#include "engine/system/scene.h"
+#include "game/life/life_batting_stats_menu.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_pitching_stats_menu.h"
+#include "game/life/life_player.h"
+#include "game/life/life_position_panel.h"
+#include "game/life/life_talk_day.h"
+#include "game/life/life_team_role.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/day_simulator.h"
+#include "game/season/season_setup_and_calendar.h"
 void FieldScene_CreateNodes();
 #include "pair.h"
 typedef struct { u16 id; u8 pad[0xA]; s32 val; u8 pad2[0x1C]; } Ent4C;
@@ -24,7 +38,6 @@ public:
     virtual void vf08(s32);
 };
 #pragma cplusplus reset
-extern s32 Random_GetBelow(s32);
 extern void FieldScene_Create(void *);
 extern void RecordedCamera_Create(void *);
 extern void *lbl_1_data_13EB10[];
@@ -39,7 +52,6 @@ extern void *lbl_1_data_13EA88[];
 extern void *LifeStatsTitle_Create(void *);
 extern void LifeStatsTitle_SetKind(void *, int);
 extern void *Life_GetNewPlayer(void);
-s32 Life_IsPitcher(void);
 #pragma cplusplus on
 class Unk4CE03C {
 public:
@@ -65,7 +77,6 @@ void Math_ClearVec4(void *);
 extern void *lbl_1_data_13EAC8[];
 extern u8 lbl_1_data_155658[32];
 extern void *lbl_1_data_13EAE8[];
-extern void LifeSeason_SetOakley(u16);
 void *fn_1_4C3268(void *);
 void *fn_1_4C32A4(void *);
 void *fn_1_4C361C(void *);
@@ -92,11 +103,8 @@ extern void LifeItemList_GetEnd(void *, void *);
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
-void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
-
-extern void Scene_Init(void *);
 
 #pragma dont_inline on
 
@@ -155,7 +163,6 @@ public:
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(void *, int);
 };
-extern "C" void *Roster_GetManager(void);
 extern "C" int Roster_RegisterCreatedPlayer(void *, void *, void *);
 extern "C" int Roster_RegisterPlayer(void *, void *, void *, int);
 extern "C" void Roster_PutPlayerInTeam(void *, void *, int, void *, int);
@@ -232,22 +239,10 @@ extern "C" void *LifeStatsTitle_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" int FileData_LoadPalette(...);
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" int Picture_LoadPalettes(...);
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void* LifePitchingStatsMenu_GetReturnScene(void);
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void* LifeBattingStatsMenu_GetReturnScene(void);
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" s32 Season_GetLastSeasonIndex(void *arg0);
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void* Season_GetCalendar(void);
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" u8 LifeRetirement_GetYearIndex(u8* arg0);
@@ -436,11 +431,9 @@ extern "C" void *Life_AddPlayerToTeam(void *arg0, void *arg1, s32 arg2, s32 arg3
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-extern s32 LifeSeason_GetStartKind(void);
 extern void *memset(void *, int, u32);
 extern s32 PackedPlayer_GetRecordTeam(void);
 extern void *fn_1_5FEEF0(u8);
-extern void Season_SetUserTeam(void *);
 extern void Life_SetPlayerId(u16);
 extern u16 Life_GetPlayerId(void);
 extern s32 Player_GetTeam(u16);
@@ -472,13 +465,8 @@ void Life_PlaceNewPlayer(void) {
 
 #pragma dont_inline on
 extern void *fn_1_4C32E0(void *, int);
-extern s32 Life_GetPlayerTeam(void);
 extern void *Life_AddPlayerToTeam(void *, void *, s32, s32);
 extern void Roster_SetPlayerTeam(void);
-extern s32 Team_GetLeague(void *);
-extern s32 Team_GetDivision(void *);
-extern void Season_SetUserLeague(s32);
-extern void Season_SetUserDivision(s32);
 /* Adds a made-up player to the team and keeps him as Oakley, the friend and rival. */
 void *Life_AddTeammate(void *arg0, void *arg1) {
     void *r = Life_AddPlayerToTeam(arg0, arg1, Life_GetPlayerTeam(), 0);
@@ -604,7 +592,6 @@ int fn_1_4C3944(int arg0) { return 0x86 <= arg0 && arg0 <= 0x8e; }
 typedef struct { u16 id; u8 pad; u8 cnt; } E4C3964;
 typedef struct { u8 a, b, c; } Q4C3964;
 typedef struct { u8 pad[0x28]; u16 v[40]; } O4C3964;
-extern u8 Life_CalcDailyEnergy(void);
 extern u16 *LifeText_GetName(s32, u16);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -614,7 +601,6 @@ public:
     virtual O4C3964 *v18(s32, s32);
 };
 #pragma cplusplus reset
-extern void *SeasonMessage_GetQueue(void);
 extern void Life_AddEnergy(s8);
 extern u8 Life_GetFatigue(void);
 extern void Life_AddFatigue(s8);
@@ -777,7 +763,6 @@ int LifeItemListIter_GetIndex(int* arg0) { return *arg0; }
 void LifeItemList_PopBack(void *arg0) { LifeItemList_RemoveLast(arg0); }
 
 #pragma dont_inline on
-extern int fn_1_46A640(int *);
 extern void LifeItemList_PopBack(void *);
 extern void LifeItemList_GetEnd(void *, void *);
 extern void *LifeDebutScene_Create(void *, void *);
@@ -864,7 +849,6 @@ void *LifeDebutScene_Create(void *a, void *b) {
 }
 
 extern void FileList_AddFile(void *, s32);
-extern void FileList_SetLoading(void *, s32);
 /* Deletes the scene of the first match in the Majors. */
 void LifeDebutScene_Destroy(u8 *arg0) {
     FieldScene_Release(arg0);
@@ -889,7 +873,6 @@ extern int MatchLooks_IsAllDone();
 extern int MatchLooks_IsSceneDone();
 extern void MatchLooks_StartForScene();
 extern int Match_IsLifeMode(void);
-extern int FileList_IsLoading();
 /* Waits for the files and the look of the player in the scene of the debut. */
 void LifeDebutScene_WaitFiles(u8 *arg0) {
     Tbl4C4188 *s;
@@ -926,7 +909,6 @@ typedef struct { f32 v; u32 b; } R4C429C;
 extern R4C429C Ballpark_GetDugoutSpot(void *, s32);
 extern void *gStadium;
 extern void *SceneMan_Create(void *);
-extern void Screen_AttachNodeAt(void);
 extern void fn_1_61FB30(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
@@ -993,7 +975,6 @@ void RecordedCamera_Apply(void *, void *);
 void SceneMan_Update(void *);
 void CameraDirector_UseCamera(void *, void *);
 void Fade_CoverWith(s32, s32, s32, s32);
-extern void *Scene_GetCamera(void *, s32);
 typedef struct { s32 id[7]; } SeqTex4C4438;
 __declspec(section ".rodata") static SeqTex4C4438 seqTexA4C4438 = { 0x40000024, 0x4000A784, 0x40000CA4, 0x400031A4, 0x400051A4, 0x40007164, 0x40007FA4 };
 __declspec(section ".rodata") static SeqTex4C4438 seqTexB4C4438 = { 0x40000024, 0x4000A784, 0x40001F04, 0x40003FA4, 0x40005FC4, 0x40007164, 0x40007FA4 };
@@ -1059,7 +1040,6 @@ void *lbl_1_data_13EAE8[3] = { 0, 0, (void *)fn_1_4C32E0 };
 void *lbl_1_data_13EAF4[3] = { 0, 0, (void *)fn_1_4C3670 };
 void *lbl_1_data_13EB00[4] = { 0, 0, (void *)fn_1_4C3784, 0 };
 
-extern void LifeDebutScene_Delete(void);
 extern void FieldScene_UpdateLeave(void);
 void *lbl_1_data_13EB10[16] = {
     0, 0, (void *)LifeDebutScene_Delete, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FieldScene_RunState,

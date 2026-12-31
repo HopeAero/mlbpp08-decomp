@@ -1,6 +1,7 @@
 /* Functions from 0x8000A594 to 0x8000AC60. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/file/surf.h"
 
 void *memset(void *, int, u32);
 extern void *lbl_80145ED8[];
@@ -9,9 +10,6 @@ extern void Surf_SetQuad(void*, s32, u8, u8, s32, s32, s32, s32, s16, s16, s32);
 typedef struct Item { s16 fields[14]; } Item;
 typedef struct Container { u32 first; u32 count; u32 pad[4]; Item *items; } Container;
 
-void Surf_SetTextures(u32 *p, u32 a, u32 b);
-void Surf_SetPalettes(u32 *p, u32 a, u32 b);
-void Surf_SetFlags(s16 *p, s16 value);
 typedef u16 MeshCount80009708;
 void Surf_SetQuadCount(s16 *p, MeshCount80009708 value);
 void Surf_SetQuadRect(Container *p, u32 index, s16 a, s16 b, s16 c, s16 d);

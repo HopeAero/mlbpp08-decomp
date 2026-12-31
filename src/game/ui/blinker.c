@@ -3,6 +3,9 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "engine/scene/node3d.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/ui/picture_model.h"
 extern void *lbl_1_data_6380[];
 typedef struct L5BCC0_Obj { s32 unk0; s16 unk4; s16 unk6; u8 unk8; u8 unk9; u8 unkA; u8 unkB; } L5BCC0_Obj;
 extern void Blinker_ApplyEntry(void *, void *);
@@ -88,7 +91,6 @@ extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void TeamGrid_Show(u8 *arg0);
 class V589F8 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C();
@@ -114,7 +116,6 @@ extern "C" {
 class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
-void TeamGrid_Show(u8 *arg0);
 #define F(o) (*(f32 *)(tbl + (o)))
 #define OB(o) (*(C58FF8 **)(p + (o)))
 
@@ -233,8 +234,6 @@ struct Self5AFEC {
 };
 extern "C" {
 void *PictureModel_NewFromGroup(void *, s32, u32, s32, f32, f32);
-void Node3D_SetMode(void *, s32);
-void PictureModel_UseSecondBlend(void *);
 void Node3D_SetRotationX(void *, f32);
 void Node3D_SetRotationY(void *, f32);
 void Node3D_SetUniformScale(void *, f32);

@@ -9,6 +9,17 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/initial_menu.h"
+#include "game/arrange/logo_text_menu.h"
+#include "game/arrange/team_mark.h"
+#include "game/arrange/team_panel.h"
+#include "game/menu/keyboard_screen.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/panel.h"
 #pragma cplusplus on
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -31,7 +42,6 @@ extern s32 FileData_LoadPalette(s32, s32);
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, s32, u32);
 extern void *Screen_GetLayer(void *, s32);
-extern void *Screen_CreatePanel(void *, s32);
 typedef struct { s32 a[4]; } Tbl3368;
 extern const Tbl3368 lbl_1_rodata_3368;
 extern void *Picture_AddFromFile(s32, s32, s32, s32);
@@ -95,17 +105,11 @@ extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_MoveUp(void *);
 extern void ListCursor_MoveDown(void *);
-extern s32 ListCursor_GetIndex(void *);
-extern void *fn_1_CA6F4(void *);
 extern void Keyboard_ShowCursors(void *, s32);
 extern void fn_1_CC690(void *, s32);
 extern void *lbl_1_data_4920[62];
-void KeyboardScreen_Create(void *);
 void KeyboardScreen_Init(void *);
-void KeyboardScreen_Build(void *);
 void MenuScreen_Refresh(void *);
-void ListCursor_Create(void *);
-void PictureList_Create(void *);
 void Screen_AddHelpItem(void *, s32);
 void Screen_SetState(void *, s32);
 extern u8 *Arrange_GetEditedSlot(void);
@@ -310,7 +314,6 @@ void TeamMark_ShowState(void *arg0, u8 *arg1) {
 
 void NumberText_SetValue(void *, void *, s32, s32);
 void TeamMark_SetMode(void *, s32);
-extern void ListCursor_InitLine(void *, s32, s32, s32);
 typedef struct Ids49964 { s32 v[38]; } Ids49964;
 static const Ids49964 lbl_1_rodata_3030 = { {
     0x400016FC, 0x40001984, 0x40001E28, 0x40001CE4, 0x40001AC8, 0x40001BA0,
@@ -444,8 +447,6 @@ extern "C" void TeamMark_ShowEmpty(u8 *arg0, void *arg1) {
     TeamMark_SetNumber(arg0, arg1);
 }
 
-extern "C" s32 Arrange_IsTeamUnedited(u8 *a);
-extern "C" void TeamMark_SetColor(void *a, s32 b);
 /* Shows the small icon of a team made in Arrange: its mark, or the logo of the club it comes from. */
 extern "C" void TeamMark_ShowTeam(u8 *arg0, u8 *arg1) {
     if (arg1 != 0) {
@@ -474,8 +475,6 @@ extern "C" s32 Arrange_IsTeamUnedited(u8 *arg0) {
     return arg0[0x1B] == 0;
 }
 
-extern "C" void TeamMark_SetMark(void *, u32);
-extern "C" void TeamMark_SetColor(void *, s32);
 /* Shows the small icon of a team from the data of its look, without its number. */
 extern "C" void TeamMark_ShowRecord(u8 *arg0, u8 *arg1) {
     if (arg1 != 0) {
@@ -561,9 +560,6 @@ void *TeamNameMenu_Create(u8 *arg0) {
     return arg0;
 }
 
-void PictureList_Destroy(void *, s32);
-void ListCursor_Destroy(void *, s32);
-void KeyboardScreen_Destroy(void *, s32);
 /* Frees the team name screen. */
 void *TeamNameMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -618,28 +614,20 @@ extern "C" void TeamNameMenu_Release(void *arg0) {
 #pragma cplusplus reset
 
 extern const u32 lbl_1_rodata_3328[];
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 /* Asks for the files of the team name screen. */
 void TeamNameMenu_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_3328), 1);
     Screen_SetState(arg0, 2);
 }
 
-void ListCursor_SetIndex(void *, s32);
-void *fn_1_CA6FC(void *);
 void *TextField_GetChars(void *);
 s32 TeamNameMenu_IsLetter(u16);
 void TeamPanel_SetName(void *, void *);
 void TeamPanel_SetInitial(void *, s32);
 void TeamPanel_SetInitialColor(void *, s32);
-void TeamPanel_SetCity(void *, s32);
 void fn_1_E4000(void *, void *);
 void Keyboard_SetLetterSet(void *, s32);
-void TeamNameMenu_SetOnKeyboard(void *, s32);
 s32 TextField_TypeChar(void *, s32);
-s32 KeyboardScreen_CompareText(u16 *, u16 *, s32);
-s32 TextField_GetCursor(void *);
 void TextField_EraseAt(void *, s32);
 void TextField_CursorLeft(void *);
 
@@ -687,7 +675,6 @@ extern "C" void TeamNameMenu_Refresh(VObj48DB4 *arg0) {
     arg0->vF0();
 }
 
-extern "C" void TeamNameMenu_DeleteLetter(void *);
 #pragma cplusplus on
 /* One frame of the team name screen: buttons or keyboard, moving in the text and delete. */
 extern "C" void TeamNameMenu_Update(void *arg0) {
@@ -780,7 +767,6 @@ public:
 };
 extern "C" {
 void Screen_SetState(void *, s32);
-s32 KeyboardScreen_CompareText(u16 *a, u16 *b, s32 n);
 void (TeamNameMenu_DeleteLetter)(void *arg0);
 void (TeamNameMenu_SetOnKeyboard)(void *arg0, s32 arg1);
 s32 Input_IsUpPressed(s32);
@@ -789,12 +775,8 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void ListCursor_SetIndex(void *, s32);
-s32 ListCursor_GetIndex(void *);
 void ListCursor_MoveUp(void *);
 void ListCursor_MoveDown(void *);
-void *fn_1_CA6F4(void *);
-void *fn_1_CA6FC(void *);
 s32 Keyboard_GoToFirstColumn(void *);
 s32 Keyboard_GoToLastColumn(void *);
 void fn_1_E4000(void *, void *);
@@ -950,8 +932,6 @@ class C4B1F0 { public: virtual void v0(); virtual void v1(); virtual void m2(s32
 typedef struct { f32 x, y; } V4B1F0 __attribute__((aligned(16)));
 extern "C" {
 void Panel_SetPalette(void *, s32);
-void Screen_AddPictureGroup(void *, s32, s32, s32);
-s32 TeamPanel_CreateIn(...);
 void KeyboardScreen_BuildParts(void *, s32, s32, s32, s32);
 void *CursorFrame_New(s32, s32);
 void CursorFrame_SetSize(void *, f32, f32);
@@ -1072,29 +1052,17 @@ struct D4B934 { virtual ~D4B934(); };
 
 
 extern void KeyboardScreen_ReceiveKey(void);
-extern void KeyboardScreen_UpdateKeyboard(void);
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);
 extern void MenuScreen_CompilePictures(void);
 extern void MenuScreen_HideSheet(void);
 extern void MenuScreen_OpenSheet(void);
 extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
@@ -1110,12 +1078,6 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const u32 lbl_1_rodata_3328[16] = {
     31, 1671, 3037, 515, 2363, 537, 2375, 0, 0x43e90000, 0x42400000, 0x43ae0000, 0x42fa0000, 0x42be0000, 0x41d80000,
     0, 0x3f800000

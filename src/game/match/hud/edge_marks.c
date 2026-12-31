@@ -1,6 +1,10 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/system/engine.h"
+#include "game/menu/boot_scene.h"
+#include "game/mii/mii.h"
+#include "game/stadium/stadium_map_picture.h"
+#include "game/success/success_congrats.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -34,7 +38,6 @@ extern void *lbl_1_data_A700[];
 extern u8 *gMatch;
 extern u8 *gGameState;
 extern s32 Team_GetNameFile(u8 *);
-extern void Scene_AddFile(void *, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -171,8 +174,6 @@ extern int FileLoader_IsLoaded(void *, int);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 
 #pragma function_align 4
 #pragma legacy_struct_alignment on
@@ -236,7 +237,6 @@ void Match_RequestHudFiles(void) {
     extern s32 Match_IsHomeRunMode(void);
     extern s32 Match_IsSeasonMode(void);
     extern s32 Match_IsLifeMode(void);
-    extern s32 Team_IsMii(s32);
     extern void *Text_GetLanguage(void);
     extern s32 Input_GetControllerType(s32);
     extern u32 Match_GetTeamEmblemFile(s32);
@@ -337,10 +337,6 @@ int ArrangeRecord_HasFlag(u8 *arg0, u32 arg1) {
 
 extern const s32 lbl_1_rodata_9510[82];
 extern const s32 lbl_1_rodata_9658[30];
-extern s32 Team_IsMlb(s32);
-extern s32 Team_IsSuccess(s32);
-extern s32 Team_IsMii(s32);
-extern s32 Team_IsMinorLeague(s32);
 int fn_1_9CFF0(u8 *arg0);
 
 /* Tells which file has the small diagram of the bases of the chosen stadium. */
@@ -623,18 +619,13 @@ void Match_LoadTeamEmblems(void) {
 }
 extern s32 lbl_1_data_A830[];
 typedef struct { s32 a[2]; } P9D690;
-s32 SuccessMatch_GetStadium(void);
 s32 Match_GetIconTeam(s32);
-s32 Stadium_GetMapFile(s32, s32);
 s32 MiniMan_GetUniformFile(s32);
 s32 MiniMan_GetOtherUniformFile();
-s32 Team_IsAllStar(s32);
-s32 Team_IsExpansion(s32);
 
 /* Makes the list of the files of the stadium and the emblems of both teams for quick play. */
 void QuickPlay_ListTeamFiles(void) {
     void *Text_GetLanguage(void);
-    s32 Team_IsArrange(u8);
     s32 Match_IsLeagueMode(void);
     s32 Match_IsSeasonMode(void);
     s32 Match_IsLifeMode(void);

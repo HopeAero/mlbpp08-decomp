@@ -1,5 +1,7 @@
 /* Functions from 0x80017C54 to 0x800181E4. */
 #include "common.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/render_state.h"
 
 extern void *lbl_80146860[];
 extern u8 lbl_80145FF0[];
@@ -23,7 +25,6 @@ typedef struct Unk80019E60Flags {
 
 extern void *lbl_80146848[];
 void *memset(void *, int, u32);
-void CaptureTexture_SetSize(void *, s32, s32);
 
 void *CaptureTexture_Init(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
@@ -246,8 +247,6 @@ void TextureReplace_Apply(void *arg0, void **arg1, void **arg2) {
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma function_align 4
-extern "C" void TextureSetHook_AfterDraw(void);
-extern "C" void TextureSetHook_AfterLoad(void);
 
 #pragma pop
 

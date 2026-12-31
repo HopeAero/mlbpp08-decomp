@@ -3,6 +3,14 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/ability_plate.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_sheet.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/label_and_slides.h"
 
 extern s32 SurfBuilder_Clear();
 typedef void (*VF214AF8)(void *, int);
@@ -13,19 +21,12 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern void Player_Destroy(void *, int);
 extern void Picture_Load(void *, s32, u32);
-extern void *Picture_AddEmpty(void *);
 extern u8 Player_GetTrajectory(u8 *);
-extern u8 Player_GetContact(u8 *);
 extern u8 Player_GetPower(u8 *);
 extern u8 Player_GetRunSpeed(u8 *);
-extern u8 Player_GetArmStrength(u8 *);
 extern u8 Player_GetFielding(u8 *);
-extern u8 Player_GetErrorResistance(u8 *);
 extern u8 Player_GetPitchSpeed(void *);
-extern u8 Player_GetControl(void *);
-extern u8 Player_GetStamina(void *);
 extern u8 Player_GetPitchLevel(void *, int);
-extern void FormIcon_SetPicture(void *, s32);
 extern void *lbl_1_data_53358[];
 extern void Player_Copy(void *);
 extern u8 *Text_GetLanguage(void);
@@ -52,22 +53,17 @@ extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(s32, s32);
 
 #include "item_data.h"
-extern void *Player_GetSavedName(void *);
 extern void SuccessMateRow_DrawAbilities(u8 *arg0, s32 arg1);
 extern void SuccessMateRow_DrawBatting(void *, s32);
 extern void SuccessMateRow_DrawPitching(void *, s32);
 extern s32 sprintf(char *, const char *, ...);
 extern s32 Pitch_KmhToMph(u8);
-extern u8 Player_GetSkinColor(void *);
-extern u8 Player_GetRecordTeam(void *);
 extern void Picture_LoadKeepTextures(void *, s32, s32);
 extern void Player_SetMainPosition(void *, s32);
 extern void Player_SetSavedName(void *, void *);
 extern s32 Player_GetAbilityLevel(void *, s32);
 extern u16 SuccessMate_GetCharacter(u8 *arg0);
 extern u8 SuccessMate_GetCondition(u8 *arg0);
-extern void *AbilityPlate_New(void *);
-extern void *PositionBadge_New(void *);
 extern void FormIcon_SetPlaying(void *, s32);
 extern void *PlayerPlate_New(void *, s32);
 extern void *FormIcon_New(void *, void *);
@@ -811,7 +807,6 @@ extern "C" void SuccessMateRow_DrawAbilities(u8 *arg0, s32 arg1) {
 
 extern void SuccessMateRow_Build(void *);
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

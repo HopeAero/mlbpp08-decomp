@@ -1,6 +1,9 @@
 /* Functions from 0x001B6D20 to 0x001B952C of ovl_main. */
 #include "common.h"
 #include "engine/2d/picture.h"
+#include "engine/file/file_data.h"
+#include "game/profile/profile_match.h"
+#include "game/ui/label_and_slides.h"
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
@@ -8,7 +11,6 @@ extern const u16 lbl_1_rodata_14CEE;
 extern const u16 lbl_1_rodata_14CF0;
 extern const u16 lbl_1_rodata_14CF2;
 extern const u16 lbl_1_rodata_14CF4;
-extern int Text_GetLength(u8 *, u16 *);
 extern void Label_PlaceLetters(void *, void *, s32);
 
 #pragma dont_inline on
@@ -50,7 +52,6 @@ struct fn_1_1B4D8C_cls {
 
 #pragma cplusplus reset
 
-extern void *Label_SetFont(void *, s32);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
@@ -77,8 +78,6 @@ extern void *Label_SetFont(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Text_ClearColors(u8 *arg0);
-extern "C" u32 Text_UseColor(u8 *arg0, s32 arg1);
 
 #pragma fp_contract off
 #pragma opt_common_subs off
@@ -99,7 +98,6 @@ extern "C" u32 Text_UseColor(u8 *arg0, s32 arg1);
 
 #pragma ppc_iro_level reset
 
-extern "C" s32 FileData_LoadTexture();
 
 /* Writes up to so many letters. */
 extern "C" s32 Label_SetLetters(u8 *arg0, u16 *arg1, s32 arg2) {
@@ -124,11 +122,8 @@ extern "C" void Label_SetText(fn_1_1B4D8C_cls *arg0, s32 arg1) {
     arg0->vf38(arg1, arg0->f13C);
 }
 
-extern "C" void Text_ClearColors(u8 *arg0);
-extern "C" u32 Text_UseColor(u8 *arg0, s32 arg1);
 extern "C" s32 Label_GetLetterPage(u8 *arg0, s32 arg1);
 extern "C" u16 Label_GetLetterPlace(u8 *arg0, u16 arg1);
-extern "C" s32 Font_GetLetterMargin(s32 arg0, s32 arg1);
 typedef struct {
     s32 x0;
     s16 left, top, right, bottom;
@@ -254,7 +249,6 @@ extern "C" void Label_PlaceLetters(void *, void *, s32);
 #pragma cplusplus on
 /* Chooses the letters of a line of text. */
 void * Label_SetFont(void * arg0_, s32 k) {
-    s32 FileData_LoadTexture();
     u8 * arg0 = (u8 *)arg0_;
     typedef struct { u8 a[0x134]; s32 *font; u8 b[0x14]; s32 x, y; u8 c[0x24]; s16 w, h, w2, h2; s32 kind; s32 mode; } S;
     S *p = (S *)arg0;
@@ -358,14 +352,11 @@ extern "C" u16 Label_GetLetterPlace(u8 *arg0, u16 arg1) {
 
 #pragma optimize_for_size on
 /* Counts the letters of a text up to its end mark. */
-int Text_GetLength(u8 *arg0, u16 *arg1);
 #pragma optimize_for_size reset
 
 /* Forgets which colours the text was using. */
-void Text_ClearColors(u8 *arg0);
 
 /* Notes a colour the text needs and gives its place in the list. */
-u32 Text_UseColor(u8 *arg0, s32 arg1);
 
 #pragma dont_inline off
 #pragma dont_inline reset

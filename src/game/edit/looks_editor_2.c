@@ -4,6 +4,7 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/roster/pitch_chart.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 struct V143C8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
@@ -835,7 +836,6 @@ s32 fn_1_159C0(void *arg0) {
 void *fn_1_159C8(void *arg0) {
     return (char *)arg0 + 0xE0;
 }
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

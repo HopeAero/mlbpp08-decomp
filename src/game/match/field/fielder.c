@@ -18,6 +18,14 @@
 #include "game/match/field/runner.h"
 #include "game/match/hud/pause_menu.h"
 #include "game/match/hud/replay_wipe.h"
+#include "engine/system/sound.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/strength_chart.h"
+#include "game/menu/ability_plate.h"
+#include "game/replay/replay.h"
+#include "game/roster/player_card.h"
+#include "game/sound/commentary_facts.h"
+#include "game/success/success_ability_learn.h"
 s32 Fielder_TagRunnersMidMotion(void);
 extern void Fielder_StartThrow(void);
 s8 Bases_FindClosePlayRunner(s8);
@@ -61,7 +69,6 @@ extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
     return M2C_FIELD((u8 *)gField + i * 0xAC, s16 *, 0x2262) & 0x8000;
 }
-extern void *Announcer_Get(void);
 extern void Umpire_CallSafe(u8 arg0);
 extern u8 **lbl_1_bss_12068;
 extern u8 lbl_1_data_126AB8[24];
@@ -192,7 +199,6 @@ s32 Rand_Get(void);
 extern u8 *gAtBat;
 extern u8 Defense_GetPadPort(void);
 extern void Defense_FindBaseCoverers(void);
-extern void Sound_Post(s32);
 
 extern void Fielder_ChangeState(s8);
 #pragma dont_inline on
@@ -729,7 +735,6 @@ void (*gHardHitResultFuncs[10])(void) = {
     Fielder_MissHardHit,
     Fielder_GetHitByBall,
 };
-extern f32 Math_Atan2(f32, f32);
 extern u8 *gGameState;
 extern s32 CpuField_PickLevelByScore(void);
 void Fielder_CopyControls(void *__restrict, void *__restrict);
@@ -3199,7 +3204,6 @@ static inline void placeTrace_3577B0(u32 i) {
     PLAY_352254->fielder[i].z = TRACE_3577B0(i).z;
 }
 #pragma dont_inline on
-extern void *Traits_CopyFromPlayer(void *, void *);
 extern s32 Traits_Assign(void *, void *);
 extern void Traits_Destroy(void *, s32);
 extern u8 fn_1_762E0(void *);
@@ -3208,13 +3212,11 @@ extern u8 Player_GetErrorResistance(void *);
 extern u8 Player_GetFielding(void *);
 extern u8 Player_GetArmStrength(void *);
 extern u8 Player_GetRunSpeed(void *);
-extern s8 Player_GetLuckTrait(void *arg0);
 extern s32 Traits_HasErrorProne(void *);
 extern s32 Traits_GetReach(void *);
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsLifeMode(void);
-extern void *ModeMatch_Get(void);
 extern u8 Injury_GetLoweredBatterAbilities(u32);
 extern s32 abs(s32);
 extern void Fielder_PlaceForPlay(u32);
@@ -3835,7 +3837,6 @@ u8 Fielder_TryTagRunner(u8 idx) {
     extern u8 Fielder_CanTagRunner(u8);
     extern s32 Traits_HasTackle(void *);
     extern s32 Traits_HasBlocker(void *);
-    extern void Replay_SetReason(void *, s32);
     extern void Fielder_TagSafeRunner(u8);
     extern void Fielder_TagOutRunner(u8);
     u8 kind;
@@ -3993,8 +3994,6 @@ void Umpire_CallSafeOnBase(u8 arg0) {
     }
 }
 
-extern f32 Math_GetAbsoluteFloat(f32);
-extern void Replay_SetReason(void *, s32);
 extern void Fielder_PutOutRunner(u8);
 extern void Umpire_TryCallRunnerSafe(u8);
 /* A fielder with the ball steps on a base: the forced runner is out, and one already there is safe. */

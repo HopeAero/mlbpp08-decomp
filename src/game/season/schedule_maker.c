@@ -7,6 +7,8 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/schedule_maker.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 #pragma cplusplus on
 struct VDel5ED620 { virtual ~VDel5ED620(); };
@@ -500,7 +502,6 @@ extern "C" void StandingsHeading_SetDivision(u8 *arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void *ScheduleMaker_Create(void *);
 extern void ScheduleMaker_Init(void *);
 /* Makes the generator of the season's schedule. */
 void *ScheduleMaker_New(void) {
@@ -520,7 +521,6 @@ extern "C" void ScheduleMaker_Free(void *obj) {
 }
 
 /* Prepares the lists of the schedule generator: 245 days and the rounds of each kind. */
-void *ScheduleMaker_Create(void *arg0);
 
 #pragma cplusplus reset
 
@@ -557,7 +557,6 @@ void ScheduleMaker_Init(void *__restrict arg0);
 #pragma peephole reset
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void SeasonHelpArrows_PlayTabSound(void);
 extern void SeasonHelpArrows_SyncIconVisibility(void);
 extern void PageArrows_MoveLeft(void);

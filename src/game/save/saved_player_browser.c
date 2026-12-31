@@ -8,6 +8,26 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "game/arrange/arrange_team.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/card_collection.h"
+#include "game/menu/display_style_menu.h"
+#include "game/menu/rules_menu.h"
+#include "game/menu/shop_cart.h"
+#include "game/menu/shop_menu_lists.h"
+#include "game/menu/stadium_select_menu.h"
+#include "game/menu/versus_menu.h"
+#include "game/mii/mii.h"
+#include "game/profile/profile_table.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/save/save_block.h"
+#include "game/save/save_jobs.h"
+#include "game/save/saved_player_browser.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/stretch_frame.h"
 /* Packs this screen loads (0 ends the list). */
 
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -37,8 +57,6 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
     }
 }
 extern s32 Player_IsUsed(void *);
-extern void ListCursor_SetCount(void *, s32);
-extern s32 ListCursor_GetCount(void *);
 #pragma cplusplus on
 struct VObj2B485C { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
@@ -68,11 +86,8 @@ struct ObjA8F60 {
     u8 pad[0x2A20 - 4];
     VObjA8F60 *obj;
 };
-extern "C" int Screen_SetState(void *, s32);
 extern "C" void MenuScreen_Init(void *);
 #pragma cplusplus reset
-extern s32 ListCursor_GetColumn(void *);
-extern void ListCursor_SetIndex(void *, s32);
 extern void SavedPlayerBrowser_CollectUsed(void *, s32, s32);
 extern void SavedPlayerBrowser_SortPlayers(void *);
 extern void SavedPlayerBrowser_RefreshPlates(void *);
@@ -86,7 +101,6 @@ static inline void h2A0138(int a, u8 *p) {
 }
 typedef struct Pair8 { s32 a, b; } Pair8;
 extern u8 *gMiniMatch;
-extern void *FileData_GetAddress();
 #pragma cplusplus on
 class Del28276C {
 public:
@@ -96,9 +110,7 @@ public:
 extern void Arrange_UnpackTeams(void);
 extern void SavedPlayers_UnpackAllToMatch(void);
 extern void MenuScreen_Build(void *);
-extern void fn_1_16070(void *, int);
 extern void fn_1_CC7C8(void *, int);
-extern void *Scene_GetManager(void);
 #pragma cplusplus on
 extern "C" {
 }
@@ -112,9 +124,6 @@ struct VDelObj {
 #pragma cplusplus reset
 extern void fn_1_E4D1C(void *);
 extern void MenuScreen_Destroy(void *, int);
-extern s32 ListCursor_GetIndex(void *);
-extern s32 ListCursor_GetCount(void *);
-extern void ScrollBar_SetPosition(void *, s32, s32);
 
 #pragma cplusplus on
 class Unk2C2D7C {
@@ -330,7 +339,6 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Scene_SetFiles(void *, void *, s32);
 
 extern void ScrollBar_Show(void *, s32);
 
@@ -341,13 +349,7 @@ extern void ScrollBar_Show(void *, s32);
 #pragma cplusplus on
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void ListCursor_SetOrientation(void *, s32);
-extern "C" void fn_1_8216C(void *, s32);
-extern "C" void ListCursor_SetCount(void *, s32);
-extern "C" void ListCursor_SetColumns(void *, s32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern "C" void *fn_1_10D1C(void *);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 
 #pragma cplusplus reset
@@ -375,7 +377,6 @@ extern s32 Input_IsDownPressed(s32);
 #pragma scheduling reset
 #pragma cplusplus reset
 
-extern void ListCursor_Destroy(void *, s32);
 /* The match settings word of Match_GetRules, with the two flags of Bits297E7C.b apart. */
 typedef struct Bits2A8078 {
     u32 a : 3;
@@ -401,7 +402,6 @@ struct V2A7E40 {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void ListCursor_Create(void *);
 
 #pragma dont_inline on
 
@@ -636,7 +636,6 @@ void * SavedPlayerBrowser_Create(void * self_) {
 extern void *lbl_1_data_72F38[];
 
 #pragma cplusplus on
-extern "C" void *SavedPlayerBrowser_Create(void *);
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -718,9 +717,6 @@ extern "C" void SavedPlayerBrowser_Update(Unk2C2D7C *self) {
     }
 }
 #pragma cplusplus reset
-void ScrollBar_SetCount();
-void ScrollBar_SetPageRows();
-void ListCursor_GetPreviousIndex();
 s32 ListCursor_IsAtBottom();
 #pragma cplusplus  on
 #pragma dont_inline off
@@ -838,7 +834,6 @@ void fn_1_2C2E14(void) {}
 void SavedPlayerBrowser_StartInput(void *arg0) { M2C_FIELD(arg0, s32 *, 0x2F0) = 1; }
 
 #pragma cplusplus on
-extern "C" void PlayerSheet_SetVisible(void *, s32);
 extern "C" void ScrollBar_Show(void *, s32);
 /* Hides the custom player browser and marks it as finished. */
 extern "C" void SavedPlayerBrowser_Close(u8 *arg0) {
@@ -869,9 +864,7 @@ typedef struct { u8 pad[0x920]; Ent2C333C e[200]; } Obj2C333C;
 /* Resets scroll and selection state and reveals the custom player browser. */
 extern "C" void SavedPlayerBrowser_Open(u8 *arg0)
 {
-  extern void PlayerSheet_SetVisible(void *, s32);
   extern void ScrollBar_Show(void *, s32);
-  extern void ListCursor_SetIndex(void *, s32);
   extern void Pane_SetY(void *, f32);
   extern void Pane_SetPosXY(void *, f32, f32);
   extern void PlayerSheet_SetInputLocked(void *, s32);
@@ -958,11 +951,9 @@ typedef struct {
     u8 m4C0[0xE0];
     u8 m5A0[0xE0];
 } S2C3530;
-void *PlayerSheet_CreateIn();
 void PlayerSheet_SetInputLocked(void *, s32);
 void *PlayerSheet_GetNode(void *);
 void PlayerSheet_SetAllowPageSwitch(u8 *, u8);
-void ScrollBar_SetPos(void *, f32, f32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma fp_contract off
@@ -1188,7 +1179,6 @@ void SaveScreen_UnpackCustomPlayers(void) { SavedPlayers_UnpackAllToMatch(); }
 /* Copies and unpacks the Home Run Derby save section into memory. */
 void SaveScreen_UnpackHomeRun(u8 *arg0) {
     extern void *memcpy(void *, const void *, unsigned long);
-    extern u8 *HomeRunSave_GetBuffer(void);
     extern void HomeRunSave_Unpack(void);
     memcpy(HomeRunSave_GetBuffer(), arg0, 0x149A);
     HomeRunSave_Unpack();
@@ -1201,10 +1191,7 @@ u8 *HomeRunSave_GetBuffer(void) {
     return lbl_1_bss_12084;
 }
 
-extern void SaveScreen_UnpackExtras(void *);
-extern u8 *SaveScreen_GetSystemBuffer(void);
 extern void *memcpy(void *, const void *, u32);
-extern void CardCollection_Unpack(void);
 /* Unpacks the general system settings section from loaded save data into memory. */
 void SaveScreen_UnpackSystemData(u8 *arg0) {
     SaveScreen_UnpackExtras(arg0);
@@ -1426,7 +1413,6 @@ int SaveLoadMenu_UnpackAll(void *arg0) {
 }
 
 extern s32 *Save_GetSection(s32);
-extern s32 Memory_IsAllZero(u8 *, u32);
 #pragma function_align 4
 /* Unpacks a single save section or runs its reset handler if the section is empty. */
 void SaveLoadMenu_UnpackSection(u8 *self, int id) {
@@ -1464,18 +1450,6 @@ void SaveLoadMenu_UnpackSection(u8 *self, int id) {
 }
 #pragma function_align reset
 
-extern void Arrange_ClearSlots(void);
-extern void ProfileTable_ClearAll(void);
-extern void Screen_AttachNodeAt(void);
-extern void DisplayStyle_ResetSaved(void);
-extern void DisplayStyle_Restore(void);
-extern void SoundOptions_Reset(void);
-extern void SoundOptions_Load(void);
-extern void PracticeOptions_Unpack(void);
-extern void PracticeOptions_Reset(void);
-extern void fn_1_758334(void);
-extern void SaveScreen_UnpackMatchOptions(void);
-extern void SaveScreen_ResetMatchOptions(void);
 extern void fn_1_B8EA0(void);
 extern void fn_1_B8EB8(void);
 extern void Pane_Update(void);

@@ -2,6 +2,13 @@
 #include "common.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "engine/file/file_data.h"
+#include "game/roster/player_card.h"
+#include "game/save/life_save_layout.h"
+#include "game/save/save_port.h"
+#include "game/save/save_states.h"
+#include "game/save/season_save_layout.h"
+#include "game/system/popup.h"
 
 typedef void (*ScreenCallback)(void);
 
@@ -20,7 +27,6 @@ typedef struct F68C50Obj { u8 pad[0xF0C0]; F68C50Mgr *mgr; } F68C50Obj;
 struct P6E940 { char pad[0x59C]; int i59C; };
 extern void UpdateTask_Create(void *);
 extern void *NandSavePort_Create(void *, void *);
-extern void *SavePort_Create(void *);
 extern void *SaveFile_Create(void *);
 extern void NandSavePort_OnJobBegun(void);
 extern ScreenCallback lbl_1_data_83B0[];
@@ -54,10 +60,8 @@ struct S6F7C8 {
 struct Tbl6F674 { void (S6F7C8::*e[3])(); };
 extern void *lbl_1_data_8770[];
 extern void (S6F7C8::*const __ptmf_null)();
-extern "C" void *Popup_Get(void);
 extern "C" s32 SaveWindow_KeepsOpen(S6F7C8 *);
 extern "C" void SaveWindow_UpdateProgress(S6F7C8 *);
-extern "C" void Popup_Close(void *);
 static inline s32 IsReady6FB04(void *mgr) {
     s32 r = 0;
     if (*(s32 *)(*(char **)((char *)mgr + 0x500) + 0x158) == 2 && *(u8 *)(*(char **)((char *)mgr + 0x500) + 0x17D) == 0) r = 1;
@@ -244,13 +248,11 @@ extern int SlotSaveBlock_SetFilesCheck(void *);
 extern int MainSaveBlock_SetReadAll(void *, s32, s32);
 extern int MainSaveBlock_SetPastRead(void *, s32, s32);
 extern void NandSavePort_Close();
-extern void *SavePort_Destroy(void *, s32);
 extern void SavePort_Close(void *);
 extern void SavePort_Start(void *);
 extern void SaveFile_Destroy(void *, s32);
 extern void FileLoader_ReleaseList(void *, void *);
 extern const s32 lbl_1_rodata_3E00[];
-extern int SaveStates_Get(void *, int, int);
 extern int SaveBlock_GetFile(void *);
 extern int SaveBlock_GetKind(void *);
 extern void SaveStep_DeleteNext(void *);
@@ -727,7 +729,6 @@ extern "C" void FileSaveHandler_OnMessageClosed(V662EC *arg0, s32 arg1) {
 #pragma dont_inline off
 struct V663A8 { s32 x0; void *x4; u8 pad[8]; virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); };
 extern "C" void SavePort_Update(void);
-extern "C" void UpdateTask_End_4B1C(void);
 extern "C" void SaveHandler_IsOk(void);
 extern "C" void SaveHandler_OnDone(void);
 extern "C" void SaveHandler_OnTimeout(void);
@@ -768,14 +769,8 @@ extern "C" void WriteStep_OnDone(void *, int);
 extern "C" void WriteStep_OnBegin(void *, void *);
 extern "C" int SavePort_TryFirstJob(void *);
 extern "C" void SavePort_LaunchJob(void);
-extern "C" void SavePort_StartDeleteJob(void);
 extern "C" void SavePort_UpdateHomeMenu(void);
 extern "C" void SavePort_BindWindow(void);
-extern "C" void SavePort_NeedsFiles(void);
-extern "C" void SavePort_RequestFiles(void);
-extern "C" void SavePort_AreFilesLoaded(void);
-extern "C" void SavePort_LeaveFirstJob(void);
-extern "C" void SavePort_LeaveWork(void);
 extern "C" void FileSaveLayout_GetSpaceNeeded(void);
 extern "C" void FileSaveLayout_GetHeaderSize(void);
 extern "C" void FileSaveHandler_OnError(void *arg0, s32 arg1);
@@ -1873,8 +1868,6 @@ extern void *FileSaveLayout_GetInodeCount(void *);
 extern s32 FileSaveLayout_GetBannerSize(void *);
 extern s32 fn_1_650F8(void *);
 extern u8 *Save_GetMainFileInfo(void);
-extern u8 *Save_GetLifeFileInfo(void);
-extern u8 *Save_GetSeasonFileInfo(void);
 #pragma cplusplus on
 struct C67884_T : B67708B {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -2443,7 +2436,6 @@ void BannerWriteStep_TakeBlock(void *arg0) {
 extern "C" s32 TPLGet(...);
 extern "C" s32 TPLBind(...);
 extern "C" void *memcpy(void *, const void *, u32);
-extern "C" void *FileData_GetAddress(s32, s32);
 extern "C" s32 FileSaveLayout_GetGameTitle(...);
 extern "C" s32 NANDInitBanner(...);
 extern "C" s32 FileSaveLayout_GetGameComment(...);
@@ -3130,7 +3122,6 @@ s32 WindowCloseJob_Destroy(s32 arg0, int arg1) {
 #pragma scheduling on
 #pragma cplusplus on
 extern "C" int WindowCloseJob_BuildSteps(C69BF0 *arg0) {
-    void *WindowCloseStep_Create(void *);
     void SaveStepsJob_FailNoMemory(void *);
     void *a = Memory_NewInHeap(0x20, 1);
     if (a != 0) {
@@ -3981,7 +3972,6 @@ void* FileDeleteJob_Destroy(void* arg0, int arg1) {
 #pragma cplusplus on
 extern "C" int FileDeleteJob_BuildSteps(C6B2A8 *arg0) {
     void *FileDeleteStep_Create(void *);
-    void *WindowCloseStep_Create(void *);
     void SaveStep_SetNext(void *, void *);
     void SaveStepsJob_FailNoMemory(void *);
     void *a = Memory_NewInHeap(0x10, 1);
@@ -4007,7 +3997,6 @@ extern "C" int FileDeleteJob_BuildSteps(C6B2A8 *arg0) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 extern void *FileDeleteStep_Create(void *);
-extern void *WindowCloseStep_Create(void *);
 extern void SaveStep_SetNext(void *, void *);
 extern ScreenCallback lbl_1_data_7E50[];
 void FileDeleteJob_ClearSteps(void *arg0) {
@@ -5024,7 +5013,6 @@ void RemoteTitleStep_TakeBlock(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = RemoteSaveBlock_Get(arg0);
 }
 
-extern u32 RemoteSaveLayout_GetNameLength(void *);
 extern void *SaveBlock_BuildPath(void *);
 #pragma cplusplus on
 extern "C" void RemoteTitleStep_Start(W6CF88 *arg0) {
@@ -6319,7 +6307,6 @@ s32 SaveWindow_GetMessage(void *arg0) {
 
 #pragma cplusplus on
 #pragma dont_inline off
-extern "C" s32 Popup_Open(...);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma opt_propagation off
@@ -6491,7 +6478,6 @@ extern "C" s32 SaveWindow_KeepsOpen(S6F7C8 *arg0)
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void Popup_DrawProgress(void *, s32);
 extern "C" u32 __cvt_fp2unsigned(f32);
 typedef struct O6FF90 {
     u8 pad0[0x1C];
@@ -6793,7 +6779,6 @@ void ButtonCodeTask_SetCode(void *arg0, s32 arg1, u8 *arg2) {
 }
 #pragma function_align reset
 void *PawaCode_GetText(s32 arg0, s32 arg1) {
-    void *FileData_GetAddress(s32, s32);
     s32 *p = (s32 *)FileData_GetAddress(0xD59, 0x40000594);
     p = (s32 *)FileData_GetAddress(0xD59, p[arg0]);
     return FileData_GetAddress(0xD59, p[arg1]);

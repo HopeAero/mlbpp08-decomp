@@ -12,6 +12,19 @@
 #include "game/match/scene_man.h"
 #include "game/match/side_change_scene.h"
 #include "game/match/state/match_state.h"
+#include "engine/scene/node3d.h"
+#include "engine/system/scene.h"
+#include "game/mii/mii_team.h"
+#include "game/mii/mii_teams.h"
+#include "game/model/field_model.h"
+#include "game/model/match_looks.h"
+#include "game/model/model.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/stadium/ballpark.h"
+#include "game/stadium/stadium.h"
 extern void *InningBoard_Add(void *arg0, s32 arg1, f32 arg2, f32 arg3);
 
 typedef struct { s32 a, b, c; } Src302304;
@@ -45,10 +58,7 @@ inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
 typedef struct { u8 used; u8 idx; u8 pad[4]; } Rec3286AC;
 typedef struct { u8 pad[7]; Rec3286AC rec[1]; } Team3286AC;
-void DressedFieldModel_SetClip(u8 *arg0, s32 arg1, s32 arg2);
-extern void *Ballpark_GetStadium(void);
 extern void FileList_AddFile(void *, int);
-extern void FileList_SetLoading(void *, int);
 #pragma cplusplus on
 class V3303DC { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void *v68(); };
 #pragma cplusplus reset
@@ -126,7 +136,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-void *Stadium_Get(void);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
@@ -414,8 +423,6 @@ static V12D s_2F63B4_src5;
 #pragma pool_data on
 
 #pragma pool_data reset
-
-void MatchLooks_Get(void);
 
 static V16E s_2F8534_dst[31];
 static V12D s_2F8534_src0;
@@ -924,13 +931,7 @@ static inline f32 *Set3168CC(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[0] = x; v[1
 
 #pragma cplusplus reset
 
-extern s32 DressedFieldModel_AdvanceMotion(u8 *arg0, int arg1, f32 arg2);
 extern int Random_GetBelow_8005F600(int);
-
-#pragma cplusplus on
-extern "C" void Model_DressPlayer(void *);
-
-#pragma cplusplus reset
 
 extern void *gField;
 extern void Anim_UpdateBlend();
@@ -972,8 +973,6 @@ static inline void SetResB31A354(ResObj31A354 *self, u32 i, void *res) {
 
 #pragma cplusplus reset
 
-extern s32 MatchLooks_IsSceneDone(void *);
-
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
@@ -990,15 +989,11 @@ extern s32 MatchLooks_IsSceneDone(void *);
 
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
 
-extern void *Scene_GetCamera(void *, s32);
 extern void CameraDirector_UseCamera(void *, void *);
-
-extern void Stadium_SetCrowdLevel(void *, s32);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void Ballpark_SetTimeOfDay(void *, u32, u32, void *);
 
@@ -1074,7 +1069,6 @@ static inline u8 *GetTableEntry328CA4(u8 *table, s32 index) {
 
 #pragma pop
 
-
 /* Fills a slot from the team member at batting-order position `order`. */
 static inline void SetSlotFromOrder(u8 *dst, u8 *team, s32 order) {
     Match_FillSlot(dst, team, (team + order * 6)[8]);
@@ -1087,7 +1081,6 @@ static inline void SetSlotFromOrder(u8 *dst, u8 *team, s32 order) {
 #pragma pop
 
 extern s32 Match_IsLeagueMode(void);
-extern void *Season_GetCalendar(void);
 extern s32 Season_IsAllStarDay(void *);
 extern s32 *League_GetSaveData(void);
 extern u8 *gMatchSeasonTotals;
@@ -1164,7 +1157,6 @@ extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsLifeMode(void);
 extern s32 *League_GetSaveData(void);
-extern void *Season_GetCalendar(void);
 extern s32 Season_IsAllStarDay(void *);
 typedef struct { u8 pad0[8]; u16 v; u8 padA[0x48]; } Player_32BBE0;
 typedef struct { Player_32BBE0 p[0x2C]; } Team_32BBE0;
@@ -1193,7 +1185,6 @@ extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsLifeMode(void);
 extern s32 *League_GetSaveData(void);
-extern void *Season_GetCalendar(void);
 extern s32 Season_IsAllStarDay(void *);
 typedef struct { u8 pad0[0xA]; u16 v; u8 padC[0x46]; } Player_32BDB8;
 typedef struct { Player_32BDB8 p[0x2C]; } Team_32BDB8;
@@ -1242,7 +1233,6 @@ static inline s32 Get32BF94(u8 *p, s32 v) {
 #pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
 
-extern s32 MatchLooks_IsMatchEndDone(void *);
 extern void ResultScene_ShowHeroes(void *);
 extern void HeroModel_Update(void *);
 
@@ -1405,10 +1395,8 @@ typedef struct { u8 pad[0x1A0C]; void *list[6]; } S32D2FC;
 void ResultScene_ShowHeroes(void * arg0_) {
     u8 * arg0 = (u8 *)arg0_;
     extern R32D2FC Ballpark_GetDugoutSpot(void *, s32);
-    extern void *Stadium_Get(void);
     extern void ModelSet_Init(void *, s32, s32);
     extern void *HeroModel_New(void *);
-    extern void fn_1_319FE8(void *, s32);
     extern void ResultScene_PlaceSingleHero(u8 *);
     extern void ResultScene_PlaceTwoHeroes(u8 *);
     extern void Fade_UncoverFrom(int, int, int, int);
@@ -1460,7 +1448,6 @@ s32 ResultScene_PickTeammate(u8 * arg0, s32 team_, s32 * flags_) {
 }
 
 #pragma cplusplus on
-extern "C" void DressedFieldModel_SetClip(u8 *arg0, s32 arg1, s32 arg2);
 extern "C" void HeroModel_Update(void *);
 extern "C" void HeroModel_SetKind(u8 *arg0, int arg1);
 extern "C" s32 ResultScene_PickTeammate(u8 *arg0, s32 arg1, s32 *arg2);
@@ -1483,7 +1470,6 @@ extern "C" void ResultScene_PlaceSingleHero(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern int DressedFieldModel_Init(void *, int, int);
 extern void Model_SetExpression(void *, int);
 extern void *lbl_1_data_125C70[];
 extern int lbl_1_data_125C38[];
@@ -1626,23 +1612,8 @@ void *HomeRunMenu_GetText(s32 arg0) {
 }
 
 #pragma function_align 4
-extern void DressedModel_IsShadowOn(void);
-extern void DressedModel_SetVisible(void);
-extern void FieldModel_SetPlayer(void);
-extern void Model_GetShadowHeight(void);
-extern void Model_IsShadowShown(void);
 extern void Model_IsVisible(void);
-extern void Model_Refresh(void);
 extern void Model_SetShadowDirection(void);
-extern void Model_SetShadowHeight(void);
-extern void Model_SetShadowVisible(void);
-extern void Model_ShowShadow(void);
-extern void Screen_AttachNodeAt(void);
-extern void fn_1_114574(void);
-extern void fn_1_114578(void);
-extern void fn_1_11457C(void);
-extern void fn_1_319FC0(void);
-extern void fn_1_DD6A4(void);
 extern void Node_Update(void);
 extern const u8 lbl_1_rodata_26660[68];
 extern const u8 lbl_1_rodata_266A4[60];

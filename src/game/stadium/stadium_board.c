@@ -2,6 +2,9 @@
 #pragma ipa file
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/gfx/texture_scroll.h"
+#include "game/stadium/comerica_park.h"
+#include "game/system/mode_checks_and_memory.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -31,7 +34,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern void TextPicture_Destroy(void *, s32);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -82,7 +84,6 @@ extern void *memset(void *, int, u32);
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void PieceMesh_Init(void *);
 extern void ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
@@ -349,8 +350,6 @@ extern "C" void StadiumBoard_DrawRuns(Board7072E8 *, s32, s32);
 extern "C" void StadiumBoard_DrawHits(Board7072E8 *, s32, s32);
 extern "C" void StadiumBoard_DrawErrors(Board7072E8 *, s32, s32);
 extern "C" void StadiumBoard_DrawCount(Board7072E8 *, s32, s32, s32);
-extern "C" s32 Match_IsHomeRunMode(void);
-extern "C" s32 Match_IsPracticeMode(void);
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" u32 strlen(const char *);
 extern "C" char *strcpy(char *, const char *);

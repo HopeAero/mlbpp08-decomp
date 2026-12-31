@@ -2,6 +2,8 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
+#include "engine/file/depth_clear.h"
+#include "engine/model/model_render.h"
 #pragma cplusplus on
 struct VObj800156C4 {
     virtual void vf08();
@@ -252,7 +254,6 @@ extern "C" s32 Node_GetColor(void *);
 extern "C" void Gfx_SetTevColor(s32, s32);
 extern "C" void RenderState_Use(s32);
 extern "C" s32 Node3D_GetWorldMatrix(void *);
-extern "C" void ModelRender_SetSurfaceLighting(s32);
 extern "C" s32 gGraphics;
 extern "C" void ModelNode_Draw(void *arg0) {
     s32 arg = 0;
@@ -304,8 +305,6 @@ void ModelNode_LoadMatrix(void *arg0) {
 }
 
 
-extern void Node_EndDraw(void);
-extern void Node_Insert(void);
 extern void Node3D_Update(void);
 extern void Node3D_Draw(void);
 extern void Node3D_CalcMatrix(void);

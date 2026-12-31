@@ -6,6 +6,15 @@
 #include "FCE6CWidget.h"
 #include "game/match/celebration_cast.h"
 #include "game/match/scene_man.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/render_state.h"
+#include "engine/model/model_node.h"
+#include "engine/model/texture_set.h"
+#include "game/mii/mii_team.h"
+#include "game/mii/mii_teams.h"
+#include "game/model/model.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
 #pragma cplusplus on
 struct VDelObj75CB {
     virtual void vf08(s32 arg);
@@ -51,7 +60,6 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 extern void DressedFieldModel_Destroy(void *, s32);
 extern void CelebrationCast_AssignParts(void *, void *, s32, s32);
 extern u8 lbl_1_data_168760[];
-extern void *FileData_GetAddress(s32, s32);
 extern void *lbl_1_data_168998[];
 extern u8 lbl_1_data_168850[];
 extern u8 lbl_1_data_1688C8[];
@@ -74,10 +82,7 @@ struct V755274 {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void ModelNode_SetModel(void *, void *);
-extern "C" void *FileData_LoadModel(s32, s32);
 #pragma cplusplus reset
-extern void *RenderState_Create(void);
-extern void RenderState_SetLighting(void *, int);
 extern void *ModelNode_Init(void *);
 extern void ModelNode_SetRenderState(void *, void *);
 
@@ -270,7 +275,6 @@ extern "C" {
 #pragma pop
 #pragma cplusplus reset
 
-extern void *FileData_LoadModel(s32, s32);
 #pragma push
 #pragma inline_depth(smart)
 
@@ -285,11 +289,10 @@ typedef struct A7541D4 { u8 b[0x18]; } A7541D4;
 typedef struct O7541D4 { u8 b[0x40]; } O7541D4;
 typedef struct S7541D4 { void *m[6]; u8 p0[8]; O7541D4 obj[6]; A7541D4 anm[6]; D7541D4 desc[6]; } S7541D4;
 extern "C" {
-  void *FileData_LoadModel(s32, s32); void ModelNode_SetModel(void *, void *);
-void ModelNode_SetRenderState(void *, void *); void ModelNode_SetTextureSet(void *, void *); void RenderState_SetLighting(void *, int); void RenderState_SetBlend(void *, int);
-void RenderState_SetBlendMode(void *, int); void RenderState_SetAlphaTest(void *, int); void RenderState_SetAlphaCompare(void *, int); void RenderState_SetAlphaReference(void *, f32);
-void *FileData_LoadTexture(s32, s32); void *FileData_LoadPalette(s32, s32); void TextureReplace_SetTarget(void *, void *); void TextureReplace_SetSource(void *, void *);
-void TextureScroll_SetTexture(void *, void *); void *TextureSet_Create(void); void TextureSet_AddHook(void *, void *);
+   void ModelNode_SetModel(void *, void *);
+void ModelNode_SetRenderState(void *, void *); void ModelNode_SetTextureSet(void *, void *);  
+  void TextureReplace_SetTarget(void *, void *); void TextureReplace_SetSource(void *, void *);
+void TextureScroll_SetTexture(void *, void *);  void TextureSet_AddHook(void *, void *);
 extern const f32 lbl_1_rodata_48260[];
 }
 #pragma opt_common_subs off
@@ -874,28 +877,12 @@ struct Model755400 {
     u8 alive;
 };
 extern "C" void *ModelNode_Init(void *);
-extern "C" void *FileData_LoadModel(s32, s32);
 extern "C" void ModelNode_SetModel(void *, void *);
 extern "C" void ModelNode_SetRenderState(void *, void *);
-extern "C" void *RenderState_Create(void);
-extern "C" void RenderState_SetLighting(void *, int);
-extern "C" void DressedModel_IsShadowOn(void);
-extern "C" void DressedModel_SetVisible(void);
 extern "C" void FieldModel_Refresh(void);
 extern "C" void FieldModel_SetPlayer(void);
-extern "C" void Model_GetShadowHeight(void);
-extern "C" void Model_IsShadowShown(void);
 extern "C" void Model_IsVisible(void);
-extern "C" void Model_Refresh(void);
 extern "C" void Model_SetShadowDirection(void);
-extern "C" void Model_SetShadowHeight(void);
-extern "C" void Model_SetShadowVisible(void);
-extern "C" void Model_ShowShadow(void);
-extern "C" void Screen_AttachNodeAt(void);
-extern "C" void fn_1_114574(void);
-extern "C" void fn_1_114578(void);
-extern "C" void fn_1_11457C(void);
-extern "C" void fn_1_DD6A4(void);
 extern "C" void Node_Update(void);
 const f32 lbl_1_rodata_48260[2] = { 0.5f, 0.0f };
 const f32 lbl_1_rodata_48268[2] = { 1.0f, 0.0f };

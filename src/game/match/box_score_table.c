@@ -9,6 +9,14 @@
 #include "game/match/box_score.h"
 #include "game/match/pitch_plot_result.h"
 #include "game/match/pitch_result.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_trait_panel.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct Obj2 {
     virtual void vf08();
@@ -21,9 +29,6 @@ extern void *lbl_1_data_40690[];
 extern unsigned char lbl_1_data_3F988[24];
 void *TableRowList_CreateEnd(void *);
 extern void *lbl_1_data_40550[];
-void *NodeGroup_Create(void *);
-void *NodeGroup_Destroy(void *, int);
-void Fader_Create(void);
 void Fader_Destroy(void);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
@@ -257,8 +262,6 @@ void BoxScoreTable_Release(void *arg0) {
     BoxScore_Release(arg0);
 }
 
-void* Scene_GetManager(void);
-extern void Screen_SetState(void *, int);
 extern s32 lbl_1_data_40528[];
 s32 Match_GetGameMode(void);
 void BoxScoreTable_LoadFiles(void *arg0) {
@@ -321,14 +324,9 @@ s32 BoxScoreTable_SwitchTeam(void) { return 0; }
 
 extern s32 lbl_1_data_4054C;
 #pragma cplusplus on
-extern "C" void Screen_AddHelpItem(void *, s32);
-extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" inline void Math_ClearVec4(f32 *);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
-extern "C" s32 Screen_GetLayer(void *, s32);
 extern "C" void *ScrollBar_Add(void *, s32, s32, s32, s32, s32, s32, s32, f32);
-extern "C" void *fn_1_10D1C(void *);
-extern "C" void ScrollBar_SetPos(void *, f32, f32);
 extern "C" void BoxScoreTable_BuildFrame(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
@@ -372,7 +370,6 @@ extern "C" void BoxScoreTable_UpdateScroll(u8 *arg0) {
 extern s32 lbl_1_bss_9348;
 #pragma cplusplus on
 extern "C" void TableSlide_ScrollDown(void *, f32, f32);
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 extern "C" void BoxScoreTable_SetRowsOpacity(u8 *, f32);
 #pragma cplusplus on
 extern "C" void BoxScoreTable_ScrollUp(Obj1ACAC8 *arg0) {
@@ -426,7 +423,6 @@ extern "C" void BoxScoreTable_ScrollDown(Obj1ACAC8 *arg0) {
 
 extern const f32 lbl_1_rodata_144C0[6];
 void TableSlide_ScrollAcross(void *, f32, f32);
-void ScrollBar_SetPosition(void *, s32, s32);
 #pragma cplusplus on
 extern "C" void BoxScoreTable_ScrollRight(Obj1ACAC8 *arg0) {
     if (arg0->vf11C()) {
@@ -444,10 +440,7 @@ s32 BoxScoreTable_GetColumn(void) { return 0; }
 
 s32 BoxScoreTable_GetVisibleColumns(void) { return 0; }
 
-void ScrollBar_SetPosition(void *, s32, s32);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void NumberText_SetSpacing(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetSymbol(void *, s32);
 void NumberText_AddSymbol(void *, s32);
@@ -524,48 +517,17 @@ extern "C" void TableRowList_ShowAll(s32 arg0, s32 arg1) {
 extern void BoxScore_Accept(void);
 extern void BoxScore_Build(void);
 extern void BoxScore_Cancel(void);
-extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
 extern void LineupMenu_UpdateSheet(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_14320(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_F68F0(void);
 const s32 lbl_1_rodata_144D0[2] = { 11, 9 };
 s32 lbl_1_data_40528[9] = { 31, 1691, 1995, 2119, 1671, 3037, 537, 2124, 0 };
 s32 lbl_1_data_4054C = 0x400005ac;
@@ -596,6 +558,5 @@ void *lbl_1_data_40670[8] = {
 void *lbl_1_data_40690[4] = { 0, 0, (void *)TableRowList_DestroyItems, 0 };
 
 #pragma cplusplus on
-extern "C" s32 PlayerPlate_GetHeight(void);
 extern "C" s32 lbl_1_bss_9348 = (s16)PlayerPlate_GetHeight();
 #pragma cplusplus reset

@@ -6,6 +6,12 @@
 #include "engine/system/engine.h"
 #include "game/match/camera_planes.h"
 #include "game/match/play_camera.h"
+#include "engine/gfx/mesh_piece.h"
+#include "engine/math/mtx.h"
+#include "engine/model/model_node.h"
+#include "game/stadium/ballpark.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/lens_flare.h"
 
 #pragma cplusplus on
 struct VObj10 {
@@ -36,9 +42,6 @@ struct FieldVec {
     FieldVec(const FieldVec &v) { x = v.x; y = v.y; z = v.z; w = v.w; }
 } __attribute__((aligned(16)));
 #pragma cplusplus reset
-extern void *LensFlare_Destroy(void *, s32);
-extern s32 LensFlare_Open(s32, s32);
-extern void LensFlare_Show(u8 *, s32);
 extern void LensFlare_Place(void *, void *);
 static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[0] = a;
@@ -48,7 +51,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
 }
 extern s32 Task_Start(s32, s32, s32);
 extern void Memory_Delete(void *);
-extern void ModelNode_Destroy(void *, s32);
 void PieceMesh_Destroy(void *, s32);
 void Task_Destroy(void *, s32);
 #pragma cplusplus on
@@ -61,7 +63,6 @@ struct V700D2C {
     virtual s32 vf18(); virtual s32 vf1C();
 };
 #pragma cplusplus reset
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -475,8 +476,6 @@ void RenderState_SetBlendMode(void *, s32);
 void RenderState_SetCulling(void *, s32);
 void ModelNode_SetRenderState(void *, void *);
 void *PieceMesh_GetPiece(void *, s32);
-void MeshPiece_SetTexture(void *, s32);
-void MeshPiece_AllocVertices(void *, s32, s32);
 void MeshVertex_Init(void *);
 void *memset(void *, int, u32);
 }
@@ -548,21 +547,16 @@ extern "C" s32 LampGlare_Build(Glare_700A5C *self) {
 #pragma function_align 4
 #pragma fp_contract off
 extern "C" {
-void MeshPiece_Reset(void *);
-void MeshPiece_Build(void *);
 void Camera_GetProjection(void *, f32 *);
 void Camera_GetViewport(void *, f32 *);
 void fn_1_7557C8(void *, u8);
 s32 fn_1_755CA0(void *, const Vec_700A5C *, f32);
-void *Ballpark_GetStadium(void);
 f32 *Camera_GetEye(void *);
 void *Plane_MakeFromPoints(void *, const Vec_700A5C *, const Vec_700A5C *, const Vec_700A5C *);
 void Gfx_Project(f32, f32, f32, void *, f32 *, f32 *, f32 *, f32 *, f32 *);
-void Mtx_SetIdentity(Mtx_700A5C *);
 void Mtx_RotateZYXVec(Mtx_700A5C *, const Vec_700A5C &);
 void Mtx_ScaleColumnsXYZ(Mtx_700A5C *, f32, f32, f32);
 void Mtx_RotateZ(Mtx_700A5C *, f32);
-f32 Angle_Wrap(f32);
 Mtx_700A5C Mtx_Concat3(const Mtx_700A5C &, const Mtx_700A5C &);
 void MeshPiece_AddVertex(void *, void *);
 f32 Vec_GetLength(const Vec_700A5C &);
@@ -711,7 +705,6 @@ extern "C" s32 LampGlare_Update(Glare_700A5C *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern "C" void *LensFlare_Destroy(void *arg0, s32 arg1);
 /* Frees the glare of the floodlights and its rings. */
 extern "C" void LampGlare_Release(u8 *arg0) {
     if (*(void **)(arg0 + 0x524) != 0) {
@@ -721,7 +714,6 @@ extern "C" void LampGlare_Release(u8 *arg0) {
     Screen_DetachNode(arg0 + 0x2A0);
 }
 
-extern "C" void LensFlare_Show(u8 *arg0, s32 arg1);
 /* Turns on or off the glare of the floodlights. */
 extern "C" void LampGlare_Show(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;

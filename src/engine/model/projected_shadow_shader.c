@@ -3,6 +3,8 @@
 #include "engine/memory.h"
 #include "unk8003E330.h"
 #include "VObj80060B68.h"
+#include "engine/model/model_render.h"
+#include "engine/system/tex_set.h"
 
 extern void DefaultRender_Destroy(void*, int);
 Unk8003E330 *DefaultRender_Init(Unk8003E330 *);
@@ -53,7 +55,6 @@ extern "C" M2C_UNK Gfx_SetZTexture(s32, s32, s32, s32);
 extern "C" s32 Gfx_GetZTextureOp(s32);
 extern "C" s32 Gfx_GetZTextureFormat(s32);
 extern "C" s32 Gfx_GetZTextureBias(s32);
-extern "C" M2C_UNK Texture_SetCacheRegion(s32, M2C_UNK *);
 extern "C" M2C_UNK GXInitTexObj(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 extern "C" M2C_UNK GXInitTexObjLOD(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32, f32, f32);
 extern "C" s32 GXGetTexObjFmt(M2C_UNK *);
@@ -207,8 +208,6 @@ int fn_8000E184(void) { return 1; }
 
 
 extern void RefObject_Release(void);
-extern void ModelRender_BeginPass(void);
-extern void ModelRender_EndPass(void);
 extern void ModelRender_BeginModel(void);
 extern void ModelRender_SetVertexFormat(void);
 extern void ModelRender_LoadMatrixList(void);

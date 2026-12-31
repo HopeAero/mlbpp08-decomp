@@ -1,6 +1,10 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/save/life_save_layout.h"
+#include "game/save/save_block.h"
+#include "game/save/save_blocks.h"
+#include "game/save/save_jobs.h"
 #pragma cplusplus on
 static const char *s1_6F34 = "pawameja3";
 static const char *s2_6F40 = ".dat";
@@ -21,18 +25,8 @@ extern "C" void fn_1_6539C(void) {
 __declspec(section ".ctors") static void (*const fn_1_6539C_ctor)(void) = fn_1_6539C;
 #pragma cplusplus reset
 
-extern void SaveLayout_GetHeaderOffset(void);
 extern void FileSaveLayout_GetSpaceNeeded(void);
-extern void FileSaveLayout_GetHeaderSize(void);
-extern void LifeSaveLayout_Destroy(void);
-extern void LifeSaveLayout_GetSection(void);
-extern void LifeSaveLayout_GetKind(void);
-extern void LifeSaveLayout_GetFileInfo(void);
-extern void LifeSaveLayout_GetBarTimes(void);
-extern void LifeSaveLayout_GetTitle(void);
-extern void SlotSaveLayout_GetSectionCount(void);
 extern void SlotSaveLayout_BuildPath(void);
-extern void SlotSaveLayout_GetFileCount(void);
 void *lbl_1_data_6F78[14] = {
     0, 0, (void *)LifeSaveLayout_Destroy, (void *)LifeSaveLayout_GetSection, (void *)LifeSaveLayout_GetKind, (void *)SlotSaveLayout_GetSectionCount, (void *)SlotSaveLayout_GetFileCount,
     (void *)SlotSaveLayout_BuildPath, (void *)FileSaveLayout_GetSpaceNeeded, (void *)FileSaveLayout_GetHeaderSize, (void *)SaveLayout_GetHeaderOffset, (void *)LifeSaveLayout_GetTitle,

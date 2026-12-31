@@ -1,11 +1,11 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/season/ui/team_player_info_list.h"
 
 extern u32 gPlayerPool[];
 extern u32 lbl_1_bss_1EC40[];
 extern void PlayerPool_Create(void *);
-extern void PlayerPool_Destroy(void);
 extern void __register_global_object(void *, void *, void *);
 void PlayerPool_InitShared(void) {
     PlayerPool_Create(((u8 *)gPlayerPool));

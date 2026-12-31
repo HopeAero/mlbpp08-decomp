@@ -1,6 +1,10 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/menu/boot_scene.h"
+#include "game/profile/profile_record.h"
+#include "game/profile/profile_table.h"
+#include "game/ui/window_box.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -38,8 +42,6 @@ static inline void advance115034(S115034 *p) {
         p->count[i] = 0;
     }
 }
-extern s32 Team_IsMlb(s32);
-extern void WindowBox_SetScale(void *, f32, f32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
 typedef struct { u8 pad0[0x30]; s32 unk30; s32 tbl[3]; s32 index; s32 cnt[3]; void *ptr[3]; s32 mode[3]; } Unk11AA64;
@@ -199,7 +201,6 @@ struct SeqVecRef {
 };
 #pragma cplusplus reset
 #pragma cplusplus reset
-extern void *ProfileTable_Create(void *);
 extern void *memset(void *, int, u32);
 
 typedef struct Unk10D45C {
@@ -547,7 +548,6 @@ static inline void Start108C78(u8 *p) {
 
 #pragma scheduling reset
 
-void ProfileRecord_Clear(void *arg0);
 #pragma cplusplus on
 extern void *lbl_1_data_1A098[];
 /* Games won, lost and drawn. */
@@ -762,7 +762,6 @@ extern "C" void ProfileRecord_SetName(Unk10D45C *arg0, u16 *arg1) {
 #pragma cplusplus reset
 #pragma function_align reset
 #pragma optimize_for_size reset
-void ProfileRecord_SetUsed(void *, s32);
 /* Marks a player profile record as occupied or empty. */
 void ProfileRecord_SetUsed(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, u8 *, 0x4) = arg1;
@@ -862,29 +861,7 @@ u8 *ProfileRecord_GetTeamStats(u8 *arg0, s32 arg1) {
 }
 
 /* one record of the table */
-void *ProfileRecord_Destroy(void *, s32);
-void ProfileRecord_Clear(void *);
-s32 ProfileRecord_GetSlot(void *);
-void ProfileRecord_SetSlot(void *, s32);
-void *ProfileRecord_GetName(void *);
 void ProfileRecord_SetName(Unk10D45C *, u16 *);
-void ProfileRecord_SetUsed(void *, s32);
-s32 ProfileRecord_IsUsed(void *);
-void fn_1_10D50C(void *, u8);
-s32 fn_1_10D514(void *);
-void ProfileRecord_AddTeamPlayCount(void *, s32);
-u16 ProfileRecord_GetTeamPlayCount(u8 *, s32);
-void ProfileRecord_SetTeamPlayCount(u8 *, s32, u16);
-u8 *ProfileRecord_GetVersusRecord(u8 *, s32);
-u8 *ProfileRecord_GetTotalRecord(u8 *);
-u8 *ProfileRecord_GetCpuRecord(u8 *);
-u8 *ProfileRecord_GetFilteredVersusRecord(u8 *, s32);
-u8 *ProfileRecord_GetFilteredTotalRecord(u8 *);
-u8 *ProfileRecord_GetFilteredCpuRecord(u8 *);
-s32 ProfileRecord_GetStatsBlock(s32);
-u8 *ProfileRecord_GetTeamStats(u8 *, s32);
 /* the table */
-void *ProfileTable_Create(void *);
-extern void *ProfileRecord_Create(void *);
 
 void *lbl_1_data_1A098[4] = { 0, 0, (void *)ProfileRecord_Destroy, 0 };

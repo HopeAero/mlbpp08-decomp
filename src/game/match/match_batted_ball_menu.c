@@ -14,6 +14,14 @@
 #include "game/match/match_queries.h"
 #include "game/match/pitch_plot_result.h"
 #include "game/match/pitch_result.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -32,11 +40,9 @@ typedef struct Record52A088 {
 } Record52A088;
 extern s32 MatchBattedBallMenu_GetFielderCount(void *, s32, s32, s32);
 extern u16 MatchBattedBallMenu_SumFielderCounts(void *, s32, s32, s32);
-extern void BattedBallTab_SetCount(u8 *, s32);
 extern s32 MatchBattedBallMenu_SumFielders(void *, s32, s32);
 extern void Math_SetPoint(void *, f32, f32);
 extern s16 *Layout_GetFileAddress();
-extern void *CursorFrame_New();
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void CursorFrame_SetKind();
 extern void CursorFrame_SetSize();
@@ -112,11 +118,7 @@ typedef struct { u8 pad[0x29]; u8 cnt; } Ent532;
 extern Ent532 *gMatch;
 extern u8 **lbl_1_bss_12068;
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 s32 Match_GetGameMode(void);
-void Scene_AddFile(void *, s32);
-void Scene_ForgetAfter(void *, s32);
 void fn_1_14348(void *);
 s32 Screen_GetLayer(void *, s32);
 #pragma cplusplus on
@@ -152,15 +154,9 @@ struct ObjVtB8 {
 extern u32 lbl_1_data_14588C;
 extern u32 lbl_1_data_145890;
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-extern "C" void Screen_AddHelpItem(void *, s32);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -189,7 +185,6 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 
 #pragma cplusplus on
 extern "C" {
-void Screen_AddTitle(void *, s32, u32);
 }
 
 #pragma cplusplus reset
@@ -626,7 +621,6 @@ void MatchBattedBallMenu_RequestFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-extern void LineupMenu_Build(void *);
 extern void MatchBattedBallMenu_BuildPictures(void *);
 extern void MatchBattedBallMenu_BuildTabs(void *);
 extern void MatchBattedBallMenu_BuildNumbers(void *);
@@ -818,8 +812,6 @@ void MatchBattedBallMenu_Accept(void *arg0) {
 }
 
 void Match_SwitchMenuSide(void);
-void Screen_AddTitle(void *, s32, u32);
-void Screen_AddPicture(void *, s32, u32, s32);
 void MatchBattedBallMenu_Cancel(void *arg0) {
     if (((struct ObjVtB8 *)arg0)->vfBC() != 0) {
         Screen_SetState(arg0, 7);
@@ -849,7 +841,6 @@ typedef struct { s32 v[3]; } Tex539DF0;
 typedef struct { u8 pad0[0x2B40]; u8 layer[0x1E0]; void *cursor; void *mark[6]; } Screen539DF0;
 extern Tex539DF0 cursorTex539DF0;
 extern void Pane_SetPos(void *, void *);
-extern void *BattedBallTab_New(void *, s32);
 void MatchBattedBallMenu_GetTabPlace(void *arg0, s32 arg1, u32 arg2);
 void MatchBattedBallMenu_GetHandPlace(void *arg0, s32 arg1, u32 arg2);
 void MatchBattedBallMenu_BuildTabs(void *arg0) {
@@ -1005,8 +996,6 @@ struct P53A37C { u8 pad[0xC]; s16 x; s16 y; };
 extern "C" R53AB10 *Picture_ResolveData(s32, s32);
 struct F53A37C { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void Math_SetPoint(void *, f32, f32);
-extern "C" void *NumberText_Create(void *, s32, s32);
-extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
@@ -1125,30 +1114,14 @@ public:
 #pragma use_lmw_stmw on
 struct S53A764 { u8 pad[0x2D94]; Cls539700 *m2D94; Cls539700 *m2D98; };
 extern "C" void MatchBattedBallMenu_ShowFielderCount(u8 *self, s32 type, s32 val);
-extern "C" void LineupMenu_GetSide(void);
 extern "C" void LineupMenu_GetTeam(void);
 extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_WaitFiles(void);
@@ -1160,13 +1133,6 @@ extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
-extern "C" void fn_1_F68F0(void);
 Tex539DF0 cursorTex539DF0 = { { 0x40081c7c, 0x40081cc4, 0x40081d0c } };
 u32 lbl_1_data_14588C = 0x400a216c;
 u32 lbl_1_data_145890 = 0x400a21d8;
@@ -1214,7 +1180,6 @@ typedef struct { s32 a, b; } H53A998; typedef struct { H53A998 x, y; } I53A998;
 static inline void copy53A998(Q53A998 *d, Q53A998 *s) { *(I53A998 *)d = *(I53A998 *)s; }
 struct T53A998 { s32 v[9]; };
 extern "C" void MatchBattedBallMenu_PlaceNumber(void *, void *, f32 *);
-extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 __declspec(section ".rodata") static T53A998 lbl_1_rodata_36B78 = { { 0x4008138C, 0x40081388, 0x40081384, 0x40081390, 0x40081394, 0x40081398, 0x4008139C, 0x400813A0, 0x400813A4 } };
 extern "C" void MatchBattedBallMenu_ShowFielderCount(u8 *self, s32 type, s32 val) {
@@ -1238,8 +1203,6 @@ extern "C" void MatchBattedBallMenu_ShowFielderCount(u8 *self, s32 type, s32 val
 #pragma dont_inline reset
 #pragma legacy_struct_alignment reset
 
-extern "C" void NumberText_GetDigitSize(void *, s16 *, s16 *);
-extern "C" void NumberText_GetSize(void *, s16 *, s16 *);
 struct R53AB10 { u8 pad[0xC]; s16 x; s16 y; };
 extern "C" void MatchBattedBallMenu_PlaceNumber(void *self, void *obj, f32 *pos) {
     s16 a, b, c, d;

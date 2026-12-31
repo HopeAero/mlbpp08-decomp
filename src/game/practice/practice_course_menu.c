@@ -7,6 +7,13 @@
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/menu/boot_scene.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12] ;
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -59,15 +66,12 @@ struct ObjA8F60 {
     VObjA8F60 *obj;
 };
 extern "C" int Screen_SetState(void *, s32);
-extern "C" void MenuScreen_Init(void *);
 #pragma cplusplus reset
 void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
 extern u8 *gMiniMatch;
-extern void MenuScreen_Build(void *);
-extern void *Scene_GetManager(void);
 extern u8 *gGameState;
 #pragma cplusplus on
 extern "C" {
@@ -80,11 +84,8 @@ struct VDelObj {
     virtual void vf10(s32 arg);
 };
 #pragma cplusplus reset
-extern void fn_1_E4D1C(void *);
 extern void *PracticeCourseMenu_Create(void *);
-extern void MenuScreen_Destroy(void *, int);
 extern void PlayerCard_SetPlayer(void *, s32);
-extern void Screen_AddHelpItem(void *, s32);
 
 #pragma cplusplus on
 struct VObj2A903C {
@@ -96,7 +97,6 @@ struct VObj2A903C {
     virtual s32 vf1C(u8);
 };
 #pragma cplusplus reset
-extern void MenuScreen_Create(void *);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -280,16 +280,12 @@ static s32 panelIds298F54[] = {
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_GetNode(void *);
 extern "C" void PlayerCard_SetPos(void *, f32, f32);
 extern "C" void PlayerCard_SetSide(void *, s32);
-extern "C" void PlayerCard_SetVisible(void *arg0, s32 arg1);
 extern "C" s32 Match_GetTeam(s32);
-extern "C" s32 Team_IsArrange(s32);
 extern "C" s32 Arrange_GetTeam(s32);
 static u8 order298F54[2][6] = {
     {1, 2, 5, 4, 3, 0}, {1, 2, 5, 4, 3, 0}
@@ -297,7 +293,6 @@ static u8 order298F54[2][6] = {
 
 #pragma cplusplus reset
 
-extern "C" void PlayerCard_SetVisible(void *, s32);
 
 #pragma cplusplus reset
 
@@ -345,7 +340,6 @@ void *PracticeCourseMenu_New(void *arg0) {
 }
 
 void *PracticeCourseMenu_Create(void *arg0) {
-    extern void Player_Create(void *);
     extern void *lbl_1_data_6F060[];
     MenuScreen_Create(arg0);
     *(void **)arg0 = lbl_1_data_6F060;
@@ -360,7 +354,6 @@ void *PracticeCourseMenu_Create(void *arg0) {
 #pragma cplusplus on
 extern "C" void *PracticeCourseMenu_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_6F060[];
-    extern void Player_Destroy(void *, int);
     if (arg0 != 0) {
         VDelObj *p = *(VDelObj **)((u8 *)arg0 + 0x2a24);
         *(void **)arg0 = lbl_1_data_6F060;
@@ -413,30 +406,13 @@ public:
 };
 extern "C" void Player_Copy(void *, s32);
 extern "C" void *ZoneGrid_New(void *, void *, s32, f32, f32);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
 extern "C" void MenuScreen_Refresh(void);
-extern "C" void MenuScreen_ShowSheet(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
@@ -452,15 +428,9 @@ extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
 extern "C" void fn_1_17308(void);
-extern "C" void fn_1_230DD0(void);
 extern "C" void PracticeCourseMenu_Build(u8 *self);
 extern "C" void PracticeCourseMenu_Update(ObjA8F60 *arg0);
 extern "C" void PracticeCourseMenu_StoreCourses(u8 *arg0);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_239F0[8] = { 3977, 4228, 308, 1673, 1671, 3037, 537, 0 };
 
 extern "C" void PracticeCourseMenu_Build(u8 *self) {

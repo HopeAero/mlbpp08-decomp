@@ -5,6 +5,12 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/pitch_result.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/season/ui/dream_draft_window.h"
+#include "game/season/ui/season_animated_picture.h"
+#include "game/season/ui/season_float_effect.h"
+#include "game/ui/number_text.h"
 
 extern void SeasonLayout_GetPicturePosition();
 extern s32 Pane_SetPos();
@@ -23,7 +29,6 @@ extern void NumberTextHolder_Init(void *, int);
 extern void NumberTextHolder_Destroy(void *, int);
 extern void NumberTextHolder_Set(void *, void *);
 extern void *NumberTextHolder_Access(void *);
-extern void *NumberText_Create(void *, s32, s32);
 extern void RankNumber_SetRank(void *, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void *lbl_1_data_14CDC0[];
@@ -32,12 +37,8 @@ extern void *StandingsRow_GetTeam(void *);
 extern s32 TeamRecord_GetWins(void *);
 extern void *StretchBar_New();
 float CellBox_GetWidth(u8 *);
-extern void SeasonAnimatedPicture_UpdateIdle(void *);
-extern void SeasonAnimatedPicture_Update(void *);
 extern void *SeasonAnimatedPicture_GetTimer();
-extern void TimedValue_GetCurrentValue(void *);
 extern void StretchBar_SetHeight(void *);
-extern f32 TimedValue_GetElapsed(void *);
 extern s32 __cvt_fp2unsigned(f32);
 extern const f32 lbl_1_rodata_3BFA4[];
 extern f32 lbl_1_bss_1EBF0;
@@ -127,7 +128,6 @@ void RankNumber_Place(void *arg0) {
     Pane_SetPos(NumberTextHolder_Access((u8 *)arg0 + 0xDC), buf);
 }
 
-extern void NumberText_SetColor(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma opt_common_subs off
 void RankNumber_SetRank(void *arg0, s32 arg1) {
@@ -541,7 +541,6 @@ void CellStrip_Flush(void *arg0) {
 
 extern void Math_ClearVec4(void *);
 extern void SeasonLayout_CalcNumberOverlayPosition(void *, void *, void *, void *);
-extern s32 SeasonLayout_MeasurePictureStripWidth();
 void CellStrip_PlaceNumber(void *arg0, s32 arg1, void *arg2, void *arg3) {
     f32 v[4] __attribute__((aligned(16)));
     s32 i;
@@ -768,7 +767,6 @@ void CellBox_SetWidth(u8 *arg0, float arg1) {
     StretchBar_SetWidth(*(void **)(arg0 + 0xe0), *(float *)(arg0 + 0xe4));
 }
 #pragma pop
-extern void *SeasonAnimatedPicture_BuildDefault(void *);
 extern void *SeasonAnimatedPicture_GetPicture(void *);
 float CellBox_GetWidth(u8 *arg0) {
     return *(float *)(arg0 + 0xe4);
@@ -781,7 +779,6 @@ void CellBox_GetImage(u8 *arg0) {
 extern void *SeasonStretchEffect_Create(void *);
 void *SeasonStretchEffect_Create(void *arg0) {
     typedef struct { s32 a, b, c; } Words3;
-    void SeasonAnimatedPicture_Init(void *);
     extern void *lbl_1_data_14CFF8[];
     extern void *lbl_1_data_14CFC8[];
     SeasonAnimatedPicture_Init(arg0);
@@ -791,7 +788,6 @@ void *SeasonStretchEffect_Create(void *arg0) {
     return arg0;
 }
 
-extern void SeasonAnimatedPicture_Destroy(void *, int);
 #pragma cplusplus on
 extern "C" void *SeasonStretchEffect_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -903,7 +899,6 @@ extern "C" void *StretchPicture_GetAxis(u8 *arg0) { return *(void **)(arg0 + 0x1
 extern "C" s32 lbl_1_data_14CFA8[][3];
 extern "C" s32 lbl_1_data_14CFC0[];
 extern "C" s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
-extern "C" void *SeasonAnimatedPicture_GetLayoutId(void *);
 extern "C" void SeasonStretchEffect_PlaceSelectedArtwork(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     StretchBar_LoadPictures(*(void **)(arg0 + 0x108), 0xd43, lbl_1_data_14CFA8[SeasonAnimatedPicture_GetPlaceIndex(arg0)][0], lbl_1_data_14CFA8[SeasonAnimatedPicture_GetPlaceIndex(arg0)][1], lbl_1_data_14CFA8[SeasonAnimatedPicture_GetPlaceIndex(arg0)][2]);
@@ -1021,11 +1016,7 @@ extern "C" void RowWidget_Build(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern "C" void Screen_AttachNodeAt(void);
-extern "C" void SeasonAnimatedPicture_Build(void);
-extern "C" void SeasonAnimatedPicture_PlacePicture(void);
 extern "C" void SeasonAnimatedPicture_Draw(void);
-extern "C" void SeasonAnimatedPicture_IsPlaying(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

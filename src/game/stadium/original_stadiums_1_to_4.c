@@ -2,10 +2,12 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/stadium.h"
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 
-extern void Stadium_HideUnseenParts(void *);
 extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
@@ -15,14 +17,10 @@ struct FieldVec {
 } __attribute__((aligned(16)));
 #pragma cplusplus reset
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
-extern void Stadium_Build();
-extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 extern void PlayCamera_StartHomeRunTrot(void *);
 extern void PlayCamera_UpdateHomeRunTrot(void *);
-extern void Stadium_Release(void *);
 
 #pragma function_align 4
 
@@ -30,7 +28,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
@@ -167,8 +164,6 @@ extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #ifndef VOBJ_CLASSES
 #define VOBJ_CLASSES
 #endif
-extern "C" void Stadium_HideUnseenParts(void *);
-extern "C" void Stadium_Update(void *);
 
 #pragma cplusplus reset
 
@@ -225,7 +220,6 @@ s32 Org01Stadium_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern void Stadium_HideUnseenParts(void *);
 #pragma dont_inline on
 s32 fn_1_704244(s32 arg0, int arg1) {
     return Org01Stadium_Destroy(arg0 - 0x40, arg1);
@@ -240,24 +234,8 @@ s32 fn_1_704244(s32 arg0, int arg1) {
 #pragma dont_inline reset
 #pragma dont_inline on
 
-extern "C" void Stadium_ChangeWind(void);
-extern "C" void Stadium_CreateCrowd(void);
-extern "C" void Stadium_CreateVideoBoard(void);
 extern "C" void Stadium_RunStep(void);
-extern "C" void Stadium_SetClosedRoofLights(void);
-extern "C" void Stadium_SetFloodlightsByTime(void);
-extern "C" void Stadium_SetLampGlowByTime(void);
-extern "C" void Stadium_SetPieceDrawMode(void);
-extern "C" void Stadium_SetShadowsByTime(void);
-extern "C" void Stadium_TintBySky(void);
-extern "C" void Stadium_UpdateScoreboard(void);
 extern "C" void Stadium_WaitFiles(void);
-extern "C" void fn_1_537C5C(void);
-extern "C" void fn_1_6E5AC4(void);
-extern "C" void fn_1_6E5ACC(void);
-extern "C" void fn_1_6E5CE8(void);
-extern "C" void fn_1_6E5CEC(void);
-extern "C" void fn_1_6E82F4(void);
 void *lbl_1_data_166458[44] = {
     0, 0, (void *)Org01Stadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,
     (void *)Stadium_Release, 0, 0, (void *)fn_1_704244, (void *)PlayCamera_StartInjuryView,
@@ -275,7 +253,6 @@ void *lbl_1_data_166458[44] = {
 };
 #pragma dont_inline reset
 
-extern "C" void Stadium_HideUnseenParts(void *);
 
 #pragma cplusplus on
 extern "C" {
@@ -291,22 +268,8 @@ extern void PlayCamera_UpdateHomeRunTrot(void *);
 
 #pragma dont_inline on
 typedef struct { f32 r, g, b, a; } V704F10 __attribute__((aligned(16)));
-extern void Stadium_ChangeWind(void);
-extern void Stadium_CreateCrowd(void);
-extern void Stadium_CreateVideoBoard(void);
 extern void Stadium_RunStep(void);
-extern void Stadium_SetClosedRoofLights(void);
-extern void Stadium_SetFloodlightsByTime(void);
-extern void Stadium_SetLampGlowByTime(void);
-extern void Stadium_SetPieceDrawMode(void);
-extern void Stadium_SetShadowsByTime(void);
-extern void Stadium_TintBySky(void);
-extern void Stadium_UpdateScoreboard(void);
 extern void Stadium_WaitFiles(void);
-extern void fn_1_537C5C(void);
-extern void fn_1_6E5ACC(void);
-extern void fn_1_6E5CE8(void);
-extern void fn_1_6E5CEC(void);
 
 #pragma dont_inline reset
 

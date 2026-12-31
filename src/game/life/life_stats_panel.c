@@ -7,6 +7,15 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/league/league_flow.h"
+#include "game/life/life_birth_date_picker.h"
+#include "game/life/life_player.h"
+#include "game/life/life_position_panel.h"
+#include "game/life/life_practice_menu_list.h"
+#include "game/life/life_stats_panel.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/player_stat_records.h"
+#include "game/ui/number_text.h"
 
 #pragma cplusplus on
 extern "C" inline void *LifeStatsGrid_InitSetup(void *);
@@ -14,8 +23,6 @@ extern "C" inline void *LifeStatsGrid_InitSetup(void *);
 extern u8 lbl_1_data_140870[12];
 extern u32 lbl_1_data_14087C[3];
 extern u8 lbl_1_data_140888[12];
-extern void *LifeStats_GetSeason(s32);
-extern s32 Stats_CalcRate(s32, s32);
 static inline s32 getStat4D63C0(s32 mode, s32 idx) {
     u32 a = *(u32 *)((u8 *)LifeStats_GetSeason(idx) + 0x60) >> 22;
     u32 b = (*(u32 *)((u8 *)LifeStats_GetSeason(idx) + 0x60) >> 12) & 0x3FF;
@@ -53,18 +60,14 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 
 extern u32 lbl_1_data_140894[3];
 extern void *lbl_1_data_140908[];
-extern void NumberTextHolder_InitNull(void);
 extern void NumberTextHolder_Destroy();
 extern void LifePortraitFrameHolder_Destroy(void *, s32);
-extern void ComposedPictureHolder_Destroy(void *, s32);
 extern void NumberTextHolder_Init(void *, s32);
 extern void ComposedPictureHolder_Init(void *, s32);
 extern void LifePortraitFrameHolder_Init(void *, s32);
-extern void *LifeStatsPanel_Create(void *);
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
-void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
@@ -274,7 +277,6 @@ struct Vec4D0774 {
     f32 x, y, z, w;
 } __attribute__((aligned(16)));
 
-extern "C" void *NumberText_Create(void *, int, int);
 extern "C" void NumberText_SetAlign(void *, int);
 
 typedef void (*SetPosition4D0774)(void *, f32, f32);
@@ -645,14 +647,12 @@ extern "C" {
 
 void NumberTextHolder_Set(void *, void *);
 void *NumberTextHolder_Access(void *);
-void ComposedPictureHolder_Set(void *, void *);
 void *ComposedPictureHolder_Get(void *);
 void *LifePortraitFrame_New(void *, s32, s32);
 
 void LifePortraitFrameHolder_Set(void *, void *);
 void fn_1_71920(void *, void *);
 
-void NumberText_SetColor(void *, s32);
 void NumberText_SetSymbol(void *, s32);
 
 }
@@ -705,10 +705,8 @@ extern "C" void LifeStatsPanel_Build(S4D7E38 *self, s32 mode) {
 }
 #pragma cplusplus reset
 
-extern "C" s32 NumberText_SetAverage(...);
 extern "C" s32 NumberText_SetValue(...);
 extern "C" s32 NumberText_SetEra(...);
-extern "C" s32 NumberText_SetWithCommas(...);
 #pragma function_align 4
 #pragma dont_inline on
 void *NumberTextHolder_Access(void *);
@@ -760,7 +758,6 @@ extern "C" void LifeStatsPanel_GetFacePlace(u8 *arg0) {
 
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

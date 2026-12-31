@@ -9,6 +9,22 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "engine/math/vec.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_table.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
+#include "game/ui/team_logo.h"
+#include "game/ui/team_wordmark.h"
 
 typedef struct { s32 v[9]; } TblC594;
 extern TblC594 lbl_1_rodata_C594;
@@ -37,7 +53,6 @@ extern u8 *League_GetTeamSlot(void *);
 extern s32 LeagueTeam_GetTeamId(void *);
 extern s32 Team_IsArrange();
 extern s32 fn_1_CCBD8(void *);
-extern s32 TeamWordmark_GetFile(s32);
 extern s32 League_IsSetupScene(void *);
 extern s32 Arrange_BuildWorkTeam(s32, u8, u8, u8, void *);
 extern void TeamWordmark_ShowArrangeTeam(void *, s32, s32, s32);
@@ -104,16 +119,10 @@ struct DtorC9A9C {
 
 #pragma scheduling reset
 extern void Screen_ForgetChild(void *, void *);
-#pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
-#pragma cplusplus reset
 extern void Layout_LoadPoint(void *, s32, s32);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-#pragma cplusplus on
-extern "C" void Vec_SubtractSelf(void *, void *);
-#pragma cplusplus reset
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -142,9 +151,7 @@ struct SCC42C {
 #pragma cplusplus reset
 extern void StretchFrame_SetWidth(void *arg0, f32 arg1);
 extern void StretchFrame_SetHeight(void *arg0, f32 arg1);
-extern void StretchFrame_SetColorStep(void *arg0, s32 arg1);
 void fn_1_CC7C0(u8* arg0, u8 arg1);
-extern void TeamLogo_SetTeam(void *, s32);
 extern void TeamLogo_ShowArrangeTeam(void *, s32);
 extern s32 Arrange_GetTeam(void *);
 #pragma cplusplus on
@@ -171,7 +178,6 @@ extern s32 ArrangeRecord_HasFlag(void *, int);
 extern s32 Team_IsArrange(void);
 extern s32 fn_1_CCBD8(void *);
 extern u8 Roster_GetTablePlace(void);
-extern void Roster_CountTeamPlayers(u8);
 #pragma cplusplus on
 struct VObjCD {
     virtual void vf08();
@@ -180,7 +186,6 @@ struct VObjCD {
 extern "C" void *fn_1_CD824(void);
 #pragma cplusplus reset
 
-extern s32 Roster_GetTeamPlayerIdAt(u8, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -434,11 +439,7 @@ static inline s32 CountCB3C4(u8 *self) {
     return n;
 }
 extern void *Label_Add(s32 arg0, s32 arg1, s32 arg2);
-extern void * Label_SetFont(void * arg0_, s32 k);
-extern void Text_SetLetterSpacing(void *arg0, s32 arg1);
-extern void Text_SetLineSpacing(void *arg0, s32 arg1);
 extern void *ScrollBar_Add(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, void *arg6, void *arg7, f32 arg8);
-extern void ScrollBar_SetPos(void *arg0, f32 arg1, f32 arg2);
 /* Makes the rows of letters, the cursor and the scroll bar of the keyboard. */
 void Keyboard_Build(void *arg) {
     VecCB3C4 v;
@@ -794,8 +795,6 @@ typedef struct { u8 pad0[0xF0]; s32 kind; u8 padF4[0xB4]; ListCC188 *list; u8 pa
 typedef struct { u16 code[1]; } TextCC188;
 __declspec(section ".rodata") static TextCC188 blankCC188 = { { 0xFFFF } };
 extern "C" const s32 lbl_1_rodata_BFFC[1] = { 13 };
-extern "C" void ScrollBar_SetCount(void *, s32);
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 static inline s32 rowsCC188(const SelfCC188 *self) {
     switch (self->kind) {
     case 0:
@@ -1008,62 +1007,20 @@ u32 Pitch_ClampSpeedKmh(u32 arg0) {
 #pragma use_lmw_stmw on
 extern void *ClubData_Destroy(void *arg0, s32 arg1);
 extern s32 ClubData_Load(void *arg0, void *arg1);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AttachNodeAt(void);
 extern void Screen_EndSheet(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
 extern void Screen_Update(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_Init(void);
 extern void SeasonScreen_Refresh(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_17308(void);
-extern void fn_1_230268(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
 extern s32 fn_1_CD87C(s32 arg0, int arg1);
 extern void fn_1_CD8D4(void *arg0);
 extern void fn_1_CD8D8(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);
@@ -1533,7 +1490,6 @@ s32 Roster_GetSlotLevel(void *);
 s32 Player_IsConditionLocked(u16);
 s32 PlayerTable_GetById(u16);
 s32 PlayerTable_IsPitcher(u16);
-s32 Player_GetCondition(u16);
 void Match_BuildTeamFromList(s32, void *, u8, void *);
 #pragma function_align 4
 /* Builds a team for a League match: its players with their form and the line-up kept. */
@@ -1876,7 +1832,6 @@ extern void* lbl_1_bss_1ED10[];
 void* fn_1_CD824(void) { return lbl_1_bss_1ED10[0]; }
 
 extern void *lbl_1_data_14290[];
-void *SeasonScreen_Create(void *);
 void *fn_1_CD830(void *p, unsigned char v) {
     SeasonScreen_Create(p);
     ((unsigned char *)p)[0x2B98] = v;
@@ -1884,7 +1839,6 @@ void *fn_1_CD830(void *p, unsigned char v) {
     return p;
 }
 
-extern void SeasonScreen_Destroy(void *, int);
 s32 fn_1_CD87C(s32 arg0, int arg1) {
     if (arg0 != 0) {
         SeasonScreen_Destroy((void *)arg0, 0);
@@ -2018,7 +1972,6 @@ void ClubData_Release(void) {
 
 extern int FileLoader_Request(void *, int);
 extern int FileLoader_IsLoaded(void *, int);
-extern void *FileData_GetAddress(s32, s32);
 extern s32 lbl_1_data_14380[];
 #pragma use_lmw_stmw on
 /* Loads the file with data of each club, step by step. */

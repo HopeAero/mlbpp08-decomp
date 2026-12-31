@@ -3,6 +3,9 @@
 #include "engine/memory.h"
 #include "game/match/match_queries.h"
 #include "game/match/recorded_model.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/mtx.h"
+#include "engine/model/model_node.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -34,7 +37,6 @@ struct VObj2E5244 { virtual void vf08(); virtual void vf0C(); virtual void vf10(
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
 extern double atan2(double, double);
-extern f32 Angle_Wrap(f32);
 #pragma cplusplus on
 struct Pm31F530 { };
 class Cam3232C4;
@@ -1226,7 +1228,6 @@ typedef struct {
 extern double atan2(double, double);
 extern double cos(double);
 extern double sin(double);
-f32 Angle_Wrap(f32);
 f32 Vec_GetLength(f32 *);
 void Vec_AddSelf(void *, void *);
 
@@ -1336,10 +1337,7 @@ extern "C" void *RecordedModel_SetVisible(void *arg0) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void *FileData_LoadModel(s32 file, s32 id);
 extern "C" void *ModelNode_SetModel(void *obj, void *res);
-extern "C" void *RenderState_Create(void);
-extern "C" void RenderState_SetCulling(void *state, s32 mode);
 extern "C" void ModelNode_SetRenderState(void *obj, void *state);
 #pragma cplusplus on
 #pragma push

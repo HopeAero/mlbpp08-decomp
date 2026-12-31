@@ -3,6 +3,8 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/menu/ability_plate.h"
+#include "game/menu/name_keyboard.h"
 #pragma cplusplus on
 class VNode232598 {
 public:
@@ -21,8 +23,6 @@ struct VObj231348 {
 };
 #pragma cplusplus reset
 
-extern s32 SlideGroup_IsOver(void *);
-extern s32 *SlidePieces_GetEntry(void *);
 typedef struct {
     void *unk0;
     u8 pad04[0x2C];
@@ -39,11 +39,6 @@ typedef struct {
 extern void SlideGroup_MovePiece();
 extern void SlideGroup_MoveClipFrames(void *, s32, s32);
 extern void Pane_SetPos(void *, f32 *);
-extern void SlidePieces_MoveNext(void *, void *, s32);
-void SlidePieces_Clear(void *);
-void SlidePieces_ClearPlace(s32 *);
-void SlidePieces_SetPlace(s32 *, s32 *);
-extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 
 extern void *lbl_1_data_60550[];
 extern void *lbl_1_data_60528[];
@@ -177,7 +172,6 @@ void *ClippedParts_Create(void *);
 extern "C" void *Math_SetVec4(void *, f32, f32, f32);
 #pragma cplusplus reset
 
-void SlideGroup_Clear(void *self);
 
 #pragma cplusplus on
 
@@ -193,11 +187,9 @@ void SlideGroup_Clear(void *self);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void SlideGroup_Clear(void *self);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void SlideGroup_Clear(void *self);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -205,64 +197,41 @@ extern "C" void SlideGroup_Clear(void *self);
 #pragma cplusplus reset
 
 extern unsigned char lbl_1_data_604F8[24];
-void SlidePieces_InitLink(void *);
 
 #pragma dont_inline on
 /* Base step of a link of that list. */
-void SlidePieces_InitLink(void *arg0);
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-void SlidePieces_Clear(void *);
-void fn_1_2313DC(void *, void *);
-void fn_1_2313CC(void *, void *);
-int SlidePieces_AreDifferent(void *, void *);
 /* Empties the list of a group of sliding pieces. */
-void SlidePieces_Clear(void *arg0);
 
-void fn_1_2313CC(void *arg0, void *arg1);
 
 #pragma dont_inline on
-void fn_1_2313DC(void *arg0, void *arg1);
 #pragma dont_inline reset
 /* Tells whether two places of that list are not the same. */
-int SlidePieces_AreDifferent(void *arg0, void *arg1);
 
-extern void SlideGroup_Clear(void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
 /* Empties a place of that list. */
-void SlidePieces_ClearPlace(s32 *arg0);
 
 /* Copies a place of that list. */
-void SlidePieces_SetPlace(s32 *arg0, s32 *arg1);
 
 #pragma cplusplus on
 /* Gives the piece at a place of that list. */
-extern "C" s32 *SlidePieces_GetEntry(void *arg0);
 
 /* Goes to the next place of that list and gives the one before. */
-extern "C" void SlidePieces_MoveNext(void *arg0, void *arg1, s32 arg2);
 #pragma cplusplus reset
 
-extern s32 SlideGroup_HasPiece();
 extern void SlideGroup_AddClippedParts(void *, s32, s32);
-extern void SlideGroup_AddWithBox(void *, void *, void *);
-extern void SlideGroup_InitPiece(void *);
 extern void Math_CopyVec4_F118(void *, void *);
-extern void SlideGroup_FindClippedParts(void *);
 
 struct Unk231790;
 extern void SlideGroup_CopyBox(struct Unk231790 *, struct Unk231790 *);
-extern void *SlideGroup_CreatePiece(void *);
-extern void SlidePieces_Add(void *, void *);
-extern s32 SlideGroup_HasPiece();
 /* Adds a piece to the group with the rectangle it is given. */
-void SlideGroup_AddWithBox(void *arg0, void *arg1, void *arg2);
 
 extern const f32 lbl_1_rodata_1B7E0;
 extern void *Math_SetVec4(void *, f32, f32, f32);
@@ -329,7 +298,6 @@ extern "C" void ClippedParts_RemoveLast(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void *ClippedParts_DestroyLink(void*, int);
 extern void fn_1_2318F0(void*);
 /* Frees the end mark of the list of clipped parts. */
 void* ClippedParts_DestroyEnd(register void* arg0, register int arg1) {
@@ -403,7 +371,6 @@ void *ClippedParts_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 #pragma dont_inline reset
-void SlidePieces_Add(void *, void *);
 void *SlidePieces_CreateLink(void *, void *);
 /* Adds a piece at the end of that list. */
 void SlidePieces_Add(void *arg0, void *arg1) {
@@ -800,10 +767,6 @@ void *ClippedParts_CreateLink(void *arg0, void *arg1) {
     return arg0;
 }
 
-extern void ClippedParts_ClearPlace(s32 *);
-extern void ClippedParts_SetPlace(s32 *, s32 *);
-extern s32 *ClippedParts_GetEntry(void *);
-extern void ClippedParts_MoveNext(s32 *, s32 *, int);
 #pragma push
 #pragma inline_depth(0)
 /* Moves the frames of the clipped parts of a piece the same distance as the piece. */
@@ -822,9 +785,6 @@ void SlideGroup_MoveClipFrames(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma pop
 
-extern void fn_1_2328BC(void);
-extern void fn_1_2328C4(void);
-extern void fn_1_2328CC(void);
 void *lbl_1_data_60528[4] = { 0, 0, (void *)ClippedParts_Destroy, 0 };
 void *lbl_1_data_60538[6] = {
     0, 0, (void *)ClippedParts_DestroyEnd, (void *)fn_1_2328BC, (void *)fn_1_2328C4, (void *)fn_1_2328CC

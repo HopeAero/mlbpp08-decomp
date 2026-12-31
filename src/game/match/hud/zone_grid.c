@@ -7,6 +7,10 @@
 #include "engine/2d/picture.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "game/roster/player_code.h"
+#include "game/save/save_jobs.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct V713B4 {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -17,7 +21,6 @@ struct V713B4 {
     virtual void v58(); virtual void v5C();
 };
 #pragma cplusplus reset
-extern void ListCursor_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_88F0[26];
 #pragma cplusplus on
@@ -84,7 +87,6 @@ static inline int IsKind67(C6707C *t) { return t->i31C == 6 || t->i31C == 7; }
 static inline int IsState8Kind67(C6707C *t) { return t->i318 == 8 && IsKind67(t); }
 #pragma cplusplus reset
 
-extern void SaveWindow_ShowMessage(void *, s32);
 #pragma scheduling off
 #pragma scheduling on
 
@@ -228,7 +230,6 @@ static inline s32 get_state_665F8(void) {
 #pragma scheduling 750
 
 #pragma pop
-extern void SaveWindow_ShowMessage(void *, s32);
 
 #pragma scheduling on
 #pragma cplusplus on
@@ -936,7 +937,6 @@ void fn_1_714CC(void *arg0) {
 extern "C" void *ZoneGrid_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_88F0[26];
     void __destroy_arr(void *, void *, s32, s32);
-    void ListCursor_Destroy(void *, s32);
     if (arg0 != 0) {
         *(void **)arg0 = lbl_1_data_88F0;
         ((V6EFF4 *)arg0)->v18();
@@ -1018,21 +1018,12 @@ struct O71654 { virtual void v08(); virtual void v0C(); virtual void v10(int); v
     virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
     virtual void v38(); virtual void v3C(f32, f32); };
 struct Pt71654 { s16 x; s16 y; };
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void Panel_SetPalette(void *, s32);
 extern "C" s32 Picture_ResolveData(s32, s32);
 extern "C" void Picture_CopyDrawInfo(void *, s32);
 extern "C" void fn_1_71920(s16 *__restrict, s16 *__restrict);
 struct C71EAC;
 extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
-extern "C" void StretchFrame_SetInnerSize(void *, f32, f32);
-extern "C" void ListCursor_SetOrientation(void *, s32);
-extern "C" void fn_1_8216C(void *, s32);
-extern "C" void ListCursor_SetCount(void *, s32);
-extern "C" void ListCursor_SetColumns(void *, s32);
-extern "C" void ListCursor_SetLinesPerPage(void *, s32);
-extern "C" s32 ListCursor_SetIndex(...);
-extern "C" s32 ListCursor_GetIndex(...);
 /* Makes the panel, the nine squares and the cursor of the board. */
 extern "C" void ZoneGrid_Build(C71654 *self) {
     self->mac = Screen_CreatePanel(self->m38, 0);
@@ -1088,8 +1079,6 @@ void fn_1_71920(s16 *__restrict arg0, s16 *__restrict arg1) {
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void StretchFrame_SetKind(void *, s32);
-extern "C" void StretchFrame_SetPos(void *, f32, f32);
 /* Puts the cursor of the board on a square or on OK. */
 extern "C" void ZoneGrid_PlaceCursor(C71B1C *arg0, u8 arg1) {
     if (arg1 == 9) {

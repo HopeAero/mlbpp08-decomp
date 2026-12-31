@@ -1,9 +1,15 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/arrange/arrange_team.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/save/life_save_layout.h"
+#include "game/save/save_block.h"
+#include "game/save/save_blocks.h"
+#include "game/save/save_states.h"
+#include "game/save/season_save_layout.h"
 
 extern s32 FileData_LoadPalette(s32, s32);
-extern void *ButtonIcon_GetKindData(u32);
 struct L5D0D0_Node;
 #pragma cplusplus on
 class V63794_Ret { public: u8 pad0[0x10]; u32 unk10; };
@@ -27,7 +33,6 @@ public:
     u32 unkC0;
     u32 unkC4;
 };
-extern "C" int SaveStates_Get(void *, int, int);
 extern "C" unsigned long strlen(const char *);
 extern "C" s8 *lbl_1_data_6BEC;
 class L602FC_Buf {
@@ -54,7 +59,6 @@ public:
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
     virtual void vf28(); virtual void vf2C();
 };
-extern "C" void SaveStep_DeleteNext(void *);
 struct Pad60C3C { s32 unk0; struct Node60C3C *next; s32 unk8; };
 struct Node60C3C : Pad60C3C { virtual ~Node60C3C(); };
 class L624E8_Sub {
@@ -94,7 +98,6 @@ extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
 
 #pragma use_lmw_stmw reset
 
-extern u8 *Arrange_GetEditedSlot(void);
 
 #pragma scheduling on
 
@@ -102,7 +105,6 @@ extern u8 *Arrange_GetEditedSlot(void);
 
 #pragma cplusplus on
 
-extern "C" u8 *Arrange_GetEditedSlot(void);
 
 #pragma cplusplus on
 
@@ -583,9 +585,6 @@ public:
     virtual ~L63C9C_Item();
 };
 #pragma cplusplus reset
-extern void SaveBlock_Clear(void *);
-extern void SaveBlock_ClearRequest(void *);
-extern void SaveBlock_Reset(void *);
 void FileSaveBlock_SetLayout(void *arg0, s32 arg1);
 
 #pragma cplusplus on
@@ -630,7 +629,6 @@ void *FileSaveBlock_Create(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *SaveBlock_Destroy(void *arg0, s32 arg1);
 extern "C" void *FileSaveBlock_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         M2C_FIELD(arg0, void **, 0x38) = lbl_1_data_6C40;
@@ -718,7 +716,6 @@ public:
     virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
     virtual void vf48(); virtual M638C4 *vf4C();
 };
-extern "C" void SaveBlock_Clear(void *);
 extern "C" void FileSaveBlock_FillHeader(u8 *arg0) {
     u32 n;
     u32 i;
@@ -742,9 +739,6 @@ static inline s32 one_63A18(s32 k) { return 1 << k; }
 extern "C" void SaveLayout_SetFile(int* arg0, int arg1);
 extern "C" void FileSaveBlock_SetFailed(void *arg0, u8 arg1);
 #pragma function_align 4
-extern "C" void *MainSaveLayout_Create(void *);
-extern "C" void *SeasonSaveLayout_Create(void *);
-extern "C" void *LifeSaveLayout_Create(void *);
 class L63A18_List {
 public:
     u8 pad0[0x104];

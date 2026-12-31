@@ -2,6 +2,15 @@
 #include "common.h"
 #include "game/screen.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/success/success_ability_list.h"
+#include "game/success/success_char_make.h"
+#include "game/success/success_item.h"
+#include "game/success/success_stage.h"
+#include "game/success/success_status_panel.h"
+#include "game/success/success_window.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/label_and_slides.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -9,11 +18,8 @@ typedef void (*VF214AF8_0)(void *);
 typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
-extern void SuccessStatusPanel_Build(void *);
 extern s32 lbl_1_data_53AF0[];
 extern void Picture_Load(void *, s32, u32);
-extern void *Picture_AddEmpty(void *);
-extern void FormIcon_SetPicture(void *, s32);
 extern const f32 lbl_1_rodata_18588[];
 extern void SuccessStatusPanel_DrawMoney(void *);
 extern void SuccessStatusPanel_DrawVitality(void *);
@@ -36,7 +42,6 @@ typedef struct S1FC75C {
     s8 flag;
 } S1FC75C;
 extern void SuccessStatusPanel_ShowVitalityWarning(S1FC75C *);
-extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
 
 extern int SurfBuilder_Create(int);
 
@@ -50,16 +55,9 @@ extern u8 lbl_1_bss_E850[];
 extern void *FormIcon_New(void *, void *);
 extern void *PlayerPlate_New(void *, s32);
 extern s16 *Layout_GetArea(s32, u32);
-extern void *SuccessStage_GetScreenLayer(void *);
 extern void SuccessStatusPanel_UpdateAutoHide(void *);
-extern void SuccessStatusPanel_DrawPositions(u8 *);
-extern void SuccessStatusPanel_DrawPitching(void *);
-extern void SuccessStatusPanel_DrawBatting(void *);
 extern void SuccessDate_SetHeight(void *, s32, s32);
 extern s32 SuccessMain_GetMenuKind(void *);
-extern void *SuccessMain_Get(void);
-extern void SuccessStatusPanel_DrawNumber(void *arg0, s32 a, s32 v, s32 w, s32 x, s32 y, s32 d);
-extern void SuccessStatusPanel_SetView(void *, s32);
 extern void Picture_SetPalettes(void *, void *);
 #pragma cplusplus on
 struct Unk1FEB54 {
@@ -124,7 +122,6 @@ static u8 s_217968_2[0x14];
 
 #pragma dont_inline reset
 
-extern void *Player_GetSavedName(void *);
 
 #pragma dont_inline on
 
@@ -160,7 +157,6 @@ extern void fn_800224D4(void*, int);
 
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void SuccessStatusPanel_Hide(void *arg0);
 extern "C" void SuccessStatusPanel_LoadColors(u8 *arg0);
 /* Builds the parts of the status panel. */
 extern "C" void SuccessStatusPanel_Build(void *arg0) {
@@ -241,7 +237,6 @@ extern "C" void SuccessStatusPanel_Build(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void SuccessStatusPanel_DestroyParts(void *);
 
 #pragma cplusplus on
 
@@ -362,7 +357,6 @@ void SuccessStatusPanel_SetHeight(u8 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void SuccessStatusPanel_Refresh(void *);
 extern "C" void SuccessStatusPanel_SnapValues(void *);
 /* Shows the panel with the values of the moment. */
 extern "C" void SuccessStatusPanel_Show(u8 *arg0) {
@@ -389,7 +383,6 @@ void SuccessStatusPanel_Close(u8 *arg0) {
 #pragma dont_inline on
 /* Raises or lowers the panel. */
 void SuccessStatusPanel_UpdateMove(void * p_) {
-    void SuccessStatusPanel_Hide(void *arg0);
     u8 * p = (u8 *)p_;
     if ((s8)p[0x54] == 0) {
         SuccessStatusPanel_UpdateAutoHide(p);
@@ -856,7 +849,6 @@ extern "C" void SuccessStatusPanel_ShowVitalityWarning(S1FC75C *arg0) {
 }
 
 void SuccessStatusPanel_ShowVitalityWarning(S1FC75C *);
-extern "C" void Picture_SetClipSides(void *, s32, s32, s32, s32);
 /* Draws the vitality bar at its length. */
 extern "C" void SuccessStatusPanel_DrawVitality(void *arg0) {
     s8 vol = *((s8 *)arg0 + 0x95);
@@ -880,8 +872,6 @@ extern s32 lbl_1_data_53B48[2][6] ;
 extern s32 lbl_1_data_53B78[45] ;
 extern s32 lbl_1_data_5405C[5] ;
 }
-extern "C" void SuccessStatusPanel_DrawPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern "C" s32 SuccessItem_GetEquippedBonus(...);
 /* Draws the abilities of the player with what his gear adds. */
 extern "C" void SuccessStatusPanel_DrawAbilities(void *arg0) {
     class V {
@@ -1004,7 +994,6 @@ extern "C" void SuccessStatusPanel_LoadColors(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void SuccessStatusPanel_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, s32 arg5);
 
 const f32 lbl_1_rodata_185A0[1] = { 10.0f };
 const u32 lbl_1_rodata_185A4[7] = { 0x43a10000, 0x41a00000, 0x43c80000, 0x43910000, 0x43cb8000, 0x12c0000, 0 };

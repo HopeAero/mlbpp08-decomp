@@ -1,10 +1,10 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "game/arrange/fielder_role_menu.h"
 extern f32 lbl_1_bss_8208[4];
 extern f32 lbl_1_bss_8218[4];
 extern f32 lbl_1_rodata_E9E8[];
-extern void Math_SetRect(void *, f32, f32, f32, f32);
 
 void fn_1_EF62C(void) {
     u8 *ro = (u8 *)lbl_1_rodata_E9E8;

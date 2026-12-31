@@ -3,6 +3,22 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "engine/system/sound.h"
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/model/plate_group.h"
+#include "game/roster/player_sheet.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_learn.h"
+#include "game/success/success_ability_list.h"
+#include "game/success/success_auto_boost.h"
+#include "game/success/success_boost_menu.h"
+#include "game/success/success_boost_steps.h"
+#include "game/success/success_event.h"
+#include "game/success/success_match.h"
+#include "game/success/success_settings.h"
+#include "game/success/success_status_panel.h"
+#include "game/success/success_window.h"
+#include "game/system/mode_checks_and_memory.h"
 
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
@@ -11,7 +27,6 @@ extern void Picture_SetAlpha(void *, s32);
 extern int Input_IsCancelPressed(int);
 extern void SuccessBoostMenu_Confirm(void);
 extern const f32 lbl_1_rodata_18B20[];
-extern void SuccessBoostMenu_BuildLeaveQuestion(u8 *arg0);
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
 typedef void (*VF214AF8_0)(void *);
@@ -21,15 +36,10 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 extern int Input_IsAcceptPressed(int);
 extern s32 SuccessAutoBoost_RateLevel();
 extern u8 Player_GetTrajectory(u8 *);
-extern u8 Player_GetContact(u8 *);
 extern u8 Player_GetPower(u8 *);
 extern u8 Player_GetRunSpeed(u8 *);
-extern u8 Player_GetArmStrength(u8 *);
 extern u8 Player_GetFielding(u8 *);
-extern u8 Player_GetErrorResistance(u8 *);
 extern u8 Player_GetPitchSpeed(void *);
-extern u8 Player_GetControl(void *);
-extern u8 Player_GetStamina(void *);
 extern s32 SuccessAutoBoost_RateSpeed(void *, int);
 extern s32 SuccessAutoBoost_RateControl(void *, int);
 extern s32 SuccessAutoBoost_RateStamina(void *, int);
@@ -40,7 +50,6 @@ extern u8 Player_GetPitchLevel(void *, int);
 extern u8 Player_GetPitchType(void *, int);
 extern s16 gSuccessBoostCosts[];
 extern void SuccessBoostMenu_ApplyAbility(void *);
-extern void Sound_Post(int);
 #pragma cplusplus on
 class V1FC75C {
 public:
@@ -61,8 +70,6 @@ struct Obj20ABB0 {
 #pragma cplusplus reset
 extern s32 SuccessItem_Remove(void *, s32, s32);
 
-extern s16 SuccessWindow_FadeShade(s32, void *, s32, s16, f32);
-
 extern u8 lbl_1_bss_E850[];
 extern u32 SuccessItem_IsOwned(void *, int);
 #include "item_data.h"
@@ -78,18 +85,13 @@ extern void Player_SetTrajectory(u8 *, u8);
 extern s32 SuccessBoost_CalcMissing(void *);
 extern s8 lbl_1_bss_B978[];
 extern void SuccessAutoBoost_RaisePitch(void *arg0, s32 slot, u32 id);
-extern u8 SuccessParam_GetTopSpeedMph(void *arg0, u8 *arg1);
 extern u8 Player_GetSubPositionGrade(void *);
 extern void SuccessBoostMenu_MoveCursor(void *, s32);
 extern s8 Player_GetCatcherTrait(void *);
-extern s32 Rand_Range(s32);
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
 extern s16 lbl_1_bss_93F2;
-extern void* SuccessGamble_Get(void);
 extern u32 SuccessBoostMenu_IsGambleReady(u8 *);
-extern s32 SuccessGamble_Open(void *, s32);
-extern int FileList_IsLoaded(void *);
 
 #pragma cplusplus on
 struct Unk21E318 {
@@ -117,7 +119,6 @@ struct Unk205FD8 {
 extern s32 SuccessBoostMenu_GetAbility(void *, s32);
 extern void SuccessBoostMenu_ResetTrial(void *);
 extern void SuccessBoostMenu_ScrollToAbility(void *, s32);
-extern void SuccessBoostMenu_Refresh(void *, s32);
 
 #pragma dont_inline on
 
@@ -148,7 +149,6 @@ extern void SuccessBoostMenu_Refresh(void *, s32);
 #pragma dont_inline reset
 
 #pragma fp_contract reset
-
 
 #pragma dont_inline on
 
@@ -190,20 +190,9 @@ extern "C" int Input_IsNextTabPressed(int);
 
 #pragma dont_inline reset
 
-void* SuccessStatusPanel_Get(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" s32 SuccessState_Create(s32 arg0);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void SuccessStatusPanel_Refresh(void *);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -224,76 +213,6 @@ extern "C" void SuccessStatusPanel_Refresh(void *);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-void Player_HasPullHitterTrait(void *arg0, void *arg1);
-
-extern s8 Player_HasOppositeFieldTrait(void *arg0);
-extern s8 Player_HasHotHitterTrait(void *arg0);
-extern s8 Player_HasToughOutTrait(void *arg0);
-extern s8 Player_GetInfieldHitTrait(void *arg0);
-extern s8 Player_HasBackToBackTrait(void *arg0);
-extern s8 Player_HasFirstPitchTrait(void *arg0);
-extern s8 Player_HasTableSetterTrait(void *arg0);
-extern u8 Player_GetBasesLoadedTrait(void *arg0);
-extern u8 Player_GetWalkOffTrait(void *arg0);
-extern s8 Player_HasRallyHitterTrait(void *arg0);
-extern s8 Player_HasRefinedTrait(void *arg0);
-extern s32 SuccessState_Create(s32 arg0);
-
-void Player_HasBarehandTrait(void *arg0, void *arg1);
-
-void Player_HasPivotManTrait(void *arg0, void *arg1);
-
-extern void SuccessParam_SetTopSpeed(f32, void *, u8 *);
-extern s8 Player_HasPinchRunnerTrait(void *arg0);
-extern s8 Player_HasDefensiveSubTrait(void *arg0);
-extern s8 Player_HasDefensiveLiabilityTrait(void *arg0);
-extern s8 Player_HasPopularPitcherTrait(void *arg0);
-extern s8 Player_GetSwingTrait(void *arg0);
-extern s8 Player_GetPatienceTrait(void *arg0);
-extern s8 Player_GetStealTacticTrait(void *arg0);
-extern s8 Player_HasAggressiveRunningTrait(void *arg0);
-extern s8 Player_HasAggressiveFieldingTrait(void *arg0);
-extern s8 Player_GetPitchMixTrait(void *arg0);
-extern s8 Player_HasQuickTempoTrait(void *arg0);
-extern s8 Player_HasMoodMakerTrait(void *arg0);
-extern s8 Player_GetTeamMoraleTrait(void *arg0);
-extern s8 Player_GetBuntTacticTrait(void *arg0);
-extern s8 Player_GetPinchPitchingTrait(void *arg0);
-extern s8 Player_GetVersusLeftyBatterTrait(void *arg0);
-extern s8 Player_HasPoorSetPositionTrait(void *arg0);
-extern s8 Player_GetQuickReleaseTrait(void *arg0);
-extern s8 Player_GetRecoveryTrait(void *arg0);
-extern s8 Player_GetPitcherConsistencyTrait(void *arg0);
-extern s8 Player_HasLowPitchTrait(void *arg0);
-extern s8 Player_GetHeavyBallTrait(void *arg0);
-extern s8 Player_GetSafePitchTrait(void *arg0);
-extern s8 Player_HasPoorCloserTrait(void *arg0);
-extern s8 Player_HasWildTrait(void *arg0);
-extern s8 Player_HasStrongFinisherTrait(void *arg0);
-extern s8 Player_HasSlowStarterTrait(void *arg0);
-extern s8 Player_HasDrKTrait(void *arg0);
-extern s8 Player_HasPickoffTrait(void *arg0);
-extern s8 Player_HasSameDeliveryTrait(void *arg0);
-extern s8 Player_HasReflexesTrait(void *arg0);
-extern s8 Player_GetLuckTrait(void *arg0);
-extern s8 Player_HasIntimidatingPitcherTrait(void *arg0);
-extern s8 Player_HasGyroballTrait(void *arg0);
-extern s8 Player_HasNaturalCutTrait(void *arg0);
-extern s8 Player_HasCarelessTrait(void *arg0);
-extern s8 Player_GetThrowingTrait(void *arg0);
-extern s8 Player_GetConsistencyTrait(void *arg0);
-extern s8 Player_GetStealingTrait(void *arg0);
-extern s8 Player_GetBaseRunningTrait(void *arg0);
-extern s8 Player_HasGoldGloverTrait(void *arg0);
-extern s8 Player_HasSpiderCatchTrait(void *arg0);
-extern s8 Player_HasErrorProneTrait(void *arg0);
-extern s8 Player_HasLaserBeamTrait(void *arg0);
-extern u8 Player_HasHeadfirstSlideTrait(void *arg0);
-extern s8 Player_HasTackleTrait(void *arg0);
-extern s8 Player_HasBreakupTrait(void *arg0);
-extern s8 Player_HasTrashTalkTrait(void *arg0);
-extern s8 Player_HasBlockerTrait(void *arg0);
 
 /* Clears the counters of a new game and takes the starting pitch speed. */
 void SuccessParam_Init(void *arg0) {
@@ -360,7 +279,6 @@ extern s8 Player_GetClutchTrait(void *);
 extern void Player_SetClutchTrait(void *, s8);
 extern s8 Player_GetVersusLeftyTrait(void *);
 extern void Player_SetVersusLeftyTrait(void *, s8);
-extern s8 Player_GetInjuryTrait(void *);
 extern void Player_SetInjuryTrait(void *, s8);
 extern void Player_SetStealingTrait(void *, s8);
 extern void Player_SetBaseRunningTrait(void *, s8);
@@ -372,33 +290,25 @@ extern void Player_SetVersusLeftyBatterTrait(void *, s8);
 extern void Player_SetPoorSetPositionTrait(void *, s8);
 extern s8 Player_GetAfterHitTrait(void *);
 extern void Player_SetAfterHitTrait(void *, s8);
-extern s8 Player_GetFastballLifeTrait(void *);
 extern void Player_SetFastballLifeTrait(void *, s8);
-extern s8 Player_GetBreakingSpinTrait(void *);
 extern void Player_SetBreakingSpinTrait(void *, s8);
 extern void Player_SetQuickReleaseTrait(void *, s8);
 extern void Player_SetRecoveryTrait(void *, s8);
-extern s8 Player_HasHitForAvgTrait(void *);
 extern void Player_SetHitForAvgTrait(void *, s8);
-extern s8 Player_HasPowerHitterTrait(void *);
 extern void Player_SetPowerHitterTrait(void *, s8);
-extern s8 Player_HasSprayHitterTrait(void *);
 extern void Player_SetSprayHitterTrait(void *, s8);
 extern void Player_SetOppositeFieldTrait(void *, s8);
 extern void Player_SetHotHitterTrait(void *, s8);
 extern void Player_SetToughOutTrait(void *, s8);
-extern s8 Player_GetBuntTrait(void *);
 extern void Player_SetBuntTrait(void *, s8);
 extern void Player_SetInfieldHitTrait(u8 *, s8);
 extern void Player_SetBackToBackTrait(void *, s8);
 extern void Player_SetFirstPitchTrait(void *, s8);
 extern void Player_SetTableSetterTrait(void *, s8);
-extern s8 Player_HasTwoStrikeWeaknessTrait(void *);
 extern void Player_SetTwoStrikeWeaknessTrait(void *, s8);
 extern void Player_SetBasesLoadedTrait(void *, u8);
 extern void Player_SetWalkOffTrait(void *, u8);
 extern void Player_SetRallyHitterTrait(void *, s8);
-extern s8 Player_HasPinchHitterTrait(void *);
 extern void Player_SetPinchHitterTrait(void *, s8);
 extern s8 Player_HasIntimidatingHitterTrait(void *);
 extern void Player_SetIntimidatingHitterTrait(void *, s8);
@@ -418,8 +328,6 @@ extern void Player_SetCatcherTrait(void *, s8);
 extern void Player_SetLowPitchTrait(void *, s8);
 extern void Player_SetHeavyBallTrait(void *, s8);
 extern void Player_SetSafePitchTrait(void *, s8);
-extern u8 Player_GetPitcherRole(void *);
-extern void Player_SetPitcherRole(void *, void *);
 extern void Player_SetPopularPitcherTrait(void *, s8);
 extern u8 fn_1_762E0(u8 *);
 extern void fn_1_77ACC(void *, u8);
@@ -436,13 +344,11 @@ extern s8 Player_HasShortTemperTrait(void *);
 extern void Player_SetShortTemperTrait(void *, s8);
 extern s8 Player_HasBattlerTrait(void *);
 extern void Player_SetBattlerTrait(void *, s8);
-extern s8 Player_HasPokerFaceTrait(void *);
 extern void Player_SetPokerFaceTrait(void *, s8);
 extern void Player_SetIntimidatingPitcherTrait(void *, s8);
 extern void Player_SetGyroballTrait(void *, s8);
 extern void Player_SetNaturalCutTrait(void *, s8);
 extern void Player_SetCarelessTrait(void *, s8);
-extern s8 Player_HasPopularBatterTrait(void *);
 extern void Player_SetPopularBatterTrait(void *, s8);
 extern void Player_SetSwingTrait(void *, s8);
 extern void Player_SetPatienceTrait(void *, s8);
@@ -456,7 +362,6 @@ extern void Player_SetTeamMoraleTrait(void *, s8);
 extern void Player_SetBuntTacticTrait(void *, s8);
 extern void Player_SetDayGameTrait(u8 *, s32);
 extern void Player_SetRainTrait(void *, void *);
-extern s8 Player_HasPinchHitterRole(void *);
 extern void Player_SetPinchHitterRoleTrait(void *, s8);
 extern void Player_SetPinchRunnerTrait(void *, s8);
 extern void Player_SetDefensiveSubTrait(void *, s8);
@@ -464,8 +369,6 @@ extern void Player_SetDefensiveLiabilityTrait(void *, s8);
 extern void Player_SetReachTrait(void *, s8);
 extern s8 fn_1_203828(void *);
 extern void Player_SetPullHitterTrait(void *, s32);
-extern void Player_GetDayGameTrait(void *, void *);
-extern void Player_GetRainTrait(void *, void *);
 #pragma dont_inline on
 /* Reads, tests or changes one ability of a player by its number. */
 s32 Player_ChangeAbility(s32 arg0, u8 *arg1, s32 arg2, s32 arg3) {
@@ -1486,13 +1389,11 @@ void Player_SetPullHitterTrait(void *arg0, s32 arg1) {
     }
 }
 
-void Player_GetDayGameTrait(void *arg0, void *arg1);
 /* Tells whether the player is better or worse in day games. */
 void Player_GetDayGameTrait(void *arg0, void *arg1) {
     Traits_GetDayGame((s32)((char *)arg0 + 0x7C), arg1);
 }
 
-void Player_GetRainTrait(void *arg0, void *arg1);
 /* Tells whether the player is better or worse in the rain. */
 void Player_GetRainTrait(void *arg0, void *arg1) {
     Traits_GetRain((s32)((char *)arg0 + 0x7C), arg1);
@@ -2429,7 +2330,6 @@ void SuccessParam_ApplyGear(void *arg0, u8 *a) {
     Player_SetStamina(a, v);
 }
 
-u8 SuccessEvent_IsFlagSet(s32);
 /* At the start of each week moves the counters: affection fades, days pass and the shop's goods are cleared. */
 void SuccessParam_StartWeek(void) {
     if (lbl_1_bss_BA58[0x2C4A] == 1) {
@@ -2480,7 +2380,6 @@ void *SuccessBoostMenu_Open(void *arg0, void *arg1) {
     return gSuccessBoostMenu[0];
 }
 
-void* SuccessBoostMenu_Get(void);
 extern void* gSuccessBoostMenu[];
 #pragma dont_inline on
 /* Gives the boost screen if it is open. */
@@ -2489,13 +2388,11 @@ void* SuccessBoostMenu_Get(void) { return gSuccessBoostMenu[0]; }
 #pragma cplusplus on
 /* Prepares the boost screen with a trial copy of the whole game. */
 extern "C" void *SuccessBoostMenu_Create(void *arg0, void *arg1) {
-    extern void SuccessWindow_Create(void *);
     extern void *lbl_1_data_54A10[];
     extern s8 lbl_1_bss_B978[];
     extern u8 lbl_1_bss_E850[];
     extern s32 SuccessItem_GetEquippedBonus(void *, s32);
     extern void SuccessBoostMenu_ResetTrial(void *);
-    extern void SuccessBoostMenu_Init(void *);
     s32 i;
     SuccessWindow_Create(arg0);
     M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_54A10);
@@ -2522,8 +2419,6 @@ extern "C" void *SuccessBoostMenu_Create(void *arg0, void *arg1) {
 /* Destroys the boost screen. */
 void *SuccessBoostMenu_Destroy(void *arg0, int arg1) {
     extern void *gSuccessBoostMenu[];
-    extern void *SuccessState_Destroy(void *, int);
-    extern void SuccessWindow_Destroy(void *, int);
     if (arg0 != 0) {
         gSuccessBoostMenu[0] = 0;
         SuccessState_Destroy((u8 *)arg0 + 0x83C, -1);
@@ -2590,10 +2485,7 @@ int fn_1_2054C0(void) { return 1; }
 s32 SuccessBoostMenu_StartEntry(void *arg0) {
     extern u8 lbl_1_bss_E850[];
     extern const s32 lbl_1_rodata_18B18[];
-    extern void SuccessBoostMenu_Build(void *);
-    extern u32 SuccessBoostMenu_Slide(void *, int);
     extern u32 SuccessItem_IsOwned(void *, int);
-    extern void FileList_Load(void *);
     u8 *p = arg0;
     SuccessBoostMenu_Build(arg0);
     SuccessBoostMenu_Slide(arg0, 1);
@@ -2610,7 +2502,6 @@ s32 SuccessBoostMenu_StartEntry(void *arg0) {
     return 1;
 }
 
-extern u32 SuccessBoostMenu_Slide(void*, int);
 /* Waits until the boost screen has finished sliding in. */
 int SuccessBoostMenu_WaitEntry(void* arg0) {
     return SuccessBoostMenu_Slide(arg0, 0) == 0;
@@ -2618,12 +2509,9 @@ int SuccessBoostMenu_WaitEntry(void* arg0) {
 
 #pragma cplusplus on
 extern "C" s32 SuccessBoostMenu_ReadButtons(u8 *);
-extern "C" u32 SuccessBoostMenu_Slide(void *, int);
 extern "C" s32 SuccessBoostMenu_UpdateLeaveQuestion(void *);
 extern "C" s32 SuccessBoostMenu_UpdateGamble(u8 *);
 extern "C" void SuccessBoostMenu_UpdateHighlight(struct Obj20ABB0 *);
-extern "C" void SuccessBoostMenu_UpdateDescription(u8 *);
-extern "C" void SuccessBoostMenu_BlinkArrows(u8 *);
 /* One frame of use: the list, the question when leaving, or the gamble. */
 extern "C" s32 SuccessBoostMenu_UpdateUse(void *arg0) {
     class V {
@@ -2676,14 +2564,11 @@ extern "C" s32 SuccessBoostMenu_UpdateUse(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern u32 SuccessBoostMenu_Slide(void*, int);
 /* Waits until the boost screen has finished sliding out. */
 int SuccessBoostMenu_WaitExit(void* arg0) {
     return SuccessBoostMenu_Slide(arg0, 0) == 0;
 }
 
-extern void SuccessBoostMenu_DestroyParts(void *);
-extern void FileList_Release(void *);
 extern u8 lbl_1_bss_E854[4];
 extern u8 lbl_1_data_553F8[4][9];
 extern u32 SuccessAutoBoost_IsNewPitch(void *, s32);
@@ -2764,8 +2649,6 @@ u32 SuccessBoostMenu_IsGambleReady(u8 *arg0) {
     return ret;
 }
 #pragma cplusplus on
-extern "C" void SuccessBoostMenu_UpdateScrollBar(void *);
-extern "C" void SuccessBoostMenu_MoveOnGrid(u8 *arg0, s32 arg1);
 /* Moves the cursor in the list, or on the plates. */
 extern "C" void SuccessBoostMenu_MoveCursor(void *arg0, s32 dir) {
     class V {
@@ -3380,7 +3263,6 @@ extern u8 lbl_1_data_553BC[];
 extern u8 lbl_1_data_553DC[];
 extern u8 SuccessAutoBoost_GetPitch(void *arg0, int arg1);
 extern s32 SuccessAutoBoost_PickNewPitch(void *arg0);
-extern s32 SuccessBoost_GetPitchSlot(u32 arg0);
 extern u8 Player_GetThrowingHand(u8 *);
 extern u8 Player_GetPitchType(void *, int);
 extern u8 Player_GetPitchLevel(void *, int);
@@ -3535,7 +3417,6 @@ extern "C" u32 SuccessAutoBoost_IsNewPitch(void *arg0, s32 value) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern u8 SuccessBoost_GetPitchType(u32);
 #pragma dont_inline on
 /* Finds the next breaking ball the player throws. */
 int SuccessAutoBoost_FindNextPitch(void *arg0, int slot) {
@@ -3974,11 +3855,6 @@ s16 SuccessAutoBoost_RateBreakingBalls(void *arg0) {
 }
 extern void SuccessBoostMenu_DrawCursor(void);
 extern void SuccessWindow_BlinkCursor(void);
-extern void SuccessWindow_CreateCursor(void);
-extern void SuccessWindow_DestroyCursor(void);
-extern void SuccessWindow_SetState(void);
-extern void SuccessWindow_StartSlide(void);
-extern void SuccessWindow_UpdateSlides(void);
 void *lbl_1_data_54A10[14] = {
     0, 0, (void *)SuccessBoostMenu_Destroy, (void *)UpdateTask_TryCast, (void *)SuccessBoostMenu_ForgetChild,
     (void *)SuccessBoostMenu_Update, (void *)SuccessBoostMenu_Release, (void *)SuccessWindow_SetState,
@@ -4678,10 +4554,8 @@ void SuccessAutoBoost_RaisePitch(void *arg0, s32 slot, u32 id) {
 }
 
 /* Clears the parts of the boost screen. */
-void SuccessBoostMenu_Init(void *arg0);
 #pragma cplusplus on
 /* Deletes the windows, plates and texts of the boost screen. */
-extern "C" void SuccessBoostMenu_DestroyParts(void *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -4690,10 +4564,8 @@ const f32 lbl_1_rodata_18B20[2] = { 0.6f, 0.0f };
 const u8 lbl_1_rodata_18B28[16] = { 0, 1, 3, 2, 0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0 };
 
 /* Slides the boost screen in or out sideways. */
-extern "C" u32 SuccessBoostMenu_Slide(void *arg0, int arg1);
 
 /* Builds the windows, plates and texts of the boost screen. */
-extern "C" void SuccessBoostMenu_Build(void *arg0);
 #pragma cplusplus on
 #pragma push
 #pragma opt_propagation off

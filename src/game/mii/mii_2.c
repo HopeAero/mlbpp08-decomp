@@ -10,6 +10,21 @@
 #include "game/match/match_load.h"
 #include "game/match/match_task.h"
 #include "game/match/practice_task.h"
+#include "engine/math/math.h"
+#include "engine/scene/node3d.h"
+#include "engine/system/scene.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/league/league_main_menu.h"
+#include "game/life/life_player_box.h"
+#include "game/menu/display_style_menu.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_table.h"
+#include "game/season/season_mode_task.h"
+#include "game/success/success_match_task.h"
+#include "game/system/file_set.h"
+#include "game/system/mode_loader.h"
+#include "game/ui/blinker.h"
 
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
@@ -21,11 +36,8 @@ struct VObjD9998 {
 #pragma cplusplus reset
 extern u8 lbl_1_data_15B08[32];
 extern u8 lbl_1_data_15B28[16];
-extern void Scene_Init(void *);
-extern void Camera_Create(void *);
 extern void *CursorMap_Create(void *);
 extern void Scene_CutHistory(void *, int);
-extern void *FileSet_New(void);
 extern void SceneList_RemoveLast(void *);
 extern void fn_1_D9A2C(void *, void *);
 extern void fn_1_D9A1C(void *, void *);
@@ -204,7 +216,6 @@ int SceneList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 != *(in
 extern void *SceneList_Destroy(void *, int);
 extern void *CursorMap_Destroy(void *, int);
 extern void Camera_Destroy(void *, int);
-extern void Scene_Destroy(void *, int);
 extern s32 GameRoot_GetScreenLayer(void);
 extern void Camera_SetClearsColor(void *, int);
 extern void Camera_SetClearColor(void *, void *);
@@ -241,32 +252,8 @@ extern "C" void Scene_SetupManagerView(void *arg0) {
 typedef struct { void (*f)(void *, s32); s32 a; } P_D9B8C;
 typedef struct { void *(*f)(void *, s32); s32 a; } Q_D9B8C;
 P_D9B8C Scene_GetFactory();
-s32 ModeLoader_Get();
-s32 ModeLoader_IsReady();
-s32 Scene_GetPrevious();
-f32 Fade_GetOpacity();
 void Fade_SetFrames();
 void Fade_StartTo();
-void Fade_StartUncover();
-s32 SeasonModeTask_Get();
-s32 LifeMode_Get();
-s32 LeagueMode_Get();
-s32 ArrangeSave_Get();
-s32 EditSession_Get();
-s32 MyDataSession_Get();
-void EditSession_Create();
-void MyDataSession_Create();
-void ArrangeSave_Start();
-void LeagueMode_ApplySceneAudio();
-void LeagueMode_Open();
-void LifeMode_Open();
-void SeasonModeTask_Open();
-s32 Match_GetGameMode();
-void MatchTask_NewExhibition();
-s32 SuccessMatchTask_Get();
-s32 SuccessMatchTask_IsInPreMatchMenu();
-void SuccessMatchTask_StartMatch();
-void FileList_FreeAll();
 #define I(o) (*(s32 *)(self + (o)))
 static inline void *Call_D9B8C(u8 *self, s32 id) {
     Q_D9B8C q = ((Q_D9B8C (*)(s32))Scene_GetFactory)(id);
@@ -278,12 +265,6 @@ static inline void *Call_D9B8C(u8 *self, s32 id) {
 void Scene_UpdateManager(u8 *self) {
     void *Scene_GetLastOfHistory(u8 *arg0);
     void Scene_HideBackground(void *arg0);
-    void MyDataSession_Destroy(void);
-    void EditSession_Destroy(void);
-    void ArrangeSave_Stop(void);
-    void LeagueMode_Close(void);
-    void SeasonModeTask_Close(void);
-    void LifeMode_Close(void);
     void Scene_WalkHistory(s32 arg0);
     void Scene_PushHistory(u8 (*arg0)[0x430], void *arg1);
     void Scene_ReplaceHistory(u8 (*arg0)[0x430], void *arg1);
@@ -488,13 +469,6 @@ void *fn_1_DA150(void *arg0) {
     return (char *)arg0 + 0xC;
 }
 
-void FileSet_Delete(void *);
-void LifeMode_Close(void);
-void SeasonModeTask_Close(void);
-void LeagueMode_Close(void);
-void ArrangeSave_Stop(void);
-void EditSession_Destroy(void);
-void MyDataSession_Destroy(void);
 void Scene_CutHistory(void *, int);
 int fn_1_B84E0(void *);
 /* Ends the scene manager: frees its files and stops the save jobs of all the modes. */
@@ -521,9 +495,6 @@ extern "C" void Scene_DrawManager(DA1B4_Cls *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-extern void *MenuBackground_New(void *, void *);
-extern void MenuBackground_GetColor(f32 *);
-extern void MenuBackground_Finish(void *);
 void CursorMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
 #pragma cplusplus on
 /* Shows the moving background of the menus. */
@@ -756,7 +727,6 @@ void fn_1_DA864(void *arg0) {
     FileSet_AddList(M2C_FIELD(arg0, s32 *, 0x440));
 }
 
-extern void FileSet_Add(s32, s32);
 /* Asks for one more file for the present screen. */
 void Scene_AddFile(void *arg0, s32 arg1) {
     FileSet_Add(M2C_FIELD(arg0, s32 *, 0x440), arg1);

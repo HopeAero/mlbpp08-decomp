@@ -6,10 +6,21 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/day_simulator.h"
+#include "game/season/menu/season_team_picker.h"
+#include "game/season/trade.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/scroll_window.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 struct Ptmf444AF4 {
@@ -25,15 +36,10 @@ static inline void cp573174(void *dst, void *src) {
     *(Words3_5739 *)dst = *(Words3_5739 *)src;
 }
 
-extern void *Scene_GetManager(void);
-extern void *SeasonScreen_Create(void *);
 extern void SeasonScreen_Init(void *);
 extern void *Screen_GetLayer(void *, s32);
-extern void *Season_GetUserTeam(void);
-extern void fn_1_230DD0(void *);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
-extern void fn_1_E4D1C(void *);
 extern void fn_1_14348(void *);
 typedef struct { s32 v[3]; } Rod37C10Ent;
 typedef struct Unk55CDA8 {
@@ -42,10 +48,7 @@ typedef struct Unk55CDA8 {
     s32 unk8;
 } Unk55CDA8;
 void SeasonScreen_Build(void *);
-void Screen_AddTitle(void *, s32, s32);
 void SeasonScreen_RequestCommonFiles(void *);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
 extern void Screen_Update(void *);
 typedef struct Unk5609EC {
     Unk55CDA8 e[3];
@@ -79,9 +82,7 @@ extern void SeasonTeamHistoryMenu_FillHistoryWinRate(void *);
 extern void SeasonTeamHistoryMenu_SetStep(void *, s32);
 extern void SeasonTeamHistoryMenu_InstallStepMethod(void *, Unk55CDA8 *);
 extern void *const lbl_1_rodata_39F20[];
-extern s32 TeamPicker_IsMoving(void *);
 extern s32 SeasonTeamPicker_GetTeam(void *);
-extern void SeasonTeamWordmark_SetTeam(void *, s32, s32);
 extern void *memset(void *, int, unsigned long);
 #pragma cplusplus on
 class Unk56093C {
@@ -98,8 +99,6 @@ public:
 extern s32 lbl_1_data_148930[][2]; /* [1]: title, [2]: icon, [3]...: name[2][30] */
 extern const s32 rowCounts563880[];
 #pragma cplusplus reset
-
-extern void SeasonScreen_Destroy(void *, int);
 
 #pragma cplusplus on
 
@@ -120,11 +119,6 @@ extern void Math_CopyPoint(void *, const void *);
 extern void Math_CopyVec4_F118(void *, const void *);
 
 extern void Screen_Update(void *);
-#pragma cplusplus on
-
-extern "C" void Screen_UpdateHide(void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -164,7 +158,6 @@ extern "C" void Screen_UpdateReturn(void *);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -177,12 +170,10 @@ extern "C" void Screen_UpdateReturn(void *);
 
 #pragma dont_inline reset
 
-
 extern void *Season_GetCalendar(void);
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
 #define DEL(p) if (p) { delete p; p = 0; }
 
 #pragma cplusplus reset
@@ -211,7 +202,6 @@ extern "C" void fn_1_E4D1C(void *);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
 
-
 #pragma dont_inline reset
 #pragma cplusplus reset
 
@@ -229,7 +219,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void fn_1_E4D1C(void *);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -262,7 +251,6 @@ extern "C" {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -528,7 +516,6 @@ struct Screen_56D284 {
     Part_56D284 *tabBacks[2];        /* 0x2C4C */
 };
 extern "C" Place_56D284 SeasonLayout_GetPicturePosition(s32, s32);
-extern "C" s32 TeamPicker_HandleInput(void *);
 #pragma dont_inline on
 /* left and right move the cursor between the two tabs, A turns to the one under it */
 extern "C" void SeasonTeamHistoryMenu_HandleTabInput(Screen_56D284 *self) {
@@ -565,34 +552,15 @@ extern "C" void SeasonTeamHistoryMenu_HandleTabInput(Screen_56D284 *self) {
 struct O56D9CC { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 struct S56D9CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct T56D9CC { char pad[0x2c3c]; O56D9CC *o[2]; };
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_AreFilesReady(void);
-extern "C" void SeasonScreen_BuildSceneHelp(void);
-extern "C" void SeasonScreen_FinishPictureBuild(void);
-extern "C" void SeasonScreen_HasSceneHelpMode(void);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonScreen_UpdateLeave(void);
 extern "C" void SeasonTeamHistoryMenu_GoBack(void *arg0);
 extern "C" void SeasonTeamHistoryMenu_RefreshAfterTeamChange(void *arg0);
 extern "C" void SeasonTeamHistoryMenu_UpdatePageSlide(u8 *self);
@@ -606,13 +574,6 @@ extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
-extern "C" void fn_1_34748(void);
-extern "C" void SeasonScreen_UpdateSceneAudio(void);
-extern "C" void SeasonScreen_GetSceneHelpMode(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_39E88[38] = {
     1703, 131, 133, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153,
     154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 538, 537, 132, 0, 0
@@ -661,15 +622,6 @@ extern "C" void SeasonTeamHistoryMenu_UpdatePageSlide(u8 *self) {
 #pragma opt_lifetimes reset
 #pragma cplusplus on
 extern "C" s32 Season_GetLastSeasonYear(void);
-extern "C" s32 TeamHistory_GetLossStreak(...);
-extern "C" s32 TeamHistory_GetWinStreak(...);
-extern "C" s32 TeamHistory_GetHomeRuns(...);
-extern "C" s32 TeamHistory_GetLosses(...);
-extern "C" s32 TeamHistory_GetWins(...);
-extern "C" s32 TeamHistory_GetWorldSeries(...);
-extern "C" s32 TeamHistory_GetPennants(...);
-extern "C" s32 TeamHistory_GetDivisionTitles(...);
-extern "C" s32 TeamHistory_GetWildCards(...);
 #pragma dont_inline on
 struct O56DB48 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 /* Shows the first page of historical totals for the selected club. */
@@ -697,13 +649,6 @@ void SeasonTeamHistoryMenu_FillHistorySummary(void * self_) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 TeamHistory_GetTotalWildCards(s32);
-extern "C" s32 TeamHistory_GetTotalDivisionTitles(s32);
-extern "C" s32 TeamHistory_GetTotalPennants(s32);
-extern "C" s32 TeamHistory_GetTotalWorldSeries(s32);
-extern "C" s32 TeamHistory_GetTotalWins(s32);
-extern "C" s32 TeamHistory_GetTotalLosses(s32);
-extern "C" s32 TeamHistory_GetWinRate(s32);
 extern s32 Season_GetLastSeasonYear(void);
 extern void NumberText_SetFloat(void *, s32, s32, s32);
 /* Shows the club's historical win rate and related totals. */
@@ -752,22 +697,13 @@ void SeasonTeamHistoryMenu_GoBack(void *arg0) {
 enum Digits_56D284 { NARROW_56D284 = 0, WIDE_56D284 = 10 };
 extern "C" {
 void *Screen_GetLayer(void *, s32);
-void *Window_New(void *);
 void Window_AddPanelByPair(void *, s32, s32 *, s32, s32);
 void Window_AddText(void *, s32, s32, s32, s32);
 void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
-void *CursorFrame_New(void *, s32);
-void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void NumberText_SetColor(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
-void *SeasonTeamPicker_New(void *, void *, s32);
 void TeamPicker_SetPos(void *, void *);
-void SeasonTeamPicker_AddAllTeams(void *);
-void SeasonTeamPicker_SetTeam(void *, s32);
 void *SeasonTeamWordmark_New(void *, s32, s32);
-void SeasonTeamWordmark_SetTeam(void *, s32, s32);
 }
 /* builds the page */
 extern "C" void SeasonTeamHistoryMenu_BuildHistoryViews(Screen_56D284 *self) {

@@ -4,6 +4,15 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/2d/quad.h"
+#include "engine/system/sound.h"
+#include "game/success/success_auto_boost.h"
+#include "game/success/success_mates.h"
+#include "game/success/success_model.h"
+#include "game/success/success_shop.h"
+#include "game/success/success_window.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/label_and_slides.h"
 
 /* a picture and the place where it is drawn */
 typedef struct PictureAt { u32 picture; f32 x; f32 y; } PictureAt;
@@ -11,14 +20,10 @@ typedef struct PictureAt { u32 picture; f32 x; f32 y; } PictureAt;
 typedef void (*MenuCallback)(void);
 
 #include "item_data.h"
-extern void SuccessMates_Add(s32, s32);
-extern void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void* gSuccessEquipMenu[];
 extern const u8 lbl_1_rodata_17F90[4][12];
-extern void SuccessItem_ShowIcon(void *, s32, s32, s32);
 extern u8 lbl_1_bss_BA58[];
 extern u8 lbl_1_bss_E854[4];
-extern s32 SuccessParam_AddVitality(void *, s32);
 extern void *SuccessEquipList_Open(void *, void *, s32, s32);
 extern void *SuccessEquipList_Get(void);
 extern void SuccessItem_RemoveBagPlace(void *, s32);
@@ -67,10 +72,8 @@ public:
 #pragma cplusplus reset
 extern s32 SuccessEquipList_ReadButtons(void *);
 extern void SuccessEquipList_UpdateDiscard(void *);
-extern void Sound_Post(s32);
 extern void SuccessEquipList_DrawSelected(void *);
 extern void SuccessEquipList_RefreshOthers(void);
-extern void *SuccessWindow_Create(void *);
 extern void SuccessEquipList_Init(void *);
 extern u8 Player_GetMainPosition(void *);
 extern MenuCallback lbl_1_data_50278[];
@@ -78,8 +81,6 @@ extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(void *, s32);
 
-extern void *Picture_AddEmpty(void *);
-extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
 extern s32 SuccessStage_Get(void);
 #pragma cplusplus on
 class L1EFCA8_Obj {
@@ -114,8 +115,6 @@ extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern s32 lbl_1_data_50174[];
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern s32 lbl_1_data_50190[];
-extern s32 Rand_Range(s32);
-extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 #pragma cplusplus on
 class Obj1EBD04 {
 public:
@@ -209,11 +208,6 @@ extern "C" void SuccessEquipMenu_ForgetChild(void *arg0, void *arg1);
 extern "C" void SuccessEquipMenu_Release(void);
 extern "C" void SuccessEquipMenu_Update(void *arg0);
 extern "C" void SuccessWindow_BlinkCursor(void);
-extern "C" void SuccessWindow_CreateCursor(void);
-extern "C" void SuccessWindow_DestroyCursor(void);
-extern "C" void SuccessWindow_SetState(void);
-extern "C" void SuccessWindow_StartSlide(void);
-extern "C" void SuccessWindow_UpdateSlides(void);
 extern "C" void fn_1_1EA234(void *arg0, void *arg1);
 
 #pragma cplusplus reset
@@ -270,7 +264,6 @@ extern "C" int Input_IsAcceptPressed(int);
 #pragma cplusplus on
 extern "C" s32 SuccessItem_Count(void *arg0, s32 id);
 extern u8 lbl_1_bss_E850[];
-extern "C" f32 SuccessParam_GetTopSpeed(void *, u8 *);
 
 #pragma cplusplus reset
 
@@ -366,15 +359,11 @@ extern int Input_IsLeftPressed(int);
 #pragma cplusplus reset
 
 extern s32 SuccessStatusPanel_Get();
-extern void SuccessWindow_DrawPictureList(void *, s32, s32, void *);
 
 #pragma cplusplus on
-extern "C" void SuccessMates_RollConditions(void);
 extern "C" void SuccessMate_SetCondition(void *arg0, u8 arg1);
 extern "C" void *ShortBag_Assign(void *arg0, void *arg1);
-extern "C" void ShortBag_Remove(void *arg0, void *arg1, u16 arg2);
 extern "C" void *ShortBag_Destroy(void *arg0, int arg1);
-extern "C" u16 ShortBag_PickRandom(void *arg0);
 extern "C" void *ShortBag_CreateCopy(void *arg0, void *arg1);
 extern "C" int ShortBag_IsEmpty(void *arg0);
 extern "C" void ShortBag_Add(void *arg0, void *arg1);
@@ -1299,7 +1288,6 @@ s32 SuccessItem_CountKind(void *arg0, s32 kind) {
 
 extern s32 SuccessItem_CountGear(void *, s32);
 extern const u8 lbl_1_rodata_17F90[4][12];
-extern s32 SuccessEndMenu_Get(void);
 extern s32 SuccessItem_CountKind(void *, s32);
 #pragma dont_inline on
 /* Counts how many of an item the player has, whatever its kind. */
@@ -1539,7 +1527,6 @@ extern "C" void *SuccessEquipMenu_Create(Obj1EA *obj, void *arg1) {
 }
 #pragma cplusplus reset
 
-extern void *SuccessWindow_Destroy(void*, int);
 /* Destroys the equipment screen. */
 void* SuccessEquipMenu_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -2654,8 +2641,6 @@ extern "C" void SuccessEquipList_BuildDiscardWindow(u8 *arg0);
 extern "C" void SuccessEquipList_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
 extern PictureAt lbl_1_data_502B0[8];
 extern PictureAt lbl_1_data_50310[8];
-extern "C" void SuccessWindow_SetupShade(void *, void *, s32, s32);
-extern "C" s32 Quad_Create(...);
 /* Builds the windows, icons and texts of the list of gear. */
 extern "C" void SuccessEquipList_Build(void *arg0) {
     class V {
@@ -2793,10 +2778,6 @@ extern "C" void SuccessEquipList_UpdateDiscard(void *p);
 extern void *SuccessEquipList_Open(void *, void *, s32, s32);
 extern void *SuccessEquipList_Get(void);
 extern void SuccessItem_RemoveBagPlace(void *, s32);
-
-#pragma cplusplus on
-extern "C" void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-#pragma cplusplus reset
 
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);

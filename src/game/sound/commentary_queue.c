@@ -1,6 +1,8 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/system/task.h"
+#include "game/sound/commentary_facts.h"
+#include "game/ui/points_screen.h"
 extern u8 fn_1_2B8E28(void);
 extern const f32 lbl_1_rodata_13290[];
 f32 CommentaryFacts_GetRightFieldMetres(void *a, int b);
@@ -35,9 +37,7 @@ extern u8 lbl_1_data_3D838[];
 extern u8 lbl_1_data_3D848[];
 extern u32 lbl_1_data_3D85C[];
 extern void Commentary_AddPlayerName(void *arg0, void *arg1);
-void *Commentary_PickPhraseOfList(void *arg0, void *arg1);
 void *Commentary_Say(void *arg0, void *arg1);
-extern s32 Commentary_GetPhraseOfList(void *arg0, u32 *arg1, s32 arg2);
 extern u8 *gAtBat;
 u16 Commentary_CountFreeEntries(void *arg0);
 void Commentary_QueuePhrase(void *arg0, s32 arg1);
@@ -52,8 +52,6 @@ extern void Commentary_QueueLine(void *, u32);
 void Commentary_QueuePhraseThenLifeVoice(void *arg0, s32 arg1, s32 arg2);
 void Commentary_QueuePhraseThenFullVoice(void *arg0, s32 arg1, s32 arg2);
 extern s32 Commentary_GetPlayerName(void *arg0, s32 arg1, s32 arg2);
-s32 Commentary_GetTeamNameA(u8 *arg0, s32 arg1);
-s32 Commentary_GetTeamNameB(u8 *arg0, s32 arg1);
 s32 Commentary_GetTeamName(void *arg0, s32 arg1, s32 arg2);
 
 extern s32 Engine_GetSound(void);
@@ -2490,7 +2488,6 @@ void Commentary_SayFielderEntering(void *arg0, void *arg1, u32 arg2) {
 }
 
 extern u8 lbl_1_data_3E060[];
-void *Commentary_PickPhraseOfList(void *arg0, void *arg1);
 void *Commentary_Say(void *arg0, void *arg1);
 void fn_1_1954C4();
 void *Commentary_SayFewFielderChanges(void *arg0) {
@@ -2673,7 +2670,6 @@ s32 Commentary_GetSavingPitcher(void) {
     }
     return ret;
 }
-extern int Rand_GetUpTo();
 extern int fn_1_1926D0();
 extern int fn_1_1954B0();
 extern int fn_1_195460();

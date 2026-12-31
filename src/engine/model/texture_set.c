@@ -1,6 +1,9 @@
 /* Functions from 0x80015DC8 to 0x8001775C, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/gfx/gfx.h"
+#include "engine/model/shadow.h"
+#include "engine/model/texture_source.h"
 
 typedef union Unk8001614CColor {
     u16 value;
@@ -21,7 +24,6 @@ void DCFlushRange(void *, u32);
 void *memset(void *, int, u32);
 void DeferredFree_Add(s32);
 void TexSet_InvalidateAll_80053918(s32, void *);
-s32 Gfx_GetTextures(s32);
 extern s32 gGraphics;
 
 typedef struct Unk80015FD4Desc {
@@ -680,10 +682,6 @@ extern "C" void TextureSet_AfterDraw(void *arg0) {
 
 
 extern void RefObject_Release(void);
-extern void fn_8000F570(void);
-extern void TextureSource_SetLinearFilter(void);
-extern void fn_8005F444(void);
-extern void fn_8005F454(void);
 void *lbl_801467D8[14] = {
     0, 0, (void *)RefObject_Release, (void *)TextureSet_QueryType, (void *)TextureSet_Destroy, (void *)TextureSet_Apply, (void *)TextureSet_AfterDraw,
     (void *)TextureSet_GetTextureCount, (void *)TextureSet_GetTexture, (void *)TextureSet_GetPalette, (void *)TextureSource_SetLinearFilter, (void *)fn_8005F444,

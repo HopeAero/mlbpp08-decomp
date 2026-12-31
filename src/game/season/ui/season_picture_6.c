@@ -5,6 +5,15 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/render_state.h"
+#include "game/edit/looks_editor.h"
+#include "game/league/league_flow.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/season/ui/dream_draft_window.h"
+#include "game/season/ui/season_picture.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
@@ -16,9 +25,6 @@ struct Obj5E850C {
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void fn_1_5ED0E4(s32);
-extern "C" void fn_1_5ED0E8(s32, s32);
-extern "C" s32 fn_1_5ED0EC(s32);
 struct Obj5ED3 {
     virtual void vf08(int);
     virtual void vf0C(int);
@@ -56,15 +62,11 @@ public:
 };
 typedef void (Obj5E6988::*Obj5E6988Fn)();
 #pragma cplusplus reset
-extern void *Picture_AddEmpty(void *);
-extern void *TimedValue_New(void);
-extern void *Node_AddChild(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void PictureHolder_Destroy();
-extern void PictureHolder_InitNull();
 
 #pragma dont_inline on
 
@@ -188,8 +190,6 @@ extern s32 lbl_1_data_152CD0[];
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void *SeasonPictureLights_New(void *);
-extern "C" void SeasonPictureLights_SetPlace(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -199,8 +199,6 @@ extern "C" void SeasonPictureLights_SetPlace(void *, s32);
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
 
-extern "C" void NodeHolder_InitNull();
-extern "C" void Memory_DestroyHolder();
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -213,10 +211,8 @@ extern "C" void Memory_DestroyHolder();
 #pragma ppc_iro_level reset
 
 #pragma cplusplus on
-extern "C" void *SeasonPictureLights_Destroy(u8 *arg0, s32 arg1);
 
 extern u32 lbl_1_data_1537D8[2];
-extern "C" void *RenderState_GetAdditive(void);
 extern "C" void Picture_SetRenderState(void *, void *);
 struct Obj5ECE70 {
     u8 pad0[0xDC];
@@ -279,11 +275,8 @@ extern "C" void SeasonPictureLights_Build(Obj5ECE70 *arg0) {
 
 extern "C" s32 lbl_1_data_1537E0[];
 extern "C" void *Picture_GetData(void *);
-extern "C" s32 SeasonLayout_MeasurePictureStripWidth(void *);
-extern "C" s32 SeasonLayout_MeasureFirstPictureHeight(void *);
 static inline f32 Scale5ECFE0(f32 v, f32 s) { return v * s; }
 #pragma fp_contract off
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

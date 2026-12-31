@@ -6,6 +6,17 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/league/league_flow.h"
+#include "game/life/life_player_box.h"
+#include "game/menu/keyboard.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/player_generator.h"
+#include "game/season/season_practice.h"
+#include "game/season/ui/season_practice_board.h"
+#include "game/season/ui/season_practice_fielder_page.h"
+#include "game/season/ui/season_practice_pitch_row.h"
+#include "game/season/ui/season_practice_player_card.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -39,11 +50,9 @@ public:
 #pragma cplusplus reset
 extern s32 Node_IsVisible();
 extern void PlayerPlateHolder_Init(void *, int);
-extern void PlayerPlateHolder_Destroy(void *, int);
 extern s32 SeasonPracticeEntry_IsGroupLeader(s32);
 extern void *PlayerPlate_New(void *, s32);
 extern void PlayerPlateHolder_Set(void *, void *);
-extern void *PlayerPlateHolder_Access(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void *Window_New(void *);
 extern void WindowHolder_Set(void *, void *);
@@ -51,23 +60,16 @@ extern void *WindowHolder_Access(void *);
 extern void Window_SetImmediateDraw(void *, s32);
 
 
-void *SeasonPracticePage_Create(void *);
 extern void WindowHolder_Init(void *, int);
 extern void *lbl_1_data_161920[];
 extern void __construct_array();
 
-extern void NumberTextHolder_InitNull();
 extern void NumberTextHolder_Destroy();
-extern void SeasonPracticeGradeHolder_InitNull();
-extern void SeasonPracticeGradeHolder_Destroy();
 extern void SeasonPracticePitchRowHolder_InitNull();
 extern void *SeasonPracticePitchRowHolder_Destroy(void *, int);
-extern void SeasonPracticeArrowHolder_InitNull();
-extern void SeasonPracticeArrowHolder_Destroy();
 #pragma dont_inline on
 extern void Pane_Draw(void);
 extern void Pane_Update(void);
-extern void Screen_AttachNodeAt(void);
 extern void Pane_UpdateMatrix(void);
 
 void *SeasonPracticePitcherPage_Create(void *arg0) {
@@ -90,15 +92,12 @@ extern "C" VObjB *SeasonPracticeArrowHolder_Access(void *);
 extern void *SeasonPracticePitchRowHolder_Access(void *);
 extern void SeasonPracticePitchRow_HideArrow(void *);
 void SeasonPracticePitchRowHolder_Init(int *, int);
-extern s32 SeasonPracticePage_Destroy(s32, int);
 extern void __destroy_arr(void *, void *, s32, s32);
 void SeasonPracticePitchRowHolder_InitNull(int *arg0) {
     SeasonPracticePitchRowHolder_Init(arg0, 0);
 }
 
 extern void WindowHolder_Destroy(void *, s32);
-extern void SeasonPracticeArrowHolder_Destroy(void);
-extern void SeasonPracticeGradeHolder_Destroy(void);
 extern void NumberTextHolder_Destroy(void);
 #pragma dont_inline on
 void *SeasonPracticePitcherPage_Destroy(void *arg0, int arg1) {
@@ -144,9 +143,6 @@ static s32 handPlace6B5B60 = 0x400EC1F4;
 static s32 rolePlace6B5B60 = 0x400EC1F0;
 extern void *NumberTextHolder_Access(void *);
 extern void *SeasonPracticeGradeHolder_Access(void *);
-extern void *GradeIcon_CreateIn(void *);
-extern void *SeasonPracticeArrow_New(void *);
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberTextHolder_Set(void *, void *);
 extern void SeasonPracticeGradeHolder_Set(void *, void *);
 extern void SeasonPracticeArrowHolder_Set(void *, void *);
@@ -154,10 +150,7 @@ extern void Window_AddText(void *, s32, s32, s32, s32);
 extern void Window_AddPictureArray(void *, s32, s32 *, s32, s32, s32);
 extern void Window_AddPicture(void *, s32, s32, s32, s32);
 extern void Window_FlushBatch();
-extern s32 fn_1_605760(void);
 extern void NumberText_SetAlign(void *, s32);
-extern void NumberText_SetSpacing(void *, s32);
-extern void SeasonPracticePage_Build(void *);
 void SeasonPracticePitcherPage_BuildPlate(u8 *arg0);
 #pragma cplusplus on
 class V6B5724 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -217,9 +210,7 @@ void SeasonPracticePitcherPage_BuildPlate(u8 *arg0) {
     Window_SetImmediateDraw(WindowHolder_Access(arg0 + 0xE0), 0);
 }
 
-extern void SeasonPracticePitchRow_GetFirstPlace(void *);
 extern void SeasonPracticePitchRow_GetSpacing(void *);
-extern void *SeasonPracticePitchRow_New(void *);
 #pragma cplusplus on
 extern "C" void SeasonPracticePitchRowHolder_Set(VObjDel44E4D4 **, VObjDel44E4D4 *);
 #pragma opt_lifetimes off
@@ -314,16 +305,13 @@ extern "C" void SeasonPracticePitcherPage_ShowPitches(void *arg0, void *arg1, s3
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
 
-extern "C" int fn_1_605788(void);
 extern "C" int Player_GetPitchSpeed(void *);
 extern "C" int Player_GetStamina(void *);
 extern "C" int Player_GetControl(void *);
-extern "C" int Pitch_ClampSpeedKmh(int);
 extern "C" int Pitch_KmhToMph(int);
 extern "C" void *NumberTextHolder_Access(void *);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void *SeasonPracticeGradeHolder_Access(void *);
-extern "C" void GradeIcon_ShowPlayerValue(void *, void *, s32);
 extern "C" void SeasonPracticePitcherPage_ShowPlayer(u8 *arg0, void *arg1) {
     u8 v;
     SeasonPracticePitcherPage_ShowPlayerInfo(arg0, arg1);

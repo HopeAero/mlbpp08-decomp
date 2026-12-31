@@ -11,6 +11,18 @@
 #include "engine/2d/pane.h"
 #include "game/match/hud/pitching_practice_panel.h"
 #include "game/match/match_load.h"
+#include "engine/2d/picture_anim.h"
+#include "engine/2d/quad.h"
+#include "game/menu/control_menu.h"
+#include "game/menu/controller_notice.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_pack.h"
+#include "game/season/ui/travel_map.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/controller_prompt.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -59,7 +71,6 @@ public:
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
-extern "C" void MenuScreen_Init(void *);
 #pragma cplusplus reset
 void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
@@ -72,8 +83,6 @@ public:
     virtual ~Del28276C();
 };
 #pragma cplusplus reset
-extern s32 CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
-extern void MenuScreen_Build(void *);
 extern void fn_1_16070(void *, int);
 extern void fn_1_CC7C8(void *, int);
 extern void *fn_1_CC724(void *);
@@ -81,7 +90,6 @@ extern void ControlMenu_BuildPanels(void *);
 extern void ControlMenu_UpdateConnected(void *, int);
 extern void ControlMenu_ShowOptions(void *, int);
 extern s32 SuccessMatch_GetOccasion(void);
-extern void *Scene_GetManager(void);
 extern u8 *gGameState;
 extern s32 Engine_GetPad(void);
 #pragma cplusplus on
@@ -109,11 +117,8 @@ struct VDelObj {
 struct VObj2809DC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 #pragma cplusplus reset
 extern void *Engine_GetSound(void);
-extern void fn_1_E4D1C(void *);
 extern void Fade_CoverWith(s32, s32, s32, s32);
-extern void MenuScreen_Destroy(void *, int);
 
-extern void MenuScreen_Create(void *);
 
 typedef struct Unk28FA58Elem {
     u8 unk0;
@@ -133,7 +138,6 @@ typedef struct Unk28FA58 {
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
-int Match_IsLeagueMode(void);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
@@ -281,7 +285,6 @@ extern "C" void *Engine_GetSound(void);
 
 #pragma opt_unroll_loops off
 
-s32 Match_IsSuccessMode(void);
 
 #pragma dont_inline on
 
@@ -299,12 +302,9 @@ extern s32 SuccessMatch_IsSpecialKind(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void Scene_SetFiles(void *, void *, s32);
 
 void Screen_UpdateLeave(void);
 
-extern s32 SlideGroup_IsOver(void *);
-extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 
 #pragma cplusplus on
 
@@ -313,11 +313,9 @@ extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 #pragma cplusplus on
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void *Engine_GetRootNode(void);
 extern "C" void Quad_SetRect(void *, void *);
 extern "C" void Quad_SetCornerColor(void *, s32, void *);
-extern "C" void *ControllerPrompt_New(void *);
 extern "C" s32 Input_GetControllerType(s32);
 extern "C" void ControllerPrompt_Show(void *, s32, s32, s32, s32);
 extern "C" void Input_SetControllerType(s32, s32);
@@ -398,7 +396,6 @@ static inline void Fn2AD32CSet(f32 *d, f32 x, f32 y, f32 z, f32 w) {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-extern void MenuScreen_Init(void *);
 extern void SlideGroup_Create(void *);
 
 #pragma use_lmw_stmw on
@@ -418,10 +415,6 @@ static inline Del28276C **cell2B00(s32 screen, s32 rowOff, s32 columnOff) {
 #pragma cplusplus reset
 
 extern void SlideGroup_ShowAll(void *);
-extern void SlideGroup_Reset(void *);
-extern void SlideGroup_AddFullScreen(void *, void *);
-extern void *ControlMenu_Create(void *, s32);
-extern s32 fn_80020318(void *);
 
 /* Opens the screen to choose and set up the controllers. */
 void *ControlMenu_Open(void *arg0) {
@@ -441,9 +434,6 @@ extern void *lbl_1_data_6F628[];
 #pragma dont_inline off
 #pragma cplusplus on
 extern "C" {
-extern s32 Match_IsSuccessMode(void);
-extern s32 Match_IsHomeRunMode(void);
-extern s32 Match_IsExhibitionMode(void);
 extern u32 fn_1_79B98(s32);
 extern s32 Input_GetControllerType(s32);
 extern void Input_SetControllerType(s32, s32);
@@ -451,10 +441,6 @@ extern void Fade_SetFrames(s32);
 extern void Fade_StartTo(f32);
 extern void Fade_StartUncover(void);
 extern void SlideGroup_Create(void *);
-extern void SlideGroup_Destroy(void *, int);
-extern void MenuScreen_Destroy(void *, int);
-extern void *Quad_Create(void *);
-extern void *Quad_Destroy(void *, int);
 extern u8 lbl_1_bss_E7B0[];
 extern u8 *gHomeRunMode;
 extern u8 *gGameState;
@@ -649,9 +635,7 @@ extern "C" void *ControlMenu_Create(void *arg0, s32 arg1) {
 #pragma opt_propagation off
 /* Removes the screen of the controllers. */
 extern "C" void *ControlMenu_Destroy(void *arg0, s32 arg1) {
-    extern void SlideGroup_Destroy(void *, int);
     extern void __destroy_arr(void *, void *, s32, s32);
-    extern void *Quad_Destroy(void *, int);
     u8 *self = (u8 *)arg0;
     u8 *row;
     Del28276C *none1;
@@ -754,7 +738,6 @@ extern "C" void ControlMenu_Build(VObj2A50DC *arg0) {
 extern "C" {
 extern void Screen_Update(void *);
 extern void SlideGroup_Update(void *);
-extern s32 SlideGroup_IsOver(void *);
 extern s32 Input_IsMinusPressed(s32);
 extern unsigned int Node_IsVisible(void *);
 extern s32 Input_IsUpPressed(s32);
@@ -763,11 +746,6 @@ extern s32 PadManager_IsMotorEnabled(s32);
 extern void ControlMenu_HidePanels(u8 *);
 extern void ControlMenu_ResetSlide(char *, s32);
 extern void ControlMenu_StartSlide(char *, s32, VDelObj *, s32);
-extern void ControlPanel_SelectNextOption(u8 *);
-extern void ControlPanel_SelectPrevOption(u8 *);
-extern s32 ControlPanel_ResetOption(u8 *);
-extern void fn_1_2B485C(u8 *);
-extern void *ControlPanel_GetOption(void *);
 extern void ControlMenu_SaveOptions(void *);
 extern void ControlMenu_TestRumble(void *, f32, f32, s32, s32);
 extern unsigned int fn_1_2B1E64(char *);
@@ -1187,13 +1165,11 @@ void fn_1_2B22D0(void) {
 #pragma cplusplus on
 extern "C" {
 extern void *ControllerNotice_New(void *, s32, s32, s32, s32, s32);
-extern void *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetKind(void *, s32);
 extern void *Engine_GetRootNode(void);
 extern void Quad_SetRect(void *, void *);
 extern void Quad_SetCornerColor(void *, s32, void *);
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
-extern void *ControllerPrompt_New(void *);
 }
 #pragma push
 #pragma dont_inline off
@@ -1317,9 +1293,6 @@ extern "C" void ControlMenu_BuildPanels(void *arg0) {
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void ControlPanel_ShowLayout(u8 *, s32);
-extern "C" void fn_1_2B457C(void *, s32);
-extern "C" void ControlPanel_ShowRumble(u8 *, s32);
 /* Shows on the panels the options a side has chosen. */
 extern "C" void ControlMenu_ShowOptions(void *self, int side) {
     struct S2B2A70 {
@@ -1543,8 +1516,6 @@ void ControlMenu_UpdateConnected(void * self_, int idx_) {
 }
 #pragma use_lmw_stmw reset
 
-extern "C" void *ControllerNotice_Create(void *, s32, s32, s32, s32, s32);
-extern "C" void ControllerNotice_Build(void *);
 /* Darkens the panel of a controller, or not. */
 extern "C" void ControllerNotice_SetDisabled(void *arg0) {
     ((VObj2809DC *)((u8 *)arg0 + 0x1140))->vf10();
@@ -1568,29 +1539,12 @@ extern "C" void *ControllerNotice_New(void *arg0, s32 arg1, s32 arg2, s32 arg3, 
 #pragma cplusplus reset
 #pragma opt_common_subs off
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
@@ -1604,11 +1558,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 RumbleOrder s_rumbleOrder = { 0, (void *)&lbl_1_bss_EB08 };
 void *lbl_1_data_6F628[56] = {
     0, 0, (void *)ControlMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

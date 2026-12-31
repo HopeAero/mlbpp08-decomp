@@ -2,6 +2,10 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
+#include "engine/file/file_data.h"
+#include "engine/model/model_node.h"
+#include "engine/model/shadow.h"
+#include "game/model/piece_textures.h"
 
 typedef struct Obj16693C {
     u8 pad0[0x2f0];
@@ -9,13 +13,9 @@ typedef struct Obj16693C {
     f32 v300[4];
 } Obj16693C;
 
-extern void Shadow_SetGroundHeight(void *, f32);
-extern void Shadow_Init(void *);
 extern void Node3D_SetLocalMatrix(void *, int);
 extern void Node3D_SetChanged(void *, int);
 extern void ModelNode_Init(void *);
-extern void *FileData_LoadPalette(s32, u32);
-extern void TextureSwap_SetPalettes(void *, s32, s32);
 #pragma cplusplus on
 struct VObj16683C {
     virtual void vf08();
@@ -53,9 +53,6 @@ extern "C" VObj16683C *RenderState_Create(void);
 extern "C" void RenderState_SetLighting(void *, int);
 extern "C" void RenderState_SetCulling(void *, int);
 extern "C" void ModelNode_SetShaderMode(void *, int);
-extern "C" void *FileData_LoadModel(s32, s32);
-extern "C" void Shadow_SetProjected(void *, s32);
-extern "C" void Shadow_SetFlatten(void *, s32);
 extern "C" const f32 lbl_1_rodata_12E18[];
 #pragma cplusplus reset
 
@@ -207,7 +204,6 @@ void MenuBall_Rotate(Obj16693C *arg0) {
 #pragma dont_inline reset
 
 extern void Shadow_Destroy(void *, int);
-extern void ModelNode_Destroy(void *, int);
 /* Destroys the ball of the menus and its shadow. */
 void *MenuBall_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -288,8 +284,6 @@ static inline void setCatcherGear(u8 *p, s32 value) {
     }
 }
 
-extern void *FileData_LoadModel(s32, s32);
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
@@ -298,10 +292,6 @@ extern void *FileData_LoadModel(s32, s32);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" void *FileData_LoadModel(s32, s32);
-#pragma cplusplus reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -341,7 +331,6 @@ void BatModel_SetType();
 #pragma dont_inline reset
 
 extern u32 lbl_1_data_267F8[14];
-extern void *FileData_LoadTexture(s32, u32);
 extern void AdditiveShader_SetTexture(void *, void *);
 extern void AdditiveShader_SetPalette(void *, void *);
 void BatModel_SetType(arg0, arg1)
@@ -412,7 +401,6 @@ public:
 #pragma dont_inline on
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 

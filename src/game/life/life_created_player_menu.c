@@ -9,6 +9,26 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_career.h"
+#include "game/life/life_created_player_menu.h"
+#include "game/life/life_menu.h"
+#include "game/life/life_pitching_stats_menu.h"
+#include "game/life/life_place_picture.h"
+#include "game/life/life_talk_match.h"
+#include "game/menu/keyboard.h"
+#include "game/menu/name_keyboard.h"
+#include "game/menu/team_picker.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_pack.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
+#include "game/ui/team_logo.h"
 void *Life_GetPlayerRecord(void);
 typedef struct Grid43BEB0 {
     u8 pad0[0x2BA4];
@@ -18,8 +38,6 @@ typedef struct Grid43BEB0 {
     void *items[50];
 } Grid43BEB0;
 extern void *lbl_1_data_136B78[];
-void SeasonScreen_Create(void *);
-void Player_Create(void *);
 s32 Roster_GetPlayerIdAt(s32, s32, s32);
 s32 PlayerTable_GetById(s32);
 s32 Roster_GetSlot(s32, s32);
@@ -32,13 +50,11 @@ s32 Input_IsTeamRightPressed(s32);
 s32 Input_IsTeamLeftPressed(s32);
 void TeamPicker_StartForward(void *);
 void TeamPicker_StartBack(void *);
-s32 TeamPicker_GetNextTeam(void *);
 s32 TeamPicker_GetPreviousTeam(void *);
 s32 fn_1_DA32C(void *);
 void Scene_ShowBackground(void *);
 void LifeCreatedPlayerMenu_BuildParts(void *);
 void LifeCreatedPlayerMenu_ShowTeam(void *);
-void *LifeCreatedPlayerMenu_Create(void *);
 #pragma cplusplus on
 class PlayerCell43C0C0 {
 public:
@@ -92,7 +108,6 @@ const s8 lbl_1_rodata_2A9D0[10][5] = {
     {35, 36, 37, 38, 39}
 };
 
-
 void* Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 void Screen_SetState(void *, s32);
@@ -117,7 +132,6 @@ typedef struct { s32 w[3]; } Unk435214;
 typedef struct { Unk435214 e[2]; } Unk435214Tbl;
 extern void *lbl_1_rodata_2AA70[];
 void LifePasswordMenu_SetHandler(void *arg0, Unk435214 arg1);
-void Player_Pack(void *, void *);
 void fn_1_10C98(void *, s32);
 #pragma cplusplus on
 class Obj43B55C {
@@ -147,7 +161,6 @@ struct D6A40_Del { virtual ~D6A40_Del(); };
 struct D890C_Holder { D6A40_Del *object; };
 #pragma cplusplus reset
 
-extern void SeasonScreen_Destroy(void*, int);
 extern void Math_ClearVec4(void *);
 extern void *Screen_GetLayer(void *, s32);
 extern void *TeamPicker_CreateIn(void *, void *, int);
@@ -159,8 +172,6 @@ extern void *lbl_1_data_136C78[];
 /* The two layout files of the screen at 0x438748, the files it loads, and the ids of its items in them. */
 extern void *lbl_1_data_136300[1] ;
 extern u8 *gMatch;
-extern void *Life_GetNewPlayer(void);
-u8 Player_GetRecordTeam(void *);
 #pragma cplusplus on
 #ifndef VOBJ445428_DEFINED
 #define VOBJ445428_DEFINED
@@ -181,13 +192,6 @@ public:
     virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
     virtual void vC0(s32, s32);
 };
-class V43A200 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(s32); virtual void v30(s32); virtual void v34();
-    virtual void v38(); virtual void v3C(f32, f32);
-};
 #pragma cplusplus reset
 void Screen_Update(void *);
 s32 Input_IsUpPressed(s32);
@@ -201,11 +205,6 @@ s32 Input_IsCancelPressed(s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
-
 #pragma cplusplus reset
 
 void SeasonScreen_Build(void *);
@@ -300,21 +299,15 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" V43A200 *Screen_CreatePanel(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus off
-
-extern void SeasonScreen_Destroy(void*, int);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void fn_1_E4D1C(void *);
-
 extern void Screen_Update(void *);
-extern void *LifeSceneQueue_Get(void);
 #pragma cplusplus on
 #pragma cplusplus reset
 
@@ -388,7 +381,6 @@ void *LifeCreatedPlayerMenu_Create(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-extern "C" void *Player_Destroy(void *, int);
 /* Deletes the screen where a created player is chosen to start MLB Life with him. */
 extern "C" void *LifeCreatedPlayerMenu_Destroy(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
@@ -449,12 +441,7 @@ extern s32 Match_GetLoadedPlayer(s32);
 extern s32 Match_IsLoadedPlayerUsed(s32);
 extern s32 Input_IsFinishPressed(s32);
 extern s32 Input_IsDataPressed(s32);
-extern void PlayerCard_SetVisible(void *, s32);
 s32 LifeCreatedPlayerMenu_ReadTeamButtons(u8 *);
-#pragma cplusplus on
-extern "C" void Memory_Clear(void *, u32);
-extern "C" u8 Player_GetOrigin(void *);
-#pragma cplusplus reset
 /* Builds the screen where a created player is chosen to start MLB Life with him when its files are in. */
 void LifeCreatedPlayerMenu_BuildStep(u8 *arg0) {
     typedef struct { u8 pad0[0x2BA0]; s32 cell; s32 column; s32 row; } Grid;
@@ -541,7 +528,6 @@ extern "C" void LifeCreatedPlayerMenu_Update(u8 *arg0) {
 #pragma cplusplus reset
 
 /* The screen, its width in pixels, and moving an item sideways by an amount. */
-extern s32 Screen_GetPixelWidth(void *);
 #pragma cplusplus on
 #pragma optimization_level 3
 /* Takes the chosen created player for MLB Life. */
@@ -627,7 +613,6 @@ extern "C" void LifeCreatedPlayerMenu_UpdateTeamSlide(u8 *arg0) {
 #pragma cplusplus reset
 extern void *memset(void *, int, unsigned long);
 extern void PlayerCard_SetPlayer(void *, void *);
-extern void *fn_1_E4E08(void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
 extern s32 Player_IsUsed(void *);
 extern void PlayerCard_SetSideByPosition(void *);
@@ -741,7 +726,6 @@ s32 LifeCreatedPlayerMenu_ReadTeamButtons(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void PlayerPlate_SetMarkVisible(void *, s32);
-extern "C" void TeamLogo_SetTeam(void *, s32);
 /* Fills the plates with the created players of the page and marks those that cannot be used. */
 extern "C" void LifeCreatedPlayerMenu_ShowTeam(void *self) {
     u8 player[0xE4];
@@ -802,18 +786,14 @@ void LifeCreatedPlayerMenu_OnLeave(u8 *arg0) {
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma opt_common_subs off
-extern "C" void Screen_AddTitle(void *, s32, s32);
 extern "C" void TeamPicker_SetTeam(void *, s32);
 extern "C" void TeamPicker_SetPos(void *, void *);
 extern "C" void Match_LoadClubPlayers(s32, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *StretchFrame_New(void *, s32);
-extern "C" void StretchFrame_SetInnerSize(void *, f32, f32);
-extern "C" void StretchFrame_SetPos(void *, f32, f32);
 extern "C" void *PlayerCard_CreateIn(void *, void *, s32, s32, s32);
 extern "C" void *PlayerCard_GetNode(void *);
 extern "C" void PlayerCard_SetPos(void *, f32, f32);
-extern "C" void *fn_1_E4E08(void *);
 extern "C" void PlayerSheet_ShowPlayer(void *, void *);
 #pragma cplusplus on
 #pragma ppc_iro_level 1
@@ -929,7 +909,6 @@ void *LifePasswordMenu_Create(u8 *arg0) {
 }
 #pragma dont_inline reset
 
-extern void YesNoWindowHolder_Destroy(void *, int);
 extern void *PasswordGridHolder_Destroy(void *, int);
 /* Deletes the screen that shows the password of the MLB Life player. */
 void *LifePasswordMenu_Destroy(u8 *arg0, int arg1) {
@@ -973,17 +952,12 @@ void LifePasswordMenu_BuildStep(void *arg0) {
     extern void *Life_GetPlayerSlot(void);
     extern void Player_UnpackWithRosterEntry(void *, void *, void *);
     extern void fn_1_779E0(void *, u32);
-    extern void fn_1_773C(void *, s32);
-    extern void Player_SetOrigin(void *, s32);
     extern void PasswordGrid_ShowPlayer(void *, void *);
     extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-    extern void YesNoWindowHolder_Set(void *, void *);
-    extern void *YesNoWindowHolder_Get(void *);
     extern void fn_1_4C488(void *, s32);
     extern void *LifeText_Get(s32, s32);
     extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
     extern void LifePasswordMenu_SetState(void *, s32);
-    extern void *Player_Destroy(void *, int);
     u8 *p = (u8 *)arg0;
     u8 buf[0xE4];
     void *a;
@@ -1018,7 +992,6 @@ extern "C" void LifePasswordMenu_Update(Ptmf444AF4 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void fn_1_E4D1C(void *);
 /* Frees everything the screen that shows the password of the MLB Life player built. */
 void LifePasswordMenu_Release(void *arg0) {
     fn_1_E4D1C(arg0);
@@ -1044,11 +1017,8 @@ void LifePasswordMenu_SetHandler(void *__restrict arg0, Unk435214 arg1) {
 
 #pragma dont_inline reset
 
-extern void *YesNoWindowHolder_Get(void *);
 extern void YesNoWindow_Open(void *, s32, s32);
 extern void LifePasswordMenu_SetState(void *, s32);
-extern void fn_1_46A42C(void);
-void *LifeSceneQueue_Get(void);
 extern void LifeSceneQueue_Add(void *, s32);
 /* Waits for the accept button and warns that he cannot come back to the password. */
 void LifePasswordMenu_WaitAccept(u8 *arg0) {
@@ -1063,8 +1033,6 @@ void LifePasswordMenu_WaitAccept(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 YesNoWindow_IsWaiting(void *);
-extern "C" s32 YesNoWindow_ReadAnswer(void *);
 struct Obj43CDA4 : Obj444B30 {
     u8 pad4[0x2BA8];
     u8 m2BAC[4];
@@ -1121,7 +1089,6 @@ extern "C" void PasswordGridHolder_Set(void *a0, void *a1) {
 }
 #pragma cplusplus reset
 
-void *LifePitcherStatsMenu_Create(void *arg0);
 /* Creates the second page of a pitcher's statistics. */
 void *LifePitcherStatsMenu_New(void *arg0) {
     void *p = Memory_New(0x3120);
@@ -1132,36 +1099,16 @@ void *LifePitcherStatsMenu_New(void *arg0) {
     return p;
 }
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -1172,14 +1119,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_2AA58[6] = { 31, 1607, 1550, 3994, 0, 0 };
 void *lbl_1_data_136B78[64] = {
     0, 0, (void *)LifeCreatedPlayerMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,

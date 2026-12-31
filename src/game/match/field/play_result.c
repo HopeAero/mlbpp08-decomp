@@ -10,6 +10,10 @@
 #include "game/match/field/play_scene.h"
 #include "game/match/match_heroes_and_sides.h"
 #include "game/match/match_setup.h"
+#include "game/league/league_info_menus.h"
+#include "game/league/league_options_menu.h"
+#include "game/model/model.h"
+#include "game/season/ui/injury_report_list.h"
 /* Speed grade (0-15) of a man to one of the five classes used below. */
 /* Factor of the seconds a fielder needs, by speed grade. */
 /* Factor by difficulty; 4 = played by hand. */
@@ -506,7 +510,6 @@ public:
 
 #pragma dont_inline reset
 
-void* League_GetSaveData(void);
 
 #pragma cplusplus on
 #define DEL3957E8(p) if (p) { delete p; p = 0; }
@@ -632,7 +635,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma peephole reset
 
-extern s32 LeaguePlayoff_HasMatch(s32, s32, s32);
 static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
     s32 j;
     for (j = 0; j < 2; j++) {
@@ -1145,7 +1147,6 @@ static inline void fn_1_3D248C_Add2(float add) {
 
 #pragma dont_inline reset
 
-extern u32 FieldModel_GetMotion(void *, s32, s32);
 
 #pragma opt_optimizecontrolflow off
 static inline u32 Id3D567C(u32 i) {
@@ -2613,8 +2614,6 @@ s32 Traits_GetInjury(void *);
 s32 Match_IsSeasonMode(void);
 s32 Match_IsLeagueMode(void);
 s32 Match_IsLifeMode(void);
-void MatchInjury_AddPartChance(void *, u16 *);
-void MatchInjury_RollAndApply(void *);
 /* Decides by chance whether a fielder is hurt in a dive, a crash or a hit by the ball. */
 void Fielder_RollInjury(s32 idx, s32 a1)
 {

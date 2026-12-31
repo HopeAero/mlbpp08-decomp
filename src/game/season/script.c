@@ -4,6 +4,20 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/league/league_flow.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_card.h"
+#include "game/season/all_star.h"
+#include "game/season/decline.h"
+#include "game/season/draft_prospects.h"
+#include "game/season/menu/season_team_picker.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/team_player_info_list.h"
+#include "game/season/ui/unsigned_players_panel.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 struct SeasonDayTask {
@@ -37,27 +51,17 @@ s32 Season_IsStartOfMonth(void *, s32, void *);
 s32 Season_IsPeriodEnd(void *, s32, void *);
 s32 Season_IsOffsetDay(void *, s32, void *);
 s32 Season_GetYearIndex(void);
-void *Season_CreateLevelTask(void *);
 void LevelTask_Start(void *);
 void *Contract_CreateRenewalTask(void *);
 void ContractRenewalTask_Start(void *);
 void Leaders_GiveTitles(void *, s32);
 void Decline_RunYear(void *);
-void *Retirement_CreateTask(void *);
 void AllStar_CountVotes(void *, s32);
-void *Leaders_NewRanker(void);
-void *Leaders_GetRanker(void);
-void Leaders_FreeRanker(void);
-void *Decline_Open(void);
-void *Decline_Get(void);
-void Decline_Close(void);
 void *AllStarPicker_Create(void *);
 s32 AllStarPicker_Destroy(void *, s32);
 void AllStar_CountFinalVotes(void *, s32);
 void *AllStarPicker_Init(void *);
 void AllStar_PickTeams(void *);
-void *AllStarPicker_Release(void *, s32);
-void Roster_UndoSeptember(void);
 #pragma cplusplus on
 struct VObjDel5EBDCC { virtual ~VObjDel5EBDCC(); };
 class Ptr5EBDCC {
@@ -144,7 +148,6 @@ public:
 extern "C" void TextWindow_SetSkipAllowed(int, int);
 #pragma cplusplus reset
 extern void Window_AddText(void *, u32, u32, s32, s32);
-extern void *Window_New(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 
@@ -153,10 +156,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 extern void EventPanel_Create();
 extern void EventPanel_Destroy(void *, int);
 extern void WindowHolder_Destroy();
-extern void WindowHolder_InitNull();
-extern void PlayerRowHolder_Destroy();
-extern void PlayerRowHolder_InitNull();
-extern void EventPanel_LoadFiles();
 
 #pragma dont_inline on
 
@@ -175,11 +174,8 @@ struct Unk5E61F4 {
     u32 a[15];
 };
 #pragma cplusplus reset
-extern void SeasonMessage_GetQueue(void);
 extern void *MessageQueue_GetDetails();
-extern int TalkPanel_GetPage(void *);
 extern void *WindowHolder_Access(void *);
-extern void *SeasonMessageExtraList_GetAt(void *, int);
 extern void *PlayerRowHolder_Get(void *);
 extern void PlayerNameCard_ShowPlayer(void *, int);
 #pragma cplusplus on
@@ -229,7 +225,6 @@ struct Scenes5E64FC { s32 a, b; };
 __declspec(section ".rodata") static struct Scenes5E64FC scenes_5E64FC = { 0xD7B, 0 };
 void FilledRosterPanel_RequestFiles(void *arg0) {
     struct Unk8 { s32 a; s32 b; };
-    void EventPanel_LoadFiles();
     struct Scenes5E64FC s = scenes_5E64FC;
     EventPanel_LoadFiles(arg0, &s);
 }
@@ -246,17 +241,12 @@ __declspec(section ".rodata") static P5E6534 k8 = { 0x40000040, 0x40000044 };
 __declspec(section ".rodata") static T5E6534 k10 = { { 0x40000048, 0x4000004C, 0x40000050 } };
 __declspec(section ".rodata") static C5E6534 kc = { { 1, 0, 1 } };
 extern "C" int SeasonMessageExtraList_GetCount(int *arg0);
-extern "C" void EventPanel_Build(void *);
-extern "C" void *TalkPanel_GetContent(void *);
-extern "C" void TalkPanel_SetPageCount(void *, s32);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void SeasonLayout_GetGridCellPosition(void *, s32, void *, s32, s32);
-extern "C" void *Window_New(void *);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *WindowHolder_Get(void *);
-extern "C" void *PlayerNameCard_New(void *);
 extern "C" void PlayerRowHolder_Set(void *, void *);
 extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 extern "C" void Pane_SetPos(void *, void *);
@@ -562,10 +552,8 @@ void fn_1_5E6E14(void) {
 }
 
 extern u8 *Season_GetToday(void);
-extern void *Season_GetCalendar(void);
 extern void *Season_GetTomorrow(void);
 extern s32 Season_IsEventDay(void *, s32, void *);
-extern void Roster_MarkBeforeSeptember(void);
 #pragma cplusplus on
 struct V5E6E18 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -654,22 +642,8 @@ void *Season_GetTomorrow(void) {
     return Season_GetNextDay(Season_GetCalendar(), Season_GetToday());
 }
 
-extern void fn_1_457928(void);
-extern void fn_1_458588(void);
-extern void UpdateTask_End_4B1C(void);
-extern void InsertPanel_Update(void);
-extern void InsertPanel_StepNone(void);
-extern void InsertPanel_StepDone(void);
-extern void InsertPanel_FreeFiles(void);
-extern void InsertPanel_IsStepDone(void);
 extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_UpdateOpen(void);
-extern void TalkPanel_StepLeave(void);
-extern void TalkPanel_StartEnter(void);
-extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
-extern void TalkPanel_HasMorePages(void);
-extern void TalkPanel_NeedsAccept(void);
 const s32 lbl_1_rodata_3D910[2] = { 0, 0 };
 const s32 lbl_1_rodata_3D918[11] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12 };
 const s32 lbl_1_rodata_3D944[5] = { 13, 14, 15, 16, 17 };

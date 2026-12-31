@@ -6,11 +6,12 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
 
 extern void Math_ClearVec4(void *);
 
 extern void *lbl_1_data_65398[18];
-extern s32 Font_GetLetterWidth();
 #pragma cplusplus on
 struct Obj25E1B4 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -223,7 +224,6 @@ s32 lbl_1_data_65370[10] = {
 };
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_Update(void);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_UpdateMatrix(void);
 void *lbl_1_data_65398[18] = {
     0, 0, (void *)BatterStatsPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,

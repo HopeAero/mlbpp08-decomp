@@ -7,6 +7,15 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/file_loader.h"
+#include "engine/system/sound.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/success/success.h"
+#include "game/success/success_model.h"
+#include "game/success/success_settings.h"
+#include "game/success/training_cards.h"
+#include "game/ui/label_and_slides.h"
 void *SuccessTalk_Get(void);
 extern void SuccessFaces_Show(void *, s32, s32, s32, s32, s32);
 extern u8 lbl_1_bss_BA58[];
@@ -39,8 +48,6 @@ extern u8 lbl_1_bss_BA58[];
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
 typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA64;
 
-
-
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -60,7 +67,6 @@ typedef struct { f32 one; f64 fadeOut; f32 zero; f32 speed; f64 fadeIn; } K1BBA6
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -227,7 +233,6 @@ extern "C" void fn_1_1B812C(fn_1_1B8064_pmf *out, fn_1_1B8064_entry *entry, u16 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-u16 Label_GetWidth(void *arg0);
 #pragma cplusplus on
 struct fn_1_1B8454_font {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -235,7 +240,6 @@ struct fn_1_1B8454_font {
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(); virtual void vf40(u16 *text);
 };
-extern "C" s32 Text_GetLetterSpacing(void *arg0);
 static inline s32 fn_1_1B8454_width(void *text) {
     return ((s32 (*)(void *))Label_GetWidth)(text) + Text_GetLetterSpacing(text) - Text_GetLetterSpacing(text);
 }
@@ -370,15 +374,9 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 
 #pragma cplusplus reset
 
-
-extern void Sound_Post(s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-#pragma cplusplus on
-extern "C" u8 Player_GetSkinColor(void *arg0);
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -387,7 +385,6 @@ extern "C" u8 Player_GetSkinColor(void *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" u8 Player_GetSkinColor(void *arg0);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -417,12 +414,10 @@ extern "C" u8 Player_GetSkinColor(void *arg0);
 
 #pragma dont_inline reset
 
-extern void *Picture_AddEmpty(void *);
 #pragma dont_inline on
 
 #pragma cplusplus on
 extern "C" u8 Player_GetMainPosition(void *);
-extern "C" u16 *Player_GetSavedName(void *);
 
 #pragma cplusplus reset
 
@@ -477,8 +472,6 @@ typedef struct { f32 scale; u16 base; s16 x; s16 y; } CursorKind17188;
 
 #pragma opt_propagation reset
 
-extern void Sound_Post(s32);
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -531,16 +524,10 @@ extern "C" void SuccessStage_PlayEvent(void *arg0, void *arg1);
 #pragma cplusplus reset
 
 extern u8 lbl_1_bss_BA58[232];
-extern void Sound_Post(s32);
 
 #pragma function_align 4
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-extern "C" void Sound_Post(s32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline reset
 
@@ -603,7 +590,6 @@ extern u8 lbl_1_bss_BA58[];
 
 #pragma cplusplus on
 
-extern u8 Player_GetSkinColor(void *arg0);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
@@ -722,7 +708,6 @@ struct Data46C98 {
     s32 unk4D0;
 };
 /* The same tables as this menu's code uses them (.data+0x47094). */
-void SuccessSettings_DrawValues(u8 *);
 #pragma cplusplus on
 class Part1C7904 {
 public:
@@ -766,7 +751,6 @@ namespace q1C7894 { extern "C" struct G1C7894 lbl_1_bss_BA58; }
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void SuccessSettings_DrawValues(u8 *);
 
 #pragma cplusplus on
 
@@ -865,8 +849,6 @@ static inline s32 fn_1_1CBA84_isMode34(void) {
 
 extern u8 lbl_1_bss_BA58[];
 
-extern u32 Success_LoadHeroFaces(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -876,7 +858,6 @@ extern u32 Success_LoadHeroFaces(void *);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" s32 FileLoader_IsBusy(void *);
 extern "C" void SuccessStreaks_Update(u8 *);
 extern "C" void SuccessFaces_Update(u8 *);
 extern "C" void SuccessMark_Update(u8 *);
@@ -888,11 +869,6 @@ extern "C" void SuccessMark_Update(u8 *);
 #pragma dont_inline reset
 
 #pragma fp_contract off
-
-#pragma cplusplus on
-extern "C" void *Picture_AddEmpty(void *);
-
-#pragma cplusplus reset
 
 #pragma fp_contract reset
 
@@ -953,8 +929,6 @@ extern "C" void SuccessBackground_Draw(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 SuccessBackground_GetPicture(void *, s32);
-extern "C" s32 SuccessBackground_GetFile(void *, s32);
 extern "C" s32 lbl_1_data_48AF0[];
 
 /* Puts a background on the stage. */
@@ -972,7 +946,6 @@ extern "C" void SuccessBackground_Draw(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma cplusplus reset
 
-s32 FileLoader_IsBusy(void *);
 /* Tells whether the background is changing or files are being loaded. */
 s32 SuccessBackground_IsChanging(void *arg0)
 {
@@ -1105,7 +1078,6 @@ int SuccessStreaks_IsOpening(u8 *arg0) {
     return 0;
 }
 
-u8 Player_GetSkinColor(void *arg0);
 void SuccessFaces_ClearEntry(u8 *arg0, u8 *arg1);
 /* Takes a character off the stage. */
 void SuccessFaces_Remove(u8 *arg0, int arg1) {
@@ -1935,8 +1907,6 @@ void SuccessFaces_ClearEntry(u8 *arg0, u8 *arg1) {
     *(u16 *)(arg1 + 0x12) = 0;
 }
 
-extern void *SuccessModel_Create(void *, s32, s32, void *);
-extern u16 *Player_GetSavedName(void *);
 extern u16 *Text_GetShortenedName(u16 *);
 
 #pragma opt_strength_reduction off

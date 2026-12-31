@@ -7,14 +7,21 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern s32 ListCursor_GetIndex(void *);
-void SeasonScreen_Create(void *);
-void ListCursor_Create(void *);
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_player_sheet_menu.h"
+#include "game/life/life_records_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
-void* Scene_GetManager(void);
-void Scene_SetFiles(void *, const void *, s32);
 void Screen_SetState(void *, s32);
-extern void *LifePanelList_At(void *, s32);
 extern void fn_1_14348(void *);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Init(void *);
@@ -27,9 +34,7 @@ typedef struct {
     u16 id;
 } DatedEntry4443C0;
 
-extern void SeasonScreen_Destroy(void*, int);
 extern void *lbl_1_data_137B80[];
-extern void ListCursor_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Math_ClearVec4(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -68,7 +73,6 @@ class VDel438544 {
 public:
     virtual ~VDel438544();
 };
-extern "C" void fn_1_E4D1C(void *);
 
 #pragma cplusplus reset
 
@@ -87,7 +91,6 @@ extern "C" void fn_1_17308(void *);
 
 #pragma cplusplus reset
 
-extern void ListCursor_SetIndex(void *, s32);
 
 #pragma dont_inline on
 
@@ -105,7 +108,6 @@ extern void ListCursor_SetIndex(void *, s32);
 
 #pragma cplusplus reset
 
-extern void *CursorFrame_New(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -118,21 +120,16 @@ extern s32 PageArrows_GetIndex(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void PageArrows_MoveIconsToLayout(void *, s32, void *);
-extern "C" void SeasonHelpArrows_SetButtonPositions(void *, s32, void *);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" s32 PageArrows_GetIndex(s32);
 #pragma cplusplus on
 
 #pragma cplusplus off
 
-extern void SeasonScreen_Destroy(void*, int);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void fn_1_E4D1C(void *);
 
 extern void Screen_Update(void *);
 #pragma cplusplus on
@@ -187,7 +184,6 @@ extern void Screen_Update(void *);
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma opt_common_subs off
-extern "C" void Screen_AddTitle(void *, s32, s32);
 
 #pragma opt_common_subs reset
 #pragma fp_contract on
@@ -197,7 +193,6 @@ extern "C" void Screen_AddTitle(void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern void fn_1_E4D1C(void *);
 
 #pragma dont_inline on
 
@@ -210,7 +205,6 @@ extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 
-extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
 #pragma cplusplus on
 
@@ -219,13 +213,10 @@ extern void fn_1_E4D1C(void *);
 #pragma cplusplus reset
 
 extern void SeasonScreen_Build(void *);
-extern void Screen_AddTitle(void *, s32, s32);
 
-extern s32 ListCursor_GetIndex(void *);
 
 void Screen_Update(void *);
 
-extern void *LifePanelList_At(void *arg0, s32 arg1);
 #pragma push
 #pragma cplusplus on
 class C43F9E4 { public:
@@ -274,7 +265,6 @@ virtual void v17(s32);
 
 #pragma dont_inline reset
 
-extern void *LifeRecordsMenu_Create(void *);
 
 const s32 screenFiles442[6] = { 0x1F, 0x647, 0x29F, 0x7BF, 0xEE1, 0x0 };
 static s32 backTex442 = 0x4000160C;
@@ -343,7 +333,6 @@ extern "C" void LifeRecordsMenu_Release(u8 *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Season_GetCalendar(void);
 extern "C" s32 Season_GetLastSeasonYear(void);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void LifeRecordsMenu_EndEnter(u8 *arg0) {
@@ -391,10 +380,7 @@ void LifeRecordsMenu_RequestFiles(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void ListCursor_InitGrid(void *, s32, s32, s32, s32);
-extern "C" void fn_1_82174(void *, s32);
 extern "C" void ListCursor_DisableEntry(void *, s32);
-extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" void LifeRecordsMenu_Build(void *);
 extern "C" void LifeRecordsMenu_UpdateTab(void *);
 extern "C" void LifeRecordsMenu_ShowYears(u8 *);
@@ -432,7 +418,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void LifeRecordsMenu_OpenChosen(void *);
 extern "C" void LifeRecordsMenu_Update(u8 *arg0) {
     Screen_Update(arg0);
@@ -478,8 +463,6 @@ extern "C" void LifeRecordsMenu_Update(u8 *arg0) {
 
 #pragma cplusplus reset
 
-extern s32 ListCursor_GetRow(void *);
-extern s32 ListCursor_GetColumn(void *);
 void LifeRecordsMenu_PlaceCursor(void *p) {
     u8 *arg0 = p;
     f32 x = *(f32 *)(arg0 + 0x2C84) + (f32)(*(u16 *)(arg0 + 0x2C92) * ListCursor_GetRow(arg0 + gLifeRecordsTab[0] * 0x6C + 0x2BA8));
@@ -558,7 +541,6 @@ typedef struct {
 } Screen44304C;
 extern "C" void *TabPanel_New(void *, s32, s32);
 extern "C" void TabPanel_SetTabPictures(void *, s32, void *, s32);
-extern "C" void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern "C" void *NumberText_CreateWithStyle(void *, void *, s32);
 extern "C" void fn_1_A433C(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
@@ -648,36 +630,16 @@ extern "C" void LifeRecordsMenu_Build(void *self)
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -688,14 +650,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_137B80[60] = {
     0, 0, (void *)LifeRecordsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifeRecordsMenu_Release, (void *)SeasonScreen_Init, (void *)SeasonScreen_AreFilesReady, (void *)LifeRecordsMenu_RequestFiles,

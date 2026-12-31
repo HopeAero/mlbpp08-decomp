@@ -10,15 +10,28 @@
 #include "pair.h"
 #include "game/match/hud/pitching_practice_panel.h"
 #include "game/match/hud/runner_boxes.h"
-extern void DayGames_Create(void *);
+#include "engine/gfx/camera.h"
+#include "engine/math/math.h"
+#include "engine/math/vec.h"
+#include "engine/system/scene.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/life/life_career.h"
+#include "game/life/life_match_teams.h"
+#include "game/life/life_people.h"
+#include "game/life/life_player.h"
+#include "game/life/life_shop_cars.h"
+#include "game/life/life_skin_panel.h"
+#include "game/model/model.h"
+#include "game/model/model_files.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/day_games.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 extern void *lbl_1_data_13ED28[];
-extern void *Life_GetNewPlayer(void);
-extern s32 ListCursor_GetIndex(void *);
 extern void PackedPlayer_SetSkinColor(void *, u8);
 extern void LifeInputPanel_SetChanged(void *, int);
 extern u8 PackedPlayer_GetSkinColor(void);
-extern void ListCursor_SetIndex(void *, int);
-extern s32 ListCursor_GetRow(void *);
 extern const f32 lbl_1_rodata_2F5F8;
 extern void LifeSkinPanel_StepCreateModels(void *);
 extern void LifeSkinPanel_StartAtChoice(u8 *);
@@ -141,11 +154,7 @@ void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
-
-extern void Scene_Init(void *);
-extern void Camera_Create(void *);
 extern void Camera_Destroy(void *, s32);
-extern void Scene_Destroy(void *, s32);
 
 #pragma dont_inline on
 
@@ -180,7 +189,6 @@ extern s32 Pane_GetY(void*);
 
 #pragma cplusplus on
 extern "C" void Screen_AttachNode(void *, s32);
-extern "C" Unk4C0398 *Screen_CreatePanel(void *, s32);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma cplusplus reset
@@ -207,10 +215,8 @@ public:
 };
 
 extern "C" {
-extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void ListCursor_Create(void *);
 }
 
 #pragma cplusplus reset
@@ -255,8 +261,6 @@ s32 ListCursor_MoveRight(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 ListCursor_GetColumn(void *);
-
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void Pane_Destroy(void *, s32);
@@ -273,7 +277,6 @@ extern "C" void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 extern s32 PackedPlayer_GetRecordTeam(void);
-extern u16 Life_GetPlayerId(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -283,7 +286,6 @@ extern u16 Life_GetPlayerId(void);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-extern s32 Life_GetPlayerTeam(void);
 
 #pragma dont_inline reset
 
@@ -338,14 +340,10 @@ extern "C" void *Season_GetToday(void);
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V4C7F20 { virtual s32 vf08(); virtual s32 vf0C(); virtual s32 vf10(u16 id); };
-extern "C" s32 Life_IsPlayerInMinors(void);
-extern "C" s32 Life_GetPlayerTeam(void);
-extern "C" u16 Life_GetLastPitchDay(void);
 extern "C" void *Season_GetCalendar(void);
 extern "C" s32 Season_IsInPeriod(void *, s32, s32);
 extern "C" s32 Schedule_HasTeamGame(s32, s32);
 extern "C" s32 Season_GetNextDay(void *, s32);
-extern "C" u16 Life_GetPlayerId(void);
 extern "C" V4C7F20 *fn_1_CD824(void);
 #pragma push
 #pragma dont_inline off
@@ -374,11 +372,6 @@ static inline s32 L4C7F20_CountDays(void) {
 }
 
 #pragma pop
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" u16 Life_GetPlayerId(void);
-
 #pragma cplusplus reset
 
 #pragma function_align 4
@@ -444,9 +437,6 @@ void *LifeSkinPanel_Create(void *arg0) {
     void Pane_Create(void *);
     void Pane_Destroy(void *, s32);
     void Slide_Create(void *);
-    void Scene_Init(void *);
-    void Scene_Destroy(void *, s32);
-    void Camera_Create(void *);
     void Camera_Destroy(void *, s32);
     void AmbientLight_Init(void *);
     void AmbientLight_Destroy(void *, s32);
@@ -454,7 +444,6 @@ void *LifeSkinPanel_Create(void *arg0) {
     void DirectionalLight_Destroy(void *, s32);
     void ModelSet_Create(void *);
     int ModelSet_Destroy();
-    void MenuBatterModel_Create(void *);
     void MenuBatterModel_Destroy(void *, s32);
     extern void *lbl_1_data_13ED70[];
     u8 *end;
@@ -554,16 +543,11 @@ extern "C" void LifeSkinPanel_RunStep(void *arg0) {
     LifeSkinPanel_RunModelSteps(arg0);
 }
 extern "C" void LifeSkinPanel_PlaceCursor(u8 *arg0);
-extern "C" s32 ScrollBar_SetPos(...);
 extern "C" s32 ScrollBar_Add(...);
-extern "C" s32 CursorFrame_FitPictureFromFile(...);
-extern "C" s32 CursorFrame_New(...);
-extern "C" s32 ListCursor_InitGrid(...);
 extern "C" s32 __cvt_fp2unsigned(...);
 extern "C" s32 Math_CopyVec4_F118(...);
 extern "C" s32 Pane_SetRectTransformed(...);
 extern "C" s32 Pane_SetClipping(...);
-extern "C" s32 Math_SetRect(...);
 extern "C" s32 Pane_SetRect(...);
 extern "C" s32 LifeInputPanel_GetGroup(...);
 extern "C" s32 LifeInputPanel_Build(...);
@@ -677,7 +661,6 @@ public:
 extern "C" void LifeSkinPanel_StartScroll(u8 *);
 extern "C" void LifeSkinPanel_KeepChoice(u8 *);
 extern "C" void LifeSkinPanel_PlaceCursor(u8 *);
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 void fn_1_4C05E4(void);
 #pragma dont_inline on
 /* Handles the panel of the skin colour. */
@@ -867,7 +850,6 @@ extern void Camera_SetEye(void *, void *);
 extern void Camera_SetTarget(void *, void *);
 extern void Camera_SetUp(void *, void *);
 extern void Camera_SetFov(void *, f32);
-extern void Camera_SetOffset(void *, f32, f32);
 extern void Math_CopyPoint(void *, s32);
 extern void *Pane_GetRect(void *);
 extern void Math_CopyRect(void *, void *);
@@ -876,22 +858,18 @@ extern s32 Layout_GetHeight(void);
 extern s32 Screen_GetPixelWidth(void *);
 extern s32 Screen_GetPixelHeight(void *);
 extern void Node_SetColor(void *, void *);
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void Vec_NormalizeSelf(void *);
 extern void ModelSet_Init(void *, void *, s32);
 extern void PackedPlayer_SetRecordTeam(void *, s32);
 extern void Model_SetLoadsOwnFiles(void *, s32);
 extern void Model_SetFieldRole(void *, s32);
 extern s32 PackedPlayer_GetUniformNumber(void *);
-extern void *Uniform_GetClubUniform(s32, s32);
 extern void Model_SetUniform(void *, void *);
-extern void Model_SetFace(void *, s32);
 extern void Model_SetExpression(void *, s32);
 extern void Model_SetAccessory1(void *, s32);
 extern void Model_SetAccessory2(void *, s32);
 extern void MenuBatterModel_SetBatType(void *, s32);
 extern s32 PackedPlayer_GetBattingSide(void *);
-extern void MenuBatterModel_SetSide(void *, s32);
 extern void Anim_StartMotion(void *, s32, s32, s32, s32);
 extern void Anim_UpdateBlend(void *, s32);
 
@@ -1065,7 +1043,6 @@ extern "C" void LifeDaySimulator_Release(void *arg0) {
 
 extern "C" void fn_1_62EB1C(void *);
 extern "C" void fn_1_62EBE4(void *);
-extern "C" void *LifeMatch_New(void *);
 /* Makes the helper that prepares the matches of MLB Life. */
 extern "C" void LifeDaySimulator_CreateParts(void *arg0) {
     fn_1_62EB1C(arg0);
@@ -1073,10 +1050,8 @@ extern "C" void LifeDaySimulator_CreateParts(void *arg0) {
 }
 
 extern "C" void DaySimulator_Start(void *);
-extern "C" s32 Life_HasMinorsMatchToday(s32);
 extern "C" s32 LifeMatch_IsReady(void *);
 extern "C" void DaySimulator_StepStart(void *);
-extern "C" s32 DaySimulator_HasMark(u8 *, u32);
 
 /* Starts playing the games of the day; while he is in the minors, that of his major league club goes first. */
 extern "C" void LifeDaySimulator_Start(u8 *arg0) {
@@ -1143,8 +1118,6 @@ extern "C" void LifeDaySimulator_EndGame(void *arg0) {
 }
 
 #pragma cplusplus reset
-extern void *DaySimulator_GetGameCount(void *);
-extern s32 fn_1_4CE2FC(void *);
 s32 fn_1_4CE2B0(void *arg0) {
     if (DaySimulator_GetGameCount(arg0)) {
         return fn_1_4CE2FC(arg0);
@@ -1192,9 +1165,7 @@ extern "C" void LifeInputPanel_SetLevel(void);
 extern "C" void LifeInputPanel_SetPoint(void);
 extern "C" void LifeInputPanel_SetPos(void);
 extern "C" void LifeInputPanel_SetVisible(void);
-extern "C" void LifeDayGames_Destroy(void);
 extern "C" void DayGames_Update(void);
-extern "C" void DayGames_End(void);
 void *lbl_1_data_13ED28[12] = {
     0, 0, (void *)LifeDayGames_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)DayGames_Update, (void *)DayGames_End,
     (void *)LifeDayGames_Build, (void *)fn_1_4CC5DC, (void *)fn_1_4CC5E8, (void *)LifeDayGames_CreateSimulator, 0

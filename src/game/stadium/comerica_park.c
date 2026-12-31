@@ -3,6 +3,12 @@
 #include "engine/2d/update_task.h"
 #include "game/match/field/ball.h"
 #include "game/match/play_camera.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/model/model_node.h"
+#include "engine/model/texture_set.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/comerica_park.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -40,7 +46,6 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
 extern s32 Task_Start(s32, s32, s32);
 extern void Stadium_Create(void *, s32);
 extern void Stadium_Build();
-extern void *Fountains_Open(void *, void *, void *, void *);
 extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
@@ -55,7 +60,6 @@ extern void PlayCamera_Approach(void *, f32);
 extern void PlayCamera_StartHomeRunThirdBase(void *);
 extern void Memory_DeleteArray(void *);
 extern void Stadium_Release(void *);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -64,8 +68,6 @@ static inline void fn_1_6FBB60_release(s32 *slot) {
 }
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void TextureScroll_Init(void);
-extern void TextureScroll_Destroy();
 extern void Fountains_Build(void *, void *, void *, void *, void *);
 extern const f32 lbl_1_rodata_455C8[];
 extern const f32 lbl_1_rodata_455C4;
@@ -129,7 +131,6 @@ void ComericaPark_Release(s32 arg0) {
     }
 }
 
-extern void *Fountains_Open(void *, void *, void *, void *);
 /* Prepares Comerica Park (Detroit) once its files are loaded and its fountains. */
 void ComericaPark_Build(void *arg0) {
     typedef struct { u8 pad[0x52]; u8 kind; u8 pad2; } E;
@@ -373,12 +374,8 @@ void *Fountains_Open(void *arg0, void *arg1, void *arg2, void *arg3) {
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern "C" void TextureScroll_SetSpeed(void *, f32, f32);
 extern "C" s32 ModelNode_SetTextureSet(...);
 extern "C" s32 TextureSet_AddHook(...);
-extern "C" s32 ModelNode_GetModel(...);
-extern "C" s32 TextureScroll_SetTexture(...);
-extern "C" s32 TextureSet_Create(...);
 class O6FBC80 {
 public:
     virtual void f08();
@@ -463,7 +460,6 @@ void Fountains_Build(void * self_, void * n_, void * src_, void * objs_, void * 
 }
 #pragma dont_inline reset
 
-extern void TextureScroll_SetSpeed(void *, f32, f32);
 
 extern void Stadium_ChangeWind(void);
 extern void Stadium_CreateCrowd(void);
@@ -478,11 +474,6 @@ extern void Stadium_SetTimeOfDay(void);
 extern void Stadium_TintBySky(void);
 extern void Stadium_UpdateScoreboard(void);
 extern void Stadium_WaitFiles(void);
-extern void fn_1_537C5C(void);
-extern void fn_1_6E5AC4(void);
-extern void fn_1_6E5ACC(void);
-extern void fn_1_6E5CE8(void);
-extern void fn_1_6E5CEC(void);
 extern void fn_1_6E82F4(void);
 const f32 lbl_1_rodata_455B8[3] = { 0.0f, 13.0f, 5.0f };
 const f32 lbl_1_rodata_455C4 = 1.0f;

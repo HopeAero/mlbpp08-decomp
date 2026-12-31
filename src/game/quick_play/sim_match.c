@@ -5,6 +5,17 @@
 #include "game/match/at_bat/bat.h"
 #include "game/match/celebration_cast.h"
 #include "game/match/recorded_camera.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/model/plate_group.h"
+#include "game/profile/profile_record.h"
+#include "game/quick_play/sim_match.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_list.h"
+#include "game/ui/points_screen.h"
 /* Packs this screen loads (0 ends each list). */
 /* Uniform lists by team (-1 ends each), then the tables that point at them. */
 typedef struct F770 { u8 pad0; u8 a0 : 1; u8 a1 : 1; u8 f20 : 1; u8 f10 : 1; u8 f08 : 1; u8 a5 : 3; u8 c0 : 1; u8 c1 : 1; u8 c2 : 6; } F770;
@@ -106,7 +117,6 @@ extern u8 Player_GetPitchType(void *, u8);
 extern void Stats_AddOne(void *);
 extern void *SimMatch_Create(void *);
 extern void *lbl_1_data_16A738[];
-extern s32 Rand_GetUpTo(s32);
 void SimMatch_SeedRandom(void *arg0, u32 arg1);
 void SimMatch_CountAtBatAgainst(u8 *arg0);
 extern void SimMatch_RunInnings();
@@ -129,9 +139,6 @@ extern u8 Player_GetRunSpeed(void *);
 extern s8 Player_GetStealTacticTrait(void *);
 extern s8 Player_GetStealingTrait(void *);
 void SimMatch_LoadTeams(u8 *arg0);
-extern void *ModeMatch_Get(void);
-extern void ModeMatch_StoreResult(void *, void *, void *, s32);
-extern void SimMatch_Start(void *);
 extern void SimMatch_StoreResults(void *);
 extern void SimMatch_CopyTeam(void *, u8 *);
 extern u8 *lbl_1_bss_12060;
@@ -183,7 +190,6 @@ static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *
 static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
 extern s32 Match_IsLifeMode(void);
-extern void *Season_GetCalendar(void);
 extern s32 Season_IsAllStarDay(void *);
 extern u8 *gMatch;
 extern u8 *gGameState;
@@ -328,8 +334,6 @@ extern "C" void Stats_AddOne(void *);
 #pragma dont_inline reset
 
 void *ProfileTable_GetSideRecord(s32);
-s32 ProfileRecord_IsUsed(void *);
-s32 ProfileRecord_GetSlot(void *);
 
 #pragma dont_inline on
 
@@ -516,14 +520,6 @@ typedef struct Obj758954 {
     /* 0x6860 */ u8 f6860[0x100];
     /* 0x6960 */ s32 f6960[2];
 } Obj758954;
-extern void ListCursor_SetOrientation(void *, s32);
-extern void fn_1_8216C(void *, s32);
-extern void ListCursor_SetScrollByLine(void *, s32);
-extern void ListCursor_SetCount(void *, s32);
-extern void ListCursor_SetColumns(void *, s32);
-extern void ListCursor_SetVisibleColumns(void *, s32);
-extern void ListCursor_SetVisibleRows(void *, s32);
-extern void ListCursor_SetIndex(void *, s32);
 #pragma cplusplus on
 /* The base screen: vfC0 switches to another state. */
 class Screen758954 {
@@ -646,7 +642,6 @@ static s32 s_75AEF4_rowPos[2][2];
 static u16 s_75AEF4_empty[3];
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" s32 ProfileRecord_IsUsed(void *);
 
 #pragma cplusplus on
 #pragma fp_contract off
@@ -705,7 +700,6 @@ static inline void Attach7606Child(u8 *child, u8 *screen, s32 side) {
 
 extern void SimMatch_StoreScore(void *);
 extern void SimMatch_StoreWinner(void *);
-extern void SimMatch_Start(void *);
 extern void SimMatch_StoreResults(void *);
 extern void SimMatch_CopyTeam(void *, u8 *);
 
@@ -2396,7 +2390,6 @@ void SimMatch_ChangeBatter(void *self_) {
     s32 SimMatch_FindBenchPlayer();
     void SimMatch_BringInPinchHitter(Screen769 *screen, s32 arg1);
     s32 Player_HasPopularPitcherTrait();
-    s32 Player_HasPopularBatterTrait();
     s32 Player_HasDefensiveLiabilityTrait();
     s32 r = -1;
     P7699F4 *p;
@@ -2582,8 +2575,6 @@ s32 SimMatch_FindMarkedBatter(u8 *arg0, s32 arg1);
 /* A man of the bench to send in, or -1. `flags`: 1 and 2 to hit, 4 to run, 8 to field, 0 anyone; `pos` the position he must
    (or, with `same` 0, must not) have; `limit` how bad he can be. */
 s32 SimMatch_FindBenchPlayer(Match768878 *self, s32 flags, s32 pos, s32 same, s32 limit) {
-    s8 Player_HasPinchHitterTrait(void *);
-    s8 Player_HasPinchHitterRole(void *);
     s8 Player_HasPinchRunnerTrait(void *);
     s8 Player_HasDefensiveSubTrait(void *);
     void *player;
@@ -2695,22 +2686,6 @@ void SimMatch_AddEffect(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
-s8 Player_HasHotHitterTrait(void *);
-s8 Player_HasBackToBackTrait(void *);
-s8 Player_HasRallyHitterTrait(void *);
-s8 Player_HasOppositeFieldTrait(void *);
-s8 Player_HasSprayHitterTrait(void *);
-extern s32 Player_HasHitForAvgTrait(void *);
-s8 Player_GetBuntTrait(void *);
-s8 Player_HasPinchHitterTrait(void *);
-s8 Player_HasTwoStrikeWeaknessTrait(void *);
-extern int Player_HasFirstPitchTrait();
-s8 Player_HasIntimidatingHitterTrait(void *);
-extern s32 Player_HasTableSetterTrait(void *);
-s8 Player_HasRefinedTrait(void *);
-s8 Player_GetInfieldHitTrait(void *);
-s8 Player_HasBattlerTrait(void *);
-s8 Player_GetAfterHitTrait(void *);
 s8 Player_GetPinchPitchingTrait(void *);
 s8 Player_HasPoorSetPositionTrait(void *);
 s8 Player_HasSlowStarterTrait(void *);
@@ -2720,7 +2695,6 @@ s8 Player_GetLuckTrait(void *);
 s8 Player_HasGyroballTrait(void *);
 s8 Player_HasStrongFinisherTrait(void *);
 s8 Player_HasReflexesTrait(void *);
-s8 Player_HasShortTemperTrait(void *);
 s8 Player_HasWildTrait(void *);
 s8 Player_GetVersusLeftyBatterTrait(void *);
 s8 Player_HasIntimidatingPitcherTrait(void *);
@@ -2728,15 +2702,11 @@ s8 Player_GetSafePitchTrait(void *);
 s8 Player_GetQuickReleaseTrait(void *);
 s8 Player_HasNaturalCutTrait(void *);
 s8 Player_HasCarelessTrait(void *);
-s8 Player_GetBreakingSpinTrait(void *);
 s8 Player_HasLowPitchTrait(void *);
-s8 Player_GetFastballLifeTrait(void *);
 s8 Player_HasSameDeliveryTrait(void *);
 s8 Player_HasDrKTrait(void *);
 s8 Player_HasTrashTalkTrait(void *);
 extern s32 Player_GetClutchTrait(void *);
-extern s32 Player_GetWalkOffTrait(void *);
-extern s32 Player_GetBasesLoadedTrait(void *);
 u8 Player_GetBattingSide(void *);
 u8 Player_GetThrowingHand(void *);
 int Player_HasGoodEyeTrait(void *);
@@ -3220,16 +3190,10 @@ s32 SimMatch_RollError(u8 *arg0) {
 // x
 extern s32 Player_HasAggressiveRunningTrait(void *);
 extern s32 Player_GetBaseRunningTrait(void *);
-extern s32 Player_GetWalkOffTrait(void *);
-extern s32 Player_HasHitForAvgTrait(void *);
-extern s32 Player_HasPowerHitterTrait(void *);
 extern s32 Player_GetClutchTrait(void *);
-extern s32 Player_GetBasesLoadedTrait(void *);
-extern s32 Player_HasTableSetterTrait(void *);
 /* Match worked out only with numbers: changes the chances of the kinds of hit by the abilities, power and speed of
    the batter. */
 void SimMatch_ApplyHitTraits(u8 *self, s32 *a1, s32 *a2, s32 *a3) {
-    u8 Player_GetTrajectory(void *);
     s8 Player_GetSwingTrait(void *);
     void *p = *(void **)(*(u8 **)(*(u8 **)(self + 0x9C98) + 0x10) + 0xc);
     s32 n;
@@ -3275,13 +3239,9 @@ void SimMatch_ApplyHitTraits(u8 *self, s32 *a1, s32 *a2, s32 *a3) {
 }
 
 s8 Player_GetSwingTrait(void *);
-s8 Player_HasTwoStrikeWeaknessTrait(void *);
-s8 Player_GetFastballLifeTrait(void *);
-s8 Player_GetBreakingSpinTrait(void *);
 s8 Player_HasLowPitchTrait(void *);
 s8 Player_HasDrKTrait(void *);
 s8 Player_HasSameDeliveryTrait(void *);
-u8 Player_GetTrajectory(void *);
 u8 Player_GetPower(void *);
 void SimMatch_AddEffect(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4);
 void SimMatch_Clamp(void *arg0, s32 *arg1, s32 arg2, s32 arg3);
@@ -3339,16 +3299,12 @@ void SimMatch_ApplyOutTraits(u8 *self, s32 *a, s32 *b, s32 *c) {
 }
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-s8 Player_GetBuntTrait(void *);
-s8 Player_HasRefinedTrait(void *);
 s8 Player_GetSafePitchTrait(void *);
 s8 Player_HasPoorCloserTrait(void *);
 s8 Player_HasWildTrait(void *);
 s8 Player_GetLuckTrait(void *);
 s8 Player_HasIntimidatingPitcherTrait(void *);
 int Player_HasGoodEyeTrait(void *);
-s8 Player_HasBattlerTrait(void *);
-s8 Player_HasIntimidatingHitterTrait(void *);
 #define ADD(n) SimMatch_AddEffect(self, n, a, b, &cnt)
 /* Match worked out only with numbers: changes the chances of a walk and a hit batter by the batter and the
    pitcher. */
@@ -3933,8 +3889,6 @@ s32 SimMatch_RandBelow(void *arg0, s32 arg1);
 void SimMatch_Clamp(void *, s32 *, s32, s32);
 extern int Player_GetPatienceTrait();
 extern int Player_HasQuickTempoTrait();
-extern int Player_HasToughOutTrait();
-extern int Player_HasFirstPitchTrait();
 extern void SimMatch_CountPitches(u8 *, s32);
 #define V76DF1C (*(s32 *)(arg0 + 0x10000 - 0x5148))
 #define T76DF1C (*(u8 *)(arg0 + 0x10000 - 0x5143))

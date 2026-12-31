@@ -5,11 +5,14 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/player_search.h"
+#include "game/season/ui/season_gauge.h"
 #pragma pack(push, 2)
 #pragma pack(pop)
 #pragma pack(push, 2)
 #pragma pack(pop)
-void *Season_GetMode(void);
 #pragma cplusplus on
 class VObj_591BB8 {
 public:
@@ -35,7 +38,6 @@ u8 PlayerTable_GetMainPosition(void *);
 
 #pragma use_lmw_stmw reset
 
-int Math_ClampIntInRange_588CC0(int lo, int hi, int v);
 
 static inline s32 conv588C4C(s32 x) { return Math_ClampIntInRange_588CC0(x, 0, 0x3C); }
 
@@ -222,7 +224,6 @@ u8 Player_GetAwardPosition(void *arg0) {
     return best;
 }
 
-extern void *SeasonGauge_Destroy(void*, int);
 void* SeasonChangeGauge_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { SeasonGauge_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
@@ -230,7 +231,6 @@ void* SeasonChangeGauge_Destroy(void* arg0, int arg1) {
 #pragma inline_depth(8)
 #pragma cplusplus on
 extern "C" void *lbl_1_data_14CB40[];
-extern "C" void SeasonGauge_Create(void *, s32);
 extern "C" const f32 lbl_1_rodata_3BF38;
 extern "C" const f32 lbl_1_rodata_3BF3C;
 struct Row591DC4 {
@@ -299,7 +299,6 @@ extern "C" void *SeasonChangeGauge_New(void *arg0, s32 arg1) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-extern void SeasonGauge_Build(void *);
 void SeasonChangeGauge_Build(void *arg0) {
     SeasonGauge_Build(arg0);
 }
@@ -347,8 +346,6 @@ static inline void Copy5920C8(Fade5920C8 *d, const Fade5920C8 *s) {
 }
 
 static inline void Set5920C8(Self5920C8 *self, s32 i, f32 v) {
-    void SeasonGauge_SetBarValue(void *arg0, int arg1, f32 arg2);
-    void SeasonGauge_SetBarVisible(u8 *arg0, s32 arg1, s32 arg2);
     f32 w;
     self->fade[i].value = v;
     w = Wrap59257C(v);
@@ -377,7 +374,6 @@ void SeasonChangeGauge_SetChange(Self5920C8 *self, s32 flag, f32 a, f32 b) {
     init.value = 0.0f;
     init.speed = 0.01f;
     for (p = (u8 *)self, i = 0; i < 3; p += 0x18, i++) {
-        void SeasonGauge_SetBarVisible(u8 *arg0, s32 arg1, s32 arg2);
         Copy5920C8((Fade5920C8 *)(p + 0xFC), &init);
         SeasonGauge_SetBarVisible((u8 *)self, i, 0);
     }
@@ -401,8 +397,6 @@ void SeasonChangeGauge_SetChange(Self5920C8 *self, s32 flag, f32 a, f32 b) {
 #pragma dont_inline reset
 
 void SeasonChangeGauge_SetBarFraction(u8 *arg0, s32 arg1, f32 arg2) {
-    void SeasonGauge_SetBarValue(void *arg0, int arg1, f32 arg2);
-    void SeasonGauge_SetBarVisible(u8 *arg0, s32 arg1, s32 arg2);
     *(f32 *)(arg0 + arg1 * 0x18 + 0x10C) = arg2;
     SeasonGauge_SetBarValue(arg0, arg1, Wrap59257C(arg2));
     SeasonGauge_SetBarVisible(arg0, arg1, 1);
@@ -410,7 +404,6 @@ void SeasonChangeGauge_SetBarFraction(u8 *arg0, s32 arg1, f32 arg2) {
 #pragma dont_inline reset
 
 extern void SeasonChangeGauge_AdvanceBars(void *);
-extern void SeasonGauge_Update(void *);
 f32 SeasonChangeGauge_GetBarFraction(u8 *arg0, s32 arg1) {
     return *(f32 *)(arg0 + arg1 * 0x18 + 0x10C);
 }
@@ -446,8 +439,6 @@ static inline f32 Wrap59269C(f32 v) {
     return v;
 }
 static inline void Set59269C(Self59269C *self, s32 i, f32 v) {
-    void SeasonGauge_SetBarValue(void *arg0, int arg1, f32 arg2);
-    void SeasonGauge_SetBarVisible(u8 *arg0, s32 arg1, s32 arg2);
     f32 w;
     ((Fade59269C *)((u8 *)self + i * 0x18 + 0xFC))->value = v;
     w = Wrap59269C(v);
@@ -456,7 +447,6 @@ static inline void Set59269C(Self59269C *self, s32 i, f32 v) {
 }
 
 void SeasonChangeGauge_StartChange(Self59269C *self) {
-    void SeasonGauge_SetBarVisible(u8 *arg0, s32 arg1, s32 arg2);
     s32 i;
     for (i = 0; i <= 2; i++) {
         if (self->fade[i].done != 0) {
@@ -486,8 +476,6 @@ s32 SeasonChangeGauge_IsIdle(u8 *arg0) {
     }
     return 1;
 }
-void SeasonGauge_SetBarVisible(u8 *, s32, s32);
-void SeasonGauge_SetBarValue(void *, int, f32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline u8 High592924(Self59269C *self, s32 i) {
@@ -595,7 +583,6 @@ void SeasonChangeGauge_Resume(u8 *arg0) {
     arg0[0x14A] = 1;
 }
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_14CB40[16] = {

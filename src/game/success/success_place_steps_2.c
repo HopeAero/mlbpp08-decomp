@@ -3,6 +3,12 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "engine/system/sound.h"
+#include "game/roster/player_card.h"
+#include "game/success/success_place_menu.h"
+#include "game/success/success_place_steps.h"
+#include "game/success/success_stage.h"
+#include "game/success/success_window.h"
 struct Obj215A88;
 
 extern int Input_IsRightPressed(int);
@@ -17,9 +23,7 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern u8 lbl_1_bss_E7B0[];
-extern void *SuccessStage_Get(void);
 extern int Input_IsAcceptPressed(int);
-extern void Sound_Post(int);
 #pragma cplusplus on
 struct VObj_1FE2B0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -205,7 +209,6 @@ extern "C" int Input_IsUpPressed(int);
 
 #pragma dont_inline reset
 
-extern void Sound_Post(int);
 
 extern int Input_IsCancelPressed(int);
 extern int Input_IsUpPressed(int);
@@ -385,12 +388,10 @@ void *SuccessPlaceMenu_Open(void *arg0) {
     return gSuccessPlaceMenu[0];
 }
 
-void* SuccessPlaceMenu_Get(void);
 extern void* gSuccessPlaceMenu[];
 /* Gives the menu of places if it is open. */
 void* SuccessPlaceMenu_Get(void) { return gSuccessPlaceMenu[0]; }
 
-extern void SuccessWindow_Destroy(void*, int);
 /* Destroys the menu of places. */
 void* SuccessPlaceMenu_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -404,11 +405,8 @@ void* SuccessPlaceMenu_Destroy(void* arg0, int arg1) {
 #pragma cplusplus on
 /* Prepares the menu of places. */
 extern "C" void *SuccessPlaceMenu_Create(void *arg0) {
-    extern void SuccessWindow_Create(void *);
     extern void *lbl_1_data_5A4D0[];
-    extern void *SuccessStage_Get(void);
     extern void SuccessPlaceMenu_Init(void *);
-    extern void SuccessMap_Show(void *, int);
     SuccessWindow_Create(arg0);
     M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_5A4D0);
     M2C_FIELD(arg0, void **, 0x5C) = SuccessStage_Get();
@@ -477,7 +475,6 @@ extern "C" s32 SuccessPlaceMenu_UpdateUse(void *arg0) {
     extern void SuccessPlaceMenu_Fill(void *);
     extern s32 SuccessPlaceMenu_ReadButtons(void *);
     extern s32 SuccessPlaceMenu_UpdateParts(void *);
-    extern void SuccessMap_HideAtExit(void *, s32);
     u8 *bytes = (u8 *)arg0;
 
     if ((s8)bytes[0x1CC] == 0) {
@@ -553,9 +550,6 @@ typedef struct Obj215A88 {
     u8 unk1E0;
 } Obj215A88;
 
-extern void SuccessPlaceMenu_PickMapPoint(void *);
-extern void SuccessMap_CenterOn(void *, s32, s32);
-void SuccessPlaceMenu_StartIcons(void *arg0, s8 arg1);
 s32 SuccessPlaceMenu_GetSelected(Obj215A88 *arg0);
 
 extern void SuccessPlaceMenu_DestroyParts(void *);
@@ -638,7 +632,6 @@ s32 SuccessPlaceMenu_ReadButtons(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void SuccessPlaceMenu_DrawDescription(u8 *);
 extern "C" void SuccessPlaceMenu_ShowSelected(Obj215A88 *);
 /* Moves the cursor between the places. */
 extern "C" void SuccessPlaceMenu_MoveCursor(u8 *arg0, s32 arg1) {
@@ -862,14 +855,6 @@ extern "C" void SuccessPlaceMenu_DestroyParts(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void SuccessPlaceMenu_BlinkCursor(void);
-extern void SuccessPlaceMenu_DrawCursor(void);
-extern void SuccessWindow_CreateCursor(void);
-extern void SuccessWindow_DestroyCursor(void);
-extern void SuccessWindow_SetState(void);
-extern void SuccessWindow_StartSlide(void);
-extern void SuccessWindow_UpdateSlides(void);
-extern void UpdateTask_End_4B1C(void);
 void *lbl_1_data_5A498[7] = {
     0, 0, (void *)SuccessQuitTask_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SuccessQuitTask_Update,
     (void *)UpdateTask_End_4B1C

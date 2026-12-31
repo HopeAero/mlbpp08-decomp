@@ -6,6 +6,15 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/life/life_place_picture.h"
+#include "game/mii/mii.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/finance_display.h"
+#include "game/season/season_data_base.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/roster_panel.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/season_screen.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 #pragma cplusplus reset
@@ -13,8 +22,6 @@ void *SeasonSceneQueue_GetOrCreateContext(void);
 
 extern void* lbl_1_bss_22AB8[];
 extern void *lbl_1_data_15F548[];
-extern void SceneList_Add(void *, void *);
-extern void *SceneList_Clear(void *);
 extern void *SeasonSceneQueue_Create(void *);
 extern void *ArrangeExportTask_New(void);
 static inline void *Slot_GetOrCreate(void **slot) {
@@ -23,11 +30,8 @@ static inline void *Slot_GetOrCreate(void **slot) {
     }
     return *slot;
 }
-extern void *Season_GetCalendar();
 extern s32 Season_GetMonth();
 extern s32 Season_GetYearIndex();
-extern void Finance_SetMonthlyItem(void *, s32, s32, s32);
-extern void Finance_SetYearlyItem(void *, s32, s32, s32);
 extern int Finance_GetMoney(void);
 extern void *Finance_GetLedger(void);
 #pragma cplusplus on
@@ -54,15 +58,12 @@ public:
 };
 struct VObj62B6C8 { virtual void vf08(s32, s32); };
 #pragma cplusplus reset
-extern void *SeasonMessage_GetQueue(void);
 extern s32 Season_GetToday(void);
 extern s32 Season_IsEventDay(void *, s32, s32);
 extern s32 Finance_IsInDebt(void);
 void SeasonSceneQueue_AddQueuedSceneLink(void *arg0, void *arg1);
-extern void Scene_GetManager(void);
 extern s32 Scene_GetCurrent(void);
 extern void *SeasonSceneConfig_Lookup(void);
-extern s32 SceneInfo_HasFlag(void *, s32, s32);
 extern void SeasonFileList_AddFileIds(void *, void *);
 extern void *FinanceDisplay_Create(void *, void *);
 #pragma optimize_for_size on
@@ -211,11 +212,6 @@ void SeasonSceneFiles_AddSharedFiles(void *arg0) {
     SeasonSceneFiles_AddSeasonEndFiles(arg0);
 }
 
-extern void *SeasonScreen_GetExtraFileList(void);
-extern void *SeasonScreen_GetCommonFileList(void);
-extern void *SeasonCharacter_GetFile(s32);
-extern void *Season_GetModeData(void);
-extern s32 SeasonDataBase_IsReady(void *);
 extern void SeasonFileList_AddFileId(void *, void *);
 extern void *Season_GetTeamStadium(void *);
 extern void *OfficeStadiumPicture_GetStadiumFile(void *);
@@ -303,7 +299,6 @@ typedef struct Unk697380 {
     void *vtable;
     u8 unk4[0x18];
 } Unk697380;
-void SceneList_Create(void *);
 /* Prepares an empty queue of Season scenes. */
 void *SeasonSceneQueue_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_15F4F0);
@@ -312,7 +307,6 @@ void *SeasonSceneQueue_Create(void *arg0) {
     return arg0;
 }
 
-void SceneList_Destroy(void *, s32);
 /* Cleans up the queue of upcoming Season scenes. */
 void *SeasonSceneQueue_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -328,9 +322,6 @@ void SeasonSceneQueue_Clear(void *arg0) {
     SceneList_Clear((char *)arg0 + 4);
 }
 
-s32 fn_1_DA118(void *);
-void *SceneList_GetFront(void *);
-void SceneList_PopFront(void *);
 #pragma cplusplus on
 typedef void (*PushId697)(void *, const s32 &);
 #pragma cplusplus reset
@@ -494,7 +485,6 @@ extern "C" void SeasonSceneQueue_QueueOfficeFollowUp(u8 *arg0, void *arg1) {
 
 #pragma dont_inline reset
 
-void *SceneList_CreateLink(void *, void *);
 void SeasonSceneQueue_AddQueuedSceneLink(void *arg0, void *arg1);
 /* Adds one screen to the Season transition list. */
 void SeasonSceneQueue_AddQueuedSceneLink(void *arg0, void *arg1) {
@@ -595,7 +585,6 @@ u32 Season_IsFinished(void) {
     return (*(u32 *)((u8 *)Season_GetState() + 0x104) >> 29) & 1;
 }
 
-void* fn_1_6CBF68(void);
 extern void* SeasonUserData_GetLedger(void*);
 #pragma dont_inline on
 /* Resolves the season ledger used by income, expense and balance operations. */
@@ -640,18 +629,10 @@ void Finance_FillPastMonths(void) {
 }
 #pragma use_lmw_stmw reset
 
-int Finance_GetLedgerMoney(int *);
-extern void Finance_AddMonthlyItem(void *, s32, s32, s32);
-extern void Finance_AddYearlyItem(void *, s32, s32, s32);
-void Finance_ChangeMoney(s32 *, s32);
 extern void Finance_StoreBalance();
 extern void Finance_FillPastMonths();
-void Finance_SetLedgerMoney(int *, int);
-s32 Finance_ReadPayrollForYear(s32 *, s32);
 void Finance_AddExpense(s32, s32);
 void Finance_AddIncome(s32, s32);
-s32 Finance_ReadMonthlyItem(void *, void *, s32);
-s32 Finance_ReadYearlyItem(void *, void *, s32);
 
 /* Records a payroll expense. */
 void Finance_AddSalaryExpense(s32 arg0) {
@@ -715,7 +696,6 @@ s32 Finance_SetFundsAndRefreshLedger(s32 arg0) {
     Finance_FillPastMonths();
 }
 
-extern void Finance_StorePayrollForYear(void*, void*, s32);
 /* Notes how much the salaries of the team added up to in a year. */
 void Finance_SetYearPayroll(void* arg0, s32 arg1) {
     Finance_StorePayrollForYear(Finance_GetLedger(), arg0, arg1);
@@ -830,8 +810,6 @@ extern "C" VObj698418 *FinanceDisplay_New(void *arg0, void *arg1) {
 #pragma use_lmw_stmw on
 extern "C" s32 Finance_GetMonthlyItem(void *arg0, s32 arg1);
 
-extern "C" void FinanceDisplay_Build(void);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

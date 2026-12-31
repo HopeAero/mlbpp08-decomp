@@ -17,6 +17,14 @@
 #include "game/match/match_setup.h"
 #include "game/match/recorded_camera.h"
 #include "game/match/state/exhibition_match_state.h"
+#include "game/model/plate_group.h"
+#include "game/quick_play/mini_match.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_learn.h"
+#include "game/success/success_ability_list.h"
+#include "game/system/mode_checks_and_memory.h"
 typedef struct PitchRecord { u8 x0, x1, x2, x3, x4, x5; u16 x6; f32 x8, xC; } PitchRecord;
 typedef struct PitchLog { PitchRecord rec[300]; s32 count; } PitchLog;
 typedef struct PitchView { u8 pad[0x4FE0]; PitchLog log[2]; } PitchView;
@@ -28,11 +36,7 @@ typedef struct BatterSlots { u8 pad[0x7598]; u8 current[2]; u8 next[2]; u8 pad75
 #define pitchView ((PitchView *)((u8 *)gAtBat[0] + 0x30000))
 extern u8 Player_GetFielding(void *);
 extern u8 Player_GetPitchType(void *, u8);
-extern s32 fn_1_18A72C(void);
-extern s32 Match_IsPracticeMode(void);
-extern s32 SuccessMatch_IsSpecialNow(void);
 extern u8 Player_GetPower(void *);
-extern u8 Player_GetContact(void *);
 extern u8 Player_GetRunSpeed(void *);
 
 #pragma cplusplus on
@@ -103,21 +107,11 @@ public:
 };
 static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
 #pragma cplusplus reset
-extern s32 Rand_Range(s32);
-extern s32 Match_IsSuccessMode(void);
-extern s8 Player_HasHitForAvgTrait(void *);
-extern s8 Player_HasOppositeFieldTrait(void *);
 
 #pragma dont_inline on
 
-extern s32 Match_GetFieldingLead(void);
 extern void Sound_PlayForBatter(s32);
-extern u8 Player_GetTrajectory(void *);
 extern s32 Pitch_GetStrength(s32);
-extern s8 Player_GetBuntTrait(void *);
-extern f32 Math_CosDegrees(f32);
-extern f32 Math_SinDegrees(f32);
-extern f32 Rand_AroundZero(f32);
 extern u8 Player_GetMainPosition(void *);
 #pragma auto_inline off
 /* State of the at-bat and of the game, read by offset until their layouts are known. */
@@ -489,7 +483,6 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
 
 #pragma use_lmw_stmw reset
 
-extern s8 Player_HasWildTrait(void *);
 /* With three balls a careful pitcher may give up the strike zone. */
 static inline BOOL avoidsWalk(void) {
     return gameState->balls == 3 && Player_HasWildTrait(gameState->pitcher);
@@ -506,8 +499,6 @@ static inline BOOL throwsStrike(s32 speed) {
     return strike;
 }
 
-extern s32 Match_IsSuccessMode();
-extern s32 Rand_Range();
 
 #pragma dont_inline on
 
@@ -704,32 +695,8 @@ typedef struct Match728B94 {
 } Match728B94;
 #define match (*(Match728B94 **)&gMatch)
 
-extern s8 Player_HasSprayHitterTrait(void *);
-extern s8 Player_GetBuntTrait(void *);
-extern s8 Player_HasHitForAvgTrait(void *);
-extern s8 Player_HasPowerHitterTrait(void *);
-extern s8 Player_HasTwoStrikeWeaknessTrait(void *);
-extern s8 Player_HasOppositeFieldTrait(void *);
-extern s8 Player_GetInfieldHitTrait(void *);
-extern s8 Player_GetSwingTrait(void *);
-extern s8 Player_GetPatienceTrait(void *);
-extern s8 Player_HasAggressiveRunningTrait(void *);
-extern s8 Player_GetBuntTacticTrait(void *);
-extern s8 Player_HasSameDeliveryTrait(void *);
 extern s32 Player_HasGoodEyeTrait(u8 *);
-extern f32 Math_CosDegrees(f32);
-extern f32 Math_SinDegrees(f32);
-extern f32 Math_GetPointDistance(f32, f32, f32, f32);
-extern s32 Rand_Get(void);
-extern s32 Rand_Range(s32);
-extern f32 Rand_AroundZero(f32);
-extern s32 Rand_Percent(s32);
-extern s32 Match_GetFieldingLead(void);
-extern s32 Match_IsSuccessMode(void);
-extern s32 SuccessMatch_IsSpecialNow(void);
-extern u8 Player_GetTrajectory(void *);
 extern u8 Player_GetMainPosition(void *);
-extern u8 Player_GetContact(void *);
 extern u8 Player_GetPower(void *);
 extern u8 Player_GetRunSpeed(void *);
 extern u8 Player_GetFielding(void *);
@@ -1617,9 +1584,6 @@ u8 CpuBat_TrySacrificeBunt(void) {
 /* The computer batter decides whether to bunt with a runner on third to bring him home. */
 s32 CpuBat_TrySqueeze(void) {
     extern void *gAtBat[];
-    extern s8 Player_GetBuntTrait(void *);
-    extern s8 Player_GetBuntTacticTrait(void *);
-    extern s32 Rand_Range(s32);
     extern u8 Player_GetPower(void *);
     extern u8 Player_GetRunSpeed(void *);
     void *p = *(void **)(gMatch + 0x19F10);
@@ -1679,9 +1643,6 @@ s32 CpuBat_RollPushBunt(void) {
 /* The computer batter decides whether to show a bunt and then swing. */
 s32 CpuBat_ChooseBluffBunt(void) {
     extern void *gAtBat[];
-    extern s8 Player_HasSprayHitterTrait(void *);
-    extern s8 Player_HasPowerHitterTrait(void *);
-    extern s8 Player_GetSwingTrait(void *);
     extern u8 CpuBat_RollBluffBunt(void);
     extern u8 Player_GetPower(void *);
     u8 *g = (u8 *)gAtBat[0];
@@ -1948,8 +1909,6 @@ s32 CpuBat_JudgesBall(void) {
     return 0;
 }
 
-extern s32 Rand_Percent(s32);
-s8 Player_HasTwoStrikeWeaknessTrait(void *arg0);
 /* On the easy levels, rolls whether the computer batter swings even seeing that it is a ball. */
 s32 CpuBat_RollChase(void) {
     static const u8 oddsNormal[4] = { 35, 20, 10, 0 };
@@ -2122,10 +2081,6 @@ void CpuBat_RecognizeAtRelease(void) {
 #pragma fp_contract reset
 
 #pragma fp_contract on
-extern s8 Player_HasPowerHitterTrait(void *);
-extern s8 Player_HasHitForAvgTrait(void *);
-extern s8 Player_GetBuntTrait(void *);
-extern s8 Player_HasTwoStrikeWeaknessTrait(void *);
 s32 CpuBat_RollSpotSlowPitch(void);
 /* Tells whether the batter is one who looks for the long ball. */
 s32 Bat_IsPowerBatter(void) {
@@ -2491,7 +2446,6 @@ void CpuBat_HoldBunt(void) {
 
 /* The computer batter bunts towards third base. */
 void CpuBat_BuntToThird(void) {
-    extern f32 Rand_AroundZero(f32);
     extern void CpuBat_HoldBunt(void);
     u8 *base = (u8 *)gAtBat[0];
     if (*(s32 *)(base + 0x37644) > 6) {
@@ -2505,7 +2459,6 @@ void CpuBat_BuntToThird(void) {
 
 /* The computer batter bunts towards first base. */
 void CpuBat_BuntToFirst(void) {
-    extern f32 Rand_AroundZero(f32);
     extern void CpuBat_HoldBunt(void);
     u8 *base = (u8 *)gAtBat[0];
     if (*(s32 *)(base + 0x37644) > 6) {
@@ -2566,9 +2519,6 @@ s32 CpuBat_RollSpotMovingPitch(f32 arg1, f32 arg2) {
 
 /* Tells the machine's pitcher whether the batter is so much better than the next one that a walk is worth it. */
 u8 CpuPitch_IsWalkWorthIt(void) {
-    extern s32 Match_IsFullMatch(void);
-    extern s8 Player_HasPowerHitterTrait(void *);
-    extern s8 Player_HasHitForAvgTrait(void *);
     u16 v;
 
     if (!Match_IsFullMatch()) {

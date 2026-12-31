@@ -4,6 +4,15 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/league/league_flow.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_card.h"
+#include "game/season/draft_prospects.h"
+#include "game/season/menu/season_team_picker.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/team_player_info_list.h"
+#include "game/ui/scroll_window.h"
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 struct SeasonDayTask {
@@ -76,7 +85,6 @@ public:
 };
 typedef void (Obj5E6988::*Obj5E6988Fn)();
 #pragma cplusplus reset
-extern void *Window_New(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -84,12 +92,8 @@ extern void __destroy_arr(void *, void *, s32, s32);
 extern void EventPanel_Create();
 extern void EventPanel_Destroy(void *, int);
 extern void WindowHolder_Destroy();
-extern void PlayerRowHolder_Destroy();
-extern void PlayerRowHolder_InitNull();
-extern void EventPanel_LoadFiles();
 extern void WindowHolder_Init();
 extern void PictureHolder_Destroy();
-extern void PictureHolder_InitNull();
 extern void *lbl_1_data_1529A8[];
 void *DraftPicksPanel_Create(void *arg0, int arg1, int arg2);
 
@@ -97,7 +101,6 @@ void *DraftPicksPanel_Create(void *arg0, int arg1, int arg2);
 
 #pragma dont_inline reset
 
-extern void SeasonMessage_GetQueue(void);
 extern void *MessageQueue_GetDetails();
 extern void *WindowHolder_Access(void *);
 extern void *PlayerRowHolder_Get(void *);
@@ -197,19 +200,15 @@ __declspec(section ".rodata") static P5E73AC k20 = { 0x40000090, 0x40000094 };
 __declspec(section ".rodata") static P5E73AC k28 = { 0x40000080, 0x40000084 };
 __declspec(section ".rodata") static Q5E73AC k30 = { { { 0x40000070, 0x40000078 }, { 0x40000074, 0x4000007C } } };
 __declspec(section ".rodata") static C5E73AC kc = { { 1, 0, 1 } };
-extern "C" void EventPanel_Build(void *);
-extern "C" void *TalkPanel_GetContent(void *);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern "C" void *Window_New(void *);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void Window_AddPanelByPair(void *, s32, void *, s32, s32);
 extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void PictureHolder_Set(void *, void *);
 extern "C" void *PictureHolder_Access(void *);
-extern "C" void *PlayerNameCard_New(void *);
 extern "C" void PlayerRowHolder_Set(void *, void *);
 extern "C" void PlayerNameCard_PlacePartsAt(void *, void *, void *);
 extern "C" void DraftPicksPanel_Build(S5E73AC *self) {
@@ -347,22 +346,8 @@ extern "C" void TalkCalls_IsDone(V5E7870 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void fn_1_457928(void);
-extern void UpdateTask_End_4B1C(void);
-extern void InsertPanel_Update(void);
-extern void InsertPanel_StepNone(void);
-extern void InsertPanel_StepDone(void);
-extern void InsertPanel_FreeFiles(void);
-extern void InsertPanel_IsStepDone(void);
-extern void fn_1_5E2AC4(void);
 extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_UpdateOpen(void);
-extern void TalkPanel_StepLeave(void);
-extern void TalkPanel_StartEnter(void);
-extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
-extern void TalkPanel_HasMorePages(void);
-extern void TalkPanel_NeedsAccept(void);
 void *lbl_1_data_1529A8[24] = {
     0, 0, (void *)DraftPicksPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
     (void *)DraftPicksPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,

@@ -1,5 +1,11 @@
 /* Functions from 0x80010DEC to 0x80011CDC, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/depth_clear.h"
+#include "engine/gfx/gfx.h"
+#include "engine/gfx/random.h"
+#include "engine/math/mtx.h"
+#include "engine/model/shape.h"
+#include "engine/sound/sound_director.h"
 
 typedef struct Unk80011Entry {
     void **vtbl;
@@ -45,15 +51,11 @@ s32 Sound_Create(void);
 extern s32 gGraphics;
 extern s32 gPad;
 s32 Node_Init(void *);
-s32 Display_GetNode(void);
 void Node_Attach(s32, s32);
 void fn_80051468(s32, s32);
-void fn_8002250C(void);
 void Sound_LoadOutputMode(s32);
 void fn_80010FA4(void);
-void Random_Init(void);
 void *ModelNode_Init(void *);
-void *Mtx_SetIdentity(void *);
 void Memory_Delete(void *);
 void Memory_DeleteArray(s32);
 void Memory_Free(s32);
@@ -207,7 +209,6 @@ s32 Clock_GetDate(u16 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Gfx_WaitDrawDone(s32);
 extern "C" void *Memory_NewArray(s32);
 extern "C" Unk80011Entry *__construct_new_array(void *, void *, void *, s32, s32);
 extern "C" void __destroy_new_array(void *, void *);
@@ -638,8 +639,6 @@ s32 SkinModel_LoadBoneMatrices(void *arg0, s32 arg1, s32 *__restrict arg2, s32 a
 
 
 
-extern void Node_EndDraw(void);
-extern void Node_Insert(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);

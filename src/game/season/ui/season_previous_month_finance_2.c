@@ -7,8 +7,20 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-
-int Season_GetUserLeague();
+#include "engine/math/math.h"
+#include "engine/system/scene.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_talk_stage.h"
+#include "game/season/day_simulator.h"
+#include "game/season/draft_prospects.h"
+#include "game/season/menu/season_growth_menu.h"
+#include "game/season/menu/season_options_menu.h"
+#include "game/season/menu/team_entry_menu.h"
+#include "game/season/message_queue.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/season/season_scenes.h"
+#include "game/season/season_setup_and_calendar.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 
@@ -60,7 +72,6 @@ struct Ptr68105CB { VObjDel44E4D4 *p; inline ~Ptr68105CB() { if (p != 0) delete 
 
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
-extern void Screen_SetState(void *, int);
 /* lbl_1_data_15DF18 is six variables: start scale, end scale and frames of two animations */
 extern double cos(double);
 extern u32 PlayerTable_GetMainPosition(u16);
@@ -111,10 +122,7 @@ typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
-void *TalkLog_Get(void);
-void *Season_GetUserTeam(void);
 extern void TalkLog_SetEnabled(void *, s32);
-extern void Screen_SetState(void *, int);
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
 typedef struct AbilityReview {
     s32 score;
@@ -125,10 +133,6 @@ typedef struct AbilityReview {
     s32 highStat;
     s32 highRank;
 } AbilityReview;
-extern void OfficeMenu_ChangePanel(void *);
-extern void OfficeMenu_SetStep(void *, s32);
-
-void* SeasonMessage_GetQueue(void);
 
 #define N_COLOR(n) (*(s32 *)((n) + 0x148))
 #define N_PAR(n) (*(u8 **)((n) + 0x14C))
@@ -142,7 +146,6 @@ static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus on
 
 /* split prep (SeasonOptionsMenu_Create): */
-void* SeasonGrowthMenu_Destroy(void* arg0, int arg1);
 
 #pragma cplusplus on
 
@@ -168,11 +171,6 @@ _1_649724(void *, Unk54CB10);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-extern "C" Blk20 *Postseason_GetMvp(void);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 struct Obj64A8B8 {
@@ -289,12 +287,8 @@ void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 
 #pragma cplusplus reset
 
-extern void *SeasonGrowthMenu_Destroy(void *, int);
-
 #pragma cplusplus on
-extern "C" void Math_SetRect(f32 *, f32, f32, f32, f32);
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
-extern "C" void *Season_GetUserTeam(void);
 
 #pragma cplusplus reset
 
@@ -359,7 +353,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-
 void Math_ClearVec4(void *);
 #pragma dont_inline on
 
@@ -393,10 +386,6 @@ extern s32 Input_IsDeletePressed(s32);
 extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void Screen_SetState(void *, int);
-extern void OfficeMenu_UpdateHelp(u8 *);
-extern void *OfficeActions_GetRootNode(u8 *);
-extern u8 OfficeActions_IsSubmenuMoving(u8 *);
 void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_MoveActionUp(void *);
     extern int OfficeActions_MoveActionDown(void *);
@@ -477,7 +466,6 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec657C18;
 
 #pragma cplusplus reset
 
-
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
@@ -505,7 +493,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 #pragma cplusplus on
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
-extern "C" void Screen_SetState(void *, int);
 
 #pragma cplusplus reset
 
@@ -545,9 +532,6 @@ struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-void Scene_Init(void *);
-void Camera_Create(void *);
 
 #pragma dont_inline on
 
@@ -710,9 +694,6 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-extern void Screen_SetState(void *, int);
 
 #pragma cplusplus on
 struct V661980 { virtual void v08(s32, s32); };
@@ -981,8 +962,6 @@ void *Text_GetSeasonText(s32, s32);
 
 #pragma cplusplus reset
 
-extern void TeamEntryMenu_PlaceSelectionCursor(void *, s32);
-
 extern u8 *Arrange_GetSlot(s32);
 #pragma dont_inline on
 
@@ -1134,8 +1113,6 @@ inline Table66E354 *copyTable66E354(Table66E354 *dst, const Table66E354 *src) {
 
 #pragma dont_inline reset
 
-void* Season_GetUserTeam(void);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1175,8 +1152,6 @@ void* Season_GetUserTeam(void);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern void *Season_GetUserTeam(void);
 
 #pragma dont_inline on
 
@@ -1218,8 +1193,6 @@ typedef struct LineupPair672 {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-void* Season_GetUserTeam(void);
 
 #pragma legacy_struct_alignment on
 
@@ -1311,7 +1284,6 @@ void tmp_b(void *arg0, int arg1) {
     }
 }
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -1322,8 +1294,6 @@ void tmp_b(void *arg0, int arg1) {
 
 #pragma dont_inline reset
 
-void Finance_AddIncome(s32, s32);
-
 #pragma push
 #pragma dont_inline on
 
@@ -1332,8 +1302,6 @@ void Finance_AddIncome(s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void InsertPanel_Destroy(void *, int);
 
 #pragma push
 #pragma opt_optimizecontrolflow off
@@ -1377,7 +1345,6 @@ void *ConfettiPanel_New(void *arg0, int arg1, int arg2) {
     return p;
 }
 
-extern void Math_SetRect(f32 *, f32, f32, f32, f32);
 extern void *Confetti_New(void *, void *, s32, f32 *);
 void PaperEffect_SetSettles(u8 *arg0, u8 arg1);
 void ConfettiPanel_Build(u8 *arg0) {
@@ -1514,24 +1481,11 @@ void* SeasonMessage_PayReward(void* kind_) {
     }
 }
 
-extern void MessageQueue_Clear(void*);
 void SeasonMessage_FlushQueue(void) { MessageQueue_Clear(SeasonMessage_GetQueue()); }
 
 #pragma cplusplus on
 #pragma function_align 4
 
-extern "C" void fn_1_457928(void);
-extern "C" void InsertPanel_StepNone(void);
-extern "C" void InsertPanel_StepEnter(void);
-extern "C" void InsertPanel_StepShown(void);
-extern "C" void InsertPanel_StepLeave(void);
-extern "C" void InsertPanel_StepDone(void);
-extern "C" void InsertPanel_FreeFiles(void);
-extern "C" void InsertPanel_TurnPage(void);
-extern "C" void InsertPanel_IsStepDone(void);
-extern "C" void fn_1_5E2AC4(void);
-extern "C" void fn_1_5E2AC8(void);
-extern "C" void fn_1_5E2AF0(void);
 void *lbl_1_data_15DE38[3] = { 0, (void *)0xffffffff, (void *)ConfettiPanel_StepNone };
 void *lbl_1_data_15DE44[3] = { 0, (void *)0xffffffff, (void *)ConfettiPanel_StepEnter };
 void *lbl_1_data_15DE50[24] = {

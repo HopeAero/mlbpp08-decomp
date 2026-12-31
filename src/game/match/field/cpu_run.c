@@ -5,6 +5,10 @@
 #include "game/match/field/fielder_speed_and_look.h"
 #include "game/match/field/play_calls.h"
 #include "game/match/field/runner.h"
+#include "game/league/league_info_menus.h"
+#include "game/league/league_options_menu.h"
+#include "game/model/model.h"
+#include "game/system/mode_checks_and_memory.h"
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 typedef struct T398330_A { u32 a, b, c; } T398330_A;
 typedef struct T398330_B { u32 a, b; } T398330_B;
@@ -477,7 +481,6 @@ public:
 
 #pragma dont_inline reset
 
-void* League_GetSaveData(void);
 
 /* NONMATCHING: the two-word rodata copy differs by one addi. */
 
@@ -584,7 +587,6 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma peephole reset
 
-extern s32 LeaguePlayoff_HasMatch(s32, s32, s32);
 static inline s32 fn_1_39E4DC_Row(s32 i, s32 base) {
     s32 j;
     for (j = 0; j < 2; j++) {
@@ -1065,7 +1067,6 @@ static inline void fn_1_3D248C_Add2(float add) {
 
 #pragma dont_inline reset
 
-extern u32 FieldModel_GetMotion(void *, s32, s32);
 
 #pragma opt_optimizecontrolflow off
 static inline u32 Id3D567C(u32 i) {
@@ -1466,7 +1467,6 @@ typedef struct Rules3EF434 {
 /* the same two, as the code about the ball reads them */
 #define ballPlay3EF434 (*(const Play3EF434 *const *)&gField)
 #define ballRunner3EF434 ((Runner3EF434 *)gCurrentRunner)
-u32 Rand_Get(void);
 #pragma dont_inline off
 #pragma inline_depth(8)
 /* every other frame: the buttons that send the runner on */

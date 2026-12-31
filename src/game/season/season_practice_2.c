@@ -5,17 +5,24 @@
 #include "unk8003E330.h"
 #include "pair.h"
 #include "game/match/hud/pause_stats.h"
-extern void *SeasonAutoPractice_Get(void);
-extern void SeasonAutoPractice_Open(void);
-extern void SeasonAutoPractice_Close(void);
+#include "game/league/league_stats_menu.h"
+#include "game/life/life_debut_scene.h"
+#include "game/roster/packed_player.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_pack.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/day_simulator.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/ui/season_practice_board.h"
+#include "game/season/ui/season_practice_panels.h"
+#include "game/season/ui/season_register_page.h"
+#include "game/success/success_mates.h"
 extern s32 SeasonAutoPractice_Choose(void *, s32, s32);
 extern void *SeasonPracticeManager_GetRecord(void *, u32);
 typedef struct { s32 id; s32 val; } Pair6BE8C0;
 typedef struct { Pair6BE8C0 e[3]; } Tbl6BE8C0;
 extern void *lbl_1_data_161E30[];
-extern void ListCursor_Create(void *);
-extern s32 ListCursor_GetIndex(void *);
-extern int SeasonShopItem_IsOwned(void *);
 #pragma cplusplus on
 class Obj6BD6D0 {
 };
@@ -34,8 +41,6 @@ public:
 };
 #pragma cplusplus reset
 extern void *PlayerTable_GetById(u16);
-extern void *Player_Create(void *);
-extern void *Player_Destroy(void *, int);
 extern void *memset(void *, int, unsigned long);
 
 
@@ -258,13 +263,11 @@ extern u8 PackedPlayer_GetMainPosition(void *);
 
 int SeasonRegisterListIter_NotEqual(void *, void *);
 s32 SeasonRegisterList_GetCount(void *);
-extern void Roster_DeletePlayer(void *, u32);
 extern void *Roster_GetManager(void);
 void *SeasonRegisterListIter_Next(void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void ListCursor_Destroy(void *, int);
 
 #pragma cplusplus reset
 
@@ -281,7 +284,6 @@ extern "C" void ListCursor_Destroy(void *, int);
 
 #pragma global_optimizer reset
 #pragma fp_contract reset
-extern s32 ListCursor_GetIndex(void *);
 
 #pragma opt_common_subs off
 
@@ -301,7 +303,6 @@ extern s32 ListCursor_GetIndex(void *);
 #pragma opt_lifetimes reset
 #pragma dont_inline reset
 
-extern void *Season_GetUserTeam(void);
 extern s32 Roster_CountPlayers();
 extern s32 SeasonPractice_IsInGroupAt(s32);
 extern s32 SeasonPractice_HasPlayerAt(s32);
@@ -309,7 +310,6 @@ extern s32 SeasonPractice_GetPlayerAt(s32);
 extern s32 SeasonPractice_GetGroupAt(s32);
 extern void Friendship_AddPoints(s32, s32, s32);
 
-extern int SeasonShopItem_IsOwned(void *);
 
 #pragma opt_optimizecontrolflow off
 int Friendship_GetLevel(u16 arg0, u16 arg1);
@@ -352,12 +352,6 @@ void Friendship_RaiseInGroups(void) {
     }
 }
 
-extern void *NumberMap_Create(void *);
-extern void NumberMap_Insert(void *, void *, void *, void *);
-extern void NumberMap_End(void *, void *);
-extern void NumberMap_Find(void *, void *, void *);
-extern int NumberMap_AreDifferent(void *, void *);
-extern void NumberMap_Destroy(void *, int);
 s32 Friendship_CountPairs(s32 arg0) {
     u8 set[4];
     u8 t14[4];
@@ -394,14 +388,12 @@ s32 Friendship_CountPairs(s32 arg0) {
 }
 
 void SeasonPractice_DropLockedPractices(void) {
-    extern void *Season_GetUserTeam(void);
     extern s32 Roster_CountPlayers();
     extern s32 fn_1_107A00(void *, s32, s32);
     extern void *SeasonPracticeManager_GetRecord(void *, u32);
     extern s32 SeasonPractice_GetKind(s32);
     extern s32 SeasonPracticeRecord_IsInGroup(void *);
     extern void SeasonPracticeManager_LeaveGroup(void *, u32);
-    extern int SeasonShopItem_IsOwned(void *);
     extern const s32 lbl_1_rodata_444D8[];
     typedef struct { s32 id; s32 val; } Ent;
     typedef struct { Ent e[4]; } Tbl;
@@ -436,15 +428,11 @@ void SeasonPractice_DropLockedPractices(void) {
 }
 #pragma dont_inline on
 int Season_GetYearIndex();
-int Season_GetUserLeague();
 int Season_CountLeagueTeams();
-int Season_GetUserDivision();
 int Season_CountDivisionTeams();
 int Standings_GetLeagueRow();
 int Standings_GetDivisionRow();
 int Roster_GetPlayerIdAt();
-int PackedPlayer_IsUsed();
-int PackedPlayer_GetPitchSpeed();
 int PackedPlayer_GetControl();
 int PackedPlayer_GetStamina();
 int PackedPlayer_GetTrajectory();
@@ -646,18 +634,13 @@ void TeamHistoryEntry_SetPower(unsigned int *arg0, int arg1) { struct { unsigned
 
 void TeamHistoryEntry_SetRunSpeed(unsigned int *arg0, int arg1) { struct { unsigned int a:20; unsigned int b:9; unsigned int c:3; } *p = (void *)(arg0 + 2); p->b = Math_LimitTop(arg1, 511); }
 
-extern void *fn_1_61FB30(void);
 extern void fn_1_61FB24(void *);
 extern s32 fn_1_107A00(void *, s32, s32);
 extern s32 Season_CountTeams(void);
 /* A list of s32: constructor, destructor, append, begin, end, compare, value and next. */
-extern void *TeamIdList_Create(void *);
 extern void *TeamIdList_Destroy(void *, int);
 extern void TeamIdList_Add(void *, s32 *);
-extern void TeamIdList_Begin(void *, void *);
-extern void TeamIdList_End(void *, void *);
 extern s32 TeamIdListIter_AreDifferent(void *, void *);
-extern void *TeamIdListIter_GetItem(void *);
 extern void TeamIdListIter_Next(void *);
 extern s32 lbl_1_data_161DF8[2];
 extern void *SeasonPracticeManager_GetRecord(void *, u32);
@@ -666,7 +649,6 @@ extern void SeasonPracticeManager_RemovePlayer(void *, s32, s32);
 extern void *SeasonRegisterList_Create(void *);
 extern void *lbl_1_data_161E3C[];
 void *SeasonRegisterList_CreateEnd(void *arg0);
-extern void ListCursor_Create(void *);
 void TeamHistoryEntry_SetArmStrength(unsigned int *arg0, int arg1) { struct { unsigned int a:9; unsigned int b:23; } *p = (void *)(arg0 + 3); p->a = Math_LimitTop(arg1, 0x1ff); }
 
 void *SeasonRegisterList_CreateEnd(void *arg0);
@@ -676,7 +658,6 @@ void TeamHistoryEntry_SetFielding(unsigned int *arg0, int arg1) { struct { unsig
 #pragma cplusplus reset
 
 extern void *lbl_1_data_161E00[];
-void *fn_1_4C3268(void *);
 void *SeasonRosterManager_Create(void *arg0) {
     fn_1_4C3268(arg0);
     *(void **)((char *)arg0 + 0x34D0) = ((u8 *)lbl_1_data_161E00);
@@ -912,7 +893,6 @@ void SeasonRegisterList_End(void *arg0, void *arg1) { SeasonRegisterListIter_Set
 int SeasonRegisterListIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
 extern void *lbl_1_data_161E30[];
-void ListCursor_Destroy(void *, int);
 void *SeasonRegisterRoster_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         char tmp[4];
@@ -930,8 +910,6 @@ void *SeasonRegisterRoster_Destroy(void *arg0, int arg1) {
 
 extern void Player_SetRunsBattedIn(void *, int);
 extern void Player_SetHomeRuns(void *, int);
-extern void Player_SetBattingAverage(void *, int);
-extern void Player_SetEarnedRunAverage(void *, int);
 s32 SeasonRegisterList_GetCount(void *arg0);
 void *SeasonRegisterEntry_CreateFrom(u8 *arg0, void *arg1, u16 arg2, u8 arg3);
 void SeasonRegisterEntry_SetMarked(u8 *arg0, u8 arg1);
@@ -1165,11 +1143,8 @@ void SeasonRegisterRoster_SetRoom(u8 *arg0, s32 arg1) {
     }
 }
 
-extern void Player_Pack(void *, void *);
 extern void Player_GetRoleSettings(void *, void *);
-extern u8 Player_GetProYears(void *);
 extern void PackedPlayer_SetRookie(void *, s8);
-extern void fn_1_2B8110(void *, u32);
 extern u16 Roster_RegisterPlayer(void *, void *, void *, s32);
 extern void PackedPlayer_SetId(u16 *, u16);
 extern s32 Contract_CalcSalaryByValue(u16, s32);
@@ -1300,8 +1275,6 @@ int SeasonRegisterLink_DestroyBase(int arg0, int arg1) {
     return arg0;
 }
 
-void *SeasonRegisterPage_Create(void *);
-void SeasonRegisterPage_Build(void *);
 void *SeasonRegisterPage_New(void *arg0) {
     void *p = Memory_New(0x5A0);
     if (p != 0) p = SeasonRegisterPage_Create(p);
@@ -1312,7 +1285,6 @@ void *SeasonRegisterPage_New(void *arg0) {
     return p;
 }
 
-extern void Roster_SetPlayerTeam(void);
 s32 lbl_1_data_161DF8[2] = { 32, 0 };
 void *lbl_1_data_161E00[8] = {
     0, 0, (void *)SeasonRosterManager_CheckPracticeRecords, (void *)Roster_SetPlayerTeam, (void *)SeasonRosterManager_AddPracticeRecord, (void *)SeasonRosterManager_RemovePracticeRecord,

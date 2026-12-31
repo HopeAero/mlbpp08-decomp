@@ -8,6 +8,19 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/form_menu.h"
+#include "game/league/league_stats_menu.h"
+#include "game/life/life_stats_grid.h"
+#include "game/practice/batting_practice_mode.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/season_animated_picture.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/season/ui/team_player_stats_list.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/grid_scroll_list.h"
+#include "game/ui/number_text.h"
 /* Pictures and places of the page (pack 0xC1E). */
 static s32 pagePictures[2] = { 0x400206B8, 0x40020700 };
 s32 titlePicture_14C360[1] = { 0x40020D3C };
@@ -25,8 +38,6 @@ class VC586B94 { public: virtual void v08(s32); virtual void v0c(s32); virtual v
 extern "C" {
 extern void *Window_New(void *);
 extern void *SeasonRosterNameRow_New(void *, s32);
-extern void *SeasonTeamCell_New(void *, s32, s32);
-extern void *PositionBadge_New(void *);
 extern void StatsRowList_Destroy(void *, s32);
 }
 #pragma cplusplus reset
@@ -57,12 +68,7 @@ static inline int Q57CC68_IsSpecial(u8 *arg0, void *p) {
 extern void *lbl_1_data_14C514[];
 extern void PlayerPool_AddLeagueModeTeams(s32 *, s32);
 extern s32 League_GetTeamCount(void);
-extern void IdList_Create(void *);
-extern void fn_1_86644(void *);
-extern void TeamIdList_Begin(void *, void *);
-extern void *TeamIdListIter_GetItem(void *);
 extern void TeamIdListIter_Next(void *);
-extern void TeamIdList_End(void *, void *);
 extern s32 TeamIdListIter_AreDifferent(void *, void *);
 extern u32 Roster_GetTeamSize(void *, s32);
 extern s16 fn_1_107A00(void *, u32, s32);
@@ -103,9 +109,7 @@ public:
     virtual void vf2(int);
 };
 #pragma cplusplus reset
-extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 /* list refreshed by TeamPlayerInfoList_DrawVisibleRows: eleven visible rows, picture ids in pack 0xC1E */
-extern void *GridScrollList_GetNode(void *);
 extern unsigned int Node_IsVisible(void *);
 extern void StatsRowList_DrawVisibleRows(void *);
 extern void *ScrollList_BuildVisibleRange(void *);
@@ -114,8 +118,6 @@ extern void ScrollRangeList_End(void *, void *);
 extern s32 ScrollRangeListIter_NotEqual(void *, void *);
 extern s32 *ScrollRangeListIter_Deref(void *);
 extern void ScrollRangeListIter_Next(void *);
-extern void FormIcon_SetForm(void *, s32);
-extern void SeasonEnergyBar_SetEnergy(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma cplusplus on
@@ -140,7 +142,6 @@ struct Obj58631C {
     void *unk11CC[11];
 };
 #pragma cplusplus reset
-extern void *Season_GetMode(void);
 extern u8 lbl_1_data_14BB30[16];
 
 typedef struct Unk14BB40 {
@@ -265,7 +266,6 @@ extern s32 Roster_CountPlayers();
 #pragma optimize_for_size reset
 
 #pragma cplusplus on
-extern "C" void *Season_GetMode(void);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -327,7 +327,6 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma scheduling reset
 
 #pragma cplusplus on
-extern "C" void *IdList_Destroy(void *, int);
 #pragma dont_inline off
 #pragma inline_depth(8)
 class Obj5809C0 {
@@ -424,7 +423,6 @@ static void Unk14BB40_Call4(Unk14BB40 *entry, s32 key, s32 arg1, u8 arg2);
 
 #pragma dont_inline reset
 
-extern void *Season_GetMode(void);
 
 #pragma cplusplus on
 typedef struct Obj585154 Obj585154;
@@ -629,11 +627,9 @@ typedef struct {
 } Self585E84;
 extern const s32 columnEdges_3AB88[8] ;
 extern "C" {
-void StatsListDisplay_CreatePositionedList(void *);
 void StatsListDisplay_Destroy(void *, s32);
 s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
-void ColumnWidthList_Add(void *, f32 *);
 void SeasonLayout_GetIntegerBounds(V585E84 *, s32, s32, s32);
 s32 Rect_GetHeight(V585E84 *);
 s32 Rect_GetWidth(V585E84 *);
@@ -649,12 +645,9 @@ void *StatsRowList_GetRowWidget(void *, s32, s32);
 s32 Picture_AddEmpty(void *);
 void *FormIcon_New(void *, void *);
 void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void *SeasonEnergyBar_New(void *);
 void ScrollListBase_ShowPageCounter(void *, s32, void *);
 }
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void ScrollListBase_ClearCustomSteps(void);
 extern "C" void ScrollListBase_Init(void);
 extern "C" void ScrollListBase_InitClip(void);
@@ -671,12 +664,6 @@ extern "C" void TabbedScrollList_GetEvent(void);
 extern "C" void TabbedScrollList_IsBusy(void);
 extern "C" void TabbedScrollList_SetEnabled(void);
 extern "C" void fn_1_5449E4(void);
-extern "C" void GridScrollList_IsSliding(void);
-extern "C" void GridScrollList_ShowHeaderCursor(void);
-extern "C" void GridScrollList_EnterHeader(void);
-extern "C" void GridScrollList_WaitEnterHeader(void);
-extern "C" void GridScrollList_SetPosition(void);
-extern "C" void GridScrollList_SetVisible(void);
 extern "C" void TeamPlayerInfoList_BuildColumns(Self585E84 *self, void *arg1);
 extern "C" void TeamPlayerInfoList_DrawVisibleRows(Obj58631C *arg0);
 extern "C" void TeamPlayerInfoList_ClearPlayerRows(u8 *arg0);
@@ -841,7 +828,6 @@ u16 TeamPlayerInfoList_GetSelectedPlayer(u8 *arg0) {
     return *(u16 *)(*(u8 **)(arg0 + ScrollListBase_GetIndex() * 4 + 0xF5C) + 2);
 }
 
-extern void *IdList_Destroy(void *, int);
 
 void TeamPlayerInfoList_ClearPlayerRows(u8 *arg0) {
     *(s32 *)(arg0 + 0xF58) = 0;
@@ -900,11 +886,8 @@ void PlayerPool_Fill(s32 *arg0) {
     }
 }
 
-extern void *TeamIdList_Create(void *);
 extern void *TeamIdList_Destroy(void *, int);
 extern void TeamIdList_Add(void *, void *);
-extern void Season_CollectTeams(void *, s32);
-extern void Season_CollectLeagueTeams(void *, s32);
 extern void Season_CollectDivisionTeams(void *, s32, s32);
 extern void PlayerPool_AddTeams(u8 *, void *);
 extern s32 lbl_1_data_14C510;
@@ -1058,8 +1041,6 @@ void *PlayerNameCard_New(void *arg0) {
 
 extern void *Window_New(void *);
 extern void *SeasonRosterNameRow_New(void *, s32);
-extern void *SeasonTeamCell_New(void *, s32, s32);
-extern void *PositionBadge_New(void *);
 extern "C" void PlayerNameCard_Build(void *arg0) {
     u8 *p = (u8 *)arg0;
     VC586B94 *o;

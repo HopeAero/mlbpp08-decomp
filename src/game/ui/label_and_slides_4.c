@@ -3,6 +3,7 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/success/success_game_over.h"
 extern s32 Slide_ReturnsAtEnd(u8 *);
 void SlideList_SetPlace(int *, int);
 extern u8 lbl_1_data_454D8[];
@@ -209,7 +210,6 @@ void *SlideList_InitEntry(u8 *arg0) {
 }
 #pragma dont_inline reset
 
-extern void *ScrollBar_Create(void *, f32, void *, void *, void *, void *, void *, void *, void *);
 extern void Math_CopyPoint(void *, void *);
 extern void *lbl_1_data_45518[];
 extern void *SlideList_DestroyNodeBase(void*, int);

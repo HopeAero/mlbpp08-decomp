@@ -3,6 +3,10 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/model/model.h"
+#include "game/model/model_set.h"
+#include "game/sound/commentary_queue.h"
 
 
 extern void *lbl_1_data_26B28[4];
@@ -14,7 +18,6 @@ typedef struct Obj175DBC {
 extern void *FileData_LoadPalette(void *, s32);
 extern void *ModelFiles_Get(void);
 extern void ModelFiles_ReleaseMemory(void);
-extern void MotionFiles_ReleaseMemory(u8 *);
 extern void ModelFiles_ReleaseList(void *, s32);
 void File_IsRequestReady(void *arg0);
 typedef f32 Vec177C88[4] __attribute__((aligned(16)));
@@ -32,7 +35,6 @@ typedef struct Unk175BC4 {
 s32 File_HasRequest(void *arg0);
 void File_ReleaseRequest(void *arg0);
 
-void* MotionFiles_Get(void);
 extern void* gMotionFiles[];
 /* Gives the keeper of the motions of batter, pitcher, catcher and umpire. */
 void* MotionFiles_Get(void) { return gMotionFiles[0]; }
@@ -42,11 +44,9 @@ extern void File_InitRequest(void *);
 extern void FilePool_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void BattingForm_Create(void);
-extern void BattingForm_Destroy(void);
 extern void BatterSharedMotions_Create(void *);
 extern void BatterExtraMotions_Create(void *);
 extern void PitchingForm_Create(void);
-extern void PitchingForm_Destroy(void);
 extern void CatcherMotions_Create(void *);
 extern void UmpireMotions_Create(void *);
 /* Prepares the keeper of motions: nine batting forms, four pitching forms and the shared ones. */
@@ -263,7 +263,6 @@ s32 Look_GetLifeEyeColorFile(void)
     return 0xF7B;
 }
 
-extern int Model_AreFacesOn(void);
 extern s32 lbl_1_data_26A88[16];
 extern s32 lbl_1_data_26AC8[16];
 /* Tells which colours of the MLB Life file go with a character's skin and eyes. */
@@ -274,7 +273,6 @@ s32 Look_GetLifeEyeColorPicture(s32 arg0) {
     return lbl_1_data_26AC8[arg0];
 }
 
-void* CharacterViews_Get(void);
 extern void* gCharacterViews[];
 /* Gives the group of characters shown by a menu. */
 void* CharacterViews_Get(void) { return gCharacterViews[0]; }
@@ -311,8 +309,6 @@ void *CharacterViews_Create(void *arg0, s32 arg1) {
 }
 #pragma pop
 void Model_LoadFiles(void *, s32);
-void *CharacterView_Create(void *, s32, s32);
-void CharacterView_SetVisible(void *, u8);
 /* Asks for the pieces of the characters a menu shows. */
 void CharacterViews_LoadFiles(void)
 {

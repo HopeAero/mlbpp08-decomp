@@ -8,6 +8,11 @@
 #include "engine/2d/pane.h"
 #include "game/match/hud/lineup_intro_colors.h"
 #include "game/match/match_setup.h"
+#include "engine/file/file_data.h"
+#include "game/menu/boot_scene.h"
+#include "game/model/model_files.h"
+#include "game/roster/player_card.h"
+#include "game/system/mode_checks_and_memory.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -34,8 +39,6 @@ static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
         (dst) = cur_ / len_;                            \
     }
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *FileData_LoadPalette(s32, u32);
-extern s32 Match_IsPracticeMode(void);
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
@@ -144,7 +147,6 @@ extern "C" void Picture_SetPalettes(void *, void *);
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *FileData_LoadPalette(s32, u32);
 /* hangs the parts of the chart from its parent and gives them their images */
 
 #pragma cplusplus reset
@@ -201,12 +203,6 @@ static inline void moveTo_8930C(NameLabel_8930C *self, f32 x, f32 y) {
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-
-#pragma cplusplus on
-extern "C" void *FileData_LoadPalette(s32, u32);
-
 #pragma cplusplus reset
 
 /* column and row of each digit in its image */
@@ -356,11 +352,7 @@ struct Field_8A728 {
     u8 pad0[0x2230];
     Runner_8A728 runners[4];
 };
-extern "C" int Uniform_FindHomeVariant(int);
-extern "C" int Practice_IsFielding(void);
-extern "C" int Practice_IsFullBatting(void);
 extern "C" int Team_HasOwnUniform(void *);
-extern "C" int Team_IsMii(u8);
 #define FIELD_8A728 gField
 #define MATCH_8A728 gMatch
 #define TEAMS_8A728 (*(u8 **)(MATCH_8A728 + 0x19EF0))
@@ -477,7 +469,6 @@ extern "C" void RunnerMarkers_SetVisible(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void UpdateTask_End_4B1C(void);
 u32 lbl_1_data_9470[32] = {
     0x40047ca0, 0x400cf400, 0x400cf440, 0x400cf480, 0x400cf4c0, 0x400cf500, 0x400cf540, 0x400cf580, 0x400cf5c0,
     0x400cf600, 0x400cf640, 0x400cf680, 0x400cf6c0, 0x400cf700, 0x400cf740, 0x400cf780, 0x400cf7c0, 0x400cf800,

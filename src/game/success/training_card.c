@@ -5,6 +5,8 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/roster/pitch_chart.h"
+#include "game/system/mode_checks_and_memory.h"
 
 extern void Layout_LoadPoint(f32 *, void *, void *);
 extern void Pane_SetPos(void *, f32 *);
@@ -17,7 +19,6 @@ class V226668 { public: virtual void vf08(); virtual void vf0C(); virtual void v
 extern u8 lbl_1_bss_BA58[232];
 extern void *lbl_1_data_5FAF0[];
 #pragma dont_inline on
-extern s32 Rand_Range(s32);
 
 #pragma opt_propagation off
 
@@ -471,7 +472,6 @@ s32 TrainingCard_IsSuccessShown(s32 arg0) {
 }
 #pragma dont_inline reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

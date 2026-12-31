@@ -8,6 +8,10 @@
 #include "engine/2d/pane.h"
 #include "game/match/field/play_scene.h"
 #include "game/match/match_heroes_and_sides.h"
+#include "game/profile/profile_match.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/panel.h"
 #pragma cplusplus on
 struct V9183CObj {
     virtual void vf08();
@@ -415,7 +419,6 @@ static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
 s32 Match_IsLifeMode(void);
 
 #pragma cplusplus on
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void *Label_Add(void *, s32, u16);
 
 #pragma cplusplus reset
@@ -1197,10 +1200,8 @@ extern "C" void FeatBanner_Show(FeatBanner_A73FC *self) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-extern "C" void *Screen_CreatePanel(void *, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *Label_Add(void *, s32, u16);
-extern "C" void Text_SetLineSpacing(void *, s32);
 extern u32 lbl_1_rodata_14CE8;
 /* Creates the window, two names and two lines of text of the banner. */
 void FeatBanner_Build(void *arg0) {
@@ -1246,13 +1247,11 @@ void FeatBanner_Build(void *arg0) {
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-extern s32 Font_GetLetterWidth(s32, s32);
 extern const u16 lbl_1_rodata_14CF2;
 /* a sentence is made of up to six parts: nothing, a fixed text or the number */
 typedef struct { s32 kind; u16 *text; } A8AB8_Part;
 typedef struct { A8AB8_Part part[6]; } A8AB8_Sentence;
 extern A8AB8_Sentence lbl_1_data_BB18[];
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

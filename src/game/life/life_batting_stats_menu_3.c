@@ -6,6 +6,15 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_batting_stats_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Math_CopyVec4_F118(void *, void *);
 void Screen_AddTitleAt(void *, f32, f32, s32, s32);
@@ -13,21 +22,12 @@ extern void SurfBuilder_AddFromFile(s32, s32, s32);
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
-void ListCursor_InitLine(void *, s32, s32, s32);
 void LifeContactMenu_Build(void *);
 extern void CursorFrame_FitPictureFromFile(void *, s32, void *, s32);
 extern void *CursorFrame_New(s32, s32);
 extern void Math_ClearVec4(void *);
-extern s32 Screen_GetLayer(void *, s32);
 void Math_ClearVec4(void *);
-extern void *SeasonScreen_Create(void *);
-extern void ListCursor_Create(void *);
-extern void ListCursor_Destroy(void *, s32);
-extern void SeasonScreen_Destroy(void *, s32);
 extern void SeasonScreen_Build(void *);
-extern void Screen_SetState(void *, s32);
-extern void fn_1_E4D1C(void *);
-extern s32 ListCursor_GetIndex(void *);
 #pragma cplusplus on
 class Obj425D84 {
 public:
@@ -61,10 +61,7 @@ public:
 
 
 extern void SeasonScreen_Init(void *);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 extern void SeasonScreen_Refresh(void *);
-extern void fn_1_17308(void *);
 
 #pragma cplusplus reset
 
@@ -75,65 +72,24 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
-extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" void Screen_SetState(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus off
 #pragma opt_common_subs off
 #pragma fp_contract off
 #pragma ppc_iro_level 0
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 
 #pragma pop
 
@@ -200,7 +156,6 @@ static inline void on426898(void *p, s32 v) { ((O426898 *)p)->v10(v); }
 #pragma dont_inline on
 
 extern void *lbl_1_data_1357F8[];
-void *LifeContactMenu_Create(void *arg0);
 
 /* Starts the screen of friends and acquaintances. */
 void *LifeContactMenu_Create(void *arg0) {
@@ -284,8 +239,6 @@ void LifeContactMenu_BuildStep(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void Screen_SetState(void *, s32);
 extern "C" s32 LifeContactPanel_AreFacesReady(void *);
 extern "C" void LifeContactPanel_SetFaceVisible(void *, s32, u8);
 extern "C" void LifeContactPanel_SetFollowsCursor(void *, s32);

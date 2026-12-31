@@ -6,6 +6,14 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_player.h"
+#include "game/life/life_player_sheet_menu.h"
+#include "game/menu/shop_item_rows.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -31,7 +39,6 @@ typedef struct {
     u32 a74_0 : 1, a74_1 : 2, : 4, a74_7 : 3, a74_10 : 1, : 1, a74_12 : 2, : 18;
     u32 : 6, a78_6 : 8, a78_14 : 8, a78_22 : 8, : 2;
 } Flags4ADD94;
-extern s32 LifeSeason_GetStartKind(void);
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
 static inline u32 GetFlag70_19(Fn4A2A60Obj *p) { return PlayerFlags(p)->a70_19; }
@@ -54,7 +61,6 @@ static inline void SetStat4ADD94(Stats4ADD94 *s, s32 i, u8 v) { s->v[i] = v; }
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void Pane_Draw(void *);
 static inline s32 get49C420(s32 *p) { return p[3]; }
@@ -67,7 +73,6 @@ extern void LifeProfileFrame_BuildPicture(void *);
 extern void LifeProfileFrame_BuildData(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Layout_LoadPoint(f32 *, s32, s32);
-extern void *Screen_CreatePanel(void *, s32);
 extern void Math_ClearVec4(void *);
 extern s32 Pane_SetPos();
 
@@ -88,10 +93,6 @@ public:
 struct Obj49D89C { char pad[0xE0]; VObj49D7B0 sub; };
 #pragma cplusplus reset
 extern u16 PackedPlayer_GetUniformNumber(void *);
-extern s32 LifeSeason_GetStartKind(void);
-void *Life_GetPlayerRecord(void);
-u8 Life_GetYearsWithTeam(void);
-s32 Life_GetPlayerAge(void);
 
 
 #pragma use_lmw_stmw on
@@ -387,18 +388,13 @@ extern "C" {
 u8 PackedPlayer_GetMainPosition(void *);
 u8 PackedPlayer_GetThrowingHand(void *);
 u8 PackedPlayer_GetBattingSide(void *);
-u8 PackedPlayer_GetProYears(void *);
 u16 PackedPlayer_GetBattingForm(void *);
 u16 PackedPlayer_GetPitchingForm(void *);
 u16 PackedPlayer_GetBirthYear(void *);
 u16 PackedPlayer_GetBirthMonth(void *);
 u16 PackedPlayer_GetBirthDay(void *);
-s32 ShopItem_GetNameIndex(void *);
 s32 ShopItem_GetNamePicture(s32);
 void *ShopItem_Get(s32);
-s32 ShopItem_FindByPitchingForm(s32);
-s32 ShopItem_FindByBattingForm(s32);
-void NumberText_SetPlaces(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetUniformNumber(void *, s32, s32);
 void NumberText_SetSymbol(void *, s32);
@@ -605,7 +601,6 @@ extern "C" void LifeProfileFrame_BuildData(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_13D018[16] = {

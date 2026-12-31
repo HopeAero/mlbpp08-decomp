@@ -2,6 +2,13 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
+#include "engine/gfx/texture_scroll.h"
+#include "engine/math/mtx.h"
+#include "engine/scene/node3d.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/stadium.h"
 
 extern void Node3D_SetChanged(void *, s32);
 
@@ -17,7 +24,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 }
 #pragma cplusplus reset
 
-extern void Stadium_HideUnseenParts(void *);
 extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
@@ -33,17 +39,12 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
-extern void Stadium_Build();
-extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
 extern void PlayCamera_StartHomeRunTrot(void *);
 extern void PlayCamera_UpdateHomeRunTrot(void *);
 extern void *lbl_1_data_1667F0[];
 typedef struct { u32 a, b, c; } Vec3u;
-extern void Stadium_Release(void *);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -58,7 +59,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
@@ -122,7 +122,6 @@ typedef struct O6FBC80 O6FBC80;
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-extern void PieceMesh_Init(void *);
 extern void ModelNode_Init(void *);
 
 static inline s32 fn_1_6FCECC_init(u8 *p) {
@@ -288,8 +287,6 @@ public:
     virtual void vf10(s32 a);
 };
 #endif
-extern "C" void Stadium_HideUnseenParts(void *);
-extern "C" void Stadium_Update(void *);
 
 #pragma cplusplus reset
 
@@ -323,7 +320,6 @@ extern "C" void Stadium_Update(void *);
 
 #pragma dont_inline reset
 
-extern void Stadium_HideUnseenParts(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -342,7 +338,6 @@ public:
 
 #pragma dont_inline reset
 
-extern "C" void Stadium_HideUnseenParts(void *);
 
 extern "C" FieldVec Vec_Add(const FieldVec &, const FieldVec &);
 
@@ -401,7 +396,6 @@ struct SpinVec {
 struct SpinItem { u8 pad[0x53]; u8 slot; };
 struct SpinPanel { u8 pad0[0x5C4]; s32 loadState; u8 pad5C8[0x5F0 - 0x5C8]; void **list; u8 pad5F4[0x6B4 - 0x5F4]; SpinItem *items; u8 pad6B8[0x838 - 0x6B8]; s32 *count; s32 cabins[8]; s32 wheel, wheelTwin, ship, shipTwin; f32 shipSwingSpeed; u8 pad870[0x880 - 0x870]; SpinVec cabinArm; };
 extern "C" {
-extern void Node3D_SetMode(void *, s32);
 extern SpinVec *Node3D_GetRotation(void *);
 extern SpinVec *Node3D_GetPosition(void *);
 extern void Node3D_SetRotation(void *, SpinVec *);
@@ -448,13 +442,9 @@ extern "C" void Org05Stadium_Build(SpinPanel *self) {
 #pragma cplusplus on
 struct Mtx70540C { f32 m[3][4]; } __attribute__((aligned(16)));
 extern "C" {
-extern void Stadium_Update(void *);
-extern void Node3D_AddRotationZ(void *, f32);
-extern void Mtx_SetIdentity(Mtx70540C *);
 extern void Mtx_RotateZ(Mtx70540C *, f32);
 extern SpinVec Mtx_MultVec4(Mtx70540C *, SpinVec *);
 extern void Node3D_SetPosition(void *, const SpinVec &);
-extern f32 Angle_Wrap(f32);
 }
 extern f32 lbl_1_data_1667E8[];
 /* Turns the ferris wheel of the invented stadium with the ferris wheel (file org05) and swings the ship, one
@@ -563,24 +553,8 @@ void Stadium_GetFiles(Vec3u *arg0, s32 arg1) {
     *arg0 = ((Vec3u *)gStadiumFiles)[i];
 }
 
-extern void Stadium_ChangeWind(void);
-extern void Stadium_CreateCrowd(void);
-extern void Stadium_CreateVideoBoard(void);
 extern void Stadium_RunStep(void);
-extern void Stadium_SetClosedRoofLights(void);
-extern void Stadium_SetFloodlightsByTime(void);
-extern void Stadium_SetLampGlowByTime(void);
-extern void Stadium_SetPieceDrawMode(void);
-extern void Stadium_SetShadowsByTime(void);
-extern void Stadium_TintBySky(void);
-extern void Stadium_UpdateScoreboard(void);
 extern void Stadium_WaitFiles(void);
-extern void fn_1_537C5C(void);
-extern void fn_1_6E5AC4(void);
-extern void fn_1_6E5ACC(void);
-extern void fn_1_6E5CE8(void);
-extern void fn_1_6E5CEC(void);
-extern void fn_1_6E82F4(void);
 const f32 lbl_1_rodata_45BE8[2] = { 0.001f, 0.0f };
 f32 lbl_1_data_1667E8[2] = { 0.0001f, 0.0f };
 void *lbl_1_data_1667F0[44] = {

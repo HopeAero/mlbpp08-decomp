@@ -4,6 +4,16 @@
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/condition_and_rotation.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/trade.h"
+#include "game/season/ui/award_display.h"
+#include "game/season/ui/match_display_counter.h"
+#include "game/season/ui/season_animated_picture.h"
+#include "game/season/ui/team_player_info_list.h"
+#include "game/ui/scroll_window.h"
 #define L57B958_DEFINED
 #pragma cplusplus on
 class VObj57979C {
@@ -47,7 +57,6 @@ extern void PlayerPlate_Destroy(void *, int);
 extern void SeasonAnimatedPicture_Finish(void *);
 extern void *SeasonRosterNameRow_Create(void *);
 extern void SeasonPlayerRecord_SetPlayerId(void *, void *);
-extern void SeasonAnimatedPicture_Update(void *);
 extern void SeasonAnimatedBanner_ApplyAnimatedScale(void *);
 #pragma cplusplus on
 struct Ptmf57AF20 { u8 pad[0xFC]; void (Ptmf57AF20::*pmf)(); };
@@ -80,8 +89,6 @@ void MonthIcon_SetMonth(O3A *, s32);
 struct V57A264 { virtual void v0(); virtual void v1(); virtual void vf10(int); };
 struct V57A264A { virtual void v0(); virtual void v1(); virtual void vf10(); };
 #pragma cplusplus reset
-extern s32 AwardEntry_HasTeam(void *);
-extern void *AwardEntry_InitPlayerEntry(void *);
 extern void *PlayerTable_GetById(void *);
 extern void *PlayerTable_GetSavedName(void *);
 extern u8 PackedPlayer_GetPlateBack(void *);
@@ -93,7 +100,6 @@ extern void SeasonPlayerRecord_LoadIdentity(void *, void *);
 extern void MonthlyAwardDisplay_DrawPitchingFigures(void *, void *);
 extern void MonthlyAwardDisplay_DrawBattingFigures(void *, void *);
 extern void MonthlyAwardDisplay_ShowWinnerPlate(void *);
-extern void *Team_GetLeague(void *);
 extern void Window_AddText(void *, s32, u32, s32, s32);
 extern u32 lbl_1_data_14B2F0[];
 extern void MonthlyAwardDisplay_SetAwardHeading(u8 *, s32, s32);
@@ -103,15 +109,12 @@ extern void *MonthlyAward_GetRookie(void *, s32);
 extern void *MonthlyAward_GetPlayer(void *, s32, s32);
 extern void MonthlyAwardDisplay_HideUnavailableMonth(u8 *, s32);
 extern void MonthlyAwardDisplay_DrawCategoryWinner(u8 *, s32, u8 *);
-extern void *Season_GetCalendar(void);
 extern s32 Season_GetMonth(void *);
 #pragma cplusplus on
 struct V57A1A4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
 extern void Pane_Destroy(void *, s32);
-extern s32 WeeklyAward_Get(s32, s32, s32);
 extern s32 MonthlyAwardDisplay_DrawWinnerByRole(void *, s32);
-extern s32 WeeklyAward_GetWeekNumber(void);
 #pragma cplusplus on
 struct V3C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void vf3c(); };
 #pragma cplusplus reset
@@ -296,7 +299,6 @@ static inline void c_578864(void *o, int a) { ((C578864 *)o)->v3C(a); }
 
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void *Node_AddChild(void *);
-extern "C" void *Window_New(void *);
 extern "C" void Pane_SetScaleXY(f32, f32);
 #pragma fp_contract off
 #pragma opt_common_subs off
@@ -316,14 +318,12 @@ extern "C" void Pane_SetScaleXY(f32, f32);
 
 #pragma cplusplus reset
 
-extern void *Window_New(void *);
 extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 #pragma cplusplus on
 struct V578A;
 extern "C" V578A *MatchDisplayCounter_Create(void);
 #pragma cplusplus reset
-void MatchDisplayCounter_SetColors(void *arg0, s32 arg1, s32 arg2);
 void MatchDisplayCounter_SetNumberText(void *arg0, s32 arg1);
 #pragma dont_inline on
 
@@ -357,18 +357,12 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma opt_strength_reduction reset
 #pragma scheduling reset
 
-extern void MonthlyAwardDisplay_ShowLeagueWinner(void *, void *, s32, s32);
-extern void MonthlyAwardDisplay_ShowRookie(void *, void *, s32);
-extern void MonthlyAwardDisplay_ShowReliever(void *, void *, s32);
-void *MonthlyAwardDisplay_New(void *);
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-extern void *PaletteWindow_New(void *);
 extern void *Node_AddChild(void *);
-extern void *PlayerNameCard_New(void *);
 extern void PlayerNameCard_PlaceParts(void *, s32, u32 *);
 extern void SeasonLayout_GetPictureSpanByPair(void *, s32, u32 *);
 
@@ -548,7 +542,6 @@ extern "C" void MonthlyAwardDisplay_DrawCategoryWinner(u8 *arg0, s32 arg1, u8 *a
     }
 }
 
-extern "C" u32 MonthlyAwardDisplay_IsPitchingAward(u8 *arg0);
 /* Draws the winner using the figures for a batter or pitcher. */
 extern "C" s32 MonthlyAwardDisplay_DrawWinnerByRole(void *a0, s32 a1) {
     s32 n;
@@ -717,7 +710,6 @@ extern "C" void SeasonRosterNameRow_ShowEmptyRow(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_1_61B3A8(void *);
 extern "C" s32 lbl_1_data_14B3D0[];
 /* Fills the record holder's portrait or shows the fallback club artwork. */
 extern "C" void RecordPlayerFace_ShowRecordHolder(void *arg0, u8 *arg1) {
@@ -905,7 +897,6 @@ void SeasonAnimatedBanner_Build(void *arg0) {
     SeasonAnimatedPicture_Build(arg0, 0xD43, 0, 0);
 }
 
-extern void SeasonAnimatedPicture_UpdateIdle(void *);
 void fn_1_57AF1C(void *arg0) {
     SeasonAnimatedPicture_UpdateIdle(arg0);
 }
@@ -1054,15 +1045,12 @@ extern "C" V578A *MatchDisplayCounter_Create(void) {
 
 extern void PlayerPlate_ShowPackedPlayer(void);
 extern void PlayerPlate_ShowPlayer(void);
-extern void Screen_AttachNodeAt(void);
 extern void TimedValue_StartTimer(void);
 extern void SeasonAnimatedPicture_Draw(void);
-extern void SeasonAnimatedPicture_IsPlaying(void);
 extern void SeasonFloatEffect_UpdateIdle(void);
 extern void SeasonFloatEffect_Update(void);
 extern void SeasonFloatEffect_StartAnimation(void);
 extern void MatchDisplayCounter_Advance(void);
-extern void MatchDisplayCounter_IsRunning(void);
 extern void Pane_TryCast(void);
 extern void Pane_GetLocalRect(void);
 extern void Pane_Update(void);

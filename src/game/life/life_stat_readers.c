@@ -2,6 +2,18 @@
 #include "common.h"
 #include "pair.h"
 #include "game/match/match_setup.h"
+#include "game/league/league_team_menus.h"
+#include "game/life/life_club_offers_panel.h"
+#include "game/life/life_contact_panel.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_portrait.h"
+#include "game/life/life_shop.h"
+#include "game/life/life_talk_free_day.h"
+#include "game/life/life_talk_stage.h"
+#include "game/menu/minor_fielder_menu.h"
+#include "game/season/all_star_data.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/roster_plan.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -27,7 +39,6 @@ typedef struct {
     u32 a74_0 : 1, a74_1 : 2, : 4, a74_7 : 3, a74_10 : 1, : 1, a74_12 : 2, : 18;
     u32 : 6, a78_6 : 8, a78_14 : 8, a78_22 : 8, : 2;
 } Flags4ADD94;
-extern s32 LifeSeason_GetStartKind(void);
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
 static inline u32 GetFlag70_19(Fn4A2A60Obj *p) { return PlayerFlags(p)->a70_19; }
@@ -60,11 +71,6 @@ static s32 sIds13CE98[4] = {0x40000548, 0x40000500, 0x40000590, 0x400004B8};
 static s32 sIds13CEA8[4] = {0x400007D4, 0x400006D0, 0x400006D0, 0x400008D8};
 static Pair13CE90 sOriginPair13CE90 = {0x40000070, 0};
 static Pair13CE90 sPositionPair13CE90 = {0x40000074, 0x40000078};
-void LifePortrait_StepCreateFace(void *);
-void LifePortrait_StepLoadFace(void *);
-void LifePortrait_StepPlaceFace(void *);
-void fn_1_49B840(void);
-void fn_1_49B844(void);
 
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
@@ -101,13 +107,8 @@ extern void Life_PickStaffLooks(void);
 extern void Life_SetTeamMood(s32 a, s32 b);
 extern void Life_PickTeamTheme(void);
 extern s32 PlayerNumberList_GetCount();
-extern s32 LifeSeason_GetTeamState(void);
 extern s32 Life_ChooseNickname(void);
 extern void Life_SetNickname();
-extern void *LifeContactBook_Get(void);
-extern void *LifeContactBook_FindPerson(void *, s32);
-extern u8 LifeContact_GetTrust(void *);
-extern void LifeContact_SetTrust(void *, s32);
 extern void Life_SetMinorsMatches(s32);
 extern void PlayerNumberList_Erase(void *arg0, void *arg1, void *arg2);
 extern int PlayerNumberListIter_GetIndex(int *arg0);
@@ -115,7 +116,6 @@ extern int PlayerNumberList_ReadCount(int *arg0);
 extern void *PlayerNumberList_FindByte(void *, s32);
 extern void *PlayerNumberList_GetSlot(void *arg0, s32 arg1);
 extern void PlayerNumberList_GetEnd(void *arg0, void *arg1);
-extern s32 LifeSeason_GetStartKind(void);
 void *Life_GetPlayerRecord(void);
 s32 Season_GetYearIndex(void);
 void Life_KeepYearRecord(s32, void *);
@@ -153,8 +153,6 @@ extern Unk4B99F4 *LifeStats_GetSeason(s16);
 extern Unk4B99F4 *LifeStats_GetAllStar(s16);
 extern Unk4B99F4 *LifeStats_GetVersusClub(s16);
 extern Unk4B99F4 *LifeStats_GetWorldSeries(s16);
-extern int Stats_CalcRate(int, int);
-extern int Stats_CalcCappedRate(int, int);
 extern Unk4B99F4 *LifeStats_GetRecentMatch(u8);
 
 typedef struct Unk4A6BB8 {
@@ -198,7 +196,6 @@ extern s32 Season_GetToday(void);
 
 #pragma cplusplus reset
 
-void* LifeSeason_GetSettings(void);
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -367,7 +364,6 @@ u8 *Life_GetDayBatting(void);
 
 extern u32 *LifeStats_GetPastCareer(void);
 
-extern s32 LifeDay_GetFlags();
 
 extern s32 Life_CalcYearTax(void);
 #pragma dont_inline on
@@ -382,7 +378,6 @@ extern s32 Life_CalcYearTax(void);
 
 #pragma dont_inline reset
 
-extern void LifeShop_RefillMedicine(void);
 
 extern s32 Season_IsEventDay(s32, s32, s32);
 extern s32 Season_IsInPeriod(void *, s32, s32);
@@ -391,7 +386,6 @@ extern s32 Season_IsInPeriod(void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern void *LifeSeason_GetMoveRules(void);
 extern void LifeMove_AskCallUp(void *, s32);
 extern void Life_JoinNewTeam(void);
 
@@ -1048,7 +1042,6 @@ int LifeStats_CalcSeasonWinRate(s16 arg0) {
     return Stats_CalcRate(((u32 *)LifeStats_GetSeason(arg0))[0] >> 22, b + a);
 }
 
-extern int Stats_CalcRate();
 int LifeStats_CalcSeasonPitchingGroundFlyRatio(s16 arg0) {
     u32 a = (((u32 *)LifeStats_GetSeason(arg0))[5] >> 2) & 0x3FF;
     return Stats_CalcRate((((u32 *)LifeStats_GetSeason(arg0))[5] >> 12) & 0x3FF, a);
@@ -2442,7 +2435,6 @@ int LifeStats_CalcWhipUpTo(s32 n) {
 }
 #pragma dont_inline reset
 
-extern int Stats_CalcPerNine(int, int);
 int LifeStats_CalcWalksPerNineUpTo(int arg0) {
     int a = 0;
     u8 i = 0;
@@ -3009,7 +3001,6 @@ int LifeStats_CalcMinorsStrikeoutsPerNine(void) {
 
 extern s32 Life_IsDebutPlanned(void);
 extern s32 Season_CalcEventDate(void *, int, int);
-extern s32 AllStar_IsPlayerSelected(u16);
 int LifeStats_CalcMinorsHomeRunsPerNine(void) {
     if (((LifeStats_GetMinors()[0] >> 2) & 0x3FF) == 0) {
         return 0;
@@ -3327,7 +3318,6 @@ u32 LifeStats_GetAllStarStrikeouts(s16 arg0) {
     return LifeStats_GetAllStar(arg0)->unk4_0;
 }
 
-extern int Stats_CalcRate(int, int);
 int LifeStats_CalcAllStarAverage(s16 arg0) {
     return Stats_CalcRate(LifeStats_GetAllStar(arg0)->unk0_10, LifeStats_GetAllStar(arg0)->unk0_0);
 }
@@ -3731,7 +3721,6 @@ u32 LifeStats_GetVersusPlayerHomeRuns(void) {
 extern u8 gLifeOldTeamState[36];
 extern void TeamStaffLook_Copy(void *a, s32 b);
 extern void PlayerNumberList_Create(void *a);
-extern void PlayerNumberList_Add(void *a, void *b);
 extern u8 *PlayerNumberList_GetAt(void *a, s32 b);
 extern void PlayerNumberList_Destroy(void *a, s32 b);
 extern void PlayerNumberList_RemoveAt();
@@ -3744,7 +3733,6 @@ u32 LifeStats_GetVersusPlayerRunsBattedIn(void) {
 /* Prepares the team of the new MLB Life player: its goals, mood and theme. */
 void Life_JoinFirstTeam(void) {
     extern void Life_PickStaffLooks(void);
-    extern s32 LifeSeason_GetTeamState(void);
     extern void Life_SetTeamMood(s32 a, s32 b);
     extern void Life_PickTeamTheme(void);
     Life_AddCareerClub(Life_GetPlayerTeam());
@@ -3873,7 +3861,6 @@ void LifeTrust_ReviewMatch(void) {
     void LifeDayFlags_SetCallUpAsked(Flag487 *p, s32 v);
     void LifeDayFlags_SetTrustLowered(u32* arg0, s32 arg1);
     void LifeDayFlags_SetTrustRaised(Unk4A6BB8* arg0, s32 arg1);
-    s32 LifeContact_AddTrust();
     s8 LifeTrust_RateBatting(void);
     s8 LifeTrust_RatePitching(void);
     void *b = 0;
@@ -4261,10 +4248,8 @@ extern s32 Season_GetEventDate(void *, s32);
 extern s32 Schedule_HasTeamGame(s32, s32);
 extern s32 Schedule_FindTeamGame(s32, s32);
 extern s32 Schedule_GetWinnerTeam(void);
-extern void *RosterPlan_GetShared(void);
 extern void RosterPlan_LoadTeam(void *, s32, s32);
 extern s32 RosterPlan_GetImportance(void *, s32);
-extern void RosterPlan_DestroyShared(void);
 /* Counts how many matches in a row the player's team has won. */
 s32 Life_CountWinStreak(void) {
     s32 a = Life_GetPlayerTeam();

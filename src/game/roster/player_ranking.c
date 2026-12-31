@@ -2,11 +2,17 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_team_role.h"
+#include "game/quick_play/mini_match_pitch.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/season/injuries_and_player_worth.h"
+#include "game/season/player_generator.h"
 extern void PlayerSearch_FillFromTeam(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5);
 extern void PlayerSearch_FillFromLeagueModeTeam(void *arg0, void *arg1, void *arg2, void *arg3);
 extern void PlayerRanking_IsQualified(void);
 extern s32 PlayerRanking_IsPitchingStat(void *arg0);
-extern void *PlayerScoreList_Add();
 extern void *PlayerFilter_Get(void);
 extern int Match_IsLeagueMode(void);
 extern void PlayerSearch_FillFromScope(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, s32 arg6, u8 arg7, u8 arg8, u8 arg9);
@@ -35,9 +41,6 @@ public:
 typedef struct { u32 a, b, c; } Unk58D2C0;
 typedef struct { s32 a, b, c; } Unk589D00;
 void *SearchCondition_InitWithData();
-void NumberMap_Find(s32 *, void *, void *);
-void NumberMap_End(int *, void *);
-int NumberMap_AreDifferent(s32 *, int *);
 extern s32 lbl_1_data_14CA2C;
 extern s32 lbl_1_data_14CA20[];
 void *TeamMapTree_SetPair(void *, s32 *, s32 *);
@@ -54,7 +57,6 @@ s32 PlayerRanking_IsRanked(u8 *arg0, s32 arg1);
 void PlayerScoreEntry_SetScore(void *arg0, s32 arg1);
 void ClubIdListIter_Init(void *, s32, s32);
 void PlayerScoreListIter_Init(void *, s32, s32);
-void *Season_GetMode(void);
 void SearchCondition_Init(u32 *);
 void SearchCondition_InitWithValues();
 #pragma cplusplus on
@@ -97,7 +99,6 @@ u8 PlayerTable_GetPower(void *);
 u8 PlayerTable_GetContact(void *);
 u8 PlayerTable_GetTrajectory(void *);
 int Ability_IsLetterInRange(int, int, int, int);
-extern void NumberMap_Create(void *);
 u8 PlayerTable_GetStamina(void *);
 u8 PlayerTable_GetControl(void *);
 u8 PlayerTable_GetMainPosition(void *);
@@ -114,7 +115,6 @@ void ClubIdList_InitBlock(void *);
 void *PlayerList_CreateEntry(void *, void *);
 typedef struct { u16 a; u16 b; } U16Pair_58C;
 void PlayerList_AddEntry(void *, const U16Pair_58C *);
-void NumberMap_Destroy(void *, int);
 
 typedef struct D8008_Node {
     u8 pad0[8];
@@ -131,7 +131,6 @@ typedef struct {
 
 extern void TeamMapTree_Clear(void *);
 void TeamMapTree_DeleteNodes(D8008_Tree *tree, D8008_Node *node);
-extern void NumberMap_Clear(void *);
 void *NumberTree_Insert(void *, void *, void *);
 void NumberPairList_CreateFromMap(void *, void *);
 void *NumberPairListPtr_GetList(void *);
@@ -161,7 +160,6 @@ int Math_ClampIntInRange_588CC0(int lo, int hi, int v);
 
 static inline s32 conv588C4C(s32 x) { return Math_ClampIntInRange_588CC0(x, 0, 0x3C); }
 
-s32 fn_1_6057B8(void);
 s32 Pitch_KmhToMph(s32);
 
 #pragma use_lmw_stmw on
@@ -285,7 +283,6 @@ void PlayerSearch_CollectPlayers(u8 *self) {
     s32 Match_IsSeasonMode(void);
     void TeamIdList_Empty(void *arg0);
     void ClubIdList_Empty(void *arg0);
-    s32 NumberMap_AreSame();
     s32 PlayerSearch_CollectArrangePlayers();
     void PlayerSearch_CollectLeagueModePlayers(u8 *arg0);
     s32 PlayerSearch_CollectSeasonPlayers();
@@ -407,8 +404,6 @@ extern int Match_IsArrangeMode(void);
 extern s32 Season_CountLeagueTeams(s32);
 extern s32 *Season_GetLeagueTeams(s32);
 extern void TeamIdList_Add(void *, s32 *);
-extern void Season_ListLeagueClubs(s32, s32 *);
-extern s32 Season_CountLeagueClubs(s32);
 void ClubIdList_Add(void *arg0, s32 *arg1);
 
 #pragma cplusplus on
@@ -474,8 +469,6 @@ void ClubIdList_Add(void *arg0, s32 *arg1) {
 void PlayerSearch_AddDivisionTeams(u8 *arg0, s32 arg1) {
     extern s32 Season_CountDivisionTeams(s32, s32);
     extern s32 *Season_GetDivisionTeams(s32, s32);
-    extern s32 Season_GetDivisionSize(s32, s32);
-    extern s32 *Season_GetDivisionClubs(s32, s32);
     s32 i;
     s32 j;
     s32 k;
@@ -806,7 +799,6 @@ void *TeamIdList_GetAt(void *arg0, void *arg1) {
 }
 
 extern int ClubIdList_RemoveLast(void *);
-extern void NumberMap_Insert(void *, void *, void *, void *);
 extern s32 Match_IsLifeMode(void);
 extern s32 Life_GetPlayerId(void);
 int TeamIdList_RemoveLast(void *arg0) {
@@ -902,7 +894,6 @@ void PlayerSearch_TryAddPlayer(u8 *arg0, u16 arg1) {
 
 extern int (*gPlayerSearchKindTests[][2])(s32);
 extern int Match_IsArrangeMode(void);
-extern s32 Player_IsConditionLocked();
 #pragma use_lmw_stmw on
 int PlayerSearch_IsPlayerAllowed(void *arg0, s32 arg1) {
     int ok = 1;
@@ -1646,7 +1637,6 @@ void *SearchCondition_InitWithData(s32 *__restrict arg0, s32 *__restrict arg1, v
     return arg0;
 }
 
-extern s8 PackedPlayer_IsRookie(void *);
 s32 SearchCondition_MatchesRookie(s32 *arg0, void *arg1) {
     s32 t = *arg0;
     s32 x;
@@ -1743,7 +1733,6 @@ int fn_1_58D6EC(void *arg0, void *arg1) {
 }
 
 extern s32 PlayerValue_GetSalary(void *);
-int Player_HasAbility(void *, int, int);
 extern void *PlayerTable_GetSavedName(void *);
 extern s32 lbl_1_data_14CA2C;
 extern s32 lbl_1_data_14CA20[];
@@ -1874,7 +1863,6 @@ void SearchCondition_IsErrorResistanceInRange(s32 *arg0, void *arg1) {
 
 u8 PlayerTable_GetBattingSide(void *);
 s32 PlayerTable_GetPitchSpeed(void *);
-s32 fn_1_6057B8(void);
 s32 Pitch_KmhToMph(s32);
 s32 PlayerTable_HasStarterAptitude();
 s32 PlayerTable_HasRelieverAptitude();

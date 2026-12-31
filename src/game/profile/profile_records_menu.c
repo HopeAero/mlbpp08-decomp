@@ -6,13 +6,20 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-void Screen_AddHelpItem(void *, s32);
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/profile/profile_match.h"
+#include "game/profile/profile_pitcher_record_menu.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 class Fn51F124Del { public: virtual ~Fn51F124Del(); };
 #pragma cplusplus reset
-void ListCursor_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
-void MenuScreen_Destroy(void *, s32);
 #pragma cplusplus on
 struct V51F334 {
     virtual void vf08(); virtual void vf0C();
@@ -38,32 +45,20 @@ struct V51F334 {
     f32 m2CC4;
 };
 #pragma cplusplus reset
-s32 ListCursor_GetColumn(void *);
-s32 ListCursor_GetRow(void *);
-void *Profile_GetText(s32);
 extern s32 gProfileRecordScenes[7];
 extern s32 gProfileRecordHelp[7];
-void MenuScreen_Init(void *);
-void fn_1_E4D1C(void *);
-void *ProfilePitcherRecordMenu_Create(void *);
-void MenuScreen_Create(void *);
-void ListCursor_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void Picture_Create(void *);
 void Picture_Destroy(void *, s32);
 s32 Scene_LoadCursor(void *, s32, s32);
-void ListCursor_InitGrid(void *, s32, s32, s32, s32);
 extern void *lbl_1_data_144D18[];
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 s16 *Layout_GetPlace(s32, void *);
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-extern void MenuScreen_Build(void *);
 
 #pragma use_lmw_stmw on
 
@@ -176,9 +171,6 @@ void ProfileRecordsMenu_AreFilesReady(void) {
 }
 
 void ProfileRecordsMenu_Build(void *arg0) {
-    s32 fn_1_DA32C(void *);
-    void Scene_ShowBackground(void *);
-    extern void MenuScreen_Build(void *);
     void ProfileRecordsMenu_BuildParts(void *);
     if (fn_1_DA32C(Scene_GetManager()) == 0) {
         Scene_ShowBackground(Scene_GetManager());
@@ -189,7 +181,6 @@ void ProfileRecordsMenu_Build(void *arg0) {
 }
 
 extern void HelpBox_SetText(void *self, void *arg1);
-extern s32 ListCursor_GetIndex(void *arg0);
 #pragma fp_contract off
 void ProfileRecordsMenu_Update(struct V51F334 *arg0)
 {
@@ -280,15 +271,11 @@ void fn_1_51F5EC(void) {
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" {
-void Screen_AddTitle(void *, s32, s32);
-void Screen_AddHelpItem(void *, s32);
 void *Screen_GetLayer(void *, s32);
-void *Screen_CreatePanel(void *, s32);
 s16 *Layout_GetPlace(s32, void *);
 s32 Picture_Load(void *, s32, s32);
 void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetLines(void *, s32);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 }
@@ -378,10 +365,8 @@ extern u8 lbl_1_data_144E64[];
 void Picture_Create(void *);
 void Picture_Destroy(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
-void MenuScreen_Create(void *);
 void *Fader_Create(void *);
 void *Fader_Destroy(void *, s32);
-void TableSlide_Create(void *);
 }
 #pragma push
 #pragma dont_inline off
@@ -511,28 +496,12 @@ inline Screen51FA18::Screen51FA18() {
     }
 }
 
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
@@ -548,12 +517,6 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 s32 gProfileRecordScenes[7] = { 119, 124, 120, 121, 122, 123, 125 };
 s32 gProfileRecordHelp[7] = { 10, 11, 12, 13, 14, 15, 16 };
 void *lbl_1_data_144D18[56] = {

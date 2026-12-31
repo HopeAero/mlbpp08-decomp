@@ -2,6 +2,9 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
+#include "engine/file/depth_clear.h"
+#include "engine/gfx/home_menu_files.h"
+#include "engine/math/mtx.h"
 
 typedef struct Unk800144B0 {
     u8 unk_0x0[0x50];
@@ -375,7 +378,6 @@ s32 Node3D_GetRotation(s32 arg0) {
 }
 
 void Node3D_SetRotationX(Unk800144B0 *arg0, f32 farg0) {
-    f32 Angle_Wrap(f32);
     struct { u8 pad[0x70]; u8 a : 1; u8 b : 1; u8 c : 1; u8 d : 1; u8 e : 4; } *p = (void *)arg0;
 
     arg0->rotX = farg0;
@@ -394,7 +396,6 @@ void Node3D_SetRotationX(Unk800144B0 *arg0, f32 farg0) {
 }
 
 void Node3D_SetRotationY(Unk800144B0 *arg0, f32 farg0) {
-    f32 Angle_Wrap(f32);
     struct { u8 pad[0x70]; u8 a : 1; u8 b : 1; u8 c : 1; u8 d : 1; u8 e : 4; } *p = (void *)arg0;
 
     arg0->rotY = farg0;
@@ -414,7 +415,6 @@ void Node3D_SetRotationY(Unk800144B0 *arg0, f32 farg0) {
 
 #pragma scheduling on
 void Node3D_SetRotationZ(Unk800144B0 *arg0, f32 farg0) {
-    f32 Angle_Wrap(f32);
     struct { u8 pad[0x70]; u8 a : 1; u8 b : 1; u8 c : 1; u8 d : 1; u8 e : 4; } *p = (void *)arg0;
 
     arg0->rotZ = farg0;
@@ -469,7 +469,6 @@ static inline void upd800144B0(struct F800144B0 *p) {
 static inline void set800144B0(struct F800144B0 *p, f32 v) { p->x = v; upd800144B0(p); }
 static inline void sety800144B0(struct F800144B0 *p, f32 v) { p->y = v; upd800144B0(p); }
 void Node3D_AddRotationX(void *arg0, f32 farg0) {
-    f32 Angle_Wrap(f32);
     struct F800144B0 *p = (struct F800144B0 *)arg0;
     f32 r; p->x = p->x + farg0; r = Angle_Wrap(p->x); set800144B0(p, r); upd800144B0(p);
 }
@@ -491,7 +490,6 @@ static inline void upd80014614(struct F80014614 *p) {
 static inline void set80014614(struct F80014614 *p, f32 v) { p->x = v; upd80014614(p); }
 static inline void sety80014614(struct F80014614 *p, f32 v) { p->y = v; upd80014614(p); }
 void Node3D_AddRotationY(Unk800144B0 *arg0, f32 farg0) {
-    f32 Angle_Wrap(f32);
     struct F80014614 *p = (struct F80014614 *)arg0;
     f32 r; p->y = p->y + farg0; r = Angle_Wrap(p->y); sety80014614(p, r); upd80014614(p);
 }
@@ -522,7 +520,6 @@ static inline void SetZ14778(O14778 *o, f32 v) {
     Update14778(o);
 }
 void Node3D_AddRotationZ(void *arg0, f32 delta) {
-    f32 Angle_Wrap(f32);
     O14778 *o = (O14778 *)arg0;
 
     o->rz += delta;
@@ -657,7 +654,6 @@ extern "C" Fn8031A09C gDrawListAddFunc;
 extern "C" void Mtx_GetTranslation3(void *, f32 *);
 extern "C" void *Gfx_GetMtxStack(s32);
 extern "C" void MtxStack_Push(void *, void *);
-extern "C" void MtxStack_Pop(void *);
 #pragma cplusplus reset
 typedef struct Vec4_80014BE8 { f32 x, y, z, w; } Vec4_80014BE8;
 typedef struct Mtx34_80014BE8 { f32 m[3][4]; } Mtx34_80014BE8;
@@ -799,7 +795,6 @@ void Node3D_CalcMatrix(void *arg0) {
     void *Gfx_GetMtxStack(s32);
     Mtx34_80014F30 *MtxStack_GetTop(void *);
     void Mtx_Concat2(Mtx34_80014F30 *, Mtx34_80014F30 *, Mtx34_80014F30 *);
-    void Mtx_SetIdentity(Mtx34_80014F30 *);
     void Mtx_RotateZYX(Mtx34_80014F30 *, f32, f32, f32);
     void Mtx_RotateXYZ(Mtx34_80014F30 *, f32, f32, f32);
     void Mtx_TranslateXYZ(Mtx34_80014F30 *, f32, f32, f32);
@@ -949,13 +944,11 @@ struct Node_8001537C {
 extern "C" {
 extern void *gCurrentCamera;
 void Mtx_ConcatSelf(Mtx34_8001537C *, Mtx34_8001537C *);
-void Mtx_SetIdentity(Mtx34_8001537C *);
 void Mtx_RotateX(Mtx34_8001537C *, f32);
 void Mtx_RotateY(Mtx34_8001537C *, f32);
 void Mtx_RotateZ(Mtx34_8001537C *, f32);
 void Mtx_Translate(Mtx34_8001537C *, Vec4_8001537C *);
 void Mtx_ScaleColumns(Mtx34_8001537C *, Vec4_8001537C *);
-void Mtx_MakeFromDir(Mtx34_8001537C *, f32, f32, f32);
 void Mtx_GetScale(Mtx34_8001537C *, Vec4_8001537C *);
 void Vec_Subtract(Vec4_8001537C *, void *, void *);
 f64 sqrt(f64);
@@ -1032,8 +1025,6 @@ void Node3D_LoadMatrix(void *arg0) {
     fn_80046030(gGraphics, (u8 *)arg0 + 0xC0);
 }
 
-extern void Node_EndDraw(void);
-extern void Node_Insert(void);
 extern void Node_SetVisible(void);
 extern void Node_DrawEntry(void);
 extern void Node_DrawChildren(void);

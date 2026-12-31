@@ -7,6 +7,11 @@
 #include "pair.h"
 #include "game/match/game_root.h"
 #include "game/match/play_camera.h"
+#include "engine/math/math.h"
+#include "engine/system/main.h"
+#include "engine/system/scene.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/stadium.h"
 
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
@@ -14,7 +19,6 @@
 extern void *lbl_1_data_165020[];
 
 extern s32 lbl_1_data_1646C0[][6];
-extern void *StadiumView_Destroy(void *, s32);
 #pragma cplusplus on
 class C6EDA7C;
 typedef void (C6EDA7C::*Pm6EDA7C)();
@@ -156,7 +160,6 @@ public:
 #pragma dont_inline reset
 
 extern void __destroy_new_array(s32, void *);
-void *CrowdPiece_Destroy(void *arg0, s32 arg1);
 
 /* delete[] of an array of CrowdPiece_Destroy-destructed objects */
 static inline void fn_1_6E5E30_delete_array(void *array) {
@@ -266,12 +269,7 @@ struct Stage_6EBFAC {
 };
 extern "C" {
 void *MatchLoad_Get(void);
-void *Scene_Init(void *);
 void *MatchLoad_GetLayer(void *, s32);
-void *DirectionalLight_Init(void *);
-void *AmbientLight_Init(void *);
-void *Camera_Create(void *);
-void *Scene_GetCamera(void *, s32);
 void Camera_SetLookAt(void *, const Vec4_6EBFAC *, const Vec4_6EBFAC *, const Vec4_6EBFAC *);
 void Camera_SetEye(void *, const Vec4_6EBFAC *);
 void Camera_SetTarget(void *, const Vec4_6EBFAC *);

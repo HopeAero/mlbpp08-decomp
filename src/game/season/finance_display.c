@@ -5,14 +5,16 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "game/season/season_match_bonus.h"
+#include "game/season/season_scenes.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/scroll_window.h"
 
 extern void* lbl_1_bss_22AB8[];
-extern void *SeasonSceneQueue_Create(void *);
-extern int Finance_GetMoney(void);
 extern s32 Pane_SetPos(void *);
 #pragma optimize_for_size on
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void NumberText_SetColor(void *, s32);
 void FinanceDisplay_SetCategoryLabel(void *arg0, s32 arg1, s32 arg2);
 
 #pragma dont_inline on
@@ -69,7 +71,6 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 
-extern void *Picture_AddEmpty(void *);
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -100,8 +101,6 @@ extern void *Picture_AddEmpty(void *);
 #pragma inline_depth(8)
 typedef struct { f32 v[4]; } V6952B0 __attribute__((aligned(16)));
 void NumberText_SetAlign(void *, s32);
-void *NumberText_Create(void *, s32, s32);
-void NumberText_SetColor(void *, s32);
 s32 Pane_SetPos(void *);
 
 #pragma inline_depth(smart)
@@ -165,7 +164,6 @@ extern void* lbl_1_bss_22AB8[];
 #pragma cplusplus on
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) B6984A0;
 typedef struct { u8 pad[0xe0]; void *e0[16]; void *x120[16]; } S6984A0;
-extern "C" void *Window_New(void *arg0);
 /* Creates the headings, amounts and line items for the financial report. */
 extern "C" void FinanceDisplay_Build(void *self_) {
     extern void Window_AddPanelByIds(void *, s32, u32, u32, s32, s32);
@@ -239,12 +237,9 @@ extern "C" void FinanceDisplay_Build(void *self_) {
 
 #pragma cplusplus on
 
-extern "C" s32 Finance_CalcMonthIncome(void *);
-extern "C" s32 Finance_CalcMonthExpenses(void *);
 extern "C" s32 Finance_CalcMonthProfit(void *);
 extern "C" void FinanceDisplay_SetLedgerAmount(void *, s32, s32);
 #pragma use_lmw_stmw on
-extern "C" s32 Finance_GetMonthlyItem(void *arg0, s32 arg1);
 
 /* Shows monthly income, expenses and the resulting balance. */
 extern "C" void FinanceDisplay_FillMonthlyLedger(void *arg0, s32 arg1, void *arg2) {
@@ -271,10 +266,7 @@ extern "C" void FinanceDisplay_FillMonthlyLedger(void *arg0, s32 arg1, void *arg
     }
 }
 
-extern "C" s32 Finance_CalcYearIncome(void *);
-extern "C" s32 Finance_CalcYearExpenses(void *);
 extern "C" s32 Finance_CalcYearProfit(void *);
-extern "C" void Finance_GetYearItem(void *arg0, s32 arg1);
 #pragma use_lmw_stmw on
 /* Shows income, expenses and the balance for the selected year. */
 extern "C" void FinanceDisplay_FillYearlyLedger(void *arg0, void *arg1) {

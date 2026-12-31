@@ -7,22 +7,29 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-extern s32 ListCursor_GetIndex(void *);
-void SeasonScreen_Create(void *);
-void ListCursor_Create(void *);
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_career.h"
+#include "game/life/life_condition_gauge.h"
+#include "game/life/life_pitching_stats_menu.h"
+#include "game/life/life_stats.h"
+#include "game/life/life_stats_grid.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_pack.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 extern void Player_Unpack(void *, void *);
 
-
-void* Scene_GetManager(void);
-void Scene_SetFiles(void *, const void *, s32);
 void Screen_SetState(void *, s32);
 extern void fn_1_14348(void *);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Init(void *);
-extern s32 Scene_GetPrevious(void *);
 void LooksEditor_Update(void *);
 s32 fn_1_1310C(void *);
-void Player_Pack(void *, void *);
 #pragma cplusplus on
 class Obj43B55C {
 public:
@@ -42,16 +49,10 @@ public:
 };
 #pragma cplusplus reset
 
-extern void SeasonScreen_Create(void *);
-extern void SeasonScreen_Destroy(void*, int);
-extern void ListCursor_Create(void *);
-extern void ListCursor_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Math_ClearVec4(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *LifePitchingStatsMenu_Create(void *);
 extern void *Screen_GetLayer(void *, s32);
-extern void *Life_GetNewPlayer(void);
 #pragma cplusplus on
 #ifndef VOBJ445428_DEFINED
 #define VOBJ445428_DEFINED
@@ -70,11 +71,6 @@ s32 ListCursor_MoveRight(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
-
 #pragma cplusplus reset
 
 void Screen_SetState(void *, s32);
@@ -104,14 +100,11 @@ void Math_CopyVec4_F118(void *, void *);
 
 #pragma cplusplus on
 
-
 #pragma cplusplus on
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern void *CursorFrame_New(void *, s32);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -124,18 +117,13 @@ extern void *CursorFrame_New(void *, s32);
 #pragma cplusplus on
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern "C" void Math_CopyVec4_F118(void *, void *);
-extern "C" void *CursorFrame_New(void *, s32);
 #pragma cplusplus on
 
 #pragma cplusplus off
 
-extern void SeasonScreen_Destroy(void*, int);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void fn_1_E4D1C(void *);
 
 extern void Screen_Update(void *);
 
@@ -182,7 +170,6 @@ extern void Screen_Update(void *);
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma opt_common_subs off
-extern "C" void Screen_AddTitle(void *, s32, s32);
 
 #pragma opt_common_subs reset
 #pragma fp_contract on
@@ -192,18 +179,13 @@ extern "C" void Screen_AddTitle(void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern void fn_1_E4D1C(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 extern void Picture_Destroy(void *, int);
 extern void Picture_Create(void *);
 
-
-extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
 class Obj43D0BC {
 public:
@@ -212,14 +194,10 @@ public:
 
 #pragma cplusplus reset
 
-extern void Screen_AddTitle(void *, s32, s32);
 #pragma dont_inline on
-void *LifePitchingStatsMenu_GetReturnScene(void);
 void CursorFrame_SetStill(void *, s32);
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
-extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" void Vec_Subtract(void *, void *, void *);
 #pragma fp_contract off
 #pragma opt_common_subs off
@@ -239,38 +217,16 @@ extern "C" void LifePitchingStatsMenu_Update(u8 *self);
 extern "C" void LooksEditor_HidePreview(void);
 extern "C" void LooksEditor_ShowPreview(void);
 extern "C" void LooksEditor_WaitFiles(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_Init(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_AreFilesReady(void);
-extern "C" void SeasonScreen_BuildSceneHelp(void);
-extern "C" void SeasonScreen_FinishPictureBuild(void);
-extern "C" void SeasonScreen_HasSceneHelpMode(void);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonScreen_UpdateLeave(void);
 extern "C" void fn_1_10CA0(void);
 extern "C" void fn_1_14314(void);
 extern "C" void fn_1_14318(void);
@@ -283,21 +239,10 @@ extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void fn_1_34748(void);
-extern "C" void SeasonScreen_UpdateSceneAudio(void);
-extern "C" void SeasonScreen_GetSceneHelpMode(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 
 #pragma opt_common_subs reset
 #pragma fp_contract reset
 #pragma cplusplus reset
-
-extern s32 ListCursor_GetIndex(void *);
 
 extern void *lbl_1_data_136E78[];
 /* Starts the screen of pitching statistics. */
@@ -317,7 +262,6 @@ void *LifePitchingStatsMenu_Create(void *arg0) {
 }
 
 extern void *LifeLooksEditor_Create(void *);
-extern void *LifePitchingStatsMenu_Create(void *);
 extern void Player_Unpack(void *, void *);
 extern void LooksEditor_Build(void *);
 /* Deletes the screen of pitching statistics. */
@@ -379,7 +323,6 @@ void LifePitchingStatsMenu_BuildStep(u8 *arg0) {
 }
 #pragma dont_inline on
 void LifePitchingStatsMenu_PlaceCursor(u8 *arg0);
-s32 LifeStatsGrid_IsMoving(void *);
 #pragma cplusplus on
 class Self43DB54 { public:
 virtual void vf8();
@@ -503,8 +446,6 @@ extern "C" void LifePitchingStatsMenu_Update(u8 *self) {
 #pragma dont_inline reset
 #pragma cplusplus on
 extern "C" void *LifeStatsGrid_New(void *, s32, void *);
-extern "C" void Life_GetMinorsStat(void *);
-extern "C" void LifeStatsGrid_InitSetup(void *);
 #pragma fp_contract off
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
@@ -612,7 +553,6 @@ void LifePitchingStatsMenu_PlaceCursor(u8 *arg0) {
     Pane_SetPosXY(*(void **)(arg0 + 0x3084), *(f32 *)(arg0 + 0x3090) + ofs, *(f32 *)(arg0 + 0x3094));
 }
 
-void* LifePitchingStatsMenu_GetReturnScene(void);
 /* Tells which screen the pitching statistics were opened from. */
 void* LifePitchingStatsMenu_GetReturnScene(void) { return lbl_1_bss_1D5B8[0]; }
 
@@ -652,8 +592,6 @@ void LifeLooksEditor_RequestFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-void* Scene_GetManager(void);
-extern void Scene_AreFilesLoaded(void*);
 /* Tells whether the files of the screen of looks are in. */
 void LifeLooksEditor_AreFilesReady(void) { Scene_AreFilesLoaded(Scene_GetManager()); }
 

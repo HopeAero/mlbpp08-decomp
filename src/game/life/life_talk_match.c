@@ -1,5 +1,19 @@
 /* Functions from 0x0045FD20 to 0x00477F28 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/gfx/random.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_career.h"
+#include "game/life/life_club_offers_panel.h"
+#include "game/life/life_debut_scene.h"
+#include "game/life/life_item.h"
+#include "game/life/life_matchups.h"
+#include "game/life/life_practice.h"
+#include "game/life/life_shop_menu.h"
+#include "game/life/life_store_panel.h"
+#include "game/life/life_talk_call.h"
+#include "game/life/life_talk_day.h"
+#include "game/roster/player_card.h"
+#include "game/season/roster_and_period_stats.h"
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 const u16 lbl_1_rodata_2B5B8[] = { 79, 0xFFFF };
 const u16 lbl_1_rodata_2B5BC[] = { 416, 450, 0xFFFF };
@@ -60,7 +74,6 @@ extern u8 lbl_1_bss_1D774[4];
 extern void *lbl_1_bss_1D778;
 extern void LifeTalk_QueueNews(s32, s32);
 extern s32 LifeText_GetName(s32, s32);
-extern s32 Random_GetBelow(s32);
 extern const u32 lbl_1_rodata_2B920[];
 int LifeTalk_IsDouble(int);
 u8 *Life_GetDayStats(void);
@@ -180,7 +193,6 @@ extern void *Life_GetPlayerRecord(void);
 
 #pragma dont_inline on
 
-extern void LifeTalk_CloseAfterMatch(s32 idx);
 
 __declspec(section ".rodata") Blk10 noticeText_2B5E8 = { { 64, 84, 60, 58 } };
 /* Queues a line of dialogue, with the opening line of its subject the first time. */
@@ -342,13 +354,10 @@ int LifeTalk_HasWinStreak(int a) {
 
 int LifeTalk_CountLossStreak(int a);
 
-int fn_1_46A640(int *arg0);
-extern s32 LifeStats_IsStatKnown(s32, s32);
 extern u32 LifeStats_GetTotalUpTo(s32, s16);
 extern void LifeTalk_QueueUnderTitle(s32, s32, s32);
 extern void LifeTalk_SetNumber(s32, u32);
 s32 Season_GetToday(void);
-void *Season_GetMode(void);
 void *Schedule_FindTeamGame();
 s32 Schedule_GetGameKind(void);
 void *Match_GetGoAheadTeam(void);
@@ -599,7 +608,6 @@ s32 LifeTalk_IsHomeRunLeader(s32 arg0, s32 arg1) {
     extern s32 PlayerRanking_GetRank(void *, s32);
     extern s32 PlayerRanking_GetRankedCount(void *);
     extern void Leaders_GetPlayer(void *, s32, s32, s32);
-    extern s32 Life_GetPlayerId(void);
     u8 sorter[0x1AE0];
     u16 stats[16];
     s32 best;
@@ -641,7 +649,6 @@ s32 LifeTalk_IsWinsLeader(s32 arg0, s32 arg1) {
     extern s32 PlayerRanking_GetRank(void *, s32);
     extern s32 PlayerRanking_GetRankedCount(void *);
     extern void Leaders_GetPlayer(void *, s32, s32, s32);
-    extern s32 Life_GetPlayerId(void);
     u8 sorter[0x1AE0];
     u16 stats[16];
     s32 best;
@@ -722,8 +729,6 @@ s32 Season_GetYearIndex(void);
 s32 Life_IsPlayerInMajors(void);
 s32 LifeTalk_CountDoubles(void *);
 s32 LifeTalk_CountTriples(void *);
-s32 Life_WasEverCalledUp(void);
-s32 Life_GetPlayerId(void);
 s32 Player_GetAbsence(u16);
 s32 Season_IsTiebreakerTime(void *);
 s32 Season_IsAllStarDay(void *);
@@ -735,24 +740,19 @@ u32 Player_GetSeasonHittingStreak(u16);
 s32 Team_IsFirstGame(void *, s32);
 s32 Season_IsInPeriod(void *, s32, s32);
 u32 LifeTalk_GetTeamRuns(void);
-s32 LifeText_FormatDollars(s32);
 s32 fn_1_46A440(f32);
-void Life_AddMoney(s32);
 typedef struct { u8 b7:1; u8 b6:1; u8 b5:1; u8 b4:1; u8 b3:1; u8 b2:1; u8 b1:1; u8 b0:1; } Flags465938;
 typedef struct { u32 v[6]; } Record465938;
 typedef struct { Record465938 v[11]; } Records11_465938;
 typedef struct { Record465938 v[14]; } Records14_465938;
 typedef struct { Record465938 v[6]; } Records6_465938;
 
-u8 *Record_GetSeasonPitching(s32, s32);
-u8 *Record_GetSeasonBatting(s32, s32);
 s32 Season_GetShortYear(void);
 s32 LifeSeason_GetStartKind(void);
 void LifeTalk_TellYearsInRow(s32, u32 *);
 s32 Life_GetPlayerLeague(void);
 s32 LifeTalk_IsHomeRunLeader(s32, s32);
 s32 LifeTalk_IsWinsLeader(s32, s32);
-void *ModeMatch_Get(void);
 s32 Match_IsWalkOff(void *);
 u32 TeamRecord_GetWalkOffWins(void *);
 u32 TeamRecord_GetComebackWins(void *);
@@ -760,7 +760,6 @@ u32 TeamRecord_GetWinStreak(void *);
 u32 TeamRecord_GetWalkOffLosses(void *);
 u32 TeamRecord_GetComebackLosses(void *);
 u32 TeamRecord_GetLossStreak(void *);
-u8 *LifeDay_GetFlags(void);
 u32 LifeDayFlags_IsTrustRaised(UnkBits_1_740 *);
 u32 LifeDayFlags_IsTrustLowered(u32 *);
 u32 fn_1_469C34(u32 *);
@@ -775,12 +774,8 @@ u32 LifeDayFlags_IsTeamMoodRaised(u32 *);
 u32 LifeDayFlags_IsTeamMoodLowered(u32 *);
 u32 Season_GetStopDate(void *, s32);
 s32 Life_IsPlayerImportant(void);
-s32 LifeEquipment_RollBatBreak(void);
-s32 LifeEquipment_RollGloveBreak(void);
 u8 PackedPlayer_GetMainPosition(void *);
-s32 LifeEquipment_RollSpikesBreak(void);
 u8 *LifeSeason_GetDifficultyRecord(void);
-s32 fn_1_4A3EDC(void);
 s32 LifeSeason_HasNoOakley(void);
 void fn_1_4A3EC4(s32);
 s32 LifeSeason_GetOakley(void);
@@ -1711,13 +1706,10 @@ void LifeTalk_TellTrip(void) {
 }
 #pragma opt_optimizecontrolflow reset
 
-void *LifeItemList_Create(void *);
 void *LifeItemList_Destroy(void *, int);
 s32 Life_IsAtHome(void);
 void LifeTalk_QueueLine(s32, s32);
 s32 fn_1_469FD0(void *);
-void LifePractice_ListItems(void *, s32);
-void LifePractice_TrainAlone(void *, s32);
 /* Does Practice Alone and tells it. */
 void LifeTalk_PracticeAlone(void) {
     u8 buf[0x118];
@@ -1813,7 +1805,6 @@ s32 fn_1_469FD0(void *arg0) { return fn_1_46A640(arg0); }
 void LifeRest_ListItems(void *, s32);
 void LifeTalk_QueueLine(s32, s32);
 s32 fn_1_469FD0(void *);
-void LifeRest_Apply(void *);
 void Life_AddEnergy(s32);
 /* Rests at home or at the hotel and tells it. */
 void LifeTalk_Rest(void) {

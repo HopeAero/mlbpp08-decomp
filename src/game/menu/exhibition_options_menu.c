@@ -6,6 +6,12 @@
 #include "FCE6CWidget.h"
 #include "game/match/celebration_cast.h"
 #include "game/match/recorded_camera.h"
+#include "engine/model/model_node.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/exhibition_options_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
 extern void *Match_GetCustomOptions(s32);
 extern void *Match_GetCpuCustomOptions(void);
 extern s32 Match_GetControlMode(void);
@@ -13,7 +19,6 @@ extern void MatchOptionsMenu_Init(void *);
 extern void MatchOptions_CopyBlock(void *, void *);
 extern void Match_SetOptions(s32, void *);
 extern s32 memcmp(void *, void *, s32);
-extern int Screen_SetState(void *, s32);
 extern void MainSavePort_StartWrite();
 extern int SavePort_IsBusy();
 #pragma cplusplus on
@@ -58,7 +63,6 @@ static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf4
 static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
 static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
 extern "C" void ModelNode_SetModel(void *, void *);
-extern "C" void *FileData_LoadModel(s32, s32);
 static inline void Load7535E4(void *obj, s32 a, s32 b) { ModelNode_SetModel(obj, FileData_LoadModel(a, b)); }
 struct VPad74B81C {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -192,9 +196,7 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 #pragma dont_inline reset
 
-extern int Screen_SetState();
 
-void *Text_GetMatchSetupText(u32 arg0);
 
 #pragma dont_inline on
 
@@ -287,7 +289,6 @@ struct PtmfHolder714A14 {
 
 #pragma pop
 
-extern void *FileData_LoadModel(s32, s32);
 #pragma push
 #pragma inline_depth(smart)
 
@@ -298,7 +299,7 @@ extern void *FileData_LoadModel(s32, s32);
 typedef struct T7541D4 { u32 a[6]; } T7541D4;
 typedef struct D7541D4 { u32 magic; u32 size; void *data; void *x; } D7541D4;
 extern "C" {
- void *FileData_LoadModel(s32, s32); void ModelNode_SetModel(void *, void *);
+  void ModelNode_SetModel(void *, void *);
 }
 __declspec(section ".rodata") static T7541D4 tbl = {{0x40010A08, 0x40010754, 0x40010494, 0x400101D4, 0x4000BCD4, 0x400077CC}};
 #pragma inline_depth(8)
@@ -559,48 +560,16 @@ extern void MatchOptionsMenu_StartLeave(void);
 extern void MatchOptionsMenu_Update(void);
 extern void MatchOptionsMenu_UpdateInput(void);
 extern void MatchOptionsMenu_UpdateRowLocks(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 extern u8 lbl_1_rodata_48370[];
 extern u8 lbl_1_rodata_483F8[];
 extern u8 lbl_1_rodata_48490[];

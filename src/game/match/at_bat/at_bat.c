@@ -22,6 +22,12 @@
 #include "game/match/match_queries.h"
 #include "game/match/match_setup.h"
 #include "game/match/recorded_camera.h"
+#include "game/menu/ability_plate.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/sound/commentary.h"
+#include "game/sound/commentary_facts.h"
+#include "game/success/success_ability_learn.h"
 /*P*/ 
 /*P*/ u8 fn_1_73594C(void);
 /*P*/ u8 fn_1_735994(void);
@@ -75,7 +81,6 @@ void *AtBatScene_ShowMatchupRecord(s32 *arg0);
 extern s32 Replay_IsSignGone(void);
 extern void Replay_DestroySign(void);
 extern u8 Player_GetOwnPitchType(void *);
-s8 Player_HasPickoffTrait(void *arg0);
 void Runner_PlayMotionBeforePitch(s32 arg0, s32 arg1);
 extern void Stats_AddOne(void *);
 typedef u16 Arg743014;
@@ -84,7 +89,6 @@ extern void *AtBatScene_Get(void);
 extern void AtBatScene_RefreshBatterPanel(void *);
 extern void AtBatScene_RefreshPitcherPanel(void *);
 extern void Pitcher_ResetOnMound(void);
-extern s32 fn_1_18A72C(void);
 extern s32 Match_IsPracticeMode(void);
 extern void Defense_UpdateBeforePitch(void);
 extern void *Pitch_RollDelivery(void);
@@ -103,7 +107,6 @@ static inline int Ready7537B4(u8 *p) {
     s32 b = CelebrationCast_Update(p + 0x1ab0);
     return a && b;
 }
-extern void *Stadium_Get(void);
 
 #pragma cplusplus on
 class V77499C {
@@ -189,7 +192,6 @@ extern s32 AtBatScene_IsMatchupRecordShown(void *);
 extern void Bat_SetCursorColor(void *, s32);
 s32 Bat_CheckFoulOffBody(void);
 extern void Bat_NoteCursorColor(s32);
-extern u8 Player_GetOrigin(void *);
 #pragma auto_inline off
 /* State of the at-bat and of the game, read by offset until their layouts are known. */
 /* The alignment belongs to the struct: on the typedef it turns the optimizer off. */
@@ -541,7 +543,6 @@ static inline s32 batterRecordOffset(const u8 *batters, s32 side) {
 
 #pragma dont_inline reset
 
-extern void *Announcer_Get(void);
 extern void Announcer_CallOuts(void *);
 
 #pragma dont_inline on
@@ -569,7 +570,6 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
 
 #pragma use_lmw_stmw reset
 
-extern s8 Player_HasWildTrait(void *);
 /* With three balls a careful pitcher may give up the strike zone. */
 static inline BOOL avoidsWalk(void) {
     return gameState->balls == 3 && Player_HasWildTrait(gameState->pitcher);
@@ -819,7 +819,6 @@ void AtBat_StartBatter(void) {
     extern s32 CommentaryTask_UpdateBigMoment();
     extern void CommentaryTask_ResetBatter();
     extern void CommentaryTask_CallNewBatter();
-    extern void *Announcer_Get(void);
     extern void Announcer_CallNewBatter(void *);
     extern void *gAtBat[];
     extern void *gField;
@@ -1991,8 +1990,6 @@ void AtBat_UpdatePickoff(void) {
     extern u8 Pitcher_HasReachedPickoffFrame(void);
     extern s32 CommentaryTask_Get();
     extern void CommentaryTask_CallPickoffThrow(s32);
-    extern u8 Player_GetOrigin(void *);
-    extern s8 Player_HasPickoffTrait(void *);
     Batter_Update();
     Bases_ReadStealOrders();
     Bases_CountStealsDuringPickoff();
@@ -2724,7 +2721,6 @@ void AtBat_ResetForBatter(void) {
     extern void AtBat_PlacePlayers();
     extern s32 Match_IsSeasonMode();
     extern void AtBatScene_HideRunnerPanels();
-    extern s8 Player_HasShortTemperTrait();
     extern void AtBat_NotifyPitcher();
     extern void fn_1_75196C();
     if (AtBatScene_Get()) {
@@ -2889,7 +2885,6 @@ extern int Pitcher_IsNotSteppingOff(void*);
 /* Tells whether the pitcher has ended stepping off, while the runners go on. */
 int AtBat_IsStepOffDone(void) { return Pitcher_IsNotSteppingOff(Bases_ReadStealOrders()); }
 
-extern s8 Player_HasSameDeliveryTrait(void *);
 /* Decides how many frames the pitcher's arm waits before letting go, which gives the type of pitch away. */
 void AtBat_PickReleaseDelay(void) {
     u32 kind;
@@ -3322,7 +3317,6 @@ extern void *AtBatScene_GetFielder(void *, s32);
 extern void *AtBatScene_GetUmpire(void *, s32);
 extern void *gField;
 extern void *Math_SetVec4(f32 *, f32, f32, f32);
-extern f32 Math_Atan2(f32, f32);
 extern void Model_SetRotation(void *, void *);
 extern void Anim_SetHeadTurn(void *, void *);
 /* Turns a character and his head towards the ball. */

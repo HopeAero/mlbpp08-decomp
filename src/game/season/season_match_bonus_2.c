@@ -5,6 +5,17 @@
 #include "engine/memory.h"
 #include "pair.h"
 #include "game/match/cpu_sub.h"
+#include "game/arrange/team_mark.h"
+#include "game/roster/player_table.h"
+#include "game/season/decline.h"
+#include "game/season/finance_display.h"
+#include "game/season/menu/custom_league_menu.h"
+#include "game/season/season_data_base.h"
+#include "game/season/season_match_bonus.h"
+#include "game/season/season_practice_data.h"
+#include "game/season/ui/roster_panel.h"
+#include "game/season/ui/season_division_panel.h"
+#include "game/season/ui/season_practice_panels.h"
 #ifdef __cplusplus
 #else
 #endif
@@ -24,7 +35,6 @@ typedef struct {
 } D8008_Tree;
 
 extern void fn_1_60456C(void);
-extern int SeasonOptions_IsImprovementOn(void);
 extern void Season_GetCalendar(void);
 extern int Season_IsWinterBreak(void);
 extern void *TeamGrowth_Get(void);
@@ -46,7 +56,6 @@ void SeasonTeamSetupList_CursorAdvance(s32 *arg0);
 void *SeasonTeamSetupList_CursorCopy(void *arg0, void *arg1);
 void CustomLeagueMenu_AssignTeamEntry(void *, void *);
 extern void* gSeasonSetup[];
-void *Finance_GetBonusLevelRule(s32);
 typedef struct { u8 pad0[4]; u16 pitches; u8 pad6[6]; u8 xC; u8 xD; u8 xE; u8 xF; u8 x10; u8 x11; } Field_69B1EC;
 typedef struct { u8 pad0[7]; u8 x7; u8 x8; u8 x9; u8 xA; u8 padB[6]; u8 x11; u8 x12; u8 pad13[3]; u8 x16; u8 pad17[2]; u8 x19; } Bat_69B1EC;
 typedef struct { u8 pad0[2]; u8 id; u8 pad3[0x11]; const Bat_69B1EC *bat; const Field_69B1EC *field; u8 pad1C[0x10]; } Player_69B1EC;
@@ -55,16 +64,11 @@ extern void *PostMatchIncome_SummarizeMatchEvents(void *, const Team_69B1EC *, c
 void SeasonMatchBonus_CollectMatchEvents(void *, const Team_69B1EC *, const Team_69B1EC *);
 void SeasonMatchBonus_CollectMatchEvents(void *, const Team_69B1EC *, const Team_69B1EC *);
 void SeasonMatchBonus_CollectMatchEvents(void *, const Team_69B1EC *, const Team_69B1EC *);
-extern void PostMatchIncome_CalcMatchRewards(void *, s32, s32, s32);
 struct L69B618_State;
 int fn_1_69B610(int *);
 void SeasonMatchBonus_UpdateBonusLevel(void *, struct L69B618_State *, s32, s32);
 s32 SeasonMatchBonus_HasEventFlag(void *, s32);
 void SeasonMatchBonusMap_FindCursor(void *, void *, void *);
-s32 Finance_CalcEventBonusAmount(void *, s32);
-void Finance_SetEventBonusEarned(s32, s32);
-extern int Roster_CountTeamPlayers(int);
-extern int Roster_GetTeamPlayerIdAt(int, int);
 extern unsigned short *ModeData_GetDefaultContract(int);
 void SeasonTeamSetupSort_SortKeys(void *, void *);
 void SeasonTeamSetupSort_QuickSortKeys(s32 *, s32 *, void *);
@@ -76,14 +80,12 @@ void *SeasonTeamSetupList_InitStorage(void *);
 void *SeasonTeamSetupList_Assign(void *, void *);
 void *fn_1_5FF3A0(void);
 void SeasonSetup_RestoreArrangeTeams(u8 *arg0, s32 arg1, void *arg2);
-void SeasonSetup_WriteTeamEntry(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void DayAdvance_CreateLong(void *);
 void SeasonMatchBonusMap_InitEntry(void *, s32 *, s32 *);
 void *SeasonTravelDayAdvance_Init(void *);
 void *SeasonSetup_Init(void *);
 void DayAdvance_Start(void);
 void DayAdvance_StepNextDay(void);
-void SeasonCheer_RollDay(void);
 #pragma cplusplus on
 struct V69D7E0Obj {
     virtual void vf08();
@@ -98,7 +100,6 @@ extern "C" V69D7E0Obj *DayWork_GetManager(void);
 #pragma cplusplus reset
 void Season_GetChangeFlags(void);
 void DayEvents_Clear(void);
-void SeasonShopItem_SpendDay(void);
 void DayAdvance_StepUpdateLeaders(void *);
 extern void *lbl_1_data_15F8E0[];
 
@@ -117,7 +118,6 @@ struct V69F5D0 {
 #pragma cplusplus reset
 
 /* Retrieves the current breakdown of earnings. */
-void* PostMatchIncome_GetBreakdown(void);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -128,10 +128,8 @@ void* PostMatchIncome_GetBreakdown(void);
 #pragma use_lmw_stmw reset
 
 /* Finds a game income category in the earnings breakdown. */
-s32 PostMatchIncome_GetCategoryEntry(void *arg0, s32 arg1);
 
 /* Finds a supplemental reward in the earnings breakdown. */
-s32 PostMatchIncome_GetBonusEntry(void *arg0, s32 arg1);
 
 extern void *Finance_GetEventBonusRule(void *);
 #pragma dont_inline on
@@ -146,11 +144,8 @@ extern void *Finance_GetEventBonusRule(void *);
 
 #pragma cplusplus reset
 
-extern void* PostMatchIncome_GetBreakdown(void);
-extern s32 PostMatchIncome_GetCategoryEntry(void*, s32);
 #pragma dont_inline on
 
-extern s32 PostMatchIncome_GetBonusEntry(void*, s32);
 
 extern __declspec(section ".rodata") s32 gBalanceTierThresholds[];
 
@@ -160,7 +155,6 @@ extern __declspec(section ".rodata") s32 gBalanceTierThresholds[];
 #pragma dont_inline reset
 
 extern void *lbl_1_data_15F8C8[];
-void *SeasonMatchBonus_Init(void *);
 void *SeasonMatchBonusMap_Init(void *);
 void *fn_1_69CD20(void *arg0);
 void *SeasonMatchBonusMap_Destroy(void *arg0, int arg1);
@@ -297,7 +291,6 @@ s32 SeasonMatchBonus_HasEventFlag(void *arg0, s32 bonus) {
 }
 #pragma dont_inline reset
 
-void *Finance_GetBonusLevelRule(s32);
 void SeasonMatchBonus_CalcAmountBelow(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void SeasonMatchBonus_CalcAmountAtMost(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void SeasonMatchBonus_CalcAmountAtLeast(void *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -443,8 +436,6 @@ f32 SeasonMatchBonus_CalcMarginBelow(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
 void SeasonMatchBonus_CalcAmountBelow(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void SeasonMatchBonus_CalcAmountAtMost(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void SeasonMatchBonus_CalcAmountAtLeast(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 Finance_CalcLevelBonusAmount(void *, s32, s32);
-f32 Finance_GetBonusCapRate(s32);
 s32 SeasonMatchBonus_RoundAmount(f32);
 #pragma fp_contract off
 void SeasonMatchBonus_CalcAmountBelow(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -1113,7 +1104,6 @@ void SeasonTravelDayAdvance_Setup(void) {
 }
 
 extern void *SeasonRosterWork_New(void);
-extern void *SeasonDayTasks_New(void *);
 /* Creates the calendar and day-work objects used during travel. */
 void SeasonTravelDayAdvance_AttachCalendarAndDayWork(void *arg0) {
     M2C_FIELD(arg0, void **, 0x38) = SeasonRosterWork_New();
@@ -1126,8 +1116,6 @@ void SeasonTravelDayAdvance_Update(void) {
 }
 
 void DayAdvanceLong_Release(void);
-void fn_1_6CC6CC(void);
-void fn_1_6AD408(void);
 void SeasonTravelDayAdvance_Release(void) {
     DayAdvanceLong_Release();
     fn_1_6CC6CC();
@@ -1241,7 +1229,6 @@ void SeasonSetup_Create(void) {
     gSeasonSetup[0] = p;
 }
 
-void* SeasonSetup_Get(void);
 extern void* gSeasonSetup[];
 /* Gives the season being prepared: its teams, leagues and options. */
 void* SeasonSetup_Get(void) { return gSeasonSetup[0]; }
@@ -1332,7 +1319,6 @@ extern int SeasonTeamSetupList_ClearRows(void *);
 extern void SeasonSetup_RebuildTeamLists(void *);
 extern int Season_GetDivisionSize(s32, s32);
 extern s32 *Season_GetDivisionClubs(s32, s32);
-extern void SeasonTeamEntry_Init(void *);
 extern int SeasonTeamSetupList_AddRow(void *, void *);
 extern int Season_GetPlaceRecord();
 extern s32 fn_1_2B9FAC();
@@ -1400,8 +1386,6 @@ void SeasonSetup_CalcTeamPayrolls(u8 *arg0) {
 }
 
 int SeasonTeamSetupList_AppendRow(void *arg0, void *arg1);
-extern int Roster_CountTeamPlayers(int);
-extern int Roster_GetTeamPlayerIdAt(int, int);
 extern unsigned short *ModeData_GetDefaultContract(int);
 void SeasonTeamSetupSort_SortKeys(void *, void *);
 void SeasonTeamSetupSort_QuickSortKeys(s32 *, s32 *, void *);
@@ -1700,7 +1684,6 @@ void *SeasonTeamSetupList_Assign(void *arg0, void *arg1) {
 }
 
 void SeasonSetup_RestoreArrangeTeams(u8 *arg0, s32 arg1, void *arg2);
-void SeasonSetup_WriteTeamEntry(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma dont_inline on
 /* Orders the setup teams by overall strength. */
 void SeasonSetup_RankSetupTeams(u8 *arg0) {
@@ -1749,7 +1732,6 @@ void SeasonSetup_SortTeamsByPayroll(u8 *arg0) {
     SeasonTeamSetupList_DestroyStorage(buf, -1);
 }
 
-void SeasonSetup_SetArrangeTeam(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6);
 /* Restores Arrange and expansion team entries after reordering the setup list. */
 void SeasonSetup_RestoreArrangeTeams(u8 *arg0, s32 arg1, void *arg2) {
     D7CF0_Pair it;
@@ -1844,7 +1826,6 @@ void SeasonSetup_SetArrangeTeam(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 
     *(u8 *)(r + 0x1C) = arg6;
 }
 
-s32 Arrange_IsTeamUnedited(u8 *);
 /* Tells whose logo to show for a place: the Arrange team, or its base club if it was never edited. */
 void *SeasonSetup_GetShownTeam(void *arg0, const u8 *arg1) {
     if (*(void **)(arg1 + 0x10) != 0 && Arrange_IsTeamUnedited(*(u8 **)(arg1 + 0x10)) != 0) {
@@ -2110,8 +2091,6 @@ void *SeasonTeamSetupList_CopyRows(void *arg0, void *arg1) {
 int fn_1_69F324(int* arg0) { return arg0[1]; }
 
 extern void *lbl_1_data_15F980[];
-void *OptionsRow_Init(void *);
-void OptionsRow_Build(void *);
 #pragma cplusplus on
 /* Releases the blocks of team setup rows and resets the list. */
 extern "C" int SeasonTeamSetupList_ClearRows(void *arg0) {
@@ -2225,11 +2204,9 @@ extern "C" void *OptionRow_New(void *arg0) {
 }
 
 /* Initializes an options row and clears its display fields. */
-void *OptionsRow_Init(void *arg0);
 
 #pragma pool_data on
 /* Builds the labels and value graphics for an options row. */
-extern "C" void OptionsRow_Build(void *p);
 #pragma pool_data reset
 int SeasonTeamSetupList_PopRow(void *);
 

@@ -2,15 +2,17 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
+#include "engine/file/depth_clear.h"
+#include "engine/gfx/gfx.h"
+#include "engine/sound/sound_director.h"
+#include "engine/system/main.h"
 
 
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void LightSlots_Init(void *);
 extern void LightSlots_Destroy(void *, s32);
 extern void *lbl_8020FBF8[];
 extern s32 gSceneCount;
-extern void Gfx_ResetLights(void *);
 
 typedef struct Obj80061914 {
     /* 0x00 */ u8 pad0[0x40];
@@ -137,8 +139,6 @@ struct Scene61A14 {
 };
 extern "C" u8 lbl_8031AFFC;
 extern "C" void LightSlots_Reset(void *);
-extern "C" void DrawList_Add(void *, s32);
-extern "C" void DrawList_Merge(s32);
 static inline s32 Visible61A14(const Scene61A14 *s) { return s->b1; }
 extern "C" void Scene_AddToDrawList(Scene61A14 *self) {
     Node61A14 *a[6];
@@ -783,10 +783,6 @@ u8 lbl_8020C388[14448] = {
 
 extern s32 gSceneCount;
 
-extern void Node_EndDraw(void);
-extern void Node_ClearChanged(void);
-extern void Node_UpdateMatrix(void);
-extern void Node_Insert(void);
 extern void Node_Update(void);
 void *lbl_8020FBF8[14] = {
     0, 0, (void *)Scene_Destroy, (void *)Node_QueryType, (void *)Node_SetVisible, (void *)Scene_AddToDrawList, (void *)Node_Update,

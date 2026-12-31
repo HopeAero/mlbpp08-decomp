@@ -1,6 +1,7 @@
 /* Functions from 0x005D4B68 to 0x005D4D5C of ovl_main. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/sound/sound_director.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -44,7 +45,6 @@ typedef void (Obj5DAE4C::*Obj5DAE4CFn)();
 
 
 extern const f32 lbl_1_rodata_3D370[];
-extern u32 Engine_GetTick(void);
 extern u8 *gGraphics;
 extern void *lbl_1_data_150A58[];
 extern void FrameBudget_Start(void *);

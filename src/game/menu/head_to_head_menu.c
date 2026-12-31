@@ -5,10 +5,22 @@ typedef struct Obj541 { void **vt; } Obj541;
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/menu/head_to_head_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/season/menu/season_team_picker.h"
+#include "game/season/team_score_list.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/page_scroll_list.h"
 extern void *PlayerTable_GetById(u16);
 
 #define HAVE_S549738
-extern void SeasonScreen_Destroy(void *, int);
 typedef struct { s32 a, b, c; } Unk146B40;
 extern void *lbl_1_data_146B40[];
 #pragma use_lmw_stmw on
@@ -135,8 +147,6 @@ static inline void *q5425F8_at(Q542A8C_It *p) {
     return node->items[p->idx & 63];
 }
 
-extern void *HeadToHeadMenu_Create(void *);
-
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void SeasonScreen_Refresh(void *);
@@ -147,7 +157,6 @@ struct Vec4_548 {
     Vec4_548() {}
     Vec4_548(const Vec4_548 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
 } __attribute__((aligned(16)));
-extern "C" void SeasonScreen_FinishWithSound(void *, int, int);
 extern "C" void Screen_Update(void *);
 #pragma cplusplus on
 struct Ptmf444AF4 {
@@ -162,8 +171,6 @@ extern void fn_1_14348(void);
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" s32 ScrollListBase_AddRowNode(...);
-extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" void Pane_SetRoot(void *, int);
 extern "C" void ScrollListBase_AddScrollBarByIds(void *, s32, void *, s32);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) P5408DC;
@@ -258,9 +265,7 @@ static inline void *L542CA4_Get_542A8C(void *self) {
 
 extern void NumberText_SetValue(void *, s32, s32, s32);
 
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
-extern void NumberText_SetColor(void *, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -322,8 +327,6 @@ extern "C" int Input_IsCancelPressed(int);
 
 #pragma dont_inline on
 
-extern void Screen_AddTitle(void *, s32, s32);
-extern void SeasonScreen_BuildSceneHelp(void *);
 extern void SeasonScreen_Build(void *);
 
 #pragma dont_inline reset
@@ -363,10 +366,6 @@ static inline s32 abs54683C(s32 n) { return (n >> 31 ^ n) - (n >> 31); }
 #pragma cplusplus on
 extern "C" void fn_1_17308(void);
 #pragma cplusplus reset
-
-extern "C" void fn_1_230268(void *);
-extern "C" void *Scene_GetManager(void);
-extern "C" void Scene_SetFiles(void *, void *, s32);
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -414,11 +413,6 @@ extern void *Pane_GetPos(int);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 #define VSLOT4B(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #pragma cplusplus reset
 
@@ -438,10 +432,6 @@ static inline s32 get54BA60(void) { return SeasonPlayerEdit_GetSession(); }
 #undef DEL54C6C8
 #pragma cplusplus reset
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
-
 #pragma cplusplus on
 #define VSLOT4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #pragma cplusplus reset
@@ -449,7 +439,6 @@ void fn_1_230268(void *);
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" {
-void SeasonScreen_FinishWithSound(void *, int, int);
 int Input_IsAcceptPressed(int);
 int Input_IsCancelPressed(int);
 void Pane_SetPos(void *, void *);
@@ -685,7 +674,6 @@ extern "C" void HeadToHeadMenu_Release(u8 *self)
 #pragma cplusplus reset
 
 void HeadToHeadMenu_InstallTableStepMethod(void *, void *);
-int TeamPicker_HandleInput(void *);
 int Input_IsAcceptPressed(int);
 int Input_IsCancelPressed(int);
 /* Starts the entrance to the head-to-head standings. */
@@ -693,7 +681,6 @@ void HeadToHeadMenu_StartEnter(void) {
     fn_1_14348();
 }
 
-void *HeadToHeadMenu_Create(void *);
 void Node_SetColor(void *, void *);
 /* Refreshes the head-to-head standings screen after it appears. */
 void HeadToHeadMenu_Refresh(void *arg0) {
@@ -789,7 +776,6 @@ void HeadToHeadMenu_HandleTableInput(u8 *arg0) {
     }
 }
 
-s32 TeamPicker_IsMoving(void *);
 s32 SeasonTeamPicker_GetTeam(void *);
 void HeadToHeadMenu_FillResults(void *);
 void HeadToHeadMenu_SetTableStep(void *, s32);
@@ -871,11 +857,8 @@ void HeadToHeadMenu_FillResults(void *arg0) {
     void Math_CopyVec4_F118(void *, void *);
     u8 *HeadToHead_Get();
     void NumberText_SetValue(void *, s32, s32, s32);
-    void StandingsNumber_StyleLowerValue(void *);
-    void StandingsNumber_StyleHigherValue(void *);
     void StandingsNumber_StyleEqualValue();
     s32 Team_ListInterleagueRivals();
-    void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
     void TeamName_ShowTeam(void *, s32);
     s32 buf[7];
     V_54F064 v1;
@@ -1041,7 +1024,6 @@ static s32 cursorPos54E[2] = { 0x4013C788, 0x4013C78C };
 typedef struct Point54E { f32 x, y, z, w; } Point54E __attribute__((aligned(16)));
 extern Point54E lbl_1_bss_1E9F0;
 extern "C" {
-void *Math_SetRect(void *, f32, f32, f32, f32);
 void *Picture_AddFromFile(void *, s32, u32, s32);
 void TeamPicker_SetPos(void *, void *);
 void *Math_SetPoint(void *, f32, f32);
@@ -1056,16 +1038,10 @@ void *PageScrollList_New(void *, void *, s32);
 void PageScrollList_Init(void *, s32, s32, void *);
 void PageScrollList_SetClipRect(void *, void *);
 void ScrollListBase_SetExtraRows(void *, s32);
-void *SeasonTeamCell_New(void *, s32, s32);
-void *SeasonTeamPicker_New(void *, void *, s32);
-void SeasonTeamPicker_AddToLeague(void *, s32, s32);
-void SeasonTeamPicker_SetTeam(void *, s32);
-void *TeamName_Create(void *, s32, s32);
 s32 Season_CountLeagueTeams(s32);
 s32 *Season_GetLeagueTeams(s32);
 void CellBox_SetPictures(void *, s32, s32);
 void CellBox_SetWidth(void *, f32);
-void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 void TeamName_ShowTeam(void *, s32);
 void Vec_Scale(void *, void *, f32);
 void Vec_Add(void *, void *, void *);
@@ -1115,36 +1091,17 @@ struct Screen54FA {
     Widget54FA *marks[2][21];         /* 4738 */
     Widget54FA *pictures[2][7];       /* 47E0 */
 };
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_AreFilesReady(void);
-extern "C" void SeasonScreen_FinishPictureBuild(void);
-extern "C" void SeasonScreen_HasSceneHelpMode(void);
 extern "C" void SeasonScreen_Init(void);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonScreen_UpdateLeave(void);
 extern "C" void fn_1_10CA0(void);
 extern "C" void fn_1_1431C(void);
 extern "C" void fn_1_14320(void);
@@ -1155,14 +1112,6 @@ extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void fn_1_34748(void);
-extern "C" void SeasonScreen_UpdateSceneAudio(void);
-extern "C" void SeasonScreen_GetSceneHelpMode(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 
 const s32 lbl_1_rodata_37198[3] = { 1703, 132, 0 };
 __declspec(section ".rodata") f32 lbl_1_rodata_371A4 = 0.0f;

@@ -2,6 +2,8 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "unk8003E330.h"
+#include "game/season/contract_offers.h"
+#include "game/season/ui/season_trade_state.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 extern s32 Season_GetUserTeam(void);
 #pragma cplusplus on
@@ -64,11 +66,9 @@ extern int memset();
 
 #pragma cplusplus reset
 
-extern void *SeasonTradeState_Create(void *);
 extern s32 SearchSession_Get(void);
 
 extern void *lbl_1_data_162798[];
-extern void RosterRow_Create(void *);
 
 void *SeasonTradeState_Create(void *arg0) {
     u8 *self = arg0;

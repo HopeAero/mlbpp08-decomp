@@ -6,6 +6,21 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "engine/gfx/random.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/life/life_club_offers_panel.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_debut_scene.h"
+#include "game/life/life_item.h"
+#include "game/life/life_items_menu.h"
+#include "game/life/life_people.h"
+#include "game/life/life_phone_menu.h"
+#include "game/life/life_start_days.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/draft_picks_panel.h"
+#include "game/season/ui/talk_panel.h"
+#include "game/ui/label_and_slides.h"
 
 #pragma cplusplus on
 struct LifeMsg4599DC {
@@ -37,19 +52,14 @@ extern void *SeasonMessage_GetQueue(void);
 extern u8 *MessageQueue_GetDetails(void *);
 extern u16 *LifeText_FormatDollars(u32);
 extern void LifeContact_AddPerson(s32, s32, s32, s32);
-extern void LifeContact_AddTrust(void *, s32);
 extern __declspec(section ".data") u32 gLifeTalkCallContact;
 void *LifeItemList_Init(void *);
-extern s32 LifeTalkCall_GetNumber(s32 *, s32);
 void LifeTalkOtherCall_SetNumber(void *, s32);
 void LifeTalkGirlCall_SetNumber(void *, s32);
-void *LifeClubOfferRowList_Init(void *);
 extern void *lbl_1_data_13A810[];
 void *LifeTalk_GetOutcome(void);
 void Life_AddEnergy(s32);
 s32 Life_IsPitcher(void);
-s32 Random_GetRange(s32, s32);
-void TalkCall_SetDone(void *, u8);
 
 typedef struct Unk8003E330 {
  void* unk0;
@@ -66,9 +76,6 @@ extern Unk8003E330* TalkCall_Create(void*);
 #pragma dont_inline reset
 
 extern void TalkCall_Destroy(void *, int);
-extern void ListCursor_Destroy(void *, s32);
-extern void Slide_Destroy(void *, s32);
-extern void TalkPanel_Destroy(void *, s32);
 
 #pragma dont_inline on
 
@@ -140,16 +147,11 @@ const u16 lbl_1_rodata_2B298[0x18] = {
     0x0000, 0xFFFF, 0x00CB, 0x00CC, 0x00CD, 0x00CE, 0x00CF, 0x00D0,
     0x00D1, 0x00D2, 0x00D3, 0x00D4, 0xFFFF, 0x0000, 0x0000, 0x0000,
 };
-extern void *LifePhoneMenu_GetCalled(void);
-extern u32 LifeContact_GetPersonId(void *);
 extern s32 Season_GetToday(void);
 extern int Life_HasItem(int, int, int);
-extern s32 LifeGirl_AnswerProposal(s32, s32);
 extern void fn_1_4A39CC(s32);
 extern void Life_SetFiancee(s32);
-extern void LifeGirl_DropAllButFiancee(void);
 extern void Life_RemoveItem(s32);
-extern s32 LifeGirl_WouldDate(s32);
 extern u16 *LifeText_GetName(s32, s32);
 extern void Life_StartDating(s32);
 extern u32 *LifePerson_GetBirthDate(s32);
@@ -160,22 +162,17 @@ extern s32 fn_1_4A3AC0(void);
 extern void fn_1_4A3AD4(s32);
 extern s32 Life_IsBabyExpected(void);
 extern u32 Life_GetBabyDueDay(void);
-extern u8 LifeContact_GetTrust(void *);
 extern s32 Life_GetPlayerTeam(void);
 extern s32 Schedule_FindTeamGame(s32, s32);
 extern s32 Schedule_HasTeamGame(s32, s32);
-extern s32 LifeSeason_GetDayPart(void);
 extern s32 Season_IsTiebreakerTime(void *);
 extern s32 Schedule_IsNightGame(s32);
 extern s32 Life_IsPlayerInMajors(void);
 extern s32 Life_GetPlayerId(void);
 extern s32 Player_GetAbsence(u16);
-extern s32 Life_HasNextStart(void);
-extern s32 Life_GetDaysToStart(s32);
 extern void fn_1_4A3AA8(s32);
 extern void Life_SetMatchGuest(s32);
 extern void Life_AddFatigue(s32);
-extern void LifeHome_TidyUp(void);
 extern u32 Life_GetMonthExpenses(void);
 extern u32 Life_GetMonthIncome(void);
 extern u32 Life_CalcLivingCosts(void);
@@ -511,7 +508,6 @@ extern void* lbl_1_bss_1D748[];
 void* LifeTalk_GetOutcome(void) { return lbl_1_bss_1D748[0]; }
 
 extern void *lbl_1_data_13A7F0[];
-extern void TalkCalls_Create(void *);
 /* Creates the part that carries out what the talks of MLB Life ask for. */
 void *LifeTalkCalls_New(void *arg0) {
     void *obj = Memory_New(0x48);
@@ -583,7 +579,6 @@ void LifeTalkOtherCall_SetNumber(void *arg0, s32 arg1) {
 void *LifeItemList_Create(void *);
 void *Life_IsAtHome(void);
 void LifeRest_ListItems(void *, void *);
-void LifeRest_Apply(void *);
 void *LifeItemList_Destroy(void *, int);
 void Life_SetPledgeKind(s32);
 s32 Life_CalcPledgeAmount(s32);
@@ -595,7 +590,6 @@ void *SeasonMessage_GetQueue(void);
 void fn_1_4A3D7C(s32);
 void *Life_GetPlayerRecord(void);
 void *IdList_Create(void *);
-s32 Save_IsUnlocked(u32);
 int List_AddPlayerId(void *, u16 *);
 s32 fn_1_873A4(void *);
 u16 *fn_1_87ED4(void *, s32);
@@ -907,8 +901,6 @@ void *LifeClubOfferRowList_Create(void *);
 void *LifeClubOffersPanel_Create(void *arg0, int arg1, int arg2) {
     extern u8 lbl_1_data_13A8B8[96];
     extern void TalkPanel_Create(void *);
-    extern void Slide_Create(void *);
-    extern void ListCursor_Create(void *);
     extern void Math_ClearVec4(void *);
     u8 *p = (u8 *)arg0;
     TalkPanel_Create(arg0);
@@ -957,7 +949,6 @@ void *LifeClubOfferRowList_Create(void *arg0) {
     return arg0;
 }
 
-void *LifeClubOfferRowList_DestroyBase(void *, int);
 #pragma dont_inline on
 /* Deletes the list of rows with the offers of the clubs. */
 void *LifeClubOfferRowList_Destroy(register void *arg0, register int arg1) {
@@ -1005,11 +996,7 @@ void *LifeClubOffersPanel_New(void *arg0, int arg1, int arg2) {
     return p;
 }
 
-extern void fn_1_5E776C(void);
-extern void fn_1_5E7770(void);
-extern void TalkCall_IsDone(void);
 extern void TalkCalls_Update(void);
-extern void fn_1_5E7868(void);
 void *lbl_1_data_13A7C8[10] = {
     0, 0, (void *)LifeTalkGirlCall_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_1_5E776C,
     (void *)fn_1_5E7770, (void *)TalkCall_IsDone, (void *)LifeTalkCall_RunGirls, 0

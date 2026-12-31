@@ -6,6 +6,19 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "unk8003E330.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/life/life_trait_panel.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/season/season_match_bonus.h"
+#include "game/season/season_practice.h"
+#include "game/season/season_practice_data.h"
+#include "game/season/season_save.h"
+#include "game/season/trade.h"
+#include "game/season/ui/season_own_part_panel.h"
+#include "game/season/ui/season_practice_board.h"
+#include "game/season/ui/weekly_award_row.h"
+#include "game/ui/page_scroll_list.h"
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 typedef struct Hdr6D548C { u8 m0, m1, m2, m3; f32 unk4; u32 unk8; } Hdr6D548C;
 typedef struct Tbl6D2448 { void (*fn[10])(void); } Tbl6D2448;
@@ -83,24 +96,17 @@ extern void Season_GetModeData(void *);
 extern void SeasonDataBase_Update(void *);
 extern void fn_1_63AE48(void *);
 extern void *SeasonDataBase_Create(void *);
-extern void SeasonData_Clear(void *);
 extern void *lbl_1_data_1630D4[];
 extern s32 SeasonWork_StepStartGenerator(u8 *);
 extern s32 SeasonWork_StepWaitGenerator(u8 *);
 extern s32 SeasonWork_StepGeneratePlayers(u8 *);
 /* list screen refreshed by ReleaseList_DrawVisibleRows: ten visible rows over up to 44 records */
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 
 s32 Season_GetUserTeam(void);
 extern s32 Finance_GetMoney(void *);
 
-extern void *SeasonPracticeManager_Get(void);
-extern void SeasonPracticeManager_Load();
-extern void SeasonAutoPractice_Open(void);
 extern s32 Roster_CountPlayers(void);
 extern s32 fn_1_107A00(s32, s32, s32);
-extern void SeasonPractice_SetupNewPlayer(u16);
-extern void SeasonAutoPractice_Close(void);
 extern void Arrange_ClearBackups(void);
 extern u8 *Arrange_GetBackupTeam(void);
 extern void Arrange_SetEditedSlot(void);
@@ -408,7 +414,6 @@ struct V6D0950 { s32 a[4]; } __attribute__((aligned(16)));
 
 extern void *SeasonWork_Create(void *);
 extern void fn_1_63AC80(void);
-extern void SeasonPracticeManager_Open(void);
 extern void *gSeasonWorkData[2];
 
 #pragma inline_depth(8)
@@ -441,7 +446,6 @@ void SeasonWork_CreateParts(void *arg0) {
     gSeasonWorkData[0] = (u8 *)arg0 + 0x5C;
 }
 
-extern void PlayerTables_Create(void*);
 extern u8 lbl_1_data_160060[32];
 Unk8003E330* SeasonPlayerTables_Create(Unk8003E330* arg0) { PlayerTables_Create(arg0); arg0->unk0 = lbl_1_data_160060; return arg0; }
 
@@ -622,8 +626,6 @@ extern void *Season_GetCalendar(void);
 extern u32 Season_GetYear(void *);
 extern u32 Season_GetMonth(void *);
 extern u32 Season_GetDayOfMonth(void *);
-extern s32 Finance_CalcPayroll(void);
-extern s32 Team_GetDivisionPlace(s32);
 void SeasonWork_FillSave(u8 *arg0, u8 *arg1) {
     SlotDate6D2B38 date;
     SlotSummary6D2B38 sum;
@@ -675,18 +677,8 @@ typedef struct SeasonTableDesc {
     u16 firstId;
     u16 lastId;
 } SeasonTableDesc;
-extern void *PlayerTablesPlaces_Clear(void *);
 extern void PlayerTables_SetPlaces(void *, void *);
 extern void SeasonDataBase_ConnectTables(void *);
-extern void fn_1_4E12D4(u32);
-extern void fn_1_4E12C8(u32);
-extern void Season_SetState(u32);
-extern void fn_1_5C21FC(u32);
-extern void ModeFormations_SetTable(u32);
-extern void Player_SetSeasonDataTable(u32, u32, u16);
-extern void Player_SetSeasonStatsTable(u32, u32, u16);
-extern void Player_SetPostseasonStatsTable(u32, u32, u16);
-extern void Season_SetPlayerTables(void *, void *, void *);
 /* Points the league tables at the block of Season mode: players, teams, free agents, contracts and statistics. */
 void Season_ConnectPlayerTables(u8 *arg0) {
     SeasonTableDesc desc;
@@ -723,8 +715,6 @@ void SeasonWork_ResetArrangeBackup(void *arg0) {
 }
 
 void SeasonDataBase_ClearRecords(void);
-void SeasonMatchBonusManager_Get(void);
-void SeasonMatchBonusManager_ClearLevelBonuses(void);
 void fn_1_6D2E48(void) {
     SeasonDataBase_ClearRecords();
     SeasonMatchBonusManager_Get();

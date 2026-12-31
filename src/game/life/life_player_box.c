@@ -7,6 +7,16 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/league/league_flow.h"
+#include "game/life/life_birth_date_picker.h"
+#include "game/life/life_player_data.h"
+#include "game/life/life_position_panel.h"
+#include "game/life/life_practice_menu_list.h"
+#include "game/life/life_trait_panel.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/season_team_cell.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -27,9 +37,7 @@ struct It483 {
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern void *LifeMode_Create(void *);
 extern void LifeMode_Close(void);
-extern int LifeMode_Start(void *);
 
 /* packed date: year since 1900, then the month */
 typedef struct { u32 year : 8; u32 month : 4; u32 rest : 20; } PackedDate;
@@ -54,7 +62,6 @@ extern u32 *Life_GetHistoryEntry(s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void SeasonTeamCellHolder_Init(void *, s32);
 extern void *LifeGaugeHolder_Destroy(void *, int);
-extern void NumberTextHolder_InitNull();
 extern void NumberTextHolder_Destroy();
 extern void *lbl_1_data_13C648[];
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -605,7 +612,6 @@ static inline void B(L490DA4 *list) {
 #pragma pop
 
 extern void ComposedPictureHolder_Init(void *, s32);
-extern void ComposedPictureHolder_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma cplusplus reset
@@ -626,7 +632,6 @@ extern void ComposedPictureHolder_Destroy(void *, s32);
 
 #pragma optimize_for_size reset
 
-extern s32 LifeItem_GetPicture(s32);
 typedef struct { u8 d[0x120]; } Vec491E1C;
 
 #define LIST491E1C(FILL) \
@@ -668,7 +673,6 @@ typedef struct { u8 d[0x120]; } Vec491E1C;
 
 #pragma cplusplus on
 
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 #pragma cplusplus on
 
@@ -678,7 +682,6 @@ extern "C" void NumberText_SetAlign(void *, s32);
 
 #pragma cplusplus on
 extern "C" {
-extern s32 LifeItem_GetPicture(s32);
 
 }
 #pragma cplusplus reset
@@ -766,13 +769,10 @@ void *LifePlayerBox_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus on
 extern "C" void *LifeGaugeHolder_Access(void *p);
-extern "C" int LifeGauge_New(...);
 extern "C" void LifeGaugeHolder_Set(VObj488 **arg0, VObj488 *arg1);
-extern "C" int NumberText_SetColor(...);
 extern "C" int NumberTextHolder_Access(...);
 extern "C" int NumberTextHolder_Set(...);
 extern "C" int SeasonTeamCellHolder_Access(...);
-extern "C" int SeasonTeamCell_New(...);
 extern "C" int SeasonTeamCellHolder_Set(...);
 extern "C" int FormIconHolder_Access(int *arg0);
 extern "C" int FormIcon_New(...);
@@ -781,7 +781,6 @@ extern "C" void *PlayerPlateHolder_Access(void *arg0);
 extern "C" int PlayerPlate_New(...);
 extern "C" void PlayerPlateHolder_Set(VObj488 **arg0, VObj488 *arg1);
 #pragma cplusplus off
-extern s32 ComposedPictureHolder_Set();
 extern s32 fn_1_71920();
 #pragma cplusplus on
 s32 stateMsgs4958E4[2] = { 0x400004B4, 0x400004FC};
@@ -869,12 +868,8 @@ extern "C" void LifePlayerBox_Build(void *arg0, void *arg1) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" int LifeGauge_SetValue(...);
 extern "C" void *LifeGaugeHolder_Access(void *p);
 extern "C" int NumberText_SetSymbol(...);
-extern "C" int NumberText_SetWithCommas(...);
-extern "C" int SeasonTeamCell_SetTeam(...);
-extern "C" int FormIcon_SetForm(...);
 extern "C" int FormIconHolder_Access(int *arg0);
 extern "C" void *PlayerPlateHolder_Access(void *arg0);
 class O4960BC { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(s32); };
@@ -1076,7 +1071,6 @@ void* LifeMode_Get(void);
 /* Gives the MLB Life mode, if it is open. */
 void* LifeMode_Get(void) { return lbl_1_bss_1DA18[0]; }
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

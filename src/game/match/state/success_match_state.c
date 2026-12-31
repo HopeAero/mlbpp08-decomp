@@ -14,6 +14,11 @@
 #include "game/match/match_setup.h"
 #include "game/match/state/exhibition_match_state.h"
 #include "game/match/state/league_match_state.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/life/life_match_teams.h"
+#include "game/sound/commentary_task.h"
+#include "game/success/success_match_review.h"
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
 
@@ -129,7 +134,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-void Uniform_BuildForMatch(void);
 void MatchState_SetBallparkTime(void);
 extern void Fade_SetOpacity(f32);
 extern void *fn_1_506554(s32, void *, void *, s32);
@@ -137,9 +141,7 @@ void MatchState_SetPhase(void *, s32);
 extern void MatchState_ChooseAfterMatch(void *);
 extern void QuickPlayScreen_ReleaseFiles(void *);
 extern void Scene_RequestChange(void *, u32);
-extern void *CommentaryTask_Get(void);
 extern void CommentaryTask_AskReset(void *);
-extern void CommentaryTask_StartConditions(void *);
 extern void MatchState_ResetForReturn(void *);
 void *Stadium_Get(void);
 extern void Fade_CoverWith(int, int, int, int);
@@ -617,7 +619,6 @@ void MatchState_EnterPause(void *, s32);
 #pragma optimize_for_size reset
 
 void MatchState_Destroy(void *, s32);
-void Match_CopyTeamsToLineups(void);
 void MatchState_CreateCommentary(void *);
 void MatchState_ResetForStart(void *);
 
@@ -1071,7 +1072,6 @@ void SuccessMatchState_WaitEmblems(u8 *arg0) {
     }
 }
 
-extern s32 Player_GetId(void *);
 extern void SuccessMatch_ClearProgress(void *);
 extern s32 fn_1_1CBA58(void);
 /* Prepares a Success match, finds your player in the team and chooses between the field and quick play. */
@@ -1937,7 +1937,6 @@ void SuccessMatchState_WaitQuickPlayLoad(u8 *arg0) {
 extern s32 SuccessMatch_GetStadium(void);
 extern s32 SuccessMatch_GetOwnTeam(void);
 extern s32 SuccessMatch_GetRival(void);
-extern void *SuccessVersus_Open(void *, s32, s32, s32, s32, s32, s32, s32);
 void fn_1_30B15C(void) {
 }
 

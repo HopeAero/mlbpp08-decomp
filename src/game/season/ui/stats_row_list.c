@@ -3,12 +3,17 @@
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/math/vec.h"
+#include "game/life/life_stats_grid.h"
+#include "game/roster/player_card.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/ui/row_widgets.h"
+#include "game/season/ui/stats_row_list.h"
+#include "game/season/ui/team_player_stats_list.h"
+#include "game/ui/grid_scroll_list.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/stretch_frame.h"
 struct Pair8 { s32 a, b; };
-void RowWidgetList_Begin(void *, s32);
-s32 *RowWidgetListIter_Deref(s32 *);
-void RowWidgetListIter_Next(s32 *);
-void RowWidgetList_End(void *, void *);
-int RowWidgetListIter_NotEqual(void *, void *);
 #pragma cplusplus on
 struct VObj5AFD30;
 extern "C" {
@@ -29,18 +34,11 @@ s32 *StatsListAttachment_At(void *, u32);
 
 extern void *lbl_1_data_14F33C[];
 extern void *lbl_1_data_14F2C0[];
-void *CellStripList_CreateBase(void *);
-void *CellStripList_DestroyBase(void *, int);
-void *GridScrollList_Create(void *);
-void *StatsListDisplay_CreatePositionedList(void *);
 void *CellStripList_Create(void *);
-s32 *ColumnWidthList_FindEntry(void *, u32);
 void *memset(void *, int, unsigned long);
 void *RowWidgetList_Init(void *);
-void *RowWidgetList_Create(void *);
 void ScrollNodeList_Init(void *);
 void CellStripListIter_Init(void *, s32, s32);
-s32 *CellStripList_FindEntry(void *, u32);
 extern u16 gPlayerSeasonStatsFirstId;
 extern s32 gPlayerSeasonStatsSize;
 extern u8 *gPlayerSeasonStats;
@@ -60,7 +58,6 @@ extern u8 *gPlayerPostseasonStats;
 
 #pragma use_lmw_stmw reset
 
-extern void ModeMatch_Get();
 #define V(f) ((void (*)(s32))f)
 #define G(f) ((s32 (*)(s32))f)
 #define M() ((s32 (*)(void))ModeMatch_Get)()
@@ -75,7 +72,6 @@ extern void ModeMatch_Get();
 
 #pragma dont_inline on
 
-s32 Stats_CalcRate(s32 a, s32 b);
 
 #pragma use_lmw_stmw on
 
@@ -89,7 +85,6 @@ static inline s32 tb5AD408(const u8 *p) { s32 s = p[0] - (p[1] + p[2] + p[3]); r
 
 #pragma dont_inline reset
 
-s32 Stats_CalcRate(s32, s32);
 
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -257,7 +252,6 @@ static inline int TB5AE964(u32 h, u32 d, u32 t, u32 hr) {
 
 void LifeStatsCells_DestroyTextList(void *, s32);
 void LifeStatsCells_DestroyRowList(void *, s32);
-void *RowWidgetList_Create(void *arg0);
 
 s32 *RowWidgetList_At(void *, u32);
 int RowWidgetList_ReadCount(int *);
@@ -276,10 +270,10 @@ struct S5AF294 {
     s32 xdf0, xdf4, xdf8, xdfc; V5AF294 xe00; O5AF294 *xe10;
 };
 extern "C" {
-void *Node_AddChild(void *); void *ScrollListBase_GetContentNode(void *); void Vec4_Set(void *, f32, f32, f32, f32); void Pane_SetPos(void *, void *);
-void ScrollNodeList_Push(void *, void *); void *ScrollListBase_GetBackNode(void *); void *CellStrip_New(void *); void CellStrip_AddCellsFrom(void *, void *, s32);
- void CellStrip_Flush(void *); void *RowWidget_New(void *); void RowWidget_AddCells(void *, s32, void *, s32);
-void RowWidget_Flush(void *, s32); void *ScrollListBase_GetRootNode(void *); void *CursorFrame_New(void *, s32); void CursorFrame_SetSizeKind(void *, s32);
+ void *ScrollListBase_GetContentNode(void *);  void Pane_SetPos(void *, void *);
+void ScrollNodeList_Push(void *, void *); void *ScrollListBase_GetBackNode(void *);  void CellStrip_AddCellsFrom(void *, void *, s32);
+   void RowWidget_AddCells(void *, s32, void *, s32);
+void RowWidget_Flush(void *, s32); void *ScrollListBase_GetRootNode(void *);  void CursorFrame_SetSizeKind(void *, s32);
 void TabbedScrollList_Build(void *, s32); void ScrollList_Init(void *, void *, void *, void *, s32, s32, s32);
 void ScrollListBase_AddRowNode(void *, void *, s32); void ScrollListBase_AddScrollBar(void *, s32); void *ScrollListBase_GetScrollBarNode(void *);
 void *CellSpec_Init(void *); void *ScrollNodeList_Get(void *); s32 *StatsListAttachment_Get(void *, u32); void *RowWidgetList_Push(void *); f32 *ColumnWidthList_GetAt(void *, s32);
@@ -445,9 +439,7 @@ s32 *RowWidgetList_At_5AF8E8(void *arg0, u32 arg1) {
 
 int RowWidgetList_ReadCount(int* arg0) { return arg0[1]; }
 
-void StatsListAttachment_ClearAttachment(void *);
 void StatsListAttachment_Append(void *, void *);
-void ColumnWidthList_Clear(void *);
 void ColumnWidthList_Append(void *, void *);
 int RowWidgetList_AddBlock(void *arg0) {
     void *node = (void *)Memory_NewInHeap(0x10c, 1);
@@ -579,7 +571,6 @@ struct Obj5AFD30 {
     VObj5AFD30 *mF50[2];
 };
 extern "C" {
-    void GridScrollList_Release(void *);
     void CellStripList_Begin(void *, u32);
     s32 *CellStripListIter_Deref(void *);
     void CellStripListIter_Next(s32 *);
@@ -694,12 +685,6 @@ extern "C" void TabbedScrollList_GetEvent(void);
 extern "C" void TabbedScrollList_IsBusy(void);
 extern "C" void TabbedScrollList_SetEnabled(void);
 extern "C" void fn_1_5449E4(void);
-extern "C" void GridScrollList_IsSliding(void);
-extern "C" void GridScrollList_ShowHeaderCursor(void);
-extern "C" void GridScrollList_EnterHeader(void);
-extern "C" void GridScrollList_WaitEnterHeader(void);
-extern "C" void GridScrollList_SetPosition(void);
-extern "C" void GridScrollList_SetVisible(void);
 extern "C" void StatsRowList_Update(void);
 extern "C" void StatsRowList_DrawVisibleRows(void);
 extern "C" void StatsRowList_BuildColumns(void);

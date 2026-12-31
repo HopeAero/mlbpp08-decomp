@@ -1,6 +1,10 @@
 /* Functions from 0x00166758 to 0x001756E0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/file/file_data.h"
+#include "engine/math/mtx.h"
+#include "engine/math/vec.h"
+#include "game/system/quat.h"
 static s32 s16AF54Table0[] = {
     0x4002C720, 0x4002C760, 0x4002C7A0, 0x4002C7E0, 0x4002C820, 0x4002C860, 0x4002C8A0
 };
@@ -44,7 +48,6 @@ extern void Quat_Create(void *);
 
 extern void *Anim_CreateBone(u8 *);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void Vec4_Set(void *);
 typedef struct Track172678 {
     u32 unk0, flags, frames;
     f32 scale;
@@ -92,7 +95,6 @@ extern void Vec_Lerp(void *, void *, void *, f32);
 typedef struct Flags170878 { u8 lo : 4; u8 hi : 4; } Flags170878;
 typedef struct Flags172678 { u8 first : 1; u8 unk : 1; u8 second : 1; u8 rest : 5; } Flags172678;
 
-extern u32 *FileData_GetAddress(int, int);
 extern void Anim_Clear(void *);
 extern void Anim_StartMotion(u8 *arg0, int arg1, int arg2, int arg3, int arg4);
 extern void Anim_SetMotion(void *, int, int, int, int);
@@ -1252,7 +1254,6 @@ extern void Quat_MultiplyBy(void *, void *);
 extern void Quat_FromAngles(void *, void *);
 extern void Quat_ToMatrix(void *, void *);
 typedef struct Bone17 { u8 p[0xE0]; } Bone17;
-int Mtx_SetIdentity();
 int Mtx_SetTranslation();
 #pragma cplusplus on
 struct Hook17310C { virtual void unk0(); virtual void turn(void *); };
@@ -1384,7 +1385,6 @@ extern void Vec_AddSelf();
 typedef struct Bone173770 { u8 pad0[0x80]; Vec174218 turn; Vec174218 turnAll; u8 padA0[0x20]; Vec174218 at; Vec174218 atAll; } Bone173770;
 typedef struct Pose173770 { u8 pad0[0x30]; Bone173770 bones[19]; } Pose173770;
 extern void Quat_Scale(void *, f32);
-extern void Quat_Set(void *, f32, f32, f32, f32);
 extern void Quat_Normalize(void *);
 extern void Quat_Invert(void *);
 /* Works out the final turn and place of every bone from its own and its parent's. */

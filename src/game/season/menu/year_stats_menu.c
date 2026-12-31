@@ -7,6 +7,24 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_talk_stage.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/menu/season_player_edit.h"
+#include "game/season/menu/season_player_edit_select_menu.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_animated_picture.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/season_message_panel.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_settings.h"
+#include "game/ui/number_text.h"
+#include "game/ui/scroll_window.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct Ptmf56E6D4 {
     u8 pad[0x2B98];
@@ -16,7 +34,6 @@ extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 extern "C" void Screen_Update(void *);
@@ -29,12 +46,8 @@ static inline void cp573174(void *dst, void *src) {
 
 extern s32 lbl_1_rodata_39CD8[];
 extern s32 lbl_1_rodata_39CE0[][2];
-extern void *Scene_GetManager(void);
-extern s32 Scene_GetCurrent(void *);
 int SeasonSceneRecord_GetHelpSet();
-void *SeasonHelpSet_Get(s32);
 void SeasonSceneAudio_ApplySceneAudio(void *);
-extern void *SeasonScreen_Create(void *);
 extern s32 NameKeyboard_HasText(void *, s32);
 extern void SeasonPlayerVoiceMenu_CreateVoicePicker(void *);
 extern void SeasonPlayerVoiceMenu_LoadCurrentVoice(void *);
@@ -62,8 +75,6 @@ struct Obj56562C {
 };
 #pragma cplusplus reset
 extern void SeasonPlayerVoiceMenu_SetStep(void *, s32);
-extern void *SeasonPlayerEdit_GetSession(void);
-extern u16 SeasonPlayerEdit_GetSelectedPlayer(u8 *);
 extern void NameKeyboard_GetText(void *, s32, void *);
 extern void SeasonPlayerEdit_SetPlayerNames(void *, u16, void *, void *, void *);
 extern void *PlayerTable_GetById(u32);
@@ -108,11 +119,6 @@ static s32 cursorFrame565F8C[2] = { 0x400103F8, 0x400103FC };
 static s32 cursorPlaces565F8C[3] = { 0x400103F8, 0x40010404, 0x40010400 };
 static s32 facePlace565F8C = 0x4000004C;
 static s32 helpPlace565F8C = 0x40000048;
-extern void ListCursor_SetOrientation(void *, s32);
-extern void fn_1_8216C(void *, s32);
-extern void ListCursor_SetColumns(void *, s32);
-extern void ListCursor_SetCount(void *, s32);
-extern void ListCursor_SetIndex(void *, s32);
 #pragma cplusplus on
 struct Screen_565F8C;
 extern "C" s32 YearStatsMenu_ShowTeams(Screen_565F8C *);
@@ -122,13 +128,9 @@ extern "C" void YearStatsMenu_BuildYearPicker(Screen_565F8C *);
 #pragma cplusplus reset
 extern void YearStatsMenu_RefreshYearCursor(void *);
 extern void YearStatsMenu_SetStep(void *, s32);
-extern void NameKeyboard_Destroy(void *, int);
-extern void fn_1_230DD0(void *);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
-extern void fn_1_E4D1C(void *);
 extern void fn_1_14348(void *);
-extern void ListCursor_Destroy(void *, s32);
 typedef struct Unk55CDA8 {
     s32 unk0;
     s32 unk4;
@@ -137,10 +139,7 @@ typedef struct Unk55CDA8 {
 void SeasonScreen_Build(void *);
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
-void Screen_AddTitle(void *, s32, s32);
 void SeasonScreen_RequestCommonFiles(void *);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
 extern void Screen_Update(void *);
 typedef struct Unk5609EC {
     Unk55CDA8 e[3];
@@ -218,9 +217,6 @@ public:
 };
 #pragma cplusplus reset
 extern void Screen_SetState(void *, s32);
-extern void NameKeyboard_Create(void *);
-
-extern void SeasonScreen_Destroy(void *, int);
 
 #pragma cplusplus on
 
@@ -246,11 +242,6 @@ s32 YearStatsMenu_GetDivisionPlace(s32, s32);
 void SeasonScreen_RequestExtraFile(void *, s32);
 
 extern void Screen_Update(void *);
-#pragma cplusplus on
-
-extern "C" void Screen_UpdateHide(void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -494,9 +485,7 @@ void SeasonPlayerVoiceMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 ar
     dst->unk8 = src->unk8;
 }
 
-extern u8 VoiceMenu_IsOpen(void *);
 extern void *VoiceMenu_GetVoice(void *);
-extern u8 VoiceMenu_WasCancelled(void *);
 extern void SeasonPlayerEdit_SetVoice(void *, u16, void *);
 #pragma cplusplus on
 /* Stores the player voice choice and closes the voice picker. */
@@ -531,48 +520,22 @@ int SeasonSceneConfig_ContainsScene(s32 *arg0, s32 arg1);
 
 extern void Screen_RunState(void);
 extern void Screen_WaitFiles(void);
-extern void Screen_StartBuild(void);
-extern void Screen_UpdateEnter(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_EndSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void MenuScreen_HideSheet(void);
-extern void Screen_ShowMainLayers(void);
 extern void Screen_Suspend(void);
 extern void Screen_Resume(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 extern void fn_1_14344(void);
-extern void Screen_StartSlideIn(void);
 extern void fn_1_14340(void);
 extern void fn_1_1433C(void);
-extern void Screen_IsEnterOver(void);
 extern void fn_1_14338(void);
 extern void fn_1_14334(void);
-extern void Screen_StartSlideOut(void);
 extern void fn_1_14330(void);
-extern void Screen_IsLeaveOver(void);
-extern void Screen_GoBack(void);
-extern void Screen_SetNextScene(void);
 extern void fn_1_14320(void);
 extern void Screen_GoToNextScene(void);
 extern void fn_1_1431C(void);
 extern void fn_1_10CA0(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
 extern void Screen_ForgetChild(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
 
 extern void *lbl_1_data_148E70[62];
 
@@ -1159,7 +1122,6 @@ struct S5661A0 {
     D5661A0 *a301c[10];
     D5661A0 *x3044, *x3048, *x304c, *x3050, *x3054, *x3058, *x305c, *x3060, *x3064, *x3068, *x306c, *x3070;
 };
-extern "C" void fn_1_E4D1C(void *);
 #define DEL(p) if (p) { delete p; p = 0; }
 /* Clears the controls and pictures from the year-by-year statistics screen. */
 extern "C" void YearStatsMenu_Release(S5661A0 *self) {
@@ -1373,34 +1335,15 @@ extern "C" void YearStatsMenu_HandleYearDetails(void *arg0) {
         YearStatsMenu_SetStep(arg0, 0);
     }
 }
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -1411,13 +1354,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 const s32 lbl_1_rodata_39D08[2] = { 1703, 0 };
 const f32 lbl_1_rodata_39D10[1] = { 0.0f };
 const f32 lbl_1_rodata_39D14[1] = { 1.0f };
@@ -1778,23 +1714,16 @@ extern "C" {
 Place_565F8C SeasonLayout_GetPicturePosition(s32, s32);
 Rect_565F8C SeasonLayout_GetPictureSpanByPair(s32, s32 *);
 Place_565F8C SeasonLayout_GetColumnFirstCellPosition(s32, s32 *, s32, s32);
-void *Window_New(void *);
 void Window_AddPanelByPair(void *, s32, s32 *, s32, s32);
 void Window_AddText(void *, s32, s32, s32, s32);
 void *Picture_AddFromFile(void *, s32, s32, s32);
 void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 void CursorFrame_SetSizeVector(void *, Rect_565F8C);
-void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void *SeasonHelpArrows_New(void *);
-void PageArrows_MoveIconsToLayout(void *, s32, s32 *);
-void SeasonHelpArrows_SetButtonPositions(void *, s32, s32 *);
 void *SeasonTeamCell_New(void *, s32, s32);
 void SeasonTeamCell_PlaceAt(void *, void *);
 void SeasonTeamCell_SetTeam(void *, void *, s32, s32);
-void *SeasonMessagePanel_New(void *, void *);
 void SeasonMessagePanel_SetCharacter(void *, s32);
 void SeasonMessagePanel_SetMessageText(void *, void *);
 void *Text_GetSeasonText(s32, s32);

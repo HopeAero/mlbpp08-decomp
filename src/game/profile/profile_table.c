@@ -1,6 +1,8 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "game/profile/profile_record.h"
+#include "game/ui/window_box.h"
 typedef struct { u8 pad0[0x810]; s32 unk810; s32 arr[235]; } S104C88;
 static inline void S104C88_clear(S104C88 *q) {
     s32 i;
@@ -39,7 +41,6 @@ static inline void advance115034(S115034 *p) {
     }
 }
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void WindowBox_SetScale(void *, f32, f32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 typedef struct { s32 a, b, c; } V3_11AA64;
@@ -550,20 +551,12 @@ static inline void Start108C78(u8 *p) {
 #pragma optimize_for_size reset
 
 /* one record of the table */
-void *ProfileRecord_Destroy(void *, s32);
-void ProfileRecord_Clear(void *);
-s32 ProfileRecord_GetSlot(void *);
-void ProfileRecord_SetSlot(void *, s32);
-s32 ProfileRecord_IsUsed(void *);
-void ProfileRecord_AddTeamPlayCount(void *, s32);
-u8 *ProfileRecord_GetVersusRecord(u8 *, s32);
 /* the table */
 void *ProfileTable_Create(void *);
 void *ProfileTable_GetRecord(s32);
 void ProfileTable_SetSideSlot(s32, s32);
 int ProfileTable_GetSideRecord(s32);
 extern void *lbl_1_data_1A0A8[];
-extern void *ProfileRecord_Create(void *);
 
 /* Initializes the singleton table holding all five player profiles and backups. */
 void *ProfileTable_Create(void *arg0) {

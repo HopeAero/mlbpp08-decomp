@@ -9,9 +9,15 @@
 #include "engine/2d/pane.h"
 #include "game/match/menu/offense_sub_menu.h"
 #include "game/match/menu/pitching_sub_menu.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/menu/fielder_menu.h"
+#include "game/menu/lineup_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/season/ui/travel_map.h"
+#include "game/success/success_game_over.h"
+#include "game/ui/number_text.h"
 
-void LineupPick_Set(void *, s32, s32);
-void LineupPick_Clear(void *);
 void *DefenseSubMenu_Create(void *);
 void *PitchingSubGroupHeader_Create(void *);
 void *PitchingSubWarmupSlot_Create(void *);
@@ -61,7 +67,6 @@ extern "C" {
 u8 MatchSub_GetBenchCount(void);
 u8 MatchSub_GetBenchRow(u8);
 void OffenseSubMenu_FillRow(void *, s32, u8);
-s32 ScrollBar_SetCount(void *, s32);
 #ifdef __cplusplus
 }
 #endif
@@ -101,12 +106,10 @@ extern void OffenseSubMenu_BuildParts(void *);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
 extern void *Screen_GetLayer(void *, s32);
-extern void Screen_AddPicture(void *, s32, u32, s32);
 }
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void *PauseLineup_GetButtonPicture(s32);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" void fn_1_82174(void *, s32);
 extern "C" void ListCursor_DisableEntry(void *, s32);
@@ -312,7 +315,6 @@ extern "C" s32 PinchRunnerMenu_SelectOption(VObj251F60 *arg0, s32 arg1) {
 }
 
 extern "C" u32 lbl_1_data_64BA0[22];
-extern "C" void Screen_AddPictureGroup(void *, s32, u32, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *Picture_ResolveData(s32, u32);
 /* Builds the bench list, base diamond graphics, and three base runner slots for the pinch runner screen. */
@@ -928,7 +930,6 @@ void PitchingSubMenu_Init(void *arg0) {
 void DefenseSubMenu_SetupFlags(void *);
 void *Match_GetFieldingTeam();
 void *fn_1_1B450(void *);
-void fn_1_1B460(void *, s32);
 /* Configures shared lineup flags and sets player cards to pitcher mode on the pitching change screen. */
 void PitchingSubMenu_SetupFlags(void *arg0) {
     DefenseSubMenu_SetupFlags(arg0);
@@ -957,8 +958,6 @@ extern "C" void PitchingSubMenu_Release(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void LineupMenu_Build(void *);
-extern "C" void Screen_AddHelpItem(void *, s32);
 extern "C" void Screen_AddHelpButton(void *, s32, s32);
 extern "C" u32 *Match_GetRules(void);
 extern "C" void Screen_SetState(void *, s32);
@@ -1070,33 +1069,18 @@ extern "C" void PitchingSubMenu_OnLeave(VObj251F60 *arg0) {
 }
 
 extern "C" void LineupMenu_BuildParts(void);
-extern "C" void LineupMenu_GetSide(void);
 extern "C" void LineupMenu_GetTeam(void);
 extern "C" void LineupMenu_UpdateSheet(void);
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_CompilePictures(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void OffenseSubMenu_Build(void);
 extern "C" void OffenseSubMenu_GoBack(void);
 extern "C" void OffenseSubMenu_OnLeave(void);
 extern "C" void OffenseSubMenu_Refresh(void);
-extern "C" void Screen_AreFilesReady(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
-extern "C" void Screen_UpdateHide(void);
 extern "C" void Screen_UpdateLeave(void);
 extern "C" void Screen_UpdateReturn(void);
 extern "C" void Screen_WaitFiles(void);
@@ -1108,13 +1092,6 @@ extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
-extern "C" void fn_1_230DD0(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateHelpOverlay(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
-extern "C" void fn_1_F68F0(void);
 const f32 lbl_1_rodata_205A8[2] = { 2.0f, 0.0f };
 u32 lbl_1_data_64BA0[22] = {
     0x40000fc4, 0x400009f8, 0x40000afc, 0x40000c00, 0x40000c3c, 0x40000ccc, 0x40000d40, 0x40000dd0, 0x40000e44,

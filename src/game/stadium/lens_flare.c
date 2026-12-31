@@ -4,6 +4,14 @@
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/mesh_piece.h"
+#include "engine/model/model_node.h"
+#include "engine/model/texture_table.h"
+#include "game/replay/replay_mix.h"
+#include "game/stadium/chase_field.h"
+#include "game/stadium/comerica_park.h"
+#include "game/stadium/stadium.h"
 
 #pragma cplusplus on
 struct VObj08 {
@@ -28,7 +36,6 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 }
 #pragma cplusplus reset
 
-extern void Stadium_HideUnseenParts(void *);
 extern s32 Memory_New(s32);
 #pragma cplusplus on
 struct FieldVec {
@@ -44,17 +51,11 @@ static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[3] = b;
 }
 extern s32 Task_Start(s32, s32, s32);
-extern void Stadium_Create(void *, s32);
-extern void Stadium_Build();
-extern void Stadium_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void Stadium_SetAtBatView(void *);
-extern void ModelNode_Destroy(void *, s32);
 void PieceMesh_Destroy(void *, s32);
 extern void PlayCamera_StartHomeRunTrot(void *);
 extern void PlayCamera_UpdateHomeRunTrot(void *);
-extern void Stadium_Release(void *);
-extern s32 Fountains_Destroy(s32, s32);
 static inline void fn_1_6FBB60_release(s32 *slot) {
     if (*slot != 0) {
         Fountains_Destroy(*slot, 1);
@@ -69,7 +70,6 @@ extern void Stadium_SetFieldView(void *);
 
 #pragma function_align reset
 
-extern void Stadium_Update(void *);
 extern void Stadium_EndSideChange(void *);
 extern void Stadium_StartSideChange(void *);
 #pragma dont_inline on
@@ -358,17 +358,12 @@ static inline void Show6FFEC0(Self6FFEC0 *self, s32 on) {
     }
 }
 extern "C" {
-extern void *FileData_LoadTexture(s32, s32);
-extern void *FileData_LoadPalette(s32, s32);
-extern void *TextureTable_Create(s32);
 extern void TextureTable_SetTextures(void *, void *);
 extern void TextureTable_SetPalettes(void *, void *);
 extern void PieceMesh_SetPieceCount(void *, s32);
 extern void Node3D_SetPosition(void *, const V6FFEC0 &);
 extern void ModelNode_SetShader(void *, void *);
 extern void *PieceMesh_GetPiece(void *, s32);
-extern void MeshPiece_SetTexture(void *, s32);
-extern void MeshPiece_AllocVertices(void *, s32, s32);
 extern O6FFEC0 *RenderState_Create(void);
 extern void RenderState_SetDepthWrite(void *, s32);
 extern void RenderState_SetDepthCompare(void *, s32);
@@ -380,7 +375,6 @@ extern void MeshVertex_Init(void *);
 extern O6FFEC0 *NullTextures_Get(void);
 extern S6FFEC0 *Engine_GetGraphics(void);
 extern void MeshPiece_AddVertex(void *, void *);
-extern void MeshPiece_Build(void *);
 extern void *memset(void *, int, unsigned long);
 }
 /* Makes the squares of the rings and the veil of light, still hidden. */
@@ -545,7 +539,6 @@ extern void Mtx_MakeRotationZ(M7004E8 *, f32);
 extern V7004E8 Mtx_MultVec4(M7004E8 *, V7004E8 *);
 extern V7004E8 *Vec_NormalizeSelf(V7004E8 *);
 extern void Vec_ScaleSelf(V7004E8 *, f32);
-extern void MeshPiece_Reset(void *);
 }
 /* the discs of a flare: how far along the line through the centre each one is, and its size (the last one is not drawn) */
 const f32 discs7004E8[9][2] = { { 0.2f, 1.5f }, { 0.3f, 0.8f }, { 0.7f, 0.7f }, { 0.8f, 0.6f }, { 1.1f, 2.1f }, { 1.3f, 1.6f }, { 1.5f, 4.0f }, { 2.1f, 1.1f }, { 2.4f, 0.5f } };
@@ -616,24 +609,8 @@ extern "C" void LensFlare_Place(Self7004E8 *self, const V7004E8 *pos) {
 #pragma function_align reset
 #pragma fp_contract reset
 
-extern "C" void Stadium_ChangeWind(void);
-extern "C" void Stadium_CreateCrowd(void);
-extern "C" void Stadium_CreateVideoBoard(void);
 extern "C" void Stadium_RunStep(void);
-extern "C" void Stadium_SetClosedRoofLights(void);
-extern "C" void Stadium_SetFloodlightsByTime(void);
-extern "C" void Stadium_SetLampGlowByTime(void);
-extern "C" void Stadium_SetPieceDrawMode(void);
-extern "C" void Stadium_SetShadowsByTime(void);
-extern "C" void Stadium_TintBySky(void);
-extern "C" void Stadium_UpdateScoreboard(void);
 extern "C" void Stadium_WaitFiles(void);
-extern "C" void fn_1_537C5C(void);
-extern "C" void fn_1_6E5AC4(void);
-extern "C" void fn_1_6E5ACC(void);
-extern "C" void fn_1_6E5CE8(void);
-extern "C" void fn_1_6E5CEC(void);
-extern "C" void fn_1_6E82F4(void);
 void *lbl_1_data_165C48[44] = {
     0, 0, (void *)DodgerStadium_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,
     (void *)Stadium_Release, 0, 0, (void *)fn_1_6FFD28, (void *)PlayCamera_StartInjuryView,

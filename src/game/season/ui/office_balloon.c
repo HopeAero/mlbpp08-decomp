@@ -5,6 +5,9 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/team_news.h"
+#include "game/season/ui/speech_balloon.h"
 extern void *lbl_1_data_14E00C[];
 #pragma cplusplus on
 class V5A8A04 {
@@ -38,7 +41,6 @@ struct Obj5A7008 {
 };
 typedef void (Obj5A7008::*Obj5A7008Fn)();
 #pragma cplusplus reset
-void *SpeechBalloon_Create(void *);
 #pragma cplusplus on
 struct VObj5A6F90 {
     virtual void vf08();
@@ -67,12 +69,8 @@ extern void *lbl_1_data_14E018[];
 #pragma cplusplus on
 struct Obj5A7008;
 extern "C" {
-void *SpeechBalloon_Create(void *);
-void *SpeechBalloon_Destroy(void *, s32);
 void SpeechBalloon_Build(Obj5A7008 *);
 void SpeechBalloon_Update(Obj5A7008 *);
-void SpeechBalloon_StartPulse(void *);
-void SpeechBalloon_StopPulse(void *);
 void SpeechBalloon_SetKind(Obj5A7008 *, u32);
 }
 #pragma cplusplus reset
@@ -399,7 +397,6 @@ extern "C" O5A8A04 *OfficeBalloonZoomList_Destroy(O5A8A04 *arg0, s32 arg1) {
 }
 
 extern void *lbl_1_data_14DFB8[];
-extern "C" void *SpeechBalloon_Destroy(void *arg0, s32 arg1);
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
@@ -698,7 +695,6 @@ extern "C" void *OfficeBalloonZoomList_DestroyBlock(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 const f32 lbl_1_rodata_3C5D0[8] = { 0.3f, 0.05f, 4.0f, 2.0f, 6.0f, 2.5f, 8.0f, 3.0f };

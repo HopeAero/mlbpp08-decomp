@@ -2,6 +2,13 @@
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
+#include "engine/gfx/random.h"
+#include "game/league/league_team_menus.h"
+#include "game/roster/player_ranking.h"
+#include "game/season/day_work.h"
+#include "game/season/majors_picker.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/roster_plan.h"
 
 #include "unk8003E330.h"
 #include "pair.h"
@@ -124,7 +131,6 @@ typedef struct Obj5C7114 {
     u8 running;
 } Obj5C7114;
 
-extern void TeamIdList_Empty(void *);
 extern s32 Season_CountTeams(void);
 extern void TeamIdList_Add(void *, s32 *);
 extern void TeamIdList_Begin(void *, void *);
@@ -133,25 +139,20 @@ extern void *CpuTrade_Get(void);
 extern void CpuTrade_StartDay(void);
 extern s32 *Draft_GetOrder(void);
 extern void Season_CollectTeams(void *, s32);
-extern int Random_GetRange(s32, s32);
 extern void TeamIdList_Swap(void *, int, int);
 extern void TeamIdList_SwapEntries(void *, int, int);
 extern void *TeamIdList_Destroy(void *, int);
 extern void fn_1_32EB0(void *);
 void UpdateTask_End_4B1C(void *);
-extern void *RosterPlan_GetShared(void);
 extern void *TeamIdListIter_GetItem(void *);
 extern void RosterPlan_LoadTeam(void *, s32, s32);
 extern void *lbl_1_data_15099C[];
 extern void *lbl_1_data_1509A8[];
 extern void TeamIdList_End(void *, void *);
 extern void *TeamIdListIter_Next(void *);
-extern void RosterPlan_DestroyShared(void);
 extern void TeamRoles_ApplyPlan();
 extern void Roster_RefreshTeam(int, int);
 extern void MajorsPicker_Create(void *);
-extern void MajorsPicker_Run(void *);
-extern void *MajorsPicker_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -370,7 +371,6 @@ u32 PerformanceScore_CalcPointsLowerBetter(u32, u32, u32, u32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-int Random_GetBelow();
 
 #pragma dont_inline on
 
@@ -490,7 +490,6 @@ u32 Season_GetToday(void);
 #pragma dont_inline reset
 
 void FrameBudget_Create(u32 *);
-void *fn_1_5D98F8(void *);
 typedef struct { s32 a, b, c; } V5D3C20;
 typedef struct { s32 a, b; f32 c; u8 d, e, f; } T5D3C20;
 
@@ -662,11 +661,9 @@ void RosterWork_PlanPostseason(void *arg0) {
 }
 
 extern int *Postseason_GetSeries(int);
-extern int Postseason_CheckSeriesWinner(int);
 extern int Season_IsTeamPlace(int);
 extern void *PlayerFilter_Get(void);
 extern int CpuTeam_SignFreeAgents(void);
-extern void CpuTeam_ReleaseExtra(void *);
 extern void RosterWork_PlanTeam(void *, int);
 
 void RosterWork_PlanSeries(void *arg0, int arg1) {

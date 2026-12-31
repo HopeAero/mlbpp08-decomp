@@ -3,6 +3,12 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "draw_passes.h"
+#include "engine/file/depth_clear.h"
+#include "engine/math/mtx.h"
+#include "engine/math/vec.h"
+#include "engine/model/default_render.h"
+#include "engine/model/model_render.h"
+#include "engine/model/skin_model.h"
 
 #pragma cplusplus on
 struct VObj_80010A50 {
@@ -40,7 +46,6 @@ extern "C" {
     s32 ModelNode_SetModel(void *);
     void ModelNode_SetRenderState(void *, void **);
     void ModelNode_SetShader(void *, void **);
-    void **DefaultRender_Get();
     extern void **gShadowRenderState;
     extern void **gProjectedShadowRenderState;
     extern void **gProjectedShadowShader;
@@ -74,7 +79,6 @@ void Shadow_SetModel(void *arg0, s32 arg1) {
 
 void ModelNode_SetRenderState(void *, void **);
 void ModelNode_SetShader(void *, void **);
-void **DefaultRender_Get(void);
 
 #pragma cplusplus on
 extern "C" void Shadow_SetProjected(void *arg0, s32 arg1) {
@@ -140,8 +144,6 @@ void Shadow_SetGroundHeight(void *arg0, f32 farg0) {
 
 void *SkinModel_Init(void *);
 void Node_SetColor(void *, f32 *);
-void *Mtx_SetIdentity(void *);
-void Vec4_Set(void *, f32, f32, f32, f32);
 
 void *Shadow_Init(void *arg0) {
     struct { u8 pad[0x148]; u8 a : 1; u8 b : 1; u8 c : 6; } *p = arg0;
@@ -317,7 +319,6 @@ extern "C" s32 Node_GetColor(void *);
 extern "C" void Gfx_SetTevColor(s32, s32);
 extern "C" void RenderState_Use(s32);
 extern "C" s32 Node3D_GetWorldMatrix(void *);
-extern "C" void ModelRender_SetSurfaceLighting(s32);
 extern "C" void ModelNode_Draw(void *);
 extern "C" s32 gGraphics;
 extern "C" void Shadow_DrawSelf(void *arg0) {
@@ -425,9 +426,6 @@ extern "C" Sprite_8000FA94 *TexQuad_New(void *, void *, void *, s32,
 }
 #pragma push
 #pragma ppc_iro_level 1
-extern "C" void Node_EndDraw(void);
-extern "C" void Node_Insert(void);
-extern "C" void SkinModel_QueryType(void);
 extern "C" void Node3D_Update(void);
 extern "C" void Node3D_Draw(void);
 

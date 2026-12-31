@@ -1,6 +1,8 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "unk8003E330.h"
+#include "engine/gfx/random.h"
+#include "game/ui/page_scroll_list.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma cplusplus reset
@@ -22,7 +24,6 @@ extern void *Condition_GetEnergy(void *);
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16S;
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 /* list screen refreshed by TradeReportList_DrawVisibleRows: eleven visible rows over up to 30 entries */
-extern void *ScrollListBase_GetLayerNode(void *, s32);
 #pragma cplusplus on
 struct Unk5C2F8C;
 typedef int (Unk5C2F8C::*Unk5C2F8CFn)();
@@ -77,7 +78,6 @@ typedef struct Unk5C16D0 {
     u32 unk4_14 : 18;
 } Unk5C16D0;
 extern s32 SeasonTuning_GetValue(s32, s32);
-extern s32 Random_GetRange(s32, s32);
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];

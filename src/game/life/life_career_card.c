@@ -5,6 +5,13 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
+#include "game/life/life_career.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_card.h"
+#include "game/season/player_generator.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
@@ -32,7 +39,6 @@ public:
     virtual void v10(int);
 };
 #pragma cplusplus reset
-extern void *Screen_CreatePanel(void *, s32);
 extern void Picture_Load(void *, s32, void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void Picture_Destroy(void *, int);
@@ -90,8 +96,6 @@ extern void Math_ClearVec4(void *);
 #define B(v, k) (v = ((s32 (*)(void *, s32))Season_GetStopDayOfMonth)(H(), k), ((s32 (*)(void *, s32))Season_GetDayOfMonthAt)(H(), v))
 #define GIVE() ((void (*)(void))Life_RunPayday)()
 
-void *Season_GetCalendar(void);
-s32 Season_GetToday(void);
 
 extern void Pane_SetPos(void *, void *);
 
@@ -241,13 +245,10 @@ typedef struct { u32 w[44]; } Data40BDF0;
 s32 LifeData_Get(void);
 void LifeData_UsePastPlayer(s32, u8);
 void LifeData_UseCurrentPlayer(s32);
-s32 Life_GetCareerClubCount(void);
-s32 Life_GetCareerClub(u16);
 Data40BDF0 LifeCareer_GetLastPlayer(void *);
 s32 PackedPlayer_GetBirthYear(void *);
 s32 PackedPlayer_GetBirthMonth(void *);
 s32 PackedPlayer_GetBirthDay(void *);
-s32 PackedPlayer_GetProYears(void *);
 s32 PackedPlayer_GetMainPosition(void *);
 s32 PackedPlayer_GetBattingSide(void *);
 s32 PackedPlayer_GetThrowingHand(void *);
@@ -387,7 +388,6 @@ extern "C" void LifeCareerCard_BuildLabels(void *arg0) {
 #pragma cplusplus on
 class VObj40C200 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec40C200;
-extern "C" void *NumberText_Create(void *arg0, s32 arg1, s32 arg2);
 extern "C" void NumberText_SetAlign(void *arg0, u32 arg1);
 extern "C" void NumberText_SetValue(void *arg0, u32 arg1, u32 arg2, s32 arg3);
 typedef struct { u8 pad[0x102]; u16 id[4]; u8 pad10A[0x158 - 0x10A]; void *obj[4]; } Self40C200;
@@ -713,7 +713,6 @@ extern "C" void TeamCellHolder_Set(void *a0, void *a1) {
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

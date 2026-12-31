@@ -5,6 +5,7 @@
 #include "game/match/field/fielder_motion.h"
 #include "game/match/field/fielder_speed_and_look.h"
 #include "game/match/field/play_calls.h"
+#include "game/sound/commentary_task.h"
 extern f64 cos(f64);
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
@@ -140,7 +141,6 @@ extern u8 *gAtBat;
 
 #pragma dont_inline reset
 
-extern void CommentaryTask_CallBobbledBall(void);
 
 #pragma dont_inline reset
 

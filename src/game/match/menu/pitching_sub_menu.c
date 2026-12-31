@@ -9,6 +9,16 @@
 #include "game/match/menu/match_sub_menu.h"
 #include "game/match/menu/pinch_runner_menu.h"
 #include "game/match/menu/pitching_sub_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/pitch_name_keyboard.h"
+#include "game/menu/fielder_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/save/save_block.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
 #pragma cplusplus on
 class VObj255F8Cv {
@@ -24,8 +34,6 @@ s32 LineupPick_GetColumn(void *);
 void FielderMenu_RefreshCards(void *);
 void *LineupColumn_GetPlate(void *, s32);
 s32 LineupPick_GetIndex(void *);
-void LineupPick_Set(void *, s32, s32);
-void LineupPick_Clear(void *);
 s32 PitchingSubMenu_CountScrolledRelievers(void *);
 extern void *lbl_1_data_64D48[];
 u8 *Match_GetChangeState(void);
@@ -90,7 +98,6 @@ struct Obj256F9C {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" s16 PlayerPlate_GetHeight(void);
-extern "C" void Math_SetRect(void *, f32, f32, f32, f32);
 struct Area2579D0 {
     f32 left, top, right, bottom;
     Area2579D0(f32 l, f32 t, f32 r, f32 b) { Math_SetRect(this, l, t, r, b); }
@@ -121,12 +128,10 @@ extern "C" {
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
 extern void *Screen_GetLayer(void *, s32);
-extern void *Screen_CreatePanel(void *, s32);
 }
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void *PauseLineup_GetButtonPicture(s32);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" void fn_1_82174(void *, s32);
 extern "C" void ListCursor_DisableEntry(void *, s32);
@@ -165,7 +170,6 @@ void Math_ClearVec4(void *);
 
 extern "C" void *Match_MakeRowDisplayPlayer(void *, void *);
 
-extern "C" void Screen_AddPictureGroup(void *, s32, u32, s32);
 extern "C" void *PlayerPlate_New(void *, s32);
 
 #pragma cplusplus on
@@ -266,9 +270,7 @@ void PlayerPlate_SetBack(void *, s32);
 void PlayerPlate_SetForm(void *, s32);
 s16 PlayerPlate_GetWidth(void);
 void *FormIcon_New(void *, void *);
-void *WarmUpGauge_New(void *);
 void *PlayerRow_New(void *, void *, s32, s32);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetStill(void *, s32);
 void *LineupMenu_GetTeamLogo(void *);
 }
@@ -524,7 +526,6 @@ extern "C" u8 Match_GetRowPosition(void *, u8);
 extern "C" s32 Match_GetRowForm(void *, void *);
 extern "C" void PositionBadge_SetPosition(void *arg0, s32 arg1);
 extern "C" void *LineupColumn_GetPositionBadge(void *, s32);
-extern "C" void FormIcon_SetPicture(void *, u8);
 extern "C" void *LineupColumn_GetFormIcon(void *, s32);
 extern "C" void *LineupColumn_GetWarmUpGauge(void *, s32);
 extern "C" void WarmUpGauge_SetValue(s32, s32);
@@ -724,7 +725,6 @@ extern "C" s32 PlayerRow_GetWarmUpGauge(void *);
 extern "C" s32 PlayerRow_GetStaminaBar(void *);
 extern "C" s32 Match_GetRowForm(void *, void *);
 extern "C" u8 Match_GetRowPlayerIndex(void *, u8);
-extern "C" void FormIcon_SetPicture(void *, u8);
 extern "C" void WarmUpGauge_SetValue(s32, s32);
 extern "C" void StaminaBar_SetFatigue(s32, s32);
 /* Fills one reliever list row with player name, condition icon, warm-up gauge, and optional stamina bar. */
@@ -1353,7 +1353,6 @@ extern "C" void PitchingSubMenu_ApplyGaugeMode(void *arg0, s32 arg1) {
 
 extern void DefenseSubMenu_GoBack(void);
 extern void DefenseSubMenu_UpdateTopButtons(void);
-extern void FielderMenu_CanScrollUp(void);
 extern void FielderMenu_CanSwapPlayers(void);
 extern void FielderMenu_CanSwapPositions(void);
 extern void FielderMenu_ClampBenchRow(void);
@@ -1363,32 +1362,18 @@ extern void LineupMenu_BuildParts(void);
 extern void LineupMenu_GetSide(void);
 extern void LineupMenu_GetTeam(void);
 extern void LineupMenu_UpdateSheet(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void PitchingSubMenu_AfterEnter(void);
 extern void PitchingSubMenu_Build(void);
 extern void PitchingSubMenu_EnterFromBottom(void);
 extern void PitchingSubMenu_EnterFromTop(void);
 extern void PitchingSubMenu_OnLeave(void);
 extern void PitchingSubMenu_SelectOption(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateLeave(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_WaitFiles(void);
@@ -1400,12 +1385,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 extern void fn_1_F68F0(void);
 void *lbl_1_data_64D48[110] = {
     0, 0, (void *)PitchingSubMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

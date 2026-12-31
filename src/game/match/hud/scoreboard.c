@@ -7,6 +7,12 @@
 #include "game/match/cpu_sub.h"
 #include "game/match/hud/injury_banner.h"
 #include "game/match/hud/scoreboard.h"
+#include "game/arrange/arrange_team.h"
+#include "game/menu/boot_scene.h"
+#include "game/roster/player_code.h"
+#include "game/system/mode_loader.h"
+#include "game/ui/number_text.h"
+#include "game/ui/team_logo.h"
 void fn_1_A433C(u8 *arg0, u16 arg1);
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -69,7 +75,6 @@ public:
 #pragma cplusplus reset
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern s32 Input_GetControllerType(s32);
 extern u8 *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
 
@@ -231,7 +236,6 @@ void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 #pragma optimization_level 1
 #pragma optimization_level reset
 
-extern void *Text_GetLanguage(void);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -297,8 +301,6 @@ extern void *Text_GetLanguage(void);
 extern "C" s32 Match_IsSeasonMode(void);
 extern "C" s32 Match_IsLeagueMode(void);
 extern "C" s32 Match_IsLifeMode(void);
-extern "C" s32 Team_IsArrange(u8);
-extern "C" s32 Arrange_BuildMatchTeam(u8 *);
 
 #pragma use_lmw_stmw on
 
@@ -365,9 +367,7 @@ extern void SurfBuilder_AddGroup(void *, s32, s32);
 
 extern void SurfBuilder_AddFromFile(void *, s32, s32);
 extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
-extern void NumberText_SetColor(void *, s32);
 
 #pragma dont_inline on
 
@@ -454,7 +454,6 @@ extern void NumberText_SetColor(void *, s32);
 #pragma pop
 
 /* Steps of this scene; the first call fills in their member pointers. */
-void ModeLoader_FreeModule(u8 *arg0);
 
 #pragma cplusplus on
 class VDelAE368 {
@@ -880,7 +879,6 @@ void Scoreboard_RefreshLamps(void *);
 void Scoreboard_SetRuns(u8 *, s32, u32, s32, s32);
 void Scoreboard_SetLamp(void *, s32, u8 *, s16 *, s32);
 void Scoreboard_SetBases(u8 *, s32, s32, s32, s32);
-void *Text_GetLanguage(void);
 }
 /* writes the state of the game on the scoreboard */
 extern "C" void Scoreboard_SetState(Board_AE61C *self, void *arg1, void *arg2, u8 inning, u8 isBottom, u8 arg5, u8 arg6, u8 arg7,
@@ -1035,8 +1033,6 @@ extern "C" void Scoreboard_SetVisible(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" {
-void TeamLogo_SetKind(void *, s32);
-void TeamLogo_SetTeam(void *, s32);
 void TeamLogo_ShowArrangeTeam(void *, s32);
 void SeasonTeamLogo_SetMatchTeam(void *, void *);
 void *WindPanel_New(void *, void *);

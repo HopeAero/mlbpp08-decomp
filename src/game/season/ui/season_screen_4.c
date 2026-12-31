@@ -8,12 +8,21 @@
 #include "engine/memory.h"
 #include "game/match/hud/pitching_practice_panel.h"
 #include "game/match/match_load.h"
+#include "engine/2d/picture_anim.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/life/life_place_picture.h"
+#include "game/life/life_player_box.h"
+#include "game/mii/mii.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/page_scroll_list.h"
+#include "game/ui/screen_shade.h"
 #define L57B958_DEFINED
 #pragma cplusplus on
 typedef struct T577C04 { s32 a, b; } T577C04;
 typedef struct T577C04x3 { T577C04 e[3]; } T577C04x3;
-extern "C" void *ScrollListBase_GetLayerNode(void *, s32);
-extern "C" void *Screen_GetTransitions(void *);
 extern "C" void SlideGroup_Add(void *, void *);
 extern "C" void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 #pragma cplusplus reset
@@ -26,15 +35,12 @@ extern "C" V57AC84 *Season_GetMode(void);
 extern void *PlayerTable_GetById(void *);
 extern s32 SeasonScreen_HasQueuedSeasonScene(void *);
 extern void *SeasonModeTask_Get(void);
-extern void *LifeMode_Get(void);
 extern s32 LifeMode_IsBusy(void *);
-extern s32 fn_80020318(void *);
 extern s32 Screen_AreFilesReady(void *);
 extern void Math_CopyFourFloats(void *);
 extern void Quad_SetCornerColor(void *, s32, void *);
 typedef struct { s32 x, y, z; } T3A;
 typedef struct { T3A e[2]; } T3ATbl;
-void ScreenBase_UpdateHelpOverlay(void *);
 void SeasonScreen_InstallHelpOverlayMethod(void *, void *);
 
 void *SeasonScreenSlotStorage_Init(void *);
@@ -48,14 +54,10 @@ void SeasonPictureList_GetEndPosition(void *, void *);
 int SeasonPictureList_ArePositionsDifferent(void *, void *);
 extern void *lbl_1_data_14B0B8[];
 extern void *lbl_1_data_14AFC8[60];
-extern void MenuScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void MenuScreen_CompilePictures(void *);
-extern void MenuScreen_Refresh(void *);
 #pragma cplusplus on
 struct VDelObj575 { virtual void vf08(int); };
 #pragma cplusplus reset
-extern void MenuScreen_Destroy(void *, s32);
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 extern s32 Match_IsLeagueMode(void);
@@ -123,17 +125,12 @@ extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern u8 *SeasonScreen_GetCommonFileList(void);
-extern u8 *SeasonScreen_GetExtraFileList(void);
-extern void *Scene_GetManager(void);
 extern void Scene_GetCurrent(void);
 extern void *SeasonSceneConfig_GetHelpButtons(void);
 typedef struct S577880 { s32 type; u8 id; } S577880;
 extern void SeasonScreen_AddConfiguredHelpButtons(void *, s32 **);
 extern void fn_1_DA864(void *, void *);
-extern void Scene_AddFile(void *, s32);
 extern s32 SeasonCharacter_GetFile(void *);
-extern void Screen_SetState(void *, s32);
 extern void fn_1_5779A8();
 extern u8 *SeasonScreen_GetRosterFileList(void);
 extern void SeasonPictureList_AppendPicture(void *, void *);
@@ -141,7 +138,6 @@ extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 extern void *SeasonModeTask_GetSceneQueue(void *);
 extern void *SeasonSceneQueue_PopScene(void *);
-extern void *LifeSceneQueue_Get(void);
 extern void *Life_PopNextScene(void *);
 #pragma cplusplus on
 struct VObj577 {
@@ -271,11 +267,8 @@ void *SeasonScreenSlotStorage_DestroyWrapper(register void *arg0, register int a
 #pragma cplusplus on
 struct V577130 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64(); virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94(); virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4(); virtual void vfC8(); virtual void vfCC(); virtual void *vfD0(); };
 #pragma cplusplus reset
-extern void MenuScreen_Init(void *);
 extern void PitchChart_Detach(void);
-extern void fn_1_10C98(void *, s32);
 extern s32 SeasonSceneConfig_GetScreenFlags(void);
-extern void fn_1_16070(void *, s32);
 extern void fn_1_CC7C8(void *, s32);
 #pragma cplusplus on
 /* Releases the common Season screen controls and overlays. */
@@ -346,13 +339,11 @@ s32 SeasonScreen_HasQueuedSeasonScene(void *arg0) {
 extern s32 Roster_FindPlayer(void *, s32);
 extern void *Roster_GetSlot(void *, s32);
 extern s32 Contract_GetYearsWithTeam(u16);
-extern void *fn_1_E4E08(void *);
 extern void PlayerSheet_SetPlayer(void *, void *, void *, s32);
 extern void PlayerSheet_ShowPackedPlayer(void *, void *, void *);
 extern void *Player_GetConditionData(u16);
 extern u8 Condition_GetInjury(void);
 extern void PlayerSheet_SetInjury(void *, u8);
-extern void MenuScreen_OpenSheet(void *);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 /* Fills the player card of a screen with a player and opens it. */
@@ -381,8 +372,6 @@ extern "C" s32 PlayerCard_ShowById(void *scene, u16 id) {
 }
 
 #pragma cplusplus on
-extern "C" void MenuScreen_Build(void *self);
-extern "C" void *ScreenShade_Add(void *self);
 extern "C" s32 Match_IsSeasonMode(void);
 extern "C" s32 Match_IsLifeMode(void);
 extern "C" void *SeasonScreen_GetOverlayAnchor(void *self);
@@ -655,8 +644,6 @@ extern "C" void SeasonScreen_GoToScene(VObj577 *arg0, void *arg1, s32 arg2) {
     Screen_SetState(arg0, 7);
 }
 #pragma cplusplus reset
-extern u8 *SeasonScreen_GetCommonFileList(void);
-extern u8 *SeasonScreen_GetExtraFileList(void);
 extern void fn_1_5779A8(void *, s32);
 #pragma cplusplus on
 /* Returns to the previous Season screen. */
@@ -1064,47 +1051,25 @@ const s32 lbl_1_rodata_3A848[6] = { 3399, 3401, 1700, 2665, 3397, 0 };
 
 extern void Screen_ForgetChild(void);
 extern void Screen_RunState(void);
-extern void fn_1_E4D1C(void);
 extern void fn_1_230268(void);
 extern void Screen_WaitFiles(void);
-extern void Screen_StartBuild(void);
 extern void Screen_UpdateEnter(void);
 extern void Screen_Update(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_UpdateHide(void);
 extern void fn_1_230DD0(void);
 extern void Screen_UpdateReturn(void);
-extern void MenuScreen_ShowSheet(void);
-extern void MenuScreen_HideSheet(void);
 extern void Screen_ShowMainLayers(void);
 extern void Screen_Suspend(void);
 extern void Screen_Resume(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_14348(void);
-extern void fn_1_14344(void);
 extern void Screen_StartSlideIn(void);
-extern void fn_1_14340(void);
-extern void fn_1_1433C(void);
 extern void Screen_IsEnterOver(void);
-extern void fn_1_17308(void);
-extern void fn_1_14338(void);
-extern void fn_1_14334(void);
 extern void Screen_StartSlideOut(void);
-extern void fn_1_14330(void);
 extern void Screen_IsLeaveOver(void);
-extern void fn_1_14328(void);
 extern void Screen_GoBack(void);
 extern void Screen_SetNextScene(void);
-extern void fn_1_14320(void);
 extern void Screen_GoToNextScene(void);
-extern void fn_1_1431C(void);
-extern void fn_1_10CA0(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
 extern void fn_1_34748(void);
 f32 lbl_1_data_14AFC0 = 0.65f;   // size 8 but this is 4
 void *lbl_1_data_14AFC8[60] = {

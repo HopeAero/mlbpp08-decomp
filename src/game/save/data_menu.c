@@ -8,6 +8,16 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/game_root.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_card.h"
+#include "game/save/save_jobs.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 extern s32 MenuSavePort_StartWrite(void *, s32, void *, s32);
 typedef struct { u8 pad[0x38]; u16 v[16]; } S2C7204;
 typedef struct { u8 pad[0xC]; s32 unkC; s32 unk10; u32 count; u16 v[16]; } S2C712C;
@@ -23,13 +33,9 @@ s32 SavedPlayersStore_WaitSingleOp(u8 *);
 s32 SavedPlayersStore_UpdateSwapJob(u8 *);
 s32 SavedPlayersStore_UpdateLoadJob(u8 *);
 s32 SavedPlayersStore_UpdateSaveJob(u8 *);
-extern void *Screen_GetTransitions(void *);
 extern void SlideGroup_Update(void *);
-extern s32 SlideGroup_IsOver(void *);
-extern void SlideGroup_Clear(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-extern void fn_1_E4D1C(void *);
 
 const s32 sceneFiles_2C4774[2] = { 0x45E, 0 };
 const u16 charIds_2C4774[8] = { 0xE9, 0xEA, 0, 0xDF, 0xDC, 0xEF, 0xDC, 0xFFFF };
@@ -47,7 +53,6 @@ struct VCls2D4A68 {
 extern void Screen_SetState(void *, s32);
 extern void Picture_Create(void *);
 extern void *__construct_array(void *, void *, void *, s32, s32);
-extern void Player_Create(void *);
 extern void SavePort_SelectChannel();
 typedef struct Grid2C8 {
     void *handle;
@@ -186,14 +191,8 @@ extern "C" s32 DataMenu_SelectItem(V2C48A8 *self, s32 i) {
 }
 #pragma cplusplus reset
 
-extern s32 MainSavePort_StartRead(void *, s32, s32, s32);
-extern void MenuScreen_Build(void *);
-extern void Player_Destroy(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Picture_Destroy(void *, s32);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-extern void MenuScreen_Init(void *);
 extern void *DataMenu_Create(void *);
 extern void Blowfish_Destroy(void *, s32);
 extern void SavedPlayersStore_SetMode(void *, s32);
@@ -292,7 +291,6 @@ void *DataMenu_New(void *arg0) {
 }
 
 extern void ListCursor_Destroy(void *);
-extern void MenuScreen_Destroy(void *, s32);
 static inline void del2C4F78(VDelObj2C4F78 **pp) {
     if (*pp != 0) {
         if (*pp != 0) {
@@ -314,7 +312,6 @@ void * DataMenu_Create(void * s_) {
     extern u8 *gMatch;
     s32 ListCursor_InitGrid();
     s32 ListCursor_Create();
-    s32 MenuScreen_Create();
     u8 * s = (u8 *)s_;
     s32 i;
     ((void (*)(void *))MenuScreen_Create)(s);
@@ -472,8 +469,6 @@ struct Scene2C5F18 {
 };
 extern "C" void DataMenu_Build(Scene2C5F18 *);
 extern "C" void DataMenu_RefreshCursor(void *);
-extern "C" s32 Scene_GetPrevious(void *);
-extern "C" void *Scene_GetManager(void);
 /* Builds the My Data menu screen and chooses the starting page based on the previous screen. */
 extern "C" void DataMenu_BuildStep(Scene2C5F18 *self) {
     LoadingSign_Show(0);
@@ -550,8 +545,6 @@ void DataMenu_Update(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" void DataMenu_RefreshCursor(void *);
-extern "C" void SlideGroup_Start(void *mgr, void *node, s32 a, s32 b, s32 c, s32 d);
-extern "C" void SlideGroup_Add(void *mgr, void *node);
 struct V2C54CC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 struct N2C54CC : V2C54CC { u8 pad[0xdc]; };
 struct S2C54CC { u8 pad[0x4860]; N2C54CC n[8]; };
@@ -608,13 +601,7 @@ struct S2C56A8 {
     u8 pad3[0x5AEC + 4];
 };
 extern "C" {
-void *Screen_GetTransitions(void *);
 void SlideGroup_Update(void *);
-void SlideGroup_Add(void *mgr, void *node);
-void SlideGroup_Reset(void *);
-void SlideGroup_Clear(void *);
-void SlideGroup_Start(void *mgr, void *node, s32 a, s32 b, s32 c, s32 d);
-s32 SlideGroup_IsOver(void *);
 /* Animates the target My Data menu page sliding onto the screen. */
 void DataMenu_SlidePageIn(void * self_) {
     S2C56A8 * self = (S2C56A8 *)self_;
@@ -925,19 +912,15 @@ void DataMenu_WaitSaveCheck(void *arg0) {
 #pragma ppc_iro_level 1
 #pragma cplusplus on
 extern "C" {
-void Screen_AddTitle(void *, s32, s32);
-void Screen_AddHelpItem(void *, s32);
 void *Screen_GetLayer(void *, s32);
 void *DataMenu_GetItemTexture(s32, s32);
 void Picture_Load(void *, s32, void *);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 void CursorFrame_SetKind(void *, s32);
 s16 *Layout_GetPlace(s32, s32);
 void *HelpBox_New(void *, s32, s32);
 void HelpBox_SetLines(void *, s32);
 void *Label_Add(void *, u16, u16);
-void Text_SetLetterSpacing(void *, s32);
 void *MainSavePort_New(void *, s32);
 extern s32 lbl_1_data_73100[];
 extern const s32 lbl_1_rodata_14CE8;
@@ -2022,48 +2005,25 @@ static inline BOOL valid2C8D44(P2C8D44 *p) {
 }
 extern void Screen_ForgetChild(void);
 extern void Screen_RunState(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_WaitFiles(void);
-extern void Screen_StartBuild(void);
-extern void Screen_UpdateEnter(void);
 extern void Screen_UpdateLeave(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_EndSheet(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void Screen_UpdateHide(void);
-extern void fn_1_230DD0(void);
 extern void Screen_UpdateReturn(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void MenuScreen_HideSheet(void);
-extern void Screen_ShowMainLayers(void);
 extern void Screen_Suspend(void);
 extern void Screen_Resume(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 extern void fn_1_14348(void);
 extern void fn_1_14344(void);
-extern void Screen_StartSlideIn(void);
 extern void fn_1_14340(void);
 extern void fn_1_1433C(void);
-extern void Screen_IsEnterOver(void);
 extern void fn_1_14338(void);
 extern void fn_1_14334(void);
-extern void Screen_StartSlideOut(void);
 extern void fn_1_14330(void);
-extern void Screen_IsLeaveOver(void);
 extern void fn_1_14328(void);
-extern void Screen_GoBack(void);
-extern void Screen_SetNextScene(void);
 extern void fn_1_14320(void);
 extern void Screen_GoToNextScene(void);
 extern void fn_1_1431C(void);
 extern void fn_1_10CA0(void);
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
 void * lbl_1_data_73224[57] = {
     0, 0, (void *)DataMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)DataMenu_Cleanup, (void *)fn_1_2C50B8, (void *)Screen_AreFilesReady, (void *)DataMenu_LoadFiles,

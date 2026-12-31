@@ -6,6 +6,13 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "game/match/cpu_sub.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/menu/album_card.h"
+#include "game/menu/boot_scene.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/card_text.h"
+#include "game/ui/number_text.h"
+#include "game/ui/team_logo.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -52,7 +59,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
 extern void *memset(void *, int, u32);
 extern void Picture_SetAutoPos(void *, s32);
 extern void Picture_Load(void *, s32, s32);
-extern int Team_IsClub(int);
 typedef struct { u32 p0; u32 p1; u32 p2; u32 f0C; } Ent141E20;
 extern Ent141E20 *gCardPhotos[32];
 extern u8 gCardPhotoCounts[32];
@@ -543,10 +549,7 @@ struct PlayerCard_4E9EB8 {
     void *labelImage;       /* 0x720 */
     Part_4E9EB8 *textBoxes[2]; /* 0x724 */
 };
-extern "C" void TeamLogo_SetKind(void *, s32);
-extern "C" void TeamLogo_SetTeam(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);
 extern "C" void *Surf_Create(s32, void *, s32, void *, s32);
 extern "C" void Surf_SetQuad(void *, s32, u8, u8, s32, s32, s32, s32, s32, s32, s32);
@@ -554,9 +557,6 @@ extern "C" void Node_SetAlphaTree(void *, f32);
 extern "C" void Picture_SetData(void *, s32);
 extern "C" void CardText_SetRoot(void *, s32);
 extern "C" void CardText_SetPosXY(void *, f32, f32);
-extern "C" void *CardText_New(void *, s32);
-extern "C" void NumberText_SetKind(void *, s32);
-extern "C" void NumberText_SetColor(void *, s32);
 s32 framePiece_4E9EB8 = 0x40001A28;
 s32 badgePieces_4E9EB8[2] = {
     0x400AC4D0, 0x400AC620,
@@ -826,8 +826,6 @@ void fn_1_4EA748(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     AlbumCard_SetValue(arg0, 0x14, arg5);
 }
 #pragma use_lmw_stmw reset
-extern void NumberText_SetKind(void *, s32);
-extern void NumberText_SetColor(void *, s32);
 extern void NumberText_SetFloat(void *, f32, s32, u8, s32);
 
 void fn_1_4EA7CC(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
@@ -896,13 +894,10 @@ extern "C" void AlbumCard_PlaceNumber(void *, NumberLayout4EA854, s32);
 extern "C" void NumberText_SetUniformNumber(void *, u16, s32);
 extern "C" void NumberText_AddSymbol(void *, s32);
 extern "C" void NumberText_SetEra(void *, u16, s32);
-extern "C" void NumberText_SetAverage(void *, u16, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-extern "C" void *GlyphText_AddString(void *, u16 *);
 extern "C" Obj4E3F3C *GlyphText_Create(Obj4E3F3C *);
 extern "C" Obj4E3F3C *GlyphText_Destroy(Obj4E3F3C *, s32);
 extern "C" u16 *GlyphText_GetString(Obj4E3F3C *);
-extern "C" void Text_SetColor(u16 *, s32);
 #pragma dont_inline off
 /* The value and the number of the n-th place of the card. */
 static inline s32 valueAt_4EAA4C(PlayerCard_4E9EB8 *self, s32 n) {
@@ -1151,7 +1146,6 @@ void CardText_SetVisible(void *arg0) {
 
 #pragma cplusplus on
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_Update(void);

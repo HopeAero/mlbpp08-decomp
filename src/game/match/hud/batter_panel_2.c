@@ -8,6 +8,8 @@
 #include "engine/2d/pane.h"
 #include "game/match/hud/score_card.h"
 #include "game/match/match_load.h"
+#include "game/profile/profile_match.h"
+#include "game/system/mode_checks_and_memory.h"
 /* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
 #define RATE_8DF28(dst, t, start, end)                  \
     {                                                   \
@@ -31,7 +33,6 @@ struct VObjB8094Cls {
 #pragma cplusplus reset
 extern u32 lbl_1_data_9548[];
 extern void *lbl_1_data_9538[];
-extern s32 Match_IsHomeRunMode(void);
 extern void Button_SetPicture(void *, s32, u32);
 typedef struct { u8 pad0[4]; void *sign; } S8D56C;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -214,10 +215,6 @@ struct Player_8CBC8 {
     u8 skills[8];               /* 0x42: 0x8D and 0xFF = no more */
     u8 skill(s32 n) const { return skills[n]; }
 };
-extern "C" s32 Practice_IsFielding(void);
-extern "C" s32 Practice_IsBaserunning(void);
-extern "C" s32 Practice_IsPitching(void);
-extern "C" s32 Font_GetLetterWidth(s32, s32);
 extern "C" u16 *Text_GetPlateResultWord(s32);
 extern "C" int QuickPlay_GetSpeed(void);
 extern "C" void SkillStrip_SetVisible(void *, s32);

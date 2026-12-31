@@ -13,31 +13,30 @@
 #include "game/match/hud/pause_menu.h"
 #include "game/match/hud/replay_overlay.h"
 #include "game/match/hud/wind_panel.h"
-
-extern s32 ListCursor_GetIndex(void *);
+#include "game/arrange/pitcher_role_menu.h"
+#include "game/mii/mii.h"
+#include "game/replay/replay.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/ui/confetti.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
 
 extern void NumberText_SetValue(s32, s32, s32, s32);
-extern void *NumberText_Create(void *, s32, s32);
 extern void* PauseMenu_Create(void*, int);
 
 extern u8 *gMatch;
-extern s32 Match_GetMenuSide(void);
-extern void *LayerGroup_New(void *, s32);
 extern void *LayerGroup_GetLayer(void *, s32);
 #pragma cplusplus on
 struct ChoiceScreenC7968;
 extern "C" void PauseMenu_BuildTwoColumns(ChoiceScreenC7968 *, s32, void *);
 extern "C" void PauseMenu_BuildColumn(ChoiceScreenC7968 *, s32, void *);
 #pragma cplusplus reset
-extern void *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetKind(void *, s32);
-extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 
-extern void *Scene_GetManager(void);
 extern void Scene_RequestChange(void *, s32);
-extern s32 fn_1_20F14(void *);
 extern void CursorFrame_SetStill(void *, s32);
-extern s32 Input_GetControllerType(s32);
 #pragma cplusplus on
 struct UnkC7CB0Cls {
     virtual void vf08();
@@ -93,8 +92,6 @@ extern void* gReplay[];
 void fn_800224D4(void *, s32);
 void PauseMenu_Finish(void *arg0);
 
-void Panel_PlacePieces(void *);
-
 #pragma cplusplus on
 struct DtorC9A9C {
     virtual void vf08(s32);
@@ -106,9 +103,6 @@ struct DtorC9A9C {
 #pragma scheduling reset
 #pragma dont_inline on
 #pragma dont_inline reset
-#pragma cplusplus on
-extern "C" struct MenuWidget *Screen_CreatePanel(void *, s32);
-#pragma cplusplus reset
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -178,7 +172,6 @@ void *PauseMenu_New(void *arg0, int arg1) {
     Task_Start(p, arg0, -1);
     return p;
 }
-void ListCursor_Create(void *);
 void PauseMenu_BuildRemote(void *); void PauseMenu_BuildWatched(void *); void PauseMenu_BuildStamina(void *); void PauseMenu_BuildExhibition(void *);
 void PauseMenu_BuildSeason(u8 *); void PauseMenu_BuildWatchedLeague(u8 *); void PauseMenu_BuildLeague(u8 *); void PauseMenu_BuildPractice(void *); void PauseMenu_BuildHomeRun(void *); void PauseMenu_BuildSuccess(u8 *); void PauseMenu_BuildLife(u8 *);
 extern u8 *gGameState;
@@ -188,7 +181,6 @@ void* PauseMenu_Create(void* self_, int arg1_) {
     s32 fn_1_1CBA58();
     s32 fn_1_1CBA60();
     s32 SuccessMatch_IsSpecialKind();
-    s32 Match_GetGameMode();
     s32 CommentaryTask_NoteMenBeforeChange();
     s32 CommentaryTask_Get();
     s32 Match_SetPausePad();
@@ -294,7 +286,6 @@ void* PauseMenu_Create(void* self_, int arg1_) {
     return self;
 }
 
-extern void ListCursor_Destroy(void *, s32);
 extern void StepState_Destroy(void *, s32);
 
 #pragma cplusplus on
@@ -389,7 +380,6 @@ extern void PauseMenu_UpdateGuide(void *);
 extern void PauseMenu_WaitGuideClose(u8 *);
 extern void PauseMenu_OpenScreen(u8 *);
 extern void PauseMenu_Update(u8 *arg0);
-extern void UpdateTask_End_4B1C(void);
 s32 lbl_1_data_13910[26] = {
     0x4004ab30, 0x4004a5d8, 0x4004a500, 0x4004a668, 0x4004aae8, 0x4004aa58, 0x4004aaa0, 0x4004a9c8, 0x4004aa10,
     0x4004a860, 0x4004a740, 0x4004a788, 0x4004a8a8, 0x4004a7d0, 0x4004ab78, 0x4004a980, 0x4004a818, 0x4004a4b8,
@@ -437,8 +427,6 @@ extern "C" void PauseMenu_WaitHidden(u8 *arg0) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 ListCursor_GetColumn(void *);
-extern "C" s32 Replay_HasRecording(...);
 extern "C" void Window_StartOpening(void *arg0);
 extern "C" u8 PauseMenu_IsFieldingSide(void *);
 extern "C" s32 gPauseMenuOptions[][2][12];
@@ -454,11 +442,9 @@ extern "C" s32 ListCursor_MoveDown(...);
 extern "C" s32 Input_IsDownPressed(...);
 extern "C" s32 ListCursor_MoveUp(...);
 extern "C" s32 Input_IsUpPressed(...);
-extern "C" u8 Match_GetPausePad(void);
 #pragma fp_contract off
 struct V1C6B40 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 struct V2C6B40 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual s32 vf18(s32); };
-extern "C" void ListCursor_GetRow(void);
 /* Moves over the options of the pause and does what the chosen one asks. */
 void PauseMenu_UpdateChoice(void * self_) {
     u8 * self = (u8 *)self_;
@@ -638,7 +624,6 @@ void PauseMenu_UpdateChoice(void * self_) {
 #pragma cplusplus reset
 
 extern void WindowBox_SetScale(void *, f32, f32);
-extern s32 fn_1_20F68(void *);
 /* Starts to open a window that grows. */
 void Window_StartOpening(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x17c) = 1;
@@ -649,7 +634,6 @@ void Window_StartOpening(void *arg0) {
 void* Replay_Get(void) { return gReplay[0]; }
 
 #pragma cplusplus on
-extern "C" void ListCursor_SetIndex(void *, s32);
 /* Waits until the window that asks whether to leave is open, with the cursor on no. */
 extern "C" void PauseMenu_WaitQuestionOpen(void *self) {
     u8 *arg0 = (u8 *)self;
@@ -732,7 +716,6 @@ extern "C" void PauseMenu_WaitQuestionClose(u8 *arg0) {
 }
 
 #pragma dont_inline on
-extern "C" u8 *Match_GetPracticeSettings(void);
 extern "C" u16 PracticeGuide_GetPageCount(u16);
 extern "C" s32 fn_1_79B98(s32);
 extern "C" s32 PracticeGuide_GetPicture(u16, u16, s32);
@@ -869,9 +852,6 @@ struct ChoiceScreenC7968 {
 
 extern "C" WidgetC7968 *WindowBox_New(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
-extern "C" void ListCursor_SetOrientation(void *, s32);
-extern "C" void ListCursor_SetCount(void *, s32);
-extern "C" void ListCursor_SetColumns(void *, s32);
 /* Creates the menu of the pause of an Exhibition match. */
 extern "C" void PauseMenu_BuildExhibition(void *arg0) {
     ChoiceScreenC7968 *self = (ChoiceScreenC7968 *)arg0;
@@ -1225,7 +1205,6 @@ extern "C" void PauseMenu_BuildHomeRun(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" WidgetC7968 *Label_Add(void *, s32, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);
 #pragma dont_inline on
 /* Creates the menu of the pause of a practice, with the window of its explanation. */

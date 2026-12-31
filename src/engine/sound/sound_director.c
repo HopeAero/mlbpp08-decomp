@@ -1,6 +1,14 @@
 /* Functions from 0x8002250C to 0x8002BA38, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/memory.h"
+#include "engine/file/disc_queue.h"
+#include "engine/gfx/render_state.h"
+#include "engine/model/texture_table.h"
+#include "engine/sound/phrase_stream.h"
+#include "engine/sound/sound_engine.h"
+#include "engine/sound/sound_load.h"
+#include "engine/sound/sound_sequence.h"
+#include "engine/sound/sound_work.h"
 extern const f32 lbl_8031BC50[1];
 extern const f32 lbl_8031BC60[1];
 extern const f32 lbl_8031BCB0[1], lbl_8031BCB4[1];
@@ -44,7 +52,6 @@ typedef struct MemBlock {
 } MemBlock;
 void SoundEngine_CreateStreams(void);
 void SoundLevels_Reset(void);
-s32 PhraseStream_IsAnyPlaying(void);
 
 extern s32 lbl_8023FD00[26];
 
@@ -57,20 +64,16 @@ extern s32 lbl_8031AC38;
 extern s32 lbl_8031AC3C;
 extern s32 lbl_8031AC48;
 extern s32 lbl_8031AC44;
-s32 SoundBank_GetWaveBankData(s32);
 s32 SoundDirector_GetKssStream(s32 *);
 s32 SoundDirector_PlayCheer(s32);
-s32 PhraseStream_IsPhraseFadingOut(s32);
 M2C_UNK SoundEngine_QueueEvent(s32, s32, s32, s32);
 
 extern s32 lbl_8031AC94;
 void *memset(void *, int, unsigned long);
-void PhraseStream_StartFadeOut(s32, s16, s32);
 
 s32 SoundLevels_ApplyVolume(s32, s32 *);
 extern s32 gSoundVoicePanMode;
 extern s32 lbl_8031ACA8;
-s32 PhraseStream_FindCurrentPhrase(void);
 
 extern s32 lbl_8031AC0C;
 extern s32 lbl_8031AC4C;
@@ -181,7 +184,6 @@ public:
 int fn_8002250C(void) { return 1; }
 
 extern u32 OSGetTick(void);
-s32 Sound_GetWaveMemory(void);
 u32 Engine_GetTick(void) {
     return OSGetTick();
 }
@@ -796,7 +798,6 @@ public:
     virtual void v08(); virtual void v0C(); virtual void v10(s32);
 };
 extern "C" {
-void *TextureTable_Create(s32);
 void TextureTable_SetTextures(void *, void *);
 void TextureTable_SetPalettes(void *, void *);
 void PieceMesh_SetPieceCount(void *, s32);
@@ -805,7 +806,6 @@ void *PieceMesh_GetPiece(u8 *, s32);
 void MeshPiece_Reset(void);
 void MeshPiece_Build(void *);
 void MeshPiece_AddVertex(void *, u8 *);
-void Node_Attach(void *, void *);
 void Node3D_SetPosition(void *, f32 *);
 void ModelNode_SetShader(void *, void *);
 void ModelNode_SetTextureSet(void *, void *);
@@ -814,12 +814,6 @@ void MeshPiece_AllocVertices(void *, s32, s32);
 void MeshVertex_Init(void *);
 void MeshVertex_SetColor(void *, void *);
 void Node3D_SetChanged(void *, s32);
-void *RenderState_Create(void);
-void RenderState_SetDepthWrite(void *, s32);
-void RenderState_SetDepthCompare(void *, s32);
-void RenderState_SetDepthTest(void *, s32);
-void RenderState_SetLighting(void *, s32);
-void RenderState_SetBlend(void *, s32);
 void ModelNode_SetRenderState(void *, void *);
 }
 extern const f32 lbl_8031BC70;
@@ -946,7 +940,6 @@ void Node3D_SetIgnoreParent(s32);
 void Node_SetColor(s32, f32 *);
 void ModelNode_Destroy(s32, s32);
 void PieceMesh_Destroy(s32, s32);
-void PhraseStream_StartFadeOutAll(s32, s32);
 extern void *(*lbl_8014EC70[4])(void *, s32);
 void TexQuad_SetIgnoreParent(s32 arg0) {
     Node3D_SetIgnoreParent(arg0 + 0x160);
@@ -1165,8 +1158,6 @@ void fn_8002402C(s32 arg0) {
 }
 
 void SoundLevels_SetCrowd(s32 arg0) {
-    extern s32 SoundEngine_GetPlayState(s32);
-    extern void SoundEngine_PostOrder(s32, s32, s32, s32);
     if (lbl_8031AC30 != 0) {
         s32 state;
         if (arg0 < 0) {
@@ -1195,7 +1186,6 @@ void SoundLevels_SetCrowd(s32 arg0) {
 }
 
 void SoundLevels_SetCheering(s32 arg0) {
-    extern void SoundEngine_PostOrder(s32, s32, s32, s32);
     if (lbl_8031AC30 != 0) {
         s32 state;
         if (arg0 < 0) {
@@ -1327,7 +1317,6 @@ s32 fn_80024544(void) {
 #pragma dont_inline reset
 
 s32 SoundDirector_CanPlayCheer(void) {
-    s32 PhraseStream_FindCurrentPhrase();
     s32 temp_r3;
 
     temp_r3 = PhraseStream_FindCurrentPhrase();
@@ -1432,8 +1421,6 @@ extern s32 lbl_8031AC18;
 extern s32 lbl_8031AC1C;
 extern s32 lbl_8031AC20;
 extern s32 lbl_80152A90[];
-s32 SoundEngine_GetPlayState(s32);
-void SoundEngine_PostOrder(s32, s32, s32, s32);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma pool_data off
@@ -3272,7 +3259,6 @@ void fn_80026A20(void) {
 
 }
 
-s32 Sound_GetChannelOwner(void *);
 
 void SoundDirector_EndPhrase(s32 arg0, s32 arg1) {
     M2C_UNK SoundEngine_QueueEvent(s32, s32, s32, s32);
@@ -3511,7 +3497,6 @@ void fn_80027128(void) {
 s32 fn_8002712C(void) { return 0; }
 
 s32 fn_80027134(void) {
-    s32 SoundEngine_RunCommand(s32, u16, s32);
     SoundEngine_RunCommand(0x401, (u16)~0x7FFF, 0);
     return 0;
 }
@@ -3599,13 +3584,6 @@ void fn_8002724C(void *arg0) {
 void fn_8002729C(void) {
 
 }
-void SoundLoad_LoadResident(s32);
-void SoundLoad_RequestWaveBank(s32, s32, s32);
-s32 SoundBank_GetWaveBankSize(s32);
-void SoundLoad_RequestSampleBank(s32, s32);
-void SoundBank_ForgetWaveBanks(void);
-void SoundBank_FreeAllSamples(void);
-void SoundEngine_StopGroupSounds(void);
 extern s32 lbl_8031AC40;
 extern s32 lbl_8031AC50;
 #pragma push
@@ -3749,7 +3727,6 @@ typedef struct Req8002873C {
     u32 flags;
 } Req8002873C;
 M2C_UNK memcpy(u8 *, s32, M2C_UNK);
-s32 SoundEngine_RunCommand(s32, u16, s32);
 static inline s32 findChannel8002873C(void) {
     s32 i;
 
@@ -3816,7 +3793,6 @@ static inline s32 random80029868(void) {
 
 #pragma optimize_for_size reset
 
-s32 SoundEngine_GetPlayState(s32 id);
 
 static inline s32 findActiveChannelId(void) {
     s32 i;
@@ -3850,14 +3826,12 @@ static inline s32 findActiveChannelId(void) {
 
 #pragma pop
 
-void SoundEngine_StopGroupSounds(void);
 
 #pragma push
 #pragma use_lmw_stmw on
 
 #pragma pop
 
-s32 SoundEngine_RunCommand(s32 id, u16 a, s32 b);
 
 #pragma dont_inline on
 
@@ -3901,7 +3875,6 @@ static inline u32 WorkRest(void) {
 
 #pragma global_optimizer reset
 
-s32 Sound_GetWaveMemory(void);
 
 #pragma push
 #pragma cplusplus on

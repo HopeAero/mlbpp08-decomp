@@ -7,6 +7,24 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/random.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/league/league_flow.h"
+#include "game/life/life_match_teams.h"
+#include "game/menu/keyboard.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/expansion_roster_lists.h"
+#include "game/season/menu/season_growth_menu.h"
+#include "game/season/menu/season_options_menu.h"
+#include "game/season/menu/team_entry_menu.h"
+#include "game/season/message_queue.h"
+#include "game/season/player_generator.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/season/ui/rating_display_base.h"
+#include "game/season/ui/season_character.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 void *fn_1_246094(void *);
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
@@ -67,9 +85,7 @@ class Obj682878 { public: virtual void v08(); virtual void v0C(); virtual void v
 #pragma cplusplus reset
 extern s32 Input_IsAcceptPressed(s32);
 extern void ListCursor_SetIndex(void *, s32);
-extern void Screen_SetState(void *, int);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void NumberTextHolder_InitNull(void);
 #pragma cplusplus on
 class Obj68143C_B { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 class Obj681508_A { public: virtual void v08(f32, f32, f32); };
@@ -80,7 +96,6 @@ extern f32 lbl_1_data_15DF18_00;
 extern u32 PlayerTable_GetMainPosition(u16);
 extern u32 PlayerTable_GetBattingSide(u16);
 extern u32 PlayerTable_GetThrowingHand(u16);
-extern s32 Random_GetBelow(s32);
 extern void *NodeHolder_Get(void *);
 extern void PictureHolder_Set(void *, void *);
 extern s32 Input_IsCancelPressed(s32);
@@ -115,9 +130,7 @@ typedef void (Obj6813::*Obj6813Fn)();
 #pragma cplusplus reset
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
-void *TalkLog_Get(void);
 extern void TalkLog_SetEnabled(void *, s32);
-extern void Screen_SetState(void *, int);
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
 typedef struct AbilityReview {
     s32 score;
@@ -128,8 +141,6 @@ typedef struct AbilityReview {
     s32 highStat;
     s32 highRank;
 } AbilityReview;
-extern void OfficeMenu_ChangePanel(void *);
-extern void OfficeMenu_SetStep(void *, s32);
 
 extern void NumberTextHolder_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, int, int);
@@ -155,7 +166,6 @@ static inline void fn_1_65DC3C_vf10(VObj65D *o, int v) { o->vf10(v); }
 #pragma cplusplus on
 
 /* split prep (SeasonOptionsMenu_Create): */
-void* SeasonGrowthMenu_Destroy(void* arg0, int arg1);
 
 #pragma cplusplus on
 
@@ -183,8 +193,6 @@ _1_649724(void *, Unk54CB10);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void *Picture_AddEmpty(void *);
-extern "C" void *Node_AddChild(void *);
 extern "C" void NodeHolder_Set(void *, void *);
 
 #pragma cplusplus reset
@@ -311,8 +319,6 @@ void Pane_SetPos(void *, void *);
 
 extern void NodeHolder_Init(int *, int);
 
-extern void Memory_DestroyHolder(void *, int);
-extern void *SeasonGrowthMenu_Destroy(void *, int);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
@@ -418,10 +424,6 @@ extern s32 Input_IsDeletePressed(s32);
 extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void Screen_SetState(void *, int);
-extern void OfficeMenu_UpdateHelp(u8 *);
-extern void *OfficeActions_GetRootNode(u8 *);
-extern u8 OfficeActions_IsSubmenuMoving(u8 *);
 void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_MoveActionUp(void *);
     extern int OfficeActions_MoveActionDown(void *);
@@ -531,8 +533,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 #pragma cplusplus on
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
-extern "C" void SeasonExpansionRoster_PickPresetClubs(void);
-extern "C" void Screen_SetState(void *, int);
 
 #pragma cplusplus reset
 
@@ -733,7 +733,6 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 
 #pragma dont_inline reset
 
-extern void Screen_SetState(void *, int);
 
 #pragma cplusplus on
 struct V661980 { virtual void v08(s32, s32); };
@@ -973,7 +972,6 @@ static inline s32 v3C667A08(void *p) { return ((V667A08 *)p)->v3C(); }
 #pragma cplusplus on
 extern "C" {
 s32 Input_IsCancelPressed(s32);
-void *Season_GetMode(void);
 void *Text_GetSeasonText(s32, s32);
 }
 
@@ -1008,7 +1006,6 @@ void *Text_GetSeasonText(s32, s32);
 
 #pragma cplusplus reset
 
-extern void TeamEntryMenu_PlaceSelectionCursor(void *, s32);
 
 extern u8 *Arrange_GetSlot(s32);
 #pragma dont_inline on
@@ -1210,7 +1207,6 @@ inline Table66E354 *copyTable66E354(Table66E354 *dst, const Table66E354 *src) {
 
 #pragma cplusplus reset
 
-void *Season_GetMode(void);
 
 /* Value stored per player id in the lineup screen's map (LineupSnapshotMap_InsertRecord inserts it). */
 typedef struct LineupPlayer672 {
@@ -1364,15 +1360,12 @@ extern void PictureHolder_Init(void *, int);
 
 #pragma use_lmw_stmw reset
 
-extern void NumberText_SetColor(void *, s32);
 
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberTextHolder_Set(void *, void *);
 extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);
 
 #pragma cplusplus reset
@@ -1529,13 +1522,11 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec682900;
 extern "C" {
 void *SeasonChangeGauge_New(void *, s32);
 void GradeIconHolder_Set(void *, void *);
-void *SeasonGradeIcon_New(void *);
 void *GradeIconHolder_Get(void *);
 }
 extern "C" void RatingDisplayBase_Build(Obj681168 *self, void *arg1);
 extern "C" void fn_1_2460A0(VObjDel44E4D4 **arg0, void *arg1);
 extern "C" void SeasonGauge_SetWidthByPictures(void *, s32, s32 *);
-extern "C" s32 fn_1_605760(void);
 /* Creates the grade images and rating markers for the comparison. */
 extern "C" void PlayerRatingDisplay_Build(u8 *self, void *arg1) {
     Vec682900 v1, v2, v3, v4, v5, v6;
@@ -1606,7 +1597,6 @@ s32 SeasonChangeGauge_HasWrappedUp(void *);
 s32 SeasonChangeGauge_HasWrappedDown(void *);
 s32 Pitch_KmhToMph(u8);
 void *GradeIconHolder_Get(void *);
-void GradeIcon_ShowValue(void *, s32, s32);
 typedef struct { u8 pad[0x128]; s32 x128; } S682D70;
 #pragma cplusplus on
 extern "C" void RatingDisplayBase_StartPulse(Obj681508 *);
@@ -1665,11 +1655,8 @@ __declspec(section ".rodata") static PanelParts panelPartsInit = { {{(s32)0x0000
 __declspec(section ".rodata") static C682EF0 placeInit = {0x40041bd0,0x40041bd8,0x40041bd4};
 #define VF(o, a) ((V682EF0 *)(o))->vf10(a)
 #define S(off) (*(s32 *)(self + (off)))
-extern "C" void RatingDisplayBase_SetBackground(u8 *arg0, s32 arg1);
 extern "C" int NumberTextHolder_Get(void *arg0);
 extern "C" s32 SeasonGradeIcon_ShowPlayerValue(void *arg0, void *arg1, void *arg2, s32 arg3, void *arg4);
-extern "C" int fn_1_605788(void);
-extern "C" u32 Pitch_ClampSpeedKmh(u32 arg0);
 extern "C" u8 Player_GetPitchSpeed(void *arg0);
 extern "C" u8 PitchSlot_MirrorForHand(u8 x, void *p);
 extern "C" u8 Player_GetPitchLevel(void *arg0, u32 arg1);
@@ -1860,8 +1847,6 @@ int SeasonExpansionRoster_StartPlayerGenerator(void *arg0) {
     return PlayerGenerator_New(arg0, 1) != 0;
 }
 
-void* PlayerGenerator_Get(void);
-extern void PlayerGenerator_IsReady(void*);
 void PlayerGenerator_IsInstanceReady(void) { PlayerGenerator_IsReady(PlayerGenerator_Get()); }
 
 /* One generated player of SeasonExpansionRoster_GeneratePlayers (16 bytes, read by PlayerGenerator_MakePlayers). */
@@ -1882,36 +1867,15 @@ typedef struct SeasonData683 {
 typedef struct Pool683A { u8 data[0x120]; } Pool683A;
 typedef struct Pool683B { u8 data[0x120]; } Pool683B;
 typedef struct Pool683C { u8 data[0xA0]; } Pool683C;
-void *ExpansionCountryList_Create(void *);
 void *ExpansionCountryList_Destroy(void *, int);
-void *ExpansionGradeList_Create(void *);
 void *ExpansionGradeList_Destroy(void *, int);
-void *ExpansionPositionList_Create(void *);
 void *ExpansionPositionList_Destroy(void *, int);
-void SeasonExpansionRoster_FillCountries(void *);
-void SeasonExpansionRoster_FillGrades(void *);
-void SeasonExpansionRoster_FillPositions(void *);
-int ExpansionCountryList_GetSize(void *);
-s32 *ExpansionCountryList_At(void *, u32);
-void ExpansionCountryList_Swap(void *, int, int);
-int ExpansionCountryList_Pop(void *);
-int ExpansionGradeList_GetSize(void *);
-s32 *ExpansionGradeList_At(void *, u32);
-void ExpansionGradeList_Swap(void *, int, int);
-int ExpansionGradeList_Pop(void *);
-int ExpansionPositionList_GetSize(void *);
-u8 *ExpansionPositionList_At(void *, int);
-void ExpansionPositionList_Swap(void *, int, int);
-int ExpansionPositionList_Pop(void *);
 void PlayerGenerator_MakePlayers(void *, GenPlayer *, SeasonPlayer683 *, s32, s32);
 void PackedPlayer_SetId(SeasonPlayer683 *, u16);
 s32 Contract_CalcExpansionSalary(u16);
 void Contract_SetSalary(u16, u16);
 void Contract_SetYears(u16, u8);
 void PackedPlayer_SetRookie(SeasonPlayer683 *, s32);
-void Roster_RenumberTeam(s32);
-void PlayerGenerator_Free(void);
-void SeasonExpansionRoster_PickPresetClubs(void);
 #pragma cplusplus on
 struct VObj683834 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -1974,7 +1938,6 @@ extern "C" void SeasonExpansionRoster_GeneratePlayers(void) {
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNodeAt(void);
 extern void RatingDisplayBase_SetVisible(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);

@@ -4,6 +4,11 @@
 #include "engine/2d/picture.h"
 #include "engine/2d/pane.h"
 #include "game/match/match_queries.h"
+#include "game/life/life_stat_readers.h"
+#include "game/roster/batting_record_panel.h"
+#include "game/roster/player_card.h"
+#include "game/season/player_generator.h"
+#include "game/system/mode_loader.h"
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
     f32 cur;
@@ -61,7 +66,6 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern u8 *gMatch;
 extern void *lbl_1_data_DE30[];
-extern void *RecordWatch_Get(void);
 extern void MilestonePanel_FindMilestone(void *, void *, void *, void *);
 extern void MilestonePanel_SetVisible(void *, u8);
 
@@ -352,7 +356,6 @@ extern "C" s32 Match_IsSeasonMode(void);
 
 #pragma dont_inline reset
 
-void UpdateTask_End_4B1C(void);
 
 #pragma schedule off
 #pragma schedule reset
@@ -435,7 +438,6 @@ void UpdateTask_End_4B1C(void);
 #pragma pop
 
 /* Steps of this scene; the first call fills in their member pointers. */
-void ModeLoader_FreeModule(u8 *arg0);
 
 #pragma use_lmw_stmw on
 
@@ -641,7 +643,6 @@ void MilestonePanel_FindMilestone(void *a, void *out_, void *o2_, void *o3_) {
 #pragma use_lmw_stmw reset
 extern int RecordWatch_GetValueToBeat();
 void Player_GetCareerStrikeouts(void);
-extern int LifeStats_GetStrikeoutsUpTo();
 void Player_GetSeasonStrikeouts(void);
 unsigned int Player_GetCareerSacrificeBunts(void);
 unsigned int Player_GetSeasonSacrificeBunts(void);
@@ -650,20 +651,14 @@ unsigned int Player_GetSeasonTriples(void);
 unsigned int Player_GetCareerDoubles(void);
 unsigned int Player_GetSeasonDoubles(void);
 unsigned int Player_GetCareerHits(void);
-extern int LifeStats_GetHitsUpTo();
 unsigned int Player_GetSeasonHits(void);
 unsigned int Player_GetCareerRunsBattedIn(void);
-extern int LifeStats_GetRunsBattedInUpTo();
 unsigned int Player_GetSeasonRunsBattedIn(void);
 unsigned int Player_GetCareerHomeRuns(void);
-extern int LifeStats_GetHomeRunsUpTo();
 unsigned int Player_GetSeasonHomeRuns(void);
-extern int Season_GetYearIndex();
 typedef struct QB25D8 { u8 p0[7]; u8 x7, x8, x9, xa, xb, xc, xd; } QB25D8;
 #define QB (*(QB25D8 **)(gMatch + 0x19F18))
 u16 Team_FindPlayerId(void *arg0, u8 *arg1, u32 arg2);
-extern void MilestonePanel_Destroy(void);
-extern void MilestonePanel_Update(void);
 s32 lbl_1_data_DD80[22] = { 8, 9, 11, 12, 10, 3, 4, 6, 7, 5, 1, 0, 2, 13, 14, 15, 16, 21, 18, 20, 19, 17 };
 
 /* Tells whether the player is near one milestone: a round number of his career, a season record or a career

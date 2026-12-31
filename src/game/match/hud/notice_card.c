@@ -6,6 +6,13 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "game/match/cpu_sub.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/life/life_trait_panel.h"
+#include "game/menu/name_keyboard.h"
+#include "game/quick_play/mini_match.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/panel.h"
 
 #pragma cplusplus on
 extern "C" {
@@ -15,7 +22,6 @@ extern "C" {
 class VDel4FB554 { public: virtual void vf08(s32); };
 extern "C" void *Label_Add(void *, s32, s32);
 extern "C" u32 lbl_1_rodata_14CE8;
-extern "C" void Text_SetLetterSpacing(void *, s32);
 class VCls50F420 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
 #pragma cplusplus reset
 typedef struct {
@@ -57,7 +63,6 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     return *(u16 *)(node + 0xC + off * 2);
 }
 extern u8 *gMatch;
-void *Player_GetSavedName(void *);
 #pragma cplusplus on
 class VObj502128 {
 public:
@@ -102,7 +107,6 @@ static inline void initLayer507160(void **slot, void **parent) {
         Screen_AttachNode(*slot, *parent);
     }
 }
-extern void *Screen_CreatePanel(s32, s32);
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
@@ -121,7 +125,6 @@ extern __declspec(section ".data") u32 gSeasonState;
 extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
-
 
 #pragma dont_inline on
 
@@ -185,8 +188,6 @@ extern "C" u8 gQuickPlaySpeed;
 
 #pragma dont_inline on
 
-extern s32 Match_IsSeasonMode(void);
-
 #pragma dont_inline reset
 
 #pragma cplusplus on
@@ -203,8 +204,6 @@ extern s32 Match_IsSeasonMode(void);
 
 #pragma cplusplus reset
 
-extern int Player_GetOriginIcon(void *);
-extern s32 Player_GetPlateBack(void *);
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -214,7 +213,6 @@ extern s32 Player_GetPlateBack(void *);
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
-extern s32 PlayerPlate_ChooseBack(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 
 #pragma use_lmw_stmw on
 extern u8 Player_GetAptitude(void *, s32);
@@ -534,7 +532,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 
 #pragma cplusplus on
 #pragma dont_inline off
-extern "C" void CallText_Move(void *, f32, f32);
 extern "C" f32 lbl_1_rodata_35918[8];
 static inline void Pos508078(void *p, s32 y) { CallText_Move(p, lbl_1_rodata_35918[0], y); }
 
@@ -596,12 +593,6 @@ extern u8 gQuickPlaySpeed;
 #pragma use_lmw_stmw reset
 
 extern u8 *gAtBat;
-
-#pragma cplusplus on
-
-extern "C" s32 Match_IsSeasonMode(void);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 struct V50DE { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -927,9 +918,7 @@ extern "C" void NoticeCard_Build(void *arg0) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 Match_IsLeagueMode(void);
 extern "C" void SeasonTeamCell_SetMatchTeam(void *, s32);
-extern "C" void MiniMatch_RemoveNotice(void);
 /* one of the changes the match has just made */
 typedef struct {
     u8 *team;
@@ -1059,13 +1048,10 @@ extern "C" void NoticeCard_Refresh(void *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus on
 extern "C" int QuickPlay_IsAtOnce(void);
-extern "C" void *Player_GetSavedName(void *);
 extern "C" u16 Match_GetPlayerAverage(u8 *, s32);
 extern "C" u16 Match_GetPlayerHomeRuns(u8 *, s32);
 extern "C" u16 Match_GetPlayerRunsBattedIn(u8 *, s32);
 extern "C" u8 Player_GetAptitude(void *, s32);
-extern "C" int Player_GetOriginIcon(void *);
-extern "C" s32 PlayerPlate_ChooseBack(u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
 extern "C" void BatterPanel_SetData(void *, s32, u8, u16, u16, u16, s32, u8, void *, u8, u8, u8);
 /* a team as the match keeps it: the order at bat and the place each one plays */
 typedef struct {

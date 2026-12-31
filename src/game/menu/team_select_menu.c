@@ -12,6 +12,31 @@
 #include "game/match/cpu_sub.h"
 #include "game/match/hud/pitching_practice_panel.h"
 #include "game/match/recorded_camera.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/random.h"
+#include "engine/math/math.h"
+#include "engine/math/vec.h"
+#include "engine/scene/node3d.h"
+#include "engine/sound/sound_director.h"
+#include "engine/system/main.h"
+#include "engine/system/scene.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/arrange/arrange_roster.h"
+#include "game/arrange/batting_order_menu.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/strength_chart.h"
+#include "game/arrange/team_strength_menu.h"
+#include "game/menu/boot_scene.h"
+#include "game/menu/team_grid.h"
+#include "game/menu/team_select_bat.h"
+#include "game/mii/mii_teams.h"
+#include "game/profile/profile_record.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/menu/team_entry_menu.h"
+#include "game/season/ui/travel_map.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/number_text.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -337,7 +362,6 @@ extern MenuCallback lbl_1_data_16A3E8[];
 extern s32 lbl_1_data_16A268[];
 extern void DirectionalLight_Destroy(void *);
 extern void ArrangeTeam_CreatePlayers(void *);
-extern void fn_1_2CF18(void *, int);
 extern u32 League_GetFirstTeam(void);
 extern u32 League_GetSecondTeam(void);
 extern void TeamSelectMenu_AimMapAway(Screen7606 *self);
@@ -356,10 +380,7 @@ static inline void V7606Obj_vf50(void *obj, s32 arg) { ((V7606Obj *)obj)->vf50(a
 static inline void V7606Obj_vf58(void *obj, s32 arg, void *p) { ((V7606Obj *)obj)->vf58(arg, p); }
 }
 #pragma cplusplus reset
-extern s32 Team_IsMii(s32);
 extern int Screen_SetState();
-extern void *MiiTeams_GetBuilder(void);
-extern s32 MiiTeams_IsDone(void *);
 #pragma cplusplus on
 struct V760188 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0(s32, s32); };
 #pragma cplusplus reset
@@ -403,7 +424,6 @@ static inline int Ready7537B4(u8 *p) {
     return a && b;
 }
 
-extern void *FileData_GetAddress(s32, s32);
 extern void ModelSet_Destroy(void *, s32);
 #pragma cplusplus on
 class V77499C {
@@ -434,8 +454,6 @@ static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
 #pragma cplusplus reset
 extern void Node_SetColor(void *, void *);
 extern void Model_SetPosition(void *, void *);
-extern s32 Input_GetControllerType(s32);
-extern s32 Match_IsExhibitionMode(void);
 extern u8 *gMatch;
 extern u8 *gGameState;
 extern void *gAtBat[];
@@ -573,8 +591,6 @@ extern void Model_SetRotation(void *, void *);
 #pragma dont_inline reset
 
 void *ProfileTable_GetSideRecord(s32);
-s32 ProfileRecord_IsUsed(void *);
-s32 ProfileRecord_GetSlot(void *);
 
 #pragma dont_inline on
 
@@ -582,8 +598,6 @@ s32 ProfileRecord_GetSlot(void *);
 
 extern void ModelSet_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *Scene_Init(void *);
-extern void *Camera_Create(void *);
 
 #pragma cplusplus on
 struct PtmfHolder714A14;
@@ -598,12 +612,6 @@ struct PtmfHolder714A14 {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-
-extern "C" f32 Math_GetAbsoluteFloat(f32);
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -629,9 +637,6 @@ extern "C" f32 Math_GetAbsoluteFloat(f32);
 
 #pragma dont_inline reset
 
-extern void *AmbientLight_Init(void *);
-extern void *DirectionalLight_Init(void *);
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void Vec_NormalizeSelf(void *);
 
 #pragma dont_inline on
@@ -709,8 +714,6 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void MenuScreen_Build(void *);
-
 typedef struct Slot758954 { u8 b[0x6C]; } Slot758954;
 typedef struct Txt758954 { u8 b[0x100]; } Txt758954;
 typedef struct Spr758954 { u8 b[0xE0]; } Spr758954;
@@ -785,14 +788,6 @@ typedef struct Obj758954 {
     /* 0x6860 */ u8 f6860[0x100];
     /* 0x6960 */ s32 f6960[2];
 } Obj758954;
-extern void ListCursor_SetOrientation(void *, s32);
-extern void fn_1_8216C(void *, s32);
-extern void ListCursor_SetScrollByLine(void *, s32);
-extern void ListCursor_SetCount(void *, s32);
-extern void ListCursor_SetColumns(void *, s32);
-extern void ListCursor_SetVisibleColumns(void *, s32);
-extern void ListCursor_SetVisibleRows(void *, s32);
-extern void ListCursor_SetIndex(void *, s32);
 #pragma cplusplus on
 /* The base screen: vfC0 switches to another state. */
 class Screen758954 {
@@ -880,7 +875,6 @@ static inline void Obj758954_SetupSide(Obj758954 *self, u32 i) {
 #pragma scheduling reset
 
 #pragma cplusplus on
-extern "C" void MenuScreen_Create(void *);
 extern "C" void Picture_Destroy(void);
 extern "C" void SlideGroup_Create(void *);
 #pragma inline_depth(smart)
@@ -904,13 +898,10 @@ extern "C" s32 Input_IsCancelPressed(s32);
 extern s16 *Layout_GetPlace(s32 id, s32 key);
 extern void Picture_SetData(void *obj, void *);
 extern s32 Screen_GetLayer(void *obj, s32);
-extern void Screen_AddHelpItem(void *obj, s32);
 extern void Screen_AddHelpButton(void *obj, s32, s32);
 extern s16 *Layout_GetArea(s32, s32);
-extern void *Math_SetRect(void *, f32, f32, f32, f32);
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" s32 ProfileRecord_IsUsed(void *);
 extern "C" void Picture_SetAutoPos(void *, s32);
 
 #pragma cplusplus on
@@ -936,7 +927,6 @@ extern "C" void Picture_SetAutoPos(void *, s32);
 
 extern void TeamSelectMenu_LoadLogos(void *);
 
-extern int Team_IsArrange(s32);
 extern u8 *Arrange_GetTeam(u32);
 #pragma function_align 4
 /* Prepares the screen where the teams of a match are chosen. */
@@ -1164,15 +1154,10 @@ extern "C" void MotionFiles_ReleaseMemory(void *);
 extern "C" s32 MiiTeams_IsOpen(void *);
 extern "C" void MiiTeams_Close(void *);
 extern "C" void StepState_Destroy(void *, s32);
-extern "C" void MenuScreen_Destroy(void *, s32);
-extern "C" void UniformPainter_Destroy(void *, s32);
-extern "C" void TeamSelectBat_Destroy(void *, s32);
 extern "C" void TeamSelectFigure_Destroy(void *, s32);
 extern "C" void AmbientLight_Destroy(void *, s32);
 extern "C" void Camera_Destroy(void *, s32);
-extern "C" void Scene_Destroy(void *, s32);
 extern "C" void SlideGroup_Destroy(void *, s32);
-extern "C" void Node3D_Destroy(void *, s32);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -1643,13 +1628,10 @@ void TeamSelectMenu_SlideFiguresIn(Screen7606 *self) {
 }
 #pragma fp_contract on
 
-extern void Screen_AddHelpItem(void *, s32);
 extern void Screen_AddHelpButton(void *, s32, s32);
 extern s32 Screen_GetLayer(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern void Node3D_SetY(void *, f32);
-extern void *FileData_LoadTexture(s32, s32);
-extern void *FileData_LoadPalette(s32, s32);
 extern void *TexQuad_New(void *, void *, void *, s32, C7606_Color *, C7606_Color *, C7606_Color *, C7606_Color *);
 extern void TexQuad_SetIgnoreParent(void *, s32);
 extern void TexQuad_SetSize(void *, f32, f32);
@@ -1663,9 +1645,7 @@ f32 TeamSelectMenu_GetClubMapX(void *, s32);
 f32 TeamSelectMenu_GetClubMapY(void *, s32);
 extern void TeamSelectMenu_DrawUniformName(u8 *p, s32 side, u32 id, u16 value);
 extern void *TeamGrid_New(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern void TeamGrid_SetPos(void *, f32, f32);
 extern void *TeamWordmark_CreateIn(void *, s32, s32);
-extern void *NumberText_Create(void *, s32, s32);
 extern void *Screen_CreateButtonIcon(void *, s32);
 #pragma inline_depth(smart)
 static inline void Attach7606Child(u8 *child, u8 *screen, s32 side) {
@@ -2133,7 +2113,6 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
 }
 
 #pragma cplusplus on
-extern "C" void *Screen_GetTransitions(void *);
 extern "C" void SlideGroup_Add(void *, void *);
 /* Starts to slide in the four edges of the team choice. */
 extern "C" void TeamSelectMenu_StartEnter(u8 *arg0) {
@@ -2163,15 +2142,11 @@ extern "C" void TeamSelectMenu_StartLeave(u8 *arg0) {
 }
 #pragma cplusplus on
 extern "C" void TeamSelectMenu_SetActiveSides(u8 *arg0, s32 arg1);
-extern "C" void TeamGrid_SetCursorInUse(void *, s32);
 extern "C" void TeamGrid_SetTeam(void *, s32, s32);
-extern "C" void Screen_ClearHelpBar(void *);
-extern "C" void Screen_FinishHelpBar(void *);
 extern "C" s32 fn_1_8B58C(void *);
 extern "C" void StepState_GoToNextPart(void *);
 extern "C" void SlideGroup_Update(void *);
 extern "C" s32 SlideGroup_IsOver(void *);
-extern "C" void *TeamGrid_GetRoot(void *);
 extern "C" void TeamSelectMenu_SlideFromTop(char *arg0, s32 arg1, VDelObj75CB *arg2);
 extern "C" void TeamSelectMenu_ResetSlides(char *arg0, s32 arg1);
 /* Step 1: the two team lists slide in. */
@@ -2223,13 +2198,6 @@ extern "C" void TeamSelectMenu_UpdateListsIn(u8 *arg0) {
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 TeamGrid_IsScrolling(void *);
-extern "C" s32 TeamGrid_GetTeam(void *, s32);
-extern "C" void TeamGrid_MoveUp(void *);
-extern "C" void TeamGrid_MoveDown(void *);
-extern "C" void TeamGrid_MoveLeft(void *);
-extern "C" void TeamGrid_MoveRight(void *);
-extern "C" void TeamGrid_SetIndex(void *, s32, s32);
 extern "C" void MiiTeams_PickSource(void *, s32, s32);
 extern "C" s32 Input_IsDeletePressed(s32);
 extern "C" s32 fn_1_79E94(s32);
@@ -2240,8 +2208,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsMinusPressed(s32);
 extern "C" u32 Engine_GetFrameCount(void);
-extern "C" s32 Random_GetBelow(s32);
-extern "C" void MiiTeams_StartBuilding(void *);
 extern "C" s32 MiiTeams_GetSideState(void *, s32);
 extern "C" void MiiTeams_ResetSide(void *, s32);
 extern "C" void TeamSelectMenu_SetActiveSides(u8 *, s32);
@@ -3015,8 +2981,6 @@ void TeamSelectMenu_UpdateSideDraw(u8 *arg0) {
 }
 extern s32 TeamList_FindTeam(s32, s32);
 extern void Model_SetRotation(void *, void *);
-extern void *UniformPainter_Get(void);
-extern void *UniformPainter_GetUniform(void *, s32);
 extern void Model_SetUniform(void *, void *);
 extern void *Uniform_GetClubUniform(s32, s32);
 extern void *Look_GetSpecialUniform(s32, s32);
@@ -3432,10 +3396,7 @@ void *TeamSelectMenu_GetLeagueTeam(u8 *arg0, s32 arg1) {
     }
     return 0;
 }
-extern f64 Quad_GetScaleX(void *);
-extern f64 Quad_GetX(void *);
 extern f64 fn_1_E2C10(void *);
-extern f32 Math_GetAbsoluteFloat(f32);
 /* Size of the map window the two cities must fit in, and its zoom. */
 f32 lbl_1_data_16A3CC = 120.0f;
 f32 lbl_1_data_16A3D0 = 100.0f;
@@ -3512,8 +3473,6 @@ void TeamSelectMenu_AimMap(Screen7606 *self) {
 }
 #pragma pop
 
-extern f64 Quad_GetScaleX(void *);
-extern f64 Quad_GetX(void *);
 extern f64 fn_1_E2C10(void *);
 extern __declspec(section ".data") const f32 lbl_1_data_16A3D8;
 extern __declspec(section ".data") const f32 lbl_1_data_16A3DC;
@@ -3535,8 +3494,6 @@ f32 fn_1_7664D4(u8 *arg0);
 extern void Screen_SetQuadTiltX(void *, f32);
 extern void Quad_SetScaleX(void *, f32);
 extern void Quad_SetScaleY(void *, f32);
-extern f32 Math_SinFloat(f32);
-extern void TexQuad_LoadImage(void *, s32, s32);
 extern void TexQuad_LoadPalette(void *, s32, s32);
 /* Moves the map towards its goal and keeps the two city marks on it, blinking when both teams share a city. */
 #pragma push
@@ -3639,14 +3596,7 @@ f32 lbl_1_data_16A3E0[2] = { 0.1f, 0.0f };
 s32 lbl_1_bss_25A10[1];
 __declspec(section ".data") const f32 lbl_1_bss_25A14;
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_Init(void);
-extern void MenuScreen_OpenSheet(void);
 extern void MenuScreen_Refresh(void);
-extern void MenuScreen_ShowSheet(void);
 extern int Screen_AreFilesReady();
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
@@ -3658,7 +3608,6 @@ extern void Screen_Resume(void);
 extern void Screen_RunState(void);
 extern void Screen_SetNextScene(void);
 extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
 extern void Screen_StartSlideIn(void);
 extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
@@ -3674,11 +3623,6 @@ extern void fn_1_1433C(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void);
 extern void fn_1_230DD0(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void fn_1_E4D1C(void);
 MenuCallback lbl_1_data_16A3E8[62] = {
     0, 0, (MenuCallback)TeamSelectMenu_Destroy, (MenuCallback)UpdateTask_TryCast, (MenuCallback)Screen_ForgetChild,
     (MenuCallback)Screen_RunState, (MenuCallback)fn_1_E4D1C, (MenuCallback)MenuScreen_Init,

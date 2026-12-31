@@ -5,6 +5,9 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/stretch_frame.h"
 #pragma cplusplus on
 struct S6F7C8 {
     s32 state;
@@ -666,17 +669,11 @@ extern "C" void Pane_SetPos(void *, f32 *);
 extern "C" s32 Picture_ResolveData(s32, s32);
 struct C71EAC;
 extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
-extern "C" void StretchFrame_SetInnerSize(void *, f32, f32);
 
 #pragma cplusplus reset
 
 #pragma dont_inline on
-#pragma cplusplus on
-extern "C" void StretchFrame_SetKind(void *, s32);
-extern "C" void StretchFrame_SetInnerSize(void *, f32, f32);
-extern "C" void StretchFrame_SetPos(void *, f32, f32);
 
-#pragma cplusplus reset
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -734,7 +731,6 @@ struct VObj73E20 {
 extern "C" void *StretchFrame_Create(void *, s32, s32);
 
 #pragma cplusplus on
-extern "C" void StretchFrame_AddUser(void);
 #pragma push
 #pragma dont_inline off
 
@@ -786,7 +782,6 @@ extern "C" void *StretchFrame_Create(void *arg0, s32 arg1, s32 arg2) {
 
 /* Puts away a frame of nine pieces. */
 extern "C" void *StretchFrame_Destroy(void *arg0, s32 arg1) {
-    void StretchFrame_RemoveUser(void);
     if (arg0 != 0) {
         VObj73E20 *obj;
         void *buffer;
@@ -833,11 +828,7 @@ extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void StretchFrame_Animate(void *);
-void StretchFrame_SetInnerSize(void *, f32, f32);
-void StretchFrame_SetColorStep(void *, s32);
 void *StretchFrame_GetColorStep(void *, s32);
-void StretchFrame_SetKind(void *, s32);
-void StretchFrame_SetPos(void *, f32, f32);
 
 /* Draws a frame with its colour changing. */
 void StretchFrame_Draw(void *arg0) {
@@ -848,7 +839,6 @@ void StretchFrame_Draw(void *arg0) {
 #pragma cplusplus on
 extern "C" void StretchFrame_StretchHeight(void *arg0, f32 arg1);
 extern "C" void StretchFrame_StretchWidth(void *arg0, f32 arg1);
-extern "C" void fn_1_733B4(u8 *self, s32 mode);
 extern "C" s32 Picture_ResolveData(s32, s32);
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -858,8 +848,6 @@ typedef struct { u8 pad[0x18]; s16 *rect; s32 *c; s32 *d; } Window722D8;
 extern "C" void Surf_SetTextures(void *, s32, s32);
 extern "C" void Surf_SetPalettes(void *, s32, s32);
 extern "C" void Surf_SetQuadArea(void *, s32, s16, s16, s16, s16, s16, s16, s32);
-extern "C" void StretchFrame_LoadColors(s32);
-extern "C" u8 *StretchFrame_GetKindInfo(u32);
 static inline s32 outside722D8(u32 i) {
     s32 bad = 1;
     if (i <= 8) bad = 0;
@@ -924,7 +912,6 @@ extern "C" void StretchFrame_Build(u8 *self) {
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 s32 Picture_ResolveData(s32, s32);
-u8 *StretchFrame_GetKindInfo(u32);
 static inline s32 Bad7250C(u32 i) {
     s32 r = 1;
     if (i <= 8) {
@@ -1275,7 +1262,6 @@ void StretchFrame_SetColorStep(void *arg0, s32 arg1) {
     }
 }
 #pragma cplusplus on
-extern "C" void *fn_1_73C2C(u32, s32);
 extern "C" u32 gFrameCount;
 extern "C" void *StretchFrame_GetColorStep(void *, s32);
 #pragma dont_inline off
@@ -1325,9 +1311,6 @@ extern "C" void StretchFrame_Animate(void *arg0)
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *fn_1_73C2C(u32, s32);
-extern "C" u8 *fn_1_73BF0(u32);
-extern "C" void *FileData_LoadPalette(s32, s32);
 typedef struct E7376C {
     s32 group;
     u8 pad0[0x24];
@@ -1407,16 +1390,13 @@ extern "C" void *StretchFrame_GetColorStep(void *__restrict arg0, s32 idx_)
 
 #pragma use_lmw_stmw on
 /* Gets the memory of the colours shared by all the frames, for the first one. */
-void StretchFrame_AddUser(void);
 #pragma use_lmw_stmw reset
 
 /* Frees the shared colours when the last frame goes away. */
-void StretchFrame_RemoveUser(void);
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma inline_depth(8)
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void * lbl_1_data_8958[16] = {
@@ -1424,28 +1404,21 @@ void * lbl_1_data_8958[16] = {
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
     (void *)Pane_ClearChanged, (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)StretchFrame_Build
 };
-extern void *FileData_LoadPalette(s32, s32);
 /* Finds in the files the colours that a kind of frame needs. */
-void StretchFrame_LoadColors(s32 id);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
 /* Gives the description of a kind of frame: its nine pieces and its margins. */
-u8 *StretchFrame_GetKindInfo(u32 arg0);
 
 #pragma global_optimizer off
-u8 *fn_1_73BF0(u32 arg0);
 #pragma global_optimizer reset
 #pragma dont_inline off
 #pragma inline_depth(8)
-void *fn_1_73C2C(u32 id, s32 n);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
 #pragma cplusplus off
 #pragma cplusplus reset
-
-void StretchFrame_SetOwnPicture(u8 *, void *);
 
 s32 Picture_ResolveData(s32, s32);
 

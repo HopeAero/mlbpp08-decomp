@@ -1,13 +1,13 @@
 /* Functions from 0x80060EF8 to 0x8006161C. */
 #include "common.h"
 #include "engine/system/engine.h"
+#include "engine/system/tex_set.h"
 
 extern f32 lbl_8031C088;
 extern void Gfx_SetTextureWrap(void *, s32, s32);
 extern void Gfx_ResetTexCoords(void *);
 extern void Gfx_ResetTexMaps(void *);
 extern void *Gfx_GetTextures(void *);
-extern void TexSet_Reload(void *, s32);
 
 /* one drawable part of a model: GX vertex arrays plus its display list */
 typedef struct MeshPart80061150 {

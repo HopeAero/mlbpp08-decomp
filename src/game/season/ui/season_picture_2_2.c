@@ -7,6 +7,10 @@
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
 #include "pair.h"
+#include "engine/math/vec.h"
+#include "game/roster/pitch_chart.h"
+#include "game/season/ui/dream_draft_window.h"
+#include "game/ui/label_and_slides.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 
 #pragma cplusplus on
@@ -46,12 +50,8 @@ struct V5EE6E4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 
 struct V5EE9B4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); };
 #pragma cplusplus reset
-extern void *Picture_AddEmpty(void *);
-extern void *TimedValue_New(void);
-extern f32 TimedValue_GetCurrentValue(void);
 extern f32 TimedValue_GetProgress(void *);
 extern void *lbl_1_data_153980[16];
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern f32 lbl_1_data_153978[];
 extern const s32 gSeasonPictureTitles[];
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -71,7 +71,6 @@ typedef void (Obj60A7B0::*Obj60A7B0Fn)();
 extern "C" void *SeasonPictureTitle_New(void *context);
 struct C5ED744 { void upd(); };
 typedef void (C5ED744::*PM5ED744)();
-extern "C" void *TimedValue_New(void);
 #pragma inline_depth(8)
 #pragma dont_inline off
 #pragma dont_inline reset
@@ -81,7 +80,6 @@ extern "C" void *TimedValue_New(void);
 extern int SeasonPictureTitle_UpdateOpen(u8 *p);
 extern void SeasonPictureTitle_StartOpen(u8 *p, s32 v);
 
-extern void *TimedValue_New(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -204,7 +202,6 @@ f32 lbl_1_data_153978[2] = { 2.0000763f, 0.0f };
 extern void SeasonPictureTitle_Destroy(void);
 extern void Pane_Draw(void);
 extern void Pane_Update(void);
-extern void Screen_AttachNodeAt(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_153980[16] = {
     0, 0, (void *)SeasonPictureTitle_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,

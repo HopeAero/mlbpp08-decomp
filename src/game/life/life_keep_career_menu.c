@@ -7,6 +7,13 @@
 #include "engine/2d/pane.h"
 #include "game/match/game_root.h"
 #include "game/match/hud/pause_menu.h"
+#include "game/arrange/original_team_menu.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/life/life_player_data.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
 extern u8 lbl_1_data_134918[68];
 extern u8 lbl_1_data_134958[240];
@@ -26,11 +33,8 @@ public:
 extern "C" void LifeData_Get(void);
 extern "C" void LifeData_UseCurrentPlayer(void);
 extern "C" void LifeCareers_ClearAll(void);
-extern "C" void LifePastFile_Forget(void);
-extern "C" void fn_1_E4D1C(void *);
 extern "C" void *Screen_GetLayer(void *, s32);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern "C" void fn_1_4C488(void *, s32);
 extern "C" void *LifeCareerCard_New(void *, u32);
 extern "C" void LifeCareerCardHolder_Set(void *, void *);
 extern "C" VObj41893C *LifeCareerCardHolder_Get(void *);
@@ -39,7 +43,6 @@ extern "C" VObj41893C *Picture_AddEmpty(void *);
 extern "C" void Picture_Load(void *, void *, void *);
 extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, void *, void *);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern void *lbl_1_data_134914;
@@ -50,8 +53,6 @@ void *LifeKeepCareerMenu_Create(void *);
 void Screen_SetState(void *, s32);
 void LifeCareerCardHolder_InitNull(void);
 void LifeCareerCardHolder_Destroy(void);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 
 /* pointer-to-member-function record (12 bytes) */
 typedef struct Ptmf {
@@ -65,19 +66,10 @@ typedef struct PtmfTable {
 extern PtmfTable lbl_1_rodata_29F78;
 void SeasonScreen_Build(void *);
 void LifeKeepCareerMenu_BuildParts(void *);
-void LifePastFile_Open(void *, s32);
 void LifeKeepCareerMenu_SetState(void *, s32);
 void LifeKeepCareerMenu_SetHandler(void *, Ptmf);
 void Screen_Update(void *);
-void ListCursor_SetOrientation(void *, s32);
-void ListCursor_SetCount(void *, s32);
-void ListCursor_SetColumns(void *, s32);
-void ListCursor_SetIndex(void *, s32);
-s32 ListCursor_GetIndex(void *);
-void *LifePastFile_Get(void);
 void LifePastFile_StartLoad(void *, s32);
-s32 YesNoWindow_IsWaiting(void *);
-s32 YesNoWindow_ReadAnswer(void *);
 void CursorFrame_SetStill(void *, s32);
 typedef struct Obj41893C {
     u8 pad0[0x2BB0];
@@ -126,7 +118,6 @@ void *LifeKeepCareerMenu_New(void *arg0) {
 void *LifeKeepCareerMenu_Create(void *arg0) {
     void SeasonScreen_Create(void *);
     void Math_ClearVec4(void *);
-    void ListCursor_Create(void *);
     void __construct_array(void *, void *, void *, s32, s32);
     u8 *p;
     SeasonScreen_Create(arg0);
@@ -149,7 +140,6 @@ void *LifeKeepCareerMenu_Create(void *arg0) {
 /* Deletes the screen where a finished career is kept. */
 void *LifeKeepCareerMenu_Destroy(void *arg0, s32 arg1) {
     void __destroy_arr(void *, void *, s32, s32);
-    void ListCursor_Destroy(void *, s32);
     void SeasonScreen_Destroy(void *, s32);
     if (arg0 != NULL) {
         __destroy_arr((u8 *)arg0 + 0x2C68, LifeCareerCardHolder_Destroy, 4, 3);
@@ -218,7 +208,6 @@ extern "C" void LifeKeepCareerMenu_OnEnter(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void SeasonScreen_Refresh(void *);
-extern "C" void *LifePastFile_Get(void);
 extern "C" void LifePastFile_StartLoad(void *, s32);
 /* Shows the cursor when the screen to keep a career is in and lets the reading start. */
 extern "C" void LifeKeepCareerMenu_EndEnter(void *arg0) {
@@ -278,7 +267,6 @@ void LifeKeepCareerMenu_SetState(void *arg0, s32 arg1) {
 }
 #pragma pop
 void SeasonScreen_Refresh(void *);
-void *LifePastFile_Get(void);
 void LifePastFile_StartLoad(void *, s32);
 void fn_1_14348(void *);
 void LifeData_Get(void);
@@ -298,7 +286,6 @@ void LifeKeepCareerMenu_SetHandler(void *__restrict arg0, Ptmf arg1) {
 void LifeKeepCareerMenu_WaitLoad(void *self_) {
     void LifeCareerCard_ShowCareer(void *, s32, void *, s32);
     void *LifePastFile_GetCareer(void *, s32);
-    void *LifePastFile_IsOpen(void);
     s32 fn_1_416E0C();
     u8 fn_1_416E00(void *);
     s32 LifeAlbumLoader_HasCareers();
@@ -339,7 +326,6 @@ void LifeKeepCareerMenu_UpdateChoice(void * self_) {
     void LifeKeepCareerMenu_PlaceCursor(void *self);
     void LifeCareerCard_ShowCareer(void *, s32, void *, s32);
     s32 SeasonScreen_OpenHelpOverlay();
-    s32 Input_IsHelpPressed();
     s32 YesNoWindow_Open();
     s32 LifeText_Get();
     s32 YesNoWindow_SetText();
@@ -351,7 +337,6 @@ void LifeKeepCareerMenu_UpdateChoice(void * self_) {
     s32 Input_IsAcceptPressed();
     s32 ListCursor_MoveDown();
     s32 Input_IsDownPressed();
-    s32 ListCursor_GetPreviousIndex();
     s32 ListCursor_MoveUp();
     s32 Input_IsUpPressed();
     s32 LifeAlbumLoader_MustReload();
@@ -414,7 +399,6 @@ void LifeKeepCareerMenu_UpdateChoice(void * self_) {
 }
 #pragma dont_inline reset
 
-void *LifePastFile_IsOpen(void);
 s32 LifeAlbumLoader_IsDone(void *);
 u8 fn_1_416E00(void *);
 s32 LifeAlbumLoader_HasSucceeded(void *);

@@ -10,6 +10,10 @@
 #include "game/match/match_load.h"
 #include "game/match/scene_man.h"
 #include "game/match/scene_party.h"
+#include "engine/scene/node3d.h"
+#include "engine/system/scene.h"
+#include "game/menu/ability_plate.h"
+#include "game/stadium/ballpark.h"
 
 typedef struct { s32 a, b, c; } Src302304;
 typedef struct { s32 a, b, c, pad; } Dst302304;
@@ -39,11 +43,9 @@ inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
 extern double atan2(double, double);
 
-extern void *Ballpark_GetStadium(void);
 extern void ModelSet_Destroy(void *, s32);
 extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, int);
-extern void FileList_SetLoading(void *, int);
 #pragma cplusplus on
 struct Pm31F530 { };
 class Cam3232C4;
@@ -118,8 +120,6 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
     o[3] = d;
 }
 #pragma cplusplus reset
-extern s32 FileList_IsLoading(void *);
-extern void *Announcer_Get(void);
 extern void *FieldScene_Create(void *, s32);
 extern void Fade_CoverWith(int, int, int, int);
 #pragma cplusplus on
@@ -1239,7 +1239,6 @@ extern "C" void SceneMan_Update(void *);
 extern "C" void Camera_SaveProjection(void *);
 extern "C" Spot31D Ballpark_GetDugoutSpot(void *, s32);
 extern "C" void CameraDirector_UseCamera(void *, void *);
-extern "C" void *Scene_GetCamera(void *, s32);
 extern "C" void MatchEndCamera_Apply(f32 *, f32 *);
 extern "C" s32 ScoreCard_IsLoaded(void *);
 extern "C" void ScoreCard_Start(void *, s32, s32);

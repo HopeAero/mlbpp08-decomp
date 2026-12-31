@@ -1,6 +1,13 @@
 /* Functions from 0x8004C4EC to 0x80050D28. */
 #include "common.h"
 #include "unk8003E330.h"
+#include "engine/gfx/gfx.h"
+#include "engine/gfx/home_menu.h"
+#include "engine/gfx/home_menu_files.h"
+#include "engine/gfx/movie.h"
+#include "engine/sound/sound_sequence.h"
+#include "engine/sound/sound_voice.h"
+#include "engine/system/exit.h"
 extern s8 gHomeMenuBlocked;
 typedef struct { f32 x, y, z; } GfxVec;
 typedef struct { GfxVec pos; GfxVec up; GfxVec at; f32 unk24, unk28, unk2C; } GfxCamera;
@@ -168,7 +175,6 @@ void GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);
 void GXSetTevAlphaIn(s32, s32, s32, s32, s32);
 
 extern struct { u8 unk0[32]; } gMem2Heap;
-s32 HomeMenu_IsOpen(void);
 
 s32 GXSetVtxDesc(s32, s32);
 s32 GXClearVtxDesc(void);
@@ -190,7 +196,6 @@ extern "C" { void WPADControlMotor(s32, s32); }
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus on
-extern "C" void *HomeMenu_Destroy(void *arg0, s32 arg1);
 
 #pragma cplusplus reset
 #pragma pop
@@ -209,7 +214,6 @@ M2C_UNK Gfx_DisableColorChannels(void *arg0);
 
 void Gfx_ResetTevStages(Unk80044BCC *self);
 
-void Gfx_ResetTexMaps(void *arg0);
 
 void Gfx_ResetTexCoords(Unk80044BCC *state);
 
@@ -219,7 +223,6 @@ void Gfx_ResetTexCoords(Unk80044BCC *state);
 void Gfx_SetLighting(void *arg0, s32 arg1);
 #pragma pop
 
-s32 Gfx_IsLightingOn(void *arg0);
 #pragma dont_inline reset
 
 void GXSetNumTexGens();
@@ -238,7 +241,6 @@ void Gfx_SetAmbientColor(void *arg0, f32 *arg1);
 #pragma schedule twice
 #pragma scheduling reset
 
-s32 Gfx_GetAmbientColor(s32 arg0);
 
 void GXSetViewport(f32, f32, f32, f32, f32, f32);
 
@@ -275,7 +277,6 @@ void Gfx_ClearBuffers(GfxState *p, s32 colorUpdate, s32 alphaUpdate, f32 *color,
 #pragma scheduling once
 #pragma scheduling reset
 #pragma scheduling reset
-s32 Gfx_GetTevColor(s32 arg0);
 
 #pragma push
 #pragma fp_contract off
@@ -296,43 +297,31 @@ s32 Gfx_GetTevColor(s32 arg0);
 
 #pragma pop
 
-void Gfx_SetColorUpdate(void *arg0, u8 arg1);
 
-u8 Gfx_GetColorUpdate(void *arg0);
 
 void Gfx_SetAlphaUpdate(void *arg0, u8 arg1);
 
-u8 Gfx_GetAlphaUpdate(void *arg0);
 
 void GXSetZMode(u8, s32, u8);
 
 void Gfx_SetZMode(void *arg0, u8 arg1, s32 arg2, u8 arg3);
 
-u8 Gfx_GetZCompare(void *arg0);
 
-s32 Gfx_GetZFunc(void *arg0);
 
 u8 Gfx_GetZUpdate(void *arg0);
 
 void GXSetCullMode(s32);
 
-void Gfx_SetCullMode(void *arg0, s32 arg1);
 
-u32 Gfx_GetCullMode(void *arg0);
 
 void Gfx_SetZCompLoc(void *arg0, u8 arg1);
 
-u8 Gfx_GetZCompLoc(void *arg0);
 
 void Gfx_SetBlendMode(void *self, s32 blendMode, s32 sourceFactor, s32 destinationFactor, s32 logicOperation);
 
-s32 Gfx_GetBlendType(void *arg0);
 
-s32 Gfx_GetBlendSrc(void *arg0);
 
-s32 Gfx_GetBlendDst(void *arg0);
 
-s32 Gfx_GetBlendOp(void *arg0);
 
 void Gfx_SetAlphaCompare(void *self, s32 compare0, s32 reference0, s32 operation, s32 compare1, s32 reference1);
 
@@ -346,12 +335,10 @@ s32 Gfx_GetAlphaComp1(void *arg0);
 
 u8 Gfx_GetAlphaRef1(void *arg0);
 
-void Gfx_ApplyViewport(void *self);
 #define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
 #define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
 
-void Gfx_ApplyScissor(void *arg0);
 
 #pragma use_lmw_stmw on
 void HomeMenu_StreamSpeakers(void) {
@@ -483,8 +470,6 @@ void *HomeMenu_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void HomeMenu_CheckBlockedPress(void *);
-extern "C" s32 HomeMenuFiles_Get(void);
-extern "C" s32 HomeMenuFiles_IsLoaded(void *);
 
 #pragma opt_propagation off
 extern "C" void HomeMenu_UpdateFindFiles(PtmfHolder *arg0) {
@@ -517,11 +502,7 @@ extern u8 lbl_802A5B70[];
 extern s32 lbl_8031AE20;
 void OSCreateAlarm(void *);
 s64 OSGetTime(void);
-void RemoteSpeaker_Resume(void);
-void RemoteSpeaker_Pause(void);
-void Sound_SetHomeMenuFade(s32);
 void HomeMenu_ReadControllers(void *);
-void Exit_Request(s32);
 void HBMInit(void);
 s32 HBMCalc(void *);
 s32 HBMGetSelectBtnNum(void);
@@ -577,7 +558,7 @@ struct Pad_8004CA0C {
 #pragma opt_propagation off
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" { void HomeMenu_CheckBlockedPress(void *); void HomeMenu_SetupData(void *, void *); void HBMCreate(void *); s32 Engine_GetGraphics(void); void SoundChannel_ResetAllVoices(void); void HBMCreateSound(s32, s32, s32);
+extern "C" { void HomeMenu_CheckBlockedPress(void *); void HomeMenu_SetupData(void *, void *); void HBMCreate(void *); s32 Engine_GetGraphics(void);  void HBMCreateSound(s32, s32, s32);
 Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *, s32);
 extern u8 gMem1Heap[]; extern volatile s32 gHomeMenuDrawState; }
 extern "C" void HomeMenu_UpdateCreate(void *arg0) {
@@ -937,8 +918,6 @@ void HomeMenu_ReadControllers(void *arg0) {
 void HomeMenu_Draw(void *arg0) {
     void HBMDraw(void);
     void HomeMenu_DrawBlockedIcon(void *, u8);
-    void Gfx_ApplyViewport(void *);
-    void Gfx_ApplyScissor(void *);
     extern s32 gHomeMenuOpen;
     void PSMTXIdentity(GfxMtx34 *);
     void GXSetScissor(s32, s32, s32, s32);
@@ -1055,7 +1034,6 @@ extern "C" void HomeMenu_Update(PtmfHolder *arg0) { (arg0->*(arg0->pmf8))(); }
 void HomeMenu_Draw(void *);
 void fn_8004D91C(void *arg0) { HomeMenu_Draw(arg0); }
 
-s32 Movie_IsAnyPlaying(void);
 /* HOME is blocked while a movie plays or when the game asked for it. */
 void HomeMenu_UpdateBlocked(void *arg0) {
     if ((u32)Movie_IsAnyPlaying() == 1) {
@@ -1178,23 +1156,11 @@ typedef struct GXColor_8004DD84 { u8 r, g, b, a; } GXColor_8004DD84;
 #pragma use_lmw_stmw on
 void HomeMenu_DrawBlockedIcon(void *self, u8 alpha) {
     void Gfx_SetAmbientColor(void *, f32 *);
-    void Gfx_SetColorUpdate(void *, u8);
-    u8 Gfx_GetColorUpdate(void *);
     void Gfx_SetAlphaUpdate(void *, u8);
-    u8 Gfx_GetAlphaUpdate(void *);
     void Gfx_SetZMode(void *, u8, s32, u8);
-    u8 Gfx_GetZCompare(void *);
-    s32 Gfx_GetZFunc(void *);
     u8 Gfx_GetZUpdate(void *);
-    void Gfx_SetCullMode(void *, s32);
-    u32 Gfx_GetCullMode(void *);
     void Gfx_SetZCompLoc(void *, u8);
-    u8 Gfx_GetZCompLoc(void *);
     void Gfx_SetBlendMode(void *, s32, s32, s32, s32);
-    s32 Gfx_GetBlendType(void *);
-    s32 Gfx_GetBlendSrc(void *);
-    s32 Gfx_GetBlendDst(void *);
-    s32 Gfx_GetBlendOp(void *);
     void Gfx_SetAlphaCompare(void *, s32, s32, s32, s32, s32);
     s32 Gfx_GetAlphaComp0(void *);
     u8 Gfx_GetAlphaRef0(void *);
@@ -1336,9 +1302,7 @@ s32 HomeMenu_MoveCursorByDpad(void *arg0, u32 buttons, f32 *stick) {
 #pragma opt_propagation off
 #pragma opt_propagation reset
 
-s32 HomeMenuFiles_Get(void);
 
-s32 HomeMenuFiles_IsLoaded(void *arg0);
 
 Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *arg0, s32 arg1);
 

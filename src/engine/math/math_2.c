@@ -1,5 +1,6 @@
 /* Functions from 0x80056074 to 0x80056D6C. */
 #include "common.h"
+#include "engine/math/math.h"
 
 #pragma push
 #pragma cplusplus on
@@ -97,7 +98,6 @@ typedef struct Vec4f {
     f32 w;
 } Vec4f;
 
-extern s32 Buttons_DestroyBase(s32 arg0, s32 arg1);
 
 /* A sister of the next two functions that nobody calls: the linker removed it. FAKEMATCH: it is not in the game. Only the order of
    the constants tells that it was here, and that it turned signed numbers into the two scales below; its arguments are a guess. */

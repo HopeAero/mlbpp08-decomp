@@ -2,10 +2,14 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "unk8003E330.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/menu/boot_scene.h"
+#include "game/season/condition.h"
+#include "game/season/roster_plan.h"
+#include "game/season/ui/passing_picture.h"
+#include "game/season/ui/season_echo_effect.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
-extern void *Player_FindConditionEntry(void *);
-extern void *Condition_GetEnergy(void *);
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
 #pragma cplusplus on
 struct Unk5C2F8C;
@@ -16,20 +20,6 @@ struct Unk5C2F8C {
     s32 unk8;
     s16 unkC;
 };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V3474C_5BB85C {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual s32 vf28();
-};
-extern "C" V3474C_5BB85C *Season_GetMode(void);
 #pragma cplusplus reset
 extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
@@ -136,10 +126,6 @@ s32 MatchTeam_GetSeasonTeam(s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma opt_propagation reset
-#pragma cplusplus reset
-#pragma cplusplus on
-
-extern "C" s32 Team_IsClub();
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -413,7 +399,6 @@ public:
 extern const s32 lbl_1_rodata_3C9D8[30] ;
 #pragma dont_inline on
 s32 fn_1_5BEDF0(s32 x) {
-    s32 Team_IsClub();
     s32 r = 2;
     u32 i;
     if (((s32 (*)(s32))Team_IsClub)(x) != 0) {
@@ -583,9 +568,7 @@ typedef struct { u8 v0; u8 pad[3]; u16 v4; } Q5BF31C;
 typedef struct { u8 pad0[0xC]; void *p0C; u8 pad1[8]; Q5BF31C *p18; } P5BF31C;
 extern G5BF31C *gMatch;
 extern void MatchTeam_LoadFatigue(void *);
-extern P5BF31C *MatchTeam_GetPlayer(void *, s32);
 extern s32 Player_GetMainPosition(void *);
-extern s32 TirednessRules_CalcMatchFatigue(void *, void *, s32);
 static inline Team5BF31C *Get5BF31C(s32 i) { return &gMatch->teams[i]; }
 void TirednessRules_AddMatchFatigue(void *self) {
     s32 i;

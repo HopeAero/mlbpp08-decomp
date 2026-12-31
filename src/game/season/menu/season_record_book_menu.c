@@ -6,6 +6,25 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/menu/season_record_book_menu.h"
+#include "game/season/player_stat_records.h"
+#include "game/season/postseason_and_records.h"
+#include "game/season/roster_and_period_stats.h"
+#include "game/season/roster_plan.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/team_score_list.h"
+#include "game/season/ui/leader_snapshot.h"
+#include "game/season/ui/season_character.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/scroll_window.h"
+#include "game/ui/stretch_frame.h"
 extern s32 lbl_1_data_1484E0[2];
 s32 lbl_1_data_1484E8[2];
 s32 lbl_1_data_1484F0[2];
@@ -19,7 +38,6 @@ extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 struct Obj5718C8 { char pad[0xF0]; s32 mF0; };
 typedef void (Obj5718C8::*Obj5718C8Fn)();
 struct Obj57068C {
@@ -29,7 +47,6 @@ struct Obj57068C {
 };
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
-extern void NumberText_SetAverage(void *, s32, s32);
 extern void NumberText_SetEra(void *, s32, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
@@ -39,8 +56,6 @@ static inline void cp573174(void *dst, void *src) {
     *(Words3_5739 *)dst = *(Words3_5739 *)src;
 }
 
-extern void *Scene_GetManager(void);
-extern void *SeasonScreen_Create(void *);
 extern void SeasonScreen_Init(void *);
 extern void fn_1_16070(void *, s32);
 #pragma cplusplus on
@@ -61,13 +76,9 @@ struct Obj56562C {
 };
 #pragma cplusplus reset
 extern void *Screen_GetLayer();
-extern void *HelpPane_New(void *, void *, int);
-extern void fn_1_230DD0(void *);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
-extern void fn_1_E4D1C(void *);
 extern void fn_1_14348(void *);
-extern void ListCursor_Destroy(void *, s32);
 typedef struct Unk55CDA8 {
     s32 unk0;
     s32 unk4;
@@ -75,8 +86,6 @@ typedef struct Unk55CDA8 {
 } Unk55CDA8;
 void SeasonScreen_Build(void *);
 void SeasonScreen_RequestCommonFiles(void *);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
 extern void SeasonRecordBookMenu_FillRecordCategory(void *);
 extern void SeasonRecordBookMenu_ShowCategoryList(void *);
 extern void Screen_Update(void *);
@@ -127,8 +136,6 @@ extern const s32 rowCounts563880[];
 #pragma cplusplus reset
 extern void Screen_SetState(void *, s32);
 
-extern void SeasonScreen_Destroy(void *, int);
-
 #pragma cplusplus on
 
 #pragma dont_inline on
@@ -171,8 +178,6 @@ V_560D1C *ScrollListBase_GetLayerNode(void *, s32);
 
 extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8]; s32 rest[8]; } lbl_1_data_148238;
 
-void *SeasonRecordBookMenu_Create(void *arg0);
-
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 struct D560334 { virtual ~D560334(); };
@@ -198,7 +203,6 @@ struct S560334 {
     D560334 *a2ec0[10];
     D560334 *a2ee8[10];
 };
-extern "C" void fn_1_E4D1C(void *);
 #define DEL(p) if (p) { delete p; p = 0; }
 
 #pragma cplusplus reset
@@ -213,11 +217,6 @@ extern void SeasonRecordBookMenu_SetStep(void *, s32);
 extern void SeasonRecordBookMenu_FillRecordCategory(void *);
 extern void SeasonRecordBookMenu_ShowCategoryList(void *);
 extern void Screen_Update(void *);
-#pragma cplusplus on
-
-extern "C" void Screen_UpdateHide(void *);
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -226,7 +225,6 @@ extern "C" void Screen_UpdateReturn(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void ScrollList_ResetToTop(void *, s32);
 #pragma dont_inline on
 
 #pragma cplusplus reset
@@ -339,7 +337,6 @@ extern "C" void SeasonRecordBookMenu_Init(Obj56562C *arg0) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void fn_1_E4D1C(void *);
 #define DEL(p) if (p) { delete p; p = 0; }
 /* Clears the controls from the single-season record book. */
 extern "C" void SeasonRecordBookMenu_Release(S560334 *self) {
@@ -698,24 +695,13 @@ static inline s32 lines_561274(S561274 *self) {
     }
     return n;
 }
-extern "C" void Window_Clear(void *);
 extern "C" void Window_AddPanelByPair(void *self, s32 a, void *b, s32 d, void *e);
 extern "C" void Window_AddText(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
 extern "C" void Window_AddPicture(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
-extern "C" void Window_FlushBatch(void *arg0);
 extern "C" void HelpPane_SetText(void *arg0, s32 arg1);
-extern "C" void StatText_Get(s32 arg0, s32 arg1);
-extern "C" u8 *Record_GetSeasonBatting(s32 arg0, s32 arg1);
-extern "C" s32 Record_IsEmpty(void *arg0);
-extern "C" void NumberText_SetRateToOne(void *arg0, u16 arg1, s32 arg2);
 extern "C" void NumberText_SetSlugging(void *arg0, u32 arg1, s32 arg2);
-extern "C" u8 *Record_GetSeasonPitching(s32 arg0, s32 arg1);
-extern "C" void NumberText_SetPercentage(void *arg0, u16 arg1, s32 arg2);
 extern "C" void NumberText_SetFloat(void *, s32, f32, s32, s32);
 extern "C" void RecordPlayerFace_ShowRecordHolder(void *arg0, void *arg1);
-extern "C" s32 Record_IsActive(void *arg0);
-extern "C" void NumberText_SetColor(void *arg0, s32 arg1);
-extern "C" s32 Record_IsRetired(void *arg0);
 extern "C" void TeamName_Show(void *self_, void *id, s32 w, s32 x_);
 extern "C" int fn_1_61B2EC(void *arg0);
 extern "C" void TeamName_ShowTeam(void *arg0, s32 arg1);
@@ -885,22 +871,17 @@ typedef struct S561 {
     void *x2ee8[10];
 } S561;
 extern "C" {
-void Math_SetRect(void);
 void Picture_AddFromFile(void);
 void Picture_AddFromFileAt(void);
 void NumberText_SetAlign(void);
 void Rect_GetWidth(void);
 void Rect_GetHeight(void);
-void PageArrows_MoveIconsToLayout(void);
-void Window_New(void);
 void Window_SetImmediateDraw(void);
 void ScrollList_New(void);
 void ScrollList_Init(void);
 void SeasonLayout_GetPictureSpanByPair(void);
 void SeasonLayout_GetIntegerBounds(void);
 void SeasonLayout_GetGridCellPosition(void);
-void SeasonHelpArrows_New(void);
-void SeasonHelpArrows_SetButtonPositions(void);
 void SeasonScreen_RegisterDisplayPicture(void);
 void SeasonRosterNameRow_New(void);
 void PageScrollList_New(void);
@@ -909,16 +890,12 @@ void PageScrollList_SetClipRect(void);
 void ScrollListBase_AddScrollBarByIds(void);
 void ScrollListBase_AddRowNode(void);
 void ScrollListBase_GetRootNode(void);
-void TeamName_Create(void);
 void TeamName_ShowTeam(void *, s32);
 void Season_GetYear(void);
 void Season_GetDayOfMonth(void);
 void Season_GetMonth(void);
-void Season_GetCalendar(void);
-void CursorFrame_New(void);
 void CursorFrame_SetKind(void);
 void CursorFrame_SetSizeVector(void);
-void NumberText_Create(void);
 void Vec_Scale(void);
 void Vec_Add(void);
 void Vec_Subtract(void);
@@ -1079,34 +1056,15 @@ void fn_1_5625C0(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern "C" void MenuScreen_BuildBackground(void);
-extern "C" void MenuScreen_BuildParts(void);
-extern "C" void MenuScreen_HideSheet(void);
-extern "C" void MenuScreen_OpenSheet(void);
-extern "C" void MenuScreen_ShowSheet(void);
 extern "C" void Screen_EndSheet(void);
 extern "C" void Screen_ForgetChild(void);
-extern "C" void Screen_GoBack(void);
 extern "C" void Screen_GoToNextScene(void);
-extern "C" void Screen_IsEnterOver(void);
-extern "C" void Screen_IsLeaveOver(void);
 extern "C" void Screen_Resume(void);
 extern "C" void Screen_RunState(void);
-extern "C" void Screen_SetNextScene(void);
-extern "C" void Screen_ShowMainLayers(void);
-extern "C" void Screen_StartBuild(void);
-extern "C" void Screen_StartSlideIn(void);
-extern "C" void Screen_StartSlideOut(void);
 extern "C" void Screen_Suspend(void);
-extern "C" void Screen_UpdateEnter(void);
 extern "C" void Screen_UpdateSheet(void);
 extern "C" void Screen_WaitFiles(void);
-extern "C" void SeasonScreen_AreFilesReady(void);
-extern "C" void SeasonScreen_BuildSceneHelp(void);
-extern "C" void SeasonScreen_FinishPictureBuild(void);
-extern "C" void SeasonScreen_HasSceneHelpMode(void);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void);
-extern "C" void SeasonScreen_UpdateLeave(void);
 extern "C" void fn_1_10CA0(void);
 extern "C" void fn_1_1431C(void);
 extern "C" void fn_1_14320(void);
@@ -1117,13 +1075,6 @@ extern "C" void fn_1_14338(void);
 extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
-extern "C" void fn_1_34748(void);
-extern "C" void SeasonScreen_UpdateSceneAudio(void);
-extern "C" void SeasonScreen_GetSceneHelpMode(void);
-extern "C" void ScreenBase_UpdateDone(void);
-extern "C" void ScreenBase_UpdateExtraState(void);
-extern "C" void ScreenBase_OnSuspend(void);
-extern "C" void ScreenBase_OnResume(void);
 void *lbl_1_data_1487A8[98] = {
     0, 0, (void *)SeasonRecordBookMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)SeasonRecordBookMenu_Release, (void *)SeasonRecordBookMenu_Init,

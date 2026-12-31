@@ -6,6 +6,14 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
+#include "game/league/league_flow.h"
+#include "game/life/life_player_box.h"
+#include "game/season/season_practice.h"
+#include "game/season/season_practice_men.h"
+#include "game/season/ui/season_practice_board.h"
+#include "game/season/ui/season_practice_pitch_row.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
 #pragma cplusplus on
 struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 class Ptr6AF074 {
@@ -53,8 +61,6 @@ public:
 };
 typedef void (Obj6A041C::*Obj6A041CFn)();
 #pragma cplusplus reset
-extern void *SeasonPracticingPanelHolder_Access(void *);
-extern void *SeasonPracticeArrowHolder_Destroy(void *, int);
 extern void NumberTextHolder_Destroy(void);
 #pragma cplusplus on
 class Obj6A0A98 {
@@ -91,9 +97,7 @@ typedef s32 (Obj6A597C::*Obj6A597CFn)();
 extern void *Window_New(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, u32);
 extern void Pane_SetPos(void *, void *);
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
-extern void NumberText_SetColor(void *, s32);
 
 extern void WindowHolder_Init(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -206,9 +210,6 @@ extern "C" void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma dont_inline reset
 
-extern s32 *SeasonPracticeEntryList_GetEntry(void *);
-void SeasonPracticeEntryList_GetEnd(void *, void *);
-int SeasonPracticeEntryList_AreDifferent(void *, void *);
 
 #pragma cplusplus on
 struct Vec6A5D78 { f32 v[4]; } __attribute__((aligned(16)));
@@ -232,7 +233,6 @@ extern "C" s32 SeasonPracticeRoster_HasPicked(u8 *);
 
 #pragma cplusplus reset
 
-void SeasonPracticeMen_SetCount();
 int SeasonPracticeScene_GetMen(char *);
 #pragma cplusplus  on
 class V6A71B0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -273,7 +273,6 @@ static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
 
 extern void NumberTextHolder_Init(void *, s32);
 
-extern void SeasonPracticeArrowHolder_Init(int *, int);
 
 #pragma cplusplus on
 class Unk6A8774 {
@@ -290,13 +289,11 @@ extern "C" void *Window_New(void *);
 extern "C" void WindowHolder_Set(void *, void *);
 extern "C" void *WindowHolder_Access(void *);
 extern "C" void *Window_SetImmediateDraw(void *, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberTextHolder_Set(void *, void *);
 extern "C" void *NumberTextHolder_Access(void *);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, u32);
-extern "C" void *SeasonPracticeArrow_New(void *);
 extern "C" void SeasonPracticeArrowHolder_Set(VObjDel44E4D4 **, VObjDel44E4D4 *);
 
 #pragma cplusplus reset
@@ -324,10 +321,8 @@ typedef void (Obj6A92A8::*Obj6A92A8Fn)();
 
 extern void *PlayerPlate_New(void *, s32);
 extern void PlayerPlateHolder_Set(void *, void *);
-extern void *PlayerPlateHolder_Access(void *);
 extern void PlayerPlateHolder_Init(void *, s32);
 
-extern void PlayerPlateHolder_Destroy(void *, s32);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -424,7 +419,6 @@ struct Obj6A597C;
 #pragma use_lmw_stmw reset
 
 extern void PictureHolder_Init(void *, s32);
-extern void NumberTextHolder_InitNull(void);
 
 #pragma dont_inline on
 
@@ -526,7 +520,6 @@ struct V6AE51C { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct O6AE51C { virtual void v08(); virtual void v0C(); virtual void v10(int); };
 extern "C" void SeasonPracticeGradeHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
 extern "C" void PictureHolder_Set(void *, void *);
-extern "C" void *Picture_AddEmpty(void *);
 extern "C" void SeasonPracticePage_Build(void *);
 extern "C" void PlayerPlateHolder_Set(void *, void *);
 extern "C" void *PlayerPlate_New(void *, s32);
@@ -535,8 +528,6 @@ extern "C" void SeasonLayout_GetPictureSpan(void *, s32, s32, s32);
 extern "C" s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
 extern "C" s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 extern "C" void Math_SetPoint(void *, f32, f32);
-extern "C" void *NumberText_Create(void *, s32, s32);
-extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void *GradeIcon_CreateIn(void *);
 extern "C" void *NumberTextHolder_Get(void *);
 extern "C" void Vec_Scale(void *, void *, f32);
@@ -702,7 +693,6 @@ void *SeasonPracticeRoomPanel_Create(u8 *arg0) {
 
 extern f32 lbl_1_data_160AB0[];
 extern void NumberTextHolder_Set(void *, void *);
-extern void NumberText_SetSpacing(void *, s32);
 void SeasonPracticeRoomPanel_SetFull(u8 *arg0, s32 arg1);
 extern void WindowHolder_Set(void *, void *);
 extern void *Window_SetImmediateDraw(void *, s32);

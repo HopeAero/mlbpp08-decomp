@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
+#include "engine/2d/palette_anim.h"
 
 typedef struct Unk80021D5C {
     u8 unk0[0x54];
@@ -597,7 +598,6 @@ void PaletteAnim_New(s32 arg0) {
 void PaletteAnim_Load(u8 *arg0, s32 arg1, void *arg2) {
     extern M2C_UNK FileData_GetAddress();
     extern s32 FileData_LoadPalette(s32, s32);
-    extern M2C_UNK PaletteAnim_Step();
     u8 *obj = (u8 *)FileData_GetAddress(arg1, arg2);
     u32 i;
     s32 off;
@@ -651,7 +651,6 @@ void PaletteAnim_SetSpeed(void *arg0, f32 farg0) {
 #pragma push
 
 #pragma function_align 4
-s32 PaletteAnim_Step(void *arg0);
 #pragma pop
 
 

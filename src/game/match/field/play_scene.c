@@ -22,15 +22,25 @@
 #include "game/match/hud/runner_markers.h"
 #include "game/match/hud/score_card.h"
 #include "game/match/state/match_state.h"
+#include "engine/file/file_data.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/math.h"
+#include "engine/math/mtx.h"
+#include "engine/math/vec.h"
+#include "engine/system/main.h"
+#include "engine/system/scene.h"
+#include "game/anim/anim.h"
+#include "game/anim/motion.h"
+#include "game/mii/mii_teams.h"
+#include "game/quick_play/mini_match.h"
+#include "game/roster/pitch_list.h"
+#include "game/roster/player_code.h"
+#include "game/system/mode_checks_and_memory.h"
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void PlayScene_SetFielderPartMotion(void *, s32, s32, s32, s32, s32);
-extern void *FileData_GetAddress(s32, s32);
 extern s32 Ballpark_GetLightSet(void *);
-extern void *AmbientLight_Init(void *);
-extern void *DirectionalLight_Init(void *);
 extern void Node_SetColor(void *, void *);
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void Vec_NormalizeSelf(void *);
 extern void *Math_SetVec4(void *, f32, f32, f32);
 extern void Model_SetPosition(void *, void *);
@@ -48,9 +58,6 @@ void PlayScene_SetStep(u8 *, Unk12_378 *);
 extern Unk12_378 lbl_1_data_127844;
 extern void *gField;
 extern u8 *gGameState;
-extern s32 Match_IsPracticeMode(void);
-extern s32 Match_IsHomeRunMode(void);
-extern void *Stadium_Get(void);
 extern u8 *Ballpark_GetStadium(void *);
 extern s32 PlayCamera_GetHomeRunModeView(void *);
 typedef struct VObj37C { void (**vt)(struct VObj37C *, s32); } VObj37C;
@@ -95,9 +102,6 @@ typedef struct Obj98_3797F0 {
     f32 x, y, z;
 } Obj98_3797F0;
 extern void ModelDetail_SetOn(void *, s32);
-extern void RenderState_SetCulling(void *, s32);
-extern void RenderState_SetDepthTest(void *, s32);
-extern void RenderState_SetDepthWrite(void *, s32);
 extern void *FieldBat_Create(void *);
 extern void FieldBat_Init(void *, s32);
 extern void FieldBat_SetShape(void *, s32);
@@ -115,21 +119,13 @@ extern void PitchName_SetPos(void *, f32, f32);
 extern void *PitchSpeed_New(void *);
 extern void Hud_DrawPitchSpeed(void *);
 extern void PitchSpeed_SetPos(void *, f32, f32);
-extern s32 Match_IsExhibitionMode(void);
-extern s32 Input_GetControllerType(s32);
 extern void *RemoteRunSign_New(void *, void *);
 extern void *MatchLoad_Get(void);
 extern void *MatchLoad_GetCrew(void *);
 extern void *Effect_NewSet(void *);
 extern s32 Ballpark_GetNode(void *);
 extern void Effect_SetParent(void *, s32);
-extern void *RenderState_Create(void);
-extern void RenderState_SetBlend(void *, s32);
-extern void RenderState_SetBlendMode(void *, s32);
-extern void RenderState_SetDepthCompare(void *, s32);
-extern void RenderState_SetLighting(void *, s32);
 extern void ModelNode_SetRenderState(void *, void *);
-extern f32 Model_GetRoundShadowOpacity(void);
 extern void Model_SetRotation(void *, void *);
 extern void Model_SetScale(void *, void *);
 extern void FieldModel_StartMotion(void *, int, int, int);
@@ -188,7 +184,6 @@ extern void CallText_AddOpacity(void *, f32);
 extern f32 fn_1_22FF00(void *);
 extern void CallText_Show(void *, s32);
 extern void PlayScene_SetCallText();
-extern s32 Match_IsPracticeMode(void);
 extern void CallText_SetCall(void *, s32);
 extern s32 gCallTextNumbers[];
 extern u8 gMotionTable[];
@@ -203,7 +198,6 @@ extern void Math_ClearVec4(void *);
 extern void Model_GetBonePosition(void *, void *, s32);
 extern void Math_CopyVec4_F118(void *, void *);
 extern f32 PlayScene_GetFielderFrame(void *);
-extern void MiniMatch_GetCurrentThrowFrame(void);
 extern void (*gCallTextSteps[])(void);
 extern u8 lbl_1_data_126AB8[24];
 extern u8 lbl_1_data_131C24[52];
@@ -219,7 +213,6 @@ extern void PlayScene_StartShortToss(void *, s32);
 extern void PlayScene_SetHolderFastRunMotion(void *, s32);
 extern void PlayScene_DressFielder(void *, u8);
 extern void PlayScene_DressRunner(void *, u8);
-extern s32 QuickPlay_IsActive(void);
 extern void PlayScene_SetChestGloveMotion(void *, s32);
 extern void PlayScene_SetCatchMotion(void *, s32);
 extern void Fielder_PlayCatchMotion(s32, s32, s32);
@@ -233,7 +226,6 @@ extern s16 Math_WrapWholeDegrees(s16);
 extern s32 Fielder_GetBallAngle(s32);
 extern u8 Play_IsFielderMotionDone(u8);
 extern void Fielder_TurnAfterThrowMotion(s32);
-extern s32 Rand_Range(s32);
 extern void *gMatch;
 extern void Gfx_Project(f32, f32, f32, void *, void *, void *, f32 *, f32 *, f32 *);
 extern void *gThrowStepDust[];
@@ -632,14 +624,11 @@ extern void *gPlayScene[];
 extern void *lbl_1_data_127A64[];
 extern u8 Practice_GetUniformClash(void);
 extern void Team_HasOwnUniform(s32 value);
-extern void *Scene_Init(void *);
 extern s32 MatchLoad_GetLayer(void *, s32);
-extern void *Camera_Create(void *);
 extern void Camera_SetLookAt(void *, void *, void *, void *);
 extern void Camera_SetNearPlane(void *, f32);
 extern void Camera_SetFarPlane(void *arg0, f32 arg1);
 extern void Camera_SetClearsDepth(void *, s32);
-extern void Camera_SetWideAspect(void *);
 extern void *ModelSet_Create(void *);
 extern void ModelSet_Init(void *, void *, void *);
 extern s32 GameRoot_GetScreenLayer(void);
@@ -1110,7 +1099,6 @@ void PlayScene_UpdateAll(u8 *arg0) {
 }
 
 extern void *ModelNode_GetRenderState(void *);
-extern s32 RenderState_GetDepthCompare(void *);
 extern s32 Ballpark_IsRoofClosed(void *);
 extern s32 fn_1_2AB80C(void *);
 #pragma cplusplus on
@@ -1178,7 +1166,6 @@ extern "C" u32 Node_IsVisible(void *);
 extern "C" void PlayScene_ShowBrokenBat(u8 *arg0);
 extern "C" void PlayScene_HideBrokenBat(u8 *arg0);
 extern "C" void PlayScene_PutBallInCoachHand(u8 *arg0, u8 arg1);
-extern "C" s32 Match_IsPracticeMode(void);
 extern u8 *gAtBat;
 extern u8 *lbl_1_bss_2311C;
 struct Self378BD8 {
@@ -1382,7 +1369,6 @@ extern u8 Practice_GetLastRunnerStep(void);
 /* Moves on the animations of everybody on the field. */
 extern "C" void PlayScene_UpdateMotions(u8 *arg0) {
     extern void PlayScene_UpdateOnDeckMotion(void *);
-    extern s32 Match_IsPracticeMode(void);
     s32 i;
     VObj3858A4 *obj;
     for (i = 0; i < 4; i++) {
@@ -1702,7 +1688,6 @@ extern void Model_SetGloveColor(void *, s32);
 extern void Model_SetSide(void *, s32);
 extern void Model_SetAccessory1(void *, s32);
 extern void Model_SetAccessory2(void *, s32);
-extern void Anim_SetMirrored(void *obj, int flag);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec37A530;
 /* Dresses the model of a fielder as the player who is at that position. */
 void PlayScene_DressFielder(void *arg0, u8 arg1) {
@@ -1823,7 +1808,6 @@ void Play_DressPracticeRunner(u8 arg0) {
 extern void Look_DressForMatch(void *obj, void *data, s32 arg);
 extern u8 Player_GetBattingSide(void *data);
 extern void RunnerModel_SetSide(void *obj, s32 flag);
-extern void Anim_SetMirrored(void *obj, int flag);
 /* Dresses the batter who waits on deck. */
 void PlayScene_DressOnDeckBatter(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x80) != 0 && M2C_FIELD(arg0, void **, 0xCC) != 0) {
@@ -2070,7 +2054,6 @@ extern "C" void PlayScene_HideFielder(u8 *arg0, u8 arg1)
 }
 #pragma cplusplus on
 extern "C" s32 Fielder_GetMotion(s32);
-extern "C" s32 Pitcher_IsDucking(s32);
 extern "C" s16 Math_WrapWholeDegrees(s16);
 extern "C" void Model_SetRotation(void *, void *);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec37B0C8;
@@ -2203,7 +2186,6 @@ extern "C" void PlayScene_PlaceBat(u8 *arg0) {
     extern void FieldBat_SetTransform(void *, void *);
     extern void fn_1_2BDF98(void *);
     extern void Model_GetBoneTransform(void *, void *, s32);
-    extern f32 Angle_Wrap(f32);
     if (*(void **)(arg0 + 0x114) != 0) {
         if (Bat_IsLetGo() == 0) {
             Blk30_33BAD8 a;
@@ -2253,7 +2235,6 @@ extern "C" void PlayScene_HideBrokenBat(u8 *arg0) {
 }
 #pragma cplusplus on
 extern "C" void *fn_1_16CB4C(void *);
-extern "C" f32 Angle_Wrap(f32);
 extern "C" void Node3D_SetChanged(void *, s32);
 extern "C" void PlayScene_SetFieldPos(void *arg0, void *arg1, f32 a, f32 b, f32 c);
 /* Puts the broken piece of the bat where it is flying. */
@@ -2692,8 +2673,6 @@ void PlayScene_SetLights(void *arg0) {
     Vec_NormalizeSelf(M2C_FIELD(arg0, u8 **, 0x70) + 0x40);
 }
 extern u32 FieldModel_GetMotion(void *, s32, s32);
-extern f32 Anim_GetFrame(void *, s32, s32);
-extern s32 Anim_IsAtEnd(void *, s32, s32);
 extern void PlayScene_AdvanceFielderLegs(u8 *arg0, u8 arg1, void *arg2);
 extern void PlayScene_TurnFielders(u8 *arg0);
 extern s32 Motion_IsNeverMirrored(s32);
@@ -3349,7 +3328,6 @@ void PlayScene_UpdateRunnerMotion(void *arg0, u8 arg1) {
 /* Moves on the animation of the on-deck batter. */
 void PlayScene_UpdateOnDeckMotion(void *arg0) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
-    extern s32 Anim_IsAtEnd(void *, s32, s32);
     extern void Anim_SetFrame(void *, f32, s32, s32);
     extern void Anim_Advance(f32, void *, s32, s32, s32);
     extern void Anim_UpdateBlend(void *, s32);
@@ -3671,7 +3649,6 @@ void PlayScene_SetFielderPartMotion(void *arg0, s32 arg1, s32 arg2, s32 arg3, s3
 /* Changes the motion of a fielder without losing the frame he was in. */
 void PlayScene_SwapFielderMotion(void *arg0, u8 arg1, u32 arg2) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
-    extern f32 Anim_GetFrame(void *, s32, s32);
     extern void FieldModel_StartMotion(void *, int, int, int);
     extern void Anim_SetFrame(void *, f32, s32, s32);
     f32 f;
@@ -3734,7 +3711,6 @@ void PlayScene_SetRunnerMotion(void *arg0, s32 arg1, s32 arg2) {
 /* Starts a motion of a runner at a given frame, in step with the last one if both are runs. */
 void PlayScene_SetRunnerMotionAt(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
-    extern f32 Anim_GetFrame(void *, s32, s32);
     extern void FieldModel_StartMotion(void *, int, int, int);
     extern void Anim_SetFrame(void *, f32, s32, s32);
     extern void Anim_GetStride(void *, f32 *, f32 *);
@@ -3797,7 +3773,6 @@ void PlayScene_SetRunnerPartMotion(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32
 
 /* Starts a motion of the on-deck batter. */
 void PlayScene_SetOnDeckMotion(void *arg0, s32 arg1) {
-    extern f32 Anim_GetFrame(void *, s32, s32);
     extern void FieldModel_StartMotion(void *, int, int, int);
     void *p;
     u32 r;
@@ -3815,10 +3790,8 @@ void PlayScene_SetOnDeckMotion(void *arg0, s32 arg1) {
 extern "C" void Model_SetPosition(void *, void *);
 extern "C" void Model_SetRotation(void *, void *);
 extern "C" void Model_SetScale(void *, void *);
-extern "C" void Model_SetShiny(void *, s32);
 extern "C" void Model_SetDetail(void *, s32);
 extern "C" void RunnerModel_SetSide(void *obj, s32 flag);
-extern "C" void Anim_SetMirrored(void *obj, int flag);
 extern u8 **lbl_1_bss_12068;
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec37F118;
 typedef struct { u8 id; u8 pad01[0x17]; } Entry37F118;
@@ -4540,7 +4513,6 @@ void PlayScene_SetRoundBaseLeanOut(void *arg0, s32 arg1) {
 /* The runner starts the turn to round a base. */
 void PlayScene_StartRoundBaseMotion(void *arg0, u8 arg1) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
-    extern f32 Anim_GetFrame(void *, s32, s32);
     extern void FieldModel_StartMotion(void *, int, int, int);
     extern void Anim_SetFrame(void *, f32, s32, s32);
     f32 f;
@@ -4563,7 +4535,6 @@ void PlayScene_StartRoundBaseMotion(void *arg0, u8 arg1) {
 /* The runner ends the turn of rounding a base. */
 void PlayScene_EndRoundBaseMotion(void *arg0, u8 arg1) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
-    extern f32 Anim_GetFrame(void *, s32, s32);
     extern void FieldModel_StartMotion(void *, int, int, int);
     extern void Anim_SetFrame(void *, f32, s32, s32);
     f32 f;
@@ -4638,7 +4609,6 @@ void PlayScene_SetHolderWalkMotion(void *arg0, s32 arg1) { PlayScene_KeepHolderM
 /* The fielder runs fast. */
 void PlayScene_SetFastRunMotion(void *arg0, s32 arg1) {
     extern u32 FieldModel_GetMotion(void *, s32, s32);
-    extern s32 Rand_Range(s32);
     extern void PlayScene_SetFielderMotionAt(void *, s32, s32, s32, s32);
     void **p;
     if (*(s32 *)((u8 *)arg0 + 0x80) != 0 && (u32)arg1 <= 8) {
@@ -4961,7 +4931,6 @@ void PlayScene_SetRunningTagMotion(s32 arg0, s32 arg1) {
 }
 
 extern void RunnerModel_SetSide(void *, s32);
-extern void Anim_SetMirrored(void *, int);
 /* The fielder reaches out to tag the runner while he walks. */
 void PlayScene_SetSlowTagMotion(s32 arg0, s32 arg1) {
     Fielder_PlayArmsMotion(arg1, 0x1A5);
@@ -5019,7 +4988,6 @@ void fn_1_3826C4(void *arg0, s32 arg1) { PlayScene_SetRunnerMotion(arg0, arg1, 0
 /* Puts the batter in his stance at the plate, on his side. */
 void PlayScene_SetBatterAtPlateMotion(void *arg0) {
     extern void RunnerModel_SetSide(void *, s32);
-    extern void Anim_SetMirrored(void *, int);
     extern u32 FieldModel_GetMotion(void *, s32, s32);
     extern void FieldModel_StartMotion(void *, int, int, int);
     u8 *p = arg0;
@@ -5238,9 +5206,7 @@ void PlayScene_SetUmpireFoulSign(void *arg0, s32 arg1) { PlayScene_SetUmpireMoti
 /* The first base umpire points that the ball fell fair. */
 void PlayScene_SetFirstUmpireFairSign(void *arg0, s32 arg1) { PlayScene_SetUmpireMotionAt(arg0, arg1, 0x2D6, 0xE); }
 
-extern s32 Anim_IsAtEnd(void *arg0, s32 arg1, s32 arg2);
 extern u32 FieldModel_GetMotion(void *, s32, s32);
-extern f32 Anim_GetFrame(void *, s32, s32);
 /* The third base umpire points that the ball fell fair. */
 void PlayScene_SetThirdUmpireFairSign(void *arg0, s32 arg1) {
     PlayScene_SetUmpireMotionAt(arg0, arg1, 0x2D7, 0xE);
@@ -5333,7 +5299,6 @@ u8 Play_IsFielderMotionDone(u8 arg0) {
 }
 #pragma cplusplus on
 extern "C" u32 FieldModel_GetMotion(void *, s32, s32);
-extern "C" f32 Anim_GetFrame(void *, s32, s32);
 extern "C" f32 Anim_GetThrowReleaseFrame(s32);
 extern "C" void PlayScene_PutBallInHand(u8 *arg0, u8 arg1, s32 arg2);
 extern "C" void Node3D_SetChanged(void *, s32);
@@ -5904,7 +5869,6 @@ void Play_MoveBallToHand(void)
 #pragma dont_inline on
 /* Gives the frame of the motion of the fielder in turn. */
 f32 PlayScene_GetFielderFrame(void *arg0) {
-    extern f32 Anim_GetFrame(void *, s32, s32);
     u8 idx = *((u8 *)gField + 0x31FC);
     void *p = ((void **)((u8 *)arg0 + 0xF0))[idx];
     if (p != 0) {
@@ -5916,7 +5880,6 @@ f32 PlayScene_GetFielderFrame(void *arg0) {
 
 /* Gives the frame of the motion of the runner in turn. */
 f32 PlayScene_GetRunnerFrame(void *arg0) {
-    extern f32 Anim_GetFrame(void *, s32, s32);
     f32 r = 0.0f;
     u8 idx = *((u8 *)gField + 0x31FD);
     if (idx < 4) {
@@ -5971,7 +5934,6 @@ void PlayScene_GetBatterPos(void *arg0, void *arg1) {
 
 extern void Model_GetRightHandTransform(void *, void *);
 extern void Model_GetLeftHandTransform(void *, void *);
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 #pragma dont_inline on
 /* Gives where the glove of a fielder is. */
 s32 PlayScene_GetGlovePos(u8 *arg0, void *arg1, u8 arg2) {
@@ -6667,8 +6629,6 @@ void fn_1_38596C(void)
 }
 #pragma dont_inline reset
 
-void PitchName_SetVisible(void *, s32);
-void PitchSpeed_SetVisible(void *, s32);
 #pragma dont_inline on
 /* Shows the name and the speed of the pitch. */
 void PlayScene_ShowPitchPanel(void *arg0)
@@ -6820,8 +6780,6 @@ void PlayScene_StartDust(Unk385C68 *arg0, f32 f1, f32 f2)
     Effect_StartDust(arg0->unk150, 1, f1, f2, 0.2f, 1.0f, 1.0f, 1.0f);
 }
 
-extern void MiniMatch_AddSlideDust(f32, f32);
-extern void MiniMatch_AddFootDust(f32, f32);
 /* Raises dust where the ball bounces or somebody slides or falls. */
 void Play_RaiseDust(f32 arg0, f32 arg1) {
     if (M2C_FIELD(gMatch, u8 *, 0x3C8) == 5U) {
@@ -6979,8 +6937,6 @@ void Play_RaiseJumpDust(f32 arg0, f32 arg1) {
 void Fielder_RaiseFootDust(s32 arg0, s32 arg1) {
     extern void *gMatch;
     extern void PlayScene_RaiseFielderFootDust(void *, s32, s32);
-    extern s32 QuickPlay_IsActive(void);
-    extern void MiniMatch_AddFootDust(f32, f32);
     u8 st = M2C_FIELD(gMatch, u8 *, 0x3C8);
     if (st == 0 || st == 5U) {
         return;
@@ -7001,8 +6957,6 @@ void Fielder_RaiseFootDust(s32 arg0, s32 arg1) {
 void Runner_RaiseFootDust(s32 arg0, s32 arg1) {
     extern void *gMatch;
     extern void PlayScene_RaiseRunnerFootDust(void *, s32, s32);
-    extern s32 QuickPlay_IsActive(void);
-    extern void MiniMatch_AddFootDust(f32, f32);
     u8 st = M2C_FIELD(gMatch, u8 *, 0x3C8);
     if (st == 0 || st == 5U) {
         return;
@@ -7050,8 +7004,6 @@ void Runner_RaiseStopDust(f32 arg0, f32 arg1) {
 void Runner_RaiseSlideDust(s32 arg0) {
     extern void *gMatch;
     extern void PlayScene_RaiseSlideDust(void *, s32);
-    extern s32 QuickPlay_IsActive(void);
-    extern void MiniMatch_AddSlideDust(f32, f32);
     if (M2C_FIELD(gMatch, u8 *, 0x3C8) == 5U) {
         return;
     }
@@ -7082,8 +7034,6 @@ void PlayScene_RaiseSlideDust(void *arg0, s32 arg1) {
 void Runner_RaiseHeadSlideDust(s32 arg0) {
     extern void *gMatch;
     extern void PlayScene_RaiseHeadSlideDust(void *, s32);
-    extern s32 QuickPlay_IsActive(void);
-    extern void MiniMatch_AddSlideDust(f32, f32);
     if (M2C_FIELD(gMatch, u8 *, 0x3C8) == 5U) {
         return;
     }
@@ -7141,8 +7091,6 @@ void Runner_RaiseRunDust(f32 arg0, f32 arg1) {
 void Runner_RaiseBrakeDust(s32 arg0, f32 arg1, f32 arg2) {
     extern void *gMatch;
     extern void PlayScene_RaiseRunDust(void *, f32, f32);
-    extern s32 QuickPlay_IsActive(void);
-    extern void MiniMatch_AddFootDust(f32, f32);
     if (arg0 != (M2C_FIELD(gField, u16 *, 0x2) & 4)) {
         return;
     }
@@ -7177,8 +7125,6 @@ void PlayScene_ShowFielderTrouble(void *arg0, s32 arg1) {
 /* Shows a mark over a fielder who misses the ball, crashes without hurting himself or is slid into. */
 void Fielder_ShowTroubleMark(s32 arg0) {
     extern void PlayScene_ShowFielderTrouble(void *, s32);
-    extern s32 QuickPlay_IsActive(void);
-    extern void MiniMatch_AddFielderMark(s32, s32);
     if (Play_GetScene() != 0) {
         PlayScene_ShowFielderTrouble(Play_GetScene(), arg0);
     }
@@ -7234,7 +7180,6 @@ void PlayScene_ShowRunnerTrouble(void *arg0, s32 arg1) {
 /* Shows the mark of trouble over a runner; nothing in the game asks for it. */
 void Runner_ShowTroubleMark(s32 arg0) {
     extern void PlayScene_ShowRunnerTrouble(void *, s32);
-    extern s32 QuickPlay_IsActive(void);
     extern void MiniMatch_AddRunnerMark(s32, s32);
     if (Play_GetScene() != 0) {
         PlayScene_ShowRunnerTrouble(Play_GetScene(), arg0);
@@ -7261,8 +7206,6 @@ void PlayScene_ShowFielderHurt(void *arg0, s32 arg1) {
 /* Shows a mark over a fielder who gets hurt or is knocked down. */
 void Fielder_ShowHurtMark(s32 arg0) {
     extern void PlayScene_ShowFielderHurt(void *, s32);
-    extern s32 QuickPlay_IsActive(void);
-    extern void MiniMatch_AddFielderMark(s32, s32);
     if (Play_GetScene() != 0) {
         PlayScene_ShowFielderHurt(Play_GetScene(), arg0);
     }
@@ -7288,7 +7231,6 @@ void PlayScene_ShowRunnerHurt(void *arg0, s32 arg1) {
 /* Shows a mark over a runner who gets hurt or falls. */
 void Runner_ShowHurtMark(s32 arg0) {
     extern void PlayScene_ShowRunnerHurt(void *, s32);
-    extern s32 QuickPlay_IsActive(void);
     extern void MiniMatch_AddRunnerMark(s32, s32);
     if (Play_GetScene() != 0) {
         PlayScene_ShowRunnerHurt(Play_GetScene(), arg0);
@@ -7358,7 +7300,6 @@ void Hud_StartRunsCard(void *arg0)
 
 /* Chooses the big title of a home run. */
 void PlayScene_SetHomeRunTitle(void *arg0, u32 arg1) {
-    extern s32 QuickPlay_IsActive(void);
     extern void MiniMatch_ShowHomeRunCall(void);
     extern u32 fn_1_A1C48(void *);
     if (QuickPlay_IsActive() != 0) {
@@ -7631,7 +7572,6 @@ void Play_CreateMatchScene(void) {
 }
 
 extern void Anim_GetStride(void *, f32 *, f32 *);
-extern s32 Anim_IsAtEnd(void *, s32, s32);
 /* Works out how fast the running motion of a fielder must go so his feet do not slip. */
 f32 PlayScene_GetFielderRunRate(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
     u8 *p = (u8 *)gField + arg1 * 0x150;
@@ -7865,7 +7805,6 @@ void PlayScene_AdvanceFielderLegs(u8 *arg0, u8 arg1, void *arg2) {
 }
 
 extern void Anim_GetStride(void *, f32 *, f32 *);
-extern s32 Anim_IsAtEnd(void *, s32, s32);
 /* Moves on only the body and arms of a running runner at the pace of his speed. */
 void PlayScene_AdvanceRunnerArms(u8 *arg0, u8 arg1, void *arg2) {
     f32 x, y;

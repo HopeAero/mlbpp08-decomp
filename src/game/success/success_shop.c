@@ -6,8 +6,16 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/2d/quad.h"
+#include "engine/system/sound.h"
+#include "game/success/success_auto_boost.h"
+#include "game/success/success_log.h"
+#include "game/success/success_model.h"
+#include "game/success/success_stage.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/stretch_frame.h"
 
-extern void *SuccessEndMenu_Get(void);
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
 
@@ -34,17 +42,14 @@ extern void SuccessItem_ShowIconAt(void *, s32, s32, s32, s32);
 extern s32 lbl_1_data_5B860[];
 extern void SurfBuilder_AddFromFile(s32, s32, s32);
 extern void *lbl_1_data_5B808[];
-extern void *SuccessStage_Get(void);
 extern void __destroy_arr(void *, void (*)(void *, int), u32, u32);
 extern void Picture_Load(void *, s32, u32);
 extern void Picture_SetPaletteOffset(void *, u8);
 extern int Input_IsAcceptPressed(int);
-extern void *Picture_AddEmpty(void *);
 extern void SuccessShop_UpdateScrollBar(void *);
 extern void SuccessShop_DrawArrows(void *);
 extern u32 lbl_1_data_5B178[];
 extern void CursorFrame_SetSize(void *, f32, f32);
-extern void Sound_Post(int);
 #pragma cplusplus on
 class V1FC75C {
 public:
@@ -123,7 +128,6 @@ const s16 sTable1A4C8[5] = { 0xEE, 0x100, 0x107, 0x107, -1 };
 extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
 extern void SuccessShop_DrawBonus(void *, s32, s32, s32, s32, s32);
 extern s16 *Layout_GetArea(s32, s32);
-extern f32 SuccessParam_GetTopSpeed(void *, void *);
 extern u8 lbl_1_bss_E854[];
 extern s16 lbl_1_data_5B298[];
 extern s16 lbl_1_data_5B288[];
@@ -134,11 +138,9 @@ extern s32 Player_IsUsed(void *);
 extern s32 lbl_1_bss_93B8;
 extern s32 gSuccessFreeBatters;
 extern s32 gSuccessFreePitchers;
-extern void SuccessWindow_AddTitleBar(void *, void *);
 void SuccessShop_DrawMoney(u8 *, s32, s32, s32, s32);
 void SuccessShop_DrawButtons(u8 *);
 extern ItemData5EB70 gSuccessItemTable[];
-extern s32 Rand_Range(s32);
 extern void SuccessShop_SetInStock(void *, s32);
 extern s32 SuccessShop_IsInStock(void *, s32);
 extern u8 lbl_1_bss_BA58[];
@@ -152,7 +154,6 @@ typedef struct Save221F54 {
     Rec221F54 recs[5];
 } Save221F54;
 extern u8 Player_GetMainPosition(void *);
-extern void Quad_Create(void *, void *);
 extern u8 *gMatch;
 
 extern s32 FileLoader_RequestList(void *, void *);
@@ -290,7 +291,6 @@ extern "C" {
 #pragma use_lmw_stmw on
 
 extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void SuccessTabButtons_Place(void *, s32, void *, s32, s32, s32, s32);
 
@@ -375,7 +375,6 @@ extern "C" {
 }
 #pragma cplusplus reset
 
-extern void Sound_Post(int);
 
 extern int Input_IsCancelPressed(int);
 extern int Input_IsRightPressed(int);
@@ -404,7 +403,6 @@ extern int Input_IsLeftPressed(int);
 #pragma dont_inline reset
 
 extern int Input_IsAcceptPressed(int);
-extern void Sound_Post(int);
 
 #pragma dont_inline on
 
@@ -1175,7 +1173,6 @@ extern "C" void SuccessItem_ShowIconAt(void *arg0, s32 arg1, s32 arg2, s32 arg3,
 extern "C" void SuccessItem_AddIcon(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern s32 lbl_1_data_5F3E8[][2];
     extern s32 lbl_1_data_5F538[];
-    extern void *SuccessEndMenu_Get(void);
     s32 a;
     s32 b;
     if (arg0 == 0 || arg0 >= 0x80) {
@@ -1405,7 +1402,6 @@ extern "C" int Input_IsAcceptPressed(int);
 extern "C" int Input_IsCancelPressed(int);
 extern "C" int Input_IsRightPressed(int);
 extern "C" int Input_IsLeftPressed(int);
-extern "C" void Sound_Post(int);
 /* Reads the yes or no of the shop's question. */
 extern "C" s8 SuccessShop_ReadAnswer(void *arg) {
     u8 *arg0 = (u8 *)arg;
@@ -1469,7 +1465,6 @@ extern "C" void SuccessShop_BlinkAnswerMark(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *SuccessEndMenu_Get(void);
 extern "C" void SuccessShop_StockGear(void *);
 extern "C" void SuccessShop_StockItems(Obj221F54 *);
 extern "C" void SuccessShop_Reset(Obj221F54 *, s32);

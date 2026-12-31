@@ -7,21 +7,23 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
 extern s32 lbl_1_data_134FD0[6];
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 extern void *LifeChildrenBoxHolder_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void ListCursor_Destroy(void *, s32);
-extern void SeasonScreen_Destroy(void *, s32);
 extern void SeasonScreen_Init(void *);
 extern void *Life_GetFamilyMember(u8);
 extern void LifeFamilyMember_Clear(void *);
 extern void *memset(void *, int, u32);
 extern void LifeChildrenBoxHolder_Init(int *, int);
-extern void SeasonScreen_Create(void *);
-extern void ListCursor_Create(void *);
 extern void LifeChildrenBoxHolder_InitNull(void *);
 extern void Math_ClearVec4(void *);
 extern void __construct_array();
@@ -191,7 +193,6 @@ void LifeFamilyMember_Clear(void *arg0) {
     memset((char *)arg0 + 4, 0, 0x14);
 }
 #pragma cplusplus on
-extern "C" s32 fn_1_E4D1C(...);
 class V42142C { public: virtual ~V42142C(); };
 struct S42142C {
     u8 pad[0x2de4];
@@ -430,7 +431,6 @@ extern "C" void LifeMarriageMenu_BuildFrames(void *arg0) {
 #pragma pool_data reset
 #pragma cplusplus reset
 
-extern s32 ListCursor_GetIndex(void *);
 typedef struct D421E20 { s32 a0; u8 pad4[0x2C]; s32 a30[6]; s32 a48[2]; } D421E20;
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -489,7 +489,6 @@ extern "C" void LifeMarriageMenu_BuildChildrenBoxes(void *arg0) {
     }
 }
 
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 /* Sets a point to zero. */
 extern "C" inline void Math_ClearVec4(void *arg0) {
@@ -592,7 +591,6 @@ extern "C" void LifeMarriageMenu_UpdateMarried(void *arg0) {
 #pragma dont_inline reset
 
 #pragma cplusplus reset
-int ListCursor_SetCount();
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
@@ -620,7 +618,6 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-s32 ListCursor_GetIndex(void *);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
 /* Asks how many children he has; with none it goes on to the family. */
@@ -697,7 +694,6 @@ void LifeMarriageMenu_UpdateChildCount(void * self_) {
 }
 #pragma opt_optimizecontrolflow reset
 #pragma pop
-extern int ListCursor_SetIndex();
 extern int ListCursor_MoveDown();
 extern int Input_IsDownPressed();
 extern int ListCursor_MoveUp();
@@ -942,36 +938,16 @@ extern "C" void LifeChildrenBoxHolder_Set(void *a0, void *a1) {
 }
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -982,14 +958,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_135048[60] = {
     0, 0, (void *)LifeMarriageMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)LifeMarriageMenu_Release, (void *)LifeMarriageMenu_Init,

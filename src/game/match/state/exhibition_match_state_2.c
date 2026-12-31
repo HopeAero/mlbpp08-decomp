@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "engine/gfx/random.h"
 
 #pragma cplusplus on
 struct Base302304 {};
@@ -11,7 +12,6 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 extern s32 FileLoader_AreLoaded(void *, s32);
 extern void FileLoader_RequestList(void *, s32);
-extern s32 Random_GetBelow(s32);
 #pragma cplusplus on
 struct Pm31F530 { };
 typedef int (Pm31F530::*Pmf31F530)();
@@ -878,7 +878,6 @@ static T3109EC s_tbl_3109EC = { 2, 3, 7 };
 /* Makes up a person: skin, hair, voice and face at random, number taken from a player. */
 void *MatchCrew_RollPerson(void *arg0, u8 *dst, u8 *src)
 {
-    s32 Random_GetRange(s32, s32);
     u8 *p = 0;
     u32 v;
 
@@ -1499,7 +1498,6 @@ u8 Lineup_GetFirstSubstitute(s32 i) { return lbl_1_bss_11FD0[i].p[2]; }
 /* Tells how many players are on the active roster. */
 u8 Lineup_GetActiveCount(s32 i) { return lbl_1_bss_11FD0[i].p[0xD] + lbl_1_bss_11FD0[i].p[0xE] + lbl_1_bss_11FD0[i].p[0x10]; }
 
-extern s32 Random_GetRange(s32, s32);
 #pragma use_lmw_stmw on
 
 void *lbl_1_data_125324[3] = { 0, 0, (void *)MatchCrew_Destroy };

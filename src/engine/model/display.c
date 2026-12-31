@@ -1,6 +1,9 @@
 /* Functions from 0x80055620 to 0x8005B210, found by decomp-toolkit. */
 #include "common.h"
 #include "engine/system/engine.h"
+#include "engine/sound/sound_director.h"
+#include "engine/system/frame_heap.h"
+#include "engine/system/tex_set.h"
 
 #pragma push
 #pragma cplusplus on
@@ -167,9 +170,7 @@ struct Sub8005A588 {
 typedef struct VT8005A588 { void *pad[5]; void (*f14)(void *); } VT8005A588;
 typedef struct Sub8005A588b { VT8005A588 *vt; } Sub8005A588;
 
-extern void DrawList_Clear(void);
 extern void RenderState_Use(int);
-extern void DrawList_Draw(void);
 extern void Gfx_GetTextures(void);
 extern int fn_80044A10(void);
 extern void Gfx_CheckFrameLate(void);
@@ -183,8 +184,6 @@ extern void Gfx_UpdateRetraceCount(void);
 extern void Gfx_ResetState(void);
 extern void HomeMenu_Get(void);
 extern void fn_8004D91C(void);
-extern void TexSet_InvalidateAll(void);
-extern void FrameHeap_Swap(void);
 extern int lbl_8031AEF8;
 u8 lbl_8031A218 = 1;
 s32 Display_DrawFrame(char *arg0) {

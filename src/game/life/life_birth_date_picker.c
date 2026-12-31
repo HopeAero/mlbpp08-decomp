@@ -11,12 +11,19 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "pair.h"
+#include "game/life/life_career.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
+#include "game/season/menu/season_team_voice_menu.h"
+#include "game/season/season_setup_and_calendar.h"
+#include "game/season/ui/season_number_spinner.h"
+#include "game/ui/number_text.h"
+#include "game/ui/panel.h"
 #pragma cplusplus on
 struct D6A40_Del {
     virtual ~D6A40_Del();
 };
 #pragma cplusplus reset
-u8 *Life_GetNewPlayer(void);
 void LifeInputPanel_Update(void *);
 void LifeInputPanel_KeepChoice(void *);
 void fn_1_4C05E8(void);
@@ -99,10 +106,8 @@ struct fn_1_4040EC_obj {
 #pragma cplusplus reset
 
 void LifeInputPanel_Release(void *);
-void ListCursor_Destroy(void *, s32);
 void LifeInputPanel_Destroy(void *, s32);
 void *LifeInputPanel_Create(void *);
-void *ListCursor_Create(void *);
 extern void *lbl_1_data_132A28[];
 
 #pragma dont_inline on
@@ -121,7 +126,6 @@ void LifeInputPanel_Open(void *);
 void LifeInputPanel_SetState(void *, s32);
 #pragma cplusplus on
 
-extern "C" int ListCursor_GetIndex(void *);
 extern "C" {
 extern "C" void LifeInputPanel_SetState(void *, s32);
 extern "C" void fn_1_4C05E4(void);
@@ -131,7 +135,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" int ListCursor_GetIndex(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
 }
@@ -139,7 +142,6 @@ extern "C" s32 ListCursor_MoveRight(void *);
 struct ScrollPos4027A0 { f32 v[4]; } __attribute__((aligned(16)));
 struct EmptyPos4027A0 { f32 v[4]; EmptyPos4027A0() {} } __attribute__((aligned(16)));
 #pragma dont_inline off
-extern "C" void ListCursor_SetIndex(void *, u8);
 
 #pragma dont_inline reset
 
@@ -161,25 +163,14 @@ extern "C" void LifeInputPanel_Release(void *);
 
 #pragma cplusplus reset
 
-extern void ListCursor_SetIndex(void *, u8);
-
 #pragma cplusplus on
-class V4031EC_134 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(f32, f32);
-};
 extern "C" {
     void LifeInputPanel_Build(void *);
     void *LifeInputPanel_GetGroup(void *);
-    V4031EC_134 *Screen_CreatePanel(void *, s32);
     void SeasonLayout_GetPicturePosition(f32 *, s32, s32);
 }
 
 #pragma cplusplus reset
-
 
 #pragma opt_common_subs off
 
@@ -210,7 +201,6 @@ Pmf403B2C lbl_1_data_132830 = { 0, 0xFFFFFFFF, (u32)ChangeArrow_Wait };
 Pmf403B2C lbl_1_data_13283C = { 0, 0xFFFFFFFF, (u32)ChangeArrow_FadeOut };
 extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void *Picture_GetData(void *);
-extern "C" s32 SeasonLayout_MeasureFirstPictureHeight(void *);
 class V4039CC {
 public:
     virtual void vf08(int);
@@ -542,7 +532,6 @@ extern "C" void LifeBirthDatePicker_RunStep(void *arg0) {
 
 #pragma cplusplus reset
 #pragma cplusplus on
-class V4031EC_134;
 struct V4045A4 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -550,7 +539,6 @@ struct V4045A4 {
     virtual void vf38(); virtual void vf3C(f32, f32);
 };
 struct B4045A4 { f32 v[4]; } __attribute__((aligned(16)));
-extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void fn_1_404828(void *arg0, s32 arg1);
 extern "C" s32 NumberSpinner_GetNode(void *arg0);
@@ -558,7 +546,6 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void fn_1_A433C(void *, s32);
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void *NumberSpinner_New(void *, void *, s32, s32, s32);
-extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern s32 lbl_1_data_132A18[];
 typedef struct {
     u8 pad0[0x134];
@@ -633,12 +620,10 @@ void fn_1_404830(void) {
 #pragma use_lmw_stmw on
 /* Shows the date of birth of the new player of MLB Life, or the one by default. */
 void LifeBirthDatePicker_Open(u8 *self) {
-    void SeasonNumberSpinner_SetValueRange(void *, s32, s32);
     void PackedPlayer_SetBirthDay(u8 *, u16);
     void PackedPlayer_SetBirthMonth(u8 *, u16);
     void PackedPlayer_SetBirthYear(u8 *, u16);
     s32 NumberSpinner_GetValue(void *arg0);
-    s32 NumberSpinner_SetValue();
     s32 PackedPlayer_GetBirthDay();
     s32 PackedPlayer_GetBirthMonth();
     s32 PackedPlayer_GetBirthYear();
@@ -743,11 +728,8 @@ void fn_1_404B8C(void) {
     fn_1_4C05E8();
 }
 
-void SeasonNumberSpinner_RefreshDigitCursor(void *);
 void SeasonNumberSpinner_ResetDigitCursor(void *, u8);
-void *Season_GetCalendar(void);
 s32 Season_GetDaysInMonth(void *, s32, s32);
-void SeasonNumberSpinner_SetValueRange(void *, s32, s32);
 #pragma dont_inline on
 /* Gives the buttons to the number of the chosen digit and keeps the day within the month. */
 void LifeBirthDatePicker_UpdateDigit(void *arg0) {
@@ -789,7 +771,6 @@ extern void LifeInputPanel_SetLevel(void);
 extern void LifeInputPanel_SetPoint(void);
 extern void LifeInputPanel_SetPos(void);
 extern void LifeInputPanel_SetVisible(void);
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 void *lbl_1_data_132848[16] = {

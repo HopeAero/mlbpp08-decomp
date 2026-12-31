@@ -3,6 +3,12 @@
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
+#include "engine/system/sound.h"
+#include "game/roster/player_code.h"
+#include "game/success/success_item.h"
+#include "game/success/success_match_review.h"
+#include "game/success/success_versus.h"
+#include "game/success/success_window.h"
 
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
@@ -11,7 +17,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern int Input_IsAcceptPressed(int);
-extern void Sound_Post(int);
 
 s32 SuccessVersus_LoadFiles(void *);
 s32 SuccessVersus_WaitFiles(void *);
@@ -26,15 +31,12 @@ public:
 };
 #pragma cplusplus reset
 
-extern void SuccessBlinkWindow_Create(void *);
 
 #include "item_data.h"
 extern u8 lbl_1_bss_BA58[];
-extern int FileList_IsLoaded(void *);
 extern void *gSuccessVersus[];
 extern const s32 lbl_1_rodata_1A448[];
 extern const s32 lbl_1_rodata_1A458[];
-extern void *SuccessVersus_Create(void *, s32, s32, s32, s32, s32, s32, s32);
 extern void *TeamLogo_GetFile(void *);
 extern void *TeamWordmark_GetFile(void *);
 extern void FileLoader_Request(void *, void *);
@@ -118,7 +120,6 @@ extern void Fade_CoverWith(s32, s32, s32, s32);
 
 #pragma dont_inline on
 
-extern void SuccessBlinkWindow_Destroy(void*, int);
 
 extern void fn_800224D4(void*, int);
 
@@ -164,7 +165,6 @@ extern void fn_800224D4(void*, int);
 
 #pragma dont_inline reset
 
-extern void FileList_Release(void *);
 
 #pragma dont_inline on
 
@@ -198,7 +198,6 @@ extern void FileList_Release(void *);
 
 #pragma dont_inline reset
 
-extern void Sound_Post(int);
 
 #pragma opt_loop_invariants off
 
@@ -212,10 +211,8 @@ extern void Sound_Post(int);
 
 #pragma dont_inline reset
 
-extern void FileList_Load(void*);
 
 extern int Input_IsAcceptPressed(int);
-extern s32 Fade_IsRunning(void);
 
 #pragma dont_inline on
 
@@ -240,23 +237,11 @@ extern s32 Fade_IsRunning(void);
 
 #pragma dont_inline on
 
-extern void SuccessBlinkWindow_BlinkCursor(void);
-extern void SuccessBlinkWindow_CreateCursor(void);
-extern void SuccessBlinkWindow_DestroyCursor(void);
 extern void SuccessBlinkWindow_InitBlinks(void);
-extern void SuccessBlinkWindow_IsBlinkOn(void);
-extern void SuccessBlinkWindow_SetBlinkGroup(void);
-extern void SuccessBlinkWindow_SetBlinkOn(void);
-extern void SuccessBlinkWindow_SetState(void);
-extern void SuccessBlinkWindow_StartBlink(void);
-extern void SuccessBlinkWindow_StartSlide(void);
 extern void SuccessBlinkWindow_StopBlink(void);
-extern void SuccessBlinkWindow_UpdateBlinks(void);
-extern void SuccessBlinkWindow_UpdateSlides(void);
 extern void* SuccessVersus_Destroy(void* arg0, int arg1);
 extern void SuccessVersus_Release(void *arg0);
 extern void SuccessVersus_Update(void *arg0);
-extern void fn_1_1EF9B0(void);
 extern void fn_1_21B754(void *arg0, void *arg1);
 void * gSuccessVersus[2];
 
@@ -383,7 +368,6 @@ s32 SuccessVersus_LoadFiles(void *arg0) {
 #pragma cplusplus reset
 
 extern s32 FileLoader_IsLoaded(void *, void *);
-extern void SuccessVersus_Build(void *);
 /* Waits for the files and builds the versus screen. */
 s32 SuccessVersus_WaitFiles(void *arg0) {
     s32 i;

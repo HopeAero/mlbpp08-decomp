@@ -3,6 +3,13 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/system/sound.h"
+#include "game/menu/ability_plate.h"
+#include "game/success/success_auto_boost.h"
+#include "game/success/success_boost_menu.h"
+#include "game/success/success_stage.h"
+#include "game/system/mode_checks_and_memory.h"
+#include "game/ui/label_and_slides.h"
 
 extern void Picture_SetAlpha(void *, s32);
 typedef void (*VF214AF8)(void *, int);
@@ -11,13 +18,10 @@ typedef void (*VF214AF8_0)(void *);
 typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
-extern void *SuccessStage_Get(void);
 extern void Picture_SetPaletteOffset(void *, u8);
 extern int Input_IsAcceptPressed(int);
-extern void *Picture_AddEmpty(void *);
 extern u8 gSuccessBoostTable[];
 extern s16 gSuccessBoostCosts[];
-extern void Sound_Post(int);
 extern void AbilityPlate_Show(s32, s32, s32, s32, s32);
 typedef struct Obj20E510 {
     u8 pad0[0x104];
@@ -49,12 +53,9 @@ extern s32 SurfBuilder_Build(s32, s32);
 
 #include "item_data.h"
 
-extern void SuccessBoostMenu_DrawLetter(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
-extern void *AbilityPlate_New(void *);
 extern void fn_1_1F044C(void *, s32, void *);
 extern s32 SuccessGamble_UpdateWheel(void *);
-extern s32 Rand_Range(s32);
 #pragma cplusplus on
 struct Unk1FEB54 {
     virtual void vf08();
@@ -161,7 +162,6 @@ extern "C" void Picture_SetClipSides(void *, s32, s32, s32, s32);
 
 #pragma use_lmw_stmw on
 
-extern "C" void *AbilityPlate_New(void *);
 extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 
 extern "C" void AbilityPlate_Show(s32, s32, s32, s32, s32);
@@ -186,7 +186,6 @@ extern "C" void AbilityPlate_Show(s32, s32, s32, s32, s32);
 
 #pragma fp_contract reset
 
-void* SuccessBoostMenu_Get(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -213,7 +212,6 @@ extern u8 Player_GetThrowingHand(u8 *);
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void SuccessBoostMenu_DrawValue(int, int, int, int, int, int);
 #pragma opt_propagation on
 #pragma dont_inline on
 
@@ -221,7 +219,6 @@ extern "C" void SuccessBoostMenu_DrawValue(int, int, int, int, int, int);
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-s32 SuccessBoost_IsSecondPitch(void *, s32);
 
 #pragma cplusplus on
 
@@ -277,7 +274,6 @@ u32 SuccessGamble_Slide(void *, int);
 
 extern s32 SuccessGamble_FadeMessage(void *);
 extern void SuccessGamble_DrawAnswers(void *);
-extern void Sound_Post(int);
 
 #pragma cplusplus on
 
@@ -401,7 +397,6 @@ struct Self20D748 {
     void *f200;
 };
 extern "C" {
-void *Picture_AddEmpty(void *);
 int Picture_AddFromImage(int, int, int);
 void fn_1_1F044C(void *, s32, void *);
 void Picture_SetAlpha(void *, s32);
@@ -414,7 +409,6 @@ struct Obj20E510;
 void SuccessGamble_BuildStripes(Obj20E510 *);
 void SuccessGamble_BuildSign(u8 *);
 void SuccessGamble_BuildWheel(void *);
-void *AbilityPlate_New(void *);
 void Screen_AttachNode(void *, s32);
 int SurfBuilder_Create(int);
 s32 SurfBuilder_Build(s32, s32);

@@ -2,16 +2,20 @@
 #include "common.h"
 #include "engine/memory.h"
 #include "pair.h"
+#include "engine/gfx/random.h"
+#include "game/life/life_choice_list.h"
+#include "game/life/life_player.h"
+#include "game/life/life_position_panel.h"
+#include "game/life/life_shop_menu.h"
+#include "game/season/season_setup_and_calendar.h"
 typedef struct { s32 v[5]; } Tbl4CBFDC;
 extern s32 Life_GetSkillLevel(s32);
 typedef struct { s32 v[5]; } Tbl4CBECC;
 typedef struct { s32 v[4]; } Tbl4CBF58;
 extern void LifeShop_SetMedicineStock(s32, s32);
 extern u8 LifeShop_GetMedicineStock(void);
-extern void Random_Next(void);
 extern void LifeSeason_SetShopSeed(void);
 extern u8 lbl_1_data_13860C[];
-s32 Life_IsPitcher(void);
 #pragma cplusplus on
 class Unk4CE03C {
 public:
@@ -41,7 +45,6 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 
 #pragma dont_inline on
 /* split prep (LifeStatsGrid_New): */
-void LifeText_Get(s32 arg0, s32 arg1);
 
 #pragma dont_inline reset
 
@@ -124,7 +127,6 @@ extern u16 Life_GetPlayerId(void);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-extern s32 Life_GetPlayerTeam(void);
 
 #pragma dont_inline reset
 
@@ -154,7 +156,6 @@ extern s32 Life_GetPlayerTeam(void);
 
 #pragma dont_inline reset
 
-extern void *Life_GetPlayerRecord(void);
 
 #pragma cplusplus on
 
@@ -181,10 +182,7 @@ extern "C" void *Season_GetToday(void);
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V4C7F20 { virtual s32 vf08(); virtual s32 vf0C(); virtual s32 vf10(u16 id); };
-extern "C" s32 Life_IsPlayerInMinors(void);
-extern "C" s32 Life_GetPlayerTeam(void);
 extern "C" u16 Life_GetLastPitchDay(void);
-extern "C" void *Season_GetCalendar(void);
 extern "C" s32 Season_IsInPeriod(void *, s32, s32);
 extern "C" s32 Schedule_HasTeamGame(s32, s32);
 extern "C" s32 Season_GetNextDay(void *, s32);
@@ -239,9 +237,7 @@ extern "C" u16 Life_GetPlayerId(void);
 extern "C" u8 lbl_1_data_1385AC[];
 extern "C" u8 lbl_1_data_138600[];
 extern "C" s32 LifeSeason_GetShopSeed(void);
-extern "C" void Random_SetSecondSeed(s32);
 extern "C" s32 Season_GetYearIndex(void);
-extern "C" s8 LifeItem_GetShopRank(s32);
 /* a list of numbers kept in blocks of 64; the first block is inside the list and the others hang from it in a ring */
 struct Deleted_4C9148 { virtual void remove(s32); };
 struct Block_4C9148 {
@@ -431,8 +427,6 @@ extern "C" void LifeShop_AddGear(List_4C9148 *self) {
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *LifeShopItemList_Create(void *list);
-extern "C" void LifeShopItemList_Clear(void *list);
 extern "C" void *LifeShopItemList_Destroy(void *list, s32 mode);
 extern "C" void LifeShopItemList_Add(s32 *list, s32 id);
 extern "C" void LifeShop_AddRange(s32 *list, s32 from, s32 to, s32 limit);
@@ -514,9 +508,7 @@ extern "C" s32 LifeShop_PickDarts(void);
 extern "C" s32 fn_1_4A3E2C(void);
 extern "C" s32 Life_GetSpouse(void);
 extern "C" s32 Life_GetFiancee(void);
-extern "C" s32 Life_HasItem(s32, s32, s32);
 extern "C" s32 Season_CalcDayOfYear(void *, s32, s32);
-extern "C" s32 Random_GetSecondBelow(s32);
 /* the groups that depend on what was reached before, and the last days of the year */
 extern "C" void LifeShop_AddLuxury(List_4C9148 *self) {
     s32 limit = Season_GetYearIndex();
@@ -577,7 +569,6 @@ extern "C" void LifeShop_AddLuxury(List_4C9148 *self) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 PackedPlayer_HasPitch(void *, u8);
 struct Offer_4CA740 { s32 id; u8 place; };
 #pragma push
 #pragma dont_inline off
@@ -634,7 +625,6 @@ extern "C" void LifeShop_AddManuals(List_4C9148 *self) {
 #pragma cplusplus reset
 
 extern u32 Life_IsPasswordItemUsed(void);
-extern s32 Life_HasItem(s32 arg0, s32 arg1, s32 arg2);
 /* Tells if an article can still be bought: medicines have a monthly stock and the rest is sold once. */
 s32 LifeShop_CanBuyItem(s32 arg0) {
     s32 r = 1;

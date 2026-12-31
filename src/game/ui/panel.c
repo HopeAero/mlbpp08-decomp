@@ -4,9 +4,14 @@
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/math/vec.h"
+#include "game/edit/looks_editor.h"
+#include "game/roster/pitch_chart.h"
+#include "game/sound/commentary.h"
+#include "game/sound/commentary_queue.h"
+#include "game/ui/panel.h"
 
 extern void *lbl_1_data_3F140[];
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 void Panel_PlacePiecesFromCorner(void *);
 void Panel_PlacePiecesFromCenter(void *);
 
@@ -62,7 +67,6 @@ public:
 #pragma cplusplus reset
 
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
-f32 Commentary_GetBallHeight(void);
 
 #pragma dont_inline on
 
@@ -211,9 +215,7 @@ const f32 lbl_1_rodata_13E4C[1];
 
 #pragma optimize_for_size reset
 
-extern u32 fn_1_19263C(u32 arg0);
 
-u8 fn_1_1947C4(s32);
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -457,7 +459,6 @@ public:
 extern "C" {
 void *memset(void *, int, unsigned long);
 u8 *Picture_ResolveData(s32, s32);
-u8 *Panel_GetKindInfo(u32);
 void Picture_SetData(void *, void *);
 void Panel_SetPalette(u8 *, s32);
 }
@@ -636,7 +637,6 @@ extern "C" void Panel_SetOpacity(Frame_19D0B4 *self, f32 solid) {
 }
 #pragma cplusplus reset
 
-u8 *Panel_GetKindInfo(u32 arg0);
 extern u8 *Picture_ResolveData(s32, s32);
 extern s32 FileData_LoadPalette(s32, s32);
 void Panel_SetPalette(u8 *arg0, s32 arg1) {
@@ -674,7 +674,6 @@ void Panel_SetPalette(u8 *arg0, s32 arg1) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 extern "C" {
-void Vec4_Set(void *, f32, f32, f32, f32);
 void Panel_CalcInnerPos(void *, s32, s32, f32 *, f32 *);
 }
 /* the size and place of a frame around a table of rows and columns */
@@ -708,7 +707,6 @@ extern "C" void Panel_CalcTextBounds(void *frame, Place_19D0B4 *size, Place_19D0
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void Vec4_Set(void *, f32, f32, f32, f32);
 extern void Panel_CalcInnerPos(void *, s32, s32, f32 *, f32 *);
 void Panel_GetInnerPos(u8 *arg0, void *arg1) {
     f32 b[4] __attribute__((aligned(16)));
@@ -988,8 +986,6 @@ inline void *operator new(unsigned long, void *p) { return p; }
 extern "C" {
 }
 
-extern "C" void Panel_SetSize(void);
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_UpdateMatrix(void);
 extern "C" void Picture_TryCast(void);

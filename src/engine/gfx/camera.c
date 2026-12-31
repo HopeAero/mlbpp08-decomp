@@ -3,6 +3,10 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/home_menu_files.h"
+#include "engine/math/math.h"
+#include "engine/math/mtx.h"
+#include "engine/system/module.h"
 void Gfx_SetTextured(void *, s32);
 void Gfx_SetVertexFormat(void *, s32);
 void fn_80053C98(void *);
@@ -43,7 +47,6 @@ typedef struct Unk80054350 {
 } Unk80054350;
 
 extern u8 lbl_801567A8[64];
-void *fn_80053ADC(void *arg0);
 void *PolygonList_Create(Unk80054350 *arg0) {
     fn_80053ADC(arg0);
     arg0->vtbl = lbl_801567A8;
@@ -257,7 +260,6 @@ extern Vec4_80054810 lbl_802B59B0; /* 0, 1, 0, 0 */
 extern signed long gGraphics;
 void fn_80054B1C(void);
 void Node_SetDrawPass(void *, s32);
-void *Mtx_SetIdentity(void *);
 void Mtx44_SetIdentity(f32 (*)[4]);
 f64 tan(f64);
 
@@ -359,7 +361,6 @@ extern void DrawList_AddByDepth(void);
 extern void DrawList_AddByDistance(void);
 extern void *Gfx_GetMtxStack(s32);
 extern void MtxStack_Push(void *, void *);
-extern void MtxStack_Pop(void *);
 extern signed long gGraphics;
 #pragma cplusplus on
 #pragma cplusplus on
@@ -478,9 +479,6 @@ static inline void UnkVec4f_Set(UnkVec4f *v, f32 x, f32 y, f32 z, f32 w) {
     v->z = z;
     v->w = w;
 }
-void Camera_UpdateByRotation();
-void Camera_UpdateByTarget();
-void Camera_UpdateFlat();
 /* the update methods in the order the original file uses them (0x801567F8) */
 static Method_80054810 updateMethod0 = {0, -1, Camera_UpdateFlat};
 static Method_80054810 updateMethod1 = {0, -1, Camera_UpdateByRotation};
@@ -801,7 +799,6 @@ void fn_80055610(void) {
 
 }
 
-void fn_80055DEC();
 Method_80054810 lbl_8015687C = { 0, -1, Camera_UpdateByTarget };
 /* three more that no function of the game uses */
 Method_80054810 lbl_80156888 = { 0, -1, Camera_UpdateByRotation };

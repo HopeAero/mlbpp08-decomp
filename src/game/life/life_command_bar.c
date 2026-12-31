@@ -8,6 +8,13 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "game/life/life_birth_date_picker.h"
+#include "game/life/life_command_bar.h"
+#include "game/life/life_player_box.h"
+#include "game/life/life_position_panel.h"
+#include "game/roster/pitch_chart.h"
+#include "game/roster/player_code.h"
 #pragma cplusplus on
 struct Pair497930 {
     u16 x, y;
@@ -48,7 +55,6 @@ typedef struct Unk4A2CB4 {
 } Unk4A2CB4;
 int ListCursor_DidMove(void *);
 int ListCursor_DidWrap(void *);
-int ListCursor_GetIndex(void *);
 
 #pragma cplusplus on
 struct Obj48AEAC {
@@ -60,13 +66,10 @@ struct Obj48AEAC {
 extern s32 Life_GetHistoryCount(void);
 extern u32 *Life_GetHistoryEntry(s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void ListCursor_Create(void *);
-extern void ListCursor_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 #include "unk8003E330.h"
 #include "pair.h"
 
-extern void ListCursor_SetIndex(void *, s32);
 static inline s32 Unk4A2C14_has(s32 arg0, u32 arg1)
 {
     u16 n = Life_GetHistoryCount();
@@ -623,7 +626,6 @@ static inline void B(L490DA4 *list) {
 #pragma pop
 
 extern void ComposedPictureHolder_Init(void *, s32);
-extern void ComposedPictureHolder_Destroy(void *, s32);
 extern void *lbl_1_data_13C578[];
 
 #pragma cplusplus on
@@ -645,7 +647,6 @@ extern void *lbl_1_data_13C578[];
 
 #pragma optimize_for_size reset
 
-extern s32 LifeItem_GetPicture(s32);
 typedef struct { u8 d[0x120]; } Vec491E1C;
 
 #define LIST491E1C(FILL) \
@@ -694,9 +695,7 @@ typedef struct { u8 d[0x120]; } Vec491E1C;
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 FileData_LoadPalette();
 extern "C" {
-extern s32 LifeItem_GetPicture(s32);
 
 }
 #pragma cplusplus reset
@@ -714,7 +713,6 @@ extern void *Life_GetHomeItem(s32);
 #pragma optimize_for_size reset
 
 #pragma cplusplus on
-extern "C" void *LifeCommandBar_Create(void *);
 
 /* Gives the row of options of the home screen of MLB Life its starting values. */
 extern "C" void *LifeCommandBar_Create(void *arg0) {
@@ -752,7 +750,6 @@ void LifeCommandBar_Build(u8 *self, void *arg) {
     void PaletteCycler_SetActive(u8 *arg0, u8 arg1);
     s32 fn_1_71920();
     s32 PaletteCycler_BindPicture();
-    s32 FileData_LoadPalette();
     s32 PaletteCycler_SetPalette();
     s32 PaletteCycler_New();
     s32 ComposedPictureHolder_Set();
@@ -791,7 +788,6 @@ void LifeCommandBar_ClearRow(u8 *arg0, int arg1);
 int LifeCommandBar_CountOptions(u8 *arg0, int arg1);
 void LifeCommandBar_AddMain(void* arg0, s32 arg1, s32 arg2);
 void LifeCommandBar_AddSub(void *arg0, s32 arg1, s32 arg2);
-void ListCursor_InitLine(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 /* Makes a picture blink between its colours, or stops it. */
 void PaletteCycler_SetActive(u8 *arg0, u8 arg1) {
     arg0[0x3C] = arg1;
@@ -1032,7 +1028,6 @@ int LifeCommandBar_CountOptions(u8 *arg0, int arg1) {
     return n;
 }
 
-void *LifePlayerBox_Create(void *);
 #pragma cplusplus on
 /* Creates the box with the numbers of the player at the top of the home screen. */
 extern "C" void *LifePlayerBox_New(void *arg0, void *arg1) {
@@ -1048,7 +1043,6 @@ extern "C" void *LifePlayerBox_New(void *arg0, void *arg1) {
     return obj;
 }
 
-extern "C" void Screen_AttachNodeAt(void);
 extern "C" void Pane_Update(void);
 extern "C" void Pane_Draw(void);
 extern "C" void Pane_UpdateMatrix(void);

@@ -3,6 +3,7 @@
 #include "engine/sound/sound.h"
 #include "engine/system/engine.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/render_state.h"
 #define L57B958_DEFINED
 
 
@@ -105,16 +106,6 @@ static inline BOOL List576CD8_IsEnd(List576CD8 *list, u32 i) {
     return end;
 }
 
-extern void *RenderState_Create(void);
-extern void RenderState_SetColorWrite(void *, s32);
-extern void RenderState_SetDepthTest(void *, s32);
-extern void RenderState_SetDepthCompare(void *, s32);
-extern void RenderState_SetDepthWrite(void *, s32);
-extern void RenderState_SetBlend(void *, s32);
-extern void RenderState_SetBlendMode(void *, s32);
-extern void RenderState_SetAlphaTest(void *, s32);
-extern void RenderState_SetAlphaCompare(void *, s32);
-extern void RenderState_SetAlphaReference(void *, f32);
 extern void Picture_SetRenderState(void *, void *);
 
 

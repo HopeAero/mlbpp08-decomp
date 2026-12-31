@@ -1,6 +1,13 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "pair.h"
+#include "game/life/life_career.h"
+#include "game/life/life_club_offers_panel.h"
+#include "game/life/life_contact_panel.h"
+#include "game/life/life_day_plan.h"
+#include "game/life/life_player.h"
+#include "game/life/life_portrait.h"
+#include "game/season/season_setup_and_calendar.h"
 typedef struct Fn4A2A60Obj {
     u8 pad0[0x4C];
     u32 a4C_0 : 16; u32 a4C_16 : 3; u32 a4C_19 : 6; u32 a4C_25 : 7;
@@ -26,7 +33,6 @@ typedef struct {
     u32 a74_0 : 1, a74_1 : 2, : 4, a74_7 : 3, a74_10 : 1, : 1, a74_12 : 2, : 18;
     u32 : 6, a78_6 : 8, a78_14 : 8, a78_22 : 8, : 2;
 } Flags4ADD94;
-extern s32 LifeSeason_GetStartKind(void);
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
 static inline u32 GetFlag70_19(Fn4A2A60Obj *p) { return PlayerFlags(p)->a70_19; }
@@ -58,11 +64,6 @@ static s32 sIds13CE98[4] = {0x40000548, 0x40000500, 0x40000590, 0x400004B8};
 static s32 sIds13CEA8[4] = {0x400007D4, 0x400006D0, 0x400006D0, 0x400008D8};
 static Pair13CE90 sOriginPair13CE90 = {0x40000070, 0};
 static Pair13CE90 sPositionPair13CE90 = {0x40000074, 0x40000078};
-void LifePortrait_StepCreateFace(void *);
-void LifePortrait_StepLoadFace(void *);
-void LifePortrait_StepPlaceFace(void *);
-void fn_1_49B840(void);
-void fn_1_49B844(void);
 
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
@@ -83,14 +84,8 @@ struct fn_1_49E8A0_child {
     virtual void vf08(s32 arg);
 };
 #pragma cplusplus reset
-extern u32 *Life_GetFeatFlags(void);
-extern s32 Life_GetCareerDonations(void);
-extern s32 Life_GetPlayerTeam(void);
-extern void *LifeContactBook_Get(void);
 extern s32 LifeStats_GetTotalUpTo(s32, s32);
-extern s32 LifeSeason_GetStartKind(void);
 s32 Season_GetYearIndex(void);
-extern void *Season_GetCalendar(void);
 
 extern s32 Season_GetToday(void);
 
@@ -257,7 +252,6 @@ static inline void Del49D4FC(fn_1_49E8A0_child **p) {
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-extern s32 Life_IsPitcher(void);
 
 #pragma dont_inline on
 
@@ -284,7 +278,6 @@ extern s32 Life_IsPitcher(void);
 
 #pragma function_align reset
 
-extern s32 LifeDay_GetFlags();
 
 #pragma dont_inline on
 
@@ -309,7 +302,6 @@ extern s32 LifeStats_GetTotalUpTo(s32, s32);
 #pragma function_align reset
 #pragma use_lmw_stmw reset
 
-void Life_AddDayRankPoints(s8 arg0);
 
 void LifeRank_AddDayPoints(s8 arg0) {
     Life_AddDayRankPoints(arg0);
@@ -386,7 +378,6 @@ static inline void Set4AAE80(s32 bit) {
     else f[1] |= 1 << (bit - 31);
 }
 #pragma dont_inline off
-extern u32 *Life_GetFeatFlags(void);
 static inline s32 Test4AAD5C(u32 *p, s32 n) {
     if (n <= 0x1F) return (p[0] & (1 << n)) != 0;
     return (p[1] & (1 << (n - 0x1F))) != 0;
@@ -589,7 +580,6 @@ void LifeRank_CheckSalary(s32 v) {
     }
 }
 
-extern s32 LifeContactBook_GetCount(void *);
 /* Gives rank points for the number of friends: 10, 20, 30, 50 and 100. */
 void LifeRank_CheckFriends(void) {
     s32 v = LifeContactBook_GetCount(LifeContactBook_Get());
@@ -623,7 +613,6 @@ void LifeRank_CheckFriends(void) {
     }
 }
 
-u32 Life_GetFanCount(void);
 /* Gives 5 rank points at 200,000, 500,000 and a million fans. */
 void LifeRank_CheckFans(void) {
     s32 v = Life_GetFanCount();
@@ -660,10 +649,6 @@ void LifeRank_CheckDonations(void) {
         }
     }
 }
-u8 Life_GetRoutineDays1(void);
-u8 Life_GetRoutineDays2(void);
-u8 Life_GetRoutineDays3(void);
-u8 Life_GetRoutineDays4(void);
 /* Gives rank points for keeping something going for months and takes them when it stops. */
 void LifeRank_CheckRoutine(void) {
     Life_GetRank();

@@ -1,5 +1,6 @@
 /* Functions from 0x80018C28 to 0x8001926C. */
 #include "common.h"
+#include "engine/gfx/gfx.h"
 
 typedef struct { s32 unk0; s32 kind; s32 unk8[3]; s32 texture; } Piece_80019214; s32 MeshPiece_CalcListSize(const Piece_80019214 *arg0, s32 arg1);
 
@@ -141,7 +142,6 @@ union Fifo_80018E58 {
 };
 extern "C" {
 void *DisplayListBuffer_GetWriteCursor(void *);
-u32 DisplayListBuffer_GetSize(void *);
 void DisplayListBuffer_EndWrite(void *, void *);
 void DisplayListBuffer_Flush(void *);
 u32 Color_GetBytes(Vec4_80018E58 *);

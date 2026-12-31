@@ -1,6 +1,10 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "unk8003E330.h"
+#include "engine/gfx/random.h"
+#include "game/roster/player_sheet.h"
+#include "game/season/ui/passing_picture.h"
+#include "game/success/success_ability_learn.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
 typedef struct Unk5C2F8C_Hdr { s32 *list; s32 count; } Unk5C2F8C_Hdr;
@@ -219,9 +223,6 @@ extern "C" s32 SeasonTuning_GetValue(s32, s32);
 #pragma cplusplus on
 extern "C" s32 SeasonTuning_GetValue(s32, s32);
 extern "C" int Math_ClampIntInRange_5BF74C(int lo, int hi, int v);
-extern "C" u8 Player_GetStamina(void *);
-extern "C" s8 Player_GetRecoveryTrait(void *);
-extern "C" s32 Random_GetBelow(s32);
 class C5BF4F0 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual s32 v1C(); virtual s32 v20(u16); };
 const s32 lbl_1_rodata_3CA50[2][6] = { { 3, 6, 11, 17, 24, 29 }, { 4, 8, 12, 15, 18, 21 } };
 #pragma dont_inline on
@@ -295,7 +296,6 @@ extern "C" s32 TirednessRules_CalcMatchFatigue(void *self_, void *info_, s32 fla
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern s32 TirednessRules_CalcMatchFatigue(void *, void *, s32);
 
 int Math_LimitBottom_5BF798(int a, int b);
 

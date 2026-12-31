@@ -8,6 +8,24 @@
 #include "engine/system/task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/arrange/player_pick_menu.h"
+#include "game/league/league_options_menu.h"
+#include "game/league/league_team_entry_menu.h"
+#include "game/life/life_player.h"
+#include "game/life/life_store_panel.h"
+#include "game/life/life_talk_day.h"
+#include "game/life/life_talk_match.h"
+#include "game/life/life_talk_stage.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/season/message_queue.h"
+#include "game/season/player_generator.h"
+#include "game/season/team_news.h"
+#include "game/season/ui/talk_panel.h"
+#include "game/ui/panel.h"
+#include "game/ui/stretch_frame.h"
+#include "game/ui/talk_log.h"
 #pragma cplusplus on
 class Obj464214 {
 public:
@@ -26,14 +44,11 @@ public:
 #pragma cplusplus reset
 #pragma pack(push, 1)
 #pragma pack(pop)
-extern void TalkPanel_UpdateOpen(void *);
 extern void InsertPanel_SetStepDone(void *, s32);
 extern void InsertPanel_SetNeedsAccept(void *, int);
 extern void InsertPanel_Update(void);
-extern void LifeTalk_QueueLine(s32, s32);
 extern u8 lbl_1_bss_1D774[4];
 void *LifeTeammateListNode_Create(void *, void *);
-void Player_CreateCopy(void *, void *);
 extern void ScrollBar_SetPosition(void *, void *, s32);
 extern s32 ListCursor_GetFirstRow(void *);
 extern unsigned int lbl_1_data_13AC88[6];
@@ -42,20 +57,13 @@ int LifeTeammateListNode_DestroyBase(int, int);
 void LifeTeammateListNode_InitBase(void *);
 int LifeTeammateListNode_Destroy(int, int);
 void LifeTeammateListNode_Free(void *);
-void *Player_Create(void *);
-void *Player_Destroy(void *, int);
 
 extern void TalkPanel_Create(void*);
-extern void TalkPanel_Build(void*);
-extern void TalkPanel_Destroy(void *, int);
 extern void *TalkPanel_GetKind(void *);
-extern void *TalkPanel_GetContent(void *);
-extern void *Screen_CreatePanel(void *);
 extern void InsertPanel_LoadFiles(void*, void*);
 extern void PanelHolder_Init(void *, int);
 extern void CursorFrameHolder_Init(void *, int);
 extern void NodeGroup_Create(void *);
-extern void ListCursor_Create(void *);
 extern void *LifeTeammateList_Create(void *);
 extern void *lbl_1_data_13AC60[];
 void *LifeTeammateListNode_InitSentinel(void *arg0);
@@ -93,8 +101,6 @@ struct Unk463678V {
 
 #pragma dont_inline reset
 
-extern void *TalkLog_Get(void);
-extern s32 TalkLog_IsVisible(void *);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
@@ -118,7 +124,6 @@ extern void PanelHolder_Destroy(void *, int);
 #pragma opt_common_subs off
 extern "C" {
 void CursorFrameHolder_Destroy(void *, int);
-void ListCursor_Destroy(void *, s32);
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -127,8 +132,6 @@ void ListCursor_Destroy(void *, s32);
 
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
-
-extern s32 ListCursor_GetIndex(void *);
 
 #pragma cplusplus on
 extern "C" void *CursorFrameHolder_Access(void *);
@@ -144,8 +147,8 @@ struct O461614 {
 extern "C" {
 void PanelHolder_Set(void *, void *); void *PanelHolder_Access(void *); void fn_1_71920(void *, void *); void Math_ClearRect(void *);
  void Pane_SetRect(void *, void *); 
-void ListCursor_SetOrientation(void *, s32); void ListCursor_SetCount(void *, s32); void ListCursor_SetColumns(void *, s32); void ListCursor_SetVisibleRows(void *, s32); void ListCursor_SetScrollByLine(void *, s32); s32 ListCursor_GetVisibleRows(void *); void *ScrollBar_Add(void *, void *, void *, f32, s32, s32, s32, s32, s32); void *fn_1_10D1C(void); void ScrollBar_SetPos(void *, f32, f32);
-void *CursorFrame_New(void *, s32); void CursorFrameHolder_Set(void *, void *); }
+    void ListCursor_SetScrollByLine(void *, s32); s32 ListCursor_GetVisibleRows(void *); void *ScrollBar_Add(void *, void *, void *, f32, s32, s32, s32, s32, s32); void *fn_1_10D1C(void); void ScrollBar_SetPos(void *, f32, f32);
+ void CursorFrameHolder_Set(void *, void *); }
 #define V(o) ((O461614 *)(o))
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -178,7 +181,6 @@ extern void *CursorFrameHolder_Access(void *);
 #pragma cplusplus on
 extern "C" {
 u8 (LifeSeason_GetTeamMood)(void *arg0);
-void TalkPanel_Build(void *);  void *TalkPanel_GetContent(void *);
 #pragma fp_contract off
 extern void LifeNewTeammatesPanel_Build(u8 *self);
 extern void *LifeNewTeammatesPanel_Destroy(void *arg0, s32 arg1);
@@ -189,27 +191,19 @@ extern s32 LifeTeammateListNode_GetNext(void *arg0);
 extern int LifeTeammateListNode_GetPrevious(int* arg0);
 extern void *LifeTeammateListNode_GetValue(void *arg0);
 extern void *LifeTeammateList_Destroy(void *, int);
-extern void fn_1_457928(void);
-extern void UpdateTask_End_4B1C(void);
 extern void InsertPanel_StepNone(void);
 extern void InsertPanel_StepDone(void);
 extern void InsertPanel_FreeFiles(void);
 extern void InsertPanel_IsStepDone(void);
 extern void fn_1_5E2AC4(void);
 extern void TalkPanel_StepEnter(void);
-extern void TalkPanel_StepLeave(void);
-extern void TalkPanel_StartEnter(void);
-extern void TalkPanel_StartLeave(void);
 extern void TalkPanel_TurnPage(void);
-extern void TalkPanel_HasMorePages(void);
-extern void TalkPanel_NeedsAccept(void);
 
 }
 #pragma cplusplus reset
 #pragma fp_contract reset
 
 /* Tells the mood of the MLB Life player's team, 0 to 100. */
-u8 LifeSeason_GetTeamMood(void *arg0);
 
 #pragma opt_optimizecontrolflow off
 #pragma dont_inline on
@@ -336,7 +330,6 @@ int LifeTeammateListIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 
 extern void NodeGroup_Destroy(void *, s32);
 extern void CursorFrameHolder_Destroy(void *, int);
 extern void PanelHolder_Destroy(void *, int);
-extern void ListCursor_Destroy(void *, s32);
 #pragma dont_inline on
 /* Deletes the panel with the players who came to the team this year and what it holds. */
 void *LifeNewTeammatesPanel_Destroy(void *arg0, s32 arg1) {
@@ -371,9 +364,6 @@ void *LifeNewTeammatesPanel_New(void *arg0, void *arg1, void *arg2) {
     return p;
 }
 #pragma cplusplus on
-extern "C" void *TradeMove_Copy(u8 *dst, u8 *src);
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" void LifeTeammateList_PushBack(void *list, void *arg);
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -403,8 +393,7 @@ struct R463880 { u8 pad0[0x1E]; u16 x1E; u8 x20; u8 pad21[3]; s32 x24; };
 struct B463880 { f32 a, b, c, d; };
 struct Str463880 { u8 pad[0xE8]; };
 extern "C" {
-void TradeRecord_Init(void *); s32 Life_GetPlayerTeam(void); s32 TeamNews_GetTradeCount(s32); void *TeamNews_GetTrade(s32, s32);
-s32 Season_GetShortYear(void); s32 Player_GetTeam(u16); void *PlayerTable_GetById(u16); void Player_Unpack(void *, void *); s32 Roster_GetPlayerSlot(u16);
+ s32 Player_GetTeam(u16); void *PlayerTable_GetById(u16); void Player_Unpack(void *, void *); s32 Roster_GetPlayerSlot(u16);
 void Player_ReadRosterEntry(void *, s32); 
 void *PanelHolder_Get(void *);  
 s16 PlayerPlate_GetWidth(void); 
@@ -533,7 +522,6 @@ extern "C" void LifeNewTeammatesPanel_Build(u8 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void *AwardEntry_CopyExtendedEntry(u8 *dst, u8 *src);
 /* Copies the note of one trade. */
 void *TradeMove_Copy(u8 *dst, u8 *src) {
     AwardEntry_CopyExtendedEntry(dst, src);
@@ -645,8 +633,6 @@ extern void ListCursor_MoveUp(void *);
 extern s32 ListCursor_DidMove(void *);
 extern s32 ListCursor_DidWrap(void *);
 extern void ListCursor_MoveDown(void *);
-extern u16 Player_GetId(void *);
-extern void LifeTalk_GreetTeammate(u16);
 void LifeNewTeammatesPanel_UpdateScroll(u8 *arg0);
 void LifeNewTeammatesPanel_ShowChosen(char *arg0);
 void LifeNewTeammatesPanel_StartScroll(char *arg0);
@@ -715,7 +701,6 @@ void LifeNewTeammatesPanel_UpdateScroll(u8 *arg0) {
     }
 }
 
-extern s32 fn_1_83590(void *);
 extern void *CursorFrameHolder_Access(void *);
 extern void PlayerCard_SetPlayer(void *, void *);
 extern void PlayerCard_SetSideByPosition(void *);
@@ -768,8 +753,6 @@ void LifeTalk_CloseAfterMatch(s32 idx) {
         lbl_1_bss_1D774[idx] = 0;
     }
 }
-
-extern void LifeTalk_CloseAfterMatch(s32 idx);
 
 void *lbl_1_data_13AC00[24] = {
     0, 0, (void *)LifeNewTeammatesPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage,

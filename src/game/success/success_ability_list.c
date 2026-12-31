@@ -1,6 +1,19 @@
 /* Functions from 0x001FCD38 to 0x001FFB94 of ovl_main. */
 #include "common.h"
 #include "engine/2d/pane.h"
+#include "game/menu/ability_plate.h"
+#include "game/model/plate_group.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_code.h"
+#include "game/roster/player_sheet.h"
+#include "game/sound/commentary.h"
+#include "game/success/success_ability_learn.h"
+#include "game/success/success_auto_boost.h"
+#include "game/success/success_match.h"
+#include "game/success/success_stage.h"
+#include "game/success/success_status_panel.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/stretch_frame.h"
 
 /* a picture and the place where it is drawn */
 typedef struct PictureAt { u32 picture; f32 x; f32 y; } PictureAt;
@@ -17,18 +30,10 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern s32 *lbl_1_data_53D38[];
-extern void *SuccessStage_Get(void);
-extern void *Picture_AddEmpty(void *);
-extern u8 Player_GetTrajectory(u8 *);
-extern u8 Player_GetContact(u8 *);
 extern u8 Player_GetPower(u8 *);
 extern u8 Player_GetRunSpeed(u8 *);
-extern u8 Player_GetArmStrength(u8 *);
 extern u8 Player_GetFielding(u8 *);
-extern u8 Player_GetErrorResistance(u8 *);
 extern u8 Player_GetPitchSpeed(void *);
-extern u8 Player_GetControl(void *);
-extern u8 Player_GetStamina(void *);
 extern u8 Player_GetPitchLevel(void *, int);
 extern u8 Player_GetPitchType(void *, int);
 extern void CursorFrame_SetSize(void *, f32, f32);
@@ -50,7 +55,6 @@ struct VObj_1FE2B0 {
 
 extern int SurfBuilder_Create(int);
 
-extern void SuccessAbilityList_MoveCursor(void *, s32);
 extern void SuccessAbilityList_Init(void *);
 extern u32 lbl_1_data_543A0[6];
 extern u32 lbl_1_data_543B8[42];
@@ -73,34 +77,15 @@ extern u8 Player_GetThrowingHand(u8 *);
 extern u8 lbl_1_bss_E854[];
 extern s8 Player_GetVersusLeftyTrait(void *);
 extern s8 Player_GetClutchTrait(void *);
-extern s8 Player_HasIntimidatingHitterTrait(void *);
-extern s8 Player_HasPinchHitterTrait(void *);
-extern s8 Player_HasSprayHitterTrait(void *);
-extern s8 Player_HasPowerHitterTrait(void *);
-extern s8 Player_HasHitForAvgTrait(void *);
-extern s8 Player_HasTwoStrikeWeaknessTrait(void *);
-extern s8 Player_GetBuntTrait(void *);
-extern void SuccessAbilityList_PlaceOtherCursor(u8 *);
-extern void SuccessAbilityList_PlaceFieldingCursor(u8 *);
 extern void SuccessAbilityList_PlaceBattingCursor(u8 *);
-extern void SuccessAbilityList_PlacePitchingCursor(u8 *);
 extern void Player_HasPullHitterTrait(void *arg0, void *arg1);
-extern u8 SuccessParam_GetTopSpeedMph(void *arg0, u8 *arg1);
 extern u8 Ability_GetLetter(s32, u16);
 extern s32 lbl_1_data_53C2C;
 extern void SuccessStatusPanel_DrawNumber(void *arg0, s32 a, s32 v, s32 w, s32 x, s32 y, s32 d);
 extern void SuccessWindow_DrawPictureList(void *, s32, s32, void *);
-extern u32 SuccessParam_GetBattingForm(void);
-extern u32 SuccessParam_GetPitchingForm(void *);
-extern void SuccessAbilityList_DrawOtherPage(void *);
-extern void SuccessAbilityList_DrawFieldingPage(void *);
-extern void SuccessAbilityList_DrawPitchingPage(void *);
 extern void SuccessAbilityList_DrawBattingPage(u8 *arg0);
-extern void SuccessStatusPanel_SetView(void *, s32);
-extern void *SuccessStatusPanel_Get(void);
 extern void Picture_SetPalettes(void *, void *);
 extern u8 *Picture_GetData(void *);
-extern f32 Math_SinFloat(f32);
 extern f32 lbl_1_data_54070[];
 extern f32 lbl_1_data_54088[];
 extern PictureAt lbl_1_data_540A0[64];
@@ -201,11 +186,6 @@ extern void SuccessAbilityList_DestroyParts(void *);
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-extern "C" void SuccessStatusPanel_Refresh(void *);
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -292,7 +272,6 @@ s32 lbl_1_data_53FE8[29] = {
 };
 s32 lbl_1_data_5405C[5] = { 0x40013080, 0x40031E80, 0x40031EC0, 0x40031F00, 0x40031F40 };
 }
-extern "C" void SuccessStatusPanel_DrawPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 extern "C" s32 FileData_LoadPalette(s32, s32);
 extern "C" u8 Player_GetAptitude(u8 *, s32);
@@ -303,7 +282,6 @@ extern "C" u8 Player_GetAptitude(u8 *, s32);
 extern "C" s32 SuccessStatusPanel_FindOtherPosition(void *arg0, s32 arg1, s32 arg2);
 static const s16 lbl_1_rodata_185C0[4] = { 0x178, 0x1A7, 0x1D3, 0 };
 static const f32 pi185C0[1] = { 3.1415927f };
-extern "C" void SuccessStatusPanel_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, s32 arg5);
 
 /* Draws the main position of the player and up to two more. */
 extern "C" void SuccessStatusPanel_DrawPositions(u8 *arg0) {
@@ -950,9 +928,7 @@ extern "C" u32 SuccessAbilityList_Slide(void *arg0, int arg1) {
     return r != 0;
 }
 
-extern "C" void *AbilityPlate_New(void *);
 extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
-extern "C" void *CursorFrame_New(void *, s32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void SuccessTabButtons_Place(void *, s32, void *, s32, s32, s32, s32);
 extern "C" void SuccessAbilityList_ShowPage(u8 *);
@@ -1172,10 +1148,7 @@ extern "C" void SuccessAbilityList_ShowLayer(u8 *arg0, s32 arg1) {
     ((Unk1FEB54 *)*(void **)(p + 0x118))->vf10(1);
 }
 
-extern "C" void SuccessAbilityList_PlacePitchingCursor(u8 *);
 extern "C" void SuccessAbilityList_PlaceBattingCursor(u8 *);
-extern "C" void SuccessAbilityList_PlaceFieldingCursor(u8 *);
-extern "C" void SuccessAbilityList_PlaceOtherCursor(u8 *);
 #pragma cplusplus on
 /* Draws the cursor over the ability being pointed at. */
 extern "C" void SuccessAbilityList_DrawCursor(u8 *arg0) {
@@ -1303,15 +1276,6 @@ extern "C" void SuccessAbilityList_UpdateSwitchHitter(void *arg)
 
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" s32 Player_GetZoneDownAway(...);
-extern "C" s32 Player_GetZoneDown(...);
-extern "C" s32 Player_GetZoneDownIn(...);
-extern "C" s32 Player_GetZoneAway(...);
-extern "C" s32 Player_GetZoneMiddle(...);
-extern "C" s32 Player_GetZoneIn(...);
-extern "C" s32 Player_GetZoneUpAway(...);
-extern "C" s32 Player_GetZoneUp(...);
-extern "C" s32 Player_GetZoneUpIn(...);
 f32 lbl_1_data_54070[6] = { 50.0f, 249.0f, 250.0f, 68.0f, 104.0f, 255.0f };
 f32 lbl_1_data_54088[6] = { 248.0f, 248.0f, 0.0f, 255.0f, 60.0f, 60.0f };
 PictureAt lbl_1_data_540A0[64] = {

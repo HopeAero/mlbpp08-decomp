@@ -7,6 +7,11 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
+#include "game/arrange/home_stadium_menu.h"
+#include "game/arrange/team_mark.h"
+#include "game/menu/boot_scene.h"
+#include "game/roster/pitch_chart.h"
+#include "game/ui/team_logo.h"
 
 #pragma cplusplus on
 extern "C" void Math_ClearVec4(void *);
@@ -46,9 +51,7 @@ void TeamInitial_SetLetter(void*);
 void TeamInitial_SetColor(void*, u32);
 typedef struct Ids513BC { s32 v[32]; } Ids513BC;
 
-void TeamFlag_SetCapColor(void *arg0, u32 arg1);
 void TeamFlag_SetMode(void *, s32);
-void TeamFlag_SetLetter(void *arg0, s32 arg1, u32 arg2);
 void Math_ClearVec4(void *);
 
 #pragma cplusplus on
@@ -128,7 +131,6 @@ extern "C" void* TeamFlag_CreateOtherIn(void* arg0) {
 
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 extern "C" void *TeamInitial_CreateIn(void *, s32);
-extern "C" void TeamLogo_SetKind(void *, s32);
 extern "C" void Pane_SetPos(void *, f32 *);
 /* Builds a team flag: cap, colours, initial and MLB logo. */
 extern "C" void TeamFlag_Build(u8 *arg0) {
@@ -197,8 +199,6 @@ void TeamFlag_SetLetterFromUniform(void *arg0, s32 arg1, u8 *arg2) {
 }
 #pragma dont_inline reset
 
-s32 Team_IsMlb(s32);
-void TeamLogo_SetTeam(void *, s32);
 void TeamFlag_SetMode(void *, s32);
 /* Shows the logo of an MLB team on the flag. */
 void TeamFlag_ShowMlbLogo(u8 *arg0, s32 arg1) {
@@ -208,8 +208,6 @@ void TeamFlag_ShowMlbLogo(u8 *arg0, s32 arg1) {
     }
 }
 
-s32 Arrange_IsTeamUnedited(u8 *);
-void TeamFlag_ShowRecord(void *arg0, u8 *arg1);
 #pragma dont_inline on
 /* Shows on the flag the arrange team's own emblem, or the MLB logo if it was not edited. */
 void TeamFlag_ShowSlot(void *arg0, u8 *arg1) {
@@ -350,7 +348,6 @@ HomeStadiumScene *HomeStadiumMenu_Create(HomeStadiumScene *s);
 
 #pragma dont_inline on
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_Draw(void);
 extern void Pane_UpdateMatrix(void);

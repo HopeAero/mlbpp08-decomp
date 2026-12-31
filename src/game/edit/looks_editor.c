@@ -6,6 +6,13 @@
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/file/file_data.h"
+#include "game/edit/look_preview.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/model/model.h"
+#include "game/roster/player_card.h"
+#include "game/roster/player_sheet.h"
 #pragma cplusplus on
 struct D6A40_Del { virtual ~D6A40_Del(); };
 #pragma cplusplus reset
@@ -104,11 +111,7 @@ s32 Input_IsCancelPressed(s32);
 s32 Input_IsDataPressed(s32);
 s32 Match_IsSuccessMode(void);
 s32 Match_IsLifeMode(void);
-u8 Player_GetBatType(void *);
-u8 Player_GetGloveColor(void *);
 u8 Player_GetMainPosition(void *);
-u8 Player_GetAccessory1(void *);
-u8 Player_GetAccessory2(void *);
 void BatModel_SetType(void *, s32);
 void Model_SetGloveColor(void *, s32);
 void Model_SetAccessory1(void *, s32);
@@ -118,10 +121,6 @@ void Player_SetGloveColor(void *, s32);
 void Player_SetAccessory1(void *, s32);
 void Player_SetAccessory2(void *, s32);
 void Model_SetSkinColor(void *, s32);
-void Model_SetHairColor(void *, s32);
-void Model_SetBeardColor(void *, s32);
-void Model_SetGlassesColor(void *, s32);
-void Model_SetEarringColor(void *, s32);
 void Player_SetSkinColor(void *, u32);
 void Player_SetHairColor(void *, u32);
 void Player_SetBeardColor(void *, u32);
@@ -133,13 +132,9 @@ void Player_SetGlasses(void *, u32);
 void Player_SetEarringSide(void *, u32);
 void Model_SetGlasses(void *, s32);
 void LookPreview_SetFace(void *, s32);
-void Model_SetHairStyle(void *, s32);
-void Model_SetBeard(void *, s32);
-void Model_SetEarringSide(void *, s32);
 void Player_SetFace(void *, s32);
 void Screen_Update(void);
 void LookPreview_Update(void *);
-s32 SlideGroup_IsOver(void *);
 void Screen_SetState(void *, s32);
 u8 Player_GetSkinColor(void *);
 u32 Player_GetHairStyle(void *);
@@ -310,19 +305,13 @@ public:
 void ScreenBase_UpdateDone(void *);
 void MenuScreen_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-void *Scene_GetManager(void);
 void fn_1_E4D1C(void *);
 void MenuScreen_Build(void *);
-void *Player_Create(void *);
-void *Player_Destroy(void *, int);
 s32 Screen_GetLayer(void *, s32);
 void Screen_AttachNode(void *, s32);
 void Screen_AddHelpItem(void *, s32);
 
-s32 fn_1_DA32C(void *);
-void Scene_ShowBackground(void *);
 void fn_1_E5030(void *, s32, s32);
-void *FileData_LoadPalette(s32, s32);
 void *CursorFrame_New(s32, s32);
 s32 Screen_CreatePanel(s32, s32);
 void LookPreview_Attach(void *, s32, void *, s32);
@@ -338,7 +327,6 @@ void NumberText_SetAlign(void *, s32);
 void NumberText_SetColor(void *, s32);
 void NumberText_SetValue(void *, s32, s32, s32);
 void Panel_SetPalette(void *, s32);
-void SlideGroup_Add(void *, void *);
 void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 #pragma cplusplus on
 struct PanelFCB4 : Obj2 {
@@ -388,9 +376,6 @@ void *LooksEditor_Create(void *arg0) {
     return arg0;
 }
 
-extern void SlideGroup_Reset(void *);
-extern void SlideGroup_Destroy(void *, s32);
-extern void *LookPreview_Destroy(void *, s32);
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void MenuScreen_Destroy(void *, s32);
@@ -2006,7 +1991,6 @@ extern "C" void LooksEditor_DrawOptionNumbers(void *arg)
 #pragma cplusplus reset
 
 s32 fn_1_1430C(void *);
-void Screen_UpdateEnter(void *);
 void Screen_UpdateLeave(void *);
 
 typedef struct Obj142BC { u8 pad[0xD6D0]; u8 lookPreview; } Obj142BC;
@@ -2104,27 +2088,16 @@ extern void MenuScreen_HideSheet(void);
 extern int MenuScreen_Init(void *);
 extern void MenuScreen_OpenSheet(void);
 extern void MenuScreen_ShowSheet(void);
-extern void Screen_AreFilesReady(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
 extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void fn_1_230268(void);
-extern void fn_1_230DD0(void);
 extern void ScreenBase_UpdateHelpOverlay(void);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);

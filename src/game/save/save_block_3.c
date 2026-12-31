@@ -5,6 +5,11 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
+#include "engine/gfx/nand_file.h"
+#include "engine/system/module.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/roster/pitch_chart.h"
+#include "game/save/save_states.h"
 extern void *lbl_1_data_68C8[];
 typedef struct L607_Inner { s32 unk_0; u8 pad[8]; u8 unk_C; } L607_Inner;
 typedef struct L607_Obj { u8 pad[8]; s32 *unk_8; L607_Inner *unk_C; } L607_Obj;
@@ -94,7 +99,6 @@ public:
     virtual void vf18(); virtual int vf1C(); virtual void vf20(); virtual u32 vf24();
     virtual int vf28();
 };
-extern "C" void SaveStates_Set(void *, s32, s32, s32);
 class L602FC_Obj {
 public:
     u8 pad0[0x38];
@@ -202,7 +206,6 @@ extern u32 lbl_1_bss_7328[];
 
 
 #pragma cplusplus on
-extern "C" void TeamGrid_Show(u8 *arg0);
 class V589F8 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C();
@@ -229,7 +232,6 @@ extern "C" {
 class C58FF8 { public: virtual void v0(); virtual void v1(); virtual void m2(s32); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void m13(f32, f32); };
 typedef struct { f32 x, y; } V58FF8 __attribute__((aligned(16)));
 extern "C" {
-void TeamGrid_Show(u8 *arg0);
 void Input_GetButtonPicture(void* arg0, void* arg1);
 #define F(o) (*(f32 *)(tbl + (o)))
 #define OB(o) (*(C58FF8 **)(p + (o)))
@@ -545,8 +547,6 @@ void* ButtonPicture_Destroy(void* arg0, int arg1) {
 }
 
 extern void NandFile_Create(void*);
-extern void NandFile_AllocBuffers(void*);
-extern void NandFile_Destroy(void*, int);
 extern void *lbl_1_data_67C0[];
 extern void* lbl_1_bss_7310[];
 typedef struct L5F930_Inner { s32 unk0; } L5F930_Inner;
@@ -569,7 +569,6 @@ void Input_GetButtonPicture(void* arg0, void* arg1) {
     Input_FindButtonPicture(arg0, Input_GetControllerType(Input_GetSidePort(Match_GetMenuSide())), arg1);
 }
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 s32 lbl_1_data_65C8[23] = {0x400a83e8,0x400a8430,0x400a8478,0x400a84c0,0x400a82c8,0x400a8310,0x400a82c8,0x400a8310,0x400a86b8,0x400a8700,0x400a82c8,0x400a8310,0x400a8358,0x400a8670,0x400a8598,0x400a85e0,0x400a8628,0x400a8550,0x400a83a0,0x400a8358,0x400a82c8,0x400a8310,0x400a8670};
@@ -638,8 +637,6 @@ void* SaveFile_Destroy(void* arg0, int arg1) {
 }
 #pragma scheduling reset
 #pragma opt_common_subs off
-extern int NandFile_GetResult(void *);
-extern int NandFile_GetCheckAnswer(void *);
 /* Turns the answer of the console's memory into the game's own numbers. */
 void SaveFile_ReadResult(s32 *p) {
     switch (NandFile_GetResult((u8 *)p + 8)) {
@@ -670,7 +667,6 @@ void SaveFile_ReadResult(s32 *p) {
 
 extern void NandFile_StartCheck(void*);
 extern void NandFile_StartWrite(void*, s32, s32, s32, s32);
-extern void RemoteData_Create(void*);
 extern void *lbl_1_data_6808[];
 extern void* lbl_1_bss_7318[];
 void SaveFile_StartCheck(void* arg0) {
@@ -720,7 +716,6 @@ void SaveFile_Update(void* arg0) {
     NandFile_Update((char*)arg0 + 8);
 }
 
-extern void NandFile_IsBusy(void*);
 void SaveFile_IsBusy(void* arg0) {
     NandFile_IsBusy((char*)arg0 + 8);
 }
@@ -734,7 +729,6 @@ void* RemoteSaveFile_Create(void* arg0) {
     return arg0;
 }
 
-extern void RemoteData_Destroy(void*, int);
 void* RemoteSaveFile_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
         lbl_1_bss_7318[0] = 0;
@@ -827,7 +821,6 @@ void *SaveBlock_Create(void *arg0) {
     return arg0;
 }
 
-extern void SaveStates_Destroy(void *, s32);
 /* Puts away the memory of a saved game. */
 void *SaveBlock_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
@@ -2083,7 +2076,6 @@ extern "C" void WriteStep_WriteHeader(L62128_Obj *arg0) {
     }
 }
 
-extern void Screen_AttachNodeAt(void);
 extern void Pane_Update(void);
 extern void Pane_UpdateMatrix(void);
 extern "C" void Picture_GetLocalRect(void);

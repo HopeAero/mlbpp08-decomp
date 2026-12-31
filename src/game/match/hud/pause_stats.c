@@ -9,6 +9,12 @@
 #include "game/match/hud/batter_panel.h"
 #include "game/match/hud/milestone_panel.h"
 #include "game/match/match_setup.h"
+#include "game/arrange/arrange_teams_menu.h"
+#include "game/roster/player_card.h"
+#include "game/save/save_block.h"
+#include "game/season/player_generator.h"
+#include "game/ui/form_icon.h"
+#include "game/ui/number_text.h"
 
 #pragma cplusplus on
 struct DtorBAD98 { virtual void vf08(s32); };
@@ -19,12 +25,10 @@ void PauseStats_Build(void *, void *);
 
 extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(s32, s32, s32, s32);
-extern void *NumberText_Create(void *, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 
 extern u8 *gMatch;
 
-extern void *Screen_CreateButtonIcon(void *, s32);
 extern s32 Input_GetButtonPicture(s32, s32);
 extern s32 Input_GetControllerType(s32);
 
@@ -353,7 +357,6 @@ public:
     virtual void v14();
     virtual void v15(s32 a);
 };
-extern "C" void FormIcon_SetPicture(void *, u8);
 extern "C" void PauseStats_RefreshBatter(void *);
 extern "C" void PauseStats_RefreshPitcher(void *);
 extern "C" void PauseStats_UpdatePlace(void *);
@@ -486,9 +489,7 @@ extern "C" void *PlayerPlate_New(void *, s32);
 extern "C" void *FormIcon_New(void *, void *);
 extern "C" void FormIcon_SetPlaying(void *, s32);
 extern "C" u32 *Match_GetRules(void);
-extern "C" void NumberText_SetColor(void *, s32);
 extern "C" void SurfBuilder_AddSurfAtPos(void *, s32, s16 *);
-extern "C" void *ButtonPicture_New(void *);
 extern "C" void ButtonPicture_SetButton(void *, s32, s32);
 struct Colors_BD804 { u16 v[6]; };
 __declspec(section ".rodata") static Colors_BD804 nameColors_BD804 = { { 0xDF, 0xF0, 0xE8, 0xE8, 0xF4, 0xFFFF } };
@@ -665,18 +666,15 @@ extern "C" u16 Match_GetPlayerRunsBattedIn(void *, u8);
 extern "C" u32 Player_GetSeasonHits(u16);
 extern "C" u32 Player_GetSeasonHomeRuns(u16);
 extern "C" u32 Player_GetSeasonRunsBattedIn(u16);
-extern "C" s32 Season_GetYearIndex(void);
 extern "C" u32 LifeStats_GetAllStarStat(s32, s16);
 extern "C" u32 LifeStats_GetPostseasonStat(s32, s16);
 extern "C" u32 LifeStats_GetWorldSeriesStat(s32, s16);
 extern "C" u32 LifeStats_GetLastFiveStat(s32);
-extern "C" void NumberText_SetAverage(void *, u16, s32);
 extern "C" unsigned int Player_GetSeasonAverage(void);
 extern "C" unsigned int Player_GetSeasonAtBats(void);
 #define RECORD(fn) ((u32 (*)(u16))fn)
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void UpdateTask_End_4B1C(void);
 extern u8 lbl_1_data_10958[];
 extern u8 lbl_1_data_10990[];
 extern u8 lbl_1_data_109B0[];

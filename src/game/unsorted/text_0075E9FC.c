@@ -4,6 +4,9 @@
 #include "engine/memory.h"
 #include "game/match/celebration_cast.h"
 #include "game/match/recorded_camera.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/profile/profile_record.h"
+#include "game/roster/player_code.h"
 extern s32 lbl_1_bss_25A10[];
 /* Packs this screen loads (0 ends each list). */
 const u32 lbl_1_rodata_4D468[10] = { 0xd6, 0x687, 0xbdd, 0x84, 0x49e, 0x219, 0x21a, 0x164, 0xbff, 0x0 };
@@ -490,8 +493,6 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 #pragma dont_inline reset
 
 void *ProfileTable_GetSideRecord(s32);
-s32 ProfileRecord_IsUsed(void *);
-s32 ProfileRecord_GetSlot(void *);
 
 #pragma dont_inline on
 
@@ -677,14 +678,6 @@ typedef struct Obj758954 {
     /* 0x6860 */ u8 f6860[0x100];
     /* 0x6960 */ s32 f6960[2];
 } Obj758954;
-extern void ListCursor_SetOrientation(void *, s32);
-extern void fn_1_8216C(void *, s32);
-extern void ListCursor_SetScrollByLine(void *, s32);
-extern void ListCursor_SetCount(void *, s32);
-extern void ListCursor_SetColumns(void *, s32);
-extern void ListCursor_SetVisibleColumns(void *, s32);
-extern void ListCursor_SetVisibleRows(void *, s32);
-extern void ListCursor_SetIndex(void *, s32);
 #pragma cplusplus on
 /* The base screen: vfC0 switches to another state. */
 class Screen758954 {
@@ -805,7 +798,6 @@ static s32 s_75AEF4_rowPos[2][2];
 static u16 s_75AEF4_empty[3];
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" s32 ProfileRecord_IsUsed(void *);
 
 #pragma cplusplus on
 #pragma fp_contract off

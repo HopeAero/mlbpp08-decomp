@@ -7,6 +7,19 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/hud/pause_menu.h"
+#include "game/arrange/pitcher_select_menu.h"
+#include "game/life/life_past_player_menu.h"
+#include "game/life/life_past_player_options.h"
+#include "game/life/life_player.h"
+#include "game/life/life_trait_panel.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/season/ui/season_screen.h"
+#include "game/season/ui/travel_map.h"
+#include "game/ui/label_and_slides.h"
+#include "game/ui/number_text.h"
+#include "game/ui/stretch_frame.h"
 
 #pragma cplusplus on
 class VObj417998 {
@@ -39,8 +52,6 @@ void *LifePastPlayerMenu_New(s32 arg0) {
 }
 
 extern void *lbl_1_data_134808[];
-void SeasonScreen_Create(void *);
-void ListCursor_Create(void *);
 void Math_ClearVec4(void *);
 void LifeCareerCardHolder_Init(void *, s32);
 void LifeCareerFrameHolder_Init(int *, int);
@@ -67,8 +78,6 @@ void *LifePastPlayerMenu_Create(u8 *arg0) {
 
 void *LifeCareerFrameHolder_Destroy(void *, int);
 void LifeCareerCardHolder_Destroy(void *, s32);
-void ListCursor_Destroy(void *, s32);
-void SeasonScreen_Destroy(void *, s32);
 /* Deletes the menu of a finished career. */
 void *LifePastPlayerMenu_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -86,7 +95,6 @@ void LifePastPlayerMenu_Init(void *arg0) {
     SeasonScreen_Init(arg0);
 }
 
-extern void fn_1_E4D1C(void *);
 #pragma cplusplus on
 /* Frees the cursor, the text and the title of the menu of a finished career. */
 extern "C" void LifePastPlayerMenu_Release(void *arg0) {
@@ -143,8 +151,6 @@ u32 lbl_1_data_1347A4 = 0x40000044;
 u32 lbl_1_data_1347A8[2] = { 0x40000048 };
 u32 lbl_1_data_1347B0[2] = { 0x4000004C, 0x40000050 };
 u32 lbl_1_data_1347B8[3] = { 0x40000050, 0x40000054, 0x40000058 };
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 void Screen_SetState(void *, s32);
 /* Asks for the files of the menu of a finished career. */
 void LifePastPlayerMenu_RequestFiles(void *arg0) {
@@ -180,11 +186,7 @@ extern "C" s32 ListCursor_MoveUp(void *);
 extern "C" s32 ListCursor_MoveDown(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void *LifeData_Get(void);
 extern "C" void LifeData_UsePastPlayer(void *, u8);
-extern "C" s32 Life_IsPitcher(void);
-extern "C" u16 LifeAlbumMenu_GetChosen(void);
 extern "C" void LifePastPlayerMenu_PlaceCursor(u8 *);
 extern "C" void LifePastPlayerMenu_ShowHelp(u8 *);
 #pragma cplusplus reset
@@ -338,15 +340,8 @@ void LifePastPlayerMenu_BuildParts(void *arg0) {
 }
 
 void *Screen_GetLayer(void *, s32);
-void *LifePastPlayerOptions_New(void *);
-void *CursorFrame_New(void *, s32);
 void Pane_SetPos(void *, void *);
 void CursorFrame_SetSize(void *, f32, f32);
-s32 ListCursor_GetIndex(void *);
-void ListCursor_SetOrientation(void *, s32);
-void ListCursor_SetCount(void *, s32);
-void ListCursor_SetColumns(void *, s32);
-void ListCursor_SetIndex(void *, s32);
 #pragma cplusplus on
 extern "C" void LifeCareerFrameHolder_Set(void *, void *);
 extern "C" VObj417998 *LifeCareerFrameHolder_Get(void *);
@@ -363,7 +358,6 @@ extern "C" void *LifeCareerCard_New(void *, u16);
 extern "C" void LifeCareerCardHolder_Set(void *, void *);
 extern "C" VObj417998 *LifeCareerCardHolder_Get(void *);
 extern "C" void LifeCareerCard_ShowCareer(void *, u16, void *, s32);
-extern "C" void *Picture_AddEmpty(void *);
 /* Adds the title of the menu of a finished career. */
 extern "C" void LifePastPlayerMenu_BuildTitle(void *arg0) {
     void *obj = Picture_AddEmpty(Screen_GetLayer(arg0, 0xC));
@@ -430,9 +424,7 @@ public:
     virtual void vf3C(f32, f32);
 };
 extern u32 lbl_1_data_1347B0[2];
-extern "C" void *LifeTextFrame_New(void *, s32, s32, s32);
 extern "C" void LifeTextFrame_SetLine(void *, void *, s32);
-extern "C" void LifeTextFrame_SetLineCount(void *, s32);
 extern "C" void *LifeText_Get(s32, s32);
 /* Adds the box that explains the option under the cursor. */
 extern "C" void LifePastPlayerMenu_BuildHelpText(void *arg0) {
@@ -537,36 +529,16 @@ extern "C" void LifeCareerFrameHolder_Set(void *a0, void *a1) {
 }
 #pragma cplusplus reset
 
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void Screen_EndSheet(void);
 extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
 extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
 extern void Screen_Resume(void);
 extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
 extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
 extern void Screen_UpdateReturn(void);
 extern void Screen_UpdateSheet(void);
 extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
 extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
 extern void fn_1_10CA0(void);
 extern void fn_1_1431C(void);
 extern void fn_1_14320(void);
@@ -577,14 +549,6 @@ extern void fn_1_14338(void);
 extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
 void *lbl_1_data_134808[60] = {
     0, 0, (void *)LifePastPlayerMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
     (void *)Screen_RunState, (void *)LifePastPlayerMenu_Release, (void *)LifePastPlayerMenu_Init,

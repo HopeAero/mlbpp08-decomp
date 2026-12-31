@@ -8,6 +8,18 @@
 #include "engine/2d/pane.h"
 #include "game/match/game_root.h"
 #include "game/match/hud/pitching_practice_panel.h"
+#include "engine/gfx/random.h"
+#include "engine/gfx/render_state.h"
+#include "engine/math/vec.h"
+#include "engine/model/texture_set.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/menu/name_keyboard.h"
+#include "game/mii/mii.h"
+#include "game/model/model.h"
+#include "game/roster/player_card.h"
+#include "game/ui/credits_screen.h"
 /* Packs this screen loads (0 ends the list). */
 extern const u32 packs_2A1114[12];
 typedef struct MSortState { u32 i; u32 j; u32 k; u32 n; u8 *a; u8 *b; } MSortState;
@@ -38,9 +50,6 @@ static inline void Fn2C39AC_fill(Fn2C39ACS *s, s32 lo, s32 hi) {
 struct VObj2B485C { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) FQuat2AB260;
-#pragma cplusplus on
-extern "C" int Screen_SetState(void *, s32);
-#pragma cplusplus reset
 void Match_SetOptionPreset(int, int);
 static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
@@ -48,7 +57,6 @@ static inline void h2A0138(int a, u8 *p) {
 extern u8 *gMiniMatch;
 extern void *FileData_GetAddress();
 extern void *Picture_ResolveData(s32, s32);
-extern void *CreditsScreen_Create(void *);
 #pragma cplusplus on
 class Del28276C {
 public:
@@ -78,8 +86,6 @@ public:
 };
 #pragma cplusplus reset
 extern void CreditsScreen_RemoveItem(void *, void *);
-extern void *Scene_GetManager(void);
-extern s32 Scene_GetPrevious(void *);
 #pragma cplusplus on
 extern "C" {
 }
@@ -112,7 +118,6 @@ typedef struct Unk28FA58 {
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
-extern f32 Random_GetFloatRange_800195E4(f32, f32);
 extern u8 *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
     if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
@@ -431,7 +436,6 @@ extern void Player_Unpack(void *dst, int srcAddr);
 /* A position, a size or a colour, always on a 16 byte boundary. */
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec4_2B917C;
 extern "C" {
-extern void Screen_Build(void *);
 extern void CreditsScreen_BuildLights(u8 *, s32);
 extern void Camera_SetLookAt(void *, void *, void *, void *);
 extern void CreditsScreen_LoadTimeline(u8 *);
@@ -445,7 +449,6 @@ extern void CreditsScreen_BuildBands(u8 *);
 extern void CreditsScreen_BuildBatter(u8 *, s32, s32);
 extern void CreditsScreen_PlaceGlobe(void *, VDelObj *);
 extern s32 VIEnableDimming(s32);
-extern int Screen_SetState(void *, s32);
 }
 #define SET_2B917C(dst, tmp, x, y, z) ((void (*)(void *, void *))Math_CopyVec4_F118)(dst, Math_SetVec4(tmp.v, x, y, z))
 
@@ -540,14 +543,11 @@ void CreditsScreen_LoadTimeline(u8 *self) {
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" {
-extern void Player_Create(void *);
 extern int Life_GetPlayerRecord(void);
 extern u8 PackedPlayer_GetRecordTeam(Bits50x *);
 extern void Player_Unpack(void *, int);
-extern void Look_DressForClub(void *, void *, int);
 extern int Uniform_GetClubUniform(int, int);
 extern int Uniform_GetSuccessUniform(int, int);
-extern void Player_Destroy(void *, int);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -894,10 +894,6 @@ struct IconSheet_2BA534 {
 extern "C" {
 extern IconFile_2BA534 lbl_1_data_72588[];
 extern void *Picture_ResolveData(s32, s32);
-extern void RenderState_SetLighting(void *, s32);
-extern void RenderState_SetBlend(void *, s32);
-extern void RenderState_SetDepthTest(void *, s32);
-extern void RenderState_SetDepthWrite(void *, s32);
 extern void *TexQuad_GetRenderState(void *);
 extern void *TexQuad_GetModel(void *);
 }
@@ -991,11 +987,9 @@ extern void Model_SetPosition(void *, void *);
 extern void Model_SetRotation(void *, void *);
 extern void Model_SetScale(void *, void *);
 extern void Model_SetFieldRole(void *, s32);
-extern void MenuBatterModel_SetSide(void *, s32);
 extern void Model_SetGloveShape(void *, s32);
 extern void Model_SetExpression(void *, s32);
 extern void Model_SetSkinColor(void *, s32);
-extern void Model_SetFace(void *, s32);
 extern void Model_SetUniform(void *, s32);
 extern void Model_SetLoadsOwnFiles(void *, s32);
 extern s32 Look_GetSpecialUniform(s32, s32);
@@ -1077,16 +1071,9 @@ extern "C" void CreditsScreen_SetGlobeTexture(int arg0, u8 arg1, u8 *arg2) {
     TextureSwap_SetPictures(arg2 + 0x110, arg2 + 0x134, 1);
     TextureSwap_SetPalettes(arg2 + 0x110, arg2 + 0x130, 1);
 }
-extern "C" void *RenderState_Create(void);
-extern "C" void RenderState_SetLighting(void *, s32);
-extern "C" void RenderState_SetCulling(void *, s32);
-extern "C" void RenderState_SetBlend(void *, s32);
-extern "C" void RenderState_SetDepthTest(void *, s32);
-extern "C" void RenderState_SetDepthWrite(void *, s32);
 extern "C" void SceneObject_SetShape(void *, s32, s32);
 extern "C" void Node3D_SetChanged(void *, s32);
 extern "C" void ModelNode_SetRenderState(void *, void *);
-extern "C" void *TextureSet_Create(void);
 extern "C" void ModelNode_SetTextureSet(void *, void *);
 extern "C" void TextureSet_AddHook(void *, void *);
 extern "C" void *Node3D_GetPosition(void *);
@@ -1127,7 +1114,6 @@ extern "C" void CreditsScreen_BuildGlobe(void *self, u8 *arg1, void *arg2) {
 
 #pragma cplusplus on
 extern "C" void Node_SetColor(s32);
-extern "C" void Vec4_Set(void *, f32, f32, f32, f32);
 extern "C" void *Vec_NormalizeSelf(void *);
 #pragma cplusplus on
 /* Sets the scene's lights from setting number `index` of the light file: a header word, then five colours for each setting. */

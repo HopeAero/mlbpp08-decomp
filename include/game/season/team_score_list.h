@@ -1,0 +1,60 @@
+/* Functions of src/game/season/team_score_list.c and src/game/season/team_score_list_2.c and src/game/season/team_score_list_3.c that other files use. */
+#ifndef GAME_SEASON_TEAM_SCORE_LIST_H
+#define GAME_SEASON_TEAM_SCORE_LIST_H
+
+#include "common.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void *TeamName_Create(void *, s32, u8);
+void *TeamRanking_Init(void *);
+s32 TeamRanking_IsAboveAverage(u8 *, s32, s32);
+s32 TeamRanking_IsNearBottom(void *, s32, s32, s32);
+void *TeamRanking_GetValue(u8 *, s32, s32);
+void *TeamRanking_PickFielderNeed(void *, s32);
+void *TeamRecord_GetWinRate(s32);
+void *TeamRecord_GetWinRateFloat(s32);
+u32 TeamRecord_GetGamesPlayed(s32);
+void TeamRecord_LogWin(s32);
+void TeamRecord_LogLoss(s32);
+void TeamRecord_ClearStreak(s32);
+void TeamRecord_ExtendWinStreak(s32);
+void TeamRecord_ExtendLossStreak(s32);
+s32 TeamRecord_GetStreak(s32);
+u32 TeamRecord_Get(s32);
+void TeamRecord_AddWin(s32);
+void TeamRecord_AddLoss(s32);
+u32 TeamRecord_GetLosses(s32);
+u32 TeamRecord_GetHomeWins(s32);
+u32 TeamRecord_GetRoadWins(s32);
+s32 TeamRecord_IsOnWinStreak(s32);
+s32 TeamRecord_IsOnLossStreak(s32);
+void TeamRecord_UpdateLongestWinStreak(s32);
+void TeamRecord_UpdateLongestLossStreak(s32);
+void TeamRecord_AddScoredFirstWin(s32);
+void TeamRecord_AddComebackWin(s32);
+void TeamRecord_AddComebackLoss(s32);
+void TeamRecord_AddWalkOffWin(s32);
+void TeamRecord_AddWalkOffLoss(s32);
+void TeamRecord_AddShutoutWin(s32);
+void TeamRecord_AddOneRunWin(s32);
+void TeamRecord_AddOneRunLoss(s32);
+void TeamRecord_AddExtraInningWin(s32);
+void TeamRecord_AddExtraInningLoss(s32);
+f32 TeamRecord_CalcGamesBehind(s32, s32);
+s32 TeamFigure_IsBest(void *);
+void TeamFigureRow_AddValue(u8 *, s32, s32);
+s32 Team_CalcSeasonStat(s32, void *, s32);
+void TeamFigureRow_SumBatting(u8 *, s32, void *);
+void TeamFigureRow_SumPitching(u8 *, s32, void *);
+void TirednessRules_RefillAllEnergy(void);
+void *Player_GetEnergy(void *);
+void TirednessRules_AddMatchFatigue(void *);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

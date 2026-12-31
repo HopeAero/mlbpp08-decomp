@@ -1,6 +1,7 @@
 /* Functions from 0x80060ABC to 0x80060C54, found by decomp-toolkit. */
 #include "common.h"
 #include "unk8003E330.h"
+#include "engine/model/projected_shadow_shader.h"
 
 extern void **gCurrentModelRender;
 extern void *lbl_8031AFC4;
@@ -76,7 +77,6 @@ void *DefaultRender_Destroy(void *arg0, s32 arg1) {
 
 
 extern void RefObject_Release(void);
-extern void fn_8000E184(void);
 extern void ModelRender_BeginPass(void);
 extern void ModelRender_EndPass(void);
 extern void ModelRender_BeginModel(void);
