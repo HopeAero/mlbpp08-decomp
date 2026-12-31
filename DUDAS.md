@@ -996,3 +996,13 @@ Lo que quedó sin nombre o con un nombre poco seguro. Los nombres de funciones s
 - El registro +2170 de MLB Life es el de las menores (`LifeStats_GetMinors`), no el de la carrera.
 - `SeasonRosterMoveMenu_*` pasó a `SeasonTurnMenu_*`: la escena 115 solo cambia los ajustes del jugador seguido. El archivo sigue llamándose season_roster_move_menu.c.
 - Prefijos iguales a los de la rama zona-a: `TirednessRules_*` (1ED14), `FatigueRules_*` (1ED28), `InjuryRules_*`, `LeagueMood_*`, `LeagueSchedule_*` y `PlayerFilter_Get` (1ED20). "Tiredness" es solo el nombre de la clase: la cifra que manejan es la energía que queda.
+
+## Campos de `gField` con dos nombres (`include/game/match/field/field_play.h`)
+
+`FieldPlay`, `FieldFielder` y `FieldRunner` juntan las copias de `src/game/match/field`. Donde dos copias daban nombres distintos quedó el que usan más; falta comprobar cuál es el bueno:
+
+- FieldPlay +27C/+280: `throwX`/`throwZ` (ball, runner, fielder_motion, fielder_speed_and_look) o `fromX`/`fromZ` (fielder.c: "de dónde viene la pelota").
+- FieldPlay +2FBC: `throwTime` o `groundTouches` (ball.c).
+- FieldPlay +305C, +30DC, +315C: `pathX`/`pathZ`/`pathY` o `aheadX`/`aheadZ`/`aheadY` (ball.c). +31DC: `pathTime` o `aheadBounces` (ball.c).
+- FieldRunner +3C: `distFromBase` o `stride` (fielder_plan.c). +30: `forceDir` u `out` (fielder_plan.c).
+- FieldFielder +48: `timer` o `delay`. +4C/+50: `baseX`/`baseZ` o `toX`/`toZ` (fielder_plan.c).

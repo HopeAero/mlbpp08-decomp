@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/field/types.h"
 #include "game/match/field/fielder.h"
@@ -24,7 +25,7 @@ extern void *gField;
 extern u8 Math_GetEighth(u16);
 
 static inline s32 fn_1_368894_chk(s32 i) {
-    return M2C_FIELD((u8 *)gField + i * 0xAC, s16 *, 0x2262) & 0x8000;
+    return ((FieldPlay *)gField)->runner[i].flags & 0x8000;
 }
 extern u8 **lbl_1_bss_12068;
 extern void CpuField_UpdateReady(void);
@@ -245,8 +246,8 @@ static inline s32 CatchSpecial368D38(s32 player) {
 #pragma dont_inline reset
 
 static inline void Set1364C_B0(f32 x, f32 y) {
-    M2C_FIELD(gCurrentFielder, f32 *, 0xB0) = x;
-    M2C_FIELD(gCurrentFielder, f32 *, 0xB4) = y;
+    ((FieldFielder *)gCurrentFielder)->diveVx = x;
+    ((FieldFielder *)gCurrentFielder)->diveVz = y;
 }
 
 #pragma dont_inline on
@@ -489,7 +490,7 @@ static inline void SteerButton370428(u8 base) {
         u8 *q = (u8 *)gField + FIELD_INDEX * 0x150;
         M2C_FIELD(q, s16 *, 0x3F8) = 0;
         M2C_FIELD(q, s16 *, 0x3FA) = 0;
-        M2C_FIELD((u8 *)gField + FIELD_INDEX * 0x150, u32 *, 0x3FC) |= button[base];
+        ((FieldPlay *)gField)->fielder[FIELD_INDEX].buttons |= button[base];
     }
 }
 
@@ -718,14 +719,14 @@ u8 CpuField_FeedRundownHelper(void) {
 
 /* The computer chases the trapped runner and, at the higher levels, fakes a throw now and then. */
 void CpuField_ChaseWithFakes(void) {
-    if (M2C_FIELD(gMatch, u8 *, 0x6D1) < 2 || (M2C_FIELD(gField, u16 *, 0x2) & 0x3F) != 0) {
+    if (M2C_FIELD(gMatch, u8 *, 0x6D1) < 2 || (((FieldPlay *)gField)->time & 0x3F) != 0) {
         u8 *p = gField;
         u8 *q = p + p[0x31FC] * 0x150;
         f32 y = *(f32 *)(*(u8 **)(p + 0x40) + 0x8);
         f32 x = *(f32 *)(*(u8 **)(p + 0x40) + 0x4);
         Math_GetStickForDir(Math_GetDirTo(*(f32 *)(q + 0x2C8), *(f32 *)(q + 0x2CC), x, y), q + 0x3F8, q + 0x3FA);
     } else {
-        M2C_FIELD(gCurrentFielder, u32 *, 0x14C) |= 1;
+        ((FieldFielder *)gCurrentFielder)->buttons |= 1;
     }
 }
 
@@ -743,8 +744,8 @@ u8 CpuField_IsFarFromRundown(u8 arg0) {
         return 1;
     }
     return !far371B08(Math_GetDistance(
-        M2C_FIELD(gCurrentFielder, f32 *, 0x18),
-        M2C_FIELD(gCurrentFielder, f32 *, 0x1C),
+        ((FieldFielder *)gCurrentFielder)->x,
+        ((FieldFielder *)gCurrentFielder)->z,
         gRundownSpots[arg0].x,
         gRundownSpots[arg0].y
     ));
@@ -1019,10 +1020,10 @@ void CpuField_UpdateReady(void) {
 extern void CpuField_GoForBall(void);
 /* The computer plays a fielder who is going for the ball, who at the low levels sometimes hesitates. */
 void CpuField_UpdateChase(void) {
-    switch (M2C_FIELD(gCurrentFielder, u8 *, 0xD)) {
+    switch (((FieldFielder *)gCurrentFielder)->step) {
     case 0:
-        if (M2C_FIELD(gField, u8 *, 0x50) != 0 && M2C_FIELD(gField, u8 *, 0x3202) == 0
-            && M2C_FIELD(gField, u8 *, 0x31FE) == 0 && M2C_FIELD(gMatch, u8 *, 0x6D1) < 2) {
+        if (((FieldPlay *)gField)->unk50 != 0 && ((FieldPlay *)gField)->thrown == 0
+            && ((FieldPlay *)gField)->bounces == 0 && M2C_FIELD(gMatch, u8 *, 0x6D1) < 2) {
             switch (M2C_FIELD(gMatch, u8 *, 0x6D1)) {
             case 0:
                 if ((u32)Rand_Get() % 128 == 0) {
@@ -2512,7 +2513,7 @@ void CpuField_UpdateStandWithBall(void) {
 void CpuField_UpdateRunWithBall(void) {
     extern void *gMatch;
 
-    switch (M2C_FIELD(gCurrentFielder, u8 *, 0xD)) {
+    switch (((FieldFielder *)gCurrentFielder)->step) {
     case 4:
         if (M2C_FIELD(gMatch, u8 *, 0x6D1) < 2) {
             break;
