@@ -26,7 +26,6 @@ struct SeqOwner6D37BC { u8 pad0; };
 typedef void (SeqOwner6D37BC::*SeqFn6D37BC)();
 #pragma cplusplus reset
 
-
 extern void SeasonOwnPart_SetChanceOn(int);
 extern void SeasonOwnPart_SetChanceAtBat(int);
 extern void fn_1_6D10D8(int);
@@ -104,7 +103,6 @@ extern void Picture_Load(void *, s32, s32);
 extern s32 PlayerTable_GetById(s32);
 
 s32 Season_GetUserTeam(void);
-void Memory_Delete(void *);
 
 #pragma cplusplus on
 class VCls1C {
@@ -117,19 +115,16 @@ public:
     virtual void vf1C(void *);
 };
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 extern void *Memory_New(int);
 extern void *Task_Start(void *, void *, s32);
 extern s32 Roster_CountPlayers(void);
 extern s32 fn_1_107A00(s32, s32, s32);
-
 
 extern void ListCursor_Create(void *);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
@@ -139,14 +134,11 @@ extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
-extern s32 ListCursor_GetIndex(void *);
 extern void ListCursor_SetIndex(void *, s32);
-
 
 extern void *Pane_GetPos(void);
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -163,7 +155,6 @@ extern void *Pane_GetPos(void);
 
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -171,7 +162,6 @@ extern void *Pane_GetPos(void);
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw reset
 
@@ -181,11 +171,9 @@ extern void *Pane_GetPos(void);
 
 #pragma dont_inline reset
 
-
 #pragma inline_depth (0)
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-
 
 class Wgt6C4E80 {
 public:
@@ -193,7 +181,6 @@ public:
     virtual void vf0C();
     virtual void vf10(s32);
 };
-
 
 extern "C" void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 extern "C" void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
@@ -204,19 +191,12 @@ extern "C" void *CursorFrame_New(void *, s32);
 
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus reset
 #pragma inline_depth(smart)
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
 
-
-extern s32 Season_GetUserTeam(void);
-
-
-extern void WindowHolder_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -232,13 +212,10 @@ extern "C" void Window_FlushBatch(void *arg0);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
-extern void *Memory_New(int);
 #pragma cplusplus on
 
 #pragma dont_inline on
@@ -260,29 +237,14 @@ extern void *Memory_New(int);
 
 #pragma dont_inline reset
 
-
-extern void *WindowHolder_Access(void *);
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-extern void Memory_Delete(void*);
-
 
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -291,6 +253,9 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -308,7 +273,6 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -320,32 +284,26 @@ extern void Memory_Delete(void*);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma inline_depth(0)
 
 #pragma inline_depth(reset)
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma inline_depth(0)
 
@@ -359,14 +317,12 @@ extern void Memory_Delete(void*);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
@@ -379,26 +335,19 @@ extern void Memory_Delete(void*);
 
 #pragma opt_optimizecontrolflow reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 void PictureHolder_InitNull(void);
 void PictureHolder_Destroy(void *, s32);
 
-extern void __construct_array(void *, void *, void *, s32, s32);
-
 extern s32 PlayerTable_GetById();
 extern int *PlayerRowCellHolder_Access(void *);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #define PL(n) (self + (n) * 0xe4 + 0xbc)
 
@@ -407,40 +356,30 @@ extern int *PlayerRowCellHolder_Access(void *);
 #pragma opt_lifetimes reset
 #undef PL
 
-
 extern u8 Roster_GetSlotLevel(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void __destroy_arr(void *, void *, s32, s32);
 extern void CursorFrameHolder_Init(void *, s32);
-extern void CursorFrameHolder_Destroy(void *, s32);
 extern void PlayerRowCellHolder_InitNull(void);
 extern void PlayerRowCellHolder_Destroy(void);
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
@@ -454,15 +393,6 @@ extern "C" void SeasonOwnPartPanel_SetStep(void *, s32);
 extern "C" void *SeasonOwnPartPanel_Create(void *);
 
 #pragma cplusplus reset
-
-extern void WindowHolder_Destroy(void *, s32);
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void __destroy_arr(void *, void *, s32, s32);
-extern void CursorFrameHolder_Init(void *, s32);
-extern void CursorFrameHolder_Destroy(void *, s32);
-extern void PlayerRowCellHolder_InitNull(void);
-extern void PlayerRowCellHolder_Destroy(void);
-
 
 #pragma cplusplus on
 #pragma ppc_iro_level 1
@@ -480,7 +410,6 @@ extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 #pragma ppc_iro_level reset
-
 
 #pragma cplusplus on
 
@@ -718,7 +647,6 @@ extern "C" void SeasonOwnPartPanel_StartListSlide(u8 *self) {
 #undef Q
 #undef SE
 
-
 extern "C" void SlideGroup_Update(void *);
 extern "C" void ScrollList_SetCursorStill(void *, s32);
 extern "C" void ScrollList_ResetToTop(void *, s32);
@@ -831,7 +759,6 @@ extern "C" u16 SeasonOwnPartPanel_GetPlayerUnderCursor(u8 *arg0) {
 }
 #pragma cplusplus on
 struct V6D07D8 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
-extern "C" void CursorFrame_SetSizeKind(void *, s32);
 extern "C" void *PictureHolder_Access(void *);
 extern "C" void SeasonOwnPartPanel_RefreshCursor(u8 *self, s32 on) {
     if (on) {
@@ -890,7 +817,6 @@ void SeasonOwnPartPanel_RefreshOptions(u8 * self_) {
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 extern "C" s32 SeasonOwnPartPanel_IsUnchanged(u8 *arg0) {
     s32 ret = 1;
@@ -1099,7 +1025,6 @@ struct V2_6D123C { f32 x, y; } __attribute__((aligned(16)));
 extern "C" {
 void *Window_New(void *);
 void *WindowHolder_Access(void *);
-void *WindowHolder_Get(void *);
 void WindowHolder_Set(void *, void *);
 void PictureHolder_Set(void *, void *);
 void *SeasonRosterNameRow_New(void *, s32);
@@ -1208,7 +1133,6 @@ void SeasonOwnPartPanel_InitValues(void * s_) {
 }
 #pragma opt_common_subs reset
 #pragma optimization_level reset
-
 
 void SeasonTrophies_AddWildCard(void) {
     s32 v = lbl_1_bss_204FC->a + 1;
@@ -1494,7 +1418,6 @@ s32 Finance_GetTaxLimit(s32 arg0) {
     }
     return lbl_1_rodata_44AE8[arg0];
 }
-
 
 #pragma inline_depth(8)
 #pragma inline_depth(0)

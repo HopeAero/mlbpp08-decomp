@@ -31,7 +31,6 @@ struct VObj_1FE2B0 {
 
 #pragma cplusplus reset
 
-
 extern s32 lbl_1_bss_B9B8[2];
 
 extern s32 lbl_1_bss_B9B0[2];
@@ -56,14 +55,12 @@ struct V21558C {
 };
 #pragma cplusplus reset
 
-
 #include "item_data.h"
 extern u8 lbl_1_bss_BA58[];
 extern u16 lbl_1_bss_93F0;
 extern s16 lbl_1_bss_93F2;
 extern void Task_Start(void *, void *, s32);
 extern u8 *gMatch;
-
 
 #pragma dont_inline on
 
@@ -75,7 +72,6 @@ extern u8 *gMatch;
 
 #pragma fp_contract off
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -93,7 +89,6 @@ extern u8 *gMatch;
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma fp_contract reset
 
@@ -101,7 +96,6 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline on
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -112,12 +106,9 @@ extern void Memory_Delete(void*);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
 
-
 extern void UpdateTask_Create(void *);
-
 
 #pragma dont_inline on
 
@@ -125,28 +116,19 @@ extern void UpdateTask_Create(void *);
 
 extern void UpdateTask_Destroy(void*, int);
 
-
-#pragma dont_inline on
-
-void Task_Start(void *, void *, s32);
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 extern void *Memory_NewInHeap(s32, s32);
 
-
 #pragma dont_inline on
 
-
 extern void fn_800224D4(void*, int);
-
 
 #pragma cplusplus on
 extern "C" int Input_IsDownPressed(int);
@@ -156,44 +138,29 @@ extern "C" int Input_IsUpPressed(int);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -203,17 +170,17 @@ extern "C" int Input_IsUpPressed(int);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -223,11 +190,9 @@ extern "C" int Input_IsUpPressed(int);
 
 #pragma dont_inline on
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
-
 
 #pragma optimization_level reset
 
@@ -241,16 +206,11 @@ extern "C" int Input_IsUpPressed(int);
 
 #pragma function_align reset
 
-
-extern void Task_Start(void *, void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 extern void Sound_Post(int);
-
 
 extern int Input_IsCancelPressed(int);
 extern int Input_IsUpPressed(int);
@@ -258,31 +218,23 @@ extern int Input_IsDownPressed(int);
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
 
-
 #pragma opt_loop_invariants off
 
 #pragma opt_loop_invariants reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 extern int Input_IsAcceptPressed(int);
-extern void Sound_Post(int);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 /* Prepares the question of saving the story. */
 void *SuccessSaveTask_Create(void *arg0) {
@@ -293,7 +245,6 @@ void *SuccessSaveTask_Create(void *arg0) {
     return arg0;
 }
 
-extern s32 lbl_1_bss_B9B0[2];
 /* Destroys the save question. */
 void* SuccessSaveTask_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -350,7 +301,6 @@ void SuccessSaveTask_Update(u8 *p) {
     }
 }
 
-extern void *lbl_1_data_5A4B4[];
 #pragma push
 #pragma peephole off
 void Popup_SetCursorValue(u8 *arg0, int arg1);
@@ -917,7 +867,6 @@ extern "C" void SuccessPlaceMenu_DestroyParts(void *arg0) {
     }
 }
 #pragma cplusplus reset
-
 
 extern void SuccessPlaceMenu_BlinkCursor(void);
 extern void SuccessPlaceMenu_DrawCursor(void);

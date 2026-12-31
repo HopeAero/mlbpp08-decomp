@@ -1,7 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
 typedef void (*VF214AF8_0)(void *);
@@ -10,7 +9,6 @@ typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
 #define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern void Pane_SetPosXY(void *, f32, f32);
 extern void Pane_Create(void *);
-
 
 #include "item_data.h"
 const s32 lbl_1_rodata_1A160[2] = { 0x104B, 0 };
@@ -51,11 +49,9 @@ extern void Pane_SetPos(void *, void *);
 extern u8 lbl_1_bss_BA58[];
 extern void *Memory_New(s32);
 
-
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
 extern void Pane_SetRect(void *, void *);
 extern void Pane_SetClipping(void *, s32);
-
 
 #pragma dont_inline on
 
@@ -67,7 +63,6 @@ extern void Pane_SetClipping(void *, s32);
 
 #pragma fp_contract off
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -85,13 +80,10 @@ extern void Pane_SetClipping(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 
@@ -108,35 +100,27 @@ extern void Pane_Create(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 void *Memory_New(s32);
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -144,35 +128,21 @@ void *Memory_New(s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
-
 
 extern "C" void Pane_SetRoot(void *, int);
 
-
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -182,17 +152,17 @@ extern "C" void Pane_SetRoot(void *, int);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -202,11 +172,9 @@ extern "C" void Pane_SetRoot(void *, int);
 
 #pragma dont_inline on
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
-
 
 #pragma optimization_level reset
 
@@ -220,36 +188,26 @@ extern "C" void Pane_SetRoot(void *, int);
 
 #pragma function_align reset
 
-
-extern void *Memory_New(s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 
-
 #pragma cplusplus reset
-
 
 #pragma opt_loop_invariants off
 
 #pragma opt_loop_invariants reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -260,7 +218,6 @@ extern void *Button_Create(void);
 extern void Button_SetPicture(void *, void *, void *);
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, void *, void *);
-
 
 #pragma cplusplus on
 struct VObj_214050 {
@@ -273,14 +230,12 @@ struct VObj_214050 {
 
 #pragma cplusplus reset
 
-
 extern void SuccessLovePage_Build(void *);
 extern u32 SuccessLovePage_Slide(void *, int);
 
 extern u32 SuccessLovePage_Slide(void*, int);
 
 extern u32 SuccessLovePage_Slide(void*, int);
-
 
 #pragma cplusplus on
 
@@ -372,6 +327,5 @@ extern "C" void SuccessLovePage_Build(void *arg0) {
     p->xF0->v10(1);
 }
 #pragma cplusplus reset
-
 
 const f32 lbl_1_rodata_1A180[2] = { 1.0f, 0.0f };

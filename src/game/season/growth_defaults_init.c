@@ -4,8 +4,6 @@
 
 extern s32 lbl_1_data_15E0B0;
 extern s32 lbl_1_bss_22958[28];
-extern s32 lbl_1_data_15E0B0;
-extern s32 lbl_1_bss_22958[28];
 void Growth_InitDefaultValues(void) {
     s32 v = lbl_1_data_15E0B0;
     lbl_1_bss_22958[0] = v;

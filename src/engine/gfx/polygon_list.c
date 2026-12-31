@@ -27,12 +27,6 @@ static inline void fn_80053CB0_SetMtx(f32 *dst, f32 d3, f32 d2, f32 d1, f32 d0, 
 }
 
 typedef struct {
-    s32 type;
-    s32 pad[3];
-    f32 m[16];
-} Fn80053D80Obj;
-
-typedef struct {
     f32 x, y, z, w;
 } UnkVec4f53CB0;
 
@@ -150,8 +144,6 @@ void Polygon_SetCorners(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4) 
 
 extern void Vec_Subtract(f32 *, f32 *, f32 *);
 extern void Vec_NormalizeSelf(f32 *);
-extern const f32 lbl_8031BEF8;
-extern const f32 lbl_8031BEFC;
 extern const f32 lbl_8031BF00;
 #pragma fp_contract off
 void Polygon_CalcNormal(f32 *arg0) {
@@ -332,7 +324,5 @@ s32 PolygonList_AddPolygon(List800541A4 *list, const Item800541A4 *src) {
     list->dirty = 1;
     return list->count;
 }
-
-
 
 void *lbl_801567E8[4] = { 0, 0, (void *)Polygon_Destroy, 0 };

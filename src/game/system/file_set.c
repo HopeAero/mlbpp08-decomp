@@ -46,8 +46,6 @@ static inline void D890C_Delete(D890C_Object *obj) {
 extern void *Memory_NewInHeap(u32, int);
 typedef struct D6A64_Obj { void *vtbl; int list[4]; } D6A64_Obj;
 void *FileSet_Create(D6A64_Obj *);
-extern void fn_800224E4(void *, s32);
-extern void UpdateTask_OnMessage(void *, void *);
 extern u8 lbl_1_data_15AE4[12];
 extern u8 lbl_1_data_15ACC[12];
 extern u8 lbl_1_data_15AB4[12];
@@ -55,13 +53,6 @@ extern u8 lbl_1_data_15A9C[12];
 extern u8 lbl_1_data_15A84[12];
 extern u8 lbl_1_data_15AFC[12];
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
-extern void Task_Kill(void *);
-extern s32 MainSavePort_New(void *, s32);
-extern void PitchChart_Detach(void *);
-extern u8 lbl_1_data_14B80[120];
-extern u8 lbl_1_data_14C38[136];
 extern void *lbl_1_data_14D08[];
 extern void FileTree_Clear(void *);
 void FileTree_Init(void *);
@@ -79,65 +70,6 @@ void *fn_1_D794C(void *, int);
 class D7A2CObj {
 public:
     virtual void m0(); virtual void m1(); virtual void m2(); virtual void *vf14();
-};
-class D67CC_Obj {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual s32 check();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5C();
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6C();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7C();
-    virtual void vf80();
-    u8 pad[0x34];
-    s32 state;
-};
-class D3B24_Window {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(f32, f32);
-};
-class D2EC8_Obj {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(unsigned int);
 };
 class D5DE0_Obj {
 public:
@@ -196,7 +128,6 @@ public:
     s32 unk54;
 };
 #pragma cplusplus reset
-extern void *lbl_1_data_14928[];
 extern const f32 lbl_1_rodata_CDB8[];
 static inline f32 D3B24_itof(s32 v) {
     union { double d; u32 w[2]; } u;
@@ -211,244 +142,18 @@ static inline f32 D3B24_itofk(const f32 *k, s32 v) {
     return (f32)(u.d - *(const double *)&k[14]);
 }
 #define D3B24_ITOFK(k, v) (cv.w[0] = 0x43300000, cv.w[1] = (u32)(v) ^ 0x80000000, (f32)(cv.d - *(const double *)&(k)[14]))
-extern const f32 lbl_1_rodata_CDDC[];
-extern const f32 lbl_1_rodata_CDC8[];
-extern const f32 lbl_1_rodata_CE00[];
-extern const f32 lbl_1_rodata_CE3C[];
-typedef struct { f32 x; f32 y; } D38CC_Pos;
-extern D38CC_Pos lbl_1_data_14968[39];
-extern s32 ListCursor_GetFirstRow(void *);
-extern void Node3D_SetChanged(void *, s32);
-extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
-extern void Camera_SetEye(void *, void *);
-extern void Camera_SetTarget(void *, void *);
-extern unsigned int Node_IsVisible(void *);
-void Screen_SetQuadTiltX(void *, f32);
-extern void TexQuad_Show(void *, s32);
 typedef struct __attribute__((aligned(16))) {
     f32 r, g, b, a;
 } D3B24_Color;
-extern D3B24_Color *Math_SetFourFloats(D3B24_Color *, f32, f32, f32, f32);
-typedef struct {
-    u8 pad0[0x6C8];
-    u32 flags;
-    f32 x, y;
-    u8 pad6D4[0x24];
-    s32 selected[2];
-    u8 pad700[0xC];
-    s32 order[39];
-    void *tiles[63];
-    void *background;
-    void *overlay;
-    void *name[39];
-    void *dot[39];
-    void *link[50];
-    void *rings[5];
-    void *unkAC0;
-    void *toDot;
-    void *placeMark;
-    void *plane;
-    void *clouds[18];
-    u8 padB18[0xF8];
-    void *panel;
-    void *digits[3];
-    u8 padC20[0x6C];
-    void *textures[2];
-    void *palette;
-    u8 padC98[0x2A8];
-    void *window;
-    void *image;
-    u8 padF48[0x108];
-    void *scrollbar;
-    void *cursorFrame;
-} D3B24_State;
-extern void *TexQuad_New(void *, void *, void *, s32, D3B24_Color *, D3B24_Color *, D3B24_Color *, D3B24_Color *);
-extern void Screen_AttachNode(void *, void *);
-extern void Camera_SetLookAt(void *, f32 *, f32 *, f32 *);
-extern void *FileData_LoadTexture(s32, u32);
-extern void *FileData_LoadPalette(s32, u32);
-extern void TexQuad_SetSize(void *, f32, f32);
-extern void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
-extern void Quad_SetX(void *, f32);
-extern void Quad_SetY(void *, f32);
-extern void Quad_SetScaleX(void *, f32);
-extern void Quad_SetScaleY(void *, f32);
-extern f32 fn_1_CF020(void *);
-extern void Screen_SetQuadHeight(void *, f32);
-extern u32 lbl_1_data_14AA0[39];
-extern void TexQuad_SetMode(void *, s32);
-extern void Screen_SetQuadAlpha(void *, f32);
-extern void Node3D_SetY(void *, f32);
-extern void TexQuad_SetIgnoreParent(void *, s32);
-extern void ListCursor_SetOrientation(void *, s32);
-extern void fn_1_C7D24(void *, s32);
-extern void fn_1_C7D2C(void *, s32);
-extern void ListCursor_SetScrollByLine(void *, s32);
-extern void ListCursor_SetCount(void *, s32);
-extern void ListCursor_SetColumns(void *, s32);
-extern void ListCursor_SetVisibleColumns(void *, s32);
-extern void ListCursor_SetVisibleRows(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void *Screen_CreatePanel(void *, s32);
-extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetClipping(void *, s32);
-extern void Pane_SetRectTransformed(void *, s32);
-extern f32 *Math_SetRect(f32 *, f32, f32, f32, f32);
-extern void Pane_SetTreeRect(void *, f32 *);
-extern void *Surf_Create(s32, void *, s32, void *, s32);
-void Surf_SetQuadTexture(void *, int, u8);
-extern void Surf_SetQuadUv(void *, s32, s16, s16, s16, s16);
-extern void Surf_SetQuadRect(void *, s32, s16, s16, s16, s16);
-extern void Surf_SetQuadCount(void *, s32);
-extern void *fn_1_B9BC8(void *);
-extern void Picture_SetData(void *, void *);
-extern void Picture_SetLinearFilter(void *, s32);
-extern void Pane_SetScaleXY(void *, f32, f32);
-extern void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-extern void ScrollBar_SetPos(void *, f32, f32);
-extern void *CursorFrame_New(void *, s32);
-extern void CursorFrame_SetKind(void *, s32);
-extern void CursorFrame_SetSize(void *, f32, f32);
-s32 TravelMap_ReadTestButton(void *);
-
 
 #pragma cplusplus on
-struct DayMap_Panel {
-    virtual ~DayMap_Panel();
-    virtual void v0C();
-    virtual void setVisible(s32);
-    u8 pad4[0xDC];
-};
 struct DayMap_Sprite {
     virtual ~DayMap_Sprite();
 };
-typedef struct {
-    void *vtbl;
-    u8 pad4[0x3C];
-    u8 scene[0x100];
-    u8 camera[0x2C0];
-    u8 overlayCamera[0x2C0];
-    s32 parentLayer;
-    s32 unk6C4;
-    s32 flags;
-    f32 fromX;
-    f32 fromY;
-    f32 toX;
-    f32 toY;
-    f32 dx;
-    f32 dy;
-    s32 dotCount;
-    s32 viewMode;
-    s32 step;
-    s32 tripStep;
-    s32 tripTimer;
-    s32 selected[2];
-    u8 loopTrips;
-    f32 x;
-    f32 y;
-    s32 order[39];
-    void *tiles[63];
-    void *background;
-    void *overlay;
-    void *name[39];
-    void *dot[39];
-    void *link[50];
-    void *rings[5];
-    void *unkAC0;
-    void *toDot;
-    void *placeMark;
-    void *plane;
-    void *clouds[18];
-    u8 padB18[8];
-    u8 digitsNode[0xF0];
-    void *panel;
-    void *digits[3];
-    u8 placeCursor[0x80];
-    u8 listPane[0xE0];
-    u8 listClip[0xE0];
-    u8 listScroll[0xE0];
-    void *window;
-    void *image;
-    u8 padF48[8];
-    u8 listPicture[0x100];
-    void *scrollbar;
-    void *cursorFrame;
-    s32 cloudState[18];
-    s32 cloudWait[18];
-    f32 cloudDx[18];
-    f32 cloudDy[18];
-    f32 cloudAlpha[18];
-    u8 ringOn[5];
-    f32 ringTime[5];
-    s32 ringWait;
-    u8 hideMark;
-    f32 scrollTargetY;
-    f32 scrollStep;
-    u8 isScrolling;
-    f32 unk11F0;
-    f32 digitsTimer;
-} DayMap;
 extern "C" {
-extern s32 Random_GetRange(s32, s32);
-extern f32 Random_GetFloatRange(f32, f32);
-void Screen_SetQuadDepthScale(void *, f32);
-f32 Quad_GetX(void *);
-f32 Screen_GetQuadHeight(void *);
-extern void *UpdateTask_Create(void *);
-extern u8 lbl_1_data_14B3C[];
-extern void Scene_Init(void *);
-extern void Camera_Create(void *);
-extern void Node3D_Init(void *);
-extern void ListCursor_Create(void *);
-extern void Pane_Create(void *);
-extern void Picture_Create(void *);
-f32 TravelMap_GetPlaceX(void *, s32);
-f32 TravelMap_GetPlaceY(void *, s32);
-extern void ListCursor_SetIndex(void *, s32);
-void TravelMap_ScrollList(DayMap *, f32);
-extern void Pane_SetY(void *, f32);
-extern s32 ListCursor_GetLastVisibleRow(void *);
-extern void ScrollBar_SetPosition(void *, s32, s32);
-f32 Math_Sqrt(f32);
 
-extern void Picture_Destroy(void *, s32);
 extern void Pane_Destroy(void *);
-extern void ListCursor_Destroy(void *, s32);
-extern void Node3D_Destroy(void *, s32);
-extern void Camera_Destroy(void *, s32);
-extern void Scene_Destroy(void *, s32);
-extern void UpdateTask_Destroy(void*, int);
 extern void Memory_Delete(void*);
-void TravelMap_GoToPlace(DayMap *, s32, s32);
-void TravelMap_UpdateName(void *, void *, s32);
-void TravelMap_SetCamera(void *, f32, f32);
-extern f32 Pane_GetY(void *);
-extern void Pane_AddY(void *, f32);
-extern s32 Input_IsUpPressed(s32);
-extern s32 Input_IsDownPressed(s32);
-extern s32 Input_IsDeletePressed(s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
-extern void ListCursor_MoveUp(void *);
-extern void ListCursor_MoveDown(void *);
-extern s32 ListCursor_GetIndex(void *);
-extern s32 ListCursor_GetCount(void *);
-extern void Pane_SetX(void *, f32);
-extern s32 ListCursor_GetVisibleRow(void *);
-extern f32 Math_SinFloat(f32);
-void TravelMap_PickNextTrip(DayMap *);
-extern s32 TexQuad_IsVisible(void *);
-f32 Quad_GetScaleX(void *);
-void TravelMap_UpdateMark(DayMap *);
-void TravelMap_UpdateRings(DayMap *, f32, f32);
-void TravelMap_UpdateClouds(DayMap *);
-void TravelMap_TurnDigits(DayMap *);
-s32 TravelMap_StartView(DayMap *);
-s32 TravelMap_UpdateView(DayMap *);
-s32 TravelMap_IsMarkShown(DayMap *);
-void *TravelMap_Create(DayMap *, s32, s32, s32);
-void TravelMap_LayTrip(DayMap *, s32, s32);
-void TravelMap_Build(DayMap *);
 }
 #pragma cplusplus reset
 
@@ -477,36 +182,10 @@ void TravelMap_Build(DayMap *);
 
 #define MINF(a, b) (((b) > (a)) ? (a) : (b))
 #define MAXF(a, b) (((a) < (b)) ? (b) : (a))
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
-s32 Engine_GetPad(void);
-void **PadManager_GetMergedPad(s32, s32);
-#pragma cplusplus on
-class D2754_Obj {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18(s32);
-};
-
-#pragma cplusplus reset
-
 #pragma dont_inline reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-extern f64 sqrt(f64);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma push
 #pragma opt_common_subs off
@@ -520,9 +199,6 @@ extern f64 sqrt(f64);
 #pragma dont_inline on
 
 #pragma pop
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma pop
 
@@ -539,14 +215,11 @@ typedef struct D3B24_Rect { f32 v[4]; } __attribute__((aligned(16))) D3B24_Rect;
 #pragma cplusplus  on
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" void SaveJob_WaitWrite(D5DE0_Obj *);
-extern "C" void SaveJob_WaitRead(D5DE0_Obj *);
 struct X38D5BC0 { u8 pad[0x38]; s32 x38; };
 struct V5BC0 : public D5DE0_Obj {
     virtual void v70();
     virtual void v74();
 };
-extern "C" void MainSavePort_StartRead(void *, s32, s32, s32);
 extern u8 lbl_1_bss_7328[];
 static inline int Busy5BC0(V5BC0 *p) {
     int busy = 0; if ((*(X38D5BC0 **)((u8 *)p + 0x38))->x38 != 4 || lbl_1_bss_7328[0] != 0) busy = 1; return busy;
@@ -561,50 +234,11 @@ static inline int Busy5BC0(V5BC0 *p) {
 
 #pragma pop
 
-extern "C" s32 SavePort_GetResult(void *);
-
-typedef struct {
-    u8 pad0[0x38];
-    s32 unk38;
-} D6280_Child;
-
-typedef struct {
-    u8 pad0[0x38];
-    D6280_Child *child;
-    u8 pad3C[0x54 - 0x3C];
-    s32 step;
-    s32 side;
-    s32 results[2];
-} D6280_Obj;
-
 extern u8 lbl_1_bss_7328[];
-extern "C" s32 SavePort_SelectChannel(void *, s32);
-extern "C" int MainSavePort_StartCheck(void *);
 
 #pragma cplusplus on
 
 #pragma cplusplus off
-
-#pragma cplusplus on
-extern "C" void HomeMenu_SetBlocked(s32);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -636,7 +270,6 @@ extern "C" void FileSet_Delete(void *obj) {
     }
 }
 #pragma cplusplus reset
-
 
 extern void FileSet_FreeAll(void *);
 extern void *lbl_1_data_14CC0[];
@@ -774,7 +407,6 @@ void Scene_UpdateFileSet(u8 *self, const s32 *ids, const s32 *mode) {
 }
 #undef INS
 
-
 int FileMap_AreSame(void *arg0, void *arg1);
 /* Tells whether two places of a table of files are not the same. */
 int FileMap_AreDifferent(void *arg0, void *arg1) {
@@ -793,9 +425,7 @@ void FileMap_SetPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
 int fn_1_D6F28(int* arg0) { return *arg0; }
 
-extern void *Engine_GetFiles(void);
 extern int FileLoader_Request(void *, int);
-extern void FileLoader_Release(void *, int);
 int FileTree_GetNext(int);
 void FileMap_Insert(int *, void *, int *, int *);
 void fn_1_D7788(void *);
@@ -812,9 +442,6 @@ int *FileMap_MoveNext(int *arg0) {
     return arg0;
 }
 typedef struct { u8 b[0x10]; } L_D6F74;
-s32 MatchLoad_Get(void);
-void SeasonSceneFiles_AddSharedFiles(void *);
-void FileList_AddLifeFiles(void *);
 #define INS(t, p) FileMap_Insert(&t, &list, (int *)(p), (int *)(p))
 /* Frees the files of the set that are not in the list given, without loading any. */
 void FileSet_FreeOthers(u8 *self, const s32 *ids, const s32 *mode) {
@@ -889,7 +516,6 @@ void FileSet_FreeOthers(u8 *self, const s32 *ids, const s32 *mode) {
     }
 }
 #undef INS
-
 
 /* Asks for every file of a list that is not in the set yet. */
 int FileSet_AddList(s32 arg0, int *arg1) {

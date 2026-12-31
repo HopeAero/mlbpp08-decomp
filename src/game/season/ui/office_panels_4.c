@@ -7,7 +7,6 @@ struct VObj69503C { virtual void vf8(int); };
 struct Ent69503C { s32 unk0; VObj69503C *a; VObj69503C *b; VObj69503C *c; };
 #pragma cplusplus reset
 
-
 extern void *OfficeStandingsWidgetList_GetEntry(void *arg0, void *arg1);
 void Math_ClearVec4(f32 *);
 void Layout_LoadPoint(void *, s32, s32);
@@ -49,16 +48,12 @@ extern void *lbl_1_data_15F368[];
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void NumberText_SetColor(void *, s32);
 
-
 #pragma dont_inline on
-
 
 #pragma optimize_for_size off
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline reset
-
 
 #pragma optimize_for_size reset
 extern s32 Season_GetUserTeam();
@@ -68,20 +63,15 @@ extern s32 Season_GetUserTeam();
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma fp_contract off
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -95,7 +85,6 @@ extern s32 Season_GetUserTeam();
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 extern void Picture_Load(void *, s32, u32);
 extern void Pane_AddY(void *, f32);
 #pragma cplusplus on
@@ -103,12 +92,10 @@ extern void Pane_AddY(void *, f32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
-
 
 extern void *OfficeDivisionStandings_Destroy(u8 *arg0, s32 arg1);
 extern void *OfficeStandingsValueList_DestroyBlockChain(void *, s32);
@@ -128,35 +115,24 @@ extern void Pane_ClearChanged(void);
 extern void Pane_StartClip(void);
 extern void Pane_EndClip(void);
 
-
 void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 void *Picture_Create(void *);
 void Screen_AttachNode(void *, void *);
-void Pane_SetRoot(void *, s32);
-
-
-void Math_ClearVec4(f32 *);
-void Layout_LoadPoint(void *, s32, s32);
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
-
 
 /* Initializes the standings panel and its two row lists. */
 void *OfficeDivisionStandings_Init(void *arg0, void *arg1, void *arg2)
@@ -274,8 +250,6 @@ int OfficeStandingsWidgetList_ClearStorage(void *arg0) {
 #pragma inline_depth(8)
 typedef struct { f32 v[4]; } V6952B0 __attribute__((aligned(16)));
 typedef struct { s32 x0; void *a; void *b; void *c; u8 f; } E6952B0;
-void Screen_AttachNode(void *, void *);
-void Math_ClearVec4(f32 *);
 void Screen_CreatePanel(void);
 void Panel_SetOpacity(void *, f32);
 void NumberText_SetAlign(void *, s32);
@@ -286,13 +260,6 @@ void OfficeDivisionStandings_GetEmblemPosition(f32 *arg0, s32 arg1);
 void OfficeDivisionStandings_GetValuePosition(f32 *arg0, s32 arg1);
 void OfficeDivisionStandings_GetFrameSize(f32 *arg0, s32 arg1);
 void *NumberText_Create(void *, s32, s32);
-void NumberText_SetColor(void *, s32);
-s32 Pane_SetPos(void *);
-void Pane_SetRoot(void *, s32);
-void *Pane_Create(void *);
-void Picture_Load(void *, s32, u32);
-void *Picture_Create(void *);
-void *Memory_New(u32);
 extern u32 lbl_1_data_15F360;
 extern u32 lbl_1_data_15F364;
 #pragma cplusplus on
@@ -368,7 +335,6 @@ s32 OfficeDivisionStandings_Build(u8 *self, void *a) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 int OfficeStandingsWidgetList_AppendToStorage(void *arg0, void *arg1) {
     return OfficeStandingsWidgetList_Append(arg0, arg1);
 }
@@ -381,7 +347,6 @@ void OfficeDivisionStandings_AddValue(u8 *arg0, void *arg1) {
 void OfficeStandingsValueList_AppendToStorage(void *arg0, void *arg1) {
     ((void (*)(void *, void *))OfficeStandingsValueList_Append)(arg0, arg1);
 }
-
 
 /* Positions the child holding the division standings artwork. */
 void OfficeDivisionStandings_SetPanelPosition(u8 *arg0) {
@@ -406,7 +371,6 @@ typedef struct { s32 x0; s32 type; f32 f8; } Q695524;
 typedef struct { s32 a, b; } It695524;
 void StandingsRow_GetTeam(void);
 void SeasonTeamLogo_SetTeam(void *, s32, s32);
-s32 Season_GetUserTeam();
 int OfficeStandingsValueList_ClearStorage(void *arg0);
 void OfficeStandingsWidgetList_CursorEnd(void *arg0, int *arg1);
 void OfficeStandingsValueList_CursorEnd(void *arg0, void *arg1);
@@ -414,11 +378,7 @@ void OfficeDivisionStandings_GetRowStep(void *arg0);
 void OfficeDivisionStandings_GetHighlightPosition(f32 *arg0, s32 arg1);
 void OfficeDivisionStandings_GetValuePosition(f32 *arg0, s32 arg1);
 void OfficeDivisionStandings_GetWideValuePosition(f32 *arg0, s32 arg1);
-void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetDecimal(void *, s16, s16, s32, s32, s32);
-s32 Pane_SetPos(void *);
-void Pane_AddY(void *, f32);
-void Picture_Load(void *, s32, u32);
 extern u32 lbl_1_data_15F350[];
 #pragma cplusplus on
 class A695524 { public: virtual void m0(); virtual void m1(); virtual void m2(s32); };
@@ -507,7 +467,6 @@ void OfficeDivisionStandings_RefreshRows(void * self_) {
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 /* Tests whether two standings value positions differ. */
 int OfficeStandingsValueList_CursorNotEqual(void) {

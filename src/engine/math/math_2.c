@@ -1,7 +1,6 @@
 /* Functions from 0x80056074 to 0x80056D6C. */
 #include "common.h"
 
-
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
@@ -75,27 +74,21 @@ extern u8 *gGraphics;
 static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x1E40) != 1 && *(s32 *)(r + 0x1E2C) != 2) full = 0; return full; }
 #define IsFullHeight_80055928() Full_80055928(gGraphics)
 
-
 #pragma cplusplus off
 #pragma pop
 
-
 #pragma fp_contract off
 #pragma fp_contract reset
-
 
 #pragma fp_contract off
 #pragma fp_contract reset
 #pragma push
 #pragma cplusplus on
 
-
 extern "C" {
-extern u8 *gGraphics;
 }
 
 #pragma pop
-
 
 typedef struct Vec4f {
     f32 x;
@@ -104,10 +97,7 @@ typedef struct Vec4f {
     f32 w;
 } Vec4f;
 
-
 extern s32 Buttons_DestroyBase(s32 arg0, s32 arg1);
-extern u8 gSoundHeapBuffer[];
-
 
 /* A sister of the next two functions that nobody calls: the linker removed it. FAKEMATCH: it is not in the game. Only the order of
    the constants tells that it was here, and that it turned signed numbers into the two scales below; its arguments are a guess. */
@@ -199,7 +189,6 @@ s32 Math_AreVec4Equal(void *arg0, void *arg1) {
     return xyzw;
 }
 
-
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) VecA_80056398;
 
 #pragma push
@@ -248,12 +237,8 @@ s32 Buttons_DestroyBase(s32 arg0, s32 arg1) {
 }
 void *lbl_801568E8[4] = { 0, 0, (void *)Buttons_DestroyBase, 0 };
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
-
-
 
 #pragma push
 #pragma inline_depth(1)

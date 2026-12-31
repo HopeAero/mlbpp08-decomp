@@ -1,7 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-
 #pragma cplusplus on
 struct DtorBAD98 { virtual void vf08(s32); };
 #pragma cplusplus reset
@@ -13,11 +12,7 @@ extern void Picture_Create(void *);
 void *PauseStats_Create(void *);
 void PauseStats_Build(void *, void *);
 
-
 extern void Pane_SetPosXY(void *, f32, f32);
-
-extern void Pane_SetPosXY(void *, f32, f32);
-
 
 extern void *Memory_NewInHeap(u32, s32);
 extern void Screen_AttachNode(void *, s32);
@@ -30,9 +25,6 @@ extern void* Task_Start(void*, void*, s32);
 extern u8 *gMatch;
 extern void Pane_SetRoot(void *, s32);
 
-extern void Pane_Create(void *);
-extern void Picture_Create(void *);
-extern void UpdateTask_Create(void *);
 extern void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, s32);
@@ -71,7 +63,6 @@ extern void PauseStats_UpdateShown(void *);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 /* Creates the panel of numbers seen while a match of Season or MLB Life is paused. */
 void *PauseStats_New(void *arg0, void *arg1) {
     void *p = Memory_NewInHeap(0xD90, 1);
@@ -85,12 +76,8 @@ void *PauseStats_New(void *arg0, void *arg1) {
     return p;
 }
 #pragma function_align 4
-extern void UpdateTask_Create(void *);
 extern void StepState_Create(void *);
-extern void Pane_Create(void *);
-extern void Picture_Create(void *);
 extern void StepState_Set(void *, s32);
-extern s32 Match_IsLifeMode(void);
 /* panel with the season numbers of the batter or the pitcher, with pages that slide sideways */
 #pragma cplusplus on
 struct Part_BCCAC { virtual void vf08(); virtual void vf0C(); virtual void show(s32 visible); };
@@ -241,7 +228,6 @@ extern "C" void *PauseStats_Create(void *arg0) {
 #pragma pop
 #pragma cplusplus reset
 #pragma function_align reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -807,7 +793,6 @@ extern "C" void PauseStats_RefreshBatter(void *arg0) {
 #pragma pop
 #pragma cplusplus reset
 
-
 /* Works out the batting average of a player this season. */
 unsigned int Player_GetSeasonAverage(void) { return SeasonStats_CalcAverage((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
 
@@ -981,7 +966,6 @@ extern "C" void PauseStats_RefreshPitcher(void *arg0) {
 #pragma pop
 #pragma cplusplus reset
 
-
 /* Tells how many matches a pitcher has won this season. */
 void Player_GetSeasonWins(void) { SeasonPitching_GetWins(Player_GetSeasonStatsById()); }
 
@@ -994,7 +978,6 @@ void Player_GetSeasonLosses(void) { SeasonPitching_GetLosses(Player_GetSeasonSta
 /* Reads the losses from the pitching record of a season. */
 u32 SeasonPitching_GetLosses(void *arg0) { return (*(u32 *)arg0 >> 12) & 0x3FF; }
 
-void* Player_GetSeasonStatsById(void);
 extern unsigned int SeasonPitching_GetSaves(unsigned int* arg0);
 /* Tells how many matches a pitcher has saved this season. */
 void Player_GetSeasonSaves(void) { SeasonPitching_GetSaves(Player_GetSeasonStatsById()); }
@@ -1004,7 +987,6 @@ unsigned int SeasonPitching_GetSaves(unsigned int* arg0) {
     return arg0[2] >> 22;
 }
 
-void* Player_GetSeasonStatsById(void);
 int SeasonPitching_CalcEra(void*);
 /* Works out the earned run average of a pitcher this season. */
 void Player_GetSeasonEra(void) { SeasonPitching_CalcEra(Player_GetSeasonStatsById()); }
@@ -1036,9 +1018,7 @@ int Math_LimitTop(int a, int b) {
     }
     return b;
 }
-s16 *Layout_GetPlace(s32, s32);
 s16 *Layout_GetArea(s32, s32);
-void Pane_SetPosXY(void *, f32, f32);
 void Pane_SetX(void *, f32);
 void Pane_SetY(void *, f32);
 f32 Pane_GetWorldX(void *);
@@ -1191,14 +1171,6 @@ s32 PauseStats_IsAllowed(void) {
     return 0;
 }
 
-
-extern void *SeasonStats_GetHits(void *);
-extern void *Stats_CalcRate(void *, u32);
-extern s32 Match_IsSeasonMode(void);
-extern s32 Match_IsLifeMode(void);
-extern void MatchLoad_Get(void);
-extern s32 MatchLoad_IsInQuickPlay(void);
-extern s32 fn_1_8B374(void *);
 extern void PauseStats_UpdateHidden(void *);
 extern void PauseStats_UpdateShown(void *);
 

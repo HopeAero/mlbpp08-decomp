@@ -77,7 +77,6 @@ struct V595898 {
     virtual void vf48(); virtual void vf4C();
 };
 #pragma cplusplus reset
-typedef struct { void *vt; u8 pad[0xd8]; s32 a; s32 b; float c; } Obj595474;
 extern const s32 lbl_1_rodata_3BF98[];
 extern void *lbl_1_data_14CF68[];
 void *RankNumber_Create(void *arg0);
@@ -132,7 +131,6 @@ void RankNumber_Place(void *arg0) {
 
 extern void NumberText_SetColor(void *, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern const f32 lbl_1_rodata_3BF88;
 #pragma opt_common_subs off
 void RankNumber_SetRank(void *arg0, s32 arg1) {
     if (arg1 == 1) {
@@ -499,14 +497,11 @@ extern "C" void CellStrip_AddCells(u8 *self, s32 arg1, s32 arg2, f32 *pos, s32 n
 }
 #pragma cplusplus reset
 
-
 int CellBoxList_IsEmpty(int *arg0) {
     return !CellBoxList_GetSize(arg0);
 }
 
 extern int CellBoxList_Append();
-typedef struct { int unk0; int unk4; int unk8; int items[1]; } Obj5951D8Buf;
-typedef struct { int unk0; int count; int unk8; int idx; int unk10; int unk14; Obj5951D8Buf *buf; } Obj5951D8;
 s32 *CellBoxList_GetEntry();
 void CellBoxList_Add(void *arg0) {
     CellBoxList_Append(arg0);
@@ -644,8 +639,6 @@ extern "C" int CellBoxList_Clear(void *arg0) {
 #pragma cplusplus reset
 
 extern void *Memory_NewInHeap(s32, s32);
-extern const s32 lbl_1_rodata_3BF98[];
-extern void *lbl_1_data_14CF68[];
 int CellBoxList_AddBlock(void *arg0) {
     void *node = Memory_NewInHeap(0x10c, 1);
     if (node != 0) {

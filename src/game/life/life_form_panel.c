@@ -73,7 +73,6 @@ extern void fn_1_D8B7C(void *, s32);
 #include "unk8003E330.h"
 #include "pair.h"
 
-
 #pragma cplusplus on
 struct Obj48E {
     virtual void vf08();
@@ -89,10 +88,6 @@ extern void LifeInputPanel_KeepChoice(void *);
 extern void Task_Start(void *, void *, s32);
 void* Memory_New(s32);
 extern void Screen_AttachNode();
-
-
-extern void Memory_Delete(void*);
-
 
 s32 Pane_SetPosXY();
 u32 LifeFormPanel_CountMostForms(void);
@@ -399,7 +394,6 @@ extern "C" void LifeFormPanel_Build(Screen47F *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 /* Hides or shows the frame over the chosen form. */
 extern "C" void LifeFormPanel_HideCursor(char *arg0) {
@@ -420,7 +414,6 @@ void *LifeFormList_GetAt(void *, u32);
 extern s32 ListCursor_GetRow(void *);
 extern s32 ListCursor_GetColumn(void *);
 extern s32 ListCursor_GetVisibleRow(void *);
-extern s32 Pane_SetPosXY();
 void PackedPlayer_SetPitchingForm(void *, u16);
 void PackedPlayer_SetBattingForm(void *, u16);
 /* Opens the panel of the form at the groups, or at the forms when coming back. */
@@ -571,7 +564,6 @@ extern "C" void LifeFormPanel_Update(u8 *self)
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 extern void **PanelPictureList_At(void *, u32);
 
 /* Gives one of the groups of forms shown. */
@@ -619,7 +611,7 @@ extern "C" s32 ListCursor_InitGrid(...);
 extern "C" void LifeFormGroupList_GetCount(void);
 #pragma ppc_iro_level 1
 class C4809E0 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
-extern "C" { V4809E0 SeasonLayout_GetPicturePosition(s32, s32); void Math_CopyVec4_F118(V4809E0 *, const V4809E0 *); }
+extern "C" { void Math_CopyVec4_F118(V4809E0 *, const V4809E0 *); }
 extern "C" { u32 PanelPictureList_GetSize(void *); void ScrollBar_Show(void *, s32); }
 #define NB(p) (((u32 (*)(void *))LifeFormGroupList_GetCount)(p))
 #define OBJ(off, i) (*PanelPictureList_At((u8 *)self + off, i))
@@ -695,7 +687,6 @@ extern "C" void LifeFormPanel_ShowGroups(void *self)
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma ppc_iro_level reset
-
 
 /* Tells how many forms a group has. */
 s32 LifeFormList_GetCount(void *arg0) {
@@ -833,7 +824,6 @@ extern "C" void LifeFormPanel_ShowForms(Screen47F *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 /* Shows only the forms near the cursor and hides the others. */
@@ -959,7 +949,6 @@ void LifeFormPanel_FillGroups(void *self_) {
 }
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 /* Leaves the data of one form empty. */
 void LifeForm_Init(void *arg0) {
@@ -1021,7 +1010,6 @@ extern "C" void LifeFormPanel_StartScroll(void *arg) {
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 /* Tells the number written beside a form: 1, 2, 3 inside its group. */
 int LifeFormPanel_GetFormNumber(int a, int c) {

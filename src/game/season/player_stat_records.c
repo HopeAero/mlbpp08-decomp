@@ -3,7 +3,6 @@
 
 typedef void (*ScreenCallback)(void);
 
-
 typedef void (*StatCallback)(void);
 typedef struct {
     StatCallback callbacks[6];
@@ -11,23 +10,8 @@ typedef struct {
     s32 id;
 } StatEntry;
 
-struct Rod12 { u32 a, b, c; };
 struct Pair8 { s32 a, b; };
-struct Rod16 { u32 a, b, c, d; };
 #pragma cplusplus on
-struct V5B1644A { virtual void vf08(); virtual void vf0C(void *, s32); virtual void vf10(int); virtual void vf14(f32); virtual void vf18(void *); };
-struct V5B1644B { virtual void vf08(); virtual void vf0C(f32); virtual void vf10(); virtual void vf14(f32); virtual void vf18(void *); };
-#pragma cplusplus reset
-extern const f32 lbl_1_rodata_3C660[4];
-extern struct Rod16 lbl_1_bss_1ED90;
-extern u8 lbl_1_data_14F404[];
-#pragma cplusplus on
-struct Obj5B1450 { char padFC[0xFC]; void (Obj5B1450::*mFC)(); };
-struct VObj5B13F8 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
 struct VObj5ACE6C {
     virtual void vf08();
     virtual void vf0C();
@@ -105,20 +89,16 @@ int Player_GetFatigue(u16, int);
 void MatchTeam_LoadRunStreaks(u8 *);
 extern const f32 lbl_1_rodata_3C620;
 extern void *FileData_GetAddress(s32, s32);
-extern const f32 lbl_1_rodata_3C5F0;
 extern void *MatchTeam_GetSeasonTeam(void *);
 extern void SeasonStats_StorePlayer(void *, void *);
 void Math_ClearVec4(void *);
 void *ScrollNodeList_GetSlot(void *);
-extern void SeasonAnimatedPicture_IsPlaying(void);
 extern void StatsListDisplay_Destroy(void *, int);
 extern void GridScrollList_Destroy(void *, int);
-extern void *StatsListDisplay_CopyPositioned(void *, void *);
 s32 RowWidgetList_Append();
 s32 *StatsListAttachment_At(void *, u32);
 s32 ColumnWidthList_CopyFrom(s32, s32);
 s32 StatsListAttachment_CopyFrom(s32, s32);
-extern void SeasonAnimatedPicture_PlacePicture(void *, s32, s32, s32);
 extern u8 *gMatch;
 u8 MatchTeam_FindPlayerSlot(void *, void *);
 void *Match_FindPlayerEntry(void *);
@@ -175,7 +155,6 @@ extern s32 gPlayerPostseasonStatsSize;
 s32 *RowWidgetList_GetAt();
 extern u8 *gPlayerPostseasonStats;
 
-
 void* Player_GetSeasonStatsById(void);
 unsigned int fn_1_5AC2E0(unsigned int* arg0);
 extern unsigned int SeasonPitching_GetWalks(void*);
@@ -203,7 +182,6 @@ s32 Stats_CalcRate(s32 a, s32 b) {
     return Math_DivRound10((u32)(a * 10000) / (u32)b);
 }
 #pragma dont_inline reset
-
 
 u32 Math_DivRound10(u32 x) {
     if (x % 10 >= 5) {
@@ -476,7 +454,6 @@ void SeasonStats_StorePlayer(void * self_, void * unused1) {
     }
 }
 #pragma use_lmw_stmw reset
-
 
 void Player_AddSeasonGames(void *arg0, int arg1) { SeasonStats_AddGames((char*)Player_GetSeasonStatsById() + 0x40, arg1); }
 
@@ -975,7 +952,6 @@ unsigned int Player_AddSeasonErrors(void *arg0, int arg1) {
 unsigned int SeasonFielding_AddErrors(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:12; } *p = (void *)arg0; p->b = Math_LimitTop(p->b + arg1, 999); }
 
 extern int Math_LimitTop(int, int);
-extern void *Player_GetSeasonStatsById(void);
 extern void SeasonFielding_AddGamesAtPosition(void *, u32, s32);
 extern void TeamRecord_AddHomeWin(void *);
 extern void TeamRecord_AddRoadLoss(void *);
@@ -1110,7 +1086,6 @@ void TeamRecord_StoreMatch(u8 *arg0, u8 *arg1, void *arg2) {
 #undef V
 #undef G
 #undef M
-
 
 unsigned int SeasonFielding_AddPassedBalls(unsigned int *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:22; } *p = (void *)(arg0 + 2); p->a = Math_LimitTop(p->a + arg1, 999); }
 
@@ -1526,7 +1501,6 @@ s32 StatKind_GetCurrentValue(s32 type, void *arg) {
     }
 }
 
-
 #pragma use_lmw_stmw on
 void *Match_FindPlayerEntry(void *arg0) {
     s32 off;
@@ -1645,7 +1619,6 @@ s32 StatKind_GetMatchValue(s32 kind_, void * p) {
     return r;
 }
 #pragma dont_inline reset
-
 
 int StatKind_AlwaysQualifies(void) { return 1; }
 
@@ -2169,12 +2142,6 @@ u32 Player_GetSeasonPitchesSeen(s32 arg0) {
     return (((u32 *)(gPlayerSeasonStats + gPlayerSeasonStatsSize * diff))[0x50 / 4] >> 8) & 0x3FFF;
 }
 
-typedef struct Ent5AE51C {
-    u8 pad[0x70];
-    u32 a0 : 14; u32 a1 : 14; u32 a2 : 4;
-    u32 b0 : 14; u32 b1 : 14; u32 b2 : 4;
-    u32 c0 : 14; u32 c1 : 17; u32 c2 : 1;
-} Ent5AE51C;
 #pragma dont_inline off
 #pragma inline_depth(8)
 typedef struct { u32 x0 : 14; u32 x1 : 14; u32 x2 : 4; } W5AE51C;
@@ -2430,7 +2397,6 @@ s32 StatKindEntry_GetCareerValue(void **arg0, s32 arg1, void *arg2) {
     return func(arg2);
 }
 
-
 s32 StatKindEntry_GetLastSeasonValue(void **arg0, s32 arg1, void *arg2) {
     s32 (*fn)(void *) = (s32 (*)(void *))arg0[4];
     if (fn == 0) {
@@ -2438,7 +2404,6 @@ s32 StatKindEntry_GetLastSeasonValue(void **arg0, s32 arg1, void *arg2) {
     }
     return fn(arg2);
 }
-
 
 s32 StatKindEntry_IsSeasonQualified(s32 (**arg0)(void *), s32 arg1, void *arg2) {
     return arg0[1](arg2);
@@ -2477,17 +2442,11 @@ void *RowWidgetList_Create(void *arg0) {
     return arg0;
 }
 
-extern u8 lbl_1_data_140858[12];
-extern ScreenCallback lbl_1_data_14F240[];
-extern StatEntry gStatKinds[];
 void StatsListDisplay_ReleaseParts(void *, s32);
 void LifeStatsCells_DestroyTextList(void *, s32);
 void LifeStatsCells_DestroyRowList(void *, s32);
 void TabbedScrollList_Destroy(void *, s32);
 void Memory_Delete(void *);
-void TabbedScrollList_Create(void *);
-void ScrollNodeList_Init(void *);
-void StatsListDisplay_Create(void *);
 void *RowWidgetList_Create(void *arg0);
 u8 *TabbedRowList_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -2893,12 +2852,6 @@ void *CellStripList_Create(void *arg0) {
     return arg0;
 }
 
-extern u8 lbl_1_data_14F33C[12];
-extern u8 lbl_1_data_14F2C0[124];
-void *CellStripList_DestroyBase(void *, int);
-void *GridScrollList_Create(void *);
-void *StatsListDisplay_CreatePositionedList(void *);
-void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 void *CellStripList_Destroy(register void *arg0, register int arg1) {
     if (arg0 != 0) {
@@ -2936,11 +2889,6 @@ struct Obj5AFD30 {
 };
 extern "C" {
     void GridScrollList_Release(void *);
-    void ScrollNodeList_Begin(void *, void *);
-    VObj5AFD30 **ScrollNodeListIter_Deref(void *);
-    void ScrollNodeListIter_Next(void *);
-    void ScrollNodeList_End(void *, void *);
-    int ScrollNodeListIter_NotEqual(void *, void *);
     void CellStripList_Begin(void *, u32);
     s32 *CellStripListIter_Deref(void *);
     void CellStripListIter_Next(s32 *);
@@ -3042,43 +2990,6 @@ struct VObj5B0018_Pad {
     virtual void vf10();
     virtual s32 vf14(s32);
 };
-struct VObj5B0018_Self {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual s32 vf3C();
-};
-extern "C" void GridScrollList_GetNode(void *);
-extern "C" s32 Node_IsVisible(void);
-extern "C" s32 Input_GetControllerType(s32);
-extern "C" void *Engine_GetPad(void);
-extern "C" VObj5B0018_Pad *PadManager_GetRemote(void *, s32);
-extern "C" VObj5B0018_Self *GridScrollList_GetColumnList(void *);
-extern "C" void GridScrollList_Update(void *);
-extern "C" f32 *ColumnWidthList_GetAt(void *, s32);
-extern "C" void *ScrollList_BuildVisibleRange(void *);
-extern "C" void ScrollRangeList_Begin(void *, void *);
-extern "C" void *ScrollListBase_GetContentNode(void *);
-extern "C" void *Pane_GetPos(void *);
-extern "C" void Math_CopyPoint(void *, void *);
-extern "C" u32 *ScrollRangeListIter_Deref(void *);
-extern "C" s32 StatsRowList_GetRowWidget(void *, u32, u32);
-extern "C" void Pane_SetX(void *, f32);
-extern "C" void ScrollRangeListIter_Next(void *);
-extern "C" void ScrollRangeList_End(void *, void *);
-extern "C" s32 ScrollRangeListIter_NotEqual(void *, void *);
-extern "C" s32 ScrollListBase_GetIndex(void *);
-extern "C" void CursorFrame_SetWidth(void *, f32);
 
 extern "C" void ScrollListBase_ClearCustomSteps(void);
 extern "C" void ScrollListBase_Init(void);

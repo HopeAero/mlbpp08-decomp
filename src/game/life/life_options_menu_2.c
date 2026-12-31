@@ -49,17 +49,12 @@ extern s32 YesNoWindow_ReadAnswer(void *);
 extern void Screen_SetState(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
 
-
 extern void Memory_Delete(void *);
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
-extern void *Memory_New(u32);
 extern void *LifeOptionsMenu_Create(void *);
-extern void Task_Start(void *, void *, s32);
 
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);
@@ -149,7 +144,6 @@ void *LifeOptionsMenu_New(void *arg0) {
     return obj;
 }
 
-extern void SeasonScreen_Init(void *);
 extern s32 Scene_GetCurrent(void *);
 extern void *Life_GetNewPlayer(void);
 extern u8 PackedPlayer_GetMainPosition(void *);
@@ -220,7 +214,6 @@ void * LifeOptionsMenu_Create(void * self_) {
 
 extern void LifeOptionsMenu_ResetSettings(void *);
 extern void LifeOptionsMenu_LoadSettings(void *);
-extern void fn_1_14348(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void Screen_Update(void *);
 extern void LifeOptionsMenu_UpdatePitcherRows(void *);
@@ -329,7 +322,6 @@ extern "C" void LifeOptionsMenu_Release(u8 *self) {
 }
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 /* Hides the cursor while the MLB Life options comes in. */
 extern "C" void LifeOptionsMenu_OnEnter(u8 *arg0) {
@@ -352,7 +344,6 @@ extern "C" void LifeOptionsMenu_OnLeave(u8 *arg0) {
 
 #pragma cplusplus reset
 
-void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 /* Asks for the files of the MLB Life options. */
 void LifeOptionsMenu_RequestFiles(void *arg0) {
@@ -369,7 +360,6 @@ void LifeOptionsMenu_BuildStep(void *arg0) {
     Screen_SetState(arg0, 5);
 }
 
-extern void *Scene_GetManager(void);
 /* Handles the options: rows, buttons or the question about leaving. */
 void LifeOptionsMenu_Update(u8 *arg0) {
     Screen_Update(arg0);
@@ -517,8 +507,6 @@ u8 LifeOptionsMenu_HasChanges(u8 *self) {
 }
 
 typedef struct { u32 a:4, b:4, c:4, d:4, e:4, f:4, g:4, h:4; } Nib44F868;
-void *LifeSeason_GetSettings(void);
-s32 Input_GetControllerType(s32);
 void LifeSettings_SetAutoDifficulty(void *, s32);
 void fn_1_4D855C(void *, s32);
 void fn_1_4D8578(void *, s32);
@@ -598,7 +586,6 @@ void LifeOptionsMenu_ApplySettings(u8 *self) {
     fn_1_4D8740(LifeSeason_GetSettings(), n[1].h);
 }
 #pragma opt_optimizecontrolflow reset
-
 
 /* Puts the settings of the screen in their first values. */
 void LifeOptionsMenu_ResetSettings(void *arg0) {
@@ -696,7 +683,6 @@ void LifeOptionsMenu_CalcPlaces(void *self_) {
     Math_CopyVec4_F118((f32 *)(self + 0x32c0), (f32 *)(self + 0x2fb0));
 }
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 /* Deletes a group of pictures of the options. */
@@ -728,14 +714,11 @@ extern void *Screen_GetLayer(void *, s32);
 extern void *Picture_AddEmpty(void *);
 extern void Picture_Load(void *, s32, s32);
 extern void *Screen_CreatePanel(void *, s32);
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, s32);
 extern void Pane_SetRoot(void *, s32);
 extern void *CursorFrame_New(void *, s32);
 extern void Pane_SetPosXY(void *, f32, f32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern const f32 lbl_1_rodata_2B008[6];
-extern void Pane_SetPos(void *, void *);
 extern void LifeOptionsMenu_InitCursors(void *);
 extern void LifeOptionsMenu_CalcPlaces(void *);
 extern void LifeOptionsMenu_BuildQuestion(void *);
@@ -823,7 +806,6 @@ void LifeOptionsMenu_LoadColors(void * self_) {
     *(void **)(self + 0x3378) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[3]);
     *(void **)(self + 0x337c) = FileData_LoadPalette(textFile44F1D8[0], fontFiles44F1D8[1]);
 }
-
 
 #pragma use_lmw_stmw on
 /* Adds the buttons at the foot of the options. */
@@ -948,7 +930,6 @@ struct Page4507DC {
     V44F108 *signsB[2];
     V44F108 *signsC[2];
 };
-extern "C" void Picture_LoadPalettes(void *, s32, void *);
 /* Makes the texts of the page: each gets its picture, its list of fonts and its place, and starts hidden. */
 #pragma opt_propagation off
 /* Adds a picture for each value of each row of the options. */
@@ -1233,7 +1214,6 @@ extern "C" void LifeOptionsMenu_BuildRows(void *arg0) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 /* Adds the cursor of the options. */
 void LifeOptionsMenu_BuildCursor(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
@@ -1308,58 +1288,10 @@ typedef struct { u32 : 12; u32 b12 : 4; u32 b16 : 4; u32 b20 : 4; u32 b24 : 4; u
 typedef struct { u32 c0 : 4; u32 : 28; } WA0_451950;
 typedef struct { u8 p0[0x2B98]; W98_451950 w98; W9C_451950 w9c; WA0_451950 wa0; u8 pA4[2]; u8 mode; u8 pA7[6]; u8 on; u8 pAE[2]; u8 sub[0x968]; void *h; } S451950;
 #define CALL_451950(id) LifeTextFrame_SetLine(self->h, LifeText_Get(0x1B, id), 0)
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
 extern "C" void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 s32 datePoints44F1D8[2] = { 0x40000090, 0x40000094 };
 s32 namePoints44F1D8[2] = { 0x400000bc, 0x400000c0 };
-
 
 /* Explains the row under the cursor and its present value, for a pitcher. */
 extern "C" void LifeOptionsMenu_ShowPitcherHelp(S451950 *self)
@@ -1512,7 +1444,6 @@ extern "C" void LifeOptionsMenu_ShowPitcherHelp(S451950 *self)
 #undef CALL_451950
 #pragma opt_optimizecontrolflow reset
 
-extern "C" s32 ListCursor_GetIndex(void *);
 typedef struct { u32 a : 4; u32 b : 4; u32 c : 4; u32 p : 4; u32 d : 4; u32 r : 12; } W451FE8;
 typedef struct { u32 p : 20; u32 e : 4; u32 f : 4; u32 g : 4; } V451FE8;
 #pragma opt_optimizecontrolflow off
@@ -1628,9 +1559,6 @@ extern "C" void LifeOptionsMenu_ShowFielderHelp(u8 *self)
 }
 #pragma opt_optimizecontrolflow reset
 
-
-extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void LifeTextFrame_SetLine(void *, void *, s32);
 /* Explains the button under the cursor. */
 extern "C" void LifeOptionsMenu_ShowButtonHelp(u8 *arg0) {
     if (arg0[0x2bad] == 0) {
@@ -2109,7 +2037,6 @@ void LifeOptionsMenu_UpdateFielderRows(void * self_) {
 #undef W
 #undef Z
 
-
 class O453680 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 /* Hides the pictures of all the values before showing the present ones. */
 extern "C" void LifeOptionsMenu_HideValues(u8 *self)
@@ -2213,7 +2140,6 @@ void LifeOptionsMenu_ShowValues(void * self_) {
 }
 #pragma dont_inline reset
 
-
 /* Puts the cursor of the MLB Life options on the chosen option. */
 extern "C" void LifeOptionsMenu_PlaceCursor(void *p) {
     u8 *arg0 = (u8 *)p;
@@ -2281,7 +2207,6 @@ extern "C" void LifeOptionsMenu_InitCursors(void *arg0_) {
 }
 
 #pragma cplusplus reset
-
 
 const f32 lbl_1_rodata_2B008[6] = { 0.0f, 1.0f, 128.0f, 30.0f, 65.0f, 45.0f };
 void * lbl_1_data_1389A8[60] = {

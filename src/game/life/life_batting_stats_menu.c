@@ -48,10 +48,8 @@ public:
 };
 #pragma cplusplus reset
 
-
 void CursorFrame_SetStill(s32, s32);
 void Picture_Load(void *, s32, s32);
-
 
 extern const s32 lbl_1_rodata_2A218[];
 extern void SeasonScreen_Init(void *);
@@ -150,7 +148,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" void Screen_Update(void *);
 extern "C" void CursorFrame_SetStill(s32, s32);
 extern "C" void Screen_SetState(void *, s32);
 extern "C" void *LifeBattingStatsMenu_GetReturnScene(void);
@@ -343,7 +340,6 @@ void LifeBatterStatsMenu_Build(void * self_) {
 }
 #pragma pop
 
-
 /* Puts a point at zero. */
 void *Vec2_InitZero(void *arg0) {
     f32 v[2] __attribute__((aligned(16)));
@@ -371,17 +367,8 @@ void *LifeBattingStatsMenu_New(s32 arg0) {
 /* Starts the screen of batting statistics. */
 void *LifeBattingStatsMenu_Create(void *arg0);
 
-
 extern s32 Life_IsPitcher(void);
 #pragma cplusplus on
-extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" s32 Input_IsRightPressed(s32);
-extern "C" s32 ListCursor_MoveLeft(void *);
-extern "C" s32 Input_IsLeftPressed(s32);
-extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" s32 Input_IsAcceptPressed(s32);
 class O426898 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(s32); };
 class V426898 { public:
     virtual void u0();
@@ -438,7 +425,6 @@ static inline void on426898(void *p, s32 v) { ((O426898 *)p)->v10(v); }
 #define PICK(m) on426898(*(void **)(self + 0x3084), 0); msg426898(self, (void *)m, 0); Screen_SetState(self, 7)
 #pragma cplusplus reset
 
-
 void* LifeBattingStatsMenu_GetReturnScene(void);
 /* Tells which screen the batting statistics were opened from. */
 void* LifeBattingStatsMenu_GetReturnScene(void);
@@ -446,28 +432,10 @@ void* LifeBattingStatsMenu_GetReturnScene(void);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern void *Memory_New(s32);
-extern void Task_Start(void *, s32, s32);
-extern void Memory_Delete(void *);
-
-
-extern void *Memory_New(s32);
-extern void Task_Start(void *, s32, s32);
-
-
 #pragma dont_inline on
 
-
 #pragma cplusplus on
-extern "C" s32 Input_IsLeftPressed(s32);
-extern "C" s32 Input_IsRightPressed(s32);
-extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" s32 ListCursor_MoveLeft(void *);
-extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void Screen_SetState(void *, s32);
 
 #pragma cplusplus on
@@ -483,7 +451,6 @@ extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 u32 lbl_1_data_1353E8[2] = { 0x40021e08, 0x40021e50 };
 u32 lbl_1_data_1353F0[4] = { 0x40021d78, 0x40021dc0, 0x40021e08, 0 };

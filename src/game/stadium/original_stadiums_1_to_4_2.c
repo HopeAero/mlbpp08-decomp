@@ -1,9 +1,7 @@
 /* Functions from 0x00704158 to 0x00704D18 of ovl_main. */
 #include "common.h"
 
-
 typedef struct { u32 w0, w1, w2; } W6F6068;
-
 
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 extern u32 lbl_1_data_166550[3];
@@ -35,7 +33,6 @@ extern void PlayCamera_StartHomeRunThirdBase(void *);
 extern void TextureReplace_Destroy(void *, s32);
 extern void Stadium_Release(void *);
 
-
 #pragma function_align 4
 
 extern void Stadium_SetFieldView(void *);
@@ -62,32 +59,25 @@ struct V6F6068 {
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline off
 
 #pragma dont_inline reset
-
 
 #pragma fp_contract off
 
 #pragma fp_contract reset
 
 extern void Stadium_RequestFiles(void *);
-extern void Stadium_Build();
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline off
-
 
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -108,7 +98,6 @@ extern "C" s32 TextureSet_Create(...);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -116,7 +105,6 @@ extern "C" s32 TextureSet_Create(...);
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -128,7 +116,6 @@ extern "C" s32 TextureSet_Create(...);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 
@@ -145,7 +132,6 @@ extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 
 #pragma pop
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
@@ -161,7 +147,6 @@ extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -169,7 +154,6 @@ extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma function_align 4
 
 #pragma function_align reset
-
 
 #pragma dont_inline off
 
@@ -180,11 +164,9 @@ extern "C" void PlayCamera_StartHomeRunTrot(void *);
 
 #pragma optimize_for_size reset
 
-
 #pragma cplusplus on
 
 #pragma dont_inline off
-
 
 #pragma dont_inline reset
 
@@ -199,22 +181,18 @@ extern "C" void PlayCamera_StartHomeRunTrot(void *);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
 extern "C" void Stadium_SetCrowdLevel(void *, s32);
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #ifndef VOBJ_CLASSES
@@ -229,7 +207,6 @@ public:
 extern "C" void Stadium_HideUnseenParts(void *);
 extern "C" void Stadium_Update(void *);
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -237,7 +214,6 @@ extern "C" void Stadium_Update(void *);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -251,21 +227,17 @@ extern "C" void Stadium_Update(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 extern void TextureReplace_Init(void *);
 extern void Stadium_HideUnseenParts(void *);
@@ -449,7 +421,6 @@ extern "C" void Org02Stadium_Update(S7045EC *p) {
 }
 #pragma dont_inline reset
 
-
 extern "C" void Stadium_HideUnseenParts(void *);
 /* Shows only what the camera sees of the invented stadium with the big neon signs (file org02), keeping the
    special sign hidden until it is used. */
@@ -581,7 +552,6 @@ extern "C" void Org02Stadium_UpdateHomeRunCamera(u8 *self) {
 }
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 /* Removes the invented stadium with the big neon signs (file org02) from memory. */
 extern "C" void *Org02Stadium_Destroy(void *arg0, s32 arg1) {
@@ -612,8 +582,6 @@ void *fn_1_704D10(void *arg0, s32 arg1) {
     return Org02Stadium_Destroy((u8 *)arg0 - 0x40, arg1);
 }
 
-
-extern void TextureReplace_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -644,7 +612,6 @@ extern void fn_1_6E5CEC(void);
 extern void UpdateTask_TryCast(void);
 
 #pragma dont_inline reset
-
 
 u32 lbl_1_data_166550[3] = { 0, 36, 0 };
 u32 lbl_1_data_16655C[3] = { 0, 44, 0 };

@@ -83,7 +83,6 @@ void *Task_Start(void *, void *, s32);
 
 #pragma cplusplus on
 
-
 class Unk599498 {
 public:
     virtual void vf08();
@@ -159,7 +158,6 @@ extern int Input_IsHeld(void *, int);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -214,9 +212,7 @@ extern int Input_IsHeld(void *, int);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
@@ -235,7 +231,6 @@ extern int Input_IsHeld(void *, int);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -243,7 +238,6 @@ extern int Input_IsHeld(void *, int);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -254,7 +248,6 @@ extern int Input_IsHeld(void *, int);
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 extern void *ScrollListBase_Create(void *, void *);
 extern void *lbl_1_data_14D130[];
@@ -502,7 +495,6 @@ s32 PageScrollList_ScrollBackward(u8 *self) {
 }
 #pragma inline_depth(smart)
 
-
 /* Checks whether the list's scroll index stayed the same as before. */
 int PageScrollList_IsIndexUnchanged(void *arg0, void *arg1) {
     return arg1 == ListCursor_GetIndex((u8 *)arg0 + 0x38);
@@ -574,7 +566,6 @@ extern "C" s32 PageScrollList_ScrollForward(void *self_, s32 force) {
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 /* Triggers one backward scroll step through the list's virtual interface. */
@@ -716,7 +707,6 @@ extern "C" void PageScrollList_CullRowsByClip(u8 *self) {
 }
 #pragma cplusplus reset
 
-
 #pragma push
 #pragma opt_optimizecontrolflow off
 /* Updates the opacity of a row node unless fading out is disabled. */
@@ -774,7 +764,6 @@ void PageScrollList_SetTopIndex(void * arg0_, s32 num) {
     }
 }
 #pragma opt_propagation reset
-
 
 /* Updates the scroll bar thumb position of a smooth-scrolling list. */
 extern "C" void PageScrollList_UpdateScrollBar(u8 *arg0) {
@@ -875,7 +864,6 @@ extern "C" void PageScrollList_UpdateEdgeFade(u8 *self) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
 /* Gets the current completion progress of a slide animation from zero to one. */
 extern "C" f32 Slide_GetProgress(u8 *arg0) {
     return *(f32 *)(arg0 + 0x20);
@@ -961,7 +949,6 @@ void PageScrollList_Update(void *arg0) {
 /* Sets up the shared base object used by all scrolling list widgets. */
 void *ScrollListBase_Create(void *self, void *arg1);
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 /* Cleans up the shared base scrolling list, its child layers, scroll bar, and cursor. */
@@ -973,14 +960,12 @@ void ScrollListBase_Init(u8 *arg0, void *arg1, s32 arg2);
 
 #pragma dont_inline on
 
-
 #pragma cplusplus on
 /* Creates the scene graph layer tree, slide animator, and page counter of a scrolling list. */
 extern "C" void ScrollListBase_Build(u8 *arg0, void *arg1);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 /* Sets how many extra rows outside the visible area remain drawn for smooth scrolling. */
 void ScrollListBase_SetExtraRows(char *arg0, int arg1);
@@ -999,17 +984,13 @@ extern "C" void fn_1_59AF60(void);
 extern "C" void UpdateTask_TryCast(void);
 extern "C" void UpdateTask_OnMessage(void);
 
-
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 extern int ScrollNodeList_IsEmpty(void *);
-
 
 #pragma fp_contract off
 void *ScrollNodeList_GetAt(void *, s32);
-int ScrollNodeList_IsEmpty(void *);
 void *ScrollListBase_GetClipNode(void *arg0);
 void *ScrollListBase_GetContentNode(void *arg0);
 void *Pane_GetRect();
@@ -1017,9 +998,7 @@ void *Pane_GetRect();
 void ScrollListBase_InitClip(u8 *self, s32 flag);
 #pragma fp_contract reset
 
-
 void fn_1_59AE78(void);
-
 
 /* Runs the base task update for a scrolling list. */
 void ScrollListBase_UpdateBase(void *arg0);
@@ -1033,13 +1012,11 @@ void ScrollListBase_SetPosition(void *arg0, void *arg1);
 /* Shows or hides the entire scrolling list. */
 extern "C" void ScrollListBase_SetVisible(void *arg0, void *arg1);
 #pragma cplusplus reset
-extern void Pane_SetPos(void *, void *);
 /* Gets the slide animator owned by a scrolling list. */
 int ScrollListBase_GetSlide(u8 *arg0);
 
 /* Gets the slide animator of a read-only scrolling list. */
 int ScrollListBase_GetSlideConst(u8 *arg0);
-
 
 extern void ListCursor_SetColumns(void *, s32);
 extern s32 ScrollListBase_CountLines(void *, s32);
@@ -1050,7 +1027,6 @@ void *ScrollListBase_GetClipNode(void *arg0);
 /* Gets the scrolling content container node of a scrolling list. */
 void *ScrollListBase_GetContentNode(void *arg0);
 
-
 /* Counts the total number of lines along the scrolling axis. */
 s32 ScrollListBase_CountLines(void *arg0, s32 arg1);
 
@@ -1059,7 +1035,6 @@ s32 ScrollListBase_CountLines(void *arg0, s32 arg1);
 
 extern void ListCursor_MoveUp(void *);
 extern void ListCursor_MoveLeft(void *);
-
 
 extern void ListCursor_MoveRight(void *);
 extern void ListCursor_MoveDown(void *);
@@ -1078,11 +1053,8 @@ s32 ScrollListBase_GetCount(u8 *arg0);
 #pragma optimization_level reset
 #pragma dont_inline reset
 
-
-extern void *ListCursor_GetIndex(void *);
 /* Gets the currently highlighted item index in a scrolling list. */
 void *ScrollListBase_GetIndex(void *arg0);
-
 
 #pragma dont_inline on
 #pragma optimization_level 2
@@ -1092,24 +1064,19 @@ s32 ScrollListBase_GetVisibleItems(u8 *arg0);
 #pragma dont_inline reset
 #pragma optimization_level reset
 
-
 /* Removes all custom per-row spacing entries from a scrolling list. */
 void ScrollListBase_ClearCustomSteps(void *arg0);
-
 
 /* Positions every row node in order using either uniform spacing or custom row heights. */
 void ScrollListBase_LayoutRows(u8 *arg0);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 /* Calculates the cumulative pixel offset after a given number of lines. */
 void ScrollListBase_CalcOffset(void *p, s32 arg1, void *arg2);
-
 
 #pragma dont_inline on
 /* Gets the spacing vector for a single line, using custom height if present. */
@@ -1127,7 +1094,6 @@ void ScrollListBase_UpdateHoldSpeed(void *p);
 
 #pragma dont_inline reset
 
-
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 
@@ -1137,10 +1103,8 @@ void ScrollListBase_SetActive(void *arg0, s32 arg1);
 /* Checks whether a scrolling list is currently active. */
 u8 ScrollListBase_IsActive(void *arg0);
 
-
 /* Gets which axes are tested when hiding off-screen rows. */
 s32 ScrollListBase_GetCullAxes(void *arg0);
-
 
 #pragma cplusplus on
 

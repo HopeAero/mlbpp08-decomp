@@ -81,7 +81,6 @@ typedef struct UnkBits_1_328 {
     u32 unk0_22 : 10;
 } UnkBits_1_328;
 
-
 extern void *lbl_1_data_146408[];
 extern s32 lbl_1_data_15A78[];
 extern s32 lbl_1_data_15A84[];
@@ -297,7 +296,6 @@ extern "C" void RosterScrollList_Build(u8 *self) {
     s32 i;
     s32 val;
 
-
     ScrollList_Build(self);
     ((s32 (*)(s32, s32))WindowHolder_Set)((s32)(self + 0x968), (s32)(Window_New((void *)((s32 (*)(s32))ScrollListBase_GetBackNode)((s32)(self)))));
     Pane_SetRoot((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)), 0);
@@ -341,14 +339,12 @@ extern "C" void RosterScrollList_Build(u8 *self) {
 }
 #pragma cplusplus reset
 
-
 /* Checks whether the highlight is on the first player in the column. */
 int RosterScrollList_IsAtTop(void *arg0) {
     return !ScrollListBase_GetIndex(arg0);
 }
 
 extern void *RosterScrollList_Create(void *, int);
-extern void *Task_Start(void *, void *, int);
 extern int ScrollListBase_GetCount(void *);
 extern int ScrollListBase_GetIndex(void *);
 extern void ScrollList_SetIndex(void *, int, int, int);
@@ -411,8 +407,6 @@ public:
     virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
     virtual void vf48(void *);
 };
-extern "C" VCell540D94 *NodeHolder_Access(void *);
-extern "C" VCell540D94 *FormIconHolder_Access(void *);
 extern "C" VCell540D94 *PictureHolder_Access(void *);
 /* Redraws every row in the column with player names, condition faces, lock dimming, and badges. */
 extern "C" void RosterScrollList_RefreshRows(u8 *arg0, s32 arg1, u8 arg2) {
@@ -490,15 +484,9 @@ extern void *lbl_1_data_1463C8[];
 extern s32 lbl_1_data_132738[];
 extern s32 lbl_1_data_15A90[];
 extern s32 lbl_1_data_15A9C[];
-extern s32 lbl_1_data_15AB4[];
 extern void *lbl_1_data_146414[];
 extern s32 lbl_1_data_15AA8[];
-extern void *lbl_1_data_146408[];
-extern s32 lbl_1_data_15A78[];
-extern s32 lbl_1_data_15A84[];
 
-extern void *lbl_1_data_146408[];
-extern s32 lbl_1_data_15A78[];
 int PlayerRowCellHolder_Get(int *arg0);
 /* Gets the player row graphic stored in a holder. */
 int PlayerRowCellHolder_Access(int *arg0) {
@@ -553,15 +541,6 @@ void *Window_Create(void *arg0) {
     return arg0;
 }
 
-extern void Pane_Create(void *);
-extern void *lbl_1_data_1463C8[];
-extern s32 lbl_1_data_132738[];
-extern s32 lbl_1_data_15A90[];
-extern s32 lbl_1_data_15A9C[];
-extern s32 lbl_1_data_15AB4[];
-extern void *lbl_1_data_146414[];
-extern s32 lbl_1_data_15AA8[];
-
 /* Sets up an empty list of batched draw groups for a window. */
 void WindowDrawList_Init(s32 *arg0) {
     arg0[0x11C / 4] = (s32) ((s32 *)lbl_1_data_146408);
@@ -574,9 +553,6 @@ void WindowDrawList_Init(s32 *arg0) {
     arg0[5] = (s32) (arg0 + 4);
 }
 
-extern void *lbl_1_data_146414[];
-extern s32 lbl_1_data_15AA8[];
-extern void *Memory_New(u32);
 extern void Screen_AttachNode(void *, void *);
 /* Sets up an empty list of background panels for a window. */
 void WindowPanelList_Init(s32 *arg0) {
@@ -635,7 +611,6 @@ extern "C" void *Window_Destroy(void *self, s32 flag) {
     return self;
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 /* Creates a new UI window and attaches it to a parent screen layer. */
@@ -745,7 +720,6 @@ void Window_Clear(void *self_) {
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 /* Points a draw-list iterator to the start of the list. */
 void WindowDrawListIter_InitBegin(s32 *arg0, s32 arg1) {
@@ -861,9 +835,6 @@ extern "C" void Window_AddPanelByPair(u8 *self, s32 a, s32 *b, s32 d, void *e);
 #pragma cplusplus reset
 #pragma inline_depth(smart)
 
-
-extern s32 lbl_1_data_15AB4[];
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw on
@@ -877,14 +848,9 @@ extern s32 lbl_1_data_15AB4[];
 /* Adds a picture, with its place, to a window made of several pictures. */
 void Window_AddPicture(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
 
-
 #pragma use_lmw_stmw reset
 #pragma inline_depth(8)
 #pragma inline_depth(smart)
-
-
-extern s32 lbl_1_data_15A84[];
-
 
 /* Switches a window between batching graphics together and drawing each one right away. */
 void Window_SetImmediateDraw(void *arg0, u8 arg1);
@@ -892,21 +858,13 @@ void Window_SetImmediateDraw(void *arg0, u8 arg1);
 /* Finishes a batch of pictures and labels in a window so they render together. */
 void Window_FlushBatch(void *arg0);
 
-
-extern void Pane_Create(void *);
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void __destroy_arr(void *, void *, s32, s32);
 extern void Pane_Destroy(void *, s32);
 extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -918,18 +876,15 @@ extern void Memory_Delete(void*);
 
 void *ScrollList_Create(void *);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
 void *ScrollList_Create(void *);
 #pragma cplusplus on
 extern "C" void *ScrollList_Create(void *);
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -937,24 +892,20 @@ extern "C" void *ScrollList_Create(void *);
 #pragma cplusplus reset
 
 extern void fn_1_54566C(void *);
-void SeasonLayout_GetPicturePosition(void *, void *, s32);
 void ScrollList_Build(void *);
 
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 extern void fn_1_546FE4(void *arg0);
 extern int ScrollList_GetMovedFlag(void *arg0);
-
 
 #pragma cplusplus on
 extern "C" void *ScrollList_Create(void *);
@@ -965,21 +916,17 @@ void *ScrollList_Destroy(void *arg0, s32 arg1);
 /* Sets up a new scrolling list with its cursor state, flags, and visible-row buffer. */
 void *ScrollList_Create(void *arg0);
 
-
 void *ScrollListBase_GetSlide(void *);
 /* Builds the base nodes of a scrolling list and configures its slide animation. */
 void ScrollList_Build(void *arg0);
 
-void SeasonLayout_GetPicturePosition(void *, void *, s32);
 #pragma use_lmw_stmw on
 /* Sets up a scrolling list's spacing and starting position from layout coordinates. */
 void ScrollList_InitByIds(void *arg0, s32 arg1, void *arg2, s32 *arg3, s32 arg4, s32 arg5, s32 arg6);
 
 #pragma cplusplus on
-extern "C" void ScrollListBase_Init(void *, void *, s32);
 
 extern "C" void fn_1_54566C(void *arg0);
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -987,9 +934,7 @@ extern "C" void fn_1_54566C(void *arg0);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
-
 
 int fn_1_54592C(arg0)
 int *arg0;
@@ -997,22 +942,17 @@ int *arg0;
     return ScrollNodeList_GetSize(arg0);
 }
 
-
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void *ScrollListBase_GetContentNode(void *);
 #pragma inline_depth(8)
 #pragma dont_inline off
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -1025,12 +965,6 @@ extern "C" void *ScrollListBase_GetSlide(void *);
 extern "C" int ScrollListBase_GetIndex(void *);
 extern "C" void ScrollList_SetIndex(void *, int, int, int);
 #pragma cplusplus reset
-
-
-#pragma cplusplus on
-extern "C" void *ScrollListBase_GetContentNode(void *);
-#pragma cplusplus reset
-
 
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -1051,12 +985,10 @@ void ScrollList_SetIndex(void * arg0, int a_, int b_, int c_);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 /* Checks whether the list or its scroll bar is currently animating. */
 extern "C" int ScrollList_IsSliding(void *arg0);
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 /* Turns scrolling list input and its cursor highlight on or off. */
@@ -1066,10 +998,8 @@ extern "C" void ScrollList_SetInputActive(Unk546C10 *arg0, void *arg1);
 extern "C" void ScrollList_SetCursorActive(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 
-
 /* Checks whether the list cursor is currently visible and blinking. */
 int ScrollList_IsCursorActive(const void *arg0);
-
 
 void fn_1_546FE4(void *arg0);
 
@@ -1079,7 +1009,6 @@ void ScrollList_SetPageCurrent(void *arg0, u8 *arg1);
 /* Updates the total page count shown on the list's page counter. */
 void ScrollList_SetPageTotal(s32 arg0, s32 arg1);
 #pragma cplusplus on
-extern "C" void ScrollListBase_GetScrollPos(void *);
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 class V547050 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual s32 vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); virtual s32 vf30(); virtual void vf34(); virtual s32 vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(s32); };
@@ -1088,7 +1017,6 @@ class V547050 { public: virtual void vf08(); virtual void vf0C(); virtual void v
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 /* Runs the per-frame update for a scrolling list, reading input and redrawing visible rows. */
@@ -1104,13 +1032,11 @@ extern "C" int ScrollList_IsFocusedObject(VtObj547988 *arg0, void *arg1);
 /* Checks whether the list highlight moved on the current frame. */
 int ScrollList_GetMovedFlag(void *arg0);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 /* Gets the number of row nodes stored in the row-node list. */
 int ScrollNodeList_GetSize(int* arg0);
-
 
 void *lbl_1_data_1462D0[62] = {
     0, 0, (void *)RosterScrollList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)ScrollList_Update,

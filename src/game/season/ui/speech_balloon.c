@@ -1,41 +1,9 @@
 /* Functions from 0x005A6190 to 0x005A8B7C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern u8 lbl_1_data_14E00C[12];
-#pragma cplusplus on
-class V5A8A04 {
-public:
-    virtual void vf08(s32);
-};
-struct L5A8A04 { s32 unk0; s32 unk4; };
-struct H5A8A04 {
-    void *vtbl;
-    V5A8A04 *obj;
-};
-struct O5A8A04 {
-    void *vtbl;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    H5A8A04 holder;
-    L5A8A04 *link;
-};
-#pragma cplusplus reset
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
 extern __declspec(section ".data") s32 gGameModeParts;
-extern void *memset(void *, int, unsigned long);
-typedef struct E5A6190 { u8 b[0x28]; } E5A6190;
-extern int memcmp(const void *, const void *, unsigned long);
-extern unsigned int lbl_1_data_14DE24[4];
-extern void *gGameState;
-extern void *Defense_GetCustomFormation(void *, int, int);
-extern void *memcpy(void *, const void *, unsigned long);
-extern void Pane_Draw(void *);
-extern void *Picture_AddEmpty(void);
-extern void *Window_New(void *);
-extern void Pane_SetRoot(void *, int);
-extern void Window_AddPictureArray(void *, int, int, int, int, int);
 extern int lbl_1_data_14DE60[];
 extern int lbl_1_data_14DE78[];
 extern int lbl_1_data_14DE90[];
@@ -49,22 +17,11 @@ struct Obj5A7008 {
 typedef void (Obj5A7008::*Obj5A7008Fn)();
 extern void *lbl_1_data_14DEC8[];
 #pragma cplusplus reset
-extern int Memory_Delete(void *);
-void CleanupList_ClearLinks(void *);
-extern void *CleanupList_GetEntry(void *);
-extern void *CleanupList_MoveNext(void *);
-extern void *CleanupList_DestroyLink(void *, int);
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Memory_New(u32);
-extern void *Pane_Create(void *);
-extern void Screen_AttachNode(void *, void *);
 extern void *lbl_1_data_14DEE0[];
 extern f32 lbl_1_data_14DEB8[4];
 extern f32 lbl_1_data_14DEB4;
 extern void Pane_SetScaleXY(void *, f32, f32);
 extern int TextWindow_IsInState(void *, int);
-void *SpeechBalloon_Create(void *);
-void *CleanupList_CreateLink(void *, void *);
 #pragma cplusplus on
 struct VObj5A6F90 {
     virtual void vf08();
@@ -84,33 +41,14 @@ struct VObj5A6F90 {
     virtual void vf40();
     virtual int vf44();
 };
-struct fn_1_4072EC_cls {
-    virtual ~fn_1_4072EC_cls();
-};
 #pragma cplusplus reset
-extern void OfficeBalloon_ResetPictures(void *);
-extern u8 lbl_1_data_14E018[12];
-extern void CleanupList_FreeLink(void *);
-void* ModeFormations_GetFirst(void);
-extern void* gModeFormations[];
 #pragma scheduling 7450
-typedef struct { u8 b[0x28]; } Ent5A6190;
-typedef struct { Ent5A6190 e[30]; u8 p[0xD98 - 0x4B0]; s32 n; } List5A6190;
 #pragma opt_strength_reduction off
 
 #pragma opt_strength_reduction reset
 #pragma scheduling reset
 
 #pragma use_lmw_stmw on
-
-typedef struct Unk5A6310Entry {
-    u8 pad[0x24];
-    u32 b0 : 8;
-    u32 count : 8;
-    u32 b16 : 16;
-} Unk5A6310Entry;
-
-typedef struct { u8 b[0x24]; } Rec5A63E0;
 
 #pragma push
 #pragma opt_strength_reduction off
@@ -134,8 +72,6 @@ typedef struct { u8 b[0x24]; } Rec5A63E0;
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
-extern void *Defense_GetPresetFormation(void *, int);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -144,56 +80,26 @@ extern void *Defense_GetPresetFormation(void *, int);
 
 #pragma use_lmw_stmw reset
 
-extern u8 lbl_1_data_14DE18[32];
-void *CleanupList_Create(void *);
-void *CleanupList_CreateItems(void *);
-
-void *CleanupList_CreateEnd(void *);
-
-extern unsigned char lbl_1_data_14DE30[24];
-void *CleanupList_CreateEnd(void *);
-void CleanupList_InitLink(void *);
-
-extern unsigned char lbl_1_data_14DE48[];
-
-void *CleanupList_DestroyItems(void *, int);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-void CleanupList_ClearLinks(void *);
-void CleanupList_RemoveFirst(void *);
-void CleanupList_GetEnd(void *, void *);
-void CleanupList_GetFirst(void *, void *);
 
-#pragma cplusplus on
-struct V5A6B0C { virtual void vf08(int); };
-
-#pragma cplusplus reset
-
-void CleanupList_InitPlace(int* arg0, int arg1);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma dont_inline reset
 
-typedef struct { void *vt; int list[6]; } Obj5A6BC4;
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-void CleanupList_AddLink(void *, void *);
-
 #pragma dont_inline on
 
-void *CleanupList_CreateLink(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, s32);
-class Obj5A6EB4 { public: virtual void v08(s32); };
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -234,7 +140,6 @@ extern "C" void SpeechBalloon_StepPulse(u8 *self) {
     }
 }
 #pragma fp_contract reset
-
 
 extern "C" void SpeechBalloon_StopPulse(void *arg0) {
     Pane_SetScaleXY(*(void **)((char *)arg0 + 0xF4), lbl_1_data_14DEB4, lbl_1_data_14DEB4);

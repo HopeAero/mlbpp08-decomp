@@ -49,7 +49,6 @@ typedef struct Task {
     /* 0x30 */ s32 unk30;
 } Task;
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -61,16 +60,13 @@ typedef struct Task {
 
 #pragma pop
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma fp_contract off
 #pragma fp_contract reset
-
 
 #pragma opt_propagation off
 #pragma opt_lifetimes off
@@ -86,7 +82,6 @@ typedef struct Task {
 #pragma function_align reset
 
 #pragma optimize_for_size reset
-
 
 s32 Task_GetCaller(void) {
     extern s32 gTaskCaller;
@@ -238,7 +233,6 @@ u8 Task_SendMessage(void *arg0, void *arg1) {
 #pragma use_lmw_stmw reset
 #pragma function_align reset
 
-
 u8 Task_SendMessage(void *, void *);
 extern u8 gTaskUpdateMessage[12];
 void Task_Update(void *arg0) {
@@ -362,7 +356,6 @@ restart:
 #pragma use_lmw_stmw reset
 #pragma function_align reset
 
-
 /* Paused tasks do not run on Task_Update; calls nest with Task_Resume. */
 void Task_Pause(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) + 1);
@@ -411,9 +404,6 @@ extern "C" void *TaskNode_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 #pragma cplusplus reset
-
-
-extern s32 gTaskCount;
 
 extern s32 gTaskCount;
 

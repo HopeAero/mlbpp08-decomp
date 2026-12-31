@@ -2,7 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
-extern const f32 lbl_1_rodata_3C468;
 extern const f32 lbl_1_rodata_3C46C[];
 extern u8 lbl_1_bss_1EC00[16];
 void Math_SetPoint(void *, f32, f32);

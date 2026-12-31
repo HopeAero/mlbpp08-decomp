@@ -21,7 +21,6 @@ extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern void Pane_SetPos(void *, void *);
 extern void Pane_SetPosXY(void *, f32, f32);
 
-
 extern void Memory_Delete(void *);
 void *Memory_New(u32);
 extern void WindowBox_SetScale(void *, f32, f32);
@@ -41,7 +40,6 @@ extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
-
 #pragma cplusplus on
 
 #pragma dont_inline on
@@ -49,16 +47,13 @@ void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8]; s32 rest[8]; } lbl_1_data_148238;
 extern void PlayerNameCard_ShowPlayer();
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -71,7 +66,6 @@ extern void PlayerNameCard_ShowPlayer();
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -83,15 +77,12 @@ extern void PlayerNameCard_ShowPlayer();
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
 
 void *Memory_New(u32);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -100,7 +91,6 @@ void *Memory_New(u32);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 
@@ -108,20 +98,17 @@ void *Memory_New(u32);
 
 #pragma cplusplus reset
 
-
-#pragma cplusplus on
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+#pragma cplusplus on
+#pragma dont_inline on
+
+#pragma dont_inline reset
+#pragma cplusplus reset
 
 #pragma function_align 4
 
@@ -135,13 +122,11 @@ void *Memory_New(u32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 #pragma push
 #pragma cplusplus on
@@ -159,7 +144,6 @@ void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" {
-void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 }
 
 #pragma pop
@@ -174,27 +158,23 @@ void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
 
 #pragma cplusplus on
-
 
 #pragma opt_common_subs off
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma opt_common_subs reset
-
 
 #pragma dont_inline on
 
@@ -219,7 +199,6 @@ void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -248,7 +227,6 @@ struct S56D9CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma auto_inline off
@@ -260,7 +238,6 @@ struct S56D9CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -301,9 +278,7 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -311,10 +286,7 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 void Pane_SetRoot(void *, s32);
-void Pane_SetPos(void *, void *);
-
 
 #pragma dont_inline on
 
@@ -329,13 +301,10 @@ void Pane_SetPos(void *, void *);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 void Pane_SetRoot(void *, s32);
-void Pane_SetPos(void *, void *);
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -343,14 +312,12 @@ void Pane_SetPos(void *, void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-
 
 #pragma optimize_for_size on
 
@@ -400,7 +367,6 @@ extern "C" void *DreamDraftWindow_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern void *lbl_1_data_149F68[];
 extern "C" void WindowBox_Create(void *, void *);
 #pragma optimize_for_size off
 struct W570E68 { virtual ~W570E68(); virtual void v12(); virtual void v16(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v32(); virtual void v36(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v52(); virtual void v56(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v72(); virtual void v76(); virtual void v80(); virtual void v84(); virtual s32 v58(); };
@@ -521,7 +487,6 @@ extern "C" s32 DreamDraftWindow_Build(S570F48 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 /* Shows the player details once the draft window has opened. */
 extern "C" s32 DreamDraftWindow_ShowOpenedContents(u8 *arg0) {
@@ -561,7 +526,6 @@ extern "C" void Picture_TryCast(void);
 extern "C" void Picture_GetLocalRect(void);
 extern "C" void Picture_Draw(void);
 
-
 /* Hides the draft details and resets the window size. */
 extern "C" void DreamDraftWindow_HideDraftContents(u8 *arg0) {
     arg0[0x17D] = 1;
@@ -590,12 +554,10 @@ extern "C" void fn_1_57139C(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma fp_contract off
@@ -605,7 +567,6 @@ extern "C" void fn_1_57139C(u8 *arg0) {
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma cplusplus on
@@ -618,10 +579,8 @@ extern "C" void fn_1_57139C(u8 *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 

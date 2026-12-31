@@ -124,7 +124,6 @@ extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 #define VCALL(o, off) (*(void (**)(void *, int))((u8 *)*(void **)(o) + (off)))
 
-
 extern void *PaletteWindowHolder_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void SeasonPictureBack_Create(void *);
@@ -246,7 +245,6 @@ extern "C" void *SeasonPicture_New(void *a, void *b) {
 #pragma dont_inline reset
 #pragma inline_depth(smart)
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void SeasonPicture_Update(Obj5ED9A0 *arg0) {
@@ -427,26 +425,16 @@ void PaletteWindowHolder_InitNull(void *arg0) {
     PaletteWindowHolder_Init(arg0, 0);
 }
 
-extern void TimedValueHolder_Destroy(void *, s32);
-extern void __destroy_arr(void *, void *, s32, s32);
-extern void __construct_array(void *, void *, void *, s32, s32);
 extern void Memory_DestroyHolder(void *, s32);
 extern void SeasonPictureBack_Destroy(void *, s32);
-extern void Memory_Delete(void *);
-extern void SeasonPictureBack_Create(void *);
-extern void NodeHolder_Init(void *, s32);
-extern void Math_ClearVec4(void *);
-extern void *lbl_1_data_153930[];
 extern void SeasonPictureBack_Build(void *);
 extern void *Node_AddChild();
-extern void *Memory_New(u32);
 extern void Task_Start(void *, void *, s32);
 extern void NodeHolder_Set(void *, void *);
 extern void NodeHolder_Get(void *);
 extern void *PaletteWindow_New(void);
 extern void PaletteWindowHolder_Set(void *, void *);
 extern void *PaletteWindowHolder_Access(void *);
-extern void Pane_SetRoot(void *, s32);
 extern void *TimedValue_New(void);
 extern void TimedValueHolder_Set(void *, void *);
 void PaletteWindowHolder_Init(int *, int);
@@ -703,10 +691,6 @@ extern "C" void *SeasonPictureTitle_Destroy(Obj5EE900 *arg0, s32 arg1) {
     }
     return arg0;
 }
-
-
-extern "C" void *SeasonPictureTitle_New(void *context);
-
 
 #pragma scheduling on
 extern "C" void SeasonPictureTitle_SetKind(u8 *arg0, s32 arg1);

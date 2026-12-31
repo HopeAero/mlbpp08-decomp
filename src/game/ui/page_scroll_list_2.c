@@ -131,13 +131,11 @@ public:
     virtual void vf10(void *);
 };
 
-
 extern "C" int ScrollListBase_GetSlideConst(u8 *);
 extern "C" int ScrollListBase_GetSlide(u8 *);
 extern "C" void *ScrollListBase_GetContentNode(void *);
 
 #pragma cplusplus reset
-
 
 extern void *ScrollListBase_GetClipNode(void *);
 extern void ScrollListBase_GetStepAt(u8 *, void *, void *);
@@ -165,7 +163,6 @@ extern int Input_IsHeld(void *, int);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -224,9 +221,7 @@ extern "C" void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
@@ -245,7 +240,6 @@ extern "C" void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -253,7 +247,6 @@ extern "C" void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -265,12 +258,9 @@ extern "C" void PlayerScoreEntry_Init(void *arg0, s16 arg1, void *arg2);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 s32 Memory_NewInHeap(s32, s32);
 
-
 extern void *ScrollListBase_Create(void *, void *);
-
 
 extern void *ScrollListBase_Destroy(void *, s32);
 extern void Memory_Delete(void *);
@@ -279,7 +269,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void ListCursor_SetColumns(void *, s32);
@@ -307,7 +296,6 @@ typedef struct { f32 x; f32 y; } V598F98 __attribute__((aligned(16)));
 #pragma inline_depth(8)
 #pragma inline_depth(smart)
 
-
 #pragma cplusplus on
 typedef struct { f32 x; f32 y; } V599224 __attribute__((aligned(16)));
 
@@ -317,9 +305,7 @@ extern "C" void ListCursor_MoveRight(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 extern "C" int ScrollListBase_GetSlideConst(u8 *);
 extern "C" int ScrollListBase_GetSlide(u8 *);
@@ -331,20 +317,16 @@ struct R599780 { f32 l, t, r, b; } __attribute__((aligned(16)));
 struct V599780 { f32 x, y; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma opt_propagation reset
-
 
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" int Input_IsHeld(void *, int);
@@ -570,7 +552,6 @@ extern "C" s32 fn_1_59B924(void);
 extern "C" void UpdateTask_TryCast(void);
 extern "C" void UpdateTask_OnMessage(void);
 
-
 /* Creates and attaches a scroll bar of a given length to the scrolling list. */
 extern "C" void ScrollListBase_AddScrollBar(void *arg0, void *arg1) {
     s32 a, flag;
@@ -671,14 +652,11 @@ void ScrollNodeList_Clear(void *arg0) {
 typedef struct { f32 x0, y0, x1, y1; } R59AAA0;
 void Math_SetRect(void *, f32, f32, f32, f32);
 void *ScrollNodeList_GetAt(void *, s32);
-int ScrollNodeList_IsEmpty(void *);
 void *ScrollListBase_GetClipNode(void *arg0);
 void *ScrollListBase_GetContentNode(void *arg0);
 s32 ScrollListBase_GetVisibleLines(u8 *arg0);
 s32 Layout_GetWidth(void);
 s32 Layout_GetHeight(void);
-f32 Pane_GetX(void *);
-f32 Pane_GetY(void *);
 void Pane_SetClipping(void *, s32);
 void Pane_SetRectTransformed(void *, s32);
 void *Pane_GetRect();
@@ -738,7 +716,6 @@ void ScrollListBase_InitClip(u8 *self, s32 flag) {
 }
 #pragma fp_contract reset
 
-
 void fn_1_59AE78(void) {
 }
 
@@ -789,7 +766,6 @@ extern "C" void ScrollListBase_SetVisible(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 extern int fn_1_D8A80(void *);
-extern void Pane_SetPos(void *, void *);
 /* Gets the slide animator owned by a scrolling list. */
 int ScrollListBase_GetSlide(u8 *arg0) {
     return fn_1_D8A80(arg0 + 0x210);
@@ -867,8 +843,6 @@ void ScrollListBase_GetScrollPos(void *arg0) {
 
 extern s32 ListCursor_CountRows(void *, s32);
 extern s32 ListCursor_CountColumns(void *, s32);
-extern void fn_1_32EB0(void *);
-extern s32 Node_AddChild(void *);
 /* Counts the total number of lines along the scrolling axis. */
 s32 ScrollListBase_CountLines(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 0xA4) == 0) {
@@ -946,8 +920,6 @@ s32 ScrollListBase_GetCount(u8 *arg0) {
 #pragma optimization_level reset
 #pragma dont_inline reset
 
-
-extern void *ListCursor_GetIndex(void *);
 /* Gets the currently highlighted item index in a scrolling list. */
 void *ScrollListBase_GetIndex(void *arg0) {
     return ListCursor_GetIndex((u8 *)arg0 + 0x38);
@@ -981,7 +953,6 @@ s32 ScrollListBase_GetVisibleItems(u8 *arg0) {
 }
 #pragma dont_inline reset
 #pragma optimization_level reset
-
 
 /* Gets how many lines are currently visible in the list window. */
 s32 ScrollListBase_GetVisibleLines(u8 *arg0) {
@@ -1021,7 +992,6 @@ void ScrollListBase_ResetCustomSteps(void *arg0) {
 void ScrollStepList_Reset(void *arg0) {
     ((void (*)(void *))fn_1_D91A0)(arg0);
 }
-
 
 /* Positions every row node in order using either uniform spacing or custom row heights. */
 void ScrollListBase_LayoutRows(u8 *arg0) {

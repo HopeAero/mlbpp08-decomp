@@ -72,7 +72,6 @@ struct VObj52164 {
     virtual void vf0C();
     virtual void vf10(int);
 };
-struct Slot56004 { s32 f0; VObj52164 *o1; VObj52164 *o2; u8 pad[0x24]; };
 struct VObj5398C {
     virtual void vf08();
     virtual void vf0C();
@@ -135,20 +134,8 @@ struct VObjD0_50 {
     virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
     virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
 };
-struct VObj5309C {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32, f32, f32);
-    virtual void vf14();
-    virtual void vf18(void *);
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-};
 #pragma cplusplus reset
 
-extern void* lbl_1_data_4CD0[16];
 /* message ids, one per position shown in the list */
 extern s32 s_positionText[32] ;
 extern void* lbl_1_data_50D8[26];
@@ -156,9 +143,6 @@ void* Pane_Create(void*);
 void* WindowHandler_Create(void*);
 void* Picture_Create(void*);
 void* ListCursor_Create(void*);
-f32 Pane_GetY(void*);
-s32 ListCursor_GetFirstRow(void*);
-void Pane_AddY(void*);
 void* Memory_New(s32);
 void* LineTypeWindow_Init(void*);
 void Screen_AttachNode(void*, void*);
@@ -192,17 +176,8 @@ void Picture_SetAutoPos(void*, s32);
 void Picture_Load(void*, s32, s32);
 void Pane_GetWorldPos(void*, void*);
 void Pane_SetPosXY(void*, f32, f32);
-void* Memory_NewInHeap(s32, s32);
-void* TeamFlag_Create(void*, s32);
 void UniformEditor_DressFigures(void *, int);
-void TeamInitial_SetLetter(void*);
-void TeamInitial_SetColor(void*, u32);
-typedef struct Ids513BC { s32 v[32]; } Ids513BC;
-extern const Ids513BC lbl_1_rodata_3518;
 typedef struct Ids542A4 { s32 v[9]; } Ids542A4;
-void TeamFlag_SetCapColor(void *arg0, u32 arg1);
-void TeamFlag_SetMode(void *, s32);
-void TeamFlag_SetLetter(void *arg0, s32 arg1, u32 arg2);
 extern void* lbl_1_data_4FE8[30];
 /* files loaded for this screen, zero at the end */
 static const s32 s_fileIds[4] = { 0x1F, 0x93B, 0x94C, 0 };
@@ -228,10 +203,6 @@ void *ModelFiles_Get(void);
 
 extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
-extern "C" void *TeamInitial_CreateIn(void *, s32);
-extern "C" void *TeamLogo_CreateOtherIn(void *);
-extern "C" void *TeamLogo_CreateIn(void *);
-extern "C" void TeamLogo_SetKind(void *, s32);
 extern "C" void Pane_SetPos(void *, f32 *);
 
 #pragma optimize_for_size on
@@ -244,27 +215,15 @@ extern "C" void Pane_SetPos(void *, f32 *);
 
 #pragma dont_inline reset
 
-s32 Team_IsMlb(s32);
-void TeamLogo_SetTeam(void *, s32);
-void TeamFlag_SetMode(void *, s32);
-
-s32 Arrange_IsTeamUnedited(u8 *);
-void TeamFlag_ShowRecord(void *arg0, u8 *arg1);
 #pragma dont_inline on
-
-void TeamFlag_SetCapFromUniform(void *, u8 *);
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" s32 TeamFlag_GetMode(void *);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
-struct HomeStadiumScene *HomeStadiumMenu_Create(struct HomeStadiumScene *);
-void Task_Start(void*, void*, s32);
 
 #pragma cplusplus on
 struct HsObj { virtual ~HsObj(); };
@@ -315,31 +274,17 @@ typedef struct HomeStadiumScene {
 } HomeStadiumScene;
 
 void MenuScreen_Create(void *);
-void Slide_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
-s32 Match_GetGameMode(void);
 u8 *Arrange_GetEditedSlot(void);
-u8 *HomeRunMode_GetSettings(void);
-s32 HomeStadiumMenu_GetClub(void *, s32);
-s32 Save_IsUnlocked(s32);
-s32 Team_GetHomeStadium(s32);
 void ListCursor_SetOrientation(void *, s32);
-void fn_1_8216C(void *, s32);
-void ListCursor_SetVerticalMode(void *, s32);
-void ListCursor_SetHorizontalMode(void *, s32);
 void ListCursor_SetCount(void *, s32);
 void ListCursor_SetColumns(void *, s32);
-void ListCursor_SetVisibleColumns(void *, s32);
-void ListCursor_SetVisibleRows(void *, s32);
-void ListCursor_SetScrollByLine(void *, s32);
 void ListCursor_SetIndex(void *, s32);
-extern void *lbl_1_data_4DD8[];
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-void Slide_Destroy(void *, s32);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 /* hypothesis: the target loops keep an offset IV and re-add the base (99.0% with these two
@@ -352,60 +297,16 @@ void Slide_Destroy(void *, s32);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 void fn_1_E4D1C(void);
 void* Scene_GetManager(void);
 void Scene_SetFiles(void*, const void*, s32);
-void Scene_AddFile(void*, s32);
-s32 Scene_AreFilesLoaded(void*);
-s32 Scene_IsFileLoaded(void*, s32);
-void StadiumPicture_Show(void*, s32, s32);
-extern s32 lbl_1_data_4D10[38];
 void Screen_WaitFiles(void*);
-void HomeStadiumMenu_DrawPhoto(void*, s32, s32);
 void Screen_SetState(void*, s32);
 
 void MenuScreen_Build(void *);
 void Screen_AddHelpItem(void *, s32);
-s32 Scene_GetPrevious(void *);
 s32 ListCursor_MoveDown(void *);
 s32 ListCursor_MoveRight(void *);
-void HomeStadiumMenu_PlaceList(s32);
-s32 ListCursor_GetVisibleRow(void *);
-s32 ListCursor_GetVisibleColumn(void *);
-s32 ListCursor_GetVisibleRows(void *);
-void ScrollBar_SetPosition(void *, s32, s32);
-void HomeStadiumMenu_DrawDimensions(HomeStadiumScene *);
-#pragma cplusplus on
-struct VObjHsScene {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void vfD0(); virtual void vfD4();
-    virtual void vfD8(); virtual void vfDC();
-};
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 void Screen_UpdateLeave(void *);
 
@@ -418,30 +319,10 @@ s32 Input_IsUpPressed(s32);
 s32 Input_IsDownPressed(s32);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveUp(void *);
-s32 ListCursor_DidWrap(u8 *);
-s32 Match_IsArrangeMode(void);
-s32 Match_IsSeasonMode(void);
-void Match_SetStadium(s32);
-u8 *HomeRunMode_GetCurrentResult(void);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
-void HomeStadiumMenu_ScrollList(u8 *);
 #pragma cplusplus on
 #pragma dont_inline on
-struct VObjHsInput {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual s32 vfB8(s32); virtual s32 vfBC();
-};
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -449,52 +330,15 @@ struct VObjHsInput {
 extern void MenuScreen_Refresh(void);
 extern void fn_1_14344(void);
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 s32 Screen_GetLayer(void *, s32);
-s16 *Layout_GetPlace(s32, s32);
-void Pane_SetClipping(void *, s32);
-void Pane_SetRectTransformed(void *, s32);
-f32 *Math_SetRect(f32 *, f32, f32, f32, f32);
-void Pane_SetTreeRect(void *, f32 *);
-void *Button_Create(void *, void *);
-void Button_SetPicture(void *, s32, s32);
-s32 TeamPanel_GetStadiumPicture(s32);
-s32 ListCursor_CountRows(void *, s32);
-void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
-void *fn_1_10D1C(void *);
-void ScrollBar_SetPosX(void *, f32);
-void ScrollBar_SetPosY(void *, f32);
-void ScrollBar_Show(void *, s32);
 void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
-void *StadiumPicture_New(void *);
 void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-void SurfBuilder_AddFromFile(void *, s32, s32);
 void *NumberText_Create(void *, s32, s32);
-void NumberText_SetColor(void *, s32);
 void NumberText_SetAlign(void *, s32);
-extern s32 lbl_1_data_4DBC[5];
-extern s32 lbl_1_data_4DA8[5];
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 /* stadium info table lbl_1_data_60AB0 (16 bytes per stadium) */
 s32 Stadium_GetDimensionKind(s32);
-u16 Stadium_GetLeftFieldDistance(s32, s32);
-u16 Stadium_GetLeftCenterDistance(s32, s32);
-u16 Stadium_GetCenterFieldDistance(s32, s32);
-u16 Stadium_GetRightCenterDistance(s32, s32);
-u16 Stadium_GetRightFieldDistance(s32, s32);
-extern s32 lbl_1_data_4DD0[2];
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -1120,7 +964,6 @@ M2C_UNK UniformEditor_ClearTrial(u8 *arg0) {
     memset(arg0 + 1, 0, 10);
 }
 
-extern void *memset(void *, int, unsigned long);
 void *Scene_Init(void *);
 void *Camera_Create(void *);
 void Camera_Destroy(void *, s32);
@@ -1263,7 +1106,6 @@ extern "C" void UniformEditor_Release(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-
 /* Asks for the files and the models of the Uniform screen. */
 void UniformEditor_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)s_fileIds, 1);
@@ -1273,7 +1115,6 @@ void UniformEditor_LoadFiles(void *arg0) {
 
 #pragma dont_inline reset
 s32 Screen_AreFilesReady(void);
-void *ModelFiles_Get(void);
 s32 ModelFiles_IsListReady(void *, s32);
 /* Tells whether the files and models of the Uniform screen are loaded. */
 s32 UniformEditor_AreFilesReady(void) {
@@ -1297,8 +1138,6 @@ void UniformEditor_WaitFigures(void *arg0) {
     }
 }
 
-void MenuScreen_Build(void *);
-void Screen_AddHelpItem(void *, s32);
 typedef struct Panel55C1C {
     u8 pad0[0x2938];
     void *icons[2];
@@ -1331,7 +1170,6 @@ void fn_1_14330(void *);
 void fn_1_14340(void *);
 void SlideGroup_Add(void *, void *);
 void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
-void Screen_Update(void *);
 void UniformEditor_UpdateRows(void *);
 void UniformEditor_UpdateWindow(void *);
 void UniformEditor_WaitWindowIn(u8 *);
@@ -1538,14 +1376,12 @@ void UniformEditor_UpdateWindow(void * self_) {
 #undef OBJ55250
 #pragma cplusplus reset
 
-
 s32 YesNoWindow_IsWaiting(void *);
 s32 YesNoWindow_ReadAnswer(void *);
 void UniformEditor_Undo(void *);
 void *Screen_GetTransitions(void *);
 void SlideGroup_Update(void *);
 s32 SlideGroup_IsOver(void *);
-void SlideGroup_Clear(void *);
 void UniformEditor_StartWindow(u8 *arg0);
 
 /* Waits for the answer to the question of undoing the uniform, and undoes it if it is yes. */
@@ -1656,7 +1492,6 @@ extern "C" void UniformEditor_OpenWindow(u8 *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 /* Copies the choices of one uniform. */
 extern "C" void Uniform_CopyChoices(u8 *arg0, u8 *__restrict arg1) {
@@ -1731,8 +1566,6 @@ void Uniform_CopyChoices(u8 *, u8 *);
 void UniformEditor_CloseWindow(u8 *);
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
-u8 *Arrange_GetEditedSlot(void);
-s32 Screen_GetLayer(void *, s32);
 void *HelpBox_New(s32, s32, s32);
 void Pane_SetRoot(void *, s32);
 void HelpBox_SetLines(void *, s32);
@@ -1813,7 +1646,6 @@ extern "C" void UniformEditor_BuildRows(u8 *);
 extern "C" void UniformEditor_BuildHelp(void *);
 extern "C" void UniformEditor_BuildFigures(u8 *);
 extern "C" void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-extern "C" void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 extern "C" void fn_1_4C488(void *, s32);
 /* Creates everything seen on the Uniform screen. */
 extern "C" void UniformEditor_BuildParts(void *arg0) {
@@ -1850,10 +1682,6 @@ extern "C" void UniformEditor_BuildParts(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void *GameRoot_GetScreenLayer(void);
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
-extern "C" void Picture_SetData(void *, void *);
 /* Creates the picture that slides behind the figures. */
 extern "C" void UniformEditor_BuildBackground(u8 *arg0) {
     Screen_AttachNode(arg0 + 0x41D0, GameRoot_GetScreenLayer());
@@ -1983,13 +1811,8 @@ extern "C" void UniformEditor_BuildPanels(u8 *arg0) {
 #pragma use_lmw_stmw on
 struct O562A8 { u8 x[0x100]; };
 struct V562A8 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
-extern "C" void *SurfBuilder_Create(s32);
-extern "C" void SurfBuilder_AddGroup(void *, s32, s32);
-extern "C" void *SurfBuilder_Build(void *, s32);
 extern "C" void Pane_SetPos(void *, f32 *);
 extern "C" s32 Pane_GetPos(void *);
-extern "C" void Picture_SetData(void *, void *);
-extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 typedef struct { s32 v[12]; } Table562A8;
 __declspec(section ".rodata") static Table562A8 lbl_1_rodata_36A8 = { {0x40043764, 0x400437AC, 0x400437F4, 0x4004383C, 0x40043884, 0x400438CC, 0x40043914, 0x4004395C, 0x400439A4, 0x400439EC, 0x40043A34, 0x40043A7C} };
 /* Builds the twelve rows of the Uniform screen. */
@@ -2104,8 +1927,6 @@ extern "C" void UniformEditor_BuildSidePanels(u8 *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
-
 #pragma cplusplus on
 /* Creates the two small windows of the Uniform screen, hidden: line type and colour. */
 extern "C" void UniformEditor_BuildWindows(u8 *arg0) {
@@ -2188,7 +2009,6 @@ void UniformEditor_DrawHelp(void *arg0) {
 }
 #pragma use_lmw_stmw reset
 
-
 /* Reads the uniforms of the edited team into the Uniform screen. */
 void UniformEditor_LoadTeam(void *arg0) {
     u8 *self = arg0;
@@ -2237,12 +2057,7 @@ extern "C" void UniformEditor_DrawGreyRows(void *arg0) {
 #pragma cplusplus reset
 void Math_ClearVec4(void *);
 void Layout_LoadPoint(void *, s32, s32);
-u8 *Arrange_GetEditedSlot(void);
-s32 Screen_GetLayer(void *, s32);
-void *HelpBox_New(s32, s32, s32);
 void Pane_SetRoot(void *, s32);
-void HelpBox_SetLines(void *, s32);
-void HelpBox_SetLineSpacing(void *, s32);
 s32 UniformEditor_IsRowActive(u8 *arg0, s32 arg1);
 /* Tells whether a row can be used with the line type of the uniform. */
 s32 UniformEditor_IsRowActive(u8 *arg0, s32 arg1) {
@@ -2476,7 +2291,6 @@ extern "C" void UniformEditor_BuildFigures(u8 *arg0) {
 
 #pragma legacy_struct_alignment on
 typedef struct { u16 v[28]; } B570E8;
-extern u8 *Arrange_GetEditedSlot(void);
 extern void Uniform_CopyChoices(u8 *, u8 *__restrict);
 extern void Uniform_BuildEdited(void *);
 extern void *UniformPainter_Get(void);
@@ -2575,8 +2389,6 @@ extern "C" void UniformEditor_TurnFigures(void *self) {
 }
 #pragma pop
 #pragma cplusplus reset
-
-
 
 /* Gives a point part of the way between two others. */
 void Math_LerpPoint(void *arg0, void *arg1, void *arg2, f32 arg3) {
@@ -2742,8 +2554,6 @@ u8 *UniformWindow_GetList(u8 *arg0)
 }
 
 s32 UniformEditor_GetRow(void *);
-void Vec_Subtract(f32 *, void *, void *);
-f32 Vec_GetLength(f32 *);
 #pragma cplusplus on
 /* Shows the window of the line type. */
 extern "C" void LineTypeWindow_Show(VObj52164 *arg0)
@@ -2834,17 +2644,4 @@ void *lbl_1_data_5160[56] = {
     (void *)fn_1_1431C, (void *)fn_1_10CA0, (void *)MenuScreen_BuildBackground, (void *)MenuScreen_BuildParts,
     (void *)UniformEditor_Confirm
 };
-
-extern void ColorWindow_HideCursorThunk(void);
-extern void ColorWindow_HideThunk(void);
-extern void ColorWindow_RefreshThunk(void);
-extern void ColorWindow_ShowCursorThunk(void);
-extern void ColorWindow_ShowThunk(void);
-extern void LineTypeWindow_HideCursorThunk(void);
-extern void LineTypeWindow_HideThunk(void);
-extern void LineTypeWindow_RefreshFromList(void);
-extern void LineTypeWindow_ShowCursorThunk(void);
-extern void LineTypeWindow_ShowThunk(void);
-extern void * lbl_1_data_4FE8[30] ;
-extern void * lbl_1_data_5060[30] ;
 

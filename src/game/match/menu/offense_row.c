@@ -1,122 +1,9 @@
 /* Functions from 0x0024FF9C to 0x00251EDC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-extern void *OffenseRowList_Destroy(void *, s32);
-extern void Slide_Destroy(void *, s32);
-extern void ListCursor_Destroy(void *, s32);
-extern void CursorList_Destroy(void *, s32);
-extern void __destroy_arr(void *, void *, s32, s32);
-extern void LineupMenu_Destroy(void *, s32);
 static inline s32 Lt251BD0(s32 a, s32 b) { return a < b + 8; }
-#pragma cplusplus on
-struct Obj2509B0 { virtual ~Obj2509B0(); };
-struct Obj251DD4 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-struct T250AA0Obj { virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
-struct V25093C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
-#pragma cplusplus reset
 
-typedef struct Unk8003E330 {
-    void* unk0;
-    s32 unk4;
-    u8 unk8[12];
-    s32 unk14;
-    u8 unk18[92];
-    void* unk74;
-} Unk8003E330;
-
-#pragma cplusplus on
-struct Obj25190C_Sub {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(int);
-};
-struct Obj251B30_Sub {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual int vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-};
-struct Obj251BA4 {
-    virtual void vf00(); virtual void vf04(); virtual void vf08(); virtual void vf0C();
-    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
-    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C();
-    virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C();
-    virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C();
-    virtual void vf60(); virtual void vf64(); virtual void vf68(); virtual void vf6C();
-    virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C();
-    virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C();
-    virtual void vf90(); virtual void vf94(); virtual void vf98(); virtual void vf9C();
-    virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC();
-    virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(); virtual void vfC4(); virtual void vfC8(); virtual void vfCC();
-    virtual void vfD0(); virtual void vfD4(); virtual void vfD8(); virtual void vfDC();
-    virtual void vfE0(); virtual void vfE4(); virtual void vfE8(); virtual void vfEC();
-    virtual void vfF0();
-};
-struct Obj250E5C : Obj251BA4 {
-    virtual void vfF4(); virtual void vfF8(); virtual void vfFC(); virtual void vf100();
-    virtual void vf104(); virtual void vf108(); virtual void vf10C(); virtual void vf110();
-    virtual void vf114(); virtual void vf118(); virtual void vf11C(); virtual void vf120();
-    virtual void vf124();
-};
-struct Obj251B30 : Obj251BA4 {
-    u8 pad[0x32E0 - 4];
-    Obj251B30_Sub sub;
-};
-struct Obj251BF4 {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf10(int);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44(void *, int, int);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct Obj251A58_Sub {
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(int, f32, f32);
-    virtual void vf14();
-    virtual void vf18(void *);
-    virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28();
-};
-struct Obj251A58 {
-    u8 pad0[0x32C8];
-    s32 unk32C8;
-    u8 pad1[0x32E0 - 0x32CC];
-    Obj251A58_Sub sub;
-    u8 pad2[0x3440 - 0x32E4];
-    u8 unk3440[0x3520 - 0x3440];
-    s32 unk3520;
-    s32 unk3524;
-    s32 unk3528;
-};
-#pragma cplusplus reset
-extern s16 PlayerPlate_GetHeight(void);
-extern void ScrollBar_SetPosition(s32, s32, s32);
-extern const f64 lbl_1_rodata_20538;
-extern const f32 lbl_1_rodata_20540;
 extern void *lbl_1_data_64738[];
-extern u8 lbl_1_data_649C8[16];
-void OffenseRowChain_Clear(void *);
 extern void PlainScreen_Create(void*);
 
 extern void *Memory_New(u32);
@@ -356,16 +243,9 @@ extern "C" void OffenseRow_Fill(void *arg0, int arg1, int arg2, int arg3) {
 }
 #pragma cplusplus reset
 
-extern u8 lbl_1_data_64880[296];
-extern void LineupMenu_Create(void *);
-extern void __construct_array(void *, void *, void *, int, int);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, int);
-extern void CursorList_Create(void *);
-extern void ListCursor_Create(void *);
-extern void Slide_Create(void *);
 extern void Pane_Create(void *);
-void *OffenseRowList_Create(void *);
 
 extern void MenuScreen_Refresh(void);
 extern void Screen_AreFilesReady(void);

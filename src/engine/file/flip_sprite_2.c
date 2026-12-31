@@ -7,28 +7,22 @@ void *FileData_LoadPalette(s32, s32);
 s32 FileData_LoadModel(s32, s32);
 void ModelNode_SetModel(void *, s32);
 
-
 void *memset(void *, int, u32);
 extern void *lbl_80145F08[];
 extern void* TextureSwap_Destroy_8000C71C(void*, s32);
 extern void ModelNode_Destroy(void*, s32);
 extern void Memory_Delete(void*);
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
-struct Sprite_800083DC; struct Sprite_800083DC *SurfBuilder_Init(struct Sprite_800083DC *, s32);
-
+struct Sprite_800083DC; 
 
 void Node_Detach(void *);
 void Node_Attach(void *arg0, void *arg1);
 
 void Node_Detach(void *arg0);
-
 
 struct Node_800083DC;
 typedef struct Head_800083DC { void *vtbl; struct Node_800083DC *next; struct Node_800083DC *prev; } Head_800083DC;
@@ -57,31 +51,24 @@ typedef struct Sprite_800083DC {
 #pragma always_inline on
 #pragma optimize_for_size off
 #pragma function_align 4
-extern "C" Sprite_800083DC *SurfBuilder_Init(Sprite_800083DC *self, s32 capacity);
 #pragma cplusplus reset
 #pragma pop
 
-
 extern void Memory_Delete(void *);
-
 
 void* fn_8000AC7C(void** arg0);
 
-extern void Memory_Delete(void*);
 void* fn_8000ACC4(void* arg0, s32 arg1);
-
 
 #pragma cplusplus on
 extern "C" void *FlipSprite_Init(void *);
 #pragma cplusplus reset
-
 
 extern void TextureSwap_SetPicturePair(void *arg0, s32 arg1, s32 arg2);
 extern void TextureSwap_SetPalettePair(void *arg0, s32 arg1, s32 arg2);
 extern void Node3D_SetMode(void *, s32);
 extern void ModelNode_Init(void *);
 extern void TextureSwap_Init(void *);
-
 
 void FlipSprite_Restart(void *arg0) {
     s32 (*p)[2];
@@ -338,7 +325,6 @@ extern "C" void FlipSprite_Update(void *arg0) {
 #pragma pop
 #pragma cplusplus reset
 
-
 void DepthClear_SetTop(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x48) = farg0;
 }
@@ -346,7 +332,6 @@ void DepthClear_SetTop(void *arg0, f32 farg0) {
 void DepthClear_SetBottom(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x50) = farg0;
 }
-
 
 #pragma push
 #pragma optimize_for_size off
@@ -359,18 +344,14 @@ extern void UpdateTask_OnMessage(void);
 void *lbl_80145F08[8] = { 0, 0, (void *)FlipSprite_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FlipSprite_Update, (void *)FlipSprite_End, 0 };
 /* fixes the file offsets and coded constants of a material block just after loading it */
 
-
 void *FileData_LoadTexture(s32 arg0, s32 arg1);
-
 
 #pragma push
 #pragma optimize_for_size off
 void *FileData_LoadPalette(s32 arg0, s32 arg1);
 #pragma pop
 
-
 void TextureSwap_Init(void *arg0);
-
 
 void *TextureSwap_Destroy_8000C71C(void *arg0, s32 arg1);
 
@@ -378,7 +359,5 @@ void TextureSwap_SetPicturePair(void *arg0, s32 arg1, s32 arg2);
 
 void TextureSwap_SetPalettePair(void *arg0, s32 arg1, s32 arg2);
 
-
 /* reads the display list of a mesh and notes, for every vertex number, which bone matrix it uses */
-
 

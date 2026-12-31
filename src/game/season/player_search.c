@@ -1,33 +1,8 @@
 /* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "pair.h"
-extern void PlayerSearch_FillFromTeam(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5);
-extern void PlayerSearch_FillFromLeagueModeTeam(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void PlayerRanking_IsQualified(void);
-extern s32 PlayerRanking_IsPitchingStat(void *arg0);
-#pragma cplusplus on
-struct VDel592E6C { virtual void vf08(s32 arg); };
-#pragma cplusplus reset
-typedef struct VDel592E6C VDel592E6C;
-extern u8 lbl_1_data_14CC70[88];
-extern s32 lbl_1_data_14CCC8[2];
-extern s32 lbl_1_data_14CCD0[2];
-extern s32 lbl_1_data_14CCD8[2];
-extern s32 lbl_1_data_14CCE0[2];
-extern void *Pane_Destroy(void *, int);
 void fn_1_2E0D8(void *arg0, s32 arg1, u8 arg2);
 extern void *PlayerScoreList_Add();
-extern void *PlayerFilter_Get(void);
-extern int Match_IsLeagueMode(void);
-extern void PlayerSearch_FillFromScope(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, s32 arg6, u8 arg7, u8 arg8, u8 arg9);
-int PlayerScoreListIter_NotEqual();
-void PlayerRanking_CopyPlayers(void *, void *);
-void PlayerScoreList_Begin(void *, u32);
-void *PlayerScoreListIter_Get();
-void PlayerScoreListIter_Next(s32 *);
-void PlayerScoreList_End(void *, void *);
-typedef struct { u8 pad[0xC]; int (*f0C)(void); } VT58E374;
-typedef struct { VT58E374 *vt; } Obj58E374;
 extern void *lbl_1_data_14C818[];
 extern u8 *gSeasonFeats;
 typedef struct S5881CC {
@@ -40,18 +15,10 @@ typedef struct S5881CC {
     u32 e;
     u16 f;
 } S5881CC;
-typedef struct W5881CC {
-    u8 pad[0x174];
-    S5881CC s;
-} W5881CC;
 typedef struct R588030 {
     S5881CC r[3];
     u8 pad[4];
 } R588030;
-typedef struct T588030 {
-    R588030 rows[44];
-    u8 pad[0x158C - 44 * 0x7C];
-} T588030;
 typedef struct T5881CC {
     u8 pad[0x174];
     R588030 rows[41];
@@ -85,59 +52,13 @@ typedef struct T5885C8 {
     u8 pad2[0x158C - 0xE1C - 2 * 0x88];
 } T5885C8;
 #pragma pack(push, 2)
-typedef struct S5885C8 {
-    u16 a[10];
-    u8 b0;
-    u8 b1;
-    u16 pad;
-    u32 c;
-    u16 d0;
-    u16 d1;
-    u8 g0;
-    u8 g1;
-    u8 g2;
-    u32 e;
-    u8 h;
-} S5885C8;
 #pragma pack(pop)
 #pragma pack(push, 2)
-typedef struct S588030 {
-    u16 a[10];
-    u8 b0;
-    u8 b1;
-    u32 c;
-    u16 d0;
-    u16 d1;
-    u32 e;
-    u16 f;
-} S588030;
 #pragma pack(pop)
 extern void *PlayerSearch_Create(void *);
 extern void *PlayerSearchFilters_Init(void *);
 void RookieFilter_Clear(void *arg0);
 void RookieFilter_SetValue(void *, s32, u8);
-extern unsigned int PerformanceScore_CalcPoints(unsigned int, unsigned int, unsigned int, unsigned int);
-extern s32 LastSeason_GetHits(s32);
-extern s32 LastSeason_GetHomeRuns(s32);
-extern s32 LastSeason_GetRunsBattedIn(s32);
-extern s32 LastSeason_GetAverage(s32);
-extern void *LeagueBests_Init(void *);
-extern s32 LeagueBests_Copy(u32 *, u32 *);
-extern int ClubIdList_Clear(void *);
-extern int TeamIdStore_Clear(void *);
-extern void *NumberMap_Assign(u8 *, void *);
-extern void PlayerSearch_FillFromLeagueModeScope(void *, s32, void *, void *, void *, s32);
-void TeamMap_Clear(void *);
-#pragma cplusplus on
-class VObj58B {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18();
-};
-#pragma cplusplus reset
-typedef struct VT5890EC { u8 pad0[0xC]; void (*f0C)(void *); } VT5890EC;
-typedef struct Obj5890EC { VT5890EC *vt; } Obj5890EC;
-typedef struct { u32 a, b, c; } Unk58D2C0;
 typedef struct { s32 a, b, c; } Unk589D00;
 typedef struct N589E0C { s32 pad0, pad4; struct N589E0C *unk8; struct N589E0C *unkC; struct N589E0C *unk10; } N589E0C;
 int SearchConditionList_Append(void *, void *);
@@ -154,59 +75,13 @@ void NumberMap_Find(s32 *, void *, void *);
 void NumberMap_End(int *, void *);
 int NumberMap_AreDifferent(s32 *, int *);
 void NumberMap_EraseAt(u8 *, int *);
-extern s32 lbl_1_data_14CA2C;
-extern s32 lbl_1_data_14CA20[];
-void *TeamMapTree_SetPair(void *, s32 *, s32 *);
-int NumberPairListPtr_Get(int *);
-void *NumberPairList_Create(void *);
-void NumberPairList_AddTreeNodes(void *, void *);
-void NumberPairListPtr_Set(int *, int);
-extern u8 lbl_1_data_14C98C[16];
 extern void Memory_Delete(void *);
-void NumberPairList_Clear(void *);
-void *NumberPairNode_Destroy(void *, int);
 extern void *PlayerScoreList_GetEntry();
-void PlayerScoreList_Last(void *arg0, void *arg1);
-s32 PlayerRanking_IsRanked(u8 *arg0, s32 arg1);
-void PlayerScoreEntry_SetScore(void *arg0, s32 arg1);
-void ClubIdListIter_Init(void *, s32, s32);
-void PlayerScoreListIter_Init(void *, s32, s32);
-void *Season_GetMode(void);
-u32 LeagueBests_CalcBatterScore(void *, s32, s32);
-void LeagueBests_Fill(void *, s32);
-extern void *Memory_New(u32);
-void *PerformanceScore_Init(void *);
 extern void *memset(void *, int, unsigned long);
-extern void SeasonAnimatedPicture_Destroy(void *, int);
-extern void *Picture_AddEmpty(void *);
-extern void SeasonAnimatedPicture_Build(void *, int, int, int);
-extern void StretchBar_Layout(void *, f32);
-extern u8 lbl_1_data_14CD24[];
 extern void *lbl_1_data_14C868[];
 void SearchCondition_Init(u32 *);
 void SearchCondition_InitWithValues();
-extern const f32 lbl_1_rodata_3BF58;
-extern f32 lbl_1_rodata_3BF5C;
-typedef struct { s32 a, b, c; } Words3_593C50;
-extern Words3_593C50 lbl_1_data_14CD00;
 #pragma cplusplus on
-class VObj_591BB8 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual int vf50(void *); virtual void *vf54(void *);
-};
-struct V593C50A { virtual void vf08(); virtual void vf0C(int, f32); virtual int vf10(); };
-extern "C" void SeasonAnimatedPicture_UpdateIdle(void *);
-extern "C" V593C50A *SeasonAnimatedPicture_GetTimer(void *);
-extern "C" V593C50A *SeasonAnimatedPicture_GetFader(void *);
-extern "C" s32 __cvt_fp2unsigned(f32);
-extern "C" const f32 lbl_1_rodata_3BF68;
-extern "C" const f32 lbl_1_rodata_3BF74;
-extern "C" int Roster_FindPlayerSlotIndex(void *arg0);
-extern "C" void *Roster_GetPlayerSlot(void *arg0);
 class Vt593Dtor {
 public:
     virtual void vf08(s32);
@@ -214,22 +89,6 @@ public:
 class VDel_58C90C {
 public:
     virtual ~VDel_58C90C();
-};
-struct Node_58C594 {
-    virtual void vf08(int);
-    Node_58C594 *next;
-    Node_58C594 *prev;
-};
-class Vt593Obj {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-class VObj_58F5E8 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
 };
 class VObj_588814 {
 public:
@@ -240,120 +99,17 @@ public:
     virtual void vf18();
     virtual void vf1C();
 };
-class VObj_58F6EC {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual s32 vf30(s32);
-};
-class VObj_58BF90 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-};
-extern "C" void *PlayerTable_GetById(void *);
-class VObj_58D3E0 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual s32 vf10(void *);
-};
-class VObj_5908F0 {
-public:
-    virtual void vf08();
-    virtual u32 vf0C();
-};
-class VObj_592F70 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-};
-extern "C" void Pane_Draw(void);
-extern "C" void Pane_Create(void *);
-extern "C" void Screen_AttachNode(void *, void *);
 #pragma cplusplus reset
-extern u8 lbl_1_data_14CC70[];
-extern u8 lbl_1_rodata_3BF28[16];
-extern int PlayerTable_CanPlayInfield();
-extern int PlayerTable_CanPlayOutfield();
-extern int PlayerTable_CanPlayPosition();
-void *PlayerTable_GetLastName(void *);
-extern void *gPerformanceScore[];
-u8 PlayerTable_GetRunSpeed(void *);
-u8 PlayerTable_GetPower(void *);
-u8 PlayerTable_GetContact(void *);
-u8 PlayerTable_GetTrajectory(void *);
-int Ability_IsLetterInRange(int, int, int, int);
 void *SearchConditionList_Create(void *);
 extern void *lbl_1_data_14C838[];
 extern void PlayerScoreList_Create(void *);
 extern void NumberMap_Create(void *);
-u8 PlayerTable_GetStamina(void *);
-u8 PlayerTable_GetControl(void *);
-u8 PlayerTable_GetMainPosition(void *);
-extern s32 PlayerScoreEntry_GetTieBreak(void *);
-extern s32 PlayerScoreEntry_CompareDescending(void *, void *);
-extern s32 PlayerScoreEntry_CompareAscending(void *, void *);
-extern s32 PlayerScoreEntry_CompareByPosition(void *, void *);
-extern s32 PlayerScoreEntry_ComparePitchersLast(void *, void *);
-extern s32 PlayerScoreEntry_SortArray();
 extern u16 PlayerScoreEntry_GetPlayerId(void *);
-extern u8 lbl_1_data_14C9EC[12];
 extern void *Memory_NewInHeap(s32, s32);
-void NumberPairListIter_Set(int *, int);
-void ClubIdList_InitBlock(void *);
-void *PlayerList_CreateEntry(void *, void *);
-typedef struct { u16 a; u16 b; } U16Pair_58C;
-void PlayerList_AddEntry(void *, const U16Pair_58C *);
 extern void *lbl_1_data_14C850[];
 void *SearchConditionList_Init(void *);
 void NumberMap_Destroy(void *, int);
 void PlayerScoreList_Destroy(void *, int);
-typedef struct UnkBits_1_3A0 {
-    u32 unk0;
-    u32 unk4_0 : 12;
-    u32 unk4_12 : 1;
-    u32 unk4_13 : 15;
-    u32 unk4_28 : 1;
-    u32 unk4_29 : 3;
-} UnkBits_1_3A0;
-extern void Roster_SetSlotPitcherRole(void*, s32);
-extern void Roster_SetSlotPinchHitter(UnkBits_1_3A0 *arg0, u32 arg1);
-extern void Roster_SetSlotPinchRunner(void *arg0, s32 arg1);
-extern void Roster_SetSlotDefensiveSub(void *arg0, int arg1);
-extern void Roster_SetSlotDefensiveLiability(void *arg0, int arg1);
-
-typedef struct UnkBits_1_120 {
-    u32 unk0_0 : 13;
-    u32 unk0_13 : 1;
-    u32 unk0_14 : 18;
-    u32 unk4_0 : 15;
-    u32 unk4_15 : 1;
-    u32 unk4_16 : 16;
-} UnkBits_1_120;
 
 typedef struct D8008_Node {
     u8 pad0[8];
@@ -368,29 +124,15 @@ typedef struct {
     s32 cmp;
 } D8008_Tree;
 
-
-extern void TeamMapTree_Clear(void *);
-void TeamMapTree_DeleteNodes(D8008_Tree *tree, D8008_Node *node);
 extern void NumberMap_Clear(void *);
-void *NumberTree_Insert(void *, void *, void *);
-void NumberPairList_CreateFromMap(void *, void *);
-void *NumberPairListPtr_GetList(void *);
-void *NumberPairListIter_Get(void *);
-void *NumberPairListIter_Next(void *);
 #pragma cplusplus on
 struct V58C344 { virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
 #pragma cplusplus reset
-void *NumberPairListPtr_Destroy(void *, int);
-int NumberPairListIter_NotEqual(void *, void *);
-void NumberPairList_End(void *, void *);
-void NumberPairList_Begin(void *, void *);
-D8008_Node *TeamMapTree_Find(D8008_Tree *tree, void *key);
 extern void *PlayerSearch_Destroy(void*, int);
 extern void PlayerSearch_RunConditions(void *);
 extern void *TeamMap_Destroy(void *, int);
 void *ClubIdList_DestroyOuter(void *, int);
 extern void *TeamIdList_Destroy(void *, int);
-extern void Memory_Delete(void*);
 #pragma dont_inline on
 void SeasonFeats_Clear(void) {
     memset(gSeasonFeats, 0, 0x2B18);
@@ -707,7 +449,6 @@ void PlayerSearch_ClearFilters(u8 *self) {
 }
 #pragma use_lmw_stmw reset
 
-
 void PlayerSearch_Apply(void *);
 void PlayerSearch_ApplyFiltered(void *arg0) { PlayerSearch_Apply(arg0); }
 
@@ -741,9 +482,7 @@ void fn_1_588D0C(u8 *arg0, s32 arg1) {
     fn_1_2E0D8(arg0 + 0x155C, arg1, arg1 != 0x18);
 }
 
-void fn_1_2E0D8(void *arg0, s32 arg1, u8 arg2);
 void PositionFilter_SetValue(void *arg0, s32 arg1, u8 arg2);
-void RangeFilter_SetPair(void *arg0, s32 arg1, s32 arg2, u8 arg3);
 void PlayerSearch_SetPositionFilter(u8 *arg0, s32 arg1) {
     PositionFilter_SetValue(arg0 + 0x1564, arg1, 1);
 }
@@ -927,10 +666,6 @@ class C589130 { public:
   void SearchCondition_IsThrowingHand();
 };
 typedef void (C589130::*Pmf589130)();
-struct E589130 { Pmf589130 f; void *obj; };
-struct B14589130 { u8 d[0x14]; };
-struct B1C589130 { u8 d[0x1C]; };
-struct B28589130 { u8 d[0x28]; };
 extern "C" {
 void *memcpy(void *, const void *, unsigned long);
 void *memset(void *, int, unsigned long);
@@ -1084,7 +819,6 @@ extern "C" void PlayerSearch_AddFilterConditions(void *self) {
 #undef D0
 #pragma cplusplus reset
 
-
 void RookieFilter_Clear(void *arg0) {
     ((u8 *)arg0)[4] = 0;
     ((s32 *)arg0)[0] = 0;
@@ -1140,10 +874,7 @@ void *PlayerSearch_DestroyBase(void *arg0, int arg1) {
     return arg0;
 }
 
-extern void *lbl_1_data_14C850[];
 void SearchConditionList_Empty(void *);
-void NumberMap_Destroy(void *, int);
-void PlayerScoreList_Destroy(void *, int);
 void PlayerSearch_ClearConditions_58992C(void *arg0) {
     SearchConditionList_Empty((u8 *)arg0 + 0x524);
 }
@@ -1168,7 +899,6 @@ struct V589938 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 struct S589938;
 typedef int (S589938::*Pmf589938)(u16);
 struct S589938 { u8 pad[0x28]; Pmf589938 fn; };
-struct T589938 { void *vt; u8 list[0x520]; u8 set[0xD20]; u8 map[1]; };
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 extern "C" void PlayerSearch_RunConditions(void *arg0) {
@@ -1475,10 +1205,6 @@ extern "C" void *SearchConditionList_DestroyBlock(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
 #pragma cplusplus reset
 
 s32 *NumberMapIter_Copy_58A2B8(s32 *arg0, s32 *arg1) { *arg0 = *arg1; return arg0; }

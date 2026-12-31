@@ -113,12 +113,9 @@ typedef void (PtmfHolder::*FadeMethod)(s32);
 extern "C" MethodData gHomeMenuStates[];
 extern "C" MethodData gHomeMenuDrawStates[];
 
-
 #pragma cplusplus reset
 
-
 s32 Memory_Free(s32);
-
 
 typedef struct Unk8004E52C {
     s32 unk0;
@@ -130,7 +127,6 @@ extern s32 Heap_AllocFromTail(void *, u32, s32);
 void *memcpy(void *, const void *, unsigned long);
 void *memset(void *, int, unsigned long);
 
-
 typedef struct Unk8004E52CObject {
     u8 unk0[0x38];
     s32 state;
@@ -139,11 +135,9 @@ typedef struct Unk8004E52CObject {
     Unk8004E52C entries[5];
 } Unk8004E52CObject;
 
-
 extern u8 lbl_8031AE10;
 extern s32 gHomeMenuIconShown;
 extern u32 OSGetTick(void);
-
 
 u32 VIGetTvFormat(void);
 
@@ -173,10 +167,8 @@ void GXSetTevColorIn(s32, s32, s32, s32, s32);
 void GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);
 void GXSetTevAlphaIn(s32, s32, s32, s32, s32);
 
-
 extern struct { u8 unk0[32]; } gMem2Heap;
 s32 HomeMenu_IsOpen(void);
-
 
 s32 GXSetVtxDesc(s32, s32);
 s32 GXClearVtxDesc(void);
@@ -184,9 +176,7 @@ s32 GXSetVtxAttrFmt(s32, s32, s32, s32, s32);
 
 extern void* memset(void*, int, u32);
 
-
 extern void Memory_Delete(void*);
-
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -194,9 +184,7 @@ extern "C" { void WPADControlMotor(s32, s32); }
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma push
@@ -208,29 +196,22 @@ extern "C" void *HomeMenu_Destroy(void *arg0, s32 arg1);
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" { void PADControlMotor(s32, s32); void WPADControlMotor(s32, s32); }
+extern "C" { void PADControlMotor(s32, s32); }
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 M2C_UNK Gfx_DisableColorChannels(void *arg0);
 
-
 void Gfx_ResetTevStages(Unk80044BCC *self);
-
 
 void Gfx_ResetTexMaps(void *arg0);
 
-
 void Gfx_ResetTexCoords(Unk80044BCC *state);
-
 
 #pragma dont_inline on
 #pragma push
@@ -249,7 +230,6 @@ void GXSetTevColorIn(s32, s32, s32, s32, s32);
 void GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);
 void GXSetTevAlphaIn(s32, s32, s32, s32, s32);
 
-
 #pragma push
 #pragma scheduling once
 #pragma scheduling 750
@@ -260,47 +240,35 @@ void Gfx_SetAmbientColor(void *arg0, f32 *arg1);
 
 s32 Gfx_GetAmbientColor(s32 arg0);
 
-
 void GXSetViewport(f32, f32, f32, f32, f32, f32);
-
 
 void GXLoadPosMtxImm(GfxMtx34 *, s32);
 
-
 void Gfx_SetProjection(GfxState *__restrict arg0, GfxMtx44 *__restrict mtx);
-
 
 #define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
 #define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
 
-
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
-
 
 void GXSetCullMode(s32);
 void GXSetTevColor(s32, u8 *);
 
-
 void GXBegin(s32, s32, s32);
-
 
 #pragma push
 #pragma ppc_iro_level 1
-
 
 /* Clears the colour, alpha and depth asked for by drawing a quad over the whole screen, and puts the state back. */
 void Gfx_ClearBuffers(GfxState *p, s32 colorUpdate, s32 alphaUpdate, f32 *color, s32 zUpdate, f32 depth);
 #pragma pop
 
-
 #define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
 #define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
-
 
 #pragma scheduling 603
 #pragma scheduling 750
@@ -309,20 +277,16 @@ void Gfx_ClearBuffers(GfxState *p, s32 colorUpdate, s32 alphaUpdate, f32 *color,
 #pragma scheduling reset
 s32 Gfx_GetTevColor(s32 arg0);
 
-
 #pragma push
 #pragma fp_contract off
 #define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
-
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
 #define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
 
-
 #pragma pop
-
 
 #pragma pop
 #pragma push
@@ -330,9 +294,7 @@ s32 Gfx_GetTevColor(s32 arg0);
 #pragma ppc_iro_level 1
 #define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
 
-
 #pragma pop
-
 
 void Gfx_SetColorUpdate(void *arg0, u8 arg1);
 
@@ -346,7 +308,6 @@ void GXSetZMode(u8, s32, u8);
 
 void Gfx_SetZMode(void *arg0, u8 arg1, s32 arg2, u8 arg3);
 
-
 u8 Gfx_GetZCompare(void *arg0);
 
 s32 Gfx_GetZFunc(void *arg0);
@@ -359,14 +320,11 @@ void Gfx_SetCullMode(void *arg0, s32 arg1);
 
 u32 Gfx_GetCullMode(void *arg0);
 
-
 void Gfx_SetZCompLoc(void *arg0, u8 arg1);
 
 u8 Gfx_GetZCompLoc(void *arg0);
 
-
 void Gfx_SetBlendMode(void *self, s32 blendMode, s32 sourceFactor, s32 destinationFactor, s32 logicOperation);
-
 
 s32 Gfx_GetBlendType(void *arg0);
 
@@ -388,14 +346,12 @@ s32 Gfx_GetAlphaComp1(void *arg0);
 
 u8 Gfx_GetAlphaRef1(void *arg0);
 
-
 void Gfx_ApplyViewport(void *self);
 #define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
 #define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
 
 void Gfx_ApplyScissor(void *arg0);
-
 
 #pragma use_lmw_stmw on
 void HomeMenu_StreamSpeakers(void) {
@@ -529,7 +485,6 @@ void *HomeMenu_Destroy(void *arg0, s32 arg1) {
 extern "C" void HomeMenu_CheckBlockedPress(void *);
 extern "C" s32 HomeMenuFiles_Get(void);
 extern "C" s32 HomeMenuFiles_IsLoaded(void *);
-extern "C" MethodData gHomeMenuStates[];
 
 #pragma opt_propagation off
 extern "C" void HomeMenu_UpdateFindFiles(PtmfHolder *arg0) {
@@ -574,11 +529,9 @@ void HBMSetAdjustFlag(s32);
 void HBMUpdateSound(void);
 void OSSetPeriodicAlarm(void *, s64, s64, void (*)(void));
 void OSCancelAlarm(void *);
-void PADControlMotor(s32, s32);
 void KPADDisableDPD(s32);
 void KPADEnableDPD(s32);
 void WPADSetSamplingCallback(s32, s32);
-void WPADControlMotor(s32, s32);
 s32 WPADIsSpeakerEnabled(s32);
 s32 WPADControlSpeaker(u32, s32, s32);
 void HomeMenu_StreamSpeakers(void);
@@ -626,7 +579,7 @@ struct Pad_8004CA0C {
 #pragma cplusplus on
 extern "C" { void HomeMenu_CheckBlockedPress(void *); void HomeMenu_SetupData(void *, void *); void HBMCreate(void *); s32 Engine_GetGraphics(void); void SoundChannel_ResetAllVoices(void); void HBMCreateSound(s32, s32, s32);
 Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *, s32);
-extern u8 gMem1Heap[]; extern volatile s32 gHomeMenuDrawState; extern s8 gHomeMenuSpeakerOn[4]; }
+extern u8 gMem1Heap[]; extern volatile s32 gHomeMenuDrawState; }
 extern "C" void HomeMenu_UpdateCreate(void *arg0) {
     PtmfHolder *h = (PtmfHolder *)arg0;
     u8 *p = (u8 *)arg0;
@@ -664,7 +617,6 @@ extern "C" void HomeMenu_UpdateCreate(void *arg0) {
 }
 #pragma cplusplus reset
 #pragma pop
-
 
 /* Runs the HOME button menu for one frame: opens it, waits for the choice, fades the sound. */
 extern "C" void HomeMenu_UpdateRun(void *arg0) {
@@ -805,7 +757,6 @@ extern "C" void HomeMenu_UpdateRun(void *arg0) {
     }
 }
 #pragma pop
-
 
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
@@ -982,7 +933,6 @@ void HomeMenu_ReadControllers(void *arg0) {
 }
 #pragma pop
 
-
 /* Draws the HOME button menu, or the fading "HOME is not available" icon. */
 void HomeMenu_Draw(void *arg0) {
     void HBMDraw(void);
@@ -1080,7 +1030,6 @@ void HomeMenu_Draw(void *arg0) {
     }
 }
 #pragma pop
-
 
 void HomeMenu_SetBlocked(s8 arg0) {
     extern s8 gHomeMenuBlocked;
@@ -1200,7 +1149,6 @@ extern "C" void HomeMenu_SetupData(void *arg0, void *arg1) {
     }
 }
 #pragma cplusplus reset
-
 
 void HomeMenu_PrepareDraw(void *arg0) {
     GXClearVtxDesc();
@@ -1385,10 +1333,8 @@ s32 HomeMenu_MoveCursorByDpad(void *arg0, u32 buttons, f32 *stick) {
     return 1;
 }
 
-
 #pragma opt_propagation off
 #pragma opt_propagation reset
-
 
 s32 HomeMenuFiles_Get(void);
 
@@ -1398,7 +1344,6 @@ Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *arg0, s32 arg1);
 
 s32 HomeMenuFiles_GetFileSize(Unk8004E52CObject *arg0, s32 arg1);
 
-
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 #pragma opt_common_subs off
@@ -1406,12 +1351,9 @@ s32 HomeMenuFiles_GetFileSize(Unk8004E52CObject *arg0, s32 arg1);
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
-
 s32 Memory_Free(s32);
 
-
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -1424,14 +1366,12 @@ s32 Memory_Free(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus reset
 /* End request setup. */
@@ -1458,7 +1398,6 @@ extern "C" void HomeMenu_Draw(void *arg0);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback)(s32)) {
     (arg0->*arg0->pmf1A0)(2);
@@ -1469,10 +1408,8 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 }
 #pragma cplusplus reset
 
-
 #pragma scheduling on
 #pragma scheduling reset
-
 
 #pragma dont_inline on
 #pragma scheduling 603
@@ -1481,16 +1418,10 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 #pragma scheduling reset
 #pragma dont_inline reset
 
-
-s32 Movie_IsAnyPlaying(void);
-
-
-extern void Memory_Delete(void *);
 #pragma peephole on
 #pragma peephole reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 

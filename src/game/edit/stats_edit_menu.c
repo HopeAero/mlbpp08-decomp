@@ -899,9 +899,6 @@ extern "C" void StatsEditMenu_EditEarnedRunAverage(void *arg0) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
-
-
 #pragma cplusplus on
 extern "C" void StatsEditMenu_UpdateButtonCovers(void *arg0) {
     Screen2DA73C *self = (Screen2DA73C *)arg0;
@@ -979,7 +976,6 @@ void Player_SetEarnedRunAverage(void *, u16);
 void NumberText_SetColor(void *, s32);
 void *Math_SetFourFloats(void *, f32, f32, f32, f32);
 void Node_SetColor(void *, void *);
-extern f32 lbl_1_rodata_2552C;
 #pragma cplusplus on
 extern "C" void StatsEditMenu_Refresh(u8 *arg0) {
     (*(Node2DA73C **)(arg0 + 0x30B0))->setVisible(1);
@@ -1249,7 +1245,6 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
 }
 #pragma fp_contract reset
 #pragma cplusplus reset
-
 
 void NumberText_ResetColor(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
@@ -1661,11 +1656,6 @@ f32 StatsEditMenu_RateBadTraits(void *arg0) {
     }
     return 100.0f / total * count;
 }
-
-
-
-
-
 
 void *lbl_1_data_73B34[55] = {
     0, 0, (void *)StatsEditMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

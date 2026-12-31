@@ -151,15 +151,11 @@ s32 Memory_Free(s32);
 void Memory_DeleteArray(void *);
 void Gfx_WaitDrawDone(s32);
 
-
 void *memset(void *, int, unsigned long);
-
 
 extern s32 Engine_GetGraphics(void);
 
-
 extern struct { u8 unk0[32]; } gMem2Heap;
-
 
 extern void* Memory_NewArray(s32);
 extern void KPADSetPosParam(void*, f32, f32);
@@ -169,7 +165,6 @@ extern void KPADSetAccParam(void*, f32, f32);
 extern void* memset(void*, int, u32);
 extern void *lbl_80155CF0[];
 extern Unk8003E330* Pad_Create(Unk8003E330*);
-
 
 void* Remote_Create(void* arg0) {
     void* result = arg0;
@@ -373,7 +368,6 @@ extern "C" {
     extern u32 lbl_8031A06C;
     extern f32 lbl_8031A070;
     s32 Pad_GetState(void *);
-    u8 *Pad_GetManager(Unk8003E330 *);
     u32 Remote_ConvertButtons(void *, u32);
     s32 Remote_ConvertClassicButtons(void *, u32);
     void Remote_UpdateRumble(void *);
@@ -519,7 +513,6 @@ extern "C" void Remote_UpdateRumble(void *arg0) {
 }
 #pragma cplusplus reset
 
-
 extern "C" void DisplayListBuffer_Create(u32 *p) {
     p[0] = (u32)((u8 *)lbl_80155D58);
     p[1] = 0;
@@ -605,7 +598,6 @@ s32 DisplayListBuffer_Init(void *arg0, u32 count, u32 size) {
     return 1;
 }
 #pragma pop
-
 
 void DisplayListBuffer_Release(Unk800423CC *arg0) {
     u32 i;
@@ -742,9 +734,8 @@ extern "C" void Pad_IsStickRepeating(void);
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" { void WPADControlMotor(s32, s32); }
+extern "C" { }
 #pragma cplusplus reset
-
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -771,28 +762,22 @@ void *lbl_80155D68[14] = {
 
 #pragma pop
 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma schedule twice
 #pragma scheduling reset
 
-
 GfxMtx34 Mtx_Concat3(GfxCamera *, GfxCamera *);
 void GXLoadPosMtxImm(GfxMtx34 *, s32);
 void GXLoadNrmMtxImm3x3(f32 (*)[3], s32);
-
 
 static inline void GfxUpdateView(GfxState *__restrict p) {
     f32 nrm[3][3];
@@ -810,25 +795,19 @@ static inline void GfxUpdateView(GfxState *__restrict p) {
     GXLoadNrmMtxImm3x3(nrm, 0);
 }
 
-
 #define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
 #define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 
-
 void Gfx_WaitDrawDone(s32 arg0);
-
 
 #define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
 #define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
-
 
 #pragma scheduling 603
 #pragma scheduling 750
@@ -836,20 +815,16 @@ void Gfx_WaitDrawDone(s32 arg0);
 #pragma scheduling reset
 #pragma scheduling reset
 
-
 #pragma push
 #pragma fp_contract off
 #define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
-
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
 #define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
 
-
 #pragma pop
-
 
 #pragma pop
 #pragma push
@@ -857,24 +832,19 @@ void Gfx_WaitDrawDone(s32 arg0);
 #pragma ppc_iro_level 1
 #define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
 
-
 #pragma pop
-
 
 #define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
 #define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*gHomeMenuStates[])();
@@ -887,7 +857,6 @@ extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 #pragma cplusplus on
 #pragma function_align 4
 extern "C" {
-void WPADControlMotor(s32, s32);
 }
 #pragma push
 #pragma use_lmw_stmw on
@@ -898,23 +867,18 @@ extern "C" { s32 Engine_GetGraphics(void); extern u8 gMem1Heap[]; }
 #pragma cplusplus reset
 #pragma pop
 
-
 #pragma pop
-
 
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset
 
-
 #define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
 /* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
 
-
 #pragma opt_propagation off
 #pragma opt_propagation reset
-
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -923,12 +887,7 @@ extern "C" { s32 Engine_GetGraphics(void); extern u8 gMem1Heap[]; }
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
-
-s32 Memory_Free(s32);
-
-
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -941,14 +900,12 @@ s32 Memory_Free(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus reset
 /* End request setup. */
@@ -961,10 +918,8 @@ extern "C" void DCFlushRange(void *, u32);
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156014)(s32);
-extern "C" void DCFlushRange(void *, u32);
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156050)(s32);
@@ -973,13 +928,11 @@ extern "C" void (PtmfHolder::*lbl_80156050)(s32);
 extern "C" void (PtmfHolder::*lbl_8015605C)(s32);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156068)(s32);
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156074)(s32);
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156080)(s32);
@@ -1003,10 +956,8 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 }
 #pragma cplusplus reset
 
-
 #pragma scheduling on
 #pragma scheduling reset
-
 
 #pragma dont_inline on
 #pragma scheduling 603
@@ -1015,16 +966,13 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 #pragma scheduling reset
 #pragma dont_inline reset
 
-
 void Node_Init(void *);
 
 extern void Node_Destroy(void *, int);
-extern void Memory_Delete(void *);
 #pragma peephole on
 #pragma peephole reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 

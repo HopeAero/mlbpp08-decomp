@@ -82,7 +82,6 @@ extern void Memory_Delete(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void SeasonPictureFigure_SetKind(void *);
-extern void Picture_Load(void *, s32, s32);
 u32 SeasonPictureKind_GetFile(s32 arg0);
 u32 SeasonPictureKind_GetFrontPicture(void *arg0, s32 arg1);
 extern void SeasonPictureFigure_Create(void *);
@@ -105,20 +104,17 @@ extern void *lbl_1_data_152D60[];
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-
 
 extern void UpdateTask_Create(void *);
 
 extern void UpdateTask_Destroy(void *, int);
 extern void Memory_Delete(void *);
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -129,16 +125,9 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -148,6 +137,9 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -159,22 +151,9 @@ extern void Memory_Delete(void *);
 #pragma optimize_for_size reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -184,6 +163,15 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline reset
 
@@ -202,17 +190,14 @@ extern void Memory_Delete(void *);
 
 #pragma inline_depth(smart)
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 struct V5E9BF4 { s32 a[4]; } __attribute__((aligned(16)));
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 extern void Memory_Delete();
 
-extern void SeasonPictureFigure_SetKind(void *);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
@@ -225,14 +210,10 @@ extern s32 lbl_1_data_152CD0[];
 #undef DRAW_5EA834
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 extern "C" void *SeasonPicturePanel_Destroy(u8 *arg0, s32 arg1);
 #pragma cplusplus reset
 
-extern void SeasonPictureFigure_Create(void *);
-extern void Screen_AttachNode(void *, void *);
-extern void *lbl_1_data_152D60[];
 #pragma cplusplus on
 #pragma cplusplus on
 struct V5EB2E4 {
@@ -568,17 +549,14 @@ extern "C" void *SeasonPictureBand_Destroy(void *arg0, s32 arg1) {
 
 void *SeasonPictureBand_New(void *arg0);
 
-
 extern "C" void SeasonPictureBand_SetPlace(void *p, s32 arg1);
 #pragma opt_optimizecontrolflow off
 extern "C" void SeasonPictureBand_SetLeaving(u8 *self, u8 flag);
 #pragma opt_optimizecontrolflow reset
 
-
 void SeasonPictureBand_StartMove(s32 arg0, s32 arg1);
 
 extern "C" s32 SeasonPictureBand_UpdateMove(s32 a0);
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -586,11 +564,6 @@ extern "C" s32 SeasonPictureBand_UpdateMove(s32 a0);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-u32 SeasonPictureKind_GetFile(s32 arg0);
-
-
-u32 SeasonPictureKind_GetFrontPicture(void *arg0, s32 arg1);
-
 
 #pragma ppc_iro_level 1
 #pragma ppc_iro_level reset
@@ -630,7 +603,6 @@ void fn_1_5ED0E4(s32 arg0);
 void fn_1_5ED0E8(s32 arg0, s32 arg1);
 
 s32 fn_1_5ED0EC(s32 arg0);
-
 
 extern s32 lbl_1_data_152CD0[12];
 void *lbl_1_data_152D60[18] = {

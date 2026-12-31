@@ -1,13 +1,11 @@
 /* Functions from 0x8000A594 to 0x8000AC60. */
 #include "common.h"
 
-
 void *memset(void *, int, u32);
 extern void *lbl_80145ED8[];
 extern void Memory_Delete(void*);
 extern void Memory_DeleteArray(void*);
 extern void Surf_SetQuad(void*, s32, u8, u8, s32, s32, s32, s32, s16, s16, s32);
-
 
 typedef struct Item { s16 fields[14]; } Item;
 typedef struct Container { u32 first; u32 count; u32 pad[4]; Item *items; } Container;
@@ -18,7 +16,6 @@ void Surf_SetFlags(s16 *p, s16 value);
 typedef u16 MeshCount80009708;
 void Surf_SetQuadCount(s16 *p, MeshCount80009708 value);
 void Surf_SetQuadRect(Container *p, u32 index, s16 a, s16 b, s16 c, s16 d);
-
 
 void Surf_SetQuadX(Container *p, u32 index, s16 a, s16 b) { p->items[index].fields[2] = a; p->items[index].fields[4] = b; }
 void Surf_SetQuadY(Container *p, u32 index, s16 a, s16 b) { p->items[index].fields[3] = a; p->items[index].fields[5] = b; }
@@ -97,7 +94,6 @@ void Surf_SetQuad(void *arg0, s32 index, u8 a, u8 b, s32 x, s32 y, s32 u, s32 v,
 }
 #pragma pop
 
-
 void Surf_SetQuadArea(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s16 arg6, s16 arg7, s32 arg8) {
     s32 temp_r11 = M2C_FIELD(arg0, s32 *, 0x18) + arg1 * 0x1C;
     Surf_SetQuad(arg0, arg1, M2C_FIELD(temp_r11, u8 *, 0x18), M2C_FIELD(temp_r11, u8 *, 0x19), arg2, arg3, arg4, arg5, arg6, arg7, arg8);
@@ -115,8 +111,7 @@ void Surf_SetAllUv(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 
 void Surf_SetAllTextures(Container *p, u8 value) { u32 i; for (i = 0; i < p->count; i++) { ((u8 *)&p->items[i])[24] = value; } }
 
-struct Sprite_800083DC; struct Sprite_800083DC *SurfBuilder_Init(struct Sprite_800083DC *, s32);
-
+struct Sprite_800083DC; 
 
 struct Node_800083DC;
 typedef struct Head_800083DC { void *vtbl; struct Node_800083DC *next; struct Node_800083DC *prev; } Head_800083DC;
@@ -146,13 +141,10 @@ typedef struct Sprite_800083DC {
 #pragma optimize_for_size off
 #pragma function_align 4
 extern "C" void *Memory_NewArrayInHeap(s32, s32);
-extern "C" Sprite_800083DC *SurfBuilder_Init(Sprite_800083DC *self, s32 capacity);
 #pragma cplusplus reset
 #pragma pop
 
-
 extern void Memory_Delete(void *);
-
 
 typedef struct SurfVertex8000A594 {
     s16 fields[10];
@@ -271,15 +263,11 @@ s32 fn_8000AC50(void) { return 0; }
 
 s32 fn_8000AC58(void) { return 0; }
 
-
 extern void Memory_Delete(void*);
-
 
 /* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */
 void *lbl_80145ED8[4] = { 0, 0, (void *)Surf_Destroy, 0 };
 /* fixes the file offsets and coded constants of a material block just after loading it */
 
-
 /* reads the display list of a mesh and notes, for every vertex number, which bone matrix it uses */
-
 

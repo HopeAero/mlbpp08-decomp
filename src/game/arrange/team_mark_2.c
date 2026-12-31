@@ -18,10 +18,8 @@ struct VObjC0 {
 };
 #pragma cplusplus reset
 
-
 extern void Math_ClearVec4(f32 *);
 extern const f32 lbl_1_rodata_3378[];
-
 
 #pragma cplusplus on
 class VObj48DB4 {
@@ -97,12 +95,10 @@ extern void MenuScreen_Destroy(void *, s32);
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
 extern "C" void Math_ClearVec4(f32 *);
-
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -111,14 +107,11 @@ extern "C" void Math_ClearVec4(f32 *);
 __declspec(weak) void Math_ClearVec4(f32 *v);
 #pragma dont_inline reset
 
-
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
@@ -127,13 +120,11 @@ __declspec(weak) void Math_ClearVec4(f32 *v);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -142,31 +133,22 @@ __declspec(weak) void Math_ClearVec4(f32 *v);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 void *Memory_New(u32);
 void Task_Start(void *, void *, s32);
 
-
-void Picture_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
-void Memory_Delete(void *);
-
 
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 
 void ListCursor_SetIndex(void *, s32);
-void *Memory_New(u32);
 void *TeamNameMarkMenu_Create(void *);
-void Task_Start(void *, void *, s32);
 void TeamNameMenu_SetOnKeyboard(void *, s32);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
 
-
 #pragma cplusplus on
-
 
 extern "C" void TeamNameMenu_DeleteLetter(void *);
 #pragma cplusplus on
@@ -189,7 +171,6 @@ void Sound_PlayEffect(void *, s32);
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -209,7 +190,6 @@ extern "C" {
 #define F(o) (*(f32 *)(tbl + (o)))
 }
 #pragma cplusplus reset
-
 
 /* Passes the control to the keyboard or to the side buttons. */
 void TeamNameMenu_SetOnKeyboard(void *arg0, s32 arg1);
@@ -348,8 +328,6 @@ void TeamNameMarkMenu_LoadFiles(void *self) {
 }
 #pragma dont_inline reset
 
-
-void Screen_AddHelpItem(void *, s32);
 void Screen_AddHelpButton(void *, s32, s32);
 void MenuScreen_Build(void *);
 void TeamNameMarkMenu_Build(void *);
@@ -376,16 +354,6 @@ extern void YesNoWindow_SetText(void *, const f32 *, s32, s32, s32);
 extern void YesNoWindow_Open(void *, s32, s32);
 extern s32 TeamNameMarkMenu_IsChanged(void *);
 extern s32 TeamNameMarkMenu_HasLogoText(void *);
-extern s32 Input_IsUpPressed(s32);
-extern s32 Input_IsDownPressed(s32);
-extern s32 Input_IsAcceptPressed(s32);
-extern s32 Input_IsCancelPressed(s32);
-extern s32 ListCursor_GetIndex(void *);
-extern void ListCursor_MoveUp(void *);
-extern void ListCursor_MoveDown(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
-extern void Screen_SetState(void *, s32);
 #pragma cplusplus on
 class O4BE40 { public:
     virtual void v0();
@@ -492,7 +460,6 @@ extern "C" void TeamNameMarkMenu_Update(void *self) {
 }
 #pragma cplusplus reset
 
-
 extern void Node_SetVisible(void *);
 void fn_1_4C058(void *arg0) {
     Node_SetVisible(arg0);
@@ -538,5 +505,4 @@ void TeamNameMarkMenu_LoadCursor(void *arg0) {
         ListCursor_SetIndex((u8 *)arg0 + 0x3D54, Scene_LoadCursor(Scene_GetManager(), 0x54, 1));
     }
 }
-
 

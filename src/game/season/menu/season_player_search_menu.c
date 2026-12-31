@@ -14,7 +14,6 @@ extern void CursorFrame_SetStill(void *, s32);
 extern void *ScrollListBase_GetLayerNode(void *, int);
 extern void ScrollList_SetCursorStill(void *, s32);
 
-
 extern void ListCursor_InitLine(void *, s32, s32, s32);
 extern void ListCursor_SetIndex(void *, s32);
 #pragma cplusplus on
@@ -81,11 +80,9 @@ extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern void SlideGroup_Update(void *);
 extern s32 SlideGroup_IsOver(void *);
 
-
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 void fn_1_230268(void *);
-
 
 #pragma dont_inline on
 #pragma opt_optimizecontrolflow off
@@ -106,13 +103,11 @@ void Sound_PlayEffect(void *, s32);
 #pragma opt_optimizecontrolflow reset
 #pragma dont_inline reset
 
-
 void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
@@ -134,7 +129,6 @@ struct V551CCC {
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void *Window_New(void *);
 extern "C" void Pane_SetRoot(void *, s32);
@@ -149,7 +143,6 @@ struct Ptmf444AF4 {
     u8 pad[0x2B98];
     void (Ptmf444AF4::*pmf)();
 };
-extern "C" void Screen_Update();
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
@@ -160,26 +153,22 @@ extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma function_align 4
 
 #pragma function_align reset
 
-
 #pragma dont_inline on
 
 #pragma use_lmw_stmw on
@@ -188,16 +177,13 @@ extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline on
 
@@ -208,7 +194,6 @@ extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 extern "C" s32 Input_IsUpPressed(s32);
@@ -227,9 +212,7 @@ extern "C" void Sound_PlayEffect(void *, s32);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
@@ -250,7 +233,6 @@ extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma opt_lifetimes reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
@@ -262,13 +244,7 @@ s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); void SeasonScree
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw reset
-
-
-void SeasonScreen_Build(void *);
-void Screen_AddTitle(void *, s32, u32);
-
 
 typedef struct Unk556F1C_Entry {
     s32 unk0;
@@ -278,7 +254,6 @@ typedef struct Unk556F1C_Entry {
 typedef struct Unk556F1C_Table {
     Unk556F1C_Entry e[6];
 } Unk556F1C_Table;
-
 
 #pragma use_lmw_stmw on
 
@@ -291,17 +266,13 @@ void SeasonScreen_FinishWithSound(void *, s32, s32);
 void SearchSession_Close(void);
 void SearchSession_SetChosenPlayer(void *, s32);
 
-
 #pragma use_lmw_stmw on
 
-
-extern s32 ScrollListBase_GetIndex(void);
 #pragma push
 #pragma cplusplus on
 #define LIST5579BC (*(void **)(self + *(s32 *)(self + 0x46F8) * 4 + 0x4730))
 
 #pragma pop
-
 
 #pragma cplusplus on
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -328,7 +299,6 @@ void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
     f32 *v = (f32 *)arg;
@@ -337,9 +307,7 @@ extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
 }
 #pragma cplusplus reset
 
-
 s32 Match_IsSeasonMode(void);
-
 
 #pragma cplusplus on
 extern "C" s32 Node_IsVisible(void *);
@@ -350,7 +318,6 @@ extern "C" s32 Node_IsVisible(void *);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-extern void *ScrollListBase_GetLayerNode(void *, int);
 #pragma push
 #pragma cplusplus on
 #pragma ppc_iro_level 0
@@ -364,7 +331,6 @@ class C558FE8 { public: virtual void p0(); virtual void p1(); virtual void v2(s3
 
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void *Window_New(void *);
 extern "C" void Window_AddText(void *, s32, s32, s32, s32);
 
 #pragma legacy_struct_alignment on
@@ -377,9 +343,6 @@ extern "C" void Window_AddText(void *, s32, s32, s32, s32);
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
 
-
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 const s32 lbl_1_rodata_37988[2] = {0xAFC,0};
 static const s32 T_55C128[27] = {0x0, 0x0, 0x1, 0x0, 0x1, 0x1, 0x1, 0x0, 0x1, 0x1, 0x1, 0x0, 0x0, 0x0, 0x0, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x2, 0x2, 0x0, 0x0, 0x0};
 struct Obj55BE7C;
@@ -397,7 +360,6 @@ static const s32 k37A00[18] = {
     0, -1, (s32)SeasonPlayerSearchMenu_FinishFilterChoiceSlide,
     0, -1, (s32)SeasonPlayerSearchMenu_HandleFilterChoices,
 };
-void fn_1_230268(void *);
 
 /* Loads the resources for the Season player search screen. */
 void SeasonPlayerSearchMenu_RequestFiles(void *arg0) {
@@ -489,7 +451,6 @@ extern "C" void ArrangeSearchMenu_RefreshSearchCursor(void *arg0, s32 arg1);
 extern "C" s32 SeasonPlayerSearchMenu_CanShowResults(u8 *self);
 extern "C" void SeasonPlayerSearchMenu_ResetFilterRows(struct Obj55BE7C *self);
 extern "C" void MessageWindow_Open(void *, s32, s32);
-extern "C" s32 Node_IsVisible(void *);
 /* Lets the player choose a search action or move into a filter group. */
 extern "C" void SeasonPlayerSearchMenu_HandleSearchHeader(u8 *self) {
     if (Input_IsNextTabPressed(0) != 0) {
@@ -684,7 +645,6 @@ void SeasonPlayerSearchMenu_HandleFilterRows(struct Obj55BE7C *self) {
 #pragma dont_inline reset
 #pragma opt_common_subs reset
 
-
 /* Restores the search cursor after the message panel stops moving. */
 void SeasonPlayerSearchMenu_FinishSearchMessage(u8 *self) {
     if (Window_IsMoving(*(void **)(self + 0x2E58)) == 0) {
@@ -712,7 +672,6 @@ extern "C" void ScrollListBase_SetSoundEnabled(void *, s32);
 extern "C" void ScrollList_ResetToTop(void *, s32);
 extern "C" void PlayerSearchRangeList_StartChoice(void *);
 extern "C" void PlayerSearchRangeList_SetValues(void *, s32, s32);
-extern "C" s32 lbl_1_rodata_37990[];
 /* Finishes opening the list of values and prepares it for input. */
 extern "C" void SeasonPlayerSearchMenu_FinishFilterChoiceSlide(u8 *arg0) {
     s32 idx = SeasonPlayerSearchMenu_GetSelectedFilterIndex(arg0);
@@ -830,8 +789,6 @@ void SeasonPlayerSearchMenu_HandleFilterChoices(struct Obj55BE7C *self) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
-extern void *memcpy(void *, const void *, unsigned long);
 extern s32 PlayerSearch_GetGroupSize(void);
 extern void ArrangeSearchMenu_RefreshSearchCursor(void *, s32);
 s32 PlayerSearchRangeList_GetResult(u8 *self) {
@@ -847,7 +804,6 @@ extern s32 SeasonTradeState_Get(void);
 extern s32 SeasonTradeState_SearchPlayers(void);
 extern s32 SearchSession_Run(void);
 extern void MessageWindow_SetText(void *, void *, s32);
-extern void *Text_GetSeasonText(s32, s32);
 extern void GlyphText_Create(void *);
 extern void GlyphText_AppendString(void *, void *);
 extern void GlyphText_AppendNumber(void *, s32, s32);
@@ -879,15 +835,7 @@ s32 SeasonPlayerSearchMenu_CanShowResults(u8 *self) {
     return 1;
 }
 
-extern void GlyphText_GetString(void);
-extern void *PageArrows_GetIndex(void *);
-extern s32 ListCursor_GetIndex(void *);
-extern s32 PlayerSearch_GetGroupStart(void *);
-extern void SearchSession_Reset(void);
 extern void SeasonPlayerSearchMenu_LoadFilterCriteria(void *, void *);
-extern void SearchFilterView_ShowChoice(void *, void *);
-extern s32 ScrollListBase_GetIndex(void);
-extern s32 *CardEntryList_GetAt(void *, s32);
 void fn_1_55BD60(void) {
     GlyphText_GetString();
 }
@@ -1101,7 +1049,6 @@ void ArrangeSearchMenu_BuildSearchControls(void *arg0) {
     Pane_SetRoot(self->x2e58, 0);
 }
 
-
 extern s32 Scene_GetPrevious(void *);
 #pragma cplusplus on
 extern "C" void SeasonPlayerSearchMenu_InitSearchCursor(void *arg0) {
@@ -1129,11 +1076,6 @@ extern "C" s32 Input_IsDownPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsDeletePressed(s32);
-extern "C" s32 ListCursor_MoveUp(void *);
-extern "C" s32 ListCursor_MoveDown(void *);
-extern "C" s32 ListCursor_MoveLeft(void *);
-extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" s32 ListCursor_DidWrap(void *);
 #pragma cplusplus reset
 
 extern void MenuScreen_BuildBackground(void);

@@ -44,12 +44,10 @@ extern void *PlayerPlate_New(void *, s32);
 extern void PlayerPlateHolder_Set(void *, void *);
 extern void *PlayerPlateHolder_Access(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void Pane_SetPos(void *, void *);
 extern void *Window_New(void *);
 extern void WindowHolder_Set(void *, void *);
 extern void *WindowHolder_Access(void *);
 extern void Window_SetImmediateDraw(void *, s32);
-
 
 extern void Memory_Delete(void *);
 
@@ -94,15 +92,6 @@ void *SeasonPracticePitcherPage_Create(void *arg0) {
 }
 #pragma dont_inline reset
 
-extern void *PlayerPlate_New(void *, s32);
-extern void PlayerPlateHolder_Set(void *, void *);
-extern void *PlayerPlateHolder_Access(void *);
-extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern void Pane_SetPos(void *, void *);
-extern void *Window_New(void *);
-extern void WindowHolder_Set(void *, void *);
-extern void *WindowHolder_Access(void *);
-extern void Window_SetImmediateDraw(void *, s32);
 #pragma cplusplus on
 extern "C" VObjB *SeasonPracticeArrowHolder_Access(void *);
 #pragma cplusplus reset
@@ -136,8 +125,6 @@ void *SeasonPracticePitcherPage_Destroy(void *arg0, int arg1) {
 }
 #pragma dont_inline reset
 
-extern void Screen_AttachNode(void *, void *);
-extern void *Memory_New(u32);
 void *SeasonPracticePitcherPage_Create(void *);
 #pragma cplusplus on
 extern "C" VObjC *SeasonPracticePitcherPage_New(void *arg0) {
@@ -228,7 +215,6 @@ void SeasonPracticePitcherPage_Build(u8 *self) {
 #pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 
-
 void SeasonPracticePitcherPage_BuildPlate(u8 *arg0) {
     u8 buf[16] __attribute__((aligned(16)));
     PlayerPlateHolder_Set(arg0 + 0xE4, PlayerPlate_New(arg0, 1));
@@ -270,8 +256,6 @@ extern void Window_ClearDrawLists(void);
 extern u8 Player_GetThrowingHand(void *);
 extern u16 Player_GetPitchingForm(void *);
 extern int PitchingForm_GetKind(u16);
-extern void Window_AddPicture(void *, s32, s32, s32, s32);
-extern void Window_FlushBatch();
 #pragma cplusplus on
 class V6B5B60 {
 public:
@@ -435,7 +419,6 @@ extern "C" void *SeasonPracticePitchRowHolder_Get(void *arg0) {
     return *(void **)arg0;
 }
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -449,8 +432,6 @@ extern "C" void SeasonPracticePitchRowHolder_Set(VObjDel44E4D4 **arg0, VObjDel44
 #pragma cplusplus reset
 
 extern void *SeasonPracticePitcherPage_Destroy(void *, int);
-extern s32 SeasonPracticePage_Destroy(s32, int);
-extern void Memory_Delete(void *);
 s32 SeasonPracticePitchesPage_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         SeasonPracticePitcherPage_Destroy((void *)arg0, 0);
@@ -557,19 +538,6 @@ s32 SeasonPracticeEntry_IsGroupLeader(s32 arg0) {
     return SeasonPracticeEntry_GetGroupPlace((void *)arg0) == 0;
 }
 
-
-extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
 void *lbl_1_data_161920[36] = {
     0, 0, (void *)SeasonPracticePitcherPage_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

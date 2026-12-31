@@ -76,55 +76,9 @@ extern s32 SuccessEvent_IsFlagSet(s32);
 extern s32 SuccessEvent_ClearFlag(s32);
 extern void SuccessStatusPanel_SetHeight(s32, s32);
 extern void Picture_Load(void *, s32, s32);
-extern s32 SuccessItem_UsePowerin(u8 *arg0);
-extern s32 SuccessItem_UsePowerinDx(u8 *arg0);
-extern s32 SuccessItem_UsePowerinSpecial(u8 *arg0);
-extern s32 SuccessItem_UsePowerinBuilder(void);
-extern s32 SuccessItem_UsePowerinBuilderDx(void);
-extern s32 SuccessItem_UseBatTowel(u8 *arg0);
-extern s32 SuccessItem_UseShuffleWhistle(void);
-extern s32 SuccessItem_UseLegendaryPlayers(u8 *arg0);
-extern s32 SuccessItem_UseChocolateCake(u8 *arg0);
-extern s32 SuccessItem_UseInvincibleChocolate(u8 *arg0);
-extern s32 SuccessItem_UseShinyFragrance(void *arg0);
-extern s32 SuccessItem_UseBoosterSupplement(void *arg0);
-extern s32 SuccessItem_UseHyperRecoverySupplement(void);
-extern s32 SuccessItem_UseVisionSupplement(void);
-extern s32 SuccessItem_UseRecoverySupplement(void);
-extern s32 SuccessItem_UseSecretsOfHitting(u8 *arg0);
-extern s32 SuccessItem_UseSecretsOfDefense(u8 *arg0);
-extern s32 SuccessItem_UseSecretsOfPitching(u8 *arg0);
-extern s32 SuccessItem_UseDiscountCoupon(void *arg0);
-extern s32 SuccessItem_UseNailcareSet(void *arg0);
-extern s32 Success_OpenSurpriseBag(u8 *arg0);
-extern s32 SuccessItem_UseHeartPendant(void);
-extern s32 SuccessItem_UseGiantBear(void);
-extern s32 SuccessItem_UsePriceyHandbag(void);
-extern s32 SuccessItem_UseLoveOde(void);
-extern s32 SuccessItem_UseAnniePaper(void);
-extern s32 SuccessItem_UsePlayerILoved(u8 *arg0);
-extern s32 SuccessItem_UseAutographedBall(void);
-extern s32 SuccessItem_UseCompress(void *arg0);
-extern s32 SuccessItem_UsePainkiller(void *arg0);
-extern s32 SuccessItem_UseCourageBooster(void);
-extern s32 SuccessItem_UseInspirationMedicine(void *arg0);
-extern s32 SuccessItem_UseHeadStraightener(void);
-extern s32 SuccessItem_UseCandy(u8 *arg0);
-extern void SuccessItem_UseBatWax(void *arg0);
-extern void SuccessItem_UseGloveWax(u8 *arg0);
-extern void SuccessItem_UseSpikesWax(void *arg0);
-extern s32 SuccessItem_UseActiveDrink(void *arg0);
-extern s32 SuccessItem_UseCarryoverChocolate(void *arg0);
-extern void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void Task_Kill(void *);
-extern const f32 lbl_1_rodata_18440;
-extern void* gSuccessEquipMenu[];
-extern u8 lbl_1_rodata_17F90[];
 extern void *lbl_1_bss_94E4;
 extern void *lbl_1_bss_94E8[6];
-extern void *lbl_1_bss_BA38[2];
-extern u8 gMem2Heap[32];
-void *Heap_AllocFromTail(void *, s32, s32);
 #pragma cplusplus on
 class Base1DC224 {
 public:
@@ -154,15 +108,11 @@ public:
     virtual void v5();
 };
 #pragma cplusplus reset
-typedef struct { u8 pad[0xD8]; u8 items[4]; } Items1EE9F0;
-extern void SuccessItem_ShowIcon(void *, s32, s32, s32);
 extern int SuccessScript_FindCode(void *arg0, u16 arg1, u16 arg2);
 extern s32 Success_GetEventScript(void *, s32);
-extern u8 lbl_1_data_52AB0[];
 extern void *lbl_1_bss_94E0;
 extern u8 lbl_1_bss_BA58[];
 extern u8 lbl_1_bss_E854[4];
-extern s32 SuccessParam_AddVitality(void *, s32);
 extern void SuccessTalk_ClearText(void *);
 extern void SuccessTalk_PlaceCursor(void *, s32);
 extern s32 SuccessTalk_IsAdvancePressed(void *);
@@ -171,61 +121,26 @@ extern void SuccessTalk_HideBox(void *, s32);
 extern void SuccessTalk_SetColor(void *, s32);
 extern s32 SuccessTalk_AddLetter(void *, s32);
 extern const u16 lbl_1_rodata_14CF4;
-extern const f32 lbl_1_rodata_17DB0;
 extern const f32 lbl_1_rodata_17DF8;
 extern const f32 lbl_1_rodata_17DFC;
 extern s32 lbl_1_data_495A8[6];
 extern u32 SuccessFaces_AreMoving(void *);
 extern void SuccessTalk_DrawTail(void *, s32, s32);
 extern void Pane_SetY(void *, f32);
-typedef struct { u32 high : 19; u32 state : 3; u32 state2 : 3; u32 low : 7; } Flags1ED404;
-typedef struct { u32 high : 3; u32 state : 3; u32 low : 26; } Flags1ED7B0;
-typedef struct { u32 high : 12; u32 state : 3; u32 low : 17; } Flags1EDE44;
-typedef struct { u32 high : 9; u32 state : 3; u32 low : 20; } Flags1EDA18;
-typedef struct { u32 high : 6; u32 state : 3; u32 low : 23; } Flags1EDA84;
 typedef struct { u8 a : 3; u8 f27 : 1; u8 f28 : 1; u8 f29 : 1; u8 b : 2; } Flags13A;
-typedef struct { u32 hi : 16; u32 st : 3; u32 lo : 13; } Flags2C2C_1ED000;
-extern void *SuccessEquipList_Open(void *, void *, s32, s32);
-extern void *SuccessEquipList_Get(void);
-#pragma cplusplus on
-extern "C" void SuccessItemMenu_AskDiscard(u8 *);
-#pragma cplusplus reset
-extern void SuccessItem_RemoveBagPlace(void *, s32);
-extern s32 SuccessParam_AddMotivation(void *, s32);
 extern ScreenCallback lbl_1_data_50030[];
 extern s32 SuccessItem_GetPrice(void *, s32, s32);
 extern s32 SuccessGift_PickBat();
 extern s32 SuccessGift_PickFieldingSpikes();
 extern s32 SuccessEvent_IsFlagSet(s32);
 extern s32 SuccessEvent_SetFlag(s32);
-extern ItemData5EB70 gSuccessItemTable[];
 extern u16 lbl_1_bss_93EE;
 extern s16 lbl_1_bss_94D4;
 extern s16 lbl_1_bss_94D6;
-extern s32 SuccessItem_ImproveGear(void *, void *, s32, s32);
-struct Unk12 { s32 a; s32 b; s32 c; };
-extern struct Unk12 lbl_1_data_52F94;
-extern struct Unk12 lbl_1_data_52FAC;
-extern void Fade_CoverWith(s32, s32, s32, s32);
-extern s32 SuccessSavePort_New(void *, s32);
-extern s32 gSuccessPhase;
-extern struct Unk12 lbl_1_data_52CB8;
-extern struct Unk12 lbl_1_data_52E50;
-extern struct Unk12 lbl_1_data_52E68;
-extern struct Unk12 lbl_1_data_52E5C;
-extern s32 gSuccessScreenToOpen;
 struct Flags138 { u8 b7 : 1; u8 b6 : 1; u8 rest : 6; };
 typedef struct { u8 pad[0x15C]; u16 unk0 : 1; u16 f : 1; u16 rest : 14; } Bits1D9;
 typedef struct { u8 pad[0x15C]; u16 high : 3; u16 pending : 1; u16 low : 12; } Flags1D8574;
 extern void *Engine_GetFiles(void);
-extern void *Scene_GetManager();
-extern void *Button_Create(void *, void *);
-extern void Button_SetPicture(void *, void *, void *);
-extern void Layout_LoadPoint(f32 *, void *, void *);
-extern void Pane_SetPos(void *, f32 *);
-extern const f32 lbl_1_rodata_184A0;
-extern const f32 lbl_1_rodata_184A4;
-extern void FileLoader_Request(void *, void *);
 extern void FileLoader_Release(void *, void *);
 #pragma cplusplus on
 class Obj1F01B0 {
@@ -233,28 +148,7 @@ public:
     virtual ~Obj1F01B0();
 };
 #pragma cplusplus reset
-extern s32 SuccessEquipList_FadeBackground(void*);
-extern s32 SuccessItem_AddGearToSlot(void *, s32, s32, s32, s32, s32, s32, s32, s32);
-extern u8 lbl_1_rodata_17E50[];
 #pragma cplusplus on
-class EC8BCObj {
-public:
-    virtual void m0(); virtual void m1(); virtual void m2(); virtual void *vf14();
-};
-#pragma cplusplus reset
-extern unsigned int lbl_1_data_50060[4];
-void *ShortBag_CreateEndNode(void *);
-#pragma cplusplus on
-struct MenuStateObj {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(s32 arg);
-    u8 pad[0x31];
-    s8 state;
-};
 class Obj1EA {
 public:
     virtual void v0();
@@ -268,34 +162,20 @@ public:
     virtual void vf28();
 };
 #pragma cplusplus reset
-extern s32 SuccessEquipList_ReadButtons(void *);
-extern void SuccessEquipList_UpdateDiscard(void *);
 extern void Sound_Post(s32);
-extern void SuccessEquipList_DrawSelected(void *);
-extern void SuccessEquipList_RefreshOthers(void);
-extern void *SuccessWindow_Create(void *);
-extern void SuccessEquipList_Init(void *);
 extern u8 Player_GetMainPosition(void *);
-extern u8 lbl_1_data_50278[];
 extern u8 lbl_1_bss_93E0[2];
 extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(void *, s32);
-extern u8 *Picture_GetData(void *);
 extern void Node_SetAlpha(void *, f32);
 
-
 void* SuccessTalk_Get(void);
-extern s32 SuccessWindow_GetButtonPicture();
 extern u8 *gGameState;
-extern s32 lbl_1_data_52AE8[][6];
 extern void* gSuccessTalk[];
 extern void *SuccessBlinkWindow_Destroy(void *, int);
-extern u8 lbl_1_data_52A58[88];
 extern void UpdateTask_Create(void *);
 extern void *Picture_AddEmpty(void *);
-extern void *SuccessWindow_CreateText(void *, s32, s32, s32);
-extern void SuccessItemMenu_PlaceMessage(void *);
 extern s32 SuccessStage_Get(void);
 #pragma cplusplus on
 class Obj1EF804 {
@@ -311,35 +191,6 @@ public:
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
-};
-class L1EFCA8_Obj {
-public:
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
-    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C();
-    virtual void vf40(); virtual void vf44(s32, s32 = 0);
-};
-struct L1EFCA8_Ent { u8 pad[0x14]; u8 r; u8 g; u8 b; u8 pad2[0x1C - 0x17]; };
-struct L1EFCA8_List { u8 pad[0x16]; u16 count; L1EFCA8_Ent *ents; };
-#pragma cplusplus reset
-typedef struct LayoutEntry { s32 id; f32 x; f32 y; } LayoutEntry;
-#pragma cplusplus on
-class Menu1E92EC {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(void *, s32);
-    u8 pad4[0x40 - 0x4];
-    s8 sel;
-    u8 pad41[0x5C - 0x41];
-    void *res;
-    u8 pad60[0x6C - 0x60];
-    void *text;
-    u8 pad70[0x80 - 0x70];
-    void *window[5];
-    u8 pad94[0x98 - 0x94];
-    void *sub[3];
-    void *icon[3];
 };
 #pragma cplusplus reset
 extern void *Label_Add(void *, s32, u16);
@@ -357,36 +208,9 @@ extern u16 lbl_1_bss_93EA;
 void SuccessMark_Start(void *arg0, s32 arg1, u16 arg2);
 void SuccessFaces_Load(void *arg0, s32 arg1, u16 arg2);
 void SuccessFaces_BringToFront(void *arg0, s32 arg1);
-extern s32 lbl_1_data_50174[];
 extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern const f32 lbl_1_rodata_17FD4;
-extern s32 lbl_1_data_50190[];
-extern s32 lbl_1_data_50370[];
-extern s32 lbl_1_data_50394[];
-extern u8 lbl_1_data_50478[];
-extern f32 lbl_1_rodata_17FE8;
-extern f32 lbl_1_rodata_17FD8;
-extern f32 lbl_1_rodata_17FF4;
-extern s32 lbl_1_data_503B8[];
 extern void Pane_SetPosXY(void *, f32, f32);
-extern f32 lbl_1_rodata_17FDC;
-extern f64 lbl_1_rodata_17FE0;
-#pragma cplusplus on
-struct VObj_1EB024 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C();
-    virtual void vf30(s32, s32, s32, s32);
-    virtual s32 vf34();
-};
-#pragma cplusplus reset
-extern const f32 lbl_1_rodata_1845C;
 extern s32 Rand_Range(s32);
-typedef struct { u8 hi : 2; u8 f26 : 1; u8 lo : 5; } Flags2C2D;
-typedef struct { u8 hi : 1; u8 f25 : 1; u8 lo : 6; } Flags13A_1ED358;
-extern s32 SuccessWindow_FadeShade(s32, void *, s32, s32, f32);
-extern void SuccessWindow_ShowText(void *, void *, s32, s32);
-extern void SuccessEquipList_PlaceDiscardWindow(void *);
 #pragma cplusplus on
 class Obj1EBD04 {
 public:
@@ -395,13 +219,10 @@ public:
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-extern void *gSuccessEquipList[];
 extern void *Memory_New(s32);
 extern void Task_Start(void *, void *, s32);
 extern void *SurfBuilder_Create(s32);
-void SuccessEquipMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
 #pragma cplusplus on
-extern "C" void *SuccessEquipList_Create(Obj1EA *, void *, s32, s32);
 class Obj1E951 {
 public:
     virtual void vf08(s32);
@@ -421,12 +242,6 @@ class VObj1E4734 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(void *, s32);
-};
-class VObj1E9440 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(s32, s32, s32, s32); virtual s32 vf34();
 };
 #pragma cplusplus reset
 void fn_1_1D7BAC(u8 *arg0) {
@@ -936,10 +751,7 @@ extern "C" void SuccessTalk_UpdateCursor(void *arg0) {
 }
 #pragma fp_contract reset
 
-
 #pragma cplusplus on
-extern const f32 lbl_1_rodata_17DF0;
-extern const f32 lbl_1_rodata_17DF4;
 /* Draws the waiting mark or the mark of the choice. */
 extern "C" void SuccessTalk_DrawCursor(u8 *arg0) {
     extern void Picture_Load(void *, s32, s32);
@@ -1866,17 +1678,6 @@ extern "C" void SuccessTalk_ClearText(void *arg0) {
 
 extern "C" s32 Font_GetLetterWidth(s32, s32);
 
-typedef struct {
-    u8 pad[0x198];
-    u16 rows[4][0x3B];
-    u8 pad370[0x49E];
-    s16 row;
-    s16 rowOffset;
-    u8 pad812[0xA0];
-    s16 startRow;
-    u8 pad8B4;
-    s8 selectedRow;
-} RowLayout1D9CEC;
 #pragma use_lmw_stmw on
 /* Places the mark after the last letter or beside the choice. */
 extern "C" void SuccessTalk_PlaceCursor(void *arg0, s32 kind) {
@@ -2156,7 +1957,6 @@ extern "C" void SuccessTalk_DrawChoices(void *arg0) {
 }
 #pragma fp_contract reset
 #pragma cplusplus reset
-
 
 /* Chooses who speaks, with the look he has in the second team. */
 void SuccessTalk_SetSpeaker(u8 *arg0, s32 arg1) {
@@ -2503,7 +2303,6 @@ extern "C" void SuccessParam_AddByEvent(void *arg0, s32 k, s32 d) {
     }
 }
 #pragma cplusplus reset
-
 
 /* Adds to a value within its limits and notes the change to tell it later. */
 s32 SuccessParam_AddAndNote(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -3395,7 +3194,6 @@ s32 SuccessParam_GetAbilityNumber(void *arg0, s32 c) {
     return c;
 }
 
-
 #pragma push
 #pragma use_lmw_stmw on
 /* Gives or takes some units of an item by an event and notes it to tell it later. */
@@ -4193,7 +3991,6 @@ u16 *SuccessScript_SkipCommand(void *arg0, u16 *p) {
     return p;
 }
 
-
 /* Reads the next value of a script: a number, one of its variables or one of the game's. */
 s32 SuccessScript_ReadValue(void * arg0_) {
     u8 * arg0 = (u8 *)arg0_;
@@ -4362,7 +4159,6 @@ void SuccessScript_ChangeVariable(void * arg0, s32 op_, s32 id, s32 value) {
         }
     }
 }
-
 
 /* Calls one of the game's functions from a script, once or until it ends. */
 s32 SuccessScript_CallFunction(u8 *arg0, s32 mode) {
@@ -4863,7 +4659,6 @@ s32 SuccessTalk_Finish(void *arg0) {
 extern void SuccessTalk_Hide(void *);
 extern void SuccessTalk_DestroyParts(void *);
 extern void SuccessTalk_ClearText();
-extern void SuccessWipe_Start(u8 *, u8);
 extern void SuccessTalk_HideBox(void *, s32);
 extern void SuccessTalk_ClearChanges(void *);
 extern void *SuccessScript_Open(void *, s32, s32);
@@ -4930,7 +4725,6 @@ void SuccessEvent_EndScreen(void) {
 }
 #pragma dont_inline reset
 
-extern u8 lbl_1_bss_93E0[2];
 int SuccessEvent_IsScreenOpen(void);
 /* Tells whether the event still waits for a screen. */
 int SuccessEvent_IsScreenOpen(void) {
@@ -5164,7 +4958,6 @@ void SuccessEvent_MakeRoomInBag(void) {
 }
 #pragma dont_inline reset
 extern s16 lbl_1_bss_93E2;
-extern u8 lbl_1_bss_BA58[];
 extern u8* gMatch;
 extern u8 lbl_1_bss_E850[];
 void SuccessDate_Draw(s32, s32);
@@ -5225,7 +5018,6 @@ void SuccessEvent_ShowOrderBoard(void) {
 }
 
 extern s16 lbl_1_bss_93F2;
-void* Memory_New(s32);
 void* SuccessMatchReview_Create(void*, s32);
 void SuccessMatchReview_Destroy(void*, s32);
 void* SuccessAutoBoost_Create(void*);
@@ -5425,7 +5217,6 @@ void Success_PlayMusic(void) {
     }
     Sound_Post(bgm);
 }
-
 
 /* Brings back the date after a dream or a memory. */
 void SuccessEvent_ShowDate(void) {
@@ -5867,7 +5658,6 @@ u8 lbl_1_data_4B050[152] = {
 u8 lbl_1_data_4B0E8[32] = {
     0, 255, 255, 1, 0, 254, 0, 255, 255, 0, 1, 0, 0, 2, 2, 255, 0, 1, 0, 2, 2, 255, 255, 7, 0, 1, 1, 254, 0, 4, 0, 0
 };
-
 
 /* Picks a glove or spikes for a pitcher as a present. */
 void SuccessGift_PickForPitcher(void) {
@@ -6322,7 +6112,6 @@ void SuccessEvent_MarkPlaces(void) {
     }
 }
 #pragma dont_inline reset
-
 
 /* Tells whether an event of the calendar may be shown. */
 s32 SuccessEvent_CanPlayFixed(s32 arg0)
@@ -7613,7 +7402,6 @@ s32 SuccessResume_SetQuestion(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void* SuccessResume_GetAnswer(void);
-extern void* lbl_1_bss_94DC[];
 /* Gives the answer about the story in progress. */
 void* SuccessResume_GetAnswer(void) { return lbl_1_bss_94DC[0]; }
 
@@ -7981,7 +7769,6 @@ extern "C" void SuccessResume_DrawDate(void *arg0) {
 
 #pragma cplusplus reset
 
-
 /* Draws one picture of the date at its place. */
 void SuccessResume_DrawDatePicture(u8 *arg0, s32 arg1, s32 arg2) {
     s16 *p = Layout_GetPlace(0x999, ((s32 *)((u8 *)lbl_1_data_4B2E8))[arg2]);
@@ -8032,7 +7819,6 @@ extern "C" s32 SuccessResume_UpdateDate(u8 *p) {
 }
 #pragma cplusplus reset
 
-extern void Pane_SetY(void *, f32);
 /* Sets where the date is or where it must go. */
 void SuccessResume_SetDateHeight(u8 *arg0, s32 arg1, s32 arg2) {
     void *obj = *(void **)(arg0 + 0x128);
@@ -8069,7 +7855,6 @@ void *SuccessFaceFiles_Create(void *arg0) {
 }
 
 extern void UpdateTask_Destroy(void*, int);
-extern void Memory_Delete(void*);
 /* Destroys the keeper of the characters' pictures. */
 void* SuccessFaceFiles_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -8157,7 +7942,6 @@ s32 SuccessFaceFiles_Load(void *arg0, s32 arg1) {
     ((struct Ids *)arg0)->last = arg1;
     ((struct Ids *)arg0)->dirty = t;
 }
-
 
 /* Empties the six places. */
 void SuccessFaceFiles_Init(s32 *arg0) {
@@ -8491,7 +8275,6 @@ void Success_RollNewPlayer(void) {
     Player_SetRecordTeam(lbl_1_bss_BA58, 0x48);
     ((Bits *)&lbl_1_bss_BA58[0x139])->b3 = 1;
 }
-
 
 const f32 lbl_1_rodata_17E18[2] = { 120.0f, 0.0f };
 const s32 lbl_1_rodata_17E20[4] = { 2457, 4251, 0, 0 };

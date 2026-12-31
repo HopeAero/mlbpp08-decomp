@@ -61,21 +61,17 @@ public:
 };
 #pragma cplusplus reset
 
-
 extern void *Memory_New(s32);
-
 
 extern void Memory_Delete(void *);
 extern void Task_Start(void *, s32, s32);
 void UpdateTask_End_4B1C(void *);
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 /* New salary from the raise percent: service boosts (Contract_ScaleRaise), rounding
    of the percent, pre-arbitration ceiling, then clamp to 390..30000 and give
@@ -84,25 +80,20 @@ void UpdateTask_End_4B1C(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
 #pragma dont_inline reset
 
-
 extern void Screen_AttachNode(void *, void *);
 extern void Pane_SetRoot(void *, s32);
-
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -121,7 +112,6 @@ extern void Pane_SetRoot(void *, s32);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -137,7 +127,6 @@ extern void Pane_SetRoot(void *, s32);
 #pragma opt_propagation off
 #pragma opt_propagation reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -147,11 +136,9 @@ extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma scheduling off
 
-
 #pragma scheduling reset
 
 #pragma dont_inline on
-
 
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
@@ -169,7 +156,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -179,7 +165,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma dont_inline reset
-
 
 /* Free-agent market: every player of every team who becomes a free agent
    this winter (Contract_WillBeFreeAgent with 0 years) gets a market row with his
@@ -203,7 +188,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -212,18 +196,12 @@ extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 
-
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void __destroy_arr(void *, void *, s32, s32);
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -235,21 +213,16 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 s32 Season_GetYearIndex(void);
-int AllStar_GetHostLeague(s32);
-
 
 #pragma opt_propagation off
 #pragma dont_inline on
@@ -257,26 +230,7 @@ int AllStar_GetHostLeague(s32);
 #pragma dont_inline reset
 #pragma opt_propagation reset
 
-
 #pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -284,17 +238,26 @@ int AllStar_GetHostLeague(s32);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma inline_depth(0)
 
 #pragma inline_depth(1000)
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -318,7 +281,6 @@ int AllStar_GetHostLeague(s32);
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
@@ -333,7 +295,6 @@ int AllStar_GetHostLeague(s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -343,10 +304,8 @@ int AllStar_GetHostLeague(s32);
 #pragma use_lmw_stmw reset
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -355,7 +314,6 @@ int AllStar_GetHostLeague(s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -373,7 +331,6 @@ int AllStar_GetHostLeague(s32);
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -386,9 +343,6 @@ int AllStar_GetHostLeague(s32);
 
 #pragma dont_inline reset
 
-
-void UpdateTask_End_4B1C(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -397,9 +351,7 @@ void UpdateTask_End_4B1C(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -426,7 +378,6 @@ void UpdateTask_End_4B1C(void *);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 extern "C" s32 Season_GetYearIndex(void);
 
@@ -445,7 +396,6 @@ extern "C" s32 Season_GetYearIndex(void);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 
@@ -468,23 +418,19 @@ extern "C" s32 Season_GetYearIndex(void);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 #pragma dont_inline on
@@ -520,23 +466,19 @@ extern "C" s32 Season_GetYearIndex(void);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -563,33 +505,23 @@ extern "C" s32 Season_GetYearIndex(void);
 #pragma cplusplus reset
 #pragma optimize_for_size reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern void *Memory_New(s32);
-extern void Task_Start(void *, s32, s32);
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void __destroy_arr(void *, void *, s32, s32);
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
 
-
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -617,16 +549,13 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -634,14 +563,9 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
-extern void *Memory_New(s32);
-extern void Task_Start(void *, s32, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -653,7 +577,6 @@ extern void Task_Start(void *, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -661,7 +584,6 @@ extern void Task_Start(void *, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -669,13 +591,11 @@ extern void Task_Start(void *, s32, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -688,7 +608,6 @@ extern void Task_Start(void *, s32, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -706,7 +625,6 @@ extern void Task_Start(void *, s32, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 struct Obj5DECAC {
@@ -719,14 +637,11 @@ typedef void (Obj5DECAC::*Obj5DECAC_PMF)();
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 /* The screen SkipDaysMenu_Build builds: its virtual slots from 0xF0 on. */
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 class Cls5E00F0 {
@@ -740,9 +655,7 @@ public:
 };
 typedef void (Cls5E00F0::*Fn5E00F0)();
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -750,12 +663,9 @@ typedef void (Cls5E00F0::*Fn5E00F0)();
 
 #pragma dont_inline on
 
-
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size off
-
 
 #pragma cplusplus on
 
@@ -765,11 +675,9 @@ typedef void (Cls5E00F0::*Fn5E00F0)();
 
 #pragma cplusplus reset
 
-
 #pragma optimization_level 4
 #define CAP(x) ((x) + 3 > 7 ? 7 : (x) + 3)
 #pragma optimization_level reset
-
 
 #pragma function_align 4
 #pragma opt_lifetimes off
@@ -798,13 +706,10 @@ extern void EventPanel_LoadFiles();
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 
-
 #pragma function_align 4
 #pragma function_align reset
 
-
 #pragma scheduling off
-
 
 #pragma scheduling reset
 #pragma scheduling off
@@ -821,26 +726,15 @@ extern void UpdateTask_OnMessage(void);
 extern "C" void InsertPanel_Update(void *arg0);
 #pragma scheduling reset
 #pragma cplusplus reset
-void InsertPanel_StepNone(void);
 
 #pragma scheduling reset
 
-
-void InsertPanel_StepDone(void);
-
 #pragma dont_inline on
-void InsertPanel_FreeFiles(u8 *arg0);
 #pragma dont_inline reset
-
-
-u8 InsertPanel_IsStepDone(void *arg0);
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 class Obj5E2E7C {
@@ -850,17 +744,13 @@ public:
 };
 typedef void (Obj5E2E7C::*Obj5E2E7CFn)();
 
-
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 #pragma scheduling off
 
 #pragma scheduling reset
-
 
 #pragma cplusplus on
 
@@ -870,10 +760,6 @@ typedef void (Obj5E2E7C::*Obj5E2E7CFn)();
 #pragma cplusplus reset
 
 #pragma scheduling reset
-
-
- 
-
 
 extern void EventPanel_Create(void *);
 extern void PanelHolder_Init(void *, s32);
@@ -1040,7 +926,6 @@ void AllStarVotesPanel_Build(u8 *self_) {
 }
 #pragma dont_inline reset
 
-
 extern void EventPanel_LoadFiles();
 struct Unk8 { s32 a; s32 b; };
 extern struct Unk8 lbl_1_rodata_3D820;
@@ -1058,7 +943,6 @@ static inline void p5E3D94(void *o, s32 a, s32 b) { ((V5E3D94 *)o)->v3C(a, b); }
 #pragma cplusplus reset
 extern s32 lbl_1_data_152098[][8];
 extern const f32 lbl_1_rodata_3D828[2];
-int Pane_SetPosXY();
 
 void AllStarVotesPanel_ShowPage(u8 *self)
 {
@@ -1117,7 +1001,6 @@ void AllStarVotesPanel_ShowPage(u8 *self)
 }
 #pragma dont_inline reset
 
-
 void ScriptCmd_GetRun(fn_1_1B812C_vec *arg0, fn_1_1B812C_vec *arg1) {
     *arg0 = *arg1;
 }
@@ -1138,9 +1021,6 @@ void ScriptCompare_GetTest(fn_1_1B812C_vec *arg0, fn_1_1B812C_vec *arg1) {
 
 extern void EventPanel_LoadFiles(void *, void *);
 
-
-
-
 #pragma cplusplus on
 struct Cls5E44BC {};
 typedef void (Cls5E44BC::*Pm5E44BC)();
@@ -1155,31 +1035,24 @@ struct Script5E4A70 {
 typedef void (Script5E4A70::*ScriptRun5E4A70)();
 typedef s32 (Script5E4A70::*ScriptDone5E4A70)();
 
-
 extern "C" void ScriptCmd_GetRun(fn_1_1B812C_vec *, fn_1_1B812C_vec *);
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -1189,7 +1062,6 @@ extern "C" void ScriptCmd_GetRun(fn_1_1B812C_vec *, fn_1_1B812C_vec *);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 s32 lbl_1_data_152098[2][8] = {
     { 0x40000d78, 0x40000dc0, 0x40000e08, 0x40000e50, 0x40000ee0, 0x40000e98, 0x40000d30, 0 },

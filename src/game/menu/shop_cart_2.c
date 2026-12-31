@@ -4,7 +4,6 @@
 /* Texts loaded before the page opens, 0 ends the list. */
 /* Pictures of the two plates, 0 ends each list. */
 
-
 extern s32 ShopCardPlaceList_DestroyEnd(s32 arg0, int arg1);
 extern void *ShopCardPlaceList_Destroy(void *arg0, int arg1);
 extern void *ShopCardPool_Destroy(void *arg0, int arg1);
@@ -22,7 +21,6 @@ s32 lbl_1_data_164640[6] = { 0 };
 
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
-
 
 extern void Memory_Delete(void *);
 #pragma cplusplus on
@@ -69,7 +67,6 @@ extern s32 lbl_1_data_164640[];
 extern u16 CardCollection_GetPlayerId(void *, void *);
 extern void CardCollection_LoadPlayer(void *, u16);
 void *ShopCardPlaceList_Create(void *);
-
 
 extern void *lbl_1_data_164610[];
 extern void CardList_Create(void *);
@@ -222,7 +219,6 @@ void *ShopCardPool_Destroy(void *arg0, int arg1) {
 }
 
 extern u32 gShopCardPool;
-void *Memory_NewInHeap(s32, s32);
 void *ShopCardPool_Create(void *);
 extern void ShopCardPool_Free(void);
 void ShopCardPool_Close(void) { ShopCardPool_Free(); }
@@ -366,7 +362,6 @@ void ShopCardPool_DrawCards(u8 *self, u8 *obj, s32 n, s32 a, s32 b, s32 c, s32 d
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 void *ShopCardPool_Create(void *);
 s32 ShopCardPool_GetFielderTotal(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x254);
@@ -500,7 +495,6 @@ void ShopCardPool_FillMissing(u8 *self) {
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-
 void CardEntry_Set(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = arg2;
@@ -620,7 +614,6 @@ void *ShopCardPlaceList_GetLinkValue(void *arg0) {
     return (char *)arg0 + 0xC;
 }
 
-extern void CardList_FindEntry(void);
 void *ShopCardPlaceList_DestroyLink(void *arg0, int arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) {
@@ -634,17 +627,13 @@ void *ShopCardPlaceList_DestroyLink(void *arg0, int arg1) {
 void CardEntry_Copy(void *arg0, void *arg1) { *(D7CF0_Pair *)arg0 = *(D7CF0_Pair *)arg1; }
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 extern void *ShopCardPool_Get(void);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma opt_propagation off
 #pragma optimization_level 1
@@ -656,9 +645,7 @@ extern void *ShopCardPool_Get(void);
 #pragma legacy_struct_alignment reset
 #pragma ppc_iro_level reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -666,7 +653,6 @@ extern void *ShopCardPool_Get(void);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -676,7 +662,6 @@ extern void *ShopCardPool_Get(void);
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma opt_loop_invariants reset
-
 
 #pragma dont_inline off
 #pragma cplusplus on
@@ -696,7 +681,6 @@ extern void *ShopCardPool_Get(void);
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma dont_inline reset
-
 
 u32 gShopCardPool;
 

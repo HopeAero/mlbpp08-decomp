@@ -24,7 +24,6 @@ typedef struct {
     Deque693C80_Node *tail;
 } Deque693C80;
 
-
 extern u8 lbl_1_bss_22A88[8];
 extern s32 ListCursor_MoveUp(void *);
 extern void *Engine_GetSound(void);
@@ -102,16 +101,12 @@ extern void *lbl_1_data_15F2A8[];
 extern void *OfficeActionList_Destroy(void *, int);
 #pragma optimize_for_size on
 
-
 #pragma dont_inline on
-
 
 #pragma optimize_for_size off
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline reset
-
 
 #pragma optimize_for_size reset
 extern s32 Season_GetUserTeam();
@@ -183,11 +178,7 @@ void *OfficeActionList_DestroyStorage(register void *arg0, register int arg1) {
 
 extern void __destroy_arr(void *, void *, int, int);
 extern void *WindowBoxHolder_Destroy(void *, int);
-extern void *CursorFrameHolder_Destroy(void *, int);
-extern void *PictureHolder_Destroy(void *, int);
-extern void *Memory_DestroyHolder(void *, int);
 extern void *OfficeActionList_DestroyStorage(void *, int);
-extern void *ListCursor_Destroy(void *, int);
 extern void *UpdateTask_Destroy(void *, int);
 /* Releases the office action lists and their display controls. */
 void *OfficeActions_Destroy(void *arg0, int arg1) {
@@ -392,9 +383,7 @@ s32 OfficeActions_SaveAdvanceChoices(u8 *arg0) {
     return 1;
 }
 
-extern void *PictureHolder_Access(void *);
 extern void *Pane_GetPos(void *);
-extern void *NodeHolder_Access(void *);
 #pragma cplusplus on
 class VObj693180 {
 public:
@@ -445,7 +434,6 @@ extern "C" void OfficeActions_RefreshActionCursor(void *arg0) {
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-extern int Node_IsVisible(void *);
 extern void OfficeActions_BuildActionRows(void *, s32, s32);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -664,7 +652,6 @@ extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 s32 lbl_1_data_15F200[4] = { 0x40029660, 0x40029664, 0x40029670, 0 };
 s32 lbl_1_data_15F210[3] = { 0x40029668, 0x4002966c, 0x4002a940 };
-
 
 /* Checks whether a Season office action is available. */
 s32 OfficeActions_IsChoiceAvailable(void *arg0, s32 arg1) {
@@ -1005,75 +992,50 @@ extern "C" void *OfficeCalendarActionIcons_Create(void *arg0, void *arg1) {
 /* Initializes the icon panel and its action code map. */
 void *OfficeCalendarActionIcons_Init(u8 *arg0, void *arg1);
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
-void Pane_SetRoot(void *, s32);
 /* Creates the display child used for the calendar action artwork. */
 int OfficeCalendarActionIcons_Build(u8 *arg0, void *arg1);
-
-
-void Math_ClearVec4(f32 *);
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline off
 #pragma inline_depth(8)
 typedef struct { f32 v[4]; } V6952B0 __attribute__((aligned(16)));
-void Math_ClearVec4(f32 *);
-s32 Pane_SetPos(void *);
-void Pane_SetRoot(void *, s32);
-void Picture_Load(void *, s32, u32);
-void *Memory_New(u32);
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw reset
-s32 Season_GetUserTeam();
-s32 Pane_SetPos(void *);
-void Pane_AddY(void *, f32);
-void Picture_Load(void *, s32, u32);
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 #define RET628 void *
 #define RETURN628 return arg0;
-
 
 #pragma cplusplus on
 

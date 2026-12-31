@@ -65,7 +65,6 @@ extern "C" void ScrollListBase_SetActive(void *);
 extern "C" int ScrollList_IsBusy(Unk546C10 *);
 #pragma cplusplus reset
 
-
 extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, int);
 extern int ScrollListBase_GetCount(void *);
@@ -76,7 +75,6 @@ int ScrollNodeList_GetSize();
 void *LevelsMenu_Create(void *);
 void LevelsMenu_SetExporting(void *, s32);
 
-
 #pragma cplusplus reset
 #pragma cplusplus on
 struct Vec4_548 {
@@ -86,9 +84,7 @@ struct Vec4_548 {
 } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" void *ScrollListBase_GetContentNode(void *);
@@ -107,19 +103,12 @@ extern "C" void fn_1_547984(void);
 
 #pragma cplusplus reset
 
-
-extern void *Task_Start(void *, void *, int);
 extern int ScrollListBase_GetCount(void *);
 extern int ScrollListBase_GetIndex(void *);
 extern void ScrollList_SetIndex(void *, int, int, int);
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
-
-extern void *Memory_New(u32);
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -128,7 +117,6 @@ extern void *Memory_New(u32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma inline_depth(8)
 #pragma cplusplus on
 extern "C" void Pane_SetPosXY(void *, f32, f32);
@@ -147,7 +135,6 @@ extern "C" void *Memory_NewInHeap(s32, s32);
 
 #pragma cplusplus reset
 #pragma inline_depth(smart)
-
 
 extern void *Memory_NewInHeap(s32, s32);
 
@@ -162,7 +149,6 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
 #pragma inline_depth(8)
 #pragma cplusplus on
@@ -170,15 +156,10 @@ extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 #pragma inline_depth(smart)
 
-
-extern void *Memory_New(u32);
-
-
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 /* Updates the displayed current page number, or shows a dash when zero. */
 void ScrollPageCounter_SetCurrent(void *arg0, u8 *arg1);
@@ -186,21 +167,17 @@ void ScrollPageCounter_SetCurrent(void *arg0, u8 *arg1);
 /* Updates the displayed total page count, or shows a dash when zero. */
 void ScrollPageCounter_SetTotal(void *arg0, s32 arg1);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 extern void Math_ClearVec4(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" void ScrollList_SetWrapTop(u8 *, int);
@@ -212,36 +189,27 @@ extern "C" void ScrollList_SetWrapBottom(u8 *, int);
 extern unsigned int Node_IsVisible(void *);
 extern int CursorFrame_IsBlinking(void *);
 void ListCursor_SetCount(void *, s32);
-void ListCursor_SetIndex(void *, s32);
 
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 extern "C" s32 ScrollList_ResetToTop(void *, s32);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void ScrollList_SelectLast(void *arg0);
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
 extern void fn_1_546FE4(void *arg0);
 extern int ScrollList_GetMovedFlag(void *arg0);
-
-
-extern void Vec_Add(void *, void *, void *);
-
 
 typedef struct Bits_1_8AC {
     u8 a80 : 1; u8 a40 : 1; u8 a20 : 1; u8 a10 : 1; u8 a08 : 1; u8 a04 : 1; u8 a02 : 1; u8 a01 : 1;
@@ -254,9 +222,7 @@ typedef struct ListOwner545930 {
     u8 padB4[0x7F8];
     Bits_1_8AC flags;
 } ListOwner545930;
-void Math_ClearVec4(void *);
 void *ScrollRangeList_Create(void *);
-
 
 void *ScrollListBase_GetSlide(void *);
 
@@ -283,12 +249,9 @@ extern "C" void ScrollList_UpdateVisibleNodes(void *arg0, s32 arg1);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
-
 extern void *ScrollNodeList_GetSlot(void *, void *);
-
 
 int fn_1_54592C(arg0)
 int *arg0;
@@ -304,21 +267,17 @@ extern "C" void ScrollList_RefreshVisibleRange(ListOwner545930 *arg0);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 extern void *ScrollRangeList_GetAt(void *, void *);
 
 int ScrollRangeList_GetSize(int *arg0);
 void *ScrollNodeList_At(void *arg0, void *arg1);
 
-
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" int ScrollRangeList_Push(void *arg0, void *arg1);
 extern "C" void ScrollRangeEntry_Init(void *arg0, s32 arg1, s32 arg2);
-extern "C" void *ScrollListBase_GetContentNode(void *);
 extern "C" int ScrollList_DidJumpLine(u8 *arg0);
 extern "C" s32 ScrollListBase_GetStepAt(...);
 extern "C" int ScrollRangeList_Clear(void *arg0);
@@ -364,11 +323,9 @@ extern "C" void *ScrollList_BuildVisibleRange(void *self_) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 extern "C" int fn_1_D90A4(void *);
 extern "C" int ScrollRangeList_Append(void *, void *);
 extern "C" void ListCursor_DisableEntry(void *, u16);
-extern "C" s32 ScrollListBase_GetVisibleItems(void *);
 /* Empties the visible-row range list. */
 extern "C" int ScrollRangeList_Clear(void *arg0) {
     return fn_1_D90A4(arg0);
@@ -495,10 +452,8 @@ void ScrollList_ScrollForward(void *arg0, void *arg1) {
 extern "C" s32 ScrollListBase_PlaySound(...);
 extern "C" void ScrollList_UpdateAtBottomFlag(void *arg0, s32 arg1);
 extern "C" void ScrollList_UpdateAtTopFlag(void *arg0);
-extern "C" void *ScrollListBase_GetContentNode(void *);
 extern const f32 lbl_1_rodata_36F78[];
 extern "C" s32 Vec_ScaleSelf(...);
-extern "C" s32 ScrollListBase_GetStepAt(...);
 extern "C" void ScrollListBase_CalcOffset(void *, void *, s32);
 extern "C" s32 ScrollListBase_GetPrevIndex(...);
 struct V546110 { virtual void v0(); virtual void v1(); virtual void a(f32, f32, s32); virtual void v3(); virtual void b(void *); virtual void c(); };
@@ -533,7 +488,6 @@ extern "C" void ScrollList_StartScroll(u8 *self, s32 n, s32 flag) {
     ScrollList_UpdateCursorPos(self, 0);
 }
 #pragma cplusplus reset
-
 
 /* Calculates the pixel offset of the current top visible line. */
 void ScrollList_GetTopOffset(u8 *arg0, s32 arg1) {
@@ -766,7 +720,6 @@ void ScrollList_FollowCursor(void *arg0, s32 delta) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 /* Recalculates the total line count and whether the list is at the top or bottom edge. */
 void ScrollList_UpdateEdgeFlags(u8 *arg0) {
     extern s32 ScrollListBase_CountLines(void *, s32);
@@ -844,11 +797,8 @@ void ScrollList_SetScrollArrows(void *arg0, s32 arg1) {
     }
 }
 
-extern unsigned int Node_IsVisible(void *);
-extern void CursorFrame_SetStill(void *);
 extern int ListCursor_GetIndex(void *);
 extern int ScrollListBase_GetPerLine(void *);
-extern int CursorFrame_IsBlinking(void *);
 extern void ScrollBar_Show(void *);
 /* Shows or hides the scroll bar attached to a scrolling list. */
 void ScrollList_ShowScrollBar(void *arg0) {
@@ -933,7 +883,6 @@ void ScrollList_SetPageCurrent(void *arg0, u8 *arg1) {
     ScrollPageCounter_SetCurrent(ScrollListBase_GetPageCounter(), arg1 + 1);
 }
 
-extern void* ScrollListBase_GetPageCounter(void);
 extern void ScrollPageCounter_SetTotal(void*, s32);
 /* Updates the total page count shown on the list's page counter. */
 void ScrollList_SetPageTotal(s32 arg0, s32 arg1) {
@@ -941,9 +890,7 @@ void ScrollList_SetPageTotal(s32 arg0, s32 arg1) {
 }
 #pragma cplusplus on
 extern "C" int ScrollList_IsCrossAxisSame(void *arg0, s32 arg1);
-extern "C" void ScrollListBase_GetScrollPos(void *);
 extern "C" s32 ScrollListBase_GetCrossPos(void *arg0);
-extern "C" s32 ScrollListBase_CountLines(void *, s32);
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 class V547050 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual s32 vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); virtual s32 vf30(); virtual void vf34(); virtual s32 vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(s32); };
@@ -1124,7 +1071,6 @@ extern "C" void ScrollList_UpdateInput(void *self)
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 extern void ScrollListBase_UpdateBase(void *);
 extern void ScrollList_UpdateInput(void *);

@@ -24,8 +24,6 @@ extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
 extern "C" void MinorFielderMenu_SetTab(u8 *, s32);
 extern "C" void Screen_SetState(void *, s32);
 extern "C" s32 lbl_1_data_187E0[];
-struct BufF2EE0Node { u8 pad0[0xc]; u8 data[0x40]; };
-struct BufF2EE0 { u8 pad0[4]; s32 total; u8 pad8[4]; s32 count; u8 pad10[8]; BufF2EE0Node *tail; };
 struct VDelEFAE8 { virtual void vf08(int); };
 extern "C" void LineupMenu_Release(void *);
 struct ObjF25A8_Sub {
@@ -607,7 +605,6 @@ void MinorFielderMenu_UpdateList(u8 *self) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 /* Checks whether a fielder is currently picked up for a majors/minors move. */
 BOOL MinorFielderMenu_HasPick(u8 *arg0) {
     return arg0[8];
@@ -816,7 +813,6 @@ extern "C" void MinorFielderMenu_BuildParts(u8 *self) {
 #pragma c99 on
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) VecF0CEC;
 typedef struct { s32 id[2]; } IdsF0CEC;
-typedef struct { u8 b[0x100]; } SprF0CEC;
 const f32 lbl_1_rodata_EAC0[2] = { 0.0f, 1.0f };
 /* Builds the two top navigation buttons (Fielders and Pitchers). */
 void MinorFielderMenu_BuildTopButtons(u8 *obj) {
@@ -963,7 +959,6 @@ extern "C" void MinorFielderMenu_FillLists(VObj *obj) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 /* Empties a player-number list. */
 int PlayerNumberList_ClearAll(void *arg0) {
     return PlayerNumberList_Clear(arg0);
@@ -985,10 +980,7 @@ public:
 extern "C" s32 Match_GetSide(s32);
 extern "C" void *Match_GetPlayerRecord(s32, void *);
 extern "C" s32 Match_GetPlayerForm(s32, void *);
-extern "C" F11E8Obj *PlayerRow_GetPlate(void *);
-extern "C" void *PlayerRow_GetFormIcon(void *);
 extern "C" void FormIcon_SetForm(void *, u8);
-extern "C" void PlayerPlate_SetNumberVisible(void *, s32);
 /* Displays a fielder's name and condition icon in a list row. */
 extern "C" void MinorFielderMenu_FillRow(VObjI *arg0, F11E8Obj *arg1, void *arg2) {
     s32 p = Match_GetSide(arg0->v53());
@@ -1017,7 +1009,6 @@ public:
 };
 struct VecF12B8 { f32 x, y, z, w; } __attribute__((aligned(16)));
 class F11E8Obj;
-extern "C" F11E8Obj *PlayerRow_GetPlate(void *);
 extern "C" void Math_CopyVec4_F118(VecF12B8 *, const VecF12B8 *);
 extern "C" VecF12B8 Pane_GetWorldPos(void *);
 extern "C" void CursorFrame_SetSizeKind(void *, s32);
@@ -1081,7 +1072,6 @@ extern "C" void MinorFielderMenu_DrawCursor(SelfF12B8 *self) {
     MinorFielderMenu_RefreshCards((u8 *)self);
 }
 #pragma cplusplus reset
-
 
 /* Gets the row index of the picked-up fielder. */
 int MinorFielderMenu_GetPickIndex(int* arg0) { return arg0[1]; }
@@ -1321,7 +1311,6 @@ extern "C" void MinorFielderMenu_MoveDown(u8 *obj) {
 }
 #pragma cplusplus reset
 
-
 void MinorFielderMenu_ClampMinorsRow(void *);
 void MinorFielderMenu_ClampStarterRow(void *);
 void MinorFielderMenu_ClampBenchRow(void *);
@@ -1508,7 +1497,6 @@ extern "C" void MinorFielderMenu_SetTab(u8 *arg0, s32 mode) {
 #undef P
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 extern "C" void LineupMenu_BuildParts(void);
@@ -1590,88 +1578,18 @@ void *lbl_1_data_187F8[120] = {
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 
-
-#pragma cplusplus on
-
-extern "C" void LineupMenu_Build(void *);
-extern "C" void Screen_AddTitle(void *, s32, s32);
-extern "C" void Screen_AddHelpItem(void *, s32);
-extern "C" void Screen_AddPicture(void *, s32, s32, s32);
-extern "C" void Screen_AddPictureGroup(void *, s32, s32, s32);
-extern "C" void Screen_SetState(void *, s32);
-extern "C" s32 lbl_1_data_187E0[];
-
-
-extern "C" void LineupMenu_Release(void *);
-
-
-#pragma cplusplus reset
-extern s16 PlayerPlate_GetHeight(void);
 extern void ScrollBar_SetPosition(s32, s32, s32);
 
-void *Scene_GetManager(void);
-void *LineupMenu_AppendTeamLogoFile(void *, void *);
-void Scene_SetFiles(void *, void *, s32);
-void MenuScreen_Refresh(void *);
-void LineupMenu_Update(void *);
 void MinorFielderMenu_UpdateScroll(void *);
-void LineupMenu_Init(void *);
-void *fn_1_1B450(void *);
-void LineupMenuFlags_SetHeader(void *, s32);
-void LineupMenuFlags_SetTeamBanner(void *, s32);
-void fn_1_1B448(void *, s32);
-void LineupMenuFlags_SetControlTag(void *, s32);
-void fn_1_1B458(void *, s32);
-void fn_1_1B460(void *, s32);
-void fn_1_10C98(void *, s32);
-void LineupMenu_SaveBackup(void *);
-void Picture_Destroy(void *, s32);
-void Pane_Destroy(void *, s32);
-void Memory_Delete(void *);
-void PlayerNumberList_Destroy(void *, s32);
-void __destroy_arr(void *, void *, s32, s32);
-void RowNodeList_Destroy(void *, s32);
-void Slide_Destroy(void *, s32);
-void ListCursor_Destroy(void *, s32);
-void CursorList_Destroy(void *, s32);
-void LineupMenu_Destroy(void *, s32);
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
 void *MinorFielderMenu_Create(void *);
-void Pane_Create(void *);
-void Picture_Create(void *);
-void Pane_SetY(void *, f32);
-extern const f32 lbl_1_rodata_EAC0[2];
 
-void LineupMenu_Create(void *);
-void __construct_array(void *, void *, void *, s32, s32);
-void CursorList_Create(void *);
-void ListCursor_Create(void *);
-void Slide_Create(void *);
-void RowNodeList_Create(void *);
-void PlayerNumberList_Create(void *);
 void MinorFielderMenu_InitPick(void *);
 void *MinorFielderTab_Create(void *);
 void *MinorFielderTab_Destroy(void *, s32);
 
-
-
 #pragma cplusplus on
 
-extern "C" s32 Input_GetSidePort(void);
-extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" s32 Input_IsPreviousTabPressed(s32);
-extern "C" s32 Input_IsNextTabPressed(s32);
-extern "C" s32 Input_IsLeftPressed(s32);
-extern "C" s32 Input_IsRightPressed(s32);
-extern "C" s32 Input_IsUpPressed(s32);
-extern "C" s32 Input_IsDownPressed(s32);
-extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" s32 ListCursor_MoveLeft(void *);
-extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" void ListCursor_SetIndex(void *, s32);
-extern "C" void LineupMenu_RestoreBackup(void *);
 extern "C" void MinorFielderMenu_ClampBenchRow(void *);
 extern "C" void MinorFielderMenu_ClampMinorsRow(void *);
 extern "C" void *Engine_GetSound(void);
@@ -1693,14 +1611,12 @@ void MinorFielderMenu_PressAccept(u8 *);
 s32 MinorFielderMenu_GetFocusedPlayer(void *);
 }
 
-
 #pragma cplusplus reset
 
 #undef SE
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-int PlayerNumberList_Clear(void *);
 int PlayerNumberList_AppendByte(void *, u8 *);
 
 #pragma cplusplus on
@@ -1708,39 +1624,9 @@ int PlayerNumberList_AppendByte(void *, u8 *);
 #pragma opt_strength_reduction off
 #pragma dont_inline on
 
-
 extern "C" {
-int Math_ClearVec4(void *);
-int Pane_SetPosXY(void *, f32, f32);
 s32 Match_GetSide(s32);
-void *SurfBuilder_Create(s32);
-void SurfBuilder_AddGroup(void *, s32, s32);
-void SurfBuilder_AddFromFile(void *, s32, s32);
-void *SurfBuilder_Build(void *, s32);
-void *Screen_GetLayer(void *, s32);
-void *fn_1_10D1C(void *);
-void *Screen_CreatePanel(void *, s32);
-void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);
-void ScrollBar_SetPos(void *, f32, f32);
-void Screen_AttachNode(void *, void *);
-void *Screen_CreateButtonIcon(void *, s32);
-void *Input_GetButtonPicture(s32, s32);
-void *CursorFrame_New(void *, s32);
-void CursorFrame_SetStill(void *, s32);
-s32 Input_IsWiiRemote(s32);
-void *PlayerRow_New(void *, void *, s32, s32);
-void Pane_SetRoot(void *, s32);
-void Pane_SetClipping(void *, s32);
-void Pane_SetRectTransformed(void *, s32);
-void Pane_SetRect(void *, void *);
-void Picture_SetData(void *, s32);
-void Layout_LoadPoint(void *, s32, s32);
-extern s32 lbl_1_data_187F0;
-extern s32 lbl_1_data_187F4;
-extern u8 lbl_1_bss_8228[];
-extern u8 lbl_1_bss_8238[];
 }
-
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -1750,30 +1636,14 @@ extern u8 lbl_1_bss_8238[];
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 class F11E8Obj;
-extern "C" F11E8Obj *PlayerRow_GetPlate(void *);
-extern "C" void *PlayerRow_GetFormIcon(void *);
-extern "C" void PlayerPlate_SetNumberVisible(void *, s32);
 extern "C" void MinorFielderMenu_FillRow(VObjI *, F11E8Obj *, void *);
 extern "C" int MinorFielderMenu_GetFreeMajorSlots(VObj *);
 extern "C" s32 MinorFielderMenu_GetSendableFielders(VObjI *);
 extern "C" void MinorFielderMenu_ScrollBenchUp(ObjF25A8 *);
 extern "C" void MinorFielderMenu_ScrollMinorsUp(ObjF25A8 *);
 
-
 extern "C" s32 Match_GetSide(s32);
-extern "C" s32 Match_CountTeamBench(s32);
-extern "C" s32 Match_CountTeamMinorFielders(s32);
-extern "C" s32 Lineup_CountStarters(s32);
-extern "C" void *Match_GetRowPlayerRecord(s32, u8);
-extern "C" u8 Match_GetRowPlayerIndex(s32, u8);
-extern "C" u32 Match_GetBenchPlayerIndex(s32, s32);
-extern "C" u32 Match_GetMinorFielderIndex(s32, s32);
-extern "C" u8 *Lineup_GetRow(u8, s16);
-extern "C" void PlayerPlate_SetNumber(void *, s32);
-extern "C" void FormIcon_SetPicture(void *, s32);
-extern "C" void ScrollBar_SetCount(void *, s32);
 #pragma cplusplus reset
-u8 Player_GetMainPosition(void *);
 int PlayerNumberList_ClearAll(void *arg0);
 int PlayerNumberList_Add(void *arg0, u8 *arg1);
 #pragma use_lmw_stmw reset
@@ -1781,35 +1651,18 @@ int PlayerNumberList_Add(void *arg0, u8 *arg1);
 #pragma cplusplus on
 
 extern "C" s32 Match_GetSide(s32);
-extern "C" void *Match_GetPlayerRecord(s32, void *);
-extern "C" s32 Match_GetPlayerForm(s32, void *);
-extern "C" F11E8Obj *PlayerRow_GetPlate(void *);
-extern "C" void *PlayerRow_GetFormIcon(void *);
-extern "C" void FormIcon_SetForm(void *, u8);
-extern "C" void PlayerPlate_SetNumberVisible(void *, s32);
 
 #pragma cplusplus reset
 int MinorFielderMenu_GetPickIndex(int *arg0);
 void MinorFielderMenu_RefreshCards(u8 *arg0);
-int Math_ClearVec4(void *);
-int Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus on
 
-
 class F11E8Obj;
-extern "C" F11E8Obj *PlayerRow_GetPlate(void *);
-extern "C" void Math_CopyVec4_F118(VecF12B8 *, const VecF12B8 *);
-extern "C" VecF12B8 Pane_GetWorldPos(void *);
-extern "C" void CursorFrame_SetSizeKind(void *, s32);
-
 
 #pragma cplusplus reset
 
-void LineupMenu_SetCardVisible(void *, s32, s32);
 s32 MinorFielderMenu_GetFocusedPlayer(void *);
 s32 MinorFielderMenu_GetPickedPlayer(void *);
-void LineupMenu_ShowCardPlayer(void *, s32, u8);
-void LineupMenu_ShowSheetPlayer(void *, u8);
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -1847,14 +1700,12 @@ extern "C" void *Engine_GetSound(void);
 
 #pragma cplusplus reset
 
-
 void MinorFielderMenu_ClampMinorsRow(void *);
 void MinorFielderMenu_ClampStarterRow(void *);
 void MinorFielderMenu_ClampBenchRow(void *);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
 void ListCursor_SetIndex(void *, s32);
-u8 Lineup_GetActiveCount(u8);
 #pragma dont_inline on
 #pragma cplusplus on
 
@@ -2039,7 +1890,6 @@ int MinorFielderMenu_ApplyMove(VObj * self) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 extern "C" u8 *PlayerNumberList_GetAt(void *, s32);
 extern "C" u8 Match_GetSideBenchPlayerIndex(s32, s32);
 extern "C" u8 Match_GetSideMinorFielderIndex(s32, s32);
@@ -2118,7 +1968,6 @@ extern "C" BOOL MinorFielderMenu_IsOpenMinorsRow(VObjI *arg0, s32 arg1) {
 
 #pragma ppc_iro_level 0
 extern "C" s16 Lineup_GetPlayerIndex(u8, s16);
-extern "C" u8 *Lineup_GetRow(u8, s16);
 extern "C" u8 Match_GetStarterCount(void);
 class VObj_F2E0C {
 public:
@@ -2202,7 +2051,6 @@ int PlayerNumberList_AddBlock(void *arg0) {
     *(s32 *)((char *)arg0 + 0xc) = 0;
     return 1;
 }
-
 
 /* No function reads these two rectangles. */
 const f32 lbl_1_rodata_EAD0[8] = { 25.0f, 115.0f, 153.0f, 395.0f, 198.0f, 111.0f, 324.0f, 391.0f };

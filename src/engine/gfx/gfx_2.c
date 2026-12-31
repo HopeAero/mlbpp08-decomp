@@ -119,16 +119,12 @@ extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
 
-
 void Gfx_WaitDrawDone(s32);
-
 
 u32 VIGetRetraceCount(void);
 
-
 void *memcpy(void *, const void *, unsigned long);
 void *memset(void *, int, unsigned long);
-
 
 typedef struct GXRenderModeObj {
     u32 viTVmode;
@@ -223,9 +219,7 @@ void GXSetTevColorIn(s32, s32, s32, s32, s32);
 void GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);
 void GXSetTevAlphaIn(s32, s32, s32, s32, s32);
 
-
 extern struct { u8 unk0[32]; } gMem2Heap;
-
 
 s32 GXSetVtxDesc(s32, s32);
 s32 GXClearVtxDesc(void);
@@ -233,10 +227,7 @@ s32 GXSetVtxAttrFmt(s32, s32, s32, s32, s32);
 
 extern void* memset(void*, int, u32);
 
-
-
 extern void Memory_Delete(void*);
-
 
 #pragma cplusplus on
 extern "C" s32 Layout_GetHeight(void);
@@ -250,14 +241,11 @@ extern "C" void *Gfx_Destroy(void *arg0, s32 arg1);
 #pragma pop
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 void Gfx_OnBreakPoint(void);
 
@@ -463,7 +451,6 @@ void *Gfx_Create(Renderer_800440F4 *p) {
     return p;
 }
 #pragma pop
-
 
 void *Gfx_Destroy(void *arg0, s32 arg1) {
     extern void *gGfx;
@@ -707,7 +694,6 @@ static inline void GfxSetMaterial_800443E0(s32 channel, f32 r, f32 g, f32 b, f32
     GXSetChanMatColor(channel, &c);
 }
 
-
 const f32 lbl_8031BE0C[1] = { 480.0f };
 
 /* Starts the renderer: video mode, frame buffer, command buffer, copy buffer, default lights and a first clear. */
@@ -783,7 +769,6 @@ s32 Gfx_Init(GfxState *gfx) {
     return 1;
 }
 #pragma pop
-
 
 s32 Gfx_GetTextures(s32 arg0) {
     return arg0 + 4;
@@ -1216,7 +1201,6 @@ u8 Gfx_IsTextured(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x2058);
 }
 
-
 #pragma push
 #pragma opt_propagation off
 void Gfx_SetVertexColor(void *arg0, s32 arg1) {
@@ -1331,7 +1315,6 @@ void Gfx_ResetLights(void *arg0) {
 }
 #pragma pop
 
-
 #pragma push
 #pragma scheduling once
 #pragma scheduling 750
@@ -1393,7 +1376,6 @@ void Gfx_SetLightColor(void *arg0, s32 i, f32 *arg2) {
 }
 #pragma pop
 
-
 u8 *Gfx_GetLightDir(u8 *arg0, s32 arg1) {
     return arg0 + arg1 * 0x10 + 0x20A0;
 }
@@ -1428,8 +1410,6 @@ static inline void GfxSetViewportRaw(GfxState *p, f32 x, f32 y, f32 w, f32 h, f3
     GXSetViewport(x, y, w, h, nearZ, farZ);
 }
 
-
-
 void Gfx_SetViewportOffset(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(arg0, f32 *, 0x1F3C) = farg0;
     M2C_FIELD(arg0, f32 *, 0x1F40) = farg1;
@@ -1456,7 +1436,6 @@ s32 Gfx_GetViewport(s32 arg0) {
 GfxMtx34 Mtx_Concat3(GfxCamera *, GfxCamera *);
 void GXLoadPosMtxImm(GfxMtx34 *, s32);
 void GXLoadNrmMtxImm3x3(f32 (*)[3], s32);
-
 
 static inline void GfxUpdateView(GfxState *__restrict p) {
     f32 nrm[3][3];
@@ -1803,7 +1782,6 @@ void Gfx_InitDisplayCopy(void *arg0) {
     GXCopyDisp(M2C_FIELD(arg0, void **, 0x1E7C), 1);
 }
 
-
 /* Sets the viewport the GPU uses and keeps a copy of it in the renderer. */
 static inline void GfxSetViewportRaw_800471E0(GfxState *p, f32 x, f32 y, f32 w, f32 h, f32 nearZ, f32 farZ) {
     p->viewportRaw[0] = x;
@@ -1908,7 +1886,6 @@ M2C_UNK Gfx_CopyDisplay(void *arg0) {
     GXFlush();
 }
 
-
 int Gfx_InitFifo(u8 *arg0) {
     extern u8 gMem1Heap[];
     s32 Memory_New(M2C_UNK);
@@ -2003,7 +1980,6 @@ void Gfx_OnPreRetrace(void) {
 #undef G
 }
 
-
 /* Waits until the GPU has finished the frame (draw sync token 0xB00B gone). */
 void Gfx_WaitDrawDone(s32 arg0) {
  M2C_UNK Thread_Yield();
@@ -2066,7 +2042,6 @@ static inline void GfxSetCullMode(GfxState *p, s32 fmt) {
     }
 }
 
-
 static inline void GfxSetZCompLoc(GfxState *p, u8 enable) {
     if (p->cacheValid == 0 || p->zCompLoc != enable) {
         p->zCompLoc = enable;
@@ -2096,7 +2071,6 @@ static inline void GfxSetClipMode(GfxState *p, s32 mode) {
     p->clipMode = mode;
     GXSetClipMode(mode);
 }
-
 
 void fn_800477A8(void) {
     void *temp_r31;
@@ -2228,7 +2202,6 @@ static inline void GfxSetScreenSpaceNR(GfxState *p) {
     GfxSetViewportRaw(p, 0.0f, 0.0f, w, h, 0.0f, 1.0f);
 }
 
-
 #pragma push
 #pragma ppc_iro_level 1
 static inline s32 GfxGetFmt_80047874(const GfxState *__restrict p) {
@@ -2342,7 +2315,6 @@ static inline s32 GfxNextTevStage_80047874(GfxState *p) {
     }
     return stage;
 }
-
 
 /* Clears the colour, alpha and depth asked for by drawing a quad over the whole screen, and puts the state back. */
 void Gfx_ClearBuffers(GfxState *p, s32 colorUpdate, s32 alphaUpdate, f32 *color, s32 zUpdate, f32 depth) {
@@ -2520,13 +2492,11 @@ void Gfx_SetProgressiveVideo(void) {
     }
 }
 
-
 #define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
 #define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
 
 typedef struct GfxRect { s32 x0, y0, x1, y1; } GfxRect;
-
 
 /* 2D camera for a picture of Layout_GetWidth x Layout_GetHeight units, centred vertically on the screen. */
 void Gfx_SetVirtualScreenCamera(GfxState *p) {
@@ -2554,7 +2524,6 @@ void Gfx_SetScreenCamera(GfxState *p) {
     GfxSetCamBNR(p, &gMtxIdentity);
     GfxSetViewportRaw(p, 0.0f, 0.0f, w, h, 0.0f, 1.0f);
 }
-
 
 #pragma scheduling 603
 #pragma scheduling 750
@@ -3062,7 +3031,6 @@ void Gfx_DrawTexturedRect(GfxState *p, f32 *__restrict rect, f32 *__restrict uv,
 }
 #pragma pop
 
-
 static inline void GfxSnapTo(f32 *v, f32 step) {*v = *v / step + 0.5f * (f32)(*v < 0.0f ? -1 : 1); *v = (f32)(s32)*v; *v = *v * step;}
 /* Textured quadrilateral in one colour, as a strip of 4 free corners; uv is {u0, v0, u1, v1}. snap rounds the corners to whole pixels. */
 void Gfx_DrawTexturedQuad(GfxState *p, f32 *__restrict p0, f32 *__restrict p1, f32 *__restrict p2, f32 *__restrict p3, f32 *__restrict uv, f32 *color, s32 snap, f32 z) {
@@ -3228,7 +3196,6 @@ void Gfx_DrawTexelRect(void *self, f32 *__restrict rect, f32 *__restrict uv, f32
 }
 #pragma pop
 
-
 void GXSetCopyFilter(u8, void *, u8, void *);
 void GXSetColorUpdate(u8);
 void GXSetAlphaUpdate(u8);
@@ -3293,7 +3260,6 @@ void Gfx_SetZCompare(void *arg0, u8 arg1) {
         GXSetZMode(arg1, M2C_FIELD(arg0, s32 *, 0x2128), M2C_FIELD(arg0, u8 *, 0x212C));
     }
 }
-
 
 #pragma push
 #pragma ppc_iro_level 0
@@ -3453,7 +3419,6 @@ s32 Gfx_CreateClearQuads(Renderer_8004B3E8 *p) {
     return 1;
 }
 #pragma pop
-
 
 void Gfx_SetBlendMode(void *self, s32 blendMode, s32 sourceFactor, s32 destinationFactor, s32 logicOperation) {
     void GXSetBlendMode(s32, s32, s32, s32);
@@ -3823,16 +3788,13 @@ void Gfx_ApplyScissor(void *arg0) {
     SetScissor_4C3E0(arg0, (Rect_8004C3E0 *)((u8 *)arg0 + 0x20E8));
 }
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*gHomeMenuStates[])();
@@ -3856,25 +3818,20 @@ extern "C" { s32 Engine_GetGraphics(void); extern u8 gMem1Heap[]; }
 #pragma cplusplus reset
 #pragma pop
 
-
 #pragma pop
-
 
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset
 
-
 #define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
 /* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
-
 
 #pragma opt_propagation off
 #pragma opt_propagation reset
 
 s32 Memory_New(M2C_UNK);
-
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -3883,16 +3840,13 @@ s32 Memory_New(M2C_UNK);
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
-
 int *MtxStack_Create(int *arg0);
 
 void *MtxStack_Destroy(void *arg0, int arg1);
 
 int MtxStack_Alloc(void *arg0,int arg1);
 
-
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -3905,14 +3859,12 @@ int MtxStack_Alloc(void *arg0,int arg1);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus reset
 /* End request setup. */
@@ -3925,13 +3877,11 @@ extern "C" void DCFlushRange(void *, u32);
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156014)(s32);
-extern "C" void DCFlushRange(void *, u32);
 char lbl_80155DF0[16] = "Wii_Graphic.cpp";
 char lbl_80155E00[32] = "DEMOInit: invalid TV format\n";
 void *lbl_80155E20[4] = { 0, 0, (void *)Gfx_Destroy, 0 };
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156050)(s32);
@@ -3940,13 +3890,11 @@ extern "C" void (PtmfHolder::*lbl_80156050)(s32);
 extern "C" void (PtmfHolder::*lbl_8015605C)(s32);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156068)(s32);
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156074)(s32);
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156080)(s32);
@@ -3970,10 +3918,8 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 }
 #pragma cplusplus reset
 
-
 #pragma scheduling on
 #pragma scheduling reset
-
 
 #pragma dont_inline on
 #pragma scheduling 603
@@ -3982,13 +3928,10 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 #pragma scheduling reset
 #pragma dont_inline reset
 
-
-extern void Memory_Delete(void *);
 #pragma peephole on
 #pragma peephole reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 

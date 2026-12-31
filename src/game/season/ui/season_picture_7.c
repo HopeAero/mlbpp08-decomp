@@ -60,7 +60,6 @@ extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 
 extern void *Memory_New(u32);
-extern void Picture_Load(void *, s32, s32);
 extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline on
@@ -79,13 +78,11 @@ extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -97,16 +94,9 @@ extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -116,6 +106,9 @@ extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -127,22 +120,9 @@ extern void Screen_AttachNode(void *, void *);
 #pragma optimize_for_size reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -152,6 +132,15 @@ extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline reset
 
@@ -170,7 +159,6 @@ extern void Screen_AttachNode(void *, void *);
 
 #pragma inline_depth(smart)
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 struct V5E9BF4 { s32 a[4]; } __attribute__((aligned(16)));
@@ -179,7 +167,6 @@ extern "C" void Pane_SetPos(void *, void *);
 extern "C" void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -193,16 +180,10 @@ extern s32 lbl_1_data_152CD0[];
 #undef DRAW_5EA834
 #pragma use_lmw_stmw reset
 
-
-extern void Screen_AttachNode(void *, void *);
-
-
 #pragma cplusplus on
-
 
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -210,7 +191,6 @@ extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma ppc_iro_level 1
 #pragma ppc_iro_level reset
@@ -228,7 +208,6 @@ extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 

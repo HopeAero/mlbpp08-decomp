@@ -467,7 +467,6 @@ extern void *Memory_New(u32);
 extern void Task_Start(void *, void *, s32);
 extern MenuCallback lbl_1_data_187B0[];
 extern s32 lbl_1_data_187C8[];
-void *Match_GetCustomOptions(s32);
 void *Match_GetOptionsAtStart(s32);
 void *Match_GetCpuCustomOptions(void);
 void MatchOptions_ApplyPreset(void *, s32, s32, s32);
@@ -1166,7 +1165,6 @@ extern "C" void FielderMenu_BuildParts(ECCFCObj *arg0) {
     ((ED30COwner2 *)arg0)->vf1C(0);
 }
 
-
 #pragma cplusplus reset
 
 void LinkedList_PushBack(void *, void *);
@@ -1177,10 +1175,8 @@ void RowNodeList_Add(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 class EDCC4Obj;
 class ECCFCObj;
-extern "C" s32 Match_GetSide(s32);
 extern "C" void FormIcon_SetForm(void *, u8);
 extern "C" void FielderMenu_FillBenchRow(ECCFCObj *, EDCC4Obj *, void *);
 extern "C" void FielderMenu_ScrollBenchUp(ObjEF2F0 *);
@@ -1231,11 +1227,6 @@ void *LinkedListNode_Create(void *arg0, void *arg1) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void Math_ClearVec4(void *);
-extern "C" void Layout_LoadPoint(void *, s32, s32);
-extern "C" void *Screen_GetLayer(void *, s32);
-extern "C" void Screen_AttachNode(void *, void *);
-extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void *LineupMenu_GetButtonPicture(s32);
 extern "C" void Picture_SetData(void *, void *);
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
@@ -1459,12 +1450,10 @@ public:
     virtual void m10(); virtual void m11(); virtual void m12(); virtual void m13(); virtual void m14();
     virtual void vf44(void *);
 };
-extern "C" s32 Match_GetSide(s32);
 extern "C" void *Match_GetPlayerRecord(s32, void *);
 extern "C" s32 Match_GetPlayerForm(s32, void *);
 extern "C" EDCC4Obj *PlayerRow_GetPlate(void *);
 extern "C" void *PlayerRow_GetFormIcon(void *);
-extern "C" void FormIcon_SetForm(void *, u8);
 /* Displays a bench or reliever player's name and form icon in a list row. */
 extern "C" void FielderMenu_FillBenchRow(ECCFCObj *arg0, EDCC4Obj *arg1, void *arg2) {
     s32 p = Match_GetSide(arg0->m53());
@@ -1566,7 +1555,6 @@ extern "C" void FielderMenu_DrawCursor(u8 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma opt_optimizecontrolflow reset
-
 
 /* Checks whether a player or position is currently picked up for swapping. */
 BOOL LineupPick_IsActive(u8 *arg0) {
@@ -1903,7 +1891,6 @@ extern "C" BOOL FielderMenu_CanSwapPositions(ECCFCObj *arg0, s32 arg1, s32 arg2)
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" s32 Match_IsDhUsed(void);
 extern "C" s32 Match_GetRowPlayerRecord(s32, u32);
 extern "C" u8 Player_GetMainPosition(s32);
 /* Checks whether two lineup slots are legally allowed to swap players under DH or non-DH rules. */
@@ -2013,8 +2000,6 @@ extern "C" void FielderMenu_ScrollBenchDown(ObjEF2F0 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void Pane_GetWorldPos(f32 *, void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma dont_inline on
 #pragma cplusplus on
 /* Updates the bench scroll animation and keeps the picked-player frame attached while sliding. */
@@ -2087,7 +2072,6 @@ void *LinkedListNode_DestroyBase(void *arg0, int arg1) {
     }
     return arg0;
 }
-
 
 const u8 lbl_1_rodata_EA54[28] = {
     67, 69, 0, 0, 66, 222, 0, 0, 67, 161, 0, 0, 67, 195, 0, 0, 65, 32, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0

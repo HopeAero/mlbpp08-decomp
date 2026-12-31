@@ -10,7 +10,6 @@ struct VObj_80010A50 {
 };
 #pragma cplusplus reset
 
-
 void Node_SetAlpha(void *, f32);
 extern void *LoadingSign_Destroy(u8 *arg0, s32 arg1);
 extern void LoadingSign_Update(void *arg0);
@@ -18,14 +17,12 @@ extern void LoadingSign_End(void);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 
-
 #pragma cplusplus on
 class Unk8000F904Del { public: virtual ~Unk8000F904Del(); };
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void Memory_Delete(void **);
 #pragma cplusplus reset
-
 
 void *LoadingSign_Init(void *p, s32 arg1);
 void *LoadingSign_Create(void *arg0, s32 arg1) {
@@ -237,7 +234,6 @@ static inline void SetY_8000FA94(Sprite_8000FA94 *s, f32 v) { s->y = v; Node3D_S
 #pragma push
 #pragma ppc_iro_level 1
 
-
 extern "C" void LoadingSign_Build(void *arg0) {
     Screen_8000FA94 *self = (Screen_8000FA94 *)arg0;
     u32 i;
@@ -291,13 +287,9 @@ struct LoadingScreen_8000FD3C {
     Sprite_8000FD3C *shadows[10];
 };
 extern "C" {
-void Node_SetAlpha(void *, f32);
 void Node3D_SetChanged(void *, s32);
 void RenderState_SetBlend(s32, s32);
 void RenderState_SetBlendMode(s32, s32);
-void TexQuad_SetIgnoreParent(void *, s32);
-void TexQuad_SetSize(void *, f32, f32);
-void TexQuad_SetTexelRect(void *, u32, u32, u32, u32);
 s32 TexQuad_GetRenderState(void *);
 extern struct LetterRect_8000FD3C lbl_80146350[];
 extern f32 lbl_80236660[10];
@@ -335,7 +327,6 @@ extern "C" void LoadingSign_BuildLetters(void *arg0) {
 }
 #pragma pop
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 struct V10208 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -458,7 +449,6 @@ static inline void AddY_800104D4(Sprite_800104D4 *s, f32 d) { void Node3D_SetCha
 #pragma ppc_iro_level 1
 #pragma function_align 4
 
-
 void LoadingSign_Animate(void *arg0) {
 extern struct LetterRect_8000FD3C lbl_80146350[];
     s32 Random_GetSecondBelow(s32);
@@ -555,7 +545,6 @@ extern struct LetterRect_8000FD3C lbl_80146350[];
 }
 #pragma pop
 
-
 #pragma cplusplus on
 extern "C" void LoadingSign_Hide(void *arg0) {
     ((VObj_80010A50 *)((u8 *)arg0 + 0x80))->vf10(0);
@@ -606,7 +595,6 @@ void Node_Detach_80010AEC(void *arg0) {
     M2C_FIELD(arg0, void **, 0x1C) = NULL;
     M2C_FIELD(arg0, void **, 0x18) = NULL;
 }
-
 
 const T6_10208 lbl_80129F50 = { { 0x400001a8, 0x400001f0, 0x40000238, 0x40000280, 0x400002c8, 0x40000310 } };
 /* where each letter is in the picture, and the ball */

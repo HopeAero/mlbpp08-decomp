@@ -1,17 +1,12 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-
 extern void UpdateTask_Create(void *);
 extern void Pane_Create(void *);
 extern void Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 
-
 extern void Pane_SetPosXY(void *, f32, f32);
-
-extern void Pane_SetPosXY(void *, f32, f32);
-
 
 extern void Screen_AttachNode(void *, s32);
 extern void* Memory_New(u32);
@@ -24,9 +19,6 @@ extern u8 *gMatch;
 extern void Pane_SetRoot(void *, s32);
 extern s32 Team_IsArrange();
 
-extern void Pane_Create(void *);
-extern void Picture_Create(void *);
-extern void UpdateTask_Create(void *);
 extern void PitchChart_AttachTo(void *, void *);
 #pragma cplusplus on
 extern "C" void Picture_Destroy(void *, s32);
@@ -50,15 +42,12 @@ extern s32 Match_IsLifeMode(void);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma function_align 4
 extern void UpdateTask_Create(void *);
 extern void Pane_Create(void *);
 extern void Picture_Create(void *);
-extern s32 Match_IsLifeMode(void);
 
 #pragma function_align reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -84,7 +73,6 @@ extern "C" void NumberText_SetValue(s32, s32, s32, s32);
 
 #pragma dont_inline reset
 
-
 s16 *Layout_GetPlace(s32, s32);
 void Pane_SetPosXY(void *, f32, f32);
 void Pane_SetY(void *, f32);
@@ -92,10 +80,6 @@ void Pane_SetY(void *, f32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern s32 Match_IsSeasonMode(void);
-extern s32 Match_IsLifeMode(void);
-
 
 #pragma cplusplus on
 extern "C" {
@@ -107,11 +91,9 @@ void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -131,7 +113,6 @@ extern "C" void Screen_AttachNode(void *, s32);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 struct DtorC9A9C {
     virtual void vf08(s32);
@@ -144,7 +125,6 @@ extern void Pane_Destroy(void*, int);
 extern void Memory_Delete(void*);
 #pragma scheduling off
 
-extern void Pane_Create(void *);
 extern void Screen_AttachNode(void *, s32);
 extern void NumberText_SetValue(s32, s32, s32, s32);
 #pragma scheduling reset
@@ -152,7 +132,6 @@ extern void Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Pane_SetRoot(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus on
@@ -163,7 +142,6 @@ extern "C" struct MenuWidget *Screen_CreatePanel(void *, s32);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -318,7 +296,6 @@ void LineupIntro_Update(char *arg0) {
     }
 }
 
-
 void fn_1_C4504(void) {
 }
 
@@ -418,7 +395,6 @@ extern "C" void LineupIntro_UpdateIn(char *self) {
 }
 #pragma cplusplus reset
 
-
 void fn_1_C4788(char *arg0) {
 }
 #pragma cplusplus on
@@ -500,7 +476,6 @@ void NumberText_SetAlign(void *, s32);
 void NumberText_SetValue(s32, s32, s32, s32);
 void *PlayerPlate_New(void *, s32);
 void *PositionBadge_New(void *);
-f32 Pane_GetY(void *);
 }
 /* Creates the title and the ten places of the board of the line-up. */
 extern "C" void LineupIntro_Build(void *self_) {
@@ -555,7 +530,6 @@ extern "C" void LineupIntro_Build(void *self_) {
     *(f32 *)(self + 0xda8) = Pane_GetY(self + 0x130);
 }
 #pragma cplusplus reset
-
 
 extern s32 Match_IsLeagueMode(void);
 extern void SeasonTeamCell_SetMatchTeam(void *, u8 *);

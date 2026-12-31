@@ -1,7 +1,6 @@
 /* Functions from 0x80013324 to 0x800155DC, found by decomp-toolkit. */
 #include "common.h"
 
-
 typedef struct Unk800144B0 {
     u8 unk_0x0[0x50];
     f32 rotX;
@@ -14,16 +13,6 @@ typedef struct Unk800144B0 {
     u8 unk_0x6C[4];
     u8 flags;
 } Unk800144B0;
-
-typedef struct Unk80013D74 {
-    u8 unk_0x0[0x40];
-    f32 unk_0x40[4];
-    f32 unk_0x50[3];
-    u8 unk_0x5C[4];
-    f32 unk_0x60[3];
-    u8 unk_0x6C[4];
-    u8 unk_0x70;
-} Unk80013D74;
 
 typedef struct Unk80013E34 {
     u8 unk_0x0[0x40];
@@ -42,18 +31,12 @@ typedef struct Unk80013E34 {
     u8 flags;
 } Unk80013E34;
 
-
 extern void Node_Destroy(void*, s32);
 extern void Memory_Delete(void*);
 
 extern s32 gGraphics;
-s32 Gfx_GetTextures(s32);
-void TexSet_Reset(void);
-void ScreenEffect_Apply(s32);
 
 void UpdateTask_Create(void *);
-void Sprite_Create(void *);
-void Sprite_Destroy(void *, s32);
 void UpdateTask_Destroy(void *, s32);
 void UpdateTask_OnMessage(void *);
 
@@ -62,12 +45,6 @@ void FileList_Update(void *);
 s32 Engine_GetFiles(void);
 void FileLoader_Release(s32, s32);
 void fn_80046030(s32, void *);
-
-typedef struct Entry80013B94 {
-    u8 unk0;
-    u8 pad1[3];
-    s32 unk4;
-} Entry80013B94;
 
 typedef struct Slot80013B94 {
     u8 requested : 1;
@@ -83,12 +60,6 @@ typedef struct Flags80013B94 {
     u8 unk35_0 : 7;
 } Flags80013B94;
 
-typedef struct Slot80013AE0 {
-    u32 active : 1;
-    u32 unk0_1 : 31;
-    s32 unk4;
-} Slot80013AE0;
-
 typedef struct Obj80013AE0 {
     void *vtbl;
     u8 pad4[0x31];
@@ -103,8 +74,6 @@ extern s32 gNode3DCount;
 extern void *Memory_New(u32);
 extern void *Task_Start(void *, s32, s32);
 extern void *memset(void *, int, u32);
-extern void Node_Destroy(void*, s32);
-extern void Memory_Delete(void*);
 
 void *FileList_New(s32 arg0) {
     Obj80013AE0 *p = Memory_New(0xDC);
@@ -286,7 +255,6 @@ void FileList_Update(void *arg0) {
         }
     }
 }
-
 
 extern u8 gNode3DType[4];
 int Node_QueryType(int, void*, int*);
@@ -567,8 +535,6 @@ void Node3D_AddRotationZ(void *arg0, f32 delta) {
     Update14778(o);
 }
 
-typedef struct { f32 x, y, z, w; } V800148DC;
-
 void Node3D_SetScale(Unk80013E34 *__restrict arg0, const f32 *arg1) {
     struct F800148DC *p = (struct F800148DC *)arg0;
     p->sx = arg1[0]; p->sy = arg1[1]; p->sz = arg1[2]; p->sw = arg1[3];
@@ -764,7 +730,6 @@ void *Node3D_Init(void *arg0) {
     return self;
 }
 
-
 void* Node3D_Destroy(void* arg0, s32 arg1) {
     if (arg0 != 0) {
         gNode3DCount--;
@@ -936,7 +901,6 @@ void Node3D_CalcInverseScale(M80015284 *m) {
 #pragma optimize_for_size reset
 #pragma pop
 
-
 void Node3D_ClearChanged(void *arg0) {
     struct {
         u8 b7 : 1;
@@ -1070,11 +1034,9 @@ extern "C" void Node3D_TurnToCamera(void *arg0) {
 #pragma pop
 #pragma cplusplus reset
 
-
 void Node3D_LoadMatrix(void *arg0) {
     fn_80046030(gGraphics, (u8 *)arg0 + 0xC0);
 }
-
 
 extern void Node_EndDraw(void);
 extern void Node_Insert(void);

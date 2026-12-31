@@ -10,7 +10,6 @@ struct Heap8005AE60; extern s32 Heap_Init(struct Heap8005AE60 *, u8 *, u32); /* 
 extern u8 __ArenaLo[];
 extern s32 gOSHeap;
 
-
 extern u8 gMem2Heap[16];
 extern void *Heap_Alloc(void *, s32, s32);
 extern void Heap_Free(void *, void *);
@@ -21,7 +20,6 @@ typedef struct GameHeap {
     void *handle;
     u8 unkC[0x14];
 } GameHeap;
-
 
 static inline s32 GameHeap_Contains(GameHeap *heap, u32 ptr) {
     if (heap->start <= ptr && ptr < heap->start + heap->size) {
@@ -108,7 +106,6 @@ static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x
 #pragma cplusplus off
 #pragma pop
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -120,13 +117,10 @@ static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x
 #pragma push
 #pragma cplusplus on
 
-
 extern "C" {
-extern u8 *gGraphics;
 }
 
 #pragma pop
-
 
 #pragma fp_contract off
 
@@ -136,11 +130,9 @@ extern u8 *gGraphics;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma push
 #pragma function_align 4
@@ -148,7 +140,6 @@ extern u8 *gGraphics;
 /* numbers i and j (i < j) of a packed list of 16 bit values: runs that share the high byte, repeated values or plain ones */
 
 #pragma pop
-
 
 #pragma push
 #pragma fp_contract off
@@ -158,7 +149,6 @@ extern u8 *gGraphics;
 
 #pragma pop
 
-
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
@@ -167,7 +157,6 @@ extern u8 *gGraphics;
 
 #pragma pop
 
-
 #pragma push
 #pragma inline_depth(1)
 #pragma use_lmw_stmw on
@@ -175,10 +164,8 @@ extern u8 *gGraphics;
 
 #pragma pop
 
-
 extern void Memory_DeleteArray(void *);
 extern void Memory_Free(void *);
-
 
 #pragma cplusplus on
 extern "C" void *Memory_New(s32);
@@ -188,37 +175,29 @@ extern "C" void Memory_Delete(s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 void *Heap_Alloc(void *, s32, s32);
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 void *Memory_New(s32);
-
 
 #pragma function_align 4
 #pragma function_align reset
 
-
 #pragma use_lmw_stmw on
 #pragma function_align 4
 
 #pragma use_lmw_stmw reset
-
 
 extern u8 gMem1Heap[16];
 extern void Memory_Free(void *);
 extern void *Heap_AllocFromTail(void *, u32, s32);
 extern void *Memory_NewArray(s32);
 extern void Memory_DeleteArray(void *);
-
 
 void *fn_8005A698(void *allocation, s32 deleteFlag) {
     if ((s32)allocation != 0) {
@@ -595,7 +574,6 @@ void Heap_Free(void *heapArg, void *ptr) {
     b->size = (u8 *)b->next - (u8 *)b - 32;
 }
 
-
 s32 *fn_8005AD68(s32 *arg0, s32 arg1) {
     M2C_UNK OSFreeToHeap(s32, s32);
     extern s32 lbl_8031A598;
@@ -686,7 +664,6 @@ s32 Heap_Init(Heap8005AE60 *heap, u8 *start, u32 length) {
     return 1;
 }
 
-
 /* Makes the two heaps: gMem1Heap from the rest of the MEM1 arena, gMem2Heap from the MEM2 arena. */
 s32 Memory_InitHeaps(void) {
     u8 *hi;
@@ -762,7 +739,6 @@ void *Memory_NewArrayInHeap(s32 arg0, s32 arg1) {
     }
     return Heap_Alloc(gMem1Heap, arg0, 0x20);
 }
-
 
 s32 gOSHeap = -1;
 

@@ -343,7 +343,6 @@ s32 fn_1_2D6AC(const void *arg0, void *arg1) {
     buf[n++] = d->z;
     return Save_PackFields(buf, arg1, (void *)lbl_1_rodata_958);
 }
-extern const u8 lbl_1_rodata_958[];
 typedef struct D2DB98 {
     u8 a[3];
     u8 b[27];
@@ -385,10 +384,6 @@ u16 Arrange_UnpackTeam(void *arg0, void *arg1) {
     d->z = buf[n];
     
 }
-
-
-
-
 
 const u8 lbl_1_rodata_958[168] = {
     2, 5, 7, 6, 4, 1, 6, 4, 1, 6, 4, 1, 6, 4, 1, 6, 4, 1, 6, 4, 1, 6, 4, 1, 6, 4, 1, 6, 4, 1, 6, 4, 1, 6, 4, 1, 6,

@@ -4,7 +4,6 @@
 
 extern void Mtx_SetIdentity(void *);
 
-
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
@@ -78,32 +77,22 @@ extern u8 *gGraphics;
 static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x1E40) != 1 && *(s32 *)(r + 0x1E2C) != 2) full = 0; return full; }
 #define IsFullHeight_80055928() Full_80055928(gGraphics)
 
-
 #pragma cplusplus off
 #pragma pop
 
-
 #pragma fp_contract off
-void Camera_UpdateByRotation(u8 *arg0);
 #pragma fp_contract reset
-
-void Camera_UpdateByTarget(void *arg0);
 
 #pragma fp_contract off
 #pragma fp_contract reset
-void fn_80055DEC(void);
 #pragma push
 #pragma cplusplus on
 
-
 extern "C" {
-extern u8 *gGraphics;
 }
 
 #pragma pop
 
-
-extern void __BzeroDelayLines(void);
 extern void AnimKeys_FindScaledPair(void *arg0, s32 *arg1, s32 user, f32 t);
 extern s32 fn_800570A0(s32 arg0, s32 arg1);
 extern s32 fn_800570E0(s32 arg0, s32 arg1);
@@ -119,8 +108,6 @@ extern void fn_80058230(void);
 extern void fn_800582B8(void);
 extern void fn_800582CC(void);
 extern void fn_80058328(void);
-extern u8 gSoundHeapBuffer[];
-
 
 #pragma fp_contract off
 
@@ -129,13 +116,8 @@ extern u8 gSoundHeapBuffer[];
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
-
-
 
 void AnimKeys_ReadScaled(s32 arg0, s32 arg1, s32 arg2, f32 *arg3, f32 *arg4, f32 scale) {
     extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
@@ -146,7 +128,6 @@ void AnimKeys_ReadScaled(s32 arg0, s32 arg1, s32 arg2, f32 *arg3, f32 *arg4, f32
     *arg3 = (f32)x * scale;
     *arg4 = (f32)y * scale;
 }
-
 
 /* Reads the two RGBA keys of an animation (same arguments as AnimKeys_ReadShorts, which reads pairs of s16). */
 void AnimKeys_ReadColors(s32 data, s32 key0, s32 key1, u8 *color0, u8 *color1) {
@@ -215,7 +196,6 @@ void AnimKeys_FindPair(void *arg0, s32 *arg1, s32 user, f32 t) {
         }
     }
 }
-
 
 void AnimKeys_FindScaledPair(void *arg0, s32 *arg1, s32 user, f32 t) {
     void AnimKeys_FindPair(void *, s32 *, s32, f32);
@@ -355,7 +335,6 @@ static inline void MtxAddScaled_80057274(f32 *dst, const f32 *src, f32 scale) {
     }
 }
 
-
 /* mixes the matrices of several bones into matrix `index`; returns the influences that follow */
 s32 Skin_BlendMatrix(void *self, s32 data, s32 index) {
     Skin_80057274 *skin = (Skin_80057274 *)self;
@@ -451,7 +430,6 @@ MtxScale_80057468(out, &product[0][0], 0.01f * a);
 }
 #pragma pop
 
-
 void Skin_BlendMatrices(void *arg0) {
     s32 Skin_BlendMatrix(void *, s32, s32);
     s32 Skin_BlendRestMatrix(void *, s32, s32);
@@ -543,7 +521,6 @@ void *Skin_Get(void) {
     return gSkin;
 }
 
-
 s32 Skin_Destroy(s32 arg0, s32 arg1) {
     void Memory_Delete(s32);
     void fn_8005B294(s32, s32);
@@ -568,7 +545,6 @@ s32 Skin_Destroy(s32 arg0, s32 arg1) {
 
 extern void AnimKeys_ReadColors(s32, s32, s32, u8 *, u8 *);
 extern void AnimKeys_ReadScaled(s32, s32, s32, f32 *, f32 *, f32);
-
 
 typedef struct Matrix_800579D0 { f32 m[3][4]; } Matrix_800579D0;
 typedef struct BoneLinks_800579D0 { s8 left, right; } BoneLinks_800579D0; /* distance to the next bone, 0 = none */
@@ -638,7 +614,6 @@ void Skin_CalcBoneMatrices(Skin_800579D0 *skin, Matrix_800579D0 *src) {
     }
 }
 #pragma pop
-
 
 void *lbl_80156940[3] = { 0, 0, (void *)Skin_Destroy };
 void *lbl_8015694C[3] = { 0, 0, (void *)SkinBase_Destroy };

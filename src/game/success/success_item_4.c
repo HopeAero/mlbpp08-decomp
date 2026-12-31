@@ -24,7 +24,6 @@ extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(void *, s32);
 
-
 extern void *SuccessBlinkWindow_Destroy(void *, int);
 extern MenuCallback lbl_1_data_52A58[];
 extern void UpdateTask_Create(void *);
@@ -71,7 +70,6 @@ public:
 };
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -82,17 +80,14 @@ public:
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
-
 
 extern "C" s32 Pane_SetScaleXY(...);
 extern "C" s32 Math_SinFloat(...);
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma dont_inline off
 
@@ -110,14 +105,12 @@ extern "C" s32 Math_SinFloat(...);
 #pragma cplusplus on
 #pragma dont_inline on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -132,7 +125,6 @@ extern "C" s32 Math_SinFloat(...);
 #pragma cplusplus on
 extern "C" void UpdateTask_TryCast(void);
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
@@ -149,7 +141,6 @@ extern "C" void UpdateTask_TryCast(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
@@ -158,7 +149,6 @@ extern "C" void UpdateTask_TryCast(void);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -178,7 +168,6 @@ extern "C" int Input_IsAcceptPressed(int);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void SuccessWindow_SetHelpBox(s32, void *, void *, s32, s32, s32);
 #pragma fp_contract off
@@ -186,12 +175,10 @@ extern "C" void SuccessWindow_SetHelpBox(s32, void *, void *, s32, s32, s32);
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern u8 lbl_1_bss_E850[];
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -205,10 +192,8 @@ extern u8 lbl_1_bss_E850[];
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -216,18 +201,14 @@ extern u8 lbl_1_bss_E850[];
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 extern void *SuccessBlinkWindow_Create(void *);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -239,6 +220,17 @@ extern u8 lbl_1_bss_E850[];
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -252,47 +244,25 @@ extern u8 lbl_1_bss_E850[];
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 extern int Input_IsAcceptPressed(int);
 extern int Input_IsCancelPressed(int);
 extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
 
-
 #pragma cplusplus reset
 
-
 extern void UpdateTask_Destroy(void*, int);
-extern void Memory_Delete(void*);
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct Card1E6D1C { u8 id; u8 a[8]; };
@@ -333,7 +303,6 @@ struct G1E6D1C {
 namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline off
 
@@ -342,16 +311,12 @@ extern s32 SuccessItem_RemoveFromBag(void *, s32);
 
 #pragma function_align 4
 
-
 #pragma function_align reset
-
 
 /* Takes one item out of the bag. */
 s32 SuccessItem_RemoveFromBag(void *arg0, s32 arg1);
 
-
 #pragma dont_inline on
-
 
 #pragma opt_lifetimes off
 #pragma opt_lifetimes reset
@@ -360,7 +325,6 @@ s32 SuccessItem_RemoveFromBag(void *arg0, s32 arg1);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 extern int Input_IsAcceptPressed(int);
 extern int Input_IsCancelPressed(int);
@@ -370,15 +334,12 @@ extern int Input_IsLeftPressed(int);
 
 extern "C" void SuccessItemMenu_DrawDescription(void *);
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma opt_lifetimes off
 #pragma opt_lifetimes reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma explicit_zero_data on
@@ -386,12 +347,7 @@ extern "C" void SuccessItemMenu_DrawDescription(void *);
 
 #pragma use_lmw_stmw reset
 
-
-extern void Sound_Post(s32);
-
-
 #pragma cplusplus on
-
 
 #ifdef __cplusplus
 extern "C" {
@@ -400,13 +356,11 @@ extern "C" {
 }
 #endif
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma function_align 4
 #pragma function_align reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -414,7 +368,6 @@ extern "C" {
 #pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma opt_propagation on
 #pragma opt_common_subs on
@@ -425,21 +378,17 @@ extern "C" {
 #pragma opt_lifetimes reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void SuccessWindow_SetHelpBox(s32, void *, void *, s32, s32, s32);
 extern "C" void SurfBuilder_AddFromFile(void *, s32, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 extern u32 SuccessItemMenu_Slide(void*, int);
 extern void SuccessItemMenu_UpdateIconJump(void *);
@@ -450,16 +399,13 @@ extern s32 SuccessItem_IsPresent(void *, s32);
 extern void SuccessItemMenu_StartIconJump(void *);
 extern void SuccessItemMenu_ShowMessage(void *, s32);
 
-
 extern void SuccessItemMenu_AskDiscard(u8 *);
-
 
 /* Checks whether an item can be used now, without using it. */
 s32 SuccessItem_TestUse(void *arg0, s32 arg1);
 
 /* Tells whether an item can be given to a girl. */
 s32 SuccessItem_IsPresent(void *arg0, s32 arg1);
-
 
 #pragma cplusplus on
 extern "C" void SuccessItemMenu_BuildMessage(u8 *arg0);
@@ -940,9 +886,6 @@ extern "C" void SuccessItemMenu_PlaceDiscardWindow(void *p) {
 extern "C" void SuccessItemMenu_Refresh(void *);
 extern "C" void SuccessItemMenu_DrawDescription(void *);
 extern "C" void SuccessItemMenu_PlaceDiscardWindow(void *);
-extern s16 lbl_1_data_505F8[];
-extern s32 lbl_1_data_505D0[];
-extern u8 lbl_1_data_50648[];
 /* Shows or hides the mark on yes or no in the discard question. */
 extern "C" void SuccessItemMenu_BlinkDiscardChoice(u8 *arg0) {
     s32 on;
@@ -1141,7 +1084,6 @@ extern "C" void SuccessBlinkWindow_BlinkCursor(void *arg0) {
     ((Obj1EF804 *)arg0)->vf24();
 }
 
-
 extern "C" void fn_1_1EF9B0(void) {
 }
 
@@ -1213,7 +1155,6 @@ extern "C" void SuccessBlinkWindow_InitBlinks(L1EFCA8_Obj *arg0) {
     ((u8 *)arg0)[0xDB] = 0;
     ((u8 *)arg0)[0xE7] = 0;
 }
-
 
 extern "C" void SuccessBlinkWindow_IsBlinkOn(void);
 extern "C" void SuccessBlinkWindow_SetBlinkGroup(void);
@@ -1939,5 +1880,4 @@ MenuCallback lbl_1_data_52A58[22] = {
     (MenuCallback)SuccessBlinkWindow_UpdateBlinks, 0,
 };
 #pragma pool_data reset
-
 

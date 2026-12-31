@@ -8,7 +8,6 @@ void Pane_Create(void *);
 void Math_ClearVec4(void *);
 extern void *lbl_1_data_15F6A8[];
 extern void *lbl_1_data_15F690[];
-extern f32 lbl_1_rodata_421D0;
 typedef struct Vec699740 { s32 x, y, z; } Vec699740;
 
 #pragma cplusplus on
@@ -128,7 +127,6 @@ extern "C" void *fn_1_699834(S699834 *s, s32 flag) {
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
-
 extern "C" VObj699740 *fn_1_699A2C(void *arg0, s32 arg1) {
     VObj699740 *obj = (VObj699740 *)Memory_New(0x180);
     if (obj != 0) {
@@ -205,7 +203,6 @@ typedef struct {
     f32 x150; f32 x154; u8 pad158[8]; s32 x160; s32 x164;
 } S699AF8;
 
-typedef struct { f32 v[4] __attribute__((aligned(16))); } VP_699AF8;
 typedef struct __attribute__((aligned(16))) { f32 x, y, z, w; } VS_699AF8;
 typedef f32 VT_699AF8[4] __attribute__((aligned(16)));
 void fn_1_699AF8(void *arg0) {
@@ -274,8 +271,6 @@ void fn_1_699AF8(void *arg0) {
 #pragma auto_inline reset
 #pragma dont_inline reset
 #pragma opt_strength_reduction reset
-
-
 
 extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);

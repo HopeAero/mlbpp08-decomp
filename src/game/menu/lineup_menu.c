@@ -1,9 +1,6 @@
 /* Functions from 0x000F6750 to 0x000F97C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-#pragma cplusplus on
-struct VDelF7B88 { virtual void vf08(int); };
-#pragma cplusplus reset
 extern void Memory_Delete();
 extern void Pane_Create(void *);
 extern void *Pane_Destroy(void *, int);
@@ -15,35 +12,10 @@ extern void Match_GetMenuSide(void);
 const f32 lbl_1_rodata_EC00[2] = { 0.0f, 1.0f };
 extern s32 TeamLogo_GetMatchFile(s32, s32);
 extern s32 lbl_1_bss_8258[20];
-typedef struct {
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    u8 b4;
-    u8 b5;
-} Unk6Bytes;
-extern void PlayerNumberList_Destroy(void *, s32);
-extern void ListCursor_Destroy(void *, s32);
-extern void Slide_Destroy(void *, s32);
-extern void RowNodeList_Destroy(void *, s32);
-extern void Picture_Destroy(void *, s32);
 extern void *memset(void *, int, unsigned long);
 extern void MenuScreen_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_18C48[];
-extern u8 lbl_1_data_18D44[];
-extern void Picture_Create(void *, s32);
-extern void RowNodeList_Create(void *);
-extern void PitcherPick_Init(void *);
-extern void Slide_Create(void *);
-extern void ListCursor_Create(void *);
-extern void PlayerNumberList_Create(void *);
-extern void PitcherMenu_InitOptionFlags(u8 *);
-extern s32 PitcherMenu_GetFocusedIndex(void *);
-extern u8 *PlayerNumberList_GetAt(void *, s32);
-extern u8 Match_GetSideRowPlayerIndex(s32, u8);
-extern u32 *Match_GetRules(void);
 void LineupMenuFlags_Init(u8 *arg0);
 void *LineupCardSlot_Create(void *arg0);
 void *LineupCardSlot_Destroy(void *arg0, int arg1);
@@ -622,26 +594,6 @@ public:
     u8 unk31AC[4];
 };
 
-class F8318Obj {
-public:
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08(s32);
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(s32);
-    virtual void vf40();
-};
 #pragma cplusplus reset
 u8 *LineupBackup_GetEntry(u8 *arg0, s32 arg1);
 u8 *LineupBackup_GetGroups(u8 *arg0);
@@ -672,10 +624,8 @@ extern "C" void LineupMenu_ShowSheetPlayer(F77F4Obj *arg0, u8 arg1) {
     LineupMenu_ShowSideSheetPlayer(arg0, arg0->vfD4(), arg1);
 }
 
-extern "C" s32 fn_1_E4F78(void);
 extern "C" void *Match_GetPlayer(s32, s32);
 extern "C" u8 Contract_GetYearsWithTeam(u16);
-extern "C" void *fn_1_E4E08(void *);
 extern "C" void PlayerSheet_ShowPlayerWithYears(void *, s32, s32);
 extern "C" void PlayerSheet_ShowPlayer(void *, s32);
 extern "C" void PlayerSheet_SetInjury(void *, s32);
@@ -738,7 +688,6 @@ extern "C" void LineupEntry_Copy(u8 *dst, u8 *__restrict src) {
     dst[3] = src[3]; dst[4] = src[4]; dst[5] = src[5];
 }
 
-
 /* Keeps a copy of the order of starters, bench and pitchers. */
 void Lineup_BackupGroups(u8 *dst, s32 arg1) {
     LineupGroups_Copy(dst + 0xF0, (u8 *)arg1);
@@ -794,11 +743,8 @@ u8 *LineupBackup_GetEntry(u8 *arg0, s32 arg1) {
     return arg0 + arg1 * 6;
 }
 
-extern void *Memory_New(u32);
 extern void Task_Start(void *, void *, s32);
 extern void *PitcherMenu_Create(void *);
-extern void Lineup_SetEntry(u8, s16, s32);
-extern void Lineup_SetGroups(s32, s32);
 u8 *LineupBackup_GetEntry(u8 *arg0, s32 arg1);
 u8 *LineupBackup_GetGroups(u8 *arg0);
 /* Gets a pointer to the saved group header block inside the lineup backup buffer. */

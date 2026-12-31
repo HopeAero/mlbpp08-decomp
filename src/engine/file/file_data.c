@@ -7,7 +7,6 @@ void *FileData_LoadPalette(s32, s32);
 extern void *lbl_80146008[];
 extern void *lbl_80145FF0[];
 
-
 extern void* TextureSwap_Destroy_8000C71C(void*, s32);
 extern void Memory_Delete(void*);
 extern void Memory_DeleteArray(void*);
@@ -19,7 +18,6 @@ public:
 };
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 struct RefCounted80008134 {
     virtual void vf08();
@@ -30,15 +28,11 @@ struct RefCounted80008134 {
 };
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
-struct Sprite_800083DC; struct Sprite_800083DC *SurfBuilder_Init(struct Sprite_800083DC *, s32);
-
+struct Sprite_800083DC; 
 
 #pragma push
 #pragma scheduling off
@@ -62,7 +56,6 @@ extern s32 gModelRenderPass;
 void DefaultRender_DrawPass(void *, void *);
 void AdditiveShader_DrawPass(void *, void *);
 void ModelRender_SetTexture(void *);
-
 
 struct Node_800083DC;
 typedef struct Head_800083DC { void *vtbl; struct Node_800083DC *next; struct Node_800083DC *prev; } Head_800083DC;
@@ -91,26 +84,18 @@ typedef struct Sprite_800083DC {
 #pragma always_inline on
 #pragma optimize_for_size off
 #pragma function_align 4
-extern "C" Sprite_800083DC *SurfBuilder_Init(Sprite_800083DC *self, s32 capacity);
 #pragma cplusplus reset
 #pragma pop
 
-
 extern void Memory_Delete(void *);
-
-
-extern void Memory_Delete(void*);
-
 
 #pragma cplusplus on
 extern "C" void *Memory_New(s32);
 #pragma cplusplus reset
 
-
 extern void TextureSwap_SetPicturePair(void *arg0, s32 arg1, s32 arg2);
 extern void TextureSwap_SetPalettePair(void *arg0, s32 arg1, s32 arg2);
 extern void TextureSwap_Init(void *);
-
 
 #pragma cplusplus on
 extern "C" {
@@ -118,7 +103,6 @@ void TextureSwap_SetPicturePair(void *, s32, s32);
 void TextureSwap_SetPalettePair(void *, s32, s32);
 }
 #pragma cplusplus reset
-
 
 #pragma push
 #pragma ppc_iro_level 0
@@ -176,7 +160,6 @@ extern "C" void ModelRender_DrawModel(void);
 
 #pragma cplusplus reset
 #pragma pop
-
 
 void *Engine_GetFiles(void);
 void PackFile_Init(void *);
@@ -373,7 +356,6 @@ void *FileData_LoadMaterials(s32 file, s32 offset) {
 }
 #pragma pop
 
-
 void *FileData_LoadMotion(s32 arg0, s32 arg1) {
     void *p = FileData_GetAddress(arg0, arg1);
     if (p != 0) {
@@ -435,7 +417,6 @@ void *fn_8000C18C(void *base, void *data) {
 }
 #pragma pop
 
-
 void *FileData_LoadTexture(s32 arg0, s32 arg1) {
     void *FileData_GetAddress(s32, s32);
     s32 KeyTable_Find(void *, s32);
@@ -453,7 +434,6 @@ void *FileData_LoadTexture(s32 arg0, s32 arg1) {
     }
     return p;
 }
-
 
 #pragma push
 #pragma optimize_for_size off
@@ -859,7 +839,6 @@ public:
 extern "C" {
 void fn_8000D770(ReflectModel_8000D770 *);
 void fn_8000D0B8(void *);
-extern s32 gGraphics;
 extern s32 lbl_8031AA80;
 extern Model_8000CD0C *gModelRenderModel;
 extern f32 lbl_80236600[4];
@@ -867,26 +846,12 @@ void Gfx_SetLighting(s32, bool);
 bool Gfx_IsLightingOn(s32);
 void Gfx_SetTextured(s32, u8);
 void Gfx_SetTevColor(s32, f32 *);
-f32 *Gfx_GetTevColor(s32);
 void Gfx_SetLinearFilter(s32, s32);
 s32 Gfx_GetLinearFilter(s32);
 void Gfx_SetTextureWrap(s32, s32, s32);
 s32 Gfx_GetTextureWrapS(s32);
 s32 Gfx_GetTextureWrapT(s32);
 void Gfx_SetZUpdate(s32, u8);
-u8 Gfx_GetZUpdate(s32);
-void Gfx_SetZCompLoc(s32, u8);
-void Gfx_SetBlendMode(s32, s32, s32, s32, s32);
-s32 Gfx_GetBlendType(s32);
-s32 Gfx_GetBlendSrc(s32);
-s32 Gfx_GetBlendDst(s32);
-s32 Gfx_GetBlendOp(s32);
-void Gfx_SetAlphaCompare(s32, s32, u8, s32, s32, u8);
-s32 Gfx_GetAlphaComp0(s32);
-u8 Gfx_GetAlphaRef0(s32);
-s32 Gfx_GetAlphaOp(s32);
-s32 Gfx_GetAlphaComp1(s32);
-u8 Gfx_GetAlphaRef1(s32);
 void ModelRender_DrawMesh(void *, Mesh_8000CD0C *);
 void GXSetTexCoordScaleManually(s32, s32, s32, s32);
 void GXSetTexCoordBias(s32, s32, s32);
@@ -987,7 +952,6 @@ extern "C" void AdditiveShader_DrawPass(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
-
 void fn_8000D0A0(void *arg0) {
     if (gModelRenderPass == 0) {
         ModelRender_SetTexture(arg0);
@@ -1007,25 +971,16 @@ typedef struct Handler_8000D0B8 {
 } Handler_8000D0B8;
 #pragma cplusplus on
 extern "C" {
-extern s32 gGraphics;
 extern s32 lbl_8031AA7C;
-extern s32 lbl_8031AA80;
 void *Gfx_GetTextures(s32);
 void Gfx_ResetTevStages(s32);
 s32 Gfx_AddTevStage(s32);
 s32 Gfx_GetLastTexMap(s32);
 s32 Gfx_GetLastTexCoord(s32);
-void fn_800451D8(s32);
-f32 *Gfx_GetTevColor(s32);
 s32 Texture_IsBadPalette(void *);
 void TexSet_Reset(void *);
 void TexSet_LoadImage(void *, void *, s32);
 void TexSet_LoadPalette(void *, void *, s32);
-void GXSetTevColorIn(s32, s32, s32, s32, s32);
-void GXSetTevAlphaIn(s32, s32, s32, s32, s32);
-void GXSetTevColorOp(s32, s32, s32, s32, s32, s32);
-void GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);
-void GXSetTevOrder(s32, s32, s32, s32);
 void GXSetBlendMode(s32, s32, s32, s32);
 }
 extern "C" void fn_8000D0B8(void *arg0) {
@@ -1065,7 +1020,6 @@ extern "C" void fn_8000D0B8(void *arg0) {
     GXSetTevAlphaIn(stage, 7, 4, 1, 7);
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma push
@@ -1227,7 +1181,6 @@ extern "C" void fn_8000D57C(void *self, u8 **out, const DisplayList_8000D57C *li
 #pragma cplusplus reset
 #pragma pop
 
-
 #pragma push
 #pragma optimize_for_size off
 #pragma fp_contract off
@@ -1358,7 +1311,6 @@ void fn_8000D770(struct ReflectModel_8000D770 *self) {
     }
 }
 #pragma pop
-
 
 s32 fn_8000DC70(void) {
     return 2;

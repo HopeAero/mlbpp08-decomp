@@ -67,34 +67,22 @@ void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
 void Pane_SetRoot(void *, s32);
 
-
 extern __declspec(section ".data") u32 gSeasonFeats;
 
 extern __declspec(section ".data") u32 gModeFormations;
 
 extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
-
-extern void Memory_Delete(void *);
 void *Task_Start(void *, void *, int);
 void *Memory_New(u32);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -104,6 +92,9 @@ void *Memory_New(u32);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -113,14 +104,11 @@ void *Memory_New(u32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -130,10 +118,8 @@ void *Memory_New(u32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -142,11 +128,9 @@ void *Memory_New(u32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -166,12 +150,6 @@ void *Memory_New(u32);
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -184,19 +162,17 @@ void *Memory_New(u32);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-void *Memory_New(u32);
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -204,11 +180,9 @@ void *Memory_New(u32);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -219,20 +193,15 @@ extern s32 Input_IsCancelPressed(s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 
@@ -249,15 +218,11 @@ extern s32 Input_IsCancelPressed(s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -273,7 +238,6 @@ extern s32 Input_IsCancelPressed(s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -282,14 +246,11 @@ extern s32 Input_IsCancelPressed(s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -301,20 +262,15 @@ extern u8 *Arrange_GetTeam(u32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 #pragma cplusplus reset
 
-
-    
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -323,7 +279,6 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -335,9 +290,7 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 #pragma peephole off
@@ -345,19 +298,15 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 #pragma peephole reset
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -365,12 +314,9 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #define DEL3957E8(p) if (p) { delete p; p = 0; }
@@ -382,12 +328,9 @@ extern "C" { void LeagueStartWindow_Open(void *, s32); }
 
 #pragma cplusplus reset
 
-
 /* NONMATCHING: the two-word rodata copy differs by one addi. */
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus on
 
@@ -402,11 +345,9 @@ extern "C" int LeagueStartWindow_GetResult(void *);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -418,7 +359,6 @@ extern "C" int LeagueStartWindow_GetResult(void *);
 
 extern void UpdateTask_Create(void*);
 
-
 extern void *LeagueSave_Get();
 extern void *Node_AddChild(void *);
 
@@ -426,10 +366,8 @@ extern void *Node_AddChild(void *);
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 
-
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 class D397EEC { public: virtual ~D397EEC(); };
@@ -443,11 +381,9 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 
@@ -456,7 +392,6 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void* memset(void*, int, unsigned long);
 
@@ -468,15 +403,12 @@ extern void* memset(void*, int, unsigned long);
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma push
 #pragma dont_inline on
-
 
 #pragma fp_contract off
 
@@ -487,7 +419,6 @@ extern "C" { void *memset(void *, int, unsigned long); }
 
 #pragma cplusplus reset
 
-
 #pragma opt_optimizecontrolflow off
 
 #pragma opt_optimizecontrolflow reset
@@ -496,14 +427,9 @@ extern "C" { void *memset(void *, int, unsigned long); }
 #undef self
 #pragma opt_strength_reduction reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
-
-void Memory_Delete(void *);
-
 
 #define Q ((void *)((u8 *)self + 0x2bb4))
 #define SE() Sound_PlayEffect(Engine_GetSound(), 0x1000)
@@ -514,32 +440,23 @@ void Memory_Delete(void *);
 #undef SE
 #pragma opt_common_subs reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
-
 
 s32 Team_IsMlb(void *);
 s32 Team_IsArrange(void *);
 void LeagueSave_LoadTeamPlayers(void *, void *, void *);
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
-void *InjuryRecord_Init(void *);
-
 
 extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
@@ -549,12 +466,9 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma peephole reset
 
-
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline reset
-
 
 #pragma opt_unroll_loops off
 #pragma function_align 4
@@ -564,12 +478,10 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 #pragma function_align reset
 #pragma opt_unroll_loops reset
 
-
 #pragma cplusplus on
 #define DEL39E9D8(p) if (p) { delete p; p = 0; }
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" {
@@ -580,9 +492,7 @@ extern void LeagueStartWindow_Open(void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma opt_strength_reduction_strict on
-
 
 #pragma cplusplus on
 extern "C" {
@@ -597,16 +507,13 @@ extern "C" int LeagueStartWindow_GetResult(void *);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -618,21 +525,17 @@ extern "C" int LeagueStartWindow_GetResult(void *);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
@@ -640,7 +543,6 @@ extern s32 Input_IsCancelPressed(s32);
 #pragma use_lmw_stmw reset
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -650,15 +552,11 @@ extern s32 Input_IsCancelPressed(s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
-extern void *Memory_New(u32);
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -672,9 +570,7 @@ extern void *Memory_New(u32);
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -688,7 +584,6 @@ extern void *Memory_New(u32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
 #pragma cplusplus  on
 extern "C" void Pane_SetRoot(void *, s32);
@@ -697,54 +592,41 @@ extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma opt_strength_reduction reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" void Sound_PlayEffect(void *, s32);
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 
 #pragma cplusplus off
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
-
 
 #pragma cplusplus on
 
@@ -756,15 +638,11 @@ extern "C" void Sound_PlayEffect(void *, s32);
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #define DEL(p) delete (p)
@@ -772,23 +650,18 @@ extern "C" void Sound_PlayEffect(void *, s32);
 #undef DEL
 #pragma cplusplus reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 extern "C" s32 Input_IsCancelPressed(s32);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus on
 class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(s32 f); };
@@ -800,20 +673,17 @@ class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline reset
-
 
 #pragma optimize_for_size on
 
@@ -823,65 +693,51 @@ class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(
 
 #pragma optimize_for_size reset
 
-
 #pragma scheduling off
 
 #pragma scheduling reset
-
 
 #pragma scheduling off
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
 #pragma scheduling reset
-
 
 #pragma cplusplus on
 #define DEL3AC4E8(p) if (p) { delete p; p = 0; }
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma opt_propagation off
 #pragma function_align 4
 #pragma function_align reset
 #pragma opt_propagation reset
 
-
 extern u8 *Arrange_GetTeam(u32 arg0);
-
 
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-
 
 typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 
@@ -897,30 +753,23 @@ extern void LeagueSave_End(void *arg0);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 
-
 #pragma cplusplus off
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 void *memset(void *, int, unsigned long);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 extern "C" void *LeagueStartWindow_Create(void *);
@@ -1023,7 +872,6 @@ struct Panel3B4A6C {
     u8 pad54[4];
     u32 state[2]; /* 0x58 */
 };
-
 
 static inline void setState3B4A6C(u8 *self, s32 state) {
     Unk3B50Tbl tbl;
@@ -1143,8 +991,6 @@ extern "C" void LeagueStartWindow_StepChoose(void *arg0) {
 #pragma function_align reset
 #pragma cplusplus reset
 
-
-
 void LeagueStartWindow_StepReady(void *self) {
     u8 *arg0 = (u8 *)self;
     Unk3B50Tbl tbl;
@@ -1201,7 +1047,6 @@ extern "C" void LeagueStartWindow_StepFadeOut(void *arg0) {
 }
 #pragma function_align reset
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 void LeagueStartWindow_Open(void *arg0, s32 arg1) {
@@ -1529,7 +1374,6 @@ void *FeatLeader_Init(void *arg0) {
 }
 
 void *FeatEntry_Init(void *arg0);
-void AwardEntry_InitExtendedEntry(void *arg0);
 void LeagueSave_StepOpenToSave(u8 *arg0);
 void LeagueSave_StepWrite(u8 *arg0);
 void LeagueSave_StepWaitWrite(u8 *arg0);
@@ -1563,7 +1407,6 @@ void* LeagueSave_Destroy(void* arg0, int arg1) {
 }
 
 void* LeagueSave_Get(void);
-extern void* gLeagueSave[];
 void* LeagueSave_Get(void) { return gLeagueSave[0]; }
 
 void LeagueSave_Update(u8 *arg0) {
@@ -1597,7 +1440,6 @@ void LeagueSave_StepWaitWrite(u8 *arg0);
 void LeagueSave_StepOpenToLoad(u8 *arg0);
 void LeagueSave_StepRead(u8 *arg0);
 void LeagueSave_StepWaitRead(u8 *arg0);
-void AwardEntry_InitExtendedEntry(void *arg0);
 
 s32 LeagueSave_OpenPort(u8 *arg0);
 void LeagueSave_ClosePort(const u8 *arg0);
@@ -1645,7 +1487,6 @@ void LeagueSave_StepOpenToLoad(u8 *arg0) {
 }
 
 extern void MainSavePort_StartQuietRead(void *, s32, void *, s32);
-extern void AwardEntry_InitPlayerEntry(void *);
 void LeagueSave_StepRead(u8 *arg0) {
     if (SavePort_IsBusy(*(void **)(arg0 + 0x21864)) == 0) {
         MainSavePort_StartQuietRead(*(void **)(arg0 + 0x21864), 0, arg0 + 0x3C, 0x21828);
@@ -1799,9 +1640,7 @@ void LeagueSave_LoadTeamPlayers(void *arg0, void *arg1, void *arg2) {
     }
 }
 
-
 extern s32 MainSavePort_New(void *, s32);
-extern void Task_Kill(void *);
 
 s32 LeagueSave_OpenPort(u8 *arg0) {
     s32 r = MainSavePort_New(arg0, 0);
@@ -1857,7 +1696,6 @@ void ModeFormations_SetTable(u32 arg0) {
 void SeasonFeats_SetTable(u32 arg0) {
     gSeasonFeats = arg0;
 }
-
 
 void *lbl_1_data_12D5D0[18] = {
     0, (void *)0xffffffff, (void *)LeagueStartWindow_StepWait, 0, (void *)0xffffffff, (void *)LeagueStartWindow_StepOpen, 0, (void *)0xffffffff,

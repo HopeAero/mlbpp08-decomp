@@ -101,7 +101,6 @@ extern void *Pane_Create(void *);
 extern void *Memory_NewInHeap(int, int);
 extern void Memory_DeleteArray(void *);
 
-
 extern void Memory_Delete(void *);
 
 #pragma auto_inline off
@@ -119,7 +118,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline reset
 #pragma auto_inline off
 
-
 #pragma dont_inline off
 #pragma auto_inline off
 
@@ -129,7 +127,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline reset
 
 #pragma function_align 4
-
 
 #pragma dont_inline off
 #pragma auto_inline off
@@ -161,7 +158,6 @@ extern void Memory_Delete(void *);
 #pragma function_align reset
 
 #pragma dont_inline reset
-
 
 /* How good a pitcher is for a pitching job: the start of CpuSub_RateWarmUp and CpuSub_RateReliever. */
 
@@ -171,14 +167,12 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline off
 #pragma use_lmw_stmw on
@@ -192,7 +186,6 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -202,7 +195,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -224,15 +216,12 @@ extern void Memory_Delete(void *);
 #pragma dont_inline reset
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 extern s32 Match_IsSeasonMode();
-
 
 #pragma dont_inline on
 
 #pragma push
-
 
 #pragma dont_inline off
 #pragma use_lmw_stmw on
@@ -259,9 +248,7 @@ extern f32 lbl_1_data_617C0[4];
 
 #pragma pop
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -282,16 +269,12 @@ extern f32 lbl_1_data_617C0[4];
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
 
 #pragma opt_propagation off
 
-
 #pragma ppc_iro_level 1
 
-
 #pragma ppc_iro_level reset
-
 
 #pragma cplusplus on
 struct Fn23C1CCObj {
@@ -307,7 +290,6 @@ struct Fn23C1CCObj {
     u8 unkF0;
 };
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 /* Starts the cell of a team: which team, what kind of cell and which set of logos. */
@@ -597,7 +579,6 @@ void *LogoText_Destroy(void *arg0, s32 arg1) {
 
 extern void *FileData_LoadTexture(s32, s32);
 extern void *FileData_LoadPalette(s32, s32);
-extern const s32 lbl_1_rodata_1FF50[12];
 #pragma dont_inline off
 /* Makes room for the letters of a written logo and loads its picture and its twelve palettes. */
 s32 LogoText_Init(void *arg0, s32 arg1, s16 arg2) {
@@ -661,8 +642,6 @@ s32 LogoText_Init(void *arg0, s32 arg1, s16 arg2) {
 #pragma dont_inline reset
 extern s32 Text_GetLength(void *, u16 *);
 extern void LogoText_PlaceLetters(void *, u16 *, s32);
-extern void TextBase_Destroy(void *, s32);
-extern void *lbl_1_data_61848[];
 #pragma opt_propagation off
 /* Writes a text with the letters of a written logo. */
 s32 LogoText_SetText(void *arg0, u16 *arg1) {

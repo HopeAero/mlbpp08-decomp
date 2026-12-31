@@ -35,7 +35,6 @@ extern void Picture_SetData(void *, s32);
 extern u8 *Picture_GetData(void *);
 extern void Node_SetAlpha(void *, f32);
 
-
 extern s32 SuccessWindow_GetButtonPicture();
 extern u8 *gGameState;
 extern s32 lbl_1_data_52AE8[][6];
@@ -78,7 +77,6 @@ extern s32 Rand_Range(s32);
 extern s32 SuccessWindow_FadeShade(s32, void *, s32, s32, f32);
 extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -89,17 +87,14 @@ extern void SuccessWindow_ShowText(void *, void *, s32, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
-
 
 extern "C" void Picture_SetAlpha(void *arg0, u8 arg1);
 extern "C" s32 Math_SinFloat(...);
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma dont_inline off
 
@@ -117,14 +112,12 @@ extern "C" s32 Math_SinFloat(...);
 #pragma cplusplus on
 #pragma dont_inline on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -155,7 +148,6 @@ extern "C" s32 Math_SinFloat(...);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
@@ -164,7 +156,6 @@ extern "C" s32 Math_SinFloat(...);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -176,13 +167,11 @@ extern "C" s32 Math_SinFloat(...);
 
 #pragma inline_depth reset
 
-
 #pragma cplusplus on
 #pragma fp_contract off
 
 #pragma fp_contract reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -196,10 +185,8 @@ extern "C" s32 Math_SinFloat(...);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -207,15 +194,12 @@ extern "C" s32 Math_SinFloat(...);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 s32 SuccessMate_IsUsed(u8 *arg0);
 
@@ -228,6 +212,17 @@ extern u8 lbl_1_bss_BA58[];
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -241,37 +236,19 @@ extern u8 lbl_1_bss_BA58[];
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 extern void FileList_Load(void*);
 
 extern int FileList_IsLoaded(void *);
 
-
 extern void fn_800224D4(void*, int);
 
 extern void FileList_Release(void *);
 
-
 #pragma cplusplus reset
-
 
 extern void SuccessWindow_DrawPictureList(void *, s32, s32, void *);
 
@@ -284,10 +261,7 @@ extern "C" void Picture_SetClipSides(void *arg0, s32 arg1, s32 arg2, s32 arg3, s
 
 #pragma cplusplus reset
 
-
 extern void UpdateTask_Destroy(void*, int);
-extern void Memory_Delete(void*);
-
 
 #pragma cplusplus on
 extern "C" void *ShortBag_Assign(void *arg0, void *arg1);
@@ -300,7 +274,6 @@ extern "C" void *ShortBag_Create(void *arg0);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -308,18 +281,15 @@ extern "C" void *ShortBag_Create(void *arg0);
 void ShortBag_GetEnd(void *, void *);
 void ShortBag_GetFirst(void *, void *);
 
-
 void ShortBag_InitPlace(int *, int);
 
 #pragma dont_inline on
 
 void *ShortBag_GetValue(void *);
 
-
 s32 ShortBag_GetCount(void *arg0);
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct Card1E6D1C { u8 id; u8 a[8]; };
@@ -370,9 +340,7 @@ namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
 
 #pragma function_align reset
 
-
 #pragma dont_inline on
-
 
 #pragma opt_lifetimes off
 
@@ -384,9 +352,7 @@ namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
 
 #pragma dont_inline reset
 
-
 extern void *SuccessWindow_Destroy(void*, int);
-
 
 #pragma cplusplus on
 #pragma opt_lifetimes off
@@ -398,9 +364,7 @@ extern void *SuccessWindow_Destroy(void*, int);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
-
 
 #ifdef __cplusplus
 extern "C" {
@@ -419,7 +383,6 @@ extern "C" {
 
 extern "C" void SuccessWindow_SetupShade(void *, void *, s32, s32);
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
@@ -427,7 +390,6 @@ extern "C" void SuccessWindow_SetupShade(void *, void *, s32, s32);
 #pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma opt_propagation on
 #pragma opt_common_subs on
@@ -443,12 +405,10 @@ extern "C" void SuccessWindow_SetupShade(void *, void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 extern "C" void SuccessWindow_DrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 #pragma cplusplus reset
-
 
 #pragma fp_contract off
 
@@ -460,11 +420,9 @@ extern "C" s32 Text_CountLetters(const u16 *entries);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 extern "C" s32 Text_CountLetters(const u16 *);
@@ -475,9 +433,7 @@ extern "C" s32 Text_CountLetters(const u16 *);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 extern "C" void Picture_Load(void *, s32, s32);
 extern "C" void Picture_SetPaletteOffset(void *, u8);
@@ -655,7 +611,6 @@ extern "C" void SuccessWindow_BlinkCursor(Obj1EA *arg0)
 }
 #pragma cplusplus reset
 
-
 void fn_1_1F01AC(void)
 {
 }
@@ -798,8 +753,6 @@ extern f32 *Pane_GetRect(void *);
 void Math_CopyRect(f32 *__restrict arg0, f32 *__restrict arg1);
 extern void Pane_SetRect(void *, f32 *);
 extern void Pane_SetClipping(void *, s32);
-extern char lbl_1_data_52B98[];
-extern void *lbl_1_data_52BB8[12];
 
 extern void* SuccessPage_Destroy(void* arg0, int arg1);
 #pragma cplusplus on
@@ -860,7 +813,6 @@ extern void *Color_SetAlpha(void *, f32);
 
 const f32 lbl_1_rodata_18490 = 0.0f;
 
-
 /* Prepares a black sheet of a given size, invisible at first, to darken what is behind. */
 void SuccessWindow_SetupShade(void *arg0, void *arg1, s32 w, s32 h) {
     s32 Screen_AttachNode(...);
@@ -878,7 +830,6 @@ void SuccessWindow_SetupShade(void *arg0, void *arg1, s32 w, s32 h) {
     Quad_SetCornerColor(arg1, 3, Color_SetAlpha(b4.v, 1.0f));
     Node_SetAlpha(arg1, 0.0f);
 }
-
 
 /* Darkens or clears the black sheet behind a window one step. */
 s32 SuccessWindow_FadeShade(s32 arg0, void *arg1, s32 arg2, s32 arg3, f32 farg0) {
@@ -988,8 +939,6 @@ s32 lbl_1_data_52AE8[3][6] = {
     { 0x4000c6c4, 0x4000c730, 0x4000c94c, 0x4000c9b8, 0x4000c874, 0x4000c8e0 },
     { 0x4001539c, 0x40015408, 0x40015690, 0x400156fc, 0x400155b8, 0x400154e0 }
 };
-
-
 
 /* Gives a pitcher's own pitch the speed and break of the pitch it is based on. */
 extern "C" void Player_SetOwnPitchBase(void *arg0, u32 pos, s32 form) {
@@ -1251,8 +1200,6 @@ void SuccessMatch_ListFreeNumbers(void *arg0, u8 *arg1, s32 arg2) {
     }
 }
 
-extern u8 *gGameState;
-extern s32 lbl_1_data_52AE8[][6];
 extern void *lbl_1_data_52B68[];
 /* Tells what kind of match it is by the date: in September the first or second year give a special one. */
 s32 SuccessMatch_GetSeriesGame(void) {
@@ -1358,14 +1305,8 @@ int fn_1_1F1700(void) { return 1; }
 void fn_1_1F1708(void) {
 }
 
-
-
-
 void * lbl_1_data_52B68[12] = {
     0, 0, (void *)SuccessPage_Destroy, (void *)UpdateTask_TryCast, (void *)fn_1_1F1530, (void *)SuccessPage_Update,
     (void *)SuccessPage_Release, (void *)fn_1_1F169C, (void *)fn_1_1F16FC, (void *)fn_1_1F1700, (void *)fn_1_1F16F8,
     (void *)fn_1_1F1708
 };
-extern char *lbl_1_data_52BA4[1];
-extern char lbl_1_data_52BA8[8];
-extern char *lbl_1_data_52BB0[2];

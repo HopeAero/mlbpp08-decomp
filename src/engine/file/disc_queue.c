@@ -35,7 +35,6 @@ extern void *lbl_80145EB0[];
 
 typedef struct Link8000A240 { s32 unk0; s32 unk4; } Link8000A240;
 
-
 #pragma cplusplus on
 class VObj8000A240 {
 public:
@@ -115,7 +114,6 @@ typedef u16 MeshCount80009708;
 void Surf_SetQuadCount(s16 *p, MeshCount80009708 value);
 void Surf_SetQuadRect(Container *p, u32 index, s16 a, s16 b, s16 c, s16 d);
 
-
 #pragma cplusplus on
 struct LayerIt80009708 {
     u32 i;
@@ -147,7 +145,6 @@ static inline Layer80009708 **LayerAt80009708(DequeA80009708 *d, u32 i) {
     return &n->data[pos];
 }
 
-
 static inline Offset80009708 *OffsetAt80009708(DequeB80009708 *d, u32 i) {
     u32 k;
     u32 blk = i >> 4;
@@ -164,14 +161,11 @@ static inline s32 RoundF80009708(f32 v) {
     return (s32)(v + half);
 }
 
-
 #pragma dont_inline on
 void Surf_SetQuadUv(void *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5);
 
-
 void Surf_SetQuadColor(void *arg0, s32 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5);
 #pragma dont_inline reset
-
 
 struct Sprite_800083DC; struct Sprite_800083DC *SurfBuilder_Init(struct Sprite_800083DC *, s32);
 s32 Memory_NewInHeap(s32, s32);
@@ -318,7 +312,6 @@ s32 DiscQueue_Update(void *arg0) {
 }
 #pragma pop
 
-
 s32 DiscQueue_AllocRequest(void);
 #pragma push
 #pragma optimize_for_size off
@@ -405,7 +398,6 @@ s32 DiscQueue_StartRead(void *a, s32 id, s32 c, u32 d, s32 e, void *f, u32 g, s3
     return 1;
 }
 #pragma pop
-
 
 /* 2 while the request waits, 4 while it is being read, 0 once it is done or cancelled. */
 s32 DiscQueue_GetRequestState(void *arg0, s32 id) {
@@ -927,7 +919,6 @@ extern "C" Sprite_800083DC *SurfBuilder_Init(Sprite_800083DC *self, s32 capacity
 #pragma cplusplus reset
 #pragma pop
 
-
 extern void Memory_Delete(void *);
 extern void *lbl_80145EBC[];
 extern void *lbl_80145EC8[];
@@ -1056,7 +1047,6 @@ extern "C" void *SurfBuilder_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma pop
 
-
 extern "C" void SurfBuilder_AddSurf(s32 *arg0, s32 arg1) {
     s32 *n;
     if (arg1 != 0) {
@@ -1165,7 +1155,6 @@ extern "C" void SurfBuilder_AddSurfAtPos(s32 *arg0, s32 arg1, s16 *__restrict po
 #pragma cplusplus reset
 #pragma pop
 
-
 #pragma cplusplus on
 extern "C" s32 Picture_ResolveData(s32, s32);
 extern "C" void SurfBuilder_AddFromFile(s32 *arg0, s32 arg1, s32 arg2) {
@@ -1200,7 +1189,6 @@ extern "C" void SurfBuilder_AddFromFile(s32 *arg0, s32 arg1, s32 arg2) {
 #pragma always_inline on
 #pragma optimize_for_size off
 #pragma cplusplus on
-extern "C" s32 Picture_ResolveData(s32, s32);
 extern "C" void SurfBuilder_AddFromFileAt(s32 *arg0, s32 a, s32 b, s16 x, s16 y) {
     PushAt8A8C(arg0, Picture_ResolveData(a, b), x, y);
 }
@@ -1216,14 +1204,12 @@ static inline void PushPosXY8A8C(s32 *arg0, s32 e, s16 *p) {
     PushAt8A8C(arg0, e, x, y);
 }
 #pragma cplusplus on
-extern "C" s32 Picture_ResolveData(s32, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void SurfBuilder_AddFromFileAtPlace(s32 *arg0, s32 a, s32 b, s32 c, s32 dd) {
     PushPosXY8A8C(arg0, Picture_ResolveData(a, b), Layout_GetPlace(c, dd));
 }
 #pragma cplusplus reset
 #pragma pop
-
 
 extern "C" void *PictureGroup_ResolveData(s32, s32);
 #pragma cplusplus on
@@ -1286,8 +1272,6 @@ extern "C" void SurfBuilder_AddGroupAt(s32 *arg0, s32 a, s32 b, s16 x, s16 y) {
 #pragma always_inline on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-extern "C" void *PictureGroup_ResolveData(s32, s32);
-extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void SurfBuilder_AddGroupAtPlace(s32 *arg0, s32 a, s32 b, s32 c, s32 dd) {
     s16 *pos;
     s32 i;
@@ -1307,7 +1291,6 @@ extern "C" void SurfBuilder_AddGroupAtPlace(s32 *arg0, s32 a, s32 b, s32 c, s32 
 }
 #pragma cplusplus reset
 #pragma pop
-
 
 #pragma push
 #pragma use_lmw_stmw off
@@ -1688,16 +1671,13 @@ s32 Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 void *Surf_Init(Surf8000A594 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 count);
 #pragma pop
 
-
 void Surf_SetTextures(u32 *p, u32 a, u32 b);
 void Surf_SetPalettes(u32 *p, u32 a, u32 b);
 void Surf_SetFlags(s16 *p, s16 value);
 void Surf_SetQuadCount(s16 *p, MeshCount80009708 value);
 void Surf_SetQuadRect(Container *p, u32 index, s16 a, s16 b, s16 c, s16 d);
 
-
 extern void Memory_Delete(void*);
-
 
 #pragma push
 #pragma ppc_iro_level 0
@@ -1711,7 +1691,6 @@ void *memcpy(void *, const void *, u32);
 
 #pragma cplusplus reset
 #pragma pop
-
 
 /* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */
 extern u8 lbl_8012DDA0[32];
@@ -1750,12 +1729,9 @@ void *lbl_80145EBC[3] = { 0, 0, (void *)fn_8000A32C };
 void *lbl_80145EC8[4] = { 0, 0, (void *)fn_8000A418, 0 };
 /* fixes the file offsets and coded constants of a material block just after loading it */
 
-
 /* reads the display list of a mesh and notes, for every vertex number, which bone matrix it uses */
 
-
 Entry80233B80 gDiscRequests[0x20];
-
 
 s32 gDiscReadResult;
 s32 gDiscReadDone;

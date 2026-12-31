@@ -1,53 +1,6 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #pragma cplusplus on
-struct B6BF70Pad { int pad0; };
-struct O6BF70 : B6BF70Pad {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(int); virtual int vf1C();
-};
-struct H6BF70 { O6BF70 *p0; void *p4; };
-struct S6BF70 { int pad0; H6BF70 *p4; int i8; int padC; int pad10; void *p14; int i18; };
-#pragma cplusplus reset
-typedef struct F68C50Mgr { u8 pad[0x10C]; u8 flag; } F68C50Mgr;
-typedef struct F68C50Obj { u8 pad[0xF0C0]; F68C50Mgr *mgr; } F68C50Obj;
-typedef struct S6794CObj S6794CObj;
-struct P6E940 { char pad[0x59C]; int i59C; };
-struct S6794CTbl { char pad[0x4C]; S6794CObj *(*f4C)(S6794CObj *); };
-struct S6794CTbl2 { char pad[0x20]; void (*f20)(S6794CObj *); };
-struct S6794CObj { char pad0[0x38]; struct S6794CTbl *t38; char pad1[0xC8]; struct S6794CTbl2 *t104; };
-#pragma cplusplus on
-struct V713B4 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(float, float); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C();
-};
-#pragma cplusplus reset
-extern void UpdateTask_Create(void *);
-extern void ListCursor_Create(void *);
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void *lbl_1_data_88F0[26];
-extern void *NandSavePort_Create(void *, void *);
-extern void *SavePort_Create(void *);
-extern void *SaveFile_Create(void *);
-extern void NandSavePort_OnJobBegun(void);
-extern u8 lbl_1_data_83B0[120];
-#pragma cplusplus on
-struct C6AFD4 {
-    int pad[4];
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(void *); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void *v38();
-    void *p14;
-    void *p18, *p1C, *p20, *p24;
-    void *p28, *p2C, *p30;
-};
 struct S6F7C8 {
     s32 state;
     u8 unk4;
@@ -67,10 +20,6 @@ struct S6F7C8 {
 struct Tbl6F674 { void (S6F7C8::*e[3])(); };
 extern Tbl6F674 lbl_1_data_8770;
 extern void (S6F7C8::*const __ptmf_null)();
-extern "C" void *Popup_Get(void);
-extern "C" s32 SaveWindow_KeepsOpen(S6F7C8 *);
-extern "C" void SaveWindow_UpdateProgress(S6F7C8 *);
-extern "C" void Popup_Close(void *);
 static inline s32 IsReady6FB04(void *mgr) {
     s32 r = 0;
     if (*(s32 *)(*(char **)((char *)mgr + 0x500) + 0x158) == 2 && *(u8 *)(*(char **)((char *)mgr + 0x500) + 0x17D) == 0) r = 1;
@@ -81,44 +30,8 @@ static inline void SetState6FB04(S6F7C8 *self, s32 state) {
     self->state = state;
     self->m10 = tbl.e[self->state];
 }
-struct B6D568 { int pad; };
-struct V6D568 : B6D568 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(void *);
-};
-struct W6D568 { void *vt; char pad[0x90]; V6D568 sub; };
-struct V70AA4 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(s32);
-};
 #pragma cplusplus reset
-extern u8 lbl_1_data_7870[];
-extern u8 lbl_1_data_7F08[];
-#pragma cplusplus on
-struct C6BB74;
-extern "C" void SaveStepsJob_OnFinished(C6BB74 *);
-#pragma cplusplus reset
-extern u8 lbl_1_data_7DD8[];
-extern u8 lbl_1_data_7ED0[];
-extern void Memory_Free(void *);
-extern void SaveWindow_FinishProgress(void *);
 extern void SaveStep_OnError(void *, void *);
-#pragma cplusplus on
-struct B68CAC { int pad[3]; };
-struct V68CAC : B68CAC {
-    virtual void v08(); virtual void v0C();
-    s32 f10; s32 f14;
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct B6CC54 { int pad[1]; };
-struct V6CC54 : B6CC54 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual int v1C();
-};
-#pragma cplusplus reset
 #pragma cplusplus on
 struct B655FC { char pad[0x38]; };
 struct V655FC : B655FC {
@@ -126,37 +39,7 @@ struct V655FC : B655FC {
     virtual void v18(); virtual u32 v1C();
 };
 #pragma cplusplus reset
-extern u8 lbl_1_data_7FB0[];
-extern u8 lbl_1_data_7F80[];
-extern void *RemoteJob_Create(void *);
-extern void SaveStep_Fail(void *, s32);
-extern s32 RemoteAddress_IsSet(void *);
-extern s32 RemoteAddress_IsSame(void *);
-extern s32 SavePort_StartJob(void *, void *);
-extern void NandJob_GoToNextStep(void *);
-extern void FileCheckJob_OnStepDone(void *);
-extern void FileCheckJob_ClearSteps(void *);
-extern void *FileCheckJob_Create(void *);
-extern u8 lbl_1_data_7CF8[];
-extern void *CheckSaveHandler_Create(void *);
-extern void SaveStepsJob_Begin(void *, void *, void *, void *);
-extern int FileSaveBlock_NextFile(void *);
-extern u8 lbl_1_bss_7328[];
-extern void *fn_1_159C0(void *);
-extern void PictureAnim_SetPlaying(void *, s32);
-extern f32 PictureAnim_GetTime(void *);
-extern void PictureAnim_SetTime(void *, f32);
-extern u8 lbl_1_data_8320[];
 #pragma cplusplus on
-struct VObj70CCC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-class Pad6886C { public: char pad[0xC]; };
-class Unk6886C : public Pad6886C {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-};
 class L61FE8_Obj {
 public:
     u8 pad0[0x14];
@@ -167,382 +50,20 @@ struct V65C08 {
     virtual s32 v18();
 };
 #pragma cplusplus reset
-#pragma cplusplus on
-struct B6D410 { int pad; };
-struct V6D410 : B6D410 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual s32 v1C();
-};
-struct T6D2D0;
-struct B6D2D0 { char pad[0x38]; };
-struct S6D2D0 : B6D2D0 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual T6D2D0 *v18(); virtual s32 v1C();
-};
-struct C6D2D0 { char pad[0x104]; };
-struct T6D2D0 : C6D2D0 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual s32 **v30(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct B6D520 { char pad[0x38]; };
-struct X6D520 : B6D520 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct B662EC { int pad[4]; };
-struct V662EC : B662EC {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct B6C6A8 { int pad[3]; };
-struct V6C6A8 : B6C6A8 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct Q6D6E0;
-struct R6D6E0 {
-    char pad0[0x54];
-    int (*f54)(Q6D6E0 *);
-};
-struct Q6D6E0Fields {
-    s32 i0;
-    char pad4[8];
-    u8 bC;
-    char padD[3];
-    u8 unk10[0x28];
-};
-struct Q6D6E0 {
-    Q6D6E0Fields fields;
-    union { const R6D6E0 *r38; int (**vt38)(Q6D6E0 *); };
-};
-struct Pad6DE2C { char pad[0x38]; };
-struct VQ6DE2C : Pad6DE2C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual int v54();
-};
-struct P6D6E0 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual int v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual Q6D6E0 *v68();
-    int pad[13];
-    int i38;
-};
-struct Z6D684 : B6D2D0 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58();
-};
-struct Y6D684 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual Z6D684 *v68();
-    int pad[13];
-    int i38;
-};
-struct V6DE2C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual int v54();
-    int pad[13];
-    int i38;
-    int pad2[159];
-    union { const struct VT6DE2C *vt2B8; int (**vv2B8)(void *); };
-};
-struct VT6DE2C { char pad[0x54]; int (*f54)(void *); };
-struct V6ED80 : C6D2D0 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual u32 v18();
-};
-struct W6DE2C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual int v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual Q6D6E0 *v68(); virtual void v6C(); virtual s32 v70(); virtual s32 v74();
-    virtual s32 v78(); virtual s32 v7C();
-    int pad[13];
-    int i38;
-    int pad2[145];
-    Q6D6E0 q280;
-    u8 pad2BC[0xDC];
-    s32 i398;
-};
-class L624E8_Obj;
-extern "C" void SavePort_DropJob(L624E8_Obj *);
-#pragma cplusplus reset
-extern int MainSaveBlock_SetWrite(void *, s32, void *, s32);
-extern int SlotSaveBlock_SetFilesCheck(void *);
-extern int MainSaveBlock_SetReadAll(void *, s32, s32);
-extern int MainSaveBlock_SetPastRead(void *, s32, s32);
-extern void NandSavePort_Close();
-extern void *SavePort_Destroy(void *, s32);
-extern void SavePort_Close(void *);
-extern void SavePort_Start(void *);
-extern void SaveFile_Destroy(void *, s32);
-extern void FileLoader_ReleaseList(void *, void *);
-extern void *Engine_GetFiles(void);
-extern u8 lbl_1_rodata_3E00[8];
 extern int SaveStates_Get(void *, int, int);
-extern int SaveBlock_GetFile(void *);
-extern int SaveBlock_GetKind(void *);
-extern void SaveStep_DeleteNext(void *);
 #define RET_6B374 void *
 #define RETV_6B374 return arg0;
-typedef struct VT6B2A8 { u8 pad0[0x18]; void (*f18)(void *, void *); } VT6B2A8;
-typedef struct Obj6B2A8 { u8 pad0[0x10]; VT6B2A8 *vt; u8 pad14[8]; void *p1C; void *p20; } Obj6B2A8;
-extern s32 MainSavePort_StartRequestJob(void *);
-extern void (*lbl_1_data_8708[])(void *);
-extern s32 lbl_1_bss_73B0;
-extern void *RemoteSaveBlock_Create(void *, void *);
-extern void *RemoteSaveFile_Create(void *);
 #pragma cplusplus on
-struct B6F08C { s32 f0; };
-struct S6F08C : B6F08C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(void *);
-};
-struct O6F08C { u8 pad[0x274]; S6F08C sub; };
-#pragma cplusplus reset
-extern void *RemoteSaveFile_Destroy(void *, s32);
-extern void *RemoteSaveBlock_Destroy(void *, s32);
-extern int MainSaveBlock_SetRead(void *, s32, void *, s32);
-extern int MainSaveBlock_SetQuietRead(void *, s32, void *, s32);
-extern int SlotSaveBlock_SetWrite(void *, s32, void *, s32);
-#pragma cplusplus on
-struct V6EFF4 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18();
-};
-struct B7016C {
-    s32 f0;
-    char buf[0x100];
-};
-struct Obj7016C : B7016C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual u8 *v34();
-};
-struct Obj701F8 {
-    virtual void v08(); virtual void v0C(); virtual ~Obj701F8();
-    u8 f4;
-    s32 f8;
-};
-struct V6E0F0 {
-    virtual ~V6E0F0();
-    virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual s32 v1C();
-};
 extern "C" void SaveLayout_ClearPath(s32);
 extern "C" int sprintf(char *, const char *, ...);
 #pragma cplusplus reset
-extern char lbl_1_data_8798[];
 #pragma cplusplus on
-struct V6E268 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual s32 v70(); virtual s32 v74();
-    virtual void v78();
-    char pad[0x598];
-    s32 i59C;
-};
-struct B68170 { int a, b, c; };
-struct C68170 : B68170 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(s32);
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C();
-};
-struct B6B2A8 { int a, b, c, d; };
-struct C6B2A8 : B6B2A8 {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18(void *);
-    int pad14[2];
-    void *p1C;
-    void *p20;
-};
-struct C6BCFC : B6B2A8 {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18(void *);
-    int pad14;
-    void *p18;
-    void *p1C;
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct C69BF0 : B6B2A8 {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18(void *);
-    void *p14;
-};
-struct C6B468 : B6B2A8 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(void *); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void *v38(); virtual void v3C();
-    int pad14[2];
-    void *p1C;
-    void *p20;
-};
-struct C6B940 : B6B2A8 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(void *); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void *v38(); virtual void *v3C(); virtual void *v40();
-    int pad14[2];
-    int p1C;
-    void *p20;
-    void *p24;
-    void *p28;
-};
 struct B69AC8 { int a, b; void *p8; };
-struct C69AC8 : B69AC8 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48();
-};
 #pragma cplusplus reset
-#pragma cplusplus on
-struct C6AB1C : B6B2A8 {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18(void *x = 0);
-    int pad14[2];
-    void *p1C;
-};
-#pragma cplusplus reset
-extern u8 lbl_1_data_7D30[56];
-extern u8 lbl_1_data_7DA0[56];
-extern void *Memory_NewInHeap(s32, s32);
-extern void *Task_Start(void *, s32, s32);
-extern void *BannerCheckStep_Create(void *);
 extern void SaveStep_OnDone(void *, s32);
 extern s32 RemoteFileState_Destroy(s32, int);
-typedef struct V67708A { char pad[0x4c]; void *(*f4c)(void *); } V67708A;
-typedef struct O67708A { char pad[0x38]; V67708A *vt; } O67708A;
-typedef struct V67708B { char pad[0x20]; int (*f20)(void *, void *); } V67708B;
-typedef struct O67708B { int unk0; V67708B *vt; } O67708B;
-typedef struct A67708 { char pad[8]; O67708B **p8; char padC[4]; O67708A *p10; } A67708;
-extern void *FileSaveLayout_GetBannerPath(void *);
-extern void SaveStep_CountTry(void *);
-extern void *SuccessHeaderStep_Create(void *);
-extern void *NandJob_Create(void *);
-extern void SaveStepsJob_FailNoMemory(void *);
 #pragma cplusplus on
-struct B67708A { char pad[0x38]; };
-struct C67708A : B67708A {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void *v4C();
-};
-struct B67708B { char pad[4]; };
-struct C67708B : B67708B {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual int v20(void *);
-};
-struct C6CF88B : B67708B {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual int v44(void *, u32);
-};
-struct W6CF88 { char pad[8]; C6CF88B **p8; char padC[4]; C67708A *p10; };
-struct B6D024A { void *p0; };
-struct C6D024A : B6D024A {
-    virtual void v08(); virtual int v0C();
-};
-struct B6D024 { char pad[8]; C6D024A **p8; };
-struct C6D024 : B6D024 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(void *);
-};
-struct W67708 { char pad[8]; C67708B **p8; char padC[4]; C67708A *p10; };
-struct C6911CB : B67708B {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual int v2C(void *);
-};
-struct I6911C { C6911CB *p0; void *p4; char pad8[4]; void *pC; };
-struct W6911C { s32 f0; char pad4[4]; I6911C *p8; };
-struct B6794C_R { char pad[0x104]; };
-struct C6794C_R : B6794C_R {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual s32 v20();
-};
-struct C6794C_O : B67708A {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual C6794C_R *v4C();
-};
-struct W6794C { char pad[0x10]; C6794C_O *p10; void *p14; void *p18; };
-struct C67D0C_T : B67708B {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual int v38();
-};
 struct B6887C { char pad[0x38]; };
-struct C6887C : B6887C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual int v38();
-};
 struct C6707C : B6887C {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
@@ -557,29 +78,6 @@ struct C6707C : B6887C {
 };
 static inline int IsKind67(C6707C *t) { return t->i31C == 6 || t->i31C == 7; }
 static inline int IsState8Kind67(C6707C *t) { return t->i318 == 8 && IsKind67(t); }
-struct B67D0C { int unk0; char pad4[4]; C67D0C_T **p8; };
-struct C67D0C : B67D0C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-};
-struct B675BC_Item { char pad[0x104]; };
-struct C675BC_Item : B675BC_Item {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void **v30(int);
-};
-struct B675BC { char pad[0x38]; };
-struct C675BC : B675BC {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual C675BC_Item *v4C();
-    char pad3C[0x31C - 0x3C];
-    int i31C;
-};
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V657C8 {
@@ -597,21 +95,9 @@ struct V65E54 : B69AC8 {
 };
 #pragma cplusplus reset
 extern s32 lbl_1_bss_7358[4];
-typedef struct Unk654D4 {
-    u8 pad[0x104];
-    void *unk104;
-} Unk654D4;
-extern u8 lbl_1_data_7A10[80];
-typedef struct L693D0_VT { u8 pad0[0x18]; void *(*f18)(void *); s32 (*f1c)(void *); u8 pad20[4]; s32 (*f24)(void *); } L693D0_VT;
-typedef struct L693D0_Obj { u8 pad0[0x38]; L693D0_VT *vt; } L693D0_Obj;
-typedef struct L693D0_Ctx { u8 pad0[4]; void *unk4; u8 pad8[4]; L693D0_Obj *unkC; } L693D0_Ctx;
-typedef struct L693D0_Arg { u8 pad0[8]; L693D0_Ctx *ctx; } L693D0_Arg;
 
-void WriteStep_Create(void *);
-extern u8 lbl_1_data_78C0[72];
 extern void* lbl_1_bss_7378[];
 
-extern void *SectionReadJob_Destroy(void*, int);
 typedef struct Unk8003E330 {
  void* unk0;
  s32 unk4;
@@ -630,25 +116,11 @@ typedef struct Unk65AD8 {
     void *unk20;
 } Unk65AD8;
 
-
 extern void FileStates_Destroy(Unk8003E330*, int);
-void SectionWriteStep_OnBegin(void *);
-void SectionWriteStep_ShowSaving(void *);
-void SaveWindow_ShowProgress(void *, int, void *, int);
-void WriteStep_Start(void *);
 extern void SaveLayout_Destroy(void *, int);
 extern void Memory_Delete(void *);
-extern s32 fn_1_64350(void *);
-extern s32 MainSaveBlock_Get(void *);
-extern s32 SaveWindow_IsYes(void *, s32);
-extern void SaveWindow_ShowMessage(void *, s32);
-extern void SaveAskStep_OnMessage(void *, s32);
-extern void SaveHandler_OnError(void *, s32);
-extern void SaveHandler_Fail(void *, s32);
-extern void SaveHandler_OnMessageClosed(void *, s32);
 extern void SaveStep_SetStatus(void *, int);
 extern void SaveStep_OnMessage(void *, s32);
-extern s32 SaveMessage_PickCorrupted(void *);
 extern void* lbl_1_bss_7350[];
 extern void * const lbl_1_rodata_3C08[];
 extern s32 RemoteSaveBlock_Get(void *);
@@ -773,7 +245,6 @@ void MainFileState_Set(void *arg0, void *arg1) {
 }
 
 void* MainFileState_Get(void);
-extern void* lbl_1_bss_7350[];
 void* MainFileState_Get(void) { return lbl_1_bss_7350[0]; }
 
 int MainFileState_IsAnyGood(void) {
@@ -786,8 +257,6 @@ extern "C" void MainFileState_AreAllGood(V657C8 *self) { self->v18(); }
 extern void *lbl_1_data_70D8[];
 Unk8003E330* LifeFileStates_Create(Unk8003E330* arg0) { FileStates_Create(arg0); arg0->unk0 = ((u8 *)lbl_1_data_70D8); return arg0; }
 
-extern void FileStates_Destroy(Unk8003E330*, int);
-extern void Memory_Delete(void*);
 s32 LifeFileStates_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         FileStates_Destroy((void *)arg0, 0);
@@ -860,7 +329,6 @@ void SeasonFileStates_Reset(void) {
     lbl_1_bss_7368[2] = 0;
 }
 
-extern u32 lbl_1_bss_7368[4];
 void SeasonFileStates_Set(u32 arg0, u32 arg1, u32 arg2) {
     if (arg2 >= 3) {
         arg2 = 0;
@@ -991,7 +459,6 @@ void RemoteFileState_Set(void *arg0, void *arg1) {
 }
 
 void* RemoteFileState_Get(void);
-extern void* lbl_1_bss_7378[];
 void* RemoteFileState_Get(void) { return lbl_1_bss_7378[0]; }
 
 int RemoteFileState_IsAnyGood(void) {

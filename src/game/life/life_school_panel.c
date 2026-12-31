@@ -4,53 +4,21 @@
 struct D6A40_Del {
     virtual ~D6A40_Del();
 };
-struct D890C_Holder {
-    D6A40_Del *object;
-};
 #pragma cplusplus reset
-typedef struct { s16 x; s16 y; } Vec2s_4096B0;
-extern s32 Season_GetEventDate(void *, s32);
-extern void RosterWork_End(void);
-extern void Season_SetDate(void);
-extern void Season_SetToday(void);
-extern s32 Season_GetUserTeam(void);
-extern void Season_GetTeamStadium(void);
-extern void Travel_SetPlace(void);
 extern void SurfBuilder_Clear(void *);
 extern s32 lbl_1_data_133318[14];
 extern void SurfBuilder_AddFromFile(void *, void *, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
-extern void UpdateTask_End_4B1C(void *);
-extern u8 lbl_1_data_1333E0[32];
-extern void UpdateTask_Create(void *);
-extern u8 lbl_1_data_13355C[60];
-void LifeStatsKind_Clear(void *arg0);
-extern u8 lbl_1_data_1336B0[64];
 extern void *Memory_New(u32);
 extern void *Pane_Create(void *);
 extern void *Picture_Create(void *);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void *TeamCellHolder_Destroy(void *, int);
 extern void Screen_AttachNode(void *, s32);
-extern void LifeCareerCard_InitValues(void *, void *);
-extern void LifeCareerCard_BuildParts(void *);
-void TeamCellHolder_InitNull(void *arg0);
-void *LifeCareerCard_Create(void *arg0);
-extern void *cardFile40B[10];
-typedef struct { s16 x, y; } Pos2s;
-extern const f32 lbl_1_rodata_29398[3];
 extern s16 *Layout_GetPlace(s32, s32);
 extern f32 Pane_GetWorldX(void *);
 extern f32 Pane_GetWorldY(void *);
-extern void *facePos40B[2];
 #pragma cplusplus on
-class VObj40C098 {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10(int);
-};
 class VObj408E18 {
 public:
     virtual void v08(int);
@@ -93,7 +61,6 @@ extern void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
 extern void Picture_Load(void *, s32, void *);
 extern void LifeSchoolPanel_PlaceCursor(void *);
 extern u32 lbl_1_data_133238[4];
-typedef struct { u8 pad[0x100]; } Elem408EA8;
 #pragma cplusplus on
 class VObj408EA8_134 {
 public:
@@ -120,18 +87,6 @@ extern void Vec_Subtract(f32 *, void *, void *);
 extern void Life_SetSchool(void);
 extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
-extern void UpdateTask_Destroy(void *, int);
-#pragma cplusplus on
-class VObj409CF8 {
-public:
-    virtual ~VObj409CF8();
-};
-class VObj634520 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20();
-};
-#pragma cplusplus reset
 extern void LifeInputPanel_Update(void *);
 extern void LifeInputPanel_Release(void *);
 extern void LifeInputPanel_Destroy(void *, int);
@@ -150,24 +105,7 @@ typedef struct {
     u8 unkA[6];
 } Data60AB0;
 
-extern void ModeData_Create(void*);
-extern u8 lbl_1_data_1334D0[40];
-extern u8 lbl_1_data_133488[72];
-extern void DayWork_Create(void*);
-extern u8 lbl_1_data_133400[32];
-extern void fn_1_544330(void*);
 extern s32 Pane_SetPosXY(void*);
-extern u16 Life_GetPlayerId();
-extern u16 LifeSeason_GetOakley(void);
-extern void RosterWork_Create(void*);
-extern u8 lbl_1_data_133420[40];
-
-typedef struct UnkFlags40A9 {
-    u32 unk0_0 : 4;
-    u32 unk0_4 : 1;
-    u32 unk0_5 : 1;
-    u32 unk0_6 : 26;
-} UnkFlags40A9;
 
 extern const Data60AB0 lbl_1_rodata_292C0[];
 void *LifeText_GetName(s32, s32);
@@ -180,15 +118,6 @@ extern void *Memory_NewInHeap(u32, int);
 extern void PitchChart_AttachTo(void *, void *);
 void LifeConditionGauge_Build(void *, void *);
 void *LifeConditionGauge_Create(void *arg0);
-extern s32 fn_1_5FEEF0(u16);
-extern void Math_ClearVec4(void *);
-extern u8 lbl_1_data_133744[60];
-extern void Screen_DetachNode(void *);
-#pragma cplusplus on
-struct V40D3C4Obj { virtual void vf08(int); };
-#pragma cplusplus reset
-void *LifePastPlayerOptions_Create(u8 *arg0);
-void LifePastPlayerOptions_Build(void *arg0);
 #pragma cplusplus on
 class VObj408C88 {
 public:
@@ -260,7 +189,6 @@ void *LifeSchoolPanel_Create(void *arg0) {
     return arg0;
 }
 
-extern void Memory_Delete(void *);
 /* Deletes the panel that asks what the new player did before: high school, college or other. */
 void *LifeSchoolPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {

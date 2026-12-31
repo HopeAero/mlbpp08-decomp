@@ -29,26 +29,17 @@ extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" void ProfileTable_GetRecord(s32);
 extern "C" s32 ProfileRecord_IsUsed(void);
 extern "C" s32 ProfileTable_GetSelectedRecord(void);
-extern "C" s32 fn_1_5097C4(void *);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
-extern "C" s32 Input_IsRightPressed(s32);
-extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void SeasonOwnPartPanel_Enter(void *, s32);
-extern "C" void SeasonOwnPartPanel_SaveOptions(void *);
 extern "C" void ListCursor_MoveLeft(void *);
 extern "C" void ListCursor_MoveRight(void *);
-extern "C" s32 Node_IsVisible(void *);
-extern "C" void SeasonOwnPartPanel_LoadOptions(void *);
 #pragma cplusplus reset
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
 
-s32 Text_GetSeasonText(s32);
 void HelpBox_SetText(void *, s32);
-void __ptmf_scall(void *);
 extern void *ProfileCardList_DestroyLink(void *, int);
 extern s32 ProfileCardList_CountLinks(void *);
 extern void ScrollBar_SetPosition(void *, int, int);
@@ -57,10 +48,6 @@ extern int ProfileMainMenu_GetTab(void *);
 extern void *Picture_Create(void *);
 typedef struct { s32 v[4]; } Rod16_517CC0;
 #pragma cplusplus on
-struct fn_1_515DA8_obj {
-    u8 pad[0x38];
-    void (fn_1_515DA8_obj::*pm)();
-};
 struct fn_1_516980_cls {
     virtual void vf08(s32 a);
 };
@@ -91,14 +78,6 @@ struct fn_1_5185DC_obj {
     u8 pad3[0x2C00 - 0x2B84];
     s32 f2C00;
 };
-struct fn_1_515A6C_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(void *a);
-};
 struct fn_1_518790_obj {
     fn_1_516448_cls base;
     u8 pad0[0x100 - 4];
@@ -124,18 +103,10 @@ struct fn_1_5184C0_obj {
     fn_1_5184C0_cls sub;
 };
 #pragma cplusplus reset
-extern void UpdateTask_Destroy(void *, int);
-extern void UpdateTask_Create(void *);
 extern void ListCursor_Create(void *);
 extern void ListCursor_Destroy(void *, s32);
-extern void *Memory_New(u32);
 extern void Task_Start(void *, void *, s32);
-extern void *QuickTurnMenu_Create(void *);
 extern void *memset(void *, int, unsigned long);
-typedef struct { s32 a, b, c; } Unk1443E8;
-extern Unk1443E8 lbl_1_data_1443E8[];
-extern u8 lbl_1_data_144400[32];
-extern void QuickTurnMenu_CopyStep(void *, Unk1443E8 *);
 extern void ProfileCardList_FreeLink(void *);
 extern unsigned char lbl_1_data_144580[24];
 void *ProfileCardList_CreateEnd(void *);
@@ -146,40 +117,20 @@ void *ProfileCardList_CreateItems(void *);
 extern void Picture_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern void* gMatchSeasonTotals[];
-s32 CursorFrame_IsBlinking(void *);
-s32 SeasonOwnPartPanel_IsReleased(void *);
-s32 SeasonOwnPartPanel_HasMoved(void *);
 void QuickTurnMenu_SetButtonFocus(void *, s32);
 void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_GetIndex(void *);
-void CursorFrame_SetSizeKind(void *, s32);
-void *Pane_GetPos(void *);
-void Pane_SetPos(void *, void *);
-void QuickTurnMenu_SetStep(void *, s32);
 s32 SeasonOwnPartPanel_IsUnchanged(void *);
-s32 SeasonOwnPartPanel_GetHelpTextId(void *);
-void SeasonOwnPartPanel_SetLocked(void *);
-void QuickTurnMenu_UpdateOptions(void *);
 #pragma cplusplus on
 
 #pragma cplusplus on
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-
 #pragma cplusplus reset
-
-#pragma cplusplus reset
-
-void SeasonOwnPartPanel_LoadOptions(void *);
-
-void SeasonOwnPartPanel_GetPlayerUnderCursor(void *);
 
 #pragma dont_inline on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma dont_inline reset
 #pragma cplusplus on
 extern "C" void HelpBox_SetLines(void *, s32);
@@ -194,9 +145,8 @@ extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(f32 *v) {
     v[0] = v[1] = v[2] = 0.0f;
     v[3] = 1.0f;
 }
-class V5161F0 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void set(f32 x, f32 y); };
 struct Q5161F0 { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern "C" { void *Screen_CreatePanel(void *, s32); void *Picture_AddFromFile(void *, s32, u32, s32); void *Picture_AddEmpty(void *); void *SeasonOwnPartPanel_New(void *, void *); void *CursorFrame_New(void *, s32); void SurfBuilder_Clear(void *); }
+extern "C" { void *CursorFrame_New(void *, s32); }
 #define AL ((void *(*)(s32))SurfBuilder_Create)
 #define DC ((void (*)(void *, s32, u32))SurfBuilder_AddFromFile)
 #define G ((void *(*)(void *, s32))SurfBuilder_Build)
@@ -209,14 +159,10 @@ extern "C" { void *Screen_CreatePanel(void *, s32); void *Picture_AddFromFile(vo
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 void ListCursor_InitLine(void *, s32, s32, s32);
 void Match_Start(void);
 void Match_RefreshFielders(void);
 extern u8 *gMatch;
-s32 Text_GetSeasonText(s32);
-void HelpBox_SetText(void *, s32);
-void __ptmf_scall(void *);
 #pragma dont_inline on
 #pragma cplusplus on
 
@@ -242,7 +188,6 @@ void DaySimulator_ResetMatch(void) {
 extern void Memory_Free(void*);
 extern void *Heap_Alloc(void *, s32, s32);
 extern u8 gMem1Heap[32];
-extern void *memset(void *, int, unsigned long);
 s32 Match_AllocateSeasonTotals(void) {
     if (gMatchSeasonTotals[0] != 0) {
         Memory_Free(gMatchSeasonTotals[0]);
@@ -265,14 +210,12 @@ void Match_FreeSeasonTotals(void) {
 
 extern void MenuScreen_Create(void *);
 extern void Pane_Create(void *);
-extern void ListCursor_Create(void *);
 extern void Slide_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *ProfileMainTab_Create(void *, int);
 void *ProfileMainTab_Destroy(void *, int);
 extern u8 lbl_1_data_144470[224];
 extern void *Memory_NewInHeap(s32, s32);
-extern void Task_Start(void *, void *, s32);
 void *ProfileMainMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
     *(void **)arg0 = lbl_1_data_144470;
@@ -614,8 +557,6 @@ void ProfileMainMenu_Update(void *arg0) {
     }
 }
 
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 #pragma dont_inline on
 void ProfileMainMenu_ChangeTab(void *arg0, s32 arg1) {
     ProfileMainMenu_RefreshTab(arg0);
@@ -627,12 +568,6 @@ void ProfileMainMenu_ChangeTab(void *arg0, s32 arg1) {
 struct Obj5174AC;
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" s32 Input_IsNextTabPressed(s32);
-extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" s32 Input_IsUpPressed(s32);
-extern "C" s32 Input_IsDownPressed(s32);
-extern "C" void ListCursor_MoveLeft(void *);
-extern "C" void ListCursor_MoveRight(void *);
 extern "C" void ProfileMainMenu_SelectProfile(void *);
 extern "C" void ProfileMainMenu_Cancel(Obj5174AC *);
 extern "C" void ProfileMainMenu_MoveUp(fn_1_5185DC_obj *);
@@ -887,7 +822,6 @@ s32 Input_IsWiiRemote(s32);
 void *Input_GetButtonPicture(s32, s32);
 void Screen_AddPictureAt(void *, s32, void *, s32, f32, f32);
 void *Screen_CreateButtonIcon(void *, s32);
-void *CursorFrame_New(void *, s32);
 void CursorFrame_SetSize(void *, f32, f32);
 void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 void YesNoWindow_SetText(void *, s32, s32, s32, s32);
@@ -954,7 +888,6 @@ extern "C" void ProfileMainMenu_BuildParts(void *page) {
 #pragma ppc_iro_level reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 s32 Scene_GetCurrent(void);
 s32 Scene_HasCursor(void *, s32);
@@ -1073,7 +1006,6 @@ void SurfBuilder_AddGroup();
 void *SurfBuilder_Build();
 void Pane_SetRoot(void *, s32);
 void Picture_SetData();
-typedef struct { u8 p0[0x100]; u8 sub[0x200]; void *res; u8 p1[0x10 - 4]; } S517D98;
 #pragma use_lmw_stmw on
 typedef struct Table517D98_1 { s32 v[4][4]; } Table517D98_1;
 __declspec(section ".rodata") static Table517D98_1 lbl_1_rodata_35F68 = { {{0x400015E0, 0x400012C8, 0x400848FC, 0x40084A4C},
@@ -1226,8 +1158,6 @@ extern "C" void ProfileMainMenu_BuildCards(u8 *self) {
 #pragma cplusplus reset
 #pragma fp_contract reset
 #pragma opt_strength_reduction reset
-
-
 
 void ProfileCardList_AddLink(void *, void *);
 void ProfileCardList_Add(void *arg0, void *arg1) {
@@ -1390,6 +1320,5 @@ void *ProfileCardList_DestroyLink(void *arg0, int arg1) {
     }
     return arg0;
 }
-
 
 const f32 lbl_1_rodata_35FE4[5] = { 34.0f, 118.0f, 512.0f, 328.0f, 0.0f };

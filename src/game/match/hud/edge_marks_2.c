@@ -26,7 +26,6 @@ extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 
-
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
@@ -66,9 +65,7 @@ extern void Pane_SetPosXY(void *, f32, f32);
 void Pane_Create(void *);
 void Picture_Create(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Destroy(void *, s32);
 extern void UpdateTask_Destroy(void*, int);
-extern void Memory_Delete(void*);
 void PitchChart_AttachTo(void *, void *);
 extern void *UpdateTask_Create(void *);
 
@@ -82,7 +79,6 @@ extern void *UpdateTask_Create(void *);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma inline_depth(0)
@@ -91,14 +87,10 @@ extern void *UpdateTask_Create(void *);
 
 #pragma use_lmw_stmw reset
 
-
 extern void __construct_array(void *, void *, void *, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -119,7 +111,6 @@ extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
 extern void Pane_SetX(void *, f32);
 extern void Pane_SetY(void *, f32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
@@ -128,25 +119,18 @@ extern "C" void Picture_SetData(void *, void *);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
-
 #pragma cplusplus reset
 
-
 void Pane_Destroy(void *, s32);
-void Picture_Destroy(void *, s32);
-void UpdateTask_Destroy(void*, int);
-void Memory_Delete(void *);
 #pragma cplusplus on
 class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
 #pragma cplusplus reset
 
@@ -183,18 +167,12 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 extern u8 *gField;
-extern void Picture_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
 #pragma cplusplus on
 extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus reset
-
 
 #pragma fp_contract off
 #pragma opt_common_subs off
@@ -218,7 +196,6 @@ extern "C" void Pane_SetY(void *, f32);
 #pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
 
-
 #pragma cplusplus on
 #pragma function_align 4
 
@@ -232,13 +209,6 @@ extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus reset
 #pragma function_align reset
 
-
-extern void Screen_AttachNode(void *, s32);
-
-
-extern void Pane_Create(void *);
-extern void Picture_Create(void *);
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 
@@ -255,13 +225,7 @@ extern void Picture_Create(void *);
 
 #pragma opt_common_subs reset
 
-
 extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void Pane_SetRoot(void *, s32);
-extern s16 *Layout_GetPlace(s32, s32);
 extern void Picture_Load(void *, s32, s32);
 extern void Picture_SetData(void *, void *);
 
@@ -271,13 +235,10 @@ extern void Picture_SetData(void *, void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 void *Scene_GetManager(void);
-
 
 #pragma function_align 4
 #pragma legacy_struct_alignment on
-extern u8 *gGameState;
 #pragma opt_optimizecontrolflow off
 #pragma use_lmw_stmw on
 
@@ -286,41 +247,34 @@ extern u8 *gGameState;
 #pragma legacy_struct_alignment reset
 #pragma function_align reset
 
-
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma always_inline on
 #pragma cplusplus reset
 
-
 #pragma always_inline reset
 #pragma inline_depth(smart)
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V9B0A4;
 #define C9B0A4(r, g, b, a) ((V9B0A4 *(*)(V9B0A4 *, f32, f32, f32, f32))Math_SetFourFloats)
 
 #pragma inline_depth(8)
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma fp_contract off
 
 #pragma fp_contract reset
 #pragma inline_depth(8)
-extern void Pane_SetPosXY(void *, f32, f32);
 #pragma fp_contract off
 
 #pragma fp_contract reset
 #pragma inline_depth(0)
 
 #pragma inline_depth(0)
-
 
 #pragma legacy_struct_alignment on
 #pragma use_lmw_stmw on
@@ -337,7 +291,6 @@ void PositionBadge_SetPosition(void *, void *);
 
 #pragma pop
 
-
 #pragma cplusplus on
 
 #pragma push
@@ -351,30 +304,21 @@ void Picture_Load(void *, s32, s32);
 
 #pragma pop
 
-
 #pragma cplusplus reset
-
 
 #pragma optimization_level 1
 #pragma optimization_level reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
-extern u8 *gMatch;
-extern u8 *gGameState;
-
 
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
 #pragma opt_lifetimes reset
 
-
 #pragma optimization_level 1
 #pragma optimization_level reset
-
 
 extern void *lbl_1_data_A958[];
 extern void *Text_GetLanguage(void);
@@ -782,7 +726,6 @@ extern "C" void EdgeMarks_DrawFielder(EdgeMarks *marks, s32 i, u32 fielder) {
 }
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 /* Hides the arrows and the names at the edge of the screen. */
 extern "C" void EdgeMarks_Hide(u8 *arg0) {
@@ -850,14 +793,10 @@ void Match_PrepareMenuData(void) {
     MatchSub_SaveBackup();
 }
 void CpuSub_UpdatePitcher(void);
-void MatchSub_SaveBackup(void);
 void *CommentaryTask_Get(void);
 void CommentaryTask_NoteMenBeforeChange(void *);
 void Match_SetMenuTeam(int);
 void Scene_RequestChange(u8 *, s32);
-void *Scene_GetManager(void);
-extern u8 *gMatch;
-extern u8 *gGameState;
 /* Opens the screen for a change that must be made: batter, runner, fielder or pitcher. */
 void Match_OpenChangeScreen(void) {
     s32 n, a, b;
@@ -916,7 +855,6 @@ void Match_OpenChangeScreen(void) {
     }
 }
 
-
 /* Asks for another scene of the game to start. */
 void Scene_RequestChange(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x404) = arg1;
@@ -967,7 +905,6 @@ void *PitchHistory_Create(void *self, s32 arg1) {
     *(s32 *)(p + 0x72DC) = 0;
     return p;
 }
-
 
 extern u8 lbl_1_data_A9D0[];
 #pragma use_lmw_stmw on
@@ -1038,7 +975,6 @@ extern "C" void *PitchHistory_Destroy(void *arg0, int arg1) {
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-void Pane_SetPosXY(void *, f32, f32);
 void Picture_Load(void *, s32, s32);
 #pragma cplusplus on
 extern "C" int Input_IsGroupRightPressed_7A150();

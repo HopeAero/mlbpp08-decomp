@@ -15,7 +15,6 @@ struct V57AC84 { virtual void v0(); virtual void v1(); virtual void v2(); virtua
 extern "C" V57AC84 *Season_GetMode(void);
 #pragma cplusplus reset
 
-
 extern void *PlayerTable_GetById(void *);
 extern void Memory_Delete(void *);
 extern void *Engine_GetSound(void);
@@ -65,12 +64,9 @@ extern void *Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline reset
 
-
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
-extern s32 Match_IsLeagueMode(void);
 
-extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 
@@ -97,7 +93,6 @@ extern s32 Match_IsLifeMode(void);
 
 #pragma dont_inline reset
 
-extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 class V578DtorObj { public: virtual ~V578DtorObj(); };
 class V578Obj { public: virtual void vf8(int); };
@@ -108,7 +103,6 @@ class V578Obj { public: virtual void vf8(int); };
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void __destroy_arr(void *, void *, s32, s32);
 
@@ -122,13 +116,10 @@ extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern u8 *SeasonScreen_GetCommonFileList(void);
 extern u8 *SeasonScreen_GetExtraFileList(void);
 extern void *Scene_GetManager(void);
@@ -208,7 +199,6 @@ struct VObj577 {
 };
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 class VObjC {
 public:
@@ -218,7 +208,6 @@ public:
     virtual void vf38(); virtual void vf3C(); virtual void vf40(s32);
 };
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -234,7 +223,6 @@ public:
 #pragma cplusplus reset
 #pragma legacy_struct_alignment on
 #pragma legacy_struct_alignment reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -557,9 +545,7 @@ extern "C" void SeasonScreen_Refresh(u8 *self) {
 
 extern void SeasonSceneAudio_UpdateCurrentScene(void);
 extern void Screen_UpdateLeave(void *);
-extern void MenuScreen_Refresh(void *);
 extern s32 SeasonSceneConfig_GetTransitionCode(void);
-extern void Scene_GetCurrent(void);
 void SeasonScreen_UpdateSceneAudio(void) {
     SeasonSceneAudio_UpdateCurrentScene();
 }
@@ -588,7 +574,6 @@ s32 SeasonScreen_HasSceneHelpMode(void) {
 
 extern void Screen_AddHelpLabel(void *, s32, s32, s32);
 extern void Screen_AddHelpButton(void *, s32, s32);
-extern void *SeasonSceneConfig_GetHelpButtons(void);
 #pragma cplusplus on
 extern "C" void SeasonScreen_GoBack(VObj577 *);
 extern "C" void SeasonScreen_GoToQueuedScene(VObj577 *);
@@ -672,11 +657,6 @@ extern "C" void SeasonScreen_GoToScene(VObj577 *arg0, void *arg1, s32 arg2) {
 #pragma cplusplus reset
 extern u8 *SeasonScreen_GetCommonFileList(void);
 extern u8 *SeasonScreen_GetExtraFileList(void);
-extern void *Scene_GetManager(void);
-extern void fn_1_DA864(void *, void *);
-extern void Scene_AddFile(void *, s32);
-extern s32 SeasonCharacter_GetFile(void *);
-extern void Screen_SetState(void *, s32);
 extern void fn_1_5779A8(void *, s32);
 #pragma cplusplus on
 /* Returns to the previous Season screen. */
@@ -733,9 +713,6 @@ void SeasonPictureList_AppendPicture(void *arg0, void *arg1) {
     SeasonPictureList_AppendToChunk(arg0, arg1);
 }
 
-void *Scene_GetManager(void);
-void Scene_GetCurrent(void);
-s32 SeasonSceneConfig_GetTransitionCode(void);
 void SeasonScreen_GetSceneHelpMode(void) {
     Scene_GetManager();
     Scene_GetCurrent();

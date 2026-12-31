@@ -20,7 +20,6 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
 
@@ -38,7 +37,6 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma dont_inline on
@@ -49,11 +47,9 @@ extern __declspec(section ".data") u32 gSeasonSettings;
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
@@ -70,18 +66,15 @@ extern __declspec(section ".data") u32 gSeasonSettings;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -91,25 +84,19 @@ extern __declspec(section ".data") u32 gSeasonSettings;
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_propagation off
@@ -120,7 +107,6 @@ extern __declspec(section ".data") u32 gSeasonSettings;
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma cplusplus  on
 extern "C" s32 Roster_CountPlayers(void *);
@@ -129,7 +115,6 @@ extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
@@ -140,7 +125,6 @@ extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
 #pragma cplusplus reset
 
@@ -153,26 +137,22 @@ extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma function_align 4
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma function_align 4
 #pragma function_align reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma function_align 4
@@ -188,12 +168,9 @@ extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 typedef struct Unk5BD834 {
     u32 a : 10;
@@ -201,9 +178,7 @@ typedef struct Unk5BD834 {
     u32 pad : 12;
 } Unk5BD834;
 
-
 extern void *Stats_CalcRate(u32, u32);
-
 
 f32 TeamRecord_CalcGamesBehind(s32 arg0, s32 arg1) {
     Unk5BD834 *q;
@@ -336,16 +311,11 @@ void *fn_1_5BE630(void *arg0) {
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-#pragma cplusplus  on
-#pragma cplusplus reset
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset

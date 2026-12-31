@@ -32,7 +32,6 @@ struct V1C2EBC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 extern u8 *gMatch;
 extern void Memory_Delete(void *);
 
-
 extern s32 SuccessMain_GetMarkedCommand(u8 *);
 
 extern s32 Rand_Range(s32);
@@ -46,12 +45,9 @@ extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 
-
 #pragma dont_inline on
 
-
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -61,23 +57,18 @@ extern s32 Input_IsLeftPressed(s32);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
 
-
 extern void Memory_Delete(void*);
-
 
 #pragma cplusplus on
 extern "C" void UpdateTask_OnMessage(void *, void *);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -125,11 +116,9 @@ extern "C" void UpdateTask_OnMessage(void *, void *);
 
 #pragma ppc_iro_level reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma cplusplus reset
 
@@ -144,7 +133,6 @@ extern "C" void UpdateTask_OnMessage(void *, void *);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma dont_inline off
 
@@ -167,13 +155,11 @@ extern "C" void UpdateTask_OnMessage(void *, void *);
 
 #pragma peephole reset
 
-
 #pragma peephole reset
 
 #pragma dont_inline reset
 
 #pragma cplusplus on
-
 
 struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
@@ -192,17 +178,13 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma dont_inline off
 #pragma dont_inline reset
 
-
 #pragma optimize_for_size reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -218,11 +200,9 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -245,7 +225,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -262,7 +241,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
@@ -271,20 +249,15 @@ extern "C" void Memory_Delete(void *);
 
 /* pieces of the scroll bar image: [vertical, horizontal][first end, middle, last end] */
 
-
 #pragma use_lmw_stmw reset
-
 
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
 
-
 void Memory_Delete(void *);
 
-
 extern void Memory_Delete(void *);
-
 
 extern void Sound_Post(s32);
 
@@ -312,14 +285,6 @@ extern "C" f32 Fade_GetOpacity(void);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
-extern s32 Input_IsAcceptPressed(s32);
-extern s32 Input_IsCancelPressed(s32);
-extern s32 Input_IsUpPressed(s32);
-extern s32 Input_IsDownPressed(s32);
-extern s32 Input_IsRightPressed(s32);
-extern s32 Input_IsLeftPressed(s32);
-
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -331,7 +296,6 @@ extern s32 Input_IsLeftPressed(s32);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 extern void SuccessMain_BlinkCursor(void);
 extern void* SuccessMain_Destroy(void* arg0, int arg1);
@@ -346,21 +310,17 @@ extern void SuccessWindow_StartSlide(void);
 extern void SuccessWindow_UpdateSlides(void);
 extern void UpdateTask_TryCast(void);
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" u8 Player_GetMainPosition(void *);
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -369,10 +329,8 @@ extern "C" u8 Player_GetMainPosition(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -387,10 +345,8 @@ extern "C" u8 Player_GetMainPosition(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma opt_propagation off
 
@@ -409,24 +365,18 @@ void* SuccessDataMenu_Get(void);
 /* Gives the View data screen, if it is open. */
 void* SuccessDataMenu_Get(void);
 
-
 extern void fn_800224D4(void*, int);
 
-
 extern void Sound_Post(s32);
-
 
 extern void* gSuccessMain[];
 void *SuccessMain_Create(void *);
 extern s32 SuccessStatusPanel_Get();
 M2C_UNK SuccessStatusPanel_Close();
 
-
 #pragma cplusplus on
 
-
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -435,13 +385,9 @@ M2C_UNK SuccessStatusPanel_Close();
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 #pragma dont_inline on
 #pragma dont_inline reset
-
-
-extern void* gSuccessMain[];
 
 void *SuccessStage_Get(void);
 
@@ -469,7 +415,6 @@ void *SuccessMain_Create(void *p) {
     return arg0;
 }
 
-extern void SuccessWindow_Destroy(void*, int);
 /* Closes the main screen of Success. */
 void* SuccessMain_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
@@ -766,7 +711,6 @@ s32 SuccessMain_UpdateExit(void *arg0) {
 extern s32 SuccessStatusPanel_Open(void *);
 extern void SuccessStatusPanel_Show(void);
 extern u8 lbl_1_bss_BA58[232];
-extern s32 gSuccessPhase;
 extern void Sound_Post(s32);
 extern void SuccessMain_HideCursor(void *);
 /* Closes the main screen. */
@@ -783,7 +727,6 @@ void SuccessMain_Release(void) {
     gSuccessMain[0] = 0;
 }
 
-extern s32 SuccessStatusPanel_Get();
 /* Shows the plate with the player's abilities. */
 void SuccessMain_ShowAbilityPlate(void *arg0) {
     s32 result = SuccessStatusPanel_Get();
@@ -1120,7 +1063,6 @@ void SuccessMain_PickOutings(void *arg0) {
     ((s32 (*)())SuccessMain_AddOuting)(p, 0x1A);
 }
 
-
 /* Prepares an entry of the menu with its starting place. */
 void SuccessMain_InitCommand(void *arg0, void *arg1, s32 arg2)
 {
@@ -1318,13 +1260,11 @@ namespace q1C306C { extern "C" struct G1C306C lbl_1_bss_BA58; }
 extern "C" s32 SuccessMain_GetCommandPlace(u8 *, s32);
 extern "C" void SuccessMain_HideParts(u8 *arg0);
 extern "C" void SuccessMain_ShowParts(u8 *arg0);
-extern "C" s32 SuccessMain_SpendCommand(void *arg0);
 extern "C" int SuccessStage_GetFaceLayer(void *arg0);
 extern "C" void *SuccessStage_GetScreenLayer(void *arg0);
 extern "C" void SuccessWipe_Start(u8 *arg0, u8 arg1);
 extern "C" void *SuccessTraining_Open(void *arg0);
 extern "C" void *SuccessTraining_Get(void);
-extern "C" void SuccessStage_PlayEvent(void *arg0, void *arg1);
 #pragma cplusplus reset
 
 /* Gives the command under the cursor. */

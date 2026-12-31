@@ -10,15 +10,12 @@ extern void MatchSub_BuildBenchList(void *, s32);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, s32);
 extern void Picture_SetData(void *, void *);
-extern u8 *Match_GetChangeState(void);
 extern void Screen_AttachNode(void *, void *);
 extern void Pane_SetRoot(void *, s32);
-
 
 typedef struct Unk24E004 {
     void* unk0;
 } Unk24E004;
-
 
 typedef struct Unk24DEB0SubVTable {
     u8 pad0[0x10];
@@ -33,7 +30,6 @@ typedef struct Unk24DEB0 {
     u8 pad0[0x3860];
     Unk24DEB0Sub unk3860;
 } Unk24DEB0;
-
 
 extern void MenuScreen_ShowSheet(void *);
 extern void MenuScreen_HideSheet(void *);
@@ -62,7 +58,6 @@ extern void Pane_SetPos(void *);
 #pragma dont_inline reset
 #pragma auto_inline off
 
-
 #pragma dont_inline off
 #pragma auto_inline off
 
@@ -72,7 +67,6 @@ extern void Pane_SetPos(void *);
 #pragma dont_inline reset
 
 #pragma function_align 4
-
 
 #pragma dont_inline off
 #pragma auto_inline off
@@ -104,7 +98,6 @@ extern void Pane_SetPos(void *);
 #pragma function_align reset
 
 #pragma dont_inline reset
-
 
 /* How good a pitcher is for a pitching job: the start of CpuSub_RateWarmUp and CpuSub_RateReliever. */
 
@@ -114,19 +107,12 @@ extern void Pane_SetPos(void *);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
-
-
-
-
-
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline off
 #pragma use_lmw_stmw on
@@ -140,7 +126,6 @@ extern void Pane_SetPos(void *);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -151,16 +136,12 @@ extern void Pane_SetPos(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -190,7 +171,6 @@ extern void Pane_SetPos(void *);
 
 #pragma ppc_iro_level reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -200,7 +180,6 @@ extern void Pane_SetPos(void *);
 
 #pragma dont_inline off
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -209,14 +188,11 @@ extern void Pane_SetPos(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma opt_propagation off
 #pragma opt_propagation reset
-
 
 #pragma dont_inline on
 
@@ -226,12 +202,8 @@ extern void Pane_SetPos(void *);
 #pragma opt_propagation reset
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
-
-void Picture_SetData(void *, void *);
-
 
 #pragma cplusplus on
 
@@ -247,13 +219,11 @@ void Picture_SetData(void *, void *);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma scheduling off
 
 #pragma scheduling reset
-
 
 #pragma dont_inline on
 
@@ -263,7 +233,6 @@ void Picture_SetData(void *, void *);
 
 #pragma opt_optimizecontrolflow reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -278,29 +247,24 @@ void Picture_SetData(void *, void *);
 
 #pragma dont_inline reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
-
 
 typedef struct { s32 x0; s32 x4; s32 x8; u8 padC[5]; u8 b11; u8 pad12[2]; void *x14; } P241B34;
 #define C241B34(p) ((P241B34 *)TeamPicker_GetEntry(p))
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
-
 
 #pragma cplusplus on
 extern "C" void Pane_SetClipping(void *, s32);
@@ -313,20 +277,15 @@ extern "C" void Pane_SetRect(void *, void *);
 
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
 
 extern void (Pane_SetPos)(void *);
 
 #pragma cplusplus reset
 
-
-extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, s32);
 
-
 #pragma dont_inline on
-
 
 #pragma optimize_for_size off
 
@@ -343,7 +302,6 @@ extern void Layout_LoadPoint(void *, s32, s32);
 s32 ListCursor_GetIndex(void *);
 void ListCursor_SetIndex(void *, s32);
 
-
 #pragma cplusplus on
 extern "C" {
 void Pane_GetWorldPos(void *, void *);
@@ -351,19 +309,16 @@ void Pane_GetWorldPos(void *, void *);
 }
 #pragma cplusplus reset
 
-
 #pragma push
 /* The next two belong right after CpuSub_RatePinchHitter, in the original file that comes before the text
  * sprites. They sit here until this file is split, because their float constants would move the
  * constants NameText_PlaceLetters uses. Move them back when splitting. */
 #pragma cplusplus on
 
-
 /* TeamCell_Build belongs right after TeamCell_CreateOtherIn; same reason as below. */
 #pragma cplusplus on
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 /* CpuSub_PickPinchRunners belongs right before CpuSub_PickPinchRunner; same reason as below. */
-
 
 #pragma dont_inline off
 #pragma use_lmw_stmw on
@@ -372,8 +327,6 @@ extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 /* CpuSub_PickWarmUps and its tables belong right before CpuSub_PickWarmUp; same reason as below. */
-
-
 
 #pragma dont_inline off
 #pragma use_lmw_stmw on
@@ -394,7 +347,6 @@ extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma pop
-
 
 #pragma cplusplus on
 extern "C" void *fn_1_1B450(void *);
@@ -510,8 +462,6 @@ void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
 void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_GetIndex(void *);
-#pragma cplusplus  on
-#pragma cplusplus reset
 #pragma inline_depth(8)
 #pragma dont_inline off
 
@@ -519,9 +469,7 @@ s32 ListCursor_GetIndex(void *);
 #pragma dont_inline reset
 #pragma opt_propagation reset
 
-
 #pragma cplusplus on
-
 
 extern "C" void ListCursor_InitLine(void *, s32, s32, s32);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
@@ -546,29 +494,20 @@ struct S249DC4 { u8 p0[0x4090]; void *o90[1]; u8 p1[0x44a0 - 0x4094]; void *a[2]
 
 #pragma opt_propagation reset
 
-
 #pragma cplusplus on
 #pragma opt_lifetimes off
 
 #pragma opt_lifetimes reset
 #pragma cplusplus reset
 
-
 extern s32 ListCursor_GetIndex(void *);
 
-
 #pragma cplusplus reset
-
-
-extern u8 *Match_GetChangeState(void);
-
 
 #pragma inline_depth(8)
 #pragma dont_inline off
 
 #pragma dont_inline reset
-
-extern int Match_GetRowMark(void *, int);
 
 extern int Match_GetRowMark(void *, int);
 
@@ -578,10 +517,6 @@ extern int Match_GetRowMark(void *, int);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
-extern u8 *Match_GetChangeState(void);
-
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -589,14 +524,12 @@ extern u8 *Match_GetChangeState(void);
 #pragma dont_inline off
 
 #pragma dont_inline reset
-
 
 #pragma always_inline on
 #pragma dont_inline off
 #pragma inline_depth(8)
 extern u8 Match_IsDhUsed(void);
 extern u8 Match_GetRowPlayerIndex(void *, u8);
-extern u8 *Match_GetChangeState(void);
 
 #pragma inline_depth reset
 #pragma dont_inline reset
@@ -614,15 +547,12 @@ extern u8 Match_GetRowPlayerIndex(void *, u8);
 #pragma inline_depth(8)
 extern u8 Match_IsDhUsed(void);
 extern u8 Match_GetRowPlayerIndex(void *, u8);
-extern u8 *Match_GetChangeState(void);
 
 #pragma inline_depth reset
 #pragma dont_inline reset
 #pragma always_inline reset
 
-
 #define SW24CBE8(a, b) { u8 tmp = (a); (a) = (b); (b) = tmp; }
-
 
 void MatchSub_BuildBenchList(void *, s32);
 #pragma opt_propagation off
@@ -634,7 +564,6 @@ void MatchSub_BuildBenchList(void *, s32);
 
 #pragma opt_propagation reset
 
-extern u8 *Match_GetChangeState(void);
 extern void *Match_GetFieldingTeam(void);
 extern int Lineup_CountStarters();
 extern u8 Match_GetRowPosition(void *, u8);
@@ -644,11 +573,9 @@ extern u8 Match_GetRowPosition(void *, u8);
 #pragma inline_depth reset
 #pragma dont_inline reset
 
-
 extern void *fn_1_1B450(void *);
 extern void fn_1_1B460(void *, s32);
 extern void *Engine_GetSound(void);
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -659,10 +586,7 @@ extern void *Engine_GetSound(void);
 #pragma cplusplus on
 extern "C" s32 DefenseSubMenu_CanLeave(void);
 
-extern "C" void MatchSub_FadeIfLeaving(void *);
-
 #pragma cplusplus reset
-
 
 Unk24E004 *FieldingSubMenu_Create(Unk24E004 *);
 
@@ -874,14 +798,10 @@ extern "C" void Pane_SetPosXY(void *, f32, f32);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void *fn_1_10D1C(void);
 extern "C" void ScrollBar_SetPos(void *, f32, f32);
-extern "C" void Pane_SetRect(void *, void *);
-extern "C" void Pane_SetRectTransformed(void *, s32);
-extern "C" void Pane_SetClipping(void *, s32);
 extern "C" u8 Match_IsDhUsed(void);
 extern "C" void *LineupColumn_New(void *, void *, s32, s32);
 extern "C" void *LineupColumn_GetSecondPicture(void *);
 extern "C" void *PlayerRow_New(void *, void *, s32, s32);
-extern "C" s16 PlayerPlate_GetHeight(void);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" s32 lbl_1_data_645E0[];
 extern "C" u8 lbl_1_bss_E9A0[];
@@ -1126,7 +1046,6 @@ extern "C" void FieldingSubMenu_FillLists(S24EA60 *self) {
     }
 }
 
-
 /* Displays a bench player's name and condition icon in a fielding sub list row. */
 extern "C" void FieldingSubMenu_FillBenchRow(void *arg0, Unk2472D4Sub *arg1, void *arg2) {
     void *p = Match_GetFieldingTeam();
@@ -1230,7 +1149,6 @@ extern "C" void FieldingSubMenu_DrawCursor(u8 *self) {
     ((void (*)(u8 *))FielderMenu_RefreshCards)(self);
 }
 #pragma opt_optimizecontrolflow reset
-
 
 extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" int LineupPick_IsActive(u8 *);
@@ -1511,11 +1429,7 @@ extern "C" void FieldingSubMenu_PressAccept(u8 *obj) {
     ((C24F7B0 *)obj)->vF0();
 }
 
-
-extern "C" int LineupPick_IsActive(u8 *);
-extern "C" int LineupPick_GetColumn(void *);
 extern "C" int LineupPick_GetIndex(void *);
-extern "C" void LineupPick_Clear(void *);
 extern "C" void ListCursor_SetIndex(void *, s32);
 extern "C" u8 Match_GetRowPlayerIndex(void *, u8);
 extern "C" u8 MatchSub_GetBenchRow(u8);
@@ -1654,7 +1568,6 @@ extern "C" void FieldingSubMenu_ClampBenchCursor(Unk24E0DC *arg0) {
 }
 
 #pragma opt_common_subs reset
-
 
 extern "C" void DefenseSubMenu_Build(void);
 extern "C" void DefenseSubMenu_LoadFiles(void);

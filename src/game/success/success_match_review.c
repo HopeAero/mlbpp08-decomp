@@ -1,7 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
 typedef void (*VF214AF8_0)(void *);
@@ -27,7 +26,6 @@ extern void SurfBuilder_AddGroupAt(s32, s32, s32, s16, s16);
 extern s16 *Layout_GetPlace(s32, s32);
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(s32, s32);
-
 
 extern u8 lbl_1_bss_E850[];
 extern u32 SuccessItem_IsOwned(void *, int);
@@ -56,9 +54,6 @@ extern void *PositionBadge_New(void *);
 extern void *NumberText_Create(void *, s32, s32);
 extern void SuccessOrderBoard_FillRow(void *, s32);
 extern void Picture_SetClipSides(void *, s32, s32, s32, s32);
-extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void PositionBadge_SetPosition(void *, u8);
-extern u32 SuccessMate_IsUsed(void *);
 extern u8 lbl_1_bss_BA58[];
 extern u8 Player_GetMainPosition(void *);
 extern u16 lbl_1_bss_93F0;
@@ -74,9 +69,7 @@ extern void Node_SetAlpha(void *, f32);
 extern void *SuccessVersus_Create(void *, s32, s32, s32, s32, s32, s32, s32);
 extern u8 *gMatch;
 
-
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
-
 
 #pragma dont_inline on
 
@@ -88,7 +81,6 @@ extern void *Math_SetRect(void *, f32, f32, f32, f32);
 
 #pragma fp_contract off
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -106,14 +98,12 @@ extern void *Math_SetRect(void *, f32, f32, f32, f32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma fp_contract reset
 
 extern void Memory_Delete(void*);
 
 #pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 
@@ -130,13 +120,11 @@ extern void Pane_Create(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 extern void *Player_GetSavedName(void *);
-
 
 #pragma dont_inline on
 
@@ -147,12 +135,10 @@ void Task_Start(void *, void *, s32);
 
 #pragma cplusplus on
 
-
 #pragma cplusplus on
 
 extern "C" s32 Player_GetId(...);
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -161,35 +147,27 @@ extern "C" s32 Player_GetId(...);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern u8 Player_GetMainPosition(void *);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 
@@ -199,21 +177,15 @@ extern "C" u8 Player_GetAptitude(u8 *, s32);
 
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 
-
 extern "C" void Pane_SetRoot(void *, int);
-
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 extern s8 Player_GetCatcherTrait(void *);
 extern u8 Player_GetPitcherRole(void *);
@@ -221,7 +193,6 @@ extern u8 Player_GetPitcherRole(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -230,12 +201,9 @@ extern u8 Player_GetPitcherRole(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 extern u8 lbl_1_bss_E854[4];
 
@@ -243,7 +211,6 @@ extern u8 lbl_1_bss_E854[4];
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
@@ -252,11 +219,9 @@ extern u8 lbl_1_bss_E854[4];
 
 #pragma dont_inline on
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
-
 
 #pragma optimization_level reset
 
@@ -270,40 +235,28 @@ extern u8 lbl_1_bss_E854[4];
 
 #pragma function_align reset
 
-
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 
-
 #pragma cplusplus reset
-
 
 #pragma opt_loop_invariants off
 
 #pragma opt_loop_invariants reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 extern s32 SuccessParam_GetAbility(void *arg0, s32 arg1);
-
 
 #pragma dont_inline on
 
@@ -311,35 +264,28 @@ extern s32 SuccessParam_GetAbility(void *arg0, s32 arg1);
 
 extern void Pane_SetPosXY(void *, f32, f32);
 
-
 #pragma optimization_level 0
 #pragma peephole off
 
 #pragma peephole reset
 #pragma optimization_level reset
 
-
 extern s16 lbl_1_bss_93F8;
 extern s16 lbl_1_bss_93FA;
 extern s16 lbl_1_bss_93FC;
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma function_align 4
 
-
 #pragma function_align reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 extern s32 SuccessOrderBoard_FadeBackground(void *, s32);
 extern s32 SuccessOrderBoard_Slide(void *, s32);
@@ -354,7 +300,6 @@ extern void SuccessOrderBoard_DestroyParts(void *);
 
 void ScrollBar_SetPosition(void *, s32, s32);
 extern void * gSuccessVersus[2];
-
 
 /* Clears the parts of the line-up board. */
 void SuccessOrderBoard_Init(void *arg0) {
@@ -588,7 +533,6 @@ extern "C" void SuccessOrderBoard_Build(void *arg0) {
 }
 #pragma cplusplus reset
 
-
 /* Darkens or clears the background behind the board. */
 s32 SuccessOrderBoard_FadeBackground(void *arg0, s32 arg1) {
     s16 *p = (s16 *)arg0;
@@ -778,7 +722,6 @@ extern "C" void SuccessOrderBoard_FillRow(void *arg0, s32 k) {
 }
 #pragma cplusplus reset
 
-
 extern void SuccessMatchReview_LearnAbilities(void *);
 extern s32 SuccessMatchReview_UpdateHittingZones(void *);
 extern s32 SuccessMatchReview_CalcOpinion(void *);
@@ -868,7 +811,6 @@ void SuccessMatchReview_CopyPitcherBatting(void *arg0) {
         d[0x1C9] = (u32)((F10 *)lbl_1_bss_E820)->v >> 1;
     }
 }
-
 
 /* Works out the experience points of the match by the rival, the date and the result. */
 void SuccessMatchReview_CalcExperience(void *arg0) {
@@ -1385,7 +1327,6 @@ v += d[0x1CB] * 2;
     return 0;
 }
 
-
 /* Gives the message for an ability earned in a match. */
 s32 SuccessMatchReview_GetAbilityMessage(void *arg0, u32 id) {
     s32 r = 0;
@@ -1592,7 +1533,6 @@ s32 SuccessMatchReview_UpdateHittingZones(void *arg0) {
 }
 #pragma use_lmw_stmw reset
 
-
 /* Works out how much the player impressed with his play. */
 s32 SuccessMatchReview_CalcOpinion(void *arg0) {
     u8 *x = *(u8 **)(gMatch + 0x1A0AC);
@@ -1739,9 +1679,7 @@ void* SuccessVersus_Get(void) { return gSuccessVersus[0]; }
 extern "C" void *SuccessVersus_Create(void *arg0, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 

@@ -1,9 +1,7 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
-
 
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
 void Math_ClearVec4(void *);
@@ -98,29 +96,21 @@ void* SeasonMessage_GetQueue(void);
 #define N_L(n) (*(u8 **)((n) + 0x150))
 #define N_R(n) (*(u8 **)((n) + 0x154))
 
-
 extern void *Memory_New(u32);
-
-
-extern void Memory_Delete(void*);
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 extern "C" void Window_SetImmediateDraw(void *, int);
@@ -139,7 +129,6 @@ extern "C" void PlayerNameCard_PlacePartsAt(void *, u8 *, void *);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 struct Obj64A8B8 {
     char pad0[0x2BE8]; s32 m2BE8;
@@ -148,75 +137,58 @@ typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 
 #pragma cplusplus reset
 
-
 s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 extern void YesNoWindow_Open(void *, s32, s32);
 
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma function_align 4
 
 #pragma function_align reset
-
 
 #pragma push
 #pragma dont_inline on
@@ -230,19 +202,15 @@ s32 Rect_GetHeight(void *);
 
 #pragma pop
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
@@ -252,7 +220,6 @@ extern "C" void Pane_SetRoot(void *, int);
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -265,26 +232,27 @@ extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 extern unsigned int Node_IsVisible(void *);
 extern s32 Input_IsAcceptPressed(s32);
-
 
 #pragma push
 #pragma use_lmw_stmw on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void Memory_Delete(void *);
 
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
 
 #pragma use_lmw_stmw on
 
@@ -292,23 +260,13 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
+#pragma dont_inline reset
 
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
@@ -316,31 +274,22 @@ void Sound_PlayEffect(void *, s32);
 void Math_ClearVec4(void *);
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V656008 { s32 a[4]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
-
-
-extern void TalkLog_SetEnabled(void *, s32);
-void* TalkLog_Get(void);
-
 
 #pragma dont_inline on
 
@@ -354,9 +303,7 @@ extern s32 Input_IsDeletePressed(s32);
 extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void *TalkLog_Get(void);
 extern void Screen_SetState(void *, int);
-extern unsigned int Node_IsVisible(void *);
 extern void Sound_PlayEffect(void *, s32);
 extern void *Engine_GetSound(void);
 extern void OfficeMenu_UpdateHelp(u8 *);
@@ -417,17 +364,13 @@ void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     OfficeMenu_UpdateHelp(p);
 }
 
-
 #pragma dont_inline reset
 
 extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-extern void YesNoWindow_Open(void *, s32, s32);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -437,15 +380,12 @@ extern "C" void Pane_SetRoot(void *, int);
 
 #pragma cplusplus reset
 
-
 void *Memory_New(u32);
-
 
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -453,7 +393,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 extern "C" s32 Input_IsLeftPressed(s32);
@@ -470,17 +409,14 @@ extern "C" void Screen_SetState(void *, int);
 #undef B658
 #undef C658
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -488,21 +424,17 @@ struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma use_lmw_stmw on
 
-
 #pragma function_align 4
 
 #pragma function_align reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
@@ -510,7 +442,6 @@ struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -519,16 +450,13 @@ struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -544,23 +472,19 @@ extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 #undef p
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma optimize_for_size on
@@ -576,9 +500,7 @@ struct V65D0CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma pop
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 
@@ -586,29 +508,11 @@ struct V65D0CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -616,9 +520,19 @@ struct V65D0CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
 
 #pragma dont_inline on
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma cplusplus on
 struct Obj65FC00 {
@@ -628,7 +542,6 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 #pragma cplusplus reset
 
-
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma dont_inline off
@@ -637,13 +550,11 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 #pragma opt_optimizecontrolflow reset
 #pragma inline_depth(smart)
 
-
 #pragma inline_depth(8)
 #pragma dont_inline off
 
 #pragma dont_inline reset
 #pragma inline_depth(smart)
-
 
 #pragma cplusplus on
 
@@ -653,9 +564,7 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -663,7 +572,6 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
-
 
 extern void Screen_SetState(void *, int);
 
@@ -675,19 +583,15 @@ static inline void v08661980(void *p, s32 a) { ((V661980 *)p)->v08(a, 0); }
 
 #undef G
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 struct Buf6621EC { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
@@ -698,24 +602,19 @@ struct V6635A8 { s32 a[4]; } __attribute__((aligned(16)));
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -727,11 +626,9 @@ void SeasonScreen_OpenHelpOverlay(void *);
 #define O664888 (*(void **)(arg0 + 0x2B98))
 #undef O664888
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsRightPressed(s32);
@@ -740,12 +637,10 @@ extern s32 Input_IsRightPressed(s32);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -765,7 +660,6 @@ struct V6662EC { s32 a[4]; } __attribute__((aligned(16)));
 #pragma pop
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma dont_inline on
@@ -777,7 +671,6 @@ struct V6662EC { s32 a[4]; } __attribute__((aligned(16)));
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -788,7 +681,6 @@ struct V6662EC { s32 a[4]; } __attribute__((aligned(16)));
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -802,7 +694,6 @@ struct V6662EC { s32 a[4]; } __attribute__((aligned(16)));
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
 
 #pragma function_align 4
@@ -814,7 +705,6 @@ struct V6662EC { s32 a[4]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -828,7 +718,6 @@ void *Text_GetSeasonText(s32, s32);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
@@ -836,16 +725,13 @@ void *Text_GetSeasonText(s32, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 #define DEL_66AECC(p) if (p) { delete p; p = 0; }
 
 #pragma cplusplus reset
 
-
 extern void TeamEntryMenu_PlaceSelectionCursor(void *, s32);
 extern void ListCursor_SetIndex(void *, s32);
-
 
 extern u8 *Arrange_GetSlot(s32);
 #pragma dont_inline on
@@ -913,21 +799,15 @@ void (fn_1_66B5F4)(u8 *p) {
     }
 }
 
-extern void TeamGrid_SetCursorInUse(void *, s32);
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
-extern s32 Input_IsMinusPressed(s32);
-
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -944,11 +824,9 @@ extern s32 Input_IsMinusPressed(s32);
 #pragma cplusplus reset
 #pragma opt_lifetimes reset
 
-
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
@@ -960,9 +838,7 @@ extern s32 Input_IsMinusPressed(s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -972,16 +848,13 @@ extern s32 Input_IsMinusPressed(s32);
 
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -990,37 +863,29 @@ extern s32 Input_IsMinusPressed(s32);
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma legacy_struct_alignment on
 
 #pragma legacy_struct_alignment reset
 
-
 #pragma legacy_struct_alignment on
 
 #pragma legacy_struct_alignment reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -1028,12 +893,9 @@ extern s32 Input_IsMinusPressed(s32);
 
 #define FN676860_ARG2 s32
 
-
 #pragma dont_inline on
 
-
 #pragma cplusplus on
-
 
 #pragma opt_optimizecontrolflow off
 
@@ -1043,7 +905,6 @@ extern s32 Input_IsMinusPressed(s32);
 
 #pragma dont_inline reset
 
-
 #pragma peephole off
 
 #pragma peephole reset
@@ -1052,7 +913,6 @@ extern s32 Input_IsMinusPressed(s32);
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -1182,7 +1042,6 @@ extern "C" void SeasonTextRollAwardsPanel_Build(void *self_) {
 #pragma legacy_struct_alignment reset
 #pragma pop
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void SeasonTextRollAwardsPanel_Fill(u8 *arg0, int arg1) {

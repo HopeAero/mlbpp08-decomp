@@ -8,8 +8,6 @@ void *LifeFacePicker_Create(void *);
 void LifeFacePicker_Build(void *);
 extern s32 lbl_1_data_13B2A8;
 extern s32 lbl_1_data_13B2D8;
-extern s32 lbl_1_data_13B2C0[6];
-extern s32 lbl_1_data_13B2E0[2];
 void Layout_LoadPoint(void *, s32, s32);
 void Math_CopyVec4_F118(void *, void *);
 extern void *lbl_1_data_13B2F0[];
@@ -211,7 +209,6 @@ void *Life_AddBaby(void) {
     return 0;
 }
 
-
 u8 Life_GetSpouseLook(s32 arg0) {
     s32 i;
     u8 *p;
@@ -347,7 +344,6 @@ void LifeFacePicker_BuildPanel(void *arg0) {
 }
 
 #pragma cplusplus reset
-
 
 extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);

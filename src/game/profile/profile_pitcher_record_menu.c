@@ -10,38 +10,13 @@ struct Page_5203B4;
 extern "C" void ProfilePitcherRecordMenu_BuildTable(Page_5203B4 *);
 #pragma cplusplus reset
 s32 Team_GetByListPlace();
-extern unsigned int lbl_1_data_145128[4];
-void ProfileStepList_ClearLinks(void *);
-s32 ProfileStepList_DestroyEnd(s32, int);
 extern int Memory_Delete(void *);
-void Screen_ClearHelpBar(void *);
 void Screen_AddHelpItem(void *, s32);
-void Screen_AddHelpButton(void *, s32, s32);
-void Screen_FinishHelpBar(void *);
-s32 ProfileTable_GetRecord(s32);
-s32 ProfileRecord_IsUsed(void);
-#pragma cplusplus on
-class Fn51F124Del { public: virtual ~Fn51F124Del(); };
-#pragma cplusplus reset
-void ListCursor_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void MenuScreen_Destroy(void *, s32);
 #pragma cplusplus on
-struct V523694 { virtual void vf08(); virtual void vf0C(); virtual s32 vf10(); };
-struct V5236F8 { virtual void vf08(); virtual s32 vf0C(); };
-struct V52373C { virtual void vf08(int); };
 struct V522EF0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); u8 pad[0xFC]; };
 #pragma cplusplus reset
-typedef struct VObj522EF0 {
-    struct VTab522EF0 {
-        void *pad0;
-        void *pad4;
-        void (*f08)(struct VObj522EF0 *, s32);
-        void *padC;
-        void (*f10)(struct VObj522EF0 *, s32);
-    } *vt;
-    u8 pad[0xFC];
-} VObj522EF0;
 #pragma cplusplus on
 struct V518CCC {
     virtual void vf08(); virtual void vf0C();
@@ -62,56 +37,10 @@ struct V518CCC {
     u8 pad2[4];
     s32 m4370;
 };
-struct V51F334 {
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
-    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C();
-    virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C();
-    virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C();
-    virtual void vf60(); virtual void vf64(); virtual void vf68(); virtual void vf6C();
-    virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C();
-    virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C();
-    virtual void vf90(); virtual void vf94(); virtual void vf98(); virtual void vf9C();
-    virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC();
-    virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(s32, s32);
-    u8 pad4[0x2934];
-    u8 m2938[0x378];
-    void *m2CB0;
-    void *m2CB4;
-    f32 m2CB8;
-    f32 m2CBC;
-    f32 m2CC0;
-    f32 m2CC4;
-};
 #pragma cplusplus reset
-s32 ListCursor_GetColumn(void *);
-s32 ListCursor_GetRow(void *);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
-void *Profile_GetText(s32);
-extern s32 gProfileRecordScenes[7];
-extern s32 gProfileRecordHelp[7];
-typedef struct VObj518CCC {
-    struct VTab518CCC {
-        u8 pad[0xC0];
-        void (*fC0)(struct VObj518CCC *, s32, s32);
-    } *vt;
-    u8 pad[0x4364];
-    s32 m4368;
-    u8 pad2[4];
-    s32 m4370;
-} VObj518CCC;
-extern u8 gProfilePitchingFiles[68];
-void *ProfileFielderRecordMenu_Create(void *);
-extern u32 lbl_1_data_144B80[];
 extern void StretchBar_SetAxis(void *, s32);
 extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
 extern void StretchBar_SetWidth(void *, f32);
-void *Memory_NewInHeap(s32, s32);
-void *ProfileBattingMenu_Create(void *);
-extern void Task_Start(void *, void *, s32);
 extern void NumberText_SetValue(void *, u32, s32, s32);
 void MenuScreen_Init(void *);
 void fn_1_E4D1C(void *);
@@ -120,64 +49,29 @@ void *ProfilePitcherRecordMenu_Create(void *);
 void MenuScreen_Create(void *);
 extern void Pane_Create(void *, void *);
 extern void *ProfileTable_GetSelectedRecord(void);
-extern u8 lbl_1_data_144AA0[224];
-extern const f32 lbl_1_rodata_36220;
-void ListCursor_Create(void *);
 void __construct_array(void *, void *, void *, s32, s32);
 void Picture_Create(void *);
 void Picture_Destroy(void *, s32);
-s32 Scene_LoadCursor(void *, s32, s32);
-void ListCursor_InitGrid(void *, s32, s32, s32, s32);
-extern u8 lbl_1_data_145030[248];
-void ProfileRecord_Create(void *);
-void *ProfileStepList_CreateItems(void *);
-void Player_Create(void *);
-void Player_Destroy(void *, s32);
-extern u8 lbl_1_data_144D18[224];
-extern u8 lbl_1_data_1445B0[224];
-extern const f32 lbl_1_rodata_36298;
 
-extern u8 packs518C28[68];
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
-void *ProfileMemorialMenu_Create(void *);
-void *ProfilePitchingMenu_Create(void *);
-extern u8 lbl_1_data_1447FC[220];
-extern void *lbl_1_data_144690[];
 s16 *Layout_GetPlace(s32, void *);
 void Pane_SetPosXY(void *, f32, f32);
 
 #pragma use_lmw_stmw on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
 extern void MenuScreen_Build(void *);
 
 #pragma use_lmw_stmw on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma use_lmw_stmw reset
-
-extern void *Engine_GetFiles(void);
-extern void FileLoader_AreLoaded(void *, void *);
-
-extern u8 gProfilePitchingFiles[68];
 
 extern void Pane_Destroy(void *, s32);
 #pragma use_lmw_stmw on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma use_lmw_stmw reset
-
-extern u8 gProfileBattingFiles[68];
-
-void *ProfileBattingMenu_Create(void *);
-
-extern u8 helpTexts_51D068[68];
 
 #pragma use_lmw_stmw on
 
@@ -192,46 +86,15 @@ extern u8 helpTexts_51D068[68];
 #pragma cplusplus reset
 
 #pragma cplusplus on
-
-#pragma cplusplus reset
-#pragma cplusplus on
 #pragma fp_contract off
 extern "C" {
-void ProfileFielderRecordMenu_ShowStat(void *arg0, void *arg1, u32 arg2, s32 arg3);
 void Node_SetAlpha(void *, f32);
 f32 Node_GetAlpha(void *);
 void Pane_SetPosXY(void *, f32, f32);
 }
-class Obj51EA14 {
-public:
-    virtual void f8();
-    virtual void fC();
-    virtual void f10(s32 a);
-};
-struct G51EA14 {
-    u8 p0[0x2938];
-    u32 tbl[32][19];
-    u8 p1[0x7FA0 - 0x2938 - 32 * 0x4C];
-    Obj51EA14 *obj[11][7];
-};
 
 #pragma fp_contract reset
 #pragma cplusplus reset
-
-
-extern void NumberText_SetRateToOne(void *, u16, s32);
-extern void NumberText_SetSlugging(void *, u16, s32);
-extern void NumberText_SetAverage(void *, u16, s32);
-extern void NumberText_SetRateToFive(void *, u16, s32);
-void *ProfileRecordsMenu_Create(void *arg0);
-void *ProfileFielderRecordMenu_Create(void *arg0);
-extern u32 lbl_1_data_144B80[];
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u8 packs_51F064[68];
 
 #pragma fp_contract off
 
@@ -470,8 +333,6 @@ extern "C" void *ProfilePitcherRecordMenu_Destroy(Screen51FA18 *self, s32 kind) 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
-
 void ProfilePitcherRecordMenu_Init(void *arg0) {
     MenuScreen_Init(arg0);
 }
@@ -535,7 +396,6 @@ void ProfilePitcherRecordMenu_Build(void *self_) {
     ((void (*)(void *, s32))Screen_SetState)(self, 5);
 }
 #pragma use_lmw_stmw reset
-
 
 void ProfilePitcherRecordMenu_CopyStats(u8 *arg0, u8 *__restrict arg1) {
     *(s32 *)(arg0 + 0x0) = *(s32 *)(arg1 + 0x0);
@@ -693,7 +553,6 @@ extern "C" void ProfilePitcherRecordMenu_Update(Page_5203B4 *self) {
     ScrollBar_SetPosition(self->barAcross, self->column + self->columnStep + 4, 0);
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" s32 ProfilePitcherRecordMenu_SelectOption(V518CCC *arg0) {
@@ -962,10 +821,6 @@ extern "C" void ProfilePitcherRecordMenu_BuildTable(Page_5203B4 *self) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
-extern void StretchBar_SetAxis(void *, s32);
-extern void StretchBar_LoadPictures(void *, s32, u32, u32, u32);
-extern void StretchBar_SetWidth(void *, f32);
 void ProfilePitcherRecordMenu_SetBar(void *arg0, void *arg1, s32 arg2, f32 arg3) {
     if (arg1 != 0) {
         StretchBar_SetAxis(arg1, 0);
@@ -994,9 +849,7 @@ extern "C" void ProfilePitcherRecordMenu_ShowVisibleRows(u8 *arg0) {
 #pragma cplusplus reset
 extern f32 Node_GetAlpha(void *);
 extern void Node_SetAlpha(void *, f32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void ProfilePitcherRecordMenu_ShowStat(void *arg0, void *arg1, u32 arg2, s32 arg3);
-extern void NumberText_SetValue(void *, u32, s32, s32);
 typedef struct B521824 { u8 p[0x100]; } B521824;
 typedef struct S521824 {
     u8 p0[0x2938];
@@ -1118,10 +971,7 @@ extern "C" void ProfilePitcherRecordMenu_StartScroll(void *arg0, s32 way) {
 }
 #pragma cplusplus reset
 
-
-
 extern void NumberText_SetEra(void *, u16, s32);
-extern void NumberText_SetValue(void *, u32, s32, s32);
 void ProfilePitcherRecordMenu_ShowStat(void *arg0, void *arg1, u32 arg2, s32 arg3) {
     if (arg3 == 11) {
         NumberText_SetEra(arg1, arg2, 0);
@@ -1131,10 +981,6 @@ void ProfilePitcherRecordMenu_ShowStat(void *arg0, void *arg1, u32 arg2, s32 arg
         NumberText_SetValue(arg1, arg2, 1, 0);
     }
 }
-
-void *Memory_NewInHeap(s32, s32);
-void *ProfileRemoteMenu_Create(void *);
-extern void Task_Start(void *, void *, s32);
 
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);

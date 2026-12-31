@@ -60,7 +60,6 @@ extern void Model_ShowHeadgear(u8 *, s32);
 extern void __destroy_arr(void *, void *, int, int);
 int Piece_Destroy(int arg0, int arg1);
 
-
 typedef struct Unk8003E330 {
     void* unk0;
     s32 unk4;
@@ -193,7 +192,6 @@ extern "C" void RenderState_SetBlend(void *, int);
 #pragma cplusplus reset
 extern void *lbl_1_data_266C8[4];
 
-
 #pragma cplusplus on
 extern "C" inline void refresh169AE4(u8 *self)
 {
@@ -211,13 +209,11 @@ static inline f32 *setVec169AE4(f32 *v, f32 x, f32 y, f32 z)
     return v;
 }
 
-
 extern const f32 lbl_1_rodata_12E28[];
 static inline f32 degToRad169AE4(f32 deg)
 {
     return (*(const f32 *)lbl_1_rodata_12E28) * deg;
 }
-
 
 typedef struct Vec16FA40 { f32 x, y, z; u8 pad[32]; } Vec16FA40;
 extern int Node3D_IsChanged(void *);
@@ -233,11 +229,9 @@ extern void Anim_StartMotion(u8 *arg0, int arg1, int arg2, int arg3, int arg4);
 extern void Anim_SetMotion(void *, int, int, int, int);
 extern void *lbl_1_data_263B8[];
 
-
 extern void Shadow_SetLightDir(void *);
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -245,7 +239,6 @@ extern void Shadow_Destroy(void *, int);
 extern void ModelNode_Destroy(void *, int);
 extern void Model_AttachPieces(void *);
 extern void Anim_SetHeadTilt(u8 *, f32);
-
 
 /* Whether the characters show their own faces, hair and accessories; if not, all have the blank face. */
 int Model_AreFacesOn(void) {
@@ -702,7 +695,6 @@ int Model_IsUniformReady(u8 *arg0) {
 }
 
 extern void Model_SetPiecesVisible(void *, int);
-extern int Model_IsVisible(void *);
 #pragma cplusplus on
 struct VObj16745C {
     virtual void vf08();
@@ -1812,7 +1804,6 @@ extern s32 Look_GetLifeEyeColorPicture(s32);
 extern void *Look_GetFaceEntry(s32);
 extern s32 Look_GetEyeColorFile(void);
 extern s32 Look_GetEyeColorPicture(s32);
-extern void PieceSlot_SetPicture(void *, void *, s32);
 extern void PieceSlot_SetPalette(void *, void *, s32);
 /* Loads the picture of a character's face for the present expression, with its skin and eye colours. */
 void Model_LoadFace(u8 *arg0) {
@@ -1984,14 +1975,8 @@ extern void Model_ShowChestPiece(u8 *, s32);
 extern void Model_ShowFielderHands(u8 *);
 extern void Model_ShowCatcherHands(u8 *);
 void Anim_SetHeadTiltOn(char *, char);
-extern void Model_ShowBeard(u8 *, s32);
-extern void Model_ShowGlasses(u8 *, s32);
-extern void Model_ShowRightEarring(u8 *, s32);
-extern void Model_ShowLeftEarring(u8 *, s32);
-extern void Model_ShowHair(u8 *, s32, s32);
 extern void Model_SetSpecialCapOffset(void *, f32 *, f32 *, f32 *);
 extern void Model_SetSpecialMaskOffset(void *, f32 *, f32 *, f32 *);
-extern const f32 lbl_1_rodata_12E28[];
 /* Puts the cap, helmet, hands and pieces on a special character of Success, by his role. */
 void Model_DressSuccessCharacter(u8 *self)
 {
@@ -3279,7 +3264,6 @@ void FieldModel_AddMotion(void *arg0, int arg1, int arg2, int arg3) {
     }
 }
 #pragma use_lmw_stmw reset
-extern void Anim_Clear(void *);
 /* Gets which motion a character of the field is making. */
 u16 FieldModel_GetMotion(void *arg0, int arg1, int arg2) {
     if (arg2 == 2) {
@@ -3358,10 +3342,6 @@ void *FieldBat_Destroy(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" VObj16683C *RenderState_Create(void);
-extern "C" void RenderState_SetLighting(void *, int);
-extern "C" void RenderState_SetCulling(void *, int);
-extern "C" void ModelNode_SetShaderMode(void *, int);
 extern "C" void *FileData_LoadModel(s32, s32);
 /* Loads the whole bat of the plays in the field. */
 extern "C" int FieldBat_Init(VObj16683C *arg0) {
@@ -3742,7 +3722,6 @@ void BatModel_SetType();
 void BatModel_SetShadow(void *arg0, s32 arg1);
 void Model_SetShadowVisible(void *arg0, s32 arg1);
 void BatModel_SetShadowHeight(void *, f32);
-void Model_SetShadowHeight(void *arg0, f32 arg1);
 void BatModel_SetSide(void *arg0, s32 arg1);
 void Model_SetSide(void *arg0, s32 arg1);
 /* Chooses the hand of the character of a menu scene, also for its bat. */
@@ -3773,7 +3752,6 @@ void CharacterViewModel_SetShadowHeight(void *arg0, f32 arg1) {
 }
 
 void BatModel_SetShadowDirection(void *arg0);
-void Model_SetShadowDirection(void *arg0, s32 arg1);
 /* Tells which way the light comes from for the character of a menu scene and its bat. */
 void CharacterViewModel_SetShadowDirection(void *arg0, s32 arg1) {
     BatModel_SetShadowDirection((u8 *)arg0 + 0x1C20);
@@ -4298,7 +4276,6 @@ void *Look_GetHairPiece(void *arg0) {
 }
 #pragma opt_propagation reset
 
-
 /* Keeps which beard a character has. */
 void Look_SetBeard(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x38) = arg1;
@@ -4542,7 +4519,6 @@ int Look_GetHairPlace(char *self) {
     return ((int (*)[4])(*(char **)(self + 4) + 0x14E4))[style][part];
 }
 #pragma opt_propagation reset
-
 
 /* Tells in which of the pictures of the beard its colour goes. */
 int Look_GetBeardPlace(char *self) {
@@ -5174,7 +5150,6 @@ void BatModel_UpdateBrokenShadow(u8 *arg0) {
     }
 }
 
-
 /* Each frame changes the model of the bat if its state, hand or type has changed. */
 void BatModel_Update(u8 *arg0);
 #pragma cplusplus on
@@ -5210,14 +5185,11 @@ extern "C" void BatModel_Init(u8 *self, s32 light, s32 shines);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 
 extern void Model_SetMittShape(void *, int);
-
 
 extern void Model_SetSide();
 extern void Memory_Delete(void *);
@@ -5225,10 +5197,8 @@ extern void __destroy_arr(void *, void *, int, int);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma push
 #pragma inline_depth(0)

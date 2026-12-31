@@ -50,9 +50,6 @@ extern void TextBase_Destroy(void *, s32);
 extern void *Memory_NewInHeap(int, int);
 extern void Memory_DeleteArray(void *);
 
-
-extern void Memory_Delete(void *);
-
 #pragma auto_inline off
 
 #pragma auto_inline reset
@@ -68,7 +65,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline reset
 #pragma auto_inline off
 
-
 #pragma dont_inline off
 #pragma auto_inline off
 
@@ -78,7 +74,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline reset
 
 #pragma function_align 4
-
 
 #pragma dont_inline off
 #pragma auto_inline off
@@ -110,7 +105,6 @@ extern void Memory_Delete(void *);
 #pragma function_align reset
 
 #pragma dont_inline reset
-
 
 /* How good a pitcher is for a pitching job: the start of CpuSub_RateWarmUp and CpuSub_RateReliever. */
 
@@ -120,14 +114,12 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline off
 #pragma use_lmw_stmw on
@@ -141,7 +133,6 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -152,19 +143,14 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -207,9 +193,7 @@ struct Fn23C1CCObj {
 };
 #pragma cplusplus reset
 
-
 extern void *fn_1_23ED6C(void *, s32, u8);
-
 
 extern void *FileData_LoadTexture(s32, s32);
 extern void *FileData_LoadPalette(s32, s32);
@@ -224,7 +208,6 @@ extern void TextBase_Destroy(void *, s32);
 
 #pragma dont_inline off
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -233,14 +216,11 @@ extern void TextBase_Destroy(void *, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma opt_propagation off
 #pragma opt_propagation reset
-
 
 #pragma dont_inline on
 
@@ -248,9 +228,7 @@ extern void TextBase_Destroy(void *, s32);
 #pragma opt_propagation off
 #pragma opt_propagation reset
 
-
 #pragma dont_inline reset
-
 
 extern void *TextBase_Create(void *);
 extern void Text_SetLetterSpacing(void *, s32);
@@ -287,7 +265,6 @@ void *NameText_Create(void *arg0, s32 arg1) {
     return arg0;
 }
 
-
 /* Frees a text with the letters of team names. */
 void *NameText_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -315,8 +292,6 @@ typedef struct S23E4EC {
     void *verts; void **tex0; void **tex1; s32 n; u8 p140[8]; u16 m; u8 p14A[0x178 - 0x14A];
     s32 kind; s32 n0; s32 n1;
 } S23E4EC;
-void *FileData_LoadTexture(s32, s32);
-void *FileData_LoadPalette(s32, s32);
 void Picture_SetData(void *, void *);
 void *Memory_NewArray(u32);
 void Memory_DeleteArray(void *);
@@ -381,7 +356,6 @@ s32 NameText_Init(S23E4EC *s, s32 n, u16 m) {
     Picture_SetData(s, &s->hdr);
     return 1;
 }
-
 
 extern void NameText_PlaceLetters(TextSprite *, u16 *, u32);
 /* Writes a text of the game with the letters of team names. */

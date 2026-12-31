@@ -12,25 +12,11 @@ struct VObj8001CF04 {
     virtual void vf20();
     virtual void vf24();
 };
-struct Res8001D25C : VObj8001CF04 {
-    s32 unk4;
-    s32 refCount;
-};
-struct Rect4_D25C {
-    f32 x0, y0, x1, y1;
-};
 #pragma cplusplus reset
 
 typedef struct ViewRect {
     f32 x, y, w, h;
 } ViewRect __attribute__((aligned(16)));
-
-typedef struct ScrRect {
-    u8 pad0[0x10];
-    s16 x0, y0;
-    u8 pad14[4];
-    s16 x1, y1;
-} ScrRect;
 
 typedef struct Flags8 {
     u8 b7 : 1;
@@ -38,21 +24,12 @@ typedef struct Flags8 {
     u8 rest : 6;
 } Flags8;
 
-typedef struct RectOwner {
-    u8 pad0[0xE8];
-    ScrRect *rect;
-} RectOwner;
-
 extern ViewRect gPaneOrigin;
-extern u8 gSpriteTypeId[4];
-extern s32 gSpriteCount;
-extern u8 lbl_80146A48[];
 
 extern void Node_Destroy(void *, int);
 extern void Memory_Delete(void *);
 void Node_Init(void *);
 void Node_SetDrawPass(void *, s32);
-void Pane_Destroy(void *, s32);
 extern void *lbl_80146A10[];
 void *OriginNode_Create(void *arg0) {
     u8 *p = arg0;
@@ -97,9 +74,6 @@ extern "C" void OriginNode_Draw(VObj8001CF04 *arg0) {
     }
 }
 #pragma cplusplus reset
-int Pane_TryCast(int, void *, int *);
-void *Pane_Create(void *);
-void *memset(void *, int, u32);
 
 extern void Node_EndDraw(void);
 extern void Node_ClearChanged(void);

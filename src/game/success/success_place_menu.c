@@ -2,7 +2,6 @@
 #include "common.h"
 struct Obj215A88;
 
-
 extern void Picture_SetAlpha(void *, s32);
 extern s32 SuccessPlaceMenu_MoveIcon(void *arg0, s16 *arg1);
 extern s32 Success_GetTeamFaceSet(void *);
@@ -40,7 +39,6 @@ struct VObj_1FE2B0 {
 
 #pragma cplusplus reset
 
-
 extern int SurfBuilder_Create(int);
 extern void SurfBuilder_AddGroup(int, int, int);
 extern int Picture_AddFromImage(int, int, int);
@@ -56,7 +54,6 @@ extern void SurfBuilder_AddFromFileAt(s32, s32, s32, s16, s16);
 extern s16 *Layout_GetPlace(s32, s32);
 extern s32 SurfBuilder_Build(s32, s32);
 extern void Picture_SetData(s32, s32);
-
 
 #include "item_data.h"
 /* the texts of the places */
@@ -108,12 +105,6 @@ extern Unk5A510 lbl_1_data_5A510[];
 extern void Node_SetAlpha(void *, f32);
 extern u8 *gMatch;
 
-
-typedef struct Unk217Bss {
-    u8 m00[0x1C];
-    u8 m1C[0x1C];
-    u8 m38[0x14];
-} Unk217Bss;
 extern const s32 lbl_1_rodata_1A3D0[];
 extern void *Engine_GetFiles(void);
 extern s32 FileLoader_RequestList(void *, void *);
@@ -138,7 +129,6 @@ typedef struct Unk8003E330 {
     void* unk74;
 } Unk8003E330;
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -148,7 +138,6 @@ typedef struct Unk8003E330 {
 #pragma use_lmw_stmw reset
 
 #pragma fp_contract off
-
 
 #pragma dont_inline on
 
@@ -176,11 +165,7 @@ extern "C" void Pane_SetX(void *, f32);
 
 #pragma fp_contract reset
 
-extern void Player_Destroy(void*, int);
-extern void Memory_Delete(void*);
-
 #pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 
@@ -192,9 +177,7 @@ extern void Memory_Delete(void*);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -211,30 +194,21 @@ void NameScreen_SetShownName(void *, void *);
 
 #pragma dont_inline on
 
-void *Memory_New(s32);
-void Task_Start(void *, void *, s32);
-
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void Screen_SetState(void *, int);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -250,33 +224,20 @@ struct S1FC120Obj {
 
 #pragma dont_inline on
 
-
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
-
 
 extern "C" void Pane_SetRoot(void *, int);
 extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 
-
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -286,17 +247,17 @@ extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -306,11 +267,9 @@ extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 
 #pragma dont_inline on
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
-
 
 #pragma optimization_level reset
 
@@ -324,37 +283,26 @@ extern "C" void *SuccessWindow_CreateText(void *, s32, s32, s32);
 
 #pragma function_align reset
 
-
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 
-
 #pragma cplusplus reset
-
 
 #pragma opt_loop_invariants off
 
 #pragma opt_loop_invariants reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -362,13 +310,11 @@ extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 extern void Pane_SetPosXY(void *, f32, f32);
 
-
 #pragma optimization_level 0
 #pragma peephole off
 
 #pragma peephole reset
 #pragma optimization_level reset
-
 
 typedef struct Item215A88 {
     s8 unk0;
@@ -406,7 +352,6 @@ extern void SuccessPlaceMenu_PickMapPoint(void *);
 void SuccessPlaceMenu_StartIcons(void *arg0, s8 arg1);
 s32 SuccessPlaceMenu_GetSelected(Obj215A88 *arg0);
 extern s32 lbl_1_data_5A508[];
-
 
 #pragma cplusplus on
 extern "C" void SuccessPlaceMenu_DrawDescription(u8 *);
@@ -467,7 +412,6 @@ extern "C" void SuccessPlaceMenu_Build(void *arg0) {
     p->x1D1 = 2;
 }
 #pragma cplusplus reset
-
 
 s32 SuccessPlaceMenu_UpdateIcons(void *);
 void SuccessPlaceMenu_UpdateBackground(u8 *);
@@ -714,7 +658,6 @@ extern "C" void SuccessPlaceMenu_UpdateDescription(void *arg0) {
     }
 }
 
-
 /* Makes the cursor blink, or hides it while the icons move. */
 extern "C" void SuccessPlaceMenu_BlinkCursor(u8 *arg0) {
     int i;
@@ -772,7 +715,6 @@ extern "C" void SuccessPlaceMenu_HideCursor(u8 *arg0) {
 
 #pragma cplusplus reset
 #pragma dont_inline reset
-
 
 /* Clears what the eight icons show. */
 void SuccessPlaceMenu_InitIcons(void *arg0) {
@@ -1284,9 +1226,6 @@ void NameScreen_Release(void *arg0) {
     NameKeyboard_Release(arg0);
 }
 
-extern void FileLoader_ReleaseList(void *, void *);
-extern void NameKeyboard_Release(void *);
-extern void NameKeyboard_Init(void *);
 /* Notes that the names were accepted. */
 s32 NameScreen_Accept(u8 *arg0) {
     *(s32 *)(arg0 + 0x2F00) = 1;
@@ -1306,8 +1245,6 @@ void NameScreen_LoadTexts(void *arg0) {
     NameKeyboard_SetText(arg0, 2, lbl_1_bss_BA00);
 }
 
-extern void NameKeyboard_GetText(void *, s32, void *);
-extern void NameKeyboard_SetText(void *, s32, void *);
 extern void NameScreen_FillMissing(void *);
 /* Fills the missing names and keeps the three texts. */
 void NameScreen_StoreTexts(void *arg0) {
@@ -1323,9 +1260,7 @@ void NameScreen_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-extern void *Engine_GetFiles(void);
 extern s32 FileLoader_AreLoaded(void *, void *);
-extern const s32 lbl_1_rodata_1A3D0[];
 /* Tells whether the files of the name screen have arrived. */
 void NameScreen_AreFilesLoaded(void) {
     FileLoader_AreLoaded(Engine_GetFiles(), ((u8 *)lbl_1_rodata_1A3D0));
@@ -1455,7 +1390,6 @@ void fn_1_2181BC(void) {
 
 /* Notes that the name screen has finished. */
 void NameScreen_Finish(u8 *arg0);
-
 
 const u8 lbl_1_rodata_1A3CC[4] = { 0, 10, 0, 0 };
 const s32 lbl_1_rodata_1A3D0[6] = { 31, 1607, 515, 875, 0, 0 };

@@ -32,7 +32,6 @@ extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 
-
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
@@ -56,9 +55,6 @@ extern void Picture_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern void *Memory_New(u32);
 void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void*);
-extern u8 *gAtBat;
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -69,7 +65,6 @@ extern u8 *gAtBat;
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -79,11 +74,9 @@ extern u8 *gAtBat;
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 /* follows the pitch the player has chosen: big icon, flash and level */
@@ -91,7 +84,6 @@ extern u8 *gAtBat;
 #pragma cplusplus on
 extern "C" void *FileData_LoadPalette(s32, u32);
 #pragma cplusplus reset
-
 
 extern void Surf_SetQuad(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 #pragma inline_depth(smart)
@@ -101,19 +93,15 @@ extern void Surf_SetQuadCount(void *, s32);
 #pragma opt_lifetimes off
 extern void *PitchSpeed_Destroy(void *arg0, int arg1);
 
-
 #pragma opt_lifetimes reset
 #pragma ppc_iro_level reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma optimization_level 1
-
 
 #pragma optimization_level reset
 
@@ -122,9 +110,7 @@ extern void *PitchSpeed_Destroy(void *arg0, int arg1);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 extern void Picture_SetData(void *, void *);
-
 
 #pragma cplusplus on
 extern "C" void *FileData_LoadTexture(s32, u32);
@@ -185,8 +171,6 @@ typedef struct {
 } SpeedLabel_8A0E4;
 extern u8 Pitch_KmhToMph(u8);
 extern void Math_SplitThreeDigits(u8, u16 *, u16 *, u16 *);
-extern void Surf_SetQuad(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void Surf_SetQuadCount(void *, s32);
 /* column and row of each digit in its image */
 extern u8 s_digits_8A0E4[10][2] ;
 /* writes the speed of the pitch, without zeros in front, and its unit */
@@ -212,7 +196,6 @@ void Hud_DrawPitchSpeed(SpeedLabel_8A0E4 *self) {
     Surf_SetQuadCount(self->quads, count + 1);
 }
 
-
 /* Puts the speed of the pitch at a place of the screen. */
 void PitchSpeed_SetPos(u8 *arg0, f32 arg1, f32 arg2) {
     *(f32 *)(arg0 + 0x120) = arg1;
@@ -227,7 +210,6 @@ void PitchSpeed_SetPos(u8 *arg0, f32 arg1, f32 arg2) {
 extern "C" void PitchSpeed_SetVisible(void *arg0, int arg1) {
     ((VCallObj96324 *)((char *)arg0 + 0x20))->vf10();
 }
-
 
 u8 s_digits_8A0E4[10][2] = {
     { 0, 0 },

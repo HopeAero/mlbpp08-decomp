@@ -76,7 +76,6 @@ struct Sprite62A28 { virtual void vf08(); virtual void vf0C(); virtual void vf10
 struct Pad62A28 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14(s32); };
 extern "C" s32 Engine_GetPad(void);
 extern "C" Pad62A28 *PadManager_GetMergedPad(s32, s32);
-extern char lbl_8020FDD8[28];
 /* Fades in, waits for a button (after 1 s) or 20 s while two sprite groups switch on/off every 5 s (three times), fades out; state 3 = done. */
 extern "C" void OpeningScreen_Update(void *arg0) {
     u8 *self = (u8 *)arg0;
@@ -269,7 +268,6 @@ extern "C" void OpeningScreen_InitSprites(struct Screen_80062D24 *self) {
 }
 #pragma pop
 
-
 /* 0 covers the screen with its black fade. */
 void OpeningScreen_SetVisible(void *arg0, s32 arg1) {
     if (arg1 == 0) {
@@ -320,23 +318,17 @@ void Vec4_Set(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     M2C_FIELD(arg0, f32 *, 0xC) = farg3;
 }
 
-
-#pragma fp_contract off
-#pragma fp_contract reset
-
-
 #pragma fp_contract off
 #pragma fp_contract reset
 
 #pragma fp_contract off
 #pragma fp_contract reset
 
+#pragma fp_contract off
+#pragma fp_contract reset
 
 #pragma processor 603
 #pragma processor reset
-
-
-
 
 /* the length of a vector */
 

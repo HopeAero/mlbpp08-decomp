@@ -18,7 +18,6 @@ extern void *lbl_1_data_12D218[];
 extern void Vec_Add(void *, void *, void *);
 extern void CursorFrame_SetSize(void *, f32, f32);
 extern void Pane_Destroy(void *, int);
-extern void Pane_Destroy(void *, int);
 extern void *Screen_CreatePanel(void *, s32);
 
 extern s32 Pane_SetPos();
@@ -59,33 +58,21 @@ void *CursorFrame_New(void *, s32);
 void Pane_SetRoot(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 
-
 extern __declspec(section ".data") u32 gSeasonFeats;
 
 extern __declspec(section ".data") u32 gModeFormations;
 
 extern __declspec(section ".data") u32 gLeagueManagedTeam;
 
-
-extern void Memory_Delete(void *);
 void *Memory_New(u32);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -95,6 +82,9 @@ void *Memory_New(u32);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -104,14 +94,11 @@ void *Memory_New(u32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -121,10 +108,8 @@ void *Memory_New(u32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -133,11 +118,9 @@ void *Memory_New(u32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -157,12 +140,6 @@ void *Memory_New(u32);
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -175,19 +152,17 @@ void *Memory_New(u32);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-void *Memory_New(u32);
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -195,39 +170,29 @@ void *Memory_New(u32);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 typedef struct VObjDel44E4D4 VObjDel44E4D4;
 
-
 typedef struct VObjDel44E4D4 VObjDel44E4D4;
 
-
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 
@@ -244,15 +209,11 @@ typedef struct VObjDel44E4D4 VObjDel44E4D4;
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -268,6 +229,13 @@ typedef struct VObjDel44E4D4 VObjDel44E4D4;
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -277,33 +245,17 @@ typedef struct VObjDel44E4D4 VObjDel44E4D4;
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
-    
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -312,7 +264,6 @@ typedef struct VObjDel44E4D4 VObjDel44E4D4;
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -324,9 +275,7 @@ typedef struct VObjDel44E4D4 VObjDel44E4D4;
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 #pragma peephole off
@@ -334,19 +283,15 @@ typedef struct VObjDel44E4D4 VObjDel44E4D4;
 #pragma peephole reset
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -354,24 +299,18 @@ typedef struct VObjDel44E4D4 VObjDel44E4D4;
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #define DEL3957E8(p) if (p) { delete p; p = 0; }
 
 #pragma cplusplus reset
 
-
 /* NONMATCHING: the two-word rodata copy differs by one addi. */
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus on
 
@@ -381,12 +320,6 @@ extern "C" void *Engine_GetSound(void);
 
 #pragma use_lmw_stmw reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -395,15 +328,16 @@ extern "C" void *Engine_GetSound(void);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 
-
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 class D397EEC { public: virtual ~D397EEC(); };
@@ -417,11 +351,9 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 
@@ -430,7 +362,6 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -440,20 +371,16 @@ class D397EEC { public: virtual ~D397EEC(); };
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma push
 #pragma dont_inline on
-
 
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma opt_optimizecontrolflow off
 
@@ -463,14 +390,11 @@ class D397EEC { public: virtual ~D397EEC(); };
 #undef self
 #pragma opt_strength_reduction reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
-
 void Memory_Delete(void *);
-
 
 #define Q ((void *)((u8 *)self + 0x2bb4))
 #define SE() Sound_PlayEffect(Engine_GetSound(), 0x1000)
@@ -481,26 +405,19 @@ void Memory_Delete(void *);
 #undef SE
 #pragma opt_common_subs reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
-
 
 extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
@@ -510,12 +427,9 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 
 #pragma peephole reset
 
-
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline reset
-
 
 #pragma opt_unroll_loops off
 #pragma function_align 4
@@ -525,12 +439,10 @@ extern __declspec(section ".data") u32 gLeaguePlayoffRound;
 #pragma function_align reset
 #pragma opt_unroll_loops reset
 
-
 #pragma cplusplus on
 #define DEL39E9D8(p) if (p) { delete p; p = 0; }
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" {
@@ -540,9 +452,7 @@ extern void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma opt_strength_reduction_strict on
-
 
 #pragma cplusplus on
 extern "C" {
@@ -553,16 +463,13 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -574,16 +481,13 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -593,7 +497,6 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
@@ -602,16 +505,11 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
-extern void *Memory_New(u32);
-extern void Pane_Create(void *);
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -625,9 +523,7 @@ extern void Pane_Create(void *);
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -641,7 +537,6 @@ extern void Pane_Create(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
 #pragma cplusplus  on
 extern "C" void Pane_SetRoot(void *, s32);
@@ -650,56 +545,41 @@ extern "C" void Pane_SetRoot(void *, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma opt_strength_reduction reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" void Sound_PlayEffect(void *, s32);
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 
 #pragma cplusplus off
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-extern void Pane_Create(void *);
-
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
-
 
 #pragma cplusplus on
 
@@ -711,15 +591,11 @@ extern void Pane_Create(void *);
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #define DEL(p) delete (p)
@@ -727,17 +603,13 @@ extern void Pane_Create(void *);
 #undef DEL
 #pragma cplusplus reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus on
 class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(s32 f); };
@@ -749,20 +621,17 @@ class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline reset
-
 
 #pragma optimize_for_size on
 
@@ -772,63 +641,50 @@ class V3A9D4C { public: virtual void v0(); virtual void v1(); virtual void show(
 
 #pragma optimize_for_size reset
 
-
 #pragma scheduling off
 
 #pragma scheduling reset
-
 
 #pragma scheduling off
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
 #pragma scheduling reset
-
 
 #pragma cplusplus on
 #define DEL3AC4E8(p) if (p) { delete p; p = 0; }
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma opt_propagation off
 #pragma function_align 4
 #pragma function_align reset
 #pragma opt_propagation reset
 
-
 extern void LeagueTeamCards_SetShaded(u8 *arg0, s32 arg1, s32 arg2);
 extern void LeagueTeamCards_ShowTeam(u8 *arg0, s32 arg1, s32 arg2);
 extern void *LeagueTeamCards_New(void *, s32);
-
 
 typedef struct { s32 a, b, c, d; } V3B0594 __attribute__((aligned(16)));
 
@@ -845,13 +701,10 @@ extern void Pane_ClearChanged(void);
 extern void Pane_StartClip(void);
 extern void Pane_EndClip(void);
 
-
 extern void LeagueTeamCards_SetShaded(u8 *arg0, s32 arg1, s32 arg2);
 extern void LeagueTeamCards_ShowTeam(u8 *arg0, s32 arg1, s32 arg2);
 
-
 s32 Pane_SetPos(void *);
-
 
 void LeagueTeamCard_SetName(void *arg0, s32 arg1);
 
@@ -866,14 +719,11 @@ extern "C" void LeagueTeamCard_SetShaded(void *arg0, s32 arg1);
 
 s32 LeagueTeamCard_IsShaded(void *arg0);
 
-
 #pragma cplusplus off
 #pragma cplusplus reset
 
-
 void LeagueTeamCards_SetName(void *, s32, s32);
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -1014,7 +864,6 @@ void LeagueTeamCards_SetName(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma dont_inline reset
 
-
 void LeagueTeamCard_SetShaded(void *, s32);
 void LeagueTeamCards_SetShaded(u8 *arg0, s32 arg1, s32 arg2) {
     LeagueTeamCard_SetShaded(((void **)(arg0 + 0xE4))[arg1], arg2);
@@ -1031,17 +880,13 @@ s32 LeagueTeamCards_GetIndex(void *arg0) {
 
 extern u32 lbl_1_data_12D210[2];
 extern u32 lbl_1_data_12D1F8[6];
-extern void Vec_Add(void *, void *, void *);
 const f32 lbl_1_rodata_287A8[4] = { 407.0f, 120.0f, 62.0f, 106.0f };
-
 
 extern u32 lbl_1_data_12D1F8[];
 void LeagueTeamCards_BuildCards(u8 *arg0);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma optimize_for_size on
 #pragma optimize_for_size on
@@ -1054,7 +899,6 @@ void LeagueTeamCards_BuildCards(u8 *arg0);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma function_align 4
 
@@ -1078,13 +922,11 @@ void LeagueTeamCards_BuildCards(u8 *arg0);
 #pragma function_align reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma function_align 4
 #pragma function_align reset
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 
@@ -1097,11 +939,9 @@ extern "C" void Pane_SetRoot(void *obj, s32 flag);
 
 #pragma optimize_for_size reset
 
-
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
-
 
 u32 lbl_1_data_12D1F8[6] = { 0x40004394, 0x40004398, 0x4000439c, 0x400043a0, 0x400043a4, 0x400043a8 };
 u32 lbl_1_data_12D210[2] = { 0x4003365c, 0 };

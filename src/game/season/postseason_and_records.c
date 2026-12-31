@@ -7,7 +7,6 @@ extern void *Season_GetCalendar(void);
 extern s32 Season_GetMonth(void *);
 extern s32 Season_GetDayOfMonth(void *);
 
-
 extern u32 Season_GetToday(void);
 extern void *Season_GetUserTeam(void);
 s32 Team_GetLeague(void *);
@@ -204,7 +203,6 @@ extern s32 Schedule_HasGame();
 extern void *Schedule_GetSlot(void *, s32);
 extern const u32 lbl_1_rodata_3EF20[];
 void Pane_Create(void *);
-void NumberText_SetValue(void *, s32, s32, s32);
 void *Pane_Destroy(void *, int);
 void Memory_Delete(void *);
 s32 Team_GetLeague(void *);
@@ -258,7 +256,6 @@ extern void PostseasonCheckBase_Create(void*);
 #include "unk8003E330.h"
 #include "pair.h"
 
-
 typedef struct D8008_Node {
     u8 pad0[0x8];
     s32 unk8;
@@ -276,15 +273,11 @@ extern void TeamSeriesMap_Clear(void *);
 
 extern void Memory_Delete(void *);
 
-
 extern s32 Player_WasUpBeforeSeptember(s32);
 
 extern void *Season_GetCalendar(void);
-extern void *Season_GetUserTeam(void);
-
 
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 
@@ -311,9 +304,7 @@ extern "C" void AwardEntry_ClearPlayer(void *);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
@@ -326,7 +317,6 @@ extern "C" void AwardEntry_ClearPlayer(void *);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-
 #pragma cplusplus on
 struct VObj08 {
     virtual void vf08(int);
@@ -336,47 +326,30 @@ struct VObj08 {
 
 extern s32 Memory_NewInHeap(s32, s32);
 
-
 extern void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-extern void *Memory_New(int);
 extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-s32 Memory_NewInHeap(s32, s32);
-
-
-extern u8 lbl_1_data_154F2C[12];
 extern s32 Season_GetDayOfMonth(void *);
-
-
-#pragma cplusplus on
-#pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
-
 
 #pragma opt_propagation off
 
@@ -388,10 +361,8 @@ extern s32 Season_GetDayOfMonth(void *);
 #pragma inline_depth(smart)
 #pragma use_lmw_stmw reset
 
-
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
-
 
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
@@ -409,14 +380,11 @@ extern s32 Season_GetDayOfMonth(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 #define CT(t, a, b) ((void *(*)(void *, s32, s32))TodayParkEntry_Init)(t, a, b)
@@ -429,10 +397,7 @@ extern s32 Schedule_IsDayGame(void *);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-extern void *Memory_New(int);
-extern void Pane_Create(void *);
 extern void Screen_AttachNode(void *, void *);
-extern void *Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -453,7 +418,6 @@ extern void Memory_Delete(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma scheduling off
 
@@ -478,7 +442,6 @@ public:
 #pragma optimization_level reset
 #pragma cplusplus reset
 
-extern void Pane_SetRoot(void *, s32);
 #pragma scheduling on
 #pragma dont_inline on
 
@@ -497,7 +460,6 @@ extern void *Season_GetCalendar(void);
 #pragma scheduling on
 
 #pragma scheduling reset
-
 
 #pragma scheduling on
 #pragma scheduling reset
@@ -520,23 +482,18 @@ extern void *Season_GetCalendar(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma scheduling reset
 
 #pragma scheduling reset
-
 
 #pragma scheduling reset
 
 extern s32 Season_GetLastSeasonIndex(void *);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-extern s32 Season_GetLastSeasonIndex(void *);
 extern s32 Season_IsTeamPlace(s32);
 extern BOOL Postseason_HasTeamQualified(u8, s32);
 extern s32 Schedule_GetGame(s32, s32);
@@ -544,9 +501,7 @@ extern s32 Schedule_GetGame(s32, s32);
 extern s32 Postseason_GetQualifier(u8, s32);
 #pragma dont_inline on
 
-
 extern s32 Postseason_IsDivisionSeriesSetUp(s32);
-
 
 extern s32 fn_1_61336C(s32);
 
@@ -559,7 +514,6 @@ extern s32 fn_1_61336C(s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -583,7 +537,6 @@ extern "C" void Screen_AttachNode(void *, void *);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -725,7 +678,6 @@ extern "C" void Bracket_Build(S613D8C *self) {
 }
 #pragma pop
 #pragma cplusplus reset
-
 
 /* Hangs the win numbers of the bracket from another layer. */
 void Bracket_AttachWins(void *arg0, void *arg1) {
@@ -885,8 +837,6 @@ void Bracket_MarkWinner(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern s32 Bracket_FindTeamPlace(u8 *, s32, s32);
-extern void NumberText_SetColor(void *, s32);
-extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 void Bracket_ClearSwaps(u8 *arg0) {
     memset(arg0 + 0x15C, 0, 7);
 }
@@ -1205,7 +1155,6 @@ extern "C" void BracketScreen_Build(S614BFC *self, void *arg1) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 int fn_1_614E90(void) {
     return 1;
 }
@@ -1349,7 +1298,6 @@ void BracketScreen_StartMoves(void *p) {
     }
 }
 #pragma cplusplus reset
-
 
 int BracketMoveIter_AreDifferent(void) {
     return !BracketMoveIter_Equal();
@@ -1592,7 +1540,6 @@ void BracketScreen_UpdateSimulation(S6158DC *o) {
 }
 #pragma dont_inline reset
 
-
 int TeamSeriesMapIter_GetNode(int* arg0) {
     return *arg0;
 }
@@ -1681,7 +1628,6 @@ void BracketScreen_BeginDay(u8 *arg0) {
     BracketScreen_StartDay(arg0);
 }
 
-extern const u32 lbl_1_rodata_3EF20[];
 extern void BracketScreen_FillBoxes(void *);
 extern void GameScoreLine_Reset(void *, s32);
 /* Shows the boxes of today's games of the round. */
@@ -1825,7 +1771,6 @@ extern "C" s32 BracketScreen_StartDay(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-extern u32 Season_GetToday(void);
 extern void Bracket_ShowFirstRoundWins(s32);
 extern void Bracket_ShowChampionshipWins(s32);
 extern void Bracket_ShowAllWins(s32);
@@ -2000,7 +1945,6 @@ void BracketScreen_ShowOpenSeries(u8 *arg0) {
 #pragma use_lmw_stmw reset
 
 extern void Bracket_PlaceWins(u8 *, s32, s32);
-extern s32 Postseason_IsSeriesClosed(s32);
 #pragma dont_inline on
 /* Puts the wins of the seven series in their places. */
 void BracketScreen_PlaceAllWins(u8 *arg0) {
@@ -2382,7 +2326,6 @@ void TeamSeriesTree_DeleteNodes(void *tree, L617_Node *node)
 extern void *TeamSeriesNode_SetPair(void *, s32 *, s32 *);
 extern s32 Season_CountTeams(void);
 extern s32 Roster_CountPlayers(s32);
-extern u32 fn_1_107A00(s32, s32, s32);
 extern void Player_SetSeptemberMark(u32, s32);
 extern s32 Roster_IsIndexInMinors(s32, s32);
 extern s32 Roster_IsIndexInMajors(s32, s32);
@@ -2443,7 +2386,6 @@ void Roster_MarkBeforeSeptember(void)
     }
 }
 
-extern s32 Player_WasUpBeforeSeptember(s32);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 /* Puts the major league teams back as they were before September. */
@@ -2552,7 +2494,6 @@ s32 Postseason_GetTeamResult(s32 a, s32 b) {
     return 4;
 }
 #pragma function_align reset
-
 
 extern int Math_LimitBottom(int, int);
 #pragma optimization_level 3
@@ -2699,16 +2640,11 @@ extern "C" s32 Postseason_CheckWildCardClinch(s32 obj, s32 team) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 void fn_1_617C0C(void) {
 }
-f32 StandingsRow_GetTeam(void);
 int TeamList_Create();
-void TeamList_Destroy(void *, int);
 int TeamList_Add();
 int TeamList_Clear();
-s32 Season_GetYearIndex(void);
-u32 Season_GetToday(void);
 s32 Postseason_GetQualifierNow(s32 x);
 int Postseason_GetQualifierPlace(int a, int b);
 void *Postseason_BreakTie(void *arg0);
@@ -2716,7 +2652,6 @@ int Postseason_IsQualifierAt(void *arg0, void *arg1, s32 arg2);
 u8* Standings_GetLeagueRow(void *arg0, s32 arg1);
 void Season_CountLeagueTeams(void);
 s32 Team_GetDivision(void *arg0);
-void* Season_GetUserTeam(void);
 void TeamHistory_AddWildCard(s32 arg0);
 s32 Season_IsTeamPlace();
 s32 Postseason_CheckWildCardClinch();
@@ -2726,7 +2661,6 @@ s32 *TeamList_GetFront(void *);
 u32 TeamRecord_GetWinRate(s32);
 void Postseason_SetQualifier(s32 arg0, s32 arg1);
 void Postseason_PlaceTiebreaker(s32 arg0, s32 arg1, s32 arg2);
-void TeamList_CreateCopy(void *, void *);
 #pragma use_lmw_stmw on
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -2814,7 +2748,6 @@ s32 Postseason_PickWildCard(s32 self, s32 team) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 extern "C" void TeamHistory_AddDivisionTitle(s32);
@@ -2957,7 +2890,6 @@ extern "C" s32 Postseason_PickDivisionWinner(s32 obj, s32 a, s32 b) {
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 /* Decides which of several tied teams goes first. */
 void *Postseason_BreakTie(void *arg0) {
@@ -3129,7 +3061,6 @@ void *Postseason_BreakTieByRecords(void *x) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 void *TieList_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_155518);
     TieNode_CreateSentinel((char *)arg0 + 4);
@@ -3138,7 +3069,6 @@ void *TieList_Create(void *arg0) {
 }
 
 extern void *lbl_1_data_155528[];
-extern void *lbl_1_data_155518[];
 extern void TieList_Clear(void *);
 void *TieNode_CreateSentinel(void *);
 void TieNodeBase_Create(void *);
@@ -3167,11 +3097,8 @@ s32 TieNode_Destroy(s32 arg0, int arg1) {
 }
 #pragma dont_inline reset
 
-extern void *lbl_1_data_155518[];
-void TeamList_CreateCopy(void *, void *);
 void *Postseason_PickMostWins(void *);
 void *Postseason_BreakTieByRecords(void *);
-void TeamList_Destroy(void *, int);
 void TieNode_Free(void *arg0) {
     Memory_Delete(arg0);
 }
@@ -3394,7 +3321,6 @@ s32 Postseason_KeepBestTied(s32 id, s32 x, void *p) {
 }
 #pragma dont_inline reset
 
-
 extern u32 lbl_1_bss_20850[];
 #pragma cplusplus on
 extern "C" void *TieList_GetFirst(void *arg0) {
@@ -3410,7 +3336,6 @@ void *TieNode_GetValue(void *arg0) {
     return (char *)arg0 + 0xC;
 }
 
-extern u32 lbl_1_bss_20850[];
 #pragma cplusplus on
 class L619020_Cls {
 public:
@@ -3502,11 +3427,6 @@ typedef struct { s32 w[6]; } List619260;
 void PostseasonSeed_Copy(void *arg0, void *arg1);
 void Schedule_PlaceDivisionSeries(void);
 void Postseason_MarkDivisionSeriesSetUp(s32 arg0, s32 arg1);
-void TeamList_Destroy(void *, int);
-int TeamList_Create();
-int TeamList_Add();
-int TeamList_Clear();
-void TeamList_CreateCopy(void *, void *);
 
 #pragma dont_inline on
 void (Postseason_SetupDivisionSeries)(s32 side)
@@ -3633,7 +3553,6 @@ void (Postseason_SetupDivisionSeries)(s32 side)
 }
 #pragma dont_inline reset
 
-
 #pragma scheduling off
 void PostseasonSeed_Copy(void *arg0, void *arg1) {
     *(D7CF0_Pair *)arg0 = *(D7CF0_Pair *)arg1;
@@ -3650,7 +3569,6 @@ typedef struct {
 } A619924;
 typedef struct { s32 a[2]; s32 b[2]; u8 x; u8 y; s32 pad : 9; s32 sel : 3; } S6196E0;
 typedef struct { u8 d[0x18]; } T6196E0;
-int TeamList_Clear();
 #pragma dont_inline on
 /* Sets up the final of a league with the winners of its two first-round series. */
 void Postseason_SetupChampionship(s32 arg0) {
@@ -3736,7 +3654,6 @@ void Postseason_SetupWorldSeries(void) {
 }
 #pragma dont_inline reset
 
-
 extern const u32 lbl_1_rodata_3EF58[];
 extern s32 Postseason_GetWins(s32, s32);
 extern void Postseason_SetWinner(s32, s32);
@@ -3788,7 +3705,6 @@ void Postseason_GetTeamWinsNow(s32 arg0, s32 arg1) {
     Postseason_GetTeamWins(Season_GetYearIndex(), arg0, arg1);
 }
 #pragma peephole off
-extern void AwardEntry_InitPlayerEntry(void *);
 extern void SeasonPlayerRecord_SetPlayerId(void *, s32);
 extern void Postseason_StoreMvp(void *);
 #pragma scheduling reset
@@ -3802,8 +3718,6 @@ void Postseason_SetMvp(s32 arg0) {
 #pragma scheduling off
 #pragma peephole reset
 
-extern s32 *Postseason_GetSeries(s32);
-extern s32 Schedule_GetGame(s32, s32);
 #pragma scheduling on
 #pragma use_lmw_stmw on
 /* Finds the game of a series on a day. */
@@ -3870,7 +3784,6 @@ int PostseasonCheck_Destroy(int arg0, int arg1) {
     }
     return arg0;
 }
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -4293,37 +4206,25 @@ void Standings_UpdateDivision(s32 arg0, s32 arg1);
 #pragma function_align reset
 #pragma dont_inline reset
 
-
 #pragma function_align 4
 #pragma function_align reset
 
-extern s32 TeamRecord_GetWins(void *);
-extern u8 *Standings_GetDivisionRow(void *, s32, s32);
-extern f32 StandingsRow_GetTeam(void);
-
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
-extern s32 TeamRecord_GetWins(void *);
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 extern void *memset(void *, int, u32);
 #define M61B4A8(p) if (((s32 (*)(void *, s32))AwardEntry_IsPlayer)(p, id)) { fn_1_61F0A0(p); }
 #define N61B4A8(p) if (SeasonAwardEntry_IsForPlayer(p, id)) { AwardEntry_ClearPlayer(p); }
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma optimize_for_size on
 
@@ -4333,7 +4234,6 @@ extern void *memset(void *, int, u32);
 #pragma auto_inline off
 #pragma auto_inline reset
 
-
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
@@ -4341,24 +4241,19 @@ extern void *memset(void *, int, u32);
 #pragma cplusplus reset
 #pragma inline_depth(smart)
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 #pragma opt_lifetimes off
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma opt_lifetimes reset
 
-
 #pragma opt_common_subs off
 
-
 #pragma opt_common_subs reset
-
 
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
@@ -4374,87 +4269,65 @@ void *Season_GetUserTeam(void);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
-
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-
-#pragma use_lmw_stmw on
-
-
-#pragma use_lmw_stmw reset
-
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-
-#pragma use_lmw_stmw on
-
-
-#pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
+#pragma dont_inline reset
 
 /* Tells whether an award belongs to a player. */
 s32 AwardEntry_IsPlayer(void *arg0, u16 arg1);
 
 void fn_1_61F0A0(void *arg0);
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 extern u32 Random_GetBelowSafe(u32);
 #pragma cplusplus on
@@ -4462,7 +4335,6 @@ extern u32 Random_GetBelowSafe(u32);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
@@ -4471,12 +4343,10 @@ extern u32 Random_GetBelowSafe(u32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 /* Swaps the players in teamA's slotA and teamB's slotB (the draft passes the team's count slot and
  * the prospect's free-agent slot, with arg5 = 1). */
@@ -4485,13 +4355,10 @@ extern u32 Random_GetBelowSafe(u32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 extern void* LastSeason_GetManager(void);
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 /* Swaps the players in teamA/slotA and teamB/slotB: each slot takes the other's id and data (Roster_GetSlotUniformNumber
  * field), level 2, and the team the player comes from (Roster_SetSlotTeam). */
@@ -4502,31 +4369,25 @@ extern void* LastSeason_GetManager(void);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma cplusplus on
 
-
 #pragma dont_inline on
-
 
 #pragma peephole off
 #pragma peephole reset
-
 
 #pragma dont_inline reset
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-
 
 const s32 lbl_1_rodata_3EF40[6] = { 2, 3, 2, 1, 2, 1 };
 const u32 lbl_1_rodata_3EF58[8] = { 3, 3, 3, 3, 4, 4, 4, 0 };

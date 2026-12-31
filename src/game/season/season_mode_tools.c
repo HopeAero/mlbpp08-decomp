@@ -116,9 +116,6 @@ typedef struct O6905F8 {
     u8 unk8[0x4890];
 } O6905F8;
 
-
-extern void Memory_Delete(void *);
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -127,11 +124,7 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
-extern void Memory_Delete(void *);
-
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline on
 
@@ -141,12 +134,9 @@ extern void Memory_Delete(void *);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct Obj68A530_Sub {
@@ -184,7 +174,6 @@ typedef void (Obj68A530::*Obj68A530Fn)();
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma opt_common_subs off
@@ -202,7 +191,6 @@ typedef void (Obj68A530::*Obj68A530Fn)();
 #pragma opt_common_subs reset
 #pragma opt_common_subs off
 
-
 #pragma opt_common_subs reset
 
 #pragma use_lmw_stmw on
@@ -213,21 +201,17 @@ typedef void (Obj68A530::*Obj68A530Fn)();
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
@@ -235,22 +219,17 @@ typedef void (Obj68A530::*Obj68A530Fn)();
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void Pane_SetRoot(void *, s32);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" {
@@ -277,10 +256,6 @@ extern "C" {
 
 #pragma cplusplus reset
 
-
-void Memory_Delete(void *);
-
-
 void *SeasonHelpRow_New(void *);
 void SeasonHelpRow_SetBackground(void *, int, int);
 s32 SeasonHelpRow_GetPicture(void *);
@@ -299,17 +274,14 @@ extern "C" void SeasonHelpRow_ShowMark(u8 *arg0, int arg1);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma scheduling off
 
 #pragma scheduling reset
-
 
 #pragma cplusplus on
 extern "C" void SeasonHelpRow_AnimateMark(u8 *);
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -344,7 +316,6 @@ extern "C" void *SeasonHelpRow_Destroy(void *arg0, int arg1) {
 }
 #pragma cplusplus reset
 
-extern void *Memory_New(s32);
 #pragma cplusplus on
 extern "C" void *SeasonHelpRow_New(void *arg0) {
     u8 *obj = (u8 *)Memory_New(0x120);
@@ -429,8 +400,6 @@ void SeasonHelpRow_AnimateMark(u8 *self) {
     Pane_SetScaleY(*(void **)(self + 0x108), *(f32 *)(self + 0x10C));
 }
 
-
-extern void Pane_SetScaleY(void *, f32);
 void *ClubSetup_Destroy(void *, int);
 #pragma cplusplus on
 extern "C" void SeasonHelpRow_ResetMark(S69051C *arg0) {
@@ -493,7 +462,6 @@ extern "C" void *ExpansionTeams_New(void) {
 #pragma cplusplus reset
 
 void* ExpansionTeams_Get(void);
-extern void* gExpansionTeams[];
 void* ExpansionTeams_Get(void) { return gExpansionTeams[0]; }
 
 #pragma cplusplus on
@@ -570,13 +538,11 @@ Unk8003E330* SeasonModeTools_Create(register Unk8003E330* arg0) {
 }
 
 extern void fn_1_5FC604(void*, int);
-extern void Memory_Delete(void*);
 void* SeasonModeTools_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { fn_1_5FC604(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
 void* fn_1_573FA8(void);
-void* Memory_New(s32);
 extern void* SeasonTeamFilter_New(void*);
 void SeasonModeTools_CreatePlayerFilter(void) { SeasonTeamFilter_New(fn_1_573FA8()); }
 
@@ -604,7 +570,6 @@ void* SeasonModeTools_NewData(void* arg0, void* arg1) {
     return SeasonWork_New(arg1);
 }
 
-void* Memory_New(s32);
 void* SeasonDayWork_Create(void*);
 void* SeasonGameRecorder_Create(void*);
 void* SeasonUserGameTime_Create(void*);
@@ -616,9 +581,6 @@ struct VObj690B24 {
 };
 #pragma cplusplus reset
 void fn_1_60AA08(void*, void*);
-void* SeasonTeamFilter_Init(void*);
-extern void PlayerFilter_Free(void);
-extern void* gPlayerFilter[];
 #pragma cplusplus on
 struct VObj5C {
     virtual void vf08();
@@ -799,7 +761,6 @@ void* SeasonModeTools_NewSkipTarget(void) {
     return p;
 }
 
-extern void CleanupList_Add(void *, void (*)(void));
 void* SeasonRegularMatch_New();
 #pragma cplusplus on
 extern "C" void SeasonModeTools_CreateMatch(VObj5C *self) {
@@ -837,7 +798,6 @@ s32 SeasonModeTools_GetLastPlayerId(void) {
 }
 
 void *OfficeStadiumPicture_Create(void *);
-void Pane_Destroy(void *, int);
 void OfficeStadiumPicture_BuildWindow(O3A *);
 #pragma cplusplus on
 struct VObj690EE8 {
@@ -874,20 +834,13 @@ extern "C" void *OfficeStadiumPicture_New(void *arg0) {
 }
 #pragma cplusplus reset
 
-void Pane_SetRoot(void *, s32);
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
-extern void Pane_Create(void *);
 void *OfficeStadiumPicture_Create(void *arg0);
 
-
 void OfficeStadiumPicture_BuildWindow(O3A *);
-void Pane_SetRoot(void *, s32);
 void OfficeStadiumPicture_BuildWindow(O3A *arg0);
-
 
 extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);

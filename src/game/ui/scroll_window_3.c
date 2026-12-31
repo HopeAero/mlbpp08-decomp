@@ -69,7 +69,6 @@ extern "C" void ScrollListBase_SetActive(void *);
 extern "C" int ScrollList_IsBusy(Unk546C10 *);
 #pragma cplusplus reset
 
-
 extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, int);
 extern int ScrollListBase_GetCount(void *);
@@ -98,7 +97,6 @@ public:
 };
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 #pragma cplusplus on
 class VtObj_1_548394 {
@@ -116,9 +114,7 @@ struct Vec4_548 {
 } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" void ScrollList_InitByIds(void *, s32, void *, s32 *, s32, s32, s32);
@@ -150,29 +146,22 @@ extern "C" void UpdateTask_OnMessage(void);
 
 #pragma cplusplus reset
 
-
-extern void *Task_Start(void *, void *, int);
 extern int ScrollListBase_GetCount(void *);
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
 
-
-extern void *Memory_New(u32);
 extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma inline_depth(8)
 #pragma cplusplus on
@@ -189,7 +178,6 @@ extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 #pragma inline_depth(smart)
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw on
@@ -200,23 +188,17 @@ extern "C" void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 #pragma inline_depth(8)
 #pragma inline_depth(smart)
 
-
 extern void Memory_Delete(void *);
-extern void *Memory_New(u32);
-extern void Screen_AttachNode(void *, void *);
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -228,19 +210,16 @@ extern void Memory_Delete(void*);
 
 void *ScrollList_Create(void *);
 
-
 extern void Math_ClearVec4(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
 void *ScrollList_Create(void *);
 #pragma cplusplus on
 extern "C" void *ScrollList_Create(void *);
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void Math_CopyVec4_F118(void *, void *);
@@ -252,23 +231,17 @@ extern void fn_1_54566C(void *);
 extern unsigned int Node_IsVisible(void *);
 extern int CursorFrame_IsBlinking(void *);
 extern s32 TabbedScrollList_HasHeader(void *arg0);
-void SeasonLayout_GetPictureSpanByPair(void *, void *, void *);
-void SeasonLayout_GetPicturePosition(void *, void *, s32);
 void ScrollList_Build(void *);
-void ListCursor_SetIndex(void *, s32);
 
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 extern "C" s32 ScrollList_ResetToTop(void *, s32);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" s32 TabbedScrollList_IsHeaderActive(void *arg0);
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 /* Moves the tab bar cursor graphic to match the currently selected tab. */
@@ -362,8 +335,6 @@ s32 TabbedScrollList_DidHeaderMove(void *arg0) {
     return *(u8 *)((u8 *)arg0 + 0x950);
 }
 
-extern void Vec_Scale2(void *, void *, f32);
-extern void Vec_Add(void *, void *, void *);
 /* Checks whether focus is starting to move from the list to the tab bar. */
 s32 TabbedScrollList_IsEnteringHeader(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 0x8B0) == 1;
@@ -386,7 +357,6 @@ s32 TabbedScrollList_IsBusy(void *arg0) {
     }
     return ScrollList_IsBusy(arg0);
 }
-
 
 #pragma cplusplus on
 extern "C" void *ScrollList_Create(void *);
@@ -429,7 +399,6 @@ typedef struct ListOwner545930 {
 extern void *lbl_1_data_146548[];
 extern void *lbl_1_data_1465AC[3];
 void ScrollListBase_Create(void *);
-void Math_ClearVec4(void *);
 void *ScrollRangeList_Init(void *);
 void *ScrollRangeList_Create(void *);
 /* Sets up a new scrolling list with its cursor state, flags, and visible-row buffer. */
@@ -482,8 +451,6 @@ void ScrollList_Build(void *arg0) {
     Slide_SetForgetsAtEnd(ScrollListBase_GetSlide(arg0), 1);
 }
 
-void SeasonLayout_GetPicturePosition(void *, void *, s32);
-void SeasonLayout_GetPictureSpanByPair(void *, void *, void *);
 void ScrollList_Init(void *, s32, void *, void *, s32, s32, s32);
 #pragma use_lmw_stmw on
 /* Sets up a scrolling list's spacing and starting position from layout coordinates. */
@@ -501,8 +468,6 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(int);
 };
-extern "C" void ScrollListBase_Init(void *, void *, s32);
-extern "C" void Math_CopyVec4_F118(void *, void *);
 extern "C" void ScrollListBase_SetPerLine(void *, s32);
 extern "C" s32 ListCursor_GetPerLine(void *);
 extern "C" void ScrollList_SetCount(u8 *, s32, s32);
@@ -752,10 +717,6 @@ extern "C" void *ScrollList_BuildVisibleRange(void *self_);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
-extern "C" s32 ScrollListBase_GetVisibleItems(void *);
-
-
 #pragma cplusplus reset
 #pragma dont_inline reset
 
@@ -769,16 +730,13 @@ extern "C" void *ScrollListBase_GetSlide(void *);
 extern "C" void ScrollList_SetCount(u8 *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 
-
 /* Checks whether a scrolling list has more items than fit on screen at once. */
 s32 ScrollList_NeedsScroll(void *arg0);
-
 
 extern void ScrollList_UpdateVisibleNodes(void *, s32);
 
 /* Resets the highlight and scroll position back to the first item. */
 s32 ScrollList_ResetToTop(void *arg0, s32 arg1);
-
 
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -799,12 +757,10 @@ s32 ScrollListBase_GetMaxTopLine(void *);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 /* Checks whether the list or its scroll bar is currently animating. */
 extern "C" int ScrollList_IsSliding(void *arg0);
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 /* Checks whether the scrolling list is busy sliding or finishing a scroll. */
@@ -818,15 +774,10 @@ extern "C" void ScrollList_SetInputActive(Unk546C10 *arg0, void *arg1);
 extern "C" void ScrollList_SetCursorActive(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 
-
-extern unsigned int Node_IsVisible(void *);
-extern void CursorFrame_SetStill(void *);
 extern int ListCursor_GetIndex(void *);
 extern int ScrollListBase_GetPerLine(void *);
-extern int CursorFrame_IsBlinking(void *);
 /* Checks whether the list cursor is currently visible and blinking. */
 int ScrollList_IsCursorActive(const void *arg0);
-
 
 extern s32 ScrollListBase_GetVisibleLines(void *);
 extern s32 ScrollListBase_GetMaxTopLine(void *);
@@ -838,7 +789,6 @@ void ScrollList_SetPageCurrent(void *arg0, u8 *arg1);
 /* Updates the total page count shown on the list's page counter. */
 void ScrollList_SetPageTotal(s32 arg0, s32 arg1);
 #pragma cplusplus on
-extern "C" void ScrollListBase_GetScrollPos(void *);
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 class V547050 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14(); virtual void vf18(); virtual s32 vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual s32 vf2C(); virtual s32 vf30(); virtual void vf34(); virtual s32 vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C(s32); };
@@ -847,7 +797,6 @@ class V547050 { public: virtual void vf08(); virtual void vf0C(); virtual void v
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 extern void ScrollList_UpdateVisibleNodes(void *, s32);
 #pragma cplusplus on
@@ -864,18 +813,15 @@ extern "C" int ScrollList_IsFocusedObject(VtObj547988 *arg0, void *arg1);
 /* Checks whether the list highlight moved on the current frame. */
 int ScrollList_GetMovedFlag(void *arg0);
 
-
 void *ScrollRangeList_Create(void *);
 /* Initializes an empty chunked list of visible row index pairs. */
 void *ScrollRangeList_Create(void *arg0);
-
 
 /* Looks up an item-and-slot pair by index in the chunked range list. */
 void *ScrollRangeList_GetAt(void *arg0, void *arg1);
 
 /* Gets the number of pairs stored in the visible-row range list. */
 int ScrollRangeList_GetSize(int* arg0);
-
 
 /* Looks up a row node pointer by index in the chunked row-node list. */
 void *ScrollNodeList_GetSlot(void *arg0, void *arg1);
@@ -887,7 +833,6 @@ void *ScrollNodeList_At(void *arg0, void *arg1);
 
 /* Gets the number of row nodes stored in the row-node list. */
 int ScrollNodeList_GetSize(int* arg0);
-
 
 void *lbl_1_data_146548[25] = {
     0, 0, (void *)ScrollList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)ScrollList_Update,

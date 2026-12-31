@@ -1,59 +1,8 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-typedef struct Vec4f {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Vec4f;
 
-
-extern u8 lbl_1_data_460[32];
-extern void __destroy_arr(void *, void *, s32, s32);
 extern void Picture_Destroy(void *, s32);
 extern void UpdateTask_Destroy(void *, s32);
-#pragma cplusplus on
-class Obj5024Cls {
-public:
-    virtual void vf8(s32 arg);
-};
-#pragma cplusplus reset
-s32 Player_IsUsed(u8 *arg0);
-s32 PlayerSheet_ShowPage(void *, u32);
-void PlayerSheet_SetVisible(void *arg0, s32 arg1);
-void ListCursor_SetIndex(void *, s32);
-void *AbilityPlate_New(void *);
-void fn_1_DB74(u8 *arg0, u8 arg1);
-extern s32 arrowPlaces_6B98[2][4];
-extern s32 buttonPlaces_6B98[2][4];
-
-typedef struct UnkD268 {
-    u8 unk0[0x41];
-    u8 unk41;
-    u8 unk42[6];
-    s32 controller;
-    u8 unk4C[0x350 - 0x4C];
-    void *arrows[2];
-    void *buttons[2];
-} UnkD268;
-typedef void (*SetPosFn)(void *, f32, f32);
-
-typedef struct Ids5FAC {
-    u32 v[2][36];
-} Ids5FAC;
-extern Ids5FAC lbl_1_data_480;
-
-typedef struct UnkBits_1_0 {
-    u32 unk0_0 : 30;
-    u32 unk0_30 : 2;
-    u32 unk4_0 : 1;
-    u32 unk4_1 : 31;
-    u32 unk8_0 : 4;
-    u32 unk8_4 : 28;
-    u32 unkC_0 : 26;
-    u32 unkC_26 : 4;
-    u32 unkC_30 : 2;
-} UnkBits_1_0;
 
 typedef struct UnkBits_1_A38 {
     u32 unk0;
@@ -218,25 +167,10 @@ typedef struct UnkBits_1_D44 {
 s32 SurfBuilder_Build(s32 arg0, s32 arg1);
 void Picture_SetData(void* arg0, s32 arg1);
 u8 Player_GetMainPosition(s32 arg0);
-void PositionBadge_SetPosition(void* arg0, u8 arg1);
-extern void* Picture_GetData(void* arg0);
-extern s32 FileData_LoadPalette(s32 arg0, s32 arg1);
-extern s32 pageColors_6B98[];
-extern f32 lbl_1_rodata_D8;
-extern f32 lbl_1_rodata_DC;
-void *StretchFrame_New(void *arg0, s32 arg1);
 void Pane_SetRoot(void *arg0, s32 arg1);
 void *SurfBuilder_Create(s32);
 void Picture_Load(void *, s32, s32);
 void Picture_SetAutoPos(void *, s32);
-void StretchFrame_SetInnerSize(void *arg0, f32 arg1, f32 arg2);
-#pragma cplusplus on
-struct UnkA2FCCls {
-    virtual void vf08(int);
-    virtual void vf0C(int);
-    virtual void vf10(int);
-};
-#pragma cplusplus reset
 
 typedef struct UnkBits_1_B44 {
     u32 pad[3];
@@ -421,10 +355,6 @@ typedef struct UnkBits_1_1804 {
     UnkBits_1_1804_Entry pitches[13]; /* by slot 1-12 */
 } UnkBits_1_1804;
 
-typedef struct UnkVec4_1_F118 {
-    f32 x, y, z, w;
-} UnkVec4_1_F118;
-
 typedef struct SBits_1_98 {
     u32 pad[1];
     u32 a : 18;
@@ -527,18 +457,8 @@ typedef struct SBits_1_A10 {
 } SBits_1_A10;
 
 extern void Memory_Delete(void *);
-extern f32 lbl_1_rodata_108;
-extern f32 lbl_1_rodata_10C[];
-extern void* lbl_1_data_16E8[];
 void* Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
-struct VObj5D {
-    virtual void vf00(int);
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-};
 struct VObjAE8 {
     virtual void vf00();
     virtual void vf04();
@@ -579,20 +499,13 @@ struct Obj3F64 {
     VObjAE8* nameplate;
 };
 #pragma cplusplus reset
-void* Pane_Create(void *);
-extern u8 lbl_1_data_6E0[];
-void *Pane_Destroy(void *, int);
 void *Pane_SetPosXY(void *);
 void Screen_AttachNode(void *, s32);
 void PitchChart_AttachTo(void *, s32);
-void PitchChart_Detach(void *);
-void *PitchChart_Create(void *);
-void PitchChart_Build(void *, void *);
 void PlayerCard_ShowPage(void *, s32, s32);
 void* ModeMatch_Get(void);
 s8 Injury_GetLoweredPitcherAbilities(void *);
 s8 Injury_GetLoweredBatterAbilities(void *);
-void *Picture_AddEmpty(void);
 extern s32 lbl_1_data_300[2];
 void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus on
@@ -633,24 +546,7 @@ struct Obj42A8 {
     V42A8 *yearsWithTeamNumber;
     V42A8 *salaryNumber;
 };
-struct V5DF8 {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf3C();
-};
 #pragma cplusplus reset
-void* BatterGradeRow_Create(void *);
 void Player_ClearAbilities(void *);
 void NumberText_PlaceDigits(void *);
 #pragma push
@@ -2130,7 +2026,6 @@ extern "C" void *PlayerCard_Create(void *self, s32 a, s32 b, s32 c) {
 #pragma cplusplus reset
 #pragma pop
 
-
 /* Sets a player's main position, 1 pitcher to 9 right field, 10 designated hitter. */
 extern "C" void Player_SetMainPosition(void *arg0, u32 arg1) {
     if (arg1 < 1) {
@@ -2526,7 +2421,6 @@ void Picture_Destroy(void *, s32);
 void UpdateTask_Destroy(void *, s32);
 void Memory_Delete(void *);
 void *Player_Destroy(void *arg0, int arg1);
-extern void *lbl_1_data_308[];
 }
 #define P(o) (*(V1AEC **)(self + (o)))
 #define D(o) if (P(o)) { delete P(o); P(o) = 0; }
@@ -2587,7 +2481,6 @@ extern "C" void *PlayerCard_Destroy(u8 *self, s32 flag) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma opt_common_subs reset
-
 
 #pragma cplusplus on
 /* Turns the page of the player card when the user presses minus. */
@@ -2746,7 +2639,6 @@ void PlayerCard_BuildPitching(void *self, void *parent) {
 #undef SETPOS
 
 #pragma pop
-
 
 /* Sets whether a number is lined up to the left, to the right or centred. */
 void NumberText_SetAlign(UnkBits_1_2714 *arg0, u32 arg1) {
@@ -2926,9 +2818,6 @@ void PlayerCard_BuildBatterProfile(void *self_, void *arg) {
     Picture_SetData(self + 0x590, SurfBuilder_Build((s32)*(void **)(self + 0x184), 1));
 }
 
-
-
-
 void SurfBuilder_AddFromFile(void *, s32, s32);
 extern s32 Input_GetControllerType(s32);
 /* Builds the background of the contract page of a batter's card. */
@@ -3024,7 +2913,6 @@ void PlayerCard_BuildProfile(void *self_, void *obj) {
 
 void *(Label_Add)(void *, s32, u16); void (Label_SetFont)(void *, s32); void (Text_SetLetterSpacing)(void *, s32);
 void *(NumberText_Create)(void *, s32, s32); void (NumberText_SetColor)(void *, s32);
-extern s32 lbl_1_rodata_14CE8;
 /* Builds the names and the contract numbers of the third page of the card. */
 void PlayerCard_BuildContract(void * self_, void * obj) {
     u8 * self = (u8 *)self_;
@@ -3150,8 +3038,6 @@ extern "C" void PlayerCard_DrawPitching(S3884 *self) {
 #pragma opt_lifetimes reset
 #pragma cplusplus reset
 
-
-
 /* Tells a pitcher's earned run average of last season. */
 u32 Player_GetEarnedRunAverage(u8 *arg0) {
     u32 v = *(u16 *)(arg0 + 0xA0);
@@ -3207,10 +3093,7 @@ struct S3BFC {
     V3BFC *items_[4];
     V3BFC *tail[3];
 
-
 };
-extern "C" void GradeIcon_SetPicture(void *, s32);
-extern "C" void GradeIcon_ShowPlayerValue(void *, void *, s32);
 extern "C" void NumberText_SetAverage(void *, u16, s32);
 /* Fills the batting page: ability letters, trajectory, average, home runs, runs batted in and positions. */
 extern "C" void PlayerCard_DrawBatting(u8 *self_) {
@@ -3242,7 +3125,6 @@ extern "C" void PlayerCard_DrawBatting(u8 *self_) {
     GradeIcon_ShowPlayerValue(self->tail[2], self->player, 0xF);
 }
 #pragma cplusplus reset
-
 
 void *memset(void *, int, unsigned long);
 void Player_Unpack(void *, void *);
@@ -3320,7 +3202,6 @@ struct S3FC8 {
     u8 pB24[0xC20 - 0xB24];
     V3FC8 *d;
 };
-extern "C" void GradeIcon_SetPicture(void *, s32);
 /* Fills the second page of the card: full name, how well he plays each position, hands and number. */
 extern "C" void PlayerCard_DrawProfile(u8 *self_) {
     S3FC8 *self = (S3FC8 *)self_;
@@ -3461,7 +3342,6 @@ extern "C" void PlayerCard_ShowPage(void *self, s32 side, s32 kind) {
 #pragma cplusplus reset
 #pragma pop
 
-
 /* Chooses whether the card shows the player as a pitcher or as a batter. */
 void PlayerCard_SetSide(u8 *arg0, s32 arg1) {
     if (*(s32 *)(arg0 + 0x44) == arg1) {
@@ -3493,7 +3373,6 @@ void PlayerCard_SetPage(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x48) = arg1;
     PlayerCard_ShowPage(arg0, M2C_FIELD(arg0, s32 *, 0x44), arg1);
 }
-
 
 u16 Player_GetSavedNameLetter(u16 *arg0, s32 arg1);
 void PlayerCard_SetVisible(void *arg0, s32 arg1);
@@ -3600,7 +3479,6 @@ void PlayerCard_SetFilled(void *arg0, u8 arg1) {
     }
     return;
 }
-
 
 #pragma cplusplus on
 struct Unk4AE0Cls {

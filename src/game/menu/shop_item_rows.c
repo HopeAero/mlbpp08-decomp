@@ -2,189 +2,26 @@
 #include "common.h"
 #include "unk8003E330.h"
 #include "pair.h"
-typedef struct { s32 w[5]; } Rod6DD320;
-#pragma cplusplus on
-struct D6A40_Del { virtual ~D6A40_Del(); };
-#pragma cplusplus reset
 extern void *lbl_1_data_163870[];
 extern void PlayerList_Create(void *);
 extern void *Memory_NewInHeap(s32, s32);
-extern void *NoticeQueue_CreateEntry();
-extern void MenuScreen_Init(void *);
-extern void fn_1_16070(void *, s32);
-#pragma cplusplus on
-struct Obj6DB3E0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
-#pragma cplusplus reset
 
 extern void *IdList_Create(void *);
 extern void *IdList_Destroy(void *, int);
 extern void Slide_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern void ShopMenu_RefreshHelpBar(void *);
-extern s32 ShopRowList_GetCount(void *);
-typedef struct { u8 pad0[8]; void (*f8)(void *, s32); u8 pad1[4]; void (*f10)(void *, s32); u8 pad2[0x28]; void (*f3C)(void *, void *); } VT_6D7;
-extern u8 lbl_1_data_163810[4];
-extern u8 lbl_1_data_163814[4];
-extern void *ShopNotices_Create();
-extern void ShopNotices_ClearQueue();
-extern long long NoticeQueue_TakeFirst(void *);
-extern long long *NoticeQueue_GetFirst(void *);
-int NoticeQueue_GetCount(void *);
-void ShopNotices_StartTalk(void *, void *);
-extern void* lbl_1_bss_25510[];
-void NoticeQueue_ClearEntries(void *);
-extern void *lbl_1_data_1640F4[];
-extern void *ShopCardPool_Get(void);
-void *ShopRowBase_Create(void *);
-extern void *ShopCart_Get(void);
 void ShopCardList_StartScroll(void *);
 void ScrollBar_SetPosition(s32, s32, s32);
-void NoticeMap_GetEndPlace();
-void NoticeMap_Find(int *, void *, void *);
-void NoticeMap_Insert(void *, void *, void *, void *);
-extern void *lbl_1_bss_13428;
-extern void *lbl_1_bss_13434;
-extern void *lbl_1_bss_1343C;
-void fn_1_6E03EC(void);
-void *ShopCardOffer_Create(void *);
 void *ShopCardList_New(s32);
-void ShopCardOffer_Build(void *);
-extern void *Memory_NewArrayInHeap(s32, s32);
-void fn_1_6E0D08(void *, s32);
-void SaveJob_SetSection(void *, s32);
-void SaveJob_SetBuffer(void *, void *, s32);
-extern void SaveJob_Write(void *);
-extern void SaveJob_Read(void *);
-void ShopMenu_CreateModelMemory();
-void ShopMenu_LoadModels();
-void ShopMenu_StartModelLoad(u8 *);
-void ShopMenu_WaitModelLoad(u8 *);
-void ShopMenu_EndModelLoad(u8 *);
-void ShopMenu_BuildModels(void);
-void ShopMenu_WaitModels();
-void ShopMenu_UpdatePreview(void);
-extern u8 lbl_1_data_1644F8[12];
-void *CardList_Init(void *);
-void *CardList_DestroyBase(void *, int);
-int CardList_FreeBlocks(void *);
-void CardList_Clear(void *);
-extern void* gExtrasSave[];
-extern u8 gUnlockedExtras[];
-extern f32 lbl_1_rodata_44D74;
-void ScrollBar_Show(s32, s32);
 void Pane_SetY(void *, f32);
-void *ShopCart_GetEntry(void);
-void ShopCardOffer_SayWelcome(void *);
-void ShopCardOffer_ShowPoster(void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void *SurfBuilder_Create(s32);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void SurfBuilder_AddGroupAt(void *, s32, s32, s16, s16);
-extern void SurfBuilder_Clear(void *);
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-extern void *SurfBuilder_Build(void *, s32);
 extern void Pane_SetRoot(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern void *SurfBuilder_Build(void *, s32);
-extern void SlideGroup_AddFullScreen(void *, void *);
-extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
-void ShopCardOffer_SayOffer(void *);
-void ShopCardOffer_SetStep(void *, s32);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
 void Screen_AttachNode(void *, s32);
-void ShopCardOffer_HidePoster(void *);
-void *ShopTalk_Create(void *);
-void SlideGroup_Create(void *);
-void SlideGroup_Destroy(void *, s32);
-void *ShopNewCards_Create(void *);
-void ShopNewCards_Build(void *);
-extern u8 lbl_1_data_1637C8[72];
-void ShopCardOffer_UpdateInput(void *);
-void ShopCardOffer_EndSlide(void *);
-typedef struct { u8 pad[0x40]; s32 (*f40)(void *); } VT_6D5BE0;
-void NoticeQueue_GetFirstPlace(void *, void *);
-void *NoticeQueue_GetEntry(void *);
-#pragma cplusplus on
-class VObj_6D7A88 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void *vf14();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj_6D5BE0 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C();
-    virtual s32 vf40();
-    virtual void vf44();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj_6D9F8C {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj_6D7BDC {
-public:
-    virtual void vf08(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj_6D6414 {
-public:
-    virtual s32 *vf08();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj_6DAA10 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
-extern u8 lbl_1_data_164528[12];
-void CardEntry_Init(void *);
 #pragma cplusplus on
 struct fn_1_4071D8_cls {
     virtual void vf08(int a);
-};
-struct fn_1_4072EC_cls {
-    virtual ~fn_1_4072EC_cls();
 };
 extern "C" void Memory_Delete(void *);
 struct Del_6E0C6C {
@@ -194,51 +31,7 @@ static inline void Free_6E0C6C(void *p) {
     if (p != 0) Memory_Delete(p);
 }
 #pragma cplusplus reset
-#pragma cplusplus on
-struct Obj_6D73C0 {
-    virtual ~Obj_6D73C0();
-};
-struct VObj_6D75D0 {
-    virtual void vf08();
-    virtual int vf0C();
-    virtual void *vf10(s32);
-};
-class VObj_6D76A8 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(void *);
-    virtual int vf40();
-};
-#pragma cplusplus reset
-void ShopNotices_AddWindows();
-void *ShopRowList_Init(void *);
-void *ShopMenu_Create(void *);
-void ShopSubitemRow_DrawMark(void *, s32, s32);
-void ShopItemRow_DrawMark(void *, s32, s32);
-extern void *Task_Start(void *, void *, s32);
-extern u8 lbl_1_data_1644EC[12];
-extern void NumberText_SetValue(void *, u32, u32, s32);
-s32 ShopCardPlaceList_GetCount(void *arg0);
-s32 SlideGroup_IsOver(void *);
-void SlideGroup_Update(void *);
-void SlideGroup_Reset(void *);
 void Pane_Draw(void);
-int ShopNewCards_HasEnoughDoubles(void *arg0);
-void ShopNewCards_UpdateInput(void *arg0);
-void ShopNewCards_ShowList(void *arg0);
-void ShopNewCards_EndSlide(void *arg0);
 #pragma cplusplus on
 class D9134Obj {
 public:
@@ -253,74 +46,21 @@ public:
 };
 extern "C" f32 Pane_GetY(void *);
 extern const f32 lbl_1_rodata_44CE0[];
-extern const f64 lbl_1_rodata_44CD8;
 extern "C" void Pane_ShowIfOnScreen(void *, f32);
 extern "C" s32 TeamPicker_GetTeam(s32);
 extern "C" s32 TeamPicker_IsMoving(s32);
 extern "C" void ShopCardList_ShowTeam(struct S6D8E18 *);
-struct VObjC0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(void *, int);
-};
 #pragma cplusplus reset
 
-typedef struct D8008_Node {
-    u8 pad0[8];
-    s32 unk8;
-    struct D8008_Node *unkC;
-    struct D8008_Node *unk10;
-    struct D8008_Node *unk14;
-} D8008_Node;
-typedef struct {
-    D8008_Node *root;
-    s32 unk4;
-    s32 cmp;
-} D8008_Tree;
-void NoticeMap_SetPlace(int *arg0, int arg1);
-void NoticeMap_FreeTree(void *);
-D8008_Node *NoticeMap_FindNode(D8008_Tree *tree, void *key);
-D8008_Node *NoticeMap_GetFirstNode(D8008_Tree *tree);
-void NoticeMap_SplitNode(D8008_Tree *tree, D8008_Node *node);
-void NoticeMap_BalanceNode(D8008_Tree *tree, D8008_Node *node);
-D8008_Node *NoticeMap_CreateNode(D8008_Node *arg0, s32 *arg1, s32 *arg2, s32 arg3, D8008_Node *arg4, D8008_Node *arg5, D8008_Node *arg6);
-int NoticeMap_IsLess(void *, void *, void *);
-void *NoticeMap_SetEntry(void *, s32 *, s32 *);
 void *ShopCardList_Create(void *);
 void ShopCardList_Build(void *);
-void *Memory_NewInHeap(s32, s32);
 void Screen_AttachNode(void *, s32);
-
 
 extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
-void NoticeQueue_SetPlace(int *arg0, int arg1);
-void NoticeQueue_Clear(void *arg0);
-s32 NoticeQueue_DestroyEnd(s32 arg0, int arg1);
-extern u8 lbl_1_data_163738[72];
-extern u8 lbl_1_data_163780[72];
 extern void Pane_Create(void *);
 extern void Node_SetVisible(void *, s32);
-extern void Picture_Create(void *);
-extern void Math_ClearVec4(void *);
 extern void *ShopNotices_Get(void);
-extern void *TextWindow_New(s32, void *, s32, s32, s32);
-extern void Layout_LoadPoint(void *, s32, s32);
-extern void TextWindow_SetPosXY(void *, f32, f32);
-extern void fn_1_2809D8(void *, s32);
-extern void TextWindow_SetLetterSpacing(void *, s32);
-extern void TextWindow_SetFastTextAllowed(void *, s32);
-extern void TextWindow_SetSkipAllowed(void *, s32);
 
 #pragma dont_inline on
 
@@ -338,36 +78,8 @@ extern void TextWindow_SetSkipAllowed(void *, s32);
 
 #pragma dont_inline reset
 
-extern void Picture_Destroy(void *, int);
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-void ShopCardOffer_BuildPoster(void *);
-void ShopTalk_BuildWindow(void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
-u8 Shop_WasVisited(void);
-void ShopCardOffer_SetStep(void *, s32);
-
-u8 UnlockedExtras_WasShopVisited(u8 *);
-
-extern s32 Input_IsAcceptPressed(s32);
-extern s32 Input_IsCancelPressed(s32);
-void ShopCardOffer_Cancel(void *);
-void ShopCardOffer_Accept(void *);
-s32 ShopTalk_IsTextOver(void *);
-void ShopCardOffer_CloseTalk(void *);
-
-extern s32 TextWindow_GetState(s32);
-s32 ShopTalk_IsTextOver(void *arg0);
-void ShopCardOffer_CloseTalk(void *);
-s32 ShopTalk_GetWindow(void *arg0);
 #pragma dont_inline reset
 static inline s32 Get6D5E38(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xDC);
@@ -377,21 +89,7 @@ static inline s32 Get6D5E38(void *arg0) {
 
 #pragma dont_inline reset
 
-extern s32 Shop_GetText(s32);
-extern void TextWindow_SetText(s32, s32, s32, s32, s32);
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma opt_common_subs off
 
@@ -401,14 +99,6 @@ extern void TextWindow_SetText(s32, s32, s32, s32, s32);
 extern "C" void ShopCardList_Clear(s32);
 extern "C" void ShopCardList_AddCard(s32, s32, s32);
 extern "C" void ShopCardList_ShowTeam(struct S6D8E18 *);
-extern "C" void ShopNewCards_SayTotals(void *);
-extern "C" void CardList_ClearPlace(void *);
-extern "C" void CardList_GetFirstPlace(void *, u32);
-extern "C" void CardList_CopyPlace(void *, void *);
-extern "C" s32 *CardList_GetEntry(void *);
-extern "C" void CardList_GoNext(s32 *);
-extern "C" void CardList_GetEndPlace(void *, void *);
-extern "C" int CardList_HasMore(void *, void *);
 #pragma cplusplus on
 
 #pragma cplusplus reset
@@ -419,214 +109,47 @@ extern "C" int CardList_HasMore(void *, void *);
 
 #pragma opt_common_subs reset
 
-void CardList_SetPlace(void *arg0, s32 arg1, s32 arg2);
-s32 *CardList_FindEntry(void *arg0, u32 arg1);
-int CardList_CountEntries(int *arg0);
-void ShopNewCards_SetStep(void *arg0, s32 arg1);
-void ShopNewCards_HideList(void *arg0);
-
 #pragma scheduling off
 
 #pragma scheduling reset
 
-int CardList_CountEntries(int *arg0);
-
-void CardList_GetEndPlace(void *, void *);
-
-s32 Input_IsUpPressed(s32);
-s32 Input_IsDownPressed(s32);
-s32 Input_IsNextTabPressed(s32);
-s32 Input_IsPreviousTabPressed(s32);
-s32 Node_IsVisible(s32);
 s32 ShopCardList_IsScrolling(void *arg0);
 s32 ShopCardList_IsTeamMoving(void *arg0);
 void ShopCardList_ScrollUp(void *arg0);
 void ShopCardList_ScrollDown(void *arg0);
 s32 ShopCardList_ShowNextTeam(void *arg0);
 s32 ShopCardList_ShowPreviousTeam(void *arg0);
-void ShopNewCards_SayFromDoubles(void *arg0);
-void ShopNewCards_CloseList(void *arg0);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma opt_lifetimes off
-extern s32 Shop_GetText(s32);
-extern void *GlyphText_Create(void *);
-extern void *ShopWallet_Get(void *);
-extern u16 *GlyphText_GetString(void *);
-extern void TextWindow_SetText(s32, s32, s32, s32, s32);
-extern s32 ShopTalk_GetWindow(void *);
-extern void ShopNewCards_SetStep(void *, s32);
-extern void GlyphText_Destroy(void *, s32);
-extern int ShopNewCards_HasEnoughDoubles(void *);
-extern void GlyphText_AddString(void *, void *);
-extern s32 Text_FormatNumber(s32);
-extern void Text_Copy(void *, s32);
-extern void Text_SetColor(void *, s32);
-extern void ShopWallet_AddDoubles(void *, s32);
-typedef struct { u16 a; u16 b; } Str6D684C;
 #pragma legacy_struct_alignment on
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-class O6D684C { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void f(); };
 
-#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma legacy_struct_alignment reset
 #pragma opt_lifetimes reset
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
-extern s32 Shop_GetText(s32);
-extern void *GlyphText_Create(void *);
-extern s32 Shop_GetDoubles(void *);
-extern void *ShopWallet_Get(void *);
-extern s32 ShopCardPool_CountFielders(void *);
-extern void *ShopCardPool_Get(void);
-extern u16 *GlyphText_GetString(void *);
-extern void TextWindow_SetText(s32, s32, s32, s32, s32);
-extern s32 ShopTalk_GetWindow(void *);
-extern void ShopNewCards_SetStep(void *, s32);
-extern void GlyphText_Destroy(void *, s32);
-extern void GlyphText_AddString(void *, void *);
-extern s32 Text_FormatNumber(s32);
-extern void Text_Copy(void *, s32);
-extern void Text_SetColor(void *, s32);
-extern void ShopWallet_SetDoubles(void *, s32);
-typedef struct { u32 w[8]; } S6D6A28a;
-#pragma cplusplus on
-class O6D6A28 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void f(); };
-#pragma cplusplus reset
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
 
-extern void *ShopWallet_Get(void *);
 #pragma dont_inline on
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma dont_inline reset
-
-extern u8 lbl_1_data_163818[12];
-extern void *NoticeQueue_Create(void *);
-extern void *NoticeMap_Create(void *);
-extern s32 NoticeQueue_CopyTo(s32, void *);
-extern void *NoticeQueue_Destroy(void *, int);
-
-extern unsigned int lbl_1_data_163824[4];
-void *NoticeQueue_Create(void *);
-void *NoticeQueue_InitEnd(void *);
-
-extern unsigned char lbl_1_data_163830[24];
-void NoticeQueue_InitLink(void *);
-
-extern unsigned char lbl_1_data_163848[];
-
-extern void *NoticeQueue_DestroyLink(void *, int);
-extern void NoticeQueue_FreeLink(void *);
-
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
-void NoticeQueue_Clear(void *);
-void NoticeQueue_RemoveLast(void *);
-void NoticeQueue_GetEndPlace(void *, void *);
-void NoticeQueue_GetFirstPlace(void *, void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
-void *NoticeQueue_Destroy(void *, int);
-
-void NoticeMap_GetFirstPlace(int *arg0, void *arg1);
-void *NoticeMap_Destroy(void *arg0, int arg1);
-int NoticeMap_HasMore(void);
-int NoticeMap_GetNode(int *arg0);
-int *NoticeMap_GoNext(int *arg0);
-#pragma cplusplus on
-
 #pragma cplusplus reset
-
-int NoticeMap_GetNextNode(int);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-void* ShopNotices_Get(void);
-extern void* lbl_1_bss_25510[];
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" int NoticeQueue_GetCount(void *);
-extern "C" void NoticeQueue_PushEntry(void *, void *);
-extern "C" void ShopNotices_StartTalk(void *, void *);
-extern "C" long long *NoticeQueue_GetFirst(void *);
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-void *NoticeQueue_CreateCopy(void *, void *);
-void *NoticeQueue_GetEntry(void *);
-void NoticeQueue_AddEntry(void *, const D7CF0_Pair *);
-void *NoticeQueue_GoNext(void *);
-
-int NoticeQueue_CountEntries(void *);
-
-extern u8 lbl_1_data_163860[16];
-s64 *NoticeQueue_GetFirst(void *);
-void NoticeQueue_RemoveFirst(void *);
-void NoticeMap_ClearTree(void *arg0);
-void NoticeMap_Clear(void *arg0);
-s32 NoticeMap_DestroyTree(s32 arg0, int arg1);
-
-extern void NoticeMap_Insert(void *, void *, void *, void *);
-void *NoticeMap_InsertNode(D8008_Tree *, s32 *, s32 *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class Obj6D7D08 { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
-
-#pragma cplusplus reset
-
-extern void NoticeMap_FreeTree(void *);
-s32 NoticeMap_DestroyTree(s32 arg0, int arg1);
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
-void NoticeMap_FreeNodes(D8008_Tree *tree, D8008_Node *node);
-
-int NoticeMap_IsLess(void *, void *, void *);
-
-D8008_Node *NoticeMap_GetFirstNode(D8008_Tree *);
 
 #pragma use_lmw_stmw on
 
@@ -846,7 +369,6 @@ extern "C" void ShopCardList_Build(void *arg0) {
 }
 #pragma cplusplus reset
 
-
 void ShopCardList_Clear(s32 arg0) {
     s32 p;
     s32 i;
@@ -935,7 +457,6 @@ void ShopCardList_ShowTeam(S6D8E18 *self) {
 }
 #pragma dont_inline reset
 
-
 void ShopCardList_AddCard(s32 arg0, s32 arg1, s32 arg2) {
     u16 val;
     if (Team_IsClub(arg1) != 0 && arg2 < CardCollection_GetCardCount(arg1)) {
@@ -985,17 +506,6 @@ void ShopCardList_ScrollDown(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void Screen_AttachNodeAt(void);
-extern "C" s32 ShopRowBase_Destroy(s32 arg0, int arg1);
-extern "C" void *ShopItemRow_Destroy(void *arg0, s32 arg1);
-extern "C" void ShopItemRow_Build(u8 *self);
-extern "C" void ShopItemRow_SetItem(u8 *self, s32 arg1);
-extern "C" s32 ShopItemRow_GetItem(void *arg0);
-extern "C" void ShopItemRow_Refresh(void *self);
-extern "C" void *ShopSubitemRow_Destroy(void *arg0, s32 arg1);
-extern "C" void ShopSubitemRow_Build(void *arg0);
-extern "C" void ShopSubitemRow_SetItem(u8 *self, s32 arg1);
-extern "C" void ShopSubitemRow_Refresh(void *arg0);
-extern "C" s32 ShopSubitemRow_GetItem(void *arg0);
 extern "C" void Node_DrawEntry(void);
 extern "C" void Node_DrawChildren(void);
 extern "C" void Pane_TryCast(void);
@@ -1005,7 +515,6 @@ extern "C" void Pane_UpdateMatrix(void);
 extern "C" void Pane_ClearChanged(void);
 extern "C" void Pane_StartClip(void);
 extern "C" void Pane_EndClip(void);
-extern const f64 lbl_1_rodata_44CD8;
 const f32 lbl_1_rodata_44CE0[2] = { 0.0f, 1.0f };
 const u8 lbl_1_rodata_44CE8[4] = { 0, 1, 0, 1 };
 
@@ -1028,9 +537,6 @@ typedef struct {
 extern D9424_Pair gPitchingFormPrizes[119];
 extern D9424_Pair gBattingFormPrizes[116];
 s32 TeamPicker_StartForward(s32);
-void ScrollBar_SetPosition(s32, s32, s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
 void ShopCardList_StartScroll(void *);
 
 void ShopCardList_ScrollUp(void *arg0) {
@@ -1144,20 +650,7 @@ extern "C" void *ShopItemRow_Create(void *arg0);
 
 #pragma cplusplus reset
 
-extern void Pane_Create(void*);
-extern void *lbl_1_data_164140[];
-void* ShopRowBase_Create(void* arg0);
-
-s32 ShopRowBase_Destroy(s32 arg0, int arg1);
-
 #pragma cplusplus on
-extern "C" void *ShopItemRow_Destroy(void *arg0, s32 arg1);
-#pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void NumberText_SetSpacing(void *, s32);
-extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
 class V6D9854 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(s32);
@@ -1165,16 +658,9 @@ public:
 #pragma dont_inline off
 static inline void Show6D9854(void *o, s32 x) { ((V6D9854 *)o)->v10(x); }
 #pragma cplusplus reset
-extern s32 lbl_1_data_164028;
-extern s32 lbl_1_data_16402C;
-void Screen_AttachNode(); void *TeamLogo_CreateIn(); void TeamLogo_SetKind(); void Picture_Load();
-void ShopItemRow_Build(u8 *self);
+void Screen_AttachNode(); 
 #pragma dont_inline reset
 #pragma cplusplus on
-extern "C" void ShopItemRow_ClearAmount(void *arg0);
-extern "C" s32 ShopItem_GetKind(void *);
-extern "C" s32 ShopItem_GetPrice(void *arg0);
-extern "C" s32 fn_1_6D9D00(s8 *arg0);
 struct V6D9AD8 {
     virtual void v8();
     virtual void vC();
@@ -1182,90 +668,24 @@ struct V6D9AD8 {
 };
 static inline void A6D9AD8(void *p, s32 a) { ((V6D9AD8 *)p)->v10(a); }
 #pragma cplusplus reset
-void *ShopItem_Get();
-extern s32 lbl_1_data_164008[8];
 
 #pragma function_align 4
 #pragma dont_inline off
 #pragma inline_depth(8)
-typedef struct { s32 v[30]; } T6D9AD8;
-extern const T6D9AD8 lbl_1_rodata_44CF8;
-void ShopItemRow_SetItem(u8 *self, s32 arg1);
 #pragma dont_inline reset
 #pragma function_align reset
 
-
-
-s32 fn_1_6D9D00(s8 *arg0);
-
-int ShopItem_GetGroup(int* arg0);
-
-s32 ShopItem_GetPrice(void *arg0);
-
-s32 ShopItemRow_GetItem(void *arg0);
 #pragma opt_lifetimes off
-extern s32 ShopItem_GetSubgroup(void *);
-extern s32 ShopCart_IsGroupOwned(void *, s32);
-void ShopItemRow_Refresh(void *self);
 #pragma opt_lifetimes reset
 
-
-void* ShopCart_FindEntry(void);
-extern void ShopCartEntry_IsOwned(void*);
-void ShopCart_IsOwned(void);
-
-void *ShopCart_FindEntry(void);
-
-extern int ShopCartEntry_HasFlag(u8 *, u32);
-void ShopCartEntry_IsOwned(void *arg0);
-
-int ShopCartEntry_HasFlag(u8 *arg0, u32 arg1);
-
-extern void ShopCartEntry_IsUnavailable(void*);
-void ShopCart_IsUnavailable(void);
-
-void ShopCartEntry_IsUnavailable(void *arg0);
-
-s32 ShopCardPool_CountPitchers(u8 *arg0);
-
-extern u8 ShopCartEntry_GetAmount(u8 *);
-void ShopCart_GetAmount(void);
-
-u8 ShopCartEntry_GetAmount(u8 *arg0);
+#pragma cplusplus on
 
 #pragma cplusplus on
-extern "C" void ShopItemRow_SetAmount(u8 *arg0, u32 arg1);
+
+#pragma cplusplus on
 #pragma cplusplus reset
 
-extern void ShopItemRow_SetAmount(u8 *, u32);
-void ShopItemRow_ClearAmount(void *arg0);
-
-void ShopItemRow_DrawMark(void *arg0, s32 arg1, s32 arg2);
-
-#pragma cplusplus on
-extern "C" void ShopItemRow_ShowSoldMark(void *arg0);
-
-#pragma cplusplus on
-extern "C" void ShopItemRow_ShowUnavailableMark(void *arg0);
-
-extern "C" void ShopItemRow_HideMark(void *arg0);
-
-extern "C" void Picture_Create(void *);
-extern "C" void *lbl_1_data_1640A8[];
-extern "C" void *ShopSubitemRow_Create(void *arg0);
-extern "C" void *ShopSubitemRow_New(s32 arg0);
-
-extern "C" void *ShopSubitemRow_Create(void *arg0);
-
-#pragma cplusplus on
-extern "C" void *ShopSubitemRow_Destroy(void *arg0, s32 arg1);
-#pragma cplusplus reset
-
-extern "C" void *NumberText_Create(void *, s32, s32);
-extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void NumberText_SetSpacing(void *, s32);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
-extern "C" void ShopSubitemRow_Build(void *arg0);
 
 #pragma cplusplus reset
 
@@ -1276,135 +696,12 @@ extern "C" void ShopSubitemRow_Build(void *arg0);
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma inline_depth(8)
-void ShopSubitemRow_SetItem(u8 *self, s32 arg1);
 #pragma dont_inline reset
 #pragma function_align reset
 #pragma use_lmw_stmw reset
 
-
-int ShopItem_GetId(int* arg0);
-
-extern void *ShopItem_Get(void *);
-extern s32 ShopItem_GetKind(void *);
-extern s32 ShopWallet_CanAfford(void *, s32);
-extern void NumberText_SetColor(void *, s32);
-void ShopSubitemRow_ShowSoldMark(void *);
-void ShopSubitemRow_ShowUnavailableMark(void *);
-void ShopSubitemRow_HideMark(void *);
-s32 ShopItem_GetPrice(void *);
-void ShopSubitemRow_Refresh(void *arg0);
-
-s32 ShopSubitemRow_GetItem(void *arg0);
-
-extern void SurfBuilder_Clear(void *);
-extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
-extern s16 *Layout_GetPlace(s32, s32);
-
-void ShopSubitemRow_DrawMark(void *arg0, s32 arg1, s32 arg2);
-
-#pragma cplusplus on
-extern "C" void ShopSubitemRow_ShowSoldMark(void *arg0);
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void ShopSubitemRow_ShowUnavailableMark(void *arg0);
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void ShopSubitemRow_HideMark(void *arg0);
-#pragma cplusplus reset
-
-void *ShopMenu_New(void *arg0);
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6DAA8C;
-typedef struct {
-    void *vtable;
-    u8 pad4[0x2938 - 4];
-    u8 closed;
-    u8 lit;
-    u8 waiting;
-    u8 done;
-    s32 kind;
-    u8 pad2940[4];
-    s32 phase;
-    s32 list;
-    s32 step;
-    s32 group;
-    s32 lastStep;
-    u8 pad2958[4];
-    u8 scrolling;
-    u8 opening;
-    s16 cursor[3];
-    s32 word2964;
-    s16 half2968;
-    u8 pad296A[0x297C - 0x296A];
-    s32 firstTop;
-    u8 pad2980[8];
-    s32 secondTop;
-    u8 pad298C[4];
-    u8 scroll[0x80];
-    u8 pages[0x240 - 0x10];
-    void *voice;
-    u8 pad2C44[0x2C50 - 0x2C44];
-    u8 part2C50[0x2D50 - 0x2C50];
-    void *window;
-    u8 shown[0x1B0];
-    u8 pad2F04[8];
-    u8 greeted;
-    u8 pad2F0D[3];
-    u8 part2F10[0xE0];
-    u8 part2FF0[0xE0];
-    u8 part30D0[0xE0];
-    u8 part31B0[0x100];
-    u8 part32B0[0x100];
-    void *part33B0[3];
-    void *arrowBack[3];
-    void *arrow[2];
-    void *hand;
-    void *hand2;
-    u8 pad33D8[8];
-    u8 part33E0[0xE0];
-    u8 part34C0[0xE0];
-    u8 part35A0[0xE0];
-    void *part3680[3];
-    u8 pad368C[4];
-    u8 part3690[0x100];
-    u8 part3790[0x100];
-    void *part3890[4];
-    void *mark[3];
-    u8 rows[2][0x120];
-    void *part3AEC;
-    void *part3AF0;
-    u8 pad3AF4[0x3B00 - 0x3AF4];
-    s32 word3B00;
-    s32 word3B04;
-    u8 pad3B08[8];
-    u8 part3B10[0x100];
-    u8 camera[0x2C0];
-    u8 light[0x40];
-    u8 lights[2][0x60];
-    u8 part3FD0[0x40];
-    u8 part4010[0x1990];
-    u8 thrower[0x2290];
-    u8 batter[0x2290];
-    u8 throwing[0x68];
-    u8 batting[0x6C];
-    s32 leftHanded;
-    s32 throwNow;
-    s32 batNow;
-    s32 throwLast;
-    s32 batLast;
-    f32 height;
-    f32 blend;
-    f32 turn;
-    u8 pad9FB4[0x9FC0 - 0x9FB4];
-    Vec6DAA8C place;
-} Menu6DAA8C;
 /* builds the parts of the menu and sets every pointer and counter to its first value */
-
-extern const T6D9AD8 lbl_1_rodata_44CF8;
-extern void *lbl_1_data_1640A8[19];
-extern void *lbl_1_data_1640F4[19];
-extern void *lbl_1_data_164140[18];
 
 void *lbl_1_data_163870[16] = {
     0, 0, (void *)ShopCardList_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)ShopCardList_Draw, (void *)Pane_Update,

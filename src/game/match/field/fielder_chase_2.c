@@ -5,7 +5,6 @@ void Fielder_SetStartFrames(void);
 extern void Fielder_StartRunMotion(s32 arg0);
 extern f32 gFielderProbe[];
 
-
 extern u16 Fielder_GetStickDir(u8);
 extern u8 Math_GetEighth(u16);
 
@@ -19,13 +18,11 @@ extern void Fielder_Move(s32);
 extern void Fielder_SetStep(s32);
 extern void Fielder_SetSpeedAhead(u8);
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -33,7 +30,6 @@ extern void Fielder_SetSpeedAhead(u8);
 
 #pragma opt_strength_reduction reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -43,7 +39,6 @@ extern void Fielder_SetSpeedAhead(u8);
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -52,7 +47,6 @@ extern void Fielder_SetSpeedAhead(u8);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -60,22 +54,18 @@ extern void Fielder_SetSpeedAhead(u8);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -88,16 +78,13 @@ extern void Fielder_ShowTroubleMark(s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -118,7 +105,6 @@ extern void Fielder_WatchBall(void);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -127,11 +113,9 @@ extern void Fielder_WatchBall(void);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
-
 
 #pragma opt_strength_reduction off
 #pragma opt_unroll_loops on
@@ -139,7 +123,6 @@ extern void Fielder_WatchBall(void);
 #pragma ppc_iro_level 0
 
 #pragma ppc_iro_level reset
-
 
 void Fielder_NextStep(void);
 
@@ -149,12 +132,10 @@ void Fielder_NextStep(void);
 #pragma optimization_level reset
 #pragma ppc_iro_level reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
 
-
 #pragma function_align 4
 
 #pragma function_align reset
@@ -179,17 +160,14 @@ void Fielder_NextStep(void);
 
 #pragma opt_propagation reset
 
-
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-
 
 #pragma ppc_iro_level 0
 
 #pragma ppc_iro_level reset
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -201,7 +179,6 @@ void Fielder_NextStep(void);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma auto_inline off
 #pragma dont_inline reset
@@ -380,9 +357,7 @@ void Fielder_ClimbWall(void);
 void Fielder_JumpAtWall(void);
 #pragma auto_inline reset
 extern u16 Fielder_GetStickDir(u8);
-extern void Fielder_JumpForBall(void);
 extern void Fielder_SetSpeedAhead(u8);
-
 
 #pragma always_inline on
 #pragma cplusplus on
@@ -400,8 +375,6 @@ extern void Fielder_SetSpeedAhead(u8);
 
 #pragma dont_inline on
 #pragma dont_inline off
-extern void Fielder_RaiseFootDust(s32, s32);
-extern f32 lbl_1_data_127678[];
 /* Chooses the run of the fielder: sideways under a fly, backwards or straight. */
 #pragma auto_inline off
 #pragma auto_inline reset
@@ -410,21 +383,17 @@ extern f32 lbl_1_data_127678[];
 extern s32 Math_GetAngleDifference(u16, u16);
 /* The fielder runs: turns, moves one step and looks after the ball. */
 #pragma dont_inline off
-extern s32 Math_GetAngleDifference(u16, u16);
 #pragma dont_inline reset
 #pragma dont_inline reset
 #pragma dont_inline off
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma fp_contract off
 /* Moves a fielder one step and stops him at the walls. */
 void Fielder_Move(s32 i);
 #pragma fp_contract reset
-
 
 #pragma auto_inline off
 #pragma opt_propagation off
@@ -435,13 +404,11 @@ void Fielder_Move(s32 i);
 #pragma fp_contract off
 #pragma opt_propagation reset
 
-
 #pragma auto_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void Fielder_PlayIdleMotion(u8);
 extern void Fielder_PlayStandMotion(s32);
@@ -449,7 +416,6 @@ extern void Fielder_PlayRecoveredMotion(s32);
 extern void Fielder_UpdateRunPastMotion(s32);
 extern void Ball_DropBobbledGrounder(void);
 extern void Ball_DropBobbledFly(void);
-extern void Fielder_PlayMissMotion(void);
 extern void Fielder_ShowRegretAfterMisplay(s32);
 extern void Fielder_SetDir(u8, u16);
 extern void Fielder_LowerHead(void);
@@ -578,10 +544,7 @@ void Fielder_UpdateMisplay(void) {
     }
 }
 
-
 #pragma dont_inline on
-extern void Fielder_UpdateRunPastMotion(s32);
-void Fielder_CountDownTimer(u8);
 /* The fielder keeps running after the ball went through him, then brakes. */
 void Fielder_RunPastBall(void) {
     Fielder_UpdateBaseContact();

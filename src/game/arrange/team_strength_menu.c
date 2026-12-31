@@ -55,41 +55,14 @@ struct VObjC0 {
 };
 #pragma cplusplus reset
 
-typedef struct Table3C640 {
-    f32 values[20][3];
-} Table3C640;
-typedef struct Row3C640 {
-    f32 low, high, middle;
-} Row3C640;
-typedef struct Data3C640 {
-    f32 zero;
-    u8 pad4[0xC];
-    Table3C640 table;
-    f32 scale;
-} Data3C640;
-extern double sqrt(double);
-
-extern void fn_1_14344(void *);
-extern void Pane_SetClipping(void *, s32);
-extern void Pane_SetRect(void *, void *);
-extern u8 lbl_1_bss_7150[16];
-extern s32 CityMenu_IsScrolling(void *);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 extern void Memory_Delete(void *);
-extern void *StrengthTable_Destroy(void *, s32);
 void MenuScreen_Destroy(void *, s32);
-f32 Math_GetAbsoluteFloat(f32);
 extern u8 lbl_1_data_39A8[12];
-extern const f32 lbl_1_rodata_2A08;
-extern u8 lbl_1_data_3990[12];
-extern u8 lbl_1_data_399C[12];
-extern u8 lbl_1_data_39B4[12];
 extern u8 lbl_1_data_39C0[16];
 void *TeamStrength_Create(void *);
 int TeamStrength_Destroy(int, int);
-void *StrengthChart_Create(void *);
-void Screen_AttachNode(void *, s32);
 void __construct_array(void *, void *, void *, s32, s32);
 void __destroy_arr(void *, void *, s32, s32);
 void *Memory_New(u32);
@@ -101,37 +74,11 @@ public:
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C();
 };
-struct L3C7DC { s32 vtable; s32 next; };
-struct H3C7DC {
-    void *vtbl;
-    VCls3D3DC *obj;
-};
-struct O3C7DC {
-    void *vtbl;
-    s32 count;
-    s32 blocks;
-    s32 lastCount;
-    H3C7DC holder;
-    L3C7DC *link;
-};
 #pragma cplusplus reset
 
 extern u8 lbl_1_data_39A8[12];
-extern const f32 lbl_1_rodata_2A08;
-extern u8 lbl_1_data_3990[12];
-extern u8 lbl_1_data_399C[12];
-extern u8 lbl_1_data_39B4[12];
 extern u8 lbl_1_data_39C0[16];
 void *TeamStrength_Create(void *arg0);
-void *StrengthChart_Create(void *);
-void Screen_AttachNode(void *, s32);
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma dont_inline on
 
@@ -140,14 +87,8 @@ void Screen_AttachNode(void *, s32);
 #pragma cplusplus on
 
 #pragma dont_inline off
-extern "C" s32 TeamStrength_CalcArrange(...);
-extern "C" s32 TeamStrength_CalcClub(...);
 #pragma dont_inline off
 extern "C" {
-extern "C" void *Team_GetByListPlace(s32);
-extern "C" int Team_IsClub(void *);
-extern "C" int Team_IsArrange(void *);
-extern "C" u8 *Arrange_GetTeam(void *);
 extern "C" void *Memory_NewInHeap(u32, s32);
 extern u8 lbl_1_data_39A8[];
 extern u8 lbl_1_data_39C0[];
@@ -164,7 +105,6 @@ struct Item3CA60 {
     inline void operator=(const Item3CA60 &o) { id = o.id; x8 = o.x8; p0 = o.p0; p1 = o.p1; x1C = o.x1C; m = o.m; }
 };
 struct Node3CA60 { void *vt; Node3CA60 *prev; Node3CA60 *next; u8 items[0x1c00]; };
-class Del3CA60 { public: virtual ~Del3CA60(); };
 struct List3CA60 { u8 pad[8]; s32 total, count, idx; u8 head[4]; Node3CA60 *first; Node3CA60 *last; };
 static inline void Add3CA60(List3CA60 *self, Item3CA60 &e) {
     ((Item3CA60 *)self->last->items)[self->idx] = e;
@@ -207,10 +147,7 @@ static inline void Add3CA60(List3CA60 *self, Item3CA60 &e) {
 
 #pragma cplusplus on
 
-extern "C" void Pane_Create(void *);
-extern "C" void Picture_Create(void *);
 extern "C" void Picture_Destroy(void *, s32);
-extern "C" u8 lbl_1_data_39F0[64];
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -223,17 +160,7 @@ extern "C" void Pane_Destroy(void *, s32);
 
 #pragma cplusplus reset
 
-extern f64 Math_AbsDouble(f64);
-extern const f32 lbl_1_rodata_2B2C;
-extern const f32 lbl_1_rodata_2B38;
-void Pane_SetScaleX(void *, f32);
-extern const f32 lbl_1_rodata_2B3C;
-void NumberText_SetValue(void *, s32, s32, s32);
-void NumberText_SetFloat(void *, f32, s32, s32, s32);
-f32 fn_1_CC854(f32);
-void *Memory_New(u32);
 void Task_Start(void *, s32, s32);
-void *TeamStrengthMenu_Create(void *);
 #pragma cplusplus on
 class VCls3E698 {
 public:
@@ -268,8 +195,6 @@ extern void *TeamGrid_MoveDown(void *);
 extern s32 TeamGrid_GetTeam(void *, s32);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
-extern u8 lbl_1_data_3A30[232];
-void *StrengthTable_Create(void *);
 void MenuScreen_Create(void *);
 void fn_1_E4D1C(void *);
 void CityList_Release(void *);
@@ -277,17 +202,6 @@ void MenuScreen_Build(void *);
 void Screen_AddHelpItem(void *, s32);
 void MenuScreen_Refresh(void *);
 void Screen_SetState(void *, s32);
-
-void *TeamStrengthMenu_Create(void *);
-
-#pragma cplusplus on
-class VObj3E470 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 extern void fn_1_16070(void *, s32);
 extern void MenuScreen_Init(void *);
@@ -502,20 +416,13 @@ extern "C" void TeamStrengthMenu_BuildParts(void *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 s32 Pane_SetRoot(void *);
-void __destroy_arr(void *, void *, s32, s32);
 void Slide_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
-void MenuScreen_Destroy(void *, s32);
-void *Memory_New(u32);
-void Task_Start(void *, s32, s32);
 void *CityMenu_Create(void *arg0);
 int CityList_Destroy(void *arg0, s32 arg1);
-void MenuScreen_Create(void *);
 void ListCursor_Create(void *);
 void Slide_Create(void *);
-void __construct_array(void *, void *, void *, s32, s32);
 void *CityList_Create(void *);
 void PictureList_Destroy(void *, s32);
 void Picture_Destroy(void *, s32);
@@ -676,15 +583,6 @@ extern "C" void CityMenu_Release(u8 *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-u8 *Arrange_GetEditedRecord(void);
-s32 CityMenu_GetTab(void *);
-void CityMenu_DrawCursor(void *);
-s32 CityMenu_GetCell(void *);
-void TeamPanel_SetCity(void *, s32);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
-extern u8 lbl_1_rodata_2B78[68];
 
 extern void Arrange_ConfirmCity(void);
 extern void CityMenu_Build(void);

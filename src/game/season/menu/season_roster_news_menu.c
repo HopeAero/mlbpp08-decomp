@@ -18,7 +18,6 @@ struct T56E710 { s32 a, b, c; };
 struct TT56E710 { struct T56E710 t[5]; };
 void SeasonRosterNewsMenu_InstallStepMethod(void *, void *);
 
-
 extern void *Scene_GetManager(void);
 extern void *SeasonScreen_Create(void *);
 extern void SeasonScreen_Init(void *);
@@ -64,7 +63,6 @@ extern void fn_1_14348(void *);
 void SeasonScreen_Build(void *);
 void Screen_AddTitle(void *, s32, s32);
 void SeasonScreen_RequestCommonFiles(void *);
-void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 void fn_1_230268(void *);
 extern void Screen_Update(void *);
@@ -100,7 +98,6 @@ void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 extern void SeasonScreen_Destroy(void *, int);
 
-
 #pragma cplusplus on
 extern "C" s32 Input_IsDataPressed(s32);
 extern "C" s32 Input_IsHelpPressed(void);
@@ -108,7 +105,6 @@ extern "C" void PlayerCard_ShowById(void *, u16);
 extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -121,17 +117,11 @@ extern "C" void ScrollList_SetCount(void *, s32, s32);
 
 #pragma cplusplus reset
 
-
-extern void SeasonScreen_Destroy(void *, int);
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 extern struct Data148238 { s32 pad[4]; s32 a[12]; s32 b[0x28]; s32 c[8]; s32 d[8]; s32 rest[8]; } lbl_1_data_148238;
-
 
 extern void Screen_Update(void *);
 #pragma cplusplus on
@@ -158,10 +148,6 @@ extern "C" void Screen_UpdateReturn(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
-extern void fn_1_14348(void *);
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -174,23 +160,13 @@ extern void fn_1_14348(void *);
 
 #pragma cplusplus reset
 
-
-void *Task_Start(void *, void *, int);
 void *Memory_New(u32);
-
-
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 void *Engine_GetSound(void);
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -200,15 +176,12 @@ extern "C" void fn_1_E4D1C(void *);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
-extern void *Season_GetUserTeam(void);
 #pragma cplusplus on
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -225,7 +198,6 @@ extern "C" void Sound_PlayEffect(void *, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma function_align 4
 
 #pragma function_align 4
@@ -239,13 +211,11 @@ extern "C" void fn_1_E4D1C(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 #pragma push
 #pragma cplusplus on
@@ -256,7 +226,6 @@ extern "C" s32 TeamPicker_HandleInput(...);
 #pragma dont_inline reset
 
 #pragma pop
-
 
 #pragma dont_inline on
 
@@ -269,28 +238,23 @@ extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
 
 #pragma cplusplus on
 
-
-extern "C" s32 TeamPicker_HandleInput(...);
 #pragma opt_common_subs off
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma opt_common_subs reset
-
 
 #pragma dont_inline on
 
@@ -315,7 +279,6 @@ extern "C" s32 TeamPicker_HandleInput(...);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -343,7 +306,6 @@ struct S56D9CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -514,7 +476,6 @@ void SeasonRosterNewsMenu_InstallStepMethod(void *__restrict arg0, void *__restr
 #pragma cplusplus on
 extern "C" s32 TabbedScrollList_SetHeaderIndex(...);
 extern "C" s32 TabbedScrollList_GetHeaderIndex(...);
-extern "C" s32 TeamPicker_HandleInput(...);
 #pragma dont_inline on
 struct O56E7FC {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -565,7 +526,6 @@ extern "C" void SeasonRosterNewsMenu_HandleListInput(u8 *self) {
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 s32 fn_1_56E9E0(void) {
     return 0;
@@ -673,7 +633,6 @@ extern "C" void SeasonRosterNewsMenu_BuildNewsLists(void *self_) {
     }
 }
 
-
 #pragma cplusplus on
 extern "C" void SeasonRosterNewsMenu_PlaceTabPicture(u8 *, s32, s32);
 extern "C" void Math_ClearVec4(void *);
@@ -692,9 +651,6 @@ struct S56ED8C { u8 pad[0x2BAC]; void *bac[3]; void *bb8[3]; void *bc4[3]; };
 extern "C" void SeasonRosterNewsMenu_PlaceTabPicture(u8 *, s32, s32);
 extern "C" void SeasonLayout_GetIntegerBounds(void *, void *, s32, s32);
 extern "C" s32 Rect_GetWidth(void *);
-extern "C" void CursorFrame_FitPictureFromFile(void *, s32, s32, s32);
-extern "C" void TabbedScrollList_InitHeader(void *, void *, void *, void *, s32, s32, s32);
-extern "C" void SeasonTeamPicker_AddAllTeams(void *);
 extern "C" void SeasonRosterNewsMenu_ShowCurrentTab(void *);
 #pragma dont_inline on
 /* Prepares list tabs and starts on the user’s team. */
@@ -825,9 +781,6 @@ extern "C" void SeasonRosterNewsMenu_FillEventList(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void SeasonLayout_GetIntegerBounds();
-extern void CursorFrame_SetStill(void *, void *);
-extern void *TabbedRowList_GetCursor(void *);
-extern void TeamPicker_SetInactive(void *, void *);
 s32 Rect_GetWidth(void *);
 void fn_1_56F2CC(void) {
 }
@@ -837,7 +790,6 @@ void fn_1_56F2D0(void) {
 
 void Math_ClearVec4(void *);
 void Pane_SetRoot(void *, s32);
-void Pane_SetPos(void *, void *);
 
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);

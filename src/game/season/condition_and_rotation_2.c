@@ -223,7 +223,6 @@ typedef struct {
 extern Range14B9D8 gAbilityRankRanges[];
 extern s32 Player_GetCondition(u16);
 extern u8 PlayerTable_GetAptitude(u16, s32);
-extern u8 PlayerTable_GetStamina(u16);
 void StarterScore_Init(void *);
 void *AbilitySet_Destroy(void *, int);
 void ConditionMap_Clear(void *);
@@ -275,7 +274,6 @@ typedef struct Unk581AB0 {
 } Unk581AB0;
 s32 PlayerValue_GetMax(s32 arg0);
 
-
 typedef struct D8008_Node {
     u8 pad0[0x8];
     s32 unk8;
@@ -289,19 +287,11 @@ typedef struct {
     s32 cmp;
 } D8008_Tree;
 
-
 typedef struct Unk584D9C {
     u32 unk0_0 : 18;
     u32 unk0_18 : 6;
     u32 unk0_24 : 8;
 } Unk584D9C;
-
-u8 PlayerTable_GetFielding(void *);
-u8 PlayerTable_GetArmStrength(void *);
-u8 PlayerTable_GetErrorResistance(void *);
-u8 PlayerTable_GetRunSpeed(void *);
-extern u8 PlayerTable_GetContact(void *);
-extern u8 PlayerTable_GetPower(void *);
 
 #pragma cplusplus on
 class VObj_5850B4 {
@@ -342,8 +332,6 @@ struct fn_1_581338_cls {
     virtual ~fn_1_581338_cls();
 };
 #pragma cplusplus reset
-extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern void *StatsRowList_Create(void *);
 extern void *memset(void *, int, unsigned long);
 
@@ -392,35 +380,28 @@ typedef struct Unk8003E330 {
  void* unk74;
 } Unk8003E330;
 
-
 extern void Memory_Delete(void *);
 void ConditionListIter_Set(int *, int);
 void ConditionList_Clear(void *);
 s32 ConditionListNode_Destroy(s32, int);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
 #pragma cplusplus on
 extern "C" s32 Player_GetCondition(u16);
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
-
 
 #pragma inline_depth(0)
 #pragma inline_depth(reset)
@@ -432,7 +413,6 @@ void Rotation_AdvanceTurn(void *arg0);
 }
 #pragma cplusplus reset
 
-
 extern void *PlayerTable_GetById();
 extern u8 PackedPlayer_GetMainPosition();
 extern s32 Roster_CountPlayers();
@@ -442,12 +422,7 @@ extern u16 Roster_GetSlotPlayerId();
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
-extern s32 Roster_CountPlayers();
-extern void Roster_GetSlot(s32, s32);
-extern u16 Roster_GetSlotPlayerId();
 extern s32 SeasonTuning_GetValue(s32, s32);
-
 
 extern void *lbl_1_data_14B860[];
 extern void ConditionRules_InitBase(void*);
@@ -645,7 +620,6 @@ extern "C" void ConditionRules_UpdateDay(ConditionRules57DABC *self) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 int Math_GetLargerInt_57DCEC(int a, int b);
 int Math_ClampIntInRange_57DCA0(int lo, int hi, int v) {
     return Math_GetLargerInt_57DCEC(Math_GetSmallerInt_57DCD8(v, hi), lo);
@@ -745,7 +719,6 @@ extern "C" void ConditionRules_PickReturnForm(C57DE20 *self, s32 id) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 void fn_1_57DFAC(void *arg0, int arg1) {
     ((Unk584D9C *)arg0)->unk0_24 = Math_LimitTop(arg1, 0xFA);
@@ -1099,9 +1072,6 @@ void ConditionMap_MarkNewTreeEntry(D8008_Tree *tree, D8008_Node *node)
         }
     }
 }
-extern void PlayerTable_GetTrajectory(void);
-extern void PlayerTable_GetPitchSpeed(void);
-extern void PlayerTable_GetControl(void);
 extern void ConditionRules_GetFormFall(void);
 extern void ConditionRules_GetFormRise(void);
 extern void fn_1_3B434C(void);
@@ -1124,7 +1094,6 @@ extern void *AbilityScoreList_Destroy(register void *arg0, register int arg1);
 extern void *AbilityRank_Destroy(void *arg0, int arg1);
 extern void *AbilityScoreList_DestroyBase(void *, int);
 extern void *AbilityScoreList_DestroyBlock(void *, s32);
-
 
 void ConditionMap_RebalanceAfterInsert(D8008_Tree *tree, D8008_Node *node)
 {
@@ -1591,7 +1560,6 @@ void StatsRowList_SetDisplay(void *, void *);
 void StatsRowList_BuildColumns(void *, void *);
 void *StatsRowList_GetHeaderStrip(void *, s32);
 void *StatsRowList_GetRowWidget(void *, s32, s32);
-void *Window_New(void *);
 void Window_SetImmediateDraw(void *, s32);
 void Window_FlushBatch(void *);
 void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
@@ -1599,7 +1567,6 @@ void Window_AddText(void *, s32, s32, s32, s32);
 void *Picture_AddEmpty(void *);
 void *Picture_AddFromFile(void *, s32, s32, s32);
 void *SeasonGradeIcon_New(void *);
-void *SeasonRosterNameRow_New(void *, s32);
 void *FormIcon_New(void *, void *);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
@@ -1724,7 +1691,6 @@ extern "C" void TeamPitchList_BuildColumns(Page57F618 *self, void *arg1) {
 }
 #pragma cplusplus reset
 
-
 extern "C" void Pane_SetPos(void *, void *);
 extern "C" void Picture_Load(void *, s32, s32);
 extern "C" f32 lbl_1_data_14B8F0[];
@@ -1775,7 +1741,6 @@ extern "C" void TeamPitchList_DrawVisibleRows(Self57FD00 *self) {
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 void TeamPitchList_AppendPlayerRow(u8 *arg0, void *arg1) {
     ((void **)(arg0 + 0xF5C))[*(s32 *)(arg0 + 0xF58)] = arg1;
@@ -2002,8 +1967,6 @@ u16 Rotation_PickFillInStarter(void *arg0) {
     }
 }
 
-
-extern void *lbl_1_data_14B99C[];
 int StarterScoreList_GetSize(int *);
 int StarterScoreList_GetEntry();
 void StarterScore_Set(u16 *arg0, u16 arg1, s32 arg2) {
@@ -2250,7 +2213,6 @@ void Rotation_Refresh(Obj5809C0 *self, void *arg1) {
 #pragma always_inline reset
 #pragma dont_inline reset
 #pragma auto_inline reset
-
 
 void Rotation_NoteFollowedPlayer(void) {
 }
@@ -2993,10 +2955,6 @@ void AbilityScoreIter_Set(s32 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern void *AbilityScoreList_FindInBlocks(void *, void *);
-extern u32 lbl_1_bss_1EAD8;
-extern u32 lbl_1_bss_1EADC;
-extern u32 lbl_1_bss_1EAE0;
-extern u32 lbl_1_bss_1EAE4;
 void AbilityScore_Copy(s32 *arg0, const s32 *arg1);
 void *AbilityScoreIter_Get();
 void *AbilityScoreIter_Get(void *arg0) {
@@ -3318,45 +3276,10 @@ void AbilitySet_MarkNewTreeEntry(D8008_Tree *tree, D8008_Node *node)
         }
     }
 }
-extern u32 lbl_1_bss_1EAD8;
-extern u32 lbl_1_bss_1EADC;
-extern u32 lbl_1_bss_1EAE0;
-extern u32 lbl_1_bss_1EAE4;
-extern void ScrollListBase_ClearCustomSteps(void);
-extern void ScrollListBase_Init(void);
-extern void ScrollListBase_InitClip(void);
-extern void ScrollListBase_IsActive(void);
-extern void ScrollListBase_SetPosition(void);
-extern void ScrollListBase_SetVisible(void);
-extern void ScrollList_IsCursorActive(void);
-extern void ScrollList_IsFocusedObject(void);
-extern void ScrollList_Relayout(void);
-extern void ScrollList_SetCursorActive(void);
-extern void ScrollList_SetPageCurrent(void);
-extern void ScrollList_SetPageTotal(void);
-extern void TabbedScrollList_GetEvent(void);
-extern void TabbedScrollList_IsBusy(void);
-extern void TabbedScrollList_SetEnabled(void);
-extern void fn_1_5449E4(void);
-extern void GridScrollList_IsSliding(void);
-extern void GridScrollList_ShowHeaderCursor(void);
-extern void GridScrollList_EnterHeader(void);
-extern void GridScrollList_WaitEnterHeader(void);
-extern void GridScrollList_SetPosition(void);
-extern void GridScrollList_SetVisible(void);
-extern void StatsRowList_Release(void);
-extern void StatsRowList_Update(void);
-extern void UpdateTask_TryCast(void);
-extern void UpdateTask_OnMessage(void);
-extern u32 lbl_1_bss_1EAD8;
-extern u32 lbl_1_bss_1EADC;
-extern u32 lbl_1_bss_1EAE0;
-extern u32 lbl_1_bss_1EAE4;
 u32 lbl_1_bss_1EAE4;
 u32 lbl_1_bss_1EAE0;
 u32 lbl_1_bss_1EADC;
 u32 lbl_1_bss_1EAD8;
-
 
 void AbilitySet_RebalanceAfterInsert(D8008_Tree *tree, D8008_Node *node)
 {
@@ -3667,7 +3590,6 @@ extern void *PerformanceScore_Get(void);
 extern void PerformanceScore_CalcPitcher(void *, int);
 void fn_1_5837BC(int arg0) { PerformanceScore_CalcPitcher(PerformanceScore_Get(), arg0); }
 
-void* PerformanceScore_Get(void);
 extern void PerformanceScore_CalcBatter(void*, int);
 void fn_1_5837F0(int arg0) { PerformanceScore_CalcBatter(PerformanceScore_Get(), arg0); }
 
@@ -3751,7 +3673,6 @@ extern "C" void PlayerValue_GetSalary(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-void* PlayerTable_GetById();
 u8 fn_1_5839BC(void) {
     extern void *PlayerTable_GetById();
     extern u32 fn_1_2B5F14(u32 *);

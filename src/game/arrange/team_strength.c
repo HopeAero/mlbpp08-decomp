@@ -37,52 +37,11 @@ static inline Rank3D0B0 *ChunkList_70_Find(u8 *list, s32 id) {
 }
 #pragma cplusplus reset
 
-#pragma cplusplus on
-struct VObjC0 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(void *, int);
-};
-#pragma cplusplus reset
-
-typedef struct Table3C640 {
-    f32 values[20][3];
-} Table3C640;
-typedef struct Row3C640 {
-    f32 low, high, middle;
-} Row3C640;
-typedef struct Data3C640 {
-    f32 zero;
-    u8 pad4[0xC];
-    Table3C640 table;
-    f32 scale;
-} Data3C640;
 extern double sqrt(double);
 
-extern u8 sounds3E650[68];
-extern void fn_1_14344(void *);
-extern void Pane_SetClipping(void *, s32);
-extern void Pane_SetRect(void *, void *);
-extern u8 lbl_1_bss_7150[16];
-extern s32 CityMenu_IsScrolling(void *);
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
 extern void Memory_Delete(void *);
 extern void *StrengthTable_Destroy(void *, s32);
-void MenuScreen_Destroy(void *, s32);
-f32 Math_GetAbsoluteFloat(f32);
 extern void *lbl_1_data_39A8[];
-extern const f32 lbl_1_rodata_2A08;
 extern void *lbl_1_data_3990[];
 extern void *lbl_1_data_399C[];
 extern void *lbl_1_data_39B4[];
@@ -126,15 +85,7 @@ int SearchedPlayers_Destroy(int arg0, int arg1) {
     return arg0;
 }
 
-extern void *lbl_1_data_39A8[];
-extern const f32 lbl_1_rodata_2A08;
-extern void *lbl_1_data_3990[];
-extern void *lbl_1_data_399C[];
-extern void *lbl_1_data_39B4[];
-extern void *lbl_1_data_39C0[];
 void *TeamStrength_Create(void *arg0);
-void *StrengthChart_Create(void *);
-void Screen_AttachNode(void *, s32);
 #pragma cplusplus on
 /* Prepares the empty strength values of a team. */
 extern "C" void *TeamStrength_Create(void *arg0) {
@@ -283,9 +234,8 @@ extern "C" void TeamStrength_CalcClub(u8 *self)
 #pragma inline_max_size(20000)
 #pragma inline_max_total_size(40000)
 #pragma always_inline on
-extern "C" { void *Memory_NewInHeap(u32, s32); void *Player_Create(void *); void *Player_Destroy(void *, int); void Player_ClearAbilities(void *); void Traits_Destroy(void *, s32); void EditTeam_Create(void *); void EditTeam_Destroy(void *, s32);
-s32 Roster_CountTeamPlayers(u8); u16 Roster_GetTeamPlayerIdAt(u8, s16); void *PlayerTable_GetById(u16); void *Roster_GetTeamSlot(u8, s16); u16 *Lineup_GetTeamOrders(u8, s32);
-void Player_Unpack(void *, void *); void Player_ReadRosterEntry(void *, void *); s32 EditTeam_FindPlayer(void *, u16); void Traits_CopyFromPlayer(void *, void *); s32 Traits_GetPitcherRole(void *); u8 *Arrange_GetTeam(void *); void TeamStrength_CalcAverages(struct Out3BD50 *, u8 *, u8 *, s32, u8 *, s32); extern u8 lbl_1_data_21DC[]; }
+extern "C" { void *Memory_NewInHeap(u32, s32); 
+void Traits_CopyFromPlayer(void *, void *); s32 Traits_GetPitcherRole(void *); u8 *Arrange_GetTeam(void *); void TeamStrength_CalcAverages(struct Out3BD50 *, u8 *, u8 *, s32, u8 *, s32); }
 struct Ent3B500 { u8 id, pos, x; };
 struct Team3B500 { u8 pad0[3]; Ent3B500 a[9]; Ent3B500 b[9]; u8 pad39[0x7C - 0x39]; Rec3ACFC players[40]; };
 static inline s32 Valid3B500(Rec3ACFC *r)
@@ -527,9 +477,6 @@ extern "C" void TeamStrength_CalcAverages(Out3BD50 *out, u8 *list, u8 *idsB, s32
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
-
-
-
 
 #pragma cplusplus on
 typedef struct Table3C640_1 { f32 v[20][3]; } Table3C640_1;
@@ -894,11 +841,6 @@ extern "C" void *StrengthTable_DestroyBlock(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
-extern "C" void Pane_Create(void *);
-extern "C" void Picture_Create(void *);
-extern "C" void Picture_Destroy(void *, s32);
-extern "C" u8 lbl_1_data_39F0[64];
 
 /* Creates the figure with the bars of a team's strength. */
 extern "C" void *StrengthChart_CreateIn(void *arg0) {

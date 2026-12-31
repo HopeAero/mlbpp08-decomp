@@ -9,8 +9,6 @@ extern u32 DreamDraftPool_PickPitcher(u32);
 extern void DreamDraftPool_RemovePlayer(u32);
 extern int DreamDraftPool_IsFielderNeed(int);
 extern const u32 gDreamDraftNeeds[];
-extern void Pane_Create(void *);
-extern u8 lbl_1_data_15E320[];
 extern void *Season_GetUserTeam(void);
 extern void PlayerSearch_DestroyFiltered(void *, s32);
 extern void *TabbedRowList_Create(void *);
@@ -34,15 +32,6 @@ public:
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
     virtual void vf38(); virtual void vf3C(); virtual void vf40(void *);
 };
-struct fn_1_4071D8_cls {
-    virtual void vf08(int a);
-};
-class Unk687B38 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32 a, s32 b, s32 c);
-};
 class Unk686654 {
 public:
     virtual void vf08();
@@ -64,97 +53,13 @@ extern "C" void PlayerSearch_SetPitcherType(void *, s32);
 extern "C" void PlayerSearch_SetThrowingHandFilter(void *, s32);
 extern "C" void *SeasonSaveCard_Create(void *);
 #pragma cplusplus reset
-typedef struct Unk8003E330 {
- void* unk0;
- s32 unk4;
- u8 unk8[12];
- s32 unk14;
- u8 unk18[92];
- void* unk74;
-} Unk8003E330;
 
-typedef struct RB688C30 {
-    char pad0[0xb4];
-    s32 color;
-    struct RB688C30 *parent;
-    struct RB688C30 *left;
-    struct RB688C30 *right;
-} RB688C30;
-typedef struct RBTree688C30 {
-    RB688C30 *root;
-    s32 count;
-    char cmp[1];
-} RBTree688C30;
-extern s32 Memory_NewInHeap(s32, s32);
-extern void *GrowthSource_Create(void *);
-extern void *GrowthValues_Clear(void *);
-extern u8 lbl_1_data_15E3A8[16];
 extern void *Memory_New(s32);
-void fn_1_6877A0(void *arg0);
-void *MatchGrowth_Create(void *arg0);
-extern s32 NumberTree_IsLess(void *, void *, void *);
-extern void OldPlayerTree_Rebalance(void *, void *);
-extern u8 lbl_1_data_15E3F0[104];
-extern void fn_1_5F9F74(void*);
-extern void *fn_1_5F9FC4(void);
-extern void *SeasonPracticeData_Create(void *);
 extern void *memset(void *, int, unsigned long);
-extern char lbl_1_data_15E414[];
-void *OldPlayerMap_Create(void *arg0);
-extern void GrowthSource_Destroy(void *, int);
 extern void Memory_Delete(void *);
-extern void *SeasonPracticeData_Destroy(void *, int);
-void *OldPlayerMap_Destroy(void *, int);
-extern s32 fn_1_107A00(void *, s32, s32);
-void OldPlayerMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
-s32 Growth_GetLevelCost(void *arg0, s32 arg1);
 extern void *PlayerTable_GetById(u16);
-extern void *Growth_GetRecord(u32);
-extern u8 Growth_GetValue(void *, s32);
-extern s32 Growth_MirrorPitchForLefty(u16, s32);
-extern void *Growth_GetValueKey(s32);
-extern s32 Player_GetValueByKey(void *, s32);
-extern int Math_LimitTop(int, int);
-extern void Growth_SetValue(void *, s32, s32);
-extern void *fn_1_6CC6CC(void);
-extern s32 PracticeGrowth_New(void);
-extern void *PitchResults_Create(void *);
-extern s32 Roster_GetTeamSize(void *, s32);
 extern void *memcpy(void *, const void *, u32);
-void *MatchGrowth_New(void);
-#pragma cplusplus on
-struct VObj08 {
-    virtual void vf08(int);
-};
-#pragma cplusplus reset
 
-typedef struct S689144 {
-    u16 unk0;
-    s32 unk4[44];
-} S689144;
-
-typedef struct S689144Body {
-    s32 w[44];
-} S689144Body;
-
-typedef struct N68900C {
-    u8 unk0[0xbc];
-    struct N68900C *unkBC;
-    struct N68900C *unkC0;
-} N68900C;
-void OldPlayerTree_FreeNodes(void *arg0, N68900C *arg1);
-
-S689144 *OldPlayerTree_SetPair();
-extern u8 lbl_1_data_15E440[16];
-extern void OldPlayerTree_Clear(void *);
-extern void OldPlayerMap_SetPosition(int *, int);
-extern s32 OldPlayerTree_Destroy(s32, int);
-extern void OldPlayerMap_Clear(void *);
-extern void *OldPlayerTree_Find(void *, void *);
-extern void *OldPlayerTree_Insert();
-extern s32 SeasonOptions_IsImprovementOn(void);
-extern void PitchResults_AddMatch(void *, void *);
-extern void PracticeGrowth_AddDay(void *);
 extern s32 ScrollListBase_GetIndex(void);
 extern void *PlayerSearch_CreateFiltered(void *);
 extern void *RosterPlan_GetShared(void);
@@ -291,7 +196,6 @@ struct O685738 {
 };
 class V685738 { public: virtual void v0(); virtual void v1(); virtual void f10(s32); };
 struct P685738 { u32 a, b; };
-struct D685738 { u32 h[5]; u32 z; P685738 p, q; u32 r[3]; };
 struct S685738 {
     u8 pad[0x1AD8];
     void *x1AD8;
@@ -445,8 +349,6 @@ extern "C" void PlayerMoveList_Build(void *self_, s32 arg1) {
 }
 #pragma cplusplus reset
 
-
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void PlayerMoveList_DrawVisibleRows(Obj685AD4 *arg0) {
@@ -499,7 +401,6 @@ extern void *DreamDraftPool_Create(u8 *);
 extern void PlayerSearch_FillFromAllTeamsAndFreeAgents(void *, s32);
 extern u8 Season_CountTeams(void);
 extern u8 Random_GetRange(s32, s32);
-extern void *memcpy(void *, const void *, u32);
 #pragma use_lmw_stmw on
 typedef struct { u32 v[24]; } R685D00;
 typedef struct { u8 pad[0x3580]; R685D00 r[1]; } S685D00;
@@ -596,7 +497,6 @@ void DreamDraftPool_RemovePlayer(u32 arg0) {
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma inline_depth(8)
-void *RosterPlan_GetShared(void);
 void PlayerSearch_SetPositionFilter(void *, u32);
 void *PlayerSearch_GetResultList(void *);
 void PlayerSearch_ExcludePitcherType(void *, s32);
@@ -704,7 +604,6 @@ u32 DreamDraftPool_PickBestNeeded(void) {
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
 
-
 int DreamDraftPool_IsFielderNeed(int arg0) {
     int ret = 1;
     if (arg0 == 15 || (u32)(arg0 - 17) <= 2) {
@@ -781,7 +680,6 @@ void *lbl_1_data_15E0F4[85] = {
     (void *)PlayerMoveList_GetSelectedPlayer, (void *)TabbedRowList_SetDisplay, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
-
 
 u32 DreamDraftPool_GetNeedPosition(u32 arg0) {
     switch (arg0) {

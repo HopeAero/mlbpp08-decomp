@@ -30,17 +30,14 @@ extern s32 Life_HasTitle(s32, s32);
 extern void Life_AddTitleToday(s32, s32);
 extern void *Season_GetCalendar(void);
 
-
 extern void *Memory_New(u32);
 extern void Screen_Build(void *);
 void SeasonSaveReader_Create(void *, int, int);
 void *SeasonSaveReader_Get(void);
 void SeasonSaveReader_StartCheck(void *, int);
 
-
 void SceneList_Add(void *, void *);
 extern void PlainScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 extern u8 lbl_1_bss_1DA28[8];
 typedef struct Unk4A2C8C {
     u32 year : 8;
@@ -103,7 +100,6 @@ int LifeCareerCheck_HasCareer(void) {
     return lbl_1_bss_1DA28[0];
 }
 
-extern void* Memory_New(u32);
 extern void *lbl_1_data_13C8E8[4];
 extern void *lbl_1_bss_1DA30;
 void SceneList_Create(void *);
@@ -113,7 +109,6 @@ typedef struct Unk498C58 {
     u8 unk4[0x18];
 } Unk498C58;
 void *LifeSceneQueue_Create(void *arg0);
-extern void Task_Start(void*, void*, s32);
 void* LifeCareerCheck_Create(void* arg0);
 /* Creates the short screen that looks for a saved MLB Life career. */
 void* LifeCareerCheck_New(void *arg0) {
@@ -189,10 +184,6 @@ extern "C" s32 LifeCareerCheck_Update(void *arg0) {
 #pragma cplusplus reset
 
 extern u8 lbl_1_bss_1DA29[8];
-extern void Screen_Build(void *);
-void SeasonSaveReader_Create(void *, int, int);
-void *SeasonSaveReader_Get(void);
-void SeasonSaveReader_StartCheck(void *, int);
 void LifePastFile_Open(void *, s32);
 void *LifePastFile_Get(void);
 void LifePastFile_StartLoad(void *, s32);
@@ -206,7 +197,6 @@ void LifePastCheck_SetHasPlayers(u8 arg0) {
     lbl_1_bss_1DA29[0] = arg0;
 }
 
-extern u8 lbl_1_bss_1DA29[8];
 int LifePastCheck_HasPlayers(void);
 /* Tells if there are retired players of MLB Life saved. */
 int LifePastCheck_HasPlayers(void) {
@@ -370,9 +360,6 @@ void *LifeSceneQueue_Create(void *arg0) {
 }
 #pragma dont_inline reset
 
-extern void *lbl_1_data_13C8E8[4];
-extern void *lbl_1_bss_1DA30;
-void SceneList_Create(void *);
 void SceneList_Destroy(void *, s32);
 /* Deletes the queue of the next screens of MLB Life and what it holds. */
 void *LifeSceneQueue_Destroy(void *arg0, s32 arg1) {
@@ -428,7 +415,6 @@ s32 LifeSceneQueue_HasNext(void *arg0) {
     return fn_1_DA118((char *)arg0 + 4) != 0;
 }
 
-void *SceneList_Clear(void *);
 /* Takes every screen out of the queue. */
 void *LifeSceneQueue_Clear(void *arg0) { extern void *SceneList_Clear(void *); return SceneList_Clear((char *)arg0 + 4); }
 
@@ -574,13 +560,11 @@ void *lbl_1_data_13C814[53] = {
 };
 void *lbl_1_data_13C8E8[4] = { 0, 0, (void *)LifeSceneQueue_Destroy, 0 };
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 

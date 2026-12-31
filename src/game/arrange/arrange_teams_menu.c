@@ -1,7 +1,6 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-
 #pragma cplusplus on
 struct VObj5A2C0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -78,7 +77,6 @@ extern u8 lbl_1_data_5558[];
 extern void *Picture_GetData(void *);
 extern void Vec4_Set(void *, f32, f32, f32, f32);
 
-
 extern const u32 lbl_1_rodata_3870[];
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
@@ -98,7 +96,6 @@ extern void ArrangeTeamsMenu_DrawTabs(u8 *);
 extern void MenuScreen_Build(void *);
 extern void Screen_AddHelpItem(void *, s32);
 extern void ArrangeTeamsMenu_BuildParts(void *);
-extern void Screen_SetState(void *, s32);
 extern s32 FileData_LoadPalette(s32, s32);
 extern void *ButtonIcon_GetKindData(u32);
 extern void Picture_SetPalettes(void *, void *);
@@ -390,7 +387,6 @@ extern "C" void ArrangeTeamsMenu_Release(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void Screen_SetState(void *, s32);
 /* Asks for the files of the screen of the Arrange teams. */
 void ArrangeTeamsMenu_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_3870), 1);
@@ -421,8 +417,6 @@ void ArrangeTeamsMenu_Refresh(u8 *arg0) {
 }
 
 extern void Screen_Update(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 void ArrangeTeamsMenu_UpdateChoice(void *);
 void ArrangeTeamsMenu_UpdateBaseClub(void *);
 void ArrangeTeamsMenu_UpdateCopyTarget(void *);
@@ -550,14 +544,10 @@ extern s32 Arrange_IsChanged(void);
 extern void *ArrangeSave_Get(void);
 extern s32 fn_1_2E9EC(void *);
 void ArrangeTeamsMenu_SetStep(void *, s32);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern s32 TeamGrid_GetTeam(void *, s32);
 extern u8 *Arrange_GetTeam(u32);
 extern void Arrange_SetEditedSlot(u32);
 extern void Arrange_KeepBackup(void);
-extern s32 Arrange_IsTeamUsed(s32);
-extern s32 Scene_GetCurrent(void *);
 extern void Scene_SaveCursor(void *, s32, s32);
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
@@ -692,7 +682,6 @@ void ArrangeTeamsMenu_UpdateCopyTarget(void * self_) {
         }
     }
 }
-
 
 /* Waits for yes or no and copies the team to the place chosen. */
 extern "C" void ArrangeTeamsMenu_UpdateCopyConfirm(void *arg0) {
@@ -946,8 +935,6 @@ void ArrangeTeamsMenu_DrawAnswerCursor(void *arg0) {
 }
 
 extern u8 *Arrange_GetTeam(u32);
-extern void Arrange_SetEditedSlot(u32);
-extern void Arrange_KeepBackup(void);
 #pragma cplusplus on
 /* Opens the menu of the team chosen, or the screen that deletes it. */
 extern "C" s32 ArrangeTeamsMenu_SelectOption(V5829C *self, s32 mode) {
@@ -1254,7 +1241,6 @@ void ArrangeTeamsMenu_BuildTabs(u8 *self) {
 }
 #pragma use_lmw_stmw reset
 
-
 /* Lights up the open tab and changes its title and notice. */
 void ArrangeTeamsMenu_DrawTabs(u8 *arg0) {
     L5973C_Tbl t;
@@ -1364,7 +1350,6 @@ void *DeleteTeamMenu_Create(void *arg0) {
 }
 
 extern void TeamListsMenu_Destroy(void *, int);
-extern void Memory_Delete(void *);
 #pragma scheduling on
 /* Frees the screen that deletes a team. */
 void *DeleteTeamMenu_Destroy(void *arg0, int arg1) {
@@ -1401,8 +1386,6 @@ extern "C" void DeleteTeamMenu_Release(void *arg0) {
 
 extern void TeamListsMenu_Build(void *);
 extern void TeamListsMenu_Refresh(void *);
-extern void Screen_AddHelpItem(void *, s32);
-extern void Screen_SetState(void *, s32);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
 extern void Pane_SetPosXY(void *, f32, f32);
@@ -1568,7 +1551,6 @@ void *UniformNumberMenu_Destroy(void *arg0, int arg1) {
     return object;
 }
 
-
 #pragma cplusplus on
 /* Gets the uniform number screen ready before its files load. */
 extern "C" void UniformNumberMenu_Init(void *arg0) {
@@ -1702,7 +1684,6 @@ void UniformNumberMenu_ListNumbers(u8 *self, s32 *n1, s32 *n2, s32 *out) {
 }
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 extern "C" s32 UniformNumberMenu_GetRow(s32 *, s32);
 extern "C" s32 UniformNumberMenu_GetTabs(void *);
@@ -1819,7 +1800,6 @@ extern "C" void ButtonIcon_Update(u8 *arg0) {
     ((s32 (*)(s32))Pane_Draw)((s32)(arg0));
 }
 
-
 /* Creates the picture of a button or arrow of the kind asked for. */
 extern "C" void ButtonIcon_Build(u8 *arg0) {
     u8 *p;
@@ -1858,7 +1838,6 @@ void ButtonIcon_SetFrame(void *arg0, s32 arg1) {
     }
 }
 
-extern s32 FileData_LoadPalette(s32, s32);
 extern void *ButtonIcon_GetKindData(u32);
 #pragma scheduling on
 /* Shows a button picture in its last colours, for when it cannot be used. */
@@ -1876,7 +1855,6 @@ __declspec(section ".rodata") s32 lbl_1_rodata_3900[4] = { 0x40055900, 0x4005596
 const f32 lbl_1_rodata_3910 = 498.0f;
 const f32 lbl_1_rodata_3914 = 80.0f;
 
-
 /* Tells how wide and tall a button picture is. */
 void ButtonIcon_GetSize(u8 *arg0, void *arg1) {
     u8 *p = (u8 *)Picture_GetData(arg0 + 0xe0);
@@ -1886,7 +1864,6 @@ void ButtonIcon_GetSize(u8 *arg0, void *arg1) {
     }
 }
 
-extern void Picture_SetPalettes(void *, void *);
 /* Changes which button or arrow a picture shows. */
 void ButtonIcon_SetKind(u8 *arg0, u32 arg1) {
     u8 *p;
@@ -1914,11 +1891,9 @@ void *ButtonIcon_GetKindData(u32 arg0) {
     return ret;
 }
 
-
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 #pragma opt_propagation off
-
 
 s32 lbl_1_data_5240 = 0x4005563c;
 void * lbl_1_data_5244[55] = {
@@ -2001,7 +1976,6 @@ u8 lbl_1_data_5558[352] = {
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
-
 
 #pragma optimize_for_size on
 

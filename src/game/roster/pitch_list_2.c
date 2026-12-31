@@ -35,7 +35,6 @@ extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 
-
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
@@ -65,16 +64,13 @@ extern u8 *gMatch;
 extern void *Memory_New(u32);
 extern void Pane_SetPosXY(void *, f32, f32);
 void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void UpdateTask_Destroy(void*, int);
-extern void Memory_Delete(void*);
 void PitchChart_AttachTo(void *, void *);
 void PitchCount_Build(void *, void *);
 void PitchCount_Show(void *, s32);
 void *PitchCount_Create(void *);
 extern void *UpdateTask_Create(void *);
 extern void *lbl_1_data_9430[];
-extern u8 *gAtBat;
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -85,7 +81,6 @@ extern u8 *gAtBat;
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -95,17 +90,14 @@ extern u8 *gAtBat;
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 extern "C" void Pane_SetRoot(void *, s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 /* follows the pitch the player has chosen: big icon, flash and level */
@@ -114,7 +106,6 @@ extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void *NumberText_Create(void *, s32, s32);
 extern "C" void *FileData_LoadPalette(s32, u32);
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 /* Creates the label with the name of the pitch. */
@@ -195,7 +186,6 @@ extern s8 *fn_1_295A28(u8);
 extern void Surf_SetQuadCount(void *, s32);
 extern void Surf_SetQuadX(void *, s32, s32, s16);
 extern void Surf_SetQuadY(void *, s32, s16, s16);
-extern void Surf_SetQuadUv(void *, s32, s16, s16, s16, s16);
 extern Glyph_8930C s_glyphs_8930C[85] ;
 extern s8 s_defaultName_8930C[];
 /* keeps the name centred on its place */
@@ -307,13 +297,9 @@ void PitchName_Refresh(NameLabel_8930C *self) {
     moveTo_8930C(self, self->x, self->y);
 }
 
-
 #pragma opt_lifetimes reset
 #pragma ppc_iro_level reset
 
-
-extern void *UpdateTask_Create(void *);
-extern void *lbl_1_data_9430[];
 void PitchCount_Build(void *, void *);
 void PitchCount_Show(void *, s32);
 void *PitchCount_Create(void *arg0);
@@ -434,8 +420,6 @@ extern "C" void PitchCount_Show(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 extern void Math_SetFourOnes(f32 *arg0);
-extern s32 Match_IsHomeRunMode(void);
-extern s32 Match_IsPracticeMode(void);
 extern s32 SuccessMatch_IsSpecialNow(void);
 extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
@@ -444,9 +428,6 @@ extern void SurfBuilder_AddFromFileAtPlace(void *, s32, s32, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetX(void *, f32);
-extern void Pane_SetY(void *, f32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *NumberText_Create(void *, s32, s32);
 extern void Pane_SetRoot(void *, s32);
 extern void Color_SetFromInts(f32 *, s32, s32, s32, s32);
@@ -513,7 +494,6 @@ void PitchCount_Build(void * self_, void * arg1_) {
     Pane_SetPosXY(self->p148, v[0], v[1]);
 }
 
-
 /* Fills four numbers with 1, the colour white. */
 void Math_SetFourOnes(f32 *arg0) {
     f32 v = (*(f32 *)lbl_1_rodata_51D8);
@@ -531,14 +511,10 @@ extern "C" void Picture_SetAutoPos(void *, s32);
 extern "C" void Picture_SetData(void *, void *);
 #pragma cplusplus reset
 
-extern void Surf_SetQuad(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void Surf_SetQuadCount(void *, s32);
 const f32 lbl_1_rodata_51D8[2] = { 1.0f, 0.0f };
-
 
 #pragma cplusplus on
 #pragma dont_inline on
-
 
 Glyph_8930C s_glyphs_8930C[85] = {
     { 0, 0, 0, 3 },

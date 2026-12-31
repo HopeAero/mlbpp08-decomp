@@ -76,10 +76,8 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-
 extern void Pane_Create(void *);
 extern void *memset(void *, int, u32);
-
 
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
@@ -98,12 +96,10 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-
 extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, s32);
 extern void Memory_Delete(void *);
 
-
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma dont_inline on
@@ -114,11 +110,9 @@ extern void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
@@ -134,9 +128,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -144,11 +135,9 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -158,16 +147,13 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -177,9 +163,7 @@ extern "C" void Pane_Destroy(void *, int);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_propagation off
@@ -191,13 +175,9 @@ extern "C" void Pane_Destroy(void *, int);
 #pragma opt_propagation reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-#pragma cplusplus  on
 
-#pragma cplusplus reset
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -213,7 +193,6 @@ void *memset(void *, int, unsigned long);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
 #pragma cplusplus reset
 
@@ -237,7 +216,6 @@ void *memset(void *, int, unsigned long);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma function_align 4
 
@@ -265,12 +243,9 @@ void *memset(void *, int, unsigned long);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -295,16 +270,12 @@ void *memset(void *, int, unsigned long);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-#pragma cplusplus  on
 
-#pragma cplusplus reset
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -319,7 +290,6 @@ void *memset(void *, int, unsigned long);
 #pragma fp_contract reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 __declspec(section ".rodata") static f32 lbl_1_rodata_3CAA0[4] = { -5.0f, -0.9f, -5.0f, 0.0f };
 void *PassingPicture_Create(u8 *arg0) {

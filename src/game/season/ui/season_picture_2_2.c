@@ -4,7 +4,6 @@
 #include "pair.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 
-
 #pragma cplusplus on
 #define OBJ62B680_DEFINED
 #pragma cplusplus reset
@@ -70,7 +69,6 @@ typedef void (Obj60A7B0::*Obj60A7B0Fn)();
 
 #define VCALL(o, off) (*(void (**)(void *, int))((u8 *)*(void **)(o) + (off)))
 
-
 #pragma cplusplus on
 extern "C" void *SeasonPictureTitle_New(void *context);
 struct C5ED744 { void upd(); };
@@ -82,23 +80,16 @@ extern "C" void *TimedValue_New(void);
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-
 extern int SeasonPictureTitle_UpdateOpen(u8 *p);
 extern void SeasonPictureTitle_StartOpen(u8 *p, s32 v);
 
-
-extern void *Memory_New(u32);
-extern void Pane_SetRoot(void *, s32);
 extern void *TimedValue_New(void);
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma scheduling on
 #pragma scheduling reset
-
 
 #pragma cplusplus on
 
@@ -106,7 +97,6 @@ const s32 gSeasonPictureTitles[18] = {
     0x40000804, 0x40000870, 0x40000870, 0x400008dc, 0x400008dc, 0x40000948, 0x400009b4, 0x40000a20, 0x40000a8c,
     0x40000d80, 0x40000af8, 0x40000dec, 0x40000b64, 0x40000bd0, 0x40000c3c, 0, 0x40000ca8, 0x40000d14
 };
-
 
 extern "C" void *SeasonPictureTitle_New(void *context) {
     u8 *object = (u8 *)Memory_New(0x110);

@@ -18,7 +18,6 @@ struct VObjC0 {
 };
 #pragma cplusplus reset
 
-
 extern s32 FileData_LoadPalette(s32, s32);
 extern void Pane_SetPosXY(void *, f32, f32);
 extern void Math_ClearVec4(f32 *);
@@ -31,7 +30,6 @@ extern void *Picture_AddFromFile(s32, s32, s32, s32);
 #pragma cplusplus on
 class V4B470 { public: virtual void v0(); virtual void v1(); virtual void vf10(void *); virtual void v3(); };
 #pragma cplusplus reset
-
 
 extern void KeyboardScreen_Release(void *);
 #pragma cplusplus on
@@ -127,7 +125,6 @@ extern void Screen_AttachNode(void *, void *);
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -273,7 +270,6 @@ void TeamMark_BuildNumber(u8 *arg0) {
 
 typedef struct Ids4987C { s32 v[4]; } Ids4987C;
 __declspec(section ".rodata") static Ids4987C lbl_1_rodata_3020 = { { 0x40017280, 0x400172C0, 0x40017300, 0x40017340 } };
-extern s32 FileData_LoadPalette(s32, s32);
 s32 TeamMark_GetState(void *arg0);
 #pragma opt_common_subs off
 /* Changes the colour that tells the state of a team in its icon. */
@@ -321,7 +317,6 @@ void TeamMark_ShowState(void *arg0, u8 *arg1) {
 
 void NumberText_SetValue(void *, void *, s32, s32);
 void Picture_Load(void *, s32, s32);
-void Picture_SetPalettes(void *, void *);
 void TeamMark_SetMode(void *, s32);
 extern void ListCursor_InitLine(void *, s32, s32, s32);
 typedef struct Ids49964 { s32 v[38]; } Ids49964;
@@ -576,11 +571,9 @@ void *TeamNameMenu_Create(u8 *arg0) {
     return arg0;
 }
 
-void Picture_Destroy(void *, s32);
 void PictureList_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
 void KeyboardScreen_Destroy(void *, s32);
-void Memory_Delete(void *);
 /* Frees the team name screen. */
 void *TeamNameMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -653,9 +646,6 @@ void TeamPanel_SetInitialColor(void *, s32);
 void TeamPanel_SetCity(void *, s32);
 void fn_1_E4000(void *, void *);
 void Keyboard_SetLetterSet(void *, s32);
-void *Memory_New(u32);
-void Task_Start(void *, void *, s32);
-void *fn_1_CA6F4(void *);
 void TeamNameMenu_SetOnKeyboard(void *, s32);
 s32 TextField_TypeChar(void *, s32);
 s32 KeyboardScreen_CompareText(u16 *, u16 *, s32);
@@ -896,7 +886,6 @@ void TeamNameMenu_UpdateButtons(void * self_) {
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset
 
-
 /* Leaves the team name screen. */
 extern "C" int TeamNameMenu_SelectOption(void *arg0) {
     ((struct VObjC0 *)arg0)->vfC0((void *)0x1A1, 0);
@@ -1018,7 +1007,6 @@ void TeamNameMenu_BuildParts(u8 *p) {
 }
 #pragma cplusplus reset
 
-
 /* Shows the name, initial and city the team has now. */
 void TeamNameMenu_Start(void *arg0) {
     u8 *p = Arrange_GetEditedSlot() + 0x42;
@@ -1087,7 +1075,6 @@ void TeamNameMenu_SetOnKeyboard(void *arg0, s32 arg1) {
     }
 }
 
-
 #pragma cplusplus on
 struct D4B934 { virtual ~D4B934(); };
 #define DEL(o) if (*(D4B934 **)(self + o) != 0) { delete *(D4B934 **)(self + o); *(D4B934 **)(self + o) = 0; }
@@ -1096,21 +1083,6 @@ struct D4B934 { virtual ~D4B934(); };
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
-
-void Screen_AddHelpItem(void *, s32);
-
-extern s32 Input_IsUpPressed(s32);
-extern s32 Input_IsDownPressed(s32);
-extern s32 Input_IsAcceptPressed(s32);
-extern s32 Input_IsCancelPressed(s32);
-extern s32 ListCursor_GetIndex(void *);
-extern void ListCursor_MoveUp(void *);
-extern void ListCursor_MoveDown(void *);
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
-extern void Screen_SetState(void *, s32);
-
 
 extern void Pane_SetRoot(void *, s32);
 

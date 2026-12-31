@@ -5,7 +5,6 @@ extern void *ButtonBar_New(void *, s32);
 extern "C" void fn_1_E4D1C(void *);
 #pragma cplusplus reset
 
-
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 typedef struct E64_Obj {
@@ -97,14 +96,12 @@ extern void NumberText_PlaceDigits(void *);
 extern void NumberText_SplitDigits(void *, void *, u32, u32, s32);
 extern const f32 lbl_1_rodata_E770;
 
-
 extern void Screen_SetState(void *, int);
 extern void NumberText_SetFloat(void *, s32, f32, s32, s32);
 extern void NumberText_SetDecimal(void *, s16, s32, s32, s32, s32);
 extern void Memory_Delete(void *);
 s32 Picture_ResolveData(s32, s32);
 void *NumberText_GetPresetStyle(u32 arg0);
-
 
 extern void Memory_Delete(void *);
 void* Scene_GetManager(void);
@@ -117,7 +114,6 @@ void* Scene_GetManager(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma scheduling reset
 #pragma dont_inline on
@@ -136,21 +132,13 @@ void* Scene_GetManager(void);
 
 #pragma dont_inline reset
 
-
 extern void Screen_AttachNode(void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -160,17 +148,17 @@ extern void Screen_AttachNode(void *, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -186,23 +174,17 @@ extern void Screen_AttachNode(void *, s32);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma opt_dead_assignments off
 
 #pragma opt_dead_assignments reset
 
-
 #pragma function_align 4
 
 #pragma function_align reset
-
-
-extern void Screen_AttachNode(void *, s32);
 
 extern void Memory_Delete(void*);
 #pragma scheduling 750
@@ -210,7 +192,6 @@ extern void Memory_Delete(void*);
 #pragma scheduling reset
 
 #pragma scheduling off
-
 
 extern void *FileData_LoadPalette(s32, s32);
 #pragma scheduling reset
@@ -220,11 +201,9 @@ extern void *FileData_LoadPalette(s32, s32);
 
 #pragma scheduling reset
 
-
 #pragma scheduling 750
 
 #pragma scheduling reset
-
 
 #pragma function_align 4
 
@@ -252,7 +231,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw reset
@@ -261,7 +239,6 @@ extern "C" void Memory_Delete(void *);
 #pragma opt_lifetimes reset
 
 #pragma scheduling reset
-extern void Screen_SetState(void *, int);
 #pragma cplusplus on
 
 #pragma dont_inline on
@@ -270,43 +247,33 @@ extern void Screen_SetState(void *, int);
 
 #pragma cplusplus reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 extern "C" void Pane_SetRoot(void *, s32);
 struct V_E39AC { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
-
 #pragma legacy_struct_alignment on
 #pragma legacy_struct_alignment reset
-
 
 #pragma legacy_struct_alignment on
 #pragma auto_inline off
 #pragma auto_inline reset
 #pragma legacy_struct_alignment reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
-extern void Screen_AttachNode(void *, s32);
 #pragma optimize_for_size on
 #pragma ppc_iro_level 0
 #pragma dont_inline off
@@ -324,7 +291,6 @@ extern void Screen_AttachNode(void *, s32);
 #pragma inline_depth reset
 #pragma dont_inline reset
 #pragma ppc_iro_level reset
-
 
 #pragma optimize_for_size reset
 
@@ -348,7 +314,6 @@ extern "C" void MenuScreen_Init(void *arg0) {
 
 extern void Screen_Release(void *);
 extern void Screen_Build(void *);
-extern void Screen_SetState(void *, int);
 extern s32 fn_1_E4DF0(void *);
 extern s32 PlayerSheet_CreateIn(s32, s32);
 extern s32 PlayerSheet_GetNode();
@@ -428,7 +393,6 @@ extern "C" void MenuScreen_Build(void *arg0) {
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
-
 
 /* Creates the big player sheet of a menu, hidden. */
 void MenuScreen_CreateSheet(void *arg0) {
@@ -689,7 +653,6 @@ void MenuScreen_OpenSheet(void* arg0) {
     }
 }
 
-
 /* Shows the player sheet over the menu, with the accept sound. */
 void MenuScreen_ShowSheet(void *arg0) {
     extern void Screen_ShowSheetLayer(void *);
@@ -927,9 +890,7 @@ extern void NumberText_SetStyle(void *, s32);
 extern void NumberText_SetKind(void *, s32);
 extern void NumberText_SetPlaces(void *, s32);
 extern void NumberText_SetColor(void *, s32);
-extern void fn_1_A433C(void *, s16);
 extern void Picture_SetData(void *, void *);
-extern void *FileData_LoadTexture(void *, s32);
 /* Chooses the digits of a number and how many places it has. */
 void NumberText_SetUp(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg3 == 0) {
@@ -1115,7 +1076,6 @@ __declspec(noinline) void NumberText_SetFloat(void *arg0, s32 n, f32 x, s32 a, s
     }
 }
 
-
 /* Writes a number with decimals, or a blank one when it is a special value. */
 void NumberText_SetDecimalOrBlank(void *arg0, s32 arg1, f32 arg2) {
     if (0.0f == arg2) {
@@ -1196,7 +1156,6 @@ void NumberText_SetEra(u8 *arg0, u32 n, s32 e) {
         NumberText_SetDecimal(arg0, q, (s16)f, 2, 1, e);
     }
 }
-
 
 /* Writes a winning percentage or other rate in thousandths. */
 void NumberText_SetPercentage(void *arg0, u16 arg1, s32 arg2) {
@@ -1319,7 +1278,6 @@ void NumberText_SetDecimal(void *self, s16 a, s32 b, s32 n, s32 c, s32 d) {
 #pragma opt_common_subs reset
 #pragma function_align reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 struct VObjE6380 { virtual void vf08(); virtual void *vf0C(); };
@@ -1531,45 +1489,6 @@ static s32 a3_E6CF8 = 12;
 static s32 a4_E6CF8 = 0;
 static s32 a5_E6CF8 = 12;
 extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
-extern s32 a6_E6CF8;
 s32 a6_E6CF8 = 12;
 static s32 a7_E6CF8 = 0;
 static s32 a8_E6CF8 = 12;
@@ -1638,7 +1557,6 @@ void NumberText_SplitDigits(void *self, void *str, u32 value, u32 width, s32 fla
 }
 #pragma dont_inline reset
 #pragma explicit_zero_data reset
-
 
 /* Chooses the part of the picture that draws one digit. */
 void NumberText_SetPiece(void *arg0, s32 arg1, s32 arg2) {
@@ -1763,7 +1681,6 @@ void NumberText_PlaceDigits(void *arg0) {
 #pragma dont_inline reset
 #pragma opt_lifetimes reset
 
-
 /* Tells whether the point of a number takes only half the room. */
 u32 NumberText_HasNarrowPoint(void *arg0) {
     return (*(u8 *)((u8 *)arg0 + 0xF4) >> 6) & 1;
@@ -1819,7 +1736,6 @@ void NumberText_SetPageOf(u8 *arg0, void *a1, void *a2, u32 a3, u32 a4, s32 a5) 
     DigitList_Destroy(list, -1);
 }
 #pragma dont_inline reset
-
 
 /* Writes a uniform number with the digits it is worn with, such as 07. */
 void NumberText_SetUniformNumber(void *arg0, u32 arg1, s32 arg2) {
@@ -1897,15 +1813,3 @@ void *lbl_1_data_16348[6] = {
 s32 lbl_1_data_16360[6] = { 0, 0, 0, 0, 0, 0 };
 #pragma explicit_zero_data reset
 
-extern void Picture_TryCast(void);
-extern void Node_SetVisible(void);
-extern void Pane_Draw(void);
-extern void Pane_Update(void);
-extern void Node_DrawEntry(void);
-extern void Screen_AttachNodeAt(void);
-extern void Node_DrawChildren(void);
-extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Picture_Draw(void);
-extern void Pane_EndClip(void);
-extern void Picture_GetLocalRect(void);

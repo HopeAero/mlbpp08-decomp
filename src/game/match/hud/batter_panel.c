@@ -41,7 +41,6 @@ extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 
-
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
@@ -72,9 +71,7 @@ void *SkillStrip_Create(void *);
 void SkillStrip_Build(void *, void *);
 void Pane_Create(void *);
 void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
 extern void UpdateTask_Destroy(void*, int);
-extern void Memory_Delete(void*);
 void PitchChart_AttachTo(void *, void *);
 extern void *UpdateTask_Create(void *);
 extern void StepState_Set(void *, s32);
@@ -84,7 +81,6 @@ extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern void SlideGroup_Update(void *);
 extern s32 SlideGroup_IsOver(void *);
 extern void *Match_GetRules(void);
-extern u8 *gAtBat;
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -96,7 +92,6 @@ extern u8 *gAtBat;
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma inline_depth(0)
@@ -105,13 +100,9 @@ extern u8 *gAtBat;
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-extern void *UpdateTask_Create(void *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -130,13 +121,11 @@ extern void *UpdateTask_Create(void *);
 #pragma cplusplus reset
 
 extern s32 Match_IsHomeRunMode(void);
-extern s32 Match_IsPracticeMode(void);
 extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void *NumberText_Create(void *, s32, s32);
 extern void Pane_SetRoot(void *, s32);
 
@@ -155,9 +144,7 @@ void BatterPanel_SetVisible(void *, void *);
 #pragma cplusplus on
 #pragma dont_inline on
 
-
 #pragma cplusplus reset
-
 
 /* Creates the panel of the batter: order, name, position, average, home runs and runs batted in. */
 void *BatterPanel_New(void *arg0, void *arg1) {
@@ -297,7 +284,6 @@ extern "C" void *BatterPanel_Create(void *arg0, void *owner, void *parent) {
 }
 #pragma cplusplus reset
 
-
 /* Prepares a small counter of steps used by many screens. */
 void *StepState_Create(void *arg0) {
     *(u32 *)arg0 = (u32)((u8 *)lbl_1_data_952C);
@@ -305,7 +291,6 @@ void *StepState_Create(void *arg0) {
     return arg0;
 }
 
-extern void *lbl_1_data_952C[];
 /* Goes to a step and starts it from its beginning. */
 void StepState_Set(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
@@ -325,9 +310,6 @@ extern void *lbl_1_data_9510[];
 void SlideGroup_Destroy(void *, s32);
 s32 *StepState_Destroy(s32 *, s32);
 void Pane_Destroy(void *, s32);
-void Picture_Destroy(void *, s32);
-void UpdateTask_Destroy(void*, int);
-void Memory_Delete(void *);
 #pragma cplusplus on
 class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
@@ -352,7 +334,6 @@ extern "C" void *BatterPanel_Destroy(u8 *s, s32 f) {
     return s;
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 /* Runs the present step of the batter's panel: hidden, coming in, shown, leaving or paused. */
@@ -676,7 +657,6 @@ extern "C" void BatterPanel_SetData(Board_8AD48 *self, u8 side, u8 orderNumber, 
 }
 #pragma cplusplus reset
 
-
 /* Shows beside the batter's panel the sign of the power swing, or another one while he bunts. */
 extern "C" void BatterPanel_UpdateSwingSign(u8 *arg0) {
     u8 *p = gAtBat;
@@ -884,7 +864,6 @@ extern "C" void BatterPanel_Build(void *arg0) {
 #pragma cplusplus reset
 #pragma legacy_struct_alignment reset
 
-
 /* Creates the strip with the abilities that count now. */
 void *SkillStrip_New(void *arg0) {
     void *p = Memory_New(0x210);
@@ -908,7 +887,6 @@ struct Player_8CBC8 {
     u8 skills[8];               /* 0x42: 0x8D and 0xFF = no more */
     u8 skill(s32 n) const { return skills[n]; }
 };
-extern "C" s32 MatchLoad_IsOnField(u32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
 #define SHOWN_8CBC8 (*(Player_8CBC8 **)(gAtBat + 0x37C64))
 #define INMATCH_8CBC8 (*(Player_8CBC8 **)(gMatch + 0x19F18))
@@ -921,22 +899,16 @@ extern "C" void UpdateTask_OnMessage(void);
 #pragma cplusplus reset
 #pragma function_align reset
 
-
 void *SkillStrip_Create(void *);
 void SkillStrip_Build(void *, void *);
-extern void Picture_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
-extern void *SurfBuilder_Build(void *, s32);
 #pragma cplusplus on
 extern "C" void *SurfBuilder_Create(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 MatchLoad_IsOnField(u32);
 /* hangs the strip from its parent and loads its image */
 extern "C" void SkillStrip_Build(void *arg0, void *parent);
 #pragma cplusplus reset
-
 
 void *lbl_1_data_9510[7] = {
     0, 0, (void *)BatterPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)BatterPanel_Update,

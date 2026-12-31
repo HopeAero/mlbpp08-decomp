@@ -1,12 +1,6 @@
 /* Functions from 0x004BD37C to 0x004BF770 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-extern void *LifeRosterWork_New(void);
-extern void *LifeDraftNews_New(void *);
-extern void DayAdvanceLong_Setup(void *);
-extern void DayAdvanceLong_Update(void *);
-extern void DayAdvanceLong_Release(void *);
-
 void LifeAmountInput_StepWait(void *);
 void LifeAmountInput_StepChange(void *);
 typedef struct L4BD37C_Ptmf { int this_delta; int vtbl_offset; void (*func)(void *); } L4BD37C_Ptmf;
@@ -34,200 +28,47 @@ struct L4BDE78_Del { virtual ~L4BDE78_Del(); };
 #pragma cplusplus reset
 typedef struct { s32 x, y, z; } L4BE9A0_Tri;
 typedef struct { L4BE9A0_Tri e[2]; } L4BE9A0_Tbl;
-typedef struct L4BE7D8_Obj {
-    u8 pad0[0xE8];
-    struct L4BDE78_Del *unkE8;
-    struct L4BDE78_Del *unkEC;
-    u8 padF0[0x390 - 0xF0];
-    struct L4BDE78_Del *unk390[3];
-    struct L4BDE78_Del *unk39C;
-    struct L4BDE78_Del *unk3A0[2];
-} L4BE7D8_Obj;
-typedef struct V3_4BEA20 { s32 x, y, z; } V3_4BEA20;
 extern void LifeAmountInput_CopyStep(void *, s32 *);
-extern u8 lbl_1_data_13DCC0[120];
-extern u8 lbl_1_data_13DD50[12];
-extern u8 lbl_1_data_13DD5C[12];
-extern u8 lbl_1_data_13DD68[12];
-extern s32 Schedule_CountGamesByTime(s32, s32);
-extern void DayAdvance_StartRecordsOnly(void *);
-extern void *DayWork_GetManager(void);
-typedef struct L4BDAC8_Tri { int x, y, z; } L4BDAC8_Tri;
-extern void LifeSeason_SetSkipping(void *);
-extern void DayAdvance_StepFinish(void *);
-extern void DayAdvance_Start(void);
-extern void LifeStatus_Keep(void);
-extern void SeasonMessage_GetQueue(void);
-extern void MessageQueue_Clear(void);
-extern void fn_1_4A3A50(int);
-extern void DayAdvance_MoveDate(void);
-extern void LifeSeason_SetDayPart(int);
-extern void *Memory_New(int);
 extern void UpdateTask_Create(void *);
-extern void *Task_Start(void *, void *, int);
 extern void *LifeAmountInput_Create(void *, void *, void *, void *);
 extern f64 sin(f64);
-extern void *LifeDayAdvance_New(void *);
-extern unsigned char lbl_1_data_13DD74[28];
-extern int lbl_1_data_13DD38[3];
-extern u8 lbl_1_data_13DD44[12];
-extern int DayAdvance_IsActive(void *);
 #pragma cplusplus on
-struct V4BD7A0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); };
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V4BE668 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void vf1c(void *); };
 struct Obj6928D8 { char pad0[0x38]; void (Obj6928D8::*m38)(); };
 #pragma cplusplus reset
-typedef struct L4BD99C_Vec { int x, y, z; } L4BD99C_Vec;
-extern void DayAdvance_CreateLong(void*);
-extern void PlayerPlate_Destroy(void*, int);
 extern void Memory_Delete(void*);
-typedef struct L4BD37C_Ent { u8 data[0x14]; } L4BD37C_Ent;
-extern const L4BD37C_Ent gLifePitchingColumns[92];
-extern u8 lbl_1_data_13DC68[88];
-extern void PlayerPlate_Create(void *);
 extern void Screen_AttachNode(void *, void *);
-#pragma cplusplus on
-struct V4BD48C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(void *); virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C(int, int, int); };
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern void DayAdvance_DestroyLong(void*, int);
-extern void Memory_Delete(void*);
 
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-void* LifeSeason_IsSkipping(void);
-extern void fn_1_60456C(void);
-
-extern void LifeSeason_SetSkipping(void *);
-extern void DayAdvance_StepFinish(void *);
-extern void DayAdvance_Start(void);
-extern void LifeStatus_Keep(void);
-extern void SeasonMessage_GetQueue(void);
-extern void MessageQueue_Clear(void);
-extern void fn_1_4A3A50(int);
-extern void DayAdvance_MoveDate(void);
-extern void LifeSeason_SetDayPart(int);
-extern void *Memory_New(int);
-extern void UpdateTask_Create(void *);
-extern unsigned char lbl_1_data_13DD74[28];
 
 extern void UpdateTask_Destroy(void*, int);
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct V4BDAC8 { virtual void vf08(); virtual void vf0C(); };
-
-#pragma cplusplus reset
-
-extern void Screen_AttachNode(void *, void *);
-void *LifeNoticeList_Create(void *);
-#pragma cplusplus on
-struct V4BDBC0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); };
-
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_13DE48[160];
 extern void Pane_Create(void *);
-extern void Picture_Create(void *);
-extern void NumberPaneList_Create(void *);
-extern void ComposedPictureHolder_Init(void *, int);
-void *LifeNoticeEntryList_Create(void *);
 
-extern unsigned int lbl_1_data_13DEE8[4];
-void *LifeNoticeEntryList_Create(void *);
-void *LifeNoticeEntryListNode_InitSentinel(void *);
-
-extern unsigned char lbl_1_data_13DEF8[24];
-void LifeNoticeEntryListNode_InitBase(void *);
-
-extern unsigned char lbl_1_data_13DF10[];
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void *LifeNoticeEntryListNode_DestroyBase(void*, int);
-extern void LifeNoticeEntryListNode_Free(void*);
-
-void LifeNoticeEntryList_Clear(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-void LifeNoticeEntryList_PopBack(void *);
-void LifeNoticeEntryListIter_InitNull(s32 *);
-s32 *LifeNoticeEntryListIter_MakeConst(s32 *, s32 *);
-void LifeNoticeEntryListIter_Copy(s32 *, s32 *);
-void LifeNotice_Copy(s32 *, const s32 *);
-void *LifeNoticeEntryListIter_GetValue(void *);
-typedef struct L5D0D0_Node L5D0D0_Node;
-void LifeNoticeEntryList_Erase(void *, void *, L5D0D0_Node **);
-void *LifeNoticeEntryListIter_Next(void *);
-extern void *Memory_NewInHeap(u32, int);
-typedef struct Unk4BE2C4Entry { void *unk0; u32 unk4; } Unk4BE2C4Entry;
-void *LifeNoticeEntryListNode_Create(void *, const Unk4BE2C4Entry);
-void LifeNoticeEntryList_PushBack(void *, const Unk4BE2C4Entry *);
-void LifeNoticeList_Draw(void *);
-int LifeNoticeEntryListIter_NotEqual(void *, void *);
-void LifeNoticeEntryList_GetEnd(void *, void *);
-void LifeNoticeEntryList_GetBegin(void *, void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-void LifeNoticeEntryListIter_Set(int* arg0, int arg1);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 extern void Pane_SetRoot(void *, s32);
-extern void *SurfBuilder_Create(s32);
-extern void ComposedPictureHolder_Set(void *, void *);
-extern s16 *Layout_GetPlace(s32, s32);
-#pragma cplusplus on
-struct V4BDFC8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-#pragma cplusplus reset
-extern void ComposedPictureHolder_Destroy(void *, int);
-extern void NumberPaneList_Destroy(void *, int);
-extern void Picture_Destroy(void *, int);
 extern void Pane_Destroy(void *, int);
 #pragma dont_inline on
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma dont_inline reset
 
-typedef struct L5D0D0_Node L5D0D0_Node;
-struct L5D0D0_Node { void **vtable; L5D0D0_Node *prev; L5D0D0_Node *next; };
-L5D0D0_Node *LifeNoticeEntryListIter_GetNode(void *arg0, L5D0D0_Node **arg1);
 #pragma dont_inline on
-#pragma cplusplus on
-class V4BE18C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14(); };
 
-class V4BE1C0 { public: virtual void vf08(int); };
-
-#pragma cplusplus reset
 #pragma dont_inline reset
-
-#pragma cplusplus on
-class Obj4BE280 { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -437,9 +278,6 @@ void LifeAmountInput_PlaceMark(void *self_) {
     f32 x;
     s32 i;
 
-
-
-
     ((void (*)(void *, void *))Math_CopyPoint)(&v, *(s32 *)(self + 0xdc) == 1 ? &lbl_1_bss_1DFA0 : &lbl_1_bss_1DF90);
     ((void (*)(void *))Math_ClearVec4)(&pos);
     k = (f32)((*(s32 *)(self + 0xb4) - 1 - ListCursor_GetIndex(self + 0x48)) / 3 * 13);
@@ -462,7 +300,6 @@ void LifeAmountInput_PlaceMark(void *self_) {
     }
 }
 #pragma ppc_iro_level reset
-
 
 extern int Math_IntPower(int, int);
 #pragma use_lmw_stmw on
@@ -651,16 +488,11 @@ void Math_SetRect(void *, f32, f32, f32, f32);
 void Math_ClearVec4(void *);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
-void Pane_AddX(void *, f32);
 void *GradeIcon_CreateIn(void *);
 void *Screen_CreateButtonIcon(void *, s32);
-void Pane_SetPos(void *, void *);
 void Pane_SetClipping(void *, s32);
 void Pane_SetRectTransformed(void *, s32);
 void Pane_SetRect(void *, void *);
-int Math_IntPower(int, int);
-void Screen_AttachNode(void *, void *);
-void Pane_SetRoot(void *, s32);
 void LifeAmountInput_SetDigitWidth(L4BF290_Obj *, int);
 void LifeAmountInput_SetLimits(L4BF290_Obj *, int, int);
 #pragma cplusplus on
@@ -763,9 +595,6 @@ void LifeAmountInput_InitPlaces(void) {
     Math_SetPoint(&lbl_1_bss_1DFB0, 0.0f, -21.0f);
     Math_SetPoint(&lbl_1_bss_1DFC0, 0.0f, 27.0f);
 }
-
-
-
 
 extern void UpdateTask_End_4B1C(void);
 extern void UpdateTask_TryCast(void);

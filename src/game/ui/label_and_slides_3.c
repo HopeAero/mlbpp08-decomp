@@ -45,35 +45,24 @@ extern s32 TextWindow_WriteText(void*, void*, void*);
 extern void** IconHolder_Access(void*);
 extern void TextWindow_StartPage(void*);
 
-
 extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, s32);
 
 void Screen_AttachNode(void *, s32);
 
-
-void Screen_AttachNode(void *, s32);
-
-
 extern void Picture_Create(void *);
-
 
 #pragma dont_inline on
 
+#pragma cplusplus on
 
 #pragma cplusplus on
 
-
 #pragma cplusplus on
-
-
-#pragma cplusplus on
-extern "C" void Layout_LoadPoint(void *, s32, s32);
 
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 extern "C" void *Memory_NewInHeap(s32, s32);
 
@@ -85,22 +74,17 @@ extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-extern void Pane_SetRoot();
-
 
 extern void UpdateTask_Destroy(void*, int);
 extern void Memory_Delete(void*);
-
 
 #pragma cplusplus on
 extern "C" void UpdateTask_OnMessage(void *, void *);
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus reset
 
@@ -160,7 +144,6 @@ extern void fn_1_1B920C(void *arg0, int arg1);
 extern void fn_1_1B9268(void *arg0, void *arg1);
 extern void UpdateTask_TryCast(void);
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
@@ -207,13 +190,10 @@ extern void UpdateTask_TryCast(void);
 
 #pragma ppc_iro_level reset
 
-
 #pragma fp_contract off
 #pragma fp_contract reset
 
-
 #pragma cplusplus reset
-
 
 #pragma auto_inline off
 /* Gives the space between letters. */
@@ -227,7 +207,6 @@ s32 Text_GetLetterSpacing(void *arg0);
 #pragma optimize_for_size reset
 
 extern void *Picture_ResolveData();
-
 
 /* Makes an empty group to move several drawings together and hangs it on another. */
 void *Node_AddChild(void *arg0);
@@ -326,8 +305,6 @@ void *Picture_AddEmpty(void *arg0) {
 
 #pragma scheduling reset
 extern void *IconHolder_Destroy(struct VObjDel44E4D4 **, int);
-extern void __destroy_arr(void *, void *, s32, s32);
-extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *Memory_DestroyHolder(void *, int);
 extern void SeasonMessage_Build(void *, void *);
 extern void TextWindow_Create(void *);
@@ -957,26 +934,20 @@ void *SlideList_InitEntry(u8 *arg0);
 #pragma dont_inline reset
 
 extern void *Memory_NewInHeap(s32, s32);
-extern void *lbl_1_data_45518[];
 #pragma dont_inline on
 /* Destroys one entry of the list. */
 void* SlideList_DestroyNode(void* arg0, int arg1);
 #pragma dont_inline reset
-
-extern void *lbl_1_data_4550C[];
 
 #pragma dont_inline on
 /* Destroys the list of drawings of a slide. */
 void *SlideList_Destroy(void *arg0, int arg1);
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -985,23 +956,18 @@ extern "C" void Memory_Delete(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 void *SlideList_InitEntry(u8 *);
 #pragma cplusplus on
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
@@ -1010,7 +976,6 @@ void *SlideList_InitEntry(u8 *);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 /* Gives the entry before another. */
@@ -1022,9 +987,7 @@ s32 SlideList_GetNextNode(void *arg0);
 /* Gives what an entry of the list keeps. */
 s32 SlideList_GetNodeEntry(s32 arg0);
 
-
 extern void *Memory_NewInHeap(s32, s32);
-extern void *lbl_1_data_45518[];
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw off

@@ -1,6 +1,5 @@
 /* Functions from 0x000D1544 to 0x000D967C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-typedef struct { void *a; void *b; } Unk5E30Entry;
 
 typedef struct {
     void *pad[2];
@@ -9,33 +8,11 @@ typedef struct {
 typedef struct {
     D890C_VTable *vtable;
 } D890C_Object;
-typedef struct {
-    D890C_Object *object;
-} D890C_Holder;
 #include "pair.h"
-typedef struct D8008_Node {
-    u8 pad0[0x8];
-    s32 unk8;
-    struct D8008_Node *unkC;
-    struct D8008_Node *unk10;
-    struct D8008_Node *unk14;
-} D8008_Node;
-typedef struct {
-    D8008_Node *root;
-    s32 unk4;
-    s32 cmp;
-} D8008_Tree;
 extern void *lbl_1_bss_8188[4];
 extern void *lbl_1_bss_8198[4];
 #define D810C_A(i) (*(s32 *)&lbl_1_bss_8188[(i)])
 #define D810C_B(i) (*(s32 *)&lbl_1_bss_8198[(i)])
-void FileTree_SplitNode(D8008_Tree *tree, D8008_Node *node);
-D8008_Node *FileTree_GetPrevious(D8008_Node *node);
-void FileTree_Rebalance(D8008_Tree *tree, D8008_Node *node);
-D8008_Node *FileTree_InitNode(D8008_Node *arg0, s32 *arg1, s32 *arg2, s32 arg3, D8008_Node *arg4, D8008_Node *arg5, D8008_Node *arg6);
-
-s32 fn_1_D88F8(s32 *arg0);
-void fn_1_D890C(D890C_Holder *arg0, D890C_Object *arg1);
 
 static inline void D890C_Delete(D890C_Object *obj) {
     if (obj != 0) {
@@ -44,17 +21,8 @@ static inline void D890C_Delete(D890C_Object *obj) {
 }
 
 extern void *Memory_NewInHeap(u32, int);
-typedef struct D6A64_Obj { void *vtbl; int list[4]; } D6A64_Obj;
-void *FileSet_Create(D6A64_Obj *);
 extern void fn_800224E4(void *, s32);
 extern void UpdateTask_OnMessage(void *, void *);
-extern u8 lbl_1_data_15AE4[12];
-extern u8 lbl_1_data_15ACC[12];
-extern u8 lbl_1_data_15AB4[12];
-extern u8 lbl_1_data_15A9C[12];
-extern u8 lbl_1_data_15A84[12];
-extern u8 lbl_1_data_15AFC[12];
-extern void __destroy_arr(void *, void *, s32, s32);
 extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, s32);
 extern void Task_Kill(void *);
@@ -62,24 +30,7 @@ extern s32 MainSavePort_New(void *, s32);
 extern void PitchChart_Detach(void *);
 extern void *lbl_1_data_14B80[];
 extern void *lbl_1_data_14C38[];
-extern unsigned int lbl_1_data_14D08[4];
-extern void FileTree_Clear(void *);
-void FileTree_Init(void *);
-s32 FileTree_Destroy(s32, int);
-void *FileTree_Insert(D8008_Tree *, s32 *, s32 *);
-void FileMap_ListEntries(int *, void *);
-int fn_1_D79C0(int *);
-int FileList_AreDifferent(void *, void *);
-void fn_1_D7BE8(void *, void *);
-void fn_1_D7BF0(void *, void *);
-void *FileList_GetEntry(void *);
-void *FileList_MoveNext(void *);
-void *fn_1_D794C(void *, int);
 #pragma cplusplus on
-class D7A2CObj {
-public:
-    virtual void m0(); virtual void m1(); virtual void m2(); virtual void *vf14();
-};
 class D67CC_Obj {
 public:
     virtual void vf08();
@@ -211,10 +162,6 @@ static inline f32 D3B24_itofk(const f32 *k, s32 v) {
     return (f32)(u.d - *(const double *)&k[14]);
 }
 #define D3B24_ITOFK(k, v) (cv.w[0] = 0x43300000, cv.w[1] = (u32)(v) ^ 0x80000000, (f32)(cv.d - *(const double *)&(k)[14]))
-extern const f32 lbl_1_rodata_CDDC[];
-extern const f32 lbl_1_rodata_CDC8[];
-extern const f32 lbl_1_rodata_CE00[];
-extern const f32 lbl_1_rodata_CE3C[];
 typedef struct { f32 x; f32 y; } D38CC_Pos;
 extern D38CC_Pos lbl_1_data_14968[39];
 extern s32 ListCursor_GetFirstRow(void *);
@@ -310,7 +257,6 @@ extern void *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetKind(void *, s32);
 extern void CursorFrame_SetSize(void *, f32, f32);
 s32 TravelMap_ReadTestButton(void *);
-
 
 #pragma cplusplus on
 struct DayMap_Panel {
@@ -1926,7 +1872,6 @@ extern "C" void SaveJob_Update(V5BC0 *self) {
     }
 }
 #pragma pop
-
 
 void SaveJob_Release(void) {
 }

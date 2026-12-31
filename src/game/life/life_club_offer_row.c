@@ -1,7 +1,6 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-
 extern void Memory_Delete(void *);
 extern void *lbl_1_data_13B018[24];
 extern void TalkPanel_Create(void*);
@@ -20,7 +19,6 @@ extern void InsertPanel_LoadFiles(void *, void *);
 extern void Screen_AttachNode(void *, void *);
 extern void Picture_Load(void *, s32, s32);
 
-
 extern void *Life_GetPlayerRecord(void);
 #pragma use_lmw_stmw on
 
@@ -32,16 +30,13 @@ void PackedPlayer_GetMainPosition(void);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -104,7 +99,6 @@ void LifeTourPanel_Build(u8 *self) {
     }
 }
 
-
 /* Asks for the files the panel that shows a part of the home screen while the game explains it needs. */
 void LifeTourPanel_RequestFiles(void *arg0) {
     Unk16_47C82C s = lbl_1_rodata_2C0F8;
@@ -120,8 +114,6 @@ u32* LifeBlankPanel_Create(u32* arg0) {
     return arg0;
 }
 
-extern void TalkPanel_Destroy(void *, int);
-extern void Memory_Delete(void *);
 /* Deletes a panel of the talks that leaves its place empty and what it holds. */
 s32 LifeBlankPanel_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -143,7 +135,6 @@ void *LifeBlankPanel_New(void *arg0, void *arg1, void *arg2) {
     return p;
 }
 
-extern void TalkPanel_Build(void *);
 /* Prepares a panel of the talks that leaves its place empty. */
 void LifeBlankPanel_Build(void *arg0) {
     TalkPanel_Build(arg0);
@@ -183,7 +174,6 @@ void *lbl_1_data_13B018[24] = {
     (void *)TalkPanel_UpdateOpen, (void *)InsertPanel_StepDone, (void *)TalkPanel_StepLeave, (void *)InsertPanel_LoadFiles
 };
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -215,12 +205,9 @@ void *lbl_1_data_13B018[24] = {
 void Pane_SetPosXY(void *, f32, f32);
 #pragma opt_propagation off
 
-
 #pragma opt_propagation reset
 #pragma fp_contract reset
 
-
 extern void Pane_SetRoot(void *, s32);
 #pragma cplusplus on
-
 

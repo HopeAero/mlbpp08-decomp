@@ -26,8 +26,6 @@ typedef void (Cls302040::*Pmf302040)();
 typedef struct { u32 unk0; u32 unk4; u8 *p; } Lbl11FD0Ent;
 extern Lbl11FD0Ent lbl_1_bss_11FD0[2];
 extern void Lineup_Sort();
-extern s32 FileLoader_AreLoaded(void *, s32);
-extern void FileLoader_RequestList(void *, s32);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
 #pragma cplusplus reset
@@ -66,9 +64,7 @@ extern void MatchFiles_Create(s32 *);
 extern u8 *gMatch;
 extern void Memory_Delete(void *);
 
-
 extern void Memory_Delete(void *);
-
 
 #pragma dont_inline on
 
@@ -87,7 +83,6 @@ extern "C" void *memset(void *, int, unsigned long);
 
 #pragma pool_data reset
 
-
 #pragma cplusplus on
 #pragma optimize_for_size on
 
@@ -98,16 +93,13 @@ extern "C" void *memset(void *, int, unsigned long);
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
@@ -115,16 +107,13 @@ extern "C" void *memset(void *, int, unsigned long);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma opt_common_subs off
-
 
 #pragma opt_common_subs reset
 
@@ -134,11 +123,9 @@ extern "C" void *memset(void *, int, unsigned long);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma peephole off
 
@@ -152,12 +139,21 @@ extern "C" void *memset(void *, int, unsigned long);
 
 #pragma opt_propagation reset
 
-
-void *Engine_GetFiles(void);
 void FileLoader_ReleaseList(void *, s32);
 
 extern s8 *gGameState;
 
+#pragma use_lmw_stmw on
+#pragma pool_data on
+
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -165,13 +161,7 @@ extern s8 *gGameState;
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-
-#pragma dont_inline on
-
 #pragma dont_inline reset
-
-#pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -179,9 +169,27 @@ extern s8 *gGameState;
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -189,50 +197,12 @@ extern s8 *gGameState;
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-extern void *Engine_GetFiles(void);
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-
-#pragma use_lmw_stmw on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -240,7 +210,6 @@ extern void *Engine_GetFiles(void);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -262,17 +231,13 @@ extern void *Engine_GetFiles(void);
 
 #pragma dont_inline on
 
-
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -281,7 +246,6 @@ extern void *Engine_GetFiles(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -295,11 +259,9 @@ extern void *Engine_GetFiles(void);
 #pragma optimization_level reset
 #pragma use_lmw_stmw reset
 
-
 #pragma pool_data on
 
 #pragma pool_data reset
-
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -307,27 +269,22 @@ extern void *Engine_GetFiles(void);
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 #pragma scheduling on
-
 
 #pragma dont_inline reset
 #pragma scheduling reset
 
-
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -344,17 +301,14 @@ extern void *Engine_GetFiles(void);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma pool_data on
 
 #pragma pool_data reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -366,14 +320,12 @@ extern void *Engine_GetFiles(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
 #pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 
@@ -383,10 +335,8 @@ extern void *Engine_GetFiles(void);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma scheduling on
-
 
 #pragma dont_inline reset
 #pragma scheduling reset
@@ -398,7 +348,6 @@ extern void *Engine_GetFiles(void);
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline reset
-
 
 #pragma pool_data on
 
@@ -408,12 +357,6 @@ extern void *Engine_GetFiles(void);
 
 #pragma optimization_level reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -422,21 +365,21 @@ extern void *Engine_GetFiles(void);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
 
 void MatchCrew_Generate(s32);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -456,21 +399,17 @@ void MatchCrew_Generate(s32);
 
 #pragma dont_inline on
 
+#pragma pool_data on
+
+#pragma pool_data reset
 
 #pragma pool_data on
 
 #pragma pool_data reset
 
-
 #pragma pool_data on
 
 #pragma pool_data reset
-
-
-#pragma pool_data on
-
-#pragma pool_data reset
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
@@ -478,28 +417,23 @@ void MatchCrew_Generate(s32);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-
 extern void *MatchCrew_Destroy(void *, s32);
 extern void *MatchFiles_Destroy(void *, s32);
-
 
 extern BOOL MatchFiles_IsRequested(s32 *);
 extern void MatchFiles_Release(s32 *);
 
-
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 struct Obj3032BC { void m0(); void m1(); void m2(); void m3(); void m4(); };
@@ -515,12 +449,10 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -529,11 +461,9 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma pool_data on
 
@@ -543,11 +473,9 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -557,18 +485,15 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
 
 #pragma use_lmw_stmw on
 
@@ -582,11 +507,9 @@ typedef void (Obj3032BC::*Pmf3032BC)();
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma pool_data on
 
 #pragma pool_data reset
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
@@ -604,7 +527,6 @@ extern "C" {
 }
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
@@ -614,30 +536,25 @@ extern "C" {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma pool_data on
 
 #pragma pool_data reset
-
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 #pragma cplusplus off
@@ -657,7 +574,6 @@ typedef void (Base30C208::*BaseFn30C208)();
 #pragma dont_reuse_strings reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -668,19 +584,16 @@ typedef void (Base30C208::*BaseFn30C208)();
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma pool_data on
 #pragma dont_reuse_strings on
 
 #pragma dont_reuse_strings reset
 #pragma pool_data reset
 
-
 #pragma cplusplus on
 #pragma pool_data on
 #pragma pool_data reset
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
@@ -701,29 +614,23 @@ extern u8 Lineup_GetRelieverCount(s32 i);
 extern u8 Lineup_GetFirstReliever(s32 i);
 #pragma dont_inline reset
 
-
 #pragma ppc_iro_level 0
 #pragma ppc_iro_level reset
-
 
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline reset
 #pragma dont_inline reset
 
-
 #pragma ppc_iro_level 0
 #pragma ppc_iro_level reset
-
 
 #pragma dont_inline off
 #pragma ppc_iro_level 0
 #pragma ppc_iro_level reset
 #pragma dont_inline reset
-
 
 #pragma optimization_level reset
-
 
 #pragma push
 #pragma dont_inline off
@@ -739,16 +646,13 @@ extern u8 Lineup_GetFirstReliever(s32 i);
 extern u8 *gMatch;
 #pragma pop
 
-
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma dont_inline off
 #pragma dont_inline reset
-
 
 /* Prepares an empty list of files. */
 void MatchFiles_Create(s32 *arg0) {
@@ -903,7 +807,6 @@ void MatchCrew_Generate(s32 arg0_) {
 #pragma dont_inline reset
 #pragma opt_loop_invariants reset
 
-
 /* Gives the first-base coach of the team at bat. */
 u8 *MatchCrew_GetFirstCoach(u8 *arg0) {
     if (gMatch[2] != 0) {
@@ -1043,7 +946,6 @@ void *MatchCrew_RollPerson(void *arg0, u8 *dst, u8 *src)
 #pragma legacy_struct_alignment reset
 #pragma scheduling reset
 
-
 /* Gives one of the seven bench players shown for a team. */
 u8 *MatchCrew_GetBenchPlayer(u8 *arg0, int arg1, int arg2) {
     if (arg2 >= 7) {
@@ -1064,7 +966,6 @@ typedef struct {
     void *x730;
     E310BC0 e[2][7];
 } S310BC0;
-extern u8 lbl_1_data_125320[];
 typedef struct { u8 a, b, c; } S3;
 void *MatchCrew_RollPerson(void *arg0, u8 *dst, u8 *src);
 static inline s32 kind310BC0(u8 *player) {
@@ -1101,7 +1002,6 @@ void MatchCrew_RefillBench(S310BC0 *self) {
 #pragma dont_inline reset
 #pragma opt_loop_invariants reset
 #pragma legacy_struct_alignment reset
-
 
 #pragma push
 #pragma optimize_for_size on

@@ -20,7 +20,6 @@ extern f32 gFielderProbe[];
 
 extern u8 *Ballpark_GetStadium(void *);
 
-
 extern u16 Fielder_GetStickDir(u8);
 extern u8 Math_GetEighth(u16);
 
@@ -47,20 +46,17 @@ void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
 void Umpire_ShowCallText(s32);
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma opt_strength_reduction off
 
 #pragma opt_strength_reduction reset
-
 
 #pragma dont_inline on
 
@@ -70,7 +66,6 @@ void Umpire_ShowCallText(s32);
 
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -82,7 +77,6 @@ void Umpire_ShowCallText(s32);
 
 s32 Fielder_GetRunPace(s32);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -90,27 +84,22 @@ s32 Fielder_GetRunPace(s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void *CommentaryTask_Get(void);
 
 s32 Rand_Get(void);
-
 
 #pragma dont_inline on
 
@@ -119,21 +108,17 @@ s32 Rand_Get(void);
 extern u8 *gAtBat;
 
 extern void Fielder_ShowTroubleMark(s32);
-extern void *CommentaryTask_Get(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -153,13 +138,10 @@ extern void CommentaryTask_CallBobbledBall(void);
 
 #pragma dont_inline on
 
-extern void Fielder_RollInjury(u8, s32);
-extern void Fielder_ShowHurtMark(s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -168,11 +150,9 @@ extern void Fielder_ShowHurtMark(s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
-
 
 #pragma opt_strength_reduction off
 #pragma opt_unroll_loops on
@@ -182,7 +162,6 @@ extern void Fielder_ShowHurtMark(s32);
 #pragma ppc_iro_level reset
 
 void Fielder_RecordCatch(u8);
-
 
 void Play_JudgeFirstTouch(void);
 
@@ -196,12 +175,10 @@ void Fielder_NextStep(void);
 #pragma optimization_level reset
 #pragma ppc_iro_level reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
 
-
 #pragma function_align 4
 
 #pragma function_align reset
@@ -226,21 +203,17 @@ void Fielder_NextStep(void);
 
 #pragma opt_propagation reset
 
-extern s32 Rand_Get(void);
 extern void Fielder_SetState(s32, s32);
 
-
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-
 
 extern void Replay_SetReason(void *, s32);
 
 #pragma ppc_iro_level 0
 
 #pragma ppc_iro_level reset
-
 
 #pragma dont_inline reset
 extern void Fielder_LeaveBase(void);
@@ -255,11 +228,9 @@ extern void Fielder_LeaveBase(void);
 
 #pragma dont_inline on
 
-
 void Fielder_HitWall(void);
 void Fielder_MoveAtPace(f32);
 void Play_RaiseJumpDust(f32, f32);
-
 
 #pragma auto_inline off
 #pragma dont_inline reset
@@ -837,9 +808,7 @@ s32 Fielder_TryWallCatch(void) {
     }
     return 0;
 }
-extern void Fielder_RollInjury(u8, s32);
 extern void CommentaryTask_CallDive(void *);
-extern void Play_RaiseJumpDust(f32, f32);
 extern void Fielder_StartDiveMotion(s32);
 extern void Fielder_MoveAtPace(f32);
 extern u8 Fielder_GetBallSide(s32);
@@ -980,7 +949,6 @@ void Umpire_JudgeInfieldFly(void) {
     }
 }
 
-
 #pragma always_inline on
 #pragma cplusplus on
 
@@ -1085,8 +1053,6 @@ s32 Fielder_HandleCatchButtons(void) {
 u8 Fielder_IsThrowClose(u8);
 s32 Defense_IsThrowOnWay(void);
 void Fielder_CheckBaseArrival(void);
-u8 Fielder_CanReachBall(u8);
-void Fielder_TryCatchBall(void);
 /* A fielder who was not going for the ball takes a throw at his base or a hit that passes by him. */
 s32 Fielder_TryReceiveBall(void) {
     if (M2C_FIELD(gCurrentFielder, s8 *, 0x43) >= 0) {
@@ -1206,19 +1172,12 @@ void Fielder_SetRunMotion(s32 kind, s16 turn) {
 #pragma dont_inline reset
 #pragma dont_inline off
 extern s32 Math_GetAngleDifference(u16, u16);
-extern s32 Fielder_GetRunPace(s32);
 extern s32 Fielder_IsWallAhead(s32);
 extern int Fielder_AimAwayFromHome();
 extern void Fielder_PlayFaceWallMotion(s32);
 extern void Fielder_TurnWhileRunning(void);
 /* The fielder runs: turns, moves one step and looks after the ball. */
 #pragma dont_inline off
-extern s32 Math_GetAngleDifference(u16, u16);
-extern s32 Fielder_GetRunPace(s32);
-extern s32 Fielder_IsWallAhead(s32);
-extern int Fielder_AimAwayFromHome();
-extern void Fielder_PlayFaceWallMotion(s32);
-extern void Fielder_TurnWhileRunning(void);
 /* Shakes the pad while the chosen fielder runs, faster the better he is. */
 static inline void shakePad_35CE14_r35CE14(void) {
     if (PLAY_35AFDC->chosen == PLAY_VIEW_35AFDC->now + 1) {
@@ -1370,7 +1329,6 @@ void Fielder_WaitAtWall(void) {
 }
 #pragma dont_inline reset
 
-
 /* Remembers the base the player asked for before the fielder can throw. */
 void Fielder_QueueThrow(void) {
     if (M2C_FIELD(gCurrentFielder, u8 *, 0xE) == M2C_FIELD(gField, u8 *, 0x3208)
@@ -1470,7 +1428,6 @@ void Fielder_UpdateDiveSlide(void) {
         }
     }
 }
-
 
 /* The last part of a dive or slide, before the fielder gets up. */
 void Fielder_UpdateSlideEnd(void) {
@@ -1657,7 +1614,6 @@ void Fielder_Move(s32 i) {
     }
 }
 #pragma fp_contract reset
-
 
 #pragma auto_inline off
 #pragma opt_propagation off
@@ -1933,9 +1889,7 @@ void Fielder_CatchSliding(void) {
 }
 extern void Fielder_SetDir(u8, u16);
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 #pragma fp_contract reset

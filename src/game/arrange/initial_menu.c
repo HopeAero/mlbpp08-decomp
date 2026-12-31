@@ -1,35 +1,9 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-#pragma cplusplus on
-class V46924 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(f32, f32);
-};
-#pragma cplusplus reset
-typedef struct { s32 a[2]; } Pair2DD8;
-typedef struct { u16 a[10]; } Tbl2DD8;
-typedef struct { u8 pad[0xA8]; s32 tbl[2]; f32 a; f32 b; } Rodata2DD8;
-extern const Rodata2DD8 lbl_1_rodata_2DD8;
-void LogoTextMenu_SetOnKeyboard(void *, s32);
-void Pane_Destroy(void *, s32);
-void Camera_Destroy(void *, s32);
-void Scene_Destroy(void *, s32);
-void UniformPainter_Destroy(void *, s32);
-void MenuScreen_Init(void *);
-void fn_1_16070(void *, s32);
-void OriginalTeamMenu_SetMode(int *, int);
-void *OriginalTeamMenu_GetModeData(void *);
-void *OriginalTeamBackground_Destroy(void *, s32);
-
 
 void KeyboardScreen_Build(void *);
 typedef struct { s32 a[3]; } Tbl2C94;
 extern const Tbl2C94 lbl_1_rodata_2C94;
-typedef struct { s32 a[4]; } Tbl2D50;
-extern const Tbl2D50 tabTex42;
 s32 Screen_GetLayer(void *, s32);
 void Pane_SetRoot(void *, s32);
 void Screen_AttachNode(void *, void *);
@@ -58,10 +32,6 @@ public:
     virtual void vF0();
 };
 class VObjDel41418 { public: virtual void v08(s32); };
-extern "C" s32 OriginalTeamMenu_HasClub(void *arg0);
-extern "C" void OriginalTeamMenu_AskAccept(u8 *arg0);
-extern "C" s32 Scene_GetCurrent(void *);
-extern "C" void Scene_SaveCursor(void *, s32, s32);
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -86,7 +56,6 @@ void InitialMenu_UpdateButtons(void *);
 s32 Keyboard_IsShowingVariants(void);
 void InitialMenu_SetOnKeyboard(void *, s32);
 void Screen_AddHelpItem(void *, s32);
-void Screen_AddHelpButton(void *, s32, s32);
 void ListCursor_SetIndex(void *, s32);
 void TeamPanel_SetName(void *, void *);
 void TeamPanel_SetInitial(void *, s32);
@@ -95,11 +64,8 @@ void TeamPanel_SetCity(void *, s32);
 extern u8 *Arrange_GetEditedSlot(void);
 void *fn_1_CA6FC(void *);
 s32 TextField_GetChars(void *);
-s32 TextField_GetCursor(void *);
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
-void TextField_EraseAt(void *, s32);
-void TextField_CursorLeft(void *);
 void fn_1_E4000(void *, void *);
 void fn_1_CC690(void *, s32);
 void Keyboard_SetLetterSet(void *, s32);
@@ -115,17 +81,11 @@ void PictureList_Create(void *);
 void Picture_Create(void *);
 void Text_Copy(void *, u16 *);
 void Picture_Destroy(void *, s32);
-void __construct_array(void *, void *, void *, s32, s32);
 void PictureList_Destroy(void *, s32);
 void ListCursor_Destroy(void *, s32);
 void KeyboardScreen_Destroy(void *, s32);
 void Memory_Delete(void *);
 extern void *lbl_1_data_3BF8[];
-extern u8 lbl_1_data_3E48[248];
-extern s32 leftTex42[3];
-extern s32 rightTex42[3];
-void PageCounter_SetPage(void *, s32);
-extern void *memcpy(void *, const void *, u32);
 extern const u16 lbl_1_rodata_2C70[];
 void *InitialMenu_Create(void *arg0);
 
@@ -500,7 +460,6 @@ void InitialMenu_BuildParts(u8 *p) {
 #undef F
 #pragma cplusplus reset
 
-
 /* Shows the name, initial and city the team has now. */
 void InitialMenu_Start(void *arg0) {
     u8 *p = Arrange_GetEditedSlot() + 0x42;
@@ -658,7 +617,6 @@ const u16 lbl_1_rodata_2C70[18] = {
 };
 const Tbl2C94 lbl_1_rodata_2C94 = { { 0x400006f4, 0x4000073c, 0x40000478 } };
 
-
 extern u32 lbl_1_data_3CF0[32];
 extern u32 lbl_1_data_3D70[32];
 __declspec(section ".rodata") static void *lbl_1_rodata_2CA0[2] = { (void *)lbl_1_data_3CF0, (void *)lbl_1_data_3D70 };
@@ -717,9 +675,7 @@ void *TeamInitial_Create(void *arg0, s32 n) {
     return p;
 }
 
-
 extern void Sprite_Destroy(void*, int);
-extern void Memory_Delete(void*);
 /* Frees the letter drawn over a team's mark. */
 s32 TeamInitial_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -750,8 +706,6 @@ void TeamInitial_SetLetter(void *arg0, s32 arg1) {
     Sprite_LoadImage(arg0, 0x219, (u8 *)arg0 + 0x110);
 }
 
-extern u32 lbl_1_data_3CF0[32];
-extern u32 lbl_1_data_3D70[32];
 /* Changes the colour of the letter drawn over a team's mark. */
 void TeamInitial_SetColor(void *arg0, s32 arg1) {
     struct Tbl423A0 { s32 *v[2]; } t;
@@ -824,16 +778,6 @@ void LogoText_FromChars(void *arg0, s32 arg1) {
     }
 }
 #pragma dont_inline reset
-
-void *Memory_New(u32);
-void *LogoTextMenu_Create(void *);
-void Task_Start(void *, void *, s32);
-void Picture_Destroy(void *, s32);
-void __destroy_arr(void *, void *, s32, s32);
-void PictureList_Destroy(void *, s32);
-void ListCursor_Destroy(void *, s32);
-void KeyboardScreen_Destroy(void *, s32);
-void Memory_Delete(void *);
 
 void *lbl_1_data_3BF8[62] = {
     0, 0, (void *)InitialMenu_Destroy, (void *)UpdateTask_TryCast, (void *)KeyboardScreen_ReceiveKey,

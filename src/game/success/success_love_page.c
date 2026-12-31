@@ -1,7 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-
 #pragma cplusplus on
 struct VObj214AF8a { virtual void v08(int); virtual void v0C(); virtual void v10(int); };
 struct VObj214AF8s { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); };
@@ -18,14 +17,12 @@ extern void Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void Pane_Create(void *);
 
-
 extern int SurfBuilder_Create(int);
 extern void SurfBuilder_AddGroup(int, int, int);
 extern int Picture_AddFromImage(int, int, int);
 
 extern void SuccessBlinkWindow_Create(void *);
 extern s32 SurfBuilder_Build(s32, s32);
-
 
 #include "item_data.h"
 const s32 lbl_1_rodata_1A130[2] = { 0x104C, 0 };
@@ -53,7 +50,6 @@ extern u8 lbl_1_bss_BA58[];
 extern void *Memory_New(s32);
 extern void Task_Start(void *, void *, s32);
 
-
 #pragma cplusplus on
 struct Unk21E318 {
     virtual void vf08();
@@ -65,11 +61,9 @@ struct Unk21E318 {
 };
 #pragma cplusplus reset
 
-
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
 extern void Pane_SetRect(void *, void *);
 extern void Pane_SetClipping(void *, s32);
-
 
 #pragma dont_inline on
 
@@ -81,7 +75,6 @@ extern void Pane_SetClipping(void *, s32);
 
 #pragma fp_contract off
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -99,14 +92,10 @@ extern void Pane_SetClipping(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma fp_contract reset
 
-extern void Memory_Delete(void*);
-
 #pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 
@@ -119,32 +108,21 @@ extern void Screen_AttachNode(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-void *Memory_New(s32);
-void Task_Start(void *, void *, s32);
-
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 extern void SuccessBlinkWindow_Destroy(void*, int);
 
@@ -160,17 +138,13 @@ public:
 
 #pragma cplusplus reset
 
-
 extern void fn_800224D4(void*, int);
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -178,35 +152,21 @@ extern void fn_800224D4(void*, int);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
-
 
 extern "C" void Pane_SetRoot(void *, int);
 
-
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -216,20 +176,19 @@ extern "C" void Pane_SetRoot(void *, int);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 u8 SuccessEvent_IsFlagSet(s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -239,11 +198,9 @@ u8 SuccessEvent_IsFlagSet(s32);
 
 #pragma dont_inline on
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
-
 
 #pragma optimization_level reset
 
@@ -257,37 +214,26 @@ u8 SuccessEvent_IsFlagSet(s32);
 
 #pragma function_align reset
 
-
-extern void *Memory_New(s32);
-extern void Task_Start(void *, void *, s32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 
-
 #pragma cplusplus reset
-
 
 #pragma opt_loop_invariants off
 
 #pragma opt_loop_invariants reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -299,12 +245,10 @@ extern void Button_SetPicture(void *, void *, void *);
 extern void Math_ClearVec4(f32 *);
 extern void Layout_LoadPoint(f32 *, void *, void *);
 
-
 #pragma cplusplus on
 extern "C" u8 SuccessEvent_IsFlagSet(s32);
 
 #pragma cplusplus reset
-
 
 extern u32 SuccessAssessmentPage_Slide(void*, int);
 
@@ -314,7 +258,6 @@ extern "C" u32 SuccessAssessmentPage_Slide(void*, int);
 #pragma cplusplus reset
 
 extern u32 SuccessAssessmentPage_Slide(void*, int);
-
 
 #pragma cplusplus on
 struct VObj_214050 {
@@ -427,7 +370,6 @@ extern "C" void SuccessAssessmentPage_Build(void *arg0) {
 }
 #pragma cplusplus reset
 
-
 /* Works out how far one layout place is from another. */
 void SuccessAssessmentPage_GetOffset(void *arg0, f32 *out, f32 *a, f32 *b) {
     out[0] = a[0] - b[0];
@@ -461,7 +403,6 @@ extern void* gSuccessLovePage[];
 /* Gives the love page if it is open. */
 void* SuccessLovePage_Get(void) { return gSuccessLovePage[0]; }
 
-extern void SuccessBlinkWindow_Create(void *);
 extern s32 SuccessLovePage_IsFirstGirlKnown(void);
 extern u8 SuccessEvent_IsFlagSet(s32);
 extern void SuccessLovePage_Init(void *);
@@ -564,7 +505,6 @@ s32 SuccessLovePage_StartEntry(void *arg0) {
     return 1;
 }
 
-extern u32 SuccessLovePage_Slide(void*, int);
 /* Waits until the love page has finished sliding in. */
 int SuccessLovePage_WaitEntry(void* arg0) {
     return SuccessLovePage_Slide(arg0, 0) == 0;
@@ -587,7 +527,6 @@ extern "C" s32 SuccessLovePage_UpdateUse(void *arg0) {
     return 0;
 }
 #pragma cplusplus reset
-extern u32 SuccessLovePage_Slide(void*, int);
 /* Waits until the love page has finished sliding out. */
 int SuccessLovePage_WaitExit(void* arg0) {
     return SuccessLovePage_Slide(arg0, 0) == 0;

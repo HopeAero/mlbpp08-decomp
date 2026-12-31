@@ -4,7 +4,6 @@
 #include "pair.h"
 void *SeasonSceneQueue_GetOrCreateContext(void);
 
-
 extern void Task_Kill(void *);
 extern void *ArrangeExportTask_New(void);
 extern void *Season_GetData(void);
@@ -47,7 +46,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void SeasonTeamCell_SetTeam(void *, s32, s32, s32);
 extern void NumberText_SetColor(void *, s32);
 
-
 #pragma dont_inline on
 
 #pragma optimize_for_size off
@@ -64,9 +62,7 @@ extern void NumberText_SetColor(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-
 extern void *UpdateTask_Destroy(void *, int);
-
 
 #pragma dont_inline on
 
@@ -76,11 +72,9 @@ extern void *UpdateTask_Destroy(void *, int);
 
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -96,14 +90,12 @@ extern void *UpdateTask_Destroy(void *, int);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 extern void Picture_Load(void *, s32, u32);
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -116,13 +108,10 @@ void Pane_SetRoot(void *, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 void *Picture_Create(void *);
 void Screen_AttachNode(void *, void *);
-void Pane_SetRoot(void *, s32);
 
 extern void SurfBuilder_AddFromFileAt(void *, s32, s32, s16, s16);
 
@@ -132,23 +121,18 @@ extern "C" int SurfBuilder_Build(void *, s32);
 
 #pragma cplusplus reset
 
-
 void Math_ClearVec4(f32 *);
-void Layout_LoadPoint(void *, s32, s32);
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -156,30 +140,19 @@ void Layout_LoadPoint(void *, s32, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline off
 #pragma inline_depth(8)
 typedef struct { f32 v[4]; } V6952B0 __attribute__((aligned(16)));
-void Screen_AttachNode(void *, void *);
-void Math_ClearVec4(f32 *);
 void Screen_CreatePanel(void);
 void Panel_SetOpacity(void *, f32);
 void NumberText_SetAlign(void *, s32);
 void *NumberText_Create(void *, s32, s32);
-void NumberText_SetColor(void *, s32);
-s32 Pane_SetPos(void *);
-void Pane_SetRoot(void *, s32);
-void *Pane_Create(void *);
-void Picture_Load(void *, s32, u32);
-void *Picture_Create(void *);
-void *Memory_New(u32);
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
@@ -194,7 +167,6 @@ void Vec_Subtract(void *, void *, void *);
 #pragma dont_inline reset
 #define RET628 void *
 #define RETURN628 return arg0;
-
 
 #pragma cplusplus on
 
@@ -361,7 +333,6 @@ extern "C" s32 OfficeGameWeather_Build(void *self_) {
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 
-
 void OfficeGameWeather_GetPanelSize(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
@@ -412,7 +383,6 @@ void SeasonModeTask_Close(void) {
 
 void* SeasonModeTask_Get(void) { return gSeasonModeTask[0]; }
 
-extern void UpdateTask_Create(void *);
 extern void *lbl_1_data_15F430[];
 void *SeasonModeTask_Create(void *arg0) {
     UpdateTask_Create(arg0);
@@ -421,7 +391,6 @@ void *SeasonModeTask_Create(void *arg0) {
     return arg0;
 }
 
-extern void *UpdateTask_Destroy(void*, int);
 void* SeasonModeTask_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
         gSeasonModeTask[0] = 0;
@@ -465,7 +434,6 @@ void SeasonModeTask_Update(u8 *arg0) {
         fn_1_696FDC(arg0);
     }
 }
-
 
 void SeasonModeTask_Release(u8 *arg0) {
     extern void FieldViews_Close(void *);
@@ -558,7 +526,6 @@ Unk8003E330* SeasonUserGameTime_Create(void* arg0) {
 }
 
 extern void SeasonGameTime_Destroy(void *, int);
-extern void Memory_Delete(void *);
 s32 SeasonUserGameTime_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
         SeasonGameTime_Destroy((void *)arg0, 0);
@@ -566,7 +533,6 @@ s32 SeasonUserGameTime_Destroy(s32 arg0, int arg1) {
     }
     return arg0;
 }
-
 
 extern void Schedule_GetUserGameTime(void);
 extern void Screen_AttachNodeAt(void);

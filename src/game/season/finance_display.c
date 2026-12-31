@@ -3,7 +3,6 @@
 #include "unk8003E330.h"
 #include "pair.h"
 
-
 extern void* lbl_1_bss_22AB8[];
 extern void *SeasonSceneQueue_Create(void *);
 extern int Finance_GetMoney(void);
@@ -13,7 +12,6 @@ extern void *Memory_New(u32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void NumberText_SetColor(void *, s32);
 void FinanceDisplay_SetCategoryLabel(void *arg0, s32 arg1, s32 arg2);
-
 
 #pragma dont_inline on
 
@@ -31,7 +29,6 @@ void FinanceDisplay_SetCategoryLabel(void *arg0, s32 arg1, s32 arg2);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -40,11 +37,9 @@ void FinanceDisplay_SetCategoryLabel(void *arg0, s32 arg1, s32 arg2);
 
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -60,7 +55,6 @@ void FinanceDisplay_SetCategoryLabel(void *arg0, s32 arg1, s32 arg2);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 extern s32 SeasonLayout_GetMarkerHeight(s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Picture_Load(void *, s32, u32);
@@ -70,7 +64,6 @@ extern void Pane_AddY(void *, f32);
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -84,25 +77,18 @@ void Pane_SetRoot(void *, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
-
-void Pane_SetRoot(void *, s32);
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -110,7 +96,6 @@ void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -119,8 +104,6 @@ void NumberText_SetAlign(void *, s32);
 void *NumberText_Create(void *, s32, s32);
 void NumberText_SetColor(void *, s32);
 s32 Pane_SetPos(void *);
-void Pane_SetRoot(void *, s32);
-void Picture_Load(void *, s32, u32);
 void *Memory_New(u32);
 
 #pragma inline_depth(smart)
@@ -128,13 +111,11 @@ void *Memory_New(u32);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 
@@ -142,11 +123,9 @@ void *Memory_New(u32);
 #define RET628 void *
 #define RETURN628 return arg0;
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 static void fn_1_6972D8_old(void) {
     if (lbl_1_bss_22AB8[0] != 0) {
@@ -165,25 +144,20 @@ done:
 
 extern void* lbl_1_bss_22AB8[];
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 /* what the week talk is about: depends on the day and on the kind of season */
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
@@ -265,7 +239,6 @@ extern "C" void FinanceDisplay_Build(void *self_) {
     }
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 
@@ -366,23 +339,18 @@ extern "C" void FinanceDisplay_SetLedgerAmount(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma cplusplus reset
 extern u32 lbl_1_data_15F538[4];
-void Picture_Load(void *, s32, u32);
-
 
 /* Changes the heading of a financial report category. */
 void FinanceDisplay_SetCategoryLabel(void *arg0, s32 arg1, s32 arg2) {
     Picture_Load(M2C_FIELD((u8 *)arg0 + arg1 * 4, void **, 0x120), 0x949, lbl_1_data_15F538[arg2]);
 }
 
-
 #pragma dont_inline off
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline off
 #pragma dont_inline reset
-
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off

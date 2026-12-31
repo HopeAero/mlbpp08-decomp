@@ -1,7 +1,6 @@
 /* Functions from 0x00704158 to 0x00704D18 of ovl_main. */
 #include "common.h"
 
-
 /* raise a part's height (+0x44) by step, and report once it reaches limit */
 
 extern void Stadium_HideUnseenParts(void *);
@@ -23,7 +22,6 @@ extern void PlayCamera_StartHomeRunTrot(void *);
 extern void PlayCamera_UpdateHomeRunTrot(void *);
 extern void Stadium_Release(void *);
 
-
 #pragma function_align 4
 
 extern void Stadium_SetFieldView(void *);
@@ -37,32 +35,25 @@ extern void Stadium_StartSideChange(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline off
 
 #pragma dont_inline reset
-
 
 #pragma fp_contract off
 
 #pragma fp_contract reset
 
 extern void Stadium_RequestFiles(void *);
-extern void Stadium_Build();
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline off
-
 
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -80,7 +71,6 @@ extern void Stadium_Build();
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -88,7 +78,6 @@ extern void Stadium_Build();
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -100,7 +89,6 @@ extern void Stadium_Build();
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
 
 #pragma optimize_for_size on
 
@@ -117,7 +105,6 @@ extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 
 #pragma pop
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
@@ -133,7 +120,6 @@ extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -141,7 +127,6 @@ extern "C" void PlayCamera_StartHomeRunTrot(void *);
 #pragma function_align 4
 
 #pragma function_align reset
-
 
 #pragma dont_inline off
 
@@ -152,11 +137,9 @@ extern "C" void PlayCamera_StartHomeRunTrot(void *);
 
 #pragma optimize_for_size reset
 
-
 #pragma cplusplus on
 
 #pragma dont_inline off
-
 
 #pragma dont_inline reset
 
@@ -171,15 +154,12 @@ extern "C" void PlayCamera_StartHomeRunTrot(void *);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #ifndef VOBJ_CLASSES
@@ -188,7 +168,6 @@ extern "C" void PlayCamera_StartHomeRunTrot(void *);
 extern "C" void Stadium_HideUnseenParts(void *);
 extern "C" void Stadium_Update(void *);
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -196,7 +175,6 @@ extern "C" void Stadium_Update(void *);
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -210,16 +188,13 @@ extern "C" void Stadium_Update(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -254,7 +229,6 @@ s32 fn_1_704244(s32 arg0, int arg1) {
     return Org01Stadium_Destroy(arg0 - 0x40, arg1);
 }
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #ifndef VOBJ_CLASSES
@@ -307,9 +281,7 @@ void *lbl_1_data_166458[44] = {
 };
 #pragma dont_inline reset
 
-
 extern "C" void Stadium_HideUnseenParts(void *);
-
 
 #pragma cplusplus on
 extern "C" {
@@ -317,11 +289,9 @@ extern void PlayCamera_UpdateHomeRunTrot(void *);
 }
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -353,5 +323,4 @@ extern void fn_1_6E5CEC(void);
 extern void UpdateTask_TryCast(void);
 
 #pragma dont_inline reset
-
 

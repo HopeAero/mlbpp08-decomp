@@ -3,7 +3,6 @@
 #include "unk8003E330.h"
 #include "pair.h"
 
-
 extern void* lbl_1_bss_22AB8[];
 extern void *SeasonSceneQueue_Create(void *);
 extern void *Season_GetCalendar();
@@ -13,7 +12,6 @@ extern void Memory_Delete(void *);
 extern void Pane_Destroy(void *, int);
 extern void *Memory_New(u32);
 #pragma optimize_for_size on
-
 
 #pragma dont_inline on
 
@@ -31,7 +29,6 @@ extern void *Memory_New(u32);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -40,11 +37,9 @@ extern void *Memory_New(u32);
 
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -60,13 +55,11 @@ extern void *Memory_New(u32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -78,22 +71,18 @@ extern void *Memory_New(u32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -101,7 +90,6 @@ extern void *Memory_New(u32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -113,13 +101,11 @@ void *Memory_New(u32);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 
@@ -127,14 +113,11 @@ void *Memory_New(u32);
 #define RET628 void *
 #define RETURN628 return arg0;
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
-
 extern void Memory_Delete(void *);
-
 
 static void fn_1_6972D8_old(void) {
     if (lbl_1_bss_22AB8[0] != 0) {
@@ -153,18 +136,14 @@ done:
 
 extern void* lbl_1_bss_22AB8[];
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 /* what the week talk is about: depends on the day and on the kind of season */
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -189,17 +168,14 @@ extern void Finance_StorePayrollForYear(void*, void*, s32);
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus reset
 extern u8 lbl_1_data_15F590[64];
@@ -223,7 +199,6 @@ static inline s32 ScalePriceByMode(s32 price) {
     }
     return price * percent / 100;
 }
-
 
 /* what a bonus of the contract pays: the price goes up with the level the player reaches */
 typedef struct BonusLevelRule {
@@ -283,7 +258,6 @@ s32 Finance_GetNoBonusTextId(void) {
     return 0x36;
 }
 
-
 f32 Finance_GetBonusCapRate(s32 arg0) {
     s32 flag;
     if (arg0 != 0 && lbl_1_bss_1EC3C == 0) {
@@ -311,7 +285,6 @@ typedef struct {
 } B698D04;
 __declspec(section ".rodata") static T698D04 lbl_1_rodata_42178 = {{-5, 0, 5, 10, 15}};
 __declspec(section ".rodata") static T698D04 lbl_1_rodata_4218C = {{10, 0, -10, -20, -30}};
-extern void *gSeasonSettings;
 s32 fn_1_6058D0(void);
 s32 fn_1_60586C(void);
 

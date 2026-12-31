@@ -128,28 +128,21 @@ extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 #pragma cplusplus reset
 
-
 s32 Memory_Free(s32);
-
 
 extern s32 Heap_AllocFromTail(void *, u32, s32);
 void *memset(void *, int, unsigned long);
 
-
 extern s32 Engine_GetGraphics(void);
-
 
 extern struct { u8 unk0[32]; } gMem2Heap;
 extern void *lbl_80155DE0[];
 extern void *gFileLoader;
 
-
 extern void* Memory_NewArray(s32);
 extern void* memset(void*, int, u32);
 
-
 extern void Memory_Delete(void*);
-
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -157,9 +150,7 @@ extern "C" { void WPADControlMotor(s32, s32); }
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void Node_Attach(void *, void *);
@@ -167,7 +158,6 @@ extern "C" void Pane_SetRoot(void *, s32);
 extern "C" void Sprite_SetImage(void *, void *);
 extern "C" s32 Layout_GetHeight(void);
 extern "C" s32 Layout_GetWidth(void);
-extern "C" void Pane_SetPos(void *, const Vec4_42730 &);
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus on
@@ -195,7 +185,7 @@ extern "C" s32 DiscErrorScreen_Init(u8 *arg0) {
 #pragma pop
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" { s32 Engine_GetRootNode(void); void Node_Attach(void *, void *); void Sprite_SetImage(void *, void *); void Node_Detach(void *); void PADControlMotor(s32, s32); void WPADControlMotor(s32, s32); }
+extern "C" { s32 Engine_GetRootNode(void); void Node_Attach(void *, void *); void Sprite_SetImage(void *, void *); void Node_Detach(void *); void PADControlMotor(s32, s32); }
 /* Modes 0 to 4 show a message picture, any other value hides it; a new message stops every rumble motor. */
 extern "C" void DiscErrorScreen_SetMessage(u8 *arg0, s32 arg1) {
     extern u8 lbl_80135DC0[];
@@ -246,7 +236,6 @@ extern "C" void DiscErrorScreen_SetMessage(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x170) = arg1;
 }
 #pragma cplusplus reset
-
 
 void FileLoader_Create(void *arg0) {
     M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_80155DE0);
@@ -567,7 +556,6 @@ void FileLoader_FreeCancelled(void *arg0) {
     }
 }
 #pragma pop
-
 
 #pragma dont_inline on
 /* Releases every file and reloads the table of the disc archive. */
@@ -1004,7 +992,6 @@ void FileLoader_Release(s32 arg0, s32 arg1) {
 }
 #pragma pop
 
-
 s32 FileLoader_IsLoaded(void *arg0, u32 arg1) {
     u8 *node = *(u8 **)((u8 *)arg0 + 8);
     while (node != 0) {
@@ -1106,23 +1093,18 @@ void Gfx_OnBreakPoint(void) {
 
 extern s32 Layout_GetWidth(void);
 
-
 s32 Gfx_GetTextures(s32 arg0);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma schedule twice
 #pragma scheduling reset
-
 
 GfxMtx34 Mtx_Concat3(GfxCamera *, GfxCamera *);
 void GXLoadPosMtxImm(GfxMtx34 *, s32);
 void GXLoadNrmMtxImm3x3(f32 (*)[3], s32);
-
 
 static inline void GfxUpdateView(GfxState *__restrict p) {
     f32 nrm[3][3];
@@ -1140,25 +1122,19 @@ static inline void GfxUpdateView(GfxState *__restrict p) {
     GXLoadNrmMtxImm3x3(nrm, 0);
 }
 
-
 #define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
 #define ABS_466D8(a) ((a) >= 0 ? (a) : -(a))
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 
-
 void fn_800477A8(void);
-
 
 #define GFX_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define GFX_MIN(a, b) ((a) > (b) ? (b) : (a))
 #define GFX_ABS(a) ((a) >= 0 ? (a) : -(a))
-
 
 #pragma scheduling 603
 #pragma scheduling 750
@@ -1166,20 +1142,16 @@ void fn_800477A8(void);
 #pragma scheduling reset
 #pragma scheduling reset
 
-
 #pragma push
 #pragma fp_contract off
 #define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
-
 
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
 #define GX_FIFO_F32_8004A0B0 (*(volatile f32 *)0xCC008000)
 
-
 #pragma pop
-
 
 #pragma pop
 #pragma push
@@ -1187,24 +1159,19 @@ void fn_800477A8(void);
 #pragma ppc_iro_level 1
 #define GX_FIFO_F32_8004ABA4 (*(volatile f32 *)0xCC008000)
 
-
 #pragma pop
-
 
 #define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
 #define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*gHomeMenuStates[])();
@@ -1217,8 +1184,6 @@ extern "C" void (PtmfHolder::*gHomeMenuStates[])();
 #pragma cplusplus on
 #pragma function_align 4
 extern "C" {
-void PADControlMotor(s32, s32);
-void WPADControlMotor(s32, s32);
 }
 #pragma push
 #pragma use_lmw_stmw on
@@ -1229,23 +1194,18 @@ extern "C" { s32 Engine_GetGraphics(void); extern u8 gMem1Heap[]; }
 #pragma cplusplus reset
 #pragma pop
 
-
 #pragma pop
-
 
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
 #pragma cplusplus reset
 
-
 #define GX_FIFO_S16_8004DD84 (*(volatile s16 *)0xCC008000)
 /* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
 
-
 #pragma opt_propagation off
 #pragma opt_propagation reset
-
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -1254,12 +1214,7 @@ extern "C" { s32 Engine_GetGraphics(void); extern u8 gMem1Heap[]; }
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
-
-s32 Memory_Free(s32);
-
-
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -1272,14 +1227,12 @@ s32 Memory_Free(s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus reset
 /* End request setup. */
@@ -1292,12 +1245,10 @@ extern "C" void DCFlushRange(void *, u32);
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156014)(s32);
-extern "C" void DCFlushRange(void *, u32);
 u8 lbl_80155DD0[16] = { 47, 80, 82, 79, 74, 69, 67, 84, 46, 66, 73, 78, 0, 0, 0, 0 };
 void *lbl_80155DE0[4] = { 0, 0, (void *)FileLoader_Destroy, 0 };
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156050)(s32);
@@ -1306,13 +1257,11 @@ extern "C" void (PtmfHolder::*lbl_80156050)(s32);
 extern "C" void (PtmfHolder::*lbl_8015605C)(s32);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156068)(s32);
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156074)(s32);
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156080)(s32);
@@ -1336,10 +1285,8 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 }
 #pragma cplusplus reset
 
-
 #pragma scheduling on
 #pragma scheduling reset
-
 
 #pragma dont_inline on
 #pragma scheduling 603
@@ -1348,13 +1295,10 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 #pragma scheduling reset
 #pragma dont_inline reset
 
-
-extern void Memory_Delete(void *);
 #pragma peephole on
 #pragma peephole reset
 
 #pragma dont_inline on
-
 
 #pragma dont_inline on
 

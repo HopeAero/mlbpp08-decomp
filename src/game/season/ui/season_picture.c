@@ -64,19 +64,15 @@ extern void *PlayerRowHolder_Get(void *);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-
 
 extern void Memory_Delete(void *);
 
-
 extern void *Season_GetCalendar(void);
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -88,18 +84,6 @@ extern void *Season_GetCalendar(void);
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-extern void Task_Start(void *, void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -108,6 +92,13 @@ extern void Task_Start(void *, void *, s32);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -119,22 +110,9 @@ extern void Task_Start(void *, void *, s32);
 #pragma optimize_for_size reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -144,6 +122,15 @@ extern void Task_Start(void *, void *, s32);
 
 #pragma dont_inline reset
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline reset
 
@@ -161,10 +148,6 @@ extern void Task_Start(void *, void *, s32);
 #pragma inline_depth(0)
 
 #pragma inline_depth(smart)
-
-
-extern void AwardEntry_InitPlayerEntry(void *);
-
 
 #pragma cplusplus on
 
@@ -263,7 +246,6 @@ extern "C" void MonthlyAwardPanel_Build(S5E9BF4 *self) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 extern void *lbl_1_data_152D00[];
 extern void NumberTextHolder_InitNull();
 extern void NumberTextHolder_Destroy();
@@ -310,10 +292,6 @@ void *TitleLeadersPanel_Create(void *arg0, int arg1, int arg2) {
     return arg0;
 }
 
-extern void Picture_Destroy();
-extern void ComposedPictureHolder_Destroy();
-extern void PanelHolder_Destroy();
-extern void NumberTextHolder_Destroy();
 extern void EventPanel_Destroy();
 extern void Memory_Delete();
 void *TitleLeadersPanel_Destroy(void *arg0, int arg1) {
@@ -331,9 +309,6 @@ void *TitleLeadersPanel_Destroy(void *arg0, int arg1) {
 }
 
 extern void *TitleLeadersPanel_Create(void *, int, int);
-extern void *lbl_1_data_152C08[];
-extern void MonthlyAwardDisplayHolder_InitNull();
-extern void TalkPanel_Destroy(void *, int);
 void *TitleLeadersPanel_New(void *arg0, int arg1, int arg2) {
     void *p = Memory_New(0x670);
     if (p != 0) {
@@ -621,7 +596,6 @@ void TitleLeadersPanel_DrawFigure(void *arg0, s32 a, s32 b, s32 c) {
 #undef DRAW_5EA834
 #pragma use_lmw_stmw reset
 
-
 struct Unk8 { u32 a; u32 b; };
 extern struct Unk8 lbl_1_rodata_3DA88;
 void TitleLeadersPanel_RequestFiles(void *arg0) {
@@ -658,15 +632,10 @@ extern "C" void *SeasonPicturePanel_Destroy(u8 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void Screen_AttachNode(void *, void *);
-
-
 #pragma cplusplus on
-
 
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
-
 
 #pragma cplusplus on
 extern "C" void *Window_New(void *);
@@ -678,10 +647,6 @@ extern "C" void *Window_New(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
-
-extern void Window_AddText(void *, u32, u32, s32, s32);
-
 
 #pragma ppc_iro_level 1
 #pragma ppc_iro_level reset
@@ -717,7 +682,6 @@ extern "C" void UpdateTask_OnMessage(void);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 void *lbl_1_data_152C08[24] = {
     0, 0, (void *)MonthlyAwardPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,

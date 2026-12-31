@@ -4,22 +4,6 @@
 typedef struct { s32 a, b, c; } Words3;
 
 #pragma cplusplus on
-class Obj5B94A4 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(s32); virtual void vf40(); virtual void vf44();
-    virtual void vf48(s32, s32);
-};
-extern "C" s32 Season_GetShownTeam(s32, s32, s32);
-extern "C" s32 Team_GetLeague(s32);
-extern "C" s32 Season_GetArrangeRecord(s32);
-extern "C" s32 Arrange_IsTeamUnedited(s32);
-extern "C" void fn_1_CC9F0(void *, s32);
-#pragma cplusplus reset
-
-#pragma cplusplus on
 class Obj5B8BCC {
 public:
     virtual void vf08(); virtual void vf0C(f32); virtual void vf10(s32); virtual void vf14();
@@ -30,10 +14,6 @@ public:
     virtual void vf58(); virtual void vf5C();
 };
 
-class Obj5B912C {
-public:
-    virtual void vf08(s32);
-};
 class Obj5B8CA4 {
 public:
     virtual void vf08(); virtual void vf0C(f32, s32); virtual s32 vf10();
@@ -41,32 +21,14 @@ public:
 };
 #pragma cplusplus reset
 
-extern u8 lbl_1_data_14F618[12];
 extern void *lbl_1_data_14F658[];
 extern void *lbl_1_data_14F628[];
 extern void *lbl_1_data_14F634[];
-extern const f32 lbl_1_rodata_3C844;
-void *DriftingTeamMark_Create(void *);
 void *Memory_New(u32);
-void Screen_AttachNode(void *, void *);
-void Pane_Create(void *);
 void Pane_Draw(void *);
-void *ConditionPool_CreateBase(void *);
-void ConditionPool_InitBlock(void *);
-void *ConditionPool_DestroyBase(void *, int);
-int Memory_Delete(void *);
-extern u8 lbl_1_data_14F60C[12];
-
-extern u8 lbl_1_data_14B8C8[32];
-void *ConditionMap_Create(void *);
-void *ConditionMap_InitTree(void *);
-
-int ConditionPool_Clear(void *);
-void ConditionPool_DestroyBlock(void *, s32);
 
 #pragma push
 #pragma cplusplus on
-extern "C" void Pane_Destroy(void *, int);
 
 #pragma pop
 
@@ -83,7 +45,6 @@ extern "C" void Node_SetAlphaTree(void *, f32);
 extern "C" void *Fader_Create(void *);
 extern "C" void *Slide_Create(void *);
 extern "C" void *TimedValue_New(void);
-extern const f32 lbl_1_rodata_3C840;
 
 extern "C" void DriftingTeamMark_Build(void *arg0) {
     void *p;
@@ -123,7 +84,6 @@ extern "C" void DriftingTeamMark_StepFadeIn(void *arg0) {
     }
 }
 
-extern const f32 lbl_1_rodata_3C848;
 extern void *lbl_1_data_14F640[];
 extern "C" void DriftingTeamMark_StepHold(void *arg0) {
     if (M2C_FIELD(arg0, Obj5B8CA4 **, 0xFC)->vf10() == 0) {
@@ -187,8 +147,6 @@ extern "C" void DriftingTeamMark_StepNextMark(S5B8D24 *self) {
         ((P5B8D24 *)self->f8)->v0C(0x78, 0.3f);
         {
 
-
-
             self->o100->v0C(Vec_Subtract(&v30, &v40), 0x186);
         }
     }
@@ -196,14 +154,11 @@ extern "C" void DriftingTeamMark_StepNextMark(S5B8D24 *self) {
 }
 #pragma cplusplus reset
 
-
 extern f32 Math_CosFloat(f32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 extern void SeasonTeamWordmark_SetTeam(void *, s32, s32);
 extern void SeasonTeamLogo_SetTeam(void *, s32, s32);
-extern void TeamCell_Init(void *, s32, s32, s32);
-extern u8 lbl_1_data_14F698[104];
 f32 Math_CosFloat_5B8FE0(f32 arg0) {
     return Math_CosFloat(arg0);
 }

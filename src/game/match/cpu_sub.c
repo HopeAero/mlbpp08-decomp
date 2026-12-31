@@ -12,7 +12,6 @@ extern s32 CpuSub_HasRelieversLeft(void);
 s32 CpuSub_HasPitchersLeft(void);
 extern u8 *gMatch;
 
-
 typedef struct Unk2375Inner {
     u8 unk0;
     u8 pad1;
@@ -64,10 +63,8 @@ typedef struct Unk2375Outer {
     Unk2375Inner *unk3875C;
 } Unk2375Outer;
 
-
 extern Unk2375Outer *gAtBat;
 extern u8 *CpuSub_GetEntry(s32);
-
 
 #pragma auto_inline off
 
@@ -84,7 +81,6 @@ extern u8 *CpuSub_GetEntry(s32);
 #pragma dont_inline reset
 #pragma auto_inline off
 
-
 #pragma dont_inline off
 #pragma auto_inline off
 
@@ -94,7 +90,6 @@ extern u8 *CpuSub_GetEntry(s32);
 #pragma dont_inline reset
 
 #pragma function_align 4
-
 
 #pragma dont_inline off
 #pragma auto_inline off
@@ -130,12 +125,10 @@ extern u8 *CpuSub_GetEntry(s32);
 #pragma push
 s32 Match_GetBattingLead(void);
 
-
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 
 #pragma pop
-
 
 /* How good a pitcher is for a pitching job: the start of CpuSub_RateWarmUp and CpuSub_RateReliever. */
 
@@ -145,14 +138,11 @@ s32 Match_GetBattingLead(void);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 extern u8 *gMatch;
 void *CpuSub_GetPlayerAtPosition(int arg0);
 extern s32 CpuSub_FindIndexAtPosition(u32);
 
-
 extern s32 Match_GetBattingLead(void);
-
 
 /* When the computer changes its pitcher. The limits work as in PinchHitRule; the last three are the least the
    pitcher must have done (0 = any). */
@@ -302,7 +292,6 @@ static const PitcherChangeRule pitcherChangeRules[130] = {
     { 0xFF, 9, 0, 0, 102, 0, 0, 0, 0, 9, 1, 3 },
     { 0x0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
-extern s32 Match_GetBattingLead(void);
 s32 CpuSub_AcceptAlways_23A328(void);
 s32 CpuSub_IsHalfInningStart_23A330(void);
 s32 CpuSub_AcceptAlways_23A348(void);
@@ -332,7 +321,6 @@ static inline s32 needsRealPitcher(void) {
     return (*(u8 **)((u8 *)CpuSub_GetPlayerAtPosition(1) + 0xC))[0x62] != 1;
 }
 
-
 /* CpuSub_HasPitchersLeft. */
 s32 CpuSub_CountPitchersLeft(void);
 static inline s32 hasPitchersLeft(void) {
@@ -342,14 +330,12 @@ static inline s32 hasPitchersLeft(void) {
     return CpuSub_CountPitchersLeft() != 0;
 }
 
-
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline off
 #pragma use_lmw_stmw on
@@ -363,14 +349,11 @@ static inline s32 hasPitchersLeft(void) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma push
 #pragma inline_depth(0)
 extern u8 *CpuSub_GetEntryAtPosition(s32);
 
-
 #pragma pop
-
 
 #pragma dont_inline on
 
@@ -772,19 +755,13 @@ s32 fn_1_23A64C(void) {
 
 #pragma push
 
-
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
-extern f32 lbl_1_data_617A0[4];
-extern f32 lbl_1_data_617B0[4];
-extern f32 lbl_1_data_617C0[4];
 
 #pragma pop
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -807,26 +784,18 @@ extern void CpuSub_PickPitcher(void);
 
 #pragma dont_inline reset
 
-
 #pragma opt_propagation off
-
 
 #pragma ppc_iro_level 1
 
-
 #pragma ppc_iro_level reset
-
 
 #pragma push
 #pragma dont_inline on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma pop
 
-
 extern s32 Match_IsSeasonMode(void);
-
 
 #pragma dont_inline off
 #pragma dont_inline reset
@@ -835,14 +804,9 @@ extern s32 Match_IsSeasonMode(void);
 
 #pragma dont_inline off
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
-extern f32 lbl_1_data_617A0[4];
-extern f32 lbl_1_data_617B0[4];
-extern f32 lbl_1_data_617C0[4];
 

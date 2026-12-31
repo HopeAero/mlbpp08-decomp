@@ -38,7 +38,6 @@ extern "C" void *CelebrationActor_Create(void *);
 extern "C" void CelebrationCast_Init(O75460C *);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 struct SeqOwner41D334 { u8 pad0; };
 typedef void (SeqOwner41D334::*SeqFn41D334)();
@@ -85,22 +84,13 @@ extern void *ModelNode_Init(void *);
 extern void ModelNode_SetRenderState(void *, void *);
 extern void *Memory_New(u32);
 
-
 extern void Memory_Delete(void *);
-
 
 extern void Screen_AttachNode(void *, void *);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -110,46 +100,41 @@ extern void Screen_AttachNode(void *, void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma inline_depth(reset)
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
 
 #pragma optimize_for_size off
 
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -159,42 +144,32 @@ extern void Screen_AttachNode(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 extern void CelebrationActor_HideShadow(void *);
-extern u8 lbl_1_data_168760[];
-
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma inline_depth(0)
 
 #pragma inline_depth(smart)
 
-
 #pragma opt_strength_reduction off
 
 #pragma opt_strength_reduction reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma function_align 4
 
@@ -204,11 +179,9 @@ extern u8 lbl_1_data_168760[];
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct PtmfHolder714A14;
@@ -224,7 +197,6 @@ struct PtmfHolder714A14 {
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -233,12 +205,6 @@ struct PtmfHolder714A14 {
 
 #pragma use_lmw_stmw reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -246,28 +212,6 @@ struct PtmfHolder714A14 {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -277,16 +221,33 @@ struct PtmfHolder714A14 {
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -301,7 +262,6 @@ struct PtmfHolder714A14 {
 #pragma inline_depth(0)
 
 #pragma inline_depth(reset)
-
 
 extern void CelebrationCast_SetTeam(void *, s32);
 
@@ -323,7 +283,6 @@ s32 CelebrationCast_Update(void *);
 #pragma pop
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void CelebrationCast_Free(void *);
 
@@ -337,7 +296,6 @@ extern "C" void Pennant_SetTitle(void *, s32, s32, s32);
 
 #pragma cplusplus reset
 #pragma pop
-
 
 extern void Pennant_Build(void *, void *);
 
@@ -474,7 +432,6 @@ void Pennant_Build(void * self_, void * arg1) {
     }
 }
 #pragma inline_depth(smart)
-
 
 #pragma cplusplus on
 /* Empties the group of actors of the celebration. */
@@ -744,7 +701,6 @@ extern "C" void CelebrationCast_AssignParts(void *arg0, void *arg1, s32 count, s
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 /* Sets the three actors of the first shot of the celebration that is never asked for. */
 extern "C" void CelebrationCast_StartUnusedFirstShot(u8 *arg0) {
     s32 i;
@@ -978,7 +934,6 @@ extern "C" void CelebrationActor_SetPart(Model755400 *self, s32 mode, s32 loop, 
 #pragma optimize_for_size reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 /* Moves an actor of the celebration and the piece he carries. */
 void CelebrationActor_Update(void *arg0);

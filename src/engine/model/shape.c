@@ -1,13 +1,11 @@
 /* Functions from 0x80055620 to 0x8005B210, found by decomp-toolkit. */
 #include "common.h"
 
-
 #pragma cplusplus on
 struct Unk8005833C {
     u8 unk0[0xC];
     virtual void vf8(s32);
 };
-
 
 #pragma cplusplus reset
 
@@ -20,7 +18,6 @@ typedef struct Unk800592CCEntry {
 
 extern void *Heap_Alloc(void *, s32, s32);
 extern void Node_Destroy(s32, s32);
-
 
 /* A display list and the entries that point at them. */
 typedef struct DispListInfo {
@@ -44,7 +41,6 @@ typedef struct DispListSet {
     u8 unk24[4];
     s32 count;
 } DispListSet;
-
 
 #pragma push
 #pragma cplusplus on
@@ -124,7 +120,6 @@ static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x
 #pragma cplusplus off
 #pragma pop
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -136,13 +131,10 @@ static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x
 #pragma push
 #pragma cplusplus on
 
-
 extern "C" {
-extern u8 *gGraphics;
 }
 
 #pragma pop
-
 
 #pragma fp_contract off
 
@@ -152,11 +144,9 @@ extern u8 *gGraphics;
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma push
 #pragma function_align 4
@@ -164,7 +154,6 @@ extern u8 *gGraphics;
 /* numbers i and j (i < j) of a packed list of 16 bit values: runs that share the high byte, repeated values or plain ones */
 
 #pragma pop
-
 
 #pragma push
 #pragma fp_contract off
@@ -174,7 +163,6 @@ extern u8 *gGraphics;
 
 #pragma pop
 
-
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 1
@@ -182,7 +170,6 @@ extern u8 *gGraphics;
 /* the same, taking each bone back to its rest position first (matrix * inverse) */
 
 #pragma pop
-
 
 extern void AnimKeys_ReadColors(s32, s32, s32, u8 *, u8 *);
 extern void AnimKeys_ReadScaled(s32, s32, s32, f32 *, f32 *, f32);
@@ -193,7 +180,6 @@ extern void AnimKeys_ReadScaled(s32, s32, s32, f32 *, f32 *, f32);
 /* matrices of a bone and its children: world matrix times the rest matrix (bones marked as fixed keep the parent's) */
 
 #pragma pop
-
 
 void Skin_SetSkeleton(void *__restrict arg0, s32 *__restrict arg1) {
     M2C_FIELD(arg0, s32 **, 0x10) = arg1;
@@ -617,7 +603,6 @@ void *Shape_CopyBuffers(ShapeObject *self, s16 count, const ShapeBuffer *source)
 }
 #pragma pop
 
-
 #pragma use_lmw_stmw on
 #pragma push
 #pragma use_lmw_stmw on
@@ -793,7 +778,6 @@ void Shape_FreeMeshes(void *arg0) {
     }
 }
 
-
 s32 Shape_GetMeshCount(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x24);
 }
@@ -887,7 +871,6 @@ void Shape_FlushMeshes(void *arg0) {
     }
 }
 #pragma use_lmw_stmw reset
-
 
 /* Starts the thread that watches the drive status every retrace and reports disc errors. */
 s32 DiscCheck_Start(void) {
@@ -996,7 +979,6 @@ s32 DiscCheck_CreateThread(s32 handle) {
     return 1;
 }
 
-
 void DiscCheck_RunThread(void) {
     void *Engine_GetGraphics(void);
     void Exit_InstallCallbacks(void);
@@ -1097,7 +1079,6 @@ void DiscCheck_ReportStatus(void) {
 }
 #pragma function_align reset
 
-
 s32 Project_GetEntry(u32 index) {
     void *mgr = GetArchiveManager();
     if (M2C_FIELD(mgr, s32 **, 4) == NULL) {
@@ -1165,7 +1146,6 @@ u32 Project_FindSector(u32 id, u32 t) {
     return base + hi;
 }
 #pragma use_lmw_stmw reset
-
 
 s32 Project_IsValidId(s32 index);
 s32 fn_80059B50(u32 index) {
@@ -1282,7 +1262,6 @@ extern void DVDClose(void *);
 extern s32 DVDReadAsyncPrio(void *, void *, u32, s32, void *, s32);
 extern s32 DVDGetCommandBlockStatus(void *);
 extern void VIWaitForRetrace(void);
-extern void *memset(void *, int, u32);
 /* Reads the 0x800 byte header, then the tables after it into a buffer at the end of the MEM1 heap. */
 s32 Project_ReadFile(void *arg0, s32 arg1) {
     u8 sp8[0x3C];
@@ -1474,7 +1453,6 @@ s32 Project_Relocate(void *arg0, void *arg1) {
     return 1;
 }
 
-
 s32 Display_Init(s32 arg0) {
     extern void *lbl_80166F08[];
     extern s32 gDisplay;
@@ -1512,15 +1490,11 @@ s32 Display_GetNode(void) {
 extern void *Engine_GetGraphics(void);
 s32 Display_DrawFrame(char *arg0);
 
-
 void Memory_Free(void *arg0);
-
 
 void *Heap_Alloc(void *heapArg, s32 size, s32 align);
 
-
 void *Heap_AllocFromTail(void *heapArg, u32 size, s32 align);
-
 
 extern void *Heap_Alloc(void *, s32, s32);
 extern void Node_Destroy(s32, s32);
@@ -1531,7 +1505,6 @@ void *Memory_NewArray(s32 arg0);
 void Memory_Delete(s32 arg0);
 
 void Memory_DeleteArray(void *arg0);
-
 
 extern u8 lbl_80156A40[31664];
 extern void *lbl_8015E5F0[12];

@@ -11,7 +11,6 @@ extern s32 CpuSub_HasBackupForPosition(u32, u32);
 s32 CpuSub_HasPitchersLeft(void);
 extern u8 *gMatch;
 
-
 typedef struct Unk2375Inner {
     u8 unk0;
     u8 pad1;
@@ -84,7 +83,6 @@ typedef struct Unk23BF58 {
 } Unk23BF58;
 extern Unk23BF58 gClubRanks[];
 
-
 #pragma auto_inline off
 
 #pragma auto_inline reset
@@ -100,7 +98,6 @@ extern Unk23BF58 gClubRanks[];
 #pragma dont_inline reset
 #pragma auto_inline off
 
-
 #pragma dont_inline off
 #pragma auto_inline off
 
@@ -110,7 +107,6 @@ extern Unk23BF58 gClubRanks[];
 #pragma dont_inline reset
 
 #pragma function_align 4
-
 
 #pragma dont_inline off
 #pragma auto_inline off
@@ -142,7 +138,6 @@ extern Unk23BF58 gClubRanks[];
 #pragma function_align reset
 
 #pragma dont_inline reset
-
 
 /* How good a pitcher is for a pitching job: the start of CpuSub_RateWarmUp and CpuSub_RateReliever. */
 
@@ -152,10 +147,6 @@ extern Unk23BF58 gClubRanks[];
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
-extern u8 *gMatch;
-
-
 /* By the computer's level, three steps each. */
 extern s32 Match_GetFieldingLead(void);
 
@@ -163,14 +154,12 @@ static inline s32 hasFieldersLeft(void) {
     return CpuSub_CountFieldersLeft() != 0;
 }
 
-
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline off
 #pragma use_lmw_stmw on
@@ -184,10 +173,8 @@ static inline s32 hasFieldersLeft(void) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma push
 #pragma inline_depth(0)
-
 
 /* A player of the match: their data and their turn in the pitching order. */
 typedef struct MatchPlayerInfo {
@@ -197,9 +184,7 @@ typedef struct MatchPlayerInfo {
     u32 state; /* bits 10-12: kind, bits 5-9: turn */
 } MatchPlayerInfo;
 
-
 #pragma pop
-
 
 #pragma dont_inline on
 
@@ -253,7 +238,6 @@ s32 CpuSub_HasRelieversLeft(void);
 #pragma pop
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -1010,20 +994,15 @@ u16 Team_GetPitchingRank(s32 arg0) {
     return gClubRanks[arg0].unk4;
 }
 
-
 /* Tells the place of a club among the thirty by its fielding. */
 u16 Team_GetFieldingRank(s32 arg0) {
     return gClubRanks[arg0].unk6;
 }
 
-
 #pragma push
 #pragma dont_inline on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma pop
-
 
 #pragma dont_inline off
 #pragma dont_inline reset
@@ -1031,7 +1010,6 @@ u16 Team_GetFieldingRank(s32 arg0) {
 #pragma opt_propagation reset
 
 #pragma dont_inline off
-
 
 #pragma dont_inline on
 #pragma dont_inline reset

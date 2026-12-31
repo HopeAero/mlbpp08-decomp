@@ -1,123 +1,34 @@
 /* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-typedef struct { u8 b[15]; } T2D20F0;
-extern const T2D20F0 kinds2D20F0;
-extern u8 Player_GetPositionGroups(void *);
 extern s32 MenuSavePort_StartWrite(void *, s32, void *, s32);
 typedef struct { u8 pad[0x38]; u16 v[16]; } S2C7204;
 typedef struct { u8 pad[0xC]; s32 unkC; s32 unk10; u32 count; u16 v[16]; } S2C712C;
 
 #pragma cplusplus on
-struct VSub2D0964 {
-    u8 pad0[0x14A2C];
-    virtual void vf08();
-    virtual s32 vf0C();
-};
-#pragma cplusplus reset
-typedef struct S2D9A58 {
-    u8 pad0[0x1A3B0];
-    void *unk1A3B0;
-} S2D9A58;
-#pragma cplusplus on
 struct VDelObj2C4F78 { virtual void vf08(s32 arg); };
 #pragma cplusplus reset
 typedef struct VDelObj2C4F78 VDelObj2C4F78;
-#pragma cplusplus on
-struct VObj2D5E28 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32 arg);
-};
-#pragma cplusplus reset
-typedef struct VObj2D5E28 VObj2D5E28;
-#pragma cplusplus on
-struct E2D5E28 { VObj2D5E28 obj; u8 pad[0x10BC]; };
-struct S2D5E28 { u8 pad[0x3770]; E2D5E28 e[2]; };
-#pragma cplusplus reset
-typedef struct S2D5E28 S2D5E28;
-typedef struct { s32 v[6]; } T2D5E28;
-extern const T2D5E28 lbl_1_rodata_25400;
 extern void *lbl_1_data_73224[];
-extern s32 Window_IsMoving(void *);
-extern s32 TransferWindow_IsAccepted(void *);
-extern u32 TransferWindow_GetChoice(void *);
-extern void *PasswordNameScreen_New(void);
-extern int NameScreen_IsDone(void *);
-extern void NameScreen_GetFirstName(void *, void *);
-extern void *Player_GetLastName(void *);
-extern void NameScreen_GetLastName(void *, void *);
-extern void *Player_GetSavedName(void *);
-extern void NameScreen_GetShownName(void *, void *);
-extern void Player_SetVoiceKey(void *, int);
-extern void Player_SetFirstName(void *, void *);
-extern void Task_Kill(void *);
-extern u16 NameScreen_GetVoiceId(u8 *);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
-extern void *PlayerMoveMenu_GetBlankPlayer(s32);
-extern void Player_Copy(void *, void *);
 extern void *SavedPlayersStore_GetPlayer(void *, s32, s32);
 extern void Player_SetSavedNameLetter(void *, s32, u16);
-extern void Player_SetMainPosition(void *, s32);
-extern void __register_global_object(void *, void *, void *);
-typedef struct { u8 pad0[0x10]; s8 guard; u8 pad1[3]; u8 reg[0xc]; u8 obj[0xe4]; } S2D2208;
-extern S2D2208 lbl_1_bss_F868;
 s32 SavedPlayersStore_WaitSingleOp(u8 *);
 s32 SavedPlayersStore_UpdateSwapJob(u8 *);
 s32 SavedPlayersStore_UpdateLoadJob(u8 *);
 s32 SavedPlayersStore_UpdateSaveJob(u8 *);
-extern s32 YesNoWindow_IsWaiting(void *);
-extern s32 YesNoWindow_ReadAnswer(void *);
 extern void *Screen_GetTransitions(void *);
 extern void SlideGroup_Update(void *);
 extern s32 SlideGroup_IsOver(void *);
 extern void SlideGroup_Clear(void *);
-extern void PlayerSheet_SetVisible(void *, s32);
-extern void PlayerSheet_SetAllowPageSwitch(void *, s32);
-void PlayerMovePick_Clear(void *);
-struct S2D5AE4;
-void PlayerMoveMenu_ReadPagePlayers(struct S2D5AE4 *, u8 *, s32, s32);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
-extern s32 Input_IsNextTabPressed(s32);
-void PlayerSheet_SetFilled(void *, s32);
-void PlayerSheet_ShowPlayer(void *, s32);
-#pragma cplusplus on
-struct VCls2CD238 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(u16 *, s32);
-};
-struct S2CD238 {
-    u8 pad0[0x3B10];
-    VCls2CD238 *slots[0xEB];
-    u8 pad3EBC[0x3FB4 - 0x3EBC];
-    s32 count;
-    u16 values[0xEC];
-};
-#pragma cplusplus reset
 extern void fn_1_E4D1C(void *);
-extern void *Memory_NewInHeap(s32, s32);
-extern void *PasswordPlayersMenu_Create(void *);
 
 const s32 sceneFiles_2C4774[2] = { 0x45E, 0 };
 const u16 charIds_2C4774[8] = { 0xE9, 0xEA, 0, 0xDF, 0xDC, 0xEF, 0xDC, 0xFFFF };
 const s32 pageStart_2C4774[4] = { 0, 10, 12, 14 };
-extern void *lbl_1_bss_F96C;
-extern void PlayerMoveMenu_SetListState(void *, s32, void *);
 extern void *SavedPlayersStore_GetSlotState(void *, s32);
-extern s32 PlayerMoveMenu_IsBlankPlayer(void *);
 extern void Player_WriteCodeWithStats(void *, void *);
 extern void Save_PackFields(void *, void *, void *);
 #pragma cplusplus on
@@ -127,93 +38,11 @@ struct VCls2D4A68 {
     virtual void vf10(s32);
 };
 #pragma cplusplus reset
-#pragma cplusplus on
-struct VSub2D59C8 {
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(s32, f32, f32); virtual void vf14(); virtual void vf18(void *);
-    virtual s32 vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28();
-};
-struct VObj2D59C8 {
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(s32);
-};
-#pragma cplusplus reset
-extern f32 lbl_1_rodata_251EC;
 extern void Pane_SetPosXY(void *, f32, f32);
-extern const f32 s_pageWidth;
-extern const f32 lbl_1_rodata_2534C;
-extern void *Engine_GetSound(void);
-extern void Sound_PlayEffect(void *, s32);
 extern void Screen_SetState(void *, s32);
-extern int PlayerSaveList_IsDone(void *);
-extern int PlayerSaveList_WasSaved(void *);
-extern void PlayerSheet_SetInputLocked(void *, int);
-#pragma cplusplus on
-struct VCls2CC2C4 {
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
-    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C();
-    virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C();
-    virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C();
-    virtual void vf60(); virtual void vf64(); virtual void vf68(); virtual void vf6C();
-    virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C();
-    virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C();
-    virtual void vf90(); virtual void vf94(); virtual void vf98(); virtual void vf9C();
-    virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC();
-    virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(s32, s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V2D5D5C {
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C();
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
-    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C();
-    virtual void vf40(); virtual void vf44(); virtual void vf48();
-    virtual void vf4C(s32, s32, s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V2DA678 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VItem2D0A70 {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(void *);
-};
-typedef struct { void *obj; s32 idx; } Entry2D0A70;
-#pragma cplusplus reset
-#pragma cplusplus on
-class VObj2CDC34 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
-    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
-    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
-    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
-    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
-    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
-    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
-    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
-    virtual void vfB8(); virtual void vfBC(); virtual void vfC0(); virtual void vfC4();
-    virtual void vfC8(); virtual void vfCC(); virtual void *vfD0();
-};
-#pragma cplusplus reset
-typedef struct { u32 a; u32 b; } Pair2D;
-void PasswordPlayerEntry_Copy(Pair2D *, Pair2D *);
 extern void Picture_Create(void *);
 extern void *__construct_array(void *, void *, void *, s32, s32);
 extern void Player_Create(void *);
-void *PlayerMovePage_Destroy(void *, int);
-void *PlayerMovePage_Create(void *);
 extern void SavePort_SelectChannel();
 typedef struct Grid2C8 {
     void *handle;
@@ -354,19 +183,9 @@ extern "C" s32 DataMenu_SelectItem(V2C48A8 *self, s32 i) {
 
 extern s32 MainSavePort_StartRead(void *, s32, s32, s32);
 extern void MenuScreen_Build(void *);
-extern void PlayerMoveMenu_BuildParts(void *);
-extern void PlayerMoveMenu_ShowCursors(void *);
-extern void PlayerMoveMenu_ShowPagePlayers(void *, s32, void *, s32);
-s32 PlayerMoveMenu_GetAction(void *);
-void PlayerMoveMenu_CopyPlayers(void *);
-void PlayerMoveMenu_SwapPlayers(void *);
-void PlayerMoveMenu_DeletePlayers(void *);
-extern s32 TransferWindow_IsYesChosen(void *);
 extern void Player_Destroy(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Picture_Destroy(void *, s32);
-void PlayerSheet_SetFilled(void *, s32);
-void PlayerSheet_ShowPlayer(void *, s32);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 extern void MenuScreen_Init(void *);
@@ -703,7 +522,6 @@ extern "C" void DataMenu_BuildStep(Scene2C5F18 *self) {
 }
 #pragma cplusplus reset
 
-
 extern void Screen_Update(void *);
 extern void DataMenu_UpdateInput(void *);
 extern void DataMenu_SlidePageIn(void *);
@@ -849,8 +667,6 @@ void DataMenu_SlidePageIn(void * self_) {
 }
 }
 #pragma pop
-
-
 
 #pragma cplusplus on
 /* Shows the selection cursor when the My Data menu finishes opening. */
@@ -1094,8 +910,6 @@ extern "C" void DataMenu_RefreshCursor(void *self_) {
 #pragma opt_common_subs reset
 #pragma opt_optimizecontrolflow reset
 
-
-
 /* Waits for a save check to finish and refreshes custom player availability in the My Data menu. */
 void DataMenu_WaitSaveCheck(void *arg0) {
     s32 i;
@@ -1271,7 +1085,6 @@ extern "C" void DataMenu_Build(Scene2C5F18 *self) {
 #pragma cplusplus reset
 #pragma ppc_iro_level reset
 #pragma optimize_for_size reset
-
 
 extern void *lbl_1_data_73320[4];
 extern u8 lbl_1_data_73308[];
@@ -1452,7 +1265,6 @@ s32 SavedPlayersStore_CopyPlayer(S2C6EC8 *self, u32 slot, s32 src, u32 type, s32
     return 1;
 }
 
-
 #pragma function_align 4
 #pragma function_align 4
 #pragma opt_loop_invariants off
@@ -1506,7 +1318,6 @@ typedef struct {
     P2C72D0 data[2][200];
 } S2C72D0;
 extern u8 lbl_1_bss_EBE0[][0xC8];
-extern void SavePort_SelectChannel();
 extern s32 MenuSavePort_StartWrite(void *, s32, void *, s32);
 #pragma function_align 4
 /* Copies up to fifteen packed custom players using the configured index lists and saves if needed. */
@@ -1644,7 +1455,6 @@ s32 SavedPlayersStore_SwapBatch(S2C76CC *self, u32 a, u32 b, u32 c, u32 d) {
 #pragma use_lmw_stmw reset
 #pragma function_align reset
 
-
 /* Erases one saved custom player from a storage slot and writes the updated save section. */
 s32 SavedPlayersStore_DeletePlayer(u8 *arg0, u32 arg1, s32 arg2) {
     if (arg1 >= 2) return 0;
@@ -1780,7 +1590,6 @@ void SavedPlayersStore_UpdatePoll(void * self_) {
     }
 }
 
-
 /* Waits for a single custom player read or write save job to finish. */
 s32 SavedPlayersStore_WaitSingleOp(u8 *arg0) {
     if (arg0[0x70] == 0xFF) {
@@ -1835,7 +1644,6 @@ s32 SavedPlayersStore_UpdateSwapJob(u8 * self_) {
     }
     return 1;
 }
-
 
 /* Advances the asynchronous save job that loads a custom player slot. */
 s32 SavedPlayersStore_UpdateLoadJob(u8 *arg0) {
@@ -1977,7 +1785,6 @@ void SavedPlayers_PackFromMatch(void *out_, u8 n_) {
     }
 }
 
-
 void SavedPlayers_PackFromMatch(void *, u8);
 /* Packs all two hundred custom players from global match memory into a save buffer. */
 void SavedPlayers_PackAllFromMatch(u8 *arg0) {
@@ -2007,7 +1814,6 @@ void SavedPlayers_PackOne(void *out_, void *p_) {
         Save_PackFields(buf, out, lbl_1_data_8BF0[2]);
     }
 }
-
 
 extern void SavedPlayers_PackOne(void *, void *);
 #pragma use_lmw_stmw on
@@ -2064,7 +1870,6 @@ void SavedPlayers_UnpackAllToMatch(u8 *arg0) {
         off += 200;
     }
 }
-extern void *lbl_1_data_8BF0[];
 /* Unpacks one two-hundred-byte save record into a destination custom player object. */
 void SavedPlayers_UnpackOne(void * data_, void * p) {
     u8 * data = (u8 *)data_;
@@ -2087,7 +1892,6 @@ void SavedPlayers_UnpackOne(void * data_, void * p) {
         }
     }
 }
-
 
 #pragma use_lmw_stmw on
 /* Unpacks consecutive two-hundred-byte save records into an array of custom player objects. */
@@ -2115,7 +1919,6 @@ void *DataMenu_GetText(s32 arg0) {
 
 extern void UpdateTask_Create(void *);
 extern void *lbl_1_data_73464[];
-extern void *PlayerMoveMenu_New(void *);
 /* Creates the background task that saves a newly created or password player into the custom player list. */
 void *PlayerSaveList_New(void *arg0) {
     u8 *p = Memory_New(0x14EB4);
@@ -2156,10 +1959,6 @@ void *PlayerSaveList_Destroy(void *arg0, s32 arg1) {
 #pragma inline_max_size(20000)
 #pragma inline_max_total_size(100000)
 #pragma cplusplus on
-struct W2C8D44 {
-    u32 w[5];
-
-};
 struct P2C8D44 {
     u16 battery[9];
     u16 x12;
@@ -2317,63 +2116,14 @@ void * lbl_1_data_73330[64] = {
     (void *)&lbl_1_rodata_25010, (void *)&lbl_1_rodata_25044, (void *)&lbl_1_rodata_25060,
     (void *)&lbl_1_rodata_25084, (void *)&lbl_1_rodata_25098, (void *)&lbl_1_rodata_250CC, 0
 };
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_CompilePictures(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
 extern void PlayerSaveList_Update(S2C8D44 *self);
-extern void Screen_AreFilesReady(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
-extern void Screen_UpdateLeave(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14330(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14340(void);
-extern void fn_1_14344(void);
-extern void fn_1_14348(void);
-extern void fn_1_230DD0(void);
 extern void fn_1_2C9B7C(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateHelpOverlay(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
 extern void *lbl_1_data_73224[57] ;
 
-
-
-
 /* Runs the multi-step flow to load existing players, find a free slot, save a new custom player, and sync memory. */
 void PlayerSaveList_Update(S2C8D44 *self) {
-    
-    
+
     s32 i;
     BOOL found;
     void MenuSavePort_StartCheck(void *);
@@ -2498,9 +2248,6 @@ void PlayerSaveList_Update(S2C8D44 *self) {
 #pragma function_align reset
 #pragma legacy_struct_alignment reset
 
-
-extern void *PasswordInputMenu_Create(void *);
-extern void fn_1_16070(void *, s32);
 void fn_1_2C9B7C(void) {
 }
 

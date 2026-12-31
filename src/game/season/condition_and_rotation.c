@@ -118,11 +118,7 @@ extern s32 Player_GetCondition(u16);
 extern void Memory_Delete(void *);
 extern void *lbl_1_data_14BB30[];
 
-
-extern void *Memory_New(u32);
-
 extern s32 MatchTeam_GetSeasonTeam(void *);
-
 
 extern void Window_Destroy(void *, int);
 extern void Memory_Delete(void *);
@@ -557,7 +553,6 @@ extern "C" void ModeMatch_StoreResult(void *self, void *home, void *visitor, s32
 }
 #pragma cplusplus reset
 
-
 void fn_1_57D1C0(u8 *arg0) {
     arg0[0x15] = 0;
 }
@@ -592,7 +587,6 @@ s32 Match_GetFirstScoringTeam(void) {
     return MatchTeam_GetSeasonTeam(gMatch + idx * 0x89C + 0x6D8);
 }
 
-
 s32 Match_GetGoAheadTeam(void) {
     u8 idx = gMatch[0x1A123];
     if (idx > 1) {
@@ -601,7 +595,6 @@ s32 Match_GetGoAheadTeam(void) {
     return MatchTeam_GetSeasonTeam(gMatch + idx * 0x89C + 0x6D8);
 }
 
-
 s32 Match_GetOvertakenTeam(void) {
     u8 idx = gMatch[0x1A124];
     if (idx > 1) {
@@ -609,7 +602,6 @@ s32 Match_GetOvertakenTeam(void) {
     }
     return MatchTeam_GetSeasonTeam(gMatch + idx * 0x89C + 0x6D8);
 }
-
 
 s32 fn_1_57D320(void) { return 0; }
 
@@ -706,9 +698,6 @@ u32 fn_1_57D4FC(void *arg0) {
     return (((u32 *)arg0)[0x28 / 4] >> 4) & 0x3FFF;
 }
 
-extern s32 Roster_CountPlayers();
-extern void Roster_GetSlot(s32, s32);
-extern u16 Roster_GetSlotPlayerId();
 extern s32 Player_GetSeasonHits();
 s32 Roster_SumSeasonHits(s32 arg0) {
     s32 count = Roster_CountPlayers(arg0);
@@ -758,12 +747,10 @@ s32 Roster_SumSeasonHomeRuns(s32 arg0) {
 
 s32 ModeMatch_ShowsMilestones(void) { return 0; }
 
-
 #pragma dont_inline on
 
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
-
 
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
@@ -771,7 +758,6 @@ s32 ModeMatch_ShowsMilestones(void) { return 0; }
 #pragma use_lmw_stmw on
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-
 
 /* Tells a player's condition today: how well he feels, or that he is resting or injured. */
 s32 Player_GetCondition(u16 arg0);
@@ -783,21 +769,16 @@ s32 Player_GetCondition(u16 arg0);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
@@ -805,7 +786,6 @@ s32 Player_GetCondition(u16 arg0);
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -818,9 +798,7 @@ s32 Player_GetCondition(u16 arg0);
 #pragma dont_inline reset
 void MatchTeam_StoreFatigue(u8 *arg0);
 
-
 void MatchTeam_LoadFatigue(u8 *arg0);
-
 
 #pragma cplusplus on
 // x
@@ -836,23 +814,18 @@ extern "C" void Memory_Delete(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 void Rotation_AdvanceTurn(void *arg0);
 
-
 #pragma scheduling off
-
 
 #pragma scheduling 750
 #pragma scheduling reset
 
 #pragma scheduling reset
-
 
 #pragma cplusplus on
 #pragma dont_inline off
@@ -866,41 +839,32 @@ void Rotation_AdvanceTurn(void *arg0);
 #pragma dont_inline reset
 #pragma auto_inline reset
 
-
 #pragma scheduling reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma ppc_iro_level 0
 #pragma ppc_iro_level reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 #pragma peephole off
 #pragma peephole reset
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus on
 struct Fn5826F4Cls {
     virtual void vf08(int);
 };
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void fn_1_58286C_tmp(void *arg0, s32 arg1) {
@@ -917,19 +881,12 @@ extern "C" void fn_1_58286C_tmp(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
-
-
-void* PlayerTable_GetById();
-
 
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset

@@ -1,9 +1,7 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
-
 
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
@@ -42,7 +40,6 @@ extern void *SeasonMessagePanelHolder_Get(void *);
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
 void ListCursor_Destroy(void *, int);
-void SeasonModeTask_Get(void);
 void *SeasonModeTask_GetSceneQueue();
 void Season_PlanScenes();
 extern s32 Input_IsCancelPressed(s32);
@@ -138,7 +135,6 @@ extern void Screen_AddTitleAt(void *, f32, f32, int, int);
 extern void SeasonScreen_UpdateSceneAudio(void *);
 extern void SeasonTabbedReportMenu_Refresh(void *);
 extern void TabbedScrollList_SetHeaderActive(void *, s32);
-extern void Memory_Delete(void *);
 void fn_1_DA864(void *, void *);
 #pragma cplusplus on
 struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -166,7 +162,6 @@ extern void SeasonBracket_New(void);
 extern void MenuButtonHolder_InitNull(void);
 extern void WindowHolder_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, int, int);
-extern void __construct_array(void *, void *, void *, int, int);
 extern void WindowHolder_Init(void *, int);
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
@@ -180,7 +175,6 @@ void fn_1_17308(void *);
 #define N_L(n) (*(u8 **)((n) + 0x150))
 #define N_R(n) (*(u8 **)((n) + 0x154))
 
-
 extern void *lbl_1_data_15A170[];
 extern void PlayoffSkipMenu_Create(void*);
 extern void *lbl_1_data_159F00[];
@@ -189,19 +183,14 @@ extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 extern void Screen_Update(void *);
 extern void *lbl_1_data_159E08[];
 extern void BracketMenu_Create(void*);
-extern void SeasonScreen_Create(void*);
 void SeasonMessagePanelHolder_Init(int* arg0, int arg1);
 extern void *MenuButtonHolder_Access(void *);
-extern void Menu_SetButtonDisabled(void *, int);
 extern void SeasonTurnMenu_SetButtonFocus(void *, int);
 extern void CursorFrame_SetSizeKind(void *, int);
 void *Screen_GetLayer(void *, int);
-extern void *Task_Start(void *, void *, int);
 extern void *Memory_New(u32);
 
-
 extern void SeasonScreen_Destroy(void*, int);
-extern void Memory_Delete(void*);
 int SeasonScreen_AreFilesReady(void);
 
 #pragma cplusplus reset
@@ -209,7 +198,6 @@ int SeasonScreen_AreFilesReady(void);
 #pragma cplusplus on
 extern "C" void SeasonScreen_Build(void *);
 extern "C" void Screen_AddTitle(void *, s32, u32);
-
 
 #pragma dont_inline on
 
@@ -219,20 +207,15 @@ extern "C" void Window_AddPictureArray(void *, int, void *, int, int, void *);
 
 #pragma cplusplus reset
 
-extern void fn_1_17308(void *);
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 extern "C" void Window_SetImmediateDraw(void *, int);
 extern "C" void Window_FlushBatch(void *);
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 struct Obj64A8B8 {
@@ -242,62 +225,44 @@ typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 
 #pragma cplusplus reset
 
-
-void fn_1_14348(void *);
-void fn_1_17308(void *);
-
-void ListCursor_Destroy(void *, int);
 void ListCursor_InitLine(void *, int, int, int);
-
 
 s32 Input_IsDeletePressed(s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 extern void YesNoWindow_Open(void *, s32, s32);
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -310,20 +275,13 @@ void Screen_AddTitle(void *, s32, u32);
 
 #pragma dont_inline reset
 
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-void fn_1_230268(void *);
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma function_align 4
 
 #pragma function_align reset
-
 
 #pragma push
 #pragma dont_inline on
@@ -341,13 +299,11 @@ void CursorFrameHolder_Set(void *, void *);
 
 #pragma pop
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
 
 extern void *Scene_GetManager(void);
 extern void fn_1_DA864(void *, void *);
@@ -362,22 +318,15 @@ extern void BackupMatchRoster_Destroy(void *, int);
 
 #pragma cplusplus reset
 
-
 extern s32 Screen_IsLeaveOver(void *);
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void SeasonScreen_Init(void *);
 extern "C" void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 #pragma cplusplus reset
-
-extern s32 SeasonPicture_GetFile(s32);
-
-void SeasonScreen_Refresh(void *);
 
 #pragma cplusplus on
 struct V653128 { f32 a, b, c, d; } __attribute__((aligned(16)));
@@ -391,7 +340,6 @@ extern "C" void Pane_SetPos(void *, void *);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -403,27 +351,28 @@ extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 extern unsigned int Node_IsVisible(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 
-
 #pragma push
 #pragma use_lmw_stmw on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void Memory_Delete(void *);
 
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset
+
+#pragma dont_inline on
 
 #pragma use_lmw_stmw on
 
@@ -431,27 +380,16 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-
-#pragma dont_inline on
-
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
 
 void *Screen_GetLayer(void *, int);
 void SeasonScreen_RegisterDisplayPicture(void *, void *, int);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
@@ -464,20 +402,16 @@ void Screen_AddTitleAt(void *, f32, f32, int, int);
 void ListCursor_InitLine(void *, int, int, int);
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -485,19 +419,12 @@ struct V656008 { s32 a[4]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
 
-
 void Screen_GoToNextScene(void *);
-
-extern void TalkLog_SetEnabled(void *, s32);
-void* TalkLog_Get(void);
 
 extern void SeasonScreen_BuildSceneHelp(void *);
 
-
 #pragma dont_inline on
 
-extern s32 Input_IsUpPressed(s32);
-extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsAcceptPressed(s32);
@@ -506,9 +433,7 @@ extern s32 Input_IsDeletePressed(s32);
 extern s32 Input_IsMinusPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
-extern void *TalkLog_Get(void);
 extern void Screen_SetState(void *, int);
-extern unsigned int Node_IsVisible(void *);
 extern void Sound_PlayEffect(void *, s32);
 extern void *Engine_GetSound(void);
 extern void OfficeMenu_UpdateHelp(u8 *);
@@ -569,20 +494,15 @@ void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     OfficeMenu_UpdateHelp(p);
 }
 
-
 #pragma dont_inline reset
 
 extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
-extern void YesNoWindow_Open(void *, s32, s32);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 extern void *Screen_GetLayer(void *, int);
-
 
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -592,16 +512,12 @@ extern "C" void Pane_SetRoot(void *, int);
 
 #pragma cplusplus reset
 
-
-void *Task_Start(void *, void *, int);
 void *Memory_New(u32);
-
 
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -609,10 +525,6 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
-
-
-void* fn_1_E4D1C();
-
 
 #pragma cplusplus on
 extern "C" s32 Input_IsLeftPressed(s32);
@@ -631,17 +543,14 @@ extern "C" void Screen_SetState(void *, int);
 #undef B658
 #undef C658
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct S6595D0 { u8 b[16]; } __attribute__((aligned(16)));
 
 #pragma cplusplus reset
-
 
 extern void fn_1_14340(void *);
 
@@ -653,21 +562,17 @@ extern void fn_1_14330(void *);
 
 #pragma use_lmw_stmw on
 
-
 #pragma function_align 4
 
 #pragma function_align reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
@@ -675,10 +580,7 @@ extern void fn_1_14330(void *);
 
 #pragma dont_inline reset
 
-extern void fn_1_230268(void *);
-extern void Scene_SetFiles(void *, void *, s32);
 extern void SeasonScreen_RequestRosterFiles(void *);
-
 
 void Screen_Update(void *);
 
@@ -690,16 +592,13 @@ void Screen_Update(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -717,14 +616,11 @@ extern "C" s32 PlayerCard_ShowById(void *, u16);
 #undef p
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 extern void Roster_RefreshCurrentTeam(s32);
-
 
 #pragma dont_inline on
 
@@ -741,7 +637,6 @@ extern "C" s32 Menu_IsButtonDisabled(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma optimize_for_size on
 
@@ -756,9 +651,7 @@ struct V65D0CC { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma pop
 #pragma cplusplus reset
 
-
 extern void *lbl_1_data_159CD0[];
-extern void MenuButtonHolder_InitNull(void);
 extern void CursorFrameHolder_Init(void *, int);
 
 /* Opens the roster moves screen. */
@@ -835,8 +728,6 @@ extern "C" void SeasonTurnMenu_StartLeave(void *arg0) {
 
 #pragma cplusplus reset
 
-void SeasonScreen_RequestRosterFiles(void *);
-void SeasonScreen_RequestExtraFile(void *, s32);
 const s32 lbl_1_rodata_40308[2] = { 3051, 0 };
 /* Loads the resources for the roster moves screen. */
 void SeasonTurnMenu_RequestFiles(void *arg0) {
@@ -1033,7 +924,6 @@ extern "C" void SeasonTurnMenu_BuildParts(void *self_) {
 #pragma pop
 #pragma cplusplus reset
 
-
 /* Prepares the two roster move buttons before input begins. */
 void SeasonTurnMenu_InitButtons(u8 *arg0) {
     Menu_SetButtonDisabled(MenuButtonHolder_Access(arg0 + 0x2C24), 1);
@@ -1150,8 +1040,6 @@ extern void *lbl_1_data_15A034[];
 extern void *lbl_1_data_15A040[];
 extern void *fn_1_65E4C8(void *);
 extern void *SeasonTabbedReportMenu_Create(void *);
-extern void *SeasonPicture_IsMoving(void *);
-extern void SeasonPicture_StartLeave(void *);
 extern void SeasonPicture_StartEnter(void *);
 extern void BracketMenu_GetBracket(void *);
 extern void BracketScreen_ShowNextBox(void);
@@ -1252,16 +1140,6 @@ void* fn_1_65E504(void* arg0, int arg1) {
 
 extern void *fn_1_65E4C8(void *);
 extern void *SeasonTabbedReportMenu_Create(void *);
-extern void *SeasonPicture_IsMoving(void *);
-extern void SeasonPicture_StartLeave(void *);
-extern void SeasonPicture_StartEnter(void *);
-extern void BracketMenu_GetBracket(void *);
-extern void BracketScreen_ShowNextBox(void);
-extern void BackupMatchRoster_Create(void *);
-extern void BackupMatchRoster_SetupAndRestore(void *);
-extern void BackupMatchRoster_Destroy(void *, int);
-extern void *lbl_1_data_15A034[];
-extern void *lbl_1_data_15A040[];
 void *fn_1_65E55C(void *arg0) {
     void *p = Memory_New(0x2E20);
     if (p != 0) {
@@ -1273,20 +1151,14 @@ void *fn_1_65E55C(void *arg0) {
     return p;
 }
 
-extern void SeasonBracket_New(void);
 void fn_1_65E5C4(void) { SeasonBracket_New(); }
 
-extern void SeasonTravelDayAdvance_Create(void);
 void fn_1_65E5C8(void) { SeasonTravelDayAdvance_Create(); }
 
-extern void fn_1_6C72F8(void);
 void fn_1_65E5CC(void) { fn_1_6C72F8(); }
 
 int fn_1_65E5D0(void) { return 50000; }
 
-void SeasonModeTask_Get(void);
-void *SeasonModeTask_GetSceneQueue();
-void Season_PlanScenes();
 /* Prepares the scenes that follow the Season match entry. */
 void SeasonBracketEntryMenu_QueueFollowingScenes(void) {
     SeasonModeTask_Get();
@@ -1380,8 +1252,6 @@ void SeasonTabbedReportMenu_BuildReportTitle(void *arg0) {
     Screen_AddTitleAt(arg0, v[0], v[1], 0xC5E, c);
 }
 
-void fn_1_14340(void *);
-void fn_1_14330(void *);
 void SeasonScreen_AddListTransition(void *, s32, s32);
 /* Refreshes the tabbed Season report. */
 void SeasonTabbedReportMenu_Refresh(void *arg0) {
@@ -1574,7 +1444,6 @@ void SeasonTabbedReportMenu_FillMatchBonusRows(u8 *arg0) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 #pragma opt_lifetimes reset
-
 
 void *lbl_1_data_159CD0[78] = {
     0, 0, (void *)SeasonTurnMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,

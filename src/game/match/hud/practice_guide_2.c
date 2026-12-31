@@ -22,7 +22,6 @@ extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 
-
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
@@ -41,8 +40,6 @@ extern s32 Input_GetControllerType(s32);
 extern void *Memory_New(u32);
 void Pane_Create(void *);
 void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void*);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -54,7 +51,6 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma inline_depth(0)
@@ -63,11 +59,9 @@ extern void Memory_Delete(void*);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -93,24 +87,18 @@ extern "C" void Picture_SetData(void *, void *);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
-
 #pragma cplusplus reset
 
-
 void Pane_Destroy(void *, s32);
-void Picture_Destroy(void *, s32);
-void Memory_Delete(void *);
 #pragma cplusplus on
 class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
 #pragma cplusplus reset
 
@@ -148,15 +136,10 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
-
-extern void Picture_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
-extern void *SurfBuilder_Build(void *, s32);
 #pragma cplusplus on
 extern "C" void *SurfBuilder_Create(s32);
 
 #pragma cplusplus reset
-
 
 #pragma fp_contract off
 #pragma opt_common_subs off
@@ -170,7 +153,6 @@ extern "C" void *SurfBuilder_Create(s32);
 #pragma use_lmw_stmw reset
 #pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
-
 
 /* Creates the reminder of the buttons in fielding and baserunning practice. */
 void *PracticeHelp_New(void *arg0) {
@@ -263,5 +245,4 @@ void *lbl_1_data_95E8[16] = {
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
     (void *)Pane_ClearChanged, (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, 0
 };
-
 

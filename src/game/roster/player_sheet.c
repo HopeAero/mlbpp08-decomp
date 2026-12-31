@@ -1,23 +1,9 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-typedef struct Vec4f {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Vec4f;
 
-
-extern u8 lbl_1_data_460[32];
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void Picture_Destroy(void *, s32);
 extern void UpdateTask_Destroy(void *, s32);
-#pragma cplusplus on
-class Obj5024Cls {
-public:
-    virtual void vf8(s32 arg);
-};
-#pragma cplusplus reset
 s32 Player_IsUsed(u8 *arg0);
 
 void PlayerSheet_SetVisible(void *arg0, s32 arg1);
@@ -36,191 +22,12 @@ typedef struct UnkD268 {
 } UnkD268;
 typedef void (*SetPosFn)(void *, f32, f32);
 
-typedef struct Ids5FAC {
-    u32 v[2][36];
-} Ids5FAC;
-extern Ids5FAC lbl_1_data_480;
-
-typedef struct UnkBits_1_0 {
-    u32 unk0_0 : 30;
-    u32 unk0_30 : 2;
-    u32 unk4_0 : 1;
-    u32 unk4_1 : 31;
-    u32 unk8_0 : 4;
-    u32 unk8_4 : 28;
-    u32 unkC_0 : 26;
-    u32 unkC_26 : 4;
-    u32 unkC_30 : 2;
-} UnkBits_1_0;
-
-typedef struct UnkBits_1_A38 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 pad : 3;
-    s32 versusLeftyBatter : 2;
-    u32 rest : 27;
-} UnkBits_1_A38;
-
-typedef struct UnkBits_1_E24 {
-    u32 unk0;
-    u32 unk4;
-    u32 pad : 4;
-    s32 nightGame : 2;
-    u32 rest : 26;
-} UnkBits_1_E24;
-
-typedef struct UnkBits_1_DFC {
-    u32 unk0;
-    u32 unk4;
-    s32 dayGame : 2;
-    u32 rest : 30;
-} UnkBits_1_DFC;
-
-typedef struct UnkBits_1_E34 {
-    u32 unk0;
-    u32 unk4;
-    u32 pad : 4;
-    s32 nightGame : 2;
-    u32 rest : 26;
-} UnkBits_1_E34;
-
-typedef struct UnkBits_1_958 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 14;
-    s32 afterHit : 2;
-    s32 pinchPitching : 2;
-    u32 unk8_18 : 14;
-} UnkBits_1_958;
-
-typedef struct UnkBits_1_88 {
-    u32 unk0;
-    u32 unk4_0 : 13;
-    s32 teamMorale : 2;
-    u32 unk4_15 : 3;
-    s32 consistency : 2;
-    u32 unk4_20 : 5;
-    u32 tableSetter : 1;
-    u32 unk4_26 : 6;
-} UnkBits_1_88;
-
-typedef struct UnkBits_1_6A8 {
-    u32 unk0_0 : 7;
-    s32 patience : 2;
-    u32 unk0_9 : 23;
-    u32 unk4;
-    u32 unk8_0 : 21;
-    s32 heavyBall : 2;
-    u32 unk8_23 : 9;
-    u32 wild : 1;
-    s32 pitcherConsistency : 2;
-    u32 unkC_3 : 3;
-    s32 safePitch : 2;
-    u32 unkC_8 : 24;
-} UnkBits_1_6A8;
-
-typedef struct UnkBits_1_428 {
-    u32 unk0;
-    u32 unk4_0 : 2;
-    s32 baseRunning : 2;
-    u32 unk4_4 : 3;
-    s32 throwing : 2;
-    u32 unk4_9 : 17;
-    u32 breakup : 1;
-    u32 unk4_27 : 5;
-} UnkBits_1_428;
-
-typedef struct UnkBits_1_8E0 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 25;
-    u32 gyroball : 1;
-    u32 unk8_26 : 6;
-    u32 unkC_0 : 11;
-    u32 naturalCut : 1;
-    u32 unkC_12 : 4;
-    s32 fastballLife : 2;
-    u32 unkC_18 : 14;
-} UnkBits_1_8E0;
-
-typedef struct UnkBits_1_AA4 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 29;
-    u32 pickoff : 1;
-    u32 unk8_30 : 2;
-    u32 wild : 1;
-    u32 unkC_1 : 14;
-    u32 lowPitch : 1;
-    u32 fastballLife : 2;
-    u32 sameDelivery : 1;
-    u32 drK : 1;
-    u32 unkC_20 : 12;
-} UnkBits_1_AA4;
-
-typedef struct UnkBits_1_BA4 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 12;
-    u32 battler : 1;
-    u32 unk8_13 : 6;
-    u32 slowStarter : 1;
-    u32 unk8_20 : 11;
-    u32 shortTemper : 1;
-    u32 unkC_0 : 5;
-    u32 intimidatingPitcher : 1;
-    u32 safePitch : 2;
-    u32 pokerFace : 1;
-    u32 unkC_9 : 23;
-} UnkBits_1_BA4;
-
-typedef struct UnkBits_1_C44 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 9;
-    u32 popularPitcher : 1;
-    s32 pitchMix : 2;
-    u32 battler : 1;
-    u32 quickTempo : 1;
-    u32 unk8_14 : 5;
-    u32 slowStarter : 1;
-    u32 poorCloser : 1;
-    u32 unk8_21 : 7;
-    u32 strongFinisher : 1;
-    u32 unk8_29 : 3;
-} UnkBits_1_C44;
-
-typedef struct UnkBits_1_CB0 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 10;
-    s32 pitchMix : 2;
-    u32 unk8_12 : 18;
-    u32 reflexes : 1;
-    u32 shortTemper : 1;
-} UnkBits_1_CB0;
-
-typedef struct UnkBits_1_D44 {
-    u32 unk0;
-    u32 unk4;
-    s32 dayGame : 2;
-    u32 unk8_2 : 7;
-    u32 popularPitcher : 1;
-    u32 unk8_10 : 22;
-    u32 unkC_0 : 26;
-    u32 pitcherRole : 4;
-    u32 unkC_30 : 2;
-} UnkBits_1_D44;
-
 s32 SurfBuilder_Build(s32 arg0, s32 arg1);
 void Picture_SetData(void* arg0, s32 arg1);
 u8 Player_GetMainPosition(s32 arg0);
 void PositionBadge_SetPosition(void* arg0, u8 arg1);
 extern void* Picture_GetData(void* arg0);
 extern s32 FileData_LoadPalette(s32 arg0, s32 arg1);
-extern f32 lbl_1_rodata_D8;
-extern f32 lbl_1_rodata_DC;
 void *StretchFrame_New(void *arg0, s32 arg1);
 void Pane_SetRoot(void *arg0, s32 arg1);
 void *SurfBuilder_Create(s32);
@@ -235,502 +42,42 @@ struct UnkA2FCCls {
 };
 #pragma cplusplus reset
 
-typedef struct UnkBits_1_B44 {
-    u32 pad[3];
-    u32 wild : 1;
-    u32 unk0_1 : 7;
-    s32 pokerFace : 1;
-    u32 unk0_9 : 1;
-    u32 unk0_10 : 2;
-    u32 careless : 1;
-    u32 unk0_13 : 19;
-} UnkBits_1_B44;
-
-typedef struct UnkBits_1_538 {
-    u32 unk0_0 : 12;
-    u32 goldGlover : 1;
-    u32 unk0_13 : 19;
-} UnkBits_1_538;
-
-typedef struct UnkBits_1_510 {
-    u32 unk0;
-    u32 unk4_0 : 27;
-    u32 laserBeam : 1;
-    u32 unk4_28 : 4;
-} UnkBits_1_510;
-
-typedef struct UnkBits_1_300 {
-    u32 unk0_0 : 26;
-    u32 firstPitch : 1;
-    u32 unk0_27 : 5;
-} UnkBits_1_300;
-
-typedef struct UnkBits_1_378 {
-    u32 unk0_0 : 22;
-    u32 basesLoaded : 2;
-    u32 unk0_24 : 8;
-} UnkBits_1_378;
-
-typedef struct UnkBits_1_2B0 {
-    u32 unk0_0 : 24;
-    u32 pinchHitter : 1;
-    u32 twoStrikeWeakness : 1;
-    u32 unk0_26 : 6;
-} UnkBits_1_2B0;
-
-typedef struct UnkBits_1_210 {
-    u32 unk0_0 : 15;
-    u32 sprayHitter : 1;
-    u32 unk0_16 : 16;
-    u32 unk4;
-    u32 unk8_0 : 6;
-    u32 infieldHit : 2;
-    u32 unk8_8 : 24;
-} UnkBits_1_210;
-
-typedef struct UnkBits_1_460 {
-    u32 unk0;
-    u32 tackle : 1;
-    u32 unk4_1 : 3;
-    u32 headfirstSlide : 2;
-    u32 unk4_6 : 26;
-} UnkBits_1_460;
-
-typedef struct UnkBits_1_790 {
-    u32 unk0;
-    u32 unk4_0 : 6;
-    u32 ownManner : 1;
-    u32 unk4_7 : 25;
-    u32 unk8_0 : 26;
-    s32 recovery : 2;
-    u32 unk8_28 : 4;
-} UnkBits_1_790;
-
-typedef struct UnkBits_1_ED8 {
-    u32 unk0;
-    u32 unk4_0 : 16;
-    s32 injury : 2;
-    u32 unk4_18 : 14;
-} UnkBits_1_ED8;
-
-typedef struct UnkBits_1_E6C {
-    u32 unk0;
-    u32 unk4;
-    u32 dayGame : 2;
-    s32 rain : 2;
-    u32 unk8_4 : 28;
-} UnkBits_1_E6C;
-
-typedef struct UnkBits_1_6E0 {
-    u32 unk0;
-    u32 tackle : 1;
-    u32 aggressiveRunning : 1;
-    u32 unk4_2 : 8;
-    s32 stealTactic : 2;
-    u32 unk4_12 : 20;
-} UnkBits_1_6E0;
-
-typedef struct UnkBits_1_740 {
-    u32 popularBatter : 1;
-    u32 unk0_1 : 26;
-    u32 trashTalk : 1;
-    u32 unk0_28 : 4;
-    u32 unk4_0 : 9;
-    u32 blocker : 1;
-    u32 unk4_10 : 19;
-    u32 aggressiveFielding : 1;
-    u32 unk4_30 : 2;
-} UnkBits_1_740;
-
-typedef struct UnkBits_1_560 {
-    u32 unk0;
-    u32 unk4_0 : 22;
-    u32 errorProne : 1;
-    u32 unk4_23 : 7;
-    u32 spiderCatch : 1;
-    u32 pivotMan : 1;
-} UnkBits_1_560;
-
-typedef struct UnkBits_1_A48 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 18;
-    u32 poorSetPosition : 1;
-    u32 unk8_19 : 10;
-    u32 pickoff : 1;
-    u32 unk8_30 : 2;
-    u32 unkC_0 : 3;
-    s32 versusLeftyBatter : 2;
-    u32 unkC_5 : 27;
-} UnkBits_1_A48;
-
-typedef struct UnkBits_1_120 {
-    u32 unk0_0 : 13;
-    u32 rallyHitter : 1;
-    u32 unk0_14 : 18;
-    u32 unk4_0 : 15;
-    u32 moodMaker : 1;
-    u32 unk4_16 : 16;
-} UnkBits_1_120;
-
-typedef struct UnkBits_1_170 {
-    u32 unk0_0 : 9;
-    u32 hotHitter : 1;
-    u32 backToBack : 1;
-    u32 unk0_11 : 21;
-} UnkBits_1_170;
-
-typedef struct UnkBits_1_1C0 {
-    u32 unk0_0 : 11;
-    u32 toughOut : 1;
-    u32 unk0_12 : 20;
-} UnkBits_1_1C0;
-
-typedef struct UnkBits_1_260 {
-    u32 unk0_0 : 18;
-    u32 hitForAvg : 1;
-    u32 powerHitter : 1;
-    u32 unk0_20 : 12;
-} UnkBits_1_260;
-
-typedef struct UnkBits_1_1E8 {
-    u32 unk0_0 : 14;
-    u32 oppositeField : 1;
-    u32 unk0_15 : 17;
-} UnkBits_1_1E8;
-
-typedef struct UnkBits_1_3A0 {
-    u32 unk0;
-    u32 unk4_0 : 12;
-    u32 intimidatingHitter : 1;
-    u32 unk4_13 : 15;
-    u32 refined : 1;
-    u32 unk4_29 : 3;
-} UnkBits_1_3A0;
-
-typedef struct UnkBits_1_1804_Entry {
-    u8 kind : 5;
-    u8 level : 3;
-} UnkBits_1_1804_Entry;
-
-typedef struct UnkBits_1_1804 {
-    u8 unk0[0xa8];
-    UnkBits_1_1804_Entry pitches[13]; /* by slot 1-12 */
-} UnkBits_1_1804;
-
-typedef struct UnkVec4_1_F118 {
-    f32 x, y, z, w;
-} UnkVec4_1_F118;
-
-typedef struct SBits_1_98 {
-    u32 pad[1];
-    u32 a : 18;
-    s32 consistency : 2;
-    u32 b : 12;
-} SBits_1_98;
-
-typedef struct SBits_1_F8 {
-    u32 pad[1];
-    u32 a : 13;
-    s32 teamMorale : 2;
-    u32 b : 17;
-} SBits_1_F8;
-
-typedef struct SBits_1_400 {
-    u32 a : 30;
-    s32 stealing : 2;
-} SBits_1_400;
-
-typedef struct SBits_1_438 {
-    u32 pad[1];
-    u32 a : 2;
-    s32 baseRunning : 2;
-    u32 b : 28;
-} SBits_1_438;
-
-typedef struct SBits_1_4E8 {
-    u32 pad[1];
-    u32 a : 7;
-    s32 throwing : 2;
-    u32 b : 23;
-} SBits_1_4E8;
-
-typedef struct SBits_1_610 {
-    u32 pad[1];
-    u32 a : 20;
-    s32 reach : 2;
-    u32 b : 10;
-} SBits_1_610;
-
-typedef struct SBits_1_648 {
-    u32 pad[1];
-    u32 a : 23;
-    s32 buntTactic : 2;
-    u32 b : 7;
-} SBits_1_648;
-
-typedef struct SBits_1_680 {
-    u32 a : 4;
-    s32 swing : 2;
-    u32 b : 26;
-} SBits_1_680;
-
-typedef struct SBits_1_6B8 {
-    u32 a : 7;
-    s32 patience : 2;
-    u32 b : 23;
-} SBits_1_6B8;
-
-typedef struct SBits_1_800 {
-    u32 pad[3];
-    u32 a : 1;
-    s32 pitcherConsistency : 2;
-    u32 b : 29;
-} SBits_1_800;
-
-typedef struct SBits_1_838 {
-    u32 pad[2];
-    u32 a : 21;
-    s32 heavyBall : 2;
-    u32 b : 9;
-} SBits_1_838;
-
-typedef struct SBits_1_870 {
-    u32 pad[3];
-    u32 a : 6;
-    s32 safePitch : 2;
-    u32 b : 24;
-} SBits_1_870;
-
-typedef struct SBits_1_8A8 {
-    u32 pad[3];
-    u32 a : 13;
-    s32 breakingSpin : 2;
-    u32 b : 17;
-} SBits_1_8A8;
-
-typedef struct SBits_1_9D8 {
-    u32 pad[2];
-    u32 a : 23;
-    s32 luck : 2;
-    u32 b : 7;
-} SBits_1_9D8;
-
-typedef struct SBits_1_A10 {
-    u32 pad[3];
-    u32 a : 9;
-    s32 quickRelease : 2;
-    u32 b : 21;
-} SBits_1_A10;
-
 extern void Memory_Delete(void *);
-extern f32 lbl_1_rodata_108;
-extern f32 lbl_1_rodata_10C[];
-extern void* lbl_1_data_16E8[];
 void* Memory_NewInHeap(s32, s32);
-#pragma cplusplus on
-struct VObj5D {
-    virtual void vf00(int);
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-};
-struct VObjAE8 {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf10(u8);
-    virtual void vf0C();
-    virtual void vf08();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf44(s32);
-};
-struct VObjFF8 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(s32);
-};
-struct Obj3F64 {
-    u8 pad0[0x36];
-    u8 visible;
-    u8 inputLocked;
-    u8 pad38[4];
-    void *controller;
-    s32 hasContractPage;
-    s32 side;
-    s32 page;
-    s32 player;
-    u8 pad50[0xae8 - 0x50];
-    VObjAE8* nameplate;
-};
-#pragma cplusplus reset
-void* Pane_Create(void *);
-extern u8 lbl_1_data_6E0[];
-void *Pane_Destroy(void *, int);
 void *Pane_SetPosXY(void *);
 void Screen_AttachNode(void *, s32);
-void PitchChart_AttachTo(void *, s32);
-void PitchChart_Detach(void *);
-void *PitchChart_Create(void *);
-void PitchChart_Build(void *, void *);
-void PlayerCard_ShowPage(void *, s32, s32);
 void* ModeMatch_Get(void);
 s8 Injury_GetLoweredPitcherAbilities(void *);
 s8 Injury_GetLoweredBatterAbilities(void *);
-void *Picture_AddEmpty(void);
-extern s32 lbl_1_data_300[2];
 void NumberText_SetValue(void *, s32, s32, s32);
-#pragma cplusplus on
-struct V42A8 {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(u8);
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(s32, s32);
-};
-struct Obj42A8 {
-    u8 pad0[0x36];
-    u8 visible;
-    u8 pad37[0x4C - 0x37];
-    s32 player;
-    u8 pad50[0x140 - 0x50];
-    s32 unk140;
-    u32 proYears;
-    s32 yearsWithTeam;
-    s32 salary;
-    u8 isRookie;
-    u8 pad151[0xC24 - 0x151];
-    V42A8 *firstNameText;
-    V42A8 *lastNameText;
-    u8 padC2C[4];
-    u8 rookieIcon[0x100];
-    V42A8 *unkD30;
-    V42A8 *proYearsNumber;
-    V42A8 *yearsWithTeamNumber;
-    V42A8 *salaryNumber;
-};
-struct V5DF8 {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf3C();
-};
-#pragma cplusplus reset
-void* BatterGradeRow_Create(void *);
-void Player_ClearAbilities(void *);
-void NumberText_PlaceDigits(void *);
 #pragma push
 #pragma optimize_for_size on
 
 #pragma pop
 
-typedef struct UnkBits_1_328 {
-    u32 unk0_0 : 16;
-    u32 walkOff : 2;
-    u32 unk0_18 : 2;
-    u32 bunt : 2;
-    u32 unk0_22 : 10;
-} UnkBits_1_328;
-
-typedef struct UnkBits_1_FD0 {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8_0 : 8;
-    u32 goodEye : 1;
-    u32 unk8_9 : 23;
-} UnkBits_1_FD0;
-
-void* PlayerCard_Create(void *, s32, s32, s32);
-void PitchChart_AttachTo(void *, s32);
 #pragma use_lmw_stmw on
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-void Player_SetZoneUpAway(u8 *arg0, s32 arg1);
-void Player_SetZoneUpIn(u8 *arg0, s32 arg1);
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-void Player_SetZoneAway(u8 *arg0, s32 arg1);
-void Player_SetZoneIn(u8 *arg0, s32 arg1);
-
-void Player_SetZoneIn(u8 *arg0, s32 arg1);
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-void Player_SetZoneDownAway(u8 *arg0, s32 arg1);
-void Player_SetZoneDownIn(u8 *arg0, s32 arg1);
-
-void Player_SetZoneDownIn(u8 *arg0, s32 arg1);
-void Player_SetZoneDownAway(u8 *arg0, s32 arg1);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-#pragma cplusplus on
+#pragma dont_inline reset
 
-#pragma cplusplus reset
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma dont_inline reset
 
 extern void *LayerGroup_New(void *, s32);
 extern void *LayerGroup_GetLayer(void *, s32);
-void PlayerCard_BuildPitching(void *, void *);
-void PlayerCard_BuildPitcherProfile(void *, void *);
-void PlayerCard_BuildPitcherContract(void *, void *);
-void PlayerCard_BuildBatting(void *, void *);
-void PlayerCard_BuildBatterProfile(void *, void *);
-void PlayerCard_BuildBatterContract(void *, void *);
-void PlayerCard_BuildNameplate(void *, void *);
-void PlayerCard_BuildProfile(void *, void *);
-void PlayerCard_BuildContract(void *, void *);
 
-typedef struct UnkBits_1_2714 {
-    u8 pad0[0xF4];
-    u32 unkF4_0 : 18;
-    u32 align : 8;
-    u32 unkF4_26 : 6;
-} UnkBits_1_2714;
-
-extern s32 lbl_1_data_1B0[];
 void SurfBuilder_AddFromFile(void *, s32, s32);
 extern s32 Input_GetControllerType(s32);
 
@@ -744,23 +91,15 @@ u8 Player_GetProYears(void *);
 u8 Player_IsRookie(void *);
 
 #pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-void PlayerCard_SetSide(u8 *arg0, s32 arg1);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-u16 Player_GetSavedNameLetter(u16 *arg0, s32 arg1);
-void PlayerCard_SetVisible(void *arg0, s32 arg1);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -789,64 +128,24 @@ struct Unk4AE0Cls {
 
 #pragma cplusplus reset
 
-void Screen_DetachNode(void *arg0);
-
-void* ModeMatch_Get(void);
-extern void* gModeMatch[];
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-#pragma cplusplus on
-#pragma cplusplus reset
 
 #pragma dont_inline reset
 
 extern void UpdateTask_Create(void *);
-extern void *Pane_Create(void *);
 extern void Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
-typedef struct { u8 state : 5; u8 kind : 3; } Mark4D7C;
-typedef struct {
-    void *vtable;
-    u8 pad4[0x35 - 4];
-    u8 stopped;
-    Mark4D7C marks[12];
-    u8 pad42[2];
-    f32 phase[7];
-    u8 root[0xE0];
-    u8 title[0x100];
-    void *frame;
-    u8 pad244[0x250 - 0x244];
-    u8 caption[0x100];
-    void *icons[12];
-    u8 labels[12][0x100];
-    u8 padF80[8];
-    void *cursor;
-    u8 padF8C[4];
-    u8 values[12][0x100];
-    void *owner;
-} Panel4D7C;
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
 extern "C" f64 sin(f64);
-typedef struct { u8 pad0[0x14]; u8 r, g, b; u8 pad17[5]; } Glyph5150;
-typedef struct { u8 pad0[0x16]; u16 count; Glyph5150 *glyphs; } Text5150;
-typedef struct { u8 b[0x100]; } Label5150;
-typedef struct {
-    u8 pad0[0x35];
-    u8 stopped;
-    u8 pad36[0x44 - 0x36];
-    f32 phase[7];
-    u8 pad60[0x380 - 0x60];
-    Label5150 labels[12];
-} Panel5150;
 #pragma push
 #pragma fp_contract off
 static inline f32 sinf5150(f32 x) {
@@ -856,10 +155,6 @@ static inline f32 sinf5150(f32 x) {
 #pragma pop
 #pragma cplusplus reset
 
-
-void *SurfBuilder_Create(s32);
-void Picture_Load(void *, s32, s32);
-void Picture_SetAutoPos(void *, s32);
 #pragma cplusplus off
 #pragma use_lmw_stmw on
 #pragma dont_inline on
@@ -873,34 +168,19 @@ void Picture_SetAutoPos(void *, s32);
 
 #pragma cplusplus on
 
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_6E0[];
-void *Pane_Destroy(void *, int);
-void *Pane_SetPosXY(void *);
-#pragma cplusplus on
-extern "C" s8 *Text_GetLanguage(void);
-extern "C" void *Picture_ResolveData(s32, u32);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern s8 *Text_GetLanguage(void);
-extern void *Picture_ResolveData(s32, u32);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
 #pragma function_align 4
-extern "C" s32 GradeIcon_GetPlayerPicture(void *, s32);
 
 #pragma function_align reset
 
-extern "C" s32 Ability_GetLetter(s32, u32);
-
 #pragma cplusplus reset
-void Screen_InsertNode(void *arg0, void *arg1, s32 arg2);
 void Task_Start(void *, void *, s32);
 void *PlayerSheet_Create(void *, void *);
 void PlayerSheet_Build(void *);
@@ -1573,7 +853,6 @@ extern "C" void *PlayerSheet_Create(void *arg0, void *arg1) {
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
 
-
 /* Sets which team a player belongs to; his uniform comes from it. */
 void Player_SetRecordTeam(void *arg0, u32 arg1) {
     *(u8 *)((u8 *)arg0 + 0x54) = arg1;
@@ -2211,8 +1490,6 @@ extern "C" void PlayerSheet_Update(Screen_6B98 *self) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
-
 extern f64 sin(f64);
 /* Gives the sine of an angle. */
 f32 Math_SinFloat(f32 arg0) {
@@ -2233,14 +1510,10 @@ s32 Player_GetHotZone(u8 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     return ((s8 *)(arg0 + 0xCD))[arg2 * 3 + arg1];
 }
 
-
-
-
 extern void PlayerSheet_BuildPitchingFrames(void *, void *);
 extern void PlayerSheet_BuildPitchingFrames2(void *, void *);
 extern void PlayerSheet_BuildBattingFrames(void *, void *);
 extern void PlayerSheet_BuildFieldingFrames(void *, void *);
-
 
 /* Builds the pages of the player sheet and shows the first one. */
 void PlayerSheet_Build(void *arg0) {
@@ -2437,9 +1710,6 @@ extern "C" void PlayerSheet_BuildBatting(Screen_6B98 *self, void *parent) {
 }
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
-
-
 
 #pragma use_lmw_stmw on
 /* Builds the fifteen empty frames of the abilities of the first pitching page. */
@@ -2648,7 +1918,6 @@ extern "C" void PlayerSheet_BuildProfile(Screen_6B98 *self, void *parent) {
 }
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 /* Creates the 8 + 21 plates where the abilities are written. */
 void PlayerSheet_BuildAbilityPlates(u8 *arg0, void *arg1) {
@@ -2870,7 +2139,6 @@ extern "C" void PlayerSheet_DrawPitching(Screen_6B98 *self) {
 }
 #pragma cplusplus reset
 
-
 /* Tells a pitcher's control, 0 to 255. */
 u8 Player_GetControl(void* arg0) {
     return *(u8*)((u8*)arg0 + 0x91);
@@ -3036,7 +2304,6 @@ extern "C" void PlayerSheet_DrawBatting(Screen_6B98 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 /* Tells a player's contact, 1 to 15. */
 u8 Player_GetContact(u8 *arg0) { return arg0[0x72]; }
 
@@ -3079,12 +2346,9 @@ typedef struct ScreenB53C {
     WidgetB53C *gridAbilities[15];
 } ScreenB53C;
 extern "C" {
-s16 *Layout_GetPlace(s32, s32);
 void PlayerSheet_ClearAbilities(u8 *arg0);
 u8 Ability_GetGrade(void *, s32);
 s32 Ability_Has(void *, s32, s32);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
 }
 /* Writes the pitcher's eight graded abilities and the special ones of the first page. */
 extern "C" void PlayerSheet_DrawPitchingAbilities(ScreenB53C *self) {
@@ -3142,12 +2406,7 @@ typedef struct ScreenB7E8 {
     WidgetB7E8 *gridAbilities[15];
 } ScreenB7E8;
 extern "C" {
-s16 *Layout_GetPlace(s32, s32);
 void PlayerSheet_ClearAbilities(u8 *arg0);
-u8 Ability_GetGrade(void *, s32);
-s32 Ability_Has(void *, s32, s32);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
 }
 /* Writes the pitcher's abilities of the second page: injuries, consistency and three more. */
 extern "C" void PlayerSheet_DrawPitchingAbilities2(ScreenB7E8 *self) {
@@ -3205,12 +2464,7 @@ typedef struct ScreenBA94 {
     WidgetBA94 *gridAbilities[15];
 } ScreenBA94;
 extern "C" {
-s16 *Layout_GetPlace(s32, s32);
 void PlayerSheet_ClearAbilities(u8 *arg0);
-u8 Ability_GetGrade(void *, s32);
-s32 Ability_Has(void *, s32, s32);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
 }
 /* Writes the batter's abilities. */
 extern "C" void PlayerSheet_DrawBattingAbilities(ScreenBA94 *self) {
@@ -3268,12 +2522,7 @@ typedef struct ScreenBD40 {
     WidgetBD40 *gridAbilities[15];
 } ScreenBD40;
 extern "C" {
-s16 *Layout_GetPlace(s32, s32);
 void PlayerSheet_ClearAbilities(u8 *arg0);
-u8 Ability_GetGrade(void *, s32);
-s32 Ability_Has(void *, s32, s32);
-void Pane_SetX(void *, f32);
-void Pane_SetY(void *, f32);
 }
 /* Writes the running and fielding abilities. */
 extern "C" void PlayerSheet_DrawFieldingAbilities(ScreenBD40 *self) {
@@ -3318,7 +2567,6 @@ extern "C" void PlayerSheet_DrawFieldingAbilities(ScreenBD40 *self) {
 #pragma cplusplus on
 extern "C" {
 void PlayerSheet_ClearAbilities(u8 *);
-s32 Ability_Has(void *, s32, s32);
 }
 /* Fills the page of the special abilities. */
 extern "C" void PlayerSheet_DrawStyle(Screen_6B98 *self) {
@@ -3548,12 +2796,6 @@ extern "C" void PlayerSheet_DrawProfile(Screen_6B98 *self) {
 }
 #pragma cplusplus reset
 
-
-
-
-
-
-
 /* Tells the year a player was born. */
 u16 Player_GetBirthYear(u8 *arg0) {
     return arg0[0x95] + 1900;
@@ -3644,7 +2886,6 @@ void PlayerSheet_SetPlayer(u8 *arg0, void *arg1, void *arg2, u32 arg3) {
     PlayerSheet_ShowPackedPlayer(arg0, arg1, arg2);
 }
 
-void *AbilityPlate_New(void *);
 /* Opens the sheet on the pitching page for a pitcher and on the batting page for the others. */
 void PlayerSheet_GoToOwnPage(u8 *arg0) {
     if (Player_GetMainPosition(*(s32 *)(arg0 + 0x50)) == 1) {
@@ -3664,7 +2905,6 @@ void PlayerSheet_SetInjury(u8 *arg0, void *arg1) {
     PlayerSheet_ShowPage((Screen_6B98 *)arg0, *(u32 *)(arg0 + 0x44));
 }
 
-
 /* Shows or hides the data of the sheet, leaving its frame. */
 void PlayerSheet_SetFilled(void *arg0, u32 arg1) {
     if (*((u8 *)arg0 + 0x40) == arg1) {
@@ -3673,7 +2913,6 @@ void PlayerSheet_SetFilled(void *arg0, u32 arg1) {
     *((u8 *)arg0 + 0x40) = arg1;
     PlayerSheet_ShowPage((Screen_6B98 *)arg0, *(u32 *)((u8 *)arg0 + 0x44));
 }
-
 
 /* Puts the player sheet at a place on the screen. */
 void *PlayerSheet_SetPos(void *arg0) {
@@ -3844,7 +3083,6 @@ next:;
 }
 #pragma function_align reset
 #pragma cplusplus reset
-
 
 /* Gives one of a pitcher's twelve pitches, with its type and level together. */
 s32 Player_GetPitchSlot(u8* arg0, u32 arg1) {
@@ -4044,7 +3282,6 @@ extern "C" void PlayerSheet_KeepCursorPlace(void *arg0, s32 page, s32 previous) 
 #pragma cplusplus on
 extern "C" {
 s32 ListCursor_GetRow(void *);
-s32 ListCursor_GetColumn(void *);
 void StretchFrame_SetPos(void *, f32, f32);
 }
 #pragma fp_contract off
@@ -4121,8 +3358,6 @@ extern "C" void PlayerSheet_DrawCursor(void *arg0, s32 page) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
-
 /* Changes the colour of the panel for the page being shown. */
 void PlayerSheet_SetPageColor(s32 arg0, void* arg1, s32 arg2) {
     u8* p = Picture_GetData(arg1);
@@ -4177,7 +3412,6 @@ extern "C" s32 PlayerSheet_GetOriginIcon(void *arg0) {
 }
 #pragma cplusplus reset
 
-
 /* Tells where a player comes from: the game's roster, Success, MLB Life. */
 u8 Player_GetOrigin(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x51);
@@ -4209,10 +3443,6 @@ extern "C" void PlayerSheet_ClearAbilities(u8 *arg0) {
         arg0 += 4;
     }
 }
-#pragma cplusplus reset
-
-#pragma cplusplus on
-struct ObjEDEC { virtual void vf08(int); };
 #pragma cplusplus reset
 
 extern void UpdateTask_End_4B1C(void);

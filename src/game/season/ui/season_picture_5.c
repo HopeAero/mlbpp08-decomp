@@ -94,20 +94,14 @@ extern void PictureHolder_Destroy();
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-
 
 extern void Memory_Delete(void *);
 
-
-extern void PictureHolder_Destroy();
-
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
@@ -118,16 +112,9 @@ extern void PictureHolder_Destroy();
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -137,6 +124,9 @@ extern void PictureHolder_Destroy();
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -148,22 +138,9 @@ extern void PictureHolder_Destroy();
 #pragma optimize_for_size reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -173,6 +150,15 @@ extern void PictureHolder_Destroy();
 
 #pragma dont_inline reset
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline reset
 
@@ -191,7 +177,6 @@ extern void PictureHolder_Destroy();
 
 #pragma inline_depth(smart)
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 struct V5E9BF4 { s32 a[4]; } __attribute__((aligned(16)));
@@ -199,7 +184,6 @@ extern "C" void *Window_New(void *);
 extern "C" void Pane_SetRoot(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 extern void Memory_Delete();
 
@@ -215,18 +199,14 @@ extern s32 lbl_1_data_152CD0[];
 #undef DRAW_5EA834
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
-
 
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
 
-
 extern "C" void NodeHolder_InitNull();
 extern "C" void Memory_DestroyHolder();
 extern void *lbl_1_data_152E40[];
-
 
 extern "C" void *SeasonPictureBack_Create(void *arg0) {
     Pane_Create(arg0);
@@ -240,7 +220,6 @@ extern "C" void *SeasonPictureBack_Create(void *arg0) {
     return arg0;
 }
 
-extern "C" void Memory_DestroyHolder();
 extern "C" void *SeasonPictureBack_Destroy(S5EC670 *arg0, int arg1) {
     if (arg0 != 0) {
         V5EC670Cls *o;
@@ -342,9 +321,6 @@ s32 SeasonPictureKind_HasFigure(void *arg0, s32 arg1) {
 }
 
 extern s32 Layout_GetWidth(void);
-extern void Pane_SetX(void *, f32);
-extern void Window_Clear(void *);
-extern void Window_AddText(void *, u32, u32, s32, s32);
 void SeasonPictureBack_SetLeaving(u8 *arg0, s32 arg1) {
     f32 v;
     *(u8 *)(arg0 + 0x100) = arg1;
@@ -480,7 +456,6 @@ extern u32 lbl_1_data_153640[62];
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 extern s32 lbl_1_data_152CD0[12];
 void *lbl_1_data_152E40[16] = {

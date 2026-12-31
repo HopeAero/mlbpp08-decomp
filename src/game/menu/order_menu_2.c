@@ -599,7 +599,6 @@ void PreMatchMenu_BuildButtons(u8 *self) {
 #pragma opt_common_subs reset
 #pragma opt_lifetimes reset
 
-
 /* Checks whether the third button (Options) should be shown on the pre-match screen. */
 u8 PreMatchMenu_IsOptionsButtonVisible(u8 *arg0) {
     return *arg0;
@@ -724,7 +723,6 @@ void PreMatchMenu_BuildTeamBoards(void *arg0) {
 #pragma opt_strength_reduction reset
 #pragma opt_dead_assignments reset
 
-
 /* Checks whether the control-style badge is enabled on the pre-match screen. */
 u8 PreMatchMenu_IsControlIconVisible(u8* arg0) {
     return arg0[2];
@@ -813,10 +811,8 @@ extern "C" void PreMatchMenu_FillLineups(u8 *arg0) {
 void __destroy_arr(void *, void *, s32, s32);
 void Memory_Delete(void *);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 extern "C" void LineupMenu_BuildParts(void);
@@ -885,16 +881,13 @@ void *lbl_1_data_189D8[62] = {
 };
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-extern void Match_SetMenuSide(s32);
 s32 LineupMenu_GetButtonPicture();
 s32 Screen_AttachNode();
 s32 Picture_SetData();
@@ -924,29 +917,22 @@ extern const TF52F4 order52F4;
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma dont_inline on
 typedef struct { f32 v[4]; } VF5C1C __attribute__((aligned(16)));
 extern "C" {
-void Layout_LoadPoint(void *, s32, s32);
 }
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma fp_contract reset
 
-
 #pragma cplusplus on
 
-
 extern "C" void Pane_GetWorldPos(f32 *, void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
-
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 class V_F63CC { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
@@ -957,9 +943,7 @@ class V_F63CC { public: virtual void v08(); virtual void v0C(); virtual void v10
 #undef Q
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
-
 
 extern void UpdateTask_TryCast(void);
 extern void Screen_ForgetChild(void);

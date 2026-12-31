@@ -323,7 +323,6 @@ s32 Screen_GetLayer(void *, s32);
 void Screen_AttachNode(void *, s32);
 void Screen_AddHelpItem(void *, s32);
 
-
 s32 fn_1_DA32C(void *);
 void Scene_ShowBackground(void *);
 void fn_1_E5030(void *, s32, s32);
@@ -2011,7 +2010,6 @@ extern "C" void LooksEditor_DrawOptionNumbers(void *arg)
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void LookPreview_Update(void *);
 s32 fn_1_1430C(void *);
 void Screen_UpdateEnter(void *);
 void Screen_UpdateLeave(void *);
@@ -2081,43 +2079,30 @@ extern "C" void *Memory_DestroyHolder(void *arg0, int arg1) {
 }
 #pragma cplusplus reset
 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-void ScreenBase_UpdateDone(void *);
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 int Memory_Delete(void *);
 
-
- 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
 
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);
@@ -2153,39 +2138,23 @@ extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
 extern void UpdateTask_TryCast(void);
 
-
 #pragma dont_inline off
 #pragma dont_inline reset
-
-
-void MenuScreen_Create(void *);
-void __construct_array(void *, void *, void *, s32, s32);
-void Screen_Update(void);
-void *Engine_GetSound(void);
-void Sound_PlayEffect(void *, s32);
-
 
 #pragma scheduling 750
 #pragma scheduling reset
 
-
 #pragma scheduling reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Destroy(void *, s32);
 extern void MenuScreen_Destroy(void *, s32);
-int MenuScreen_Init(void *);
-
 
 #pragma cplusplus on
 
@@ -2198,7 +2167,6 @@ typedef struct { f32 x, y; } V162E8 __attribute__((aligned(16)));
 #define F(o) (*(f32 *)(tbl + (o)))
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma opt_strength_reduction off
@@ -2206,10 +2174,8 @@ typedef struct { f32 x, y; } V162E8 __attribute__((aligned(16)));
 #pragma opt_strength_reduction reset
 #pragma fp_contract reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -2218,12 +2184,10 @@ typedef struct { f32 x, y; } V162E8 __attribute__((aligned(16)));
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 void *lbl_1_data_1EB0[56] = {
     0, 0, (void *)LooksEditor_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

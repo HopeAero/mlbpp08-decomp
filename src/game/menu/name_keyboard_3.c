@@ -18,7 +18,6 @@ struct VObj231348 {
 };
 #pragma cplusplus reset
 
-
 extern s32 SlideGroup_IsOver(void *);
 extern s32 *SlidePieces_GetEntry(void *);
 typedef struct {
@@ -44,7 +43,6 @@ void SlidePieces_ClearPlace(s32 *);
 void SlidePieces_SetPlace(s32 *, s32 *);
 extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 
-
 f32 Pane_GetX(void *);
 extern void *lbl_1_data_60550[];
 extern void *lbl_1_data_60528[];
@@ -65,11 +63,9 @@ extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 extern void Memory_Delete(void*);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -87,14 +83,11 @@ extern void Memory_Delete(void*);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 #pragma opt_propagation off
 
-
 #pragma opt_propagation reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -107,10 +100,8 @@ int Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 
@@ -129,17 +120,14 @@ int Memory_NewInHeap(s32, s32);
 
 #pragma optimize_for_size on
 
-
 #pragma optimize_for_size reset
 
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 #pragma pool_data off
 #pragma pool_data on
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma pool_data off
@@ -159,15 +147,12 @@ int Memory_NewInHeap(s32, s32);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
-
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -192,22 +177,16 @@ int Memory_NewInHeap(s32, s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
-extern void Memory_Delete(void *);
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void *Math_SetVec4(void *, f32, f32, f32);
 #pragma cplusplus reset
-
 
 void SlideGroup_Clear(void *self);
 
@@ -220,12 +199,10 @@ void SlideGroup_Clear(void *self);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 void SlideGroup_Clear(void *self);
 #pragma cplusplus on
@@ -234,11 +211,9 @@ void SlideGroup_Clear(void *self);
 extern "C" void SlideGroup_Clear(void *self);
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 extern unsigned char lbl_1_data_604F8[24];
 void SlidePieces_InitLink(void *);
@@ -247,7 +222,6 @@ void SlidePieces_InitLink(void *);
 /* Base step of a link of that list. */
 void SlidePieces_InitLink(void *arg0);
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -259,9 +233,7 @@ int SlidePieces_AreDifferent(void *, void *);
 /* Empties the list of a group of sliding pieces. */
 void SlidePieces_Clear(void *arg0);
 
-
 void fn_1_2313CC(void *arg0, void *arg1);
-
 
 #pragma dont_inline on
 void fn_1_2313DC(void *arg0, void *arg1);
@@ -287,7 +259,6 @@ extern "C" s32 *SlidePieces_GetEntry(void *arg0);
 /* Goes to the next place of that list and gives the one before. */
 extern "C" void SlidePieces_MoveNext(void *arg0, void *arg1, s32 arg2);
 #pragma cplusplus reset
-
 
 extern s32 SlideGroup_HasPiece();
 extern void SlideGroup_AddClippedParts(void *, s32, s32);
@@ -381,7 +352,6 @@ void* ClippedParts_DestroyEnd(register void* arg0, register int arg1) {
     return arg0;
 }
 
-extern void Memory_Delete(void *);
 void fn_1_2318F0(void *arg0) { Memory_Delete(arg0); }
 
 /* Tells whether two places of the list of clipped parts are not the same. */
@@ -470,8 +440,6 @@ void *SlidePieces_CreateLink(void *arg0, void *arg1) {
     return arg0;
 }
 
-extern s32 Layout_GetWidth(void);
-extern s32 Layout_GetHeight(void);
 #pragma dont_inline on
 /* Adds a piece to the group as if it filled the whole screen. */
 void SlideGroup_AddFullScreen(void *arg0, void *arg1) {
@@ -869,7 +837,6 @@ void SlideGroup_MoveClipFrames(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 #pragma pop
-
 
 extern void fn_1_2328BC(void);
 extern void fn_1_2328C4(void);

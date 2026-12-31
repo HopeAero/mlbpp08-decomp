@@ -4,7 +4,6 @@
 #include "pair.h"
 extern void Memory_Delete(void *);
 s32 Season_GetUserTeam(void);
-extern void Memory_Delete(void *);
 void Pane_Destroy(void *, int);
 extern void Pane_Create(void *);
 extern void *Window_New(void);
@@ -20,7 +19,6 @@ struct VObj6905E4 {
 };
 #pragma cplusplus reset
 
-
 extern void Memory_Delete(void *);
 
 #pragma use_lmw_stmw on
@@ -31,11 +29,7 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
-extern void Memory_Delete(void *);
-
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline on
 
@@ -45,12 +39,9 @@ extern void Memory_Delete(void *);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 struct Obj68A530_Sub {
@@ -88,7 +79,6 @@ typedef void (Obj68A530::*Obj68A530Fn)();
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma opt_common_subs off
@@ -106,7 +96,6 @@ typedef void (Obj68A530::*Obj68A530Fn)();
 #pragma opt_common_subs reset
 #pragma opt_common_subs off
 
-
 #pragma opt_common_subs reset
 
 #pragma use_lmw_stmw on
@@ -117,21 +106,17 @@ typedef void (Obj68A530::*Obj68A530Fn)();
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
@@ -139,22 +124,17 @@ typedef void (Obj68A530::*Obj68A530Fn)();
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void Pane_SetRoot(void *, s32);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" {
@@ -172,10 +152,6 @@ void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
-
-void Memory_Delete(void *);
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -188,20 +164,14 @@ extern void Window_Clear(void *);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma scheduling off
 
 #pragma scheduling reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-
-extern void Memory_Delete(void*);
-
 
 s32 Finance_GetBalanceTier(void);
 void *OfficeStadiumPicture_GetTierFile(s32);
@@ -210,7 +180,6 @@ extern void *lbl_1_data_15F0C0[];
 void *OfficeStadiumPicture_Create(void *);
 void Pane_Destroy(void *, int);
 void OfficeStadiumPicture_BuildWindow(O3A *);
-
 
 extern const u32 gOfficeStadiumFiles[];
 u32 data_691160_tbl0[3] = { 0x400000B0, 0x400000B0, 0x400000B0 };
@@ -235,7 +204,6 @@ typedef struct Info691160 {
 void Window_Clear(void *);
 void Window_SetImmediateDraw(void *, s32);
 void Window_FlushBatch(void *);
-void Pane_SetRoot(void *, s32);
 s32 Season_GetUserTeam(void);
 s32 Season_GetTeamStadium(s32);
 s32 SeasonTrophies_GetDivisionTitles(void);
@@ -284,7 +252,6 @@ extern "C" void *OfficeStadiumPicture_Destroy(void *arg0, int arg1) {
 
 extern void *Window_New(void);
 void OfficeStadiumPicture_BuildWindow(O3A *);
-void Pane_SetRoot(void *, s32);
 void OfficeStadiumPicture_BuildWindow(O3A *arg0) {
     arg0->f_dc = Window_New();
     Pane_SetRoot(arg0->f_dc, 0);
@@ -354,5 +321,4 @@ void *lbl_1_data_15F0C0[34] = {
     (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0
 };
-
 

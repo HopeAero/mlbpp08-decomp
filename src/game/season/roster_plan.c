@@ -162,7 +162,6 @@ typedef struct D8008_Node {
 D8008_Node *ConditionTree_GetPrevNode(D8008_Node *node);
 extern u8 *Player_FindConditionEntry(void *);
 void Condition_SetAbsence(void *, u32);
-typedef struct VNode5B { void (**vtbl)(void *, s32); struct VNode5B *prev; struct VNode5B *next; } VNode5B;
 typedef struct {
     D8008_Node *root;
     s32 unk4;
@@ -398,7 +397,6 @@ extern "C" void *TabPanel_Destroy(void *self, s32 flag) {
 #pragma opt_loop_invariants reset
 #pragma cplusplus reset
 
-
 int TabListIter_AreDifferent(void) {
     return !TabListIter_AreSame();
 }
@@ -452,7 +450,6 @@ int TabList_Append();
 int PageArrows_GetIndex(int);
 void TabPanel_ShowCurrentPage(void *);
 extern void *TabPanel_GetTab(void *);
-typedef struct { void *pad[15]; void (*fn)(void *); } VT_5B210C;
 #pragma cplusplus on
 struct VObj5B242C { virtual void v00(); virtual void v04(); virtual void v08(s32); };
 #pragma cplusplus reset
@@ -744,7 +741,6 @@ extern "C" void *TabList_DestroyBlock(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, s32);
 void *CandidateList_Create(void *arg0, s32 arg1);
 #pragma cplusplus on
@@ -872,7 +868,6 @@ extern "C" void *CandidateList_Destroy(void *self, s32 flag) {
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 void CandidateList_BuildParts(void *);
 void TabbedScrollList_Build(void *);
@@ -1034,7 +1029,6 @@ void CandidateList_UpdateRows(u8 *self) {
 #undef P
 #pragma inline_depth(smart)
 #pragma dont_inline reset
-
 
 s32 PlayerTable_GetById(s32);
 u8 PackedPlayer_GetMainPosition(s32);
@@ -1211,7 +1205,6 @@ extern "C" void CandidateList_BuildParts(void *self_) {
 #pragma cplusplus reset
 #pragma optimization_level reset
 #pragma legacy_struct_alignment reset
-
 
 #pragma dont_inline on
 void *RosterPlan_Create(u32 *arg0) {
@@ -1403,7 +1396,6 @@ s32 RosterPlan_GetImportance(u8 *self, s16 id) {
     return r;
 }
 #pragma ppc_iro_level reset
-
 
 #pragma dont_inline on
 int RoleMapIter_GetNode(int* arg0) { return *arg0; }
@@ -1600,7 +1592,6 @@ extern "C" void RosterPlan_PickLineup(void *self, s32 arg) {
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 extern int PlayerTable_IsPitcher(int);
 void RosterPlan_SetPositionFilled(int arg0, int arg1, u8 arg2) { *(u8 *)(arg1 + arg0 + 0x57) = arg2; }
 
@@ -1717,7 +1708,6 @@ extern "C" void RosterPlan_PickBench(void *self, s32 p) {
 #pragma ppc_iro_level reset
 #pragma opt_common_subs reset
 
-
 void RosterPlan_SetBackupCatcher(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, u8 *, 0x60) = arg1;
 }
@@ -1738,11 +1728,9 @@ struct Obj5B4B84 { virtual u32 v08(); virtual void v0C(); };
 struct S5B4B84 { u8 p0[0x90]; s32 x90; u8 p1[0x1bc8 - 0x94]; Obj5B4B84 obj; };
 typedef struct { u8 d[0x1ae8]; } Tmp5B4B84;
 extern "C" {
-void PlayerSearch_SetPositionFilter(void *, s32);
 s32 PlayerSearch_CountCandidates(...);
 s32 PlayerSearch_GetResultId(...);
 void PlayerSearch_SetStaminaRange(void *, s32, s32);
-void PlayerSearch_RemoveCandidate(void *, u16);
 void PlayerSearch_SetPitcherType(void *, s32);
 void PlayerSearch_ExcludePitcherType(void *, s32);
 void PlayerRanking_Create(void *);
@@ -1823,7 +1811,6 @@ extern "C" void RosterPlan_PickRotation(void *self, s32 p) {
 #undef O
 #pragma cplusplus reset
 
-
 void RosterPlan_SetRotationSize(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x68) = arg1;
 }
@@ -1898,7 +1885,6 @@ extern "C" void RosterPlan_PickCloser(void *self_, s32 arg_) {
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
 
 void fn_1_5B4FE4(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, u8 *, 0x6C) = arg1;
@@ -1985,7 +1971,6 @@ extern "C" void fn_1_5B5090(void *self, s32 arg) {
 #pragma opt_loop_invariants reset
 #pragma cplusplus reset
 
-
 void fn_1_5B5264(void *arg0, s32 arg1);
 void fn_1_5B5264(void *arg0, s32 arg1) {
     ((s32 *)arg0)[0x70 / 4] = arg1;
@@ -1994,16 +1979,9 @@ void fn_1_5B5264(void *arg0, s32 arg1) {
 struct Obj5B526C { virtual u32 v08(); virtual void v0C(); };
 struct S5B526C { u8 p0[0x78]; s32 x78; u8 q0[4]; s32 x80; u8 q1[0x90 - 0x84]; s32 x90; u8 p1[0x1bc8 - 0x94]; Obj5B526C obj; };
 extern "C" {
-void PlayerSearch_SetPositionFilter(void *, s32);
 void PlayerSearch_SetThrowingHandFilter(void *, s32);
 void RosterPlan_SetLeftReliever(u8 *, u8);
-void PlayerSearch_RemoveCandidate(void *, u16);
-void PlayerSearch_SetPitcherType(void *, s32);
 void PlayerSearch_ExcludePitcherType(void *, s32);
-void PlayerRanking_Create(void *);
-void PlayerRanking_Destroy(void *, s32);
-void PlayerList_SortByKey(void *, s32, s32);
-s32 PlayerRanking_GetPlayer(void *, s32);
 void RosterPlan_SetRotationSize(void *, s32);
 s8 Math_ClampS8(s8, s8, s8);
 }
@@ -2103,7 +2081,6 @@ void RosterPlan_PickRelievers(void * self__, s32 p_) {
 #undef O
 #pragma cplusplus reset
 
-
 void RosterPlan_SetLeftReliever(u8 *arg0, u8 arg1) {
     arg0[0x74] = arg1;
 }
@@ -2165,7 +2142,6 @@ extern "C" void RosterPlan_MarkSpares(void *self) {
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 s32 RosterPlan_CountMainPosition(u8 *arg0, u32 arg1) {
@@ -2425,7 +2401,6 @@ s32 Draft_NeedsBatter(u8 *self) {
     return Rand_TestPerMille(500);
 }
 
-
 extern s32 Random_GetRange(s32, s32);
 
 #pragma dont_inline on
@@ -2622,7 +2597,6 @@ extern "C" s32 RosterPlan_PickFromList(void *self, void *src, s32 sort, u32 n_, 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 s32 RosterPlan_HasLeftReliever(void *arg0) { return ((u8 *)arg0)[0x74]; }
 
 void RosterPlan_ClearPositionCounts(void *arg0) {
@@ -2812,8 +2786,6 @@ void RosterPlan_ClearPicks(void *p) {
 }
 
 extern void *lbl_1_data_14F5F4[];
-extern const s32 gLineupFillOrder[];
-extern const s32 lbl_1_rodata_3C820[];
 void RoleTree_Init(void *);
 void RoleMapIter_Set(int *, int);
 void *RoleTree_Destroy(void *, s32);
@@ -3139,7 +3111,6 @@ void * RoleTree_Rebalance(void * arg0, void * arg1) {
     }
 }
 
-
 void *RoleTree_SetPair(u16 *arg0, const u16 *arg1, s32 arg2);
 
 #pragma dont_inline on
@@ -3391,19 +3362,8 @@ void ConditionMap_Find(void *arg0, void *arg1, void *arg2) {
     ConditionMap_SetPosition((int *)arg0, (int)ConditionTree_Find((D8008_Tree *)((char *)arg1 + 4), arg2));
 }
 
-u32 Condition_GetAbsence(u32 *arg0);
 int ConditionPool_AddBlock(void *);
 void *ConditionPool_InitBlock(void *);
-void *Memory_NewInHeap(s32, s32);
-typedef struct Q5B7FC4 {
-    s32 pad0;
-    s32 count;
-    s32 pad8;
-    s32 cur;
-    s32 pad10;
-    s32 pad14;
-    u8 *node;
-} Q5B7FC4;
 #pragma cplusplus on
 int ConditionPool_Append(void *__restrict a0, s32 *__restrict arg1) {
     s32 *__restrict arg0 = (s32 *)a0;
@@ -3609,7 +3569,6 @@ void ConditionTree_Erase(void *arg0, int key) {
 
 #pragma cplusplus reset
 
-int NumberTree_IsLess(void *, void *, void *);
 D8008_Node *ConditionTree_Find(D8008_Tree *tree, void *key) {
     D8008_Node *node = tree->root;
     while (node != 0) {
@@ -3624,7 +3583,6 @@ D8008_Node *ConditionTree_Find(D8008_Tree *tree, void *key) {
     return 0;
 }
 
-void Condition_SetAbsence(void *, u32);
 D8008_Node *ConditionTree_GetPrevNode(D8008_Node *node)
 {
     D8008_Node *p = node->unk10;

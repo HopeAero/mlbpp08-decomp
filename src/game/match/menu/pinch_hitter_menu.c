@@ -1,40 +1,7 @@
 /* Functions from 0x00251F60 to 0x002579D0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-typedef struct Obj256B2C {
-    u8 pad0[0x31BC];
-    u8 unk31BC[4];
-} Obj256B2C;
-typedef struct VObj255F8C {
-    void **vtbl;
-} VObj255F8C;
-#pragma cplusplus on
-class VObj255F8Cv {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(void *);
-};
-#pragma cplusplus reset
-s32 LineupPick_IsActive(void *);
-s32 LineupPick_GetColumn(void *);
-void FielderMenu_RefreshCards(void *);
-void *LineupColumn_GetPlate(void *, s32);
-void Pane_SetClipping(void *, s32);
-s32 LineupPick_GetIndex(void *);
-void LineupPick_Set(void *, s32, s32);
-void LineupPick_Clear(void *);
-s32 PitchingSubMenu_CountScrolledRelievers(void *);
-void *DefenseSubMenu_Create(void *);
-void *PitchingSubGroupHeader_Create(void *);
-void *PitchingSubWarmupSlot_Create(void *);
-void *PitchingSubWarmupSlot_Destroy(void *, int);
-void *PitchingSubGroupHeader_Destroy(register void *, register int);
-extern u8 lbl_1_data_64D48[440];
 u32 *Match_GetRules(void);
-u8 *Match_GetChangeState(void);
-void DefenseSubMenu_SetResetEnabled(void *, int);
 
 #pragma cplusplus on
 class VObj251F60 {
@@ -85,31 +52,7 @@ public:
 };
 #pragma cplusplus reset
 
-#pragma cplusplus on
-struct Obj256F9C_Sub {
-    virtual void vf08(); virtual void vf0C();
-    virtual void vf10(int, f32, f32);
-    virtual void vf14();
-    virtual void vf18(void *);
-    virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28();
-};
-struct Obj256F9C {
-    u8 pad0[0x30B0];
-    u8 unk30B0[0x3194 - 0x30B0];
-    s32 unk3194;
-    s32 unk3198;
-    u8 pad1[0x31A0 - 0x319C];
-    s32 unk31A0;
-    u8 pad2[0x31D0 - 0x31A4];
-    Obj256F9C_Sub sub;
-    u8 pad3[0x3B84 - 0x31D4];
-    s32 unk3B84;
-};
-#pragma cplusplus reset
 extern void *lbl_1_data_64A78[];
-extern f32 lbl_1_bss_EA00;
-s32 ScrollBar_GetCount(void *);
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -121,26 +64,6 @@ s32 ScrollBar_SetCount(void *, s32);
 #ifdef __cplusplus
 }
 #endif
-
-typedef struct SlotRow252E54 {
-    void *face;
-    u8 pad4[0xC];
-    u8 icon[0x100];
-    u8 mark[0x100];
-    f32 pos[4];
-    u8 visible;
-    u8 pad221[0xF];
-} SlotRow252E54;
-typedef struct SlotMenu252E54 {
-    u8 pad0[0x3550];
-    SlotRow252E54 rows[3];
-} SlotMenu252E54;
-
-typedef struct Obj254354 {
-    void *unk0;
-    u8 pad4[0x10C];
-    u8 unk110[0x100];
-} Obj254354;
 
 void Picture_SetAutoPos(void *, s32);
 void Picture_SetData(void *, s32);
@@ -262,8 +185,6 @@ extern "C" s32 PinchHitterMenu_SelectOption(VObj251F60 *arg0, s32 arg1) {
 
 extern "C" {
 extern u32 lbl_1_data_64A68[4];
-extern const f32 lbl_1_rodata_20560;
-extern const f32 lbl_1_rodata_20564;
 extern void OffenseSubMenu_BuildParts(void *);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
@@ -376,20 +297,7 @@ extern "C" void PinchHitterMenu_BuildTopButtons(void *arg0) {
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-struct Fn2537CCS {
-    u8 pad0[0x32D4];
-    s32 count;
-    u8 pad1[0x3520 - 0x32D8];
-    void *m_3520;
-    u8 pad2[0x352C - 0x3524];
-    VObj252698 m_list;
-};
-#pragma cplusplus reset
 s32 MatchSub_HasPinchHitter();
-s32 MatchSub_HasRunnerOnBase(s32);
-u8 MatchSub_GetRunnerRow(s32);
-void PinchRunnerMenu_FillBaseSlot(void *, void *, void *);
 /* Checks whether a pinch hitter has been substituted in the current session. */
 void PinchHitterMenu_HasChanges(void *arg0) {
     MatchSub_HasPinchHitter(arg0);
@@ -412,13 +320,10 @@ extern "C" void PinchHitterMenu_FillLists(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern const f32 lbl_1_rodata_20568[6];
 void MatchSub_UndoPinchHitter(void *);
 void Pane_SetY(void *, f32);
 void OffenseSubMenu_SetResetEnabled(void *, int);
 void ListCursor_SetIndex(void *, s32);
-void PinchRunnerPick_Set(void *, s32);
-void PinchRunnerPick_Clear(void *);
 #pragma cplusplus on
 /* Undoes a pending pinch-hitter substitution and resets the bench scroll position. */
 extern "C" void PinchHitterMenu_ResetChanges(VObj251F60 *arg0) {

@@ -68,12 +68,10 @@ extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 
-
 extern void *DeclineTraitCheck_GetRules(s32);
 extern void *AllStarGroupMap_Destroy(void *, int);
 extern void *AllStarGroupPlayers_Destroy(void *, int);
 extern s32 Random_GetSecondBelow(s32);
-
 
 typedef struct Unk5C2E14 {
     s32 unk0;
@@ -117,13 +115,11 @@ typedef struct {
     s32 cmp;
 } D8008_Tree;
 
-
 extern void *Memory_New(u32);
 extern void Memory_Delete(void *);
 
 void DeclineBase_Create(void *);
 void *DeclineBase_Destroy(void *, s32);
-
 
 extern void *Memory_NewInHeap(int, int);
 void __construct_array(void *, void *, void *, int, int);
@@ -137,11 +133,9 @@ void __construct_array(void *, void *, void *, int, int);
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
@@ -158,13 +152,9 @@ void __construct_array(void *, void *, void *, int, int);
 
 #pragma dont_inline reset
 
-
-extern void Memory_Delete(void *);
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -174,33 +164,25 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
-extern "C" V3474C_5BB85C *Season_GetMode(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma cplusplus  on
@@ -210,7 +192,6 @@ extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -223,7 +204,6 @@ extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -247,7 +227,6 @@ extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma function_align 4
@@ -276,15 +255,11 @@ extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 extern s32 StatKind_GetSeasonValue(s32, u16);
-
 
 #pragma dont_inline on
 
@@ -307,22 +282,17 @@ extern s32 StatKind_GetSeasonValue(s32, u16);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma cplusplus  on
-
-#pragma cplusplus reset
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -332,7 +302,6 @@ extern s32 StatKind_GetSeasonValue(s32, u16);
 #pragma fp_contract on
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -343,13 +312,10 @@ extern s32 StatKind_GetSeasonValue(s32, u16);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -357,9 +323,7 @@ extern s32 StatKind_GetSeasonValue(s32, u16);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
@@ -368,7 +332,6 @@ extern s32 StatKind_GetSeasonValue(s32, u16);
 #pragma optimization_level reset
 
 #pragma cplusplus reset
-
 
 #pragma optimization_level 1
 
@@ -426,9 +389,7 @@ struct Vec5C19B8 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline on
 #pragma optimize_for_size on
@@ -673,7 +634,6 @@ void Decline_LowerByStats(void *p0, u16 p1_) {
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 s32 Decline_CalcTargetValue(Unk5C2E14 *arg0, s32 arg1, s32 arg2) {
     s32 d;
@@ -958,7 +918,6 @@ extern void AllStarGroupMap_ClearTree(void *);
 void AllStarGroupMap_SetPosition(int *, int);
 D8008_Node *AllStarGroupMap_FindTreeEntry(D8008_Tree *, void *);
 void AllStarGroupPlayers_InitTree(void *);
-extern void *lbl_1_data_150034[];
 
 void AllStarGroupMap_Clear(void *arg0) {
     AllStarGroupMap_ClearTree((char *)arg0 + 4);
@@ -1181,7 +1140,6 @@ extern const s32 lbl_1_rodata_3CEC0[4];
 extern const s32 lbl_1_rodata_3CED0[2];
 extern const s32 lbl_1_rodata_3CED8[4];
 extern void * gDecline[2];
-
 
 void AllStarGroupMap_Rebalance(D8008_Tree *tree, D8008_Node *node)
 {
@@ -1514,8 +1472,6 @@ int AllStarGroupPlayers_IsLess(void *arg0, void *arg1, void *arg2)
 int AllStarGroupPlayers_GetTreeCount(int* arg0) {
     return arg0[1];
 }
-
-extern void __destroy_arr(void *, void *, int, int);
 
 const s32 lbl_1_rodata_3CCC8[2] = { 3, 1 };
 const s32 lbl_1_rodata_3CCD0[4] = { 1, 8, 10, 2 };

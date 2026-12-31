@@ -7,7 +7,6 @@ extern void DayAdvanceLong_Setup(void *);
 extern void DayAdvanceLong_Update(void *);
 extern void DayAdvanceLong_Release(void *);
 
-
 extern void *lbl_1_data_13DCC0[30];
 extern void *lbl_1_data_13DD50[3];
 extern void *lbl_1_data_13DD5C[3];
@@ -43,7 +42,6 @@ typedef struct L4BD99C_Vec { int x, y, z; } L4BD99C_Vec;
 extern void DayAdvance_CreateLong(void*);
 extern void Memory_Delete(void*);
 
-
 /* Gives the task that lets the days of MLB Life go by its starting values. */
 void* LifeDayAdvance_Create(void* arg0) {
     DayAdvance_CreateLong(arg0);
@@ -52,7 +50,6 @@ void* LifeDayAdvance_Create(void* arg0) {
 }
 
 extern void DayAdvance_DestroyLong(void*, int);
-extern void Memory_Delete(void*);
 /* Deletes the task that lets the days of MLB Life go by and what it holds. */
 void* LifeDayAdvance_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { DayAdvance_DestroyLong(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -210,28 +207,21 @@ extern "C" u8 LifeNightfall_IsBusy(u8 *arg0) {
 }
 #pragma cplusplus reset
 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_propagation off
@@ -277,7 +267,6 @@ void *lbl_1_data_13DD74[7] = {
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma opt_propagation reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on

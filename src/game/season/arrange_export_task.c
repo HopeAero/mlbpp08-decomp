@@ -88,7 +88,6 @@ void *fn_1_2B9FAC(s32);
 void SpringCamp_SetSite(s32, s32);
 int ExpansionPreset_PickCity(int);
 int ExpansionPreset_PickStadium(int);
-void Memory_Delete(void *);
 
 #pragma cplusplus on
 class VCls40 {
@@ -112,24 +111,19 @@ public:
 extern "C" void *Memory_NewInHeap(s32, s32);
 extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
-extern void Memory_Delete(void *);
 extern void *Memory_New(int);
 extern void *Task_Start(void *, void *, s32);
 extern void Task_Kill(void *);
 
 extern int memset();
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 void NumberText_SetColor(void *, s32);
 
-
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -148,7 +142,6 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -156,7 +149,6 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw reset
 
@@ -166,11 +158,9 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma inline_depth (0)
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-
 
 class Wgt6C4E80 {
 public:
@@ -178,7 +168,6 @@ public:
     virtual void vf0C();
     virtual void vf10(s32);
 };
-
 
 extern "C" void *Picture_AddFromFile(void *, s32, void *, s32);
 extern "C" Wgt6C4E80 *NumberText_Create(void *, s32, s32);
@@ -188,21 +177,14 @@ extern "C" Wgt6C4E80 *SeasonTeamCell_New(void *, s32, s32);
 
 #pragma use_lmw_stmw on
 
-
 #pragma cplusplus reset
 #pragma inline_depth(smart)
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
-
 
 extern s32 Season_GetUserTeam(void);
 
-
-extern void NumberTextHolder_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
-extern void Pane_Create(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -219,13 +201,10 @@ extern "C" void NumberText_SetValue(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-extern void Memory_Delete(void *);
-extern void *Memory_New(int);
 #pragma cplusplus on
 
 #pragma dont_inline on
@@ -247,29 +226,16 @@ extern void *Memory_New(int);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
-extern void Memory_Delete(void*);
-
-
 extern s32 Player_IsUsed(void *);
-
 
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -278,6 +244,9 @@ extern s32 Player_IsUsed(void *);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -295,7 +264,6 @@ extern s32 Player_IsUsed(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -307,36 +275,29 @@ extern s32 Player_IsUsed(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 extern void *NumberTextHolder_Access(void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern void NumberText_SetColor(void *, s32);
 
 #pragma inline_depth(0)
 
 #pragma inline_depth(reset)
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma inline_depth(0)
 
@@ -349,12 +310,6 @@ extern void NumberText_SetColor(void *, s32);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-extern "C" void Screen_AttachNode(void *, s32);
-
-#pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -368,14 +323,12 @@ extern "C" void SeasonTeamCellHolder_Set(void *, void *);
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
@@ -388,19 +341,13 @@ extern "C" void SeasonTeamCellHolder_Set(void *, void *);
 
 #pragma opt_optimizecontrolflow reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
-void Pane_Create(void *);
 void PictureHolder_Init(void *, s32);
 void PictureHolder_InitNull(void);
 void PictureHolder_Destroy(void *, s32);
-void NumberTextHolder_InitNull(void);
-void SeasonTeamCellHolder_Init(void *, s32);
 void TeamNameHolder_Init(void *, s32);
 extern void *lbl_1_data_162BF8[];
 void *SeasonTeamDetails_Create(void *arg0);
@@ -425,7 +372,6 @@ extern "C" void *SeasonTeamDetails_New(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern void __construct_array(void *, void *, void *, s32, s32);
 void *SeasonTeamDetails_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_162BF8);
@@ -439,7 +385,6 @@ void *SeasonTeamDetails_Create(void *arg0) {
 }
 
 extern void TeamNameHolder_Destroy(void *, s32);
-extern void SeasonTeamCellHolder_Destroy(void *, s32);
 extern s32 PlayerTable_GetById();
 void *SeasonTeamDetails_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -519,16 +464,12 @@ typedef struct { f32 a[4] __attribute__((aligned(16))); } V6CCB80;
 typedef struct { u8 b0; u8 b1; u8 b2; u8 pad[5]; f32 f8; u8 pad2[4]; } Info6CCB80;
 typedef s32 (*Fn6CCB80)(s32);
 typedef struct { u8 pad[0x20]; s32 x20; } P6CCB80;
-void *PictureHolder_Access(void *);
-void *TeamNameHolder_Access(void *);
 void SeasonTeamCell_ShowTeamWithNumber(void *, s32, s32, s32, s32);
 void TeamName_Show(void *, s32, s32, s32);
 void CardTeamMenu_ReadTeamData(s32, void *);
 void *SeasonSetup_Get(void);
 P6CCB80 *SeasonSetup_FindTeamEntryByCode(void *, s32);
 void NumberText_SetFloat(void *, s32, s32, s32, f32);
-void SeasonLayout_GetIntegerBounds(void *, s32, s32, s32);
-s32 Rect_GetHeight(void *);
 int SeasonTeamDetails_GetRankMark(void *, int);
 extern s32 Team_GetOverallRank(s32);
 extern s32 Team_GetBattingRank(s32);
@@ -594,7 +535,6 @@ void SeasonTeamDetails_ShowTeam(u8 *self, s32 a, s32 id, s32 b, s32 c, s32 d) {
         Pane_SetPos(PictureHolder_Access(self + 0xF0), &v10);
     }
 }
-
 
 int SeasonTeamDetails_GetRankMark(void *arg0, int arg1) {
     if (arg1 == 1 || arg1 == 0x15) {
@@ -772,7 +712,6 @@ s32 ArrangeExport_AddPlayer(S6CD3C0 *s, u16 id, s32 x) {
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 int ArrangeExportMapIter_Equal(void *arg0, void *arg1) {
     return *(s32 *)arg0 == *(s32 *)arg1;
@@ -797,7 +736,6 @@ int ArrangeExport_BuildTeam(void *arg0, void *arg1) {
 
 extern u16 Player_GetSavedNameLetter(void *, s32);
 extern u8 fn_1_16EA4(void *);
-extern void Player_SetLevel(void *, s32);
 void ArrangeExportTask_LimitMinors(u8 *arg0) {
     u8 *p;
     u8 *base = arg0 + 0xBC;
@@ -975,7 +913,6 @@ u8 *self;
 #pragma opt_lifetimes reset
 #undef PL
 
-
 int ExportKeptMapIter_NotEqual(void) {
     return !ExportKeptMapIter_Equal();
 }
@@ -1133,7 +1070,6 @@ void ArrangeExport_CopyIdentity(u8 *self, s32 x) {
     else self[0x2485] = 1;
 }
 
-
 void ArrangeExportTask_SaveTeam(u8 *arg0) { ArrangeExportTask_StartSave(arg0, arg0 + 0x40); }
 
 #pragma cplusplus on
@@ -1190,8 +1126,6 @@ int ExpansionPreset_PickCity(int arg0) {
     return ret;
 }
 
-s32 Random_GetBelowSafe(s32 arg0);
-
 int ExpansionPreset_PickStadium(int arg0) {
     int ret = 0;
     while (ret == 0) {
@@ -1232,7 +1166,6 @@ void ExportKeptMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3) {
     ExportKeptMapIter_Set((int *)arg0, (int)ExportKeptTree_Insert((D8008_Tree *)((char *)arg1 + 4), arg2, arg3));
 }
 
-extern void *lbl_1_data_162C60[];
 void ExportKeptMapIter_Set(int *arg0, int arg1);
 extern void ExportKeptTree_Clear(void *);
 D8008_Node *ExportKeptTree_Find(D8008_Tree *tree, void *key);
@@ -1506,8 +1439,6 @@ void ExportKeptTree_Rebalance(D8008_Tree *tree, D8008_Node *node)
     }
 }
 
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void __destroy_arr(void *, void *, s32, s32);
 void ExportKeptTree_DeleteNodes(D8008_Tree *tree, D8008_Node *node)
 {
     if (node->unk10 != 0) {
@@ -1632,7 +1563,6 @@ void ArrangeExportTree_Recolor(D8008_Tree *tree, D8008_Node *node)
     }
     ArrangeExportTree_Rebalance(tree, node);
 }
-
 
 void ArrangeExportTree_Rebalance(D8008_Tree *tree, D8008_Node *node)
 {

@@ -30,25 +30,9 @@ public:
 extern void fn_1_5E7784(void *);
 extern void *SeasonMessage_GetQueue(void);
 extern u8 *MessageQueue_GetDetails(void *);
-extern void *LifeContactBook_Get(void);
-extern s32 LifeContactBook_FindPerson(void *, s32);
-extern u16 LifeSeason_GetOakley(void);
 extern u16 *LifeText_FormatDollars(u32);
 extern void LifeContact_AddPerson(s32, s32, s32, s32);
 extern void LifeContact_AddTrust(void *, s32);
-extern void *fn_1_483C3C(void *, u16);
-extern void LifeContact_AddPlayer(u16, s32);
-extern void LifeItemEntry_Create(void *);
-extern void LifeItemEntry_Copy(void *, void *);
-extern s32 LifeItem_GetPrice(s32);
-typedef struct Unk2B200 { u32 unk0; u32 unk4; } Unk2B200;
-extern const Unk2B200 lbl_1_rodata_2B4D8;
-extern int LifeClubOfferRowList_ReadCount(int *);
-struct Q45FA60Node { int pad[3]; int data[1]; };
-struct Q45FA60 { int pad0; int total; int pad8; int idx; int pad10[2]; struct Q45FA60Node *tail; };
-extern int LifeClubOfferRowList_Append();
-extern void InsertPanel_LoadFiles(void *, Unk2B200 *);
-extern void *LifeClubOfferRowList_FindEntry(void *, void *);
 extern __declspec(section ".data") u32 gLifeTalkCallContact;
 void *LifeItemList_Init(void *);
 extern void *Memory_New(u32);
@@ -56,7 +40,6 @@ extern void Task_Start(void *, void *, s32);
 extern void *Memory_NewInHeap(s32, s32);
 extern s32 LifeTalkCall_GetNumber(s32 *, s32);
 void LifeTalkOtherCall_SetNumber(void *, s32);
-void LifeTalkFriendCall_SetNumber(void *, s32);
 void LifeTalkGirlCall_SetNumber(void *, s32);
 void *LifeClubOfferRowList_Init(void *);
 extern void *lbl_1_data_13A810[];
@@ -65,20 +48,6 @@ void Life_AddEnergy(s32);
 s32 Life_IsPitcher(void);
 s32 Random_GetRange(s32, s32);
 void TalkCall_SetDone(void *, u8);
-typedef struct Tbl45B934 {
-    u16 unk0[0x18];
-    s32 unk30[6];
-    s32 unk48[6];
-    s32 unk60[6];
-    s32 unk78[6];
-    s32 unk90[6];
-    s32 unkA8[6];
-    s32 unkC0[6];
-    s32 unkD8[6];
-    s32 unkF0[(0x228 - 0xF0) / 4];
-} Tbl45B934;
-
-extern u8 gLifeTalkActions[];
 
 typedef struct Unk8003E330 {
  void* unk0;
@@ -89,7 +58,6 @@ typedef struct Unk8003E330 {
  void* unk74;
 } Unk8003E330;
 
-extern u8 lbl_1_data_13A7A0[104];
 extern Unk8003E330* TalkCall_Create(void*);
 #pragma dont_inline on
 
@@ -106,10 +74,6 @@ extern void TalkPanel_Destroy(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 /* Tells if a contact is a player or another person. */
 int LifeContact_GetKind(int* arg0) { return *arg0; }
@@ -548,9 +512,7 @@ extern void* lbl_1_bss_1D748[];
 void* LifeTalk_GetOutcome(void) { return lbl_1_bss_1D748[0]; }
 
 extern void *lbl_1_data_13A7F0[];
-extern void *Memory_New(u32);
 extern void TalkCalls_Create(void *);
-extern void Task_Start(void *, void *, s32);
 /* Creates the part that carries out what the talks of MLB Life ask for. */
 void *LifeTalkCalls_New(void *arg0) {
     void *obj = Memory_New(0x48);
@@ -619,13 +581,11 @@ void LifeTalkOtherCall_SetNumber(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x38) = arg1;
 }
 
-void fn_1_5E7784(void *);
 void *LifeItemList_Create(void *);
 void *Life_IsAtHome(void);
 void LifeRest_ListItems(void *, void *);
 void LifeRest_Apply(void *);
 void *LifeItemList_Destroy(void *, int);
-void Life_AddEnergy(s32);
 void Life_SetPledgeKind(s32);
 s32 Life_CalcPledgeAmount(s32);
 void Life_SetPledgeAmount(u16);
@@ -633,20 +593,16 @@ void Life_AddMoney(s32);
 void Life_AddDonation(s32);
 void fn_1_4A39F8(s32);
 void *SeasonMessage_GetQueue(void);
-u8 *MessageQueue_GetDetails(void *);
 void fn_1_4A3D7C(s32);
 void *Life_GetPlayerRecord(void);
-s32 Life_IsPitcher(void);
 void *IdList_Create(void *);
 s32 Save_IsUnlocked(u32);
 int List_AddPlayerId(void *, u16 *);
 s32 fn_1_873A4(void *);
-s32 Random_GetRange(s32, s32);
 u16 *fn_1_87ED4(void *, s32);
 void PackedPlayer_SetPitchingForm(void *, u16);
 void PackedPlayer_SetBattingForm(void *, u16);
 void *IdList_Destroy(void *, int);
-void TalkCall_SetDone(void *, u8);
 #pragma cplusplus on
 #pragma optimization_level 3
 static inline int fn_1_45D424_skip(u32 i) {
@@ -779,9 +735,7 @@ void *LifeItemList_Destroy(register void *arg0, register int arg1) {
 
 int IdList_Append(void *, u16 *);
 int IdList_AddBlock(void *);
-void *Memory_NewInHeap(s32, s32);
 void *IdList_InitBlock(void *);
-extern void *lbl_1_data_13A810[];
 /* Adds a player to the end of a list of player numbers. */
 int List_AddPlayerId(void *arg0, u16 *arg1) {
     return IdList_Append(arg0, arg1);
@@ -932,8 +886,6 @@ void *LifeTalkComputerCall_New(void *arg0) {
 }
 #pragma dont_inline reset
 extern u8 lbl_1_data_13A918[12];
-extern void fn_1_5E7784(void *);
-extern void TalkCall_SetDone(void *, u8);
 void *LifeClubOffersPanel_Create(void *, int, int);
 
 #pragma cplusplus on

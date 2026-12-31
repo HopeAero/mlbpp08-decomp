@@ -5,7 +5,6 @@
 const u32 pageTexts_44EA0[2] = { 0x946, 0 };
 /* Pictures of the two plates, 0 ends each list. */
 
-
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);
 extern void MenuScreen_CompilePictures(void);
@@ -104,7 +103,6 @@ static s32 valueCounts[6] = { 2, 4, 4, 4, 4, 4 };
 struct VDel5557D4 { virtual void vf08(int); };
 #pragma cplusplus reset
 
-
 extern void Picture_Load(void *, s32, s32);
 extern void Memory_Delete(void *);
 extern u8 *gGameState;
@@ -149,26 +147,21 @@ public:
 };
 #pragma cplusplus reset
 
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+#pragma dont_inline reset
+
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -177,12 +170,10 @@ public:
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
-
 
 #pragma scheduling off
 #pragma scheduling reset
@@ -197,20 +188,15 @@ public:
 #pragma auto_inline reset
 #pragma cplusplus reset
 
-
 #pragma scheduling off
 #pragma scheduling reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma opt_propagation off
 #pragma optimization_level 1
@@ -222,12 +208,10 @@ public:
 #pragma legacy_struct_alignment reset
 #pragma ppc_iro_level reset
 
-
 #pragma dont_inline on
 void SoundOptions_ApplyLevels(u8 *arg0);
 
 void SoundOptions_ApplyFrom(s8 *__restrict arg0);
-
 
 typedef struct { s32 v[11]; } A6E2FF0;
 void *SoundMenu_Create(void *self_, s32 flag_) {
@@ -294,7 +278,6 @@ void *SoundMenu_Create(void *self_, s32 flag_) {
     return self;
 }
 
-
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *arr, void *dtor, s32 size, s32 count);
 extern "C" void *Picture_Destroy(void *, s32);
@@ -354,7 +337,6 @@ extern "C" void *SoundMenu_Destroy(void *arg0, s32 arg1) {
 
 #pragma dont_inline reset
 
-void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 void SoundMenu_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)pageTexts_44EA0, 1);
@@ -626,7 +608,6 @@ extern "C" void SoundMenu_Update(Page6E3620 *self) {
 #pragma opt_loop_invariants reset
 
 typedef struct S6E3E6C { u8 p0[0x293c]; s32 a[11]; s32 b[12]; u8 flag; u8 p1[3]; s32 state; void *obj; u8 p2[0x5944 - 0x29a4]; s32 wait; } S6E3E6C;
-int Screen_SetState();
 void SoundMenu_UpdateSave(u8 *arg0) {
     s32 SavePort_IsBusy();
     s32 MainSavePort_StartWrite();
@@ -684,7 +665,6 @@ void SoundMenu_UpdateSave(u8 *arg0) {
     }
 }
 
-
 #pragma cplusplus on
 extern "C" void SoundMenu_ShowCursor(void *arg0) {
     (*(fn_1_6EBC38_Cls **)((u8 *)arg0 + 0x5910))->vf10(1);
@@ -726,8 +706,6 @@ struct S6E4AFC {
 };
 extern "C" {
 void Blinker_Update(void *);
-void Picture_SetPalettes(void *, void *);
-void Picture_Load(void *, s32, s32);
 }
 #pragma cplusplus on
 #pragma dont_inline off
@@ -1022,7 +1000,6 @@ void SoundMenu_RestoreLevels(s32 arg0) {
     }
     SoundOptions_ApplyLevels(buf);
 }
-
 
 void *lbl_1_data_164818[56] = {
     0, 0, (void *)SoundMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

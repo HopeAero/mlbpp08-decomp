@@ -94,7 +94,6 @@ void Screen_SetState(void *, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -104,12 +103,10 @@ void Screen_SetState(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void *Engine_GetSound(void);
 extern "C" void Sound_PlayEffect(void *, s32);
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 extern "C" void LineupMenu_Update(void *);
@@ -131,9 +128,7 @@ s32 ListCursor_GetIndex(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 void Pane_GetWorldPos(f32 *, void *);
-
 
 #pragma cplusplus on
 class UnkF3BF8 {
@@ -156,7 +151,6 @@ public:
     virtual void vfF0(); virtual void vfF4();
 };
 
-
 #pragma cplusplus reset
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -169,7 +163,6 @@ public:
 #pragma opt_common_subs reset
 #pragma opt_lifetimes reset
 
-
 #pragma dont_inline reset
 extern void Math_ClearVec4(void *);
 #pragma opt_common_subs off
@@ -178,7 +171,6 @@ extern void Math_ClearVec4(void *);
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma opt_dead_assignments reset
-
 
 #pragma cplusplus on
 extern "C" u8 Lineup_CountStarters(s32);
@@ -347,7 +339,6 @@ extern "C" void OrderMenu_Release(u8 *arg0) {
     LineupMenu_Release(arg0);
 }
 #pragma cplusplus reset
-
 
 /* Requests the graphics files needed by the lineup overview screen. */
 void OrderMenu_LoadFiles(void *arg0) {
@@ -577,7 +568,6 @@ extern "C" void OrderMenu_Update(u8 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 /* Confirms the team or opens the fielder, pitcher, or tactics screen from the lineup overview. */
 extern "C" s32 OrderMenu_SelectOption(UnkF523C *arg0, s32 arg1) {
@@ -617,7 +607,6 @@ extern "C" s32 OrderMenu_SelectOption(UnkF523C *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-extern void Match_SetMenuSide(s32);
 #pragma cplusplus on
 
 /* Returns to the first team's overview or backs out to the pre-match screen. */
@@ -882,7 +871,6 @@ __declspec(weak) void Math_ClearVec4(void *point) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 /* Checks whether the Fielder editing button is shown with a lock overlay. */
 u8 OrderMenu_IsFielderLocked(u8 *arg0) {
     return arg0[1];
@@ -897,11 +885,6 @@ u8 OrderMenu_IsPitcherLocked(u8* arg0) {
 #pragma dont_inline on
 typedef struct { f32 v[4]; } VF5C1C __attribute__((aligned(16)));
 extern "C" {
-void Layout_LoadPoint(void *, s32, s32);
-u8 Match_CountTeamBench(s32);
-u8 Match_CountTeamRelievers(s32);
-u8 Match_CountTeamMinorFielders(s32);
-u8 Match_CountTeamMinorPitchers(s32);
 s32 Match_GetBenchPlayerIndex(s32, s32);
 s32 Match_GetRelieverIndex(s32, s32);
 s32 Match_GetMinorFielderIndex(s32, s32);
@@ -1008,7 +991,6 @@ extern "C" void OrderMenu_FillLists(void *arg0) {
 #pragma cplusplus reset
 #pragma fp_contract reset
 
-
 #pragma cplusplus on
 /* Positions and fills a reserve player's name and condition icon in a list row. */
 extern "C" void OrderMenu_FillReserveRow(UnkF5FE8Obj *arg0, f32 arg1, f32 arg2, void *arg3, void *arg4) {
@@ -1043,7 +1025,6 @@ public:
 };
 
 extern "C" void Pane_GetWorldPos(f32 *, void *);
-extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 /* Positions the cursor frame over the selected top button on the lineup overview screen. */
 extern "C" void OrderMenu_DrawCursor(void *arg0) {
@@ -1166,7 +1147,6 @@ extern "C" void OrderMenu_SetTab(u8 *self, int mode) {
 #undef E
 #undef Q
 #pragma dont_inline reset
-
 
 /* Checks whether the currently shown team is controlled by the CPU rather than a human player. */
 extern "C" s32 OrderMenu_IsCpuSide(UnkF668C *arg0) {

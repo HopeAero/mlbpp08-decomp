@@ -1,23 +1,6 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 #include "pair.h"
-#pragma cplusplus on
-struct D6A40_Del {
-    virtual ~D6A40_Del();
-};
-struct D890C_Holder {
-    D6A40_Del *object;
-};
-#pragma cplusplus reset
-extern const f32 lbl_1_rodata_291E0;
-extern u8 lbl_1_data_1330B8[12];
-extern u8 lbl_1_data_1331F8[64];
-extern void PanelHolder_InitNull();
-extern void PanelHolder_Destroy();
-void PitchBarHolder_InitNull(int *);
-void *AbilityRow_Create(void *);
-void *AbilityRow_Destroy(void *, int);
-extern void *PitchBarHolder_Destroy(void *, int);
 u8 *Life_GetNewPlayer(void);
 extern u8 PackedPlayer_GetMainPosition(void);
 void LifeInputPanel_Update(void *);
@@ -28,34 +11,10 @@ extern s32 ListCursor_GetRow(void *);
 extern s32 ListCursor_GetColumn(void *);
 extern void PackedPlayer_SetThrowingHand(void *, u8);
 extern void PackedPlayer_SetBattingSide(void *, u8);
-s32 *DrillList_GetAt(void *, u32);
-void ComposedPictureHolder_Init(int *arg0, int arg1);
-void Pane_SetPos(void *);
-void *DrillList_Init(void *);
 void *Memory_New(u32);
-void *LifePracticeList_Create(void *);
-extern u8 lbl_1_data_133078[64];
-void *DrillList_Create(void *);
-void ComposedPictureHolder_InitNull(int *);
-extern void PanelHolder_Init(int *, int);
-extern void CursorFrameHolder_Init(void *, int);
-extern void Blinker_Create(void *);
-void *LifePracticePanel_Create(void *);
 void Screen_AttachNode(void *, void *);
-void *LifePitchChart_Create(void *);
-void PitchChart_AttachTo(void *, void *);
-void LifePitchChart_Build(void *, void *);
-s32 *DrillList_GetSlot(void *, u32);
 extern void Pane_SetRoot(void *, s32);
 extern void Picture_Load(void *, s32, s32);
-extern void SurfBuilder_Clear(void *);
-extern void SurfBuilder_AddGroup(void *, s32, s32);
-extern void *SurfBuilder_Build(void *, s32);
-extern void Picture_SetData(void *, void *);
-extern u16 lbl_1_data_132888[16];
-extern s32 lbl_1_data_1328A8[16];
-extern s32 lbl_1_data_132928[22];
-extern s32 lbl_1_data_132980[22];
 extern void fn_1_4C05E4(void);
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
@@ -65,8 +24,6 @@ extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 ListCursor_MoveLeft(void *);
 extern s32 ListCursor_MoveRight(void *);
-extern void Life_SetPitcherType(u8);
-extern void Life_SetBatterType(u8);
 #pragma cplusplus on
 class Obj40352C {
 public:
@@ -81,22 +38,6 @@ public:
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-struct fn_1_405DF8_cls {
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3C(void *a);
-};
 struct fn_1_401774_cls {
     virtual void vf08();
     virtual void vf0C();
@@ -133,17 +74,10 @@ struct fn_1_403864_obj {
 struct fn_1_4071D8_cls {
     virtual void vf08(int a);
 };
-struct fn_1_4072EC_cls {
-    virtual ~fn_1_4072EC_cls();
-};
 struct fn_1_4029B0_cls {
     virtual void vf08();
     virtual void vf0C();
     virtual void vf10(int a);
-};
-struct fn_1_4040EC_obj {
-    char pad0[0xE0];
-    fn_1_4071D8_cls *obj;
 };
 #pragma cplusplus reset
 
@@ -159,8 +93,6 @@ void fn_1_D8B7C(void *, s32);
 void Pane_Destroy(void *, s32);
 void Picture_Destroy(void *, s32);
 void LifeInputPanel_Destroy(void *, s32);
-void Blinker_Destroy(void *, s32);
-void CursorFrameHolder_Destroy(void *, s32);
 int Memory_Delete(void *);
 void *Memory_NewInHeap(u32, s32);
 void *LifeHandPanel_Create(void *);
@@ -174,12 +106,6 @@ extern void *lbl_1_data_132760[];
 extern void *lbl_1_data_1326C8[];
 void *Slide_Create(void *);
 void *PanelPictureList_Create(void *);
-extern u8 lbl_1_data_132A28[112];
-extern u8 lbl_1_data_132EC8[32];
-void PitchChart_Destroy(void *, s32);
-#pragma cplusplus on
-class Obj404FB8 { public: virtual void v08(s32); };
-#pragma cplusplus reset
 
 #pragma cplusplus on
 /* Creates the panel that asks the two good traits of the new player of MLB Life. */
@@ -387,7 +313,6 @@ extern "C" void LifeAdvantagePanel_Open(void *arg0) {
     LifeInputPanel_SetState(arg0, 2);
 }
 
-extern "C" void fn_1_8240C_dummy_never(void);
 extern "C" int ListCursor_GetIndex(void *);
 extern "C" int LifeAdvantagePanel_GetTraitAt(void *, int);
 extern "C" void Life_SetTrait(void *, u8);
@@ -698,7 +623,6 @@ extern "C" void LifeAdvantagePanel_Build(S402074 *self) {
 #pragma fp_contract reset
 #pragma opt_common_subs reset
 
-
 /* Adds a picture at the end of a list of pictures. */
 extern "C" void PanelPictureList_Append(s32 *a, s32 *b) {
     PanelPictureList_Push(a, b);
@@ -782,7 +706,6 @@ extern "C" void LifeAdvantagePanel_StartScroll(u8 *arg0) {
 }
 #pragma dont_inline reset
 
-
 /* Tells which trait an option of the list of advantages is. */
 extern "C" int LifeAdvantagePanel_GetTraitAt(void *arg0, int arg1) {
     u32 v = arg1;
@@ -818,7 +741,6 @@ extern "C" u8 LifeAdvantagePanel_FindTrait(void *arg0, u8 arg1) {
 
 extern s32 lbl_1_data_1324D8[34];
 extern s32 lbl_1_data_132560[33];
-extern "C" void ListCursor_SetCount(void *, s32);
 extern "C" void ScrollBar_SetCount(void *, s32);
 extern "C" void *PanelPictureList_At(void *, void *);
 #pragma cplusplus on
@@ -946,7 +868,6 @@ void LifeAdvantagePanel_MarkTaken(void *self_) {
 }
 #pragma dont_inline reset
 #pragma inline_depth(smart)
-
 
 extern u8 lbl_1_data_15A90[12];
 void *PanelPictureList_Init(void *);
@@ -1184,7 +1105,6 @@ extern "C" void LifeHandPanel_Build(Obj4031EC *self) {
 }
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 /* Shows or hides the cursor of the panel of hands. */
 extern "C" void LifeHandPanel_ShowCursor(void *arg0) {
@@ -1292,40 +1212,11 @@ extern "C" void *ChangeArrow_Destroy(fn_1_403864_obj *arg0, int arg1) {
     return arg0;
 }
 
-typedef struct { u32 delta; u32 vtOffset; u32 func; } Pmf403B2C;
-extern "C" void fn_1_403B28(void);
-extern "C" void ChangeArrow_FadeIn(u8 *);
-extern "C" void ChangeArrow_FadeOut(u8 *);
-extern "C" void ChangeArrow_Wait(u8 *);
-extern s32 lbl_1_data_1327D0[1] ;
-extern s32 lbl_1_data_1327D4[1] ;
-extern f32 lbl_1_data_1327D8;
-extern f32 lbl_1_data_1327DC;
-extern f32 lbl_1_data_1327E0;
-extern f32 lbl_1_data_1327E4;
-extern f32 lbl_1_data_1327E8;
-extern s32 lbl_1_data_1327EC;
-extern s32 lbl_1_data_1327F0[1] ;
-extern Pmf403B2C lbl_1_data_1327F4;
-extern Pmf403B2C lbl_1_data_132800;
-extern Pmf403B2C lbl_1_data_13280C;
-extern Pmf403B2C lbl_1_data_132818;
-extern Pmf403B2C lbl_1_data_132824;
-extern Pmf403B2C lbl_1_data_132830;
-extern Pmf403B2C lbl_1_data_13283C;
-extern "C" void *Picture_AddFromFile(void *, s32, s32, s32);
-extern "C" void Picture_SetLinearFilter(void *, s32);
-extern "C" void *Pane_GetPos(void *);
-extern "C" void *Picture_GetData(void *);
-extern "C" s32 SeasonLayout_MeasureFirstPictureHeight(void *);
 class V4039CC {
 public:
     virtual void vf08(int);
 };
 typedef void (V4039CC::*State4039CC)();
-extern u8 lbl_1_data_132848[64];
-extern const f32 lbl_1_rodata_29180;
-extern const f32 lbl_1_rodata_29184;
 
 void *lbl_1_data_1326C8[28] = {
     0, 0, (void *)LifeAdvantagePanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage,

@@ -34,7 +34,6 @@ extern void SeasonFeats_UpdateLeagueLeaders(s32);
 extern void SeasonFeats_StoreTeamMatch(void *, void *);
 void SeasonFeats_UpdateLeaders(void);
 
-
 extern void *Memory_New(u32);
 extern void Pane_Create(void *);
 extern void *lbl_1_data_14DCC8[];
@@ -58,7 +57,6 @@ int SearchRowPictureList_AddBlock(void *);
 int SearchRowPictureList_Append(s32 *, s32 *);
 typedef struct { int v[7]; } Tbl7;
 typedef struct { int v[20]; } Tbl20;
-extern Tbl7 lbl_1_rodata_3C540;
 void PlayerList_SortByKey(void *, s32, s32);
 s16 PlayerRanking_GetPlayer(void *, s32);
 
@@ -561,7 +559,6 @@ extern "C" void SearchResultRow_ShowPlayer(u8 *self, s32 arg1) {
 #pragma cplusplus reset
 #pragma pop
 
-
 void *SearchRowPictureList_Get(void *arg0, void *arg1) {
     return SearchRowPictureList_GetAt(arg0, arg1);
 }
@@ -719,7 +716,6 @@ void SearchResultRow_PlaceColumns(u8 *p) {
 }
 #undef T
 #pragma dont_inline reset
-
 
 void *SearchRowPictureList_CreateCopy(void *arg0, void *arg1) {
     M2C_FIELD(arg0, void **, 0x88) = ((u8 *)lbl_1_data_14DD08);
@@ -1310,7 +1306,6 @@ extern "C" void SearchSession_Close(void) {
 #pragma dont_inline reset
 
 void* SearchSession_Get(void);
-extern void* gSearchSession[];
 void *SearchSession_Create(void *);
 void* SearchSession_Get(void) { return gSearchSession[0]; }
 
@@ -1444,7 +1439,6 @@ extern "C" void SearchSession_Run(u8 *self) {
 }
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void SearchSession_RunAmong(u8 *arg0, void *arg1) {
     int v;
@@ -1559,7 +1553,6 @@ s32 SearchSession_ApplyCriteria(void *p_) {
 #pragma cplusplus reset
 #pragma legacy_struct_alignment reset
 
-
 /* sorts the list by one of the twenty columns (from high to low when descending is set) and keeps the new order */
 __declspec(section ".rodata") static Tbl20 sortColumns5A3C8C = { { 1, 2, 23, 22, 3, 4, 5, 14, 15, 16, 17, 19, 6, 7, 8, 9, 10, 11, 12, 13 } };
 #pragma function_align 4
@@ -1581,7 +1574,6 @@ int SearchSession_GetResultsScene(u8 *arg0) {
     return t.v[*(int *)(arg0 + 0xAF4)];
 }
 
-extern Tbl7 lbl_1_rodata_3C55C;
 int SearchSession_GetReturnScene(u8 *arg0) {
     Tbl7 t = { { 417, 280, 236, 283, 201, 417, 417 } };
     return t.v[*(int *)(arg0 + 0xAF4)];
@@ -1618,7 +1610,6 @@ void EarnedPoints_Clear(void) {
 }
 
 void* EarnedPoints_Get(void);
-extern void* gEarnedPoints[];
 void* EarnedPoints_Get(void) { return gEarnedPoints[0]; }
 
 void EarnedPoints_Add(u32 arg0) {
@@ -1728,7 +1719,6 @@ extern "C" void PlayerRanking_SortByStat(void *, s32, s32, s32);
 extern "C" u32 PlayerRanking_GetRankedCount(void *);
 extern "C" u32 PlayerRanking_GetScore(void *, u32);
 extern "C" void FeatLeader_Init(void *);
-extern "C" void PlayerTable_GetById(u16);
 extern "C" VObj5A4608 *Season_GetMode(void);
 extern "C" void League_FindPlayerTeam(u16, u32 *, u32 *);
 extern "C" void SeasonPlayerRecord_LoadIdentity(void *, u16);
@@ -1957,7 +1947,6 @@ unsigned int Player_GetSeasonLongestOutRun(void) { return SeasonPitching_GetLong
 
 unsigned int SeasonPitching_GetLongestOutRun(unsigned int* arg0) { return arg0[12] >> 22; }
 
-void* Player_GetSeasonStatsById(void);
 extern u32 SeasonPitching_GetSaveStreak(void*);
 void Player_GetSeasonSaveStreak(void) { SeasonPitching_GetSaveStreak(Player_GetSeasonStatsById()); }
 
@@ -1965,7 +1954,6 @@ u32 SeasonPitching_GetSaveStreak(void *arg0) {
     return *(u32 *)((u8 *)arg0 + 0x2C) >> 22;
 }
 
-void* Player_GetSeasonStatsById(void);
 extern u32 SeasonPitching_GetLongestSaveStreak(void*);
 void Player_GetSeasonLongestSaveStreak(void) { SeasonPitching_GetLongestSaveStreak(Player_GetSeasonStatsById()); }
 
@@ -2289,7 +2277,6 @@ void SeasonFeats_CheckBattingFeat(void *p, s32 kind, const Team5A4AAC *team, u8 
 }
 #pragma use_lmw_stmw reset
 
-
 int Math_LimitTop(int value, int max);
 void SeasonStats_AddHomeRunsInARow(unsigned int *arg0, int arg1);
 void SeasonStats_AddWinningHits(unsigned int *arg0, int arg1);
@@ -2415,7 +2402,6 @@ u16 PlayerPool_GetPlayer(u8 *arg0, int arg1);
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } F5A5754;
-extern void FeatEntry_Init(void *);
 extern void SeasonFeats_SetPitchingFeat(void *, s32, s32, void *);
 extern void SeasonFeats_SetPitchingFeatCount(void *, s32, s32);
 extern void SeasonFeats_AddPitchingFeatCount(void *, s32);
@@ -2586,8 +2572,6 @@ void FeatEntry_Set(u8 *arg0, u16 *arg1, u16 arg2, u32 arg3, u32 arg4) {
     }
 }
 #pragma use_lmw_stmw reset
-extern void *SeasonFeats_GetBattingFeat(void *, s32, s32);
-extern void *Player_GetSeasonStatsById(void);
 void SeasonPitching_SetFeat(void *arg0, s32 arg1, s32 arg2);
 s32 SeasonFeats_FindBattingFeat(void *arg0, s32 arg1, u32 arg2) {
     s32 i;
@@ -2600,7 +2584,6 @@ s32 SeasonFeats_FindBattingFeat(void *arg0, s32 arg1, u32 arg2) {
     return -1;
 }
 
-extern void *SeasonFeats_GetPitchingFeat(void *, s32, s32);
 s32 SeasonFeats_FindPitchingFeat(void *arg0, s32 arg1, u32 arg2) {
     s32 i;
     for (i = 0; i < 3; i++) {
@@ -2695,7 +2678,6 @@ void *IdList_Get_5A60C4(void *arg0, int arg1) {
     }
     return (void *)(node + off * 2 + 0xc);
 }
-
 
 u8 lbl_1_bss_1EC3C;
 void * gEarnedPoints[1];

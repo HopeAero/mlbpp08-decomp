@@ -43,7 +43,6 @@ struct VT64AA90 { virtual void vf08(); virtual void vf0C(); virtual void vf10();
 #pragma cplusplus on
 extern "C" void SeasonTextRollDivisionHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
 #pragma cplusplus reset
-void SeasonModeTask_Get(void);
 void *SeasonModeTask_GetSceneQueue();
 void *SeasonSceneQueue_PopScene();
 extern s32 TalkScreen_StepNextMessage(void);
@@ -105,7 +104,6 @@ extern "C" void SeasonScreen_Init(void *);
 #pragma cplusplus reset
 
 extern void SeasonScreen_UpdateSceneAudio(void *);
-extern void Memory_Delete(void *);
 void fn_1_DA864(void *, void *);
 #pragma cplusplus on
 struct V6813 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
@@ -118,7 +116,6 @@ typedef void (Obj6813::*Obj6813Fn)();
 s32 OfficeHeader_SetPayroll(void *arg0);
 
 void *Season_GetUserTeam(void);
-extern void Screen_SetState(void *, int);
 void SeasonScreen_RequestCommonFiles(void *);
 extern void *Season_GetTeamStadium(void *);
 extern s32 OfficeStadiumPicture_GetStadiumFile();
@@ -144,7 +141,6 @@ void SeasonIntro_SyncMessageWithPanel(u8 *arg0, s32 arg1);
 #define N_L(n) (*(u8 **)((n) + 0x150))
 #define N_R(n) (*(u8 **)((n) + 0x154))
 
-
 extern void *lbl_1_data_157928[];
 extern void CreditsScreen_Create(void*);
 extern void *lbl_1_data_157810[];
@@ -157,8 +153,6 @@ typedef struct Unk8003E330 {
  u8 unk18[92];
  void* unk74;
 } Unk8003E330;
-extern void *Task_Start(void *, void *, int);
-extern void *Memory_New(u32);
 extern void TalkScreen_Create(void *);
 extern s32 SeasonCharacter_GetFileList(void);
 extern void *lbl_1_data_157A1C[];
@@ -166,11 +160,8 @@ extern const s32 lbl_1_rodata_3FD10[];
 Unk8003E330 *fn_1_64A2B0(Unk8003E330 *);
 Unk8003E330 *SeasonIntro_Create(Unk8003E330 *);
 
-
-extern void Memory_Delete(void*);
 int SeasonScreen_AreFilesReady(void);
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -182,27 +173,12 @@ int SeasonScreen_AreFilesReady(void);
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 #pragma cplusplus on
 
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma cplusplus  on
-
-
-#pragma cplusplus reset
-#pragma dont_inline reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -213,6 +189,13 @@ int SeasonScreen_AreFilesReady(void);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma cplusplus reset
 
@@ -222,12 +205,8 @@ int SeasonScreen_AreFilesReady(void);
 #pragma opt_lifetimes reset
 #pragma cplusplus reset
 
-extern void fn_1_17308(void *);
-
-
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
-
 
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
@@ -236,20 +215,16 @@ extern void fn_1_17308(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 extern "C" void *SeasonTextRollDivisionHolder_Get(void *);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -262,14 +237,12 @@ extern "C" void *SeasonTextRollDivisionHolder_Get(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma peephole off
 #pragma peephole reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 const s32 lbl_1_rodata_3FD10[7] = { 3417, 2128, 1643, 122, 2329, 2665, 0 };
@@ -347,7 +320,6 @@ void* SeasonAlternateSystemMenu_Destroy(void* arg0, int arg1) {
 
 Unk8003E330* SeasonExportSlotMenu_Create(Unk8003E330* arg0);
 Unk8003E330* SeasonArrangeExportMenu_Create(Unk8003E330* arg0);
-extern void LevelsMenu_SetExporting(void *, s32);
 #pragma cplusplus on
 /* Opens the next scene from the alternate system menu and starts leaving. */
 extern "C" int SeasonAlternateSystemMenu_OpenNextScene(VObj652B *arg0) {
@@ -367,7 +339,6 @@ void SeasonExportSlotMenu_New(void *arg0) {
 
 Unk8003E330* SeasonExportSlotMenu_Create(Unk8003E330* arg0);
 Unk8003E330* SeasonArrangeExportMenu_Create(Unk8003E330* arg0);
-extern void LevelsMenu_SetExporting(void *, s32);
 extern void *lbl_1_data_157720[];
 extern void SeasonArrangeSaveMenu_Create(void*);
 /* Prepares the Arrange save slots for the Season export. */
@@ -623,8 +594,6 @@ void SeasonIntro_StartEnter(u8 *arg0) {
 
 extern void TalkScreen_Update(void *);
 extern void TalkScreen_StartEnter(void *);
-extern void *SeasonMovingCharacter_New(void *);
-extern void SeasonCharacter_SetKindAndFace(void *, s32, s32);
 #pragma cplusplus on
 struct Obj64A8B8 {
     char pad0[0x2BE8]; s32 m2BE8;
@@ -675,8 +644,6 @@ s32 SeasonIntro_RunPendingIntroStep(void *arg0) {
     return 1;
 }
 
-extern s32 TalkScreen_StepNextMessage(void);
-extern void TalkScreen_StepRepeat(void);
 void SeasonIntro_RunNone(void) {
 }
 
@@ -928,7 +895,6 @@ void SeasonIntro_SetCharacterFace(u8 *arg0, s32 arg1, s32 arg2) {
     SeasonCharacter_SetFace(((void **)(arg0 + 0x2BC0))[arg1], arg2);
 }
 
-void SeasonCharacter_SetPlace(void *, s32);
 void SeasonIntro_SetCharacterPlace(u8 *arg0, s32 arg1, s32 arg2) {
     SeasonCharacter_SetPlace(((void **)(arg0 + 0x2BC0))[arg1], arg2);
 }

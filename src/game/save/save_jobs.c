@@ -15,27 +15,8 @@ struct S6BF70 { int pad0; H6BF70 *p4; int i8; int padC; int pad10; void *p14; in
 #pragma cplusplus reset
 typedef struct F68C50Mgr { u8 pad[0x10C]; u8 flag; } F68C50Mgr;
 typedef struct F68C50Obj { u8 pad[0xF0C0]; F68C50Mgr *mgr; } F68C50Obj;
-typedef struct S6794CObj S6794CObj;
 struct P6E940 { char pad[0x59C]; int i59C; };
-struct S6794CTbl { char pad[0x4C]; S6794CObj *(*f4C)(S6794CObj *); };
-struct S6794CTbl2 { char pad[0x20]; void (*f20)(S6794CObj *); };
-struct S6794CObj { char pad0[0x38]; struct S6794CTbl *t38; char pad1[0xC8]; struct S6794CTbl2 *t104; };
-#pragma cplusplus on
-struct V713B4 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(float, float); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C();
-};
-#pragma cplusplus reset
 extern void UpdateTask_Create(void *);
-extern void ListCursor_Create(void *);
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void *lbl_1_data_88F0[26];
 extern void *NandSavePort_Create(void *, void *);
 extern void *SavePort_Create(void *);
 extern void *SaveFile_Create(void *);
@@ -91,12 +72,6 @@ struct V6D568 : B6D568 {
     virtual void v18(void *);
 };
 struct W6D568 { void *vt; char pad[0x90]; V6D568 sub; };
-struct V70AA4 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(s32);
-};
 #pragma cplusplus reset
 extern ScreenCallback lbl_1_data_7870[];
 extern ScreenCallback lbl_1_data_7F08[];
@@ -109,27 +84,6 @@ extern ScreenCallback lbl_1_data_7ED0[];
 extern void Memory_Free(void *);
 extern void SaveWindow_FinishProgress(void *);
 extern void SaveStep_OnError(void *, void *);
-#pragma cplusplus on
-struct B68CAC { int pad[3]; };
-struct V68CAC : B68CAC {
-    virtual void v08(); virtual void v0C();
-    s32 f10; s32 f14;
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct B6CC54 { int pad[1]; };
-struct V6CC54 : B6CC54 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual int v1C();
-};
-#pragma cplusplus reset
-#pragma cplusplus on
-struct B655FC { char pad[0x38]; };
-struct V655FC : B655FC {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual u32 v1C();
-};
-#pragma cplusplus reset
 extern ScreenCallback lbl_1_data_7FB0[];
 extern ScreenCallback lbl_1_data_7F80[];
 extern void *RemoteJob_Create(void *);
@@ -146,13 +100,8 @@ extern void *CheckSaveHandler_Create(void *);
 extern void SaveStepsJob_Begin(void *, void *, void *, void *);
 extern int FileSaveBlock_NextFile(void *);
 extern u8 lbl_1_bss_7328[];
-extern void *fn_1_159C0(void *);
-extern void PictureAnim_SetPlaying(void *, s32);
-extern f32 PictureAnim_GetTime(void *);
-extern void PictureAnim_SetTime(void *, f32);
 extern ScreenCallback lbl_1_data_8320[];
 #pragma cplusplus on
-struct VObj70CCC { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 class Pad6886C { public: char pad[0xC]; };
 class Unk6886C : public Pad6886C {
 public:
@@ -160,11 +109,6 @@ public:
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
     virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
     virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-};
-class L61FE8_Obj {
-public:
-    u8 pad0[0x14];
-    void (L61FE8_Obj::*pmf)();
 };
 struct V65C08 {
     virtual void v08(); virtual void v0C(); virtual void v10(s32, s32); virtual s32 v14(s32);
@@ -271,18 +215,6 @@ struct Y6D684 {
     int pad[13];
     int i38;
 };
-struct V6DE2C {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual int v54();
-    int pad[13];
-    int i38;
-    int pad2[159];
-    union { const struct VT6DE2C *vt2B8; int (**vv2B8)(void *); };
-};
-struct VT6DE2C { char pad[0x54]; int (*f54)(void *); };
 struct V6ED80 : C6D2D0 {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
     virtual u32 v18();
@@ -324,8 +256,6 @@ extern int SaveBlock_GetKind(void *);
 extern void SaveStep_DeleteNext(void *);
 #define RET_6B374 void *
 #define RETV_6B374 return arg0;
-typedef struct VT6B2A8 { u8 pad0[0x18]; void (*f18)(void *, void *); } VT6B2A8;
-typedef struct Obj6B2A8 { u8 pad0[0x10]; VT6B2A8 *vt; u8 pad14[8]; void *p1C; void *p20; } Obj6B2A8;
 extern s32 MainSavePort_StartRequestJob(void *);
 extern void (*lbl_1_data_8708[])(void *);
 extern s32 lbl_1_bss_73B0[2];
@@ -471,12 +401,6 @@ extern void *Memory_NewInHeap(s32, s32);
 extern void *Task_Start(void *, s32, s32);
 extern void *BannerCheckStep_Create(void *);
 extern void SaveStep_OnDone(void *, s32);
-extern s32 RemoteFileState_Destroy(s32, int);
-typedef struct V67708A { char pad[0x4c]; void *(*f4c)(void *); } V67708A;
-typedef struct O67708A { char pad[0x38]; V67708A *vt; } O67708A;
-typedef struct V67708B { char pad[0x20]; int (*f20)(void *, void *); } V67708B;
-typedef struct O67708B { int unk0; V67708B *vt; } O67708B;
-typedef struct A67708 { char pad[8]; O67708B **p8; char padC[4]; O67708A *p10; } A67708;
 extern void *FileSaveLayout_GetBannerPath(void *);
 extern void SaveStep_CountTry(void *);
 extern void *SuccessHeaderStep_Create(void *);
@@ -585,26 +509,6 @@ struct C675BC : B675BC {
     int i31C;
 };
 #pragma cplusplus reset
-#pragma cplusplus on
-struct V657C8 {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-};
-struct V65E54 : B69AC8 {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(int);
-};
-#pragma cplusplus reset
-extern s32 lbl_1_bss_7358[4];
-typedef struct Unk654D4 {
-    u8 pad[0x104];
-    void *unk104;
-} Unk654D4;
 extern ScreenCallback lbl_1_data_7A10[];
 typedef struct L693D0_VT { u8 pad0[0x18]; void *(*f18)(void *); s32 (*f1c)(void *); u8 pad20[4]; s32 (*f24)(void *); } L693D0_VT;
 typedef struct L693D0_Obj { u8 pad0[0x38]; L693D0_VT *vt; } L693D0_Obj;
@@ -613,7 +517,6 @@ typedef struct L693D0_Arg { u8 pad0[8]; L693D0_Ctx *ctx; } L693D0_Arg;
 
 void WriteStep_Create(void *);
 extern ScreenCallback lbl_1_data_78C0[];
-extern void* lbl_1_bss_7378[];
 
 extern void *SectionReadJob_Destroy(void*, int);
 typedef struct Unk8003E330 {
@@ -624,23 +527,11 @@ typedef struct Unk8003E330 {
  u8 unk18[92];
  void* unk74;
 } Unk8003E330;
-Unk8003E330* RemoteFileState_Create(Unk8003E330* arg0);
-typedef struct Unk65AD8 {
-    void *p[4];
-    u8 m10[4];
-    u8 m14[4];
-    u8 m18[4];
-    u8 m1C[4];
-    void *unk20;
-} Unk65AD8;
 
-
-extern void FileStates_Destroy(Unk8003E330*, int);
 void SectionWriteStep_OnBegin(void *);
 void SectionWriteStep_ShowSaving(void *);
 void SaveWindow_ShowProgress(void *, int, void *, int);
 void WriteStep_Start(void *);
-extern void SaveLayout_Destroy(void *, int);
 extern void Memory_Delete(void *);
 extern s32 fn_1_64350(void *);
 extern s32 MainSaveBlock_Get(void *);
@@ -653,59 +544,15 @@ extern void SaveHandler_OnMessageClosed(void *, s32);
 extern void SaveStep_SetStatus(void *, int);
 extern void SaveStep_OnMessage(void *, s32);
 extern s32 SaveMessage_PickCorrupted(void *);
-extern void* lbl_1_bss_7350[];
-extern void* lbl_1_rodata_3C08[3];
 extern s32 RemoteSaveBlock_Get(void *);
 #pragma scheduling off
-extern void *SaveLayout_Create(void *);
-extern u8 lbl_1_data_7074[52];
 #pragma scheduling on
 
 #pragma scheduling off
-extern const u8 lbl_1_rodata_3C14[40];
 
 #pragma scheduling reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-extern u8 lbl_1_data_70A8[36];
-
-extern u8 lbl_1_data_70B8[104];
-extern void FileStates_Create(void*);
-
-void* MainFileState_Get(void);
-extern void* lbl_1_bss_7350[];
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-extern u8 lbl_1_data_70D8[32];
-
-extern void FileStates_Destroy(Unk8003E330*, int);
-extern void Memory_Delete(void*);
-
-extern u8 lbl_1_data_70F8[32];
-
-extern u32 lbl_1_bss_7368[4];
-
-extern u32 lbl_1_bss_7368[4];
-
-extern u8 lbl_1_data_7118[16];
 #pragma dont_inline on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 
 #pragma cplusplus reset
 
@@ -718,18 +565,9 @@ extern u8 lbl_1_data_7118[16];
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-extern u8 lbl_1_data_7128[32];
-
-void* RemoteFileState_Get(void);
-extern void* lbl_1_bss_7378[];
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void SaveStep_Create(void *);
-extern "C" u8 lbl_1_data_7148[72];
 
 #pragma cplusplus reset
 extern void SaveStep_Destroy(void*, int);
@@ -738,14 +576,7 @@ extern void SaveStep_Destroy(void*, int);
 
 #pragma pop
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 extern void SaveWindow_AskClose(void *);
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 SaveWindow_IsClosed(void *);
@@ -1356,7 +1187,6 @@ extern "C" void FileSaveHandler_OnError(void *arg0, s32 arg1) {
 #pragma scheduling reset
 #pragma cplusplus reset
 
-
 #pragma scheduling on
 extern "C" void FileSaveHandler_ShowNoSpace(void *arg0) {
     typedef struct { s32 v[2][4]; } T6;
@@ -1517,8 +1347,6 @@ struct C6735C : B6735C {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual s32 v24();
 };
-typedef struct { s32 v[8]; } T6654C;
-typedef struct { s32 v[64]; } T66AC4;
 #pragma scheduling on
 extern "C" void CheckSaveHandler_OnMessageClosed(C66A14 *arg0, int arg1) {
     extern void SaveWindow_IsYes(void *);
@@ -1991,7 +1819,6 @@ void BannerCheckStep_TakeBlock(void *arg0) {
 }
 
 #pragma scheduling on
-extern void *FileSaveLayout_GetBannerPath(void *);
 extern void SaveStep_CountTry(void *);
 #pragma cplusplus on
 extern "C" void BannerCheckStep_Start(W67708 *arg0) {
@@ -2039,12 +1866,10 @@ void* SpaceCheckStep_Destroy(register void* arg0, register int arg1) {
     return arg0;
 }
 
-extern s32 FileSaveBlock_Get(void *);
 void SpaceCheckStep_TakeBlock(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = FileSaveBlock_Get(arg0);
 }
 
-extern void SaveHandler_Destroy(void *, int);
 extern void *NandFile_SizeToBlocks(s32);
 extern void *FileSaveLayout_GetInodeCount(void *);
 extern s32 FileSaveLayout_GetBannerSize(void *);
@@ -2194,7 +2019,6 @@ extern "C" void SaveResetStep_Start(C67D0C *arg0) {
 
 void SaveResetStep_OnStarted(void) {}
 
-extern void SaveStep_SetStatus(void *, int);
 void SaveResetStep_OnError(void *arg0) {
     SaveStep_SetStatus(arg0, 1);
 }
@@ -2687,7 +2511,6 @@ extern "C" void BannerWriteStep_Start(void *arg0) {
 #pragma dont_inline reset
 #pragma opt_strength_reduction reset
 
-
 extern void BannerWriteStep_OnDone(F68C50Obj *, s32);
 #pragma scheduling on
 void BannerWriteStep_OnDone(F68C50Obj *arg0, s32 arg1) {
@@ -2736,8 +2559,6 @@ void FileCreateStep_TakeBlock(void *arg0) {
 
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" u8 gMem2Heap[32];
-extern "C" void *Heap_Alloc(void *, s32, s32);
 extern "C" void *SaveBlock_BuildPath(void *);
 extern "C" void SaveStep_CountTry(void *);
 extern "C" void *memset(void *, int, u32);
@@ -2797,9 +2618,6 @@ extern "C" void FileCreateStep_Start(void *arg0) {
 
 #pragma scheduling reset
 #pragma scheduling on
-extern void SaveStep_OnMessage(void *, s32);
-extern void SaveBlock_SetFileState(void *, s32);
-extern void SaveStep_OnDone(void *, s32);
 #pragma cplusplus on
 struct B68EB0 { int a, b, c; };
 struct C68EB0 : B68EB0 {
@@ -2828,7 +2646,6 @@ extern "C" void FileCreateStep_OnMessage(C68EB0 *arg0, s32 arg1) {
     }
 }
 #pragma cplusplus reset
-
 
 void FileCreateStep_OnError(void *arg0) {
     SaveWindow_ShowMessage(M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 4), 0x2F);
@@ -2949,7 +2766,6 @@ void FileDeleteStep_OnMessage(void *arg0, int arg1) {
         return;
     }
 }
-
 
 void FileDeleteStep_OnDone(void *arg0, s32 arg1) {
     SaveBlock_SetFileState(M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 0xC), 0);
@@ -4204,12 +4020,9 @@ extern "C" int FileDeleteJob_BuildSteps(C6B2A8 *arg0) {
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
-extern void *Memory_NewInHeap(s32, s32);
 extern void *FileDeleteStep_Create(void *);
 extern void *WindowCloseStep_Create(void *);
 extern void SaveStep_SetNext(void *, void *);
-extern void SaveStepsJob_FailNoMemory(void *);
-extern void *NandJob_Create(void *);
 extern ScreenCallback lbl_1_data_7E50[];
 void FileDeleteJob_ClearSteps(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
@@ -4466,7 +4279,6 @@ int SectionWriteJob_CreateHandler(void *arg0) {
 }
 
 extern void SaveStepsJob_SetFirstStep(int *, int);
-extern ScreenCallback lbl_1_data_7F08[];
 void SectionWriteJob_SetFirstStep(int *arg0, int arg1) { SaveStepsJob_SetFirstStep(arg0, arg1); }
 
 void SectionWriteJob_ClearSteps(void *arg0) {
@@ -4501,7 +4313,6 @@ struct C6BB74 : B6B2A8 {
     int i18;
     int i1C;
 };
-extern "C" void SaveStepsJob_OnFinished(C6BB74 *);
 extern "C" void SectionWriteJob_OnFinished(C6BB74 *self) {
     if (self->i1C == 0) {
         self->i1C = 1;
@@ -4886,7 +4697,6 @@ void* RemoteHeaderStep_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { HeaderStep_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
-extern s32 RemoteSaveBlock_Get(void *);
 void RemoteHeaderStep_TakeBlock(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = RemoteSaveBlock_Get(arg0);
 }
@@ -4905,7 +4715,6 @@ void RemoteHeaderStep_OnMessage(void *arg0, s32 arg1) {
         break;
     }
 }
-
 
 void RemoteHeaderStep_OnStarted(void) {
 }
@@ -4954,7 +4763,6 @@ extern "C" void RemoteHeaderStep_OnHeaderBad(V6C6A8 *self) { self->v54(); }
 
 struct P6C980 { char pad[0xC]; };
 struct V6C980 : P6C980 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(int, int); };
-struct C6C980 { char pad0[0xC]; V6C980 *vt; };
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -5151,7 +4959,6 @@ s32 RemoteAddressStep_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern s32 RemoteSaveBlock_Get(void *);
 void RemoteAddressStep_TakeBlock(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = RemoteSaveBlock_Get(arg0);
 }
@@ -5275,7 +5082,6 @@ void* RemoteReadStep_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { ReadStep_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
-extern s32 RemoteAddress_IsSame(void *);
 void RemoteReadStep_OnMessage(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0xB2:
@@ -5288,7 +5094,6 @@ void RemoteReadStep_OnMessage(void *arg0, s32 arg1) {
         break;
     }
 }
-
 
 #pragma cplusplus on
 extern "C" void RemoteReadStep_ShowLoading(void *arg0) {
@@ -5307,7 +5112,6 @@ void RemoteReadStep_ShowNoData(void *arg0) {
 }
 
 extern ScreenCallback lbl_1_data_82D8[];
-void WriteStep_Create(void *);
 void *RemoteWriteStep_Create(void *arg0) {
     register void *result = arg0;
     WriteStep_Create(result);
@@ -5350,7 +5154,6 @@ void* RemoteConnectedStep_Destroy(register void* arg0, register int arg1) {
     return arg0;
 }
 
-extern ScreenCallback lbl_1_data_8320[];
 void RemoteConnectedStep_OnMessage(void *arg0, s32 arg1) {
     if (arg1 == 0xBF) {
         SaveStep_Fail(arg0, 0);
@@ -5359,7 +5162,6 @@ void RemoteConnectedStep_OnMessage(void *arg0, s32 arg1) {
     }
 }
 
-extern s32 RemoteAddress_IsSet(void *);
 #pragma cplusplus on
 extern "C" void RemoteConnectedStep_Wait(void *arg0) {
     V6D410 *o = *(V6D410 **)*(u8 **)((u8 *)arg0 + 8);
@@ -5528,9 +5330,7 @@ extern "C" int MainSavePort_StartCheck(W6DE2C *arg0) {
 }
 #pragma cplusplus reset
 
-extern void *Engine_GetFiles(void);
 extern void FileLoader_RequestList(void *, void *);
-extern const s32 lbl_1_rodata_3E00[];
 void NandSavePort_OnJobBegun(void) {
 }
 
@@ -6632,7 +6432,6 @@ extern "C" void SaveWindow_StepOpen(S6F7C8 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" s32 Popup_Open(...);
 #pragma dont_inline off
 #pragma opt_propagation off
 struct B6FC8C { char pad[4]; };
@@ -6856,7 +6655,6 @@ void PracticeOptions_Unpack(void *self) {
     p[0xe] = ((u8 *)arg0)[0x32];
 }
 
-
 #pragma dont_inline off
 /* One team's row: 25 bytes, copied one by one. */
 typedef struct {
@@ -6939,7 +6737,6 @@ extern "C" void *ButtonCodeTask_Create(S70554 *self, s32 arg1) {
 }
 #pragma cplusplus reset
 
-
 extern void UpdateTask_Destroy(void *, int);
 s32 ButtonCodeTask_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
@@ -7015,7 +6812,6 @@ extern "C" void ButtonCodeTask_CheckCodes(void *self_) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma function_align 4
 void ButtonCodeTask_SetCode(void *arg0, s32 arg1, u8 *arg2) {
     struct {
@@ -7039,10 +6835,6 @@ void *PawaCode_GetText(s32 arg0, s32 arg1) {
     return FileData_GetAddress(0xD59, p[arg1]);
 }
 
-extern void Pane_Create(void *);
-extern void Picture_Create(void *);
-extern void Screen_AttachNode(void *, void *);
-extern u8 lbl_1_data_88B0[64];
 #pragma cplusplus on
 
 #pragma pool_data off

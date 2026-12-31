@@ -130,7 +130,6 @@ public:
 };
 #pragma cplusplus reset
 extern u8 lbl_1_bss_206C0[];
-extern void Script_SetWaiting(void *, int);
 typedef struct { u16 v[3]; } Tbl5E4C14;
 extern const Tbl5E4C14 lbl_1_rodata_3D89C;
 extern s32 TextWindow_GetState(void);
@@ -278,16 +277,13 @@ public:
 };
 #pragma cplusplus reset
 
-
 extern void Memory_Delete(void *);
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 /* New salary from the raise percent: service boosts (Contract_ScaleRaise), rounding
    of the percent, pre-arbitration ceiling, then clamp to 390..30000 and give
@@ -296,21 +292,17 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma cplusplus on
@@ -329,7 +321,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 extern void *Engine_GetSound(void);
 extern void Sound_PlayEffect(void *, s32);
@@ -348,19 +339,15 @@ extern void Sound_PlayEffect(void *, s32);
 #pragma opt_propagation off
 #pragma opt_propagation reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma scheduling off
-
 
 #pragma scheduling reset
 
 #pragma dont_inline on
-
 
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
@@ -378,7 +365,6 @@ extern void Sound_PlayEffect(void *, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -388,7 +374,6 @@ extern void Sound_PlayEffect(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma dont_inline reset
-
 
 /* Free-agent market: every player of every team who becomes a free agent
    this winter (Contract_WillBeFreeAgent with 0 years) gets a market row with his
@@ -412,7 +397,6 @@ extern void Sound_PlayEffect(void *, s32);
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -421,14 +405,12 @@ extern void Sound_PlayEffect(void *, s32);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
@@ -440,17 +422,14 @@ extern void Sound_PlayEffect(void *, s32);
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 #pragma opt_propagation off
 #pragma dont_inline on
@@ -458,26 +437,7 @@ extern void Sound_PlayEffect(void *, s32);
 #pragma dont_inline reset
 #pragma opt_propagation reset
 
-
 #pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -485,17 +445,26 @@ extern void Sound_PlayEffect(void *, s32);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma inline_depth(0)
 
 #pragma inline_depth(1000)
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -519,7 +488,6 @@ extern void Sound_PlayEffect(void *, s32);
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma cplusplus on
@@ -534,7 +502,6 @@ extern void Sound_PlayEffect(void *, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -544,10 +511,8 @@ extern void Sound_PlayEffect(void *, s32);
 #pragma use_lmw_stmw reset
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -556,7 +521,6 @@ extern void Sound_PlayEffect(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 int Random_GetBelow();
 #pragma cplusplus on
@@ -575,7 +539,6 @@ int Random_GetBelow();
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -588,7 +551,6 @@ int Random_GetBelow();
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -597,9 +559,7 @@ int Random_GetBelow();
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -626,7 +586,6 @@ int Random_GetBelow();
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -640,7 +599,6 @@ int Random_GetBelow();
 #pragma cplusplus reset
 
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 
@@ -663,23 +621,19 @@ int Random_GetBelow();
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 s32 Season_GetCalendar(void);
 
@@ -725,16 +679,13 @@ s32 Season_GetCalendar(void);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -761,30 +712,24 @@ s32 Season_GetCalendar(void);
 #pragma cplusplus reset
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern s32 Input_IsAcceptPressed(s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 #pragma opt_common_subs off
 
-
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -812,26 +757,49 @@ extern s32 Input_IsAcceptPressed(s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 s32 Fade_SetColorVector(void *arg0);
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 extern s32 Input_IsAcceptPressed(s32);
-
 
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 #pragma cplusplus reset
 
+#pragma cplusplus on
+#pragma dont_inline on
+
+#pragma dont_inline reset
+#pragma cplusplus reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -839,45 +807,11 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-
-#pragma cplusplus on
-#pragma dont_inline on
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-
 
 extern s32 Input_IsAcceptPressed(s32);
 #pragma dont_inline on
@@ -891,7 +825,6 @@ extern s32 Input_IsAcceptPressed(s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern "C" void *Engine_GetSound(void);
 extern "C" void Sound_PlayEffect(void *, s32);
@@ -911,7 +844,6 @@ extern "C" void Sound_PlayEffect(void *, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 struct Obj5DECAC {
@@ -924,9 +856,7 @@ typedef void (Obj5DECAC::*Obj5DECAC_PMF)();
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 /* The screen SkipDaysMenu_Build builds: its virtual slots from 0xF0 on. */
-
 
 #pragma cplusplus on
 extern "C" void *Engine_GetSound(void);
@@ -934,11 +864,9 @@ extern "C" void Sound_PlayEffect(void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 class Cls5E00F0 {
@@ -955,9 +883,7 @@ extern "C" {
 s32 Season_GetCalendar(void);
 }
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -965,12 +891,9 @@ s32 Season_GetCalendar(void);
 
 #pragma dont_inline on
 
-
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size off
-
 
 #pragma cplusplus on
 
@@ -980,11 +903,9 @@ s32 Season_GetCalendar(void);
 
 #pragma cplusplus reset
 
-
 #pragma optimization_level 4
 #define CAP(x) ((x) + 3 > 7 ? 7 : (x) + 3)
 #pragma optimization_level reset
-
 
 #pragma function_align 4
 #pragma opt_lifetimes off
@@ -998,13 +919,10 @@ extern int ScriptCmp_Less(void *arg0);
 extern s32 ScriptCmp_GreaterEqual(u8 *arg0);
 extern s32 ScriptCmp_LessEqual(u8 *arg0);
 
-
 #pragma function_align 4
 #pragma function_align reset
 
-
 #pragma scheduling off
-
 
 #pragma scheduling reset
 #pragma scheduling off
@@ -1023,16 +941,12 @@ extern s32 ScriptCmp_LessEqual(u8 *arg0);
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 class Obj5E2E7C {
@@ -1042,17 +956,13 @@ public:
 };
 typedef void (Obj5E2E7C::*Obj5E2E7CFn)();
 
-
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 #pragma scheduling off
 
 #pragma scheduling reset
-
 
 #pragma cplusplus on
 
@@ -1063,28 +973,21 @@ typedef void (Obj5E2E7C::*Obj5E2E7CFn)();
 
 #pragma scheduling reset
 
-
- 
-
-
 extern void Memory_Delete();
 
 #pragma dont_inline off
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
-
 
 void ScriptCmd_GetRun(fn_1_1B812C_vec *arg0, fn_1_1B812C_vec *arg1);
 
 void ScriptCmd_GetCheck(fn_1_1B812C_vec *arg0, void *arg1);
 
  int ScriptCmd_GetArgCount(void *p);
-
 
 void ScriptCompare_GetTest(fn_1_1B812C_vec *arg0, fn_1_1B812C_vec *arg1);
 
@@ -1121,10 +1024,6 @@ void *SpeechWindow_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void Script_Update(void);
-extern void *Math_SetFourFloats(void *, f32, f32, f32, f32);
-extern void Fade_SetOpacity(f32);
-extern void fn_1_5E69E0(void *);
 extern void fn_1_5E6984(void *);
 extern void *SpeechFiles_New(void *);
 void SpeechWindow_Build(void *arg0) {
@@ -1135,7 +1034,6 @@ void SpeechWindow_Build(void *arg0) {
 void SpeechWindow_Update(void) {
     Script_Update();
 }
-
 
 void SpeechWindow_End(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
@@ -1212,7 +1110,6 @@ int ScriptCmd_IsFadeOver(void) {
 
 extern void Script_IsTimerOver();
 extern void *Script_GetWindow();
-extern s32 TextWindow_GetState(void);
 void ScriptCmd_IsWaitOver(void) { Script_IsTimerOver(); }
 
 s32 ScriptCmd_IsAcceptPressed(void) {
@@ -1467,7 +1364,6 @@ const Tbl5E4B94 lbl_1_rodata_3D838 = { {
 } };
 const Tbl5E4C14 lbl_1_rodata_3D89C = { { 15393, 15374, 15385 } };
 
-
 extern "C" void ScriptCmd_FadeOut(u8 *arg0) {
     s32 a = Script_GetArg(arg0, 1);
     s32 b = Script_GetArg(arg0, 2);
@@ -1538,12 +1434,10 @@ void ScriptCmd_WaitAccept(void *arg0) {
     TextWindow_SetWaiting(Script_GetWindow(arg0), 1);
 }
 
-extern void Script_SetWaiting(void *, int);
 void ScriptCmd_Yield(void *arg0) {
     Script_SetWaiting(arg0, 1);
 }
 
-extern void Script_SetWaiting(void *, int);
 void ScriptCmd_Yield_5E5338(void *arg0) {
     Script_SetWaiting(arg0, 1);
 }
@@ -1676,7 +1570,6 @@ extern "C" void ScriptCmd_AddChoice(u8 *self) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void Script_Advance(void *, int);
 void ScriptCmd_EndChoice(void *arg0) {
     Script_Advance(arg0, 1);
 }
@@ -1694,7 +1587,6 @@ extern "C" void ScriptCmd_LeaveScreen(u8 *arg0) {
     Script_SetLeaving(arg0, 1);
 }
 
-extern "C" void Season_SetToday(s32);
 extern "C" void Season_SetYearIndex(s32);
 extern "C" void Travel_MoveTeam(void *, void *);
 extern "C" u32 Season_GetEventDate(Obj5D64D4 *arg0, s32 arg1);
@@ -1719,7 +1611,6 @@ void ScriptCmd_RollRandom(u8 *arg0) {
     Script_Advance(arg0, 1);
 }
 
-extern void Script_Advance(void *, int);
 void ScriptCmd_EndRandom(void *arg0) {
     Script_Advance(arg0, 1);
 }

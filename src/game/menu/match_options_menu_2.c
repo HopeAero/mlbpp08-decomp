@@ -2,13 +2,11 @@
 #include "common.h"
 extern void *OptionList_Find(void *, void *);
 
-
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
 extern u8 *NumberText_GetColorTable(void);
 void *NumberText_GetPresetStyle(u32 arg0);
-
 
 #pragma scheduling off
 
@@ -18,7 +16,6 @@ void *NumberText_GetPresetStyle(u32 arg0);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma scheduling reset
 #pragma dont_inline on
@@ -37,19 +34,11 @@ void *NumberText_GetPresetStyle(u32 arg0);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -59,17 +48,17 @@ void *NumberText_GetPresetStyle(u32 arg0);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -85,28 +74,23 @@ void *NumberText_GetPresetStyle(u32 arg0);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma opt_dead_assignments off
 
 #pragma opt_dead_assignments reset
 
-
 #pragma function_align 4
 
 #pragma function_align reset
 
-
 #pragma scheduling 750
 
 #pragma scheduling reset
 
 #pragma scheduling off
-
 
 #pragma scheduling reset
 
@@ -115,11 +99,9 @@ void *NumberText_GetPresetStyle(u32 arg0);
 
 #pragma scheduling reset
 
-
 #pragma scheduling 750
 
 #pragma scheduling reset
-
 
 #pragma function_align 4
 
@@ -145,7 +127,6 @@ void *NumberText_GetPresetStyle(u32 arg0);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw reset
@@ -162,21 +143,17 @@ void *NumberText_GetPresetStyle(u32 arg0);
 
 #pragma cplusplus reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
-
 #pragma legacy_struct_alignment on
 
 #pragma legacy_struct_alignment reset
-
 
 #pragma legacy_struct_alignment on
 #pragma auto_inline off
@@ -184,15 +161,11 @@ void *NumberText_GetPresetStyle(u32 arg0);
 #pragma auto_inline reset
 #pragma legacy_struct_alignment reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma optimize_for_size on
 
@@ -218,14 +191,11 @@ void *NumberText_GetPresetStyle(u32 arg0);
 
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -250,7 +220,6 @@ void *NumberText_GetPresetStyle(u32 arg0);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma scheduling 750
 
@@ -262,12 +231,6 @@ void *NumberText_GetPresetStyle(u32 arg0);
 
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -276,6 +239,9 @@ void *NumberText_GetPresetStyle(u32 arg0);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 #pragma function_align 4
@@ -288,7 +254,6 @@ void *NumberText_GetPresetStyle(u32 arg0);
 #pragma opt_common_subs reset
 #pragma function_align reset
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
@@ -310,11 +275,9 @@ void *NumberText_GetPresetStyle(u32 arg0);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma explicit_zero_data on
 
@@ -368,7 +331,6 @@ NumberPreset lbl_1_data_163D8[15] = {
 
 #pragma dont_inline reset
 
-
 /* Gets one of the built-in digit styles for numeric displays. */
 void *NumberText_GetPresetStyle(u32 arg0) {
     s32 bad = 1;
@@ -388,11 +350,9 @@ u8 *NumberText_GetColorTable(void) {
     return ((u8 *)lbl_1_data_16378);
 }
 
-
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -401,7 +361,6 @@ u8 *NumberText_GetColorTable(void) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -409,7 +368,6 @@ u8 *NumberText_GetColorTable(void) {
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 #pragma inline_depth(0)
 #pragma inline_depth(smart)
@@ -420,12 +378,10 @@ u8 *NumberText_GetColorTable(void) {
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma inline_depth(0)
 #pragma inline_depth(smart)
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma inline_depth(0)
@@ -437,10 +393,8 @@ u8 *NumberText_GetColorTable(void) {
 
 #pragma inline_depth(smart)
 #pragma cplusplus reset
-
 
 void Math_ClearVec4(f32 *);
-
 
 #pragma cplusplus on
 /* the weak copy of the header constructor: a point at the origin */
@@ -451,7 +405,6 @@ extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(f32 *p) {
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma inline_depth(0)
@@ -559,7 +512,6 @@ extern void Math_ClearVec4(f32 *);
 #pragma cplusplus on
 #pragma function_align 4
 extern "C" {
-extern void Math_ClearVec4(f32 *);
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -584,7 +536,6 @@ typedef struct { f32 v[4]; } VE9B1C __attribute__((aligned(16)));
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
 
-
 #pragma cplusplus on
 extern "C" void MatchOptionsMenu_SetItemValue(void *arg0, s32 arg1, void *arg2);
 #pragma dont_inline on
@@ -598,12 +549,10 @@ extern "C" void MatchOptionsMenu_SetItemValue(void *arg0, s32 arg1, void *arg2);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -619,7 +568,6 @@ extern "C" void MatchOptionsMenu_SetItemValue(void *arg0, s32 arg1, void *arg2);
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma opt_lifetimes reset
-
 
 #pragma inline_depth(0)
 #pragma inline_depth(smart)
@@ -635,7 +583,6 @@ extern "C" void MatchOptionsMenu_SetItemValue(void *arg0, s32 arg1, void *arg2);
 #pragma cplusplus reset
 #pragma inline_depth(smart)
 
-
 #pragma push
 #pragma dont_inline on
 #pragma push
@@ -643,16 +590,13 @@ extern "C" void MatchOptionsMenu_SetItemValue(void *arg0, s32 arg1, void *arg2);
 extern "C" void MatchOptionsMenu_SetItemValue(void *, s32, void *);
 #pragma pop
 
-
 #pragma pop
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
@@ -660,7 +604,6 @@ extern "C" void MatchOptionsMenu_SetItemValue(void *, s32, void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on

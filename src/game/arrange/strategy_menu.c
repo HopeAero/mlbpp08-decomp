@@ -1,15 +1,11 @@
 /* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
-extern void Traits_Destroy(void *, s32);
-extern void Slide_Destroy(void *, int);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Pane_Destroy(void *, s32);
 extern void Picture_Destroy(void *, int);
 extern void ListCursor_Destroy(void *, int);
 extern void MenuScreen_Destroy(void *, int);
 extern void Memory_Delete(void *);
 #pragma cplusplus on
-struct VObjDel44E4D4 { virtual ~VObjDel44E4D4(); };
 struct VObjC0 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
@@ -27,53 +23,15 @@ struct VObjC0 {
 };
 #pragma cplusplus reset
 s32 StrategyOption_GetValue(void *);
-#pragma cplusplus on
-class VObj2373C {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
-    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
-    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
-    virtual void vB8(); virtual void vBC(); virtual void vC0(); virtual void vC4();
-    virtual void vC8(); virtual void vCC(); virtual void vD0(); virtual void vD4();
-    virtual void vD8(); virtual void vDC(); virtual void vE0(); virtual void vE4();
-    virtual u8 *records();
-    virtual u8 team();
-    virtual void vF0(); virtual void vF4(); virtual void vF8(); virtual void vFC();
-    virtual u8 *ids();
-    virtual u8 *count();
-};
-#pragma cplusplus reset
-typedef struct Obj22B1C {
-    u8 pad0[0x2FF0];
-    u8 child[0xE0];
-    void *items30D0[8];
-    void *items30F0[8];
-    u8 pad3110[0xFE8];
-    u8 records[8][0x18];
-    s32 active;
-    s32 selected;
-} Obj22B1C;
 extern void Screen_AttachNode(void *, void *);
 extern void *lbl_1_data_2A78[];
 extern void MenuScreen_Create(void *);
 extern void ListCursor_Create(void *);
 void *StrategyOption_Create(void *);
 int StrategyOption_Destroy(int, int);
-extern u8 lbl_1_data_29E8[];
-extern f32 lbl_1_rodata_58C;
 extern void* Arrange_GetEditedSlot(void);
-extern s32 PlayerNumberList_GetByte(void *arg0, s32 arg1);
 extern void MenuScreen_Init(void *);
 extern void fn_1_16070(void *, s32);
-extern void fn_1_10C98(void *, s32);
 #pragma cplusplus on
 class VObjD0 {
 public:
@@ -92,38 +50,14 @@ public:
     virtual void vC8(); virtual void vCC();
     virtual void *vD0();
 };
-class VObj210D4 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
-    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
-    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
-    virtual void vB8(); virtual void vBC(); virtual void vC0(s32, s32);
-};
 #pragma cplusplus reset
-extern void* gEditedArrangeSlot[];
-extern u8 *gGameState;
-extern void *memset(void *, int, unsigned long);
-extern u8 lbl_1_data_2D38[60];
-extern u32 lbl_1_data_2A0C[3];
 extern void Picture_Create(void*);
 extern void Picture_Destroy(void*, int);
-extern void Pane_Create(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
-extern u8 lbl_1_data_2CF8[];
-extern void *PlayerNumberList_FindByte(void *, s32);
 extern s32 Memory_New(s32);
 extern void Task_Start(s32, s32, s32);
 extern s32 StrategyMenu_Create(s32);
 
-extern void *NumberList_DestroyLink(void*, int);
 #pragma cplusplus on
 class VObj {
 public:
@@ -133,9 +67,6 @@ public:
     virtual void vf14();
     virtual void vf18();
 };
-struct VObj08 {
-    virtual void vf08(int);
-};
 struct Holder2464C {
     u8 pad0[0x2C20];
     VObj member;
@@ -143,7 +74,6 @@ struct Holder2464C {
     u8 flag;
 };
 #pragma cplusplus reset
-extern u32 sortPictures2110C[];
 extern void Picture_Load(void *, s32, u32);
 extern void *ListCursor_GetIndex(void *);
 #pragma cplusplus on
@@ -184,40 +114,18 @@ extern void *Screen_GetLayer(void *, s32);
 extern void *CursorFrame_New(void *, s32);
 extern void Pane_SetRoot(void *, s32);
 extern void ListCursor_InitLine(void *, s32, s32, s32);
-extern void NumberList_FreeLink(void*);
 extern void Memory_Delete(void*);
-void NumberList_ClearLinks(void *);
-void NumberList_InitPlace(int *, int);
-extern unsigned char lbl_1_data_29D0[24];
-void *NumberList_CreateEnd(void *);
-void NumberList_InitLink(void *);
-extern u8 lbl_1_data_29C0[16];
 extern const u32 lbl_1_rodata_688[2];
 extern void *Arrange_GetHelpText(u32);
 extern void HelpBox_SetText(void *, void *);
-void *NumberList_Create(void *);
-extern void BenchList_Create(void *);
-extern void *KeptOrder_Clear(void *);
-extern void *PitcherRoleMenu_Create(void *);
 extern void Math_ClearVec4(void *);
 extern void Layout_LoadPoint(void *, s32, u32);
 extern void *HelpBox_New(void *, s32, s32);
 extern void Pane_SetPosXY(void *, f32, f32);
 extern void HelpBox_SetLines(void *, s32);
-#pragma cplusplus on
-extern "C" void NumberText_SetSpacing(void *, s32);
-extern "C" void NumberText_SetValue(void *, s32, s32, s32);
-extern "C" void *NumberText_Create(void *, s32, s32);
-extern "C" void NumberText_SetAlign(void *, s32);
-#pragma cplusplus reset
 extern void HelpBox_SetTextY(void *, s32);
 extern void HelpBox_SetLineSpacing(void *, s32);
 #pragma cplusplus on
-class VObj14 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void *vf14();
-};
 class VObj2495C {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -243,63 +151,23 @@ extern void *Screen_CreatePanel(void *, s32);
 
 #pragma dont_inline reset
 
-void NumberList_ClearLinks(void *);
-void NumberList_RemoveLast(void *);
-void NumberList_GetEnd(void *, void *);
-void NumberList_GetFirst(void *, void *);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
 #pragma push
 #pragma cplusplus on
-class O1FF78 { public: virtual ~O1FF78(); };
-typedef struct {
-    u8 p0[0x2938]; O1FF78 *a[3];
-    u8 p1[0x2ac0 - 0x2944]; O1FF78 *b; O1FF78 *c;
-    u8 p2[0x2bd4 - 0x2ac8]; O1FF78 *d;
-    u8 p3[0x2de4 - 0x2bd8]; O1FF78 *e; O1FF78 *f;
-    u8 p4[0x2ef0 - 0x2dec]; O1FF78 *g;
-    u8 p5[0x30d0 - 0x2ef4]; O1FF78 *h[8]; O1FF78 *h2[8];
-    u8 p6[0x3160 - 0x3110]; O1FF78 *k[40]; O1FF78 *k2[40];
-    u8 p7[0x3b10 - 0x32a0]; O1FF78 *m[2];
-} S1FF78;
 extern "C" void fn_1_E4D1C(void *);
 #define D(x) if (x) { delete x; x = 0; }
 
 #pragma pop
 
-extern u8 screenFiles20228[68];
 void *Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 
-void NumberList_AddLink(void *, void *);
-void *NumberList_CreateLink(void *, void *);
-
-#pragma cplusplus on
-class Obj2102C { public: virtual void vf08(); virtual void vf0C(); virtual void *vf10(); };
-
-#pragma cplusplus reset
-
 #pragma cplusplus on
 
 #pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-#pragma cplusplus on
-
-#pragma cplusplus reset
-extern void PaletteAnim_SetSpeed(void *);
 
 #pragma scheduling off
 
@@ -314,124 +182,22 @@ extern void PaletteAnim_SetSpeed(void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-typedef struct S223C8 {
-    u8 p0[0x2BD0]; void *obj; u8 p2BD4[0x3BF8 - 0x2BD4]; void *a[80]; u16 id[64]; u8 p3DB8[0x40F8 - 0x3DB8];
-    u8 tab[8][0x18]; s32 state; s32 cur; s32 x41C0; u32 x41C4;
-} S223C8;
-
-extern u32 sortPictures2110C[];
-extern void Picture_Load(void *, s32, u32);
-extern void *ListCursor_GetIndex(void *);
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-typedef struct S22DC8 { u8 p0[0x3BA4]; s16 a[40]; u8 n; } S22DC8;
 
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-class V22F44 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
-    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
-    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
-    virtual void vB8(); virtual void vBC(); virtual void vC0(); virtual void vC4();
-    virtual void vC8(); virtual void vCC(); virtual void vD0(); virtual void vD4();
-    virtual void vD8(); virtual void vDC(); virtual void vE0();
-    virtual u16 *vE4(); virtual u8 *vE8(); virtual s32 vEC(); virtual s32 vF0(u8 *);
-    virtual void vF4(); virtual void vF8(); virtual void vFC();
-    virtual u8 *v100(); virtual u8 *v104(); virtual void v108(); virtual void v10C(); virtual void v110();
-    virtual s32 v114(s32); virtual void *v118(s32);
-};
-typedef struct { u8 p[0x14]; } Str22F44;
-typedef struct { u8 p[0x18]; } L22F44;
-typedef struct {
-    u8 p0[0x3ba2]; s16 n; u16 ids[40]; u8 cnt;
-    u8 p1[0x3bf8 - 0x3bf5]; u8 *rec[40]; s32 idx[40]; u16 id[40];
-      Str22F44 names[40];
-    u16 last[40]; L22F44 l[8];
-} S22F44;
-extern "C" void Traits_CopyFromPlayer(void *, void *);
-extern "C" void Traits_Assign(void *, void *);
-extern "C" void NumberList_ClearLinks(void *);
-extern "C" void NumberList_AddLink(void *, void *);
-extern "C" s32 NumberList_GetCount(void *);
-extern "C" void Traits_Destroy(void *, s32);
-extern "C" int Traits_GetPitcherRole(void *);
-extern "C" void Traits_SetPitcherRole(s32, void *);
 
 #pragma use_lmw_stmw reset
 #pragma pop
 
-
-
-int Traits_GetPitcherRole(void *);
-
-extern void Traits_SetPitcherRole(s32, void *);
-void Player_SetPitcherRole(void *arg0, void *arg1);
-
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-class V23420 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32);
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30();
-    virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
-    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
-    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
-    virtual void vB8(); virtual void vBC(); virtual void vC0(); virtual void vC4();
-    virtual void vC8(); virtual void vCC(); virtual void vD0(); virtual void vD4();
-    virtual void vD8(); virtual void vDC(); virtual void vE0(); virtual void vE4(); virtual void vE8();
-    virtual void vEC(); virtual void vF0(); virtual void vF4(); virtual void vF8(); virtual void vFC();
-    virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10C(); virtual void v110();
-    virtual s32 v114(s32);
-};
-typedef struct { u8 p[0x14]; } Str23420;
-typedef struct { u8 p[0x18]; } L23420;
-typedef struct {
-    u8 p0[0x2df0]; u8 sub[4];
-    u8 p1[0x3ba2 - 0x2df4]; s16 n; s16 ids[40]; u8 cnt;
-    u8 p2[0x3c98 - 0x3bf5]; s32 idx[40];
-    u8 p3[0x3d88 - 0x3d38]; Str23420 names[40];
-    s16 last[40]; L23420 l[8];
-    u8 p4[0x41bc - 0x41b8]; s32 sel; s32 mode; s32 cur; s32 row; u8 flag;
-} S23420;
-extern "C" void NumberList_ClearLinks(void *);
-extern "C" void NumberList_AddLink(void *, void *);
-extern "C" s32 NumberList_GetCount(void *);
-extern "C" s32 NumberList_GetAt(void *, u32);
-extern "C" void PitcherRoleMenu_RemoveStarter(void *, s32);
-extern "C" int Traits_GetPitcherRole(void *);
-extern "C" void Traits_SetPitcherRole(s32, void *);
 
 #pragma use_lmw_stmw reset
 #pragma pop
 
 #pragma cplusplus on
-extern "C" void Roster_ListStarters(void *, u8, void *);
-extern "C" void Traits_CopyFromPlayer(void *, void *);
-extern "C" void Traits_Copy(void *, void *);
-extern "C" void Player_SetTraits(void *, void *);
-extern "C" void *PlayerNumberList_Create(void *);
-extern "C" void *PlayerNumberList_Destroy(void *, int);
-extern "C" int PlayerNumberList_GetCount(int *);
-extern "C" s32 PlayerNumberList_GetAt(void *, s32);
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 
@@ -439,34 +205,9 @@ extern "C" s32 PlayerNumberList_GetAt(void *, s32);
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
-extern u8 lbl_1_data_2870[16];
-void *PlayerNumberList_Init(void *);
-
-void *PlayerNumberList_DestroyBase(void *, int);
-extern void Memory_Delete(void*);
-
-int PlayerNumberList_ReadCount(int *arg0);
-
-extern u8 lbl_1_data_2A00[12];
-int Player_IsUsed(void *);
-u8 Player_GetMainPosition(void *);
-u8 fn_1_16EA4(void *);
-void PlayerNumberList_InitBlock(void *);
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
-int PlayerNumberList_Clear(void *);
-void *PlayerNumberList_DestroyBlock(void *, s32);
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 /* Creates the Arrange screen of the team's strategy when the machine plays. */
 s32 StrategyMenu_New(s32 arg0) {
@@ -507,10 +248,8 @@ int StrategyOption_Destroy(int arg0, int arg1) {
 }
 
 extern void __destroy_arr(void *, void *, s32, s32);
-extern void Picture_Destroy(void *, int);
 extern void ListCursor_Destroy(void *, int);
 extern void MenuScreen_Destroy(void *, int);
-extern void Memory_Delete(void *);
 /* Frees the strategy screen. */
 void *StrategyMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -589,7 +328,6 @@ void StrategyMenu_Refresh(void *arg0) {
 }
 #pragma dont_inline off
 #pragma inline_depth(8)
-void Screen_SetState(void *, s32);
 void StrategyMenu_KeepSettings(u8 *arg0);
 void StrategyMenu_Undo(void *arg0);
 void StrategyMenu_DrawCursor(void *a0);
@@ -788,7 +526,6 @@ extern "C" void StrategyMenu_Update(void *arg0) {
 #pragma cplusplus reset
 #pragma inline_depth(smart)
 #pragma dont_inline reset
-
 
 /* Leaves the strategy screen with the settings kept. */
 int StrategyMenu_SelectOption(void *arg0) {
@@ -1016,7 +753,6 @@ extern "C" void StrategyMenu_BuildOptions(void *arg0) {
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
 /* Creates the text that explains the chosen setting. */
 void StrategyMenu_BuildHelp(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
@@ -1055,7 +791,6 @@ void *StrategyMenu_GetSettings(void) {
 }
 
 extern void *lbl_1_data_2B58[];
-extern void Math_CopyVec4_F118(void *, void *);
 void StrategyOption_Draw(void *arg0);
 
 /* Prepares an empty setting of the strategy screen. */
@@ -1089,15 +824,7 @@ void StrategyOption_SetValue(void *arg0, s32 arg1) {
     StrategyOption_Draw(arg0);
 }
 
-extern void Picture_Destroy(void*, int);
-extern void Memory_Delete(void*);
 extern void Picture_SetAutoPos(void *, s32);
-extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, s32);
-extern void Screen_AttachNode(void *, void *);
-extern void ColorNumberLabel_Build(void *);
-extern u8 lbl_1_data_2DB0[64];
-void *ColorNumberLabel_Init(void *);
 
 /* Shows the picture of the value of a setting. */
 void StrategyOption_Draw(void *arg0) {

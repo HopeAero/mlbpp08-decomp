@@ -67,7 +67,6 @@ public:
 };
 #pragma cplusplus reset
 
-
 void CursorFrame_SetStill(s32, s32);
 void Picture_Load(void *, s32, s32);
 
@@ -93,7 +92,6 @@ extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" void Screen_Update(void *);
 extern "C" void CursorFrame_SetStill(s32, s32);
 extern "C" void Screen_SetState(void *, s32);
 extern "C" void *LifeBattingStatsMenu_GetReturnScene(void);
@@ -164,7 +162,6 @@ extern void ScreenBase_OnResume(void);
 extern void UpdateTask_TryCast(void);
 
 #pragma pop
-
 
 void *LifeBattingStatsMenu_Create(void *arg0);
 extern s32 LifeDay_CheckOtherResults(void *);
@@ -257,14 +254,6 @@ void LifeBattingStatsMenu_BuildStep(u8 *arg0) {
 }
 #pragma cplusplus on
 extern "C" void LifeBattingStatsMenu_PlaceCursor(u8 *arg0);
-extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" s32 Input_IsRightPressed(s32);
-extern "C" s32 ListCursor_MoveLeft(void *);
-extern "C" s32 Input_IsLeftPressed(s32);
-extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void Sound_PlayEffect(void *, s32);
-extern "C" void *Engine_GetSound(void);
-extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 LifeStatsGrid_IsMoving(...);
 class O426898 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(s32); };
 class V426898 { public:
@@ -519,7 +508,6 @@ void LifeBattingStatsMenu_Build(void * self_) {
 }
 #pragma pop
 
-
 /* Puts the cursor of the screen of batting statistics on the chosen option. */
 void LifeBattingStatsMenu_PlaceCursor(u8 *arg0) {
     f32 ofs = *(f32 *)(arg0 + 0x30A0) * (f32)ListCursor_GetIndex(arg0 + 0x30B4);
@@ -569,10 +557,6 @@ void *LifeDayGamesMenu_New(s32 arg0) {
     return p;
 }
 
-extern void *lbl_1_data_1355F8[];
-extern void DayGamesMenu_Create(void *);
-extern void *Memory_New(s32);
-extern void Task_Start(void *, s32, s32);
 extern void DayGamesMenu_Release(void *);
 extern s32 LifeSeason_GetDayPart(void);
 extern s32 Life_PlanToday(u8 *);
@@ -639,11 +623,7 @@ s32 fn_1_4273F0(void *arg0) {
     return *(s32*)((u8*)arg0 + 0x2BA8);
 }
 
-extern void *lbl_1_data_1356F0[];
-extern const s32 lbl_1_rodata_2A260[];
 extern void DayGamesMenu_Update(void *);
-extern void DayGamesMenu_RequestFiles(void *);
-extern void fn_1_DA864(void *, void *);
 void LifeDayGamesMenu_Update(void *arg0) {
     DayGamesMenu_Update(arg0);
 }
@@ -734,7 +714,6 @@ extern "C" void LifeOtherDayGamesMenu_RequestFiles(Obj427380 *arg0) {
 }
 #pragma cplusplus reset
 
-extern void DayGamesMenu_Build(void *);
 extern void DayGamesMenu_SetWaitAccept(void *, s32);
 /* Builds the screen with the games of a day the player's team does not play when its files are in. */
 void LifeOtherDayGamesMenu_BuildStep(void *arg0) {
@@ -764,17 +743,8 @@ void *LifeContactMenu_New(s32 arg0) {
 /* Starts the screen of friends and acquaintances. */
 void *LifeContactMenu_Create(void *arg0);
 
-
 #pragma cplusplus on
-extern "C" s32 Input_IsLeftPressed(s32);
-extern "C" s32 Input_IsRightPressed(s32);
-extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" s32 ListCursor_MoveLeft(void *);
-extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" s32 ListCursor_GetIndex(void *);
-extern "C" void *Engine_GetSound(void);
-extern "C" void Sound_PlayEffect(void *, s32);
 extern "C" void Screen_SetState(void *, s32);
 
 #pragma cplusplus on
@@ -790,7 +760,6 @@ extern "C" void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 const s32 lbl_1_rodata_2A260[2] = { 0, 0 };
 u32 lbl_1_data_1354F0[2] = { 0x40021e08, 0x40021e50 };

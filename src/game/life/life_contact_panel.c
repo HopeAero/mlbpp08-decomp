@@ -62,7 +62,6 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #include "unk8003E330.h"
 #include "pair.h"
 
-
 typedef struct S371C { int pad; int a[3]; int n; } S371C;
 
 extern s32 Season_GetCalendar(void);
@@ -72,15 +71,12 @@ struct VObj488 { virtual ~VObj488(); };
 extern void *LifeContactBook_Get(void);
 extern void Screen_AttachNode(void *, void *);
 
-
 extern s32 *LifeContactTabList_FindEntry(void *, u32);
 extern void Memory_Delete(void*);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern s32 ListCursor_GetRow(void *);
 extern s32 ListCursor_GetVisibleRow(void *);
@@ -101,7 +97,6 @@ class C4802DC { public: virtual void v08(); virtual void v0C(); virtual void v10
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 extern void **PanelPictureList_At(void *, u32);
 
@@ -124,18 +119,15 @@ extern "C" { V4809E0 SeasonLayout_GetPicturePosition(s32, s32); void Math_CopyVe
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 class VObj482040 {
@@ -145,7 +137,6 @@ public:
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 class VObj4824A8 {
 public:
@@ -154,15 +145,12 @@ public:
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 /* Gives the list of all the people the player knows, and makes it the first time. */
 void *LifeContactBook_Get(void);
 
 #pragma cplusplus reset
-
 
 /* Tells how many people the player knows. */
 s32 LifeContactBook_GetCount(void *arg0);
@@ -172,14 +160,12 @@ s32 LifeContactBook_GetCount(void *arg0);
 extern "C" void *LifeContactBook_GetAt(void *self, u32 index);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma auto_inline off
 #pragma cplusplus on
 /* The list of events of the calendar: pages of 200 events chained in a ring. */
 extern "C" void *Memory_NewInHeap(int, int);
 #pragma cplusplus reset
-
 
 #pragma auto_inline reset
 
@@ -190,7 +176,6 @@ extern "C" void Memory_Delete(void *);
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 void *LifeContactPanel_Create(void *);
 void LifeContactPanel_SetFullRows(void *, void *);
@@ -355,18 +340,11 @@ extern "C" void LifeContactPanel_Release(u8 *arg0) {
     UpdateTask_End_4B1C(arg0);
 }
 extern "C" void LifeContactPanel_RunSteps(u8 *arg0);
-extern "C" void ScrollBar_SetPosition(void *, s32, s32);
 extern "C" void LifeContactPanel_PlaceCursor(u8 *arg0);
 extern "C" void LifeContactPanel_ShowRows(void *);
-extern "C" s32 ListCursor_MoveLeft(void *);
-extern "C" s32 ListCursor_MoveRight(void *);
-extern "C" void *ListCursor_MoveDown(void *);
-extern "C" s32 Input_IsDownPressed(s32);
 extern "C" void LifeContactPanel_ShowTab(u8 *arg0);
-extern "C" s32 Input_IsUpPressed(s32);
 #pragma opt_propagation off
 extern "C" void fn_1_32EB0(void *);
-extern "C" s32 ListCursor_GetLastVisibleRow(void *);
 extern "C" s32 Input_IsNextTabPressed(s32);
 extern "C" s32 Input_IsPreviousTabPressed(s32);
 struct Item484430 { u8 d[0x6c]; };
@@ -434,7 +412,6 @@ extern "C" void LifeContactPanel_Update(Self484430 *self)
 }
 #pragma opt_propagation reset
 
-
 #pragma cplusplus on
 /* Shows or hides the panel of contacts. */
 extern "C" void LifeContactPanel_SetVisible(void *arg0, s32 arg1) {
@@ -455,7 +432,6 @@ s32 LifeContactPanel_SetLevel(void *self, s32 on) {
     return Pane_SetRoot((u8 *)self + 0x40, on);
 }
 
-extern s32 ListCursor_GetVisibleRow(void *);
 /* Moves the panel of contacts to a place. */
 s32 LifeContactPanel_SetPos(void *self, f32 x, f32 y) {
     return Pane_SetPosXY((u8 *)self + 0x40, x, y);
@@ -629,7 +605,6 @@ void LifeContactPanel_BuildTabs(void *self_) {
     }
     ((s32 (*)())ListCursor_InitLine)(self + 0x1e00, LifeContactTabList_GetCount((int *)(self + 0x2a84)), 1, 0);
 }
-
 
 #pragma dont_inline on
 /* Gives the group of contacts of one tab. */
@@ -818,7 +793,6 @@ void LifeContactPanel_ShowFace(u8 *self, void *obj, s32 idx) {
 }
 #pragma use_lmw_stmw reset
 
-
 /* Tells how many people a group of contacts has. */
 int LifeContactGroup_GetCount(int *arg0) {
     return LifeContactGroup_ReadCount(arg0);
@@ -888,7 +862,6 @@ extern "C" void LifeContactPanel_ShowRows(void *arg0) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 /* Gives one person of a group of contacts. */
 s32 *LifeContactGroup_GetAt(void *arg0, u32 arg1) {
@@ -1186,11 +1159,6 @@ struct Screen4859CC {
     int steps[1];               /* 0x2BD8 */
 };
 extern "C" {
-void Math_ClearVec4(void *);
-V4809E0 Vec_Subtract(const V4809E0 *, const V4809E0 *);
-int ListCursor_GetIndex(void *);
-s32 ListCursor_GetRow(void *);
-s32 ListCursor_GetVisibleRow(void *);
 s32 *LifeContactTabList_GetAt(void *, u32);
 int LifeContactGroup_GetCount(int *);
 s32 *LifeContactGroup_GetAt(void *, u32);
@@ -1246,7 +1214,6 @@ extern "C" void LifeContactPanel_StepPlaceFaces(u8 *arg0) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 void fn_1_485C58(void) {}
 
@@ -1432,7 +1399,6 @@ void *LifeContactGroup_Init(void *arg0) {
     return arg0;
 }
 
-extern void *lbl_1_data_13B8C0[];
 int LifeContactGroup_Clear(void *);
 void *LifeContactGroup_DestroyBlock(void *, s32);
 /* Empties a group of contacts and deletes it. */
@@ -1571,7 +1537,6 @@ extern "C" void *LifeContactTabList_DestroyBlock(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void Pane_Create(void *);
 #pragma cplusplus on
 
 extern "C" void UpdateTask_TryCast(void);

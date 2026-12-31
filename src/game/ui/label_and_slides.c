@@ -11,12 +11,9 @@ extern int Text_GetLength(u8 *, u16 *);
 extern void Label_PlaceLetters(void *, void *, s32);
 extern void Picture_SetLinearFilter(void *, s32);
 
-
 #pragma dont_inline on
 
-
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -25,7 +22,6 @@ extern void Picture_SetLinearFilter(void *, s32);
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus reset
 
@@ -52,9 +48,7 @@ struct fn_1_1B4D8C_cls {
 };
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 extern void *Label_SetFont(void *, s32);
 #pragma use_lmw_stmw on
@@ -104,7 +98,6 @@ extern "C" u32 Text_UseColor(u8 *arg0, s32 arg1);
 #pragma function_align reset
 
 #pragma ppc_iro_level reset
-
 
 extern "C" s32 FileData_LoadTexture();
 
@@ -355,14 +348,7 @@ extern "C" u16 Label_GetLetterPlace(u8 *arg0, u16 arg1) {
     return arg1;
 }
 
-extern const u16 lbl_1_rodata_14CEE;
-extern const u16 lbl_1_rodata_14CF0;
-extern const u16 lbl_1_rodata_14CF2;
-extern const u16 lbl_1_rodata_14CF4;
-
-
 #pragma cplusplus reset
-
 
 #pragma auto_inline off
 #pragma auto_inline reset
@@ -381,10 +367,8 @@ void Text_ClearColors(u8 *arg0);
 /* Notes a colour the text needs and gives its place in the list. */
 u32 Text_UseColor(u8 *arg0, s32 arg1);
 
-
 #pragma dont_inline off
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -401,14 +385,11 @@ u32 Text_UseColor(u8 *arg0, s32 arg1);
 
 #pragma peephole reset
 
-
 #pragma peephole reset
-
 
 #pragma dont_inline reset
 
 #pragma cplusplus on
-
 
 struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
@@ -418,31 +399,30 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma scheduling reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline off
 #pragma dont_inline reset
 
-
 #pragma optimize_for_size reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+#pragma dont_inline on
+#pragma dont_inline reset
+
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -450,39 +430,24 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-
-#pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
@@ -492,12 +457,9 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw off
-
 

@@ -19,20 +19,13 @@ extern void SurfBuilder_Clear(void *);
 extern void* lbl_1_data_13C8F8[68];
 s32 Life_GetSpouse(void);
 
-
 extern void Screen_AttachNode(void *, void *);
 extern void *Memory_New(u32);
-
-
-extern void Memory_Delete(void *);
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
-extern void* Memory_New(u32);
 extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, s32);
 extern void Screen_AttachNode(void *, void *);
 #pragma cplusplus on
 struct V498FA8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(void *); };
@@ -41,19 +34,14 @@ struct S499050 { u8 pad0[0xE0]; V499050 *obj; };
 #pragma cplusplus reset
 extern void *lbl_1_data_13CA60[];
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -129,7 +117,6 @@ extern "C" void LifePlacePicture_Build(u8 *self, s32 arg1) {
     LifePlacePicture_SetPlace(self, arg1);
 }
 
-
 /* Chooses the place shown behind a talk; one of them changes with the wife. */
 extern "C" void LifePlacePicture_SetPlace(u8 *arg0, s32 arg1) {
     s32 anim;
@@ -178,7 +165,6 @@ extern "C" void LifePlacePicture_SetPlace(u8 *arg0, s32 arg1) {
 
 #pragma dont_inline reset
 
-extern void* lbl_1_data_13C8F8[68];
 /* Gives the file with the picture of one place. */
 void *LifePlacePicture_GetFile(s32 arg0) {
     return lbl_1_data_13C8F8[arg0];

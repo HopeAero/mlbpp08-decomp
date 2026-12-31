@@ -1,13 +1,11 @@
 /* Functions from 0x00166758 to 0x00166D88 of ovl_main. */
 #include "common.h"
 
-
 typedef struct Obj16693C {
     u8 pad0[0x2f0];
     f32 v2f0[4];
     f32 v300[4];
 } Obj16693C;
-
 
 extern void Memory_Delete(void*);
 extern void Shadow_SetGroundHeight(void *, f32);
@@ -62,10 +60,8 @@ extern "C" void Shadow_SetFlatten(void *, s32);
 extern "C" const f32 lbl_1_rodata_12E18[];
 #pragma cplusplus reset
 
-
 extern int Node3D_GetRotation(void *);
 extern int Node3D_GetPosition(void *);
-extern const f32 lbl_1_rodata_12E14;
 #pragma cplusplus on
 /* Shows or hides the ball of the menus, with its shadow if it has one. */
 extern "C" void MenuBall_SetVisible(VObj16683C *arg0, int arg1) {
@@ -252,18 +248,14 @@ extern "C" int MenuBall_Init(Obj166C44 *arg0, s32 arg1, s32 arg2) {
 }
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-extern const f32 lbl_1_rodata_12E14;
 const f32 lbl_1_rodata_12E18[2] = { 0.5f, 0.0f };
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -297,9 +289,7 @@ static inline void setCatcherGear(u8 *p, s32 value) {
     }
 }
 
-
 extern void *FileData_LoadModel(s32, s32);
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -310,63 +300,46 @@ extern void *FileData_LoadModel(s32, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
-extern "C" VObj16683C *RenderState_Create(void);
-extern "C" void RenderState_SetLighting(void *, int);
-extern "C" void RenderState_SetCulling(void *, int);
-extern "C" void ModelNode_SetShaderMode(void *, int);
 extern "C" void *FileData_LoadModel(s32, s32);
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 void BatModel_SetType();
 
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
+#pragma opt_propagation off
+#pragma opt_propagation reset
 
 #pragma opt_propagation off
 #pragma opt_propagation reset
 
-
-#pragma opt_propagation off
-#pragma opt_propagation reset
-
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 extern u32 lbl_1_data_267F8[14];
 extern void *FileData_LoadTexture(s32, u32);
@@ -408,7 +381,6 @@ s32 BatModel_GetType(void *arg0) {
 #pragma dont_inline reset
 #pragma auto_inline reset
 
-
 #pragma cplusplus on
 class BatPart {
 public:
@@ -438,21 +410,16 @@ public:
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline on
-
 
 extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma push
 #pragma inline_depth(0)

@@ -6,7 +6,6 @@ extern "C" void Math_ClearVec4(void *);
 extern "C" void Layout_LoadPoint(void *, s32, s32);
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 struct VObj532A4 {
     virtual void vf08(s32);
@@ -273,7 +272,6 @@ s32 TeamFlag_GetMode(void *arg0) {
 }
 
 struct HomeStadiumScene *HomeStadiumMenu_Create(struct HomeStadiumScene *);
-void Task_Start(void*, void*, s32);
 /* Creates the Home Stadium screen for the scene manager. */
 void* HomeStadiumMenu_New(void* arg0) {
     void* p = Memory_New(0x55B0);
@@ -332,12 +330,10 @@ typedef struct HomeStadiumScene {
     u8 pad55AC[4];            /* 0x55AC */
 } HomeStadiumScene;
 
-
 #pragma use_lmw_stmw on
 /* Creates the home stadium screen and lists the stadiums that can be chosen. */
 HomeStadiumScene *HomeStadiumMenu_Create(HomeStadiumScene *s);
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -350,16 +346,13 @@ HomeStadiumScene *HomeStadiumMenu_Create(HomeStadiumScene *s);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 

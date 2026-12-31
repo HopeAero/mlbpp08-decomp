@@ -1,12 +1,10 @@
 /* Functions from 0x8000AC60 to 0x8000AE4C. */
 #include "common.h"
 
-
 extern void *lbl_80145EE8[];
 extern s32 lbl_8031AA70;
 extern void UpdateTask_Create(void*);
 extern void Memory_Delete(void*);
-
 
 #pragma cplusplus on
 class VObj8000AD2C {
@@ -20,20 +18,15 @@ struct Obj8000AD2C {
 };
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
-struct Sprite_800083DC; struct Sprite_800083DC *SurfBuilder_Init(struct Sprite_800083DC *, s32);
-
+struct Sprite_800083DC; 
 
 void Node_Detach(void *);
 
 void Node_Detach(void *arg0);
-
 
 struct Node_800083DC;
 typedef struct Head_800083DC { void *vtbl; struct Node_800083DC *next; struct Node_800083DC *prev; } Head_800083DC;
@@ -62,13 +55,10 @@ typedef struct Sprite_800083DC {
 #pragma always_inline on
 #pragma optimize_for_size off
 #pragma function_align 4
-extern "C" Sprite_800083DC *SurfBuilder_Init(Sprite_800083DC *self, s32 capacity);
 #pragma cplusplus reset
 #pragma pop
 
-
 extern void Memory_Delete(void *);
-
 
 f32 fn_8000AC60(void) { return 0.0f; }
 
@@ -86,7 +76,6 @@ void* fn_8000AC7C(void** arg0) {
 }
 
 extern void UpdateTask_Destroy(void*, s32);
-extern void Memory_Delete(void*);
 void* fn_8000ACC4(void* arg0, s32 arg1) {
     if (arg0 != 0) {
         lbl_8031AA70--;
@@ -174,12 +163,10 @@ s32 FlipSprite_GetAge(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18C);
 }
 
-
 #pragma push
 #pragma dont_inline on
 void *FlipSprite_Init(void *arg0);
 #pragma pop
-
 
 /* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */
 extern void UpdateTask_TryCast(void);
@@ -187,11 +174,8 @@ extern void UpdateTask_OnMessage(void);
 void *lbl_80145EE8[8] = { 0, 0, (void *)fn_8000ACC4, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)UpdateTask_Update, (void *)UpdateTask_End, 0 };
 /* fixes the file offsets and coded constants of a material block just after loading it */
 
-
 void* Memory_New(s32);
 
-
 /* reads the display list of a mesh and notes, for every vertex number, which bone matrix it uses */
-
 
 s32 lbl_8031AA70;

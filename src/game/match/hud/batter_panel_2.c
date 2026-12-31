@@ -36,7 +36,6 @@ extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerPostseasonStats;
 extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 
-
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
@@ -60,20 +59,15 @@ extern void Picture_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern u8 *gMatch;
 extern void *Memory_New(u32);
-extern void *Task_Start(void *, void *, s32);
 extern void *Button_Create(void *, void *);
 extern void Pane_SetPosXY(void *, f32, f32);
 extern void *ScoreCard_Create(void *);
 extern void *lbl_1_data_9570[];
 extern void *gScoreCard[2];
-extern void *lbl_1_data_9538[];
 void *SkillStrip_Create(void *);
 void SkillStrip_Build(void *, void *);
 void Pane_Create(void *);
 void Picture_Create(void *);
-extern void Picture_Destroy(void *, s32);
-extern void Memory_Delete(void*);
-extern u8 *gAtBat;
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -85,7 +79,6 @@ extern u8 *gAtBat;
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma inline_depth(0)
@@ -94,11 +87,9 @@ extern u8 *gAtBat;
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -116,13 +107,11 @@ extern u8 *gAtBat;
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern s32 Match_IsHomeRunMode(void);
 extern void *SurfBuilder_Create(s32);
 extern void SurfBuilder_AddGroup(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern s16 *Layout_GetPlace(s32, s32);
-extern void Pane_SetPosXY(void *, f32, f32);
 extern void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus on
@@ -136,22 +125,15 @@ extern "C" void Picture_SetData(void *, void *);
 #pragma cplusplus on
 #pragma dont_inline on
 
-
 #pragma cplusplus reset
 
-
-void Pane_Destroy(void *, s32);
-void Picture_Destroy(void *, s32);
-void Memory_Delete(void *);
 #pragma cplusplus on
 class V8AFF4 { public: virtual ~V8AFF4(); };
 #define D(off) if (*(V8AFF4 **)(s + off) != 0) { delete *(V8AFF4 **)(s + off); *(V8AFF4 **)(s + off) = 0; }
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -164,7 +146,6 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -186,13 +167,11 @@ class V8AFF4 { public: virtual ~V8AFF4(); };
 extern "C" s32 MatchLoad_IsOnField(u32);
 #pragma cplusplus reset
 
-
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
 #pragma legacy_struct_alignment on
 #pragma legacy_struct_alignment reset
-
 
 /* Prepares the empty strip of abilities. */
 void *SkillStrip_Create(void *arg0) {
@@ -256,7 +235,6 @@ struct Player_8CBC8 {
 extern "C" s32 Practice_IsFielding(void);
 extern "C" s32 Practice_IsBaserunning(void);
 extern "C" s32 Practice_IsPitching(void);
-extern "C" s32 MatchLoad_IsOnField(u32);
 extern "C" s32 Font_GetLetterWidth(s32, s32);
 extern "C" u16 *Text_GetPlateResultWord(s32);
 extern "C" s16 *Layout_GetPlace(s32, s32);
@@ -412,7 +390,6 @@ extern "C" void SkillStrip_Refresh(Strip_8CBC8 *self, u32 type) {
 #pragma cplusplus reset
 #pragma function_align reset
 
-
 extern u8 gQuickPlaySpeed[8];
 int QuickPlay_GetSpeed(void);
 /* Gets the speed at which the quick play goes: 1 solves each batter at once, 6 is the slowest. */
@@ -420,12 +397,8 @@ int QuickPlay_GetSpeed(void) {
     return gQuickPlaySpeed[0];
 }
 
-extern void *lbl_1_data_9538[];
 void *SkillStrip_Create(void *);
 void SkillStrip_Build(void *, void *);
-extern void Picture_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
-extern void *SurfBuilder_Build(void *, s32);
 #pragma cplusplus on
 extern "C" void *SurfBuilder_Create(s32);
 /* Shows or hides the strip of abilities. */
@@ -448,7 +421,6 @@ struct Strip_8D1E4 {
     void *text;                 /* 0x200 */
     s32 source;                 /* 0x204 */
 };
-extern "C" s32 MatchLoad_IsOnField(u32);
 extern "C" const u32 lbl_1_rodata_14CE8;
 extern "C" void *Label_Add(void *, s32, u16);
 /* hangs the strip from its parent and loads its image */
@@ -486,7 +458,6 @@ extern "C" void SkillStrip_Build(void *arg0, void *parent) {
     ((s32 (*)(s32, s32))SkillStrip_SetVisible)((s32)(self), (s32)(0));
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 class Icon_8D42C {

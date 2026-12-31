@@ -58,7 +58,6 @@ static s32 sIds13CEA8[4] = {0x400007D4, 0x400006D0, 0x400006D0, 0x400008D8};
 static Pair13CE90 sOriginPair13CE90 = {0x40000070, 0};
 static Pair13CE90 sPositionPair13CE90 = {0x40000074, 0x40000078};
 
-
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
 #pragma force_active reset
@@ -73,13 +72,10 @@ public:
 #pragma cplusplus reset
 void *Life_GetPlayerRecord(void);
 
-
 extern void *LifeProfileSheet_Create(void *);
 extern void LifeProfileSheet_Build(void *, s32);
 extern s32 lbl_1_bss_1DA3C;
 
-
-extern void Memory_Delete(void *);
 typedef struct Unk4A2C8C {
     u32 year : 8;
     u32 month : 4;
@@ -95,8 +91,6 @@ extern Unk4A2C8C *Life_GetTitleEntry(s32);
 #pragma use_lmw_stmw reset
 
 extern void Pane_Create(void *);
-extern void Pane_Destroy(void *, s32);
-
 
 #pragma dont_inline reset
 
@@ -104,27 +98,20 @@ extern void Pane_Destroy(void *, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus reset
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -134,8 +121,6 @@ struct VObjDel49CF90 { virtual ~VObjDel49CF90(); };
 
 #pragma cplusplus reset
 
-
-extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -148,24 +133,15 @@ extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma ppc_iro_level reset
 
-
-extern s32 Pane_SetRoot();
-
-
-extern s32 Pane_SetPos();
-
-
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 extern void *lbl_1_data_13CEC8[];
 void LifeTraitRowHolder_InitNull(int *);
@@ -212,7 +188,6 @@ extern void LifeYearRowHolder_Init(int *, int);
 extern void LifePrizeRowHolder_Init(int *, int);
 extern void *LifeProfileSheet_Create(void *);
 extern void LifeProfileSheet_Build(void *, s32);
-extern s32 lbl_1_bss_1DA3C;
 extern void LifeYearRowHolder_Set(void *, void *);
 extern void *LifeYearRowHolder_Access(void *);
 /* Leaves empty the place that keeps a row of the profile. */

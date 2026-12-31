@@ -18,7 +18,6 @@ void PaletteCopy_SetColor(void *, s32, const u8 *);
 void MiiSlot_MakeColors(void *);
 void PaletteCopy_Init(void *);
 
-
 #ifndef E64_OBJ_DEF
 #define E64_OBJ_DEF
 #endif
@@ -29,21 +28,15 @@ extern u8 gMem2Heap[32];
 extern void *Heap_Alloc(void *, s32, s32);
 extern void Memory_Free(void *);
 
-
-extern void Memory_Delete(void *);
-
 #pragma scheduling off
 #pragma scheduling reset
-
 
 #pragma scheduling reset
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma scheduling reset
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -57,7 +50,6 @@ extern void Memory_Delete(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #define I(o) (*(s32 *)(self + (o)))
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -65,21 +57,15 @@ extern void Memory_Delete(void *);
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -87,18 +73,13 @@ extern void Memory_Delete(void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -111,7 +92,6 @@ extern void MiiTeam_BuildPlayer(void *, s32, s32, s32);
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 extern u8 *gGameState;
 extern u8 *gMatch;
@@ -262,12 +242,9 @@ __declspec(noinline) u32 fn_1_DB7DC(void *p) { return (*(u32 *)((u8 *)p + 0xE0) 
 
 __declspec(noinline) u32 fn_1_DB7E8(void *p) { return (*(u32 *)((u8 *)p + 0xE0) >> 22) & 0x1F; }
 
-
 s32 MiiSlot_CreateMemory(void *arg0, s32 arg1, s32 arg2);
 
-
 s32 RFLGetAdditionalInfo(void *, s32, s32, s32);
-
 
 #pragma opt_dead_assignments off
 #pragma opt_dead_assignments reset
@@ -340,10 +317,8 @@ struct DemoDC44C {
 #pragma pop
 #pragma cplusplus reset
 
-
 #pragma function_align 4
 #pragma function_align reset
-
 
 extern void Memory_Delete(void*);
 #pragma scheduling 750
@@ -779,5 +754,4 @@ __declspec(section ".rodata") DBD8Pair lbl_1_rodata_DBD8[] = {
     { 57369, 188 }, { 57370, 189 }, { 57371, 190 }, { 57372, 191 },
     { 57384, 192 }, { 65535, 65535 }
 };
-
 

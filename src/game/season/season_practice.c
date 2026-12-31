@@ -72,15 +72,12 @@ public:
 #pragma cplusplus reset
 extern void Pane_SetRoot(void *, int);
 
-
 extern void Pane_Destroy(void *, int);
 extern void Memory_Delete(void *);
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -107,7 +104,6 @@ extern void *Memory_New(u32);
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
@@ -118,14 +114,9 @@ extern "C" void SeasonPracticeArrow_Start(VObjB *);
 
 #pragma cplusplus reset
 
-
-extern void Memory_Delete(void *);
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -141,18 +132,11 @@ extern void Memory_Delete(void *);
 
 extern void Pane_Create(void*);
 
-extern void Pane_Destroy(void *, int);
-
-extern void Pane_SetRoot(void *, int);
-
-
 #pragma cplusplus on
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -167,15 +151,8 @@ extern void Pane_SetRoot(void *, int);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -184,6 +161,9 @@ extern void Pane_SetRoot(void *, int);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -193,7 +173,6 @@ extern void Pane_SetRoot(void *, int);
 
 #pragma dont_inline reset
 #pragma opt_propagation reset
-
 
 #pragma dont_inline on
 
@@ -226,7 +205,6 @@ typedef struct { u8 pad[8]; u8 l1[12][0x18]; u8 l2[0x2c][0x18]; } S6B8148;
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
@@ -254,7 +232,6 @@ typedef struct { u8 pad[8]; u8 l1[12][0x18]; u8 l2[0x2c][0x18]; } S6B8148;
 
 int Friendship_GetLevel(u16, u16);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -266,16 +243,6 @@ int Friendship_GetLevel(u16, u16);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma scheduling off
-
-#pragma scheduling reset
-
 
 #pragma dont_inline on
 
@@ -285,11 +252,17 @@ int Friendship_GetLevel(u16, u16);
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma scheduling off
+
+#pragma scheduling reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 extern s32 Friendship_GetPoints(s32, s32);
 
@@ -299,13 +272,10 @@ extern s32 Friendship_GetPoints(s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
@@ -319,9 +289,7 @@ extern s32 Friendship_GetPoints(s32, s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 #pragma use_lmw_stmw on
@@ -329,7 +297,6 @@ extern s32 Friendship_GetPoints(s32, s32);
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
-
 
 #pragma fp_contract off
 #pragma global_optimizer off
@@ -342,7 +309,6 @@ extern s32 Friendship_GetPoints(s32, s32);
 
 #pragma global_optimizer reset
 #pragma fp_contract reset
-
 
 #pragma opt_common_subs off
 
@@ -350,12 +316,10 @@ extern s32 Friendship_GetPoints(s32, s32);
 
 #pragma cplusplus on
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma opt_lifetimes off
 
@@ -363,7 +327,6 @@ extern s32 Friendship_GetPoints(s32, s32);
 
 #pragma opt_lifetimes reset
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
@@ -559,7 +522,6 @@ int Friendship_GetLevel(u16 arg0, u16 arg1) {
 }
 #pragma opt_optimizecontrolflow reset
 
-
 #pragma dont_inline on
 #pragma function_align 4
 #pragma opt_propagation off
@@ -567,15 +529,9 @@ int Friendship_GetLevel(u16 arg0, u16 arg1) {
 #pragma function_align reset
 #pragma dont_inline reset
 
-
 extern void *SeasonPracticeManager_GetRecord(void *, u32);
 
-
 #pragma cplusplus reset
-
-
-extern void* SeasonPracticeManager_Get(void);
-
 
 extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);

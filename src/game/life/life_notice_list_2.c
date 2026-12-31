@@ -1,7 +1,6 @@
 /* Functions from 0x004BD37C to 0x004BF770 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-
 #pragma cplusplus on
 struct L4BDE78_Del { virtual ~L4BDE78_Del(); };
 #pragma cplusplus reset
@@ -14,19 +13,11 @@ struct V4BE668 { virtual void v0(); virtual void v1(); virtual void v2(); virtua
 extern void Memory_Delete(void*);
 extern void Screen_AttachNode(void *, void *);
 
-
-extern void Memory_Delete(void*);
-
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
-extern void *Memory_New(int);
-
-
-extern void Screen_AttachNode(void *, void *);
 void *LifeNoticeList_Create(void *);
 #pragma cplusplus on
 struct V4BDBC0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(); };
@@ -381,7 +372,6 @@ extern "C" void LifeNoticeList_Draw(void *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma opt_propagation reset
-
 
 /* Gives the entry before this one in the list of notices. */
 int LifeNoticeEntryListNode_GetPrevious(int* arg0) { return arg0[1]; }

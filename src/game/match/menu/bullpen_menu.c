@@ -40,7 +40,6 @@ extern void SurfBuilder_AddFromFile(void *, s32, s32);
 extern void *SurfBuilder_Build(void *, s32);
 extern void Picture_SetData(void *, void *);
 extern void __destroy_arr(void *, void *, s32, s32);
-extern u8 *Match_GetChangeState(void);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *Picture_Create(void *);
 extern void Picture_Destroy();
@@ -90,7 +89,6 @@ extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 extern const u16 lbl_1_rodata_14CF4;
 extern void *Pane_Create(void *);
 
-
 typedef struct Unk24DEB0SubVTable {
     u8 pad0[0x10];
     void (*unk10)(void *, s32);
@@ -99,7 +97,6 @@ typedef struct Unk24DEB0SubVTable {
 typedef struct Unk24DEB0Sub {
     Unk24DEB0SubVTable *vtable;
 } Unk24DEB0Sub;
-
 
 extern void MenuScreen_ShowSheet(void *);
 extern void MenuScreen_HideSheet(void *);
@@ -115,7 +112,6 @@ extern void BullpenMenu_UpdateDirtyFlag(void *);
 extern void *GameRoot_GetFrontLayer(void);
 extern Unk24DEB0Sub *CursorFrame_New(void *, s32);
 extern void CursorFrame_SetStill(void *, s32);
-
 
 extern void Slide_Destroy(void *, s32);
 extern void Memory_Delete(void *);
@@ -137,7 +133,6 @@ extern void Pane_SetPos(void *);
 #pragma dont_inline reset
 #pragma auto_inline off
 
-
 #pragma dont_inline off
 #pragma auto_inline off
 
@@ -147,7 +142,6 @@ extern void Pane_SetPos(void *);
 #pragma dont_inline reset
 
 #pragma function_align 4
-
 
 #pragma dont_inline off
 #pragma auto_inline off
@@ -179,7 +173,6 @@ extern void Pane_SetPos(void *);
 #pragma function_align reset
 
 #pragma dont_inline reset
-
 
 /* How good a pitcher is for a pitching job: the start of CpuSub_RateWarmUp and CpuSub_RateReliever. */
 
@@ -189,19 +182,12 @@ extern void Pane_SetPos(void *);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
-
-
-
-
-
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma push
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-
 
 #pragma dont_inline off
 #pragma use_lmw_stmw on
@@ -215,7 +201,6 @@ extern void Pane_SetPos(void *);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -226,16 +211,12 @@ extern void Pane_SetPos(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
@@ -265,7 +246,6 @@ extern void Pane_SetPos(void *);
 
 #pragma ppc_iro_level reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
@@ -275,7 +255,6 @@ extern void Pane_SetPos(void *);
 
 #pragma dont_inline off
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -284,14 +263,11 @@ extern void Pane_SetPos(void *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma opt_propagation off
 #pragma opt_propagation reset
-
 
 #pragma dont_inline on
 
@@ -301,12 +277,8 @@ extern void Pane_SetPos(void *);
 #pragma opt_propagation reset
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
-
-void Picture_SetData(void *, void *);
-
 
 #pragma cplusplus on
 
@@ -322,7 +294,6 @@ void Picture_SetData(void *, void *);
 
 #pragma cplusplus reset
 
-
 extern void *Task_Start(void *, void *, int);
 
 #pragma dont_inline on
@@ -331,9 +302,7 @@ extern void *Task_Start(void *, void *, int);
 
 #pragma scheduling reset
 
-
 extern void *SurfBuilder_Create(s32);
-
 
 #pragma dont_inline on
 
@@ -343,7 +312,6 @@ extern void *SurfBuilder_Create(s32);
 
 #pragma opt_optimizecontrolflow reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -358,29 +326,24 @@ extern void *SurfBuilder_Create(s32);
 
 #pragma dont_inline reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
-
 
 typedef struct { s32 x0; s32 x4; s32 x8; u8 padC[5]; u8 b11; u8 pad12[2]; void *x14; } P241B34;
 #define C241B34(p) ((P241B34 *)TeamPicker_GetEntry(p))
 #pragma opt_common_subs off
 
 #pragma opt_common_subs reset
-
 
 #pragma cplusplus on
 extern "C" void Pane_SetClipping(void *, s32);
@@ -395,20 +358,13 @@ extern "C" void Pane_SetRect(void *, void *);
 
 extern void Picture_Load(void *, s32, s32);
 
-
 #pragma use_lmw_stmw reset
 
 extern void (Pane_SetPos)(void *);
 
 #pragma cplusplus reset
 
-
-extern void Math_ClearVec4(void *);
-extern void Layout_LoadPoint(void *, s32, s32);
-
-
 #pragma dont_inline on
-
 
 #pragma optimize_for_size off
 
@@ -433,7 +389,6 @@ void *ListCursor_MoveLeft(void *);
 
 void *ListCursor_MoveRight(void *);
 
-
 #pragma cplusplus on
 extern "C" {
 void Pane_GetWorldPos(void *, void *);
@@ -446,16 +401,12 @@ extern void *Screen_GetTransitions(void *);
 extern void SlideGroup_Add(void *, void *);
 extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 
-
 #pragma cplusplus reset
 }
 #pragma cplusplus reset
 
-
-extern void *Memory_New(u32);
 extern void *BullpenMenu_Create(void *);
 extern void Node3D_Init(void *);
-
 
 #pragma push
 /* The next two belong right after CpuSub_RatePinchHitter, in the original file that comes before the text
@@ -463,13 +414,11 @@ extern void Node3D_Init(void *);
  * constants NameText_PlaceLetters uses. Move them back when splitting. */
 #pragma cplusplus on
 
-
 /* TeamCell_Build belongs right after TeamCell_CreateOtherIn; same reason as below. */
 #pragma cplusplus on
 extern "C" s16 *Layout_GetPlace(s32, s32);
 extern "C" void Pane_SetPosXY(void *, f32, f32);
 /* CpuSub_PickPinchRunners belongs right before CpuSub_PickPinchRunner; same reason as below. */
-
 
 #pragma dont_inline off
 #pragma use_lmw_stmw on
@@ -478,8 +427,6 @@ extern "C" void Pane_SetPosXY(void *, f32, f32);
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 /* CpuSub_PickWarmUps and its tables belong right before CpuSub_PickWarmUp; same reason as below. */
-
-
 
 #pragma dont_inline off
 #pragma use_lmw_stmw on
@@ -792,7 +739,6 @@ extern "C" void BullpenMenu_Release(u8 *self) {
     LineupMenu_Release(self);
 }
 
-
 extern "C" void MenuScreen_Refresh(void *);
 extern "C" s32 SuccessMatch_GetOccasion(void);
 extern "C" void Sound_PlayMusic(void *, s32, s32);
@@ -935,10 +881,7 @@ extern "C" void BullpenMenu_HideSheet(Unk248778 *arg0) {
 #pragma opt_propagation off
 void *Engine_GetSound(void);
 void Sound_PlayEffect(void *, s32);
-void ListCursor_SetIndex(void *, s32);
 s32 ListCursor_GetIndex(void *);
-void *ListCursor_MoveLeft(void *);
-void *ListCursor_MoveRight(void *);
 void BullpenMenu_FillStatsPanel(u8 *arg0);
 void BullpenMenu_UpdateDirtyFlag(void *arg0);
 s32 BullpenMenu_HasChanges(void *arg0);
@@ -1249,7 +1192,7 @@ class C2477C4 { public: virtual void a0(); virtual void a1(); virtual void a2();
 #undef W
 #define W(o) (*(s32 *)(self + (o)))
 #define PB (*(u8 **)(self + 0x4BD0))
-extern "C" { s32 Input_GetSidePort(void); s32 Input_IsUpPressed(s32); s32 Input_IsDownPressed(s32); s32 Input_IsRightPressed(s32); s32 Input_IsLeftPressed(s32); s32 Input_IsAcceptPressed(s32); s32 Input_IsCancelPressed(s32); s32 Input_IsDataPressed(s32); s32 Input_IsDeletePressed(s32); s32 ListCursor_DidWrap(void *); void ListCursor_SetVisiblePlace(void *, s32, s32); }
+extern "C" { void ListCursor_SetVisiblePlace(void *, s32, s32); }
 #pragma dont_inline on
 #pragma opt_propagation off
 /* Handles controller input while selecting between the two bullpen warm-up slots. */
@@ -1363,7 +1306,6 @@ extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 s32 MatchSub_IsFielding(void);
 /* Undoes unsaved bullpen warm-up changes and rebuilds the reliever and warm-up displays. */
 void BullpenMenu_ResetChanges(u8 *arg0) {
@@ -1398,7 +1340,6 @@ void BullpenMenu_ResetChanges(u8 *arg0) {
 extern "C" {
 void Math_ClearVec4(void *);
 void Math_CopyVec4_F118(void *, void *);
-void Pane_GetWorldPos(void *, void *);
 void Pane_SetPosXY(void *, f32, f32);
 void CursorFrame_SetSize(void *, f32, f32);
 void CursorFrame_SetSizeKind(void *, s32);
@@ -1528,7 +1469,6 @@ static void initVec4_248280(f32 *v) {
     v[3] = 1.0f;
 }
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 /* Routes a top tab selection on the bullpen screen to the match or another substitution screen. */
@@ -1887,7 +1827,6 @@ extern "C" void BullpenMenu_BuildWarmupPanel(void *arg0) {
     ListCursor_SetHorizontalMode(self->pickCursor, 0);
 }
 
-
 /* Builds the pitcher summary panel showing name, ERA, pitch speed, grades, throwing style, and pitch chart. */
 extern "C" void BullpenMenu_BuildStatsPanel(u8 *self, void *parent) {
     s16 *v;
@@ -2010,10 +1949,8 @@ extern "C" void BullpenMenu_FillRelieverList(void * self_) {
     }
 }
 
-
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
-
 
 extern "C" s32 FormIcon_GetFrame(...);
 extern "C" s32 FormIcon_SetFrame(...);
@@ -2064,7 +2001,6 @@ void BullpenMenu_FillWarmupSlots(void * self_) {
     }
 }
 #pragma opt_propagation reset
-
 
 #pragma cplusplus on
 extern "C" s32 BullpenMenu_GetSelectedPlayer(void *);

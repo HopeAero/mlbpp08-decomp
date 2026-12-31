@@ -16,7 +16,6 @@ extern void *FileData_LoadPalette(s32, s32);
 extern __declspec(section ".rodata") s32 lbl_1_rodata_421E8[];
 void Pane_SetPos(void *, void *);
 
-
 void *Pane_Create(void *);
 void Memory_Delete(void *);
 typedef struct { u32 x, y, z; } Vec69F8A8;
@@ -52,16 +51,13 @@ typedef struct OptionValues {
     s32 colors[1];           /* 0x408 */
 } OptionValues;
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -74,26 +70,19 @@ struct V69A464Obj { virtual void vf8(s32); };
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 
-
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
-
 
 extern __declspec(section ".rodata") s32 gBalanceTierThresholds[];
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -104,7 +93,6 @@ extern __declspec(section ".rodata") s32 gBalanceTierThresholds[];
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 extern void Screen_AttachNodeAt(void);
 extern void Node_SetVisible(void);
@@ -121,73 +109,43 @@ extern void Pane_EndClip(void);
 extern s32 lbl_1_rodata_421E8[4];
 extern s32 gBalanceTierThresholds[4];
 
-
 #pragma fp_contract off
 
-
 #pragma dont_inline off
-
 
 #pragma optimize_for_size reset
 #pragma optimization_level reset
 
-
-void Memory_Delete(void *);
-
 #pragma use_lmw_stmw on
 
-
 extern void *OptionsRow_Destroy(void *arg0, s32 arg1);
-extern void Screen_AttachNodeAt(void);
-extern void Node_SetVisible(void);
-extern void Node_DrawEntry(void);
-extern void Node_DrawChildren(void);
-extern void Pane_TryCast(void);
-extern void Pane_GetLocalRect(void);
-extern void Pane_Update(void);
-extern void Pane_Draw(void);
-extern void Pane_UpdateMatrix(void);
-extern void Pane_ClearChanged(void);
-extern void Pane_StartClip(void);
-extern void Pane_EndClip(void);
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 
-
-extern void Memory_Delete(void *);
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
 #pragma dont_inline reset
-
-
-#pragma dont_inline reset
-
 
 #pragma ppc_iro_level 0
 #pragma ppc_iro_level reset
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -204,23 +162,18 @@ extern void Memory_Delete(void *);
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline on
-
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma scheduling off
 
@@ -229,7 +182,6 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma scheduling on
 #pragma scheduling off
@@ -243,13 +195,11 @@ extern void Memory_Delete(void *);
 
 #pragma scheduling reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 void *OptionsRow_Init(void *);
 void OptionsRow_Build(void *);
-
 
 #pragma dont_inline on
 
@@ -433,7 +383,6 @@ extern "C" void *OptionsMenu_CountChoices(void *arg0) {
 }
 
 void Picture_LoadPalettes(void *, s32, void *);
-s32 Input_GetControllerType(s32);
 extern u8 lbl_1_bss_22B40[16];
 
 /* The option rows: file pictures of the row, then the values of each kind of row (color and picture). */
@@ -542,9 +491,6 @@ void *lbl_1_data_15FDB4[33] = {
     (void *)Pane_ClearChanged, (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0
 };
-extern u8 lbl_1_bss_22B30[16];
-extern u8 lbl_1_bss_22B40[16];
-
 extern u8 lbl_1_bss_22B30[16];
 extern u8 lbl_1_bss_22B40[16];
 

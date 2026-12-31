@@ -1,52 +1,8 @@
 /* Functions from 0x00224BD0 to 0x0022B43C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
 
-extern void Math_ClearVec4(f32 *);
-extern void Layout_LoadPoint(f32 *, void *, void *);
-extern void Pane_SetPos(void *, f32 *);
-extern void Pane_SetScaleX(void *, f32);
-extern void Pane_AddX(void *, f32);
-void* TrainingCards_Get(void);
 extern void *memset(void *, int, unsigned long);
-extern u8 lbl_1_bss_BA48[];
-extern s32 lbl_1_bss_BA40[];
-void SuccessBackground_ReleaseSlot(void *, u8);
-extern const f32 lbl_1_rodata_1AC00;
-extern const f32 lbl_1_rodata_1AC68;
-extern const f32 lbl_1_rodata_1AC6C;
-extern void *ballJoints_227468_5FC78[];
-extern const f32 lbl_1_rodata_1AC44;
-extern const f32 lbl_1_rodata_1AC48;
-extern const f32 lbl_1_rodata_1AC4C;
-extern const f32 lbl_1_rodata_1AC50;
-extern const f32 lbl_1_rodata_1ABFC;
-extern const f32 lbl_1_rodata_1AC08;
-extern const f32 lbl_1_rodata_1AC54;
-extern const f32 lbl_1_rodata_1AC18;
-extern void Pane_SetScaleXY(void *, f32, f32);
-typedef void (*VFn)(void *, s32);
-#pragma cplusplus on
-class V228A_A { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
-class V228A_D { public: virtual void vf08(s32); };
-class V228A_B { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
-class V226668 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(void *, s32); };
-#pragma cplusplus reset
-struct BA58Flags13A { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; };
 extern u8 lbl_1_bss_BA58[0x2D58];
-extern void* lbl_1_bss_BA30[];
-extern u8 lbl_1_data_5FAF0[];
-extern u8 sceneFiles_227468_5FB30[];
-extern s32 trophyArchives[34];
-extern const f32 lbl_1_rodata_1ABF0;
-extern const f32 lbl_1_rodata_1ABF4;
-extern u8 lbl_1_data_5FEE0[];
-extern s32 lbl_1_data_5FD58[];
-extern s32 lbl_1_bss_BA38[];
-extern void UpdateTask_Destroy(void*, int);
-extern void Memory_Delete(void*);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
-void *TrainingCards_Create(void *, void *, void *);
 extern u8 *gMatch;
 extern u16 lbl_1_bss_9534;
 extern u8 lbl_1_bss_E854[4];
@@ -58,21 +14,6 @@ extern void SuccessMates_CreateSecondTeam(void);
 extern void SuccessMates_RollConditions(void);
 extern void SuccessParam_StartWeek(void *);
 extern void SuccessItem_CountDownEffects(void *);
-extern void Sound_Post(s32);
-extern void fn_800224D4(void *, s32);
-extern void TrainingCards_SetFailureSignVisible(u8 *, s32);
-extern void TrainingCards_PulseFailureSign(u8 *);
-extern s32 Engine_GetPad(void);
-extern s32 PadManager_IsMotorEnabled(void);
-extern void Input_StartRumbleWithStrength(s32, s32, f32);
-extern s32 Input_IsAcceptPressed(s32);
-extern u8 lbl_1_bss_E7B0[16];
-extern const f32 lbl_1_rodata_1AC14;
-extern s32 TrainingCards_LowerGauge(void *, s32);
-extern void TrainingCards_SetRowsVisible(void *, s32);
-extern void TrainingCards_SetNumbersVisible(void *, s32);
-extern s32 TrainingCards_FillGauge(void *, s32);
-extern void TrainingCards_RefreshStatus();
 #pragma cplusplus on
 class Obj226210 { public: virtual ~Obj226210(); };
 #pragma cplusplus reset
@@ -183,7 +124,6 @@ void SuccessMate_Grow(void * arg0_) {
     }
 }
 #pragma opt_propagation reset
-
 
 void SuccessMates_GrowAll(void) {
     u8 *p = lbl_1_bss_BA58;
@@ -558,8 +498,6 @@ s32 SuccessMates_Add(s32 kind, s32 arg1) {
 }
 #pragma use_lmw_stmw reset
 
-
-extern u8 Player_GetMainPosition(void *);
 extern s32 Player_IsUsed(void *);
 #pragma use_lmw_stmw on
 s32 Success_FindFreeCreatedSlot(void *arg0) {
@@ -741,10 +679,7 @@ extern u8 lbl_1_data_5F898[];
 void ShortBag_Create(void *);
 void ShortBag_Add(void *, void *);
 s32 SuccessMate_IsUsed(u8 *);
-void ShortBag_CreateCopy(void *, void *);
-u16 ShortBag_PickRandom(void *);
 void SuccessMate_SetCondition(void *, u8);
-void ShortBag_Destroy(void *, s32);
 void SuccessMates_RollConditions(void) {
     u8 *data = lbl_1_data_5F898;
     u8 str[0x18];
@@ -775,11 +710,6 @@ void SuccessMates_RollConditions(void) {
 }
 
 #pragma cplusplus on
-extern "C" void Pane_Create(void *);
-extern "C" void *Picture_Create(void *);
-extern "C" void Picture_Destroy(void *, s32);
-extern "C" void __construct_array(void *, void *, void *, s32, s32);
-extern "C" void TrainingCard_Build(void *);
 
 u8 lbl_1_data_5FA1C[76] = {
     0, 2, 0, 1, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,

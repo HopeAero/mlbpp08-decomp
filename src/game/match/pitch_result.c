@@ -387,7 +387,6 @@ void* TableCellList_DestroyEnd(void* arg0, int arg1) {
 
 void TableCellList_ClearLinks(void *);
 void TableCellList_InitPlace(int *, int);
-void Memory_Delete(void *);
 void TableCellList_FreeLink(void *arg0) { Memory_Delete(arg0); }
 void *TableCellList_DestroyItems(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -641,7 +640,6 @@ s32 TableCellList_GetAt(s32 arg0, int arg1) {
 
 extern void Math_ClearVec4(void *);
 extern s32 gTableCellPictures[][3];
-extern void fn_1_1000(void *);
 s32 TableCellList_CountLinks(u8 *arg0);
 void TableCellList_GetCount(u8 *arg0) {
     TableCellList_CountLinks(arg0 + 4);
@@ -649,7 +647,6 @@ void TableCellList_GetCount(u8 *arg0) {
 s32 TableCellList_CountLinks(u8 *arg0) {
     return *(s32 *)(arg0 + 0x14);
 }
-
 
 s32 TableRow_GetCellPicture(s32 arg0, s32 arg1, s32 arg2) {
     return gTableCellPictures[arg1][arg2];
@@ -725,7 +722,6 @@ extern void ListCursor_Destroy(void *, s32);
 extern void NodeGroup_Destroy(void *, s32);
 extern void CursorList_Destroy(void *, s32);
 extern void LineupMenu_Destroy(void*, int);
-extern void Memory_Delete(void*);
 #pragma dont_inline on
 void* ResultScreen_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { LineupMenu_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
@@ -801,7 +797,6 @@ extern "C" void PitchResult_Release(void *arg0) {
 void* Scene_GetManager(void);
 void Scene_SetFiles(void *, void *, s32);
 void Scene_AddFile(void *, s32);
-extern void Screen_SetState(void *, int);
 extern u32 lbl_1_data_3FB70[];
 s32 Match_GetGameMode(void);
 void PitchResult_LoadFiles(void *arg0) {
@@ -839,7 +834,6 @@ void PitchResult_Refresh(void *arg0) {
 
 void fn_1_14348(void *);
 void LineupMenu_Build(void *);
-void Screen_SetState(void *, int);
 void MenuScreen_Refresh(void *);
 void LineupMenu_Update(void *);
 #pragma cplusplus on
@@ -1296,7 +1290,6 @@ extern "C" void PitchResult_BuildPitcherList(u8 *self) {
     *(s32 *)(self + 0x3120) = (u8)PlayerRowList_GetCount(self + 0x3210) + 1;
 }
 
-
 extern "C" s32 PitchResult_UpdateScroll(void *arg0) {
     Obj1A5FE0 *o = (Obj1A5FE0 *)arg0;
     if (o->sub.vf2C()) {
@@ -1483,7 +1476,6 @@ void PitchResult_ShowTeam(u8 *self) {
     }
 }
 
-
 s32 PlayerRowList_GetCount(void *);
 u8 PitchResult_GetPitcherCount(void *arg0) {
     return PlayerRowList_GetCount((u8 *)arg0 + 0x3210);
@@ -1553,7 +1545,6 @@ void PitchResult_MirrorCounts(void *arg0, Unk1A65B0 *arg1) {
     p->unk9 = tmp.unkB; p->unkB = tmp.unk9;
 }
 
-s32 ListCursor_GetIndex(void *);
 s32 PitchResult_GetChosenResult(void *arg0) {
     return ListCursor_GetIndex((u8 *)arg0 + 0x3028);
 }

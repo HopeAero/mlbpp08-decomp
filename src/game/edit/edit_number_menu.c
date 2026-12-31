@@ -2,7 +2,6 @@
 #include "common.h"
 #include "unk8003E330.h"
 
-
 #pragma cplusplus on
 extern "C" {
 void ScrollBar_SetCount(void *, s32);
@@ -60,7 +59,6 @@ extern void *lbl_1_bss_1343C;
 extern s32 Player_GetDayGameTrait(void *arg0);
 extern void *Memory_New(u32);
 
-
 extern void *Pane_SetPosXY(void *, f32, f32);
 extern void Memory_Delete(void *);
 extern void *Screen_CreatePanel(s32, s32);
@@ -83,7 +81,6 @@ extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
 extern __declspec(section ".data") u32 gPlayerSeasonData;
 extern __declspec(section ".data") u32 gPlayerSeasonDataSize;
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
-
 
 u8 Player_GetBasesLoadedTrait(void *arg0);
 s8 Player_GetBuntTrait(void *arg0);
@@ -115,7 +112,6 @@ extern __declspec(section ".data") u32 gLifePlayer;
 
 extern __declspec(section ".data") u32 gLifeStats;
 
-
 extern void fn_1_17308(void *);
 extern void *Scene_GetManager(void);
 extern void Memory_Delete(void *);
@@ -127,13 +123,11 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -141,26 +135,12 @@ extern void Memory_Delete(void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -169,23 +149,27 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline reset
 
-
-extern void __destroy_arr(void *, void *, s32, s32);
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma dont_inline on
 
@@ -193,13 +177,11 @@ void PlayerPlate_SetMarkVisible(u8 *);
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -222,19 +204,14 @@ extern "C" void Pane_SetRoot(void *, s32);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 extern void *FileData_GetAddress(int, void *);
 
-
-extern void Memory_DeleteArray(void *);
 #pragma function_align 4
 
 #pragma cplusplus on
@@ -250,7 +227,6 @@ extern void Memory_DeleteArray(void *);
 #pragma cplusplus on
 extern "C" void Memory_Delete(void *);
 
-
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -258,7 +234,6 @@ extern "C" void Memory_Delete(void *);
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
@@ -272,17 +247,12 @@ extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
-extern void *Memory_NewArray(u32);
-
-
 #pragma cplusplus on
 extern "C" void MenuScreen_Destroy(void *p, int f);
 
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size on
-
 
 extern void Scene_SetFiles(void *, void *, s32);
 #pragma use_lmw_stmw on
@@ -296,14 +266,12 @@ extern void Scene_SetFiles(void *, void *, s32);
 #pragma optimize_for_size reset
 void MenuScreen_Refresh(void *);
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 extern s32 Roster_CountTeamPlayers(u8);
 extern u16 Player_GetId(void *);
-
 
 #pragma cplusplus on
 
@@ -321,11 +289,9 @@ extern "C" void *Engine_GetFiles(void);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma optimize_for_size on
 
@@ -354,7 +320,6 @@ extern void Pane_SetRoot();
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -362,12 +327,10 @@ extern void Pane_SetRoot();
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 extern "C" void MenuScreen_Refresh(void *);
 extern "C" void fn_1_17308(void *);
-
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size off
@@ -377,11 +340,7 @@ extern "C" void fn_1_17308(void *);
 #pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
-
-
-extern void *Memory_NewInHeap(s32, s32);
 
 #pragma cplusplus on
 #pragma inline_depth (8)
@@ -389,13 +348,8 @@ extern void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-
 extern void MenuScreen_Build(void *);
 extern void Screen_AddHelpItem(void *, s32);
-extern void *Engine_GetSound();
-void *Scene_GetManager(void);
-void Scene_SetFiles(void *, void *, s32);
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -428,7 +382,6 @@ static inline void SafeDelete502128(VObj502128 *&p) {
 #pragma opt_common_subs reset
 #pragma dont_inline reset
 
-
 extern void *Engine_GetFiles(void);
 extern void FileLoader_AreLoaded(void *, void *);
 
@@ -440,27 +393,22 @@ extern void FileLoader_AreLoaded(void *, void *);
 
 #pragma function_align reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes reset
@@ -471,10 +419,8 @@ extern void FileLoader_AreLoaded(void *, void *);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 extern void Player_Copy(void *, void *);
 extern s32 fn_1_1310C(void *);
-
 
 extern void Player_Copy(void *, void *);
 extern u16 Player_GetPitchingForm(void *);
@@ -483,10 +429,6 @@ extern u16 Player_GetBattingForm(void *);
 
 #pragma use_lmw_stmw reset
 
-
-void MenuScreen_Create(void *);
-void __construct_array(void *, void *, void *, s32, s32);
-void *Picture_Create(void *);
 void Picture_Destroy(void *, s32);
 
 extern u16 Player_GetUniformNumber(void *);
@@ -494,7 +436,6 @@ extern void NumberText_SetUniformNumber(void *, u16, s32);
 extern u8 Player_GetRecordTeam(void *);
 extern u16 Roster_GetSlotPlayerId(void *);
 extern void Player_Pack(void *, void *);
-extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsDataPressed(s32);
 extern void *fn_1_E4E08(void *);
 extern void PlayerSheet_ShowPlayer(void *, void *);
@@ -502,24 +443,10 @@ extern void CursorFrame_SetSize(void *, f32, f32);
 extern s32 Roster_GetTeamSlot(u8, s32);
 
 extern void Screen_Update(void *);
-extern s32 Input_IsUpPressed(s32);
-extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 extern s32 Input_IsRightPressed(s32);
-extern s32 Input_IsAcceptPressed(s32);
-extern void Sound_PlayEffect(void *, s32);
-extern u16 Player_GetBattingForm(void *);
-extern u16 Player_GetPitchingForm(void *);
-
 
 #pragma opt_common_subs reset
-
-extern u16 Player_GetPitchingForm(void *);
-
-
-extern s32 Roster_CountTeamPlayers(u8);
-extern void *PlayerTable_GetById(u16);
-extern s32 Roster_GetTeamSlot(u8, s32);
 
 /* Creates the screen that changes the uniform number of a player. */
 void *EditNumberMenu_New(void *arg0) {
@@ -613,7 +540,6 @@ void * EditNumberMenu_Create(void * o_) {
     *(s16 *)(o + 0x5774) = 0;
     return o;
 }
-
 
 /* Prepares one of the two lists of numbers in use: major league squad and minors. */
 void *EditNumberMenu_CreateList(void *arg0) {
@@ -794,7 +720,6 @@ extern "C" void *EditNumberMenu_Destroy(NumberScreen_4FF6E8 *self, int flag) {
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
-
 
 /* the files the uniform number screen needs, ended by 0 */
 const s32 fileIds_4FF6E8[9] = { 0x1F, 0x647, 0x29F, 0x7BF, 0x689, 0xBAD, 0x29, 0xADF, 0 };
@@ -1185,7 +1110,6 @@ extern "C" void EditNumberMenu_Build(NumberScreen_4FF6E8 *self) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 
-
 int fn_1_500EE4(void *arg0) {
     return UsedNumberList_Empty(arg0);
 }
@@ -1429,7 +1353,6 @@ extern "C" void EditNumberMenu_Update(void *arg0) {
 }
 #pragma fp_contract reset
 #pragma cplusplus reset
-
 
 int fn_1_500EE8(void *arg0, void *arg1) { return UsedNumberList_Add(arg0, arg1); }
 
@@ -1764,10 +1687,6 @@ void *EditSelectMenu_Create(void *arg0) {
 extern u16 Player_GetId(void *);
 extern void HomeRunPlayerMenu_Destroy(void *, s32);
 extern void Pane_SetRoot(void *, s32);
-extern void Picture_Load(void *, s32, s32);
-extern void *Screen_GetLayer(void *, s32);
-extern void Screen_AttachNode(void *, void *);
-extern void *lbl_1_data_143394[];
 extern s32 lbl_1_data_143390;
 /* Destroys the choice of a player to edit and notes the team and the player it was on. */
 void *EditSelectMenu_Destroy(void *arg0, s32 arg1) {
@@ -2144,7 +2063,6 @@ extern "C" void EditSelectMenu_Update(S502830 *p) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 /* Copies one place of the roster of a team. */
 void Roster_CopySlot(s32 *arg0, const s32 *arg1) {
     arg0[0] = arg1[0];
@@ -2202,7 +2120,6 @@ s32 EditSelectMenu_MoveCursor(S502D94 *p) {
     return r;
 }
 #pragma dont_inline reset
-
 
 void HomeRunPlayerMenu_ShowPlayer(void *arg0);
 int Player_IsUsed(void *arg0);
@@ -2533,7 +2450,6 @@ void EditTraitMenu_ChooseThrowing(void *arg0, void *arg1, int arg2) {
     Player_SetThrowingTrait(arg0, arg2 - 1);
 }
 
-void Player_SetInjuryTrait(void *arg0, signed char arg1);
 /* Sets in the special ability editor how easily the player gets hurt. */
 void EditTraitMenu_ChooseInjury(void *arg0, void *arg1, int arg2) {
     Player_SetInjuryTrait(arg0, arg2 - 1);
@@ -2915,14 +2831,7 @@ s32 EditTraitMenu_GetCarelessChoice(void *arg0) {
     return -!Player_HasCarelessTrait(arg0);
 }
 
-extern s32 Player_GetDayGameTrait(void *arg0);
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
 extern void *EditTraitMenu_Create(void *);
-extern u8 lbl_1_data_143678[224];
-extern void MenuScreen_Create(void *);
-extern void __construct_array(void *, void *, void *, s32, s32);
-extern void *Picture_Create(void *);
 extern void Picture_Destroy(void *, s32);
 extern void *Player_Create(void *);
 extern s8 Player_GetClutchTrait(void *arg0);
@@ -3163,10 +3072,6 @@ int EditTraitMenu_GetPopularChoice(void *arg0, s32 arg1) {
 }
 
 s8 Player_GetSwingTrait(void *arg0);
-s8 Player_HasPopularPitcherTrait(void *arg0);
-s8 Player_HasPopularBatterTrait(void *arg0);
-s8 Player_GetCatcherTrait(void *arg0);
-unsigned char Player_HasHeadfirstSlideTrait(void *arg0);
 /* Tells the special ability editor whether the player often swings for power or for contact. */
 int EditTraitMenu_GetSwingChoice(void *arg0) {
     s8 x = Player_GetSwingTrait(arg0);
@@ -3336,7 +3241,6 @@ extern "C" void *EditTraitMenu_Destroy(Cls5046FC *self, s32 arg1) {
 #pragma optimize_for_size reset
 #pragma opt_common_subs reset
 #pragma dont_inline reset
-
 
 extern void HomeRunPlayerMenu_ReadPlayer(void);
 extern void HomeRunPlayerMenu_ShowCursor(void);

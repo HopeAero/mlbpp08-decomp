@@ -154,10 +154,8 @@ static inline void Call3C_5EF468(VObj5EF468 *o, f32 a, f32 b) {
 #pragma cplusplus reset
 #define VCALL(o, off) (*(void (**)(void *, int))((u8 *)*(void **)(o) + (off)))
 
-
 extern void *TradePanel_Create(void *, void *, void *);
 extern void EventPanel_LoadFiles(void *, void *);
-
 
 #pragma cplusplus on
 extern "C" void *Node_AddChild();
@@ -171,12 +169,9 @@ typedef void (C5ED744::*PM5ED744)();
 #pragma inline_depth(smart)
 #pragma cplusplus reset
 
-
-extern void Memory_Delete(void *);
 extern void *Node_AddChild();
 extern void InsertPanel_Create(void *);
 extern void InsertPanel_GetParent(void *);
-extern void *Memory_New(u32);
 extern void Task_Start(void *, void *, s32);
 extern void *TalkPanel_Create();
 extern void *Screen_CreatePanel(void *, int);
@@ -184,32 +179,25 @@ extern void Panel_SetPalette(void *, int);
 extern void *Slide_New(void);
 extern void *lbl_1_data_153AC8[];
 extern void *lbl_1_data_153A34[];
-extern void Pane_SetRoot(void *, s32);
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma scheduling on
 
 #pragma scheduling reset
 extern s32 Layout_GetWidth(void);
 
-
 #pragma cplusplus on
-
 
 #pragma scheduling on
 
 #pragma scheduling reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 extern "C" {
@@ -229,7 +217,6 @@ void TalkPanel_SetPageCount(void *, s32);
 #pragma dont_inline reset
 #pragma inline_depth(smart)
 #pragma cplusplus reset
-
 
 extern void *SeasonMessage_GetQueue();
 extern u8 *MessageQueue_GetDetails(void *);
@@ -328,7 +315,6 @@ extern s32 SpeechWindowListNode_GetNext(void *arg0);
 extern void *SpeechWindowListNode_GetData(void *arg0);
 extern void UpdateTask_TryCast(void);
 extern void UpdateTask_OnMessage(void);
-
 
 void TalkPanel_Build(void *arg0) {
     char *p = (char *)arg0;
@@ -476,13 +462,11 @@ extern "C" void TalkPanel_ShowBack(Owner5EF97C *arg0) { arg0->unk184->v10(); }
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-
 u8 *TalkPanel_GetKind(u8 *arg0) { return *(u8 **)(arg0 + 0x194); }
 
 void TalkPanel_NeedsAccept(void) { InsertPanel_NeedsAccept(); }
 
 extern void *lbl_1_data_153A68[];
-extern void *Memory_New(u32);
 void* EventPanel_Create(arg0) void* arg0; {
     void* result = arg0;
     TalkPanel_Create(result);
@@ -518,7 +502,6 @@ void *TimedTalkPanel_Create(void *arg0) {
     return arg0;
 }
 
-extern void Memory_Delete(void*);
 void* TimedTalkPanel_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { TalkPanel_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
@@ -527,8 +510,6 @@ extern void TalkPanel_Build(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern void InsertPanel_SetNeedsAccept(void *, s32);
 extern void *SpeechWindowList_Create(void *);
-extern void *lbl_1_data_153B28[];
-extern void *lbl_1_data_153B88[];
 void TimedTalkPanel_Build(void *arg0) {
     TalkPanel_Build(arg0);
     *(s32 *)((u8 *)arg0 + 0x19C) = 0;
@@ -574,7 +555,6 @@ void *SpeechWindowListNode_Create(void *arg0) {
 }
 
 extern s32 lbl_1_data_153BC8[];
-extern void *lbl_1_data_153BA4[];
 void SpeechWindowListNodeBase_Init(void *arg0) {
     *(void **)arg0 = ((unsigned char *)lbl_1_data_153BC8);
 }
@@ -650,7 +630,6 @@ s32 SpeechWindowList_GetCount(void *arg0);
 void SpeechWindowListIter_Set(int *, int);
 extern void *SpeechWindowList_Destroy(void *, int);
 extern void UpdateTask_Destroy(void *, int);
-extern void *Memory_New(u32);
 extern void Task_Start(void *, void *, s32);
 extern void *SpeechWindows_Create(void *);
 extern void fn_1_5EFFE4(void *);
@@ -896,7 +875,6 @@ void TradePanel_New(void *owner, void *arg1, void *arg2) {
         Task_Start(object, owner, -1);
     }
 }
-
 
 extern void fn_1_457928(void);
 extern void UpdateTask_End_4B1C(void);

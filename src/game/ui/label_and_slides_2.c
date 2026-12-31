@@ -21,23 +21,15 @@ extern void *Memory_NewInHeap(s32, s32);
 extern void Picture_Destroy(void *, int);
 extern void Pane_Create(void *);
 
-
 void Screen_AttachNode(void *, s32);
 extern void Memory_DeleteArray(void *);
 extern void *TextBase_Destroy(void *, s32);
 
-
-void Screen_AttachNode(void *, s32);
-
-
 extern void Picture_Create(void *);
-
 
 #pragma dont_inline on
 
-
 #pragma cplusplus on
-
 
 extern "C" void *Memory_NewInHeap(s32, s32);
 
@@ -49,15 +41,11 @@ extern "C" void *Memory_NewInHeap(s32, s32);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-extern void Pane_SetRoot();
-
 
 extern void Memory_Delete(void*);
-
 
 #pragma cplusplus reset
 
@@ -77,7 +65,6 @@ extern void Pane_EndClip(void);
 extern void Picture_TryCast(void);
 extern void Picture_GetLocalRect(void);
 s32 gTextCount;
-
 
 extern void *TextBase_Create(u8 *);
 #pragma use_lmw_stmw on
@@ -135,15 +122,12 @@ extern "C" u32 Text_UseColor(u8 *arg0, s32 arg1);
 
 extern "C" void Text_LoadCommonColors(u8 *);
 
-
 extern "C" void Memory_DeleteArray(void *);
-
 
 extern "C" void Text_ClearColors(u8 *arg0);
 extern "C" u32 Text_UseColor(u8 *arg0, s32 arg1);
 #pragma fp_contract off
 #pragma fp_contract reset
-
 
 const u32 lbl_1_rodata_14CC8[8] = {
     0x40050100, 0x40050140, 0x40050180, 0x400501c0, 0x40050200, 0x40050240, 0x40050280, 0x400502c0
@@ -274,7 +258,6 @@ void Text_LoadCommonColors(u8 *arg0) {
     }
 }
 
-extern void *memset(void *, int, unsigned long);
 /* Forgets which colours the text was using. */
 void Text_ClearColors(u8 *arg0) {
     memset(*(void **)(arg0 + 0x138), 0, 0x20);
@@ -311,10 +294,8 @@ void *Node_AddChild(void *arg0) {
     return p;
 }
 
-
 #pragma dont_inline off
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -331,14 +312,11 @@ void *Node_AddChild(void *arg0) {
 
 #pragma peephole reset
 
-
 #pragma peephole reset
-
 
 #pragma dont_inline reset
 
 #pragma cplusplus on
-
 
 struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
@@ -348,9 +326,7 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma scheduling reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
-
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
@@ -360,22 +336,17 @@ extern "C" s32 Text_GetLetterSpacing(void *arg0);
 #pragma dont_inline off
 #pragma dont_inline reset
 
-
 #pragma optimize_for_size reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -384,17 +355,13 @@ extern void *Memory_NewInHeap(s32, s32);
 #pragma dont_inline on
 #pragma dont_inline reset
 
+#pragma dont_inline on
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
-#pragma dont_inline on
 #pragma dont_inline reset
-
-
-#pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -402,22 +369,17 @@ extern "C" void Memory_Delete(void *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 
@@ -427,9 +389,7 @@ extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 extern void *Memory_NewInHeap(s32, s32);
 #pragma use_lmw_stmw on

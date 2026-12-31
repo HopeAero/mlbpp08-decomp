@@ -90,8 +90,6 @@ void *ModelRender_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-
-extern void DiscQueue_RunStop(void);
 extern void RefObject_Release(void);
 extern void fn_8000E184(void);
 extern void ModelRender_BeginModel(void);

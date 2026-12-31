@@ -15,7 +15,6 @@ extern s32 gBoneTreeScales;
 extern s32 gBoneTreeLinks;
 extern s32 gBoneTreeFirstBone;
 extern u8 gBoneTreeHasScale;
-extern f32 lbl_8031C018;
 
 void *Memory_New(u32);
 void *Memory_NewArray(u32);
@@ -143,7 +142,6 @@ SkinBuffer_8005B510 *MotionCache_Pick(void) {
     }
     return &buffers[best];
 }
-
 
 void *BoneTable_Destroy(void *arg0, s32 arg1) {
     if ((s32)arg0 != 0) {
@@ -334,7 +332,6 @@ QuatToRotation_8005B70C(&local, &((Vec4_8005BAA0 *)gBoneTreeRotations)[index]);
     }
 }
 #pragma pop
-
 
 void BoneTree_CalcMatrices(Mtx34_8005BAA0 *parent, s32 bone) {
     s32 index;
@@ -626,8 +623,6 @@ void Motion_BlendPoses(void *group, void *dst, void *a, void *b, u16 *remap, f32
 }
 #pragma pop
 
-
-
 #pragma use_lmw_stmw on
 void Motion_BlendRotations(void *arg0, u8 **arg1, u8 **arg2, u8 **arg3, u16 *arg4, f32 arg5) {
     if (arg4 != NULL) {
@@ -693,7 +688,6 @@ void Motion_BlendScales(MotionGroup_8005C630 *group, Pose_8005C630 *dst, Pose_80
     }
 }
 #pragma pop
-
 
 #pragma push
 #pragma function_align 4
@@ -854,7 +848,6 @@ void Motion_BlendTranslations(const MotionGroup_8005C630 *group, Pose_8005C630 *
 }
 #pragma pop
 
-
 #pragma push
 #pragma fp_contract off
 void Motion_SlerpQuat(u8 *outBytes, u8 *q1Bytes, u8 *q2Bytes, f32 t) {
@@ -1012,7 +1005,6 @@ void Motion_SlerpQuats(u8 *outBytes, u8 *q1Bytes, u8 *q2Bytes, s32 count, f32 t)
 }
 #pragma pop
 
-
 /* Decodes key frame key of a motion into a pose: packed rotations, translations and scales (rest values for bones without keys). */
 void Motion_DecodeKey(const Skeleton_8005D4C0 *skeleton, const Motion_8005D4C0 *motion, Pose_8005D4C0 *pose, u16 *remap, s32 key) {
     f32 unit;
@@ -1151,7 +1143,6 @@ moved = motion->scaleBones; next = *moved++;
 }
 #pragma pop
 
-
 #pragma push
 #pragma fp_contract off
 #pragma ppc_iro_level 0
@@ -1193,10 +1184,6 @@ void Motion_UnpackQuat(Quat_8005DA64 *out, const PackedQuat_8005DA64 *packed) {
 }
 #pragma pop
 
-
-
-
-
 typedef struct MotionGroup_8005DC88 {
     u32 flags;
     u8 unk4[0x10];
@@ -1236,7 +1223,6 @@ void Motion_MirrorPose(MotionGroup_8005DC88 *group, Pose_8005DC88 *pose, const u
     }
 }
 #pragma pop
-
 
 f32 lbl_801687E0[4] = { 0.0f, 0.33333334f, 0.6666667f, 1.0f };
 s32 gMotionCacheUse = 1;

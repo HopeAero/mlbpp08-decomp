@@ -125,9 +125,6 @@ s32 LifeSkipDaysScreen_MustStop(void) {
     return LifeDay_MustStopSkipping();
 }
 
-extern void *Memory_New(u32);
-extern void Task_Start(void *, void *, s32);
-
 extern void MenuScreen_BuildBackground(void);
 extern void MenuScreen_BuildParts(void);
 extern void MenuScreen_HideSheet(void);
@@ -205,18 +202,11 @@ void *lbl_1_data_138628[68] = {
     (void *)LifeSkipDaysScreen_Finish, (void *)LifeSkipDaysScreen_MustStop, (void *)fn_1_44E8F4, (void *)fn_1_44E8EC
 };
 
-extern void SeasonScreen_Init(void *);
-
-extern void fn_1_14348(void *);
-
-
 #pragma cplusplus on
-
 
 extern void fn_1_17308(void *);
 
 #pragma cplusplus reset
-
 
 void *LifeSeason_GetSettings(void);
 typedef struct {
@@ -229,23 +219,18 @@ typedef struct {
 #define SET self[0x2ba9] = 1
 #define CHK(x, fn) if (x != G(fn)) { SET; }
 
-void *LifeSeason_GetSettings(void);
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
 
-
 typedef struct { f32 x, y, z, w; } V44FB3C __attribute__((aligned(16)));
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 extern void *(FileData_LoadPalette)(s32, s32);
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -266,68 +251,16 @@ extern void *(FileData_LoadPalette)(s32, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 extern "C" void LifeTextFrame_SetLine(void *, void *, s32);
 
 #pragma opt_optimizecontrolflow off
 #define CALL_451950(id) LifeTextFrame_SetLine(self->h, LifeText_Get(0x1B, id), 0)
-extern void MenuScreen_BuildBackground(void);
-extern void MenuScreen_BuildParts(void);
-extern void MenuScreen_HideSheet(void);
-extern void MenuScreen_OpenSheet(void);
-extern void MenuScreen_ShowSheet(void);
-extern void Screen_EndSheet(void);
-extern void Screen_ForgetChild(void);
-extern void Screen_GoBack(void);
-extern void Screen_GoToNextScene(void);
-extern void Screen_IsEnterOver(void);
-extern void Screen_IsLeaveOver(void);
-extern void Screen_Resume(void);
-extern void Screen_RunState(void);
-extern void Screen_SetNextScene(void);
-extern void Screen_ShowMainLayers(void);
-extern void Screen_StartBuild(void);
-extern void Screen_StartSlideIn(void);
-extern void Screen_StartSlideOut(void);
-extern void Screen_Suspend(void);
-extern void Screen_UpdateEnter(void);
-extern void Screen_UpdateHide(void);
-extern void Screen_UpdateReturn(void);
-extern void Screen_UpdateSheet(void);
-extern void Screen_WaitFiles(void);
-extern void SeasonScreen_AreFilesReady(void);
-extern void SeasonScreen_BuildSceneHelp(void);
-extern void SeasonScreen_FinishPictureBuild(void);
-extern void SeasonScreen_HasSceneHelpMode(void);
-extern void SeasonScreen_UpdateHelpOverlay(void);
-extern void SeasonScreen_UpdateLeave(void);
-extern void fn_1_10CA0(void);
-extern void fn_1_1431C(void);
-extern void fn_1_14320(void);
-extern void fn_1_14328(void);
-extern void fn_1_14334(void);
-extern void fn_1_14338(void);
-extern void fn_1_1433C(void);
-extern void fn_1_14344(void);
-extern void fn_1_230DD0(void);
-extern void fn_1_34748(void);
-extern void SeasonScreen_UpdateSceneAudio(void);
-extern void SeasonScreen_GetSceneHelpMode(void);
-extern void ScreenBase_UpdateDone(void);
-extern void ScreenBase_UpdateExtraState(void);
-extern void ScreenBase_OnSuspend(void);
-extern void ScreenBase_OnResume(void);
-extern void UpdateTask_TryCast(void);
-
 
 #undef CALL_451950
 #pragma opt_optimizecontrolflow reset
 
 #pragma opt_optimizecontrolflow off
 #pragma opt_optimizecontrolflow reset
-
-
-extern "C" void LifeTextFrame_SetLine(void *, void *, s32);
 
 extern "C" s32 Sound_PlayEffect(...);
 extern "C" s32 Engine_GetSound(...);
@@ -337,8 +270,6 @@ extern "C" s32 Engine_GetSound(...);
 
 #undef SND_452B5C
 
-extern "C" s32 Sound_PlayEffect(...);
-extern "C" s32 Engine_GetSound(...);
 struct B453174 { u32 a : 4, b : 4, c : 4, d : 4, e : 4, f : 4, g : 4, h : 4; };
 #define W ((B453174 *)(self + 0x2B98))
 #define Z ((B453174 *)(self + 0x2B9C))
@@ -346,7 +277,6 @@ struct B453174 { u32 a : 4, b : 4, c : 4, d : 4, e : 4, f : 4, g : 4, h : 4; };
 #pragma dont_inline reset
 #undef W
 #undef Z
-
 
 struct B453B00 { u32 a : 4, b : 4, c : 4, d : 4, e : 4, f : 4, g : 4, h : 4; };
 class O453B00 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -358,7 +288,5 @@ class O453B00 { public: virtual void v08(); virtual void v0C(); virtual void v10
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
-
 

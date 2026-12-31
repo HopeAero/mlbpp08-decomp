@@ -17,7 +17,6 @@ struct VObj231348 {
 };
 #pragma cplusplus reset
 
-
 typedef struct {
     u32 unk0;
     u16 unk4;
@@ -47,12 +46,6 @@ extern "C" void Pane_SetPosXY(void *, f32, f32);
 
 extern void Memory_Delete(void*);
 
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -61,6 +54,9 @@ extern void Memory_Delete(void*);
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma cplusplus reset
 
@@ -69,11 +65,9 @@ extern void Memory_Delete(void*);
 #pragma cplusplus on
 extern "C" void Node_SetAlpha(void *, f32);
 
-
 #pragma cplusplus reset
 
 #pragma opt_propagation reset
-
 
 extern void Node_SetAlpha(void *, f32);
 #pragma cplusplus on
@@ -92,7 +86,6 @@ int Memory_NewInHeap(s32, s32);
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 
@@ -116,7 +109,6 @@ int Memory_NewInHeap(s32, s32);
 
 #pragma optimize_for_size reset
 
-
 #pragma cplusplus on
 
 #pragma use_lmw_stmw on
@@ -138,9 +130,7 @@ extern "C" void Picture_SetData(void *, void *);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -171,7 +161,6 @@ extern "C" void Picture_SetData(void *, void *);
 
 extern void Picture_Destroy(void *, s32);
 extern void Pane_Destroy(void *, s32);
-extern void Memory_Delete(void *);
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -184,7 +173,6 @@ extern void Memory_Delete(void *);
 void Pane_Create(void *);
 void Picture_Create(void *);
 
-
 extern void __construct_array(void *, void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -194,7 +182,6 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -211,9 +198,7 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 extern void Picture_SetData(void *, void *);
 extern void Pane_SetRoot(void *, s32);
@@ -222,34 +207,9 @@ extern void Pane_SetRoot(void *, s32);
 
 #pragma peephole reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-extern void Memory_Delete(void *);
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -257,9 +217,23 @@ extern void Memory_Delete(void *);
 
 #pragma dont_inline on
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 /* Starts sliding an element in (mode 1) or out (mode 2) from one of the screen's edges. */
 
@@ -280,7 +254,6 @@ extern void Memory_Delete(void *);
 #pragma opt_strength_reduction on
 #pragma optimize_for_size off
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 
@@ -323,8 +296,6 @@ extern "C" void *AbilityPlate_Create(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-extern void Picture_Destroy(void *, s32);
-extern void Pane_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 void *AbilityPlate_Create(void *);
 /* Puts away the plate of an ability. */
@@ -476,10 +447,6 @@ u32 *Layout_ResolveRows(s32 arg0, s32 arg1) {
     return res;
 }
 
-extern void *Picture_ResolveData(s32, u32);
-extern u32 Picture_ResolveTextures(s32, u32);
-extern u32 Picture_ResolvePalettes(s32, u32);
-extern u32 *FileData_GetAddress(s32, s32);
 /* one row of a picture layout: a texture and where it goes, or a pair of animations for the rows after it */
 typedef struct {
     u32 texture;
@@ -714,7 +681,6 @@ Data60AB0 lbl_1_data_60AB0[40] = {
     { 0, 0, 0, 0, 0, 0, 0 }
 };
 
-
 /* Tells which stadium is the home of a team. */
 s32 Team_GetHomeStadium(u32 arg0) {
     s32 r = 0;
@@ -919,7 +885,6 @@ void Announcer_Destroy(void) {
 }
 
 #pragma dont_inline reset
-
 
 extern void Node_SetAlpha(void *, f32);
 

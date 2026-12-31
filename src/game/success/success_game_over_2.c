@@ -54,12 +54,10 @@ struct MenuStateObj {
 };
 #pragma cplusplus reset
 
-
 extern void SuccessPage_Create(void *, void *, void *);
 extern void *Memory_New(u32);
 extern void *Task_Start(void *, void *, s32);
 extern s32 gSuccessGameOver[2];
-extern u8 lbl_1_bss_BA58[];
 extern s32 lbl_1_data_45658[];
 extern void *lbl_1_data_456C8[];
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
@@ -75,15 +73,9 @@ extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 
-
-void Screen_AttachNode(void *, s32);
-
-
 #pragma dont_inline on
 
-
 #pragma cplusplus on
-
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -93,25 +85,18 @@ void Screen_AttachNode(void *, s32);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-extern void Pane_SetRoot();
-extern void Task_Kill(s32);
-
 
 extern void Memory_Delete(void*);
-
 
 #pragma cplusplus on
 extern "C" void UpdateTask_OnMessage(void *, void *);
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -159,11 +144,9 @@ extern "C" void UpdateTask_OnMessage(void *, void *);
 
 #pragma ppc_iro_level reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma cplusplus reset
 
@@ -179,9 +162,7 @@ extern "C" void UpdateTask_OnMessage(void *, void *);
 
 #pragma optimize_for_size reset
 
-
 void *Picture_AddFromImage(void *arg0, void *arg1, s16 *arg2);
-
 
 #pragma dont_inline off
 
@@ -204,13 +185,11 @@ void *Picture_AddFromImage(void *arg0, void *arg1, s16 *arg2);
 
 #pragma peephole reset
 
-
 #pragma peephole reset
 
 #pragma dont_inline reset
 
 #pragma cplusplus on
-
 
 struct fn_1_1B8064_cls {};
 typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
@@ -229,17 +208,13 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 #pragma dont_inline off
 #pragma dont_inline reset
 
-
 #pragma optimize_for_size reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -255,11 +230,9 @@ typedef void (fn_1_1B8064_cls::*fn_1_1B8064_pmf)(s32 *);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -282,7 +255,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -299,7 +271,6 @@ extern "C" void Memory_Delete(void *);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
@@ -308,22 +279,13 @@ extern "C" void Memory_Delete(void *);
 
 #pragma use_lmw_stmw reset
 
-
 #pragma opt_propagation off
 #pragma opt_propagation reset
 
-
 void Memory_Delete(void *);
-
-
-extern void* Memory_New(u32);
-extern void* Task_Start(void*, void*, s32);
-
 
 extern void Memory_Delete(void *);
 
-
-extern void *lbl_1_data_458D0[];
 extern void *SuccessCharMake_Create(void *, void *);
 
 extern void SuccessGameOver_Build(void *arg0);
@@ -336,7 +298,6 @@ extern void SuccessPage_Update(void);
 extern void fn_1_1F1530(void);
 extern void fn_1_1F1700(void);
 extern void UpdateTask_TryCast(void);
-
 
 /* Sets up the Game Over scene, with the uniform of the team he plays in. */
 void *SuccessGameOver_Create(void *arg0, void *arg1) {
@@ -371,8 +332,6 @@ void SuccessGameOver_SetStep(void *arg0, s32 arg1) {
     ((s32 *)arg0)[0x6C / 4] = arg1;
 }
 
-extern s32 lbl_1_data_45658[];
-extern void *lbl_1_data_456C8[];
 void SuccessGameOver_SetStep(void *arg0, s32 arg1);
 void SuccessGameOver_SetPicture(void *arg0, s32 arg1);
 void *SuccessGameOver_Create(void *arg0, void *arg1);
@@ -381,7 +340,6 @@ void SuccessGameOver_SetPicture(void *arg0, s32 arg1) {
     ((s32 *)arg0)[0x70 / 4] = arg1;
 }
 
-extern s32 gSuccessGameOver[2];
 extern void Sound_Post(s32);
 extern int SuccessGameOver_PlayPictures(void *arg0);
 extern void SuccessPage_Destroy(void*, int);
@@ -525,14 +483,10 @@ extern "C" int SuccessGameOver_PlayPictures(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 Node_SetAlphaTree(...);
-extern "C" u8 Player_GetSkinColor(void *arg0);
 extern u32 lbl_1_data_45668[];
 extern "C" s32 SuccessPage_AddPicture(...);
 extern "C" s32 SuccessPage_GetLayer(void *arg0);
 extern "C" void Fade_StartUncover(void);
-extern "C" void Fade_StartTo(f32);
-extern "C" void Fade_SetFrames(s32);
 extern "C" f32 Fade_GetOpacity(void);
 extern "C" void *Picture_AddFromFile(void *arg0, void *arg1, void *arg2, s16 *arg3);
 #pragma dont_inline on
@@ -949,12 +903,6 @@ void SuccessCharMake_Release(void *arg0) {
     gSuccessCharMake[0] = 0;
 }
 
-extern s32 Input_IsAcceptPressed(s32);
-extern s32 Input_IsCancelPressed(s32);
-extern s32 Input_IsUpPressed(s32);
-extern s32 Input_IsDownPressed(s32);
-extern s32 Input_IsRightPressed(s32);
-extern s32 Input_IsLeftPressed(s32);
 extern s32 SuccessCharMake_Accept(void *);
 extern s32 SuccessCharMake_GoBack(void *);
 extern void SuccessCharMake_MoveCursor(void *, s32);
@@ -1120,7 +1068,6 @@ extern "C" void SuccessCharMake_MoveCursor(void *arg0, s32 dir) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 /* Shows the pitching form under the cursor on the model. */
 void SuccessCharMake_TryPitchingForm(s8 *arg0, s32 arg1) {
     s32 a = arg0[arg1 % 5 + 0x1BA];
@@ -1280,7 +1227,6 @@ extern "C" s32 SuccessCharMake_Accept(void *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-
 /* Goes back to the question before; on the first one leaves. */
 s32 SuccessCharMake_GoBack(void * p_) {
     u8 * p = (u8 *)p_;
@@ -1434,7 +1380,6 @@ void SuccessCharMake_ListFormGroups(u8 *arg0) {
     }
 }
 
-
 /* Tells whether some form of a kind is unlocked. */
 int SuccessCharMake_IsFormGroupUnlocked(void *arg0, int arg1) {
     u16 *p = (u16 *)((u8 *)lbl_1_data_45728 + arg1 * 6);
@@ -1489,7 +1434,6 @@ s32 SuccessCharMake_GetFormGroup(s32 arg0, s32 arg1) {
     }
 }
 
-
 extern void SuccessCharMake_BlinkCursor(void);
 extern void SuccessCharMake_DrawCursor(void);
 extern void SuccessWindow_CreateCursor(void);
@@ -1501,7 +1445,6 @@ const s32 lbl_1_rodata_14E18[2] = { 2695, 0 };
 const u8 lbl_1_rodata_14E20[12] = { 0, 4, 1, 3, 2, 9, 5, 6, 7, 8, 0, 0 };
 const s16 lbl_1_rodata_14E2C[14] = { 3, 4, 5, 6, 7, 8, 9, 10, 0, 11, 0, 0, 0, 12 };
 s32 gSuccessCharMake[2];
-extern s32 gSuccessGameOver[2];
 
 void *lbl_1_data_458D0[14] = {
     0, 0, (void *)SuccessCharMake_Destroy, (void *)UpdateTask_TryCast, (void *)SuccessCharMake_ForgetChild,

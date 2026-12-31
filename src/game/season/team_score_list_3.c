@@ -49,7 +49,6 @@ typedef struct Unk5C15B0 {
 extern void Condition_AddEnergy(Unk5C15B0 *, s32);
 extern s32 SeasonTuning_GetValue(s32, s32);
 
-
 extern __declspec(section ".data") u32 gTeamNews;
 extern __declspec(section ".data") u32 gTeamNewsSize[2];
 
@@ -67,7 +66,6 @@ extern __declspec(section ".data") u32 gTeamHistorySize[2];
 
 extern __declspec(section ".data") u32 gSeasonSettings;
 
-
 extern void *Memory_NewInHeap(int, int);
 s32 MatchTeam_GetSeasonTeam(s32);
 #pragma cplusplus on
@@ -80,11 +78,9 @@ s32 MatchTeam_GetSeasonTeam(s32);
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
@@ -101,18 +97,15 @@ s32 MatchTeam_GetSeasonTeam(s32);
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -122,26 +115,19 @@ s32 MatchTeam_GetSeasonTeam(s32);
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
-extern "C" V3474C_5BB85C *Season_GetMode(void);
 #pragma dont_inline on
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_propagation off
@@ -153,10 +139,8 @@ extern "C" V3474C_5BB85C *Season_GetMode(void);
 #pragma cplusplus reset
 #pragma cplusplus on
 
-
 extern "C" s32 Team_IsClub();
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 #pragma cplusplus  on
@@ -166,7 +150,6 @@ extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
@@ -177,7 +160,6 @@ extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
 #pragma cplusplus reset
 
@@ -190,26 +172,22 @@ extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma function_align 4
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma function_align 4
 #pragma function_align reset
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 #pragma function_align 4
@@ -225,27 +203,21 @@ extern "C" s32 StatKind_GetSeasonValue(s32, u16);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 extern void TeamFigureRow_SumBatting(u8 *self, s32 n, void *team);
 extern void TeamFigureRow_SumPitching(u8 *self, s32 n, void *team);
-
 
 extern s32 Roster_CountPlayers(void *);
 extern u32 fn_1_107A00(void *, s32, s32);
 extern s32 StatKind_GetSeasonValue(s32, u16);
 
-
 #pragma dont_inline on
 #pragma dont_inline reset
 
 void TeamFigureRow_AddValue(u8 *arg0, s32 arg1, s32 arg2);
-
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
@@ -378,7 +350,6 @@ void TeamFigureList_Fill(u8 *a, s32 n, void *c, s32 d) {
     }
 }
 #pragma dont_inline reset
-
 
 int StandingsRow_IsTeam(void *arg0, int arg1) {
     return arg1 == (*(s32 *)arg0 >> 24);
@@ -646,13 +617,11 @@ void TirednessRules_AddMatchFatigue(void *self) {
     }
 }
 
-
 void* Player_GetEnergy();
 extern void Condition_GetEnergyBonus(void*);
 void Player_GetEnergyBonus(void) {
     Condition_GetEnergyBonus(Player_GetEnergy());
 }
-
 
 const s32 lbl_1_rodata_3C9D8[30] = {
     3, 2, 17, 18, 11, 25, 30, 20, 13, 15, 28, 22, 6, 1, 8, 26, 29, 16, 21, 10, 12, 14, 19, 27, 5, 7, 23, 24, 9, 4

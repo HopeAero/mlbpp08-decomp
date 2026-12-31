@@ -3,8 +3,6 @@
 
 extern void *NumberPaneList_DestroyLink(void*, int);
 extern void NumberPaneList_FreeLink(void*);
-void *BoxScoreTable_CreateNumber(s32 arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5);
-void NumberText_SetAverage(void *arg0, u16 arg1, s32 arg2);
 extern unsigned char lbl_1_data_3F958[24];
 void NumberPaneList_ClearLinks(void *);
 void *NumberPaneList_DestroyEnd(void *, int);
@@ -15,10 +13,8 @@ extern u8 lbl_1_data_3F928[32];
 void *NumberPaneList_Create(void *);
 void *NumberPaneList_CreateItems(void *);
 extern void Memory_Delete(void*);
-extern void* gRemoteShake[];
 extern unsigned char lbl_1_data_3F970[];
 extern unsigned char lbl_1_data_3F808[];
-extern const f32 lbl_1_rodata_13F80[];
 extern void *BoxScoreTable_Create(void *);
 extern void *PictureList_Create(void *);
 extern void *Scene_GetManager(void);
@@ -31,15 +27,6 @@ void *PictureList_Destroy(void *, s32);
 void *BoxScoreTable_Destroy(void *, int);
 s32 BoxScoreTable_SwitchTeam(void);
 void Match_SwitchMenuSide(void);
-extern void Picture_Load(void *, s32, u32);
-extern s16 *Layout_GetPlace(s32, u32);
-extern void Pane_SetPosXY(void *, f32, f32);
-extern void *Memory_NewInHeap(u32, s32);
-extern void Pane_Create(void *);
-extern void Picture_Create(void *);
-extern void Screen_AttachNode(void *, void *);
-extern void Pane_SetRoot(void *, s32);
-extern u8 lbl_1_data_3F744[60];
 #pragma cplusplus on
 static u32 s_1A1D54_tbl0[2] = { 0x400006f4, 0x4000073c };
 static u32 s_1A1D54_tbl1[6][4] = {
@@ -52,12 +39,6 @@ static u32 s_1A1D54_tbl1[6][4] = {
 };
 static u32 s_1A1D54_tbl2[4] = { 0x40000b5c, 0x40000bc8, 0x40000c34, 0x40000ca0 };
 static u32 s_1A1D54_tbl3[3] = { 0x400000a0, 0x400000a8, 0x400000a4 };
-class VObj1A1D54 {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(s32);
-};
 class VObj {
 public:
     virtual ~VObj();
@@ -65,10 +46,6 @@ public:
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V1A2508 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); };
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
 #pragma cplusplus reset
 
 void *BattingBoxScore_New(void *arg0) {
@@ -181,7 +158,6 @@ extern "C" void *NumberPaneList_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 class Node1A257C { public: virtual ~Node1A257C(); };
-class Item1A3B1C { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32 a); };
 extern "C" void Screen_DetachNode(void *);
 extern "C" void NumberPaneList_ClearPlace(s32 *);
 extern "C" void NumberPaneList_SetPlace(s32 *, s32 *);
@@ -333,14 +309,6 @@ const struct {
 };
 
 #pragma cplusplus on
-class VObjName1A288C {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40();
-    virtual void vf44(u32);
-};
 class Obj1A283C {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -364,51 +332,8 @@ public:
     virtual void vf100(); virtual void vf104(); virtual void vf108(); virtual void vf10C();
     virtual ColInfo1A288C *vf110(s32);
 };
-class VObj1A32E4Sub {
-public:
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(void *);
-};
 extern "C" {
-extern u32 lbl_1_data_3F780;
-extern u32 lbl_1_data_3F784;
-extern void BoxScoreTable_BuildFrame(void *);
-extern void Screen_AddPicture(void *, s32, u32, s32);
-extern s32 PlayerRowList_Create(s32);
-extern void Match_ListBattersByOrder(s32, void *, s32);
-extern u8 *BoxScore_GetClipPane(u8 *, s32);
-extern u8 *BoxScore_GetSlidePane(u8 *, s32);
-extern u8 PlayerRowList_GetCount(u8 *);
-extern u8 PlayerRowList_GetAt(u8 *, s32);
-extern s32 BoxScore_GetScrollBar(u8 *, s32);
-extern void Pane_SetRect(void *, void *);
-extern void Pane_SetRectTransformed(void *, s32);
-extern void Pane_SetClipping(void *, s32);
 inline void Math_ClearVec4(f32 *);
-extern void Layout_LoadPoint(f32 *, s32, u32);
-extern void *TableRow_New(void *);
-extern s16 PlayerPlate_GetWidth(void);
-extern void TableRow_AddCell(void *, s32, f32, f32, f32);
-extern void TableRow_BuildPicture(void *);
-extern void TableRow_AddNumber(void *, void *);
-extern void *Picture_AddFromFile(void *, s32, u32, u32);
-extern void *PlayerPlate_New(void *, s32);
-extern void ScrollBar_SetPageRows(s32, s32);
-extern void ScrollBar_SetCount(s32, s32);
-extern void *BattingBoxScore_CreateStat(Obj1A283C *, void *, u8 *, s32, s32, f32, f32);
-extern void *BattingBoxScore_CreateTotal(Obj1A283C *, void *, u8 *, s32, f32, f32);
-extern void *Match_GetSide(s32);
-extern u16 *Match_GetPlayerSeasonBatting(void *, s32);
-extern u16 Stats_CalcAverage(u32, u32);
-extern void *Picture_AddFromFileAt(void *, s32, s32, f32, f32);
-extern const f32 rowHeight_1A3DA4;
-extern u8 *Match_GetBattingStats(s32, u8);
-extern void *ModeMatch_Get(void);
-extern s32 Roster_SumSeasonAtBats(s32);
-extern s32 Roster_SumSeasonHits(s32);
-extern s32 Roster_SumSeasonHomeRuns(s32);
-extern void *BoxScoreTable_CreateDashes(void *, void *, f32, f32);
 }
 extern "C" s32 BattingBoxScore_SwitchTeam(Obj1A283C *arg0) {
     BoxScoreTable_SwitchTeam();

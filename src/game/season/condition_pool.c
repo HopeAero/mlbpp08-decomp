@@ -4,22 +4,6 @@
 typedef struct { s32 a, b, c; } Words3;
 
 #pragma cplusplus on
-class Obj5B94A4 {
-public:
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(s32); virtual void vf40(); virtual void vf44();
-    virtual void vf48(s32, s32);
-};
-extern "C" s32 Season_GetShownTeam(s32, s32, s32);
-extern "C" s32 Team_GetLeague(s32);
-extern "C" s32 Season_GetArrangeRecord(s32);
-extern "C" s32 Arrange_IsTeamUnedited(s32);
-extern "C" void fn_1_CC9F0(void *, s32);
-#pragma cplusplus reset
-
-#pragma cplusplus on
 class Obj5B8BCC {
 public:
     virtual void vf08(); virtual void vf0C(f32); virtual void vf10(s32); virtual void vf14();
@@ -44,13 +28,10 @@ public:
 extern void *lbl_1_data_14F618[];
 extern u8 lbl_1_data_14F658[];
 extern Words3 lbl_1_data_14F628;
-extern Words3 lbl_1_data_14F634;
-extern const f32 lbl_1_rodata_3C844;
 void *DriftingTeamMark_Create(void *);
 void *Memory_New(u32);
 void Screen_AttachNode(void *, void *);
 void Pane_Create(void *);
-void Pane_Draw(void *);
 void *ConditionPool_CreateBase(void *);
 void ConditionPool_InitBlock(void *);
 void *ConditionPool_DestroyBase(void *, int);
@@ -200,16 +181,6 @@ extern "C" void *DriftingTeamMark_New(void *arg0) {
     return p;
 }
 #pragma dont_inline reset
-
-extern "C" void *Node_AddChild(void *);
-extern "C" void *SeasonTeamWordmark_New(void *, s32, s32);
-extern "C" void *SeasonTeamLogo_New(void *, s32);
-extern "C" void Pane_SetRoot(void *, s32);
-extern "C" void Node_SetAlphaTree(void *, f32);
-extern "C" void *Fader_Create(void *);
-extern "C" void *Slide_Create(void *);
-extern "C" void *TimedValue_New(void);
-extern const f32 lbl_1_rodata_3C840;
 
 void *lbl_1_data_14F600[3] = { 0, 0, (void *)ConditionPool_DestroyBlock };
 void *lbl_1_data_14F60C[3] = { 0, 0, (void *)ConditionPool_Destroy };

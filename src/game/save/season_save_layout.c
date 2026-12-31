@@ -32,7 +32,6 @@ u8 *Save_GetSeasonFileInfo(void) {
     return lbl_1_data_6FEC;
 }
 
-extern u8 lbl_1_data_6FEC[36];
 u8 *SeasonSaveLayout_GetFileInfo(void) {
     extern u8 lbl_1_data_6FEC[36];
     return lbl_1_data_6FEC;
@@ -48,7 +47,6 @@ u8 *SeasonSaveLayout_GetTitle(void) {
     extern u8 lbl_1_data_7048[36];
     return lbl_1_data_7048;
 }
-
 
 const u8 lbl_1_rodata_3BC8[40] = {
     0, 0, 0, 136, 0, 0, 0, 96, 0, 0, 0, 0, 0, 0, 0, 136, 0, 17, 152, 136, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 192, 0, 0,
